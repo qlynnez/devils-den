@@ -64,6 +64,11 @@ public class DevilsDenDev implements ModInitializer {
 		// o comércio das cidades (16/10/2026): /dd comercio ir TIPO INDICE VISTA DIST ALT, /dd feira ir INDICE VISTA DIST ALT e
 		// /dd comercio contar RAIO NOME (o banco e a oficina também pelo /dd ir_predio)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoComercio.registrar(dispatcher));
+		// a atualização de variação (o commit de reserva, 16/10/2026; os comandos reservados no plano da variação, §9.5): /dd coleta e
+		// /dd aterro_sanitario (a frente 1L), /dd energia (a 1E)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaColeta.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAterroSanitario.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaEnergia.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);

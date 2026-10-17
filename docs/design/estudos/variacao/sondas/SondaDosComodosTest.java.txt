@@ -1,0 +1,372 @@
+package com.devilsden.decoracao;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.estrada.Leito;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.terra.vulcao.Vulcoes;
+
+/**
+ * SONDA TEMPORÁRIA (fase 0 da atualização de variação, 16/10/2026; o estudo da repetição): as caminhadas de 10 km das outras sondas (os mundos
+ * 11 e 22; aqui o chão de ondas do ComposicoesTest, porque a decoração não vê o RelevoDeMentira das Ruínas), os prédios das vilas e das metrópoles
+ * a até VISTA do caminho, mobiliados pelo Interiores.de com o Volume pronto (o estrago e tudo): quantos cômodos de cada ambiente, e quantas vezes
+ * o mesmo arranjo, o mesmo kit e o mesmo conjunto se repetem. E o lixo das calçadas: as colunas de calçada e os montes. Só mede.
+ */
+class SondaDosComodosTest {
+	static final long[] SAIS = {11, 22};
+	static final double[] PESOS = {25, 25, 25, 25};
+	static final int LADO = 98304;
+	static final int VISTA = 64;
+	static final double CAMINHO = 10_000;
+	static final int CAMINHADAS = 20;
+	static final int MARGEM = 16_000;
+
+	static int chao(int x, int z) {
+		return 64 + (int) Math.round(4 * Math.sin(x / 700.0) + 3 * Math.cos(z / 900.0) + 3 * Math.sin(x / 61.0 + 0.7) * Math.cos(z / 83.0));
+	}
+
+	static Ferrovias.Vulcoes vulcoes(long sal) {
+		return (x0, z0, x1, z1) -> {
+			List<double[]> c = new ArrayList<>();
+			for (int cx = (int) Math.floor(x0 / Vulcoes.CELULA); cx <= (int) Math.floor(x1 / Vulcoes.CELULA); cx++) {
+				for (int cz = (int) Math.floor(z0 / Vulcoes.CELULA); cz <= (int) Math.floor(z1 / Vulcoes.CELULA); cz++) {
+					Vulcoes.Centro v = Vulcoes.centroDaCelula(sal, cx, cz);
+					c.add(new double[] {v.x() + 0.5, v.z() + 0.5});
+				}
+			}
+			return c;
+		};
+	}
+
+	static Rodovias mundo(long sal) {
+		Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+		return new Rodovias(p, SondaDosComodosTest::chao, vulcoes(sal), (x, z) -> PESOS, false);
+	}
+
+	static List<Trecho> saidas(Povoados pv, Povoado n) {
+		List<Trecho> l = new ArrayList<>();
+		for (Trecho t : pv.trechosPerto(n.x() - 2, n.z() - 2, n.x() + 2, n.z() + 2, 0)) {
+			if (t.rua() || t.ferrovia() || t.a().tipo() == Povoados.Tipo.CRUZAMENTO || t.b().tipo() == Povoados.Tipo.CRUZAMENTO) {
+				continue;
+			}
+			if (t.a().equals(n) || t.b().equals(n)) {
+				l.add(t);
+			}
+		}
+		l.sort(Comparator.comparingLong(Trecho::semente));
+		return l;
+	}
+
+	static List<double[]> andar(Povoados pv, Povoado inicio, SplittableRandom q) {
+		Set<Long> vistos = new HashSet<>();
+		List<double[]> pontos = new ArrayList<>();
+		Povoado aqui = inicio;
+		double feito = 0;
+		while (feito < CAMINHO) {
+			List<Trecho> s = saidas(pv, aqui);
+			s.removeIf(t -> vistos.contains(t.semente()));
+			if (s.isEmpty()) {
+				break;
+			}
+			Trecho t = s.get(q.nextInt(s.size()));
+			vistos.add(t.semente());
+			boolean ida = t.a().equals(aqui);
+			double l = t.comprimento();
+			double ate = Math.min(l, CAMINHO - feito);
+			for (double d = 0; d <= ate; d += 8) {
+				pontos.add(Povoados.pontoNaEstacao(t, ida ? d : l - d));
+			}
+			feito += ate;
+			aqui = ida ? t.b() : t.a();
+			if (ate < l) {
+				break;
+			}
+		}
+		return feito >= CAMINHO * 0.95 ? pontos : null;
+	}
+
+	static long chave(int a, int b) {
+		return ((long) a << 32) ^ (b & 0xFFFFFFFFL);
+	}
+
+	static double distancia(Map<Long, List<double[]>> grade, double x0, double z0, double x1, double z1) {
+		double melhor = Double.MAX_VALUE;
+		for (int cx = Math.floorDiv((int) x0 - VISTA, 128); cx <= Math.floorDiv((int) x1 + VISTA, 128); cx++) {
+			for (int cz = Math.floorDiv((int) z0 - VISTA, 128); cz <= Math.floorDiv((int) z1 + VISTA, 128); cz++) {
+				List<double[]> l = grade.get(chave(cx, cz));
+				if (l == null) {
+					continue;
+				}
+				for (double[] p : l) {
+					double dx = Math.max(0, Math.max(x0 - p[0], p[0] - x1));
+					double dz = Math.max(0, Math.max(z0 - p[1], p[1] - z1));
+					melhor = Math.min(melhor, Math.hypot(dx, dz));
+				}
+			}
+		}
+		return melhor;
+	}
+
+	static long mix(long h, long v) {
+		return Povoados.mistura(h ^ (v * 0x9E3779B97F4A7C15L));
+	}
+
+	/** Uma família de cômodos (um ambiente): as assinaturas de cada um (o arranjo com o estado, o arranjo, o kit, o conjunto). */
+	static final class Familia {
+		final List<long[]> l = new ArrayList<>();
+
+		int distintos(int k) {
+			Set<Long> s = new HashSet<>();
+			for (long[] e : this.l) {
+				s.add(e[k]);
+			}
+			return s.size();
+		}
+
+		int maior(int k) {
+			Map<Long, Integer> m = new HashMap<>();
+			int maior = 0;
+			for (long[] e : this.l) {
+				maior = Math.max(maior, m.merge(e[k], 1, Integer::sum));
+			}
+			return maior;
+		}
+	}
+
+	@Test
+	void medirOsComodosEm10Km() throws IOException {
+		StringBuilder out = new StringBuilder();
+		long t0 = System.nanoTime();
+		int n = 0;
+		Map<String, List<int[]>> porAmbiente = new TreeMap<>();
+		Map<String, Familia> global = new TreeMap<>();
+		Map<String, Integer> kitsMaisComuns = new TreeMap<>();
+		long colunasDeCalcada = 0;
+		long montes = 0;
+		long metrosDeRua = 0;
+		Map<String, Integer> moveis = new TreeMap<>();
+		for (long sal : SAIS) {
+			Rodovias r = mundo(sal);
+			Povoados pv = r.povoados();
+			List<Povoado> inicios = new ArrayList<>();
+			for (int cx = MARGEM / Povoados.CELULA_VILA; cx < (LADO - MARGEM) / Povoados.CELULA_VILA; cx++) {
+				for (int cz = MARGEM / Povoados.CELULA_VILA; cz < (LADO - MARGEM) / Povoados.CELULA_VILA; cz++) {
+					Povoado no = pv.noDaCelula(cx, cz);
+					if (no != null && no.tipo() == Povoados.Tipo.VILA) {
+						inicios.add(no);
+					}
+				}
+			}
+			SplittableRandom q = new SplittableRandom(sal * 7777);
+			Collections.shuffle(inicios, new java.util.Random(sal));
+			int feitas = 0;
+			for (Povoado inicio : inicios) {
+				if (feitas >= CAMINHADAS) {
+					break;
+				}
+				List<double[]> pontos = andar(pv, inicio, q);
+				if (pontos == null) {
+					continue;
+				}
+				feitas++;
+				n++;
+				long t1 = System.nanoTime();
+				Map<Long, List<double[]>> grade = new HashMap<>();
+				Set<Long> ladrilhos = new TreeSet<>();
+				Set<Long> chunks = new TreeSet<>();
+				for (double[] p : pontos) {
+					int x = (int) Math.floor(p[0]);
+					int z = (int) Math.floor(p[1]);
+					grade.computeIfAbsent(chave(Math.floorDiv(x, 128), Math.floorDiv(z, 128)), k -> new ArrayList<>()).add(p);
+					for (int i = -1; i <= 1; i++) {
+						for (int j = -1; j <= 1; j++) {
+							ladrilhos.add(chave(Math.floorDiv(x, 256) + i, Math.floorDiv(z, 256) + j));
+						}
+					}
+					for (int i = -32; i <= 32; i += 16) {
+						for (int j = -32; j <= 32; j += 16) {
+							chunks.add(chave(Math.floorDiv(x + i, 16), Math.floorDiv(z + j, 16)));
+						}
+					}
+				}
+				Map<Planta, Boolean> plantas = new IdentityHashMap<>();
+				for (long k : ladrilhos) {
+					int x0 = (int) (k >> 32) * 256;
+					int z0 = (int) k * 256;
+					for (Planta p : r.plantasPerto(x0, z0, x0 + 255, z0 + 255)) {
+						if (p instanceof PlantaDaVila || p instanceof PlantaDaMetropole) {
+							plantas.put(p, true);
+						}
+					}
+				}
+				Map<String, Familia> aqui = new TreeMap<>();
+				Set<Long> predios = new HashSet<>();
+				for (Planta pl : plantas.keySet()) {
+					for (Predio p : pl.predios()) {
+						if (distancia(grade, p.x0(), p.z0(), p.x1(), p.z1()) > VISTA || !predios.add(p.semente())) {
+							continue;
+						}
+						if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM) {
+							continue;
+						}
+						Volume v = r.volume(p, pl.explosoes());
+						List<Comodo> comodos = Interiores.comodos(p, v);
+						Ambiente[] amb = Interiores.ambientes(p, comodos);
+						List<Interiores.Movel> lista = Interiores.de(p, v);
+						// os móveis de cada cômodo (o lugar no Volume: x e z do lote, y do piso)
+						List<List<Interiores.Movel>> doComodo = new ArrayList<>();
+						for (int k = 0; k < comodos.size(); k++) {
+							doComodo.add(new ArrayList<>());
+						}
+						for (Interiores.Movel m : lista) {
+							int lx = m.x() - p.x0();
+							int lz = m.z() - p.z0();
+							int ly = m.y() - p.piso();
+							for (int k = 0; k < comodos.size(); k++) {
+								Comodo c = comodos.get(k);
+								if (c.y == ly && c.contem(lx, lz)) {
+									doComodo.get(k).add(m);
+									break;
+								}
+							}
+						}
+						for (int k = 0; k < comodos.size(); k++) {
+							List<Interiores.Movel> ms = doComodo.get(k);
+							if (ms.isEmpty()) {
+								continue;
+							}
+							Comodo c = comodos.get(k);
+							int x0 = Integer.MAX_VALUE;
+							int z0 = Integer.MAX_VALUE;
+							int x1 = Integer.MIN_VALUE;
+							int z1 = Integer.MIN_VALUE;
+							for (int i : c.celulas) {
+								x0 = Math.min(x0, i % c.largura);
+								x1 = Math.max(x1, i % c.largura);
+								z0 = Math.min(z0, i / c.largura);
+								z1 = Math.max(z1, i / c.largura);
+							}
+							List<String> arranjoComEstado = new ArrayList<>();
+							List<String> arranjo = new ArrayList<>();
+							Map<String, Integer> kit = new TreeMap<>();
+							Set<String> conjunto = new TreeSet<>();
+							for (Interiores.Movel m : ms) {
+								int rx = m.x() - p.x0() - x0;
+								int rz = m.z() - p.z0() - z0;
+								arranjoComEstado.add(m.mobilia() + "@" + rx + "," + rz + "," + m.rumo() + "," + m.estado());
+								arranjo.add(m.mobilia() + "@" + rx + "," + rz + "," + m.rumo());
+								kit.merge(m.mobilia().name(), 1, Integer::sum);
+								conjunto.add(m.mobilia().name());
+								moveis.merge(amb[k] + ":" + m.mobilia(), 1, Integer::sum);
+							}
+							Collections.sort(arranjoComEstado);
+							Collections.sort(arranjo);
+							String forma = amb[k] + ":" + (x1 - x0 + 1) + "x" + (z1 - z0 + 1) + ":" + c.celulas.length;
+							long[] a = {(forma + arranjoComEstado).hashCode(), (forma + arranjo).hashCode(), (amb[k] + kit.toString()).hashCode(),
+								(amb[k] + conjunto.toString()).hashCode()};
+							aqui.computeIfAbsent(amb[k].name(), x -> new Familia()).l.add(a);
+							global.computeIfAbsent(amb[k].name(), x -> new Familia()).l.add(a);
+							kitsMaisComuns.merge(amb[k] + " " + conjunto, 1, Integer::sum);
+						}
+					}
+				}
+				for (var e : aqui.entrySet()) {
+					Familia f = e.getValue();
+					porAmbiente.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(new int[] {f.l.size(), f.distintos(0), f.distintos(1), f.distintos(2),
+						f.distintos(3), f.maior(1), f.maior(2), f.maior(3)});
+				}
+				// o lixo das calçadas: as colunas de calçada de rua e os montes, nos chunks a até 32 do caminho
+				if (feitas <= 6) {
+					for (long k : chunks) {
+						int x0 = (int) (k >> 32) * 16;
+						int z0 = (int) k * 16;
+						List<Trecho> trechos = r.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+						List<Trecho> vias = new ArrayList<>();
+						boolean temRua = false;
+						for (Trecho t : trechos) {
+							if (!t.ferrovia()) {
+								vias.add(t);
+								temRua |= t.rua();
+							}
+						}
+						if (!temRua) {
+							continue;
+						}
+						for (int x = x0; x < x0 + 16; x++) {
+							for (int z = z0; z < z0 + 16; z++) {
+								Leito l = Leito.em(vias, x, z);
+								if (l != null && l.rua().rua() && l.faixa() == Leito.Faixa.CALCADA) {
+									colunasDeCalcada++;
+								}
+							}
+						}
+						montes += LixoNasRuas.doChunk(trechos, x0, z0).size();
+					}
+				}
+				out.append(String.format(Locale.ROOT, "[caminhada] sal %d #%d: %d predios mobiliados, %.1f s%n", sal, feitas, predios.size(),
+						(System.nanoTime() - t1) / 1e9));
+			}
+		}
+		out.append(String.format(Locale.ROOT, "%n[resumo] %d caminhadas, %.0f s%n", n, (System.nanoTime() - t0) / 1e9));
+		out.append(String.format(Locale.ROOT, "[lixo] 12 caminhadas: %d colunas de calcada de rua a ate ~40 do caminho, %d montes (%.2f%%)%n", colunasDeCalcada, montes,
+				100.0 * montes / Math.max(1, colunasDeCalcada)));
+		out.append("[comodos por ambiente: por caminhada, n medio; repetidos medios (n - distintos) nos niveis arranjo+estado / arranjo / kit / conjunto; maior multiplicidade (arranjo, kit, conjunto)]\n");
+		for (var e : porAmbiente.entrySet()) {
+			double nn = 0;
+			double[] rep = new double[4];
+			int[] maior = new int[3];
+			for (int[] a : e.getValue()) {
+				nn += a[0];
+				for (int k = 0; k < 4; k++) {
+					rep[k] += a[0] - a[1 + k];
+				}
+				for (int k = 0; k < 3; k++) {
+					maior[k] = Math.max(maior[k], a[5 + k]);
+				}
+			}
+			out.append(String.format(Locale.ROOT, "  %-24s n %7.1f | rep %6.1f %6.1f %6.1f %6.1f | maior %3d %3d %3d%n", e.getKey(), nn / n, rep[0] / n, rep[1] / n,
+					rep[2] / n, rep[3] / n, maior[0], maior[1], maior[2]));
+		}
+		out.append("[o acervo de todas as caminhadas: comodos, distintos no arranjo, no kit e no conjunto]\n");
+		for (var e : global.entrySet()) {
+			Familia f = e.getValue();
+			out.append(String.format(Locale.ROOT, "  %-24s %6d | arranjo %6d kit %6d conjunto %6d%n", e.getKey(), f.l.size(), f.distintos(1), f.distintos(2),
+					f.distintos(3)));
+		}
+		out.append("[os conjuntos mais comuns (o ambiente e os moveis que tem)]\n");
+		kitsMaisComuns.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(30).forEach(e -> out.append("  ").append(e.getValue())
+				.append("  ").append(e.getKey()).append('\n'));
+		String saida = System.getenv().getOrDefault("SONDA_SAIDA", System.getProperty("java.io.tmpdir"));
+		Path arquivo = Path.of(saida, "sonda-repeticao-comodos.txt");
+		Files.writeString(arquivo, out.toString(), StandardCharsets.UTF_8);
+		System.out.println("[sonda] escrito em " + arquivo);
+	}
+}

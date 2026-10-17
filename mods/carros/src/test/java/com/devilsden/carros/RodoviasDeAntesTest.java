@@ -1,5 +1,6 @@
 package com.devilsden.carros;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -27,10 +28,36 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * f19eb59, num worktree temporário) e neste ramo: os 252 trechos deram os mesmos três hashes um a um (em 3 deles as reservas dos bloqueios
  * militares mudaram com as bases novas, e mesmo assim a Frota saiu igual), e o número de todos junto é o mesmo. Se ele mudar, a Frota
  * ou as peças das rodovias de hoje mudaram.
+ * <p>
+ * AS TRÊS DIGITAIS (o commit de reserva da atualização de variação, 16/10/2026: o plano da variação §4 item 7; a crítica, ponto 6). Até ali o
+ * teste afirmava uma digital só, a das três colunas juntas (a DIGITAL_DAS_RODOVIAS, 0x8CDB349FEDE6245CL); agora afirma uma por coluna, cada
+ * uma o hash das linhas "a semente do trecho e o hash da coluna" dos 252 trechos, na mesma ordem e com as mesmas contas de cada coluna,
+ * tiradas no commit de reserva. A de antes (as três colunas juntas) ainda sai impressa, e saiu igual (medido em 16/10/2026 com o commit de
+ * reserva: os mesmos 252 trechos, 85 com bloqueio militar, e 5.046 carros; as três juntas, 0x8CDB349FEDE6245CL): a divisão e os esboços
+ * não mudaram nada. Quem muda
+ * qual, cada um com a prova do limite (o plano §10): a 1V muda a das peças; a 1E muda a da Frota (o NoPoste com os regimes) e também a das
+ * peças (as peças do teste saem dos carros da Frota, e o carro do poste nasce dos postes): o conflito da DIGITAL_DAS_PECAS no merge da 1E é
+ * esperado, e o integrador a refaz no main com as duas provas. A dos pneus não depende da Frota nem dos postes: fica igual na onda 1.
  */
 class RodoviasDeAntesTest {
-	/** Medido em 16/10/2026 no main de antes (f19eb59) e neste ramo: o mesmo número (5.046 carros em 252 rodovias, 85 com bloqueio militar). */
-	static final long DIGITAL_DAS_RODOVIAS = 0x8CDB349FEDE6245CL;
+	/**
+	 * A FROTA de cada rodovia (os carros civis, com as reservas dos bloqueios militares), tirada no commit de reserva da atualização de
+	 * variação (16/10/2026) com a mesma conta. Muda na 1E (o NoPoste com os regimes), com a prova do limite.
+	 */
+	static final long DIGITAL_DA_FROTA = 0xA0C92AE02A809713L;
+
+	/**
+	 * AS PEÇAS SOLTAS dos carros da Frota (a roda solta só pelo tipo, a semente, as rodas, a ferrugem e o número de lugares), tirada no commit
+	 * de reserva da atualização de variação (16/10/2026) com a mesma conta. Muda na 1V (as peças reconhecíveis) e na 1E (as peças dos carros
+	 * do poste), cada uma com a prova do limite; o integrador a refaz no merge da 1E.
+	 */
+	static final long DIGITAL_DAS_PECAS = 0x78098DD2303BE189L;
+
+	/**
+	 * OS PNEUS DO ACOSTAMENTO (o chão, a ferrugem, as rodas, a semente e o número de lugares), tirada no commit de reserva da atualização de
+	 * variação (16/10/2026) com a mesma conta. Não depende da Frota nem dos postes: fica igual na onda 1.
+	 */
+	static final long DIGITAL_DOS_PNEUS = 0x08CA2B613D93D4E8L;
 
 	@Test
 	void aFrotaEAsPecasDasRodoviasSaemIguais() {
@@ -55,6 +82,9 @@ class RodoviasDeAntesTest {
 			}
 		}
 		List<String> linhas = new ArrayList<>();
+		List<String> frotas = new ArrayList<>();
+		List<String> dasPecas = new ArrayList<>();
+		List<String> dosPneus = new ArrayList<>();
 		int carros = 0;
 		int comMilitar = 0;
 		for (Trecho t : trechos.values()) {
@@ -75,13 +105,24 @@ class RodoviasDeAntesTest {
 					pneus.add(List.of(p.tipo().name(), Double.doubleToLongBits(p.chao()), p.ferrugem(), p.rodas(), p.semente(), s.lugares().size()));
 				}
 			}
-			linhas.add(String.format(Locale.ROOT, "%d %016X %016X %016X", t.semente(), HashDeAntes.hash(new ArrayList<Object>(daFrota)),
-					HashDeAntes.hash(pecas), HashDeAntes.hash(pneus)));
+			long hFrota = HashDeAntes.hash(new ArrayList<Object>(daFrota));
+			long hPecas = HashDeAntes.hash(pecas);
+			long hPneus = HashDeAntes.hash(pneus);
+			linhas.add(String.format(Locale.ROOT, "%d %016X %016X %016X", t.semente(), hFrota, hPecas, hPneus));
+			frotas.add(String.format(Locale.ROOT, "%d %016X", t.semente(), hFrota));
+			dasPecas.add(String.format(Locale.ROOT, "%d %016X", t.semente(), hPecas));
+			dosPneus.add(String.format(Locale.ROOT, "%d %016X", t.semente(), hPneus));
 		}
-		long h = HashDeAntes.hash(new ArrayList<Object>(linhas));
-		System.out.printf(Locale.ROOT, "[medida] as rodovias de antes: %d metrópoles, %d rodovias (%d com bloqueio militar), %d carros; a impressão digital "
-				+ "0x%016XL; %.1f s%n", metropoles, trechos.size(), comMilitar, carros, h, (System.nanoTime() - t0) / 1e9);
+		long juntas = HashDeAntes.hash(new ArrayList<Object>(linhas));
+		long frota = HashDeAntes.hash(new ArrayList<Object>(frotas));
+		long asPecas = HashDeAntes.hash(new ArrayList<Object>(dasPecas));
+		long osPneus = HashDeAntes.hash(new ArrayList<Object>(dosPneus));
+		System.out.printf(Locale.ROOT, "[medida] as rodovias de antes: %d metrópoles, %d rodovias (%d com bloqueio militar), %d carros; as impressões "
+				+ "digitais: a Frota 0x%016XL, as peças 0x%016XL, os pneus 0x%016XL (as três juntas, a digital de antes do commit de reserva: "
+				+ "0x%016XL); %.1f s%n", metropoles, trechos.size(), comMilitar, carros, frota, asPecas, osPneus, juntas, (System.nanoTime() - t0) / 1e9);
 		assertTrue(trechos.size() > 200 && carros > 1000, "poucas rodovias ou poucos carros");
-		assertEquals(DIGITAL_DAS_RODOVIAS, h, "a Frota ou as peças soltas das rodovias de hoje mudaram");
+		assertAll(() -> assertEquals(DIGITAL_DA_FROTA, frota, "a Frota das rodovias de hoje mudou"),
+				() -> assertEquals(DIGITAL_DAS_PECAS, asPecas, "as peças soltas dos carros das rodovias de hoje mudaram"),
+				() -> assertEquals(DIGITAL_DOS_PNEUS, osPneus, "os pneus do acostamento das rodovias de hoje mudaram"));
 	}
 }

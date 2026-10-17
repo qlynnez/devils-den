@@ -1,0 +1,364 @@
+package com.devilsden.carros;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.ruinas.estrada.RelevoDeMentira;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.terra.vulcao.Vulcoes;
+
+/**
+ * SONDA TEMPORÁRIA (fase 0 da atualização de variação, 16/10/2026; o estudo da repetição): as mesmas caminhadas de 10 km da sonda das Ruínas
+ * (os mundos 11 e 22, o relevo calibrado), e os VEÍCULOS que ficam a até VISTA blocos do caminho, pelo Estacionar.veiculosDoChunk (o que o
+ * chunk põe): quantos, os tipos, as variações (os acessórios, a pose, as rodas) e quantas vezes o mesmo carro aparece. Só mede.
+ */
+class SondaDosCarrosTest {
+	static final long[] SAIS = {11, 22};
+	static final double[] PESOS = {25, 25, 25, 25};
+	static final int LADO = 98304;
+	static final int VISTA = 64;
+	static final double CAMINHO = 10_000;
+	static final int CAMINHADAS = 30;
+	static final int MARGEM = 16_000;
+	/** Os tons das cores comuns (Pinturas.TONS), cada um com o grupo dele. */
+	static final int[][] TONS = {{0xD8D6CE, 0xE2DFD6, 0xCEC6B0}, {0xA9ABAD, 0xB8B8B3, 0x9A9EA3}, {0x2E2F31, 0x3E3A36, 0x2B3036}, {0x6B6E72, 0x5A5D60, 0x6E7A84},
+		{0x8E3328, 0x7A2A2C, 0xA65038}, {0x3F5C80, 0x2E4262, 0x6884A0}, {0x556B4A, 0x3C5646}, {0xB0652F, 0xC47C44}, {0x5E4870, 0x74607E},
+		{0xB9788C, 0xC49AA0}};
+	static final String[] GRUPOS = {"branco", "prata", "preto", "cinza", "vermelho", "azul", "verde", "laranja", "roxo", "rosa"};
+
+	static Ferrovias.Vulcoes vulcoes(long sal) {
+		return (x0, z0, x1, z1) -> {
+			List<double[]> c = new ArrayList<>();
+			for (int cx = (int) Math.floor(x0 / Vulcoes.CELULA); cx <= (int) Math.floor(x1 / Vulcoes.CELULA); cx++) {
+				for (int cz = (int) Math.floor(z0 / Vulcoes.CELULA); cz <= (int) Math.floor(z1 / Vulcoes.CELULA); cz++) {
+					Vulcoes.Centro v = Vulcoes.centroDaCelula(sal, cx, cz);
+					c.add(new double[] {v.x() + 0.5, v.z() + 0.5});
+				}
+			}
+			return c;
+		};
+	}
+
+	static Rodovias mundo(long sal) {
+		Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+		return new Rodovias(p, RelevoDeMentira::chao, vulcoes(sal), (x, z) -> PESOS, false);
+	}
+
+	static List<Trecho> saidas(Povoados pv, Povoado n) {
+		List<Trecho> l = new ArrayList<>();
+		for (Trecho t : pv.trechosPerto(n.x() - 2, n.z() - 2, n.x() + 2, n.z() + 2, 0)) {
+			if (t.rua() || t.ferrovia() || t.a().tipo() == Povoados.Tipo.CRUZAMENTO || t.b().tipo() == Povoados.Tipo.CRUZAMENTO) {
+				continue;
+			}
+			if (t.a().equals(n) || t.b().equals(n)) {
+				l.add(t);
+			}
+		}
+		l.sort(Comparator.comparingLong(Trecho::semente));
+		return l;
+	}
+
+	/** Os pontos do caminho de 8 em 8 (a mesma caminhada da sonda das Ruínas: o mesmo sorteio). */
+	static List<double[]> andar(Povoados pv, Povoado inicio, SplittableRandom q) {
+		Set<Long> vistos = new HashSet<>();
+		List<double[]> pontos = new ArrayList<>();
+		Povoado aqui = inicio;
+		double feito = 0;
+		while (feito < CAMINHO) {
+			List<Trecho> s = saidas(pv, aqui);
+			s.removeIf(t -> vistos.contains(t.semente()));
+			if (s.isEmpty()) {
+				break;
+			}
+			Trecho t = s.get(q.nextInt(s.size()));
+			vistos.add(t.semente());
+			boolean ida = t.a().equals(aqui);
+			double l = t.comprimento();
+			double ate = Math.min(l, CAMINHO - feito);
+			for (double d = 0; d <= ate; d += 8) {
+				pontos.add(Povoados.pontoNaEstacao(t, ida ? d : l - d));
+			}
+			feito += ate;
+			aqui = ida ? t.b() : t.a();
+			if (ate < l) {
+				break;
+			}
+		}
+		return feito >= CAMINHO * 0.95 ? pontos : null;
+	}
+
+	static int grupo(int cor) {
+		int melhor = -1;
+		double d = Double.MAX_VALUE;
+		for (int g = 0; g < TONS.length; g++) {
+			for (int t : TONS[g]) {
+				double e = Math.abs((cor >> 16 & 255) - (t >> 16 & 255)) + Math.abs((cor >> 8 & 255) - (t >> 8 & 255)) + Math.abs((cor & 255) - (t & 255));
+				if (e < d) {
+					d = e;
+					melhor = g;
+				}
+			}
+		}
+		// mais de ~30 (a poeira e o desvio de ±4) de qualquer tom comum: a cor de serviço (o ônibus da cidade, a farda), pela cor grossa
+		return d <= 36 ? melhor : 100 + ((cor >> 21 & 7) << 6 | (cor >> 13 & 7) << 3 | (cor >> 5 & 7));
+	}
+
+	static String nomeDoGrupo(int g) {
+		return g < 100 ? GRUPOS[g] : "servico";
+	}
+
+	/** O carro como se vê: idêntico (a ficha toda), gêmeo (de perto: o tipo, o grupo da cor, a ferrugem, as rodas, a pose, se amassou, as portas, os acessórios) e parecido (de longe). */
+	static long[] assinatura(Carro c) {
+		long id = Objects.hash(c.tipo(), c.cor(), c.cor2(), c.ferrugem(), c.vidro(), c.rodas(), c.portaAberta(), c.portaFaltando(), c.amassado(), c.extras(),
+				c.postura());
+		long gemeo = Objects.hash(c.tipo(), grupo(c.cor()), c.cor2() < 0 ? -1 : grupo(c.cor2()), c.ferrugem(), c.rodas(), c.postura(), c.amassado() != 0,
+				c.portaAberta() >= 0 || c.portaFaltando() >= 0, c.extras() & 0xFFFFFF);
+		long parecido = Objects.hash(c.tipo(), grupo(c.cor()), c.postura());
+		return new long[] {id, gemeo, parecido};
+	}
+
+	static final class Objects {
+		static long hash(Object... o) {
+			long h = 1469598103934665603L;
+			for (Object x : o) {
+				h = Povoados.mistura(h ^ (x == null ? 0 : x.hashCode()));
+			}
+			return h;
+		}
+	}
+
+	static double distancia(Map<Long, List<double[]>> grade, double x, double z) {
+		double melhor = Double.MAX_VALUE;
+		int cx = Math.floorDiv((int) Math.floor(x), 128);
+		int cz = Math.floorDiv((int) Math.floor(z), 128);
+		for (int i = -1; i <= 1; i++) {
+			for (int j = -1; j <= 1; j++) {
+				List<double[]> l = grade.get(((long) (cx + i) << 32) ^ ((cz + j) & 0xFFFFFFFFL));
+				if (l == null) {
+					continue;
+				}
+				for (double[] p : l) {
+					melhor = Math.min(melhor, Math.hypot(p[0] - x, p[1] - z));
+				}
+			}
+		}
+		return melhor;
+	}
+
+	@Test
+	void medirOsCarrosEm10Km() throws IOException {
+		StringBuilder out = new StringBuilder();
+		long t0 = System.nanoTime();
+		int n = 0;
+		List<int[]> porCaminhada = new ArrayList<>();
+		Map<String, Integer> tipos = new TreeMap<>();
+		Map<String, Integer> extras = new TreeMap<>();
+		Map<String, Integer> poses = new TreeMap<>();
+		Map<String, Integer> estados = new TreeMap<>();
+		Map<String, Integer> topGemeos = new TreeMap<>();
+		Map<String, Integer> pecas = new TreeMap<>();
+		int carrosTotal = 0;
+		double[] cenas = new double[1];
+		for (long sal : SAIS) {
+			Rodovias r = mundo(sal);
+			Povoados pv = r.povoados();
+			List<Povoado> inicios = new ArrayList<>();
+			for (int cx = MARGEM / Povoados.CELULA_VILA; cx < (LADO - MARGEM) / Povoados.CELULA_VILA; cx++) {
+				for (int cz = MARGEM / Povoados.CELULA_VILA; cz < (LADO - MARGEM) / Povoados.CELULA_VILA; cz++) {
+					Povoado no = pv.noDaCelula(cx, cz);
+					if (no != null && no.tipo() == Povoados.Tipo.VILA) {
+						inicios.add(no);
+					}
+				}
+			}
+			SplittableRandom q = new SplittableRandom(sal * 7777);
+			Collections.shuffle(inicios, new java.util.Random(sal));
+			int feitas = 0;
+			for (Povoado inicio : inicios) {
+				if (feitas >= CAMINHADAS) {
+					break;
+				}
+				List<double[]> pontos = andar(pv, inicio, q);
+				if (pontos == null) {
+					continue;
+				}
+				feitas++;
+				n++;
+				long t1 = System.nanoTime();
+				Map<Long, List<double[]>> grade = new HashMap<>();
+				Set<Long> chunks = new java.util.TreeSet<>();
+				for (double[] p : pontos) {
+					int x = (int) Math.floor(p[0]);
+					int z = (int) Math.floor(p[1]);
+					grade.computeIfAbsent(((long) Math.floorDiv(x, 128) << 32) ^ (Math.floorDiv(z, 128) & 0xFFFFFFFFL), k -> new ArrayList<>()).add(p);
+					for (int i = -VISTA; i <= VISTA; i += 16) {
+						for (int j = -VISTA; j <= VISTA; j += 16) {
+							chunks.add(((long) Math.floorDiv(x + i, 16) << 32) ^ (Math.floorDiv(z + j, 16) & 0xFFFFFFFFL));
+						}
+					}
+				}
+				Map<String, Carro> vistos = new HashMap<>();
+				int candidatas = 0;
+				Map<String, Integer> pecasAqui = new TreeMap<>();
+				for (long k : chunks) {
+					int x0 = (int) (k >> 32) * 16;
+					int z0 = (int) k * 16;
+					QuedasNaMetropole.NoChunk metro = QuedasNaMetropole.perto(r, x0, z0, x0 + 15, z0 + 15);
+					List<Carro> doChunk = Estacionar.veiculosDoChunk(r, x0, z0, metro).carros();
+					for (Carro c : doChunk) {
+						if (c.mestreX() >> 4 != x0 >> 4 || c.mestreZ() >> 4 != z0 >> 4) {
+							continue;
+						}
+						if (distancia(grade, c.x(), c.z()) <= VISTA) {
+							vistos.putIfAbsent(c.semente() + ":" + c.mestreX() + ":" + c.mestreZ(), c);
+						}
+					}
+					for (JuntoDosCarros.Solta s : JuntoDosCarros.candidatos(r, x0, z0, NaOficina.foraDasOficinas(r, x0, z0, doChunk))) {
+						Carro c = s.primeiro();
+						if (c.mestreX() >> 4 == x0 >> 4 && c.mestreZ() >> 4 == z0 >> 4 && distancia(grade, c.x(), c.z()) <= VISTA) {
+							candidatas++;
+							pecasAqui.merge(c.tipo().name(), 1, Integer::sum);
+						}
+					}
+				}
+				Map<Long, Integer>[] mult = new Map[3];
+				for (int k = 0; k < 3; k++) {
+					mult[k] = new HashMap<>();
+				}
+				Map<Long, Carro> exemplo = new HashMap<>();
+				int vivos = 0;
+				for (Carro c : vistos.values()) {
+					if (!c.tipo().categoria.daRua() && !c.tipo().militar()) {
+						continue;
+					}
+					vivos++;
+					long[] a = assinatura(c);
+					for (int k = 0; k < 3; k++) {
+						mult[k].merge(a[k], 1, Integer::sum);
+					}
+					exemplo.putIfAbsent(a[1], c);
+					tipos.merge(c.tipo().name(), 1, Integer::sum);
+					poses.merge(c.postura().name(), 1, Integer::sum);
+					estados.merge("rodas_" + c.rodas(), 1, Integer::sum);
+					estados.merge("vidro_" + c.vidro(), 1, Integer::sum);
+					estados.merge("ferrugem_" + c.ferrugem(), 1, Integer::sum);
+					estados.merge(c.amassado() != 0 ? "amassado" : "inteiro", 1, Integer::sum);
+					estados.merge(c.portaAberta() >= 0 ? "porta_aberta" : c.portaFaltando() >= 0 ? "porta_faltando" : "portas_fechadas", 1, Integer::sum);
+					estados.merge("cor_" + nomeDoGrupo(grupo(c.cor())), 1, Integer::sum);
+					if (c.fila() > 0) {
+						estados.merge("cena_em_fila (carros)", 1, Integer::sum);
+						cenas[0] += 1.0 / c.fila();
+					}
+					if (NoPoste.batidoNoPoste(c)) {
+						estados.merge("cena_batido_no_poste", 1, Integer::sum);
+					}
+					boolean duasRodas = c.tipo() == TipoDeCarro.MOTO || c.tipo() == TipoDeCarro.BICICLETA;
+					if (!duasRodas && !c.deRodas()) {
+						estados.merge("cena_virado (4 rodas ou mais)", 1, Integer::sum);
+					}
+					if (!duasRodas) {
+						estados.merge("quatro_rodas_ou_mais", 1, Integer::sum);
+					}
+					for (int i = 0; i < c.tipo().quantosExtras(); i++) {
+						extras.merge(c.tipo().name() + ":" + c.tipo().extra(i) + ((c.extras() >> i & 1) == 1 ? ":com" : ":sem"), 1, Integer::sum);
+					}
+				}
+				carrosTotal += vivos;
+				int[] linha = new int[10];
+				linha[0] = vivos;
+				for (int k = 0; k < 3; k++) {
+					linha[1 + k] = mult[k].size();
+					linha[4 + k] = mult[k].values().stream().mapToInt(Integer::intValue).max().orElse(0);
+				}
+				linha[7] = candidatas;
+				// o gêmeo mais repetido da caminhada
+				long melhor = 0;
+				int vezes = 0;
+				for (var e : mult[1].entrySet()) {
+					if (e.getValue() > vezes) {
+						vezes = e.getValue();
+						melhor = e.getKey();
+					}
+				}
+				Carro ex = exemplo.get(melhor);
+				if (ex != null) {
+					topGemeos.merge(ex.tipo() + " " + nomeDoGrupo(grupo(ex.cor())) + " ferrugem " + ex.ferrugem() + " rodas " + ex.rodas() + " " + ex.postura()
+							+ (ex.amassado() != 0 ? " amassado" : "") + " extras " + Integer.toBinaryString(ex.extras() & 0xFFFFFF) + " (x" + vezes + ")", 1, Integer::sum);
+				}
+				porCaminhada.add(linha);
+				for (var e : pecasAqui.entrySet()) {
+					pecas.merge(e.getKey(), e.getValue(), Integer::sum);
+				}
+				out.append(String.format(Locale.ROOT, "[caminhada] sal %d #%d: %d veiculos (da rua), distintos %d/%d/%d, maior %d/%d/%d, pecas candidatas %d, %.1f s%n", sal,
+						feitas, vivos, linha[1], linha[2], linha[3], linha[4], linha[5], linha[6], candidatas, (System.nanoTime() - t1) / 1e9));
+			}
+		}
+		out.append(String.format(Locale.ROOT, "%n[resumo] %d caminhadas de 10 km, %d veiculos, %.0f s%n", n, carrosTotal, (System.nanoTime() - t0) / 1e9));
+		double[] media = new double[8];
+		int[] maior = new int[8];
+		int[] comRep = new int[3];
+		for (int[] l : porCaminhada) {
+			for (int k = 0; k < 8; k++) {
+				media[k] += l[k] / (double) n;
+				maior[k] = Math.max(maior[k], l[k]);
+			}
+			for (int k = 0; k < 3; k++) {
+				comRep[k] += l[0] - l[1 + k] > 0 ? 1 : 0;
+			}
+		}
+		out.append(String.format(Locale.ROOT, "  por caminhada: veiculos %.1f (max %d); distintos idêntico %.1f, gêmeo %.1f, parecido %.1f; repetidos %.1f / %.1f / %.1f; "
+				+ "maior multiplicidade (max) %d / %d / %d; caminhadas com repeticao %d / %d / %d; pecas candidatas %.1f%n", media[0], maior[0], media[1], media[2], media[3],
+				media[0] - media[1], media[0] - media[2], media[0] - media[3], maior[4], maior[5], maior[6], comRep[0], comRep[1], comRep[2], media[7]));
+		double mm = 0;
+		for (int[] l : porCaminhada) {
+			mm += l[5] / (double) n;
+		}
+		out.append(String.format(Locale.ROOT, "  o gêmeo mais repetido de cada caminhada aparece, em média, %.1f vezes%n", mm));
+		out.append(String.format(Locale.ROOT, "  engarrafamentos (soma de 1/fila): %.1f no total, %.2f por 10 km%n", cenas[0], cenas[0] / n));
+		out.append("[tipos]\n");
+		final int total = carrosTotal;
+		tipos.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).forEach(e -> out.append(String.format(Locale.ROOT, "  %-20s %6d  %5.1f%%%n",
+				e.getKey(), e.getValue(), 100.0 * e.getValue() / total)));
+		out.append("[poses]\n");
+		poses.forEach((k, v) -> out.append(String.format(Locale.ROOT, "  %-20s %6d  %5.1f%%%n", k, v, 100.0 * v / total)));
+		out.append("[estados]\n");
+		estados.forEach((k, v) -> out.append(String.format(Locale.ROOT, "  %-20s %6d  %5.1f%%%n", k, v, 100.0 * v / total)));
+		out.append("[acessorios: com / (com + sem) de cada tipo]\n");
+		Map<String, int[]> ac = new TreeMap<>();
+		extras.forEach((k, v) -> {
+			String base = k.substring(0, k.lastIndexOf(':'));
+			int[] a = ac.computeIfAbsent(base, x -> new int[2]);
+			a[k.endsWith(":com") ? 0 : 1] += v;
+		});
+		ac.forEach((k, a) -> out.append(String.format(Locale.ROOT, "  %-34s %5d de %5d  %5.1f%%%n", k, a[0], a[0] + a[1], 100.0 * a[0] / Math.max(1, a[0] + a[1]))));
+		out.append("[o gêmeo mais repetido de cada caminhada: quantas caminhadas]\n");
+		topGemeos.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(25).forEach(e -> out.append("  ").append(e.getValue()).append("  ")
+				.append(e.getKey()).append('\n'));
+		out.append("[pecas soltas candidatas, por tipo, em todas as caminhadas]\n");
+		final int caminhadas = n;
+		pecas.forEach((k, v) -> out.append(String.format(Locale.ROOT, "  %-28s %6d  (%.1f por 10 km)%n", k, v, v / (double) caminhadas)));
+		String saida = System.getenv().getOrDefault("SONDA_SAIDA", System.getProperty("java.io.tmpdir"));
+		Path arquivo = Path.of(saida, "sonda-repeticao-carros.txt");
+		Files.writeString(arquivo, out.toString(), StandardCharsets.UTF_8);
+		System.out.println("[sonda] escrito em " + arquivo);
+	}
+}

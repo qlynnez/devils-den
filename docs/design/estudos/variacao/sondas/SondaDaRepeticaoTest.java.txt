@@ -1,0 +1,1002 @@
+package com.devilsden.ruinas.cidade;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.Bloqueios;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
+import com.devilsden.ruinas.estrada.QuedasDoMundo;
+import com.devilsden.ruinas.estrada.RelevoDeMentira;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.Sinalizacao;
+import com.devilsden.ruinas.industria.Industrias;
+import com.devilsden.ruinas.industria.IndustriasDoMundo;
+import com.devilsden.ruinas.industria.Obra;
+import com.devilsden.ruinas.industria.PlantaDaIndustria;
+import com.devilsden.ruinas.militar.Bases;
+import com.devilsden.ruinas.militar.BloqueiosMilitares;
+import com.devilsden.ruinas.militar.PlantaDaBase;
+import com.devilsden.ruinas.povoado.Aeroportos;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Pistas;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.presidio.PlantaDoPresidio;
+import com.devilsden.ruinas.presidio.Presidios;
+import com.devilsden.terra.vulcao.Vulcoes;
+
+/**
+ * SONDA TEMPORÁRIA (fase 0 da atualização de variação, 16/10/2026; o estudo da repetição): nos mundos de teste 11 e 22 (o Rodovias inteiro, no
+ * relevo calibrado pelo jogo, como o MundoDaBase), (1) o censo do mundo em círculos de 5 km de raio e (2) caminhadas de 10 km pelas rodovias a
+ * partir de vilas sorteadas, contando o que fica a até VISTA blocos do caminho (as raras, também a até VISTA_LONGE), com as assinaturas de
+ * desenho de cada estrutura (o desenho cru, antes do estrago). Só mede: não confere nada.
+ */
+class SondaDaRepeticaoTest {
+	static final long[] SAIS = {11, 22};
+	static final double[] PESOS = {25, 25, 25, 25};
+	static final int LADO = 98304;
+	static final int VISTA = 160;
+	static final int VISTA_LONGE = 512;
+	static final double CAMINHO = 10_000;
+	static final int CAMINHADAS = 30;
+	static final int MARGEM = 16_000;
+	static final double RAIO_DO_CIRCULO = 5_000;
+	static final Map<String, Familia> GLOBAL = new TreeMap<>();
+
+	static Ferrovias.Vulcoes vulcoes(long sal) {
+		return (x0, z0, x1, z1) -> {
+			List<double[]> c = new ArrayList<>();
+			for (int cx = (int) Math.floor(x0 / Vulcoes.CELULA); cx <= (int) Math.floor(x1 / Vulcoes.CELULA); cx++) {
+				for (int cz = (int) Math.floor(z0 / Vulcoes.CELULA); cz <= (int) Math.floor(z1 / Vulcoes.CELULA); cz++) {
+					Vulcoes.Centro v = Vulcoes.centroDaCelula(sal, cx, cz);
+					c.add(new double[] {v.x() + 0.5, v.z() + 0.5});
+				}
+			}
+			return c;
+		};
+	}
+
+	static Rodovias mundo(long sal) {
+		Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+		return new Rodovias(p, RelevoDeMentira::chao, vulcoes(sal), (x, z) -> PESOS, false);
+	}
+
+	// ======================================================================================== a caminhada
+	record Caminho(List<Trecho> trechos, List<double[]> pontos, List<Povoado> nos, double comprimento) {
+	}
+
+	static List<Trecho> saidas(Povoados pv, Povoado n) {
+		List<Trecho> l = new ArrayList<>();
+		for (Trecho t : pv.trechosPerto(n.x() - 2, n.z() - 2, n.x() + 2, n.z() + 2, 0)) {
+			if (t.rua() || t.ferrovia() || t.a().tipo() == Povoados.Tipo.CRUZAMENTO || t.b().tipo() == Povoados.Tipo.CRUZAMENTO) {
+				continue;
+			}
+			if (t.a().equals(n) || t.b().equals(n)) {
+				l.add(t);
+			}
+		}
+		l.sort(Comparator.comparingLong(Trecho::semente));
+		return l;
+	}
+
+	static Caminho andar(Povoados pv, Povoado inicio, SplittableRandom q) {
+		List<Trecho> usados = new ArrayList<>();
+		Set<Long> vistos = new HashSet<>();
+		List<double[]> pontos = new ArrayList<>();
+		List<Povoado> nos = new ArrayList<>();
+		nos.add(inicio);
+		Povoado aqui = inicio;
+		double feito = 0;
+		while (feito < CAMINHO) {
+			List<Trecho> s = saidas(pv, aqui);
+			s.removeIf(t -> vistos.contains(t.semente()));
+			if (s.isEmpty()) {
+				break;
+			}
+			Trecho t = s.get(q.nextInt(s.size()));
+			vistos.add(t.semente());
+			usados.add(t);
+			boolean ida = t.a().equals(aqui);
+			double l = t.comprimento();
+			double ate = Math.min(l, CAMINHO - feito);
+			for (double d = 0; d <= ate; d += 8) {
+				pontos.add(Povoados.pontoNaEstacao(t, ida ? d : l - d));
+			}
+			feito += ate;
+			aqui = ida ? t.b() : t.a();
+			if (ate < l) {
+				break;
+			}
+			nos.add(aqui);
+		}
+		return new Caminho(usados, pontos, nos, feito);
+	}
+
+	/** O que fica a até VISTA do caminho: a distância do retângulo ao ponto mais perto do caminho. */
+	static final class Vista {
+		static final int CEL = 128;
+		final List<double[]> pontos;
+		final Map<Long, List<double[]>> grade = new HashMap<>();
+		final Set<Long> ladrilhos = new TreeSet<>();
+		final Set<Long> ladrilhosLonge = new TreeSet<>();
+
+		Vista(List<double[]> pontos) {
+			this.pontos = pontos;
+			for (double[] p : pontos) {
+				this.grade.computeIfAbsent(chave(Math.floorDiv((int) Math.floor(p[0]), CEL), Math.floorDiv((int) Math.floor(p[1]), CEL)),
+						k -> new ArrayList<>()).add(p);
+				int tx = Math.floorDiv((int) Math.floor(p[0]), 256);
+				int tz = Math.floorDiv((int) Math.floor(p[1]), 256);
+				for (int i = -1; i <= 1; i++) {
+					for (int j = -1; j <= 1; j++) {
+						this.ladrilhos.add(chave(tx + i, tz + j));
+					}
+				}
+				for (int i = -3; i <= 3; i++) {
+					for (int j = -3; j <= 3; j++) {
+						this.ladrilhosLonge.add(chave(tx + i, tz + j));
+					}
+				}
+			}
+		}
+
+		static long chave(int a, int b) {
+			return ((long) a << 32) ^ (b & 0xFFFFFFFFL);
+		}
+
+		double distancia(double x0, double z0, double x1, double z1) {
+			double melhor = Double.MAX_VALUE;
+			int c0 = Math.floorDiv((int) Math.floor(x0) - VISTA, CEL);
+			int c1 = Math.floorDiv((int) Math.floor(x1) + VISTA, CEL);
+			int d0 = Math.floorDiv((int) Math.floor(z0) - VISTA, CEL);
+			int d1 = Math.floorDiv((int) Math.floor(z1) + VISTA, CEL);
+			for (int cx = c0; cx <= c1; cx++) {
+				for (int cz = d0; cz <= d1; cz++) {
+					List<double[]> l = this.grade.get(chave(cx, cz));
+					if (l == null) {
+						continue;
+					}
+					for (double[] p : l) {
+						double dx = Math.max(0, Math.max(x0 - p[0], p[0] - x1));
+						double dz = Math.max(0, Math.max(z0 - p[1], p[1] - z1));
+						melhor = Math.min(melhor, Math.hypot(dx, dz));
+					}
+				}
+			}
+			return melhor;
+		}
+
+		boolean ve(double x0, double z0, double x1, double z1) {
+			return this.distancia(x0, z0, x1, z1) <= VISTA;
+		}
+
+		boolean veCirculo(double x, double z, double raio) {
+			return this.distancia(x, z, x, z) <= VISTA + raio;
+		}
+
+		/** A distância sem a grade (para as raras, de longe: os pontos de 64 em 64). */
+		double distanciaLonge(double x0, double z0, double x1, double z1) {
+			double melhor = Double.MAX_VALUE;
+			for (int i = 0; i < this.pontos.size(); i += 8) {
+				double[] p = this.pontos.get(i);
+				double dx = Math.max(0, Math.max(x0 - p[0], p[0] - x1));
+				double dz = Math.max(0, Math.max(z0 - p[1], p[1] - z1));
+				melhor = Math.min(melhor, Math.hypot(dx, dz));
+			}
+			return melhor;
+		}
+
+		boolean veDeLonge(double x0, double z0, double x1, double z1) {
+			return this.distanciaLonge(x0, z0, x1, z1) <= VISTA_LONGE;
+		}
+	}
+
+	// ======================================================================================== as assinaturas
+	static long mix(long h, long v) {
+		return Povoados.mistura(h ^ (v * 0x9E3779B97F4A7C15L));
+	}
+
+	/** O prédio de frente para o norte, com o mesmo sorteio (o desenho cru sai sem girar). */
+	static Predio canonico(Predio p) {
+		boolean troca = p.frente() == Predio.Frente.LESTE || p.frente() == Predio.Frente.OESTE;
+		int w = troca ? p.profundidade() : p.largura();
+		int d = troca ? p.largura() : p.profundidade();
+		return new Predio(p.tipo(), 0, 0, w - 1, d - 1, p.andares(), p.piso(), p.estilo(), Predio.Frente.NORTE, p.estado(), p.semente());
+	}
+
+	/** A classe de uma peça para a fachada e a receita: sem rumo nem eixo (o vidro X e o Z são o mesmo vidro). */
+	static String classe(Peca pc) {
+		String n = pc.name();
+		if (n.startsWith("VIDRO_QUEBRADO")) {
+			return "VIDRO_QUEBRADO";
+		}
+		if (n.equals("VIDRO_X") || n.equals("VIDRO_Z")) {
+			return "VIDRO";
+		}
+		if (n.startsWith("GRADE_")) {
+			return "GRADE";
+		}
+		if (n.startsWith("TELHA_") && !n.equals("TELHA_LAJE")) {
+			return "TELHA";
+		}
+		if (n.startsWith("ESCADA_")) {
+			return "ESCADA";
+		}
+		if (n.startsWith("LAJE_VIGA")) {
+			return "LAJE";
+		}
+		if (n.startsWith("VIGA_")) {
+			return "VIGA";
+		}
+		return n;
+	}
+
+	/** A classe sem a cor nem o estado do vidro (a FORMA: o mesmo arranjo, outra pintura). */
+	static String semCor(String c) {
+		if (c.startsWith("PAINEL_")) {
+			return "PAINEL";
+		}
+		if (c.startsWith("TOLDO_")) {
+			return "TOLDO";
+		}
+		if (c.startsWith("LONA_")) {
+			return "LONA";
+		}
+		if (c.startsWith("VIDRO")) {
+			return "VIDRO";
+		}
+		if (c.equals("PAREDE_GASTA")) {
+			return "PAREDE";
+		}
+		return c;
+	}
+
+	/** As cinco assinaturas do desenho cru: idêntico, a mesma fachada, a mesma silhueta (de cima, normalizada), a mesma receita, a mesma forma. */
+	record Assinatura(long identico, long fachada, long silhueta, long receita, long forma) {
+	}
+
+	static int faixaDaAltura(int topo) {
+		return topo <= 0 ? 0 : topo <= 4 ? 1 : topo <= 8 ? 2 : topo <= 16 ? 3 : topo <= 32 ? 4 : 5;
+	}
+
+	/** A silhueta: o mapa de cima 6 x 6 (cada célula, a faixa da altura mais alta da região), do tipo, sem o tamanho, a cor e o material. */
+	static long silhueta(Predio p, Volume v) {
+		int[][] m = new int[6][6];
+		for (int z = 0; z < v.profundidade; z++) {
+			for (int x = 0; x < v.largura; x++) {
+				int topo = 0;
+				for (int y = v.altura - 1; y >= 1; y--) {
+					if (v.em(x, y, z).solida()) {
+						topo = y;
+						break;
+					}
+				}
+				int i = x * 6 / v.largura;
+				int j = z * 6 / v.profundidade;
+				m[i][j] = Math.max(m[i][j], faixaDaAltura(topo));
+			}
+		}
+		long h = mix(17, p.tipo().ordinal());
+		for (int[] l : m) {
+			for (int k : l) {
+				h = mix(h, k);
+			}
+		}
+		return h;
+	}
+
+	/** O arranjo do posto: o lado da loja (o totem fica do outro) e se tem a oficina (a chapa do teto dela). */
+	static String arranjoDoPosto(Volume v) {
+		boolean totemNaEsquerda = v.em(1, 2, 0) == Peca.PILAR;
+		boolean oficina = v.contar(Peca.CHAPA) > 0;
+		return (totemNaEsquerda ? "loja_a_direita" : "loja_a_esquerda") + (oficina ? "+oficina" : "");
+	}
+
+	static Volume desenho(Predio p) {
+		return Arquiteto.desenhoCru(canonico(p)).volume();
+	}
+
+	static Assinatura assinatura(Predio p) {
+		Volume v = desenho(p);
+		long h0 = mix(mix(mix(p.tipo().ordinal(), p.estilo().ordinal()), v.largura * 1000L + v.profundidade), v.altura);
+		Set<String> presentes = new TreeSet<>();
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					Peca pc = v.em(x, y, z);
+					h0 = mix(h0, pc.ordinal() * 4L + v.rumo(x, y, z));
+					if (pc.solida()) {
+						presentes.add(classe(pc));
+					}
+				}
+			}
+		}
+		long h1 = mix(mix(p.tipo().ordinal(), p.estilo().ordinal()), v.largura);
+		for (int y = 1; y < v.altura; y++) {
+			for (int x = 0; x < v.largura; x++) {
+				String k = "";
+				for (int z = 0; z < v.profundidade; z++) {
+					Peca pc = v.em(x, y, z);
+					if (pc.solida()) {
+						k = classe(pc);
+						break;
+					}
+				}
+				h1 = mix(h1, k.hashCode());
+			}
+		}
+		long h2 = mix(mix(mix(p.tipo().ordinal(), p.estilo().ordinal()), p.andares()), (v.largura / 4) * 100L + v.profundidade / 4);
+		long h3 = mix(mix(p.tipo().ordinal(), p.andares()), (v.largura / 4) * 100L + v.profundidade / 4);
+		Set<String> semCor = new TreeSet<>();
+		for (String s : presentes) {
+			h2 = mix(h2, s.hashCode());
+			semCor.add(semCor(s));
+		}
+		for (String s : semCor) {
+			h3 = mix(h3, s.hashCode());
+		}
+		return new Assinatura(h0, h1, silhueta(p, v), h2, h3);
+	}
+
+	static long hashDaObra(Obra.Pronta o) {
+		long h = mix(mix(o.lu(), o.la()), o.lv());
+		for (int v = 0; v < o.lv(); v++) {
+			for (int u = 0; u < o.lu(); u++) {
+				short[] c = o.coluna(u, v);
+				if (c == null) {
+					continue;
+				}
+				h = mix(h, u * 7919L + v);
+				for (short s : c) {
+					h = mix(h, s);
+				}
+			}
+		}
+		return h;
+	}
+
+	/** O kit de uma obra: quantas células de cada material (os que se reconhecem de longe). */
+	static String kitDaObra(Obra.Pronta o, Set<String> interessa) {
+		Map<String, Integer> n = new TreeMap<>();
+		for (int v = 0; v < o.lv(); v++) {
+			for (int u = 0; u < o.lu(); u++) {
+				short[] c = o.coluna(u, v);
+				if (c == null) {
+					continue;
+				}
+				for (int i = 0; i < c.length; i += 2) {
+					String m = Obra.material(c[i + 1]).name();
+					if (interessa.contains(m)) {
+						n.merge(m + (m.equals("LONA") ? "#" + (Obra.extra(c[i + 1]) & 1) : ""), 1, Integer::sum);
+					}
+				}
+			}
+		}
+		return n.toString();
+	}
+
+	// ======================================================================================== a contagem
+	/** Uma família de coisas vistas: as assinaturas (até 5 níveis) de cada exemplar. */
+	static final class Familia {
+		final List<long[]> exemplares = new ArrayList<>();
+
+		void por(long... niveis) {
+			this.exemplares.add(niveis);
+		}
+
+		int n() {
+			return this.exemplares.size();
+		}
+
+		int distintos(int k) {
+			Set<Long> s = new HashSet<>();
+			for (long[] e : this.exemplares) {
+				s.add(e[Math.min(k, e.length - 1)]);
+			}
+			return s.size();
+		}
+
+		int maior(int k) {
+			Map<Long, Integer> m = new HashMap<>();
+			int maior = 0;
+			for (long[] e : this.exemplares) {
+				maior = Math.max(maior, m.merge(e[Math.min(k, e.length - 1)], 1, Integer::sum));
+			}
+			return maior;
+		}
+
+		/** A parte dos exemplares que cai nas 'quantas' assinaturas mais comuns do nível k. */
+		double top(int k, int quantas) {
+			Map<Long, Integer> m = new HashMap<>();
+			for (long[] e : this.exemplares) {
+				m.merge(e[Math.min(k, e.length - 1)], 1, Integer::sum);
+			}
+			List<Integer> l = new ArrayList<>(m.values());
+			l.sort(Collections.reverseOrder());
+			int soma = 0;
+			for (int i = 0; i < Math.min(quantas, l.size()); i++) {
+				soma += l.get(i);
+			}
+			return this.exemplares.isEmpty() ? 0 : soma / (double) this.exemplares.size();
+		}
+	}
+
+	/** O que uma caminhada viu. */
+	static final class Visto {
+		final Map<String, Integer> contagem = new TreeMap<>();
+		final Map<String, Familia> familias = new TreeMap<>();
+		final Map<String, Integer> kits = new TreeMap<>();
+
+		void contar(String k, int n) {
+			this.contagem.merge(k, n, Integer::sum);
+		}
+
+		Familia familia(String k) {
+			return this.familias.computeIfAbsent(k, x -> new Familia());
+		}
+	}
+
+	static Visto ver(Rodovias r, IndustriasDoMundo ind, Caminho c) {
+		Visto visto = new Visto();
+		Vista vista = new Vista(c.pontos());
+		Map<Planta, Boolean> plantas = new IdentityHashMap<>();
+		Set<Long> predios = new HashSet<>();
+		Map<Long, PlantaDaBase> bases = new TreeMap<>();
+		Map<Long, PlantaDaIndustria> distritos = new TreeMap<>();
+		Map<Long, QuedasDoMundo.Queda> quedas = new TreeMap<>();
+		Map<String, Bloqueios.Bloqueio> policiais = new TreeMap<>();
+		Map<String, BloqueiosMilitares.Bloqueio> militares = new TreeMap<>();
+		Map<Sinalizacao, Boolean> sinais = new IdentityHashMap<>();
+		Map<Planta, Boolean> plantasLonge = new IdentityHashMap<>();
+		for (long k : vista.ladrilhosLonge) {
+			int x0 = (int) (k >> 32) * 256;
+			int z0 = (int) k * 256;
+			int x1 = x0 + 255;
+			int z1 = z0 + 255;
+			boolean perto = vista.ladrilhos.contains(k);
+			if (perto) {
+				for (Planta p : r.plantasPerto(x0, z0, x1, z1)) {
+					plantas.put(p, true);
+				}
+				for (Bloqueios.Bloqueio b : r.bloqueiosPerto(x0, z0, x1, z1)) {
+					policiais.put(b.t().semente() + ":" + b.estacao(), b);
+				}
+				for (Sinalizacao s : r.sinalizacoesPerto(x0, z0, x1, z1)) {
+					sinais.put(s, true);
+				}
+			}
+			for (PlantaDaBase b : r.bases().perto(x0, z0, x1, z1, 0)) {
+				bases.put(b.sitio().cidade().semente(), b);
+			}
+			for (PlantaDaIndustria d : ind.perto(x0, z0, x1, z1, 0)) {
+				distritos.put(d.sitio().cidade().semente(), d);
+			}
+			for (QuedasDoMundo.Queda q : r.quedas().perto(x0, z0, x1, z1, 0)) {
+				quedas.put(q.semente(), q);
+			}
+			for (BloqueiosMilitares.Bloqueio b : r.bases().bloqueiosPerto(x0, z0, x1, z1, 0)) {
+				militares.put(b.onde() + ":" + b.x() + ":" + b.z(), b);
+			}
+			for (var a : r.aeroportos().perto(x0, z0, x1, z1, 0)) {
+				plantasLonge.put(a, true);
+			}
+			for (var a : r.pistas().perto(x0, z0, x1, z1, 0)) {
+				plantasLonge.put(a, true);
+			}
+			for (var a : r.presidios().perto(x0, z0, x1, z1, 0)) {
+				plantasLonge.put(a, true);
+			}
+		}
+		// as raras, de perto (VISTA) e de longe (VISTA_LONGE), pela caixa dos prédios de cada planta
+		for (Planta p : plantasLonge.keySet()) {
+			int[] cx = caixa(p.predios());
+			String nome = p instanceof PlantaDoAeroporto a ? "aeroporto_" + a.sitio().classe() : p instanceof PlantaDaPista ? "pista_de_terra" : "presidio";
+			if (p instanceof PlantaDaPista pp) {
+				cx = pp.sitio().alcance();
+			}
+			if (p instanceof PlantaDoPresidio pr) {
+				Presidios.Sitio s = pr.sitio();
+				cx = new int[] {s.x0(), s.z0(), s.x1(), s.z1()};
+			}
+			if (cx == null) {
+				continue;
+			}
+			if (vista.ve(cx[0], cx[1], cx[2], cx[3])) {
+				visto.contar("rara:" + nome, 1);
+			}
+			if (vista.veDeLonge(cx[0], cx[1], cx[2], cx[3])) {
+				visto.contar("longe:" + nome, 1);
+				if (p instanceof PlantaDaPista pp) {
+					visto.familia("pista_de_terra").por(pp.sitio().arranjo().hashCode());
+				}
+			}
+		}
+		// os povoados do caminho
+		Set<Long> cidades = new HashSet<>();
+		for (Planta p : plantas.keySet()) {
+			String origem;
+			if (p instanceof PlantaDaVila v) {
+				origem = "vila";
+				if (vista.veCirculo(v.vila().x(), v.vila().z(), v.vila().raio()) && cidades.add(v.vila().semente())) {
+					visto.contar("povoado:vila", 1);
+					visto.kits.merge("vila:" + kit(v.predios()), 1, Integer::sum);
+					visto.familia("kit_da_vila").por(kit(v.predios()).hashCode(), kitSemComercio(v.predios()).hashCode());
+				}
+			} else if (p instanceof PlantaDaMetropole m) {
+				origem = "metropole";
+				Povoado mp = m.metropole();
+				if (vista.veCirculo(mp.x(), mp.z(), mp.raio()) && cidades.add(mp.semente())) {
+					visto.contar("povoado:metropole", 1);
+					if (m.queda() != null) {
+						visto.contar("rara:queda_na_metropole", 1);
+					}
+					if (m.metro() != null) {
+						visto.contar("metropole:com_metro", 1);
+					}
+					if (vista.veCirculo(mp.x(), mp.z(), PlantaDaMetropole.PRACA)) {
+						visto.contar("metropole:rotatoria_vista", 1);
+					}
+				}
+			} else if (p instanceof PlantaDaRodovia) {
+				origem = "rodovia";
+			} else if (p instanceof PlantaDaRuina rp) {
+				origem = "ruina";
+				Povoado ru = rp.ruina();
+				if (vista.veCirculo(ru.x(), ru.z(), ru.raio()) && cidades.add(ru.semente())) {
+					visto.contar("povoado:ruina", 1);
+				}
+			} else if (p instanceof PlantaDoAeroporto) {
+				origem = "aeroporto";
+			} else if (p instanceof PlantaDaPista) {
+				origem = "pista";
+			} else if (p instanceof PlantaDoPresidio) {
+				origem = "presidio";
+			} else if (p instanceof PlantaDoTerminal) {
+				origem = "terminal";
+			} else if (p instanceof PlantaDaEstacao) {
+				origem = "estacao";
+			} else {
+				origem = p.getClass().getSimpleName();
+			}
+			for (Predio q : p.predios()) {
+				if (!vista.ve(q.x0(), q.z0(), q.x1(), q.z1()) || !predios.add(q.semente())) {
+					continue;
+				}
+				String chave = q.tipo().name();
+				visto.contar("predio:" + chave, 1);
+				visto.contar("origem:" + origem + ":" + chave, 1);
+				if (q.tipo() == Tipo.ROTATORIA) {
+					visto.contar("rotatoria:" + Monumentos.centro(q), 1);
+					visto.familia("centro_da_rotatoria").por(Monumentos.centro(q).ordinal());
+					continue;
+				}
+				if (q.tipo() == Tipo.PRACA) {
+					continue;
+				}
+				Assinatura s = assinatura(q);
+				visto.familia(chave).por(s.identico(), s.fachada(), s.silhueta(), s.receita(), s.forma());
+				visto.familia("TODOS").por(s.identico(), s.fachada(), s.silhueta(), s.receita(), s.forma());
+				if (q.tipo() == Tipo.POSTO) {
+					String arr = arranjoDoPosto(desenho(q));
+					visto.contar("posto_arranjo:" + arr, 1);
+					visto.familia("arranjo_do_posto").por(arr.hashCode());
+				}
+			}
+		}
+		for (PlantaDaBase b : bases.values()) {
+			Bases.Sitio s = b.sitio();
+			if (vista.ve(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("rara:base_" + s.porte(), 1);
+			}
+			if (vista.veDeLonge(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("longe:base_" + s.porte(), 1);
+				Map<String, Integer> partes = new TreeMap<>();
+				for (var pa : b.desenho().partes()) {
+					partes.merge(pa.nome().replaceAll("[0-9_]+$", ""), 1, Integer::sum);
+				}
+				visto.familia("base").por(hashDaObra(b.desenho().obra()), (s.porte() + partes.toString()).hashCode());
+			}
+		}
+		for (PlantaDaIndustria d : distritos.values()) {
+			Industrias.Sitio s = d.sitio();
+			if (vista.ve(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("rara:distrito_industrial", 1);
+			}
+			if (vista.veDeLonge(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("longe:distrito_industrial", 1);
+				List<String> tipos = new ArrayList<>();
+				long h = 0;
+				for (PlantaDaIndustria.LoteNoMundo l : d.lotes()) {
+					tipos.add(l.tipo().name());
+					h = mix(h, hashDaObra(l.colocada().obra()));
+					visto.contar("lote_industrial:" + l.tipo(), 1);
+					visto.familia("lote_" + l.tipo()).por(hashDaObra(l.colocada().obra()));
+				}
+				Collections.sort(tipos);
+				visto.familia("distrito").por(h, tipos.toString().hashCode());
+			}
+		}
+		for (QuedasDoMundo.Queda q : quedas.values()) {
+			int[] cx = q.caixa();
+			if (vista.ve(cx[0], cx[1], cx[2], cx[3])) {
+				visto.contar("rara:queda_" + q.onde(), 1);
+			}
+			if (vista.veDeLonge(cx[0], cx[1], cx[2], cx[3])) {
+				visto.contar("longe:queda_" + q.onde(), 1);
+				visto.familia("queda").por((q.onde() + ":" + q.tipo() + ":" + q.porte()).hashCode());
+			}
+		}
+		Set<String> kitM = Set.of("LONA", "CATRE", "MESA_DOBRAVEL", "GALOES", "CAIXA_MILITAR", "VARAL", "SACOS_DE_AREIA");
+		for (Bloqueios.Bloqueio b : policiais.values()) {
+			if (!vista.ve(b.x(), b.z(), b.x(), b.z())) {
+				continue;
+			}
+			visto.contar("bloqueio:policial", 1);
+			Map<String, Integer> n = new TreeMap<>();
+			for (Sinalizacao.Bloco k : b.blocos()) {
+				n.merge(k.coisa().name(), 1, Integer::sum);
+			}
+			Map<String, Integer> pap = new TreeMap<>();
+			for (Bloqueios.Veiculo v : b.veiculos()) {
+				pap.merge(v.papel().name(), 1, Integer::sum);
+			}
+			visto.contar("bloqueio_policial_arranjo:" + b.arranjo(), 1);
+			visto.familia("bloqueio_policial").por((b.arranjo() + pap.toString() + n).hashCode(), (b.arranjo() + pap.toString()).hashCode(),
+					b.arranjo().ordinal());
+		}
+		for (BloqueiosMilitares.Bloqueio b : militares.values()) {
+			int[] cx = b.caixa();
+			if (!vista.veDeLonge(cx[0], cx[1], cx[2], cx[3])) {
+				continue;
+			}
+			if (vista.ve(cx[0], cx[1], cx[2], cx[3])) {
+				visto.contar("bloqueio:militar_" + b.onde(), 1);
+			}
+			visto.contar("longe:bloqueio_militar_" + b.onde(), 1);
+			Map<String, Integer> tipos = new TreeMap<>();
+			for (BloqueiosMilitares.Veiculo v : b.veiculos()) {
+				tipos.merge(v.civil() ? "CIVIL" : v.tipo(), 1, Integer::sum);
+			}
+			long hAc = 0;
+			for (PlantaDaIndustria.Colocada a : b.acampamentos()) {
+				hAc = mix(hAc, hashDaObra(a.obra()));
+				visto.familia("acampamento").por(hashDaObra(a.obra()), kitDaObra(a.obra(), Set.of("LONA")).hashCode());
+				visto.contar("acampamento_kit:" + kitDaObra(a.obra(), kitM), 1);
+			}
+			Map<String, Integer> semFila = new TreeMap<>(tipos);
+			semFila.remove("CIVIL");
+			visto.contar("bloqueio_militar_forma:" + semFila + ":acamp" + b.acampamentos().size(), 1);
+			visto.familia("bloqueio_militar").por(mix(hAc, tipos.toString().hashCode()), (semFila + ":" + b.acampamentos().size()).hashCode());
+		}
+		Map<Object, Boolean> objetos = new IdentityHashMap<>();
+		for (Sinalizacao s : sinais.keySet()) {
+			for (Sinalizacao.Objeto o : s.objetos()) {
+				if (vista.ve(o.x(), o.z(), o.x(), o.z()) && objetos.put(o, true) == null) {
+					visto.contar("rua:" + o.tipo(), 1);
+					visto.contar("rua_estado:" + o.tipo() + ":" + o.estado(), 1);
+				}
+			}
+		}
+		for (Trecho t : c.trechos()) {
+			for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, r.desgaste())) {
+				if (vista.distancia(p.x(), p.z(), p.x(), p.z()) <= 8) {
+					visto.contar("poste:" + p.estado(), 1);
+				}
+			}
+		}
+		return visto;
+	}
+
+	static int[] caixa(List<Predio> predios) {
+		if (predios.isEmpty()) {
+			return null;
+		}
+		int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+		for (Predio p : predios) {
+			c[0] = Math.min(c[0], p.x0());
+			c[1] = Math.min(c[1], p.z0());
+			c[2] = Math.max(c[2], p.x1());
+			c[3] = Math.max(c[3], p.z1());
+		}
+		return c;
+	}
+
+	static final Set<Tipo> MARCOS = Set.of(Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS,
+			Tipo.GALPAO, Tipo.BANCO, Tipo.OFICINA, Tipo.FEIRA);
+
+	/** O kit de estabelecimentos grandes da vila (o que a vila tem de marco). */
+	static String kit(List<Predio> predios) {
+		Map<String, Integer> n = new TreeMap<>();
+		for (Predio p : predios) {
+			if (MARCOS.contains(p.tipo())) {
+				n.merge(p.tipo().name(), 1, Integer::sum);
+			}
+		}
+		return n.toString();
+	}
+
+	/** O kit só com os grandes de quarteirão (sem o banco, a oficina e a feira do comércio de 16/10/2026). */
+	static String kitSemComercio(List<Predio> predios) {
+		Map<String, Integer> n = new TreeMap<>();
+		for (Predio p : predios) {
+			if (MARCOS.contains(p.tipo()) && p.tipo() != Tipo.BANCO && p.tipo() != Tipo.OFICINA && p.tipo() != Tipo.FEIRA) {
+				n.merge(p.tipo().name(), 1, Integer::sum);
+			}
+		}
+		return n.toString();
+	}
+
+	// ======================================================================================== o censo do mundo
+	static void ponto(Map<String, List<double[]>> pontos, String k, double x, double z) {
+		pontos.computeIfAbsent(k, c -> new ArrayList<>()).add(new double[] {x, z});
+	}
+
+	static void censo(Rodovias r, IndustriasDoMundo ind, long sal, StringBuilder out) {
+		long t0 = System.nanoTime();
+		Povoados pv = r.povoados();
+		Map<String, List<double[]>> pontos = new TreeMap<>();
+		int celulasM = LADO / Povoados.CELULA_METROPOLE;
+		for (int cx = 0; cx < celulasM; cx++) {
+			for (int cz = 0; cz < celulasM; cz++) {
+				Povoado m = pv.metropoleDaCelula(cx, cz);
+				if (m == null) {
+					continue;
+				}
+				ponto(pontos, "metropole", m.x(), m.z());
+				Bases.Sitio b = r.bases().bases().sitio(m);
+				if (b != null) {
+					ponto(pontos, "base_" + b.porte(), (b.x0() + b.x1()) / 2.0, (b.z0() + b.z1()) / 2.0);
+					ponto(pontos, "base", (b.x0() + b.x1()) / 2.0, (b.z0() + b.z1()) / 2.0);
+					PlantaDaBase pb = r.bases().planta(m);
+					if (pb != null && pb.bloqueio() != null) {
+						ponto(pontos, "bloqueio_militar_base", pb.bloqueio().x(), pb.bloqueio().z());
+					}
+				}
+				Industrias.Sitio d = ind.industrias().sitio(m);
+				if (d != null) {
+					ponto(pontos, "distrito_industrial", (d.x0() + d.x1()) / 2.0, (d.z0() + d.z1()) / 2.0);
+				}
+				Presidios.Sitio pr = r.presidios().presidios().sitio(m);
+				if (pr != null) {
+					ponto(pontos, "presidio", (pr.x0() + pr.x1()) / 2.0, (pr.z0() + pr.z1()) / 2.0);
+				}
+				Aeroportos.Sitio a = r.aeroportos().aeroportos().sitio(m);
+				if (a != null) {
+					ponto(pontos, "aeroporto_" + a.classe(), a.cx(), a.cz());
+					ponto(pontos, "aeroporto", a.cx(), a.cz());
+				}
+				Pistas.Sitio ps = r.pistas().pistas().sitio(m);
+				if (ps != null) {
+					int[] al = ps.alcance();
+					ponto(pontos, "pista_de_terra", (al[0] + al[2]) / 2.0, (al[1] + al[3]) / 2.0);
+				}
+				for (BloqueiosMilitares.Bloqueio bm : r.bases().bloqueios(m).lista()) {
+					ponto(pontos, "bloqueio_militar_entrada", bm.x(), bm.z());
+				}
+				PlantaDaMetropole pm = r.plantaDaMetropole(m);
+				if (pm.queda() != null) {
+					ponto(pontos, "queda_na_metropole", m.x(), m.z());
+				}
+				for (Bloqueios.Bloqueio bp : r.bloqueios(m).lista()) {
+					ponto(pontos, "bloqueio_policial", bp.x(), bp.z());
+				}
+				for (Predio q : pm.predios()) {
+					if (q.tipo() == Tipo.BANCO || q.tipo() == Tipo.OFICINA || q.tipo() == Tipo.FEIRA) {
+						ponto(pontos, q.tipo().name().toLowerCase(Locale.ROOT), (q.x0() + q.x1()) / 2.0, (q.z0() + q.z1()) / 2.0);
+					}
+				}
+			}
+		}
+		int celulasV = LADO / Povoados.CELULA_VILA;
+		for (int cx = 0; cx < celulasV; cx++) {
+			for (int cz = 0; cz < celulasV; cz++) {
+				Povoado v = pv.noDaCelula(cx, cz);
+				if (v == null || v.tipo() != Povoados.Tipo.VILA) {
+					continue;
+				}
+				ponto(pontos, "vila", v.x(), v.z());
+				Pistas.Sitio ps = r.pistas().pistas().sitio(v);
+				if (ps != null) {
+					int[] al = ps.alcance();
+					ponto(pontos, "pista_de_terra", (al[0] + al[2]) / 2.0, (al[1] + al[3]) / 2.0);
+				}
+				for (Bloqueios.Bloqueio bp : r.bloqueios(v).lista()) {
+					ponto(pontos, "bloqueio_policial", bp.x(), bp.z());
+				}
+				for (Predio q : r.planta(v).predios()) {
+					if (q.tipo() == Tipo.BANCO || q.tipo() == Tipo.OFICINA || q.tipo() == Tipo.FEIRA) {
+						ponto(pontos, q.tipo().name().toLowerCase(Locale.ROOT), (q.x0() + q.x1()) / 2.0, (q.z0() + q.z1()) / 2.0);
+					}
+				}
+			}
+		}
+		int celulasR = LADO / Povoados.CELULA_RUINA;
+		for (int cx = 0; cx < celulasR; cx++) {
+			for (int cz = 0; cz < celulasR; cz++) {
+				Povoado ru = pv.ruinaDaCelula(cx, cz);
+				if (ru == null) {
+					continue;
+				}
+				ponto(pontos, "ruina", ru.x(), ru.z());
+				for (Predio q : r.plantaDaRuina(ru).predios()) {
+					if (q.tipo().estabelecimento()) {
+						ponto(pontos, "estabelecimento_solto", ru.x(), ru.z());
+					}
+				}
+			}
+		}
+		for (Trecho t : pv.trechosPerto(0, 0, LADO, LADO, 0)) {
+			if (t.rua() || t.ferrovia()) {
+				continue;
+			}
+			for (double s = 500; s < t.comprimento(); s += 1000) {
+				double[] p = Povoados.pontoNaEstacao(t, s);
+				ponto(pontos, "km_de_rodovia", p[0], p[1]);
+			}
+			for (Predio q : r.plantaDaRodovia(t).predios()) {
+				ponto(pontos, "posto", (q.x0() + q.x1()) / 2.0, (q.z0() + q.z1()) / 2.0);
+			}
+		}
+		for (QuedasDoMundo.Queda q : r.quedas().perto(0, 0, LADO, LADO, 0)) {
+			int[] cx = q.caixa();
+			ponto(pontos, "queda_" + q.onde(), (cx[0] + cx[2]) / 2.0, (cx[1] + cx[3]) / 2.0);
+			ponto(pontos, "queda_fora", (cx[0] + cx[2]) / 2.0, (cx[1] + cx[3]) / 2.0);
+		}
+		out.append(String.format(Locale.ROOT, "%n[censo] mundo %d (%d x %d km), %.0f s%n", sal, LADO / 1000, LADO / 1000, (System.nanoTime() - t0) / 1e9));
+		// os círculos de 5 km: centros de 5 em 5 km, inteiros dentro do mundo
+		List<double[]> centros = new ArrayList<>();
+		for (double x = 8000; x <= LADO - 8000; x += 5000) {
+			for (double z = 8000; z <= LADO - 8000; z += 5000) {
+				centros.add(new double[] {x, z});
+			}
+		}
+		out.append(String.format(Locale.ROOT, "  %d circulos de raio %.0f (%.1f km2): total no mundo | por circulo: media p10 mediana p90 max | %% com >=1, >=2%n",
+				centros.size(), RAIO_DO_CIRCULO, Math.PI * 25));
+		for (var e : pontos.entrySet()) {
+			List<double[]> l = e.getValue();
+			int[] n = new int[centros.size()];
+			for (int i = 0; i < centros.size(); i++) {
+				double[] c = centros.get(i);
+				for (double[] p : l) {
+					if (Math.hypot(p[0] - c[0], p[1] - c[1]) <= RAIO_DO_CIRCULO) {
+						n[i]++;
+					}
+				}
+			}
+			int[] o = n.clone();
+			java.util.Arrays.sort(o);
+			double media = java.util.Arrays.stream(n).average().orElse(0);
+			long um = java.util.Arrays.stream(n).filter(k -> k >= 1).count();
+			long dois = java.util.Arrays.stream(n).filter(k -> k >= 2).count();
+			out.append(String.format(Locale.ROOT, "  %-28s total %6d | %7.2f %4d %4d %4d %4d | %5.1f%% %5.1f%%%n", e.getKey(), l.size(), media, o[o.length / 10],
+					o[o.length / 2], o[o.length * 9 / 10], o[o.length - 1], 100.0 * um / n.length, 100.0 * dois / n.length));
+		}
+	}
+
+	// ======================================================================================== o teste
+	@Test
+	void medirARepeticaoEm10Km() throws IOException {
+		StringBuilder out = new StringBuilder();
+		long t0 = System.nanoTime();
+		Map<String, List<Integer>> contagens = new TreeMap<>();
+		Map<String, List<int[]>> familias = new TreeMap<>();
+		Map<String, Integer> kits = new TreeMap<>();
+		int n = 0;
+		double km = 0;
+		for (long sal : SAIS) {
+			Rodovias r = mundo(sal);
+			IndustriasDoMundo ind = IndustriasDoMundo.de(r, vulcoes(sal));
+			Povoados pv = r.povoados();
+			List<Povoado> inicios = new ArrayList<>();
+			for (int cx = MARGEM / Povoados.CELULA_VILA; cx < (LADO - MARGEM) / Povoados.CELULA_VILA; cx++) {
+				for (int cz = MARGEM / Povoados.CELULA_VILA; cz < (LADO - MARGEM) / Povoados.CELULA_VILA; cz++) {
+					Povoado no = pv.noDaCelula(cx, cz);
+					if (no != null && no.tipo() == Povoados.Tipo.VILA) {
+						inicios.add(no);
+					}
+				}
+			}
+			SplittableRandom q = new SplittableRandom(sal * 7777);
+			Collections.shuffle(inicios, new java.util.Random(sal));
+			int feitas = 0;
+			for (Povoado inicio : inicios) {
+				if (feitas >= CAMINHADAS) {
+					break;
+				}
+				Caminho c = andar(pv, inicio, q);
+				if (c.comprimento() < CAMINHO * 0.95) {
+					continue;
+				}
+				feitas++;
+				n++;
+				km += c.comprimento() / 1000;
+				long t1 = System.nanoTime();
+				Visto v = ver(r, ind, c);
+				StringBuilder linha = new StringBuilder();
+				linha.append(String.format(Locale.ROOT, "[caminhada] sal %d #%d de %s: %.1f km, %d trechos, %d nos, %.1f s%n", sal, feitas, inicio,
+						c.comprimento() / 1000, c.trechos().size(), c.nos().size(), (System.nanoTime() - t1) / 1e9));
+				for (var e : v.contagem.entrySet()) {
+					contagens.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(e.getValue());
+				}
+				for (var e : v.familias.entrySet()) {
+					Familia f = e.getValue();
+					int[] a = new int[11];
+					a[0] = f.n();
+					for (int k = 0; k < 5; k++) {
+						a[1 + k] = f.distintos(k);
+						a[6 + k] = f.maior(k);
+					}
+					familias.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(a);
+					GLOBAL.computeIfAbsent(e.getKey(), k -> new Familia()).exemplares.addAll(f.exemplares);
+				}
+				for (var e : v.kits.entrySet()) {
+					kits.merge(e.getKey(), e.getValue(), Integer::sum);
+				}
+				linha.append("  ").append(v.contagem).append('\n');
+				out.append(linha);
+			}
+			censo(r, ind, sal, out);
+		}
+		out.append(String.format(Locale.ROOT, "%n[resumo] %d caminhadas, %.0f km, %.0f s%n", n, km, (System.nanoTime() - t0) / 1e9));
+		out.append("[contagens por caminhada: soma, media, min, max, caminhadas com]\n");
+		for (var e : contagens.entrySet()) {
+			List<Integer> l = e.getValue();
+			int soma = l.stream().mapToInt(Integer::intValue).sum();
+			int min = l.size() < n ? 0 : l.stream().mapToInt(Integer::intValue).min().orElse(0);
+			int max = l.stream().mapToInt(Integer::intValue).max().orElse(0);
+			out.append(String.format(Locale.ROOT, "  %-60s soma %6d  media %8.2f  min %4d  max %5d  em %d de %d%n", e.getKey(), soma, soma / (double) n, min,
+					max, l.size(), n));
+		}
+		out.append("[familias: por caminhada, n medio; repetidos medios (n - distintos) nos niveis identico/fachada/silhueta/receita/forma; maior multiplicidade vista; caminhadas com repeticao]\n");
+		for (var e : familias.entrySet()) {
+			List<int[]> l = e.getValue();
+			double nn = 0;
+			double[] rep = new double[5];
+			int[] maior = new int[5];
+			int[] com = new int[5];
+			for (int[] a : l) {
+				nn += a[0];
+				for (int k = 0; k < 5; k++) {
+					rep[k] += a[0] - a[1 + k];
+					maior[k] = Math.max(maior[k], a[6 + k]);
+					com[k] += a[0] - a[1 + k] > 0 ? 1 : 0;
+				}
+			}
+			out.append(String.format(Locale.ROOT, "  %-22s n %7.2f | rep %6.2f %6.2f %6.2f %6.2f %6.2f | maior %3d %3d %3d %3d %3d | com %3d %3d %3d %3d %3d (de %d)%n",
+					e.getKey(), nn / n, rep[0] / n, rep[1] / n, rep[2] / n, rep[3] / n, rep[4] / n, maior[0], maior[1], maior[2], maior[3], maior[4], com[0], com[1],
+					com[2], com[3], com[4], l.size()));
+		}
+		out.append("[o acervo: todas as caminhadas juntas: exemplares, distintos por nivel, a parte dos 5 mais comuns na silhueta e na forma]\n");
+		for (var e : GLOBAL.entrySet()) {
+			Familia f = e.getValue();
+			out.append(String.format(Locale.ROOT, "  %-22s n %6d | distintos %6d %6d %6d %6d %6d | top5 silhueta %5.1f%% forma %5.1f%%%n", e.getKey(), f.n(),
+					f.distintos(0), f.distintos(1), f.distintos(2), f.distintos(3), f.distintos(4), 100 * f.top(2, 5), 100 * f.top(4, 5)));
+		}
+		out.append("[kits das vilas vistas]\n");
+		kits.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).forEach(e -> out.append("  ").append(e.getValue()).append("  ")
+				.append(e.getKey()).append('\n'));
+		String saida = System.getenv().getOrDefault("SONDA_SAIDA", System.getProperty("java.io.tmpdir"));
+		Path arquivo = Path.of(saida, "sonda-repeticao-estruturas.txt");
+		Files.writeString(arquivo, out.toString(), StandardCharsets.UTF_8);
+		System.out.println("[sonda] escrito em " + arquivo);
+	}
+}

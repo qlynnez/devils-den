@@ -1,6 +1,6 @@
 # A atualização de variação: a porta da pasta (16/10/2026)
 
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "A atualização de variação (pedido do dono, 16/10/2026)". As palavras dele
 valem mais que qualquer resumo desta pasta. O objetivo mestre: "nunca ver a mesma situação, cidade ou estrutura duas vezes andando mais de
@@ -41,8 +41,8 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
 | `estudo-veiculos.md` | a roda, as peças "pretas", as peças novas, as variações raras, o caminhão de lixo, a integração | feito |
 | `estudo-rua-e-energia.md` | o lixo nas ruas, as lixeiras e as caçambas, o aterro sanitário (o dado real do SNIS), os postes com fio, as subestações, a alta tensão | feito |
 | `estudo-vidro-e-decoracao.md` | o vidro que racha no ponto do golpe; a decoração parte 2 (os 62 itens, as capacidades, as cenas raras) | feito |
-| `estudo-repeticao.md` | a repetição medida em 600 km de caminhada, o medidor proposto, o orçamento de saturação | **feito, mas fora desta pasta**: está no worktree `.claude/worktrees/wf_e0e24b42-82b-4/docs/design/estudos/variacao/` (o harness bloqueou a escrita aqui); o integrador o copia no 1R |
-| `sondas/*.java.txt` | as três sondas da repetição, base do medidor da 2P | **a copiar no 1R**, do mesmo worktree (`mods/ruinas/src/test/java/com/devilsden/ruinas/cidade/SondaDaRepeticaoTest.java`, `mods/carros/src/test/java/com/devilsden/carros/SondaDosCarrosTest.java`, `mods/decoracao/src/test/java/com/devilsden/decoracao/SondaDosComodosTest.java`; 1.738 linhas, sem commit) |
+| `estudo-repeticao.md` | a repetição medida em 600 km de caminhada, o medidor proposto, o orçamento de saturação | feito (copiado do worktree `wf_e0e24b42-82b-4` para esta pasta em 16/10/2026, no commit da fase 0) |
+| `sondas/*.java.txt` | as três sondas da repetição, base do medidor da 2P | **copiadas no 1R** (16/10/2026), do mesmo worktree, iguais byte a byte, com a extensão `.java.txt` (fora do build): `SondaDaRepeticaoTest` (das Ruínas), `SondaDosCarrosTest` (do Carros) e `SondaDosComodosTest` (da decoração); 1.738 linhas. Para rodar uma, ela volta para o `src/test/java` do mod dela, no pacote de origem |
 | `critica.md` | a crítica adversária do plano, conferida no código do main em `f84cd3d`: 14 obrigatórios (aplicados no plano) e 16 sugestões | feito |
 | `auditoria.md` | o relatório da autoauditoria | onda 2 |
 
@@ -53,13 +53,16 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
   pronto para a onda 1** depois dos três passos abaixo.
 - **Antes da onda 1 (o integrador):**
   1. copiar o `estudo-repeticao.md` e as três sondas do worktree `wf_e0e24b42-82b-4` **antes de limpá-lo** (sem isso, o medidor da onda 2
-     perde a base, e a 1L mede o aterro por caminhada com a caminhada delas: crítica, ponto 9);
+     perde a base, e a 1L mede o aterro por caminhada com a caminhada delas: crítica, ponto 9). **Feito** (16/10/2026: o estudo no commit
+     da fase 0, as sondas no 1R);
   2. levar ao dono as 17 perguntas do `plano.md` §13.1 (cada uma tem um padrão; nada para esperando a resposta) e registrar as respostas
      no `docs/design/01-capitulo-1-ambientacao.md` e na memória. A crítica mudou três padrões: o aterro regional, só nas metrópoles (pergunta
      7), a subestação da vila em 6 formas ou mais (pergunta 5) e a régua de cada variação rara (pergunta 4); e o custo para o dono é o da
      §12 com a crítica (o alvo ~12,8 M; somando as faixas, até 15,6 M; o teto por frente segura os 14 M aprovados);
   3. fazer o commit de reserva (o 1R, `plano.md` §4, com os pontos 4 e 6 da crítica: o cliente no `src/client/java` e o
-     `RodoviasDeAntesTest` dividido sabendo que a 1E muda também a das peças) e escrever o hash aqui embaixo.
+     `RodoviasDeAntesTest` dividido sabendo que a 1E muda também a das peças) e escrever o hash aqui embaixo. **Feito** (o código e as
+     digitais em 16/10/2026; o build inteiro e o commit em 17/10/2026, logo depois da meia-noite: o hash na linha "A base da onda 1"; as
+     três digitais novas do `RodoviasDeAntesTest`, juntas, dão a de antes).
 - **Durante a onda 1:** no máximo 2 builds inteiros ao mesmo tempo, e a regra dos 13 testes de tempo (`plano.md` §2.3; crítica, ponto 13);
   o gasto de cada frente somado ao fim dela contra o teto (o topo da faixa; `plano.md` §12; crítica, ponto 14).
 - **A base da onda 1** (o hash do 1R): _a preencher pelo integrador_.

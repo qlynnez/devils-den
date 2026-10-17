@@ -50,6 +50,10 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosMilitares.iniciar();
 		// o comércio das cidades (a ressalva 5 do dono, 16/10/2026): o banco, a oficina e a feira
 		BlocosDoComercio.iniciar();
+		// a atualização de variação (o commit de reserva, 16/10/2026): a coleta do lixo e o aterro sanitário (a frente 1L) e a energia (a 1E)
+		BlocosDaColeta.iniciar();
+		BlocosDoAterroSanitario.iniciar();
+		BlocosDaEnergia.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);
@@ -67,6 +71,11 @@ public class DevilsDenRuinas implements ModInitializer {
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.militar.BasesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		// e o dos presídios fora das cidades (16/10/2026), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.presidio.PresidiosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		// e os da atualização de variação (o commit de reserva, 16/10/2026), do mesmo jeito: os aterros sanitários (a frente 1L), as
+		// subestações das cidades e o pé das torres das linhas de alta tensão (a 1E)
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.SubestacoesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.LinhasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

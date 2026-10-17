@@ -252,6 +252,18 @@ public final class ObrasDaIndustria {
 			case CAIXA_MILITAR -> virado(com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR, c.rumo(dir));
 			case VARAL -> virado(com.devilsden.ruinas.BlocosMilitares.VARAL, c.rumo(dir));
 			case LIXO_DE_ACAMPAMENTO -> virado(com.devilsden.ruinas.BlocosMilitares.LIXO_DE_ACAMPAMENTO, c.rumo(dir));
+			// o aterro sanitário (a atualização de variação, o bloco da 1L; o commit de reserva, 16/10/2026): provisório: a frente troca
+			case LIXO_COMPACTADO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case MANTA -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case LODO_SECO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case FARDO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case TAMPA_DE_DRENO -> BlocosRuinas.CONCRETO.defaultBlockState();
+			// ---- a divisa entre o bloco da 1L e o da 1E (o commit de reserva da atualização de variação, 16/10/2026): nenhuma frente edita
+			// estas três linhas, para o git juntar o ramo da 1L e o da 1E sem conflito (o plano da variação, §7.1, as três exceções); cada
+			// frente mexe só nas linhas do bloco dela ----
+			// a energia (a atualização de variação, o bloco da 1E; o commit de reserva, 16/10/2026): provisório: a frente troca
+			case VIGA_DIAGONAL -> BlocosRuinas.VIGA_DE_METAL.defaultBlockState();
+			case PONTA_DA_TORRE -> BlocosRuinas.VIGA_DE_METAL.defaultBlockState();
 		};
 	}
 

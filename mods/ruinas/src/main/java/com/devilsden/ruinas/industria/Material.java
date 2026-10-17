@@ -47,7 +47,24 @@ public enum Material {
 	 * acampamento (virados).
 	 */
 	LONA(Jeito.VIRADO, false), VARA(Jeito.EIXO, false), CATRE(Jeito.VIRADO, false), MESA_DOBRAVEL(Jeito.VIRADO, false), GALOES(Jeito.VIRADO, false),
-	CAIXA_MILITAR(Jeito.VIRADO, false), VARAL(Jeito.VIRADO, false), LIXO_DE_ACAMPAMENTO(Jeito.VIRADO, false);
+	CAIXA_MILITAR(Jeito.VIRADO, false), VARAL(Jeito.VIRADO, false), LIXO_DE_ACAMPAMENTO(Jeito.VIRADO, false),
+	/**
+	 * O ATERRO SANITÁRIO (a atualização de variação, o bloco da frente 1L; reservado no commit de reserva, 16/10/2026, o plano da variação
+	 * §4 item 3 e §9.2; no fim do enum: o código das células de antes não muda): o lixo compactado do maciço, a manta da lagoa seca, o lodo
+	 * seco rachado, o fardo de reciclável (virado) e a tampa do dreno de gás. Nenhuma obra os usa ainda; o bloco do jogo de cada um é
+	 * provisório na ObrasDaIndustria.estado (a 1L troca). A 1L mexe só nas linhas deste bloco (o Jeito e o cheio também, se precisar).
+	 */
+	LIXO_COMPACTADO(Jeito.SIMPLES, true), MANTA(Jeito.SIMPLES, false), LODO_SECO(Jeito.SIMPLES, true), FARDO(Jeito.VIRADO, true),
+	TAMPA_DE_DRENO(Jeito.SIMPLES, false),
+	// ---- a divisa entre o bloco da 1L e o da 1E (o commit de reserva da atualização de variação, 16/10/2026): nenhuma frente edita estas
+	// três linhas, para o git juntar o ramo da 1L e o da 1E sem conflito (o plano da variação, §7.1, as três exceções); cada frente mexe só
+	// nas linhas do bloco dela ----
+	/**
+	 * A ENERGIA (a atualização de variação, o bloco da frente 1E; reservado no commit de reserva, 16/10/2026, o plano da variação §4 item 3
+	 * e §9.2): a viga diagonal da torre de alta tensão (virada) e a ponta da torre. Nenhuma obra os usa ainda; o bloco do jogo de cada um é
+	 * provisório na ObrasDaIndustria.estado (a 1E troca). A 1E mexe só nas linhas deste bloco (o Jeito e o cheio também, se precisar).
+	 */
+	VIGA_DIAGONAL(Jeito.VIRADO, false), PONTA_DA_TORRE(Jeito.SIMPLES, false);
 
 	/** O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede). */
 	public static int lona(int cor, int forma) {

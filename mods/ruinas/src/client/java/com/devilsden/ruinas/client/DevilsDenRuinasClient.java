@@ -44,5 +44,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 				com.devilsden.ruinas.BlocosDoComercio.BANCA_DA_FEIRA, com.devilsden.ruinas.BlocosDoComercio.PORTA_DE_ACO_AMASSADA,
 				com.devilsden.ruinas.BlocosDoComercio.CAIXA_ELETRONICO, com.devilsden.ruinas.BlocosDoComercio.COLUNA_DO_ELEVADOR,
 				com.devilsden.ruinas.BlocosDoComercio.PORTA_DO_COFRE);
+		// a atualização de variação (o commit de reserva, 16/10/2026): a coleta do lixo e o aterro sanitário (a frente 1L) e a energia (a 1E)
+		CamadasDoLixo.iniciar();
+		CamadasDaEnergia.iniciar();
 	}
 }

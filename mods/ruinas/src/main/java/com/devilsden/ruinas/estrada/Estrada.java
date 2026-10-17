@@ -143,6 +143,10 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// os presídios fora das cidades (16/10/2026): o chão do sítio e o acesso; o prédio do lote é da Construcao, pelo plantasPerto
 		com.devilsden.ruinas.presidio.PresidiosDoMundo presidios = rodovias.presidios();
 		fez = com.devilsden.ruinas.presidio.ObrasDoPresidio.construir(level, x0, z0, presidios) || fez;
+		// a atualização de variação (o commit de reserva, 16/10/2026): o aterro sanitário (a frente 1L) e depois as subestações e as torres das
+		// linhas de alta tensão (a 1E), o nível 5 antes do 6; o chão e as obras de cada sítio, como os dos presídios
+		fez = com.devilsden.ruinas.residuos.ObrasDoAterroSanitario.construir(level, x0, z0, rodovias) || fez;
+		fez = com.devilsden.ruinas.energia.ObrasDaEnergia.construir(level, x0, z0, rodovias) || fez;
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {
@@ -170,6 +174,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
 		// Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods.
 		fez = Mobiliario.construir(level, x0, z0, rodovias, trechos) || fez;
+		// as lixeiras e as caçambas (a atualização de variação, a frente 1L; o commit de reserva, 16/10/2026): depois do mobiliário (lê as
+		// reservas da Sinalizacao sem mudá-la), antes das peças dos bloqueios
+		fez = ColetaNoChunk.construir(level, x0, z0, rodovias, trechos) || fez;
 		// as peças dos bloqueios militares (16/10/2026: as entradas das metrópoles e os acessos das bases), no chão firme da coluna, com a
 		// rodovia pronta; os veículos deles são do mod Carros (NaBase)
 		fez = com.devilsden.ruinas.militar.ObrasDaBase.pecas(level, x0, z0, bases) || fez;
