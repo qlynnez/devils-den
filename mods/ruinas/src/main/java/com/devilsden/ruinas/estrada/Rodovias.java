@@ -108,6 +108,8 @@ public final class Rodovias {
 	private volatile com.devilsden.ruinas.militar.BasesDoMundo bases;
 	/** Os presídios fora das cidades (16/10/2026: o nível 4, lê as bases; ninguém do Rodovias os lê, só o plantasPerto os entrega). */
 	private volatile com.devilsden.ruinas.presidio.PresidiosDoMundo presidios;
+	/** Os sítios da atualização de variação, pela classe (sitioDaVariacao). */
+	private final Map<Class<?>, Object> sitiosDaVariacao = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
@@ -335,6 +337,26 @@ public final class Rodovias {
 			}
 			return this.bases;
 		}
+	}
+
+	/**
+	 * Os sítios da atualização de variação (os aterros sanitários da 1L, as subestações e as linhas da 1E; 17/10/2026, o complemento do
+	 * commit de reserva): cada um feito uma vez e guardado AQUI, pela classe dele, como as bases e os presídios (um mapa fraco por Rodovias
+	 * o prenderia na memória). O mesmo cadeado das bases() e dos presidios() (reentrante): o criar de um pode ler o outro. As frentes chamam
+	 * isto no de(Rodovias) delas e não mexem no Rodovias.
+	 */
+	public <T> T sitioDaVariacao(Class<T> tipo, java.util.function.Function<Rodovias, T> criar) {
+		Object v = this.sitiosDaVariacao.get(tipo);
+		if (v == null) {
+			synchronized (this) {
+				v = this.sitiosDaVariacao.get(tipo);
+				if (v == null) {
+					v = criar.apply(this);
+					this.sitiosDaVariacao.put(tipo, v);
+				}
+			}
+		}
+		return tipo.cast(v);
 	}
 
 	public Povoados povoados() {
