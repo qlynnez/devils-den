@@ -256,6 +256,11 @@ public final class Construcao {
 				// o relógio parado: a hora pela semente do prédio (M4A1b)
 				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
 			}
+			if (VidroNaConstrucao.vidro(peca)) {
+				// o vidro (a frente 2G da atualização de variação, 17/10/2026): o estágio, o ponto e o material pela vizinhança no desenho e
+				// pela semente do prédio (nada muda o desenho: o Volume, o HASH_DOS_DESENHOS e a decoração ficam)
+				estado = BlocosRuinas.vidraca(VidroNaConstrucao.daPeca(v, lx, ly, lz, p.semente(), p.estado()));
+			}
 			if (ComercioNaConstrucao.doComercio(peca)) {
 				// o banco, a oficina e a feira (16/10/2026): a parte pela vizinhança no desenho, a forma pela posição
 				estado = ComercioNaConstrucao.estado(v, lx, ly, lz, peca, estado, p.semente(), x, z);
@@ -309,10 +314,8 @@ public final class Construcao {
 			case PILAR -> m.pilar;
 			case FAIXA -> m.faixa;
 			case CALCADA -> BlocosRuinas.CALCADA.defaultBlockState();
-			case VIDRO_X -> painel(BlocosRuinas.VIDRO_SUJO, true);
-			case VIDRO_Z -> painel(BlocosRuinas.VIDRO_SUJO, false);
-			case VIDRO_QUEBRADO_X -> painel(BlocosRuinas.VIDRO_QUEBRADO, true);
-			case VIDRO_QUEBRADO_Z -> painel(BlocosRuinas.VIDRO_QUEBRADO, false);
+			// a vidraça de partida (a frente 2G, 17/10/2026): o estágio e o ponto vêm do VidroNaConstrucao, na coluna
+			case VIDRO_X, VIDRO_Z, VIDRO_QUEBRADO_X, VIDRO_QUEBRADO_Z, VIDRO_FUME -> BlocosRuinas.vidraca(VidroNaConstrucao.dePartida(peca, rumo));
 			case GRADE_X -> painel(BlocosRuinas.GRADE_ENFERRUJADA, true);
 			case GRADE_Z -> painel(BlocosRuinas.GRADE_ENFERRUJADA, false);
 			case VIGA_X -> eixo(BlocosRuinas.VIGA_DE_METAL, Direction.Axis.X);
@@ -358,7 +361,6 @@ public final class Construcao {
 			case BANDEIRA -> virado(BlocosRuinas.BANDEIRA, rumo);
 			case PORTAO -> painel(BlocosRuinas.PORTA_DE_ACO, correEmX);
 			case ALAMBRADO -> painel(BlocosRuinas.ALAMBRADO, correEmX);
-			case VIDRO_FUME -> painel(BlocosRuinas.VIDRO_FUME, correEmX);
 			case QUADRA -> BlocosRuinas.QUADRA.defaultBlockState();
 			case QUADRA_FAIXA -> BlocosRuinas.QUADRA_COM_FAIXA.defaultBlockState().setValue(AsfaltoComFaixa.EIXO, eixoDaFaixa);
 			case ASFALTO -> asfalto != null ? asfalto : BlocosRuinas.ASFALTO_RACHADO.defaultBlockState();

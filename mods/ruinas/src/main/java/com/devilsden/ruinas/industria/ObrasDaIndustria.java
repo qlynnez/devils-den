@@ -8,6 +8,7 @@ import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.Conteiner;
 import com.devilsden.ruinas.bloco.Pallet;
 import com.devilsden.ruinas.bloco.Trelica;
+import com.devilsden.ruinas.cidade.VidroNaConstrucao;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.industria.PlantaDaIndustria.Chao;
 import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
@@ -177,7 +178,7 @@ public final class ObrasDaIndustria {
 				for (int i = 0; i < coluna.length; i += 2) {
 					int y = c.y0() + coluna[i];
 					int codigo = coluna[i + 1] & 0xFFFF;
-					BlockState estado = estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c);
+					BlockState estado = estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c, x, y, z);
 					level.setBlock(pos.set(x, y, z), estado, 2);
 					fez = true;
 				}
@@ -186,7 +187,22 @@ public final class ObrasDaIndustria {
 		return fez;
 	}
 
-	/** O bloco do jogo de um material (o dir e o extra da célula, girados pela colocada). */
+	/**
+	 * O bloco do jogo de um material NA POSIÇÃO (x, y, z) do mundo (a frente 2G da atualização de variação, 17/10/2026): o vidro sai na
+	 * vidraça, o estágio e o ponto pelo dado da posição (VidroNaConstrucao.daPosicao); o resto, o estado de sempre.
+	 */
+	public static BlockState estado(Material m, int dir, int extra, Colocada c, int x, int y, int z) {
+		if (m == Material.VIDRO || m == Material.VIDRO_QUEBRADO) {
+			return BlocosRuinas.vidraca(VidroNaConstrucao.daPosicao(m == Material.VIDRO_QUEBRADO, c.eixo(dir) == 0, x, y, z,
+					(long) c.x0() << 32 ^ c.z0() & 0xFFFFFFFFL));
+		}
+		return estado(m, dir, extra, c);
+	}
+
+	/**
+	 * O bloco do jogo de um material (o dir e o extra da célula, girados pela colocada). O vidro, sem a posição: o painel de antes (as
+	 * bases e o aterro sanitário chamam este; com a posição, o de cima põe a vidraça).
+	 */
 	public static BlockState estado(Material m, int dir, int extra, Colocada c) {
 		return switch (m) {
 			case NADA, AR -> Blocks.AIR.defaultBlockState();
@@ -212,8 +228,8 @@ public final class ObrasDaIndustria {
 			case TUBO -> eixo(BlocosRuinas.POSTE, c.eixo(dir));
 			case CORRENTE -> eixo(Blocks.CHAIN, c.eixo(dir));
 			case GRADE -> painel(BlocosRuinas.GRADE_ENFERRUJADA, c.eixo(dir) == 0);
-			case VIDRO -> painel(BlocosRuinas.VIDRO_SUJO, c.eixo(dir) == 0);
-			case VIDRO_QUEBRADO -> painel(BlocosRuinas.VIDRO_QUEBRADO, c.eixo(dir) == 0);
+			case VIDRO -> painel(BlocosRuinas.VIDRO_SUJO_DE_ANTES, c.eixo(dir) == 0);
+			case VIDRO_QUEBRADO -> painel(BlocosRuinas.VIDRO_QUEBRADO_DE_ANTES, c.eixo(dir) == 0);
 			case ALAMBRADO -> painel(BlocosRuinas.ALAMBRADO, c.eixo(dir) == 0);
 			case PORTAO -> painel(BlocosRuinas.PORTA_DE_ACO, c.eixo(dir) == 0);
 			case TRELICA_SOBE, TRELICA_DESCE, TRELICA_CRUZ -> {

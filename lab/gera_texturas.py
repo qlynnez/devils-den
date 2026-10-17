@@ -898,7 +898,8 @@ def calcada():
 
 def vidro_quebrado():
     """O vidro da janela, quebrado e sujo: cinza-esverdeado translucido, com rachaduras claras e
-    buracos (pixels transparentes) onde o vidro caiu. RGBA."""
+    buracos (pixels transparentes) onde o vidro caiu. RGBA. O bloco de antes (desde a frente 2G da
+    atualizacao de variacao, 17/10/2026, fora da geracao: as janelas saem na vidraca, lab/gera_vidro.py)."""
     rng = np.random.default_rng(9106)
     img = np.zeros((N, N, 4))
     img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.3 * rng.random((N, N))), ["#5E6E6A", "#6E7E7A", "#7E8E8A"])
@@ -999,7 +1000,8 @@ def grade_enferrujada_borda():
 
 def vidro_sujo():
     """O vidro que sobrou inteiro (RGBA): cinza-amarronzado translucido, escorrido de poeira de cima para
-    baixo, um reflexo claro na diagonal e uma rachadura fina."""
+    baixo, um reflexo claro na diagonal e uma rachadura fina. Tambem e' o INTEIRO da vidraca comum (a
+    frente 2G, 17/10/2026: o lab/gera_vidro.py parte dele): mudar aqui muda os 31 desenhos dela."""
     rng = np.random.default_rng(9206)
     img = np.zeros((N, N, 4))
     img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.2 * rng.random((N, N))), ["#5F5A50", "#6B665B", "#777166"])
@@ -1429,7 +1431,8 @@ def alambrado_borda():
 
 def vidro_fume():
     """O vidro fumê (RGBA): escuro, azulado, quase sem ver dentro; um reflexo claro na diagonal e a
-    poeira juntando embaixo."""
+    poeira juntando embaixo. Tambem e' o INTEIRO da vidraca fume (a frente 2G, 17/10/2026: o
+    lab/gera_vidro.py parte dele): mudar aqui muda os 31 desenhos dela."""
     rng = np.random.default_rng(9345)
     img = np.zeros((N, N, 4))
     img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.2 * rng.random((N, N))), ["#26313A", "#2C3842", "#333F4A"])

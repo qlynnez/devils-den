@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_ruinas:block/vidraca_placa",
+  "textures": {
+    "vidro": "devilsden_ruinas:block/vidraca_fume_trincado_4",
+    "borda": "devilsden_ruinas:block/vidraca_fume_borda",
+    "particle": "devilsden_ruinas:block/vidraca_fume_inteiro"
+  }
+}
