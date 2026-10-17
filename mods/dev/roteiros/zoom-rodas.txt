@@ -1,0 +1,60 @@
+# Fotos de perto da roda solta (conferência do integrador, 17/10/2026): a roda de carro deitada
+mundo teste_var_veiculos 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 0 lado 2 1
+sincronizar 5000
+esperar 300
+foto zoom_roda_0_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 0 cima 0 3
+sincronizar 5000
+esperar 300
+foto zoom_roda_0_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 1 lado 2 1
+sincronizar 5000
+esperar 300
+foto zoom_roda_1_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 1 cima 0 3
+sincronizar 5000
+esperar 300
+foto zoom_roda_1_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 2 lado 2 1
+sincronizar 5000
+esperar 300
+foto zoom_roda_2_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 2 cima 0 3
+sincronizar 5000
+esperar 300
+foto zoom_roda_2_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 3 lado 2 1
+sincronizar 5000
+esperar 300
+foto zoom_roda_3_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 3 cima 0 3
+sincronizar 5000
+esperar 300
+foto zoom_roda_3_cima
+sair
