@@ -62,6 +62,14 @@ class VariacoesTest {
 	 * bombas dos arranjos novos recebem 6 carros a mais).
 	 */
 	static final long DIGITAL_DOS_CHUNKS_COM_OS_POSTOS = 0x968B8EF2CDCE0BD8L;
+	/**
+	 * OS VEÍCULOS DECORADOS dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o Estacionar.veiculosDoChunk inteiro: os acessórios
+	 * das variações, a tampa aberta e os caminhões de lixo; 7.644 na ordem dos chunks, com os repetidos), tirada no main (ee3a04b6, 17/10/2026)
+	 * com a mesma conta num teste temporário: a DE_ANTES. O conserto das raras (17/10/2026: a bicicleta em cima, a moto na caçamba e o caminhão
+	 * de lixo mais raros) muda de propósito; a prova do limite: naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes.
+	 */
+	static final long DIGITAL_DOS_DECORADOS_DE_ANTES = 0x55DC9EEC663BBA65L;
+	static final long DIGITAL_DOS_DECORADOS = 0x6F84EAD1F502B47DL;
 	/** Os tipos com variação (o decorador olha só estes; os caminhões virados com carga também). */
 	static final List<TipoDeCarro> ELEGIVEIS = List.of(TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.VAN, TipoDeCarro.PICAPE_DUPLA, TipoDeCarro.PICAPE,
 			TipoDeCarro.MOTO);
@@ -503,6 +511,115 @@ class VariacoesTest {
 				DIGITAL_DOS_CHUNKS_COM_A_REDE, custo / 1e6 / chunks, chunks, (System.nanoTime() - t0) / 1e9);
 		assertTrue(decorados > 0 && caminhoes > 0, "a prova precisa de decorados e de caminhões");
 		return h;
+	}
+
+	/**
+	 * A PROVA DO LIMITE do conserto das raras (17/10/2026; a autoauditoria 2A, o pedido do dono, item 8): na regra de antes das chances
+	 * (Variacoes.naRegraDeAntes), os veículos decorados dos chunks são os do main, número a número (DIGITAL_DOS_DECORADOS_DE_ANTES); com as
+	 * chances novas, só mudam os veículos que tinham a bicicleta em cima ou a moto na caçamba (e ficam sem ela), e os caminhões de lixo são os
+	 * de antes, menos alguns (o λ menor no mesmo sorteio: os primeiros de cada cidade).
+	 */
+	@Test
+	void naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes() {
+		DevilsDenCarros.esquecerOMundo();
+		Decorados antes = Variacoes.naRegraDeAntes(VariacoesTest::decoradosDosChunks);
+		DevilsDenCarros.esquecerOMundo();
+		Decorados hoje = decoradosDosChunks();
+		DevilsDenCarros.esquecerOMundo();
+		long hAntes = HashDeAntes.hash(new ArrayList<Object>(antes.carros()));
+		long hHoje = HashDeAntes.hash(new ArrayList<Object>(hoje.carros()));
+		int mudaram = 0;
+		int caminhoesAntes = 0;
+		int caminhoesHoje = 0;
+		for (Map.Entry<List<Object>, Carro> e : antes.porChave().entrySet()) {
+			Carro a = e.getValue();
+			Carro h = hoje.porChave().get(e.getKey());
+			if (a.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO) {
+				caminhoesAntes++;
+				if (h != null) {
+					caminhoesHoje++;
+					assertEquals(a, h, "o caminhão de lixo que ficou mudou");
+				}
+				continue;
+			}
+			assertNotNull(h, "o veículo de antes sumiu: " + a);
+			if (!a.equals(h)) {
+				Variacoes.Variacao v = antes.variacoes().get(e.getKey());
+				assertTrue(v == Variacoes.Variacao.BICICLETA_EM_CIMA || v == Variacoes.Variacao.MOTO_NA_CACAMBA, "mudou sem a bicicleta nem a moto: " + a);
+				assertTrue(hoje.variacoes().get(e.getKey()) != v, "mudou e ficou com a mesma variação: " + a);
+				mudaram++;
+			}
+		}
+		for (List<Object> k : hoje.porChave().keySet()) {
+			assertTrue(antes.porChave().containsKey(k), "um veículo novo: " + hoje.porChave().get(k));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o conserto das raras: os decorados na regra de antes 0x%016XL (o do main 0x%016XL), hoje 0x%016XL; %d de %d "
+				+ "veículos mudaram (os da bicicleta e da moto que saíram); os caminhões de lixo %d de %d ficaram%n", hAntes, DIGITAL_DOS_DECORADOS_DE_ANTES, hHoje,
+				mudaram, antes.porChave().size(), caminhoesHoje, caminhoesAntes);
+		assertEquals(DIGITAL_DOS_DECORADOS_DE_ANTES, hAntes, "na regra de antes das chances, os decorados não são os do main");
+		assertEquals(DIGITAL_DOS_DECORADOS, hHoje, "os decorados de hoje mudaram");
+		// os caminhões de lixo de todas as metrópoles do mundo 11, cidade a cidade: os de hoje são os primeiros dos de antes
+		Rodovias r = ComposicoesTest.mundo(11);
+		int deAntes = 0;
+		int deHoje = 0;
+		int metropoles = 0;
+		for (int cx = 0; cx < 16; cx++) {
+			for (int cz = 0; cz < 16; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				if (m == null) {
+					continue;
+				}
+				metropoles++;
+				NaColeta.esquecer();
+				List<Carro> a = Variacoes.naRegraDeAntes(() -> NaColeta.daCidade(r, m));
+				NaColeta.esquecer();
+				List<Carro> h = NaColeta.daCidade(r, m);
+				assertTrue(h.size() <= a.size() && a.subList(0, h.size()).equals(h), m + ": os caminhões de hoje não são os primeiros de antes");
+				deAntes += a.size();
+				deHoje += h.size();
+			}
+		}
+		DevilsDenCarros.esquecerOMundo();
+		System.out.printf(Locale.ROOT, "[medida] o conserto das raras: os caminhões de lixo de %d metrópoles, %d antes e %d hoje (os primeiros de cada cidade)%n",
+				metropoles, deAntes, deHoje);
+		assertTrue(mudaram > 0 && deHoje < deAntes, "a prova precisa de veículos mudados e de caminhões a menos");
+	}
+
+	/** Os decorados dos chunks (com os repetidos, na ordem), pela chave (o tipo, a semente, o lugar) e a variação de cada um, na regra de quem chama. */
+	record Decorados(List<Carro> carros, Map<List<Object>, Carro> porChave, Map<List<Object>, Variacoes.Variacao> variacoes) {
+	}
+
+	static Decorados decoradosDosChunks() {
+		Rodovias r = ComposicoesTest.mundo(11);
+		List<Carro> todos = new ArrayList<>();
+		Map<List<Object>, Carro> porChave = new java.util.LinkedHashMap<>();
+		Map<List<Object>, Variacoes.Variacao> variacoes = new java.util.HashMap<>();
+		int metro = 0;
+		for (int cx = 0; cx < 16 && metro < 2; cx++) {
+			for (int cz = 0; cz < 16 && metro < 2; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				if (m == null) {
+					continue;
+				}
+				metro++;
+				int a = m.raio() + 200;
+				for (int x0 = Math.floorDiv(m.x() - a, 16) * 16; x0 <= m.x() + a; x0 += 16) {
+					for (int z0 = Math.floorDiv(m.z() - a, 16) * 16; z0 <= m.z() + a; z0 += 16) {
+						QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, x0, z0, x0 + 15, z0 + 15);
+						for (Carro c : Estacionar.veiculosDoChunk(r, x0, z0, q).carros()) {
+							todos.add(c);
+							List<Object> k = List.of(c.tipo().name(), c.semente(), c.x(), c.z());
+							porChave.put(k, c);
+							Variacoes.Variacao v = Variacoes.escolha(c);
+							if (v != null) {
+								variacoes.put(k, v);
+							}
+						}
+					}
+				}
+			}
+		}
+		return new Decorados(todos, porChave, variacoes);
 	}
 
 	/** A carga com as células ocupadas em listas (o int[] não compara pelo conteúdo). */

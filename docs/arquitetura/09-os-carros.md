@@ -947,8 +947,8 @@ de elas saírem como antes; a frente dos prédios, a oficina, o presídio e os b
 | variação (o rótulo) | tipos | a chance (fora / no engarrafamento) | a forma |
 |---|---|---|---|
 | bagagem_no_teto | HATCH, SEDA, VAN, PICAPE_DUPLA | 0,32% / 1,5% | o `teto_bagageiro` (os trilhos e as travessas de aço preto) com as malas (`teto_malas_a` na metade da frente, `teto_malas_b` na de trás) ou a lona (`teto_lona`) e as CINTAS de elástico numa cor viva: 5 combinações |
-| bicicleta_em_cima | HATCH, SEDA, PICAPE_DUPLA | 0,4% / 1,2% | o suporte e a BICICLETA de pé ao comprido, de um lado do teto (`teto_bicicleta`, a vermelha; `teto_bicicleta_b`, a azul) |
-| moto_na_cacamba | PICAPE | 4% | a MOTO de pé com as cintas (`cacamba_moto` e `cacamba_cintas`, 60%) ou tombada (`cacamba_moto_tombada`); a TAMPA ABERTA (a moto de 30 px não cabe nos 27 da caçamba: a roda de trás fica na tampa baixada) |
+| bicicleta_em_cima | HATCH, SEDA, PICAPE_DUPLA | 0,225% / 0,675% (até 17/10/2026, 0,4% / 1,2%) | o suporte e a BICICLETA de pé ao comprido, de um lado do teto (`teto_bicicleta`, a vermelha; `teto_bicicleta_b`, a azul) |
+| moto_na_cacamba | PICAPE | 1,6% (até 17/10/2026, 4%) | a MOTO de pé com as cintas (`cacamba_moto` e `cacamba_cintas`, 60%) ou tombada (`cacamba_moto_tombada`); a TAMPA ABERTA (a moto de 30 px não cabe nos 27 da caçamba: a roda de trás fica na tampa baixada) |
 | bau_de_entrega | MOTO | 0,7% | o BAÚ DE ENTREGA (`entrega`): o cubo grande e LISO na cor 2, com a faixa refletiva cinza; sem marca nem palavra (a regra do projeto; o pedido dizia "estilo motoboy/iFood"); a moto perde o bauleto e fica com o banco fechado |
 | carga_espalhada | o porta-malas aberto (6% dos 4% de porta-malas abertos); os caminhões aberto e baú VIRADOS com carga | — | a CARGA (abaixo) |
 
@@ -984,7 +984,8 @@ os sacos da boca: sobem com ela; ⛑ 17/10/2026, a revisão da 1V: no grupo do c
 acessórios `basculador`, `espelhos`, `giroflex` (âmbar, apagado), `quebra_sol` e `sacos` (na boca, só com a tampa abaixada); sem palavra nem brasão; amassa como os caminhões (a frente reta). A pintura
 (`Pinturas.daColeta`): a caixa na COR DA COLETA DA CIDADE (pela semente dela: o branco, o laranja, o verde, o amarelo, o azul, o cinza; os de
 uma cidade combinam), a cabine branca em 70%. **Onde** (`NaColeta`, conta pura guardada por cidade; o sal `NaColeta.SAL`, 0xCA77_0042): por
-cidade, λ = metros de rua / 20 km (1,3 na metrópole de raio 460, crescendo com o raio ao quadrado; 0,25 na vila), no máximo 3, no MEIO-FIO
+cidade, λ = metros de rua / 50 km (0,52 na metrópole de raio 460, crescendo com o raio ao quadrado; 0,10 na vila; até o conserto das
+raras, 17/10/2026, 1 por 20 km: 1,3 e 0,25), no máximo 3, no MEIO-FIO
 da rua da fachada de um prédio de COMÉRCIO (a loja, a farmácia, a conveniência, o mercado, o banco, a oficina, a feira), no meio da fachada
 ou 6 e 12 blocos para um lado ou o outro, o caminhão inteiro longe das pontas do trecho (a margem do `Frota`: o cruzamento, a praça; ⛑
 17/10/2026, a revisão da 1V: o passo para trás perto da esquina punha a traseira no cruzamento), sem encostar no mobiliário, nos carros da
@@ -1109,6 +1110,13 @@ ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
   mesma duas vezes em até 9% das caminhadas: o plano, §5.2) e o de todas, 3. ⛑ A primeira medida (a bagagem a 0,4% e
   a carga do porta-malas a 8%) deu 0,56 e 0,52 nas ruas: as chances desceram para 0,32% e 6%; a bicicleta subiu de 0,25% para 0,4% (dava
   0,11 na rodovia, abaixo do alvo de 0,25).
+- ⛑ **O conserto das raras** (17/10/2026; a autoauditoria 2A, `docs/design/estudos/variacao/auditoria.md`): pela CAMINHADA de 10 km (o
+  `VariedadeTest` cheio: o que o jogador vê a até 64 blocos, com as cidades cortadas), a bicicleta em cima dava 0,62, a moto na caçamba
+  0,67 (teto 0,5) e o caminhão de lixo 1,08 (teto 0,8). As chances desceram (a bicicleta 0,225% e 0,675% na fila, a moto 1,6%, o
+  caminhão 1 por 50 km de rua): a caminhada dá 0,32, 0,30 e 0,53. Pelo trecho, a bicicleta e a moto ficam abaixo do alvo de 0,25 (o λ
+  esperado na rodovia 0,16 e ~0,15, na rua 0,22 e ~0,16); a medida que vale é a da caminhada. O `NaColetaTest`: 82 caminhões (eram
+  215), a média 0,48 por metrópole e 0,08 por vila. A regra de antes (`Variacoes.naRegraDeAntes`) dá os decorados do main; a prova do
+  limite está no `VariacoesTest`.
 - ⛑ **O λ ESPERADO** (17/10/2026, a revisão da 1V): as contas acima são poucas (de 1 a 22 por variação), e o λ medido erra por ~30%: a
   soma das CHANCES de cada veículo (o tipo, a fila, a rolagem, o teto amassado, o porta-malas aberto; `VariacoesTest.esperar`) dá, na rodovia,
   a bagagem 0,35, a moto na caçamba 0,39, a bicicleta 0,29, a carga 0,21, o baú 0,03 (todas 1,27); nas ruas, a bagagem 0,34, o baú 0,37, a
