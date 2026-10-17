@@ -188,6 +188,8 @@ A rodada de revisão do plano (§2.4) achou e consertou, no mesmo ramo:
   11; o `NoPosteTest.oBatidoDoPosteQueOMundoApagouSai`); falta a linha no `Frota.daEstrada`, depois do `NoTrilho.conferir` (o `Frota` não é
   da 1E). Com ela, a Frota e as peças do `RodoviasDeAntesTest` mudam de novo (a prova `naRegraDeAntes` continua valendo: na regra de antes,
   nada é apagado).
+- **O build inteiro da revisão** (17/10/2026, 46 min, pela vaga): os 134 testes (Ruínas 83, Carros 35, dev 8, decoração 8) passaram, com os
+  13 de tempo; as digitais iguais às da frente; as medidas da linha e das subestações iguais (o trilho não mudou nenhuma no mundo 11).
 
 ## O que ficou de fora (para a revisão do dono)
 
