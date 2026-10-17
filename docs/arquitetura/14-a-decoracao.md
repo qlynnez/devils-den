@@ -281,7 +281,8 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   e na lavanderia) e a `MALA` dos Carros (no chão do quarto e da quitinete, deitada, de pé ou aberta, numa das 4 cores).
 - **A cadeira do chefe** (a DIRETORIA): em cada andar de escritório, em 55% deles (a conta: 53% dos andares da amostra), a sala de uma mesa
   só vira a DIRETORIA (a CADEIRA DE DIRETOR de couro e encosto alto no lugar da giratória, o tampo com o telefone, os papéis ou o notebook,
-  as CADEIRAS FIXAS de visita do outro lado da mesa); sem ela, a sala pequena sem mesa ganha a ilha do chefe; sem nenhuma (o andar aberto
+  as CADEIRAS FIXAS de visita do outro lado da mesa onde a densidade da receita ainda deixa: 24% das diretorias, medido na revisão com a
+  amostra 4 vezes maior, que a do `InterioresTest` não alcança: lá são menos de 50); sem ela, a sala pequena sem mesa ganha a ilha do chefe; sem nenhuma (o andar aberto
   da torre), o salão: a ilha do chefe longe da porta, ou a cadeira de diretor na mesa (ou na baia) mais longe da porta. Na delegacia e no
   banco, uma por prédio (o delegado, o gerente: 51%), com a cadeira fixa da visita; as outras mesas dos gerentes e da delegacia ganham a
   visita em 60 e 50%.
@@ -318,7 +319,10 @@ bancadas com o painel e o espelho, a cortina) só entra se o bloco de **cima** t
 Desde a parte 2 (17/10/2026): o móvel com variante entra com ela (`BlocoMovel.estado(rumo, estado, variante)`); o de parede
 (`Mobilia.naParede`) vai no bloco de cima do piso só onde ele tem ar, nenhum veículo, e a parede de trás tem a face firme virada para ele; o
 emprestado (`Mobiliar.emprestar`), depois dos móveis do prédio: a luminária no bloco debaixo do teto só com o ar nele e a face de baixo do
-teto firme, a caída e a mala onde cabe, o varal no ar do bloco de cima do piso. O cache guarda o `Mobiliado` inteiro.
+teto firme, a caída e a mala onde cabe, o varal no ar do bloco de cima do piso. O cache guarda o `Mobiliado` inteiro. A parede de trás do
+de parede e do quadro só é lida no mundo **dentro do chunk** que está sendo decorado (a revisão da 2D, 17/10/2026): a do chunk vizinho pode
+ainda não ter sido posta (o prédio dele entra quando ele for decorado), e o enfeite sairia ou não pela ordem dos chunks; lá vale a conta (o
+pós-passe só deixa o de parede e o quadro com a parede de verdade atrás deles, no Volume), o mesmo jeito do duplo, que nunca lê o vizinho.
 
 ### O lixo nas calçadas (LixoNasRuas)
 Conta pura: em cada coluna de **calçada** das ruas das cidades (a rua da vila e a avenida; a mesma regra da Estrada, o `Leito.faixa`;
@@ -351,7 +355,13 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
 - **A parte 2 mudou um cômodo aprovado:** a digital das receitas do `InterioresTest` (`asReceitasDeHojeNaoMudam`) reprova; o limite do
   pós-passe (`oPosPasseSoTrocaNoLugarEAcrescenta`) diz qual troca saiu da lista.
 - **O relógio ou o extintor sem a parede atrás:** a parede do piso não é a de cima (a janela); o pós-passe confere o bloco de cima no
-  Volume e o Mobiliar a face firme no mundo; se faltou, o Volume e o mundo divergem ali (o estrago, a queda).
+  Volume e o Mobiliar a face firme no mundo (só dentro do chunk); se faltou, o Volume e o mundo divergem ali (o estrago, a queda).
+- **O quadro no ar, na frente da janela:** a receita (a 4ª leva) olha a parede do piso, e a janela começa no bloco de cima em 35% deles; o
+  pós-passe tira o quadro sem a parede de verdade no bloco dele (`Interiores.Sala.carregar`, no Volume; o `InterioresTest` confere todos e
+  conta os tirados). O chunk gerado antes de 17/10/2026 continua com os dele.
+- **O vidro da estufa, do baleiro e do copo cinza e cheio:** a UV da caixa cortada em 0..16 pegava só a linha do caixilho (a caixa passa
+  de 16 px); o `lab/gera_decoracao.py` põe o vidro inteiro espremido na face (`VIDRO_INTEIRO`, desde a revisão da 2D). As balas do baleiro
+  ficam a 0,3 px do vidro do pote (no mesmo plano, piscariam).
 
 ## O que conferir antes de mexer
 - Os testes: `ComodosTest` (os casos desenhados à mão), `InterioresTest` (200 prédios de cada tipo, 40 das torres, dos hospitais, dos

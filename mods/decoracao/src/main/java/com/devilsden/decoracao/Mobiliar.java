@@ -475,15 +475,16 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
 			Map<Long, Set<Long>> veiculos, int x0, int z0) {
 		if (m.mobilia().naParede()) {
-			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
+			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
 		}
 		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		if (y == Integer.MIN_VALUE) {
 			return false;
 		}
 		// o quadro (a 4ª leva) também confere a parede no bloco DELE (a parte 2, 17/10/2026): a receita olha a parede do piso, e em 35% dos
-		// quadros (739 de 2.094 na amostra do InterioresTest) o bloco de cima é a janela, o vidro ou o vão: o quadro ficava no ar, na frente dela
-		if (m.mobilia().noBlocoDeCima() && !paredeAtras(level, pos, m.x(), y, m.z(), m.rumo())) {
+		// quadros (739 de 2.094 na amostra do InterioresTest) o bloco de cima é a janela, o vidro ou o vão: o quadro ficava no ar, na frente dela.
+		// A conta já o tira (Interiores.parteDois, no Volume); aqui é a rede, só no chunk deste (a revisão da 2D)
+		if (m.mobilia().noBlocoDeCima() && !paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
 			return false;
 		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
@@ -531,23 +532,33 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	 * veículo, e a parede de trás (no rumo oposto ao da frente) tem a face firme virada para ele (nada pendurado no ar). O móvel do chão
 	 * embaixo, se houver, fica.
 	 */
-	private static boolean porNaParede(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos) {
+	private static boolean porNaParede(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos, int x0, int z0) {
 		int y = m.y() + 1;
 		pos.set(m.x(), y, m.z());
 		if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), y, m.z())) || !level.getBlockState(pos).isAir()) {
 			return false;
 		}
-		if (!paredeAtras(level, pos, m.x(), y, m.z(), m.rumo())) {
+		if (!paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
 			return false;
 		}
 		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
 		return true;
 	}
 
-	/** A parede atrás do de parede (no rumo oposto ao da frente, no mesmo y) tem a face firme virada para ele (nada pendurado no ar). */
-	private static boolean paredeAtras(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int rumo) {
+	/**
+	 * A parede atrás do de parede (no rumo oposto ao da frente, no mesmo y) tem a face firme virada para ele (nada pendurado no ar). Só
+	 * olha o mundo DENTRO do chunk (x0, z0): a parede no chunk vizinho pode ainda não existir (o prédio dele é posto quando ele for decorado),
+	 * e o de parede sairia ou não pela ordem dos chunks (a revisão da 2D, 17/10/2026; o mesmo jeito do duplo, que nunca lê o vizinho). Lá,
+	 * vale a conta: o Interiores só deixa o de parede e o quadro com a parede de verdade atrás deles no Volume.
+	 */
+	private static boolean paredeAtras(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int rumo, int x0, int z0) {
 		Direction frente = BlocoMovel.direcao(rumo);
-		pos.set(x - frente.getStepX(), y, z - frente.getStepZ());
+		int px = x - frente.getStepX();
+		int pz = z - frente.getStepZ();
+		if (px < x0 || px > x0 + 15 || pz < z0 || pz > z0 + 15) {
+			return true;
+		}
+		pos.set(px, y, pz);
 		return !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).isFaceSturdy(level, pos, frente);
 	}
 

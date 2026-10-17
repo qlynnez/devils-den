@@ -14,6 +14,11 @@
 # varal de parede a parede na quitinete e na lavanderia; a mala no quarto; a longarina na recepção e na delegacia; a estufa e o baleiro no balcão;
 # as garrafas e os copos na mesa de bar; a sala saqueada (os arquivos revirados, as cadeiras tombadas, os papéis pelo chão). Nenhuma letra,
 # nenhum número, nada aceso, sem água.
+# DE PERTO (a revisão da 2D, 17/10/2026): as fotos "perto_" usam o "/dd decoracao ir AMBIENTE INDICE MOVEL": só o cômodo do ambiente que tem o
+# móvel novo, e a câmera a até 3 células da frente dele, dentro do cômodo, olhando para ele (o de parede na altura dele): o espelho no
+# banheiro, o botijão na cozinha, o relógio e os livros na sala, o extintor na lavanderia; na metrópole, a cadeira de diretor na diretoria, a
+# cadeira fixa da visita na agência, a longarina na recepção, as folhas soltas no escritório e o arquivo revirado na sala saqueada. O chat
+# diz "de perto: MOVEL em (x, y, z), a N"; sem ele, o cômodo não tinha lugar na frente e a câmera ficou no canto, como as outras.
 mundo teste_var_decoracao2 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -37,6 +42,10 @@ comando dd decoracao ir banheiro 1
 sincronizar 3000
 esperar 300
 foto var_decoracao2_banheiro_1
+comando dd decoracao ir banheiro 0 espelho_de_banheiro
+sincronizar 3000
+esperar 300
+foto var_decoracao2_perto_espelho
 comando dd decoracao ir cozinha 0
 sincronizar 3000
 esperar 300
@@ -45,6 +54,10 @@ comando dd decoracao ir cozinha 2
 sincronizar 3000
 esperar 300
 foto var_decoracao2_cozinha_2
+comando dd decoracao ir cozinha 0 botijao_de_gas
+sincronizar 3000
+esperar 300
+foto var_decoracao2_perto_botijao
 comando dd decoracao ir quitinete 0
 sincronizar 3000
 esperar 300
@@ -57,6 +70,14 @@ comando dd decoracao ir sala 0
 sincronizar 3000
 esperar 300
 foto var_decoracao2_sala_0
+comando dd decoracao ir sala 0 relogio_de_parede
+sincronizar 3000
+esperar 300
+foto var_decoracao2_perto_relogio
+comando dd decoracao ir sala 0 livros_caidos
+sincronizar 3000
+esperar 300
+foto var_decoracao2_perto_livros
 comando dd decoracao ir bar 0
 sincronizar 5000
 esperar 300
@@ -69,6 +90,10 @@ comando dd decoracao ir lavanderia 0
 sincronizar 5000
 esperar 300
 foto var_decoracao2_lavanderia_0
+comando dd decoracao ir lavanderia 0 extintor
+sincronizar 5000
+esperar 300
+foto var_decoracao2_perto_extintor
 comando dd decoracao contar 300 var_decoracao2_vila
 sincronizar 5000
 # ------------------------------------------------------------------------------------------- a metrópole: o escritório, a diretoria, a recepção
@@ -83,6 +108,10 @@ comando dd decoracao ir diretoria 1
 sincronizar 5000
 esperar 300
 foto var_decoracao2_diretoria_1
+comando dd decoracao ir diretoria 0 cadeira_de_diretor
+sincronizar 5000
+esperar 300
+foto var_decoracao2_perto_cadeira_de_diretor
 comando dd decoracao ir escritorio 0
 sincronizar 5000
 esperar 300
@@ -91,10 +120,18 @@ comando dd decoracao ir escritorio 2
 sincronizar 5000
 esperar 300
 foto var_decoracao2_escritorio_2
+comando dd decoracao ir escritorio 0 papeis_espalhados
+sincronizar 5000
+esperar 300
+foto var_decoracao2_perto_folhas
 comando dd decoracao ir recepcao 0
 sincronizar 5000
 esperar 300
 foto var_decoracao2_recepcao_0
+comando dd decoracao ir recepcao 0 cadeira_em_longarina
+sincronizar 5000
+esperar 300
+foto var_decoracao2_perto_longarina
 comando dd decoracao ir delegacia 0
 sincronizar 5000
 esperar 300
@@ -103,6 +140,10 @@ comando dd decoracao ir agencia 0
 sincronizar 5000
 esperar 300
 foto var_decoracao2_agencia_0
+comando dd decoracao ir agencia 0 cadeira_fixa
+sincronizar 5000
+esperar 300
+foto var_decoracao2_perto_visita
 comando dd decoracao ir escola 0
 sincronizar 5000
 esperar 300
@@ -114,3 +155,7 @@ comando dd decoracao ir sala_saqueada 0
 sincronizar 12000
 esperar 400
 foto var_decoracao2_sala_saqueada_0
+comando dd decoracao ir sala_saqueada 0 arquivo_revirado
+sincronizar 8000
+esperar 300
+foto var_decoracao2_perto_arquivo_revirado

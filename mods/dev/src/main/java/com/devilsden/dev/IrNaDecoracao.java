@@ -43,6 +43,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Os comandos da decoração (a 1ª leva, 15/10/2026; a 2ª no mesmo dia), debaixo de {@code /dd decoracao}:
  * <pre>
  * /dd decoracao ir AMBIENTE INDICE      a câmera DENTRO do cômodo mais mobiliado do ambiente, no prédio INDICE (o mais perto é o 0)
+ * /dd decoracao ir AMBIENTE INDICE MOVEL  de perto (a revisão da 2D, 17/10/2026): só os cômodos do ambiente com o MOVEL (o id:
+ *                                       espelho_de_banheiro, botijao_de_gas, relogio_de_parede...), e a câmera a até 3 células da frente
+ *                                       dele, dentro do cômodo, olhando para ele (o de parede, na altura dele)
  * /dd decoracao contar RAIO NOME        quantos móveis por ambiente e por tipo nos prédios a até RAIO (a conta, sem gerar o mundo)
  * /dd decoracao vitrine                 todos os móveis em grade na frente de quem chamou, nos três estados
  * /dd decoracao vitrine parte2          a parte 2 de perto (17/10/2026): os 10 móveis novos nos três estados (os de parede encostados num
@@ -72,7 +75,9 @@ final class IrNaDecoracao {
 				.then(Commands.literal("ir")
 						.then(Commands.argument("ambiente", StringArgumentType.word())
 								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
-										.executes(IrNaDecoracao::ir))))
+										.executes(IrNaDecoracao::ir)
+										.then(Commands.argument("movel", StringArgumentType.word())
+												.executes(IrNaDecoracao::ir)))))
 				.then(Commands.literal("contar")
 						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 8000))
 								.then(Commands.argument("nome", StringArgumentType.word())
@@ -175,6 +180,22 @@ final class IrNaDecoracao {
 			return 0;
 		}
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		// o MOVEL de perto (opcional; a revisão da 2D): só o cômodo que o tem, e a câmera na frente dele
+		Mobilia foco = null;
+		String nomeDoFoco = null;
+		try {
+			nomeDoFoco = StringArgumentType.getString(ctx, "movel");
+		} catch (IllegalArgumentException e) {
+			// sem o argumento: o cômodo inteiro, como sempre
+		}
+		if (nomeDoFoco != null) {
+			try {
+				foco = Mobilia.valueOf(nomeDoFoco.toUpperCase(Locale.ROOT));
+			} catch (IllegalArgumentException e) {
+				ctx.getSource().sendFailure(Component.literal("[dd] móvel desconhecido: " + nomeDoFoco));
+				return 0;
+			}
+		}
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		// o índice conta os prédios que TÊM um cômodo do ambiente com móveis (a enfermaria: o hospital de mais de um andar)
@@ -198,10 +219,13 @@ final class IrNaDecoracao {
 						continue;
 					}
 					int n2 = 0;
+					boolean temOFoco = foco == null;
 					for (Interiores.Movel m : moveis) {
-						n2 += m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0()) ? 1 : 0;
+						boolean aqui = m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0());
+						n2 += aqui ? 1 : 0;
+						temOFoco |= aqui && m.mobilia() == foco;
 					}
-					if (n2 > mais) {
+					if (temOFoco && n2 > mais) {
 						mais = n2;
 						melhor = c;
 					}
@@ -212,16 +236,16 @@ final class IrNaDecoracao {
 				if (achados++ < indice) {
 					continue;
 				}
-				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? "sala_saqueada" : null, indice);
+				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? "sala_saqueada" : null, indice, foco);
 			}
 		}
 		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + (cena ? "a sala saqueada" : alvo)
-				+ " mobiliado a até 8000 blocos"));
+				+ (foco == null ? "" : " e " + foco.id()) + " mobiliado a até 8000 blocos"));
 		return 0;
 	}
 
 	private static int camera(CommandContext<CommandSourceStack> ctx, ServerPlayer jogador, Predio p, Comodos.Comodo c, Interiores.Mobiliado mobiliado,
-			Ambiente alvo, String rotulo, int indice) {
+			Ambiente alvo, String rotulo, int indice, Mobilia foco) {
 		List<Interiores.Movel> moveis = mobiliado.moveis();
 		double mx = 0;
 		double mz = 0;
@@ -270,12 +294,51 @@ final class IrNaDecoracao {
 		boolean aoAr = alvo == Ambiente.PRACA;
 		double cy = p.piso() + c.y + (aoAr ? 6 : 0.1);
 		float pitch = aoAr ? 40 : 12;
+		String deQuem = "";
+		if (foco != null) {
+			// DE PERTO (a revisão da 2D): a câmera a até 3 células da frente do primeiro MOVEL do cômodo (sem móvel que feche a célula dela),
+			// ou de um lado, ou de trás; olhando para ele, na altura dele (o de parede no bloco de cima do piso)
+			for (Interiores.Movel m : moveis) {
+				if (m.mobilia() != foco || m.y() != p.piso() + c.y || !c.contem(m.x() - p.x0(), m.z() - p.z0())) {
+					continue;
+				}
+				int ix = m.x() - p.x0();
+				int iz = m.z() - p.z0();
+				int melhorD = 0;
+				int melhorR = m.rumo();
+				for (int r : new int[] {m.rumo() & 3, (m.rumo() + 1) & 3, (m.rumo() + 3) & 3, (m.rumo() + 2) & 3}) {
+					int d = 0;
+					for (int k = 1; k <= 3 && c.contem(ix + k * Comodos.DX[r], iz + k * Comodos.DZ[r]); k++) {
+						d = k;
+					}
+					while (d > 0 && ocupadas.contains(BlockPos.asLong(m.x() + d * Comodos.DX[r], m.y(), m.z() + d * Comodos.DZ[r]))) {
+						d--;
+					}
+					if (d > melhorD) {
+						melhorD = d;
+						melhorR = r;
+					}
+					if (d >= 2) {
+						break;
+					}
+				}
+				if (melhorD > 0) {
+					cx = m.x() + 0.5 + melhorD * Comodos.DX[melhorR];
+					cz = m.z() + 0.5 + melhorD * Comodos.DZ[melhorR];
+					yaw = (float) Math.toDegrees(Math.atan2(-(m.x() + 0.5 - cx), m.z() + 0.5 - cz));
+					double altura = m.mobilia().naParede() ? 1.5 : 0.45;
+					pitch = (float) Math.toDegrees(Math.atan2(0.1 + 1.62 - altura, melhorD));
+					deQuem = String.format(Locale.ROOT, "; de perto: %s em (%d, %d, %d), a %d", foco.id(), m.x(), m.y(), m.z(), melhorD);
+				}
+				break;
+			}
+		}
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), cx, cy, cz, yaw, pitch);
-		String texto = String.format(Locale.ROOT, "[dd] decoracao %s %d: %s em (%d, %d) a (%d, %d), andar y %d, estado %.2f, cômodo de %d células: %s%s",
+		String texto = String.format(Locale.ROOT, "[dd] decoracao %s %d: %s em (%d, %d) a (%d, %d), andar y %d, estado %.2f, cômodo de %d células: %s%s%s",
 				rotulo != null ? rotulo : alvo.name().toLowerCase(Locale.ROOT), indice, p.tipo(), p.x0(), p.z0(), p.x1(), p.z1(), c.y, p.estado(),
-				c.tamanho(), conta, emprestados.isEmpty() ? "" : "; emprestados " + emprestados);
+				c.tamanho(), conta, emprestados.isEmpty() ? "" : "; emprestados " + emprestados, deQuem);
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;

@@ -1188,17 +1188,25 @@ def mesa_vazia():
     return mesa_lisa() + [B((6, 12, 6), (10, 12.2, 11), "resma", rot={"origin": [8, 12, 8.5], "axis": "y", "angle": -22.5})]
 
 
+# o vidro inteiro (o caixilho em volta e a sujeira) espremido na face baixa da estufa, do pote e do copo (a revisão da 2D, 17/10/2026): a UV
+# da caixa cortada em 0..16 pegava só a linha do caixilho, esticada, e o vidro saía cinza e cheio, como um bloco
+VIDRO_INTEIRO = {f: [0, 0, 16, 16] for f in ("north", "south", "east", "west")}
+
+
 def balcao_estufa():
     """O balcão com a ESTUFA de salgados (o vidro sujo, a prateleira de dentro, vazia) em cima."""
-    return balcao() + [B((1.5, 14, 4), (14.5, 14.5, 13.5), "cromado"), B((1.5, 14.5, 4), (14.5, 19.5, 13.5), "vidro", sem=("down",)),
+    return balcao() + [B((1.5, 14, 4), (14.5, 14.5, 13.5), "cromado"),
+                       B((1.5, 14.5, 4), (14.5, 19.5, 13.5), "vidro", sem=("down", "up"), uvs=VIDRO_INTEIRO),
                        B((2, 16.8, 4.5), (14, 17.2, 13), "cromado"), B((1.5, 19.5, 4), (14.5, 20, 13.5), "cromado")]
 
 
 def balcao_baleiro():
     """O balcão com o BALEIRO (o pote de vidro com a tampa vermelha e as balas no fundo, sem rótulo) e a caixinha de chiclete."""
-    return balcao() + [B((5.5, 14, 6), (10.5, 15.8, 11), "plastico_amarelo"), B((5.5, 15.8, 6), (10.5, 16.6, 11), "plastico_verde"),
-                       B((5.5, 14, 6), (10.5, 19, 11), "vidro"), B((5.2, 19, 5.7), (10.8, 20, 11.3), "plastico_vermelho"),
-                       B((11.5, 14, 4), (14, 15.2, 6.5), "plastico_azul")]
+    # as balas a 0,3 px para dentro do vidro do pote (no mesmo plano, as faces piscariam: a lição duas-faces-no-mesmo-plano-piscam)
+    return balcao() + [B((5.8, 14, 6.3), (10.2, 15.8, 10.7), "plastico_amarelo", sem=("down",)),
+                       B((5.8, 15.8, 6.3), (10.2, 16.6, 10.7), "plastico_verde"),
+                       B((5.5, 14, 6), (10.5, 19, 11), "vidro", sem=("down", "up"), uvs=VIDRO_INTEIRO),
+                       B((5.2, 19, 5.7), (10.8, 20, 11.3), "plastico_vermelho"), B((11.5, 14, 4), (14, 15.2, 6.5), "plastico_azul")]
 
 
 def balcao_recepcao():
@@ -1211,7 +1219,8 @@ def mesa_de_bar_garrafas():
     """A mesa de bar com as GARRAFAS (a verde e a marrom, sem rótulo) e os copos da última rodada."""
     return mesa_de_bar() + [B((4, 12, 4), (5.6, 17, 5.6), "vidro_verde"), B((4.4, 17, 4.4), (5.2, 19, 5.2), "vidro_verde"),
                             B((10, 12, 9.5), (11.6, 16.5, 11.1), "vidro_marrom"), B((10.4, 16.5, 9.9), (11.2, 18.5, 10.7), "vidro_marrom"),
-                            B((8, 12, 4.5), (9.4, 14, 5.9), "vidro"), B((4.5, 12, 10), (5.9, 14, 11.4), "vidro")]
+                            B((8, 12, 4.5), (9.4, 14, 5.9), "vidro", sem=("down",), uvs=VIDRO_INTEIRO),
+                            B((4.5, 12, 10), (5.9, 14, 11.4), "vidro", sem=("down",), uvs=VIDRO_INTEIRO)]
 
 
 def cadeira_de_diretor():

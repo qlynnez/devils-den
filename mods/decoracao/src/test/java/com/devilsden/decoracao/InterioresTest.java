@@ -227,6 +227,10 @@ class InterioresTest {
 			if (m.estado() == Mobilia.Estado.TOMBADO) {
 				assertTrue(m.mobilia().tomba, "tombado sem poder tombar: " + m);
 			}
+			if (m.mobilia().noBlocoDeCima()) {
+				// o quadro (a 4ª leva) fica no bloco de cima do piso: a parede de verdade atrás DELE, não a janela que começa ali (a revisão da 2D)
+				assertTrue(Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly + 1, lz - Comodos.DZ[m.rumo()])), "o quadro sem a parede atrás: " + m);
+			}
 			porAmbiente.computeIfAbsent(amb, k -> new EnumMap<>(Mobilia.class)).merge(m.mobilia(), 1, Integer::sum);
 		}
 		// a cama: a cabeceira tem os pés à frente, no rumo dela, e o pé tem a cabeceira atrás
@@ -689,10 +693,12 @@ class InterioresTest {
 	@Test
 	void oPosPasseSoTrocaNoLugarEAcrescenta() {
 		// o limite do pós-passe: todo móvel das receitas continua na célula dele, no mesmo rumo, o mesmo ou trocado pela lista; o estado só
-		// muda na troca e na cena; a variante só nos móveis que a têm; o que é novo no chão é da lista; o mesmo resultado duas vezes
+		// muda na troca e na cena; a variante só nos móveis que a têm; o que é novo no chão é da lista; o mesmo resultado duas vezes. A única
+		// saída: o quadro sem a parede de verdade atrás dele no bloco de cima do piso (a janela começa ali: a revisão da 2D)
 		int[] trocados = {0};
 		int[] novos = {0};
 		int[] variados = {0};
+		int[] quadros = new int[2];
 		long[] nanos = new long[2];
 		amostra((p, v) -> {
 			long t0 = System.nanoTime();
@@ -712,6 +718,17 @@ class InterioresTest {
 			Set<Long> deAntes = new HashSet<>();
 			for (Interiores.Movel a : Interiores.deAntes(p, v)) {
 				long chave = ((long) a.x() << 40) ^ ((long) a.y() << 20) ^ a.z();
+				if (a.mobilia().noBlocoDeCima()) {
+					quadros[0]++;
+					int lx = a.x() - p.x0() - Comodos.DX[a.rumo()];
+					int lz = a.z() - p.z0() - Comodos.DZ[a.rumo()];
+					if (!Comodos.encostavel(v.em(lx, a.y() - p.piso() + 1, lz))) {
+						// o quadro no ar sai (e a célula dele fica livre para o pós-passe: o que vier é conferido como novo)
+						quadros[1]++;
+						assertTrue(depois.get(chave) == null || depois.get(chave).mobilia() != a.mobilia(), "o quadro no ar ficou: " + a);
+						continue;
+					}
+				}
 				deAntes.add(chave);
 				Interiores.Movel d = depois.get(chave);
 				assertTrue(d != null, "o móvel das receitas sumiu: " + a);
@@ -730,8 +747,8 @@ class InterioresTest {
 			}
 		});
 		// o custo só é impresso (o plano §2.3, item 4): as receitas sozinhas e as receitas com o pós-passe, na mesma amostra
-		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] o pós-passe: %d trocados no lugar, %d com a variante, %d novos no chão; o custo: as receitas %.0f ms, com o pós-passe %.0f ms%n",
-				trocados[0], variados[0], novos[0], nanos[0] / 1e6, nanos[1] / 1e6);
+		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] o pós-passe: %d trocados no lugar, %d com a variante, %d novos no chão, %d de %d quadros no ar tirados; o custo: as receitas %.0f ms, com o pós-passe %.0f ms%n",
+				trocados[0], variados[0], novos[0], quadros[1], quadros[0], nanos[0] / 1e6, nanos[1] / 1e6);
 		assertTrue(trocados[0] > 0 && variados[0] > 0 && novos[0] > 0, "o pós-passe não fez nada");
 	}
 
@@ -824,9 +841,9 @@ class InterioresTest {
 		if (item.equals("ARQUIVO_REVIRADO")) {
 			min = 0;
 			max = 0.10;
-		} else if (item.equals("ESPELHO_DE_BANHEIRO") || item.equals("CADEIRA_DE_DIRETOR") && a == Ambiente.DIRETORIA
-				|| item.equals("CADEIRA_FIXA") && a == Ambiente.DIRETORIA) {
-			// o que define o ambiente: até 100%
+		} else if (item.equals("ESPELHO_DE_BANHEIRO") || item.equals("CADEIRA_DE_DIRETOR") && a == Ambiente.DIRETORIA) {
+			// o que define o ambiente: até 100% (a cadeira fixa da visita não define a diretoria: ela entra onde a densidade da receita ainda
+			// deixa, 24% das diretorias numa amostra 4 vezes maior, a revisão da 2D; fica na faixa de todos)
 			min = 0.40;
 			max = 1.0;
 		} else if (item.equals("CADEIRA_DE_DIRETOR")) {

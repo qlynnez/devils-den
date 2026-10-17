@@ -1659,10 +1659,18 @@ public final class Interiores {
 			this.emprestada = new boolean[a.ocupa.length];
 		}
 
-		/** Os móveis das receitas de volta no Arranjo (o lugar, o rumo, o estado, a variante e a conta da densidade). */
+		/**
+		 * Os móveis das receitas de volta no Arranjo (o lugar, o rumo, o estado, a variante e a conta da densidade). O quadro (a 4ª leva) só
+		 * volta com a parede de verdade atrás DELE, no bloco de cima do piso, onde ele fica: a receita olha a parede do piso, e a janela, o
+		 * vidro ou o vão começam no bloco de cima em 35% deles (o quadro ficava no ar, na frente da janela). A conta, no Volume: o mesmo em
+		 * qualquer ordem dos chunks (a revisão da 2D, 17/10/2026; antes o Mobiliar o conferia no mundo, também no chunk vizinho).
+		 */
 		void carregar(List<Movel> moveis) {
 			for (Movel m : moveis) {
 				int i = (m.z() - this.p.z0()) * this.w + (m.x() - this.p.x0());
+				if (m.mobilia().noBlocoDeCima() && !this.paredeEmCima(i % this.w, i / this.w, (m.rumo() + 2) & 3)) {
+					continue;
+				}
 				this.a.ocupa[i] = m.mobilia();
 				this.a.rumo[i] = m.rumo();
 				this.a.estado[i] = m.estado();
