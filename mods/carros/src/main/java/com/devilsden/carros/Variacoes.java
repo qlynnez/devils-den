@@ -42,8 +42,11 @@ public final class Variacoes {
 	/** A moto na caçamba da picape; de pé (com as cintas) ou tombada. */
 	static final double MOTO_NA_CACAMBA = 0.04;
 	static final double MOTO_DE_PE = 0.6;
-	/** O baú de entrega da moto (liso, sem marca). */
-	static final double ENTREGA = 0.008;
+	/**
+	 * O baú de entrega da moto (liso, sem marca). ⛑ 17/10/2026 (a revisão da 1V): de 0,8% para 0,7%; o λ esperado nas ruas (a soma das chances,
+	 * o VariacoesTest) dava 0,43, acima do alvo de 0,4; agora ~0,37.
+	 */
+	static final double ENTREGA = 0.007;
 	/** A carga do porta-malas aberto (o porta-malas aberto é 4% dos carros, Frota.sorteio): a mala, a caixa no chão atrás. As chances, medidas no
 	 * VariacoesTest (17/10/2026): a bagagem de 0,4% para 0,32% e esta de 8% para 6% (nas ruas passavam do teto de λ 0,5), a bicicleta de 0,25%
 	 * para 0,4% (0,8% para 1,2% na fila: ficava abaixo do alvo de λ 0,25). */
@@ -148,13 +151,32 @@ public final class Variacoes {
 		return q.nextDouble();
 	}
 
-	/** O RÓTULO da variação do veículo (o nome, ou null): vale para os que passaram pelo aplicar (Estacionar.DeAntes.comVariacao). */
+	/**
+	 * O RÓTULO da variação do veículo DECORADO (o nome, ou null): vale para os que passaram pelo aplicar (Estacionar.DeAntes.comVariacao). Só a
+	 * variação que APARECE (aparece): o carro de rodas com o teto amassado sorteia a bagagem ou a bicicleta e fica sem nada em cima (⛑ 17/10/2026,
+	 * a revisão da 1V: o rótulo contava esses, e o medidor da onda 2 e o IrNasPecas contariam uma variação que não se vê).
+	 */
 	public static String rotulo(Carro c) {
 		if (c.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO) {
 			return "caminhao_de_lixo";
 		}
 		Variacao v = escolha(c);
-		return v == null ? null : v.nome;
+		return v == null || !aparece(c, v) ? null : v.nome;
+	}
+
+	/**
+	 * A variação 'v' do veículo DECORADO aparece? O preso no veículo (o bagageiro, a bicicleta, a moto na caçamba, o baú de entrega), o que caiu
+	 * do lado (caidos) ou a carga no chão (Carga): pela conta, antes de o mundo recusar uma célula.
+	 */
+	public static boolean aparece(Carro d, Variacao v) {
+		TipoDeCarro t = d.tipo();
+		return switch (v) {
+			case BAGAGEM_NO_TETO -> (d.extras() & t.bit("teto_bagageiro")) != 0 || !Carga.doVeiculo(d).pecas().isEmpty();
+			case BICICLETA_EM_CIMA -> (d.extras() & (t.bit("teto_bicicleta") | t.bit("teto_bicicleta_b"))) != 0 || !caidos(d).isEmpty();
+			case MOTO_NA_CACAMBA -> (d.extras() & (t.bit("cacamba_moto") | t.bit("cacamba_moto_tombada"))) != 0 || !caidos(d).isEmpty();
+			case BAU_DE_ENTREGA -> (d.extras() & t.bit("entrega")) != 0;
+			case CARGA_ESPALHADA -> !Carga.doVeiculo(d).pecas().isEmpty();
+		};
 	}
 
 	/** Os veículos decorados, na mesma ordem (o contrato do plano, §8.6). */

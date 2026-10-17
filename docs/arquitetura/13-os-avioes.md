@@ -383,7 +383,8 @@ cada chunk. O plano é o `docs/design/estudos/m4a2/plano.md` (5, 6 e 8.3), com a
   Mudaram de propósito o `AvioesDeAntesTest` (os aeroportos sintéticos e o mundo 11; as pistas de terra não, os teco-tecos não têm peças) e o
   `QuedasTest.HASH_DOS_PLANOS_DE_ANTES` (as 940 quedas do ermo pedem as peças ao mesmo `pedido`); a prova do limite
   (`AvioesDeAntesTest.aRodaDePeDaOsNumerosDeAntes`) liga a rolagem de antes (`CenasDosAvioes.rodaDePeDeAntes`) e reproduz os quatro números de
-  antes ([[09-os-carros]], "A atualização de variação").
+  antes ([[09-os-carros]], "A atualização de variação"). A câmera de perto da roda: `/dd pecas ir roda_de_aviao INDICE VISTA DIST ALT` (as
+  rodas dos destroços das quedas do ermo a até 2.000 blocos de onde a câmera está: vá antes à queda com o `/dd aviao ir`).
 - **Os blocos miúdos** (`BlocoMiudo`: a mala e a chapa retorcida, sem item, quebram à mão e à picareta; o gerador
   `lab/gera_destrocos.py`): 3 formas e 4 cores cada, na célula de cima do chão firme, depois de tudo.
 - **O chão queimado das cenas com fogo** (a crítica, 8): o círculo de 5 a 25 blocos em volta do tonel da asa, com a beira irregular;

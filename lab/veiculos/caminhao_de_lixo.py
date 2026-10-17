@@ -5,8 +5,8 @@ variação §5.2 D): o compactor de 15 m³ num caminhão toco, 136 x 40 x 52 px 
 A cabine avançada dos caminhões (lab/veiculos/_caminhao.py) na cor 1 (a cabine branca ou na cor da coleta: Pinturas.daColeta); a CAIXA
 COMPACTADORA na cor 2 (a cor da coleta da cidade: os caminhões de uma cidade combinam), com as NERVURAS por fora dos lados (o aço na cor da
 caixa) e o teto em dois degraus (a parte de trás, a do compactador, mais alta). Atrás, a TAMPA (o porta_malas: presa no alto, LEVANTA) com
-a BOCA DE CARGA escura embaixo, a soleira de aço, as faixas de alerta, as lanternas, os ESTRIBOS dos garis e as alças. Sem palavra nem
-brasão: as cores e uma faixa.
+a BOCA DE CARGA escura embaixo, a soleira de aço, as faixas de alerta, as lanternas, os ESTRIBOS dos garis e as alças (tudo no grupo da
+tampa, e também o basculador e os sacos da boca: sobem com ela). Sem palavra nem brasão: as cores e uma faixa.
 
 Os acessórios (extra_*; quem liga é o NaColeta, mods/carros): o BASCULADOR (os braços que levantam o contêiner, atrás), os ESPELHOS, o
 GIROFLEX âmbar em cima da cabine (apagado: nada aceso), o QUEBRA-SOL e os SACOS caídos na boca de carga. Amassa como os caminhões (a frente
@@ -96,11 +96,13 @@ def modelo():
     m.cubo("soleira", (-cam.MEIO + 1, 10, ZT1 - 1), (cam.MEIO - 1, 14, ZT1), "aco_escuro", faces={"s": cam.FAIXAS_ALERTA}, grupo="porta_malas",
            zona="traseira")
     # ------------------------------------------------------------------------------------------- os estribos e as alças dos garis
+    # (⛑ 17/10/2026, a revisão da 1V: presos na TAMPA, sobem com ela; no grupo do caminhão, ficavam no ar atrás dele com a tampa levantada)
     for lado, sx, x, interno, _zona in cam.lados():
         xa, xb = (-cam.MEIO + 1, -cam.MEIO + 8) if lado == "e" else (cam.MEIO - 8, cam.MEIO - 1)
-        m.cubo(f"estribo_{lado}", (xa, 7, ZT1), (xb, 8, L), "grade_aco", faces={"b": "aco_escuro"}, zona="traseira")
-        m.cubo(f"estribo_braco_{lado}", (xa + 3, 8, ZT1), (xa + 4, 12, ZT1 + 1), "aco_escuro", zona="traseira")
-        m.cubo(f"alca_{lado}", (xa + 1 if lado == "e" else xb - 2, 22, ZT1), (xa + 2 if lado == "e" else xb - 1, 36, ZT1 + 1), "aco", zona="traseira")
+        m.cubo(f"estribo_{lado}", (xa, 7, ZT1), (xb, 8, L), "grade_aco", faces={"b": "aco_escuro"}, grupo="porta_malas", zona="traseira")
+        m.cubo(f"estribo_braco_{lado}", (xa + 3, 8, ZT1), (xa + 4, 12, ZT1 + 1), "aco_escuro", grupo="porta_malas", zona="traseira")
+        m.cubo(f"alca_{lado}", (xa + 1 if lado == "e" else xb - 2, 22, ZT1), (xa + 2 if lado == "e" else xb - 1, 36, ZT1 + 1), "aco", grupo="porta_malas",
+               zona="traseira")
     cam.tanque_diesel(m, -37, -21)
     cam.baterias(m, -37, -28)
     cam.para_barros(m, EIXOS[-1] + cam.RAIO + 2)
@@ -111,13 +113,14 @@ def modelo():
     m.grupo("extra_giroflex", (0, 0, 0))
     m.cubo("giroflex_base", (-4, cam.ALTO, -60), (4, cam.ALTO + 1, -57), "aco_escuro", grupo="extra_giroflex")
     m.cubo("giroflex", (-3, cam.ALTO + 1, -60), (3, cam.ALTO + 3, -57), "luz:C27A2C", grupo="extra_giroflex")
-    # o basculador: os dois braços que levantam o contêiner, atrás da tampa, e a barra de baixo
-    m.grupo("extra_basculador", (0, 0, 0))
+    # o basculador: os dois braços que levantam o contêiner, atrás da tampa, e a barra de baixo (presos na tampa: sobem com ela)
+    m.grupo("extra_basculador", (0, 0, 0), pai="porta_malas")
     for lado, xa in (("e", -12), ("d", 10)):
         m.cubo(f"basculador_braco_{lado}", (xa, 10, ZT1), (xa + 2, 26, ZT1 + 2), "aco_escuro", grupo="extra_basculador")
     m.cubo("basculador_barra", (-12, 18, ZT1 + 2), (12, 20, ZT1 + 3), "aco", grupo="extra_basculador")
-    # os sacos caídos na boca de carga (os pretos, o verde e o cinza)
-    m.grupo("extra_sacos", (0, 0, 0))
+    # os sacos caídos na boca de carga (os pretos, o verde e o cinza): no piso da boca, sobem com a tampa (o NaColeta só os põe na tampa abaixada;
+    # os da levantada são os caídos atrás, a mancha LIXO da Carga)
+    m.grupo("extra_sacos", (0, 0, 0), pai="porta_malas")
     for k, (x0, z0, w, h, d, cor) in enumerate(((-14, 54, 8, 6, 7, "cor:2A2A2C"), (-4, 56, 7, 5, 6, "cor:3E5E3A"), (5, 53, 9, 7, 8, "cor:2A2A2C"),
                                                 (-9, 60, 6, 4, 5, "cor:6E6A62"))):
         m.cubo(f"saco_{k}", (x0, 14, z0), (x0 + w, 14 + h, z0 + d), cor, faces={"b": "nada"}, grupo="extra_sacos")

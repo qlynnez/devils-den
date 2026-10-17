@@ -10,6 +10,8 @@ import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.PontosDeColeta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -23,9 +25,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * O CAMINHÃO DE LIXO NAS RUAS (a atualização de variação, a frente 1V, 17/10/2026; o pedido do dono de 16/10/2026, item 2: "o caminhão de lixo";
  * o plano da variação, §5.2 D; o estudo dos veículos, §5). O caminhão é um SERVIÇO, não uma raridade: por cidade, λ = metros de rua / 20 km
  * (a metrópole de raio 460, ~26 km de rua: 1,3; a vila: 0,25), no máximo MAXIMO; parado no MEIO-FIO de uma rua de COMÉRCIO (a frente de uma
- * loja, de uma farmácia, de uma conveniência, de um mercado, de um banco, de uma oficina ou de uma feira: a fachada, como o NaFrente) ou, quando
- * a frente do lixo (1L) tiver os pontos de coleta, junto de uma caçamba; nunca encostado num carro da Frota, no mobiliário, no veículo da frente
- * do prédio nem num ponto de coleta (PontosDeColeta). As cenas: a tampa fechada (50%), levantada com os sacos caídos atrás (35%: a mancha LIXO da
+ * loja, de uma farmácia, de uma conveniência, de um mercado, de um banco, de uma oficina ou de uma feira: a fachada, como o NaFrente; o "junto de
+ * uma caçamba" do plano fica para a costura com a frente do lixo, a I1: nenhum código o faz ainda); nunca encostado num carro da Frota, no
+ * mobiliário, no veículo da frente do prédio (o dele e o dos vizinhos), nas pontas do trecho nem num ponto de coleta (PontosDeColeta). As cenas: a tampa fechada (50%), levantada com os sacos caídos atrás (35%: a mancha LIXO da
  * Carga, que a decoração enche) e batido ou virado (15%). A pintura é a da coleta da cidade (Pinturas.daColeta): os caminhões de uma cidade
  * combinam. Conta pura, guardada por cidade (a semente dela, o sal SAL): os dois chunks concordam. Proposta do agente.
  */
@@ -126,7 +128,7 @@ public final class NaColeta {
 			if (caminhoes.size() >= n) {
 				break;
 			}
-			Carro c = naFrente(rodovias, cidade, p, caminhoes);
+			Carro c = naFrente(rodovias, cidade, p, caminhoes, daFrenteDosVizinhos(rodovias, planta, p));
 			if (c != null) {
 				caminhoes.add(c);
 			}
@@ -136,10 +138,10 @@ public final class NaColeta {
 
 	/**
 	 * O caminhão no meio-fio da rua da fachada do prédio (a mais perto e paralela, como o NaFrente), no meio da fachada ou 6 e 12 blocos para um
-	 * lado ou o outro; o primeiro lugar que não encosta no mobiliário, nos carros da rua, no veículo da frente do prédio, noutro caminhão nem num
-	 * ponto de coleta; null se nenhum serve.
+	 * lado ou o outro, longe das pontas do trecho (margem); o primeiro lugar que não encosta no mobiliário, nos carros da rua, no veículo da frente
+	 * do prédio nem no dos vizinhos ('dosVizinhos': daFrenteDosVizinhos), noutro caminhão nem num ponto de coleta; null se nenhum serve.
 	 */
-	static Carro naFrente(Rodovias rodovias, Povoado cidade, Predio p, List<Carro> outrosCaminhoes) {
+	static Carro naFrente(Rodovias rodovias, Povoado cidade, Predio p, List<Carro> outrosCaminhoes, List<Carro> dosVizinhos) {
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL ^ 0x7E1L));
 		double uCena = r.nextDouble();
 		double uVirado = r.nextDouble();
@@ -182,18 +184,27 @@ public final class NaColeta {
 		reservas.addAll(rodovias.reservasDosBloqueios(rua));
 		List<Carro> outros = new ArrayList<>(Frota.daEstrada(rodovias, rua));
 		outros.addAll(NaFrente.doPredio(rodovias, p));
+		outros.addAll(dosVizinhos);
 		outros.addAll(outrosCaminhoes);
 		int meiaFachada = (m[2] != 0 ? p.z1() - p.z0() : p.x1() - p.x0()) / 2;
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ SAL));
 		Pinturas.Pintura pintura = Pinturas.daColeta(cidade.semente(), q);
 		int extras = acessorios(tipo, q, aberta == 2);
 		boolean batido = uCena >= TAMPA_FECHADA + TAMPA_LEVANTADA;
+		// o caminhão inteiro longe das pontas do trecho (⛑ 17/10/2026, a revisão da 1V: o passo para trás da fachada perto da esquina punha a traseira
+		// no cruzamento, onde ninguém confere os carros da outra rua)
+		double meio = tipo.comprimento / 32.0;
+		double de = margem(rua.a()) + meio;
+		double ate = rua.comprimento() - margem(rua.b()) - meio;
 		for (double passo : new double[] {0, 6, -6, 12, -12}) {
 			if (Math.abs(desvio + passo) > Math.max(2, meiaFachada + 2)) {
 				continue;
 			}
-			Carro c = Frota.naPista(rua, rodovias.greide(), rodovias.desgaste(), sorteio, tipo, pos.estacao() + desvio + passo, lado, ladoDoPredio, lugar,
-					daRua);
+			double estacao = pos.estacao() + desvio + passo;
+			if (estacao < de || estacao > ate) {
+				continue;
+			}
+			Carro c = Frota.naPista(rua, rodovias.greide(), rodovias.desgaste(), sorteio, tipo, estacao, lado, ladoDoPredio, lugar, daRua);
 			if (c == null) {
 				continue;
 			}
@@ -208,7 +219,43 @@ public final class NaColeta {
 		return null;
 	}
 
-	/** Os acessórios do caminhão (o lugar sorteia: a chance da ficha é 0): os espelhos, o giroflex, o quebra-sol, o basculador e os sacos. */
+	/**
+	 * Os veículos da FRENTE DOS PRÉDIOS VIZINHOS (o NaFrente: a viatura da delegacia, a van da loja, o carro da oficina), das fachadas a até 48
+	 * blocos da deste: o caminhão no passo de 6 ou 12 blocos chega na frente do vizinho (⛑ 17/10/2026, a revisão da 1V: só o do próprio prédio
+	 * era conferido, e o caminhão podia entrar no carro do vizinho).
+	 */
+	static List<Carro> daFrenteDosVizinhos(Rodovias rodovias, Planta planta, Predio p) {
+		int[] m = NaFrente.fachada(p);
+		List<Carro> saida = new ArrayList<>();
+		for (Predio q : planta.predios()) {
+			if (q == p || !NaFrente.temCarros(q.tipo())) {
+				continue;
+			}
+			int[] f = NaFrente.fachada(q);
+			if (Math.abs(f[0] - m[0]) + Math.abs(f[1] - m[1]) <= 48) {
+				saida.addAll(NaFrente.doPredio(rodovias, q));
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * A margem (blocos) do trecho na ponta do nó, a mesma do Frota.margem das ruas: a praça da metrópole e a da vila, e o cruzamento (9). O meio do
+	 * caminhão fica a mais que isto e meio comprimento dele da ponta.
+	 */
+	static double margem(Povoado no) {
+		return switch (no.tipo()) {
+			case METROPOLE -> PlantaDaMetropole.PRACA * Math.sqrt(2) + 4;
+			case VILA -> PlantaDaVila.PRACA * Math.sqrt(2) + 4;
+			default -> 9;
+		};
+	}
+
+	/**
+	 * Os acessórios do caminhão (o lugar sorteia: a chance da ficha é 0): os espelhos, o giroflex, o quebra-sol, o basculador e os sacos na boca
+	 * de carga (15%, só com a tampa abaixada: ⛑ 17/10/2026, a revisão da 1V; a boca sobe com a tampa, e os sacos da tampa levantada são os que
+	 * caíram atrás, a mancha LIXO da Carga que a decoração enche).
+	 */
 	static int acessorios(TipoDeCarro t, SplittableRandom q, boolean tampaLevantada) {
 		int e = 0;
 		e |= q.nextDouble() < 0.8 ? t.bit("espelhos") : 0;
@@ -216,7 +263,7 @@ public final class NaColeta {
 		e |= q.nextDouble() < 0.3 ? t.bit("quebra_sol") : 0;
 		e |= q.nextDouble() < 0.6 ? t.bit("basculador") : 0;
 		double us = q.nextDouble();
-		e |= tampaLevantada || us < 0.15 ? t.bit("sacos") : 0;
+		e |= !tampaLevantada && us < 0.15 ? t.bit("sacos") : 0;
 		return e;
 	}
 

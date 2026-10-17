@@ -10,7 +10,7 @@
 # pneus cinza de pó com o vão escuro; o motor, o radiador e as engrenagens pequenos e legíveis; a bagagem presa no teto (o bagageiro, as malas,
 # a lona, as cintas), a bicicleta em cima, a moto na caçamba (de pé com as cintas e tombada, a tampa aberta), o baú de entrega LISO (sem
 # letra nem marca), a carga espalhada (as malas abertas, os tambores, os pallets); o caminhão de lixo nas três cenas (a tampa fechada, a
-# levantada com os sacos, o batido ou virado), na cor da coleta da cidade, sem palavra nem brasão. Nada flutuando nem enterrado, nada dentro de
+# levantada, com os estribos e as alças subindo junto e os sacos caídos atrás pela decoração, o batido ou virado), na cor da coleta da cidade, sem palavra nem brasão. Nada flutuando nem enterrado, nada dentro de
 # outro veículo nem da parede, nada com cara de padrão, sem fogo nem água.
 mundo teste_var_veiculos 20261003
 comando gamerule doDaylightCycle false
@@ -189,6 +189,13 @@ comando dd pecas ir coleta_levantada 0 diagonal 9 4
 sincronizar 5000
 esperar 300
 foto var_lixo_levantada
+# (17/10/2026, a revisão da 1V: de lado, a tampa levantada com os estribos e as alças subindo junto; nada no ar atrás do caminhão)
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir coleta_levantada 0 lado 10 3
+sincronizar 5000
+esperar 300
+foto var_lixo_levantada_de_lado
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
 comando dd pecas ir coleta_batida 0 diagonal 9 4
@@ -200,3 +207,8 @@ comando dd aviao ir campo 0 diagonal 16 8
 sincronizar 8000
 esperar 400
 foto var_queda_roda_de_aviao
+# (17/10/2026, a revisão da 1V: a câmera perto da roda, não do avião; o ir procura a partir de onde a câmera está, na queda)
+comando dd pecas ir roda_de_aviao 0 diagonal 4 2
+sincronizar 5000
+esperar 300
+foto var_queda_roda_de_aviao_perto

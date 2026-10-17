@@ -167,14 +167,24 @@ class VariacoesTest {
 					}
 					case CARGA_ESPALHADA -> assertEquals(2, c.portaAberta(), t + ": a carga do porta-malas aberto");
 				}
+				// ⛑ 17/10/2026 (a revisão da 1V): o rótulo é o da variação que aparece (estes, sem amassado, mostram todas)
+				assertEquals(v.nome, Variacoes.rotulo(d), t + ": o rótulo");
 			}
 		}
-		// o teto amassado não leva carga em cima
+		// o teto amassado não leva carga em cima; e o rótulo não conta a variação que não aparece (a bicicleta, a bagagem sem a mala caída)
 		Carro amassado = sintetico(TipoDeCarro.HATCH, 1, 6, 0, -1).comAmassado(Amassado.com(0, Amassado.Zona.TETO, Amassado.LEVE));
+		int semRotulo = 0;
 		for (long s = 0; s < 20000; s++) {
 			Carro c = new Carro(TipoDeCarro.HATCH, 0.5, 0.5, 64, 0, 0, 0, Postura.Apoio.CHAO, 0, -1, 1, 0, 0, -1, -1, amassado.amassado(), 0, 6, s);
-			assertEquals(0, Variacoes.decorado(c).extras(), "o teto amassado com carga");
+			Carro d = Variacoes.decorado(c);
+			assertEquals(0, d.extras(), "o teto amassado com carga");
+			Variacoes.Variacao v = Variacoes.escolha(d);
+			if (v == Variacoes.Variacao.BICICLETA_EM_CIMA || v == Variacoes.Variacao.BAGAGEM_NO_TETO && Carga.doVeiculo(d).pecas().isEmpty()) {
+				assertNull(Variacoes.rotulo(d), "o rótulo da variação que não aparece");
+				semRotulo++;
+			}
 		}
+		assertTrue(semRotulo > 20, "poucos tetos amassados com a variação: " + semRotulo);
 		System.out.printf(Locale.ROOT, "[medida] as regras: %d bagagens, %d motos na caçamba, %d baús de entrega, %d caídos (do virado)%n", bagagem, moto,
 				entrega, caidos);
 		assertTrue(bagagem > 50 && moto > 50 && entrega > 50 && caidos > 10, "poucos casos");
@@ -222,18 +232,58 @@ class VariacoesTest {
 		}
 	}
 
+	/**
+	 * O λ ESPERADO (⛑ 17/10/2026, a revisão da 1V): soma a CHANCE de cada variação aparecer em cada veículo (o tipo, a fila, a rolagem, o teto
+	 * amassado, o porta-malas aberto), sem o ruído do sorteio. As contas medidas são poucas (de 1 a 22 por variação nos 567 km de rodovia e nos
+	 * 231 km de rua): 0,48 medido era 0,35 esperado, e uma mudança que anda os carros (o merge da 1E) podia passar o teto só pela sorte.
+	 */
+	static void esperar(List<Carro> carros, Map<String, Double> esperado) {
+		for (Carro c : carros) {
+			TipoDeCarro t = c.tipo();
+			boolean fila = c.fila() > 0;
+			boolean preso = Variacoes.preso(c);
+			boolean teto = Variacoes.tetoAmassado(c);
+			double pv = 0;
+			switch (t) {
+				case MOTO -> esperado.merge(Variacoes.Variacao.BAU_DE_ENTREGA.nome, Variacoes.ENTREGA, Double::sum);
+				case PICAPE -> {
+					pv = Variacoes.MOTO_NA_CACAMBA;
+					esperado.merge(Variacoes.Variacao.MOTO_NA_CACAMBA.nome, pv, Double::sum);
+				}
+				case HATCH, SEDA, VAN, PICAPE_DUPLA -> {
+					double pb = fila ? Variacoes.BAGAGEM_NA_FILA : Variacoes.BAGAGEM;
+					double pc = t == TipoDeCarro.VAN ? 0 : fila ? Variacoes.BICICLETA_NA_FILA : Variacoes.BICICLETA;
+					pv = pb + pc;
+					// o de rodas com o teto amassado: a bagagem só aparece pela mala caída; a bicicleta, nunca
+					esperado.merge(Variacoes.Variacao.BAGAGEM_NO_TETO.nome, pb * (preso && teto ? Carga.MALA_CAIDA : 1), Double::sum);
+					esperado.merge(Variacoes.Variacao.BICICLETA_EM_CIMA.nome, preso && teto ? 0 : pc, Double::sum);
+				}
+				case CAMINHAO_ABERTO, CAMINHAO_BAU -> esperado.merge(Variacoes.Variacao.CARGA_ESPALHADA.nome,
+						!preso && (c.extras() & Variacoes.cargaDoCaminhao(t)) != 0 ? 1.0 : 0.0, Double::sum);
+				default -> {
+				}
+			}
+			if (ELEGIVEIS.contains(t) && t != TipoDeCarro.MOTO && c.portaAberta() == 2) {
+				esperado.merge(Variacoes.Variacao.CARGA_ESPALHADA.nome, (1 - pv) * Variacoes.PORTA_MALAS_COM_CARGA, Double::sum);
+			}
+		}
+	}
+
 	@Test
 	void oLambdaNasRodoviasENasRuas() {
 		long t0 = System.nanoTime();
 		Rodovias r = ComposicoesTest.mundo(11);
 		Map<String, Integer> naRodovia = new TreeMap<>();
+		Map<String, Double> esperadoNaRodovia = new TreeMap<>();
 		double kmDeRodovia = 0;
 		for (Trecho t : rodovias(r).values()) {
 			kmDeRodovia += t.comprimento() / 1000.0;
 			contar(Frota.daEstrada(r, t), naRodovia);
+			esperar(Frota.daEstrada(r, t), esperadoNaRodovia);
 		}
 		// as ruas de 10 metrópoles (a Frota das ruas, com as motos e as bicicletas da calçada)
 		Map<String, Integer> naRua = new TreeMap<>();
+		Map<String, Double> esperadoNaRua = new TreeMap<>();
 		double kmDeRua = 0;
 		int metropoles = 0;
 		for (int cx = 0; cx < 16 && metropoles < 10; cx++) {
@@ -248,6 +298,7 @@ class VariacoesTest {
 					if (t.rua() && vistos.add(t.semente())) {
 						kmDeRua += t.comprimento() / 1000.0;
 						contar(Frota.daEstrada(r, t), naRua);
+						esperar(Frota.daEstrada(r, t), esperadoNaRua);
 					}
 				}
 			}
@@ -269,11 +320,30 @@ class VariacoesTest {
 		System.out.printf(Locale.ROOT, "[medida] o λ por 10 km: nas %.0f km de rodovia %s (todas %.2f; as cenas de carga %.2f); nas %.0f km de rua de %d "
 				+ "metrópoles %s (todas %.2f; as cenas de carga %.2f); as contas %s e %s; %.1f s%n", kmDeRodovia, fmt(lambdaRodovia), totalRodovia, cargaRodovia,
 				kmDeRua, metropoles, fmt(lambdaRua), totalRua, cargaRua, naRodovia, naRua, (System.nanoTime() - t0) / 1e9);
-		// o teto de cada variação (λ 0,5 por 10 km do trecho onde ela vale) e de todas (3); a carga espalhada, 1 cena por 10 km
+		// o λ ESPERADO (a soma das chances, sem o ruído das poucas contas: ⛑ 17/10/2026, a revisão da 1V) contra o alvo e o teto
+		Map<String, Double> esperadoRodovia = new TreeMap<>();
+		Map<String, Double> esperadoRua = new TreeMap<>();
+		double todasRodovia = 0;
+		double todasRua = 0;
 		for (Variacoes.Variacao v : Variacoes.Variacao.values()) {
-			assertTrue(lambdaRodovia.get(v.nome) <= 0.5, v.nome + " na rodovia: " + lambdaRodovia.get(v.nome));
-			assertTrue(lambdaRua.get(v.nome) <= 0.5, v.nome + " na rua: " + lambdaRua.get(v.nome));
+			esperadoRodovia.put(v.nome, esperadoNaRodovia.getOrDefault(v.nome, 0.0) / kmDeRodovia * 10);
+			esperadoRua.put(v.nome, esperadoNaRua.getOrDefault(v.nome, 0.0) / kmDeRua * 10);
+			todasRodovia += esperadoRodovia.get(v.nome);
+			todasRua += esperadoRua.get(v.nome);
 		}
+		System.out.printf(Locale.ROOT, "[medida] o λ ESPERADO por 10 km (a soma das chances; o alvo de cada uma 0,25 a 0,4, o teto 0,5): na rodovia %s (todas "
+				+ "%.2f), na rua %s (todas %.2f)%n", fmt(esperadoRodovia), todasRodovia, fmt(esperadoRua), todasRua);
+		// o teto de cada variação (λ 0,5 por 10 km do trecho onde ela vale) e de todas (3), pelo esperado; as contas medidas, a folga de 3 desvios
+		// de Poisson sobre o teto (o sorteio de um mundo só)
+		for (Variacoes.Variacao v : Variacoes.Variacao.values()) {
+			assertTrue(esperadoRodovia.get(v.nome) <= 0.5, v.nome + " na rodovia (o esperado): " + esperadoRodovia.get(v.nome));
+			assertTrue(esperadoRua.get(v.nome) <= 0.5, v.nome + " na rua (o esperado): " + esperadoRua.get(v.nome));
+			double tetoRodovia = 0.5 * kmDeRodovia / 10;
+			double tetoRua = 0.5 * kmDeRua / 10;
+			assertTrue(naRodovia.getOrDefault(v.nome, 0) <= tetoRodovia + 3 * Math.sqrt(tetoRodovia), v.nome + " na rodovia: " + lambdaRodovia.get(v.nome));
+			assertTrue(naRua.getOrDefault(v.nome, 0) <= tetoRua + 3 * Math.sqrt(tetoRua), v.nome + " na rua: " + lambdaRua.get(v.nome));
+		}
+		assertTrue(todasRodovia <= 3 && todasRua <= 3, "todas juntas (o esperado)");
 		assertTrue(totalRodovia <= 3 && totalRua <= 3, "todas juntas");
 		assertTrue(cargaRodovia <= 1 && cargaRua <= 1, "a carga espalhada");
 		// e cada uma aparece (nenhuma some)

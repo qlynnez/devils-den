@@ -26247,8 +26247,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     193,
@@ -26334,8 +26334,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     384,
@@ -26421,8 +26421,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     274,
@@ -26508,8 +26508,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     296,
@@ -26595,8 +26595,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     401,
@@ -26682,8 +26682,8 @@
    "color": 0,
    "origin": [
     0,
-    0,
-    0
+    52,
+    50
    ],
    "uv_offset": [
     20,
@@ -110056,6 +110056,49 @@
       "6ff864bd-c910-5de0-b304-8ab3b174d38c",
       "9c1ca74a-cc54-542b-a3e0-d623528c7076",
       {
+       "name": "extra_basculador",
+       "origin": [
+        0,
+        0,
+        0
+       ],
+       "color": 0,
+       "uuid": "e6378dda-22ef-5a9a-8cc2-9cb8fa9ef466",
+       "export": true,
+       "mirror_uv": false,
+       "isOpen": true,
+       "locked": false,
+       "visibility": true,
+       "autouv": 0,
+       "children": [
+        "c1269b52-bdf0-5921-ba01-3fc8f58e2542",
+        "0e750f0b-1182-594f-911e-420d3c204450",
+        "87f13090-4f34-5802-9d39-05b8fd597dfe"
+       ]
+      },
+      {
+       "name": "extra_sacos",
+       "origin": [
+        0,
+        0,
+        0
+       ],
+       "color": 0,
+       "uuid": "a0d3b420-f49c-50f9-8149-11ecb01414bf",
+       "export": true,
+       "mirror_uv": false,
+       "isOpen": true,
+       "locked": false,
+       "visibility": true,
+       "autouv": 0,
+       "children": [
+        "69bd4955-030b-5a35-904a-c7d4336d8cf7",
+        "20b97eaf-8093-581a-84cc-0f350c68095f",
+        "ef05ff1f-243c-5201-9262-6a9e18b320d1",
+        "6884ad02-8406-540d-8b2b-3433122d4b50"
+       ]
+      },
+      {
        "name": "porta_malas__traseira_0",
        "origin": [
         0,
@@ -110078,7 +110121,13 @@
         "4618a97d-4c09-54db-92b4-4d0b621b795c",
         "94554f72-c574-5c5e-8f21-b4736a842dab",
         "63d24f45-c4fd-5455-818e-b7e6123c5d11",
-        "23190f91-324d-536b-b2d9-13e373a7d974"
+        "23190f91-324d-536b-b2d9-13e373a7d974",
+        "824b84f5-cf66-5e5b-8380-09d9dc62a914",
+        "497232bc-e3ba-5f55-af47-5974b29bcf1b",
+        "57609c57-f035-59b0-ba61-ea5a6c59318d",
+        "28784e82-ef9f-5306-8fa6-d30c7772ac90",
+        "384f7342-2280-5e85-aa1f-9304b95a591b",
+        "4d28181a-d025-5765-b30f-b829d24d10d1"
        ]
       }
      ]
@@ -110146,49 +110195,6 @@
      "children": [
       "a6ff75a6-b8f7-5ad2-a086-92861ba69de7",
       "1d6dd93a-571a-5671-811e-ebe2b43a4b03"
-     ]
-    },
-    {
-     "name": "extra_basculador",
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "color": 0,
-     "uuid": "e6378dda-22ef-5a9a-8cc2-9cb8fa9ef466",
-     "export": true,
-     "mirror_uv": false,
-     "isOpen": true,
-     "locked": false,
-     "visibility": true,
-     "autouv": 0,
-     "children": [
-      "c1269b52-bdf0-5921-ba01-3fc8f58e2542",
-      "0e750f0b-1182-594f-911e-420d3c204450",
-      "87f13090-4f34-5802-9d39-05b8fd597dfe"
-     ]
-    },
-    {
-     "name": "extra_sacos",
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "color": 0,
-     "uuid": "a0d3b420-f49c-50f9-8149-11ecb01414bf",
-     "export": true,
-     "mirror_uv": false,
-     "isOpen": true,
-     "locked": false,
-     "visibility": true,
-     "autouv": 0,
-     "children": [
-      "69bd4955-030b-5a35-904a-c7d4336d8cf7",
-      "20b97eaf-8093-581a-84cc-0f350c68095f",
-      "ef05ff1f-243c-5201-9262-6a9e18b320d1",
-      "6884ad02-8406-540d-8b2b-3433122d4b50"
      ]
     },
     {
@@ -110563,30 +110569,6 @@
       "1817aa53-23bf-5943-8209-ae112c63027a",
       "59697196-a4ed-5642-ac48-5e1d1f0c2bdf",
       "9484b134-01ee-52d3-8763-62ed5b64507b"
-     ]
-    },
-    {
-     "name": "carro__traseira_0",
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "color": 0,
-     "uuid": "ed0267a5-1d5f-531e-8ce0-99ef6d9644d2",
-     "export": true,
-     "mirror_uv": false,
-     "isOpen": true,
-     "locked": false,
-     "visibility": true,
-     "autouv": 0,
-     "children": [
-      "824b84f5-cf66-5e5b-8380-09d9dc62a914",
-      "497232bc-e3ba-5f55-af47-5974b29bcf1b",
-      "57609c57-f035-59b0-ba61-ea5a6c59318d",
-      "28784e82-ef9f-5306-8fa6-d30c7772ac90",
-      "384f7342-2280-5e85-aa1f-9304b95a591b",
-      "4d28181a-d025-5765-b30f-b829d24d10d1"
      ]
     },
     {

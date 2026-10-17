@@ -12,14 +12,17 @@ import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
 import com.devilsden.carros.JuntoDosCarros;
 import com.devilsden.carros.Amassado;
+import com.devilsden.carros.Avioes;
 import com.devilsden.carros.Carga;
 import com.devilsden.carros.NaColeta;
 import com.devilsden.carros.NaOficina;
+import com.devilsden.carros.Quedas;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.Variacoes;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.mojang.brigadier.CommandDispatcher;
@@ -55,7 +58,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
  *                                           coleta_batida no lugar de coleta, só os daquela cena
  * </pre>
  * Os tipos do ir, desde 17/10/2026: também frente (a frente arrancada), radiador, engrenagens e motor (o motor e as engrenagens também das
- * oficinas a até 600 blocos).
+ * oficinas a até 600 blocos) e roda_de_aviao (a roda solta dos destroços das quedas do ermo a até 2.000 blocos: vá antes à queda com o
+ * /dd aviao ir).
  * O ir é pela conta (as estradas e os postos a até 2.000 blocos: não gera terreno): o lugar é o sorteado, e o mundo pode ter posto a peça
  * num lugar de reserva (o outro lado do carro, mais perto) ou recusado (o chão torto, a parede, o meio bloco). O contar diz o que entrou.
  */
@@ -94,6 +98,8 @@ final class IrNasPecas {
 			case "radiador" -> p.tipo() == TipoDeCarro.PECA_RADIADOR;
 			case "engrenagens" -> p.tipo() == TipoDeCarro.PECA_ENGRENAGENS;
 			case "motor" -> p.tipo() == TipoDeCarro.PECA_MOTOR;
+			// a roda de avião das quedas (17/10/2026, a revisão da 1V): só a dos destroços, achada à parte (o ir)
+			case "roda_de_aviao" -> false;
 			default -> true;
 		};
 	}
@@ -157,6 +163,16 @@ final class IrNasPecas {
 						if (serve(filtro, s.primeiro(), false, false) && vistas.add(s.primeiro().semente())) {
 							achadas.add(s.primeiro());
 						}
+					}
+				}
+			}
+		}
+		if (filtro.equals("roda_de_aviao")) {
+			// a RODA DE AVIÃO deitada dos destroços das quedas do ermo (17/10/2026, a revisão da 1V: a câmera perto da roda, não do avião), pela conta
+			for (Queda q : rodovias.quedas().perto(px - RAIO, pz - RAIO, px + RAIO, pz + RAIO, 2)) {
+				for (Avioes.PecaSolta s : Quedas.daQueda(q, rodovias).avioes().pecas()) {
+					if (s.carro().tipo() == TipoDeCarro.PECA_RODA && vistas.add(s.carro().semente())) {
+						achadas.add(s.carro());
 					}
 				}
 			}

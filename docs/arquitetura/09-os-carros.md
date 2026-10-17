@@ -928,7 +928,7 @@ materiais novos do `lab/gera_carros.py`: `banda`, `forro`, `esqueleto`, `lasca`,
 | PECA_FRENTE_DE_CARRO (nova) | 26 x 8 x 3 | a FRENTE ARRANCADA: a capa do para-choque NA COR DO CARRO, a faixa preta com a entrada de ar, a GRADE e os DOIS FARÓIS (um quebrado), as pontas dobradas; de costas (a cara para cima) ou de cara no chão em 40% (`FRENTE_DE_CARA`: as costas pretas com os três suportes de aço). Fica no lugar do para-choque da frente do batido PESADO (o leve e o de trás continuam o para-choque) |
 | PECA_PARA_CHOQUE | 28 x 4 x 2 (as de antes) | o de trás e o da frente leve, com as duas LANTERNAS nas quinas; a barra é a pintura: na cor do carro em 60% (`PARA_CHOQUE_PINTADO`), ou o cinza do plástico de sol (`PLASTICO`, 0x6E6A64), nunca o preto do asfalto |
 | PECA_MIUDEZAS | 12 x 12 (de 16 x 16) | menos lascas e maiores (1 a 1,5 px, com o pixel de brilho); o RETROVISOR com a capa na cor do carro e o espelho; a CALOTA cromada com os furos em volta |
-| PECA_RODA_DE_CARRO, PECA_PNEUS_EMPILHADOS | as de antes | a ARTE COMUM DO PNEU (o plano §9.7): o flanco cinza de pó e sol (~(70,66,60)) com o anel do talão, a banda com os sulcos na diagonal, o ombro escuro (o vão entre os pneus da pilha), o pó por cima; nenhuma pseudo-letra; o aro claro com os 4 furos só na roda com aro |
+| PECA_RODA_DE_CARRO, PECA_PNEUS_EMPILHADOS | as de antes | a ARTE COMUM DO PNEU (o plano §9.7): o flanco cinza de pó e sol (~(70,66,60)) com o anel do talão, a banda com os sulcos na diagonal, o ombro escuro (o vão entre os pneus da pilha), o pó por cima; nenhuma pseudo-letra; o aro claro com os 4 furos só na roda com aro, com o cubo cromado mais claro que ele (⛑ 17/10/2026, a revisão da 1V: o cubo escuro emendava com os furos de cima e de baixo, e o aro lia "Φ" na prévia de `--escala 10`) |
 | PECA_MOTOR (nova) | 9 x 7 x 6 | o motor tirado: a MESMA ARTE do `MOTOR_NO_CAVALETE` da decoração (o bloco de ferro escuro, a tampa de válvulas, a correia com a polia cromada, o coletor, o cárter), sem o cavalete |
 | PECA_RADIADOR (nova) | 14 x 10 x 2 | a COLMEIA de alumínio (as aletas claras com o vão escuro, umas amassadas e enferrujadas), as caixas de plástico preto, a tampa, os tocos das mangueiras |
 | PECA_ENGRENAGENS (nova) | 7 x 6 x 2 | duas engrenagens deitadas (os DENTES desenhados na beira com as pontas claras, o furo do eixo) e o eixo de aço |
@@ -949,12 +949,14 @@ de elas saírem como antes; a frente dos prédios, a oficina, o presídio e os b
 | bagagem_no_teto | HATCH, SEDA, VAN, PICAPE_DUPLA | 0,32% / 1,5% | o `teto_bagageiro` (os trilhos e as travessas de aço preto) com as malas (`teto_malas_a` na metade da frente, `teto_malas_b` na de trás) ou a lona (`teto_lona`) e as CINTAS de elástico numa cor viva: 5 combinações |
 | bicicleta_em_cima | HATCH, SEDA, PICAPE_DUPLA | 0,4% / 1,2% | o suporte e a BICICLETA de pé ao comprido, de um lado do teto (`teto_bicicleta`, a vermelha; `teto_bicicleta_b`, a azul) |
 | moto_na_cacamba | PICAPE | 4% | a MOTO de pé com as cintas (`cacamba_moto` e `cacamba_cintas`, 60%) ou tombada (`cacamba_moto_tombada`); a TAMPA ABERTA (a moto de 30 px não cabe nos 27 da caçamba: a roda de trás fica na tampa baixada) |
-| bau_de_entrega | MOTO | 0,8% | o BAÚ DE ENTREGA (`entrega`): o cubo grande e LISO na cor 2, com a faixa refletiva cinza; sem marca nem palavra (a regra do projeto; o pedido dizia "estilo motoboy/iFood"); a moto perde o bauleto e fica com o banco fechado |
+| bau_de_entrega | MOTO | 0,7% | o BAÚ DE ENTREGA (`entrega`): o cubo grande e LISO na cor 2, com a faixa refletiva cinza; sem marca nem palavra (a regra do projeto; o pedido dizia "estilo motoboy/iFood"); a moto perde o bauleto e fica com o banco fechado |
 | carga_espalhada | o porta-malas aberto (6% dos 4% de porta-malas abertos); os caminhões aberto e baú VIRADOS com carga | — | a CARGA (abaixo) |
 
 - O que fica PRESO (os acessórios) só no de rodas e na diagonal (|rolagem| abaixo de 75); de lado ou capotado, a mesma variação vira o que
   CAIU (a bicicleta ou a moto deitada do lado: `Variacoes.caidos`, posta pelo `JuntoDosCarros.noChunk` como as peças) e o que se ESPALHOU (as
-  malas: a Carga). O teto amassado não leva carga em cima.
+  malas: a Carga). O teto amassado não leva carga em cima. O RÓTULO (`Variacoes.rotulo`: o medidor da onda 2) só conta a variação que
+  APARECE (`Variacoes.aparece`: o preso, o caído ou a carga; ⛑ 17/10/2026, a revisão da 1V: o de rodas com o teto amassado sorteia a
+  bagagem ou a bicicleta e fica sem nada em cima).
 - **O bauleto** (o `bau` de hoje, 25% das motos, o mesmo sorteio): menor e arredondado (o padrão da pergunta 1 do plano); a ficha guarda o
   trecho de antes do perfil (a colisão não muda).
 - **Os acessórios novos** têm a chance 0 na ficha, o nome depois dos de antes de cada tipo (o bit é a ordem alfabética: os de antes não andam;
@@ -977,16 +979,20 @@ baixo tem a face de cima firme (nada flutua).
 **O caminhão de lixo** (`CAMINHAO_DE_LIXO`, MAQUINA: fora da Mistura e da rua; no fim do enum, depois do `CACA`). O modelo
 (`lab/veiculos/caminhao_de_lixo.py`): o compactor de 15 m³ num caminhão toco, 136 x 40 x 52 px (8,5 x 2,5 x 3,25 m), a cabine avançada dos
 caminhões, a CAIXA na cor 2 com as nervuras por fora, a faixa clara e o teto em dois degraus, a TAMPA de trás que levanta (o porta_malas)
-com a boca de carga escura, a soleira com as faixas de alerta, os ESTRIBOS e as alças dos garis; os acessórios `basculador`, `espelhos`,
-`giroflex` (âmbar, apagado), `quebra_sol` e `sacos` (na boca); sem palavra nem brasão; amassa como os caminhões (a frente reta). A pintura
+com a boca de carga escura, a soleira com as faixas de alerta, os ESTRIBOS e as alças dos garis (todos no grupo da tampa, com o basculador e
+os sacos da boca: sobem com ela; ⛑ 17/10/2026, a revisão da 1V: no grupo do caminhão, ficavam no ar atrás dele com a tampa levantada); os
+acessórios `basculador`, `espelhos`, `giroflex` (âmbar, apagado), `quebra_sol` e `sacos` (na boca, só com a tampa abaixada); sem palavra nem brasão; amassa como os caminhões (a frente reta). A pintura
 (`Pinturas.daColeta`): a caixa na COR DA COLETA DA CIDADE (pela semente dela: o branco, o laranja, o verde, o amarelo, o azul, o cinza; os de
 uma cidade combinam), a cabine branca em 70%. **Onde** (`NaColeta`, conta pura guardada por cidade; o sal `NaColeta.SAL`, 0xCA77_0042): por
 cidade, λ = metros de rua / 20 km (1,3 na metrópole de raio 460, crescendo com o raio ao quadrado; 0,25 na vila), no máximo 3, no MEIO-FIO
 da rua da fachada de um prédio de COMÉRCIO (a loja, a farmácia, a conveniência, o mercado, o banco, a oficina, a feira), no meio da fachada
-ou 6 e 12 blocos para um lado ou o outro, sem encostar no mobiliário, nos carros da rua, no veículo da frente do prédio, noutro caminhão nem
-num ponto de coleta. As cenas: a tampa fechada 50%, levantada com os sacos 35% (a mancha do LIXO), batido (a frente na parede) ou virado de
-lado 15%. Os caminhões entram nos veículos de antes do chunk (passam pelos filtros) e têm as peças (a roda grande do sem rodas: o
-`JuntoDosCarros.temPecas` o inclui). Fica para quando o aterro sanitário da frente do lixo existir: o `NoAterroSanitario` (1 a 3 no aterro).
+ou 6 e 12 blocos para um lado ou o outro, o caminhão inteiro longe das pontas do trecho (a margem do `Frota`: o cruzamento, a praça; ⛑
+17/10/2026, a revisão da 1V: o passo para trás perto da esquina punha a traseira no cruzamento), sem encostar no mobiliário, nos carros da
+rua, no veículo da frente do prédio nem no dos VIZINHOS (`NaColeta.daFrenteDosVizinhos`, as fachadas a até 48 blocos; ⛑ a revisão da 1V: só o
+do próprio prédio era conferido, e o mundo 11 tinha um caminhão dentro do carro da frente do vizinho), noutro caminhão nem num ponto de coleta. As cenas: a tampa fechada 50% (15% com os sacos na boca), levantada 35% (a boca sobe vazia; os sacos caídos atrás são a
+mancha do LIXO, que a decoração enche), batido (a frente na parede) ou virado de lado 15%. Os caminhões entram nos veículos de antes do chunk (passam pelos filtros) e têm as peças (a roda grande do sem rodas: o
+`JuntoDosCarros.temPecas` o inclui). Fica para quando o aterro sanitário da frente do lixo existir: o `NoAterroSanitario` (1 a 3 no aterro);
+e para a costura com a frente do lixo (a I1), o caminhão "junto de uma caçamba" do `PontosDeColeta` (o plano §5.2 D: nenhum código o faz ainda).
 
 **O filtro da coleta** (a crítica do plano, ponto 8): no `Estacionar.veiculosDoChunk`, junto do filtro da queda, todo veículo de antes cuja
 pegada encosta (uma coluna) numa lixeira ou numa caçamba do `PontosDeColeta.perto` das Ruínas (a caçamba ocupa a coluna dela e a do lado para
@@ -996,7 +1002,8 @@ onde olha: `NaColeta.colunas`) sai; as peças perdem os lugares que caem numa co
 **As prévias:** `python lab/previa_carros.py hatch --cor 8E3328 --extras teto_bagageiro,teto_malas_a,teto_malas_b` (e `seda --extras
 teto_bicicleta`, `picape --extras cacamba_moto,cacamba_cintas --aberta malas`, `picape --extras cacamba_moto_tombada --aberta malas`, `moto
 --cor2 C0703A --extras entrega`, `caminhao_de_lixo --cor2 4C7A4A --extras espelhos,giroflex,sacos,basculador`, as peças com `--folha trem
---hatch`). **No jogo:** `/dd pecas ir frente|radiador|motor|engrenagens ...`, `/dd pecas ir variacao NOME INDICE VISTA DIST ALT` e `/dd pecas
+--hatch`). **No jogo:** `/dd pecas ir frente|radiador|motor|engrenagens|roda_de_aviao ...` (a roda de avião: a dos destroços das quedas do
+ermo, a partir de onde a câmera está), `/dd pecas ir variacao NOME INDICE VISTA DIST ALT` e `/dd pecas
 ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
 
 ## Medido
@@ -1097,9 +1104,15 @@ ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
   caído, a carga), nas 252 rodovias do mundo 11 (567 km): a bagagem 0,39, a moto na caçamba 0,37, a bicicleta 0,23, a carga espalhada 0,21, o
   baú de entrega 0,02 (a moto é da rua); todas 1,22; as cenas de carga 0,35. Nas ruas de 10 metrópoles (231 km): a bagagem 0,48, o baú de
   entrega 0,43, a bicicleta 0,30, a carga 0,30, a moto na caçamba 0,26; todas 1,77; as cenas de carga 0,48. O teto de cada uma é 0,5 (a
-  mesma duas vezes em até 9% das caminhadas: o plano, §5.2) e o de todas, 3; o teste reprova acima. ⛑ A primeira medida (a bagagem a 0,4% e
+  mesma duas vezes em até 9% das caminhadas: o plano, §5.2) e o de todas, 3. ⛑ A primeira medida (a bagagem a 0,4% e
   a carga do porta-malas a 8%) deu 0,56 e 0,52 nas ruas: as chances desceram para 0,32% e 6%; a bicicleta subiu de 0,25% para 0,4% (dava
   0,11 na rodovia, abaixo do alvo de 0,25).
+- ⛑ **O λ ESPERADO** (17/10/2026, a revisão da 1V): as contas acima são poucas (de 1 a 22 por variação), e o λ medido erra por ~30%: a
+  soma das CHANCES de cada veículo (o tipo, a fila, a rolagem, o teto amassado, o porta-malas aberto; `VariacoesTest.esperar`) dá, na rodovia,
+  a bagagem 0,35, a moto na caçamba 0,39, a bicicleta 0,29, a carga 0,21, o baú 0,03 (todas 1,27); nas ruas, a bagagem 0,34, o baú 0,37, a
+  bicicleta 0,39, a carga 0,32, a moto na caçamba 0,40 (todas 1,81): o 0,48 medido da bagagem era 0,35. O baú de entrega dava 0,43 esperado
+  nas ruas: a chance desceu de 0,8% para 0,7%. O teste reprova pelo ESPERADO acima do teto (0,5 cada, 3 todas); as contas medidas, só acima do
+  teto com a folga de 3 desvios de Poisson (o sorteio de um mundo só: a mudança que anda os carros, como o merge da 1E, não reprova pela sorte).
 - **As regras** (40.000 carros de cada tipo com variação, de rodas e virados): o decorado tem a mesma variação do de antes; os acessórios de
   antes não mudam (menos o bauleto da moto de entrega); o sem variação sai igual; o preso só no de rodas; a picape com a moto, a tampa aberta e
   uma moto só; a moto de entrega sem o bauleto e com o banco fechado; o teto amassado sem carga; o virado com a bicicleta ou a moto dá o caído.
@@ -1125,9 +1138,11 @@ ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
   77, o radiador 71, as engrenagens 78, o motor 80, o capô 100, o para-choque 107, a porta 118, as miudezas 149; nenhuma abaixo de 55 (o
   teste reprova).
 - **O caminhão de lixo** (o `NaColetaTest`, o mundo 11): nas 115 metrópoles, 33 sem, 40 com um, 27 com dois e 15 com três (a média 1,21;
-  ~24 km de rua por metrópole: λ 0,51 por 10 km de rua, o teto 0,8); nas 352 vilas, 276 sem, 67 com um, 9 com dois (a média 0,24); 224
-  caminhões: a tampa fechada 114, levantada 60 (com os sacos e a mancha do lixo), batido 36 e virado 14 (o batido conta também o amassado de
-  parado); todos no meio-fio de uma rua, sem encostar no mobiliário nem nos carros dela; os de uma cidade na mesma cor da coleta.
+  ~24 km de rua por metrópole: λ 0,51 por 10 km de rua, o teto 0,8); nas 352 vilas, 280 sem, 66 com um, 6 com dois (a média 0,22); 217
+  caminhões: a tampa fechada 105, levantada 66 (com a mancha do lixo; sem os sacos na boca, que sobe com a tampa), batido 32 e virado 14 (o
+  batido conta também o amassado de parado); todos no meio-fio de uma rua, longe das pontas do trecho, sem encostar no mobiliário, nos
+  carros dela nem no veículo da frente de nenhum prédio perto; os de uma cidade na mesma cor da coleta. (Antes da margem das pontas, da revisão de 17/10/2026: as vilas 276, 67 e 9, 224
+  caminhões.)
 - **As faces que piscam** (o `TrensTest`, desde 17/10/2026 também nos carros da rua com os acessórios novos, nas brigas com uma face deles):
   nenhuma. Achadas e consertadas: as malas lado a lado com a cinta no mesmo plano, a roda de trás da moto da caçamba no plano da tampa, o
   bagageiro do baú de entrega no plano do banco, o teto da caixa do caminhão de lixo no plano dos painéis, e o alto dos degraus e da caixa de

@@ -103,9 +103,11 @@ def _disco_de_pe(c, face, P, sl, base, det, ferr):
     cor[(d > ra) & (d <= ra + 0.9)] = TALAO
     metal = d <= ra
     cor[metal] = ARO
-    furos = metal & (np.abs(d - ra * 0.62) < 0.55) & (np.mod(np.degrees(np.arctan2(y - yc, z - zc)) + 360, 90) < 18)
+    # os 4 furos dos parafusos, de 15 graus para cada lado de 0, 90, 180 e 270 (os quatro na grade de 1 px do aro); o CUBO cromado mais claro que o aro (⛑ 17/10/2026, a revisão da 1V: o
+    # cubo escuro emendava com os furos de cima e de baixo numa barra, e o aro lia como um "Φ" na prévia de --escala 10: a pseudo-letra)
+    furos = metal & (np.abs(d - ra * 0.62) < 0.55) & (np.mod(np.degrees(np.arctan2(y - yc, z - zc)) + 375, 90) < 30)
     cor[furos] = (70, 68, 64)
-    cor[d <= max(1.0, ra * 0.28)] = (96, 94, 88)
+    cor[d <= max(1.0, ra * 0.28)] = (184, 182, 176)
     cor = np.clip(cor + ruido[..., None], 0, 255).astype(np.uint8)
     det[sl][dentro, :3] = cor[dentro]
     det[sl][dentro, 3] = 255

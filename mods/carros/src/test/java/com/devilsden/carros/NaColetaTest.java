@@ -103,7 +103,8 @@ class NaColetaTest {
 						batido++;
 					} else if (c.portaAberta() == 2) {
 						levantada++;
-						assertTrue((c.extras() & c.tipo().bit("sacos")) != 0, "a tampa levantada com os sacos");
+						// ⛑ 17/10/2026 (a revisão da 1V): a boca de carga sobe com a tampa; os sacos dela são os caídos atrás (a mancha), não os da boca
+						assertTrue((c.extras() & c.tipo().bit("sacos")) == 0, "a tampa levantada com os sacos na boca (que subiu)");
 						assertTrue(Carga.doVeiculo(c).mancha() != null && Carga.doVeiculo(c).mancha().tipo() == Carga.Tipo.LIXO, "a mancha do lixo");
 					} else {
 						fechada++;
@@ -143,10 +144,22 @@ class NaColetaTest {
 			}
 		}
 		assertTrue(rua != null && Math.abs(pos.lado()) <= rua.via().meiaPista + 1, c + ": fora da rua");
+		// ⛑ 17/10/2026 (a revisão da 1V): o caminhão inteiro longe das pontas do trecho (o cruzamento, a praça), com o deslize de 1,5 do Frota.naPista
+		double meio = c.tipo().comprimento / 32.0;
+		assertTrue(pos.estacao() - meio >= NaColeta.margem(rua.a()) - 1.6 && pos.estacao() + meio <= rua.comprimento() - NaColeta.margem(rua.b()) + 1.6,
+				c + ": na ponta do trecho (" + pos.estacao() + " de " + rua.comprimento() + ")");
 		Sinalizacao s = r.sinalizacaoDe(rua);
 		List<double[]> reservas = new ArrayList<>(s != null ? s.reservas(rua) : List.of());
 		assertFalse(Frota.encosta(c, rua, reservas), c + ": no mobiliário");
 		assertFalse(NaFrente.encostaEmAlgum(c, Frota.daEstrada(r, rua)), c + ": num carro da rua");
+		// ⛑ 17/10/2026 (a revisão da 1V): nem no veículo da frente de nenhum prédio perto (o do vizinho também)
+		List<Carro> daFrente = new ArrayList<>();
+		for (com.devilsden.ruinas.cidade.Planta planta : r.plantasPerto((int) c.x() - 40, (int) c.z() - 40, (int) c.x() + 40, (int) c.z() + 40)) {
+			for (com.devilsden.ruinas.cidade.Predio q : planta.predios()) {
+				daFrente.addAll(NaFrente.doPredio(r, q));
+			}
+		}
+		assertFalse(NaFrente.encostaEmAlgum(c, daFrente), c + ": no veículo da frente de um prédio");
 	}
 
 	@Test
