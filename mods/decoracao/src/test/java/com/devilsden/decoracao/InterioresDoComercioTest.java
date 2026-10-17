@@ -49,7 +49,9 @@ class InterioresDoComercioTest {
 						moveis++;
 						String quem = tipo + " " + w + " x " + d + " " + frente + ": " + m;
 						assertTrue(p.contem(m.x(), m.z()), quem + " fora do lote");
-						assertTrue(celulas.add(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z()), quem + " em cima de outro");
+						// o de parede da parte 2 (17/10/2026) vai no bloco de cima do piso: a célula dele é a de cima
+						int acima = m.mobilia().naParede() ? 1 : 0;
+						assertTrue(celulas.add(((long) m.x() << 40) ^ ((long) (m.y() + acima) << 20) ^ m.z()), quem + " em cima de outro");
 						int x = m.x() - p.x0();
 						int y = m.y() - p.piso();
 						int z = m.z() - p.z0();

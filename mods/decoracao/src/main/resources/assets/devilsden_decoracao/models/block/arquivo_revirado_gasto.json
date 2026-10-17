@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/arquivo_revirado",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege_gasto",
+    "aco_bege": "devilsden_decoracao:block/aco_bege_gasto",
+    "resma": "devilsden_decoracao:block/resma_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -80,7 +80,14 @@ public enum Mobilia {
 	// rasgada, o jornal no chão (sem letra), a garrafa PET, as garrafas de vidro, as latas amassadas e os cacos do vidro de janela (as
 	// GARRAFAS_QUEBRADAS são os cacos de garrafa); passáveis, sem colisão, dois arranjos pela posição; na meia-laje, o LIXO_NA_LAJE
 	SACOLA_RASGADA(false, 4), JORNAL_NO_CHAO(false, 1), GARRAFA_PET(false, 3), GARRAFAS_DE_VIDRO(false, 3), LATAS_AMASSADAS(false, 2),
-	CACOS_DE_VIDRO(false, 1);
+	CACOS_DE_VIDRO(false, 1),
+	// ---------------------------------------------------------------- a atualização de variação (a frente 2D, 17/10/2026; o plano §9.2, com o
+	// corte 2 do §12: 10 dos 15 blocos de prioridade A; o buffet, a maca, a TV no suporte, o colchão e o tanque de lavar ficam reservados,
+	// nesta ordem, para depois destes). O pedido do dono: "identificar itens complementares aos já existentes"; no escritório, "a cadeira
+	// do chefe diferente da dos funcionários" e os papéis no chão. Os de PAREDE (o relógio, o extintor, o espelho: naParede) vão no bloco de
+	// cima do piso sem gastar a célula do chão (a capacidade CIMA do pós-passe, Interiores.parteDois)
+	CADEIRA_DE_DIRETOR(true, 20), CADEIRA_FIXA(true, 15), ARQUIVO_REVIRADO(true, 15), PAPEIS_ESPALHADOS(false, 1), RELOGIO_DE_PAREDE(false, 1),
+	EXTINTOR(false, 1), ESPELHO_DE_BANHEIRO(false, 1), BOTIJAO_DE_GAS(true, 9), CADEIRA_EM_LONGARINA(false, 14), LIVROS_CAIDOS(false, 2);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -105,7 +112,7 @@ public enum Mobilia {
 	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
 	public boolean passavel() {
 		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS
-				|| this == PORTA_DE_CELA || this.naLaje() || this.semColisao();
+				|| this == PORTA_DE_CELA || this == PAPEIS_ESPALHADOS || this == LIVROS_CAIDOS || this.naLaje() || this.semColisao();
 	}
 
 	/**
@@ -113,7 +120,16 @@ public enum Mobilia {
 	 * (17/10/2026), os miúdos do lixo novo (o jogador passa por cima); só o contorno fino para quebrar.
 	 */
 	public boolean semColisao() {
-		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo();
+		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede();
+	}
+
+	/**
+	 * Vai NA PAREDE, no bloco de cima do piso, sem gastar a célula do chão (a capacidade CIMA da parte 2, 17/10/2026): o relógio, o extintor e
+	 * o espelho do banheiro, pendurados acima do móvel baixo (a pia, a mesa) ou da célula livre. O Mobiliar só os põe onde o bloco de cima tem
+	 * ar e a parede de trás está lá; sem colisão (não prendem quem passa rente à parede).
+	 */
+	public boolean naParede() {
+		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO;
 	}
 
 	/** Um MIÚDO do lixo novo das ruas (a atualização de variação, 17/10/2026): a sacola rasgada, o jornal, as garrafas, as latas, os cacos? */
@@ -133,6 +149,21 @@ public enum Mobilia {
 	 */
 	public boolean precisaDoDeCima() {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA;
+	}
+
+	/**
+	 * Os de 1 bloco cujo modelo ainda passa um pouco do bloco (o monitor da mesa, a caixa registradora, a torneira, o pavio do castiçal, a
+	 * estufa e o baleiro do balcão, as garrafas da mesa de bar; de 16,2 a 20 px: a conta do lab/gera_decoracao.py, conferida pelo
+	 * BlocosDaDecoracaoTest): a parte 2 não pendura o extintor, o espelho nem o varal em cima deles.
+	 */
+	private static final Set<Mobilia> PASSAM_DO_BLOCO = Set.of(ARMARIO_DE_COZINHA, BALCAO_COM_CAIXA, BALCAO, CAIXA_DE_MERCADO, CASTICAL,
+			CRIADO_MUDO, FOGAO, FREEZER_HORIZONTAL, GONDOLA, MESA_DE_BAIA, MESA_DE_BAR, MESA_DE_ESCRITORIO, PAINEL_DE_CONTROLE, PIA_DE_COZINHA,
+			// a parte 2: o arquivo revirado tombado (a gaveta puxada fica para cima)
+			ARQUIVO_REVIRADO);
+
+	/** O modelo (de alguma variante) passa de 16 px: o bloco de cima não fica livre de todo (a parte 2, 17/10/2026)? */
+	public boolean passaDoBloco() {
+		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -173,11 +204,29 @@ public enum Mobilia {
 			// a 4ª leva
 			BANCADA_COM_ESPELHO, QUADRO_NA_PAREDE, CORTINA_RASGADA, CESTO_DE_ROUPA, SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE,
 			// a atualização de variação (17/10/2026): o plástico fino e o papel do lixo novo
-			SACOLA_RASGADA, JORNAL_NO_CHAO);
+			SACOLA_RASGADA, JORNAL_NO_CHAO,
+			// a parte 2 (a frente 2D, 17/10/2026): as folhas soltas e os livros caídos
+			PAPEIS_ESPALHADOS, LIVROS_CAIDOS);
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this);
+	}
+
+	/**
+	 * Quantas VARIANTES desenhadas o móvel tem (a capacidade VAR da parte 2, 17/10/2026; o bloco é o BlocoMovelComVariante, a variante 0 é o
+	 * desenho de antes): a mesa de escritório 6 (o monitor de hoje, o notebook, os papéis empilhados com as pastas, a impressora de mesa, o
+	 * telefone, a vazia), a cadeira giratória 3 (as cores do tecido), o balcão 4 (o de antes, a estufa de salgados, o baleiro, os papéis e o
+	 * telefone da recepção), a mesa de bar 2 (a de antes, as garrafas e os copos); os outros, 1.
+	 */
+	public int variantes() {
+		return switch (this) {
+			case MESA_DE_ESCRITORIO -> 6;
+			case CADEIRA_GIRATORIA -> 3;
+			case BALCAO -> 4;
+			case MESA_DE_BAR -> 2;
+			default -> 1;
+		};
 	}
 
 	/** O estado do móvel: o de sempre (já velho), o gasto e o tombado. */

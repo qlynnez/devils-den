@@ -1,47 +1,272 @@
 {
   "variants": {
-    "estado=inteiro,facing=north": {
+    "estado=inteiro,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar"
     },
-    "estado=inteiro,facing=east": {
+    "estado=inteiro,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1"
+    },
+    "estado=inteiro,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar"
+    },
+    "estado=inteiro,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar"
+    },
+    "estado=inteiro,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar"
+    },
+    "estado=inteiro,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar"
+    },
+    "estado=inteiro,facing=east,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar",
       "y": 90
     },
-    "estado=inteiro,facing=south": {
+    "estado=inteiro,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 90
+    },
+    "estado=inteiro,facing=south,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar",
       "y": 180
     },
-    "estado=inteiro,facing=west": {
+    "estado=inteiro,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 180
+    },
+    "estado=inteiro,facing=west,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar",
       "y": 270
     },
-    "estado=gasto,facing=north": {
+    "estado=inteiro,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar",
+      "y": 270
+    },
+    "estado=gasto,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_gasto"
     },
-    "estado=gasto,facing=east": {
+    "estado=gasto,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_gasto"
+    },
+    "estado=gasto,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto"
+    },
+    "estado=gasto,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto"
+    },
+    "estado=gasto,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto"
+    },
+    "estado=gasto,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto"
+    },
+    "estado=gasto,facing=east,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
       "y": 90
     },
-    "estado=gasto,facing=south": {
+    "estado=gasto,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
       "y": 180
     },
-    "estado=gasto,facing=west": {
+    "estado=gasto,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
       "y": 270
     },
-    "estado=tombado,facing=north": {
+    "estado=gasto,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_tombado"
     },
-    "estado=tombado,facing=east": {
+    "estado=tombado,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_tombado"
+    },
+    "estado=tombado,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado"
+    },
+    "estado=tombado,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado"
+    },
+    "estado=tombado,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado"
+    },
+    "estado=tombado,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado"
+    },
+    "estado=tombado,facing=east,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
       "y": 90
     },
-    "estado=tombado,facing=south": {
+    "estado=tombado,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=south,variante=0": {
       "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
       "y": 180
     },
-    "estado=tombado,facing=west": {
+    "estado=tombado,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_v1_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/mesa_de_bar_tombado",
       "y": 270
     }

@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_giratoria",
+  "textures": {
+    "tecido_cinza": "devilsden_decoracao:block/tecido_vermelho"
+  }
+}

@@ -94,7 +94,8 @@ public final class Guardados {
 	 */
 	static Mobilia movel(Ambiente a, String tipo, boolean barril, double u) {
 		return switch (a) {
-			case ESCRITORIO -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
+			// a diretoria (a parte 2, 17/10/2026) guarda como o escritório (ela só nasce no pós-passe: aqui é por completude)
+			case ESCRITORIO, DIRETORIA -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
 			case VENDINHA -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
 			// o estoque do mercado (a 4ª leva) guarda o que o salão guardava
 			case MERCADO, DEPOSITO -> Mobilia.GELADEIRA_DE_BEBIDAS;

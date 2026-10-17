@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_escritorio_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "resma": "devilsden_decoracao:block/resma_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}

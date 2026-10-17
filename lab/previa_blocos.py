@@ -61,7 +61,11 @@ _texturas = {}
 def textura(nome):
     """A textura (RGBA, 16x16) pelo nome 'devilsden_ruinas:block/x' (a primeira imagem da animada)."""
     if nome not in _texturas:
-        arquivo = os.path.join(ASSETS, "textures", "block", nome.split("block/")[1] + ".png")
+        pasta = ASSETS
+        if nome.startswith("devilsden_ruinas:") and NS != "devilsden_ruinas:":
+            # a decoração empresta a arte das Ruínas (o mostrador do relógio de parede, a parte 2)
+            pasta = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas")
+        arquivo = os.path.join(pasta, "textures", "block", nome.split("block/")[1] + ".png")
         im = Image.open(arquivo).convert("RGBA")
         w = im.size[0]
         _texturas[nome] = np.array(im.crop((0, 0, w, w)).resize((16, 16), Image.NEAREST), float)
@@ -275,17 +279,33 @@ AMBIENTES_DA_DECORACAO = {
     "miudos": ("sacola_rasgada", "jornal_no_chao", "garrafa_pet", "garrafas_de_vidro", "latas_amassadas", "cacos_de_vidro", "pneu_solto",
                "pilha_de_pneus", "garrafas_quebradas", "lixo_espalhado"),
 }
+# a parte 2 (a frente 2D, 17/10/2026): os 10 novos e as variantes desenhadas (a cena decoracao_parte2 e a decoracao_variantes)
+AMBIENTES_DA_DECORACAO["parte2"] = ("cadeira_de_diretor", "cadeira_fixa", "arquivo_revirado", "papeis_espalhados", "relogio_de_parede",
+                                    "extintor", "espelho_de_banheiro", "botijao_de_gas", "cadeira_em_longarina", "livros_caidos")
+# as variantes: o móvel e quantas ele tem (a 0 é a de antes)
+VARIANTES_DA_DECORACAO = {"mesa_de_escritorio": 6, "cadeira_giratoria": 3, "balcao": 4, "mesa_de_bar": 2}
 # os de dois blocos (a parte "cabeceira" e a "pes", os pés à frente)
 DUPLOS_DA_DECORACAO = {"cama_hospitalar", "escada_rolante", "mesa_de_sinuca", "cama_de_casal", "cama_de_solteiro"}
 
 
+def cena_das_variantes():
+    """As variantes desenhadas da parte 2 (a mesa, a giratória, o balcão, a mesa de bar): cada uma inteira, numa fila por móvel."""
+    cena = []
+    for j, (b, n) in enumerate(VARIANTES_DA_DECORACAO.items()):
+        for v in range(n):
+            cena.append((b, {"estado": "inteiro", "facing": "north", "variante": str(v)}, (v * 2, 0, j * 3)))
+    return cena
+
+
 def cena_da_decoracao(nome):
+    if nome == "decoracao_variantes":
+        return cena_das_variantes()
     qual = nome.split("_", 1)[1] if "_" in nome else None
     blocos = [b for a, lista in AMBIENTES_DA_DECORACAO.items() if qual in (None, a) for b in lista]
     cena = []
     for i, b in enumerate(blocos):
         for j, estado in enumerate(("inteiro", "gasto", "tombado")):
-            props = {"estado": estado, "facing": "north"}
+            props = {"estado": estado, "facing": "north", "variante": "0"}
             if b in DUPLOS_DA_DECORACAO:
                 cena.append((b, {**props, "parte": "cabeceira"}, (i * 2, 0, j * 3)))
                 cena.append((b, {**props, "parte": "pes"}, (i * 2, 0, j * 3 - 1)))

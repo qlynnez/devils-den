@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/espelho_de_banheiro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "espelho": "devilsden_decoracao:block/espelho_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

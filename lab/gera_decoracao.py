@@ -52,11 +52,15 @@ def escrever(pasta, nome, obj):
 # ======================================================================================================== a caixa
 
 
-def B(de, ate, mat, faces=None, sem=(), rot=None, uvdy=0):
+def B(de, ate, mat, faces=None, sem=(), rot=None, uvdy=0, uvs=None):
     """Uma caixa de 'de' a 'ate' (px) com o material 'mat' em todas as faces; 'faces' troca o de algumas; 'sem' tira faces (o plano
     de uma face só: a planta, a corrente). 'uvdy' (a 4ª leva): a UV é a da caixa 'uvdy' px abaixo (o quadro e o espelho no alto da
-    parede, de 16 a 30; o lixo descido para a meia-laje, -8): a textura não fica espremida pela UV cortada em 0..16."""
-    return {"de": list(de), "ate": list(ate), "mat": mat, "faces": dict(faces or {}), "sem": tuple(sem), "rot": rot, "uvdy": uvdy}
+    parede, de 16 a 30; o lixo descido para a meia-laje, -8): a textura não fica espremida pela UV cortada em 0..16. 'uvs' (a parte 2,
+    17/10/2026): a UV dada de uma face (o mostrador inteiro do relógio na face de 10 px)."""
+    c = {"de": list(de), "ate": list(ate), "mat": mat, "faces": dict(faces or {}), "sem": tuple(sem), "rot": rot, "uvdy": uvdy}
+    if uvs:
+        c["uvs"] = dict(uvs)
+    return c
 
 
 def uv(face, a, b):
@@ -77,7 +81,7 @@ def elemento(c):
     for f in ("north", "south", "east", "west", "up", "down"):
         if f in c["sem"]:
             continue
-        e["faces"][f] = {"uv": uv(f, a, b), "texture": "#" + c["faces"].get(f, c["mat"])}
+        e["faces"][f] = {"uv": c.get("uvs", {}).get(f) or uv(f, a, b), "texture": "#" + c["faces"].get(f, c["mat"])}
     if c["rot"]:
         e["rotation"] = c["rot"]
     return e
@@ -96,7 +100,10 @@ def tombar(caixas):
         ate = [b[0], b[2] - zmin, 16 - a[1]]
         faces = {VIRA[f]: m for f, m in c["faces"].items()}
         sem = tuple(VIRA[f] for f in c["sem"])
-        novas.append({"de": de, "ate": ate, "mat": c["mat"], "faces": faces, "sem": sem, "rot": None, "uvdy": 0})
+        nova = {"de": de, "ate": ate, "mat": c["mat"], "faces": faces, "sem": sem, "rot": None, "uvdy": 0}
+        if c.get("uvs"):
+            nova["uvs"] = {VIRA[f]: u for f, u in c["uvs"].items()}
+        novas.append(nova)
     return novas
 
 
@@ -1136,6 +1143,153 @@ def compressor_de_ar():
             B((5, 12, 6), (8, 13, 9), "aco_cinza")]
 
 
+# ---------------------------------------------------------------- a atualização de variação, a parte 2 da decoração (a frente 2D, 17/10/2026)
+# o pedido do dono (16/10/2026): "identificar itens complementares aos já existentes"; no escritório, a impressora, o notebook, os papéis no
+# chão ou empilhados nas mesas, "a cadeira do chefe diferente da dos funcionários". O plano §6.2 com o corte 2 (10 blocos de prioridade A,
+# as variantes desenhadas da mesa, da giratória, do balcão e da mesa de bar). Nada de letra, número nem marca; nada aceso.
+
+
+def mesa_lisa():
+    """A mesa de escritório sem nada em cima (o tampo, os pés de chapa e o painel de trás): a base das variantes."""
+    return [B((0, 11, 1), (16, 12, 15), "madeira_clara"), B((11, 0, 2), (15, 11, 14), "aco_cinza"),
+            B((1, 0, 2), (2, 11, 14), "aco_cinza"), B((2, 3, 13), (11, 11, 14), "aco_cinza")]
+
+
+def mesa_notebook():
+    """A mesa com o NOTEBOOK aberto (a tela apagada, inclinada para trás) e o mouse."""
+    return mesa_lisa() + [B((4, 12, 3.5), (12, 12.6, 9), "aco_cinza", {"up": "plastico_preto"}),
+                          B((4, 12.6, 9), (12, 18, 9.6), "aco_cinza", {"north": "tela"}, rot={"origin": [8, 12.6, 9.3], "axis": "x", "angle": 22.5}),
+                          B((13, 12, 4), (14.2, 12.6, 5.6), "plastico_preto")]
+
+
+def mesa_papeis():
+    """A mesa com os PAPÉIS EMPILHADOS e as pastas (o pedido do dono: "papéis ... empilhados nas mesas"): duas pilhas e as pastas coloridas."""
+    return mesa_lisa() + [B((2, 12, 3), (7, 14.5, 8), "resma"), B((2.4, 14.5, 3.6), (6.6, 15.2, 7.4), "resma"),
+                          B((8, 12, 2.5), (13, 13, 8), "plastico_azul"), B((8.4, 13, 3), (12.6, 13.7, 7.6), "plastico_vermelho"),
+                          B((3, 12, 10), (9, 12.4, 13.5), "resma", rot={"origin": [6, 12, 11.75], "axis": "y", "angle": 22.5})]
+
+
+def mesa_impressora():
+    """A mesa com a IMPRESSORA de mesa (a bege, a bandeja do papel atrás e a saída na frente) e o teclado largado."""
+    return mesa_lisa() + [B((3, 12, 6), (12, 15.5, 12.5), "plastico_bege", {"up": "plastico_preto"}),
+                          B((4, 15.5, 10.5), (11, 16, 13), "resma"), B((4, 12.6, 3.5), (11, 13.2, 6), "plastico_preto"),
+                          B((4.5, 13.2, 4), (10.5, 13.4, 5.6), "resma"), B((12.5, 12, 3), (15, 12.4, 9), "plastico_preto")]
+
+
+def mesa_telefone():
+    """A mesa com o TELEFONE de mesa (o fone no gancho), os papéis soltos e a caneca."""
+    return mesa_lisa() + [B((9, 12, 3), (13, 13.4, 7.5), "plastico_bege"), B((9.2, 13.4, 3.6), (12.8, 14.2, 5), "plastico_preto"),
+                          B((10, 13.4, 5.8), (12, 13.6, 7), "plastico_preto"), B((2, 12, 2), (7, 12.3, 8.5), "resma"),
+                          B((3, 12, 10), (5, 14, 12), "louca")]
+
+
+def mesa_vazia():
+    """A mesa vazia (levaram tudo): só uma folha esquecida no tampo."""
+    return mesa_lisa() + [B((6, 12, 6), (10, 12.2, 11), "resma", rot={"origin": [8, 12, 8.5], "axis": "y", "angle": -22.5})]
+
+
+def balcao_estufa():
+    """O balcão com a ESTUFA de salgados (o vidro sujo, a prateleira de dentro, vazia) em cima."""
+    return balcao() + [B((1.5, 14, 4), (14.5, 14.5, 13.5), "cromado"), B((1.5, 14.5, 4), (14.5, 19.5, 13.5), "vidro", sem=("down",)),
+                       B((2, 16.8, 4.5), (14, 17.2, 13), "cromado"), B((1.5, 19.5, 4), (14.5, 20, 13.5), "cromado")]
+
+
+def balcao_baleiro():
+    """O balcão com o BALEIRO (o pote de vidro com a tampa vermelha e as balas no fundo, sem rótulo) e a caixinha de chiclete."""
+    return balcao() + [B((5.5, 14, 6), (10.5, 15.8, 11), "plastico_amarelo"), B((5.5, 15.8, 6), (10.5, 16.6, 11), "plastico_verde"),
+                       B((5.5, 14, 6), (10.5, 19, 11), "vidro"), B((5.2, 19, 5.7), (10.8, 20, 11.3), "plastico_vermelho"),
+                       B((11.5, 14, 4), (14, 15.2, 6.5), "plastico_azul")]
+
+
+def balcao_recepcao():
+    """O balcão da RECEPÇÃO: os papéis, a prancheta e o telefone de mesa."""
+    return balcao() + [B((10, 14, 4), (14, 15.4, 8.5), "plastico_bege"), B((10.2, 15.4, 4.6), (13.8, 16.2, 6), "plastico_preto"),
+                       B((2, 14, 4), (8, 14.3, 11), "resma"), B((3, 14.3, 5), (7.5, 14.6, 9), "madeira_escura")]
+
+
+def mesa_de_bar_garrafas():
+    """A mesa de bar com as GARRAFAS (a verde e a marrom, sem rótulo) e os copos da última rodada."""
+    return mesa_de_bar() + [B((4, 12, 4), (5.6, 17, 5.6), "vidro_verde"), B((4.4, 17, 4.4), (5.2, 19, 5.2), "vidro_verde"),
+                            B((10, 12, 9.5), (11.6, 16.5, 11.1), "vidro_marrom"), B((10.4, 16.5, 9.9), (11.2, 18.5, 10.7), "vidro_marrom"),
+                            B((8, 12, 4.5), (9.4, 14, 5.9), "vidro"), B((4.5, 12, 10), (5.9, 14, 11.4), "vidro")]
+
+
+def cadeira_de_diretor():
+    """A CADEIRA DE DIRETOR (o pedido do dono: "a cadeira do chefe diferente da dos funcionários"): a base de estrela cromada, o assento
+    largo e o encosto alto de couro preto com o apoio da cabeça, os braços estofados."""
+    return [B((2.5, 0, 7.5), (13.5, 1, 8.5), "cromado"), B((7.5, 0, 2.5), (8.5, 1, 13.5), "cromado"), B((7.4, 1, 7.4), (8.6, 6, 8.6), "cromado"),
+            B((2.5, 6, 2.5), (13.5, 8.5, 13.5), "couro"), B((2.5, 8.5, 12), (13.5, 18.5, 14.5), "couro"),
+            B((3.5, 18.5, 12.2), (12.5, 20, 14.3), "couro"), B((1.5, 8.5, 4), (2.5, 11, 11), "couro"), B((13.5, 8.5, 4), (14.5, 11, 11), "couro"),
+            B((1.7, 6.5, 9), (2.3, 8.5, 10), "cromado"), B((13.7, 6.5, 9), (14.3, 8.5, 10), "cromado")]
+
+
+def cadeira_fixa():
+    """A CADEIRA FIXA (a da visita e da reunião): os quatro pés de tubo, o assento e o encosto estofados em azul."""
+    caixas = [B((3, 6, 3), (13, 7.5, 13), "tecido_azul"), B((3, 7.5, 12), (13, 15, 13.5), "tecido_azul"),
+              B((3, 5.5, 3), (13, 6, 13), "ferro_escuro")]
+    for x, z in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        caixas.append(B((x, 0, z), (x + 1, 5.5, z + 1), "ferro_escuro"))
+    return caixas
+
+
+def arquivo_revirado():
+    """O ARQUIVO REVIRADO (a sala saqueada; não guarda nada): as gavetas de cima puxadas, as pastas e as folhas saindo, a de baixo torta."""
+    return [B((2, 0, 3), (14, 15, 16), "aco_bege"), B((2.6, 11.4, -1), (13.4, 14.6, 3), "aco_bege", {"up": "resma"}),
+            B((3.2, 14.6, -0.5), (12.8, 15.8, 2.5), "resma"), B((2.6, 7.7, 0.5), (13.4, 10.9, 3), "aco_bege", {"up": "resma"}),
+            B((7, 12.8, -1.4), (9, 13.4, -1), "cromado"), B((7, 9, 0.1), (9, 9.6, 0.5), "cromado"),
+            B((2.5, 0.3, 2.6), (13.5, 3.5, 3), "aco_bege"), B((2.5, 3.9, 2.6), (13.5, 7.3, 3), "aco_bege")]
+
+
+def papeis_espalhados():
+    """As FOLHAS SOLTAS no chão (o pedido do dono: os papéis no chão; a papelada de hoje é o monte): a camada fina, passável."""
+    return [B((0, 0, 0), (16, 0.25, 16), "folhas_soltas", sem=("north", "south", "east", "west"))]
+
+
+def relogio_de_parede(hora=0):
+    """O RELÓGIO DE PAREDE parado (a mesma arte do mostrador do relógio da estação das Ruínas: os traços, nenhum número), na caixa preta
+    redonda de cantos, encostado na parede de trás, no bloco de cima do piso; quatro horas paradas, sorteadas pela posição."""
+    return [B((3, 5, 15), (13, 15, 16), "plastico_preto", {"north": "mostrador_%d" % hora}, uvs={"north": [0, 0, 16, 16]}),
+            B((7.5, 15, 15.4), (8.5, 15.6, 16), "ferro_escuro")]
+
+
+def extintor():
+    """O EXTINTOR vermelho no suporte da parede (sem rótulo), no bloco de cima do piso, embaixo: o cilindro, a válvula, o gatilho e a
+    mangueira."""
+    return [B((7, 1, 15.2), (9, 11, 16), "ferro_escuro"), B((6, 0, 11.4), (10, 9, 15.2), "aco_vermelho"),
+            B((7, 9, 12.4), (9, 10.4, 14.2), "cromado"), B((6.6, 10.4, 12.8), (9.6, 11, 13.8), "plastico_preto"),
+            B((10, 1.5, 12.8), (10.8, 9.8, 13.6), "plastico_preto")]
+
+
+def espelho_de_banheiro():
+    """O ESPELHO DO BANHEIRO: o armarinho branco com a porta de espelho (sujo, sem reflexo desenhado) e a prateleirinha embaixo."""
+    return [B((2, 1.5, 13.5), (14, 15, 16), "plastico_branco", {"north": "espelho"}), B((3, 1, 12.4), (13, 1.5, 16), "plastico_branco"),
+            B((12.6, 7.5, 13.2), (13.2, 9, 13.5), "cromado")]
+
+
+def botijao_de_gas():
+    """O BOTIJÃO de gás de cozinha (o de 13 kg: o pé, o corpo redondo, o ombro, a alça e a válvula), liso, sem marca; três cores pela
+    posição (CORES)."""
+    return [B((5, 0, 5), (11, 1, 11), "ferro_escuro"), B((4.5, 1, 5.5), (11.5, 7.5, 10.5), "aco_azul"),
+            B((5.5, 1, 4.5), (10.5, 7.5, 11.5), "aco_azul"), B((5.5, 7.5, 5.5), (10.5, 8.5, 10.5), "aco_azul"),
+            B((5, 8.5, 7.4), (11, 9.2, 8.6), "ferro_escuro"), B((7.5, 8.5, 7.5), (8.5, 9.5, 8.5), "latao")]
+
+
+def cadeira_em_longarina():
+    """A CADEIRA EM LONGARINA (a de espera presa na barra): o assento e o encosto de plástico azul em cima da barra de ferro, que corre
+    o bloco inteiro: as vizinhas emendam (a barra sem as pontas, nada no mesmo plano)."""
+    return [B((0, 3, 6.5), (16, 4.5, 8.5), "ferro_escuro", sem=("east", "west")), B((7, 4.5, 6), (9, 6, 9), "ferro_escuro"),
+            B((1.5, 6, 3), (14.5, 7.5, 13), "plastico_azul"), B((1.5, 7.5, 12), (14.5, 14, 13.5), "plastico_azul"),
+            B((7, 0, 2), (9, 0.8, 13), "ferro_escuro"), B((7.4, 0.8, 7), (8.6, 3, 8), "ferro_escuro")]
+
+
+def livros_caidos():
+    """Os LIVROS CAÍDOS no chão: um aberto (a capa e as folhas), um fechado torto e outro aberto, sem nada escrito; passáveis."""
+    giro = {"origin": [11, 0, 11.5], "axis": "y", "angle": 22.5}
+    return [B((2, 0, 3), (9, 0.6, 8), "tecido_vermelho"), B((2.4, 0.6, 3.4), (8.6, 1.3, 7.6), "resma"),
+            B((9, 0, 9), (13, 1.6, 14), "plastico_azul", rot=giro), B((4, 0, 10), (8, 0.5, 14.5), "tecido_marrom"),
+            B((4.3, 0.5, 10.3), (7.7, 1.0, 14.2), "resma")]
+
+
 # o id -> (o nome em português, em inglês, o desenho, tomba?, a ferramenta). A ORDEM é a do enum Mobilia.java (o teste confere).
 MOVEIS = {
     # o escritório
@@ -1293,14 +1447,41 @@ MOVEIS = {
     "garrafas_de_vidro": ("Garrafas de vidro", "Glass bottles", garrafas_de_vidro, False, "pickaxe"),
     "latas_amassadas": ("Latas amassadas", "Crushed cans", latas_amassadas, False, "pickaxe"),
     "cacos_de_vidro": ("Cacos de vidro", "Broken window glass", cacos_de_vidro, False, "pickaxe"),
+    # a parte 2 da decoração (a frente 2D, 17/10/2026; no fim da Mobilia, na ordem do plano §9.2, com o corte 2)
+    "cadeira_de_diretor": ("Cadeira de diretor", "Executive chair", cadeira_de_diretor, True, "pickaxe"),
+    "cadeira_fixa": ("Cadeira fixa", "Guest chair", cadeira_fixa, True, "pickaxe"),
+    "arquivo_revirado": ("Arquivo revirado", "Ransacked filing cabinet", arquivo_revirado, True, "pickaxe"),
+    "papeis_espalhados": ("Papéis espalhados", "Loose papers", papeis_espalhados, False, "axe"),
+    "relogio_de_parede": ("Relógio de parede (parado)", "Wall clock (stopped)", relogio_de_parede, False, "pickaxe"),
+    "extintor": ("Extintor (vazio)", "Fire extinguisher (empty)", extintor, False, "pickaxe"),
+    "espelho_de_banheiro": ("Espelho de banheiro", "Bathroom mirror cabinet", espelho_de_banheiro, False, "pickaxe"),
+    "botijao_de_gas": ("Botijão de gás (vazio)", "Gas cylinder (empty)", botijao_de_gas, True, "pickaxe"),
+    "cadeira_em_longarina": ("Cadeira em longarina", "Beam seating", cadeira_em_longarina, False, "pickaxe"),
+    "livros_caidos": ("Livros caídos", "Fallen books", livros_caidos, False, "axe"),
 }
 # os miúdos com dois arranjos (o segundo espelhado; o blockstate tem a lista e o jogo sorteia pela posição: nada com cara de padrão)
-ARRANJOS = ("sacola_rasgada", "jornal_no_chao", "garrafa_pet", "garrafas_de_vidro", "latas_amassadas", "cacos_de_vidro")
+ARRANJOS = ("sacola_rasgada", "jornal_no_chao", "garrafa_pet", "garrafas_de_vidro", "latas_amassadas", "cacos_de_vidro",
+            # a parte 2 (17/10/2026): as camadas novas também
+            "papeis_espalhados", "livros_caidos")
 # as três cores do saco de lixo (o preto de sempre, o verde-escuro e o azul-acinzentado; o plano §5.3 A): o mesmo desenho com a textura
 # trocada, na lista do blockstate (o jogo sorteia pela posição)
 CORES_DO_SACO = ("saco_de_lixo", "sacos_de_lixo", "saco_na_laje", "sacos_na_laje")
 # os tombados desenhados à mão (o tombar de antes punha a pilha de pneus de pé em fila)
 TOMBADOS = {"pilha_de_pneus": pilha_de_pneus_tombada}
+# a parte 2 (17/10/2026): as VARIANTES desenhadas (a propriedade "variante" do BlocoMovelComVariante, de 0 a 5; a 0 é o desenho de antes, e
+# a variante que o móvel não tem repete a 0): o desenho de cada uma, ou o material trocado (a cor da cadeira giratória). O número de cada
+# lista é o Mobilia.variantes do Java (o BlocosDaDecoracaoTest confere os modelos).
+VARIANTES = {"mesa_de_escritorio": [mesa_notebook, mesa_papeis, mesa_impressora, mesa_telefone, mesa_vazia],
+             "cadeira_giratoria": [("tecido_cinza", "tecido_azul"), ("tecido_cinza", "tecido_vermelho")],
+             "balcao": [balcao_estufa, balcao_baleiro, balcao_recepcao],
+             "mesa_de_bar": [mesa_de_bar_garrafas]}
+MAXIMO_DA_VARIANTE = 5
+# as cores pela posição (a lista do blockstate; o jogo sorteia): o botijão azul, verde ou cinza (sem marca)
+CORES = {"botijao_de_gas": ("aco_azul", ("aco_verde", "aco_cinza"))}
+# o relógio de parede nas quatro horas paradas do relógio da estação (a mesma arte: as texturas são as das Ruínas, sem cópia)
+HORAS_DO_RELOGIO = 4
+EXTERNAS = {"mostrador_%d" % h: "devilsden_ruinas:block/relogio_%d" % h for h in range(HORAS_DO_RELOGIO)}
+ASSETS_DAS_RUINAS = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas")
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)
 DUPLOS = {"cama_hospitalar": {"cabeceira": cama_cabeceira, "pes": cama_pes, "tira": {"colchao"}},
@@ -1312,7 +1493,21 @@ PARTES = ("cabeceira", "pes")
 
 
 def textura(m, gasto):
+    if m in EXTERNAS:
+        # a arte das Ruínas (o mostrador do relógio da estação): a mesma no inteiro e no gasto
+        return EXTERNAS[m]
     return NS + "block/" + m + ("_gasto" if gasto else "")
+
+
+def trocar_material(pasta, nome, base, de, para):
+    """Os modelos de uma cor (ou de um material) trocada: o inteiro, o gasto e o tombado (se há) do desenho 'base', com o 'de' no lugar do
+    'para'; devolve os nomes de cada estado."""
+    escrever(pasta, nome, {"parent": NS + "block/" + base, "textures": {de: textura(para, False)}})
+    escrever(pasta, nome + "_gasto", {"parent": NS + "block/" + base + "_gasto", "textures": {de: textura(para, True)}})
+    if os.path.exists(os.path.join(pasta, base + "_tombado.json")):
+        escrever(pasta, nome + "_tombado", {"parent": NS + "block/" + base + "_tombado", "textures": {de: textura(para, True)}})
+        return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_tombado"}
+    return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_gasto"}
 
 
 def modelos_do_desenho(pasta, nome, caixas, tomba, tira=None):
@@ -1356,9 +1551,31 @@ def gerar():
                             v["y"] = y
                         variantes[f"estado={estado},facing={facing},parte={parte}"] = v
             item = nome + "_cabeceira"
+        elif nome in VARIANTES:
+            # a parte 2: a variante desenhada (a chave "variante" de 0 a 5; a que o móvel não tem repete a 0)
+            est = [modelos_do_desenho(pasta_m, nome, fazer(), tomba)]
+            for v, desenho in enumerate(VARIANTES[nome], start=1):
+                if isinstance(desenho, tuple):
+                    est.append(trocar_material(pasta_m, f"{nome}_v{v}", nome, desenho[0], desenho[1]))
+                else:
+                    est.append(modelos_do_desenho(pasta_m, f"{nome}_v{v}", desenho(), tomba))
+            for estado in ESTADOS:
+                for facing, y in FACINGS.items():
+                    for v in range(MAXIMO_DA_VARIANTE + 1):
+                        modelo = {"model": NS + "block/" + est[v if v < len(est) else 0][estado]}
+                        if y:
+                            modelo["y"] = y
+                        variantes[f"estado={estado},facing={facing},variante={v}"] = modelo
+            item = nome
         else:
             est = modelos_do_desenho(pasta_m, nome, fazer(), tomba)
             outros = [modelos_do_desenho(pasta_m, nome + "_b", espelhar(fazer()), tomba)] if nome in ARRANJOS else []
+            if nome in CORES:
+                for cor in CORES[nome][1]:
+                    outros.append(trocar_material(pasta_m, f"{nome}_{cor}", nome, CORES[nome][0], cor))
+            if nome == "relogio_de_parede":
+                for h in range(1, HORAS_DO_RELOGIO):
+                    outros.append(modelos_do_desenho(pasta_m, f"{nome}_{h}", relogio_de_parede(h), tomba))
             if nome in CORES_DO_SACO:
                 for cor in ("verde", "azul"):
                     for estado_base, sufixo in ((est["inteiro"], ""), (est["gasto"], "_gasto")):
@@ -1402,15 +1619,18 @@ def conferir():
     for bloco in MOVEIS:
         bs = json.load(open(os.path.join(ASSETS, "blockstates", bloco + ".json"), encoding="utf-8"))["variants"]
         partes = list(PARTES) if bloco in DUPLOS else [None]
+        # a parte 2: os de variante têm a chave "variante" de 0 a 5
+        extras = [f",variante={v}" for v in range(MAXIMO_DA_VARIANTE + 1)] if bloco in VARIANTES else [""]
         for parte in partes:
             for estado in ESTADOS:
                 for facing in FACINGS:
-                    k = f"estado={estado},facing={facing}" + (f",parte={parte}" if parte else "")
-                    if k not in bs:
-                        erros.append(f"{bloco}: falta o estado {k}")
-                        continue
-                    for modelo in (bs[k] if isinstance(bs[k], list) else [bs[k]]):
-                        erros += conferir_modelo(bloco, modelo["model"].split("block/")[1], pasta_t)
+                    for extra in extras:
+                        k = f"estado={estado},facing={facing}" + (f",parte={parte}" if parte else "") + extra
+                        if k not in bs:
+                            erros.append(f"{bloco}: falta o estado {k}")
+                            continue
+                        for modelo in (bs[k] if isinstance(bs[k], list) else [bs[k]]):
+                            erros += conferir_modelo(bloco, modelo["model"].split("block/")[1], pasta_t)
     print("conferência:", "ok" if not erros else erros[:20])
     return not erros
 
@@ -1427,6 +1647,9 @@ def conferir_modelo(bloco, nome, pasta_t):
         for t in m.get("textures", {}).values():
             if t.startswith(NS) and not os.path.exists(os.path.join(pasta_t, t.split("block/")[1] + ".png")):
                 erros.append(f"{bloco}: a textura {t} não existe")
+            if t.startswith("devilsden_ruinas:") and not os.path.exists(os.path.join(ASSETS_DAS_RUINAS, "textures", "block",
+                                                                                     t.split("block/")[1] + ".png")):
+                erros.append(f"{bloco}: a textura das Ruínas {t} não existe")
         for e in m.get("elements", []):
             for f in e["faces"].values():
                 if any(v < 0 or v > 16 for v in f["uv"]):

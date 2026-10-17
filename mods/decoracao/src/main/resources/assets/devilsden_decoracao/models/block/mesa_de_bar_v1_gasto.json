@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_bar_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "vidro_verde": "devilsden_decoracao:block/vidro_verde_gasto",
+    "vidro_marrom": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto"
+  }
+}

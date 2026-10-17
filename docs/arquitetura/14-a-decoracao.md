@@ -1,10 +1,10 @@
 ---
-title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
+title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva e a parte 2): os móveis dos interiores das cidades e da indústria, os guardados, o lixo das calçadas e os complementos
 atualizado: 17/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2
 ---
 
-# A decoração (mod devilsden_decoracao, da 1ª à 4ª leva)
+# A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
 
 ## O que é
 
@@ -35,6 +35,11 @@ cabeleireiro (caras novas da loja), o quadro e o vaso nas paredes, a cortina ras
 Desde 16/10/2026, **o comércio das cidades** (a ressalva 5 do dono: o banco, a oficina mecânica e a feira das Ruínas,
 [[08-cidades-e-estradas]]): os ambientes AGENCIA, CAIXAS, MECANICA e FEIRA e mais 3 móveis (122 ao todo): o organizador de fila, o motor
 no cavalete e o compressor de ar. Detalhes na seção "O comércio", abaixo.
+
+Desde 17/10/2026, **a parte 2** (a atualização de variação, a frente 2D; o pedido do dono de 16/10/2026: "identificar itens complementares
+aos já existentes"): um PÓS-PASSE com o sorteio próprio, depois das receitas (que não mudam), com a cadeira do chefe, as variantes desenhadas
+dos tampos, os de parede, as luminárias de teto e os empréstimos das Ruínas e dos Carros, mais 10 móveis (132 ao todo) e a sala saqueada.
+Detalhes na seção "A parte 2", abaixo.
 
 É um **mod próprio**, no nível 4: lê as Ruínas (os prédios desenhados, as ruas) e os Carros (para desviar dos veículos); ninguém o lê.
 **Não muda nenhum prédio**: lê o Volume pronto (`Rodovias.volume`, já com o estrago e a queda) e só escreve onde o Volume e o mundo têm
@@ -249,6 +254,54 @@ das Ruínas ([[08-cidades-e-estradas]], "O comércio"); aqui, o que fica dentro 
   o bloco, a tampa de válvulas, as polias, o coletor; sem marca) e o COMPRESSOR DE AR (o tanque deitado, os pés, o cabeçote com o volante,
   o manômetro, a alça). Todos tombam. A prévia: `PreviaDosInterioresTest` (o banco, a oficina mecânica e a feira).
 
+### A parte 2 (a atualização de variação, 17/10/2026)
+O pedido do dono (16/10/2026, item 5): "identificar itens complementares aos já existentes"; no escritório, a impressora, o notebook, os
+papéis no chão ou empilhados nas mesas, "a cadeira do chefe diferente da dos funcionários"; "o mesmo raciocínio vale para todos os
+ambientes"; e, da integração (item 7), "a folha de papel na mesa e no chão". O plano é o `docs/design/estudos/variacao/plano.md` §6.2, com o
+**corte 2** do §12 (o portão do orçamento): 10 dos 15 blocos de prioridade A (o buffet, a maca, a TV no suporte, o colchão no chão e o tanque
+de lavar com a área de serviço ficaram reservados, nessa ordem, para depois destes) e uma cena rara só, a sala saqueada (o teto caído e a
+última rodada ficaram). Os números são proposta do agente.
+- **O pós-passe** (`Interiores.parteDois`, a conta pura): as receitas rodam iguais (o `Interiores.deAntes`; a prova é a digital delas no
+  `InterioresTest`, 0xD4500E78B75EBA7A em 162.067 móveis, tirada antes da frente) e, com o sorteio próprio de cada cômodo (`SAL_PARTE_2`),
+  a parte 2 só TROCA no lugar (a cadeira do chefe no lugar da giratória ou da de madeira, a longarina no lugar da fileira de cadeiras de
+  espera, o arquivo revirado, a variante do tampo, a cor da cadeira) e ACRESCENTA (os novos do chão onde a densidade e o caminho ainda
+  deixam, o mesmo `Arranjo.por`; as camadas passáveis; os de parede; os do teto; os emprestados). O `Interiores.mobiliado` devolve o
+  `Mobiliado`: os móveis, os emprestados, o ambiente final de cada cômodo (a DIRETORIA só aparece aqui) e a cena.
+- **As quatro capacidades** (o plano §6.2): **VAR**, a variante desenhada no próprio móvel (o `BlocoMovelComVariante`, a propriedade
+  `variante` de 0 a 5; nada de bloco em cima de bloco): a mesa de escritório (o monitor de hoje em 62% das comuns, ~55% de todas; o
+  notebook, os papéis empilhados com as pastas, a impressora de mesa, o telefone, a vazia), a cadeira giratória (cinza, azul, vinho: a cor do
+  cômodo em 85% delas), o balcão (a estufa de salgados, o baleiro, os papéis e o telefone da recepção, pela cara do cômodo) e a mesa de bar
+  (as garrafas e os copos, 35% delas). **CIMA**, o de parede no bloco de cima do piso, sem gastar a célula do chão (`Mobilia.naParede`): o
+  relógio parado (a mesma arte do mostrador do relógio da estação das Ruínas, quatro horas pela posição), o extintor (embaixo, perto da
+  porta) e o espelho com o armarinho sobre a pia do banheiro; só onde a parede de verdade continua no bloco de cima (a janela começa nele
+  em muitas paredes) e o móvel de baixo não passa do bloco (`Mobilia.passaDoBloco`). **TETO**, o bloco debaixo do teto (a altura do teto de
+  cada célula, `Comodo.teto`): a luminária do metrô. **EMP**, o empréstimo de um bloco de outro mod, posto como ele é (um desenho por objeto
+  real): a `LUMINARIA_DE_TETO` das Ruínas (a grade de uma a cada 6 a 9 células, cada uma em 80%, inteira, pendurada ou caída no chão pelo
+  estado do prédio; na cozinha e na quitinete, uma no meio), o `VARAL` das Ruínas (de parede a parede, no bloco de cima do piso, na quitinete
+  e na lavanderia) e a `MALA` dos Carros (no chão do quarto e da quitinete, deitada, de pé ou aberta, numa das 4 cores).
+- **A cadeira do chefe** (a DIRETORIA): em cada andar de escritório, em 55% deles (a conta: 53% dos andares da amostra), a sala de uma mesa
+  só vira a DIRETORIA (a CADEIRA DE DIRETOR de couro e encosto alto no lugar da giratória, o tampo com o telefone, os papéis ou o notebook,
+  as CADEIRAS FIXAS de visita do outro lado da mesa); sem ela, a sala pequena sem mesa ganha a ilha do chefe; sem nenhuma (o andar aberto
+  da torre), o salão: a ilha do chefe longe da porta, ou a cadeira de diretor na mesa (ou na baia) mais longe da porta. Na delegacia e no
+  banco, uma por prédio (o delegado, o gerente: 43%), com a cadeira fixa da visita; as outras mesas dos gerentes e da delegacia ganham a
+  visita em 60 e 50%.
+- **Os 10 móveis novos** (no fim do `Mobilia`, na ordem do plano §9.2): a CADEIRA DE DIRETOR, a CADEIRA FIXA, o ARQUIVO REVIRADO (as gavetas
+  puxadas com as folhas; não guarda), os PAPÉIS ESPALHADOS (as folhas soltas, poucas: a papelada é o monte; passáveis), o RELÓGIO DE PAREDE,
+  o EXTINTOR, o ESPELHO DE BANHEIRO (os três de parede, sem colisão), o BOTIJÃO DE GÁS (junto do fogão; azul, verde ou cinza pela posição,
+  sem marca), a CADEIRA EM LONGARINA (a barra corre o bloco inteiro: as vizinhas emendam) e os LIVROS CAÍDOS (na frente da estante da sala,
+  entre as carteiras, perto dos bancos da igreja). Texturas novas: as folhas soltas e o papel empilhado (`resma`); o resto com os materiais
+  de antes.
+- **As frequências** (o `InterioresTest`, a amostra de 20 tipos; os cômodos com móveis das receitas e de 6 células ou mais): cada item novo
+  entre 20 e 60% dos cômodos de cada ambiente dele (de 21% o varal da quitinete a 54% o extintor do mercado), o espelho no banheiro em 44%
+  (o que define o ambiente pode passar), o arquivo revirado raro (4 a 6%), nenhum fora da lista dele (`Interiores.ONDE` e `ONDE_EMPRESTADO`:
+  a complementaridade). O botijão saiu da lanchonete (as receitas dela enchem a densidade: 19%) e a longarina da agência (o salão não tem
+  fileiras de espera).
+- **A sala saqueada** (a cena rara; `SAL_CENAS`, no máximo uma por prédio): 0,5% dos cômodos de 16 ou mais do escritório, da diretoria, da
+  delegacia, da agência e dos caixas (0,48% medido); os arquivos revirados, as cadeiras e os gaveteiros tombados em 70%, as folhas em 30 a 50%
+  do chão livre, os tampos com os papéis ou vazios. λ ≈ 0,16 por caminhada de 10 km (a conta do ER §3; a meta da crítica, ponto 12: ≤ 0,5).
+- **Fora (o corte e o depois):** a indústria (o `InterioresDaIndustria` não tem o pós-passe), os blocos de prioridade B e C, as outras
+  cenas, a área de serviço, o berço e o orelhão (perguntas 14 e 15 do plano), os cacos na vitrine estilhaçada (depende do vidro da 2G).
+
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
@@ -262,6 +315,10 @@ Desde a revisão da 4ª leva (16/10/2026), o que passa de 1 bloco (`Mobilia.prec
 bancadas com o painel e o espelho, a cortina) só entra se o bloco de **cima** também tem ar e não é de veículo; o quadro
 (`noBlocoDeCima`) vai no bloco de cima do piso. O guardado alto debaixo de algo vira o gaveteiro, com o mesmo loot. O
 `BlocosDaDecoracaoTest` reprova o modelo de mais de 20 px que não pede o bloco de cima.
+Desde a parte 2 (17/10/2026): o móvel com variante entra com ela (`BlocoMovel.estado(rumo, estado, variante)`); o de parede
+(`Mobilia.naParede`) vai no bloco de cima do piso só onde ele tem ar, nenhum veículo, e a parede de trás tem a face firme virada para ele; o
+emprestado (`Mobiliar.emprestar`), depois dos móveis do prédio: a luminária no bloco debaixo do teto só com o ar nele e a face de baixo do
+teto firme, a caída e a mala onde cabe, o varal no ar do bloco de cima do piso. O cache guarda o `Mobiliado` inteiro.
 
 ### O lixo nas calçadas (LixoNasRuas)
 Conta pura: em cada coluna de **calçada** das ruas das cidades (a rua da vila e a avenida; a mesma regra da Estrada, o `Leito.faixa`;
@@ -291,6 +348,10 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
 - **O cômodo vazio demais:** o cômodo pode ter virado passagem (o gargalo: o corredor de 1 e o vão entre a escada e a parede não recebem
   nada) ou a densidade do prédio destruído chegou no teto. A prévia mostra as entradas (os pontos verdes).
 - **O lixo da meia-laje voando:** a laje de baixo sumiu depois (o mundo editado); o Mobiliar confere a laje na hora de pôr.
+- **A parte 2 mudou um cômodo aprovado:** a digital das receitas do `InterioresTest` (`asReceitasDeHojeNaoMudam`) reprova; o limite do
+  pós-passe (`oPosPasseSoTrocaNoLugarEAcrescenta`) diz qual troca saiu da lista.
+- **O relógio ou o extintor sem a parede atrás:** a parede do piso não é a de cima (a janela); o pós-passe confere o bloco de cima no
+  Volume e o Mobiliar a face firme no mundo; se faltou, o Volume e o mundo divergem ali (o estrago, a queda).
 
 ## O que conferir antes de mexer
 - Os testes: `ComodosTest` (os casos desenhados à mão), `InterioresTest` (200 prédios de cada tipo, 40 das torres, dos hospitais, dos
@@ -306,7 +367,10 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
   colocada girada nos quatro rumos), `InterioresDoComercioTest` (a revisão de 16/10/2026: o banco, a oficina e a feira em todos os
   tamanhos que a escolha dos lotes aceita, as quatro frentes: 1.156 prédios, 40.872 móveis, nenhum fora do lote, em cima de outro, dentro
   de uma peça, voando nem em cima do fosso) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
-  bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades.
+  bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades. Desde a
+  parte 2 (17/10/2026): a digital das receitas, o limite do pós-passe (só as trocas da lista, no lugar e no rumo; o custo impresso), as
+  faixas e a complementaridade dos itens novos, a cadeira do chefe por andar e por prédio, a sala saqueada rara, as variantes, os de parede
+  e os emprestados no lugar; e o `BlocosDaDecoracaoTest` confere as variantes e o que passa do bloco.
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente
   (`decoracao_mercado.png`, `_farmacia`, `_vendinha`, `_conveniencia`, `_hospital_terreo`, `_hospital_quartos`, `_escritorio`, `_parque`,
   `_praca`; da 2ª leva, `_loja_roupa`, `_loja_bar`, `_loja_restaurante`, `_loja_lanchonete`, `_shopping_terreo`, `_shopping_alimentacao`,
@@ -314,10 +378,12 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
   `_industria_armazem`, `_industria_metalurgica`; da 4ª, `_posto`, `_loja_lavanderia`, `_loja_cabeleireiro`, `_casa_sobrado`, `_industria_quimica`,
   `_industria_silos`) e a rua com o lixo (`decoracao_lixo_nas_ruas.png`), na pasta da variável
   DEVILSDEN_PREVIAS, ou em `java.io.tmpdir/devilsden-previas-decoracao`.
-- **No jogo:** `/dd decoracao vitrine` (os 119, 17 por linha), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
+- **No jogo:** `/dd decoracao vitrine` (os 132, 17 por linha), `/dd decoracao vitrine parte2` (os 10 novos de perto, as variantes e os
+  emprestados), `/dd decoracao ir diretoria INDICE` e `/dd decoracao ir sala_saqueada INDICE` (a parte 2), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
   mobiliado), `/dd decoracao lixo INDICE` (a câmera na calçada, olhando um monte), `/dd decoracao guardado INDICE` e `/dd decoracao industria MOVEL INDICE` (a 3ª leva: a câmera
   a 3 da frente do guardado, ou do móvel da indústria) e `/dd decoracao contar RAIO NOME` (o `IrNaDecoracao` do devilsden_dev); os
-  roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt`, o `decoracao-3.txt` e o `decoracao-4.txt` (mundo novo).
+  roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt`, o `decoracao-3.txt`, o `decoracao-4.txt` e, da parte 2, o
+  `variacao-decoracao2.txt` (o mundo novo `teste_var_decoracao2`, a semente 20261003).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]

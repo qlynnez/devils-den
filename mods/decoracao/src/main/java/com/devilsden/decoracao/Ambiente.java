@@ -92,7 +92,15 @@ public enum Ambiente {
 	/** A FEIRA a céu aberto (nos corredores e nos becos): o lixo, os sacos, as caixas de papelão, os engradados, as cadeiras dos feirantes. */
 	FEIRA,
 	/** Sem móvel (o depósito pequeno demais, o prédio sem interior). */
-	NENHUM;
+	NENHUM,
+	// ---------------------------------------------------------------- a atualização de variação (a frente 2D, 17/10/2026; o plano §9.2: no fim)
+	/**
+	 * A DIRETORIA (a cara nova da parte 2; o pedido do dono: "a cadeira do chefe diferente da dos funcionários"): a sala de uma mesa só do
+	 * escritório, promovida no PÓS-PASSE (a receita do cômodo é a do escritório, que não muda): a cadeira de diretor na mesa, as cadeiras
+	 * fixas de visita na frente dela, o tampo com os papéis, o telefone ou o notebook. Uma por andar de escritório, em ~55% deles; nunca pela
+	 * tabela do tipo (Interiores.parteDois). A ÁREA DE SERVIÇO ficou no corte 2 (o plano §12), reservada para depois desta.
+	 */
+	DIRETORIA;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main

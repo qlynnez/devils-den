@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "resma": "devilsden_decoracao:block/resma_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto"
+  }
+}

@@ -127,5 +127,15 @@
   "block.devilsden_decoracao.garrafa_pet": "Plastic bottle",
   "block.devilsden_decoracao.garrafas_de_vidro": "Glass bottles",
   "block.devilsden_decoracao.latas_amassadas": "Crushed cans",
-  "block.devilsden_decoracao.cacos_de_vidro": "Broken window glass"
+  "block.devilsden_decoracao.cacos_de_vidro": "Broken window glass",
+  "block.devilsden_decoracao.cadeira_de_diretor": "Executive chair",
+  "block.devilsden_decoracao.cadeira_fixa": "Guest chair",
+  "block.devilsden_decoracao.arquivo_revirado": "Ransacked filing cabinet",
+  "block.devilsden_decoracao.papeis_espalhados": "Loose papers",
+  "block.devilsden_decoracao.relogio_de_parede": "Wall clock (stopped)",
+  "block.devilsden_decoracao.extintor": "Fire extinguisher (empty)",
+  "block.devilsden_decoracao.espelho_de_banheiro": "Bathroom mirror cabinet",
+  "block.devilsden_decoracao.botijao_de_gas": "Gas cylinder (empty)",
+  "block.devilsden_decoracao.cadeira_em_longarina": "Beam seating",
+  "block.devilsden_decoracao.livros_caidos": "Fallen books"
 }
