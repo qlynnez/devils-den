@@ -166,21 +166,33 @@ public final class Acampamento {
 		}
 	}
 
+	/** O acampamento com o segundo ninho permitido (o de dentro das bases: o jeito de antes). */
+	public static void desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta, SplittableRandom r) {
+		desenhar(o, u0, v0, lu, lv, barracas, chegaPeloInicio, cor, falta, true, r);
+	}
+
 	/**
 	 * O ACAMPAMENTO no retângulo (u0, v0)-(u0 + lu − 1, v0 + lv − 1) da obra: a beira da via em v0 (a frente das barracas), quem chega pela
 	 * via vem do lado de u0 ('chegaPeloInicio') ou do de u0 + lu − 1. Uma barraca (lu ≥ COM_UMA) ou duas (lu ≥ COM_DUAS), o ninho de
 	 * metralhadora na ponta de quem chega, a mesa, as caixas e os galões na frente, o varal no fundo, o lixo espalhado. A cor (0 a verde, 1 a
-	 * areia), o estrago 'falta' (de 0 a 1) e o sorteio r.
+	 * areia), o estrago 'falta' (de 0 a 1) e o sorteio r. Sem 'segundoNinho' (17/10/2026: a ponta de quem sai é a entrada da rampa da
+	 * pista), só o ninho de quem chega.
+	 * <p>
+	 * ⛑ 17/10/2026 (a frente 1C; o dono: "a tenda aparece literalmente enfincada dentro dos blocos de areia"): a barraca começava na fileira
+	 * de trás do ninho (encostada nos sacos); agora começa uma fileira depois (o vão de 1 entre a lona e o saco), e o varal vai para a última
+	 * fileira (a barraca de 6 de fundo chega à penúltima). Nenhuma célula de lona, vara, catre ou mesa fica no ninho nem em cima dele
+	 * (BloqueiosMilitaresTest.nenhumaBarracaEncostaNoNinho).
 	 */
-	public static void desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta, SplittableRandom r) {
+	public static void desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta, boolean segundoNinho,
+			SplittableRandom r) {
 		int n = Math.max(1, Math.min(2, barracas));
 		int fundo = lv >= 12 ? 5 + r.nextInt(2) : 5;
-		int vb = v0 + 4;
+		int vb = v0 + 5;
 		// o ninho na ponta de quem chega, na beira da via (b para longe de quem chega: a frente para ele)
 		Quadro qn = chegaPeloInicio ? new Quadro(u0, v0, true, false, 3) : new Quadro(u0 + lu - 3, v0, true, true, 3);
 		ninho(o, qn, r);
 		// às vezes o segundo, na outra ponta, virado para o outro lado da via (quem sai da cidade)
-		if (r.nextDouble() < SEGUNDO_NINHO) {
+		if (r.nextDouble() < SEGUNDO_NINHO && segundoNinho) {
 			ninho(o, chegaPeloInicio ? new Quadro(u0 + lu - 3, v0, true, true, 3) : new Quadro(u0, v0, true, false, 3), r);
 		}
 		// as barracas: a cumeeira para longe da via, a entrada virada para ela
@@ -198,8 +210,8 @@ public final class Acampamento {
 			o.por(um + 1, 2, vm, Material.CAIXA_MILITAR, r.nextInt(4));
 		}
 		o.por(um - 1, 1, vm + (r.nextBoolean() ? 0 : 1), Material.GALOES, r.nextInt(4));
-		// o varal no fundo: duas varas de 2 e a corda em cima, entre elas
-		int vv = Math.min(v0 + lv - 2, vb + fundo + 1);
+		// o varal no fundo (a última fileira: a barraca vai até a penúltima): duas varas de 2 e a corda em cima, entre elas
+		int vv = v0 + lv - 1;
 		int largura = 3 + r.nextInt(2);
 		int uv0 = u0 + 2 + r.nextInt(Math.max(1, lu - largura - 5));
 		for (int y = 1; y <= 2; y++) {

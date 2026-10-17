@@ -306,6 +306,80 @@ class BasesTest {
 		assertTrue(colunas > 0);
 	}
 
+	/**
+	 * ⛑ 17/10/2026 (a atualização de variação, frente 1C; a lição a-semente-no-double-perde-os-bits): A JUNÇÃO DO ACESSO NA ALTURA DO
+	 * ASFALTO. Em toda base dos mundos 11 e 22 com acesso, o trecho da junção é achado (o plano B, o chão cru, nunca roda) e a altura da
+	 * junção é o greide dele na estação. A PROVA DO LIMITE: a planta refeita com a regra de antes (a semente do double[] lida como long) sai
+	 * com o mesmo acesso, a mesma obra do núcleo, os mesmos veículos, o mesmo alcance e o mesmo bloqueio do acesso (sem o acampamento, sem os
+	 * sacos e sem a altura dos veículos), e no alcance só as colunas do ACESSO e do TALUDE dele mudam de altura; a regra de antes quase nunca
+	 * achava o trecho.
+	 */
+	@Test
+	void aJuncaoDoAcessoFicaNaAlturaDoAsfalto() {
+		int acessos = 0;
+		int achadosAntes = 0;
+		int juncoesMudaram = 0;
+		long colunasMudaram = 0;
+		int maiorDegrau = 0;
+		for (long sal : SAIS) {
+			MundoDaBase w = MundoDaBase.de(sal);
+			Povoados povo = w.rodovias.povoados();
+			for (PlantaDaBase p : w.plantas()) {
+				double[] a = p.acesso();
+				if (a == null) {
+					continue;
+				}
+				acessos++;
+				Trecho t = BasesDoMundo.trechoDaJuncao(povo, a);
+				assertTrue(t != null, "o trecho da junção não foi achado: " + p.sitio());
+				assertEquals((int) Math.floor(w.rodovias.greide().altura(t, a[5])), p.alturaDaJuncao(), "a junção fora da altura do asfalto: " + p.sitio());
+				achadosAntes += trechoDeAntes(povo, a) != null ? 1 : 0;
+				PlantaDaBase velha = PlantaDaBase.de(p.sitio(), povo, w.mundo.lotesAEvitar(p.sitio()), b -> {
+					Trecho tt = trechoDeAntes(povo, b);
+					return tt == null ? (int) Math.round(w.rodovias.greide().chaoEm((int) Math.floor(b[2]), (int) Math.floor(b[3])))
+							: (int) Math.floor(w.rodovias.greide().altura(tt, b[5]));
+				}, w.mundo.leitura());
+				assertTrue(java.util.Arrays.equals(velha.acesso(), a), "o acesso mudou");
+				assertEquals(java.util.Arrays.deepHashCode(velha.obra().obra().colunas()), java.util.Arrays.deepHashCode(p.obra().obra().colunas()), "a obra mudou");
+				assertEquals(velha.veiculos(), p.veiculos(), "os veículos do núcleo mudaram");
+				assertTrue(java.util.Arrays.equals(velha.alcance(), p.alcance()), "o alcance mudou");
+				assertEquals(BloqueiosMilitaresTest.retratoSemOAcampamento(velha.bloqueio()), BloqueiosMilitaresTest.retratoSemOAcampamento(p.bloqueio()),
+						"o bloqueio do acesso mudou");
+				juncoesMudaram += velha.alturaDaJuncao() != p.alturaDaJuncao() ? 1 : 0;
+				maiorDegrau = Math.max(maiorDegrau, Math.abs(velha.alturaDaJuncao() - p.alturaDaJuncao()));
+				int[] al = p.alcance();
+				for (int x = al[0]; x <= al[2]; x++) {
+					for (int z = al[1]; z <= al[3]; z++) {
+						int natural = RelevoDeMentira.chao(x, z);
+						if (p.alvo(x, z, natural) != velha.alvo(x, z, natural)) {
+							colunasMudaram++;
+							PlantaDaBase.Chao ch = p.chao(x, z);
+							assertTrue(ch == PlantaDaBase.Chao.ACESSO || ch == PlantaDaBase.Chao.TALUDE, "mudou fora do acesso: " + ch + " em " + x + "," + z);
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a junção de %d acessos de base: o trecho achado em todos (a regra de antes achava %d); a altura mudou em %d"
+				+ " (o maior degrau que ficava na ponta: %d), %d colunas do acesso e do talude mudaram, nenhuma fora deles%n", acessos, achadosAntes, juncoesMudaram,
+				maiorDegrau, colunasMudaram);
+		assertTrue(acessos > 20);
+		assertTrue(achadosAntes < acessos / 4, "a prova: a regra de antes achava o trecho");
+		assertTrue(juncoesMudaram > 0, "a prova: nenhuma junção mudou");
+	}
+
+	/** A busca de antes (até 16/10/2026): a semente do trecho lida do double[] como long (perde os bits de baixo). */
+	static Trecho trechoDeAntes(Povoados povoados, double[] a) {
+		int x = (int) Math.floor(a[2]);
+		int z = (int) Math.floor(a[3]);
+		for (Trecho t : povoados.trechosPerto(x - 16, z - 16, x + 16, z + 16, 16)) {
+			if (t.semente() == (long) a[4]) {
+				return t;
+			}
+		}
+		return null;
+	}
+
 	@Test
 	void osCanaisNaoSeRepetem() {
 		Set<String> vistos = new HashSet<>();

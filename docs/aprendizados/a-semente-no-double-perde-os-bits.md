@@ -1,6 +1,6 @@
 ---
 title: A semente de 64 bits não cabe num double; guardada num double[], ela volta outra
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 forca: FORTE
 tema: jogo
 responde: "guardo a semente (a chave) junto dos números do candidato num double[]" · "o trecho (a cidade) não foi achado pela semente" · "a junção ficou na altura do chão, não na da rodovia" · "o plano B nunca deveria rodar"
@@ -28,9 +28,17 @@ presídio fora da cidade"):
   guardada, que vinha do mesmo plano B.
 - **Depois:** comparando como double, o trecho é achado em todos os acessos dos mundos 11 e 22, e o
   `PresidiosTest` confere o trecho achado e a altura da junção igual ao greide dele.
-- O mesmo `(long) a[4]` está no `BasesDoMundo.trechoDaJuncao` e no `IndustriasDoMundo.trechoDaJuncao`
+- O mesmo `(long) a[4]` estava no `BasesDoMundo.trechoDaJuncao` e no `IndustriasDoMundo.trechoDaJuncao`
   (as bases militares e os distritos industriais): não foi consertado na revisão do presídio, porque
-  as bases e os distritos teriam de mudar de propósito, com as provas deles. Fica para a rodada deles.
+  as bases e os distritos teriam de mudar de propósito, com as provas deles.
+- 17/10/2026, a rodada deles (a atualização de variação, frente 1C; [[../arquitetura/16-as-bases-militares]],
+  "As correções do chão"): os dois comparam como double, só nas rodovias. Nos mundos 11 e 22, a regra
+  de antes achava o trecho em NENHUM dos 35 acessos das bases e dos 82 dos distritos (não "quase
+  nunca": nunca); agora acha em todos, e a junção ficou no greide em 25 e em 59 deles (o degrau que
+  ficava na ponta do acesso chegava a 4). A prova do limite: a planta refeita com a regra de antes sai
+  com o mesmo acesso, a mesma obra, os mesmos veículos e o mesmo alcance, e só as colunas do acesso e do
+  talude dele mudam de altura (o `BasesTest` e o `IndustriasTest`, `aJuncaoDoAcessoFicaNaAlturaDoAsfalto`).
+  Nenhum `(long)` de semente lida de um `double[]` sobrou no pacote militar nem no industria.
 
 ## Como usar
 - Ao montar um candidato como `double[]` (a portaria, a junção, a estação...), não ponha nele a

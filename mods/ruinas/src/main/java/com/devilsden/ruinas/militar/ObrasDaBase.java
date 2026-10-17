@@ -27,7 +27,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * batida em manchas, o do acesso o asfalto) e a OBRA do núcleo (DesenhosDaBase: a cerca dupla, a portaria, os prédios, o pátio...), bloco
  * a bloco, girada pela frente da colocada;</li>
  * <li>pecas (no fim, depois do mobiliário: a rodovia já está pronta): as peças dos BLOQUEIOS MILITARES (os das entradas das metrópoles e os
- * dos acessos das bases), cada uma no chão firme da própria coluna.</li>
+ * dos acessos das bases), cada uma no chão firme da própria coluna (desde 17/10/2026, os sacos dos ninhos no nível da parede, com o nicho
+ * e o calço), e o ACAMPAMENTO de cada um com o anel do talude e a rampa da pista até ele.</li>
  * </ul>
  * Fora do alcance de alguma base e de algum bloqueio, nada: devolve false sem tocar no mundo. Os veículos são do mod Carros (NaBase).
  */
@@ -118,7 +119,10 @@ public final class ObrasDaBase {
 		return fez;
 	}
 
-	/** As peças dos bloqueios militares neste chunk, cada uma no chão firme da coluna; diz se pôs alguma. */
+	/**
+	 * Os BLOQUEIOS MILITARES neste chunk: o chão e a obra de cada acampamento (com o anel do talude), a rampa da pista até ele e as peças
+	 * (os sacos dos ninhos no nível da parede, desde 17/10/2026; as outras no chão firme da coluna); diz se pôs alguma coisa.
+	 */
 	public static boolean pecas(WorldGenLevel level, int x0, int z0, BasesDoMundo mundo) {
 		List<BloqueiosMilitares.Bloqueio> perto = mundo.bloqueiosPerto(x0, z0, x0 + 15, z0 + 15, 0);
 		if (perto.isEmpty()) {
@@ -127,13 +131,18 @@ public final class ObrasDaBase {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (BloqueiosMilitares.Bloqueio b : perto) {
+			for (Colocada a : b.acampamentos()) {
+				fez |= acampamento(level, pos, a, x0, z0);
+			}
+			for (int[] r : b.rampa()) {
+				if (r[0] >= x0 && r[0] <= x0 + 15 && r[1] >= z0 && r[1] <= z0 + 15) {
+					fez |= rampa(level, pos, r[0], r[1], r[2]);
+				}
+			}
 			for (BloqueiosMilitares.Peca p : b.pecas()) {
 				if (p.x() >= x0 && p.x() <= x0 + 15 && p.z() >= z0 && p.z() <= z0 + 15) {
 					fez |= peca(level, pos, p);
 				}
-			}
-			for (Colocada a : b.acampamentos()) {
-				fez |= acampamento(level, pos, a, x0, z0);
 			}
 		}
 		return fez;
@@ -141,38 +150,74 @@ public final class ObrasDaBase {
 
 	/** O chão do acampamento pode ficar até isto acima ou abaixo do nível dele (o resto é aplainado; mais longe, a coluna fica sem). */
 	static final int APLAINA = 4;
+	/** O nicho e o calço dos sacos dos ninhos no chunk vão até isto (a conta só deixa o saco a até PILHA_DO_NINHO; a folga é do mundo). */
+	static final int NICHO = 3;
+
+	/** O topo do chão firme da coluna: desce pelo ar, pelas folhas, pelos troncos e pelo que se substitui (o mato), sem líquido. */
+	private static int topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+		BlockState s = level.getBlockState(pos.set(x, topo, z));
+		while (topo > level.getMinBuildHeight() && (s.isAir() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
+				|| s.canBeReplaced() && s.getFluidState().isEmpty())) {
+			topo--;
+			s = level.getBlockState(pos.set(x, topo, z));
+		}
+		return topo;
+	}
 
 	/**
-	 * O ACAMPAMENTO dos soldados ao lado do bloqueio (16/10/2026) nas colunas do chunk: o chão da coluna vai para o nível do acampamento (o
-	 * y0 da obra; aterrado com o bloco do chão, ou cortado), o que estava em cima sai (o mato, a árvore: Estrada.limparAcima) e as células da
-	 * obra vão no lugar, giradas pela frente dela. A coluna com água, ou com o chão a mais de APLAINA do nível, fica como estava (sem a parte
-	 * do acampamento dela): o chunk nunca lê o vizinho, e o mesmo acampamento sai igual em qualquer ordem.
+	 * A coluna vai para o chão 'alvo' (o topo dela em 'alvo'): aterrada com o bloco do chão dela (o de baixo do topo, ou o próprio topo) e o
+	 * bloco de cima no topo novo ('cima', ou o de cima dela), ou cortada; o que fica acima sai (o mato, a árvore: Estrada.limparAcima).
+	 */
+	private static void levar(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int topo, int alvo, BlockState cima) {
+		BlockState s = level.getBlockState(pos.set(x, topo, z));
+		BlockState doTopo = s.isCollisionShapeFullBlock(level, pos) ? s : Blocks.COARSE_DIRT.defaultBlockState();
+		BlockState embaixo = level.getBlockState(pos.set(x, topo - 1, z));
+		BlockState aterro = embaixo.isCollisionShapeFullBlock(level, pos) ? embaixo : doTopo;
+		for (int y = topo + 1; y < alvo; y++) {
+			level.setBlock(pos.set(x, y, z), aterro, 2);
+		}
+		Estrada.limparAcima(level, pos, x, alvo + 1, z);
+		if (alvo != topo || cima != null) {
+			level.setBlock(pos.set(x, alvo, z), cima != null ? cima : doTopo, 2);
+		}
+	}
+
+	/**
+	 * O ACAMPAMENTO dos soldados ao lado do bloqueio (16/10/2026) nas colunas do chunk: no DESENHO, o chão da coluna vai para o nível do
+	 * acampamento (o y0 da obra; aterrado com o bloco do chão, ou cortado), o que estava em cima sai e as células da obra vão no lugar,
+	 * giradas pela frente dela; desde 17/10/2026, no ANEL (os lados e o fundo, BloqueiosMilitares.TALUDE_DO_ACAMPAMENTO), a coluna a d do
+	 * desenho fica a até d do nível (o talude de 1 para 1: nenhuma parede reta na beira). A coluna com água, ou a do desenho com o chão a
+	 * mais de APLAINA do nível, fica como estava: o chunk nunca lê o vizinho, e o mesmo acampamento sai igual em qualquer ordem.
 	 */
 	static boolean acampamento(WorldGenLevel level, BlockPos.MutableBlockPos pos, Colocada c, int x0, int z0) {
 		int[] r = c.retangulo();
 		int nivel = c.y0();
+		int lu = c.obra().lu();
+		int lv = c.obra().lv();
+		int anel = BloqueiosMilitares.TALUDE_DO_ACAMPAMENTO;
 		boolean fez = false;
 		for (int x = Math.max(x0, r[0]); x <= Math.min(x0 + 15, r[2]); x++) {
 			for (int z = Math.max(z0, r[1]); z <= Math.min(z0 + 15, r[3]); z++) {
-				int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-				BlockState s = level.getBlockState(pos.set(x, topo, z));
-				while (topo > level.getMinBuildHeight() && (s.isAir() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
-						|| s.canBeReplaced() && s.getFluidState().isEmpty())) {
-					topo--;
-					s = level.getBlockState(pos.set(x, topo, z));
-				}
-				if (!s.getFluidState().isEmpty() || Math.abs(topo - nivel) > APLAINA) {
+				int topo = topo(level, pos, x, z);
+				if (!level.getFluidState(pos.set(x, topo, z)).isEmpty() || !level.getFluidState(pos.set(x, topo + 1, z)).isEmpty()) {
 					continue;
 				}
-				BlockState chao = s.isCollisionShapeFullBlock(level, pos) ? s : Blocks.COARSE_DIRT.defaultBlockState();
-				for (int y = topo + 1; y <= nivel; y++) {
-					level.setBlock(pos.set(x, y, z), chao, 2);
-				}
-				for (int y = topo; y > nivel; y--) {
-					level.setBlock(pos.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
-				}
-				Estrada.limparAcima(level, pos, x, nivel + 1, z);
 				int[] uv = c.local(x, z);
+				int d = BloqueiosMilitares.noAnel(uv[0], uv[1], lu, lv, anel);
+				if (d > 0) {
+					// o anel: o talude de 1 para 1 até o chão do lugar (só no chão de bloco inteiro: o toco de poste e a placa ficam)
+					int alvo = Math.max(nivel - d, Math.min(nivel + d, topo));
+					if (alvo != topo && level.getBlockState(pos.set(x, topo, z)).isCollisionShapeFullBlock(level, pos)) {
+						levar(level, pos, x, z, topo, alvo, null);
+						fez = true;
+					}
+					continue;
+				}
+				if (Math.abs(topo - nivel) > APLAINA) {
+					continue;
+				}
+				levar(level, pos, x, z, topo, nivel, null);
 				short[] coluna = c.obra().coluna(uv[0], uv[1]);
 				if (coluna != null) {
 					for (int i = 0; i < coluna.length; i += 2) {
@@ -187,6 +232,18 @@ public final class ObrasDaBase {
 		return fez;
 	}
 
+	/** Uma coluna da RAMPA da pista até o acampamento (17/10/2026): o chão no y dela, a terra batida por cima (o caminho dos soldados). */
+	static boolean rampa(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int y) {
+		int topo = topo(level, pos, x, z);
+		BlockState s = level.getBlockState(pos.set(x, topo, z));
+		// só no chão de bloco inteiro (o toco de poste e a placa da beira ficam como estão)
+		if (!s.getFluidState().isEmpty() || !s.isCollisionShapeFullBlock(level, pos) || Math.abs(topo - y) > APLAINA) {
+			return false;
+		}
+		levar(level, pos, x, z, topo, y, Blocks.COARSE_DIRT.defaultBlockState());
+		return true;
+	}
+
 	/** O bloco do jogo da peça (o painel da concertina de través da via; a barreira, os sacos e o holofote virados pelo rumo). */
 	public static BlockState estado(BloqueiosMilitares.Peca p) {
 		int dir = p.m() == Material.CONCERTINA ? ((p.rumo() & 1) == 0 ? 0 : 2) : p.rumo();
@@ -195,14 +252,23 @@ public final class ObrasDaBase {
 
 	private static boolean peca(WorldGenLevel level, BlockPos.MutableBlockPos pos, BloqueiosMilitares.Peca p) {
 		// descendo pelas folhas e troncos (a revisão, 16/10/2026: a copa de uma árvore na beira é "sólida" por cima, e o saco de areia ficava nela)
-		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, p.x(), p.z()) - 1;
+		int topo = topo(level, pos, p.x(), p.z());
 		BlockState s = level.getBlockState(pos.set(p.x(), topo, p.z()));
-		while (topo > level.getMinBuildHeight() && (s.isAir() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
-				|| s.canBeReplaced() && s.getFluidState().isEmpty())) {
-			topo--;
+		if (!s.getFluidState().isEmpty()) {
+			return false;
+		}
+		if (p.nivel() != BloqueiosMilitares.NO_CHAO) {
+			// o saco do ninho no nível da parede (17/10/2026): o NICHO cortado no talude que sobe, o CALÇO debaixo do que desce
+			if (Math.abs(topo - p.nivel()) > NICHO) {
+				return false;
+			}
+			if (topo != p.nivel()) {
+				levar(level, pos, p.x(), p.z(), topo, p.nivel(), null);
+			}
+			topo = p.nivel();
 			s = level.getBlockState(pos.set(p.x(), topo, p.z()));
 		}
-		if (!s.getFluidState().isEmpty() || !s.isFaceSturdy(level, pos, Direction.UP) && !s.is(com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA)) {
+		if (!s.isFaceSturdy(level, pos, Direction.UP) && !s.is(com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA)) {
 			return false;
 		}
 		BlockState estado = estado(p);

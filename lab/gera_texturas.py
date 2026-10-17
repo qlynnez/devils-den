@@ -1491,26 +1491,64 @@ def bandeira():
 
 
 def pneus_lado():
-    """A pilha de três pneus vista de lado: a borracha preta gasta, a banda de rodagem e as frestas entre eles."""
+    """A pilha de tres pneus vista de lado: a BANDA de rodagem de cada um com os sulcos na diagonal (cada pneu
+    com a fase e o sentido dele; a beira de cima do sulco pega a luz), a borracha cinza de po' e sol (nao preta), o
+    OMBRO redondo escurecendo em cima e embaixo (o vao escuro entre dois pneus) e o po' por cima. Nenhuma
+    pseudo-letra (o ruido e' fraco, sem ponto claro solto).
+    ⛑ 17/10/2026 (a atualizacao de variacao, frente 1C; a arte comum do pneu, plano da variacao 9.7): a de antes
+    era quase preta (a luminancia media da face visivel 33) e lia como um bloco preto; agora a banda ~(97,93,86),
+    a media da face visivel >= 70 (conferida no lab, sem o jogo; a palavra final e' a foto)."""
     rng = np.random.default_rng(9371)
-    img = paleta(normalizar(rng.random((N, N))), ["#1E1E1E", "#262626", "#2E2E2E"])
-    for y0 in (0, 5, 10):
+    banda = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), ["#5A5650", "#5F5B54", "#635F58"])
+    img = np.zeros((N, N, 3))
+    sulco = hexa("#3E3B37")
+    luz = hexa("#6E6A62")
+    ombro_cima = hexa("#4C4944")
+    ombro_baixo = hexa("#302E2B")
+    for k, y0 in enumerate((1, 6, 11)):          # os tres pneus: as linhas y0 .. y0 + 4 (a linha 0 fica fora do modelo)
+        fase = int(rng.integers(0, 3))
+        sentido = 1 if k % 2 == 0 else -1
+        for dy in range(5):
+            y = y0 + dy
+            for x in range(N):
+                if dy == 0:
+                    img[y, x] = ombro_cima
+                elif dy == 4:
+                    img[y, x] = ombro_baixo
+                elif (x + sentido * dy + fase) % 3 == 0:      # os sulcos na diagonal, de 1 px, a cada 3
+                    img[y, x] = sulco
+                elif (x + sentido * dy + fase) % 3 == 1:      # a beira do sulco que pega a luz
+                    img[y, x] = banda[y, x] * 0.5 + luz * 0.5
+                else:
+                    img[y, x] = banda[y, x]
+    img[0, :] = ombro_cima                       # fora do modelo (o uv vai de 1 a 16), so' para a textura emendar
+    # o po' em cima: o ombro de cima do pneu de cima e a banda dele, em manchas suaves
+    po = hexa("#8E887C")
+    nuvem = ruido(rng, 4)
+    for y in range(N):
         for x in range(N):
-            if (x + y0) % 3 == 0:
-                img[y0 + 2, x] = hexa("#3A3A3A")
-        img[min(N - 1, y0 + 4), :] = hexa("#101010")
-    img[N - 1, :] = hexa("#101010")
-    return _envelhecer(img, rng, 0.02, 0.0)
+            peso = 0.55 if y <= 2 else 0.25 if y in (6, 11) else 0.0
+            if peso and nuvem[y, x] > 0.4:
+                img[y, x] = img[y, x] * (1 - peso) + po * peso
+    return img
 
 
 def pneus_topo():
-    """O pneu de cima visto do alto: o anel de borracha e o buraco do meio."""
+    """O pneu de cima visto do alto: o FLANCO cinza de po' e sol (~(72,68,62), nao preto) com o po' em manchas
+    suaves, o ANEL DO TALAO na beira de dentro (a borracha lisa, mais escura) e o buraco do meio, escuro (o vao dos
+    pneus de baixo); a borda de fora, o ombro da banda. Nenhuma pseudo-letra no flanco.
+    ⛑ 17/10/2026 (a frente 1C; a arte comum do pneu, plano da variacao 9.7): o de antes era o anel preto."""
     rng = np.random.default_rng(9372)
     yy, xx = np.mgrid[0:N, 0:N]
     d = np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2)
-    img = paleta(normalizar(rng.random((N, N))), ["#1E1E1E", "#262626", "#2E2E2E"])
-    img[d < 3.6] = hexa("#0C0C0C")
-    img[(d >= 3.6) & (d < 4.4)] = hexa("#3A3A3A")
+    img = paleta(normalizar(0.4 * rng.random((N, N)) + 0.6 * ruido(rng, 4)), ["#45423D", "#4A4741", "#4E4B45"])
+    po = (normalizar(ruido(rng, 4)) > 0.5) & (d >= 3.4) & (d < 5.6)
+    img[po] = img[po] * 0.65 + hexa("#8E887C") * 0.35
+    img[d >= 5.6] = hexa("#3E3B37")                       # a borda de fora: o ombro da banda, descendo
+    img[(d >= 6.6)] = hexa("#34322E")
+    img[(d >= 2.6) & (d < 3.4)] = hexa("#37342F")         # o anel do talao
+    img[d < 2.6] = hexa("#1C1B19")                        # o buraco
+    img[(d >= 1.8) & (d < 2.6)] = hexa("#262421")         # a borda do buraco (a parede de dentro do pneu de baixo)
     return img
 
 

@@ -1,10 +1,73 @@
 ---
-title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
-atualizado: 16/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt
+title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
+atualizado: 17/10/2026
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt
 ---
 
-# As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 16/10/2026)
+# As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 16/10/2026; as correções do chão, 17/10/2026)
+
+## As correções do chão (a atualização de variação, frente 1C, 17/10/2026)
+
+O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "A atualização de variação", item 1): os sacos de areia e as barracas, "mais
+inteligência na geração para evitar resultados bizarros/antinaturais"; na foto do bloqueio, "a tenda aparece literalmente enfincada
+dentro dos blocos de areia". As fotos (`docs/design/fotos/ressalvas-16-10/bloqueio_acampamento_frente.png` e `_diagonal.png`) mostram o
+acampamento num buraco de paredes retas de ~3 blocos: a rodovia corria num corte, e o chão do acampamento era o nível do ASFALTO. O plano
+em `docs/design/estudos/variacao/plano.md`, 5.1. Tudo o que vem abaixo é proposta do agente.
+
+- **O chão do acampamento** (`BloqueiosMilitares.acampamento`): o nível é o do TERRENO, a mediana do chão da conta no desenho (na
+  rodovia, o chão cru com o talude dela: `chaoDepoisDaRodovia`, a conta do `Estrada.talude`; no acesso da base, o chão da planta), a até
+  `DESNIVEL_DO_ACAMPAMENTO` (5) do asfalto; o lugar só serve se o chão do desenho varia até `VARIACAO_DO_ACAMPAMENTO` (1) desse nível. Os
+  lados e o fundo levam o ANEL DO TALUDE (`TALUDE_DO_ACAMPAMENTO`, 3 colunas, sem célula na obra): no chunk, a coluna a d do desenho fica
+  a até d do nível (1 para 1), e a coluna de depois do anel tem de ficar a até 4 dele (o barranco que o talude não vence fica fora). A
+  frente é o talude da própria via: as duas fileiras da frente a até 1 e 2 do nível. O anel fica a 7 da via ou mais (`ANEL_LONGE_DA_VIA`:
+  os sacos vão até 6,5 com o arredondamento) e em coluna nenhuma de peça. A ordem dos lugares: o tamanho de duas barracas, depois o de
+  uma; em cada um, os dois lados a cada distância (de 8,5 a +5) no meio do bloqueio, depois deslocado 6 para o lado de quem sai e 6 para
+  o de quem chega (`DESLOCADOS`).
+- **A rampa** (`BloqueiosMilitares.rampa`): o acampamento mais alto que o asfalto ganha o caminho da pista até ele, duas colunas na ponta de
+  quem sai (a de quem chega tem o ninho; sem o segundo ninho, a ponta é a entrada), do acostamento até a frente: o chão do terreno
+  alisado para os degraus de 1, a até 1 do chão de cada coluna, sem abrir parede de lado; a terra batida por cima (`ObrasDaBase.rampa`).
+  A rampa é reservada no terreno (`BasesDoMundo.reservado`) e entra na caixa do bloqueio.
+- **Os sacos dos ninhos dos acostamentos** (`BloqueiosMilitares.nivelarOsNinhos`): cada saco ficava no chão da própria coluna, já no
+  talude da via, e a parede saía em escada. Agora a parede tem um NÍVEL SÓ, o do acostamento no meio do bloqueio (o `Peca.nivel`), e o
+  topo de todos os sacos é igual (as duas pontas também de 2, `PILHA_DO_NINHO`); a parede fica em `meia + 2` (a `meia + 1` cai na faixa
+  do poste, a sugestão 23 da crítica), e no chunk (`ObrasDaBase.peca`) o talude que sobe leva o NICHO cortado e o que desce, o CALÇO. O
+  saco cujo chão da conta fica a mais de 2 do nível não cabe e não sai, e o que sobra sozinho também não. As outras peças (a concertina,
+  as barreiras, o holofote) continuam no chão firme da coluna (`NO_CHAO`).
+- **Dentro do acampamento** (`Acampamento.desenhar`): a barraca começa uma fileira depois do ninho (o vão de 1 entre a lona e o saco) e o
+  varal vai para a última fileira; nenhuma célula de lona, vara, catre ou mesa no ninho, em cima dele nem encostada nele (o mesmo
+  desenho nas bases e no bloqueio do acesso).
+- **A junção do acesso das bases e dos distritos** (`BasesDoMundo.trechoDaJuncao` e `IndustriasDoMundo.trechoDaJuncao`; a lição
+  [[../aprendizados/a-semente-no-double-perde-os-bits]]): a semente do trecho comparada como double, só nas rodovias (o conserto do
+  presídio). Antes o trecho nunca era achado e a ponta do acesso ficava na altura do chão cru; agora fica na do asfalto da rodovia.
+- **A arte do pneu** (o bloco `pneus` das Ruínas, `lab/gera_texturas.py`, o `pneus_lado` e o `pneus_topo`; a arte comum do plano, 9.7): a
+  banda com os sulcos na diagonal, a borracha cinza de pó e sol, o vão escuro entre os pneus, o pó em cima; o flanco do topo ~(69, 66, 60)
+  com o anel do talão e o buraco escuro. A luminância média da face de lado visível passou de 33 a 76 (a meta, 70 ou mais).
+- **Medido** (os mundos 11 e 22 do `BloqueiosMilitaresTest`, do `BasesTest` e do `IndustriasTest`):
+  - o acampamento em 113 de 129 bloqueios das entradas (88%; antes 111, 86%; 39 com duas barracas; 64 acima do asfalto, 26 abaixo) e em
+    29 de 35 nos acessos das bases (antes 23); as recusas, todas o chão que varia mais de 1 (16);
+  - o custo (`BloqueiosMilitaresTest.oCustoDosBloqueiosDeUmaMetropole`, só impresso): os bloqueios de uma metrópole com o mundo quente, a
+    mediana 2,3 ms, p90 16,6, o maior 24,9 (o terreno guarda o que já leu, `BloqueiosMilitares.lembrando`: os lugares vizinhos repetem as
+    colunas); a conta fria, com o greide, a sinalização e os sítios, a mediana 10,7 ms;
+  - a beira de 142 acampamentos sem parede de 2 ou mais (a prova: a regra de antes, no mesmo lugar, deixa 3.308 paredes em 103 deles, a
+    maior de 5);
+  - a rampa em 54 dos 76 acampamentos acima da via (no resto, a ponta de quem sai cai na parede dos sacos ou o chão não se alisa: a
+    frente a até 1 e 2 do nível é o caminho);
+  - os sacos: 2.609 (antes 2.870), todos no nível da parede; o chão da conta menos o nível, de −2 a +2: 86, 419, 864, 930 e 310 (o calço
+    e o nicho); a prova: a regra de antes deixa o topo dos sacos em 3 alturas ou mais em 71 dos 164 bloqueios;
+  - a junção: o trecho achado em todos os 35 acessos das bases e os 82 dos distritos (a regra de antes: em nenhum); a altura mudou em 25
+    e em 59 (o maior degrau que ficava na ponta: 4); só as colunas do acesso e do talude dele mudaram (42.122 e 38.260).
+- **As provas de que o resto não muda:** a digital dos bloqueios militares sem o acampamento e sem os sacos dos ninhos
+  (`BloqueiosMilitaresTest.DIGITAL_DOS_BLOQUEIOS`, tirada no main em `bbb0562`) e a dos presídios (`DIGITAL_DOS_PRESIDIOS`: o presídio desvia
+  da caixa dos bloqueios, que tem o acampamento) iguais; a planta da base e a do distrito refeitas com a regra de antes da junção: o mesmo
+  acesso, a mesma obra, os mesmos veículos, o mesmo alcance e o mesmo bloqueio (menos o acampamento e a altura), e só o acesso muda de
+  altura (`BasesTest.aJuncaoDoAcessoFicaNaAlturaDoAsfalto`, `IndustriasTest.aJuncaoDoAcessoFicaNaAlturaDoAsfalto`); no Carros, o
+  `RodoviasDeAntesTest` com as três digitais iguais (a reserva da Frota nos sacos fica), o `NaBaseTest` e o `MilitaresSemSobreposicaoTest`
+  passando (nenhum veículo numa peça, no acampamento ou na obra).
+- **As prévias:** `PreviaDoAcampamentoTest.oAcampamentoNoChaoAntesEDepois` (o acampamento com o terreno em volta, num corte, num aterro e no
+  plano, antes e depois); o pneu, pelo script do agente (a face de lado, o topo e o bloco, a 10 vezes).
+- **O roteiro:** `mods/dev/roteiros/variacao-correcoes.txt`, no mundo novo `teste_var_correcoes`: os três acampamentos pelo chão (o
+  `/dd bloqueio_militar acampamento INDICE VISTA DIST ALT CHAO`, com CHAO corte, aterro ou plano), os sacos de perto, o acampamento de uma
+  base, a junção do acesso de uma base e de um distrito de lado, a pilha de pneus de um posto. Ainda não rodado.
 
 ## A 2ª rodada: as ressalvas do dono (16/10/2026)
 
@@ -113,10 +176,9 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
 - Desde 16/10/2026, os PRESÍDIOS fora das cidades (o nível 4) leem as bases e os bloqueios militares: o núcleo do presídio fica a 48 do
   alcance de uma base, e a junção do acesso dele, a 16 da caixa de um bloqueio militar ([[08-cidades-e-estradas]], "O presídio fora da
   cidade"). As bases não leem os presídios: nada daqui muda.
-- ⚠ Achado na revisão do presídio (16/10/2026), NÃO consertado aqui: o `BasesDoMundo.trechoDaJuncao` acha o trecho da junção pelo
-  `(long)` da semente guardada no `double[]` do acesso, que perde os bits de baixo
-  ([[../aprendizados/a-semente-no-double-perde-os-bits]]): o trecho quase nunca é achado, e a altura da junção do acesso da base cai no
-  plano B, o chão cru (e não o greide da rodovia). O conserto muda as bases de propósito (com as provas delas): fica para a rodada delas.
+- O `BasesDoMundo.trechoDaJuncao` achava o trecho da junção pelo `(long)` da semente guardada no `double[]` do acesso, que perde os bits
+  de baixo ([[../aprendizados/a-semente-no-double-perde-os-bits]]): o trecho nunca era achado, e a junção caía no plano B, o chão cru.
+  Consertado em 17/10/2026 (a frente 1C, "As correções do chão"): compara como double, e a junção fica no greide da rodovia.
   O mesmo no `IndustriasDoMundo` ([[15-a-industria]]).
 
 ## A planta e os desenhos (PlantaDaBase, DesenhosDaBase)
@@ -168,7 +230,8 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
   no `BloqueiosTest`, e 17,5% das vilas) é ~1.402: **1 militar para cada 8,7 policiais** (a meta do plano, ~1 para 8). As recusas: a ponte
   ou o corte 450, o destruído 264, o acesso de outro 101, o posto 68, a sinalização 10.
 - **No mundo:** as peças são escritas no fim do `Estrada.place` (`ObrasDaBase.pecas`, depois do mobiliário: a rodovia já está
-  pronta), cada uma no chão firme da própria coluna (descendo pelas folhas e troncos de uma árvore da beira). As reservas ({estação de, até, lado de, até}) vão para a Frota da rodovia
+  pronta), cada uma no chão firme da própria coluna (descendo pelas folhas e troncos de uma árvore da beira); desde 17/10/2026, os sacos
+  dos ninhos no nível da parede, com o nicho e o calço ("As correções do chão"). As reservas ({estação de, até, lado de, até}) vão para a Frota da rodovia
   (`BasesDoMundo.reservas`, somadas às dos bloqueios policiais no `Frota.daEstrada`): o carro sorteado ali é descartado (o sorteio não
   muda); a reserva vai de través até a meia pista + 4,1, cobrindo os ninhos de sacos de areia dos acostamentos (a revisão de 16/10/2026:
   o Estacionar não apaga os sacos, e o carro largado na beira ficaria atravessado neles). Os veículos são do mod Carros (`NaBase`).
@@ -223,7 +286,8 @@ lixo não têm colisão.
 - `BasesTest`, `BloqueiosMilitaresTest`, `PlantaDaBaseTest` (Ruínas), `NaBaseTest` e `MilitaresSemSobreposicaoTest` (Carros): os
   números acima. Desde 16/10/2026: o `BasesTest` confere ~1/3 de bases aéreas (de 25% a 45%); o
   `BloqueiosMilitaresTest.oAcampamentoFicaAtrasDosSacosForaDaPista`, o acampamento longe da pista, fora das cidades, dos postos e do
-  núcleo, no chão a até 3 do nível, sem nada voando, só com os materiais dele, com a barraca e o ninho; o `MilitaresSemSobreposicaoTest`,
+  núcleo, no chão a até 1 do nível (desde 17/10/2026; o nível a até 5 do asfalto, e em 80% ou mais dos bloqueios das entradas), sem
+  nada voando, só com os materiais dele, com a barraca e o ninho; o `MilitaresSemSobreposicaoTest`,
   nenhum veículo dos bloqueios numa coluna do acampamento (os mundos 11 e 22 do `ComposicoesTest`: 55 bases, 214 bloqueios, 214
   acampamentos, 2.373 veículos, nenhum dentro da obra, de uma peça ou do acampamento; o transporte de 4 bases aéreas, 38 seções, nenhuma em
   cima de algo); o `NaBaseTest` (o mundo 11 do `ComposicoesTest`, plano): 507 de 507 veículos das 27 bases montados, 20 transportes, 181
@@ -238,7 +302,9 @@ lixo não têm colisão.
   `/dd bloqueio_militar contar RAIO NOME` (o `IrNaBase`, em [[05-ferramentas-de-teste]]). Desde 16/10/2026: `/dd base_aerea ir CENA
   INDICE VISTA DIST ALT` (o mesmo, só nas bases aéreas), as cenas `linha_de_voo`, `hangar_do_caca` (a vista `outro_lado` olha a boca do
   hangar), `torre_de_controle`, `helicopteros` e `acampamento`, e `/dd bloqueio_militar acampamento INDICE VISTA DIST ALT` (o acampamento
-  do INDICE-ésimo bloqueio mais perto que tem um; a `frente` é a via); o contar dos bloqueios diz os acampamentos.
+  do INDICE-ésimo bloqueio mais perto que tem um; a `frente` é a via); o contar dos bloqueios diz os acampamentos. Desde 17/10/2026, o
+  `acampamento` aceita no fim o CHAO (corte, aterro ou plano: só os acampamentos 2 ou mais acima do asfalto, 2 ou mais abaixo, ou a até 1
+  dele), e a mensagem diz o nível, o asfalto, o chão e as colunas da rampa.
 - O roteiro `mods/dev/roteiros/militares-bases.txt`, num mundo NOVO (teste_militares_aerea, 16/10/2026: a base aérea mais perto inteira,
   a pista, a linha de voo, um hangar aberto, a torre, os helicópteros, o transporte, o acampamento de dentro; o acampamento de um bloqueio
   de frente, de 3/4 e de cima, e o bloqueio inteiro com ele): ainda não rodado (nada fotografado no jogo).
@@ -256,10 +322,11 @@ lixo não têm colisão.
 - A lona em rampa é o pano girado a 45 graus no modelo: no jogo, a luz e a colisão (os degraus finos) podem ler diferente da prévia.
   A barraca é baixa (a cumeeira a 2 do chão): o jogador não fica de pé dentro dela, só agachado (a revisão, 16/10/2026).
 - A escada de mão da torre de controle termina debaixo da laje da cabine (não há alçapão): é de olhar, não de subir (a revisão).
-- O acampamento fica sem lugar em ~1 de cada 7 bloqueios das entradas e em ~1/3 dos acessos das bases (o chão torto); no chunk, a coluna
-  a mais de 4 do nível fica sem a parte dela.
-- O bloqueio na rodovia diagonal desenha os sacos de areia em escada (as peças vão coluna a coluna); o acampamento fica alinhado ao mundo
-  (na via torta, só com uma barraca).
+- O acampamento fica sem lugar em ~1 de cada 8 bloqueios das entradas e em ~1/6 dos acessos das bases (o chão que varia mais de 1, ou
+  longe do nível da via); no chunk, a coluna do desenho a mais de 4 do nível fica sem a parte dela. A rampa falta em ~1/3 dos
+  acampamentos acima da via. O acampamento fica alinhado ao mundo (na via torta, só com uma barraca).
+- Os sacos de areia ficam num nível só desde 17/10/2026 (a escada saiu); na rodovia diagonal, a parede ainda anda coluna a coluna (os
+  dentes da diagonal), e ~9% dos sacos (os que caem a mais de 2 do nível) não saem.
 - Fora desta rodada (o plano, "6. O tamanho e o corte"): o loot "militar" do paiol e das caixas, o ouriço, a trincheira, o bloqueio na
   cabeceira das pontes e o muro de concreto do batalhão (todos com a cerca dupla de alambrado).
 

@@ -121,10 +121,16 @@ public final class PlantaDaBase {
 			}
 
 			@Override
+			public double daVia(int x, int z) {
+				return eu.distanciaAoAcesso(x + 0.5, z + 0.5);
+			}
+
+			@Override
 			public boolean serve(int x, int z) {
 				double px = x + 0.5;
 				double pz = z + 0.5;
-				if (eu.sitio.distanciaAoNucleo(px, pz) < 4 || eu.distanciaAoAcesso(px, pz) < BloqueiosMilitares.BEIRA_DO_ACAMPAMENTO - 0.5) {
+				// a distância ao próprio acesso é do acampamento (daVia: o desenho a BEIRA_DO_ACAMPAMENTO, o anel a ANEL_LONGE_DA_VIA; 17/10/2026)
+				if (eu.sitio.distanciaAoNucleo(px, pz) < 4) {
 					return false;
 				}
 				for (com.devilsden.ruinas.povoado.Povoados.Trecho o : rodovias) {

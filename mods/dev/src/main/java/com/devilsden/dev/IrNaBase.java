@@ -51,6 +51,10 @@ import net.minecraft.server.level.ServerPlayer;
  * /dd base_aerea ir CENA INDICE VISTA DIST ALT        o mesmo do base ir, só nas BASES AÉREAS (16/10/2026)
  * /dd bloqueio_militar acampamento INDICE VISTA DIST ALT   a câmera no acampamento dos soldados do INDICE-ésimo bloqueio militar mais perto
  *                                                     que tem um (16/10/2026); a frente é a via
+ * /dd bloqueio_militar acampamento INDICE VISTA DIST ALT CHAO   o mesmo, só nos acampamentos com o CHAO (17/10/2026, a frente 1C da
+ *                                                     atualização de variação): corte (o acampamento 2 ou mais acima do asfalto: a
+ *                                                     via num corte, o caso da foto do dono), aterro (2 ou mais abaixo: a via num
+ *                                                     aterro) ou plano (a até 1 dele)
  * </pre>
  * CENA: inteira, portaria, acesso, bloqueio, patio, heliponto, hangar, pista, transporte, caca, paiol, torre, alojamento, refeitorio,
  * tanques, casamata, bombardeado e, desde 16/10/2026, linha_de_voo, hangar_do_caca, torre_de_controle, helicopteros e acampamento (os
@@ -81,7 +85,11 @@ final class IrNaBase {
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(64, 16000))
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(IrNaBase::contarBases))))));
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("bloqueio_militar").then(Commands.literal("ir").then(camera(IrNaBase::irNoBloqueio)))
-				.then(Commands.literal("acampamento").then(camera(IrNaBase::irNoAcampamento)))
+				.then(Commands.literal("acampamento").then(Commands.argument("indice", IntegerArgumentType.integer(0, 500))
+						.then(Commands.argument("vista", StringArgumentType.word()).then(Commands.argument("distancia", IntegerArgumentType.integer(0, 600))
+								.then(Commands.argument("altura", IntegerArgumentType.integer(-20, 400)).executes(c -> irNoAcampamento(c, null))
+										.then(Commands.argument("chao", StringArgumentType.word())
+												.executes(c -> irNoAcampamento(c, StringArgumentType.getString(c, "chao")))))))))
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(64, 16000))
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(IrNaBase::contarBloqueios))))));
 	}
@@ -151,30 +159,44 @@ final class IrNaBase {
 		return voar(ctx, jogador, achados, (soAerea ? "base aérea (" : "base (") + cena + ")");
 	}
 
-	/** Os acampamentos dos bloqueios militares (o meio da obra, no nível dele; a frente para a via). */
-	private static List<Achado> acharAcampamentos(BasesDoMundo m, int px, int pz, int raio) {
+	/** O chão do acampamento em relação ao asfalto do bloqueio (17/10/2026): corte, aterro ou plano. */
+	static String chaoDoAcampamento(BloqueiosMilitares.Bloqueio b, Colocada a) {
+		int d = a.y0() - b.y();
+		return d >= 2 ? "corte" : d <= -2 ? "aterro" : "plano";
+	}
+
+	/** Os acampamentos dos bloqueios militares (o meio da obra, no nível dele; a frente para a via); com 'chao', só os desse chão. */
+	private static List<Achado> acharAcampamentos(BasesDoMundo m, int px, int pz, int raio, String chao) {
 		List<Achado> saida = new ArrayList<>();
 		for (BloqueiosMilitares.Bloqueio b : m.bloqueiosPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			for (Colocada a : b.acampamentos()) {
+				if (chao != null && !chao.equals(chaoDoAcampamento(b, a))) {
+					continue;
+				}
 				double[] meio = a.mundo(a.obra().lu() / 2.0, a.obra().lv() / 2.0);
-				String texto = String.format(Locale.ROOT, "o acampamento do bloqueio militar (%s) da metrópole (%d, %d): %d x %d, no nível %d", b.onde(),
-						b.cidade().x(), b.cidade().z(), a.obra().lu(), a.obra().lv(), a.y0());
+				String texto = String.format(Locale.ROOT, "o acampamento do bloqueio militar (%s) da metrópole (%d, %d): %d x %d, no nível %d (o asfalto em %d:"
+						+ " %s; %d colunas de rampa)", b.onde(), b.cidade().x(), b.cidade().z(), a.obra().lu(), a.obra().lv(), a.y0(), b.y(),
+						chaoDoAcampamento(b, a), b.rampa().size());
 				saida.add(new Achado(new double[] {meio[0], a.y0() + 1, meio[1]}, PlantaDaIndustria.yaw(a.rumo(0)), texto, 0));
 			}
 		}
 		return ordenar(saida, px, pz);
 	}
 
-	private static int irNoAcampamento(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+	private static int irNoAcampamento(CommandContext<CommandSourceStack> ctx, String chao) throws CommandSyntaxException {
+		if (chao != null && !List.of("corte", "aterro", "plano").contains(chao)) {
+			ctx.getSource().sendFailure(Component.literal("[dd] o chão vai de: corte, aterro, plano"));
+			return 0;
+		}
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		BasesDoMundo mundo = BasesDoMundo.de(jogador.serverLevel());
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		List<Achado> achados = acharAcampamentos(mundo, px, pz, 4000);
+		List<Achado> achados = acharAcampamentos(mundo, px, pz, 4000, chao);
 		if (achados.size() <= IntegerArgumentType.getInteger(ctx, "indice")) {
-			achados = acharAcampamentos(mundo, px, pz, 16000);
+			achados = acharAcampamentos(mundo, px, pz, 16000, chao);
 		}
-		return voar(ctx, jogador, achados, "acampamento do bloqueio militar");
+		return voar(ctx, jogador, achados, chao == null ? "acampamento do bloqueio militar" : "acampamento do bloqueio militar (" + chao + ")");
 	}
 
 	private static int irNoBloqueio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

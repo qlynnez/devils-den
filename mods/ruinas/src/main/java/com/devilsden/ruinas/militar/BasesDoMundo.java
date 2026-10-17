@@ -272,11 +272,19 @@ public final class BasesDoMundo {
 		return false;
 	}
 
+	/**
+	 * O trecho da rodovia da junção do acesso candidato ({px, pz, jx, jz, semente do trecho, estação}), ou null.
+	 * ⛑ 17/10/2026 (a atualização de variação, frente 1C; a lição a-semente-no-double-perde-os-bits): a semente do trecho vai no double[] do
+	 * acesso, que só guarda 53 bits; o "(long) a[4]" de antes quase nunca dava a semente de 64 bits, o trecho não era achado e a junção
+	 * ficava na altura do chão cru (o plano B), não na do asfalto da rodovia (num aterro ou num corte, o degrau na ponta do acesso). Agora
+	 * compara como double, só as rodovias (o conserto do presídio, PresidiosDoMundo.trechoDaJuncao); o BasesTest confere o trecho achado
+	 * em todo acesso e a altura da junção igual ao greide dele.
+	 */
 	static Trecho trechoDaJuncao(Povoados povoados, double[] a) {
 		int x = (int) Math.floor(a[2]);
 		int z = (int) Math.floor(a[3]);
 		for (Trecho t : povoados.trechosPerto(x - 16, z - 16, x + 16, z + 16, 16)) {
-			if (t.semente() == (long) a[4]) {
+			if (!t.rua() && !t.ferrovia() && (double) t.semente() == a[4]) {
 				return t;
 			}
 		}
@@ -312,7 +320,7 @@ public final class BasesDoMundo {
 	}
 
 	/** O que o acesso não atravessa: os postos das rodovias perto dos acessos candidatos e o núcleo com a mistura das OUTRAS bases. */
-	private List<int[]> lotesAEvitar(Sitio s) {
+	List<int[]> lotesAEvitar(Sitio s) {
 		List<int[]> lotes = new ArrayList<>();
 		if (s.acessos().isEmpty()) {
 			return lotes;
@@ -376,7 +384,8 @@ public final class BasesDoMundo {
 	/**
 	 * O retângulo encosta no alcance de alguma base ou, desde 16/10/2026, no ACAMPAMENTO de algum bloqueio militar (o terreno reservado: a
 	 * cratera e o espinho da Terra não nascem ali; a revisão do acampamento: a cratera debaixo dele deixava as colunas fundas sem a parte
-	 * dela, a barraca no ar, e o espinho atravessava a lona)?
+	 * dela, a barraca no ar, e o espinho atravessava a lona)? Desde 17/10/2026, o retângulo do acampamento tem o anel do talude, e a RAMPA
+	 * da pista até ele também é reservada.
 	 */
 	public boolean reservado(int x0, int z0, int x1, int z1) {
 		if (!this.bases.sitiosPerto(x0, z0, x1, z1, 0).isEmpty()) {
@@ -386,6 +395,11 @@ public final class BasesDoMundo {
 			for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : b.acampamentos()) {
 				int[] r = a.retangulo();
 				if (r[0] <= x1 && r[2] >= x0 && r[1] <= z1 && r[3] >= z0) {
+					return true;
+				}
+			}
+			for (int[] r : b.rampa()) {
+				if (r[0] <= x1 && r[0] >= x0 && r[1] <= z1 && r[1] >= z0) {
 					return true;
 				}
 			}

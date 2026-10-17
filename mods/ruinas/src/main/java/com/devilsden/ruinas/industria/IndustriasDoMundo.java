@@ -145,12 +145,19 @@ public final class IndustriasDoMundo {
 		return c;
 	}
 
-	/** O trecho da rede com a semente a[4], perto da junção (a[2], a[3]). */
+	/**
+	 * O trecho da rodovia com a semente a[4], perto da junção (a[2], a[3]), ou null.
+	 * ⛑ 17/10/2026 (a atualização de variação, frente 1C; a lição a-semente-no-double-perde-os-bits): a semente do trecho vai no double[] do
+	 * acesso, que só guarda 53 bits; o "(long) a[4]" de antes quase nunca dava a semente de 64 bits, o trecho não era achado e a junção
+	 * ficava na altura do chão cru (o plano B), não na do asfalto da rodovia (num aterro ou num corte, o degrau na ponta do acesso). Agora
+	 * compara como double, só as rodovias (o conserto do presídio, PresidiosDoMundo.trechoDaJuncao); o IndustriasTest confere o trecho
+	 * achado em todo acesso e a altura da junção igual ao greide dele.
+	 */
 	static Trecho trechoDaJuncao(Povoados povoados, double[] a) {
 		int x = (int) Math.floor(a[2]);
 		int z = (int) Math.floor(a[3]);
 		for (Trecho t : povoados.trechosPerto(x - 16, z - 16, x + 16, z + 16, 16)) {
-			if (t.semente() == (long) a[4]) {
+			if (!t.rua() && !t.ferrovia() && (double) t.semente() == a[4]) {
 				return t;
 			}
 		}
@@ -186,7 +193,7 @@ public final class IndustriasDoMundo {
 	 * distritos (o de uma metrópole vizinha, do outro lado do Voronoi: sem isto, o acesso de um podia cortar a cerca e o pátio do outro;
 	 * a revisão do M4A5, 16/10/2026). Os sítios dos outros são conta pura e não leem planta nenhuma: a ordem não muda nada.
 	 */
-	private List<int[]> lotesAEvitar(Sitio s) {
+	List<int[]> lotesAEvitar(Sitio s) {
 		List<int[]> lotes = new ArrayList<>();
 		if (s.acessos().isEmpty()) {
 			return lotes;
