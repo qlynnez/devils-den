@@ -54,6 +54,14 @@ class VariacoesTest {
 	 * poste que o mundo apaga (a prova, a do RodoviasDeAntesTest.soSaemOsBatidosDosPostesQueOMundoApagou: a Frota é a mesma conta).
 	 */
 	static final long DIGITAL_DOS_CHUNKS_COM_A_REDE = 0x799D61DFB0E1FE6EL;
+	/**
+	 * A mesma conta com a rede e os OITO ARRANJOS DO POSTO (a atualização de variação, frente 2P, 17/10/2026; o plano da variação, §6.3): os carros
+	 * das bombas (Vagas.bombas) leem o desenho do posto, e os postos das rodovias em volta das 2 metrópoles mudam de desenho (o lugar, o lote e a
+	 * frente ficam). A prova do limite: na regra de antes do posto (Estabelecimentos.naRegraDeAntes), as duas de antes, número a número
+	 * (DIGITAL_DOS_CHUNKS e DIGITAL_DOS_CHUNKS_COM_A_REDE): o que muda é só o que o desenho do posto muda. 7.651 carros (eram 7.645: as
+	 * bombas dos arranjos novos recebem 6 carros a mais).
+	 */
+	static final long DIGITAL_DOS_CHUNKS_COM_OS_POSTOS = 0x968B8EF2CDCE0BD8L;
 	/** Os tipos com variação (o decorador olha só estes; os caminhões virados com carga também). */
 	static final List<TipoDeCarro> ELEGIVEIS = List.of(TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.VAN, TipoDeCarro.PICAPE_DUPLA, TipoDeCarro.PICAPE,
 			TipoDeCarro.MOTO);
@@ -416,13 +424,19 @@ class VariacoesTest {
 	void osVeiculosDeAntesDosChunksSaoOsMesmos() {
 		// a mesma conta do commit de reserva, que rodou numa JVM nova: sem os guardados de outras classes; na regra de antes dos postes (a de
 		// antes) e com a rede (a de hoje), cada uma num mundo novo, sem os guardados da outra (a Frota guarda os carros por trecho)
+		// desde a frente 2P (17/10/2026), as duas de antes também na regra de antes do posto (os carros das bombas leem o desenho dele), e a de
+		// hoje com os oito arranjos
 		DevilsDenCarros.esquecerOMundo();
-		long antes = com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> osVeiculosDosChunks(" (na regra de antes dos postes)"));
+		long antes = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(
+				() -> osVeiculosDosChunks(" (na regra de antes dos postes e do posto)")));
 		DevilsDenCarros.esquecerOMundo();
-		long hoje = osVeiculosDosChunks(" (com a rede da rodovia)");
+		long comARede = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> osVeiculosDosChunks(" (com a rede da rodovia, o posto de antes)"));
 		DevilsDenCarros.esquecerOMundo();
-		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes)");
-		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, hoje, "os veículos de antes dos chunks mudaram além do decorador e da rede da rodovia");
+		long hoje = osVeiculosDosChunks(" (com a rede da rodovia e os arranjos do posto)");
+		DevilsDenCarros.esquecerOMundo();
+		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes e do posto)");
+		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, comARede, "os veículos de antes dos chunks mudaram além do decorador e da rede (o posto de antes)");
+		assertEquals(DIGITAL_DOS_CHUNKS_COM_OS_POSTOS, hoje, "os veículos de antes dos chunks mudaram além do decorador, da rede e dos arranjos do posto");
 	}
 
 	/** A projeção dos veículos dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o hash), impressa com o rótulo. */

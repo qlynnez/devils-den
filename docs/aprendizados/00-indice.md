@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **35 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **36 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -51,6 +51,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-acessorio-e-a-cadeia-de-grupos]] | no lab/, o acessório é o grupo extra_ e tudo debaixo dele (os subgrupos do modelo embutido): "é acessório?" se pergunta pela cadeia de pais do grupo do cubo, e a ficha do tipo com acessório novo só pode mudar nos .extras e nos trechos com o bit | FORTE | arte |
 | [[a-rua-varrida-em-meio-bloco-conta-a-coluna-duas-vezes]] | a rua varrida pela estação e pelo lado contínuos (de meio em meio bloco) visita o mesmo bloco duas vezes: a conta que divide pelo número de colunas (o teto por lado de quarteirão, a cobertura, a cota) guarda o conjunto das colunas vistas, por bloco | FORTE | jogo |
 | [[a-frequencia-por-km-se-mede-na-regiao-inteira]] | a frequência por km de rodovia (com poste, com linha, com fio) se mede em todas as rodovias de uma região de ~24 × 24 km, não só perto das metrópoles (lá o pedaço de metrópole pesa demais); a amostra perto das metrópoles fica para as digitais | FORTE | jogo |
+| [[quem-le-o-desenho-muda-junto]] | o desenho de um prédio é lido por outros mods (os carros das bombas, as pilhas de pneus, os cômodos): mudar o desenho anda a digital deles, com o lugar e o lote intactos; procure quem lê o tipo antes de dizer "o resto igual", e prove com a regra de antes do desenho | FORTE | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -96,6 +97,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "embuti a bicicleta (a moto, outro modelo) num acessório do carro" / "o teto afundado (o afunda da ficha) mudou sem eu mexer no teto" / "o acessório amassou junto com a lataria" | [[o-acessorio-e-a-cadeia-de-grupos]] |
 | "vou contar as colunas da calçada (da pista) andando pela rua" / "o teto por lado de quarteirão (a cota) passou e não devia" / "varrer a rua de meio em meio bloco" | [[a-rua-varrida-em-meio-bloco-conta-a-coluna-duas-vezes]] |
 | "a cobertura bate no teste mas não no mapa" / "quantos km de rodovia têm X?" / "a amostra do RodoviasDeAntesTest serve para medir?" / "o alvo por km saiu fora" | [[a-frequencia-por-km-se-mede-na-regiao-inteira]] |
+| "mudei só o desenho do prédio, por que a digital do outro mod mudou?" / "o plano diz que a digital fica igual" / "quais digitais um desenho novo muda?" | [[quem-le-o-desenho-muda-junto]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

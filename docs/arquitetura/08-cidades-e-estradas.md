@@ -300,7 +300,7 @@ agente.
 | loja de rua | no lote de casa, até a calçada: uma ou duas frentes de loja (vitrine com a porta, porta de aço fechada ou meio aberta, ou arrombada), a faixa de painel colorido, às vezes o toldo listrado e o letreiro da etiqueta; com 2 andares, a casa de cima, com a escada |
 | farmácia | a mesma loja, com a faixa verde ou branca, a cruz verde na faixa e outra para fora, na quina; às vezes a cruz verde grande na fachada de cima |
 | loja de conveniência | a frente toda de vidro, a faixa e o letreiro |
-| posto | o pátio de asfalto; a cobertura (a laje fina sobre os pilares, com a faixa funda nas duas cores da bandeira e o letreiro da bomba); as ilhas de concreto, cada uma com o pilar e as bombas nas pontas (algumas levaram); a loja de conveniência no fundo; às vezes a oficina aberta, com os pneus; o totem com o letreiro na beira da estrada |
+| posto | (desde 17/10/2026, oito arranjos: "Os arranjos do posto", abaixo; este é o CLASSICO) o pátio de asfalto; a cobertura (a laje fina sobre os pilares, com a faixa funda nas duas cores da bandeira e o letreiro da bomba); as ilhas de concreto, cada uma com o pilar e as bombas nas pontas (algumas levaram); a loja de conveniência no fundo; às vezes a oficina aberta, com os pneus; o totem com o letreiro na beira da estrada |
 | mercado | a caixa grande de 5 ou 6 de pé-direito, com colunas por dentro; a frente de vidro, a entrada larga, a faixa da bandeira até a mureta com os letreiros do carrinho; a marquise; a doca de carga com a porta de aço; o estoque; o estacionamento com as vagas e os postes; desde o ajuste do M4A1 (07/10/2026), os pallets (ver abaixo) |
 | hospital | 3 a 5 andares de estrutura aparente, janelas em fita (vidro sujo ou fumê); a marquise das ambulâncias com o letreiro; a cruz vermelha num quadrado branco na fachada; o corredor de ponta a ponta com os quartos; a escada até a laje; o heliponto pintado |
 | delegacia | a faixa azul e a mureta branca, a porta com a marquise e a estrela; grades nas janelas do térreo; as celas no fundo; o mastro com a bandeira; o pátio murado com alambrado em cima e o portão de aço |
@@ -331,6 +331,37 @@ agente.
   de dentro, mais a fundo, fica para a atualização dos props. Medido (LogisticaTest, 07/10/2026): em 300 mercados sorteados, 2,1
   pallets por mercado (244 com algum; no armazém do terminal, 17,4), nenhum na frente da porta de carga nem numa vaga; a paleteira
   em 26 de 60 mercados das metrópoles do PaleteirasTest.
+
+### Os arranjos do posto (Estabelecimentos.Arranjo; a atualização de variação, frente 2P, 17/10/2026)
+O pedido do dono (16/10/2026, a atualização de variação): "nunca ver a mesma situação, cidade ou estrutura duas vezes andando mais de 10
+km", e a "operação de pente fino". O estudo da repetição (`docs/design/estudos/variacao/estudo-repeticao.md`, §4) achou o posto o repetidor nº 1:
+4 caras (a loja de um lado ou do outro, com ou sem a oficina), o mesmo arranjo 2,23 vezes por caminhada de 10 km. Desde 17/10/2026 são
+**oito arranjos** (⚑ os arranjos, as medidas e as chances são proposta do agente; a palavra final é a foto):
+
+| arranjo | a cara | o peso |
+|---|---|---|
+| `CLASSICO` | o de antes, sorteio a sorteio: a cobertura na frente, a loja no fundo de um lado, às vezes a oficina do outro | 16 |
+| `DE_LADO` | a cobertura funda, da frente para o fundo, de um lado; a loja no fundo do outro; o totem na frente da loja | 12 |
+| `LOJA_NA_FRENTE` | a loja na beira, de frente para a pista, e a cobertura do lado; no fundo, o pátio de terra com os tambores e os pneus | 12 |
+| `DUAS_COBERTURAS` | duas coberturas pequenas na frente, o totem no vão entre elas; a loja no fundo | 12 |
+| `CAMINHONEIRO` | a cobertura alta (o teto no 7) com as ilhas largas das carretas; o pátio de asfalto com as faixas apagadas; o restaurante comprido e baixo no fundo; o totem alto | 12 |
+| `PEQUENO` | uma ilha só (a bomba que ficou sempre fica) debaixo da cobertura curta; a casinha do frentista; o chão de terra; às vezes sem muro | 12 |
+| `INTEGRADO` | a cobertura colada na frente da loja: um teto só da beira até a vitrine | 12 |
+| `SOBRADO` | a cobertura na frente; a loja de dois andares (a casa do dono em cima, com as janelas e a escada encostada na parede cheia do fundo); às vezes a oficina | 12 |
+
+- **O que não muda:** o lugar, o lote (18 a 26 × 16 a 20) e a frente de cada posto (a `PlantaDaRodovia` e o estabelecimento solto das
+  ruínas são os de antes). Só o desenho.
+- **O sorteio:** o arranjo sai da semente do prédio com o `SAL_ARRANJO_DO_POSTO` (`0x9057_0A22_A410_2040L`, o canal 2040; o plano da variação,
+  §9.4: 2040 a 2059), fora do sorteio do desenho; os novos saem desenhados com a loja à esquerda e, em metade, no espelho
+  (`Estabelecimentos.espelhado`: o leste e o oeste trocam nos rumos, nas escadas e nas telhas). O lote menor que 18 × 16 (só nos testes
+  sintéticos) fica no `CLASSICO`. Cada cobertura guarda pelo menos uma bomba.
+- **A regra de antes** (`Estabelecimentos.naRegraDeAntes`, só as provas: um ThreadLocal): todo posto no `CLASSICO`, o desenho de antes. Quem
+  chama esquece os guardados que dependem do desenho do posto (os carros das bombas e as pilhas de pneus do mod Carros).
+- **Quem lê o desenho do posto:** o mod Carros (os carros nas bombas, `Vagas.bombas`: a bomba em cima da ilha de concreto; as pilhas de pneus
+  do pátio, `JuntoDosCarros.doPosto`) e a decoração (a loja vira a VENDINHA, a oficina a OFICINA: `Comodos.comOficina`). Os arranjos novos usam
+  as mesmas peças (nenhuma peça nem bloco novo), e os três leem cada um como leem o clássico.
+- **Para o medidor e as câmeras:** `Estabelecimentos.arranjoDoPosto(Predio)` (público) e o `/dd variedade posto ARRANJO ...`
+  ([[05-ferramentas-de-teste]], "O medidor de repetição"); o roteiro `variacao-pente-fino.txt` no mundo `teste_var_pente_fino`.
 
 ### Onde ficam os estabelecimentos (M3c2)
 - **Na vila (PlantaDaVila):** os grandes ocupam um quarteirão inteiro, o miolo entre as quatro ruas
@@ -1943,6 +1974,16 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   nem peça voando no mundo. No mundo 11 com o comércio (86 cidades das primeiras células): 138 bancos, 227 oficinas e 6 feiras, sem nada
   voando, sem peça partida e nenhum lote do comércio sobreposto a outro prédio (nem à praça). Os móveis (`InterioresDoComercioTest`, em
   [[14-a-decoracao]]) e os carros (`NaOficinaEmTodosOsTamanhosTest`, em [[09-os-carros]]) nos mesmos tamanhos.
+
+### Os arranjos do posto (a frente 2P, 17/10/2026, na conta: VariedadeTest e VariacoesTest; sem rodada no jogo)
+| o quê | o resultado |
+|---|---|
+| a repetição do arranjo do posto, nas 60 caminhadas de 10 km da sonda (os mundos 11 e 22), pelo medidor ([[05-ferramentas-de-teste]]) | **0,58 repetição por caminhada** (a meta da 2P: até 0,8); na regra de antes, **2,23**, o número do estudo, nas mesmas caminhadas (a prova de que o medidor é o da sonda); 20 caras vistas em 287 postos (eram 4); a silhueta do posto repetida em 2,8% (eram 10%) |
+| os postos vistos por caminhada | 4,78, na regra de antes e na nova (o lugar e o lote não mudaram; as contagens das 60 caminhadas iguais, uma a uma) |
+| 2.000 postos sorteados do tamanho dos da estrada, em todas as frentes | os arranjos perto dos pesos (o CLASSICO 319, os outros de 206 a 269); todos com a bomba inteira na ilha de concreto, os dois letreiros do posto e o da loja, nada solto no desenho do mundo (o projetar); 2.000 desenhos diferentes; 20 caras; os carros nas bombas em todos os arranjos (de 0,6 por posto no PEQUENO a 1,7 no INTEGRADO) |
+| o CLASSICO de hoje | o desenho de antes, célula a célula (400 postos sorteados) |
+| os veículos dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o VariacoesTest, mod Carros) | na regra de antes do posto, as duas digitais de antes, exatas; com os arranjos, `0x968B8EF2CDCE0BD8L` (7.651 carros, eram 7.645: os carros das bombas dos postos novos). A lição: [[../aprendizados/quem-le-o-desenho-muda-junto]] |
+| as outras digitais (os desenhos e as plantas das vilas e das metrópoles do HashDeAntes, a Frota, as peças, os pneus, os distritos, os bloqueios) | iguais: os 300 desenhos do QuedaNaMetropoleTest não têm posto |
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:

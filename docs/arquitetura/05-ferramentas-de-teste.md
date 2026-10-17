@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 17/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt)
 ---
 
 # Ferramentas de teste
@@ -169,6 +169,43 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
   se mexer entre as contagens: no teste da chuva, ao virar sobrevivência, ele desceu um bloco, e o
   contar relativo passou a olhar a camada errada.
 - **Os eventos do clima** se forçam com o `/clima` do mod Atmosfera ([[07-a-atmosfera]]).
+
+### O medidor de repetição (desde a atualização de variação, frente 2P, 17/10/2026)
+O objetivo mestre do dono ("nunca ver a mesma situação, cidade ou estrutura duas vezes andando mais de 10 km") e a autoauditoria ("As
+ocorrências raras precisam permanecer raras e a decoração deve ser complementar ao ambiente") medidos pela conta, sem gerar terreno
+(o estudo: `docs/design/estudos/variacao/estudo-repeticao.md`, §1 e §5; o plano: `docs/design/estudos/variacao/plano.md`, §6.3 e §11). O pacote
+`com.devilsden.dev.variedade`, portado das três sondas da fase 0 (`docs/design/estudos/variacao/sondas/`):
+- **`Caminhadas`**: a caminhada de 10 km de rodovia em rodovia a partir de uma vila (a próxima sorteada entre as que saem do povoado, sem
+  repetir trecho; os pontos de 8 em 8), a vista (160 blocos as estruturas, 64 os veículos e os cômodos, 512 as raras de longe) e os
+  centros dos círculos de 5 km do censo;
+- **`Assinaturas`**: o que torna duas coisas "a mesma" (no desenho cru, `Arquiteto.desenhoCru`: idêntico, fachada, silhueta, receita e
+  forma; nas obras, o hash das colunas; nos veículos, idêntico, gêmeo e parecido; nos cômodos, o arranjo, o kit e o conjunto; o arranjo do
+  posto, `Estabelecimentos.Arranjo` mais o lado da loja e a oficina; o kit da vila);
+- **`Medicao`**: o que cada caminhada vê, por família (as estruturas e as raras, os veículos pelo `Estacionar.veiculosDoChunk`, os cômodos
+  pelo `Interiores.de` com o Volume pronto, as fontes), o resumo de muitas caminhadas e os pontos do censo;
+- **`Fonte`** e **`Fontes`**: a interface das frentes novas (o contrato 8 do plano: `nome()` e `coisas(r, x0, z0, x1, z1)`, com o record
+  `Coisa`) e a lista com UMA LINHA RESERVADA por fonte (`lixo`, `aterro`, `postes`, `rede`, `vidro`, `decoracao2`, `veiculos_raros`,
+  `integracao`), vazias até a 2A preenchê-las;
+- **`Relatorio`**: as checagens do plano §11 (os limites duros de toda caminhada, as faixas do censo e da estrada, as catracas, as correções;
+  os números de "hoje" são os do estudo, do main de 16/10/2026) e o texto.
+
+Os comandos (no mundo do jogo, pelo `Rodovias.de`; demorados, segundos: o `sincronizar` depois deles no roteiro):
+- `/dd variedade [caminhadas] [km]`: as caminhadas (3 de 10 km, se nada for dito) a partir das vilas mais perto de quem chamou; as
+  checagens que furaram e o resumo (o arranjo do posto, o kit da vila, o veículo gêmeo) no chat, o relatório inteiro no log;
+- `/dd variedade circulo [raio]`: o censo do círculo (5.000 blocos, se nada for dito): quantas de cada família (metrópole, base, distrito,
+  presídio, aeroporto, pista de terra, bloqueio militar, quedas, feira, posto...);
+- `/dd variedade postos RAIO`: os postos em volta e a cara de cada um (o arranjo, o lado da loja, a oficina), no chat e no log;
+- `/dd variedade posto ARRANJO INDICE VISTA DIST ALT`: a câmera no INDICE-ésimo posto mais perto do arranjo (`classico`, `de_lado`,
+  `loja_na_frente`, `duas_coberturas`, `caminhoneiro`, `pequeno`, `integrado`, `sobrado`; procura a 2, 6 e 16 km), as vistas do `/dd
+  coleta ir`; a frente é a rodovia. O roteiro `variacao-pente-fino.txt` (o mundo `teste_var_pente_fino`) usa este.
+
+O teste **`VariedadeTest`** (dev; o `testImplementation` das saídas de teste das Ruínas, do Carros e da decoração no `mods/dev/build.gradle`,
+pelo `RelevoDeMentira`; 1,5 GB de memória) mede nos mundos 11 e 22 (98 × 98 km, o relevo calibrado, os estilos 25/25/25/25). A amostra
+PEQUENA roda no build (10 caminhadas por mundo, sem o censo): os limites duros de toda caminhada, os postos por 10 km e o arranjo do posto
+com a folga da amostra (até 1,2). A CHEIA, à mão (`gradlew.bat :dev:test --tests "com.devilsden.dev.VariedadeTest" -Dvariedade=cheia`: as 60
+caminhadas e os 578 círculos da sonda), confere tudo, com o arranjo do posto até 0,8. Nenhuma checagem é de tempo (o custo só é impresso).
+O mesmo teste prova o posto da 2P ([[08-cidades-e-estradas]], "Os arranjos do posto"): na regra de antes, as 4 caras e o desenho de antes.
+**O que ele não vê** (ER §5): a luz, a textura e o modelo; o que o chunk recusa no mundo; o save reaberto. A palavra final é a foto.
 
 ### Os comandos das estradas (desde o M3a)
 Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar sem gerar terreno.
