@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/jornal",
+    "jornal": "devilsden_decoracao:block/jornal"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        10,
+        0.25,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            2,
+            10,
+            9
+          ],
+          "texture": "#jornal"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            10,
+            9
+          ],
+          "texture": "#jornal"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.25,
+        7
+      ],
+      "to": [
+        14,
+        0.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            7,
+            14,
+            14
+          ],
+          "texture": "#jornal"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            14,
+            14
+          ],
+          "texture": "#jornal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          0,
+          10
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        10
+      ],
+      "to": [
+        8,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15,
+            8,
+            16.0
+          ],
+          "texture": "#jornal"
+        },
+        "south": {
+          "uv": [
+            3,
+            15,
+            8,
+            16.0
+          ],
+          "texture": "#jornal"
+        },
+        "east": {
+          "uv": [
+            10,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#jornal"
+        },
+        "west": {
+          "uv": [
+            10,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#jornal"
+        },
+        "up": {
+          "uv": [
+            3,
+            10,
+            8,
+            13
+          ],
+          "texture": "#jornal"
+        },
+        "down": {
+          "uv": [
+            3,
+            10,
+            8,
+            13
+          ],
+          "texture": "#jornal"
+        }
+      }
+    }
+  ]
+}

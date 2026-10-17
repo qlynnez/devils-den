@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tubo": "devilsden_ruinas:block/aterro_tubo",
+    "chapeu": "devilsden_ruinas:block/aterro_chapeu",
+    "particle": "devilsden_ruinas:block/aterro_tubo"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        4,
+        3.5
+      ],
+      "to": [
+        12.5,
+        5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        5,
+        6
+      ],
+      "to": [
+        10,
+        7.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        7.5,
+        4.5
+      ],
+      "to": [
+        11.5,
+        8.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapeu"
+        },
+        "south": {
+          "texture": "#chapeu"
+        },
+        "east": {
+          "texture": "#chapeu"
+        },
+        "west": {
+          "texture": "#chapeu"
+        },
+        "up": {
+          "texture": "#chapeu"
+        },
+        "down": {
+          "texture": "#chapeu"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        8,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#chapeu"
+        }
+      }
+    }
+  ]
+}

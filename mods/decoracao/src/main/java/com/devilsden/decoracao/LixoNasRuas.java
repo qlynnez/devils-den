@@ -1,41 +1,120 @@
 package com.devilsden.decoracao;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.PontosDeColeta;
+import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Leito;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
  * O LIXO NAS RUAS (a 2ª leva da decoração, 15/10/2026; o pedido do dono de 08/10/2026: "além de lixo nas ruas e outros elementos"), sem o
  * jogo: em cada coluna de CALÇADA das ruas das cidades (a rua da vila e a avenida da metrópole; nunca a pista, o canteiro, a rodovia nem a
- * ferrovia: a mesma regra da Estrada, o Leito.faixa), com a chance CHANCE, um monte de lixo: os sacos, o lixo espalhado, o entulho, o pneu
- * solto, a caixa de papelão, a papelada. Tudo sai da posição (o sorteio pelo x e pelo z, com o sal do lixo): o chunk gerado antes ou depois
- * dá o mesmo. O Mobiliar põe no mundo onde o mundo tem ar e não há veículo; desde a 3ª leva (16/10/2026), também na calçada de laje de
- * meio bloco: lá o monte vira a camada fina (naLaje), desenhada meio bloco abaixo, em cima da laje. Os números são proposta do agente.
+ * ferrovia: a mesma regra da Estrada, o Leito.faixa), com a chance CHANCE, um monte de lixo. Tudo sai da posição (o sorteio pelo x e pelo z,
+ * com o sal do lixo): o chunk gerado antes ou depois dá o mesmo. O Mobiliar põe no mundo onde o mundo tem ar e não há veículo; desde a 3ª
+ * leva (16/10/2026), também na calçada de laje de meio bloco: lá o monte vira a camada fina (naLaje), desenhada meio bloco abaixo.
+ * <p>
+ * A ATUALIZAÇÃO DE VARIAÇÃO (a frente 1L, 17/10/2026; o plano da variação §5.3 A, B e E; o pedido do dono: "o lixo espalhado como sacola
+ * rasgada: sacolas plásticas, jornais, papel, vidro quebrado, garrafas, latas, visível mas sem poluir visualmente o cenário"):
+ * <ul>
+ * <li>os MONTES de hoje, nas MESMAS colunas (o canal 0), com mais cor: muda só a divisão do canal 1 (sortear), com os miúdos novos; o preto
+ * (o saco, os sacos e o pneu) cai de 42% para 26%;</li>
+ * <li>os FOCOS (focosDoChunk): em volta da lixeira cheia, caída ou só com o poste (a maioria delas: CHANCE_DO_FOCO), 1 a 3 miúdos a até 2; da
+ * caçamba, 2 a 6 a até 3 (mais na tombada), também na pista quando ela está na pista. As lixeiras e as caçambas são o plano das Ruínas
+ * (PontosDeColeta);</li>
+ * <li>a COTA (a regra que impede a saturação): a calçada de cada lado em células de CELULA blocos (pela estação do trecho), no máximo
+ * LIXO_POR_CELULA coisas de lixo e VOLUME_POR_CELULA de volume por célula (o dobro numa célula de foco); os montes de hoje contam e nunca
+ * saem (o novo só entra se cabe); nenhum lado de quarteirão acima de TETO_DO_LADO; nada defronte de uma entrada, nada igual encostado,
+ * nada a menos de 1 de uma peça do mobiliário.</li>
+ * </ul>
+ * O plano do lixo novo de cada rua é feito uma vez e guardado (o cache do Rodovias, pelo sitioDaVariacao; com teto). Os sorteios: o SAL de
+ * hoje, os canais 0 a 3 de hoje e 4 a 19 novos (reservados no plano da variação §9.4). Os números são proposta do agente; as medidas, no
+ * LixoNasRuasTest.
  */
 public final class LixoNasRuas {
 	/** A chance de cada coluna de calçada ter um monte de lixo. */
 	static final double CHANCE = 0.04;
 	static final long SAL = 0x11C0_DA_5_A0AL;
+	/** O foco da lixeira cheia, caída ou só com o poste (a chance de ter); o da caçamba é sempre. */
+	static final double CHANCE_DO_FOCO = 0.9;
+	/** A cota: a célula de calçada de CELULA estações, com no máximo tantas coisas de lixo e de volume (o dobro na célula de foco). */
+	static final int CELULA = 8;
+	static final int LIXO_POR_CELULA = 3;
+	static final int VOLUME_POR_CELULA = 1;
+	/** Nenhum lado de quarteirão acima disto das colunas de calçada (o teto do plano). */
+	static final double TETO_DO_LADO = 0.10;
+
+	// --------------------------------------------------------------------------------------------- os canais (4 a 19 novos)
+	static final int C_FOCO = 4;
+	static final int C_QUANTOS = 5;
+	static final int C_ONDE_X = 6;
+	static final int C_ONDE_Z = 7;
+	static final int C_QUAL = 8;
+	static final int C_RUMO = 9;
+	static final int C_MANCHA = 10;
+	static final int C_MANCHA_ONDE = 11;
+	static final int C_MANCHA_QUAL = 12;
+	static final int C_FRENTE = 13;
+	static final int C_FRENTE_QUAL = 14;
+	static final int C_SARJETA = 15;
+	static final int C_SARJETA_QUAL = 16;
+	/** Os canais em uso; 17 a 19 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
+	static final int[] CANAIS = {0, 1, 2, 3, C_FOCO, C_QUANTOS, C_ONDE_X, C_ONDE_Z, C_QUAL, C_RUMO, C_MANCHA, C_MANCHA_ONDE, C_MANCHA_QUAL, C_FRENTE,
+			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL};
+	/** O lixo novo na SARJETA (a coluna de pista junto do meio-fio: o vento junta ali) e no meio da pista (o plano §5.3 C). */
+	static final double CHANCE_NA_SARJETA = 0.01;
+	static final double CHANCE_NO_MEIO_DA_PISTA = 0.001;
+
+	private static final int RUAS = 1024;
+	private static final int CIDADES = 48;
 
 	private LixoNasRuas() {
 	}
 
-	/** Um monte de lixo: a coluna, o móvel e o rumo. */
+	/** Um monte de lixo: a coluna, o móvel e o rumo; o leito da coluna (null no aterro sanitário). */
 	public record Lixo(int x, int z, Mobilia mobilia, int rumo, Leito leito) {
 	}
 
-	/** O que vai na calçada: os sacos (30%), o lixo espalhado (24%), o entulho (14%), o pneu (12%), a caixa (12%), a papelada (8%). */
+	/**
+	 * O que vai na calçada (a atualização de variação, 17/10/2026): o saco 12, os sacos 8, o lixo espalhado 12, o entulho 12, o pneu 6, a
+	 * caixa 12, a papelada 6, a sacola rasgada 12, o jornal 8, a garrafa PET 4, as garrafas de vidro 3, as latas 3 e os cacos de vidro 2.
+	 * Antes (15/10/2026): os sacos 30, o lixo espalhado 24, o entulho 14, o pneu 12, a caixa 12, a papelada 8.
+	 */
 	static Mobilia sortear(double u) {
-		return u < 0.18 ? Mobilia.SACO_DE_LIXO : u < 0.30 ? Mobilia.SACOS_DE_LIXO : u < 0.54 ? Mobilia.LIXO_ESPALHADO : u < 0.68
-				? Mobilia.ENTULHO_SOLTO : u < 0.80 ? Mobilia.PNEU_SOLTO : u < 0.92 ? Mobilia.CAIXA_DE_PAPELAO : Mobilia.PAPELADA;
+		return u < 0.12 ? Mobilia.SACO_DE_LIXO : u < 0.20 ? Mobilia.SACOS_DE_LIXO : u < 0.32 ? Mobilia.LIXO_ESPALHADO : u < 0.44 ? Mobilia.ENTULHO_SOLTO
+				: u < 0.50 ? Mobilia.PNEU_SOLTO : u < 0.62 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.68 ? Mobilia.PAPELADA : u < 0.80 ? Mobilia.SACOLA_RASGADA
+						: u < 0.88 ? Mobilia.JORNAL_NO_CHAO : u < 0.92 ? Mobilia.GARRAFA_PET : u < 0.95 ? Mobilia.GARRAFAS_DE_VIDRO
+								: u < 0.98 ? Mobilia.LATAS_AMASSADAS : Mobilia.CACOS_DE_VIDRO;
+	}
+
+	/** O que o foco da lixeira tem: só os miúdos (a sacola 35, o jornal 20, a PET 15, as latas 12, as garrafas 10, os cacos 8). */
+	static Mobilia doFocoDaLixeira(double u) {
+		return u < 0.35 ? Mobilia.SACOLA_RASGADA : u < 0.55 ? Mobilia.JORNAL_NO_CHAO : u < 0.70 ? Mobilia.GARRAFA_PET : u < 0.82 ? Mobilia.LATAS_AMASSADAS
+				: u < 0.92 ? Mobilia.GARRAFAS_DE_VIDRO : Mobilia.CACOS_DE_VIDRO;
+	}
+
+	/** O que o foco da caçamba tem: os sacos, as sacolas e as caixas de papelão, e os miúdos. */
+	static Mobilia doFocoDaCacamba(double u) {
+		return u < 0.18 ? Mobilia.SACO_DE_LIXO : u < 0.28 ? Mobilia.SACOS_DE_LIXO : u < 0.50 ? Mobilia.SACOLA_RASGADA : u < 0.65 ? Mobilia.CAIXA_DE_PAPELAO
+				: u < 0.77 ? Mobilia.JORNAL_NO_CHAO : u < 0.87 ? Mobilia.LATAS_AMASSADAS : u < 0.95 ? Mobilia.GARRAFA_PET : Mobilia.GARRAFAS_DE_VIDRO;
 	}
 
 	/**
 	 * O monte na calçada de meia-laje, meio bloco abaixo (em cima da laje): desde a 4ª leva (16/10/2026), cada um com o seu volume (o saco,
-	 * os sacos, a caixa, o entulho, o pneu; antes tudo virava a camada fina); a papelada e o lixo espalhado, a camada.
+	 * os sacos, a caixa, o entulho, o pneu; antes tudo virava a camada fina); a papelada e o lixo espalhado, a camada; os miúdos novos da
+	 * atualização de variação (17/10/2026), também a camada do lixo espalhado (o corte do plano: os _NA_LAJE novos ficam reservados).
 	 */
 	public static Mobilia naLaje(Mobilia m) {
 		return switch (m) {
@@ -52,6 +131,11 @@ public final class LixoNasRuas {
 	static double dado(int x, int z, int canal) {
 		long h = Povoados.mistura(SAL ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL) ^ ((long) canal << 56));
 		return (h >>> 11) * 0x1.0p-53;
+	}
+
+	/** O mesmo dado com um índice a mais (o k-ésimo miúdo de um foco). */
+	static double dado(int x, int z, int k, int canal) {
+		return dado(x * 31 + k * 7919, z ^ k * 104729, canal);
 	}
 
 	/**
@@ -87,5 +171,341 @@ public final class LixoNasRuas {
 			}
 		}
 		return saida;
+	}
+
+	// ================================================================================================= os focos e a cota
+	/** O que a cota de uma cidade precisa saber: as colunas das entradas dos lotes, as das peças do mobiliário e os pontos de coleta. */
+	record Cidade(Set<Long> entradas, Set<Long> pecas, List<PontosDeColeta.Ponto> pontos) {
+	}
+
+	/** O cache por Rodovias (o sitioDaVariacao: o Rodovias não muda), com teto: o lixo novo de cada rua e o que cada cidade precisa. */
+	static final class Cache {
+		final Map<Long, List<Lixo>> ruas = new LinkedHashMap<>(256, 0.75F, true) {
+			@Override
+			protected boolean removeEldestEntry(Map.Entry<Long, List<Lixo>> mais) {
+				return this.size() > RUAS;
+			}
+		};
+		final Map<Long, Cidade> cidades = new LinkedHashMap<>(64, 0.75F, true) {
+			@Override
+			protected boolean removeEldestEntry(Map.Entry<Long, Cidade> mais) {
+				return this.size() > CIDADES;
+			}
+		};
+	}
+
+	static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/** O lixo NOVO (os focos, já com a cota) das ruas do chunk de canto (x0, z0), entre os trechos dados (os do chunk). */
+	public static List<Lixo> focosDoChunk(Rodovias rodovias, List<Trecho> trechos, int x0, int z0) {
+		List<Lixo> saida = new ArrayList<>();
+		for (Trecho t : trechos) {
+			if (!t.rua() || !reta(t)) {
+				continue;
+			}
+			for (Lixo l : focosDaRua(rodovias, t)) {
+				if (l.x() >= x0 && l.x() < x0 + 16 && l.z() >= z0 && l.z() < z0 + 16) {
+					saida.add(l);
+				}
+			}
+		}
+		return saida;
+	}
+
+	/** A rua é reta num eixo (as ruas das cidades são: todos os pontos com o mesmo x ou o mesmo z; a conta da cota anda por ela estação a estação)? */
+	public static boolean reta(Trecho t) {
+		boolean mesmoX = true;
+		boolean mesmoZ = true;
+		for (int i = 1; i < t.xs().length; i++) {
+			mesmoX &= t.xs()[i] == t.xs()[0];
+			mesmoZ &= t.zs()[i] == t.zs()[0];
+		}
+		return t.a() != null && t.b() != null && (mesmoX || mesmoZ);
+	}
+
+	/** O lixo novo de uma rua (os focos com a cota), feito uma vez e guardado. */
+	public static List<Lixo> focosDaRua(Rodovias rodovias, Trecho t) {
+		Cache cache = rodovias.sitioDaVariacao(Cache.class, r -> new Cache());
+		synchronized (cache) {
+			List<Lixo> l = cache.ruas.get(t.semente());
+			if (l != null) {
+				return l;
+			}
+		}
+		Cidade c = cidade(rodovias, cache, t);
+		List<Lixo> novos = c == null ? List.of() : List.copyOf(new PlanoDaRua(rodovias, t, c).planejar());
+		synchronized (cache) {
+			List<Lixo> antes = cache.ruas.putIfAbsent(t.semente(), novos);
+			return antes != null ? antes : novos;
+		}
+	}
+
+	/** A cidade (vila ou metrópole) dona da rua, com as entradas, as peças e os pontos; null se a rua não é de nenhuma. */
+	private static Cidade cidade(Rodovias rodovias, Cache cache, Trecho t) {
+		for (Povoado no : rodovias.povoados().nosPerto(t.a().x(), t.a().z(), 1)) {
+			if (no.tipo() != Povoados.Tipo.VILA && no.tipo() != Povoados.Tipo.METROPOLE || no.distancia(t.a().x(), t.a().z()) > no.raio() + 8) {
+				continue;
+			}
+			Sinalizacao sinal = rodovias.sinalizacao(no);
+			if (!sinal.temARua(t)) {
+				continue;
+			}
+			synchronized (cache) {
+				Cidade c = cache.cidades.get(no.semente());
+				if (c != null) {
+					return c;
+				}
+			}
+			List<Predio> predios = no.tipo() == Povoados.Tipo.METROPOLE ? rodovias.plantaDaMetropole(no).predios() : rodovias.planta(no).predios();
+			Set<Long> entradas = new HashSet<>();
+			for (Predio p : predios) {
+				int[] f = fachada(p);
+				for (int k = 0; k <= 9; k++) {
+					for (int lado = -1; lado <= 1; lado++) {
+						entradas.add(chave(f[0] + f[2] * k + (f[2] == 0 ? lado : 0), f[1] + f[3] * k + (f[3] == 0 ? lado : 0)));
+					}
+				}
+			}
+			Set<Long> pecas = new HashSet<>();
+			for (Sinalizacao.Objeto o : sinal.objetos()) {
+				for (Sinalizacao.Bloco b : o.blocos()) {
+					pecas.add(chave(b.x(), b.z()));
+				}
+			}
+			Cidade c = new Cidade(entradas, pecas, PontosDeColeta.plano(rodovias, no).pontos());
+			synchronized (cache) {
+				Cidade antes = cache.cidades.putIfAbsent(no.semente(), c);
+				return antes != null ? antes : c;
+			}
+		}
+		return null;
+	}
+
+	/** O ponto de coleta tem o foco (a lixeira cheia, caída ou só com o poste, CHANCE_DO_FOCO delas; a caçamba, sempre)? */
+	public static boolean temFoco(PontosDeColeta.Ponto q) {
+		return PlanoDaRua.foco(q);
+	}
+
+	/** O meio da fachada, logo fora do lote, e a normal para fora {x, z, nx, nz} (a conta do bicicletário). */
+	static int[] fachada(Predio p) {
+		int cx = (p.x0() + p.x1()) / 2;
+		int cz = (p.z0() + p.z1()) / 2;
+		return switch (p.frente()) {
+			case NORTE -> new int[] {cx, p.z0() - 1, 0, -1};
+			case SUL -> new int[] {cx, p.z1() + 1, 0, 1};
+			case LESTE -> new int[] {p.x1() + 1, cz, 1, 0};
+			case OESTE -> new int[] {p.x0() - 1, cz, -1, 0};
+		};
+	}
+
+	/** A conta do lixo novo de uma rua: os montes de hoje e os pontos contam, os focos entram se cabem. */
+	private static final class PlanoDaRua {
+		private final Rodovias rodovias;
+		private final Trecho t;
+		private final Cidade cidade;
+		private final Map<Long, List<Trecho>> viasDoChunk = new HashMap<>();
+		private final Map<Long, List<Trecho>> trilhosDoChunk = new HashMap<>();
+		/** O que já está em cada coluna (o monte, o ponto, o miúdo novo): o móvel, ou null no ponto. */
+		private final Map<Long, Mobilia> ocupadas = new HashMap<>();
+		private final Set<Long> pontos = new HashSet<>();
+		private final Set<Long> vistasDaPista = new HashSet<>();
+		private final Set<Long> vistasDaCalcada = new HashSet<>();
+		/** Por célula (o lado e a estação / CELULA): {lixo, volume, foco}. */
+		private final Map<Long, int[]> celulas = new HashMap<>();
+		/** Por lado: {colunas de calçada, lixo}. */
+		private final int[][] lados = new int[2][2];
+
+		PlanoDaRua(Rodovias rodovias, Trecho t, Cidade cidade) {
+			this.rodovias = rodovias;
+			this.t = t;
+			this.cidade = cidade;
+		}
+
+		private Leito leito(int x, int z) {
+			long k = chave(x >> 4, z >> 4);
+			List<Trecho> v = this.viasDoChunk.get(k);
+			if (v == null) {
+				int x0 = x & ~15;
+				int z0 = z & ~15;
+				v = new ArrayList<>();
+				List<Trecho> trilhos = new ArrayList<>();
+				for (Trecho q : this.rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15)) {
+					(q.ferrovia() ? trilhos : v).add(q);
+				}
+				this.viasDoChunk.put(k, v);
+				this.trilhosDoChunk.put(k, trilhos);
+			}
+			List<Trecho> trilhos = this.trilhosDoChunk.get(k);
+			if (!trilhos.isEmpty() && Leito.em(trilhos, x, z) != null) {
+				return null;
+			}
+			Leito l = Leito.em(v, x, z);
+			return l == null || l.rua().semente() != this.t.semente() ? null : l;
+		}
+
+		/** A caixa {x0, z0, x1, z1} do trecho, alargada de 'folga'. */
+		private static double[] caixa(Trecho t, double folga) {
+			double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+			for (int i = 0; i < t.xs().length; i++) {
+				c[0] = Math.min(c[0], t.xs()[i] - folga);
+				c[1] = Math.min(c[1], t.zs()[i] - folga);
+				c[2] = Math.max(c[2], t.xs()[i] + folga);
+				c[3] = Math.max(c[3], t.zs()[i] + folga);
+			}
+			return c;
+		}
+
+		private static int lado(Leito l) {
+			return l.lado() >= 0 ? 0 : 1;
+		}
+
+		private int[] celula(Leito l) {
+			long k = lado(l) * 0x1_0000_0000L + (long) Math.floor(l.estacao() / CELULA);
+			return this.celulas.computeIfAbsent(k, c -> new int[3]);
+		}
+
+		List<Lixo> planejar() {
+			double meia = this.t.via().meiaPista;
+			double comprimento = this.t.comprimento();
+			// 1. as colunas de calçada e os montes de hoje (a mesma conta do doChunk: o canal 0 nas colunas que a Estrada dá a esta rua); e os
+			// lugares da sarjeta e do meio da pista (o lixo novo que o vento junta, tentado no fim)
+			List<int[]> naPista = new ArrayList<>();
+			for (double s = 0.5; s < comprimento; s += 1) {
+				double[] p = Povoados.pontoNaEstacao(this.t, s);
+				double[] d = Povoados.direcaoNaEstacao(this.t, s);
+				for (int sinal = -1; sinal <= 1; sinal += 2) {
+					// as colunas da pista e da calçada (o eixo da rua pode estar no meio ou na beira do bloco: o Leito confere cada uma)
+					for (double o = 0; o <= meia + 2.5; o += 0.5) {
+						int x = (int) Math.floor(p[0] - d[1] * sinal * o);
+						int z = (int) Math.floor(p[1] + d[0] * sinal * o);
+						Leito l = this.leito(x, z);
+						if (l != null && l.faixa() == Leito.Faixa.PISTA && !this.vistasDaPista.contains(chave(x, z))) {
+							this.vistasDaPista.add(chave(x, z));
+							double chance = Math.abs(l.lado()) >= meia - 1 ? CHANCE_NA_SARJETA : CHANCE_NO_MEIO_DA_PISTA;
+							if (dado(x, z, C_SARJETA) < chance) {
+								naPista.add(new int[] {x, z});
+							}
+						}
+						if (l == null || l.faixa() != Leito.Faixa.CALCADA || !this.vistasDaCalcada.add(chave(x, z))) {
+							continue;
+						}
+						this.lados[lado(l)][0]++;
+						if (dado(x, z, 0) < CHANCE) {
+							Mobilia m = sortear(dado(x, z, 1));
+							this.ocupadas.put(chave(x, z), m);
+							this.somar(l, m, false);
+						}
+					}
+				}
+			}
+			// 2. os pontos de coleta desta rua (a lixeira e a caçamba contam como uma coisa de volume) e as células de foco
+			List<PontosDeColeta.Ponto> desta = new ArrayList<>();
+			double[] caixa = caixa(this.t, this.t.via().borda + 2);
+			for (PontosDeColeta.Ponto q : this.cidade.pontos()) {
+				if (q.x() < caixa[0] || q.x() > caixa[2] || q.z() < caixa[1] || q.z() > caixa[3]) {
+					continue;
+				}
+				Leito l = this.leito(q.x(), q.z());
+				if (l == null) {
+					continue;
+				}
+				desta.add(q);
+				this.pontos.add(chave(q.x(), q.z()));
+				this.ocupadas.put(chave(q.x(), q.z()), null);
+				this.somar(l, Mobilia.CAIXA_DE_PAPELAO, l.faixa() == Leito.Faixa.PISTA);
+				if (foco(q)) {
+					this.celula(l)[2] = 1;
+				}
+			}
+			// 3. os focos, na ordem dos pontos e dos miúdos; cada um só entra se cabe
+			List<Lixo> saida = new ArrayList<>();
+			for (PontosDeColeta.Ponto q : desta) {
+				if (!foco(q)) {
+					continue;
+				}
+				boolean cacamba = q.tipo() == PontosDeColeta.Tipo.CACAMBA;
+				int raio = cacamba ? 3 : 2;
+				int n = cacamba ? 2 + (int) (dado(q.x(), q.z(), C_QUANTOS) * 5) + (q.estado() == PontosDeColeta.CACAMBA_TOMBADA ? 1 : 0)
+						: 1 + (int) (dado(q.x(), q.z(), C_QUANTOS) * 3);
+				for (int k = 0; k < n; k++) {
+					for (int tentativa = 0; tentativa < 5; tentativa++) {
+						int i = k * 8 + tentativa;
+						int x = q.x() + (int) Math.floor(dado(q.x(), q.z(), i, C_ONDE_X) * (2 * raio + 1)) - raio;
+						int z = q.z() + (int) Math.floor(dado(q.x(), q.z(), i, C_ONDE_Z) * (2 * raio + 1)) - raio;
+						double u = dado(q.x(), q.z(), i, C_QUAL);
+						Mobilia m = cacamba ? doFocoDaCacamba(u) : doFocoDaLixeira(u);
+						Lixo l = this.tentar(x, z, m, (int) (dado(q.x(), q.z(), i, C_RUMO) * 4), cacamba && q.naPista());
+						if (l != null) {
+							saida.add(l);
+							break;
+						}
+					}
+				}
+			}
+			// 4. a sarjeta e o meio da pista: um miúdo onde cabe (a cota da célula de cada lado vale também para a pista)
+			for (int[] c : naPista) {
+				Lixo l = this.tentar(c[0], c[1], doFocoDaLixeira(dado(c[0], c[1], C_SARJETA_QUAL)), (int) (dado(c[0], c[1], C_RUMO) * 4), true);
+				if (l != null) {
+					saida.add(l);
+				}
+			}
+			return saida;
+		}
+
+		/** A lixeira cheia, caída ou só com o poste tem o foco (CHANCE_DO_FOCO delas); a caçamba, sempre. */
+		static boolean foco(PontosDeColeta.Ponto q) {
+			if (q.tipo() == PontosDeColeta.Tipo.CACAMBA) {
+				return true;
+			}
+			int forma = PontosDeColeta.forma(q.estado());
+			boolean sujo = forma == PontosDeColeta.CAIDA || forma == PontosDeColeta.SO_POSTE || PontosDeColeta.cheia(q.estado());
+			return sujo && dado(q.x(), q.z(), C_FOCO) < CHANCE_DO_FOCO;
+		}
+
+		private void somar(Leito l, Mobilia m, boolean naPista) {
+			int[] c = this.celula(l);
+			c[0]++;
+			if (m.volume()) {
+				c[1]++;
+			}
+			if (!naPista) {
+				this.lados[lado(l)][1]++;
+			}
+		}
+
+		/** O miúdo (x, z) entra? A calçada desta rua (ou a pista, no foco da caçamba que está nela), livre, fora das entradas e das peças, com a cota. */
+		private Lixo tentar(int x, int z, Mobilia m, int rumo, boolean pistaTambem) {
+			long k = chave(x, z);
+			if (this.ocupadas.containsKey(k) || this.cidade.entradas().contains(k)) {
+				return null;
+			}
+			Leito l = this.leito(x, z);
+			boolean naPista = l != null && l.faixa() == Leito.Faixa.PISTA;
+			if (l == null || !(l.faixa() == Leito.Faixa.CALCADA || naPista && pistaTambem)) {
+				return null;
+			}
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					long v = chave(x + dx, z + dz);
+					if (this.cidade.pecas().contains(v) || this.ocupadas.get(v) == m) {
+						return null;
+					}
+				}
+			}
+			int[] c = this.celula(l);
+			int dobro = c[2] == 1 ? 2 : 1;
+			if (c[0] >= LIXO_POR_CELULA * dobro || m.volume() && c[1] >= VOLUME_POR_CELULA * dobro) {
+				return null;
+			}
+			int[] lado = this.lados[lado(l)];
+			if (!naPista && lado[1] + 1 > Math.max(1, Math.floor(TETO_DO_LADO * lado[0]))) {
+				return null;
+			}
+			this.ocupadas.put(k, m);
+			this.somar(l, m, naPista);
+			return new Lixo(x, z, m, rumo, l);
+		}
 	}
 }

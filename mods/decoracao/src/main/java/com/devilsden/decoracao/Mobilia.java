@@ -74,7 +74,13 @@ public enum Mobilia {
 	// ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 16/10/2026)
 	// o salão do banco: o organizador de fila (o poste cromado com a fita até o próximo); a oficina mecânica: o motor no cavalete e o
 	// compressor de ar
-	ORGANIZADOR_DE_FILA(true, 15), MOTOR_NO_CAVALETE(true, 14), COMPRESSOR_DE_AR(true, 14);
+	ORGANIZADOR_DE_FILA(true, 15), MOTOR_NO_CAVALETE(true, 14), COMPRESSOR_DE_AR(true, 14),
+	// ---------------------------------------------------------------- a atualização de variação (a frente 1L, 17/10/2026; o plano §9.2)
+	// o lixo novo das ruas, os MIÚDOS (o pedido do dono: "sacolas plásticas, jornais, papel, vidro quebrado, garrafas, latas"): a sacola
+	// rasgada, o jornal no chão (sem letra), a garrafa PET, as garrafas de vidro, as latas amassadas e os cacos do vidro de janela (as
+	// GARRAFAS_QUEBRADAS são os cacos de garrafa); passáveis, sem colisão, dois arranjos pela posição; na meia-laje, o LIXO_NA_LAJE
+	SACOLA_RASGADA(false, 4), JORNAL_NO_CHAO(false, 1), GARRAFA_PET(false, 3), GARRAFAS_DE_VIDRO(false, 3), LATAS_AMASSADAS(false, 2),
+	CACOS_DE_VIDRO(false, 1);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -102,9 +108,22 @@ public enum Mobilia {
 				|| this == PORTA_DE_CELA || this.naLaje() || this.semColisao();
 	}
 
-	/** Sem colisão nenhuma (a 4ª leva): o quadro pendurado na parede e a cortina rasgada na janela; só o contorno fino para quebrar. */
+	/**
+	 * Sem colisão nenhuma (a 4ª leva): o quadro pendurado na parede e a cortina rasgada na janela; e, desde a atualização de variação
+	 * (17/10/2026), os miúdos do lixo novo (o jogador passa por cima); só o contorno fino para quebrar.
+	 */
 	public boolean semColisao() {
-		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA;
+		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo();
+	}
+
+	/** Um MIÚDO do lixo novo das ruas (a atualização de variação, 17/10/2026): a sacola rasgada, o jornal, as garrafas, as latas, os cacos? */
+	public boolean miudo() {
+		return this.ordinal() >= SACOLA_RASGADA.ordinal() && this.ordinal() <= CACOS_DE_VIDRO.ordinal();
+	}
+
+	/** Lixo de VOLUME (a cota do lixo: 1 por célula de 8 blocos de calçada): o saco, os sacos, a caixa, o pneu, o entulho? */
+	public boolean volume() {
+		return this == SACO_DE_LIXO || this == SACOS_DE_LIXO || this == CAIXA_DE_PAPELAO || this == PNEU_SOLTO || this == ENTULHO_SOLTO;
 	}
 
 	/**
@@ -152,7 +171,9 @@ public enum Mobilia {
 			// a 3ª leva
 			GAVETEIRO, ARMARIO_DE_COZINHA, BANCADA_DE_FERRAMENTAS, LIXO_NA_LAJE, PAPELADA_NA_LAJE,
 			// a 4ª leva
-			BANCADA_COM_ESPELHO, QUADRO_NA_PAREDE, CORTINA_RASGADA, CESTO_DE_ROUPA, SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE);
+			BANCADA_COM_ESPELHO, QUADRO_NA_PAREDE, CORTINA_RASGADA, CESTO_DE_ROUPA, SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE,
+			// a atualização de variação (17/10/2026): o plástico fino e o papel do lixo novo
+			SACOLA_RASGADA, JORNAL_NO_CHAO);
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {

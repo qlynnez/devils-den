@@ -518,10 +518,11 @@ def papelao(nome, gasto):
     return fim(t)
 
 
-def saco(nome, gasto):
-    """O saco de lixo preto: o brilho do plástico nas dobras; o gasto rasgado, o lixo aparecendo."""
+def saco(nome, gasto, cor=(30, 30, 32)):
+    """O saco de lixo preto (e, desde a atualização de variação, 17/10/2026, o verde-escuro e o azul-acinzentado: as três cores do saco):
+    o brilho do plástico nas dobras; o gasto rasgado, o lixo aparecendo."""
     r = rng(nome + ("_g" if gasto else ""))
-    t = base((30, 30, 32), r, 6)
+    t = base(cor, r, 6)
     for _ in range(5):
         y, x = r.integers(N), r.integers(N)
         for i in range(r.integers(3, 7)):
@@ -536,18 +537,110 @@ def saco(nome, gasto):
 
 
 def pneu(nome, gasto):
-    """A banda do pneu: a borracha com os sulcos em diagonal; o gasto careca, rachado, com a poeira nos sulcos."""
+    """A banda do pneu (a arte comum do pneu, o plano da variação §9.7, 17/10/2026): a borracha cinza de pó e de sol (não preta: a
+    luminância média da face de lado fica acima de 70) com os sulcos na diagonal; o gasto careca, rachado, com a poeira nos sulcos."""
     r = rng(nome + ("_g" if gasto else ""))
-    t = base((32, 32, 32), r, 5)
+    t = base((82, 79, 73), r, 6)
     for y in range(N):
         for x in range(N):
-            if (x + y * 2) % 5 == 0 and not gasto:
-                t[y, x, :3] = (16, 16, 16)
-            elif (x + y * 2) % 5 == 0:
-                t[y, x, :3] = (60, 58, 54)
-    poeira(t, r, 0.08 if not gasto else 0.2, (120, 110, 96))
+            if (x + y * 2) % 5 == 0 and (not gasto or r.random() < 0.45):
+                t[y, x, :3] = (52, 50, 47)
+    poeira(t, r, 0.10 if not gasto else 0.22, (138, 128, 112))
     if gasto:
-        rachaduras(t, r, 2, (70, 66, 60))
+        rachaduras(t, r, 2, (60, 57, 52))
+    return fim(t)
+
+
+def pneu_flanco(nome, gasto):
+    """O flanco do pneu (a arte comum, §9.7): o cinza de pó e de sol ~(70, 66, 60), o anel do talão mais escuro e o vão do aro no meio
+    (o escuro de dentro); a poeira por cima; nenhuma pseudo-letra (conferir com --escala 10)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((72, 68, 62), r, 6)
+    for y in range(N):
+        for x in range(N):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d < 3.2:
+                t[y, x, :3] = (34, 33, 31)
+            elif d < 4.4:
+                t[y, x, :3] = (54, 51, 47)
+            elif d > 7.2:
+                t[y, x, :3] = t[y, x, :3] * 0.88
+    poeira(t, r, 0.12 if not gasto else 0.24, (140, 130, 114))
+    if gasto:
+        rachaduras(t, r, 1, (56, 53, 49))
+    return fim(t)
+
+
+def sacola(nome, gasto):
+    """A sacola plástica (o saquinho murcho): o branco sujo com as dobras cinza, sem marca; a gasta amarelada e furada."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((212, 208, 196), r, 10)
+    for _ in range(6):
+        y, x = r.integers(N), r.integers(N)
+        for i in range(r.integers(3, 7)):
+            t[(y + i) % N, (x + i // 2) % N, :3] *= 0.8
+    poeira(t, r, 0.06, (150, 140, 120))
+    if gasto:
+        manchas(t, r, 4, (180, 160, 110), (1.5, 3.5), 0.45)
+        for _ in range(3):
+            y, x = r.integers(2, N - 2), r.integers(2, N - 2)
+            t[y, x, :3] = (90, 80, 70)
+    return fim(t)
+
+
+def lixo_da_sacola(nome, gasto):
+    """O que saiu da sacola rasgada (recorte): a casca, o papel amassado, a embalagem lisa sem rótulo, de 1 a 3 px, perto do meio."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    pecas = [(150, 118, 60), (218, 214, 202), (190, 170, 120), (60, 120, 160), (170, 60, 52), (96, 120, 66)]
+    for _ in range(8 if not gasto else 11):
+        w, h = r.integers(1, 4), r.integers(1, 3)
+        y0, x0 = r.integers(3, N - 3 - h), r.integers(3, N - 3 - w)
+        t[y0:y0 + h, x0:x0 + w, :3] = np.array(pecas[r.integers(len(pecas))], float) * (0.8 + 0.25 * r.random())
+        t[y0:y0 + h, x0:x0 + w, 3] = 255
+    return fim(t)
+
+
+def jornal(nome, gasto):
+    """A folha de jornal no chão: o cinza claro com as COLUNAS em blocos de cinza (nunca linhas finas que leiam letra: a lição do ícone
+    pequeno), a dobra; a gasta amarelada e manchada de chuva ácida."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((206, 204, 196), r, 6)
+    for x0 in (1, 6, 11):
+        for y0 in range(1, N - 1, 5):
+            alto = r.integers(2, 5)
+            t[y0:y0 + alto, x0:x0 + 4, :3] = t[y0:y0 + alto, x0:x0 + 4, :3] * 0.82
+    t[:, 8, :3] *= 0.9
+    if gasto:
+        manchas(t, r, 6, (192, 172, 116), (2, 5), 0.5)
+        manchas(t, r, 2, (120, 104, 80), (1, 2), 0.5)
+    return fim(t)
+
+
+def vidro_de_garrafa(cor):
+    def gerar(nome, gasto):
+        """O vidro da garrafa (opaco no modelo: o brilho em linha clara), o marrom ou o verde, sem rótulo; o gasto com o pó."""
+        r = rng(nome + ("_g" if gasto else ""))
+        t = base(cor, r, 8)
+        t[2:4, :, :3] = np.clip(t[2:4, :, :3] * 1.7, 0, 255)
+        poeira(t, r, 0.08 if not gasto else 0.25, (150, 140, 120))
+        return fim(t)
+    return gerar
+
+
+def cacos_de_janela(nome, gasto):
+    """Os cacos do vidro de janela no chão (recorte): os pedaços angulosos claros, azul-acinzentados, de 1 a 3 px (as GARRAFAS_QUEBRADAS
+    são os cacos de garrafa, marrom e verde)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    for _ in range(12 if not gasto else 17):
+        y, x = r.integers(N), r.integers(N)
+        c = np.array((196, 212, 214), float) * (0.85 + 0.2 * r.random())
+        tam = r.integers(1, 4)
+        for i in range(tam):
+            for j in range(tam - i):
+                t[(y + i) % N, (x + j) % N, :3] = c * (1.06 if i == 0 else 1.0)
+                t[(y + i) % N, (x + j) % N, 3] = 255
     return fim(t)
 
 
@@ -938,10 +1031,25 @@ MATERIAIS = {
     "quadro_abstrato": quadro_abstrato,
     "ceramica": plastico((168, 96, 64)),
     "cortina": cortina,
+    # a atualização de variação (a frente 1L, 17/10/2026): o flanco do pneu (a arte comum, §9.7) e o lixo novo das ruas
+    "pneu_flanco": pneu_flanco,
+    "sacola": sacola,
+    "lixo_da_sacola": lixo_da_sacola,
+    "jornal": jornal,
+    "pet": plastico((176, 214, 206)),
+    "pet_tampa": plastico((40, 96, 160)),
+    "vidro_marrom": vidro_de_garrafa((92, 54, 24)),
+    "vidro_verde": vidro_de_garrafa((44, 96, 46)),
+    "lata": metal((168, 170, 174)),
+    "lata_vermelha": metal((150, 46, 42)),
+    "cacos_de_janela": cacos_de_janela,
+    "saco_verde": lambda nome, gasto: saco(nome, gasto, (34, 58, 40)),
+    "saco_azul": lambda nome, gasto: saco(nome, gasto, (50, 60, 76)),
 }
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
-RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina"}
+RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina",
+           "lixo_da_sacola", "cacos_de_janela"}
 
 
 def gerar(previa=False):

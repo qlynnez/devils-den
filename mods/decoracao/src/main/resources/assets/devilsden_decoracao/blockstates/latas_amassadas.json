@@ -1,0 +1,118 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas"
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b"
+      }
+    ],
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 90
+      }
+    ],
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 180
+      }
+    ],
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 270
+      }
+    ],
+    "estado=gasto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto"
+      }
+    ],
+    "estado=gasto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 90
+      }
+    ],
+    "estado=gasto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 180
+      }
+    ],
+    "estado=gasto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 270
+      }
+    ],
+    "estado=tombado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto"
+      }
+    ],
+    "estado=tombado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 90
+      }
+    ],
+    "estado=tombado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 180
+      }
+    ],
+    "estado=tombado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 270
+      }
+    ]
+  }
+}

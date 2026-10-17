@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#ferro"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        7.25
+      ],
+      "to": [
+        4,
+        4,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        7.25
+      ],
+      "to": [
+        13.5,
+        4,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        0.5
+      ],
+      "to": [
+        14,
+        8,
+        8.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cesto"
+        },
+        "east": {
+          "texture": "#cesto"
+        },
+        "west": {
+          "texture": "#cesto"
+        },
+        "up": {
+          "texture": "#cesto"
+        },
+        "down": {
+          "texture": "#cesto"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        0,
+        8.5
+      ],
+      "to": [
+        14.5,
+        1,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa"
+        },
+        "south": {
+          "texture": "#chapa"
+        },
+        "east": {
+          "texture": "#chapa"
+        },
+        "west": {
+          "texture": "#chapa"
+        },
+        "up": {
+          "texture": "#chapa"
+        },
+        "down": {
+          "texture": "#chapa"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_ruinas:block/lixeira_com_tampa_torta_cheia",
+  "textures": {
+    "ferro": "devilsden_ruinas:block/coleta_ferro_1",
+    "cesto": "devilsden_ruinas:block/coleta_grade_1",
+    "chapa": "devilsden_ruinas:block/coleta_chapa_1",
+    "sacola": "devilsden_ruinas:block/coleta_sacola",
+    "particle": "devilsden_ruinas:block/coleta_ferro_1"
+  }
+}

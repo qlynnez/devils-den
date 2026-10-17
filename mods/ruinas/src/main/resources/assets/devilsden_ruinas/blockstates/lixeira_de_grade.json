@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "cheia=false,estado=inteira,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f1"
+    },
+    "cheia=false,estado=inteira,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f1",
+      "y": 90
+    },
+    "cheia=false,estado=inteira,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f1",
+      "y": 180
+    },
+    "cheia=false,estado=inteira,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f1",
+      "y": 270
+    },
+    "cheia=false,estado=inteira,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f2"
+    },
+    "cheia=false,estado=inteira,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f2",
+      "y": 90
+    },
+    "cheia=false,estado=inteira,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f2",
+      "y": 180
+    },
+    "cheia=false,estado=inteira,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f2",
+      "y": 270
+    },
+    "cheia=false,estado=inteira,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f3"
+    },
+    "cheia=false,estado=inteira,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f3",
+      "y": 90
+    },
+    "cheia=false,estado=inteira,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f3",
+      "y": 180
+    },
+    "cheia=false,estado=inteira,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_f3",
+      "y": 270
+    },
+    "cheia=true,estado=inteira,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f1"
+    },
+    "cheia=true,estado=inteira,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f1",
+      "y": 90
+    },
+    "cheia=true,estado=inteira,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f1",
+      "y": 180
+    },
+    "cheia=true,estado=inteira,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f1",
+      "y": 270
+    },
+    "cheia=true,estado=inteira,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f2"
+    },
+    "cheia=true,estado=inteira,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f2",
+      "y": 90
+    },
+    "cheia=true,estado=inteira,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f2",
+      "y": 180
+    },
+    "cheia=true,estado=inteira,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f2",
+      "y": 270
+    },
+    "cheia=true,estado=inteira,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f3"
+    },
+    "cheia=true,estado=inteira,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f3",
+      "y": 90
+    },
+    "cheia=true,estado=inteira,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f3",
+      "y": 180
+    },
+    "cheia=true,estado=inteira,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_inteira_cheia_f3",
+      "y": 270
+    },
+    "cheia=false,estado=torta,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f1"
+    },
+    "cheia=false,estado=torta,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f1",
+      "y": 90
+    },
+    "cheia=false,estado=torta,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f1",
+      "y": 180
+    },
+    "cheia=false,estado=torta,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f1",
+      "y": 270
+    },
+    "cheia=false,estado=torta,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f2"
+    },
+    "cheia=false,estado=torta,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f2",
+      "y": 90
+    },
+    "cheia=false,estado=torta,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f2",
+      "y": 180
+    },
+    "cheia=false,estado=torta,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f2",
+      "y": 270
+    },
+    "cheia=false,estado=torta,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f3"
+    },
+    "cheia=false,estado=torta,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f3",
+      "y": 90
+    },
+    "cheia=false,estado=torta,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f3",
+      "y": 180
+    },
+    "cheia=false,estado=torta,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_f3",
+      "y": 270
+    },
+    "cheia=true,estado=torta,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f1"
+    },
+    "cheia=true,estado=torta,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f1",
+      "y": 90
+    },
+    "cheia=true,estado=torta,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f1",
+      "y": 180
+    },
+    "cheia=true,estado=torta,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f1",
+      "y": 270
+    },
+    "cheia=true,estado=torta,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f2"
+    },
+    "cheia=true,estado=torta,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f2",
+      "y": 90
+    },
+    "cheia=true,estado=torta,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f2",
+      "y": 180
+    },
+    "cheia=true,estado=torta,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f2",
+      "y": 270
+    },
+    "cheia=true,estado=torta,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f3"
+    },
+    "cheia=true,estado=torta,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f3",
+      "y": 90
+    },
+    "cheia=true,estado=torta,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f3",
+      "y": 180
+    },
+    "cheia=true,estado=torta,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_torta_cheia_f3",
+      "y": 270
+    },
+    "cheia=false,estado=caida,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f1"
+    },
+    "cheia=false,estado=caida,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f1",
+      "y": 90
+    },
+    "cheia=false,estado=caida,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f1",
+      "y": 180
+    },
+    "cheia=false,estado=caida,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f1",
+      "y": 270
+    },
+    "cheia=false,estado=caida,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f2"
+    },
+    "cheia=false,estado=caida,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f2",
+      "y": 90
+    },
+    "cheia=false,estado=caida,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f2",
+      "y": 180
+    },
+    "cheia=false,estado=caida,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f2",
+      "y": 270
+    },
+    "cheia=false,estado=caida,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f3"
+    },
+    "cheia=false,estado=caida,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f3",
+      "y": 90
+    },
+    "cheia=false,estado=caida,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f3",
+      "y": 180
+    },
+    "cheia=false,estado=caida,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_f3",
+      "y": 270
+    },
+    "cheia=true,estado=caida,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f1"
+    },
+    "cheia=true,estado=caida,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f1",
+      "y": 90
+    },
+    "cheia=true,estado=caida,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f1",
+      "y": 180
+    },
+    "cheia=true,estado=caida,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f1",
+      "y": 270
+    },
+    "cheia=true,estado=caida,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f2"
+    },
+    "cheia=true,estado=caida,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f2",
+      "y": 90
+    },
+    "cheia=true,estado=caida,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f2",
+      "y": 180
+    },
+    "cheia=true,estado=caida,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f2",
+      "y": 270
+    },
+    "cheia=true,estado=caida,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f3"
+    },
+    "cheia=true,estado=caida,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f3",
+      "y": 90
+    },
+    "cheia=true,estado=caida,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f3",
+      "y": 180
+    },
+    "cheia=true,estado=caida,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_caida_cheia_f3",
+      "y": 270
+    },
+    "cheia=false,estado=so_poste,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1"
+    },
+    "cheia=false,estado=so_poste,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 90
+    },
+    "cheia=false,estado=so_poste,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 180
+    },
+    "cheia=false,estado=so_poste,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 270
+    },
+    "cheia=false,estado=so_poste,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2"
+    },
+    "cheia=false,estado=so_poste,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 90
+    },
+    "cheia=false,estado=so_poste,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 180
+    },
+    "cheia=false,estado=so_poste,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 270
+    },
+    "cheia=false,estado=so_poste,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3"
+    },
+    "cheia=false,estado=so_poste,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 90
+    },
+    "cheia=false,estado=so_poste,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 180
+    },
+    "cheia=false,estado=so_poste,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 270
+    },
+    "cheia=true,estado=so_poste,facing=north,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1"
+    },
+    "cheia=true,estado=so_poste,facing=east,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 90
+    },
+    "cheia=true,estado=so_poste,facing=south,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 180
+    },
+    "cheia=true,estado=so_poste,facing=west,ferrugem=1": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f1",
+      "y": 270
+    },
+    "cheia=true,estado=so_poste,facing=north,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2"
+    },
+    "cheia=true,estado=so_poste,facing=east,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 90
+    },
+    "cheia=true,estado=so_poste,facing=south,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 180
+    },
+    "cheia=true,estado=so_poste,facing=west,ferrugem=2": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f2",
+      "y": 270
+    },
+    "cheia=true,estado=so_poste,facing=north,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3"
+    },
+    "cheia=true,estado=so_poste,facing=east,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 90
+    },
+    "cheia=true,estado=so_poste,facing=south,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 180
+    },
+    "cheia=true,estado=so_poste,facing=west,ferrugem=3": {
+      "model": "devilsden_ruinas:block/lixeira_de_grade_so_poste_f3",
+      "y": 270
+    }
+  }
+}

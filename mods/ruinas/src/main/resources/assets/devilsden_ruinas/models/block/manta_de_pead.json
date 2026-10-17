@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "manta": "devilsden_ruinas:block/manta_de_pead",
+    "particle": "devilsden_ruinas:block/manta_de_pead"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#manta"
+        },
+        "south": {
+          "texture": "#manta"
+        },
+        "east": {
+          "texture": "#manta"
+        },
+        "west": {
+          "texture": "#manta"
+        },
+        "up": {
+          "texture": "#manta"
+        },
+        "down": {
+          "texture": "#manta"
+        }
+      }
+    }
+  ]
+}

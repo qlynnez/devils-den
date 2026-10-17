@@ -126,5 +126,13 @@
   "block.devilsden_ruinas.coluna_do_elevador": "Car Lift Column",
   "block.devilsden_ruinas.porta_de_aco_amassada": "Dented Roller Shutter",
   "block.devilsden_ruinas.banca_da_feira": "Market Stall Table",
-  "block.devilsden_ruinas.lona_da_feira": "Market Stall Canvas"
+  "block.devilsden_ruinas.lona_da_feira": "Market Stall Canvas",
+  "block.devilsden_ruinas.lixeira_suspensa": "Hanging Wire Bin",
+  "block.devilsden_ruinas.lixeira_de_grade": "Mesh Basket Bin",
+  "block.devilsden_ruinas.lixeira_com_tampa": "Lidded Mesh Bin",
+  "block.devilsden_ruinas.cacamba_de_lixo": "Wheelie Dumpster",
+  "block.devilsden_ruinas.lixo_compactado": "Compacted Waste",
+  "block.devilsden_ruinas.manta_de_pead": "HDPE Liner",
+  "block.devilsden_ruinas.lodo_seco": "Dried Sludge",
+  "block.devilsden_ruinas.tampa_de_dreno": "Gas Vent Cap"
 }

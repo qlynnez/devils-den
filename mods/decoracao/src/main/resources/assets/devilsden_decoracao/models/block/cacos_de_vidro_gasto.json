@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/cacos_de_vidro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cacos_de_janela_gasto",
+    "cacos_de_janela": "devilsden_decoracao:block/cacos_de_janela_gasto"
+  }
+}

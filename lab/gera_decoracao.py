@@ -706,8 +706,16 @@ def lixo_espalhado():
 
 
 def pneu_solto():
-    return [B((1, 0, 1), (15, 4, 4), "pneu"), B((1, 0, 12), (15, 4, 15), "pneu"), B((1, 0, 4), (4, 4, 12), "pneu"),
-            B((12, 0, 4), (15, 4, 12), "pneu")]
+    """O pneu solto deitado (a arte comum do pneu, o plano da variação §9.7, 17/10/2026): o anel REDONDO de oito pedaços (os quatro retos
+    e os quatro girados 45 graus), a banda cinza nos lados e o flanco com o talão em cima; o vão do aro no meio (antes, o quadrado de
+    quatro barras)."""
+    flanco = {"up": "pneu_flanco", "down": "pneu_flanco"}
+    caixas = [B((5, 0, 1.5), (11, 4, 4.5), "pneu", flanco), B((5, 0, 11.5), (11, 4, 14.5), "pneu", flanco),
+              B((1.5, 0, 5), (4.5, 4, 11), "pneu", flanco), B((11.5, 0, 5), (14.5, 4, 11), "pneu", flanco)]
+    for angulo in (45, -45):
+        giro = {"origin": [8, 0, 8], "axis": "y", "angle": angulo}
+        caixas += [B((5, 0, 1.5), (11, 4, 4.5), "pneu", flanco, rot=giro), B((5, 0, 11.5), (11, 4, 14.5), "pneu", flanco, rot=giro)]
+    return caixas
 
 
 def caixa_de_papelao():
@@ -901,11 +909,23 @@ def pilha_de_pneus():
     caixas = []
     for k, (dx, dz) in enumerate(((0, 0), (0.6, -0.4), (-0.5, 0.5), (0.3, 0.6))):
         y = k * 4
-        caixas.append(B((3 + dx, y + 0.5, 1.5 + dz), (13 + dx, y + 3.5, 14.5 + dz), "pneu", {"up": "borracha", "down": "borracha"}))
-        caixas.append(B((1.5 + dx, y + 0.5, 3 + dz), (14.5 + dx, y + 3.5, 13 + dz), "pneu", {"up": "borracha", "down": "borracha"}))
+        caixas.append(B((3 + dx, y + 0.5, 1.5 + dz), (13 + dx, y + 3.5, 14.5 + dz), "pneu", {"up": "pneu_flanco", "down": "pneu_flanco"}))
+        caixas.append(B((1.5 + dx, y + 0.5, 3 + dz), (14.5 + dx, y + 3.5, 13 + dz), "pneu", {"up": "pneu_flanco", "down": "pneu_flanco"}))
         caixas.append(B((4 + dx, y, 4 + dz), (12 + dx, y + 0.5, 12 + dz), "ferro_escuro"))
         caixas.append(B((4 + dx, y + 3.5, 4 + dz), (12 + dx, y + 4, 12 + dz), "ferro_escuro"))
     caixas.append(B((5.5, 15.8, 5.5), (10.5, 16, 10.5), "ferro_escuro"))
+    return caixas
+
+
+def pilha_de_pneus_tombada():
+    """A pilha de pneus TOMBADA (o plano da variação §5.3 A, 17/10/2026): três pneus escorregados e deitados, o de cima apoiado na beira do
+    outro (antes, o tombar da pilha punha os quatro de pé em fila, como uma parede de pneus)."""
+    caixas = []
+    flanco = {"up": "pneu_flanco", "down": "pneu_flanco"}
+    for dx, dy, dz, inclina in ((-2, 0, -2, 0), (2.5, 0, 2, 0), (0.5, 3.4, -0.5, 22.5)):
+        rot = {"origin": [8 + dx, dy, 8 + dz], "axis": "x", "angle": inclina} if inclina else None
+        caixas.append(B((3 + dx, dy, 1.5 + dz), (13 + dx, dy + 3.5, 14.5 + dz), "pneu", flanco, rot=rot))
+        caixas.append(B((1.5 + dx, dy, 3 + dz), (14.5 + dx, dy + 3.5, 13 + dz), "pneu", flanco, rot=rot))
     return caixas
 
 
@@ -1023,6 +1043,68 @@ def pneu_na_laje():
 
 
 # ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 16/10/2026)
+
+
+# ---------------------------------------------------------------- a atualização de variação (a frente 1L, 17/10/2026): o lixo novo das ruas
+# os miúdos passáveis (sem colisão), cada um com dois arranjos pela posição (o espelhado: ARRANJOS)
+
+
+def sacola_rasgada():
+    """A sacola plástica rasgada: o saquinho murcho (6 × 3 × 5 px) e o que saiu dele na camada fina (a casca, o papel, a embalagem)."""
+    return [B((5, 0, 6), (11, 3, 11), "sacola"), B((6, 3, 7), (9, 3.5, 9), "sacola"),
+            B((1, 0, 1), (15, 0.25, 15), "lixo_da_sacola", sem=("north", "south", "east", "west"))]
+
+
+def jornal_no_chao():
+    """O jornal no chão: duas folhas na camada (uma girada) e uma dobrada (1 px); as colunas em blocos de cinza, nunca letra."""
+    lados = ("north", "south", "east", "west")
+    return [B((1, 0, 2), (10, 0.25, 9), "jornal", sem=lados),
+            B((6, 0.25, 7), (14, 0.5, 14), "jornal", sem=lados, rot={"origin": [10, 0, 10], "axis": "y", "angle": 22.5}),
+            B((3, 0, 10), (8, 1, 13), "jornal")]
+
+
+def garrafa_pet():
+    """A garrafa PET deitada (2,5 × 2,5 × 7 px), com o gargalo e a tampa, sem rótulo."""
+    giro = {"origin": [8, 0, 8], "axis": "y", "angle": 22.5}
+    return [B((6.75, 0, 4.5), (9.25, 2.5, 11), "pet", rot=giro), B((7.25, 0.4, 11), (8.75, 1.9, 12.2), "pet", rot=giro),
+            B((7.4, 0.5, 12.2), (8.6, 1.8, 13), "pet_tampa", rot=giro)]
+
+
+def garrafas_de_vidro():
+    """Duas garrafas de vidro deitadas (a marrom e a verde, sem rótulo) e um caco."""
+    giro = {"origin": [5, 0, 7], "axis": "y", "angle": -22.5}
+    return [B((3.5, 0, 3), (6, 2.5, 9.5), "vidro_marrom", rot=giro), B((4.1, 0.5, 9.5), (5.4, 1.9, 12), "vidro_marrom", rot=giro),
+            B((9, 0, 7), (11.5, 2.5, 13.5), "vidro_verde"), B((9.6, 0.5, 4.5), (10.9, 1.9, 7), "vidro_verde"),
+            B((12, 0, 2), (14, 0.5, 4), "vidro_verde")]
+
+
+def latas_amassadas():
+    """Três latas achatadas: o alumínio e uma cor lisa, sem marca."""
+    return [B((3, 0, 4), (6, 1.5, 6.5), "lata"),
+            B((9, 0, 9), (12, 2, 11), "lata_vermelha", rot={"origin": [10.5, 0, 10], "axis": "y", "angle": 22.5}),
+            B((6, 0, 11), (8.5, 1, 14), "lata")]
+
+
+def cacos_de_vidro():
+    """Os cacos do vidro de janela no chão (a camada fina; as garrafas quebradas são os cacos de garrafa)."""
+    return [B((0, 0, 0), (16, 0.25, 16), "cacos_de_janela", sem=("north", "south", "east", "west"))]
+
+
+def espelhar(caixas):
+    """As mesmas caixas espelhadas em x (o segundo arranjo de um miúdo: o jogo sorteia pela posição): o giro em y e em z troca o sinal."""
+    troca = {"east": "west", "west": "east"}
+    novas = []
+    for c in caixas:
+        a, b = c["de"], c["ate"]
+        rot = None
+        if c["rot"]:
+            rot = dict(c["rot"])
+            rot["origin"] = [16 - rot["origin"][0], rot["origin"][1], rot["origin"][2]]
+            if rot["axis"] in ("y", "z"):
+                rot["angle"] = -rot["angle"]
+        novas.append({**c, "de": [16 - b[0], a[1], a[2]], "ate": [16 - a[0], b[1], b[2]], "rot": rot,
+                      "faces": {troca.get(f, f): m for f, m in c["faces"].items()}, "sem": tuple(troca.get(f, f) for f in c["sem"])})
+    return novas
 
 
 def organizador_de_fila():
@@ -1204,7 +1286,21 @@ MOVEIS = {
     "organizador_de_fila": ("Organizador de fila", "Queue stanchion", organizador_de_fila, True, "pickaxe"),
     "motor_no_cavalete": ("Motor no cavalete", "Engine on a stand", motor_no_cavalete, True, "pickaxe"),
     "compressor_de_ar": ("Compressor de ar", "Air compressor", compressor_de_ar, True, "pickaxe"),
+    # a atualização de variação (a frente 1L, 17/10/2026): o lixo novo das ruas (no fim da Mobilia, na ordem do plano §9.2)
+    "sacola_rasgada": ("Sacola rasgada", "Torn plastic bag", sacola_rasgada, False, "axe"),
+    "jornal_no_chao": ("Jornal no chão", "Newspaper on the ground", jornal_no_chao, False, "axe"),
+    "garrafa_pet": ("Garrafa PET", "Plastic bottle", garrafa_pet, False, "pickaxe"),
+    "garrafas_de_vidro": ("Garrafas de vidro", "Glass bottles", garrafas_de_vidro, False, "pickaxe"),
+    "latas_amassadas": ("Latas amassadas", "Crushed cans", latas_amassadas, False, "pickaxe"),
+    "cacos_de_vidro": ("Cacos de vidro", "Broken window glass", cacos_de_vidro, False, "pickaxe"),
 }
+# os miúdos com dois arranjos (o segundo espelhado; o blockstate tem a lista e o jogo sorteia pela posição: nada com cara de padrão)
+ARRANJOS = ("sacola_rasgada", "jornal_no_chao", "garrafa_pet", "garrafas_de_vidro", "latas_amassadas", "cacos_de_vidro")
+# as três cores do saco de lixo (o preto de sempre, o verde-escuro e o azul-acinzentado; o plano §5.3 A): o mesmo desenho com a textura
+# trocada, na lista do blockstate (o jogo sorteia pela posição)
+CORES_DO_SACO = ("saco_de_lixo", "sacos_de_lixo", "saco_na_laje", "sacos_na_laje")
+# os tombados desenhados à mão (o tombar de antes punha a pilha de pneus de pé em fila)
+TOMBADOS = {"pilha_de_pneus": pilha_de_pneus_tombada}
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)
 DUPLOS = {"cama_hospitalar": {"cabeceira": cama_cabeceira, "pes": cama_pes, "tira": {"colchao"}},
@@ -1235,7 +1331,7 @@ def modelos_do_desenho(pasta, nome, caixas, tomba, tira=None):
         escrever(pasta, nome + "_gasto", {"parent": NS + "block/" + nome,
                                           "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in mats}}})
     if tomba:
-        deitado = tombar(caixas)
+        deitado = TOMBADOS[nome]() if nome in TOMBADOS else tombar(caixas)
         escrever(pasta, nome + "_tombado", {"parent": "minecraft:block/block",
                                             "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in mats}},
                                             "elements": [elemento(c) for c in deitado]})
@@ -1262,12 +1358,22 @@ def gerar():
             item = nome + "_cabeceira"
         else:
             est = modelos_do_desenho(pasta_m, nome, fazer(), tomba)
+            outros = [modelos_do_desenho(pasta_m, nome + "_b", espelhar(fazer()), tomba)] if nome in ARRANJOS else []
+            if nome in CORES_DO_SACO:
+                for cor in ("verde", "azul"):
+                    for estado_base, sufixo in ((est["inteiro"], ""), (est["gasto"], "_gasto")):
+                        escrever(pasta_m, f"{nome}_{cor}{sufixo}", {"parent": NS + "block/" + nome, "textures": {
+                            "particle": textura("saco_" + cor, bool(sufixo)), "saco": textura("saco_" + cor, bool(sufixo))}})
+                    outros.append({"inteiro": f"{nome}_{cor}", "gasto": f"{nome}_{cor}_gasto", "tombado": f"{nome}_{cor}_gasto"})
             for estado in ESTADOS:
                 for facing, y in FACINGS.items():
-                    v = {"model": NS + "block/" + est[estado]}
-                    if y:
-                        v["y"] = y
-                    variantes[f"estado={estado},facing={facing}"] = v
+                    lista = []
+                    for e in [est] + outros:
+                        v = {"model": NS + "block/" + e[estado]}
+                        if y:
+                            v["y"] = y
+                        lista.append(v)
+                    variantes[f"estado={estado},facing={facing}"] = lista[0] if len(lista) == 1 else lista
             item = nome
         escrever(pasta_bs, nome, {"variants": variantes})
         escrever(pasta_i, nome, {"parent": NS + "block/" + item})
@@ -1303,26 +1409,33 @@ def conferir():
                     if k not in bs:
                         erros.append(f"{bloco}: falta o estado {k}")
                         continue
-                    nome = bs[k]["model"].split("block/")[1]
-                    while nome:
-                        caminho = os.path.join(ASSETS, "models", "block", nome + ".json")
-                        if not os.path.exists(caminho):
-                            erros.append(f"{bloco}: o modelo {nome} não existe")
-                            break
-                        m = json.load(open(caminho, encoding="utf-8"))
-                        for t in m.get("textures", {}).values():
-                            if t.startswith(NS) and not os.path.exists(os.path.join(pasta_t, t.split("block/")[1] + ".png")):
-                                erros.append(f"{bloco}: a textura {t} não existe")
-                        for e in m.get("elements", []):
-                            for f in e["faces"].values():
-                                if any(v < 0 or v > 16 for v in f["uv"]):
-                                    erros.append(f"{bloco}: a UV {f['uv']} fora de 0..16 em {nome}")
-                                if f["texture"][1:] not in m["textures"]:
-                                    erros.append(f"{bloco}: a face cita {f['texture']} sem textura em {nome}")
-                        pai = m.get("parent", "")
-                        nome = pai.split("block/")[1] if pai.startswith(NS) else None
+                    for modelo in (bs[k] if isinstance(bs[k], list) else [bs[k]]):
+                        erros += conferir_modelo(bloco, modelo["model"].split("block/")[1], pasta_t)
     print("conferência:", "ok" if not erros else erros[:20])
     return not erros
+
+
+def conferir_modelo(bloco, nome, pasta_t):
+    """O modelo citado existe, com as texturas, a UV dentro de 0..16 e as faces com a textura; e o pai dele, até o do jogo."""
+    erros = []
+    while nome:
+        caminho = os.path.join(ASSETS, "models", "block", nome + ".json")
+        if not os.path.exists(caminho):
+            erros.append(f"{bloco}: o modelo {nome} não existe")
+            break
+        m = json.load(open(caminho, encoding="utf-8"))
+        for t in m.get("textures", {}).values():
+            if t.startswith(NS) and not os.path.exists(os.path.join(pasta_t, t.split("block/")[1] + ".png")):
+                erros.append(f"{bloco}: a textura {t} não existe")
+        for e in m.get("elements", []):
+            for f in e["faces"].values():
+                if any(v < 0 or v > 16 for v in f["uv"]):
+                    erros.append(f"{bloco}: a UV {f['uv']} fora de 0..16 em {nome}")
+                if f["texture"][1:] not in m["textures"]:
+                    erros.append(f"{bloco}: a face cita {f['texture']} sem textura em {nome}")
+        pai = m.get("parent", "")
+        nome = pai.split("block/")[1] if pai.startswith(NS) else None
+    return erros
 
 
 if __name__ == "__main__":

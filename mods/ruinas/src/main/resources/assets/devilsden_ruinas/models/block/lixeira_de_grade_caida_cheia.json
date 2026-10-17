@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#ferro"
+  },
+  "elements": [
+    {
+      "from": [
+        7.25,
+        0,
+        7.25
+      ],
+      "to": [
+        8.75,
+        4,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        0.5
+      ],
+      "to": [
+        14,
+        7,
+        7.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cesto"
+        },
+        "east": {
+          "texture": "#cesto"
+        },
+        "west": {
+          "texture": "#cesto"
+        },
+        "up": {
+          "texture": "#cesto"
+        },
+        "down": {
+          "texture": "#cesto"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        0
+      ],
+      "to": [
+        11,
+        4,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sacola"
+        },
+        "south": {
+          "texture": "#sacola"
+        },
+        "east": {
+          "texture": "#sacola"
+        },
+        "west": {
+          "texture": "#sacola"
+        },
+        "up": {
+          "texture": "#sacola"
+        },
+        "down": {
+          "texture": "#sacola"
+        }
+      }
+    }
+  ]
+}

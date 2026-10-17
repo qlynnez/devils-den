@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/sacola_rasgada_b",
+  "textures": {
+    "particle": "devilsden_decoracao:block/sacola_gasto",
+    "sacola": "devilsden_decoracao:block/sacola_gasto",
+    "lixo_da_sacola": "devilsden_decoracao:block/lixo_da_sacola_gasto"
+  }
+}

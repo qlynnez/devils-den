@@ -83,7 +83,10 @@ class PreviaDosInterioresTest {
 				{Mobilia.CORTINA_RASGADA, 0x9A7A60}, {Mobilia.SACO_NA_LAJE, 0x181818}, {Mobilia.SACOS_NA_LAJE, 0x303030},
 				{Mobilia.CAIXA_NA_LAJE, 0xB89060}, {Mobilia.ENTULHO_NA_LAJE, 0x908880}, {Mobilia.PNEU_NA_LAJE, 0x404040},
 				// o comércio (16/10/2026)
-				{Mobilia.ORGANIZADOR_DE_FILA, 0x4060C0}, {Mobilia.MOTOR_NO_CAVALETE, 0x585858}, {Mobilia.COMPRESSOR_DE_AR, 0xB03028}};
+				{Mobilia.ORGANIZADOR_DE_FILA, 0x4060C0}, {Mobilia.MOTOR_NO_CAVALETE, 0x585858}, {Mobilia.COMPRESSOR_DE_AR, 0xB03028},
+				// a atualização de variação (a frente 1L, 17/10/2026): o lixo novo das ruas
+				{Mobilia.SACOLA_RASGADA, 0xE8E4DA}, {Mobilia.JORNAL_NO_CHAO, 0xC8C8C0}, {Mobilia.GARRAFA_PET, 0x9CD8D0},
+				{Mobilia.GARRAFAS_DE_VIDRO, 0x5A7A30}, {Mobilia.LATAS_AMASSADAS, 0xC0C4CC}, {Mobilia.CACOS_DE_VIDRO, 0xB8D8E0}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}

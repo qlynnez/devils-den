@@ -1,0 +1,162 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#ferro"
+  },
+  "elements": [
+    {
+      "from": [
+        7.25,
+        0,
+        7.25
+      ],
+      "to": [
+        8.75,
+        13,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        13,
+        4.5
+      ],
+      "to": [
+        13,
+        21,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cesto"
+        },
+        "south": {
+          "texture": "#cesto"
+        },
+        "east": {
+          "texture": "#cesto"
+        },
+        "west": {
+          "texture": "#cesto"
+        },
+        "down": {
+          "texture": "#cesto"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        13,
+        3
+      ],
+      "to": [
+        11.5,
+        21,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cesto"
+        },
+        "south": {
+          "texture": "#cesto"
+        },
+        "east": {
+          "texture": "#cesto"
+        },
+        "west": {
+          "texture": "#cesto"
+        },
+        "down": {
+          "texture": "#cesto"
+        }
+      }
+    },
+    {
+      "from": [
+        7.25,
+        12,
+        7.25
+      ],
+      "to": [
+        8.75,
+        13,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        13.5,
+        5
+      ],
+      "to": [
+        11,
+        19,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sacola"
+        },
+        "south": {
+          "texture": "#sacola"
+        },
+        "east": {
+          "texture": "#sacola"
+        },
+        "west": {
+          "texture": "#sacola"
+        },
+        "up": {
+          "texture": "#sacola"
+        },
+        "down": {
+          "texture": "#sacola"
+        }
+      }
+    }
+  ]
+}

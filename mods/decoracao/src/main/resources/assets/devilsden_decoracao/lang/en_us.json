@@ -121,5 +121,11 @@
   "block.devilsden_decoracao.pneu_na_laje": "Loose tire (on slab)",
   "block.devilsden_decoracao.organizador_de_fila": "Queue stanchion",
   "block.devilsden_decoracao.motor_no_cavalete": "Engine on a stand",
-  "block.devilsden_decoracao.compressor_de_ar": "Air compressor"
+  "block.devilsden_decoracao.compressor_de_ar": "Air compressor",
+  "block.devilsden_decoracao.sacola_rasgada": "Torn plastic bag",
+  "block.devilsden_decoracao.jornal_no_chao": "Newspaper on the ground",
+  "block.devilsden_decoracao.garrafa_pet": "Plastic bottle",
+  "block.devilsden_decoracao.garrafas_de_vidro": "Glass bottles",
+  "block.devilsden_decoracao.latas_amassadas": "Crushed cans",
+  "block.devilsden_decoracao.cacos_de_vidro": "Broken window glass"
 }

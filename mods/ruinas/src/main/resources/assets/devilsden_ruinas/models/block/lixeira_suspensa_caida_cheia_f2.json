@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_ruinas:block/lixeira_suspensa_caida_cheia",
+  "textures": {
+    "ferro": "devilsden_ruinas:block/coleta_ferro_2",
+    "cesto": "devilsden_ruinas:block/coleta_arame_2",
+    "chapa": "devilsden_ruinas:block/coleta_chapa_2",
+    "sacola": "devilsden_ruinas:block/coleta_sacola",
+    "particle": "devilsden_ruinas:block/coleta_ferro_2"
+  }
+}

@@ -252,12 +252,13 @@ public final class ObrasDaIndustria {
 			case CAIXA_MILITAR -> virado(com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR, c.rumo(dir));
 			case VARAL -> virado(com.devilsden.ruinas.BlocosMilitares.VARAL, c.rumo(dir));
 			case LIXO_DE_ACAMPAMENTO -> virado(com.devilsden.ruinas.BlocosMilitares.LIXO_DE_ACAMPAMENTO, c.rumo(dir));
-			// o aterro sanitário (a atualização de variação, o bloco da 1L; o commit de reserva, 16/10/2026): provisório: a frente troca
-			case LIXO_COMPACTADO -> BlocosRuinas.ENTULHO.defaultBlockState();
-			case MANTA -> BlocosRuinas.CONCRETO.defaultBlockState();
-			case LODO_SECO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			// o aterro sanitário (a atualização de variação, o bloco da 1L, 17/10/2026): os blocos do BlocosDoAterroSanitario; o fardo de
+			// reciclável é do galpão de triagem, fora desta rodada (o corte do plano §5.3): fica o entulho
+			case LIXO_COMPACTADO -> com.devilsden.ruinas.BlocosDoAterroSanitario.LIXO_COMPACTADO.defaultBlockState();
+			case MANTA -> com.devilsden.ruinas.BlocosDoAterroSanitario.MANTA_DE_PEAD.defaultBlockState();
+			case LODO_SECO -> com.devilsden.ruinas.BlocosDoAterroSanitario.LODO_SECO.defaultBlockState();
 			case FARDO -> BlocosRuinas.ENTULHO.defaultBlockState();
-			case TAMPA_DE_DRENO -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case TAMPA_DE_DRENO -> com.devilsden.ruinas.BlocosDoAterroSanitario.TAMPA_DE_DRENO.defaultBlockState();
 			// ---- a divisa entre o bloco da 1L e o da 1E (o commit de reserva da atualização de variação, 16/10/2026): nenhuma frente edita
 			// estas três linhas, para o git juntar o ramo da 1L e o da 1E sem conflito (o plano da variação, §7.1, as três exceções); cada
 			// frente mexe só nas linhas do bloco dela ----

@@ -271,6 +271,9 @@ AMBIENTES_DA_DECORACAO = {
     "lavanderia": ("maquina_de_lavar", "cesto_de_roupa", "cadeira_de_cabeleireiro", "bancada_com_espelho", "secador_de_cabelo"),
     "enfeites": ("quadro_na_parede", "vaso_decorativo", "cortina_rasgada"),
     "laje": ("saco_na_laje", "sacos_na_laje", "caixa_na_laje", "entulho_na_laje", "pneu_na_laje"),
+    # a atualização de variação (a frente 1L, 17/10/2026): o lixo novo das ruas (os miúdos) e o pneu redondo, a pilha tombada
+    "miudos": ("sacola_rasgada", "jornal_no_chao", "garrafa_pet", "garrafas_de_vidro", "latas_amassadas", "cacos_de_vidro", "pneu_solto",
+               "pilha_de_pneus", "garrafas_quebradas", "lixo_espalhado"),
 }
 # os de dois blocos (a parte "cabeceira" e a "pes", os pés à frente)
 DUPLOS_DA_DECORACAO = {"cama_hospitalar", "escada_rolante", "mesa_de_sinuca", "cama_de_casal", "cama_de_solteiro"}
@@ -291,9 +294,26 @@ def cena_da_decoracao(nome):
     return cena
 
 
+def cena_da_coleta():
+    """A coleta do lixo (a atualização de variação, a frente 1L, 17/10/2026): as três lixeiras nos quatro estados (cheias, menos a de grade;
+    a ferrugem de 1 a 3 alternando) e a caçamba nos quatro, viradas para o norte (a rua), na calçada; e os blocos do aterro sanitário."""
+    c = chao(-1, 12, -1, 13)
+    for i, b in enumerate(("lixeira_suspensa", "lixeira_de_grade", "lixeira_com_tampa")):
+        for j, est in enumerate(("inteira", "torta", "caida", "so_poste")):
+            props = {"cheia": "true" if i != 1 else "false", "estado": est, "facing": "north", "ferrugem": str(1 + (i + j) % 3)}
+            c.append((b, props, (j * 3, 0, i * 3)))
+    for j, est in enumerate(("inteira", "gasta", "tombada", "sem_tampa")):
+        c.append(("cacamba_de_lixo", {"estado": est, "facing": "north"}, (j * 3, 0, 9)))
+    c += [("lixo_compactado", {}, (0, 0, 12)), ("lodo_seco", {}, (3, 0, 12)), ("manta_de_pead", {"facing": "north"}, (6, 0, 12)),
+          ("poste", {"axis": "y"}, (9, 0, 12)), ("poste", {"axis": "y"}, (9, 1, 12)), ("tampa_de_dreno", {"facing": "north"}, (9, 2, 12))]
+    return c
+
+
 def cena(nome):
     if nome.startswith("decoracao"):
         return cena_da_decoracao(nome)
+    if nome == "coleta":
+        return cena_da_coleta()
     if nome == "antes":
         # o defeito que o dono viu: o braço (POSTE deitado) no bloco vizinho e a luminária solta embaixo
         return chao(-3, 1, -1, 1) + [poste(0, y, 0) for y in range(6)] + [poste(-1, 5, 0, "x"), poste(-2, 5, 0, "x"),
