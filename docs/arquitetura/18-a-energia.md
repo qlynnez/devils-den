@@ -126,7 +126,8 @@ O batido de madeira tem o carro como o de metal: o mesmo tipo (`NoPoste.tipo`, i
 (o `Amassado.POSTE`), com o sorteio próprio (`NoPoste.SAL_DA_MADEIRA`, 0xCA77_0048, da reserva do plano: o carro do poste de metal fica o
 mesmo) e o tronco mais grosso (3 px de raio). O batido cujo poste a rede apaga no mundo (`RedeDaRodovia.apagaNoMundo`) sai pelo
 `NoPoste.semPosteNoMundo` (a revisão: 11 dos 199 batidos do mundo 11 ficavam batidos no nada), que o `Frota.daEstrada` chama depois do
-`NoTrilho.conferir` (⚠ a linha no `Frota` é da costura da I1: o `Frota` não é da frente 1E).
+`NoTrilho.conferir` (desde a costura da integração da onda 1, 17/10/2026; com os aterros sanitários da 1L e as caixas dos acampamentos da 1C,
+14 dos 199). Só nas provas, o `NoPoste.semConferirOMundo` desliga a linha (a Frota de antes da costura).
 
 ## As medidas e as provas (17/10/2026)
 
@@ -184,10 +185,14 @@ A rodada de revisão do plano (§2.4) achou e consertou, no mesmo ramo:
   corredor do trilho + 8 (`CorredorDoTrilho`).
 - **O roteiro:** o caído com o fio ao chão e o fio partido pela família 500 e 600 do `/dd energia ir poste` (o `/dd ir_rua poste_caido` pegava
   o mais perto, até o da rua, sem fio), e o poste só sai se o mundo o tem.
-- **Para a costura da I1:** o `NoPoste.semPosteNoMundo` tira o carro batido no poste que a rede apaga no mundo (11 dos 199 batidos do mundo
-  11; o `NoPosteTest.oBatidoDoPosteQueOMundoApagouSai`); falta a linha no `Frota.daEstrada`, depois do `NoTrilho.conferir` (o `Frota` não é
-  da 1E). Com ela, a Frota e as peças do `RodoviasDeAntesTest` mudam de novo (a prova `naRegraDeAntes` continua valendo: na regra de antes,
-  nada é apagado).
+- **A costura da integração da onda 1 (17/10/2026):** o `Frota.daEstrada` chama o `NoPoste.semPosteNoMundo` depois do `NoTrilho.conferir`.
+  As digitais do `RodoviasDeAntesTest` no código juntado: a FROTA 0xD1CB6FC5DF054B5F (4.974 carros → 4.960: saíram os 14 batidos em postes
+  que o mundo apaga, em 13 dos 252 trechos, e nada mais), as PEÇAS 0xFB6E897A144C08D0 (com as peças da 1V; no merge, antes da linha,
+  0x659A0367FA85CCA8), os PNEUS iguais. As provas: `naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes` (na regra de antes dos postes, a Frota e
+  os pneus do commit de reserva e as peças da 1V, com o sorteio delas o do commit de reserva; trecho a trecho, as peças só mudam onde a
+  Frota mudou) e `soSaemOsBatidosDosPostesQueOMundoApagou` (sem a linha, a Frota da 1E e as peças do merge; com ela, a Frota de antes
+  menos os batidos, o resto na mesma ordem). Com os aterros reais da 1L, o `LinhasTest` dá 965 torres (968 no ramo da 1E: os sítios dos
+  aterros) e o resto igual; o `RedeDaRodoviaTest` e o `SubestacoesTest` (as 352 achadas) iguais.
 - **O build inteiro da revisão** (17/10/2026, 46 min, pela vaga): os 134 testes (Ruínas 83, Carros 35, dev 8, decoração 8) passaram, com os
   13 de tempo; as digitais iguais às da frente; as medidas da linha e das subestações iguais (o trilho não mudou nenhuma no mundo 11).
 

@@ -170,7 +170,11 @@ class NoPosteTest {
 	/**
 	 * O BATIDO DO POSTE QUE O MUNDO APAGOU SAI (a revisão da 1E, 17/10/2026): nas rodovias do mundo 11 perto das metrópoles (a escolha do
 	 * RodoviasDeAntesTest), a Frota tem carros batidos em postes que a rede da rodovia apaga no mundo (RedeDaRodovia.apagaNoMundo: o bloqueio
-	 * militar, o alcance de um sítio); o NoPoste.semPosteNoMundo tira esses e só esses. ⚠ O Frota.daEstrada ainda não o chama (a costura da I1).
+	 * militar, o alcance de um sítio); o NoPoste.semPosteNoMundo tira esses e só esses.
+	 * <p>
+	 * ⛑ 17/10/2026 (a costura da integração da onda 1): o Frota.daEstrada o chama, logo depois do NoTrilho.conferir. A prova de que só esses
+	 * carros mudaram: trecho a trecho, a Frota do mundo é a de antes da costura (o NoPoste.semConferirOMundo) menos os batidos dos postes
+	 * apagados, na mesma ordem, e nenhum batido que fica encosta num poste apagado.
 	 */
 	@Test
 	void oBatidoDoPosteQueOMundoApagouSai() {
@@ -190,12 +194,23 @@ class NoPosteTest {
 				}
 			}
 		}
+		Frota.esquecer();
+		Map<Long, List<Carro>> semConferir = NoPoste.semConferirOMundo(() -> {
+			Map<Long, List<Carro>> m = new TreeMap<>();
+			for (Trecho t : trechos.values()) {
+				m.put(t.semente(), new ArrayList<>(Frota.daEstrada(r, t)));
+			}
+			return m;
+		});
+		Frota.esquecer();
 		int batidos = 0;
 		int tirados = 0;
 		for (Trecho t : trechos.values()) {
-			List<Carro> carros = new ArrayList<>(Frota.daEstrada(r, t));
-			List<Carro> antes = new ArrayList<>(carros);
-			NoPoste.semPosteNoMundo(r, t, carros);
+			List<Carro> antes = semConferir.get(t.semente());
+			List<Carro> esperada = new ArrayList<>(antes);
+			NoPoste.semPosteNoMundo(r, t, esperada);
+			List<Carro> carros = Frota.daEstrada(r, t);
+			assertEquals(esperada, carros, "a Frota do trecho " + t.semente() + " não é a de antes da costura menos os batidos dos postes apagados");
 			for (Carro c : antes) {
 				if (carros.contains(c)) {
 					continue;
@@ -216,6 +231,7 @@ class NoPosteTest {
 				}
 			}
 		}
+		Frota.esquecer();
 		System.out.println("[medida] o batido do poste que o mundo apagou: " + tirados + " tirados, " + batidos + " batidos ficam");
 		assertTrue(tirados > 0 && batidos > 100, "tirados " + tirados + ", batidos " + batidos);
 	}

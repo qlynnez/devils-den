@@ -112,6 +112,9 @@ public final class Frota {
 			// rodas no asfalto, na passagem de nível) e o batido no poste que não nasce (NoTrilho)
 			if (!t.rua()) {
 				NoTrilho.conferir(t, rodovias.greide(), rodovias.ferroviaNoChao().passagens(t), carros);
+				// o batido no poste que a rede da rodovia apaga no mundo: o bloqueio militar, o alcance de um sítio (a costura da integração da
+				// onda 1, 17/10/2026: a frente 1E deixou o NoPoste.semPosteNoMundo pronto; o carro ficaria batido no nada)
+				NoPoste.semPosteNoMundo(rodovias, t, carros);
 			}
 			return carros;
 		});

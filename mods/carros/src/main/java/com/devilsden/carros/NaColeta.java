@@ -25,8 +25,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * O CAMINHÃO DE LIXO NAS RUAS (a atualização de variação, a frente 1V, 17/10/2026; o pedido do dono de 16/10/2026, item 2: "o caminhão de lixo";
  * o plano da variação, §5.2 D; o estudo dos veículos, §5). O caminhão é um SERVIÇO, não uma raridade: por cidade, λ = metros de rua / 20 km
  * (a metrópole de raio 460, ~26 km de rua: 1,3; a vila: 0,25), no máximo MAXIMO; parado no MEIO-FIO de uma rua de COMÉRCIO (a frente de uma
- * loja, de uma farmácia, de uma conveniência, de um mercado, de um banco, de uma oficina ou de uma feira: a fachada, como o NaFrente; o "junto de
- * uma caçamba" do plano fica para a costura com a frente do lixo, a I1: nenhum código o faz ainda); nunca encostado num carro da Frota, no
+ * loja, de uma farmácia, de uma conveniência, de um mercado, de um banco, de uma oficina ou de uma feira: a fachada, como o NaFrente; desde a
+ * costura da integração da onda 1, 17/10/2026, primeiro os prédios com uma CAÇAMBA do PontosDeColeta junto da fachada: o caminhão junto da
+ * caçamba, o "junto de uma caçamba" do plano); nunca encostado num carro da Frota, no
  * mobiliário, no veículo da frente do prédio (o dele e o dos vizinhos), nas pontas do trecho nem num ponto de coleta (PontosDeColeta). As cenas: a tampa fechada (50%), levantada com os sacos caídos atrás (35%: a mancha LIXO da
  * Carga, que a decoração enche) e batido ou virado (15%). A pintura é a da coleta da cidade (Pinturas.daColeta): os caminhões de uma cidade
  * combinam. Conta pura, guardada por cidade (a semente dela, o sal SAL): os dois chunks concordam. Proposta do agente.
@@ -49,6 +50,8 @@ public final class NaColeta {
 			Predio.Tipo.BANCO, Predio.Tipo.OFICINA, Predio.Tipo.FEIRA);
 	/** Até onde (blocos) do meio do caminhão uma célula dele vai (o alcance dele, 136 x 40 px). */
 	static final int ALCANCE = (int) Math.ceil(Math.hypot(68, 26) / 16.0) + 1;
+	/** Até onde (blocos, em x e em z) do meio da fachada uma caçamba conta como "junto" do prédio (a costura da I1; proposta do agente). */
+	static final int JUNTO = 12;
 	private static final Map<Long, List<Carro>> GUARDADOS = new ConcurrentHashMap<>();
 
 	private NaColeta() {
@@ -123,6 +126,15 @@ public final class NaColeta {
 			}
 		}
 		comercio.sort(Comparator.comparingLong(p -> Povoados.mistura(p.semente() ^ SAL)));
+		// ⛑ 17/10/2026 (a costura da integração da onda 1; o plano da variação §5.5, "o caminhão junto das caçambas"): os prédios com uma caçamba
+		// junto da fachada vêm primeiro, na mesma ordem sorteada (o sort é estável); a cidade sem caçamba fica com a ordem de antes
+		List<PontosDeColeta.Ponto> cacambas = new ArrayList<>();
+		for (PontosDeColeta.Ponto q : PontosDeColeta.plano(rodovias, cidade).pontos()) {
+			if (q.tipo() == PontosDeColeta.Tipo.CACAMBA) {
+				cacambas.add(q);
+			}
+		}
+		comercio.sort(Comparator.comparingInt(p -> juntoDeUmaCacamba(p, cacambas) ? 0 : 1));
 		List<Carro> caminhoes = new ArrayList<>();
 		for (Predio p : comercio) {
 			if (caminhoes.size() >= n) {
@@ -276,6 +288,17 @@ public final class NaColeta {
 		}
 		float rolagem = (c.semente() & 1) == 0 ? 90 : -90;
 		return Frota.assentarNaPista(b.comAngulos(0, rolagem), rua, rodovias.greide(), rodovias.desgaste());
+	}
+
+	/** Alguma caçamba fica a até JUNTO (em x e em z) do meio da fachada do prédio? */
+	static boolean juntoDeUmaCacamba(Predio p, List<PontosDeColeta.Ponto> cacambas) {
+		int[] m = NaFrente.fachada(p);
+		for (PontosDeColeta.Ponto q : cacambas) {
+			if (Math.abs(q.x() - m[0]) <= JUNTO && Math.abs(q.z() - m[1]) <= JUNTO) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** O caminhão encosta (alguma coluna dele) num ponto de coleta (a lixeira ou a caçamba da frente do lixo)? */

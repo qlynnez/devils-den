@@ -63,7 +63,9 @@ medidos têm a data.
 - **No chunk** (`Mobiliar`): os montes, os focos, as **manchas da carga** dos veículos (o contrato `Carga.manchasPerto` do mod Carros, a 1V:
   3 a 8 coisas no círculo, também no asfalto, fora das células que o Carros enche) e o **foco grande da frente de trabalho** do aterro (os
   sacos, as sacolas, as caixas e os miúdos em ~22% das colunas do lixo à mostra, fora das células dos veículos: o caminhão do Carros na
-  plataforma, quando a 1V o puser).
+  plataforma, quando a 1V o puser). Conferido na integração da onda 1 (17/10/2026): as manchas saem do `Carga.manchasPerto` de verdade da
+  1V (as do veículo do chunk vizinho também) e a frente de trabalho desvia das células do `Estacionar.veiculosDoChunk`; o `NoAterroSanitario`
+  ficou fora da 1V (o corte do plano), então ainda não há caminhão no aterro.
 
 ### O aterro sanitário (Ruínas: o pacote `residuos`)
 - **O dado real e a raridade** (a crítica, ponto 9; o padrão da pergunta 7 ao dono): o SNIS-RS 2020 dá 1 aterro sanitário para cada 7,0

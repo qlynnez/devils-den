@@ -49,9 +49,11 @@ class VariacoesTest {
 	/**
 	 * A mesma conta com a rede da rodovia (a integração da onda 1, 17/10/2026; o conflito entre a 1V e a 1E: a 1V tirou a DIGITAL_DOS_CHUNKS no
 	 * commit de reserva, e a 1E muda os carros das rodovias em volta das metrópoles). A prova do limite: na regra de antes dos postes, a de antes
-	 * (DIGITAL_DOS_CHUNKS); o que muda com a rede é só o que a Frota das rodovias muda (o RodoviasDeAntesTest).
+	 * (DIGITAL_DOS_CHUNKS); o que muda com a rede é só o que a Frota das rodovias muda (o RodoviasDeAntesTest). No merge da 1E,
+	 * 0xC2845F5B5565328AL (7.646 carros); com a costura (o NoPoste.semPosteNoMundo no Frota.daEstrada), esta: 7.645 carros, saiu um batido num
+	 * poste que o mundo apaga (a prova, a do RodoviasDeAntesTest.soSaemOsBatidosDosPostesQueOMundoApagou: a Frota é a mesma conta).
 	 */
-	static final long DIGITAL_DOS_CHUNKS_COM_A_REDE = 0xC2845F5B5565328AL;
+	static final long DIGITAL_DOS_CHUNKS_COM_A_REDE = 0x799D61DFB0E1FE6EL;
 	/** Os tipos com variação (o decorador olha só estes; os caminhões virados com carga também). */
 	static final List<TipoDeCarro> ELEGIVEIS = List.of(TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.VAN, TipoDeCarro.PICAPE_DUPLA, TipoDeCarro.PICAPE,
 			TipoDeCarro.MOTO);

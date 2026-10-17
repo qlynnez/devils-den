@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.SplittableRandom;
+import java.util.function.Supplier;
 
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
@@ -110,11 +111,12 @@ public final class NoPoste {
 	/**
 	 * Tira da lista o carro batido no poste que a rede da rodovia apagou no mundo (a revisão da 1E, 17/10/2026: RedeDaRodovia.apagaNoMundo, o
 	 * bloqueio militar e o alcance de um sítio: o poste não nasce, e o carro ficaria batido no nada; 11 dos 199 batidos do mundo 11). Só na
-	 * rodovia, fora da regra de antes. ⚠ Quem chama é o Frota.daEstrada, depois do NoTrilho.conferir: a linha é da costura da I1 (o Frota não é
-	 * da frente 1E, o plano da variação §7.1).
+	 * rodovia, fora da regra de antes. Quem chama é o Frota.daEstrada, logo depois do NoTrilho.conferir (a costura da integração da onda 1,
+	 * 17/10/2026: o Frota não era da frente 1E, o plano da variação §7.1); com os aterros sanitários da 1L e as caixas dos bloqueios da 1C,
+	 * 14 dos 199 batidos do mundo 11.
 	 */
 	public static void semPosteNoMundo(com.devilsden.ruinas.estrada.Rodovias rodovias, Trecho t, List<Carro> carros) {
-		if (t.rua() || t.ferrovia() || com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes()) {
+		if (t.rua() || t.ferrovia() || com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes() || SEM_CONFERIR_O_MUNDO.get()) {
 			return;
 		}
 		List<PostesDeLuz.Poste> apagados = new ArrayList<>();
@@ -140,6 +142,23 @@ public final class NoPoste {
 			}
 			return false;
 		});
+	}
+
+	private static final ThreadLocal<Boolean> SEM_CONFERIR_O_MUNDO = ThreadLocal.withInitial(() -> false);
+
+	/**
+	 * Só nas provas (a costura da integração da onda 1, 17/10/2026: o RodoviasDeAntesTest e o NoPosteTest): a conta com o semPosteNoMundo
+	 * desligado nesta linha (a Frota de antes da costura, a do ramo da 1E), e volta no fim. Quem chama esquece a Frota antes e depois (ela guarda
+	 * os carros por trecho).
+	 */
+	static <T> T semConferirOMundo(Supplier<T> conta) {
+		boolean antes = SEM_CONFERIR_O_MUNDO.get();
+		SEM_CONFERIR_O_MUNDO.set(true);
+		try {
+			return conta.get();
+		} finally {
+			SEM_CONFERIR_O_MUNDO.set(antes);
+		}
 	}
 
 	/** A coluna {x, z} do poste em que o carro bateu: logo à frente do meio da frente amassada (a conta de noAngulo, ao contrário). */

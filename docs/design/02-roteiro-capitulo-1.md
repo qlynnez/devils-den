@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -504,6 +504,20 @@ da conta; falta rodar o roteiro `cidades-bancos-feiras` num mundo novo e as foto
 à direita tinha a dobradiça longe da parede (virada para o sul agora) e o entulho do desabar podia ficar voando sobre o fosso da oficina
 (raro; agora o tapa); o carro desmontado do meio-fio da oficina ainda podia ter a roda solta de pé (agora deitada, como as de dentro);
 todos os tamanhos de lote, os móveis e os carros conferidos sem exceção nem peça voando.
+
+### A atualização de variação (o dono, 16/10/2026; [[01-capitulo-1-ambientacao]], "A atualização de variação")
+O objetivo do dono: "nunca ver a mesma situação, cidade ou estrutura duas vezes andando mais de 10 km". O plano, as frentes e as ondas:
+`docs/design/estudos/variacao/LEIA.md` e `plano.md` (tudo além do pedido é proposta do agente).
+Situação (17/10/2026): **a onda 1 feita e integrada, para o dono revisar** (no ramo `variacao/integracao-onda1`): as CORREÇÕES DO CHÃO (o
+acampamento dos bloqueios militares no nível do terreno, os sacos num nível só, a barraca longe do ninho, a junção dos acessos das bases e
+dos distritos, o pneu; [[../arquitetura/16-as-bases-militares]]), o LIXO (as lixeiras de metal das casas, as caçambas verdes do comércio, o
+lixo novo das calçadas com os focos e a cota, o aterro sanitário regional; [[../arquitetura/17-o-lixo-e-o-aterro]]), os VEÍCULOS (a roda de
+avião deitada, as peças reconhecíveis e as novas, as variações raras, a carga espalhada, o caminhão de lixo junto das caçambas;
+[[../arquitetura/09-os-carros]], [[../arquitetura/13-os-avioes]]) e a ENERGIA (os postes das rodovias por regime com os fios, as
+subestações das cidades, as linhas de alta tensão, a subestação de cada planta; [[../arquitetura/18-a-energia]],
+[[../arquitetura/15-a-industria]]). Vistos só nas prévias e nos testes; **faltam as fotos** (os roteiros `variacao-correcoes`,
+`variacao-lixo`, `variacao-veiculos` e `variacao-energia`, cada um no seu mundo novo `teste_var_*`, e o da integração) e as pranchas.
+Depois: a onda 2 (o vidro, a decoração parte 2, o pente fino com o medidor e a autoauditoria).
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

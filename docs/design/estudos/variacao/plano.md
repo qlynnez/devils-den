@@ -1028,6 +1028,7 @@ os bloqueios 1710 a 1749; as bases 1750 a 1763; os bloqueios militares 1790 a 17
 | `AterrosSanitarios` e `PlantaDoAterroSanitario` (1L) | `SAL_ATERRO_SANITARIO = 0xA7E2_205A_417A_1920L` | 1920 a 1934 o sítio; 1935 a 1959 o desenho e os ruídos |
 | `SubestacoesDasCidades` (1E) | `SAL_SUBESTACAO = 0x5B57_AC40_E1E7_1960L` | 1960 a 1979 |
 | `LinhasDeTransmissao` (1E) | `SAL_LINHA = 0x11A4_DE7A_A5A0_1980L` | 1980 a 1999 |
+| a subestação de cada planta, `Desenhos.subestacaoDaPlanta` (1E; registrado na integração da onda 1, 17/10/2026) | `SAL_DA_SUBESTACAO_DA_PLANTA = 0x5B57_0820_0000_1820L` | 1820 a 1829 (os da indústria, livres: a indústria usava até 1819); o `r` do lote não anda |
 | `RedeDaRodovia` (1E) | o `Povoados.dado` com a semente do trecho (o 31 a 33 do poste e o 11 a 18 do desgaste ficam) | 2000 a 2019 |
 | `VidroNaConstrucao` (2G) | `SAL_VIDRO = 0x71D2_0A00_0ACA_2020L` | 2020 a 2039 |
 | o arranjo do posto (2P) | `SAL_ARRANJO_DO_POSTO = 0x9057_0A22_A410_2040L` | 2040 a 2059 |

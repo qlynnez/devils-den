@@ -45,8 +45,12 @@ class RodoviasDeAntesTest {
 	 * variação (16/10/2026: 0xA0C92AE02A809713L, a FROTA_DE_ANTES) e mudada de propósito na 1E (17/10/2026: a rede da rodovia; 5.046 carros
 	 * viraram 4.974: o carro de cada poste batido segue os postes da rede, e os carros que desviam das placas da rodovia, que desviam dos
 	 * postes), com a prova do limite: naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes.
+	 * <p>
+	 * ⛑ 17/10/2026 (a costura da integração da onda 1: o Frota.daEstrada chama o NoPoste.semPosteNoMundo): de 0x1C3737F8AA497EB6L (a FROTA_DA_1E)
+	 * para esta; 4.974 carros viraram 4.960: saíram os 14 batidos em postes que o mundo apaga (o bloqueio militar, o alcance de um sítio; 13 dos
+	 * 252 trechos), e nada mais. A prova do limite: soSaemOsBatidosDosPostesQueOMundoApagou.
 	 */
-	static final long DIGITAL_DA_FROTA = 0x1C3737F8AA497EB6L;
+	static final long DIGITAL_DA_FROTA = 0xD1CB6FC5DF054B5FL;
 
 	/**
 	 * AS PEÇAS SOLTAS dos carros da Frota (a roda solta só pelo tipo, a semente, as rodas, a ferrugem e o número de lugares). Tirada no commit
@@ -59,9 +63,12 @@ class RodoviasDeAntesTest {
 	 * código juntado (as peças da 1V nos carros da Frota da 1E). As duas provas do limite estão no naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes: na
 	 * regra de antes dos postes, a Frota e os pneus são os do commit de reserva, as peças são as da 1V e o sorteio delas o do commit de reserva (a
 	 * prova da 1V); e, trecho a trecho, onde a Frota dos postes de hoje é a de antes, as peças também são (a prova da 1E: só mudaram as peças dos
-	 * carros que os postes mudaram).
+	 * carros que os postes mudaram). No merge: 0x659A0367FA85CCA8L (a PECAS_DO_MERGE_DA_1E).
+	 * <p>
+	 * ⛑ 17/10/2026 (a costura da integração da onda 1, o semPosteNoMundo no Frota.daEstrada): esta; só saíram as peças dos 14 batidos tirados
+	 * (soSaemOsBatidosDosPostesQueOMundoApagou: trecho a trecho, as peças só mudam onde a Frota mudou).
 	 */
-	static final long DIGITAL_DAS_PECAS = 0x659A0367FA85CCA8L;
+	static final long DIGITAL_DAS_PECAS = 0xFB6E897A144C08D0L;
 
 	/**
 	 * OS PNEUS DO ACOSTAMENTO (o chão, a ferrugem, as rodas, a semente e o número de lugares), tirada no commit de reserva da atualização de
@@ -93,11 +100,28 @@ class RodoviasDeAntesTest {
 	 */
 	static final long DIGITAL_DAS_PECAS_PELO_SORTEIO = 0x6BC7280C4BFE9A8FL;
 
+	/**
+	 * As de ANTES DA COSTURA (a integração da onda 1, 17/10/2026): a Frota do ramo da 1E (4.974 carros) e as peças do merge da 1E (as da 1V nos
+	 * carros da Frota da 1E), sem o NoPoste.semPosteNoMundo no Frota.daEstrada (o NoPoste.semConferirOMundo).
+	 */
+	static final long FROTA_DA_1E = 0x1C3737F8AA497EB6L;
+	static final long PECAS_DO_MERGE_DA_1E = 0x659A0367FA85CCA8L;
+
+	/** A medida de hoje (os postes de hoje, com a costura), tirada uma vez num mundo novo e dividida pelos três testes (cada uma custa ~20 s). */
+	private static Medida hoje;
+
+	private static synchronized Medida hoje() {
+		if (hoje == null) {
+			Frota.esquecer();
+			hoje = medir(ComposicoesTest.mundo(11), "");
+			Frota.esquecer();
+		}
+		return hoje;
+	}
+
 	@Test
 	void aFrotaEAsPecasDasRodoviasSaemIguais() {
-		Frota.esquecer();
-		long[] d = medir(ComposicoesTest.mundo(11), "").digitais();
-		Frota.esquecer();
+		long[] d = hoje().digitais();
 		assertAll(() -> assertEquals(DIGITAL_DA_FROTA, d[0], "a Frota das rodovias de hoje mudou"),
 				() -> assertEquals(DIGITAL_DAS_PECAS, d[1], "as peças soltas dos carros das rodovias de hoje mudaram"),
 				() -> assertEquals(DIGITAL_DOS_PNEUS, d[2], "os pneus do acostamento das rodovias de hoje mudaram"));
@@ -120,8 +144,7 @@ class RodoviasDeAntesTest {
 		Rodovias deAntes = ComposicoesTest.mundo(11);
 		Medida antes = com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> medir(deAntes, " (na regra de antes dos postes)"));
 		Frota.esquecer();
-		Medida hoje = medir(ComposicoesTest.mundo(11), "");
-		Frota.esquecer();
+		Medida hoje = hoje();
 		long[] d = antes.digitais();
 		assertAll(() -> assertEquals(FROTA_DE_ANTES, d[0], "a Frota na regra de antes dos postes não é a de antes"),
 				() -> assertEquals(PECAS_DA_1V, d[1], "as peças na regra de antes dos postes não são as da 1V"),
@@ -142,6 +165,52 @@ class RodoviasDeAntesTest {
 		System.out.printf(Locale.ROOT, "[medida] as rodovias de antes, trecho a trecho: %d de %d com a Frota mudada pelos postes (as peças mudam só nelas)%n",
 				mudaram, antes.porTrecho().size());
 		assertTrue(mudaram > 0 && mudaram < antes.porTrecho().size(), "a prova precisa de trechos mudados e de trechos iguais");
+	}
+
+	/**
+	 * A PROVA DA COSTURA (a integração da onda 1, 17/10/2026: o Frota.daEstrada chama o NoPoste.semPosteNoMundo, a linha que a 1E deixou para
+	 * ela): sem ele, a Frota e as peças são as do merge da 1E; com ele, trecho a trecho, a Frota é a de antes menos alguns carros batidos no poste
+	 * (o resto na mesma ordem; quais e por quê, o NoPosteTest.oBatidoDoPosteQueOMundoApagouSai: os postes que o mundo apaga), as peças só mudam
+	 * onde a Frota mudou, e os pneus não mudam.
+	 */
+	@Test
+	void soSaemOsBatidosDosPostesQueOMundoApagou() {
+		Frota.esquecer();
+		Rodovias semConferir = ComposicoesTest.mundo(11);
+		Medida antes = NoPoste.semConferirOMundo(() -> medir(semConferir, " (sem o semPosteNoMundo)"));
+		Frota.esquecer();
+		Medida hoje = hoje();
+		long[] d = antes.digitais();
+		assertAll(() -> assertEquals(FROTA_DA_1E, d[0], "a Frota sem o semPosteNoMundo não é a da 1E"),
+				() -> assertEquals(PECAS_DO_MERGE_DA_1E, d[1], "as peças sem o semPosteNoMundo não são as do merge da 1E"),
+				() -> assertEquals(PNEUS_DE_ANTES, d[2], "os pneus sem o semPosteNoMundo não são os de antes"));
+		int mudaram = 0;
+		int tirados = 0;
+		for (Map.Entry<Long, List<Carro>> e : antes.frotas().entrySet()) {
+			List<Carro> a = e.getValue();
+			List<Carro> h = hoje.frotas().get(e.getKey());
+			List<Carro> ficam = new ArrayList<>();
+			for (Carro c : a) {
+				if (h.contains(c)) {
+					ficam.add(c);
+				} else {
+					assertTrue(NoPoste.batidoNoPoste(c), "saiu da Frota um carro que não é batido no poste: " + c);
+					tirados++;
+				}
+			}
+			assertEquals(ficam, h, "a Frota do trecho " + e.getKey() + " ganhou ou trocou carros com a costura");
+			long[] ha = antes.porTrecho().get(e.getKey());
+			long[] hh = hoje.porTrecho().get(e.getKey());
+			assertEquals(ha[2], hh[2], "os pneus do trecho " + e.getKey() + " mudaram com a costura");
+			if (ha[0] == hh[0]) {
+				assertEquals(ha[1], hh[1], "as peças do trecho " + e.getKey() + " mudaram sem a Frota dele mudar");
+			} else {
+				mudaram++;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a costura (o semPosteNoMundo no Frota.daEstrada): %d carros batidos no poste saíram, em %d dos %d trechos%n",
+				tirados, mudaram, antes.frotas().size());
+		assertTrue(tirados > 0, "a prova precisa de um batido tirado");
 	}
 
 	/**

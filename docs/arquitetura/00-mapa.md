@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -62,8 +62,8 @@ Comece aqui:
 | [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos; desde 09/10/2026, as pistas de terra perto das cidades sem aeroporto (o sítio, a planta, o chão, o hangarzinho e a mobília) e as quedas de avião fora dos aeroportos (na linha da pista e no ermo: onde, longe de quê, também da pista de terra, e o chão da queda) |
 | [[15-a-industria]] | os distritos industriais (M4A5, a 1ª rodada, 16/10/2026, no mod Ruínas): quem tem (~1/3 das metrópoles), o sítio do lado de uma rodovia de saída (longe das pistas de terra e das quedas), a espinha, a portaria, a entrada, os lotes de cada tipo (a metalúrgica com o dente de serra, a chaminé e o alto-forno; a química com os tanques, as torres, a tubovia e o flare; os silos com o elevador e o forno; a subestação com os transformadores, os pórticos e a torre), o armazém, o estrago, nada voando, as obras no chunk, os veículos parados do mod Carros, as prévias e o roteiro |
 | [[16-as-bases-militares]] | as bases militares e os bloqueios militares das rodovias (a 1ª rodada, 16/10/2026, no mod Ruínas e no Carros): quem tem (~15% das metrópoles; o posto, o batalhão e a base aérea), o sítio fora da cidade (longe dos aeroportos, das pistas, das quedas, dos distritos industriais e das rodovias), a cerca dupla com a concertina, a portaria, as torres, o pátio das viaturas, o heliponto, o hangar, a pista, o paiol, o estrago; os bloqueios nas entradas das metrópoles e nos acessos das bases (~1 para cada 8 da polícia) com a fila civil; os sacos de areia; os veículos; a prova de que o resto fica igual; as prévias e o roteiro |
-| [[17-o-lixo-e-o-aterro]] | **em construção pela frente 1L da atualização de variação** (16/10/2026): as lixeiras de metal na frente das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional; hoje só os esboços do commit de reserva, que não mudam nada no mundo |
-| [[18-a-energia]] | **em construção pela frente 1E da atualização de variação** (16/10/2026): os postes com fio nas rodovias (de metal perto das metrópoles, de madeira perto das vilas), as subestações das cidades, as linhas de alta tensão e a subestação de cada planta industrial; hoje só os esboços do commit de reserva, que não mudam nada no mundo |
+| [[17-o-lixo-e-o-aterro]] | o lixo (a frente 1L da atualização de variação, **entregue** e integrada em 17/10/2026; mods Ruínas e Decoração): as lixeiras de metal na frente das casas, as caçambas verdes do comércio (o PontosDeColeta), o lixo novo das calçadas com os focos e a cota, as manchas da carga dos veículos e o aterro sanitário regional; as fotos no jogo ainda não rodadas |
+| [[18-a-energia]] | a energia (a frente 1E da atualização de variação, **entregue** e integrada em 17/10/2026; mods Ruínas e Carros): os postes com fio nas rodovias por regime (de metal perto das metrópoles, de madeira perto das vilas), as subestações das cidades, as linhas de alta tensão, a subestação de cada planta industrial e o carro no poste de madeira; as fotos no jogo ainda não rodadas |
 
 ## Estado em 06/10/2026
 

@@ -992,7 +992,9 @@ rua, no veículo da frente do prédio nem no dos VIZINHOS (`NaColeta.daFrenteDos
 do próprio prédio era conferido, e o mundo 11 tinha um caminhão dentro do carro da frente do vizinho), noutro caminhão nem num ponto de coleta. As cenas: a tampa fechada 50% (15% com os sacos na boca), levantada 35% (a boca sobe vazia; os sacos caídos atrás são a
 mancha do LIXO, que a decoração enche), batido (a frente na parede) ou virado de lado 15%. Os caminhões entram nos veículos de antes do chunk (passam pelos filtros) e têm as peças (a roda grande do sem rodas: o
 `JuntoDosCarros.temPecas` o inclui). Fica para quando o aterro sanitário da frente do lixo existir: o `NoAterroSanitario` (1 a 3 no aterro);
-e para a costura com a frente do lixo (a I1), o caminhão "junto de uma caçamba" do `PontosDeColeta` (o plano §5.2 D: nenhum código o faz ainda).
+e o caminhão "junto de uma caçamba" do `PontosDeColeta` (o plano §5.2 D), feito na costura da integração da onda 1 (17/10/2026): os prédios de
+comércio com uma caçamba a até 12 do meio da fachada (`NaColeta.JUNTO`) vêm primeiro, na mesma ordem sorteada; medido no mundo 11, 167 dos
+215 caminhões com uma caçamba a até 16 (o `NaColetaTest` guarda a maioria).
 
 **O filtro da coleta** (a crítica do plano, ponto 8): no `Estacionar.veiculosDoChunk`, junto do filtro da queda, todo veículo de antes cuja
 pegada encosta (uma coluna) numa lixeira ou numa caçamba do `PontosDeColeta.perto` das Ruínas (a caçamba ocupa a coluna dela e a do lado para
@@ -1131,9 +1133,16 @@ ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
   prova do limite (`DIGITAL_DAS_PECAS_PELO_SORTEIO`: as mesmas peças só pelo sorteio de cada uma) é a do commit de reserva, 0x6BC7280C4BFE9A8FL;
   os aviões: os aeroportos sintéticos 0x37CBD0E5BFE0CD68L e o mundo 11 0xABCD47B2CF4414B8L (as pistas de terra iguais) e as 940 quedas do
   ermo 0xCD6E377C69857F99L, só pela roda e pela perna deitadas: com a rolagem de antes, os quatro números de antes ([[13-os-avioes]]).
+  ⛑ Na integração da onda 1 (17/10/2026), com a rede da 1E e a costura: a `DIGITAL_DAS_PECAS` do `RodoviasDeAntesTest` é 0xFB6E897A144C08D0L
+  e a Frota 0xD1CB6FC5DF054B5FL (as provas: na regra de antes dos postes, a Frota de antes, as peças 0xBDC5F6060FFA9C10L desta frente e o
+  sorteio do commit de reserva; [[18-a-energia]]); o `VariacoesTest` tira a digital dos chunks nas duas regras (na de antes dos postes,
+  0x7B086732BFCA3CB0L, a do commit de reserva; com a rede, 0x799D61DFB0E1FE6EL); a dos distritos igual.
 - **As peças** (o `JuntoDosCarrosTest`, as 10 rodovias longas e as ruas da metrópole sintética): 681 carros, 351 candidatas, 140 postas: 64
   rodas de carro, 7 grandes, 7 portas, 11 capôs, 12 frentes arrancadas, 6 para-choques, 33 miudezas; **na cor do carro, 39 de 140 (28%;
-  antes 13%)**: a meta do plano era 35%, e metade das postas são as rodas do carro sem rodas (o teste guarda os 25%). **A luz média** do que
+  antes 13%)**: a meta do plano era 35%, e metade das postas são as rodas do carro sem rodas (o teste guarda os 25%). ⛑ Na integração da
+  onda 1 (17/10/2026), com a rede da rodovia da 1E (o batido segue os postes do regime): 664 carros, 323 candidatas, 124 postas, na cor do carro
+  29 de 124 (23%: o capô 11 → 5, a frente arrancada 12 → 9, menos batidos no poste); na regra de antes dos postes, os números da 1V. O teste
+  guarda os 25% na regra de antes e os 20% com a rede. **A luz média** do que
   se vê de cada peça (o PNG dos detalhes e o da pintura num cinza médio de carro): a pilha de pneus 59 (antes 27), a roda 90 (62), a frente
   77, o radiador 71, as engrenagens 78, o motor 80, o capô 100, o para-choque 107, a porta 118, as miudezas 149; nenhuma abaixo de 55 (o
   teste reprova).

@@ -71,6 +71,7 @@ class NaColetaTest {
 		int batido = 0;
 		double kmDeRua = 0;
 		int naAmostra = 0;
+		int juntos = 0;
 		for (List<Povoado> cidades : List.of(metropoles, vilas)) {
 			for (Povoado p : cidades) {
 				List<Carro> doLugar = NaColeta.daCidade(r, p);
@@ -90,6 +91,15 @@ class NaColetaTest {
 					caminhoes++;
 					assertEquals(TipoDeCarro.CAMINHAO_DE_LIXO, c.tipo());
 					conferirOLugar(r, c);
+					// ⛑ 17/10/2026 (a costura da integração da onda 1): junto de uma caçamba (o meio do caminhão a até 16 dela, em x e em z)
+					int cx = (int) Math.floor(c.x());
+					int cz = (int) Math.floor(c.z());
+					for (com.devilsden.ruinas.cidade.PontosDeColeta.Ponto q : com.devilsden.ruinas.cidade.PontosDeColeta.perto(r, cx - 16, cz - 16, cx + 16, cz + 16)) {
+						if (q.tipo() == com.devilsden.ruinas.cidade.PontosDeColeta.Tipo.CACAMBA) {
+							juntos++;
+							break;
+						}
+					}
 					// a caixa na cor da coleta da cidade: os da mesma cidade combinam (o tom e a poeira de cada um)
 					if (corDaCaixa >= 0) {
 						for (int k = 0; k <= 16; k += 8) {
@@ -118,13 +128,15 @@ class NaColetaTest {
 		// o λ por 10 km de rua: a média por metrópole pela média dos km de rua das 20 da amostra
 		double lambda = media / (kmDeRua / naAmostra) * 10;
 		System.out.printf(Locale.ROOT, "[medida] o caminhão de lixo: %d metrópoles %s (média %.2f; %.1f km de rua por metrópole: λ %.2f por 10 km de rua), %d "
-				+ "vilas %s (média %.2f); %d caminhões: a tampa fechada %d, levantada %d, batido %d, virado %d; %.1f s%n", metropoles.size(),
-				java.util.Arrays.toString(porMetropole), media, kmDeRua / naAmostra, lambda, vilas.size(), java.util.Arrays.toString(porVila), mediaVila,
-				caminhoes, fechada, levantada, batido, virado, (System.nanoTime() - t0) / 1e9);
+				+ "vilas %s (média %.2f); %d caminhões (%d junto de uma caçamba): a tampa fechada %d, levantada %d, batido %d, virado %d; %.1f s%n",
+				metropoles.size(), java.util.Arrays.toString(porMetropole), media, kmDeRua / naAmostra, lambda, vilas.size(), java.util.Arrays.toString(porVila),
+				mediaVila, caminhoes, juntos, fechada, levantada, batido, virado, (System.nanoTime() - t0) / 1e9);
 		assertTrue(media > 0.6 && media < 1.8, "a média por metrópole: " + media);
 		assertTrue(mediaVila > 0.03 && mediaVila < 0.4, "a média por vila: " + mediaVila);
 		assertTrue(lambda <= 0.8, "o λ por 10 km de rua: " + lambda);
 		assertTrue(fechada > levantada && levantada > batido + virado && batido + virado > 0, "as cenas");
+		// ⛑ 17/10/2026 (a costura da integração da onda 1): a maioria junto de uma caçamba (medido: 167 de 215)
+		assertTrue(juntos * 2 > caminhoes, "junto de uma caçamba: " + juntos + " de " + caminhoes);
 		// a conta pura: a mesma depois de esquecer
 		Povoado m = metropoles.get(0);
 		List<Carro> antes = NaColeta.daCidade(r, m);

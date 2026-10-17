@@ -100,8 +100,23 @@ class JuntoDosCarrosTest {
 		return s;
 	}
 
+	/**
+	 * ⛑ 17/10/2026 (a integração da onda 1; um conflito semântico entre a 1V e a 1E): a conta roda com a rede da rodovia (a de hoje) e na regra de
+	 * antes dos postes (RedeDaRodovia.naRegraDeAntes). A 1V mediu as peças na cor do carro com os postes de antes (39 de 140, 28%: o teste guardava
+	 * 25%); com a rede da 1E, as 10 rodovias longas têm menos carros batidos no poste (664 carros contra 681: o batido segue os postes do regime) e
+	 * menos peças de batido (o capô 11 → 5, a frente arrancada 12 → 9): 29 de 124 (23%). Na regra de antes, a conta dá os números da 1V (a guarda
+	 * de 25% fica nela, a prova de que as peças da 1V não mudaram); com a rede, a guarda é de 20% (antes da 1V, 13%: o estudo dos veículos, §0).
+	 */
 	@Test
 	void nasRuasENasRodoviasNadaFlutuaNadaEncostaEOsCarrosNaoMudam() {
+		int[] hoje = asPecasDosTrechos("");
+		int[] antes = com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> asPecasDosTrechos(" (na regra de antes dos postes)"));
+		assertTrue(antes[0] >= 0.25 * antes[1], "poucas peças na cor do carro na regra de antes dos postes: " + antes[0] + " de " + antes[1]);
+		assertTrue(hoje[0] >= 0.20 * hoje[1], "poucas peças na cor do carro com a rede da rodovia: " + hoje[0] + " de " + hoje[1]);
+	}
+
+	/** A conta das peças dos trechos (as regras de cada peça, os carros que não mudam), impressa com o rótulo: {na cor do carro, postas}. */
+	private static int[] asPecasDosTrechos(String rotulo) {
 		Greide g = terreno();
 		Desgaste d = new Desgaste(SAL);
 		List<Frota.Cidade> cidades = new ArrayList<>();
@@ -200,22 +215,22 @@ class JuntoDosCarrosTest {
 				}
 			}
 		}
-		System.out.printf("[medida] %d carros em %d trechos (%.1f km de rodovia): %d candidatos, %d peças postas (%.0f%%); por tipo %s%n", carros,
-				lista.size(), km, candidatosTotal, postasTotal, 100.0 * postasTotal / Math.max(1, candidatosTotal), contagem(porTipo));
+		System.out.printf("[medida] %d carros em %d trechos (%.1f km de rodovia)%s: %d candidatos, %d peças postas (%.0f%%); por tipo %s%n", carros,
+				lista.size(), km, rotulo, candidatosTotal, postasTotal, 100.0 * postasTotal / Math.max(1, candidatosTotal), contagem(porTipo));
 		System.out.printf("[medida] sem rodas com a roda perto: %d de %d; sem porta com a porta no chão: %d de %d; pneus do acostamento: %d (%.1f por km)%n",
 				semRodasComRoda, semRodas, semPortaComPorta, semPorta, deRodovia, deRodovia / Math.max(0.1, km));
 		// ⛑ 17/10/2026 (a atualização de variação, a 1V; o plano §5.2 B): a cor do carro nas peças postas (a porta, o capô, a frente arrancada, o
 		// para-choque pintado, as miudezas com o retrovisor); antes, 13% (o estudo dos veículos, §0); medido 28% (a meta do plano era 35%: metade
 		// das peças postas são as rodas do carro sem rodas). O teste guarda os 25%
-		System.out.printf(java.util.Locale.ROOT, "[medida] as peças postas na cor do carro: %d de %d (%.0f%%)%n", comACorDoCarro, postasTotal,
+		System.out.printf(java.util.Locale.ROOT, "[medida] as peças postas na cor do carro%s: %d de %d (%.0f%%)%n", rotulo, comACorDoCarro, postasTotal,
 				100.0 * comACorDoCarro / Math.max(1, postasTotal));
-		assertTrue(comACorDoCarro >= 0.25 * postasTotal, "poucas peças na cor do carro: " + comACorDoCarro + " de " + postasTotal);
 		for (TipoDeCarro t : List.of(TipoDeCarro.PECA_RODA_DE_CARRO, TipoDeCarro.PECA_PORTA_DE_CARRO, TipoDeCarro.PECA_PARA_CHOQUE,
 				TipoDeCarro.PECA_MIUDEZAS)) {
 			assertTrue(porTipo.getOrDefault(t.name(), new int[1])[0] > 0, t + ": nenhuma posta");
 		}
 		assertTrue(deRodovia > 0, "nenhum pneu no acostamento");
 		assertTrue(semRodasComRoda > semRodas * 0.25, "a roda perto do carro sem rodas: " + semRodasComRoda + " de " + semRodas);
+		return new int[] {comACorDoCarro, postasTotal};
 	}
 
 	/** O topo da coluna (o chão do mundo da conta). */
