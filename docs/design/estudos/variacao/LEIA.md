@@ -65,7 +65,7 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
      três digitais novas do `RodoviasDeAntesTest`, juntas, dão a de antes).
 - **Durante a onda 1:** no máximo 2 builds inteiros ao mesmo tempo, e a regra dos 13 testes de tempo (`plano.md` §2.3; crítica, ponto 13);
   o gasto de cada frente somado ao fim dela contra o teto (o topo da faixa; `plano.md` §12; crítica, ponto 14).
-- **A base da onda 1** (o hash do 1R): _a preencher pelo integrador_.
+- **A base da onda 1** (o hash do 1R): `bbb0562` (`bbb0562444d0acf92cdf7b3038e5abe9cd4d6aeb`, 17/10/2026): o worktree de cada frente da onda 1 sai dele.
 - **A onda 1** (1C, 1V, 1L, 1E em paralelo; os merges 1C → 1L → 1V → 1E; a costura e as fotos na I1): não começou.
 - **O portão do orçamento** (depois da I1, `plano.md` §12): o gasto real da fase 0 e da onda 1 contra os 8,5 M previstos (2,2 + 6,3); o que
   sobra até 14 M vira o teto das frentes da onda 2.
