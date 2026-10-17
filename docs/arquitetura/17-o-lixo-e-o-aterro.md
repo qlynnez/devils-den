@@ -62,7 +62,8 @@ medidos têm a data.
   ponto.
 - **No chunk** (`Mobiliar`): os montes, os focos, as **manchas da carga** dos veículos (o contrato `Carga.manchasPerto` do mod Carros, a 1V:
   3 a 8 coisas no círculo, também no asfalto, fora das células que o Carros enche) e o **foco grande da frente de trabalho** do aterro (os
-  sacos, as sacolas, as caixas e os miúdos em ~22% das colunas do lixo à mostra).
+  sacos, as sacolas, as caixas e os miúdos em ~22% das colunas do lixo à mostra, fora das células dos veículos: o caminhão do Carros na
+  plataforma, quando a 1V o puser).
 
 ### O aterro sanitário (Ruínas: o pacote `residuos`)
 - **O dado real e a raridade** (a crítica, ponto 9; o padrão da pergunta 7 ao dono): o SNIS-RS 2020 dá 1 aterro sanitário para cada 7,0
@@ -71,8 +72,10 @@ medidos têm a data.
 - **O lugar** (`AterrosSanitarios`, o molde do sítio do presídio, no nível 5: lê os povoados, a ferrovia, os aeroportos, as pistas de
   terra, as quedas, os distritos, as bases e os bloqueios militares, os presídios e os postos; ninguém de antes o lê): a raio + folga do
   centro (`FOLGAS` 300, 420, 560, 720), num dos 16 rumos; longe das outras cidades (+250), das rodovias (40), dos trilhos (80), das ruínas,
-  dos aeroportos (150), das pistas, das quedas, dos distritos, das bases e dos presídios (64) e dos postos; o chão com até 24 de desnível; o
-  ACESSO de asfalto da portaria (virada para a cidade) até a beira da rodovia mais perto (até 400).
+  dos aeroportos (150), das pistas, das quedas, dos distritos, das bases e dos presídios (64) e dos postos; o chão cru com até 24 de desnível
+  **nos pontos medidos** (a grade de 24, como a do presídio: só um piso, a coluna de verdade pode passar; nenhum teto de corte por coluna é
+  prometido: o núcleo vai a H e a mistura volta ao natural, [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]); o ACESSO de asfalto da
+  portaria (virada para a cidade) até a beira da rodovia mais perto (até 400).
 - **A planta** (`PlantaDoAterroSanitario`, numa caixa local u ao longo da frente e v para dentro, girada para o mundo; o núcleo de 180 a 260 ×
   140 a 200): a faixa da entrada (a portaria com a guarita e a cancela de tubo, a pista de asfalto, a balança de chapa de 3 × 16 no nível da
   pista com a cabine, a administração de 8 × 6: as obras do `DesenhosDoAterroSanitario`, postas pela Colocada da indústria); o **maciço em
@@ -114,6 +117,10 @@ medidos têm a data.
 - **O aterro raro demais ou comum demais:** a `CHANCE` ou as `FOLGAS` (a maioria dos candidatos cai no acesso e no Voronoi: os
   "motivos" do `/dd aterro_sanitario contar`); o `AterrosSanitariosTest` mede de novo.
 - **O cubo roxo:** um estado sem modelo (rodar o `lab/gera_coleta.py`, o `lab/gera_aterro_sanitario.py` ou o `lab/gera_decoracao.py`).
+- **Os pixels de outro bloco no alto do cesto ou na tampa da caçamba:** uma face sem a UV escrita numa peça que passa de 16 px (o jogo faz
+  a conta pela posição, sai de 0..16 e lê a textura vizinha no atlas; a prévia sem "uv" estica a textura inteira e não mostra). O
+  `lab/gera_coleta.py` escreve a UV de cada face, deslocada para dentro de 0..16, e o `conferir` dele reprova a face sem ela (a revisão de
+  17/10/2026: eram 156 faces).
 
 ## O que conferir antes de mexer
 - Os testes: `PontosDeColetaTest` (a calçada e o topo da conta, as peças, a distância entre os pontos, as frequências, a ordem, os canais),

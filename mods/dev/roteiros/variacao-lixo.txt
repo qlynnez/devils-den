@@ -49,6 +49,24 @@ comando dd coleta ir lixeira 8 lado 4 1
 sincronizar 5000
 esperar 300
 foto var_lixo_lixeira_8
+# mais quatro lixeiras (a revisão da 1L, 17/10/2026: os três modelos e as quatro formas são 12 combinações, e o índice é o do mais perto;
+# o log diz o modelo, a forma, a ferrugem e a sacola de cada foto)
+comando dd coleta ir lixeira 4 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_4
+comando dd coleta ir lixeira 6 frente 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_6
+comando dd coleta ir lixeira 7 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_7
+comando dd coleta ir lixeira 9 lado 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_9
 comando dd decoracao foco 0
 sincronizar 5000
 esperar 300
@@ -95,6 +113,23 @@ comando dd coleta ir cacamba 3 diagonal 4 2
 sincronizar 6000
 esperar 300
 foto var_lixo_cacamba_3
+# mais quatro caçambas (a revisão da 1L: a rolada no meio da rua é 15% delas; o log diz o estado e o lugar de cada foto)
+comando dd coleta ir cacamba 4 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_4
+comando dd coleta ir cacamba 5 lado 5 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_5
+comando dd coleta ir cacamba 6 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_6
+comando dd coleta ir cacamba 7 frente 5 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_7
 comando dd coleta ir lixeira 0 diagonal 3 1
 sincronizar 6000
 esperar 300

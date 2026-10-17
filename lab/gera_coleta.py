@@ -202,9 +202,38 @@ def texturas():
 
 
 # ================================================================================================= os modelos
+def uv_da_face(face, a, b):
+    """A UV da face pela conta do jogo (o BlockElement.uvsByFace do 1.20.1, a UV de quando o JSON não diz) e, onde ela sai de 0..16 (a
+    peça passa do bloco: o cesto, a sacola e a tampa acima de 16 px), deslocada para dentro sem mudar o tamanho. Fora de 0..16 o jogo lê a
+    textura VIZINHA no atlas (o TextureAtlasSprite.getU estica a conta para fora do desenho): o pedaço de cima do cesto e da caçamba saía
+    com os pixels de outro bloco. A prévia sem "uv" estica a textura inteira na face e não mostrava (a revisão da frente 1L, 17/10/2026)."""
+    if face == "down":
+        u = [a[0], 16 - b[2], b[0], 16 - a[2]]
+    elif face == "up":
+        u = [a[0], a[2], b[0], b[2]]
+    elif face == "north":
+        u = [16 - b[0], 16 - b[1], 16 - a[0], 16 - a[1]]
+    elif face == "south":
+        u = [a[0], 16 - b[1], b[0], 16 - a[1]]
+    elif face == "west":
+        u = [a[2], 16 - b[1], b[2], 16 - a[1]]
+    else:
+        u = [16 - b[2], 16 - b[1], 16 - a[2], 16 - a[1]]
+    for i in (0, 1):
+        lo, hi = u[i], u[i + 2]
+        if lo < 0:
+            lo, hi = 0, min(16, hi - lo)
+        if hi > 16:
+            lo, hi = max(0, lo - (hi - 16)), 16
+        u[i], u[i + 2] = lo, hi
+    return [round(v, 3) for v in u]
+
+
 def el(de, ate, textura, faces="nsewud", rot=None):
     nomes = {"n": "north", "s": "south", "e": "east", "w": "west", "u": "up", "d": "down"}
-    e = {"from": [round(v, 3) for v in de], "to": [round(v, 3) for v in ate], "faces": {nomes[f]: {"texture": "#" + textura} for f in faces}}
+    a = [round(v, 3) for v in de]
+    b = [round(v, 3) for v in ate]
+    e = {"from": a, "to": b, "faces": {nomes[f]: {"uv": uv_da_face(nomes[f], a, b), "texture": "#" + textura} for f in faces}}
     if rot:
         e["rotation"] = rot
     return e
@@ -224,8 +253,10 @@ def cesto(modelo, cheia, y0):
              el((7.25, y0 - 1, 7.25), (8.75, y0, 8.75), "ferro")]
         bolsa = (5, y0 + 0.5, 5, 11, y0 + 6, 11)
     elif modelo == "lixeira_de_grade":
-        e = [el((2, y0, 4), (14, y0 + 7, 12), "cesto", "nsewd"), el((2, y0 + 6.5, 4), (14, y0 + 7, 4.5), "ferro"),
-             el((2, y0 + 6.5, 11.5), (14, y0 + 7, 12), "ferro"), el((7.25, y0 - 1, 7.25), (8.75, y0, 8.75), "ferro")]
+        # as bordas de ferro da boca 0,3 px para fora da grade: rentes, as faces de fora ficavam no plano das da grade e piscavam (a lição
+        # das duas faces no mesmo plano; a revisão da 1L, 17/10/2026)
+        e = [el((2, y0, 4), (14, y0 + 7, 12), "cesto", "nsewd"), el((1.7, y0 + 6.5, 3.7), (14.3, y0 + 7, 4.5), "ferro"),
+             el((1.7, y0 + 6.5, 11.5), (14.3, y0 + 7, 12.3), "ferro"), el((7.25, y0 - 1, 7.25), (8.75, y0, 8.75), "ferro")]
         bolsa = (4, y0 + 0.5, 5.5, 12, y0 + 5.5, 10.5)
     else:
         e = [el((2, y0, 4), (14, y0 + 8, 12), "cesto", "nsewd"), el((1.5, y0 + 8, 3.5), (14.5, y0 + 9, 12.5), "chapa"),
@@ -378,6 +409,11 @@ def conferir():
                 for t in m.get("textures", {}).values():
                     if t.startswith(NS) and not os.path.exists(os.path.join(TEXTURAS, t.split("/")[-1] + ".png")):
                         erros.append(f"{caminho}: falta a textura {t}")
+                # toda face com a UV escrita e dentro de 0..16 (sem ela, o jogo faz a conta pela posição e lê a textura vizinha no atlas)
+                for e in m.get("elements", []):
+                    for f in e["faces"].values():
+                        if "uv" not in f or any(v < 0 or v > 16 for v in f["uv"]):
+                            erros.append(f"{nomem}: a face sem UV ou com a UV fora de 0..16")
                 pai = m.get("parent", "")
                 nomem = pai.split("block/")[1] if pai.startswith(NS) else None
     if erros:

@@ -321,7 +321,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			fez |= porLixo(level, pos, rodovias, veiculos, l, topo(rodovias, l.leito(), l.x(), l.z()));
 		}
 		fez |= manchas(level, pos, x0, z0, rodovias, trechos, veiculos);
-		fez |= frenteDeTrabalho(level, pos, x0, z0, rodovias);
+		fez |= frenteDeTrabalho(level, pos, x0, z0, rodovias, veiculos);
 		return fez;
 	}
 
@@ -421,14 +421,16 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/**
 	 * O FOCO GRANDE da frente de trabalho dos aterros sanitários (o lixo à mostra no topo do maciço: AterrosSanitariosDoMundo, a frente 1L):
-	 * os sacos, as sacolas, as caixas e os miúdos espalhados por cima, em ~22% das colunas, onde o mundo tem ar.
+	 * os sacos, as sacolas, as caixas e os miúdos espalhados por cima, em ~22% das colunas, onde o mundo tem ar e não há veículo (o caminhão
+	 * de lixo do mod Carros na plataforma da frente, os lugaresDoCaminhao: a revisão da 1L, 17/10/2026; antes, o lixo não desviava dele).
 	 */
-	private static boolean frenteDeTrabalho(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias) {
+	private static boolean frenteDeTrabalho(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias,
+			Map<Long, Set<Long>> veiculos) {
 		boolean fez = false;
 		for (int[] f : AterrosSanitariosDoMundo.de(rodovias).frentesDeTrabalho(x0, z0, x0 + 15, z0 + 15)) {
 			for (int x = Math.max(x0, f[0]); x <= Math.min(x0 + 15, f[2]); x++) {
 				for (int z = Math.max(z0, f[1]); z <= Math.min(z0 + 15, f[3]); z++) {
-					if (LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22 || !cabe(level, pos, x, f[4], z, Set.of())) {
+					if (LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22 || !cabe(level, pos, x, f[4], z, veiculosEm(rodovias, veiculos, x, z))) {
 						continue;
 					}
 					double u = LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE_QUAL);
