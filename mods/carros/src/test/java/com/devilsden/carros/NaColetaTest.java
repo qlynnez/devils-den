@@ -131,8 +131,9 @@ class NaColetaTest {
 				+ "vilas %s (média %.2f); %d caminhões (%d junto de uma caçamba): a tampa fechada %d, levantada %d, batido %d, virado %d; %.1f s%n",
 				metropoles.size(), java.util.Arrays.toString(porMetropole), media, kmDeRua / naAmostra, lambda, vilas.size(), java.util.Arrays.toString(porVila),
 				mediaVila, caminhoes, juntos, fechada, levantada, batido, virado, (System.nanoTime() - t0) / 1e9);
-		assertTrue(media > 0.6 && media < 1.8, "a média por metrópole: " + media);
-		assertTrue(mediaVila > 0.03 && mediaVila < 0.4, "a média por vila: " + mediaVila);
+		// ⛑ 17/10/2026 (o conserto das raras: 1 por 50 km de rua; antes, 1 por 20 km, a média 1,21 e 0,22): o λ de 0,52 e 0,10 com a folga da amostra
+		assertTrue(media > 0.3 && media < 0.9, "a média por metrópole: " + media);
+		assertTrue(mediaVila > 0.02 && mediaVila < 0.2, "a média por vila: " + mediaVila);
 		assertTrue(lambda <= 0.8, "o λ por 10 km de rua: " + lambda);
 		assertTrue(fechada > levantada && levantada > batido + virado && batido + virado > 0, "as cenas");
 		// ⛑ 17/10/2026 (a costura da integração da onda 1): a maioria junto de uma caçamba (medido: 167 de 215)

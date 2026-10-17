@@ -1537,21 +1537,23 @@ def pneus_lado():
 
 
 def pneus_topo():
-    """O pneu de cima visto do alto: o FLANCO cinza de po' e sol (~(72,68,62), nao preto) com o po' em manchas
+    """O pneu de cima visto do alto: o FLANCO cinza de po' e sol (~(94,90,83), nao preto) com o po' em manchas
     suaves, o ANEL DO TALAO na beira de dentro (a borracha lisa, mais escura) e o buraco do meio, escuro (o vao dos
     pneus de baixo); a borda de fora, o ombro da banda. Nenhuma pseudo-letra no flanco.
-    ⛑ 17/10/2026 (a frente 1C; a arte comum do pneu, plano da variacao 9.7): o de antes era o anel preto."""
+    ⛑ 17/10/2026 (a frente 1C; a arte comum do pneu, plano da variacao 9.7): o de antes era o anel preto.
+    ⛑ 17/10/2026 (o conserto da autoauditoria 2A; a meta da 9.7, a face >= 70 de luminancia): o flanco, o ombro e o talao mais claros
+    (a face media 59; agora ~76); o buraco fica escuro."""
     rng = np.random.default_rng(9372)
     yy, xx = np.mgrid[0:N, 0:N]
     d = np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2)
-    img = paleta(normalizar(0.4 * rng.random((N, N)) + 0.6 * ruido(rng, 4)), ["#45423D", "#4A4741", "#4E4B45"])
+    img = paleta(normalizar(0.4 * rng.random((N, N)) + 0.6 * ruido(rng, 4)), ["#5C5852", "#615D56", "#66625B"])
     po = (normalizar(ruido(rng, 4)) > 0.5) & (d >= 3.4) & (d < 5.6)
     img[po] = img[po] * 0.65 + hexa("#8E887C") * 0.35
-    img[d >= 5.6] = hexa("#3E3B37")                       # a borda de fora: o ombro da banda, descendo
-    img[(d >= 6.6)] = hexa("#34322E")
-    img[(d >= 2.6) & (d < 3.4)] = hexa("#37342F")         # o anel do talao
+    img[d >= 5.6] = hexa("#57534C")                       # a borda de fora: o ombro da banda, descendo
+    img[(d >= 6.6)] = hexa("#4A4741")
+    img[(d >= 2.6) & (d < 3.4)] = hexa("#4C4842")         # o anel do talao
     img[d < 2.6] = hexa("#1C1B19")                        # o buraco
-    img[(d >= 1.8) & (d < 2.6)] = hexa("#262421")         # a borda do buraco (a parede de dentro do pneu de baixo)
+    img[(d >= 1.8) & (d < 2.6)] = hexa("#2E2C29")         # a borda do buraco (a parede de dentro do pneu de baixo)
     return img
 
 

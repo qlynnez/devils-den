@@ -23,8 +23,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 
 /**
  * O CAMINHÃO DE LIXO NAS RUAS (a atualização de variação, a frente 1V, 17/10/2026; o pedido do dono de 16/10/2026, item 2: "o caminhão de lixo";
- * o plano da variação, §5.2 D; o estudo dos veículos, §5). O caminhão é um SERVIÇO, não uma raridade: por cidade, λ = metros de rua / 20 km
- * (a metrópole de raio 460, ~26 km de rua: 1,3; a vila: 0,25), no máximo MAXIMO; parado no MEIO-FIO de uma rua de COMÉRCIO (a frente de uma
+ * o plano da variação, §5.2 D; o estudo dos veículos, §5). O caminhão é um SERVIÇO, não uma raridade: por cidade, λ = metros de rua / 50 km
+ * (a metrópole de raio 460, ~26 km de rua: 0,52; a vila: 0,10; até o conserto das raras, 17/10/2026, 1 por 20 km), no máximo MAXIMO; parado no MEIO-FIO de uma rua de COMÉRCIO (a frente de uma
  * loja, de uma farmácia, de uma conveniência, de um mercado, de um banco, de uma oficina ou de uma feira: a fachada, como o NaFrente; desde a
  * costura da integração da onda 1, 17/10/2026, primeiro os prédios com uma CAÇAMBA do PontosDeColeta junto da fachada: o caminhão junto da
  * caçamba, o "junto de uma caçamba" do plano); nunca encostado num carro da Frota, no
@@ -35,10 +35,17 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 public final class NaColeta {
 	/** O sal do caminhão de lixo (o plano, §9.4). */
 	public static final long SAL = 0xCA77_0042L;
-	/** Os caminhões por cidade: λ da metrópole de raio 460 (a área de rua cresce com o raio ao quadrado) e da vila; o máximo por cidade. */
-	static final double POR_METROPOLE = 1.3;
+	/**
+	 * Os caminhões por cidade: λ da metrópole de raio 460 (a área de rua cresce com o raio ao quadrado) e da vila; o máximo por cidade.
+	 * ⛑ 17/10/2026 (o conserto das raras da autoauditoria 2A; o pedido do dono, item 8): de 1 por 20 km de rua (1,3 e 0,25) para 1 por 50 km
+	 * (0,52 e 0,10); a caminhada de 10 km do VariedadeTest cheio dava 1,08, acima do teto de 0,8. Os de antes ficam na regra de antes
+	 * (Variacoes.naRegraDeAntes): com o mesmo sorteio, o λ menor dá n menor ou igual, e os caminhões da cidade são os primeiros de antes.
+	 */
+	static final double POR_METROPOLE = 0.52;
 	static final double RAIO_DE_REFERENCIA = 460;
-	static final double POR_VILA = 0.25;
+	static final double POR_VILA = 0.10;
+	static final double POR_METROPOLE_DE_ANTES = 1.3;
+	static final double POR_VILA_DE_ANTES = 0.25;
 	static final int MAXIMO = 3;
 	/** As cenas: a tampa fechada e a levantada; o resto, batido ou virado. */
 	static final double TAMPA_FECHADA = 0.5;
@@ -100,7 +107,9 @@ public final class NaColeta {
 
 	/** Quantos caminhões a cidade tem (o sorteio de Poisson com o λ dela, no máximo MAXIMO). */
 	static int quantos(Povoado cidade, SplittableRandom r) {
-		double lambda = cidade.tipo() == Povoados.Tipo.METROPOLE ? POR_METROPOLE * Math.pow(cidade.raio() / RAIO_DE_REFERENCIA, 2) : POR_VILA;
+		boolean antes = Variacoes.deAntes();
+		double lambda = cidade.tipo() == Povoados.Tipo.METROPOLE ? (antes ? POR_METROPOLE_DE_ANTES : POR_METROPOLE) * Math.pow(cidade.raio() / RAIO_DE_REFERENCIA, 2)
+				: antes ? POR_VILA_DE_ANTES : POR_VILA;
 		double limite = Math.exp(-lambda);
 		double p = r.nextDouble();
 		int n = 0;

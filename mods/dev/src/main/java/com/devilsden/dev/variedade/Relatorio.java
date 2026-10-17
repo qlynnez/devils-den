@@ -195,6 +195,11 @@ public final class Relatorio {
 		}
 		l.add(ate("saturacao", "todas as variações raras: por 10 km", todas, comFolga(3, n), "teto 3"));
 		l.add(ate("saturacao", "o caminhão de lixo: λ por 10 km", r.media("fonte:veiculos_raros:caminhao_de_lixo"), comFolga(0.8, n), "teto 0,8"));
+		// o conserto das raras (17/10/2026; a autoauditoria 2A passou a folga da amostra: a bicicleta 0,62, a moto 0,67, o caminhão 1,08): as
+		// chances mais baixas (Variacoes, NaColeta) e as catracas nos números novos das 60 caminhadas (o medido + 0,02)
+		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.34, "0,32 (antes 0,62)"));
+		l.add(ate("catraca", "a moto na caçamba: por caminhada", r.media("fonte:veiculos_raros:moto_na_cacamba"), 0.32, "0,30 (antes 0,67)"));
+		l.add(ate("catraca", "o caminhão de lixo: por caminhada", r.media("fonte:veiculos_raros:caminhao_de_lixo"), 0.55, "0,53 (antes 1,08)"));
 		l.add(ate("saturacao", "a carga espalhada: por 10 km", r.media("fonte:veiculos_raros:carga_espalhada"), comFolga(1, n), "teto 1"));
 		l.add(ate("saturacao", "as caçambas: por 10 km", r.media("fonte:lixo:cacamba"), 15, "teto 15"));
 		l.add(ate("saturacao", "o aterro sanitário a até 512: λ por caminhada", r.media("longe:aterro_sanitario"), comFolga(0.12, n), "teto 0,12"));
@@ -241,8 +246,8 @@ public final class Relatorio {
 		// o caminhão vai "primeiro" à caçamba (o NaColeta: sem caçamba perto, a frente de outro comércio): a fração longe dela é catraca
 		double naColeta = r.media("fonte:integracao:caminhao_na_coleta");
 		double semCacamba = r.media("fonte:integracao:caminhao_sem_cacamba");
-		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba), 0.59,
-				"0,57 (a 2A)"));
+		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba), 0.43,
+				"0,41 (o conserto das raras; 0,57 na 2A)"));
 		int comPar = 0;
 		double soma = 0;
 		List<String> raras = new ArrayList<>();

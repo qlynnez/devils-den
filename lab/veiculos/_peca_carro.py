@@ -47,11 +47,12 @@ def preparar(m):
 # A ARTE COMUM DO PNEU (o plano da variação, §9.7, 17/10/2026; um desenho por objeto real: o pneu das Ruínas, a pilha e o pneu solto da
 # decoração e as peças daqui seguem a mesma regra): o flanco cinza de pó e sol, não preto, com o anel do talão; o ombro escuro (o vão entre
 # os pneus empilhados); o pó por cima; nenhuma pseudo-letra; o aro claro só na roda com aro. Antes, o flanco (36, 35, 34): a pilha media 27 de
-# luz e sumia no asfalto (60).
-FLANCO = (80, 76, 69)
-TALAO = (100, 96, 88)
-OMBRO = (50, 48, 44)
-FURO = (18, 17, 16)
+# luz e sumia no asfalto (60). ⛑ 17/10/2026 (o conserto da autoauditoria 2A; a meta da §9.7, a face ≥ 70 de luminância): o flanco, o
+# talão, o ombro e o furo mais claros (a face da pilha media 56; antes, o flanco (80, 76, 69), o talão (100, 96, 88), o ombro (50, 48, 44)).
+FLANCO = (104, 100, 91)
+TALAO = (118, 114, 104)
+OMBRO = (72, 69, 63)
+FURO = (28, 27, 25)
 PO = (150, 140, 122)
 ARO = (146, 146, 142)
 

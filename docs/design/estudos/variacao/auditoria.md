@@ -44,9 +44,9 @@ o que o medidor não vê (a luz, a textura, o modelo, o que o chunk recusa no mu
 
 | o que | medido | o teto (a folga) |
 |---|---|---|
-| bagagem no teto, bicicleta em cima, moto na caçamba, baú de entrega, carga espalhada | 0,50; 0,62; 0,67; 0,23; 0,40 | 0,5 (0,77) |
-| todas as variações raras | 2,42 | 3 |
-| o caminhão de lixo | 1,08 | 0,8 (1,15) |
+| bagagem no teto, bicicleta em cima, moto na caçamba, baú de entrega, carga espalhada | 0,50; **0,32** (era 0,62); **0,30** (era 0,67); 0,23; 0,40 | 0,5 (0,77); a bicicleta e a moto com catraca (0,34 e 0,32) |
+| todas as variações raras | 1,75 (era 2,42) | 3 |
+| o caminhão de lixo | **0,53** (era 1,08) | 0,8 (1,15); catraca 0,55 |
 | as caçambas | 8,35 | 15 |
 | o aterro sanitário a até 512 | 0,05 por caminhada | 0,12 |
 | a sala saqueada | 0,167 (depois do conserto) | 0,5 |
@@ -67,7 +67,7 @@ cada variação ≤ 0,5 por 10 km do trecho (o esperado), o `VariacoesTest`.
 | móveis novos (`Interiores.ONDE`) e emprestados (`ONDE_EMPRESTADO`) fora do ambiente deles (pior caminhada) | 0 | 0 |
 | lixo novo na calçada longe da lixeira e da caçamba (o foco solto; pior caminhada) | 0 | 0 |
 | caminhão de lixo fora da rua de cidade (pior caminhada) | 0 | 0 |
-| caminhão de lixo longe (mais de 24) de uma caçamba ÷ caminhões | 57% | catraca, 59% |
+| caminhão de lixo longe (mais de 24) de uma caçamba ÷ caminhões | 41% (era 57%: os primeiros de cada cidade são os da caçamba) | catraca, 43% |
 | caminhadas com a mesma rara perto de outra da mesma família (a até 160; as variações, a sala saqueada, o aterro) | 3 de 60 (a bicicleta 2, a sala 1) | 0,077 (o acaso mais 3 desvios) |
 
 A parte 1 da decoração é complementar por construção (uma receita por ambiente); a auditoria confere a parte 2 e os emprestados, onde o
@@ -91,15 +91,22 @@ junta" do `LixoNasRuas`, do desenho.
 
 ## O que fica para o dono
 
-1. **Três raras passam do teto nominal na caminhada** (passam pela folga da amostra): a bicicleta em cima 0,62 e a moto na caçamba 0,67
+1. **Três raras passavam do teto nominal na caminhada** (pela folga da amostra): a bicicleta em cima 0,62 e a moto na caçamba 0,67
    (teto 0,5), o caminhão de lixo 1,08 (teto 0,8). A caminhada conta o que o jogador vê a até 64 blocos, com as ruas e os estacionamentos
-   das cidades que ela corta; pelo trecho (o `VariacoesTest`), cada uma fica ≤ 0,5. Proposta: baixar ~25% a chance da moto na caçamba e
-   da bicicleta e o caminhão de 1 por 20 km de rua para 1 por 30 km. Não feito: muda os veículos da 1V e as digitais deles, e o caminhão é
-   um serviço pelo desenho.
+   das cidades que ela corta; pelo trecho (o `VariacoesTest`), cada uma ficava ≤ 0,5. **Consertado** (17/10/2026, o ramo
+   `variacao/conserto-raras`): a bicicleta de 0,4% para 0,225% (1,2% para 0,675% na fila), a moto na caçamba de 4% para 1,6%, o caminhão
+   de 1 por 20 km de rua para 1 por 50 km (`Variacoes`, `NaColeta`). Nas 60 caminhadas do `VariedadeTest` cheio: a bicicleta 0,32, a
+   moto 0,30, o caminhão 0,53, todas as variações 1,75; as catracas nesses números. A prova do limite (o
+   `VariacoesTest.naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes`): na regra de antes das chances (`Variacoes.naRegraDeAntes`), os
+   veículos decorados dos chunks de 2 metrópoles dão a digital do main (0x55DC9EEC663BBA65L); com as novas (0x6F84EAD1F502B47DL), só
+   mudam os que tinham a bicicleta ou a moto, e os caminhões de cada uma das 115 metrópoles são os primeiros dos de antes (139 → 55).
+   As digitais de antes (as do `VariacoesTest` e do `RodoviasDeAntesTest`) não mudam: são dos veículos de antes do decorador.
 2. **Um desenho por objeto real** (a prancha: `auditoria-pares.png`, ao lado deste arquivo):
    - **o pneu** (o das Ruínas, o solto e a pilha da decoração, as peças do Carros): os cinco leem iguais, o cinza de pó na banda (~(80,76,70))
      e o flanco mais escuro com o furo. A meta da §9.7 (a face de lado ≥ 70 de luminância): a banda passa (77 e 78), o flanco não (59 a 63;
-     antes 27 a 35). Proposta: clarear o flanco;
+     antes 27 a 35). **Consertado** (17/10/2026): o flanco, o talão e o ombro mais claros nos três geradores (`gera_texturas.py`,
+     `gera_texturas_decoracao.py`, `veiculos/_peca_carro.py`), o furo do meio escuro; a face: as Ruínas 78, a decoração 73 (a gasta 77),
+     a pilha do Carros 74 (a roda de carro, com o aro, 121);
    - **o tambor**: o mesmo desenho (o azul com as nervuras); o da decoração mais saturado e sem a ferrugem do das Ruínas: lê como o mesmo
      tambor, mais novo;
    - **a banca de caixotes da feira e o caixote da decoração**: iguais (a madeira clara, as frestas escuras; luminância 134 e 137);

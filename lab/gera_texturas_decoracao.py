@@ -588,17 +588,18 @@ def pneu(nome, gasto):
 
 
 def pneu_flanco(nome, gasto):
-    """O flanco do pneu (a arte comum, §9.7): o cinza de pó e de sol ~(70, 66, 60), o anel do talão mais escuro e o vão do aro no meio
-    (o escuro de dentro); a poeira por cima; nenhuma pseudo-letra (conferir com --escala 10)."""
+    """O flanco do pneu (a arte comum, §9.7): o cinza de pó e de sol ~(84, 80, 73), o anel do talão mais escuro e o vão do aro no meio
+    (o escuro de dentro); a poeira por cima; nenhuma pseudo-letra (conferir com --escala 10). ⛑ 17/10/2026 (o conserto da autoauditoria
+    2A; a meta da §9.7, a face ≥ 70 de luminância): o flanco e o talão mais claros (a face media 63; agora ~75)."""
     r = rng(nome + ("_g" if gasto else ""))
-    t = base((72, 68, 62), r, 6)
+    t = base((86, 82, 75), r, 6)
     for y in range(N):
         for x in range(N):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
             if d < 3.2:
                 t[y, x, :3] = (34, 33, 31)
             elif d < 4.4:
-                t[y, x, :3] = (54, 51, 47)
+                t[y, x, :3] = (66, 63, 58)
             elif d > 7.2:
                 t[y, x, :3] = t[y, x, :3] * 0.88
     poeira(t, r, 0.12 if not gasto else 0.24, (140, 130, 114))

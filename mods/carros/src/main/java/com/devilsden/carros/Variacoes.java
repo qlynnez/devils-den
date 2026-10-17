@@ -28,7 +28,9 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <li>os acessórios novos têm a chance 0 na ficha e não gastam o sorteio da pintura (TipoDeCarro.daVariacao; a crítica, ponto 3).</li>
  * </ul>
  * As FREQUÊNCIAS (o plano, §5.2: cada variação com λ de 0,25 a 0,4 por 10 km do trecho onde vale, o teto 0,5; todas juntas ~1,5 por 10 km de
- * rodovia e ~2,5 de rua, o teto 3) são medidas no VariacoesTest, nas 252 rodovias do mundo 11 e numa metrópole.
+ * rodovia e ~2,5 de rua, o teto 3) são medidas no VariacoesTest, nas 252 rodovias do mundo 11 e numa metrópole. ⛑ 17/10/2026 (o conserto das
+ * raras): a medida que vale é a da CAMINHADA de 10 km (o VariedadeTest cheio: o que o jogador vê a até 64 blocos, com as cidades cortadas),
+ * o alvo 0,3 a 0,4 por caminhada; pelo trecho, a bicicleta e a moto ficam abaixo de 0,25.
  */
 public final class Variacoes {
 	/** O sal das variações (o plano, §9.4). */
@@ -36,11 +38,22 @@ public final class Variacoes {
 	/** A bagagem no teto: fora e dentro do engarrafamento (o êxodo). */
 	static final double BAGAGEM = 0.0032;
 	static final double BAGAGEM_NA_FILA = 0.015;
-	/** A bicicleta em cima (o hatch, o sedã, a picape dupla; a van não). */
-	static final double BICICLETA = 0.004;
-	static final double BICICLETA_NA_FILA = 0.012;
-	/** A moto na caçamba da picape; de pé (com as cintas) ou tombada. */
-	static final double MOTO_NA_CACAMBA = 0.04;
+	/**
+	 * A bicicleta em cima (o hatch, o sedã, a picape dupla; a van não). ⛑ 17/10/2026 (o conserto das raras da autoauditoria 2A; o pedido do
+	 * dono, item 8: "as ocorrências raras precisam permanecer raras"): de 0,4% para 0,225% (1,2% para 0,675% na fila); a caminhada de 10 km
+	 * do VariedadeTest cheio (o que o jogador vê a até 64, com as ruas e os estacionamentos das cidades cortadas) dava 0,62, acima do teto de
+	 * 0,5. A chance de antes fica na regra de antes (naRegraDeAntes: a prova do limite).
+	 */
+	static final double BICICLETA = 0.00225;
+	static final double BICICLETA_NA_FILA = 0.00675;
+	static final double BICICLETA_DE_ANTES = 0.004;
+	static final double BICICLETA_NA_FILA_DE_ANTES = 0.012;
+	/**
+	 * A moto na caçamba da picape; de pé (com as cintas) ou tombada. ⛑ 17/10/2026 (o conserto das raras): de 4% para 1,6% (a caminhada dava
+	 * 0,67; com 2,1%, 0,45).
+	 */
+	static final double MOTO_NA_CACAMBA = 0.016;
+	static final double MOTO_NA_CACAMBA_DE_ANTES = 0.04;
 	static final double MOTO_DE_PE = 0.6;
 	/**
 	 * O baú de entrega da moto (liso, sem marca). ⛑ 17/10/2026 (a revisão da 1V): de 0,8% para 0,7%; o λ esperado nas ruas (a soma das chances,
@@ -79,7 +92,29 @@ public final class Variacoes {
 		}
 	}
 
+	private static final ThreadLocal<Boolean> ANTES = ThreadLocal.withInitial(() -> false);
+
 	private Variacoes() {
+	}
+
+	/**
+	 * A conta na REGRA DE ANTES das chances (o conserto das raras, 17/10/2026): a bicicleta em cima e a moto na caçamba com as chances de antes
+	 * (BICICLETA_DE_ANTES, MOTO_NA_CACAMBA_DE_ANTES); a prova do limite (o VariacoesTest): na regra de antes, os veículos decorados são os de
+	 * antes. Um ThreadLocal: só a linha que pediu a vê; quem chama esquece os guardados antes e depois.
+	 */
+	public static <T> T naRegraDeAntes(java.util.function.Supplier<T> conta) {
+		boolean antes = ANTES.get();
+		ANTES.set(true);
+		try {
+			return conta.get();
+		} finally {
+			ANTES.set(antes);
+		}
+	}
+
+	/** Na regra de antes das chances (naRegraDeAntes)? */
+	static boolean deAntes() {
+		return ANTES.get();
 	}
 
 	/** O sorteio da variação do veículo (pela semente dele: o mesmo em qualquer chunk). */
@@ -121,7 +156,7 @@ public final class Variacoes {
 			case MOTO:
 				return u < ENTREGA ? Variacao.BAU_DE_ENTREGA : null;
 			case PICAPE:
-				if (u < MOTO_NA_CACAMBA) {
+				if (u < (deAntes() ? MOTO_NA_CACAMBA_DE_ANTES : MOTO_NA_CACAMBA)) {
 					return Variacao.MOTO_NA_CACAMBA;
 				}
 				break;
@@ -130,7 +165,8 @@ public final class Variacoes {
 				if (u < pb) {
 					return Variacao.BAGAGEM_NO_TETO;
 				}
-				if (t != TipoDeCarro.VAN && u < pb + (fila ? BICICLETA_NA_FILA : BICICLETA)) {
+				double pc = deAntes() ? (fila ? BICICLETA_NA_FILA_DE_ANTES : BICICLETA_DE_ANTES) : fila ? BICICLETA_NA_FILA : BICICLETA;
+				if (t != TipoDeCarro.VAN && u < pb + pc) {
 					return Variacao.BICICLETA_EM_CIMA;
 				}
 				break;
