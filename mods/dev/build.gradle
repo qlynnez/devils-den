@@ -13,6 +13,19 @@ dependencies {
 	clientImplementation rootProject.project(':carros').sourceSets.client.output
 	implementation project(path: ':decoracao', configuration: 'namedElements')
 	clientImplementation rootProject.project(':decoracao').sourceSets.client.output
+	// O medidor de repetição (a atualização de variação, frente 2P, 17/10/2026; o plano da variação, §6.3): o VariedadeTest mede no chão de
+	// relevo dos testes (o RelevoDeMentira das Ruínas, calibrado pelo jogo) e pode ler os mundos de teste do Carros e da decoração. Só as
+	// classes de teste no caminho; os testes deles continuam rodando só no :ruinas:test, no :carros:test e no :decoracao:test.
+	testImplementation rootProject.project(':ruinas').sourceSets.test.output
+	testImplementation rootProject.project(':carros').sourceSets.test.output
+	testImplementation rootProject.project(':decoracao').sourceSets.test.output
+}
+
+// A memória e a amostra do VariedadeTest: os dois mundos de 98 km com as plantas guardadas pedem a memória das Ruínas e do Carros (1,5 GB);
+// -Dvariedade=cheia no gradlew roda a amostra cheia (as 60 caminhadas e os 578 círculos).
+test {
+	maxHeapSize = '1536m'
+	systemProperty 'variedade', System.getProperty('variedade', '')
 }
 
 loom {

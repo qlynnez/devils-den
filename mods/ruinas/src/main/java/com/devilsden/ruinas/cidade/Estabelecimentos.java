@@ -1,10 +1,12 @@
 package com.devilsden.ruinas.cidade;
 
 import java.util.SplittableRandom;
+import java.util.function.Supplier;
 
 import com.devilsden.ruinas.cidade.Arquiteto.Desenho;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.povoado.Povoados;
 
 /**
  * OS ESTABELECIMENTOS (M3c2, pedido do dono de 06/10/2026): "estruturas que realmente lembrem
@@ -36,7 +38,7 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
  * dois estabelecimentos do mesmo tipo não saem iguais. O desenho sai de frente para o norte (a rua);
  * o Arquiteto gira e estraga. ⚑ As medidas e as chances são proposta do agente.
  */
-final class Estabelecimentos {
+public final class Estabelecimentos {
 	static final int A = Predio.ALTURA_DO_ANDAR;
 	/** Os rumos (Volume.rumo): o norte é a rua, no desenho. */
 	static final int N = 0;
@@ -50,7 +52,7 @@ final class Estabelecimentos {
 	static Desenho desenhar(Tipo tipo, int w, int d, int andares, double estado, long semente, SplittableRandom r) {
 		return switch (tipo) {
 			case LOJA, FARMACIA, CONVENIENCIA -> lojinha(tipo, w, d, andares, estado, r);
-			case POSTO -> posto(w, d, estado, r);
+			case POSTO -> posto(w, d, estado, semente, r);
 			case MERCADO -> mercado(w, d, estado, semente, r);
 			case HOSPITAL -> hospital(w, d, andares, estado, r);
 			case DELEGACIA -> delegacia(w, d, andares, estado, r);
@@ -253,12 +255,442 @@ final class Estabelecimentos {
 
 	// ----------------------------------------------------------------------------------- o posto
 	/**
-	 * O POSTO: na frente, o pátio de asfalto e a cobertura (a laje fina sobre os pilares, com a faixa
-	 * funda nas duas cores da bandeira e o letreiro); debaixo dela, as ilhas de concreto, cada uma com o
+	 * OS ARRANJOS DO POSTO (a atualização de variação, frente 2P, 17/10/2026; o pedido do dono de 16/10/2026: "nunca ver a mesma situação,
+	 * cidade ou estrutura duas vezes andando mais de 10 km"; o estudo da repetição, ER §4 e §8: com os 4 arranjos de antes, o mesmo arranjo
+	 * aparecia 2,23 vezes por caminhada de 10 km). Oito arranjos: o CLASSICO (o de antes), a cobertura DE_LADO (funda, da frente para o fundo,
+	 * a loja no fundo do outro lado), a LOJA_NA_FRENTE (a loja e a cobertura lado a lado na beira, o pátio no fundo), DUAS_COBERTURAS (duas
+	 * pequenas na frente, a loja no fundo), o de CAMINHONEIRO (a cobertura alta das carretas, o pátio pintado, o restaurante comprido no fundo),
+	 * o PEQUENO (uma ilha só, a casinha do frentista, o chão de terra), o INTEGRADO (a cobertura colada na frente da loja: um teto só) e o
+	 * SOBRADO (a casa do dono em cima da loja, às vezes a oficina do lado). Os novos saem desenhados com a loja à esquerda e, em metade, no
+	 * espelho. O lugar, o lote e a frente do posto não mudam (a PlantaDaRodovia e o estabelecimento solto são os de antes): só o desenho.
+	 * <p>
+	 * O arranjo sai da semente do prédio com o SAL_ARRANJO_DO_POSTO (canal 2040; o plano da variação, §9.4), fora do sorteio do desenho: o
+	 * CLASSICO é o desenho de antes, sorteio a sorteio, e na regra de antes (naRegraDeAntes, só as provas das digitais) todo posto é o
+	 * CLASSICO: o mundo de antes. O lote menor que 18 × 16 (só nos testes sintéticos) fica no CLASSICO. ⚑ Os arranjos, as medidas e as
+	 * chances são proposta do agente.
+	 */
+	public enum Arranjo { CLASSICO, DE_LADO, LOJA_NA_FRENTE, DUAS_COBERTURAS, CAMINHONEIRO, PEQUENO, INTEGRADO, SOBRADO }
+
+	/** O sal do arranjo do posto (o plano da variação, §9.4: de 2040 a 2059 os canais do arranjo). */
+	public static final long SAL_ARRANJO_DO_POSTO = 0x9057_0A22_A410_2040L;
+	static final long C_ARRANJO = 2040;
+	/** Os canais do arranjo (o teste: nenhum repetido nem de outra tabela). */
+	public static final long[][] CANAIS = {{SAL_ARRANJO_DO_POSTO, C_ARRANJO}};
+	/** Os pesos dos arranjos, na ordem do enum (o CLASSICO tem 4 caras: a loja de um lado ou do outro, com ou sem a oficina). */
+	static final double[] PESOS_DOS_ARRANJOS = {16, 12, 12, 12, 12, 12, 12, 12};
+	/** O lote mínimo dos arranjos novos (na fachada × de fundo, no desenho). */
+	static final int MENOR_LARGURA = 18;
+	static final int MENOR_FUNDO = 16;
+	private static final ThreadLocal<Boolean> ANTES = ThreadLocal.withInitial(() -> false);
+
+	/** O arranjo do posto (o desenho de frente para o norte: a largura na fachada e o fundo). */
+	static Arranjo arranjo(long semente, int w, int d) {
+		if (ANTES.get() || w < MENOR_LARGURA || d < MENOR_FUNDO) {
+			return Arranjo.CLASSICO;
+		}
+		double total = 0;
+		for (double p : PESOS_DOS_ARRANJOS) {
+			total += p;
+		}
+		double u = dado(semente, C_ARRANJO) * total;
+		double soma = 0;
+		for (Arranjo a : Arranjo.values()) {
+			soma += PESOS_DOS_ARRANJOS[a.ordinal()];
+			if (u < soma) {
+				return a;
+			}
+		}
+		return Arranjo.SOBRADO;
+	}
+
+	/** O arranjo de um posto do mundo (o mesmo do desenho dele: o lote de frente para a rua). Para o medidor de repetição e as câmeras. */
+	public static Arranjo arranjoDoPosto(Predio p) {
+		boolean troca = p.frente() == Predio.Frente.LESTE || p.frente() == Predio.Frente.OESTE;
+		return arranjo(p.semente(), troca ? p.profundidade() : p.largura(), troca ? p.largura() : p.profundidade());
+	}
+
+	/**
+	 * A REGRA DE ANTES (só as provas das digitais: o plano da variação, §10): a conta roda com todo posto no CLASSICO, o desenho de antes.
+	 * Um ThreadLocal: só a linha que pediu a vê. Quem chama esquece os guardados que dependem do desenho do posto (os carros das bombas e as
+	 * pilhas de pneus do mod Carros) antes e depois.
+	 */
+	public static <T> T naRegraDeAntes(Supplier<T> conta) {
+		boolean antes = ANTES.get();
+		ANTES.set(true);
+		try {
+			return conta.get();
+		} finally {
+			ANTES.set(antes);
+		}
+	}
+
+	/** O dado de 0 a 1 do prédio (a semente dele) e do canal, com o SAL_ARRANJO_DO_POSTO. */
+	static double dado(long semente, long canal) {
+		long h = Povoados.mistura(semente ^ SAL_ARRANJO_DO_POSTO ^ Povoados.mistura(canal * 0xC2B2AE3D27D4EB4FL));
+		return (h >>> 11) * 0x1.0p-53;
+	}
+
+	/** O POSTO: o arranjo pela semente; o CLASSICO é o de antes. */
+	private static Desenho posto(int w, int d, double estado, long semente, SplittableRandom r) {
+		Arranjo a = arranjo(semente, w, d);
+		if (a == Arranjo.CLASSICO) {
+			return postoClassico(w, d, estado, r);
+		}
+		Peca cor = corDePainel(r);
+		Peca cor2 = r.nextBoolean() ? Peca.PAINEL_BRANCO : outraCor(r, cor);
+		Volume v = new Volume(w, 10, d);
+		switch (a) {
+			case DE_LADO -> postoDeLado(v, w, d, cor, cor2, estado, r);
+			case LOJA_NA_FRENTE -> postoComALojaNaFrente(v, w, d, cor, cor2, estado, r);
+			case DUAS_COBERTURAS -> postoComDuasCoberturas(v, w, d, cor, cor2, estado, r);
+			case CAMINHONEIRO -> postoDeCaminhoneiro(v, w, d, cor, cor2, estado, r);
+			case PEQUENO -> postoPequeno(v, w, d, cor, cor2, estado, r);
+			case INTEGRADO -> postoIntegrado(v, w, d, cor, cor2, estado, r);
+			default -> postoSobrado(v, w, d, cor, cor2, estado, r);
+		}
+		return new Desenho(r.nextBoolean() ? espelhado(v) : v, true);
+	}
+
+	/** A cobertura DE LADO: funda, da frente para o fundo, à direita; a loja no fundo da esquerda; o totem na frente da loja. */
+	private static void postoDeLado(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 2, 0.07, r);
+		int cw = w < 21 ? 7 : 9 + 2 * r.nextInt(2);
+		int cx1 = w - 2;
+		int cx0 = cx1 - cw + 1;
+		int cz1 = d - 3 - r.nextInt(2);
+		cobertura(v, cx0, 2, cx1, cz1, 5, true, 4, cor, cor2, true, r);
+		int sw = Math.min(w - cw - 4, 7 + r.nextInt(4));
+		int sd = Math.min(7, Math.max(5, d - 10));
+		loja(v, 1, d - 1 - sd, sw, d - 2, 1, cor, cor2, estado, r);
+		tambores(v, sw + 1, d - 1 - sd, d - 2, 0.35, r);
+		totem(v, 1, 5, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/** A LOJA NA FRENTE: a loja na beira, à esquerda, e a cobertura do lado; no fundo, o pátio com os tambores e os pneus. */
+	private static void postoComALojaNaFrente(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 3, 0.10, r);
+		int sw = Math.min(w / 2 - 1, 8 + r.nextInt(3));
+		int sz0 = 2;
+		int sz1 = sz0 + 5 + r.nextInt(2);
+		loja(v, 1, sz0, sw, sz1, 1, cor, cor2, estado, r);
+		cobertura(v, sw + 3, 2, w - 2, 2 + 5 + r.nextInt(3), 5, true, 4, cor, cor2, true, r);
+		// o pátio do fundo: os tambores encostados no muro e as pilhas de pneus
+		for (int x = 1; x < w - 1; x++) {
+			if (r.nextDouble() < 0.12) {
+				v.porSeVazio(x, 1, d - 2, Peca.TAMBOR);
+			}
+		}
+		for (int k = 0; k < 1 + r.nextInt(2); k++) {
+			int x = 2 + r.nextInt(Math.max(1, w - 4));
+			int z = sz1 + 2 + r.nextInt(Math.max(1, d - sz1 - 4));
+			for (int y = 1; y <= 1 + r.nextInt(2); y++) {
+				v.porSeVazio(x, y, z, Peca.PNEUS);
+			}
+		}
+		totem(v, w - 2, 5, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/** DUAS COBERTURAS pequenas na frente, com o totem no meio; a loja no fundo da esquerda. */
+	private static void postoComDuasCoberturas(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 2, 0.07, r);
+		int vao = 2 + r.nextInt(2);
+		int cw = Math.min(9, (w - 4 - vao) / 2);
+		int a0 = (w - 2 * cw - vao) / 2;
+		int b0 = a0 + cw + vao;
+		cobertura(v, a0, 2, a0 + cw - 1, 2 + 4 + r.nextInt(3), 5, true, 4, cor, cor2, true, r);
+		cobertura(v, b0, 2, b0 + cw - 1, 2 + 4 + r.nextInt(3), 5, true, 4, cor, cor2, true, r);
+		int sw = Math.min(w - 4, 7 + r.nextInt(4));
+		int sd = Math.min(6, Math.max(5, d - 11));
+		loja(v, 1, d - 1 - sd, sw, d - 2, 1, cor, cor2, estado, r);
+		tambores(v, sw + 1, d - 1 - sd, d - 2, 0.35, r);
+		totem(v, a0 + cw + vao / 2, 5, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/**
+	 * O de CAMINHONEIRO: a cobertura alta (o teto no 7) à direita, as ilhas largas das carretas; o pátio de asfalto pintado à esquerda; no
+	 * fundo, o restaurante comprido e baixo; o totem alto.
+	 */
+	private static void postoDeCaminhoneiro(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				v.por(x, 0, z, z >= d - 1 || r.nextDouble() < 0.04 ? Peca.CHAO : Peca.ASFALTO);
+			}
+		}
+		int cw = w >= 24 ? 11 : 9;
+		int cx1 = w - 2;
+		int cx0 = cx1 - cw + 1;
+		cobertura(v, cx0, 2, cx1, Math.min(d - 5, 2 + 9 + r.nextInt(3)), 7, true, 5, cor, cor2, true, r);
+		// as faixas das vagas das carretas, apagadas aqui e ali
+		int sd = 6;
+		for (int x = 2; x < cx0 - 2; x += 4) {
+			for (int z = 3; z < d - 2 - sd; z++) {
+				if (r.nextDouble() < 0.8) {
+					v.por(x, 0, z, Peca.VAGA, N);
+				}
+			}
+		}
+		int sw = Math.min(cx0 - 2, 10 + r.nextInt(4));
+		loja(v, 1, d - 1 - sd, sw, d - 2, 1, cor, cor2, estado, r);
+		for (int k = 0; k < 1 + r.nextInt(3); k++) {
+			v.porSeVazio(sw + 1, 1, d - 2 - k, Peca.TAMBOR);
+		}
+		totem(v, 1, 7, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/** O PEQUENO: uma ilha só debaixo da cobertura curta, a casinha do frentista, o chão de terra; o totem no poste. */
+	private static void postoPequeno(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 3, 0.45, r);
+		int cw = 5 + r.nextInt(2);
+		int cx1 = w - 3 - r.nextInt(3);
+		int cx0 = cx1 - cw + 1;
+		cobertura(v, cx0, 2, cx1, 6, 5, true, 4, cor, cor2, true, r);
+		int sw = 5 + r.nextInt(2);
+		int sx0 = 1 + r.nextInt(2);
+		int sz0 = 3;
+		loja(v, sx0, sz0, sx0 + sw - 1, sz0 + 3 + r.nextInt(2), 1, cor, cor2, estado, r);
+		if (r.nextDouble() < 0.6) {
+			v.porSeVazio(sx0 + sw, 1, sz0 + 1, Peca.TAMBOR);
+		}
+		for (int y = 1; y <= 1 + r.nextInt(2); y++) {
+			v.porSeVazio(sx0 + sw + 2, y, sz0 + 6, Peca.PNEUS);
+		}
+		totem(v, cx1, 5, cor, cor2);
+		if (r.nextDouble() < 0.3) {
+			muroDoFundo(v, w, d, r);
+		}
+	}
+
+	/** O INTEGRADO: a loja no fundo da esquerda, e a cobertura colada na frente dela (um teto só da beira até a vitrine). */
+	private static void postoIntegrado(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 2, 0.07, r);
+		int sw = Math.min(w - 7, 9 + r.nextInt(4));
+		int sd = Math.min(7, Math.max(5, d - 11));
+		int sz0 = d - 1 - sd;
+		loja(v, 1, sz0, sw, d - 2, 1, cor, cor2, estado, r);
+		cobertura(v, 1, 2, Math.min(w - 2, sw + 3 + r.nextInt(3)), sz0 - 1, 5, true, 4, cor, cor2, true, r);
+		tambores(v, sw + 1, sz0, d - 2, 0.35, r);
+		totem(v, w - 2, 5, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/** O SOBRADO: a cobertura na frente, a loja de dois andares no fundo da esquerda (a casa do dono em cima) e, às vezes, a oficina. */
+	private static void postoSobrado(Volume v, int w, int d, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		chaoDoPosto(v, w, d, 2, 0.07, r);
+		int sw = Math.min(w - 9, 8 + r.nextInt(4));
+		int sd = Math.min(7, Math.max(6, d - 11));
+		int sz0 = d - 1 - sd;
+		int cw = Math.min(w - 4, 10 + 2 * r.nextInt(2));
+		int cx0 = (w - cw) / 2;
+		cobertura(v, cx0, 2, cx0 + cw - 1, Math.max(6, Math.min(9, sz0 - 3)), 5, true, 4, cor, cor2, true, r);
+		loja(v, 1, sz0, sw, d - 2, 2, cor, cor2, estado, r);
+		int livre = w - sw - 3;
+		if (livre >= 6 && r.nextDouble() < 0.5) {
+			oficina(v, w - 1 - Math.min(8, livre), sz0, w - 2, d - 2, sd, r);
+		} else {
+			tambores(v, sw + 1, sz0, d - 2, 0.35, r);
+		}
+		totem(v, w - 2, 5, cor, cor2);
+		muroDoFundo(v, w, d, r);
+	}
+
+	/** O chão do posto: o asfalto, com o chão de terra nas 'fundo' últimas fileiras e, aqui e ali, na chance 'terra'. */
+	private static void chaoDoPosto(Volume v, int w, int d, int fundo, double terra, SplittableRandom r) {
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				v.por(x, 0, z, z >= d - fundo || r.nextDouble() < terra ? Peca.CHAO : Peca.ASFALTO);
+			}
+		}
+	}
+
+	/**
+	 * A COBERTURA de (cx0, cz0) a (cx1, cz1): o concreto no chão; as ilhas (emZ: da frente para o fundo; senão, ao longo da rua) a cada
+	 * 'passo', centradas; o pilar no meio de cada ilha (dois na ilha comprida); as bombas nas pontas (algumas levaram; com 'garante', a
+	 * primeira fica); a laje no alto 'alto' com a faixa da bandeira e o letreiro na frente (às vezes também atrás).
+	 */
+	private static void cobertura(Volume v, int cx0, int cz0, int cx1, int cz1, int alto, boolean emZ, int passo, Peca cor, Peca cor2,
+			boolean garante, SplittableRandom r) {
+		for (int x = cx0; x <= cx1; x++) {
+			for (int z = cz0; z <= cz1; z++) {
+				v.por(x, 0, z, Peca.CONCRETO);
+			}
+		}
+		int a0 = emZ ? cx0 : cz0;
+		int a1 = emZ ? cx1 : cz1;
+		int b0 = emZ ? cz0 : cx0;
+		int b1 = emZ ? cz1 : cx1;
+		int ultima = a0 + 2;
+		while (ultima + passo <= a1 - 2) {
+			ultima += passo;
+		}
+		int desvio = Math.max(0, (a1 - 2 - ultima) / 2);
+		boolean primeira = true;
+		for (int a = a0 + 2 + desvio; a <= a1 - 2; a += passo) {
+			int[] pilares = b1 - b0 >= 10 ? new int[] {b0 + 3, b1 - 3} : new int[] {(b0 + b1) / 2};
+			for (int b = b0 + 1; b <= b1 - 1; b++) {
+				v.por(emZ ? a : b, 1, emZ ? b : a, Peca.CONCRETO);
+			}
+			for (int b : pilares) {
+				for (int y = 2; y < alto; y++) {
+					v.por(emZ ? a : b, y, emZ ? b : a, Peca.PILAR);
+				}
+			}
+			for (int b : new int[] {b0 + 1, b1 - 1}) {
+				boolean pilar = false;
+				for (int pb : pilares) {
+					pilar |= pb == b;
+				}
+				if (!pilar && (primeira && garante || r.nextDouble() < 0.85)) {
+					int rumo = emZ ? (r.nextBoolean() ? L : O) : (r.nextBoolean() ? N : S);
+					v.por(emZ ? a : b, 2, emZ ? b : a, Peca.BOMBA_BAIXO, rumo);
+					v.por(emZ ? a : b, 3, emZ ? b : a, Peca.BOMBA_CIMA, rumo);
+					primeira = false;
+				}
+			}
+		}
+		for (int x = cx0; x <= cx1; x++) {
+			for (int z = cz0; z <= cz1; z++) {
+				boolean borda = x == cx0 || x == cx1 || z == cz0 || z == cz1;
+				v.por(x, alto, z, borda ? cor : Peca.LAJE);
+				if (borda) {
+					v.por(x, alto + 1, z, cor2);
+				}
+			}
+		}
+		v.por((cx0 + cx1) / 2, alto + 1, cz0, Peca.LETREIRO_POSTO, N);
+		if (r.nextBoolean()) {
+			v.por((cx0 + cx1) / 2, alto + 1, cz1, Peca.LETREIRO_POSTO, S);
+		}
+	}
+
+	/**
+	 * A LOJA de conveniência de (sx0, sz0) a (sx1, sz1), de frente para a rua (a vitrine em sz0), com 1 ou 2 andares (o de cima, a casa
+	 * do dono: as janelas e a escada), a faixa da bandeira e o letreiro em cima da porta, a porta do lado e o ar-condicionado na laje.
+	 */
+	private static void loja(Volume v, int sx0, int sz0, int sx1, int sz1, int andares, Peca cor, Peca cor2, double estado, SplittableRandom r) {
+		int topo = andares * A;
+		Arquiteto.corpo(v, sx0, sz0, sx1, sz1, topo, false);
+		if (andares >= 2) {
+			Arquiteto.laje(v, sx0, sz0, sx1, sz1, A, null);
+			Arquiteto.janelas(v, r, sx0, sz0, sx1, sz1, andares, r.nextInt(3), estado);
+		}
+		Arquiteto.lajeComMureta(v, sx0, sz0, sx1, sz1, topo, r);
+		int porta = (sx0 + sx1) / 2;
+		vitrine(v, sx0 + 1, sx1 - 1, sz0, porta, porta + 1, false, estado, r);
+		for (int x = sx0; x <= sx1; x++) {
+			v.por(x, A, sz0, cor);
+			if (andares == 1) {
+				v.por(x, A + 1, sz0, cor2);
+			}
+		}
+		v.por(porta, A, sz0, Peca.LETREIRO_LOJA, N);
+		v.por(sx1, 1, sz1 - 1, Peca.AR);
+		v.por(sx1, 2, sz1 - 1, Peca.AR);
+		if (andares >= 2) {
+			// ao longo do fundo (a loja do posto é rasa para a escada de frente para o fundo), encostada na parede cheia (sem a janela atrás dos
+			// degraus: o degrau só se apoia na parede)
+			Arquiteto.escadaria(v, sx0 + 1, sz1 - 1, 1, 0, 0, -1, 1);
+			for (int x = sx0 + 1; x <= sx0 + A; x++) {
+				for (int y = 1; y < A; y++) {
+					v.por(x, y, sz1, Peca.PAREDE);
+				}
+			}
+		}
+		if (r.nextDouble() < 0.6 && sx1 - sx0 >= 3) {
+			v.porSeVazio(sx0 + 1 + r.nextInt(Math.max(1, sx1 - sx0 - 2)), topo + 1, sz1 - 1, Peca.AR_CONDICIONADO);
+		}
+	}
+
+	/** A OFICINA aberta de (ox0, oz0) a (ox1, oz1): o concreto, as paredes dos lados e do fundo, a chapa no teto, às vezes o portão, os pneus. */
+	private static void oficina(Volume v, int ox0, int oz0, int ox1, int oz1, int fundo, SplittableRandom r) {
+		for (int x = ox0; x <= ox1; x++) {
+			for (int z = oz0; z <= oz1; z++) {
+				v.por(x, 0, z, Peca.CONCRETO);
+				if (x == ox0 || x == ox1 || z == oz1) {
+					for (int y = 1; y <= 3; y++) {
+						v.por(x, y, z, Peca.PAREDE);
+					}
+				}
+				v.por(x, 4, z, Peca.CHAPA);
+			}
+		}
+		if (r.nextBoolean()) {
+			for (int x = ox0 + 1; x < ox1; x++) {
+				v.por(x, 3, oz0, Peca.PORTAO, L);
+			}
+		}
+		int ow = ox1 - ox0 + 1;
+		for (int k = 0; k < 1 + r.nextInt(3); k++) {
+			int x = ox0 + 1 + r.nextInt(Math.max(1, ow - 2));
+			int z = oz0 + 1 + r.nextInt(Math.max(1, fundo - 2));
+			for (int y = 1; y <= 1 + r.nextInt(2); y++) {
+				v.porSeVazio(x, y, z, Peca.PNEUS);
+			}
+		}
+	}
+
+	/** O TOTEM na beira da estrada, em tx: o pilar até 'alto' − 1, a placa nas cores da bandeira e o letreiro (o de antes, com o alto 5). */
+	private static void totem(Volume v, int tx, int alto, Peca cor, Peca cor2) {
+		for (int y = 1; y < alto; y++) {
+			v.por(tx, y, 0, Peca.PILAR);
+		}
+		for (int z = 0; z <= 1; z++) {
+			v.por(tx, alto, z, cor);
+			v.por(tx, alto + 1, z, cor);
+			v.por(tx, alto + 2, z, cor2);
+		}
+		v.por(tx, alto + 1, 0, Peca.LETREIRO_POSTO, L);
+	}
+
+	/** Os tambores na coluna x, de z0 a z1, na chance dada. */
+	private static void tambores(Volume v, int x, int z0, int z1, double chance, SplittableRandom r) {
+		for (int z = z0; z <= z1; z++) {
+			if (r.nextDouble() < chance) {
+				v.porSeVazio(x, 1, z, Peca.TAMBOR);
+			}
+		}
+	}
+
+	/** O muro baixo do fundo, com falhas. */
+	private static void muroDoFundo(Volume v, int w, int d, SplittableRandom r) {
+		for (int x = 0; x < w; x++) {
+			if (r.nextDouble() < 0.6) {
+				v.porSeVazio(x, 1, d - 1, Peca.BASE);
+			}
+		}
+	}
+
+	/** O desenho no espelho (a esquerda vira a direita): o leste e o oeste trocam nos rumos, nas escadas e nas telhas. */
+	static Volume espelhado(Volume v) {
+		Volume e = new Volume(v.largura, v.altura, v.profundidade);
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					Peca p = switch (v.em(x, y, z)) {
+						case ESCADA_L -> Peca.ESCADA_O;
+						case ESCADA_O -> Peca.ESCADA_L;
+						case TELHA_L -> Peca.TELHA_O;
+						case TELHA_O -> Peca.TELHA_L;
+						default -> v.em(x, y, z);
+					};
+					int rumo = v.rumo(x, y, z);
+					e.por(v.largura - 1 - x, y, z, p, rumo == L ? O : rumo == O ? L : rumo);
+				}
+			}
+		}
+		return e;
+	}
+
+	/**
+	 * O POSTO CLÁSSICO (o de antes da atualização de variação, sorteio a sorteio): na frente, o pátio de asfalto e a cobertura (a laje fina
+	 * sobre os pilares, com a faixa funda nas duas cores da bandeira e o letreiro); debaixo dela, as ilhas de concreto, cada uma com o
 	 * pilar e as bombas nas pontas (algumas levaram). No fundo, a loja de conveniência e, às vezes, a
 	 * oficina aberta com os pneus. Na beira da estrada, o totem com o letreiro.
 	 */
-	private static Desenho posto(int w, int d, double estado, SplittableRandom r) {
+	private static Desenho postoClassico(int w, int d, double estado, SplittableRandom r) {
 		Peca cor = corDePainel(r);
 		Peca cor2 = r.nextBoolean() ? Peca.PAINEL_BRANCO : outraCor(r, cor);
 		Volume v = new Volume(w, 10, d);
