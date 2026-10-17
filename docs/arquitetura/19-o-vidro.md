@@ -101,6 +101,12 @@ mesma pasta. **Tudo aqui é proposta do agente**, salvo o que está entre aspas;
   lado da vidraça também não.
 - **O vidro claro na fachada fumê:** a peça quebrada sem vidro inteiro a até 3 em volta sai no comum (raro: 1,6% dos quebrados das torres
   só de fumê).
+- **Os cacos na emenda** (a revisão da frente, 17/10/2026; a conferir na foto): o estilhaçado desenha os cacos nas quatro bordas, mas na
+  janela de 1 × 2 da casa e na pele de vidro a borda de cima ou de baixo é a emenda com o vidro vizinho, sem caixilho no desenho; com o
+  vizinho vazio ou também estilhaçado, os cacos dela ficam como uma faixa no meio do vão. Se a foto incomodar: a emenda (o corte, §6.1)
+  ou o estilhaçado só com os cacos das bordas que têm parede.
+- **O golpe sempre no meio:** o `/dd vidro ir` mira o meio do bloco, então o `golpe mira` logo depois acerta o ponto 4; o roteiro gira a
+  câmera 7 graus (`tp @s ~ ~ ~ ~7 ~-7`) para o golpe fora do meio.
 
 ## O que ficou fora (o corte do plano, §6.1)
 A opção B (menos janela vazia: a pergunta 11 ao dono), a emenda das janelas de 1 × 2 e 2 × 2 (os 8 pontos de borda e de canto), a fileira

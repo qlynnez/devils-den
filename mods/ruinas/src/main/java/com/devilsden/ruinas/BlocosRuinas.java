@@ -90,6 +90,10 @@ import net.minecraft.world.level.material.MapColor;
  *
  * O BICICLETÁRIO das vilas (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades
  * menores"): o arco de ferro em U invertido, inteiro, torto ou caído, com a ferrugem de 1 a 3.
+ *
+ * A VIDRAÇA (a atualização de variação, a frente 2G, 17/10/2026; o pedido do dono, item 4): a placa de 2 px que trinca, fura, parte ao
+ * meio ou estilhaça no ponto do golpe, no vidro comum e no fumê. As janelas dos prédios, da indústria, do metrô e do ponto de ônibus saem
+ * nela; o VIDRO QUEBRADO, o VIDRO SUJO e o VIDRO FUMÊ de cima ficaram registrados como os DE ANTES (docs/arquitetura/19-o-vidro.md).
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
