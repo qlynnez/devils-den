@@ -28,8 +28,11 @@ import com.devilsden.ruinas.povoado.Povoados;
  * dois pneus deitados no pátio.</li>
  * </ul>
  * Só onde cabe no desenho (Vagas.cabe: nada de pé nas células do carro, o chão inteiro). As peças da ficha dos carros da oficina (o
- * JuntoDosCarros.doCarro, com a roda que pode ficar de pé) não entram: as da oficina são estas (o Estacionar tira os carros dela da lista),
- * e desde a revisão (16/10/2026) também as do carro do meio-fio (o NaFrente da oficina: as rodas deitadas, pecasDaFrente).
+ * JuntoDosCarros.doCarro) não entram: as da oficina são estas (o Estacionar tira os carros dela da lista), e desde a revisão (16/10/2026)
+ * também as do carro do meio-fio (o NaFrente da oficina: as rodas deitadas, pecasDaFrente).
+ * <p>
+ * Desde a atualização de variação (17/10/2026, a frente 1V; o plano §5.2 C): o MOTOR tirado no chão, junto de um dos carros (MOTOR, das
+ * oficinas), e as ENGRENAGENS do câmbio (ENGRENAGENS), num sorteio à parte (as peças de antes da oficina saem iguais).
  */
 public final class NaOficina {
 	private static final Map<Long, List<Carro>> GUARDADOS = new ConcurrentHashMap<>();
@@ -42,6 +45,9 @@ public final class NaOficina {
 	static final double SEM_RODAS_NO_ELEVADOR = 0.65;
 	static final double SEM_RODAS_NO_PATIO = 0.5;
 	static final double CAPO = 0.4;
+	/** O motor tirado e as engrenagens, por oficina (a atualização de variação, 17/10/2026; proposta do agente). */
+	static final double MOTOR = 0.3;
+	static final double ENGRENAGENS = 0.4;
 	private static final TipoDeCarro[] TIPOS = {TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.PICAPE, TipoDeCarro.VAN};
 
 	private NaOficina() {
@@ -277,6 +283,46 @@ public final class NaOficina {
 			for (int i = 0; i < Math.min(3, patio.size()); i++) {
 				int[] c = patio.get((k * 3 + i) % patio.size());
 				lugares.add(peca(TipoDeCarro.PECA_RODA_DE_CARRO, p.x0() + c[0] + 0.5, p.z0() + c[1] + 0.5, chao, giro, 90, 0, 2, 0, 0, s));
+			}
+			pecas.add(new JuntoDosCarros.Solta(lugares));
+		}
+		pecas.addAll(pecasNovas(p, carros, chao));
+		return pecas;
+	}
+
+	/**
+	 * O MOTOR TIRADO e as ENGRENAGENS da oficina (a atualização de variação, 17/10/2026; o plano §5.2 C: o motor em 30% das oficinas, as
+	 * engrenagens em 40%), no chão junto de um dos carros (o do fosso ou o do elevador: dos lados dele, na frente ou atrás), cada um com os lugares
+	 * de reserva; num sorteio à parte (as peças de antes da oficina não mudam).
+	 */
+	static List<JuntoDosCarros.Solta> pecasNovas(Predio p, List<Carro> carros, double chao) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ JuntoDosCarros.SAL_DAS_PECAS_NOVAS ^ 0x0F1C1AL));
+		boolean motor = r.nextDouble() < MOTOR;
+		boolean engrenagens = r.nextDouble() < ENGRENAGENS;
+		List<JuntoDosCarros.Solta> pecas = new ArrayList<>();
+		if (carros.isEmpty()) {
+			return pecas;
+		}
+		double[][] lados = {{1.6, 1.7}, {-1.6, 1.7}, {1.6, -1.7}, {-1.6, -1.7}, {0, 1.8}, {0, -1.8}, {3.0, 0}, {-3.0, 0}};
+		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.PECA_MOTOR, TipoDeCarro.PECA_ENGRENAGENS}) {
+			boolean vai = t == TipoDeCarro.PECA_MOTOR ? motor : engrenagens;
+			Carro c = carros.get(r.nextInt(carros.size()));
+			int comeco = r.nextInt(lados.length);
+			float rumo = c.rumo() + (float) ((r.nextDouble() - 0.5) * 60);
+			long s = r.nextLong();
+			if (!vai) {
+				continue;
+			}
+			double ra = Math.toRadians(c.rumo());
+			double fx = -Math.sin(ra);
+			double fz = Math.cos(ra);
+			double dx = -Math.cos(ra);
+			double dz = -Math.sin(ra);
+			List<Carro> lugares = new ArrayList<>();
+			for (int i = 0; i < lados.length; i++) {
+				double[] l = lados[(comeco + i) % lados.length];
+				double ao = l[0] * (c.tipo().comprimento / 64.0);
+				lugares.add(peca(t, c.x() + fx * ao + dx * l[1], c.z() + fz * ao + dz * l[1], chao, rumo, 0, 0, 1 + (int) (s & 1), 0, 0, s));
 			}
 			pecas.add(new JuntoDosCarros.Solta(lugares));
 		}

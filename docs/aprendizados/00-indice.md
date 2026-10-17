@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **32 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **33 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -48,6 +48,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-face-paralela-pega-a-luz-do-vizinho]] | sem a oclusão de ambiente, a face paralela ao lado do bloco que fica no lado ou além dele (e toda face paralela, se a colisão é o cubo cheio) pega a luz do vizinho: vizinho opaco, face preta; incline a face de lado 1/128 px, com a aresta para dentro (para fora abre fresta), e ela pega a luz do próprio bloco; antes, meça se a peça escura não é a textura | FORTE | jogo |
 | [[a-feature-do-vizinho-escreve-no-chao-de-antes]] | a feature que passa para o chunk vizinho escreve depois da obra do último passo quando o vizinho é decorado depois, e pelo heightmap da geração (o chão de antes da obra): o escombro fica voando; reserve o terreno da obra pela conta e a feature que encosta não nasce inteira | FORTE | jogo |
 | [[a-semente-no-double-perde-os-bits]] | a semente de 64 bits posta num double[] volta outra (o double guarda 53): compare como double ou guarde o objeto, e a busca por chave com plano B tem um teste que falha quando o plano B roda | FORTE | jogo |
+| [[o-acessorio-e-a-cadeia-de-grupos]] | no lab/, o acessório é o grupo extra_ e tudo debaixo dele (os subgrupos do modelo embutido): "é acessório?" se pergunta pela cadeia de pais do grupo do cubo, e a ficha do tipo com acessório novo só pode mudar nos .extras e nos trechos com o bit | FORTE | arte |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -90,6 +91,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "uma face do modelo saiu preta (escura) no jogo" / "o modelo feito em código passa do bloco" / "um prop (veículo) em bloco maior que o bloco" / "é buraco ou é luz?" / "é luz ou é a textura escura?" / "vou deslocar um vértice de leve" | [[a-face-paralela-pega-a-luz-do-vizinho]] |
 | "tem cascalho (pedra, lama) voando em cima da rua (dentro do prédio)" / "o chão da obra ficou acima da conta" / "o mundo muda com a ordem dos chunks" / "vamos pôr uma feature nova no terreno" | [[a-feature-do-vizinho-escreve-no-chao-de-antes]] |
 | "guardo a semente (a chave) no double[] do candidato" / "o trecho (a cidade) não foi achado pela semente" / "a junção ficou na altura do chão, não na da rodovia" | [[a-semente-no-double-perde-os-bits]] |
+| "embuti a bicicleta (a moto, outro modelo) num acessório do carro" / "o teto afundado (o afunda da ficha) mudou sem eu mexer no teto" / "o acessório amassou junto com a lataria" | [[o-acessorio-e-a-cadeia-de-grupos]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

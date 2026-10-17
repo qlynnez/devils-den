@@ -1,6 +1,8 @@
 package com.devilsden.carros;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -10,7 +12,9 @@ import com.devilsden.carros.bloco.ParteDoCarro;
 import com.devilsden.ruinas.BlocosDaPolicia;
 import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.BlocosDaLogistica;
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PontosDeColeta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -55,10 +59,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Desde 16/10/2026, AS PEÇAS SOLTAS (JuntoDosCarros: a roda, a porta, o capô, o para-choque e as miudezas junto dos carros, o pneu do
  * acostamento e as pilhas de pneus dos postos), depois de todos os veículos do chunk: cada uma de um chunk só, no chão de um topo só, nas
  * células livres. Os carros não mudam (as peças são acréscimo).
+ * Desde a atualização de variação (17/10/2026, a frente 1V; o plano da variação §5.2): o DECORADOR (Variacoes.aplicar: a bagagem no teto, a
+ * bicicleta em cima, a moto na caçamba, o baú de entrega) na Frota, na rotatória e nas vagas, depois de elas saírem como antes; o CAMINHÃO DE
+ * LIXO (NaColeta) no meio-fio das ruas de comércio; o FILTRO ÚNICO DA COLETA (a crítica do plano, ponto 8: todo veículo de antes cuja pegada
+ * encosta numa lixeira ou caçamba do PontosDeColeta sai, junto do filtro da queda); o que caiu dos virados (Variacoes.caidos) com as peças; e a
+ * CARGA espalhada (Carga: as malas, os tambores e os pallets) no passo dos miúdos, por último.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
-	/** Os veículos de antes do chunk (os carros e as paleteiras), já sem os que a queda na metrópole engole. */
-	public record DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras) {
+	/**
+	 * Os veículos de antes do chunk (os carros e as paleteiras), já sem os que a queda na metrópole e a coleta engolem; e, desde a atualização
+	 * de variação (17/10/2026), os que têm uma VARIAÇÃO (os decorados da Frota, da rotatória e das vagas com a variação, e os caminhões de lixo):
+	 * a carga deles (Carga) e o que caiu (Variacoes.caidos) saem daqui; a decoração lê as manchas pela Carga.
+	 */
+	public record DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras, List<Carro> comVariacao) {
 	}
 
 	/**
@@ -70,9 +83,20 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 	 * e o filtro podia sair daqui com ele verde).
 	 */
 	public static DeAntes veiculosDoChunk(Rodovias rodovias, int x0, int z0, QuedasNaMetropole.NoChunk metropole) {
-		List<Carro> carros = new ArrayList<>(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		return veiculosDoChunk(rodovias, x0, z0, metropole, true);
+	}
+
+	/**
+	 * O mesmo; 'coleta': com o filtro da coleta (as provas dos testes tiram: o desvio dos pontos de coleta é a costura com a frente do lixo, e
+	 * a prova de que o resto não mudou não pode depender dela).
+	 */
+	static DeAntes veiculosDoChunk(Rodovias rodovias, int x0, int z0, QuedasNaMetropole.NoChunk metropole, boolean coleta) {
+		// a Frota, a rotatória e as vagas saem como antes e passam pelo decorador das variações (a atualização de variação, 17/10/2026); os
+		// outros lugares (a frente dos prédios, a oficina, o presídio, os bloqueios) não passam
+		Set<Carro> doDecorador = Collections.newSetFromMap(new IdentityHashMap<>());
+		List<Carro> carros = new ArrayList<>(decorar(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15), doDecorador));
 		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
-		carros.addAll(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		carros.addAll(decorar(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15), doDecorador));
 		// as viaturas e a fila dos bloqueios policiais (M4A3): passam pelo filtro único da queda, como os outros
 		carros.addAll(NoBloqueio.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// as paleteiras (o ajuste do M4A1): as dos terminais de carga e, no laço dos prédios, as dos mercados
@@ -81,7 +105,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		for (Planta planta : rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15)) {
 			for (Predio p : planta.predios()) {
 				if (Vagas.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
-					carros.addAll(Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes())));
+					carros.addAll(decorar(Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes())), doDecorador));
 				}
 				// o veículo na frente do prédio (a viatura na delegacia...): no meio-fio, a até 12 blocos da fachada
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
@@ -111,6 +135,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 			}
 		}
+		// o caminhão de lixo no meio-fio das ruas de comércio (a atualização de variação, 17/10/2026): passa pelos filtros, como os outros
+		carros.addAll(NaColeta.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
 		// num jogado. Sem a queda perto, nada muda
@@ -118,7 +144,50 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			carros.removeIf(metropole::engole);
 			paleteiras.removeIf(p -> metropole.engole(p.carro()));
 		}
-		return new DeAntes(carros, paleteiras);
+		// o FILTRO ÚNICO DA COLETA (a atualização de variação, 17/10/2026; a crítica do plano, ponto 8): todo veículo de antes (a Frota com as
+		// motos e as bicicletas da calçada, a rotatória, as vagas, a frente dos prédios, a oficina, o presídio, os bloqueios, as paleteiras)
+		// cuja pegada encosta numa lixeira ou numa caçamba do PontosDeColeta (da frente do lixo) sai. Sem pontos perto, nada muda
+		Set<Long> daColeta = coleta ? colunasDaColeta(rodovias, x0, z0) : Set.of();
+		if (!daColeta.isEmpty()) {
+			carros.removeIf(c -> encostaNaColeta(c, daColeta));
+			paleteiras.removeIf(p -> encostaNaColeta(p.carro(), daColeta));
+		}
+		List<Carro> comVariacao = new ArrayList<>();
+		for (Carro c : carros) {
+			if (c.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO || doDecorador.contains(c) && Variacoes.escolha(c) != null) {
+				comVariacao.add(c);
+			}
+		}
+		return new DeAntes(carros, paleteiras, comVariacao);
+	}
+
+	/** Os carros decorados (Variacoes.aplicar), guardados no conjunto dos que passaram pelo decorador (pela identidade). */
+	private static List<Carro> decorar(List<Carro> deAntes, Set<Carro> doDecorador) {
+		List<Carro> decorados = Variacoes.aplicar(deAntes);
+		doDecorador.addAll(decorados);
+		return decorados;
+	}
+
+	/** A chave da coluna (x, z) (os pontos de coleta e as pegadas). */
+	static long coluna(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/** As colunas dos pontos de coleta perto do chunk (a lixeira, a caçamba e o lado dela: NaColeta.colunas), ou vazio. */
+	static Set<Long> colunasDaColeta(Rodovias rodovias, int x0, int z0) {
+		int a = TipoDeCarro.ALCANCE + 1;
+		List<PontosDeColeta.Ponto> pontos = PontosDeColeta.perto(rodovias, x0 - a, z0 - a, x0 + 15 + a, z0 + 15 + a);
+		return pontos.isEmpty() ? Set.of() : NaColeta.colunas(pontos);
+	}
+
+	/** Alguma coluna da pegada do veículo é a de um ponto de coleta? */
+	static boolean encostaNaColeta(Carro c, Set<Long> colunas) {
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (colunas.contains(coluna(cel.x(), cel.z()))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	@Override
@@ -149,13 +218,26 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// os carros da oficina mecânica (16/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
 		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, NaOficina.foraDasOficinas(rodovias, x0, z0, carros));
 		pecasSoltas.addAll(NaOficina.pecasPerto(rodovias, x0, z0));
+		// o que caiu dos virados com a bicicleta em cima ou a moto na caçamba (a atualização de variação, 17/10/2026): a bicicleta e a moto
+		// deitadas do lado, postas como as peças
+		for (Carro c : deAntes.comVariacao()) {
+			pecasSoltas.addAll(Variacoes.caidos(c));
+		}
+		// a carga espalhada dos veículos com a variação (as malas, os tambores, os pallets: Carga), as do chunk; posta por último
+		List<Carga.Peca> carga = Carga.doChunk(deAntes.comVariacao(), x0, z0);
+		// a coleta (a crítica do plano, ponto 8): nenhuma peça nem carga numa coluna de lixeira ou de caçamba
+		Set<Long> daColeta = colunasDaColeta(rodovias, x0, z0);
+		if (!daColeta.isEmpty()) {
+			pecasSoltas = semAColeta(pecasSoltas, daColeta);
+			carga.removeIf(c -> daColeta.contains(coluna(c.x(), c.z())));
+		}
 		if (!metropole.planos().isEmpty()) {
 			// ⛑ 16/10/2026 (a revisão): todos os lugares, não só o sorteado (a reserva também não cai na faixa da queda); tirar a peça inteira
 			// num chunk só nunca a põe duas vezes (o noChunk para no primeiro lugar de outro chunk)
 			pecasSoltas.removeIf(p -> p.lugares().stream().anyMatch(metropole::engole));
 		}
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
-				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty()) {
+				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty() && carga.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -213,6 +295,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
 		fez |= queimar(level, avioes.queimar(), pos);
 		fez |= miudos(level, avioes.miudos(), pos);
+		fez |= carga(level, carga, pos);
 		fez |= quedas.montes(level, pos);
 		fez |= metropole.montes(level, pos);
 		return fez;
@@ -256,6 +339,46 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			fez = true;
 		}
 		return fez;
+	}
+
+	/**
+	 * A CARGA ESPALHADA dos veículos com a variação (a atualização de variação, 17/10/2026; Carga): a mala (o BlocoMiudo de hoje, na forma e na
+	 * cor sorteadas), o tambor e o pallet das Ruínas; como os miúdos, só onde a célula está livre (o ar, a planta: nunca um pedaço de veículo) e o
+	 * bloco de baixo tem a face de cima firme (nada flutua).
+	 */
+	private static boolean carga(WorldGenLevel level, List<Carga.Peca> pecas, BlockPos.MutableBlockPos pos) {
+		boolean fez = false;
+		for (Carga.Peca p : pecas) {
+			BlockState aqui = level.getBlockState(pos.set(p.x(), p.y(), p.z()));
+			if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE)) {
+				continue;
+			}
+			BlockState baixo = level.getBlockState(pos.set(p.x(), p.y() - 1, p.z()));
+			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+				continue;
+			}
+			BlockState estado = switch (p.bloco()) {
+				case MALA -> BlocosCarros.MALA.estado(p.forma(), p.cor(), p.rumo());
+				case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
+				case PALLET -> BlocosDaLogistica.PALLET.defaultBlockState();
+			};
+			level.setBlock(pos.set(p.x(), p.y(), p.z()), estado, 2);
+			fez = true;
+		}
+		return fez;
+	}
+
+	/** As peças sem os lugares que caem numa coluna de ponto de coleta (a peça sem nenhum lugar sai). */
+	static List<JuntoDosCarros.Solta> semAColeta(List<JuntoDosCarros.Solta> pecas, Set<Long> daColeta) {
+		List<JuntoDosCarros.Solta> saida = new ArrayList<>();
+		for (JuntoDosCarros.Solta s : pecas) {
+			List<Carro> lugares = new ArrayList<>(s.lugares());
+			lugares.removeIf(c -> encostaNaColeta(c, daColeta));
+			if (!lugares.isEmpty()) {
+				saida.add(lugares.size() == s.lugares().size() ? s : new JuntoDosCarros.Solta(List.copyOf(lugares)));
+			}
+		}
+		return saida;
 	}
 
 	/**

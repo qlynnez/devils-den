@@ -192,12 +192,31 @@ public final class Pinturas {
 		}
 		int extras = 0;
 		for (int i = 0; i < chances.length; i++) {
+			// os acessórios da atualização de variação (17/10/2026; a crítica do plano, ponto 3) não gastam o sorteio: a chance deles é 0 e
+			// quem os liga é o Variacoes; um dado a mais andaria os dados do NaIndustria.deServico (a ferrugem, o vidro, as rodas, a semente)
+			if (t.daVariacao(i)) {
+				continue;
+			}
 			if (q.nextDouble() < chances[i]) {
 				extras |= 1 << i;
 			}
 		}
 		return new Pintura(cor, cor2, extras);
 	}
+
+	/**
+	 * A PINTURA DO CAMINHÃO DE LIXO (a atualização de variação, 17/10/2026; o plano §5.2 D): a caixa compactadora (a cor 2) na COR DA COLETA
+	 * DA CIDADE ('cidade': a semente dela; o branco, o laranja, o verde, o amarelo e o azul: os caminhões de uma cidade combinam, de cidade para
+	 * cidade mudam), num tom; a cabine branca em 70% ou na mesma cor da caixa. Os acessórios são do lugar (NaColeta). Sem palavra nem brasão.
+	 */
+	public static Pintura daColeta(long cidade, SplittableRandom q) {
+		int caixa = pesado(COLETA, daCidade(cidade, 0xC01E_7A01L));
+		int cor = q.nextDouble() < 0.7 ? tom(pesado(AMBULANCIA, q.nextDouble()), q) : tom(caixa, q);
+		return new Pintura(cor, tom(caixa, q), 0);
+	}
+
+	/** As cores da coleta das cidades (proposta do agente): o branco, o laranja, o verde, o amarelo, o azul e o cinza. */
+	static final int[] COLETA = {0xD8D6CE, 25, 0xC0743A, 20, 0x4C7A4A, 20, 0xC8A040, 15, 0x3E5E8E, 12, 0x8A8E8C, 8};
 
 	/**
 	 * A pintura de um veículo dos trilhos ou do pátio (M4A1b). 'linha': a semente da linha (ou do pátio) dele, que escolhe a

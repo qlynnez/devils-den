@@ -44,9 +44,21 @@ def preparar(m):
     return m
 
 
+# A ARTE COMUM DO PNEU (o plano da variação, §9.7, 17/10/2026; um desenho por objeto real: o pneu das Ruínas, a pilha e o pneu solto da
+# decoração e as peças daqui seguem a mesma regra): o flanco cinza de pó e sol, não preto, com o anel do talão; o ombro escuro (o vão entre
+# os pneus empilhados); o pó por cima; nenhuma pseudo-letra; o aro claro só na roda com aro. Antes, o flanco (36, 35, 34): a pilha media 27 de
+# luz e sumia no asfalto (60).
+FLANCO = (80, 76, 69)
+TALAO = (100, 96, 88)
+OMBRO = (50, 48, 44)
+FURO = (18, 17, 16)
+PO = (150, 140, 122)
+ARO = (146, 146, 142)
+
+
 def _disco_deitado(c, face, P, sl, base, det, ferr):
-    """O DISCO do pneu DEITADO (o eixo em y) na face de cima ou de baixo: o alfa fora do raio, a borracha do flanco com o anel do
-    talão e o furo do meio escuro (o pneu sem o aro: vê-se o oco)."""
+    """O DISCO do pneu DEITADO (o eixo em y) na face de cima ou de baixo: o alfa fora do raio, o flanco de pó com o anel do talão, o ombro
+    escuro na beira (o vão entre os pneus da pilha) e o furo do meio escuro (o pneu sem o aro: vê-se o oco); o pó em pontos em cima."""
     xc, zc, r, ri = c["disco_deitado"]
     x, z = P[..., 0], P[..., 2]
     d = np.hypot(x - xc, z - zc)
@@ -57,10 +69,76 @@ def _disco_deitado(c, face, P, sl, base, det, ferr):
     rng = np.random.default_rng(zlib.crc32(f"deitado/{c['nome']}/{face}".encode("utf-8")))
     ruido = (rng.random(d.shape) - 0.5) * 8
     cor = np.zeros(d.shape + (3,))
-    cor[...] = (36, 35, 34)
-    cor[(d > ri) & (d <= ri + 0.9)] = (54, 52, 50)
-    cor[d > r - 0.7] = (30, 29, 28)
-    cor[d <= ri] = (16, 15, 15)
+    cor[...] = FLANCO
+    cor[(d > ri) & (d <= ri + 0.9)] = TALAO
+    cor[d > r - 0.7] = OMBRO
+    cor[d <= ri] = FURO
+    if face == "c":
+        po = (rng.random(d.shape) < 0.12) & (d > ri) & (d <= r - 0.7)
+        cor[po] = PO
+    cor = np.clip(cor + ruido[..., None], 0, 255).astype(np.uint8)
+    det[sl][dentro, :3] = cor[dentro]
+    det[sl][dentro, 3] = 255
+    base[sl][..., 3] = 0
+
+
+def _disco_de_pe(c, face, P, sl, base, det, ferr):
+    """O DISCO da RODA DE CARRO na face do lado (a arte comum do pneu): o flanco de pó com o anel do talão e o aro claro com os furos dos
+    parafusos e o cubo; o murcho com o fundo achatado. A roda de avião (lab/veiculos/_peca.py) fica com o dela."""
+    yc, zc, r, ra = c["disco"][:4]
+    chao = c["disco"][4] if len(c["disco"]) > 4 else None
+    y, z = P[..., 1], P[..., 2]
+    d = np.hypot(y - yc, z - zc)
+    fora = d > r + 0.05
+    if chao is not None:
+        fora = (d > r + 0.05) & ~((y < yc) & (y >= chao) & (np.abs(z - zc) <= r * 0.95))
+    for camada in [base, det] + list(ferr):
+        camada[sl][fora, 3] = 0
+    dentro = ~fora
+    rng = np.random.default_rng(zlib.crc32(f"disco/{c['nome']}/{face}".encode("utf-8")))
+    ruido = (rng.random(d.shape) - 0.5) * 8
+    cor = np.zeros(d.shape + (3,))
+    cor[...] = FLANCO
+    cor[d > r - 0.6] = OMBRO
+    cor[(d > ra) & (d <= ra + 0.9)] = TALAO
+    metal = d <= ra
+    cor[metal] = ARO
+    furos = metal & (np.abs(d - ra * 0.62) < 0.55) & (np.mod(np.degrees(np.arctan2(y - yc, z - zc)) + 360, 90) < 18)
+    cor[furos] = (70, 68, 64)
+    cor[d <= max(1.0, ra * 0.28)] = (96, 94, 88)
+    cor = np.clip(cor + ruido[..., None], 0, 255).astype(np.uint8)
+    det[sl][dentro, :3] = cor[dentro]
+    det[sl][dentro, 3] = 255
+    base[sl][..., 3] = 0
+
+
+def _disco_marcado(c, face, P, sl, base, det, ferr):
+    """Um DISCO DEITADO pintado (o eixo em y, na face de cima e na de baixo): a ENGRENAGEM (o aço escuro de óleo, os dentes na beira com as
+    pontas claras, o furo do eixo) ou a CALOTA (o cromo com os furos em volta e o miolo). O alfa fora do contorno."""
+    tipo, xc, zc, r = c["disco_marcado"]
+    x, z = P[..., 0], P[..., 2]
+    d = np.hypot(x - xc, z - zc)
+    ang = np.degrees(np.arctan2(z - zc, x - xc)) + 360
+    rng = np.random.default_rng(zlib.crc32(f"marcado/{c['nome']}/{face}".encode("utf-8")))
+    ruido = (rng.random(d.shape) - 0.5) * 8
+    cor = np.zeros(d.shape + (3,))
+    if tipo == "engrenagem":
+        dentes = max(8, int(round(r * 4)))
+        dente = np.mod(ang, 360.0 / dentes) < 180.0 / dentes
+        fora = (d > r + 0.05) | ((d > r - 0.7) & ~dente)
+        cor[...] = (96, 94, 90)
+        cor[d > r - 0.8] = (172, 168, 158)
+        cor[(d > r * 0.32) & (d <= r * 0.42)] = (64, 62, 58)
+        cor[d <= r * 0.32] = (30, 28, 26)
+    else:
+        fora = d > r + 0.05
+        cor[...] = (178, 178, 172)
+        furo = (np.abs(d - r * 0.6) < 0.5) & (np.mod(ang, 60) < 16)
+        cor[furo] = (60, 58, 54)
+        cor[d <= r * 0.3] = (206, 206, 200)
+    for camada in [base, det] + list(ferr):
+        camada[sl][fora, 3] = 0
+    dentro = ~fora
     cor = np.clip(cor + ruido[..., None], 0, 255).astype(np.uint8)
     det[sl][dentro, :3] = cor[dentro]
     det[sl][dentro, 3] = 255
@@ -85,10 +163,13 @@ def pos_pintura(m):
             sl = (slice(v0, v1), slice(u0, u1))
             if c.get("disco") and face in ("l", "o"):
                 P, _ = av.pontos_da_face(c, face)
-                pc._disco(c, face, P, sl, base, d, ferr)
+                _disco_de_pe(c, face, P, sl, base, d, ferr)
             if c.get("disco_deitado") and face in ("c", "b"):
                 P, _ = av.pontos_da_face(c, face)
                 _disco_deitado(c, face, P, sl, base, d, ferr)
+            if c.get("disco_marcado") and face in ("c", "b"):
+                P, _ = av.pontos_da_face(c, face)
+                _disco_marcado(c, face, P, sl, base, d, ferr)
 
 
 def colunas(r, f1=0.5, f2=0.833):
@@ -103,7 +184,7 @@ def pneu_deitado(m, nome, xc, y0, zc, r, alto, chave, grupo="carro", furo=None):
     for k, (a0, a1, b) in enumerate(colunas(r)):
         for s, lado in ((-1, "e"), (1, "d")) if a0 > 0 else ((0, "m"),):
             xa, xb = (xc - a1, xc + a1) if a0 == 0 else sorted((xc + s * a0, xc + s * a1))
-            pc.cubo(m, f"{nome}_{k}{lado}", (xa, y0, zc - b), (xb, y0 + alto, zc + b), "pneu", None, grupo, uv=f"{chave}/{k}{lado}",
+            pc.cubo(m, f"{nome}_{k}{lado}", (xa, y0, zc - b), (xb, y0 + alto, zc + b), "banda", None, grupo, uv=f"{chave}/{k}{lado}",
                     disco_deitado=(xc, zc, r, ri))
 
 
@@ -122,7 +203,7 @@ def roda(m, nome, xc, yc, zc, r, largura, chave, cortes=((0.5, 0.9), (0.375, 0.8
     for k, (a0, a1, b) in enumerate(colunas_de(r, cortes[0])):
         for s, lado in ((-1, "f"), (1, "t")) if a0 > 0 else ((0, "m"),):
             za, zb = (zc - a1, zc + a1) if a0 == 0 else sorted((zc + s * a0, zc + s * a1))
-            pc.cubo(m, f"{nome}_pneu{k}{lado}", (x0, yc - b, za), (x1, yc + b, zb), "borracha", None, "rodas", uv=f"{chave}/pneu{k}{lado}",
+            pc.cubo(m, f"{nome}_pneu{k}{lado}", (x0, yc - b, za), (x1, yc + b, zb), "banda", None, "rodas", uv=f"{chave}/pneu{k}{lado}",
                     disco=(yc, zc, r, r * 0.6))
     # o murcho: as alturas em quartos de pixel (o topo 0,25 abaixo do cheio, os fundos 2,25 e 3,25), fora da grade de meio pixel do
     # cheio e do aro (o TrensTest: nenhuma face pintada no plano da de outra peça)
@@ -132,7 +213,7 @@ def roda(m, nome, xc, yc, zc, r, largura, chave, cortes=((0.5, 0.9), (0.375, 0.8
         for s, lado in ((-1, "f"), (1, "t")) if a0 > 0 else ((0, "m"),):
             za, zb = (zc - a1, zc + a1) if a0 == 0 else sorted((zc + s * a0, zc + s * a1))
             baixo = yc - r + fundos[k]
-            pc.cubo(m, f"{nome}_murcho{k}{lado}", (x0 + 0.25, baixo, za), (x1 - 0.25, yc - 0.25 + b, zb), "borracha", None, "aros",
+            pc.cubo(m, f"{nome}_murcho{k}{lado}", (x0 + 0.25, baixo, za), (x1 - 0.25, yc - 0.25 + b, zb), "banda", None, "aros",
                     uv=f"{chave}/murcho{k}{lado}", disco=(yc - 0.25, zc, rm, r * 0.6, yc - r + 1.5))
     ra = round(r * 0.6 * 2) / 2
     for k, (a0, a1, b) in enumerate(colunas_de(ra, cortes[2])):
@@ -141,3 +222,13 @@ def roda(m, nome, xc, yc, zc, r, largura, chave, cortes=((0.5, 0.9), (0.375, 0.8
             pc.cubo(m, f"{nome}_aro{k}{lado}", (x0 + 0.75, yc - b, za), (x1 - 0.75, yc + b, zb), "aluminio", None, "carro", uv=f"{chave}/aro{k}{lado}",
                     disco=(yc, zc, ra, ra, None))
     return r - ra
+
+
+def disco_deitado(m, nome, tipo, xc, y0, zc, r, alto, chave, grupo="carro", material="aco"):
+    """Um DISCO DEITADO pintado (a engrenagem, a calota: _disco_marcado), do chão y0 até y0 + alto: as colunas do disco ao longo de x (como o
+    pneu deitado, sem se cobrir) e a beira no material dado."""
+    for k, (a0, a1, b) in enumerate(colunas(r)):
+        for s, lado in ((-1, "e"), (1, "d")) if a0 > 0 else ((0, "m"),):
+            xa, xb = (xc - a1, xc + a1) if a0 == 0 else sorted((xc + s * a0, xc + s * a1))
+            pc.cubo(m, f"{nome}_{k}{lado}", (xa, y0, zc - b), (xb, y0 + alto, zc + b), material, None, grupo, uv=f"{chave}/{k}{lado}",
+                    disco_marcado=(tipo, xc, zc, r))

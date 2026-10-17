@@ -1,0 +1,202 @@
+# A ATUALIZAÇÃO DE VARIAÇÃO, A FRENTE 1V: OS VEÍCULOS (17/10/2026; o pedido do dono de 16/10/2026 em docs/design/01-capitulo-1-ambientacao.md,
+# "A atualização de variação": a roda deitada, as peças reconhecíveis, o motor, o radiador e as engrenagens, as variações raras e o caminhão
+# de lixo; o plano em docs/design/estudos/variacao/plano.md, §5.2; como funciona em docs/arquitetura/09-os-carros.md e 13-os-avioes.md).
+# Tudo PROPOSTA do agente. MUNDO NOVO (o nome nunca usado: a foto só prova se o log diz "[roteiro] criando o mundo"; repetiu a rodada, o
+# sufixo _b, _c); a semente de sempre; a metrópole e a vila por coordenada, as do pecas-soltas.txt (no máximo 2 lugares longe). O "/dd pecas
+# ir" acha o lugar SORTEADO pela conta: o mundo pode ter usado um lugar de reserva ou recusado a peça; o "/dd pecas contar" diz o que entrou
+# (vai para o log). As câmeras de perto (3 a 4 blocos, a 2 de altura), como as das peças soltas.
+# O que olhar: a roda (a de carro e a de avião) DEITADA; as peças com a cor do carro e o contraste (nada de "bloco preto"): a porta com o
+# forro (a de cara no chão), o capô em tenda, a frente arrancada com a grade e os faróis, as miudezas com as lascas que brilham, a pilha de
+# pneus cinza de pó com o vão escuro; o motor, o radiador e as engrenagens pequenos e legíveis; a bagagem presa no teto (o bagageiro, as malas,
+# a lona, as cintas), a bicicleta em cima, a moto na caçamba (de pé com as cintas e tombada, a tampa aberta), o baú de entrega LISO (sem
+# letra nem marca), a carga espalhada (as malas abertas, os tambores, os pallets); o caminhão de lixo nas três cenas (a tampa fechada, a
+# levantada com os sacos, o batido ou virado), na cor da coleta da cidade, sem palavra nem brasão. Nada flutuando nem enterrado, nada dentro de
+# outro veículo nem da parede, nada com cara de padrão, sem fogo nem água.
+mundo teste_var_veiculos 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------- a metrópole: a contagem
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd pecas contar 180
+# ------------------------------------------------------------------------------------------- a roda (a de carro e a grande) deitada
+comando dd pecas ir roda 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_roda_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 1 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_roda_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda_grande 0 diagonal 4 2
+sincronizar 5000
+esperar 300
+foto var_roda_grande_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir acostamento 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_roda_acostamento_0
+# ------------------------------------------------------------------------------------------- a porta, o capô, a frente arrancada, as miudezas, a pilha
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir porta 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_porta_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir porta 1 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_porta_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir capo 0 lado 4 1
+sincronizar 5000
+esperar 300
+foto var_capo_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir frente 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_frente_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir frente 1 cima 0 4
+sincronizar 5000
+esperar 300
+foto var_frente_1_de_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir para_choque 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_para_choque_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir miudezas 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_miudezas_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir pilha 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_pilha_0
+# ------------------------------------------------------------------------------------------- o radiador, o motor e as engrenagens
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir radiador 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_radiador_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir motor 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_motor_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir engrenagens 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_engrenagens_0
+# ------------------------------------------------------------------------------------------- as variações, cada uma duas vezes
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bagagem_no_teto 0 diagonal 5 3
+sincronizar 5000
+esperar 300
+foto var_bagagem_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bagagem_no_teto 1 lado 5 2
+sincronizar 5000
+esperar 300
+foto var_bagagem_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bicicleta_em_cima 0 diagonal 5 3
+sincronizar 5000
+esperar 300
+foto var_bicicleta_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bicicleta_em_cima 1 lado 5 2
+sincronizar 5000
+esperar 300
+foto var_bicicleta_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao moto_na_cacamba 0 diagonal 5 3
+sincronizar 5000
+esperar 300
+foto var_moto_na_cacamba_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao moto_tombada 0 diagonal 5 3
+sincronizar 5000
+esperar 300
+foto var_moto_tombada_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bau_de_entrega 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto var_bau_de_entrega_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao bau_de_entrega 1 lado 3 1
+sincronizar 5000
+esperar 300
+foto var_bau_de_entrega_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao carga_espalhada 0 diagonal 5 3
+sincronizar 5000
+esperar 300
+foto var_carga_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir variacao carga_espalhada 1 cima 0 8
+sincronizar 5000
+esperar 300
+foto var_carga_1_de_cima
+# ------------------------------------------------------------------------------------------- o caminhão de lixo nas três cenas
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir coleta_fechada 0 diagonal 9 4
+sincronizar 5000
+esperar 300
+foto var_lixo_fechada
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir coleta_levantada 0 diagonal 9 4
+sincronizar 5000
+esperar 300
+foto var_lixo_levantada
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir coleta_batida 0 diagonal 9 4
+sincronizar 5000
+esperar 300
+foto var_lixo_batida
+# ------------------------------------------------------------------------------------------- a roda de avião deitada numa queda
+comando dd aviao ir campo 0 diagonal 16 8
+sincronizar 8000
+esperar 400
+foto var_queda_roda_de_aviao

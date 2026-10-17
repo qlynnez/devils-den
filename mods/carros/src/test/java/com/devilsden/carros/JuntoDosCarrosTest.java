@@ -114,6 +114,7 @@ class JuntoDosCarrosTest {
 		int semPortaComPorta = 0;
 		int candidatosTotal = 0;
 		int postasTotal = 0;
+		int comACorDoCarro = 0;
 		int deRodovia = 0;
 		double km = 0;
 		for (int i = 0; i < lista.size(); i++) {
@@ -175,6 +176,7 @@ class JuntoDosCarrosTest {
 			postasTotal += postas.size();
 			for (Carro p : postas) {
 				porTipo.computeIfAbsent(p.tipo().name(), k -> new int[1])[0]++;
+				comACorDoCarro += naCorDoCarro(p) ? 1 : 0;
 				deRodovia += doAcostamentoS.contains(p.semente()) ? 1 : 0;
 			}
 			for (Carro c : doTrecho) {
@@ -202,6 +204,12 @@ class JuntoDosCarrosTest {
 				lista.size(), km, candidatosTotal, postasTotal, 100.0 * postasTotal / Math.max(1, candidatosTotal), contagem(porTipo));
 		System.out.printf("[medida] sem rodas com a roda perto: %d de %d; sem porta com a porta no chão: %d de %d; pneus do acostamento: %d (%.1f por km)%n",
 				semRodasComRoda, semRodas, semPortaComPorta, semPorta, deRodovia, deRodovia / Math.max(0.1, km));
+		// ⛑ 17/10/2026 (a atualização de variação, a 1V; o plano §5.2 B): a cor do carro nas peças postas (a porta, o capô, a frente arrancada, o
+		// para-choque pintado, as miudezas com o retrovisor); antes, 13% (o estudo dos veículos, §0); medido 28% (a meta do plano era 35%: metade
+		// das peças postas são as rodas do carro sem rodas). O teste guarda os 25%
+		System.out.printf(java.util.Locale.ROOT, "[medida] as peças postas na cor do carro: %d de %d (%.0f%%)%n", comACorDoCarro, postasTotal,
+				100.0 * comACorDoCarro / Math.max(1, postasTotal));
+		assertTrue(comACorDoCarro >= 0.25 * postasTotal, "poucas peças na cor do carro: " + comACorDoCarro + " de " + postasTotal);
 		for (TipoDeCarro t : List.of(TipoDeCarro.PECA_RODA_DE_CARRO, TipoDeCarro.PECA_PORTA_DE_CARRO, TipoDeCarro.PECA_PARA_CHOQUE,
 				TipoDeCarro.PECA_MIUDEZAS)) {
 			assertTrue(porTipo.getOrDefault(t.name(), new int[1])[0] > 0, t + ": nenhuma posta");
@@ -583,5 +591,53 @@ class JuntoDosCarrosTest {
 				+ "do veiculosDoChunk; %d peças postas no chão plano%n", chunks, pecas / chunks, pior, antes / chunks, postas);
 		assertTrue(postas > 0, "nenhuma peça na metrópole");
 		assertTrue(pecas / chunks < 2.0, "as peças custam " + pecas / chunks + " ms por chunk");
+	}
+
+	/** A peça mostra a cor do carro? (a porta, o capô, a frente arrancada, o para-choque pintado, as miudezas com o retrovisor) */
+	static boolean naCorDoCarro(Carro p) {
+		return switch (p.tipo()) {
+			case PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_FRENTE_DE_CARRO -> true;
+			case PECA_PARA_CHOQUE -> p.cor() != JuntoDosCarros.PLASTICO;
+			case PECA_MIUDEZAS -> (p.extras() & p.tipo().bit("retrovisor")) != 0;
+			default -> false;
+		};
+	}
+
+	/**
+	 * ⛑ 17/10/2026 (a atualização de variação, a 1V; o plano §5.2 B: "nenhuma peça com a luminância média abaixo de 55", antes a pilha tinha 27 e
+	 * a roda 62, a cor do asfalto): a luz média do que se vê de cada peça (os pixels opacos do PNG dos detalhes e os da pintura tingidos com um
+	 * cinza médio de carro, 0x8A8C8E), de todos os tipos das peças dos carros.
+	 */
+	@Test
+	void asPecasTemContraste() throws java.io.IOException {
+		java.nio.file.Path pasta = java.nio.file.Path.of("src", "main", "resources", "assets", "devilsden_carros", "textures", "carro");
+		Map<String, Double> luz = new TreeMap<>();
+		for (TipoDeCarro t : JuntoDosCarros.TIPOS) {
+			double soma = 0;
+			int n = 0;
+			for (String camada : new String[] {"_detalhes_inteiro.png", "_pintura.png"}) {
+				java.nio.file.Path arq = pasta.resolve(t.nome() + camada);
+				if (!java.nio.file.Files.exists(arq)) {
+					continue;
+				}
+				java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(arq.toFile());
+				double tinta = camada.equals("_pintura.png") ? 0x8A / 255.0 : 1;
+				for (int y = 0; y < img.getHeight(); y++) {
+					for (int x = 0; x < img.getWidth(); x++) {
+						int argb = img.getRGB(x, y);
+						if ((argb >>> 24) < 128) {
+							continue;
+						}
+						soma += tinta * (0.3 * (argb >> 16 & 255) + 0.59 * (argb >> 8 & 255) + 0.11 * (argb & 255));
+						n++;
+					}
+				}
+			}
+			luz.put(t.nome(), soma / Math.max(1, n));
+		}
+		System.out.println("[medida] a luz média do que se vê das peças dos carros: " + luz);
+		for (Map.Entry<String, Double> e : luz.entrySet()) {
+			assertTrue(e.getValue() >= 55, e.getKey() + ": a luz média " + e.getValue());
+		}
 	}
 }

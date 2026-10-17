@@ -1419,8 +1419,12 @@ class QuedasTest {
 	 * 11 e as 883 do mundo vazio, no relevo, no suave e no serrilhado: docs/arquitetura/13-os-avioes.md, "Medido", a junção), tirados no main
 	 * antes de qualquer mudança da queda na metrópole: a queda, o avião, as seções, as peças, os miúdos, os fogos, as células e os montes
 	 * (HashDeAntes, das Ruínas). A queda na metrópole não pode mudar o ermo (a parte d do M4A2h, teste 8).
+	 * <p>
+	 * ⛑ 17/10/2026 (a atualização de variação, a frente 1V; a crítica do plano, ponto 5): a roda de avião e a perna de um eixo deitam (as peças do
+	 * ermo saem do mesmo CenasDosAvioes.pedido); o de antes, 0xC8EF658C126AC1E1L, sai de novo com a rolagem de antes (a prova no
+	 * AvioesDeAntesTest.aRodaDePeDaOsNumerosDeAntes).
 	 */
-	static final long HASH_DOS_PLANOS_DE_ANTES = 0xC8EF658C126AC1E1L;
+	static final long HASH_DOS_PLANOS_DE_ANTES = 0xCD6E377C69857F99L;
 
 	/** O hash dos planos, na ordem. */
 	static long hashDosPlanos(List<Quedas.Plano> planos) {

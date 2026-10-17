@@ -50,7 +50,9 @@ META = {
     "massa": 0.12,
     "amassa": False,
     "fundoSemRodas": 3,
-    "extras": {"bau": 0.25, "carenagem": 0.15},
+    "extras": {"bau": 0.25, "carenagem": 0.15, "entrega": 0.0},
+    # o bauleto (o extra_bau) ficou menor, mas a ficha guarda o trecho de antes: a colisão e o sorteio dos mundos de hoje não mudam
+    "perfilExtras": {"bau": [8, 15, 19]},
     "cores": [["2E2F31", 260], ["A23A2E", 220], ["D8D6CE", 130], ["A9ABAD", 60], ["6B6E72", 60], ["34548C", 120],
               ["C8A640", 40], ["4E7A44", 40], ["C0703A", 40], ["5E4870", 15], ["B9788C", 15]],
     # a cor 2 só aparece no baú de entrega (extra_bau)
@@ -145,12 +147,22 @@ def modelo():
         m.cubo(f"espelho_{ld}", (x, 17, zg - 0.5), (x + 2, 18, zg + 0.5), "plastico", faces={"s": "vidro"})
 
     # ---------------------------------------------------------------- os acessórios
-    # o baú de entrega (na cor 2), no bagageiro em cima da rabeta; a linha da tampa em volta
+    # o BAULETO (o baú de hoje, 25% das motos: a atualização de variação, 17/10/2026, o padrão da pergunta 1 do plano; o mesmo sorteio):
+    # o comum, menor e arredondado, na cor 2, no bagageiro em cima da rabeta; a tampa mais estreita em cima (o arredondado) e a linha dela
     m.grupo("extra_bau", (0, 0, 0))
     m.cubo("bagageiro", (-2, 12, 11), (2, 13, 15), "aco_escuro", grupo="extra_bau")
     tampa = "pintura2+faixa:2A2826:1:2"
-    m.cubo("bau", (-3.5, 13, 8), (3.5, 19, 15), "pintura2", faces={"n": tampa, "s": tampa, "l": tampa, "o": tampa, "b": "chassi"},
+    m.cubo("bau", (-3, 13, 9), (3, 17, 14.5), "pintura2", faces={"n": tampa, "s": tampa, "l": tampa, "o": tampa, "b": "chassi"},
            grupo="extra_bau")
+    m.cubo("bau_tampa", (-2.5, 17, 9.5), (2.5, 18, 14), "pintura2", faces={"b": "nada"}, grupo="extra_bau")
+    # o BAÚ DE ENTREGA (a atualização de variação, 17/10/2026: o pedido do dono, "a moto com baú de entrega"; raro, ligado pelo decorador
+    # mods/carros Variacoes, a chance 0 na ficha): o cubo grande e quadrado, LISO (sem marca nem palavra: a regra do projeto), na cor 2, com a
+    # faixa refletiva cinza em volta, a tampa e o bagageiro largo
+    m.grupo("extra_entrega", (0, 0, 0))
+    m.cubo("entrega_bagageiro", (-3, 12, 12), (3, 13, 15), "aco_escuro", grupo="extra_entrega")
+    lado = "pintura2+faixa:B4B6B2:4:5"
+    m.cubo("entrega", (-4.5, 13, 7), (4.5, 22, 15.5), "pintura2", faces={"n": lado, "s": lado, "l": lado, "o": lado, "b": "chassi",
+           "c": "pintura2+faixa:2A2826:0:1"}, grupo="extra_entrega")
     # a carenagem do farol (na cor da moto) com o para-brisa fumê: gira com o garfo
     m.grupo("extra_carenagem", (0, RAIO, EIXO_F), rotacao=(GARFO, 0, 0))
     m.cubo("carenagem_alto", (-2.5, 15, -13), (2.5, 16, -10), faces={"b": "chassi"}, grupo="extra_carenagem")

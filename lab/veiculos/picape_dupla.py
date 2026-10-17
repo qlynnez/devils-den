@@ -155,6 +155,9 @@ def modelo():
     m.cubo("capota", (-meio + 1, 17, 14), (meio - 1, 18, 38), "plastico", grupo="extra_capota")
 
     gc.rodas(m, meio - 2, -27, 27, raio=5)
+    # os acessórios do teto da atualização de variação (17/10/2026: o bagageiro, as malas, a lona, a bicicleta; chance 0, o decorador
+    # mods/carros Variacoes liga): o teto da cabine em y 25, de z -20 a 13
+    gc._teto(m, meio, 25, -19, 12)
     return m
 
 
