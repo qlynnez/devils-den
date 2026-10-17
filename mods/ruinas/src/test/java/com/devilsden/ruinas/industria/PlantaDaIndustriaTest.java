@@ -88,6 +88,74 @@ class PlantaDaIndustriaTest {
 		return n;
 	}
 
+	/**
+	 * A SUBESTAÇÃO DE CADA PLANTA (a atualização de variação, a frente 1E, 17/10/2026; o plano §5.4 E e a prova do limite da §10): em 600
+	 * lotes de metalúrgica, química e silos (os tamanhos e os estados do nadaVoando), o lote com a subestação e sem ela: tudo o que muda
+	 * fica no retângulo dela (com 2 de folga: o suporte), e só os veículos de cima dela saem. As formas: as 3, a mais comum até 50%; o lote
+	 * sem lugar para ela, medido.
+	 */
+	@Test
+	void aSubestacaoDaPlantaSoMudaOCanto() {
+		Map<String, Integer> formas = new TreeMap<>();
+		int lotes = 0;
+		int sem = 0;
+		int veiculosQueSairam = 0;
+		for (TipoDePlanta t : new TipoDePlanta[] {TipoDePlanta.METALURGICA, TipoDePlanta.QUIMICA, TipoDePlanta.SILOS}) {
+			for (int k = 0; k < 200; k++) {
+				double estado = k % 2 == 0 ? 0.25 + 0.1 * (k % 7) / 7 : 0.9;
+				int lu = 64 + 4 * (k % 10);
+				int lv = 64 + 4 * (k % 8);
+				long semente = 1000L * t.ordinal() + k;
+				Desenhos.Lote com = Desenhos.planta(t, lu, lv, semente, estado);
+				Desenhos.Lote semEla = Desenhos.planta(t, lu, lv, semente, estado, false);
+				lotes++;
+				Desenhos.Marco m = null;
+				for (Desenhos.Marco q : com.marcos()) {
+					if (q.nome().startsWith("subestacao_da_planta_")) {
+						m = q;
+					}
+				}
+				if (m == null) {
+					sem++;
+					assertEquals(semEla.veiculos(), com.veiculos(), "sem a subestação, os veículos de antes");
+					continue;
+				}
+				String forma = m.nome().substring("subestacao_da_planta_".length());
+				formas.merge(forma, 1, Integer::sum);
+				int[] tam = Desenhos.tamanho(Desenhos.FormaDaSubestacao.valueOf(forma.toUpperCase(Locale.ROOT)), 0);
+				double u0 = m.u() - tam[0] / 2.0 - 3;
+				double u1 = m.u() + tam[0] / 2.0 + 3;
+				double v0 = m.v() - tam[1] / 2.0 - 3;
+				double v1 = m.v() + tam[1] / 2.0 + 3;
+				for (int u = 0; u < lu; u++) {
+					for (int v = 0; v < lv; v++) {
+						short[] a = com.obra().coluna(u, v);
+						short[] b = semEla.obra().coluna(u, v);
+						if (!java.util.Arrays.equals(a, b)) {
+							assertTrue(u >= u0 && u <= u1 && v >= v0 && v <= v1, t + " " + k + ": mudou a coluna (" + u + ", " + v + ") fora do canto da "
+									+ "subestação " + m);
+						}
+					}
+				}
+				for (Desenhos.Veiculo v : semEla.veiculos()) {
+					if (!com.veiculos().contains(v)) {
+						veiculosQueSairam++;
+						assertTrue(v.u() >= u0 && v.u() <= u1 && v.v() >= v0 && v.v() <= v1, "saiu um veículo longe da subestação: " + v);
+					}
+				}
+				assertEquals(semEla.veiculos().size(), com.veiculos().size() + semEla.veiculos().stream().filter(v -> !com.veiculos().contains(v)).count(),
+						"um veículo novo");
+			}
+		}
+		int maisComum = formas.values().stream().max(Integer::compare).orElse(0);
+		System.out.printf(Locale.ROOT, "[medida] a subestação de cada planta: %d lotes, %d com (%.1f%%), %d sem lugar; as formas %s (a mais comum %.0f%%); %d"
+				+ " veículos saíram%n", lotes, lotes - sem, 100.0 * (lotes - sem) / lotes, sem, formas, 100.0 * maisComum / Math.max(1, lotes - sem),
+				veiculosQueSairam);
+		assertEquals(3, formas.size(), "as 3 formas");
+		assertTrue(maisComum <= 0.5 * (lotes - sem), "a forma mais comum passou de 50%: " + formas);
+		assertTrue(lotes - sem >= 0.95 * lotes, "lotes sem a subestação: " + sem + " de " + lotes);
+	}
+
 	@Test
 	void nadaVoandoEmNenhumDesenho() {
 		Map<String, Integer> blocos = new TreeMap<>();

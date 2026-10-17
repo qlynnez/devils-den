@@ -1,0 +1,129 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "viga": "devilsden_ruinas:block/viga_de_metal",
+    "particle": "devilsden_ruinas:block/viga_de_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        12,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga",
+          "uv": [
+            6,
+            0,
+            10,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#viga",
+          "uv": [
+            6,
+            0,
+            10,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#viga",
+          "uv": [
+            6,
+            0,
+            10,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#viga",
+          "uv": [
+            6,
+            0,
+            10,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga"
+        },
+        "south": {
+          "texture": "#viga"
+        },
+        "east": {
+          "texture": "#viga"
+        },
+        "west": {
+          "texture": "#viga"
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        10,
+        5.5
+      ],
+      "to": [
+        10.5,
+        11,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga"
+        },
+        "south": {
+          "texture": "#viga"
+        },
+        "east": {
+          "texture": "#viga"
+        },
+        "west": {
+          "texture": "#viga"
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    }
+  ]
+}

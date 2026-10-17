@@ -1,6 +1,6 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
 ---
 
@@ -78,6 +78,23 @@ Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétr
 - O ESTRAGO pelo estado do lote: as telhas e os vidros que faltam em manchas, a chapa arrancada, o fundo do galpão de serra desabado
   (abaixo de 0,45), a chaminé partida (35% + metade do que falta), o silo rachado, o tanque amassado, os gomos da tubovia, o braço da
   torre, o canto de cima do escritório.
+
+## A subestação de cada planta (a atualização de variação, 17/10/2026)
+
+O pedido do dono (o item 3 da atualização de variação): "uma subestação própria dentro de cada planta industrial". Cada lote de
+**metalúrgica, química e silos** ganha a dele (`Desenhos.subestacaoDaPlanta`; o lote SUBESTACAO de antes fica a do distrito): a última peça
+do desenho, num sorteio PRÓPRIO (a semente do lote com o `SAL_DA_SUBESTACAO_DA_PLANTA`, os canais 1820 a 1829 da indústria, que estavam
+livres: o `r` do lote não anda, e o resto do lote sai igual), num lugar VAZIO (de y 1 a 8, com 1 de folga): os quatro cantos numa ordem
+sorteada, a beira do lote, e por último qualquer vão de dentro. As 3 formas (`Desenhos.subestacaoPequena`, as mesmas das vilas:
+[[18-a-energia]]): a **cabine** de concreto com a veneziana de grade e o transformador cercado atrás (45%), o **pátio** de alambrado com 1 ou 2
+transformadores e o pórtico (40%) e o transformador no **H de dois postes** com a plataforma de grade (15%); se a sorteada não cabe em lugar
+nenhum, a outra que couber. Os veículos do lote em cima dela saem. O marco `subestacao_da_planta_<forma>` vai para o `/dd industria`.
+
+- **Medido** (`PlantaDaIndustriaTest.aSubestacaoDaPlantaSoMudaOCanto`, 17/10/2026, 600 lotes): 100% dos lotes com a subestação; as formas
+  cabine 242, H 210, pátio 148 (a mais comum 40%: o teto era 50%; o H passa dos 15% porque a cabine e o pátio não cabem em todo lote cheio);
+  0 veículos saíram.
+- **A prova do limite:** o mesmo lote desenhado sem ela (`Desenhos.planta(..., false)`, só a prova) dá as mesmas colunas fora do retângulo
+  dela (com 3 de folga: o suporte) e os mesmos veículos, um a um.
 
 ## No chunk (ObrasDaIndustria) e os ganchos
 

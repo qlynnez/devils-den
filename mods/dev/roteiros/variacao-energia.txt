@@ -1,0 +1,134 @@
+# A ENERGIA (a atualização de variação, a frente 1E, 17/10/2026; o pedido do dono, o item 3: "postes de iluminação nas rodovias, de metal nas
+# grandes cidades e de madeira nas pequenas, com fiação visível, e desgaste (caídos, tortos, quebrados, fios no chão, alguns sem fiação); torres
+# de alta tensão e subestações em cada cidade (algumas podem não ter); uma subestação própria dentro de cada planta industrial"; o que foi
+# feito em docs/arquitetura/18-a-energia.md). Num mundo NOVO (teste_var_energia): a rede só nasce nos chunks gerados depois do código; a foto
+# só prova se o log diz "[roteiro] criando o mundo". A contagem antes (pela conta, sem gerar terreno); a rodovia perto de uma metrópole (o
+# poste de metal com o isolador e os 2 fios, de dia e no fim da tarde), perto de uma vila (o de madeira com a cruzeta e os 3 ou 4 fios), o
+# meio (a madeira sem fio, o pedaço vazio: a vista larga do poste mais perto), os estados (o torto, o inclinado, o caído com o fio no chão, o
+# fio partido pendurado, o sem cruzeta, a sequência derrubada com os fios na pista), a subestação de uma metrópole e de uma vila, a linha de alta tensão ao longo da
+# rodovia (de longe, de perto, um vão, a torre que não está inteira) e a subestação de uma planta industrial. No máximo 2 lugares longe
+# (o roteiro cabe nos 20 minutos: a crítica, sugestão 25): as cenas pegam o mais perto do spawn (o índice 0 de cada família).
+# O que olhar: o fio fino e escuro, sem degrau no meio do vão (os dois meios-vãos se encontram), nenhum fio esticado para um poste que falta,
+# o fio do poste caído indo ao chão, o partido pendurado, os postes de um lado só por pedaço; a cruzeta de través da pista com os 3
+# isoladores; a madeira cinza do sol (nada de tronco de árvore do jogo); a subestação com o chão na altura da pista e o acesso de cascalho;
+# os cabos da linha caindo em curva até a chegada da subestação; a torre de braços de través da linha (a diagonal com a viga de canto a
+# canto); nada voando, nenhuma palavra, nenhum pictograma, sem água, sem fogo.
+mundo teste_var_energia 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd energia contar 6000
+# ------------------------------------------------------------------------------- perto de uma metrópole: o metal com o isolador e os fios
+comando dd energia ir poste 100 lado 16 4
+sincronizar 30000
+esperar 600
+foto energia_metal_de_lado
+comando dd energia ir poste 100 frente 30 6
+sincronizar 8000
+esperar 400
+foto energia_metal_ao_longo
+comando time set 12600
+comando dd energia ir poste 101 lado 14 3
+sincronizar 8000
+esperar 400
+foto energia_metal_fim_da_tarde
+comando time set noon
+# ------------------------------------------------------------------------------- perto de uma vila: a madeira com a cruzeta e os fios
+comando dd energia ir poste 200 lado 14 4
+sincronizar 20000
+esperar 600
+foto energia_madeira_de_lado
+comando dd energia ir poste 200 frente 34 7
+sincronizar 8000
+esperar 400
+foto energia_madeira_ao_longo
+comando dd energia ir poste 200 diagonal 6 3
+sincronizar 6000
+esperar 300
+foto energia_madeira_cruzeta_de_perto
+# ------------------------------------------------------------------------------- o meio: a madeira sem fio e a vista larga (o pedaço vazio)
+comando dd energia ir poste 300 lado 16 5
+sincronizar 20000
+esperar 500
+foto energia_madeira_sem_fio
+comando dd energia ir poste 300 frente 120 40
+sincronizar 15000
+esperar 500
+foto energia_o_meio_de_longe
+# ------------------------------------------------------------------------------- os estados: o torto, o inclinado, o sem cruzeta, o caído, o partido
+comando dd ir_rua poste_torto 0 frente 8 3
+sincronizar 15000
+esperar 400
+foto energia_metal_torto
+comando dd ir_rua poste_inclinado 0 frente 9 3
+sincronizar 15000
+esperar 400
+foto energia_madeira_inclinado
+comando dd ir_rua poste_sem_cruzeta 0 frente 10 4
+sincronizar 15000
+esperar 400
+foto energia_madeira_sem_cruzeta
+comando dd energia ir poste 500 diagonal 9 3
+sincronizar 15000
+esperar 400
+foto energia_poste_caido_fio_no_chao
+comando dd energia ir poste 600 lado 12 5
+sincronizar 15000
+esperar 400
+foto energia_fio_partido_pendurado
+# ------------------------------------------------------------------------------- a sequência derrubada (os fios na pista)
+comando dd energia ir poste 400 frente 26 9
+sincronizar 25000
+esperar 600
+foto energia_derrubada_ao_longo
+comando dd energia ir poste 400 cima 0 24
+sincronizar 8000
+esperar 400
+foto energia_derrubada_de_cima
+# ------------------------------------------------------------------------------- as subestações: a de uma metrópole e a de uma vila
+comando dd energia ir subestacao 100 diagonal 48 26
+sincronizar 30000
+esperar 800
+foto energia_subestacao_metropole
+comando dd energia ir subestacao 100 cima 0 60
+sincronizar 8000
+esperar 400
+foto energia_subestacao_metropole_cima
+comando dd energia ir subestacao 200 diagonal 24 12
+sincronizar 30000
+esperar 800
+foto energia_subestacao_vila
+comando dd energia ir subestacao 201 diagonal 24 12
+sincronizar 30000
+esperar 800
+foto energia_subestacao_vila_2
+# ------------------------------------------------------------------------------- a linha de alta tensão: de longe, a torre, o vão, a torre que caiu
+comando dd energia ir linha 0 lado 160 60
+sincronizar 30000
+esperar 900
+foto energia_linha_de_longe
+comando dd energia ir torre 0 lado 40 10
+sincronizar 15000
+esperar 500
+foto energia_torre_de_perto
+comando dd energia ir vao 0 lado 60 4
+sincronizar 15000
+esperar 500
+foto energia_vao_da_linha
+comando dd energia ir torre 100 diagonal 34 8
+sincronizar 25000
+esperar 600
+foto energia_torre_que_nao_esta_inteira
+# ------------------------------------------------------------------------------- a subestação de uma planta industrial (o distrito mais perto)
+comando dd industria ir metalurgica 0 frente 40 30
+sincronizar 30000
+esperar 800
+foto energia_planta_com_a_subestacao
+comando dd industria ir quimica 0 cima 0 70
+sincronizar 15000
+esperar 600
+foto energia_planta_de_cima
+comando dd energia contar 6000

@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/poste_de_madeira",
+    "topo": "devilsden_ruinas:block/poste_de_madeira_topo",
+    "lascas": "devilsden_ruinas:block/energia_lascas",
+    "particle": "devilsden_ruinas:block/poste_de_madeira"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        5,
+        16,
+        5
+      ],
+      "to": [
+        11,
+        22.63,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            6.629999999999999
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            6.629999999999999
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            6.629999999999999
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            0,
+            11,
+            6.629999999999999
+          ]
+        },
+        "up": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        4.5,
+        -0.5,
+        4.5
+      ],
+      "to": [
+        11.5,
+        2,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas"
+        },
+        "south": {
+          "texture": "#lascas"
+        },
+        "east": {
+          "texture": "#lascas"
+        },
+        "west": {
+          "texture": "#lascas"
+        },
+        "up": {
+          "texture": "#lascas"
+        }
+      }
+    }
+  ]
+}

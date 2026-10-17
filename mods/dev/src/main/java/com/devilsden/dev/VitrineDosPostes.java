@@ -65,7 +65,11 @@ final class VitrineDosPostes {
 			"luminária da praça no poste", "cruz da igreja", "poste do estacionamento", "poste partido do lote",
 			"mastro do aeroporto (a coroa de uma barra)", "mastro do aeroporto (a coroa de duas barras, uma luminária caída)", "mastro do aeroporto toco",
 			"mastro do aeroporto caído (a luminária caída na ponta)", "biruta caída", "luz de aproximação quebrada", "poste partido da cerca do aeroporto",
-			"totem do metrô caído", "mastro da passagem de nível sem o topo"};
+			"totem do metrô caído", "mastro da passagem de nível sem o topo",
+			// a rede da rodovia (a atualização de variação, a frente 1E, 17/10/2026)
+			"poste de metal da rede inteiro (o isolador)", "poste de metal da rede torto", "poste de madeira inteiro (a cruzeta)",
+			"poste de madeira sem a cruzeta", "poste de madeira toco", "poste de madeira caído (no toco)", "poste de madeira inclinado (meia)",
+			"poste de madeira batido (forte)"};
 	private static final int ESPACO = 6;
 	private static final int FRENTE = 10;
 
@@ -278,6 +282,39 @@ final class VitrineDosPostes {
 				pecas.add(new Posto(0, 0, 0, BlocosRuinas.POSTE.defaultBlockState()));
 				pecas.add(new Posto(0, 1, 0, EscritorDaPassagem.estado(new SinalizacaoDaPassagem.Bloco(0, 1, 0, SinalizacaoDaPassagem.Coisa.POSTE, 1,
 						q.rumo(0, 1), false))));
+			}
+			case 25, 26, 27, 28, 29, 30, 31, 32 -> {
+				// a rede da rodovia: o de metal com o isolador e o torto; o de madeira de 7 (a cruzeta de través da estrada) nos estados
+				boolean metal = i <= 26;
+				PostesDeLuz.Estado estado = switch (i) {
+					case 25, 27 -> PostesDeLuz.Estado.INTEIRO;
+					case 26 -> PostesDeLuz.Estado.TORTO;
+					case 28 -> PostesDeLuz.Estado.SEM_CRUZETA;
+					case 29 -> PostesDeLuz.Estado.TOCO;
+					case 30 -> PostesDeLuz.Estado.CAIDO;
+					case 31 -> PostesDeLuz.Estado.INCLINADO;
+					default -> PostesDeLuz.Estado.BATIDO;
+				};
+				int toco = switch (i) {
+					case 25 -> 6;
+					case 26 -> 2;
+					case 27, 28 -> 7;
+					case 29 -> 2;
+					case 31 -> 5;
+					default -> 1;
+				};
+				PostesDeLuz.Feitio feitio = metal ? PostesDeLuz.Feitio.METAL : PostesDeLuz.Feitio.MADEIRA;
+				PostesDeLuz.Poste p = new PostesDeLuz.Poste(0, 0, 1, 0, 0, q.fx(), q.fz(), estado, toco, i == 32, feitio);
+				for (PostesDeLuz.Peca c : PostesDeLuz.pecas(p)) {
+					int a = -q.fz() * c.dx() + q.fx() * c.dz();
+					int f = q.fx() * c.dx() + q.fz() * c.dz();
+					pecas.add(new Posto(a, c.dy(), f, Estrada.estadoDaPeca(c, p.forte(), feitio)));
+				}
+				if (i == 25) {
+					pecas.add(new Posto(0, 6, 0, com.devilsden.ruinas.BlocosDaEnergia.ISOLADOR_DO_POSTE.defaultBlockState().setValue(
+							net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, com.devilsden.ruinas.industria.ObrasDaIndustria.direcao(
+									Sinalizacao.rumo(p.foraX(), p.foraZ())))));
+				}
 			}
 			default -> {
 			}

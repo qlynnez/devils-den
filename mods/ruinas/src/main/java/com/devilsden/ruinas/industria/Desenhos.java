@@ -49,6 +49,11 @@ public final class Desenhos {
 
 	/** O lote da planta do tipo, de U × V, com a semente e o estado. */
 	public static Lote planta(TipoDePlanta tipo, int lu, int lv, long semente, double estado) {
+		return planta(tipo, lu, lv, semente, estado, true);
+	}
+
+	/** O mesmo; sem a subestação da planta só na prova do limite (o PlantaDaIndustriaTest: o resto do lote sai igual). */
+	static Lote planta(TipoDePlanta tipo, int lu, int lv, long semente, double estado, boolean comSubestacao) {
 		Obra o = new Obra(lu, ALTURA, lv, semente);
 		SplittableRandom r = new SplittableRandom(semente);
 		List<Veiculo> veiculos = new ArrayList<>();
@@ -62,6 +67,10 @@ public final class Desenhos {
 		};
 		if (tipo != TipoDePlanta.SUBESTACAO) {
 			preencher(o, r, estado, veiculos);
+		}
+		if (comSubestacao && (tipo == TipoDePlanta.METALURGICA || tipo == TipoDePlanta.QUIMICA || tipo == TipoDePlanta.SILOS)) {
+			// a subestação da planta (a atualização de variação, a frente 1E): a última peça, num sorteio próprio (nunca o r do lote)
+			subestacaoDaPlanta(o, semente, estado, veiculos, marcos);
 		}
 		o.suporte();
 		return new Lote(o.compactar(), List.copyOf(veiculos), List.copyOf(marcos), descricao);
@@ -923,7 +932,7 @@ public final class Desenhos {
 	}
 
 	/** O TRANSFORMADOR em (u0, v0): a base de concreto, o tanque de chapa 3 × 3 × 4, as aletas de grade dos lados, os três isoladores. */
-	static void transformador(Obra o, int u0, int v0, double falta, SplittableRandom r) {
+	public static void transformador(Obra o, int u0, int v0, double falta, SplittableRandom r) {
 		o.caixa(u0 - 2, 0, v0 - 1, u0 + 4, 0, v0 + 5, Material.CONCRETO);
 		o.caixa(u0, 1, v0, u0 + 2, 4, v0 + 4, Material.CHAPA);
 		for (int v = v0; v <= v0 + 4; v++) {
@@ -943,7 +952,7 @@ public final class Desenhos {
 	}
 
 	/** O PÓRTICO ao longo de u (de ua a ub) no v 'cv', de altura h: as pernas de viga, as duas travessas e as correntes dos isoladores. */
-	static void portico(Obra o, int ua, int ub, int cv, int h, double falta) {
+	public static void portico(Obra o, int ua, int ub, int cv, int h, double falta) {
 		for (int u = ua; u <= ub; u += Math.max(1, (ub - ua) / 2)) {
 			for (int y = 1; y <= h; y++) {
 				o.por(u, y, cv, Material.VIGA, 1);
@@ -965,11 +974,23 @@ public final class Desenhos {
 	/**
 	 * A TORRE DE TRANSMISSÃO em (cu, cv), de altura h: as quatro pernas de viga afinando da base (± 3) até ± 1 a 70% da altura, os anéis
 	 * de travamento a cada 5, o mastro de cima, os dois braços (ao longo de u) com as correntes dos isoladores; o estrago tira um braço.
+	 * A mesma torre do lote SUBESTACAO, das subestações das cidades e das linhas de alta tensão (a atualização de variação, 17/10/2026: um
+	 * desenho por objeto real; corpoDaTorre e bracosDaTorre).
 	 */
 	static void torreDeTransmissao(Obra o, int cu, int cv, int h, double falta, SplittableRandom r) {
+		corpoDaTorre(o, cu, cv, h, h);
+		boolean semBraco = r.nextDouble() < falta * 0.6;
+		bracosDaTorre(o, cu, cv, h, semBraco, false);
+	}
+
+	/**
+	 * O CORPO da torre de transmissão de altura h (as pernas, os anéis e o mastro), até a altura 'ate' (a torre partida e a que só tem as
+	 * pernas param antes; o mastro só na inteira): as sapatas de concreto no pé das pernas.
+	 */
+	public static void corpoDaTorre(Obra o, int cu, int cv, int h, int ate) {
 		int meio = (int) (h * 0.7);
 		int wAntes = 3;
-		for (int y = 1; y <= h; y++) {
+		for (int y = 1; y <= Math.min(h, ate); y++) {
 			int w = y >= meio ? 1 : 3 - (int) Math.round(2.0 * (y - 1) / Math.max(1, meio - 1));
 			for (int a : new int[] {-1, 1}) {
 				for (int b : new int[] {-1, 1}) {
@@ -996,26 +1017,263 @@ public final class Desenhos {
 			o.por(cu - 3, 0, cv + 3, Material.CONCRETO);
 			o.por(cu + 3, 0, cv + 3, Material.CONCRETO);
 		}
-		for (int y = h + 1; y <= h + 3; y++) {
-			o.por(cu, y, cv, Material.VIGA, 1);
+		if (ate >= h) {
+			for (int y = h + 1; y <= h + 3; y++) {
+				o.por(cu, y, cv, Material.VIGA, 1);
+			}
 		}
-		boolean semBraco = r.nextDouble() < falta * 0.6;
+	}
+
+	/**
+	 * A TAMPA do alto da torre (a revisão da 1E, 17/10/2026): o anel de y = h e o meio dele, que ligam o mastro (de h + 1 a h + 3) às pernas.
+	 * Sem ela, o mastro fica a um bloco do braço de cima, solto, e o Obra.suporte o tira, com a PONTA_DA_TORRE que guarda os cabos: a torre da
+	 * linha e a de chegada da subestação a chamam depois do corpoDaTorre; a do lote SUBESTACAO de antes não (fica igual).
+	 */
+	public static void tampaDaTorre(Obra o, int cu, int cv, int h) {
+		for (int k = -1; k <= 1; k++) {
+			o.por(cu + k, h, cv - 1, Material.VIGA, 0);
+			o.por(cu + k, h, cv + 1, Material.VIGA, 0);
+			o.por(cu - 1, h, cv + k, Material.VIGA, 2);
+			o.por(cu + 1, h, cv + k, Material.VIGA, 2);
+		}
+		o.por(cu, h, cv, Material.VIGA, 1);
+	}
+
+	/** O alcance dos dois braços da torre (o de cima e o de baixo); na diagonal, o passo de cada um em u e em v. */
+	public static final int[] ALCANCE_DOS_BRACOS = {5, 7};
+	public static final int[] ALCANCE_NA_DIAGONAL = {4, 5};
+
+	/**
+	 * Os BRAÇOS da torre (o de cima em h − 1 e o de baixo em h − 6) com as correntes dos isoladores nas pontas: ao longo de u, ou na
+	 * DIAGONAL (de (−a, −a) a (+a, +a): a VIGA_DIAGONAL de canto a canto, para a linha que corre na diagonal); 'semBraco' tira a ponta +u do
+	 * braço de baixo. Devolve as pontas onde os cabos prendem {u, y, v} (o pé da corrente; null na que falta), na ordem: o de cima −, o de
+	 * cima +, o de baixo −, o de baixo +.
+	 */
+	public static int[][] bracosDaTorre(Obra o, int cu, int cv, int h, boolean semBraco, boolean diagonal) {
+		int[][] pontas = new int[4][];
+		int i = 0;
 		for (int by : new int[] {h - 1, h - 6}) {
-			int alcance = by == h - 1 ? 5 : 7;
-			for (int u = cu - alcance; u <= cu + alcance; u++) {
-				if (semBraco && by == h - 6 && u > cu + 1) {
+			int alcance = diagonal ? (by == h - 1 ? ALCANCE_NA_DIAGONAL[0] : ALCANCE_NA_DIAGONAL[1]) : by == h - 1 ? ALCANCE_DOS_BRACOS[0] : ALCANCE_DOS_BRACOS[1];
+			for (int k = -alcance; k <= alcance; k++) {
+				if (semBraco && by == h - 6 && k > 1) {
 					continue;
 				}
-				o.por(u, by, cv, Material.VIGA, 0);
+				if (diagonal) {
+					// a viga diagonal virada para o norte corre de noroeste a sudeste (o modelo: lab/gera_energia.py), a diagonal (+u, +v) da obra.
+					// Só onde está vazio (a revisão da 1E, 17/10/2026): nas pernas (k = ±1) a perna fica inteira, e a viga encosta nela pelo canto.
+					// As vigas da diagonal só se tocam pelos cantos: quem as chama as põe DEPOIS do Obra.suporte (as 6 vizinhas não as ligam)
+					o.porSeVazio(cu + k, by, cv + k, Material.VIGA_DIAGONAL, 0);
+				} else {
+					o.por(cu + k, by, cv, Material.VIGA, 0);
+				}
 			}
-			for (int u : new int[] {cu - alcance, cu + alcance}) {
-				if (semBraco && by == h - 6 && u > cu) {
+			for (int k : new int[] {-alcance, alcance}) {
+				if (semBraco && by == h - 6 && k > 0) {
+					pontas[i++] = null;
 					continue;
 				}
-				o.por(u, by - 1, cv, Material.CORRENTE, 1);
-				o.por(u, by - 2, cv, Material.CORRENTE, 1);
+				int u = cu + k;
+				int v = diagonal ? cv + k : cv;
+				o.por(u, by - 1, v, Material.CORRENTE, 1);
+				o.por(u, by - 2, v, Material.CORRENTE, 1);
+				pontas[i++] = new int[] {u, by - 2, v};
 			}
 		}
+		return pontas;
+	}
+
+	// ============================================================================================== a subestação de cada planta
+	/** As formas da subestação pequena (a de cada planta e a das vilas: um desenho por objeto real). */
+	public enum FormaDaSubestacao { CABINE, PATIO, POSTE_H }
+
+	/** O sal do sorteio da subestação da planta (a atualização de variação: os canais 1820 a 1829 da indústria, reservados e sem uso). */
+	static final long SAL_DA_SUBESTACAO_DA_PLANTA = 0x5B57_0820_0000_1820L;
+	/** A chance de cada forma na planta: a cabine 45%, o pátio 40%, o H de dois postes 15% (o plano §5.4 E). */
+	static final double[] CHANCES_DA_FORMA = {0.45, 0.85, 1.0};
+
+	/** O tamanho {u, v} de cada forma (com o porte: 0 o pequeno, 1 o grande). */
+	public static int[] tamanho(FormaDaSubestacao f, int porte) {
+		return switch (f) {
+			case CABINE -> new int[] {9 + 2 * porte, 11 + 2 * porte};
+			case PATIO -> new int[] {12 + 4 * porte, 10 + 2 * porte};
+			case POSTE_H -> new int[] {6 + porte, 4 + porte};
+		};
+	}
+
+	/** O retângulo [u0, v0] × [u0 + tu − 1, v0 + tv − 1] (com 1 de folga) não tem nada de y = 1 a 8 (o chão de y = 0 pode ter)? */
+	private static boolean vazio(Obra o, int u0, int v0, int tu, int tv) {
+		if (u0 < 2 || v0 < 2 || u0 + tu + 1 >= o.lu - 1 || v0 + tv + 1 >= o.lv - 1) {
+			return false;
+		}
+		for (int u = u0 - 1; u <= u0 + tu; u++) {
+			for (int v = v0 - 1; v <= v0 + tv; v++) {
+				for (int y = 1; y <= 8; y++) {
+					if (o.em(u, y, v) != Material.NADA) {
+						return false;
+					}
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * A SUBESTAÇÃO DA PLANTA (a atualização de variação, a frente 1E, 17/10/2026; o pedido do dono: "uma subestação própria dentro de cada
+	 * planta industrial"; o plano §5.4 E): a última peça do lote, num sorteio próprio (a semente do lote com o SAL_DA_SUBESTACAO_DA_PLANTA:
+	 * o r do lote não anda, e o resto do lote fica igual), num canto VAZIO sorteado (os quatro cantos numa ordem sorteada, depois a beira do
+	 * lote de 4 em 4, depois qualquer vão livre de dentro, de 3 em 3): a forma sorteada (a cabine 45%, o pátio 40%, o H 15%) e, se ela não
+	 * couber em lugar nenhum, a outra que couber (na ordem: a cabine, o pátio, o H). Os
+	 * veículos do lote em cima dela saem. Sem lugar nenhum (o lote cheio), nenhuma: o PlantaDaIndustriaTest mede.
+	 */
+	static void subestacaoDaPlanta(Obra o, long semente, double estado, List<Veiculo> veiculos, List<Marco> marcos) {
+		SplittableRandom q = new SplittableRandom(semente ^ SAL_DA_SUBESTACAO_DA_PLANTA);
+		double u = q.nextDouble();
+		int primeira = u < CHANCES_DA_FORMA[0] ? 0 : u < CHANCES_DA_FORMA[1] ? 1 : 2;
+		int canto0 = q.nextInt(4);
+		boolean espelhada = q.nextBoolean();
+		long desenho = q.nextLong();
+		FormaDaSubestacao[] formas = FormaDaSubestacao.values();
+		List<FormaDaSubestacao> ordem = new ArrayList<>();
+		ordem.add(formas[primeira]);
+		for (FormaDaSubestacao f : formas) {
+			if (f != formas[primeira]) {
+				ordem.add(f);
+			}
+		}
+		for (FormaDaSubestacao f : ordem) {
+			int[] t = tamanho(f, 0);
+			List<int[]> lugares = new ArrayList<>();
+			for (int c = 0; c < 4; c++) {
+				int canto = (canto0 + c) & 3;
+				lugares.add(new int[] {(canto & 1) == 0 ? 3 : o.lu - 3 - t[0], (canto & 2) == 0 ? 3 : o.lv - 3 - t[1]});
+			}
+			// depois a beira do lote (o fundo e os lados) e, por último, qualquer vão livre de dentro
+			for (int a = 3; a + t[0] + 3 < o.lu; a += 4) {
+				lugares.add(new int[] {a, o.lv - 3 - t[1]});
+			}
+			for (int b = 3; b + t[1] + 3 < o.lv; b += 4) {
+				lugares.add(new int[] {3, b});
+				lugares.add(new int[] {o.lu - 3 - t[0], b});
+			}
+			for (int b = 3; b + t[1] + 3 < o.lv; b += 3) {
+				for (int a = 3; a + t[0] + 3 < o.lu; a += 3) {
+					lugares.add(new int[] {a, b});
+				}
+			}
+			for (int[] l : lugares) {
+				if (!vazio(o, l[0], l[1], t[0], t[1])) {
+					continue;
+				}
+				subestacaoPequena(o, l[0], l[1], f, 0, espelhada, 1 - estado, new SplittableRandom(desenho));
+				veiculos.removeIf(v -> v.u() > l[0] - 3 && v.u() < l[0] + t[0] + 3 && v.v() > l[1] - 3 && v.v() < l[1] + t[1] + 3);
+				marcos.add(new Marco("subestacao_da_planta_" + f.name().toLowerCase(java.util.Locale.ROOT), l[0] + t[0] / 2.0, l[1] + t[1] / 2.0, 4));
+				return;
+			}
+		}
+	}
+
+	/**
+	 * A SUBESTAÇÃO PEQUENA em (u0, v0) (a frente em v0: o portão), da forma e do porte, espelhada ou não (o lado da porta e do
+	 * transformador): a CABINE de concreto com a veneziana de grade e o transformador cercado atrás; o PÁTIO de alambrado com 1 ou 2
+	 * transformadores e o pórtico; o H de dois postes com a plataforma e o transformador em cima. O estrago pela 'falta'. Devolve as pontas
+	 * onde a linha chega {u, y, v} (o alto do pórtico, dos postes ou do mastro da cabine).
+	 */
+	public static List<int[]> subestacaoPequena(Obra o, int u0, int v0, FormaDaSubestacao f, int porte, boolean espelhada, double falta, SplittableRandom r) {
+		int[] t = tamanho(f, porte);
+		int u1 = u0 + t[0] - 1;
+		int v1 = v0 + t[1] - 1;
+		List<int[]> chegada = new ArrayList<>();
+		switch (f) {
+			case CABINE -> {
+				// a cabine na frente (5 × 4, 1 andar), a veneziana de grade num lado, o pátio cercado do transformador atrás
+				int cw = 5 + porte;
+				int cu = espelhada ? u1 - cw + 1 : u0;
+				predioSimples(o, cu, v0, cw, 4, 1, Material.CONCRETO, falta, r);
+				for (int y = 1; y <= 2; y++) {
+					o.por(espelhada ? cu : cu + cw - 1, y, v0 + 2, Material.GRADE, 2);
+				}
+				int tv = v0 + 5;
+				for (int u = u0; u <= u1; u++) {
+					for (int v = tv; v <= v1; v++) {
+						o.por(u, 0, v, Material.CASCALHO);
+						boolean borda = u == u0 || u == u1 || v == v1;
+						if (borda) {
+							for (int y = 1; y <= 2; y++) {
+								if ((u + v) % 4 == 0) {
+									o.por(u, y, v, Material.TUBO, 1);
+								} else if (r.nextDouble() > falta * 0.4) {
+									o.por(u, y, v, Material.ALAMBRADO, v == v1 ? 0 : 2);
+								}
+							}
+						}
+					}
+				}
+				int tu = espelhada ? u0 + 2 : u1 - 4;
+				// o transformador e, atrás dele, o mastro de chegada da linha. No porte pequeno (o pátio de 6), o transformador fica 1 mais
+				// para a frente e o mastro vai na cerca do fundo (a revisão da 1E, 17/10/2026: antes o mastro atravessava o tanque e o
+				// conservador, e o tanque comia a cerca do fundo)
+				int tz = porte == 0 ? tv : tv + 1;
+				int mv = porte == 0 ? v1 : v1 - 1;
+				transformador(o, tu, tz, falta, r);
+				for (int y = 1; y <= 7; y++) {
+					o.por(tu + 1, y, mv, Material.TUBO, 1);
+				}
+				o.por(tu + 1, 7, mv, Material.VIGA, 0);
+				chegada.add(new int[] {tu + 1, 7, mv});
+			}
+			case PATIO -> {
+				for (int u = u0; u <= u1; u++) {
+					for (int v = v0; v <= v1; v++) {
+						o.por(u, 0, v, Material.CASCALHO);
+						boolean borda = u == u0 || u == u1 || v == v0 || v == v1;
+						if (!borda || v == v0 && Math.abs(u - (u0 + u1) / 2) <= 1) {
+							continue;
+						}
+						for (int y = 1; y <= 2; y++) {
+							if ((u + v) % 4 == 0 || (u == u0 || u == u1) && (v == v0 || v == v1)) {
+								o.por(u, y, v, Material.TUBO, 1);
+							} else if (r.nextDouble() > falta * 0.4) {
+								o.por(u, y, v, Material.ALAMBRADO, v == v0 || v == v1 ? 0 : 2);
+							}
+						}
+					}
+				}
+				int n = porte == 1 || r.nextBoolean() ? 2 : 1;
+				for (int k = 0; k < n; k++) {
+					int tu = espelhada ? u1 - 5 - k * 6 : u0 + 2 + k * 6;
+					if (tu >= u0 + 2 && tu + 3 <= u1 - 1) {
+						transformador(o, tu, v0 + 2, falta, r);
+					}
+				}
+				int pv = v1 - 2;
+				portico(o, u0 + 2, u1 - 2, pv, 6, falta);
+				chegada.add(new int[] {u0 + 2, 6, pv});
+				chegada.add(new int[] {(u0 + u1) / 2, 6, pv});
+				chegada.add(new int[] {u1 - 2, 6, pv});
+			}
+			case POSTE_H -> {
+				// os dois postes de concreto (o tubo) a 3 de distância, a plataforma de grade no meio da altura e o transformador em cima dela
+				int pa = espelhada ? u1 - 1 : u0 + 1;
+				int pb = espelhada ? pa - 3 : pa + 3;
+				int pv = v0 + t[1] / 2;
+				for (int y = 0; y <= 8 + porte; y++) {
+					o.por(pa, y, pv, y == 0 ? Material.CONCRETO : Material.TUBO, 1);
+					o.por(pb, y, pv, y == 0 ? Material.CONCRETO : Material.TUBO, 1);
+				}
+				int lo = Math.min(pa, pb);
+				for (int u = lo; u <= lo + 3; u++) {
+					o.por(u, 4, pv, Material.GRADE_DE_PISO);
+					o.por(u, 8 + porte, pv, Material.VIGA, 0);
+				}
+				o.caixa(lo + 1, 5, pv, lo + 2, 6, pv, Material.CHAPA);
+				if (r.nextDouble() > falta * 0.5) {
+					o.por(lo + 1, 7, pv, Material.TUBO, 1);
+				}
+				chegada.add(new int[] {lo, 8 + porte, pv});
+				chegada.add(new int[] {lo + 3, 8 + porte, pv});
+			}
+		}
+		return chegada;
 	}
 
 	// ============================================================================================== o armazém e o preenchimento

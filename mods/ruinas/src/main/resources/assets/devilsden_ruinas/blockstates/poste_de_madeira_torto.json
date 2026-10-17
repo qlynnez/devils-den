@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,inclinacao=meia": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_meia"
+    },
+    "facing=north,inclinacao=forte": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_forte"
+    },
+    "facing=east,inclinacao=meia": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_meia",
+      "y": 90
+    },
+    "facing=east,inclinacao=forte": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_forte",
+      "y": 90
+    },
+    "facing=south,inclinacao=meia": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_meia",
+      "y": 180
+    },
+    "facing=south,inclinacao=forte": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_forte",
+      "y": 180
+    },
+    "facing=west,inclinacao=meia": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_meia",
+      "y": 270
+    },
+    "facing=west,inclinacao=forte": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_torto_forte",
+      "y": 270
+    }
+  }
+}

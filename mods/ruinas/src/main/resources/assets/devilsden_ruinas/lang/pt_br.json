@@ -134,5 +134,11 @@
   "block.devilsden_ruinas.lixo_compactado": "Lixo Compactado",
   "block.devilsden_ruinas.manta_de_pead": "Manta de PEAD",
   "block.devilsden_ruinas.lodo_seco": "Lodo Seco",
-  "block.devilsden_ruinas.tampa_de_dreno": "Tampa de Dreno de Gás"
+  "block.devilsden_ruinas.tampa_de_dreno": "Tampa de Dreno de Gás",
+  "block.devilsden_ruinas.poste_de_madeira": "Poste de Madeira",
+  "block.devilsden_ruinas.poste_de_madeira_torto": "Poste de Madeira Torto",
+  "block.devilsden_ruinas.cruzeta": "Cruzeta",
+  "block.devilsden_ruinas.isolador_do_poste": "Isolador do Poste",
+  "block.devilsden_ruinas.viga_diagonal": "Viga Diagonal",
+  "block.devilsden_ruinas.ponta_da_torre": "Ponta da Torre"
 }

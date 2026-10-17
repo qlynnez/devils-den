@@ -134,5 +134,11 @@
   "block.devilsden_ruinas.lixo_compactado": "Compacted Waste",
   "block.devilsden_ruinas.manta_de_pead": "HDPE Liner",
   "block.devilsden_ruinas.lodo_seco": "Dried Sludge",
-  "block.devilsden_ruinas.tampa_de_dreno": "Gas Vent Cap"
+  "block.devilsden_ruinas.tampa_de_dreno": "Gas Vent Cap",
+  "block.devilsden_ruinas.poste_de_madeira": "Wooden Utility Pole",
+  "block.devilsden_ruinas.poste_de_madeira_torto": "Leaning Wooden Pole",
+  "block.devilsden_ruinas.cruzeta": "Crossarm",
+  "block.devilsden_ruinas.isolador_do_poste": "Pole Insulator",
+  "block.devilsden_ruinas.viga_diagonal": "Diagonal Beam",
+  "block.devilsden_ruinas.ponta_da_torre": "Tower Peak"
 }

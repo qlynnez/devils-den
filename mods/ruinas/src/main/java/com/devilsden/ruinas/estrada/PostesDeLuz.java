@@ -33,10 +33,26 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * Desde as juntas em toda parte (07/10/2026), a mesma conta serve a quem não é da estrada: os postes da rotatória do centro
  * da metrópole (Rotatoria.poste, pelo pecas(Estado, ...)) e as peças dos mastros do aeroporto (PlantaDoAeroporto.pecas, que
  * usa a Peca e a regra das juntas; a LUMINARIA_CAIDA é a da ponta do mastro caído).
+ *
+ * A REDE DA RODOVIA (a atualização de variação, a frente 1E, 17/10/2026; o plano da variação §5.4 A): na rodovia, o REGIME do pedaço
+ * (RedeDaRodovia) diz o poste de cada estação: o de metal da ILUMINADA (o de hoje, com o isolador no alto e os 2 fios), o de madeira da
+ * MADEIRA e da MADEIRA_SEM_FIO (só as estações pares, o passo de 72; a cruzeta de 3 blocos), nenhum na VAZIA; o lado é o do pedaço (um
+ * lado só), e o dado 31 de cada poste fica (o regime só muda os cortes: ESTADOS). As ruas e as avenidas não mudam (o PostesDeLuzTest). Na
+ * regra de antes (RedeDaRodovia.naRegraDeAntes, só nas provas), a rodovia volta à conta de antes.
  */
 public final class PostesDeLuz {
-	/** Como ficou o poste (o dado 31; o BATIDO sai do começo do INTEIRO). */
-	public enum Estado { INTEIRO, BATIDO, TOCO, CAIDO, SUMIDO }
+	/**
+	 * Como ficou o poste (o dado 31; o BATIDO sai do começo do INTEIRO). Os da rede da rodovia, no fim (a atualização de variação, 17/10/2026:
+	 * o código de antes não muda): o TORTO (o de metal dobrado sem o carro), o INCLINADO (o de madeira que pendeu: o toco alto e o alto
+	 * dobrado) e o SEM_CRUZETA (o de madeira de pé, sem a cruzeta: os fios caíram).
+	 */
+	public enum Estado { INTEIRO, BATIDO, TOCO, CAIDO, SUMIDO, TORTO, INCLINADO, SEM_CRUZETA }
+
+	/**
+	 * De que é o poste: o cano de metal de antes (SIMPLES: as ruas, as avenidas e a rodovia na regra de antes), o de metal da rede (METAL: a
+	 * ILUMINADA da rodovia, com o isolador no alto) e o de madeira (MADEIRA: a cruzeta, os 3 ou 4 fios).
+	 */
+	public enum Feitio { SIMPLES, METAL, MADEIRA }
 
 	/** A parte dos postes que um carro derrubou (tirada dos inteiros). ⚑ Proposta do agente: ~1 por km de rodovia. */
 	public static final double CHANCE_BATIDO = 0.035;
@@ -67,7 +83,10 @@ public final class PostesDeLuz {
 	}
 
 	/**
-	 * Uma peça do poste, a partir do pé (dx, dy, dz): o que é, a forma (JuntasDoPoste; a RETO é o bloco simples) e o rumo
+	 * Uma peça do poste, a partir do pé (dx, dy, dz): o que é, a forma (JuntasDoPoste; a RETO é o bloco simples) e o rumo. No poste de
+	 * MADEIRA (a rede da rodovia, 17/10/2026: as mesmas partes, para quem lê as peças não mudar), o POSTE é o tronco (RETO ou o TOCO com as
+	 * lascas), o DEITADO o tronco caído, o TORTO o alto dobrado e o BRACO a CRUZETA (RETO o meio, com o alto do tronco; PONTA as pontas, o
+	 * rumo para fora); o bloco de cada uma sai do feitio do poste (Estrada.estadoDaPeca)
 	 * (0 norte, 1 leste, 2 sul, 3 oeste: o da forma; no braço reto e no deitado, o eixo). Na luminária, 'presaNoBraco'
 	 * diz que ela pende de um braço.
 	 */
@@ -79,7 +98,17 @@ public final class PostesDeLuz {
 	 * (x, z), a direção da estrada ali (dirX, dirZ), o estado, a altura do que fica em pé (o inteiro, 6; o toco e o
 	 * batido, a altura do toco; o caído, 1; o sumido, 0) e, no batido, se o poste dobrou forte (45 graus) ou meio (22,5).
 	 */
-	public record Poste(long k, double estacao, int lado, int x, int z, double dirX, double dirZ, Estado estado, int toco, boolean forte) {
+	public record Poste(long k, double estacao, int lado, int x, int z, double dirX, double dirZ, Estado estado, int toco, boolean forte, Feitio feitio) {
+		/** O poste de metal de antes (SIMPLES): o das ruas, o da regra de antes e o de quem o refaz no estado novo (a queda na metrópole). */
+		public Poste(long k, double estacao, int lado, int x, int z, double dirX, double dirZ, Estado estado, int toco, boolean forte) {
+			this(k, estacao, lado, x, z, dirX, dirZ, estado, toco, forte, Feitio.SIMPLES);
+		}
+
+		/** O poste de pé, inteiro, que segura os fios (o de metal com o isolador, o de madeira com a cruzeta)? */
+		public boolean seguraFio() {
+			return this.estado == Estado.INTEIRO && this.feitio != Feitio.SIMPLES;
+		}
+
 		/** Para fora da pista, do lado do poste (a normal com o sinal do lado): x. */
 		public double foraX() {
 			return -this.dirZ * this.lado;
@@ -105,7 +134,64 @@ public final class PostesDeLuz {
 	 * - SUMIDO: nada.
 	 */
 	public static List<Peca> pecas(Poste p) {
-		return pecas(p.estado(), p.toco(), Sinalizacao.rumo(p.foraX(), p.foraZ()), Sinalizacao.rumo(p.dirX(), p.dirZ()));
+		int fora = Sinalizacao.rumo(p.foraX(), p.foraZ());
+		int ao = Sinalizacao.rumo(p.dirX(), p.dirZ());
+		if (p.feitio() == Feitio.MADEIRA) {
+			return daMadeira(p.estado(), p.toco(), fora, ao);
+		}
+		// o de metal da rede: as peças de hoje (o torto é o batido sem o carro); o isolador no alto é da Estrada (não é das juntas)
+		return pecas(p.estado() == Estado.TORTO ? Estado.BATIDO : p.estado(), p.toco(), fora, ao);
+	}
+
+	/** O comprimento do poste de madeira caído (os deitados depois do toco), como o de metal. */
+	public static final int CAIDO_DE_MADEIRA = 4;
+
+	/**
+	 * As peças do poste de MADEIRA (a rede da rodovia, 17/10/2026), de baixo para cima (as partes de antes: Peca): o INTEIRO, o tronco de
+	 * 'altura' (7 ou 8) com a cruzeta no último bloco (o BRACO: o meio, com o tronco, e as duas pontas de través da pista, a 1 bloco: os 3
+	 * isoladores); o SEM_CRUZETA, só o tronco; o TOCO, de 1 a 3 com as lascas; o CAIDO, o toco e os deitados ao longo da estrada; o
+	 * INCLINADO e o BATIDO, o toco e o alto dobrado para fora da pista (o TORTO); o SUMIDO, nada.
+	 */
+	public static List<Peca> daMadeira(Estado estado, int altura, int fora, int ao) {
+		List<Peca> pecas = new ArrayList<>();
+		switch (estado) {
+			case INTEIRO -> {
+				for (int y = 0; y < altura - 1; y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
+				}
+				int[] d = JuntasDoPoste.passo(fora);
+				pecas.add(new Peca(0, altura - 1, 0, Parte.BRACO, JuntasDoPoste.Forma.RETO, fora, false));
+				pecas.add(new Peca(d[0], altura - 1, d[1], Parte.BRACO, JuntasDoPoste.Forma.PONTA, fora, false));
+				pecas.add(new Peca(-d[0], altura - 1, -d[1], Parte.BRACO, JuntasDoPoste.Forma.PONTA, (fora + 2) & 3, false));
+			}
+			case SEM_CRUZETA -> {
+				for (int y = 0; y < altura; y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
+				}
+			}
+			case TOCO -> {
+				for (int y = 0; y < altura; y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, y == altura - 1 ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO, fora, false));
+				}
+			}
+			case CAIDO -> {
+				int[] d = JuntasDoPoste.passo(ao);
+				pecas.add(new Peca(0, 0, 0, Parte.POSTE, JuntasDoPoste.Forma.TOCO, ao, false));
+				for (int i = 1; i <= CAIDO_DE_MADEIRA; i++) {
+					pecas.add(new Peca(d[0] * i, 0, d[1] * i, Parte.DEITADO, JuntasDoPoste.Forma.RETO, ao, false));
+				}
+			}
+			case INCLINADO, BATIDO, TORTO -> {
+				for (int y = 0; y < altura; y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
+				}
+				pecas.add(new Peca(0, altura, 0, Parte.TORTO, JuntasDoPoste.Forma.RETO, fora, false));
+			}
+			case SUMIDO -> {
+				// o poste sumiu (levaram a madeira)
+			}
+		}
+		return pecas;
 	}
 
 	/**
@@ -162,8 +248,15 @@ public final class PostesDeLuz {
 							false));
 				}
 			}
-			case SUMIDO -> {
-				// o poste sumiu (levaram o metal)
+			case SUMIDO, INCLINADO, SEM_CRUZETA -> {
+				// o poste sumiu (levaram o metal); o INCLINADO e o SEM_CRUZETA são só da madeira (daMadeira)
+			}
+			case TORTO -> {
+				// o torto de metal é o batido sem o carro (pecas(Poste) troca antes de chegar aqui)
+				for (int y = 0; y < altura; y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
+				}
+				pecas.add(new Peca(0, altura, 0, Parte.TORTO, JuntasDoPoste.Forma.RETO, fora, false));
 			}
 		}
 		return pecas;
@@ -184,19 +277,19 @@ public final class PostesDeLuz {
 	}
 
 	/** A estação do poste k (no meio do espaço dele). */
-	private static double estacao(Trecho t, long k) {
+	public static double estacao(Trecho t, long k) {
 		double espaco = espaco(t);
 		return k * espaco + espaco / 2;
 	}
 
-	/** O poste k existe na conta? (fora das pontas e do trecho destruído) */
+	/** O poste k existe na conta de antes? (fora das pontas e do trecho destruído) */
 	private static boolean existe(Trecho t, Desgaste d, long k) {
 		double s = estacao(t, k);
 		double pontas = pontas(t);
 		return s >= pontas && s <= t.comprimento() - pontas && !d.destruido(t, s);
 	}
 
-	/** O estado pelo dado 31 do poste (sorte de 0 a 1). */
+	/** O estado pelo dado 31 do poste (sorte de 0 a 1): a conta de antes (as ruas, as avenidas e a rodovia na regra de antes). */
 	public static Estado estado(double sorte) {
 		if (sorte < CHANCE_BATIDO) {
 			return Estado.BATIDO;
@@ -210,13 +303,75 @@ public final class PostesDeLuz {
 		return sorte < 0.8 ? Estado.CAIDO : Estado.SUMIDO;
 	}
 
-	/** O poste da estação k do trecho, ou null se ali não há poste (nas pontas, no trecho destruído). */
+	/**
+	 * Os CORTES do dado 31 em cada regime da rede da rodovia (a atualização de variação; ⚑ proposta do agente, o plano §5.4 A e o ERE §4.1, com
+	 * o torto e o inclinado abaixo do teto de 10% dos postes): o fim de cada estado, na ordem dos ESTADOS_*.
+	 * <ul>
+	 * <li>ILUMINADA (metal): batido 3,5, inteiro 58, torto 6, toco 12, caído 12, sumido 8,5;</li>
+	 * <li>MADEIRA: batido 2,5, inteiro 63,5, inclinado 8, toco 8, caído 10, sumido 4, sem cruzeta 4;</li>
+	 * <li>MADEIRA_SEM_FIO: batido 2, inteiro 48, inclinado 8, toco 14, caído 14, sumido 10, sem cruzeta 4.</li>
+	 * </ul>
+	 */
+	static final double[] CORTES_METAL = {0.035, 0.615, 0.675, 0.795, 0.915, 1.0};
+	static final Estado[] ESTADOS_METAL = {Estado.BATIDO, Estado.INTEIRO, Estado.TORTO, Estado.TOCO, Estado.CAIDO, Estado.SUMIDO};
+	static final double[] CORTES_MADEIRA = {0.025, 0.66, 0.74, 0.82, 0.92, 0.96, 1.0};
+	static final double[] CORTES_SEM_FIO = {0.02, 0.50, 0.58, 0.72, 0.86, 0.96, 1.0};
+	static final Estado[] ESTADOS_MADEIRA = {Estado.BATIDO, Estado.INTEIRO, Estado.INCLINADO, Estado.TOCO, Estado.CAIDO, Estado.SUMIDO,
+			Estado.SEM_CRUZETA};
+
+	private static double[] cortes(RedeDaRodovia.Regime regime) {
+		return switch (regime) {
+			case ILUMINADA -> CORTES_METAL;
+			case MADEIRA -> CORTES_MADEIRA;
+			default -> CORTES_SEM_FIO;
+		};
+	}
+
+	/** O estado pelo dado 31 no regime (o primeiro corte acima da sorte); a regra de antes e a VAZIA, estado(sorte). */
+	public static Estado estado(RedeDaRodovia.Regime regime, double sorte) {
+		if (regime != RedeDaRodovia.Regime.ILUMINADA && regime != RedeDaRodovia.Regime.MADEIRA && regime != RedeDaRodovia.Regime.MADEIRA_SEM_FIO) {
+			return estado(sorte);
+		}
+		double[] cortes = cortes(regime);
+		Estado[] estados = regime == RedeDaRodovia.Regime.ILUMINADA ? ESTADOS_METAL : ESTADOS_MADEIRA;
+		for (int i = 0; i < cortes.length; i++) {
+			if (sorte < cortes[i]) {
+				return estados[i];
+			}
+		}
+		return estados[estados.length - 1];
+	}
+
+	/** O começo e o fim do corte do TOCO no regime (a altura do toco pela sorte, como a conta de antes). */
+	private static double[] faixaDoToco(RedeDaRodovia.Regime regime) {
+		double[] cortes = cortes(regime);
+		Estado[] estados = regime == RedeDaRodovia.Regime.ILUMINADA ? ESTADOS_METAL : ESTADOS_MADEIRA;
+		for (int i = 1; i < estados.length; i++) {
+			if (estados[i] == Estado.TOCO) {
+				return new double[] {cortes[i - 1], cortes[i]};
+			}
+		}
+		return new double[] {0, 1};
+	}
+
+	/** O poste da estação k do trecho, ou null se ali não há poste (nas pontas, no trecho destruído, no pedaço vazio). */
 	public static Poste daEstacao(Trecho t, Desgaste d, long k) {
+		return daEstacao(t, d, t.rua() ? null : RedeDaRodovia.pedacos(t, d), k);
+	}
+
+	/** O mesmo, com os pedaços da rede já contados (null nas ruas e nas avenidas). */
+	public static Poste daEstacao(Trecho t, Desgaste d, List<RedeDaRodovia.Pedaco> pedacos, long k) {
 		if (!existe(t, d, k)) {
 			return null;
 		}
 		double s = estacao(t, k);
-		int lado = (k & 1) == 0 ? 1 : -1;
+		RedeDaRodovia.Pedaco pedaco = pedacos == null ? null : RedeDaRodovia.em(pedacos, s);
+		RedeDaRodovia.Regime regime = pedaco == null ? RedeDaRodovia.Regime.ANTIGA : pedaco.regime();
+		boolean madeira = regime == RedeDaRodovia.Regime.MADEIRA || regime == RedeDaRodovia.Regime.MADEIRA_SEM_FIO;
+		if (regime == RedeDaRodovia.Regime.VAZIA || madeira && (k & 1) != 0) {
+			return null;
+		}
+		int lado = regime == RedeDaRodovia.Regime.ANTIGA ? (k & 1) == 0 ? 1 : -1 : pedaco.lado();
 		double[] p = Povoados.pontoNaEstacao(t, s);
 		double[] dir = Povoados.direcaoNaEstacao(t, s);
 		double nx = -dir[1];
@@ -225,16 +380,35 @@ public final class PostesDeLuz {
 		int bx = (int) Math.floor(p[0] + nx * lado * (t.via().borda - 0.5));
 		int bz = (int) Math.floor(p[1] + nz * lado * (t.via().borda - 0.5));
 		double sorte = d.dado(t.semente(), k, 31);
-		Estado estado = estado(sorte);
+		if (regime == RedeDaRodovia.Regime.ANTIGA) {
+			Estado estado = estado(sorte);
+			int toco = switch (estado) {
+				case INTEIRO -> Estrada.ALTURA_POSTE;
+				case BATIDO -> d.dado(t.semente(), k, 32) < 0.5 ? 1 : 2;
+				case TOCO -> 1 + (int) ((sorte - 0.35) / 0.25 * 3);
+				case CAIDO -> 1;
+				default -> 0;
+			};
+			boolean forte = estado == Estado.BATIDO && d.dado(t.semente(), k, 33) < 0.5;
+			return new Poste(k, s, lado, bx, bz, dir[0], dir[1], estado, toco, forte, Feitio.SIMPLES);
+		}
+		Estado estado = pedaco.derrubado(s) ? Estado.CAIDO : estado(regime, sorte);
+		int alto = madeira ? 7 + (d.dado(t.semente(), k, RedeDaRodovia.C_ALTURA) < 0.5 ? 0 : 1) : Estrada.ALTURA_POSTE;
 		int toco = switch (estado) {
-			case INTEIRO -> Estrada.ALTURA_POSTE;
+			case INTEIRO, SEM_CRUZETA -> alto;
 			case BATIDO -> d.dado(t.semente(), k, 32) < 0.5 ? 1 : 2;
-			case TOCO -> 1 + (int) ((sorte - 0.35) / 0.25 * 3);
+			case TORTO -> d.dado(t.semente(), k, 32) < 0.5 ? 2 : 3;
+			case INCLINADO -> Math.min(alto - 2, 4 + (int) (3 * d.dado(t.semente(), k, RedeDaRodovia.C_INCLINADO)));
+			case TOCO -> {
+				double[] f = faixaDoToco(regime);
+				yield Math.max(1, Math.min(3, 1 + (int) ((sorte - f[0]) / (f[1] - f[0]) * 3)));
+			}
 			case CAIDO -> 1;
 			case SUMIDO -> 0;
 		};
-		boolean forte = estado == Estado.BATIDO && d.dado(t.semente(), k, 33) < 0.5;
-		return new Poste(k, s, lado, bx, bz, dir[0], dir[1], estado, toco, forte);
+		boolean forte = (estado == Estado.BATIDO || estado == Estado.TORTO) && d.dado(t.semente(), k, 33) < 0.5
+				|| estado == Estado.INCLINADO && d.dado(t.semente(), k, 33) < 0.25;
+		return new Poste(k, s, lado, bx, bz, dir[0], dir[1], estado, toco, forte, madeira ? Feitio.MADEIRA : Feitio.METAL);
 	}
 
 	/**
@@ -243,9 +417,10 @@ public final class PostesDeLuz {
 	 */
 	public static List<Poste> entre(Trecho t, Desgaste d, double s0, double s1) {
 		double espaco = espaco(t);
+		List<RedeDaRodovia.Pedaco> pedacos = t.rua() ? null : RedeDaRodovia.pedacos(t, d);
 		List<Poste> postes = new ArrayList<>();
 		for (long k = (long) Math.floor(s0 / espaco) - 1; k <= (long) Math.ceil(s1 / espaco); k++) {
-			Poste p = daEstacao(t, d, k);
+			Poste p = daEstacao(t, d, pedacos, k);
 			if (p != null) {
 				postes.add(p);
 			}
@@ -260,13 +435,30 @@ public final class PostesDeLuz {
 
 	/**
 	 * Há um poste (em qualquer estado, até o sumido: o toco ou o buraco dele) no lado 'lado' do trecho a menos de
-	 * 'folga' da estação 's'? O mobiliário das ruas desvia dele (a mesma conta que a Sinalizacao tinha).
+	 * 'folga' da estação 's'? O mobiliário das ruas desvia dele (a mesma conta que a Sinalizacao tinha). Na rodovia, o poste da rede: o
+	 * lado do pedaço, nenhum no vazio, a madeira só nas estações pares.
 	 */
 	public static boolean perto(Trecho t, Desgaste d, double s, int lado, double folga) {
 		double espaco = espaco(t);
+		List<RedeDaRodovia.Pedaco> pedacos = t.rua() ? null : RedeDaRodovia.pedacos(t, d);
+		boolean antes = pedacos == null || pedacos.get(0).regime() == RedeDaRodovia.Regime.ANTIGA;
 		for (long k = (long) Math.floor((s - folga) / espaco) - 1; k <= (long) Math.ceil((s + folga) / espaco); k++) {
-			int ladoK = (k & 1) == 0 ? 1 : -1;
-			if (ladoK == lado && Math.abs(estacao(t, k) - s) < folga && existe(t, d, k)) {
+			double sk = estacao(t, k);
+			if (Math.abs(sk - s) >= folga || !existe(t, d, k)) {
+				continue;
+			}
+			int ladoK;
+			if (antes) {
+				ladoK = (k & 1) == 0 ? 1 : -1;
+			} else {
+				RedeDaRodovia.Pedaco p = RedeDaRodovia.em(pedacos, sk);
+				boolean madeira = p.regime() == RedeDaRodovia.Regime.MADEIRA || p.regime() == RedeDaRodovia.Regime.MADEIRA_SEM_FIO;
+				if (p.regime() == RedeDaRodovia.Regime.VAZIA || madeira && (k & 1) != 0) {
+					continue;
+				}
+				ladoK = p.lado();
+			}
+			if (ladoK == lado) {
 				return true;
 			}
 		}

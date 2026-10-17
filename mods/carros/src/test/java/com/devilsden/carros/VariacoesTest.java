@@ -40,8 +40,18 @@ import com.devilsden.terra.vulcao.Vulcoes;
 class VariacoesTest {
 	/** Os carros dos distritos (as plantas de 4 x 4 células de metrópole do mundo 11; 6 plantas, 141 veículos), no commit de reserva. */
 	static final long DIGITAL_DOS_DISTRITOS = 0xA405AA58B7B211F7L;
-	/** Os veículos de antes dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (7.645 carros, a projeção), no commit de reserva. */
+	/**
+	 * Os veículos de antes dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (7.645 carros, a projeção), no commit de reserva. Desde a
+	 * integração da onda 1 (17/10/2026), na REGRA DE ANTES dos postes (RedeDaRodovia.naRegraDeAntes): a rede da 1E muda de propósito os carros das
+	 * rodovias (o NoPoste com os regimes; a prova do limite dela está no RodoviasDeAntesTest).
+	 */
 	static final long DIGITAL_DOS_CHUNKS = 0x7B086732BFCA3CB0L;
+	/**
+	 * A mesma conta com a rede da rodovia (a integração da onda 1, 17/10/2026; o conflito entre a 1V e a 1E: a 1V tirou a DIGITAL_DOS_CHUNKS no
+	 * commit de reserva, e a 1E muda os carros das rodovias em volta das metrópoles). A prova do limite: na regra de antes dos postes, a de antes
+	 * (DIGITAL_DOS_CHUNKS); o que muda com a rede é só o que a Frota das rodovias muda (o RodoviasDeAntesTest).
+	 */
+	static final long DIGITAL_DOS_CHUNKS_COM_A_REDE = 0xC2845F5B5565328AL;
 	/** Os tipos com variação (o decorador olha só estes; os caminhões virados com carga também). */
 	static final List<TipoDeCarro> ELEGIVEIS = List.of(TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.VAN, TipoDeCarro.PICAPE_DUPLA, TipoDeCarro.PICAPE,
 			TipoDeCarro.MOTO);
@@ -402,9 +412,20 @@ class VariacoesTest {
 
 	@Test
 	void osVeiculosDeAntesDosChunksSaoOsMesmos() {
-		long t0 = System.nanoTime();
-		// a mesma conta do commit de reserva, que rodou numa JVM nova: sem os guardados de outras classes
+		// a mesma conta do commit de reserva, que rodou numa JVM nova: sem os guardados de outras classes; na regra de antes dos postes (a de
+		// antes) e com a rede (a de hoje), cada uma num mundo novo, sem os guardados da outra (a Frota guarda os carros por trecho)
 		DevilsDenCarros.esquecerOMundo();
+		long antes = com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> osVeiculosDosChunks(" (na regra de antes dos postes)"));
+		DevilsDenCarros.esquecerOMundo();
+		long hoje = osVeiculosDosChunks(" (com a rede da rodovia)");
+		DevilsDenCarros.esquecerOMundo();
+		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes)");
+		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, hoje, "os veículos de antes dos chunks mudaram além do decorador e da rede da rodovia");
+	}
+
+	/** A projeção dos veículos dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o hash), impressa com o rótulo. */
+	private static long osVeiculosDosChunks(String rotulo) {
+		long t0 = System.nanoTime();
 		Rodovias r = ComposicoesTest.mundo(11);
 		List<Object> dosChunks = new ArrayList<>();
 		int metro = 0;
@@ -460,12 +481,12 @@ class VariacoesTest {
 			}
 		}
 		long h = HashDeAntes.hash(dosChunks);
-		System.out.printf(Locale.ROOT, "[medida] os veículos de antes dos chunks de 2 metrópoles: %d carros (%d com a variação, %d chunks com carga; mais %d "
-				+ "vezes um caminhão de lixo), 0x%016XL (o de antes 0x%016XL); o custo do veiculosDoChunk com o decorador, a carga e os caídos: %.3f ms por "
-				+ "chunk (%d chunks); %.1f s%n", nCarros, decorados, comCarga, caminhoes, h, DIGITAL_DOS_CHUNKS, custo / 1e6 / chunks, chunks,
-				(System.nanoTime() - t0) / 1e9);
+		System.out.printf(Locale.ROOT, "[medida] os veículos de antes dos chunks de 2 metrópoles%s: %d carros (%d com a variação, %d chunks com carga; mais %d "
+				+ "vezes um caminhão de lixo), 0x%016XL (o de antes 0x%016XL; com a rede 0x%016XL); o custo do veiculosDoChunk com o decorador, a carga e os "
+				+ "caídos: %.3f ms por chunk (%d chunks); %.1f s%n", rotulo, nCarros, decorados, comCarga, caminhoes, h, DIGITAL_DOS_CHUNKS,
+				DIGITAL_DOS_CHUNKS_COM_A_REDE, custo / 1e6 / chunks, chunks, (System.nanoTime() - t0) / 1e9);
 		assertTrue(decorados > 0 && caminhoes > 0, "a prova precisa de decorados e de caminhões");
-		assertEquals(DIGITAL_DOS_CHUNKS, h, "os veículos de antes dos chunks mudaram além do decorador");
+		return h;
 	}
 
 	/** A carga com as células ocupadas em listas (o int[] não compara pelo conteúdo). */

@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "travessa": "devilsden_ruinas:block/cruzeta",
+    "porcelana": "devilsden_ruinas:block/energia_porcelana",
+    "particle": "devilsden_ruinas:block/cruzeta"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        9,
+        3
+      ],
+      "to": [
+        9.5,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#travessa"
+        },
+        "south": {
+          "texture": "#travessa"
+        },
+        "east": {
+          "texture": "#travessa"
+        },
+        "west": {
+          "texture": "#travessa"
+        },
+        "up": {
+          "texture": "#travessa"
+        },
+        "down": {
+          "texture": "#travessa"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        13,
+        6.5
+      ],
+      "to": [
+        9.5,
+        13.75,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    },
+    {
+      "from": [
+        6.75,
+        14.5,
+        6.75
+      ],
+      "to": [
+        9.25,
+        15.1,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    }
+  ]
+}
