@@ -142,6 +142,10 @@ mesmo) e o tronco mais grosso (3 px de raio).
   `naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes` (a mesma conta na regra de antes dos postes dá as três de antes, uma a uma). O
   `PostesDeLuzTest` prova as ruas e as avenidas iguais e as rodovias, na regra de antes, poste a poste. O `PlantaDaIndustriaTest` prova
   que a subestação da planta só muda o canto dela (o lote sem ela dá as mesmas colunas fora do retângulo e os mesmos veículos).
+- **O resto igual** (o build inteiro de 17/10/2026, 49 min, os 134 testes das Ruínas, do Carros, do dev e da decoração): o `HashDeAntes`
+  (o `QuedaNaMetropoleTest`: a planta e a sinalização das cidades não leem o poste de rodovia), o `MilitaresTest` (o `NoPoste.tipo` intacto),
+  o `FrotaSemAQuedaTest` (só as ruas), os sítios de antes (as pistas, as quedas, os distritos, as bases, os presídios: ninguém de antes lê a
+  rede) e os 13 testes de tempo.
 - **O custo** (só impresso; nenhum teste afirma tempo): as 252 rodovias da rede em ~26 s (os fios de todos os postes: 27.466 pedaços); as
   subestações de 201 cidades em ~29 s; as linhas de 348 rodovias em ~29 s.
 - **As prévias** (`PreviaDaEnergiaTest`): as subestações (3 da metrópole, as 6 formas da vila, as 3 da planta), as torres (a reta e a
