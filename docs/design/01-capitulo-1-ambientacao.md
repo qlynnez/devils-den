@@ -645,6 +645,41 @@ repetitividade." As frentes:
 Observação do agente: o baú de entrega é "estilo motoboy/iFood" no pedido, mas a regra do projeto proíbe palavras e logos. O
 baú sai liso, na cor sem marca.
 
+## Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)
+
+O computador do dono está todo na renderização de um vídeo, então por agora só se planeja.
+
+**Os cortes da atualização de variação:** "Sim, nós podemos fazer todos esses pontos". São o kit da vila, o carro partido ao meio, o
+caminhão de lixo no aterro e os 5 móveis e 2 cenas da decoração parte 2. Ficam para "a próxima vez que a gente tiver os recursos do
+computador à disposição".
+
+**A decoração parte 3, "focada em expansão":** "explore mais recursos e conceitos que não apareceram nas duas primeiras versões".
+- **As áreas que ele nomeou:**
+  - os bombeiros, a polícia, os militares e as bases militares;
+  - as farmácias e os hospitais ("que eu acabei não vendo nas pranchas");
+  - os aeroportos: os tipos de bagagens, os assentos, os televisores, as esteiras e as filas;
+  - as indústrias: o maquinário específico, as esteiras e as máquinas de processamento;
+  - o metrô: "posters nas paredes, coisas do gênero";
+  - as prateleiras de supermercado quebradas, "com algum andar caído da prateleira, elas espalhadas no chão";
+  - o lixo de verdade: "latas no chão, garrafas plásticas no chão que não sejam meros pixels, mas que sejam realmente um objeto muito
+    pequeno no chão, mas que seja um objeto distinguível", e os jornais jogados nas ruas.
+- **Além da decoração:**
+  - as **mineradoras** no mapa, com veículos próprios e "a chance de aparição igual à dos terrenos sanitários" (os aterros);
+  - a **moto da polícia** ("ainda não vi nenhuma moto de polícia");
+  - o **patinete**, como outro veículo urbano.
+- **A meta:** "pelo menos 100 decorações novas", com um sistema de auditoria: "se, depois da auditoria, você vir que os subagentes não
+  estão conseguindo mais ter ideias novas ou que façam sentido, tudo bem: a gente vai com o número que der".
+- **O workflow pedido:**
+  1. Uma equipe de subagentes que pensa a fundo e gera a lista de decorações novas e das variações delas.
+  2. Um agente que julga as sugestões: o que faz sentido, e se algum agente alucinou ou repetiu o que já existe.
+  3. A lista de tudo o que entra na parte 3: "é justamente o que vai ser seguido, riscado e executado no próximo passo".
+
+Observação do agente:
+- **Mineradoras:** valem sem minério nenhum, pela regra dos minérios ([[sem-minerios-por-enquanto]]). São a cava, a rocha, o
+  britador, as esteiras e os caminhões.
+- **Posters do metrô:** só imagem, sem palavra nem logo.
+- O estudo e a lista ficam em `docs/design/estudos/decoracao3/`: a porta é o `LEIA.md` e a lista executável é o `lista.md`.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
