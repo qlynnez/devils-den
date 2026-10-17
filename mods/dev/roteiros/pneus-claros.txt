@@ -1,0 +1,42 @@
+# O pneu mais claro (o conserto da autoauditoria, 17/10/2026): a roda solta, a pilha e o pneu do acostamento, de perto, num mundo novo
+mundo teste_var_pneus 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 0 cima 0 3
+sincronizar 5000
+esperar 300
+foto pneu_roda_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir roda 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto pneu_roda_diagonal
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir pilha 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto pneu_pilha_0
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir pilha 1 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto pneu_pilha_1
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd pecas ir acostamento 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto pneu_acostamento_0
+sair
