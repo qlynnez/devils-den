@@ -65,7 +65,8 @@ medidos têm a data.
   sacos, as sacolas, as caixas e os miúdos em ~22% das colunas do lixo à mostra, fora das células dos veículos: o caminhão do Carros na
   plataforma, quando a 1V o puser). Conferido na integração da onda 1 (17/10/2026): as manchas saem do `Carga.manchasPerto` de verdade da
   1V (as do veículo do chunk vizinho também) e a frente de trabalho desvia das células do `Estacionar.veiculosDoChunk`; o `NoAterroSanitario`
-  ficou fora da 1V (o corte do plano), então ainda não há caminhão no aterro.
+  ficou fora da 1V (o corte do plano) e entrou na decoração parte 3 (a frente 1C, 18/10/2026: de 1 a 3 caminhões de lixo na frente de
+  trabalho, [[09-os-carros]]); a frente de trabalho desvia deles pelo mesmo `Estacionar.veiculosDoChunk`.
 - **Os miúdos de verdade** (a decoração parte 3, a frente 1F, 18/10/2026; o pedido do dono: "que não sejam meros pixels"; como funciona em
   [[14-a-decoracao]], "A decoração de fora da parte 3"): as mesmas colunas, a divisão nova do canal 1 (a sacola 11, o jornal no chão 5, o
   enrolado 2, as revistas 1, a pilha de jornais 0,5, a PET 4, as garrafas 3, a LATINHA 2,5, as latas 1, os cacos 2; o preto em 26%) e dos

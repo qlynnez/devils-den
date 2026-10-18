@@ -145,4 +145,91 @@ class InterioresDoMetroTest {
 		}
 		assertEquals(todos, soma, "o metrô por chunk não é o inteiro");
 	}
+
+	/**
+	 * A COSTURA COM A 1R (a integração da onda 1, 18/10/2026): o metrô DE VERDADE, pela base 10 (o PlantaDoMetro.chaoEm e o paredesEm de 4
+	 * metrópoles com metrô, as de prova do PainelDeAnuncioTest da 1R), na caixa de cada estação. A decoração acha o chão (a plataforma, o
+	 * mezanino, o patamar e a passagem, o lastro) e as paredes de azulejo, põe os miúdos só nas células de chão (um bloco acima do piso) e os de
+	 * parede só nas células de parede, e a fração de cada ambiente fica perto da chance dele.
+	 */
+	@Test
+	void oMetroDeVerdadePelaBase10() {
+		com.devilsden.ruinas.povoado.Povoados povoados = new com.devilsden.ruinas.povoado.Povoados(91, (x, z) -> false);
+		double[] pesos = {25, 25, 25, 25};
+		Map<Ambiente, int[]> porAmbiente = new EnumMap<>(Ambiente.class);
+		int metros = 0;
+		int deParede = 0;
+		int doChao = 0;
+		for (long semente = 1; metros < 4 && semente < 60; semente++) {
+			com.devilsden.ruinas.povoado.Povoados.Povoado m = new com.devilsden.ruinas.povoado.Povoados.Povoado(
+					com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE, 5000, -3000, 470 + (int) (semente * 7 % 50), semente);
+			com.devilsden.ruinas.estrada.Greide g = new com.devilsden.ruinas.estrada.Greide(
+					(x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+			com.devilsden.ruinas.cidade.PlantaDaMetropole p = com.devilsden.ruinas.cidade.PlantaDaMetropole.de(m, povoados, g, List.of(), pesos);
+			com.devilsden.ruinas.cidade.PlantaDoMetro metro = p.metro();
+			if (metro == null) {
+				continue;
+			}
+			metros++;
+			for (com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao e : metro.estacoes()) {
+				com.devilsden.ruinas.cidade.PlantaDoMetro.Linha l = metro.linhas().get(e.linha());
+				int xa = l.x(e.s() - 24, -9);
+				int xb = l.x(e.s() + 24, 9);
+				int za = l.z(e.s() - 24, -9);
+				int zb = l.z(e.s() + 24, 9);
+				int x0 = Math.min(xa, xb);
+				int z0 = Math.min(za, zb);
+				int x1 = Math.max(xa, xb);
+				int z1 = Math.max(za, zb);
+				List<ChaoDoMetro> chao = metro.chaoEm(x0, z0, x1, z1);
+				List<ParedeDeAzulejo> paredes = metro.paredesEm(x0, z0, x1, z1);
+				Set<Long> celulas = new HashSet<>();
+				for (ChaoDoMetro c : chao) {
+					if (celulas.add(InterioresDaBase.chave(c.x(), c.y() + 1, c.z()))) {
+						porAmbiente.computeIfAbsent(InterioresDoMetro.ambiente(c.chao()), k -> new int[2])[0]++;
+					}
+				}
+				Set<Long> naParede = new HashSet<>();
+				for (ParedeDeAzulejo w : paredes) {
+					naParede.add(InterioresDaBase.chave(w.x(), w.y() + 1, w.z()));
+				}
+				for (Interiores.Movel mv : InterioresDoMetro.doMetro(metro, x0, z0, x1, z1)) {
+					long k = InterioresDaBase.chave(mv.x(), mv.y(), mv.z());
+					if (mv.mobilia().naParede()) {
+						deParede++;
+						assertTrue(naParede.contains(k), "o de parede fora da parede de azulejo: " + mv);
+					} else {
+						doChao++;
+						assertTrue(celulas.contains(k), "o miúdo fora do chão do metrô: " + mv);
+					}
+				}
+				for (Interiores.Movel mv : InterioresDoMetro.doChao(chao, List.of(), metro.semente())) {
+					for (ChaoDoMetro c : chao) {
+						if (c.x() == mv.x() && c.z() == mv.z() && c.y() + 1 == mv.y()) {
+							porAmbiente.get(InterioresDoMetro.ambiente(c.chao()))[1]++;
+							break;
+						}
+					}
+				}
+			}
+		}
+		StringBuilder sb = new StringBuilder();
+		for (Map.Entry<Ambiente, int[]> e : porAmbiente.entrySet()) {
+			int[] v = e.getValue();
+			sb.append(String.format(Locale.ROOT, " %s %.2f%% (a chance %.1f%%, %d células)", e.getKey(), 100.0 * v[1] / v[0],
+					100 * InterioresDoMetro.chance(e.getKey()), v[0]));
+		}
+		System.out.println("[InterioresDoMetroTest] o metrô de verdade (" + metros + " metrópoles):" + sb + "; " + doChao + " miúdos no chão, " + deParede
+				+ " de parede");
+		assertEquals(4, metros, "faltou metrópole com metrô na amostra");
+		assertTrue(doChao > 0 && deParede > 0, "o metrô de verdade sem miúdo ou sem o de parede");
+		for (Map.Entry<Ambiente, int[]> e : porAmbiente.entrySet()) {
+			int[] v = e.getValue();
+			if (v[0] >= 400) {
+				double f = (double) v[1] / v[0];
+				double c = InterioresDoMetro.chance(e.getKey());
+				assertTrue(f >= c / 2 && f <= c * 2, "a fração de " + e.getKey() + " longe da chance: " + f);
+			}
+		}
+	}
 }

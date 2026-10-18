@@ -992,7 +992,7 @@ ou 6 e 12 blocos para um lado ou o outro, o caminhão inteiro longe das pontas d
 rua, no veículo da frente do prédio nem no dos VIZINHOS (`NaColeta.daFrenteDosVizinhos`, as fachadas a até 48 blocos; ⛑ a revisão da 1V: só o
 do próprio prédio era conferido, e o mundo 11 tinha um caminhão dentro do carro da frente do vizinho), noutro caminhão nem num ponto de coleta. As cenas: a tampa fechada 50% (15% com os sacos na boca), levantada 35% (a boca sobe vazia; os sacos caídos atrás são a
 mancha do LIXO, que a decoração enche), batido (a frente na parede) ou virado de lado 15%. Os caminhões entram nos veículos de antes do chunk (passam pelos filtros) e têm as peças (a roda grande do sem rodas: o
-`JuntoDosCarros.temPecas` o inclui). Fica para quando o aterro sanitário da frente do lixo existir: o `NoAterroSanitario` (1 a 3 no aterro);
+`JuntoDosCarros.temPecas` o inclui). O `NoAterroSanitario` (1 a 3 no aterro) entrou na decoração parte 3 (a frente 1C, 18/10/2026: "A decoração parte 3", abaixo);
 e o caminhão "junto de uma caçamba" do `PontosDeColeta` (o plano §5.2 D), feito na costura da integração da onda 1 (17/10/2026): os prédios de
 comércio com uma caçamba a até 12 do meio da fachada (`NaColeta.JUNTO`) vêm primeiro, na mesma ordem sorteada; medido no mundo 11, 167 dos
 215 caminhões com uma caçamba a até 16 (o `NaColetaTest` guarda a maioria).
@@ -1062,7 +1062,9 @@ desviam dos veículos novos como de qualquer veículo: perto de um deles, uma pe
   coleta da cidade dona do aterro (`Pinturas.daColeta`). Conta no medidor como o caminhão de lixo das ruas (os `veiculos_raros`); na fonte
   `integracao` ele é o `caminhao_no_aterro` (o ambiente dele: fora das contas da rua, o "fora da rua" de limite 0 e o "sem caçamba").
 - **A gôndola**: o acessório "minerio" (a mesma chance de antes: minério 40%, sucata 15%, vazia 45%) pinta com o material `minerio_empobrecido`
-  do `gera_carros.py` (a pedra cinza com 5% de pintas do ferro bege-alaranjado e a beira mais escura); a geometria e a ficha não mudam. O rachão
+  do `gera_carros.py`, com a paleta do bloco da 1M (o `minerio()` do `lab/gera_mineradora.py`, desde a costura da integração da onda 1,
+  18/10/2026): o cinza da pedra comum com o grão, ~5% dos pixels mais escuros e ~2% de pintas de ferro de 1 a 2 px nas três cores do bloco
+  (o ocre, a ferrugem e o bege); a geometria e a ficha não mudam. O rachão
   do fora de estrada é o material `rachao`.
 
 **As prévias:** `python lab/previa_carros.py moto_da_policia --cor D8D6CE --cor2 2A3A5C --extras

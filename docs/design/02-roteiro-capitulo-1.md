@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 17/10/2026
+atualizado: 18/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -524,6 +524,22 @@ o PENTE FINO (os oito arranjos do posto e o medidor de repetição; [[../arquite
 a sala saqueada ficou mais rara; três pontos para o dono). Vistos só nas prévias e nos
 testes; **faltam as fotos da onda 2** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
 novo `teste_var_*`, e o `variacao-onda2`) e as pranchas.
+
+### A decoração parte 3 (o dono, 17/10/2026; [[01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3")
+O pedido do dono: a parte 3 "focada em expansão", com "pelo menos 100 decorações novas", e a lista que "é justamente o que vai ser seguido,
+riscado e executado"; e as respostas de 18/10/2026 ("Sem restrições inventadas, as 13 respostas e a área rural"). A porta, a lista, o plano
+e as ondas: `docs/design/estudos/decoracao3/LEIA.md`, `lista.md` e `plano-onda1.md` (tudo além do pedido é proposta do agente).
+Situação (18/10/2026): **a onda 1 feita e integrada, para o dono revisar** (o ramo `d3/integracao-onda1`; o merge no `main` depois dos
+arquivos da sessão de vídeo): as 47 linhas das 5 frentes riscadas na lista: a MINERADORA com o minério de ferro empobrecido
+([[../arquitetura/20-a-mineradora]]); a CIDADE (o hidrante, o orelhão, o painel de anúncio, o mapa do metrô, os números pintados, a esteira
+de restituição e a vocação da vila; [[../arquitetura/08-cidades-e-estradas]], [[../arquitetura/11-o-metro]], [[../arquitetura/12-os-aeroportos]]);
+os VEÍCULOS (a moto da polícia, o patinete, o fora de estrada com o número da frota, o carro partido, o caminhão de lixo no aterro, a carga
+da gôndola; [[../arquitetura/09-os-carros]]); a DECORAÇÃO DE FORA (as bases por dentro com o armário de armas aberto, a usinagem com o torno,
+o metrô, os miúdos de verdade, os jornais na porta, o carrinho de bebê) e a DE DENTRO (o aeroporto por dentro, o mercado quebrado e
+saqueado, os estados aberto e quebrado, o buffet, a maca, a TV no suporte, o colchão no chão, a área de serviço, as cenas do teto caído e da
+última rodada, o berço; [[../arquitetura/14-a-decoracao]]). O build inteiro passou (os 7 mods, 1.011 casos); cada digital que uma frente mudou de propósito tem a prova do limite, e a única que duas frentes mudaram (o aeroporto por dentro) foi tirada de novo com as duas provas. Vistos só nas prévias e nos testes; **faltam as fotos da onda 1**
+(os roteiros `d3-mineradora`, `d3-cidade`, `d3-veiculos`, `d3-fora` e `d3-dentro`, cada um no seu mundo novo `teste_d3_*`) e as pranchas;
+o kit da vila na amostra cheia (0,467 por caminhada, a meta ≤ 0,4) espera o dono. As ondas 2 a 4 esperam a aprovação do custo.
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

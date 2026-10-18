@@ -124,9 +124,12 @@ vitrine, a janela). A praça e o parque usam o `aoAr`: o y 1, sobre a calçada, 
 `Ambiente.doTipo` dá o de base (switch sem default: o tipo novo das Ruínas não compila sem a linha dele): a TORRE, a TORRE_DE_CONTROLE e
 a ESTACAO são escritório; a LOJA, a CONVENIENCIA e o POSTO, vendinha; o MERCADO, a FARMACIA; o HOSPITAL, recepção; o PARQUE e a PRACA,
 praça; o SHOPPING e o TERMINAL, shopping; a ESCOLA; a IGREJA; a CASA, o SOBRADO e o EDIFICIO, casa. A DELEGACIA e os BOMBEIROS esperam
-a 3ª leva. O PRESIDIO (M4A3, 16/10/2026; proposta do agente) é a CELA: só o cômodo fechado de 4 a 12 células (a cela com a porta de
-grade fechada) ganha a cama de solteiro e a privada (às vezes a papelada); a cela arrombada se junta ao corredor e fica sem móvel, e o
-corredor, a administração e a sala da revista também (o refeitório não existe no desenho: anotado para a 3ª leva). Desde 16/10/2026 o
+a 3ª leva. O PRESIDIO (M4A3, 16/10/2026) tem a CELA de base; o texto segue o código (a resposta 7 do dono, 18/10/2026: "vale o código"; o corredor,
+a administração e a sala da revista não ficam vazios). Em `Interiores.ambientes`, o maior cômodo do térreo, de 40 células ou mais, é o
+REFEITÓRIO; o de menos de 4 fica vazio; todos os outros são CELA. A receita (`Interiores.cela`): a sala de até 20 células é a própria cela,
+com o beliche (2 a partir de 10 células, senão 1) e a privada de aço no canto, e o lixo espalhado em metade das de 8 ou mais; a sala de mais
+de 20 (o corredor dos pavilhões, a administração, a sala da revista, e a cela arrombada, que se junta ao corredor) ganha de 1 a 4 celas de
+grade nos cantos (uma a cada 24 células, o `Arranjo.cela`), o lixo espalhado e, em 40%, a cadeira de plástico. Desde 16/10/2026 o
 presídio fica fora da cidade, e o lote dele é o sítio inteiro (a cerca, a faixa, a esplanada e o presídio murado, [[08-cidades-e-estradas]]):
 o gancho continua achando o prédio pelo `Rodovias.plantasPerto` e mobilia as celas pelo tipo, como antes; a guarita de fora da esplanada é
 um cômodo de 1 célula, pequeno demais para a cela, e fica vazia. `Interiores.ambientes` resolve cômodo a cômodo (todos os sorteios com o sal das caras, à parte do dos móveis):
@@ -216,8 +219,8 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   dele); o de parede (o extintor, o relógio) só com a parede de verdade no bloco de cima; o prédio bombardeado sem nada inteiro; os miúdos (a latinha, a PET, os jornais, as revistas) nas variantes desenhadas, pela semente da
   base e pela célula (`varianteDoMiudo`, fora do sorteio do cômodo: a revisão de 18/10/2026). O ARMÁRIO
   DE ARMAS ABERTO: em `PAIOL_ABERTO` dos paióis (40%: medido 42%) e em cada armário do alojamento e da sala de rádio com 25%; o estado
-  aberto é da 1D (o `InterioresDaBase.ABERTO` o acha pelo nome no enum; até a costura, o armário fica fechado no mundo e a conta diz quais
-  abrem). No mundo, o `InterioresDaBase.construir` (o gancho da 1F no `Mobiliar.construir`) põe onde o mundo tem ar, fora das células dos
+  aberto é da 1D (o `InterioresDaBase.ABERTO` é o `Mobilia.Estado.ABERTO` desde a costura da integração da onda 1, 18/10/2026: o armário
+  que a conta abre sai aberto no mundo, com o desenho das armas da 1F, o `armario_de_armas_aberto`). No mundo, o `InterioresDaBase.construir` (o gancho da 1F no `Mobiliar.construir`) põe onde o mundo tem ar, fora das células dos
   veículos da base (o `NaBase.perto`).
 - **A usinagem** (o galpão pela planta, `InterioresDaIndustria`): o lote da METALÚRGICA é o `DeQue` novo, e o cômodo do galpão dela é a
   USINAGEM (a densidade do galpão): as fileiras de tornos ponta com ponta (2 a 5, de 2 em 2, todos virados para o mesmo lado, as 2 células
@@ -227,8 +230,9 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   troca a variante de cada torno posto.
 - **O metrô** (`InterioresDoMetro`): pela base 10 da 1R (o `PlantaDoMetro.chaoEm` e o `paredesEm`), cada célula de chão, pelo dado da
   posição, ganha um miúdo na chance do ambiente dela (a plataforma e a ilha 3,5%, o mezanino 3%, o patamar e a passagem 5%, o lastro 2%) e
-  a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula; até o merge da 1R, as listas vêm vazias e o metrô fica como
-  está.
+  a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula. Desde a integração da onda 1 (18/10/2026), com a base 10 de verdade: o
+  `InterioresDoMetroTest.oMetroDeVerdadePelaBase10` confere, em 4 metrópoles com metrô, os miúdos só nas células de chão e os de parede só
+  nas de azulejo, na chance de cada ambiente.
 - **A rua** (`LixoNasRuas`, como funciona em [[17-o-lixo-e-o-aterro]]): os montes de hoje nas mesmas colunas com a divisão nova
   (`LixoNasRuas.sortear`, o preto em 26%), a variante de cada miúdo pela posição (`LixoNasRuas.variante`), os jornais na porta (de 2 a 4
   rolos e o estado, de porta em porta: `varianteDaPorta`, a revisão de 18/10/2026) e o carrinho de bebê (`LixoNasRuas.daCidade`, chamado pelo `InterioresDoMetro.construir`: o Mobiliar põe os miúdos na variante 0, e o retoque troca a
@@ -406,12 +410,12 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
   vazio (a resposta 5; o id e a arte são da 1F): no máximo um por terminal, em metade deles. Medido (40 terminais): o check-in em 92% dos
   lugares da fileira, os assentos em 60% dos saguões e em 98% das esperas, o carrinho em 57% dos terminais; o hangar com 0 de 941 móveis
   longe da parede. Os emprestados da parte 2 entram no terminal (a luminária do metrô no saguão, a mala esquecida, o extintor, o relógio).
-- ⚠ **A costura com a 1R** (o contrato do plano-onda1 §3, item 4): o `PrediosDoAeroporto.fileiraDoCheckIn` e o `aneisDaRestituicao` são
-  públicos, mas a classe das Ruínas é package-private: a chamada da decoração não compila. Até a costura, a fileira sai da BASE do desenho de
-  hoje (o balcão na célula do lado do passageiro, na frente dela) e os anéis, das peças do anel no y 1 (a CHAPA de hoje ou a esteira da 1R,
-  pelo nome); os dois pontos de troca são o `InterioresDoAeroporto.fileiraDoContrato` e o `aneisDoContrato`. Com a 1R (a BASE vira ar e o
-  contrato dá as células), o integrador troca o corpo deles pela chamada (a 1R torna a classe pública ou expõe os dois métodos); sem isso, a
-  fileira some (a BASE não existe mais).
+- **A costura com a 1R** (o contrato do plano-onda1 §3, item 4; feita na integração da onda 1, 18/10/2026): o
+  `InterioresDoAeroporto.fileiraDoContrato` e o `aneisDoContrato` chamam o `PrediosDoAeroporto.fileiraDoCheckIn` e o `aneisDaRestituicao`
+  (a 1R deixou a classe pública): a fileira são as marcas do desenho, na célula da BASE que a 1R tira (o balcão fica no lugar dela, virado
+  para o passageiro), e o anel, a caixa das marcas dele. Na regra de antes da 1R (o `RegraDaParte3`, só nas provas: a BASE de pé, a CHAPA
+  no anel), a fileira do contrato não cai no cômodo e a decoração volta à de antes: a célula do lado do passageiro de cada BASE e os anéis
+  pelas peças do y 1.
 - **O mercado** (`InterioresDoComercio`): em 48% dos cômodos com gôndola (o mercado, a vendinha, o estoque, a farmácia), de 1 a 4 gôndolas
   quebradas (a variante 1, o andar de cima caído; 2, os dois em V; 3, o esqueleto) e as PRATELEIRAS CAÍDAS na frente delas (95%); as outras
   gôndolas com os últimos produtos (a 4, a 5: 38%); a prateleira de parede com a tábua pendurada (12%) ou os últimos (25%); a de remédios com
@@ -504,8 +508,8 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
   de 16 px); o `lab/gera_decoracao.py` põe o vidro inteiro espremido na face (`VIDRO_INTEIRO`, desde a revisão da 2D). As balas do baleiro
   ficam a 0,3 px do vidro do pote (no mesmo plano, piscariam).
 
-- **A fileira do check-in sumiu** (depois do merge da 1R): a BASE virou ar e o contrato não está ligado (a costura: o
-  `InterioresDoAeroporto.fileiraDoContrato`). O `InterioresDoAeroportoTest` reprova (o check-in em menos de 80% dos lugares).
+- **A fileira do check-in sumiu:** a BASE virou ar (a 1R) e o contrato não está ligado (o `InterioresDoAeroporto.fileiraDoContrato`
+  vazio: a fileira volta a procurar a BASE e não acha). O `InterioresDoAeroportoTest` reprova (o check-in em menos de 80% dos lugares).
 - **A parte 3 mudou um cômodo de antes:** a `DIGITAL_DAS_RECEITAS` do `InterioresTest` reprova (as receitas); o limite do pós-passe
   (`oPosPasseSoTrocaNoLugarEAcrescenta`) diz a troca fora da lista (a parte 3 troca o balcão pelo buffet e muda o estado para o aberto e o
   quebrado; a área de serviço é refeita).
@@ -531,10 +535,14 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
 - **A parte 3 (a 1D, 18/10/2026):** o `InterioresTest` ganhou as faixas e a complementaridade dos itens novos
   (`aParteTresNasFaixasESoNosAmbientesDela`), os estados (`osEstadosAbertoEQuebrado`), o mercado (`oMercadoQuebradoNasFaixas`), as cenas
   novas e o λ delas (`asCenasNovasFicamRaras`) e a área de serviço com o berço (`aAreaDeServicoEOBerco`); o `InterioresDoAeroportoTest`, o
-  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x1899542EC5E40996 em
-  5.058 móveis desde a revisão da 1D; era 0x24BB86D562416584 em 5.092: o que mudar o aeroporto por dentro a muda, de propósito), com a prova
-  da revisão (`aBeiraDosAneisSoMudaARestituicao`: fora da restituição e da beira dos anéis, a digital de antes, 0xCDA4956B30300483 em 4.883,
-  exata; nada na beira); o `BlocosDaDecoracaoTest`, os estados novos em todo blockstate e os
+  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x109D2EE627656C63 em
+  4.851 móveis desde a integração da onda 1, com o terminal da 1R e o contrato ligado; na revisão da 1D, 0x1899542EC5E40996 em 5.058; antes,
+  0x24BB86D562416584 em 5.092: o que mudar o aeroporto por dentro a muda, de propósito), com as provas: a da revisão da 1D
+  (`aBeiraDosAneisSoMudaARestituicao`: fora da restituição e da beira dos anéis, na regra de antes da 1R, a digital de antes,
+  0xCDA4956B30300483 em 4.883, exata; nada na beira nas duas regras) e as da integração (`aRegraDeAntesDaCidadeDaADigitalDaDecoracao`: na
+  regra de antes da 1R, a digital da 1D, exata; `aParte3DaCidadeSoMudaOSaguaoEOMioloDoAnel`: o terminal da 1R muda só as células do saguão
+  e do miolo do anel, que o poste da ilha parte em dois; 539 cômodos iguais; o hangar e a torre iguais, 0xC3F6C245395D4071 em 844 móveis;
+  a espera de cima muda só pelo sorteio, o índice do cômodo); o `BlocosDaDecoracaoTest`, os estados novos em todo blockstate e os
   modelos do aberto e do quebrado. A prévia dos blocos da 1D sem o jogo: o `lab/previa_blocos.py --modelo NOME` (o `_aberto`, o
   `_quebrado`, o `_vN`).
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente

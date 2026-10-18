@@ -23,7 +23,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * da variante (a assinatura: o móvel, a variante e o rumo);</li>
  * <li>"jornais_na_porta" e "carrinho": os da cidade da 1F (o carrinho é o raríssimo: λ ≤ 0,1 por caminhada);</li>
  * <li>"base:AMBIENTE" e "armario_aberto": os cômodos das bases mobiliados (InterioresDaBase) e os armários de armas abertos;</li>
- * <li>"metro:AMBIENTE": os miúdos do metrô (pela base 10 da 1R: vazia até o merge dela).</li>
+ * <li>"metro:AMBIENTE": os miúdos do metrô (pela base 10 da 1R, ligada desde a integração da onda 1, 18/10/2026).</li>
  * </ul>
  * A usinagem fica no InterioresDaIndustriaTest (a fonte não recebe as indústrias do mundo).
  */

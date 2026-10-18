@@ -19,7 +19,8 @@ import net.minecraft.world.level.WorldGenLevel;
 /**
  * O METRÔ NA DECORAÇÃO (a decoração parte 3, a frente 1F, 18/10/2026; a linha metro_na_decoracao, RU 23; o plano-onda1, 4.4): o chão da
  * plataforma (a rasa e a ilha), do mezanino, dos patamares e da passagem do acesso e o lastro da via, e as paredes de azulejo, pela BASE 10
- * das Ruínas (PlantaDoMetro.chaoEm e paredesEm, da 1R: até o merge dela, as listas vêm vazias e o metrô fica como está). Cada célula de
+ * das Ruínas (PlantaDoMetro.chaoEm e paredesEm, da 1R; ligadas desde a integração da onda 1, 18/10/2026: o InterioresDoMetroTest
+ * confere o metrô de verdade). Cada célula de
  * chão, pelo dado da posição (o SAL daqui, a semente do metrô), ganha um miúdo (o lixo, os papéis, a latinha, a PET, o jornal, a sacola,
  * as revistas; na plataforma, às vezes a caixa e a cadeira largada; no lastro, o que caiu na via) na CHANCE do ambiente dela; a parede de
  * azulejo, às vezes, o extintor e o relógio de hoje (o CIMA, no bloco de cima do piso). Conta pura por célula: o mesmo em qualquer ordem
