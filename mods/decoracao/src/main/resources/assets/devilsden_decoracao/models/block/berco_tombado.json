@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_provisorio_gasto",
+    "d3d_provisorio": "devilsden_decoracao:block/d3d_provisorio_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_provisorio"
+        }
+      }
+    }
+  ]
+}

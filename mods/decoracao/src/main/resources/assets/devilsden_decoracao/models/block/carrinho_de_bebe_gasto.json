@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_bebe",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_provisorio_gasto",
+    "d3f_provisorio": "devilsden_decoracao:block/d3f_provisorio_gasto"
+  }
+}

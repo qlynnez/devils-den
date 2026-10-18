@@ -1087,6 +1087,13 @@ MATERIAIS = {
     "resma": resma,
 }
 
+# a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): as texturas de cada família, no módulo dela (o prefixo d3d_ da 1D, d3f_
+# da 1F); cada frente mexe só no seu
+import decoracao3_dentro  # noqa: E402
+import decoracao3_fora  # noqa: E402
+for _familia in (decoracao3_dentro, decoracao3_fora):
+    MATERIAIS.update(_familia.materiais(sys.modules[__name__]))
+
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
 RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina",
            "lixo_da_sacola", "cacos_de_janela", "folhas_soltas"}

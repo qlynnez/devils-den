@@ -508,4 +508,15 @@ public final class LixoNasRuas {
 			return new Lixo(x, z, m, rumo, l);
 		}
 	}
+
+	// ===================================================================== a decoração parte 3 (a frente 1F; o esboço do commit de reserva da onda 1, 18/10/2026)
+	/**
+	 * Os cômodos dos miúdos de verdade da 1F (a latinha no bar, na lanchonete e na cozinha; a PET; o jornal e as revistas na sala): os canais
+	 * novos do SAL daqui são o 20 a 39 (o plano-onda1). Por enquanto, nenhum.
+	 */
+	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE_DENTRO = java.util.Map.of();
+
+	/** Os miúdos de verdade num cômodo do pós-passe (chamado no fim do Interiores.Sala.completar, com o sorteio próprio). Por enquanto, nada. */
+	static void nosComodos(Interiores.Sala s) {
+	}
 }

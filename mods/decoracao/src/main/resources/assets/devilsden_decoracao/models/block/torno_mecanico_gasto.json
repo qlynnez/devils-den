@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/torno_mecanico",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_provisorio_gasto",
+    "d3f_provisorio": "devilsden_decoracao:block/d3f_provisorio_gasto"
+  }
+}

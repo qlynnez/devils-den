@@ -2231,4 +2231,18 @@ public final class Sinalizacao {
 			return true;
 		}
 	}
+
+	// ===================================================================== o hidrante (a decoração parte 3, a frente 1R; o esboço do commit de reserva da onda 1, 18/10/2026)
+	/**
+	 * Um HIDRANTE de calçada para o mod Carros (o NoPoste da 1C aceita o torto como alvo: o carro encostado em 1 de cada 4): o bloco (x, y, z),
+	 * o rumo e o estado (0 inteiro, 1 desbotado, 2 sem as tampas, 3 torto, o batido, 4 arrancado). A 1R pode acrescentar; trocar, só com o
+	 * integrador.
+	 */
+	public record Hidrante(int x, int y, int z, int rumo, int estado) {
+	}
+
+	/** Os hidrantes cujo bloco cai no retângulo, de qualquer planta (as ruas das metrópoles e das vilas). Por enquanto, nenhum. */
+	public static List<Hidrante> hidrantesPerto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
+		return List.of();
+	}
 }

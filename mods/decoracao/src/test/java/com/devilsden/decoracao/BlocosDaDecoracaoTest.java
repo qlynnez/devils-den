@@ -78,7 +78,8 @@ class BlocosDaDecoracaoTest {
 				assertTrue(estados.contains("block/" + nome + "\""), m + ": o blockstate não usa a variante " + v);
 			}
 		}
-		assertTrue(comVariante == 4, "a parte 2 tem 4 móveis com variante (a mesa, a giratória, o balcão, a mesa de bar): " + comVariante);
+		// a parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): ">= 4", para as fichas das frentes não disputarem esta linha
+		assertTrue(comVariante >= 4, "a parte 2 tem 4 móveis com variante (a mesa, a giratória, o balcão, a mesa de bar): " + comVariante);
 	}
 
 	/**

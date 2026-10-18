@@ -353,6 +353,9 @@ public final class DesenhosDaBase {
 			int gu = lado < 0 ? m - MEIA_RUA - 6 : m + MEIA_RUA + 3;
 			int gv = CERCA_DE_DENTRO + 2;
 			Desenhos.predioSimples(o, gu, gv, 4, 4, 1, Material.CONCRETO, p.falta * 0.5, r);
+			// o nome da guarita para a decoração (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a 1F, os interiores da base): só o retângulo, nenhum
+			// bloco nem sorteio
+			p.parte("guarita", gu, gv, 4, 4);
 			o.por(gu + (lado < 0 ? 3 : 0), 5, gv, Material.HOLOFOTE, 0);
 			// os sacos de areia na frente da guarita, de frente para a portaria
 			for (int u = gu; u <= gu + 3; u++) {

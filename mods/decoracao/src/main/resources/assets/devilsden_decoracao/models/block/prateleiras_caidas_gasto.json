@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/prateleiras_caidas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_provisorio_gasto",
+    "d3d_provisorio": "devilsden_decoracao:block/d3d_provisorio_gasto"
+  }
+}

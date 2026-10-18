@@ -1494,4 +1494,31 @@ public final class PlantaDoMetro {
 		int j = Math.floorDiv(s, q);
 		return s - j * q >= 13 && (j + 1) * q - s >= 13;
 	}
+
+	// ===================================================================== a base 10 (a decoração parte 3, a frente 1R; o esboço do commit de reserva da onda 1, 18/10/2026)
+	// As consultas puras do metrô para os outros mods, no molde do cotaEm e do arrancadoEm: a decoração (o metro_na_decoracao da 1F) e o
+	// Carros (o patinete no patamar, da 1C). A 1R pode acrescentar; trocar, só com o integrador.
+
+	/** O que é cada chão do metrô para os outros mods. */
+	public enum Chao {
+		PLATAFORMA, ILHA, MEZANINO, PATAMAR, PASSAGEM, LASTRO
+	}
+
+	/** Uma célula de chão do metrô: (x, z), o y do bloco do piso (o objeto vai em y + 1), o que é, a linha e a estação (-1: nenhuma). */
+	public record ChaoDoMetro(int x, int z, int y, Chao chao, int linha, int estacao) {
+	}
+
+	/** Uma parede de azulejo: a célula de ar (x, z) na frente dela, o y do piso, o rumo de quem olha para a parede (0 a 3), a altura livre. */
+	public record ParedeDeAzulejo(int x, int z, int y, int rumo, int altura, Chao de) {
+	}
+
+	/** As células de chão do metrô cujo (x, z) cai no retângulo. Por enquanto, nenhuma. */
+	public List<ChaoDoMetro> chaoEm(int x0, int z0, int x1, int z1) {
+		return List.of();
+	}
+
+	/** As paredes de azulejo na frente das células do retângulo. Por enquanto, nenhuma. */
+	public List<ParedeDeAzulejo> paredesEm(int x0, int z0, int x1, int z1) {
+		return List.of();
+	}
 }

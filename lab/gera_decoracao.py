@@ -1484,6 +1484,13 @@ VARIANTES = {"mesa_de_escritorio": [mesa_notebook, mesa_papeis, mesa_impressora,
              "cadeira_giratoria": [("tecido_cinza", "tecido_azul"), ("tecido_cinza", "tecido_vermelho")],
              "balcao": [balcao_estufa, balcao_baleiro, balcao_recepcao],
              "mesa_de_bar": [mesa_de_bar_garrafas]}
+# a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): os móveis e as variantes de cada família, no módulo dela (a 1D, a 1F);
+# cada frente mexe só no seu
+import decoracao3_dentro  # noqa: E402
+import decoracao3_fora  # noqa: E402
+for _familia in (decoracao3_dentro, decoracao3_fora):
+    MOVEIS.update(_familia.moveis(sys.modules[__name__]))
+    VARIANTES.update(_familia.variantes(sys.modules[__name__]))
 MAXIMO_DA_VARIANTE = 5
 # as cores pela posição (a lista do blockstate; o jogo sorteia): o botijão azul, verde ou cinza (sem marca)
 CORES = {"botijao_de_gas": ("aco_azul", ("aco_verde", "aco_cinza"))}

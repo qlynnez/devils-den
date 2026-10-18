@@ -91,7 +91,14 @@ class PreviaDosInterioresTest {
 				{Mobilia.CADEIRA_DE_DIRETOR, 0x2A1E1A}, {Mobilia.CADEIRA_FIXA, 0x34507C}, {Mobilia.ARQUIVO_REVIRADO, 0xD8C498},
 				{Mobilia.PAPEIS_ESPALHADOS, 0xF4F2E8}, {Mobilia.RELOGIO_DE_PAREDE, 0x202020}, {Mobilia.EXTINTOR, 0xD02020},
 				{Mobilia.ESPELHO_DE_BANHEIRO, 0xC8D4DA}, {Mobilia.BOTIJAO_DE_GAS, 0x3A5A8A}, {Mobilia.CADEIRA_EM_LONGARINA, 0x1E4A90},
-				{Mobilia.LIVROS_CAIDOS, 0x8A3030}};
+				{Mobilia.LIVROS_CAIDOS, 0x8A3030},
+				// a parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): a 1D
+				{Mobilia.BUFFET, 0xB8BCC0}, {Mobilia.MACA, 0xD8DCE0}, {Mobilia.TV_NO_SUPORTE, 0x303034}, {Mobilia.COLCHAO_NO_CHAO, 0xC8B48C},
+				{Mobilia.TANQUE_DE_LAVAR, 0xA8A8A0}, {Mobilia.BALCAO_DE_CHECK_IN, 0x7890B0}, {Mobilia.ASSENTO_DE_EMBARQUE, 0x2C4C88},
+				{Mobilia.PRATELEIRAS_CAIDAS, 0xB0B4B8}, {Mobilia.PRODUTOS_NO_CHAO, 0xC86040}, {Mobilia.BERCO, 0xE0D0B0},
+				// a 1F
+				{Mobilia.TORNO_MECANICO, 0x4A6A50}, {Mobilia.LATINHA, 0xB8BCC4}, {Mobilia.JORNAL_ENROLADO, 0xD0CCB8},
+				{Mobilia.PILHA_DE_JORNAIS, 0xC4C0AC}, {Mobilia.REVISTAS, 0xA05878}, {Mobilia.CARRINHO_DE_BEBE, 0x5878A0}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}

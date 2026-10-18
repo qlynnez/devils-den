@@ -381,6 +381,12 @@ public final class Interiores {
 			case CAIXAS -> caixas(a, n);
 			case MECANICA -> mecanica(a, n);
 			case FEIRA -> feira(a, n);
+			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a lista §7.4): as receitas novas nas classes por família
+			case SAGUAO, ESPERA, RESTITUICAO, REVISTA, HANGAR -> InterioresDoAeroporto.receita(a, amb, n);
+			case AREA_DE_SERVICO -> InterioresDaCasa.receita(a, amb, n);
+			case ALOJAMENTO, SALA_DE_RADIO, PAIOL, GARAGEM_MILITAR, HANGAR_DO_CACA, TORRE_DA_BASE, GUARITA_MILITAR -> InterioresDaBase.receita(a, amb, n);
+			case USINAGEM -> InterioresDaIndustria.receita(a, amb, n);
+			case PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO -> InterioresDoMetro.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1451,7 +1457,14 @@ public final class Interiores {
 	/** As cenas raras da parte 2 (o corte 2 do plano §12: só a sala saqueada; o teto caído e a última rodada ficaram reservados). */
 	public enum Cena {
 		/** Os arquivos revirados, os papéis em 30 a 50% do chão livre, as cadeiras tombadas. */
-		SALA_SAQUEADA
+		SALA_SAQUEADA,
+		// a decoração parte 3, os nomes da 1D (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): nenhuma ainda nasce
+		/** Debaixo do buraco do teto: o entulho e os móveis tombados e gastos (a pendência da parte 2). */
+		TETO_CAIDO,
+		/** O bar da última rodada: as garrafas e os copos em todas as mesas, as cadeiras tombadas, os cacos (a pendência da parte 2). */
+		ULTIMA_RODADA,
+		/** O mercado saqueado: as gôndolas, as prateleiras caídas, os produtos, as caixas arrombadas, as portas abertas. */
+		MERCADO_SAQUEADO
 	}
 
 	/**
@@ -1482,6 +1495,24 @@ public final class Interiores {
 			Mobilia.BOTIJAO_DE_GAS, EnumSet.of(Ambiente.COZINHA, Ambiente.QUITINETE),
 			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA),
 			Mobilia.LIVROS_CAIDOS, EnumSet.of(Ambiente.ESCOLA, Ambiente.SALA, Ambiente.IGREJA));
+
+	/**
+	 * A COMPLEMENTARIDADE DA PARTE 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): a união das tabelas de cada família, cada uma na classe
+	 * dela (a 1D: InterioresDoAeroporto, InterioresDoComercio, InterioresDaCasa; a 1F: InterioresDaBase, InterioresDoMetro,
+	 * InterioresDaIndustria, LixoNasRuas.ONDE_DENTRO). A lista §7.4 propunha que o ONDE de cima virasse a união; ele fica o da parte 2, porque a
+	 * fonte decoracao2 do medidor e o InterioresTest o leem como "os móveis da parte 2". O teste de cada frente reprova o móvel fora da lista dele.
+	 */
+	public static final Map<Mobilia, Set<Ambiente>> ONDE_DA_PARTE_3 = uniao(InterioresDoAeroporto.ONDE, InterioresDoComercio.ONDE,
+			InterioresDaCasa.ONDE, InterioresDaBase.ONDE, InterioresDoMetro.ONDE, InterioresDaIndustria.ONDE, LixoNasRuas.ONDE_DENTRO);
+
+	@SafeVarargs
+	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
+		Map<Mobilia, Set<Ambiente>> u = new java.util.EnumMap<>(Mobilia.class);
+		for (Map<Mobilia, Set<Ambiente>> t : tabelas) {
+			t.forEach((m, onde) -> u.computeIfAbsent(m, k -> EnumSet.noneOf(Ambiente.class)).addAll(onde));
+		}
+		return java.util.Collections.unmodifiableMap(u);
+	}
 
 	/** Os ambientes de cada empréstimo (a luminária nos públicos e no comércio, e uma no meio da cozinha e da quitinete). */
 	public static final Map<Emprestimo, Set<Ambiente>> ONDE_EMPRESTADO = Map.of(
@@ -1951,6 +1982,9 @@ public final class Interiores {
 			if (ONDE_EMPRESTADO.get(Emprestimo.LUMINARIA_DE_TETO).contains(am) && r.nextDouble() < 0.45) {
 				this.luminarias(am.daCasa());
 			}
+			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): os miúdos de verdade da 1F (a latinha, a PET, o jornal) nos
+			// cômodos da lista dela, com o sorteio próprio e depois de tudo (os sorteios de antes não andam). Por enquanto, nada
+			LixoNasRuas.nosComodos(this);
 		}
 
 		/**

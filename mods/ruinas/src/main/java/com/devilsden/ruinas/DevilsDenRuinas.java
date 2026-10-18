@@ -54,6 +54,10 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosDaColeta.iniciar();
 		BlocosDoAterroSanitario.iniciar();
 		BlocosDaEnergia.iniciar();
+		// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): os blocos da mineradora (a 1M) e os da rua, do aeroporto e do metrô
+		// (a 1R)
+		BlocosDaMineradora.iniciar();
+		BlocosDaRua.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);
@@ -76,6 +80,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.SubestacoesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.LinhasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		// e o das mineradoras (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a 1M), do mesmo jeito
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.mineradora.MineradorasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

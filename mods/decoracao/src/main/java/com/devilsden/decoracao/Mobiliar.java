@@ -188,6 +188,18 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		} catch (RuntimeException e) {
 			avisar(x0, z0, e);
 		}
+		// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): fora dos Predio, as classes da 1F, cada uma com o que é seu no chunk
+		// (por enquanto, nada): os interiores das bases e o metrô
+		try {
+			fez |= InterioresDaBase.construir(level, x0, z0, rodovias);
+		} catch (RuntimeException e) {
+			avisar(x0, z0, e);
+		}
+		try {
+			fez |= InterioresDoMetro.construir(level, x0, z0, rodovias);
+		} catch (RuntimeException e) {
+			avisar(x0, z0, e);
+		}
 		return fez;
 	}
 
@@ -458,7 +470,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	}
 
 	/** O lugar serve: não é de veículo, o mundo tem ar e o bloco de baixo tem a face de cima firme. */
-	private static boolean cabe(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, Set<Long> veiculos) {
+	static boolean cabe(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, Set<Long> veiculos) {
 		if (veiculos.contains(BlockPos.asLong(x, y, z)) || !level.getBlockState(pos.set(x, y, z)).isAir()) {
 			return false;
 		}
@@ -466,7 +478,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	}
 
 	/** As células dos veículos do chunk que contém (x, z), feitas uma vez por chamada. */
-	private static Set<Long> veiculosEm(Rodovias rodovias, Map<Long, Set<Long>> veiculos, int x, int z) {
+	static Set<Long> veiculosEm(Rodovias rodovias, Map<Long, Set<Long>> veiculos, int x, int z) {
 		int cx = x & ~15;
 		int cz = z & ~15;
 		return veiculos.computeIfAbsent(BlockPos.asLong(cx, 0, cz), k -> veiculos(rodovias, cx, cz));
@@ -514,7 +526,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	 * altos que seguram até 2 blocos, as bancadas com o painel e o espelho, a cortina), também o bloco de CIMA com ar e sem veículo (senão o
 	 * móvel atravessava o teto baixo, o entulho, a laje caída). O quadro vai no bloco de cima do piso, na altura da parede.
 	 */
-	private static int ondePor(WorldGenLevel level, BlockPos.MutableBlockPos pos, Mobilia m, int x, int y, int z, Set<Long> veiculos) {
+	static int ondePor(WorldGenLevel level, BlockPos.MutableBlockPos pos, Mobilia m, int x, int y, int z, Set<Long> veiculos) {
 		if (!cabe(level, pos, x, y, z, veiculos)) {
 			return Integer.MIN_VALUE;
 		}
@@ -532,7 +544,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	 * veículo, e a parede de trás (no rumo oposto ao da frente) tem a face firme virada para ele (nada pendurado no ar). O móvel do chão
 	 * embaixo, se houver, fica.
 	 */
-	private static boolean porNaParede(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos, int x0, int z0) {
+	static boolean porNaParede(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos, int x0, int z0) {
 		int y = m.y() + 1;
 		pos.set(m.x(), y, m.z());
 		if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), y, m.z())) || !level.getBlockState(pos).isAir()) {
@@ -626,7 +638,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		return celulas;
 	}
 
-	private static void marcar(Set<Long> celulas, Carro c) {
+	static void marcar(Set<Long> celulas, Carro c) {
 		for (Pegada.Celula cel : Pegada.celulas(c)) {
 			celulas.add(BlockPos.asLong(cel.x(), cel.y(), cel.z()));
 		}

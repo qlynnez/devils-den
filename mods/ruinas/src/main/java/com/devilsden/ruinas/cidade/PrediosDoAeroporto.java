@@ -585,4 +585,18 @@ final class PrediosDoAeroporto {
 			}
 		}
 	}
+
+	// ===================================================================== a decoração parte 3 (a frente 1R; o esboço do commit de reserva da onda 1, 18/10/2026)
+	// Os lugares do terminal que a decoração (a 1D) lê, no quadro do Volume do prédio. A 1R troca a BASE da fileira do check-in e a CHAPA do
+	// anel da restituição (a esteira_de_restituicao) e preenche estes dois; trocar a assinatura, só com o integrador.
+
+	/** As células da fileira do check-in ({x, z, rumo do lado do passageiro}), onde hoje fica a BASE. Por enquanto, nenhuma. */
+	public static java.util.List<int[]> fileiraDoCheckIn(Predio p) {
+		return java.util.List.of();
+	}
+
+	/** Os anéis da restituição ({x0, z0, x1, z1} de cada um, no y 1), onde hoje fica a CHAPA. Por enquanto, nenhum. */
+	public static java.util.List<int[]> aneisDaRestituicao(Predio p) {
+		return java.util.List.of();
+	}
 }

@@ -120,6 +120,15 @@ public final class Guardados {
 			// o banco (16/10/2026): o salão guarda nos arquivos; a área dos caixas, nos gaveteiros
 			case AGENCIA -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.GAVETEIRO;
 			case CAIXAS -> u < 0.7 ? Mobilia.GAVETEIRO : Mobilia.ARQUIVO_DE_ACO;
+			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): os ambientes novos guardam como o vizinho de hoje (provisório: nenhum
+			// cômodo os recebe ainda; cada frente troca as linhas dela). A 1D:
+			case AREA_DE_SERVICO, SAGUAO, ESPERA, RESTITUICAO, REVISTA -> Mobilia.ARMARIO_DE_ACO;
+			case HANGAR -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			// a 1F:
+			case ALOJAMENTO, SALA_DE_RADIO, TORRE_DA_BASE, GUARITA_MILITAR, PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO ->
+				Mobilia.ARMARIO_DE_ACO;
+			case PAIOL -> Mobilia.ARMARIO_DE_ARMAS;
+			case GARAGEM_MILITAR, HANGAR_DO_CACA, USINAGEM -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
 			case NENHUM -> switch (tipo) {
 				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;

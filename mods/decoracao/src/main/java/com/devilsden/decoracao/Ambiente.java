@@ -100,7 +100,34 @@ public enum Ambiente {
 	 * fixas de visita na frente dela, o tampo com os papéis, o telefone ou o notebook. Uma por andar de escritório, em ~55% deles; nunca pela
 	 * tabela do tipo (Interiores.parteDois). A ÁREA DE SERVIÇO ficou no corte 2 (o plano §12), reservada para depois desta.
 	 */
-	DIRETORIA;
+	DIRETORIA,
+	// ================================================================ a decoração parte 3, onda 1 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a lista §7.4)
+	// Os ambientes da onda, em blocos por frente. Nenhuma linha do POR_NOME muda aqui (a 1D troca a do TERMINAL, a do HANGAR e a da
+	// TORRE_DE_CONTROLE, com a prova): por enquanto nenhum cômodo os recebe.
+	// ---- o bloco da 1D (a decoração de dentro) ----
+	/** A ÁREA DE SERVIÇO (a pendência da parte 2): o tanque de lavar, a máquina, o varal e o cesto, colada na cozinha. */
+	AREA_DE_SERVICO,
+	/** O SAGUÃO do terminal: a linha do check-in a 6 da fachada da frente, as ilhas de assentos; o fundo é a RESTITUICAO. */
+	SAGUAO,
+	/** A ESPERA (a sala de embarque do andar de cima): os assentos virados para o vidro do pátio, o balcão do portão. */
+	ESPERA,
+	/** A RESTITUIÇÃO: o fundo do saguão, em volta das esteiras. */
+	RESTITUICAO,
+	/** A REVISTA (a do terminal; a do presídio é a mesma, na onda 2). */
+	REVISTA,
+	/** O HANGAR do aeroporto (o grande e o hangarzinho): a corrida de bancadas e armários na parede, longe do meio. */
+	HANGAR,
+	// ---- a divisa entre o bloco da 1D e o da 1F: nenhuma frente edita estas três linhas ----
+	//
+	// ---- o bloco da 1F (a decoração de fora: as obras das bases, a usinagem e o metrô) ----
+	/** O ALOJAMENTO da base militar (o dos bombeiros é outro nome, ALOJAMENTO_DOS_BOMBEIROS, reservado para a onda 2). */
+	ALOJAMENTO,
+	/** As outras partes da base: a sala de rádio, o paiol, a garagem, o hangar do caça, a torre e a guarita da portaria. */
+	SALA_DE_RADIO, PAIOL, GARAGEM_MILITAR, HANGAR_DO_CACA, TORRE_DA_BASE, GUARITA_MILITAR,
+	/** A USINAGEM (o galpão pela planta): os tornos em fileira com o corredor. */
+	USINAGEM,
+	/** O metrô, fora dos Predio: a plataforma (a rasa e a ilha), o mezanino, o acesso (os patamares, as passagens) e a via (o lastro). */
+	PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main

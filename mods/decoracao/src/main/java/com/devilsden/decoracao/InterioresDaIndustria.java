@@ -167,4 +167,12 @@ public final class InterioresDaIndustria {
 		}
 		return saida;
 	}
+
+	// ===================================================================== a decoração parte 3 (a frente 1F; o esboço do commit de reserva da onda 1, 18/10/2026)
+	/** Os ambientes de cada móvel novo da indústria (o torno: a USINAGEM e a MECANICA): por enquanto, nenhum (o Interiores.ONDE_DA_PARTE_3). */
+	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE = java.util.Map.of();
+
+	/** A receita da USINAGEM (o galpão pela planta), chamada pelo Interiores.mobiliar. Por enquanto, nada. */
+	static void receita(Interiores.Arranjo a, Ambiente amb, int n) {
+	}
 }
