@@ -29,7 +29,8 @@ class BlocosDaDecoracaoTest {
 			Path bs = ASSETS.resolve("blockstates/" + id + ".json");
 			assertTrue(Files.exists(bs), id + ": sem blockstate");
 			String estados = Files.readString(bs, StandardCharsets.UTF_8);
-			for (String e : new String[] {"inteiro", "gasto", "tombado"}) {
+			// a parte 3 (a 1D, 18/10/2026): o aberto e o quebrado em todo móvel (o desenhado, ou o inteiro e o gasto)
+			for (String e : new String[] {"inteiro", "gasto", "tombado", "aberto", "quebrado"}) {
 				for (String f : new String[] {"north", "east", "south", "west"}) {
 					assertTrue(estados.contains("\"estado=" + e + ",facing=" + f), id + ": falta o estado " + e + " " + f);
 				}
@@ -80,6 +81,38 @@ class BlocosDaDecoracaoTest {
 		}
 		// a parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): ">= 4", para as fichas das frentes não disputarem esta linha
 		assertTrue(comVariante >= 4, "a parte 2 tem 4 móveis com variante (a mesa, a giratória, o balcão, a mesa de bar): " + comVariante);
+	}
+
+	/**
+	 * Os ESTADOS NOVOS da parte 3 (a 1D, 18/10/2026): todo móvel que abre (Mobilia.abre) tem o modelo do aberto no blockstate (o armário de
+	 * armas é da 1F: até o desenho dela, o aberto é o fechado) e todo que quebra (Mobilia.quebra), o do quebrado (o de dois blocos, nas duas
+	 * partes); os outros usam o inteiro no aberto e o gasto no quebrado (nenhum modelo "_aberto" nem "_quebrado" fora da lista).
+	 */
+	@Test
+	void osEstadosAbertoEQuebradoTemOsModelos() throws IOException {
+		int abrem = 0;
+		int quebram = 0;
+		for (Mobilia m : Mobilia.values()) {
+			String estados = Files.readString(ASSETS.resolve("blockstates/" + m.id() + ".json"), StandardCharsets.UTF_8);
+			boolean aberto = estados.contains("block/" + m.id() + "_aberto\"");
+			boolean quebrado = estados.contains("_quebrado\"");
+			if (m.abre() && m != Mobilia.ARMARIO_DE_ARMAS) {
+				abrem++;
+				assertTrue(aberto && Files.exists(ASSETS.resolve("models/block/" + m.id() + "_aberto.json")), m + ": abre e não tem o modelo do aberto");
+			} else if (m != Mobilia.ARMARIO_DE_ARMAS) {
+				assertTrue(!aberto, m + ": não abre e tem o modelo do aberto");
+			}
+			if (m.quebra()) {
+				quebram++;
+				for (String parte : m.duplo() ? new String[] {"_cabeceira", "_pes"} : new String[] {""}) {
+					assertTrue(Files.exists(ASSETS.resolve("models/block/" + m.id() + parte + "_quebrado.json")), m + parte + ": quebra e não tem o modelo");
+					assertTrue(estados.contains("block/" + m.id() + parte + "_quebrado\""), m + parte + ": o blockstate não usa o quebrado");
+				}
+			} else {
+				assertTrue(!quebrado, m + ": não quebra e tem o modelo do quebrado");
+			}
+		}
+		assertTrue(abrem >= 11 && quebram == 11, "os da lista da 1D: " + abrem + " abrem, " + quebram + " quebram");
 	}
 
 	/**

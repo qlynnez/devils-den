@@ -1,7 +1,10 @@
 {
   "parent": "devilsden_decoracao:block/assento_de_embarque",
   "textures": {
-    "particle": "devilsden_decoracao:block/d3d_provisorio_gasto",
-    "d3d_provisorio": "devilsden_decoracao:block/d3d_provisorio_gasto"
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3d_aco_perfurado": "devilsden_decoracao:block/d3d_aco_perfurado_gasto"
   }
 }

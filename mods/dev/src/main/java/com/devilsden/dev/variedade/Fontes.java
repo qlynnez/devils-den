@@ -26,7 +26,7 @@ public final class Fontes {
 			vazia("cidade3"), // 1R: o hidrante, o orelhão, o painel de anúncio, o mapa do metrô, os números pintados, o kit da vila
 			vazia("veiculos3"), // 1C: a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
 			vazia("decoracao3_fora"), // 1F: os interiores das bases, a usinagem, o metrô, os miúdos de verdade, o carrinho de bebê
-			vazia("decoracao3_dentro")); // 1D: o aeroporto, o mercado, os estados aberto e quebrado, as pendências da parte 2, o berço
+			new com.devilsden.dev.variedade.fontes.Decoracao3Dentro()); // "decoracao3_dentro" (1D, 18/10/2026): o aeroporto, o mercado, as pendências, o berço, as cenas
 
 	private Fontes() {
 	}

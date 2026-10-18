@@ -94,7 +94,7 @@ public enum Mobilia {
 	// frente troca só as linhas do bloco dela (o tomba, a altura) e a ficha dela no fim deste arquivo. O plano: o plano-onda1 da pasta
 	// docs/design/estudos/decoracao3.
 	// ---- o bloco da 1D (a decoração de dentro): as 5 pendências da parte 2 (na ordem reservada), o aeroporto, o mercado e o berço ----
-	BUFFET(false, 16), MACA(true, 12), TV_NO_SUPORTE(false, 1), COLCHAO_NO_CHAO(false, 2), TANQUE_DE_LAVAR(false, 14),
+	BUFFET(false, 15), MACA(true, 12), TV_NO_SUPORTE(false, 1), COLCHAO_NO_CHAO(false, 2), TANQUE_DE_LAVAR(false, 14),
 	BALCAO_DE_CHECK_IN(false, 16), ASSENTO_DE_EMBARQUE(true, 14), PRATELEIRAS_CAIDAS(false, 2), PRODUTOS_NO_CHAO(false, 3), BERCO(true, 14),
 	// ---- a divisa entre o bloco da 1D e o da 1F: nenhuma frente edita estas três linhas (o git junta os dois ramos sem conflito) ----
 	//
@@ -251,13 +251,48 @@ public enum Mobilia {
 	// O que o tomba e a altura não dizem dos ids da onda (e dos de antes que a frente muda: a gôndola e os balcões da 1D, a garrafa PET e o
 	// jornal da 1F), numa ficha por frente: cada uma mexe só nas linhas dela; os métodos de cima leem as duas. Vazias: o de sempre.
 	// ---- a ficha da 1D (só a 1D mexe nestas linhas) ----
-	private static final Set<Mobilia> SEM_COLISAO_1D = Set.of();
-	private static final Set<Mobilia> NA_PAREDE_1D = Set.of();
+	// a frente 1D (18/10/2026): o colchão, as prateleiras caídas e os produtos no chão são camadas (o jogador passa por cima); a TV no suporte
+	// é de parede (o CIMA da parte 2); o tanque passa do bloco (a torneira); o berço e o colchão são de madeira e de pano (o machado)
+	private static final Set<Mobilia> SEM_COLISAO_1D = Set.of(COLCHAO_NO_CHAO, PRATELEIRAS_CAIDAS, PRODUTOS_NO_CHAO);
+	private static final Set<Mobilia> NA_PAREDE_1D = Set.of(TV_NO_SUPORTE);
 	private static final Set<Mobilia> PEDEM_O_DE_CIMA_1D = Set.of();
-	private static final Set<Mobilia> PASSAM_DO_BLOCO_1D = Set.of();
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_1D = Set.of(TANQUE_DE_LAVAR);
 	private static final Set<Mobilia> GUARDADOS_1D = Set.of();
-	private static final Set<Mobilia> DE_MADEIRA_1D = Set.of();
-	private static final Map<Mobilia, Integer> VARIANTES_1D = Map.of();
+	private static final Set<Mobilia> DE_MADEIRA_1D = Set.of(BERCO, COLCHAO_NO_CHAO);
+	/**
+	 * As variantes da 1D (o desenho de cada uma no lab/decoracao3_dentro.py; a 0 é a de antes): a gôndola 6 (de hoje, o andar de cima caído,
+	 * os dois em V, o esqueleto, os últimos produtos, o último sozinho), a prateleira de parede 3 (de hoje, a tábua pendurada, os últimos), a
+	 * de remédios 4 (de hoje, o andar do meio caído, o de cima, os dois), o balcão com caixa 4 (de hoje, a gaveta puxada, a gaveta caída, a
+	 * registradora arrancada), o caixa de mercado 2 (de hoje, a gaveta pendurada e a esteira cortada); e os novos: o check-in 6, o assento 6,
+	 * as prateleiras caídas 4, os produtos 5, o berço 3, a TV no suporte 2 (com a TV, só o suporte), o colchão 2 (largado, dobrado).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_1D = Map.ofEntries(Map.entry(GONDOLA, 6), Map.entry(PRATELEIRA_DE_PAREDE, 3),
+			Map.entry(PRATELEIRA_DE_REMEDIOS, 4), Map.entry(BALCAO_COM_CAIXA, 4), Map.entry(CAIXA_DE_MERCADO, 2), Map.entry(BALCAO_DE_CHECK_IN, 6),
+			Map.entry(ASSENTO_DE_EMBARQUE, 6), Map.entry(PRATELEIRAS_CAIDAS, 4), Map.entry(PRODUTOS_NO_CHAO, 5), Map.entry(BERCO, 3),
+			Map.entry(TV_NO_SUPORTE, 2), Map.entry(COLCHAO_NO_CHAO, 2));
+	/**
+	 * Os que ABREM (o estado ABERTO da 1D: as portas e as gavetas abertas, o aberto é o vazio): as geladeiras, o guarda-roupa, os armários, o
+	 * gaveteiro, o arquivo, o criado-mudo e o armarinho do espelho; o armário de armas também (o desenho dele aberto, com as armas à mostra, é
+	 * da 1F nesta onda: até ela, o modelo do aberto é o fechado).
+	 */
+	private static final Set<Mobilia> ABREM_1D = Set.of(GELADEIRA, GELADEIRA_DE_BEBIDAS, GUARDA_ROUPA, ARMARIO_DE_ACO, ARMARIO_DE_COZINHA,
+			GAVETEIRO, ARQUIVO_DE_ACO, CRIADO_MUDO, ARMARIO_DE_REMEDIOS, ARMARIO_DE_BOMBEIRO, ESPELHO_DE_BANHEIRO, ARMARIO_DE_ARMAS);
+	/**
+	 * Os que QUEBRAM (o estado QUEBRADO da 1D, o terceiro jeito de o tempo agir): as três mesas mancas, a cadeira desmontada, o sofá afundado,
+	 * a TV estourada, a privada sem a tampa, o box sem o vidro, o balcão de vidro estourado e as camas de estrado partido (as duas metades).
+	 */
+	private static final Set<Mobilia> QUEBRAM_1D = Set.of(MESA_DE_JANTAR, MESA_DE_RESTAURANTE, MESA_DE_BAR, CADEIRA_DE_MADEIRA, SOFA, TV_DE_TUBO,
+			PRIVADA, BOX_DE_BANHEIRO, BALCAO_DE_VIDRO, CAMA_DE_CASAL, CAMA_DE_SOLTEIRO);
+
+	/** Tem o estado ABERTO desenhado (a parte 3, a 1D)? */
+	public boolean abre() {
+		return ABREM_1D.contains(this);
+	}
+
+	/** Tem o estado QUEBRADO desenhado (a parte 3, a 1D)? */
+	public boolean quebra() {
+		return QUEBRAM_1D.contains(this);
+	}
 	// ---- a divisa entre a ficha da 1D e a da 1F: nenhuma frente edita estas três linhas ----
 	//
 	// ---- a ficha da 1F (só a 1F mexe nestas linhas) ----
@@ -270,8 +305,11 @@ public enum Mobilia {
 	private static final Set<Mobilia> DE_MADEIRA_1F = Set.of();
 	private static final Map<Mobilia, Integer> VARIANTES_1F = Map.of();
 
-	/** O estado do móvel: o de sempre (já velho), o gasto e o tombado. */
+	/**
+	 * O estado do móvel: o de sempre (já velho), o gasto e o tombado; e, desde a parte 3 (a 1D, 18/10/2026), o ABERTO (as portas e as gavetas
+	 * abertas: só os que abrem) e o QUEBRADO (só os que quebram). A ordem é a do BlocoMovel.EstadoDoMovel (os de antes não mudam).
+	 */
 	public enum Estado {
-		INTEIRO, GASTO, TOMBADO
+		INTEIRO, GASTO, TOMBADO, ABERTO, QUEBRADO
 	}
 }

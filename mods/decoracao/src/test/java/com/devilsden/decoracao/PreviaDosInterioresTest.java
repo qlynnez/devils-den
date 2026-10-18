@@ -210,6 +210,42 @@ class PreviaDosInterioresTest {
 				p.z0());
 	}
 
+	/**
+	 * O AEROPORTO POR DENTRO (a parte 3, a 1D, 18/10/2026): o térreo do terminal (o saguão com o check-in, a restituição, a revista) e o andar
+	 * de cima (a espera), um hangar e a cabine da torre, nos tamanhos do InterioresDoAeroportoTest.
+	 */
+	@Test
+	void oAeroportoPorDentro() throws IOException {
+		Path saida = pasta();
+		SplittableRandom r = new SplittableRandom(4243);
+		Predio terminal = null;
+		for (int k = 0; k < 20 && terminal == null; k++) {
+			Predio p = InterioresDoAeroportoTest.terminal(r);
+			terminal = p.andares() >= 3 || k == 19 ? p : null;
+		}
+		Predio[] predios = {terminal, terminal, InterioresDoAeroportoTest.hangar(new SplittableRandom(4244)), InterioresDoAeroportoTest.torre(r)};
+		String[] nomes = {"terminal_terreo", "terminal_espera", "hangar", "torre"};
+		for (int k = 0; k < predios.length; k++) {
+			Predio p = predios[k];
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+			int y = k == 1 ? 5 : 1;
+			if (k == 3) {
+				for (Comodos.Comodo c : comodos) {
+					y = Math.max(y, c.y);
+				}
+			}
+			List<Interiores.Movel> moveis = new ArrayList<>();
+			for (Interiores.Movel m : Interiores.de(p, v)) {
+				if (m.y() - p.piso() == y) {
+					moveis.add(m);
+				}
+			}
+			ImageIO.write(desenhar(p, v, y, moveis, nomes[k]), "png", saida.resolve("decoracao_" + nomes[k] + ".png").toFile());
+		}
+		System.out.println("[PreviaDosInterioresTest] o aeroporto em " + saida);
+	}
+
 	/** A INDÚSTRIA (a 3ª leva): a entrada (o escritório e o refeitório) e um galpão de cada tipo de lote, no quadro da obra. */
 	@Test
 	void osInterioresDaIndustria() throws IOException {

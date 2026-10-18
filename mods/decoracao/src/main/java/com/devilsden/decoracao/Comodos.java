@@ -54,6 +54,16 @@ public final class Comodos {
 		 */
 		public final byte[] teto;
 		final boolean[] dele;
+		/**
+		 * A ZONA (a decoração parte 3, a frente 1D, 18/10/2026): o pedaço de um cômodo grande que já sabe o que é (o saguão, a restituição e a
+		 * revista do terminal, partidos do térreo dele: InterioresDoAeroporto.comodos); null no cômodo de sempre.
+		 */
+		public Ambiente zona;
+		/**
+		 * Os LUGARES do pedaço (a parte 3): no saguão, a fileira do check-in ({x, z, rumo do lado do passageiro}); na restituição, os anéis
+		 * das esteiras ({x0, z0, x1, z1}). Vazio no cômodo de sempre.
+		 */
+		public List<int[]> lugares = List.of();
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
 			this.y = y;
@@ -94,23 +104,33 @@ public final class Comodos {
 
 	/** Os cômodos de dentro do prédio, andar por andar (o y crescente), cada um na ordem da busca. */
 	public static List<Comodo> de(Volume v) {
-		return buscar(v, false, false);
+		return buscar(v, false, false, ALCANCE_DO_TETO);
+	}
+
+	/**
+	 * Os mesmos, com o teto procurado até 'alcance' blocos acima (a parte 3, 18/10/2026: o HANGAR do aeroporto, de 11 a 22 de pé-direito; com
+	 * os 12 de sempre o hangar grande ficava sem cômodo). Os outros tipos não mudam.
+	 */
+	public static List<Comodo> de(Volume v, int alcance) {
+		return buscar(v, false, false, alcance);
 	}
 
 	/** Os cômodos com a OFICINA (o posto, a 4ª leva): o piso de concreto também conta, debaixo do telhado de chapa. */
 	public static List<Comodo> comOficina(Volume v) {
-		return buscar(v, false, true);
+		return buscar(v, false, true, ALCANCE_DO_TETO);
 	}
 
 	/** Os pedaços a céu aberto (a praça, o parque): só no y 1. */
 	public static List<Comodo> aoAr(Volume v) {
-		return buscar(v, true, false);
+		return buscar(v, true, false, ALCANCE_DO_TETO);
 	}
 
 	/** Até onde se procura o teto em volta da célula sem teto (o buraco do telhado). */
 	static final int ALCANCE_DO_BURACO = 16;
+	/** Até onde se procura o teto acima da célula (de 2 a 12 blocos: o teto até 3 andares acima). */
+	static final int ALCANCE_DO_TETO = 12;
 
-	private static List<Comodo> buscar(Volume v, boolean aoAr, boolean oficina) {
+	private static List<Comodo> buscar(Volume v, boolean aoAr, boolean oficina, int alcance) {
 		int w = v.largura;
 		int d = v.profundidade;
 		List<Comodo> saida = new ArrayList<>();
@@ -121,7 +141,7 @@ public final class Comodos {
 			boolean alguma = false;
 			for (int z = 0; z < d; z++) {
 				for (int x = 0; x < w; x++) {
-					if (aoAr ? boaAoAr(v, x, y, z) : boa(v, x, y, z, oficina)) {
+					if (aoAr ? boaAoAr(v, x, y, z) : boa(v, x, y, z, oficina, alcance)) {
 						boa[z * w + x] = true;
 						alguma = true;
 					}
@@ -193,7 +213,7 @@ public final class Comodos {
 					}
 					cm.paredes[c] = p;
 					cm.vidros[c] = vd;
-					cm.teto[c] = (byte) alturaDoTeto(v, cx, y, cz);
+					cm.teto[c] = (byte) alturaDoTeto(v, cx, y, cz, alcance);
 					cm.reservada[c] = cm.entrada[c] || (!aoAr && pertoDeEscada(v, cx, y, cz));
 				}
 				cm.passagem = porta;
@@ -211,10 +231,14 @@ public final class Comodos {
 
 	/** A mesma, e com 'oficina' também o piso de concreto debaixo do telhado de CHAPA (a oficina do posto; não a cobertura das bombas). */
 	static boolean boa(Volume v, int x, int y, int z, boolean oficina) {
+		return boa(v, x, y, z, oficina, ALCANCE_DO_TETO);
+	}
+
+	private static boolean boa(Volume v, int x, int y, int z, boolean oficina, int alcance) {
 		if (!chao(v, x, y, z, oficina)) {
 			return false;
 		}
-		Peca teto = teto(v, x, y, z);
+		Peca teto = teto(v, x, y, z, alcance);
 		return teto != null && (v.em(x, y - 1, z) != Peca.CONCRETO || teto == Peca.CHAPA);
 	}
 
@@ -231,7 +255,11 @@ public final class Comodos {
 
 	/** A altura do teto da célula (a parte 2): de 2 a 12 blocos acima, a primeira peça sólida; 0 sem teto. */
 	static int alturaDoTeto(Volume v, int x, int y, int z) {
-		for (int k = 2; k <= 12; k++) {
+		return alturaDoTeto(v, x, y, z, ALCANCE_DO_TETO);
+	}
+
+	private static int alturaDoTeto(Volume v, int x, int y, int z, int alcance) {
+		for (int k = 2; k <= alcance; k++) {
 			if (v.em(x, y + k, z).solida()) {
 				return k;
 			}
@@ -240,8 +268,8 @@ public final class Comodos {
 	}
 
 	/** O teto da célula: a primeira peça sólida de 2 a 12 acima, ou null. */
-	private static Peca teto(Volume v, int x, int y, int z) {
-		for (int k = 2; k <= 12; k++) {
+	private static Peca teto(Volume v, int x, int y, int z, int alcance) {
+		for (int k = 2; k <= alcance; k++) {
 			Peca p = v.em(x, y + k, z);
 			if (p.solida()) {
 				return p;
@@ -341,6 +369,35 @@ public final class Comodos {
 			}
 		}
 		return grupos;
+	}
+
+	/**
+	 * Um PEDAÇO do cômodo (a parte 3, 18/10/2026: o térreo do terminal partido em saguão, revista e restituição): as células dadas, com o piso,
+	 * as paredes, os vidros, o teto, as entradas e as reservadas do pai; a beira com o resto do pai vira ENTRADA (o vão aberto entre os dois: o
+	 * caminho dos móveis parte dela e nada se põe nela). A zona diz o que o pedaço é.
+	 */
+	static Comodo pedaco(Comodo pai, List<Integer> celulas, Ambiente zona) {
+		int w = pai.largura;
+		int n = pai.dele.length;
+		Comodo c = new Comodo(pai.y, w, n / w, celulas);
+		c.zona = zona;
+		for (int i : c.celulas) {
+			c.piso[i] = pai.piso[i];
+			c.paredes[i] = pai.paredes[i];
+			c.vidros[i] = pai.vidros[i];
+			c.teto[i] = pai.teto[i];
+			boolean beira = false;
+			for (int k = 0; k < 4; k++) {
+				int nx = i % w + DX[k];
+				int nz = i / w + DZ[k];
+				beira |= pai.contem(nx, nz) && !c.contem(nx, nz);
+			}
+			c.entrada[i] = pai.entrada[i] || beira;
+			c.reservada[i] = pai.reservada[i] || beira;
+		}
+		c.passagem = pai.passagem;
+		c.portas = pai.portas + 1;
+		return c;
 	}
 
 	/**

@@ -44,6 +44,36 @@
     "estado=tombado,facing=west": {
       "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro_tombado",
       "y": 270
+    },
+    "estado=aberto,facing=north": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro"
+    },
+    "estado=aberto,facing=east": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro",
+      "y": 90
+    },
+    "estado=aberto,facing=south": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro",
+      "y": 180
+    },
+    "estado=aberto,facing=west": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro",
+      "y": 270
+    },
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro_gasto"
+    },
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_decoracao:block/cadeira_de_cabeleireiro_gasto",
+      "y": 270
     }
   }
 }

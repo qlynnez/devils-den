@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/gondola_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_cinza_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "pacotes": "devilsden_decoracao:block/pacotes_gasto"
+  }
+}

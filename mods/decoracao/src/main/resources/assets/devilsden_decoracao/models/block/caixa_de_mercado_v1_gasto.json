@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/caixa_de_mercado_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "esteira": "devilsden_decoracao:block/esteira_gasto"
+  }
+}

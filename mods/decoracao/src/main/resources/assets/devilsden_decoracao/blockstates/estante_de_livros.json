@@ -44,6 +44,36 @@
     "estado=tombado,facing=west": {
       "model": "devilsden_decoracao:block/estante_de_livros_tombado",
       "y": 270
+    },
+    "estado=aberto,facing=north": {
+      "model": "devilsden_decoracao:block/estante_de_livros"
+    },
+    "estado=aberto,facing=east": {
+      "model": "devilsden_decoracao:block/estante_de_livros",
+      "y": 90
+    },
+    "estado=aberto,facing=south": {
+      "model": "devilsden_decoracao:block/estante_de_livros",
+      "y": 180
+    },
+    "estado=aberto,facing=west": {
+      "model": "devilsden_decoracao:block/estante_de_livros",
+      "y": 270
+    },
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_decoracao:block/estante_de_livros_gasto"
+    },
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_decoracao:block/estante_de_livros_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_decoracao:block/estante_de_livros_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_decoracao:block/estante_de_livros_gasto",
+      "y": 270
     }
   }
 }

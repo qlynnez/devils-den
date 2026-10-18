@@ -1,0 +1,198 @@
+# A DECORAÇÃO PARTE 3, ONDA 1, A FRENTE 1D: A DECORAÇÃO DE DENTRO (18/10/2026; o pedido do dono de 17/10/2026, docs/design/01-capitulo-1-
+# ambientacao.md, "Os cortes da variação e a decoração parte 3", e de 18/10/2026, "Sem restrições inventadas, as 13 respostas e a área rural";
+# o plano: docs/design/estudos/decoracao3/plano-onda1.md §4.5; como funciona: docs/arquitetura/14-a-decoracao.md, "A parte 3, a 1D").
+# MUNDO NOVO (teste_d3_1d, a semente 20261003): os móveis só entram nos chunks novos; a foto só prova se o log diz "[roteiro] criando o mundo"
+# (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_d3_1d_b, _c. As fotos são do integrador (nenhuma frente roda o cliente).
+# Os lugares: a vila (-1625, -5331) e a metrópole (-2720, -4573), os mesmos da parte 2 (a mesma semente); o aeroporto, pelo "/dd decoracao ir
+# saguao" (a busca vai a 8.000 blocos da metrópole, como o "/dd aeroporto ir terminal" do roteiro do M4A1d). O chat e o log de cada
+# "/dd decoracao ir" dizem o prédio, o andar, os móveis e os emprestados do cômodo.
+# O que olhar: o saguão do terminal com a fileira do check-in (o balcão virado para o passageiro, as vizinhas emendadas; o monitor, a balança,
+# o arrancado), a fila dos organizadores, as ilhas de assentos de embarque (o perfurado, o azul, o preto; a mesinha; sem os assentos); a espera
+# em cima, as fileiras de assentos viradas para o vidro do pátio, a TV de tubo no suporte, no alto da parede; a restituição em volta do anel
+# da esteira; a revista com a serpentina; o hangar com a oficina na parede e o meio livre; o carrinho de bebê vazio (no máximo um por
+# terminal); o mercado com as gôndolas quebradas (o andar de cima caído, os dois em V, o esqueleto), os últimos produtos, as prateleiras
+# caídas na frente delas, os produtos no chão (as latas, o pacote rasgado com o grão, as caixinhas), o caixa arrombado; a área de serviço
+# colada na cozinha (o tanque, a máquina, o cesto, o varal); o berço no quarto; o colchão no chão; o buffet no restaurante; a maca na recepção
+# e nos bombeiros; os estados novos: as portas e as gavetas abertas (o vazio dentro) e o quebrado (a mesa manca, a cadeira desmontada, o sofá
+# afundado, a TV estourada, a privada sem a tampa, o box sem o vidro, a cama de estrado partido). As cenas raras (o mercado saqueado, a última
+# rodada, o teto caído): a busca pode não achar nenhuma a até 8.000 blocos (o chat diz "só há 0"): é o raro. Nenhuma letra, nada aceso, sem
+# água. ⚠ A fileira do check-in sai da BASE do desenho de hoje (o balcão na frente dela) até a costura com a 1R (o contrato, no integrador).
+mundo teste_d3_1d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------- a vila: a vitrine da parte 3 e a casa
+comando dd ir -1625 -5331 90 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao vitrine parte3
+sincronizar 3000
+esperar 300
+foto d3d_vitrine
+comando dd decoracao ir area_de_servico 0
+sincronizar 5000
+esperar 300
+foto d3d_area_de_servico_0
+comando dd decoracao ir area_de_servico 0 tanque_de_lavar
+sincronizar 3000
+esperar 300
+foto d3d_perto_tanque
+comando dd decoracao ir area_de_servico 1
+sincronizar 3000
+esperar 300
+foto d3d_area_de_servico_1
+comando dd decoracao ir quarto 0 berco
+sincronizar 3000
+esperar 300
+foto d3d_perto_berco
+comando dd decoracao ir quarto 1 berco
+sincronizar 3000
+esperar 300
+foto d3d_perto_berco_1
+comando dd decoracao ir quarto 0 colchao_no_chao
+sincronizar 3000
+esperar 300
+foto d3d_perto_colchao
+comando dd decoracao ir cozinha 0
+sincronizar 3000
+esperar 300
+foto d3d_cozinha_0
+comando dd decoracao ir sala 0
+sincronizar 3000
+esperar 300
+foto d3d_sala_0
+comando dd decoracao ir mercado 0
+sincronizar 3000
+esperar 300
+foto d3d_vila_mercado_0
+comando dd decoracao ir vendinha 0 produtos_no_chao
+sincronizar 3000
+esperar 300
+foto d3d_perto_produtos_vendinha
+comando dd decoracao ir bar 0 tv_no_suporte
+sincronizar 3000
+esperar 300
+foto d3d_perto_tv_bar
+# ------------------------------------------------------------------------------------------- a metrópole: o mercado, o comércio, os públicos
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao ir mercado 0
+sincronizar 5000
+esperar 300
+foto d3d_mercado_0
+comando dd decoracao ir mercado 1
+sincronizar 3000
+esperar 300
+foto d3d_mercado_1
+comando dd decoracao ir mercado 0 prateleiras_caidas
+sincronizar 3000
+esperar 300
+foto d3d_perto_prateleiras_caidas
+comando dd decoracao ir mercado 0 produtos_no_chao
+sincronizar 3000
+esperar 300
+foto d3d_perto_produtos
+comando dd decoracao ir mercado 1 caixa_de_mercado
+sincronizar 3000
+esperar 300
+foto d3d_perto_caixa_de_mercado
+comando dd decoracao ir farmacia 0 prateleiras_caidas
+sincronizar 3000
+esperar 300
+foto d3d_perto_farmacia
+comando dd decoracao ir restaurante 0 buffet
+sincronizar 3000
+esperar 300
+foto d3d_perto_buffet
+comando dd decoracao ir recepcao 0 maca
+sincronizar 3000
+esperar 300
+foto d3d_perto_maca
+comando dd decoracao ir bombeiros 0 maca
+sincronizar 3000
+esperar 300
+foto d3d_perto_maca_bombeiros
+comando dd decoracao ir lanchonete 0 tv_no_suporte
+sincronizar 3000
+esperar 300
+foto d3d_perto_tv_lanchonete
+comando dd decoracao ir quitinete 0
+sincronizar 3000
+esperar 300
+foto d3d_quitinete_0
+comando dd decoracao ir quarto 2
+sincronizar 3000
+esperar 300
+foto d3d_quarto_2
+# as cenas raras (o raro pode não estar a até 8.000 blocos: o chat diz quantas há)
+comando dd decoracao cena mercado_saqueado 0
+sincronizar 6000
+esperar 400
+foto d3d_cena_mercado_saqueado
+comando dd decoracao cena ultima_rodada 0
+sincronizar 6000
+esperar 400
+foto d3d_cena_ultima_rodada
+comando dd decoracao cena teto_caido 0
+sincronizar 6000
+esperar 400
+foto d3d_cena_teto_caido
+comando dd decoracao cena teto_caido 1
+sincronizar 6000
+esperar 400
+foto d3d_cena_teto_caido_1
+# ------------------------------------------------------------------------------------------- o aeroporto: o terminal, o hangar e a torre
+comando dd decoracao ir saguao 0
+sincronizar 8000
+esperar 500
+foto d3d_saguao_0
+comando dd decoracao ir saguao 0 balcao_de_check_in
+sincronizar 3000
+esperar 300
+foto d3d_perto_check_in
+comando dd decoracao ir saguao 0 assento_de_embarque
+sincronizar 3000
+esperar 300
+foto d3d_perto_assentos
+comando dd decoracao ir saguao 0 carrinho_de_bebe
+sincronizar 3000
+esperar 300
+foto d3d_perto_carrinho_de_bebe
+comando dd decoracao ir espera 0
+sincronizar 3000
+esperar 300
+foto d3d_espera_0
+comando dd decoracao ir espera 0 tv_no_suporte
+sincronizar 3000
+esperar 300
+foto d3d_perto_tv_espera
+comando dd decoracao ir espera 1
+sincronizar 3000
+esperar 300
+foto d3d_espera_1
+comando dd decoracao ir restituicao 0
+sincronizar 3000
+esperar 300
+foto d3d_restituicao_0
+comando dd decoracao ir revista 0
+sincronizar 3000
+esperar 300
+foto d3d_revista_0
+comando dd decoracao ir hangar 0
+sincronizar 5000
+esperar 300
+foto d3d_hangar_0
+comando dd decoracao ir hangar 1
+sincronizar 3000
+esperar 300
+foto d3d_hangar_1
+comando dd decoracao ir escritorio_da_industria 0 painel_de_controle
+sincronizar 3000
+esperar 300
+foto d3d_perto_torre
+comando dd decoracao contar 3000 d3d_contagem
+esperar 200

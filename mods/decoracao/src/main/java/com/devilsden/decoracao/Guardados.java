@@ -123,7 +123,8 @@ public final class Guardados {
 			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): os ambientes novos guardam como o vizinho de hoje (provisório: nenhum
 			// cômodo os recebe ainda; cada frente troca as linhas dela). A 1D:
 			case AREA_DE_SERVICO, SAGUAO, ESPERA, RESTITUICAO, REVISTA -> Mobilia.ARMARIO_DE_ACO;
-			case HANGAR -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			// a 1D (18/10/2026): o hangar guarda como antes da linha dele no POR_NOME (o tipo sem ambiente: a bancada em 60%, o armário)
+			case HANGAR -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;
 			// a 1F:
 			case ALOJAMENTO, SALA_DE_RADIO, TORRE_DA_BASE, GUARITA_MILITAR, PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO ->
 				Mobilia.ARMARIO_DE_ACO;

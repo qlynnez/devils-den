@@ -1,0 +1,385 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#madeira_media"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        11
+      ],
+      "to": [
+        14,
+        1.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            11,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            11,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            2,
+            11,
+            14,
+            12.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            2,
+            11,
+            14,
+            12.5
+          ],
+          "texture": "#madeira_media"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        1.5,
+        11.5
+      ],
+      "to": [
+        12,
+        2.5,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13.5,
+            12,
+            14.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            3,
+            13.5,
+            12,
+            14.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            13.5,
+            12.2,
+            14.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            13.5,
+            12.2,
+            14.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            3,
+            11.5,
+            12,
+            12.2
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            3,
+            11.5,
+            12,
+            12.2
+          ],
+          "texture": "#madeira_media"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        2.5,
+        1.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            2,
+            14.5,
+            9,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            2,
+            14.5,
+            9,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            2.5,
+            9
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2.5,
+            9
+          ],
+          "texture": "#madeira_media"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        1
+      ],
+      "to": [
+        13.5,
+        1.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            14.5,
+            13.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            12,
+            14.5,
+            13.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            1,
+            14.5,
+            7.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            1,
+            14.5,
+            7.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            12,
+            1,
+            13.5,
+            7.5
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            12,
+            1,
+            13.5,
+            7.5
+          ],
+          "texture": "#madeira_media"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12,
+          0,
+          4
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

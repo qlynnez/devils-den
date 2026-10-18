@@ -23,13 +23,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Um MÓVEL da decoração (a 1ª leva, 15/10/2026): a FACING (para onde a frente do modelo olha) e o ESTADO (o inteiro, já velho; o gasto; o
- * tombado, caído de frente). O formato segue a altura do móvel (Mobilia.altura) em pé e uma caixa baixa no tombado. Os modelos e as
+ * tombado, caído de frente; desde a parte 3, o aberto e o quebrado, desenhados só nos que abrem e nos que quebram: nos outros o modelo é o
+ * inteiro e o gasto). O formato segue a altura do móvel (Mobilia.altura) em pé e uma caixa baixa no tombado. Os modelos e as
  * texturas saem do lab/gera_decoracao.py.
  */
 public class BlocoMovel extends HorizontalDirectionalBlock {
 	/** O estado do móvel no mundo (a ordem é a do Mobilia.Estado). */
 	public enum EstadoDoMovel implements StringRepresentable {
-		INTEIRO, GASTO, TOMBADO;
+		// a parte 3 (a 1D, 18/10/2026): o aberto e o quebrado no fim (os valores de antes, "inteiro", "gasto" e "tombado", continuam valendo)
+		INTEIRO, GASTO, TOMBADO, ABERTO, QUEBRADO;
 
 		@Override
 		public String getSerializedName() {
@@ -75,6 +77,8 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			case EXTINTOR -> Block.box(5, 0, 11, 11, 12, 16);
 			case ESPELHO_DE_BANHEIRO -> Block.box(2, 1, 13, 14, 15, 16);
 			case BOTIJAO_DE_GAS -> Block.box(4.5, 0, 4.5, 11.5, h, 11.5);
+			// a parte 3 (a 1D): a TV de tubo no suporte, no bloco de cima do piso, encostada na parede de trás (só o contorno: sem colisão)
+			case TV_NO_SUPORTE -> Block.box(3, 3, 4, 13, 14, 16);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}
