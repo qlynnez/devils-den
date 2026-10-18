@@ -65,7 +65,17 @@ public enum Material {
 	 * e §9.2): a viga diagonal da torre de alta tensão (virada) e a ponta da torre. Nenhuma obra os usa ainda; o bloco do jogo de cada um é
 	 * provisório na ObrasDaIndustria.estado (a 1E troca). A 1E mexe só nas linhas deste bloco (o Jeito e o cheio também, se precisar).
 	 */
-	VIGA_DIAGONAL(Jeito.VIRADO, false), PONTA_DA_TORRE(Jeito.SIMPLES, false);
+	VIGA_DIAGONAL(Jeito.VIRADO, false), PONTA_DA_TORRE(Jeito.SIMPLES, false),
+	// ---- a divisa da decoração parte 3 (a onda 1, 18/10/2026): as entradas novas da frente 1M; nenhuma outra frente mexe neste bloco ----
+	/**
+	 * A MINERADORA (a decoração parte 3, a frente 1M, 18/10/2026; no fim do enum: o código das células de antes não muda): a rocha da cava
+	 * (o extra: 0 o granito, 1 o basalto, 2 o calcário), o rachão, o pó de pedra, o minério de ferro empobrecido do dono, o volante do
+	 * britador (virado: o dir é para onde a face de fora olha; o extra, a parte de 0 a 3) e o trecho de correia plano (virado: o dir dá o
+	 * eixo; o extra, o estado: 0 a inteira, 1 o esqueleto, 2 a rasgada, 3 com a brita, 4 no chão). Os blocos do jogo são os do
+	 * BlocosDaMineradora (ObrasDaIndustria.estado).
+	 */
+	MINA_ROCHA(Jeito.SIMPLES, true), MINA_RACHAO(Jeito.SIMPLES, true), MINA_PO_DE_PEDRA(Jeito.SIMPLES, true), MINA_MINERIO(Jeito.SIMPLES, true),
+	MINA_VOLANTE(Jeito.VIRADO, false), MINA_CORREIA(Jeito.VIRADO, false);
 
 	/** O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede). */
 	public static int lona(int cor, int forma) {

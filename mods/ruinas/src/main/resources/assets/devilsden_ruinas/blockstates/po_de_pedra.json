@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "camadas=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_1"
+    },
+    "camadas=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_2"
+    },
+    "camadas=3": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_3"
+    },
+    "camadas=4": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_4"
+    },
+    "camadas=5": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_5"
+    },
+    "camadas=6": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_6"
+    },
+    "camadas=7": {
+      "model": "devilsden_ruinas:block/po_de_pedra_camadas_7"
+    },
+    "camadas=8": {
+      "model": "devilsden_ruinas:block/po_de_pedra"
+    }
+  }
+}

@@ -142,5 +142,13 @@
   "block.devilsden_ruinas.viga_diagonal": "Viga Diagonal",
   "block.devilsden_ruinas.ponta_da_torre": "Ponta da Torre",
   "block.devilsden_ruinas.vidraca": "Vidraça",
-  "block.devilsden_ruinas.vidraca_fume": "Vidraça Fumê"
+  "block.devilsden_ruinas.vidraca_fume": "Vidraça Fumê",
+  "block.devilsden_ruinas.cava_granito": "Bancada de Granito",
+  "block.devilsden_ruinas.cava_basalto": "Bancada de Basalto",
+  "block.devilsden_ruinas.cava_calcario": "Bancada de Calcário",
+  "block.devilsden_ruinas.po_de_pedra": "Pó de Pedra",
+  "block.devilsden_ruinas.rachao": "Rachão",
+  "block.devilsden_ruinas.volante_do_britador": "Volante do Britador",
+  "block.devilsden_ruinas.trecho_de_correia": "Trecho de Correia",
+  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Minério de Ferro Empobrecido"
 }

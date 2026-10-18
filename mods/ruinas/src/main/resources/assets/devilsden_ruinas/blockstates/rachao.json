@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/rachao"
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 270
+      }
+    ]
+  }
+}

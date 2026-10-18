@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/minerio_de_ferro_empobrecido"
+      },
+      {
+        "model": "devilsden_ruinas:block/minerio_de_ferro_empobrecido",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/minerio_de_ferro_empobrecido",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/minerio_de_ferro_empobrecido",
+        "y": 270
+      }
+    ]
+  }
+}

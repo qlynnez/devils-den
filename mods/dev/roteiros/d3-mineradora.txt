@@ -1,0 +1,108 @@
+# A DECORAÇÃO PARTE 3, A FRENTE 1M: A MINERADORA (18/10/2026; o pedido do dono de 17/10/2026, docs/design/01-capitulo-1-ambientacao.md, "Os
+# cortes da variação e a decoração parte 3": as mineradoras no mapa, com "a chance de aparição igual à dos terrenos sanitários"; e o de
+# 18/10/2026, "Sem restrições inventadas": o minério de ferro empobrecido, a pedra com pouca pinta de ferro, só nas estruturas; o resto é
+# proposta do agente: docs/arquitetura/20-a-mineradora.md). MUNDO NOVO (teste_d3_1m, a semente 20261003): a mina só nasce em chunk novo; a
+# foto só prova se o log diz "[roteiro] criando o mundo" (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_d3_1m_b, _c.
+# Um lugar só: a metrópole (-2720, -4573) do aterro da variação; o "/dd mineradora ir" procura a mina mais perto a até 16.000 blocos, e o
+# "contar" diz onde estão as minas e vai para o log (a 0 e a 1: a pequena e a grande, se as duas estiverem perto).
+# O que olhar: de longe, a cava aberta em degraus, as pilhas cônicas e as correias inclinadas subindo até elas; a portaria (a guarita e a
+# cancela de tubo), a linha de estacionamento vazia de frente para a leira (os caminhões fora de estrada são da 1C), o britador (o muro, a
+# moega, o corpo de aço com os dois volantes de raios, o rompedor, o batente amarelo e preto, o matacão preso na boca), as correias nos
+# cavaletes de viga (a inteira, o esqueleto, a rasgada com a tira pendurada, a brita velha no V), as pilhas de pó de pedra, de brita, de
+# rachão e de minério (o cone sem degrau, a comida pela pá, a desmoronada), o silo de expedição (em 25% das minas), a cava (a face de pedra com as meias-canas dos furos, as bermas, a
+# leira de segurança, a rampa reta descendo até o fundo, os matacões, a bacia de lodo seco, a pilha de desmonte, o talude desabado), o minério
+# de ferro empobrecido nas faces e na pilha (a pedra com POUCAS pintas de ferro), a encosta cortada em bancadas quando o chão sobe atrás.
+# Nada aceso, nada de água nem de lava, nenhuma letra. Nada flutuando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_1m 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd mineradora contar 9000
+# ------------------------------------------------------------------------------------------- a mina mais perto (a 0), de longe e por partes
+comando dd mineradora ir inteiro 0 cima 0 170
+sincronizar 45000
+esperar 600
+foto d3_1m_mina0_cima
+comando dd mineradora ir inteiro 0 diagonal 150 70
+sincronizar 30000
+esperar 400
+foto d3_1m_mina0_3_4
+comando dd mineradora ir portaria 0 frente 16 5
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_portaria
+comando dd mineradora ir estacionamento 0 diagonal 18 6
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_estacionamento
+comando dd mineradora ir britador 0 frente 16 6
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_britador
+comando dd mineradora ir britador 0 diagonal 12 10
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_moega
+comando dd mineradora ir correia 0 lado 18 4
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_correia
+comando dd mineradora ir correia 0 diagonal 5 2
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_correia_perto
+comando dd mineradora ir pilhas 0 diagonal 30 10
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_pilhas
+comando dd mineradora ir cava 0 diagonal 60 30
+sincronizar 30000
+esperar 400
+foto d3_1m_mina0_cava
+comando dd mineradora ir rampa 0 lado 20 8
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_rampa
+comando dd mineradora ir minerio 0 frente 8 2
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_minerio
+comando dd mineradora ir desmonte 0 diagonal 14 6
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_desmonte
+comando dd mineradora ir desabado 0 diagonal 18 8
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_desabado
+comando dd mineradora ir silo 0 diagonal 14 6
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_silo
+comando dd mineradora ir caminhao 0 diagonal 14 6
+sincronizar 15000
+esperar 300
+foto d3_1m_mina0_caminhao
+# ------------------------------------------------------------------------------------------- a segunda mina (a 1): o outro tamanho, a outra rocha
+comando dd mineradora ir inteiro 1 diagonal 160 75
+sincronizar 45000
+esperar 600
+foto d3_1m_mina1_3_4
+comando dd mineradora ir cava 1 diagonal 60 30
+sincronizar 30000
+esperar 400
+foto d3_1m_mina1_cava
+comando dd mineradora ir britador 1 diagonal 16 8
+sincronizar 15000
+esperar 300
+foto d3_1m_mina1_britador
+comando dd mineradora ir minerio 1 frente 8 2
+sincronizar 15000
+esperar 300
+foto d3_1m_mina1_minerio
