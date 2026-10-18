@@ -680,6 +680,37 @@ Observação do agente:
 - **Posters do metrô:** só imagem, sem palavra nem logo.
 - O estudo e a lista ficam em `docs/design/estudos/decoracao3/`: a porta é o `LEIA.md` e a lista executável é o `lista.md`.
 
+## Sem restrições inventadas, as 13 respostas e a área rural (o dono, 18/10/2026)
+
+**A correção:** "retire todas as restrições que você criou". O dono cita os números ("por que não posso escrever o número 1 pichado numa
+parede dentro do Minecraft?"), as armas, os símbolos de pessoas no banheiro e os esqueletos ("corpos sem carne, apenas ossos"). "Este
+não é um jogo comercial; será um mod gratuito, sem implicação legal." Ele trabalha no jurídico e verificou. O jogo se passa "em um
+apocalipse de mais de 200 anos". Ele não pede sangue, violência extrema nem NSFW, e virão elementos de terror à noite. A síntese e as
+regras que continuam estão na memória [[sem-restricoes-inventadas]].
+
+**As respostas às 13 perguntas** (a seção 5 da lista da decoração 3; a numeração é a da lista):
+1. Os números: sim.
+2. O armário de armas: aberto ou fechado, com as armas visíveis.
+3. O necrotério: entra, com os esqueletos em sacos pretos abertos e fechados e as gavetas abertas vazias ou fechadas.
+4. O raio-X: com os ossos.
+5. O carrinho de bebê vazio: no aeroporto e, bem menos, nas ruas; o berço nas casas.
+6. A carga "minério" da gôndola: o bloco novo do minério de ferro empobrecido.
+7. A cela do presídio: vale o código.
+8. O orelhão: entra.
+9. A placa do banheiro: as silhuetas de homem e mulher.
+10. A fogueira: "não haverá fogo", nada aceso.
+11. As citações: os dollies, o tombado nas estações e os mapas de linha ele já tinha pedido.
+12. A marca: a garrafa pode aparecer sem o nome.
+13. As fotos do aeroporto: pode continuar.
+
+**O pedido novo, a área rural:** "criar um trator, pois implica que podemos adicionar uma área rural ao jogo, com fazendas, plantações,
+armazéns de grãos e casas simples. A plantação estará morta, mas seria legal inserir fazendas no bioma de floresta morta, que já é rara
+(cerca de 15 % de chance de aparecer). Assim, a ocorrência de fazendas seria ainda mais rara", "com todo o equipamento rural: coleta de
+grãos, casas de ferramentas, depósitos e decoração relacionada". Fica para uma leva futura.
+
+**O orçamento:** "Não temos mais de 50 horas para explorar essa leva de atualizações". Se der, fazer agora uma leva de ~10 h; as próximas
+ficam no planejamento.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
