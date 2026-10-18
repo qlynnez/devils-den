@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "aco": "devilsden_ruinas:block/mina_aco",
+    "rolete": "devilsden_ruinas:block/mina_rolete",
+    "correia": "devilsden_ruinas:block/mina_correia",
+    "brita": "devilsden_ruinas:block/po_de_pedra",
+    "particle": "devilsden_ruinas:block/mina_aco"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#correia"
+        },
+        "south": {
+          "texture": "#correia"
+        },
+        "east": {
+          "texture": "#correia"
+        },
+        "west": {
+          "texture": "#correia"
+        },
+        "up": {
+          "texture": "#correia"
+        },
+        "down": {
+          "texture": "#correia"
+        }
+      }
+    }
+  ]
+}

@@ -142,5 +142,13 @@
   "block.devilsden_ruinas.viga_diagonal": "Diagonal Beam",
   "block.devilsden_ruinas.ponta_da_torre": "Tower Peak",
   "block.devilsden_ruinas.vidraca": "Window Pane",
-  "block.devilsden_ruinas.vidraca_fume": "Tinted Window Pane"
+  "block.devilsden_ruinas.vidraca_fume": "Tinted Window Pane",
+  "block.devilsden_ruinas.cava_granito": "Granite Quarry Face",
+  "block.devilsden_ruinas.cava_basalto": "Basalt Quarry Face",
+  "block.devilsden_ruinas.cava_calcario": "Limestone Quarry Face",
+  "block.devilsden_ruinas.po_de_pedra": "Stone Dust",
+  "block.devilsden_ruinas.rachao": "Rip-Rap Stone",
+  "block.devilsden_ruinas.volante_do_britador": "Crusher Flywheel",
+  "block.devilsden_ruinas.trecho_de_correia": "Conveyor Belt Section",
+  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Low-Grade Iron Ore"
 }

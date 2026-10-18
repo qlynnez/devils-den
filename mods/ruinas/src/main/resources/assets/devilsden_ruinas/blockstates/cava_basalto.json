@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/cava_basalto"
+      },
+      {
+        "model": "devilsden_ruinas:block/cava_basalto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/cava_basalto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/cava_basalto",
+        "y": 270
+      }
+    ]
+  }
+}

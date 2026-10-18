@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "devilsden_ruinas:block/po_de_pedra_basalto"
+  }
+}

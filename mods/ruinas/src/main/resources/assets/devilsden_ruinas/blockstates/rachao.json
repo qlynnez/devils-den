@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "rocha=0": [
+      {
+        "model": "devilsden_ruinas:block/rachao"
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao",
+        "y": 270
+      }
+    ],
+    "rocha=1": [
+      {
+        "model": "devilsden_ruinas:block/rachao_basalto"
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_basalto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_basalto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_basalto",
+        "y": 270
+      }
+    ],
+    "rocha=2": [
+      {
+        "model": "devilsden_ruinas:block/rachao_calcario"
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_calcario",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_calcario",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/rachao_calcario",
+        "y": 270
+      }
+    ]
+  }
+}

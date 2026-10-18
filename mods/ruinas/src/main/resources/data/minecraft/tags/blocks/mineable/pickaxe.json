@@ -106,6 +106,13 @@
     "devilsden_ruinas:tampa_de_dreno",
     "devilsden_ruinas:isolador_do_poste",
     "devilsden_ruinas:viga_diagonal",
-    "devilsden_ruinas:ponta_da_torre"
+    "devilsden_ruinas:ponta_da_torre",
+    "devilsden_ruinas:cava_granito",
+    "devilsden_ruinas:cava_basalto",
+    "devilsden_ruinas:cava_calcario",
+    "devilsden_ruinas:rachao",
+    "devilsden_ruinas:volante_do_britador",
+    "devilsden_ruinas:trecho_de_correia",
+    "devilsden_ruinas:minerio_de_ferro_empobrecido"
   ]
 }

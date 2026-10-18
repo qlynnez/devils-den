@@ -1,0 +1,1279 @@
+{
+  "variants": {
+    "estado=inteira,facing=north,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_0"
+    },
+    "estado=inteira,facing=north,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_1"
+    },
+    "estado=inteira,facing=north,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_2"
+    },
+    "estado=inteira,facing=north,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_3"
+    },
+    "estado=inteira,facing=north,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_4"
+    },
+    "estado=inteira,facing=north,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_5"
+    },
+    "estado=inteira,facing=north,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_6"
+    },
+    "estado=inteira,facing=north,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_7"
+    },
+    "estado=inteira,facing=north,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_8"
+    },
+    "estado=inteira,facing=north,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_9"
+    },
+    "estado=inteira,facing=north,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_10"
+    },
+    "estado=inteira,facing=north,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_11"
+    },
+    "estado=inteira,facing=north,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_12"
+    },
+    "estado=inteira,facing=north,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_13"
+    },
+    "estado=inteira,facing=north,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_14"
+    },
+    "estado=inteira,facing=north,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_15"
+    },
+    "estado=inteira,facing=north,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_16"
+    },
+    "estado=esqueleto,facing=north,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_0"
+    },
+    "estado=esqueleto,facing=north,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_1"
+    },
+    "estado=esqueleto,facing=north,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_2"
+    },
+    "estado=esqueleto,facing=north,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_3"
+    },
+    "estado=esqueleto,facing=north,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_4"
+    },
+    "estado=esqueleto,facing=north,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_5"
+    },
+    "estado=esqueleto,facing=north,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_6"
+    },
+    "estado=esqueleto,facing=north,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_7"
+    },
+    "estado=esqueleto,facing=north,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_8"
+    },
+    "estado=esqueleto,facing=north,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_9"
+    },
+    "estado=esqueleto,facing=north,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_10"
+    },
+    "estado=esqueleto,facing=north,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_11"
+    },
+    "estado=esqueleto,facing=north,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_12"
+    },
+    "estado=esqueleto,facing=north,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_13"
+    },
+    "estado=esqueleto,facing=north,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_14"
+    },
+    "estado=esqueleto,facing=north,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_15"
+    },
+    "estado=esqueleto,facing=north,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_16"
+    },
+    "estado=rasgada,facing=north,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_0"
+    },
+    "estado=rasgada,facing=north,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_1"
+    },
+    "estado=rasgada,facing=north,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_2"
+    },
+    "estado=rasgada,facing=north,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_3"
+    },
+    "estado=rasgada,facing=north,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_4"
+    },
+    "estado=rasgada,facing=north,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_5"
+    },
+    "estado=rasgada,facing=north,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_6"
+    },
+    "estado=rasgada,facing=north,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_7"
+    },
+    "estado=rasgada,facing=north,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_8"
+    },
+    "estado=rasgada,facing=north,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_9"
+    },
+    "estado=rasgada,facing=north,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_10"
+    },
+    "estado=rasgada,facing=north,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_11"
+    },
+    "estado=rasgada,facing=north,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_12"
+    },
+    "estado=rasgada,facing=north,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_13"
+    },
+    "estado=rasgada,facing=north,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_14"
+    },
+    "estado=rasgada,facing=north,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_15"
+    },
+    "estado=rasgada,facing=north,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_16"
+    },
+    "estado=com_brita,facing=north,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_0"
+    },
+    "estado=com_brita,facing=north,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_1"
+    },
+    "estado=com_brita,facing=north,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_2"
+    },
+    "estado=com_brita,facing=north,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_3"
+    },
+    "estado=com_brita,facing=north,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_4"
+    },
+    "estado=com_brita,facing=north,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_5"
+    },
+    "estado=com_brita,facing=north,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_6"
+    },
+    "estado=com_brita,facing=north,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_7"
+    },
+    "estado=com_brita,facing=north,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_8"
+    },
+    "estado=com_brita,facing=north,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_9"
+    },
+    "estado=com_brita,facing=north,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_10"
+    },
+    "estado=com_brita,facing=north,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_11"
+    },
+    "estado=com_brita,facing=north,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_12"
+    },
+    "estado=com_brita,facing=north,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_13"
+    },
+    "estado=com_brita,facing=north,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_14"
+    },
+    "estado=com_brita,facing=north,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_15"
+    },
+    "estado=com_brita,facing=north,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_16"
+    },
+    "estado=no_chao,facing=north,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=no_chao,facing=north,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao"
+    },
+    "estado=inteira,facing=east,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_0",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_1",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_2",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_3",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_4",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_5",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_6",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_7",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_8",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_9",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_10",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_11",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_12",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_13",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_14",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_15",
+      "y": 90
+    },
+    "estado=inteira,facing=east,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_16",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_0",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_1",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_2",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_3",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_4",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_5",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_6",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_7",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_8",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_9",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_10",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_11",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_12",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_13",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_14",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_15",
+      "y": 90
+    },
+    "estado=esqueleto,facing=east,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_16",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_0",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_1",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_2",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_3",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_4",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_5",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_6",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_7",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_8",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_9",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_10",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_11",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_12",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_13",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_14",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_15",
+      "y": 90
+    },
+    "estado=rasgada,facing=east,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_16",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_0",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_1",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_2",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_3",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_4",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_5",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_6",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_7",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_8",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_9",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_10",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_11",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_12",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_13",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_14",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_15",
+      "y": 90
+    },
+    "estado=com_brita,facing=east,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_16",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=no_chao,facing=east,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 90
+    },
+    "estado=inteira,facing=south,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_0",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_1",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_2",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_3",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_4",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_5",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_6",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_7",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_8",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_9",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_10",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_11",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_12",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_13",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_14",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_15",
+      "y": 180
+    },
+    "estado=inteira,facing=south,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_16",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_0",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_1",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_2",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_3",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_4",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_5",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_6",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_7",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_8",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_9",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_10",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_11",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_12",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_13",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_14",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_15",
+      "y": 180
+    },
+    "estado=esqueleto,facing=south,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_16",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_0",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_1",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_2",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_3",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_4",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_5",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_6",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_7",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_8",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_9",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_10",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_11",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_12",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_13",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_14",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_15",
+      "y": 180
+    },
+    "estado=rasgada,facing=south,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_16",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_0",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_1",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_2",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_3",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_4",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_5",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_6",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_7",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_8",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_9",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_10",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_11",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_12",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_13",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_14",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_15",
+      "y": 180
+    },
+    "estado=com_brita,facing=south,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_16",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=no_chao,facing=south,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 180
+    },
+    "estado=inteira,facing=west,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_0",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_1",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_2",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_3",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_4",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_5",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_6",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_7",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_8",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_9",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_10",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_11",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_12",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_13",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_14",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_15",
+      "y": 270
+    },
+    "estado=inteira,facing=west,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_inteira_16",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_0",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_1",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_2",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_3",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_4",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_5",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_6",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_7",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_8",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_9",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_10",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_11",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_12",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_13",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_14",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_15",
+      "y": 270
+    },
+    "estado=esqueleto,facing=west,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_esqueleto_16",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_0",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_1",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_2",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_3",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_4",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_5",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_6",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_7",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_8",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_9",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_10",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_11",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_12",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_13",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_14",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_15",
+      "y": 270
+    },
+    "estado=rasgada,facing=west,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_rasgada_16",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_0",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_1",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_2",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_3",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_4",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_5",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_6",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_7",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_8",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_9",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_10",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_11",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_12",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_13",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_14",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_15",
+      "y": 270
+    },
+    "estado=com_brita,facing=west,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_com_brita_16",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=0": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=1": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=2": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=3": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=4": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=5": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=6": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=7": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=8": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=9": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=10": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=11": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=12": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=13": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=14": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=15": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    },
+    "estado=no_chao,facing=west,nivel=16": {
+      "model": "devilsden_ruinas:block/trecho_de_correia_no_chao",
+      "y": 270
+    }
+  }
+}
