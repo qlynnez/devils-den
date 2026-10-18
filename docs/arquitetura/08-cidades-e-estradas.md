@@ -260,8 +260,9 @@ agente):
 - **A regra de antes** (`RegraDaParte3.naRegraDeAntes`, e o mundo `semParte3()` do Rodovias): a ordem e as chances fixas de antes, o mesmo
   sorteio; só para as provas (o hash de antes das vilas e dos 300 desenhos sai o de antes; o PlantaDaVilaTest mostra que só os quarteirões
   do kit mudam).
-- **O /dd:** `/dd cidade ir vocacao INDICE VISTA DIST ALT` (a vila, a vocação, a tentativa e o kit dela, no chat) e a contagem por
-  vocação no `/dd cidade contar` ([[05-ferramentas-de-teste]]).
+- **O /dd:** `/dd cidade ir vocacao INDICE VISTA DIST ALT` (a vila, a vocação, a tentativa e o kit dela, no chat; `vocacao_estrada`,
+  `vocacao_igreja`, `vocacao_feira` ou `vocacao_escola` só as daquela vocação: o roteiro `d3-cidade.txt` pega três diferentes, a revisão
+  de 18/10/2026; o `orelhao_fileira`, a fileira de dois) e a contagem por vocação no `/dd cidade contar` ([[05-ferramentas-de-teste]]).
 
 ### As ruínas soltas (PlantaDaRuina, M3b)
 Em cada ruína do mapa, de 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5): casa, esqueleto ou

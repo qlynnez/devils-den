@@ -998,13 +998,6 @@ public final class Sinalizacao {
 			if (l == null || l.faixa() != Leito.Faixa.CALCADA || this.soterrado(x, z) || this.pertoDeRodovia(x + 0.5, z + 0.5, 20)) {
 				return false;
 			}
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dz = -1; dz <= 1; dz++) {
-					if (this.ocupadas3.contains(chave(x + dx, z + dz))) {
-						return false;
-					}
-				}
-			}
 			return true;
 		}
 

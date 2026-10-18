@@ -38,13 +38,16 @@ import net.minecraft.server.level.ServerPlayer;
  *                                       vilas por vocação a até RAIO, no chat e no log
  * </pre>
  * VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima (como o /dd coleta ir). O hidrante e o orelhão também por estado
- * (hidrante_torto, hidrante_arrancado, hidrante_sem_tampas, orelhao_caido, orelhao_fone_pendurado, orelhao_torto). Procura a até 3.000
+ * (hidrante_torto, hidrante_arrancado, hidrante_sem_tampas, orelhao_caido, orelhao_fone_pendurado, orelhao_torto), o orelhão da fileira
+ * (orelhao_fileira) e a vila pela vocação (vocacao_estrada, vocacao_igreja, vocacao_feira, vocacao_escola: o roteiro pega três vilas de
+ * vocações diferentes, a revisão de 18/10/2026; vocacao sozinho, a mais perto de qualquer uma). Procura a até 3.000
  * blocos (a rua), 6.000 (o metrô) e 16.000 (a esteira do aeroporto).
  */
 final class IrNaCidade {
 	/** Os tipos do ir (o hidrante e o orelhão também por estado: o primeiro do estado pedido). */
 	static final List<String> TIPOS = List.of("hidrante", "hidrante_torto", "hidrante_arrancado", "hidrante_sem_tampas", "orelhao", "orelhao_caido",
-			"orelhao_fone_pendurado", "orelhao_torto", "painel", "mapa", "numero", "esteira", "vocacao");
+			"orelhao_fone_pendurado", "orelhao_torto", "orelhao_fileira", "painel", "mapa", "numero", "esteira", "vocacao", "vocacao_estrada",
+			"vocacao_igreja", "vocacao_feira", "vocacao_escola");
 
 	/** Até onde o ir procura: a rua, 3.000 blocos; o metrô, 6.000; o aeroporto, 16.000 (como o /dd aeroporto ir); a vila, as 2 células em volta. */
 	static int alcance(String tipo) {
@@ -71,7 +74,7 @@ final class IrNaCidade {
 	static List<Coisa> perto(Rodovias r, String tipo, int px, int pz, int raio) {
 		List<Coisa> l = new ArrayList<>();
 		String estado = null;
-		for (String base : List.of("hidrante", "orelhao")) {
+		for (String base : List.of("hidrante", "orelhao", "vocacao")) {
 			if (tipo.startsWith(base + "_")) {
 				estado = tipo.substring(base.length() + 1);
 				tipo = base;
@@ -86,7 +89,10 @@ final class IrNaCidade {
 				Sinalizacao.Tipo t = tipo.equals("hidrante") ? Sinalizacao.Tipo.HIDRANTE : Sinalizacao.Tipo.ORELHAO;
 				for (Sinalizacao s : r.sinalizacoesPerto(x0, z0, x1, z1, List.of())) {
 					for (Sinalizacao.Objeto o : s.parte3()) {
-						if (o.tipo() == t && (estado == null || o.estado().split(", ")[0].contains(estado))) {
+						// o estado (o primeiro pedaço da descrição; na fileira, os estados de cada um com "+") ou a fileira inteira
+						boolean doEstado = estado == null || (estado.equals("fileira") ? o.estado().contains("fileira de")
+								: o.estado().split(", ")[0].contains(estado));
+						if (o.tipo() == t && doEstado) {
 							l.add(new Coisa(o.x() + 0.5, o.y(), o.z() + 0.5, o.rumo(), "o " + tipo + " " + o.estado()));
 						}
 					}
@@ -127,6 +133,10 @@ final class IrNaCidade {
 						continue;
 					}
 					int t = PlantaDaVila.tentativa(v, pv);
+					String vocacao = PlantaDaVila.kit(v, pv, t).vocacao().name().toLowerCase(Locale.ROOT);
+					if (estado != null && !estado.equals(vocacao)) {
+						continue;
+					}
 					l.add(new Coisa(v.x() + 0.5, r.greide().alturaDoNo(v), v.z() + 0.5, 0, String.format(Locale.ROOT, "a vila da %s (tentativa %d): %s",
 							PlantaDaVila.kit(v, pv, t).vocacao().name().toLowerCase(Locale.ROOT), t, kit(r.planta(v).predios()))));
 				}
