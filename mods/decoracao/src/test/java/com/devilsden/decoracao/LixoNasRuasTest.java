@@ -374,7 +374,130 @@ class LixoNasRuasTest {
 		Set<Integer> vistos = new HashSet<>();
 		for (int c : LixoNasRuas.CANAIS) {
 			assertTrue(vistos.add(c), "o canal " + c + " repetido");
-			assertTrue(c >= 0 && c <= 19, "fora dos canais reservados (0 a 19): " + c);
+			// os 20 a 39: a decoração parte 3, a 1F (reservados no plano-onda1)
+			assertTrue(c >= 0 && c <= 39, "fora dos canais reservados (0 a 39): " + c);
 		}
+	}
+
+	// ======================================================================== a decoração parte 3 (a frente 1F, 18/10/2026): os miúdos de verdade
+
+	/** A variante de cada miúdo na rua pelos pesos (a conta pela posição): perto dos pesos; os jornais da porta só na porta (nunca no sorteio). */
+	@Test
+	void aVarianteDosMiudosPelosPesos() {
+		for (Mobilia m : new Mobilia[] {Mobilia.GARRAFA_PET, Mobilia.LATINHA, Mobilia.JORNAL_NO_CHAO, Mobilia.JORNAL_ENROLADO, Mobilia.CARRINHO_DE_BEBE}) {
+			int[] conta = new int[m.variantes()];
+			int n = 0;
+			for (int x = -150; x < 150; x++) {
+				for (int z = -150; z < 150; z++) {
+					conta[LixoNasRuas.variante(m, x, z)]++;
+					n++;
+				}
+			}
+			System.out.println("[LixoNasRuasTest] as variantes de " + m + ": " + java.util.Arrays.toString(conta));
+			for (int v = 0; v < conta.length; v++) {
+				assertTrue(m == Mobilia.JORNAL_ENROLADO && v == LixoNasRuas.VARIANTE_DA_PORTA ? conta[v] == 0 : conta[v] > 0.03 * n, m + " a variante " + v + ": "
+						+ conta[v]);
+			}
+		}
+		assertEquals(0, LixoNasRuas.variante(Mobilia.SACO_DE_LIXO, 3, 4), "o que não tem variante fica na 0");
+	}
+
+	/**
+	 * Os MIÚDOS DE VERDADE nos montes de hoje (a resposta ao pedido do dono): a latinha, o jornal enrolado, as revistas e a pilha de jornais no
+	 * sorteio do monte e nos focos, a PET e as latas na mesma conta de antes (a cota de hoje: nenhum monte novo, só o tipo).
+	 */
+	@Test
+	void osMiudosDeVerdadeNosMontesENosFocos() {
+		Map<Mobilia, Integer> monte = new EnumMap<>(Mobilia.class);
+		Map<Mobilia, Integer> lixeira = new EnumMap<>(Mobilia.class);
+		Map<Mobilia, Integer> cacamba = new EnumMap<>(Mobilia.class);
+		int n = 100_000;
+		for (int i = 0; i < n; i++) {
+			double u = (i + 0.5) / n;
+			monte.merge(LixoNasRuas.sortear(u), 1, Integer::sum);
+			lixeira.merge(LixoNasRuas.doFocoDaLixeira(u), 1, Integer::sum);
+			cacamba.merge(LixoNasRuas.doFocoDaCacamba(u), 1, Integer::sum);
+		}
+		System.out.println("[LixoNasRuasTest] o monte " + monte + "; a lixeira " + lixeira + "; a caçamba " + cacamba);
+		for (Mobilia m : new Mobilia[] {Mobilia.LATINHA, Mobilia.JORNAL_ENROLADO, Mobilia.REVISTAS, Mobilia.PILHA_DE_JORNAIS}) {
+			assertTrue(monte.getOrDefault(m, 0) > 0, m + " fora do monte");
+		}
+		assertEquals(0.04, monte.get(Mobilia.GARRAFA_PET) / (double) n, 0.001, "a PET fora da cota de hoje");
+		assertEquals(0.035, (monte.get(Mobilia.LATINHA) + monte.get(Mobilia.LATAS_AMASSADAS)) / (double) n, 0.001, "as latas fora da cota de hoje");
+		assertTrue(lixeira.getOrDefault(Mobilia.LATINHA, 0) > 0 && cacamba.getOrDefault(Mobilia.LATINHA, 0) > 0, "a latinha fora dos focos");
+	}
+
+	/**
+	 * O CARRINHO DE BEBÊ (a resposta 5: nas ruas, bem menos que no aeroporto): só na calçada das ruas, nas 7 cidades do mundo de teste;
+	 * a conta: as colunas de calçada (pelos montes de hoje: 4% delas) vezes a chance, por cidade, no máximo 0,1 (a meta, λ ≤ 0,1 por
+	 * caminhada de 10 km; a fonte decoracao3_fora do medidor conta na caminhada).
+	 */
+	@Test
+	void oCarrinhoDeBebeERaroENaCalcada() {
+		Rodovias r = mundo();
+		int carrinhos = 0;
+		int montes = 0;
+		for (Povoado c : cidades) {
+			int raio = c.raio() + 16;
+			for (int x0 = Math.floorDiv(c.x() - raio, 16) * 16; x0 <= c.x() + raio; x0 += 16) {
+				for (int z0 = Math.floorDiv(c.z() - raio, 16) * 16; z0 <= c.z() + raio; z0 += 16) {
+					List<Trecho> trechos = r.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+					montes += LixoNasRuas.doChunk(trechos, x0, z0).size();
+					for (LixoNasRuas.Lixo l : LixoNasRuas.carrinhosDoChunk(trechos, x0, z0)) {
+						assertEquals(Leito.Faixa.CALCADA, l.leito().faixa());
+						assertTrue(l.leito().rua().rua() && l.mobilia() == Mobilia.CARRINHO_DE_BEBE);
+						carrinhos++;
+					}
+				}
+			}
+		}
+		double calcadas = montes / LixoNasRuas.CHANCE;
+		double porCidade = calcadas * LixoNasRuas.CHANCE_DO_CARRINHO / cidades.size();
+		System.out.printf(Locale.ROOT, "[medida] o carrinho de bebê: %d nas %d cidades (~%.0f colunas de calçada; o esperado %.2f, %.3f por cidade)%n", carrinhos,
+				cidades.size(), calcadas, calcadas * LixoNasRuas.CHANCE_DO_CARRINHO, porCidade);
+		assertTrue(porCidade <= 0.1, "o carrinho não é raríssimo: " + porCidade + " por cidade");
+		assertTrue(carrinhos <= 4, "carrinhos demais: " + carrinhos);
+	}
+
+	/** OS JORNAIS NA PORTA: de 3 a 8% das casas e dos sobrados com a frente na calçada de uma rua, no meio da fachada, virados para a rua. */
+	@Test
+	void osJornaisNaPortaDasCasas() {
+		Rodovias r = mundo();
+		int casas = 0;
+		int comJornal = 0;
+		for (Povoado c : cidades) {
+			List<com.devilsden.ruinas.cidade.Predio> predios = c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c).predios() : r.planta(c).predios();
+			Set<Long> chunks = new HashSet<>();
+			for (com.devilsden.ruinas.cidade.Predio p : predios) {
+				if (p.tipo() != com.devilsden.ruinas.cidade.Predio.Tipo.CASA && p.tipo() != com.devilsden.ruinas.cidade.Predio.Tipo.SOBRADO) {
+					continue;
+				}
+				int[] f = LixoNasRuas.fachada(p);
+				List<Trecho> vias = new ArrayList<>();
+				for (Trecho t : r.trechosPerto(f[0] - 10, f[1] - 10, f[0] + 10, f[1] + 10)) {
+					if (!t.ferrovia()) {
+						vias.add(t);
+					}
+				}
+				int[] lugar = LixoNasRuas.portaNaCalcada(vias, f);
+				if (lugar == null) {
+					continue;
+				}
+				casas++;
+				chunks.add(LixoNasRuas.chave(lugar[0] & ~15, lugar[1] & ~15));
+			}
+			for (long k : chunks) {
+				int x0 = (int) (k >> 32);
+				int z0 = (int) k;
+				for (LixoNasRuas.Lixo l : LixoNasRuas.jornaisNaPorta(r, r.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
+					assertEquals(Mobilia.JORNAL_ENROLADO, l.mobilia());
+					assertEquals(Leito.Faixa.CALCADA, l.leito().faixa());
+					comJornal++;
+				}
+			}
+		}
+		double f = comJornal / (double) casas;
+		System.out.printf(Locale.ROOT, "[medida] os jornais na porta: %d de %d casas com a frente na calçada (%.1f%%)%n", comJornal, casas, 100 * f);
+		assertTrue(casas > 100 && f >= 0.03 && f <= 0.08, "os jornais na porta fora de 3 a 8% das casas: " + f);
 	}
 }

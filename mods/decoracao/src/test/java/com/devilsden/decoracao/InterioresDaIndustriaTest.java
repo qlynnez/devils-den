@@ -104,4 +104,154 @@ class InterioresDaIndustriaTest {
 			assertTrue(dele.getOrDefault(m, 0) > 0, a + " sem nenhum " + m + ": " + dele);
 		}
 	}
+
+	// ======================================================================== a decoração parte 3 (a frente 1F, 18/10/2026): o galpão pela planta
+
+	/**
+	 * A DIGITAL dos móveis da indústria por obra (a entrada e cada TipoDePlanta), na amostra fixa de 40 sementes (o x, o y, o z, o móvel, o
+	 * rumo, o estado e a variante de cada um, na ordem): a régua da prova do limite do galpão pela planta. 'n' recebe quantos móveis.
+	 */
+	static java.util.Map<String, Long> digitais(java.util.Map<String, Integer> n) {
+		java.util.Map<String, Long> h = new java.util.TreeMap<>();
+		SplittableRandom r = new SplittableRandom(2026_10_18L);
+		for (int k = 0; k < 40; k++) {
+			long semente = r.nextLong();
+			double estado = 0.2 + 0.75 * r.nextDouble();
+			somar(h, n, "ENTRADA", InterioresDaIndustria.local(Desenhos.entrada(150, 50, 75, r.nextBoolean() ? 1 : -1, semente, estado).obra(),
+					InterioresDaIndustria.DeQue.ENTRADA, semente, estado));
+			for (TipoDePlanta t : TipoDePlanta.values()) {
+				int lu = t == TipoDePlanta.SUBESTACAO ? 44 + r.nextInt(12) : 64 + r.nextInt(36);
+				int lv = 64 + r.nextInt(28);
+				Obra.Pronta lote = Desenhos.planta(t, lu, lv, semente ^ t.ordinal(), estado).obra();
+				somar(h, n, t.name(), InterioresDaIndustria.local(lote, InterioresDaIndustria.deQue(t), semente, estado));
+			}
+		}
+		return h;
+	}
+
+	private static void somar(java.util.Map<String, Long> h, java.util.Map<String, Integer> n, String de, List<Interiores.Movel> moveis) {
+		long d = h.getOrDefault(de, 0x1D0_D161_7AL);
+		for (Interiores.Movel m : moveis) {
+			d = com.devilsden.ruinas.povoado.Povoados.mistura(d * 31 + m.x());
+			d = com.devilsden.ruinas.povoado.Povoados.mistura(d * 31 + m.y());
+			d = com.devilsden.ruinas.povoado.Povoados.mistura(d * 31 + m.z());
+			d = com.devilsden.ruinas.povoado.Povoados.mistura(d * 31 + m.mobilia().name().hashCode());
+			d = com.devilsden.ruinas.povoado.Povoados.mistura(d * 31 + m.rumo() * 7 + m.estado().ordinal() * 2 + m.variante() * 101);
+		}
+		h.put(de, d);
+		n.merge(de, moveis.size(), Integer::sum);
+	}
+
+	/**
+	 * As DIGITAIS DE ANTES (tiradas na base da onda 1, o commit de reserva 97ee1c7b, antes do galpão pela planta, com a amostra do digitais):
+	 * a entrada, o armazém, a química, os silos e a subestação não mudam (a prova do limite); a metalúrgica muda (a usinagem).
+	 */
+	static final java.util.Map<String, Long> DIGITAIS_DE_ANTES = java.util.Map.of("ARMAZEM", 0x8A2A1CAB9B72B7C3L, "ENTRADA", 0x26413B989342A65EL,
+			"METALURGICA", 0x0ECF64E624EC5CD0L, "QUIMICA", 0x02A3453885AE12DCL, "SILOS", 0xE72D2630442C63F2L, "SUBESTACAO", 0x6BB62C476A16102EL);
+	/** A digital da metalúrgica com a usinagem (a 1F, 18/10/2026: o galpão pela planta): 0xF3C50F680A07FCE5 em 2.719 móveis (antes, 4.360). */
+	static final long DIGITAL_DA_USINAGEM = 0xF3C50F680A07FCE5L;
+
+	@Test
+	void aProvaDoLimiteDoGalpaoPelaPlanta() {
+		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+		java.util.Map<String, Long> h = digitais(n);
+		StringBuilder t = new StringBuilder();
+		h.forEach((k, v) -> t.append(String.format(java.util.Locale.ROOT, " %s=0x%016XL(%d)", k, v, n.get(k))));
+		System.out.println("[InterioresDaIndustriaTest] as digitais:" + t);
+		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DE_ANTES.entrySet()) {
+			if (e.getKey().equals("METALURGICA")) {
+				assertTrue(!e.getValue().equals(h.get(e.getKey())), "a metalúrgica não mudou (a usinagem não entrou)");
+				assertEquals(DIGITAL_DA_USINAGEM, h.get(e.getKey()), "a usinagem mudou");
+			} else {
+				assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " mudou (só a metalúrgica muda)");
+			}
+		}
+	}
+
+	/**
+	 * A USINAGEM (o galpão da metalúrgica): a fileira de tornos (2 a 5, ponta com ponta, todos virados para o mesmo lado, o corredor de 2 na
+	 * frente) em 60 a 80% das usinagens (o que define a sala); o fundo do galpão de hoje (a porta-pallet, a bancada) junto; o torno só na
+	 * usinagem; as variantes do torno todas saem (o verde 60%, o cinza 40%).
+	 */
+	@Test
+	void aUsinagemComOsTornos() {
+		SplittableRandom r = new SplittableRandom(1018);
+		int usinagens = 0;
+		int comTorno = 0;
+		int comFundo = 0;
+		int[] variantes = new int[6];
+		java.util.Map<Integer, Integer> fileiras = new java.util.TreeMap<>();
+		for (int k = 0; k < 120; k++) {
+			long semente = r.nextLong();
+			double estado = 0.2 + 0.75 * r.nextDouble();
+			Obra.Pronta o = Desenhos.planta(TipoDePlanta.METALURGICA, 64 + r.nextInt(36), 64 + r.nextInt(28), semente, estado).obra();
+			List<Interiores.Movel> moveis = InterioresDaIndustria.local(o, InterioresDaIndustria.DeQue.METALURGICA, semente, estado);
+			var v = InterioresDaIndustria.volume(o);
+			List<Comodos.Comodo> comodos = Comodos.de(v);
+			Ambiente[] amb = InterioresDaIndustria.ambientes(InterioresDaIndustria.DeQue.METALURGICA, comodos);
+			for (int c = 0; c < comodos.size(); c++) {
+				if (amb[c] != Ambiente.USINAGEM) {
+					assertTrue(amb[c] == Ambiente.NENHUM, "a metalúrgica com outro ambiente: " + amb[c]);
+					continue;
+				}
+				Comodos.Comodo cc = comodos.get(c);
+				usinagens++;
+				int tornos = 0;
+				boolean fundo = false;
+				java.util.Set<Long> deTorno = new java.util.HashSet<>();
+				for (Interiores.Movel m : moveis) {
+					if (m.y() != cc.y || !cc.contem(m.x(), m.z())) {
+						continue;
+					}
+					if (m.mobilia() == Mobilia.TORNO_MECANICO) {
+						tornos++;
+						variantes[m.variante()]++;
+						deTorno.add(((long) m.x() << 32) ^ (m.z() & 0xFFFFFFFFL));
+						// o corredor do operador: as 2 da frente sem móvel que fecha o caminho
+						for (int d = 1; d <= 2; d++) {
+							int fx = m.x() + d * Comodos.DX[m.rumo()];
+							int fz = m.z() + d * Comodos.DZ[m.rumo()];
+							for (Interiores.Movel o2 : moveis) {
+								assertTrue(o2.y() != m.y() || o2.x() != fx || o2.z() != fz || o2.mobilia().passavel(), "o corredor do torno fechado: " + o2);
+							}
+						}
+					}
+					fundo |= m.mobilia() == Mobilia.PRATELEIRA_PORTA_PALLET || m.mobilia() == Mobilia.BANCADA_DE_FERRAMENTAS;
+				}
+				comTorno += tornos > 0 ? 1 : 0;
+				comFundo += fundo ? 1 : 0;
+				if (tornos > 0) {
+					fileiras.merge(Math.min(tornos, 9), 1, Integer::sum);
+				}
+			}
+			for (Interiores.Movel m : moveis) {
+				assertTrue(m.mobilia() != Mobilia.TORNO_MECANICO || InterioresDaIndustria.ONDE.get(Mobilia.TORNO_MECANICO).contains(Ambiente.USINAGEM));
+			}
+		}
+		double f = comTorno / (double) usinagens;
+		int verdes = variantes[0] + variantes[2] + variantes[3] + variantes[5];
+		int total = java.util.Arrays.stream(variantes).sum();
+		System.out.printf(java.util.Locale.ROOT, "[InterioresDaIndustriaTest] a usinagem: %d cômodos, %d com tornos (%.0f%%), %d com o fundo do galpão; os tornos por"
+				+ " cômodo %s; as variantes %s (o verde %.0f%%)%n", usinagens, comTorno, 100 * f, comFundo, fileiras, java.util.Arrays.toString(variantes),
+				100.0 * verdes / Math.max(1, total));
+		assertTrue(f >= 0.60 && f <= 0.80, "a fileira de tornos fora de 60 a 80% das usinagens: " + f);
+		assertTrue(comFundo >= 0.8 * usinagens, "a usinagem sem o fundo do galpão: " + comFundo + " de " + usinagens);
+		for (int q : variantes) {
+			assertTrue(q > 0, "uma variante do torno que nunca sai: " + java.util.Arrays.toString(variantes));
+		}
+	}
+
+	/** A variante do torno em toda a faixa do dado (as 6, nas partes da conta), e o lote destruído puxando para o gasto e o desmontado. */
+	@Test
+	void aVarianteDoTorno() {
+		int[] bom = new int[6];
+		int[] ruim = new int[6];
+		for (int i = 0; i < 10_000; i++) {
+			bom[InterioresDaIndustria.varianteDoTorno((i + 0.5) / 10_000, 0.8)]++;
+			ruim[InterioresDaIndustria.varianteDoTorno((i + 0.5) / 10_000, 0.3)]++;
+		}
+		assertEquals(2000, bom[0], 2);
+		assertEquals(2500, bom[4], 2);
+		assertTrue(ruim[0] == 0 && ruim[2] + ruim[3] > bom[2] + bom[3], "o lote destruído não puxa para o gasto");
+	}
 }

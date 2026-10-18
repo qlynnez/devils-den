@@ -1,0 +1,225 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_revista_vermelha",
+    "d3f_revista_vermelha": "devilsden_decoracao:block/d3f_revista_vermelha",
+    "d3f_revista_miolo": "devilsden_decoracao:block/d3f_revista_miolo",
+    "d3f_revista_amarela": "devilsden_decoracao:block/d3f_revista_amarela",
+    "d3f_revista_azul": "devilsden_decoracao:block/d3f_revista_azul"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        4
+      ],
+      "to": [
+        10,
+        0.4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15.6,
+            10,
+            16.0
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "south": {
+          "uv": [
+            5,
+            15.6,
+            10,
+            16.0
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.6,
+            11,
+            16.0
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.6,
+            11,
+            16.0
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "up": {
+          "uv": [
+            5,
+            4,
+            10,
+            11
+          ],
+          "texture": "#d3f_revista_vermelha"
+        },
+        "down": {
+          "uv": [
+            5,
+            4,
+            10,
+            11
+          ],
+          "texture": "#d3f_revista_vermelha"
+        }
+      }
+    },
+    {
+      "from": [
+        5.3,
+        0.4,
+        4.2
+      ],
+      "to": [
+        10.3,
+        0.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3,
+            15.2,
+            10.3,
+            15.6
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "south": {
+          "uv": [
+            5.3,
+            15.2,
+            10.3,
+            15.6
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "east": {
+          "uv": [
+            4.2,
+            15.2,
+            11.2,
+            15.6
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "west": {
+          "uv": [
+            4.2,
+            15.2,
+            11.2,
+            15.6
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "up": {
+          "uv": [
+            5.3,
+            4.2,
+            10.3,
+            11.2
+          ],
+          "texture": "#d3f_revista_amarela"
+        },
+        "down": {
+          "uv": [
+            5.3,
+            4.2,
+            10.3,
+            11.2
+          ],
+          "texture": "#d3f_revista_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        5.1,
+        0.8,
+        4.5
+      ],
+      "to": [
+        10.1,
+        1.2000000000000002,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.1,
+            14.8,
+            10.1,
+            15.2
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "south": {
+          "uv": [
+            5.1,
+            14.8,
+            10.1,
+            15.2
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            14.8,
+            11.5,
+            15.2
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            14.8,
+            11.5,
+            15.2
+          ],
+          "texture": "#d3f_revista_miolo"
+        },
+        "up": {
+          "uv": [
+            5.1,
+            4.5,
+            10.1,
+            11.5
+          ],
+          "texture": "#d3f_revista_azul"
+        },
+        "down": {
+          "uv": [
+            5.1,
+            4.5,
+            10.1,
+            11.5
+          ],
+          "texture": "#d3f_revista_azul"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.6,
+          0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

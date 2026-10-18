@@ -99,8 +99,8 @@ public enum Mobilia {
 	// ---- a divisa entre o bloco da 1D e o da 1F: nenhuma frente edita estas três linhas (o git junta os dois ramos sem conflito) ----
 	//
 	// ---- o bloco da 1F (a decoração de fora): o torno da usinagem, os miúdos de verdade das ruas e o carrinho de bebê vazio ----
-	TORNO_MECANICO(false, 16), LATINHA(false, 2), JORNAL_ENROLADO(false, 2), PILHA_DE_JORNAIS(false, 6), REVISTAS(false, 1),
-	CARRINHO_DE_BEBE(true, 14);
+	TORNO_MECANICO(false, 16), LATINHA(false, 3), JORNAL_ENROLADO(false, 3), PILHA_DE_JORNAIS(false, 6), REVISTAS(false, 1),
+	CARRINHO_DE_BEBE(true, 15);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -261,14 +261,19 @@ public enum Mobilia {
 	// ---- a divisa entre a ficha da 1D e a da 1F: nenhuma frente edita estas três linhas ----
 	//
 	// ---- a ficha da 1F (só a 1F mexe nestas linhas) ----
+	// (a frente 1F, 18/10/2026: a latinha, o jornal enrolado, a pilha de jornais e as revistas são MIÚDOS do lixo de verdade, sem colisão,
+	// no sorteio do monte; o papel pede o machado; as variantes desenhadas pelo lab/decoracao3_fora.py: o torno 6, a latinha 6, a garrafa
+	// PET 6 (a 0 é a de antes refeita), o jornal no chão 4 (o de antes, o dobrado, o amarelado, o enrugado), o enrolado 5 (1, 2 e 3 rolos,
+	// os jornais na porta, o amarelo), a pilha 3, as revistas 3, o carrinho de bebê 6)
 	private static final Set<Mobilia> SEM_COLISAO_1F = Set.of();
 	private static final Set<Mobilia> NA_PAREDE_1F = Set.of();
-	private static final Set<Mobilia> MIUDOS_1F = Set.of();
+	private static final Set<Mobilia> MIUDOS_1F = Set.of(LATINHA, JORNAL_ENROLADO, PILHA_DE_JORNAIS, REVISTAS);
 	private static final Set<Mobilia> PEDEM_O_DE_CIMA_1F = Set.of();
 	private static final Set<Mobilia> PASSAM_DO_BLOCO_1F = Set.of();
 	private static final Set<Mobilia> GUARDADOS_1F = Set.of();
-	private static final Set<Mobilia> DE_MADEIRA_1F = Set.of();
-	private static final Map<Mobilia, Integer> VARIANTES_1F = Map.of();
+	private static final Set<Mobilia> DE_MADEIRA_1F = Set.of(JORNAL_ENROLADO, PILHA_DE_JORNAIS, REVISTAS);
+	private static final Map<Mobilia, Integer> VARIANTES_1F = Map.of(TORNO_MECANICO, 6, LATINHA, 6, GARRAFA_PET, 6, JORNAL_NO_CHAO, 4,
+			JORNAL_ENROLADO, 5, PILHA_DE_JORNAIS, 3, REVISTAS, 3, CARRINHO_DE_BEBE, 6);
 
 	/** O estado do móvel: o de sempre (já velho), o gasto e o tombado. */
 	public enum Estado {

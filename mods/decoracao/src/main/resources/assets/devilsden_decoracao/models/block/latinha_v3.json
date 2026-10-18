@@ -1,0 +1,136 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_lata_amarela",
+    "d3f_lata_amarela": "devilsden_decoracao:block/d3f_lata_amarela"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        6.95
+      ],
+      "to": [
+        9.5,
+        5.5,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            15,
+            11
+          ],
+          "texture": "#d3f_lata_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        6.95,
+        0,
+        6.5
+      ],
+      "to": [
+        9.05,
+        5.35,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_amarela"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#d3f_lata_amarela"
+        }
+      }
+    }
+  ]
+}

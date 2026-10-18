@@ -1,0 +1,147 @@
+# A DECORAÇÃO PARTE 3, A FRENTE 1F: A DECORAÇÃO DE FORA (18/10/2026; o pedido do dono de 17/10/2026, docs/design/01-capitulo-1-ambientacao.md,
+# "Os cortes da variação e a decoração parte 3", e as respostas de 18/10/2026, "Sem restrições inventadas"; o plano:
+# docs/design/estudos/decoracao3/plano-onda1.md, 4.4; o resto é proposta do agente: docs/arquitetura/14-a-decoracao.md, "A decoração de fora").
+# MUNDO NOVO (teste_d3_1f, a semente 20261003): os móveis só entram nos chunks novos; a foto só prova se o log diz "[roteiro] criando o mundo"
+# (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_d3_1f_b, _c.
+# O que olhar:
+# - AS BASES por dentro (o interiores_da_base): o ALOJAMENTO (os beliches nas duas paredes compridas, virados para dentro, o armário de aço
+#   entre um par e outro, o corredor livre no meio; o 2º andar igual; as latinhas, as revistas e os jornais dos soldados; o extintor e o
+#   relógio parados na parede), o PAIOL (os armários de armas: o ABERTO mostra os fuzis e as caixas de munição, a resposta 2 do dono; até a
+#   costura com o estado aberto da 1D, todo armário sai fechado), a GARAGEM (as bancadas, o compressor, os pneus; o meio é do veículo), a
+#   SALA DE RÁDIO (o andar de cima do refeitório), a GUARITA da portaria, a cabine da TORRE DE CONTROLE e o HANGAR DO CAÇA (só nas paredes);
+#   o prédio bombardeado com tudo gasto e tombado;
+# - A USINAGEM (o galpão da metalúrgica pela planta): as fileiras de tornos parados ponta com ponta, o corredor do operador livre, as cores
+#   (o verde-máquina e o cinza-azulado), a peça presa, o cavaco na bandeja e no chão, o desmontado (a placa caída, a tampa aberta); o fundo
+#   do galpão de hoje (a porta-pallet, as bancadas, os tambores);
+# - O METRÔ (pela base 10 da 1R): os miúdos na plataforma, no mezanino, no acesso e no lastro; o extintor e o relógio no azulejo;
+# - OS MIÚDOS DE VERDADE nas calçadas (o pedido do dono: "não sejam meros pixels"): a latinha (deitada, de pé, amassada, pisada), a garrafa PET
+#   (deitada, de pé, amassada, sem a tampa, o grupo), o jornal (as folhas, o dobrado, o amarelado, o enrugado), o enrolado, as revistas, a
+#   pilha amarrada; os JORNAIS NA PORTA (os rolos empilhados na frente do portão, cada um mais amarelo que o de cima);
+# - O CARRINHO DE BEBÊ vazio na calçada (raríssimo: a busca vai até 16.000 blocos).
+# Nenhuma letra (as colunas do jornal e as capas em blocos de cor; a lata e a garrafa sem marca), nada aceso, sem água, nada voando.
+mundo teste_d3_1f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao_fora contar 6000
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------------ as bases por dentro
+comando dd decoracao_fora ir base 0 frente 4 1 alojamento
+sincronizar 8000
+esperar 400
+foto d3f_alojamento_0
+comando dd decoracao_fora ir base 0 tras 5 1 alojamento
+sincronizar 3000
+esperar 300
+foto d3f_alojamento_0_tras
+comando dd decoracao_fora ir base 1 frente 4 1 alojamento
+sincronizar 3000
+esperar 300
+foto d3f_alojamento_1
+comando dd decoracao_fora ir base 0 frente 3 1 paiol
+sincronizar 3000
+esperar 300
+foto d3f_paiol_0
+comando dd decoracao_fora ir base 1 frente 3 1 paiol
+sincronizar 3000
+esperar 300
+foto d3f_paiol_1
+comando dd decoracao_fora ir base 2 frente 3 1 paiol
+sincronizar 3000
+esperar 300
+foto d3f_paiol_2
+comando dd decoracao_fora ir base 0 frente 5 2 garagem_militar
+sincronizar 3000
+esperar 300
+foto d3f_garagem_0
+comando dd decoracao_fora ir base 0 frente 3 1 sala_de_radio
+sincronizar 3000
+esperar 300
+foto d3f_sala_de_radio_0
+comando dd decoracao_fora ir base 0 frente 2 1 guarita_militar
+sincronizar 3000
+esperar 300
+foto d3f_guarita_0
+comando dd decoracao_fora ir base 0 frente 3 1 torre_da_base
+sincronizar 5000
+esperar 300
+foto d3f_torre_0
+comando dd decoracao_fora ir base 0 frente 4 2 hangar_do_caca
+sincronizar 5000
+esperar 300
+foto d3f_hangar_do_caca_0
+# ------------------------------------------------------------------------------------------------ a usinagem
+comando dd decoracao_fora ir usinagem 0 frente 3 1
+sincronizar 8000
+esperar 400
+foto d3f_usinagem_0
+comando dd decoracao_fora ir usinagem 0 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto d3f_usinagem_0_diagonal
+comando dd decoracao_fora ir usinagem 6 frente 3 1
+sincronizar 3000
+esperar 300
+foto d3f_usinagem_6
+# ------------------------------------------------------------------------------------------------ o metrô
+comando dd decoracao_fora ir metro 0 frente 3 1
+sincronizar 8000
+esperar 400
+foto d3f_metro_0
+comando dd decoracao_fora ir metro 4 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto d3f_metro_4
+# ------------------------------------------------------------------------------------------------ os miúdos de verdade e o carrinho
+# para dentro de uma cidade: a câmera da 1L no monte de lixo mais perto (o IrNaDecoracao)
+comando dd decoracao lixo 0
+sincronizar 8000
+esperar 400
+comando dd decoracao_fora ir miudo 0 frente 2 1 latinha
+sincronizar 3000
+esperar 300
+foto d3f_perto_latinha
+comando dd decoracao_fora ir miudo 1 diagonal 2 1 latinha
+sincronizar 3000
+esperar 300
+foto d3f_perto_latinha_1
+comando dd decoracao_fora ir miudo 0 frente 2 1 garrafa_pet
+sincronizar 3000
+esperar 300
+foto d3f_perto_pet
+comando dd decoracao_fora ir miudo 1 diagonal 2 1 garrafa_pet
+sincronizar 3000
+esperar 300
+foto d3f_perto_pet_1
+comando dd decoracao_fora ir miudo 0 frente 2 1 jornal_no_chao
+sincronizar 3000
+esperar 300
+foto d3f_perto_jornal
+comando dd decoracao_fora ir miudo 0 frente 2 1 jornal_enrolado
+sincronizar 3000
+esperar 300
+foto d3f_perto_enrolado
+comando dd decoracao_fora ir miudo 0 frente 2 1 revistas
+sincronizar 3000
+esperar 300
+foto d3f_perto_revistas
+comando dd decoracao_fora ir miudo 0 frente 3 1 pilha_de_jornais
+sincronizar 3000
+esperar 300
+foto d3f_perto_pilha
+comando dd decoracao_fora ir miudo 0 frente 3 2 jornais_na_porta
+sincronizar 3000
+esperar 300
+foto d3f_jornais_na_porta
+comando dd decoracao_fora ir carrinho 0 frente 3 1
+sincronizar 8000
+esperar 400
+foto d3f_carrinho_0
+comando dd decoracao_fora ir carrinho 0 diagonal 4 2
+sincronizar 3000
+esperar 300
+foto d3f_carrinho_0_diagonal

@@ -1,8 +1,9 @@
 {
   "parent": "devilsden_decoracao:block/latas_amassadas_b",
   "textures": {
-    "particle": "devilsden_decoracao:block/lata_gasto",
-    "lata": "devilsden_decoracao:block/lata_gasto",
-    "lata_vermelha": "devilsden_decoracao:block/lata_vermelha_gasto"
+    "particle": "devilsden_decoracao:block/d3f_lata_prata_gasto",
+    "d3f_lata_prata": "devilsden_decoracao:block/d3f_lata_prata_gasto",
+    "d3f_lata_verde": "devilsden_decoracao:block/d3f_lata_verde_gasto",
+    "d3f_lata_azul": "devilsden_decoracao:block/d3f_lata_azul_gasto"
   }
 }

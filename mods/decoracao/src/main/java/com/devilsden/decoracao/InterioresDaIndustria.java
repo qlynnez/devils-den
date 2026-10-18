@@ -39,12 +39,17 @@ public final class InterioresDaIndustria {
 
 	/** O que a obra é (a entrada do distrito, ou um lote de planta). */
 	public enum DeQue {
-		ENTRADA, LOTE, SUBESTACAO
+		ENTRADA, LOTE, SUBESTACAO,
+		/** O lote da METALÚRGICA (a decoração parte 3, a frente 1F, 18/10/2026: o galpão pela planta): o galpão dela é a USINAGEM. */
+		METALURGICA
 	}
 
-	/** O quê de um lote do tipo. */
+	/**
+	 * O quê de um lote do tipo. Desde a decoração parte 3 (o galpão pela planta, 18/10/2026), a metalúrgica é a USINAGEM; a química e os silos
+	 * continuam o GALPÃO de hoje até as máquinas deles (o envase, onda 3; o ensacamento, onda 4); o armazém fica o galpão.
+	 */
 	public static DeQue deQue(TipoDePlanta tipo) {
-		return tipo == TipoDePlanta.SUBESTACAO ? DeQue.SUBESTACAO : DeQue.LOTE;
+		return tipo == TipoDePlanta.SUBESTACAO ? DeQue.SUBESTACAO : tipo == TipoDePlanta.METALURGICA ? DeQue.METALURGICA : DeQue.LOTE;
 	}
 
 	/** A obra como Volume (no quadro local: x = u, z = v): o y 0 sólido é o PISO; o concreto nos y múltiplos de 4, a LAJE; o resto pelo jeito. */
@@ -107,6 +112,7 @@ public final class InterioresDaIndustria {
 				case ENTRADA -> n < 6 ? Ambiente.NENHUM : c.y == 1 && n <= 80 ? Ambiente.REFEITORIO : Ambiente.ESCRITORIO_DA_INDUSTRIA;
 				case SUBESTACAO -> n < 6 ? Ambiente.NENHUM : Ambiente.ESCRITORIO_DA_INDUSTRIA;
 				case LOTE -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.GALPAO;
+				case METALURGICA -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.USINAGEM;
 			};
 		}
 		return a;
@@ -148,12 +154,33 @@ public final class InterioresDaIndustria {
 		return achou[0] && achou[2] && achou[1] && achou[3];
 	}
 
-	/** Os móveis da obra no quadro LOCAL (x = u, y, z = v), pelo quê e pela semente. */
+	/**
+	 * Os móveis da obra no quadro LOCAL (x = u, y, z = v), pelo quê e pela semente. A metalúrgica (a decoração parte 3) pelo mesmo caminho,
+	 * com a densidade do galpão na usinagem (de 25 a 50% do piso: o Arranjo a toma pelo ambiente) e a variante do torno; as outras obras,
+	 * a conta de antes, igual (a prova no InterioresDaIndustriaTest).
+	 */
 	public static List<Interiores.Movel> local(Obra.Pronta o, DeQue de, long semente, double estado) {
 		Volume v = volume(o);
 		List<Comodo> comodos = Comodos.de(v);
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ SAL));
-		return Interiores.mobiliarComodos(comodos, ambientes(de, comodos), r, estado, false, Predio.Frente.NORTE, 0, 0, 0, true);
+		Ambiente[] ambientes = ambientes(de, comodos);
+		if (de != DeQue.METALURGICA) {
+			return Interiores.mobiliarComodos(comodos, ambientes, r, estado, false, Predio.Frente.NORTE, 0, 0, 0, true);
+		}
+		List<Interiores.Movel> saida = new ArrayList<>();
+		for (int k = 0; k < comodos.size(); k++) {
+			Comodo c = comodos.get(k);
+			Ambiente a = ambientes[k];
+			Interiores.Arranjo arr = new Interiores.Arranjo(c, estado, false, r, Predio.Frente.NORTE, a == Ambiente.USINAGEM ? Ambiente.GALPAO : a);
+			arr.semDuplo = true;
+			Interiores.mobiliar(arr, a);
+			for (int i : c.celulas) {
+				if (arr.ocupa[i] != null) {
+					saida.add(new Interiores.Movel(i % c.largura, c.y, i / c.largura, arr.ocupa[i], arr.rumo[i], arr.estado[i], arr.pes[i], arr.variante[i]));
+				}
+			}
+		}
+		return saida;
 	}
 
 	/** Os móveis da obra colocada, no quadro do MUNDO (o y do chão da colocada mais o y local; o rumo girado pela frente dela). */
@@ -163,16 +190,150 @@ public final class InterioresDaIndustria {
 		for (Interiores.Movel m : local(c.obra(), de, semente, estado)) {
 			double[] p = c.mundo(m.x() + 0.5, m.z() + 0.5);
 			saida.add(new Interiores.Movel((int) Math.floor(p[0]), c.y0() + m.y(), (int) Math.floor(p[1]), m.mobilia(), c.rumo(m.rumo()), m.estado(),
-					m.pes()));
+					m.pes(), m.variante()));
 		}
 		return saida;
 	}
 
-	// ===================================================================== a decoração parte 3 (a frente 1F; o esboço do commit de reserva da onda 1, 18/10/2026)
-	/** Os ambientes de cada móvel novo da indústria (o torno: a USINAGEM e a MECANICA): por enquanto, nenhum (o Interiores.ONDE_DA_PARTE_3). */
-	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE = java.util.Map.of();
+	// ===================================================================== a decoração parte 3 (a frente 1F, 18/10/2026): o galpão pela planta
+	/**
+	 * Os ambientes de cada móvel novo da indústria (o Interiores.ONDE_DA_PARTE_3): o torno só na USINAGEM nesta onda (o da MECÂNICA grande
+	 * da cidade pede o pós-passe do Interiores, da 1D: fica para a costura).
+	 */
+	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE = java.util.Map.of(Mobilia.TORNO_MECANICO, java.util.EnumSet.of(Ambiente.USINAGEM));
+	/** A chance da fileira de tornos na usinagem (o que define a sala: até 80%; a ficha IN 2, "em ~60% delas"). */
+	static final double FILEIRA_DE_TORNOS = 0.8;
 
-	/** A receita da USINAGEM (o galpão pela planta), chamada pelo Interiores.mobiliar. Por enquanto, nada. */
+	/** A receita da USINAGEM (o galpão pela planta), chamada pelo Interiores.mobiliar. */
 	static void receita(Interiores.Arranjo a, Ambiente amb, int n) {
+		if (amb == Ambiente.USINAGEM) {
+			usinagem(a, n);
+		}
+	}
+
+	/**
+	 * A USINAGEM (a metalúrgica por dentro; as fichas IN 1 e IN 2): as FILEIRAS de tornos parados (2 a 5, ponta com ponta, com o vão de 1
+	 * entre eles e o corredor do operador na frente; 1 a 3 fileiras pelo tamanho) e, em ~30% da receita, o FUNDO do galpão de hoje (a
+	 * porta-pallet na parede, a bancada, o quadro elétrico, o armário, os tambores nos cantos, os capacetes, os engradados, as caixas); o
+	 * cavaco no chão é a variante do torno. O lote destruído tem menos (a densidade) e mais gastos (o estado).
+	 */
+	private static void usinagem(Interiores.Arranjo a, int n) {
+		if (n < 12) {
+			a.corrida(Mobilia.BANCADA_DE_FERRAMENTAS, 1);
+			return;
+		}
+		if (a.r.nextDouble() < FILEIRA_DE_TORNOS) {
+			for (int k = Math.max(1, Math.min(12, n / 150)); k > 0; k--) {
+				tornos(a, 2 + a.r.nextInt(4));
+			}
+		}
+		// o fundo do galpão de hoje: nas paredes e, no galpão grande, solto perto das máquinas (o meio não fica vazio)
+		for (int k = 1 + Math.min(5, n / 150); k > 0; k--) {
+			a.corrida(Mobilia.PRATELEIRA_PORTA_PALLET, 2 + a.r.nextInt(4));
+		}
+		a.corrida(Mobilia.BANCADA_DE_FERRAMENTAS, 1 + a.r.nextInt(3));
+		a.corrida(Mobilia.QUADRO_ELETRICO, 1 + a.r.nextInt(2));
+		a.corrida(Mobilia.ARMARIO_DE_ACO, 1 + a.r.nextInt(2));
+		for (int k = 2 + a.r.nextInt(3); k > 0; k--) {
+			a.canto(Mobilia.TAMBOR);
+		}
+		for (int k = Math.min(12, n / 150); k > 0; k--) {
+			a.solto(Mobilia.BANCADA_DE_FERRAMENTAS);
+		}
+		for (int k = 1 + Math.min(8, n / 150); k > 0; k--) {
+			a.solto(Mobilia.CARRINHO_DE_FERRAMENTAS);
+		}
+		for (int k = Math.min(12, n / 120); k > 0; k--) {
+			a.solto(Mobilia.TAMBOR);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.CAPACETES_NO_GANCHO, 1);
+		}
+		for (int k = 1 + Math.min(8, n / 200); k > 0; k--) {
+			a.solto(a.r.nextBoolean() ? Mobilia.ENGRADADOS : Mobilia.CAIXA_DE_PAPELAO);
+		}
+		for (int k = 1 + Math.min(3, n / 300); k > 0; k--) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+	}
+
+	/**
+	 * Uma FILEIRA de até 'quantos' tornos ponta com ponta (o comprido do torno no eixo da fileira, de 2 em 2: o vão de 1 entre eles), todos
+	 * virados para o mesmo lado (o do operador), com as 2 células da frente livres (o corredor); longe da parede. A variante de cada um (a
+	 * cor, a bandeja, a peça presa, o cavaco: lab/decoracao3_fora.py) pelo mesmo sorteio. Devolve quantos pôs.
+	 */
+	static int tornos(Interiores.Arranjo a, int quantos) {
+		int[] celulas = a.c.celulas;
+		for (int tentativa = 0; tentativa < 12; tentativa++) {
+			int i = celulas[a.r.nextInt(celulas.length)];
+			int x = i % a.w;
+			int z = i / a.w;
+			int frente = a.r.nextInt(4);
+			int lado = (frente + 1) & 3;
+			int postos = 0;
+			for (int k = 0; k < quantos; k++) {
+				int tx = x + 2 * k * Comodos.DX[lado];
+				int tz = z + 2 * k * Comodos.DZ[lado];
+				if (!a.c.contem(tx, tz) || a.c.paredes[tz * a.w + tx] != 0 || !a.livre(tx + Comodos.DX[frente], tz + Comodos.DZ[frente])
+						|| !a.livre(tx + 2 * Comodos.DX[frente], tz + 2 * Comodos.DZ[frente]) || !a.por(tx, tz, Mobilia.TORNO_MECANICO, frente)) {
+					break;
+				}
+				a.variante[tz * a.w + tx] = varianteDoTorno(a.r.nextDouble(), a.estadoDoPredio);
+				// o corredor do operador fica livre (nada se põe nas 2 da frente)
+				for (int d = 1; d <= 2; d++) {
+					a.c.reservada[(tz + d * Comodos.DZ[frente]) * a.w + tx + d * Comodos.DX[frente]] = true;
+				}
+				postos++;
+			}
+			if (postos > 0) {
+				return postos;
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * A variante do torno (o lab/decoracao3_fora.py): 0 o verde-máquina inteiro (20%), 1 o cinza-azulado (15%), 2 sem a manivela com a
+	 * bandeja cheia (15%), 3 desmontado (10%), 4 a peça presa, cinza (25%), 5 o cavaco no chão (15%): o verde 60%, o cinza 40%. O lote
+	 * destruído (o estado abaixo de 0,45) puxa para o gasto e o desmontado.
+	 */
+	static int varianteDoTorno(double u, double estado) {
+		if (estado < 0.45) {
+			u = 0.35 + 0.5 * u;
+		}
+		return u < 0.20 ? 0 : u < 0.35 ? 1 : u < 0.50 ? 2 : u < 0.60 ? 3 : u < 0.85 ? 4 : 5;
+	}
+
+	/**
+	 * O RETOQUE do torno no mundo (chamado pelo InterioresDaBase.construir, o gancho da 1F no Mobiliar): o Mobiliar.industria põe o móvel
+	 * sem a variante (a 0); aqui, no mesmo chunk, cada torno da usinagem posto ganha a variante dele (a mesma conta: o Mobiliar.daObra). Só
+	 * troca o torno que está lá (o bloco do torno); diz se trocou algum.
+	 */
+	static boolean retocar(net.minecraft.world.level.WorldGenLevel level, int x0, int z0) {
+		com.devilsden.ruinas.industria.IndustriasDoMundo mundo = com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel());
+		net.minecraft.core.BlockPos.MutableBlockPos pos = new net.minecraft.core.BlockPos.MutableBlockPos();
+		boolean fez = false;
+		for (com.devilsden.ruinas.industria.PlantaDaIndustria p : mundo.perto(x0, z0, x0 + 15, z0 + 15, 0)) {
+			for (com.devilsden.ruinas.industria.PlantaDaIndustria.LoteNoMundo l : p.lotes()) {
+				if (deQue(l.tipo()) != DeQue.METALURGICA) {
+					continue;
+				}
+				int[] r = l.colocada().retangulo();
+				if (r[0] > x0 + 15 || r[2] < x0 || r[1] > z0 + 15 || r[3] < z0) {
+					continue;
+				}
+				for (Interiores.Movel m : Mobiliar.daObra(l.colocada(), DeQue.METALURGICA, l.estado())) {
+					if (m.variante() == 0 || m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+						continue;
+					}
+					net.minecraft.world.level.block.state.BlockState s = level.getBlockState(pos.set(m.x(), m.y(), m.z()));
+					if (s.getBlock() == BlocosDaDecoracao.bloco(m.mobilia()) && s.hasProperty(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE)) {
+						level.setBlock(pos, s.setValue(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE, m.variante()), 2);
+						fez = true;
+					}
+				}
+			}
+		}
+		return fez;
 	}
 }

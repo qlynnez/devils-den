@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/torno_mecanico",
+  "textures": {
+    "d3f_torno_verde": "devilsden_decoracao:block/d3f_torno_cinza"
+  }
+}
