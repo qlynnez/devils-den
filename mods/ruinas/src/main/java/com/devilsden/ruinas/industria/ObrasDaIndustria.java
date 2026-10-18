@@ -285,8 +285,8 @@ public final class ObrasDaIndustria {
 			case PONTA_DA_TORRE -> virado(com.devilsden.ruinas.BlocosDaEnergia.PONTA_DA_TORRE, c.rumo(dir));
 			// a mineradora (a decoração parte 3, a frente 1M, 18/10/2026): os blocos do BlocosDaMineradora
 			case MINA_ROCHA -> com.devilsden.ruinas.BlocosDaMineradora.rochaDaCava(extra).defaultBlockState();
-			case MINA_RACHAO -> com.devilsden.ruinas.BlocosDaMineradora.RACHAO.defaultBlockState();
-			case MINA_PO_DE_PEDRA -> com.devilsden.ruinas.BlocosDaMineradora.PO_DE_PEDRA.defaultBlockState();
+			case MINA_RACHAO -> com.devilsden.ruinas.mineradora.PedraDaMina.naRocha(com.devilsden.ruinas.BlocosDaMineradora.RACHAO, extra);
+			case MINA_PO_DE_PEDRA -> com.devilsden.ruinas.mineradora.PedraDaMina.naRocha(com.devilsden.ruinas.BlocosDaMineradora.PO_DE_PEDRA, extra);
 			case MINA_MINERIO -> com.devilsden.ruinas.BlocosDaMineradora.MINERIO_DE_FERRO_EMPOBRECIDO.defaultBlockState();
 			case MINA_VOLANTE -> virado(com.devilsden.ruinas.BlocosDaMineradora.VOLANTE_DO_BRITADOR, c.rumo(dir))
 					.setValue(com.devilsden.ruinas.bloco.PortaDoCofre.PARTE, extra & 3);

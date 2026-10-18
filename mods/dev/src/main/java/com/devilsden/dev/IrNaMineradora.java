@@ -24,17 +24,21 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * A câmera e a contagem das mineradoras (a decoração parte 3, a frente 1M, 18/10/2026), com os comandos reservados no plano-onda1:
  * <pre>
- * /dd mineradora ir CENA INDICE VISTA DIST ALT   a câmera a DIST blocos da CENA da INDICE-ésima mina mais perto, ALT acima dela
+ * /dd mineradora ir CENA INDICE VISTA DIST ALT   a câmera a DIST blocos da CENA da INDICE-ésima mina mais perto QUE TEM a cena, ALT
+ *                                                acima dela
  * /dd mineradora contar RAIO                     as metrópoles a até RAIO, as sorteadas, as com mina e cada mina (a forma, as bancadas,
  *                                                as pilhas, as correias, os caminhões, o desabado, o matacão na moega), no chat e no log
  * </pre>
- * CENA: inteiro, portaria, cava, rampa, britador, pilhas, correia, minerio, caminhao, desabado, desmonte, estacionamento, silo (os marcos da
- * planta; pilhas, correia, minerio e caminhao: o mais perto deles na mina). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e
- * cima. Procura a até 4.000 blocos e, se não acha, a até 16.000.
+ * CENA: inteiro, pequena, grande, portaria, cava, rampa, britador, moega, pilhas, correia, minerio, caminhao, desabado, desmonte,
+ * estacionamento, silo, oficina (os marcos da planta; pequena e grande: o meio da mina desse tamanho; pilhas, correia, minerio e caminhao: o
+ * mais perto deles na mina; a oficina só na grande). O INDICE conta só as minas que têm a cena (a revisão
+ * de 18/10/2026: o desabado, o silo e o minério não estão em toda mina, e a foto do roteiro tem de provar). VISTA: lado, outro_lado, frente,
+ * tras, diagonal, diagonal_tras e cima, a partir da FRENTE do marco (o lado aberto: PlantaDaMineradora.Marco), de modo que "frente" põe a
+ * câmera no ar, olhando para o marco. Procura a até 4.000 blocos e, se não acha, a até 16.000.
  */
 final class IrNaMineradora {
-	private static final List<String> CENAS = List.of("inteiro", "portaria", "cava", "rampa", "britador", "pilhas", "correia", "minerio", "caminhao",
-			"desabado", "desmonte", "estacionamento", "silo");
+	private static final List<String> CENAS = List.of("inteiro", "pequena", "grande", "portaria", "cava", "rampa", "britador", "moega", "pilhas",
+			"correia", "minerio", "caminhao", "desabado", "desmonte", "estacionamento", "silo", "oficina");
 
 	private IrNaMineradora() {
 	}
@@ -55,6 +59,13 @@ final class IrNaMineradora {
 		return l;
 	}
 
+	/** As minas a até 'raio', da mais perto para a mais longe, só as que têm o marco da 'cena'. */
+	private static List<PlantaDaMineradora> comACena(MineradorasDoMundo m, int px, int pz, int raio, String cena) {
+		List<PlantaDaMineradora> l = perto(m, px, pz, raio);
+		l.removeIf(p -> p.marcos().stream().noneMatch(k -> k.nome().equals(cena)));
+		return l;
+	}
+
 	private static double distancia(PlantaDaMineradora p, int px, int pz) {
 		Mineradoras.Sitio s = p.sitio();
 		return Math.hypot((s.x0() + s.x1()) / 2.0 - px, (s.z0() + s.z1()) / 2.0 - pz);
@@ -66,12 +77,12 @@ final class IrNaMineradora {
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
-		List<PlantaDaMineradora> l = perto(m, px, pz, 4000);
+		List<PlantaDaMineradora> l = comACena(m, px, pz, 4000, cena);
 		if (l.size() <= indice) {
-			l = perto(m, px, pz, 16000);
+			l = comACena(m, px, pz, 16000, cena);
 		}
 		if (l.size() <= indice) {
-			String falha = "[dd] só há " + l.size() + " mineradoras a até 16000 blocos";
+			String falha = "[dd] só há " + l.size() + " mineradoras com " + cena + " a até 16000 blocos";
 			DevilsDenDev.LOGGER.info(falha);
 			ctx.getSource().sendFailure(Component.literal(falha));
 			return 0;
@@ -82,10 +93,6 @@ final class IrNaMineradora {
 			if (k.nome().equals(cena) && (melhor == null || Math.hypot(k.x() - px, k.z() - pz) < Math.hypot(melhor.x() - px, melhor.z() - pz))) {
 				melhor = k;
 			}
-		}
-		if (melhor == null) {
-			ctx.getSource().sendFailure(Component.literal("[dd] a mineradora " + indice + " não tem " + cena));
-			return 0;
 		}
 		return IrNaColeta.voar(ctx, jogador, new double[] {melhor.x(), melhor.y(), melhor.z()}, melhor.rumo(), p.toString(),
 				"mineradora " + cena + " " + indice);

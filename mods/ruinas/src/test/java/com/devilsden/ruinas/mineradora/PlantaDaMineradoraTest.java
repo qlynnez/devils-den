@@ -29,7 +29,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * caminho a pé da boca da rampa até o fundo da cava (nenhum degrau de mais de 1), as correias no ar e em cima das pilhas (a linha sobe sem
  * emenda), as obras longe das pilhas, da cava, das correias e dos caminhões, os caminhões no chão plano e livre, e as FREQUÊNCIAS do
  * plano-onda1: o talude desabado em ~30% das cavas, o matacão na moega em ~40% dos britadores, o minério de ferro empobrecido em 20 a 40% das
- * faces de bancada, o tombado em no máximo um caminhão por mina, de 1 a 6 caminhões por mina.
+ * faces de bancada, o tombado em no máximo um caminhão por mina, de 2 a 6 caminhões por mina (a lista 3.7; a revisão de 18/10/2026: a
+ * pequena tinha 1 em metade das minas); e as câmeras do roteiro no ar (a revisão: a do minério ficava dentro da rocha).
  */
 class PlantaDaMineradoraTest {
 	static List<PlantaDaMineradora> todas() {
@@ -285,7 +286,7 @@ class PlantaDaMineradoraTest {
 			tombados += t;
 			int n = p.lugaresDoCaminhao().size();
 			caminhoes += n;
-			assertTrue(p.sitio().grande() ? n >= 4 && n <= 6 : n >= 1 && n <= 3, "os caminhões da mina: " + n + " " + p);
+			assertTrue(p.sitio().grande() ? n >= 4 && n <= 6 : n >= 2 && n <= 4, "os caminhões da mina (2 a 6): " + n + " " + p);
 			assertTrue(p.sitio().grande() ? p.bancadas() >= 3 : p.bancadas() == 1, "as bancadas: " + p);
 			assertTrue(p.pilhas().size() >= (p.sitio().grande() ? 5 : 3), "as pilhas (com a de desmonte): " + p);
 		}
@@ -304,7 +305,10 @@ class PlantaDaMineradoraTest {
 		assertTrue(pilhasDeMinerio > 0, "nenhuma pilha de minério");
 	}
 
-	/** Nenhum material das obras da mina é líquido nem fogo (a regra do dono): só os blocos do projeto. */
+	/**
+	 * As obras da mina usam o volante e a correia do britador (o Material não tem líquido, fogo nem nada aceso: o IndustriasTest confere a
+	 * lista inteira, a regra do dono).
+	 */
 	@Test
 	void asObrasSoUsamOsMateriaisDoProjeto() {
 		Set<Material> usados = new HashSet<>();
@@ -322,5 +326,89 @@ class PlantaDaMineradoraTest {
 		}
 		System.out.println("[medida] os materiais das obras da mina: " + usados);
 		assertTrue(usados.contains(Material.MINA_VOLANTE) && usados.contains(Material.MINA_CORREIA), "o britador sem o volante ou a correia");
+	}
+
+	/** As câmeras do roteiro d3-mineradora (a cena, a vista, a distância e a altura), como o IrNaColeta.voar do dev as põe. */
+	static final Object[][] CAMERAS = {{"inteiro", "diagonal", 150, 70}, {"portaria", "frente", 16, 5}, {"estacionamento", "diagonal", 18, 6},
+			{"britador", "frente", 16, 6}, {"moega", "frente", 10, 6}, {"correia", "frente", 18, 4}, {"correia", "diagonal", 5, 2},
+			{"pilhas", "diagonal", 30, 10}, {"cava", "diagonal", 60, 30}, {"rampa", "frente", 20, 8}, {"desmonte", "diagonal", 14, 6},
+			{"minerio", "frente", 8, 2}, {"desabado", "diagonal", 18, 8}, {"silo", "diagonal", 14, 6}, {"grande", "diagonal", 160, 75},
+			{"oficina", "frente", 16, 2}, {"britador", "diagonal", 16, 8}};
+
+	/** O pé da câmera {x, y, z} a 'dist' do marco na 'vista' (a partir da frente dele), 'alt' acima (o IrNaColeta.voar). */
+	static double[] camera(PlantaDaMineradora.Marco k, String vista, int dist, int alt) {
+		double r = Math.toRadians(k.rumo());
+		double[] f = {-Math.sin(r), Math.cos(r)};
+		double[] d = {-f[1], f[0]};
+		double[] para = switch (vista) {
+			case "lado" -> new double[] {-d[0], -d[1]};
+			case "outro_lado" -> d;
+			case "frente" -> f;
+			case "tras" -> new double[] {-f[0], -f[1]};
+			case "diagonal_tras" -> new double[] {(-f[0] - d[0]) / Math.sqrt(2), (-f[1] - d[1]) / Math.sqrt(2)};
+			case "cima" -> new double[] {0, 0};
+			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
+		};
+		return new double[] {k.x() + para[0] * dist, k.y() + 0.5 + alt, k.z() + para[1] * dist};
+	}
+
+	/**
+	 * Toda câmera do roteiro, em todo marco com o nome da cena (o dev escolhe o mais perto de onde a câmera estava), fica no ar: o pé acima
+	 * do chão da coluna (com a leira, o matacão e a pilha), das obras, das correias e dos cavaletes. A revisão de 18/10/2026: a câmera do
+	 * minério ficava atrás da face, dentro da rocha, e a da correia olhava ao longo da linha.
+	 */
+	@Test
+	void asCamerasDoRoteiroFicamNoAr() {
+		int conferidas = 0;
+		List<String> enterradas = new ArrayList<>();
+		for (long sal : MineradorasTest.SAIS) {
+			Povoados povo = MineradorasTest.mundo(sal).rodovias.povoados();
+			for (PlantaDaMineradora p : MineradorasTest.mundo(sal).plantas()) {
+				for (Object[] cam : CAMERAS) {
+					for (PlantaDaMineradora.Marco k : p.marcos()) {
+						if (!k.nome().equals(cam[0])) {
+							continue;
+						}
+						double[] c = camera(k, (String) cam[1], (int) cam[2], (int) cam[3]);
+						int x = (int) Math.floor(c[0]);
+						int z = (int) Math.floor(c[2]);
+						int topo = alvo(p, x, z) + Math.max(p.leira(x, z, povo), p.matacao(x, z, povo) ? 1 : 0);
+						for (Colocada o : p.obras()) {
+							int[] r = o.retangulo();
+							if (x < r[0] || x > r[2] || z < r[1] || z > r[3]) {
+								continue;
+							}
+							int[] uv = o.local(x, z);
+							short[] col = o.obra().coluna(uv[0], uv[1]);
+							for (int i = 0; col != null && i < col.length; i += 2) {
+								if (Obra.material(col[i + 1]) != Material.AR && Obra.material(col[i + 1]) != Material.NADA) {
+									topo = Math.max(topo, o.y0() + col[i]);
+								}
+							}
+						}
+						for (BlocoDeCorreia b : p.correias()) {
+							if (b.x() == x && b.z() == z) {
+								topo = Math.max(topo, b.y());
+							}
+						}
+						for (PlantaDaMineradora.Cavalete cv : p.cavaletes()) {
+							if (cv.x() == x && cv.z() == z) {
+								topo = Math.max(topo, cv.y1());
+							}
+						}
+						if (c[1] < topo + 1) {
+							enterradas.add(String.format(Locale.ROOT, "%s %s %s %s: o pé em %.1f, o topo da coluna (%d, %d) em %d (H %d, %s)", cam[0], cam[1],
+									cam[2], cam[3], c[1], x, z, topo, p.altura(), p.forma()));
+						}
+						conferidas++;
+					}
+				}
+			}
+		}
+		System.out.println("[medida] " + conferidas + " câmeras do roteiro, " + enterradas.size() + " dentro de algo");
+		enterradas.stream().limit(40).forEach(e -> System.out.println("[medida]   " + e));
+		assertTrue(conferidas > 500);
+		assertTrue(enterradas.isEmpty(), "câmeras dentro do chão ou de uma obra: " + enterradas.size() + "; a primeira: "
+				+ (enterradas.isEmpty() ? "" : enterradas.get(0)));
 	}
 }

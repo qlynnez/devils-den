@@ -79,9 +79,10 @@ public final class DesenhosDaMineradora {
 	 * partes; um faltando em 15%) e o motor; o MURO de arrimo de concreto (v = MURO, de 1 a 6) com a boca da calha; atrás, o DECK (o topo em 6,
 	 * o aterro é da planta) com as paredes de arrimo dos lados, a MOEGA de chapa (o oco de 5 × 3 e 3 de fundo; o rachão velho em 50%; o
 	 * MATACÃO preso na boca, 'matacao'), o BATENTE listrado de amarelo e preto e o ROMPEDOR no pedestal (de pé 55%, abaixado sobre uma pedra
-	 * 35%, caído com o braço partido 10%); na grande, a cabine de comando no deck (50%, a janela quebrada para a moega).
+	 * 35%, caído com o braço partido 10%); a cabine de comando no deck (50% dos britadores, a lista 3.7; a janela quebrada para a moega). O
+	 * rachão velho e os matacões na cor da rocha da mina.
 	 */
-	static Obra.Pronta britador(long semente, double estado, boolean matacao, int rocha, boolean grande) {
+	static Obra.Pronta britador(long semente, double estado, boolean matacao, int rocha) {
 		Obra o = new Obra(PlantaDaMineradora.LU_DO_BRITADOR, 13, PlantaDaMineradora.LV_DO_BRITADOR, semente ^ 0xB717L);
 		int c = MEIO;
 		int deck = PlantaDaMineradora.ALTURA_DO_DECK;
@@ -149,7 +150,7 @@ public final class DesenhosDaMineradora {
 			for (int u = c - 2; u <= c + 2; u++) {
 				for (int v = v0; v < v0 + 3; v++) {
 					if (o.dado(u, 4, v, 9) < 0.65) {
-						o.por(u, 4, v, Material.MINA_RACHAO);
+						o.por(u, 4, v, Material.MINA_RACHAO, 0, rocha);
 					}
 				}
 			}
@@ -162,10 +163,10 @@ public final class DesenhosDaMineradora {
 		for (int u = c - 3; u <= c + 3; u++) {
 			o.por(u, deck + 1, v0 + 3, (u & 1) == 0 ? Material.PINTURA_AMARELA : Material.ASFALTO);
 		}
-		// os matacões grandes demais esperando o rompedor, no deck
+		// os matacões grandes demais esperando o rompedor, no deck (o segundo no canto, longe da porta da cabine)
 		o.por(c + 3, deck + 1, v1, Material.MINA_ROCHA, 0, rocha);
 		if (o.dado(4, 0, 0, 8) < 0.5) {
-			o.por(c - 4, deck + 1, v1 - 1, Material.MINA_ROCHA, 0, rocha);
+			o.por(c - 5, deck + 1, v1, Material.MINA_ROCHA, 0, rocha);
 		}
 		// o rompedor: o pedestal e o braço de viga com o martelo (o tubo) na ponta
 		o.por(c + 4, deck + 1, v0, Material.CONCRETO);
@@ -197,8 +198,8 @@ public final class DesenhosDaMineradora {
 				o.por(u, deck + 1, v1, Material.VIGA, 0);
 			}
 		}
-		// a cabine de comando no deck (a grande, 50%): a chapa, a janela quebrada para a moega e a porta para a rampa
-		if (grande && o.dado(6, 0, 0, 11) < 0.5) {
+		// a cabine de comando no deck (50%): a chapa, a janela quebrada para a moega e a porta para a rampa
+		if (o.dado(6, 0, 0, 11) < 0.5) {
 			for (int u = 1; u <= 3; u++) {
 				for (int v = v0; v <= v0 + 2; v++) {
 					for (int y = deck + 1; y <= deck + 3; y++) {

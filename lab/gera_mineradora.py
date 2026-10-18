@@ -3,15 +3,17 @@
 código), os modelos de bloco e de item, os blockstates, o loot, os nomes (pt_br e en_us, pelo setdefault) e as tags de:
 - a ROCHA DA CAVA nas três pedras (cava_granito, cava_basalto, cava_calcario): o lado com as MEIAS-CANAS dos furos de desmonte (os sulcos de
   2 px de cima a baixo, a cada 5 px, a pedra mais clara entre eles) e o escorrido escuro; o topo liso, só a pedra;
-- o PÓ DE PEDRA (o fino bege-acinzentado, em camadas de 2 px como o cascalho das Ruínas: a pilha sem degrau);
-- o RACHÃO (as pedras de 5 a 8 px com as sombras entre elas);
+- o PÓ DE PEDRA (o fino, em camadas de 2 px como o cascalho das Ruínas: a pilha sem degrau) e o RACHÃO (as pedras de 5 a 8 px com as
+  sombras entre elas), os dois nas 3 cores de rocha (a propriedade rocha: 0 o granito cinza-claro, 1 o basalto escuro, 2 o calcário bege; a
+  revisão de 18/10/2026, "as 3 cores de rocha" da lista 3.7);
 - o MINÉRIO DE FERRO EMPOBRECIDO do dono (18/10/2026): a pedra comum com POUCAS pintas de ferro (4 a 6 manchinhas ocre e ferrugem de 1 a 2
   px: "a textura de ferro é reduzida, representando pouca quantidade de ferro na pedra"); a 1C copia a textura para a carga da gôndola;
 - o VOLANTE DO BRITADOR (o disco de ferro de 2 m com o aro, o cubo e 6 raios, nas 4 partes de 2 x 2 blocos, no molde da porta do cofre);
 - o TRECHO DE CORREIA: a plana (o nível 0, nos pezinhos) e a inclinada a 22,5 graus (os níveis 1 a 16: o meio a nível + 3 px, o giro em x com o
   rescale, a linha sem emenda), nos estados inteira, esqueleto, rasgada (o vão e a tira pendurada) e com a brita no V, e a correia caída no
   chão.
-Sem palavra, sem logo, sem número. Os arquivos de material levam o prefixo mina_ (o plano-onda1, 2.1).
+Sem palavra e sem logo (a regra do dono: nenhuma letra nem marca; os números pintados valem, mas nenhum bloco daqui precisa deles: o número
+da frota é pintado no caminhão, pelo Carros). Os arquivos de material levam o prefixo mina_ ou o id (o plano-onda1, 2.1).
 
     python lab/gera_mineradora.py            gera, confere e desenha a prévia (na pasta do TEMP ou em --saida PASTA)
 """
@@ -120,26 +122,35 @@ def face(nome):
     return t
 
 
-def po_de_pedra():
-    """O pó de pedra: o fino bege-acinzentado, liso, com o grão miúdo e umas pedrinhas claras."""
-    r = rng("po_de_pedra")
-    t = base((170, 162, 146), r, 12)
+# o pó e o rachão de cada rocha (o índice da propriedade rocha): o sufixo do arquivo, a cor do pó, a das pedrinhas dele, a do rachão e a da
+# sombra entre as pedras; o granito fica sem sufixo (os arquivos de antes da revisão)
+CORES_DA_ROCHA = [
+    ("", (164, 162, 156), (196, 194, 188), (128, 126, 122), (78, 76, 72)),
+    ("_basalto", (96, 96, 100), (122, 122, 126), (84, 84, 88), (46, 46, 50)),
+    ("_calcario", (198, 188, 162), (220, 212, 190), (176, 166, 140), (118, 110, 90)),
+]
+
+
+def po_de_pedra(cor=(164, 162, 156), claro=(196, 194, 188), semente="po_de_pedra"):
+    """O pó de pedra: o fino liso da rocha, com o grão miúdo e umas pedrinhas claras."""
+    r = rng(semente)
+    t = base(cor, r, 12)
     for _ in range(10):
         y, x = r.integers(16), r.integers(16)
-        t[y, x, :3] = (194, 188, 174)
+        t[y, x, :3] = claro
     for _ in range(8):
         y, x = r.integers(16), r.integers(16)
         t[y, x, :3] *= 0.86
     return t
 
 
-def rachao():
+def rachao(cor=(128, 126, 122), sombra=(78, 76, 72), semente="rachao"):
     """O rachão: as pedras de 5 a 8 px (Voronoi pelos centros), cada uma com a luz de cima à esquerda, e a sombra escura entre elas."""
-    r = rng("rachao")
+    r = rng(semente)
     t = np.zeros((16, 16, 4), float)
     t[:, :, 3] = 255
     centros = [(r.uniform(0, 16), r.uniform(0, 16)) for _ in range(6)]
-    tons = [np.array((128, 126, 122), float) * (0.9 + 0.16 * r.random()) for _ in centros]
+    tons = [np.array(cor, float) * (0.9 + 0.16 * r.random()) for _ in centros]
     for y in range(16):
         for x in range(16):
             d = []
@@ -149,7 +160,7 @@ def rachao():
                 d.append((dx * dx + dy * dy, i, x - cx, y - cy))
             d.sort()
             if d[1][0] - d[0][0] < 5:
-                t[y, x, :3] = (78, 76, 72)
+                t[y, x, :3] = sombra
             else:
                 luz = 1.0 + 0.018 * (-d[0][2] - d[0][3])
                 t[y, x, :3] = tons[d[0][1]] * max(0.9, min(1.1, luz)) + (r.random() - 0.5) * 8
@@ -212,8 +223,9 @@ def texturas():
     for nome in ROCHAS:
         salvar(face(nome), "cava_" + nome)
         salvar(pedra(nome), "cava_" + nome + "_topo")
-    salvar(po_de_pedra(), "po_de_pedra")
-    salvar(rachao(), "rachao")
+    for sufixo, po, claro, pedras, sombra in CORES_DA_ROCHA:
+        salvar(po_de_pedra(po, claro, "po_de_pedra" + sufixo), "po_de_pedra" + sufixo)
+        salvar(rachao(pedras, sombra, "rachao" + sufixo), "rachao" + sufixo)
     salvar(minerio(), "minerio_de_ferro_empobrecido")
     salvar(metal((86, 100, 92), "aco", 9), "mina_aco")
     salvar(metal((138, 140, 142), "rolete", 7), "mina_rolete")
@@ -258,28 +270,40 @@ def rochas():
         estados(b, {"variants": {"": girados(NS + "block/" + b)}})
         item(b, NS + "block/" + b)
         loot_simples(b)
-    for b in ("rachao", "minerio_de_ferro_empobrecido"):
-        modelo(b, {"parent": "minecraft:block/cube_all", "textures": {"all": NS + "block/" + b}})
-        estados(b, {"variants": {"": girados(NS + "block/" + b)}})
-        item(b, NS + "block/" + b)
-        loot_simples(b)
+    b = "minerio_de_ferro_empobrecido"
+    modelo(b, {"parent": "minecraft:block/cube_all", "textures": {"all": NS + "block/" + b}})
+    estados(b, {"variants": {"": girados(NS + "block/" + b)}})
+    item(b, NS + "block/" + b)
+    loot_simples(b)
+    # o rachão nas 3 cores de rocha (a propriedade rocha)
+    variantes = {}
+    for i, (sufixo, *_cores) in enumerate(CORES_DA_ROCHA):
+        m = "rachao" + sufixo
+        modelo(m, {"parent": "minecraft:block/cube_all", "textures": {"all": NS + "block/" + m}})
+        variantes[f"rocha={i}"] = girados(NS + "block/" + m)
+    estados("rachao", {"variants": variantes})
+    item("rachao", NS + "block/rachao")
+    loot_simples("rachao")
 
 
 def camadas(nome):
-    """O pó de pedra: 7 modelos de camada (como o cascalho das Ruínas) e o bloco cheio; quebrado, solta uma por camada."""
-    modelo(nome, {"parent": "minecraft:block/cube_all", "textures": {"all": NS + "block/" + nome}})
+    """O pó de pedra: 7 modelos de camada (como o cascalho das Ruínas) e o bloco cheio, nas 3 cores de rocha; quebrado, solta uma por
+    camada."""
     variantes = {}
-    for n in range(1, 9):
-        if n < 8:
-            alto = 2 * n
-            lado = {"uv": [0, 16 - alto, 16, 16], "texture": "#texture"}
-            modelo(f"{nome}_camadas_{n}", {"parent": "minecraft:block/thin_block", "textures": {"particle": NS + "block/" + nome,
-                                                                                               "texture": NS + "block/" + nome},
-                                           "elements": [{"from": [0, 0, 0], "to": [16, alto, 16], "faces": {
-                                               "down": {"uv": [0, 0, 16, 16], "texture": "#texture", "cullface": "down"},
-                                               "up": {"uv": [0, 0, 16, 16], "texture": "#texture"},
-                                               **{d: dict(lado, cullface=d) for d in ("north", "south", "west", "east")}}}]})
-        variantes[f"camadas={n}"] = {"model": NS + "block/" + (nome if n == 8 else f"{nome}_camadas_{n}")}
+    for i, (sufixo, *_cores) in enumerate(CORES_DA_ROCHA):
+        cheio = nome + sufixo
+        modelo(cheio, {"parent": "minecraft:block/cube_all", "textures": {"all": NS + "block/" + cheio}})
+        for n in range(1, 9):
+            if n < 8:
+                alto = 2 * n
+                lado = {"uv": [0, 16 - alto, 16, 16], "texture": "#texture"}
+                modelo(f"{cheio}_camadas_{n}", {"parent": "minecraft:block/thin_block", "textures": {"particle": NS + "block/" + cheio,
+                                                                                                    "texture": NS + "block/" + cheio},
+                                                "elements": [{"from": [0, 0, 0], "to": [16, alto, 16], "faces": {
+                                                    "down": {"uv": [0, 0, 16, 16], "texture": "#texture", "cullface": "down"},
+                                                    "up": {"uv": [0, 0, 16, 16], "texture": "#texture"},
+                                                    **{d: dict(lado, cullface=d) for d in ("north", "south", "west", "east")}}}]})
+            variantes[f"camadas={n},rocha={i}"] = {"model": NS + "block/" + (cheio if n == 8 else f"{cheio}_camadas_{n}")}
     estados(nome, {"variants": variantes})
     item(nome, NS + "block/" + nome)
     funcoes = [{"function": "minecraft:set_count", "count": float(n), "add": False, "conditions": [{
@@ -483,9 +507,12 @@ def previa(pasta):
     for i, nome in enumerate(ROCHAS):
         for y in range(2):
             cena.append(("cava_" + nome, {}, (i * 2, y, 0)))
-    cena += [("rachao", {}, (6, 0, 0)), ("minerio_de_ferro_empobrecido", {}, (8, 0, 0)), ("minerio_de_ferro_empobrecido", {}, (8, 1, 0))]
+    cena += [("minerio_de_ferro_empobrecido", {}, (8, 0, 0)), ("minerio_de_ferro_empobrecido", {}, (8, 1, 0))]
+    for i in range(3):
+        # o rachão e o pó cheio nas 3 rochas, ao lado da face da mesma rocha
+        cena += [("rachao", {"rocha": str(i)}, (i * 2, 0, 1)), ("po_de_pedra", {"camadas": "8", "rocha": str(i)}, (i * 2 + 1, 0, 0))]
     for n in range(1, 9):
-        cena.append(("po_de_pedra", {"camadas": str(n)}, (10 + n, 0, 0)))
+        cena.append(("po_de_pedra", {"camadas": str(n), "rocha": "0"}, (10 + n, 0, 0)))
     for parte in range(4):
         cena.append(("volante_do_britador", {"facing": "east", "parte": str(parte)}, (2, parte >> 1, 3 + (parte & 1))))
     # a linha inclinada subindo para o leste (o +x), do bloco plano em x = 5

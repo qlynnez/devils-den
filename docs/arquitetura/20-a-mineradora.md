@@ -1,7 +1,7 @@
 ---
 title: A mineradora — a pedreira de brita parada na franja das metrópoles, com o minério de ferro empobrecido do dono (a frente 1M da decoração parte 3)
 atualizado: 18/10/2026
-cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora
+cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia, PedraDaMina, PoDePedra —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora
 ---
 
 # A mineradora (a frente 1M da decoração parte 3, 18/10/2026)
@@ -18,7 +18,8 @@ têm a data.
 ### O sítio (Ruínas: `Mineradoras`, no molde do aterro sanitário)
 - **Quem tem:** só a metrópole, pelo dado com o `SAL_MINERADORA` (o canal 2100) abaixo da `CHANCE` (72%); uma parte das sorteadas não
   acha lugar. A chance foi calibrada no `MineradorasTest` para a mesma FRAÇÃO de metrópoles do aterro sanitário (31%, a medida da
-  variação), e não para o mesmo número de código: a mina lê o aterro e perde lugares. 40% das sorteadas são a **grande** (`CHANCE_GRANDE`).
+  variação), e não para o mesmo número de código: a mina lê o aterro e perde lugares. 40% das sorteadas são a **grande** (`CHANCE_GRANDE`);
+  a grande acha lugar menos vezes: 17 das 76 achadas nos mundos de teste (22%).
 - **O lugar:** a busca do aterro ([[17-o-lixo-e-o-aterro]]): as folgas de raio + 300 a 720, os 16 rumos, o acesso de asfalto da portaria
   até a beira da rodovia mais perto (até 400), o chão cru com até 28 de desnível nos pontos medidos. Duas diferenças: o **nível 7** (a mina
   fica a 64 do aterro, a 48 da subestação e a 24 do pé da torre de alta tensão, e o acesso desvia deles) e a **ordem dos rumos**: o
@@ -39,12 +40,14 @@ têm a data.
   chão, o corpo de aço nos pés de concreto com os dois **volantes** de 2 × 2 dos lados (um faltando em 15%) e o motor, o **muro** de arrimo
   de 6 com a boca da calha, o **deck** em H + 6 com as paredes de arrimo, a **moega** de chapa (o rachão velho em 50%, o **matacão** preso
   na boca em 40%), o **batente** listrado de amarelo e preto e o **rompedor** no pedestal (de pé 55%, abaixado sobre uma pedra 35%, caído
-  10%); na grande, a cabine de comando em 50%. A rampa do deck desce de 1 em 4 para o lado da cava.
+  10%); a cabine de comando em 50% dos britadores (a pequena também, desde a revisão de 18/10/2026, como a lista pede). A rampa do deck
+  desce de 1 em 4 para o lado da cava.
 - **As correias:** do ponto Q na frente do britador saem duas linhas a 22,5 graus (o `trecho_de_correia` inclinado: 6,6 px por bloco, o
   nível de 1 px pelo meio da linha), de 22 a 30 blocos na pequena e 24 a 34 na grande, nos **cavaletes** de viga a cada 6; o estado da linha:
   o esqueleto em ~25% (mais na mina estragada), a correia caída no chão em 8%; na inteira, um bloco em 8 rasgado e um em 4 com a brita.
 - **As pilhas:** no fim de cada correia, o cone de 1 em 1,5 (o pó de pedra e a brita; a de brita vira a de **minério** em 60% das minas
-  com o minério nas faces), as camadas de 2 px por cima (o `po_de_pedra` e o cascalho das Ruínas: o cone sem degrau); a **comida pela pá** em
+  com o minério nas faces), as camadas de 2 px por cima (o `po_de_pedra` e o cascalho das Ruínas: o cone sem degrau); o pó e o rachão na **cor da rocha** da mina
+  ("as 3 cores de rocha" da lista; a brita é sempre o cascalho das Ruínas); a **comida pela pá** em
   30% (a parede de pé, nunca do lado da correia) e a **desmoronada** em 20% (baixa e larga); na grande, mais 2 ou 3 pilhas soltas (o rachão,
   a brita, o pó). O **silo de expedição** em 25% das minas (`DesenhosDaMineradora.silo`: a tremonha de chapa de 5 × 5 nas 4 pernas de
   viga, o fundo a 6 do chão, a comporta e o guarda-corpo; o caminhão passava por baixo), ao lado da rampa do deck. E a **oficina** da
@@ -59,9 +62,10 @@ têm a data.
   H (sem a vala junto da cerca: o maior degrau da borda para a mistura é 1).
 - **O minério de ferro empobrecido:** em ~30% das faces (cada bancada e cada lado), em veios pelo ruído na face exposta; e na pilha de
   minério. Nunca gerado solto no subsolo: só nas estruturas.
-- **Os caminhões** (o contrato do `NaMineradora` do mod Carros, a 1C): a linha de estacionamento (1 ou 2 na pequena, 2 ou 3 na grande;
-  parado 55%, carregado 30%, sem um pneu 15%), na grande o do fundo da cava (carregado) e o da oficina (nos cavaletes), e o tombado na beira
-  da cava em 3% das minas; o número da frota de 1 a 99, sem repetir na mina. O lugar é chão plano e livre (o `PlantaDaMineradoraTest`).
+- **Os caminhões** (o contrato do `NaMineradora` do mod Carros, a 1C): a linha de estacionamento (2 na pequena, 2 ou 3 na grande; parado
+  55%, carregado 30%, sem um pneu 15%), o do fundo da cava (carregado: na grande sempre, na pequena em 35%), na grande o da oficina (nos
+  cavaletes), e o tombado na beira da cava em 3% das minas: de 2 a 6 por mina (a lista); o número da frota de 1 a 99, sem repetir na mina.
+  O lugar é chão plano e livre (o `PlantaDaMineradoraTest`).
 
 ### No chunk (`ObrasDaMineradora.construir`, o gancho do `Estrada.place` depois da energia)
 - O chão de cada coluna pelo alvo da planta (o que estava em cima sai); a **face exposta** de cada degrau (os blocos da coluna acima da
@@ -71,7 +75,8 @@ têm a data.
 
 ### Os blocos (`BlocosDaMineradora`; o `lab/gera_mineradora.py`, os de material com o prefixo `mina_`)
 - `cava_granito`, `cava_basalto`, `cava_calcario` (o lado com as meias-canas e o escorrido, o topo liso; o `cube_column`), `po_de_pedra`
-  (as camadas, a classe `Camadas` do cascalho), `rachao`, `minerio_de_ferro_empobrecido` (a pedra comum com 5 manchinhas de ferro de 1 a 2
+  (as camadas da classe `Camadas` do cascalho, na `PoDePedra`) e `rachao` (a `PedraDaMina`), os dois com a propriedade `rocha` (0 o
+  granito, 1 o basalto, 2 o calcário: as texturas `po_de_pedra_basalto`, `rachao_calcario`...), `minerio_de_ferro_empobrecido` (a pedra comum com 5 manchinhas de ferro de 1 a 2
   px: a 1C copia a textura para a carga da gôndola), `volante_do_britador` (a `PortaDoCofre` das Ruínas, as 4 partes; o disco com o aro, o
   cubo e 6 raios) e `trecho_de_correia` (`TrechoDeCorreia`: a FACING diz para onde a linha sobe, o NIVEL 0 é a plana e 1 a 16 a inclinada,
   o ESTADO inteira, esqueleto, rasgada, com a brita ou no chão). O cliente põe a correia e o volante no recorte (`CamadasDaMineradora`).
@@ -83,15 +88,16 @@ têm a data.
 tamanho: o dev e o medidor), e para o dev `perto` e `planta`. A fonte `mineradora` do medidor (`dev/variedade/fontes/Mineradora`): as
 minas pelo meio, o rótulo é a forma.
 
-## As medidas (18/10/2026, nos testes, mundos 11 e 22)
+## As medidas (18/10/2026, nos testes, mundos 11 e 22; os caminhões e as câmeras depois da revisão)
 
 | o quê | medido | o alvo |
 |---|---|---|
 | as metrópoles com mina | 76 de 247 (30,8%; o aterro nos mesmos mundos: 77, 31,2%); 170 sorteadas, 45% acharam lugar; 17 grandes | a do aterro, 31% ± 5 pontos |
 | de longe | λ 0,117 por caminhada de 10 km (60 caminhadas, nenhuma com duas); 0,330 por círculo de 5 km | λ ≤ 0,12 (o teto do aterro), até 1 por caminhada |
 | o resto igual | 1.055 linhas do retrato (os aeroportos, as pistas, as quedas, os distritos, as bases, os presídios, os aterros, as subestações, as torres, as plantas das cidades) iguais com e sem as minas | o nível 7 |
-| a planta | nas 76 minas: o talude desabado em 26,3% das cavas, o matacão na moega em 44,7%, o minério em 131 de 440 faces (29,8%) e 39 pilhas de minério, o silo de expedição em 19,7%; 166 caminhões (2,18 por mina; de 1 a 3 na pequena, de 4 a 6 na grande), 2 tombados | o desabado ~30%, o matacão ~40%, o minério em 20 a 40% das faces, o fora de estrada 2 a 6 por mina, o tombado 3% |
-| o caminho e as correias | da boca da rampa se chega andando ao fundo em 38 de 38 cavas; 152 linhas de correia sem emenda (±1 px), nenhum bloco enterrado; 72 lugares de caminhão no chão plano e livre | — |
+| a planta | nas 76 minas: o talude desabado em 26,3% das cavas, o matacão na moega em 44,7%, o minério em 131 de 440 faces (29,8%) e 39 pilhas de minério, o silo de expedição em 19,7%; 222 caminhões (2,92 por mina; de 2 a 4 na pequena, de 4 a 6 na grande; a revisão de 18/10/2026: eram 166, com 1 só em metade das pequenas), 2 tombados | o desabado ~30%, o matacão ~40%, o minério em 20 a 40% das faces, o fora de estrada 2 a 6 por mina, o tombado 3% |
+| o caminho e as correias | da boca da rampa se chega andando ao fundo em 38 de 38 cavas; 152 linhas de correia sem emenda (±1 px), nenhum bloco enterrado; 102 lugares de caminhão no chão plano e livre (o mundo 11) | — |
+| as câmeras do roteiro | as 1.422 (cada câmera do `d3-mineradora` em todo marco do nome dela, nas 76 minas) no ar; com os marcos do commit `74ddf50b`, 169 de 1.312 ficavam dentro da rocha ou do chão (entre elas, as do minério nas faces e as do desmonte) | nenhuma enterrada |
 
 ## Onde quebra, e como se percebe
 - **A mina rara demais ou comum demais:** a `CHANCE` ou as folgas (a maioria dos candidatos cai no acesso e no Voronoi: os "motivos" do
@@ -101,17 +107,22 @@ minas pelo meio, o rótulo é a forma.
   com o rescale (o `lab/gera_mineradora.py`); a prévia do lab não faz o rescale (a emenda de 1 px na prévia não existe no jogo).
 - **O cubo roxo:** um estado sem modelo (rodar o `lab/gera_mineradora.py`, que confere os blockstates, os modelos e as texturas).
 - **A cava sem saída:** o `PlantaDaMineradoraTest.daBocaDaRampaSeChegaAndandoAoFundo` anda da boca da rampa até o meio do fundo.
+- **A foto de dentro da rocha:** a câmera do dev fica do lado da FRENTE do marco (`PlantaDaMineradora.Marco`: o lado aberto; o pátio
+  para o lado da cidade, as paredes da cava para dentro dela). O `PlantaDaMineradoraTest.asCamerasDoRoteiroFicamNoAr` põe cada câmera do
+  roteiro em todo marco do nome dela e confere o pé acima do chão, das obras, das correias e dos cavaletes (a revisão de 18/10/2026: a
+  câmera do minério ficava atrás da face e a da correia olhava ao longo da linha).
 
 ## O que conferir antes de mexer
 - Os testes: `MineradorasTest` (a fração, o λ, a franja, as folgas, a ordem, o resto igual, a reserva e o contrato, os canais),
   `PlantaDaMineradoraTest` (o acesso, o caminho a pé, as correias, as obras livres, os caminhões no plano, a cerca sem vala, as
-  frequências, os materiais) e
+  frequências, os materiais, as câmeras do roteiro no ar) e
   `PreviaDaMineradoraTest` (`mina_cima_pequena.png`, `mina_3_4_pequena.png` e os da grande, na pasta da DEVILSDEN_PREVIAS ou em
   `java.io.tmpdir/devilsden-previas-mina`).
 - A prévia dos blocos: `python lab/gera_mineradora.py` (gera, confere e desenha `mina_blocos_3_4.png`).
-- No jogo: `/dd mineradora ir CENA INDICE VISTA DIST ALT` (a cena inteiro, portaria, cava, rampa, britador, pilhas, correia, minerio,
-  caminhao, desabado, desmonte, estacionamento ou silo), `/dd mineradora contar RAIO`; o roteiro `mods/dev/roteiros/d3-mineradora.txt` (o mundo
-  novo `teste_d3_1m`). Uma mina sem o desabado, o minério ou o silo diz "não tem" e a foto repete a anterior.
+- No jogo: `/dd mineradora ir CENA INDICE VISTA DIST ALT` (a cena inteiro, pequena, grande, portaria, cava, rampa, britador, moega,
+  pilhas, correia, minerio, caminhao, desabado, desmonte, estacionamento, silo ou oficina; o INDICE conta só as minas que TÊM a cena, da
+  mais perto para a mais longe: a foto do desabado, do silo e do minério sempre prova), `/dd mineradora contar RAIO`; o roteiro
+  `mods/dev/roteiros/d3-mineradora.txt` (o mundo novo `teste_d3_1m`).
 - Os números (as chances, os tamanhos, as folgas) são proposta do agente, para o dono revisar pelas fotos.
 
 Vizinhos: [[17-o-lixo-e-o-aterro]] (o molde do sítio) · [[18-a-energia]] (o nível 6) · [[15-a-industria]] (o Material e a Colocada) ·

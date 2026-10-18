@@ -1,28 +1,76 @@
 {
   "variants": {
-    "camadas=1": {
+    "camadas=1,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_1"
     },
-    "camadas=2": {
+    "camadas=2,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_2"
     },
-    "camadas=3": {
+    "camadas=3,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_3"
     },
-    "camadas=4": {
+    "camadas=4,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_4"
     },
-    "camadas=5": {
+    "camadas=5,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_5"
     },
-    "camadas=6": {
+    "camadas=6,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_6"
     },
-    "camadas=7": {
+    "camadas=7,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra_camadas_7"
     },
-    "camadas=8": {
+    "camadas=8,rocha=0": {
       "model": "devilsden_ruinas:block/po_de_pedra"
+    },
+    "camadas=1,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_1"
+    },
+    "camadas=2,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_2"
+    },
+    "camadas=3,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_3"
+    },
+    "camadas=4,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_4"
+    },
+    "camadas=5,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_5"
+    },
+    "camadas=6,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_6"
+    },
+    "camadas=7,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto_camadas_7"
+    },
+    "camadas=8,rocha=1": {
+      "model": "devilsden_ruinas:block/po_de_pedra_basalto"
+    },
+    "camadas=1,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_1"
+    },
+    "camadas=2,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_2"
+    },
+    "camadas=3,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_3"
+    },
+    "camadas=4,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_4"
+    },
+    "camadas=5,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_5"
+    },
+    "camadas=6,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_6"
+    },
+    "camadas=7,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario_camadas_7"
+    },
+    "camadas=8,rocha=2": {
+      "model": "devilsden_ruinas:block/po_de_pedra_calcario"
     }
   }
 }

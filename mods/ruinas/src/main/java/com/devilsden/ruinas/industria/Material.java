@@ -68,8 +68,8 @@ public enum Material {
 	VIGA_DIAGONAL(Jeito.VIRADO, false), PONTA_DA_TORRE(Jeito.SIMPLES, false),
 	// ---- a divisa da decoração parte 3 (a onda 1, 18/10/2026): as entradas novas da frente 1M; nenhuma outra frente mexe neste bloco ----
 	/**
-	 * A MINERADORA (a decoração parte 3, a frente 1M, 18/10/2026; no fim do enum: o código das células de antes não muda): a rocha da cava
-	 * (o extra: 0 o granito, 1 o basalto, 2 o calcário), o rachão, o pó de pedra, o minério de ferro empobrecido do dono, o volante do
+	 * A MINERADORA (a decoração parte 3, a frente 1M, 18/10/2026; no fim do enum: o código das células de antes não muda): a rocha da cava,
+	 * o rachão e o pó de pedra (o extra: 0 o granito, 1 o basalto, 2 o calcário), o minério de ferro empobrecido do dono, o volante do
 	 * britador (virado: o dir é para onde a face de fora olha; o extra, a parte de 0 a 3) e o trecho de correia plano (virado: o dir dá o
 	 * eixo; o extra, o estado: 0 a inteira, 1 o esqueleto, 2 a rasgada, 3 com a brita, 4 no chão). Os blocos do jogo são os do
 	 * BlocosDaMineradora (ObrasDaIndustria.estado).

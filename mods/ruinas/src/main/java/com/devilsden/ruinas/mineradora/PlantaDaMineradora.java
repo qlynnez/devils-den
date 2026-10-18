@@ -153,7 +153,13 @@ public final class PlantaDaMineradora {
 	public record Cavalete(int x, int z, int y1) {
 	}
 
-	/** Um marco para a câmera do dev: o nome (a cena), o ponto {x, z}, o y e o rumo para olhar. */
+	/**
+	 * Um marco para a câmera do dev: o nome (a cena), o ponto {x, z}, o y e a FRENTE (o yaw do lado aberto do marco: o /dd mineradora ir põe a
+	 * câmera para lá na vista "frente" e olha de volta para o marco; na vista "cima", é o yaw da tela). As frentes: o meio, o britador, as
+	 * pilhas, a correia e a cava para o lado da cidade; a portaria, a moega, o silo e o estacionamento para o fundo (o pátio); a oficina para
+	 * o portão; a rampa, as faces com o minério e o desabado para dentro da cava (a câmera fica no ar, nunca dentro da rocha: o
+	 * PlantaDaMineradoraTest.asCamerasDoRoteiroFicamNoAr).
+	 */
 	public record Marco(String nome, double x, double z, double y, float rumo) {
 	}
 
@@ -273,7 +279,8 @@ public final class PlantaDaMineradora {
 		this.matacaoNaMoega = povoados.dado(semente, 0, C_OBRAS) < 0.4;
 		this.silo = povoados.dado(semente, 1, C_OBRAS) < 0.25;
 		this.obras(povoados, semente);
-		this.vagas = s.grande() ? 2 + (int) (povoados.dado(semente, 0, C_CAMINHAO) * 2) : 1 + (int) (povoados.dado(semente, 0, C_CAMINHAO) * 2);
+		// a linha de estacionamento: as 2 vagas da pequena cheias; 2 ou 3 das 4 da grande (o fora de estrada de 2 a 6 por mina, a lista 3.7)
+		this.vagas = s.grande() ? 2 + (int) (povoados.dado(semente, 0, C_CAMINHAO) * 2) : 2;
 		this.lugares(povoados, semente, fundo);
 		this.forma = (s.grande() ? "grande" : "pequena") + "_" + this.n + "_bancadas_" + (this.encosta() ? "encosta" : "poco") + "_"
 				+ Mineradoras.nomeDaRocha(s.rocha());
@@ -995,8 +1002,7 @@ public final class PlantaDaMineradora {
 		int meio = this.w / 2;
 		this.obras.add(this.colocar(DesenhosDaMineradora.guarita(so, e), meio + 5, 1, this.h));
 		this.obras.add(this.colocar(DesenhosDaMineradora.cancela(so, e), meio - 4, 4, this.h));
-		this.obras.add(this.colocar(DesenhosDaMineradora.britador(so, e, this.matacaoNaMoega, this.sitio.rocha(), this.sitio.grande()), this.bu0,
-				V_DO_BRITADOR, this.h));
+		this.obras.add(this.colocar(DesenhosDaMineradora.britador(so, e, this.matacaoNaMoega, this.sitio.rocha()), this.bu0, V_DO_BRITADOR, this.h));
 		if (this.silo) {
 			this.obras.add(this.colocar(DesenhosDaMineradora.silo(so, e), this.qu + U_DO_SILO, V_DO_SILO, this.h));
 		}
@@ -1008,9 +1014,10 @@ public final class PlantaDaMineradora {
 
 	// ============================================================================================ os caminhões e os marcos
 	/**
-	 * Os LUGARES dos caminhões fora de estrada (o NaMineradora do mod Carros): a linha de estacionamento de frente para a leira (1 ou 2 na
-	 * pequena, 2 ou 3 na grande; parado 55%, carregado 30%, sem um pneu 15%), na grande o do fundo da cava (carregado) e o da oficina (nos
-	 * cavaletes), e o tombado na leira da beira da cava em 3% das minas; o número da frota de 1 a 99, um por caminhão, sem repetir na mina.
+	 * Os LUGARES dos caminhões fora de estrada (o NaMineradora do mod Carros): a linha de estacionamento de frente para a leira (2 na pequena,
+	 * 2 ou 3 na grande; parado 55%, carregado 30%, sem um pneu 15%), o do fundo da cava (carregado: na grande sempre, na pequena em 35%), na
+	 * grande o da oficina (nos cavaletes), e o tombado na leira da beira da cava em 3% das minas: de 2 a 6 por mina; o número da frota de 1 a
+	 * 99, um por caminhão, sem repetir na mina.
 	 */
 	private void lugares(Povoados povoados, long semente, int fundo) {
 		List<double[]> pontos = new ArrayList<>();
@@ -1021,11 +1028,13 @@ public final class PlantaDaMineradora {
 			pontos.add(new double[] {U_DA_PRIMEIRA_VAGA + VAGA * i + VAGA / 2.0, 9.0, 0, -1, this.h + 1});
 			cenas.add(c);
 		}
-		if (this.sitio.grande()) {
+		if (this.sitio.grande() || povoados.dado(semente, 51, C_CAMINHAO) < 0.35) {
 			double u = (this.cu0 + this.cu1) / 2.0 + 0.5;
 			double v = this.cv1 - this.n * this.p - 18.5;
 			pontos.add(new double[] {u, v, 1, 0, fundo + 1});
 			cenas.add(Cena.CARREGADO);
+		}
+		if (this.sitio.grande()) {
 			pontos.add(new double[] {5 + 6.0, 18 + 9.0, 0, 1, this.h + 1});
 			cenas.add(Cena.NA_OFICINA);
 		}
@@ -1048,43 +1057,59 @@ public final class PlantaDaMineradora {
 	}
 
 	private void marcos(int fundo) {
+		// a frente de cada marco é o lado aberto (Marco): o lado da cidade (−v) no pátio; para dentro da cava nas paredes dela
+		float paraFora = this.yaw(0, -1);
 		float paraDentro = this.yaw(0, 1);
+		double[][] paraDentroDaCava = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}};
 		double[] c = this.mundo(this.w / 2.0, this.d / 2.0);
-		this.marcos.add(new Marco("inteiro", c[0], c[1], this.h, paraDentro));
+		this.marcos.add(new Marco("inteiro", c[0], c[1], this.h, paraFora));
+		// o mesmo meio pelo tamanho (o roteiro pede a grande ou a pequena mais perto) e a oficina da grande, vista pelo portão (+u)
+		this.marcos.add(new Marco(this.sitio.grande() ? "grande" : "pequena", c[0], c[1], this.h, paraFora));
+		if (this.sitio.grande()) {
+			double[] of = this.mundo(5 + 6.0, 18 + 10.0);
+			this.marcos.add(new Marco("oficina", of[0], of[1], this.h + 4, this.yaw(1, 0)));
+		}
+		// a portaria vista do pátio (o chão de fora pode subir: a câmera de fora entrava no morro)
 		double[] po = this.mundo(this.w / 2.0 + 0.5, 2.5);
 		this.marcos.add(new Marco("portaria", po[0], po[1], this.h + 1, paraDentro));
 		double[] cv = this.mundo((this.cu0 + this.cu1 + 1) / 2.0, (this.cv0 + this.cv1 + 1) / 2.0);
-		this.marcos.add(new Marco("cava", cv[0], cv[1], fundo + 1, paraDentro));
+		this.marcos.add(new Marco("cava", cv[0], cv[1], fundo + 1, paraFora));
 		int tm = this.tMax / 2;
 		double ur = this.sentido > 0 ? this.cu0 + this.centroDaRampa(tm) : this.cu1 + 1 - this.centroDaRampa(tm);
 		double[] ra = this.mundo(ur, this.cv0 + tm + 0.5);
-		this.marcos.add(new Marco("rampa", ra[0], ra[1], this.alturaDaRampa(tm) + 1, paraDentro));
+		this.marcos.add(new Marco("rampa", ra[0], ra[1], this.alturaDaRampa(tm) + 1, this.yaw(this.sentido, 0)));
 		double[] br = this.mundo(this.qu + 0.5, this.qv - 3.5);
-		this.marcos.add(new Marco("britador", br[0], br[1], this.h + 3, paraDentro));
+		this.marcos.add(new Marco("britador", br[0], br[1], this.h + 3, paraFora));
+		// a moega, vista de trás (do deck, por onde o caminhão encostava de ré)
+		double[] mo = this.mundo(this.qu + 0.5, V_DO_BRITADOR + V_DO_DECK + 1.5);
+		this.marcos.add(new Marco("moega", mo[0], mo[1], this.h + ALTURA_DO_DECK + 1, paraDentro));
 		for (int i = 0; i < this.pilhas.size(); i++) {
 			Pilha pl = this.pilhas.get(i);
 			double[] m = this.mundo(pl.u(), pl.v());
-			this.marcos.add(new Marco(pl.base() < this.h ? "desmonte" : "pilhas", m[0], m[1], pl.base() + pl.altura() / 2, paraDentro));
+			this.marcos.add(new Marco(pl.base() < this.h ? "desmonte" : "pilhas", m[0], m[1], pl.base() + pl.altura() / 2, paraFora));
 			if (pl.monte() == Monte.MINERIO) {
-				this.marcos.add(new Marco("minerio", m[0], m[1], pl.base() + pl.altura() / 2, paraDentro));
+				this.marcos.add(new Marco("minerio", m[0], m[1], pl.base() + pl.altura() / 2, paraFora));
 			}
 			if (pl.daCorreia()) {
 				double um = (this.qu + 0.5 + pl.u()) / 2;
 				double[] mc = this.mundo(um, this.qv + 0.5);
-				this.marcos.add(new Marco("correia", mc[0], mc[1], this.h + 1 + Math.abs(um - this.qu) * SUBIDA_DA_CORREIA, this.yaw(0, 1)));
+				this.marcos.add(new Marco("correia", mc[0], mc[1], this.h + 1 + Math.abs(um - this.qu) * SUBIDA_DA_CORREIA, paraFora));
 			}
 		}
+		// o minério nas faces: o meio da face (na parede da rampa, depois do fim dela: a rampa corta as faces daquela parede)
+		int ladoDaRampa = this.sentido > 0 ? 3 : 1;
 		for (int j = 0; j < this.n; j++) {
 			for (int lado = 0; lado < 4; lado++) {
 				if (!this.minerioNaFace[j][lado]) {
 					continue;
 				}
 				int e = j * this.p;
-				double[][] meios = {{(this.cu0 + this.cu1 + 1) / 2.0, this.cv0 + e + 0.5}, {this.cu1 - e + 0.5, (this.cv0 + this.cv1 + 1) / 2.0},
-						{(this.cu0 + this.cu1 + 1) / 2.0, this.cv1 - e + 0.5}, {this.cu0 + e + 0.5, (this.cv0 + this.cv1 + 1) / 2.0}};
-				double[][] olhar = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+				double vDoLado = lado == ladoDaRampa ? this.cv1 - this.n * this.p - 5.5 : (this.cv0 + this.cv1 + 1) / 2.0;
+				double[][] meios = {{(this.cu0 + this.cu1 + 1) / 2.0, this.cv0 + e + 0.5}, {this.cu1 - e + 0.5, vDoLado},
+						{(this.cu0 + this.cu1 + 1) / 2.0, this.cv1 - e + 0.5}, {this.cu0 + e + 0.5, vDoLado}};
 				double[] m = this.mundo(meios[lado][0], meios[lado][1]);
-				this.marcos.add(new Marco("minerio", m[0], m[1], this.h - j * this.a - this.a / 2.0, this.yaw(olhar[lado][0], olhar[lado][1])));
+				this.marcos.add(new Marco("minerio", m[0], m[1], this.h - j * this.a - this.a / 2.0, this.yaw(paraDentroDaCava[lado][0],
+						paraDentroDaCava[lado][1])));
 			}
 		}
 		if (this.desJ >= 0) {
@@ -1093,7 +1118,8 @@ public final class PlantaDaMineradora {
 			double[][] meios = {{this.cu0 + meioDes + 0.5, this.cv0 + e + 0.5}, {this.cu1 - e + 0.5, this.cv0 + meioDes + 0.5},
 					{this.cu0 + meioDes + 0.5, this.cv1 - e + 0.5}, {this.cu0 + e + 0.5, this.cv0 + meioDes + 0.5}};
 			double[] m = this.mundo(meios[this.desLado][0], meios[this.desLado][1]);
-			this.marcos.add(new Marco("desabado", m[0], m[1], this.h - this.desJ * this.a, paraDentro));
+			this.marcos.add(new Marco("desabado", m[0], m[1], this.h - this.desJ * this.a, this.yaw(paraDentroDaCava[this.desLado][0],
+					paraDentroDaCava[this.desLado][1])));
 		}
 		for (LugarDoCaminhao l : this.lugares) {
 			this.marcos.add(new Marco("caminhao", l.x(), l.z(), l.y(), l.rumo()));

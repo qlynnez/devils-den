@@ -75,11 +75,12 @@ public final class ObrasDaMineradora {
 		return fez;
 	}
 
+	/** O bloco da pilha: o pó de pedra e o rachão na cor da rocha da mina; a brita é o cascalho das Ruínas; o minério, o do dono. */
 	private static BlockState pilha(Monte m, int rocha) {
 		return switch (m) {
 			case BRITA -> BlocosRuinas.CASCALHO.defaultBlockState();
-			case PO_DE_PEDRA -> BlocosDaMineradora.PO_DE_PEDRA.defaultBlockState();
-			case RACHAO -> BlocosDaMineradora.RACHAO.defaultBlockState();
+			case PO_DE_PEDRA -> PedraDaMina.naRocha(BlocosDaMineradora.PO_DE_PEDRA, rocha);
+			case RACHAO -> PedraDaMina.naRocha(BlocosDaMineradora.RACHAO, rocha);
 			case MINERIO -> BlocosDaMineradora.MINERIO_DE_FERRO_EMPOBRECIDO.defaultBlockState();
 		};
 	}
@@ -139,12 +140,14 @@ public final class ObrasDaMineradora {
 		}
 		double r = povo.dado(x, z, PlantaDaMineradora.R_RACHADO);
 		double mancha = ObrasDaIndustria.ruido(povo, x, z, 6, PlantaDaMineradora.R_PATIO);
+		BlockState po = PedraDaMina.naRocha(BlocosDaMineradora.PO_DE_PEDRA, rochaDaMina);
+		BlockState rachao = PedraDaMina.naRocha(BlocosDaMineradora.RACHAO, rochaDaMina);
 		BlockState novo = switch (c) {
 			case ACESSO -> (r < 0.3 ? BlocosRuinas.ASFALTO_RACHADO : mancha < 0.12 ? Blocks.GRAVEL : BlocosRuinas.ASFALTO).defaultBlockState();
 			case PISTA -> (mancha < 0.4 ? Blocks.GRAVEL : r < 0.5 ? BlocosRuinas.ASFALTO_RACHADO : BlocosRuinas.ASFALTO).defaultBlockState();
 			case PATIO, CERCA, ESTACIONAMENTO -> mancha < 0.25 ? topo
-					: (mancha < 0.55 ? Blocks.GRAVEL : mancha < 0.75 ? Blocks.COARSE_DIRT : BlocosDaMineradora.PO_DE_PEDRA).defaultBlockState();
-			case ESTRADA -> (r < 0.06 ? BlocosDaMineradora.RACHAO : Blocks.GRAVEL).defaultBlockState();
+					: mancha < 0.55 ? Blocks.GRAVEL.defaultBlockState() : mancha < 0.75 ? Blocks.COARSE_DIRT.defaultBlockState() : po;
+			case ESTRADA -> r < 0.06 ? rachao : Blocks.GRAVEL.defaultBlockState();
 			case DECK -> BlocosRuinas.CONCRETO.defaultBlockState();
 			case RAMPA_DO_DECK, RAMPA -> Blocks.GRAVEL.defaultBlockState();
 			case PILHA -> pl != null ? pilha((Monte) pl[0], rochaDaMina) : topo;
@@ -170,7 +173,7 @@ public final class ObrasDaMineradora {
 		}
 		int leira = p.leira(x, z, povo);
 		for (int y = alvo + 1; y <= alvo + leira; y++) {
-			level.setBlock(pos.set(x, y, z), (povo.dado(x, y, z) < 0.3 ? BlocosDaMineradora.RACHAO : Blocks.GRAVEL).defaultBlockState(), 2);
+			level.setBlock(pos.set(x, y, z), povo.dado(x, y, z) < 0.3 ? rachao : Blocks.GRAVEL.defaultBlockState(), 2);
 		}
 		if (leira == 0 && p.matacao(x, z, povo)) {
 			level.setBlock(pos.set(x, alvo + 1, z), rocha, 2);
@@ -186,7 +189,8 @@ public final class ObrasDaMineradora {
 	/** O topo da coluna da cava: o desabado (o rachão e o entulho), a bacia (o lodo seco), a pilha de desmonte, ou a rocha com o pó e o cascalho. */
 	private static BlockState topoDaCava(PlantaDaMineradora p, Povoados povo, int x, int z, double r, BlockState rocha, int rochaDaMina) {
 		if (p.desabado(x, z)) {
-			return (r < 0.55 ? BlocosDaMineradora.RACHAO : r < 0.8 ? BlocosRuinas.ENTULHO : Blocks.COARSE_DIRT).defaultBlockState();
+			return r < 0.55 ? PedraDaMina.naRocha(BlocosDaMineradora.RACHAO, rochaDaMina)
+					: (r < 0.8 ? BlocosRuinas.ENTULHO : Blocks.COARSE_DIRT).defaultBlockState();
 		}
 		if (p.bacia(x, z)) {
 			return BlocosDoAterroSanitario.LODO_SECO.defaultBlockState();
@@ -196,7 +200,7 @@ public final class ObrasDaMineradora {
 			return pilha(m, rochaDaMina);
 		}
 		double s = ObrasDaIndustria.ruido(povo, x, z, 5, PlantaDaMineradora.R_CAVA);
-		return s < 0.62 ? rocha : (s < 0.82 ? BlocosDaMineradora.PO_DE_PEDRA : Blocks.GRAVEL).defaultBlockState();
+		return s < 0.62 ? rocha : s < 0.82 ? PedraDaMina.naRocha(BlocosDaMineradora.PO_DE_PEDRA, rochaDaMina) : Blocks.GRAVEL.defaultBlockState();
 	}
 
 	/** O alambrado na coluna da cerca: o mourão de 2 ou o painel de 2 (o de cima some nos rasgos), com os buracos pelo ruído (o do aterro). */
