@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_bebe_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_roda_gasto",
+    "d3f_roda": "devilsden_decoracao:block/d3f_roda_gasto",
+    "d3f_carrinho_tubo": "devilsden_decoracao:block/d3f_carrinho_tubo_gasto",
+    "d3f_cesta": "devilsden_decoracao:block/d3f_cesta_gasto",
+    "d3f_carrinho_vinho": "devilsden_decoracao:block/d3f_carrinho_vinho_gasto",
+    "d3f_carrinho_dentro": "devilsden_decoracao:block/d3f_carrinho_dentro_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

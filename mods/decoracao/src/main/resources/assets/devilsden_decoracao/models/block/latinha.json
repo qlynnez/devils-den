@@ -1,75 +1,143 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "devilsden_decoracao:block/d3f_provisorio",
-    "d3f_provisorio": "devilsden_decoracao:block/d3f_provisorio"
+    "particle": "devilsden_decoracao:block/d3f_lata_vermelha",
+    "d3f_lata_vermelha": "devilsden_decoracao:block/d3f_lata_vermelha"
   },
   "elements": [
     {
       "from": [
-        3,
-        0,
-        3
+        6.5,
+        0.44999999999999996,
+        5.25
       ],
       "to": [
-        13,
-        2,
-        13
+        9.5,
+        2.55,
+        10.75
       ],
       "faces": {
         "north": {
           "uv": [
-            3,
-            14,
-            13,
-            16.0
+            12,
+            8,
+            15,
+            11
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
         },
         "south": {
           "uv": [
-            3,
-            14,
-            13,
-            16.0
+            12,
+            12,
+            15,
+            15
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
         },
         "east": {
           "uv": [
-            3,
-            14,
-            13,
-            16.0
+            0,
+            0,
+            6,
+            3
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
         },
         "west": {
           "uv": [
-            3,
-            14,
-            13,
-            16.0
+            0,
+            0,
+            6,
+            3
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
         },
         "up": {
           "uv": [
-            3,
-            3,
-            13,
-            13
+            8,
+            0,
+            11,
+            6
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
         },
         "down": {
           "uv": [
-            3,
-            3,
-            13,
-            13
+            8,
+            0,
+            11,
+            6
           ],
-          "texture": "#d3f_provisorio"
+          "texture": "#d3f_lata_vermelha"
+        }
+      }
+    },
+    {
+      "from": [
+        6.95,
+        0,
+        5.35
+      ],
+      "to": [
+        9.05,
+        3,
+        10.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            15,
+            11
+          ],
+          "texture": "#d3f_lata_vermelha"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#d3f_lata_vermelha"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_vermelha"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_vermelha"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_vermelha"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_vermelha"
         }
       }
     }

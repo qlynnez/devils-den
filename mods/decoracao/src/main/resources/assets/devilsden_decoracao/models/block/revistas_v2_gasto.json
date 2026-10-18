@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/revistas_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_revista_miolo_gasto",
+    "d3f_revista_miolo": "devilsden_decoracao:block/d3f_revista_miolo_gasto",
+    "d3f_revista_vermelha": "devilsden_decoracao:block/d3f_revista_vermelha_gasto"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/jornal_no_chao",
+  "textures": {
+    "jornal": "devilsden_decoracao:block/d3f_jornal_rolo_2"
+  }
+}

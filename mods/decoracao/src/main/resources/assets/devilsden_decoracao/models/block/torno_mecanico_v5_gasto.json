@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/torno_mecanico_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_torno_verde_gasto",
+    "d3f_torno_verde": "devilsden_decoracao:block/d3f_torno_verde_gasto",
+    "d3f_ferro_nu": "devilsden_decoracao:block/d3f_ferro_nu_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3f_cavaco": "devilsden_decoracao:block/d3f_cavaco_gasto"
+  }
+}

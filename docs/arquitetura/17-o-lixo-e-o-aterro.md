@@ -1,6 +1,6 @@
 ---
 title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
-atualizado: 17/10/2026
+atualizado: 18/10/2026
 cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo
 ---
 
@@ -66,6 +66,14 @@ medidos têm a data.
   plataforma, quando a 1V o puser). Conferido na integração da onda 1 (17/10/2026): as manchas saem do `Carga.manchasPerto` de verdade da
   1V (as do veículo do chunk vizinho também) e a frente de trabalho desvia das células do `Estacionar.veiculosDoChunk`; o `NoAterroSanitario`
   ficou fora da 1V (o corte do plano), então ainda não há caminhão no aterro.
+- **Os miúdos de verdade** (a decoração parte 3, a frente 1F, 18/10/2026; o pedido do dono: "que não sejam meros pixels"; como funciona em
+  [[14-a-decoracao]], "A decoração de fora da parte 3"): as mesmas colunas, a divisão nova do canal 1 (a sacola 11, o jornal no chão 5, o
+  enrolado 2, as revistas 1, a pilha de jornais 0,5, a PET 4, as garrafas 3, a LATINHA 2,5, as latas 1, os cacos 2; o preto em 26%) e dos
+  focos (a latinha, o enrolado e as revistas na lixeira; a pilha amarrada e a latinha na caçamba); a variante desenhada de cada miúdo pela
+  posição (o canal 20: a PET deitada, de pé, amassada, sem a tampa, o grupo; a latinha deitada, de pé, amassada, pisada); os JORNAIS NA
+  PORTA (os rolos empilhados na calçada da frente do portão de 5% das casas e dos sobrados: medido 4,4%, o canal 23; 2, 3 ou 4
+  rolos, gastos ou não, pelo canal 24) e o CARRINHO DE BEBÊ
+  vazio, raríssimo (2 em 1 milhão de colunas de calçada, ~0,06 por cidade: os canais 21 e 22). Os canais 25 a 39 ficam de reserva.
 
 ### O aterro sanitário (Ruínas: o pacote `residuos`)
 - **O dado real e a raridade** (a crítica, ponto 9; o padrão da pergunta 7 ao dono): o SNIS-RS 2020 dá 1 aterro sanitário para cada 7,0

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/jornal_no_chao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_jornal_rolo_2_gasto",
+    "d3f_jornal_rolo_2": "devilsden_decoracao:block/d3f_jornal_rolo_2_gasto"
+  }
+}

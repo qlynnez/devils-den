@@ -1,0 +1,376 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_lata_laranja",
+    "d3f_lata_laranja": "devilsden_decoracao:block/d3f_lata_laranja"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0.44999999999999996,
+        5.25
+      ],
+      "to": [
+        9.5,
+        2.55,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            15,
+            11
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            13.45,
+            9.5,
+            15.55
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6.95,
+        0,
+        5.35
+      ],
+      "to": [
+        9.05,
+        3,
+        6.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            15,
+            11
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "south": {
+          "uv": [
+            6.95,
+            13,
+            9.05,
+            16.0
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0.44999999999999996,
+        9.0
+      ],
+      "to": [
+        9.5,
+        2.55,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            13.45,
+            9.5,
+            15.55
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_laranja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6.95,
+        0,
+        9.1
+      ],
+      "to": [
+        9.05,
+        3,
+        10.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.95,
+            13,
+            9.05,
+            16.0
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6,
+            3
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            11,
+            6
+          ],
+          "texture": "#d3f_lata_laranja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7.0,
+        0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        1.6,
+        9.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "up": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#d3f_lata_laranja"
+        },
+        "down": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#d3f_lata_laranja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

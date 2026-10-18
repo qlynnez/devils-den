@@ -25,7 +25,7 @@ public final class Fontes {
 			new com.devilsden.dev.variedade.fontes.Mineradora(), // "mineradora": as minas, a rara de longe, com o teto do aterro (1M, 18/10/2026)
 			new com.devilsden.dev.variedade.fontes.Cidade3(), // "cidade3" (1R): os hidrantes e os orelhões da rua (o metrô e o terminal não se veem da rua; o kit da vila é a família kit_da_vila)
 			new com.devilsden.dev.variedade.fontes.Veiculos3(), // "veiculos3" (1C): a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
-			vazia("decoracao3_fora"), // 1F: os interiores das bases, a usinagem, o metrô, os miúdos de verdade, o carrinho de bebê
+			new com.devilsden.dev.variedade.fontes.DecoracaoDeFora(), // "decoracao3_fora" (1F, 18/10/2026): os miúdos de verdade, os jornais na porta, o carrinho, as bases, o metrô
 			vazia("decoracao3_dentro")); // 1D: o aeroporto, o mercado, os estados aberto e quebrado, as pendências da parte 2, o berço
 
 	private Fontes() {

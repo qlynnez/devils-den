@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_bebe",
+  "textures": {
+    "d3f_carrinho_azul": "devilsden_decoracao:block/d3f_carrinho_vinho"
+  }
+}
