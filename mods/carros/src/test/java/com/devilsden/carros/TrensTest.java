@@ -139,7 +139,8 @@ class TrensTest {
 		// variação; a crítica do plano, ponto 2): depois do CACA, só os tipos da atualização de variação, na ordem do plano §9.2
 		boolean militares = false;
 		int fim = TipoDeCarro.CACA.ordinal() + 1;
-		assertEquals(MilitaresTest.DA_VARIACAO_NO_FIM, List.of(todos).subList(fim, todos.length), "depois do CACA, só os da variação");
+		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): depois do CACA, só os tipos da variação e os da parte 3, nesta ordem
+		assertEquals(MilitaresTest.depoisDoCaca(), List.of(todos).subList(fim, todos.length), "depois do CACA, só os da variação e os da parte 3");
 		for (int i = deAntes; i < fim; i++) {
 			TipoDeCarro.Categoria c = todos[i].categoria;
 			militares |= c == TipoDeCarro.Categoria.MILITAR;

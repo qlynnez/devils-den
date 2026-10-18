@@ -55,7 +55,8 @@ class MilitaresTest {
 		TipoDeCarro[] todos = TipoDeCarro.values();
 		// ⛑ 17/10/2026 (a atualização de variação; a crítica do plano, ponto 2): o CACA era o último do enum; agora, depois dele, só os tipos da
 		// atualização de variação, na ordem do plano §9.2 (DA_VARIACAO_NO_FIM: o caminhão de lixo); os militares continuam juntos, nesta ordem
-		assertEquals(DA_VARIACAO_NO_FIM, List.of(todos).subList(TipoDeCarro.CACA.ordinal() + 1, todos.length), "depois do CACA");
+		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C; o plano-onda1 §2.2): depois do CACA, só os tipos da variação e os da parte 3, nesta ordem
+		assertEquals(depoisDoCaca(), List.of(todos).subList(TipoDeCarro.CACA.ordinal() + 1, todos.length), "depois do CACA");
 		assertEquals(Militares.TIPOS, List.of(todos).subList(TipoDeCarro.JIPE.ordinal(), TipoDeCarro.CACA.ordinal() + 1), "os militares juntos e em ordem");
 		// o sorteio da rua nunca dá um militar
 		for (Mistura.Lugar l : Mistura.Lugar.values()) {
@@ -83,6 +84,21 @@ class MilitaresTest {
 	 */
 	static final List<TipoDeCarro> DA_VARIACAO_NO_FIM = List.of(TipoDeCarro.CAMINHAO_DE_LIXO);
 
+	/**
+	 * Os tipos da DECORAÇÃO PARTE 3 (18/10/2026, a frente 1C; o plano-onda1 §2.2): no fim do enum, depois dos da variação, MAQUINA (fora da
+	 * rua: a Mistura nunca os dá), a moto da polícia, o patinete e o caminhão fora de estrada; e as duas metades do carro partido (PECA), depois
+	 * das peças da variação e antes do JIPE. Ficam fora da impressão digital, como os da variação (nenhum sorteio da rua os dá).
+	 */
+	static final List<TipoDeCarro> DA_PARTE_3_NO_FIM = List.of(TipoDeCarro.MOTO_DA_POLICIA, TipoDeCarro.PATINETE, TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA);
+	static final List<TipoDeCarro> PECAS_DA_PARTE_3 = List.of(TipoDeCarro.PECA_METADE_DIANTEIRA, TipoDeCarro.PECA_METADE_TRASEIRA);
+
+	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3. */
+	static List<TipoDeCarro> depoisDoCaca() {
+		List<TipoDeCarro> l = new ArrayList<>(DA_VARIACAO_NO_FIM);
+		l.addAll(DA_PARTE_3_NO_FIM);
+		return l;
+	}
+
 	@Test
 	void osSorteiosDosCarrosDeHojeNaoMudam() {
 		long h = 1125899906842597L;
@@ -90,7 +106,9 @@ class MilitaresTest {
 			// ⛑ 16/10/2026 (as peças soltas dos carros): os tipos novos das peças (JuntoDosCarros.TIPOS, antes dos militares) ficam de fora,
 			// como os militares: nenhum sorteio da rua os dá, e os de antes não mudam de nome, de categoria nem de ordem (o número é o mesmo)
 			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo também (DA_VARIACAO_NO_FIM; as peças novas estão no TIPOS)
-			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t)) {
+			// ⛑ 18/10/2026 (a decoração parte 3): os da parte 3 também (DA_PARTE_3_NO_FIM e as metades do carro partido, PECAS_DA_PARTE_3)
+			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t) || DA_PARTE_3_NO_FIM.contains(t)
+					|| PECAS_DA_PARTE_3.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();

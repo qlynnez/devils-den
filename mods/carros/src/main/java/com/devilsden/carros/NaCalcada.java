@@ -246,6 +246,7 @@ public final class NaCalcada {
 	/** Esquece os bairros guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
 	static void esquecer() {
 		BAIRROS.clear();
+		DA_PARTE_3.clear();
 	}
 
 	/**
@@ -430,5 +431,169 @@ public final class NaCalcada {
 			}
 		}
 		return new double[] {s0, s1};
+	}
+
+	// ===================================================================== a decoração parte 3 (18/10/2026, a frente 1C; o plano-onda1 §4.3)
+
+	/** O sal dos patinetes (o plano-onda1 §2.4). */
+	public static final long SAL_DO_PATINETE = 0xCA77_0051L;
+	/**
+	 * Os PATINETES da calçada da metrópole: as tentativas por bloco de rua, de cada lado (o calçamento recusa uns dois terços dos lugares, como os
+	 * das motos e das bicicletas). Proposta do agente: ~10 por metrópole, "ocasional" (a linha patinete da lista, RU 14).
+	 */
+	static final double PATINETES_POR_BLOCO = 1 / 2500.0;
+	/**
+	 * As MOTOS DA POLÍCIA da calçada da metrópole: 1 em ~150 motos da calçada (a linha moto_da_policia da lista, EM 1). A moto da calçada é uma
+	 * tentativa a cada ESPACO_METROPOLE de cada lado, um terço servem e 65% são motos: ~0,0007 por bloco de cada lado; 1/150 disso, com as três
+	 * tentativas por lugar que serve: uma tentativa a cada ~38.000 blocos de cada lado (medido: 1 em ~150). Nunca na vila.
+	 */
+	static final double MOTOS_DA_POLICIA_POR_BLOCO = 1 / 38000.0;
+	private static final Map<Long, List<Carro>> DA_PARTE_3 = new ConcurrentHashMap<>();
+
+	/**
+	 * OS VEÍCULOS DA PARTE 3 NA CALÇADA DA RUA 't' (os patinetes e as motos da polícia, só na metrópole), sorteados uma vez e guardados. Num
+	 * sorteio à parte (o SAL_DO_PATINETE e o MotosDaPolicia.SAL): a Frota da rua não muda; cada um confere os de antes (a Frota, as motos e as
+	 * bicicletas da calçada) e os novos já postos, e passa pelas mesmas travas da calçada (o poste, o mobiliário, a esquina, a laje, o monte).
+	 */
+	public static List<Carro> daParte3(Rodovias rodovias, Trecho t) {
+		if (!t.rua()) {
+			return List.of();
+		}
+		if (DA_PARTE_3.size() > 8192) {
+			DA_PARTE_3.clear();
+		}
+		List<Carro> guardados = DA_PARTE_3.get(t.semente());
+		if (guardados != null) {
+			return guardados;
+		}
+		List<Carro> novos = sortearDaParte3(rodovias, t);
+		List<Carro> antes = DA_PARTE_3.putIfAbsent(t.semente(), novos);
+		return antes != null ? antes : novos;
+	}
+
+	private static List<Carro> sortearDaParte3(Rodovias rodovias, Trecho t) {
+		Bairro b = bairro(rodovias, t);
+		if (b == null || !b.metropole()) {
+			return List.of();
+		}
+		Frota.Cidade cidade = Frota.cidade(rodovias, t);
+		List<Carro> outros = new ArrayList<>(Frota.daEstrada(rodovias, t));
+		List<Carro> novos = new ArrayList<>();
+		// os patinetes
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ SAL_DO_PATINETE));
+		int n = poisson(r, 2 * t.comprimento() * PATINETES_POR_BLOCO);
+		for (int i = 0; i < n; i++) {
+			double s = r.nextDouble() * t.comprimento();
+			int lado = r.nextBoolean() ? 1 : -1;
+			int sentido = r.nextBoolean() ? 1 : -1;
+			double giro = (r.nextDouble() * 2 - 1) * GIRO;
+			double meio = r.nextDouble();
+			Frota.Sorteio so = Frota.sorteio(r, 0, false);
+			SplittableRandom q = new SplittableRandom(Povoados.mistura(so.semente() ^ SAL_DO_PATINETE));
+			Carro c = naCalcadaDaParte3(rodovias, t, b, s, lado, sentido, giro, meio, patinete(so, cidade, q), outros);
+			if (c != null) {
+				novos.add(c);
+				outros.add(c);
+			}
+		}
+		// as motos da polícia (1 em ~150 motos da calçada)
+		SplittableRandom rm = new SplittableRandom(Povoados.mistura(t.semente() ^ MotosDaPolicia.SAL));
+		int m = poisson(rm, 2 * t.comprimento() * MOTOS_DA_POLICIA_POR_BLOCO);
+		for (int i = 0; i < m; i++) {
+			double s = rm.nextDouble() * t.comprimento();
+			int lado = rm.nextBoolean() ? 1 : -1;
+			int sentido = rm.nextBoolean() ? 1 : -1;
+			double giro = (rm.nextDouble() * 2 - 1) * GIRO;
+			double meio = rm.nextDouble();
+			Carro molde = MotosDaPolicia.moto(rm, cidade, true);
+			Carro c = naCalcadaDaParte3(rodovias, t, b, s, lado, sentido, giro, meio, molde, outros);
+			if (c != null) {
+				novos.add(c);
+				outros.add(c);
+			}
+		}
+		return List.copyOf(novos);
+	}
+
+	/** Os veículos da parte 3 da calçada cujo meio fica no retângulo (alargado do alcance da rua), das ruas que encostam nele. */
+	public static List<Carro> parte3Perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
+		List<Carro> perto = new ArrayList<>();
+		int a = TipoDeCarro.ALCANCE_DA_RUA;
+		for (Trecho t : rodovias.trechosPerto(x0, z0, x1, z1)) {
+			if (!t.rua()) {
+				continue;
+			}
+			for (Carro c : daParte3(rodovias, t)) {
+				if (c.x() >= x0 - a && c.x() <= x1 + a + 1 && c.z() >= z0 - a && c.z() <= z1 + a + 1) {
+					perto.add(c);
+				}
+			}
+		}
+		return perto;
+	}
+
+	/**
+	 * O veículo da parte 3 ('molde': o tipo, a pintura, os acessórios, as rodas e a pose na rolagem e no apoio; o lugar é daqui) na calçada do
+	 * lado 'lado' da rua 't', na estação 's' ou a 2 e a 4 blocos dela, com as travas da calçada (as mesmas das motos e das bicicletas) e sem
+	 * encostar em nenhum de 'outros'; null se nenhum lugar serve. A moto da frente da delegacia e a do bloqueio também usam esta.
+	 */
+	static Carro naCalcadaDaParte3(Rodovias rodovias, Trecho t, Bairro b, double s, int lado, int sentido, double giro, double meio, Carro molde,
+			List<Carro> outros) {
+		double de = b.margem(t.a(), t);
+		double ate = t.comprimento() - b.margem(t.b(), t);
+		if (ate <= de) {
+			return null;
+		}
+		Sinalizacao sinal = rodovias.sinalizacaoDe(t);
+		List<double[]> reservas = new ArrayList<>(sinal != null ? sinal.reservas(t) : List.of());
+		reservas.addAll(rodovias.reservasDosBloqueios(t));
+		List<PostesDeLuz.Poste> postes = PostesDeLuz.doTrecho(t, rodovias.desgaste());
+		List<Trecho> vizinhas = b.vizinhas(t);
+		Frota.Sorteio so = new Frota.Sorteio(molde.cor(), molde.cor2(), molde.ferrugem(), molde.vidro(), molde.rodas(), molde.portaAberta(),
+				molde.portaFaltando(), molde.extras(), false, 0, molde.semente());
+		float[] pose = {molde.rolagem(), molde.apoio().ordinal()};
+		Onde l = new Onde(t, lado, sentido, giro, meio, de, ate);
+		for (double passo : new double[] {0, 2, -2, 4, -4}) {
+			Carro c = naCalcada(rodovias.greide(), rodovias.desgaste(), b, vizinhas, postes, reservas, outros, so, molde.tipo(), pose, l, s + passo);
+			if (c == null) {
+				continue;
+			}
+			// o fino (o patinete: o deck de 4 px) pode cair entre as retas da Pegada: empurrado até a coluna do meio ter a célula dele (o
+			// Estacionar põe o bloco do meio sempre nela), como as peças soltas; sem ela, o lugar não serve
+			Carro m = JuntoDosCarros.comMeio(c);
+			if (Pegada.temMeio(m) && !NaFrente.encostaEmAlgum(m, outros)) {
+				return m;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * O PATINETE (o molde: o lugar é da calçada): a pintura da frota da cidade ou a comum (Pinturas.patinete), a BATERIA em 75% (sem ela, a caixa
+	 * vazia debaixo do deck), as rodas sempre; a pose em que ele para sozinho (lab/veiculos/patinete.py, as poses medidas): DEITADO de lado em 65%
+	 * (60% para a esquerda, -87,9 graus: a manopla e o descanso; +81,6 para a direita) e DE PÉ NO DESCANSO em 35% (-9,5 graus).
+	 */
+	static Carro patinete(Frota.Sorteio so, Frota.Cidade cidade, SplittableRandom q) {
+		Pinturas.Pintura pp = Pinturas.patinete(cidade != null ? cidade.semente() : so.semente(), q);
+		double u = q.nextDouble();
+		double folga = (q.nextDouble() - 0.5) * 1.5;
+		boolean esquerda = q.nextDouble() < 0.6;
+		float rolagem = (float) (u < 0.35 ? -9.5 + folga : (esquerda ? -87.9 : 81.6) + folga);
+		Postura.Apoio apoio = u < 0.35 ? Postura.Apoio.DESCANSO : Postura.Apoio.CHAO;
+		int extras = q.nextDouble() < 0.75 ? TipoDeCarro.PATINETE.bit("bateria") : 0;
+		return new Carro(TipoDeCarro.PATINETE, 0, 0, 0, 0, 0, rolagem, apoio, pp.cor(), -1, so.ferrugem(), so.vidro(), 0, -1, -1, 0, extras, 0,
+				so.semente());
+	}
+
+	/** Um sorteio de Poisson com a média 'lambda'. */
+	static int poisson(SplittableRandom r, double lambda) {
+		double limite = Math.exp(-lambda);
+		double p = r.nextDouble();
+		int n = 0;
+		while (p > limite && n < 64) {
+			n++;
+			p *= r.nextDouble();
+		}
+		return n;
 	}
 }

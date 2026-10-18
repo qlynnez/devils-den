@@ -7,7 +7,8 @@ montantes de fora a cada 20 px, a borda de cima, as testas com os montantes e o 
 estrado e os truques em preto.
 
 A CARGA, como acessório (o estudo dos trens, 5.1: minério 40%, sucata 15%, vazia 45%; um ou outro, nunca os dois:
-Pinturas.vagao): "minerio", o monte de minério de ferro em três camadas, e "sucata", as chapas e as vigas tortas jogadas.
+Pinturas.vagao): "minerio", o monte de minério de ferro em três camadas (desde 18/10/2026, a decoração parte 3, a resposta 6 do dono: com a cara do
+MINÉRIO DE FERRO EMPOBRECIDO, a pedra cinza com pouca pinta de ferro; só a arte mudou), e "sucata", as chapas e as vigas tortas jogadas.
 Os amassados: os lados; sem teto. Sem vidro. Sem letreiro, sem número.
 """
 import os
@@ -76,7 +77,7 @@ def modelo():
     # fica inteira, 43 px: a caixa de UV do jogo segue o tamanho em px, e o gerador arredonda)
     for k, (mx, mz, a, b) in enumerate(((PAREDE - 0.5, Z1 - 3, Y0, 36), (17, 68, 36, 42), (10, 42, 42, 46))):
         # só o que aparece de cima: o topo e os lados de cada camada (a de baixo enche a caixa até 36)
-        tr.cubo(m, f"minerio_{k}", (-mx, a if k else b - 1, -mz), (mx, b, mz), "minerio", {"b": "nada"}, "extra_minerio")
+        tr.cubo(m, f"minerio_{k}", (-mx, a if k else b - 1, -mz), (mx, b, mz), "minerio_empobrecido", {"b": "nada"}, "extra_minerio")
     m.grupo("extra_sucata", (0, Y0, 0))
     pecas = ((-18, -70, 14, 30, 3, 12, 0), (2, -44, 18, 24, 2, -18, 9), (-14, -8, 22, 16, 4, 6, -12), (-2, 22, 3, 44, 3, 25, 4),
              (-20, 54, 16, 22, 2, -8, 15), (4, 60, 14, 14, 10, 0, 0))

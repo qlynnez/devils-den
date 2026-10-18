@@ -137,6 +137,21 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		}
 		// o caminhão de lixo no meio-fio das ruas de comércio (a atualização de variação, 17/10/2026): passa pelos filtros, como os outros
 		carros.addAll(NaColeta.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// a decoração parte 3 (18/10/2026, a frente 1C; o plano-onda1 §4.3), cada um num sorteio à parte (nada de antes muda): o CARRO PARTIDO AO
+		// MEIO (o sedã da rodovia que parte sai e as duas metades entram), as MOTOS DA POLÍCIA (a frente da delegacia, os bloqueios, o pátio do
+		// presídio), os PATINETES e as motos da polícia da CALÇADA da metrópole, o CAMINHÃO FORA DE ESTRADA da mina e o CAMINHÃO DE LIXO do
+		// aterro; passam pelos filtros, como os outros
+		if (!SEM_A_PARTE_3.get()) {
+			CarroPartido.Troca troca = CarroPartido.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+			if (!troca.partidos().isEmpty()) {
+				carros.removeIf(c -> c.tipo() == TipoDeCarro.SEDA && troca.partidos().contains(c.semente()));
+				carros.addAll(troca.metades());
+			}
+			carros.addAll(MotosDaPolicia.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+			carros.addAll(NaCalcada.parte3Perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+			carros.addAll(NaMineradora.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+			carros.addAll(NoAterroSanitario.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
 		// num jogado. Sem a queda perto, nada muda
@@ -159,6 +174,23 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			}
 		}
 		return new DeAntes(carros, paleteiras, comVariacao);
+	}
+
+	/** A regra de antes da decoração parte 3 (a frente 1C, 18/10/2026): o veiculosDoChunk sem os veículos dela (as provas dos testes). */
+	private static final ThreadLocal<Boolean> SEM_A_PARTE_3 = ThreadLocal.withInitial(() -> false);
+
+	/**
+	 * A conta na REGRA DE ANTES DA PARTE 3: o veiculosDoChunk sem o carro partido, as motos da polícia, os patinetes, o fora de estrada e o
+	 * caminhão do aterro (a prova do limite: as digitais dos veículos de antes dos chunks, as de antes).
+	 */
+	static <T> T semAParte3(java.util.function.Supplier<T> conta) {
+		boolean antes = SEM_A_PARTE_3.get();
+		SEM_A_PARTE_3.set(true);
+		try {
+			return conta.get();
+		} finally {
+			SEM_A_PARTE_3.set(antes);
+		}
 	}
 
 	/** Os carros decorados (Variacoes.aplicar), guardados no conjunto dos que passaram pelo decorador (pela identidade). */

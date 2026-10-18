@@ -435,12 +435,16 @@ class VariacoesTest {
 		// desde a frente 2P (17/10/2026), as duas de antes também na regra de antes do posto (os carros das bombas leem o desenho dele), e a de
 		// hoje com os oito arranjos
 		DevilsDenCarros.esquecerOMundo();
-		long antes = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(
-				() -> osVeiculosDosChunks(" (na regra de antes dos postes e do posto)")));
+		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as três na regra de antes da parte 3 (Estacionar.semAParte3: sem o carro partido, as
+		// motos da polícia, os patinetes, o fora de estrada e o caminhão do aterro); a prova do limite deles é o
+		// CarroPartidoTest.aParte3SoAcrescentaOsDelaETrocaOsPartidos
+		long antes = Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
+				() -> com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> osVeiculosDosChunks(" (na regra de antes dos postes e do posto)"))));
 		DevilsDenCarros.esquecerOMundo();
-		long comARede = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> osVeiculosDosChunks(" (com a rede da rodovia, o posto de antes)"));
+		long comARede = Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
+				() -> osVeiculosDosChunks(" (com a rede da rodovia, o posto de antes)")));
 		DevilsDenCarros.esquecerOMundo();
-		long hoje = osVeiculosDosChunks(" (com a rede da rodovia e os arranjos do posto)");
+		long hoje = Estacionar.semAParte3(() -> osVeiculosDosChunks(" (com a rede da rodovia e os arranjos do posto)"));
 		DevilsDenCarros.esquecerOMundo();
 		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes e do posto)");
 		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, comARede, "os veículos de antes dos chunks mudaram além do decorador e da rede (o posto de antes)");
@@ -522,9 +526,10 @@ class VariacoesTest {
 	@Test
 	void naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes() {
 		DevilsDenCarros.esquecerOMundo();
-		Decorados antes = Variacoes.naRegraDeAntes(VariacoesTest::decoradosDosChunks);
+		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as duas na regra de antes da parte 3 (Estacionar.semAParte3)
+		Decorados antes = Estacionar.semAParte3(() -> Variacoes.naRegraDeAntes(VariacoesTest::decoradosDosChunks));
 		DevilsDenCarros.esquecerOMundo();
-		Decorados hoje = decoradosDosChunks();
+		Decorados hoje = Estacionar.semAParte3(VariacoesTest::decoradosDosChunks);
 		DevilsDenCarros.esquecerOMundo();
 		long hAntes = HashDeAntes.hash(new ArrayList<Object>(antes.carros()));
 		long hHoje = HashDeAntes.hash(new ArrayList<Object>(hoje.carros()));
