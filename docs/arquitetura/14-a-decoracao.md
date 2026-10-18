@@ -339,7 +339,8 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
   assentos nas paredes e a BEIRA DOS ANÉIS livre (a revisão da 1D, 18/10/2026: a peça do anel é sólida e a corrida a tomava por parede, 84
   dos 209 móveis da restituição da amostra encostavam na esteira; no fim da receita de cada pedaço do térreo, o `beiraLivre` tira o que
   ficou a até 1 da caixa de cada anel, reserva a beira para o pós-passe e repõe os assentos da restituição nas paredes com o sorteio
-  próprio, o `SAL_DA_BEIRA`: o sorteio das receitas é um só para o prédio, e os cômodos depois dela não mudam); a revista com a serpentina dos organizadores, as mesas, as cadeiras; o hangar com a oficina na parede (as bancadas,
+  próprio, o `SAL_PARTE_3` com a `CHAVE_DA_BEIRA`: o sorteio das receitas é um só para o prédio, e os cômodos depois dela não mudam); a
+  revista com a serpentina dos organizadores, as mesas, as cadeiras; o hangar com a oficina na parede (as bancadas,
   os armários, o quadro elétrico, os pneus, o compressor, o carrinho, o macaco, os tambores), nada no meio (os aviões); a oficina de canto do
   hangar é escritório. O hangar procura o teto até 24 acima (`Comodos.de(v, 24)`: o arco e o teto plano passam de 12). No pós-passe, as
   variantes do check-in (o monitor arrancado em 20%; a fileira saqueada, em 30% dos saguões, de 40 a 70% sem o monitor; a impressora; a
@@ -473,8 +474,8 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
 - **A parte 3 (a 1D, 18/10/2026):** o `InterioresTest` ganhou as faixas e a complementaridade dos itens novos
   (`aParteTresNasFaixasESoNosAmbientesDela`), os estados (`osEstadosAbertoEQuebrado`), o mercado (`oMercadoQuebradoNasFaixas`), as cenas
   novas e o λ delas (`asCenasNovasFicamRaras`) e a área de serviço com o berço (`aAreaDeServicoEOBerco`); o `InterioresDoAeroportoTest`, o
-  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x51A420D7FD5F2A0A em
-  5.050 móveis desde a revisão da 1D; era 0x24BB86D562416584 em 5.092: o que mudar o aeroporto por dentro a muda, de propósito), com a prova
+  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x1899542EC5E40996 em
+  5.058 móveis desde a revisão da 1D; era 0x24BB86D562416584 em 5.092: o que mudar o aeroporto por dentro a muda, de propósito), com a prova
   da revisão (`aBeiraDosAneisSoMudaARestituicao`: fora da restituição e da beira dos anéis, a digital de antes, 0xCDA4956B30300483 em 4.883,
   exata; nada na beira); o `BlocosDaDecoracaoTest`, os estados novos em todo blockstate e os
   modelos do aberto e do quebrado. A prévia dos blocos da 1D sem o jogo: o `lab/previa_blocos.py --modelo NOME` (o `_aberto`, o

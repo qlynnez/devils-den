@@ -429,15 +429,18 @@ public final class InterioresDoAeroporto {
 		beiraLivre(a, true);
 	}
 
-	/** O sal do sorteio próprio da beira dos anéis (a revisão da 1D, 18/10/2026; o sorteio das receitas do prédio não anda). */
-	static final long SAL_DA_BEIRA = 0xAE20_BE1A_0000_0001L;
+	/**
+	 * A chave da beira dos anéis no SAL_PARTE_3 da 1D (a revisão da 1D, 18/10/2026: o sorteio próprio da reposição dos assentos; nenhum sal
+	 * novo fora do registro do plano-onda1 §2.4; o sorteio das receitas do prédio não anda).
+	 */
+	static final long CHAVE_DA_BEIRA = 0xBE1A_0001L;
 
 	/**
 	 * A BEIRA DOS ANÉIS livre (a revisão da 1D, 18/10/2026): a peça do anel é sólida e a corrida a tomava por parede (na amostra da digital,
 	 * 84 dos 209 móveis da restituição encostavam na esteira). Quem espera a mala fica em volta dela: no FIM da receita (o sorteio das
 	 * receitas é um só para o prédio inteiro e anda como antes: os cômodos depois da restituição não mudam), o que ficou a até 1 da caixa de
 	 * cada anel sai, a beira fica reservada (o pós-passe também não põe nada nela) e os assentos que saíram voltam em corridas nas paredes, com
-	 * o sorteio próprio do cômodo (o SAL_DA_BEIRA com o que a receita pôs: cada prédio o seu). Vale para todo pedaço do térreo (o saguão e a
+	 * o sorteio próprio do cômodo (o SAL_PARTE_3 com a CHAVE_DA_BEIRA e o que a receita pôs: cada prédio o seu). Vale para todo pedaço do térreo (o saguão e a
 	 * revista também podem encostar no anel); os assentos voltam só na restituição ('repor').
 	 */
 	static void beiraLivre(Interiores.Arranjo a, boolean repor) {
@@ -470,7 +473,7 @@ public final class InterioresDoAeroporto {
 		if (assentos == 0 || !repor) {
 			return;
 		}
-		Interiores.Arranjo b = new Interiores.Arranjo(a, new java.util.SplittableRandom(Povoados.mistura(h ^ SAL_DA_BEIRA)));
+		Interiores.Arranjo b = new Interiores.Arranjo(a, new java.util.SplittableRandom(Povoados.mistura(h ^ Interiores.SAL_PARTE_3 ^ CHAVE_DA_BEIRA)));
 		for (int k = (assentos + 3) / 4; k > 0; k--) {
 			b.corrida(Mobilia.ASSENTO_DE_EMBARQUE, 3 + b.r.nextInt(4));
 		}

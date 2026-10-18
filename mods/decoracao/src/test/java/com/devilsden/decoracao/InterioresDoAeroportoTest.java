@@ -166,9 +166,9 @@ class InterioresDoAeroportoTest {
 	 * A DIGITAL das receitas do aeroporto (a 1D, 18/10/2026: o terminal, o hangar e a torre com as linhas novas do POR_NOME; a prova de que nada
 	 * mais mudou é a DIGITAL_DAS_RECEITAS do InterioresTest, igual: nenhum dos três está na amostra dela). Daqui em diante, o que mudar o
 	 * aeroporto por dentro muda esta, de propósito. A revisão da 1D (18/10/2026): a beira dos anéis livre muda só a restituição (de
-	 * 0x24BB86D562416584 em 5.092 móveis para 0x51A420D7FD5F2A0A em 5.050; a prova: aBeiraDosAneisSoMudaARestituicao).
+	 * 0x24BB86D562416584 em 5.092 móveis para 0x1899542EC5E40996 em 5.058; a prova: aBeiraDosAneisSoMudaARestituicao).
 	 */
-	static final long DIGITAL_DO_AEROPORTO = 0x51A420D7FD5F2A0AL;
+	static final long DIGITAL_DO_AEROPORTO = 0x1899542EC5E40996L;
 
 	@Test
 	void aDigitalDoAeroporto() {
