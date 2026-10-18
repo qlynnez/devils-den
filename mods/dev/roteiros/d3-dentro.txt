@@ -151,14 +151,27 @@ comando dd decoracao cena mercado_saqueado 0
 sincronizar 6000
 esperar 400
 foto d3d_cena_mercado_saqueado
+# a revisão da 1D: cada cena também de perto (o /dd decoracao ir aceita o nome da cena e o móvel: a câmera na frente dele)
+comando dd decoracao ir mercado_saqueado 0 prateleiras_caidas
+sincronizar 3000
+esperar 300
+foto d3d_cena_mercado_saqueado_perto
 comando dd decoracao cena ultima_rodada 0
 sincronizar 6000
 esperar 400
 foto d3d_cena_ultima_rodada
+comando dd decoracao ir ultima_rodada 0 mesa_de_bar
+sincronizar 3000
+esperar 300
+foto d3d_cena_ultima_rodada_perto
 comando dd decoracao cena teto_caido 0
 sincronizar 6000
 esperar 400
 foto d3d_cena_teto_caido
+comando dd decoracao ir teto_caido 0 entulho_solto
+sincronizar 3000
+esperar 300
+foto d3d_cena_teto_caido_perto
 comando dd decoracao cena teto_caido 1
 sincronizar 6000
 esperar 400
