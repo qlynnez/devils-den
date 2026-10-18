@@ -915,19 +915,24 @@ def _minerio(det, reg, rng):
 
 
 def _minerio_empobrecido(det, reg, rng):
-    """A pedra cinza com POUCA pinta de ferro (o minério de ferro empobrecido do dono, 18/10/2026; o bloco é da frente 1M, das Ruínas, e
-    esta é a mesma ideia na carga): o cinza da pedra com o ruído e as rachaduras escuras e, em 5% dos pixels, a pinta do ferro (o bege
-    alaranjado, um pouco mais escuro na beira)."""
-    h, w = _bloco(det, reg, (122, 119, 114), 24, rng)
+    """A pedra cinza com POUCA pinta de ferro (o minério de ferro empobrecido do dono, 18/10/2026): a CARA DO BLOCO da frente 1M (o minerio()
+    do lab/gera_mineradora.py; a costura da integração da onda 1, 18/10/2026, a resposta 6 do dono): o cinza da pedra comum (124) com o grão,
+    ~5% dos pixels mais escuros (x 0,84) e ~2% de pintas de ferro nas três cores do bloco (o ocre, a ferrugem e o bege), cada uma com o pixel
+    do lado (60%) e o de baixo (40%) mais escuros, a pinta de 1 a 2 px."""
+    h, w = _bloco(det, reg, (124, 124, 124), 14, rng)
     u0, v0, u1, v1 = reg
-    sombra = rng.random((h, w)) < 0.12
-    det[v0:v1, u0:u1, :3][sombra] = (np.array((86, 84, 80)) + (rng.random((int(sombra.sum()), 3)) - 0.5) * 10).clip(0, 255).astype(np.uint8)
-    pintas = rng.random((h, w)) < 0.05
-    det[v0:v1, u0:u1, :3][pintas] = (np.array((182, 132, 92)) + (rng.random((int(pintas.sum()), 3)) - 0.5) * 18).clip(0, 255).astype(np.uint8)
-    # a beira de cada pinta (o pixel de baixo dela), o ferro mais escuro
-    beira = np.zeros((h, w), bool)
-    beira[1:, :] = pintas[:-1, :] & ~pintas[1:, :]
-    det[v0:v1, u0:u1, :3][beira] = (138, 98, 70)
+    alvo = det[v0:v1, u0:u1, :3]
+    escuro = rng.random((h, w)) < 0.055
+    alvo[escuro] = (alvo[escuro] * 0.84).astype(np.uint8)
+    cores = np.array([(160, 104, 66), (138, 82, 50), (176, 128, 86)], float)
+    pintas = rng.random((h, w)) < 0.02
+    for k, (y, x) in enumerate(zip(*np.nonzero(pintas))):
+        c = cores[k % 3]
+        alvo[y, x] = c.astype(np.uint8)
+        if x + 1 < w and rng.random() < 0.6:
+            alvo[y, x + 1] = (c * 0.86).astype(np.uint8)
+        if y + 1 < h and rng.random() < 0.4:
+            alvo[y + 1, x] = (c * 0.78).astype(np.uint8)
 
 
 def _rachao(det, reg, rng):

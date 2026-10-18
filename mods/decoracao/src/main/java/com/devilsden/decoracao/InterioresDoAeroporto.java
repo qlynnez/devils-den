@@ -27,9 +27,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <li>O HANGAR: o maior cômodo do térreo é o hangar (a oficina na parede: as bancadas, os armários, os pneus, o compressor; o meio fica
  * livre); a oficina de canto (fechada) é o escritório.</li>
  * </ul>
- * O contrato com a 1R (PrediosDoAeroporto.fileiraDoCheckIn e aneisDaRestituicao, o plano-onda1 §3, item 4): a classe das Ruínas é
- * package-private, e a chamada daqui não compila; até a costura, a fileira sai da BASE do desenho de hoje (o balcão na célula do lado do
- * passageiro) e os anéis, das peças do anel no y 1 (a CHAPA de hoje ou a esteira da 1R). Os números são proposta do agente.
+ * O contrato com a 1R (PrediosDoAeroporto.fileiraDoCheckIn e aneisDaRestituicao, o plano-onda1 §3, item 4), ligado na costura da integração
+ * da onda 1 (18/10/2026): a fileira é a das marcas do desenho (a BASE que a 1R tira: o balcão fica no lugar dela, virado para o passageiro) e
+ * os anéis, a caixa das marcas do anel. Sem o contrato (a regra de antes da 1R, só nas provas: a BASE de pé), a fileira sai da célula do lado
+ * do passageiro de cada BASE e os anéis, das peças do anel no y 1 (a CHAPA ou a esteira). Os números são proposta do agente.
  */
 public final class InterioresDoAeroporto {
 	/**
@@ -165,8 +166,8 @@ public final class InterioresDoAeroporto {
 	}
 
 	/**
-	 * A fileira do check-in do saguão ({x, z, rumo do lado do passageiro}): a do contrato da 1R; sem ela (até a costura), a célula do saguão do
-	 * lado do passageiro de cada BASE do desenho de hoje (a fileira a 6 da fachada: a profundidade de 3 a 8 a partir da linha da frente).
+	 * A fileira do check-in do saguão ({x, z, rumo do lado do passageiro}): a do contrato da 1R; sem ela no cômodo (a regra de antes da 1R, nas
+	 * provas: a BASE de pé), a célula do saguão do lado do passageiro de cada BASE do desenho (a fileira a 6 da fachada: a profundidade de 3 a 8 a partir da linha da frente).
 	 */
 	static List<int[]> fileira(Predio p, Volume v, Comodo saguao, int rumo, int linha) {
 		List<int[]> lista = new ArrayList<>();
@@ -191,7 +192,7 @@ public final class InterioresDoAeroporto {
 	}
 
 	/**
-	 * Os anéis das esteiras da restituição ({x0, z0, x1, z1}): os do contrato da 1R; sem eles (até a costura), as caixas das peças do anel no
+	 * Os anéis das esteiras da restituição ({x0, z0, x1, z1}): os do contrato da 1R; sem eles (fora do terminal), as caixas das peças do anel no
 	 * y 1 em volta do pedaço (a CHAPA de hoje ou a esteira da 1R), de 3 por 3 ou mais.
 	 */
 	static List<int[]> aneis(Predio p, Volume v, Comodo restituicao) {
@@ -246,22 +247,22 @@ public final class InterioresDoAeroporto {
 		return lista;
 	}
 
-	/** A peça do anel da esteira (a chapa de hoje; a esteira da 1R, pelo nome: a peça nova ainda não existe neste ramo). */
+	/** A peça do anel da esteira (a chapa da regra de antes; a esteira de restituição da 1R). */
 	private static boolean deAnel(Peca peca) {
-		return peca == Peca.CHAPA || peca.name().startsWith("ESTEIRA");
+		return peca == Peca.CHAPA || peca == Peca.ESTEIRA_DE_RESTITUICAO;
 	}
 
 	/**
-	 * A COSTURA com a 1R (o plano-onda1 §3, item 4): o PrediosDoAeroporto.fileiraDoCheckIn(p). A classe das Ruínas é package-private (a
-	 * chamada daqui não compila): quando a 1R a tornar pública, o integrador troca o corpo por ela. Até lá, vazio (a fileira sai da BASE).
+	 * A COSTURA com a 1R (o plano-onda1 §3, item 4; a integração da onda 1, 18/10/2026): o PrediosDoAeroporto.fileiraDoCheckIn(p), a fileira
+	 * das marcas do desenho ({x, z, rumo do lado do passageiro}, no quadro do Volume, girada com o prédio).
 	 */
 	static List<int[]> fileiraDoContrato(Predio p) {
-		return List.of();
+		return com.devilsden.ruinas.cidade.PrediosDoAeroporto.fileiraDoCheckIn(p);
 	}
 
-	/** A costura com a 1R: o PrediosDoAeroporto.aneisDaRestituicao(p) (como a de cima). Até lá, vazio (os anéis saem das peças do y 1). */
+	/** A costura com a 1R: o PrediosDoAeroporto.aneisDaRestituicao(p) (a caixa das marcas do anel, no y 1). */
 	static List<int[]> aneisDoContrato(Predio p) {
-		return List.of();
+		return com.devilsden.ruinas.cidade.PrediosDoAeroporto.aneisDaRestituicao(p);
 	}
 
 	/**

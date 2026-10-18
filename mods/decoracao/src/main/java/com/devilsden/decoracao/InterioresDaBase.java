@@ -44,8 +44,8 @@ import net.minecraft.world.level.WorldGenLevel;
  * </ul>
  * Com os móveis de hoje (a lista: "na onda 1, com os móveis de hoje"; os novos da base entram nas ondas 2 a 4). O ARMÁRIO DE ARMAS ABERTO
  * (a resposta 2 do dono, 18/10/2026: "aberto ou fechado, com as armas visíveis"): o paiol tem o armário aberto em PAIOL_ABERTO deles; no
- * alojamento e na sala de rádio, cada armário em ARMARIO_ABERTO. O estado ABERTO é da 1D (o Mobilia.Estado): até a costura, o armário fica
- * fechado no mundo e a conta diz quais abrem (abertos). O prédio BOMBARDEADO (o marco "bombardeado" dentro da parte) tem o tombado e o gasto
+ * alojamento e na sala de rádio, cada armário em ARMARIO_ABERTO. O estado ABERTO é da 1D (o Mobilia.Estado): desde a costura da integração
+ * da onda 1 (18/10/2026), o armário que a conta abre (abertos) sai aberto no mundo, com o desenho das armas da 1F. O prédio BOMBARDEADO (o marco "bombardeado" dentro da parte) tem o tombado e o gasto
  * no máximo. Sem dois blocos (a obra girada: a regra da indústria). Só lê a obra: as Ruínas não mudam. O sorteio é próprio (o SAL).
  */
 public final class InterioresDaBase {
@@ -67,22 +67,13 @@ public final class InterioresDaBase {
 			Mobilia.REVISTAS, EnumSet.of(Ambiente.ALOJAMENTO, Ambiente.GUARITA_MILITAR),
 			Mobilia.JORNAL_ENROLADO, EnumSet.of(Ambiente.GUARITA_MILITAR, Ambiente.TORRE_DA_BASE));
 
-	/** O estado ABERTO da 1D (o Mobilia.Estado o ganha no ramo dela; até a costura, null: o armário aberto fica fechado no mundo). */
-	static final Mobilia.Estado ABERTO = estadoAberto();
+	/** O estado ABERTO da 1D (o Mobilia.Estado; ligado na costura da integração da onda 1, 18/10/2026). */
+	static final Mobilia.Estado ABERTO = Mobilia.Estado.ABERTO;
 
 	private static final Map<Long, Mobiliada> GUARDADAS = new ConcurrentHashMap<>();
 	private static final int GUARDADAS_MAX = 64;
 
 	private InterioresDaBase() {
-	}
-
-	private static Mobilia.Estado estadoAberto() {
-		for (Mobilia.Estado e : Mobilia.Estado.values()) {
-			if (e.name().equals("ABERTO")) {
-				return e;
-			}
-		}
-		return null;
 	}
 
 	/** Um cômodo da base: a parte, o ambiente, o y do ar (no quadro da obra), o tamanho, o meio (u, v da obra), se é do prédio bombardeado. */
@@ -615,7 +606,7 @@ public final class InterioresDaBase {
 				if (y == Integer.MIN_VALUE) {
 					continue;
 				}
-				Mobilia.Estado e = ABERTO != null && mob.aberto(m) ? ABERTO : m.estado();
+				Mobilia.Estado e = mob.aberto(m) ? ABERTO : m.estado();
 				level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), e, m.variante()), 2);
 				fez = true;
 			}
