@@ -22,6 +22,10 @@ tentamos esse efeito?" ou "como começo um vídeo novo?".
 > [[01-como-fazemos-um-video]]. O dono aprovou o resultado em 18/10/2026 ("simplesmente incrível"); o que ele elogiou não muda sem
 > ele pedir ([[reel-01-bem-aceito]]). A narração vem do ElevenLabs, gerada pelo dono, e entra limpa ([[narracao-pelo-elevenlabs]]).
 
+> ⚑ **Os posts são trailers numerados (o dono, 18/10/2026)**: "DEVILS DEN · TRAILER N | <lançamento>", dentro da estrutura Alpha
+> 1.0 → Urban Explorer 1 a 3 → Fear The Reaper, com a legenda de forma fixa (o Diário de Desenvolvimento) e só o que o vídeo mostra:
+> [[02-nomes-e-legendas]]. O Reel 01 é o **Trailer 1 · Alpha 1.0**.
+
 ## Os vídeos
 
 | peça | formato | estado | documento |

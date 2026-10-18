@@ -343,4 +343,89 @@ Custo estimado: ~0,3 M tokens e ~30 min agora (o encerramento são 137 quadros n
 - **18/10/2026, o commit e o fechamento:** todo o trabalho de vídeo de 17 e 18/10/2026 entrou num commit único no main (79760e2a),
   como o dono pediu. O dono ouviu a prévia de celular e fechou o Reel 01: "a voz ficou ótima, o Reel 01 está fechado".
 
+## 8. A legenda do Instagram: o Trailer 1 (18/10/2026)
+
+### 8.1 O pedido
+
+O dono quer a legenda do post, pronta para copiar e colar. Os vídeos viram uma série de trailers ("Trailer 1", "Trailer 2"...), e o
+post diz que o Devils Den está na versão alfa ("basicamente um Alfa 1.0": não é o alfa puro, já tem bastante conteúdo). Ele passou a
+estrutura de lançamentos (Alpha 1.0, Urban Explorer 1 a 3, Fear The Reaper) e o letreiro dos vídeos, e pediu para registrar a lógica
+de nomeação de cada post ([[02-nomes-e-legendas]]). O primeiro post explica o que é o Devils Den (200 anos depois de um holocausto
+nuclear global, o mundo em esquecimento e abandono; a decadência e o ambiente são os desafios), com um suspense ("Ou será que é só
+isso mesmo?"). Depois vem o Diário de Desenvolvimento, baseado no vídeo: os biomas, cada um pelo nome, e as modificações. O que não
+apareceu no vídeo (bombeiros, polícia, bases militares, variações de veículos, aeroportos) fica para os próximos posts. Os próximos
+passos: as decorações dos ambientes urbanos (lanchonetes, restaurantes, farmácias, hospitais).
+
+### 8.2 A análise
+
+- **O alfa vem antes do beta**: o "Alpha 1.0" está certo.
+- **Os "200 anos" não estão na lore**: o resumo do dono ([[../lore/01-resumo-do-dono]]) não diz quanto tempo passou. A legenda usa o
+  número que o dono deu agora, sem mexer no cânone.
+- **Os biomas, medidos no mundo do vídeo** (a paleta de biomas dos chunks de cada locação, 18/10/2026): os quatro planos dos biomas
+  mostram o Deserto Queimado, as Terras Vulcânicas, o Leito Seco e a Floresta Morta; o bloqueio militar está no Ermo de Pedra; a
+  rodovia, a cidade e a metalúrgica ficam no Deserto Queimado e no Leito Seco. Os 5 biomas do mod aparecem no vídeo (os nomes do
+  `pt_br.json` do mod Terra).
+- **As modificações** saem das decisões do dono na memória: nenhum mob ([[sem-mobs-comuns]]), nenhuma água gerada
+  ([[agua-nao-gerada]]), o Nether desligado ([[nether-desligado]]). Os minérios ficam de fora: estão mudando (a 1ª exceção é de
+  18/10/2026).
+- **O Instagram** corta a legenda em 2.200 caracteres e mostra só o começo (~125) antes do "mais": o título e o gancho vêm primeiro.
+- **O crédito do ElevenLabs** ("elevenlabs.io") vai no rodapé: o plano gratuito pede no que for publicado.
+- **A Mojang**: as diretrizes pedem que nada pareça oficial e pedem o aviso "não é um produto oficial"; a legenda diz "um modpack
+  para Minecraft" e traz o aviso. A logo oficial no letreiro fica para o dono decidir (a análise em [[02-nomes-e-legendas]]).
+- **O "nada inventado"** vale na legenda: o rodapé diz que as cenas saíram de mundos gerados pelo modpack, renderizadas, e que a
+  abertura é cinematográfica (fora do jogo).
+
+### 8.3 O plano, o levantamento e o registro
+
+A lógica dos nomes e o modelo fixo da legenda num documento novo ([[02-nomes-e-legendas]]); a legenda abaixo; a estrutura de
+lançamentos na memória ([[lancamentos-e-trailers]]). O material: a lore, o `pt_br.json` do mod Terra, o mundo salvo do vídeo, a
+lista dos planos (a seção 6) e as decisões na memória; nada falta. Custo: ~0,15 M tokens, ~20 min. **18/10/2026:** a legenda escrita,
+1.882 caracteres (o limite é 2.200), 5 hashtags.
+
+### 8.4 A legenda (pronta para colar)
+
+```
+☢️ DEVILS DEN · TRAILER 1 | Alpha 1.0
+
+200 anos depois do holocausto nuclear que varreu o planeta, o mundo caiu no esquecimento. Cidades abandonadas, estradas paradas no tempo, aviões caídos no meio das avenidas. E ninguém voltou para reconstruir.
+
+Devils Den é um modpack para Minecraft sobre sobreviver ao que sobrou. Aqui, a decadência e o próprio ambiente são os seus maiores desafios. Nenhuma criatura anda por essas terras: o perigo é o mundo.
+
+Ou será que é só isso mesmo? 👁️
+
+📓 DIÁRIO DE DESENVOLVIMENTO · Alpha 1.0
+Estamos na versão alfa. O mundo já tem bastante conteúdo, e muita coisa ainda vai entrar.
+
+🌍 Biomas
+• Ermo de Pedra
+• Deserto Queimado
+• Terras Vulcânicas
+• Leito Seco
+• Floresta Morta
+
+🏙️ O mundo depois do fim
+• Metrópoles abandonadas, com torres rasgadas e vidraças estilhaçadas
+• Aviões caídos dentro das cidades, com o rastro de destroços
+• Rodovias com engarrafamentos abandonados: carros enferrujados e amassados, de portas abertas ou arrancadas
+• Lixo e caçambas espalhados pelas ruas
+• Plantas industriais e bloqueios militares deixados para trás
+
+⚙️ Modificações
+• Nenhum mob: o perigo é o ambiente
+• Nenhuma água gerada no mundo
+• O Nether foi desligado
+
+🔜 Próximos passos
+Nos próximos trailers vamos mostrar o que ainda não apareceu, começando pelas decorações dos ambientes urbanos: lanchonetes, restaurantes, farmácias e hospitais. Depois, vamos expandir ainda mais.
+
+🎬 Cenas renderizadas a partir de mundos gerados pelo próprio modpack, bloco a bloco: nenhum cenário foi montado à mão. A abertura é cinematográfica.
+🧱 Minecraft Java 1.20.1 · Fabric
+📦 Em breve na CurseForge
+🎵 Ghostemane: ANTI-SOCIAL MASOCHISTIC RAGE (ASMR)
+🎙️ Narração gerada no ElevenLabs (elevenlabs.io)
+Não é um produto oficial do Minecraft. Não é aprovado pela Mojang nem pela Microsoft, nem associado a elas.
+
+#DevilsDen #Minecraft #Modpack #MinecraftMods #PosApocaliptico
+```
+
 Vizinhos: [[00-videos]] · [[../design/00-capitulos]] · [[../arquitetura/05-ferramentas-de-teste]]   Origem: [[pedido-dos-videos]] · [[estimar-custo-antes]]
