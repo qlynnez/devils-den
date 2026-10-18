@@ -8,7 +8,7 @@ O que mora aqui: o vídeo final do Reel 01 e o que o dono assiste para aprovar (
 - `prancha-reel-01.jpg` — 24 quadros do vídeo pronto lado a lado (a introdução, um por plano, o encerramento), com o número do
   quadro e o segundo.
 
-A versão atual (18/10/2026, 08:11) é a da revisão 1: o brilho do símbolo sem o quadrado e a narração do ElevenLabs que o dono
+A versão final (18/10/2026, 08:11; fechada pelo dono no mesmo dia) é a da revisão 1: o brilho do símbolo sem o quadrado e a narração do ElevenLabs que o dono
 gerou, limpa, sem o efeito de rádio (−14,9 LUFS). A primeira entrega (01:45, com a voz do edge-tts) ficou guardada em
 `C:\Users\pedro\.devilsden-build-video\video\reel-01\entregas\v1-18-10-2026\`.
 

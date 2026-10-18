@@ -26,7 +26,7 @@ tentamos esse efeito?" ou "como começo um vídeo novo?".
 
 | peça | formato | estado | documento |
 |---|---|---|---|
-| Reel 01 — apresentação do Devils Den | vertical 1080 x 1920, 24 quadros/s, 39,8 s | aprovado pelo dono em 18/10/2026; a revisão 1 feita no mesmo dia: o brilho do símbolo sem o quadrado e a voz do ElevenLabs, limpa (o mp4 com e sem a música em `reels/reel-01-devils-den/`) | [[reel-01-devils-den]] |
+| Reel 01 — apresentação do Devils Den | vertical 1080 x 1920, 24 quadros/s, 39,8 s | **fechado** pelo dono em 18/10/2026, depois da revisão 1 (o brilho do símbolo sem o quadrado e a voz do ElevenLabs, limpa); o mp4 com e sem a música em `reels/reel-01-devils-den/` | [[reel-01-devils-den]] |
 
 ## Onde ficam as coisas
 

@@ -6,9 +6,10 @@ cobre: o primeiro vídeo do Devils Den para o Instagram: o pedido do dono, a an�
 
 # Reel 01 — Devils Den
 
-> **Estado em 18/10/2026, 08:15: APROVADO pelo dono; a revisão 1 (a seção 7) FEITA.** O dono amou ("simplesmente incrível") e
-> pediu duas mudanças, as duas feitas: o brilho do símbolo sem o quadrado (conferido no mp4) e a voz do ElevenLabs no lugar da do
-> edge-tts, limpa, sem o rádio (as falas escolhidas pela medida, sem ouvir: o dono confere no celular). Os vídeos: `reels/reel-01-devils-den/reel-01-devils-den.mp4`
+> **Estado em 18/10/2026: FECHADO pelo dono** ("a voz ficou ótima, o Reel 01 está fechado"), depois da revisão 1 (a seção 7). O
+> dono amou ("simplesmente incrível") e pediu duas mudanças, as duas feitas: o brilho do símbolo sem o quadrado (conferido no mp4) e
+> a voz do ElevenLabs no lugar da do edge-tts, limpa, sem o rádio (as falas escolhidas pela medida, sem ouvir, e aprovadas por ele
+> na prévia de celular). Os vídeos: `reels/reel-01-devils-den/reel-01-devils-den.mp4`
 > (com a música) e `reel-01-devils-den-sem-musica.mp4`, 1080 x 1920, 24 quadros/s, 39,8 s, ~15 Mbps, 74 MB cada; a prancha dos
 > quadros prontos: `reels/reel-01-devils-den/prancha-reel-01.jpg`. A primeira entrega (01:45) está guardada em
 > `C:\Users\pedro\.devilsden-build-video\video\reel-01\entregas\v1-18-10-2026\`. O dono escolheu (a seção 5): a versão **completa**,
@@ -339,5 +340,7 @@ Custo estimado: ~0,3 M tokens e ~30 min agora (o encerramento são 137 quadros n
   dois mp4 codificados de novo (74 MB cada, 39,804 s, −14,9 LUFS no mp4) e a prévia de celular refeita. Para trocar uma leitura (se o
   dono preferir outra ao ouvir): a lista FALAS do `som.py`, depois `python lab/video/som.py` e `python lab/video/pos.py codificar`
   (~5 min).
+- **18/10/2026, o commit e o fechamento:** todo o trabalho de vídeo de 17 e 18/10/2026 entrou num commit único no main (79760e2a),
+  como o dono pediu. O dono ouviu a prévia de celular e fechou o Reel 01: "a voz ficou ótima, o Reel 01 está fechado".
 
 Vizinhos: [[00-videos]] · [[../design/00-capitulos]] · [[../arquitetura/05-ferramentas-de-teste]]   Origem: [[pedido-dos-videos]] · [[estimar-custo-antes]]
