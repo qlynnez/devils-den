@@ -44,6 +44,36 @@
     "estado=tombado,facing=west": {
       "model": "devilsden_decoracao:block/balcao_de_vidro_gasto",
       "y": 270
+    },
+    "estado=aberto,facing=north": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro"
+    },
+    "estado=aberto,facing=east": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro",
+      "y": 90
+    },
+    "estado=aberto,facing=south": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro",
+      "y": 180
+    },
+    "estado=aberto,facing=west": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro",
+      "y": 270
+    },
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro_quebrado"
+    },
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_decoracao:block/balcao_de_vidro_quebrado",
+      "y": 270
     }
   }
 }

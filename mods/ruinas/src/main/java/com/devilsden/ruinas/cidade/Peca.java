@@ -106,7 +106,14 @@ public enum Peca {
 	 * os CAIXOTES no chão (rumo: a frente); e a LONA desbotada da barraca em cinco cores (no alto, o teto; no chão, a caída; debaixo de outra
 	 * lona, a aba pendurada para o rumo).
 	 */
-	BANCA, BANCA_TOMBADA, CAIXOTES, LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA;
+	BANCA, BANCA_TOMBADA, CAIXOTES, LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA,
+	// ---------------------------------------------------------- a decoração parte 3 (a frente 1R, 18/10/2026)
+	/**
+	 * A ESTEIRA DE RESTITUIÇÃO, o carrossel de placas do saguão (no lugar do anel de CHAPA de antes; rumo: para onde a esteira corre, no
+	 * sentido do relógio visto de cima). A reta ou a curva sai da vizinhança no desenho; o estado (a placa levantada, o vão, a mala), da
+	 * posição (PrediosDoAeroporto.esteira).
+	 */
+	ESTEIRA_DE_RESTITUICAO;
 
 	/** É uma das lonas da feira? */
 	public boolean lona() {

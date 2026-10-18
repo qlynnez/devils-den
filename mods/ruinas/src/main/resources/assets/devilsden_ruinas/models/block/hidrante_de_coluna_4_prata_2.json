@@ -1,0 +1,185 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "corpo": "devilsden_ruinas:block/rua_hidrante_prata_2",
+  "corrente": "devilsden_ruinas:block/rua_hidrante_corrente",
+  "toco": "devilsden_ruinas:block/rua_hidrante_toco",
+  "particle": "devilsden_ruinas:block/rua_hidrante_prata_2"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    10
+   ],
+   "to": [
+    11,
+    3,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    5.2,
+    2.9,
+    10.2
+   ],
+   "to": [
+    10.8,
+    3,
+    14.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#toco"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    1
+   ],
+   "to": [
+    11,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    1,
+    0
+   ],
+   "to": [
+    10,
+    5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    6,
+    4
+   ],
+   "to": [
+    9.5,
+    9,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    1.5,
+    4
+   ],
+   "to": [
+    5,
+    4.5,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  }
+ ]
+}

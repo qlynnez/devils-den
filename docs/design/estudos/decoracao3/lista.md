@@ -1,7 +1,7 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 17/10/2026
-cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo)
+atualizado: 18/10/2026
+cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
 entra na parte 3, que "é justamente o que vai ser seguido, riscado e executado no próximo passo"; e, dos cortes da variação, "Sim, nós podemos
@@ -19,9 +19,11 @@ com o nome do fundido); o que precisa antes.
 - **Os sinais:** ⚑ o objeto que o dono pediu (o corte não tira); ◆ muda um desenho ou uma receita de hoje (a digital muda de propósito, com a
   prova do limite; o dono decide pelas fotos); **?N** depende da pergunta N ao dono (a seção 5, cada uma com o padrão); **base N** a
   capacidade sem id que o item pede (cada base é uma linha, na área de quem mais a usa; não conta entre os 289).
-- **As regras firmes valem em toda linha** (o [[inventario]] 5.1): nenhuma palavra, letra nem logo (só o STOP e os números já aprovados);
-  arte 16 × 16 por código; sem água nem líquido; sem fogo nem lava (só o queimado estático); nada aceso; sem mob nem bicho, nada com rosto;
-  sem minério; a lore intocada; nenhuma arma (o que fala é a falta); nada se mexe; nada com cara de padrão (cada detalhe é uma chance); o raro
+- **As regras firmes valem em toda linha** (as do dono; ele tirou em 18/10/2026 as que o agente tinha inventado:
+  [[sem-restricoes-inventadas]]): nenhuma letra nem nome de marca (os números pintados e pichados valem em qualquer lugar, e o STOP); arte
+  16 × 16 por código; sem água gerada (os móveis secos); sem fogo nem lava (só o queimado estático); nada aceso; sem mob comum; sem os
+  minérios do jogo (o minério de ferro empobrecido é a exceção, só nas estruturas); a lore intocada; as armas visíveis, as silhuetas, os
+  esqueletos e os ossos do raio-X valem; nada se mexe ainda (as animações por último); nada com cara de padrão (cada detalhe é uma chance); o raro
   fica raro (cada item em 20 a 60% dos cômodos do ambiente dele, até 80% só o que define o cômodo; a cena com λ ≤ 0,5 por caminhada de
   10 km, no máximo uma por prédio); cada item só nos ambientes da lista dele.
 - **Os números das linhas** (as chances, os tamanhos) são proposta das equipes, de 17/10/2026; nenhum foi medido. A medida é da frente que
@@ -32,41 +34,60 @@ com o nome do fundido); o que precisa antes.
 Os cortes da atualização de variação ([[../variacao/plano]] §5.2, §6.2 e §6.3; [[../variacao/auditoria]]; o [[inventario]] 5.4). Não contam
 entre os 289. Todas A, todas na onda 1, com os nomes que o plano da variação já reservou (§9).
 
-- [ ] **A** o kit da vila, a "vocação" de cada vila (o `SAL_VOCACAO`, os canais 2060 a 2079: reservados) · **1R** · [plano §6.3 C] ◆
+- [x] **A** o kit da vila, a "vocação" de cada vila (o `SAL_VOCACAO`, os canais 2060 a 2079: reservados) · **1R** · [plano §6.3 C] ◆
   A ordem e as chances sorteadas por vila: a da estrada, a da igreja, a da feira, a da escola; nenhuma vila com o kit da vizinha; a igreja, o
   mercado e a escola continuam comuns (±15 pontos dos 78, 84 e 76% de hoje). A meta: o mesmo kit ≤ 0,4 por caminhada (era 1,13). Em
   `cidade/PlantaDaVila`, com o `PlantaDaVilaTest` e a prova do limite nas digitais das vilas e no `HASH_DOS_DESENHOS` (só os prédios do kit
   mudam). O plano estimou ~0,3 M. As fotos: três vilas de vocações diferentes. O `coreto` (onda 3) usa a vocação.
-- [ ] **A** o carro partido ao meio (a `PECA_METADE_DIANTEIRA` e a `PECA_METADE_TRASEIRA`; o sal `0xCA77_0044L`: reservados) · **1C** · [plano §5.2]
+- [x] **A** o carro partido ao meio (a `PECA_METADE_DIANTEIRA` e a `PECA_METADE_TRASEIRA`; o sal `0xCA77_0044L`: reservados) · **1C** · [plano §5.2]
   O sedã cortado por uma função do lab, em 2% dos batidos de frente da rodovia: λ ≈ 0,15 por 10 km (teto 0,3). Não existe no código
   (conferido em 17/10/2026). As PECA na ordem do plano §9.2 (depois das peças da 1V, antes do `JIPE`: o tipo é salvo pelo nome); o
   `RodoviasDeAntesTest` com a prova do limite (só os trechos com as metades mudam).
-- [ ] **A** o caminhão de lixo no aterro (o `NoAterroSanitario`, o sal `0xCA77_0043L`: reservados) · **1C** · [plano §5.2]
+- [x] **A** o caminhão de lixo no aterro (o `NoAterroSanitario`, o sal `0xCA77_0043L`: reservados) · **1C** · [plano §5.2]
   1 a 3 caminhões de lixo na rampa e na frente de trabalho do aterro sanitário, lendo o `residuos` das Ruínas (já no main). O da rampa pede o
   corpo inteiro inclinado (o Mecanismo de hoje inclina só os truques, até 20 graus): na onda 1, só o da frente de trabalho, no plano; o da
   rampa com a base 9 (onda 3). Conta na fonte `veiculos_raros` do medidor (o caminhão de lixo tem a catraca de 0,55 por caminhada).
-- [ ] **A** `buffet` — o balcão térmico do "por quilo", as cubas vazias e o vidro de proteção · **1D** · [EVD B3]
+- [x] **A** `buffet` — o balcão térmico do "por quilo", as cubas vazias e o vidro de proteção · **1D** · [EVD B3]
   Onde: o restaurante (1 em 2), o refeitório; em fileira, as vizinhas emendam · Os estados de hoje (inteiro, gasto); nada quente, nada aceso.
   No fim do `Mobilia`.
-- [ ] **A** `maca` — a maca de rodas, com o lençol · **1D** · [EVD B3]
+- [x] **A** `maca` — a maca de rodas, com o lençol · **1D** · [EVD B3]
   Onde: a recepção e o corredor do hospital, os bombeiros · às vezes. Os estados de hoje. É a maca do `corredor_lotado` e do
   `socorro_na_marquise` (onda 2); não é a `maca_de_lona` nem a `maca_de_exame`.
-- [ ] **A** `tv_no_suporte` — a TV de tubo presa no alto, apagada · **1D** · [EVD B3]
+- [x] **A** `tv_no_suporte` — a TV de tubo presa no alto, apagada · **1D** · [EVD B3]
   Onde: o bar, a lanchonete, a recepção do hospital, o refeitório, a praça de alimentação (o CIMA, desenhada no alto) · às vezes. A espera do
   terminal entra com os `ambientes_do_aeroporto`.
-- [ ] **A** `colchao_no_chao` — o colchão largado no chão (2 px) · **1D** · [EVD B3]
+- [x] **A** `colchao_no_chao` — o colchão largado no chão (2 px) · **1D** · [EVD B3]
   Onde: o quarto, a sala, a quitinete, a cela · raro. É o colchão da `cena_bota_fora` (em pé), da `cena_abrigo_no_metro`, da
   `partida_as_pressas`, dos `pertences_largados` e da `teresa` (o dobrado na concertina): as formas em pé e dobrada nascem aqui.
-- [ ] **A** `tanque_de_lavar` e a ÁREA DE SERVIÇO (o ambiente `AREA_DE_SERVICO`, reservado) · **1D** · [EVD B3]
+- [x] **A** `tanque_de_lavar` e a ÁREA DE SERVIÇO (o ambiente `AREA_DE_SERVICO`, reservado) · **1D** · [EVD B3]
   A cara nova: o cômodo pequeno colado na cozinha, ou o canto dela, com o tanque, a máquina de lavar, o varal e o cesto de roupa de hoje. O
   tanque define o cômodo (até 80%). Seco. O id é `tanque_de_lavar` ("tanque" já é o da indústria).
-- [ ] **A** a cena do teto caído (uma entrada nova no `Interiores.Cena`; o nome a registrar na fase 0) · **1D** · [EVD B5]
+- [x] **A** a cena do teto caído (uma entrada nova no `Interiores.Cena`; o nome a registrar na fase 0) · **1D** · [EVD B5]
   Debaixo do buraco do teto (o `Comodos` já acha), o entulho e os móveis tombados e gastos, em metade dos buracos; o `SAL_CENAS`; no máximo
   uma por prédio; λ ≤ 0,5 por caminhada.
-- [ ] **A** a cena da última rodada (uma entrada nova no `Interiores.Cena`) · **1D** · [EVD B5]
+- [x] **A** a cena da última rodada (uma entrada nova no `Interiores.Cena`) · **1D** · [EVD B5]
   As garrafas e os copos em todas as mesas do bar (a variante de hoje da `mesa_de_bar`), as cadeiras tombadas, os cacos: 5% dos bares.
 
 EVD é o `estudo-vidro-e-decoracao.md` da variação ([[../variacao/estudo-vidro-e-decoracao]]): B3 os blocos, B5 as cenas.
+
+### 1.1 Os acréscimos das respostas do dono (18/10/2026)
+
+As linhas novas que as respostas da seção 5 pediram ([[../../01-capitulo-1-ambientacao]], "Sem restrições inventadas"). Como as
+pendências, não contam entre os 289; todas A, todas na onda 1 ([[plano-onda1]]).
+
+- [x] **A** `minerio_de_ferro_empobrecido` — o minério de ferro empobrecido, a pedra com pouca pinta de ferro · **1M** · [a resposta 6] ⚑
+  O bloco novo das Ruínas: "a textura de ferro é reduzida, representando pouca quantidade de ferro na pedra". Onde: as bancadas e as pilhas
+  da mineradora; a carga da gôndola do trem (a pintura da 1C). Até o dono dizer, nunca nasce sozinho no subsolo: só nas estruturas.
+- [x] **A** a carga da gôndola do trem com a cara do minério de ferro empobrecido · **1C** · [a resposta 6] ◆
+  O acessório "minerio" da `GONDOLA` redesenhado no `lab/veiculos/gondola.py`, com a mesma chance de hoje (minério 40%, sucata 15%, vazia
+  45%): só a arte muda.
+- [x] **A** os números pintados: o portão, a ilha da esteira, o túnel e a plataforma do metrô · **1R** · [a resposta 1] ⚑ ◆
+  O bloco `numero_na_parede` (os algarismos de 0 a 9 em 2 cores, na parede, nenhuma letra), posto pelo `PrediosDoAeroporto` (o portão da
+  sala de embarque, a ilha de cada esteira) e pelo `PlanoDoMetro` (o número da linha no túnel, o da estação na plataforma). O número da
+  frota do fora de estrada é pintado no veículo (a 1C); o do colete do mototáxi, no táxi (a 3C); os itens de depois usam o mesmo bloco.
+- [x] **A** `berco` — o berço vazio · **1D** · [a resposta 5] ⚑
+  Onde: o quarto da casa (o de casal ou o segundo quarto) · raro a ocasional (proposta: 20 a 35% das casas com dois quartos). Variações:
+  inteiro, gasto, tombado; a grade com uma ripa faltando; o mosquiteiro rasgado. O `quarto_de_crianca` (3D) o usa.
 
 ## 2. Os números da lista
 
@@ -107,8 +128,7 @@ EVD é o `estudo-vidro-e-decoracao.md` da variação ([[../variacao/estudo-vidro
 | **total** | **32** | **137** | **120** | **289** |
 
 Pela frente que faz: dos 137 blocos novos, 93 são da decoração, 43 das Ruínas e 1 do Carros (o `desencarcerador`); dos 38 estados e
-variantes, 12 são de veículos; as 24 estruturas são das Ruínas, menos 1 (a `esteira_rolante_plana`, um arranjo da decoração). **As linhas a riscar: 310** (os
-289, as 10 pendências e as 11 bases). As 10 promoções: a A, as `prateleiras_caidas`, o `britador_primario`, as `pilhas_de_brita`, o
+variantes, 12 são de veículos; as 24 estruturas são das Ruínas, menos 1 (a `esteira_rolante_plana`, um arranjo da decoração). **As linhas a riscar: 314** (os 289, as 10 pendências, as 11 bases e os 4 acréscimos das respostas do dono, a seção 1.1). As 10 promoções: a A, as `prateleiras_caidas`, o `britador_primario`, as `pilhas_de_brita`, o
 `trecho_de_correia`, a `gondola_ultimos_produtos` e a `caixa_registradora_arrombada`; a B, o `desencarcerador`, os `cunhetes_vazios`, o
 `bau_de_brinquedos` e os `brinquedos_no_chao`. O único A fora da onda 1 é o `setores_do_hospital`: vai na onda 2, com os itens que enchem os
 setores. A conta por onda e por frente está na seção 7.
@@ -132,7 +152,7 @@ objeto pequeno e a cena.
 - [ ] **B** `comodos_do_presidio` — a administração, a revista, a enfermaria e a oficina do presídio · **2A** · [LA 33] ◆ ?7
   Variações: a administração com a diretoria; a revista com o pórtico e o raio-x; a enfermaria (50%); a oficina de marcenaria (as bancadas e
   as tábuas) e a de costura (com a `maquina_de_costura`, onda 4); a sala saqueada na administração. Pede a base 11 (os retângulos publicados).
-  A oficina do presídio pede nome próprio (não é a OFICINA do posto); a REVISTA é a mesma do terminal. Antes: a ?7.
+  A oficina do presídio pede nome próprio (não é a OFICINA do posto); a REVISTA é a mesma do terminal. A ?7 respondida (18/10/2026): vale o código; o corredor, a administração e a sala de revista não ficam vazios.
 - [ ] **B** base 11 — os pátios e os cômodos que as Ruínas publicam (não conta entre os 289) · **2R** · [julgamento, os contratos novos]
   O retângulo do pátio de trás da delegacia, no molde do `PrediosDoPresidio.patioDosVeiculos`; as baias e o pátio de trás do quartel; os
   retângulos da administração, da revista e dos pavilhões do presídio; as paredes de dentro do andar de cima da delegacia (o
@@ -153,7 +173,7 @@ objeto pequeno e a cena.
 
 #### Veículo novo
 
-- [ ] **A** `moto_da_policia` — a moto de patrulha (a trail alta), com os batedores ⚑ · **1C** · [EM 1]
+- [x] **A** `moto_da_policia` — a moto de patrulha (a trail alta), com os batedores ⚑ · **1C** · [EM 1]
   Onde: a frente da delegacia (30%), os bloqueios (35%), o pátio do presídio (15%), a calçada da metrópole (1 em ~150 motos, nunca na vila);
   o pátio de trás (20%) com a base 11 (onda 2); o comboio do M4A3 · ocasional (~4 por metrópole). Variações: o descanso lateral, deitada, o
   cavalete central (a pose nova); a farda da cidade; os alforjes, o bauleto, o para-brisa, o giroflex, a sirene, a antena; o alforje aberto
@@ -174,7 +194,7 @@ objeto pequeno e a cena.
   desenho da `mesa_de_escritorio`); a central cheia; os nichos vazios com os cabos soltos; o microfone pendurado até o chão; tombada com os
   rádios no chão; a gasta; a forma militar (os rádios oliva, a chave de Morse) e a saqueada (da `bancada_de_radio`, fundida). Pede a base 6.
 - [ ] **B** `quadro_de_investigacao` — o mapa da cidade, os alfinetes, as fotos e o barbante · **2A** · [EM 13]
-  Onde: a delegacia, o quartel · ocasional. Variações: o mapa só (sem palavra); com os alfinetes; o quadro com as fotos sem rosto e o
+  Onde: a delegacia, o quartel · ocasional. Variações: o mapa só (sem palavra); com os alfinetes; o quadro com as fotos e o
   barbante; meio despencado; rasgado; as fotos caídas no chão; 2 ou 3 emendados (raríssimo). Na parede (o CIMA).
 - [ ] **B** `riscos_na_parede` — os riscos de contagem na parede · **2A** · [EM 17]
   Onde: a cela (da delegacia e do presídio); as marcas de altura na casa (da `riscos_na_parede` das lacunas, fundida) · ocasional.
@@ -182,12 +202,12 @@ objeto pequeno e a cena.
   metade. Na parede, sem colisão; risco não é letra.
 - [ ] **C** `armario_de_provas` — o armário-gaiola de tela com os sacos de provas · **4S** · [EM 9]
   Onde: a delegacia (a SALA_DE_PROVAS) · ocasional. Variações: cheio e fechado; arrombado (a tela rasgada, os sacos no chão em volta);
-  vazio; tombado de frente (só na sala saqueada). Pode ser o guardado da delegacia. Nenhuma arma.
+  vazio; tombado de frente (só na sala saqueada). Pode ser o guardado da delegacia. As armas apreendidas podem aparecer nos sacos (o dono, 18/10/2026).
 - [ ] **C** `espelho_falso` — o vidro espelhado escuro do interrogatório · **4S** · [EM 11]
   Onde: a delegacia (o INTERROGATORIO) · ocasional. Variações: inteiro; trincado (a rachadura da vidraça da 2G); estilhaçado; a moldura
   torta, pendurada por uma ponta; de 1 a 3 blocos emendados (a lógica da longarina).
 - [ ] **C** `canto_da_identificacao` — a régua de altura e a câmera no tripé · **4S** · [EM 16]
-  Onde: a delegacia · ocasional. Variações: só a régua (sem número); a régua com a câmera de frente; o tripé tombado; o tripé sem a câmera;
+  Onde: a delegacia · ocasional. Variações: só a régua (com os números da altura); a régua com a câmera de frente; o tripé tombado; o tripé sem a câmera;
   a régua descascada.
 - [ ] **C** `maquina_de_costura` — a industrial e a de pedal · **4S** · [LA 34]
   Onde: a oficina do presídio (comum nela), a loja de roupa, a casa. Variações: a industrial e a de pedal (2 desenhos); a cabeça caída no
@@ -252,7 +272,7 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **A** `hidrante_de_coluna` — o hidrante de calçada · **1R** (+1C) · [EM 33]
+- [x] **A** `hidrante_de_coluna` — o hidrante de calçada · **1R** (+1C) · [EM 33]
   Onde: as calçadas · comum na avenida. Variações: inteiro; desbotado; sem as tampas (a corrente pendurada); torto, batido (1 em 4 com o
   carro encostado: o `NoPoste` aceita o hidrante como alvo); arrancado, deitado com o toco; branco ou prata (5%); a ferrugem 1 a 3. Seco. A
   reserva na `Sinalizacao`.
@@ -311,7 +331,7 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **A** `interiores_da_base` — os interiores da base · **1F** · [MI 1]
+- [x] **A** `interiores_da_base` — os interiores da base · **1F** · [MI 1]
   Pôr fora dos `Predio`: as obras da base chegam à decoração, no molde do `InterioresDaIndustria`, pelas partes com nome da `PlantaDaBase`
   (com a guarita nova na portaria). As receitas: o ALOJAMENTO (os beliches nas paredes compridas, o corredor no meio, o baú no pé, o armário,
   os coturnos e o equipamento soltos, o extintor e o relógio de hoje), a SALA_DE_RADIO, o PAIOL, a GARAGEM_MILITAR, o HANGAR_DO_CACA, a
@@ -434,7 +454,7 @@ objeto pequeno e a cena.
 
 - [ ] **B** `partida_as_pressas` — o alojamento evacuado · **2S** · [MI 7]
   Onde: 1 alojamento por base · rara (1 em 4 bases). Variações: só o térreo revirado; os dois andares; o `colchao_no_chao` arrastado até a
-  porta; os capacetes em fila perto da porta. Só objetos, nenhuma arma. O `SAL_CENAS`.
+  porta; os capacetes em fila perto da porta. Os objetos e, às vezes, as armas largadas (o dono, 18/10/2026). O `SAL_CENAS`.
 - [ ] **B** `paiol_arrombado` — o paiol arrombado e o lacrado · **2S** (+2B) · [MI 19]
   Onde: o paiol de toda base · por base. Variações: arrombado com a porta no chão; com a porta só torta; o lacrado em ordem; meio enterrado
   (a rampa de entulho até 1/3 do chão). Os `cunhetes_vazios` e a `caixa_militar_aberta` (2B); a folha do portão deitada pelo
@@ -464,7 +484,7 @@ objeto pequeno e a cena.
   CENTRO_CIRURGICO, a UTI, a LAVANDERIA_HOSPITALAR e o NECROTERIO; as receitas no `Interiores`. Variações: começar pela ponta do saguão ou
   pela do fundo; o hospital pequeno (3 andares) sem centro cirúrgico; o destruído (os setores do térreo só onde o cômodo sobrou). Hoje todo
   cômodo fora a recepção é enfermaria. Vai na onda 2, com os itens que enchem os setores; o RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO
-  (este só com o sim da ?3) nascem na onda 4, com as máquinas deles. O LABORATORIO é o mesmo da indústria e da mina; o CONSULTORIO, o do
+  (a ?3 respondida em 18/10/2026: entra) nascem na onda 4, com as máquinas deles. O LABORATORIO é o mesmo da indústria e da mina; o CONSULTORIO, o do
   posto de saúde.
 - [ ] **B** base 1 — o TETO para outros blocos (não conta entre os 289) · **2S** · [julgamento, pendurar no teto]
   Pendurar no teto outro bloco que não a luminária (o TETO da parte 2 só põe a `luminaria_de_teto` emprestada). Servem: a
@@ -534,8 +554,7 @@ objeto pequeno e a cena.
   Onde: o curativo, a emergência, o consultório, o centro cirúrgico · ocasional. Variações: o de curativo (os potes e a cuba) e o de
   instrumental (as caixas de inox furadas: o do centro cirúrgico); vazio; tombado.
 - [ ] **C** `negatoscopio` — a caixa de luz apagada com a radiografia · **4S** · [SA 21] ?4
-  Onde: o consultório, o raio-x · ocasional. Variações: vazio; com o filme (o tórax, a mão, o joelho só com o sim da ?4; senão o filme
-  escuro); rachado; o filme caído no chão.
+  Onde: o consultório, o raio-x · ocasional. Variações: vazio; com o filme (o tórax, a mão, o joelho, com os ossos: a ?4 respondida em 18/10/2026); rachado; o filme caído no chão.
 - [ ] **C** `aparelho_de_raio_x` — a mesa de raio-x e a coluna do tubo · **4S** · [SA 22]
   Onde: a sala de raio-x (com ele nasce o setor RAIO_X) · rara. Variações: completo; o cabeçote pendurado; a coluna tombada sobre a mesa;
   só a mesa, a coluna arrancada e os parafusos no chão.
@@ -548,9 +567,9 @@ objeto pequeno e a cena.
 - [ ] **C** `lavadora_industrial` — a lavadora de escotilha · **4S** · [SA 29]
   Onde: a lavanderia do hospital (com ela nasce o setor), a do presídio · rara. Variações: fechada; a porta aberta; o vidro estilhaçado; a
   porta caída no chão. Seca.
-- [ ] **C** `camara_fria_de_gavetas` — as gavetas de inox do necrotério, vazias · **4S** · [SA 30] ?3
+- [ ] **C** `camara_fria_de_gavetas` — as gavetas de inox do necrotério · **4S** · [SA 30] ?3
   Onde: o necrotério · rara. Variações: fechada; uma aberta com a bandeja vazia; as duas abertas; uma porta caída; a bandeja com o lençol
-  dobrado. Nenhum corpo. Só entra com o sim da ?3.
+  dobrado. Os esqueletos em sacos pretos abertos e fechados; as gavetas abertas vazias ou fechadas (a ?3 respondida em 18/10/2026).
 - [ ] **C** `balanca_antropometrica` — a balança alta de cursores · **4S** · [SA 34]
   Onde: o consultório do posto, a triagem · ocasional. Variações: inteira; sem a haste de altura; os cursores caídos; tombada.
 - [ ] **C** `cadeira_de_dentista` — o equipo do dentista · **4S** · [SA 35]
@@ -596,22 +615,22 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **A** `ambientes_do_aeroporto` — o terminal com os seus cômodos, o hangar e a torre · **1D** · [AE 40] ◆ ?13
+- [x] **A** `ambientes_do_aeroporto` — o terminal com os seus cômodos, o hangar e a torre · **1D** · [AE 40] ◆ ?13
   As linhas do TERMINAL, do HANGAR e da TORRE_DE_CONTROLE no `Ambiente.POR_NOME` e no `Interiores.ambientes`: o SAGUAO (a linha do check-in a 6
   da fachada da frente), a ESPERA (a sala de embarque, pela porta da ponte no andar de cima), a RESTITUICAO (o anel da esteira), a REVISTA (a
   mesma do presídio); o HANGAR; a torre como sala de controle. Variações: o regional e o internacional (2 ou 3 esteiras, a passarela); o
   terminal destruído (a densidade de 15%, as lojas reviradas); o hangar grande e o hangarzinho. A IMIGRACAO e as caras FREE SHOP e
   REVISTARIA nascem na onda 4, com os itens que as definem; a REVISTA ganha o raio-x e o pórtico na onda 2. As fotos de antes do terminal
-  deixam de valer (?13).
+  deixam de valer (a ?13 respondida: pode continuar).
 - [ ] **B** base 2 — a parede no alto (não conta entre os 289) · **2A** · [julgamento, a parede no alto]
   O 2º e o 3º bloco da parede do saguão de pé-direito duplo (o CIMA de hoje só põe no bloco de cima do piso). Serve o `painel_de_palhetas`.
 
 #### Estrutura nova
 
-- [ ] **A** `esteira_de_restituicao` — o carrossel de bagagem de verdade ⚑ · **1R** (+1D) · [AE 3] ◆ ?1
+- [x] **A** `esteira_de_restituicao` — o carrossel de bagagem de verdade ⚑ · **1R** (+1D) · [AE 3] ◆ ?1
   Onde: o fundo do saguão, no lugar do anel de chapa de hoje · define a restituição. Variações: a reta, a curva e a entrada; a placa
   levantada; o vão (duas placas faltando, a corrente e os roletes à mostra); a mala esquecida em cima; as placas arrancadas no chão em volta;
-  a ilha com o número (só com o sim da ?1; senão a ilha lisa); a cena rara "a restituição esquecida" (as malas abertas, o carrinho de bagagem
+  a ilha com o número pintado (a ?1 respondida; o `numero_na_parede`, da 1R); a cena rara "a restituição esquecida" (as malas abertas, o carrinho de bagagem
   tombado: 20%, com as malas novas da onda 2). Bloco novo das Ruínas; o `PrediosDoAeroporto` troca a CHAPA do anel por ele.
 - [ ] **C** `esteira_rolante_plana` — a passarela rolante parada · **4A** · [AE 4]
   Onde: os corredores das alas do internacional · 50% dos internacionais. Variações: a ponta; o meio; o meio sem o vidro de um lado (os
@@ -642,11 +661,11 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **A** `balcao_de_check_in` — o balcão do check-in com o monitor e a balança ⚑ · **1D** · [AE 1] ◆
+- [x] **A** `balcao_de_check_in` — o balcão do check-in com o monitor e a balança ⚑ · **1D** · [AE 1] ◆
   Onde: a fileira do check-in no saguão · define o saguão. Variações (6 desenhos): o monitor apagado; sem o monitor (o furo e os cabos); a
   impressora de etiquetas com o rolo caindo; a balança; a balança arrancada; a ponta com a divisória de vidro fosco; inteiro e gasto; a
   fileira saqueada (40 a 70% sem o monitor). O `PrediosDoAeroporto` deixa de pôr a BASE na fileira.
-- [ ] **A** `assento_de_embarque` — a fileira dupla de assentos de costas ⚑ · **1D** · [AE 12]
+- [x] **A** `assento_de_embarque` — a fileira dupla de assentos de costas ⚑ · **1D** · [AE 12]
   Onde: a sala de embarque, o meio do saguão; o metrô (emprestado pelo `metro_na_decoracao`) · define a espera; 60% dos saguões. Variações:
   o perfurado de aço; o estofado azul ou preto; com a mesinha e a lixeira; sem os assentos (só a viga e os braços); de um lado só; a fileira
   tombada. As vizinhas emendam.
@@ -662,7 +681,7 @@ objeto pequeno e a cena.
   fita de interdição do organizador. O vão passa.
 - [ ] **B** `balcao_do_portao` — o púlpito do portão · **2A** · [AE 11] ?1
   Onde: a sala de embarque · define o portão. Variações: inteiro; sem o monitor; com os papéis sem letra no tampo; tombado; o número na
-  parede inteiro, desbotado ou meio apagado, ou sozinho sem o balcão (só com o sim da ?1; senão sem número).
+  parede inteiro, desbotado ou meio apagado, ou sozinho sem o balcão (a ?1 respondida: o número pintado pela 1R, na onda 1).
 - [ ] **B** `painel_de_palhetas` — o painel de voos de palhetas, vazio ⚑ · **2A** · [AE 14]
   Onde: o alto da parede do saguão (base 2); suspenso (base 1) · 25 a 60% dos terminais. Variações: todo preto; com palhetas faltando; com
   palhetas tortas (lisas, como uma letra que não se lê); a moldura vazia; pendurado torto; as palhetas caídas no chão.
@@ -671,7 +690,7 @@ objeto pequeno e a cena.
   cabos pendurados); as duas faltando; o pedestal tombado com a tela no chão; o pendurado torto por um cabo (base 1). Os televisores do
   pedido.
 - [ ] **B** `placa_de_pictograma` — a placa suspensa com os 6 pictogramas · **2A** · [AE 16] ?9
-  Onde: todo o terminal; o metrô (emprestada) · 60% dos cômodos. Variações: os 6 pictogramas (as figuras do sanitário pela ?9); suspensa
+  Onde: todo o terminal; o metrô (emprestada) · 60% dos cômodos. Variações: os 6 pictogramas (as silhuetas de homem e de mulher no sanitário: a ?9 respondida); suspensa
   (base 1); pendurada por um cabo; caída no chão; na parede (o CIMA); o fundo amarelo ou azul. Sem palavra.
 - [ ] **B** `carrinho_de_bagagem` — o carrinho de bagagem e a fila encaixada · **2A** · [AE 21]
   Onde: o saguão, a restituição · 60% dos saguões. Variações: vazio; com a mala e a bolsa; com a mochila; a fila de três encaixados (as
@@ -691,9 +710,9 @@ objeto pequeno e a cena.
 - [ ] **C** `cabine_de_imigracao` — o cubículo da imigração, sem país · **4A** · [AE 20]
   Onde: o internacional (com ela nasce a IMIGRACAO) · define a imigração. Variações: inteira; o vidro estilhaçado (a 2G); a portinhola
   arrancada; os papéis espalhados; revirada.
-- [ ] **C** `carrinho_de_bebe` — o carrinho de bebê, sempre vazio · **4A** · [AE 26] ?5
+- [x] **C** `carrinho_de_bebe` — o carrinho de bebê, sempre vazio · **1F** (+1D) · [AE 26] ⚑
   Onde: a fila, o portão, a restituição; a sala e a praça · raro, no máximo 1 por terminal. Variações: a capota erguida ou baixada; dobrado;
-  tombado; sem uma roda; as 3 cores. Só com o sim da ?5.
+  tombado; sem uma roda; as 3 cores. A ?5 respondida (18/10/2026): no aeroporto e, bem menos, nas ruas; sobe para a onda 1 (a arte e as ruas da 1F, o aeroporto da 1D: o [[plano-onda1]]).
 - [ ] **C** `macaco_de_aviao` — o macaco tripé amarelo · **4A** · [AE 35]
   Onde: o hangar · 60% dos hangares. Variações: aberto; erguido; dobrado na parede; tombado; sem uma perna; debaixo da asa (a cena do
   `motor_no_berco`). O desenho nasce no `caca_em_manutencao` (a seção 4).
@@ -748,7 +767,7 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **A** `galpao_pela_planta` — o galpão pela planta, a indústria por dentro · **1F** · [IN 1] ◆
+- [x] **A** `galpao_pela_planta` — o galpão pela planta, a indústria por dentro · **1F** · [IN 1] ◆
   O `InterioresDaIndustria` deixa de dar o GALPAO a todo lote (o `case LOTE`): a usinagem, o envase e o ensacamento pela cara do lote (os
   ambientes novos no fim do `Ambiente`, os nomes a registrar); e o pós-passe da parte 2 na indústria (o extintor, o relógio, a luminária, a
   variante; e por ele o `relogio_de_ponto`, a `placa_de_seguranca` e o `abrigo_de_mangueira`). Variações: o fundo do galpão de hoje em ~30%
@@ -764,11 +783,11 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **A** `torno_mecanico` — o torno parado e o cavaco no chão ⚑ · **1F** · [IN 2]
+- [x] **A** `torno_mecanico` — o torno parado e o cavaco no chão ⚑ · **1F** · [IN 2]
   Onde: a usinagem; a oficina da mineradora; as mecânicas grandes (raríssimo) · comum na usinagem. Variações: inteiro; gasto (sem a
   manivela, a bandeja cheia de cavaco); desmontado (a placa caída, a tampa das engrenagens aberta); a peça presa (25%); o verde-máquina ou o
   cinza-azulado; o cavaco nenhum, pouco ou muito.
-- [ ] **A** `trecho_de_correia` — os roletes em calha e a correia, as esteiras longas ⚑ · **1M** · [IN 8] ◆ (nota 4, sobe a A: o `britador_primario` e as `pilhas_de_brita` não funcionam sem ele)
+- [x] **A** `trecho_de_correia` — os roletes em calha e a correia, as esteiras longas ⚑ · **1M** · [IN 8] ◆ (nota 4, sobe a A: o `britador_primario` e as `pilhas_de_brita` não funcionam sem ele)
   Onde: a mineradora (as longas); os silos e o alto-forno (no lugar da chapa de hoje) · comum na mina e nos silos. Variações: com a correia;
   sem (o esqueleto dos roletes); a correia rasgada pendurada no vão; caída ao longo da linha; roletes faltando; a brita velha no V ou o pó de
   cimento; o trecho caído (raro). O bloco no eixo, como o poste. Na onda 1, na mina; a troca nos silos e no alto-forno muda a digital (o dono
@@ -867,33 +886,33 @@ objeto pequeno e a cena.
 
 #### Estrutura nova
 
-- [ ] **A** `mineradora` — a mineradora, o lugar novo ⚑ · **1M** (+1C) · [IN 27] ?6
+- [x] **A** `mineradora` — a mineradora, o lugar novo ⚑ · **1M** (+1C) · [IN 27] ?6
   Onde: a franja das metrópoles · a chance do aterro sanitário (31% das metrópoles: "a chance de aparição igual à dos terrenos sanitários").
   Variações: a cava de encosta ou de poço; a rocha pela semente (o granito, o basalto; o calcário perto do distrito com os silos de cimento);
   a pequena (1 bancada, o britador e 2 pilhas) e a grande (3 a 5 bancadas, a planta inteira); o estado de 0,25 a 0,9 (a esteira partida, a
-  oficina sem o telhado, o talude desabado); a picape com a haste e a bandeirola. Sem minério nenhum: a cava, a rocha, o britador, as esteiras
+  oficina sem o telhado, o talude desabado); a picape com a haste e a bandeirola. Sem os minérios do jogo (só o minério de ferro empobrecido do dono, nas bancadas e nas pilhas, a seção 1.1): a cava, a rocha, o britador, as esteiras
   e os caminhões. Um pacote novo nas Ruínas no molde do `residuos` (o sítio, a planta, os desenhos, as obras, o terreno reservado e o contrato
   para os outros mods); o `NaMineradora` do Carros (1C); o `/dd mineradora ir` e `contar`; uma fonte nova no medidor (a rara de longe, com o
-  teto do aterro). O interior das obras dela (o escritório, a oficina, o vestiário) pela decoração, nas ondas 3 e 4. Antes: a ?6.
-- [ ] **A** `cava_em_bancadas` — a cava em bancadas, a leira e os blocos de rocha · **1M** · [IN 28]
+  teto do aterro). O interior das obras dela (o escritório, a oficina, o vestiário) pela decoração, nas ondas 3 e 4. A ?6 respondida (18/10/2026): o minério de ferro empobrecido (a seção 1.1), da 1M.
+- [x] **A** `cava_em_bancadas` — a cava em bancadas, a leira e os blocos de rocha · **1M** · [IN 28]
   Onde: a mineradora · uma por mina. Variações: de 2 a 5 bancadas; a encosta ou o poço com a rampa em espiral; o talude desabado (30% das
   cavas); o mato seco nas bermas velhas; a pilha de desmonte grande, pequena ou comida pela pá; a bomba de drenagem no fundo (50%, com a
   `bomba_centrifuga`, onda 3); de 0 a 6 matacões por bancada; a face com as meias-canas dos furos nas 3 rochas. Os 3 blocos novos da rocha.
-- [ ] **A** `britador_primario` — o britador de mandíbulas e o rompedor · **1M** · [IN 29] (nota 4, sobe a A: a mineradora pequena não existe sem ele)
+- [x] **A** `britador_primario` — o britador de mandíbulas e o rompedor · **1M** · [IN 29] (nota 4, sobe a A: a mineradora pequena não existe sem ele)
   Onde: a mineradora · um por mina. Variações: o matacão preso na boca da moega (40%); o rompedor de pé, abaixado sobre uma pedra ou caído
   com o braço partido; um volante faltando; a moega vazia ou com o rachão velho; a cabine de comando no alto do muro (50%, com o
   `painel_de_controle` de hoje dentro). O bloco do volante no molde da `porta_do_cofre`.
-- [ ] **A** `pilhas_de_brita` — as pilhas cônicas e o silo de expedição · **1M** · [IN 31] (nota 4, sobe a A: idem)
+- [x] **A** `pilhas_de_brita` — as pilhas cônicas e o silo de expedição · **1M** · [IN 31] (nota 4, sobe a A: idem)
   Onde: a mineradora · comum na mina, nunca fora. Variações: o cone inteiro; o comido pela pá (30%: a `pa_carregadeira` na frente entra na
   onda 3); o desmoronado; as 3 cores de rocha; de 2 a 6 pilhas; o silo de expedição com o basculante de hoje debaixo da comporta (25%). O pó
   de pedra e o rachão são blocos novos (com as camadas e o inclinado do cascalho).
 
 #### Veículo novo
 
-- [ ] **A** `caminhao_fora_de_estrada` — o caminhão fora de estrada ⚑ · **1C** · [IN 36] ?1
+- [x] **A** `caminhao_fora_de_estrada` — o caminhão fora de estrada ⚑ · **1C** · [IN 36] ?1
   Onde: a mineradora · 2 a 6 por mina. Variações: de rodas, parado; a caçamba com o rachão (30%); sem um pneu (o eixo no calço; o
   `pneu_gigante` ao lado na onda 3); na oficina sem os pneus de trás, nos cavaletes; tombado de lado na leira (3%, um por mina no máximo); a
-  ferrugem e os amassados de hoje; a caçamba basculada (15%, com a base 9, onda 3); o número da frota só com o sim da ?1. O `NaMineradora`
+  ferrugem e os amassados de hoje; a caçamba basculada (15%, com a base 9, onda 3); o número da frota pintado (a ?1 respondida). O `NaMineradora`
   lê o contrato da 1M.
 - [ ] **B** `escavadeira_hidraulica` — a escavadeira de esteiras ⚑ · **3C** · [IN 37]
   Onde: a mineradora · 1 a 3 por mina. Variações: o descanso (a caçamba no chão); cavando a pilha de desmonte; carregando o caminhão (10%: o
@@ -971,12 +990,12 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Variante ou estado novo
 
-- [ ] **A** `garrafa_pet` — a garrafa PET de verdade ⚑ · **1F** · [RU 2]
+- [x] **A** `garrafa_pet` — a garrafa PET de verdade ⚑ · **1F** · [RU 2]
   Onde: a calçada, a sarjeta, os focos, o metrô; a lanchonete, a sala, a escola · comum. Variações: deitada, girada pelo lugar (a mais
   comum); de pé (rara, perto da parede e no canto); amassada, com os vincos; sem a tampa; o fundo cortado; os 3 corpos e as 5 cores das
   tampas e das faixas; o grupo de hoje refeito; dentro do bag da carroça; na meia-laje. Os estados novos no mesmo id da 1L (hoje uma pose só,
   de 2,5 px).
-- [ ] **A** `jornal_dobrado` — o jornal dobrado, enrolado, amarrado e preso; as revistas; os jornais na porta ⚑ · **1F** · [RU 6]
+- [x] **A** `jornal_dobrado` — o jornal dobrado, enrolado, amarrado e preso; as revistas; os jornais na porta ⚑ · **1F** · [RU 6]
   Onde: a calçada, o ponto, a banca, a porta das casas; a sala · comum a rara (a porta). Variações: dobrado; enrolado (1 a 3); a pilha
   amarrada inteira ou rasgada; as revistas em leque; os 3 amarelados; o enrugado da chuva; os jornais na porta (2 a 5 enrolados empilhados na
   frente do portão, cada um mais amarelo que o de cima: a entrega que ninguém recolheu, pela porta do `PontosDeColeta`); o esquecido no banco
@@ -991,7 +1010,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Objeto pequeno
 
-- [ ] **A** `latinha` — a latinha de alumínio de pé e a lata de conserva aberta ⚑ · **1F** · [RU 1]
+- [x] **A** `latinha` — a latinha de alumínio de pé e a lata de conserva aberta ⚑ · **1F** · [RU 1]
   Onde: a calçada, a sarjeta, os focos, o metrô; o bar, a lanchonete, a cozinha · comum, na cota de hoje. Variações: de pé; deitada e
   girada (0°, 22,5°, 45°); amassada no meio (a ampulheta); pisada (o disco com o aro à mostra); as 6 cores, desbotadas fora e vivas dentro; a
   de conserva aberta, deitada, amassada, enferrujada (a arte da lata de conserva é a dos `produtos_no_chao`, da 1D); o par e o trio (as
@@ -1042,7 +1061,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Bloco novo
 
-- [ ] **A** `orelhao` — o telefone público da calçada · **1R** · [RU 37] ?8
+- [x] **A** `orelhao` — o telefone público da calçada · **1R** · [RU 37] ?8
   Onde: as calçadas, as praças; o mezanino do metrô (pela base 10) · ocasional. Variações: inteiro; o fone pendurado pelo fio, parado; sem o
   fone; sem o aparelho (só a concha e os parafusos); a concha rachada, furada ou faltando um pedaço; o poste torto; caído (a concha no chão,
   o poste deitado pelas juntas); a fileira de 2 e de 3; as 4 cores. Na `Sinalizacao`, com a reserva. Mudo.
@@ -1090,7 +1109,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Veículo novo
 
-- [ ] **A** `patinete` — o elétrico de aluguel, o particular e o de criança ⚑ · **1C** · [RU 14] ?11
+- [x] **A** `patinete` — o elétrico de aluguel, o particular e o de criança ⚑ · **1C** · [RU 14] ?11
   Onde: as calçadas da metrópole, os acessos do metrô, as praças · ocasional na metrópole. Variações: deitado de lado (o mais comum); de pé
   no descanso; encostado na parede, no poste, na lixeira ou no arco; dobrado (o particular); na sarjeta; a pilha de 2 a 4; sem a roda da
   frente; o guidão partido; a bateria arrancada (a caixa vazia debaixo do deck: a energia é a moeda, a ideia só mostra a falta); as cores da
@@ -1114,7 +1133,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 - [ ] **B** `taxi` — o táxi na cor da cidade, o ponto de táxi e o ponto de mototáxi · **3C** (+3R) · [RU 20] ?1
   Onde: as ruas da metrópole, a frente do hospital e da estação; a praça da vila · ocasional. Variações: o sedã e o hatch; as 6 cores por
   cidade; com e sem o luminoso (o caído ao lado); a faixa xadrez nas portas; o ponto com a fila, com um só ou vazio (as vagas pintadas e a
-  guarita); a guarita inteira, sem a porta ou tombada; o mototáxi com 2 a 5 motos e os coletes (o número do colete só com o sim da ?1). A
+  guarita); a guarita inteira, sem a porta ou tombada; o mototáxi com 2 a 5 motos e os coletes (o número do colete pintado: a ?1 respondida). A
   pintura nova e o luminoso no Carros; as vagas e a guarita na `Sinalizacao`.
 
 ### 3.11 O metrô (9: A 3, B 5, C 1)
@@ -1123,13 +1142,13 @@ O dono: "posters nas paredes, coisas do gênero".
 
 #### Capacidade nova de colocação
 
-- [ ] **A** `metro_na_decoracao` — o metrô chega à decoração · **1F** · [RU 23]
+- [x] **A** `metro_na_decoracao` — o metrô chega à decoração · **1F** · [RU 23]
   Pôr fora dos `Predio`: o chão da plataforma (a rasa e a ilha), o mezanino, os patamares do acesso, a passagem pela parede, o lastro (o lixo
   que caiu na via), a mancha na frente das portas abertas dos vagões; o CIMA na parede de azulejo (o extintor, o relógio de hoje); os
   empréstimos: o `assento_de_embarque` (o perfurado, de um lado só), o `monitor_de_voo` pendurado, a `placa_de_pictograma`, o
   `abrigo_de_mangueira`, cada um quando existir. A ordem do chunk: o metrô, os ganchos DEPOIS, a decoração; o teste de determinismo da ordem
   dos chunks. Pede a base 10.
-- [ ] **A** base 10 — as consultas do metrô para os outros mods (não conta entre os 289) · **1R** · [RU 23]
+- [x] **A** base 10 — as consultas do metrô para os outros mods (não conta entre os 289) · **1R** · [RU 23]
   As consultas puras novas no `estrada/PlanoDoMetro` e na `cidade/PlantaDoMetro`, no molde de `cotaEm()` e `arrancadoEm()`: a plataforma, o
   mezanino, o patamar, a parede de azulejo, o lastro. Servem: o `metro_na_decoracao`, o `lixo_acumulado` (o pé da escada), o
   `comercio_ambulante` e o `patinete` (o patamar), o `copo_descartavel` (a plataforma), a `lixeira_de_coleta_seletiva` e o `orelhao` (o
@@ -1137,13 +1156,13 @@ O dono: "posters nas paredes, coisas do gênero".
 
 #### Bloco novo
 
-- [ ] **A** `painel_de_anuncio` — o anúncio sem palavra: o painel do metrô, o mupi do abrigo, o outdoor ⚑ · **1R** · [RU 22] ?12
+- [x] **A** `painel_de_anuncio` — o anúncio sem palavra: o painel do metrô, o mupi do abrigo, o outdoor ⚑ · **1R** · [RU 22] ?12
   Onde: as paredes do metrô (comum), os abrigos, os telhados das avenidas, a entrada da cidade, os lotes vazios. Variações: os 4 tamanhos; as
-  12 imagens (só imagem: a ?12 troca a que lembra uma marca real); inteiro e desbotado; rasgado em tiras, com o cartaz de antes por baixo; sem
+  12 imagens (só imagem, sem letra; a garrafa escura com a onda branca no fundo vermelho fica, sem o nome: a ?12 respondida); inteiro e desbotado; rasgado em tiras, com o cartaz de antes por baixo; sem
   o cartaz (as marcas da cola); o acrílico trincado ou estilhaçado; a moldura torta ou caída; o outdoor sem as placas, com as camadas velhas,
   tombado, no telhado (do `outdoor`, fundido). Um `Material` novo na casca da parede do metrô; a ponta do abrigo na `Sinalizacao`; o outdoor
   pelo desenho do edifício. O mesmo jogo de imagens serve o `cartaz_colado`.
-- [ ] **A** `mapa_do_metro` — a faixa da linha e o mapa da rede, sem nenhuma letra ⚑ · **1R** · [RU 24] ?11
+- [x] **A** `mapa_do_metro` — a faixa da linha e o mapa da rede, sem nenhuma letra ⚑ · **1R** · [RU 24] ?11
   Onde: as plataformas, o mezanino, o patamar; o vagão (pelo `vagao_do_metro_por_dentro`) · comum no metrô. Variações: a faixa curta (3) e a
   longa (8); o mapa da rede de 2 × 2 e de 3 × 2; inteiro e desbotado; riscado (as riscas claras de 1 px, nunca letra); um ladrilho
   faltando; a moldura pendurada ou caída; o acrílico trincado; as 4 cores das linhas. Feito da rede de verdade (as linhas, as estações em
@@ -1171,7 +1190,7 @@ O dono: "posters nas paredes, coisas do gênero".
 - [ ] **C** `via_do_metro` — o terceiro trilho, o sinal do túnel, os números, a manutenção parada · **4R** (+4C) · [RU 27] ?1
   Onde: a via e os túneis do metrô · comum (o trilho) a raríssima. Variações: o terceiro trilho inteiro, sem a tábua, a tábua no lastro,
   arrancado (os isoladores nus) ou torto no desabamento; o sinal inteiro, com uma lente quebrada, torto ou caído (a cabeça do
-  `sinal_de_mastro`); os números do túnel e da plataforma só com o sim da ?1; o auto de linha parado no túnel com os cones. Um bit novo na
+  `sinal_de_mastro`); os números do túnel e da plataforma (pintados pela 1R na onda 1: a ?1 respondida); o auto de linha parado no túnel com os cones. Um bit novo na
   variante do TRILHO, só no metrô; a trava do vão do `VagoesDoMetro` passa a contar o terceiro trilho e o sinal.
 
 #### Cena
@@ -1235,17 +1254,17 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Variante ou estado novo
 
-- [ ] **A** `gondola_com_andar_caido` — a gôndola com o andar de cima caído; a prateleira despencada ⚑ · **1D** · [CO 1]
+- [x] **A** `gondola_com_andar_caido` — a gôndola com o andar de cima caído; a prateleira despencada ⚑ · **1D** · [CO 1]
   Onde: o mercado, a vendinha; a farmácia (a prateleira de remédios, da `prateleira_de_remedios_desabada`, fundida) · 40 a 55% dos salões, 1
   a 4 gôndolas. Variações: o andar de cima caído; os dois em V; o esqueleto; o gasto; a ponta caída à esquerda ou à direita; na prateleira de
   parede, a tábua pendurada de um lado; na de remédios, o andar do meio, o de cima ou os dois caídos. A `gondola`, a `prateleira_de_parede` e
   a `prateleira_de_remedios` passam a bloco com variante (o 0 é o de hoje); a troca no lugar pelo pós-passe (a digital das receitas não
   muda).
-- [ ] **A** `gondola_ultimos_produtos` — a gôndola com os últimos produtos contados · **1D** · [CO 4] (nota 4, sobe a A: é o mesmo bloco da gôndola com o andar caído)
+- [x] **A** `gondola_ultimos_produtos` — a gôndola com os últimos produtos contados · **1D** · [CO 4] (nota 4, sobe a A: é o mesmo bloco da gôndola com o andar caído)
   Onde: o mercado, a vendinha · 30 a 45% das gôndolas. Variações: os últimos de pé; o último produto sozinho; as cores pela posição; o gasto
   (tombados e desbotados); na prateleira de parede, a fileira de latas com o vão. As variantes 4 e 5 da mesma gôndola; os modelos dos
   `produtos_no_chao`.
-- [ ] **A** `caixa_registradora_arrombada` — a gaveta puxada, a tela furada · **1D** · [CO 6] (nota 4, sobe a A: o `mercado_saqueado` precisa dela)
+- [x] **A** `caixa_registradora_arrombada` — a gaveta puxada, a tela furada · **1D** · [CO 6] (nota 4, sobe a A: o `mercado_saqueado` precisa dela)
   Onde: os balcões com caixa, o caixa de mercado · 20 a 35% dos caixas; 70 a 80% no saque. Variações: a gaveta puxada e vazia; a gaveta
   caída no chão; a registradora arrancada (só o pé e o fio); com as notas em volta (as `cedulas_espalhadas`, onda 3); o caixa de mercado de
   gaveta pendurada e esteira cortada. O `balcao_com_caixa` e a `caixa_de_mercado` ganham variante.
@@ -1255,10 +1274,10 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Objeto pequeno
 
-- [ ] **A** `prateleiras_caidas` — as tábuas da gôndola soltas no chão ⚑ · **1D** · [CO 2] (nota 4, sobe a A: "elas espalhadas no chão" é a outra metade do pedido)
+- [x] **A** `prateleiras_caidas` — as tábuas da gôndola soltas no chão ⚑ · **1D** · [CO 2] (nota 4, sobe a A: "elas espalhadas no chão" é a outra metade do pedido)
   Onde: o corredor, na frente da gôndola quebrada · só com ela (85% delas). Variações: duas cruzadas; três em leque com os produtos no meio;
   uma com a mão-francesa presa; a tábua dobrada em V; o gasto; 2 arranjos pela posição.
-- [ ] **A** `produtos_no_chao` — as latas, a garrafa de óleo, os pacotes e as caixinhas caídos ⚑ · **1D** · [CO 3]
+- [x] **A** `produtos_no_chao` — as latas, a garrafa de óleo, os pacotes e as caixinhas caídos ⚑ · **1D** · [CO 3]
   Onde: o mercado, o estoque, a vendinha · 35 a 50% dos salões. Variações: as latas (duas de pé, uma deitada, uma amassada); o pacote
   rasgado com o grão espalhado; as caixinhas e a longa vida (uma esmagada); a mistura; o fardo de longa vida com o plástico rasgado; 2
   arranjos e as cores das faixas. Sem letra. Desenha a lata de conserva que a `latinha` usa.
@@ -1271,7 +1290,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Cena
 
-- [ ] **A** `mercado_saqueado` — o saque do mercado ⚑ · **1D** · [CO 7]
+- [x] **A** `mercado_saqueado` — o saque do mercado ⚑ · **1D** · [CO 7]
   Onde: o MERCADO · rara: 3% dos mercados, uma por prédio. Variações: o saque leve (só o fundo, as geladeiras e os caixas); o pesado (o salão
   inteiro); com o rastro na calçada (com a base 3, onda 3); só o estoque; o dominó (3 gôndolas tombadas no mesmo rumo). Usa as gôndolas, as
   prateleiras caídas, os produtos, a caixa arrombada e o `estado_aberto` (todos na 1D) e os carrinhos de hoje; o `SAL_CENAS`.
@@ -1287,7 +1306,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [ ] **B** `carro_forte` — o carro-forte e o arrombado da estrada · **3C** · [LA 23]
   Onde: a frente do banco, a rodovia · rara; a cena, raríssima. Variações: parado inteiro; a porta de trás aberta com os malotes no chão; o
   arrombado (a porta de trás arrancada a 1 a 3 blocos, a lateral rasgada, o queimado estático em volta, as cédulas na pista, os furos de bala
-  na lataria como nas placas; em 40%, a viatura batida atrás; nenhuma arma); capotado no acostamento; as cores. A mancha "cédulas" na
+  na lataria como nas placas; em 40%, a viatura batida atrás); capotado no acostamento; as cores. A mancha "cédulas" na
   `Carga`; a cena na Frota (o molde do batido no poste).
 
 #### Bloco novo
@@ -1310,7 +1329,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 - [ ] **B** `cedulas_espalhadas` — o dinheiro que não vale nada · **3D** · [LA 22]
   Onde: o cofre, os caixas, o caixa eletrônico; a `caixa_registradora_arrombada` · ocasional. Variações: poucas; muitas, cobrindo o chão do
-  cofre; os maços empilhados; com a papelada. As notas sem número nem rosto. O cofre como lugar da camada (a exceção no `Interiores`); o pé
+  cofre; os maços empilhados; com a papelada. As notas com os números do valor, sem palavra. O cofre como lugar da camada (a exceção no `Interiores`); o pé
   do caixa eletrônico pela calçada.
 - [ ] **C** `forro_caido` — as placas do forro rebaixado no chão · **4D** · [CO 25]
   Onde: o escritório, o banco, o shopping · 25 a 40% no prédio destruído. Variações: uma placa; duas sobrepostas; os pedaços com o pó
@@ -1356,13 +1375,13 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Variante ou estado novo
 
-- [ ] **A** `estado_aberto` — as portas e as gavetas abertas (o aberto é o vazio) · **1D** · [CO 30] ?2
-  Onde: as geladeiras, o guarda-roupa, os armários, as gavetas; o armário de bombeiro e o de aço (o de armas só com o sim da ?2) · 25 a 40%
+- [x] **A** `estado_aberto` — as portas e as gavetas abertas (o aberto é o vazio) · **1D** · [CO 30] ?2
+  Onde: as geladeiras, o guarda-roupa, os armários, as gavetas; o armário de bombeiro e o de aço (o de armas aberto mostra as armas: a ?2 respondida; o desenho e o estado aberto do de armas são da 1F nesta onda, o [[plano-onda1]] 4.4) · 25 a 40%
   dos postos pela receita. Variações: a geladeira de porta aberta; a de bebidas aberta; o guarda-roupa com uma ou as duas portas e a roupa
   saindo; o armário de aço de porta torta; as gavetas puxadas; o armarinho do espelho aberto; a porta arrancada no chão e a porta torta
   pendurada (dos `armarios_arrombados`, fundido). O ESTADO novo no `BlocoMovel` e no `BlocoGuardado`; o guardado com loot fica fechado (o
   `Guardados` sabe a origem).
-- [ ] **A** `estado_quebrado` — a mesa manca, a cadeira desmontada, o sofá afundado, a TV estourada · **1D** · [CO 31]
+- [x] **A** `estado_quebrado` — a mesa manca, a cadeira desmontada, o sofá afundado, a TV estourada · **1D** · [CO 31]
   Onde: a casa, o restaurante, o bar, os eletrônicos · 5 a 15% de cada. Variações: as três mesas mancas; a cadeira desmontada; o sofá
   afundado; a TV estourada; a privada sem a tampa; o box sem o vidro; o balcão de vidro estourado; a cama de estrado partido. O ESTADO novo
   em 11 móveis (a cama nas duas metades); a taxa pelo estado do prédio, como o tombado. O terceiro jeito de o tempo agir.
@@ -1381,7 +1400,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Cena
 
-- [ ] **B** `quarto_de_crianca` — a cara nova do quarto, sem berço nem rosto · **3D** · [CO 33] ◆
+- [ ] **B** `quarto_de_crianca` — a cara nova do quarto, com o berço (o `berco` nasce na 1D, na onda 1) · **3D** · [CO 33] ◆
   Onde: o menor quarto · 25% das casas com 2 quartos ou mais (é uma cara, não uma rara). Variações: o arrumado (a cama feita, os brinquedos
   no baú); o revirado; o de dois (duas camas de solteiro); o meio esvaziado; com ou sem a mesinha. A cara QUARTO_DE_CRIANCA no
   `Interiores.ambientes`; a colcha como variante da cama de solteiro (a base 6); o `bau_de_brinquedos` e os `brinquedos_no_chao`.
@@ -1477,8 +1496,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 - [ ] **B** `bandeirinhas` — a festa junina que não aconteceu · **3D** · [LA 30] ?10
   Onde: a quadra da escola, a rua da vila · raríssima. Variações: o cordão colorido; desbotado; partido, pendurado de um lado; caído e
-  embolado; só o barbante; a cena da rua (3 a 6 cordões atravessando a rua). A lenha da fogueira, empilhada e nunca acesa, só com o sim da
-  ?10. O bloco do cordão no molde do varal; o `SAL_CENAS`; pede a base 5.
+  embolado; só o barbante; a cena da rua (3 a 6 cordões atravessando a rua). A lenha da fogueira empilhada, apagada (a ?10 respondida: "não haverá fogo", nada aceso). O bloco do cordão no molde do varal; o `SAL_CENAS`; pede a base 5.
 
 ### 3.17 A rodovia, a ferrovia e o aterro (8: A 0, B 4, C 4)
 
@@ -1552,26 +1570,26 @@ integração; entre mods, a função de desenho mora no `lab/` e o gerador de ca
 | a pintura de resgate do helicóptero | o `helicoptero_amarrado_e_de_resgate` (4C) | o `heliponto_completo` (4R) |
 | o pneu (a arte comum do [[../variacao/plano]] §9.7) | o de hoje | o `pneu_gigante` (3O, em escala), o `carrinho_de_mao` (3D), a `carroca_de_catador` (3C), a `borracharia_de_estrada` (3R), os `pneus_pintados_enterrados` (4D): nenhum quarto desenho |
 
-## 5. As perguntas ao dono (antes da onda que as usa)
+## 5. As perguntas ao dono (respondidas em 18/10/2026)
 
 As 13 do [[julgamento-1]] ("As perguntas ao dono"), cada uma com o padrão que vale se o dono não responder (proposta do agente) e a primeira
-onda que precisa dela. Nada para esperando, salvo a ?7 (a trava de coerência).
+onda que precisa dela. **Todas respondidas pelo dono em 18/10/2026** ([[sem-restricoes-inventadas]]; o registro em [[../../01-capitulo-1-ambientacao]]): o padrão ficou só como história.
 
-| ? | a pergunta | o padrão | a primeira onda |
-|---|---|---|---|
-| 1 | Os números pintados fora do que já vale: o número do portão e da ilha da esteira no terminal, a frota dos caminhões da mina, o túnel e a plataforma do metrô, o colete do mototáxi | sem número: o item sai liso | 1 |
-| 2 | O armário de armas aberto e vazio, no `estado_aberto` | fica sempre fechado (a regra das armas) | 1 |
-| 3 | O necrotério (a `camara_fria_de_gavetas`), sem corpo nenhum | fora: o setor NECROTERIO não nasce | 4 |
-| 4 | Os filmes de raio-x com os ossos (o `negatoscopio`) | só o filme escuro | 4 |
-| 5 | O carrinho de bebê vazio, com o berço (a pergunta 14 da variação) | fora, como o padrão do berço | 4 |
-| 6 | A carga "minério" desenhada na gôndola do trem vira o rachão da mineradora? (a divergência 3 do [[inventario]]) | a gôndola fica como está até o dono responder; a mineradora não usa a palavra nem bloco de minério | 1 |
-| 7 | A cela do presídio: o doc 14 e o código divergem (a divergência 2 do [[inventario]]) | nenhum: a trava de coerência manda perguntar; os `comodos_do_presidio` esperam a resposta | 2 |
-| 8 | O orelhão: de quem é o lugar da rua (a pergunta 15 da variação, cujo padrão era "fora") | entra, nas Ruínas (a `Sinalizacao`, com a reserva); a outra: fora | 1 |
-| 9 | As figuras do sanitário na `placa_de_pictograma` (as silhuetas, sem rosto) | sim: a `placa_pedestre` de hoje já tem a figura sem rosto | 2 |
-| 10 | A lenha da fogueira junina das `bandeirinhas` (empilhada, nunca acesa) | fora: encosta na regra sem fogo | 3 |
-| 11 | As quatro citações que as equipes deram ao dono e que não estão no registro: "os tratores", "os dollies", "tombado, encostado, as estações", "mapas de linha SEM texto" | os itens valem por si; o registro do pedido não muda até o dono confirmar | — |
-| 12 | Uma imagem do `painel_de_anuncio` ("a garrafa escura e a onda branca num fundo vermelho") lembra uma marca real | trocar por outra imagem | 1 |
-| 13 | As fotos de antes do terminal deixam de valer com os `ambientes_do_aeroporto` | sim: o dono decide pelas pranchas novas | 1 |
+| ? | a pergunta | o padrão (antes) | a resposta do dono (respondida em 18/10/2026) | a primeira onda |
+|---|---|---|---|---|
+| 1 | Os números pintados fora do que já vale: o número do portão e da ilha da esteira no terminal, a frota dos caminhões da mina, o túnel e a plataforma do metrô, o colete do mototáxi | sem número: o item sai liso | Sim: os números valem em qualquer lugar, pintados e pichados; nesta onda, o portão, a ilha da esteira, o túnel e a plataforma (a 1R) e a frota da mina (a 1C) | 1 |
+| 2 | O armário de armas aberto e vazio, no `estado_aberto` | fica sempre fechado (a regra das armas) | Aberto ou fechado, com as armas visíveis (no futuro, o jogador as pega); na onda 1, o desenho do aberto é da 1F | 1 |
+| 3 | O necrotério (a `camara_fria_de_gavetas`), sem corpo nenhum | fora: o setor NECROTERIO não nasce | Entra: os esqueletos em sacos pretos abertos e fechados; as gavetas abertas vazias ou fechadas | 4 |
+| 4 | Os filmes de raio-x com os ossos (o `negatoscopio`) | só o filme escuro | Com os ossos (é a função do raio-X) | 4 |
+| 5 | O carrinho de bebê vazio, com o berço (a pergunta 14 da variação) | fora, como o padrão do berço | O carrinho vazio no aeroporto e, bem menos, nas ruas; o berço nas casas (os dois na onda 1) | 4 |
+| 6 | A carga "minério" desenhada na gôndola do trem vira o rachão da mineradora? (a divergência 3 do [[inventario]]) | a gôndola fica como está até o dono responder; a mineradora não usa a palavra nem bloco de minério | O bloco novo do minério de ferro empobrecido (a pedra com pouca pinta de ferro), na gôndola e na mineradora; nunca solto no subsolo | 1 |
+| 7 | A cela do presídio: o doc 14 e o código divergem (a divergência 2 do [[inventario]]) | nenhum: a trava de coerência manda perguntar; os `comodos_do_presidio` esperam a resposta | Vale o código; o corredor, a administração e a sala de revista não ficam vazios | 2 |
+| 8 | O orelhão: de quem é o lugar da rua (a pergunta 15 da variação, cujo padrão era "fora") | entra, nas Ruínas (a `Sinalizacao`, com a reserva); a outra: fora | Entra ("Pode colocar") | 1 |
+| 9 | As figuras do sanitário na `placa_de_pictograma` (as silhuetas, sem rosto) | sim: a `placa_pedestre` de hoje já tem a figura sem rosto | As silhuetas de homem e de mulher | 2 |
+| 10 | A lenha da fogueira junina das `bandeirinhas` (empilhada, nunca acesa) | fora: encosta na regra sem fogo | "Não haverá fogo": nada aceso (a lenha só apagada) | 3 |
+| 11 | As quatro citações que as equipes deram ao dono e que não estão no registro: "os tratores", "os dollies", "tombado, encostado, as estações", "mapas de linha SEM texto" | os itens valem por si; o registro do pedido não muda até o dono confirmar | Os dollies, o tombado nas estações e os mapas de linha sem texto ele já tinha pedido; o trator, não, mas quer (a área rural, leva futura) | — |
+| 12 | Uma imagem do `painel_de_anuncio` ("a garrafa escura e a onda branca num fundo vermelho") lembra uma marca real | trocar por outra imagem | A garrafa pode aparecer, sem o nome | 1 |
+| 13 | As fotos de antes do terminal deixam de valer com os `ambientes_do_aeroporto` | sim: o dono decide pelas pranchas novas | Sim, pode continuar | 1 |
 
 ## 6. A estimativa do custo (proposta do agente, 17/10/2026)
 
@@ -1584,12 +1602,12 @@ limite das digitais, o roteiro de fotos num mundo novo). Os números são dos ag
 | etapa | o que faz | tokens (alvo) | a faixa | relógio |
 |---|---|---|---|---|
 | fase 0 | o plano no código (o registro dos nomes, sais, canais, comandos e mundos; os contratos; as digitais e as provas; os ganchos da reserva) e a crítica | 1,5 M | 1,2 a 2,2 | ~3 h |
-| onda 1 | o A e as pendências: 42 linhas, 5 frentes (1D 1,3; 1F 1,2; 1R 0,9; 1M 1,3; 1C 0,8), a reserva e a integração com as fotos | 6,3 M | 5,0 a 7,8 | ~9 a 12 h |
+| onda 1 | o A, as pendências e os acréscimos do dono: 47 linhas, 5 frentes (1D 1,3; 1F 1,2; 1R 0,9; 1M 1,3; 1C 0,8), a reserva e a integração com as fotos | 6,3 M | 5,0 a 7,8 | ~9 a 12 h |
 | onda 2 | o B dos públicos e das bases: 79 linhas, 5 frentes (2S 1,3; 2A 1,3; 2B 1,1; 2R 0,9; 2C 1,5) | 6,7 M | 5,5 a 8,2 | ~10 a 13 h |
 | onda 3 | o B da indústria, da rua, do comércio, da casa, da obra e da estrada: 69 linhas, 5 frentes (3I 1,3; 3D 1,2; 3O 0,9; 3R 0,9; 3C 1,1) | 6,0 M | 4,8 a 7,5 | ~9 a 12 h |
 | onda 4 | o C, o complemento: 120 linhas, 5 frentes (4S 1,1; 4A 0,9; 4D 0,9; 4R 1,5; 4C 1,6) | 6,6 M | 5,2 a 8,4 | ~10 a 13 h |
 | a autoauditoria final | o `VariedadeTest` cheio com as fontes novas, os tetos, a complementaridade; o conserto | 1,0 M | 0,7 a 1,5 | ~2 a 3 h |
-| **tudo** | **310 linhas** | **~28 M** | **22 a 36** | **~45 a 55 h** |
+| **tudo** | **314 linhas** | **~28 M** | **22 a 36** | **~45 a 55 h** |
 
 Cada onda leva a sua checagem leve do medidor na integração; a autoauditoria final é a cheia. **Onde dá para parar** (cada onda termina com as
 pranchas para o dono):
@@ -1647,11 +1665,11 @@ reserva.
 
 | onda | frente | a família | o que faz (a seção 3 tem as linhas) | linhas | alvo |
 |---|---|---|---|---|---|
-| 1 | **1D** | D-dentro | o aeroporto (a capacidade, o check-in, os assentos), o mercado inteiro (as gôndolas, as prateleiras, os produtos, a caixa, o saque), os estados aberto e quebrado; as 7 pendências da decoração | 18 | 1,3 M |
-| 1 | **1F** | D-fora | o galpão pela planta e o torno; os interiores da base; o metrô na decoração; a latinha, a PET e o jornal | 7 | 1,2 M |
-| 1 | **1R** | Rc | o hidrante, a esteira de restituição, o orelhão, o painel de anúncio, o mapa do metrô, a base 10; o kit da vila | 7 | 0,9 M |
-| 1 | **1M** | Ro | a mineradora: o lugar, a cava, o britador, as pilhas, o trecho de correia | 5 | 1,3 M |
-| 1 | **1C** | C | a moto da polícia, o patinete, o caminhão fora de estrada; o carro partido e o caminhão no aterro | 5 | 0,8 M |
+| 1 | **1D** | D-dentro | o aeroporto (a capacidade, o check-in, os assentos), o mercado inteiro (as gôndolas, as prateleiras, os produtos, a caixa, o saque), os estados aberto e quebrado; as 7 pendências da decoração; o berço e o carrinho de bebê no aeroporto (as respostas do dono) | 19 | 1,3 M |
+| 1 | **1F** | D-fora | o galpão pela planta e o torno; os interiores da base; o metrô na decoração; a latinha, a PET e o jornal; o carrinho de bebê (o da 4A) e o armário de armas aberto | 8 | 1,2 M |
+| 1 | **1R** | Rc | o hidrante, a esteira de restituição, o orelhão, o painel de anúncio, o mapa do metrô, a base 10; o kit da vila; os números pintados | 8 | 0,9 M |
+| 1 | **1M** | Ro | a mineradora: o lugar, a cava, o britador, as pilhas, o trecho de correia; o minério de ferro empobrecido | 6 | 1,3 M |
+| 1 | **1C** | C | a moto da polícia, o patinete, o caminhão fora de estrada; o carro partido e o caminhão no aterro; a carga da gôndola | 6 | 0,8 M |
 | 2 | **2S** | D-dentro (a saúde) e D-fora (a base) | os setores do hospital e os itens deles; a base 1 (o TETO); o B dos interiores da base (o beliche, o baú, a partida, o paiol) | 16 | 1,3 M |
 | 2 | **2A** | D-dentro (o aeroporto e a emergência) | o B do aeroporto por dentro; o B da delegacia, do presídio e do quartel por dentro; as bases 2 e 6 | 19 | 1,3 M |
 | 2 | **2B** | Ro | o B das bases por fora (o acampamento, os ninhos, as antenas, a barraca, a queda); a base 7 (os fios) | 16 | 1,1 M |
@@ -1663,10 +1681,14 @@ reserva.
 | 3 | **3R** | Rc | a fita zebrada; o cartaz, a barricada; a caçamba de entulho, o andaime; o coreto; a borracharia, a defensa, a cruz | 9 | 0,9 M |
 | 3 | **3C** | C | a base 9 (o Mecanismo); a escavadeira e a pá carregadeira; a carroça, a bicicleta, o táxi, o carro-forte, o vagão por dentro | 8 | 1,1 M |
 | 4 | **4S** | D-dentro (a saúde e a emergência) | o C da saúde, da delegacia, do presídio e do quartel por dentro | 30 | 1,1 M |
-| 4 | **4A** | D-dentro (o aeroporto) e D-fora | o C do aeroporto por dentro; o C dos interiores da base e da indústria; a lixeira seletiva | 21 | 0,9 M |
+| 4 | **4A** | D-dentro (o aeroporto) e D-fora | o C do aeroporto por dentro; o C dos interiores da base e da indústria; a lixeira seletiva (o carrinho de bebê subiu para a 1F) | 20 | 0,9 M |
 | 4 | **4D** | D-dentro (o comércio, a casa, a praça) | o C do comércio, do escritório, da casa, da praça e da igreja; a balança da estação | 22 | 0,9 M |
 | 4 | **4R** | Rc e Ro | o C das Ruínas: os bloqueios, o quartel, o posto de saúde, o heliponto, a garagem da casa, a vala, a pista de skate, a ferrovia, o lixão, o acampamento | 29 | 1,5 M |
 | 4 | **4C** | C | o C do Carros: os acessórios, a frota dos bombeiros, o auto-escada, os militares, o CCI, a perfuratriz, a pipa, a bicicleta infantil, o articulado | 18 | 1,6 M |
+
+**A onda 1 foi feita e integrada em 18/10/2026** (o ramo `d3/integracao-onda1`, para o merge no main): as 47 linhas das 5 frentes estão
+riscadas acima. O que cada uma deixou para depois (o corte do [[plano-onda1]]) e o que ficou para o dono decidir estão no [[LEIA]]; as fotos
+ainda faltam (os 5 roteiros, cada um no seu mundo novo).
 
 Duas frentes da decoração de dentro na mesma onda (2S e 2A; 4S, 4A e 4D) só funcionam com as receitas em classes por família, criadas na
 reserva (a seção 7.4): cada frente é dona das classes dela, e ninguém edita o `Interiores` fora dos ganchos.

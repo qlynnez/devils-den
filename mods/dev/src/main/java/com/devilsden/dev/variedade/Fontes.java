@@ -20,7 +20,13 @@ public final class Fontes {
 			vazia("vidro"), // as janelas por estágio e forma (não coube no orçamento da 2A: o VidroNaConstrucaoTest mede a forma mais comum)
 			new com.devilsden.dev.variedade.fontes.Decoracao2(), // "decoracao2": os móveis novos por ambiente e a sala saqueada (2A)
 			new com.devilsden.dev.variedade.fontes.VeiculosRaros(), // "veiculos_raros": cada variação e o caminhão de lixo, pelo rótulo (2A)
-			new com.devilsden.dev.variedade.fontes.Integracao()); // "integracao": o par caminhão de lixo e caçamba, na rua (2A)
+			new com.devilsden.dev.variedade.fontes.Integracao(), // "integracao": o par caminhão de lixo e caçamba, na rua (2A)
+			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): uma linha por frente, vazia até a dona a preencher
+			new com.devilsden.dev.variedade.fontes.Mineradora(), // "mineradora": as minas, a rara de longe, com o teto do aterro (1M, 18/10/2026)
+			new com.devilsden.dev.variedade.fontes.Cidade3(), // "cidade3" (1R): os hidrantes e os orelhões da rua (o metrô e o terminal não se veem da rua; o kit da vila é a família kit_da_vila)
+			new com.devilsden.dev.variedade.fontes.Veiculos3(), // "veiculos3" (1C): a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
+			new com.devilsden.dev.variedade.fontes.DecoracaoDeFora(), // "decoracao3_fora" (1F, 18/10/2026): os miúdos de verdade, os jornais na porta, o carrinho, as bases, o metrô
+			new com.devilsden.dev.variedade.fontes.Decoracao3Dentro()); // "decoracao3_dentro" (1D, 18/10/2026): o aeroporto, o mercado, as pendências, o berço, as cenas
 
 	private Fontes() {
 	}

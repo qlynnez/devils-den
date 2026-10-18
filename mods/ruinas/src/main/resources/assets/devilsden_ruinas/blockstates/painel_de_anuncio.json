@@ -1,0 +1,7546 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5_desbotado"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "0",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "0",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "0",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "1",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "1",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "1",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "2",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "2",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "2",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "3",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "3",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "3",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "4",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "4",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "4",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "5",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "5",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "peca": "5",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5_desbotado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "0",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "0",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "0",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "1",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "1",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "1",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "2",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "2",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "2",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "3",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "3",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "3",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "4",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "4",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "4",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "5",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "5",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "peca": "5",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5_desbotado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "0",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "0",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "0",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "1",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "1",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "1",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "2",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "2",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "2",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "3",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "3",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "3",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "4",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "4",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "4",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "5",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "5",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "peca": "5",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "0",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_0_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "1",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_1_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "2",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_2_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "3",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_3_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "4",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_4_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "5",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_5_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "6",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_6_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "7",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_7_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "8",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_8_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "9",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_9_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "10",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_10_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "0",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_0_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "1",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_1_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "2",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_2_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "3",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_3_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "4",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_4_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "0|2|4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "imagem": "11",
+    "peca": "5",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_11_5_desbotado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "0",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "0",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "0",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "1",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "1",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "1",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "2",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "2",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "2",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "3",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "3",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "3",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "4",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "4",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "4",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "5",
+    "estado": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/painel_de_anuncio_sem_cartaz_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "5",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_rasgada_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "peca": "5",
+    "estado": "4"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/rua_capa_trincada_0",
+    "y": 270
+   }
+  }
+ ]
+}

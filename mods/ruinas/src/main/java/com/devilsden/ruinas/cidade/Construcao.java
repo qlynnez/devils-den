@@ -88,6 +88,32 @@ public final class Construcao {
 		};
 	}
 
+	/**
+	 * A esteira de restituição do terminal (a decoração parte 3, a frente 1R, 18/10/2026): a CURVA onde os vizinhos do anel fazem a quina
+	 * (a frente pela quina: os vizinhos ao sul e a leste, o norte; a oeste e ao sul, o leste; ao norte e a oeste, o sul; a leste e ao norte, o
+	 * oeste), a reta no rumo dela (para onde corre); o estado pela posição e pela semente do prédio: inteira 70%, a placa levantada 12%, o vão
+	 * 10%, a mala esquecida 8%. ⚑ proposta do agente
+	 */
+	private static BlockState esteira(Volume v, int x, int y, int z, long semente) {
+		boolean n = v.em(x, y, z - 1) == Peca.ESTEIRA_DE_RESTITUICAO;
+		boolean s = v.em(x, y, z + 1) == Peca.ESTEIRA_DE_RESTITUICAO;
+		boolean l = v.em(x + 1, y, z) == Peca.ESTEIRA_DE_RESTITUICAO;
+		boolean o = v.em(x - 1, y, z) == Peca.ESTEIRA_DE_RESTITUICAO;
+		boolean curva = (n || s) && (l || o);
+		int rumo = !curva ? v.rumo(x, y, z) : s && l ? 0 : o && s ? 1 : n && o ? 2 : 3;
+		double u = (Povoados.mistura(semente ^ x * 0x632BE59BD9B4E019L ^ z * 0x9E3779B97F4A7C15L ^ 0xE57E1L) >>> 11) * 0x1.0p-53;
+		int estado = u < 0.70 ? 0 : u < 0.82 ? 1 : u < 0.92 ? 2 : 3;
+		return virado(com.devilsden.ruinas.BlocosDaRua.ESTEIRA_DE_RESTITUICAO, rumo).setValue(com.devilsden.ruinas.BlocosDaRua.CURVA, curva)
+				.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_4, estado);
+	}
+
+	/** O número pintado da parte 3 (Volume.numeros: o algarismo | amarelo << 4 | o estado << 5), de frente para o rumo dele. */
+	private static BlockState numero(Volume.Marca n) {
+		return virado(com.devilsden.ruinas.BlocosDaRua.NUMERO_NA_PAREDE, n.rumo()).setValue(com.devilsden.ruinas.BlocosDaRua.DIGITO, n.valor() & 15)
+				.setValue(com.devilsden.ruinas.BlocosDaRua.AMARELO, (n.valor() >> 4 & 1) == 1)
+				.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_3, Math.min(2, n.valor() >> 5 & 3));
+	}
+
 	/** Os prédios e o entulho deste chunk; diz se pôs algo. */
 	public static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		List<Planta> plantas = rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15);
@@ -265,6 +291,10 @@ public final class Construcao {
 				// o banco, a oficina e a feira (16/10/2026): a parte pela vizinhança no desenho, a forma pela posição
 				estado = ComercioNaConstrucao.estado(v, lx, ly, lz, peca, estado, p.semente(), x, z);
 			}
+			if (peca == Peca.ESTEIRA_DE_RESTITUICAO) {
+				// a esteira de restituição (a parte 3, a frente 1R): a reta ou a curva pela vizinhança no desenho, o estado pela posição
+				estado = esteira(v, lx, ly, lz, p.semente());
+			}
 			if (Logistica.pallet(peca)) {
 				// o pallet (o ajuste do M4A1): a forma pela posição e pela semente do prédio; o do cais, em cima da laje
 				Logistica.Forma f = Logistica.forma(peca, p.semente(), x, piso + ly, z);
@@ -273,6 +303,12 @@ public final class Construcao {
 			level.setBlock(pos.set(x, piso + ly, z), estado, 2);
 			if (peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO) {
 				encher(level, pos, p);
+			}
+		}
+		// os números pintados da parte 3 (o portão e a ilha da esteira do terminal), na célula de ar colada na parede
+		for (Volume.Marca n : v.numeros()) {
+			if (n.x() == lx && n.z() == lz && level.getBlockState(pos.set(x, piso + n.y(), z)).isAir()) {
+				level.setBlock(pos, numero(n), 2);
 			}
 		}
 	}
@@ -402,6 +438,7 @@ public final class Construcao {
 			case PORTAO_AMASSADO -> painel(BlocosDoComercio.PORTA_DE_ACO_AMASSADA, correEmX);
 			case BANCA, BANCA_TOMBADA, CAIXOTES -> virado(BlocosDoComercio.BANCA_DA_FEIRA, rumo);
 			case LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA -> virado(BlocosDoComercio.LONA_DA_FEIRA, rumo);
+			case ESTEIRA_DE_RESTITUICAO -> virado(com.devilsden.ruinas.BlocosDaRua.ESTEIRA_DE_RESTITUICAO, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

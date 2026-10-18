@@ -1,8 +1,9 @@
 {
   "parent": "devilsden_decoracao:block/garrafa_pet",
   "textures": {
-    "particle": "devilsden_decoracao:block/pet_gasto",
-    "pet": "devilsden_decoracao:block/pet_gasto",
-    "pet_tampa": "devilsden_decoracao:block/pet_tampa_gasto"
+    "particle": "devilsden_decoracao:block/d3f_pet_incolor_gasto",
+    "d3f_pet_incolor": "devilsden_decoracao:block/d3f_pet_incolor_gasto",
+    "d3f_tampa_azul": "devilsden_decoracao:block/d3f_tampa_azul_gasto",
+    "d3f_rotulo_azul": "devilsden_decoracao:block/d3f_rotulo_azul_gasto"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/produtos_no_chao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_lata_gasto",
+    "d3d_lata": "devilsden_decoracao:block/d3d_lata_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto",
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto",
+    "d3d_pacote": "devilsden_decoracao:block/d3d_pacote_gasto",
+    "d3d_oleo": "devilsden_decoracao:block/d3d_oleo_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}

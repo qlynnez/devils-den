@@ -1,7 +1,0 @@
-{
-  "parent": "devilsden_decoracao:block/jornal_no_chao_b",
-  "textures": {
-    "particle": "devilsden_decoracao:block/jornal_gasto",
-    "jornal": "devilsden_decoracao:block/jornal_gasto"
-  }
-}

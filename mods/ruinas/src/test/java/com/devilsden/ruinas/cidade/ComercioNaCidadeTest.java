@@ -210,7 +210,8 @@ class ComercioNaCidadeTest {
 	void oMundoDoJogoComOComercio() {
 		// as 5 cidades do hash de antes (3 metrópoles e 2 vilas do mundo 11), com o M4A3: sem e com o comércio
 		Rodovias sem = HashDeAntes.comOM4A3();
-		Rodovias com = HashDeAntes.comTudo();
+		// sem a parte 3 da frente 1R (18/10/2026): a vocação muda as vilas de propósito, com a prova própria (o PlantaDaVilaTest); aqui, só o comércio
+		Rodovias com = HashDeAntes.comTudo().semParte3();
 		List<Povoado> cidades = HashDeAntes.cidades(sem);
 		assertEquals(cidades, HashDeAntes.cidades(com));
 		int[] soma = new int[3];

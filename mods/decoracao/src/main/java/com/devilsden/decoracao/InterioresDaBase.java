@@ -1,0 +1,616 @@
+package com.devilsden.decoracao;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.concurrent.ConcurrentHashMap;
+
+import com.devilsden.carros.Carro;
+import com.devilsden.carros.NaBase;
+import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.Peca;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.industria.Material;
+import com.devilsden.ruinas.industria.Obra;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
+import com.devilsden.ruinas.militar.BasesDoMundo;
+import com.devilsden.ruinas.militar.DesenhosDaBase;
+import com.devilsden.ruinas.militar.PlantaDaBase;
+import com.devilsden.ruinas.povoado.Povoados;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.WorldGenLevel;
+
+/**
+ * OS INTERIORES DAS BASES MILITARES (a decoração parte 3, a frente 1F, 18/10/2026; a ficha MI 1; o plano: docs/design/estudos/decoracao3/
+ * plano-onda1.md, 4.4), sem o jogo no miolo: a obra do núcleo (a Obra da PlantaDaBase, a mesma do pacote indústria) vira o Volume de cada
+ * PARTE COM NOME do DesenhosDaBase (o retângulo dela com a margem de 1), o Comodos acha os cômodos e o nome da parte dá o ambiente:
+ * <ul>
+ * <li>"alojamento": o ALOJAMENTO nos dois andares (os beliches nas paredes compridas com o corredor no meio, o armário de aço entre um par e
+ * outro, às vezes o armário de armas, a mesa, os miúdos dos soldados: a latinha, a revista, o jornal; o extintor e o relógio na parede);</li>
+ * <li>"refeitorio": o térreo é o REFEITORIO de hoje; o andar de cima, a SALA_DE_RADIO (as mesas em fila com a giratória, o painel, o quadro
+ * do mapa, o arquivo, às vezes o armário de armas);</li>
+ * <li>"paiol": o PAIOL (os armários de armas, a porta-pallet, as caixas, os tambores, o extintor);</li>
+ * <li>"hangar": a GARAGEM_MILITAR (a bancada, o compressor, os pneus, os macacos, os tambores; o veículo no meio fica livre);</li>
+ * <li>"hangar_do_caca": o HANGAR_DO_CACA (só nas paredes: o caça fica no meio);</li>
+ * <li>"torre_de_controle": a TORRE_DA_BASE (a cabine com os painéis; o fuste, 1 ou 2 coisas); a torre de vigia é a plataforma aberta: nada;</li>
+ * <li>"guarita" (o nome que a reserva deu às guaritas da portaria): a GUARITA_MILITAR (1 ou 2 coisas).</li>
+ * </ul>
+ * Com os móveis de hoje (a lista: "na onda 1, com os móveis de hoje"; os novos da base entram nas ondas 2 a 4). O ARMÁRIO DE ARMAS ABERTO
+ * (a resposta 2 do dono, 18/10/2026: "aberto ou fechado, com as armas visíveis"): o paiol tem o armário aberto em PAIOL_ABERTO deles; no
+ * alojamento e na sala de rádio, cada armário em ARMARIO_ABERTO. O estado ABERTO é da 1D (o Mobilia.Estado): desde a costura da integração
+ * da onda 1 (18/10/2026), o armário que a conta abre (abertos) sai aberto no mundo, com o desenho das armas da 1F. O prédio BOMBARDEADO (o marco "bombardeado" dentro da parte) tem o tombado e o gasto
+ * no máximo. Sem dois blocos (a obra girada: a regra da indústria). Só lê a obra: as Ruínas não mudam. O sorteio é próprio (o SAL).
+ */
+public final class InterioresDaBase {
+	/** O sal das bases por dentro (reservado no plano-onda1, a 1F; o sorteio próprio, à parte do da cidade e do da indústria). */
+	static final long SAL = 0xBA5E_DEC0_3000_0001L;
+	/** A altura do Volume (a torre de controle vai a 20; o teto a até 12 do último piso cabe). */
+	static final int ALTURA = DesenhosDaBase.ALTURA + 2;
+	/** A chance de o paiol ter o armário de armas aberto (a resposta 2 do dono; a proposta: 30 a 50% dos paióis). */
+	static final double PAIOL_ABERTO = 0.40;
+	/** A chance de cada armário de armas aberto no alojamento e na sala de rádio. */
+	static final double ARMARIO_ABERTO = 0.25;
+	/** As partes com nome que têm interior (o nome do DesenhosDaBase). */
+	static final List<String> PARTES = List.of("alojamento", "refeitorio", "paiol", "hangar", "hangar_do_caca", "torre_de_controle", "guarita");
+
+	/** Os ambientes de cada móvel novo da família (o Interiores.ONDE_DA_PARTE_3; o teste da 1F reprova o móvel fora da lista dele). */
+	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.of(
+			Mobilia.LATINHA, EnumSet.of(Ambiente.ALOJAMENTO, Ambiente.SALA_DE_RADIO, Ambiente.TORRE_DA_BASE, Ambiente.GUARITA_MILITAR,
+					Ambiente.GARAGEM_MILITAR),
+			Mobilia.REVISTAS, EnumSet.of(Ambiente.ALOJAMENTO, Ambiente.GUARITA_MILITAR),
+			Mobilia.JORNAL_ENROLADO, EnumSet.of(Ambiente.GUARITA_MILITAR, Ambiente.TORRE_DA_BASE));
+
+	/** O estado ABERTO da 1D (o Mobilia.Estado; ligado na costura da integração da onda 1, 18/10/2026). */
+	static final Mobilia.Estado ABERTO = Mobilia.Estado.ABERTO;
+
+	private static final Map<Long, Mobiliada> GUARDADAS = new ConcurrentHashMap<>();
+	private static final int GUARDADAS_MAX = 64;
+
+	private InterioresDaBase() {
+	}
+
+	/** Um cômodo da base: a parte, o ambiente, o y do ar (no quadro da obra), o tamanho, o meio (u, v da obra), se é do prédio bombardeado. */
+	public record ComodoDaBase(String parte, Ambiente ambiente, int y, int tamanho, double u, double v, boolean bombardeado, int moveis) {
+	}
+
+	/**
+	 * A base mobiliada: os móveis (no quadro da obra, ou do mundo em noMundo), o ambiente de cada um (na mesma ordem), os cômodos e as chaves
+	 * dos armários de armas abertos.
+	 */
+	public record Mobiliada(List<Interiores.Movel> moveis, List<Ambiente> ambientes, List<ComodoDaBase> comodos, Set<Long> abertos) {
+		/** O armário de armas da célula está aberto? */
+		public boolean aberto(Interiores.Movel m) {
+			return m.mobilia() == Mobilia.ARMARIO_DE_ARMAS && this.abertos.contains(chave(m.x(), m.y(), m.z()));
+		}
+	}
+
+	static long chave(int x, int y, int z) {
+		return ((long) x << 40) ^ ((long) (y & 0xFFFFF) << 20) ^ (z & 0xFFFFF);
+	}
+
+	/** O ambiente da parte com nome, pelo y do ar do cômodo (o térreo é o 1) e pelo tamanho. */
+	static Ambiente doNome(String nome, int y, int n) {
+		if (n < 2) {
+			return Ambiente.NENHUM;
+		}
+		return switch (nome) {
+			case "alojamento" -> n < 6 ? Ambiente.NENHUM : Ambiente.ALOJAMENTO;
+			case "refeitorio" -> n < 6 ? Ambiente.NENHUM : y <= 1 ? Ambiente.REFEITORIO : Ambiente.SALA_DE_RADIO;
+			case "paiol" -> Ambiente.PAIOL;
+			case "hangar" -> n < 12 ? Ambiente.NENHUM : Ambiente.GARAGEM_MILITAR;
+			case "hangar_do_caca" -> n < 12 ? Ambiente.NENHUM : Ambiente.HANGAR_DO_CACA;
+			// a torre de controle: o fuste (3 x 3) e a cabine (no y 12); o anel debaixo da laje da cabine, do lado de fora do fuste, não
+			case "torre_de_controle" -> n < 4 || y <= 1 && n > 12 ? Ambiente.NENHUM : Ambiente.TORRE_DA_BASE;
+			case "guarita" -> Ambiente.GUARITA_MILITAR;
+			default -> Ambiente.NENHUM;
+		};
+	}
+
+	/**
+	 * A peça do Volume para o material da obra da base (a do InterioresDaIndustria) e, a mais, a LAJE no concreto com o ar em cima fora do y
+	 * múltiplo de 4 (o piso da cabine da torre de controle, no y 11): o Comodos só acha o cômodo com o piso firme.
+	 */
+	static Peca peca(Material m, int y, boolean arEmCima) {
+		Peca p = InterioresDaIndustria.peca(m, y);
+		return y > 0 && arEmCima && p == Peca.CONCRETO ? Peca.LAJE : p;
+	}
+
+	/** O Volume do retângulo (u0, v0)-(u1, v1) da obra (inclusivo; o fora da obra é o ar), no quadro local (x = u - u0, z = v - v0). */
+	static Volume volume(Obra.Pronta o, int u0, int v0, int u1, int v1) {
+		Volume v = new Volume(u1 - u0 + 1, ALTURA, v1 - v0 + 1);
+		for (int u = u0; u <= u1; u++) {
+			for (int w = v0; w <= v1; w++) {
+				for (int y = 0; y < ALTURA; y++) {
+					v.por(u - u0, y, w - v0, Peca.AR);
+				}
+				if (u < 0 || w < 0 || u >= o.lu() || w >= o.lv()) {
+					continue;
+				}
+				short[] c = o.coluna(u, w);
+				if (c == null) {
+					continue;
+				}
+				for (int i = 0; i < c.length; i += 2) {
+					int y = c[i];
+					if (y < 0 || y >= ALTURA) {
+						continue;
+					}
+					v.por(u - u0, y, w - v0, peca(o.em(u, y, w), y, !o.em(u, y + 1, w).solido()));
+				}
+			}
+		}
+		return v;
+	}
+
+	/** O raio (blocos) do veículo pedido pelo desenho, que fica livre no cômodo (o comprido dele pela metade, com folga). */
+	static double raioDoVeiculo(String tipo) {
+		return switch (tipo) {
+			case "CACA" -> 7;
+			case "HELICOPTERO" -> 6.5;
+			case "CAMINHAO_MILITAR", "BLINDADO" -> 4.5;
+			case "TRANSPORTE" -> 0;
+			default -> 3.5;
+		};
+	}
+
+	/** A base desenhada mobiliada, no quadro da OBRA (x = u, y, z = v), pela semente da base e pelo estado. */
+	public static Mobiliada local(DesenhosDaBase.Desenho d, long semente, double estado) {
+		Obra.Pronta o = d.obra();
+		List<Interiores.Movel> moveis = new ArrayList<>();
+		List<Ambiente> ambientes = new ArrayList<>();
+		List<ComodoDaBase> comodos = new ArrayList<>();
+		Set<Long> abertos = new HashSet<>();
+		double[] bomba = null;
+		for (DesenhosDaBase.Marco k : d.marcos()) {
+			if (k.nome().equals("bombardeado")) {
+				bomba = new double[] {k.u(), k.v()};
+			}
+		}
+		List<DesenhosDaBase.Parte> partes = d.partes();
+		for (int indice = 0; indice < partes.size(); indice++) {
+			DesenhosDaBase.Parte parte = partes.get(indice);
+			if (!PARTES.contains(parte.nome())) {
+				continue;
+			}
+			int u0 = parte.u0() - 1;
+			int v0 = parte.v0() - 1;
+			int u1 = parte.u1() + 1;
+			int v1 = parte.v1() + 1;
+			Volume vol = volume(o, u0, v0, u1, v1);
+			List<Comodo> doVolume = Comodos.de(vol);
+			boolean bombardeado = bomba != null && bomba[0] >= parte.u0() && bomba[0] <= parte.u1() + 1 && bomba[1] >= parte.v0() && bomba[1] <= parte.v1() + 1;
+			double estadoDaParte = bombardeado ? 0 : estado;
+			SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ SAL ^ (indice + 1) * 0x9E3779B97F4A7C15L ^ parte.nome().hashCode()));
+			for (Comodo c : doVolume) {
+				Ambiente a = doNome(parte.nome(), c.y, c.tamanho());
+				if (a == Ambiente.NENHUM) {
+					continue;
+				}
+				// o veículo do desenho (o caça no hangar dele, o da garagem) fica livre: as células perto do meio dele são reservadas
+				for (DesenhosDaBase.Veiculo vei : d.veiculos()) {
+					double raio = raioDoVeiculo(vei.tipo());
+					for (int i : c.celulas) {
+						double du = u0 + i % c.largura + 0.5 - vei.u();
+						double dv = v0 + i / c.largura + 0.5 - vei.v();
+						if (raio > 0 && du * du + dv * dv <= raio * raio) {
+							c.reservada[i] = true;
+						}
+					}
+				}
+				Interiores.Arranjo arr = new Interiores.Arranjo(c, estadoDaParte, false, r, Predio.Frente.NORTE, a);
+				arr.semDuplo = true;
+				Interiores.mobiliar(arr, a);
+				List<Interiores.Movel> deParede = paredes(arr, vol, a, r);
+				int antes = moveis.size();
+				double su = 0;
+				double sv = 0;
+				for (int i : c.celulas) {
+					su += u0 + i % c.largura + 0.5;
+					sv += v0 + i / c.largura + 0.5;
+					if (arr.ocupa[i] == null) {
+						continue;
+					}
+					int x = u0 + i % c.largura;
+					int z = v0 + i / c.largura;
+					int variante = arr.variante[i] != 0 ? arr.variante[i] : varianteDoMiudo(arr.ocupa[i], semente, x, c.y, z);
+					moveis.add(new Interiores.Movel(x, c.y, z, arr.ocupa[i], arr.rumo[i], arr.estado[i], false, variante));
+				}
+				for (Interiores.Movel m : deParede) {
+					moveis.add(new Interiores.Movel(u0 + m.x(), c.y, v0 + m.z(), m.mobilia(), m.rumo(), m.estado(), false, m.variante()));
+				}
+				if (bombardeado) {
+					// o prédio bombardeado: nada inteiro (o gasto e o tombado no máximo)
+					for (int k = antes; k < moveis.size(); k++) {
+						Interiores.Movel m = moveis.get(k);
+						if (m.estado() == Mobilia.Estado.INTEIRO) {
+							moveis.set(k, new Interiores.Movel(m.x(), m.y(), m.z(), m.mobilia(), m.rumo(), Mobilia.Estado.GASTO, false, m.variante()));
+						}
+					}
+				}
+				while (ambientes.size() < moveis.size()) {
+					ambientes.add(a);
+				}
+				// o armário de armas aberto: no paiol, o do sorteio do cômodo (um deles, ou todos com a metade da chance); no alojamento e na
+				// sala de rádio, cada um pelo dele
+				List<Interiores.Movel> armarios = new ArrayList<>();
+				for (Interiores.Movel m : moveis.subList(antes, moveis.size())) {
+					if (m.mobilia() == Mobilia.ARMARIO_DE_ARMAS) {
+						armarios.add(m);
+					}
+				}
+				if (a == Ambiente.PAIOL && !armarios.isEmpty() && r.nextDouble() < PAIOL_ABERTO) {
+					boolean todos = r.nextDouble() < 0.5;
+					int um = r.nextInt(armarios.size());
+					for (int k = 0; k < armarios.size(); k++) {
+						if (todos || k == um) {
+							abertos.add(chave(armarios.get(k).x(), armarios.get(k).y(), armarios.get(k).z()));
+						}
+					}
+				} else if (a == Ambiente.ALOJAMENTO || a == Ambiente.SALA_DE_RADIO) {
+					for (Interiores.Movel m : armarios) {
+						if (r.nextDouble() < ARMARIO_ABERTO) {
+							abertos.add(chave(m.x(), m.y(), m.z()));
+						}
+					}
+				}
+				comodos.add(new ComodoDaBase(parte.nome(), a, c.y, c.tamanho(), su / c.tamanho(), sv / c.tamanho(), bombardeado, moveis.size() - antes));
+			}
+		}
+		return new Mobiliada(List.copyOf(moveis), List.copyOf(ambientes), List.copyOf(comodos), Set.copyOf(abertos));
+	}
+
+	/**
+	 * A variante desenhada do miúdo da 1F no cômodo da base (a latinha, a PET, o jornal no chão, o enrolado, as revistas: os pesos da rua,
+	 * LixoNasRuas.varianteDoDado), pela semente da base e pela célula (a revisão da 1F, 18/10/2026: sem ela, toda latinha das bases era a
+	 * vermelha deitada, toda revista o leque). A conta pura, fora do sorteio do cômodo: o resto da base sai igual. 0 no que não tem variante.
+	 */
+	static int varianteDoMiudo(Mobilia m, long semente, int x, int y, int z) {
+		long h = Povoados.mistura(semente ^ SAL ^ chave(x, y, z) * 0x9E3779B97F4A7C15L ^ 0x7A1A_0001L);
+		return LixoNasRuas.varianteDoDado(m, (h >>> 11) * 0x1.0p-53);
+	}
+
+	/**
+	 * Os DE PAREDE da base (o extintor e o relógio de hoje, no bloco de cima do piso, encostados): só na célula livre do chão com a parede de
+	 * verdade (encostável) atrás, no Volume, também no bloco de cima (a janela começa ali nos prédios da base). No quadro do Volume.
+	 */
+	static List<Interiores.Movel> paredes(Interiores.Arranjo a, Volume v, Ambiente amb, SplittableRandom r) {
+		double extintor = switch (amb) {
+			case ALOJAMENTO, PAIOL, GARAGEM_MILITAR, HANGAR_DO_CACA, SALA_DE_RADIO -> 0.5;
+			case TORRE_DA_BASE -> 0.25;
+			default -> 0;
+		};
+		double relogio = amb == Ambiente.ALOJAMENTO || amb == Ambiente.SALA_DE_RADIO ? 0.4 : 0;
+		List<Interiores.Movel> saida = new ArrayList<>();
+		Set<Integer> usadas = new HashSet<>();
+		for (Mobilia m : new Mobilia[] {Mobilia.EXTINTOR, Mobilia.RELOGIO_DE_PAREDE}) {
+			if (r.nextDouble() >= (m == Mobilia.EXTINTOR ? extintor : relogio)) {
+				continue;
+			}
+			List<int[]> lugares = new ArrayList<>();
+			for (int i : a.c.celulas) {
+				int x = i % a.w;
+				int z = i / a.w;
+				if (a.c.reservada[i] || usadas.contains(i) || a.ocupa[i] != null && (a.ocupa[i].passaDoBloco() || a.ocupa[i].naParede())) {
+					continue;
+				}
+				for (int k = 0; k < 4; k++) {
+					if ((a.c.paredes[i] & (1 << k)) != 0 && Comodos.encostavel(v.em(x + Comodos.DX[k], a.c.y + 1, z + Comodos.DZ[k]))
+							&& !v.em(x, a.c.y + 1, z).solida()) {
+						lugares.add(new int[] {i, (k + 2) & 3});
+					}
+				}
+			}
+			if (lugares.isEmpty()) {
+				continue;
+			}
+			int[] e = lugares.get(r.nextInt(lugares.size()));
+			usadas.add(e[0]);
+			saida.add(new Interiores.Movel(e[0] % a.w, a.c.y, e[0] / a.w, m, e[1], a.sortear(m) == Mobilia.Estado.INTEIRO ? Mobilia.Estado.INTEIRO
+					: Mobilia.Estado.GASTO, false, 0));
+		}
+		return saida;
+	}
+
+	/** A base mobiliada no quadro do MUNDO (o y do chão da colocada mais o y local; o rumo girado pela frente dela). */
+	public static Mobiliada noMundo(PlantaDaBase p) {
+		return noMundo(p.obra(), p.desenho(), Povoados.mistura(p.sitio().semente() ^ SAL), p.estado());
+	}
+
+	/** O mesmo, da colocada e do desenho dados (o teste gira a obra nas quatro frentes). */
+	static Mobiliada noMundo(Colocada c, DesenhosDaBase.Desenho d, long semente, double estado) {
+		Mobiliada local = local(d, semente, estado);
+		List<Interiores.Movel> moveis = new ArrayList<>();
+		Set<Long> abertos = new HashSet<>();
+		for (Interiores.Movel m : local.moveis()) {
+			double[] q = c.mundo(m.x() + 0.5, m.z() + 0.5);
+			Interiores.Movel n = new Interiores.Movel((int) Math.floor(q[0]), c.y0() + m.y(), (int) Math.floor(q[1]), m.mobilia(), c.rumo(m.rumo()),
+					m.estado(), false, m.variante());
+			moveis.add(n);
+			if (local.aberto(m)) {
+				abertos.add(chave(n.x(), n.y(), n.z()));
+			}
+		}
+		List<ComodoDaBase> comodos = new ArrayList<>();
+		for (ComodoDaBase k : local.comodos()) {
+			double[] q = c.mundo(k.u(), k.v());
+			comodos.add(new ComodoDaBase(k.parte(), k.ambiente(), c.y0() + k.y(), k.tamanho(), q[0], q[1], k.bombardeado(), k.moveis()));
+		}
+		return new Mobiliada(List.copyOf(moveis), local.ambientes(), List.copyOf(comodos), Set.copyOf(abertos));
+	}
+
+	/** A base mobiliada no mundo, feita uma vez e guardada (pela semente da base). */
+	public static Mobiliada daBase(PlantaDaBase p) {
+		if (GUARDADAS.size() > GUARDADAS_MAX) {
+			GUARDADAS.clear();
+		}
+		Mobiliada m = GUARDADAS.get(p.sitio().semente());
+		if (m != null) {
+			return m;
+		}
+		Mobiliada nova = noMundo(p);
+		GUARDADAS.putIfAbsent(p.sitio().semente(), nova);
+		return nova;
+	}
+
+	/** A receita do cômodo do ambiente da família (o Arranjo de hoje, n células), chamada pelo Interiores.mobiliar. */
+	static void receita(Interiores.Arranjo a, Ambiente amb, int n) {
+		switch (amb) {
+			case ALOJAMENTO -> alojamento(a, n);
+			case SALA_DE_RADIO -> salaDeRadio(a, n);
+			case PAIOL -> paiol(a, n);
+			case GARAGEM_MILITAR -> garagem(a, n);
+			case HANGAR_DO_CACA -> hangarDoCaca(a, n);
+			case TORRE_DA_BASE -> torre(a, n);
+			case GUARITA_MILITAR -> guarita(a, n);
+			default -> {
+			}
+		}
+	}
+
+	/** Um dos miúdos dos soldados (a latinha, a revista, o jornal, a garrafa, a papelada), pelo dado. */
+	private static Mobilia miudo(double u) {
+		return u < 0.35 ? Mobilia.LATINHA : u < 0.60 ? Mobilia.REVISTAS : u < 0.75 ? Mobilia.JORNAL_NO_CHAO : u < 0.90 ? Mobilia.GARRAFA_PET
+				: Mobilia.PAPELADA;
+	}
+
+	/**
+	 * O ALOJAMENTO: os BELICHES nas duas paredes compridas, virados para dentro, o armário de aço depois de cada par (às vezes o vão), o
+	 * corredor no meio livre; às vezes o armário de armas, a mesa com as cadeiras no salão grande, o lixo e os miúdos dos soldados.
+	 */
+	private static void alojamento(Interiores.Arranjo a, int n) {
+		beliches(a);
+		if (a.r.nextDouble() < 0.35) {
+			a.corrida(Mobilia.ARMARIO_DE_ARMAS, 1);
+		}
+		if (n >= 60 && a.r.nextDouble() < 0.5) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_JANTAR, Mobilia.CADEIRA_DE_MADEIRA, 0.5);
+		}
+		for (int k = 1 + n / 60; k > 0; k--) {
+			if (a.r.nextDouble() < 0.6) {
+				a.solto(miudo(a.r.nextDouble()));
+			}
+		}
+		if (a.r.nextDouble() < 0.3) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+		if (a.r.nextDouble() < 0.35) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+	}
+
+	/**
+	 * Os beliches nas paredes compridas do cômodo (as células com a parede comprida atrás, de ponta a ponta): beliche, beliche e o armário
+	 * de aço (ou o vão), virados para dentro. O Arranjo confere a densidade e o caminho.
+	 */
+	static int beliches(Interiores.Arranjo a) {
+		boolean emX = a.x1 - a.x0 >= a.z1 - a.z0;
+		int postos = 0;
+		for (int lado = 0; lado < 2; lado++) {
+			// a parede comprida: emX, a do norte (bit 1, o beliche olha para o sul) ou a do sul (bit 4, olha para o norte); senão a do oeste
+			// (bit 8, olha para o leste) ou a do leste (bit 2, olha para o oeste)
+			int bit = emX ? (lado == 0 ? 1 : 4) : (lado == 0 ? 8 : 2);
+			int rumo = emX ? (lado == 0 ? 2 : 0) : (lado == 0 ? 1 : 3);
+			int passo = a.r.nextInt(3);
+			for (int t = emX ? a.x0 : a.z0; t <= (emX ? a.x1 : a.z1); t++) {
+				int x = -1;
+				int z = -1;
+				// a primeira célula da linha (de t) com a parede comprida
+				for (int s = emX ? a.z0 : a.x0; s <= (emX ? a.z1 : a.x1); s++) {
+					int cx = emX ? t : s;
+					int cz = emX ? s : t;
+					if (a.c.contem(cx, cz) && (a.c.paredes[cz * a.w + cx] & bit) != 0) {
+						x = cx;
+						z = cz;
+						break;
+					}
+				}
+				if (x < 0) {
+					passo = 0;
+					continue;
+				}
+				Mobilia m = passo % 3 == 2 ? (a.r.nextDouble() < 0.55 ? Mobilia.ARMARIO_DE_ACO : null) : Mobilia.BELICHE;
+				if (m != null && a.por(x, z, m, rumo)) {
+					postos++;
+				}
+				passo++;
+			}
+		}
+		return postos;
+	}
+
+	/** A SALA DE RÁDIO (o andar de cima do refeitório): as mesas em fila com a giratória (as bancadas de rádio de hoje), o painel, o mapa. */
+	private static void salaDeRadio(Interiores.Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.ARQUIVO_DE_ACO, 1);
+			return;
+		}
+		a.corridaComCadeiras(Mobilia.MESA_DE_ESCRITORIO, 2 + a.r.nextInt(3), Mobilia.CADEIRA_GIRATORIA, 0.8);
+		a.corridaComCadeiras(Mobilia.PAINEL_DE_CONTROLE, 1 + a.r.nextInt(2), Mobilia.CADEIRA_GIRATORIA, 0.6);
+		a.corrida(Mobilia.QUADRO_ELETRICO, 1);
+		a.corrida(Mobilia.ARQUIVO_DE_ACO, 1 + a.r.nextInt(2));
+		if (a.r.nextDouble() < 0.6) {
+			// o mapa de operações: o quadro de hoje (o mapa desenhado é da onda 2)
+			a.corrida(Mobilia.QUADRO_BRANCO, 1);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.ARMARIO_DE_ARMAS, 1);
+		}
+		for (int k = 1 + n / 40; k > 0; k--) {
+			a.solto(Mobilia.PAPELADA);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.LATINHA);
+		}
+	}
+
+	/** O PAIOL (o bunker de concreto): os armários de armas, a porta-pallet nas paredes, as caixas, os tambores. */
+	private static void paiol(Interiores.Arranjo a, int n) {
+		a.corrida(Mobilia.ARMARIO_DE_ARMAS, 1 + a.r.nextInt(3));
+		a.corrida(Mobilia.PRATELEIRA_PORTA_PALLET, 1 + a.r.nextInt(3));
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.canto(Mobilia.TAMBOR);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.ENGRADADOS);
+		}
+	}
+
+	/** A GARAGEM MILITAR (o hangar do batalhão e da base aérea): a oficina das viaturas nas paredes; o meio, do veículo. */
+	private static void garagem(Interiores.Arranjo a, int n) {
+		if (a.r.nextDouble() < 0.7 && !a.canto(Mobilia.COMPRESSOR_DE_AR)) {
+			a.corrida(Mobilia.COMPRESSOR_DE_AR, 1);
+		}
+		a.corrida(Mobilia.BANCADA_DE_FERRAMENTAS, 2 + Math.min(3, n / 120));
+		for (int k = 2 + a.r.nextInt(3); k > 0; k--) {
+			a.canto(Mobilia.PILHA_DE_PNEUS);
+		}
+		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 1 + a.r.nextInt(2));
+		a.corrida(Mobilia.QUADRO_ELETRICO, 1);
+		a.corrida(Mobilia.ARMARIO_DE_ACO, 1 + a.r.nextInt(2));
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.CAPACETES_NO_GANCHO, 1);
+		}
+		for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+			a.solto(Mobilia.CARRINHO_DE_FERRAMENTAS);
+		}
+		a.solto(Mobilia.MACACO_HIDRAULICO);
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.MOTOR_NO_CAVALETE);
+		}
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.canto(Mobilia.TAMBOR);
+		}
+		for (int k = a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.PNEU_SOLTO);
+		}
+		// a garagem grande: os tambores, os pneus e as caixas encostados pelas paredes (o meio é do veículo)
+		for (int k = n / 120; k > 0; k--) {
+			double u = a.r.nextDouble();
+			a.corrida(u < 0.4 ? Mobilia.TAMBOR : u < 0.7 ? Mobilia.PILHA_DE_PNEUS : Mobilia.CAIXA_DE_PAPELAO, 1 + a.r.nextInt(3));
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.LATINHA);
+		}
+		a.solto(Mobilia.LIXO_ESPALHADO);
+	}
+
+	/** O HANGAR DO CAÇA (debaixo do arco de chapa): só nas paredes e nos cantos (o caça no meio). */
+	private static void hangarDoCaca(Interiores.Arranjo a, int n) {
+		a.corrida(Mobilia.BANCADA_DE_FERRAMENTAS, 1 + a.r.nextInt(2));
+		if (a.r.nextDouble() < 0.5) {
+			a.canto(Mobilia.COMPRESSOR_DE_AR);
+		}
+		a.corrida(Mobilia.QUADRO_ELETRICO, 1);
+		for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+			a.canto(Mobilia.TAMBOR);
+		}
+		a.corrida(Mobilia.CARRINHO_DE_FERRAMENTAS, 1);
+		if (a.r.nextDouble() < 0.6) {
+			a.corrida(Mobilia.PNEU_SOLTO, 1 + a.r.nextInt(2));
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.CAIXA_DE_PAPELAO, 1 + a.r.nextInt(2));
+		}
+	}
+
+	/** A TORRE DE CONTROLE: a cabine (os painéis com a giratória, o arquivo, os papéis); o fuste, 1 ou 2 coisas. */
+	private static void torre(Interiores.Arranjo a, int n) {
+		if (n >= 12) {
+			a.corridaComCadeiras(Mobilia.PAINEL_DE_CONTROLE, 2 + a.r.nextInt(2), Mobilia.CADEIRA_GIRATORIA, 0.8);
+			if (a.r.nextDouble() < 0.5) {
+				a.corrida(Mobilia.ARQUIVO_DE_ACO, 1);
+			}
+			for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+				a.solto(Mobilia.PAPELADA);
+			}
+			if (a.r.nextDouble() < 0.8) {
+				a.solto(a.r.nextDouble() < 0.5 ? Mobilia.LATINHA : Mobilia.JORNAL_ENROLADO);
+			}
+			return;
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.CADEIRA_DE_PLASTICO);
+		}
+		if (a.r.nextDouble() < 0.8) {
+			a.solto(a.r.nextDouble() < 0.5 ? Mobilia.LATINHA : Mobilia.JORNAL_ENROLADO);
+		}
+	}
+
+	/** A GUARITA da portaria (2 × 2 por dentro): a cadeira e, às vezes, um miúdo do turno (a latinha, a revista, o jornal, a papelada). */
+	private static void guarita(Interiores.Arranjo a, int n) {
+		a.solto(a.r.nextDouble() < 0.6 ? Mobilia.CADEIRA_GIRATORIA : Mobilia.CADEIRA_DE_PLASTICO);
+		if (a.r.nextDouble() < 0.8) {
+			double u = a.r.nextDouble();
+			a.solto(u < 0.33 ? Mobilia.LATINHA : u < 0.65 ? Mobilia.REVISTAS : u < 0.95 ? Mobilia.JORNAL_ENROLADO : Mobilia.PAPELADA);
+		}
+	}
+
+	/**
+	 * O que é da família no chunk de canto (x0, z0), fora dos Predio (chamado pelo Mobiliar.construir); diz se pôs algo: os interiores das
+	 * bases (só onde o mundo tem ar, com a face firme embaixo e fora das células dos veículos da base: o NaBase) e o retoque dos tornos da
+	 * usinagem (InterioresDaIndustria.retocar: a variante que o Mobiliar.industria não põe).
+	 */
+	static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		boolean fez = InterioresDaIndustria.retocar(level, x0, z0);
+		BasesDoMundo mundo = BasesDoMundo.de(rodovias);
+		List<PlantaDaBase> perto = mundo.perto(x0, z0, x0 + 15, z0 + 15, 0);
+		if (perto.isEmpty()) {
+			return fez;
+		}
+		Set<Long> veiculos = new HashSet<>();
+		for (Carro c : NaBase.perto(rodovias, mundo, x0, z0, x0 + 15, z0 + 15)) {
+			Mobiliar.marcar(veiculos, c);
+		}
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (PlantaDaBase p : perto) {
+			Mobiliada mob = daBase(p);
+			for (Interiores.Movel m : mob.moveis()) {
+				if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+					continue;
+				}
+				if (m.mobilia().naParede()) {
+					fez |= Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0);
+					continue;
+				}
+				int y = Mobiliar.ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculos);
+				if (y == Integer.MIN_VALUE) {
+					continue;
+				}
+				Mobilia.Estado e = mob.aberto(m) ? ABERTO : m.estado();
+				level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), e, m.variante()), 2);
+				fez = true;
+			}
+		}
+		return fez;
+	}
+}

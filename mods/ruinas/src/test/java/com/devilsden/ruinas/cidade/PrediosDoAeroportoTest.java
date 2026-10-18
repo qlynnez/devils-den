@@ -209,4 +209,70 @@ class PrediosDoAeroportoTest {
 		assertTrue(comPonte > 30, "pontes: " + comPonte);
 		assertTrue(comFogo > 15 && comFogo < 60, "queimados: " + comFogo);
 	}
+
+	/**
+	 * A PARTE 3 DO TERMINAL (a decoração parte 3, a frente 1R, 18/10/2026) e a PROVA DO LIMITE: em 40 terminais sorteados, o desenho pronto
+	 * na regra de antes é o de hoje, célula a célula, menos a fileira do check-in (a BASE que virou ar), o anel (a CHAPA que virou a esteira) e o
+	 * poste da ilha (o ar que virou chapa, no centro do anel); os números pintados ficam no ar colados numa parede firme; e os contratos da
+	 * decoração (fileiraDoCheckIn, aneisDaRestituicao) dão os lugares certos no Volume pronto.
+	 */
+	@Test
+	void aParte3DoTerminalSoMudaAFileiraOAnelEOPosteDaIlha() {
+		java.util.SplittableRandom r = new java.util.SplittableRandom(18102026);
+		int terminais = 0;
+		int esteiras = 0;
+		int fileiras = 0;
+		int numeros = 0;
+		int curvas = 0;
+		for (int i = 0; i < 40; i++) {
+			Predio p = sorteado(Tipo.TERMINAL, r, 0.25 + 0.7 * r.nextDouble());
+			Volume hoje = Arquiteto.projetar(p, List.of());
+			Volume antes = com.devilsden.ruinas.cidade.RegraDaParte3.naRegraDeAntes(() -> Arquiteto.projetar(p, List.of()));
+			java.util.Set<Long> fileira = new java.util.HashSet<>();
+			for (int[] c : PrediosDoAeroporto.fileiraDoCheckIn(p)) {
+				fileira.add(((long) c[0] << 32) ^ c[1]);
+				assertTrue(c[2] >= 0 && c[2] <= 3);
+			}
+			List<int[]> aneis = PrediosDoAeroporto.aneisDaRestituicao(p);
+			assertEquals(1, aneis.size(), "um anel por terminal");
+			int[] a = aneis.get(0);
+			int cx = (a[0] + a[2]) / 2;
+			int cz = (a[1] + a[3]) / 2;
+			for (int y = 0; y < hoje.altura; y++) {
+				for (int z = 0; z < hoje.profundidade; z++) {
+					for (int x = 0; x < hoje.largura; x++) {
+						Peca h = hoje.em(x, y, z);
+						Peca v = antes.em(x, y, z);
+						if (h == v && hoje.rumo(x, y, z) == antes.rumo(x, y, z)) {
+							continue;
+						}
+						boolean daFileira = y == 1 && fileira.contains(((long) x << 32) ^ z) && v == Peca.BASE && h == Peca.AR;
+						boolean doAnel = y == 1 && v == Peca.CHAPA && h == Peca.ESTEIRA_DE_RESTITUICAO && x >= a[0] && x <= a[2] && z >= a[1] && z <= a[3];
+						boolean daIlha = (y == 1 || y == 2) && x == cx && z == cz && v == Peca.AR && h == Peca.CHAPA;
+						assertTrue(daFileira || doAnel || daIlha, String.format("mudou fora da parte 3: (%d, %d, %d) %s -> %s", x, y, z, v, h));
+						fileiras += daFileira ? 1 : 0;
+						esteiras += doAnel ? 1 : 0;
+					}
+				}
+			}
+			for (Volume.Marca n : hoje.numeros()) {
+				numeros++;
+				assertEquals(Peca.AR, hoje.em(n.x(), n.y(), n.z()), "o número fora do ar");
+				int atras = (n.rumo() + 2) & 3;
+				int dx = atras == 1 ? 1 : atras == 3 ? -1 : 0;
+				int dz = atras == 2 ? 1 : atras == 0 ? -1 : 0;
+				assertTrue(hoje.em(n.x() + dx, n.y(), n.z() + dz).solida(), "o número voando: " + n);
+				assertTrue((n.valor() & 15) >= 1 && (n.valor() & 15) <= 9, "o algarismo: " + n);
+			}
+			for (int z = a[1]; z <= a[3]; z++) {
+				for (int x = a[0]; x <= a[2]; x++) {
+					curvas += (x == a[0] || x == a[2]) && (z == a[1] || z == a[3]) && hoje.em(x, 1, z) == Peca.ESTEIRA_DE_RESTITUICAO ? 1 : 0;
+				}
+			}
+			terminais++;
+		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] a parte 3 do terminal em %d terminais: %d células de esteira (%d quinas), %d da fileira do check-in "
+				+ "viraram ar, %d números pintados; nada mais mudou%n", terminais, esteiras, curvas, fileiras, numeros);
+		assertTrue(esteiras >= 12 * terminais / 2 && fileiras > terminais && numeros >= terminais, "a parte 3 quase não apareceu");
+	}
 }

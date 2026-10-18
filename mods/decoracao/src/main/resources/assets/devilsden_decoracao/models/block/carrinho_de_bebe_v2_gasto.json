@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_bebe_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_carrinho_cinza_gasto",
+    "d3f_carrinho_cinza": "devilsden_decoracao:block/d3f_carrinho_cinza_gasto",
+    "d3f_carrinho_tubo": "devilsden_decoracao:block/d3f_carrinho_tubo_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3f_roda": "devilsden_decoracao:block/d3f_roda_gasto"
+  }
+}

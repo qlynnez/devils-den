@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/pilha_de_jornais",
+  "textures": {
+    "particle": "devilsden_decoracao:block/jornal_gasto",
+    "jornal": "devilsden_decoracao:block/jornal_gasto",
+    "d3f_jornal_lado": "devilsden_decoracao:block/d3f_jornal_lado_gasto",
+    "d3f_barbante": "devilsden_decoracao:block/d3f_barbante_gasto"
+  }
+}

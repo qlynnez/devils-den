@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "devilsden_ruinas:block/cava_basalto_topo",
+    "side": "devilsden_ruinas:block/cava_basalto"
+  }
+}

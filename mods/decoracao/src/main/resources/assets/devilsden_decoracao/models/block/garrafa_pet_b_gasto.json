@@ -1,8 +1,0 @@
-{
-  "parent": "devilsden_decoracao:block/garrafa_pet_b",
-  "textures": {
-    "particle": "devilsden_decoracao:block/pet_gasto",
-    "pet": "devilsden_decoracao:block/pet_gasto",
-    "pet_tampa": "devilsden_decoracao:block/pet_tampa_gasto"
-  }
-}

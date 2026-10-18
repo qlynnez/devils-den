@@ -158,6 +158,112 @@
         "model": "devilsden_decoracao:block/saco_de_lixo_azul_gasto",
         "y": 270
       }
+    ],
+    "estado=aberto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo"
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde"
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul"
+      }
+    ],
+    "estado=aberto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul",
+        "y": 90
+      }
+    ],
+    "estado=aberto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul",
+        "y": 180
+      }
+    ],
+    "estado=aberto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul",
+        "y": 270
+      }
+    ],
+    "estado=quebrado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul_gasto"
+      }
+    ],
+    "estado=quebrado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul_gasto",
+        "y": 90
+      }
+    ],
+    "estado=quebrado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul_gasto",
+        "y": 180
+      }
+    ],
+    "estado=quebrado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_verde_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/saco_de_lixo_azul_gasto",
+        "y": 270
+      }
     ]
   }
 }

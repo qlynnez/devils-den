@@ -1,6 +1,7 @@
 package com.devilsden.decoracao;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -87,7 +88,19 @@ public enum Mobilia {
 	// do chefe diferente da dos funcionários" e os papéis no chão. Os de PAREDE (o relógio, o extintor, o espelho: naParede) vão no bloco de
 	// cima do piso sem gastar a célula do chão (a capacidade CIMA do pós-passe, Interiores.parteDois)
 	CADEIRA_DE_DIRETOR(true, 20), CADEIRA_FIXA(true, 15), ARQUIVO_REVIRADO(true, 15), PAPEIS_ESPALHADOS(false, 1), RELOGIO_DE_PAREDE(false, 1),
-	EXTINTOR(false, 1), ESPELHO_DE_BANHEIRO(false, 1), BOTIJAO_DE_GAS(true, 9), CADEIRA_EM_LONGARINA(false, 14), LIVROS_CAIDOS(false, 2);
+	EXTINTOR(false, 1), ESPELHO_DE_BANHEIRO(false, 1), BOTIJAO_DE_GAS(true, 9), CADEIRA_EM_LONGARINA(false, 14), LIVROS_CAIDOS(false, 2),
+	// ================================================================ a decoração parte 3, onda 1 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a lista §7.4)
+	// Os ids da onda, em blocos por frente, com os modelos e as texturas PROVISÓRIOS (a caixa lisa dos módulos lab/decoracao3_*.py): cada
+	// frente troca só as linhas do bloco dela (o tomba, a altura) e a ficha dela no fim deste arquivo. O plano: o plano-onda1 da pasta
+	// docs/design/estudos/decoracao3.
+	// ---- o bloco da 1D (a decoração de dentro): as 5 pendências da parte 2 (na ordem reservada), o aeroporto, o mercado e o berço ----
+	BUFFET(false, 15), MACA(true, 12), TV_NO_SUPORTE(false, 1), COLCHAO_NO_CHAO(false, 2), TANQUE_DE_LAVAR(false, 14),
+	BALCAO_DE_CHECK_IN(false, 16), ASSENTO_DE_EMBARQUE(true, 14), PRATELEIRAS_CAIDAS(false, 2), PRODUTOS_NO_CHAO(false, 3), BERCO(true, 14),
+	// ---- a divisa entre o bloco da 1D e o da 1F: nenhuma frente edita estas três linhas (o git junta os dois ramos sem conflito) ----
+	//
+	// ---- o bloco da 1F (a decoração de fora): o torno da usinagem, os miúdos de verdade das ruas e o carrinho de bebê vazio ----
+	TORNO_MECANICO(false, 16), LATINHA(false, 3), JORNAL_ENROLADO(false, 3), PILHA_DE_JORNAIS(false, 6), REVISTAS(false, 1),
+	CARRINHO_DE_BEBE(true, 15);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -120,7 +133,8 @@ public enum Mobilia {
 	 * (17/10/2026), os miúdos do lixo novo (o jogador passa por cima); só o contorno fino para quebrar.
 	 */
 	public boolean semColisao() {
-		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede();
+		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
+				|| SEM_COLISAO_1F.contains(this);
 	}
 
 	/**
@@ -129,12 +143,13 @@ public enum Mobilia {
 	 * ar e a parede de trás está lá; sem colisão (não prendem quem passa rente à parede).
 	 */
 	public boolean naParede() {
-		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO;
+		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO || NA_PAREDE_1D.contains(this)
+				|| NA_PAREDE_1F.contains(this);
 	}
 
 	/** Um MIÚDO do lixo novo das ruas (a atualização de variação, 17/10/2026): a sacola rasgada, o jornal, as garrafas, as latas, os cacos? */
 	public boolean miudo() {
-		return this.ordinal() >= SACOLA_RASGADA.ordinal() && this.ordinal() <= CACOS_DE_VIDRO.ordinal();
+		return this.ordinal() >= SACOLA_RASGADA.ordinal() && this.ordinal() <= CACOS_DE_VIDRO.ordinal() || MIUDOS_1F.contains(this);
 	}
 
 	/** Lixo de VOLUME (a cota do lixo: 1 por célula de 8 blocos de calçada): o saco, os sacos, a caixa, o pneu, o entulho? */
@@ -148,7 +163,8 @@ public enum Mobilia {
 	 * baixo, o entulho, a laje que caiu), o Mobiliar não põe: o móvel atravessava o teto.
 	 */
 	public boolean precisaDoDeCima() {
-		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA;
+		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
+				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this);
 	}
 
 	/**
@@ -163,7 +179,8 @@ public enum Mobilia {
 
 	/** O modelo (de alguma variante) passa de 16 px: o bloco de cima não fica livre de todo (a parte 2, 17/10/2026)? */
 	public boolean passaDoBloco() {
-		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this);
+		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
+				|| PASSAM_DO_BLOCO_1F.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -187,7 +204,7 @@ public enum Mobilia {
 
 	/** Tem o inventário (abre como baú)? */
 	public boolean guardado() {
-		return GUARDADOS.contains(this);
+		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this);
 	}
 
 	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
@@ -210,7 +227,7 @@ public enum Mobilia {
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
-		return DE_MADEIRA.contains(this);
+		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this);
 	}
 
 	/**
@@ -225,12 +242,79 @@ public enum Mobilia {
 			case CADEIRA_GIRATORIA -> 3;
 			case BALCAO -> 4;
 			case MESA_DE_BAR -> 2;
-			default -> 1;
+			// a parte 3: pelas fichas das frentes (abaixo); sem linha, 1
+			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, 1));
 		};
 	}
 
-	/** O estado do móvel: o de sempre (já velho), o gasto e o tombado. */
+	// ================================================================ as fichas da parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026)
+	// O que o tomba e a altura não dizem dos ids da onda (e dos de antes que a frente muda: a gôndola e os balcões da 1D, a garrafa PET e o
+	// jornal da 1F), numa ficha por frente: cada uma mexe só nas linhas dela; os métodos de cima leem as duas. Vazias: o de sempre.
+	// ---- a ficha da 1D (só a 1D mexe nestas linhas) ----
+	// a frente 1D (18/10/2026): o colchão, as prateleiras caídas e os produtos no chão são camadas (o jogador passa por cima); a TV no suporte
+	// é de parede (o CIMA da parte 2); o tanque passa do bloco (a torneira); o berço e o colchão são de madeira e de pano (o machado)
+	private static final Set<Mobilia> SEM_COLISAO_1D = Set.of(COLCHAO_NO_CHAO, PRATELEIRAS_CAIDAS, PRODUTOS_NO_CHAO);
+	private static final Set<Mobilia> NA_PAREDE_1D = Set.of(TV_NO_SUPORTE);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_1D = Set.of();
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_1D = Set.of(TANQUE_DE_LAVAR);
+	private static final Set<Mobilia> GUARDADOS_1D = Set.of();
+	private static final Set<Mobilia> DE_MADEIRA_1D = Set.of(BERCO, COLCHAO_NO_CHAO);
+	/**
+	 * As variantes da 1D (o desenho de cada uma no lab/decoracao3_dentro.py; a 0 é a de antes): a gôndola 6 (de hoje, o andar de cima caído,
+	 * os dois em V, o esqueleto, os últimos produtos, o último sozinho), a prateleira de parede 3 (de hoje, a tábua pendurada, os últimos), a
+	 * de remédios 4 (de hoje, o andar do meio caído, o de cima, os dois), o balcão com caixa 4 (de hoje, a gaveta puxada, a gaveta caída, a
+	 * registradora arrancada), o caixa de mercado 2 (de hoje, a gaveta pendurada e a esteira cortada); e os novos: o check-in 6, o assento 6,
+	 * as prateleiras caídas 4, os produtos 5, o berço 3, a TV no suporte 2 (com a TV, só o suporte), o colchão 2 (largado, dobrado).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_1D = Map.ofEntries(Map.entry(GONDOLA, 6), Map.entry(PRATELEIRA_DE_PAREDE, 3),
+			Map.entry(PRATELEIRA_DE_REMEDIOS, 4), Map.entry(BALCAO_COM_CAIXA, 4), Map.entry(CAIXA_DE_MERCADO, 2), Map.entry(BALCAO_DE_CHECK_IN, 6),
+			Map.entry(ASSENTO_DE_EMBARQUE, 6), Map.entry(PRATELEIRAS_CAIDAS, 4), Map.entry(PRODUTOS_NO_CHAO, 5), Map.entry(BERCO, 3),
+			Map.entry(TV_NO_SUPORTE, 2), Map.entry(COLCHAO_NO_CHAO, 2));
+	/**
+	 * Os que ABREM (o estado ABERTO da 1D: as portas e as gavetas abertas, o aberto é o vazio): as geladeiras, o guarda-roupa, os armários, o
+	 * gaveteiro, o arquivo, o criado-mudo e o armarinho do espelho; o armário de armas também (o desenho dele aberto, com as armas à mostra, é
+	 * da 1F nesta onda: até ela, o modelo do aberto é o fechado).
+	 */
+	private static final Set<Mobilia> ABREM_1D = Set.of(GELADEIRA, GELADEIRA_DE_BEBIDAS, GUARDA_ROUPA, ARMARIO_DE_ACO, ARMARIO_DE_COZINHA,
+			GAVETEIRO, ARQUIVO_DE_ACO, CRIADO_MUDO, ARMARIO_DE_REMEDIOS, ARMARIO_DE_BOMBEIRO, ESPELHO_DE_BANHEIRO, ARMARIO_DE_ARMAS);
+	/**
+	 * Os que QUEBRAM (o estado QUEBRADO da 1D, o terceiro jeito de o tempo agir): as três mesas mancas, a cadeira desmontada, o sofá afundado,
+	 * a TV estourada, a privada sem a tampa, o box sem o vidro, o balcão de vidro estourado e as camas de estrado partido (as duas metades).
+	 */
+	private static final Set<Mobilia> QUEBRAM_1D = Set.of(MESA_DE_JANTAR, MESA_DE_RESTAURANTE, MESA_DE_BAR, CADEIRA_DE_MADEIRA, SOFA, TV_DE_TUBO,
+			PRIVADA, BOX_DE_BANHEIRO, BALCAO_DE_VIDRO, CAMA_DE_CASAL, CAMA_DE_SOLTEIRO);
+
+	/** Tem o estado ABERTO desenhado (a parte 3, a 1D)? */
+	public boolean abre() {
+		return ABREM_1D.contains(this);
+	}
+
+	/** Tem o estado QUEBRADO desenhado (a parte 3, a 1D)? */
+	public boolean quebra() {
+		return QUEBRAM_1D.contains(this);
+	}
+	// ---- a divisa entre a ficha da 1D e a da 1F: nenhuma frente edita estas três linhas ----
+	//
+	// ---- a ficha da 1F (só a 1F mexe nestas linhas) ----
+	// (a frente 1F, 18/10/2026: a latinha, o jornal enrolado, a pilha de jornais e as revistas são MIÚDOS do lixo de verdade, sem colisão,
+	// no sorteio do monte; o papel pede o machado; as variantes desenhadas pelo lab/decoracao3_fora.py: o torno 6, a latinha 6, a garrafa
+	// PET 6 (a 0 é a de antes refeita), o jornal no chão 4 (o de antes, o dobrado, o amarelado, o enrugado), o enrolado 5 (1, 2 e 3 rolos,
+	// os jornais na porta, o amarelo), a pilha 3, as revistas 3, o carrinho de bebê 6)
+	private static final Set<Mobilia> SEM_COLISAO_1F = Set.of();
+	private static final Set<Mobilia> NA_PAREDE_1F = Set.of();
+	private static final Set<Mobilia> MIUDOS_1F = Set.of(LATINHA, JORNAL_ENROLADO, PILHA_DE_JORNAIS, REVISTAS);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_1F = Set.of();
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_1F = Set.of();
+	private static final Set<Mobilia> GUARDADOS_1F = Set.of();
+	private static final Set<Mobilia> DE_MADEIRA_1F = Set.of(JORNAL_ENROLADO, PILHA_DE_JORNAIS, REVISTAS);
+	private static final Map<Mobilia, Integer> VARIANTES_1F = Map.of(TORNO_MECANICO, 6, LATINHA, 6, GARRAFA_PET, 6, JORNAL_NO_CHAO, 4,
+			JORNAL_ENROLADO, 5, PILHA_DE_JORNAIS, 3, REVISTAS, 3, CARRINHO_DE_BEBE, 6);
+
+	/**
+	 * O estado do móvel: o de sempre (já velho), o gasto e o tombado; e, desde a parte 3 (a 1D, 18/10/2026), o ABERTO (as portas e as gavetas
+	 * abertas: só os que abrem) e o QUEBRADO (só os que quebram). A ordem é a do BlocoMovel.EstadoDoMovel (os de antes não mudam).
+	 */
 	public enum Estado {
-		INTEIRO, GASTO, TOMBADO
+		INTEIRO, GASTO, TOMBADO, ABERTO, QUEBRADO
 	}
 }

@@ -1,0 +1,269 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "concha": "devilsden_ruinas:block/rua_orelhao_concha_3",
+  "aparelho": "devilsden_ruinas:block/rua_orelhao_aparelho",
+  "fone": "devilsden_ruinas:block/rua_orelhao_fone",
+  "parafusos": "devilsden_ruinas:block/rua_orelhao_parafusos",
+  "poste": "devilsden_ruinas:block/rua_orelhao_poste",
+  "particle": "devilsden_ruinas:block/rua_orelhao_concha_3"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    1,
+    11
+   ],
+   "to": [
+    14,
+    15,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    1,
+    3
+   ],
+   "to": [
+    3,
+    15,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    1,
+    3
+   ],
+   "to": [
+    14,
+    15,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    13,
+    2
+   ],
+   "to": [
+    14,
+    15,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    10
+   ],
+   "to": [
+    9,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#poste"
+    },
+    "south": {
+     "texture": "#poste"
+    },
+    "east": {
+     "texture": "#poste"
+    },
+    "west": {
+     "texture": "#poste"
+    },
+    "up": {
+     "texture": "#poste"
+    },
+    "down": {
+     "texture": "#poste"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    9
+   ],
+   "to": [
+    11,
+    11,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#aparelho"
+    },
+    "south": {
+     "texture": "#aparelho"
+    },
+    "east": {
+     "texture": "#aparelho"
+    },
+    "west": {
+     "texture": "#aparelho"
+    },
+    "up": {
+     "texture": "#aparelho"
+    },
+    "down": {
+     "texture": "#aparelho"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    6,
+    9
+   ],
+   "to": [
+    5,
+    11,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fone"
+    },
+    "south": {
+     "texture": "#fone"
+    },
+    "east": {
+     "texture": "#fone"
+    },
+    "west": {
+     "texture": "#fone"
+    },
+    "up": {
+     "texture": "#fone"
+    },
+    "down": {
+     "texture": "#fone"
+    }
+   }
+  }
+ ]
+}

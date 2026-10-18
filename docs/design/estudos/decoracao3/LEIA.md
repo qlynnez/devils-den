@@ -1,7 +1,7 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 17/10/2026
-cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a lista pronta, esperando a próxima janela de recursos), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
+atualizado: 18/10/2026
+cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
 As palavras dele valem mais que qualquer resumo desta pasta: a parte 3 é "focada em expansão" ("explore mais recursos e conceitos que não
@@ -11,8 +11,37 @@ em `f3cf1083`, que envelhece).
 
 ## O estado
 
-**A lista pronta, esperando a próxima janela de recursos.** O computador do dono estava todo na renderização de um vídeo: só se planejou;
-nada foi rodado (nem o gradle, nem os testes, nem o jogo, nem as prévias).
+**A onda 1 feita e integrada (18/10/2026), para o dono revisar; faltam as fotos.** O dono respondeu às 13 perguntas e tirou as restrições
+que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]].
+
+- **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
+  vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
+  empobrecido, [[../../../arquitetura/20-a-mineradora]]), a 1R (o hidrante, o orelhão, o painel, o mapa, os números, a esteira, a base 10 e
+  a vocação da vila), a 1C (a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro, a carga da gôndola), a
+  1F (as bases por dentro, a usinagem, o metrô, os miúdos de verdade, os jornais na porta, o carrinho de bebê) e a 1D (o aeroporto por
+  dentro, o mercado, o aberto e o quebrado, as pendências da parte 2, o berço). Os conflitos foram só de junção: o `Fontes.TODAS` (as 5
+  fontes), os nomes e a tag das Ruínas e os blockstates e a tag da decoração (a versão juntada e o gerador da frente que entra de novo) e o
+  cabeçalho do doc 14.
+- **A costura:** o check-in do terminal pelo contrato da 1R (sem ele, o balcão sumia: a 1R tira a BASE e a 1D a procurava); o armário de
+  armas aberto no mundo (o estado da 1D com o desenho da 1F); a carga da gôndola com a paleta do bloco da 1M; o metrô de verdade pela base 10
+  (um teste novo); a cela do presídio no doc 14 como o código faz (a resposta 7); as linhas dos roteiros no doc 05.
+- **As digitais que duas frentes mudaram:** só a do aeroporto por dentro (a 1D e o terminal da 1R): `0x109D2EE627656C63` em 4.851 móveis.
+  As provas: na regra de antes da 1R, a da 1D, exata (`0x1899542EC5E40996` em 5.058, e a da beira dos anéis, `0xCDA4956B30300483` em
+  4.883); o terminal da 1R muda só as células do saguão e do miolo do anel (539 cômodos iguais; o hangar e a torre iguais,
+  `0xC3F6C245395D4071` em 844 móveis). As outras digitais (as de antes e as que cada frente mudou com a prova dela) passaram no build juntado sem mudar.
+- **O build inteiro** pelo script de vaga (18/10/2026): os 7 mods compilam e passam os 1.011 casos de 162 classes (o de descoberta, das 16:32 às 17:13, e o final, das 17:23 às 17:38, que refez o Carros, a decoração e o dev). O de descoberta achou um defeito de junção: o executor dos testes do Carros (1.536 MB) caiu sem memória nas 3 últimas das 42 classes, que sozinhas passam; foi a 2.560 MB (o `mods/carros/build.gradle` e o [[../../../arquitetura/13-os-avioes]]). Os testes de tempo passaram com a máquina carregada. `python lab/t_docs.py` passa.
+- **O medidor de repetição na amostra cheia** (60 caminhadas de 10 km, o código juntado, 18/10/2026): 73 das 76 checagens passam; furam as mesmas três que a 1R mediu sozinha, as catracas que a vocação da vila mexe (a silhueta da escola 0,182 com o teto 0,18, a do mercado 0,125 com o teto 0,12, os caminhões de lixo longe da caçamba 0,455 com o teto 0,43); o kit da vila 0,47 por caminhada; o caminhão de lixo 0,550 (o teto 0,55). A amostra do build (20 caminhadas) passa. A junção não acrescentou nenhuma.
+- **Ficou para depois** (o corte de cada frente, no [[plano-onda1]] §4): a correia nos silos e no alto-forno (1M: muda os desenhos da
+  indústria); as pinturas de resgate e de trânsito da moto, a pilha de patinetes, o encostado e o patinete no patamar do metrô, o fora de
+  estrada sem pneu, na oficina e amassado, o caminhão da rampa do aterro (a base 9, onda 3) e o carro encostado no hidrante (1C; o contrato
+  `Sinalizacao.hidrantesPerto` já existe); os miúdos dentro dos cômodos, o torno na mecânica grande, o extintor e o relógio na indústria e a
+  lata de conserva (1F).
+- **Para o dono decidir:** o kit da vila ficou em 0,467 repetição por caminhada na amostra cheia da 1R (a meta era ≤ 0,4; era 1,133) e três
+  catracas da 2A passaram do teto com a vocação ([[../../../arquitetura/08-cidades-e-estradas]], "O medidor").
+- **As fotos (do integrador, uma rodada por vez, com a máquina livre):** os 5 roteiros, cada um no seu mundo novo, a semente 20261003:
+  `d3-mineradora` (`teste_d3_1m`), `d3-cidade` (`teste_d3_1r`), `d3-veiculos` (`teste_d3_1c`), `d3-fora` (`teste_d3_1f`) e `d3-dentro`
+  (`teste_d3_1d`); a foto só prova com "[roteiro] criando o mundo" no log; a rodada repetida usa o sufixo (`_b`, `_c`). O `d3-onda1` que o plano reservou não foi escrito: a costura aparece nos 5 (o check-in e a esteira no `d3-dentro`, o armário aberto no `d3-fora`, a gôndola e o fora de estrada na mina no `d3-veiculos`, que só acha o caminhão com a mina da 1M).
 
 - **Feito (17/10/2026):** a etapa 1 (o inventário), a etapa 2 (as ideias de 8 equipes, 320 candidatos), a etapa 3 (o julgamento da rodada 1:
   289 aceitos) e a etapa 4 (a lista executável e a auditoria). A meta de 100 saiu da rodada 1 (279 decorações aceitas fora as capacidades);
@@ -23,27 +52,32 @@ nada foi rodado (nem o gradle, nem os testes, nem o jogo, nem as prévias).
   3. a fase 0: o plano no código (o registro dos nomes, dos sais, dos canais, dos comandos e dos mundos; os contratos; as digitais e as provas;
      os ganchos da reserva) e a crítica;
   4. a reserva da onda 1, com o hash anotado aqui.
-- **A base da onda 1** (o hash da reserva): ainda não existe.
+- **A base da onda 1** (o hash da reserva): **`97ee1c7b`** (o ramo `d3/reserva`, 18/10/2026): os ids, os ambientes, os ganchos e os
+  contratos vazios ([[plano-onda1]] §5); o build inteiro pelo script de vaga compilou os 7 mods e passou 577 dos 578 testes com as digitais
+  de antes iguais; o 578º, o `QuedaNaMetropoleTest.oCusto` (um dos que afirmam tempo), falhou com a máquina carregada e passou sozinho. O
+  worktree de cada frente sai deste commit.
 
 ## A ordem de leitura
 
 1. **Este arquivo.**
-2. **[[lista]]: o que fazer.** Para o agente de uma frente, o mínimo: o "Como ler" do começo; as linhas da sua frente (procure o código dela
+2. **[[plano-onda1]]: a onda 1.** Para o agente de uma frente dela: as seções 1 a 3 e a da frente (a 4).
+3. **[[lista]]: o que fazer.** Para o agente de uma frente, o mínimo: o "Como ler" do começo; as linhas da sua frente (procure o código dela
    em negrito, por exemplo **2S**) nas áreas da seção 3, e as bases que elas pedem; a seção 4 (os desenhos compartilhados); a 5 (as perguntas
    que tocam os seus itens); a 7 (as regras, as famílias de arquivo, a sua onda e os arquivos quentes).
-3. **A ficha de cada item** na equipe dela (o `[EM 1]` da linha leva ao arquivo e ao número): a forma, as medidas e as dependências que a
+4. **A ficha de cada item** na equipe dela (o `[EM 1]` da linha leva ao arquivo e ao número): a forma, as medidas e as dependências que a
    lista resume.
-4. **[[julgamento-1]]:** o porquê de cada veredito; o que o juiz conferiu no código; as capacidades que vários itens pedem; os desenhos de
+5. **[[julgamento-1]]:** o porquê de cada veredito; o que o juiz conferiu no código; as capacidades que vários itens pedem; os desenhos de
    hoje que mudam; os nomes de ambiente que colidem; as perguntas; as lacunas que ficaram.
-5. **[[inventario]]:** o que já existe (a régua do "novo") e as regras firmes.
-6. **[[auditoria]]:** como se chegou ao número e o que ele quer dizer.
+6. **[[inventario]]:** o que já existe (a régua do "novo") e as regras firmes.
+7. **[[auditoria]]:** como se chegou ao número e o que ele quer dizer.
 
 ## Os arquivos
 
 | arquivo | o quê | estado em 17/10/2026 |
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
-| [[lista]] | a lista executável: as 10 pendências da variação, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta** |
+| [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -59,8 +93,7 @@ nada foi rodado (nem o gradle, nem os testes, nem o jogo, nem as prévias).
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **310 linhas a riscar** (os 289, as 10 pendências da variação e as 11
-bases); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (47 riscadas: a onda 1, 18/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
-Vizinhos: [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
+Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]

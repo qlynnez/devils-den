@@ -283,6 +283,15 @@ public final class ObrasDaIndustria {
 			// 2 dão uma diagonal, o 1 e o 3 a outra) e a ponta do mastro da torre (o bloco que guarda os cabos: FiosBlockEntity)
 			case VIGA_DIAGONAL -> virado(com.devilsden.ruinas.BlocosDaEnergia.VIGA_DIAGONAL, c.rumo(dir));
 			case PONTA_DA_TORRE -> virado(com.devilsden.ruinas.BlocosDaEnergia.PONTA_DA_TORRE, c.rumo(dir));
+			// a mineradora (a decoração parte 3, a frente 1M, 18/10/2026): os blocos do BlocosDaMineradora
+			case MINA_ROCHA -> com.devilsden.ruinas.BlocosDaMineradora.rochaDaCava(extra).defaultBlockState();
+			case MINA_RACHAO -> com.devilsden.ruinas.mineradora.PedraDaMina.naRocha(com.devilsden.ruinas.BlocosDaMineradora.RACHAO, extra);
+			case MINA_PO_DE_PEDRA -> com.devilsden.ruinas.mineradora.PedraDaMina.naRocha(com.devilsden.ruinas.BlocosDaMineradora.PO_DE_PEDRA, extra);
+			case MINA_MINERIO -> com.devilsden.ruinas.BlocosDaMineradora.MINERIO_DE_FERRO_EMPOBRECIDO.defaultBlockState();
+			case MINA_VOLANTE -> virado(com.devilsden.ruinas.BlocosDaMineradora.VOLANTE_DO_BRITADOR, c.rumo(dir))
+					.setValue(com.devilsden.ruinas.bloco.PortaDoCofre.PARTE, extra & 3);
+			case MINA_CORREIA -> ((com.devilsden.ruinas.mineradora.TrechoDeCorreia) com.devilsden.ruinas.BlocosDaMineradora.TRECHO_DE_CORREIA).estado(
+					direcao(c.rumo(dir)), 0, com.devilsden.ruinas.mineradora.TrechoDeCorreia.Estado.values()[Math.min(extra, 4)]);
 		};
 	}
 

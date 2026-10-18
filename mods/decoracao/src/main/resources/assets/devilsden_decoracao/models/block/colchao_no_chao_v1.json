@@ -1,0 +1,213 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/colchao_listrado",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        2,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "east": {
+          "uv": [
+            6,
+            14,
+            15.5,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "west": {
+          "uv": [
+            6,
+            14,
+            15.5,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        6.5
+      ],
+      "to": [
+        15,
+        4,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            12,
+            15.5,
+            14
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            12,
+            15.5,
+            14
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "up": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "down": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0.4,
+        5
+      ],
+      "to": [
+        15,
+        3.6,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12.4,
+            15,
+            15.6
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "south": {
+          "uv": [
+            1,
+            12.4,
+            15,
+            15.6
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "east": {
+          "uv": [
+            5,
+            12.4,
+            6.5,
+            15.6
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "west": {
+          "uv": [
+            5,
+            12.4,
+            6.5,
+            15.6
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            15,
+            6.5
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            15,
+            6.5
+          ],
+          "texture": "#colchao_listrado"
+        }
+      }
+    }
+  ]
+}

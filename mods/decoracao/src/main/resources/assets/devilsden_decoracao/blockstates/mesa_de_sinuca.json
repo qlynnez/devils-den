@@ -45,6 +45,36 @@
       "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira_gasto",
       "y": 270
     },
+    "estado=aberto,facing=north,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira"
+    },
+    "estado=aberto,facing=east,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira_gasto"
+    },
+    "estado=quebrado,facing=east,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_cabeceira_gasto",
+      "y": 270
+    },
     "estado=inteiro,facing=north,parte=pes": {
       "model": "devilsden_decoracao:block/mesa_de_sinuca_pes"
     },
@@ -87,6 +117,36 @@
       "y": 180
     },
     "estado=tombado,facing=west,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes_gasto",
+      "y": 270
+    },
+    "estado=aberto,facing=north,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes"
+    },
+    "estado=aberto,facing=east,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes_gasto"
+    },
+    "estado=quebrado,facing=east,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=pes": {
+      "model": "devilsden_decoracao:block/mesa_de_sinuca_pes_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=pes": {
       "model": "devilsden_decoracao:block/mesa_de_sinuca_pes_gasto",
       "y": 270
     }

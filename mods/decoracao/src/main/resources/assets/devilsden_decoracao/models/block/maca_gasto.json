@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/maca",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "colchao": "devilsden_decoracao:block/colchao_gasto",
+    "d3d_lencol": "devilsden_decoracao:block/d3d_lencol_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

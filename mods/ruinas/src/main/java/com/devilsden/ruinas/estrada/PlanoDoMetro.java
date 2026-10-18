@@ -92,7 +92,15 @@ public final class PlanoDoMetro {
 		/** O aterro do bioma (a caverna debaixo da laje). */
 		ATERRO,
 		/** A cobertura do bioma (a areia nos degraus), só nos pisos de areia e de cascalho. */
-		COBERTURA
+		COBERTURA,
+		/**
+		 * A decoração parte 3 (a frente 1R, 18/10/2026; ⚑ proposta do agente), no fim: o PAINEL DE ANÚNCIO na casca da parede (v = a peça | a
+		 * imagem << 3 | o estado << 7 | a frente << 10), a FAIXA DO MAPA na casca (v = a cor | o trecho << 2 | a marca << 4 | o estado << 7 |
+		 * a frente << 10), o NÚMERO pintado na frente da parede (v = o algarismo | amarelo << 4 | o estado << 5 | a frente << 7) e o ORELHÃO
+		 * do mezanino (v = o estado | a cor << 3 | a concha de cima << 5 | a frente << 6). O nome do plano era PAINEL: já é o painel da cor
+		 * (a faixa), e o do anúncio virou ANUNCIO.
+		 */
+		ANUNCIO, MAPA, NUMERO, ORELHAO
 	}
 
 	public record Faixa(int y0, int y1, Material material, int v) {
@@ -516,6 +524,7 @@ public final class PlanoDoMetro {
 		} else if (a == 4) {
 			piso(r, s, lado, y, pisoDaPassarela(topo), Material.CONCRETO, Material.CONCRETO, 0, Material.LAJE_DE_CONCRETO, 0);
 			r.peca(s, lado, y + 5, Material.ESCADA, r.frente(0, sinal) | 4);
+			numeroDoTunel(r, s, lado, y + 3);
 			if (r.ruido(s, lado, 8.0, PlantaDoMetro.R_CABOS) >= perda(r) * 0.6) {
 				r.peca(s, lado, y + 4, Material.POSTE, r.eixoAoLongo());
 			}
@@ -555,6 +564,11 @@ public final class PlanoDoMetro {
 			if (Math.floorMod(ds, PLACA_CADA) == PLACA_CADA / 2) {
 				r.casca(s, lado, y + 3, y + 3, Material.PLACA, r.frente(0, -sinal));
 			}
+			// a parte 3 (a frente 1R): os anúncios, a faixa do mapa e o número da estação
+			parede3(r, e, s, lado, y + 2, y + 3, sinal * 7, false);
+		}
+		if (dentro && a == 7) {
+			frente3(r, e, s, lado, y + 2, y + 3, false);
 		}
 		if (dentro ? a <= 7 : a <= 4) {
 			r.vao(s, lado, y, y + 5);
@@ -590,6 +604,272 @@ public final class PlanoDoMetro {
 		if (dentro && a >= 5 && a <= 7 && p == Math.floor(p) && r.dado(s, lado, y, PlantaDoMetro.R_ENTULHO) < 0.025) {
 			r.peca(s, lado, (int) p, Material.LAJE_DE_ENTULHO, 0);
 		}
+	}
+
+	// ------------------------------------------------------------------- a parede da parte 3 (a decoração parte 3, a frente 1R, 18/10/2026)
+	/** Uma peça da parte 3 do metrô, no mundo (para o /dd cidade e as contas): o tipo (anuncio, mapa, numero, orelhao), o lugar, o rumo, a variante. */
+	public record ItemDaParte3(String tipo, int x, int y, int z, int rumo, int v, int estacao) {
+	}
+
+	/**
+	 * Todas as peças da parte 3 do metrô da cidade (a mesma conta do plano, sem pôr nada): o painel de anúncio (uma por painel, a peça de
+	 * baixo à esquerda), cada ladrilho da faixa do mapa, cada número (o das plataformas e o dos túneis) e o orelhão do mezanino (o poste).
+	 */
+	public static List<ItemDaParte3> itensDaParte3(PlantaDoMetro m) {
+		List<ItemDaParte3> l = new ArrayList<>();
+		for (int k = 0; k < m.estacoes().size(); k++) {
+			Estacao e = m.estacoes().get(k);
+			Linha li = m.linhas().get(e.linha());
+			Ref r = new Ref(null, m, li);
+			boolean funda = li.classe() == Classe.FUNDA;
+			int y = Math.floorDiv(e.topo(), 16);
+			for (int ds = -(PlantaDoMetro.MEIA_CAIXA - 1); ds <= PlantaDoMetro.MEIA_CAIXA - 1; ds++) {
+				int s = e.s() + ds;
+				for (int sinal = -1; sinal <= 1; sinal += 2) {
+					List<Item3> itens = new ArrayList<>(itens3(r, e, s, (funda ? 7 : 8) * sinal, y + 2, funda && !e.baldeacao() ? y + 4 : y + 3,
+							(funda ? 6 : 7) * sinal, false));
+					if (funda && !e.baldeacao()) {
+						itens.addAll(itens3(r, e, s, 8 * sinal, y + 10, y + 12, 7 * sinal, true));
+					}
+					for (Item3 i : itens) {
+						String tipo = switch (i.material()) {
+							case ANUNCIO -> (i.v() & 7) == 0 ? "anuncio" : null;
+							case MAPA -> "mapa";
+							case NUMERO -> "numero";
+							case ORELHAO -> (i.v() >> 5 & 1) == 0 ? "orelhao" : null;
+							default -> null;
+						};
+						if (tipo != null) {
+							int rumo = i.material() == Material.NUMERO ? i.v() >> 7 & 3 : i.material() == Material.ORELHAO ? i.v() >> 6 & 3 : i.v() >> 10 & 3;
+							l.add(new ItemDaParte3(tipo, li.x(s, i.lado()), i.y(), li.z(s, i.lado()), rumo, i.v(), k));
+						}
+					}
+				}
+			}
+		}
+		for (Linha li : m.linhas()) {
+			for (int s = li.de(); s <= li.ate(); s++) {
+				if (Math.floorMod(s, 128) != 64 || m.estacaoEm(li.numero(), s) != null) {
+					continue;
+				}
+				int a = li.classe() == Classe.RASA ? 4 : 6;
+				for (int sinal = -1; sinal <= 1; sinal += 2) {
+					int y = Math.floorDiv(li.topoEm(s), 16) + 3;
+					l.add(new ItemDaParte3("numero", li.x(s, a * sinal), y, li.z(s, a * sinal), 0, li.numero() + 1, -1));
+				}
+			}
+		}
+		return l;
+	}
+
+	/** O sal da parte 3 no metrô (o da rua da parte 3: o plano-onda1, 2.4; os canais 2180 a 2199). */
+	static final long SAL_DA_PARTE_3 = Sinalizacao.SAL_DA_RUA_3;
+	/** Os canais (2180 a 2199): a faixa do mapa, os anúncios, a imagem, o estado, o número, o orelhão do mezanino. */
+	static final int C_FAIXA_DO_MAPA = 2180, C_FAIXA_LONGA = 2181, C_FAIXA_ONDE = 2182, C_ESTADO_DO_MAPA = 2183, C_ANUNCIO = 2184,
+			C_IMAGEM = 2185, C_ESTADO_DO_ANUNCIO = 2186, C_ESTADO_DO_NUMERO = 2187, C_ORELHAO = 2188, C_ESTADO_DO_ORELHAO = 2189;
+	/** O começo (ds) de cada lugar de anúncio de 3 colunas na parede da caixa (entre as placas do metrô, em ds ≡ 6 mod 12). */
+	static final int[] ANUNCIOS = {-23, -16, -11, -4, 1, 8, 13, 20};
+	/** O começo dos três módulos inteiros (a faixa longa de 8 cobre P + 2 a P + 9: os dois anúncios e o meio). */
+	static final int[] MODULOS = {-18, -6, 6};
+	/** A chance de cada lugar de anúncio ter o painel (comum: o dono, "posters nas paredes"). ⚑ proposta do agente */
+	static final double CHANCE_DO_ANUNCIO = 0.70;
+
+	/** O dado da parte 3 do metrô: a semente da estação misturada com o sal próprio. */
+	private static double d3(Ref r, long a, long b, long canal) {
+		return r.m().dado(Povoados.mistura(a ^ SAL_DA_PARTE_3), b, canal);
+	}
+
+	/** O lugar (o começo em ds) da faixa do mapa na parede (do lado 'sinal', do mezanino ou da plataforma), e quantas colunas: {ds0, n}; null: sem. */
+	private static int[] faixaDoMapa(Ref r, Estacao e, int sinal, boolean mezanino) {
+		long k = sinal * 2 + (mezanino ? 1 : 0) + 8;
+		if (d3(r, e.semente(), k, C_FAIXA_DO_MAPA) >= (mezanino ? 0.5 : 0.9)) {
+			return null;
+		}
+		int modulo = MODULOS[(int) (d3(r, e.semente(), k, C_FAIXA_ONDE) * MODULOS.length)];
+		if (mezanino) {
+			modulo = MODULOS[1];
+		}
+		if (d3(r, e.semente(), k, C_FAIXA_LONGA) < 0.5) {
+			return new int[] {modulo + 2, 8};
+		}
+		return new int[] {d3(r, e.semente(), k + 16, C_FAIXA_ONDE) < 0.5 ? modulo + 2 : modulo + 7, 3};
+	}
+
+	/** As colunas ds0 a ds0 + n − 1 da parede (do lado de 'lado') estão livres: nenhum acesso nem baldeação furando, nem a ponta que caiu? */
+	private static boolean paredeLivre(Ref r, Estacao e, int ds0, int n, int lado, boolean mezanino) {
+		if (ds0 < -(PlantaDoMetro.MEIA_CAIXA - 1) || ds0 + n - 1 > PlantaDoMetro.MEIA_CAIXA - 1) {
+			return false;
+		}
+		if (mezanino && (ds0 < -15 || ds0 + n - 1 > 15)) {
+			return false;
+		}
+		if (e.baldeacao() && ds0 <= 4 && ds0 + n - 1 >= -4) {
+			return false;
+		}
+		if (e.pontaCaida() != 0) {
+			int fundo = PlantaDoMetro.MEIA_CAIXA - 1 - e.pontaComprimento() - 2;
+			if (e.pontaCaida() > 0 ? ds0 + n - 1 > fundo : ds0 < -fundo) {
+				return false;
+			}
+		}
+		for (int ds = ds0 - 1; ds <= ds0 + n; ds++) {
+			if (noAcesso(r, e.s() + ds, lado)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * A PAREDE DA PARTE 3 na coluna (s, lado) da parede de azulejo da estação (a decoração parte 3, a frente 1R; os pedidos do dono: "posters
+	 * nas paredes" e o mapa sem nenhuma letra; os números pintados, a resposta 1; ⚑ o resto é proposta do agente). Na casca, por cima do
+	 * azulejo: os PAINÉIS DE ANÚNCIO de 3 × 2 (de yBaixo a yBaixo + 1) nos lugares entre as placas do metrô (70% de cada lugar), e a FAIXA DO
+	 * MAPA da linha (em yBaixo + 1: a longa de 8 ou a curta de 3, numa parede de cada plataforma em 90%, no mezanino em 50%), feita da rede de
+	 * verdade (as estações em ordem, as baldeações, o você está aqui). Na frente da parede (a coluna ladoDaFrente), o NÚMERO da estação pintado
+	 * ao lado de cada placa do metrô (em yNumero; o número dela na linha, de 1 a 9). No mezanino, o ORELHÃO encostado na parede (metade dos
+	 * mezaninos). Nenhum lugar onde um acesso, a baldeação ou a ponta caída fura ou cobre a parede: o painel sai inteiro ou não sai.
+	 */
+	private static void parede3(Ref r, Estacao e, int s, int lado, int yBaixo, int yNumero, int ladoDaFrente, boolean mezanino) {
+		for (Item3 i : itens3(r, e, s, lado, yBaixo, yNumero, ladoDaFrente, mezanino)) {
+			if (i.casca()) {
+				r.casca(s, i.lado(), i.y(), i.y(), i.material(), i.v());
+			}
+		}
+	}
+
+	/**
+	 * As peças da parte 3 NA FRENTE da parede (o número, o orelhão do mezanino), postas pela coluna da frente (a conta é a da parede do lado
+	 * dela): cada coluna do plano só escreve nela mesma, e o plano não depende da divisa dos chunks.
+	 */
+	private static void frente3(Ref r, Estacao e, int s, int lado, int yBaixo, int yNumero, boolean mezanino) {
+		int sinal = lado >= 0 ? 1 : -1;
+		for (Item3 i : itens3(r, e, s, lado + sinal, yBaixo, yNumero, lado, mezanino)) {
+			if (!i.casca() && i.lado() == lado) {
+				r.peca(s, lado, i.y(), i.material(), i.v());
+			}
+		}
+	}
+
+	/** Uma peça da parede da parte 3: na casca (a parede) ou na frente dela (a peça), a coluna de lado, o y, o material e a variante. */
+	private record Item3(boolean casca, int lado, int y, Material material, int v) {
+	}
+
+	/**
+	 * A parte 3 põe algo na coluna (s) da parede do lado 'sinal' da estação (o anúncio, a faixa do mapa, o número ou o orelhão do mezanino)? A
+	 * mesma conta do plano (a base 10: as paredes livres para a decoração, PlantaDoMetro.paredesEm).
+	 */
+	public static boolean ocupadaNaParte3(PlantaDoMetro m, Estacao e, int s, int sinal, boolean mezanino) {
+		Linha l = m.linhas().get(e.linha());
+		int lado = (mezanino || l.classe() == Classe.RASA ? 8 : 7) * sinal;
+		return !itens3(new Ref(null, m, l), e, s, lado, 0, 1, lado - sinal, mezanino).isEmpty();
+	}
+
+	/** As peças da parede da parte 3 na coluna (s, lado): a conta de parede3, sem pôr nada. */
+	private static List<Item3> itens3(Ref r, Estacao e, int s, int lado, int yBaixo, int yNumero, int ladoDaFrente, boolean mezanino) {
+		List<Item3> itens = new ArrayList<>(2);
+		if (com.devilsden.ruinas.cidade.RegraDaParte3.antes()) {
+			return itens;
+		}
+		int ds = s - e.s();
+		int sinal = lado >= 0 ? 1 : -1;
+		int frente = r.frente(0, -sinal);
+		// o viajante de frente para a parede: a esquerda dele é o s menor?
+		boolean esquerdaMenor = r.l().norteSul() ? sinal > 0 : sinal < 0;
+		int[] faixa = faixaDoMapa(r, e, sinal, mezanino);
+		boolean naFaixa = faixa != null && ds >= faixa[0] && ds < faixa[0] + faixa[1] && paredeLivre(r, e, faixa[0], faixa[1], lado, mezanino);
+		if (naFaixa) {
+			int i = esquerdaMenor ? ds - faixa[0] : faixa[0] + faixa[1] - 1 - ds;
+			int[] ladrilho = ladrilhoDaFaixa(r, e, faixa[1], i, esquerdaMenor);
+			double u = d3(r, e.semente(), (long) ds * 4 + sinal + (mezanino ? 2 : 0) + 64, C_ESTADO_DO_MAPA);
+			int estado = u < 0.50 ? 0 : u < 0.75 ? 1 : u < 0.87 ? 2 : u < 0.95 ? 3 : 4;
+			itens.add(new Item3(true, lado, yBaixo + 1, Material.MAPA, r.l().cor() | ladrilho[0] << 2 | ladrilho[1] << 4 | estado << 7 | frente << 10));
+		}
+		for (int k = 0; k < ANUNCIOS.length && !naFaixa; k++) {
+			int ds0 = ANUNCIOS[k];
+			if (ds < ds0 || ds > ds0 + 2) {
+				continue;
+			}
+			boolean daFaixa = faixa != null && ds0 + 2 >= faixa[0] && ds0 < faixa[0] + faixa[1] && paredeLivre(r, e, faixa[0], faixa[1], lado, mezanino);
+			long chave = (long) k * 8 + sinal * 2 + (mezanino ? 1 : 0) + 16;
+			if (daFaixa || d3(r, e.semente(), chave, C_ANUNCIO) >= CHANCE_DO_ANUNCIO || !paredeLivre(r, e, ds0, 3, lado, mezanino)) {
+				break;
+			}
+			int imagem = imagemDoAnuncio(r, e, k, sinal, mezanino);
+			double u = d3(r, e.semente(), chave, C_ESTADO_DO_ANUNCIO) + 0.25 * (0.45 - r.m().estado());
+			int estado = u < 0.40 ? 0 : u < 0.65 ? 1 : u < 0.80 ? 2 : u < 0.90 ? 3 : 4;
+			int coluna = esquerdaMenor ? ds - ds0 : 2 - (ds - ds0);
+			for (int linha = 0; linha < 2; linha++) {
+				itens.add(new Item3(true, lado, yBaixo + linha, Material.ANUNCIO, (coluna + 3 * linha) | imagem << 3 | estado << 7 | frente << 10));
+			}
+		}
+		// o número da estação ao lado de cada placa do metrô (na plataforma)
+		if (!mezanino && Math.floorMod(ds, PLACA_CADA) == PLACA_CADA / 2 + 1 && Math.abs(ds) <= PlantaDoMetro.MEIA_CAIXA - 1
+				&& !noAcesso(r, s, lado)) {
+			int numero = r.m().estacoesDa(e.linha()).indexOf(e) + 1;
+			if (numero >= 1 && numero <= 9) {
+				double u = d3(r, e.semente(), (long) ds * 4 + sinal + 128, C_ESTADO_DO_NUMERO);
+				int estado = u < 0.6 ? 0 : u < 0.9 ? 1 : 2;
+				itens.add(new Item3(false, ladoDaFrente, yNumero, Material.NUMERO, numero | estado << 5 | frente << 7));
+			}
+		}
+		// o orelhão do mezanino, encostado na parede (no meio da caixa, onde a faixa do mapa não está)
+		if (mezanino && ds == -1 && sinal == (d3(r, e.semente(), 1, C_ORELHAO) < 0.5 ? 1 : -1) && d3(r, e.semente(), 0, C_ORELHAO) < 0.5
+				&& (faixa == null || faixa[0] > -1 || faixa[0] + faixa[1] - 1 < -1) && !noAcesso(r, s, lado)) {
+			double u = d3(r, e.semente(), 2, C_ESTADO_DO_ORELHAO);
+			int estado = u < 0.25 ? 0 : u < 0.45 ? 1 : u < 0.63 ? 2 : u < 0.75 ? 3 : u < 0.9 ? 4 : 5;
+			int cor = d3(r, e.semente(), 3, C_ESTADO_DO_ORELHAO) < 0.7 ? 0 : 1;
+			itens.add(new Item3(false, ladoDaFrente, yBaixo, Material.ORELHAO, estado | cor << 3 | frente << 6));
+			itens.add(new Item3(false, ladoDaFrente, yBaixo + 1, Material.ORELHAO, estado | cor << 3 | 1 << 5 | frente << 6));
+		}
+		return itens;
+	}
+
+	/** A imagem do anúncio do lugar k da parede (de 0 a 11), nunca a mesma do lugar de antes na mesma parede. */
+	private static int imagemDoAnuncio(Ref r, Estacao e, int k, int sinal, boolean mezanino) {
+		long base = sinal * 2 + (mezanino ? 1 : 0) + 32;
+		int antes = k == 0 ? -1 : (int) (d3(r, e.semente(), (k - 1) * 8L + base, C_IMAGEM) * 12);
+		int esta = (int) (d3(r, e.semente(), k * 8L + base, C_IMAGEM) * 12);
+		return esta == antes ? (esta + 1 + (int) (d3(r, e.semente(), k * 8L + base, C_IMAGEM + 1000) * 11)) % 12 : esta;
+	}
+
+	/**
+	 * O ladrilho i (da esquerda de quem olha) da faixa de n colunas da linha da estação e: {o trecho, a marca} (BlocosDaRua.MAPA_DO_METRO).
+	 * As estações da linha em ordem (da esquerda para a direita de quem olha); a longa mostra a linha inteira (ou as 8 em volta desta), a
+	 * curta a de antes, esta e a de depois.
+	 */
+	static int[] ladrilhoDaFaixa(Ref r, Estacao e, int n, int i, boolean esquerdaMenor) {
+		List<Estacao> todas = r.m().estacoesDa(e.linha());
+		List<Estacao> ordem = new ArrayList<>(todas);
+		if (!esquerdaMenor) {
+			java.util.Collections.reverse(ordem);
+		}
+		int total = ordem.size();
+		int aqui = ordem.indexOf(e);
+		int primeira;
+		if (n >= 8) {
+			primeira = total <= n ? -(n - total) / 2 : Math.max(0, Math.min(total - n, aqui - n / 2 + 1));
+		} else {
+			primeira = aqui - 1;
+		}
+		int j = primeira + i;
+		if (j < 0 || j >= total) {
+			return new int[] {0, 0};
+		}
+		int trecho = total == 1 ? 1 : j == 0 ? 2 : j == total - 1 ? 3 : 1;
+		Estacao q = ordem.get(j);
+		int marca = q.equals(e) ? (q.baldeacao() ? 4 : 3) : q.baldeacao() ? 2 : 1;
+		return new int[] {trecho, marca};
+	}
+
+	/** O número da linha (de 1 a 9) pintado a cada 128 fileiras do túnel, nas duas passarelas, de frente para a via. */
+	private static void numeroDoTunel(Ref r, int s, int lado, int y) {
+		if (Math.floorMod(s, 128) != 64 || r.l().numero() > 8 || com.devilsden.ruinas.cidade.RegraDaParte3.antes()) {
+			return;
+		}
+		int sinal = lado >= 0 ? 1 : -1;
+		double u = d3(r, r.l().semente(), (long) s * 2 + sinal, C_ESTADO_DO_NUMERO);
+		int estado = u < 0.5 ? 0 : u < 0.85 ? 1 : 2;
+		r.peca(s, lado, y, Material.NUMERO, (r.l().numero() + 1) | 1 << 4 | estado << 5 | r.frente(0, -sinal) << 7);
 	}
 
 	/** O azulejo da parede de y0 a y1, com os rachados pelo dado de cada bloco. */
@@ -666,6 +946,9 @@ public final class PlanoDoMetro {
 			if (r.ruido(s, lado, 8.0, PlantaDoMetro.R_CABOS) >= perda(r) * 0.6) {
 				r.peca(s, lado, y + 4, Material.POSTE, r.eixoAoLongo());
 			}
+			if (r.m().estacaoEm(r.l().numero(), s) == null) {
+				numeroDoTunel(r, s, lado, y + 3);
+			}
 		}
 		int vao = vaoDoTubo(a);
 		if (a != 4 && vao > 0) {
@@ -701,12 +984,20 @@ public final class PlanoDoMetro {
 			if (Math.floorMod(ds, PLACA_CADA) == PLACA_CADA / 2) {
 				r.casca(s, lado, y + 4, y + 4, Material.PLACA, r.frente(0, -sinal));
 			}
+			parede3(r, e, s, lado, y + 2, y + 4, sinal * 6, false);
+		}
+		if (a == 6) {
+			frente3(r, e, s, lado, y + 2, y + 4, false);
+		}
+		if (a == 7) {
+			frente3(r, e, s, lado, y + 10, y + 12, true);
 		}
 		if (a == 8) {
 			azulejo(r, s, lado, y + 10, y + 13);
 			if (ds == 0) {
 				r.casca(s, lado, y + 12, y + 12, Material.PLACA, r.frente(0, -sinal));
 			}
+			parede3(r, e, s, lado, y + 10, y + 12, sinal * 7, true);
 		}
 		if (a <= 7) {
 			r.casca(s, lado, y + 9, y + 9, Material.CALCADA, 0);
@@ -833,6 +1124,10 @@ public final class PlanoDoMetro {
 			if (Math.floorMod(ds, PLACA_CADA) == PLACA_CADA / 2) {
 				r.casca(s, lado, y + 3, y + 3, Material.PLACA, r.frente(0, -sinal));
 			}
+			parede3(r, e, s, lado, y + 2, y + 3, sinal * 6, false);
+		}
+		if (a == 6) {
+			frente3(r, e, s, lado, y + 2, y + 3, false);
 		}
 		if (a <= 6) {
 			r.vao(s, lado, y, y + 5);

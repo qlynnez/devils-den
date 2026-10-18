@@ -19,6 +19,10 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.state.BlockState;
+
 /**
  * O LIXO NAS RUAS (a 2ª leva da decoração, 15/10/2026; o pedido do dono de 08/10/2026: "além de lixo nas ruas e outros elementos"), sem o
  * jogo: em cada coluna de CALÇADA das ruas das cidades (a rua da vila e a avenida da metrópole; nunca a pista, o canteiro, a rodovia nem a
@@ -70,9 +74,17 @@ public final class LixoNasRuas {
 	static final int C_FRENTE_QUAL = 14;
 	static final int C_SARJETA = 15;
 	static final int C_SARJETA_QUAL = 16;
-	/** Os canais em uso; 17 a 19 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
+	// a decoração parte 3 (a frente 1F, 18/10/2026; os canais 20 a 39 reservados no plano-onda1): a variante dos miúdos de verdade, o carrinho
+	// de bebê e os jornais na porta
+	static final int C_VARIANTE = 20;
+	static final int C_CARRINHO = 21;
+	static final int C_CARRINHO_QUAL = 22;
+	static final int C_PORTA = 23;
+	/** Quantos rolos e o estado dos jornais na porta (a revisão da 1F, 18/10/2026: cada porta com os seus, pela posição). */
+	static final int C_PORTA_QUAL = 24;
+	/** Os canais em uso; 17 a 19 e 25 a 39 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
 	static final int[] CANAIS = {0, 1, 2, 3, C_FOCO, C_QUANTOS, C_ONDE_X, C_ONDE_Z, C_QUAL, C_RUMO, C_MANCHA, C_MANCHA_ONDE, C_MANCHA_QUAL, C_FRENTE,
-			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL};
+			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL, C_VARIANTE, C_CARRINHO, C_CARRINHO_QUAL, C_PORTA, C_PORTA_QUAL};
 	/** O lixo novo na SARJETA (a coluna de pista junto do meio-fio: o vento junta ali) e no meio da pista (o plano §5.3 C). */
 	static final double CHANCE_NA_SARJETA = 0.01;
 	static final double CHANCE_NO_MEIO_DA_PISTA = 0.001;
@@ -88,27 +100,38 @@ public final class LixoNasRuas {
 	}
 
 	/**
-	 * O que vai na calçada (a atualização de variação, 17/10/2026): o saco 12, os sacos 8, o lixo espalhado 12, o entulho 12, o pneu 6, a
-	 * caixa 12, a papelada 6, a sacola rasgada 12, o jornal 8, a garrafa PET 4, as garrafas de vidro 3, as latas 3 e os cacos de vidro 2.
-	 * Antes (15/10/2026): os sacos 30, o lixo espalhado 24, o entulho 14, o pneu 12, a caixa 12, a papelada 8.
+	 * O que vai na calçada (a atualização de variação, 17/10/2026; os miúdos de verdade da decoração parte 3, 18/10/2026: só a divisão dos
+	 * miúdos muda, o preto fica em 26%): o saco 12, os sacos 8, o lixo espalhado 12, o entulho 12, o pneu 6, a caixa 12, a papelada 6, a
+	 * sacola rasgada 11, o jornal no chão 5, o jornal enrolado 2, as revistas 1, a pilha de jornais 0,5, a garrafa PET 4, as garrafas de vidro
+	 * 3, a latinha 2,5, as latas amassadas 1 e os cacos de vidro 2. Antes da parte 3: a sacola 12, o jornal 8, a PET 4, as garrafas 3, as latas
+	 * 3, os cacos 2; antes da variação (15/10/2026): os sacos 30, o lixo espalhado 24, o entulho 14, o pneu 12, a caixa 12, a papelada 8.
 	 */
 	static Mobilia sortear(double u) {
 		return u < 0.12 ? Mobilia.SACO_DE_LIXO : u < 0.20 ? Mobilia.SACOS_DE_LIXO : u < 0.32 ? Mobilia.LIXO_ESPALHADO : u < 0.44 ? Mobilia.ENTULHO_SOLTO
-				: u < 0.50 ? Mobilia.PNEU_SOLTO : u < 0.62 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.68 ? Mobilia.PAPELADA : u < 0.80 ? Mobilia.SACOLA_RASGADA
-						: u < 0.88 ? Mobilia.JORNAL_NO_CHAO : u < 0.92 ? Mobilia.GARRAFA_PET : u < 0.95 ? Mobilia.GARRAFAS_DE_VIDRO
-								: u < 0.98 ? Mobilia.LATAS_AMASSADAS : Mobilia.CACOS_DE_VIDRO;
+				: u < 0.50 ? Mobilia.PNEU_SOLTO : u < 0.62 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.68 ? Mobilia.PAPELADA : u < 0.79 ? Mobilia.SACOLA_RASGADA
+						: u < 0.84 ? Mobilia.JORNAL_NO_CHAO : u < 0.86 ? Mobilia.JORNAL_ENROLADO : u < 0.87 ? Mobilia.REVISTAS
+								: u < 0.875 ? Mobilia.PILHA_DE_JORNAIS : u < 0.915 ? Mobilia.GARRAFA_PET : u < 0.945 ? Mobilia.GARRAFAS_DE_VIDRO
+										: u < 0.97 ? Mobilia.LATINHA : u < 0.98 ? Mobilia.LATAS_AMASSADAS : Mobilia.CACOS_DE_VIDRO;
 	}
 
-	/** O que o foco da lixeira tem: só os miúdos (a sacola 35, o jornal 20, a PET 15, as latas 12, as garrafas 10, os cacos 8). */
+	/**
+	 * O que o foco da lixeira tem: só os miúdos (a sacola 35, o jornal no chão 13, o enrolado 5, as revistas 2, a PET 15, a latinha 9, as
+	 * latas 3, as garrafas 10, os cacos 8; antes da parte 3, o jornal 20 e as latas 12).
+	 */
 	static Mobilia doFocoDaLixeira(double u) {
-		return u < 0.35 ? Mobilia.SACOLA_RASGADA : u < 0.55 ? Mobilia.JORNAL_NO_CHAO : u < 0.70 ? Mobilia.GARRAFA_PET : u < 0.82 ? Mobilia.LATAS_AMASSADAS
-				: u < 0.92 ? Mobilia.GARRAFAS_DE_VIDRO : Mobilia.CACOS_DE_VIDRO;
+		return u < 0.35 ? Mobilia.SACOLA_RASGADA : u < 0.48 ? Mobilia.JORNAL_NO_CHAO : u < 0.53 ? Mobilia.JORNAL_ENROLADO : u < 0.55 ? Mobilia.REVISTAS
+				: u < 0.70 ? Mobilia.GARRAFA_PET : u < 0.79 ? Mobilia.LATINHA : u < 0.82 ? Mobilia.LATAS_AMASSADAS : u < 0.92 ? Mobilia.GARRAFAS_DE_VIDRO
+						: Mobilia.CACOS_DE_VIDRO;
 	}
 
-	/** O que o foco da caçamba tem: os sacos, as sacolas e as caixas de papelão, e os miúdos. */
+	/**
+	 * O que o foco da caçamba tem: os sacos, as sacolas e as caixas de papelão, e os miúdos (o jornal no chão 8 e a pilha amarrada 4, a
+	 * latinha 7 e as latas 3; antes da parte 3, o jornal 12 e as latas 10).
+	 */
 	static Mobilia doFocoDaCacamba(double u) {
 		return u < 0.18 ? Mobilia.SACO_DE_LIXO : u < 0.28 ? Mobilia.SACOS_DE_LIXO : u < 0.50 ? Mobilia.SACOLA_RASGADA : u < 0.65 ? Mobilia.CAIXA_DE_PAPELAO
-				: u < 0.77 ? Mobilia.JORNAL_NO_CHAO : u < 0.87 ? Mobilia.LATAS_AMASSADAS : u < 0.95 ? Mobilia.GARRAFA_PET : Mobilia.GARRAFAS_DE_VIDRO;
+				: u < 0.73 ? Mobilia.JORNAL_NO_CHAO : u < 0.77 ? Mobilia.PILHA_DE_JORNAIS : u < 0.84 ? Mobilia.LATINHA : u < 0.87 ? Mobilia.LATAS_AMASSADAS
+						: u < 0.95 ? Mobilia.GARRAFA_PET : Mobilia.GARRAFAS_DE_VIDRO;
 	}
 
 	/**
@@ -507,5 +530,242 @@ public final class LixoNasRuas {
 			this.somar(l, m, naPista);
 			return new Lixo(x, z, m, rumo, l);
 		}
+	}
+
+	// ===================================================================== a decoração parte 3 (a frente 1F, 18/10/2026): os miúdos de verdade
+	// O pedido do dono (17/10/2026): "latas no chão, garrafas plásticas no chão que não sejam meros pixels, mas que sejam realmente um objeto
+	// muito pequeno no chão, mas que seja um objeto distinguível", e os jornais jogados nas ruas; a resposta 5 (18/10/2026): o carrinho de bebê
+	// vazio "bem menos" nas ruas. Os montes de hoje nas MESMAS colunas (a divisão nova do sortear: a latinha, o jornal enrolado, as revistas e
+	// a pilha de jornais; a PET e o jornal no chão com as variantes desenhadas); a variante de cada miúdo pela posição (o canal 20); os JORNAIS
+	// NA PORTA (os rolos empilhados na frente do portão de 3 a 8% das casas: a entrega que ninguém recolheu); o CARRINHO DE BEBÊ raríssimo na
+	// calçada. Os números são proposta do agente; as medidas, no LixoNasRuasTest.
+
+	/**
+	 * Os cômodos dos miúdos de verdade da 1F dentro dos prédios (a latinha no bar, na lanchonete e na cozinha; a PET; o jornal e as revistas
+	 * na sala): NENHUM nesta onda. O InterioresTest (da 1D) só deixa o pós-passe pôr no chão os novos da lista dele (o NOVOS_DO_CHAO); a costura
+	 * acrescenta lá a latinha, a PET, o jornal e as revistas e liga o nosComodos. Os miúdos de dentro da 1F estão nas bases e no metrô.
+	 */
+	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE_DENTRO = java.util.Map.of();
+
+	/** Os miúdos de verdade num cômodo do pós-passe (chamado no fim do Interiores.Sala.completar, com o sorteio próprio): nada nesta onda. */
+	static void nosComodos(Interiores.Sala s) {
+	}
+
+	/** A chance de cada coluna de calçada de rua ter o carrinho de bebê vazio (a resposta 5: "bem menos" que no aeroporto; λ ≤ 0,1 por 10 km). */
+	static final double CHANCE_DO_CARRINHO = 2.0e-6;
+	/** A chance de cada casa (e sobrado) ter os jornais na porta (de 3 a 8% das casas). */
+	static final double JORNAIS_NA_PORTA = 0.05;
+	/**
+	 * A variante desenhada SÓ para a porta (os 4 rolos empilhados, cada um mais amarelo que o de cima: o lab/decoracao3_fora.py); o sorteio
+	 * da rua nunca a tira. A porta também usa a de 2 e a de 3 rolos (varianteDaPorta).
+	 */
+	public static final int VARIANTE_DA_PORTA = 3;
+
+	/**
+	 * Os pesos das variantes desenhadas de cada miúdo na rua (o lab/decoracao3_fora.py; a ordem é a da variante): a garrafa PET (deitada
+	 * incolor, a verde, de pé, amassada, sem a tampa e o fundo cortado, o grupo), a latinha (deitada reta, a 22,5, a 45, de pé, amassada,
+	 * pisada), o jornal no chão (as folhas, o dobrado, o amarelado, o enrugado), o enrolado (1, 2 e 3 rolos, os da porta: só na porta, o
+	 * amarelo), a pilha (inteira, rasgada, a pequena), as revistas (em leque, empilhadas, a aberta) e o carrinho (a capota erguida azul, a
+	 * baixada vinho, dobrado, sem uma roda, vinho, cinza).
+	 */
+	private static final java.util.Map<Mobilia, double[]> PESOS_DAS_VARIANTES = java.util.Map.of(
+			Mobilia.GARRAFA_PET, new double[] {30, 20, 5, 20, 15, 10},
+			Mobilia.LATINHA, new double[] {22, 20, 18, 8, 17, 15},
+			Mobilia.JORNAL_NO_CHAO, new double[] {40, 25, 20, 15},
+			Mobilia.JORNAL_ENROLADO, new double[] {40, 20, 10, 0, 30},
+			Mobilia.PILHA_DE_JORNAIS, new double[] {40, 40, 20},
+			Mobilia.REVISTAS, new double[] {45, 25, 30},
+			Mobilia.CARRINHO_DE_BEBE, new double[] {25, 15, 10, 15, 20, 15});
+
+	/** A variante desenhada do miúdo na coluna (x, z), pelos pesos (a conta pura: o mesmo em qualquer ordem dos chunks); 0 sem variante. */
+	public static int variante(Mobilia m, int x, int z) {
+		return varianteDoDado(m, dado(x, z, C_VARIANTE));
+	}
+
+	/**
+	 * A variante desenhada do miúdo pelos pesos, de um dado de 0 a 1 (a conta da rua, do metrô e dos cômodos das bases: cada um dá o dado
+	 * dele); 0 sem variante.
+	 */
+	public static int varianteDoDado(Mobilia m, double dado) {
+		double[] p = PESOS_DAS_VARIANTES.get(m);
+		if (p == null) {
+			return 0;
+		}
+		double soma = 0;
+		for (double q : p) {
+			soma += q;
+		}
+		double u = dado * soma;
+		for (int v = 0; v < p.length; v++) {
+			u -= p[v];
+			if (u < 0) {
+				return Math.min(v, m.variantes() - 1);
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * O CARRINHO DE BEBÊ das calçadas do chunk de canto (x0, z0): a coluna de calçada de rua com o dado do canal 21 abaixo da
+	 * CHANCE_DO_CARRINHO, fora do trilho (o rumo, o estado e a variante pela posição). O Lixo diz o lugar; quem põe é o daCidade.
+	 */
+	public static List<Lixo> carrinhosDoChunk(List<Trecho> trechos, int x0, int z0) {
+		List<Lixo> saida = new ArrayList<>();
+		List<Trecho> vias = new ArrayList<>();
+		List<Trecho> trilhos = new ArrayList<>();
+		for (Trecho t : trechos) {
+			(t.ferrovia() ? trilhos : vias).add(t);
+		}
+		for (int x = x0; x < x0 + 16; x++) {
+			for (int z = z0; z < z0 + 16; z++) {
+				if (dado(x, z, C_CARRINHO) >= CHANCE_DO_CARRINHO) {
+					continue;
+				}
+				Leito l = Leito.em(vias, x, z);
+				if (l == null || !l.rua().rua() || l.faixa() != Leito.Faixa.CALCADA || (!trilhos.isEmpty() && Leito.em(trilhos, x, z) != null)) {
+					continue;
+				}
+				saida.add(new Lixo(x, z, Mobilia.CARRINHO_DE_BEBE, (int) (dado(x, z, C_CARRINHO_QUAL) * 4), l));
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * Os JORNAIS NA PORTA, quantos (a revisão da 1F, 18/10/2026: a lista pede de 2 a 5 rolos, e a mesma pilha em toda porta tinha a cara de
+	 * padrão): a de 2 rolos (a variante 1) 25%, a de 3 (a 2: os de baixo mais amarelos) 35%, a de 4 (a VARIANTE_DA_PORTA) 40%, pela posição.
+	 */
+	public static int varianteDaPorta(int x, int z) {
+		double u = dado(x, z, C_PORTA_QUAL);
+		return u < 0.25 ? 1 : u < 0.60 ? 2 : VARIANTE_DA_PORTA;
+	}
+
+	/** O estado dos jornais na porta pela posição: o gasto (molhado, manchado) 65%, o de sempre (já velho) 35%. */
+	static Mobilia.Estado estadoDaPorta(int x, int z) {
+		return dado(x * 3 - 7, z * 11 + 5, C_PORTA_QUAL) < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+	}
+
+	/** O estado do carrinho na calçada pela posição: tombado 20%, gasto 60%, inteiro 20%. */
+	static Mobilia.Estado estadoDoCarrinho(int x, int z) {
+		double u = dado(x * 7 + 3, z * 5 - 11, C_CARRINHO_QUAL);
+		return u < 0.20 ? Mobilia.Estado.TOMBADO : u < 0.80 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+	}
+
+	/**
+	 * OS JORNAIS NA PORTA das casas e dos sobrados cujo lugar cai no chunk de canto (x0, z0): na calçada da frente do portão (o meio da
+	 * fachada, o fachada do bicicletário; a primeira coluna de calçada para fora: portaNaCalcada), em JORNAIS_NA_PORTA das casas; os rolos
+	 * empilhados virados para a rua.
+	 */
+	public static List<Lixo> jornaisNaPorta(Rodovias rodovias, List<Trecho> trechos, int x0, int z0) {
+		List<Lixo> saida = new ArrayList<>();
+		List<Trecho> vias = new ArrayList<>();
+		for (Trecho t : trechos) {
+			if (!t.ferrovia()) {
+				vias.add(t);
+			}
+		}
+		for (com.devilsden.ruinas.cidade.Planta pl : rodovias.plantasPerto(x0 - 10, z0 - 10, x0 + 25, z0 + 25)) {
+			for (Predio p : pl.predios()) {
+				if (p.tipo() != Predio.Tipo.CASA && p.tipo() != Predio.Tipo.SOBRADO) {
+					continue;
+				}
+				int[] f = fachada(p);
+				if (dado(f[0], f[1], C_PORTA) >= JORNAIS_NA_PORTA) {
+					continue;
+				}
+				int[] lugar = portaNaCalcada(vias, f);
+				if (lugar == null || lugar[0] < x0 || lugar[0] > x0 + 15 || lugar[1] < z0 || lugar[1] > z0 + 15) {
+					continue;
+				}
+				int rumo = f[3] < 0 ? 0 : f[2] > 0 ? 1 : f[3] > 0 ? 2 : 3;
+				saida.add(new Lixo(lugar[0], lugar[1], Mobilia.JORNAL_ENROLADO, rumo, Leito.em(vias, lugar[0], lugar[1])));
+			}
+		}
+		return saida;
+	}
+
+	/** O topo da coluna do lixo (o y onde o miúdo fica; com o meio, a meia-laje embaixo): a conta do Mobiliar (o dev e a fonte do medidor). */
+	public static double topoDaColuna(Rodovias rodovias, Lixo l) {
+		return Mobiliar.topo(rodovias, l.leito(), l.x(), l.z());
+	}
+
+	/**
+	 * A frente do portão na calçada: da coluna logo fora do lote (o fachada), andando para fora até 9 (o recuo), a primeira coluna de calçada
+	 * de rua {x, z}; null se antes vem a pista (a casa sem calçada na frente) ou nada.
+	 */
+	static int[] portaNaCalcada(List<Trecho> vias, int[] f) {
+		for (int k = 0; k <= 9; k++) {
+			int x = f[0] + f[2] * k;
+			int z = f[1] + f[3] * k;
+			Leito l = Leito.em(vias, x, z);
+			if (l == null) {
+				continue;
+			}
+			if (l.rua().rua() && l.faixa() == Leito.Faixa.CALCADA) {
+				return new int[] {x, z};
+			}
+			if (l.faixa() == Leito.Faixa.PISTA) {
+				return null;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A CIDADE DA 1F no chunk de canto (x0, z0) (chamado pelo InterioresDoMetro.construir, o gancho da 1F no Mobiliar, depois do lixo): a
+	 * VARIANTE dos miúdos dos montes e dos focos que o Mobiliar já pôs na variante 0 (no mesmo lugar, só onde o bloco é o miúdo dela: a
+	 * meia-laje é a camada, sem variante), os JORNAIS NA PORTA e o CARRINHO DE BEBÊ (só onde o mundo tem ar, a face firme embaixo e nenhum
+	 * veículo). Diz se mexeu em algo.
+	 */
+	static boolean daCidade(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+		boolean temRua = false;
+		for (Trecho t : trechos) {
+			temRua |= t.rua();
+		}
+		if (!temRua) {
+			return false;
+		}
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		boolean fez = false;
+		List<Lixo> montes = new ArrayList<>(doChunk(trechos, x0, z0));
+		montes.addAll(focosDoChunk(rodovias, trechos, x0, z0));
+		for (Lixo l : montes) {
+			int v = variante(l.mobilia(), l.x(), l.z());
+			if (v == 0) {
+				continue;
+			}
+			double topo = Mobiliar.topo(rodovias, l.leito(), l.x(), l.z());
+			if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
+				continue;
+			}
+			BlockState s = level.getBlockState(pos.set(l.x(), (int) Math.rint(topo), l.z()));
+			if (s.getBlock() == BlocosDaDecoracao.bloco(l.mobilia()) && s.hasProperty(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE)) {
+				level.setBlock(pos, s.setValue(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE, v), 2);
+				fez = true;
+			}
+		}
+		Set<Long> veiculos = null;
+		List<Lixo> novos = new ArrayList<>(jornaisNaPorta(rodovias, trechos, x0, z0));
+		novos.addAll(carrinhosDoChunk(trechos, x0, z0));
+		for (Lixo l : novos) {
+			double topo = Mobiliar.topo(rodovias, l.leito(), l.x(), l.z());
+			if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
+				continue;
+			}
+			int y = (int) Math.rint(topo);
+			if (veiculos == null) {
+				veiculos = Mobiliar.veiculos(rodovias, x0, z0);
+			}
+			if (!Mobiliar.cabe(level, pos, l.x(), y, l.z(), veiculos)) {
+				continue;
+			}
+			boolean carrinho = l.mobilia() == Mobilia.CARRINHO_DE_BEBE;
+			Mobilia.Estado e = carrinho ? estadoDoCarrinho(l.x(), l.z()) : estadoDaPorta(l.x(), l.z());
+			int v = carrinho ? variante(l.mobilia(), l.x(), l.z()) : varianteDaPorta(l.x(), l.z());
+			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(l.mobilia()).estado(l.rumo(), e, v), 2);
+			fez = true;
+		}
+		return fez;
 	}
 }

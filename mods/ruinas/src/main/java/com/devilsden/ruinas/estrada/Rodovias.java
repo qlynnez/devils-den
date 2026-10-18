@@ -137,6 +137,8 @@ public final class Rodovias {
 	private boolean m4a3 = true;
 	/** O comércio ligado (o banco, a oficina e a feira, 16/10/2026); desligado só nas provas dos hashes de antes (semComercio). */
 	private boolean comercio = true;
+	/** A parte 3 da cidade (a decoração parte 3, a frente 1R, 18/10/2026): desligada só nas provas dos hashes de antes (semParte3). */
+	private boolean parte3 = true;
 	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
@@ -278,6 +280,21 @@ public final class Rodovias {
 	public Rodovias semComercio() {
 		this.comercio = false;
 		return this;
+	}
+
+	/**
+	 * O mundo SEM A PARTE 3 da frente 1R (a decoração parte 3, 18/10/2026: a vila sem a vocação, a rua sem os hidrantes e os orelhões, o
+	 * terminal sem a esteira e os números; RegraDaParte3): só as provas dos hashes de antes, que mostram que tirando a parte 3 a conta volta
+	 * a ser a de antes. Chamar antes de qualquer planta.
+	 */
+	public Rodovias semParte3() {
+		this.parte3 = false;
+		return this;
+	}
+
+	/** A conta com a parte 3, ou na regra de antes (o mundo semParte3). */
+	private <T> T comAParte3(java.util.function.Supplier<T> conta) {
+		return this.parte3 ? conta.get() : com.devilsden.ruinas.cidade.RegraDaParte3.naRegraDeAntes(conta);
 	}
 
 	/** As regras da queda de avião dentro das metrópoles deste mundo (M4A2h: a chave "todas" lida do mundo). */
@@ -610,8 +627,8 @@ public final class Rodovias {
 
 	/** A planta da vila, feita uma vez e guardada. */
 	public PlantaDaVila planta(Povoado vila) {
-		return this.vilas.computeIfAbsent(vila.semente(), chave -> PlantaDaVila.de(vila, this.povoados, this.greide,
-				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z()), this.comercio));
+		return this.vilas.computeIfAbsent(vila.semente(), chave -> this.comAParte3(() -> PlantaDaVila.de(vila, this.povoados, this.greide,
+				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z()), this.comercio)));
 	}
 
 	/**
@@ -665,7 +682,7 @@ public final class Rodovias {
 		}
 		// fora do computeIfAbsent dos volumes: a planta da metrópole é de outro mapa (um computeIfAbsent nunca chama outro no mesmo mapa)
 		Arquiteto.NaQueda queda = this.naQueda(p);
-		return this.volumes.computeIfAbsent(p.semente(), chave -> Arquiteto.projetar(p, explosoes, queda));
+		return this.volumes.computeIfAbsent(p.semente(), chave -> this.comAParte3(() -> Arquiteto.projetar(p, explosoes, queda)));
 	}
 
 	/**
@@ -704,9 +721,9 @@ public final class Rodovias {
 		}
 		return this.sinaisDasCidades.computeIfAbsent(cidade.semente(), chave -> {
 			List<Trecho> perto = this.rodoviasDaCidade(cidade);
-			return cidade.tipo() == Povoados.Tipo.METROPOLE
+			return this.comAParte3(() -> cidade.tipo() == Povoados.Tipo.METROPOLE
 					? Sinalizacao.daMetropole(this.plantaDaMetropole(cidade), this.povoados, this.greide, this.desgaste, perto)
-					: Sinalizacao.daVila(this.planta(cidade), this.povoados, this.greide, this.desgaste, perto);
+					: Sinalizacao.daVila(this.planta(cidade), this.povoados, this.greide, this.desgaste, perto));
 		});
 	}
 

@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/colchao_listrado",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0.5
+      ],
+      "to": [
+        15,
+        2,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            14,
+            15.5,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            14,
+            15.5,
+            16.0
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "up": {
+          "uv": [
+            1,
+            0.5,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        },
+        "down": {
+          "uv": [
+            1,
+            0.5,
+            15,
+            15.5
+          ],
+          "texture": "#colchao_listrado"
+        }
+      }
+    }
+  ]
+}

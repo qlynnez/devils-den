@@ -1,0 +1,162 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "saia": "devilsden_ruinas:block/rua_esteira_saia",
+  "placas": "devilsden_ruinas:block/rua_esteira_placas",
+  "curva": "devilsden_ruinas:block/rua_esteira_curva",
+  "vao": "devilsden_ruinas:block/rua_esteira_vao",
+  "mala": "devilsden_ruinas:block/rua_esteira_mala",
+  "borracha": "devilsden_ruinas:block/rua_esteira_borracha",
+  "particle": "devilsden_ruinas:block/rua_esteira_saia"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#saia"
+    },
+    "south": {
+     "texture": "#saia"
+    },
+    "east": {
+     "texture": "#saia"
+    },
+    "west": {
+     "texture": "#saia"
+    },
+    "up": {
+     "texture": "#saia"
+    },
+    "down": {
+     "texture": "#saia"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    7,
+    0
+   ],
+   "to": [
+    16,
+    9,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#placas"
+    },
+    "south": {
+     "texture": "#placas"
+    },
+    "east": {
+     "texture": "#placas"
+    },
+    "west": {
+     "texture": "#placas"
+    },
+    "up": {
+     "texture": "#placas"
+    },
+    "down": {
+     "texture": "#placas"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    8.9,
+    0
+   ],
+   "to": [
+    16,
+    9.1,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#borracha"
+    },
+    "up": {
+     "texture": "#borracha"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    9,
+    3
+   ],
+   "to": [
+    13,
+    14,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#mala"
+    },
+    "south": {
+     "texture": "#mala"
+    },
+    "east": {
+     "texture": "#mala"
+    },
+    "west": {
+     "texture": "#mala"
+    },
+    "up": {
+     "texture": "#mala"
+    },
+    "down": {
+     "texture": "#mala"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    14,
+    7
+   ],
+   "to": [
+    10,
+    15,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#borracha"
+    },
+    "south": {
+     "texture": "#borracha"
+    },
+    "east": {
+     "texture": "#borracha"
+    },
+    "west": {
+     "texture": "#borracha"
+    },
+    "up": {
+     "texture": "#borracha"
+    },
+    "down": {
+     "texture": "#borracha"
+    }
+   }
+  }
+ ]
+}

@@ -15,6 +15,38 @@ public final class Volume {
 	public final int profundidade;
 	private final Peca[] celulas;
 	private final byte[] rumos;
+	/**
+	 * As MARCAS do desenho (a decoração parte 3, a frente 1R, 18/10/2026): os lugares que o desenho anota sem mudar nenhuma célula (a fileira
+	 * do check-in, o anel e o centro da restituição, o portão de cada ponte), girados junto com o prédio; e os NÚMEROS pintados que o
+	 * PrediosDoAeroporto.parte3 deixa no fim do projetar (a Construcao os põe, cada um na célula de ar colada na parede dele). Nenhum dos dois
+	 * entra no hash do desenho (o HashDeAntes lê as células e os rumos).
+	 */
+	private final java.util.List<Marca> marcas = new java.util.ArrayList<>();
+	private final java.util.List<Marca> numeros = new java.util.ArrayList<>();
+
+	/** Uma marca: a célula, o rumo (0 norte, 1 leste, 2 sul, 3 oeste; gira com o prédio), o tipo e o valor. */
+	public record Marca(int x, int y, int z, int rumo, int tipo, int valor) {
+	}
+
+	/** Os tipos de marca (PrediosDoAeroporto): a fileira do check-in, o anel e o centro da restituição, o portão, o número pintado. */
+	public static final int FILEIRA = 1, ANEL = 2, CENTRO_DO_ANEL = 3, PORTAO = 4, NUMERO = 5;
+
+	public void marcar(int x, int y, int z, int rumo, int tipo, int valor) {
+		this.marcas.add(new Marca(x, y, z, rumo & 3, tipo, valor));
+	}
+
+	public java.util.List<Marca> marcas() {
+		return java.util.Collections.unmodifiableList(this.marcas);
+	}
+
+	/** O número pintado (valor: o algarismo | amarelo << 4 | o estado << 5) na célula de ar, de frente para o rumo. */
+	public void pintarNumero(int x, int y, int z, int rumo, int valor) {
+		this.numeros.add(new Marca(x, y, z, rumo & 3, NUMERO, valor));
+	}
+
+	public java.util.List<Marca> numeros() {
+		return java.util.Collections.unmodifiableList(this.numeros);
+	}
 
 	public Volume(int largura, int altura, int profundidade) {
 		this.largura = largura;
@@ -103,6 +135,22 @@ public final class Volume {
 					girado.por(lx, y, lz, this.em(x, y, z).girada(frente), this.rumo(x, y, z) + voltas);
 				}
 			}
+		}
+		// as marcas giram com o prédio (a parte 3)
+		for (Marca m : this.marcas) {
+			int lx = switch (frente) {
+				case LESTE -> w - 1 - m.z();
+				case SUL -> w - 1 - m.x();
+				case OESTE -> m.z();
+				default -> m.x();
+			};
+			int lz = switch (frente) {
+				case LESTE -> m.x();
+				case SUL -> d - 1 - m.z();
+				case OESTE -> d - 1 - m.x();
+				default -> m.z();
+			};
+			girado.marcar(lx, m.y(), lz, m.rumo() + voltas, m.tipo(), m.valor());
 		}
 		return girado;
 	}

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/jornal_enrolado_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_jornal_rolo_3_gasto",
+    "d3f_jornal_rolo_3": "devilsden_decoracao:block/d3f_jornal_rolo_3_gasto",
+    "d3f_barbante": "devilsden_decoracao:block/d3f_barbante_gasto",
+    "d3f_jornal_rolo_2": "devilsden_decoracao:block/d3f_jornal_rolo_2_gasto",
+    "d3f_jornal_rolo_1": "devilsden_decoracao:block/d3f_jornal_rolo_1_gasto"
+  }
+}

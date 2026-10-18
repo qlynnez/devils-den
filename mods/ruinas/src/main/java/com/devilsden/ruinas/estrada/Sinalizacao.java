@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
+import com.devilsden.ruinas.BlocosDaRua;
 import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
@@ -112,7 +113,13 @@ public final class Sinalizacao {
 		 * As peças do BLOQUEIO POLICIAL (M4A3, 15/10/2026; Bloqueios, à parte desta sinalização): o cone e o cavalete (o estado 1: caído) e a
 		 * barreira de concreto; o rumo é a frente (o cavalete e a barreira atravessam a pista com o rumo da rua).
 		 */
-		CONE, CAVALETE, BARREIRA;
+		CONE, CAVALETE, BARREIRA,
+		/**
+		 * A rua da decoração parte 3 (a frente 1R, 18/10/2026; numa lista à parte: Sinalizacao.parte3): o HIDRANTE (o estado de 0 a 4, "marca" =
+		 * prata, a ferrugem de 1 a 3; o rumo é a frente, a rua) e o ORELHÃO (o estado de 0 a 6 + 8 × a cor, "marca" = a concha de cima; o rumo
+		 * é a abertura, para a calçada). O PAINEL (a ponta do abrigo, o mupi) fica reservado: o corte da onda 1 o tirou.
+		 */
+		HIDRANTE, ORELHAO, PAINEL;
 
 		public boolean placa() {
 			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS || this == PLACA_PREFERENCIA;
@@ -120,7 +127,7 @@ public final class Sinalizacao {
 	}
 
 	/** O que é cada objeto (o /dd ir_rua procura por isto). PREFERENCIA: a placa de dê a preferência da rotatória (07/10/2026). */
-	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA, BICICLETARIO, PREFERENCIA }
+	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA, BICICLETARIO, PREFERENCIA, HIDRANTE, ORELHAO, PAINEL }
 
 	/** Como ficou o poste do semáforo. */
 	public enum EstadoDoPoste { APAGADO, TORTO, AMASSADO, CAIDO, ESTRUTURA, SUMIDO }
@@ -241,6 +248,18 @@ public final class Sinalizacao {
 	private final Map<Long, List<double[]>> extras = new HashMap<>();
 	/** O que a queda de avião mudou (M4A2h-c), na ordem do planejamento; vazio fora da cidade da queda. */
 	private List<NaQueda> naQueda = List.of();
+	/**
+	 * A RUA DA PARTE 3 (a decoração parte 3, a frente 1R, 18/10/2026): os hidrantes e os orelhões, planejados depois de todo o resto, com o
+	 * sal próprio (SAL_DA_RUA_3, os canais 2150 a 2179), numa lista À PARTE dos objetos de antes: os objetos, as reservas dos carros e o
+	 * hash de antes (HashDeAntes.daSinalizacao) ficam iguais. O Mobiliario põe os dois; os carros ainda não desviam deles (reservasDaParte3:
+	 * a linha para o integrador e o mod Carros).
+	 */
+	private List<Objeto> parte3 = List.of();
+	private List<Hidrante> hidrantes = List.of();
+	private final Map<Long, List<Objeto>> parte3PorChunk = new HashMap<>();
+
+	/** O sal da rua da parte 3 (o plano-onda1, 2.4: os canais 2150 a 2179). */
+	public static final long SAL_DA_RUA_3 = 0xC1DA_DE03_0000_2150L;
 
 	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, List<Bicicletario>> bicicletarios,
 			Map<Long, Trecho> ruas) {
@@ -301,6 +320,58 @@ public final class Sinalizacao {
 	/** Os objetos com algum bloco no chunk (cx, cz) (o escritor só põe os blocos de dentro dele). */
 	public List<Objeto> noChunk(int cx, int cz) {
 		return this.porChunk.getOrDefault(chave(cx, cz), List.of());
+	}
+
+	/** A rua da parte 3 (os hidrantes e os orelhões), na ordem do planejamento; vazia na rodovia. */
+	public List<Objeto> parte3() {
+		return this.parte3;
+	}
+
+	/** Os objetos da parte 3 com algum bloco no chunk (cx, cz). */
+	public List<Objeto> parte3NoChunk(int cx, int cz) {
+		return this.parte3PorChunk.getOrDefault(chave(cx, cz), List.of());
+	}
+
+	/** Os hidrantes desta cidade (o contrato hidrantesPerto). */
+	public List<Hidrante> hidrantes() {
+		return this.hidrantes;
+	}
+
+	/**
+	 * Onde os carros não devem ficar por causa da parte 3 ({estação de, até, lado de, até}, como as reservas): para o mod Carros (o
+	 * NaCalcada, a moto e a bicicleta na calçada) e o integrador; as reservas de antes não as incluem.
+	 */
+	public List<double[]> reservasDaParte3(Trecho t) {
+		List<double[]> r = new ArrayList<>();
+		for (Objeto o : this.parte3) {
+			if (!o.ruas().contains(t.semente())) {
+				continue;
+			}
+			for (Bloco b : o.blocos()) {
+				if (b.coisa() == Coisa.SAPATA || b.coisa() == Coisa.PLATAFORMA || b.coisa() == Coisa.LIVRE) {
+					continue;
+				}
+				Posicao p = Povoados.posicao(t, b.x() + 0.5, b.z() + 0.5);
+				if (p != null) {
+					r.add(new double[] {p.estacao() - 0.5, p.estacao() + 0.5, p.lado() - 0.5, p.lado() + 0.5});
+				}
+			}
+		}
+		return r;
+	}
+
+	private void comParte3(List<Objeto> l, List<Hidrante> h) {
+		this.parte3 = List.copyOf(l);
+		this.hidrantes = List.copyOf(h);
+		for (Objeto o : this.parte3) {
+			java.util.Set<Long> chunks = new java.util.LinkedHashSet<>();
+			for (Bloco b : o.blocos()) {
+				chunks.add(chave(b.x() >> 4, b.z() >> 4));
+			}
+			for (long c : chunks) {
+				this.parte3PorChunk.computeIfAbsent(c, k -> new ArrayList<>()).add(o);
+			}
+		}
 	}
 
 	/** As pinturas do chunk (cx, cz). */
@@ -722,7 +793,336 @@ public final class Sinalizacao {
 				// depois de todo o resto da vila: o bicicletário foge das peças que já estão na calçada
 				this.bicicletariosDaVila(lista);
 			}
-			return this.fim();
+			// a rua da parte 3 (a frente 1R, 18/10/2026): depois de tudo, com o sal próprio, numa lista à parte (nada de antes muda)
+			if (!com.devilsden.ruinas.cidade.RegraDaParte3.antes()) {
+				this.rua3(lista);
+			}
+			Sinalizacao s = this.fim();
+			s.comParte3(this.parte3, this.hidrantes);
+			return s;
+		}
+
+		// ------------------------------------------------------------------------- a rua da parte 3 (a frente 1R, 18/10/2026)
+		/** Os hidrantes por trecho e lado: a avenida e a rua da metrópole, a cruz principal e as outras ruas da vila. ⚑ proposta do agente */
+		static final double HIDRANTE_NA_AVENIDA = 0.45, HIDRANTE_NA_RUA = 0.10, HIDRANTE_NA_CRUZ = 0.18, HIDRANTE_NA_VILA = 0.04;
+		/** Os orelhões perto das esquinas, por trecho e lado (a avenida, a rua da metrópole, a cruz, as outras da vila). ⚑ */
+		static final double ORELHAO_NA_AVENIDA = 0.10, ORELHAO_NA_RUA = 0.04, ORELHAO_NA_CRUZ = 0.10, ORELHAO_NA_VILA = 0.02;
+
+		private final List<Objeto> parte3 = new ArrayList<>();
+		private final List<Hidrante> hidrantes = new ArrayList<>();
+		private java.util.Set<Long> ocupadas3;
+		/** A caixa de cada rua da cidade ({x0, z0, x1, z1}, na ordem da lista): a fachada só pergunta a posição às ruas perto dela. */
+		private double[][] caixas3;
+
+		/** O dado da rua da parte 3: a semente misturada com o sal próprio. */
+		private double d3(long a, long b, long canal) {
+			return this.povoados.dado(Povoados.mistura(a ^ SAL_DA_RUA_3), b, canal);
+		}
+
+		/**
+		 * OS HIDRANTES E OS ORELHÕES (a decoração parte 3: o hidrante_de_coluna, EM 33; o orelhao, RU 37; ⚑ os números são proposta do agente):
+		 * - o hidrante, no meio-fio, de frente para a rua: comum na avenida (45% por trecho e lado), menos na rua (10%), na cruz da vila (18%) e
+		 *   nas outras ruas dela (4%); na frente do quartel dos bombeiros (60%), do hospital, do shopping, da escola, do mercado e do galpão (25%
+		 *   cada). Inteiro 40%, desbotado 25%, sem as tampas 15%, torto 12% e arrancado 8% (perto de uma explosão, torto 35% e arrancado 40%);
+		 *   prata 5%; a ferrugem a dos veículos (pouca 35%, média 40%, muita 25%);
+		 * - o orelhão, no meio-fio, com a abertura para a calçada: ocasional, perto das esquinas (10% por trecho e lado na avenida e na cruz da
+		 *   vila, 4% na rua, 2% nas outras ruas da vila), na frente do hospital e da escola (30%), em 30% das praças da vila e logo depois de 15%
+		 *   dos abrigos; a fileira de dois em 25% dos da praça, do hospital e da escola. Inteiro 25%, o fone pendurado 20%, sem o fone 18%, sem o
+		 *   aparelho 12%, rachado 12%, torto 8% e caído 5%; laranja 70%, azul 18%, verde 8% e amarelo 4%.
+		 * Cada peça longe das esquinas (a margem do bicicletário), dos postes de luz (o pé e o caído), das rodovias, dos pontos, do monte de
+		 * entulho e de qualquer peça (a de antes ou a nova) a menos de um bloco; na cidade da queda, nunca no núcleo nem nos montes.
+		 */
+		private void rua3(List<Trecho> lista) {
+			this.ocupadas3 = new java.util.HashSet<>();
+			this.caixas3 = new double[lista.size()][];
+			for (int i = 0; i < lista.size(); i++) {
+				Trecho t = lista.get(i);
+				double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+				for (int k = 0; k < t.xs().length; k++) {
+					c[0] = Math.min(c[0], t.xs()[k]);
+					c[1] = Math.min(c[1], t.zs()[k]);
+					c[2] = Math.max(c[2], t.xs()[k]);
+					c[3] = Math.max(c[3], t.zs()[k]);
+				}
+				this.caixas3[i] = c;
+			}
+			for (Objeto o : this.objetos) {
+				for (Bloco b : o.blocos()) {
+					this.ocupadas3.add(chave(b.x(), b.z()));
+				}
+			}
+			// 1. os hidrantes das ruas
+			for (Trecho t : lista) {
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double chance = this.metropole ? (t.via() == Via.AVENIDA ? HIDRANTE_NA_AVENIDA : HIDRANTE_NA_RUA)
+							: this.daCruz(t) ? HIDRANTE_NA_CRUZ : HIDRANTE_NA_VILA;
+					if (this.d3(t.semente(), lado, 2150) >= chance) {
+						continue;
+					}
+					int de = (int) Math.ceil(this.margem(t.a(), t));
+					int ate = (int) Math.floor(t.comprimento() - this.margem(t.b(), t));
+					if (ate >= de) {
+						this.hidrante(lista, t, lado, de + (int) (this.d3(t.semente(), lado, 2151) * (ate - de + 1)),
+								t.via() == Via.AVENIDA ? "avenida" : "rua");
+					}
+				}
+			}
+			// 2. os hidrantes e os orelhões da frente dos prédios
+			for (Predio p : this.predios) {
+				double hid = switch (p.tipo()) {
+					case BOMBEIROS -> 0.60;
+					case HOSPITAL, SHOPPING, ESCOLA, MERCADO, GALPAO -> 0.25;
+					default -> 0;
+				};
+				double ore = p.tipo() == Predio.Tipo.HOSPITAL || p.tipo() == Predio.Tipo.ESCOLA ? 0.30 : 0;
+				if (hid == 0 && ore == 0) {
+					continue;
+				}
+				Object[] rp = this.ruaDaFachada(p, lista);
+				if (rp == null) {
+					continue;
+				}
+				Trecho rua = (Trecho) rp[0];
+				Posicao pos = (Posicao) rp[1];
+				int lado = pos.lado() >= 0 ? 1 : -1;
+				String onde = p.tipo().name().toLowerCase(Locale.ROOT);
+				if (this.d3(p.semente(), 0, 2155) < hid) {
+					int desvio = 2 + (int) (this.d3(p.semente(), 1, 2156) * 4);
+					this.hidrante(lista, rua, lado, (int) Math.round(pos.estacao()) + (this.d3(p.semente(), 2, 2156) < 0.5 ? desvio : -desvio), onde);
+				}
+				if (this.d3(p.semente(), 0, 2165) < ore) {
+					int desvio = 4 + (int) (this.d3(p.semente(), 1, 2166) * 4);
+					int s0 = (int) Math.round(pos.estacao()) + (this.d3(p.semente(), 2, 2166) < 0.5 ? desvio : -desvio);
+					this.orelhoes(lista, rua, lado, s0, this.d3(p.semente(), 0, 2164) < 0.25 ? 2 : 1, onde);
+				}
+			}
+			// 3. os orelhões perto das esquinas
+			for (Trecho t : lista) {
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double chance = this.metropole ? (t.via() == Via.AVENIDA ? ORELHAO_NA_AVENIDA : ORELHAO_NA_RUA)
+							: this.daCruz(t) ? ORELHAO_NA_CRUZ : ORELHAO_NA_VILA;
+					if (this.d3(t.semente(), lado, 2160) >= chance) {
+						continue;
+					}
+					boolean noComeco = this.d3(t.semente(), lado, 2161) < 0.5;
+					int passo = (int) (this.d3(t.semente(), lado, 2162) * 3);
+					int s = noComeco ? (int) Math.ceil(this.margemDoBicicletario(t.a(), t)) + passo
+							: (int) Math.floor(t.comprimento() - this.margemDoBicicletario(t.b(), t)) - passo;
+					this.orelhoes(lista, t, lado, s, 1, "esquina");
+				}
+			}
+			// 4. a praça da vila e os abrigos da metrópole
+			if (!this.metropole && this.d3(this.centro.semente(), 0, 2167) < 0.30) {
+				List<Trecho> daPraca = new ArrayList<>();
+				for (Trecho t : lista) {
+					if (t.a().equals(this.centro) || t.b().equals(this.centro)) {
+						daPraca.add(t);
+					}
+				}
+				if (!daPraca.isEmpty()) {
+					Trecho t = daPraca.get((int) (this.d3(this.centro.semente(), 1, 2167) * daPraca.size()));
+					double m = this.margem(this.centro, t);
+					int s = t.a().equals(this.centro) ? (int) Math.ceil(m) + 1 : (int) Math.floor(t.comprimento() - m) - 1;
+					this.orelhoes(lista, t, this.d3(this.centro.semente(), 2, 2167) < 0.5 ? 1 : -1, s,
+							this.d3(this.centro.semente(), 3, 2167) < 0.25 ? 2 : 1, "praca");
+				}
+			}
+			if (this.metropole) {
+				for (Map.Entry<Long, List<Ponto>> e : this.pontos.entrySet()) {
+					Trecho t = this.ruas.get(e.getKey());
+					for (Ponto pt : e.getValue()) {
+						if (t == null || !pt.abrigo() || this.d3(t.semente(), (long) pt.estacao() * 4 + pt.lado() + 1, 2168) >= 0.15) {
+							continue;
+						}
+						int s = pt.lado() > 0 ? (int) pt.estacao() + pt.comprimento() + 3 : (int) pt.estacao() - 4;
+						this.orelhoes(lista, t, pt.lado(), s, 1, "ponto");
+					}
+				}
+			}
+		}
+
+		/** A rua da fachada do prédio (a mais perto do meio dela, paralela a ela) e a posição do meio nela: {Trecho, Posicao}, ou null. */
+		private Object[] ruaDaFachada(Predio p, List<Trecho> lista) {
+			int[] f = fachada(p);
+			Trecho rua = null;
+			Posicao pos = null;
+			for (int i = 0; i < lista.size(); i++) {
+				Trecho t = lista.get(i);
+				double[] c = this.caixas3[i];
+				double folga = t.via().borda + 4;
+				if (f[0] < c[0] - folga || f[0] > c[2] + folga || f[1] < c[1] - folga || f[1] > c[3] + folga) {
+					continue;
+				}
+				Posicao q = Povoados.posicao(t, f[0] + 0.5, f[1] + 0.5);
+				boolean paralela = t.a().x() == t.b().x() ? f[2] != 0 : f[3] != 0;
+				if (q == null || !paralela || Math.abs(q.lado()) > t.via().borda + 3 || q.estacao() <= 0 || q.estacao() >= t.comprimento()) {
+					continue;
+				}
+				if (pos == null || Math.abs(q.lado()) < Math.abs(pos.lado())) {
+					rua = t;
+					pos = q;
+				}
+			}
+			return rua == null ? null : new Object[] {rua, pos};
+		}
+
+		/**
+		 * A coluna de calçada do trecho na estação s, lado 'lado', a 'o' do eixo, serve para uma peça da parte 3? A calçada do próprio trecho,
+		 * longe das esquinas, dos postes de luz (o pé e o caído), das rodovias, dos pontos, do monte de entulho e de qualquer peça a menos de um
+		 * bloco.
+		 */
+		private boolean cabe3(List<Trecho> lista, Trecho t, int lado, int s, int o) {
+			if (s < Math.ceil(this.margemDoBicicletario(t.a(), t)) || s > t.comprimento() - this.margemDoBicicletario(t.b(), t)) {
+				return false;
+			}
+			if (this.posteDeLuz(t, s, lado, 2) || this.posteCaido(t, s - 1, s + 1, lado)) {
+				return false;
+			}
+			for (Ponto p : this.pontos.getOrDefault(t.semente(), List.of())) {
+				if (p.lado() == lado && s >= p.estacao() - 3 && s <= p.estacao() + p.comprimento() + 2) {
+					return false;
+				}
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int x = t.a().x() + ux * s - uz * lado * o;
+			int z = t.a().z() + uz * s + ux * lado * o;
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					if (this.ocupadas3.contains(chave(x + dx, z + dz))) {
+						return false;
+					}
+				}
+			}
+			Leito l = Leito.em(List.of(t), x, z);
+			if (l == null || l.faixa() != Leito.Faixa.CALCADA || this.soterrado(x, z) || this.pertoDeRodovia(x + 0.5, z + 0.5, 20)) {
+				return false;
+			}
+			return true;
+		}
+
+		/** Os blocos em pé de uma peça da parte 3 na coluna (x, z): a sapata, se a calçada tem a laje, e a peça. Diz o y da peça. */
+		private int deParte3(List<Trecho> soEle, List<Bloco> bl, int x, int z, Coisa coisa, int rumo, int estado, boolean marca, int ferrugem) {
+			Base b = this.base(Leito.em(soEle, x, z), x, z);
+			if (b.sapata()) {
+				bl.add(new Bloco(x, b.y() - 1, z, Coisa.SAPATA, 0, 0, false));
+			}
+			bl.add(new Bloco(x, b.y(), z, coisa, rumo, estado, marca, ferrugem));
+			return b.y();
+		}
+
+		private void ocupar3(List<Bloco> bl) {
+			for (Bloco b : bl) {
+				this.ocupadas3.add(chave(b.x(), b.z()));
+			}
+		}
+
+		/** Um hidrante no meio-fio do trecho, na estação s (ou 3 para um lado ou o outro, se não couber). Diz se coube. */
+		private boolean hidrante(List<Trecho> lista, Trecho t, int lado, int s0, String onde) {
+			long ts = t.semente();
+			int oF = (int) Math.ceil(t.via().meiaPista);
+			int s = Integer.MIN_VALUE;
+			for (int d : new int[] {0, 3, -3}) {
+				if (this.cabe3(lista, t, lado, s0 + d, oF)) {
+					s = s0 + d;
+					break;
+				}
+			}
+			if (s == Integer.MIN_VALUE) {
+				return false;
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int nx = -uz * lado;
+			int nz = ux * lado;
+			int x = t.a().x() + ux * s + nx * oF;
+			int z = t.a().z() + uz * s + nz * oF;
+			long k = lado * 8192L + s;
+			double e = this.d3(ts, k, 2152);
+			List<Trecho> soEle = List.of(t);
+			Base base = this.base(Leito.em(soEle, x, z), x, z);
+			int estado = this.explosaoPerto(x, base.y(), z) != null
+					? (e < 0.25 ? BlocosDaRua.HIDRANTE_DESBOTADO : e < 0.60 ? BlocosDaRua.HIDRANTE_TORTO : BlocosDaRua.HIDRANTE_ARRANCADO)
+					: e < 0.40 ? BlocosDaRua.HIDRANTE_INTEIRO : e < 0.65 ? BlocosDaRua.HIDRANTE_DESBOTADO : e < 0.80 ? BlocosDaRua.HIDRANTE_SEM_TAMPAS
+							: e < 0.92 ? BlocosDaRua.HIDRANTE_TORTO : BlocosDaRua.HIDRANTE_ARRANCADO;
+			boolean prata = this.d3(ts, k, 2153) < 0.05;
+			double uf = this.d3(ts, k, 2154);
+			int ferrugem = uf < 0.35 ? 1 : uf < 0.75 ? 2 : 3;
+			int rumo = rumo(-nx, -nz);
+			List<Bloco> bl = new ArrayList<>();
+			int y = this.deParte3(soEle, bl, x, z, Coisa.HIDRANTE, rumo, estado, prata, ferrugem);
+			if (this.encosta(bl)) {
+				return false;
+			}
+			this.ocupar3(bl);
+			String nome = new String[] {"inteiro", "desbotado", "sem_tampas", "torto", "arrancado"}[estado];
+			this.parte3.add(new Objeto(Tipo.HIDRANTE, nome + ", " + (prata ? "prata" : "vermelho") + ", ferrugem " + ferrugem + ", " + onde, x, y, z, rumo,
+					bl, List.of(ts)));
+			this.hidrantes.add(new Hidrante(x, y, z, rumo, estado));
+			return true;
+		}
+
+		/** 'n' orelhões em fila no meio-fio do trecho, a partir da estação s (ou 3 para um lado ou o outro), com a abertura para a calçada. */
+		private boolean orelhoes(List<Trecho> lista, Trecho t, int lado, int s0, int n, String onde) {
+			long ts = t.semente();
+			int oF = (int) Math.ceil(t.via().meiaPista);
+			int s = Integer.MIN_VALUE;
+			busca:
+			for (int d : new int[] {0, 3, -3}) {
+				for (int i = 0; i < n; i++) {
+					// a coluna do orelhão e a da frente dele (onde se fica de pé, e onde a concha cai)
+					if (!this.cabe3(lista, t, lado, s0 + d + i, oF) || !this.cabe3(lista, t, lado, s0 + d + i, oF + 1)) {
+						continue busca;
+					}
+				}
+				s = s0 + d;
+				break;
+			}
+			if (s == Integer.MIN_VALUE) {
+				return false;
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int nx = -uz * lado;
+			int nz = ux * lado;
+			int rumo = rumo(nx, nz);
+			long k0 = lado * 8192L + s;
+			double uc = this.d3(ts, k0, 2163);
+			int cor = uc < 0.70 ? 0 : uc < 0.88 ? 1 : uc < 0.96 ? 2 : 3;
+			List<Bloco> bl = new ArrayList<>();
+			StringBuilder estados = new StringBuilder();
+			int yMeio = 0;
+			List<Trecho> soEle = List.of(t);
+			for (int i = 0; i < n; i++) {
+				int x = t.a().x() + ux * (s + i) + nx * oF;
+				int z = t.a().z() + uz * (s + i) + nz * oF;
+				double e = this.d3(ts, k0 * 4 + i, 2169);
+				Base base = this.base(Leito.em(soEle, x, z), x, z);
+				boolean perto = this.explosaoPerto(x, base.y(), z) != null;
+				int estado = perto ? (e < 0.4 ? BlocosDaRua.ORELHAO_RACHADO : e < 0.7 ? BlocosDaRua.ORELHAO_TORTO : BlocosDaRua.ORELHAO_CAIDO)
+						: e < 0.25 ? 0 : e < 0.45 ? 1 : e < 0.63 ? 2 : e < 0.75 ? 3 : e < 0.87 ? 4 : e < 0.95 ? 5 : 6;
+				int y = this.deParte3(soEle, bl, x, z, Coisa.ORELHAO, rumo, estado + 8 * cor, false, 0);
+				if (estado == BlocosDaRua.ORELHAO_CAIDO) {
+					// a concha no chão, na coluna da frente (o poste deitou para lá)
+					this.deParte3(soEle, bl, x + nx, z + nz, Coisa.ORELHAO, rumo, estado + 8 * cor, true, 0);
+				} else {
+					bl.add(new Bloco(x, y + 1, z, Coisa.ORELHAO, rumo, estado + 8 * cor, true, 0));
+				}
+				estados.append(i == 0 ? "" : "+").append(new String[] {"inteiro", "fone_pendurado", "sem_fone", "sem_aparelho", "rachado", "torto",
+						"caido"}[estado]);
+				if (i == n / 2) {
+					yMeio = y;
+				}
+			}
+			if (this.encosta(bl)) {
+				return false;
+			}
+			this.ocupar3(bl);
+			int mx = t.a().x() + ux * (s + n / 2) + nx * oF;
+			int mz = t.a().z() + uz * (s + n / 2) + nz * oF;
+			this.parte3.add(new Objeto(Tipo.ORELHAO, estados + ", " + new String[] {"laranja", "azul", "verde", "amarelo"}[cor]
+					+ (n > 1 ? ", fileira de " + n : "") + ", " + onde, mx, yMeio, mz, rumo, bl, List.of(ts)));
+			return true;
 		}
 
 		/** Alguma rodovia (o pedaço de pé dela) passa a menos de 'd' blocos de (x, z)? */
@@ -2230,5 +2630,27 @@ public final class Sinalizacao {
 			}
 			return true;
 		}
+	}
+
+	// ===================================================================== o hidrante (a decoração parte 3, a frente 1R; o esboço do commit de reserva da onda 1, 18/10/2026)
+	/**
+	 * Um HIDRANTE de calçada para o mod Carros (o NoPoste da 1C aceita o torto como alvo: o carro encostado em 1 de cada 4): o bloco (x, y, z),
+	 * o rumo e o estado (0 inteiro, 1 desbotado, 2 sem as tampas, 3 torto, o batido, 4 arrancado). A 1R pode acrescentar; trocar, só com o
+	 * integrador.
+	 */
+	public record Hidrante(int x, int y, int z, int rumo, int estado) {
+	}
+
+	/** Os hidrantes cujo bloco cai no retângulo, de qualquer planta (as ruas das metrópoles e das vilas), na ordem do planejamento. */
+	public static List<Hidrante> hidrantesPerto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
+		List<Hidrante> l = new ArrayList<>();
+		for (Sinalizacao s : rodovias.sinalizacoesPerto(x0, z0, x1, z1, List.of())) {
+			for (Hidrante h : s.hidrantes()) {
+				if (h.x() >= x0 && h.x() <= x1 && h.z() >= z0 && h.z() <= z1) {
+					l.add(h);
+				}
+			}
+		}
+		return l;
 	}
 }

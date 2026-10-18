@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 17/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev)
+atualizado: 18/10/2026
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev); a decoração parte 3 (a frente 1R, 18/10/2026): a rua da parte 3 (o hidrante e o orelhão na lista à parte da Sinalizacao, o hidrantesPerto, o BlocosDaRua e o bloco/PecaDaRua3, o lab/gera_rua.py, o HidrantesTest), a vocação da vila (PlantaDaVila, a RegraDaParte3 e o semParte3 do Rodovias, as provas no PlantaDaVilaTest) e o /dd cidade (IrNaCidade, o roteiro d3-cidade.txt)
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -234,6 +234,35 @@ A planta de cada vila é feita uma vez e guardada (Rodovias.planta):
 - **O quanto sobrou** (o estado, de 0 a 1): cada vila sorteia um estado entre 0,35 e 0,8, e cada
   prédio varia ±0,3 em volta dele; 12% sobram quase inteiros, com telhado.
 - **As explosões:** 2 + raio/40 esferas de raio 7 a 16, soltas pela vila.
+
+### A vocação da vila (PlantaDaVila.Vocacao; a decoração parte 3, a frente 1R, 18/10/2026)
+A pendência da variação que o dono aprovou em 17/10/2026 (o kit da vila, o plano da variação em docs/design/estudos/variacao/plano.md, §6.3 C; a lista da
+decoração parte 3, §1): antes, toda vila sorteava os estabelecimentos grandes na mesma ordem e com as mesmas chances (a igreja, o mercado,
+a escola...), e o mesmo kit aparecia 1,13 vez por caminhada de 10 km. Agora cada vila tem uma VOCAÇÃO (⚑ os números são proposta do
+agente):
+
+| vocação | a ordem (o primeiro é o marco dela) |
+|---|---|
+| a da estrada | o mercado, a delegacia, a escola, a igreja, os bombeiros, o galpão, o hospital, o shopping |
+| a da igreja | a igreja, o mercado, a escola, a delegacia, o hospital, o galpão, os bombeiros, o shopping |
+| a da feira | o mercado, o shopping, a igreja, a escola, o galpão, a delegacia, o hospital, os bombeiros |
+| a da escola | a escola, o mercado, a igreja, o hospital, a delegacia, o shopping, os bombeiros, o galpão |
+
+- **A ordem de cada vila:** a vocação sorteada (`SAL_VOCACAO`, os canais 2060 a 2063); depois do primeiro, os vizinhos da lista trocam
+  de lugar dois a dois (40% cada par); as chances de cada lugar são da vocação (o primeiro, 95%; o mercado fica em 90% das vilas, como
+  antes, por causa das caçambas). Quantos: os de sempre (1 + raio/45, até os quarteirões livres acabarem). Os escolhidos pegam os
+  quarteirões na ordem de antes (a igreja primeiro, o mais perto do centro; o galpão e os bombeiros, os de fora): cada tipo fica no lugar
+  de sempre, só o conjunto muda (com a ordem da vocação também nos quarteirões, o medidor viu a forma da igreja e a silhueta do galpão
+  se repetirem mais). O resto da planta é o de antes: as ruas, os lotes, as explosões, o comércio.
+- **Nenhuma vila com o kit da vizinha:** o kit planejado (`kitPlanejado()`: os estabelecimentos sem a planta) de cada vila é comparado
+  com o das vilas das 8 células em volta que mandam nela (a prioridade pela semente); se for igual a algum, ela tenta a próxima vocação,
+  até 8 vezes (`tentativa()`, guardada por mundo: a conta das vizinhas é recursiva, cada vila uma vez).
+- **A regra de antes** (`RegraDaParte3.naRegraDeAntes`, e o mundo `semParte3()` do Rodovias): a ordem e as chances fixas de antes, o mesmo
+  sorteio; só para as provas (o hash de antes das vilas e dos 300 desenhos sai o de antes; o PlantaDaVilaTest mostra que só os quarteirões
+  do kit mudam).
+- **O /dd:** `/dd cidade ir vocacao INDICE VISTA DIST ALT` (a vila, a vocação, a tentativa e o kit dela, no chat; `vocacao_estrada`,
+  `vocacao_igreja`, `vocacao_feira` ou `vocacao_escola` só as daquela vocação: o roteiro `d3-cidade.txt` pega três diferentes, a revisão
+  de 18/10/2026; o `orelhao_fileira`, a fileira de dois) e a contagem por vocação no `/dd cidade contar` ([[05-ferramentas-de-teste]]).
 
 ### As ruínas soltas (PlantaDaRuina, M3b)
 Em cada ruína do mapa, de 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5): casa, esqueleto ou
@@ -678,6 +707,33 @@ arrancado do pé; a ferrugem de 1 a 3 é a propriedade "ferrugem", cumulativa co
 sorteados pela posição; o caído dá 1 a 3 pepitas de ferro, os outros saem inteiros). O poste e o braço do semáforo e os
 pilares do abrigo são o POSTE da iluminação, com as peças do poste nas juntas (07/10/2026, abaixo); o vidro do abrigo,
 o vidro sujo e o quebrado.
+
+### A rua da parte 3: o hidrante e o orelhão (a decoração parte 3, a frente 1R, 18/10/2026)
+O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3" e "Sem restrições inventadas";
+o orelhão liberado na resposta 8): a lista executável os pôs na 1R (o `hidrante_de_coluna`, EM 33; o `orelhao`, RU 37). ⚑ Os números são
+proposta do agente, para o dono julgar nas fotos.
+
+**Como funciona.** Depois de todo o mobiliário de antes, a mesma conta da cidade (Sinalizacao, o `rua3()` do plano) põe os hidrantes e
+os orelhões numa lista À PARTE (`parte3()`; os blocos por chunk no `parte3NoChunk()`), com o sal próprio (`SAL_DA_RUA_3`, os canais
+2150 a 2179): a lista de antes (os objetos, as reservas dos carros) e o hash de antes ficam iguais (o HidrantesTest confere nas 3
+metrópoles do hash). O Mobiliario põe as duas listas, com as regras de sempre (a peça em pé troca o ar, a planta e o entulho; o
+hidrante e o poste do orelhão, como o arco do bicicletário, só em chão firme, na sapata se a calçada tem a laje; a concha de cima só em
+cima do poste dela).
+
+| o quê | onde e quanto (⚑) |
+|---|---|
+| o hidrante | no meio-fio (a primeira coluna da calçada), de frente para a rua: por trecho e lado, 45% na avenida, 10% na rua da metrópole, 18% na cruz principal da vila e 4% nas outras ruas dela; e na frente do quartel dos bombeiros (60%), do hospital, do shopping, da escola, do mercado e do galpão (25% cada), 2 a 5 blocos para um lado do meio da fachada |
+| o estado do hidrante | inteiro 40%, desbotado 25%, sem as tampas (a corrente pendurada) 15%, torto (o batido: o mod Carros põe o carro encostado em 1 de cada 4, pelo `hidrantesPerto()`) 12%, arrancado (deitado com o toco) 8%; perto de uma explosão, desbotado 25%, torto 35%, arrancado 40%. Prata 5% (o resto vermelho); a ferrugem a dos veículos (pouca 35%, média 40%, muita 25%) |
+| o orelhão | no meio-fio, com a abertura para a calçada (quem fala fica de pé na coluna de dentro): perto das esquinas (por trecho e lado: 10% na avenida e na cruz da vila, 4% na rua, 2% nas outras ruas da vila), na frente do hospital e da escola (30%), em 30% das praças da vila e 3 blocos depois de 15% dos abrigos da metrópole; a fileira de dois em 25% dos do hospital, da escola e da praça |
+| o estado do orelhão | inteiro 25%, o fone pendurado pelo fio 20%, sem o fone 18%, sem o aparelho (só os parafusos) 12%, a concha rachada com o furo 12%, o poste torto 8%, caído 5% (o poste deitado para a calçada e a concha no chão na coluna da frente); perto de uma explosão, rachado, torto ou caído. Laranja 70%, azul 18%, verde 8%, amarelo 4%. Mudo |
+| longe de quê | das esquinas (a margem do bicicletário), dos postes de luz (o pé e o caído), das rodovias (20), dos pontos de ônibus (3 blocos de cada ponta), do monte de entulho e de qualquer peça (a de antes ou a nova) a menos de um bloco; na cidade da queda, nunca no núcleo nem nos montes |
+
+**Os blocos** (no BlocosDaRua; as texturas 16 × 16, os modelos e os blockstates do `lab/gera_rua.py`, com a prévia ampliada): o
+`hidrante_de_coluna` (o estado de 0 a 4, prata, a ferrugem de 1 a 3; o torto é o corpo inclinado 22,5° para trás, o arrancado o corpo
+deitado e o toco) e o `orelhao` (dois blocos: o de baixo é o poste, o de cima a concha com o aparelho de teclas sem número escrito; o
+estado de 0 a 6 e a cor de 0 a 3). **Os carros ainda não desviam deles**: as peças da parte 3 não entram nas reservas de antes (a Frota
+e as digitais do mod Carros ficam iguais); o `reservasDaParte3()` dá as caixas, para o NaCalcada (a moto e a bicicleta na calçada) e o
+integrador.
 
 ### As juntas do poste (JuntasDoPoste, PecaDoPoste; o pedido do dono de 07/10/2026)
 O dono, ao aprovar o M4A1 ([[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do
@@ -1984,6 +2040,28 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
 | o CLASSICO de hoje | o desenho de antes, célula a célula (400 postos sorteados) |
 | os veículos dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o VariacoesTest, mod Carros) | na regra de antes do posto, as duas digitais de antes, exatas; com os arranjos, `0x968B8EF2CDCE0BD8L` (7.651 carros, eram 7.645: os carros das bombas dos postos novos). A lição: [[../aprendizados/quem-le-o-desenho-muda-junto]] |
 | as outras digitais (os desenhos e as plantas das vilas e das metrópoles do HashDeAntes, a Frota, as peças, os pneus, os distritos, os bloqueios) | iguais: os 300 desenhos do QuedaNaMetropoleTest não têm posto |
+
+### A parte 3 da cidade (a decoração parte 3, a frente 1R, 18/10/2026, na conta; sem rodada no jogo)
+- **A rua** (o HidrantesTest, as 5 cidades do hash de antes, o mundo 11 com tudo): 667 hidrantes (24 prata, 3,6%) e 236 orelhões, 903
+  peças; os hidrantes inteiros 251, desbotados 157, sem as tampas 120, tortos 86, arrancados 53; os orelhões inteiros 51, o fone
+  pendurado 38, sem o fone 48, sem o aparelho 28, rachados 24, tortos 31, caídos 16. Cada peça na calçada da própria rua, nenhuma a menos
+  de um bloco de outra (a de antes ou a nova); a mesma conta duas vezes, a mesma rua; na regra de antes, nenhuma peça nova, e nas 3
+  metrópoles a lista de antes e as reservas dos carros iguais. O custo: a sinalização de uma metrópole passa de 15,6 para 26,0 ms de CPU
+  (o oCustoDaParte3, a máquina com outros dois builds; a primeira versão, que perguntava o Leito a todas as ruas da cidade, custava 169
+  ms e furava a trava do custo da queda no mod Carros, 300 ms: agora a calçada é a da rua do trecho, e a fachada só pergunta às ruas
+  cuja caixa encosta nela).
+- **A vocação** (o PlantaDaVilaTest, as 997 vilas de 40 × 40 células do mundo 11, pelo kit planejado): da estrada 305, da igreja 248, da
+  escola 214, da feira 241, da igreja 243, da estrada 299; vizinhas com o mesmo kit 12 de 2.453 pares (antes 604: as 12 são as que
+  esgotaram as 8 tentativas); a igreja em 67% das vilas, o mercado em 90%, a escola em 69% (antes 81, 90 e 84%); o mesmo kit numa
+  caminhada de 10 km pela rede (de vila em vila vizinha, 4,3 vilas por caminhada, 600 caminhadas) 0,31 vez (antes 1,34). A prova do
+  limite: 11 de 12 vilas mudaram, só nos quarteirões do kit (os estabelecimentos grandes e o que fica em volta deles); as ruas e as
+  explosões iguais.
+- **O medidor** (a amostra cheia, 60 caminhadas de 10 km, 18/10/2026; ⚠ para o dono e o integrador): o kit da vila caiu de 1,133 para
+  0,467 repetição por caminhada (a meta do plano era ≤ 0,4: não chegou). E quatro catracas da 2A se mexem com a vocação: a silhueta da
+  escola 0,182 (o teto 0,18), a do mercado 0,125 (o teto 0,12), os caminhões de lixo longe da caçamba 0,455 (o teto 0,43), e a forma da
+  igreja melhorou (0,187; era 0,230). Sem a vocação, as quatro passam (a mesma amostra). A amostra pequena do build (20 caminhadas)
+  passa. As duas primeiras versões: com o galpão de marco da estrada, 0,40 no kit e a silhueta do galpão 0,618 (o teto 0,54); com a
+  delegacia, 0,40 e uma fachada repetida fora de casa e sobrado (o limite duro, 0).
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:

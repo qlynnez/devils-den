@@ -45,6 +45,36 @@
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
       "y": 270
     },
+    "estado=aberto,facing=north,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=east,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=east,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=cabeceira": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
     "estado=inteiro,facing=north,parte=pes": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
     },
@@ -88,6 +118,36 @@
     },
     "estado=tombado,facing=west,parte=pes": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=aberto,facing=north,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=east,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=east,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=pes": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
       "y": 270
     }
   }

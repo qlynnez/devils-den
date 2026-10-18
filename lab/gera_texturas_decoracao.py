@@ -5,8 +5,9 @@ amarelado e rachado, a madeira cinza e lascada, o tecido manchado e rasgado, a p
 
 *** AS REGRAS ***
 - Arte nossa, do zero (nada copiado nem recolorido da Mojang); semente fixa por textura (rodar de novo dá o mesmo PNG).
-- Nenhuma palavra, letra, número nem logo: as caixas da prateleira são retângulos de cor, a tela é apagada, o quadro branco só tem
-  manchas, a papelada não tem texto.
+- Nenhuma palavra nem letra (o nome de marca nunca escrito): as caixas da prateleira são retângulos de cor, a tela é apagada, o quadro
+  branco só tem manchas, a papelada não tem texto. Desde 18/10/2026 (o dono, a memória sem-restricoes-inventadas), os números pintados e
+  pichados valem em qualquer lugar (e o STOP), e o objeto que lembra uma marca sem o nome escrito também.
 - Sem água, sem fogo: o galão do bebedouro está vazio, nada aceso.
 - As de recorte (o vidro, a grade do carrinho, a papelada, a planta seca, as garrafas, a corrente, o caixote) usam o alfa 0 ou 255
   (o RenderType.cutout do cliente).
@@ -1086,6 +1087,13 @@ MATERIAIS = {
     "folhas_soltas": folhas_soltas,
     "resma": resma,
 }
+
+# a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): as texturas de cada família, no módulo dela (o prefixo d3d_ da 1D, d3f_
+# da 1F); cada frente mexe só no seu
+import decoracao3_dentro  # noqa: E402
+import decoracao3_fora  # noqa: E402
+for _familia in (decoracao3_dentro, decoracao3_fora):
+    MATERIAIS.update(_familia.materiais(sys.modules[__name__]))
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
 RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina",

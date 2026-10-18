@@ -1,0 +1,54 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "frente": "devilsden_ruinas:block/rua_anuncio_6_1_desbotado",
+  "fundo": "devilsden_ruinas:block/rua_painel_fundo",
+  "particle": "devilsden_ruinas:block/rua_anuncio_6_1_desbotado"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#frente",
+     "cullface": "north",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#fundo",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#fundo",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#fundo",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#fundo",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#fundo",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

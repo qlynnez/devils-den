@@ -4,7 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.SortedSet;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -176,5 +182,183 @@ class PlantaDaVilaTest {
 			conferidos++;
 		}
 		assertTrue(conferidos > 10);
+	}
+
+	// ================================================================== a vocação da vila (a decoração parte 3, a frente 1R, 18/10/2026)
+	/** O kit planejado da regra de antes (a ordem e as chances fixas de antes da vocação, o mesmo sorteio): para comparar. */
+	static SortedSet<String> kitDeAntes(Povoado v, Povoados p) {
+		Tipo[] ordem = {Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO};
+		double[] chance = {0.8, 0.9, 0.85, 0.6, 0.45, 0.25, 0.35, 0.4};
+		SortedSet<String> l = new java.util.TreeSet<>();
+		int quantos = 1 + v.raio() / 45;
+		for (int k = 0; k < ordem.length && l.size() < quantos; k++) {
+			if (ordem[k] == Tipo.SHOPPING && v.raio() < 120 || ordem[k] == Tipo.HOSPITAL && v.raio() < 100 || p.dado(v.semente(), 20 + k, 501) >= chance[k]) {
+				continue;
+			}
+			l.add(ordem[k].name());
+		}
+		return l;
+	}
+
+	/** As vilas de um quadrado de 40 × 40 células de vila do mundo 11, por célula. */
+	private static Map<Long, Povoado> vilasDoMundo(Povoados p) {
+		Map<Long, Povoado> vilas = new java.util.LinkedHashMap<>();
+		for (int cx = 0; cx < 40; cx++) {
+			for (int cz = 0; cz < 40; cz++) {
+				Povoado v = p.noDaCelula(cx, cz);
+				if (v != null && v.tipo() == Povoados.Tipo.VILA) {
+					vilas.put(((long) cx << 32) ^ (cz & 0xFFFFFFFFL), v);
+				}
+			}
+		}
+		return vilas;
+	}
+
+	/**
+	 * A VOCAÇÃO (a pendência do kit da vila): nenhuma vizinha (as 8 células em volta) com o mesmo kit planejado; a igreja, o mercado e a
+	 * escola continuam comuns (±15 pontos da regra de antes); e o mesmo kit numa caminhada de 10 km (a conta aproximada do medidor: de vila
+	 * em vila vizinha pela rede) cai para ≤ 0,4.
+	 */
+	@Test
+	void aVocacaoVariaOKitENaoRepeteOdaVizinha() {
+		Povoados p = HashDeAntes.povoados(HashDeAntes.MUNDO);
+		Map<Long, Povoado> vilas = vilasDoMundo(p);
+		Map<Long, SortedSet<String>> novo = new HashMap<>();
+		Map<Long, SortedSet<String>> velho = new HashMap<>();
+		Map<String, Integer> vocacoes = new java.util.TreeMap<>();
+		for (Map.Entry<Long, Povoado> e : vilas.entrySet()) {
+			int t = PlantaDaVila.tentativa(e.getValue(), p);
+			novo.put(e.getKey(), PlantaDaVila.kitPlanejado(e.getValue(), p, t));
+			velho.put(e.getKey(), kitDeAntes(e.getValue(), p));
+			vocacoes.merge(PlantaDaVila.kit(e.getValue(), p, t).vocacao().name(), 1, Integer::sum);
+		}
+		int pares = 0;
+		int iguaisNovo = 0;
+		int iguaisVelho = 0;
+		for (long k : vilas.keySet()) {
+			int cx = (int) (k >> 32);
+			int cz = (int) k;
+			for (int dx = 0; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					if (dx == 0 && dz <= 0) {
+						continue;
+					}
+					long o = ((long) (cx + dx) << 32) ^ (cz + dz & 0xFFFFFFFFL);
+					if (!vilas.containsKey(o)) {
+						continue;
+					}
+					pares++;
+					iguaisNovo += novo.get(k).equals(novo.get(o)) ? 1 : 0;
+					iguaisVelho += velho.get(k).equals(velho.get(o)) ? 1 : 0;
+				}
+			}
+		}
+		double[] fracNovo = new double[3];
+		double[] fracVelho = new double[3];
+		String[] marcos = {"IGREJA", "MERCADO", "ESCOLA"};
+		for (long k : vilas.keySet()) {
+			for (int i = 0; i < 3; i++) {
+				fracNovo[i] += novo.get(k).contains(marcos[i]) ? 1.0 / vilas.size() : 0;
+				fracVelho[i] += velho.get(k).contains(marcos[i]) ? 1.0 / vilas.size() : 0;
+			}
+		}
+		// as caminhadas de 10 km pela rede (a conta aproximada do medidor, que anda pelas rodovias de vila em vila): de uma vila sorteada, para
+		// uma vizinha (as 8 células em volta) sorteada, até somar 10 km; o kit repetido na mesma caminhada
+		java.util.SplittableRandom r = new java.util.SplittableRandom(20261018);
+		List<Long> chaves = new ArrayList<>(vilas.keySet());
+		int caminhadas = 600;
+		int repNovo = 0;
+		int repVelho = 0;
+		int vistas = 0;
+		for (int c = 0; c < caminhadas; c++) {
+			long aqui = chaves.get(r.nextInt(chaves.size()));
+			double andado = 0;
+			Set<SortedSet<String>> vistoNovo = new HashSet<>();
+			Set<SortedSet<String>> vistoVelho = new HashSet<>();
+			Set<Long> passou = new HashSet<>();
+			while (true) {
+				if (passou.add(aqui)) {
+					vistas++;
+					repNovo += vistoNovo.add(novo.get(aqui)) ? 0 : 1;
+					repVelho += vistoVelho.add(velho.get(aqui)) ? 0 : 1;
+				}
+				List<Long> vizinhas = new ArrayList<>();
+				for (int dx = -1; dx <= 1; dx++) {
+					for (int dz = -1; dz <= 1; dz++) {
+						long o = ((long) ((int) (aqui >> 32) + dx) << 32) ^ ((int) aqui + dz & 0xFFFFFFFFL);
+						if ((dx != 0 || dz != 0) && vilas.containsKey(o) && !passou.contains(o)) {
+							vizinhas.add(o);
+						}
+					}
+				}
+				if (vizinhas.isEmpty()) {
+					break;
+				}
+				long proxima = vizinhas.get(r.nextInt(vizinhas.size()));
+				andado += vilas.get(aqui).distancia(vilas.get(proxima).x(), vilas.get(proxima).z());
+				if (andado > 10000) {
+					break;
+				}
+				aqui = proxima;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a vocação em %d vilas do mundo 11: %s; vizinhas com o mesmo kit %d de %d pares (antes %d); a igreja %.0f%%, "
+				+ "o mercado %.0f%%, a escola %.0f%% (antes %.0f, %.0f, %.0f%%); o mesmo kit por caminhada de 10 km pela rede %.2f (antes %.2f; %.1f vilas por caminhada)%n",
+				vilas.size(), vocacoes, iguaisNovo, pares, iguaisVelho, 100 * fracNovo[0], 100 * fracNovo[1], 100 * fracNovo[2], 100 * fracVelho[0],
+				100 * fracVelho[1], 100 * fracVelho[2], repNovo / (double) caminhadas, repVelho / (double) caminhadas, vistas / (double) caminhadas);
+		assertTrue(iguaisNovo <= pares / 100, "vizinhas com o mesmo kit: " + iguaisNovo);
+		for (int i = 0; i < 3; i++) {
+			assertTrue(Math.abs(fracNovo[i] - fracVelho[i]) <= 0.15, marcos[i] + ": " + fracNovo[i] + " contra " + fracVelho[i]);
+		}
+		assertTrue(repNovo / (double) caminhadas <= 0.4, "o mesmo kit por caminhada: " + repNovo / (double) caminhadas);
+		assertTrue(repNovo < repVelho, "a vocação não diminuiu a repetição");
+	}
+
+	/**
+	 * A PROVA DO LIMITE da vocação: na regra de antes, a vila de antes; com a vocação, só mudam os estabelecimentos grandes e o que fica no
+	 * quarteirão deles (os lotes de casa que ele ocupava ou deixou, o comércio que escolhe entre os que sobraram); as ruas e as explosões
+	 * iguais.
+	 */
+	@Test
+	void comAVocacaoSoMudaOKit() {
+		int mudaram = 0;
+		int vilas = 0;
+		for (int i = 0; i < 12; i++) {
+			Povoado vila = new Povoado(Povoados.Tipo.VILA, 1000 + i * 4096, 2000, 100 + i * 4, 4242 + i);
+			PlantaDaVila novo = PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS);
+			PlantaDaVila velho = RegraDaParte3.naRegraDeAntes(() -> PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS));
+			vilas++;
+			assertEquals(velho.ruas().size(), novo.ruas().size());
+			assertEquals(velho.explosoes(), novo.explosoes());
+			List<int[]> quarteiroes = new ArrayList<>();
+			for (PlantaDaVila pl : List.of(novo, velho)) {
+				for (Predio p : pl.predios()) {
+					boolean grande = p.tipo().estabelecimento() && p.tipo() != Tipo.LOJA && p.tipo() != Tipo.FARMACIA && p.tipo() != Tipo.CONVENIENCIA
+							&& p.tipo() != Tipo.POSTO;
+					if (grande) {
+						quarteiroes.add(new int[] {p.x0() - 20, p.z0() - 20, p.x1() + 20, p.z1() + 20});
+					}
+				}
+			}
+			Set<Predio> deAntes = new HashSet<>(velho.predios());
+			Set<Predio> deHoje = new HashSet<>(novo.predios());
+			boolean mudou = false;
+			for (PlantaDaVila pl : List.of(novo, velho)) {
+				for (Predio p : pl.predios()) {
+					if (deAntes.contains(p) && deHoje.contains(p)) {
+						continue;
+					}
+					mudou = true;
+					boolean noKit = false;
+					for (int[] q : quarteiroes) {
+						noKit |= p.encosta(q[0], q[1], q[2], q[3], 0);
+					}
+					assertTrue(noKit, "um prédio fora do kit mudou: " + p);
+				}
+			}
+			mudaram += mudou ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova do limite da vocação: %d de %d vilas mudaram, só nos quarteirões do kit%n", mudaram, vilas);
+		assertTrue(mudaram > 0, "a vocação não mudou nenhuma vila");
 	}
 }

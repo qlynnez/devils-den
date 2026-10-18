@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "capa": "devilsden_ruinas:block/rua_capa_riscada_0",
+  "particle": "devilsden_ruinas:block/rua_capa_riscada_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    -0.02
+   ],
+   "to": [
+    16,
+    16,
+    -0.02
+   ],
+   "faces": {
+    "north": {
+     "texture": "#capa",
+     "cullface": "north",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

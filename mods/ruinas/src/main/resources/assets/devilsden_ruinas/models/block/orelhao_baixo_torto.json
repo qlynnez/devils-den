@@ -1,0 +1,83 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "poste": "devilsden_ruinas:block/rua_orelhao_poste",
+  "base": "devilsden_ruinas:block/rua_hidrante_corrente",
+  "particle": "devilsden_ruinas:block/rua_orelhao_poste"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#base"
+    },
+    "south": {
+     "texture": "#base"
+    },
+    "east": {
+     "texture": "#base"
+    },
+    "west": {
+     "texture": "#base"
+    },
+    "up": {
+     "texture": "#base"
+    },
+    "down": {
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    1,
+    10
+   ],
+   "to": [
+    9,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#poste"
+    },
+    "south": {
+     "texture": "#poste"
+    },
+    "east": {
+     "texture": "#poste"
+    },
+    "west": {
+     "texture": "#poste"
+    },
+    "up": {
+     "texture": "#poste"
+    },
+    "down": {
+     "texture": "#poste"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1,
+     11
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  }
+ ]
+}

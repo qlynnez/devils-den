@@ -1,0 +1,173 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "concha": "devilsden_ruinas:block/rua_orelhao_concha_0",
+  "aparelho": "devilsden_ruinas:block/rua_orelhao_aparelho",
+  "fone": "devilsden_ruinas:block/rua_orelhao_fone",
+  "parafusos": "devilsden_ruinas:block/rua_orelhao_parafusos",
+  "poste": "devilsden_ruinas:block/rua_orelhao_poste",
+  "particle": "devilsden_ruinas:block/rua_orelhao_concha_0"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    1
+   ],
+   "to": [
+    14,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    1
+   ],
+   "to": [
+    3,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    2,
+    1
+   ],
+   "to": [
+    14,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    14
+   ],
+   "to": [
+    14,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concha"
+    },
+    "south": {
+     "texture": "#concha"
+    },
+    "east": {
+     "texture": "#concha"
+    },
+    "west": {
+     "texture": "#concha"
+    },
+    "up": {
+     "texture": "#concha"
+    },
+    "down": {
+     "texture": "#concha"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    2,
+    6
+   ],
+   "to": [
+    11,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#aparelho"
+    },
+    "south": {
+     "texture": "#aparelho"
+    },
+    "east": {
+     "texture": "#aparelho"
+    },
+    "west": {
+     "texture": "#aparelho"
+    },
+    "up": {
+     "texture": "#aparelho"
+    },
+    "down": {
+     "texture": "#aparelho"
+    }
+   }
+  }
+ ]
+}

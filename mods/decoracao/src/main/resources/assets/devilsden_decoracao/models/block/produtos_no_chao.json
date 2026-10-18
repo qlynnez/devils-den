@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_lata",
+    "d3d_lata": "devilsden_decoracao:block/d3d_lata",
+    "lata": "devilsden_decoracao:block/lata"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        6,
+        4,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            12,
+            6,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "south": {
+          "uv": [
+            3,
+            12,
+            6,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "east": {
+          "uv": [
+            3,
+            12,
+            6,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "west": {
+          "uv": [
+            3,
+            12,
+            6,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "texture": "#lata"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "texture": "#lata"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0,
+        4.5
+      ],
+      "to": [
+        10.5,
+        4,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            12,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            12,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            12,
+            7.5,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            12,
+            7.5,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            4.5,
+            10.5,
+            7.5
+          ],
+          "texture": "#lata"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            4.5,
+            10.5,
+            7.5
+          ],
+          "texture": "#lata"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        9.5
+      ],
+      "to": [
+        13,
+        3,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            13,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "south": {
+          "uv": [
+            9,
+            13,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            13,
+            12.5,
+            16.0
+          ],
+          "texture": "#lata"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            13,
+            12.5,
+            16.0
+          ],
+          "texture": "#lata"
+        },
+        "up": {
+          "uv": [
+            9,
+            9.5,
+            13,
+            12.5
+          ],
+          "texture": "#d3d_lata"
+        },
+        "down": {
+          "uv": [
+            9,
+            9.5,
+            13,
+            12.5
+          ],
+          "texture": "#d3d_lata"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        0,
+        10
+      ],
+      "to": [
+        7.1,
+        1.6,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            14.4,
+            7.1,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.4,
+            7.1,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "east": {
+          "uv": [
+            10,
+            14.4,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "west": {
+          "uv": [
+            10,
+            14.4,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            10,
+            7.1,
+            13.2
+          ],
+          "texture": "#lata"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            10,
+            7.1,
+            13.2
+          ],
+          "texture": "#d3d_lata"
+        }
+      }
+    }
+  ]
+}

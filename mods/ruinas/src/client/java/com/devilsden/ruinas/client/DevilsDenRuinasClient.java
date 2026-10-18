@@ -49,5 +49,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// a atualização de variação (o commit de reserva, 16/10/2026): a coleta do lixo e o aterro sanitário (a frente 1L) e a energia (a 1E)
 		CamadasDoLixo.iniciar();
 		CamadasDaEnergia.iniciar();
+		// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): a mineradora (a 1M) e a rua, o aeroporto e o metrô (a 1R)
+		CamadasDaMineradora.iniciar();
+		CamadasDaRua.iniciar();
 	}
 }

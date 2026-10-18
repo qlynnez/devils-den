@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/latinha_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_lata_verde_gasto",
+    "d3f_lata_verde": "devilsden_decoracao:block/d3f_lata_verde_gasto"
+  }
+}

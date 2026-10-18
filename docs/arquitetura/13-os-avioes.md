@@ -1663,6 +1663,9 @@ o jato não tem. **O que mudou na integração** (proposta do agente, como o res
   PaleteirasTest os mundos, os terminais e os mercados (e o `Paleteiras.esquecer`), o VagoesDoMetroTest as cidades (e o
   `VagoesDoMetro.esquecer`), o NoAeroportoTest também os desenhos (`CenasDosAvioes.soltar` e `DesenhoDoModelo.soltar`), o
   IntermunicipalTest os acessórios; e o `mods/carros/build.gradle` dá ao executor 1.536 MB (o porquê e a medida estão lá: "Medido", abaixo).
+  Desde a integração da onda 1 da decoração parte 3 (18/10/2026), 2.560 MB: com as 5 frentes juntas, o executor de 1.536 MB caiu sem
+  memória nas 3 últimas das 42 classes (o TrensTest, o VagoesDoMetroTest e o VariacoesTest, que sozinhas passam); quem segura memória
+  entre as classes fica para investigar.
 - **O AvioesBaseTest com as seis famílias**: o `papel()` de uma versão só (por família registrada), o `CASCAS` com a casca de cada uma
   (o jato médio, o turbo-hélice, o jato regional e o largo; o teco-teco e o bimotor `NENHUMA`), e toda família registrada tem a linha
   dela (a nova que esquecer reprova pelo nome).
@@ -1781,7 +1784,8 @@ aviões" e a câmera fica onde estava.
 - **A escada embutida nunca liga, ou liga no ar:** a cena perdeu o `escadaEmbutida`, ou o pé passou do chão; o mesmo teste mede (a
   escada em metade das portas abertas, a ±3σ, e o plano com todas as conferências).
 - **"Gradle Test Executor ... OutOfMemoryError":** uma classe de teste nova segura o que leu (o mundo, as plantas, os desenhos) sem o
-  `@AfterAll`, ou o executor voltou ao padrão de 512 MB.
+  `@AfterAll`, ou o executor voltou ao padrão de 512 MB, ou o que as classes de antes deixam vivo somou (a integração da onda 1 da
+  decoração parte 3: as 3 últimas classes passam sozinhas; o executor foi a 2.560 MB).
 - **Um teste que lê um arquivo do repositório falha só no checkout principal:** a quebra de linha (o CRLF do git); troque o "\r\n"
   por "\n" na leitura.
 

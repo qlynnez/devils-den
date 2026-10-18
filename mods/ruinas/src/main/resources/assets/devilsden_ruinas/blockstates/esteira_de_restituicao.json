@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "curva=false,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_0"
+  },
+  "curva=false,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_0",
+   "y": 90
+  },
+  "curva=false,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_0",
+   "y": 180
+  },
+  "curva=false,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_0",
+   "y": 270
+  },
+  "curva=false,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_1"
+  },
+  "curva=false,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_1",
+   "y": 90
+  },
+  "curva=false,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_1",
+   "y": 180
+  },
+  "curva=false,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_1",
+   "y": 270
+  },
+  "curva=false,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_2"
+  },
+  "curva=false,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_2",
+   "y": 90
+  },
+  "curva=false,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_2",
+   "y": 180
+  },
+  "curva=false,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_2",
+   "y": 270
+  },
+  "curva=false,estado=3,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_3"
+  },
+  "curva=false,estado=3,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_3",
+   "y": 90
+  },
+  "curva=false,estado=3,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_3",
+   "y": 180
+  },
+  "curva=false,estado=3,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_reta_3",
+   "y": 270
+  },
+  "curva=true,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_0"
+  },
+  "curva=true,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_0",
+   "y": 90
+  },
+  "curva=true,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_0",
+   "y": 180
+  },
+  "curva=true,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_0",
+   "y": 270
+  },
+  "curva=true,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_1"
+  },
+  "curva=true,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_1",
+   "y": 90
+  },
+  "curva=true,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_1",
+   "y": 180
+  },
+  "curva=true,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_1",
+   "y": 270
+  },
+  "curva=true,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_2"
+  },
+  "curva=true,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_2",
+   "y": 90
+  },
+  "curva=true,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_2",
+   "y": 180
+  },
+  "curva=true,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_2",
+   "y": 270
+  },
+  "curva=true,estado=3,facing=north": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_3"
+  },
+  "curva=true,estado=3,facing=east": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_3",
+   "y": 90
+  },
+  "curva=true,estado=3,facing=south": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_3",
+   "y": 180
+  },
+  "curva=true,estado=3,facing=west": {
+   "model": "devilsden_ruinas:block/esteira_de_restituicao_curva_3",
+   "y": 270
+  }
+ }
+}
