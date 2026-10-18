@@ -550,12 +550,15 @@ public final class Pinturas {
 	static final int[] FROTA_DE_PATINETES = {0x7CA644, 45, 0xD8762E, 40, 0xB83A30, 25, 0x2E7470, 25, 0x62508E, 15, 0x2E2F31, 20};
 	/** As cores das frotas da mina: o amarelo de mineração quase sempre, às vezes o branco ou o laranja. */
 	static final int[] FROTA_DA_MINA = {0xC8A23A, 70, 0xD2CFC4, 15, 0xC0702C, 15};
-	/** A caçamba cinza-chumbo da frota que não pinta a caçamba na cor do caminhão. */
-	static final int CACAMBA_CHUMBO = 0x55575A;
+	/**
+	 * A caçamba CINZA da frota que não pinta a caçamba na cor do caminhão. ⛑ 18/10/2026 (a revisão da 1C): era o cinza-chumbo (0x55575A), e o
+	 * número preto da frota quase sumia nele (a prévia: o "19" escuro no escuro); o cinza médio deixa o número ler, como nas outras cores.
+	 */
+	static final int CACAMBA_CINZA = 0x8C8E90;
 
 	/**
 	 * A pintura da MOTO DA POLÍCIA (a trail dos batedores): a farda da cidade, a mesma da viatura (a cor 1 no tanque e nos para-lamas, a cor 2
-	 * nas tampas, nos alforjes e nos protetores de mão). Sem palavra nem brasão. Os acessórios são do lugar (MotosDaPolicia).
+	 * nas tampas, nos alforjes e nos protetores de mão). Nenhuma letra (a regra do dono). Os acessórios são do lugar (MotosDaPolicia).
 	 */
 	public static Pintura motoDaPolicia(long cidade, boolean metropole, SplittableRandom q) {
 		int[] farda = farda(cidade, metropole, false);
@@ -564,7 +567,7 @@ public final class Pinturas {
 
 	/**
 	 * A pintura do PATINETE: o de ALUGUEL (70%) na cor da frota da cidade (uma por cidade: os patinetes de uma cidade combinam), o particular na
-	 * cor comum (o preto, o cinza, o branco). Sem marca nem palavra: a frota é só a cor.
+	 * cor comum (o preto, o cinza, o branco). Nenhuma letra nem nome de marca (a regra do dono): a frota é a cor.
 	 */
 	public static Pintura patinete(long cidade, SplittableRandom q) {
 		boolean aluguel = q.nextDouble() < 0.7;
@@ -574,11 +577,11 @@ public final class Pinturas {
 
 	/**
 	 * A pintura do CAMINHÃO FORA DE ESTRADA: a cor da FROTA DA MINA ('mina': a semente dela; os caminhões de uma mina combinam), a caçamba na
-	 * mesma cor ou, em 30% das minas, no cinza-chumbo. Os acessórios (a carga, o número da frota) são do lugar (NaMineradora).
+	 * mesma cor ou, em 30% das minas, no cinza (CACAMBA_CINZA). Os acessórios (a carga, o número da frota) são do lugar (NaMineradora).
 	 */
 	public static Pintura foraDeEstrada(long mina, SplittableRandom q) {
 		int cor = pesado(FROTA_DA_MINA, daCidade(mina, 0xD3C1_0052L));
-		int cacamba = daCidade(mina, 0xD3C1_0053L) < 0.3 ? CACAMBA_CHUMBO : cor;
+		int cacamba = daCidade(mina, 0xD3C1_0053L) < 0.3 ? CACAMBA_CINZA : cor;
 		return new Pintura(tom(cor, q), tom(cacamba, q), 0);
 	}
 }

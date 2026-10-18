@@ -15,6 +15,9 @@ import com.devilsden.carros.Composicoes;
 import com.devilsden.carros.NaMineradora;
 import com.devilsden.carros.NoAterroSanitario;
 import com.devilsden.carros.TipoDeCarro;
+import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.estrada.Bloqueios;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -30,25 +33,32 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * A câmera e a contagem da frente 1C da decoração parte 3 (18/10/2026; os comandos reservados no plano-onda1 §2.5):
  * <pre>
- * /dd veiculos ir moto_da_policia|patinete|fora_de_estrada|metade|lixo_no_aterro|gondola INDICE VISTA DIST ALT
+ * /dd veiculos ir moto_da_policia|moto_na_delegacia|moto_no_bloqueio|moto_no_presidio|moto_na_calcada|patinete|fora_de_estrada|metade|lixo_no_aterro|gondola INDICE VISTA DIST ALT
  * /dd veiculos contar RAIO
  * </pre>
  * O "ir" acha os veículos do tipo a até alcance(tipo) blocos de onde o jogador está (o mais perto é o 0) e põe a câmera como o /dd coleta ir (a
- * vista, a distância e a altura: IrNaColeta.voar). A moto da polícia vem das delegacias, dos bloqueios, dos presídios e da calçada; o patinete,
- * da calçada; o fora de estrada, das minas (a 1M); a metade, dos carros partidos das rodovias (a dianteira de cada um); o lixo no aterro, dos
- * aterros; a gôndola, só a carregada de minério (o minério de ferro empobrecido). O "contar" soma cada um no raio, pelo jeito.
+ * vista, a distância e a altura: IrNaColeta.voar). A moto da polícia vem das delegacias, dos bloqueios, dos presídios e da calçada (a
+ * moto_da_policia, todas; desde a revisão da 1C, 18/10/2026, cada lugar também à parte, para o roteiro fotografar cada um: a moto_na_delegacia,
+ * a moto_no_bloqueio, a moto_no_presidio e a moto_na_calcada); o patinete, da calçada; o fora de estrada, das minas (a 1M); a metade, dos
+ * carros partidos das rodovias (a dianteira de cada um); o lixo no aterro, dos aterros; a gôndola, só a carregada de minério (o minério de
+ * ferro empobrecido). O "contar" soma cada um no raio, pelo jeito.
  */
 final class IrNosVeiculos {
-	/** Até onde o "ir" procura (blocos, em x e em z): na cidade, 900; a gôndola, 1.500; a mina e o aterro, na franja, 2.500; o carro partido, raro na rodovia, 4.000. */
+	/**
+	 * Até onde o "ir" procura (blocos, em x e em z): na cidade, 900; a gôndola, 1.500; a mina, o aterro e o bloqueio, 2.500; o carro partido,
+	 * raro na rodovia, 4.000; a moto da delegacia, do presídio e da calçada, raras (~0,25, ~0,06 e ~0,5 por metrópole no mundo 11), 6.000.
+	 */
 	static int alcance(String tipo) {
 		return switch (tipo) {
 			case "gondola" -> 1500;
-			case "fora_de_estrada", "lixo_no_aterro" -> 2500;
+			case "fora_de_estrada", "lixo_no_aterro", "moto_no_bloqueio" -> 2500;
 			case "metade" -> 4000;
+			case "moto_na_delegacia", "moto_no_presidio", "moto_na_calcada" -> 6000;
 			default -> 900;
 		};
 	}
-	private static final List<String> TIPOS = List.of("moto_da_policia", "patinete", "fora_de_estrada", "metade", "lixo_no_aterro", "gondola");
+	private static final List<String> TIPOS = List.of("moto_da_policia", "moto_na_delegacia", "moto_no_bloqueio", "moto_no_presidio", "moto_na_calcada",
+			"patinete", "fora_de_estrada", "metade", "lixo_no_aterro", "gondola");
 
 	private IrNosVeiculos() {
 	}
@@ -72,6 +82,27 @@ final class IrNosVeiculos {
 		switch (tipo) {
 			case "moto_da_policia" -> {
 				l.addAll(MotosDaPolicia.perto(r, x0, z0, x1, z1));
+				l.addAll(NaCalcada.parte3Perto(r, x0, z0, x1, z1));
+				l.removeIf(c -> c.tipo() != TipoDeCarro.MOTO_DA_POLICIA);
+			}
+			case "moto_na_delegacia", "moto_no_presidio" -> {
+				for (Planta planta : r.plantasPerto(x0, z0, x1, z1)) {
+					for (Predio p : planta.predios()) {
+						if (tipo.equals("moto_na_delegacia") && p.tipo() == Predio.Tipo.DELEGACIA) {
+							l.addAll(MotosDaPolicia.daDelegacia(r, p));
+						}
+						if (tipo.equals("moto_no_presidio") && p.tipo() == Predio.Tipo.PRESIDIO) {
+							l.addAll(MotosDaPolicia.doPresidio(r, planta, p));
+						}
+					}
+				}
+			}
+			case "moto_no_bloqueio" -> {
+				for (Bloqueios.Bloqueio b : r.bloqueiosDasCidadesPerto(x0, z0, x1, z1, 24)) {
+					l.addAll(MotosDaPolicia.doBloqueio(r, b));
+				}
+			}
+			case "moto_na_calcada" -> {
 				l.addAll(NaCalcada.parte3Perto(r, x0, z0, x1, z1));
 				l.removeIf(c -> c.tipo() != TipoDeCarro.MOTO_DA_POLICIA);
 			}

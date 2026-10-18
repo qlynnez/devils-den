@@ -15,6 +15,7 @@ import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo;
 import com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.Cena;
+import com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.LugarDoCaminhao;
 import com.devilsden.ruinas.residuos.PlantaDoAterroSanitario;
 
 /**
@@ -67,5 +68,29 @@ class NoAterroSanitarioTest {
 		System.out.printf(Locale.ROOT, "[medida] os caminhões de lixo nos %d aterros do mundo 11: %d (%.2f por aterro), a tampa levantada %d, tombados %d%n",
 				aterros, caminhoes, caminhoes / (double) Math.max(1, aterros), levantadas, tombados);
 		assertTrue(aterros >= 3, "poucos aterros no mundo 11: " + aterros);
+	}
+
+	/**
+	 * ⛑ 18/10/2026 (a revisão da 1C): o caminhão CABE NO ALCANCE do perto (NaColeta.ALCANCE: o meio no retângulo alargado dele): de rodas e
+	 * tombado, em todo rumo e em qualquer fração do meio, cada célula a até ALCANCE blocos do meio, em x e em z; senão o chunk com um pedaço
+	 * dele não o lista, e ele sai cortado na beira do chunk (o tombado de lado é o mais largo).
+	 */
+	@Test
+	void oCaminhaoCabeNoAlcance() {
+		int a = NaColeta.ALCANCE;
+		for (Cena cena : new Cena[] {Cena.PLATAFORMA, Cena.TOMBADO}) {
+			for (int rumo = 0; rumo < 360; rumo += 15) {
+				for (double f : new double[] {0.02, 0.5, 0.98}) {
+					for (long cidade = 1; cidade <= 4; cidade++) {
+						for (Carro c : NoAterroSanitario.sortear(cidade, List.of(new LugarDoCaminhao(100 + f, 200 + f, 70, rumo, cena)))) {
+							for (Pegada.Celula cel : Pegada.celulas(c)) {
+								assertTrue(cel.x() - c.x() <= a && c.x() - (cel.x() + 1) <= a && cel.z() - c.z() <= a && c.z() - (cel.z() + 1) <= a,
+										cena + " no rumo " + rumo + ": a célula " + cel + " passa do ALCANCE " + a + " do meio (" + c.x() + ", " + c.z() + ")");
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }

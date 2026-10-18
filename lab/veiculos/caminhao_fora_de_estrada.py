@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """O CAMINHÃO FORA DE ESTRADA (a decoração parte 3, a frente 1C, 18/10/2026; a linha `caminhao_fora_de_estrada` da lista, IN 36: o
 caminhão rígido da mina, de 40 t, com o NÚMERO DA FROTA pintado, a resposta 1 do dono). Proposta do agente; a palavra final é a foto
-no jogo. Sem palavra nem marca: só o número (os números valem em qualquer lugar).
+no jogo. Nenhuma letra nem nome de marca (a regra do dono); o número da frota, sim (os números valem em qualquer lugar).
 
 - a FRENTE: o para-choque alto, o nariz do radiador com a grade, o motor atrás dele entre as rodas da frente, o DECK de cima (a
   passarela) por cima das rodas, o guarda-corpo, a escada vertical na ponta esquerda e os faróis debaixo do deck;

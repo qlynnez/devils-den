@@ -46,6 +46,21 @@ class NaMineradoraTest {
 			// a cor da frota da mina: a mesma família (o tom muda pouco de um caminhão para outro)
 			assertTrue(Math.abs((c.cor() >> 16 & 0xFF) - (base >> 16 & 0xFF)) < 40, cena + ": a cor da frota da mina");
 		}
+		// ⛑ 18/10/2026 (a revisão da 1C): o caminhão CABE NO ALCANCE do perto (o lugar cujo meio cai no retângulo alargado de ALCANCE): em toda
+		// cena, em todo rumo e em qualquer fração do meio, cada célula a até ALCANCE blocos do meio, em x e em z; senão o chunk com um pedaço
+		// dele não o lista, e ele sai cortado na beira do chunk (o tombado de lado é o mais largo)
+		int a = NaMineradora.ALCANCE;
+		for (Cena cena : Cena.values()) {
+			for (int rumo = 0; rumo < 360; rumo += 15) {
+				for (double f : new double[] {0.02, 0.5, 0.98}) {
+					Carro c = NaMineradora.caminhao(new LugarDoCaminhao(100 + f, 200 + f, 70, rumo, cena, 23), 99L);
+					for (Pegada.Celula cel : Pegada.celulas(c)) {
+						assertTrue(cel.x() - c.x() <= a && c.x() - (cel.x() + 1) < a && cel.z() - c.z() <= a && c.z() - (cel.z() + 1) < a,
+								cena + " no rumo " + rumo + ": a célula " + cel + " passa do ALCANCE " + a + " do meio (" + c.x() + ", " + c.z() + ")");
+					}
+				}
+			}
+		}
 		// o contrato vazio (a 1M não entrou neste ramo): nada, sem quebrar
 		assertTrue(NaMineradora.perto(MineradorasDoMundo.NENHUMA, 0, 0, 15, 15).isEmpty());
 		System.out.printf(Locale.ROOT, "[medida] o fora de estrada: os 99 números da frota conferidos, as %d cenas; a cor da mina 99 %06X%n",

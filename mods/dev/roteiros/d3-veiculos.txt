@@ -26,31 +26,36 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 8000
 esperar 400
 comando dd veiculos contar 700
-# ------------------------------------------------------------------------------------------- a moto da polícia
-comando dd veiculos ir moto_da_policia 0 diagonal 4 2
-sincronizar 5000
-esperar 300
-foto d3c_moto_0
-comando dd veiculos ir moto_da_policia 0 lado 4 1
+# ------------------------------------------------------------------------------------------- a moto da polícia, cada lugar à parte
+# (a revisão da 1C, 18/10/2026: o "ir" de cada lugar; a delegacia, o presídio e a calçada são raros: o "ir" deles procura a até 6.000 blocos)
+comando dd veiculos ir moto_na_delegacia 0 diagonal 4 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_delegacia
+comando dd veiculos ir moto_na_delegacia 0 lado 7 3
 sincronizar 2000
 esperar 200
-foto d3c_moto_0_lado
-comando dd veiculos ir moto_da_policia 1 diagonal 4 2
-sincronizar 5000
-esperar 300
-foto d3c_moto_1
-comando dd veiculos ir moto_da_policia 2 frente 4 2
-sincronizar 5000
-esperar 300
-foto d3c_moto_2
-comando dd veiculos ir moto_da_policia 3 diagonal_tras 4 2
-sincronizar 5000
-esperar 300
-foto d3c_moto_3
+foto d3c_moto_delegacia_lado
+comando dd veiculos ir moto_no_bloqueio 0 diagonal 5 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_bloqueio
+comando dd veiculos ir moto_no_bloqueio 0 cima 0 9
+sincronizar 2000
+esperar 200
+foto d3c_moto_bloqueio_cima
+comando dd veiculos ir moto_no_presidio 0 diagonal 5 3
+sincronizar 8000
+esperar 400
+foto d3c_moto_presidio
+comando dd veiculos ir moto_na_calcada 0 diagonal 4 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_calcada
 comando dd veiculos ir moto_da_policia 0 diagonal 14 8
 sincronizar 2000
 esperar 200
-foto d3c_moto_0_longe
+foto d3c_moto_longe
 # ------------------------------------------------------------------------------------------- o patinete na calçada
 comando dd ir -2720 -4573 90 0 90
 sincronizar 1000

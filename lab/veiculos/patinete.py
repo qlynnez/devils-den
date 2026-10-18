@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """O PATINETE ELÉTRICO (a decoração parte 3, a frente 1C, 18/10/2026; a linha `patinete` da lista, RU 14: o elétrico de aluguel e o
-particular, largados nas calçadas da metrópole). Proposta do agente; a palavra final é a foto no jogo. Sem palavra nem marca: a frota
-de aluguel é só a cor (Pinturas.patinete: a cor da frota da cidade, ou a cor comum no particular).
+particular, largados nas calçadas da metrópole). Proposta do agente; a palavra final é a foto no jogo. Nenhuma letra nem nome de
+marca (a regra do dono): a frota de aluguel é a cor (Pinturas.patinete: a cor da frota da cidade, ou a cor comum no particular).
 
 - o DECK baixo com a lixa preta em cima e, por baixo, o COMPARTIMENTO DA BATERIA (as quatro paredes); a bateria é o acessório
   "bateria": sem ela, a caixa vazia (a energia é a moeda: a ideia só mostra a falta, nada mais);
