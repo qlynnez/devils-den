@@ -44,6 +44,36 @@
     "estado=tombado,facing=west": {
       "model": "devilsden_decoracao:block/garrafas_quebradas_gasto",
       "y": 270
+    },
+    "estado=aberto,facing=north": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas"
+    },
+    "estado=aberto,facing=east": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas",
+      "y": 90
+    },
+    "estado=aberto,facing=south": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas",
+      "y": 180
+    },
+    "estado=aberto,facing=west": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas",
+      "y": 270
+    },
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas_gasto"
+    },
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_decoracao:block/garrafas_quebradas_gasto",
+      "y": 270
     }
   }
 }

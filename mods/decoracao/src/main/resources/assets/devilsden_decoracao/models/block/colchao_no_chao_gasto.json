@@ -1,7 +1,7 @@
 {
   "parent": "devilsden_decoracao:block/colchao_no_chao",
   "textures": {
-    "particle": "devilsden_decoracao:block/d3d_provisorio_gasto",
-    "d3d_provisorio": "devilsden_decoracao:block/d3d_provisorio_gasto"
+    "particle": "devilsden_decoracao:block/colchao_listrado_gasto",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado_gasto"
   }
 }

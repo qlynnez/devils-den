@@ -7,13 +7,16 @@ e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas
 - A frente do modelo olha para o NORTE (z = 0); o blockstate gira y = 90 a cada quarto de volta (a facing é para onde a frente olha).
   Os móveis ENCOSTADOS (o arquivo, a prateleira, a geladeira, o quadro, o armário) têm as costas em z = 16: a parede fica atrás.
   Na mesa, a frente é o lado de quem senta (o monitor olha para ele); na cadeira, para onde quem senta olha.
-- Cada móvel tem três estados (a propriedade "estado" do BlocoMovel): INTEIRO (as texturas de sempre, que já são velhas), GASTO (as
+- Cada móvel tem cinco estados (a propriedade "estado" do BlocoMovel; o aberto e o quebrado desde a parte 3, 18/10/2026): INTEIRO (as texturas de sempre, que já são velhas), GASTO (as
   mesmas peças com as texturas "_gasto": a ferrugem, o amarelado, o rasgo; a cama gasta perde o colchão) e TOMBADO (o móvel caído de
   frente: as caixas giradas 90 graus em x, deitadas no chão, com as texturas gastas). O que não tomba (a mesa, o balcão, a cama, o
-  banco de praça) tem o tombado igual ao gasto: o Interiores nunca o pede.
+  banco de praça) tem o tombado igual ao gasto: o Interiores nunca o pede. ABERTO (as portas e as gavetas abertas: ABERTOS) e QUEBRADO (a mesa
+  manca, a TV estourada: QUEBRADOS), com as texturas gastas; nos que não abrem nem quebram, o aberto é o inteiro e o quebrado é o gasto.
 - Os de dois blocos (DUPLOS: a cama hospitalar e, desde a 2ª leva, as camas da casa, a escada rolante e a sinuca) têm a propriedade
   "parte": a cabeceira (encostada na parede) e os pés, à frente dela.
-- Nada de palavra, letra nem logo; sem água (o galão vazio, o bebedouro seco); nada aceso.
+- Nada de palavra nem letra (o nome de marca nunca escrito; os números pintados e pichados e o STOP valem; o objeto que lembra uma marca,
+  sem o nome, vale: as regras do dono de 18/10/2026, a memória sem-restricoes-inventadas); sem água (o galão vazio, o bebedouro seco); nada
+  aceso.
 - A conferência do fim reprova o estado sem chave, o modelo citado que não existe, a textura citada que não existe e a UV fora de 0..16.
 
     python lab/gera_decoracao.py
@@ -37,7 +40,9 @@ DADOS = os.path.join(RECURSOS, "data")
 MOD = "devilsden_decoracao"
 NS = MOD + ":"
 FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
-ESTADOS = ("inteiro", "gasto", "tombado")
+# a parte 3 (a 1D, 18/10/2026): o ABERTO e o QUEBRADO no fim (os de antes não mudam): o modelo desenhado nos que abrem e nos que quebram
+# (ABERTOS e QUEBRADOS, dos módulos das famílias); nos outros, o aberto é o inteiro e o quebrado é o gasto
+ESTADOS = ("inteiro", "gasto", "tombado", "aberto", "quebrado")
 ESCRITOS = []
 
 
@@ -1491,6 +1496,14 @@ import decoracao3_fora  # noqa: E402
 for _familia in (decoracao3_dentro, decoracao3_fora):
     MOVEIS.update(_familia.moveis(sys.modules[__name__]))
     VARIANTES.update(_familia.variantes(sys.modules[__name__]))
+# a parte 3 (a 1D): os desenhos dos estados novos de cada família (o da 1F por cima: o armário de armas aberto é dela)
+ABERTOS = {}
+QUEBRADOS = {}
+for _familia in (decoracao3_dentro, decoracao3_fora):
+    for _tabela, _nome in ((ABERTOS, "abertos"), (QUEBRADOS, "quebrados")):
+        _desenhos = getattr(_familia, _nome, None)
+        if _desenhos:
+            _tabela.update(_desenhos(sys.modules[__name__]))
 MAXIMO_DA_VARIANTE = 5
 # as cores pela posição (a lista do blockstate; o jogo sorteia): o botijão azul, verde ou cinza (sem marca)
 CORES = {"botijao_de_gas": ("aco_azul", ("aco_verde", "aco_cinza"))}
@@ -1524,6 +1537,37 @@ def trocar_material(pasta, nome, base, de, para):
         escrever(pasta, nome + "_tombado", {"parent": NS + "block/" + base + "_tombado", "textures": {de: textura(para, True)}})
         return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_tombado"}
     return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_gasto"}
+
+
+def modelo_gasto(pasta, nome, caixas):
+    """Um modelo só, com as texturas gastas (o aberto e o quebrado da parte 3); devolve o nome."""
+    mats = materiais(caixas)
+    escrever(pasta, nome, {"parent": "minecraft:block/block",
+                           "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in mats}},
+                           "elements": [elemento(c) for c in caixas]})
+    return nome
+
+
+def com_os_novos(pasta, nome, est, parte=None):
+    """O dicionário dos estados com o aberto e o quebrado (a parte 3): o desenhado (o modelo novo, escrito uma vez por móvel e parte) ou o
+    inteiro e o gasto de 'est'."""
+    e = dict(est)
+    if nome in ABERTOS and parte is None:
+        e["aberto"] = nome + "_aberto"
+    if nome in QUEBRADOS:
+        e["quebrado"] = (nome + "_" + parte if parte else nome) + "_quebrado"
+    e.setdefault("aberto", e["inteiro"])
+    e.setdefault("quebrado", e["gasto"])
+    return e
+
+
+def novos_do_movel(pasta, nome, parte=None):
+    """Escreve os modelos do aberto e do quebrado do móvel (ou da parte do de dois blocos), se ele os tem."""
+    if nome in ABERTOS and parte is None:
+        modelo_gasto(pasta, nome + "_aberto", ABERTOS[nome]())
+    if nome in QUEBRADOS:
+        desenho = QUEBRADOS[nome][parte] if parte else QUEBRADOS[nome]
+        modelo_gasto(pasta, (nome + "_" + parte if parte else nome) + "_quebrado", desenho())
 
 
 def modelos_do_desenho(pasta, nome, caixas, tomba, tira=None):
@@ -1560,6 +1604,8 @@ def gerar():
         if nome in DUPLOS:
             for parte in PARTES:
                 est = modelos_do_desenho(pasta_m, nome + "_" + parte, DUPLOS[nome][parte](), False, tira=DUPLOS[nome]["tira"])
+                novos_do_movel(pasta_m, nome, parte)
+                est = com_os_novos(pasta_m, nome, est, parte)
                 for estado in ESTADOS:
                     for facing, y in FACINGS.items():
                         v = {"model": NS + "block/" + est[estado]}
@@ -1575,6 +1621,9 @@ def gerar():
                     est.append(trocar_material(pasta_m, f"{nome}_v{v}", nome, desenho[0], desenho[1]))
                 else:
                     est.append(modelos_do_desenho(pasta_m, f"{nome}_v{v}", desenho(), tomba))
+            # a parte 3: o aberto e o quebrado desenhados valem em toda variante (a mesa de bar manca perde as garrafas)
+            novos_do_movel(pasta_m, nome)
+            est = [com_os_novos(pasta_m, nome, e) for e in est]
             for estado in ESTADOS:
                 for facing, y in FACINGS.items():
                     for v in range(MAXIMO_DA_VARIANTE + 1):
@@ -1585,6 +1634,8 @@ def gerar():
             item = nome
         else:
             est = modelos_do_desenho(pasta_m, nome, fazer(), tomba)
+            novos_do_movel(pasta_m, nome)
+            est = com_os_novos(pasta_m, nome, est)
             outros = [modelos_do_desenho(pasta_m, nome + "_b", espelhar(fazer()), tomba)] if nome in ARRANJOS else []
             if nome in CORES:
                 for cor in CORES[nome][1]:
@@ -1598,6 +1649,8 @@ def gerar():
                         escrever(pasta_m, f"{nome}_{cor}{sufixo}", {"parent": NS + "block/" + nome, "textures": {
                             "particle": textura("saco_" + cor, bool(sufixo)), "saco": textura("saco_" + cor, bool(sufixo))}})
                     outros.append({"inteiro": f"{nome}_{cor}", "gasto": f"{nome}_{cor}_gasto", "tombado": f"{nome}_{cor}_gasto"})
+            # a parte 3: o aberto e o quebrado de cada desenho da lista (o desenhado, igual em todos; senão o inteiro e o gasto de cada um)
+            outros = [com_os_novos(pasta_m, nome, e) for e in outros]
             for estado in ESTADOS:
                 for facing, y in FACINGS.items():
                     lista = []

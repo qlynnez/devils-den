@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/berco_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_madeira_berco_gasto",
+    "d3d_madeira_berco": "devilsden_decoracao:block/d3d_madeira_berco_gasto",
+    "toalha": "devilsden_decoracao:block/toalha_gasto",
+    "d3d_mosquiteiro": "devilsden_decoracao:block/d3d_mosquiteiro_gasto"
+  }
+}

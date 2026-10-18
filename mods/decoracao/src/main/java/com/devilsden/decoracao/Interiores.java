@@ -63,6 +63,13 @@ public final class Interiores {
 		if (base == Ambiente.PRACA || base == Ambiente.FEIRA) {
 			return Comodos.aoAr(v);
 		}
+		// a parte 3 (a 1D, 18/10/2026): o térreo do terminal partido em saguão, revista e restituição; o hangar com o teto procurado mais alto
+		if (base == Ambiente.SAGUAO) {
+			return InterioresDoAeroporto.comodos(p, v);
+		}
+		if (base == Ambiente.HANGAR) {
+			return Comodos.de(v, InterioresDoAeroporto.ALCANCE_DO_HANGAR);
+		}
 		// o posto (a 4ª leva) e a oficina mecânica (16/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
 		return p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
 	}
@@ -207,6 +214,8 @@ public final class Interiores {
 					}
 				}
 				case SHOPPING -> a[k] = n >= CORREDOR_DO_SHOPPING ? Ambiente.SHOPPING : n >= 8 ? caraDoShopping(u) : Ambiente.NENHUM;
+				// a parte 3 (a 1D): o terminal e o hangar do aeroporto, depois do laço (InterioresDoAeroporto.ambientes)
+				case SAGUAO, HANGAR -> a[k] = Ambiente.NENHUM;
 				case SALA -> {
 					if (p.tipo() == Predio.Tipo.EDIFICIO && andar == 0 && n > 40) {
 						a[k] = caraDoShopping(u);
@@ -216,6 +225,9 @@ public final class Interiores {
 				}
 				default -> a[k] = base;
 			}
+		}
+		if (base == Ambiente.SAGUAO || base == Ambiente.HANGAR) {
+			InterioresDoAeroporto.ambientes(p, comodos, a);
 		}
 		if (base == Ambiente.SHOPPING && yMax > 1) {
 			// a praça de alimentação: o maior cômodo de cima (fora do térreo), se tem 40 células ou mais
@@ -1485,12 +1497,16 @@ public final class Interiores {
 			Mobilia.PAPEIS_ESPALHADOS, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS,
 					Ambiente.RECEPCAO, Ambiente.ESCOLA),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
-					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA),
+					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
+					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque
+					Ambiente.SAGUAO, Ambiente.ESPERA),
 			Mobilia.EXTINTOR, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.ENFERMARIA,
 					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.DELEGACIA, Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.MERCADO, Ambiente.DEPOSITO,
 					Ambiente.SHOPPING, Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.OFICINA, Ambiente.MECANICA, Ambiente.FARMACIA, Ambiente.VENDINHA,
 					Ambiente.LANCHONETE, Ambiente.RESTAURANTE, Ambiente.BAR, Ambiente.LOJA_DE_ROUPA, Ambiente.ELETRONICOS, Ambiente.LAVANDERIA,
-					Ambiente.CABELEIREIRO, Ambiente.IGREJA),
+					Ambiente.CABELEIREIRO, Ambiente.IGREJA,
+					// a parte 3 (a 1D, 18/10/2026): o terminal, o hangar e a sala de controle da torre
+					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA, Ambiente.HANGAR, Ambiente.ESCRITORIO_DA_INDUSTRIA),
 			Mobilia.ESPELHO_DE_BANHEIRO, EnumSet.of(Ambiente.BANHEIRO),
 			Mobilia.BOTIJAO_DE_GAS, EnumSet.of(Ambiente.COZINHA, Ambiente.QUITINETE),
 			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA),
@@ -1520,9 +1536,12 @@ public final class Interiores {
 					Ambiente.RECEPCAO, Ambiente.ENFERMARIA, Ambiente.LOJA_DE_ROUPA, Ambiente.ELETRONICOS, Ambiente.BAR, Ambiente.RESTAURANTE,
 					Ambiente.LANCHONETE, Ambiente.SHOPPING, Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.ESCOLA, Ambiente.IGREJA, Ambiente.DELEGACIA,
 					Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.OFICINA, Ambiente.LAVANDERIA, Ambiente.CABELEIREIRO, Ambiente.DEPOSITO,
-					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.MECANICA, Ambiente.COZINHA, Ambiente.QUITINETE),
-			Emprestimo.VARAL, EnumSet.of(Ambiente.QUITINETE, Ambiente.LAVANDERIA),
-			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE));
+					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.MECANICA, Ambiente.COZINHA, Ambiente.QUITINETE,
+					// a parte 3 (a 1D, 18/10/2026): o terminal (o pé-direito alto do saguão leva a grade inteira)
+					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA),
+			// a parte 3 (a 1D): o varal da área de serviço; a mala esquecida no saguão, na espera e na restituição
+			Emprestimo.VARAL, EnumSet.of(Ambiente.QUITINETE, Ambiente.LAVANDERIA, Ambiente.AREA_DE_SERVICO),
+			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE, Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO));
 
 	/** Os ambientes da sala saqueada (o EVD B5; a sala de controle da indústria não tem o pós-passe). */
 	static final Set<Ambiente> DA_SALA_SAQUEADA = EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA,
@@ -1583,6 +1602,9 @@ public final class Interiores {
 			salas[k] = new Sala(a, p, v, base[k]);
 			salas[k].carregar(porComodo.get(k));
 		}
+		// a parte 3 (a 1D, 18/10/2026): a ÁREA DE SERVIÇO, promovida antes do resto (o cômodo pequeno colado na cozinha troca a receita de quarto
+		// pela dela, com o sorteio da parte 3; os outros cômodos não andam)
+		InterioresDaCasa.areasDeServico(p, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1653,6 +1675,25 @@ public final class Interiores {
 				salas[k].salaSaqueada();
 			}
 		}
+		Cena qual = cena >= 0 ? Cena.SALA_SAQUEADA : null;
+		// a parte 3 (a 1D): as cenas novas, só sem a sala saqueada (no máximo uma por prédio; a sala saqueada não muda)
+		if (cena < 0) {
+			for (int k = 0; k < n && qual == null; k++) {
+				Cena c3 = salas[k] == null ? null : cenaDaParteTres(semente, comodos.get(k), salas[k]);
+				if (c3 != null) {
+					qual = c3;
+					cena = k;
+				}
+			}
+		}
+		for (int k = 0; k < n; k++) {
+			if (salas[k] != null) {
+				salas[k].completar();
+			}
+		}
+		// a parte 3 (a 1D): o pós-passe dela, depois de tudo, com o sorteio próprio (SAL_PARTE_3): os estados aberto e quebrado, as variantes, os
+		// novos, o berço, o carrinho do terminal e a cena nova
+		parteTres(p, comodos, salas, qual, cena);
 		List<Movel> moveis = new ArrayList<>();
 		List<Emprestado> emprestados = new ArrayList<>();
 		Ambiente[] fim = base.clone();
@@ -1661,13 +1702,114 @@ public final class Interiores {
 				moveis.addAll(porComodo.get(k));
 				continue;
 			}
-			salas[k].completar();
 			salas[k].saida(moveis, emprestados);
 			fim[k] = salas[k].ambiente;
 		}
-		return new Mobiliado(moveis, emprestados, java.util.Collections.unmodifiableList(java.util.Arrays.asList(fim)),
-				cena >= 0 ? Cena.SALA_SAQUEADA : null, cena);
+		return new Mobiliado(moveis, emprestados, java.util.Collections.unmodifiableList(java.util.Arrays.asList(fim)), qual, cena);
 	}
+
+	// ===================================================================================== a PARTE 3 (a decoração parte 3, a frente 1D, 18/10/2026)
+	// O pedido do dono (17/10/2026, "Os cortes da variação e a decoração parte 3"; 18/10/2026, "Sem restrições inventadas"): o aeroporto por
+	// dentro, o mercado quebrado e saqueado, os estados aberto e quebrado, as pendências da parte 2 e o berço. O plano: o plano-onda1 §4.5. Tudo
+	// depois do pós-passe da parte 2, com o sorteio próprio de cada cômodo (SAL_PARTE_3): as receitas e a sala saqueada não mudam (a digital do
+	// InterioresTest); a área de serviço é promovida antes (InterioresDaCasa.areasDeServico). Os números são proposta do agente.
+
+	/** O sal do pós-passe da parte 3 (o plano-onda1 §2.4): as variantes, os estados aberto e quebrado, os novos, o berço (um sorteio por cômodo). */
+	public static final long SAL_PARTE_3 = 0xDEC0_3A00_0000_3001L;
+	/** As chaves das cenas novas no SAL_CENAS (o plano-onda1 §2.4; a sala saqueada não muda). */
+	static final long CHAVE_TETO_CAIDO = 0xD3C0_0001L;
+	static final long CHAVE_ULTIMA_RODADA = 0xD3C0_0002L;
+	static final long CHAVE_MERCADO_SAQUEADO = 0xD3C0_0003L;
+	/** A chance do MERCADO SAQUEADO por salão de mercado de 25 células ou mais (a lista: 3% dos mercados; ~4,5 mercados por caminhada). */
+	public static final double MERCADO_SAQUEADO = 0.03;
+	/** A chance da ÚLTIMA RODADA por bar de 8 ou mais com mesa de bar (a lista: 5% dos bares; ~5 bares por caminhada). */
+	public static final double ULTIMA_RODADA = 0.05;
+	/**
+	 * A chance do TETO CAÍDO por cômodo de 6 ou mais com 2 células de buraco no teto ou mais (a lista: "metade dos buracos", com λ ≤ 0,5 por
+	 * caminhada de 10 km). ⛑ 18/10/2026, a medida (InterioresTest.asCenasNovasFicamRaras): o buraco não é raro, ~20% dos cômodos o têm; com
+	 * 3% saíam ~4 por caminhada (os ~830 cômodos mobiliados a até 64 do estudo da repetição); a "metade dos buracos" daria ~80. A chance da sala
+	 * saqueada, 0,25%, dá λ ≈ 0,4: o teto caído fica raro, e não em metade dos buracos (o dono decide pelas fotos).
+	 */
+	public static final double TETO_CAIDO = 0.0025;
+	/** O ABERTO (os que abrem, fora do tombado): de 25% (o prédio inteiro) a 40% (o destruído). */
+	static final double ABERTO_MIN = 0.25;
+	static final double ABERTO_MAX = 0.40;
+	/** O QUEBRADO (os que quebram, fora do tombado): de 5% (o prédio inteiro) a 15% (o destruído), como o tombado. */
+	static final double QUEBRADO_MIN = 0.05;
+	static final double QUEBRADO_MAX = 0.15;
+
+	/** O sorteio da parte 3 do cômodo (o SAL_PARTE_3 com a chave dele). */
+	static SplittableRandom sorteioDaParteTres(long semente, Comodo c) {
+		return new SplittableRandom(Povoados.mistura(semente ^ SAL_PARTE_3 ^ chaveDoComodo(c) * 0x9E3779B97F4A7C15L));
+	}
+
+	/** O dado de uma cena nova num cômodo (o SAL_CENAS de hoje com a chave da cena: os dados da sala saqueada não mudam). */
+	static double dadoDaCena(long semente, long chave, Comodo c) {
+		return dado(semente, SAL_CENAS, chave ^ chaveDoComodo(c) * 0x2545_F491_4F6C_DD1DL);
+	}
+
+	/** Quantas células de BURACO no teto o cômodo tem (o teto 0: a célula que o Comodos aceita sem teto em cima). */
+	static int buracos(Comodo c) {
+		int n = 0;
+		for (int i : c.celulas) {
+			n += c.teto[i] == 0 ? 1 : 0;
+		}
+		return n;
+	}
+
+	/**
+	 * A CENA NOVA do cômodo, ou null (a parte 3; no máximo uma por prédio, e só sem a sala saqueada): o mercado saqueado no salão do mercado, a
+	 * última rodada no bar com as mesas, o teto caído no cômodo com o buraco no teto. Conta pura (o dado de cada cena).
+	 */
+	static Cena cenaDaParteTres(long semente, Comodo c, Sala s) {
+		int n = c.tamanho();
+		if (s.ambiente == Ambiente.MERCADO && n >= 25 && dadoDaCena(semente, CHAVE_MERCADO_SAQUEADO, c) < MERCADO_SAQUEADO) {
+			return Cena.MERCADO_SAQUEADO;
+		}
+		if (s.ambiente == Ambiente.BAR && n >= 8 && !s.onde(Mobilia.MESA_DE_BAR).isEmpty() && dadoDaCena(semente, CHAVE_ULTIMA_RODADA, c) < ULTIMA_RODADA) {
+			return Cena.ULTIMA_RODADA;
+		}
+		if (s.ambiente != Ambiente.NENHUM && n >= 6 && buracos(c) >= 2 && dadoDaCena(semente, CHAVE_TETO_CAIDO, c) < TETO_CAIDO) {
+			return Cena.TETO_CAIDO;
+		}
+		return null;
+	}
+
+	/**
+	 * O PÓS-PASSE DA PARTE 3 do prédio (depois do completar da parte 2 de todos os cômodos): em cada cômodo, com o Arranjo do sorteio dele, a
+	 * cena nova (se é a dele), os estados aberto e quebrado, os novos dos públicos e do comércio (InterioresDoComercio) e da casa
+	 * (InterioresDaCasa); depois, o berço de cada casa e o carrinho de bebê do terminal.
+	 */
+	static void parteTres(Predio p, List<Comodo> comodos, Sala[] salas, Cena cena, int comodoDaCena) {
+		long semente = p.semente();
+		Arranjo[] tres = new Arranjo[salas.length];
+		for (int k = 0; k < salas.length; k++) {
+			Sala s = salas[k];
+			if (s == null || s.ambiente == Ambiente.NENHUM) {
+				continue;
+			}
+			tres[k] = new Arranjo(s.a, sorteioDaParteTres(semente, comodos.get(k)));
+			Cena aqui = k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null;
+			if (aqui == Cena.MERCADO_SAQUEADO) {
+				InterioresDoComercio.mercadoSaqueado(s, tres[k]);
+			} else if (aqui == Cena.ULTIMA_RODADA) {
+				InterioresDoComercio.ultimaRodada(s, tres[k]);
+			} else if (aqui == Cena.TETO_CAIDO) {
+				s.tetoCaido(tres[k]);
+			}
+			s.estadosDaParteTres(tres[k]);
+			if (aqui == Cena.ULTIMA_RODADA) {
+				// a revisão da 1D (18/10/2026): as garrafas em TODAS as mesas da cena (a mesa de bar quebrada, a manca, não tem as garrafas)
+				InterioresDoComercio.mesasDePe(s);
+			}
+			InterioresDoComercio.parteTres(s, tres[k], aqui);
+			InterioresDaCasa.parteTres(s, tres[k]);
+			InterioresDoAeroporto.parteTres(s, tres[k]);
+		}
+		InterioresDaCasa.bercos(p, comodos, salas, tres);
+		InterioresDoAeroporto.carrinhoDeBebe(p, comodos, salas, tres);
+	}
+
 
 	/** Um cômodo no pós-passe: o Arranjo com os móveis das receitas, os de parede, as células dos emprestados e o que o pós-passe pôs. */
 	static final class Sala {
@@ -1717,11 +1859,11 @@ public final class Interiores {
 			}
 		}
 
-		private boolean de(int i, Mobilia m) {
+		boolean de(int i, Mobilia m) {
 			return this.a.ocupa[i] == m && !this.emprestada[i];
 		}
 
-		private List<Integer> onde(Mobilia m) {
+		List<Integer> onde(Mobilia m) {
 			List<Integer> lista = new ArrayList<>();
 			for (int i : this.c.celulas) {
 				if (this.de(i, m)) {
@@ -1732,7 +1874,7 @@ public final class Interiores {
 		}
 
 		/** Troca o móvel da célula por outro, no mesmo lugar e no mesmo rumo (o estado sorteado de novo, sem tombar fora da cena). */
-		private void trocar(int i, Mobilia m) {
+		void trocar(int i, Mobilia m) {
 			this.a.ocupa[i] = m;
 			this.a.variante[i] = 0;
 			Mobilia.Estado e = this.a.sortear(m);
@@ -2231,7 +2373,7 @@ public final class Interiores {
 		 * de 1 bloco; com 'soBaixo' (o que desce até o pé do bloco de cima: o extintor, o espelho, o pano do varal), nem o que passa um pouco
 		 * (o monitor, a caixa registradora, a torneira: Mobilia.passaDoBloco). O relógio fica no alto do bloco e aceita esses.
 		 */
-		private boolean livreEmCima(int x, int z, boolean soBaixo) {
+		boolean livreEmCima(int x, int z, boolean soBaixo) {
 			int i = z * this.w + x;
 			Mobilia m = this.emprestada[i] ? null : this.a.ocupa[i];
 			return !this.naParede[i] && !this.v.em(x, this.c.y + 1, z).solida() && (m == null || m.altura <= 16 && !m.precisaDoDeCima()
@@ -2239,7 +2381,7 @@ public final class Interiores {
 		}
 
 		/** A parede de verdade no bloco de cima do piso, do lado dado da célula (a janela começa no bloco de cima em muitas paredes). */
-		private boolean paredeEmCima(int x, int z, int lado) {
+		boolean paredeEmCima(int x, int z, int lado) {
 			return Comodos.encostavel(this.v.em(x + Comodos.DX[lado], this.c.y + 1, z + Comodos.DZ[lado]));
 		}
 
@@ -2329,6 +2471,115 @@ public final class Interiores {
 			}
 		}
 
+		/**
+		 * Os ESTADOS da parte 3 (a 1D): o ABERTO nos que abrem (de 25 a 40%, pelo estado do prédio; o espelho do banheiro também) e o QUEBRADO
+		 * nos que quebram (de 5 a 15%; a cama nas duas metades); nunca no tombado. Os guardados do loot (o Guardados) ficam fechados: não são
+		 * do cômodo.
+		 */
+		void estadosDaParteTres(Arranjo tres) {
+			SplittableRandom r = tres.r;
+			double e = this.a.estadoDoPredio;
+			double aberto = ABERTO_MIN + (ABERTO_MAX - ABERTO_MIN) * (1 - e);
+			double quebrado = QUEBRADO_MIN + (QUEBRADO_MAX - QUEBRADO_MIN) * (1 - e);
+			for (int i : this.c.celulas) {
+				Mobilia m = this.emprestada[i] ? null : this.a.ocupa[i];
+				if (m == null || this.a.pes[i] || this.a.estado[i] == Mobilia.Estado.TOMBADO || this.a.estado[i] == Mobilia.Estado.ABERTO
+						|| this.a.estado[i] == Mobilia.Estado.QUEBRADO) {
+					continue;
+				}
+				if (m.abre() && r.nextDouble() < aberto) {
+					this.a.estado[i] = Mobilia.Estado.ABERTO;
+				} else if (m.quebra() && r.nextDouble() < quebrado) {
+					this.a.estado[i] = Mobilia.Estado.QUEBRADO;
+					if (m.duplo()) {
+						int px = i % this.w + Comodos.DX[this.a.rumo[i]];
+						int pz = i / this.w + Comodos.DZ[this.a.rumo[i]];
+						int j = pz * this.w + px;
+						if (this.c.contem(px, pz) && this.a.ocupa[j] == m && this.a.pes[j]) {
+							this.a.estado[j] = Mobilia.Estado.QUEBRADO;
+						}
+					}
+				}
+			}
+			for (int k = 0; k < this.deParede.size(); k++) {
+				Movel m = this.deParede.get(k);
+				if (m.mobilia().abre() && m.estado() != Mobilia.Estado.TOMBADO && r.nextDouble() < aberto) {
+					this.deParede.set(k, new Movel(m.x(), m.y(), m.z(), m.mobilia(), m.rumo(), Mobilia.Estado.ABERTO, m.pes(), m.variante()));
+				}
+			}
+		}
+
+		/**
+		 * O de parede da parte 3 (a TV no suporte) numa parede qualquer do cômodo, no bloco de cima do piso, com a variante dada: a parede de
+		 * verdade atrás e o bloco de cima livre (como o naParede da parte 2), com o sorteio da parte 3. Devolve se pôs.
+		 */
+		boolean naParedeDaParteTres(Mobilia m, Arranjo tres, int variante) {
+			List<int[]> lista = new ArrayList<>();
+			for (int i : this.c.celulas) {
+				for (int k = 0; k < 4; k++) {
+					if ((this.c.paredes[i] & (1 << k)) != 0) {
+						lista.add(new int[] {i, (k + 2) & 3});
+					}
+				}
+			}
+			for (int t = 0; t < 10 && !lista.isEmpty(); t++) {
+				int[] e = lista.get(tres.r.nextInt(lista.size()));
+				int i = e[0];
+				int x = i % this.w;
+				int z = i / this.w;
+				if (this.c.reservada[i] || !this.livreEmCima(x, z, true) || !this.paredeEmCima(x, z, (e[1] + 2) & 3)) {
+					continue;
+				}
+				this.naParede[i] = true;
+				this.deParede.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y, this.p.z0() + z, m, e[1], tres.sortear(m), false, variante));
+				return true;
+			}
+			return false;
+		}
+
+		/**
+		 * O TETO CAÍDO (a cena rara da parte 3): debaixo do buraco do teto, o entulho (em 60% das células do buraco, onde a densidade e o caminho
+		 * deixam) e o lixo espalhado; os móveis a até 2 do buraco tombados (65% dos que tombam), quebrados (50% dos que quebram) ou gastos.
+		 */
+		void tetoCaido(Arranjo tres) {
+			SplittableRandom r = tres.r;
+			List<Integer> buraco = new ArrayList<>();
+			for (int i : this.c.celulas) {
+				if (this.c.teto[i] == 0) {
+					buraco.add(i);
+				}
+			}
+			for (int i : this.c.celulas) {
+				Mobilia m = this.emprestada[i] ? null : this.a.ocupa[i];
+				if (m == null || m.duplo()) {
+					continue;
+				}
+				boolean perto = false;
+				for (int b : buraco) {
+					perto |= Math.max(Math.abs(b % this.w - i % this.w), Math.abs(b / this.w - i / this.w)) <= 2;
+				}
+				if (!perto) {
+					continue;
+				}
+				if (m.tomba && r.nextDouble() < 0.65) {
+					this.a.estado[i] = Mobilia.Estado.TOMBADO;
+				} else if (m.quebra() && r.nextDouble() < 0.5) {
+					this.a.estado[i] = Mobilia.Estado.QUEBRADO;
+				} else if (this.a.estado[i] == Mobilia.Estado.INTEIRO) {
+					this.a.estado[i] = Mobilia.Estado.GASTO;
+				}
+			}
+			for (int b : buraco) {
+				double u = r.nextDouble();
+				if (u < 0.6) {
+					tres.por(b % this.w, b / this.w, Mobilia.ENTULHO_SOLTO, r.nextInt(4));
+				} else if (u < 0.9) {
+					tres.por(b % this.w, b / this.w, Mobilia.LIXO_ESPALHADO, r.nextInt(4));
+				}
+			}
+		}
+
+
 		/** Os móveis do cômodo (os do chão na ordem das células, depois os de parede) e os emprestados. */
 		void saida(List<Movel> moveis, List<Emprestado> fora) {
 			for (int i : this.c.celulas) {
@@ -2409,6 +2660,33 @@ public final class Interiores {
 			this.x1 = ax1;
 			this.z0 = az0;
 			this.z1 = az1;
+		}
+
+		/**
+		 * O MESMO arranjo (as mesmas células, os mesmos móveis e a mesma conta da densidade) com OUTRO sorteio: o pós-passe da parte 3 (a 1D,
+		 * 18/10/2026; o SAL_PARTE_3), sem andar o sorteio da parte 2 do cômodo. Os vetores são os mesmos: o que este põe, a Sala devolve.
+		 */
+		Arranjo(Arranjo de, SplittableRandom r) {
+			this.c = de.c;
+			this.w = de.w;
+			this.r = r;
+			this.estadoDoPredio = de.estadoDoPredio;
+			this.saqueada = de.saqueada;
+			this.frente = de.frente;
+			this.ocupa = de.ocupa;
+			this.rumo = de.rumo;
+			this.estado = de.estado;
+			this.pes = de.pes;
+			this.variante = de.variante;
+			this.alvo = de.alvo;
+			this.x0 = de.x0;
+			this.x1 = de.x1;
+			this.z0 = de.z0;
+			this.z1 = de.z1;
+			this.postos = de.postos;
+			this.mundoX = de.mundoX;
+			this.mundoZ = de.mundoZ;
+			this.semDuplo = de.semDuplo;
 		}
 
 		/** A fração do piso que os móveis podem cobrir: de 15% (o prédio destruído) a 40% (o inteiro). */

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/produtos_no_chao_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_caixinha_gasto",
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto",
+    "d3d_filme": "devilsden_decoracao:block/d3d_filme_gasto"
+  }
+}

@@ -44,6 +44,36 @@
     "estado=tombado,facing=west": {
       "model": "devilsden_decoracao:block/secador_de_cabelo_tombado",
       "y": 270
+    },
+    "estado=aberto,facing=north": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo"
+    },
+    "estado=aberto,facing=east": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo",
+      "y": 90
+    },
+    "estado=aberto,facing=south": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo",
+      "y": 180
+    },
+    "estado=aberto,facing=west": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo",
+      "y": 270
+    },
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo_gasto"
+    },
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_decoracao:block/secador_de_cabelo_gasto",
+      "y": 270
     }
   }
 }

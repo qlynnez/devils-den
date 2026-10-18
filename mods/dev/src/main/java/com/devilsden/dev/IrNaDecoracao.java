@@ -62,7 +62,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete e,
  * da 4ª leva (16/10/2026), oficina, lavanderia, cabeleireiro, deposito, escritorio_da_industria e, da parte 2 (17/10/2026), diretoria (a sala
  * do chefe, que só o pós-passe sabe: o ambiente final do Interiores.mobiliado) e sala_saqueada (o cômodo da cena rara; o índice conta os
- * prédios com a cena, e a busca vai a 8.000 blocos). A câmera fica no canto do cômodo mais longe do meio dele
+ * prédios com a cena, e a busca vai a 8.000 blocos) e, da parte 3 (a 1D, 18/10/2026), saguao, espera, restituicao, revista, hangar e
+ * area_de_servico (o ambiente final: a área de serviço só o pós-passe sabe) e as cenas novas teto_caido, ultima_rodada e mercado_saqueado (também
+ * por /dd decoracao cena NOME INDICE); /dd decoracao vitrine parte3 põe os 10 móveis da 1D nos três estados, o aberto e o quebrado de cada um
+ * que os tem (com o inteiro do lado) e as variantes da 1D. A câmera fica no canto do cômodo mais longe do meio dele
  * (numa célula sem móvel), na altura dos olhos, olhando para o meio; na praça, 6 acima, olhando para baixo. O chat e o log dizem o prédio,
  * o andar e os móveis do cômodo. ⚠ A vitrine escreve no mundo de teste.
  */
@@ -83,7 +86,13 @@ final class IrNaDecoracao {
 								.then(Commands.argument("nome", StringArgumentType.word())
 										.executes(IrNaDecoracao::contar))))
 				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine)
-						.then(Commands.literal("parte2").executes(IrNaDecoracao::vitrineDaParte2)))
+						.then(Commands.literal("parte2").executes(IrNaDecoracao::vitrineDaParte2))
+						.then(Commands.literal("parte3").executes(IrNaDecoracao::vitrineDaParte3)))
+				// a parte 3 (a 1D, 18/10/2026): a câmera no cômodo da cena (teto_caido, ultima_rodada, mercado_saqueado; e a sala_saqueada)
+				.then(Commands.literal("cena")
+						.then(Commands.argument("ambiente", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+										.executes(IrNaDecoracao::ir))))
 				.then(Commands.literal("lixo")
 						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
 								.executes(IrNaDecoracao::lixo)))
@@ -170,13 +179,20 @@ final class IrNaDecoracao {
 		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
 		Ambiente alvo;
 		String nome = StringArgumentType.getString(ctx, "ambiente").toUpperCase(Locale.ROOT);
-		// a cena rara da parte 2 (17/10/2026): o cômodo da sala saqueada (o ambiente dele é o de antes: o escritório, a delegacia...)
-		boolean cena = nome.equals("SALA_SAQUEADA");
+		// a cena rara da parte 2 (17/10/2026): o cômodo da sala saqueada (o ambiente dele é o de antes: o escritório, a delegacia...); da parte 3
+		// (a 1D, 18/10/2026), as cenas novas pelo nome (teto_caido, ultima_rodada, mercado_saqueado)
+		Interiores.Cena qualCena = null;
+		for (Interiores.Cena c : Interiores.Cena.values()) {
+			if (c.name().equals(nome)) {
+				qualCena = c;
+			}
+		}
+		boolean cena = qualCena != null;
 		try {
 			alvo = cena ? null : Ambiente.valueOf(nome);
 		} catch (IllegalArgumentException e) {
 			ctx.getSource().sendFailure(Component.literal("[dd] ambiente desconhecido: " + java.util.Arrays.toString(Ambiente.values())
-					+ " ou sala_saqueada"));
+					+ " ou uma cena: " + java.util.Arrays.toString(Interiores.Cena.values())));
 			return 0;
 		}
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
@@ -210,7 +226,7 @@ final class IrNaDecoracao {
 				Comodos.Comodo melhor = null;
 				int mais = 0;
 				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
-				if (cena && mobiliado.cena() == null) {
+				if (cena && mobiliado.cena() != qualCena) {
 					continue;
 				}
 				for (int k = 0; k < comodos.size(); k++) {
@@ -236,10 +252,11 @@ final class IrNaDecoracao {
 				if (achados++ < indice) {
 					continue;
 				}
-				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? "sala_saqueada" : null, indice, foco);
+				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? qualCena.name().toLowerCase(Locale.ROOT) : null,
+						indice, foco);
 			}
 		}
-		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + (cena ? "a sala saqueada" : alvo)
+		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + (cena ? qualCena : alvo)
 				+ (foco == null ? "" : " e " + foco.id()) + " mobiliado a até 8000 blocos"));
 		return 0;
 	}
@@ -518,6 +535,90 @@ final class IrNaDecoracao {
 		jogador.teleportTo(level, x0 + 10.5, y + 6, z0 - 5, 0, 38);
 		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine parte2: " + novos.length
 				+ " móveis novos nos 3 estados, as variantes e os emprestados"), false);
+		return 1;
+	}
+
+	/**
+	 * A VITRINE DA PARTE 3 (a 1D, 18/10/2026), de perto: os 10 móveis novos da 1D nos três estados (a TV no suporte no bloco de cima do piso,
+	 * com a parede atrás); o ABERTO e o QUEBRADO de cada móvel que os tem, com o inteiro do lado (a cama, as duas metades); as variantes dos
+	 * móveis da 1D (a gôndola, as prateleiras, os caixas, o check-in, o assento, as caídas, os produtos, o berço, a TV, o colchão).
+	 */
+	private static int vitrineDaParte3(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		int x0 = jogador.getBlockX() - 12;
+		int y = jogador.getBlockY();
+		int z0 = jogador.getBlockZ() + 4;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int x = x0 - 1; x <= x0 + 25; x++) {
+			for (int z = z0 - 1; z <= z0 + 47; z++) {
+				level.setBlock(pos.set(x, y - 1, z), Blocks.GRAY_CONCRETE.defaultBlockState(), 2);
+				for (int dy = 0; dy < 4; dy++) {
+					level.setBlock(pos.set(x, y + dy, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+			}
+		}
+		Mobilia[] novos = {Mobilia.BUFFET, Mobilia.MACA, Mobilia.TV_NO_SUPORTE, Mobilia.COLCHAO_NO_CHAO, Mobilia.TANQUE_DE_LAVAR,
+				Mobilia.BALCAO_DE_CHECK_IN, Mobilia.ASSENTO_DE_EMBARQUE, Mobilia.PRATELEIRAS_CAIDAS, Mobilia.PRODUTOS_NO_CHAO, Mobilia.BERCO};
+		for (int i = 0; i < novos.length; i++) {
+			for (int e = 0; e < 3; e++) {
+				int x = x0 + i * 2;
+				int z = z0 + e * 2;
+				BlockState s = BlocosDaDecoracao.bloco(novos[i]).estado(0, Mobilia.Estado.values()[e]);
+				if (novos[i].naParede()) {
+					level.setBlock(pos.set(x, y + 1, z + 1), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+					level.setBlock(pos.set(x, y + 1, z), s, 2);
+				} else {
+					level.setBlock(pos.set(x, y, z), s, 2);
+				}
+			}
+		}
+		// o aberto e o quebrado (com o inteiro do lado): os de parede no bloco de cima, com a parede atrás; a cama, as duas metades
+		int k = 0;
+		for (Mobilia m : Mobilia.values()) {
+			if (!m.abre() && !m.quebra()) {
+				continue;
+			}
+			int x = x0 + (k % 12) * 2;
+			int z = z0 + 8 + (k / 12) * 6;
+			Mobilia.Estado novo = m.abre() ? Mobilia.Estado.ABERTO : Mobilia.Estado.QUEBRADO;
+			for (int e = 0; e < 2; e++) {
+				BlockState s = BlocosDaDecoracao.bloco(m).estado(0, e == 0 ? Mobilia.Estado.INTEIRO : novo);
+				int zz = z + e * 3;
+				if (m.naParede()) {
+					level.setBlock(pos.set(x, y + 1, zz + 1), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+					level.setBlock(pos.set(x, y + 1, zz), s, 2);
+				} else if (m.duplo()) {
+					level.setBlock(pos.set(x, y, zz + 1), s.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.CABECEIRA), 2);
+					level.setBlock(pos.set(x, y, zz), s.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
+				} else {
+					level.setBlock(pos.set(x, y, zz), s, 2);
+				}
+			}
+			k++;
+		}
+		// as variantes dos móveis da 1D (cada uma inteira, na fileira do móvel)
+		Mobilia[] comVariante = {Mobilia.GONDOLA, Mobilia.PRATELEIRA_DE_PAREDE, Mobilia.PRATELEIRA_DE_REMEDIOS, Mobilia.BALCAO_COM_CAIXA,
+				Mobilia.CAIXA_DE_MERCADO, Mobilia.BALCAO_DE_CHECK_IN, Mobilia.ASSENTO_DE_EMBARQUE, Mobilia.PRATELEIRAS_CAIDAS, Mobilia.PRODUTOS_NO_CHAO,
+				Mobilia.BERCO, Mobilia.TV_NO_SUPORTE, Mobilia.COLCHAO_NO_CHAO};
+		for (int linha = 0; linha < comVariante.length; linha++) {
+			Mobilia m = comVariante[linha];
+			for (int v = 0; v < m.variantes(); v++) {
+				int x = x0 + v * 2;
+				int z = z0 + 22 + linha * 2;
+				BlockState s = BlocosDaDecoracao.bloco(m).estado(0, Mobilia.Estado.INTEIRO, v);
+				if (m.naParede()) {
+					level.setBlock(pos.set(x, y + 1, z + 1), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+					level.setBlock(pos.set(x, y + 1, z), s, 2);
+				} else {
+					level.setBlock(pos.set(x, y, z), s, 2);
+				}
+			}
+		}
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, x0 + 11.5, y + 7, z0 - 6, 0, 40);
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine parte3: os 10 da 1D nos 3 estados, o aberto e o quebrado, as variantes"), false);
 		return 1;
 	}
 

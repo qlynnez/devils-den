@@ -553,7 +553,8 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		if (!paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
 			return false;
 		}
-		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+		// a parte 3 (a 1D, 18/10/2026): o de parede com a variante (a TV no suporte: com a TV ou só o suporte)
+		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
 		return true;
 	}
 

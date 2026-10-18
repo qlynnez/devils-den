@@ -102,8 +102,8 @@ public enum Ambiente {
 	 */
 	DIRETORIA,
 	// ================================================================ a decoração parte 3, onda 1 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a lista §7.4)
-	// Os ambientes da onda, em blocos por frente. Nenhuma linha do POR_NOME muda aqui (a 1D troca a do TERMINAL, a do HANGAR e a da
-	// TORRE_DE_CONTROLE, com a prova): por enquanto nenhum cômodo os recebe.
+	// Os ambientes da onda, em blocos por frente. A 1D trocou as linhas do TERMINAL (o SAGUAO), do HANGAR e da TORRE_DE_CONTROLE (a sala de
+	// controle) no POR_NOME (18/10/2026; nenhum dos três está na amostra da digital das receitas: ela não muda).
 	// ---- o bloco da 1D (a decoração de dentro) ----
 	/** A ÁREA DE SERVIÇO (a pendência da parte 2): o tanque de lavar, a máquina, o varal e o cesto, colada na cozinha. */
 	AREA_DE_SERVICO,
@@ -135,11 +135,13 @@ public enum Ambiente {
 	 * Ruínas sem linha aqui (antes era o switch sem default que não compilava).
 	 */
 	static final Map<String, Ambiente> POR_NOME = Map.ofEntries(
-			Map.entry("TORRE", ESCRITORIO), Map.entry("TORRE_DE_CONTROLE", ESCRITORIO), Map.entry("ESTACAO", ESCRITORIO),
+			// a parte 3 (a 1D, 18/10/2026): a torre de controle é a sala de controle (os painéis, os quadros elétricos), não o escritório
+			Map.entry("TORRE", ESCRITORIO), Map.entry("TORRE_DE_CONTROLE", ESCRITORIO_DA_INDUSTRIA), Map.entry("ESTACAO", ESCRITORIO),
 			Map.entry("CONVENIENCIA", VENDINHA), Map.entry("POSTO", VENDINHA),
 			// a LOJA ganha a cara pelo sorteio (a vendinha, a roupa, o bar, o restaurante, a lanchonete)
 			Map.entry("LOJA", VENDINHA), Map.entry("MERCADO", MERCADO), Map.entry("FARMACIA", FARMACIA), Map.entry("HOSPITAL", RECEPCAO),
-			Map.entry("PARQUE", PRACA), Map.entry("PRACA", PRACA), Map.entry("SHOPPING", SHOPPING), Map.entry("TERMINAL", SHOPPING),
+			// a parte 3 (a 1D): o terminal deixa de ser o shopping (o saguão, a revista, a restituição e a espera: InterioresDoAeroporto)
+			Map.entry("PARQUE", PRACA), Map.entry("PRACA", PRACA), Map.entry("SHOPPING", SHOPPING), Map.entry("TERMINAL", SAGUAO),
 			Map.entry("ESCOLA", ESCOLA), Map.entry("IGREJA", IGREJA), Map.entry("CASA", SALA), Map.entry("SOBRADO", SALA), Map.entry("EDIFICIO", SALA),
 			// a 3ª leva: a delegacia e os bombeiros; o presídio do M4A3 (ainda não existe no main: liga pelo nome quando nascer)
 			Map.entry("DELEGACIA", DELEGACIA), Map.entry("BOMBEIROS", BOMBEIROS), Map.entry("PRESIDIO", CELA),
@@ -147,7 +149,8 @@ public enum Ambiente {
 			Map.entry("BANCO", AGENCIA), Map.entry("OFICINA", MECANICA), Map.entry("FEIRA", FEIRA),
 			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
 			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),
-			Map.entry("HANGAR", NENHUM), Map.entry("TANQUES", NENHUM), Map.entry("ARMAZEM", NENHUM), Map.entry("PATIO_DE_CARGA", NENHUM),
+			// a parte 3 (a 1D): o hangar ganha a oficina na parede (o ambiente HANGAR)
+			Map.entry("HANGAR", HANGAR), Map.entry("TANQUES", NENHUM), Map.entry("ARMAZEM", NENHUM), Map.entry("PATIO_DE_CARGA", NENHUM),
 			Map.entry("PORTICO", NENHUM), Map.entry("PLATAFORMA", NENHUM), Map.entry("ROTATORIA", NENHUM));
 
 	/** O ambiente de BASE do tipo do prédio (pelo nome; o tipo sem linha fica sem móvel, e o InterioresTest reprova). */

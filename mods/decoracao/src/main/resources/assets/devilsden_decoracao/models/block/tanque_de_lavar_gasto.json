@@ -1,7 +1,10 @@
 {
   "parent": "devilsden_decoracao:block/tanque_de_lavar",
   "textures": {
-    "particle": "devilsden_decoracao:block/d3d_provisorio_gasto",
-    "d3d_provisorio": "devilsden_decoracao:block/d3d_provisorio_gasto"
+    "particle": "devilsden_decoracao:block/concreto_gasto",
+    "concreto": "devilsden_decoracao:block/concreto_gasto",
+    "d3d_tanque": "devilsden_decoracao:block/d3d_tanque_gasto",
+    "concreto_escuro": "devilsden_decoracao:block/concreto_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
   }
 }

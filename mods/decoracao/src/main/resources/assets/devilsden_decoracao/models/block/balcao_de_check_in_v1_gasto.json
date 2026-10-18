@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_de_check_in_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_laminado_gasto",
+    "d3d_laminado": "devilsden_decoracao:block/d3d_laminado_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto"
+  }
+}

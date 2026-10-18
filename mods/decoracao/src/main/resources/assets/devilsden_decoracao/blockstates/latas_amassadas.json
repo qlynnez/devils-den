@@ -113,6 +113,82 @@
         "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
         "y": 270
       }
+    ],
+    "estado=aberto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas"
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b"
+      }
+    ],
+    "estado=aberto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 90
+      }
+    ],
+    "estado=aberto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 180
+      }
+    ],
+    "estado=aberto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b",
+        "y": 270
+      }
+    ],
+    "estado=quebrado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto"
+      }
+    ],
+    "estado=quebrado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 90
+      }
+    ],
+    "estado=quebrado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 180
+      }
+    ],
+    "estado=quebrado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/latas_amassadas_b_gasto",
+        "y": 270
+      }
     ]
   }
 }

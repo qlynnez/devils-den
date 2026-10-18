@@ -1,0 +1,205 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_caixinha",
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha",
+    "d3d_filme": "devilsden_decoracao:block/d3d_filme"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "south": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "east": {
+          "uv": [
+            4,
+            10,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "west": {
+          "uv": [
+            4,
+            10,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ],
+          "texture": "#d3d_caixinha"
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        0,
+        3.8
+      ],
+      "to": [
+        13.2,
+        6.2,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.8,
+            9.8,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "south": {
+          "uv": [
+            2.8,
+            9.8,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            9.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            9.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "up": {
+          "uv": [
+            2.8,
+            3.8,
+            13.2,
+            10.2
+          ],
+          "texture": "#d3d_filme"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        11.5
+      ],
+      "to": [
+        15,
+        2,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "south": {
+          "uv": [
+            9,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            14,
+            14.5,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            14,
+            14.5,
+            16.0
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "up": {
+          "uv": [
+            9,
+            11.5,
+            15,
+            14.5
+          ],
+          "texture": "#d3d_caixinha"
+        },
+        "down": {
+          "uv": [
+            9,
+            11.5,
+            15,
+            14.5
+          ],
+          "texture": "#d3d_caixinha"
+        }
+      }
+    }
+  ]
+}
