@@ -24,7 +24,10 @@ frentes) é o [[plano-onda1]]; a reserva da onda 1 está no código (o ramo `d3/
   3. a fase 0: o plano no código (o registro dos nomes, dos sais, dos canais, dos comandos e dos mundos; os contratos; as digitais e as provas;
      os ganchos da reserva) e a crítica;
   4. a reserva da onda 1, com o hash anotado aqui.
-- **A base da onda 1** (o hash da reserva): ainda não existe.
+- **A base da onda 1** (o hash da reserva): **`97ee1c7b`** (o ramo `d3/reserva`, 18/10/2026): os ids, os ambientes, os ganchos e os
+  contratos vazios ([[plano-onda1]] §5); o build inteiro pelo script de vaga compilou os 7 mods e passou 577 dos 578 testes com as digitais
+  de antes iguais; o 578º, o `QuedaNaMetropoleTest.oCusto` (um dos que afirmam tempo), falhou com a máquina carregada e passou sozinho. O
+  worktree de cada frente sai deste commit.
 
 ## A ordem de leitura
 
