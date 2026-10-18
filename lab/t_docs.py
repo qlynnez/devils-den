@@ -61,8 +61,10 @@ MCP_DIST = _arg("mcp", os.path.join(os.environ.get("APPDATA", ""), "npm", "node_
 #     modpack/       os mods do pack, dependencias e conflitos (pergunta n.1 do dono)
 #     lore/          o canon do universo — SOMENTE LEITURA para o agente
 #     design/        o que o dono PEDIU, capitulo por capitulo, e o roteiro (03/10/2026)
+#     video/         os videos para as redes: o documento de cada peca e onde fica o final (17/10/2026)
 PASTAS = [("arquitetura", "00-mapa"), ("aprendizados", "00-indice"),
-          ("modpack", "00-catalogo"), ("lore", "00-canone"), ("design", "00-capitulos")]
+          ("modpack", "00-catalogo"), ("lore", "00-canone"), ("design", "00-capitulos"),
+          ("video", "00-videos")]
 # ⚠ `design/` descreve o que AINDA VAI existir (ids como areia_queimada, antes do codigo). Cobrar
 # que esses trechos existam no codigo afundaria a taxa com falsos alarmes. Por isso o acervo fica
 # fora da conferencia de trechos (so' dela: links, portas e datas continuam valendo).
@@ -189,8 +191,11 @@ for pasta, porta in PASTAS:
 
 # ---------------------------------------------------------------------------------------------
 titulo("TESTE — o corpo de codigo (para as duas conferencias seguintes)")
+# ⚠ 18/10/2026 — o `.claude` guarda os worktrees das sessoes (copias inteiras do repositorio, ~148 mil
+# arquivos): varrido, o teste levava ~5 min e ~3,9 GB, e um trecho apagado do codigo ainda "existia"
+# na copia de outro ramo.
 FORA = {".git", "build", ".gradle", "run", "docs", "out", "bin", "__pycache__", "node_modules",
-        ".idea", ".obsidian"}
+        ".idea", ".obsidian", ".claude"}
 EXT_CODIGO = (".java", ".py", ".gradle", ".properties", ".json", ".mjs", ".bat")
 arquivos_codigo = {}
 for base, subs, arqs in os.walk(RAIZ):

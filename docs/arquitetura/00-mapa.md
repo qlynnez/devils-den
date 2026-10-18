@@ -142,4 +142,5 @@ Comece aqui:
 | modpack | "esse mod conflita? o que muda se adicionar X?" | [[../modpack/00-catalogo]] |
 | lore | "o que é o mundo do Devils Den?" (somente leitura) | [[../lore/00-canone]] |
 | design | "o que o dono pediu? o que falta? em que ordem?" | [[../design/00-capitulos]] |
+| video | "que vídeos já fizemos? onde está o vídeo final? como começo um vídeo novo?" (desde 17/10/2026) | [[../video/00-videos]] |
 | memória | "o que foi decidido, e por quê?" | `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\`, fora do projeto. Link como [[fabric-1-20-1]], sem pasta, é memória |

@@ -23,6 +23,7 @@ transcrição.
 | como o ambiente e os mods funcionam hoje | `docs/arquitetura/00-mapa.md` | "como eu compilo um mod?" |
 | a HISTÓRIA do universo (somente leitura) | `docs/lore/00-canone.md` | "isso combina com a lore?" |
 | o que o dono PEDIU, o que falta, a ORDEM dos marcos | `docs/design/00-capitulos.md` | "o que vem depois da atmosfera?" |
+| um VÍDEO para as redes: o que já foi feito, onde está o final, como pedir um novo | `docs/video/00-videos.md` | "faz um Reel da metrópole" |
 | o que foi decidido, e por quê | a memória: `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\` (fora do projeto; os `[[links]]` sem pasta nos documentos apontam para lá) | "por que Fabric e não NeoForge?" |
 | como REGISTRAR algo novo | a seção "Como adicionar conhecimento" abaixo | "aprendi algo, onde escrevo?" |
 
@@ -60,6 +61,7 @@ para o que você mesmo afirmou antes: se a medida desmentir, diga.
 | pedido novo do dono para o jogo (um capítulo, uma mecânica) | `docs/design/`, fiel ao que ele disse; ideia do agente marcada como proposta |
 | marco do roteiro concluído | a situação no `docs/design/02-roteiro-capitulo-1.md` e o "como funciona" em `docs/arquitetura/` |
 | script novo no `lab/` | a tabela de ferramentas em `docs/arquitetura/01-ambiente.md` |
+| pedido de vídeo novo, ou o andamento de um vídeo | o documento da peça em `docs/video/` (pedido, análise, plano, levantamento, registro), mais a linha no `00-videos.md`; o vídeo final em `docs/video/reels/` |
 
 Passos de toda escrita:
 1. **Procurar** antes: existe? Atualize. Está errado? Corrija.

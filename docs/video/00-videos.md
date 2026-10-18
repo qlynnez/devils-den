@@ -1,0 +1,64 @@
+---
+title: Vídeos — a porta de entrada
+atualizado: 18/10/2026
+cobre: os vídeos do Devils Den para as redes (Reels do Instagram; uma versão horizontal pode vir depois): o que já foi feito, onde fica cada arquivo e o fluxo de todo pedido novo
+---
+
+# Vídeos do Devils Den
+
+Comece aqui quando a pergunta for "que vídeos já fizemos?", "onde está o vídeo final?", "já
+tentamos esse efeito?" ou "como começo um vídeo novo?".
+
+> ⚑ **O fluxo de todo pedido de vídeo (o dono, 17/10/2026).** Antes de executar, um documento com
+> 1. o pedido, 2. a análise, 3. o plano e 4. o levantamento do material. Se faltar recurso, perguntar
+> antes de seguir. Se a máquina não der conta, avisar e decidir junto com o dono: mudar a ideia,
+> trazer o material que falta ou ir por outro caminho. E sempre a estimativa de tokens e de tempo
+> antes de começar ([[estimar-custo-antes]]). O pedido inteiro está em [[pedido-dos-videos]].
+
+> ⚑ **Esta frente só faz conteúdo.** A criação dos mods fica em outra sessão. Daqui só se LÊ o
+> jogo: os mundos salvos, as fotos, as texturas e os modelos. Nada do mod muda por causa de um vídeo.
+
+> ⚑ **Como fazer um vídeo novo: a receita do Reel 01**, passo a passo, com as ferramentas, os tempos medidos e o que deu errado:
+> [[01-como-fazemos-um-video]]. O dono aprovou o resultado em 18/10/2026 ("simplesmente incrível"); o que ele elogiou não muda sem
+> ele pedir ([[reel-01-bem-aceito]]). A narração vem do ElevenLabs, gerada pelo dono, e entra limpa ([[narracao-pelo-elevenlabs]]).
+
+## Os vídeos
+
+| peça | formato | estado | documento |
+|---|---|---|---|
+| Reel 01 — apresentação do Devils Den | vertical 1080 x 1920, 24 quadros/s, 39,8 s | aprovado pelo dono em 18/10/2026; a revisão 1 feita no mesmo dia: o brilho do símbolo sem o quadrado e a voz do ElevenLabs, limpa (o mp4 com e sem a música em `reels/reel-01-devils-den/`) | [[reel-01-devils-den]] |
+
+## Onde ficam as coisas
+
+| o quê | onde | no Git? |
+|---|---|---|
+| os documentos de cada peça (o pedido, a análise, o plano, o material, o registro) | aqui, em `docs/video/` | sim |
+| o vídeo final de cada peça (e a versão sem música) | `docs/video/reels/<peça>/` | não: os vídeos ficam só no OneDrive |
+| o material bruto pequeno (a narração gravada, a arte do título, o mapa da música, quadros de referência) | `docs/video/material-bruto/<peça>/` | as imagens sim; áudio e vídeo não |
+| o que é gerado e pesado (os quadros do render, o .blend de trabalho, as malhas do mundo, a narração crua, o venv da voz) | `C:\Users\pedro\.devilsden-build-video\video\` | não: fora do OneDrive, como o build ([[../aprendizados/gerado-fora-do-onedrive]]) |
+| as fotos do jogo que servem de referência | `docs/design/fotos/` (as do desenvolvimento) e `C:\Users\pedro\.devilsden-build-video\run\screenshots*\` (as da instância do vídeo) | as do desenvolvimento sim |
+| a instância do jogo do vídeo: a cópia fixa do código, a compilação, o jogo de teste e os mundos dele | `C:\Users\pedro\.devilsden-build-video\` | não |
+
+> ⚑ **As duas instâncias do jogo (combinado com a sessão "Modpack Dev", 17/10/2026).** A frente de vídeo só usa a pasta
+> `C:\Users\pedro\.devilsden-build-video`. A `C:\Users\pedro\.devilsden-build` (e as `-var-*`) são do desenvolvimento: nada
+> se lê nem se escreve lá (os saves teste_* de lá são apagados antes de cada rodada; um mundo de lá só entra COPIADO). A única
+> exceção é o sinal de jogo aberto: enquanto o jogo do vídeo roda, existe a pasta
+> `C:\Users\pedro\.devilsden-build\vagas\cliente-video` (o do desenvolvimento cria a `cliente-modpack`); antes de abrir o jogo,
+> confira a do outro. O código vem de uma cópia fixa (git archive de um commit estável que a sessão do modpack indica), nunca
+> do checkout principal, que recebe merges o dia todo.
+
+Cada subpasta tem um `LEIA.md` dizendo o que guarda.
+
+## O que vale para todo vídeo
+
+- **O que aparece do mundo do jogo sai do próprio jogo**: do mundo salvo, bloco a bloco, sem
+  inventar cenário. O que for cena de fora do jogo (a introdução do Reel 01) fica dito no documento
+  da peça.
+- **O @ do dono aparece fixo** o vídeo inteiro: `@qlynnez_was_taken` (a autoria é dele).
+- **A arte nova é nossa**: nada copiado da Mojang nem de outro jogo; referência é inspiração
+  ([[arte-texturas-e-modelos]]).
+- **A lore manda no tom** e não muda por causa do vídeo ([[../lore/00-canone]]).
+- **Os textos ficam fora das bordas que o Instagram cobre**: o topo (~250 px) e a base (~400 px)
+  têm os botões e a legenda do aplicativo, e a lateral direita tem os ícones.
+
+Vizinhos: [[../design/00-capitulos]] · [[../arquitetura/00-mapa]] · [[../lore/00-canone]]   Origem: [[pedido-dos-videos]]

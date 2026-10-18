@@ -35,3 +35,20 @@ desktop.ini
 
 # Chaves e segredos (nunca no Git)
 *.env
+
+# Vídeos (docs/video/, 17/10/2026): os documentos e as imagens pequenas entram no Git; o áudio, o
+# vídeo e o .blend ficam só no OneDrive (pesados). Os quadros do render nem passam por aqui: vão
+# para C:\Users\pedro\.devilsden-build-video\video\ (a pasta da instância do vídeo).
+docs/video/**/*.mp4
+docs/video/**/*.mov
+docs/video/**/*.webm
+docs/video/**/*.wav
+docs/video/**/*.mp3
+docs/video/**/*.ogg
+docs/video/**/*.blend
+docs/video/**/*.blend1
+
+# As sessões do Claude Code (18/10/2026): os worktrees de cada sessão (cópias inteiras do
+# repositório) e as configurações locais não entram no Git.
+.claude/worktrees/
+.claude/settings.local.json
