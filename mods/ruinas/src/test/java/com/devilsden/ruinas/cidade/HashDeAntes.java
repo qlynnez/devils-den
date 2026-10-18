@@ -187,12 +187,14 @@ public final class HashDeAntes {
 	/**
 	 * O mesmo mundo 11 COM o M4A3 (o presídio fora das cidades e os bloqueios): a prova de que a planta da cidade sai igual. Sem o comércio
 	 * (16/10/2026: o banco, a oficina e a feira mudam as cidades de propósito; o limite deles tem as provas próprias, o ComercioNaCidadeTest).
+	 * Sem a parte 3 da frente 1R (18/10/2026: a vocação muda as vilas de propósito, e os desenhos das vilas com elas; o limite tem as provas
+	 * próprias: o PlantaDaVilaTest, o HidrantesTest, o PainelDeAnuncioTest e o PrediosDoAeroportoTest).
 	 */
 	public static Rodovias comOM4A3() {
-		return new Rodovias(povoados(MUNDO), RelevoDeMentira::chao, vulcoes(MUNDO), (x, z) -> PESOS).semComercio();
+		return new Rodovias(povoados(MUNDO), RelevoDeMentira::chao, vulcoes(MUNDO), (x, z) -> PESOS).semComercio().semParte3();
 	}
 
-	/** O mundo 11 do jogo, com tudo: o M4A3 e o comércio (16/10/2026; o ComercioNaCidadeTest compara com o comOM4A3). */
+	/** O mundo 11 do jogo, com tudo: o M4A3, o comércio (16/10/2026; o ComercioNaCidadeTest compara com o comOM4A3) e a parte 3 (18/10/2026). */
 	public static Rodovias comTudo() {
 		return new Rodovias(povoados(MUNDO), RelevoDeMentira::chao, vulcoes(MUNDO), (x, z) -> PESOS);
 	}

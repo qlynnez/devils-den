@@ -150,5 +150,11 @@
   "block.devilsden_ruinas.rachao": "Rip-Rap Stone",
   "block.devilsden_ruinas.volante_do_britador": "Crusher Flywheel",
   "block.devilsden_ruinas.trecho_de_correia": "Conveyor Belt Section",
-  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Low-Grade Iron Ore"
+  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Low-Grade Iron Ore",
+  "block.devilsden_ruinas.hidrante_de_coluna": "Fire Hydrant",
+  "block.devilsden_ruinas.orelhao": "Public Phone Booth",
+  "block.devilsden_ruinas.painel_de_anuncio": "Advertising Panel",
+  "block.devilsden_ruinas.numero_na_parede": "Painted Number",
+  "block.devilsden_ruinas.esteira_de_restituicao": "Baggage Carousel",
+  "block.devilsden_ruinas.mapa_do_metro": "Subway Line Map"
 }

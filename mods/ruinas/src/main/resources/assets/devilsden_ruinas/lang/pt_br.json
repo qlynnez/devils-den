@@ -150,5 +150,11 @@
   "block.devilsden_ruinas.rachao": "Rachão",
   "block.devilsden_ruinas.volante_do_britador": "Volante do Britador",
   "block.devilsden_ruinas.trecho_de_correia": "Trecho de Correia",
-  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Minério de Ferro Empobrecido"
+  "block.devilsden_ruinas.minerio_de_ferro_empobrecido": "Minério de Ferro Empobrecido",
+  "block.devilsden_ruinas.hidrante_de_coluna": "Hidrante de Coluna",
+  "block.devilsden_ruinas.orelhao": "Orelhão",
+  "block.devilsden_ruinas.painel_de_anuncio": "Painel de Anúncio",
+  "block.devilsden_ruinas.numero_na_parede": "Número na Parede",
+  "block.devilsden_ruinas.esteira_de_restituicao": "Esteira de Restituição",
+  "block.devilsden_ruinas.mapa_do_metro": "Mapa do Metrô"
 }

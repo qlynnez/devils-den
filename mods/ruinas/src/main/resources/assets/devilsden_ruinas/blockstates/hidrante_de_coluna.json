@@ -1,0 +1,454 @@
+{
+ "variants": {
+  "estado=0,facing=north,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_1"
+  },
+  "estado=0,facing=east,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_1",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_1",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_1",
+   "y": 270
+  },
+  "estado=0,facing=north,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_2"
+  },
+  "estado=0,facing=east,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_2",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_2",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_2",
+   "y": 270
+  },
+  "estado=0,facing=north,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_3"
+  },
+  "estado=0,facing=east,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_3",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_3",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_vermelho_3",
+   "y": 270
+  },
+  "estado=0,facing=north,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_1"
+  },
+  "estado=0,facing=east,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_1",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_1",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_1",
+   "y": 270
+  },
+  "estado=0,facing=north,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_2"
+  },
+  "estado=0,facing=east,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_2",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_2",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_2",
+   "y": 270
+  },
+  "estado=0,facing=north,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_3"
+  },
+  "estado=0,facing=east,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_3",
+   "y": 90
+  },
+  "estado=0,facing=south,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_3",
+   "y": 180
+  },
+  "estado=0,facing=west,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_0_prata_3",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_1"
+  },
+  "estado=1,facing=east,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_1",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_1",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_1",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_2"
+  },
+  "estado=1,facing=east,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_2",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_2",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_2",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_3"
+  },
+  "estado=1,facing=east,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_3",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_3",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_vermelho_3",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_1"
+  },
+  "estado=1,facing=east,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_1",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_1",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_1",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_2"
+  },
+  "estado=1,facing=east,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_2",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_2",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_2",
+   "y": 270
+  },
+  "estado=1,facing=north,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_3"
+  },
+  "estado=1,facing=east,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_3",
+   "y": 90
+  },
+  "estado=1,facing=south,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_3",
+   "y": 180
+  },
+  "estado=1,facing=west,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_1_prata_3",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_1"
+  },
+  "estado=2,facing=east,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_1",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_1",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_1",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_2"
+  },
+  "estado=2,facing=east,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_2",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_2",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_2",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_3"
+  },
+  "estado=2,facing=east,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_3",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_3",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_vermelho_3",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_1"
+  },
+  "estado=2,facing=east,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_1",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_1",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_1",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_2"
+  },
+  "estado=2,facing=east,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_2",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_2",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_2",
+   "y": 270
+  },
+  "estado=2,facing=north,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_3"
+  },
+  "estado=2,facing=east,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_3",
+   "y": 90
+  },
+  "estado=2,facing=south,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_3",
+   "y": 180
+  },
+  "estado=2,facing=west,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_2_prata_3",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_1"
+  },
+  "estado=3,facing=east,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_1",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_1",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_1",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_2"
+  },
+  "estado=3,facing=east,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_2",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_2",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_2",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_3"
+  },
+  "estado=3,facing=east,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_3",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_3",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_vermelho_3",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_1"
+  },
+  "estado=3,facing=east,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_1",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_1",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_1",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_2"
+  },
+  "estado=3,facing=east,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_2",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_2",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_2",
+   "y": 270
+  },
+  "estado=3,facing=north,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_3"
+  },
+  "estado=3,facing=east,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_3",
+   "y": 90
+  },
+  "estado=3,facing=south,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_3",
+   "y": 180
+  },
+  "estado=3,facing=west,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_3_prata_3",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_1"
+  },
+  "estado=4,facing=east,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_1",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_1",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=1,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_1",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_2"
+  },
+  "estado=4,facing=east,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_2",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_2",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=2,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_2",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_3"
+  },
+  "estado=4,facing=east,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_3",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_3",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=3,prata=false": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_vermelho_3",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_1"
+  },
+  "estado=4,facing=east,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_1",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_1",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=1,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_1",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_2"
+  },
+  "estado=4,facing=east,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_2",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_2",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=2,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_2",
+   "y": 270
+  },
+  "estado=4,facing=north,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_3"
+  },
+  "estado=4,facing=east,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_3",
+   "y": 90
+  },
+  "estado=4,facing=south,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_3",
+   "y": 180
+  },
+  "estado=4,facing=west,ferrugem=3,prata=true": {
+   "model": "devilsden_ruinas:block/hidrante_de_coluna_4_prata_3",
+   "y": 270
+  }
+ }
+}

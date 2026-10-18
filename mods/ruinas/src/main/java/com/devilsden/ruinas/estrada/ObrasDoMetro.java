@@ -162,6 +162,19 @@ public final class ObrasDoMetro {
 			case ENTULHO -> BlocosRuinas.ENTULHO.defaultBlockState();
 			case VERGALHAO -> eixo(BlocosRuinas.VERGALHAO, v);
 			case CHAPA -> BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState();
+			// a decoração parte 3 (a frente 1R, 18/10/2026): o painel de anúncio e a faixa do mapa na parede, o número pintado e o orelhão
+			case ANUNCIO -> com.devilsden.ruinas.BlocosDaRua.PAINEL_DE_ANUNCIO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 10 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.PECA, Math.min(5, v & 7)).setValue(com.devilsden.ruinas.BlocosDaRua.IMAGEM, Math.min(11, v >> 3 & 15))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_5, Math.min(4, v >> 7 & 7));
+			case MAPA -> com.devilsden.ruinas.BlocosDaRua.MAPA_DO_METRO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 10 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.COR, v & 3).setValue(com.devilsden.ruinas.BlocosDaRua.TRECHO, v >> 2 & 3)
+					.setValue(com.devilsden.ruinas.BlocosDaRua.MARCA, Math.min(4, v >> 4 & 7)).setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_5, Math.min(4, v >> 7 & 7));
+			case NUMERO -> com.devilsden.ruinas.BlocosDaRua.NUMERO_NA_PAREDE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 7 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.DIGITO, Math.min(9, v & 15)).setValue(com.devilsden.ruinas.BlocosDaRua.AMARELO, (v >> 4 & 1) == 1)
+					.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_3, Math.min(2, v >> 5 & 3));
+			case ORELHAO -> com.devilsden.ruinas.BlocosDaRua.ORELHAO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 6 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_7, Math.min(6, v & 7)).setValue(com.devilsden.ruinas.BlocosDaRua.COR, v >> 3 & 3)
+					.setValue(com.devilsden.ruinas.BlocosDaRua.CIMA, (v >> 5 & 1) == 1);
 		};
 	}
 

@@ -1,0 +1,206 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "saia": "devilsden_ruinas:block/rua_esteira_saia",
+  "placas": "devilsden_ruinas:block/rua_esteira_placas",
+  "curva": "devilsden_ruinas:block/rua_esteira_curva",
+  "vao": "devilsden_ruinas:block/rua_esteira_vao",
+  "mala": "devilsden_ruinas:block/rua_esteira_mala",
+  "borracha": "devilsden_ruinas:block/rua_esteira_borracha",
+  "particle": "devilsden_ruinas:block/rua_esteira_saia"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#saia"
+    },
+    "south": {
+     "texture": "#saia"
+    },
+    "east": {
+     "texture": "#saia"
+    },
+    "west": {
+     "texture": "#saia"
+    },
+    "up": {
+     "texture": "#saia"
+    },
+    "down": {
+     "texture": "#saia"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    7,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#saia"
+    },
+    "south": {
+     "texture": "#saia"
+    },
+    "east": {
+     "texture": "#saia"
+    },
+    "west": {
+     "texture": "#saia"
+    },
+    "up": {
+     "texture": "#saia"
+    },
+    "down": {
+     "texture": "#saia"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    7,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#saia"
+    },
+    "south": {
+     "texture": "#saia"
+    },
+    "east": {
+     "texture": "#saia"
+    },
+    "west": {
+     "texture": "#saia"
+    },
+    "up": {
+     "texture": "#saia"
+    },
+    "down": {
+     "texture": "#saia"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    7,
+    6
+   ],
+   "to": [
+    16,
+    9,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#curva"
+    },
+    "south": {
+     "texture": "#curva"
+    },
+    "east": {
+     "texture": "#curva"
+    },
+    "west": {
+     "texture": "#curva"
+    },
+    "up": {
+     "texture": "#curva"
+    },
+    "down": {
+     "texture": "#curva"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    7,
+    2
+   ],
+   "to": [
+    16,
+    9,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#curva"
+    },
+    "south": {
+     "texture": "#curva"
+    },
+    "east": {
+     "texture": "#curva"
+    },
+    "west": {
+     "texture": "#curva"
+    },
+    "up": {
+     "texture": "#curva"
+    },
+    "down": {
+     "texture": "#curva"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    7,
+    0
+   ],
+   "to": [
+    16,
+    9,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#curva"
+    },
+    "south": {
+     "texture": "#curva"
+    },
+    "east": {
+     "texture": "#curva"
+    },
+    "west": {
+     "texture": "#curva"
+    },
+    "up": {
+     "texture": "#curva"
+    },
+    "down": {
+     "texture": "#curva"
+    }
+   }
+  }
+ ]
+}
