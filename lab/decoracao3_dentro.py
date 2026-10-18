@@ -6,8 +6,9 @@ quebrados: as mesas mancas, a cadeira desmontada, o sofá afundado, a TV estoura
 vidro estourado, as camas de estrado partido) e as texturas dela, que o lab/gera_texturas_decoracao.py junta ao MATERIAIS (materiais). Os
 materiais da família levam o prefixo "d3d_". Só a 1D mexe aqui.
 
-As convenções são as do gerador: a frente no norte (z = 0), o encostado com as costas em z = 16, as medidas em px; nada de letra nem de
-marca (as latas, as caixinhas e os pacotes só com as faixas de cor), nada aceso, sem água. O desenho do armário de armas aberto é da 1F (o
+As convenções são as do gerador: a frente no norte (z = 0), o encostado com as costas em z = 16, as medidas em px; nada de letra (o nome de
+marca nunca escrito: as latas, as caixinhas e os pacotes só com as faixas de cor; o que lembra uma marca sem o nome vale, e os números
+pintados também: as regras do dono de 18/10/2026), nada aceso, sem água. O desenho do armário de armas aberto é da 1F (o
 abertos dela, no lab/decoracao3_fora.py).
 """
 

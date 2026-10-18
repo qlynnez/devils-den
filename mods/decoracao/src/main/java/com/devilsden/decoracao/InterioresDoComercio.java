@@ -34,12 +34,17 @@ public final class InterioresDoComercio {
 	static final double GONDOLAS_QUEBRADAS = 0.48;
 	/** A chance de cada gôndola inteira com os últimos produtos (as variantes 4 e 5): o alvo, 30 a 45% das gôndolas. */
 	static final double ULTIMOS_PRODUTOS = 0.38;
-	/** A chance das prateleiras caídas na frente da gôndola quebrada: o alvo, 85% delas. */
-	static final double CAIDAS_NA_FRENTE = 0.88;
+	/**
+	 * A chance das prateleiras caídas na frente da gôndola quebrada: o alvo, 85% delas (a revisão da 1D, 18/10/2026: com 0,88 saíam 79%, porque
+	 * a célula da frente e a de trás às vezes não estão livres; com 0,95, perto de 85%).
+	 */
+	static final double CAIDAS_NA_FRENTE = 0.95;
 	/** A chance dos produtos no chão no cômodo: o alvo, 35 a 50% dos salões. */
 	static final double PRODUTOS = 0.45;
 	/** A chance de cada caixa arrombado: o alvo, 20 a 35% dos caixas (70 a 80% no saque). */
 	static final double ARROMBADA = 0.27;
+	/** A chance do buffet no restaurante (o alvo, 1 em 2 deles: os que não têm o balcão liso nem lugar para a fileira ficam sem). */
+	static final double BUFFET_NO_RESTAURANTE = 0.7;
 
 	private InterioresDoComercio() {
 	}
@@ -61,13 +66,19 @@ public final class InterioresDoComercio {
 		if ((am == Ambiente.MERCADO || am == Ambiente.VENDINHA || am == Ambiente.DEPOSITO) && tres.r.nextDouble() < PRODUTOS) {
 			produtos(s, tres, 1 + s.c.tamanho() / 40, 0);
 		}
-		// o buffet no lugar dos balcões lisos (o restaurante, 1 em 2; o refeitório: o balcão do bandejão)
-		if (am == Ambiente.RESTAURANTE && tres.r.nextDouble() < 0.5 || am == Ambiente.REFEITORIO && tres.r.nextDouble() < 0.45) {
+		// o buffet no lugar dos balcões lisos (o restaurante, 1 em 2; o refeitório: o balcão do bandejão). A revisão da 1D (18/10/2026): com
+		// 0,5 saía em 34% dos restaurantes (o balcão liso falta em 1 de 3 e a fileira esbarra na densidade); com 0,7, perto de 1 em 2
+		if (am == Ambiente.RESTAURANTE && tres.r.nextDouble() < BUFFET_NO_RESTAURANTE || am == Ambiente.REFEITORIO && tres.r.nextDouble() < 0.45) {
 			for (int i : s.onde(Mobilia.BALCAO)) {
 				// a troca no lugar e no rumo, com o sorteio da parte 3 (o da parte 2 do cômodo não anda)
 				s.a.ocupa[i] = Mobilia.BUFFET;
 				s.a.variante[i] = 0;
 				s.a.estado[i] = tres.sortear(Mobilia.BUFFET);
+			}
+			// a revisão da 1D (18/10/2026): o balcão liso do restaurante é uma célula só, colada no caixa (e falta em 1 de 3); a fileira do "por
+			// quilo", de 2 ou 3 na parede (as vizinhas emendam), onde a densidade e o caminho ainda deixam
+			if (am == Ambiente.RESTAURANTE && s.c.tamanho() >= 12) {
+				tres.corrida(Mobilia.BUFFET, 2 + tres.r.nextInt(2));
 			}
 		}
 		// a maca de rodas (a recepção do hospital, os bombeiros): uma, solta ou num canto
@@ -300,6 +311,18 @@ public final class InterioresDoComercio {
 		for (int i : s.c.celulas) {
 			if (tres.livre(i % s.w, i / s.w) && r.nextDouble() < 0.25) {
 				tres.por(i % s.w, i / s.w, Mobilia.GARRAFAS_QUEBRADAS, r.nextInt(4));
+			}
+		}
+	}
+
+	/**
+	 * As mesas da ÚLTIMA RODADA de pé, depois dos estados da parte 3 (a revisão da 1D, 18/10/2026): o desenho do quebrado (a mesa manca) vale em
+	 * toda variante e não tem as garrafas; na cena, todas as mesas ficam com elas (a manca e a tombada voltam ao gasto).
+	 */
+	static void mesasDePe(Interiores.Sala s) {
+		for (int i : s.onde(Mobilia.MESA_DE_BAR)) {
+			if (s.a.estado[i] == Mobilia.Estado.QUEBRADO || s.a.estado[i] == Mobilia.Estado.TOMBADO) {
+				s.a.estado[i] = Mobilia.Estado.GASTO;
 			}
 		}
 	}

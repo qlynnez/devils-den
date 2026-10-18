@@ -336,7 +336,10 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
   alimentação em metade deles). As receitas: o saguão com o BALCÃO DO CHECK-IN em cada lugar da fileira (virado para o passageiro; as
   vizinhas emendam), a fila dos organizadores em metade deles, as ilhas de ASSENTOS DE EMBARQUE (60%: as fileiras a partir de 9 da frente,
   o corredor a cada 7), os vasos e as lixeiras; a espera com as fileiras de assentos viradas para o vidro do pátio; a restituição com os
-  assentos nas paredes; a revista com a serpentina dos organizadores, as mesas, as cadeiras; o hangar com a oficina na parede (as bancadas,
+  assentos nas paredes e a BEIRA DOS ANÉIS livre (a revisão da 1D, 18/10/2026: a peça do anel é sólida e a corrida a tomava por parede, 84
+  dos 209 móveis da restituição da amostra encostavam na esteira; no fim da receita de cada pedaço do térreo, o `beiraLivre` tira o que
+  ficou a até 1 da caixa de cada anel, reserva a beira para o pós-passe e repõe os assentos da restituição nas paredes com o sorteio
+  próprio, o `SAL_DA_BEIRA`: o sorteio das receitas é um só para o prédio, e os cômodos depois dela não mudam); a revista com a serpentina dos organizadores, as mesas, as cadeiras; o hangar com a oficina na parede (as bancadas,
   os armários, o quadro elétrico, os pneus, o compressor, o carrinho, o macaco, os tambores), nada no meio (os aviões); a oficina de canto do
   hangar é escritório. O hangar procura o teto até 24 acima (`Comodos.de(v, 24)`: o arco e o teto plano passam de 12). No pós-passe, as
   variantes do check-in (o monitor arrancado em 20%; a fileira saqueada, em 30% dos saguões, de 40 a 70% sem o monitor; a impressora; a
@@ -352,13 +355,14 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
   contrato dá as células), o integrador troca o corpo deles pela chamada (a 1R torna a classe pública ou expõe os dois métodos); sem isso, a
   fileira some (a BASE não existe mais).
 - **O mercado** (`InterioresDoComercio`): em 48% dos cômodos com gôndola (o mercado, a vendinha, o estoque, a farmácia), de 1 a 4 gôndolas
-  quebradas (a variante 1, o andar de cima caído; 2, os dois em V; 3, o esqueleto) e as PRATELEIRAS CAÍDAS na frente delas (88%); as outras
+  quebradas (a variante 1, o andar de cima caído; 2, os dois em V; 3, o esqueleto) e as PRATELEIRAS CAÍDAS na frente delas (95%); as outras
   gôndolas com os últimos produtos (a 4, a 5: 38%); a prateleira de parede com a tábua pendurada (12%) ou os últimos (25%); a de remédios com
   um andar caído; os PRODUTOS NO CHÃO em 45% dos salões (as latas de conserva, o pacote rasgado com o grão, as caixinhas, a mistura, o
   fardo: sem letra); o caixa arrombado (o balcão com caixa: a gaveta puxada, a gaveta caída, a registradora arrancada; o caixa de mercado: a
   gaveta pendurada e a esteira cortada) em 27% dos caixas. Medido: a quebrada em 51% dos salões, os últimos em 40% das gôndolas, as caídas
-  na frente de 79% das quebradas, os produtos em 45%, o arrombado em 29%. E os públicos: o BUFFET no lugar dos balcões lisos do restaurante
-  (1 em 2) e do refeitório (45%); a MACA na recepção do hospital e nos bombeiros (38%); a TV NO SUPORTE no bar, na lanchonete, na recepção,
+  na frente de 87% das quebradas (79% com a chance de 88%, antes da revisão), os produtos em 46%, o arrombado em 30%. E os públicos: o
+  BUFFET no restaurante (70%: no lugar do balcão liso colado no caixa e, no de 12 ou mais, a fileira de 2 ou 3 na parede, onde a densidade
+  deixa; medido 49%, 1 em 2; com 50% e só a troca saía 34%) e no refeitório (45%, no lugar dos balcões do bandejão); a MACA na recepção do hospital e nos bombeiros (38%); a TV NO SUPORTE no bar, na lanchonete, na recepção,
   no refeitório e na praça de alimentação (38%).
 - **A casa** (`InterioresDaCasa`): a ÁREA DE SERVIÇO promovida antes do resto do pós-passe (o quarto de 4 a 14 células a até 3 passos da
   cozinha, quando a casa tem outro quarto: 55% das cozinhas assim; a receita: o TANQUE DE LAVAR, a máquina de lavar, o cesto, o saco; o
@@ -369,7 +373,8 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
 - **As cenas novas** (uma por prédio, no `Interiores.Cena`; o `SAL_CENAS` com as chaves `0xD3C0_0001L` a `0xD3C0_0003L`): o MERCADO
   SAQUEADO (3% dos salões de mercado: as geladeiras abertas, as gôndolas quebradas e, em 30%, o dominó de três tombadas, as prateleiras e os
   produtos no chão, os caixas arrombados, os carrinhos tombados; medido 3,3%, λ ≈ 0,15 por caminhada), a ÚLTIMA RODADA (5% dos bares com
-  mesa: as garrafas em todas as mesas, as cadeiras tombadas, os cacos; medido 2,7% dos bares, λ ≈ 0,13) e o TETO CAÍDO (o entulho debaixo do
+  mesa: as garrafas em todas as mesas, de pé (o `mesasDePe`, depois dos estados da parte 3: o desenho do quebrado, a mesa manca, não tem as
+  garrafas), as cadeiras tombadas, os cacos; medido 4,7% dos bares com mesa, 2,7% de todos, λ ≈ 0,13) e o TETO CAÍDO (o entulho debaixo do
   buraco, os móveis perto tombados, quebrados ou gastos). ⛑ O teto caído: a lista pedia "metade dos buracos", mas ~20% dos cômodos têm o
   buraco (a medida de 18/10/2026): com 3% saíam ~4 por caminhada; a chance ficou a da sala saqueada, 0,25% (λ ≈ 0,4).
 - **Os 10 móveis** (o bloco da 1D no fim do `Mobilia`; os desenhos no `lab/decoracao3_dentro.py`, com os materiais `d3d_`): o BUFFET (o inox,
@@ -468,8 +473,10 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
 - **A parte 3 (a 1D, 18/10/2026):** o `InterioresTest` ganhou as faixas e a complementaridade dos itens novos
   (`aParteTresNasFaixasESoNosAmbientesDela`), os estados (`osEstadosAbertoEQuebrado`), o mercado (`oMercadoQuebradoNasFaixas`), as cenas
   novas e o λ delas (`asCenasNovasFicamRaras`) e a área de serviço com o berço (`aAreaDeServicoEOBerco`); o `InterioresDoAeroportoTest`, o
-  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x24BB86D562416584 em
-  5.092 móveis: o que mudar o aeroporto por dentro a muda, de propósito); o `BlocosDaDecoracaoTest`, os estados novos em todo blockstate e os
+  terminal partido, o check-in, os assentos, o carrinho, o hangar na parede, a torre e a `DIGITAL_DO_AEROPORTO` (0x51A420D7FD5F2A0A em
+  5.050 móveis desde a revisão da 1D; era 0x24BB86D562416584 em 5.092: o que mudar o aeroporto por dentro a muda, de propósito), com a prova
+  da revisão (`aBeiraDosAneisSoMudaARestituicao`: fora da restituição e da beira dos anéis, a digital de antes, 0xCDA4956B30300483 em 4.883,
+  exata; nada na beira); o `BlocosDaDecoracaoTest`, os estados novos em todo blockstate e os
   modelos do aberto e do quebrado. A prévia dos blocos da 1D sem o jogo: o `lab/previa_blocos.py --modelo NOME` (o `_aberto`, o
   `_quebrado`, o `_vN`).
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente
@@ -486,7 +493,8 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
   roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt`, o `decoracao-3.txt`, o `decoracao-4.txt` e, da parte 2, o
   `variacao-decoracao2.txt` (o mundo novo `teste_var_decoracao2`, a semente 20261003); da parte 3, a 1D: o
   `/dd decoracao vitrine parte3`, o `/dd decoracao ir saguao|espera|restituicao|revista|hangar|area_de_servico INDICE [MOVEL]`, o
-  `/dd decoracao cena teto_caido|ultima_rodada|mercado_saqueado INDICE` e o roteiro `d3-dentro.txt` (o mundo novo `teste_d3_1d`); a fonte
+  `/dd decoracao cena teto_caido|ultima_rodada|mercado_saqueado INDICE` e o roteiro `d3-dentro.txt` (o mundo novo `teste_d3_1d`; a vitrine
+  em quatro fotos, pelo `tp` relativo à câmera dela: os 10 novos, o aberto e o quebrado, as variantes em duas); a fonte
   `decoracao3_dentro` do medidor (os móveis novos por ambiente, o fora da lista e as cenas novas por caminhada).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 

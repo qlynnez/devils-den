@@ -717,8 +717,8 @@ class InterioresTest {
 			// e o lixo do teto caído, os cacos da última rodada)
 			Mobilia.MACA, Mobilia.COLCHAO_NO_CHAO, Mobilia.PRATELEIRAS_CAIDAS, Mobilia.PRODUTOS_NO_CHAO, Mobilia.BERCO, Mobilia.ENTULHO_SOLTO,
 			Mobilia.LIXO_ESPALHADO, Mobilia.GARRAFAS_QUEBRADAS,
-			// e o canto de serviço da cozinha (o tanque e a máquina de lavar ao lado)
-			Mobilia.TANQUE_DE_LAVAR, Mobilia.MAQUINA_DE_LAVAR);
+			// e o canto de serviço da cozinha (o tanque e a máquina de lavar ao lado); a fileira do buffet no restaurante (a revisão da 1D)
+			Mobilia.TANQUE_DE_LAVAR, Mobilia.MAQUINA_DE_LAVAR, Mobilia.BUFFET);
 
 	@Test
 	void oPosPasseSoTrocaNoLugarEAcrescenta() {
@@ -1288,6 +1288,8 @@ class InterioresTest {
 		SplittableRandom r = new SplittableRandom(2026_10_18L);
 		int mercados = 0;
 		int bares = 0;
+		// a revisão da 1D (18/10/2026): a última rodada é de 5% dos bares COM MESA (sem a mesa de bar não há a cena); o λ conta todos os bares
+		int baresComMesa = 0;
 		int[] cenas = new int[4];
 		int comodos = 0;
 		int comBuraco = 0;
@@ -1306,6 +1308,7 @@ class InterioresTest {
 				}
 				if (a == Ambiente.BAR && cs.get(c).tamanho() >= 8) {
 					bares++;
+					baresComMesa += doComodo(p, cs.get(c), mob.moveis()).stream().anyMatch(m -> m.mobilia() == Mobilia.MESA_DE_BAR) ? 1 : 0;
 				}
 				if (a != Ambiente.NENHUM && cs.get(c).tamanho() >= 6 && Interiores.buracos(cs.get(c)) >= 2) {
 					comBuraco++;
@@ -1315,18 +1318,25 @@ class InterioresTest {
 				cenas[mob.cena().ordinal()]++;
 				assertTrue(mob.comodoDaCena() >= 0, "a cena sem o cômodo");
 			}
+			if (mob.cena() == Interiores.Cena.ULTIMA_RODADA) {
+				// a revisão da 1D: as garrafas em todas as mesas da cena (nenhuma manca nem tombada)
+				for (Interiores.Movel m : doComodo(p, cs.get(mob.comodoDaCena()), mob.moveis())) {
+					assertTrue(m.mobilia() != Mobilia.MESA_DE_BAR || m.variante() == 1 && (m.estado() == Mobilia.Estado.INTEIRO
+							|| m.estado() == Mobilia.Estado.GASTO), "a mesa da última rodada sem as garrafas: " + m);
+				}
+			}
 			assertTrue(nCenas <= 1, "duas cenas no prédio");
 		}
 		double mercado = cenas[Interiores.Cena.MERCADO_SAQUEADO.ordinal()] / (double) Math.max(1, mercados);
-		double rodada = cenas[Interiores.Cena.ULTIMA_RODADA.ordinal()] / (double) Math.max(1, bares);
+		double rodada = cenas[Interiores.Cena.ULTIMA_RODADA.ordinal()] / (double) Math.max(1, baresComMesa);
 		double teto = cenas[Interiores.Cena.TETO_CAIDO.ordinal()] / (double) Math.max(1, comBuraco);
 		double lambdaMercado = 4.5 * mercado;
-		double lambdaRodada = 4.8 * rodada;
+		double lambdaRodada = 4.8 * cenas[Interiores.Cena.ULTIMA_RODADA.ordinal()] / (double) Math.max(1, bares);
 		double lambdaTeto = 830.0 * comBuraco / Math.max(1, comodos) * teto;
 		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] as cenas novas: o mercado saqueado em %d de %d salões (%.1f%%, λ ≈ %.2f); a última rodada em %d de %d "
-				+ "bares (%.1f%%, λ ≈ %.2f); o teto caído em %d de %d cômodos com o buraco (%.1f%%; %.1f%% dos cômodos têm o buraco; λ ≈ %.2f)%n",
-				cenas[Interiores.Cena.MERCADO_SAQUEADO.ordinal()], mercados, 100 * mercado, lambdaMercado, cenas[Interiores.Cena.ULTIMA_RODADA.ordinal()], bares,
-				100 * rodada, lambdaRodada, cenas[Interiores.Cena.TETO_CAIDO.ordinal()], comBuraco, 100 * teto, 100.0 * comBuraco / Math.max(1, comodos), lambdaTeto);
+				+ "bares com mesa (%.1f%%; %d bares ao todo, λ ≈ %.2f); o teto caído em %d de %d cômodos com o buraco (%.1f%%; %.1f%% dos cômodos têm o buraco; λ ≈ %.2f)%n",
+				cenas[Interiores.Cena.MERCADO_SAQUEADO.ordinal()], mercados, 100 * mercado, lambdaMercado, cenas[Interiores.Cena.ULTIMA_RODADA.ordinal()], baresComMesa,
+				100 * rodada, bares, lambdaRodada, cenas[Interiores.Cena.TETO_CAIDO.ordinal()], comBuraco, 100 * teto, 100.0 * comBuraco / Math.max(1, comodos), lambdaTeto);
 		assertTrue(mercado >= Interiores.MERCADO_SAQUEADO / 2 && mercado <= Interiores.MERCADO_SAQUEADO * 2, "o mercado saqueado fora da faixa: " + mercado);
 		assertTrue(rodada >= Interiores.ULTIMA_RODADA / 2 && rodada <= Interiores.ULTIMA_RODADA * 2, "a última rodada fora da faixa: " + rodada);
 		assertTrue(cenas[Interiores.Cena.TETO_CAIDO.ordinal()] > 0, "o teto caído nunca sai");

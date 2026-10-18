@@ -64,6 +64,11 @@ public final class Comodos {
 		 * das esteiras ({x0, z0, x1, z1}). Vazio no cômodo de sempre.
 		 */
 		public List<int[]> lugares = List.of();
+		/**
+		 * Os ANÉIS das esteiras em volta do pedaço (a revisão da 1D, 18/10/2026: os pedaços do térreo do terminal; {x0, z0, x1, z1}): a beira
+		 * deles fica livre (InterioresDoAeroporto.beiraLivre). Vazio no cômodo de sempre.
+		 */
+		public List<int[]> aneis = List.of();
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
 			this.y = y;

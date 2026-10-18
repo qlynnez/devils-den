@@ -14,7 +14,9 @@ e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas
   manca, a TV estourada: QUEBRADOS), com as texturas gastas; nos que não abrem nem quebram, o aberto é o inteiro e o quebrado é o gasto.
 - Os de dois blocos (DUPLOS: a cama hospitalar e, desde a 2ª leva, as camas da casa, a escada rolante e a sinuca) têm a propriedade
   "parte": a cabeceira (encostada na parede) e os pés, à frente dela.
-- Nada de palavra, letra nem logo; sem água (o galão vazio, o bebedouro seco); nada aceso.
+- Nada de palavra nem letra (o nome de marca nunca escrito; os números pintados e pichados e o STOP valem; o objeto que lembra uma marca,
+  sem o nome, vale: as regras do dono de 18/10/2026, a memória sem-restricoes-inventadas); sem água (o galão vazio, o bebedouro seco); nada
+  aceso.
 - A conferência do fim reprova o estado sem chave, o modelo citado que não existe, a textura citada que não existe e a UV fora de 0..16.
 
     python lab/gera_decoracao.py

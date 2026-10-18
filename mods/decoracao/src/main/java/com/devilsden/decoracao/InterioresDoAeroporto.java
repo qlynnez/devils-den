@@ -125,6 +125,8 @@ public final class InterioresDoAeroporto {
 		// cada zona em pedaços ligados (a escada e os pilares podem cortar); o pedaço pequeno fica sem móvel
 		List<Comodo> pedacos = new ArrayList<>();
 		boolean[] visto = new boolean[zona.length];
+		// a revisão da 1D (18/10/2026): os anéis em volta do salão inteiro (o saguão e a revista também podem encostar na esteira)
+		List<int[]> aneisDoSalao = aneis(p, v, t);
 		for (int i : t.celulas) {
 			if (visto[i]) {
 				continue;
@@ -148,10 +150,11 @@ public final class InterioresDoAeroporto {
 			}
 			java.util.Collections.sort(celulas);
 			Comodo c = Comodos.pedaco(t, celulas, celulas.size() < PEDACO_MINIMO ? Ambiente.NENHUM : zona[i]);
+			c.aneis = aneisDoSalao;
 			if (c.zona == Ambiente.SAGUAO) {
 				c.lugares = fileira(p, v, c, rumo, linha);
 			} else if (c.zona == Ambiente.RESTITUICAO) {
-				c.lugares = aneis(p, v, c);
+				c.lugares = aneisDoSalao;
 			}
 			pedacos.add(c);
 		}
@@ -340,6 +343,7 @@ public final class InterioresDoAeroporto {
 	private static void saguao(Interiores.Arranjo a, int n) {
 		if (n < 12) {
 			a.canto(Mobilia.VASO_DE_PLANTA_SECA);
+			beiraLivre(a, false);
 			return;
 		}
 		int rumo = a.rumoDaFrente();
@@ -370,6 +374,7 @@ public final class InterioresDoAeroporto {
 		for (int k = n / 90; k > 0; k--) {
 			a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
 		}
+		beiraLivre(a, false);
 	}
 
 	/**
@@ -405,6 +410,7 @@ public final class InterioresDoAeroporto {
 	private static void restituicao(Interiores.Arranjo a, int n) {
 		if (n < 12) {
 			a.canto(Mobilia.LIXEIRA_DE_POSTE);
+			beiraLivre(a, true);
 			return;
 		}
 		for (int k = 1 + n / 120; k > 0; k--) {
@@ -420,6 +426,54 @@ public final class InterioresDoAeroporto {
 		for (int k = n / 80; k > 0; k--) {
 			a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
 		}
+		beiraLivre(a, true);
+	}
+
+	/** O sal do sorteio próprio da beira dos anéis (a revisão da 1D, 18/10/2026; o sorteio das receitas do prédio não anda). */
+	static final long SAL_DA_BEIRA = 0xAE20_BE1A_0000_0001L;
+
+	/**
+	 * A BEIRA DOS ANÉIS livre (a revisão da 1D, 18/10/2026): a peça do anel é sólida e a corrida a tomava por parede (na amostra da digital,
+	 * 84 dos 209 móveis da restituição encostavam na esteira). Quem espera a mala fica em volta dela: no FIM da receita (o sorteio das
+	 * receitas é um só para o prédio inteiro e anda como antes: os cômodos depois da restituição não mudam), o que ficou a até 1 da caixa de
+	 * cada anel sai, a beira fica reservada (o pós-passe também não põe nada nela) e os assentos que saíram voltam em corridas nas paredes, com
+	 * o sorteio próprio do cômodo (o SAL_DA_BEIRA com o que a receita pôs: cada prédio o seu). Vale para todo pedaço do térreo (o saguão e a
+	 * revista também podem encostar no anel); os assentos voltam só na restituição ('repor').
+	 */
+	static void beiraLivre(Interiores.Arranjo a, boolean repor) {
+		Comodo c = a.c;
+		if (c.aneis.isEmpty()) {
+			return;
+		}
+		int w = c.largura;
+		int assentos = 0;
+		long h = Interiores.chaveDoComodo(c);
+		for (int i : c.celulas) {
+			int x = i % w;
+			int z = i / w;
+			Mobilia m = a.ocupa[i];
+			h = h * 31 + (m == null ? 0 : m.ordinal() * 4 + a.rumo[i] + 1);
+			boolean beira = false;
+			for (int[] an : c.aneis) {
+				beira |= x >= an[0] - 1 && x <= an[2] + 1 && z >= an[1] - 1 && z <= an[3] + 1;
+			}
+			if (!beira) {
+				continue;
+			}
+			if (m != null) {
+				assentos += m == Mobilia.ASSENTO_DE_EMBARQUE ? 1 : 0;
+				a.postos -= m.passavel() ? 0 : 1;
+				a.ocupa[i] = null;
+			}
+			c.reservada[i] = true;
+		}
+		if (assentos == 0 || !repor) {
+			return;
+		}
+		Interiores.Arranjo b = new Interiores.Arranjo(a, new java.util.SplittableRandom(Povoados.mistura(h ^ SAL_DA_BEIRA)));
+		for (int k = (assentos + 3) / 4; k > 0; k--) {
+			b.corrida(Mobilia.ASSENTO_DE_EMBARQUE, 3 + b.r.nextInt(4));
+		}
 	}
 
 	/**
@@ -429,6 +483,7 @@ public final class InterioresDoAeroporto {
 	private static void revista(Interiores.Arranjo a, int n) {
 		if (n < 12) {
 			a.corrida(Mobilia.BALCAO, 2);
+			beiraLivre(a, false);
 			return;
 		}
 		a.fileiras(Mobilia.ORGANIZADOR_DE_FILA, 2, null, 4 + n / 15);
@@ -439,6 +494,7 @@ public final class InterioresDoAeroporto {
 		for (int k = n / 60; k > 0; k--) {
 			a.solto(Mobilia.PAPELADA);
 		}
+		beiraLivre(a, false);
 	}
 
 	/**

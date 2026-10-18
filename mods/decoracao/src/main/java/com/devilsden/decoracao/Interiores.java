@@ -1798,6 +1798,10 @@ public final class Interiores {
 				s.tetoCaido(tres[k]);
 			}
 			s.estadosDaParteTres(tres[k]);
+			if (aqui == Cena.ULTIMA_RODADA) {
+				// a revisão da 1D (18/10/2026): as garrafas em TODAS as mesas da cena (a mesa de bar quebrada, a manca, não tem as garrafas)
+				InterioresDoComercio.mesasDePe(s);
+			}
 			InterioresDoComercio.parteTres(s, tres[k], aqui);
 			InterioresDaCasa.parteTres(s, tres[k]);
 			InterioresDoAeroporto.parteTres(s, tres[k]);

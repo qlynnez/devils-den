@@ -5,8 +5,9 @@ amarelado e rachado, a madeira cinza e lascada, o tecido manchado e rasgado, a p
 
 *** AS REGRAS ***
 - Arte nossa, do zero (nada copiado nem recolorido da Mojang); semente fixa por textura (rodar de novo dá o mesmo PNG).
-- Nenhuma palavra, letra, número nem logo: as caixas da prateleira são retângulos de cor, a tela é apagada, o quadro branco só tem
-  manchas, a papelada não tem texto.
+- Nenhuma palavra nem letra (o nome de marca nunca escrito): as caixas da prateleira são retângulos de cor, a tela é apagada, o quadro
+  branco só tem manchas, a papelada não tem texto. Desde 18/10/2026 (o dono, a memória sem-restricoes-inventadas), os números pintados e
+  pichados valem em qualquer lugar (e o STOP), e o objeto que lembra uma marca sem o nome escrito também.
 - Sem água, sem fogo: o galão do bebedouro está vazio, nada aceso.
 - As de recorte (o vidro, a grade do carrinho, a papelada, a planta seca, as garrafas, a corrente, o caixote) usam o alfa 0 ou 255
   (o RenderType.cutout do cliente).

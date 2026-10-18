@@ -165,9 +165,10 @@ class InterioresDoAeroportoTest {
 	/**
 	 * A DIGITAL das receitas do aeroporto (a 1D, 18/10/2026: o terminal, o hangar e a torre com as linhas novas do POR_NOME; a prova de que nada
 	 * mais mudou é a DIGITAL_DAS_RECEITAS do InterioresTest, igual: nenhum dos três está na amostra dela). Daqui em diante, o que mudar o
-	 * aeroporto por dentro muda esta, de propósito.
+	 * aeroporto por dentro muda esta, de propósito. A revisão da 1D (18/10/2026): a beira dos anéis livre muda só a restituição (de
+	 * 0x24BB86D562416584 em 5.092 móveis para 0x51A420D7FD5F2A0A em 5.050; a prova: aBeiraDosAneisSoMudaARestituicao).
 	 */
-	static final long DIGITAL_DO_AEROPORTO = 0x24BB86D562416584L;
+	static final long DIGITAL_DO_AEROPORTO = 0x51A420D7FD5F2A0AL;
 
 	@Test
 	void aDigitalDoAeroporto() {
@@ -189,5 +190,58 @@ class InterioresDoAeroportoTest {
 		}
 		System.out.println("[InterioresDoAeroportoTest] a digital do aeroporto: 0x" + Long.toHexString(h).toUpperCase() + " em " + n + " móveis " + porTipo);
 		assertEquals(DIGITAL_DO_AEROPORTO, h, "as receitas do aeroporto mudaram");
+	}
+
+	/**
+	 * A PROVA DO LIMITE da revisão da 1D (18/10/2026: a beira dos anéis livre, InterioresDoAeroporto.beiraLivre): a digital das receitas do
+	 * aeroporto FORA da restituição e da beira dos anéis (a até 1 da caixa de cada um, em qualquer pedaço do térreo), na amostra da
+	 * aDigitalDoAeroporto, é a de antes da revisão (medida sem a beira livre: exata). Só a restituição e a beira mudaram; nada fica na beira.
+	 */
+	static final long DIGITAL_DO_AEROPORTO_FORA_DA_RESTITUICAO = 0xCDA4956B30300483L;
+
+	@Test
+	void aBeiraDosAneisSoMudaARestituicao() {
+		SplittableRandom r = new SplittableRandom(2026_10_21L);
+		long h = 0x1D_AE20_0000L;
+		int n = 0;
+		int fora = 0;
+		int naBeira = 0;
+		for (int k = 0; k < 36; k++) {
+			Predio p = k % 3 == 0 ? terminal(r) : k % 3 == 1 ? hangar(r) : torre(r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+			for (Interiores.Movel m : Interiores.deAntes(p, v)) {
+				int x = m.x() - p.x0();
+				int z = m.z() - p.z0();
+				boolean daRestituicao = false;
+				boolean naBeiraDoAnel = false;
+				for (int c = 0; c < comodos.size(); c++) {
+					Comodo cm = comodos.get(c);
+					if (m.y() - p.piso() != cm.y || !cm.contem(x, z)) {
+						continue;
+					}
+					daRestituicao |= ambientes[c] == Ambiente.RESTITUICAO;
+					for (int[] an : cm.aneis) {
+						naBeiraDoAnel |= x >= an[0] - 1 && x <= an[2] + 1 && z >= an[1] - 1 && z <= an[3] + 1;
+					}
+				}
+				naBeira += naBeiraDoAnel ? 1 : 0;
+				if (daRestituicao || naBeiraDoAnel) {
+					fora++;
+					continue;
+				}
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.x());
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.y());
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.z());
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.mobilia().name().hashCode());
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.rumo() * 7 + m.estado().ordinal() * 2 + (m.pes() ? 1 : 0));
+				n++;
+			}
+		}
+		System.out.println("[InterioresDoAeroportoTest] fora da restituição e da beira: 0x" + Long.toHexString(h).toUpperCase() + " em " + n
+				+ " móveis; " + fora + " na restituição ou na beira, " + naBeira + " na beira do anel");
+		assertEquals(0, naBeira, "um móvel na beira do anel");
+		assertEquals(DIGITAL_DO_AEROPORTO_FORA_DA_RESTITUICAO, h, "a revisão mudou o aeroporto fora da restituição e da beira");
 	}
 }
