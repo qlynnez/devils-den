@@ -75,6 +75,11 @@ class PreviaDoMetroTest {
 		CORES.put(Material.CHAPA, new Color(130, 75, 45));
 		CORES.put(Material.ATERRO, new Color(120, 90, 60));
 		CORES.put(Material.COBERTURA, new Color(210, 190, 120));
+		// a decoração parte 3 (a frente 1R, 18/10/2026): o painel de anúncio, a faixa do mapa, o número pintado e o orelhão
+		CORES.put(Material.ANUNCIO, new Color(200, 60, 160));
+		CORES.put(Material.MAPA, new Color(240, 240, 230));
+		CORES.put(Material.NUMERO, new Color(250, 220, 40));
+		CORES.put(Material.ORELHAO, new Color(230, 110, 30));
 		CORES.put(Material.LIMPAR_ACIMA, new Color(240, 240, 255));
 	}
 

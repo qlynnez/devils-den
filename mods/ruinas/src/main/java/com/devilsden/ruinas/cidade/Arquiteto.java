@@ -112,6 +112,11 @@ public final class Arquiteto {
 			if (guardadosNoFim) {
 				guardar(v, p);
 			}
+			// a decoração parte 3 (a frente 1R, 18/10/2026): no terminal, a fileira do check-in vira ar (os balcões são da decoração), o anel de
+			// chapa vira a esteira e entram os números pintados; DEPOIS de todo o sorteio do prédio (nada antes muda: só essas células)
+			if (p.tipo() == Tipo.TERMINAL) {
+				PrediosDoAeroporto.parte3(v, p);
+			}
 		}
 		if (etapas != null) {
 			etapas.add(copia(v));

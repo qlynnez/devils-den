@@ -142,5 +142,11 @@
   "block.devilsden_ruinas.viga_diagonal": "Diagonal Beam",
   "block.devilsden_ruinas.ponta_da_torre": "Tower Peak",
   "block.devilsden_ruinas.vidraca": "Window Pane",
-  "block.devilsden_ruinas.vidraca_fume": "Tinted Window Pane"
+  "block.devilsden_ruinas.vidraca_fume": "Tinted Window Pane",
+  "block.devilsden_ruinas.hidrante_de_coluna": "Fire Hydrant",
+  "block.devilsden_ruinas.orelhao": "Public Phone Booth",
+  "block.devilsden_ruinas.painel_de_anuncio": "Advertising Panel",
+  "block.devilsden_ruinas.numero_na_parede": "Painted Number",
+  "block.devilsden_ruinas.esteira_de_restituicao": "Baggage Carousel",
+  "block.devilsden_ruinas.mapa_do_metro": "Subway Line Map"
 }

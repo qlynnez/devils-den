@@ -29,7 +29,7 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
  * do lote, a torre do tamanho do lote (14: a regional; 16: a internacional). O terminal tem 2 andares (o regional) ou 3 (o
  * internacional); o fundo do lote além do corpo é a faixa das pontes.
  */
-final class PrediosDoAeroporto {
+public final class PrediosDoAeroporto {
 	static final int A = Predio.ALTURA_DO_ANDAR;
 	/** O fundo do corpo do terminal (da marquise ao vidro do pátio), regional e internacional: o resto do lote é das pontes. */
 	static final int CORPO_REGIONAL = 29;
@@ -181,6 +181,8 @@ final class PrediosDoAeroporto {
 		for (int x = s0 + 2; x <= s1 - 2; x++) {
 			if ((x - s0) % 7 < 5 && v.em(x, 1, zb) == Peca.AR) {
 				v.por(x, 1, zb, Peca.BASE);
+				// a parte 3: a fileira do check-in (o lado do passageiro é a frente, o norte); a BASE sai no fim do projetar
+				v.marcar(x, 1, zb, 0, Volume.FILEIRA, 0);
 			}
 		}
 		int ex = (s0 + s1) / 2;
@@ -190,9 +192,12 @@ final class PrediosDoAeroporto {
 				boolean anel = x == ex - 4 || x == ex + 4 || z == ez - 2 || z == ez + 2;
 				if (anel && v.em(x, 1, z) == Peca.AR) {
 					v.por(x, 1, z, Peca.CHAPA);
+					// a parte 3: o anel da restituição, com o rumo da esteira (no sentido do relógio visto de cima); a CHAPA vira a esteira no fim
+					v.marcar(x, 1, z, rumoDoAnel(x - ex, z - ez), Volume.ANEL, 0);
 				}
 			}
 		}
+		v.marcar(ex, 1, ez, 0, Volume.CENTRO_DO_ANEL, 0);
 		// a escada (num canto de uma ala, até a laje) e a casinha
 		int[] escada = {bx0 + 2, bz1 - 2, 0, -1, 1, 0};
 		int lances = grande ? 2 : andares;
@@ -219,6 +224,8 @@ final class PrediosDoAeroporto {
 				int comprimento = Math.min(ponte, 14 + r.nextInt(7));
 				double s = r.nextDouble();
 				pontes(v, px, corpo, comprimento, s < 0.5 ? 0 : s < 0.8 ? 1 : 2, fume, estado, r);
+				// a parte 3: o número do portão, pintado por dentro na parede do fundo, em cima da porta da ponte
+				v.marcar(px + 1, A + 3, corpo - 2, 0, Volume.PORTAO, k + 1);
 			}
 		}
 		// as partes queimadas: 1 ou 2 manchas no corpo (0 a 2; nem todo terminal pegou fogo)
@@ -586,17 +593,105 @@ final class PrediosDoAeroporto {
 		}
 	}
 
-	// ===================================================================== a decoração parte 3 (a frente 1R; o esboço do commit de reserva da onda 1, 18/10/2026)
-	// Os lugares do terminal que a decoração (a 1D) lê, no quadro do Volume do prédio. A 1R troca a BASE da fileira do check-in e a CHAPA do
-	// anel da restituição (a esteira_de_restituicao) e preenche estes dois; trocar a assinatura, só com o integrador.
+	// ===================================================================== a decoração parte 3 (a frente 1R, 18/10/2026)
+	// Os lugares do terminal que a decoração (a 1D) lê, no quadro do Volume do prédio (o desenho girado para a rua: x a partir de x0, z a partir
+	// de z0); a 1R tira a BASE da fileira do check-in e troca a CHAPA do anel pela esteira (a parte3, no fim do projetar). A decoração confere
+	// a célula no Volume pronto (a fileira: o ar; a do fogo ficou de concreto queimado). A classe ficou pública: a decoração está noutro mod.
 
-	/** As células da fileira do check-in ({x, z, rumo do lado do passageiro}), onde hoje fica a BASE. Por enquanto, nenhuma. */
+	/** As células da fileira do check-in ({x, z, rumo do lado do passageiro}, no y 1), na ordem do desenho; vazia fora do terminal. */
 	public static java.util.List<int[]> fileiraDoCheckIn(Predio p) {
-		return java.util.List.of();
+		java.util.List<int[]> l = new java.util.ArrayList<>();
+		if (p.tipo() == Tipo.TERMINAL) {
+			for (Volume.Marca m : Arquiteto.desenhoCru(p).volume().marcas()) {
+				if (m.tipo() == Volume.FILEIRA) {
+					l.add(new int[] {m.x(), m.z(), m.rumo()});
+				}
+			}
+		}
+		return l;
 	}
 
-	/** Os anéis da restituição ({x0, z0, x1, z1} de cada um, no y 1), onde hoje fica a CHAPA. Por enquanto, nenhum. */
+	/** Os anéis da restituição ({x0, z0, x1, z1} de cada um, no y 1: hoje um por terminal); vazia fora do terminal. */
 	public static java.util.List<int[]> aneisDaRestituicao(Predio p) {
-		return java.util.List.of();
+		if (p.tipo() != Tipo.TERMINAL) {
+			return java.util.List.of();
+		}
+		int[] c = null;
+		for (Volume.Marca m : Arquiteto.desenhoCru(p).volume().marcas()) {
+			if (m.tipo() != Volume.ANEL) {
+				continue;
+			}
+			c = c == null ? new int[] {m.x(), m.z(), m.x(), m.z()}
+					: new int[] {Math.min(c[0], m.x()), Math.min(c[1], m.z()), Math.max(c[2], m.x()), Math.max(c[3], m.z())};
+		}
+		return c == null ? java.util.List.of() : java.util.List.of(c);
 	}
+
+	/** O rumo da esteira na célula (dx, dz) do anel (em volta do centro, ±4 por ±2), no sentido do relógio visto de cima; a quina já vira. */
+	static int rumoDoAnel(int dx, int dz) {
+		if (dz == -2) {
+			return dx == 4 ? 2 : 1;
+		}
+		if (dx == 4) {
+			return dz == 2 ? 3 : 2;
+		}
+		if (dz == 2) {
+			return dx == -4 ? 0 : 3;
+		}
+		return 0;
+	}
+
+	/**
+	 * A PARTE 3 DO TERMINAL, no fim do projetar (depois de todo o sorteio do prédio: só estas células mudam): a BASE da fileira do check-in
+	 * vira ar (os balcões são da decoração, a 1D), a CHAPA do anel vira a ESTEIRA DE RESTITUIÇÃO, e os NÚMEROS pintados (o dono, a resposta
+	 * 1): o poste da ilha no centro do anel (a chapa de 2 de alto, onde o lugar está vazio e o anel ficou quase inteiro) com o número da
+	 * esteira (de 1 a 6, amarelo) nos dois lados compridos, e o de cada portão de ponte (de 1 a 4, branco) por dentro, em cima da porta, só
+	 * onde a parede de trás ficou de pé. Inteiro 60%, desbotado 30%, meio apagado 10%. ⚑ proposta do agente
+	 */
+	static void parte3(Volume v, Predio p) {
+		if (RegraDaParte3.antes()) {
+			return;
+		}
+		int esteiras = 0;
+		for (Volume.Marca m : v.marcas()) {
+			if (m.tipo() == Volume.FILEIRA && v.em(m.x(), m.y(), m.z()) == Peca.BASE) {
+				v.por(m.x(), m.y(), m.z(), Peca.AR);
+			} else if (m.tipo() == Volume.ANEL && v.em(m.x(), m.y(), m.z()) == Peca.CHAPA) {
+				v.por(m.x(), m.y(), m.z(), Peca.ESTEIRA_DE_RESTITUICAO, m.rumo());
+				esteiras++;
+			}
+		}
+		long h = com.devilsden.ruinas.povoado.Povoados.mistura(p.semente() ^ 0x0E57_E12A_DE03_2190L);
+		for (Volume.Marca m : v.marcas()) {
+			if (m.tipo() == Volume.CENTRO_DO_ANEL && esteiras >= 12 && v.em(m.x(), 1, m.z()) == Peca.AR && v.em(m.x(), 2, m.z()) == Peca.AR) {
+				v.por(m.x(), 1, m.z(), Peca.CHAPA);
+				v.por(m.x(), 2, m.z(), Peca.CHAPA);
+				int numero = 1 + (int) ((h >>> 11) % 6);
+				// o anel é comprido em x no desenho (o rumo 0 da marca): girado um quarto de volta, em z
+				boolean emX = (m.rumo() & 1) == 0;
+				for (int lado = -1; lado <= 1; lado += 2) {
+					int x = m.x() + (emX ? 0 : lado);
+					int z = m.z() + (emX ? lado : 0);
+					if (v.em(x, 2, z) == Peca.AR) {
+						int rumo = emX ? (lado < 0 ? 0 : 2) : (lado < 0 ? 3 : 1);
+						v.pintarNumero(x, 2, z, rumo, numero | 1 << 4 | estadoDoNumero(h, 10 + lado) << 5);
+					}
+				}
+			} else if (m.tipo() == Volume.PORTAO && v.em(m.x(), m.y(), m.z()) == Peca.AR && m.valor() >= 1 && m.valor() <= 9) {
+				int r = (m.rumo() + 2) & 3;
+				int dx = r == 1 ? 1 : r == 3 ? -1 : 0;
+				int dz = r == 2 ? 1 : r == 0 ? -1 : 0;
+				if (v.em(m.x() + dx, m.y(), m.z() + dz).solida()) {
+					v.pintarNumero(m.x(), m.y(), m.z(), m.rumo(), m.valor() | estadoDoNumero(h, m.valor()) << 5);
+				}
+			}
+		}
+	}
+
+	/** O estado do número pintado k do prédio: 0 inteiro (60%), 1 desbotado (30%), 2 meio apagado (10%). */
+	private static int estadoDoNumero(long h, int k) {
+		double u = (com.devilsden.ruinas.povoado.Povoados.mistura(h + k * 0x9E3779B97F4A7C15L) >>> 11) * 0x1.0p-53;
+		return u < 0.6 ? 0 : u < 0.9 ? 1 : 2;
+	}
+
 }

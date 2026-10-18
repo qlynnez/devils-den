@@ -311,11 +311,34 @@ public final class PlantaDaVila implements Planta {
 		int quantos = Math.min(livres.size(), 1 + this.vila.raio() / 45);
 		Tipo[] ordem = {Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO};
 		double[] chance = {0.8, 0.9, 0.85, 0.6, 0.45, 0.25, 0.35, 0.4};
-		for (int k = 0; k < ordem.length && !livres.isEmpty() && quantos > 0; k++) {
+		// a vocação da vila (a decoração parte 3, a frente 1R, 18/10/2026): a ordem e as chances de cada vila, com o sal próprio; na regra de
+		// antes (as provas), as de sempre
+		boolean comVocacao = !RegraDaParte3.antes();
+		int tentativa = comVocacao ? tentativa(this.vila, povoados) : 0;
+		if (comVocacao) {
+			Kit kit = kit(this.vila, povoados, tentativa);
+			ordem = kit.ordem();
+			chance = kit.chance();
+		}
+		// os escolhidos (até 'quantos', na ordem do sorteio) e, com a vocação, os quarteirões pegos na ordem de antes (a igreja primeiro, o mais
+		// perto do centro; o galpão e os bombeiros, os de fora): cada tipo fica no lugar de sempre, só o conjunto muda. Na regra de antes, os
+		// mesmos sorteios e a mesma ordem de antes
+		List<Tipo> escolhidos = new ArrayList<>();
+		for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
 			Tipo tipo = ordem[k];
-			if (tipo == Tipo.SHOPPING && this.vila.raio() < 120 || tipo == Tipo.HOSPITAL && this.vila.raio() < 100
-					|| povoados.dado(sv, 20 + k, 501) >= chance[k]) {
+			double sorte = comVocacao ? dadoDaVocacao(this.vila, povoados, tentativa * 16L + k, C_SORTEIO) : povoados.dado(sv, 20 + k, 501);
+			if (tipo == Tipo.SHOPPING && this.vila.raio() < 120 || tipo == Tipo.HOSPITAL && this.vila.raio() < 100 || sorte >= chance[k]) {
 				continue;
+			}
+			escolhidos.add(tipo);
+		}
+		if (comVocacao) {
+			List<Tipo> deAntes = List.of(Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO);
+			escolhidos.sort(Comparator.comparingInt(deAntes::indexOf));
+		}
+		for (Tipo tipo : escolhidos) {
+			if (livres.isEmpty()) {
+				break;
 			}
 			// o de dentro pega o quarteirão mais perto do centro que tenha o fundo que ele pede (a escola, a quadra;
 			// o mercado e o shopping, o estacionamento); o galpão e os bombeiros, o mais longe
@@ -346,6 +369,130 @@ public final class PlantaDaVila implements Planta {
 		for (Quadra qd : livres) {
 			this.sobras.add(new ComercioDaCidade.Quarteirao(qd.r(), qd.frente(), qd.piso()));
 		}
+	}
+
+	// ------------------------------------------------------------------------- a vocação da vila (a decoração parte 3, a frente 1R, 18/10/2026)
+	/**
+	 * A VOCAÇÃO da vila (o plano da variação, §6.3 C; a lista, a pendência do kit da vila; ⚑ os números são proposta do agente): o que a vila
+	 * tem de marco no sorteio, e em que ordem o resto. A da ESTRADA (o mercado e a delegacia: a vila de passagem), a da IGREJA, a da
+	 * FEIRA (o mercado e o shopping) e a da ESCOLA (a escola e o hospital). Os escolhidos pegam os quarteirões na ordem de antes (a igreja
+	 * primeiro, o mais perto do centro): cada tipo fica no lugar de sempre e só o conjunto muda (o medidor, 18/10/2026: com a ordem da
+	 * vocação também nos quarteirões, a forma da igreja e a silhueta do galpão passavam a se repetir mais). Depois do primeiro, os vizinhos da lista trocam de lugar dois a dois
+	 * (40% cada par), pela semente; e nenhuma vila fica com o kit planejado de uma vizinha (as das 8 células em volta) que manda nela (a de
+	 * prioridade maior pela semente): ela tenta a próxima vocação, até 8 vezes. O sal é o SAL_VOCACAO (os canais 2060 a 2079).
+	 */
+	public enum Vocacao { ESTRADA, IGREJA, FEIRA, ESCOLA }
+
+	/** O sal da vocação (o plano da variação, 9.4: os canais 2060 a 2079; 2080 a 2099 de reserva). */
+	public static final long SAL_VOCACAO = 0x70CA_CA0D_A71A_2060L;
+	static final int C_VOCACAO = 2060, C_TROCA = 2061, C_SORTEIO = 2062, C_PRIORIDADE = 2063;
+	/** Quantas vocações a vila tenta até achar um kit que nenhuma vizinha que manda nela tem. */
+	static final int TENTATIVAS = 8;
+	private static final Tipo[][] ORDEM = {
+		{Tipo.MERCADO, Tipo.DELEGACIA, Tipo.ESCOLA, Tipo.IGREJA, Tipo.BOMBEIROS, Tipo.GALPAO, Tipo.HOSPITAL, Tipo.SHOPPING},
+		{Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.GALPAO, Tipo.BOMBEIROS, Tipo.SHOPPING},
+		{Tipo.MERCADO, Tipo.SHOPPING, Tipo.IGREJA, Tipo.ESCOLA, Tipo.GALPAO, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.BOMBEIROS},
+		{Tipo.ESCOLA, Tipo.MERCADO, Tipo.IGREJA, Tipo.HOSPITAL, Tipo.DELEGACIA, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO}};
+	private static final double[][] CHANCE = {
+		{0.95, 0.70, 0.80, 0.75, 0.45, 0.40, 0.30, 0.15},
+		{0.95, 0.90, 0.80, 0.45, 0.40, 0.30, 0.30, 0.20},
+		{0.95, 0.40, 0.80, 0.80, 0.35, 0.40, 0.30, 0.25},
+		{0.95, 0.90, 0.80, 0.50, 0.40, 0.25, 0.30, 0.25}};
+	/** As tentativas já achadas, por mundo (os povoados) e pela semente da vila (a conta das vizinhas é recursiva: cada uma, uma vez). */
+	private static final java.util.Map<Povoados, java.util.Map<Long, Integer>> TENTATIVAS_ACHADAS = new java.util.WeakHashMap<>();
+
+	/** A ordem e as chances dos estabelecimentos grandes de uma vila, e a vocação. */
+	public record Kit(Vocacao vocacao, Tipo[] ordem, double[] chance) {
+	}
+
+	static double dadoDaVocacao(Povoado vila, Povoados povoados, long b, long canal) {
+		return povoados.dado(Povoados.mistura(vila.semente() ^ SAL_VOCACAO), b, canal);
+	}
+
+	/** O kit da vila na tentativa t: a vocação (a sorteada, mais t), a ordem com os vizinhos trocados e as chances. */
+	public static Kit kit(Povoado vila, Povoados povoados, int t) {
+		int v = ((int) (dadoDaVocacao(vila, povoados, 0, C_VOCACAO) * 4) + t) % 4;
+		Tipo[] ordem = ORDEM[v].clone();
+		double[] chance = CHANCE[v].clone();
+		for (int i = 1; i + 1 < ordem.length; i++) {
+			if (dadoDaVocacao(vila, povoados, t * 16L + i, C_TROCA) < 0.4) {
+				Tipo a = ordem[i];
+				ordem[i] = ordem[i + 1];
+				ordem[i + 1] = a;
+				double c = chance[i];
+				chance[i] = chance[i + 1];
+				chance[i + 1] = c;
+				i++;
+			}
+		}
+		return new Kit(Vocacao.values()[v], ordem, chance);
+	}
+
+	/**
+	 * Os estabelecimentos grandes que a vila PLANEJA na tentativa t (a conta do estabelecimentos sem a planta: os quarteirões livres
+	 * bastando; quando faltam, a vila fica com os primeiros): o conjunto, ordenado pelo nome.
+	 */
+	public static java.util.SortedSet<String> kitPlanejado(Povoado vila, Povoados povoados, int t) {
+		Kit kit = kit(vila, povoados, t);
+		java.util.SortedSet<String> l = new java.util.TreeSet<>();
+		int quantos = 1 + vila.raio() / 45;
+		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
+			Tipo tipo = kit.ordem()[k];
+			if (tipo == Tipo.SHOPPING && vila.raio() < 120 || tipo == Tipo.HOSPITAL && vila.raio() < 100
+					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
+				continue;
+			}
+			l.add(tipo.name());
+		}
+		return l;
+	}
+
+	/** As vilas das 8 células de vila em volta (sem ela). */
+	static List<Povoado> vizinhas(Povoado vila, Povoados povoados) {
+		List<Povoado> l = new ArrayList<>();
+		for (Povoado p : povoados.nosPerto(vila.x(), vila.z(), 1)) {
+			if (p.tipo() == Povoados.Tipo.VILA && !p.equals(vila)) {
+				l.add(p);
+			}
+		}
+		return l;
+	}
+
+	/** A prioridade da vila (a que tem a maior manda: as outras desviam do kit dela). */
+	private static long prioridade(Povoado vila, Povoados povoados) {
+		return Povoados.mistura(vila.semente() ^ SAL_VOCACAO ^ C_PRIORIDADE);
+	}
+
+	/** A tentativa da vila: a primeira cujo kit planejado nenhuma vizinha de prioridade maior tem (a conta delas antes, recursiva, guardada). */
+	public static int tentativa(Povoado vila, Povoados povoados) {
+		return tentativa(vila, povoados, 0);
+	}
+
+	private static int tentativa(Povoado vila, Povoados povoados, int fundo) {
+		synchronized (TENTATIVAS_ACHADAS) {
+			Integer achada = TENTATIVAS_ACHADAS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).get(vila.semente());
+			if (achada != null) {
+				return achada;
+			}
+		}
+		long minha = prioridade(vila, povoados);
+		java.util.Set<java.util.SortedSet<String>> proibidos = new java.util.HashSet<>();
+		if (fundo < 40) {
+			for (Povoado u : vizinhas(vila, povoados)) {
+				long dela = prioridade(u, povoados);
+				if (dela > minha || dela == minha && u.semente() > vila.semente()) {
+					proibidos.add(kitPlanejado(u, povoados, tentativa(u, povoados, fundo + 1)));
+				}
+			}
+		}
+		int t = 0;
+		while (t < TENTATIVAS - 1 && proibidos.contains(kitPlanejado(vila, povoados, t))) {
+			t++;
+		}
+		synchronized (TENTATIVAS_ACHADAS) {
+			TENTATIVAS_ACHADAS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).put(vila.semente(), t);
+		}
+		return t;
 	}
 
 	/** A rua que passa ao longo da linha (x, se norteSul; senão, z) cobrindo o ponto 'meio' da outra coordenada. */

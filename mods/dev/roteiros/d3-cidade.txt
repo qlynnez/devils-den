@@ -1,0 +1,103 @@
+# A CIDADE DA DECORAÇÃO PARTE 3 (a frente 1R, 18/10/2026; o pedido do dono em docs/design/01-capitulo-1-ambientacao.md, "Os cortes da
+# variação e a decoração parte 3" e "Sem restrições inventadas"; o que foi feito em docs/arquitetura/08-cidades-e-estradas.md, 11-o-metro.md
+# e 12-os-aeroportos.md). Num mundo NOVO (teste_d3_1r): os hidrantes, os orelhões, a parede do metrô, a esteira e os números só nascem nos
+# chunks gerados depois do código; a foto só prova se o log diz "[roteiro] criando o mundo". Repetiu a rodada: teste_d3_1r_b, _c.
+# Começa na metrópole das rodadas m4a (-2720, -4573); o /dd cidade ir procura a até 3.000 blocos na rua, 6.000 no metrô e 16.000 na esteira.
+# Antes das fotos, a contagem (no log): /dd cidade contar 3000.
+# O que olhar: o hidrante no meio-fio, de frente para a rua (inteiro, torto, arrancado com o toco, sem as tampas com a corrente); o
+# orelhão de concha, a abertura para a calçada (inteiro, o fone pendurado pelo fio, caído com a concha no chão na frente); no metrô, os
+# painéis de anúncio de 3 × 2 SÓ COM IMAGEM (nenhuma letra), inteiros, sem um pedaço faltando; a faixa do mapa da linha (as estações em
+# ordem, a baldeação, o alfinete vermelho do você está aqui; nenhuma letra); o número da estação ao lado da placa do metrô e o da linha no
+# túnel; no aeroporto, a esteira de placas no lugar do anel de chapa, as quinas curvas, o poste da ilha com o número, o número do portão em
+# cima da porta da ponte; três vilas de vocações diferentes (os marcos: a igreja, o mercado, a escola, o galpão, a delegacia). Nada voando,
+# nada enterrado, nada dentro de outra coisa, nada preto onde não devia.
+mundo teste_d3_1r 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 5000
+comando dd cidade contar 3000
+sincronizar 8000
+# ------------------------------------------------------------------------------------------------------------------- o hidrante
+comando dd cidade ir hidrante 0 diagonal 6 2
+sincronizar 5000
+esperar 400
+foto d3_1r_hidrante_inteiro
+comando dd cidade ir hidrante_torto 0 diagonal 6 2
+sincronizar 5000
+esperar 400
+foto d3_1r_hidrante_torto
+comando dd cidade ir hidrante_arrancado 0 diagonal 6 2
+sincronizar 5000
+esperar 400
+foto d3_1r_hidrante_arrancado
+comando dd cidade ir hidrante_sem_tampas 0 frente 4 1
+sincronizar 5000
+esperar 400
+foto d3_1r_hidrante_sem_tampas
+# --------------------------------------------------------------------------------------------------------------------- o orelhão
+comando dd cidade ir orelhao 0 diagonal 6 2
+sincronizar 5000
+esperar 400
+foto d3_1r_orelhao
+comando dd cidade ir orelhao_fone_pendurado 0 diagonal 5 1
+sincronizar 5000
+esperar 400
+foto d3_1r_orelhao_fone_pendurado
+comando dd cidade ir orelhao_caido 0 diagonal 6 3
+sincronizar 5000
+esperar 400
+foto d3_1r_orelhao_caido
+# ------------------------------------------------------------------------------------- o metrô (o espectador, com a visão noturna)
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd cidade ir painel 0 frente 6 0
+sincronizar 6000
+esperar 500
+foto d3_1r_painel_do_metro
+comando dd cidade ir painel 3 diagonal 7 1
+sincronizar 6000
+esperar 500
+foto d3_1r_painel_do_metro_outro
+comando dd cidade ir mapa 0 frente 5 0
+sincronizar 6000
+esperar 500
+foto d3_1r_mapa_de_perto
+comando dd cidade ir numero 0 frente 4 0
+sincronizar 6000
+esperar 500
+foto d3_1r_numero_da_plataforma
+comando dd cidade ir numero 12 frente 4 0
+sincronizar 6000
+esperar 500
+foto d3_1r_numero_do_tunel
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# --------------------------------------------------------------------------------------------- o aeroporto: a esteira e os números
+comando dd cidade ir esteira 0 diagonal 9 4
+sincronizar 8000
+esperar 600
+foto d3_1r_esteira
+comando dd cidade ir esteira 0 cima 0 9
+sincronizar 5000
+esperar 400
+foto d3_1r_esteira_de_cima
+# ------------------------------------------------------------------------------------------------ três vilas de vocações diferentes
+comando dd ir_povoado vila 90 0 90
+sincronizar 6000
+comando dd cidade ir vocacao 0 cima 0 110
+sincronizar 8000
+esperar 600
+foto d3_1r_vila_0
+comando dd cidade ir vocacao 1 cima 0 110
+sincronizar 8000
+esperar 600
+foto d3_1r_vila_1
+comando dd cidade ir vocacao 2 cima 0 110
+sincronizar 8000
+esperar 600
+foto d3_1r_vila_2

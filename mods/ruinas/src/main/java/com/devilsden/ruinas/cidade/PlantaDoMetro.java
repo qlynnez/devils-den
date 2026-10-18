@@ -1512,13 +1512,206 @@ public final class PlantaDoMetro {
 	public record ParedeDeAzulejo(int x, int z, int y, int rumo, int altura, Chao de) {
 	}
 
-	/** As células de chão do metrô cujo (x, z) cai no retângulo. Por enquanto, nenhuma. */
+	/**
+	 * As células de chão do metrô cujo (x, z) cai no retângulo (a base 10: a frente 1R, 18/10/2026; ⚑ proposta do agente), pela conta (nunca
+	 * o mundo): a PLATAFORMA da rasa (as colunas 4 a 7), a ILHA da funda (−2 a 2), o MEZANINO (o piso em Y + 9, até a coluna 7), o PATAMAR
+	 * de baixo e o de cima de cada acesso (as colunas da escada), a PASSAGEM pela parede (as colunas 8 e 9 do patamar de baixo) e o LASTRO da
+	 * via na caixa da estação. Ficam de fora as células com algo do metrô em cima: os bancos, a escada do mezanino e a da baldeação com a
+	 * abertura, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída e o orelhão do mezanino. 'y' é o bloco
+	 * do piso; na plataforma de meio bloco é a laje (naLaje: o objeto desenhado meio bloco abaixo).
+	 */
 	public List<ChaoDoMetro> chaoEm(int x0, int z0, int x1, int z1) {
-		return List.of();
+		List<ChaoDoMetro> l = new ArrayList<>();
+		for (int k = 0; k < this.estacoes.size(); k++) {
+			Estacao e = this.estacoes.get(k);
+			Linha li = this.linhas.get(e.linha());
+			if (!caixaEncosta(li, e.s() - MEIA_CAIXA, e.s() + MEIA_CAIXA, 8, x0, z0, x1, z1)) {
+				continue;
+			}
+			boolean funda = li.classe() == Classe.FUNDA;
+			int y = Math.floorDiv(e.topo(), 16);
+			int piso = blocoDoPiso(e.plataforma());
+			for (int ds = -(MEIA_CAIXA - 1); ds <= MEIA_CAIXA - 1; ds++) {
+				int s = e.s() + ds;
+				for (int lado = -8; lado <= 8; lado++) {
+					int x = li.x(s, lado);
+					int z = li.z(s, lado);
+					if (x < x0 || x > x1 || z < z0 || z > z1) {
+						continue;
+					}
+					int a = Math.abs(lado);
+					if (!funda && a >= 4 && a <= 7 && this.livreNaPlataforma(li, e, ds, lado, x, y, z)) {
+						l.add(new ChaoDoMetro(x, z, piso, Chao.PLATAFORMA, e.linha(), k));
+					} else if (funda && a <= 2 && this.livreNaIlha(e, ds, lado)) {
+						l.add(new ChaoDoMetro(x, z, piso, Chao.ILHA, e.linha(), k));
+					} else if (!funda && a <= 3 || funda && a >= 3 && a <= 5) {
+						l.add(new ChaoDoMetro(x, z, y, Chao.LASTRO, e.linha(), k));
+					}
+					if (funda && !e.baldeacao() && a <= 7 && this.livreNoMezanino(li, e, ds, lado)) {
+						l.add(new ChaoDoMetro(x, z, y + 9, Chao.MEZANINO, e.linha(), k));
+					}
+				}
+			}
+		}
+		for (Acesso a : this.acessos) {
+			Linha li = this.linhas.get(a.linha());
+			int baixo = blocoDoPiso(a.piso());
+			int uTopo = a.degraus()[a.degraus().length - 1];
+			for (int u = 0; u < a.comprimento(); u++) {
+				for (int j = -1; j <= 3; j++) {
+					int s = a.s0() + a.sentido() * u;
+					int lado = a.lado() * (a.ladoDe() + j);
+					int x = li.x(s, lado);
+					int z = li.z(s, lado);
+					if (x < x0 || x > x1 || z < z0 || z > z1) {
+						continue;
+					}
+					if (u <= 2 && j <= 0) {
+						l.add(new ChaoDoMetro(x, z, baixo, Chao.PASSAGEM, a.linha(), a.estacao()));
+					} else if (u <= 2 && j >= 1) {
+						l.add(new ChaoDoMetro(x, z, baixo, Chao.PATAMAR, a.linha(), a.estacao()));
+					} else if (j >= 1 && u >= uTopo + 2 && u <= a.comprimento() - 2) {
+						l.add(new ChaoDoMetro(x, z, a.chaoEm(u, j), Chao.PATAMAR, a.linha(), a.estacao()));
+					}
+				}
+			}
+		}
+		return l;
 	}
 
-	/** As paredes de azulejo na frente das células do retângulo. Por enquanto, nenhuma. */
+	/**
+	 * As paredes de azulejo na frente das células do retângulo (a base 10): a célula de ar (x, z) colada na parede, o bloco do piso dela, o
+	 * rumo de quem olha para a parede (0 norte, 1 leste, 2 sul, 3 oeste), a altura livre do piso ao teto e o chão de que ela é (a PLATAFORMA
+	 * da rasa e a prateleira da funda, as duas como PLATAFORMA; o MEZANINO). Ficam de fora as colunas da parede onde a parte 3 pôs o anúncio,
+	 * a faixa do mapa, o número ou o orelhão (PlanoDoMetro.ocupadaNaParte3), as furadas pelos acessos e pela baldeação, e a ponta caída.
+	 */
 	public List<ParedeDeAzulejo> paredesEm(int x0, int z0, int x1, int z1) {
-		return List.of();
+		List<ParedeDeAzulejo> l = new ArrayList<>();
+		for (Estacao e : this.estacoes) {
+			Linha li = this.linhas.get(e.linha());
+			if (!caixaEncosta(li, e.s() - MEIA_CAIXA, e.s() + MEIA_CAIXA, 8, x0, z0, x1, z1)) {
+				continue;
+			}
+			boolean funda = li.classe() == Classe.FUNDA;
+			int y = Math.floorDiv(e.topo(), 16);
+			for (int ds = -(MEIA_CAIXA - 1); ds <= MEIA_CAIXA - 1; ds++) {
+				int s = e.s() + ds;
+				for (int sinal = -1; sinal <= 1; sinal += 2) {
+					int rumo = li.norteSul() ? (sinal > 0 ? 1 : 3) : (sinal > 0 ? 2 : 0);
+					if (e.pontaCaida() != 0 && ds * e.pontaCaida() > MEIA_CAIXA - 3 - e.pontaComprimento()) {
+						continue;
+					}
+					// a da plataforma: a rasa em ±8 (a célula em ±7), a funda e a baldeação em ±7 (a prateleira em ±6)
+					int frente = funda ? 6 * sinal : 7 * sinal;
+					int px = li.x(s, frente);
+					int pz = li.z(s, frente);
+					if (px >= x0 && px <= x1 && pz >= z0 && pz <= z1 && !com.devilsden.ruinas.estrada.PlanoDoMetro.ocupadaNaParte3(this, e, s, sinal, false)
+							&& !this.furada(li, e, s, frente + sinal)) {
+						int piso = funda ? blocoDoPiso(Math.floor((e.topo() / 16.0 + 1.5) * 2) / 2) : blocoDoPiso(e.plataforma());
+						int teto = y + (funda && !e.baldeacao() ? 7 : 5);
+						l.add(new ParedeDeAzulejo(px, pz, piso, rumo, teto - piso, Chao.PLATAFORMA));
+					}
+					// a do mezanino, em ±8 (a célula em ±7)
+					if (funda && !e.baldeacao() && Math.abs(ds) <= 15) {
+						int mx = li.x(s, 7 * sinal);
+						int mz = li.z(s, 7 * sinal);
+						if (mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1 && !com.devilsden.ruinas.estrada.PlanoDoMetro.ocupadaNaParte3(this, e, s, sinal, true)
+								&& !this.furada(li, e, s, 8 * sinal) && !(e.bancos() && (Math.abs(ds) == 2 || Math.abs(ds) == 3))) {
+							l.add(new ParedeDeAzulejo(mx, mz, y + 9, rumo, 4, Chao.MEZANINO));
+						}
+					}
+				}
+			}
+		}
+		return l;
+	}
+
+	/** A célula de chão está na laje de meio bloco (a plataforma, a ilha, o patamar e a passagem da estação de piso em meio bloco)? */
+	public boolean naLaje(ChaoDoMetro c) {
+		if (c.chao() == Chao.MEZANINO || c.chao() == Chao.LASTRO || c.estacao() < 0 || c.estacao() >= this.estacoes.size()) {
+			return false;
+		}
+		double p = this.estacoes.get(c.estacao()).plataforma();
+		return p - Math.floor(p) >= 0.5 - 1e-9 && c.y() == (int) Math.floor(p + 1e-9);
+	}
+
+	/** O bloco do piso de topo p (de meio em meio bloco): a laje, no meio bloco; o bloco de baixo, no inteiro. */
+	static int blocoDoPiso(double p) {
+		int f = (int) Math.floor(p + 1e-9);
+		return p - f >= 0.5 - 1e-9 ? f : f - 1;
+	}
+
+	/** A caixa das fileiras s0 a s1 da linha, até a coluna 'meia' de cada lado, encosta no retângulo? */
+	private static boolean caixaEncosta(Linha li, int s0, int s1, int meia, int x0, int z0, int x1, int z1) {
+		int xa = Math.min(li.x(s0, -meia), li.x(s1, meia));
+		int xb = Math.max(li.x(s0, -meia), li.x(s1, meia));
+		int za = Math.min(li.z(s0, -meia), li.z(s1, meia));
+		int zb = Math.max(li.z(s0, -meia), li.z(s1, meia));
+		return xb >= x0 && xa <= x1 && zb >= z0 && za <= z1;
+	}
+
+	/** Algum acesso da linha passa pela coluna (s, lado) (a regra do PlanoDoMetro.noAcesso), ou a baldeação a fura? */
+	private boolean furada(Linha li, Estacao e, int s, int lado) {
+		for (Acesso a : this.acessos) {
+			if (a.linha() != li.numero()) {
+				continue;
+			}
+			int u = (s - a.s0()) * a.sentido();
+			int j = lado * a.lado() - a.ladoDe();
+			if (u >= -1 && u <= a.comprimento() && j >= -2 && j < LARGURA_DO_ACESSO) {
+				return true;
+			}
+		}
+		return e.baldeacao() && Math.abs(s - e.s()) <= 4;
+	}
+
+	/** A célula da plataforma da rasa está livre (sem banco, entulho, a luminária que pode cair, o acesso e a ponta caída)? */
+	private boolean livreNaPlataforma(Linha li, Estacao e, int ds, int lado, int x, int y, int z) {
+		int a = Math.abs(lado);
+		if (e.bancos() && a == 7 && (Math.floorMod(ds, 12) == 2 || Math.floorMod(ds, 12) == 3) || a == 5 && Math.floorMod(ds, 4) == 0) {
+			return false;
+		}
+		double p = e.plataforma();
+		if (p == Math.floor(p) && this.dado(this.semente ^ (x * 0x632BE59BD9B4E019L + y * 0x9E3779B97F4A7C15L), z, R_ENTULHO) < 0.025) {
+			return false;
+		}
+		if (e.pontaCaida() != 0 && ds * e.pontaCaida() > MEIA_CAIXA - 3 - e.pontaComprimento()) {
+			return false;
+		}
+		return !this.furada(li, e, e.s() + ds, lado);
+	}
+
+	/** A célula da ilha da funda está livre (sem as escadas do mezanino nem as da baldeação, a luminária que pode cair e a ponta caída)? */
+	private boolean livreNaIlha(Estacao e, int ds, int lado) {
+		int a = Math.abs(lado);
+		int y = Math.floorDiv(e.topo(), 16);
+		int f = (int) Math.floor(e.plataforma());
+		int n = e.baldeacao() && e.outra() >= 0 ? (int) Math.floor(this.estacoes.get(e.outra()).plataforma()) - f + 2 : y + 10 - f;
+		int de = e.baldeacao() ? 8 : 5;
+		if (a <= 2 && Math.abs(ds) >= de && Math.abs(ds) <= de + n + 2 || a == 2 && Math.floorMod(ds, 4) == 2) {
+			return false;
+		}
+		return !(e.pontaCaida() != 0 && ds * e.pontaCaida() > MEIA_CAIXA - 3 - e.pontaComprimento());
+	}
+
+	/** A célula do mezanino está livre (sem a escada e a abertura, as catracas, a bilheteria, os bancos, a luminária que pode cair, o orelhão)? */
+	private boolean livreNoMezanino(Linha li, Estacao e, int ds, int lado) {
+		int a = Math.abs(lado);
+		int y = Math.floorDiv(e.topo(), 16);
+		int n = y + 10 - (int) Math.floor(e.plataforma());
+		if (a <= 2 && Math.abs(ds) >= 5 && Math.abs(ds) <= 6 + n || Math.abs(ds) == 17 || a == 4 && Math.floorMod(ds, 6) == 0) {
+			return false;
+		}
+		if (e.bilheteria() && ds * e.ladoDaBilheteria() >= 18 && ds * e.ladoDaBilheteria() <= 22 && lado * e.ladoDaBilheteria() >= 4) {
+			return false;
+		}
+		if (e.bancos() && a == 7 && (Math.abs(ds) == 2 || Math.abs(ds) == 3)) {
+			return false;
+		}
+		if (a == 7 && com.devilsden.ruinas.estrada.PlanoDoMetro.ocupadaNaParte3(this, e, e.s() + ds, lado > 0 ? 1 : -1, true)
+				&& ds == -1) {
+			return false;
+		}
+		return !this.furada(li, e, e.s() + ds, lado > 0 ? 8 : -8) || a <= 6;
 	}
 }

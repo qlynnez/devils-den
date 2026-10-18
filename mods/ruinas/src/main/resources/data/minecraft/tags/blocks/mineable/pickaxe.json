@@ -106,6 +106,12 @@
     "devilsden_ruinas:tampa_de_dreno",
     "devilsden_ruinas:isolador_do_poste",
     "devilsden_ruinas:viga_diagonal",
-    "devilsden_ruinas:ponta_da_torre"
+    "devilsden_ruinas:ponta_da_torre",
+    "devilsden_ruinas:hidrante_de_coluna",
+    "devilsden_ruinas:orelhao",
+    "devilsden_ruinas:painel_de_anuncio",
+    "devilsden_ruinas:numero_na_parede",
+    "devilsden_ruinas:esteira_de_restituicao",
+    "devilsden_ruinas:mapa_do_metro"
   ]
 }

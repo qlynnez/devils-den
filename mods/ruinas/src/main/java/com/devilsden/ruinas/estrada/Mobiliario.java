@@ -3,6 +3,7 @@ package com.devilsden.ruinas.estrada;
 import java.util.List;
 
 import com.devilsden.ruinas.BlocosDaPolicia;
+import com.devilsden.ruinas.BlocosDaRua;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -47,6 +48,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * - a SAPATA troca a laje da calçada por concreto (só a laje); a PLATAFORMA a troca por calçada inteira;
  * - a placa só fica de pé em chão firme (a cratera, a água: sem placa); o arco do bicicletário também;
  * - a peça deitada na pista (NO_CHAO) procura o chão firme da própria coluna (o buraco, a areia, o monte);
+ * - o hidrante e o orelhão da parte 3 (a frente 1R, 18/10/2026), da lista à parte da Sinalizacao: como o arco, em chão firme (a concha
+ *   de cima, em pé, em cima do poste);
  * - a pintura só troca um dos quatro asfaltos (o coberto, o buraco e a borda esfarelada ficam sem ela);
  *   na rua de meio bloco, a faixa de pedestre é a laje; a faixa amarela da parada, não (some ali).
  */
@@ -70,6 +73,14 @@ public final class Mobiliario {
 				fez |= pintar(level, pos, rodovias.desgaste(), p);
 			}
 			for (Objeto o : s.noChunk(cx, cz)) {
+				for (Bloco b : o.blocos()) {
+					if (b.x() >= x0 && b.x() <= x0 + 15 && b.z() >= z0 && b.z() <= z0 + 15) {
+						fez |= colocar(level, pos, b);
+					}
+				}
+			}
+			// a rua da parte 3 (a decoração parte 3, a frente 1R, 18/10/2026): os hidrantes e os orelhões, da lista à parte
+			for (Objeto o : s.parte3NoChunk(cx, cz)) {
 				for (Bloco b : o.blocos()) {
 					if (b.x() >= x0 && b.x() <= x0 + 15 && b.z() >= z0 && b.z() <= z0 + 15) {
 						fez |= colocar(level, pos, b);
@@ -185,9 +196,16 @@ public final class Mobiliario {
 				if (!livre(atual)) {
 					return false;
 				}
-				if (b.coisa() == Coisa.BICICLETARIO
+				boolean firme = b.coisa() == Coisa.BICICLETARIO || b.coisa() == Coisa.HIDRANTE || b.coisa() == Coisa.ORELHAO && !b.marca()
+						|| b.coisa() == Coisa.ORELHAO && b.estado() % 8 == BlocosDaRua.ORELHAO_CAIDO;
+				if (firme
 						&& !level.getBlockState(pos.set(b.x(), y - 1, b.z())).isFaceSturdy(level, pos.set(b.x(), y - 1, b.z()), Direction.UP)) {
 					// o arco do bicicletário fica em chão firme (a sapata de concreto já entrou: vem antes na lista)
+					return false;
+				}
+				if (b.coisa() == Coisa.ORELHAO && b.marca() && b.estado() % 8 != BlocosDaRua.ORELHAO_CAIDO
+						&& !level.getBlockState(pos.set(b.x(), y - 1, b.z())).is(BlocosDaRua.ORELHAO)) {
+					// a concha de cima só em cima do poste dela (o poste que não coube deixa a concha sem nascer, nunca voando)
 					return false;
 				}
 				if (b.coisa().placa()) {
@@ -260,6 +278,13 @@ public final class Mobiliario {
 			case CAVALETE -> BlocosDaPolicia.CAVALETE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(PecaDeRua.CAIDO, b.estado() == 1);
 			case BARREIRA -> BlocosDaPolicia.BARREIRA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente);
+			// a rua da parte 3 (a frente 1R, 18/10/2026): o hidrante e o orelhão (o estado do orelhão leva a cor: estado + 8 × cor)
+			case HIDRANTE -> BlocosDaRua.HIDRANTE_DE_COLUNA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua.ESTADO_5, Mth.clamp(b.estado(), 0, 4)).setValue(BlocosDaRua.PRATA, b.marca())
+					.setValue(BlocosDaRua.FERRUGEM, Mth.clamp(b.ferrugem(), 1, 3));
+			case ORELHAO -> BlocosDaRua.ORELHAO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua.ESTADO_7, Mth.clamp(b.estado() % 8, 0, 6)).setValue(BlocosDaRua.COR, Mth.clamp(b.estado() / 8, 0, 3))
+					.setValue(BlocosDaRua.CIMA, b.marca());
 			default -> BlocosRuinas.POSTE.defaultBlockState();
 		};
 	}
