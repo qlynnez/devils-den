@@ -813,6 +813,11 @@ MATERIAIS_FIXOS = {
     "estrutura": _estrutura,
     # a carga da gôndola (M4A1b): o minério de ferro, do vermelho-ferrugem ao quase preto, em grãos
     "minerio": lambda det, reg, rng, face: _minerio(det, reg, rng),
+    # a decoração parte 3 (18/10/2026, a frente 1C): o MINÉRIO DE FERRO EMPOBRECIDO do dono (a carga da gôndola, a resposta 6: "a textura de
+    # ferro é reduzida, representando pouca quantidade de ferro na pedra") e o RACHÃO da mina (a carga do fora de estrada); os de antes não
+    # leem estas chaves
+    "minerio_empobrecido": lambda det, reg, rng, face: _minerio_empobrecido(det, reg, rng),
+    "rachao": lambda det, reg, rng, face: _rachao(det, reg, rng),
     # a logística (o ajuste do M4A1, 07/10/2026: a paleteira): a madeira do pallet, o papelão das caixas e o saco de ráfia
     "madeira_de_pallet": lambda det, reg, rng, face: _madeira_de_pallet(det, reg, rng),
     "papelao": lambda det, reg, rng, face: _papelao(det, reg, rng, face),
@@ -907,6 +912,33 @@ def _minerio(det, reg, rng):
     u0, v0, u1, v1 = reg
     graos = rng.random((h, w)) < 0.22
     det[v0:v1, u0:u1, :3][graos] = (np.array((52, 36, 30)) + (rng.random((int(graos.sum()), 3)) - 0.5) * 14).clip(0, 255).astype(np.uint8)
+
+
+def _minerio_empobrecido(det, reg, rng):
+    """A pedra cinza com POUCA pinta de ferro (o minério de ferro empobrecido do dono, 18/10/2026; o bloco é da frente 1M, das Ruínas, e
+    esta é a mesma ideia na carga): o cinza da pedra com o ruído e as rachaduras escuras e, em 5% dos pixels, a pinta do ferro (o bege
+    alaranjado, um pouco mais escuro na beira)."""
+    h, w = _bloco(det, reg, (122, 119, 114), 24, rng)
+    u0, v0, u1, v1 = reg
+    sombra = rng.random((h, w)) < 0.12
+    det[v0:v1, u0:u1, :3][sombra] = (np.array((86, 84, 80)) + (rng.random((int(sombra.sum()), 3)) - 0.5) * 10).clip(0, 255).astype(np.uint8)
+    pintas = rng.random((h, w)) < 0.05
+    det[v0:v1, u0:u1, :3][pintas] = (np.array((182, 132, 92)) + (rng.random((int(pintas.sum()), 3)) - 0.5) * 18).clip(0, 255).astype(np.uint8)
+    # a beira de cada pinta (o pixel de baixo dela), o ferro mais escuro
+    beira = np.zeros((h, w), bool)
+    beira[1:, :] = pintas[:-1, :] & ~pintas[1:, :]
+    det[v0:v1, u0:u1, :3][beira] = (138, 98, 70)
+
+
+def _rachao(det, reg, rng):
+    """O RACHÃO da mina (a carga do caminhão fora de estrada, 18/10/2026): as pedras quebradas, o cinza claro com as sombras entre elas e
+    um ou outro brilho de quina."""
+    h, w = _bloco(det, reg, (132, 128, 122), 30, rng)
+    u0, v0, u1, v1 = reg
+    sombra = rng.random((h, w)) < 0.2
+    det[v0:v1, u0:u1, :3][sombra] = (np.array((78, 76, 72)) + (rng.random((int(sombra.sum()), 3)) - 0.5) * 12).clip(0, 255).astype(np.uint8)
+    brilho = rng.random((h, w)) < 0.06
+    det[v0:v1, u0:u1, :3][brilho] = (176, 172, 166)
 
 
 def _chapa(base, det, ferr, reg, material, vidro, rng, face):

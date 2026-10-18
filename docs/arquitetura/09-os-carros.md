@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 17/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta
+atualizado: 18/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta; desde 18/10/2026, a DECORAÇÃO PARTE 3 (a frente 1C): a MOTO DA POLÍCIA (MOTO_DA_POLICIA, MotosDaPolicia, Pinturas.motoDaPolicia), o PATINETE (PATINETE, NaCalcada.daParte3, Pinturas.patinete), o CAMINHÃO FORA DE ESTRADA da mina com o número da frota (CAMINHAO_FORA_DE_ESTRADA, NaMineradora, Pinturas.foraDeEstrada), o CARRO PARTIDO AO MEIO (PECA_METADE_DIANTEIRA e PECA_METADE_TRASEIRA, CarroPartido, lab/veiculos/_metade.py), o CAMINHÃO DE LIXO NO ATERRO (NoAterroSanitario) e a carga da gôndola com o minério de ferro empobrecido (os materiais minerio_empobrecido e rachao do gera_carros); lab/veiculos/moto_da_policia.py, patinete.py, caminhao_fora_de_estrada.py e peca_metade_*.py; os testes MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest e CarroPartidoTest; o /dd veiculos do devilsden_dev (IrNosVeiculos), o roteiro d3-veiculos.txt, a fonte veiculos3 do medidor (Veiculos3) e o caminhao_no_aterro da fonte integracao (Integracao)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -350,7 +350,7 @@ do boleto (2 px). Os outros (os contêineres, o truque solto, a empilhadeira, o 
 | LOCOMOTIVA (a de manobra e linha, cabine numa ponta, nariz curto, capô comprido; dois tons) | TREM | 304 x 46 x 68 (19,0 x 2,9 x 4,25 m) | 320 | C-C, pivôs em ±104, roda de 8 px | as duas portas da cabine | lados, teto leve, frente leve e batida |
 | VAGAO_FECHADO (a porta de correr no meio de cada lado) | TREM | 228 x 48 x 64 (os trilhos das portas e as trancas passam 1 px) | 244 | ±80, roda de 7 | as portas correm 36 px para trás | lados, teto leve |
 | VAGAO_TANQUE (o tanque de 2,6 m, a casca em degraus) | TREM | 200 x 46 x 67 | 216 | ±68 | a tampa do domo | lados |
-| GONDOLA (aberta; a carga: minério ou sucata, um ou outro) | TREM | 180 x 46 x 48 | 196 | ±58 | — | lados |
+| GONDOLA (aberta; a carga: minério ou sucata, um ou outro; o minério com a cara do minério de ferro empobrecido desde 18/10/2026, a decoração parte 3) | TREM | 180 x 46 x 48 | 196 | ±58 | — | lados |
 | PLATAFORMA (o piso a 1,25 m, as 8 travas dos contêineres) | TREM | 230 x 46 x 21 | 246 | ±82 | — | não |
 | CONTEINER_20 e CONTEINER_40 (veículo só em cima da plataforma e na garra; a pilha do pátio é de blocos) | CARGA | 96 e 194 x 39 x 41 | — | — | uma folha da porta de trás | lados, teto leve |
 | TRUQUE (o truque do vagão, arrancado e jogado ao lado) | PECA | 42 x 35 x 16 | — | — | — | não |
@@ -749,7 +749,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com a guarda do quadro e as variantes da pintura 2: [[13-os-avioes]], "O desenho".
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 103 `.bbmodel` (os 31 veículos; desde 08/10/2026, as 48 seções de avião das seis famílias e as 8 peças soltas dos aviões: [[13-os-avioes]]; desde 15/10/2026, os 5 militares; desde 16/10/2026, as 6 peças soltas dos carros; desde 17/10/2026, as 4 peças novas e o caminhão de lixo da atualização de variação) e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 108 `.bbmodel` (desde 18/10/2026, a decoração parte 3: a moto da polícia, o patinete, o fora de estrada e as duas metades do carro partido; os 31 veículos; desde 08/10/2026, as 48 seções de avião das seis famílias e as 8 peças soltas dos aviões: [[13-os-avioes]]; desde 15/10/2026, os 5 militares; desde 16/10/2026, as 6 peças soltas dos carros; desde 17/10/2026, as 4 peças novas e o caminhão de lixo da atualização de variação) e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -1009,6 +1009,76 @@ teto_bicicleta`, `picape --extras cacamba_moto,cacamba_cintas --aberta malas`, `
 ermo, a partir de onde a câmera está), `/dd pecas ir variacao NOME INDICE VISTA DIST ALT` e `/dd pecas
 ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
 
+### A decoração parte 3: a moto da polícia, o patinete, o fora de estrada, o carro partido e o caminhão no aterro (18/10/2026, a frente 1C)
+O pedido do dono (17 e 18/10/2026, [[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3" e "Sem restrições
+inventadas"): a moto de patrulha, "a trail alta, com os batedores", o patinete, o caminhão fora de estrada da mineradora com o NÚMERO DA
+FROTA pintado (a resposta 1: os números valem em qualquer lugar), as duas pendências da variação (o carro cortado ao meio e o caminhão de lixo
+no aterro) e a carga da gôndola com a cara do MINÉRIO DE FERRO EMPOBRECIDO (a resposta 6). O plano é o `docs/design/estudos/decoracao3/plano-onda1.md`
+§4.3. Tudo aqui é PROPOSTA do agente (as chances, as formas, os lugares); a palavra final é a foto no jogo (o roteiro
+`mods/dev/roteiros/d3-veiculos.txt`, no mundo novo `teste_d3_1c`).
+
+⚑ **Nada de antes muda.** Os tipos novos ficam no fim do enum (a moto, o patinete e o fora de estrada, MAQUINA: a Mistura nunca os sorteia)
+ou antes do `JIPE` (as metades, PECA; a ficha guardada lê o tipo pelo nome). Cada lugar é um SORTEIO À PARTE (os sais `0xCA77_0043` e `0x0044`
+da variação, `0x0050` a `0x0052` da parte 3) que entra no `Estacionar.veiculosDoChunk` DEPOIS dos veículos de antes, conferindo os deles:
+a `Frota.daEstrada`, as peças da ficha, o `NaFrente`, o `NoBloqueio`, o `NoPresidio` e o `NaColeta` saem iguais (as três digitais do
+`RodoviasDeAntesTest` e a `DIGITAL_DA_RUA` do `MilitaresTest` iguais, sem prova de filtro: nada delas é tocado). A regra do enum dos dois
+testes ("depois do `CACA`, só os da variação e os da parte 3, nesta ordem") é a única mudança deles; as metades ficam fora da impressão
+digital como as peças. A PROVA DO LIMITE é o `CarroPartidoTest.aParte3SoAcrescentaOsDelaETrocaOsPartidos`: chunk a chunk, o
+`veiculosDoChunk` de hoje é o da regra de antes da parte 3 (`Estacionar.semAParte3`) menos os sedãs partidos e mais os veículos novos, e
+cada veículo novo sai INTEIRO (todo chunk com uma célula dele o lista) e sem encostar em outro. As peças soltas (`JuntoDosCarros.noChunk`)
+desviam dos veículos novos como de qualquer veículo: perto de um deles, uma peça de antes pode ir para o lugar de reserva dela.
+
+| tipo | medidas (px) | o que é |
+|---|---|---|
+| MOTO_DA_POLICIA | 34 x 14 x 21 (a antena a 27) | a TRAIL: as rodas de raio 5,5, o garfo longo a 26 graus, o para-lama alto preso na mesa, o protetor de motor e o de cárter, o banco comprido; a farda da cidade (a cor 1 no tanque e nos para-lamas, a cor 2 nas tampas, nos alforjes e nos protetores de mão); os acessórios: o para-brisa, o giroflex (as lentes apagadas), a sirene, os dois ALFORJES (um de cada lado: o arrancado é o que falta), o bauleto, a antena e o CAVALETE central |
+| PATINETE | 20 x 9 x 20 | o elétrico: o deck com a lixa e o COMPARTIMENTO DA BATERIA embaixo (o acessório "bateria": sem ele, a caixa vazia), a haste inclinada, o guidão com o visor apagado, as rodas de 8 polegadas, o descanso |
+| CAMINHAO_FORA_DE_ESTRADA | 140 x 64 x 62 | o rígido de 40 t: o para-choque alto, o nariz do radiador, o DECK com o guarda-corpo e a escada, a cabine à esquerda, a CAÇAMBA (a cor 2) com as nervuras e a canopla por cima da cabine, as rodas de 1,9 m (a dupla atrás); a CARGA de rachão e o NÚMERO DA FROTA (os grupos `frota_d0` a `frota_d9` e `frota_u0` a `frota_u9`, os algarismos de 3 x 5 do `gera_carros.numero`, na ordem de quem lê de fora em cada lado e no para-choque); não amassa nesta onda |
+| PECA_METADE_DIANTEIRA, PECA_METADE_TRASEIRA | 41 x 28 e 31 x 28 | o SEDÃ cortado na coluna do meio (z 5) pela função `lab/veiculos/_metade.py`: cada cubo aparado no corte (a face dele vira o interior escuro), o ASSOALHO RASGADO dobrado até o chão (a ponta cortada apoia nele) e as lascas da lataria; sem os acessórios do sedã nem as caixas de roda; centradas no z 0 |
+
+**Os lugares:**
+- **A moto da polícia** (`MotosDaPolicia`, o sal `0xCA77_0050`): na CALÇADA da fachada de 30% das delegacias (de 3 a 8 blocos do meio dela,
+  de um lado ou do outro; a dupla dos batedores em 25%), na calçada junto de 35% dos BLOQUEIOS policiais (de 6 a 12 blocos, os dois lados da
+  rua e do bloqueio; a dupla em 60%), no PÁTIO dos veículos de 15% dos PRESÍDIOS (o primeiro lugar que cabe no desenho: `Vagas.cabe`) e, 1 em
+  ~150 motos da calçada, na CALÇADA da metrópole (nunca na vila). A pose em que ela para sozinha (as rolagens medidas no modelo com o
+  `_duas_rodas.assentos`): no descanso -13,7 graus (50%), deitada -87,2 ou +80,5 (25%), em pé no cavalete (0 grau, com o acessório; 25%). O
+  pneu no aro em 15%. A da calçada (a da delegacia e a do bloqueio também) passa pelo `NaCalcada.naCalcadaDaParte3`: as travas da calçada de
+  antes e a coluna do meio (`JuntoDosCarros.comMeio`).
+- **O patinete** (`NaCalcada.daParte3`, o sal `0xCA77_0051`): nas calçadas da metrópole, uma tentativa a cada 2.500 blocos de rua de cada lado,
+  pelas mesmas travas e sem encostar em nenhum veículo; nunca na vila. Deitado (65%: -87,9 ou +81,6 graus) ou no descanso (-9,5). A cor da
+  FROTA da cidade em 70% (uma por cidade: o verde-limão, o laranja, o vermelho, o azul-petróleo, o roxo, o preto; nenhuma letra nem nome
+  de marca), a comum no particular; a bateria arrancada em 25%.
+- **O caminhão fora de estrada** (`NaMineradora`, o sal `0xCA77_0052`): cada LUGAR do contrato `MineradorasDoMundo.lugaresDoCaminhao` (a mina é
+  da 1M) vira o caminhão: a cor da frota da mina (`Pinturas.foraDeEstrada`, pela semente da mina: o amarelo de mineração em 70%, o branco, o
+  laranja; a caçamba cinza em 30% das minas, o cinza médio em que o número preto se lê), o número da frota (`NaMineradora.numero`: a unidade sempre, a dezena a partir de 10), a
+  carga no CARREGADO, deitado no TOMBADO; o SEM_PNEU e o NA_OFICINA ficam parados nesta onda (o pneu gigante e os cavaletes pedem a base 9).
+- **O carro partido** (`CarroPartido`, o sal `0xCA77_0044`): o SEDÃ da Frota de uma RODOVIA, de rodas, sozinho, com a frente batida pesada (a
+  parede, uma quina, a parede torta), em 25% deles; no `Estacionar.veiculosDoChunk` ele sai e entram as METADES: a dianteira no lugar da
+  frente dele (girada até 5 graus), a traseira arrancada de 0,6 a 1,6 bloco para trás (mais, até não dividir coluna com a dianteira) e girada
+  de 12 a 40 graus; na cor, na ferrugem e nas rodas dele, o vidro estourado, assentadas na pista. A Frota não muda; as peças soltas do carro
+  saem com ele.
+- **O caminhão de lixo no aterro** (`NoAterroSanitario`, o sal `0xCA77_0043`): os lugares da planta do aterro
+  (`PlantaDoAterroSanitario.lugaresDoCaminhao`): na PLATAFORMA da frente de trabalho, a tampa levantada em 60% (o despejo: a mancha do lixo
+  atrás é da Carga), e o TOMBADO do aterro gasto, deitado de lado; o da RAMPA fica para a onda 3 (o corpo inclinado pede a base 9). Na cor da
+  coleta da cidade dona do aterro (`Pinturas.daColeta`). Conta no medidor como o caminhão de lixo das ruas (os `veiculos_raros`); na fonte
+  `integracao` ele é o `caminhao_no_aterro` (o ambiente dele: fora das contas da rua, o "fora da rua" de limite 0 e o "sem caçamba").
+- **A gôndola**: o acessório "minerio" (a mesma chance de antes: minério 40%, sucata 15%, vazia 45%) pinta com o material `minerio_empobrecido`
+  do `gera_carros.py` (a pedra cinza com 5% de pintas do ferro bege-alaranjado e a beira mais escura); a geometria e a ficha não mudam. O rachão
+  do fora de estrada é o material `rachao`.
+
+**As prévias:** `python lab/previa_carros.py moto_da_policia --cor D8D6CE --cor2 2A3A5C --extras
+para_brisa,giroflex,sirene,alforje_e,alforje_d,bauleto,antena`, `patinete --cor 7CA644 --extras bateria`, `caminhao_fora_de_estrada --cor C8A23A
+--cor2 C8A23A --extras carga,frota_d4,frota_u7` (o "47" lido certo nos dois lados e no para-choque), `peca_metade_dianteira --cor 8E3328` e
+`peca_metade_traseira`. **No jogo:** `/dd veiculos ir moto_da_policia|moto_na_delegacia|moto_no_bloqueio|moto_no_presidio|moto_na_calcada|
+patinete|fora_de_estrada|metade|lixo_no_aterro|gondola INDICE VISTA DIST ALT` e `/dd veiculos contar RAIO` (`IrNosVeiculos`; a
+`moto_da_policia` acha todas, e cada lugar também à parte, para o roteiro fotografar cada um; o "ir" procura a até 900 blocos na cidade, 1.500
+a gôndola, 2.500 a mina, o aterro e o bloqueio, 4.000 o carro partido e 6.000 a moto da delegacia, a do presídio e a da calçada, as raras).
+**O medidor:** a fonte `veiculos3` (`variedade.fontes.Veiculos3`, no chunk do mestre): as famílias `moto_da_policia`, `patinete`,
+`fora_de_estrada`, `carro_partido` (a metade da frente) e `caminhao_no_aterro`, o rótulo com a pose; os tipos novos são MAQUINA e PECA, e a
+família `veiculo` do medidor (só os da rua e os militares) não os vê. **Ficam para depois** (o corte do plano-onda1): as pinturas de resgate e de trânsito da moto, o alforje aberto e o guidão
+torto; a pilha de patinetes, o encostado (na parede, no poste) e o patinete no patamar do metrô (a base 10 é da 1R: o contrato
+`PlantaDoMetro.chaoEm`); o fora de estrada sem pneu, na oficina e amassado; o carro encostado no hidrante (o contrato `Sinalizacao.hidrantesPerto`
+da 1R, na costura da integração); o caminhão da rampa do aterro.
+
 ## Medido
 
 ### Na conta (CarrosTest, 16 testes, 06/10/2026)
@@ -1165,6 +1235,35 @@ ir coleta INDICE VISTA DIST ALT` ([[05-ferramentas-de-teste]]).
   bagageiro do baú de entrega no plano do banco, o teto da caixa do caminhão de lixo no plano dos painéis, e o alto dos degraus e da caixa de
   roda da cabine no plano do assoalho (a cabine comum dos caminhões: os de antes, da rua, não são conferidos). As brigas DENTRO da cópia
   embutida (a moto, a bicicleta) são as do modelo original, que o teste não confere (é da rua).
+
+### Na conta (a decoração parte 3, 18/10/2026: MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest, CarroPartidoTest)
+No mundo 11 (`ComposicoesTest.mundo`), com os tipos e os lugares da seção "A decoração parte 3":
+- **as motos da polícia:** em 115 metrópoles, 260 (2,26 por metrópole): a frente da delegacia em 29 de 88 (33%, 4 duplas), os bloqueios em 127
+  de 394 (32%), os presídios em 7 de 51 (14%), a calçada 62 (1 em 138 das 8.538 motos da calçada de antes); nenhuma encosta num veículo de antes
+  nem noutra, todas com a coluna do meio. A meta da linha da lista era "~4 por metrópole", mas as chances dela dão ~2,5 no mundo 11 (0,77
+  delegacia e 3,4 bloqueios por metrópole): ficaram as chances. O molde (4.000): o para-brisa 69%, o giroflex 74%, o alforje da esquerda 57%,
+  no cavalete 25%, no descanso 50%.
+- **os patinetes:** em 115 metrópoles (2.594 km de rua), 1.195 (10,4 por metrópole, 1 a cada 2,2 km de rua); sem a bateria 25%, deitados 59%;
+  nas vilas, nenhum veículo da parte 3.
+- **o fora de estrada:** os 99 números da frota conferidos (um algarismo por casa, nenhum par igual), as 5 cenas (a carga só no carregado, o
+  tombado de lado); o contrato vazio da mina (sem a 1M) não dá nada e não quebra. Desde a revisão (18/10/2026): em toda cena, em todo rumo
+  (de 15 em 15 graus) e em três frações do meio, cada célula a até o `NaMineradora.ALCANCE` (6) do meio: o chunk com um pedaço dele o lista.
+- **o caminhão no aterro:** 66 aterros, 95 caminhões (1,44 por aterro), a tampa levantada em 48, tombados 29 (os mesmos da planta); o chunk do
+  meio de cada um o vê; e (a revisão) de rodas e tombado, em todo rumo, cada célula a até o `NaColeta.ALCANCE` (6) do meio.
+- **o carro partido:** nas 252 rodovias do RodoviasDeAntesTest (567 km), 8 de 33 sedãs sozinhos de frente batida pesada: λ = 0,141 por
+  caminhada de 10 km (a meta 0,15, o teto 0,3); as metades sem dividir coluna, na cor do carro, a até 3,5 blocos dele; no chunk do carro
+  (sem os filtros da queda e da coleta), o carro sai e as duas metades entram (6 conferidos).
+- **a prova do limite** (`CarroPartidoTest.aParte3SoAcrescentaOsDelaETrocaOsPartidos`; desde a revisão, 18/10/2026, também os 3 x 3 chunks em
+  volta dos 8 carros partidos e dos caminhões de 3 aterros com o tombado: antes, a amostra não tinha nenhum sedã trocado nem caminhão do
+  aterro): em 16.507 chunks, a lista de hoje é a da regra de antes menos os sedãs partidos (18 trocas) e mais os veículos da parte 3 (172
+  listagens, 20 delas de caminhões do aterro); dos 50 veículos novos, nenhum encosta em outro veículo do chunk, e os 49 com todos os chunks na
+  amostra saem inteiros (todo chunk com uma célula dele o lista).
+- **o resto:** o `CarrosTest` (as medidas dos 5 modelos novos contra as fichas), o `TrensTest` (nenhuma face pintada no mesmo plano nos 5, um
+  detalhe por vidro) e as digitais de antes (o `RodoviasDeAntesTest`, a `DIGITAL_DA_RUA`), iguais.
+- **no medidor** (a revisão, 18/10/2026: o `VariedadeTest` na amostra cheia, as 60 caminhadas de 10 km dos mundos 11 e 22, com a fonte
+  `veiculos3`): o carro partido 0,18 por caminhada (em 11 das 60), a moto da polícia 0,53 (em 26; no máximo 3 numa caminhada), o patinete
+  0,58 (em 16; no máximo 8, os de uma metrópole); nenhum repetido idêntico; o fora de estrada 0 (sem a 1M) e nenhum caminhão do aterro à vista
+  das caminhadas. As 76 checagens passam: o caminhão de lixo 0,533 por caminhada (a catraca 0,55) e nenhum fora da rua.
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar

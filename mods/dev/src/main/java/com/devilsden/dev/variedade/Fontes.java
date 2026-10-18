@@ -24,7 +24,7 @@ public final class Fontes {
 			// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): uma linha por frente, vazia até a dona a preencher
 			new com.devilsden.dev.variedade.fontes.Mineradora(), // "mineradora": as minas, a rara de longe, com o teto do aterro (1M, 18/10/2026)
 			new com.devilsden.dev.variedade.fontes.Cidade3(), // "cidade3" (1R): os hidrantes e os orelhões da rua (o metrô e o terminal não se veem da rua; o kit da vila é a família kit_da_vila)
-			vazia("veiculos3"), // 1C: a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
+			new com.devilsden.dev.variedade.fontes.Veiculos3(), // "veiculos3" (1C): a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
 			vazia("decoracao3_fora"), // 1F: os interiores das bases, a usinagem, o metrô, os miúdos de verdade, o carrinho de bebê
 			vazia("decoracao3_dentro")); // 1D: o aeroporto, o mercado, os estados aberto e quebrado, as pendências da parte 2, o berço
 

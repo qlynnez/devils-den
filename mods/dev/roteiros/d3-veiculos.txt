@@ -1,0 +1,154 @@
+# A DECORAÇÃO PARTE 3, A FRENTE 1C: OS VEÍCULOS (18/10/2026; o pedido do dono em docs/design/01-capitulo-1-ambientacao.md, "Os cortes da
+# variação e a decoração parte 3" e "Sem restrições inventadas, as 13 respostas e a área rural"; o plano em
+# docs/design/estudos/decoracao3/plano-onda1.md §4.3; como funciona em docs/arquitetura/09-os-carros.md, "A decoração parte 3").
+# Tudo PROPOSTA do agente. MUNDO NOVO (o nome nunca usado: a foto só prova se o log diz "[roteiro] criando o mundo"; repetiu a rodada, o
+# sufixo _b, _c); a semente de sempre. Os lugares: a metrópole (-2720, -4573) das rodadas da variação (as motos da polícia, os patinetes, o
+# carro partido nas rodovias em volta), o aterro sanitário mais perto dela ("/dd aterro_sanitario ir", a 1L), a mina (o "/dd mineradora ir"
+# da 1M: só no mundo da integração, com a 1M) e o pátio dos trens do m4a1b (-2385, -8151). O "/dd veiculos ir" acha o lugar SORTEADO pela
+# conta; o "/dd veiculos contar" diz o que há (vai para o log).
+# O que olhar: a MOTO DA POLÍCIA (a trail alta, na farda da cidade, a cor 2 nos alforjes e nas tampas) na frente da delegacia, no bloqueio
+# (a dupla dos batedores), no pátio do presídio e na calçada: no descanso, deitada ou em pé no cavalete, NADA FLUTUANDO NEM ENTERRADO (o pé
+# do descanso e as manoplas no chão), o para-brisa, o giroflex APAGADO, os alforjes (um arrancado), o bauleto, a antena; o PATINETE na
+# calçada (deitado, no descanso), a cor da frota da cidade, a caixa da bateria vazia; o CAMINHÃO FORA DE ESTRADA com o NÚMERO DA FROTA nos
+# dois lados e no para-choque, lido certo dos dois lados (nenhuma letra), carregado de rachão, o tombado; o CARRO PARTIDO AO MEIO (as duas
+# metades, o oco escuro do corte, o assoalho rasgado no chão, a traseira arrancada e girada); o CAMINHÃO DE LIXO no topo do aterro (o
+# despejo, a tampa levantada) e o tombado no pé dele; a GÔNDOLA com o minério de ferro empobrecido (a pedra cinza com pouca pinta de ferro).
+# Nada dentro de outro veículo nem da parede, sem fogo nem água, nada aceso.
+mundo teste_d3_1c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------- a metrópole: a contagem
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd veiculos contar 700
+# ------------------------------------------------------------------------------------------- a moto da polícia, cada lugar à parte
+# (a revisão da 1C, 18/10/2026: o "ir" de cada lugar; a delegacia, o presídio e a calçada são raros: o "ir" deles procura a até 6.000 blocos)
+comando dd veiculos ir moto_na_delegacia 0 diagonal 4 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_delegacia
+comando dd veiculos ir moto_na_delegacia 0 lado 7 3
+sincronizar 2000
+esperar 200
+foto d3c_moto_delegacia_lado
+comando dd veiculos ir moto_no_bloqueio 0 diagonal 5 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_bloqueio
+comando dd veiculos ir moto_no_bloqueio 0 cima 0 9
+sincronizar 2000
+esperar 200
+foto d3c_moto_bloqueio_cima
+comando dd veiculos ir moto_no_presidio 0 diagonal 5 3
+sincronizar 8000
+esperar 400
+foto d3c_moto_presidio
+comando dd veiculos ir moto_na_calcada 0 diagonal 4 2
+sincronizar 8000
+esperar 400
+foto d3c_moto_calcada
+comando dd veiculos ir moto_da_policia 0 diagonal 14 8
+sincronizar 2000
+esperar 200
+foto d3c_moto_longe
+# ------------------------------------------------------------------------------------------- o patinete na calçada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 1000
+comando dd veiculos ir patinete 0 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto d3c_patinete_0
+comando dd veiculos ir patinete 1 lado 3 1
+sincronizar 5000
+esperar 300
+foto d3c_patinete_1
+comando dd veiculos ir patinete 2 diagonal 3 2
+sincronizar 5000
+esperar 300
+foto d3c_patinete_2
+comando dd veiculos ir patinete 3 cima 0 6
+sincronizar 5000
+esperar 300
+foto d3c_patinete_3_cima
+# ------------------------------------------------------------------------------------------- o carro partido (as rodovias em volta)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 1000
+comando dd veiculos ir metade 0 diagonal 6 3
+sincronizar 8000
+esperar 400
+foto d3c_partido_0
+comando dd veiculos ir metade 0 lado 7 2
+sincronizar 2000
+esperar 200
+foto d3c_partido_0_lado
+comando dd veiculos ir metade 0 cima 0 12
+sincronizar 2000
+esperar 200
+foto d3c_partido_0_cima
+comando dd veiculos ir metade 1 diagonal 6 3
+sincronizar 8000
+esperar 400
+foto d3c_partido_1
+# ------------------------------------------------------------------------------------------- o caminhão de lixo no aterro
+comando dd ir -2720 -4573 90 0 90
+sincronizar 1000
+comando dd aterro_sanitario ir inteiro 0 diagonal 150 70
+sincronizar 8000
+esperar 400
+comando dd veiculos contar 300
+comando dd veiculos ir lixo_no_aterro 0 diagonal 10 5
+sincronizar 5000
+esperar 300
+foto d3c_aterro_0
+comando dd veiculos ir lixo_no_aterro 0 tras 10 4
+sincronizar 2000
+esperar 200
+foto d3c_aterro_0_tras
+comando dd veiculos ir lixo_no_aterro 1 diagonal 10 5
+sincronizar 5000
+esperar 300
+foto d3c_aterro_1
+# ------------------------------------------------------------------------------------------- a gôndola com o minério de ferro empobrecido
+comando dd ir -2385 -8151 160 0 90
+sincronizar 8000
+esperar 400
+comando dd veiculos ir gondola 0 diagonal 10 7
+sincronizar 5000
+esperar 300
+foto d3c_gondola_0
+comando dd veiculos ir gondola 0 cima 0 10
+sincronizar 2000
+esperar 200
+foto d3c_gondola_0_cima
+# ------------------------------------------------------------------------------------------- o fora de estrada na mina (só com a 1M: o mundo da integração)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 1000
+comando dd mineradora ir cava 0 diagonal 80 50
+sincronizar 8000
+esperar 400
+comando dd veiculos contar 400
+comando dd veiculos ir fora_de_estrada 0 diagonal 14 7
+sincronizar 5000
+esperar 300
+foto d3c_fora_0
+comando dd veiculos ir fora_de_estrada 0 lado 14 5
+sincronizar 2000
+esperar 200
+foto d3c_fora_0_lado
+comando dd veiculos ir fora_de_estrada 0 outro_lado 14 5
+sincronizar 2000
+esperar 200
+foto d3c_fora_0_outro_lado
+comando dd veiculos ir fora_de_estrada 0 frente 12 4
+sincronizar 2000
+esperar 200
+foto d3c_fora_0_frente
+comando dd veiculos ir fora_de_estrada 1 diagonal 14 7
+sincronizar 5000
+esperar 300
+foto d3c_fora_1

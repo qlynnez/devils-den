@@ -478,6 +478,23 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-3, 3, 2}})),
+	// --- A DECORAÇÃO PARTE 3 (18/10/2026, a frente 1C; o plano-onda1 §2.2): as METADES DO CARRO PARTIDO (PECA; a pendência da variação aprovada
+	// pelo dono: "o carro cortado ao meio"), o sedã cortado pela função do lab/veiculos/_metade.py, depois das peças da variação e antes do
+	// JIPE (a ficha guardada lê o tipo pelo nome). Quem as põe: o CarroPartido, no lugar do sedã batido de frente da rodovia ---
+	PECA_METADE_DIANTEIRA(new Ficha(Categoria.PECA, 41, 28)
+			.abertura(0.0F)
+			.eixos(-7, -7).massa(0.6F)
+			.portas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-19, 4, 13}, {4, 20, 23}})),
+	PECA_METADE_TRASEIRA(new Ficha(Categoria.PECA, 31, 28)
+			.abertura(0.0F)
+			.eixos(3, 3).massa(0.6F)
+			.portas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-14, -1, 23}, {-1, 15, 14}})),
 	// --- M4A4 (15/10/2026): os VEÍCULOS MILITARES (Categoria.MILITAR, fora da rua: nenhum aparece no trânsito comum; quem os põe é o
 	// Militares, para a base e o bloqueio das etapas seguintes). Os modelos em lab/veiculos/jipe.py, caminhao_militar.py, blindado.py,
 	// helicoptero.py e caca.py (a camuflagem e o número pintado: _militar.py); as fichas, do lab/tipos_java.py. O helicóptero e o caça
@@ -529,6 +546,39 @@ public enum TipoDeCarro {
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"basculador", "espelhos", "giroflex", "quebra_sol", "sacos"}, new double[] {0, 0, 0, 0, 0})
 			.perfil(new int[][] {{-68, -40, 46}, {-40, 6, 47}, {6, 68, 52}, {-60, -57, 49, 2}})),
+	// --- A DECORAÇÃO PARTE 3 (18/10/2026, a frente 1C; o plano-onda1 §2.2), MAQUINA (fora da rua: a Mistura nunca os sorteia), no fim do enum,
+	// depois do CAMINHAO_DE_LIXO: nenhum ordinal de antes anda. A MOTO DA POLÍCIA (a trail dos batedores; a pose de duas rodas pela seção
+	// medida: MotosDaPolicia), o PATINETE elétrico (NaCalcada.daParte3) e o CAMINHÃO FORA DE ESTRADA da mina (NaMineradora: o número da
+	// frota nos acessórios frota_d* e frota_u*). Os modelos em lab/veiculos/moto_da_policia.py, patinete.py e caminhao_fora_de_estrada.py;
+	// as fichas, do lab/tipos_java.py ---
+	MOTO_DA_POLICIA(new Ficha(Categoria.MAQUINA, 34, 14)
+			.abertura(0.0F)
+			.eixos(-11, 11).massa(0.16F)
+			.portas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"alforje_d", "alforje_e", "antena", "bauleto", "cavalete", "giroflex", "para_brisa", "sirene"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0}, 6)
+			.secao(new double[][] {{-7, 18}, {-6.2, 1.7}, {-5.5, 1.1}, {-1, 0}, {1, 0}, {5, 6}, {7, 18}, {7, 19}, {6, 21}, {-6, 21}, {-7, 19}})
+			.perfil(new int[][] {{-17, 17, 21}, {15, 16, 27, 2}, {-8, -5, 24, 6}})),
+	PATINETE(new Ficha(Categoria.MAQUINA, 20, 9)
+			.abertura(0.0F)
+			.eixos(-8, 8).massa(0.01F)
+			.portas(0)
+			.semRodas(1)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"bateria"}, new double[] {0})
+			.secao(new double[][] {{-4.5, 18}, {-3.9, 1.3}, {-3.4, 0.4}, {-1, 0}, {1, 0}, {2, 1}, {4.5, 18}, {4.5, 19}, {1, 20}, {-1, 20}, {-4.5, 19}})
+			.perfil(new int[][] {{-10, 10, 20}})),
+	CAMINHAO_FORA_DE_ESTRADA(new Ficha(Categoria.MAQUINA, 140, 64)
+			.abertura(0.0F)
+			.eixos(-42, 30).massa(40.0F)
+			.portas(0)
+			.semRodas(10)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
+			.perfil(new int[][] {{-70, -38, 62}, {-38, 66, 58}, {66, 70, 36}})),
 	;
 
 	/**
