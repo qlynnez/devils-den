@@ -465,6 +465,9 @@ class LixoNasRuasTest {
 		Rodovias r = mundo();
 		int casas = 0;
 		int comJornal = 0;
+		// a revisão da 1F (18/10/2026): quantos rolos (2, 3 ou 4) e o estado mudam de porta em porta (nada com cara de padrão)
+		int[] rolos = new int[Mobilia.JORNAL_ENROLADO.variantes()];
+		int gastos = 0;
 		for (Povoado c : cidades) {
 			List<com.devilsden.ruinas.cidade.Predio> predios = c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c).predios() : r.planta(c).predios();
 			Set<Long> chunks = new HashSet<>();
@@ -492,12 +495,20 @@ class LixoNasRuasTest {
 				for (LixoNasRuas.Lixo l : LixoNasRuas.jornaisNaPorta(r, r.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
 					assertEquals(Mobilia.JORNAL_ENROLADO, l.mobilia());
 					assertEquals(Leito.Faixa.CALCADA, l.leito().faixa());
+					rolos[LixoNasRuas.varianteDaPorta(l.x(), l.z())]++;
+					gastos += LixoNasRuas.estadoDaPorta(l.x(), l.z()) == Mobilia.Estado.GASTO ? 1 : 0;
 					comJornal++;
 				}
 			}
 		}
 		double f = comJornal / (double) casas;
-		System.out.printf(Locale.ROOT, "[medida] os jornais na porta: %d de %d casas com a frente na calçada (%.1f%%)%n", comJornal, casas, 100 * f);
+		System.out.printf(Locale.ROOT, "[medida] os jornais na porta: %d de %d casas com a frente na calçada (%.1f%%); as variantes %s, %d gastos%n", comJornal,
+				casas, 100 * f, java.util.Arrays.toString(rolos), gastos);
 		assertTrue(casas > 100 && f >= 0.03 && f <= 0.08, "os jornais na porta fora de 3 a 8% das casas: " + f);
+		assertTrue(rolos[0] == 0 && rolos[4] == 0, "na porta, só as pilhas de 2, 3 e 4 rolos: " + java.util.Arrays.toString(rolos));
+		for (int v = 1; v <= LixoNasRuas.VARIANTE_DA_PORTA; v++) {
+			assertTrue(rolos[v] > 0 && rolos[v] <= 0.6 * comJornal, "a pilha de " + (v + 1) + " rolos fora da mistura: " + java.util.Arrays.toString(rolos));
+		}
+		assertTrue(gastos > 0 && gastos < comJornal, "os jornais na porta todos no mesmo estado: " + gastos + " de " + comJornal);
 	}
 }

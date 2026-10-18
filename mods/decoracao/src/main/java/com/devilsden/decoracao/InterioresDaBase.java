@@ -226,9 +226,10 @@ public final class InterioresDaBase {
 					if (arr.ocupa[i] == null) {
 						continue;
 					}
-					Interiores.Movel m = new Interiores.Movel(u0 + i % c.largura, c.y, v0 + i / c.largura, arr.ocupa[i], arr.rumo[i], arr.estado[i], false,
-							arr.variante[i]);
-					moveis.add(m);
+					int x = u0 + i % c.largura;
+					int z = v0 + i / c.largura;
+					int variante = arr.variante[i] != 0 ? arr.variante[i] : varianteDoMiudo(arr.ocupa[i], semente, x, c.y, z);
+					moveis.add(new Interiores.Movel(x, c.y, z, arr.ocupa[i], arr.rumo[i], arr.estado[i], false, variante));
 				}
 				for (Interiores.Movel m : deParede) {
 					moveis.add(new Interiores.Movel(u0 + m.x(), c.y, v0 + m.z(), m.mobilia(), m.rumo(), m.estado(), false, m.variante()));
@@ -272,6 +273,16 @@ public final class InterioresDaBase {
 			}
 		}
 		return new Mobiliada(List.copyOf(moveis), List.copyOf(ambientes), List.copyOf(comodos), Set.copyOf(abertos));
+	}
+
+	/**
+	 * A variante desenhada do miúdo da 1F no cômodo da base (a latinha, a PET, o jornal no chão, o enrolado, as revistas: os pesos da rua,
+	 * LixoNasRuas.varianteDoDado), pela semente da base e pela célula (a revisão da 1F, 18/10/2026: sem ela, toda latinha das bases era a
+	 * vermelha deitada, toda revista o leque). A conta pura, fora do sorteio do cômodo: o resto da base sai igual. 0 no que não tem variante.
+	 */
+	static int varianteDoMiudo(Mobilia m, long semente, int x, int y, int z) {
+		long h = Povoados.mistura(semente ^ SAL ^ chave(x, y, z) * 0x9E3779B97F4A7C15L ^ 0x7A1A_0001L);
+		return LixoNasRuas.varianteDoDado(m, (h >>> 11) * 0x1.0p-53);
 	}
 
 	/**

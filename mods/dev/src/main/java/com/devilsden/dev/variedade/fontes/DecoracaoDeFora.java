@@ -57,7 +57,8 @@ public final class DecoracaoDeFora implements Fonte {
 							Povoados.mistura(f.mobilia().ordinal() * 31L + v * 7L + f.rumo())));
 				}
 				for (LixoNasRuas.Lixo f : LixoNasRuas.jornaisNaPorta(r, trechos, bx, bz)) {
-					l.add(new Coisa("jornais_na_porta", f.x() + 0.5, f.z() + 0.5, "jornais_na_porta", 7L * f.rumo()));
+					int v = LixoNasRuas.varianteDaPorta(f.x(), f.z());
+					l.add(new Coisa("jornais_na_porta", f.x() + 0.5, f.z() + 0.5, "jornais_na_porta:v" + v, 7L * f.rumo() + 31L * v));
 				}
 				for (LixoNasRuas.Lixo f : LixoNasRuas.carrinhosDoChunk(trechos, bx, bz)) {
 					int v = LixoNasRuas.variante(f.mobilia(), f.x(), f.z());

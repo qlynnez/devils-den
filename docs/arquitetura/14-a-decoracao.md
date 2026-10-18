@@ -206,7 +206,8 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   par, o corredor livre, os miúdos dos soldados), o "refeitorio" é o REFEITORIO de hoje no térreo e a SALA_DE_RADIO em cima, o "paiol" o
   PAIOL, o "hangar" a GARAGEM_MILITAR, o "hangar_do_caca" o HANGAR_DO_CACA, a "torre_de_controle" a TORRE_DA_BASE e a "guarita" (o nome que a
   reserva deu) a GUARITA_MILITAR; a torre de vigia é a plataforma aberta (nada). O veículo do desenho fica livre (as células perto do meio
-  dele); o de parede (o extintor, o relógio) só com a parede de verdade no bloco de cima; o prédio bombardeado sem nada inteiro. O ARMÁRIO
+  dele); o de parede (o extintor, o relógio) só com a parede de verdade no bloco de cima; o prédio bombardeado sem nada inteiro; os miúdos (a latinha, a PET, os jornais, as revistas) nas variantes desenhadas, pela semente da
+  base e pela célula (`varianteDoMiudo`, fora do sorteio do cômodo: a revisão de 18/10/2026). O ARMÁRIO
   DE ARMAS ABERTO: em `PAIOL_ABERTO` dos paióis (40%: medido 42%) e em cada armário do alojamento e da sala de rádio com 25%; o estado
   aberto é da 1D (o `InterioresDaBase.ABERTO` o acha pelo nome no enum; até a costura, o armário fica fechado no mundo e a conta diz quais
   abrem). No mundo, o `InterioresDaBase.construir` (o gancho da 1F no `Mobiliar.construir`) põe onde o mundo tem ar, fora das células dos
@@ -222,8 +223,8 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula; até o merge da 1R, as listas vêm vazias e o metrô fica como
   está.
 - **A rua** (`LixoNasRuas`, como funciona em [[17-o-lixo-e-o-aterro]]): os montes de hoje nas mesmas colunas com a divisão nova
-  (`LixoNasRuas.sortear`, o preto em 26%), a variante de cada miúdo pela posição (`LixoNasRuas.variante`), os jornais na porta e o carrinho
-  de bebê (`LixoNasRuas.daCidade`, chamado pelo `InterioresDoMetro.construir`: o Mobiliar põe os miúdos na variante 0, e o retoque troca a
+  (`LixoNasRuas.sortear`, o preto em 26%), a variante de cada miúdo pela posição (`LixoNasRuas.variante`), os jornais na porta (de 2 a 4
+  rolos e o estado, de porta em porta: `varianteDaPorta`, a revisão de 18/10/2026) e o carrinho de bebê (`LixoNasRuas.daCidade`, chamado pelo `InterioresDoMetro.construir`: o Mobiliar põe os miúdos na variante 0, e o retoque troca a
   dele no mesmo chunk).
 - **Fora desta onda** (o corte e a costura): os miúdos dentro dos cômodos dos prédios (o `nosComodos` vazio: o `InterioresTest` da 1D só
   deixa no chão os novos do `NOVOS_DO_CHAO`; a costura acrescenta lá a latinha, a PET, o jornal e as revistas e liga a conta) e o torno na

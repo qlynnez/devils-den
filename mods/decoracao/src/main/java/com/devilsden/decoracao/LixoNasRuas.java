@@ -80,9 +80,11 @@ public final class LixoNasRuas {
 	static final int C_CARRINHO = 21;
 	static final int C_CARRINHO_QUAL = 22;
 	static final int C_PORTA = 23;
-	/** Os canais em uso; 17 a 19 e 24 a 39 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
+	/** Quantos rolos e o estado dos jornais na porta (a revisão da 1F, 18/10/2026: cada porta com os seus, pela posição). */
+	static final int C_PORTA_QUAL = 24;
+	/** Os canais em uso; 17 a 19 e 25 a 39 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
 	static final int[] CANAIS = {0, 1, 2, 3, C_FOCO, C_QUANTOS, C_ONDE_X, C_ONDE_Z, C_QUAL, C_RUMO, C_MANCHA, C_MANCHA_ONDE, C_MANCHA_QUAL, C_FRENTE,
-			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL, C_VARIANTE, C_CARRINHO, C_CARRINHO_QUAL, C_PORTA};
+			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL, C_VARIANTE, C_CARRINHO, C_CARRINHO_QUAL, C_PORTA, C_PORTA_QUAL};
 	/** O lixo novo na SARJETA (a coluna de pista junto do meio-fio: o vento junta ali) e no meio da pista (o plano §5.3 C). */
 	static final double CHANCE_NA_SARJETA = 0.01;
 	static final double CHANCE_NO_MEIO_DA_PISTA = 0.001;
@@ -553,7 +555,10 @@ public final class LixoNasRuas {
 	static final double CHANCE_DO_CARRINHO = 2.0e-6;
 	/** A chance de cada casa (e sobrado) ter os jornais na porta (de 3 a 8% das casas). */
 	static final double JORNAIS_NA_PORTA = 0.05;
-	/** A variante dos jornais na porta (os 4 rolos empilhados, cada um mais amarelo que o de cima: o lab/decoracao3_fora.py). */
+	/**
+	 * A variante desenhada SÓ para a porta (os 4 rolos empilhados, cada um mais amarelo que o de cima: o lab/decoracao3_fora.py); o sorteio
+	 * da rua nunca a tira. A porta também usa a de 2 e a de 3 rolos (varianteDaPorta).
+	 */
 	public static final int VARIANTE_DA_PORTA = 3;
 
 	/**
@@ -574,6 +579,14 @@ public final class LixoNasRuas {
 
 	/** A variante desenhada do miúdo na coluna (x, z), pelos pesos (a conta pura: o mesmo em qualquer ordem dos chunks); 0 sem variante. */
 	public static int variante(Mobilia m, int x, int z) {
+		return varianteDoDado(m, dado(x, z, C_VARIANTE));
+	}
+
+	/**
+	 * A variante desenhada do miúdo pelos pesos, de um dado de 0 a 1 (a conta da rua, do metrô e dos cômodos das bases: cada um dá o dado
+	 * dele); 0 sem variante.
+	 */
+	public static int varianteDoDado(Mobilia m, double dado) {
 		double[] p = PESOS_DAS_VARIANTES.get(m);
 		if (p == null) {
 			return 0;
@@ -582,7 +595,7 @@ public final class LixoNasRuas {
 		for (double q : p) {
 			soma += q;
 		}
-		double u = dado(x, z, C_VARIANTE) * soma;
+		double u = dado * soma;
 		for (int v = 0; v < p.length; v++) {
 			u -= p[v];
 			if (u < 0) {
@@ -616,6 +629,20 @@ public final class LixoNasRuas {
 			}
 		}
 		return saida;
+	}
+
+	/**
+	 * Os JORNAIS NA PORTA, quantos (a revisão da 1F, 18/10/2026: a lista pede de 2 a 5 rolos, e a mesma pilha em toda porta tinha a cara de
+	 * padrão): a de 2 rolos (a variante 1) 25%, a de 3 (a 2: os de baixo mais amarelos) 35%, a de 4 (a VARIANTE_DA_PORTA) 40%, pela posição.
+	 */
+	public static int varianteDaPorta(int x, int z) {
+		double u = dado(x, z, C_PORTA_QUAL);
+		return u < 0.25 ? 1 : u < 0.60 ? 2 : VARIANTE_DA_PORTA;
+	}
+
+	/** O estado dos jornais na porta pela posição: o gasto (molhado, manchado) 65%, o de sempre (já velho) 35%. */
+	static Mobilia.Estado estadoDaPorta(int x, int z) {
+		return dado(x * 3 - 7, z * 11 + 5, C_PORTA_QUAL) < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
 	}
 
 	/** O estado do carrinho na calçada pela posição: tombado 20%, gasto 60%, inteiro 20%. */
@@ -734,8 +761,8 @@ public final class LixoNasRuas {
 				continue;
 			}
 			boolean carrinho = l.mobilia() == Mobilia.CARRINHO_DE_BEBE;
-			Mobilia.Estado e = carrinho ? estadoDoCarrinho(l.x(), l.z()) : Mobilia.Estado.GASTO;
-			int v = carrinho ? variante(l.mobilia(), l.x(), l.z()) : VARIANTE_DA_PORTA;
+			Mobilia.Estado e = carrinho ? estadoDoCarrinho(l.x(), l.z()) : estadoDaPorta(l.x(), l.z());
+			int v = carrinho ? variante(l.mobilia(), l.x(), l.z()) : varianteDaPorta(l.x(), l.z());
 			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(l.mobilia()).estado(l.rumo(), e, v), 2);
 			fez = true;
 		}

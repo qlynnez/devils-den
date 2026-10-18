@@ -218,8 +218,9 @@ final class IrNaDecoracaoDeFora {
 				}
 				if (movel == null || movel.equalsIgnoreCase("jornais_na_porta")) {
 					for (LixoNasRuas.Lixo f : LixoNasRuas.jornaisNaPorta(rodovias, trechos, x0, z0)) {
-						saida.add(new Achado(new Interiores.Movel(f.x(), topo(rodovias, f), f.z(), f.mobilia(), f.rumo(), Mobilia.Estado.GASTO, false,
-								LixoNasRuas.VARIANTE_DA_PORTA), "os jornais na porta", 0));
+						int v = LixoNasRuas.varianteDaPorta(f.x(), f.z());
+						saida.add(new Achado(new Interiores.Movel(f.x(), topo(rodovias, f), f.z(), f.mobilia(), f.rumo(), Mobilia.Estado.GASTO, false, v),
+								"os jornais na porta (" + (v + 1) + " rolos)", 0));
 					}
 				}
 			}
@@ -331,7 +332,8 @@ final class IrNaDecoracaoDeFora {
 			metro.merge(a.m().mobilia().name(), 1, Integer::sum);
 		}
 		Map<String, Integer> miudos = new TreeMap<>();
-		int raioDosMiudos = Math.min(raio, 512);
+		// a busca dos miúdos (miudos) anda até 160 blocos: o rótulo diz o raio de verdade (a revisão da 1F; antes dizia "a até 512")
+		int raioDosMiudos = Math.min(raio, 160);
 		for (Achado a : miudos(rodovias, px, pz, null)) {
 			if (a.distancia() <= raioDosMiudos) {
 				miudos.merge(a.m().mobilia().name() + ":v" + a.m().variante(), 1, Integer::sum);

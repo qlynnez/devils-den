@@ -71,8 +71,9 @@ medidos têm a data.
   enrolado 2, as revistas 1, a pilha de jornais 0,5, a PET 4, as garrafas 3, a LATINHA 2,5, as latas 1, os cacos 2; o preto em 26%) e dos
   focos (a latinha, o enrolado e as revistas na lixeira; a pilha amarrada e a latinha na caçamba); a variante desenhada de cada miúdo pela
   posição (o canal 20: a PET deitada, de pé, amassada, sem a tampa, o grupo; a latinha deitada, de pé, amassada, pisada); os JORNAIS NA
-  PORTA (os rolos empilhados na calçada da frente do portão de 5% das casas e dos sobrados: medido 4,4%, o canal 23) e o CARRINHO DE BEBÊ
-  vazio, raríssimo (2 em 1 milhão de colunas de calçada, ~0,06 por cidade: os canais 21 e 22). Os canais 24 a 39 ficam de reserva.
+  PORTA (os rolos empilhados na calçada da frente do portão de 5% das casas e dos sobrados: medido 4,4%, o canal 23; 2, 3 ou 4
+  rolos, gastos ou não, pelo canal 24) e o CARRINHO DE BEBÊ
+  vazio, raríssimo (2 em 1 milhão de colunas de calçada, ~0,06 por cidade: os canais 21 e 22). Os canais 25 a 39 ficam de reserva.
 
 ### O aterro sanitário (Ruínas: o pacote `residuos`)
 - **O dado real e a raridade** (a crítica, ponto 9; o padrão da pergunta 7 ao dono): o SNIS-RS 2020 dá 1 aterro sanitário para cada 7,0

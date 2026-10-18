@@ -183,6 +183,40 @@ class InterioresDaBaseTest {
 		assertTrue(f >= fracao, chave + " em só " + Math.round(100 * f) + "% dos cômodos (o mínimo, " + Math.round(100 * fracao) + "%)");
 	}
 
+	/**
+	 * Os MIÚDOS das bases variam (a revisão da 1F, 18/10/2026; nada com cara de padrão): a latinha, as revistas, o jornal enrolado, a PET e o
+	 * jornal no chão saem nas variantes desenhadas (nenhuma passa de 60% das dele), nunca a pilha da porta.
+	 */
+	@Test
+	void osMiudosDasBasesVariam() {
+		Map<Mobilia, int[]> conta = new EnumMap<>(Mobilia.class);
+		for (Porte p : Porte.values()) {
+			for (int k = 0; k < AMOSTRA; k++) {
+				for (Interiores.Movel x : base(p, k).moveis()) {
+					if (x.mobilia().variantes() > 1 && x.mobilia().miudo()) {
+						conta.computeIfAbsent(x.mobilia(), m -> new int[m.variantes()])[x.variante()]++;
+					}
+				}
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		conta.forEach((m, c) -> t.append(' ').append(m).append(java.util.Arrays.toString(c)));
+		System.out.println("[InterioresDaBaseTest] as variantes dos miúdos:" + t);
+		for (Mobilia m : new Mobilia[] {Mobilia.LATINHA, Mobilia.REVISTAS, Mobilia.JORNAL_ENROLADO}) {
+			int[] c = conta.get(m);
+			assertTrue(c != null, "nenhum " + m + " nas bases");
+			int total = java.util.Arrays.stream(c).sum();
+			int distintas = 0;
+			for (int q : c) {
+				distintas += q > 0 ? 1 : 0;
+				assertTrue(q <= 0.6 * total, m + " com uma variante só: " + java.util.Arrays.toString(c));
+			}
+			assertTrue(distintas >= 3, m + " com menos de 3 variantes: " + java.util.Arrays.toString(c));
+		}
+		int[] rolos = conta.get(Mobilia.JORNAL_ENROLADO);
+		assertEquals(0, rolos[LixoNasRuas.VARIANTE_DA_PORTA], "a pilha da porta dentro da base");
+	}
+
 	@Test
 	void aColocadaGiradaLevaOMovelParaACelulaCerta() {
 		DesenhosDaBase.Desenho d = desenho(Porte.BATALHAO, 3);

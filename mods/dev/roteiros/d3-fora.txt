@@ -16,7 +16,7 @@
 # - O METRÔ (pela base 10 da 1R): os miúdos na plataforma, no mezanino, no acesso e no lastro; o extintor e o relógio no azulejo;
 # - OS MIÚDOS DE VERDADE nas calçadas (o pedido do dono: "não sejam meros pixels"): a latinha (deitada, de pé, amassada, pisada), a garrafa PET
 #   (deitada, de pé, amassada, sem a tampa, o grupo), o jornal (as folhas, o dobrado, o amarelado, o enrugado), o enrolado, as revistas, a
-#   pilha amarrada; os JORNAIS NA PORTA (os rolos empilhados na frente do portão, cada um mais amarelo que o de cima);
+#   pilha amarrada; os JORNAIS NA PORTA (de 2 a 4 rolos na frente do portão, os de baixo mais amarelos; cada porta com a sua);
 # - O CARRINHO DE BEBÊ vazio na calçada (raríssimo: a busca vai até 16.000 blocos).
 # Nenhuma letra (as colunas do jornal e as capas em blocos de cor; a lata e a garrafa sem marca), nada aceso, sem água, nada voando.
 mundo teste_d3_1f 20261003
@@ -70,6 +70,11 @@ comando dd decoracao_fora ir base 0 frente 3 1 torre_da_base
 sincronizar 5000
 esperar 300
 foto d3f_torre_0
+# a torre tem dois cômodos colados (o fuste e a cabine do alto, a uns 11 blocos acima): o índice 1 é o outro (a revisão da 1F)
+comando dd decoracao_fora ir base 1 frente 3 1 torre_da_base
+sincronizar 3000
+esperar 300
+foto d3f_torre_1
 comando dd decoracao_fora ir base 0 frente 4 2 hangar_do_caca
 sincronizar 5000
 esperar 300
