@@ -40,8 +40,9 @@ inclinado para o outro lado ("em inclinação negativa"), o lançamento, o updat
 ⚠ **A logo oficial (análise do agente, 18/10/2026).** A logo do Minecraft é marca da Mojang. As diretrizes de uso, nas cópias
 conferidas (a página oficial não abriu daqui), proíbem nome ou logo que faça um projeto parecer oficial e pedem um aviso do tipo
 "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT". O jeito seguro: "um modpack para
-Minecraft" e o aviso na legenda. O Trailer 1 usa a palavra MINECRAFT na fonte em pixel nossa, não a logo. A escolha entre a logo
-oficial e a nossa é do dono; a regra da arte nova é [[arte-texturas-e-modelos]].
+Minecraft" e o aviso na legenda. O Trailer 1 usa a palavra MINECRAFT na fonte em pixel nossa, não a logo. **A decisão do dono
+(20/10/2026): a nossa.** Todos os trailers levam a mesma logo e as mesmas letras: a fonte em pixel do Trailer 1 e o símbolo do
+Devils Den, a caveira na frente do símbolo nuclear; nada da logo oficial ([[arte-texturas-e-modelos]]).
 
 ## O modelo da legenda (a forma fixa)
 
@@ -52,7 +53,7 @@ oficial e a nossa é do dono; a regra da arte nova é [[arte-texturas-e-modelos]
 | 3. o contexto | no Trailer 1, o que é o Devils Den; nos seguintes, uma linha de contexto e o tema do trailer | o tom da lore ([[../lore/00-canone]]); os "200 anos" são do dono (18/10/2026), a lore não diz quanto tempo passou |
 | 4. o suspense | uma pergunta no fim do contexto (no Trailer 1: "Ou será que é só isso mesmo?") | ideia do dono |
 | 5. 📓 DIÁRIO DE DESENVOLVIMENTO · <lançamento> | as seções fixas: 🌍 Biomas · 🏙️ O mundo depois do fim · ⚙️ Modificações · 🔜 Próximos passos | **só o que aparece no vídeo do post** (o resto se mostra nos próximos); seção sem novidade sai |
-| 6. o rodapé | 🎬 como as cenas foram feitas · 🧱 Minecraft Java 1.20.1 · Fabric · 📦 Em breve na CurseForge · 🎵 a música · 🎙️ a narração · o aviso de que não é oficial | fixo em todo post |
+| 6. o rodapé | 🎬 como as cenas foram feitas · 🧱 Minecraft Java 1.20.1 · Fabric · 📦 Em breve na CurseForge · 🎵 a música · 🎙️ a narração · o aviso de que não é oficial · nos trailers, o aviso de que as animações são cinematográficas | fixo em todo post |
 | 7. as hashtags | `#DevilsDen #Minecraft #Modpack #MinecraftMods #PosApocaliptico` | as mesmas 5 em todo post |
 
 - **O limite**: 2.200 caracteres por legenda (o do Instagram); medir antes de entregar.
@@ -66,6 +67,9 @@ oficial e a nossa é do dono; a regra da arte nova é [[arte-texturas-e-modelos]
 |---|---|---|---|
 | Trailer 1 (o Reel 01) | Alpha 1.0 | os 5 biomas (o Ermo de Pedra no plano do bloqueio militar, medido no mundo do vídeo); a metrópole e a torre rasgada; o avião caído na cidade; a rodovia com o engarrafamento abandonado; a caçamba de lixo; a metalúrgica; o bloqueio militar | [[reel-01-devils-den]] (a seção 8) |
 | Demonstrações 1 a 3 | Alpha 1.0 | o transporte (os pontos de ônibus, o ônibus, o metrô da entrada à saída: a plataforma, o trem, o túnel); os locais internos (o mercado, a lanchonete, o restaurante, uma loja, a casa, o hospital: a recepção e os quartos); a cena urbana (as ruas, a ambulância, os carros, a lixeira, a moto, a bicicleta, os prédios destruídos, a igreja e a capela) | [[demo-alpha-1-0]] |
+
+**O plano de quando cada coisa aparece** (20/10/2026): o Trailer 2 mostra a cidade por dentro, o 3 as estruturas fora das cidades
+e o 4 os biomas e as catástrofes ([[trailers-2-3-4]]).
 
 **Ainda não mostrado** (o dono, 18/10/2026: vem visualmente nos próximos trailers, e não entra na legenda antes): as decorações dos
 ambientes urbanos (lanchonetes, restaurantes, farmácias, hospitais), que são o próximo passo; o corpo de bombeiros; a polícia; as
