@@ -31,6 +31,7 @@ tentamos esse efeito?" ou "como começo um vídeo novo?".
 | peça | formato | estado | documento |
 |---|---|---|---|
 | Reel 01 — apresentação do Devils Den | vertical 1080 x 1920, 24 quadros/s, 39,8 s | **fechado** pelo dono em 18/10/2026, depois da revisão 1 (o brilho do símbolo sem o quadrado e a voz do ElevenLabs, limpa); o mp4 com e sem a música em `reels/reel-01-devils-den/` | [[reel-01-devils-den]] |
+| Demonstrações do Alpha 1.0 (o transporte, os locais internos, a cena urbana) — o gostinho do Trailer 2 | vertical 1080 x 1920, 30 quadros/s, 36 a 40 s cada, da gravação de tela do dono, com a noite, a lanterna e o VHS | entregues em 19/10/2026 para o dono assistir (os mp4 em `reels/demo-alpha-1-0/`) | [[demo-alpha-1-0]] |
 
 ## Onde ficam as coisas
 

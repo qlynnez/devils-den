@@ -122,6 +122,18 @@ trecho, e `python lab/video/pos.py codificar` gera os dois mp4 dos quadros pront
   anterior, antes de ser substituída, vai para `C:\Users\pedro\.devilsden-build-video\video\<peça>\entregas\`.
 - **Antes de dar por terminado**: `python lab/t_docs.py`, e o `python lab/backup_memoria.py` se a memória mudou.
 
+## O atalho: um vídeo a partir de uma gravação do jogo (19/10/2026)
+
+Quando o dono grava a tela andando pelo jogo, não há Blender nem render ([[demo-alpha-1-0]], `lab/video/demo.py`):
+1. **O mapa da gravação**: um quadro a cada 4 s em folhas com o tempo (uma gravação de 8 min dá 4 folhas). Nele se acham os temas e o
+   que evitar: o chat dos comandos, as dicas de item, os anéis de carregamento, alguém andando no fundo.
+2. **Os cortes** numa lista (o segundo e a duração), conferidos numa folha com o começo, o meio e o fim de cada trecho, já no recorte
+   vertical do meio da tela (sem a barra da janela, a hotbar e a barra de tarefas).
+3. **Um quadro de teste com todos os efeitos** antes de rodar: no primeiro, o foco da lanterna cobria a tela inteira e não parecia
+   noite.
+4. **O render desacoplado** (Start-Process), os três vídeos em paralelo, direto para o mp4: se a cota de tokens acabar, eles saem
+   sozinhos.
+
 ## O que o Reel 01 ensinou (para o próximo sair mais rápido)
 
 | o que aconteceu | o que fazer |

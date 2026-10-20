@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 18/10/2026
+atualizado: 19/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **43 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **44 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -59,6 +59,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-blender-por-codigo-confia-no-tipo]] | por código, reavalie a cena antes de medir (o objeto novo não tem posição), ache o nó pelo tipo (o Blender do dono é em português) e regrave a chave no mesmo quadro (a Action do 5.x não tem fcurves) | ÚTIL | video |
 | [[o-vidro-do-eevee-e-transparencia]] | o vidro por transmissão sai leitoso no EEVEE; o vidro de jogo atual é transparência (alfa ~0,14) com reflexo, e o furo do quebrado continua furo | ÚTIL | video |
 | [[o-brilho-precisa-de-margem]] | o brilho, a sombra ou o desfoque em 2D se fazem numa tela maior (3 a 4 raios de margem de cada lado, antes de desfocar): na tela do tamanho do desenho a luz bate na borda e vira um quadrado; confira com o contraste puxado | ÚTIL | video |
+| [[a-noite-de-mentira-pede-profundidade]] | a gravação de dia vira noite com lanterna só se a luz cair com a distância de cada ponto (um modelo de profundidade local): o perto claro, o fundo e o céu quase pretos; o círculo desenhado na tela parece pós-edição | ÚTIL | video |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -113,6 +114,7 @@ render e a pós).
 | "a câmera foi parar debaixo do chão" / "o nó Principled BSDF não existe" / "action.fcurves deu erro" | [[o-blender-por-codigo-confia-no-tipo]] |
 | "o vidro saiu leitoso" / "não se vê nada pela janela no render" | [[o-vidro-do-eevee-e-transparencia]] |
 | "apareceu um quadrado (uma mancha) em volta do brilho" / "a luz está cortada" / "vamos pôr um brilho (sombra, halo) atrás do título" | [[o-brilho-precisa-de-margem]] |
+| "vamos escurecer o vídeo e pôr uma lanterna" / "a lanterna parece pós-edição" / "transformar o dia em noite" | [[a-noite-de-mentira-pede-profundidade]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

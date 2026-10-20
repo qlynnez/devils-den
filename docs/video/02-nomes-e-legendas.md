@@ -28,6 +28,9 @@ tem sempre a mesma forma.**
 - **Trailer N**, em sequência: Trailer 1, Trailer 2, Trailer 3... (o dono). A contagem não recomeça a cada lançamento (proposta do
   agente: o número conta os trailers, o lançamento diz de onde vem o conteúdo).
 - A primeira linha da legenda junta os dois: **`☢️ DEVILS DEN · TRAILER N | <lançamento>`** (o Trailer 1: "Alpha 1.0").
+- **As demonstrações** (o dono, 19/10/2026): vídeos curtos da gravação do jogo, entre um trailer e outro, como gostinho do
+  próximo. No alto do vídeo vai "Demonstração do Alpha 1.0" ([[demo-alpha-1-0]]). Proposta do agente para a legenda:
+  `☢️ DEVILS DEN · DEMONSTRAÇÃO N | <lançamento> · <tema>`, com a mesma forma do diário.
 
 ## O letreiro nos vídeos (o dono, 18/10/2026)
 
@@ -62,6 +65,7 @@ oficial e a nossa é do dono; a regra da arte nova é [[arte-texturas-e-modelos]
 | post | lançamento | o que o vídeo mostra | documento (a legenda) |
 |---|---|---|---|
 | Trailer 1 (o Reel 01) | Alpha 1.0 | os 5 biomas (o Ermo de Pedra no plano do bloqueio militar, medido no mundo do vídeo); a metrópole e a torre rasgada; o avião caído na cidade; a rodovia com o engarrafamento abandonado; a caçamba de lixo; a metalúrgica; o bloqueio militar | [[reel-01-devils-den]] (a seção 8) |
+| Demonstrações 1 a 3 | Alpha 1.0 | o transporte (os pontos de ônibus, o ônibus, o metrô da entrada à saída: a plataforma, o trem, o túnel); os locais internos (o mercado, a lanchonete, o restaurante, uma loja, a casa, o hospital: a recepção e os quartos); a cena urbana (as ruas, a ambulância, os carros, a lixeira, a moto, a bicicleta, os prédios destruídos, a igreja e a capela) | [[demo-alpha-1-0]] |
 
 **Ainda não mostrado** (o dono, 18/10/2026: vem visualmente nos próximos trailers, e não entra na legenda antes): as decorações dos
 ambientes urbanos (lanchonetes, restaurantes, farmácias, hospitais), que são o próximo passo; o corpo de bombeiros; a polícia; as
