@@ -3,7 +3,7 @@
 bloco a bloco, para o Blender (lab/video/blender_mundo.py). Nada é inventado: cada face vem de um bloco que o mod gerou, com o
 modelo e a textura que o jogo usa (lab/video/assets.py) e os veículos com a ficha gravada no mundo (lab/video/veiculos.py).
 
-    python lab/video/mundo.py MUNDO X0 Z0 X1 Z1 [--y0 N] [--y1 N] [--saida PASTA] [--nome NOME] [--sem-veiculos]
+    python lab/video/mundo.py MUNDO X0 Z0 X1 Z1 [--y0 N] [--y1 N] [--saida PASTA] [--nome NOME] [--sem-veiculos] [--separar ARQ.json]
 
 MUNDO é o nome da pasta em C:\\Users\\pedro\\.devilsden-build\\run\\saves (ou um caminho). A área vai de X0,Z0 (incluído) a
 X1,Z1 (excluído), em blocos. Sem --y0, a área começa 6 blocos abaixo do chão mais baixo dela (o subsolo que ninguém vê fica
@@ -11,13 +11,15 @@ fora). A saída (o padrão é C:\\Users\\pedro\\.devilsden-build\\video\\mundo\\
 - NOME.npz: os vértices (em blocos, relativos à 'origem'), as faces (quads), a UV no atlas, o material de cada face;
 - NOME_atlas.png e NOME_props.png: as texturas dos blocos juntas e as propriedades de cada texel (aspereza, metal, brilho, vidro);
 - NOME_veiculos.png e NOME_veiculos_props.png: as texturas compostas dos veículos (a pintura, a cor, os vidros, a ferrugem);
-- NOME.json: o resumo (os blocos sem modelo, as contagens, a origem, os veículos).
+- NOME.json: o resumo (os blocos sem modelo, as contagens, a origem, os veículos e, com o --separar, os grupos: os objetos à
+  parte, cada um com o pivô, o eixo e o ângulo de aberto; ver "os objetos separados", abaixo).
 
 A conta: os cubos cheios e opacos escondem a face do vizinho (a do jogo); o modelo com "cullface" some contra o cubo opaco; fora
 da área conta como opaco (a borda da área não vira parede). A face guarda a textura original (o atlas tem 1 texel de borda
 repetida para o filtro "Closest" do Blender não pegar o vizinho).
 """
 import json
+import math
 import os
 import sys
 import time
@@ -146,12 +148,13 @@ def escolha_vetor(lista, xs, ys, zs):
 
 # ------------------------------------------------------------------------------------------- a malha
 class Malha:
-    """As faces juntadas: pontas (Q,4,3) em blocos absolutos, uv (Q,4,2) em texels, a chave da textura e o material."""
+    """As faces juntadas: pontas (Q,4,3) em blocos absolutos, uv (Q,4,2) em texels, a chave da textura, o material e o grupo (0 é o
+    mundo; desde 21/10/2026, os objetos separados do --separar levam o número deles)."""
 
     def __init__(self):
-        self.pts, self.uv, self.tex, self.mat = [], [], [], []
+        self.pts, self.uv, self.tex, self.mat, self.grp = [], [], [], [], []
 
-    def junta(self, pts, uv, chave_tex, mat):
+    def junta(self, pts, uv, chave_tex, mat, grupo=0):
         n = len(pts)
         if n == 0:
             return
@@ -162,11 +165,14 @@ class Malha:
         self.uv.append(np.asarray(uv, np.float32).reshape(n, 4, 2)[:, inv])
         self.tex.append(np.full(n, chave_tex, np.int32))
         self.mat.append(np.full(n, mat, np.int8))
+        self.grp.append(np.full(n, grupo, np.int16))
 
     def arrays(self):
         if not self.pts:
-            return np.zeros((0, 4, 3), np.float32), np.zeros((0, 4, 2), np.float32), np.zeros(0, np.int32), np.zeros(0, np.int8)
-        return (np.concatenate(self.pts), np.concatenate(self.uv), np.concatenate(self.tex), np.concatenate(self.mat))
+            return (np.zeros((0, 4, 3), np.float32), np.zeros((0, 4, 2), np.float32), np.zeros(0, np.int32), np.zeros(0, np.int8),
+                    np.zeros(0, np.int16))
+        return (np.concatenate(self.pts), np.concatenate(self.uv), np.concatenate(self.tex), np.concatenate(self.mat),
+                np.concatenate(self.grp))
 
 
 class Texturas:
@@ -361,7 +367,7 @@ def props_da_textura(nome, im):
 
 def escrever(saida, nome, malha, texs, veiculos, origem, resumo):
     os.makedirs(saida, exist_ok=True)
-    pts, uv, tex, mat = malha.arrays()
+    pts, uv, tex, mat, grp = malha.arrays()
     atlas, lugares = empacotar(texs.imagens)
     props = np.zeros_like(atlas)
     for i, (px, py, w, h) in enumerate(lugares):
@@ -385,6 +391,7 @@ def escrever(saida, nome, malha, texs, veiculos, origem, resumo):
         pts = np.concatenate([pts, vpts.astype(np.float32)])
         uv_atlas = np.concatenate([uv_atlas, vuv.astype(np.float32)])
         mat = np.concatenate([mat, np.full(len(vpts), MAT_VEICULOS, np.int8)])
+        grp = np.concatenate([grp, np.asarray(veiculos.get("grupo", np.zeros(len(vpts))), np.int16)])
     # o ladrilho de cada face (64 x 64 blocos, pelo meio da face): no Blender cada ladrilho vira um objeto, e o EEVEE deixa de
     # desenhar o que está fora da câmera (a cidade inteira passa de 8 milhões de faces)
     o = np.array(origem, np.float32)
@@ -399,7 +406,7 @@ def escrever(saida, nome, malha, texs, veiculos, origem, resumo):
     verts = unicos.astype(np.float32) / 64.0
     faces = inverso.reshape(-1, 4).astype(np.int32)
     np.savez_compressed(os.path.join(saida, f"{nome}.npz"), verts=verts, faces=faces, uv=uv_atlas.reshape(-1, 2), mat=mat,
-                        ladrilho=ladrilho, origem=np.array(origem, np.int64))
+                        ladrilho=ladrilho, origem=np.array(origem, np.int64), grupo=grp)
     Image.fromarray(atlas).save(os.path.join(saida, f"{nome}_atlas.png"))
     Image.fromarray(props).save(os.path.join(saida, f"{nome}_props.png"))
     resumo.update({"faces": int(len(faces)), "vertices": int(len(verts)), "atlas": [int(AW), int(AH)], "texturas": len(texs.imagens)})
@@ -477,6 +484,105 @@ def mapa(saida, nome, ids, paleta, fichas, x0, y0, z0, texs_assets, escala=3):
     return alturas
 
 
+# ------------------------------------------------------------------------------------------- os objetos separados (21/10/2026)
+# O --separar ARQ.json (o Trailer 2: os props que se mexem só no vídeo) tira da malha do mundo o que vai ser animado e o entrega como
+# objetos à parte, cada um com o pivô (onde gira), o eixo e o ângulo de "aberto" (no mundo do jogo; o blender_mundo.py põe a origem do
+# objeto no pivô). A lista, um item por objeto:
+#   {"rotulo": "porta", "carro": [x, y, z], "parte": "porta_esquerda", "fechar": true}   a parte do modelo do veículo (o grupo do .bbmodel)
+#        cujo bloco está em (x, y, z); "fechar" tira a porta aberta da ficha (o veículo começa fechado); o giro de aberto é o do jogo
+#   {"rotulo": "tampa", "bloco": [x, y, z], "textura": "tampa", "pivo_modelo": [8, 18, 14.5], "eixo_modelo": "x", "angulo": 100}
+#        o bloco sai da malha; as faces cuja textura tem o "textura" viram o objeto (sem ele, o bloco inteiro); o pivô e o eixo no
+#        espaço do modelo (pixels), girados pelo blockstate
+#   {"rotulo": "garrafa", "modelo": "devilsden_decoracao:block/garrafas_de_vidro", "elementos": [0, 1], "sem_giro": true,
+#        "em": [x, y, z], "eixo": [0, 0, 1]}   uma peça solta (fora do mundo): os elementos pedidos do modelo, centrada em "em"
+#   {"rotulo": "vidro_1", "modelo": "devilsden_ruinas:block/vidraca_trincado_4", "no_bloco": [x, y, z], "y": 90}
+#        a peça no lugar de um bloco, girada como o blockstate (o x e o y): os estágios da vidraça no bloco do golpe
+EIXOS = {"x": (1.0, 0.0, 0.0), "y": (0.0, 1.0, 0.0), "z": (0.0, 0.0, 1.0)}
+
+
+def _novo_grupo(grupos, it, **kw):
+    grupos.append(dict({"id": len(grupos) + 1, "rotulo": it["rotulo"]}, **kw))
+    return len(grupos)
+
+
+def tirar_blocos(ids, paleta, x0, y0, z0, itens):
+    """Os blocos pedidos saem da malha do mundo (viram ar); devolve [(item, chave do estado)]."""
+    out = []
+    nx, ny, nz = ids.shape
+    for it in itens:
+        if "bloco" not in it:
+            continue
+        x, y, z = it["bloco"]
+        i, j, k = x - x0, y - y0, z - z0
+        if not (0 <= i < nx and 0 <= j < ny and 0 <= k < nz) or ids[i, j, k] == 0:
+            print(f"  ⚠ separar: nada em {it['bloco']} ({it['rotulo']})")
+            continue
+        out.append((it, paleta[int(ids[i, j, k])]))
+        ids[i, j, k] = 0
+    return out
+
+
+def juntar_blocos(assets, texs, malha, separados, grupos):
+    """Os blocos tirados voltam: as faces do filtro (ou todas) no grupo novo, o resto no mundo (grupo 0)."""
+    for it, chave in separados:
+        x, y, z = it["bloco"]
+        nome, props = separa_estado(chave)
+        faces, giro = [], np.eye(3)
+        for n, lista in enumerate(assets.opcoes(nome, props)):
+            v = A.escolha(lista, x, y, z)
+            faces += A.faces_da_variante(assets, v)
+            if n == 0:
+                giro = A._rot("y", -v.get("y", 0)) @ A._rot("x", -v.get("x", 0))
+        base = np.array([x, y, z], float)
+        if "pivo_modelo" in it:
+            piv = base + (giro @ (np.array(it["pivo_modelo"], float) - 8) + 8) / 16.0
+            eixo = giro @ np.array(EIXOS[it.get("eixo_modelo", "x")])
+        else:
+            piv, eixo = base + np.array([0.5, 0.0, 0.5]), np.array(EIXOS["y"])
+        g = _novo_grupo(grupos, it, tipo="bloco", estado=chave, pivo=[float(v) for v in piv], eixo=[float(v) for v in eixo],
+                        angulo=math.radians(float(it.get("angulo", 0.0))))
+        filtro = it.get("textura")
+        for pts, uv, ref, _cull, tint in faces:
+            k = texs.chave(ref, A.tinta_do_bloco(nome) if tint >= 0 else None)
+            malha.junta((pts + base)[None], uv[None], k, MAT_BLOCOS, g if (not filtro or filtro in ref) else 0)
+
+
+def juntar_pecas(assets, texs, malha, itens, grupos):
+    """As peças soltas: os elementos pedidos de um modelo, centrados no ponto 'em' (o pivô)."""
+    for it in itens:
+        if "modelo" not in it:
+            continue
+        m = assets.modelo(it["modelo"])
+        sel = [dict(e) for i, e in enumerate(m["elements"] or []) if "elementos" not in it or i in it["elementos"]]
+        if it.get("sem_giro"):
+            for e in sel:
+                e.pop("rotation", None)
+        chave = "ddpeca:" + it["rotulo"]
+        assets._modelo[chave] = {"textures": m["textures"], "elements": sel}
+        faces = A.faces_da_variante(assets, {"model": chave, "x": it.get("x", 0), "y": it.get("y", 0)})
+        if not faces:
+            print(f"  ⚠ separar: a peça {it['rotulo']} não tem faces")
+            continue
+        todos = np.concatenate([f[0] for f in faces])
+        if "no_bloco" in it:
+            # a peça no lugar de um bloco (o x e o y do blockstate giram como no jogo): o estágio da vidraça no bloco dela
+            bx, by, bz = it["no_bloco"]
+            meio = np.array([-bx, -by, -bz], float)
+            em = np.array([0.0, 0.0, 0.0])
+            g = _novo_grupo(grupos, it, tipo="peca", modelo=it["modelo"], pivo=[bx + 0.5, by + 0.5, bz + 0.5], eixo=[0.0, 1.0, 0.0],
+                            angulo=0.0, tamanho=[1.0, 1.0, 1.0])
+            for pts, uv, ref, _cull, _tint in faces:
+                malha.junta((pts - meio)[None], uv[None], texs.chave(ref, None), MAT_BLOCOS, g)
+            continue
+        meio = (todos.min(0) + todos.max(0)) / 2
+        em = np.array(it.get("em", [0, 0, 0]), float)
+        g = _novo_grupo(grupos, it, tipo="peca", modelo=it["modelo"], pivo=[float(v) for v in em],
+                        eixo=[float(v) for v in it.get("eixo", (0, 0, 1))], angulo=0.0,
+                        tamanho=[float(v) for v in todos.max(0) - todos.min(0)])
+        for pts, uv, ref, _cull, _tint in faces:
+            malha.junta((pts - meio + em)[None], uv[None], texs.chave(ref, None), MAT_BLOCOS, g)
+
+
 def main():
     if len(sys.argv) < 6:
         print(__doc__)
@@ -496,18 +602,42 @@ def main():
     t1 = time.time()
     assets = A.Assets()
     texs = Texturas(assets)
+    pedido = []
+    if arg("separar", None):
+        with open(arg("separar", None), encoding="utf-8") as f:
+            pedido = json.load(f)
+    grupos = []
+    separados = tirar_blocos(ids, paleta, x0, y0, z0, pedido)
     malha, contagem, sem_modelo = montar_malha(assets, ids, paleta, x0, y0, z0, texs, log)
+    juntar_blocos(assets, texs, malha, separados, grupos)
+    juntar_pecas(assets, texs, malha, pedido, grupos)
     t2 = time.time()
     veiculos = None
     n_veic = 0
     if "--sem-veiculos" not in sys.argv:
         import veiculos as V
         carros = [f for f in fichas if f.get("id") == "devilsden_carros:carro"]
-        veiculos = V.montar_todos(carros)
+        sep_carros = {}
+        for it in pedido:
+            if "carro" in it:
+                s = sep_carros.setdefault(tuple(it["carro"]), {"partes": {}, "fechar": False})
+                s["partes"][it["parte"]] = it["rotulo"]
+                s["fechar"] = s["fechar"] or bool(it.get("fechar"))
+        veiculos = V.montar_todos(carros, separar=sep_carros)
         n_veic = len(carros)
+        nums = {}
+        for it in pedido:
+            if "carro" in it:
+                a = veiculos["abre"].get(it["rotulo"])
+                if a is None:
+                    print(f"  ⚠ separar: a parte {it['parte']} do carro em {it['carro']} não saiu")
+                    continue
+                nums[it["rotulo"]] = _novo_grupo(grupos, it, tipo="carro", parte=it["parte"], pivo=a["pivo"], eixo=a["eixo"],
+                                                 angulo=a["angulo"])
+        veiculos["grupo"] = np.array([nums.get(r, 0) if r else 0 for r in veiculos["rotulos"]], np.int16)
     t3 = time.time()
     resumo = {"mundo": pasta, "area": [x0, y0, z0, x1, y1, z1], "origem": [x0, y0, z0], "blocos": len(contagem),
-              "sem_modelo": sorted(sem_modelo), "veiculos": n_veic,
+              "sem_modelo": sorted(sem_modelo), "veiculos": n_veic, "grupos": grupos,
               "fichas": sorted({f.get("id") for f in fichas}), "tempos_s": [round(t1 - t0, 1), round(t2 - t1, 1), round(t3 - t2, 1)]}
     escrever(saida, nome, malha, texs, veiculos, (x0, y0, z0), resumo)
     resumo["alturas"] = mapa(saida, nome, ids, paleta, fichas, x0, y0, z0, assets)

@@ -288,28 +288,35 @@ def estado_das_partes(m, f, ficha):
     return oculto, rot, desl
 
 
-def poligonos(m, oculto, rot, desl):
-    """Os polígonos do modelo (pixels, no espaço do gerador: depois da escala (-1, -1, 1)), com a face de cada um."""
+def poligonos(m, oculto, rot, desl, marcas=None, poses=None):
+    """Os polígonos do modelo (pixels, no espaço do gerador: depois da escala (-1, -1, 1)), com a face de cada um.
+    marcas (21/10/2026, o Trailer 2): {nome da parte: rótulo}; cada polígono leva o rótulo da parte marcada de que descende (None no
+    resto). poses: um dicionário que recebe {nome: (R, T)} de cada parte marcada (o giro e o pivô, antes da escala (-1, -1, 1))."""
     saida = []
+    marcas = marcas or {}
 
-    def desce(p, R, T):
+    def desce(p, R, T, rotulo):
         if p.nome in oculto:
             return
         off = p.off0 + desl.get(p.nome, 0)
         T2 = T + R @ off
         rx, ry, rz = rot.get(p.nome, p.rot0)
         R2 = R @ (_rz(rz) @ _ry(ry) @ _rx(rx))
+        if p.nome in marcas:
+            rotulo = marcas[p.nome]
+            if poses is not None:
+                poses[p.nome] = (R2, T2)
         for c in p.cubos:
             for face, pts, uvs in pc.poligonos_do_cubo(c["de"], c["ate"], p.origem, *c["uv"]):
                 if face in c["nulas"]:
                     continue
                 mundo = [R2 @ q + T2 for q in pts]
-                saida.append((face, [np.array([-q[0], -q[1], q[2]]) for q in mundo], uvs))
+                saida.append((face, [np.array([-q[0], -q[1], q[2]]) for q in mundo], uvs, rotulo))
         for filho in p.filhos:
-            desce(filho, R2, T2)
+            desce(filho, R2, T2, rotulo)
 
     for filho in m.raiz.filhos:
-        desce(filho, np.eye(3), np.zeros(3))
+        desce(filho, np.eye(3), np.zeros(3), None)
     return saida
 
 
@@ -388,14 +395,33 @@ def ler_ficha(be):
             "mecanismo": mec}
 
 
-def montar_veiculo(fichas_java, ficha):
+# a ficha que abre cada parte que se separa (o porta_aberta do CarroRenderer: 0 a esquerda, 1 a direita, 2 o porta-malas)
+ABRE = {"porta_esquerda": 0, "porta_direita": 1, "porta_malas": 2}
+_F = np.diag([-1.0, -1.0, 1.0])
+
+
+def eixo_e_angulo(D):
+    """O eixo (unitário) e o ângulo (radianos) de uma matriz de giro 3 x 3."""
+    c = max(-1.0, min(1.0, (np.trace(D) - 1) / 2))
+    a = math.acos(c)
+    if a < 1e-6:
+        return [0.0, 1.0, 0.0], 0.0
+    e = np.array([D[2, 1] - D[1, 2], D[0, 2] - D[2, 0], D[1, 0] - D[0, 1]]) / (2 * math.sin(a))
+    return [float(v) for v in e / np.linalg.norm(e)], float(a)
+
+
+def montar_veiculo(fichas_java, ficha, separar=None):
+    """O veículo montado. separar (21/10/2026, o Trailer 2): {nome da parte: rótulo} das partes que saem como objetos à parte (a porta,
+    o porta-malas): os polígonos levam o rótulo, e 'abre' diz, de cada uma, o pivô e o eixo (no mundo do jogo) e o ângulo do giro que
+    a leva da pose do mundo à pose aberta do jogo (o mesmo CarroRenderer)."""
     tipo = ficha["tipo"].lower()
     f = fichas_java.get(tipo)
     if f is None or not os.path.exists(os.path.join(MODELOS, tipo + ".bbmodel")):
         return None
     m = modelo(tipo)
     oculto, rot, desl = estado_das_partes(m, f, ficha)
-    polis = poligonos(m, oculto, rot, desl)
+    poses = {}
+    polis = poligonos(m, oculto, rot, desl, marcas=separar, poses=poses)
     if not polis:
         return None
     M = matriz_da_postura(f, ficha)
@@ -405,21 +431,46 @@ def montar_veiculo(fichas_java, ficha):
     pts = pts @ M[:3, :3].T + M[:3, 3] + base
     uv = np.array([poli[2] for poli in polis], float)                              # (Q, 4, 2) em pixels da textura
     tex, props = textura_e_props(tipo, ficha)
-    return {"pts": pts, "uv": uv, "tex": tex, "props": props, "tam": (m.largura_tex, m.altura_tex), "tipo": tipo}
+    abre = {}
+    for nome, rotulo in (separar or {}).items():
+        if nome not in poses:
+            continue
+        R1, T1 = poses[nome]
+        aberta = dict(ficha, porta_aberta=ABRE.get(nome, -1))
+        o2, r2, d2 = estado_das_partes(m, f, aberta)
+        poses2 = {}
+        poligonos(m, set(), r2, d2, marcas={nome: rotulo}, poses=poses2)
+        R2 = poses2[nome][0]
+        D = _F @ (R2 @ R1.T) @ _F                         # o giro no espaço do gerador (depois da escala (-1, -1, 1))
+        M3 = M[:3, :3]
+        Dw = M3 @ D @ M3.T
+        pivo = M3 @ ((_F @ T1) * esc) + M[:3, 3] + base
+        eixo, ang = eixo_e_angulo(Dw)
+        abre[rotulo] = {"pivo": [float(v) for v in pivo], "eixo": eixo, "angulo": ang, "parte": nome}
+    rotulos = [poli[3] for poli in polis]
+    return {"pts": pts, "uv": uv, "tex": tex, "props": props, "tam": (m.largura_tex, m.altura_tex), "tipo": tipo,
+            "rotulos": rotulos, "abre": abre}
 
 
-def montar_todos(bes):
-    """Todos os veículos da área: as pontas (blocos), a UV no atlas dos veículos e o atlas (a textura e as propriedades)."""
+def montar_todos(bes, separar=None):
+    """Todos os veículos da área: as pontas (blocos), a UV no atlas dos veículos e o atlas (a textura e as propriedades).
+    separar (21/10/2026): {(x, y, z) do bloco do veículo: {"partes": {nome: rótulo}, "fechar": bool}}; devolve também o rótulo de
+    cada polígono ('rotulos', None no resto) e o giro de cada parte separada ('abre')."""
     import mundo as MU
     fj = fichas()
     feitos = []
+    separar = separar or {}
     for be in bes:
-        v = montar_veiculo(fj, ler_ficha(be))
+        ficha = ler_ficha(be)
+        pedido = separar.get((be["x"], be["y"], be["z"]))
+        if pedido and pedido.get("fechar"):
+            ficha["porta_aberta"] = -1
+        v = montar_veiculo(fj, ficha, separar=pedido["partes"] if pedido else None)
         if v is not None:
             feitos.append(v)
     if not feitos:
         return {"pts": np.zeros((0, 4, 3)), "uv": np.zeros((0, 4, 2)), "atlas": np.zeros((16, 16, 4), np.uint8),
-                "props": np.zeros((16, 16, 4), np.uint8)}
+                "props": np.zeros((16, 16, 4), np.uint8), "rotulos": [], "abre": {}}
     # as texturas iguais (o mesmo tipo com a mesma ficha de pintura) entram uma vez só
     chaves, imagens, props, qual = {}, [], [], []
     for v in feitos:
@@ -446,4 +497,7 @@ def montar_todos(bes):
         av = 1.0 - (py + vv * h) / AH
         todos_pts.append(v["pts"])
         todos_uv.append(np.stack([au, av], -1))
-    return {"pts": np.concatenate(todos_pts), "uv": np.concatenate(todos_uv), "atlas": atlas, "props": patlas}
+    rotulos = [r for v in feitos for r in v["rotulos"]]
+    abre = {k: x for v in feitos for k, x in v["abre"].items()}
+    return {"pts": np.concatenate(todos_pts), "uv": np.concatenate(todos_uv), "atlas": atlas, "props": patlas, "rotulos": rotulos,
+            "abre": abre}

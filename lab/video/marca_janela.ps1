@@ -8,7 +8,7 @@ public static class Janela {
     public static extern bool SetWindowText(IntPtr hWnd, string texto);
 }
 "@
-$titulo = "Minecraft - INSTANCIA DO VIDEO (Reel 01) - nao e a do desenvolvimento"
+$titulo = "Minecraft - INSTANCIA DO VIDEO - nao e a do desenvolvimento"
 $achados = @()
 foreach ($p in Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'") {
     if ($p.CommandLine -notlike "*.devilsden-build-video*") { continue }

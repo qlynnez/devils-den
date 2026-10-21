@@ -177,8 +177,33 @@ def carregar(npz, colecao="mundo_importado", nome=None, centro=(0, 0, 0), ladril
     uv4 = uv.reshape(-1, 4, 2)
     lugar = jogo_para_blender(origem[0], origem[1], origem[2], centro)
     objetos = []
-    if ladrilhos and "ladrilho" in d.files:
-        lad = d["ladrilho"]
+    separados = {}
+    lad = d["ladrilho"] if "ladrilho" in d.files else None
+    if "grupo" in d.files and int(d["grupo"].max(initial=0)) > 0:
+        # (21/10/2026, o Trailer 2) os objetos separados pelo --separar do importador: cada grupo vira um objeto com a origem no
+        # pivô dele; o eixo (no Blender) e o ângulo de aberto ficam nas propriedades dd_eixo e dd_angulo, para a cena animar
+        import json
+        resumo = json.load(open(os.path.join(pasta, f"{base}.json"), encoding="utf-8"))
+        grp = d["grupo"]
+        for g in resumo.get("grupos", []):
+            idx = np.flatnonzero(grp == g["id"])
+            if not len(idx):
+                continue
+            px, py, pz = g["pivo"]
+            rel = np.array([px - origem[0], -(pz - origem[2]), py - origem[1]], np.float32)
+            me = _malha(f"{nome}_{g['rotulo']}", v - rel, faces[idx], uv4[idx], mat[idx], materiais)
+            ob = bpy.data.objects.new(me.name, me)
+            col.objects.link(ob)
+            ob.location = (lugar[0] + float(rel[0]), lugar[1] + float(rel[1]), lugar[2] + float(rel[2]))
+            ex, ey, ez = g["eixo"]
+            ob["dd_eixo"] = (float(ex), float(-ez), float(ey))
+            ob["dd_angulo"] = float(g["angulo"])
+            ob["dd_rotulo"] = g["rotulo"]
+            separados[g["rotulo"]] = ob.name
+        manter = grp == 0
+        faces, uv4, mat = faces[manter], uv4[manter], mat[manter]
+        lad = lad[manter] if lad is not None else None
+    if ladrilhos and lad is not None:
         ordem = np.argsort(lad, kind="stable")
         valores, inicios = np.unique(lad[ordem], return_index=True)
         fins = list(inicios[1:]) + [len(ordem)]
@@ -196,7 +221,7 @@ def carregar(npz, colecao="mundo_importado", nome=None, centro=(0, 0, 0), ladril
         ob.location = lugar
         objetos.append(ob.name)
     return {"objetos": len(objetos), "primeiro": objetos[0], "faces": int(len(faces)), "vertices": int(len(v)),
-            "origem_jogo": [int(x) for x in origem], "colecao": col.name}
+            "origem_jogo": [int(x) for x in origem], "colecao": col.name, "separados": separados}
 
 
 def jogo_para_blender(x, y, z, centro=(0, 0, 0)):

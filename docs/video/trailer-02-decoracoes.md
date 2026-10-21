@@ -1,13 +1,13 @@
 ---
 title: Trailer 2 — Decorações (a cidade por dentro, de dia) — o roteiro
-atualizado: 20/10/2026
-cobre: o roteiro do Trailer 2 do Devils Den (Alpha 1.0): a ideia, a ficha, a estrutura, a decupagem plano a plano com a câmera, a ação e a luz, as animações dos props (do jogo ou cinematográficas) e o que precisa existir antes da produção
+atualizado: 21/10/2026
+cobre: o roteiro do Trailer 2 do Devils Den (Alpha 1.0): a ideia, a ficha, a estrutura, a decupagem plano a plano com a câmera, a ação e a luz, as animações dos props (do jogo ou cinematográficas) e o que precisa existir antes da produção; desde 21/10/2026, o test drive: o trailer modelado no Blender sem o render, com o custo de cada etapa
 ---
 
 # Trailer 2 — Decorações
 
-> **Estado em 20/10/2026: ROTEIRO, produção não começou.** O plano dos três trailers, o inventário do jogo e as dúvidas do dono:
-> [[trailers-2-3-4]]. O áudio fica para a pós-produção.
+> **Estado em 21/10/2026: MODELADO no test drive (a última seção), SEM o render.** O plano dos três trailers, o inventário do
+> jogo e as dúvidas do dono: [[trailers-2-3-4]]. O áudio fica para a pós-produção.
 
 ## A ideia
 
@@ -83,5 +83,58 @@ Trailer 1. Se a música pedir menos cortes, os planos 11 e 12 saem primeiro.
 - **O aviso não pode tampar o gancho**: letra pequena, no alto, e some aos 3 s.
 - **O detalhe com desfoque** (planos 1, 9 e 16) é barato no EEVEE; o que pesa é a poeira em caixa nos feixes dos interiores. Medir um
   quadro final de cada cena antes de prometer a hora.
+
+## O test drive (21/10/2026)
+
+**O pedido** (o dono, pelo agente principal): medir quanto da cota custa MODELAR o trailer inteiro no Blender, do começo ao fim,
+SEM o render final. **O resultado:** os 16 planos do Blender (o 17, o letreiro, fica na pós, como o aviso e o glitch) modelados,
+iluminados, com as câmeras e as animações, em 5 cenas salvas, e um quadro de conferência de cada plano. Os arquivos pesados
+ficam em `C:\Users\pedro\.devilsden-build-video\video\trailer-02\` (o registro do custo: `custo.md`, lá).
+
+| etapa | o que ficou pronto | onde |
+|---|---|---|
+| 1. as locações | a cópia fixa do ae607b95 (`.devilsden-build-video\fonte-ae607b95\`), o mundo NOVO video_t2 (a semente 20261003), a rodada `lab/video/trailer02_locacoes.txt` (15:42 a 15:49; o jogo fechou sozinho), 21 fotos, o quarteirão palco achado nos dados (`lab/video/trailer02_palco.py`: a caçamba inteira em (-2909, 74, -4730) na calçada da lavanderia, a vitrine dela na parede x -2905, o seda em (-2898, 73, -4720)) e o `locacoes.json` (por plano: o mundo, a área, o centro, os quadros e a câmera da foto) | `fotos\`, `fotos_folha.png`, `palco.json`, `locacoes.json` |
+| 2. os props separados | o `--separar` do `lab/video/mundo.py` e o pivô no `lab/video/blender_mundo.py`: a porta do motorista, o porta-malas e os aros do seda (pelos grupos do .bbmodel, com o giro de aberto do jogo), a tampa da caçamba (pela textura do elemento, com a dobradiça), os 5 estágios da vidraça do golpe, a garrafa, 6 jornais e 2 sacolas; a garrafa do bar | `mundo\<locação>\` |
+| 3. o braço | `lab/video/braco.py`: o braço de 4 x 12 x 4 pixels com a farda camuflada e a luva por código, preso à câmera, com as poses de alcançar, segurar, puxar, levantar, soltar e golpear | dentro das cenas (planos 3, 5 e 6) |
+| 4. as cenas | `lab/video/trailer02.py`: o palco (os planos 1 a 6 e o 11, a lavanderia é o prédio da vitrine), o comércio (7, 8, 9 e 12), o centro (13, 14 e os 4 insertos do 15), o shopping (10) e o bar (16), com a luz do fim da manhã, o céu de poeira, a poeira em caixa e as câmeras nos quadros do vídeo final; as animações: a garrafa rolando e quicando nos degraus da rua, os papéis na rajada, a porta que passa do ponto e volta com os papéis caindo, o porta-malas subindo, a tampa que range, cai e levanta a nuvem com o tranco, os três golpes com os estágios do jogo e o estouro com os cacos para dentro, a garrafa que tomba e rola na mesa do bar; o desfoque nos planos 1, 9, 15 e 16 | `blend\<locação>.blend` |
+| a conferência | um quadro de cada plano a 25 % e 8 amostras (19 quadros: o 15 tem 4 insertos), pelo `teste_rapido.py` | `conferencia.png`, `conferencia\` |
+
+**O custo** (a % da conta inteira, pelo `get_usage`; a hora é a local; o ponto de partida do agente principal: 14 % da janela de
+5 h e 35 % da semanal, às 15:30):
+
+| etapa | janela de 5 h | semanal | tempo |
+|---|---|---|---|
+| a leitura da receita (e a parada pela vaga velha, até a autorização do dono) | 15 → 25 % | 35 → 36 % | 6 min + a espera |
+| 1. as locações no jogo; junto, o começo das etapas 2 e 3 (o `--separar` testado no mundo do Reel 01; o braço em 3 poses) | 25 → 38 % | 36 → 38 % | 11 min (o jogo rodou 7) |
+| 2 e 4. as 5 áreas importadas com os props; a `trailer02.py`; as 5 cenas montadas | 38 → 46 % | 38 → 39 % | 11 min |
+| 4. a conferência e três rodadas de acerto (a garrafa enterrada, as câmeras na parede) | 46 → 53 % | 39 → 40 % | 10 min |
+| a documentação e o t_docs | 53 → 54 % | 40 → 40 % | 3 min |
+| **o test drive inteiro** | **15 → 54 %: 39 pontos** | **35 → 40 %: 5 pontos** | **~42 min de trabalho (15:31 a 16:13)** |
+
+A leitura: modelar o trailer inteiro coube numa janela de 5 h do plano Max, com folga, e custou ~5 % da semanal. A mesma
+conta no Pro (~20 vezes menos, [[mudanca-para-o-plano-pro]]) não caberia numa janela. A estimativa do plano (2 a 3 M tokens para
+o trailer inteiro, [[trailers-2-3-4]]) inclui o render, a pós e uma rodada de ajustes, que não entraram aqui.
+
+**Os problemas do caminho:**
+- a vaga `cliente-modpack` de 19/10/2026 ficou para trás (nenhum java rodava): o agente parou, e o dono autorizou abrir o jogo; o
+  `rodar_jogo_do_video.ps1` ganhou o `-VagaVelhaAutorizada` (e o `-Fonte` da cópia);
+- o chão do `blender_cena.chao` (o ray_cast de cada objeto) achou o degrau de baixo na rua de meio bloco do palco, e a garrafa
+  rolava enterrada no asfalto; a `trailer02.py` usa o raio da cena (com o depsgraph, pulando a caixa de poeira e os props) e o
+  chão mais alto da pegada;
+- a câmera da foto do `/dd decoracao ir` fica no CANTO do cômodo: recuar ou deslizar para o lado entrava na parede; os planos de
+  dentro agora andam para o meio do cômodo e procuram o yaw com a vista livre;
+- a cena rara "última rodada" disse "cômodo de 11 células", mas o bar inteiro tem 10 mesas, as cadeiras tombadas e as duas TVs:
+  o plano 16 anda entre elas;
+- o painel e o mapa do metrô ficam embaixo da terra: uma luz de área no Blender faz a luz do dia que desce a escada (no mundo,
+  nada aceso).
+
+**O que falta para o render:**
+1. o dono olhar a `conferencia.png` e pedir os acertos de enquadramento (os planos 3, 4 e 5 ainda pedem acerto fino: o porta-malas
+   com a câmera perto demais, o braço grande no quadro, a porta vista de cima);
+2. a música e a grade das batidas: os cortes dos planos 7 a 14 caem na batida;
+3. UM quadro final de cada cena (1080 x 1920, 48 amostras), o pior primeiro, para prometer a hora do render
+   ([[estimar-custo-antes]]);
+4. a fila de render (o `fila_render.py` lendo os planos de cada .blend: a propriedade `dd_planos` da cena);
+5. a pós: o letreiro (plano 17), o aviso das animações, o glitch e o som.
 
 Vizinhos: [[trailers-2-3-4]] · [[trailer-03-fora-das-cidades]] · [[trailer-04-biomas]] · [[02-nomes-e-legendas]]   Origem: [[lancamentos-e-trailers]] · [[trailer-2-material]]
