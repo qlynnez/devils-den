@@ -1,0 +1,34 @@
+# O TRAILER 2, OS OUTROS EXEMPLARES (21/10/2026, o pedido do dono: "Ajuste o restante que precisam dos outros exemplares"). Reabre o
+# mundo video_t2 (o mesmo código, o ae607b95) e vai a outras escolas e outros shoppings (os índices 1 e 2, a partir do centro da
+# metrópole): a ida gera os chunks, e o lab/video/trailer02.py exemplares escolhe o grupo de móveis com mais peças e menos entulho.
+#   powershell -ExecutionPolicy Bypass -File lab\video\rodar_jogo_do_video.ps1 -Roteiro lab\video\trailer02_exemplares.txt -Fonte fonte-ae607b95 -VagaVelhaAutorizada
+mundo video_t2 20261003
+comando gamerule doDaylightCycle false
+comando time set 6300
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd decoracao ir escola 1
+sincronizar 6000
+esperar 300
+foto t2x_escola_1
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd decoracao ir escola 2
+sincronizar 6000
+esperar 300
+foto t2x_escola_2
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd decoracao ir shopping 1
+sincronizar 8000
+esperar 300
+foto t2x_shopping_1
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd decoracao ir shopping 2
+sincronizar 8000
+esperar 300
+foto t2x_shopping_2
+esperar 100

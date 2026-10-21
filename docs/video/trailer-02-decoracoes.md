@@ -128,9 +128,58 @@ o trailer inteiro, [[trailers-2-3-4]]) inclui o render, a pós e uma rodada de a
 - o painel e o mapa do metrô ficam embaixo da terra: uma luz de área no Blender faz a luz do dia que desce a escada (no mundo,
   nada aceso).
 
+### O acerto dos enquadramentos (21/10/2026, o pedido do dono: "Seria possível ajustar o enquadramento antes de fazer o render do trailer 2?")
+
+Sem render final: só os quadros de conferência em baixa, o primeiro, o do meio e o último de cada plano, na folha
+`conferencia_v2.png` (os .blend salvos de novo). Quatro rodadas de conferência:
+- **o palco**: no 1, a câmera a ~0,8 m de onde a garrafa para, e ela chega grande e nítida (o foco preso nela, f/2.8); no 3, a
+  câmera 1,4 m atrás e fora da porta, o olhar no puxador e depois na porta que abre e entra no quadro; no 4, a câmera baixa
+  (0,45 m) atrás do carro, o porta-malas subindo e ocupando o quadro, com um rebatedor (a luz de área atrás da câmera, só neste
+  plano) que tira a traseira da sombra; no 5, a câmera mais atrás e mais alta, o olhar seguindo a borda da tampa; no 6, a vitrine
+  de frente a 1,1 m, o olho na altura do meio da vidraça; o braço menor no quadro (a escala 0,5);
+- **os de dentro** (`enquadra` e `dentro2` na `trailer02.py`, com os móveis achados nos dados do mundo, `python lab/video/trailer02.py
+  alvos`): a câmera vai para onde a vista até o móvel do lugar é livre, sem entulho no quadro de baixo (os raios de teste), o olho a
+  1,62 m e no andar da foto; o entulho nunca é apagado. A farmácia mira as prateleiras e o balcão; a escola, as carteiras; o banco,
+  o cofre; o shopping, os manequins e a escada rolante; o cabeleireiro, as cadeiras e as bancadas com espelho; o mercado, as
+  gôndolas, descendo até o olho; a igreja anda pelo eixo da nave, do fundo dos bancos para o altar. A lavanderia (11) voltou à
+  câmera da foto, que lia melhor;
+- **os insertos do 15**: 35 mm a 2 e 2,5 m (o hidrante, o orelhão) e 24 mm a 2,5 m (o painel e o mapa do metrô, embaixo da terra),
+  com a rua desfocada atrás;
+- **o 16**: o fim ficou como estava; o começo do travelling mudou porque o meio dele passava rente a um bloco de entulho (só a
+  folha nova, com 3 quadros, mostrou isso).
+
+**O custo do acerto:** a janela de 5 h de 58 % para 70 % (12 pontos) e a semanal de 41 % para 42 % (1 ponto), em ~20 min (16:18 a 16:38).
+
+**O que ainda não ficou bom:**
+- a escola (8): o entulho dentro da sala esconde as carteiras; a melhor vista acha 2 das 6;
+- o banco (9): o foco que abria no cofre deixava tudo mole; ficou sem desfoque (o cofre se lê, a parede das gavetas na frente);
+- o shopping (10): a escada rolante só aparece pelo corrimão no alto; os manequins pequenos;
+- o braço nos planos 3 e 5 aparece pouco (fica na borda do quadro);
+- o mercado (13) desce pouco (o teto é baixo).
+
+### Os outros exemplares (21/10/2026, o pedido do dono: "Ajuste o restante que precisam dos outros exemplares")
+
+Os planos fracos refeitos com OUTRO exemplar do mesmo cômodo: `python lab/video/trailer02.py exemplares` varre o mundo video_t2
+inteiro e ordena os grupos do móvel por peças e por entulho em volta (o `exemplares.json`). Uma rodada curta no jogo
+(`lab/video/trailer02_exemplares.txt`: as escolas e os shoppings 1 e 2; 16:42 a 16:45; a vaga velha conferida, a do vídeo criada e
+apagada, o jogo e o Gradle fechados) gerou mais cidade. Cada exemplar virou uma locação de um plano só (`escola2`, `banco2`,
+`shopping2`, `cabeleireiro2`, cada uma com o .blend dela); o `comercio` ficou só com a farmácia (7).
+- **8, a escola**: a de (-2526, 64, -8137), 18 carteiras e quase nenhum entulho: as carteiras azuis de perto, limpas;
+- **9, o banco**: o de (-2364, 69, -8079), o cofre com as 16 gavetas, sem entulho;
+- **10, o shopping**: o térreo do shopping de (-2284, 72, -8185), com a escada rolante inteira subindo;
+- **12, o cabeleireiro**: o de (-3023, 72, -4489), 6 cadeiras e 8 bancadas com espelho, sem entulho;
+- **3 e 5, o braço**: as poses de interação trazidas para dentro do quadro em pé (a 0,3 m da lente só cabem ±0,12 m de lado): a mão
+  no puxador e na tampa aparece inteira.
+A folha: `conferencia_v3.png` (3 quadros de cada plano refeito).
+
+**O custo:** a janela de 5 h de 75 % para 83 % (8 pontos) e a semanal de 43 % para 44 % (1 ponto), em ~12 min (16:41 a 16:53).
+
+**O que ainda não ficou bom:** o shopping não tem manequim perto da escada rolante inteira (os manequins ficam nas lojas; no
+andar de cima só um, pequeno); o cofre do banco tem a textura mole de origem (o disco e as gavetas); o mercado (13) ficou como
+estava (não medi o teto dos outros mercados).
+
 **O que falta para o render:**
-1. o dono olhar a `conferencia.png` e pedir os acertos de enquadramento (os planos 3, 4 e 5 ainda pedem acerto fino: o porta-malas
-   com a câmera perto demais, o braço grande no quadro, a porta vista de cima);
+1. o dono olhar a `conferencia_v2.png` e a `conferencia_v3.png` e dizer se os enquadramentos valem;
 2. a música e a grade das batidas: os cortes dos planos 7 a 14 caem na batida;
 3. UM quadro final de cada cena (1080 x 1920, 48 amostras), o pior primeiro, para prometer a hora do render
    ([[estimar-custo-antes]]);

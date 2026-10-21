@@ -27,19 +27,21 @@ LUVA_CLARA = (52, 45, 38)
 COSTURA = (70, 62, 50)
 
 PX = 1.0 / 16.0                    # um pixel do jogo, em metros (1 bloco = 1 m)
-ESCALA = 0.62                      # o braço visto da câmera do vídeo (a lente mais aberta que a do jogo o deixava enorme)
+ESCALA = 0.5                      # o braço visto da câmera do vídeo (a lente mais aberta que a do jogo o deixava enorme)
 LARG, ALTO = 4, 12                 # o braço: 4 x 12 x 4 pixels
 
 # as poses no espaço da câmera: (x, y, z) do ombro (a ponta de cima do braço) e o giro (graus, XYZ) do braço, que nasce apontado para
 # -z (a frente da câmera), com a mão na ponta
 POSES = {
-    "fora": ((0.42, -0.62, -0.20), (8.0, 4.0, -6.0)),          # abaixo do quadro, à direita (antes de entrar)
-    "descanso": ((0.36, -0.42, -0.30), (12.0, 6.0, -8.0)),      # a do jogo parado: o punho e a mão no canto de baixo
-    "alcancar": ((0.22, -0.30, -0.38), (22.0, 10.0, -4.0)),     # esticado para a frente, a mão no meio de baixo do quadro
-    "segurar": ((0.20, -0.29, -0.42), (24.0, 12.0, -4.0)),      # a mão fechada no puxador
-    "puxar": ((0.34, -0.34, -0.22), (16.0, 22.0, -10.0)),       # trazendo para trás e para a direita
-    "levantar": ((0.24, -0.16, -0.36), (46.0, 8.0, -6.0)),      # a mão subindo (a tampa da caçamba)
-    "soltar": ((0.40, -0.70, -0.26), (2.0, 0.0, -8.0)),         # largou: o braço cai para fora do quadro
+    # ⛑ 21/10/2026 (o acerto do dono: "o braço aparece pouco"): no quadro em pé de 72 graus, a 0,3 m da lente só cabem ±0,12 m de
+    # lado e ±0,22 m de altura; as poses de interação puxam o ombro para dentro do quadro e apontam a mão para o meio de baixo
+    "fora": ((0.30, -0.60, -0.25), (8.0, 4.0, -6.0)),          # abaixo do quadro, à direita (antes de entrar)
+    "descanso": ((0.20, -0.36, -0.30), (16.0, 10.0, -6.0)),     # a do jogo parado: o punho e a mão no canto de baixo
+    "alcancar": ((0.14, -0.26, -0.30), (26.0, 14.0, -4.0)),     # esticado para a frente, a mão no meio de baixo do quadro
+    "segurar": ((0.13, -0.25, -0.33), (28.0, 15.0, -4.0)),      # a mão fechada no puxador
+    "puxar": ((0.22, -0.28, -0.20), (20.0, 26.0, -10.0)),       # trazendo para trás e para a direita
+    "levantar": ((0.12, -0.18, -0.30), (48.0, 12.0, -6.0)),     # a mão subindo (a tampa da caçamba)
+    "soltar": ((0.26, -0.62, -0.24), (2.0, 0.0, -8.0)),         # largou: o braço cai para fora do quadro
     "recuo": ((0.40, -0.40, -0.12), (14.0, 4.0, -12.0)),        # o braço para trás, antes do golpe
     "golpe": ((0.12, -0.26, -0.56), (18.0, 6.0, -2.0)),         # o soco: a mão vai fundo no meio do quadro
 }
