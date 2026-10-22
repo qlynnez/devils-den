@@ -1,13 +1,13 @@
 ---
 title: Trailer 2 — Decorações (a cidade por dentro, de dia) — o roteiro
-atualizado: 21/10/2026
-cobre: o roteiro do Trailer 2 do Devils Den (Alpha 1.0): a ideia, a ficha, a estrutura, a decupagem plano a plano com a câmera, a ação e a luz, as animações dos props (do jogo ou cinematográficas) e o que precisa existir antes da produção; desde 21/10/2026, o test drive: o trailer modelado no Blender sem o render, com o custo de cada etapa
+atualizado: 22/10/2026
+cobre: o roteiro do Trailer 2 do Devils Den (Alpha 1.0): a ideia, a ficha, a estrutura, a decupagem plano a plano com a câmera, a ação e a luz, as animações dos props (do jogo ou cinematográficas) e o que precisa existir antes da produção; desde 21/10/2026, o test drive: o trailer modelado no Blender sem o render, com o custo de cada etapa; o render (21/10/2026) e a pós (22/10/2026)
 ---
 
 # Trailer 2 — Decorações
 
-> **Estado em 21/10/2026: MODELADO no test drive (a última seção), SEM o render.** O plano dos três trailers, o inventário do
-> jogo e as dúvidas do dono: [[trailers-2-3-4]]. O áudio fica para a pós-produção.
+> **Estado em 22/10/2026: RENDERIZADO e com a PÓS feita (a última seção), esperando o dono assistir.** O plano dos três trailers, o inventário do
+> jogo e as dúvidas do dono: [[trailers-2-3-4]]. O vídeo: `docs/video/reels/trailer-02-decoracoes/`.
 
 ## A ideia
 
@@ -185,5 +185,48 @@ estava (não medi o teto dos outros mercados).
    ([[estimar-custo-antes]]);
 4. a fila de render (o `fila_render.py` lendo os planos de cada .blend: a propriedade `dd_planos` da cena);
 5. a pós: o letreiro (plano 17), o aviso das animações, o glitch e o som.
+
+### O render e a pós (21 e 22/10/2026)
+
+**O render** (o pedido do dono: "Inicie o processo de renderização no Blender"; os enquadramentos aprovados por ele, "Sim, os
+enquadramentos estão bons e pode rodar agora"). Primeiro a medida, como manda [[estimar-custo-antes]]: UM quadro final de cada
+uma das 8 cenas (1080 x 1920, 48 amostras), de 11 a 29 s com a abertura do Blender (o banco o pior, o cabeleireiro o melhor);
+a conta deu 4 a 6 h. A fila (`lab/video/fila_render_t2.py`: um Blender por faixa contínua de quadros de cada locação, retomável)
+rodou de 19:24 a 23:27 de 21/10/2026: **1.104 quadros em 4 h 3 min**, nenhum vazio, nenhum erro (o palco 2 h 15 min, o centro com
+a poeira 38 min, o bar 26 min). Desta vez a medida acertou: o quadro final medido antes (e não o teste em baixa) é o que vale.
+Custo em tokens: quase nada (o render é da máquina).
+
+**A pós** (o pedido do dono, 22/10/2026: "Considerando a música em anexo, passe para a fase de pós-produção"), em
+`lab/video/pos_t2.py`:
+- **A música**: "Falling Down" (Ghostemane), o arquivo do dono. Medida sem ouvir (o fluxo espectral): ~159 batidas por minuto
+  (0,37736 s por batida); de 170 a 181 s ela para e só dá uma pancada a cada 8 batidas; de 181 s volta e cresce; a virada entra em
+  193,24 s. O trailer usa de 175,08 a 221,9 s da música.
+- **A montagem na grade das batidas** (cada plano pega o trecho do render que cabe nas batidas dele): o gancho e a rua nas
+  pancadas, 8 batidas por plano (a garrafa, a grua, a porta, o porta-malas); a tampa bate na batida 46; os golpes na vitrine a
+  cada 2 batidas e **o vidro estoura na virada** (193,24 s); os interiores cortam a cada compasso (4 batidas), o mercado e a
+  igreja ganham 6 e 8; os 4 insertos, 2 batidas cada; o bar, 16 batidas; o letreiro na batida 120. **46,8 s** (1.124 quadros):
+  o plano 17 ficou com 4,5 s.
+- **O aviso** ("As animações deste trailer são cinematográficas"), em duas linhas pequenas no alto (y 292, fora da faixa do
+  Instagram), até os 3 s.
+- **A câmera velha, sem VHS** (a decisão do dono): o grão leve e o canto um pouco escuro o tempo todo; o glitch (as faixas que
+  escorregam, a cor que separa, o pulo na vertical, as linhas que somem, os blocos da compressão, o brilho que pisca) em corte
+  sim, corte não, na virada, no letreiro e solto a cada 2 a 4 s, com um chiado curto.
+- **O letreiro** (o do Trailer 1, nossa fonte; o fim mudou na revisão 1, abaixo): a caveira na frente do símbolo nuclear, que gira e pulsa na batida, o
+  MINECRAFT, o DEVILS DEN com o sangue, o "TRAILER 2", o "Alpha 1.0 · Decorações" inclinado e o "Disponível em breve na
+  CurseForge", em cima do último quadro do bar desfocado. A fonte ganhou o á, o õ, o 2 e o ·.
+- **O som** (por código, nada copiado; os da porta, do porta-malas e da tampa subindo saíram na revisão 1): a garrafa rolando e
+  o toque no aro, a rajada, a tampa que bate (o metal e a poeira), os três golpes, o estouro do vidro, a garrafa do bar e,
+  no corte para o letreiro, a garrafa que se espatifa e o baque grave.
+- **Os dois mp4** (como no Reel 01): com a música e sem ela, porque o Instagram pode calar uma faixa de fora da biblioteca dele;
+  a sem música serve para pôr "Falling Down" pelo próprio aplicativo.
+
+**A revisão 1 do dono (22/10/2026):** "Os sons da porta do carro e do porta-malas, além do abrir da lixeira ficaram
+horríveis. Remova-os." e, no fim, a garrafa do bar tomba para o lado errado e atravessa a outra garrafa da mesa ("péssimo para a
+apresentação"): "quando a camera se aproxima da mesa com as garrafas, vá borrando a tela enquanto o logo aparece, e mantenha o som
+da garrafa estourando de fundo". Feito: o puxão, o rangido e o baque da porta, o rangido do porta-malas e o da tampa subindo
+saíram (da caçamba ficou só a tampa que bate); o bar borra e escurece da batida 112 à 116 (a câmera chegando na mesa), e a
+garrafa só tomba depois, já no borrado; o letreiro surge por cima a partir da batida 114 (sem o corte nem o branco do tranco); a
+garrafa se espatifa de fundo na batida 120. ⛑ A lição: uma animação de prop que dá errado no render se esconde na pós (o desfoque,
+o corte antes), sem voltar ao Blender.
 
 Vizinhos: [[trailers-2-3-4]] · [[trailer-03-fora-das-cidades]] · [[trailer-04-biomas]] · [[02-nomes-e-legendas]]   Origem: [[lancamentos-e-trailers]] · [[trailer-2-material]]
