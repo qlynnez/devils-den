@@ -229,4 +229,66 @@ garrafa só tomba depois, já no borrado; o letreiro surge por cima a partir da 
 garrafa se espatifa de fundo na batida 120. ⛑ A lição: uma animação de prop que dá errado no render se esconde na pós (o desfoque,
 o corte antes), sem voltar ao Blender.
 
+## A legenda do Instagram (22/10/2026)
+
+**O pedido do dono:** a legenda dizendo que são simplesmente algumas cenas de decorações e ambientes que não apareceram no
+Trailer 1 e que também têm lugar dentro das cidades; os nomes das decorações e dos lugares; e o spoiler do Trailer 3: as
+estruturas de fora da cidade, com elementos de terror, gravado à noite, "basicamente o coração do que é Devils Den", cujo conceito
+é fazer com que você "jamais se sinta confortável ou seguro".
+
+**Como foi escrita:** no molde fixo de [[02-nomes-e-legendas]]: o título, o gancho dentro dos ~125 caracteres que o Instagram
+mostra antes do "mais", o contexto, a pergunta de suspense (que puxa o spoiler), o Diário de Desenvolvimento só com o que aparece
+no vídeo (os lugares e as decorações da decupagem; sem os biomas e sem as modificações, que não têm novidade aqui), o spoiler do
+Trailer 3 nos próximos passos e o rodapé (o aviso de que as animações são cinematográficas, a música, o aviso de que não é
+oficial, as 5 hashtags). A garrafa do bar que tomba fica fora: ela some no borrado da revisão 1. Sem a narração, sai o crédito do
+ElevenLabs. **1.839 caracteres** (o limite é 2.200).
+
+```
+☢️ DEVILS DEN · TRAILER 2 | Alpha 1.0
+
+Portas abertas, vitrines quebradas, garrafas esquecidas nas mesas. A cidade parou no meio do dia, e ninguém voltou para fechar.
+
+Este trailer reúne algumas cenas de decorações e ambientes que não apareceram no Trailer 1 e que também têm o seu lugar dentro das cidades do Devils Den. Entre na farmácia, na escola, no banco... e veja o que ficou para trás.
+
+Mas e o que existe do lado de fora das cidades? 👁️
+
+📓 DIÁRIO DE DESENVOLVIMENTO · Alpha 1.0
+
+🏙️ O mundo depois do fim
+Os lugares:
+• Farmácia
+• Escola
+• Banco, com o cofre
+• Shopping e loja de roupas
+• Lavanderia
+• Cabeleireiro
+• Mercado saqueado
+• Igreja, com a nave inteira
+• Bar
+
+As decorações:
+• Na rua: carros enferrujados, lixo e jornais, caçambas com tampa, hidrantes, orelhões, painéis de anúncio e o mapa do metrô
+• Vitrines que trincam a cada golpe até estourar
+• Prateleiras de remédio, balcão e balança
+• Carteiras e quadro-negro
+• Gavetas e cofre
+• Manequins e escada rolante
+• Máquinas de lavar em fila
+• Cadeiras e espelhos de salão
+• Prateleiras caídas e produtos espalhados pelo chão
+• Bancos de igreja, altar e cruz
+• Mesas de bar, garrafas e TVs
+
+🔜 Próximos passos
+O Trailer 3 sai das cidades e mostra as estruturas que ficam do lado de fora. Será gravado à noite e terá elementos de terror, porque ali está o coração do Devils Den: um mundo feito para que você jamais se sinta confortável ou seguro.
+
+🎬 Cenas renderizadas a partir de mundos gerados pelo próprio modpack, bloco a bloco: nenhum cenário foi montado à mão. As animações deste trailer são cinematográficas.
+🧱 Minecraft Java 1.20.1 · Fabric
+📦 Em breve na CurseForge
+🎵 Ghostemane: Falling Down
+Não é um produto oficial do Minecraft. Não é aprovado pela Mojang nem pela Microsoft, nem associado a elas.
+
+#DevilsDen #Minecraft #Modpack #MinecraftMods #PosApocaliptico
+```
+
 Vizinhos: [[trailers-2-3-4]] · [[trailer-03-fora-das-cidades]] · [[trailer-04-biomas]] · [[02-nomes-e-legendas]]   Origem: [[lancamentos-e-trailers]] · [[trailer-2-material]]

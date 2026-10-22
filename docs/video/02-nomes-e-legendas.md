@@ -1,6 +1,6 @@
 ---
 title: Os nomes e as legendas dos posts — a estrutura de lançamentos, o Trailer N e o Diário de Desenvolvimento
-atualizado: 18/10/2026
+atualizado: 22/10/2026
 cobre: como se chama cada post do Devils Den nas redes (a estrutura de lançamentos do dono, o Trailer N, o letreiro dos vídeos), o modelo fixo da legenda do Instagram (o Diário de Desenvolvimento) e o que cada post já mostrou ou ainda vai mostrar
 ---
 
@@ -67,12 +67,13 @@ Devils Den, a caveira na frente do símbolo nuclear; nada da logo oficial ([[art
 |---|---|---|---|
 | Trailer 1 (o Reel 01) | Alpha 1.0 | os 5 biomas (o Ermo de Pedra no plano do bloqueio militar, medido no mundo do vídeo); a metrópole e a torre rasgada; o avião caído na cidade; a rodovia com o engarrafamento abandonado; a caçamba de lixo; a metalúrgica; o bloqueio militar | [[reel-01-devils-den]] (a seção 8) |
 | Demonstrações 1 a 3 | Alpha 1.0 | o transporte (os pontos de ônibus, o ônibus, o metrô da entrada à saída: a plataforma, o trem, o túnel); os locais internos (o mercado, a lanchonete, o restaurante, uma loja, a casa, o hospital: a recepção e os quartos); a cena urbana (as ruas, a ambulância, os carros, a lixeira, a moto, a bicicleta, os prédios destruídos, a igreja e a capela) | [[demo-alpha-1-0]] |
+| Trailer 2 | Alpha 1.0 | a rua por dentro (os carros enferrujados, o lixo, a caçamba com tampa, a vitrine que trinca e estoura, o hidrante, o orelhão, o painel de anúncio, o mapa do metrô); a farmácia, a escola, o banco com o cofre, o shopping e a loja de roupas, a lavanderia, o cabeleireiro, o mercado saqueado, a igreja inteira e o bar; o spoiler do Trailer 3 (as estruturas de fora das cidades, à noite, com terror) | [[trailer-02-decoracoes]] (a seção da legenda) |
 
 **O plano de quando cada coisa aparece** (20/10/2026): o Trailer 2 mostra a cidade por dentro, o 3 as estruturas fora das cidades
 e o 4 os biomas e as catástrofes ([[trailers-2-3-4]]).
 
-**Ainda não mostrado** (o dono, 18/10/2026: vem visualmente nos próximos trailers, e não entra na legenda antes): as decorações dos
-ambientes urbanos (lanchonetes, restaurantes, farmácias, hospitais), que são o próximo passo; o corpo de bombeiros; a polícia; as
+**Ainda não mostrado** (o dono, 18/10/2026: vem visualmente nos próximos trailers, e não entra na legenda antes): as lanchonetes,
+os restaurantes e os hospitais por dentro (as farmácias saíram no Trailer 2, 22/10/2026); o corpo de bombeiros; a polícia; as
 bases militares; as variações de veículos; os aeroportos.
 
 Vizinhos: [[00-videos]] · [[01-como-fazemos-um-video]] · [[reel-01-devils-den]]   Origem: [[lancamentos-e-trailers]] · [[pedido-dos-videos]]
