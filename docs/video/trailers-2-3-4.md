@@ -10,6 +10,8 @@ cobre: o plano dos três próximos trailers do Devils Den antes da grande atuali
 > Max 20x.** Os roteiros: [[trailer-02-decoracoes]],
 > [[trailer-03-fora-das-cidades]] e [[trailer-04-biomas]]. Nada foi aberto no Blender. O áudio (a trilha, a narração do ElevenLabs)
 > fica para uma conversa de pós-produção, quando a produção for disparada.
+> **22/10/2026:** o Trailer 2 foi renderizado e ganhou a pós; o roteiro do Trailer 3 foi reescrito com o pedido novo do dono
+> (a criatura do vírus noturno, a fogueira, a fuga; [[trailer-03-fora-das-cidades]]).
 
 ## 1. O pedido (o dono, 20/10/2026)
 

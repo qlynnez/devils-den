@@ -1,6 +1,6 @@
 ---
 title: O resumo da lore, como o dono ditou
-atualizado: 03/10/2026
+atualizado: 22/10/2026
 cobre: o universo Devils Den em linhas gerais — fonte única: o dono, por ditado de voz, em 03/10/2026
 ---
 
@@ -25,6 +25,11 @@ cobre: o universo Devils Den em linhas gerais — fonte única: o dono, por dita
 - **Devils Den** é o nome da **última cidade** da humanidade que ainda está de pé.
 
 ## As criaturas
+
+> ⚑ **DESCARTADAS pelo dono em 22/10/2026**: "Descarte essas outras criaturas. Elas não fazem mais parte desse universo." As
+> criaturas do Devils Den são as do vírus noturno ([[02-o-virus-noturno]]). O texto abaixo fica só como registro do que foi dito
+> primeiro. Os estudos da decoração 3 (`docs/design/estudos/decoracao3/`, 17/10/2026) citam essas criaturas como âncora de
+> ideias: são registros da época.
 
 - Existem **criaturas que buscam a eletricidade**: são atraídas por ela, pela energia radioativa
   que sai do solo, e ligadas a coisas minerais.

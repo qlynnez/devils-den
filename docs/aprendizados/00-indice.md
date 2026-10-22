@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 19/10/2026
+atualizado: 22/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **44 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **45 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -60,6 +60,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-vidro-do-eevee-e-transparencia]] | o vidro por transmissão sai leitoso no EEVEE; o vidro de jogo atual é transparência (alfa ~0,14) com reflexo, e o furo do quebrado continua furo | ÚTIL | video |
 | [[o-brilho-precisa-de-margem]] | o brilho, a sombra ou o desfoque em 2D se fazem numa tela maior (3 a 4 raios de margem de cada lado, antes de desfocar): na tela do tamanho do desenho a luz bate na borda e vira um quadrado; confira com o contraste puxado | ÚTIL | video |
 | [[a-noite-de-mentira-pede-profundidade]] | a gravação de dia vira noite com lanterna só se a luz cair com a distância de cada ponto (um modelo de profundidade local): o perto claro, o fundo e o céu quase pretos; o círculo desenhado na tela parece pós-edição | ÚTIL | video |
+| [[o-som-organico-nao-sai-do-codigo]] | o som por código serve para o que já é ruído (o vento, o ronco, o vidro, o baque); o rangido, a voz da criatura e a respiração saem falsos: vêm do gerador de efeitos do ElevenLabs ou de gravação livre | FORTE | video |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -115,6 +116,7 @@ render e a pós).
 | "o vidro saiu leitoso" / "não se vê nada pela janela no render" | [[o-vidro-do-eevee-e-transparencia]] |
 | "apareceu um quadrado (uma mancha) em volta do brilho" / "a luz está cortada" / "vamos pôr um brilho (sombra, halo) atrás do título" | [[o-brilho-precisa-de-margem]] |
 | "vamos escurecer o vídeo e pôr uma lanterna" / "a lanterna parece pós-edição" / "transformar o dia em noite" | [[a-noite-de-mentira-pede-profundidade]] |
+| "vamos gerar o rangido (a porta, a dobradiça) por código" / "o som da criatura" / "a respiração, os passos" | [[o-som-organico-nao-sai-do-codigo]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

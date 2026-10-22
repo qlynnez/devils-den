@@ -1,7 +1,7 @@
 ---
 title: Lore — a porta de entrada
-atualizado: 03/10/2026
-cobre: o texto canônico do universo Devils Den (história, mundo, cidade, criaturas)
+atualizado: 22/10/2026
+cobre: o texto canônico do universo Devils Den (história, mundo, cidade, criaturas, o vírus noturno)
 ---
 
 # Lore do Devils Den
@@ -16,7 +16,8 @@ vá para [[01-resumo-do-dono]].
 
 | documento | responde |
 |---|---|
-| [[01-resumo-do-dono]] | o resumo que o dono ditou em 03/10/2026: o mundo, a cidade, a energia, as criaturas |
+| [[01-resumo-do-dono]] | o resumo que o dono ditou em 03/10/2026: o mundo, a cidade, a energia (as criaturas da eletricidade foram descartadas pelo dono em 22/10/2026) |
+| [[02-o-virus-noturno]] | o que o dono ditou em 22/10/2026: o vírus noturno (o vírus mutante que gera material biológico, sensível à luz e ao calor), as criaturas que ele cria e que só saem à noite, o Dia Z, os 200 anos e os vulcões como abrigo futuro |
 
 O dono disse em 03/10/2026 que vai mandar um texto detalhado da lore. Quando chegar, entra aqui
 como documento novo, e o resumo continua como registro do que foi dito primeiro.
