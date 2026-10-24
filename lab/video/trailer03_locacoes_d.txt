@@ -1,0 +1,53 @@
+# O TRAILER 3, A RODADA DE LOCAÇÃO, PARTE 4 (22/10/2026; o jeito de rodar: lab/video/trailer03_locacoes.txt):
+#   powershell -ExecutionPolicy Bypass -File lab\video\rodar_jogo_do_video.ps1 -Roteiro lab\video\trailer03_locacoes_d.txt -Fonte fonte-ae607b95 -VagaVelhaAutorizada
+# O trem descarrilado (e a sanfona) não estão a até 6.000 blocos das metrópoles de (-2720, -4573) e de (-2385, -8151) (as partes 2 e 3):
+# a busca parte agora das outras metrópoles que as rodadas acharam: a da mineradora (4295, -5063), a dos silos de cimento (-9339, 4539) e a
+# da base aérea (14133, -1311). E a foto da casa de comando da indústria (o marco "escritorio" do distrito de (-2385, -8151)).
+mundo video_t2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set 6000
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2785 -8688 90 0 90
+sincronizar 8000
+esperar 200
+comando dd industria ir escritorio 0 frente 9 1
+sincronizar 5000
+esperar 300
+foto t3d_industria_escritorio
+comando dd ir 4295 -5063 90 0 90
+sincronizar 8000
+esperar 300
+comando dd ferrovia ir descarrilado 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_descarrilado_a
+comando dd ferrovia ir sanfona 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_sanfona_a
+comando dd ir -9339 4539 90 0 90
+sincronizar 8000
+esperar 300
+comando dd ferrovia ir descarrilado 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_descarrilado_b
+comando dd ferrovia ir sanfona 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_sanfona_b
+comando dd ir 14133 -1311 90 0 90
+sincronizar 8000
+esperar 300
+comando dd ferrovia ir descarrilado 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_descarrilado_c
+comando dd ferrovia ir sanfona 0 lado 16 3
+sincronizar 15000
+esperar 400
+foto t3d_sanfona_c
+esperar 100

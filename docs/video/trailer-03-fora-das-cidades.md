@@ -1,14 +1,14 @@
 ---
 title: Trailer 3 — Fora das cidades (a noite, o vírus noturno e a fuga) — o roteiro
-atualizado: 22/10/2026
+atualizado: 24/10/2026
 cobre: o roteiro do Trailer 3 do Devils Den (Alpha 1.0), reescrito e aprovado em 22/10/2026 com o pedido do dono — as estruturas de fora das cidades à noite, a busca por recursos, a criatura do vírus noturno vista só de relance, a fogueira e a mão na porta na pausa da música, a fuga, a voz do ElevenLabs, a música "Bonesaw" medida, o fotorrealismo e a máquina, o custo e as dúvidas
 ---
 
 # Trailer 3 — Fora das cidades
 
-> **Estado em 22/10/2026: ROTEIRO APROVADO pelo dono, com a correção da pausa (a fogueira em silêncio) e o plano C do render; a
-> PRODUÇÃO no Blender começou na noite de 22/10/2026** (a seção 11). O dono pede o render depois, quando puder deixar a máquina
-> ~3 dias ligada. A primeira versão (20/10/2026: o terror só sugerido, sem criatura) está no Git, no commit 3d7adcb2. O plano dos três
+> **Estado em 24/10/2026: PRONTO PARA O RENDER.** Os 36 planos estão montados no Blender, conferidos em resolução cheia e
+> medidos: o render leva **73,5 h (~3,1 dias de máquina)**, o EEVEE 47,5 h e o Cycles 26,0 h (a seção 11). O render só roda quando
+> o dono pedir; depois vem a pós. A primeira versão (20/10/2026: o terror só sugerido, sem criatura) está no Git, no commit 3d7adcb2. O plano dos três
 > trailers: [[trailers-2-3-4]]. A lore que o trailer segue: [[../lore/02-o-virus-noturno]].
 
 ## 1. O pedido (o dono, 22/10/2026)
@@ -370,5 +370,51 @@ mais rodadas de conferência. A produção vai para um agente de contexto limpo,
 O pedido do dono (22/10/2026): commitar e começar a produção no Blender, "até nós termos tudo criado dentro do Blender, pronto para
 renderização", trabalhando durante a noite. **A guarda da cota**: se o uso da conta chegar a 92% (a janela de 5 h ou a semanal), o
 trabalho para num ponto seguro e espera a cota zerar; um despertador por script retoma depois. O render fica para quando o dono pedir.
+
+**Como foi feita (22 a 24/10/2026).** Em lotes, cada um feito por um agente de contexto limpo; o agente principal só disparou,
+conferiu as folhas e vigiou a cota. A passagem de um lote para o outro foi o diário
+`C:\Users\pedro\.devilsden-build-video\video\trailer-03\producao.md` (as regras, o que cada lote fez, os tempos, os tropeços).
+
+| lote | o quê |
+|---|---|
+| 1 | a rodada de locação no jogo do vídeo (4 rodadas, 46 fotos, 13 locações importadas) e o soldado inteiro (`lab/video/soldado.py`: a pele nossa, o esqueleto, 8 ações) |
+| 2a, 2b, 2c | a criatura (`lab/video/criatura.py`: em blocos, 5 e 6 braços, a mão do close com 7 dedos, 7 ações) e a cena da fogueira (`trailer03_fogueira.py`), com o acerto da noite, do fogo e da mão |
+| 3a, 3b1, 3b2a, 3b2b | a introdução e o 1º ato: a linha, o aterro, a mineradora, o avião, o posto, o aeroporto, o presídio, a base, a ferrovia e a indústria (um script por locação, `trailer03_<locação>.py`) e as peças comuns da noite em `trailer03.py` |
+| 4, 4b | a fuga (`trailer03_fuga.py`): o corredor com a física assada, o arquivo que tomba, a porta de aço que entorta, a escada, o saguão, o ermo |
+| 5a, 5b, 5c | a qualidade: um quadro em resolução cheia de cada plano (um Blender por quadro), os acertos, a mesma noite em todas as locações (a tabela `HARMONIA`), a fila de render (`lab/video/fila_render_t3.py`) e a conta do render |
+
+**O render** (a medida de 24/10/2026, `trailer-03\quadros\previa_total.txt`): **1.663 quadros, 73,5 h**: o EEVEE no máximo 47,5 h
+e o Cycles pelo processador 26,0 h (só a fogueira, os planos 22 a 25). A fogueira inteira leva 35,8 h, o prédio da fuga 18,9 h e as
+outras locações de 0,25 a 3,6 h cada. O preto (o plano 31 e o meio do 35) não renderiza: a pós põe o preto. O comando, só quando o
+dono pedir: `python lab/video/fila_render_t3.py rodar` (retoma de onde parou se for interrompido).
+
+**A folha do trailer inteiro** (um quadro em resolução cheia de cada plano, na ordem): `trailer-03\conferencia\qa_trailer3.png`.
+
+**O que mudou do roteiro, porque o jogo é assim** (nada foi inventado de cenário; o que é cinema está marcado):
+- **A ferrovia (12, 13)**: não existe o trem descarrilado; o terminal de carga tem um trem parado, de vagões comidos pela ferrugem
+  (só o esqueleto). A porta que a mão abre é de um contêiner da pilha (a folha e a carga são nossas).
+- **A base (7, 18)**: não tem torre de vigia (a guarita com o holofote faz o papel) nem garagem perto (o pátio das viaturas faz);
+  a lua de lado acende um pouco o portão, que deixou de ser silhueta pura; a lata de munição é nossa (as caixas do jogo ficam a 40 m).
+- **O presídio (6, 19)**: não tem torre de vigia (o poste do holofote faz o papel).
+- **A indústria (16, 17)**: os "silos" são os tanques da química; o fusível é nosso.
+- **O aterro (2)** é um platô em degraus, sem "montanhas"; **a cava da mineradora (3)** tem ~7 m de fundo.
+- **O prédio** não tem porta nenhuma: a porta de madeira da fogueira, a porta de aço do 30 e a porta de vidro do saguão do 34 são
+  cinema, nossas. O arquivo de aço do 27 também é cinema (não havia no corredor) e cai animado à mão.
+- **A fuga**: no 28 a mesa tomba e a câmera fica baixa, de trás; no 29 a criatura aparece por cima das mesas (não dobrando a
+  esquina); no 33 ela anda no teto (não desce junto); o 36 termina com o horizonte torto.
+- **A linha (1)**: os cabos são nossos (os fios do jogo não vêm no importador).
+
+**Para o dono decidir** (nada disso trava o render):
+1. **A criatura do 15** fica pequena na pista (~60 px), vista do alto da torre: lê como "algo que passou". Uma lente mais longa a
+   aumenta, mas tira do quadro o telhado do hangar, que mostra que estamos no alto.
+2. **A cabeça do 25**, na fresta, lê como uma massa de blocos cor de brasa, não claramente como uma cabeça.
+3. **As torres de vigia** do presídio e da base não existem no jogo; o vídeo usa o que existe.
+4. **A poeira no feixe** vira pequenas cruzes no quadro parado (o borrão de movimento); em movimento, é poeira.
+5. Mais fracos no quadro parado, de propósito ou quase: a pedrinha do 3 (só lê na borda da cava), o saco do 2 (uma folha de plástico
+   escura), o 19 (o mais escuro da lanterna), a mesa que tomba no 28 (lê como "algo grande caindo"), o clarão do vidro no 34.
+
+**O custo**: ~5,0 M tokens dos 13 agentes (a estimativa era de 4,5 a 7 M). Na cota da conta, a semanal do plano antigo foi de 7% a
+67% (60 pontos, com as outras sessões do dono na mesma conta: passou da estimativa de 22 a 36 pontos, e o dono foi avisado); depois
+da mudança de plano do dono (24/10/2026), de 6% a 13%. O relógio: de 22/10 20:31 a 24/10 05:47, com as esperas da cota no meio.
 
 Vizinhos: [[trailers-2-3-4]] · [[trailer-02-decoracoes]] · [[trailer-04-biomas]] · [[../lore/02-o-virus-noturno]]   Origem: [[lancamentos-e-trailers]] · [[virus-noturno-e-dia-z]]

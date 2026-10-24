@@ -1,0 +1,116 @@
+# O TRAILER 3, A RODADA DE LOCAÇÃO, PARTE 1 (22/10/2026; o roteiro: docs/video/trailer-03-fora-das-cidades.md). Roda na INSTÂNCIA DO
+# VÍDEO, com a cópia fixa do ae607b95 (a mesma do Trailer 2), no mundo video_t2 (a semente 20261003) já gerado em volta da metrópole
+# de (-2720, -4573):
+#   powershell -ExecutionPolicy Bypass -File lab\video\rodar_jogo_do_video.ps1 -Roteiro lab\video\trailer03_locacoes.txt -Fonte fonte-ae607b95 -VagaVelhaAutorizada
+# (o -VagaVelhaAutorizada só com a vaga cliente-modpack velha e nenhum java da outra instância rodando: a autorização do dono de
+# 21/10/2026, repetida no pedido da produção de 22/10/2026). A parte 2 (a base, a ferrovia, a indústria e o prédio de escritórios) é o
+# lab/video/trailer03_locacoes_b.txt: a rodada inteira não cabe nos 20 minutos do executor.
+# Cada busca parte do centro da metrópole (o INDICE 0 é o mais perto dele): antes de cada uma, a câmera volta ao centro. O log do jogo
+# (rodada-*.log) diz onde cada coisa ficou ("[dd] ... em (x, z)"), e o roteiro.log, a câmera de cada foto ("câmera de NOME em (x, y, z),
+# yaw, pitch"). A hora: o meio do dia (de dia está bem; a noite é feita no Blender), o ciclo parado.
+mundo video_t2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set 6000
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 200
+# ------------------------------------------------------------------------------------------- o posto de estrada (planos 8 a 11)
+comando dd ir_predio posto 0 fora 14 3 8
+sincronizar 8000
+esperar 400
+foto t3_posto_fora
+comando dd ir_predio posto 0 quina 12 4 12
+sincronizar 3000
+esperar 200
+foto t3_posto_quina
+comando dd ir_predio posto 0 dentro 0 1 5
+sincronizar 3000
+esperar 200
+foto t3_posto_loja
+comando dd decoracao ir oficina 0
+sincronizar 5000
+esperar 300
+foto t3_posto_oficina
+# ------------------------------------------------------------------------------------------- as linhas de alta tensão no ermo (plano 1)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd energia ir linha 0 lado 45 4
+sincronizar 8000
+esperar 400
+foto t3_linha_de_alta_tensao
+comando dd energia ir torre 0 diagonal 22 2
+sincronizar 5000
+esperar 300
+foto t3_torre_de_alta_tensao
+# ------------------------------------------------------------------------------------------- o aterro (plano 2)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aterro_sanitario ir inteiro 0 diagonal 80 25
+sincronizar 15000
+esperar 400
+foto t3_aterro
+comando dd aterro_sanitario ir frente 0 frente 20 4
+sincronizar 5000
+esperar 300
+foto t3_aterro_frente
+# ------------------------------------------------------------------------------------------- a mineradora, a beira da cava (plano 3)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd mineradora ir cava 0 diagonal 60 30
+sincronizar 30000
+esperar 400
+foto t3_mineradora_cava
+comando dd mineradora ir cava 0 frente 12 3
+sincronizar 8000
+esperar 300
+foto t3_mineradora_beira
+# ------------------------------------------------------------------------------------------- o avião caído no ermo (plano 4)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aviao ir jato_ermo 0 diagonal 45 8
+sincronizar 15000
+esperar 400
+foto t3_aviao_ermo
+comando dd aviao ir jato_ermo 0 lado 28 3
+sincronizar 5000
+esperar 300
+foto t3_aviao_ermo_lado
+# ------------------------------------------------------------------------------------------- o aeroporto (planos 5, 14 e 15)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aeroporto ir torre 0 diagonal 30 1
+sincronizar 15000
+esperar 400
+foto t3_aeroporto_torre
+comando dd aeroporto ir hangar 0 frente 28 3
+sincronizar 5000
+esperar 300
+foto t3_aeroporto_hangar
+comando dd aeroporto ir pista 0 lado 45 12
+sincronizar 5000
+esperar 300
+foto t3_aeroporto_pista
+comando dd decoracao ir hangar 0
+sincronizar 5000
+esperar 300
+foto t3_aeroporto_hangar_dentro
+# ------------------------------------------------------------------------------------------- o presídio (planos 6 e 19)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd presidio ir 0 fora 32 3
+sincronizar 15000
+esperar 400
+foto t3_presidio_fora
+comando dd presidio ir 0 cidade 60 25
+sincronizar 5000
+esperar 300
+foto t3_presidio_cidade
+comando dd decoracao ir cela 0
+sincronizar 5000
+esperar 300
+foto t3_presidio_celas
+esperar 100
