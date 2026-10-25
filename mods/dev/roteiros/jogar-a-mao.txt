@@ -1,0 +1,15 @@
+# O DONO JOGA À MÃO (19/10/2026): cria um mundo NOVO, leva o jogador ao centro da metrópole mais perto e ENTREGA o teclado e o mouse
+# (o passo "entregar" não fecha o jogo). O mundo se chama jogar_dono_1019; se já existir, o jogo o reabre (mude o nome para um novo).
+mundo jogar_dono_1019 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando tp @s ~ ~ ~ 0 15
+esperar 40
+entregar

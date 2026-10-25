@@ -18,6 +18,7 @@ import java.util.Map;
  * distancia &lt;chunks&gt;                  a distância de visão do jogo de teste (2 a 32; foto de longe pede 32)
  * chave &lt;nome&gt;                        liga uma chave do mundo de teste NOVO; vem antes do "mundo" (desde o M4A2h-e)
  * sair                                fecha o mundo e o jogo
+ * entregar                            termina o roteiro SEM fechar: o teclado e o mouse voltam ao dono (a rodada de jogo à mão)
  * </pre>
  *
  * ⛑ 03/10/2026 — "comando" só ENVIA: o servidor executa depois, no tempo dele. Uma busca que gera
@@ -43,7 +44,8 @@ public final class Roteiro {
 			"sincronizar", 1,
 			"distancia", 1,
 			"chave", 1,
-			"sair", 0);
+			"sair", 0,
+			"entregar", 0);
 
 	/** O limite de uma rodada: depois disso o executor fecha o jogo ("TEMPO ESGOTADO"). */
 	public static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;

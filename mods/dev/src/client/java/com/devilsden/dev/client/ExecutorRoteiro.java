@@ -186,6 +186,7 @@ public final class ExecutorRoteiro {
 				this.avancar(passo);
 			}
 			case "sair" -> this.sair(mc);
+			case "entregar" -> this.entregar();
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}
 	}
@@ -280,6 +281,17 @@ public final class ExecutorRoteiro {
 			this.registrar("o servidor não respondeu ao sinal " + this.sinal + " a tempo");
 			this.sinalEnviado = false;
 			this.avancar(passo);
+		}
+	}
+
+	/** Termina o roteiro sem fechar o jogo: o teclado e o mouse voltam ao dono (o jogo aberto à mão). */
+	private void entregar() {
+		this.encerrando = true;
+		this.registrar("roteiro entregue ao dono: o jogo segue aberto");
+		try {
+			Files.move(this.emExecucao, this.dir.resolve("roteiro.feito.txt"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			DevilsDenDev.LOGGER.warn("[roteiro] não deu para marcar o roteiro como feito", e);
 		}
 	}
 

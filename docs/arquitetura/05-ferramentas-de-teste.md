@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 17/10/2026
+atualizado: 25/10/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt)
 ---
 
@@ -34,6 +34,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | distancia CHUNKS | a distância de visão do jogo (2 a 32). Foto de longe pede 32; volte a 12 antes de sair |
 | chave NOME | (desde o M4A2h-e, 10/10/2026) liga uma chave do mundo de teste NOVO; vem ANTES do `mundo` (o `Roteiro` recusa a chave depois dele, sem ele ou com o nome errado). Hoje há uma: `queda_em_toda_metropole` (abaixo) |
 | sair | fecha o mundo e o jogo |
+| entregar | (desde 19/10/2026) termina o roteiro SEM fechar o jogo: o teclado e o mouse voltam ao dono, e o roteiro vira `roteiro.feito.txt`. É a rodada de jogo à mão: o `mods/dev/roteiros/jogar-a-mao.txt` cria um mundo novo, leva o jogador voando ao centro da metrópole mais perto (`dd metropole ir rotatoria 0 cima 0 6`) e entrega; o dono clica na janela para o mouse voltar a girar a câmera |
 
 **A chave da queda em toda metrópole** (o passo `chave queda_em_toda_metropole`; o plano do M4A2h, 5.6, com a crítica, 9; a chave é das
 Ruínas, [[08-cidades-e-estradas]], "A queda de avião dentro da metrópole"): liga a `ChaveDaQuedaNaMetropole`, salva no mundo, e toda
