@@ -711,6 +711,19 @@ grãos, casas de ferramentas, depósitos e decoração relacionada". Fica para u
 **O orçamento:** "Não temos mais de 50 horas para explorar essa leva de atualizações". Se der, fazer agora uma leva de ~10 h; as próximas
 ficam no planejamento.
 
+## A volta ao Max e as decisões da onda 1 da decoração 3 (o dono, 25/10/2026)
+
+"Voltei para o plano Max, agora poderemos seguir o desenvolvimento." A conta lida no dia é o Max 5x ([[plano-max-5x]]). O agente
+mostrou o que falta da grande atualização com o custo (o conserto das 5 fotos que falharam na onda 1, a onda 2, as ondas 3 e 4, a
+área rural) e quatro perguntas, cada uma com a recomendação dele; o dono escolheu as quatro recomendações:
+1. **O começo:** o conserto das 5 falhas da onda 1 (o aeroporto por dentro primeiro), com a medida do custo real no Max 5x, e depois a
+   onda 2, uma parte por vez, parando perto de 90% da cota semanal.
+2. **O kit da vila:** fica em 0,47 repetição a cada 10 km (a meta era 0,4; antes da onda 1, 1,13).
+3. **A mineradora:** a planta varia de uma mina para outra (espelhar e girar a cava, trocar o lugar do britador e das pilhas), junto do
+   conserto.
+4. **O medidor:** os três limites que a vocação das vilas passou (a silhueta da escola 0,182, a do mercado 0,125, os caminhões de lixo
+   longe da caçamba 0,455) sobem para o valor medido.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

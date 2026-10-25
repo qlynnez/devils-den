@@ -1,6 +1,6 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 18/10/2026
+atualizado: 25/10/2026
 cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
@@ -37,8 +37,9 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   estrada sem pneu, na oficina e amassado, o caminhão da rampa do aterro (a base 9, onda 3) e o carro encostado no hidrante (1C; o contrato
   `Sinalizacao.hidrantesPerto` já existe); os miúdos dentro dos cômodos, o torno na mecânica grande, o extintor e o relógio na indústria e a
   lata de conserva (1F).
-- **Para o dono decidir:** o kit da vila ficou em 0,467 repetição por caminhada na amostra cheia da 1R (a meta era ≤ 0,4; era 1,133) e três
-  catracas da 2A passaram do teto com a vocação ([[../../../arquitetura/08-cidades-e-estradas]], "O medidor").
+- **Decidido pelo dono (25/10/2026,** [[../../01-capitulo-1-ambientacao]]**, "A volta ao Max"):** o kit da vila fica em 0,467 (a meta era
+  ≤ 0,4; era 1,133); os três limites do medidor que a vocação passou sobem para o valor medido; a planta da mina passa a variar de uma mina
+  para outra; o conserto das 5 fotos que falharam vem antes da onda 2.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** os 5 roteiros, cada um no seu mundo novo, a semente 20261003:
   `d3-mineradora` (`teste_d3_1m`), `d3-cidade` (`teste_d3_1r`), `d3-veiculos` (`teste_d3_1c`), `d3-fora` (`teste_d3_1f`) e `d3-dentro`
   (`teste_d3_1d`); a foto só prova com "[roteiro] criando o mundo" no log; a rodada repetida usa o sufixo (`_b`, `_c`). O `d3-onda1` que o plano reservou não foi escrito: a costura aparece nos 5 (o check-in e a esteira no `d3-dentro`, o armário aberto no `d3-fora`, a gôndola e o fora de estrada na mina no `d3-veiculos`, que só acha o caminhão com a mina da 1M).
