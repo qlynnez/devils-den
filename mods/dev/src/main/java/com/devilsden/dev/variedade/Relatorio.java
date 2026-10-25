@@ -136,16 +136,34 @@ public final class Relatorio {
 		return ate("catraca", "o arranjo do posto: repetições por caminhada", r.repeticoes("arranjo_do_posto", 0), teto, "2,23; 0,58 depois da 2P");
 	}
 
+	/**
+	 * OS TRÊS LIMITES QUE A VOCAÇÃO DA VILA PASSOU E O KIT DA VILA (o dono, 25/10/2026, docs/design/01-capitulo-1-ambientacao.md, "A volta ao Max
+	 * e as decisões da onda 1 da decoração 3"): sobem para o valor medido na amostra cheia (as 60 caminhadas, o código de 18/10/2026 juntado; a
+	 * conta é a mesma em 25/10/2026: 2/11 = 0,1818, 0,1246 e 5/11 = 0,4545). Os de antes: a escola 0,18, o mercado 0,12, os caminhões longe da
+	 * caçamba 0,43. O kit da vila fica em 0,467 (o dono: a meta era 0,4), na catraca de antes.
+	 */
+	static final double SILHUETA_DA_ESCOLA = 0.182;
+	static final double SILHUETA_DO_MERCADO = 0.125;
+	static final double CAMINHOES_LONGE_DA_CACAMBA = 0.455;
+
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
 		List<Checagem> l = new ArrayList<>();
 		// a 2A (17/10/2026): as catracas nos números de depois das ondas (as 60 caminhadas); quem melhorou apertou (o teto: o medido + 0,02)
 		l.add(arranjoDoPosto(r, 0.60));
-		l.add(ate("catraca", "o kit da vila sem o comércio: repetições por caminhada", r.repeticoes("kit_da_vila", 1), 1.13 * 1.1, "1,13 (o kit ficou fora)"));
-		Object[][] silhuetas = {{"OFICINA", 0.62}, {"GALPAO", 0.52}, {"LOJA", 0.37}, {"CONVENIENCIA", 0.25}, {"FARMACIA", 0.22}, {"ESCOLA", 0.16},
-			{"MERCADO", 0.10}, {"POSTO", 0.03}, {"TORRE", 0.81}, {"EDIFICIO", 0.82}};
+		// o kit da vila (o dos estabelecimentos grandes, sem o comércio): com a vocação da 1R, 0,467 por caminhada; o dono, 25/10/2026 (docs/design/
+		// 01-capitulo-1-ambientacao.md, "A volta ao Max e as decisões da onda 1 da decoração 3"): fica em 0,47 (a meta era 0,4); o teto, o de antes
+		l.add(ate("catraca", "o kit da vila sem o comércio: repetições por caminhada", r.repeticoes("kit_da_vila", 1), 1.13 * 1.1,
+				"0,467 (o dono, 25/10/2026: fica; a meta era 0,4; 1,13 antes da vocação)"));
+		// a silhueta da escola e a do mercado, que a vocação da vila mexeu: o teto sobe para o medido na amostra cheia (o dono, 25/10/2026); as
+		// outras, o medido da 2A + 0,02
+		Object[][] silhuetas = {{"OFICINA", 0.62}, {"GALPAO", 0.52}, {"LOJA", 0.37}, {"CONVENIENCIA", 0.25}, {"FARMACIA", 0.22},
+			{"ESCOLA", 0.16, SILHUETA_DA_ESCOLA}, {"MERCADO", 0.10, SILHUETA_DO_MERCADO}, {"POSTO", 0.03}, {"TORRE", 0.81}, {"EDIFICIO", 0.82}};
 		for (Object[] s : silhuetas) {
-			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), (double) s[1] + 0.02, num((double) s[1])));
+			boolean doDono = s.length > 2;
+			double teto = doDono ? (double) s[2] : (double) s[1] + 0.02;
+			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), teto, doDono ? num(teto) + " (o dono, 25/10/2026: o medido; "
+					+ num((double) s[1]) + " na 2A)" : num((double) s[1])));
 		}
 		l.add(ate("catraca", "forma repetida ÷ vista: IGREJA", r.razao("IGREJA", 4), 0.25, "0,23"));
 		l.add(ate("catraca", "forma repetida ÷ vista: BANCO", r.razao("BANCO", 4), 0.30, "0,28"));
@@ -246,8 +264,9 @@ public final class Relatorio {
 		// o caminhão vai "primeiro" à caçamba (o NaColeta: sem caçamba perto, a frente de outro comércio): a fração longe dela é catraca
 		double naColeta = r.media("fonte:integracao:caminhao_na_coleta");
 		double semCacamba = r.media("fonte:integracao:caminhao_sem_cacamba");
-		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba), 0.43,
-				"0,41 (o conserto das raras; 0,57 na 2A)"));
+		// o teto sobe para o medido na amostra cheia, com a vocação da vila (o dono, 25/10/2026; era 0,43)
+		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba),
+				CAMINHOES_LONGE_DA_CACAMBA, num(CAMINHOES_LONGE_DA_CACAMBA) + " (o dono, 25/10/2026: o medido; 0,41 no conserto das raras, 0,57 na 2A)"));
 		int comPar = 0;
 		double soma = 0;
 		List<String> raras = new ArrayList<>();

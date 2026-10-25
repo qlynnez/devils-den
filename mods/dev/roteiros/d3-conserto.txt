@@ -1,0 +1,151 @@
+# O CONSERTO DA ONDA 1 DA DECORAÇÃO PARTE 3 (25/10/2026; o pedido do dono de 25/10/2026 em docs/design/01-capitulo-1-ambientacao.md, "A volta
+# ao Max e as decisões da onda 1 da decoração 3": primeiro as 5 fotos que falharam nas rodadas de 18/10/2026, e a planta da mina variando de
+# uma mina para outra; o estado em docs/design/estudos/decoracao3/LEIA.md; como funciona: docs/arquitetura/05-ferramentas-de-teste.md, 12-os-
+# aeroportos.md, 14-a-decoracao.md e 20-a-mineradora.md). As 5 falhas eram das ferramentas de busca do dev (a câmera não achava o alvo e
+# ficava parada): o aeroporto mais perto da metrópole das rodadas fica a ~12.800 blocos (a busca ia a 8.000); a esteira via só as 9 células
+# de vila do meio da caixa; o carro partido mais perto, a ~7.100 (a busca ia a 4.000); a mina grande mais perto, a ~24.200 (a 16.000); o
+# metrô procurava a até 512 blocos de quem chamava. Tudo PROPOSTA do agente.
+# MUNDO NOVO (teste_d3_conserto, a semente 20261003): a mina com o arranjo novo só nasce em chunk novo; a foto só prova se o log diz
+# "[roteiro] criando o mundo" (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_d3_conserto_b, _c. As fotos são do
+# integrador (nenhuma frente roda o cliente). O ConsertoDaOnda1Test segue este roteiro passo a passo na conta da semente (o chão de relevo
+# dos testes) e prova que cada comando acha o alvo a partir de onde a câmera está naquele passo; o lugar e a distância de cada um estão no
+# doc 05 ("d3-conserto"). As minas dependem do chão de verdade (o sítio mede o desnível): no jogo, o "ir" acha a mina que o chão deixou, a
+# mesma cidade (o dd ir vai ao meio da mina da conta, e a busca vai a 4.000, 16.000 e 32.000 blocos).
+# Os lugares (7 longe, um de cada vez): 1. o metrô da metrópole (-2720, -4573); 2. o terminal regional (3343, -31416), o único a até 32.000
+# com o check-in, o carrinho de bebê no saguão e a TV na espera (os internacionais de saguão sem teto não têm o check-in: o LEIA); 3. o carro
+# partido da rodovia em (-3864, 2405); 4. a mina GRANDE da metrópole (-14288, 16397); 5 a 7. três minas pequenas de arranjos diferentes (as
+# das metrópoles (-2860, 14275), (2348, 8635) e (14485, -20578)). As quatro de cima saem com a portaria do mesmo lado da tela (a vista "cima"
+# gira com a frente da mina): o arranjo se compara direto.
+# O que olhar:
+# - O METRÔ: os miúdos da decoração de fora (a base 10 da 1R) na plataforma e no mezanino: as latinhas, os jornais, o lixo, o extintor e o
+#   relógio no azulejo; nada voando, nada dentro da parede;
+# - O AEROPORTO POR DENTRO: o saguão com a fileira do check-in (o balcão virado para o passageiro, as vizinhas emendadas, o monitor, a
+#   balança), as ilhas de assentos de embarque, o carrinho de bebê vazio; a espera em cima com as fileiras de assentos viradas para o vidro do
+#   pátio e a TV de tubo no suporte, no alto da parede; a restituição em volta do anel; a esteira de placas no lugar do anel de chapa (as
+#   quinas curvas, o poste da ilha com o número), de perto e de cima;
+# - O CARRO PARTIDO AO MEIO: as duas metades, o oco escuro do corte, a traseira arrancada e girada, de lado e de cima;
+# - A MINA GRANDE: de longe, de cima e a oficina; e AS QUATRO MINAS DE CIMA, cada uma com um ARRANJO (o pedido do dono): a britagem (o
+#   britador, as correias e as pilhas) do mesmo lado do estacionamento ou do outro, a rampa da cava na parede do lado ou na da frente (a
+#   cava girada), a rampa à esquerda ou à direita. O chat e o log de cada "/dd mineradora ir" dizem o arranjo.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_conserto 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1. o metrô da metrópole (o espectador, com a visão noturna)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao_fora contar 600
+sincronizar 6000
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao_fora ir metro 0 frente 3 1
+sincronizar 6000
+esperar 400
+foto d3x_metro_0
+comando dd decoracao_fora ir metro 4 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto d3x_metro_4
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- 2. o aeroporto por dentro: o terminal regional (3343, -31416)
+comando dd ir 3357 -31366 90 0 90
+sincronizar 8000
+esperar 600
+comando dd decoracao ir saguao 0
+sincronizar 6000
+esperar 400
+foto d3x_saguao
+comando dd decoracao ir saguao 0 balcao_de_check_in
+sincronizar 3000
+esperar 300
+foto d3x_check_in
+comando dd decoracao ir saguao 0 assento_de_embarque
+sincronizar 3000
+esperar 300
+foto d3x_assentos
+comando dd decoracao ir saguao 0 carrinho_de_bebe
+sincronizar 3000
+esperar 300
+foto d3x_carrinho_de_bebe
+comando dd decoracao ir espera 0
+sincronizar 3000
+esperar 300
+foto d3x_espera
+comando dd decoracao ir espera 0 tv_no_suporte
+sincronizar 3000
+esperar 300
+foto d3x_tv_da_espera
+comando dd decoracao ir restituicao 0
+sincronizar 3000
+esperar 300
+foto d3x_restituicao
+comando dd cidade ir esteira 0 diagonal 6 3
+sincronizar 3000
+esperar 300
+foto d3x_esteira
+comando dd cidade ir esteira 0 cima 0 4
+sincronizar 3000
+esperar 300
+foto d3x_esteira_de_cima
+# ------------------------------------------------------------------- 3. o carro partido (a rodovia em volta de (-3864, 2405))
+comando dd ir -3800 2400 90 0 90
+sincronizar 8000
+esperar 400
+comando dd veiculos ir metade 0 diagonal 6 3
+sincronizar 8000
+esperar 400
+foto d3x_partido
+comando dd veiculos ir metade 0 lado 7 2
+sincronizar 2000
+esperar 200
+foto d3x_partido_lado
+comando dd veiculos ir metade 0 cima 0 12
+sincronizar 2000
+esperar 200
+foto d3x_partido_cima
+# ------------------------------------------------------------------- 4. a mina grande (a da metrópole (-14288, 16397))
+comando dd ir -13618 17084 160 0 90
+sincronizar 8000
+esperar 400
+comando dd mineradora ir grande 0 diagonal 160 75
+sincronizar 45000
+esperar 600
+foto d3x_grande_3_4
+comando dd mineradora ir grande 0 cima 0 200
+sincronizar 30000
+esperar 400
+foto d3x_grande_cima
+comando dd mineradora ir oficina 0 frente 16 2
+sincronizar 15000
+esperar 300
+foto d3x_grande_oficina
+# ------------------------------------------------------------------- 5 a 7. três minas pequenas de arranjos diferentes, de cima
+comando dd ir -2294 15044 170 0 90
+sincronizar 8000
+esperar 200
+comando dd mineradora ir inteiro 0 cima 0 170
+sincronizar 45000
+esperar 600
+foto d3x_mina_a_cima
+comando dd ir 3426 8856 170 0 90
+sincronizar 8000
+esperar 200
+comando dd mineradora ir inteiro 0 cima 0 170
+sincronizar 45000
+esperar 600
+foto d3x_mina_b_cima
+comando dd ir 13699 -21504 170 0 90
+sincronizar 8000
+esperar 200
+comando dd mineradora ir inteiro 0 cima 0 170
+sincronizar 45000
+esperar 600
+foto d3x_mina_c_cima
+comando dd mineradora contar 2000
+esperar 100

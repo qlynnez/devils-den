@@ -41,7 +41,7 @@ import net.minecraft.server.level.ServerPlayer;
  * (hidrante_torto, hidrante_arrancado, hidrante_sem_tampas, orelhao_caido, orelhao_fone_pendurado, orelhao_torto), o orelhão da fileira
  * (orelhao_fileira) e a vila pela vocação (vocacao_estrada, vocacao_igreja, vocacao_feira, vocacao_escola: o roteiro pega três vilas de
  * vocações diferentes, a revisão de 18/10/2026; vocacao sozinho, a mais perto de qualquer uma). Procura a até 3.000
- * blocos (a rua), 6.000 (o metrô) e 16.000 (a esteira do aeroporto).
+ * blocos (a rua), 6.000 (o metrô) e 24.000 (a esteira do aeroporto, pelos aeroportos da caixa: o conserto da onda 1, 25/10/2026).
  */
 final class IrNaCidade {
 	/** Os tipos do ir (o hidrante e o orelhão também por estado: o primeiro do estado pedido). */
@@ -49,9 +49,12 @@ final class IrNaCidade {
 			"orelhao_fone_pendurado", "orelhao_torto", "orelhao_fileira", "painel", "mapa", "numero", "esteira", "vocacao", "vocacao_estrada",
 			"vocacao_igreja", "vocacao_feira", "vocacao_escola");
 
-	/** Até onde o ir procura: a rua, 3.000 blocos; o metrô, 6.000; o aeroporto, 16.000 (como o /dd aeroporto ir); a vila, as 2 células em volta. */
+	/**
+	 * Até onde o ir procura: a rua, 3.000 blocos; o metrô, 6.000; a esteira do aeroporto, 24.000 (o conserto da onda 1: os aeroportos ficam em
+	 * ~20% das metrópoles, e o mais perto da metrópole das rodadas, a ~12.900); a vila, as 2 células em volta.
+	 */
 	static int alcance(String tipo) {
-		return tipo.equals("esteira") ? 16000 : tipo.equals("painel") || tipo.equals("mapa") || tipo.equals("numero") ? 6000 : 3000;
+		return tipo.equals("esteira") ? 24000 : tipo.equals("painel") || tipo.equals("mapa") || tipo.equals("numero") ? 6000 : 3000;
 	}
 
 	private IrNaCidade() {
@@ -68,6 +71,11 @@ final class IrNaCidade {
 
 	/** Uma coisa da frente: o lugar, o rumo (a frente: 0 norte, 1 leste, 2 sul, 3 oeste) e a descrição. */
 	record Coisa(double x, double y, double z, int rumo, String texto) {
+	}
+
+	/** O yaw do jogo da frente da coisa (o rumo 0 norte, 1 leste, 2 sul, 3 oeste). */
+	static float yaw(Coisa c) {
+		return new float[] {180, 270, 0, 90}[c.rumo() & 3];
 	}
 
 	/** As coisas do tipo a até 'raio' de (px, pz), da mais perto para a mais longe. */
@@ -100,7 +108,8 @@ final class IrNaCidade {
 			}
 			case "painel", "mapa", "numero" -> {
 				String nome = tipo.equals("painel") ? "anuncio" : tipo;
-				for (PlantaDaMetropole pl : r.metropolesPerto(x0, z0, x1, z1, 0)) {
+				for (Povoado c : metropolesNoRaio(r, px, pz, raio, com.devilsden.ruinas.cidade.PlantaDoMetro.RAIO_MINIMO)) {
+					PlantaDaMetropole pl = r.plantaDaMetropole(c);
 					if (pl.metro() == null) {
 						continue;
 					}
@@ -113,11 +122,10 @@ final class IrNaCidade {
 				}
 			}
 			case "esteira" -> {
-				for (PlantaDaMetropole pl : r.metropolesPerto(x0, z0, x1, z1, 2000)) {
-					PlantaDoAeroporto pa = r.aeroportos().planta(pl.metropole());
-					if (pa == null) {
-						continue;
-					}
+				// o conserto da onda 1 (25/10/2026): pelos AEROPORTOS da caixa, e não pelas metrópoles: o Rodovias.metropolesPerto só vê as 9
+				// células de vila em volta do meio da caixa (o Rodovias.perto, feito para a caixa de um chunk), e a busca de 16.000 da rodada de
+				// 18/10/2026 (o d3-cidade) viu 2 metrópoles sem aeroporto e achou 0 esteiras: o aeroporto mais perto fica a ~12.900 blocos
+				for (PlantaDoAeroporto pa : r.aeroportos().perto(x0, z0, x1, z1, 0)) {
 					for (Predio p : pa.predios()) {
 						for (int[] c : PrediosDoAeroporto.aneisDaRestituicao(p)) {
 							l.add(new Coisa(p.x0() + (c[0] + c[2]) / 2.0 + 0.5, p.piso() + 1, p.z0() + (c[1] + c[3]) / 2.0 + 0.5, 0,
@@ -147,6 +155,22 @@ final class IrNaCidade {
 		return l;
 	}
 
+	/**
+	 * As metrópoles de raio 'raioMinimo' ou mais com o círculo a até 'raio' de (px, pz), da mais perto para a mais longe, pelas células de vila
+	 * em volta (o conserto da onda 1, 25/10/2026: o Rodovias.metropolesPerto só vê as 9 células do meio da caixa, feito para a caixa de um
+	 * chunk; numa caixa de milhares de blocos, perdia as metrópoles de fora delas). Só os povoados: a planta é de quem chama.
+	 */
+	static List<Povoado> metropolesNoRaio(Rodovias r, int px, int pz, int raio, int raioMinimo) {
+		List<Povoado> l = new ArrayList<>();
+		for (Povoado c : r.povoados().nosPerto(px, pz, raio / Povoados.CELULA_VILA + 1)) {
+			if (c.tipo() == Povoados.Tipo.METROPOLE && c.raio() >= raioMinimo && c.distancia(px, pz) <= raio + c.raio()) {
+				l.add(c);
+			}
+		}
+		l.sort((a, b) -> Double.compare(a.distancia(px, pz), b.distancia(px, pz)));
+		return l;
+	}
+
 	/** O kit dos estabelecimentos grandes da vila, pelo nome. */
 	static String kit(List<Predio> predios) {
 		Map<String, Integer> n = new TreeMap<>();
@@ -170,7 +194,7 @@ final class IrNaCidade {
 			return 0;
 		}
 		Coisa c = l.get(indice);
-		float rumo = new float[] {180, 270, 0, 90}[c.rumo() & 3];
+		float rumo = yaw(c);
 		return IrNaColeta.voar(ctx, jogador, new double[] {c.x(), c.y(), c.z()}, rumo, String.format(Locale.ROOT, "%s em (%.0f, %.0f, %.0f)", c.texto(),
 				c.x(), c.y(), c.z()), "cidade " + tipo + " " + indice);
 	}

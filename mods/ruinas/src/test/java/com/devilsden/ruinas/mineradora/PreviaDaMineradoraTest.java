@@ -100,19 +100,30 @@ class PreviaDaMineradoraTest {
 		Povoados povo = w.rodovias.povoados();
 		PlantaDaMineradora pequena = null;
 		PlantaDaMineradora grande = null;
+		// o arranjo (o conserto da onda 1, 25/10/2026): também a primeira pequena e a primeira grande com a cava girada
+		PlantaDaMineradora pequenaGirada = null;
+		PlantaDaMineradora grandeGirada = null;
 		for (PlantaDaMineradora p : plantas) {
 			if (p.sitio().grande() && grande == null) {
 				grande = p;
 			} else if (!p.sitio().grande() && pequena == null) {
 				pequena = p;
 			}
+			if (p.girada() && p.sitio().grande() && grandeGirada == null) {
+				grandeGirada = p;
+			} else if (p.girada() && !p.sitio().grande() && pequenaGirada == null) {
+				pequenaGirada = p;
+			}
 		}
 		int feitas = 0;
-		for (PlantaDaMineradora p : new PlantaDaMineradora[] {pequena, grande}) {
+		PlantaDaMineradora[] desenhar = {pequena, grande, pequenaGirada, grandeGirada};
+		String[] nomes = {"pequena", "grande", "pequena_girada", "grande_girada"};
+		for (int i = 0; i < desenhar.length; i++) {
+			PlantaDaMineradora p = desenhar[i];
 			if (p == null) {
 				continue;
 			}
-			String nome = p.sitio().grande() ? "grande" : "pequena";
+			String nome = nomes[i];
 			int[] a = p.alcance();
 			int[] n = {p.sitio().x0() - 20, p.sitio().z0() - 20, p.sitio().x1() + 20, p.sitio().z1() + 20};
 			int k = 3;

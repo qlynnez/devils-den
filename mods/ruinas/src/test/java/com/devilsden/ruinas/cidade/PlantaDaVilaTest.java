@@ -310,6 +310,9 @@ class PlantaDaVilaTest {
 		for (int i = 0; i < 3; i++) {
 			assertTrue(Math.abs(fracNovo[i] - fracVelho[i]) <= 0.15, marcos[i] + ": " + fracNovo[i] + " contra " + fracVelho[i]);
 		}
+		// a caminhada desta conta (de vila em vila vizinha) mede 0,31 e fica no teto de 0,4. O dono, 25/10/2026 (docs/design/01-capitulo-1-
+		// ambientacao.md, "A volta ao Max e as decisões da onda 1 da decoração 3"): o kit da vila fica em 0,47 por caminhada no MEDIDOR do dev (a
+		// caminhada de 10 km pelas rodovias; a meta era 0,4): a catraca dele vale o medido (o Relatorio.catracas)
 		assertTrue(repNovo / (double) caminhadas <= 0.4, "o mesmo kit por caminhada: " + repNovo / (double) caminhadas);
 		assertTrue(repNovo < repVelho, "a vocação não diminuiu a repetição");
 	}

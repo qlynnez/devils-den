@@ -65,9 +65,11 @@ final class IrNaDecoracaoDeFora {
 	private static final List<String> VISTAS = List.of("frente", "tras", "lado", "outro_lado", "diagonal", "diagonal_tras", "cima");
 	private static final int[] DX = {0, 1, 0, -1};
 	private static final int[] DZ = {-1, 0, 1, 0};
+	/** A folga da caixa do metrô fora do círculo da cidade (as linhas vão até o raio − 32: o PlantaDoMetro). */
+	static final int FOLGA_DO_METRO = 32;
 
 	/** O que se acha: o móvel (o lugar e a frente), o texto e a distância ao jogador. */
-	private record Achado(Interiores.Movel m, String texto, double distancia) {
+	record Achado(Interiores.Movel m, String texto, double distancia) {
 	}
 
 	private interface Busca {
@@ -179,13 +181,22 @@ final class IrNaDecoracaoDeFora {
 		return ordenar(saida, px, pz);
 	}
 
-	private static List<Achado> noMetro(ServerLevel level, Rodovias rodovias, int px, int pz, int raio) {
+	/**
+	 * Os miúdos do metrô (a base 10 da 1R) das metrópoles a até 'raio', do mais perto para o mais longe. O conserto da onda 1 (25/10/2026): a
+	 * busca pegava só os miúdos a até 512 blocos de QUEM CHAMOU (a caixa em volta do jogador, e não a do metrô); o d3-fora (18/10/2026) chamou
+	 * longe das metrópoles (depois da usinagem) e o contar no ponto de nascer, e achou "o metrô {}" com o metrô de pé e mobiliado. Agora a caixa
+	 * é a da cidade inteira (o círculo dela e a folga dos túneis), e as metrópoles vêm pelas células (IrNaCidade.metropolesNoRaio): o
+	 * ConsertoDaOnda1Test mede os miúdos do metrô da metrópole (-2720, -4573).
+	 */
+	static List<Achado> noMetro(ServerLevel level, Rodovias rodovias, int px, int pz, int raio) {
 		List<Achado> saida = new ArrayList<>();
-		for (PlantaDaMetropole planta : rodovias.metropolesPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
+		// as metrópoles pelas células em volta (o metropolesPerto do Rodovias só vê as 9 do meio da caixa: IrNaCidade.metropolesNoRaio)
+		for (Povoado c : IrNaCidade.metropolesNoRaio(rodovias, px, pz, raio, com.devilsden.ruinas.cidade.PlantaDoMetro.RAIO_MINIMO)) {
+			PlantaDaMetropole planta = rodovias.plantaDaMetropole(c);
 			if (planta.metro() == null) {
 				continue;
 			}
-			int[] r = {px - 512, pz - 512, px + 512, pz + 512};
+			int[] r = {c.x() - c.raio() - FOLGA_DO_METRO, c.z() - c.raio() - FOLGA_DO_METRO, c.x() + c.raio() + FOLGA_DO_METRO, c.z() + c.raio() + FOLGA_DO_METRO};
 			for (Interiores.Movel m : InterioresDoMetro.doMetro(planta.metro(), r[0], r[1], r[2], r[3])) {
 				saida.add(new Achado(m, "o " + m.mobilia() + " (a variante " + m.variante() + ") do metrô", 0));
 			}
@@ -272,6 +283,22 @@ final class IrNaDecoracaoDeFora {
 		}
 		Achado a = achados.get(indice);
 		Interiores.Movel m = a.m();
+		double[] cam = camera(m, vista, IntegerArgumentType.getInteger(ctx, "distancia"), IntegerArgumentType.getInteger(ctx, "altura"));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, cam[0], cam[1], cam[2], (float) cam[3], (float) cam[4]);
+		String texto = String.format(Locale.ROOT, "[dd] decoracao_fora %s %d: %s; em (%d, %d, %d), %.0f blocos daqui", doQue, indice, a.texto(), m.x(), m.y(), m.z(),
+				a.distancia());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * A câmera {x, y, z, yaw, pitch} a 'distancia' blocos do móvel na vista (a partir da frente dele), 'altura' acima do chão dele, olhando para
+	 * ele (o ConsertoDaOnda1Test segue o roteiro por ela).
+	 */
+	static double[] camera(Interiores.Movel m, String vista, int distancia, int altura) {
 		double[] f = {DX[m.rumo() & 3], DZ[m.rumo() & 3]};
 		double[] d = {-f[1], f[0]};
 		double[] para = switch (vista) {
@@ -283,24 +310,16 @@ final class IrNaDecoracaoDeFora {
 			case "cima" -> new double[] {0, 0};
 			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
 		};
-		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
 		double ax = m.x() + 0.5;
 		double ay = m.y() + 0.5;
 		double az = m.z() + 0.5;
 		double camX = ax + para[0] * distancia;
 		double camZ = az + para[1] * distancia;
-		double camY = m.y() + IntegerArgumentType.getInteger(ctx, "altura");
+		double camY = m.y() + altura;
 		double horizontal = Math.hypot(ax - camX, az - camZ);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - ay, Math.max(0.01, horizontal)));
 		float yaw = vista.equals("cima") ? 0 : (float) Math.toDegrees(Math.atan2(-(ax - camX), az - camZ));
-		jogador.getAbilities().flying = true;
-		jogador.onUpdateAbilities();
-		jogador.teleportTo(level, camX, camY, camZ, yaw, pitch);
-		String texto = String.format(Locale.ROOT, "[dd] decoracao_fora %s %d: %s; em (%d, %d, %d), %.0f blocos daqui", doQue, indice, a.texto(), m.x(), m.y(), m.z(),
-				a.distancia());
-		DevilsDenDev.LOGGER.info(texto);
-		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
-		return 1;
+		return new double[] {camX, camY, camZ, yaw, pitch};
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {

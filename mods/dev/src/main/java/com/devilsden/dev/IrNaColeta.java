@@ -101,6 +101,21 @@ final class IrNaColeta {
 			ctx.getSource().sendFailure(Component.literal("[dd] a vista vai de: " + String.join(", ", VISTAS)));
 			return 0;
 		}
+		double[] cam = posicao(a, rumo, vista, IntegerArgumentType.getInteger(ctx, "distancia"), IntegerArgumentType.getInteger(ctx, "altura"));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), cam[0], cam[1], cam[2], (float) cam[3], (float) cam[4]);
+		String linha = String.format(Locale.ROOT, "[dd] %s: %s; %.0f blocos daqui", doQue, texto, Math.hypot(a[0] - jogador.getX(), a[2] - jogador.getZ()));
+		DevilsDenDev.LOGGER.info(linha);
+		ctx.getSource().sendSuccess(() -> Component.literal(linha), false);
+		return 1;
+	}
+
+	/**
+	 * A câmera do voar {x, y, z, yaw, pitch}: a 'distancia' blocos do ponto 'a' na vista (a partir da frente 'rumo', o yaw do jogo), 'altura'
+	 * acima dele, olhando para ele (o ConsertoDaOnda1Test segue o roteiro por ela: o próximo comando procura a partir daqui).
+	 */
+	static double[] posicao(double[] a, float rumo, String vista, int distancia, int altura) {
 		double[] f = Trens.frente(rumo);
 		double[] d = Trens.direita(f);
 		double[] para = switch (vista) {
@@ -112,21 +127,14 @@ final class IrNaColeta {
 			case "cima" -> new double[] {0, 0};
 			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
 		};
-		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
 		double alvoY = a[1] + 0.5;
 		double camX = a[0] + para[0] * distancia;
 		double camZ = a[2] + para[1] * distancia;
-		double camY = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		double camY = alvoY + altura;
 		double horizontal = Math.hypot(a[0] - camX, a[2] - camZ);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
 		float yaw = vista.equals("cima") ? rumo : (float) Math.toDegrees(Math.atan2(-(a[0] - camX), a[2] - camZ));
-		jogador.getAbilities().flying = true;
-		jogador.onUpdateAbilities();
-		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
-		String linha = String.format(Locale.ROOT, "[dd] %s: %s; %.0f blocos daqui", doQue, texto, Math.hypot(a[0] - jogador.getX(), a[2] - jogador.getZ()));
-		DevilsDenDev.LOGGER.info(linha);
-		ctx.getSource().sendSuccess(() -> Component.literal(linha), false);
-		return 1;
+		return new double[] {camX, camY, camZ, yaw, pitch};
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {
