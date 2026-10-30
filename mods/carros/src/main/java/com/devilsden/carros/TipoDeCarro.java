@@ -524,7 +524,7 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"carenagem", "lona", "motor", "turbina"}, new double[] {0, 0, 0, 0}, 0, 1, 2, 3)
-			.perfil(new int[][] {{-28, 28, 10}, {-28, 28, 33, 0}, {-28, 28, 33, 1}, {-28, 28, 34, 2}, {-28, 28, 23, 3}})),
+			.perfil(new int[][] {{-28, 28, 10}, {-28, 28, 34, 0}, {-28, 28, 34, 1}, {-28, 28, 33, 2}, {-28, 28, 23, 3}})),
 	PECA_CANOPI(new Ficha(Categoria.PECA, 50, 14)
 			.abertura(0.0F)
 			.eixos(0, 0).massa(0.1F)

@@ -1,0 +1,69 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 11ª rodada (a revisão do integrador, o código final), num mundo NOVO
+# (teste_d3_2c_k), a semente 20261003. Os miúdos GRANDES NO QUADRO: a câmera posta pelo tp a 1,4 bloco do miúdo e 0,75 acima dele, olhando para
+# ele (o rumo 135, de +x e +z; o pé do espectador 1,62 abaixo do olho), nos lugares que a busca do jogo achou nas rodadas d3-2c-h e -j (o
+# aeroporto dos destroços e o carro de treino); o motor no berço pela frente, baixo (o fan). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_2c_k 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- o aeroporto dos destroços (as malas, a bolsa, o carrinho, o motor)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir mala_de_bordo 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s 7089.5 68.48 3417.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_mala_de_bordo
+comando tp @s 7073.5 68.48 3415.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_mala_de_bordo_1
+comando tp @s 7085.5 68.48 3413.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_mala_grande
+comando tp @s 7112.5 68.48 3407.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_mala_grande_1
+comando tp @s 7065.5 68.48 3396.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_bolsa_de_viagem
+comando tp @s 7033.5 67.48 3413.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_bolsa_de_viagem_1
+comando tp @s 7038.5 68.48 3420.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_carrinho_de_bordo
+comando dd veiculos2c ir motor_no_berco 0 frente 3 1
+sincronizar 3000
+esperar 120
+foto d3c_k_motor_no_berco
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- o desencarcerador do carro de treino (o pátio de trás do quartel)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir desencarcerador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s 256.5 63.48 -258.5 135 28
+sincronizar 2000
+esperar 100
+foto d3c_k_desencarcerador
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

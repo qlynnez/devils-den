@@ -329,6 +329,16 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 				fez = true;
 			}
+			// a peça baixa da 2C sem célula na coluna do meio (deitada na meia laje da pista): o bloco do meio na célula de cima, a do ar
+			Pegada.Celula meio = Pegada.temMeio(c) ? null : celulaDoMeio(c);
+			if (meio != null && meio.x() >= x0 && meio.x() <= x0 + 15 && meio.z() >= z0 && meio.z() <= z0 + 15
+					&& livre(level.getBlockState(pos.set(meio.x(), meio.y(), meio.z())))) {
+				level.setBlock(pos, BlocosCarros.CARRO.defaultBlockState().setValue(ParteDoCarro.ALTURA, meio.altura()), 2);
+				if (level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
+					be.guardar(c);
+				}
+				fez = true;
+			}
 		}
 		for (NaFerrovia v : daFerrovia) {
 			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
@@ -479,6 +489,26 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			}
 		}
 		return fez;
+	}
+
+	/**
+	 * O BLOCO DO MEIO que o mundo põe para o veículo (a ficha: o CarroBlockEntity, que desenha o modelo na altura do chão dele, o dy): a célula da
+	 * coluna do meio (a de sempre, Pegada.celulas); ou, para a PEÇA da frente 2C que não tem célula nenhuma nessa coluna, a célula de cima, a do
+	 * ar (Pegada.mestreY), com a altura 1. ⛑ 30/10/2026 (a revisão do integrador: o teto e as portas do resgate na rodovia não nasciam no jogo):
+	 * a pista do jogo sobe em meia laje (o asfalto de baixo em y, a laje de cima até y + 0,5); a peça de 4 px deitada nela vai de y + 0,5 a y +
+	 * 0,75, não chega à metade de célula nenhuma (Pegada.varrer: a célula conta da metade de baixo para cima) e ficava sem bloco do meio, e o
+	 * construir não punha nada. A conta dos testes (o chão de mentira, inteiro) não tinha a meia laje. Null: o veículo não tem bloco do meio.
+	 */
+	static Pegada.Celula celulaDoMeio(Carro c) {
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (cel.x() == c.mestreX() && cel.z() == c.mestreZ() && cel.y() == c.mestreY()) {
+				return cel;
+			}
+		}
+		if (RegraDa2C.ativa() && c.tipo().categoria == TipoDeCarro.Categoria.PECA) {
+			return new Pegada.Celula(c.mestreX(), c.mestreY(), c.mestreZ(), 1);
+		}
+		return null;
 	}
 
 	/** Os desvios de altura que o miúdo da 2C tenta, do y da conta para fora. */

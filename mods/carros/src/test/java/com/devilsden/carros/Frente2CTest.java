@@ -485,4 +485,59 @@ class Frente2CTest {
 				+ " o resgate)%n", chunks.size(), novos, inteiros, trocados);
 		assertTrue(novos > 0, "a amostra tem veículos da 2C");
 	}
+
+	@Test
+	void asPecasDoResgateTemOBlocoDoMeioNoChaoQueAObraFaz() {
+		// ⛑ 30/10/2026 (a revisão do integrador): o teto e as portas do resgate na rodovia não nasciam no jogo (o save teste_d3_2c_f: nenhum bloco
+		// carro na frente do carro cortado). A pista do jogo sobe em MEIA LAJE (o asfalto de baixo em y, a laje até y + 0,5); a peça baixa
+		// assentada nela (o teto de 4 px, a porta deitada) vai de y + 0,5 a y + 0,75 e não chega à metade de célula nenhuma: sem a célula da coluna
+		// do meio, e o mundo (o Estacionar.construir) só punha o veículo com o bloco do meio. O chão dos testes é inteiro (a conta tinha as
+		// peças): aqui cada veículo da cena também na meia laje da obra (o y + 0,5), pela regra do mundo (Estacionar.celulaDoMeio)
+		Rodovias r = ComposicoesTest.mundo(11);
+		Set<Long> vistos = new HashSet<>();
+		int veiculos = 0;
+		int pecas = 0;
+		int semCelulaNaLaje = 0;
+		for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+			for (Trecho t : r.trechosPerto(m.x() - 3000, m.z() - 3000, m.x() + 3000, m.z() + 3000)) {
+				if (t.rua() || t.ferrovia() || !vistos.add(t.semente())) {
+					continue;
+				}
+				for (Resgates.Cena cena : Resgates.daRodovia(r, t)) {
+					// as colunas da cena (a pegada no chão inteiro: a peça baixa na meia laje não tem célula, mas ocupa a coluna): nenhum veículo
+					// em cima do outro, nenhum miúdo (o desencarcerador, os cones) debaixo de um veículo
+					Set<Long> ocupadas = new HashSet<>();
+					for (Carro v : cena.veiculos()) {
+						Set<Long> dele = Resgates.colunas(v);
+						assertTrue(java.util.Collections.disjoint(ocupadas, dele), v + ": em cima de outro veículo da cena");
+						ocupadas.addAll(dele);
+					}
+					for (Miudos2C.Miudo mi : cena.miudos()) {
+						assertFalse(ocupadas.contains(chave(mi.x(), mi.z())), mi + ": debaixo de um veículo da cena");
+					}
+					for (Carro v : cena.veiculos()) {
+						for (double h : new double[] {v.chao(), Math.floor(v.chao()) + 0.5}) {
+							Carro p = v.comChao(h);
+							veiculos++;
+							pecas += p.tipo().categoria == TipoDeCarro.Categoria.PECA ? 1 : 0;
+							// a regra de antes do mundo (só a célula da coluna do meio): a peça baixa na meia laje fica sem ela
+							if (!Pegada.temMeio(p)) {
+								semCelulaNaLaje++;
+								assertEquals(TipoDeCarro.Categoria.PECA, p.tipo().categoria, p + ": sem a célula do meio e não é peça");
+							}
+							Pegada.Celula meio = Estacionar.celulaDoMeio(p);
+							assertNotNull(meio, p + ": sem o bloco do meio (o mundo não o põe)");
+							// o bloco do meio colado no desenho: na célula do chão dele ou na de cima, nunca debaixo da pista nem longe dela
+							assertTrue(meio.y() >= Math.floor(h) && meio.y() <= Math.floor(h) + 1, p + ": o bloco do meio em y " + meio.y());
+							assertEquals(p.mestreX(), meio.x(), "o bloco do meio na coluna do meio");
+							assertEquals(p.mestreZ(), meio.z(), "o bloco do meio na coluna do meio");
+						}
+					}
+				}
+			}
+		}
+		System.out.printf("[medida] o resgate no chão que a obra faz: %d veículos (%d peças), no chão da conta e na meia laje; %d sem a célula da"
+				+ " coluna do meio (todos peças baixas na meia laje: o bloco do meio vai na célula de cima)%n", veiculos, pecas, semCelulaNaLaje);
+		assertTrue(semCelulaNaLaje > 0, "a meia laje tira a célula do meio das peças baixas (o caso do jogo; sem ele o teste não prova nada)");
+	}
 }

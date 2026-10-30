@@ -184,19 +184,40 @@ public final class Resgates {
 			if (Math.hypot(c.x() - m.x(), c.z() - m.z()) > 12) {
 				continue;
 			}
-			for (Pegada.Celula cel : Pegada.celulas(c)) {
-				if (cel.x() == m.x() && cel.z() == m.z()) {
-					return true;
-				}
+			if (colunas(c).contains(chave(m.x(), m.z()))) {
+				return true;
 			}
 		}
 		return false;
 	}
 
+	/**
+	 * As colunas da pegada do veículo: as das células dele no chão inteiro de baixo. ⛑ 30/10/2026 (a revisão do integrador): a peça baixa
+	 * deitada na meia laje da pista (o teto, a porta) não tem célula nenhuma (Pegada.varrer), mas ocupa as colunas; sem isto, o desencarcerador
+	 * caía debaixo da porta e uma peça podia cair em cima da outra.
+	 */
+	static Set<Long> colunas(Carro c) {
+		Set<Long> s = new HashSet<>();
+		for (Pegada.Celula cel : Pegada.celulas(c.comChao(Math.floor(c.chao())))) {
+			s.add(chave(cel.x(), cel.z()));
+		}
+		return s;
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
 	/** Põe o veículo se a pegada dele não encosta em nenhum dos 'outros' (e passa a ser um deles). */
 	private static void porSeCabe(Carro c, List<Carro> postos, List<Carro> outros) {
-		if (c == null || !Pegada.temMeio(c) && c.tipo().categoria != TipoDeCarro.Categoria.PECA || NaFrente.encostaEmAlgum(c, outros)) {
+		if (c == null || !Pegada.temMeio(c) && c.tipo().categoria != TipoDeCarro.Categoria.PECA) {
 			return;
+		}
+		Set<Long> minhas = colunas(c);
+		for (Carro o : outros) {
+			if (Math.hypot(o.x() - c.x(), o.z() - c.z()) <= 16 && !java.util.Collections.disjoint(minhas, colunas(o))) {
+				return;
+			}
 		}
 		postos.add(c);
 		outros.add(c);

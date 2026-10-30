@@ -29,12 +29,37 @@ META = {
     "fundoSemRodas": 0,
     "extras": {"carenagem": 0, "lona": 0, "motor": 0, "turbina": 0},
     "perfil": [[-28, 28, 10]],
-    "perfilExtras": {"carenagem": [-28, 28, 33], "lona": [-28, 28, 33], "motor": [-28, 28, 34], "turbina": [-28, 28, 23]},
+    "perfilExtras": {"carenagem": [-28, 28, 34], "lona": [-28, 28, 34], "motor": [-28, 28, 33], "turbina": [-28, 28, 23]},
     "amassa": False,
 }
 AMARELO = "cor:C8A23A"
 ALUMINIO = "cor:9EA0A0"
 TITANIO = "cor:6C6E78"
+
+
+def cilindro(m, nome, cx, cy, r, z0, z1, material, grupo, faces=None, passo=2.0, oco=0.0, so_acima=None):
+    """O CORPO REDONDO deitado em z, em degraus de octógono: as fatias em pé (de 'passo' px de alto), o x de cada uma pelo círculo de raio r
+    (arredondado a meio pixel). Com 'oco' (o raio de dentro), o ANEL: a fatia que passa pelo buraco vira duas, uma de cada lado. Com
+    'so_acima', só as fatias de cima desse y (a lona)."""
+    import math
+    import _peca as pc
+    n = max(1, int(round(2 * r / passo)))
+    for i in range(n):
+        y0 = cy - r + i * (2 * r / n)
+        y1 = y0 + 2 * r / n
+        if so_acima is not None and y0 < so_acima - 1e-6:
+            continue
+        ym = (y0 + y1) / 2 - cy
+        meia = max(0.5, round(math.sqrt(max(0.0, r * r - ym * ym)) * 2) / 2)
+        dentro = round(math.sqrt(oco * oco - ym * ym) * 2) / 2 if oco and abs(ym) < oco else 0.0
+        a, b = round(y0, 3), round(y1, 3)
+        if dentro >= meia - 0.25:
+            continue
+        if dentro > 0:
+            pc.cubo(m, f"{nome}_{i}e", (cx - meia, a, z0), (cx - dentro, b, z1), material, faces, grupo)
+            pc.cubo(m, f"{nome}_{i}d", (cx + dentro, a, z0), (cx + meia, b, z1), material, faces, grupo)
+        else:
+            pc.cubo(m, f"{nome}_{i}", (cx - meia, a, z0), (cx + meia, b, z1), material, faces, grupo)
 
 
 def modelo():
@@ -54,36 +79,53 @@ def modelo():
         pc.cubo(m, f"forro{k}", (-7, 9, z), (7, 10, z + 3), "borracha", {"b": "nada"}, uv="berco/forro")
     pc.cubo(m, "barra", (-1, 3, -36), (1, 5, -26), AMARELO, {"s": "nada"})
     pc.cubo(m, "olhal", (-2, 2.5, -38), (2, 5.5, -36), "aco_escuro")
-    # o turbofan sem a carenagem: o anel do fan e a boca, o casco com os tubos e as caixas, o cone de saída
+    # ⛑ 30/10/2026 (a revisão do integrador: "parece uma caixa, ou uma torradeira, sobre o berço"): o motor a jato é um CILINDRO deitado em z,
+    # em degraus de octógono (as fatias em pé, o x de cada altura pelo círculo: cilindro()), com a BOCA na frente (o lábio em anel, o fan
+    # com as pás no disco de dentro) e o CONE DE SAÍDA atrás
+    cy = 21.5
     g = "extra_motor"
     m.grupo(g, (0, 0, 0))
-    pc.cubo(m, "fan_anel", (-12, 10, -26), (12, 31, -16), ALUMINIO, {"n": "fan"}, g)
-    pc.cubo(m, "casco", (-9, 12, -16), (9, 28, 12), ALUMINIO, None, g)
-    for k, (x0, y0, z0, z1) in enumerate(((-10.5, 14, -11, 4), (9, 16, -8, 8), (-6, 28, -10, 6))):
-        pc.cubo(m, f"caixa{k}", (x0, y0, z0), (x0 + 1.5, y0 + 6, z1), "aco_escuro", None, g, uv=f"motor/caixa{k}")
-    for k, z in enumerate((-12, -4, 4)):
-        pc.cubo(m, f"anel{k}", (-9.5, 11.5, z), (9.5, 28.5, z + 1), "aco", None, g, uv="motor/anel")
-    pc.cubo(m, "cone_saida", (-5, 15, 12), (5, 25, 22), "escape", None, g)
-    pc.cubo(m, "cone_ponta", (-2, 18, 22), (2, 22, 26), "escape", None, g)
-    # a carenagem (a nacele inteira por cima do motor)
+    cilindro(m, "labio", 0, cy, 11.5, -27, -25, ALUMINIO, g, oco=9.5)
+    pc.cubo(m, "fan", (-9.5, cy - 9.5, -25.6), (9.5, cy + 9.5, -25.6), "aco_escuro", {"n": "fan", "s": "nada"}, g)
+    cilindro(m, "carcaca_do_fan", 0, cy, 11, -25, -14, ALUMINIO, g, faces={"n": "nada"})
+    # o núcleo em pedaços e os anéis entre eles (o anel por cima do núcleo dividia o plano das faces dele: o TrensTest)
+    for k, (za, zb) in enumerate(((-14, -9), (-7.6, 1), (2.4, 12))):
+        cilindro(m, f"nucleo{k}", 0, cy, 8, za, zb, ALUMINIO, g)
+    for k, z in enumerate((-9, 1)):
+        cilindro(m, f"anel{k}", 0, cy, 8.6, z, z + 1.4, "aco", g)
+    pc.cubo(m, "caixa_de_acessorios", (8, cy - 6, -10), (10, cy - 1, 3), "aco_escuro", None, g)
+    pc.cubo(m, "tubo", (-8.6, cy + 2, -13.5), (-7.8, cy + 2.8, 11.5), "aco", None, g)
+    cilindro(m, "bocal", 0, cy, 6, 12, 18, "escape", g)
+    cilindro(m, "cone_de_saida", 0, cy, 3, 18, 23, "escape", g, passo=1.5)
+    cilindro(m, "cone_ponta", 0, cy, 1.5, 23, 25, "escape", g, passo=1.5)
+    # os dois apoios do núcleo nas selas do berço (o núcleo é mais fino que o fan)
+    for k, z in enumerate((-10, 8)):
+        pc.cubo(m, f"apoio{k}", (-3, 10, z + 0.5), (3, cy - 7.5, z + 2.5), "aco_escuro", {"b": "nada"}, g, uv="motor/apoio")
+    # a carenagem (a nacele OCA por cima do motor: o lábio em anel e, pela boca, o fan do motor lá dentro; as fatias inteiras pintavam
+    # as faces de dentro na frente do fan, a revisão do integrador)
     g = "extra_carenagem"
     m.grupo(g, (0, 0, 0))
-    pc.cubo(m, "nacele", (-13, 9.5, -27), (13, 32, 12), "cor:D2D0C8", {"n": "nada"}, g)
-    pc.cubo(m, "nacele_boca", (-13, 9.5, -27.3), (13, 32, -27.3), "cor:3A3A3C", None, g)
-    # a lona rasgada por cima (cai pelos lados até a metade)
+    cilindro(m, "nacele_labio", 0, cy, 12.5, -29, -27.4, "cor:D2D0C8", g, oco=10.5)
+    cilindro(m, "nacele", 0, cy, 12.5, -27.4, 12, "cor:D2D0C8", g, oco=11.6)
+    # a lona rasgada por cima do motor (a metade de cima do cilindro e as abas caídas dos lados)
     g = "extra_lona"
     m.grupo(g, (0, 0, 0))
-    pc.cubo(m, "lona_cima", (-13.5, 32.5, -24), (13.5, 33, 10), "lona_rasgada", None, g)
-    for lado, x in (("e", -13.8), ("d", 13.3)):
-        pc.cubo(m, f"lona_lado_{lado}", (x, 20, -24), (x + 0.5, 32.5, 10), "lona_rasgada", None, g, uv="motor/lona_lado")
-    # a turbina fina do caça (deitada no berço, mais comprida que ele)
+    cilindro(m, "lona", 0, cy, 12.4, -24, 10, "lona_rasgada", g, so_acima=cy - 3)
+    for lado, s_ in (("e", -1), ("d", 1)):
+        xa, xb = sorted((s_ * 12.3, s_ * 12.8))
+        pc.cubo(m, f"lona_aba_{lado}", (xa, 15, -24), (xb, cy - 3, 10), "lona_rasgada", None, g, uv="motor/lona_aba")
+    # a turbina fina do caça (deitada no berço, mais comprida que ele): a boca com o fan, o corpo, os anéis, a tubeira de pétalas
     g = "extra_turbina"
     m.grupo(g, (0, 0, 0))
-    pc.cubo(m, "turbina_entrada", (-7, 9, -32), (7, 23, -26), TITANIO, {"n": "fan"}, g)
-    pc.cubo(m, "turbina_corpo", (-6, 10, -26), (6, 22, 22), TITANIO, None, g)
+    ct = 16.5
+    cilindro(m, "turbina_labio", 0, ct, 6.5, -32, -30, TITANIO, g, oco=5)
+    pc.cubo(m, "turbina_fan", (-5, ct - 5, -30.6), (5, ct + 5, -30.6), "aco_escuro", {"n": "fan", "s": "nada"}, g)
+    for k, (za, zb) in enumerate(((-30, -18), (-16.5, -6), (-4.5, 6), (7.5, 22))):
+        cilindro(m, f"turbina_corpo{k}", 0, ct, 6, za, zb, TITANIO, g, faces={"n": "nada"} if k == 0 else None, passo=1.5)
     for k, z in enumerate((-18, -6, 6)):
-        pc.cubo(m, f"turbina_anel{k}", (-6.5, 9.5, z), (6.5, 22.5, z + 1.5), "aco", None, g, uv="turbina/anel")
-    pc.cubo(m, "tubeira_petalas", (-5.5, 10.5, 22), (5.5, 21.5, 32), "cor:4A5068", {"s": "escape"}, g)
+        cilindro(m, f"turbina_anel{k}", 0, ct, 6.5, z, z + 1.5, "aco", g, passo=1.5)
+    cilindro(m, "tubeira", 0, ct, 5.5, 22, 26, "cor:4A5068", g, passo=1.5)
+    cilindro(m, "tubeira_ponta", 0, ct, 4.5, 26, 30, "cor:4A5068", g, faces={"s": "escape"}, passo=1.5)
     pc.grupos_do_carro(m)
     return m
 

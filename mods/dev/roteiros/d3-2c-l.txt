@@ -1,0 +1,48 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 12ª rodada (a revisão do integrador, o código final), num mundo NOVO
+# (teste_d3_2c_l), a semente 20261003. Os miúdos GRANDES NO QUADRO: a câmera posta pelo tp a 1,4 bloco do miúdo e 0,75 acima dele, olhando para
+# ele; aqui, o motor no berço com a nacele OCA pela frente (o fan pela boca) e o desencarcerador do carro de treino de cima. As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_2c_l 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- o motor no berço (a nacele oca: o fan pela boca)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir motor_no_berco 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir motor_no_berco 0 frente 3 0
+sincronizar 3000
+esperar 120
+foto d3c_l_motor_no_berco
+comando dd veiculos2c ir motor_no_berco 0 diagonal 4 1
+sincronizar 3000
+esperar 120
+foto d3c_l_motor_no_berco_diagonal
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- o desencarcerador do carro de treino, de cima
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir desencarcerador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir desencarcerador 0 cima 0 2
+sincronizar 3000
+esperar 120
+foto d3c_l_desencarcerador
+comando dd veiculos2c ir desencarcerador 0 diagonal 2 2
+sincronizar 3000
+esperar 120
+foto d3c_l_desencarcerador_diagonal
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

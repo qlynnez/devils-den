@@ -1,0 +1,54 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 9ª (a revisão do integrador, o código final) rodada, num mundo NOVO (teste_d3_2c_i), a semente 20261003.
+# De perto: o resgate consertado (o teto e as portas no chão, nenhuma peça em cima da outra), o desencarcerador e os pertences largados.
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir resgate 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir resgate 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d3c_i_resgate
+comando dd veiculos2c ir resgate 0 cima 0 8
+sincronizar 3000
+esperar 120
+foto d3c_i_resgate_cima
+# ------------------------------------------------------------------- desencarcerador
+comando dd veiculos2c ir desencarcerador 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir desencarcerador 0 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_i_desencarcerador
+comando dd veiculos2c ir desencarcerador 0 cima 0 2
+sincronizar 3000
+esperar 120
+foto d3c_i_desencarcerador_cima
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- pertences
+comando dd veiculos2c ir pertences 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir pertences 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_i_pertences
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

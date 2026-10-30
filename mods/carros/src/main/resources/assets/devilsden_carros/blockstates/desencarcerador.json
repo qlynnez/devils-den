@@ -46,18 +46,18 @@
       "y": 270
     },
     "cor=3,facing=north,forma=0": {
-      "model": "devilsden_carros:block/desencarcerador_alargador_laranja_desbotado"
+      "model": "devilsden_carros:block/desencarcerador_alargador_vermelho"
     },
     "cor=3,facing=east,forma=0": {
-      "model": "devilsden_carros:block/desencarcerador_alargador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_alargador_vermelho",
       "y": 90
     },
     "cor=3,facing=south,forma=0": {
-      "model": "devilsden_carros:block/desencarcerador_alargador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_alargador_vermelho",
       "y": 180
     },
     "cor=3,facing=west,forma=0": {
-      "model": "devilsden_carros:block/desencarcerador_alargador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_alargador_vermelho",
       "y": 270
     },
     "cor=0,facing=north,forma=1": {
@@ -106,18 +106,18 @@
       "y": 270
     },
     "cor=3,facing=north,forma=1": {
-      "model": "devilsden_carros:block/desencarcerador_cortador_laranja_desbotado"
+      "model": "devilsden_carros:block/desencarcerador_cortador_vermelho"
     },
     "cor=3,facing=east,forma=1": {
-      "model": "devilsden_carros:block/desencarcerador_cortador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_cortador_vermelho",
       "y": 90
     },
     "cor=3,facing=south,forma=1": {
-      "model": "devilsden_carros:block/desencarcerador_cortador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_cortador_vermelho",
       "y": 180
     },
     "cor=3,facing=west,forma=1": {
-      "model": "devilsden_carros:block/desencarcerador_cortador_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_cortador_vermelho",
       "y": 270
     },
     "cor=0,facing=north,forma=2": {
@@ -166,18 +166,18 @@
       "y": 270
     },
     "cor=3,facing=north,forma=2": {
-      "model": "devilsden_carros:block/desencarcerador_conjunto_laranja_desbotado"
+      "model": "devilsden_carros:block/desencarcerador_conjunto_vermelho"
     },
     "cor=3,facing=east,forma=2": {
-      "model": "devilsden_carros:block/desencarcerador_conjunto_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_conjunto_vermelho",
       "y": 90
     },
     "cor=3,facing=south,forma=2": {
-      "model": "devilsden_carros:block/desencarcerador_conjunto_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_conjunto_vermelho",
       "y": 180
     },
     "cor=3,facing=west,forma=2": {
-      "model": "devilsden_carros:block/desencarcerador_conjunto_laranja_desbotado",
+      "model": "devilsden_carros:block/desencarcerador_conjunto_vermelho",
       "y": 270
     }
   }

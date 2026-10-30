@@ -15,7 +15,7 @@ lab/gera_destrocos.py, da mala e da chapa retorcida de hoje). Arte NOSSA, do zer
   copinhos espalhados; as cores: o alumínio, o amassado, o cinza e o sujo de areia;
 - `desencarcerador` (a lista §3.2, EM 26; "mora no Carros, como a mala"): as ferramentas hidráulicas de resgate; as formas: o ALARGADOR (a
   pinça expansora com as garras de aço), o CORTADOR (o tesourão de lâminas curvas), o CONJUNTO (a motobomba na armação de tubo, ligada às
-  duas pelas mangueiras); as cores: o amarelo, o laranja e os dois desbotados;
+  duas pelas mangueiras); as cores do equipamento de resgate: o amarelo, o laranja, o amarelo desbotado e o vermelho;
 - `bolsa_de_resgate` (a lista §3.4, `socorro_na_marquise`, SA 37): a mochila de resgate de lona (8 x 6 x 5 px, os bolsos, as fitas pretas),
   VAZIA; as formas: fechada, aberta com os bolsos abertos, tombada de lado; as cores: a laranja, a vermelha, a laranja desbotada e a azul.
 
@@ -58,8 +58,8 @@ BLOCOS = {
                            ("areia", "areia", (158, 156, 150))),
                           ("Carrinho de bordo", "Airline trolley")),
     "desencarcerador": (("alargador", "cortador", "conjunto"),
-                        (("amarelo", "ferramenta", (196, 160, 50)), ("laranja", "ferramenta", (200, 104, 40)),
-                         ("amarelo_desbotado", "ferramenta", (176, 156, 96)), ("laranja_desbotado", "ferramenta", (172, 118, 82))),
+                        (("amarelo", "ferramenta", (222, 182, 40)), ("laranja", "ferramenta", (222, 112, 30)),
+                         ("amarelo_desbotado", "ferramenta", (196, 170, 92)), ("vermelho", "ferramenta", (196, 60, 40))),
                         ("Desencarcerador", "Hydraulic rescue tool")),
     "bolsa_de_resgate": (("fechada", "aberta", "tombada"),
                          (("laranja", "resgate", (204, 98, 36)), ("vermelha", "resgate", (164, 40, 36)),
@@ -119,7 +119,6 @@ def textura(nome, estilo, cor):
         for x in range(1, 16, 3):
             t[:, x, :3] = np.clip(t[:, x, :3] * 1.18, 0, 255)
             t[:, (x + 1) % 16, :3] = t[:, (x + 1) % 16, :3] * 0.82
-        t[7, :, :3] = (28, 28, 28)
         for _ in range(5):
             y, x0, n = int(r.integers(16)), int(r.integers(12)), int(r.integers(2, 5))
             t[y, x0:x0 + n, :3] = np.clip(t[y, x0:x0 + n, :3] + 40, 0, 255)
@@ -136,26 +135,27 @@ def textura(nome, estilo, cor):
         t[brilho, :3] = (176, 214, 176)
     elif estilo == "lona":
         # a lona: a trama (a linha de cima e a de baixo alternadas), o zíper em cima, a costura das alças
-        for y in range(0, 16, 2):
-            t[y, :, :3] = t[y, :, :3] * 0.92
-        t[2, 1:15, :3] = (30, 30, 30)
-        t[2, 1:15:2, :3] = (110, 110, 104)
-        for x in (4, 11):
-            t[3:13, x, :3] = escuro
+        for y in range(16):
+            for x in range(16):
+                if (x + y) % 2 == 0:
+                    t[y, x, :3] = t[y, x, :3] * 0.94
+        dobra = r.random((16, 16)) < 0.06
+        t[dobra, :3] = t[dobra, :3] * 0.8
         poeira(t, r, 0.07)
     elif estilo == "esportiva":
         t[...] = textura(nome + "_l", "lona", cor)
         t[9:11, :, :3] = (196, 194, 186)
     elif estilo == "xadrez":
         # a sacola xadrez: o xadrez de vermelho, azul e branco desbotados (as listras de 3 px que se cruzam)
-        cores = [np.array(c, float) for c in ((170, 70, 62), (60, 80, 140), (206, 202, 190))]
+        cores = [np.array(c, float) for c in ((176, 52, 46), (214, 210, 198), (52, 74, 150))]
         for y in range(16):
             for x in range(16):
-                a = cores[(x // 3) % 3]
-                b = cores[(y // 3) % 3]
-                t[y, x, :3] = (a + b) / 2 + (r.random(3) - 0.5) * 12
-        t[2, :, :3] = (40, 40, 40)
-        poeira(t, r, 0.06)
+                a = cores[(x // 5) % 3]
+                b = cores[(y // 5) % 3]
+                t[y, x, :3] = (a * 0.55 + b * 0.45) + (r.random(3) - 0.5) * 10
+                if x % 5 == 4 or y % 5 == 4:
+                    t[y, x, :3] = t[y, x, :3] * 0.7
+        poeira(t, r, 0.05)
     elif estilo in ("aluminio", "amassado", "areia"):
         # o alumínio escovado (as listras horizontais), os rebites na beira, a trava vermelha
         for y in range(16):
@@ -228,25 +228,50 @@ def rodinhas(x0, x1, z0, z1):
     return [caixa((x, 0, z), (x + 1, 1, z + 1), "#preto") for x in (x0, x1 - 1) for z in (z0, z1 - 1)]
 
 
-# ----- a mala de bordo (9 x 6 x 4 px) e a grande (12 x 8 x 5 px)
+# ----- a mala de bordo e a grande: o CASCO DURO retangular, as quinas pretas, as 4 rodinhas, a alça de cima e o PUXADOR TELESCÓPICO.
+# ⛑ 30/10/2026 (a revisão do integrador: "virou uma bolha redonda"): maiores no bloco (a de bordo 7 x 10,5 x 4,5 px, a grande 9 x 13,5 x
+# 5,5) e com o que faz ler mala: as quinas, as rodinhas por baixo, a alça e as duas hastes do puxador; o casco sem a faixa do meio
 def mala_de_pe(w, h, d, puxador):
     x0, z0 = 8 - w / 2, 8 - d / 2
-    els = [caixa((x0, 1, z0), (x0 + w, 1 + h, z0 + d), "#casco")] + rodinhas(x0, x0 + w, z0, z0 + d)
-    alto = 1 + h + (6 if puxador else 0.6)
-    for x in (x0 + 1.5, x0 + w - 2.5):
-        els.append(caixa((x, 1 + h, z0 + d - 1.2), (x + 1, alto, z0 + d - 0.4), "#puxador"))
-    els.append(caixa((x0 + 1.5, alto, z0 + d - 1.3), (x0 + w - 1.5, alto + 0.8, z0 + d - 0.3), "#preto"))
-    els.append(caixa((x0 + w / 2 - 1.5, 1 + h * 0.55, z0 - 0.5), (x0 + w / 2 + 1.5, 1 + h * 0.55 + 1, z0), "#preto"))
+    x1, z1 = x0 + w, z0 + d
+    els = [caixa((x0, 1, z0), (x1, 1 + h, z1), "#casco")]
+    # as quinas de baixo e de cima (o plástico preto, um pouco para fora do casco)
+    for x in (x0 - 0.25, x1 - 1.25):
+        for z in (z0 - 0.25, z1 - 1.25):
+            els.append(caixa((x, 1, z), (x + 1.5, 2.2, z + 1.5), "#preto"))
+            els.append(caixa((x, h - 0.2, z), (x + 1.5, 1 + h, z + 1.5), "#preto"))
+    # as 4 rodinhas debaixo das quinas
+    for x in (x0 + 0.2, x1 - 1.2):
+        for z in (z0 + 0.2, z1 - 1.2):
+            els.append(caixa((x, 0, z), (x + 1, 1, z + 1), "#preto"))
+    # a alça de cima (o meio do tampo) e a do lado
+    els.append(caixa((8 - 1.5, 1 + h, 8 - 0.5), (8 + 1.5, 1.8 + h, 8 + 0.5), "#preto"))
+    els.append(caixa((x1, 1 + h * 0.45, 8 - 1.2), (x1 + 0.6, 1 + h * 0.45 + 1, 8 + 1.2), "#preto"))
+    # o puxador telescópico atrás: as duas hastes e a pega (erguido: em cima da mala; recolhido: só a pega rente ao tampo)
+    zp = z1 - 1.1
+    alto = 1 + h + (4.2 if puxador else 0)
+    if puxador:
+        for x in (x0 + 1.2, x1 - 2.0):
+            els.append(caixa((x, 1 + h, zp), (x + 0.8, alto, zp + 0.8), "#puxador"))
+    els.append(caixa((x0 + 1, alto, zp - 0.1), (x1 - 1, alto + 0.9, zp + 0.9), "#preto"))
     return els
 
 
 def mala_deitada(w, h, d):
-    # deitada de costas: o comprimento (h) em z, a largura (w) em x, a grossura (d) em y; as rodinhas de lado
+    # deitada de costas: o comprimento (h) em z, a largura (w) em x, a grossura (d) em y; as rodinhas na ponta de baixo, o puxador na de cima
     x0, z0 = 8 - w / 2, 8 - h / 2
-    els = [caixa((x0, 0, z0), (x0 + w, d, z0 + h), "#casco")]
-    els.append(caixa((x0 + w / 2 - 1.5, d, z0 + 1), (x0 + w / 2 + 1.5, d + 0.8, z0 + 2), "#preto"))
-    for x in (x0 + 0.5, x0 + w - 1.5):
-        els.append(caixa((x, 0.5, z0 + h), (x + 1, 1.5, z0 + h + 1), "#preto"))
+    x1, z1 = x0 + w, z0 + h
+    els = [caixa((x0, 0, z0), (x1, d, z1), "#casco")]
+    for x in (x0 - 0.25, x1 - 1.25):
+        for z in (z0 - 0.25, z1 - 1.25):
+            els.append(caixa((x, 0, z), (x + 1.5, 1.2, z + 1.5), "#preto"))
+    # as rodinhas na ponta (para fora do casco, deitadas)
+    for x in (x0 + 0.2, x1 - 1.2):
+        for y in (0.3, d - 1.3):
+            els.append(caixa((x, y, z0 - 1), (x + 1, y + 1, z0), "#preto"))
+    # o puxador recolhido na outra ponta e a alça no tampo (agora em cima)
+    els.append(caixa((x0 + 1, d - 1.6, z1), (x1 - 1, d - 0.7, z1 + 0.9), "#preto"))
+    els.append(caixa((8 - 1.5, d, 8 - 0.5), (8 + 1.5, d + 0.8, 8 + 0.5), "#preto"))
     return els
 
 
@@ -260,20 +285,36 @@ def mala_aberta():
     return els
 
 
-# ----- a bolsa de viagem (10 x 5 x 5)
+# ----- a bolsa de viagem: a BOLSA MOLE de lona (o corpo arredondado em três camadas, as pontas franzidas, o zíper em cima, as duas alças em
+# arco unidas pela pega); a murcha, achatada com as alças caídas; a aberta, com o zíper aberto e a roupa saindo. ⛑ 30/10/2026 (a revisão do
+# integrador: "parece uma pilha de lajes listradas"): o volume mole e as alças; a lona sem as listras; a sacola xadrez no xadrez grande
 def bolsa(forma):
+    if forma == "murcha":
+        els = [caixa((2.5, 0, 5), (13.5, 1.5, 11), "#bolsa"), caixa((3, 1.5, 5.5), (13, 2.8, 10.5), "#bolsa"),
+               caixa((2, 0.2, 5.8), (2.5, 2.2, 10.2), "#bolsa"), caixa((13.5, 0.2, 5.8), (14, 2.2, 10.2), "#bolsa")]
+        # as alças caídas de lado, no chão, e o zíper
+        els += [caixa((5, 0, 11), (11, 0.5, 12.5), "#preto"), caixa((5.5, 2.8, 7.6), (10.5, 3.2, 8.4), "#preto")]
+        return els
+    alto = 6.0 if forma == "cheia" else 4.5
+    els = [caixa((3, 0, 6), (13, 1, 10), "#bolsa"), caixa((3, 1, 5), (13, alto - 1, 11), "#bolsa"),
+           caixa((3, alto - 1, 6), (13, alto, 10), "#bolsa"),
+           # as pontas franzidas (a lona recolhida nas cabeceiras)
+           caixa((2.3, 0.6, 5.8), (3, alto - 0.6, 10.2), "#bolsa"), caixa((13, 0.6, 5.8), (13.7, alto - 0.6, 10.2), "#bolsa")]
     if forma == "cheia":
-        els = [caixa((3, 0, 5.5), (13, 5, 10.5), "#bolsa"), caixa((3.5, 5, 6.5), (12.5, 5.5, 9.5), "#bolsa")]
-    elif forma == "murcha":
-        els = [caixa((2.5, 0, 5), (13.5, 2.5, 11), "#bolsa"), caixa((4, 2.5, 6), (12, 3, 10), "#bolsa")]
+        # o zíper fechado ao comprido do tampo e as alças em arco (de um lado ao outro), unidas pela pega no meio
+        els.append(caixa((3.5, alto, 7.8), (12.5, alto + 0.2, 8.2), "#preto"))
+        for x in (5.5, 9.7):
+            els.append(caixa((x, alto - 1.5, 4.6), (x + 0.8, alto + 2.2, 5.2), "#preto"))
+            els.append(caixa((x, alto - 1.5, 10.8), (x + 0.8, alto + 2.2, 11.4), "#preto"))
+            els.append(caixa((x, alto + 2.2, 4.6), (x + 0.8, alto + 2.8, 11.4), "#preto"))
+        els.append(caixa((5.3, alto + 2.0, 7.2), (10.7, alto + 3.0, 8.8), "#preto"))
     else:
-        els = [caixa((3, 0, 5.5), (13, 3.5, 10.5), "#bolsa"), caixa((3.5, 3.5, 6.5), (12.5, 4, 9.5), "#roupa", faces=("north", "south", "east", "west", "up")),
-               caixa((6, 0, 10.5), (14, 0.8, 14), "#roupa", faces=("north", "south", "east", "west", "up")),
-               caixa((3, 3.5, 5.2), (13, 5.5, 5.5), "#bolsa")]
-    alto = 5.5 if forma == "cheia" else 3.0 if forma == "murcha" else 5.5
-    for x in (5.5, 9.5):
-        els.append(caixa((x, alto, 7.6), (x + 1, alto + 2, 8.4), "#preto"))
-    els.append(caixa((5.5, alto + 2, 7.6), (10.5, alto + 2.6, 8.4), "#preto"))
+        # aberta: o vão escuro do zíper aberto, a roupa saindo pela boca e caída no chão do lado, as alças caídas
+        els.append(caixa((4, alto, 6.5), (12, alto + 0.1, 9.5), "#dentro", faces=("up",)))
+        els.append(caixa((5, alto, 7), (10, alto + 1.2, 9.6), "#roupa", faces=("north", "south", "east", "west", "up")))
+        els.append(caixa((6, 0, 11), (13, 1, 14.5), "#roupa", faces=("north", "south", "east", "west", "up")))
+        for x in (5.5, 9.7):
+            els.append(caixa((x, 0, 3.5), (x + 0.8, 0.5, 6), "#preto"))
     return els
 
 
@@ -297,26 +338,54 @@ def carrinho(forma):
     return els
 
 
-# ----- o desencarcerador
+# ----- o desencarcerador: as ferramentas hidráulicas de resgate nas cores de equipamento (o corpo amarelo, laranja ou vermelho, a tampa e as
+# alças pretas, o aço das garras e das lâminas, as mangueiras pretas com os engates de aço). ⛑ 30/10/2026 (a revisão do integrador: "parece
+# um estojo escuro com barras"): o EXPANSOR (as duas garras abertas em V com os dentes), o CORTADOR (as duas lâminas curvas da tesoura) e a
+# BOMBA na armação de tubo com as duas mangueiras enroladas no chão
+def _corpo_da_ferramenta(els, x0, x1):
+    # o cilindro do corpo (em degraus: o meio mais alto), a tampa preta de trás, a alça em arco por cima e as mangueiras saindo de trás
+    els += [caixa((x0, 0, 6.5), (x1, 3, 9.5), "#ferramenta"), caixa((x0, 3, 7), (x1, 3.6, 9), "#ferramenta"),
+            caixa((x0 - 1.4, 0.3, 6.8), (x0, 3.2, 9.2), "#preto")]
+    for x in (x0 + 1.2, x1 - 2.2):
+        els.append(caixa((x, 3.6, 7.6), (x + 0.8, 5.6, 8.4), "#preto"))
+    els.append(caixa((x0 + 1.2, 5.6, 7.6), (x1 - 1.4, 6.3, 8.4), "#preto"))
+    els += [caixa((0, 0, 7), (x0 - 2.2, 0.8, 7.8), "#preto"), caixa((0, 0, 8.4), (x0 - 2.2, 0.8, 9.2), "#preto"),
+            caixa((x0 - 2.2, 0.4, 6.9), (x0 - 1.4, 1.6, 9.3), "#aco")]
+
+
 def desencarcerador(forma):
+    els = []
     if forma == "alargador":
-        # o corpo amarelo (o cilindro), o punho, e as duas garras de aço abertas na ponta
-        els = [caixa((3, 0, 6.5), (11, 3, 9.5), "#ferramenta"), caixa((1, 0.5, 7), (3, 2.5, 9), "#preto"),
-               caixa((11, 0.5, 6), (15, 1.5, 7), "#aco", rot={"origin": [11, 1, 7], "axis": "y", "angle": 22.5}),
-               caixa((11, 0.5, 9), (15, 1.5, 10), "#aco", rot={"origin": [11, 1, 9], "axis": "y", "angle": -22.5}),
-               caixa((5, 3, 7.5), (8, 4.5, 8.5), "#preto")]
+        _corpo_da_ferramenta(els, 4, 10)
+        # o garfo de aço na ponta e as duas garras abertas em V (giradas 22,5 graus), com os dentes pretos nas pontas
+        els.append(caixa((10, 0.4, 7.2), (11.5, 2.6, 8.8), "#aco"))
+        els.append(caixa((11.5, 0.6, 7.6), (16, 2.2, 8.4), "#aco", rot={"origin": [11.5, 1.4, 8], "axis": "y", "angle": 22.5}))
+        els.append(caixa((11.5, 0.6, 7.6), (16, 2.2, 8.4), "#aco", rot={"origin": [11.5, 1.4, 8], "axis": "y", "angle": -22.5}))
+        els.append(caixa((14.6, 0.4, 4.9), (15.8, 2.4, 6.1), "#preto"))
+        els.append(caixa((14.6, 0.4, 9.9), (15.8, 2.4, 11.1), "#preto"))
     elif forma == "cortador":
-        els = [caixa((3, 0, 6.5), (10, 3, 9.5), "#ferramenta"), caixa((1, 0.5, 7), (3, 2.5, 9), "#preto"),
-               caixa((10, 0.5, 6.5), (14.5, 1.5, 7.5), "#aco", rot={"origin": [10, 1, 7.5], "axis": "y", "angle": 22.5}),
-               caixa((10, 0.5, 8.5), (14.5, 1.5, 9.5), "#aco", rot={"origin": [10, 1, 8.5], "axis": "y", "angle": -22.5}),
-               caixa((5, 3, 7.5), (8, 4.5, 8.5), "#preto")]
+        _corpo_da_ferramenta(els, 3, 9)
+        # as duas lâminas curvas da tesoura (cada uma em duas partes: a raiz que abre e a ponta voltada para dentro), entreabertas
+        els.append(caixa((9, 0.4, 7.2), (10.5, 2.6, 8.8), "#aco"))
+        for lado, ang in ((1, 22.5), (-1, -22.5)):
+            els.append(caixa((10.5, 0.8, 7.6), (14, 2.0, 8.4), "#aco", rot={"origin": [10.5, 1.4, 8], "axis": "y", "angle": ang}))
+            z = 8 + lado * 1.6
+            els.append(caixa((13.2, 0.8, z - 0.4), (15.6, 2.0, z + 0.4), "#aco", rot={"origin": [13.2, 1.4, z], "axis": "y", "angle": -ang}))
     else:
-        # a motobomba na armação de tubo (o tanque laranja em cima) e as duas mangueiras saindo dela, enroladas no chão
-        els = [caixa((1.5, 0, 1.5), (9.5, 6, 7.5), "#ferramenta"), caixa((2.5, 6, 2.5), (8.5, 8, 6.5), "#ferramenta"),
-               caixa((1, 0, 1), (10, 0.6, 2), "#aco"), caixa((1, 0, 7), (10, 0.6, 8), "#aco"),
-               caixa((10, 0, 3), (14.5, 0.8, 4), "#preto"), caixa((10, 0, 5.5), (15, 0.8, 6.5), "#preto"),
-               caixa((9, 0, 9), (14, 0.8, 14), "#preto", faces=("north", "south", "east", "west", "up")),
-               caixa((2, 0, 10), (9, 2.5, 12.5), "#ferramenta"), caixa((9, 0.5, 10.3), (12, 1.5, 11.3), "#aco")]
+        # a bomba: o corpo na cor do conjunto, o tanque em cima com o tampão, o motor preto; a armação de tubo (as quatro pernas e os
+        # corrimões); as duas mangueiras saindo dela e enroladas no chão do lado (as voltas em quadro), o engate de aço
+        els += [caixa((2, 1.2, 2), (8, 5, 7), "#ferramenta"), caixa((2.5, 5, 2.5), (7.5, 6.6, 6.5), "#ferramenta"),
+                caixa((5.5, 6.6, 3.5), (6.5, 7.2, 4.5), "#preto"), caixa((2.5, 1.2, 7), (6, 4, 7.6), "#preto")]
+        for x in (1.4, 8):
+            for z in (1.4, 7):
+                els.append(caixa((x, 0, z), (x + 0.6, 6.0, z + 0.6), "#aco"))
+        els += [caixa((1.4, 6.0, 1.4), (8.6, 6.6, 2.0), "#aco"), caixa((1.4, 6.0, 7), (8.6, 6.6, 7.6), "#aco")]
+        for k, (a, b) in enumerate(((9, 15), (10.2, 13.8))):
+            y = 0.8 * k
+            els += [caixa((a, y, a), (b, y + 0.8, a + 0.8), "#preto"), caixa((a, y, b - 0.8), (b, y + 0.8, b), "#preto"),
+                    caixa((a, y, a + 0.8), (a + 0.8, y + 0.8, b - 0.8), "#preto"),
+                    caixa((b - 0.8, y, a + 0.8), (b, y + 0.8, b - 0.8), "#preto")]
+        els += [caixa((8, 0, 8.8), (10.2, 0.8, 9.6), "#preto"), caixa((7.2, 0, 8.6), (8, 1, 9.8), "#aco")]
     return els
 
 
@@ -339,9 +408,10 @@ def bolsa_de_resgate(forma):
 
 def formas(bloco):
     if bloco == "mala_de_bordo":
-        return {"de_pe_erguida": mala_de_pe(6, 9, 4, True), "de_pe": mala_de_pe(6, 9, 4, False), "deitada": mala_deitada(6, 9, 4)}
+        return {"de_pe_erguida": mala_de_pe(7, 10.5, 4.5, True), "de_pe": mala_de_pe(7, 10.5, 4.5, False),
+                "deitada": mala_deitada(7, 10.5, 4.5)}
     if bloco == "mala_grande":
-        return {"de_pe": mala_de_pe(8, 12, 5, False), "deitada": mala_deitada(8, 12, 5), "aberta": mala_aberta()}
+        return {"de_pe": mala_de_pe(9, 13.5, 5.5, False), "deitada": mala_deitada(9, 13, 5.5), "aberta": mala_aberta()}
     if bloco == "bolsa_de_viagem":
         return {f: bolsa(f) for f in ("cheia", "murcha", "aberta")}
     if bloco == "carrinho_de_bordo":

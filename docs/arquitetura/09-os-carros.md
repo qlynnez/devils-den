@@ -1124,14 +1124,17 @@ frente) só acontecem se o novo cabe sem encostar em ninguém, senão o de antes
 | ESTEIRA_DE_PORAO | 120 x 32 (a cabine a 33) | o chassi, a cabine aberta do operador, a ESTEIRA na "lanca" do Mecanismo (a ponta sobe até a soleira do porão), a lona inteira ou rasgada, 1 a 3 malas paradas na subida |
 | HATCH_SEM_TETO, SEDA_SEM_TETO | 58 e 68 x 28 | o hatch e o sedã cortados pela função `lab/veiculos/_sem_teto.py`: sem o teto, as colunas no toco de 2 px, sem as portas, o para-brisa dobrado no capô; amassa a frente como o carro (o resgate é o batido de frente) |
 | PECA_TETO_DE_CARRO | 30 x 26 x 4 | o teto cortado com os tocos das colunas, na cor do carro; virado (a rolagem 180) em 60% |
-| PECA_MOTOR_DE_AVIAO | 64 x 28 (até 34) | o berço amarelo de transporte; o TURBOFAN sem a carenagem (o fan, os anéis, as caixas, o cone), com a carenagem ou a lona rasgada; a TURBINA FINA do caça; sem nenhum, o berço vazio |
+| PECA_MOTOR_DE_AVIAO | 64 x 28 (até 34) | o berço amarelo de transporte; o TURBOFAN deitado, um cilindro em degraus de octógono (o lábio em anel com o fan e as pás no disco de dentro, a carcaça do fan, o núcleo com os anéis, o bocal e o cone de saída), com a carenagem (a nacele branca, o mesmo cilindro maior) ou a lona rasgada por cima; a TURBINA FINA do caça (o cilindro fino e comprido, a boca com o fan, a tubeira de pétalas); sem nenhum, o berço vazio. ⛑ 30/10/2026 (a revisão do integrador: "uma caixa, ou uma torradeira"): o cilindro |
 | PECA_CANOPI, PECA_TANQUE_SUBALAR | 50 x 14, 52 x 13 | o canopi solto do caça nos calços de madeira (o vidro do sorteio); o tanque subalar no carrinho |
 
 Os de antes que ganham acessórios (a chance 0 na ficha; o nome depois dos de antes; `TipoDeCarro.ACESSORIOS_DA_2C`, que o `Pinturas.de` e o
 `Pinturas.militar` não sorteiam, `semSorteio`): a PICAPE_DUPLA com o XADREZ do camburão (a caixa gradeada na caçamba com a faixa da farda e a
 estrela, a porta fechada ou pendurada, as frestas, o giroflex comprido, o farol de busca: `Pinturas.camburao`) e o CACA em manutenção (os
 calços, os macacos tripé, a tubeira aberta, as vedações vermelhas com as fitas, a lona do canopi, a escada encostada). Os MIÚDOS novos
-(`BlocoMiudo`, `lab/gera_miudos_2c.py`; `Miudos2C`): a mala de bordo, a mala grande, a bolsa de viagem (com a sacola xadrez), o carrinho de
+(`BlocoMiudo`, `lab/gera_miudos_2c.py`; `Miudos2C`; ⛑ 30/10/2026, a revisão do integrador: a mala com o casco duro, as quinas, as rodinhas,
+a alça e o puxador telescópico; a bolsa mole com as alças em arco e a sacola no xadrez grande; o desencarcerador com o expansor de garras em
+V, o cortador de lâminas curvas e a bomba na armação de tubo com as mangueiras, nas cores de equipamento de resgate): a mala de bordo, a mala
+grande, a bolsa de viagem (com a sacola xadrez), o carrinho de
 bordo, o desencarcerador e a bolsa de resgate (3 formas x 4 cores cada), postos por último no chunk como a mala de hoje.
 
 **Os lugares:**
@@ -1367,6 +1370,9 @@ No mundo 11 (`ComposicoesTest.mundo`; as bases também no 22), com os lugares da
 - **a prova do limite** (`aRegraDeAntesSaiExataEA2CSoAcrescentaOsDela`): em 10.022 chunks (2 metrópoles e os 3 x 3 em volta de 20
   resgates), a lista de hoje é a da regra de antes (exata) com 38 trocas (o camburão, a ambulância, o carro do resgate) e mais os 115 veículos
   da 2C; os 33 com todos os chunks na amostra saem inteiros (todo chunk com uma célula dele o lista); nenhum de antes some.
+- **o chão que a obra faz** (`asPecasDoResgateTemOBlocoDoMeioNoChaoQueAObraFaz`, a revisão do integrador): os 66 veículos das cenas de
+  resgate, no chão da conta e na meia laje (o y + 0,5 da pista que sobe), 40 deles peças; 29 sem a célula da coluna do meio (todos peças
+  baixas na meia laje), todos com o bloco do meio pela regra do mundo (`Estacionar.celulaDoMeio`), colado no desenho.
 - **o resto:** o `CarrosTest` (as medidas e as formas dos amassados dos 11 modelos novos contra as fichas), o `TrensTest` (⛑ as faces
   pintadas no mesmo plano: a 1ª passada achou 22 brigas na ambulância de caixa, 14 na esteira, 5 no gerador, 2 no rebocador, 1 no motor e 2 na
   escada do caça, consertadas no desenho; o carro do teto cortado responde só pelas brigas que o corte criou, as do HATCH e do SEDA de origem
@@ -1389,9 +1395,16 @@ O que as rodadas ensinaram:
 - dentro da baia e do hangar, só o espectador com a visão noturna mostra; o presídio esconde o camburão atrás do muro (de cima, sim);
 - o y da conta não é o do chão do jogo fora da pista: os miúdos da 2C procuram o chão a até 2 dele (os pertences na encosta: de 3 para 8
   malas no chão), o teto do resgate foi para a frente do carro, na faixa (no acostamento, ele sumia), e a câmera dos miúdos fica mais alta;
-- ⚠ o teto e as portas do RESGATE NA RODOVIA não aparecem no jogo (a 1ª e a 6ª rodada, o mesmo resgate): na conta estão na cena (o teste
-  confere o lugar e a pegada com o meio; a busca do jogo conta 5 veículos), e o carro de treino mostra o teto e a porta; a causa não foi
-  achada (a suspeita: a peça baixa assentada pela `Frota.assentarNaPista` tem o bloco do meio na laje da pista). Fica para a revisão.
+- ⚠ o miúdo da 2C não nasce na MEIA LAJE da pista (a regra de todos os miúdos, a de hoje também: a face de cima do bloco de baixo firme,
+  nada flutua): o desencarcerador do resgate, quando cai na pista que sobe, some (a 9ª rodada); o do carro de treino aparece;
+- ⛑ o teto e as portas do RESGATE NA RODOVIA não nasciam no jogo (a 1ª e a 6ª rodada; o save `teste_d3_2c_f` sem nenhum bloco carro na
+  frente do carro cortado). A CAUSA: a pista do jogo sobe em MEIA LAJE (o asfalto de baixo em y, a laje até y + 0,5); a peça baixa
+  assentada nela (o teto de 4 px, a porta deitada) vai de y + 0,5 a y + 0,75 e não chega à metade de célula nenhuma (`Pegada.varrer`: a
+  célula conta da metade de baixo para cima), então ficava sem a célula da coluna do meio, e o `construir` só põe o veículo com o bloco do
+  meio. O chão dos testes é inteiro: a conta tinha as peças. O CONSERTO (a revisão do integrador): `Estacionar.celulaDoMeio`, a peça da 2C
+  sem a célula do meio ganha o bloco do meio na célula de cima, a do ar (o `Pegada.mestreY`), com a altura 1, e o desenho fica na altura dela
+  (o dy do `CarroBlockEntity`); a prova é o `Frente2CTest.asPecasDoResgateTemOBlocoDoMeioNoChaoQueAObraFaz` (cada veículo da cena também na
+  meia laje: 29 de 66 sem a célula do meio, todos peças baixas, e todos com o bloco do meio pela regra nova).
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar
