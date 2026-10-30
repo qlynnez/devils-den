@@ -46,7 +46,13 @@ META = {
     "massa": 9.0,
     "amassa": False,
     "fundoSemRodas": 0,
-    "extras": {"trem": 0.7, "canopi": 0.6, "canopi_aberto": 0.2, "tanque": 0.25, "numero_a": 0.35, "numero_b": 0.25},
+    "extras": {"trem": 0.7, "canopi": 0.6, "canopi_aberto": 0.2, "tanque": 0.25, "numero_a": 0.35, "numero_b": 0.25,
+               # a decoração parte 3, a frente 2C (30/10/2026): o caça em manutenção (chance 0: quem liga é o lugar, mods/carros NaBase); os
+               # nomes vêm depois de "trem" (o bit é a ordem alfabética: os de antes não andam)
+               "trem_calcos": 0, "trem_macaco": 0, "tubeira_aberta": 0, "vedacao_do_canopi": 0, "vedacoes": 0, "via_escada": 0},
+    # o que é só desenho (a escada encostada, os macacos, as fitas): a colisão continua a das caixas
+    "perfilExtras": {"trem_calcos": [-90, 20, 3], "trem_macaco": [-80, 20, 26], "tubeira_aberta": [60, 100, 44], "vedacao_do_canopi": [-80, -57, 50],
+                     "vedacoes": [-60, 112, 42], "via_escada": [-80, -60, 47]},
     "cores": [[mil.CINZA_AZULADO, 60], [mil.CINZA, 25], [mil.OLIVA, 15]],
     "notas": "",
 }
@@ -139,6 +145,60 @@ def numeros(m):
     mil.numero(m, "numero_b_d", g, "l", 8, ((30, 38), (-94, -82)), "12", mil.TINTA_AMARELA)
 
 
+def manutencao(m):
+    """O CAÇA EM MANUTENÇÃO (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026; a lista §3.3, `caca_em_manutencao`, MI 24): os acessórios
+    de solo, cada um sorteado pelo lugar (nunca o mesmo kit; mods/carros NaBase): os CALÇOS amarelos nas três rodas (o desenho compartilhado
+    do lab/veiculos/_patio.py, que o `calco_de_roda` da 4C usa), os três MACACOS TRIPÉ debaixo do nariz e das asas (o caça erguido 6 px: o
+    chão do modelo fica 6 px abaixo das rodas; o desenho do `macaco_de_aviao` da 4A), a TUBEIRA ABERTA (sem a turbina: as tampas do
+    compartimento do motor levantadas e o vão escuro), as VEDAÇÕES vermelhas nas tomadas de ar e na tubeira com as fitas penduradas (pano
+    liso, sem letra), a VEDAÇÃO DO CANOPI (a lona cinza amarrada sobre o vidro) e a ESCADA de embarque amarela encostada na cabine."""
+    import _patio as pt
+    g = "extra_trem_calcos"
+    m.grupo(g, (0, 0, 0))
+    pt.par_de_calcos(m, "calcos_nariz", 0, -77.5, 3.5, grupo=g)
+    for ld, x in (("e", -16.5), ("d", 16.5)):
+        pt.par_de_calcos(m, f"calcos_{ld}", x, 7, 5, grupo=g)
+    g = "extra_trem_macaco"
+    m.grupo(g, (0, 0, 0))
+    pt.macaco_tripe(m, "macaco_nariz", 0, -68, 26, pai=g, y0=-6)
+    for ld, x in (("e", -40), ("d", 40)):
+        pt.macaco_tripe(m, f"macaco_{ld}", x, 18, Y_ASA0, pai=g, y0=-6)
+    g = "extra_tubeira_aberta"
+    m.grupo(g, (0, 0, 0))
+    for ld, sx in (("e", -1), ("d", 1)):
+        x = sx * 12.3
+        # o vão escuro do compartimento (o motor tirado) e a tampa levantada na dobradiça de cima
+        m.cubo(f"vao_motor_{ld}", (x, 27, 70), (x, 42, 96), "interior", grupo=g)
+        gt = f"tampa_motor_{ld}"
+        m.grupo(gt, (sx * 12, 44, 70), pai=g, rotacao=(0, 0, sx * -110))
+        m.cubo(f"tampa_{ld}", (min(sx * 12, sx * 12.8), 28, 70), (max(sx * 12, sx * 12.8), 44, 96), "pintura", grupo=gt)
+    m.cubo("tubeira_vazia", (-7.7, 26.5, 110.3), (7.7, 41.5, 110.3), "interior", grupo=g)
+    g = "extra_vedacoes"
+    m.grupo(g, (0, 0, 0))
+    vermelho = "tecido:A8302A"
+    for ld, x0, x1 in (("e", -18, -12), ("d", 12, 18)):
+        m.cubo(f"vedacao_tomada_{ld}", (x0 + 0.3, 26.3, -56.4), (x1 - 0.3, 39.7, -56.4), vermelho, grupo=g)
+        m.cubo(f"fita_tomada_{ld}", ((x0 + x1) / 2 - 0.5, 14, -56.6), ((x0 + x1) / 2 + 0.5, 27, -56.6), vermelho, grupo=g)
+    m.cubo("vedacao_tubeira", (-7.5, 26.5, 110.5), (7.5, 41.5, 110.5), vermelho, grupo=g)
+    m.cubo("fita_tubeira", (-0.5, 12, 110.7), (0.5, 27, 110.7), vermelho, grupo=g)
+    g = "extra_vedacao_do_canopi"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("lona_canopi", (-6.8, 42.3, -80.8), (6.8, 49.8, -57.2), "lona", grupo=g)
+    for k, z in enumerate((-75, -64)):
+        m.cubo(f"cinta_canopi{k}", (-7.1, 41, z), (7.1, 50.1, z + 1), "tecido:2E2C2A", grupo=g)
+    # a escada amarela encostada do lado esquerdo da cabine: o pé no chão, o alto no bordo da cabine (girada em Z: o pé longe do casco)
+    g = "extra_via_escada"
+    m.grupo(g, (0, 0, 0))
+    ge = "escada_encostada"
+    m.grupo(ge, (-27, 0, -70), pai=g, rotacao=(0, 0, -21))
+    for k, z in enumerate((-72, -67)):
+        m.cubo(f"escada_banzo{k}", (-27.5, 0, z), (-26.5, 50, z + 1), pt.AMARELO_DE_PATIO, grupo=ge)
+    for k in range(6):
+        y = 6 + k * 8
+        m.cubo(f"escada_degrau{k}", (-27.5, y, -71), (-26.5, y + 1, -67), "aco", grupo=ge)
+    m.cubo("escada_ganchos", (-27.5, 49, -73), (-25.5, 51, -65), "aco", grupo=ge)
+
+
 def caixas(m):
     m.caixas = []
     mil.caixa(m, (-12, 21, -60), (12, 47, 110))
@@ -170,6 +230,7 @@ def modelo():
     canopi(m)
     tanque(m)
     numeros(m)
+    manutencao(m)
     caixas(m)
     gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")
     return m

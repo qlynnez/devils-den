@@ -1,0 +1,366 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#ferramenta"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        6.5
+      ],
+      "to": [
+        11,
+        3,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#ferramenta"
+        },
+        "south": {
+          "uv": [
+            3,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#ferramenta"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            13,
+            9.5,
+            16.0
+          ],
+          "texture": "#ferramenta"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            13,
+            9.5,
+            16.0
+          ],
+          "texture": "#ferramenta"
+        },
+        "up": {
+          "uv": [
+            3,
+            6.5,
+            11,
+            9.5
+          ],
+          "texture": "#ferramenta"
+        },
+        "down": {
+          "uv": [
+            3,
+            6.5,
+            11,
+            9.5
+          ],
+          "texture": "#ferramenta"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0.5,
+        7
+      ],
+      "to": [
+        3,
+        2.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13.5,
+            3,
+            15.5
+          ],
+          "texture": "#preto"
+        },
+        "south": {
+          "uv": [
+            1,
+            13.5,
+            3,
+            15.5
+          ],
+          "texture": "#preto"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.5,
+            9,
+            15.5
+          ],
+          "texture": "#preto"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.5,
+            9,
+            15.5
+          ],
+          "texture": "#preto"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            3,
+            9
+          ],
+          "texture": "#preto"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            3,
+            9
+          ],
+          "texture": "#preto"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0.5,
+        6
+      ],
+      "to": [
+        15,
+        1.5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            14.5,
+            15,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "south": {
+          "uv": [
+            11,
+            14.5,
+            15,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "east": {
+          "uv": [
+            6,
+            14.5,
+            7,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "west": {
+          "uv": [
+            6,
+            14.5,
+            7,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "up": {
+          "uv": [
+            11,
+            6,
+            15,
+            7
+          ],
+          "texture": "#aco"
+        },
+        "down": {
+          "uv": [
+            11,
+            6,
+            15,
+            7
+          ],
+          "texture": "#aco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          1,
+          7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        11,
+        0.5,
+        9
+      ],
+      "to": [
+        15,
+        1.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            14.5,
+            15,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "south": {
+          "uv": [
+            11,
+            14.5,
+            15,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "east": {
+          "uv": [
+            9,
+            14.5,
+            10,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "west": {
+          "uv": [
+            9,
+            14.5,
+            10,
+            15.5
+          ],
+          "texture": "#aco"
+        },
+        "up": {
+          "uv": [
+            11,
+            9,
+            15,
+            10
+          ],
+          "texture": "#aco"
+        },
+        "down": {
+          "uv": [
+            11,
+            9,
+            15,
+            10
+          ],
+          "texture": "#aco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          1,
+          9
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        3,
+        7.5
+      ],
+      "to": [
+        8,
+        4.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            11.5,
+            8,
+            13
+          ],
+          "texture": "#preto"
+        },
+        "south": {
+          "uv": [
+            5,
+            11.5,
+            8,
+            13
+          ],
+          "texture": "#preto"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            11.5,
+            8.5,
+            13
+          ],
+          "texture": "#preto"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            11.5,
+            8.5,
+            13
+          ],
+          "texture": "#preto"
+        },
+        "up": {
+          "uv": [
+            5,
+            7.5,
+            8,
+            8.5
+          ],
+          "texture": "#preto"
+        },
+        "down": {
+          "uv": [
+            5,
+            7.5,
+            8,
+            8.5
+          ],
+          "texture": "#preto"
+        }
+      }
+    }
+  ]
+}

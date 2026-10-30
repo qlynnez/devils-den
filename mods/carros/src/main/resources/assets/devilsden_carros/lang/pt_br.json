@@ -2,5 +2,11 @@
   "block.devilsden_carros.carro": "Carro abandonado",
   "block.devilsden_carros.parte_do_carro": "Carro abandonado",
   "block.devilsden_carros.mala": "Mala abandonada",
-  "block.devilsden_carros.chapa_retorcida": "Chapa retorcida"
+  "block.devilsden_carros.chapa_retorcida": "Chapa retorcida",
+  "block.devilsden_carros.mala_de_bordo": "Mala de bordo",
+  "block.devilsden_carros.mala_grande": "Mala grande",
+  "block.devilsden_carros.bolsa_de_viagem": "Bolsa de viagem",
+  "block.devilsden_carros.carrinho_de_bordo": "Carrinho de bordo",
+  "block.devilsden_carros.desencarcerador": "Desencarcerador",
+  "block.devilsden_carros.bolsa_de_resgate": "Bolsa de resgate"
 }

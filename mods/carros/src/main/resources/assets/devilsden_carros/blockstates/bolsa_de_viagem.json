@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_preta"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_marinho"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_esportiva"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_esportiva",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_esportiva",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_esportiva",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_xadrez"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_xadrez",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_xadrez",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_cheia_xadrez",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_preta"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_marinho"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_esportiva"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_esportiva",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_esportiva",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_esportiva",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_xadrez"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_xadrez",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_xadrez",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_murcha_xadrez",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_preta"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_marinho"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_esportiva"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_esportiva",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_esportiva",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_esportiva",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_xadrez"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_xadrez",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_xadrez",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_viagem_aberta_xadrez",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_carros:block/bolsa_de_viagem_aberta",
+  "textures": {
+    "preto": "devilsden_carros:block/m2c_preto",
+    "puxador": "devilsden_carros:block/m2c_puxador",
+    "aco": "devilsden_carros:block/m2c_aco",
+    "dentro": "devilsden_carros:block/m2c_dentro",
+    "copinhos": "devilsden_carros:block/m2c_copinhos",
+    "roupa": "devilsden_carros:block/mala_roupa",
+    "bolsa": "devilsden_carros:block/bolsa_de_viagem_preta"
+  }
+}

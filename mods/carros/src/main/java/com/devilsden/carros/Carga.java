@@ -36,7 +36,12 @@ public final class Carga {
 
 	/** O que a carga espalhada é. */
 	public enum Tipo {
-		BAGAGEM, MUDANCA, MERCADORIA, LIXO
+		BAGAGEM, MUDANCA, MERCADORIA, LIXO,
+		/**
+		 * A frente 2C (30/10/2026): o SOCORRO INTERROMPIDO atrás da ambulância do hospital (NoHospital: o gancho para a 2S pôr a maca de rodas e o
+		 * cilindro de oxigênio) e a REVISTA dos pertences largados no bloqueio militar (NaBase2C: as caixas, as sacolas, os papéis, o colchão).
+		 */
+		SOCORRO, REVISTA
 	}
 
 	/** Uma mancha de carga no chão: o círculo (x, z, raio), o tipo, a semente e as células que o Carros enche ('ocupadas': {x, y, z}). */
@@ -62,7 +67,14 @@ public final class Carga {
 
 	/** As manchas cujo círculo encosta no chunk, de qualquer veículo (também do chunk vizinho); 'ocupadas': as células que o Carros enche. */
 	public static List<Mancha> manchasPerto(Rodovias rodovias, int x0, int z0, QuedasNaMetropole.NoChunk metropole) {
-		return manchas(Estacionar.veiculosDoChunk(rodovias, x0, z0, metropole).comVariacao(), x0, z0);
+		List<Mancha> l = manchas(Estacionar.veiculosDoChunk(rodovias, x0, z0, metropole).comVariacao(), x0, z0);
+		// a frente 2C (30/10/2026): o socorro dos hospitais e a revista dos bloqueios militares (sem a 2C, nenhuma)
+		if (RegraDa2C.ativa()) {
+			l = new ArrayList<>(l);
+			l.addAll(NoHospital.manchasPerto(rodovias, x0, z0));
+			l.addAll(NaBase2C.manchasPerto(rodovias, x0, z0));
+		}
+		return l;
 	}
 
 	/**

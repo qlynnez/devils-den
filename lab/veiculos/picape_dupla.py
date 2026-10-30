@@ -45,7 +45,10 @@ META = {
     "massa": 2.0,
     "amassa": True,
     "fundoSemRodas": 3,
-    "extras": {"santo_antonio": 0.45, "capota": 0.20},
+    "extras": {"santo_antonio": 0.45, "capota": 0.20,
+               # o CAMBURÃO (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026): chance 0, a pintura de camburão liga (Pinturas.camburao); os
+               # nomes vêm depois dos de antes (o bit é a ordem alfabética: os de antes não andam)
+               "xadrez": 0, "xadrez_farol": 0, "xadrez_frestas": 0, "xadrez_giroflex": 0, "xadrez_porta": 0, "xadrez_porta_aberta": 0},
     # as cores comuns (Frota.PALETA e PESOS), com o branco x1,5: a picape de trabalho (frota de empresa)
     "cores": [["D8D6CE", 405], ["A9ABAD", 240], ["2E2F31", 230], ["6B6E72", 180], ["8E3328", 32], ["3F5C80", 32],
               ["556B4A", 4], ["B0652F", 4], ["5E4870", 4], ["B9788C", 4]],
@@ -154,11 +157,73 @@ def modelo():
     m.grupo("extra_capota", (0, 0, 0))
     m.cubo("capota", (-meio + 1, 17, 14), (meio - 1, 18, 38), "plastico", grupo="extra_capota")
 
+    xadrez(m)
     gc.rodas(m, meio - 2, -27, 27, raio=5)
     # os acessórios do teto da atualização de variação (17/10/2026: o bagageiro, as malas, a lona, a bicicleta; chance 0, o decorador
     # mods/carros Variacoes liga): o teto da cabine em y 25, de z -20 a 13
     gc._teto(m, meio, 25, -19, 12)
     return m
+
+
+ESTRELA = "C9A440"      # o ouro da estrela (o mesmo da viatura e do letreiro da delegacia)
+
+
+def xadrez(m):
+    """O XADREZ DO CAMBURÃO (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026; a lista §3.1, `camburao`, EM 2): a caixa de chapa de aço do
+    tamanho da caçamba (o comprimento dela, a largura de dentro, o topo 1 px acima do teto da cabine: y 26), na cor 1 (a lataria da farda), com
+    a FAIXA da farda (a pintura 2) e a ESTRELA dourada nos lados, as duas janelinhas gradeadas de cada lado (4 x 3 px, as barras escuras) e o
+    estribo atrás. Os outros acessórios do camburão (cada um sorteado pela pintura de camburão, Pinturas.camburao): a porta de trás FECHADA
+    (a grade e o ferrolho) ou PENDURADA aberta (girada na dobradiça da esquerda; sem as duas, a porta arrancada: o vão aberto), as FRESTAS de
+    ventilação no alto, o GIROFLEX comprido da cabine (o de hoje, apagado) e o FAROL de busca em cima do xadrez. Por dentro, o escuro."""
+    meio = MEIO
+    z0, z1 = 14, 38
+    y0, y1 = CINTURA - 0.3, 26
+    g = "extra_xadrez"
+    m.grupo(g, (0, 0, 0))
+    # as paredes dos lados (planos por cima da borda da caçamba), a da frente e o teto; o de dentro escuro
+    for ld, x, fora in (("e", -meio + 0.7, "o"), ("d", meio - 0.7, "l")):
+        dentro = "l" if fora == "o" else "o"
+        m.cubo(f"xadrez_lado_{ld}", (x, y0, z0), (x, y1, z1), "pintura", faces={dentro: "interior"}, grupo=g)
+        m.cubo(f"xadrez_faixa_{ld}", (x + (-0.3 if ld == "e" else 0.3), 19.5, z0), (x + (-0.3 if ld == "e" else 0.3), 21.5, z1), "pintura2",
+               grupo=g)
+        for k, z in enumerate((17, 28)):
+            m.cubo(f"xadrez_janela_{ld}{k}", (x + (-0.6 if ld == "e" else 0.6), 22, z), (x + (-0.6 if ld == "e" else 0.6), 25, z + 4), "grade",
+                   grupo=g)
+        m.cubo(f"xadrez_estrela_{ld}", (x + (-0.6 if ld == "e" else 0.6), 14, 24), (x + (-0.6 if ld == "e" else 0.6), 19, 29), "nada",
+               faces={fora: f"nada+estrela:{ESTRELA}"}, grupo=g)
+    m.cubo("xadrez_frente", (-meio + 0.7, 18, z0 + 0.3), (meio - 0.7, y1, z0 + 0.3), "pintura", faces={"s": "interior"}, grupo=g)
+    m.cubo("xadrez_teto", (-meio + 0.4, y1, z0), (meio - 0.4, y1 + 0.6, z1 + 0.3), "pintura", faces={"b": "interior"}, grupo=g)
+    m.cubo("xadrez_estribo", (-8, 7, z1 + 1.2), (8, 8, z1 + 3), "aco", grupo=g)
+    m.cubo("xadrez_alto_tras", (-meio + 0.7, 18, z1 - 0.3), (meio - 0.7, 19.5, z1 - 0.3), "pintura", grupo=g)
+    # a porta de trás fechada: a chapa com a grade no alto e o ferrolho
+    g = "extra_xadrez_porta"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("porta_xadrez", (-meio + 1, 19.5, z1 + 0.6), (meio - 1, y1, z1 + 0.6), "pintura", faces={"n": "interior"}, grupo=g)
+    m.cubo("porta_xadrez_grade", (-6, 21.5, z1 + 0.9), (6, 25, z1 + 0.9), "grade", grupo=g)
+    m.cubo("porta_xadrez_ferrolho", (8, 21, z1 + 0.9), (11, 22.5, z1 + 1.3), "aco", grupo=g)
+    # a porta pendurada aberta (girada 115 graus na dobradiça da esquerda, para fora)
+    g = "extra_xadrez_porta_aberta"
+    m.grupo(g, (0, 0, 0))
+    gp = "porta_xadrez_girada"
+    m.grupo(gp, (-meio + 1, 0, z1 + 0.6), pai=g, rotacao=(0, -160, 0))
+    m.cubo("porta_xadrez_ab", (-meio + 1, 19.5, z1 + 0.6), (meio - 1, y1, z1 + 0.6), "pintura", faces={"n": "interior"}, grupo=gp)
+    m.cubo("porta_xadrez_ab_grade", (-6, 21.5, z1 + 0.9), (6, 25, z1 + 0.9), "grade", grupo=gp)
+    # as frestas de ventilação no alto dos lados (as fendas escuras)
+    g = "extra_xadrez_frestas"
+    m.grupo(g, (0, 0, 0))
+    for ld, x in (("e", -meio + 0.1), ("d", meio - 0.1)):
+        for k, z in enumerate((21, 25, 33)):
+            m.cubo(f"fresta_{ld}{k}", (x, 23.2, z), (x, 24.4, z + 3), "cor:1E1C1A", grupo=g)
+    # o giroflex comprido no teto da cabine (o vermelho e o azul, apagados) e o farol de busca em cima do xadrez
+    g = "extra_xadrez_giroflex"
+    m.grupo(g, (0, 25, 0))
+    m.cubo("xgiroflex_vermelho", (-11, 25, -9), (-1, 27, -5), "luz:B02A22", grupo=g)
+    m.cubo("xgiroflex_meio", (-1, 25, -9), (1, 27, -5), "aco_escuro", grupo=g)
+    m.cubo("xgiroflex_azul", (1, 25, -9), (11, 27, -5), "luz:2A4AA0", grupo=g)
+    g = "extra_xadrez_farol"
+    m.grupo(g, (0, 26, 0))
+    m.cubo("xfarol_base", (6, 26.6, 15), (9, 27.6, 18), "aco_escuro", grupo=g)
+    m.cubo("xfarol", (5.5, 27.6, 14.5), (9.5, 30, 18), "aco_escuro", faces={"n": "farol"}, grupo=g)
 
 
 if __name__ == "__main__":

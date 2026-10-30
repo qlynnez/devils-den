@@ -36,7 +36,36 @@ public final class BlocosCarros {
 					.sound(SoundType.METAL).noOcclusion(), Block.box(1, 0, 2, 15, 3, 15), Block.box(2, 0, 3, 14, 7, 12),
 					Block.box(1, 0, 1, 15, 2.5, 15)));
 
+	/**
+	 * OS MIÚDOS DA FRENTE 2C (a decoração parte 3, a onda 2, 30/10/2026; lab/gera_miudos_2c.py; Miudos2C): as MALAS NOVAS (a rígida de bordo e a
+	 * grande; a bolsa de viagem com a sacola xadrez: um desenho compartilhado, a decoração empresta), o CARRINHO DE BORDO dos destroços, o
+	 * DESENCARCERADOR do resgate e a BOLSA DE RESGATE do socorro interrompido. A forma de 0 a 2 e a cor de 0 a 3 (a FACING); sem item, como a mala.
+	 */
+	public static final BlocoMiudo MALA_DE_BORDO = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("mala_de_bordo"),
+			new BlocoMiudo(macio(), Block.box(5, 0, 6, 11, 16, 10), Block.box(5, 0, 6, 11, 10.5, 10), Block.box(5, 0, 3.5, 11, 4, 12.5)));
+	public static final BlocoMiudo MALA_GRANDE = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("mala_grande"),
+			new BlocoMiudo(macio(), Block.box(4, 0, 5.5, 12, 14, 10.5), Block.box(4, 0, 2, 12, 5, 14), Block.box(2, 0, 2, 14, 3, 14.5)));
+	public static final BlocoMiudo BOLSA_DE_VIAGEM = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("bolsa_de_viagem"),
+			new BlocoMiudo(macio(), Block.box(3, 0, 5.5, 13, 6, 10.5), Block.box(2.5, 0, 5, 13.5, 3, 11), Block.box(3, 0, 5.5, 13, 5.5, 14)));
+	public static final BlocoMiudo CARRINHO_DE_BORDO = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("carrinho_de_bordo"),
+			new BlocoMiudo(metal(), Block.box(5.5, 0, 1.5, 10.5, 16, 14.5), Block.box(5.5, 0, 1.5, 10.5, 16, 14.5), Block.box(1, 0, 1.5, 15.5, 5.5, 14.5)));
+	public static final BlocoMiudo DESENCARCERADOR = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("desencarcerador"),
+			new BlocoMiudo(metal(), Block.box(1, 0, 6, 15, 4.5, 10), Block.box(1, 0, 6, 15, 4.5, 10), Block.box(1, 0, 1, 15, 8, 14)));
+	public static final BlocoMiudo BOLSA_DE_RESGATE = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("bolsa_de_resgate"),
+			new BlocoMiudo(macio(), Block.box(4, 0, 5.5, 12, 7, 10.5), Block.box(3, 0, 5.5, 13, 6, 15), Block.box(4, 0, 4.5, 12, 5, 13)));
+
 	private BlocosCarros() {
+	}
+
+	/** O miúdo de pano e de plástico (as malas, as bolsas): sai com a mão. */
+	private static BlockBehaviour.Properties macio() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.4F).sound(SoundType.WOOL).noOcclusion();
+	}
+
+	/** O miúdo de metal (o carrinho de bordo, o desencarcerador): pede a picareta. */
+	private static BlockBehaviour.Properties metal() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)
+				.noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties propriedades() {

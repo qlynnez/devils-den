@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_carros:block/desencarcerador_alargador",
+  "textures": {
+    "preto": "devilsden_carros:block/m2c_preto",
+    "puxador": "devilsden_carros:block/m2c_puxador",
+    "aco": "devilsden_carros:block/m2c_aco",
+    "dentro": "devilsden_carros:block/m2c_dentro",
+    "copinhos": "devilsden_carros:block/m2c_copinhos",
+    "roupa": "devilsden_carros:block/mala_roupa",
+    "ferramenta": "devilsden_carros:block/desencarcerador_laranja_desbotado"
+  }
+}

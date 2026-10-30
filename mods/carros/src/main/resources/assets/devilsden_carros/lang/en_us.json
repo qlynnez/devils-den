@@ -2,5 +2,11 @@
   "block.devilsden_carros.carro": "Abandoned car",
   "block.devilsden_carros.parte_do_carro": "Abandoned car",
   "block.devilsden_carros.mala": "Abandoned suitcase",
-  "block.devilsden_carros.chapa_retorcida": "Twisted sheet metal"
+  "block.devilsden_carros.chapa_retorcida": "Twisted sheet metal",
+  "block.devilsden_carros.mala_de_bordo": "Carry-on suitcase",
+  "block.devilsden_carros.mala_grande": "Large suitcase",
+  "block.devilsden_carros.bolsa_de_viagem": "Travel bag",
+  "block.devilsden_carros.carrinho_de_bordo": "Airline trolley",
+  "block.devilsden_carros.desencarcerador": "Hydraulic rescue tool",
+  "block.devilsden_carros.bolsa_de_resgate": "Rescue bag"
 }

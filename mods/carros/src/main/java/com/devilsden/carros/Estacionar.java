@@ -98,7 +98,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
 		carros.addAll(decorar(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15), doDecorador));
 		// as viaturas e a fila dos bloqueios policiais (M4A3): passam pelo filtro único da queda, como os outros
-		carros.addAll(NoBloqueio.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// a frente 2C (30/10/2026): o CAMBURÃO no lugar de 1 em 4 viaturas dos bloqueios (Camburoes: a lista do bloqueio inteiro, com a troca; sem
+		// a 2C, a mesma do NoBloqueio)
+		carros.addAll(Camburoes.dosBloqueiosPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// as paleteiras (o ajuste do M4A1): as dos terminais de carga e, no laço dos prédios, as dos mercados
 		List<Paleteiras.Paleteira> paleteiras = new ArrayList<>(Paleteiras.dosTerminaisPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os dos estacionamentos e dos postos que encostam no chunk (o carro não passa da cerca do lote)
@@ -109,12 +111,21 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 				// o veículo na frente do prédio (a viatura na delegacia...): no meio-fio, a até 12 blocos da fachada
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
-					carros.addAll(NaFrente.doPredio(rodovias, p));
+					List<Carro> daFrente = NaFrente.doPredio(rodovias, p);
+					// a frente 2C (30/10/2026): o camburão na frente da delegacia; a ambulância de caixa, a marquise e o socorro do hospital
+					if (p.tipo() == Predio.Tipo.DELEGACIA) {
+						daFrente = Camburoes.daFrente(rodovias, p, daFrente);
+					} else if (p.tipo() == Predio.Tipo.HOSPITAL) {
+						daFrente = NoHospital.doPredio(rodovias, planta, p, daFrente).veiculos();
+					}
+					carros.addAll(daFrente);
 				}
 				// o ônibus de presos e as viaturas no pátio do presídio (M4A3); desde 16/10/2026, fora da cidade, também as viaturas do bloqueio
 				// e os carros largados na esplanada dele
 				if (p.tipo() == Predio.Tipo.PRESIDIO && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
-					for (Carro c : NoPresidio.doPredio(planta, p, () -> rodovias.volume(p, planta.explosoes()))) {
+					java.util.function.Supplier<com.devilsden.ruinas.cidade.Volume> desenho = () -> rodovias.volume(p, planta.explosoes());
+					// a frente 2C (30/10/2026): o camburão no lugar de 25% das viaturas do presídio
+					for (Carro c : Camburoes.doPresidio(rodovias, planta, p, desenho, NoPresidio.doPredio(planta, p, desenho))) {
 						int a = TipoDeCarro.ALCANCE_DA_RUA;
 						if (c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1) {
 							carros.add(c);
@@ -151,6 +162,18 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			carros.addAll(NaCalcada.parte3Perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 			carros.addAll(NaMineradora.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 			carros.addAll(NoAterroSanitario.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+			// a frente 2C (30/10/2026; a RegraDa2C): o RESGATE INTERROMPIDO na rodovia (o carro batido de frente sai e entra o do teto cortado com a
+			// cena: o teto, as portas, o caminhão), o PÁTIO DE APREENSÃO da delegacia, o CAMINHÃO NA BAIA e o CARRO DE TREINO do quartel; passam
+			// pelos filtros, como os outros
+			if (RegraDa2C.ativa()) {
+				Resgates.Troca resgates = Resgates.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+				if (!resgates.saem().isEmpty()) {
+					carros.removeIf(c -> (c.tipo() == TipoDeCarro.HATCH || c.tipo() == TipoDeCarro.SEDA) && resgates.saem().contains(c.semente()));
+				}
+				carros.addAll(resgates.veiculos());
+				carros.addAll(NoPatioDaDelegacia.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+				carros.addAll(NoQuartel.perto(rodovias, x0, z0, x0 + 15, z0 + 15).veiculos());
+			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
@@ -174,6 +197,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			}
 		}
 		return new DeAntes(carros, paleteiras, comVariacao);
+	}
+
+	/** Está na regra de antes da parte 3 do Carros (a RegraDa2C lê: a 2C também fica de fora)? */
+	static boolean semAParte3Agora() {
+		return SEM_A_PARTE_3.get();
 	}
 
 	/** A regra de antes da decoração parte 3 (a frente 1C, 18/10/2026): o veiculosDoChunk sem os veículos dela (as provas dos testes). */
@@ -244,7 +272,12 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// a queda de avião dentro da metrópole (M4A2h-d): o avião no laço dos aviões
 		avioes = metropole.junto(avioes);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
-		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		List<NoAeroporto.NoPatio> doAeroporto = new ArrayList<>(NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// a frente 2C (30/10/2026): o gerador de solo, o rebocador, a esteira de porão, a barra solta (o AtendimentoDeSolo) e os motores no berço
+		// dos hangares (Destrocos2C), depois dos de hoje; os miúdos dela (os cones, as malas, o desencarcerador, a bolsa de resgate) por último
+		doAeroporto.addAll(AtendimentoDeSolo.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		List<Carro> dosHangares = Destrocos2C.hangaresPerto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		List<Miudos2C.Miudo> miudos2C = miudos2C(rodovias, x0, z0);
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
 		// os carros da oficina mecânica (16/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
@@ -269,6 +302,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			pecasSoltas.removeIf(p -> p.lugares().stream().anyMatch(metropole::engole));
 		}
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
+				&& dosHangares.isEmpty() && miudos2C.isEmpty()
 				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty() && carga.isEmpty()) {
 			return false;
 		}
@@ -315,6 +349,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		for (Paleteiras.Paleteira v : paleteiras) {
 			fez |= colocar(level, v.carro(), Mecanismo.REPOUSO, x0, z0, pos);
 		}
+		for (Carro c : dosHangares) {
+			fez |= colocar(level, c, Mecanismo.REPOUSO, x0, z0, pos);
+		}
 		// os carros jogados da queda na metrópole (M4A2h-d): depois do avião, como os veículos do pátio
 		for (Avioes.PecaSolta j : metropole.jogados()) {
 			fez |= colocar(level, j.carro(), Mecanismo.REPOUSO, x0, z0, pos);
@@ -328,6 +365,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		fez |= queimar(level, avioes.queimar(), pos);
 		fez |= miudos(level, avioes.miudos(), pos);
 		fez |= carga(level, carga, pos);
+		fez |= porMiudos2C(level, miudos2C, pos);
 		fez |= quedas.montes(level, pos);
 		fez |= metropole.montes(level, pos);
 		return fez;
@@ -367,7 +405,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				continue;
 			}
 			BlocoMiudo b = m.chapa() ? BlocosCarros.CHAPA_RETORCIDA : BlocosCarros.MALA;
-			level.setBlock(pos.set(m.x(), m.y(), m.z()), b.estado(m.forma(), m.cor(), m.rumo()), 2);
+			// a frente 2C (30/10/2026): metade das malas vira uma das novas e uma parte das chapas vira o carrinho de bordo, na mesma célula
+			Miudos2C.Miudo novo = Destrocos2C.trocar(m);
+			level.setBlock(pos.set(m.x(), m.y(), m.z()), novo != null ? Miudos2C.estado(novo) : b.estado(m.forma(), m.cor(), m.rumo()), 2);
 			fez = true;
 		}
 		return fez;
@@ -389,12 +429,47 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
 				continue;
 			}
-			BlockState estado = switch (p.bloco()) {
+			Miudos2C.Miudo nova = Destrocos2C.trocar(p);
+			BlockState estado = nova != null ? Miudos2C.estado(nova) : switch (p.bloco()) {
 				case MALA -> BlocosCarros.MALA.estado(p.forma(), p.cor(), p.rumo());
 				case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
 				case PALLET -> BlocosDaLogistica.PALLET.defaultBlockState();
 			};
 			level.setBlock(pos.set(p.x(), p.y(), p.z()), estado, 2);
+			fez = true;
+		}
+		return fez;
+	}
+
+	/**
+	 * Os MIÚDOS DA FRENTE 2C que caem no chunk (30/10/2026): os do resgate na rodovia, os do quartel (o desencarcerador do treino), a bolsa do
+	 * socorro do hospital e os do atendimento de solo (os cones, as malas debaixo do porão).
+	 */
+	static List<Miudos2C.Miudo> miudos2C(Rodovias rodovias, int x0, int z0) {
+		List<Miudos2C.Miudo> l = new ArrayList<>();
+		if (!RegraDa2C.ativa()) {
+			return l;
+		}
+		l.addAll(Resgates.perto(rodovias, x0, z0, x0 + 15, z0 + 15).miudos());
+		l.addAll(NoQuartel.perto(rodovias, x0, z0, x0 + 15, z0 + 15).miudos());
+		l.addAll(NoHospital.miudosPerto(rodovias, x0, z0));
+		l.addAll(AtendimentoDeSolo.miudosPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		return l;
+	}
+
+	/** Os miúdos da 2C, como os de hoje: só na célula livre (o ar, a planta: nunca um pedaço de veículo), com a face de cima firme embaixo. */
+	static boolean porMiudos2C(WorldGenLevel level, List<Miudos2C.Miudo> miudos, BlockPos.MutableBlockPos pos) {
+		boolean fez = false;
+		for (Miudos2C.Miudo m : miudos) {
+			BlockState aqui = level.getBlockState(pos.set(m.x(), m.y(), m.z()));
+			if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE)) {
+				continue;
+			}
+			BlockState baixo = level.getBlockState(pos.set(m.x(), m.y() - 1, m.z()));
+			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+				continue;
+			}
+			level.setBlock(pos.set(m.x(), m.y(), m.z()), Miudos2C.estado(m), 2);
 			fez = true;
 		}
 		return fez;
