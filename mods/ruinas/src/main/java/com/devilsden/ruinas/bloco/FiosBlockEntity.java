@@ -56,7 +56,9 @@ public class FiosBlockEntity extends BlockEntity {
 			for (FichaDosFios.Fio f : this.fios) {
 				x0 = Math.min(x0, Math.min(f.ax(), f.bx()));
 				x1 = Math.max(x1, Math.max(f.ax(), f.bx()));
-				y0 = Math.min(y0, Math.min(f.ay(), f.by()) - Math.abs(f.flecha()) - Math.abs(f.dy()));
+				// o enfeite no vão (a base 7: a pipa e a rabiola, o tênis) pende até 1,3 abaixo do fio
+				double enfeite = f.enfeite() != FichaDosFios.Enfeite.NENHUM ? 1.3 : 0;
+				y0 = Math.min(y0, Math.min(f.ay(), f.by()) - Math.abs(f.flecha()) - Math.abs(f.dy()) - enfeite);
 				y1 = Math.max(y1, Math.max(f.ay(), f.by()) + Math.abs(f.dy()));
 				z0 = Math.min(z0, Math.min(f.az(), f.bz()));
 				z1 = Math.max(z1, Math.max(f.az(), f.bz()));

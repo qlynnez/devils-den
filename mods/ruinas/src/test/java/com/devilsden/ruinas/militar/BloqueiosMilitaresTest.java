@@ -112,7 +112,9 @@ class BloqueiosMilitaresTest {
 			for (int[] q : w.mundo.leitura().postos(t)) {
 				assertTrue(Industrias.distancia(q[0], q[1], q[2], q[3], p.x(), p.z()) >= 20, "a peça perto de um posto");
 			}
-			assertTrue(p.m() == Material.CONCERTINA || p.m() == Material.BARREIRA || p.m() == Material.SACOS_DE_AREIA || p.m() == Material.HOLOFOTE);
+			// desde a frente 2B da decoração parte 3 (30/10/2026): os ouriços, a rede, os miúdos, o gerador e as peças do bloqueio rompido
+			assertTrue(p.m() == Material.CONCERTINA || p.m() == Material.BARREIRA || p.m() == Material.SACOS_DE_AREIA || p.m() == Material.HOLOFOTE
+					|| DigitaisMilitaresTest.DA_FRENTE.contains(p.m()), "a peça de outro material: " + p.m());
 		}
 		int sentido = t.b().equals(c) ? 1 : -1;
 		boolean caminhao = false;
@@ -122,7 +124,8 @@ class BloqueiosMilitaresTest {
 			for (double[] r : b.reservas()) {
 				assertTrue(v.s() - 3 >= r[0] && v.s() + 3 <= r[1], "o veículo fora da reserva");
 			}
-			if (v.civil()) {
+			// o bloqueio rompido (a frente 2B, 30/10/2026): o primeiro da fila batido na barreira e a fila do outro lado, depois dos militares
+			if (v.civil() && !b.rompido()) {
 				assertTrue((v.s() - b.estacao()) * sentido < -10, "a fila depois do bloqueio");
 				assertTrue(v.lado() * sentido > 0, "a fila na contramão");
 			}
@@ -262,8 +265,11 @@ class BloqueiosMilitaresTest {
 				}
 			}
 		}
+		// desde a frente 2B da decoração parte 3 (30/10/2026): a rede, os miúdos (os coturnos, o equipamento, o rádio, os cunhetes), o gerador e o
+		// nó dos fios do cabo dele
 		java.util.Set<Material> doAcampamento = java.util.EnumSet.of(Material.LONA, Material.VARA, Material.CATRE, Material.MESA_DOBRAVEL,
-				Material.GALOES, Material.CAIXA_MILITAR, Material.VARAL, Material.LIXO_DE_ACAMPAMENTO, Material.SACOS_DE_AREIA);
+				Material.GALOES, Material.CAIXA_MILITAR, Material.VARAL, Material.LIXO_DE_ACAMPAMENTO, Material.SACOS_DE_AREIA, Material.REDE,
+				Material.COTURNOS, Material.EQUIPAMENTO, Material.RADIO_DE_CAMPANHA, Material.CUNHETES, Material.GERADOR, Material.NO_DOS_FIOS);
 		assertTrue(doAcampamento.containsAll(vistos), "o acampamento com outro material: " + vistos);
 		assertTrue(vistos.contains(Material.LONA) && vistos.contains(Material.SACOS_DE_AREIA), "sem a barraca ou sem o ninho: " + vistos);
 		int[] r = a.retangulo();
@@ -561,6 +567,10 @@ class BloqueiosMilitaresTest {
 					if (m != Material.LONA && m != Material.VARA && m != Material.CATRE && m != Material.MESA_DOBRAVEL) {
 						continue;
 					}
+					// a vara da rede do ninho (a frente 2B, 30/10/2026) fica em cima do saco de propósito: não é a da barraca
+					if (m == Material.VARA && sacos.contains(BloqueiosMilitares.chave(u, v))) {
+						continue;
+					}
 					boolean perto = false;
 					for (int du = -1; du <= 1; du++) {
 						for (int dv = -1; dv <= 1; dv++) {
@@ -583,7 +593,13 @@ class BloqueiosMilitaresTest {
 	 * pelo mesmo motivo) e as reservas da Frota. Tirada no main em bbb0562 ANTES da frente 1C: o acampamento e os sacos mudam de propósito
 	 * (os itens 1 e 2), o resto não.
 	 */
-	static final long DIGITAL_DOS_BLOQUEIOS = 0xA5082F9B4550BC59L;
+	static final long DIGITAL_DOS_BLOQUEIOS_DE_ANTES = 0xA5082F9B4550BC59L;
+	/**
+	 * Desde a frente 2B da decoração parte 3 (30/10/2026): as peças novas (os ouriços, a rede em cima da parede, os miúdos atrás dela, o
+	 * gerador) e o bloqueio rompido (no máximo um por metrópole) mudam a digital de propósito; a prova (na regra de antes, a de antes exata;
+	 * o que muda é só da frente) está no DigitaisMilitaresTest.
+	 */
+	static final long DIGITAL_DOS_BLOQUEIOS = 0x41788F012BC87DA5L;
 	/**
 	 * A DIGITAL DOS PRESÍDIOS DOS MUNDOS 11 E 22 (a assinatura de cada sítio, os acessos candidatos com eles): o presídio desvia a junção do
 	 * acesso da caixa dos bloqueios militares (Presidios.ACESSO_LONGE_DO_BLOQUEIO), e a caixa tem o acampamento. Tirada no main em bbb0562

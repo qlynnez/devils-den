@@ -1,0 +1,169 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "aco": "devilsden_ruinas:block/aco_do_ourico",
+    "concreto": "devilsden_ruinas:block/concreto_do_dente",
+    "vergalhao": "devilsden_ruinas:block/vergalhao_2b",
+    "particle": "devilsden_ruinas:block/aco_do_ourico"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1,
+        7
+      ],
+      "to": [
+        16,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aco"
+        },
+        "south": {
+          "texture": "#aco"
+        },
+        "east": {
+          "texture": "#aco"
+        },
+        "west": {
+          "texture": "#aco"
+        },
+        "up": {
+          "texture": "#aco"
+        },
+        "down": {
+          "texture": "#aco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        7
+      ],
+      "to": [
+        16,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aco"
+        },
+        "south": {
+          "texture": "#aco"
+        },
+        "east": {
+          "texture": "#aco"
+        },
+        "west": {
+          "texture": "#aco"
+        },
+        "up": {
+          "texture": "#aco"
+        },
+        "down": {
+          "texture": "#aco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        4
+      ],
+      "to": [
+        9,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aco"
+        },
+        "south": {
+          "texture": "#aco"
+        },
+        "east": {
+          "texture": "#aco"
+        },
+        "west": {
+          "texture": "#aco"
+        },
+        "up": {
+          "texture": "#aco"
+        },
+        "down": {
+          "texture": "#aco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          8
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": true
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        4,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aco"
+        },
+        "south": {
+          "texture": "#aco"
+        },
+        "east": {
+          "texture": "#aco"
+        },
+        "west": {
+          "texture": "#aco"
+        },
+        "up": {
+          "texture": "#aco"
+        },
+        "down": {
+          "texture": "#aco"
+        }
+      }
+    }
+  ]
+}

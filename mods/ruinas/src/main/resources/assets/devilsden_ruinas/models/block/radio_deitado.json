@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "r": "devilsden_ruinas:block/radio_de_campanha",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "preto": "devilsden_ruinas:block/plastico_preto",
+    "couro": "devilsden_ruinas:block/couro_do_telefone",
+    "carretel": "devilsden_ruinas:block/carretel",
+    "placas": "devilsden_ruinas:block/placas_do_radio",
+    "cabo": "devilsden_ruinas:block/cabo_preto",
+    "particle": "devilsden_ruinas:block/radio_de_campanha"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        11,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#r"
+        },
+        "south": {
+          "texture": "#r"
+        },
+        "east": {
+          "texture": "#r"
+        },
+        "west": {
+          "texture": "#r"
+        },
+        "up": {
+          "texture": "#r"
+        },
+        "down": {
+          "texture": "#r"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0.2,
+        7.6
+      ],
+      "to": [
+        16,
+        0.7,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#preto"
+        },
+        "south": {
+          "texture": "#preto"
+        },
+        "east": {
+          "texture": "#preto"
+        },
+        "west": {
+          "texture": "#preto"
+        },
+        "up": {
+          "texture": "#preto"
+        },
+        "down": {
+          "texture": "#preto"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        2,
+        1,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#preto"
+        },
+        "south": {
+          "texture": "#preto"
+        },
+        "east": {
+          "texture": "#preto"
+        },
+        "west": {
+          "texture": "#preto"
+        },
+        "up": {
+          "texture": "#preto"
+        },
+        "down": {
+          "texture": "#preto"
+        }
+      }
+    }
+  ]
+}

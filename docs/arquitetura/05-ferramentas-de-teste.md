@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 25/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt)
+atualizado: 30/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt)
 ---
 
 # Ferramentas de teste
@@ -138,6 +138,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | d3-fora.txt | a decoração parte 3, a frente 1F, a DECORAÇÃO DE FORA (18/10/2026), num mundo NOVO (teste_d3_1f; repetida: teste_d3_1f_b, _c): as bases por dentro (o alojamento, o paiol com o armário de armas aberto, a sala de rádio, a garagem, a torre, a guarita), a usinagem com os tornos, a plataforma e o mezanino do metrô com os miúdos, a latinha, a PET e o jornal de perto, os jornais na porta e o carrinho de bebê na calçada (`/dd decoracao_fora ir`) ([[14-a-decoracao]], [[17-o-lixo-e-o-aterro]]) |
 | d3-dentro.txt | a decoração parte 3, a frente 1D, a DECORAÇÃO DE DENTRO (18/10/2026), num mundo NOVO (teste_d3_1d; repetida: teste_d3_1d_b, _c): o saguão com o check-in e os assentos, a espera, a restituição com a esteira, a revista, o hangar e a torre; o mercado com as gôndolas caídas, os produtos no chão, a caixa arrombada e o saque; o aberto e o quebrado; a área de serviço com o tanque; o berço; o buffet, a maca, a TV no suporte e o colchão no chão; as cenas do teto caído, da última rodada e do mercado saqueado, de longe e de perto (`/dd decoracao ir AMBIENTE` e `/dd decoracao cena`) ([[14-a-decoracao]]) |
 | d3-conserto.txt | o CONSERTO DA ONDA 1 da decoração parte 3 (25/10/2026), num mundo NOVO (teste_d3_conserto; repetida: teste_d3_conserto_b, _c): as 5 fotos que falharam em 18/10/2026, refeitas com as buscas novas (a seção "O conserto da onda 1"): o metrô com os miúdos da decoração de fora, o aeroporto por dentro num terminal só (o saguão com o check-in, os assentos e o carrinho de bebê, a espera com a TV, a restituição, a esteira de perto e de cima), o carro partido, a mina grande e as quatro minas de cima com os arranjos diferentes (o pedido do dono de 25/10/2026); 20 fotos, 8,3 min de esperas, 7 lugares longe ([[20-a-mineradora]], [[12-os-aeroportos]], [[14-a-decoracao]]) |
+| d3-2b.txt | a decoração parte 3, a onda 2, a frente 2B, AS BASES POR FORA (30/10/2026), num mundo NOVO (teste_d3_2b; repetida: teste_d3_2b_b, _c): a vitrine dos fios (a base 7) e a dos blocos (todas as formas), o posto e o bloqueio da metrópole das rodadas, as antenas (o mastro, o caído, a sala de rádio, a parabólica, o radar), a casamata e o pátio com a rede, os bloqueios com os ouriços, o rompido e o desmontado, as barracas grandes (a inteira por dentro e as arriadas), o acampamento desmontado e as quedas do helicóptero, cada lugar longe pelo ponto que o jogo achou (a seção "A frente 2B"); 42 fotos, 7,8 min de esperas ([[16-as-bases-militares]], [[18-a-energia]], [[09-os-carros]]) |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -208,6 +209,62 @@ espelham com a planta (`DesenhosDaMineradora.guarita`, `cancela` e `oficina`, co
 `PlantaDaMineradoraTest.aPortaDaGuaritaEOPortaoDaOficinaDaoParaDentro` confere, no mundo, as 76 guaritas e as 17 oficinas (com o desenho
 de antes, falha na primeira espelhada). A digital das minas `0xEE6A0C9F8C5FB70C` → `0x8BD07C2EB8FDD62D`; na regra de antes, a de antes
 exata. E a regra de antes não lê nem guarda a planta do `MineradorasDoMundo` (a guardada valia para o teste que viesse depois).
+
+### A frente 2B da decoração parte 3 (30/10/2026): o /dd campanha, as vitrines e o roteiro d3-2b
+As bases por fora ([[16-as-bases-militares]]; a base 7 dos fios em [[18-a-energia]]). Os comandos (proposta do agente):
+- `/dd campanha ir CENA INDICE VISTA DIST ALT` (o `IrNaCampanha`): a câmera a DIST da INDICE-ésima coisa mais perto e ALT acima dela, com
+  a VISTA de sempre (lado, outro_lado, frente, tras, diagonal, diagonal_tras, cima). As CENAS: os marcos das bases (`mastro`,
+  `mastro_partido`, `mastro_caido`, `sala_de_radio`, `parabolica`, `parabolica_rachada`, `radar`, `radar_tombado`, `barraca_grande`,
+  `barraca_hospital`, `barraca_comando`, `barraca_dormitorio`, `barraca_arriada`, `barraca_rasgada`, `acampamento_desmontado`,
+  `ninho_com_rede`, `casamata_com_rede`, `ouricos_da_portaria`, `rede_no_patio` e `barraca_inteira`, a barraca grande sem o marco da
+  arriada nem o da rasgada), os dos bloqueios (`rompido`, `ouricos`,
+  `rede_no_bloqueio`, `gerador_no_bloqueio`, `desmontado_no_bloqueio`: a lona dobrada do acampamento) e as quedas (`queda`,
+  `queda_de_lado`, `queda_capotado`, `queda_de_nariz`, `queda_com_rede`). A busca é da conta (não espera o chão) e alarga: 4.000, 16.000,
+  32.000 e 64.000 blocos.
+- `/dd campanha contar RAIO`: quantas de cada cena a até RAIO (até 64.000) e os candidatos recusados das quedas, no chat e no log.
+- `/dd campanha vitrine` (o `VitrineDaCampanha`): o tablado de concreto com as 5 linhas de TODAS as formas dos blocos militares da 2B, de
+  frente para o norte, a partir de quem chama (a linha L em z + 6 + 6 L, a 1ª peça em x + 2; a coluna de quem chama fica livre).
+- `/dd fios vitrine` (o `VitrineDosFios`): o tablado de 44 × 18 para o leste com a base 7 (as fitas nos cones e nos cavaletes, a partida e a
+  desbotada, a fita do poste à porta e o X na porta, os enfeites no vão, o cabo do gerador no chão até a lona, o mastro com os estais).
+  As duas vitrines se fotografam com o `/dd ir X Z 2 0 0` de volta à coluna de quem chamou e o `tp @s ~dx ~dy ~dz yaw pitch` relativo.
+
+**No JOGO não são as bases da conta** (a lição das duas rodadas de 30/10/2026): o sítio e o porte de cada base medem o chão de verdade, e
+o `CampanhaNasBuscasTest` usa o chão de relevo dos testes (o sal do jogo, o Rodovias inteiro, a semente 20261003). Algumas coisas caem no
+mesmo lugar (o radar, os ouriços, o rompido, o acampamento desmontado da base aérea); outras não (o posto da metrópole das rodadas fica a
+~260 de onde a conta o põe; a metrópole (-2385, -8151) tem a base aérea na conta e o POSTO no jogo). E a busca que varre longe é lenta no
+jogo: a 1ª varredura de 64.000 levou 6,5 min (as plantas das bases no chão de verdade); a câmera fotografou antes. O que o jogo achou a
+partir da metrópole das rodadas (-2720, -4573) na 1ª rodada (o log `saida_d3-2b.log`, o mundo teste_d3_2b):
+
+| cena | onde, no jogo | a distância |
+|---|---|---|
+| `mastro`, `ninho_com_rede`, `ouricos_da_portaria` | o posto da metrópole (-2720, -4573): (-3373, -4565), (-3405, -4618), (-3355, -4588) | 654, 687, 636 |
+| `rede_no_bloqueio`, `gerador_no_bloqueio` | o bloqueio do acesso desse posto: (-3345, -4671), (-3344, -4672) | 633 |
+| `mastro_caido`, `casamata_com_rede` | o posto da metrópole (-2385, -8151): (-1684, -8352), (-1665, -8396) | 3.919, 3.966 |
+| `ouricos` | o bloqueio da entrada da metrópole (4295, -5063): (4625, -4641) | 7.346 |
+| `rompido` | o bloqueio da entrada da metrópole (-10334, -19337): (-10564, -18727) | 16.183 |
+| `radar` | a base aérea da metrópole (14133, -1311): (13481, -974) | 16.596 |
+| `desmontado_no_bloqueio` | o bloqueio da entrada da metrópole (3993, -26519): (3500, -26745) | 23.029 |
+| `queda` (de nariz, o sulco de 17, o rádio largado) | (22814, -4294), a ~150 da base aérea da metrópole (23716, -4111) | 25.536 |
+| `sala_de_radio`, `parabolica` | essa base aérea: (22862, -4173), (22962, -4232) | 25.585, 25.685 |
+| `queda_com_rede` (o sulco de 11) | (-26825, 7429) | 26.928 |
+| `barraca_dormitorio` (arriada) | o posto da metrópole (-20496, 38189): (-20672, 37445) | 45.692 |
+| `rede_no_patio` | o posto da metrópole (3668, 40437): (4316, 40904) | 46.019 |
+| `acampamento_desmontado` | a base aérea da metrópole (8676, 45298): (8002, 45221) | 50.935 |
+| `barraca_comando` (arriada) | o batalhão da metrópole (-29726, 44839): (-30333, 45053) | 56.791 |
+| `barraca_inteira` (a de comando, de pé; a 2ª rodada) | o posto da metrópole (-60136, -10260): (-60320, -9593) | 57.818 |
+| `barraca_hospital`, `queda_capotado` (e o `mastro_partido`, a `queda_de_lado`) | nenhum a até 64.000 no jogo | — |
+
+No jogo, a até 16.000 da metrópole das rodadas (o `/dd campanha contar 16000` da 1ª rodada): 2 mastros e 1 caído, 2 ninhos e 3 casamatas
+com a rede, os ouriços em 2 portarias e 3 bloqueios, a rede em 4 bloqueios, o gerador em 2; nenhuma base aérea, nenhuma barraca grande.
+Na conta, o `CampanhaNasBuscasTest` imprime a mais perto de cada cena e a contagem a até 64.000 (34 bases e 110 bloqueios: o doc 16).
+
+**O roteiro d3-2b** (o `CampanhaNasBuscasTest.oRoteiroAchaCadaAlvo` o segue passo a passo: cada `campanha ir` acha uma coisa da cena a
+partir de onde a câmera está; as fotos não se repetem; as esperas cabem com folga nos 20 min da rodada): as duas vitrines em (-1200, -4660)
+e (-1200, -4560), longe da cidade, com o ar em volta limpo; as cenas do posto e do bloqueio da metrópole das rodadas a partir dela (o tp);
+cada lugar longe pelo `/dd ir` no ponto que o JOGO achou (a tabela acima), de onde a busca acha o alvo a até 4.000 (a `barraca_inteira`
+também: na 2ª rodada, a varredura a partir da metrópole levou 6 min). 42 fotos, 7,8 min de esperas. As barracas por dentro,
+no espectador com a visão noturna. As rodadas: teste_d3_2b (a 1ª: as buscas da metrópole, as vitrines no buraco do morro), teste_d3_2b_b (a
+2ª: os pontos do jogo, os consertos da 1ª), teste_d3_2b_c (a 3ª: os ouriços do bloqueio de cima e as vitrines sem o graveto solto).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

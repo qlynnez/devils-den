@@ -1,10 +1,102 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
-atualizado: 17/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt
+atualizado: 30/10/2026
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt
 ---
 
 # As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 16/10/2026; as correções do chão, 17/10/2026)
+
+## A decoração parte 3, a frente 2B: as bases por fora (30/10/2026)
+
+O pedido do dono é o da decoração parte 3 (`docs/design/estudos/decoracao3/LEIA.md`; a lista em `docs/design/estudos/decoracao3/lista.md`, 3.3;
+as fichas MI 4, 6, 11, 13 a 18, 29 a 33 e 40 em `docs/design/estudos/decoracao3/ideias-militar.md`). Tudo daqui é **proposta do agente**; a
+palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SAL`, os canais 2200 a 2249; nas obras, a semente pela posição,
+`Campanha.sorteio`) e vem DEPOIS de tudo: os sorteios de antes não andam.
+
+- **O acampamento** (o `Acampamento.desenhar` chama a `Campanha.noAcampamento` no fim; o dos bloqueios e o das bases): o ACAMPAMENTO
+  DESMONTADO (a cena rara, 12%: a primeira barraca só nas varas, a cumeeira deitada e a lona dobrada no chão; a outra arriada ou de pé, nunca
+  as duas iguais; os catres dobrados de pé ou sem a lona; a mesa fechada ou tombada; as caixas empilhadas para embarcar e os galões em fila);
+  a BARRACA ARRIADA fora da cena (a lona caída por cima dos catres e do chão: 6% mais 10% do estrago); nas barracas de pé, os COTURNOS e o
+  EQUIPAMENTO (1 em 3 cada); as CAIXAS abertas, com a tampa no chão, arrombadas e desmanchadas (na base, a aberta a mais comum; no bloqueio,
+  a fechada); o GERADOR de campanha (40% na base, 20% no bloqueio; o saqueado em metade, o amarelo de obra em 30%; o sem cabo com o CABO NO
+  CHÃO até a barraca: o nó dos fios, a base 7); no NINHO, a REDE DE CAMUFLAGEM no teto (30%: duas varas no fundo aberto, a rede deitada nos
+  sacos, às vezes rasgada), os sacos da fiada de cima baixos, rasgados ou murchos, o saco solto, os CUNHETES, o RÁDIO ou o telefone e o
+  capacete. **Medido** (`CampanhaTest`, 2.000 acampamentos): o desmontado em 12,5% (λ ≈ 0,06 por caminhada de 10 km), a arriada fora da
+  cena em 10,8%, a rede em 38% dos ninhos, o gerador em 30% (134 cabos no chão); as caixas na base {fechada 828, aberta 988, a tampa no chão
+  123, arrombada 367, desmanchada 122}, no bloqueio {1.891, 827, 176, 227, 102}.
+- **A base** (o `DesenhosDaBase.frente2B`, no fim, antes do suporte; cada parte nova no FIM da lista das partes e longe do retângulo das de
+  antes): as **ANTENAS** (`Antenas`, ◆): o MASTRO de treliça de 16 a 21 de alto (a ficha pedia 18 a 26; a obra da base tem 24 de altura)
+  com o dipolo no alto e os 3 ESTAIS em dois níveis até as ÂNCORAS de concreto (a 8; na base apertada, a 6 ou a 5; os estais são fios da base
+  7, guardados na âncora), a CASINHA da sala de rádio ao pé (8 × 6, a parede do fundo cega, com o MAPA DE OPERAÇÕES em 60% e às vezes o
+  gerador debaixo da janela; a parte `sala_de_radio`, que a decoração mobília como a SALA_DE_RADIO), o PARTIDO (a metade de cima deitada ao
+  lado, os estais de baixo frouxos e os de cima no chão) e o CAÍDO (deitado, os estais no chão); a PARABÓLICA no batalhão e na base aérea (o
+  prato de chapa em degraus no pedestal de concreto, o braço do alimentador; a rachada sem um gomo, o pedaço no chão); o RADAR na base
+  aérea (a grade curva no pedestal em cima da casinha de concreto; o tombado no chão). A **BARRACA GRANDE** (`BarracaGrande`, ◆): 6 × 8 a
+  10, as paredes de lona de 2, o teto até a cumeeira a 4 do chão (o jogador anda de pé dentro), as varas a cada 3, a aba enrolada em cima da
+  entrada; o HOSPITAL (a cruz vermelha no quadrado branco nas duas águas, os catres em duas fileiras), o COMANDO (as mesas emendadas, o
+  rádio, o mapa no cavalete, o gerador do lado de fora com o cabo até a porta) e o DORMITÓRIO (os catres, os coturnos, as mochilas); a
+  arriada (as pontas de pé, o meio caído) e a rasgada. As CASAMATAS levam o mesmo do ninho; os sacos das GUARITAS e da chicana, a forma nova
+  (só o extra: a decoração lê o material); os OURIÇOS na frente da portaria, fora da cerca (40%); a REDE sobre 1 ou 2 vagas vazias do pátio
+  (30%). **Medido** (240 desenhos de cada porte): o mastro em 61% dos postos, 52% dos batalhões e 66% das bases aéreas (a base cheia às
+  vezes não tem o lugar; 3.096 estais em 429 mastros, todos presos numa âncora que a obra entrega); a parabólica em 47% dos batalhões e 48%
+  das aéreas; o radar em 79% das aéreas; a barraca grande em 13% dos postos, 36% dos batalhões e 38% das aéreas (cada vocação ~1/3); nos
+  720 desenhos, 369 mastros inteiros, 33 partidos e 27 caídos. **No mundo** (a semente 20261003, as 34 bases a até 64.000 da metrópole das
+  rodadas, o `CampanhaNasBuscasTest`, 30/10/2026): o mastro em 23 (68%: 22 inteiros, 1 caído, nenhum partido), a sala de rádio em 13, a
+  parabólica em 8 (1 rachada), o radar em 11 (2 tombados), a barraca grande em 7 (comando 4, dormitório 2, hospital 1; 1 arriada, 2
+  rasgadas), o acampamento desmontado em 4, os ouriços da portaria em 12 (35%), a rede no pátio em 8 (24%). A carta do mapa emendada é de 2
+  pedaços (a de 3 punha no meio o mapa da borda dos 4 lados: a emenda aparecia; o sorteio ficou, a sequência não muda), um desenho só de
+  32 × 16 cortado no meio, com a ponta ESQUERDA no u maior (o mapa olha para −v: quem olha para ele tem o +u à esquerda; a 1ª rodada de
+  fotos mostrou as pontas trocadas e o mesmo desenho duas vezes). Na barraca ARRIADA, o que ficava de pé dentro (a mesa, o rádio, o mapa no
+  cavalete, a caixa, os cunhetes) fica debaixo da lona, como o catre (a arriada sobre; a foto mostrou as mesas de pé em cima da lona).
+- **No jogo** (as rodadas de 30/10/2026, [[05-ferramentas-de-teste]]): as bases do jogo não são as da conta (o sítio e o porte medem o
+  chão de verdade; o teste mede o chão de relevo). A até 16.000 da metrópole das rodadas, no jogo, só postos: 3 mastros (1 caído), as redes
+  nos ninhos, nas casamatas e nos bloqueios, os ouriços; a base aérea mais perto com a sala de rádio e a parabólica fica a ~25.600, e a
+  barraca grande inteira mais perto, a ~57.800 (as duas mais perto eram arriadas). A barraca hospital, o mastro partido e as quedas de lado e
+  capotada não estão a até 64.000 no jogo (raros: na conta, 1 hospital, 0 partido, 0 de lado e 1 capotada no círculo).
+- **O bloqueio** (a `Campanha.noBloqueio`, depois do acampamento: o lugar dele não muda; cada coisa com o sorteio dela): os OURIÇOS e os
+  dentes de concreto em fila torta entre a concertina e as barreiras (de pé, tombado, enterrado, o dente, o dente partido), a forma dos
+  sacos da fiada de cima, a REDE em cima da parede de um ninho (só no saco que é a única peça da coluna: o holofote não segura a rede), os
+  CUNHETES, o RÁDIO e o capacete atrás da parede, o GERADOR na ponta. Toda peça nova fica dentro da CAIXA de antes (a das peças e dos
+  veículos; a caixa lida pelos presídios, pela rede da rodovia, pelas subestações, pelos aterros e pelas minas não muda) e fora da rampa e do
+  acampamento. O **BLOQUEIO ROMPIDO** (a `Campanha.romper`; no máximo um por metrópole, nas entradas): a concertina cortada e os rolos
+  achatados nos acostamentos (a `concertina_cortada`), uma barreira TOMBADA no meio da pista (a `barreira_tombada`) e outra girada fora da
+  chicana, os ouriços arrastados para o acostamento, o primeiro carro da fila BATIDO na barreira (o Carros: o amassado da frente e a porta
+  aberta), o caminhão militar na DIAGONAL e a FILA DO OUTRO LADO (1 ou 2 carros depois dos militares, só onde a caixa de antes os cobre; as
+  reservas da Frota iguais). **Medido** (os mundos 11 e 22): os ouriços em 64% dos 164 bloqueios (470), a rede em ~28% dos ninhos, 18
+  rompidos em 129 bloqueios das entradas (14%; λ ≈ 0,03 por caminhada), o carro batido em todos e a fila do outro lado em 11. **No mundo**
+  (a semente 20261003, os 110 bloqueios militares a até 64.000): os ouriços em 64 (58%), a rede em 57 (52%: o ninho com a rede, 30% de
+  cada), o gerador em 18 (16%), o acampamento desmontado em 14 (13%), 20 rompidos (18%).
+- **A QUEDA DO HELICÓPTERO** (`QuedasDeHelicoptero`, o NÍVEL 8 da ordem de leitura: lê todos os sítios de antes e nenhum de antes a lê;
+  guardada no `Rodovias.sitioDaVariacao`): 1 em ~6 bases (a semente da base), no ermo a 180 a 360 do núcleo, a 40 ou mais de toda rodovia e
+  a até 160 de uma, longe das cidades, dos trilhos, dos núcleos e dos acessos das bases e de todo sítio; o ASSENTO aplainado (a mediana do
+  chão cru, a volta em smoothstep), o SULCO de 10 a 18 atrás (o fundo revirado, a terra jogada), o chão queimado (estático), o JEITO (de
+  lado, capotado, de nariz contra o espinho de rocha que o sítio põe, e, perto do bloqueio da base, com a rede caída ao lado) e o rádio
+  largado em 30%. O helicóptero é o `NaBase.daQueda` (o Militares.montar no grau 2, sem o rotor, a cauda partida). O terreno reservado não
+  deixa a cratera e o espinho da Terra no sítio. **Medido:** 2 quedas nas 35 bases dos mundos 11 e 22; no mundo da semente 20261003, 3
+  quedas nas 34 bases a até 64.000 (9%: de nariz, capotada e com a rede; nenhuma de lado): 4 bases sorteadas, 3 acharam o sítio (os
+  candidatos recusados, o `QuedasDeHelicoptero.MOTIVOS`: 6 perto de um sítio ou bloqueio, 5 longe demais da rodovia, 2 em cima dela, 2
+  perto de um sítio de depois, 1 no chão torto); λ ≈ 0,001 por caminhada de 10 km: a raríssima da ficha. A mais perto da metrópole das rodadas está a ~27.100, no [[05-ferramentas-de-teste]] (o
+  `CampanhaNasBuscasTest`).
+- **As formas e os blocos** (`BlocosMilitares`; o desenho no `lab/militar_2b.py`, chamado pelo `lab/gera_militar.py`): a `PecaComForma` (a
+  FACING e a FORMA de 0 a 7; a 0 é a de antes) na caixa militar, nos sacos, no catre e na mesa; as formas novas da `Lona` no fim do enum (a
+  cruz, a dobrada, a arriada, a arriada sobre o catre); os blocos novos `ourico`, `rede_de_camuflagem` (verde e areia), `mapa_de_operacoes`
+  (sem letra nem número: a parede, a carta emendada, o rasgado, o arrancado, o cavalete, o caído, a planta da cava), `gerador_de_campanha`,
+  `coturnos` (o 1º do módulo do calçado, `lab/calcado.py`), `equipamento_de_soldado` (a mochila de campanha é o 1º desenho da mochila,
+  `lab/mochila.py`), `radio_de_campanha`, `cunhetes_vazios`, `concertina_cortada`, `barreira_tombada`, `mastro_de_trelica` e, nos blocos da
+  energia, a `ancora_do_estai` e o `no_dos_fios` (a base 7, [[18-a-energia]]). Os materiais novos no fim do `Material` (o extra é a forma);
+  os fios da obra (`Obra.FioNaObra`, gravados no BE pelo `ObrasDaBase.prenderFios`). Os miúdos ficam prontos para a decoração emprestar por
+  dentro (a 2S: o alojamento, o paiol, a guarita). Todas as formas, lado a lado, na vitrine `/dd campanha vitrine` (o
+  `VitrineDaCampanha` do devilsden_dev; as fotos do roteiro `d3-2b.txt`, [[05-ferramentas-de-teste]]).
+- **As provas** (as digitais de antes tiradas no main, 15810e67, antes de mexer): na REGRA DE ANTES (`Campanha.naRegraDeAntes`, um
+  ThreadLocal, num mundo novo), os desenhos das bases (`0xF5DF4DB569C1C83AL`), os acampamentos dos bloqueios (`0xCCC76E41A9A4360BL`), os sacos
+  (`0x7D9FFDD38492E18DL`), os bloqueios sem o acampamento (`0xA5082F9B4550BC59L`), os veículos das bases e dos bloqueios no Carros e os
+  interiores das bases na decoração saem EXATOS (`DigitaisMilitaresTest`, `DigitalDosMilitaresTest`, `DigitalDosInterioresDaBaseTest`). Com a
+  frente: os desenhos `0xFCAA7D084603B33AL`, os acampamentos `0xEE5214D62E345597L`, os sacos `0x63C76F2A6E8AC4A8L`, os bloqueios
+  `0x41788F012BC87DA5L` (a `DIGITAL_DOS_BLOQUEIOS` do `BloqueiosMilitaresTest`). O LIMITE: nos 180 desenhos, 18.766 colunas mudaram, todas nas
+  partes que a frente põe ou mexe (as partes de antes iguais e na mesma ordem, os veículos iguais); nos 164 bloqueios, a caixa, as reservas e o
+  lugar e o nível do acampamento iguais em todos, e o que não rompeu tem as peças e os veículos de antes; no Carros, os veículos das bases
+  iguais e só os dos 24 rompidos mudam (o `RodoviasDeAntesTest`, a Frota, igual); na decoração, os cômodos e os móveis de antes iguais, um a
+  um, e 34 salas de rádio novas (300 móveis).
 
 ## As correções do chão (a atualização de variação, frente 1C, 17/10/2026)
 

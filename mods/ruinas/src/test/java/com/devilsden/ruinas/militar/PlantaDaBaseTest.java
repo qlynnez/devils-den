@@ -124,6 +124,11 @@ class PlantaDaBaseTest {
 							p + " " + k + ": " + a + " fora da cerca de dentro");
 					for (int j = i + 1; j < l.size(); j++) {
 						DesenhosDaBase.Parte b = l.get(j);
+						// a sala de rádio (a casinha ao pé do mastro, a frente 2B, 30/10/2026) fica dentro do retângulo das antenas de propósito
+						if (a.nome().equals("antenas") && b.nome().equals("sala_de_radio")) {
+							assertTrue(b.u0() >= a.u0() && b.u1() <= a.u1() && b.v0() >= a.v0() && b.v1() <= a.v1(), "a sala de rádio fora das antenas");
+							continue;
+						}
 						boolean encosta = a.u0() <= b.u1() && b.u0() <= a.u1() && a.v0() <= b.v1() && b.v0() <= a.v1();
 						assertFalse(encosta, p + " " + k + ": " + a + " sobre " + b);
 					}

@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "c": "devilsden_ruinas:block/capacete_piloto",
+    "v": "devilsden_ruinas:block/viseira",
+    "cabo": "devilsden_ruinas:block/plastico_preto",
+    "particle": "devilsden_ruinas:block/capacete_piloto"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c"
+        },
+        "south": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c"
+        },
+        "west": {
+          "texture": "#c"
+        },
+        "up": {
+          "texture": "#c"
+        },
+        "down": {
+          "texture": "#c"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        3.4
+      ],
+      "to": [
+        11,
+        5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#v"
+        },
+        "south": {
+          "texture": "#v"
+        },
+        "east": {
+          "texture": "#v"
+        },
+        "west": {
+          "texture": "#v"
+        },
+        "up": {
+          "texture": "#v"
+        },
+        "down": {
+          "texture": "#v"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0,
+        0.5
+      ],
+      "to": [
+        8.5,
+        0.6,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cabo"
+        }
+      }
+    }
+  ]
+}

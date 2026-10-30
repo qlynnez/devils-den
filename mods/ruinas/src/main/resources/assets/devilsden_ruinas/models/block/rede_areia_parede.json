@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rede": "devilsden_ruinas:block/rede_areia",
+    "particle": "devilsden_ruinas:block/rede_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rede"
+        },
+        "south": {
+          "texture": "#rede"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mapa": "devilsden_ruinas:block/mapa_rasgado",
+    "particle": "devilsden_ruinas:block/mapa_rasgado"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        15
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#mapa"
+        },
+        "west": {
+          "texture": "#mapa"
+        },
+        "up": {
+          "texture": "#mapa"
+        },
+        "down": {
+          "texture": "#mapa"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        14.6
+      ],
+      "to": [
+        16,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa"
+        },
+        "south": {
+          "texture": "#mapa"
+        }
+      },
+      "rotation": {
+        "origin": [
+          14,
+          2,
+          15
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    }
+  ]
+}

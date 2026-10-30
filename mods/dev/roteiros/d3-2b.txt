@@ -1,0 +1,311 @@
+# A FRENTE 2B DA ONDA 2 DA DECORAÇÃO PARTE 3: AS BASES POR FORA (30/10/2026; a lista em docs/design/estudos/decoracao3/lista.md, §3.3, as
+# 16 linhas da 2B; o estado em docs/design/estudos/decoracao3/LEIA.md; como funciona: docs/arquitetura/16-as-bases-militares.md, 18-a-
+# energia.md, 09-os-carros.md e 05-ferramentas-de-teste.md). Tudo PROPOSTA do agente. As fotos são do integrador.
+# MUNDO NOVO (a semente 20261003): o que a frente pôs só nasce em chunk novo; a foto só prova se o log diz "[roteiro] criando o mundo".
+# A 1ª rodada (teste_d3_2b, 30/10/2026) mostrou que as bases NO JOGO não são as da conta do teste (o sítio e o porte medem o chão de
+# verdade, e o teste usa o chão de relevo): a busca a partir da metrópole das rodadas andou até 64.000 (6 min só para varrer as bases) e
+# as fotos de lugar novo saíram antes do chão. Desde a 2ª (teste_d3_2b_b), cada lugar vem pelo "/dd ir" no ponto que o JOGO achou na 1ª
+# rodada (o log saida_d3-2b.log, no doc 05), e a busca de lá acha o alvo a até 4.000. O CampanhaNasBuscasTest (dev) segue este roteiro
+# passo a passo na conta da semente e prova que cada "/dd campanha ir" acha uma coisa da cena a partir de onde a câmera está. Na 3ª
+# (teste_d3_2b_c): os ouriços do bloqueio vistos de cima (na 2ª, o teto de um veículo tapava a diagonal) e as vitrines sem o graveto solto
+# (o arbusto seco que perdia o chão quebrava e largava o item).
+# Os lugares: 1. as duas vitrines, longe da cidade, com o ar em volta limpo: a dos fios em (-1200, -4660) (a base 7: /dd fios vitrine) e a
+# dos blocos em (-1200, -4560) (todas as formas: /dd campanha vitrine); 2. o posto e o bloqueio militar da metrópole das rodadas (o
+# mastro, o ninho com a rede, os ouriços da portaria, a rede e o gerador do bloqueio); 3. o posto da metrópole (-2385, -8151) (o mastro
+# caído, a casamata com a rede); 4. a base aérea da metrópole (23716, -4111) (a sala de rádio, a parabólica e, a ~150 dela, a queda do
+# helicóptero de nariz); 5. o radar da base aérea da metrópole (14133, -1311); 6. a rede no pátio do posto da metrópole (3668, 40437);
+# 7. os ouriços do bloqueio da entrada da metrópole (4295, -5063); 8. o bloqueio rompido da metrópole (-10334, -19337); 9. o acampamento
+# desmontado de um bloqueio da metrópole (3993, -26519); 10. a barraca dormitório ARRIADA do posto da metrópole (-20496, 38189); 11. a
+# barraca de comando ARRIADA do batalhão da metrópole (-29726, 44839), por fora e por dentro; 12. o acampamento desmontado da base aérea
+# da metrópole (8676, 45298); 13. a queda com a rede (-26825, 7429); 14. a barraca de comando INTEIRA do posto da metrópole (-60136,
+# -10260), por fora e por dentro (a busca nova barraca_inteira; a 2ª rodada a achou a 57.818 da metrópole das rodadas, em 6 min de
+# varredura: daí o dd ir). Não estão a até 64.000 no jogo: o mastro partido, a barraca hospital, a queda de lado e a capotada (doc 16).
+# O que olhar:
+# - OS FIOS: a fita zebrada amarela esticada entre os cones, a vermelha frouxa entre os cavaletes, a partida caída do cone que falta com a
+#   ponta solta no chão (a queda curta), a desbotada; a fita do poste até a porta e o X na porta de ferro; os enfeites no vão (a pipa com a
+#   linha até o chão, o tênis pelos cadarços, a sacola, a armação de pipa); o cabo do gerador deitado no chão até a lona; o estai do
+#   mastro de treliça até a âncora (um esticado, um frouxo);
+# - OS BLOCOS (todas as formas, de frente; quem olha para o sul tem o leste à esquerda: cada linha corre da direita para a esquerda): os
+#   sacos (a parede, a baixa, a rasgada com a areia, o solto, o murcho), a caixa (a fechada, a aberta com a palha, a tampa no chão, a
+#   arrombada, a desmanchada), o catre e a mesa (os de antes, o dobrado, o tombado), o ouriço e o dente, o gerador apagado (8), a
+#   concertina cortada, a barreira tombada, a âncora e o mastro deitado, o rádio e o telefone, os cunhetes vazios, as lonas (a cruz
+#   vermelha no quadrado branco, a dobrada, a arriada, a arriada sobre), os coturnos (8), o equipamento (a mochila, o saco, os capacetes),
+#   a rede (a verde e a areia: a esticada, a rasgada, a de parede, a caída) e o mapa sem letra nem número (a parede, a carta de 2 num
+#   desenho só, o rasgado, o arrancado, o cavalete, o caído, a planta da cava);
+# - NA BASE: o mastro estaiado com os estais nas âncoras e a casinha da sala de rádio, o caído no chão; a parabólica e o radar; a rede
+#   sobre o ninho e a casamata; os ouriços na frente da portaria; a rede sobre a vaga vazia do pátio; a barraca grande de pé e a arriada
+#   (as pontas de pé, a lona caída por cima de tudo: nada de pé em cima dela);
+# - NOS BLOQUEIOS: a rede, o gerador, os ouriços; o rompido (a concertina cortada no acostamento, a barreira tombada e a girada, os
+#   ouriços arrastados, o carro civil batido de frente, o caminhão girado, a fila do outro lado); o acampamento desmontado (a lona
+#   dobrada, as varas no chão);
+# - A QUEDA: o helicóptero no fim do sulco de terra revirada e queimada, sem rotor (ou o torto), a cauda partida; o de nariz contra o
+#   espinho de rocha, o com a rede caída ao lado; o rádio largado.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". A barraca por dentro: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2b_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1a. a vitrine dos fios (-1200, -4660): a base 7
+comando dd ir -1200 -4660 2 0 0
+sincronizar 8000
+esperar 400
+comando dd fios vitrine
+sincronizar 6000
+esperar 100
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~20.5 ~14 ~-16.5 0 32
+sincronizar 2000
+esperar 100
+foto d3b_fios_vitrine
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~-3.5 ~2.5 ~-4.5 -38 26
+sincronizar 2000
+esperar 60
+foto d3b_fios_fitas
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~9.5 ~0.5 ~4 -122 29
+sincronizar 2000
+esperar 60
+foto d3b_fios_porta
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~26 ~2 ~-6.5 0 6
+sincronizar 2000
+esperar 60
+foto d3b_fios_enfeites
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~36.5 ~5 ~-7.5 0 27
+sincronizar 2000
+esperar 60
+foto d3b_fios_cabo_e_estai
+# ------------------------------------------------------------------- 1b. a vitrine dos blocos (-1200, -4560): todas as formas
+comando dd ir -1200 -4560 2 0 0
+sincronizar 4000
+esperar 200
+comando dd campanha vitrine
+sincronizar 6000
+esperar 100
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~20 ~18 ~-14.5 0 33
+sincronizar 2000
+esperar 100
+foto d3b_blocos_vitrine
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~6 ~-0.5 ~1 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_sacos
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~16 ~-0.5 ~1 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_caixas
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~27 ~-0.5 ~1 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_catre_e_mesa
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~6 ~-0.5 ~7 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_ouricos
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~19 ~-0.5 ~6 0 24
+sincronizar 2000
+esperar 60
+foto d3b_blocos_geradores
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~31 ~-0.5 ~7 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_rompido_e_mastro
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~7 ~-0.5 ~13 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_radios
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~18 ~-0.5 ~13 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_cunhetes
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~31 ~-0.5 ~12 0 24
+sincronizar 2000
+esperar 60
+foto d3b_blocos_lonas
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~9 ~-0.5 ~18 0 24
+sincronizar 2000
+esperar 60
+foto d3b_blocos_coturnos
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~23 ~-0.5 ~19 0 28
+sincronizar 2000
+esperar 60
+foto d3b_blocos_equipamento
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~9 ~-0.5 ~24 0 24
+sincronizar 2000
+esperar 60
+foto d3b_blocos_redes
+comando dd ir -1200 -4560 2 0 0
+comando tp @s ~24.5 ~-0.5 ~24 0 24
+sincronizar 2000
+esperar 60
+foto d3b_blocos_mapas
+# ------------------------------------------------------------------- 2. o posto e o bloqueio militar da metrópole das rodadas (da metrópole)
+comando tp @s -2720 200 -4573
+comando dd campanha ir mastro 0 diagonal 20 2
+sincronizar 2400
+esperar 300
+foto d3b_posto_mastro
+comando tp @s -2720 200 -4573
+comando dd campanha ir ninho_com_rede 0 diagonal 7 3
+sincronizar 2400
+esperar 100
+foto d3b_posto_ninho_com_rede
+comando tp @s -2720 200 -4573
+comando dd campanha ir ouricos_da_portaria 0 diagonal 9 3
+sincronizar 2400
+esperar 100
+foto d3b_posto_ouricos
+comando tp @s -2720 200 -4573
+comando dd campanha ir rede_no_bloqueio 0 diagonal 8 3
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_rede
+comando tp @s -2720 200 -4573
+comando dd campanha ir gerador_no_bloqueio 0 diagonal 4 2
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_gerador
+# ------------------------------------------------------------------- 3. o posto da metrópole (-2385, -8151): o mastro caído e a casamata com a rede
+comando dd ir -1680 -8370 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir mastro_caido 0 diagonal 12 12
+sincronizar 2400
+esperar 100
+foto d3b_mastro_caido
+comando dd campanha ir casamata_com_rede 0 diagonal 8 3
+sincronizar 2400
+esperar 100
+foto d3b_casamata_com_rede
+# ------------------------------------------------------------------- 4. a base aérea da metrópole (23716, -4111): a sala de rádio, a parabólica e a queda de nariz
+comando dd ir 22880 -4220 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir sala_de_radio 0 diagonal 9 3
+sincronizar 2400
+esperar 100
+foto d3b_sala_de_radio
+comando dd campanha ir parabolica 0 diagonal 8 4
+sincronizar 2400
+esperar 100
+foto d3b_parabolica
+comando dd campanha ir queda 0 diagonal 14 5
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz
+comando dd campanha ir queda 0 cima 0 32
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz_cima
+# ------------------------------------------------------------------- 5. o radar da base aérea da metrópole (14133, -1311)
+comando dd ir 13481 -974 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir radar 0 diagonal 10 5
+sincronizar 2400
+esperar 100
+foto d3b_radar
+# ------------------------------------------------------------------- 6. a rede no pátio do posto da metrópole (3668, 40437)
+comando dd ir 4316 40904 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir rede_no_patio 0 diagonal 10 5
+sincronizar 2400
+esperar 100
+foto d3b_rede_no_patio
+# ------------------------------------------------------------------- 7. os ouriços do bloqueio da entrada da metrópole (4295, -5063)
+comando dd ir 4625 -4641 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir ouricos 0 cima 0 14
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_ouricos
+# ------------------------------------------------------------------- 8. o bloqueio rompido da metrópole (-10334, -19337)
+comando dd ir -10564 -18727 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir rompido 0 diagonal 24 10
+sincronizar 2400
+esperar 100
+foto d3b_rompido
+comando dd campanha ir rompido 0 cima 0 36
+sincronizar 2400
+esperar 100
+foto d3b_rompido_cima
+# ------------------------------------------------------------------- 9. o acampamento desmontado de um bloqueio da metrópole (3993, -26519)
+comando dd ir 3500 -26745 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir desmontado_no_bloqueio 0 diagonal 7 3
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_desmontado
+# ------------------------------------------------------------------- 10. a barraca dormitório arriada do posto da metrópole (-20496, 38189)
+comando dd ir -20672 37445 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir barraca_dormitorio 0 diagonal 12 5
+sincronizar 2400
+esperar 100
+foto d3b_barraca_dormitorio_arriada
+# ------------------------------------------------------------------- 11. a barraca de comando arriada do batalhão da metrópole (-29726, 44839)
+comando dd ir -30333 45053 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir barraca_comando 0 diagonal 12 5
+sincronizar 2400
+esperar 100
+foto d3b_barraca_comando_arriada
+# ------------------------------------------------------------------- 12. o acampamento desmontado da base aérea da metrópole (8676, 45298)
+comando dd ir 8002 45221 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir acampamento_desmontado 0 diagonal 8 4
+sincronizar 2400
+esperar 100
+foto d3b_acampamento_desmontado
+# ------------------------------------------------------------------- 13. a queda com a rede
+comando dd ir -26825 7429 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir queda_com_rede 0 diagonal 12 5
+sincronizar 2400
+esperar 100
+foto d3b_queda_com_rede
+# ------------------------------------------------------------------- 14. a barraca de comando inteira do posto da metrópole (-60136, -10260)
+comando dd ir -60320 -9593 40 0 90
+sincronizar 2400
+esperar 400
+comando dd campanha ir barraca_inteira 0 diagonal 12 5
+sincronizar 2400
+esperar 100
+foto d3b_barraca_inteira
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd campanha ir barraca_inteira 0 frente 2 0
+sincronizar 2400
+esperar 100
+foto d3b_barraca_inteira_dentro
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+esperar 40

@@ -116,7 +116,50 @@ public final class ObrasDaBase {
 				}
 			}
 		}
+		prenderFios(level, pos, c, x0, z0);
 		return fez;
+	}
+
+	/**
+	 * OS FIOS DA OBRA neste chunk (a base 7 da decoração parte 3, a frente 2B, 30/10/2026): cada fio preso numa célula da obra (a âncora do
+	 * estai, o nó dos fios) vai para o mundo pela colocada (os pontos contínuos e a ponta de lá conferida) e é gravado no FiosBlockEntity da
+	 * célula, relativo a ela. A célula que o suporte tirou (ou que o chunk não pôs) não tem o BE: o fio fica sem.
+	 */
+	static void prenderFios(WorldGenLevel level, BlockPos.MutableBlockPos pos, Colocada c, int x0, int z0) {
+		List<Obra.FioNaObra> fios = c.obra().fios();
+		if (fios.isEmpty()) {
+			return;
+		}
+		java.util.Map<Long, java.util.List<com.devilsden.ruinas.estrada.FichaDosFios.Fio>> porCelula = new java.util.LinkedHashMap<>();
+		java.util.Map<Long, int[]> onde = new java.util.HashMap<>();
+		for (Obra.FioNaObra f : fios) {
+			int[] cel = celulaNoMundo(c, f.u(), f.v());
+			if (cel[0] < x0 || cel[0] > x0 + 15 || cel[1] < z0 || cel[1] > z0 + 15) {
+				continue;
+			}
+			int y = c.y0() + f.y();
+			com.devilsden.ruinas.estrada.FichaDosFios.Fio l = f.fio();
+			double[] a = c.mundo(l.ax(), l.az());
+			double[] b = c.mundo(l.bx(), l.bz());
+			int[] la = celulaNoMundo(c, l.cx(), l.cz());
+			com.devilsden.ruinas.estrada.FichaDosFios.Fio m = new com.devilsden.ruinas.estrada.FichaDosFios.Fio(a[0], c.y0() + l.ay(), a[1], b[0],
+					c.y0() + l.by(), b[1], l.flecha(), l.ta(), l.tb(), l.dy(), l.grossura(), l.confere(), la[0], c.y0() + l.cy(), la[1], l.estilo());
+			long k = ((long) cel[0] << 40) ^ ((long) (y & 0xFFFFF) << 20) ^ (cel[1] & 0xFFFFF);
+			onde.put(k, new int[] {cel[0], y, cel[1]});
+			porCelula.computeIfAbsent(k, q -> new java.util.ArrayList<>()).add(m.relativo(cel[0], y, cel[1]));
+		}
+		for (java.util.Map.Entry<Long, java.util.List<com.devilsden.ruinas.estrada.FichaDosFios.Fio>> e : porCelula.entrySet()) {
+			int[] p = onde.get(e.getKey());
+			if (level.getBlockEntity(pos.set(p[0], p[1], p[2])) instanceof com.devilsden.ruinas.bloco.FiosBlockEntity be) {
+				be.guardar(e.getValue());
+			}
+		}
+	}
+
+	/** A coluna do mundo {x, z} da célula local (u, v) da colocada. */
+	static int[] celulaNoMundo(Colocada c, int u, int v) {
+		double[] m = c.mundo(u + 0.5, v + 0.5);
+		return new int[] {(int) Math.floor(m[0]), (int) Math.floor(m[1])};
 	}
 
 	/**
@@ -229,6 +272,7 @@ public final class ObrasDaBase {
 				fez = true;
 			}
 		}
+		prenderFios(level, pos, c, x0, z0);
 		return fez;
 	}
 
@@ -246,8 +290,17 @@ public final class ObrasDaBase {
 
 	/** O bloco do jogo da peça (o painel da concertina de través da via; a barreira, os sacos e o holofote virados pelo rumo). */
 	public static BlockState estado(BloqueiosMilitares.Peca p) {
+		return estado(p, true);
+	}
+
+	/**
+	 * O bloco da peça na altura dela: a FORMA da frente 2B da decoração parte 3 (o extra; 30/10/2026) vai em todos, menos nos sacos de areia,
+	 * em que só a fiada de cima muda (a de baixo fica a parede de antes: o nível da parede continua).
+	 */
+	public static BlockState estado(BloqueiosMilitares.Peca p, boolean doTopo) {
 		int dir = p.m() == Material.CONCERTINA ? ((p.rumo() & 1) == 0 ? 0 : 2) : p.rumo();
-		return ObrasDaIndustria.estado(p.m(), dir, 0, NO_MUNDO);
+		int extra = p.m() == Material.SACOS_DE_AREIA && !doTopo ? 0 : p.extra();
+		return ObrasDaIndustria.estado(p.m(), dir, extra, NO_MUNDO);
 	}
 
 	private static boolean peca(WorldGenLevel level, BlockPos.MutableBlockPos pos, BloqueiosMilitares.Peca p) {
@@ -271,14 +324,14 @@ public final class ObrasDaBase {
 		if (!s.isFaceSturdy(level, pos, Direction.UP) && !s.is(com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA)) {
 			return false;
 		}
-		BlockState estado = estado(p);
 		boolean fez = false;
-		for (int k = 1; k <= p.pilha(); k++) {
+		int ate = p.desde() + p.pilha() - 1;
+		for (int k = p.desde(); k <= ate; k++) {
 			BlockState atual = level.getBlockState(pos.set(p.x(), topo + k, p.z()));
 			if (!(atual.isAir() || atual.canBeReplaced() && atual.getFluidState().isEmpty())) {
 				break;
 			}
-			level.setBlock(pos, estado, 2);
+			level.setBlock(pos, estado(p, k == ate), 2);
 			fez = true;
 		}
 		return fez;

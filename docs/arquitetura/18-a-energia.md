@@ -1,7 +1,7 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 17/10/2026
-cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt
+atualizado: 30/10/2026
+cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
 # A energia (a frente 1E da atualização de variação, 17/10/2026)
@@ -73,6 +73,32 @@ combina com o furto de cabo. Tudo o que não está entre aspas é proposta do ag
   ponta. A ponta que faltou: o meio-vão cujo poste da outra ponta está num chunk carregado e não tem o bloco do alto da rede (a um bloco
   para cima ou para baixo) vira o pendurado. `shouldRenderOffScreen` verdadeiro, a `GuardaDoQuadro` com a caixa dos fios, até 128 blocos nos
   postes e 256 nas torres.
+
+### A base 7 dos fios (a decoração parte 3, a frente 2B, 30/10/2026)
+
+A base comum que a lista da decoração 3 pediu (`docs/design/estudos/decoracao3/lista.md`, 3.3, a base 7, os enfeites nos fios: um segundo
+material, a fita zebrada; as pontas fora dos postes da rede; o enfeite no vão; as quedas curtas); quem usa: a `fita_zebrada`, o
+`preso_no_fio`, os estais das `antenas_da_base` ([[16-as-bases-militares]]) e o `transformador_de_poste`. Tudo é proposta do agente.
+
+- **O estilo** (`Fio.estilo`, um inteiro guardado junto do bit do confere: o vetor do BE de antes lê igual, o estilo 0 é o cabo de antes):
+  o MATERIAL (o `CABO`, o `ESTAI` de aço cinza-claro e mais fino, a `FITA_VERMELHA` e a `FITA_AMARELA` da fita zebrada, de listras de 2
+  pixels e mais larga, e a `LINHA` fina e clara da pipa), o DESBOTADO (a cor mais clara, a fita ao sol), o ENFEITE e o ponto t dele no
+  vão, o EXATO (a ponta sem a correção do degrau do poste) e a variante.
+- **As pontas fora dos postes** (`FichaDosFios.pontaEm`): o CONE, o CAVALETE, o POSTE de luz, o batente da PORTA, a ÂNCORA e o MASTRO;
+  o cliente confere o bloco da ponta pelo `BlocosDaEnergia.seguraFio` (o que não confere vira a ponta pendurada: a fita caída do cone que
+  falta).
+- **O enfeite no vão** (`FichaDosFios.comEnfeite`): a PIPA presa no fio com a linha até o chão, a ARMAÇÃO de pipa sem o papel, o TÊNIS
+  pendurado pelos cadarços e a SACOLA, desenhados pelo `FiosRenderer` como quadros e varetas no ponto t do vão (a caixa de desenho desce
+  1,3 para o enfeite não sumir).
+- **As quedas curtas** (`FichaDosFios.queda`: a ponta solta de 0,4 a 1 bloco até o chão; `FichaDosFios.noChao`: o cabo deitado por vários
+  pontos no chão, o do gerador até a lona; o estai do mastro caído também deita).
+- **Os blocos que seguram** (`BlocosDaEnergia`): o NÓ DOS FIOS (`no_dos_fios`, invisível, sem colisão, substituível, sem item: guarda os
+  fios onde não há bloco de ponta, a fita entre os cones e o cabo no chão) e a ÂNCORA DO ESTAI (`ancora_do_estai`, o bloco baixo de
+  concreto com o olhal: guarda os estais). A obra leva os fios nas coordenadas dela (`Obra.FioNaObra`), e o chunk os grava no BE de quem
+  segura (`ObrasDaBase.prenderFios`).
+- **As provas:** a ida e volta do vetor (o `CampanhaTest`: o fio de cada material, enfeite e ponta sai igual), os 3.096 estais das bases
+  presos numa âncora que a obra entrega; a vitrine `/dd fios vitrine` (o `VitrineDosFios` do devilsden_dev, as fotos do roteiro
+  `d3-2b.txt`, [[05-ferramentas-de-teste]]).
 
 ### As subestações das cidades (SubestacoesDasCidades, SubestacoesDoMundo, DesenhosDaEnergia)
 

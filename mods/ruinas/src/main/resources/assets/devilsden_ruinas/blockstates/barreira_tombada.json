@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devilsden_ruinas:block/barreira_tombada"
+    },
+    "facing=east": {
+      "model": "devilsden_ruinas:block/barreira_tombada",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devilsden_ruinas:block/barreira_tombada",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devilsden_ruinas:block/barreira_tombada",
+      "y": 270
+    }
+  }
+}

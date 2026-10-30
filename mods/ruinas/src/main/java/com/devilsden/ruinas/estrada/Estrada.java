@@ -150,6 +150,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// a mineradora (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a 1M): o nível 7, depois da energia (lê todos os sítios de antes, e nenhum de
 		// antes a lê); o chão, a cava e as obras do sítio, como os do aterro sanitário
 		fez = com.devilsden.ruinas.mineradora.ObrasDaMineradora.construir(level, x0, z0, rodovias) || fez;
+		// a queda do helicóptero no ermo (a decoração parte 3, a frente 2B, 30/10/2026): o nível 8, depois da mineradora (lê todos os sítios de
+		// antes, e nenhum de antes a lê); o assento, o sulco, o chão queimado, o espinho, o rádio e a rede; o helicóptero é do Carros (NaBase)
+		fez = com.devilsden.ruinas.militar.QuedasDeHelicoptero.construir(level, x0, z0, rodovias) || fez;
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {

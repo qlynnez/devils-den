@@ -41,6 +41,9 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// o acampamento dos soldados (16/10/2026): a lona rasgada tem os furos e o pano do varal a barra desfiada
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosMilitares.LONA_VERDE,
 				com.devilsden.ruinas.BlocosMilitares.LONA_AREIA, com.devilsden.ruinas.BlocosMilitares.VARAL);
+		// a frente 2B da decoração parte 3 (30/10/2026): a rede de camuflagem (os buracos da malha), o mapa rasgado e o arrancado, a concertina
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosMilitares.REDE_DE_CAMUFLAGEM,
+				com.devilsden.ruinas.BlocosMilitares.MAPA_DE_OPERACOES, com.devilsden.ruinas.BlocosMilitares.CONCERTINA_CORTADA);
 		// o comércio (a ressalva 5 do dono, 16/10/2026): a lona rasgada, os vãos da banca, os furos do portão amassado e o caixa arrombado
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosDoComercio.LONA_DA_FEIRA,
 				com.devilsden.ruinas.BlocosDoComercio.BANCA_DA_FEIRA, com.devilsden.ruinas.BlocosDoComercio.PORTA_DE_ACO_AMASSADA,

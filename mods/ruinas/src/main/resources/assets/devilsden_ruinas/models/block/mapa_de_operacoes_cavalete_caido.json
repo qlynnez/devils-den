@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mapa": "devilsden_ruinas:block/mapa_de_operacoes",
+    "tubo": "devilsden_ruinas:block/tubo_do_cavalete",
+    "particle": "devilsden_ruinas:block/mapa_de_operacoes"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa"
+        },
+        "south": {
+          "texture": "#mapa"
+        },
+        "east": {
+          "texture": "#mapa"
+        },
+        "west": {
+          "texture": "#mapa"
+        },
+        "up": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#mapa"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        13
+      ],
+      "to": [
+        3,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        13
+      ],
+      "to": [
+        13,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        13.5
+      ],
+      "to": [
+        8,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      }
+    }
+  ]
+}

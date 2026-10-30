@@ -248,8 +248,7 @@ public final class ObrasDaIndustria {
 					.setValue(Conteiner.COR, Conteiner.Cor.values()[extra % Conteiner.Cor.values().length])
 					.setValue(Conteiner.PARTE, m == Material.CONTEINER_PORTA ? Conteiner.Parte.PORTA : Conteiner.Parte.LADO);
 			// os das bases militares (16/10/2026)
-			case SACOS_DE_AREIA -> com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA.defaultBlockState()
-					.setValue(HorizontalDirectionalBlock.FACING, direcao(c.rumo(dir)));
+			case SACOS_DE_AREIA -> comForma(com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA, c.rumo(dir), extra);
 			case CONCERTINA -> painel(com.devilsden.ruinas.BlocosDaPolicia.CONCERTINA, c.eixo(dir) == 0);
 			case HOLOFOTE -> com.devilsden.ruinas.BlocosDaPolicia.HOLOFOTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
 					direcao(c.rumo(dir)));
@@ -261,12 +260,13 @@ public final class ObrasDaIndustria {
 			// o acampamento dos soldados (16/10/2026)
 			case LONA -> ((extra & 1) == 0 ? com.devilsden.ruinas.BlocosMilitares.LONA_VERDE : com.devilsden.ruinas.BlocosMilitares.LONA_AREIA)
 					.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(c.rumo(dir)))
-					.setValue(com.devilsden.ruinas.bloco.Lona.FORMA, com.devilsden.ruinas.bloco.Lona.Forma.values()[Math.min(2, (extra >> 1) & 3)]);
+					.setValue(com.devilsden.ruinas.bloco.Lona.FORMA, com.devilsden.ruinas.bloco.Lona.Forma.values()[Math.min(
+							com.devilsden.ruinas.bloco.Lona.Forma.values().length - 1, (extra >> 1) & 7)]);
 			case VARA -> eixo(com.devilsden.ruinas.BlocosMilitares.VARA, c.eixo(dir));
-			case CATRE -> virado(com.devilsden.ruinas.BlocosMilitares.CATRE, c.rumo(dir));
-			case MESA_DOBRAVEL -> virado(com.devilsden.ruinas.BlocosMilitares.MESA_DOBRAVEL, c.rumo(dir));
+			case CATRE -> comForma(com.devilsden.ruinas.BlocosMilitares.CATRE, c.rumo(dir), extra);
+			case MESA_DOBRAVEL -> comForma(com.devilsden.ruinas.BlocosMilitares.MESA_DOBRAVEL, c.rumo(dir), extra);
 			case GALOES -> virado(com.devilsden.ruinas.BlocosMilitares.GALOES, c.rumo(dir));
-			case CAIXA_MILITAR -> virado(com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR, c.rumo(dir));
+			case CAIXA_MILITAR -> comForma(com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR, c.rumo(dir), extra);
 			case VARAL -> virado(com.devilsden.ruinas.BlocosMilitares.VARAL, c.rumo(dir));
 			case LIXO_DE_ACAMPAMENTO -> virado(com.devilsden.ruinas.BlocosMilitares.LIXO_DE_ACAMPAMENTO, c.rumo(dir));
 			// o aterro sanitário (a atualização de variação, o bloco da 1L, 17/10/2026): os blocos do BlocosDoAterroSanitario; o fardo de
@@ -292,11 +292,30 @@ public final class ObrasDaIndustria {
 					.setValue(com.devilsden.ruinas.bloco.PortaDoCofre.PARTE, extra & 3);
 			case MINA_CORREIA -> ((com.devilsden.ruinas.mineradora.TrechoDeCorreia) com.devilsden.ruinas.BlocosDaMineradora.TRECHO_DE_CORREIA).estado(
 					direcao(c.rumo(dir)), 0, com.devilsden.ruinas.mineradora.TrechoDeCorreia.Estado.values()[Math.min(extra, 4)]);
+			// as bases por fora (a decoração parte 3, a frente 2B, 30/10/2026): o extra é a forma (a PecaComForma)
+			case OURICO -> comForma(com.devilsden.ruinas.BlocosMilitares.OURICO, c.rumo(dir), extra);
+			case REDE -> comForma(com.devilsden.ruinas.BlocosMilitares.REDE_DE_CAMUFLAGEM, c.rumo(dir), extra);
+			case MAPA -> comForma(com.devilsden.ruinas.BlocosMilitares.MAPA_DE_OPERACOES, c.rumo(dir), extra);
+			case GERADOR -> comForma(com.devilsden.ruinas.BlocosMilitares.GERADOR_DE_CAMPANHA, c.rumo(dir), extra);
+			case COTURNOS -> comForma(com.devilsden.ruinas.BlocosMilitares.COTURNOS, c.rumo(dir), extra);
+			case EQUIPAMENTO -> comForma(com.devilsden.ruinas.BlocosMilitares.EQUIPAMENTO_DE_SOLDADO, c.rumo(dir), extra);
+			case RADIO_DE_CAMPANHA -> comForma(com.devilsden.ruinas.BlocosMilitares.RADIO_DE_CAMPANHA, c.rumo(dir), extra);
+			case CUNHETES -> comForma(com.devilsden.ruinas.BlocosMilitares.CUNHETES_VAZIOS, c.rumo(dir), extra);
+			case CONCERTINA_CORTADA -> virado(com.devilsden.ruinas.BlocosMilitares.CONCERTINA_CORTADA, c.rumo(dir));
+			case BARREIRA_TOMBADA -> virado(com.devilsden.ruinas.BlocosMilitares.BARREIRA_TOMBADA, c.rumo(dir));
+			case MASTRO -> eixo(com.devilsden.ruinas.BlocosMilitares.MASTRO_DE_TRELICA, c.eixo(dir));
+			case ANCORA_DO_ESTAI -> com.devilsden.ruinas.BlocosDaEnergia.ANCORA_DO_ESTAI.defaultBlockState();
+			case NO_DOS_FIOS -> com.devilsden.ruinas.BlocosDaEnergia.NO_DOS_FIOS.defaultBlockState();
 		};
 	}
 
 	private static BlockState virado(Block b, int rumo) {
 		return b.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(rumo));
+	}
+
+	/** O bloco com a forma (a PecaComForma, a frente 2B da decoração parte 3): virado pelo rumo, a forma pelo extra (0 a 7). */
+	private static BlockState comForma(Block b, int rumo, int extra) {
+		return virado(b, rumo).setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, Math.min(7, extra & 7));
 	}
 
 	/** O rumo do mundo (0 norte, 1 leste, 2 sul, 3 oeste) como Direction. */

@@ -1,0 +1,177 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mapa": "devilsden_ruinas:block/mapa_de_operacoes",
+    "tubo": "devilsden_ruinas:block/tubo_do_cavalete",
+    "particle": "devilsden_ruinas:block/mapa_de_operacoes"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        7.5
+      ],
+      "to": [
+        3,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.5,
+          0,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        7.5
+      ],
+      "to": [
+        14,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.5,
+          0,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0,
+        8.5
+      ],
+      "to": [
+        8.5,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tubo"
+        },
+        "south": {
+          "texture": "#tubo"
+        },
+        "east": {
+          "texture": "#tubo"
+        },
+        "west": {
+          "texture": "#tubo"
+        },
+        "up": {
+          "texture": "#tubo"
+        },
+        "down": {
+          "texture": "#tubo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          9
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        1,
+        9,
+        6
+      ],
+      "to": [
+        15,
+        23,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#mapa"
+        },
+        "west": {
+          "texture": "#mapa"
+        },
+        "up": {
+          "texture": "#mapa"
+        },
+        "down": {
+          "texture": "#mapa"
+        }
+      }
+    }
+  ]
+}

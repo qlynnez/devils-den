@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rede": "devilsden_ruinas:block/rede_areia",
+    "particle": "devilsden_ruinas:block/rede_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rede"
+        },
+        "south": {
+          "texture": "#rede"
+        },
+        "east": {
+          "texture": "#rede"
+        },
+        "west": {
+          "texture": "#rede"
+        },
+        "up": {
+          "texture": "#rede"
+        },
+        "down": {
+          "texture": "#rede"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        12,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rede"
+        },
+        "south": {
+          "texture": "#rede"
+        },
+        "east": {
+          "texture": "#rede"
+        },
+        "west": {
+          "texture": "#rede"
+        },
+        "up": {
+          "texture": "#rede"
+        },
+        "down": {
+          "texture": "#rede"
+        }
+      }
+    }
+  ]
+}

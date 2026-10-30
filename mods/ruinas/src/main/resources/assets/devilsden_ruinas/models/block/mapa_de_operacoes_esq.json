@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mapa": "devilsden_ruinas:block/mapa_esq",
+    "particle": "devilsden_ruinas:block/mapa_esq"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        15
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#mapa",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#mapa"
+        },
+        "west": {
+          "texture": "#mapa"
+        },
+        "up": {
+          "texture": "#mapa"
+        },
+        "down": {
+          "texture": "#mapa"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mapa": "devilsden_ruinas:block/mapa_arrancado",
+    "particle": "devilsden_ruinas:block/mapa_arrancado"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        15.6
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mapa"
+        }
+      }
+    }
+  ]
+}

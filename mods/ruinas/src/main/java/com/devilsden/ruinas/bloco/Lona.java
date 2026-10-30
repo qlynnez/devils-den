@@ -25,7 +25,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class Lona extends Letreiro {
 	public enum Forma implements StringRepresentable {
-		RAMPA("rampa"), RASGADA("rasgada"), PAREDE("parede");
+		RAMPA("rampa"), RASGADA("rasgada"), PAREDE("parede"),
+		// a decoração parte 3, a frente 2B (30/10/2026; no fim: os de antes não mudam): a rampa com a CRUZ vermelha no quadrado branco (a barraca
+		// hospital), a lona DOBRADA no chão (o fardo amarrado do acampamento desmontado), a ARRIADA no chão (a barraca que caiu) e a ARRIADA
+		// SOBRE o catre (a lona caída por cima dele)
+		CRUZ("cruz"), DOBRADA("dobrada"), ARRIADA("arriada"), ARRIADA_SOBRE("arriada_sobre");
 
 		private final String nome;
 
@@ -44,6 +48,9 @@ public class Lona extends Letreiro {
 	private static final Map<Direction, VoxelShape> RAMPA = Formas.nasQuatro(Shapes.or(Block.box(0, 12, 0, 16, 16, 4), Block.box(0, 8, 4, 16, 12, 8),
 			Block.box(0, 4, 8, 16, 8, 12), Block.box(0, 0, 12, 16, 4, 16)));
 	private static final Map<Direction, VoxelShape> PAREDE = Formas.nasQuatro(Block.box(0, 0, 7, 16, 16, 9));
+	private static final Map<Direction, VoxelShape> DOBRADA = Formas.nasQuatro(Block.box(2, 0, 4, 14, 5, 12));
+	private static final Map<Direction, VoxelShape> ARRIADA = Formas.nasQuatro(Block.box(0, 0, 0, 16, 3, 16));
+	private static final Map<Direction, VoxelShape> ARRIADA_SOBRE = Formas.nasQuatro(Block.box(0, 0, 1, 16, 8, 15));
 
 	public Lona(BlockBehaviour.Properties propriedades) {
 		super(propriedades);
@@ -57,6 +64,12 @@ public class Lona extends Letreiro {
 
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
-		return (estado.getValue(FORMA) == Forma.PAREDE ? PAREDE : RAMPA).get(estado.getValue(FACING));
+		return (switch (estado.getValue(FORMA)) {
+			case PAREDE -> PAREDE;
+			case DOBRADA -> DOBRADA;
+			case ARRIADA -> ARRIADA;
+			case ARRIADA_SOBRE -> ARRIADA_SOBRE;
+			default -> RAMPA;
+		}).get(estado.getValue(FACING));
 	}
 }

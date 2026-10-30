@@ -58,7 +58,9 @@ public final class InterioresDaBase {
 	/** A chance de cada armário de armas aberto no alojamento e na sala de rádio. */
 	static final double ARMARIO_ABERTO = 0.25;
 	/** As partes com nome que têm interior (o nome do DesenhosDaBase). */
-	static final List<String> PARTES = List.of("alojamento", "refeitorio", "paiol", "hangar", "hangar_do_caca", "torre_de_controle", "guarita");
+	static final List<String> PARTES = List.of("alojamento", "refeitorio", "paiol", "hangar", "hangar_do_caca", "torre_de_controle", "guarita",
+			// a casinha de comunicações ao pé do mastro das antenas (a frente 2B da decoração parte 3, 30/10/2026: a SALA_DE_RADIO)
+			"sala_de_radio");
 
 	/** Os ambientes de cada móvel novo da família (o Interiores.ONDE_DA_PARTE_3; o teste da 1F reprova o móvel fora da lista dele). */
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.of(
@@ -109,6 +111,7 @@ public final class InterioresDaBase {
 			// a torre de controle: o fuste (3 x 3) e a cabine (no y 12); o anel debaixo da laje da cabine, do lado de fora do fuste, não
 			case "torre_de_controle" -> n < 4 || y <= 1 && n > 12 ? Ambiente.NENHUM : Ambiente.TORRE_DA_BASE;
 			case "guarita" -> Ambiente.GUARITA_MILITAR;
+			case "sala_de_radio" -> n < 6 ? Ambiente.NENHUM : Ambiente.SALA_DE_RADIO;
 			default -> Ambiente.NENHUM;
 		};
 	}
