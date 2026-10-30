@@ -81,6 +81,12 @@ class Rua2RNasBuscasTest {
 		seguir("d3-2r-b.txt", 10);
 	}
 
+	/** A 3ª rodada (30/10/2026, depois da pausa): a tampa de ferro no asfalto e a máquina sem a frente. */
+	@Test
+	void oRoteiroDaTerceiraRodadaAchaCadaAlvo() throws IOException {
+		seguir("d3-2r-c.txt", 5);
+	}
+
 	private static void seguir(String nome, int minimo) throws IOException {
 		List<Passo> passos = Roteiro.ler(Files.readAllLines(Path.of("roteiros", nome), StandardCharsets.UTF_8));
 		double px = 0;

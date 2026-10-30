@@ -36,7 +36,7 @@ class FrotaSemAQuedaTest {
 	 * (o carro sorteado em cima dele sai) e muda a Frota DE PROPÓSITO, só nas ruas com o poço (a prova: comA2RSoMudamAsRuasDosPocos). Na regra
 	 * de antes da 2R, os dois hashes de antes, exatos.
 	 */
-	static final long HASH_DA_FROTA_COM_A_2R = 0L;
+	static final long HASH_DA_FROTA_COM_A_2R = 0x11E46DBAC4C3BB73L;
 
 	private static Povoado cidade(Rodovias r) {
 		for (int cx = 0; cx < 16; cx++) {

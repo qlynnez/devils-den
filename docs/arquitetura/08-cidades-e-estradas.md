@@ -2123,15 +2123,20 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
 ### A frente 2R da cidade (a decoração parte 3, a onda 2, 30/10/2026, na conta; as fotos no doc 05)
 - **A rua** (o Rua2RTest, as 79 cidades: as 5 do hash de antes, 67 vilas e 12 metrópoles do mundo 11 com tudo): a banca em 21 das 67 vilas
   (31%) e em 8 das 12 metrópoles (o sorteio da rotatória é de 40%; a amostra é pequena); a sirene em 16 vilas (24%) e 4 metrópoles; o
-  abrigo de alvenaria em 30 dos 103 pontos de placa (29%); em 427.532 blocos de rua, 4.251 tampas de ferro (uma a cada ~100 blocos; 218
-  poços, 5%), 7.366 grelhas e 4.199 caixas; os estados: o abrigo inteiro 17, sem o teto 4, meio desabado 5, só o banco 4; a banca fechada
+  abrigo de alvenaria em 30 dos 103 pontos de placa (29%); em 427.532 blocos de rua, 3.910 tampas de ferro (uma a cada ~110 blocos; 200
+  poços, 5%), 5.499 grelhas e 4.199 caixas (com a regra do asfalto; antes dela, 4.251, 218 e 7.366); os estados: o abrigo inteiro 17, sem o teto 4, meio desabado 5, só o banco 4; a banca fechada
   9, aberta e revirada 6, arrombada 2, queimada 5, só a armação 7; a sirene de 4 cornetas 6, de 3 7, o cogumelo 3, o poste torto 4. Cada
   peça na calçada (ou na praça) da própria rua, longe das outras; a pintura da zona só onde a obra põe a laje. O abrigo da beira da
   rodovia: 60 em 106 rodovias que chegam nas vilas, 30% das 199 pontas de vila (221 km; 31 com a trilha), todos fora do círculo das
   duas cidades da rodovia (a 1ª busca do `/dd rua2r` achou um no meio da metrópole: o passo da busca passava da ponta). **O custo**: a
-  sinalização de uma metrópole do hash, de 13,0 ms de CPU sem a parte 3 para 28,6 com a parte 3 e a 2R (o `oCustoDaParte3`; a 1ª versão
-  da 2R, que perguntava o Leito a TODAS as ruas da cidade em cada uma das ~20 mil colunas, custava 330,7: agora o índice das ruas por
-  célula de 32, o `leito2R`, dá o mesmo Leito, as mesmas peças).
+  sinalização de uma metrópole do hash, de 5,2 ms de CPU sem a parte 3 para 15,6 com a parte 3 e a 2R (o `oCustoDaParte3`, no build
+  inteiro de 30/10/2026; numa rodada de antes, com a máquina ocupada, 13,0 e 28,6); a 1ª versão da 2R, que perguntava o Leito a TODAS as
+  ruas da cidade em cada uma das ~20 mil colunas, custava 330,7: agora o índice das ruas por célula de 32, o `leito2R`, dá o mesmo Leito,
+  as mesmas peças. **A Frota** (o FrotaSemAQuedaTest, a metrópole sem a queda do mundo 11): com a 2R, 6 das 661 ruas mudam, todas com o
+  poço nas reservas (39 ruas têm o poço; o carro sorteado em cima dele sai), o `HASH_DA_FROTA_COM_A_2R` 0x11E46DBAC4C3BB73; na regra de
+  antes, os hashes de antes exatos (o VariacoesTest também, na regra de antes). **A decoração** (o InterioresTest): com a 2R só os móveis do
+  quartel mudam (o poste de descida no fundo da garagem), a `DIGITAL_DAS_RECEITAS_COM_A_2R` 0x242CE44FF1F3CE23 em 161.294 móveis; as
+  paredes de cima da delegacia não mudam os móveis de antes do pós-passe.
 - **As estações dos compartilhados**: 79 nas 12 metrópoles (17 perto do metrô), 658 travas (539 inteiras), os totens inteiro 11, a tela
   estilhaçada 22, sem o painel 23, caído 13, só a chapa 10; 632 células da zona pintada (321 na laje, desenhadas meio bloco abaixo).
 - **A prova do limite da rua**: nas 5 cidades do hash, na regra de antes nenhuma peça da 2R; a lista de antes e a da parte 3 iguais; as

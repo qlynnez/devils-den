@@ -1,0 +1,55 @@
+# A 3ª RODADA DA FRENTE 2R (30/10/2026, depois da pausa; os roteiros inteiros são o d3-2r e o d3-2r-b), num mundo NOVO (teste_d3_2r_c):
+# só as duas mudanças que vieram depois das fotos da 2ª. 1. A TAMPA DE FERRO só onde a Estrada põe o asfalto (a regra nova: nem a
+# cobertura de chão, nem o buraco, nem a borda esfarelada; na 2ª, a da conta caía na rua coberta de terra e não nascia), duas tampas da
+# metrópole das rodadas, de perto e de cima. 2. A MÁQUINA DE BILHETES "SEM A FRENTE" com a textura nova (o oco escuro, a placa verde do
+# circuito e os fios soltos; a de antes parecia os botões da inteira), no mezanino da estação 7 da metrópole (-15553, -7267), ao lado da
+# inteira. O Rua2RNasBuscasTest (dev) segue este roteiro também, passo a passo na conta da semente.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". O metrô: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2r_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1. a metrópole das rodadas (-2720, -4573): a tampa de ferro no asfalto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir tampa 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir tampa 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_c_tampa
+comando dd rua2r ir tampa 0 cima 0 3
+sincronizar 2400
+esperar 100
+foto d3r_c_tampa_cima
+comando dd rua2r ir tampa 1 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_c_tampa_outra
+comando dd rua2r ir tampa 2 diagonal 4 3
+sincronizar 6000
+esperar 300
+foto d3r_c_tampa_terceira
+# ------------------------------------------------------------------- 2. a metrópole (-15553, -7267): a máquina sem a frente (a textura nova)
+comando dd ir -15553 -7267 90 0 90
+sincronizar 8000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir maquina 0 frente 3 1
+sincronizar 6000
+esperar 400
+foto d3r_c_maquina_sem_frente
+comando dd rua2r ir maquina 0 diagonal 3 1
+sincronizar 2400
+esperar 100
+foto d3r_c_maquina_sem_frente_diagonal
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+esperar 40
