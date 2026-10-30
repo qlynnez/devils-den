@@ -87,6 +87,18 @@ class Rua2RNasBuscasTest {
 		seguir("d3-2r-c.txt", 5);
 	}
 
+	/** A 4ª rodada (30/10/2026, a revisão do integrador): a sirene inteira de perto, a máquina inteira com a espera longa e o poço da regra nova. */
+	@Test
+	void oRoteiroDaQuartaRodadaAchaCadaAlvo() throws IOException {
+		seguir("d3-2r-d.txt", 8);
+	}
+
+	/** A 5ª rodada (30/10/2026, a revisão do integrador, 2ª tentativa): a cabeça e o pé da sirene de perto e a máquina inteira por vários lados. */
+	@Test
+	void oRoteiroDaQuintaRodadaAchaCadaAlvo() throws IOException {
+		seguir("d3-2r-e.txt", 12);
+	}
+
 	private static void seguir(String nome, int minimo) throws IOException {
 		List<Passo> passos = Roteiro.ler(Files.readAllLines(Path.of("roteiros", nome), StandardCharsets.UTF_8));
 		double px = 0;
