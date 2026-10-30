@@ -252,6 +252,11 @@ public final class MineradorasDoMundo {
 	}
 
 	private PlantaDaMineradora planta(Sitio s) {
+		if (RegraDoArranjo.antes()) {
+			// a regra de antes (só as provas) nunca lê nem guarda: a guardada é a de hoje, e a de antes guardada valeria para quem viesse depois
+			// (a ordem dos testes; a revisão do arranjo, 30/10/2026)
+			return this.nova(s);
+		}
 		long chave = s.cidade().semente();
 		Optional<PlantaDaMineradora> guardada = this.plantas.get(chave);
 		if (guardada != null) {
@@ -263,6 +268,11 @@ public final class MineradorasDoMundo {
 		PlantaDaMineradora p = PlantaDaMineradora.de(s, this.povoados, this.lotesAEvitar(s));
 		Optional<PlantaDaMineradora> antes = this.plantas.putIfAbsent(chave, Optional.of(p));
 		return antes != null ? antes.orElse(null) : p;
+	}
+
+	/** A planta do sítio feita de novo, sem guardar (só as provas da digital, na regra de antes do arranjo: RegraDoArranjo). */
+	PlantaDaMineradora nova(Sitio s) {
+		return PlantaDaMineradora.de(s, this.povoados, this.lotesAEvitar(s));
 	}
 
 	/** O que o acesso não atravessa: o núcleo com a mistura das OUTRAS minas e os postos perto dos acessos candidatos. */
@@ -362,7 +372,9 @@ public final class MineradorasDoMundo {
 		for (PlantaDaMineradora p : this.perto(x0, z0, x1, z1, 0)) {
 			Sitio s = p.sitio();
 			if (s.x0() <= x1 && s.x1() >= x0 && s.z0() <= z1 && s.z1() >= z0) {
-				saida.add(new Mina(s.x0(), s.z0(), s.x1(), s.z1(), s.altura(), s.grande(), s.estado(), p.forma() + "_" + s.largura() + "x" + s.fundo()));
+				// a assinatura do desenho: a forma, o arranjo (o conserto da onda 1, 25/10/2026) e o tamanho
+				saida.add(new Mina(s.x0(), s.z0(), s.x1(), s.z1(), s.altura(), s.grande(), s.estado(), p.forma() + "_" + p.arranjo() + "_" + s.largura() + "x"
+						+ s.fundo()));
 			}
 		}
 		return saida;

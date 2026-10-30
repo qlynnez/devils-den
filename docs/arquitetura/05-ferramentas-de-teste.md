@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 25/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt)
 ---
 
 # Ferramentas de teste
@@ -137,9 +137,77 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | d3-veiculos.txt | a decoração parte 3, a frente 1C, os VEÍCULOS (18/10/2026), num mundo NOVO (teste_d3_1c): a contagem (`/dd veiculos contar`), a moto da polícia na delegacia, no bloqueio, no presídio e na calçada, o patinete, o carro partido ao meio, o caminhão de lixo no aterro, a gôndola com a carga do minério de ferro empobrecido e o caminhão fora de estrada na mina com o número da frota (só com a 1M: a mina vem do `/dd mineradora ir cava`) ([[09-os-carros]]) |
 | d3-fora.txt | a decoração parte 3, a frente 1F, a DECORAÇÃO DE FORA (18/10/2026), num mundo NOVO (teste_d3_1f; repetida: teste_d3_1f_b, _c): as bases por dentro (o alojamento, o paiol com o armário de armas aberto, a sala de rádio, a garagem, a torre, a guarita), a usinagem com os tornos, a plataforma e o mezanino do metrô com os miúdos, a latinha, a PET e o jornal de perto, os jornais na porta e o carrinho de bebê na calçada (`/dd decoracao_fora ir`) ([[14-a-decoracao]], [[17-o-lixo-e-o-aterro]]) |
 | d3-dentro.txt | a decoração parte 3, a frente 1D, a DECORAÇÃO DE DENTRO (18/10/2026), num mundo NOVO (teste_d3_1d; repetida: teste_d3_1d_b, _c): o saguão com o check-in e os assentos, a espera, a restituição com a esteira, a revista, o hangar e a torre; o mercado com as gôndolas caídas, os produtos no chão, a caixa arrombada e o saque; o aberto e o quebrado; a área de serviço com o tanque; o berço; o buffet, a maca, a TV no suporte e o colchão no chão; as cenas do teto caído, da última rodada e do mercado saqueado, de longe e de perto (`/dd decoracao ir AMBIENTE` e `/dd decoracao cena`) ([[14-a-decoracao]]) |
+| d3-conserto.txt | o CONSERTO DA ONDA 1 da decoração parte 3 (25/10/2026), num mundo NOVO (teste_d3_conserto; repetida: teste_d3_conserto_b, _c): as 5 fotos que falharam em 18/10/2026, refeitas com as buscas novas (a seção "O conserto da onda 1"): o metrô com os miúdos da decoração de fora, o aeroporto por dentro num terminal só (o saguão com o check-in, os assentos e o carrinho de bebê, a espera com a TV, a restituição, a esteira de perto e de cima), o carro partido, a mina grande e as quatro minas de cima com os arranjos diferentes (o pedido do dono de 25/10/2026); 20 fotos, 8,3 min de esperas, 7 lugares longe ([[20-a-mineradora]], [[12-os-aeroportos]], [[14-a-decoracao]]) |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
+
+### O conserto da onda 1 da decoração parte 3 (25/10/2026): as buscas e o roteiro d3-conserto
+O pedido do dono (25/10/2026, [[../design/01-capitulo-1-ambientacao]], "A volta ao Max e as decisões da onda 1 da decoração 3"): primeiro
+as 5 fotos que falharam nas rodadas de 18/10/2026. As cinco eram da BUSCA do `/dd`: o alvo existia no mundo e a câmera não o achava (o chat
+dizia "só há 0", a câmera ficava parada e a foto saía do lugar errado; a "escura" era a câmera no subsolo). Medido no `ConsertoDaOnda1Test`
+(no mundo da semente 20261003: o sal do jogo, `SementeDoJogo`, e o Rodovias inteiro no chão de relevo; a mina pequena da metrópole
+(4295, -5063) sai no núcleo que o jogo mediu, e o aeroporto mais perto é o da torre que o d3-dentro achou):
+
+| a falha (o roteiro) | a causa | o conserto |
+|---|---|---|
+| o aeroporto por dentro (d3-dentro, `/dd decoracao ir saguao`) | o terminal mais perto da metrópole (-2720, -4573) fica a 12.952 blocos (o internacional da metrópole (7124, 4425)); a busca de todos os prédios ia a 8.000, e já levava 14 s | os ambientes que só o terminal tem (saguao, espera, restituicao, revista: `IrNaDecoracao.DO_TERMINAL`) procuram só nos terminais, pelos aeroportos da caixa, a até 32.000 (menos de 1 s na conta) |
+| a esteira (d3-cidade, `/dd cidade ir esteira`) | a busca ia pelas metrópoles do `Rodovias.metropolesPerto`, que só vê as 9 células de vila (de 2.048) em volta do meio da caixa (a conta da caixa de um chunk): a de 16.000 viu 2 metrópoles, nenhuma com aeroporto. A esteira nasce em todo terminal (a 1R está certa) | pelos aeroportos da caixa (`aeroportos().perto`), a até 24.000 |
+| o carro partido (d3-veiculos, `/dd veiculos ir metade`) | raro de propósito (λ ≈ 0,15 por 10 km): nenhum a até 4.000 da metrópole; o mais perto, a 7.071; 6 na caixa de 16.000 | as buscas de 4.000, 8.000 e 16.000 (`IrNosVeiculos.buscas`; a de 16.000 leva ~8 s na conta) |
+| a mina grande (d3-mineradora, `/dd mineradora ir grande`) | nenhuma a até 16.000 (na caixa de 32.000, 16 minas e 3 grandes: ~1 grande a cada 1.300 km²); a mais perto, a da metrópole (-14288, 16397), a 24.245 | as buscas de 4.000, 16.000 e 32.000 (`IrNaMineradora.BUSCAS`; a de 32.000 leva ~10 s na conta e bem mais no jogo, que mede o chão de verdade: o roteiro vai antes para perto da mina) |
+| o metrô (d3-fora, `/dd decoracao_fora ir metro` e o `contar`) | os miúdos vinham da caixa de 512 em volta de QUEM CHAMA, e não da do metrô: o d3-fora chamou longe das cidades (e o contar, no ponto de nascer), e achou "o metrô {}". A decoração de fora do metrô existe (a 1F está certa) | a caixa da cidade inteira (o círculo e 32), e as metrópoles pelas células em volta (`IrNaCidade.metropolesNoRaio`, também no painel, no mapa e no número do `/dd cidade ir`): o metrô da metrópole das rodadas tem 139 miúdos (107 desde o conserto do metrô, 30/10/2026: a via ficou sem) |
+
+**Achado no caminho (para o dono decidir):** o check-in só entra no saguão que é cômodo, e o cômodo pede teto (o `Comodos`, a até 12 blocos).
+O saguão do internacional (o de 3 andares) perdeu o teto em 5 dos 8 terminais internacionais a até 32.000 (o alto cortado pelo estrago do
+Arquiteto, o de sempre): a céu aberto, ele não vira cômodo, a partição do térreo (o saguão, a revista e a restituição) cai na ala, e não há
+balcão nenhum (o `ConsertoDaOnda1Test.oCheckInSoNoSaguaoComTeto`; dos 6 regionais, 5 têm o check-in). O roteiro vai ao terminal regional
+(3343, -31416), o único a até 32.000 com o check-in, o carrinho de bebê no saguão e a TV na espera.
+
+**O roteiro d3-conserto** (o `ConsertoDaOnda1Test.oRoteiroAchaCadaAlvo` o segue passo a passo, de onde a câmera está em cada passo, e falha
+se um comando não acha): o metrô, a partir do meio da metrópole (-2720, -4573), de cima na diagonal (3 blocos e 3 de altura), os miúdos
+0, 4 e 9: desde o conserto do metrô (30/10/2026, a seção abaixo), a camada fina na plataforma de meia-laje, em (-2714, -4572), (-2716,
+-4581) e (-2715, -4564) (o y da conta é o do relevo do teste; no jogo, o da estação de verdade); o aeroporto, do `dd ir 3357 -31366`: todos os `decoracao ir` (o saguão de 1.018 células, o
+check-in, os assentos, o carrinho, a espera de 686 e a de 486 com a TV, a restituição de 428) e a esteira (3352, -31365) no MESMO terminal
+(3343, -31416)-(3371, -31317), de dentro dele; o carro partido, do `dd ir -3800 2400`: a metade dianteira em (-3864, 2405), a 64 blocos; a
+mina grande, do meio dela (-13618, 17084): o marco a 1 bloco e a oficina a 122; as três pequenas, do meio de cada uma, a até 1 bloco: a da
+metrópole (-2860, 14275), a de (2348, 8635) e a de (14485, -20578). As quatro de cima têm arranjos diferentes (espelhada e trocada; espelhada
+no lugar; espelhada, trocada e girada; direita, no lugar e girada). 20 fotos, 8,3 min de esperas (o orçamento, 12), 7 lugares longe. As
+minas dependem do chão de verdade (o sítio mede o desnível): no jogo, o "ir" acha a mina que o chão deixou, da mesma cidade. A mina grande
+de cima vai a 160 blocos (a 200, a neblina tapava), e as nuvens ficam desligadas no cliente de teste (`renderClouds:"false"` no
+`run/options.txt`: na 1ª rodada, as fotos de cima saíram tapadas por elas).
+
+### O metrô vazio nas fotos (30/10/2026): o miúdo sem chão, e a revisão do arranjo da mina
+O integrador rodou o d3-conserto num mundo novo (teste_d3_conserto, a semente 20261003): o `contar` achava 139 miúdos no metrô e o `ir`
+apontava cada um, mas as fotos de 3 blocos mostravam a plataforma VAZIA. O conserto de 25/10/2026 dera "a 1F está certa" só pela conta.
+O save, lido bloco a bloco (um leitor de região em Python, no rascunho da sessão): nenhum miúdo de chão nas 106 seções do metrô a até ~190
+blocos, só 4 relógios de parede. As duas causas:
+- **A plataforma de meia-laje:** a estação de cota inteira tem a plataforma 1,5 acima do lastro, em meio bloco: a laje de calçada DE BAIXO
+  (y 55 e 58 nas duas estações vistas). O `Mobiliar.cabe` pede a face firme embaixo, e a laje de baixo não tem: o miúdo nunca entrava. Na
+  amostra das 4 metrópoles do `InterioresDoMetroTest`, 37 das 42 estações são de meia-laje. A base 10 avisava (`PlantaDoMetro.naLaje`), e a
+  1F não usava. O conserto: na célula de meia-laje, o miúdo vira a CAMADA FINA desenhada meio bloco abaixo (`LixoNasRuas.naLaje`, a regra da
+  calçada de meia-laje: o lixo, a papelada e a caixa; os `_NA_LAJE` da latinha, da PET, dos jornais e das revistas seguem reservados),
+  conferida no mundo pela laje de baixo (`Mobiliar.cabeNaLaje`, o mesmo teste da calçada).
+- **A via:** a base 10 dava ao lastro o y do AR de cima dele (o Y do `PlanoDoMetro`), e o miúdo ficava um bloco no ar; nem no bloco certo
+  ele assenta (a beira do lastro inclinado fica 2 px abaixo do bloco, e o dono tem os trilhos e os dormentes por cima). A via fica sem
+  miúdo (`InterioresDoMetro.NA_VIA` 0, era 0,02); a base 10 dá agora o bloco do topo do lastro, sem os pilares do meio da rasa.
+
+A prova, sem o jogo: `InterioresDoMetro.assentaNoPlano` confere o miúdo no plano do chunk dele (`PlanoDoMetro.doChunk`, o que o
+`ObrasDoMetro` constrói antes da decoração): o ar onde ele fica e, embaixo, a face cheia ou a laje de baixo. O
+`InterioresDoMetroTest.cadaMiudoAssentaNoPlanoDoChunk`: os 609 miúdos de chão das 4 metrópoles assentam (345 de bloco inteiro, 264 na
+camada fina); antes, só 345 dos 609 (e a via, nenhum). O `ConsertoDaOnda1Test.oMetroDasFotosAssenta`: o metrô da metrópole das fotos tem
+107 miúdos; os 17 de chão a até 64 do ponto das fotos assentam, todos na camada fina. O `PainelDeAnuncioTest.aBase10ConfereComOPlano`
+confere também o lastro (o bloco dele é o lastro inclinado ou o dono, e nada de lastro em cima). ⚑ O mundo teste_d3_conserto já tem os
+chunks do metrô: as fotos novas pedem o save apagado (o "mundo" do roteiro abre o que existe).
+
+**A revisão do arranjo da mina** (o espelho, a troca e o giro de 25/10/2026, [[20-a-mineradora]]): o determinismo (os três pela semente
+da mina, no canal 2129), a prova do limite (na regra de antes, a digital de antes exata; nenhuma outra digital do build mudou), os
+caminhões (os lugares pela conta espelhada, o Carros sem mudar) e as correias conferem. O defeito: a `Colocada` só gira, e na mina
+ESPELHADA a guarita e a oficina iam para o lugar espelhado com o desenho de antes: a porta da guarita dava para a cerca, e não para a
+pista, o portão da oficina também (e não para o pátio), e o mourão da cancela ficava do lado oposto ao da guarita. Os três desenhos
+espelham com a planta (`DesenhosDaMineradora.guarita`, `cancela` e `oficina`, com o `espelhada`); o
+`PlantaDaMineradoraTest.aPortaDaGuaritaEOPortaoDaOficinaDaoParaDentro` confere, no mundo, as 76 guaritas e as 17 oficinas (com o desenho
+de antes, falha na primeira espelhada). A digital das minas `0xEE6A0C9F8C5FB70C` → `0x8BD07C2EB8FDD62D`; na regra de antes, a de antes
+exata. E a regra de antes não lê nem guarda a planta do `MineradorasDoMundo` (a guardada valia para o teste que viesse depois).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

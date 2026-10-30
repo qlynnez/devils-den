@@ -1,6 +1,6 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 18/10/2026
+atualizado: 25/10/2026
 cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest
 ---
 # O metrô (mod Ruínas, M4A1c)
@@ -289,10 +289,16 @@ resposta 1); a garrafa escura com a onda branca no fundo vermelho pode ficar, se
   peças novas, coluna a coluna.
 - **Para os outros mods** (a BASE 10: o `chaoEm()` e o `paredesEm()` da PlantaDoMetro, a conta pura): o chão da plataforma da rasa, da
   ilha da funda, do mezanino, dos patamares dos acessos, da passagem pela parede e do lastro da caixa, sem as células ocupadas (os
-  bancos, as escadas e as aberturas, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída, o orelhão);
-  o `naLaje()` diz o chão de meio bloco. As paredes de azulejo livres (sem as peças da parte 3, sem os acessos e a baldeação), com o rumo
+  bancos, as escadas e as aberturas, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída, o orelhão,
+  e no lastro os pilares do meio da rasa); o `naLaje()` diz o chão de meio bloco. O y é o bloco do piso; no lastro, o bloco do topo dele
+  (o lastro inclinado da beira ou o dono dos trilhos: nenhum tem a face de cima cheia). Até o conserto do metrô (30/10/2026), o lastro dava o
+  y do ar de cima dele (o Y do `PlanoDoMetro`) e as colunas dos pilares (`PlanoDoMetro.pilarDoMeio`); a decoração (a 1F) punha um miúdo ali,
+  no ar, e o `Mobiliar` o recusava ([[05-ferramentas-de-teste]], "O metrô vazio nas fotos"). As paredes de azulejo livres (sem as peças da parte 3, sem os acessos e a baldeação), com o rumo
   de quem olha e a altura livre. O `ocupadaNaParte3()` e o `itensDaParte3()` do PlanoDoMetro dizem o que a parte 3 pôs (a mesma conta).
-- **O /dd:** `/dd cidade ir painel|mapa|numero INDICE VISTA DIST ALT` (a até 6.000 blocos) e o `/dd cidade contar RAIO`.
+- **O /dd:** `/dd cidade ir painel|mapa|numero INDICE VISTA DIST ALT` (a até 6.000 blocos) e o `/dd cidade contar RAIO`. Desde o conserto
+  da onda 1 (25/10/2026), as metrópoles da busca vêm pelas células em volta (`IrNaCidade.metropolesNoRaio`, só as de raio 465 ou mais), e não
+  pelo `Rodovias.metropolesPerto`, que só vê as 9 células do meio da caixa; e os miúdos da decoração de fora do metrô (`/dd decoracao_fora ir
+  metro`) vêm da cidade inteira, e não da caixa de 512 em volta de quem chama ([[05-ferramentas-de-teste]], "O conserto da onda 1").
 
 ### Os trens parados (o mod Carros: VagoesDoMetro e o VAGAO_DO_METRO; 07/10/2026)
 O pedido do dono (06/10/2026, [[transportes-m4a1]]): "alguns trens parados"; para tudo, a decadência (a ferrugem "da mesma
@@ -419,8 +425,9 @@ que valem saem do `/dd metro contar` num mundo novo.
 - **A prova do limite** (6 metrópoles, as caixas das estações): 59.356 colunas, 2.884 com as peças novas; tirando-as, a coluna é a da
   regra de antes, faixa a faixa.
 - **A base 10** (4 metrópoles, as caixas das estações): plataforma 6.657 células, ilha 2.291, mezanino 8.761, passagem 428, lastro
-  13.819 (os patamares de cima ficam fora da caixa); cada chão firme e com ar em cima no plano, a laje de meio bloco certa; 2.114 células
-  de parede livres, com o azulejo atrás.
+  13.711 (sem os pilares do meio, desde 30/10/2026: eram 13.819; os patamares de cima ficam fora da caixa); cada chão firme e com ar em cima
+  no plano, a laje de meio bloco certa; o lastro no bloco do topo dele (9.459 no lastro inclinado, 4.252 no dono); 2.114 células de parede
+  livres, com o azulejo atrás.
 
 ### As prévias (PreviaDoMetroTest)
 Os cortes de través (a vala e a estação da rasa, o tubo e o mezanino da funda, a baldeação), os de ao longo (a plataforma,

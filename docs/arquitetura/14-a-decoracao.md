@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
-atualizado: 18/10/2026
+atualizado: 25/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora
 ---
 
@@ -229,10 +229,19 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   deles (as ondas 3 e 4). O `Mobiliar.industria` põe o torno sem a variante: o retoque (`InterioresDaIndustria.retocar`, no mesmo gancho)
   troca a variante de cada torno posto.
 - **O metrô** (`InterioresDoMetro`): pela base 10 da 1R (o `PlantaDoMetro.chaoEm` e o `paredesEm`), cada célula de chão, pelo dado da
-  posição, ganha um miúdo na chance do ambiente dela (a plataforma e a ilha 3,5%, o mezanino 3%, o patamar e a passagem 5%, o lastro 2%) e
-  a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula. Desde a integração da onda 1 (18/10/2026), com a base 10 de verdade: o
+  posição, ganha um miúdo na chance do ambiente dela (a plataforma e a ilha 3,5%, o mezanino 3%, o patamar e a passagem 5%; o lastro,
+  nenhum) e a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula. Desde a integração da onda 1 (18/10/2026), com a base 10 de verdade: o
   `InterioresDoMetroTest.oMetroDeVerdadePelaBase10` confere, em 4 metrópoles com metrô, os miúdos só nas células de chão e os de parede só
-  nas de azulejo, na chance de cada ambiente.
+  nas de azulejo, na chance de cada ambiente. O CONSERTO DO METRÔ (30/10/2026; as fotos do d3-conserto mostraram a plataforma vazia, e o
+  save não tinha nenhum miúdo de chão no metrô, só os relógios: [[05-ferramentas-de-teste]], "O metrô vazio nas fotos"): o miúdo pedia a
+  face firme embaixo, e a plataforma da estação de cota inteira é a laje DE BAIXO (37 das 42 estações da amostra). Na célula de meia-laje
+  (`PlantaDoMetro.naLaje`), o miúdo vira a camada fina desenhada meio bloco abaixo (`LixoNasRuas.naLaje`, a regra da calçada de meia-laje:
+  o lixo, a papelada e a caixa; os `_NA_LAJE` da latinha, da PET, dos jornais e das revistas seguem reservados), conferida no mundo pela laje
+  de baixo (`Mobiliar.cabeNaLaje`); a latinha, a PET, os jornais, as revistas e a cadeira ficam no mezanino e nas plataformas de piso
+  inteiro. A via ficou sem miúdo (era 2%: a base 10 dava o y do ar de cima do lastro, e nem no bloco certo ele assenta, com a beira do
+  lastro 2 px abaixo do bloco e os trilhos do dono). A prova: `InterioresDoMetro.assentaNoPlano` (o miúdo no plano do chunk dele, o que o
+  `ObrasDoMetro` constrói) e o `InterioresDoMetroTest.cadaMiudoAssentaNoPlanoDoChunk`: os 609 miúdos de chão das 4 metrópoles assentam
+  (345 de bloco inteiro e 264 na camada fina); antes, 345.
 - **A rua** (`LixoNasRuas`, como funciona em [[17-o-lixo-e-o-aterro]]): os montes de hoje nas mesmas colunas com a divisão nova
   (`LixoNasRuas.sortear`, o preto em 26%), a variante de cada miúdo pela posição (`LixoNasRuas.variante`), os jornais na porta (de 2 a 4
   rolos e o estado, de porta em porta: `varianteDaPorta`, a revisão de 18/10/2026) e o carrinho de bebê (`LixoNasRuas.daCidade`, chamado pelo `InterioresDoMetro.construir`: o Mobiliar põe os miúdos na variante 0, e o retoque troca a
@@ -253,7 +262,8 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   os cômodos das bases, os armários abertos e o metrô nas caminhadas.
 - **No jogo:** o `/dd decoracao_fora ir base|usinagem|metro|miudo|carrinho INDICE VISTA DIST ALT` (a base com o AMBIENTE e o miúdo com o
   MOVEL no fim, opcionais) e o `/dd decoracao_fora contar RAIO` (o `IrNaDecoracaoDeFora`); o roteiro `mods/dev/roteiros/d3-fora.txt` no
-  mundo novo teste_d3_1f (a semente 20261003).
+  mundo novo teste_d3_1f (a semente 20261003). Desde o conserto da onda 1 (25/10/2026), os miúdos do metrô vêm da cidade inteira (antes, da
+  caixa de 512 em volta de quem chamava: o d3-fora achou "o metrô {}"), e o roteiro `d3-conserto.txt` os fotografa ([[05-ferramentas-de-teste]]).
 
 ### A 4ª leva (16/10/2026)
 - **Os cômodos** (`Comodos`): o BURACO NO TETO não parte mais o cômodo (a célula de piso bom sem teto conta quando, nos dois rumos de um
@@ -392,7 +402,11 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
 - **O aeroporto** (`InterioresDoAeroporto`; o `Ambiente.POR_NOME`: o TERMINAL é o SAGUAO, o HANGAR é o HANGAR e a TORRE_DE_CONTROLE é a sala
   de controle, o ESCRITORIO_DA_INDUSTRIA). O térreo grande do terminal (o maior do y 1, de 120 ou mais) é PARTIDO (`InterioresDoAeroporto.comodos`,
   o `Comodos.pedaco`: a beira entre os pedaços é entrada, o vão aberto): a metade da frente (a profundidade a partir da fachada da cidade) é o
-  SAGUAO, a do fundo é a RESTITUICAO, e o fundo da ala baixa (debaixo da laje do mezanino) do lado da escada é a REVISTA; os pedaços de menos
+  SAGUAO, a do fundo é a RESTITUICAO, e o fundo da ala baixa (debaixo da laje do mezanino) do lado da escada é a REVISTA (⚠ o achado do
+  conserto da onda 1, 25/10/2026, para o dono decidir: o saguão de 3 andares do internacional perde o teto em 5 dos 8 terminais
+  internacionais a até 32.000 da metrópole das rodadas, o alto cortado pelo estrago do Arquiteto; a céu aberto ele não vira cômodo, esse
+  "maior do térreo" passa a ser a ala, e o terminal fica sem nenhum balcão do check-in: o `ConsertoDaOnda1Test` do dev,
+  [[05-ferramentas-de-teste]]); os pedaços de menos
   de 8 células ficam sem móvel, e o miolo do anel da esteira também. O andar de cima é a ESPERA (no internacional, a segunda ala é a praça de
   alimentação em metade deles). As receitas: o saguão com o BALCÃO DO CHECK-IN em cada lugar da fileira (virado para o passageiro; as
   vizinhas emendam), a fila dos organizadores em metade deles, as ilhas de ASSENTOS DE EMBARQUE (60%: as fileiras a partir de 9 da frente,
@@ -559,7 +573,9 @@ manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho d
   roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt`, o `decoracao-3.txt`, o `decoracao-4.txt` e, da parte 2, o
   `variacao-decoracao2.txt` (o mundo novo `teste_var_decoracao2`, a semente 20261003); da parte 3, a 1D: o
   `/dd decoracao vitrine parte3`, o `/dd decoracao ir saguao|espera|restituicao|revista|hangar|area_de_servico INDICE [MOVEL]`, o
-  `/dd decoracao cena teto_caido|ultima_rodada|mercado_saqueado INDICE` e o roteiro `d3-dentro.txt` (o mundo novo `teste_d3_1d`; a vitrine
+  `/dd decoracao cena teto_caido|ultima_rodada|mercado_saqueado INDICE` (desde o conserto da onda 1, 25/10/2026, o saguão, a espera, a
+  restituição e a revista procuram só nos terminais, a até 32.000 blocos: o aeroporto mais perto da metrópole das rodadas fica a ~12.900) e o
+  roteiro `d3-dentro.txt` (o mundo novo `teste_d3_1d`; o aeroporto por dentro refeito no `d3-conserto.txt`; a vitrine
   em quatro fotos, pelo `tp` relativo à câmera dela: os 10 novos, o aberto e o quebrado, as variantes em duas); a fonte
   `decoracao3_dentro` do medidor (os móveis novos por ambiente, o fora da lista e as cenas novas por caminhada).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.

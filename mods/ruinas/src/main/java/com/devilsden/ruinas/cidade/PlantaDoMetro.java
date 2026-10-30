@@ -1518,7 +1518,10 @@ public final class PlantaDoMetro {
 	 * de baixo e o de cima de cada acesso (as colunas da escada), a PASSAGEM pela parede (as colunas 8 e 9 do patamar de baixo) e o LASTRO da
 	 * via na caixa da estação. Ficam de fora as células com algo do metrô em cima: os bancos, a escada do mezanino e a da baldeação com a
 	 * abertura, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída e o orelhão do mezanino. 'y' é o bloco
-	 * do piso; na plataforma de meio bloco é a laje (naLaje: o objeto desenhado meio bloco abaixo).
+	 * do piso; na plataforma de meio bloco é a laje (naLaje: o objeto desenhado meio bloco abaixo); no LASTRO, o bloco do topo do lastro (o
+	 * lastro inclinado da beira e o dono dos trilhos: nenhum tem a face de cima cheia), sem os pilares do meio. O conserto do metrô
+	 * (30/10/2026): o LASTRO dava o y do ar de cima do lastro (o Y do PlanoDoMetro) e as colunas dos pilares; o PainelDeAnuncioTest agora
+	 * confere também o lastro.
 	 */
 	public List<ChaoDoMetro> chaoEm(int x0, int z0, int x1, int z1) {
 		List<ChaoDoMetro> l = new ArrayList<>();
@@ -1531,6 +1534,7 @@ public final class PlantaDoMetro {
 			boolean funda = li.classe() == Classe.FUNDA;
 			int y = Math.floorDiv(e.topo(), 16);
 			int piso = blocoDoPiso(e.plataforma());
+			int lastro = blocoDoPiso(e.cota());
 			for (int ds = -(MEIA_CAIXA - 1); ds <= MEIA_CAIXA - 1; ds++) {
 				int s = e.s() + ds;
 				for (int lado = -8; lado <= 8; lado++) {
@@ -1544,8 +1548,10 @@ public final class PlantaDoMetro {
 						l.add(new ChaoDoMetro(x, z, piso, Chao.PLATAFORMA, e.linha(), k));
 					} else if (funda && a <= 2 && this.livreNaIlha(e, ds, lado)) {
 						l.add(new ChaoDoMetro(x, z, piso, Chao.ILHA, e.linha(), k));
-					} else if (!funda && a <= 3 || funda && a >= 3 && a <= 5) {
-						l.add(new ChaoDoMetro(x, z, y, Chao.LASTRO, e.linha(), k));
+					} else if ((!funda && a <= 3 || funda && a >= 3 && a <= 5) && (funda || !com.devilsden.ruinas.estrada.PlanoDoMetro.pilarDoMeio(e, ds, lado))) {
+						// o bloco do topo do lastro (o conserto do metrô, 30/10/2026): era o y do ar de cima dele (o Y do PlanoDoMetro), um acima;
+						// sem o pilar do meio da rasa (o concreto em cima do lastro)
+						l.add(new ChaoDoMetro(x, z, lastro, Chao.LASTRO, e.linha(), k));
 					}
 					if (funda && !e.baldeacao() && a <= 7 && this.livreNoMezanino(li, e, ds, lado)) {
 						l.add(new ChaoDoMetro(x, z, y + 9, Chao.MEZANINO, e.linha(), k));

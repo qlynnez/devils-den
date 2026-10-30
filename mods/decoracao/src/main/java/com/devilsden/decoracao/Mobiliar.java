@@ -370,10 +370,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			// a calçada de MEIA-LAJE (a 3ª leva): a camada fina, meio bloco abaixo (em cima da laje), no bloco de cima da laje; só onde a laje
 			// de baixo está mesmo ali
 			y = (int) Math.floor(topo) + 1;
-			BlockState laje = level.getBlockState(pos.set(l.x(), y - 1, l.z()));
-			if (!(laje.getBlock() instanceof SlabBlock) || laje.getValue(SlabBlock.TYPE) != SlabType.BOTTOM
-					|| veiculosEm(rodovias, veiculos, l.x(), l.z()).contains(BlockPos.asLong(l.x(), y, l.z()))
-					|| !level.getBlockState(pos.set(l.x(), y, l.z())).isAir()) {
+			if (!cabeNaLaje(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
 				return false;
 			}
 			qual = LixoNasRuas.naLaje(qual);
@@ -475,6 +472,18 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			return false;
 		}
 		return level.getBlockState(pos.set(x, y - 1, z)).isFaceSturdy(level, pos, Direction.UP);
+	}
+
+	/**
+	 * Cabe a camada fina da meia-laje (o _NA_LAJE, desenhado meio bloco abaixo) em (x, y, z): o ar ali, fora dos veículos, e a laje de meio
+	 * bloco DE BAIXO embaixo (a calçada de meia-laje; desde o conserto do metrô, 30/10/2026, também a plataforma de meio bloco).
+	 */
+	static boolean cabeNaLaje(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, Set<Long> veiculos) {
+		if (veiculos.contains(BlockPos.asLong(x, y, z)) || !level.getBlockState(pos.set(x, y, z)).isAir()) {
+			return false;
+		}
+		BlockState laje = level.getBlockState(pos.set(x, y - 1, z));
+		return laje.getBlock() instanceof SlabBlock && laje.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
 	}
 
 	/** As células dos veículos do chunk que contém (x, z), feitas uma vez por chamada. */

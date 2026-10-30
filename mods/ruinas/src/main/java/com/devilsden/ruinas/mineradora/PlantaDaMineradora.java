@@ -79,6 +79,8 @@ public final class PlantaDaMineradora {
 	/** O silo de expedição: o canto, a U_DO_SILO do ponto Q em u e em V_DO_SILO, do lado da rampa do deck. */
 	static final int U_DO_SILO = 10;
 	static final int V_DO_SILO = 60;
+	/** A largura do silo de expedição (o DesenhosDaMineradora.silo). */
+	static final int LU_DO_SILO = 5;
 
 	// ----------------------------------------------------------------------------------------- os sorteios (canais 2115 a 2149)
 	static final long C_BANCADAS = 2115;
@@ -95,6 +97,12 @@ public final class PlantaDaMineradora {
 	static final long C_OBRAS = 2126;
 	static final long C_FROTA = 2127;
 	static final long C_SOLTAS = 2128;
+	/** O arranjo (o conserto da onda 1, 25/10/2026): o espelho (k 0), a troca da britagem (k 1) e o giro da cava (k 2). */
+	static final long C_ARRANJO = 2129;
+	/** As chances do arranjo (proposta do agente): cada um dos três em metade das minas, sorteados à parte (8 arranjos, mais o lado da rampa). */
+	static final double CHANCE_DO_ESPELHO = 0.5;
+	static final double CHANCE_DA_TROCA = 0.5;
+	static final double CHANCE_DO_GIRO = 0.5;
 	/** Os ruídos de coluna (o dado nas coordenadas, sem sal). */
 	static final long R_PATIO = 2140;
 	static final long R_RACHADO = 2141;
@@ -109,7 +117,8 @@ public final class PlantaDaMineradora {
 			{Mineradoras.SAL_MINERADORA, C_BERMA}, {Mineradoras.SAL_MINERADORA, C_RAMPA}, {Mineradoras.SAL_MINERADORA, C_PILHA},
 			{Mineradoras.SAL_MINERADORA, C_CORREIA}, {Mineradoras.SAL_MINERADORA, C_DESABADO}, {Mineradoras.SAL_MINERADORA, C_MINERIO},
 			{Mineradoras.SAL_MINERADORA, C_CAMINHAO}, {Mineradoras.SAL_MINERADORA, C_BACIA}, {Mineradoras.SAL_MINERADORA, C_DESMONTE},
-			{Mineradoras.SAL_MINERADORA, C_OBRAS}, {Mineradoras.SAL_MINERADORA, C_FROTA}, {Mineradoras.SAL_MINERADORA, C_SOLTAS}, {0, R_PATIO},
+			{Mineradoras.SAL_MINERADORA, C_OBRAS}, {Mineradoras.SAL_MINERADORA, C_FROTA}, {Mineradoras.SAL_MINERADORA, C_SOLTAS},
+			{Mineradoras.SAL_MINERADORA, C_ARRANJO}, {0, R_PATIO},
 			{0, R_RACHADO}, {0, R_LEIRA}, {0, R_MATACAO}, {0, R_MATO}, {0, R_FACE}, {0, R_BURACO}, {0, R_CAVA}};
 
 	/** O que a coluna é. */
@@ -207,6 +216,24 @@ public final class PlantaDaMineradora {
 	private final boolean matacaoNaMoega;
 	private final boolean silo;
 	private final String forma;
+	/**
+	 * O ARRANJO (o conserto da onda 1 da decoração parte 3, 25/10/2026; o pedido do dono: "a planta da mineradora varia de uma mina para
+	 * outra", espelhar e girar a cava, trocar o lugar do britador e das pilhas; até ali toda mina saía com o mesmo arranjo). Cada um em metade
+	 * das minas, pela semente da mina (o canal C_ARRANJO), à parte:
+	 * <ul>
+	 * <li>o ESPELHO: a planta inteira espelhada no eixo da portaria (o meio da frente, por onde o acesso chega): o estacionamento, a oficina, a
+	 * britagem, a cava; só a conta de local para o mundo muda (mundoDaColuna, local, mundo, yaw e rumo), e as obras ficam no lugar espelhado,
+	 * de pé como sempre (a Colocada só gira);</li>
+	 * <li>a TROCA: a britagem (o britador com o deck e a rampa dele, as correias, as pilhas, o silo de expedição e as pilhas soltas da grande)
+	 * do outro lado da pista, espelhada ali (a pilha de pó de pedra e a de brita trocam de lado), e o estacionamento e a oficina onde estavam;</li>
+	 * <li>o GIRO da cava: a rampa ao longo da parede da FRENTE (do canto da boca para o outro lado), e não da parede do lado; a boca fica no
+	 * mesmo canto, e a estrada de mina chega nela como antes. As bancadas que cabem contam o comprimento ao longo da rampa.</li>
+	 * </ul>
+	 * Na regra de antes (RegraDoArranjo, só as provas), nenhum dos três: a mina de 18/10/2026, exata (a digital do PlantaDaMineradoraTest).
+	 */
+	private final boolean espelho;
+	private final boolean troca;
+	private final boolean girada;
 
 	private PlantaDaMineradora(Sitio s, double[] acesso, Povoados povoados) {
 		this.sitio = s;
@@ -215,13 +242,17 @@ public final class PlantaDaMineradora {
 		this.d = s.fundo();
 		this.h = s.altura();
 		long semente = s.semente();
-		// a cava: as bancadas que cabem (a rampa reta de 1 em 5 a 1 em 9 e o fundo de 12)
+		boolean deAntes = RegraDoArranjo.antes();
+		this.espelho = !deAntes && povoados.dado(semente, 0, C_ARRANJO) < CHANCE_DO_ESPELHO;
+		this.troca = !deAntes && povoados.dado(semente, 1, C_ARRANJO) < CHANCE_DA_TROCA;
+		this.girada = !deAntes && povoados.dado(semente, 2, C_ARRANJO) < CHANCE_DO_GIRO;
+		// a cava: as bancadas que cabem (a rampa reta de 1 em 5 a 1 em 9 e o fundo de 12), pelo comprimento AO LONGO da rampa (girada: a largura)
 		this.cu0 = FAIXA_DOS_LADOS;
 		this.cu1 = this.w - 1 - FAIXA_DOS_LADOS;
 		this.cv0 = V_DA_CAVA;
 		this.cv1 = this.d - 1 - FAIXA_DE_TRAS;
-		int comprimento = this.cv1 - this.cv0 + 1;
-		int largura = this.cu1 - this.cu0 + 1;
+		int comprimento = this.girada ? this.cu1 - this.cu0 + 1 : this.cv1 - this.cv0 + 1;
+		int largura = this.girada ? this.cv1 - this.cv0 + 1 : this.cu1 - this.cu0 + 1;
 		int bancadas = s.grande() ? (povoados.dado(semente, 0, C_BANCADAS) < 0.5 ? 4 : 3) : 1;
 		this.a = s.grande() ? 6 : 6 + (int) (povoados.dado(semente, 0, C_ALTURA) * 4);
 		this.b = 4 + (int) (povoados.dado(semente, 0, C_BERMA) * 3);
@@ -233,17 +264,19 @@ public final class PlantaDaMineradora {
 		this.grade = Math.max(5, Math.min(9, (comprimento - this.n * this.p - 12) / (double) (this.n * this.a)));
 		this.tMax = (int) Math.ceil(this.grade * this.n * this.a);
 		this.sentido = povoados.dado(semente, 0, C_RAMPA) < 0.5 ? 1 : -1;
-		// o britador: a obra à direita da pista, a saída Q na frente dela
-		this.qu = this.w / 2 + (s.grande() ? 6 : 4);
+		// o britador: a obra à direita da pista, a saída Q na frente dela (na troca, à esquerda: o lugar espelhado no eixo da portaria)
+		int quDeAntes = this.w / 2 + (s.grande() ? 6 : 4);
+		this.qu = this.troca ? this.w - 1 - quDeAntes : quDeAntes;
 		this.qv = V_DO_BRITADOR - 1;
 		this.bu0 = this.qu - LU_DO_BRITADOR / 2;
-		// o talude desabado (30% das cavas), longe do lado da rampa
+		// o talude desabado (30% das cavas), longe do lado da rampa (girada: a parede da frente)
 		if (povoados.dado(semente, 0, C_DESABADO) < 0.3) {
 			this.desJ = (int) (povoados.dado(semente, 1, C_DESABADO) * this.n);
-			int[] lados = this.sentido > 0 ? new int[] {0, 1, 2} : new int[] {0, 2, 3};
+			int[] lados = this.girada ? new int[] {1, 2, 3} : this.sentido > 0 ? new int[] {0, 1, 2} : new int[] {0, 2, 3};
 			this.desLado = lados[(int) (povoados.dado(semente, 2, C_DESABADO) * 3)];
 			int l = 6 + (int) (povoados.dado(semente, 3, C_DESABADO) * 10);
-			int lado = this.desLado == 0 || this.desLado == 2 ? largura : comprimento;
+			// o comprimento da parede do lado (a frente e o fundo correm em u; os lados, em v)
+			int lado = this.desLado == 0 || this.desLado == 2 ? this.cu1 - this.cu0 + 1 : this.cv1 - this.cv0 + 1;
 			int folga = (this.desJ + 1) * this.p + 2;
 			int livre = Math.max(1, lado - 2 * folga - l);
 			this.desDe = folga + (int) (povoados.dado(semente, 4, C_DESABADO) * livre);
@@ -357,24 +390,32 @@ public final class PlantaDaMineradora {
 			case SUL -> 2;
 			case OESTE -> 3;
 		};
-		return (local + voltas) & 3;
+		// o espelho troca o +u e o −u (o rumo 1 e o 3)
+		int l = this.espelho && (local & 1) == 1 ? local ^ 2 : local;
+		return (l + voltas) & 3;
 	}
 
+	// O ESPELHO (o arranjo, 25/10/2026): a coluna local u vai para w − 1 − u (o ponto contínuo, para w − u) antes do giro da frente; o eixo é o
+	// meio da portaria (u = w/2), por onde o acesso chega. Só estas quatro contas (e o rumo) sabem do espelho: o desenho todo é local.
 	int[] local(int x, int z) {
-		return local(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, x, z);
+		int[] uv = local(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, x, z);
+		if (this.espelho) {
+			uv[0] = this.w - 1 - uv[0];
+		}
+		return uv;
 	}
 
 	int[] mundoDaColuna(int u, int v) {
-		return mundoDaColuna(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, u, v);
+		return mundoDaColuna(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, this.espelho ? this.w - 1 - u : u, v);
 	}
 
 	private double[] mundo(double u, double v) {
-		return mundo(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, u, v);
+		return mundo(this.sitio.frente(), this.sitio.x0(), this.sitio.z0(), this.w, this.d, this.espelho ? this.w - u : u, v);
 	}
 
 	/** O yaw do jogo (0 sul, 90 oeste) da direção local (du, dv). */
 	float yaw(double du, double dv) {
-		double[] m = direcao(this.sitio.frente(), du, dv);
+		double[] m = direcao(this.sitio.frente(), this.espelho ? -du : du, dv);
 		return (float) Math.toDegrees(Math.atan2(-m[0], m[1]));
 	}
 
@@ -459,14 +500,22 @@ public final class PlantaDaMineradora {
 		return Math.max(du, dv);
 	}
 
-	/** O t da rampa (a distância em v do começo dela, a frente da cava), ou −1 fora do comprimento. */
-	private int tDaRampa(int v) {
-		int t = v - this.cv0;
+	/**
+	 * O t da rampa (a distância ao longo dela, do começo junto da boca), ou −1 fora do comprimento: em v a partir da frente da cava (a rampa na
+	 * parede do lado); girada, em u a partir da parede do canto da boca (a rampa na parede da frente).
+	 */
+	private int tDaRampa(int u, int v) {
+		int t = this.girada ? this.doCantoDaRampa(u) : v - this.cv0;
 		return t < 0 || t > this.tMax ? -1 : t;
 	}
 
-	/** A distância de u à parede da rampa. */
-	private int eDaRampa(int u) {
+	/** A distância de (u, v) à parede da rampa: a do lado (a de u do canto da boca); girada, a da frente. */
+	private int eDaRampa(int u, int v) {
+		return this.girada ? v - this.cv0 : this.doCantoDaRampa(u);
+	}
+
+	/** A distância de u à parede de u do canto da boca da rampa (a boca fica nesse canto da frente nas duas orientações). */
+	private int doCantoDaRampa(int u) {
 		return this.sentido > 0 ? u - this.cu0 : this.cu1 - u;
 	}
 
@@ -480,8 +529,8 @@ public final class PlantaDaMineradora {
 	}
 
 	private boolean naRampa(int u, int v) {
-		int t = this.tDaRampa(v);
-		return t >= 0 && Math.abs(this.eDaRampa(u) + 0.5 - this.centroDaRampa(t)) <= MEIA_RAMPA;
+		int t = this.tDaRampa(u, v);
+		return t >= 0 && Math.abs(this.eDaRampa(u, v) + 0.5 - this.centroDaRampa(t)) <= MEIA_RAMPA;
 	}
 
 	/** O trecho desabado: a coluna (u, v) cai nele? A distância r dentro da bancada dele, ou −1. */
@@ -518,9 +567,9 @@ public final class PlantaDaMineradora {
 				}
 			}
 		}
-		int t = this.tDaRampa(v);
+		int t = this.tDaRampa(u, v);
 		if (t >= 0) {
-			double fora = this.eDaRampa(u) + 0.5 - this.centroDaRampa(t);
+			double fora = this.eDaRampa(u, v) + 0.5 - this.centroDaRampa(t);
 			int hr = this.alturaDaRampa(t);
 			if (Math.abs(fora) <= MEIA_RAMPA) {
 				return hr;
@@ -798,7 +847,7 @@ public final class PlantaDaMineradora {
 			if (!naBeira) {
 				return 0;
 			}
-			int er = this.eDaRampa(u);
+			int er = this.doCantoDaRampa(u);
 			if (v < this.cv0 && er >= -1 && er <= 2 * MEIA_RAMPA + 1) {
 				return 0;
 			}
@@ -807,9 +856,9 @@ public final class PlantaDaMineradora {
 		if (this.naRampa(u, v)) {
 			return 0;
 		}
-		int t = this.tDaRampa(v);
+		int t = this.tDaRampa(u, v);
 		if (t >= 0) {
-			double fora = this.eDaRampa(u) + 0.5 - this.centroDaRampa(t);
+			double fora = this.eDaRampa(u, v) + 0.5 - this.centroDaRampa(t);
 			if (fora > MEIA_RAMPA && fora <= MEIA_RAMPA + 1) {
 				return 1;
 			}
@@ -838,8 +887,8 @@ public final class PlantaDaMineradora {
 		if (!noFundo && (r < FACE + 1 || r >= this.p - 1)) {
 			return false;
 		}
-		int t = this.tDaRampa(v);
-		if (t >= 0 && Math.abs(this.eDaRampa(u) + 0.5 - this.centroDaRampa(t)) <= MEIA_RAMPA + 3) {
+		int t = this.tDaRampa(u, v);
+		if (t >= 0 && Math.abs(this.eDaRampa(u, v) + 0.5 - this.centroDaRampa(t)) <= MEIA_RAMPA + 3) {
 			return false;
 		}
 		if (povo.dado(x, z, R_MATACAO) >= (noFundo ? 0.0015 : 0.0025)) {
@@ -897,7 +946,8 @@ public final class PlantaDaMineradora {
 		int[] lc = this.sitio.grande() ? new int[] {24, 34} : new int[] {22, 30};
 		for (int i = 0; i < 2; i++) {
 			int l = lc[0] + (int) (povoados.dado(semente, 1 + i, C_PILHA) * (lc[1] - lc[0] + 1));
-			int sinal = i == 0 ? -1 : 1;
+			// a de pó de pedra para −u e a de brita para +u; na troca, espelhadas (o lado de cada uma também troca)
+			int sinal = (i == 0 ? -1 : 1) * (this.troca ? -1 : 1);
 			// o topo da correia: o meio do último bloco, em px acima do chão de H + 1
 			double topo = MEIO_DA_SAIDA + 16 * SUBIDA_DA_CORREIA * (l - 1);
 			int yUltimo = (int) Math.floor((topo - 4) / 16);
@@ -912,10 +962,12 @@ public final class PlantaDaMineradora {
 		if (this.sitio.grande()) {
 			int soltas = 2 + (povoados.dado(semente, 0, C_SOLTAS) < 0.5 ? 1 : 0);
 			Monte[] ms = {Monte.RACHAO, Monte.BRITA, Monte.PO_DE_PEDRA};
-			double livre = this.qu - 10 - 8;
+			// entre a cerca e o britador, do lado de fora da britagem (na troca, o lugar espelhado no eixo da portaria)
+			double livre = (this.troca ? this.w - 1 - this.qu : this.qu) - 10 - 8;
 			for (int i = 0; i < soltas; i++) {
 				double alt = 4 + povoados.dado(semente, 4 + i, C_SOLTAS) * 2.5;
 				double u = 8 + livre * (i + 0.5) / soltas;
+				u = this.troca ? this.w - u : u;
 				Monte m = ms[(i + (int) (povoados.dado(semente, 8, C_SOLTAS) * 3)) % 3];
 				this.pilhas.add(this.cone(povoados, semente, 20 + i, u, 60.5, this.h, alt, m, false, -1));
 			}
@@ -959,7 +1011,7 @@ public final class PlantaDaMineradora {
 		double e = this.sitio.estado();
 		for (int i = 0; i < 2; i++) {
 			Pilha pl = this.pilhas.get(i);
-			int sinal = i == 0 ? -1 : 1;
+			int sinal = (i == 0 ? -1 : 1) * (this.troca ? -1 : 1);
 			int l = (int) Math.round(Math.abs(pl.u() - 0.5 - this.qu)) - 1;
 			int sobe = this.rumo(sinal > 0 ? 1 : 3);
 			double r = povoados.dado(semente, i, C_CORREIA);
@@ -1000,16 +1052,23 @@ public final class PlantaDaMineradora {
 		double e = this.sitio.estado();
 		long so = Povoados.mistura(semente ^ C_OBRAS);
 		int meio = this.w / 2;
-		this.obras.add(this.colocar(DesenhosDaMineradora.guarita(so, e), meio + 5, 1, this.h));
-		this.obras.add(this.colocar(DesenhosDaMineradora.cancela(so, e), meio - 4, 4, this.h));
+		// a guarita, a cancela e a oficina espelham com a planta (a porta para a pista, o mourão do lado da guarita, o portão para o pátio): a
+		// Colocada só gira (o conserto do arranjo, 30/10/2026: na espelhada, a porta da guarita e o portão da oficina davam para a cerca)
+		this.obras.add(this.colocar(DesenhosDaMineradora.guarita(so, e, this.espelho), meio + 5, 1, this.h));
+		this.obras.add(this.colocar(DesenhosDaMineradora.cancela(so, e, this.espelho), meio - 4, 4, this.h));
 		this.obras.add(this.colocar(DesenhosDaMineradora.britador(so, e, this.matacaoNaMoega, this.sitio.rocha()), this.bu0, V_DO_BRITADOR, this.h));
 		if (this.silo) {
-			this.obras.add(this.colocar(DesenhosDaMineradora.silo(so, e), this.qu + U_DO_SILO, V_DO_SILO, this.h));
+			this.obras.add(this.colocar(DesenhosDaMineradora.silo(so, e), this.uDoSilo(), V_DO_SILO, this.h));
 		}
 		if (this.sitio.grande()) {
 			this.obras.add(this.colocar(DesenhosDaMineradora.escritorio(so, e), meio + 10, 4, this.h));
-			this.obras.add(this.colocar(DesenhosDaMineradora.oficina(so, e), 5, 18, this.h));
+			this.obras.add(this.colocar(DesenhosDaMineradora.oficina(so, e, this.espelho), 5, 18, this.h));
 		}
+	}
+
+	/** O canto do silo de expedição em u: do lado da rampa do deck, a U_DO_SILO de Q (na troca, do outro lado: o lugar espelhado). */
+	private int uDoSilo() {
+		return this.troca ? this.qu - U_DO_SILO - (LU_DO_SILO - 1) : this.qu + U_DO_SILO;
 	}
 
 	// ============================================================================================ os caminhões e os marcos
@@ -1075,9 +1134,16 @@ public final class PlantaDaMineradora {
 		double[] cv = this.mundo((this.cu0 + this.cu1 + 1) / 2.0, (this.cv0 + this.cv1 + 1) / 2.0);
 		this.marcos.add(new Marco("cava", cv[0], cv[1], fundo + 1, paraFora));
 		int tm = this.tMax / 2;
-		double ur = this.sentido > 0 ? this.cu0 + this.centroDaRampa(tm) : this.cu1 + 1 - this.centroDaRampa(tm);
-		double[] ra = this.mundo(ur, this.cv0 + tm + 0.5);
-		this.marcos.add(new Marco("rampa", ra[0], ra[1], this.alturaDaRampa(tm) + 1, this.yaw(this.sentido, 0)));
+		if (this.girada) {
+			// a rampa na parede da frente: o meio dela ao longo de u, olhando para dentro da cava (+v)
+			double ug = this.sentido > 0 ? this.cu0 + tm + 0.5 : this.cu1 - tm + 0.5;
+			double[] ra = this.mundo(ug, this.cv0 + this.centroDaRampa(tm));
+			this.marcos.add(new Marco("rampa", ra[0], ra[1], this.alturaDaRampa(tm) + 1, this.yaw(0, 1)));
+		} else {
+			double ur = this.sentido > 0 ? this.cu0 + this.centroDaRampa(tm) : this.cu1 + 1 - this.centroDaRampa(tm);
+			double[] ra = this.mundo(ur, this.cv0 + tm + 0.5);
+			this.marcos.add(new Marco("rampa", ra[0], ra[1], this.alturaDaRampa(tm) + 1, this.yaw(this.sentido, 0)));
+		}
 		double[] br = this.mundo(this.qu + 0.5, this.qv - 3.5);
 		this.marcos.add(new Marco("britador", br[0], br[1], this.h + 3, paraFora));
 		// a moega, vista de trás (do deck, por onde o caminhão encostava de ré)
@@ -1097,7 +1163,7 @@ public final class PlantaDaMineradora {
 			}
 		}
 		// o minério nas faces: o meio da face (na parede da rampa, depois do fim dela: a rampa corta as faces daquela parede)
-		int ladoDaRampa = this.sentido > 0 ? 3 : 1;
+		int ladoDaRampa = this.girada ? 0 : this.sentido > 0 ? 3 : 1;
 		for (int j = 0; j < this.n; j++) {
 			for (int lado = 0; lado < 4; lado++) {
 				if (!this.minerioNaFace[j][lado]) {
@@ -1105,7 +1171,10 @@ public final class PlantaDaMineradora {
 				}
 				int e = j * this.p;
 				double vDoLado = lado == ladoDaRampa ? this.cv1 - this.n * this.p - 5.5 : (this.cv0 + this.cv1 + 1) / 2.0;
-				double[][] meios = {{(this.cu0 + this.cu1 + 1) / 2.0, this.cv0 + e + 0.5}, {this.cu1 - e + 0.5, vDoLado},
+				// girada, a face da frente depois do fim da rampa (ela corta as faces da parede dela)
+				double uDaFrente = lado == ladoDaRampa ? this.sentido > 0 ? this.cu1 - this.n * this.p - 5.5 : this.cu0 + this.n * this.p + 5.5
+						: (this.cu0 + this.cu1 + 1) / 2.0;
+				double[][] meios = {{uDaFrente, this.cv0 + e + 0.5}, {this.cu1 - e + 0.5, vDoLado},
 						{(this.cu0 + this.cu1 + 1) / 2.0, this.cv1 - e + 0.5}, {this.cu0 + e + 0.5, vDoLado}};
 				double[] m = this.mundo(meios[lado][0], meios[lado][1]);
 				this.marcos.add(new Marco("minerio", m[0], m[1], this.h - j * this.a - this.a / 2.0, this.yaw(paraDentroDaCava[lado][0],
@@ -1125,7 +1194,7 @@ public final class PlantaDaMineradora {
 			this.marcos.add(new Marco("caminhao", l.x(), l.z(), l.y(), l.rumo()));
 		}
 		if (this.silo) {
-			double[] si = this.mundo(this.qu + U_DO_SILO + 2.5, V_DO_SILO + 2.5);
+			double[] si = this.mundo(this.uDoSilo() + 2.5, V_DO_SILO + 2.5);
 			this.marcos.add(new Marco("silo", si[0], si[1], this.h + 4, paraDentro));
 		}
 		double[] es = this.mundo(U_DA_PRIMEIRA_VAGA + VAGA, 9);
@@ -1241,6 +1310,28 @@ public final class PlantaDaMineradora {
 		return this.forma;
 	}
 
+	/**
+	 * O ARRANJO da planta (o conserto da onda 1, 25/10/2026): "espelhada" ou "direita", "trocada" (a britagem do outro lado da pista) ou "no
+	 * lugar", "girada" (a rampa na parede da frente) ou "de lado", e o lado da rampa ("rampa a" o rumo local da parede dela). O dev e o medidor.
+	 */
+	public String arranjo() {
+		return (this.espelho ? "espelhada" : "direita") + "_" + (this.troca ? "trocada" : "no_lugar") + "_" + (this.girada ? "girada" : "de_lado") + "_"
+				+ (this.sentido > 0 ? "rampa_esquerda" : "rampa_direita");
+	}
+
+	/** O espelho, a troca da britagem e o giro da cava (o arranjo). */
+	public boolean espelhada() {
+		return this.espelho;
+	}
+
+	public boolean trocada() {
+		return this.troca;
+	}
+
+	public boolean girada() {
+		return this.girada;
+	}
+
 	/** O talude desabado (30% das cavas)? */
 	public boolean comDesabado() {
 		return this.desJ >= 0;
@@ -1334,8 +1425,9 @@ public final class PlantaDaMineradora {
 
 	@Override
 	public String toString() {
-		return String.format(Locale.ROOT, "%s: %s, %d bancadas de %d (o fundo em %d), a rampa de 1 em %.1f, %d pilhas, %d blocos de correia, %d caminhões,"
-				+ " %s%s, %s", this.sitio, this.forma, this.n, this.a, this.fundoDaCava(), this.grade, this.pilhas.size(), this.correias.size(),
+		return String.format(Locale.ROOT, "%s: %s, o arranjo %s, %d bancadas de %d (o fundo em %d), a rampa de 1 em %.1f, %d pilhas, %d blocos de correia,"
+				+ " %d caminhões, %s%s, %s", this.sitio, this.forma, this.arranjo(), this.n, this.a, this.fundoDaCava(), this.grade, this.pilhas.size(),
+				this.correias.size(),
 				this.lugares.size(), this.desJ >= 0 ? "com o talude desabado" : "sem desabado", (this.matacaoNaMoega ? ", o matacão na moega" : "") + (this.silo ? ", o silo" : ""),
 				this.acesso == null ? "sem acesso" : String.format(Locale.ROOT, "o acesso de %.0f blocos", comprimento(this.acesso)));
 	}

@@ -543,6 +543,14 @@ public final class PlanoDoMetro {
 		}
 	}
 
+	/**
+	 * O pilar do meio da estação rasa de pilares (o concreto de Y a Y + 5 na coluna 0, a cada PILAR_CADA fileiras: a mesma regra do
+	 * rasaEstacao): a base 10 (PlantaDoMetro.chaoEm) o tira do lastro (o conserto do metrô, 30/10/2026).
+	 */
+	public static boolean pilarDoMeio(Estacao e, int ds, int lado) {
+		return e.pilares() && lado == 0 && Math.floorMod(ds, PILAR_CADA) == PILAR_CADA / 2;
+	}
+
 	private static void rasaEstacao(Ref r, Estacao e, int s, int lado) {
 		int a = Math.abs(lado);
 		if (a > 8) {

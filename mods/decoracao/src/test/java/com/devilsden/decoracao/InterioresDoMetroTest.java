@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Chao;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.ParedeDeAzulejo;
+import com.devilsden.ruinas.estrada.PlanoDoMetro;
 
 /**
  * O METRÔ NA DECORAÇÃO (a decoração parte 3, a frente 1F, 18/10/2026), sem o jogo e sem a base 10 de verdade (a 1R a escreve na mesma onda:
@@ -231,5 +232,78 @@ class InterioresDoMetroTest {
 				assertTrue(f >= c / 2 && f <= c * 2, "a fração de " + e.getKey() + " longe da chance: " + f);
 			}
 		}
+	}
+
+	/**
+	 * O CONSERTO DO METRÔ (30/10/2026; o integrador fotografou a plataforma vazia, e o save do teste_d3_conserto não tinha nenhum miúdo de
+	 * chão no metrô, só os relógios de parede): cada miúdo de chão do metrô de verdade (as 4 metrópoles do oMetroDeVerdadePelaBase10) ASSENTA
+	 * no plano do chunk dele (o que o ObrasDoMetro constrói antes da decoração): o ar onde fica e, embaixo, a face cheia (o miúdo) ou a laje
+	 * de baixo (a camada fina da meia-laje). A medida de antes: os mesmos sorteios sem a camada fina (o miúdo de bloco inteiro também na
+	 * meia-laje, como era; a via já fora): só assentam os das estações de piso inteiro e os do mezanino.
+	 */
+	@Test
+	void cadaMiudoAssentaNoPlanoDoChunk() {
+		com.devilsden.ruinas.povoado.Povoados povoados = new com.devilsden.ruinas.povoado.Povoados(91, (x, z) -> false);
+		double[] pesos = {25, 25, 25, 25};
+		int metros = 0;
+		int[] estacoes = new int[2];
+		int naLaje = 0;
+		int inteiros = 0;
+		int antes = 0;
+		int antesAssentam = 0;
+		Map<Mobilia, Integer> porMovel = new EnumMap<>(Mobilia.class);
+		for (long semente = 1; metros < 4 && semente < 60; semente++) {
+			com.devilsden.ruinas.povoado.Povoados.Povoado m = new com.devilsden.ruinas.povoado.Povoados.Povoado(
+					com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE, 5000, -3000, 470 + (int) (semente * 7 % 50), semente);
+			com.devilsden.ruinas.estrada.Greide g = new com.devilsden.ruinas.estrada.Greide(
+					(x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+			com.devilsden.ruinas.cidade.PlantaDoMetro metro = com.devilsden.ruinas.cidade.PlantaDaMetropole.de(m, povoados, g, List.of(), pesos).metro();
+			if (metro == null) {
+				continue;
+			}
+			metros++;
+			Map<Long, PlanoDoMetro.Plano> planos = new HashMap<>();
+			for (com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao e : metro.estacoes()) {
+				com.devilsden.ruinas.cidade.PlantaDoMetro.Linha l = metro.linhas().get(e.linha());
+				int xa = l.x(e.s() - 24, -9);
+				int xb = l.x(e.s() + 24, 9);
+				int za = l.z(e.s() - 24, -9);
+				int zb = l.z(e.s() + 24, 9);
+				int x0 = Math.min(xa, xb);
+				int z0 = Math.min(za, zb);
+				int x1 = Math.max(xa, xb);
+				int z1 = Math.max(za, zb);
+				estacoes[e.plataforma() - Math.floor(e.plataforma()) >= 0.5 ? 1 : 0]++;
+				for (Interiores.Movel mv : InterioresDoMetro.doMetro(metro, x0, z0, x1, z1)) {
+					if (mv.mobilia().naParede()) {
+						continue;
+					}
+					PlanoDoMetro.Plano plano = planos.computeIfAbsent(LixoNasRuas.chave(mv.x() >> 4, mv.z() >> 4),
+							k -> PlanoDoMetro.doChunk(metro, mv.x() & ~15, mv.z() & ~15));
+					assertTrue(InterioresDoMetro.assentaNoPlano(mv, plano), "o miúdo não assenta no plano do chunk: " + mv);
+					porMovel.merge(mv.mobilia(), 1, Integer::sum);
+					if (mv.mobilia().naLaje()) {
+						naLaje++;
+					} else {
+						inteiros++;
+					}
+				}
+				for (Interiores.Movel mv : InterioresDoMetro.doChao(metro.chaoEm(x0, z0, x1, z1), List.of(), metro.semente())) {
+					antes++;
+					PlanoDoMetro.Plano plano = planos.computeIfAbsent(LixoNasRuas.chave(mv.x() >> 4, mv.z() >> 4),
+							k -> PlanoDoMetro.doChunk(metro, mv.x() & ~15, mv.z() & ~15));
+					if (InterioresDoMetro.assentaNoPlano(mv, plano)) {
+						antesAssentam++;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o metrô assenta (%d metrópoles, %d estações de piso inteiro e %d de meia-laje): %d miúdos de bloco inteiro e %d"
+				+ " na camada fina, todos no plano do chunk; antes, %d de %d assentavam; %s%n", metros, estacoes[0], estacoes[1], inteiros, naLaje, antesAssentam,
+				antes, porMovel);
+		assertEquals(4, metros, "faltou metrópole com metrô na amostra");
+		assertTrue(estacoes[0] > 0 && estacoes[1] > 0, "a amostra sem as duas alturas de plataforma");
+		assertTrue(naLaje > 0 && inteiros > 0, "faltou a camada fina ou o miúdo de bloco inteiro");
+		assertTrue(antesAssentam < antes, "antes já assentava tudo: a falha seria outra");
 	}
 }

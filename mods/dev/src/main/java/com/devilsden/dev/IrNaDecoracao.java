@@ -152,10 +152,93 @@ final class IrNaDecoracao {
 		return 1;
 	}
 
-	private record NoPredio(Planta planta, Predio predio) {
+	record NoPredio(Planta planta, Predio predio) {
 	}
 
-	private static List<NoPredio> predios(Rodovias rodovias, int px, int pz, int raio, Ambiente alvo) {
+	/**
+	 * Os ambientes que só o TERMINAL do aeroporto tem (o InterioresDoAeroporto.ambientes da 1D: o térreo partido em saguão, revista e
+	 * restituição; o andar de cima, a espera). O conserto da onda 1 (25/10/2026): a busca deles vai só nos terminais, e mais longe. A rodada de
+	 * 18/10/2026 (o d3-dentro) achou 0 a até 8.000 blocos da metrópole (-2720, -4573): o terminal mais perto dela fica a ~12.800 (o do
+	 * internacional da metrópole (7124, 4425), o ConsertoDaOnda1Test), e a busca de todos os prédios a 8.000 já levava 14 s (o servidor
+	 * "Can't keep up"); a dos terminais a 32.000 leva menos de 1 s na conta dos testes.
+	 */
+	static final java.util.Set<Ambiente> DO_TERMINAL = java.util.EnumSet.of(Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA);
+	/** Até onde o ir procura: os prédios todos (a cidade, a vila, a beira da rodovia) e só os terminais (os aeroportos, em ~20% das metrópoles). */
+	static final int[] BUSCAS = {1500, 4000, 8000};
+	static final int[] BUSCAS_DO_TERMINAL = {4000, 12000, 24000, 32000};
+
+	/** O cômodo que o ir achou: a planta, o prédio, o cômodo (o mais mobiliado do ambiente no prédio) e o mobiliado do prédio. */
+	record Achado(Planta planta, Predio predio, Comodos.Comodo comodo, Interiores.Mobiliado mobiliado) {
+	}
+
+	/** Os terminais dos aeroportos a até 'raio' (a caixa), do mais perto para o mais longe (o meio do prédio). */
+	static List<NoPredio> terminais(Rodovias rodovias, int px, int pz, int raio) {
+		List<NoPredio> lista = new ArrayList<>();
+		for (com.devilsden.ruinas.cidade.PlantaDoAeroporto pa : rodovias.aeroportos().perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
+			for (Predio p : pa.predios()) {
+				if (p.tipo() == Predio.Tipo.TERMINAL) {
+					lista.add(new NoPredio(pa, p));
+				}
+			}
+		}
+		lista.sort(Comparator.comparingDouble(n -> Math.hypot((n.predio().x0() + n.predio().x1()) / 2.0 - px,
+				(n.predio().z0() + n.predio().z1()) / 2.0 - pz)));
+		return lista;
+	}
+
+	/**
+	 * O INDICE-ésimo prédio, do mais perto de (px, pz), que TEM um cômodo do 'alvo' com móveis (ou o cômodo da 'cena'; e, com o 'foco', só
+	 * o cômodo que tem esse móvel): o cômodo mais mobiliado dele. Null se não há; 'contados'[0] diz quantos havia na última busca. Os
+	 * ambientes do terminal (DO_TERMINAL) só nos terminais, a até 32.000 blocos (a caixa); o resto em todos os prédios, a até 8.000.
+	 */
+	static Achado achar(Rodovias rodovias, Ambiente alvo, Interiores.Cena qualCena, Mobilia foco, int indice, int px, int pz, int[] contados) {
+		boolean cena = qualCena != null;
+		boolean doTerminal = !cena && DO_TERMINAL.contains(alvo);
+		for (int busca : doTerminal ? BUSCAS_DO_TERMINAL : BUSCAS) {
+			int achados = 0;
+			for (NoPredio n : doTerminal ? terminais(rodovias, px, pz, busca) : predios(rodovias, px, pz, busca, alvo)) {
+				Predio p = n.predio();
+				Interiores.Mobiliado mobiliado = Mobiliar.mobiliadoDoPredio(rodovias, n.planta(), p);
+				if (cena && mobiliado.cena() != qualCena) {
+					continue;
+				}
+				Volume v = rodovias.volume(p, n.planta().explosoes());
+				List<Interiores.Movel> moveis = mobiliado.moveis();
+				Comodos.Comodo melhor = null;
+				int mais = 0;
+				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+				for (int k = 0; k < comodos.size(); k++) {
+					Comodos.Comodo c = comodos.get(k);
+					if (cena ? k != mobiliado.comodoDaCena() : k >= mobiliado.ambientes().size() || mobiliado.ambientes().get(k) != alvo) {
+						continue;
+					}
+					int n2 = 0;
+					boolean temOFoco = foco == null;
+					for (Interiores.Movel m : moveis) {
+						boolean aqui = m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0());
+						n2 += aqui ? 1 : 0;
+						temOFoco |= aqui && m.mobilia() == foco;
+					}
+					if (temOFoco && n2 > mais) {
+						mais = n2;
+						melhor = c;
+					}
+				}
+				if (melhor == null) {
+					continue;
+				}
+				if (achados++ < indice) {
+					continue;
+				}
+				contados[0] = achados;
+				return new Achado(n.planta(), p, melhor, mobiliado);
+			}
+			contados[0] = achados;
+		}
+		return null;
+	}
+
+	static List<NoPredio> predios(Rodovias rodovias, int px, int pz, int raio, Ambiente alvo) {
 		List<NoPredio> lista = new ArrayList<>();
 		List<Long> vistos = new ArrayList<>();
 		for (Planta planta : rodovias.plantasPerto(px - raio, pz - raio, px + raio, pz + raio)) {
@@ -215,49 +298,20 @@ final class IrNaDecoracao {
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		// o índice conta os prédios que TÊM um cômodo do ambiente com móveis (a enfermaria: o hospital de mais de um andar)
-		int achados = 0;
-		for (int busca : new int[] {1500, 4000, 8000}) {
-			achados = 0;
-			for (NoPredio n : predios(rodovias, px, pz, busca, alvo)) {
-				Predio p = n.predio();
-				Volume v = rodovias.volume(p, n.planta().explosoes());
-				Interiores.Mobiliado mobiliado = Mobiliar.mobiliadoDoPredio(rodovias, n.planta(), p);
-				List<Interiores.Movel> moveis = mobiliado.moveis();
-				Comodos.Comodo melhor = null;
-				int mais = 0;
-				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
-				if (cena && mobiliado.cena() != qualCena) {
-					continue;
-				}
-				for (int k = 0; k < comodos.size(); k++) {
-					Comodos.Comodo c = comodos.get(k);
-					if (cena ? k != mobiliado.comodoDaCena() : k >= mobiliado.ambientes().size() || mobiliado.ambientes().get(k) != alvo) {
-						continue;
-					}
-					int n2 = 0;
-					boolean temOFoco = foco == null;
-					for (Interiores.Movel m : moveis) {
-						boolean aqui = m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0());
-						n2 += aqui ? 1 : 0;
-						temOFoco |= aqui && m.mobilia() == foco;
-					}
-					if (temOFoco && n2 > mais) {
-						mais = n2;
-						melhor = c;
-					}
-				}
-				if (melhor == null) {
-					continue;
-				}
-				if (achados++ < indice) {
-					continue;
-				}
-				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? qualCena.name().toLowerCase(Locale.ROOT) : null,
-						indice, foco);
-			}
+		int[] achados = {0};
+		long inicio = System.nanoTime();
+		Achado a = achar(rodovias, alvo, qualCena, foco, indice, px, pz, achados);
+		if (a != null) {
+			DevilsDenDev.LOGGER.info(String.format(Locale.ROOT, "[dd] decoracao ir: achado em %.1f s, a %.0f blocos daqui", (System.nanoTime() - inicio) / 1e9,
+					Math.hypot((a.predio().x0() + a.predio().x1()) / 2.0 - px, (a.predio().z0() + a.predio().z1()) / 2.0 - pz)));
+			return camera(ctx, jogador, a.predio(), a.comodo(), a.mobiliado(), cena ? Ambiente.ESCRITORIO : alvo, cena ? qualCena.name().toLowerCase(Locale.ROOT)
+					: null, indice, foco);
 		}
-		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + (cena ? qualCena : alvo)
-				+ (foco == null ? "" : " e " + foco.id()) + " mobiliado a até 8000 blocos"));
+		boolean doTerminal = !cena && DO_TERMINAL.contains(alvo);
+		String falha = "[dd] só há " + achados[0] + " prédios com " + (cena ? qualCena : alvo) + (foco == null ? "" : " e " + foco.id()) + " mobiliado a até "
+				+ (doTerminal ? BUSCAS_DO_TERMINAL[BUSCAS_DO_TERMINAL.length - 1] : BUSCAS[BUSCAS.length - 1]) + " blocos" + (doTerminal ? " (só os terminais)" : "");
+		DevilsDenDev.LOGGER.info(falha);
+		ctx.getSource().sendFailure(Component.literal(falha));
 		return 0;
 	}
 

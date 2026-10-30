@@ -11,7 +11,8 @@ em `f3cf1083`, que envelhece).
 
 ## O estado
 
-**A onda 1 feita e integrada (18/10/2026), para o dono revisar; faltam as fotos.** O dono respondeu às 13 perguntas e tirou as restrições
+**A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito (25/10/2026, no ramo
+`worktree-agent-ae482fd3fb82030d9`, para o integrador): faltam as fotos dele (o `d3-conserto`).** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
 registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]].
 
@@ -31,7 +32,8 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   4.883); o terminal da 1R muda só as células do saguão e do miolo do anel (539 cômodos iguais; o hangar e a torre iguais,
   `0xC3F6C245395D4071` em 844 móveis). As outras digitais (as de antes e as que cada frente mudou com a prova dela) passaram no build juntado sem mudar.
 - **O build inteiro** pelo script de vaga (18/10/2026): os 7 mods compilam e passam os 1.011 casos de 162 classes (o de descoberta, das 16:32 às 17:13, e o final, das 17:23 às 17:38, que refez o Carros, a decoração e o dev). O de descoberta achou um defeito de junção: o executor dos testes do Carros (1.536 MB) caiu sem memória nas 3 últimas das 42 classes, que sozinhas passam; foi a 2.560 MB (o `mods/carros/build.gradle` e o [[../../../arquitetura/13-os-avioes]]). Os testes de tempo passaram com a máquina carregada. `python lab/t_docs.py` passa.
-- **O medidor de repetição na amostra cheia** (60 caminhadas de 10 km, o código juntado, 18/10/2026): 73 das 76 checagens passam; furam as mesmas três que a 1R mediu sozinha, as catracas que a vocação da vila mexe (a silhueta da escola 0,182 com o teto 0,18, a do mercado 0,125 com o teto 0,12, os caminhões de lixo longe da caçamba 0,455 com o teto 0,43); o kit da vila 0,47 por caminhada; o caminhão de lixo 0,550 (o teto 0,55). A amostra do build (20 caminhadas) passa. A junção não acrescentou nenhuma.
+- **O medidor de repetição na amostra cheia** (60 caminhadas de 10 km, o código juntado, 18/10/2026; desde 25/10/2026, os três tetos no
+  medido, pela decisão do dono, e as 76 passam): 73 das 76 checagens passavam; furavam as mesmas três que a 1R mediu sozinha, as catracas que a vocação da vila mexe (a silhueta da escola 0,182 com o teto 0,18, a do mercado 0,125 com o teto 0,12, os caminhões de lixo longe da caçamba 0,455 com o teto 0,43); o kit da vila 0,47 por caminhada; o caminhão de lixo 0,550 (o teto 0,55). A amostra do build (20 caminhadas) passa. A junção não acrescentou nenhuma.
 - **Ficou para depois** (o corte de cada frente, no [[plano-onda1]] §4): a correia nos silos e no alto-forno (1M: muda os desenhos da
   indústria); as pinturas de resgate e de trânsito da moto, a pilha de patinetes, o encostado e o patinete no patamar do metrô, o fora de
   estrada sem pneu, na oficina e amassado, o caminhão da rampa do aterro (a base 9, onda 3) e o carro encostado no hidrante (1C; o contrato
@@ -40,7 +42,30 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 - **Decidido pelo dono (25/10/2026,** [[../../01-capitulo-1-ambientacao]]**, "A volta ao Max"):** o kit da vila fica em 0,467 (a meta era
   ≤ 0,4; era 1,133); os três limites do medidor que a vocação passou sobem para o valor medido; a planta da mina passa a variar de uma mina
   para outra; o conserto das 5 fotos que falharam vem antes da onda 2.
-- **As fotos (do integrador, uma rodada por vez, com a máquina livre):** os 5 roteiros, cada um no seu mundo novo, a semente 20261003:
+- **O conserto da onda 1 (25/10/2026, feito; as fotos são do integrador):** as 5 falhas eram das BUSCAS do `/dd` (o alvo existia e a câmera
+  não o achava), e não da geração: o terminal mais perto da metrópole das rodadas fica a 12.952 blocos (a busca ia a 8.000: agora só nos
+  terminais, a até 32.000); a esteira ia pelo `Rodovias.metropolesPerto`, que só vê as 9 células do meio da caixa (agora pelos aeroportos, a
+  até 24.000); o carro partido mais perto fica a 7.071 (a busca ia a 4.000: agora 4.000, 8.000 e 16.000); a mina grande mais perto, a 24.245
+  (ia a 16.000: agora até 32.000); o metrô procurava os miúdos a até 512 de quem chamava (agora a cidade inteira). Medido e provado no
+  `ConsertoDaOnda1Test` do dev, na semente 20261003 ([[../../../arquitetura/05-ferramentas-de-teste]], "O conserto da onda 1"). Junto, as
+  decisões do dono: a PLANTA DA MINA VARIA (o espelho, a troca da britagem e o giro da cava, cada um em metade das minas; 15 dos 16 arranjos
+  nas 76 minas dos testes; a digital das minas `0x3AE1D0BAD56F236D` → `0xEE6A0C9F8C5FB70C`, com a prova: na regra de antes, a de antes
+  exata; [[../../../arquitetura/20-a-mineradora]]) e os TRÊS TETOS do medidor no medido (a escola 0,182, o mercado 0,125, os caminhões
+  longe da caçamba 0,455: [[../../../arquitetura/08-cidades-e-estradas]]). ⚠ Achado para o dono decidir: o saguão do internacional perde o
+  teto em 5 dos 8 internacionais a até 32.000 (o alto cortado pelo estrago de sempre) e fica sem o check-in (a decoração só mobília o cômodo
+  com teto); o roteiro do conserto vai ao terminal regional que tem tudo.
+- **As fotos do conserto (25/10/2026, do integrador) e o conserto do metrô (30/10/2026, feito):** o aeroporto por dentro, a esteira, o carro
+  partido e as minas variando apareceram; o metrô saiu VAZIO nas fotos de 3 blocos. O save confirmou: nenhum miúdo de chão no metrô, só os
+  relógios de parede. A plataforma de 37 das 42 estações é a laje de baixo (meia-laje), e o miúdo pedia a face firme; a via dava o y do ar.
+  Agora a meia-laje leva a camada fina (a regra da calçada) e a via, nada; provado no plano de cada chunk
+  ([[../../../arquitetura/05-ferramentas-de-teste]], "O metrô vazio nas fotos"). Na revisão do arranjo da mina, a porta da guarita e o
+  portão da oficina da mina espelhada davam para a cerca: consertado (a digital das minas → `0x8BD07C2EB8FDD62D`). ⚑ As fotos do metrô
+  pedem o save teste_d3_conserto apagado (os chunks velhos não mudam). ⚠ Para o dono: na meia-laje, o miúdo é a camada fina (o lixo, a
+  papelada, a caixa); a latinha, a PET, os jornais e as revistas de verdade só no mezanino e nas plataformas de piso inteiro, até os
+  `_NA_LAJE` deles.
+- **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
+  o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
+  falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
   `d3-mineradora` (`teste_d3_1m`), `d3-cidade` (`teste_d3_1r`), `d3-veiculos` (`teste_d3_1c`), `d3-fora` (`teste_d3_1f`) e `d3-dentro`
   (`teste_d3_1d`); a foto só prova com "[roteiro] criando o mundo" no log; a rodada repetida usa o sufixo (`_b`, `_c`). O `d3-onda1` que o plano reservou não foi escrito: a costura aparece nos 5 (o check-in e a esteira no `d3-dentro`, o armário aberto no `d3-fora`, a gôndola e o fora de estrada na mina no `d3-veiculos`, que só acha o caminhão com a mina da 1M).
 

@@ -57,6 +57,16 @@ final class IrNosVeiculos {
 			default -> 900;
 		};
 	}
+
+	/**
+	 * As buscas do "ir", da primeira (o alcance) para a mais larga: o carro partido também a 8.000 e a 16.000 (o conserto da onda 1, 25/10/2026:
+	 * ele sai em ~2% dos batidos de frente da rodovia, λ ≈ 0,15 por 10 km, e a rodada de 18/10/2026 não achou nenhum a até 4.000 da metrópole
+	 * (-2720, -4573); na semente 20261003, o mais perto fica a ~7.100 blocos, e há 6 na caixa de 16.000: o ConsertoDaOnda1Test). A de 16.000
+	 * leva ~10 s na conta dos testes (a Frota de toda rodovia da caixa): só se as de antes não acham.
+	 */
+	static int[] buscas(String tipo) {
+		return tipo.equals("metade") ? new int[] {4000, 8000, 16000} : new int[] {alcance(tipo)};
+	}
 	private static final List<String> TIPOS = List.of("moto_da_policia", "moto_na_delegacia", "moto_no_bloqueio", "moto_no_presidio", "moto_na_calcada",
 			"patinete", "fora_de_estrada", "metade", "lixo_no_aterro", "gondola");
 
@@ -137,6 +147,18 @@ final class IrNosVeiculos {
 		return saida;
 	}
 
+	/** Os veículos da primeira busca (buscas) que tem o INDICE-ésimo, ou os da última (o "ir" e o ConsertoDaOnda1Test). */
+	static List<Carro> nasBuscas(Rodovias r, String tipo, int px, int pz, int indice) {
+		List<Carro> l = List.of();
+		for (int busca : buscas(tipo)) {
+			l = achar(r, tipo, px, pz, busca);
+			if (indice < l.size()) {
+				break;
+			}
+		}
+		return l;
+	}
+
 	/** O jeito do veículo (para o texto e a contagem). */
 	static String jeito(Carro c) {
 		String pose = c.rolagem() == 0 ? "de pé" : Math.abs(c.rolagem()) < 20 ? "no descanso" : "deitado";
@@ -153,10 +175,11 @@ final class IrNosVeiculos {
 	private static int ir(CommandContext<CommandSourceStack> ctx, String tipo) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		Rodovias r = Rodovias.de(jogador.serverLevel());
-		List<Carro> l = achar(r, tipo, jogador.getBlockX(), jogador.getBlockZ(), alcance(tipo));
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		int[] buscas = buscas(tipo);
+		List<Carro> l = nasBuscas(r, tipo, jogador.getBlockX(), jogador.getBlockZ(), indice);
 		if (indice >= l.size()) {
-			String falha = "[dd] só há " + l.size() + " (" + tipo + ") a até " + alcance(tipo) + " blocos";
+			String falha = "[dd] só há " + l.size() + " (" + tipo + ") a até " + buscas[buscas.length - 1] + " blocos";
 			DevilsDenDev.LOGGER.info(falha);
 			ctx.getSource().sendFailure(Component.literal(falha));
 			return 0;

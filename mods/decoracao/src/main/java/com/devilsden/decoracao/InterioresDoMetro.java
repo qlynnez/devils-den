@@ -5,11 +5,13 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.ParedeDeAzulejo;
+import com.devilsden.ruinas.estrada.PlanoDoMetro;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 
@@ -28,6 +30,12 @@ import net.minecraft.world.level.WorldGenLevel;
  * ambiente (receita) ficam vazias; os ambientes servem à complementaridade (ONDE) e à contagem.
  * Os empréstimos da linha (o assento de embarque, o monitor, a placa, o abrigo de mangueira) entram quando existirem (a costura de cada
  * onda); a mancha na frente das portas abertas dos vagões e os posters (o painel de anúncio, da 1R) ficam com eles.
+ * O CONSERTO DO METRÔ (30/10/2026; o integrador fotografou a plataforma vazia no teste_d3_conserto, e o save não tinha nenhum miúdo de
+ * chão no metrô inteiro, só os relógios de parede): o miúdo só entrava com a face firme embaixo, e a plataforma, a ilha, o patamar e a
+ * passagem da estação de piso em MEIO BLOCO são a laje de baixo (a base 10 avisa: naLaje). Ali o miúdo vira a CAMADA FINA desenhada meio
+ * bloco abaixo (LixoNasRuas.naLaje: a regra da calçada de meia-laje, a mesma dos _NA_LAJE reservados), conferida no mundo pela laje de
+ * baixo (Mobiliar.cabeNaLaje). A VIA fica sem miúdo: a base 10 dava o y do ar de cima do lastro (consertado na 1R), e nem no bloco certo
+ * o miúdo assenta (a beira do lastro inclinado fica 2 px abaixo do bloco, e o dono tem os trilhos e os dormentes por cima).
  */
 public final class InterioresDoMetro {
 	/** O sal do metrô na decoração (reservado no plano-onda1, a 1F). */
@@ -36,14 +44,15 @@ public final class InterioresDoMetro {
 	static final double NA_PLATAFORMA = 0.035;
 	static final double NO_MEZANINO = 0.03;
 	static final double NO_ACESSO = 0.05;
-	static final double NA_VIA = 0.02;
+	/** A via não tem onde o miúdo assentar (o conserto do metrô, 30/10/2026: era 0,02, e nenhum chegava ao mundo). */
+	static final double NA_VIA = 0;
 	/** A chance de cada parede de azulejo (a célula da frente dela) ter o extintor e o relógio. */
 	static final double EXTINTOR = 0.012;
 	static final double RELOGIO = 0.006;
 
 	/** Os ambientes de cada móvel novo da família (o Interiores.ONDE_DA_PARTE_3; o teste da 1F reprova o móvel fora da lista dele). */
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.of(
-			Mobilia.LATINHA, EnumSet.of(Ambiente.PLATAFORMA_DO_METRO, Ambiente.MEZANINO_DO_METRO, Ambiente.ACESSO_DO_METRO, Ambiente.VIA_DO_METRO),
+			Mobilia.LATINHA, EnumSet.of(Ambiente.PLATAFORMA_DO_METRO, Ambiente.MEZANINO_DO_METRO, Ambiente.ACESSO_DO_METRO),
 			Mobilia.JORNAL_ENROLADO, EnumSet.of(Ambiente.PLATAFORMA_DO_METRO, Ambiente.MEZANINO_DO_METRO),
 			Mobilia.REVISTAS, EnumSet.of(Ambiente.PLATAFORMA_DO_METRO, Ambiente.MEZANINO_DO_METRO));
 
@@ -74,11 +83,9 @@ public final class InterioresDoMetro {
 		};
 	}
 
-	/** O que vai na célula do ambiente, pelo dado (sem o volume grande: o metrô não é a calçada). */
+	/** O que vai na célula do ambiente, pelo dado (sem o volume grande: o metrô não é a calçada; a via fica sem miúdo). */
 	static Mobilia qual(Ambiente a, double u) {
 		return switch (a) {
-			case VIA_DO_METRO -> u < 0.25 ? Mobilia.LIXO_ESPALHADO : u < 0.45 ? Mobilia.SACOLA_RASGADA : u < 0.65 ? Mobilia.LATINHA
-					: u < 0.85 ? Mobilia.GARRAFA_PET : Mobilia.JORNAL_NO_CHAO;
 			case ACESSO_DO_METRO -> u < 0.28 ? Mobilia.LIXO_ESPALHADO : u < 0.46 ? Mobilia.SACOLA_RASGADA : u < 0.62 ? Mobilia.LATINHA
 					: u < 0.74 ? Mobilia.GARRAFA_PET : u < 0.86 ? Mobilia.JORNAL_NO_CHAO : u < 0.94 ? Mobilia.PAPELADA : Mobilia.CAIXA_DE_PAPELAO;
 			default -> u < 0.18 ? Mobilia.LIXO_ESPALHADO : u < 0.32 ? Mobilia.PAPELADA : u < 0.44 ? Mobilia.JORNAL_NO_CHAO : u < 0.58 ? Mobilia.LATINHA
@@ -93,15 +100,22 @@ public final class InterioresDoMetro {
 		return (h >>> 11) * 0x1.0p-53;
 	}
 
+	/** Os móveis do metrô das células e das paredes dadas, com todo chão de bloco inteiro (o metrô de mentira dos testes). */
+	public static List<Interiores.Movel> doChao(List<ChaoDoMetro> chao, List<ParedeDeAzulejo> paredes, long semente) {
+		return doChao(chao, paredes, semente, c -> false);
+	}
+
 	/**
 	 * Os móveis do metrô (no quadro do mundo: o y do ar, um acima do piso) das células de chão e das paredes dadas (as da base 10 de um
-	 * retângulo), pela semente do metrô. Cada célula de chão uma vez (a primeira da lista: a base 10 não repete), cada parede uma vez.
+	 * retângulo), pela semente do metrô. Cada célula de chão uma vez (a primeira da lista: a base 10 não repete), cada parede uma vez. Na
+	 * célula de meia-laje ('naLaje', a da base 10), a camada fina desenhada meio bloco abaixo (o mesmo dado escolhe; LixoNasRuas.naLaje);
+	 * no lastro, nada.
 	 */
-	public static List<Interiores.Movel> doChao(List<ChaoDoMetro> chao, List<ParedeDeAzulejo> paredes, long semente) {
+	static List<Interiores.Movel> doChao(List<ChaoDoMetro> chao, List<ParedeDeAzulejo> paredes, long semente, Predicate<ChaoDoMetro> naLaje) {
 		List<Interiores.Movel> saida = new ArrayList<>();
 		java.util.Set<Long> vistas = new java.util.HashSet<>();
 		for (ChaoDoMetro c : chao) {
-			if (!vistas.add(InterioresDaBase.chave(c.x(), c.y(), c.z()))) {
+			if (c.chao() == PlantaDoMetro.Chao.LASTRO || !vistas.add(InterioresDaBase.chave(c.x(), c.y(), c.z()))) {
 				continue;
 			}
 			Ambiente a = ambiente(c.chao());
@@ -109,10 +123,15 @@ public final class InterioresDoMetro {
 				continue;
 			}
 			Mobilia m = qual(a, dado(semente, c.x(), c.z(), 1));
+			boolean laje = naLaje.test(c);
+			if (laje) {
+				m = LixoNasRuas.naLaje(m);
+			}
 			double e = dado(semente, c.x(), c.z(), 2);
 			Mobilia.Estado estado = m.tomba && e < 0.3 ? Mobilia.Estado.TOMBADO : e < 0.75 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
 			int rumo = (int) (dado(semente, c.x(), c.z(), 3) * 4);
-			saida.add(new Interiores.Movel(c.x(), c.y() + 1, c.z(), m, rumo, estado, false, LixoNasRuas.variante(m, c.x(), c.z())));
+			// a camada da meia-laje sem a variante, como na calçada (Mobiliar.porLixo)
+			saida.add(new Interiores.Movel(c.x(), c.y() + 1, c.z(), m, rumo, estado, false, laje ? 0 : LixoNasRuas.variante(m, c.x(), c.z())));
 		}
 		for (ParedeDeAzulejo p : paredes) {
 			if (p.altura() < 2 || !vistas.add(InterioresDaBase.chave(p.x(), p.y(), p.z()) ^ 0x5A5AL << 60)) {
@@ -130,15 +149,62 @@ public final class InterioresDoMetro {
 		return saida;
 	}
 
+	/**
+	 * O miúdo de chão ASSENTA no plano do metrô (a prova do conserto do metrô, 30/10/2026; a conta, sem o mundo): o 'plano' é o do chunk dele
+	 * (PlanoDoMetro.doChunk, o mesmo que o ObrasDoMetro constrói antes da decoração); onde ele fica, o ar; embaixo, a face de cima cheia (o
+	 * miúdo) ou a laje de meio bloco de baixo (a camada fina, o _NA_LAJE). É o que o Mobiliar.cabe e o cabeNaLaje conferem no mundo.
+	 */
+	public static boolean assentaNoPlano(Interiores.Movel m, PlanoDoMetro.Plano plano) {
+		for (PlanoDoMetro.Coluna c : plano.colunas()) {
+			if (c.x() != m.x() || c.z() != m.z()) {
+				continue;
+			}
+			PlanoDoMetro.Faixa onde = faixa(c, m.y());
+			PlanoDoMetro.Faixa baixo = faixa(c, m.y() - 1);
+			if (onde == null || baixo == null || !doAr(onde.material())) {
+				return false;
+			}
+			boolean laje = baixo.material() == PlanoDoMetro.Material.LAJE_DE_CALCADA || baixo.material() == PlanoDoMetro.Material.BORDA
+					|| baixo.material() == PlanoDoMetro.Material.LAJE_DE_CONCRETO || baixo.material() == PlanoDoMetro.Material.LAJE_DE_ENTULHO;
+			if (m.mobilia().naLaje()) {
+				// a laje de baixo (a variante 0 do ObrasDoMetro.laje)
+				return laje && baixo.v() == 0;
+			}
+			return switch (baixo.material()) {
+				case CONCRETO, CONCRETO_RACHADO, CALCADA, AZULEJO, ADUELA -> true;
+				case LASTRO -> baixo.v() >= 8;
+				default -> laje && baixo.v() != 0;
+			};
+		}
+		return false;
+	}
+
+	/** A faixa que fica no y da coluna (a última escrita que o cobre: a ordem do plano), ou null. */
+	private static PlanoDoMetro.Faixa faixa(PlanoDoMetro.Coluna c, int y) {
+		PlanoDoMetro.Faixa f = null;
+		for (PlanoDoMetro.Faixa x : c.faixas()) {
+			if (y >= x.y0() && y <= x.y1()) {
+				f = x;
+			}
+		}
+		return f;
+	}
+
+	/** O material que o ObrasDoMetro põe como ar. */
+	private static boolean doAr(PlanoDoMetro.Material m) {
+		return m == PlanoDoMetro.Material.AR || m == PlanoDoMetro.Material.LIMPAR_ACIMA || m == PlanoDoMetro.Material.ATERRO
+				|| m == PlanoDoMetro.Material.COBERTURA;
+	}
+
 	/** Os móveis do metrô de uma metrópole no retângulo (pela base 10). */
 	public static List<Interiores.Movel> doMetro(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
-		return doChao(metro.chaoEm(x0, z0, x1, z1), metro.paredesEm(x0, z0, x1, z1), metro.semente());
+		return doChao(metro.chaoEm(x0, z0, x1, z1), metro.paredesEm(x0, z0, x1, z1), metro.semente(), metro::naLaje);
 	}
 
 	/**
 	 * O que é da família no chunk de canto (x0, z0), fora dos Predio (chamado pelo Mobiliar.construir); diz se pôs algo: o METRÔ (só onde o
-	 * mundo tem ar e a face firme embaixo, fora dos vagões e dos veículos do chunk) e a CIDADE da 1F (LixoNasRuas.daCidade: a variante dos
-	 * miúdos das calçadas, os jornais na porta, o carrinho de bebê).
+	 * mundo tem ar e a face firme embaixo, ou a laje de baixo para a camada fina da meia-laje; fora dos vagões e dos veículos do chunk) e a
+	 * CIDADE da 1F (LixoNasRuas.daCidade: a variante dos miúdos das calçadas, os jornais na porta, o carrinho de bebê).
 	 */
 	static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		boolean fez = LixoNasRuas.daCidade(level, x0, z0, rodovias);
@@ -162,7 +228,8 @@ public final class InterioresDoMetro {
 					fez |= Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0);
 					continue;
 				}
-				if (!Mobiliar.cabe(level, pos, m.x(), m.y(), m.z(), veiculos)) {
+				if (m.mobilia().naLaje() ? !Mobiliar.cabeNaLaje(level, pos, m.x(), m.y(), m.z(), veiculos)
+						: !Mobiliar.cabe(level, pos, m.x(), m.y(), m.z(), veiculos)) {
 					continue;
 				}
 				level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
