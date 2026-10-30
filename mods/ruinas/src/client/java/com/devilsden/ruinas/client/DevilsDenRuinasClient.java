@@ -55,5 +55,9 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// a decoração parte 3 (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026): a mineradora (a 1M) e a rua, o aeroporto e o metrô (a 1R)
 		CamadasDaMineradora.iniciar();
 		CamadasDaRua.iniciar();
+		// a decoração parte 3, a onda 2, a frente 2R (30/10/2026): as grades, as barras e os recortes; o vidro do guichê é translúcido
+		for (net.minecraft.world.level.block.Block b : com.devilsden.ruinas.BlocosDaRua2R.todos()) {
+			BlockRenderLayerMap.INSTANCE.putBlock(b, b == com.devilsden.ruinas.BlocosDaRua2R.GUICHE ? RenderType.translucent() : RenderType.cutout());
+		}
 	}
 }

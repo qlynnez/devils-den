@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "x": "devilsden_ruinas:block/r2_sanfonado_x_1",
+  "denso": "devilsden_ruinas:block/r2_sanfonado_denso_1",
+  "feixe": "devilsden_ruinas:block/r2_sanfonado_feixe_1",
+  "trilho": "devilsden_ruinas:block/r2_sanfonado_trilho",
+  "cadeado": "devilsden_ruinas:block/r2_cadeado",
+  "particle": "devilsden_ruinas:block/r2_sanfonado_trilho"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    8
+   ],
+   "to": [
+    16,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#x",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#x",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    7
+   ],
+   "to": [
+    16,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trilho"
+    },
+    "south": {
+     "texture": "#trilho"
+    },
+    "east": {
+     "texture": "#trilho"
+    },
+    "west": {
+     "texture": "#trilho"
+    },
+    "up": {
+     "texture": "#trilho"
+    },
+    "down": {
+     "texture": "#trilho"
+    }
+   }
+  }
+ ]
+}

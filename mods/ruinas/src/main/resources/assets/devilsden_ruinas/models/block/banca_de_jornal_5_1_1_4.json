@@ -1,0 +1,143 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chapa": "devilsden_ruinas:block/r2_banca_chapa_4",
+  "porta": "devilsden_ruinas:block/r2_banca_porta_4",
+  "faixa": "devilsden_ruinas:block/r2_banca_faixa_4",
+  "queimada": "devilsden_ruinas:block/r2_banca_queimada",
+  "teto": "devilsden_ruinas:block/r2_banca_teto",
+  "armacao": "devilsden_ruinas:block/r2_banca_armacao",
+  "expositor": "devilsden_ruinas:block/r2_banca_expositor",
+  "particle": "devilsden_ruinas:block/r2_banca_chapa_4"
+ },
+ "elements": [
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa"
+    },
+    "south": {
+     "texture": "#chapa"
+    },
+    "east": {
+     "texture": "#chapa"
+    },
+    "west": {
+     "texture": "#chapa"
+    },
+    "up": {
+     "texture": "#chapa"
+    },
+    "down": {
+     "texture": "#chapa"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa"
+    },
+    "south": {
+     "texture": "#chapa"
+    },
+    "east": {
+     "texture": "#chapa"
+    },
+    "west": {
+     "texture": "#chapa"
+    },
+    "up": {
+     "texture": "#chapa"
+    },
+    "down": {
+     "texture": "#chapa"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    1,
+    13.9
+   ],
+   "to": [
+    14,
+    12,
+    13.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#expositor",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#expositor",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    0
+   ],
+   "to": [
+    17,
+    15,
+    17
+   ],
+   "faces": {
+    "north": {
+     "texture": "#teto"
+    },
+    "south": {
+     "texture": "#teto"
+    },
+    "east": {
+     "texture": "#teto"
+    },
+    "west": {
+     "texture": "#teto"
+    },
+    "up": {
+     "texture": "#teto"
+    },
+    "down": {
+     "texture": "#teto"
+    }
+   }
+  }
+ ]
+}

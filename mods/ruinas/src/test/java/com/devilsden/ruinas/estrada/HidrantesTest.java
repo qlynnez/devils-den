@@ -157,8 +157,9 @@ class HidrantesTest {
 		});
 		for (int k = 0; k < cs.size(); k++) {
 			Povoado c = cs.get(k);
-			Sinalizacao sa = a.sinalizacao(c);
-			Sinalizacao sb = b.sinalizacao(c);
+			// a prova da 1R é com a 2R desligada (a 2R muda as reservas de propósito: os poços; a prova dela é o Rua2RTest)
+			Sinalizacao sa = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> a.sinalizacao(c));
+			Sinalizacao sb = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> b.sinalizacao(c));
 			assertEquals(HashDeAntes.hash(sa.parte3()), HashDeAntes.hash(sb.parte3()), "a parte 3 mudou de uma conta para a outra: " + c);
 			Sinalizacao sv = antes.get(k);
 			assertTrue(sv.parte3().isEmpty(), "a regra de antes com a parte 3");
@@ -187,6 +188,11 @@ class HidrantesTest {
 	static final long DIGITAL_DA_RUA_3 = 0xE9F574A7AC45443CL;
 	static final long[] DIGITAL_DAS_VILAS_COM_A_PARTE_3 = {0xB485EB0B5C252E75L, 0x19D443350724E72AL};
 	static final long DIGITAL_DOS_DESENHOS_COM_A_PARTE_3 = 0xAD06E745770A6869L;
+	/**
+	 * Os 300 desenhos com a 2R (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026; ◆): o poste de descida e a sirene da torre do quartel e
+	 * as paredes de cima da delegacia; na regra de antes da 2R, o DIGITAL_DOS_DESENHOS_COM_A_PARTE_3 exato.
+	 */
+	static final long DIGITAL_DOS_DESENHOS_COM_A_2R = 0x34716787CA8750F1L;
 
 	@Test
 	void asDigitaisDaParte3() {
@@ -199,13 +205,16 @@ class HidrantesTest {
 		}
 		long daRua = HashDeAntes.hash(rua);
 		long[] vilas = {HashDeAntes.daSinalizacao(r.sinalizacao(cs.get(3))), HashDeAntes.daSinalizacao(r.sinalizacao(cs.get(4)))};
-		long desenhos = HashDeAntes.hash(HashDeAntes.desenhos(r, cs));
+		long desenhos = HashDeAntes.hash(com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cs)));
+		long desenhos2R = HashDeAntes.hash(HashDeAntes.desenhos(r, cs));
 		System.out.printf(Locale.ROOT, "[medida] as digitais da parte 3: a rua 0x%016XL (%d peças), as vilas 0x%016XL e 0x%016XL, os 300 desenhos 0x%016XL%n",
 				daRua, rua.size(), vilas[0], vilas[1], desenhos);
 		assertEquals(DIGITAL_DA_RUA_3, daRua, "a rua da parte 3 mudou");
 		assertEquals(DIGITAL_DAS_VILAS_COM_A_PARTE_3[0], vilas[0], "a sinalização da vila 1 mudou");
 		assertEquals(DIGITAL_DAS_VILAS_COM_A_PARTE_3[1], vilas[1], "a sinalização da vila 2 mudou");
 		assertEquals(DIGITAL_DOS_DESENHOS_COM_A_PARTE_3, desenhos, "os 300 desenhos mudaram");
+		System.out.printf(Locale.ROOT, "[medida] os 300 desenhos com a 2R: 0x%016XL%n", desenhos2R);
+		assertEquals(DIGITAL_DOS_DESENHOS_COM_A_2R, desenhos2R, "os 300 desenhos com a 2R mudaram");
 	}
 
 	/**

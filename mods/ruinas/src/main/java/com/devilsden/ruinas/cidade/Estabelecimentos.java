@@ -55,11 +55,11 @@ public final class Estabelecimentos {
 			case POSTO -> posto(w, d, estado, semente, r);
 			case MERCADO -> mercado(w, d, estado, semente, r);
 			case HOSPITAL -> hospital(w, d, andares, estado, r);
-			case DELEGACIA -> delegacia(w, d, andares, estado, r);
+			case DELEGACIA -> delegacia(w, d, andares, estado, semente, r);
 			case ESCOLA -> escola(w, d, andares, estado, r);
 			case SHOPPING -> shopping(w, d, andares, estado, r);
 			case IGREJA -> igreja(w, d, estado, r);
-			case BOMBEIROS -> bombeiros(w, d, estado, r);
+			case BOMBEIROS -> bombeiros(w, d, estado, semente, r);
 			case GALPAO -> galpao(w, d, estado, r);
 			default -> throw new IllegalArgumentException("não é estabelecimento: " + tipo);
 		};
@@ -1059,7 +1059,7 @@ public final class Estabelecimentos {
 	 * Na frente, o mastro com a bandeira; o resto do lote é o pátio, murado com alambrado em cima e o
 	 * portão de aço.
 	 */
-	private static Desenho delegacia(int w, int d, int andares, double estado, SplittableRandom r) {
+	private static Desenho delegacia(int w, int d, int andares, double estado, long semente, SplittableRandom r) {
 		int bw = Math.min(w - 2, 12 + r.nextInt(6));
 		int bd = Math.min(d - 4, 9 + r.nextInt(3));
 		boolean centro = r.nextBoolean();
@@ -1152,6 +1152,8 @@ public final class Estabelecimentos {
 		}
 		espalhar(v, Peca.TAMBOR, 2 + r.nextInt(4), 1, bz1 + 2, w - 2, d - 2, 1, r);
 		espalhar(v, Peca.PNEUS, 1 + r.nextInt(3), 1, bz1 + 2, w - 2, d - 2, 2, r);
+		// a 2R (30/10/2026): as paredes de dentro do andar de cima (a base 11 ◆), no fim, sem sortear com o r do desenho
+		QuartelEDelegacia.naDelegacia(v, semente, bx0, bz0, bx1, bz1, andares);
 		return new Desenho(v, true);
 	}
 
@@ -1547,7 +1549,7 @@ public final class Estabelecimentos {
 	 * nada) entre pilares, a faixa vermelha com a chama, o escritório do lado; em cima, o alojamento,
 	 * com a escada no fundo da garagem. No canto do fundo, a torre de treino passa do telhado.
 	 */
-	private static Desenho bombeiros(int w, int d, double estado, SplittableRandom r) {
+	private static Desenho bombeiros(int w, int d, double estado, long semente, SplittableRandom r) {
 		int baias = w >= 19 ? 3 : 2;
 		int gw = baias * 5 + 1;
 		int ow = Math.min(7, w - 2 - gw);
@@ -1614,6 +1616,8 @@ public final class Estabelecimentos {
 			mastro(v, bx1 + 1, 1, 8, O, r);
 		}
 		espalhar(v, Peca.TAMBOR, 1 + r.nextInt(3), 0, bz1 + 1, w - 1, d - 1, 1, r);
+		// a 2R (30/10/2026): o poste de descida (◆) e a sirene na torre, no fim, sem sortear com o r do desenho
+		QuartelEDelegacia.noQuartel(v, semente, bx0, bz0, bx1, bz1, th);
 		return new Desenho(v, true);
 	}
 

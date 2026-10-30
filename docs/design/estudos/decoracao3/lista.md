@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 18/10/2026
+atualizado: 30/10/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -163,7 +163,7 @@ objeto pequeno e a cena.
   Variações: a administração com a diretoria; a revista com o pórtico e o raio-x; a enfermaria (50%); a oficina de marcenaria (as bancadas e
   as tábuas) e a de costura (com a `maquina_de_costura`, onda 4); a sala saqueada na administração. Pede a base 11 (os retângulos publicados).
   A oficina do presídio pede nome próprio (não é a OFICINA do posto); a REVISTA é a mesma do terminal. A ?7 respondida (18/10/2026): vale o código; o corredor, a administração e a sala de revista não ficam vazios.
-- [ ] **B** base 11 — os pátios e os cômodos que as Ruínas publicam (não conta entre os 289) · **2R** · [julgamento, os contratos novos]
+- [x] **B** base 11 — os pátios e os cômodos que as Ruínas publicam (não conta entre os 289) · **2R** · [julgamento, os contratos novos]
   O retângulo do pátio de trás da delegacia, no molde do `PrediosDoPresidio.patioDosVeiculos`; as baias e o pátio de trás do quartel; os
   retângulos da administração, da revista e dos pavilhões do presídio; as paredes de dentro do andar de cima da delegacia (o
   `Estabelecimentos.delegacia` ◆). Servem: a moto da polícia no pátio, o `patio_de_apreensao`, o `caminhao_na_baia`, a
@@ -268,7 +268,7 @@ objeto pequeno e a cena.
 
 #### Estrutura nova
 
-- [ ] **B** `sirene_de_alerta` — a sirene da defesa civil no poste · **2R** · [EM 32]
+- [x] **B** `sirene_de_alerta` — a sirene da defesa civil no poste · **2R** · [EM 32]
   Onde: a torre do quartel, a praça, a rotatória · rara. Variações: as 4 cornetas; 3, com uma caída no pé do poste; o cogumelo; o poste
   torto; caído com a cabeça no chão; a caixa de comando aberta, os fios cortados. Muda e apagada. A cabeça e a caixa são blocos novos; a
   reserva na `Sinalizacao` (como a do semáforo) e a peça no desenho da torre.
@@ -295,7 +295,7 @@ objeto pequeno e a cena.
 - [ ] **B** `desencarcerador` — as ferramentas hidráulicas de resgate · **2C** · [EM 26] (nota 3, sobe a B: o `carro_do_teto_cortado` usa)
   Onde: o resgate da rodovia; a garagem do quartel (a decoração empresta) · rara. Variações: o alargador; o cortador; o conjunto com a
   motobomba (2 blocos); desbotado; na bancada de ferramentas. Mora no Carros, como a mala (o Carros não lê a decoração).
-- [ ] **B** `poste_de_descida` — o cano de latão, o furo na laje e o tapete · **2R** · [EM 28] ◆
+- [x] **B** `poste_de_descida` — o cano de latão, o furo na laje e o tapete · **2R** · [EM 28] ◆
   Onde: o quartel · ocasional. Variações: inteiro; arrancado (o cano deitado no chão da garagem e o furo aberto em cima: o jogador pode
   cair); o furo tapado com as tábuas mortas; só o tapete (a decoração); o guarda-corpo torto. O desenho dos bombeiros abre o vão na laje.
 - [ ] **C** `suporte_de_epr` — os cilindros e as máscaras de respiração · **4S** · [EM 24]
@@ -1059,12 +1059,12 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Estrutura nova
 
-- [ ] **B** `banca_de_jornal` — a banca de chapa, a origem dos jornais da rua · **2R** (+3I) · [RU 33]
+- [x] **B** `banca_de_jornal` — a banca de chapa, a origem dos jornais da rua · **2R** (+3I) · [RU 33]
   Onde: a praça da vila, os cantos da rotatória, a praça seca das torres · ocasional. Variações: fechada (as portas abaixadas, o cadeado);
   aberta e revirada (os expositores vazios e os jornais espalhados em leque na calçada); tombada; arrombada (uma porta no chão); desbotada; as
   3 cores; queimada (o queimado estático) e só a armação (da `banca_de_jornal` das lacunas, fundida). O desenho nas Ruínas; os jornais e as
   revistas, de dentro e da calçada, pela decoração.
-- [ ] **B** `abrigo_de_alvenaria` — o ponto de ônibus da vila e o da beira da rodovia · **2R** · [RU 21]
+- [x] **B** `abrigo_de_alvenaria` — o ponto de ônibus da vila e o da beira da rodovia · **2R** · [RU 21]
   Onde: os pontos da vila; o acostamento perto das vilas · ocasional na vila, rara na rodovia. Variações: o da vila; o da rodovia com a baia e
   a trilha; o de madeira (as tábuas mortas e a telha: a Floresta Morta); inteiro; sem o teto; meio desabado; só o banco; a pintura
   descascada; o lixo no canto, os copos e o jornal no banco (a decoração). O ônibus parado no ponto é o de hoje.
@@ -1075,12 +1075,12 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   Onde: as calçadas, as praças; o mezanino do metrô (pela base 10) · ocasional. Variações: inteiro; o fone pendurado pelo fio, parado; sem o
   fone; sem o aparelho (só a concha e os parafusos); a concha rachada, furada ou faltando um pedaço; o poste torto; caído (a concha no chão,
   o poste deitado pelas juntas); a fileira de 2 e de 3; as 4 cores. Na `Sinalizacao`, com a reserva. Mudo.
-- [ ] **B** `tampa_de_bueiro` — a tampa de ferro, a grelha da sarjeta e a tampa da caixa da calçada · **2R** · [RU 31]
+- [x] **B** `tampa_de_bueiro` — a tampa de ferro, a grelha da sarjeta e a tampa da caixa da calçada · **2R** · [RU 31]
   Onde: as ruas, as avenidas, as sarjetas, as calçadas · comum (sorteada). Variações: a tampa inteira, rachada, afundada, deslocada ou
   sumida (o poço de 1 a 2 blocos com o anel, o degrau de ferro e o lixo no fundo: raso, sem perigo); a grelha inteira, entupida, sem uma
   barra ou sumida; a tampa da calçada aberta e vazia (os cabos levados). Os blocos novos de asfalto e de calçada nos pisos dos biomas, com a
   laje; o poço longe das linhas do metrô; os carros desviam pelas reservas.
-- [ ] **B** `calcada_de_cada_lote` — o retalho da calçada brasileira · **2R** · [RU 34] ◆
+- [x] **B** `calcada_de_cada_lote` — o retalho da calçada brasileira · **2R** · [RU 34] ◆
   Onde: todas as calçadas, lote a lote; as praças · comum (sorteada por lote). Variações: os 7 materiais (o ladrilho, a pedra portuguesa, a
   lajota, o caco, a terra...); os 4 desenhos e as 3 cores do ladrilho; as ondas e o geométrico da pedra portuguesa; inteiro, com peças
   faltando, rachado, remendado; o degrau entre os lotes; a pedra portuguesa na praça da vila (30%) e nos cantos da rotatória (30%). A
@@ -1111,7 +1111,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Estrutura nova
 
-- [ ] **B** `estacao_de_compartilhados` — a doca das bicicletas, a zona dos patinetes e a bicicleta da frota · **2R** (+3C) · [RU 15] ?11
+- [x] **B** `estacao_de_compartilhados` — a doca das bicicletas, a zona dos patinetes e a bicicleta da frota · **2R** (+3C) · [RU 15] ?11
   Onde: as calçadas da metrópole, perto do metrô · ocasional (6 a 9 por metrópole). Variações: a doca com 0 a 3 bicicletas (60% vazia); uma
   trava arrancada; a bicicleta da frota depenada presa; o totem caído, a tela estilhaçada, sem o painel solar (levado); só a chapa com os
   parafusos; a zona com a pintura apagada e 0 a 4 patinetes dentro e fora; os postes de recarga tortos; a bicicleta da frota largada longe. A
@@ -1177,15 +1177,15 @@ O dono: "posters nas paredes, coisas do gênero".
   longa (8); o mapa da rede de 2 × 2 e de 3 × 2; inteiro e desbotado; riscado (as riscas claras de 1 px, nunca letra); um ladrilho
   faltando; a moldura pendurada ou caída; o acrílico trincado; as 4 cores das linhas. Feito da rede de verdade (as linhas, as estações em
   ordem, as baldeações): o jogador conta as estações. ~40 texturas por código.
-- [ ] **B** `catraca` — a catraca de verdade e o portão de serviço · **2R** · [RU 25] ◆
+- [x] **B** `catraca` — a catraca de verdade e o portão de serviço · **2R** · [RU 25] ◆
   Onde: o mezanino; a passagem da estação rasa · comum onde há catraca. Variações: inteira, o braço travado; o braço caído (a passagem
   liberada); sem o braço; a tampa aberta com o cofre do bilhete vazio; arrancada (a chapa com os parafusos); tombada; o portão de serviço
   fechado, aberto (60%) ou arrancado. O `PlanoDoMetro` troca a GRADE de hoje pela catraca nas mesmas colunas; o caminho nunca fecha.
-- [ ] **B** `maquina_de_bilhetes` — a máquina de bilhetes e o guichê da bilheteria por dentro · **2R** · [RU 26]
+- [x] **B** `maquina_de_bilhetes` — a máquina de bilhetes e o guichê da bilheteria por dentro · **2R** · [RU 26]
   Onde: o mezanino, o patamar da rasa · comum no metrô. Variações: inteira; a tela estilhaçada; arrombada (a porta aberta, o cofre vazio);
   tombada de cara no chão; sem a frente; o guichê com o vidro inteiro, trincado ou sem; por dentro, a giratória tombada, a papelada e a gaveta
   aberta (os móveis de hoje, pela base 10). No molde do `caixa_eletronico`.
-- [ ] **B** `portao_sanfonado` — a grade pantográfica · **2R** · [RU 29] ◆
+- [x] **B** `portao_sanfonado` — a grade pantográfica · **2R** · [RU 29] ◆
   Onde: os acessos do metrô, as fachadas das lojas, as farmácias · ocasional. Variações: fechado com o cadeado (fecha a passagem); meio
   aberto; aberto, o feixe no canto; arrombado (as barras do meio dobradas a 22,5°); caído; o cadeado cortado com a corrente pendurada. A
   regra da única entrada do acesso; a Peca nova na fachada da loja.

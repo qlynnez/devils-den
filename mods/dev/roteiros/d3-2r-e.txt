@@ -1,0 +1,113 @@
+# A 5ª RODADA DA FRENTE 2R (30/10/2026, a revisão do integrador, 2ª tentativa), num mundo NOVO (teste_d3_2r_e), sem mudar o código. Na 4ª
+# (d3-2r-d), a sirene saiu inteira mas pequena (a 9 e 10 blocos) e a máquina inteira de novo com a caverna: a câmera a 2 e 3 na frente dela
+# caía dentro da rocha (o espectador vê através), porque ao lado da máquina inteira chega um acesso. Agora: 1. a CABEÇA da sirene de perto
+# (a câmera a 4 blocos, na altura das cornetas: a busca mira o pé, e o tp relativo levanta o olhar 60 graus) e o PÉ com a caixa de comando,
+# a de 4 cornetas e a de 3 (a caída no pé); a da torre a 3 blocos. 2. A máquina inteira por vários lados (a 1 na frente, as diagonais, de
+# lado, de cima), e a 2ª máquina inteira mais perto, com a espera longa: uma delas fica no ar do mezanino. O Rua2RNasBuscasTest (dev) segue
+# este roteiro também, na conta da semente.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". O metrô: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2r_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1a. a sirene de 4 cornetas da vila (-6558, -7549): a cabeça e o pé
+comando dd ir -6558 -7549 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_de_pe 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_de_pe 0 diagonal 4 8
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-60
+esperar 60
+foto d3r_e_sirene_cabeca
+comando dd ir -6558 -7549 60 0 90
+sincronizar 2400
+esperar 60
+comando dd rua2r ir sirene_de_pe 0 outro_lado 4 8
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-60
+esperar 60
+foto d3r_e_sirene_cabeca_outro_lado
+comando dd ir -6558 -7549 60 0 90
+sincronizar 2400
+esperar 60
+comando dd rua2r ir sirene_de_pe 0 diagonal 4 1
+sincronizar 2400
+esperar 100
+foto d3r_e_sirene_pe
+# ------------------------------------------------------------------- 1b. a de 3 cornetas da vila (1159, -1694): a cabeça e a caída no pé
+comando dd ir 1159 -1694 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_tres 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_tres 0 diagonal 4 8
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-60
+esperar 60
+foto d3r_e_sirene_tres_cabeca
+comando dd ir 1159 -1694 60 0 90
+sincronizar 2400
+esperar 60
+comando dd rua2r ir sirene_tres 0 diagonal 4 1
+sincronizar 2400
+esperar 100
+foto d3r_e_sirene_tres_pe
+# ------------------------------------------------------------------- 1c. a da torre do quartel da vila (-11089, -6413), a 3 blocos
+comando dd ir -11089 -6413 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_da_torre 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_da_torre 0 diagonal 3 0
+sincronizar 2400
+esperar 100
+foto d3r_e_sirene_da_torre
+# ------------------------------------------------------------------- 2. a máquina inteira por vários lados (a espera longa)
+comando dd ir -15553 -7267 90 0 90
+sincronizar 8000
+esperar 600
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir maquina_inteira 0 frente 1 0
+sincronizar 8000
+esperar 1000
+foto d3r_e_maquina_frente
+comando dd rua2r ir maquina_inteira 0 diagonal 2 0
+sincronizar 2400
+esperar 200
+foto d3r_e_maquina_diagonal
+comando dd rua2r ir maquina_inteira 0 diagonal_tras 2 0
+sincronizar 2400
+esperar 200
+foto d3r_e_maquina_diagonal_tras
+comando dd rua2r ir maquina_inteira 0 lado 2 0
+sincronizar 2400
+esperar 200
+foto d3r_e_maquina_lado
+comando dd rua2r ir maquina_inteira 0 outro_lado 2 0
+sincronizar 2400
+esperar 200
+foto d3r_e_maquina_outro_lado
+comando dd rua2r ir maquina_inteira 1 frente 3 0
+sincronizar 8000
+esperar 800
+foto d3r_e_maquina_2
+comando dd rua2r ir maquina_inteira 1 diagonal 2 0
+sincronizar 2400
+esperar 200
+foto d3r_e_maquina_2_diagonal
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+esperar 40

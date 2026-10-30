@@ -1,0 +1,106 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "lixo": "devilsden_ruinas:block/r2_fundo_lixo",
+  "degrau": "devilsden_ruinas:block/r2_degrau",
+  "particle": "devilsden_ruinas:block/r2_fundo_lixo"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lixo"
+    },
+    "south": {
+     "texture": "#lixo"
+    },
+    "east": {
+     "texture": "#lixo"
+    },
+    "west": {
+     "texture": "#lixo"
+    },
+    "up": {
+     "texture": "#lixo"
+    },
+    "down": {
+     "texture": "#lixo"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3,
+    4
+   ],
+   "to": [
+    8,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lixo"
+    },
+    "south": {
+     "texture": "#lixo"
+    },
+    "east": {
+     "texture": "#lixo"
+    },
+    "west": {
+     "texture": "#lixo"
+    },
+    "up": {
+     "texture": "#lixo"
+    },
+    "down": {
+     "texture": "#lixo"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    3,
+    9
+   ],
+   "to": [
+    13,
+    4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lixo"
+    },
+    "south": {
+     "texture": "#lixo"
+    },
+    "east": {
+     "texture": "#lixo"
+    },
+    "west": {
+     "texture": "#lixo"
+    },
+    "up": {
+     "texture": "#lixo"
+    },
+    "down": {
+     "texture": "#lixo"
+    }
+   }
+  }
+ ]
+}

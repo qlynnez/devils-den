@@ -1,0 +1,106 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "inox": "devilsden_ruinas:block/r2_inox",
+  "vidro": "devilsden_ruinas:block/r2_portao_vidro",
+  "particle": "devilsden_ruinas:block/r2_inox"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    2,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0.6,
+    2
+   ],
+   "to": [
+    16,
+    0.6,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#vidro",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#vidro",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    0.5,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  }
+ ]
+}

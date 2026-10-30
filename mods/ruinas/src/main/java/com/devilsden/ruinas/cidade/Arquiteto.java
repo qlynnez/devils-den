@@ -135,6 +135,15 @@ public final class Arquiteto {
 		return new Desenho(d.volume().girado(p.frente()), d.armacao());
 	}
 
+	/**
+	 * O desenho cru SEM as peças da 2R (a decoração parte 3, a frente 2R, 30/10/2026: a sirene da torre e o poste de descida do quartel, as
+	 * paredes de dentro do andar de cima da delegacia): o que a queda na metrópole varre e o medidor de variedade compara. As peças são miúdas
+	 * (não mudam o golpe nem a silhueta), e os planos da queda e as silhuetas ficam os de antes; o corte do avião as leva como leva o resto.
+	 */
+	public static Desenho desenhoCruSemA2R(Predio p) {
+		return RegraDa2R.naRegraDeAntes(() -> desenhoCru(p));
+	}
+
 	/** O desenho do tipo do prédio (de frente para o norte), pelo sorteio r (o começo do sorteio do projetar). */
 	private static Desenho desenho(Predio p, SplittableRandom r) {
 		boolean troca = p.frente() == Predio.Frente.LESTE || p.frente() == Predio.Frente.OESTE;

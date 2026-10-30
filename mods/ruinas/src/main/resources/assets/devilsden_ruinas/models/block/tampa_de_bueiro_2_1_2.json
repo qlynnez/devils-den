@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "devilsden_ruinas:block/r2_tampa_2_1_2",
+  "bottom": "devilsden_ruinas:block/asfalto_arenoso",
+  "side": "devilsden_ruinas:block/asfalto_arenoso",
+  "particle": "devilsden_ruinas:block/asfalto_arenoso"
+ }
+}

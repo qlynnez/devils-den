@@ -54,7 +54,7 @@ public final class Assinaturas {
 
 	/** O desenho cru do prédio, de frente para o norte. */
 	public static Volume desenho(Predio p) {
-		return Arquiteto.desenhoCru(canonico(p)).volume();
+		return Arquiteto.desenhoCruSemA2R(canonico(p)).volume();
 	}
 
 	/** A classe de uma peça para a fachada e a receita: sem rumo nem eixo (o vidro X e o Z são o mesmo vidro). */

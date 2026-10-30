@@ -175,6 +175,20 @@ public final class ObrasDoMetro {
 			case ORELHAO -> com.devilsden.ruinas.BlocosDaRua.ORELHAO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 6 & 3))
 					.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_7, Math.min(6, v & 7)).setValue(com.devilsden.ruinas.BlocosDaRua.COR, v >> 3 & 3)
 					.setValue(com.devilsden.ruinas.BlocosDaRua.CIMA, (v >> 5 & 1) == 1);
+			// a frente 2R (30/10/2026): a catraca, o portão de serviço, a máquina de bilhetes, o guichê e o portão sanfonado
+			case CATRACA -> com.devilsden.ruinas.BlocosDaRua2R.CATRACA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 3 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua2R.ESTADO_6, Math.min(5, v & 7));
+			case PORTAO_DE_SERVICO -> com.devilsden.ruinas.BlocosDaRua2R.PORTAO_DE_SERVICO.defaultBlockState()
+					.setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 3 & 3)).setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_3, Math.min(2, v & 7));
+			case MAQUINA -> com.devilsden.ruinas.BlocosDaRua2R.MAQUINA_DE_BILHETES.defaultBlockState()
+					.setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 6 & 3)).setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_5, Math.min(4, v & 7))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.COR, v >> 3 & 3).setValue(com.devilsden.ruinas.BlocosDaRua.CIMA, (v >> 5 & 1) == 1);
+			case GUICHE -> com.devilsden.ruinas.BlocosDaRua2R.GUICHE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 3 & 3))
+					.setValue(com.devilsden.ruinas.BlocosDaRua.ESTADO_3, Math.min(2, v & 3)).setValue(com.devilsden.ruinas.BlocosDaRua.CIMA, (v >> 2 & 1) == 1);
+			case SANFONADO -> com.devilsden.ruinas.BlocosDaRua2R.PORTAO_SANFONADO.defaultBlockState()
+					.setValue(HorizontalDirectionalBlock.FACING, direcao(v >> 9 & 3)).setValue(com.devilsden.ruinas.BlocosDaRua2R.ESTADO_6, Math.min(5, v & 7))
+					.setValue(com.devilsden.ruinas.BlocosDaRua2R.PARTE_3, Math.min(2, v >> 3 & 3)).setValue(com.devilsden.ruinas.BlocosDaRua2R.LINHA,
+							Math.min(2, v >> 5 & 3)).setValue(com.devilsden.ruinas.BlocosDaRua2R.COR_3, Math.min(2, v >> 7 & 3));
 		};
 	}
 

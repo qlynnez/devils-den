@@ -1,0 +1,95 @@
+# A 4ª RODADA DA FRENTE 2R (30/10/2026, a revisão do integrador), num mundo NOVO (teste_d3_2r_d): três fotos que faltaram, sem mudar o
+# código. 1. A SIRENE DE PÉ INTEIRA, de perto: o /dd rua2r mira o pé do poste, e na 2ª rodada a cabeça com as cornetas ficou fora do quadro;
+# agora a câmera mais longe e, depois da busca, o tp relativo que levanta o olhar (o pitch 22 graus para cima: o poste inteiro, do pé com a
+# caixa de comando às cornetas). A de 4 cornetas da vila (-6558, -7549), a de 3 com uma caída da vila (1159, -1694) e a da torre do quartel
+# da vila (-11089, -6413), de perto (a busca mira a cabeça). 2. A MÁQUINA DE BILHETES INTEIRA do mezanino da estação 7 da metrópole
+# (-15553, -7267), com a espera longa antes da foto (na 2ª, a foto saiu antes dos chunks: os buracos cor-de-rosa) e a câmera na altura do
+# piso (com 1 acima, o olho ficava na laje do teto e o espectador via através dela). 3. O POÇO RASO DA REGRA NOVA (a tampa só no asfalto)
+# na metrópole das rodadas, de perto e de cima. O Rua2RNasBuscasTest (dev) segue este roteiro também, na conta da semente.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". O metrô: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2r_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1a. a sirene de 4 cornetas da vila (-6558, -7549)
+comando dd ir -6558 -7549 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_de_pe 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_de_pe 0 diagonal 10 3
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-22
+esperar 60
+foto d3r_d_sirene_de_pe
+comando dd ir -6558 -7549 60 0 90
+sincronizar 2400
+esperar 60
+comando dd rua2r ir sirene_de_pe 0 outro_lado 9 3
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-24
+esperar 60
+foto d3r_d_sirene_de_pe_outro_lado
+# ------------------------------------------------------------------- 1b. a sirene de 3 cornetas, uma caída no pé, da vila (1159, -1694)
+comando dd ir 1159 -1694 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_tres 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_tres 0 diagonal 10 3
+sincronizar 2400
+esperar 100
+comando tp @s ~ ~ ~ ~ ~-22
+esperar 60
+foto d3r_d_sirene_tres
+# ------------------------------------------------------------------- 1c. a sirene da torre do quartel da vila (-11089, -6413), de perto
+comando dd ir -11089 -6413 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_da_torre 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_da_torre 0 diagonal 6 0
+sincronizar 2400
+esperar 100
+foto d3r_d_sirene_da_torre
+# ------------------------------------------------------------------- 2. a máquina inteira do mezanino (a espera longa)
+comando dd ir -15553 -7267 90 0 90
+sincronizar 8000
+esperar 600
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir maquina_inteira 0 frente 3 0
+sincronizar 8000
+esperar 1200
+foto d3r_d_maquina
+comando dd rua2r ir maquina_inteira 0 frente 2 0
+sincronizar 6000
+esperar 600
+foto d3r_d_maquina_perto
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- 3. o poço raso da regra nova, na metrópole das rodadas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir tampa_poco 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir tampa_poco 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_d_poco
+comando dd rua2r ir tampa_poco 0 cima 0 3
+sincronizar 2400
+esperar 100
+foto d3r_d_poco_cima
+esperar 40

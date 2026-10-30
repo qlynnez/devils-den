@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "corpo": "devilsden_ruinas:block/r2_totem_0",
+  "tela": "devilsden_ruinas:block/r2_tela",
+  "painel": "devilsden_ruinas:block/r2_painel_solar",
+  "chapa": "devilsden_ruinas:block/r2_chapa_base",
+  "leitor": "devilsden_ruinas:block/r2_leitor",
+  "particle": "devilsden_ruinas:block/r2_totem_0"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    2,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa"
+    },
+    "south": {
+     "texture": "#chapa"
+    },
+    "east": {
+     "texture": "#chapa"
+    },
+    "west": {
+     "texture": "#chapa"
+    },
+    "up": {
+     "texture": "#chapa"
+    },
+    "down": {
+     "texture": "#chapa"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    2,
+    6
+   ],
+   "to": [
+    12,
+    4,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  }
+ ]
+}

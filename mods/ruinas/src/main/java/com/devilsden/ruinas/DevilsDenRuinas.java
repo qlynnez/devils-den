@@ -58,6 +58,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		// (a 1R)
 		BlocosDaMineradora.iniciar();
 		BlocosDaRua.iniciar();
+		// a decoração parte 3, a onda 2, a frente 2R (30/10/2026): a sirene, a banca, o abrigo, a estação dos compartilhados, a tampa de bueiro,
+		// a calçada de cada lote, o poste de descida, a catraca, a máquina de bilhetes, o guichê e o portão sanfonado
+		BlocosDaRua2R.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

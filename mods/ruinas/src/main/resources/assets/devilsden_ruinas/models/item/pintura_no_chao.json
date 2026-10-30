@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "devilsden_ruinas:block/r2_zona_patinete_0"
+ }
+}

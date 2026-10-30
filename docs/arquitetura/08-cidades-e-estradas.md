@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 25/10/2026
+atualizado: 30/10/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev); a decoração parte 3 (a frente 1R, 18/10/2026): a rua da parte 3 (o hidrante e o orelhão na lista à parte da Sinalizacao, o hidrantesPerto, o BlocosDaRua e o bloco/PecaDaRua3, o lab/gera_rua.py, o HidrantesTest), a vocação da vila (PlantaDaVila, a RegraDaParte3 e o semParte3 do Rodovias, as provas no PlantaDaVilaTest) e o /dd cidade (IrNaCidade, o roteiro d3-cidade.txt)
 ---
 
@@ -734,6 +734,57 @@ deitado e o toco) e o `orelhao` (dois blocos: o de baixo é o poste, o de cima a
 estado de 0 a 6 e a cor de 0 a 3). **Os carros ainda não desviam deles**: as peças da parte 3 não entram nas reservas de antes (a Frota
 e as digitais do mod Carros ficam iguais); o `reservasDaParte3()` dá as caixas, para o NaCalcada (a moto e a bicicleta na calçada) e o
 integrador.
+
+### A rua, o quartel e a delegacia da 2R (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026)
+O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista executável
+(`docs/design/estudos/decoracao3/lista.md`) pôs na 2R a sirene, o poste de descida, a banca, o abrigo de alvenaria, a tampa de bueiro, a
+calçada de cada lote, a estação dos compartilhados, a catraca, a máquina de bilhetes, o portão sanfonado e a base 11. ⚑ Os números são
+proposta do agente, para o dono julgar nas fotos. A chave de tudo é a `RegraDa2R` (cidade): na regra de antes (o ThreadLocal dos testes,
+e sempre que a regra de antes da parte 3 vale), nada da 2R nasce, e cada digital volta à de antes, exata.
+
+**A rua (Sinalizacao, o `rua2R()` do plano).** Depois do mobiliário de antes e da parte 3, a mesma conta da cidade põe numa lista À
+PARTE (`parte2R()`; os blocos por chunk no `parte2RNoChunk()`), com o sal próprio (`SAL_DA_RUA_2R`, os canais 2250 a 2269), as tampas
+(`tampas()`, por chunk no `tampasNoChunk()`) e as estações de aluguel (`estacoes(trecho)`, o contrato com o mod Carros, a 3C). A lista de
+antes, a da parte 3 e o hash de antes ficam iguais; as reservas dos carros ganham só os poços das tampas sumidas, no fim da lista de cada
+trecho (os carros desviam deles; as reservas de antes ficam na mesma ordem). O Mobiliario põe a lista (o `tampar` põe as tampas).
+
+| o quê | onde e quanto (⚑) |
+|---|---|
+| a banca de jornal | na praça da vila (35%: a beira sorteada, a 3 a 5 do meio dela) e num canto da rotatória da metrópole (40%); a chapa de 3 × 2, de frente para a calçada; fechada 32%, aberta e revirada 30%, arrombada (a porta no chão) 16%, queimada (o queimado estático) 11%, só a armação 11%; verde, azul ou cinza, desbotada em 40%. O gancho dos jornais e das revistas (a 3I): `parte2R(Tipo.BANCA)` |
+| a sirene de alerta | na praça da vila (20%, na beira de frente à da banca) e na rotatória (50%); o poste de 8 a 10 com a cabeça e a caixa de comando no pé; as 4 cornetas 40%, 3 com uma caída no pé 20%, o cogumelo 20%, o poste torto 8%, caída com a cabeça no chão 12%; a caixa aberta (os fios cortados) em 40%. Muda e apagada. A da torre do quartel é a do desenho (abaixo) |
+| o abrigo de alvenaria | nos pontos de placa da vila (o sorteio de 50%; cabe em ~60%): 3 ou 4 de comprimento, logo depois ou antes da placa, na plataforma de concreto, as paredes de trás e das pontas, o banco de concreto e o teto de laje (ou de telha); de reboco, rachado, tijolo, pintado (amarelo, verde ou a barra azul) ou, na vila da Floresta Morta (1 casa de madeira em 4), das tábuas mortas; inteiro 55%, sem o teto 20%, meio desabado (o entulho solto) 15%, só o banco 10%; o pictograma pintado do ônibus na parede do lado |
+| o abrigo da beira da rodovia | na rodovia que chega numa vila (70% de cada ponta de vila, de 200 a 1.400 blocos dela, fora do círculo das duas cidades e mais 40; até 2 por rodovia): a baia de asfalto ou concreto (o aterro na beira), o abrigo atrás dela no quadriculado (o eixo mais perto da rodovia; na 1ª rodada, a rodovia em diagonal o fechava num bloco), de frente para a pista; inteiro 50%, sem o teto 20%, meio desabado 15%, só o banco 15%; a trilha de terra batida até o mato em 50%; longe dos postos (60) |
+| a tampa de bueiro | na pista de toda rua (a cada 20 a 50 blocos, fora do meio bloco da laje e só onde a Estrada põe o asfalto: nem a cobertura de chão, nem o buraco, nem a borda esfarelada; a 2ª rodada de fotos achou a da conta sumida na rua coberta de terra): inteira 40%, rachada 25%, afundada 15%, deslocada 15% e SUMIDA 5% (o poço de 1 ou 2 blocos com o anel de concreto, o degrau de ferro e o fundo; raso, sem perigo; perto do metrô vira deslocada); a grelha na sarjeta de cada ponta do cruzamento (40% de cada lado: inteira 55%, entupida 25%, sem uma barra 15%, sumida 5%); a tampa da caixa na calçada de cima inteira (a cada 30 a 60: fechada 50%, aberta e vazia 30%, sem a tampa 20%). O bloco do asfalto e da calçada pelo piso do bioma (o `PISO`) |
+| a estação dos compartilhados | nas calçadas da metrópole (6 a 9: perto dos acessos do metrô, 60% de cada um, até a metade delas; o resto nas avenidas, 70% de cada uma; a 60 uma da outra): 6 a 12 travas no meio-fio (as arrancadas sorteadas), o totem (inteiro 20%, a tela estilhaçada 30%, sem o painel solar 30%, caído 12%, só a chapa 8%), a zona dos patinetes de 2 × 4 pintada no chão (a borda, o canto, o pictograma; apagada em parte), o poste de recarga (40%); a bicicleta e os patinetes são do mod Carros (a 3C, pelo `estacoes(trecho)`) |
+| longe de quê | das esquinas (a margem do bicicletário), dos postes de luz (o pé e o caído), dos pontos de ônibus (2 blocos), das outras peças (3 × 3), das rodovias (20), da calçada soterrada e do núcleo da queda |
+
+**A calçada de cada lote (◆, CalcadaDosLotes).** Cada prédio dá o pedaço da calçada da rua da fachada dele (a projeção do lote no
+trecho); o material sorteado lote a lote (o cimentado de hoje 40%, o ladrilho 15% (4 desenhos × 3 cores), a pedra portuguesa 12% (as ondas
+e a geométrica), a lajota 10%, o caco 10%, o concreto com junta 8%, a terra 5%; os pesos variam ±30% por cidade; o sorteio de cada lote é
+dele) e o desgaste (inteiro, com peças faltando, rachado, remendado). A `Estrada` troca só o bloco de CIMA da
+calçada pelo do lote (a laje fica laje, o cubo fica cubo, na mesma altura: o `CalcadaDoLote` e o `LajeDaCalcadaDoLote`, laje de baixo do
+jogo); o topo da calçada pela conta (o `Leito.topoDaCalcada`, o que a Sinalizacao, o LixoNasRuas e o NaCalcada leem) é o de antes; a
+sapata dos postes continua de concreto (a sapata aceita as duas lajes: o `BlocosDaRua2R.lajeDeCalcada`). A praça da vila de pedra
+portuguesa em 30% (a Construcao) e os cantos da rotatória em 30% (o ObrasDaRotatoria). ⚑ Fora: o degrau entre os lotes.
+
+**O quartel e a delegacia (◆, QuartelEDelegacia, no fim do desenho dos Estabelecimentos, sem sortear com o r do desenho).** O poste de
+descida em 50% dos quartéis (no fundo da garagem, a 3 da parede do lado: o cano de latão do chão até o andar de cima, o tapete, o furo na
+laje com o guarda-corpo; inteiro 50%, arrancado (o cano deitado no chão da garagem e o furo aberto: o jogador pode cair) 20%, o furo
+tapado com as tábuas mortas 12%, só o tapete 10%, o guarda-corpo torto 8%); a sirene no alto da torre de treino em 40% (as 4 cornetas,
+3 ou o cogumelo). As paredes de dentro do andar de cima da delegacia de 2 andares: a do hall da escada e a do meio, com uma porta de cada
+cômodo.
+
+**A base 11 (os retângulos que as Ruínas publicam, QuartelEDelegacia).** `patioDeTrasDaDelegacia`, `baiasDoQuartel` (da porta de aço de
+cada baia ao primeiro obstáculo: a escada, o poste de descida, o entulho; o escritório do lado não é baia), `patioDeTrasDoQuartel`,
+`administracaoDoPresidio`, `revistaDoPresidio` e `pavilhoesDoPresidio`: o `Retangulo` no mundo (x0, z0, x1, z1, o y do chão e o eixo),
+dentro do lote, o chão firme e livre (o QuartelEDelegaciaTest confere cada um no Volume do mundo).
+
+**Os blocos** (o `BlocosDaRua2R`; as texturas 16 × 16 por código, os modelos e os blockstates do `lab/gera_rua_2r.py`, com a prévia
+ampliada): a `sirene_de_alerta` e a `caixa_de_comando`, a `banca_de_jornal` (as partes, a cor, o estado), o `pictograma_pintado` e a
+`pintura_no_chao` (a zona e o ônibus, sem letra), a `trava_de_bicicleta`, o `totem_de_aluguel`, o `poste_de_recarga`, a
+`tampa_de_bueiro` (o piso, a forma e o estado; o cubo inteiro) e o `fundo_de_bueiro` (o degrau, escalável), o `poste_de_descida`, a
+`catraca`, o `portao_de_servico`, a `maquina_de_bilhetes`, o `guiche`, o `portao_sanfonado`, a `calcada_do_lote` e a
+`laje_da_calcada_do_lote`. As formas do `PecaDaRua3` guardadas por estado (a cache dele é pela forma).
 
 ### As juntas do poste (JuntasDoPoste, PecaDoPoste; o pedido do dono de 07/10/2026)
 O dono, ao aprovar o M4A1 ([[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do
@@ -2068,6 +2119,42 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   `Relatorio`: `SILHUETA_DA_ESCOLA` 0,182, o medido 2/11 = 0,1818; `SILHUETA_DO_MERCADO` 0,125, o medido 0,1246;
   `CAMINHOES_LONGE_DA_CACAMBA` 0,455, o medido 5/11 = 0,4545). A amostra cheia, refeita em 25/10/2026 com a planta da mina variando (o
   conserto da onda 1, [[20-a-mineradora]]): as 76 checagens passam.
+
+### A frente 2R da cidade (a decoração parte 3, a onda 2, 30/10/2026, na conta; as fotos no doc 05)
+- **A rua** (o Rua2RTest, as 79 cidades: as 5 do hash de antes, 67 vilas e 12 metrópoles do mundo 11 com tudo): a banca em 21 das 67 vilas
+  (31%) e em 8 das 12 metrópoles (o sorteio da rotatória é de 40%; a amostra é pequena); a sirene em 16 vilas (24%) e 4 metrópoles; o
+  abrigo de alvenaria em 30 dos 103 pontos de placa (29%); em 427.532 blocos de rua, 3.910 tampas de ferro (uma a cada ~110 blocos; 200
+  poços, 5%), 5.499 grelhas e 4.199 caixas (com a regra do asfalto; antes dela, 4.251, 218 e 7.366); os estados: o abrigo inteiro 17, sem o teto 4, meio desabado 5, só o banco 4; a banca fechada
+  9, aberta e revirada 6, arrombada 2, queimada 5, só a armação 7; a sirene de 4 cornetas 6, de 3 7, o cogumelo 3, o poste torto 4. Cada
+  peça na calçada (ou na praça) da própria rua, longe das outras; a pintura da zona só onde a obra põe a laje. O abrigo da beira da
+  rodovia: 60 em 106 rodovias que chegam nas vilas, 30% das 199 pontas de vila (221 km; 31 com a trilha), todos fora do círculo das
+  duas cidades da rodovia (a 1ª busca do `/dd rua2r` achou um no meio da metrópole: o passo da busca passava da ponta). **O custo**: a
+  sinalização de uma metrópole do hash, de 5,2 ms de CPU sem a parte 3 para 15,6 com a parte 3 e a 2R (o `oCustoDaParte3`, no build
+  inteiro de 30/10/2026; numa rodada de antes, com a máquina ocupada, 13,0 e 28,6); a 1ª versão da 2R, que perguntava o Leito a TODAS as
+  ruas da cidade em cada uma das ~20 mil colunas, custava 330,7: agora o índice das ruas por célula de 32, o `leito2R`, dá o mesmo Leito,
+  as mesmas peças. **A Frota** (o FrotaSemAQuedaTest, a metrópole sem a queda do mundo 11): com a 2R, 6 das 661 ruas mudam, todas com o
+  poço nas reservas (39 ruas têm o poço; o carro sorteado em cima dele sai), o `HASH_DA_FROTA_COM_A_2R` 0x11E46DBAC4C3BB73; na regra de
+  antes, os hashes de antes exatos (o VariacoesTest também, na regra de antes). **A decoração** (o InterioresTest): com a 2R só os móveis do
+  quartel mudam (o poste de descida no fundo da garagem), a `DIGITAL_DAS_RECEITAS_COM_A_2R` 0x242CE44FF1F3CE23 em 161.294 móveis; as
+  paredes de cima da delegacia não mudam os móveis de antes do pós-passe.
+- **As estações dos compartilhados**: 79 nas 12 metrópoles (17 perto do metrô), 658 travas (539 inteiras), os totens inteiro 11, a tela
+  estilhaçada 22, sem o painel 23, caído 13, só a chapa 10; 632 células da zona pintada (321 na laje, desenhadas meio bloco abaixo).
+- **A prova do limite da rua**: nas 5 cidades do hash, na regra de antes nenhuma peça da 2R; a lista de antes e a da parte 3 iguais; as
+  reservas dos 1.918 trechos as de antes, mais 120 poços no fim.
+- **A calçada de cada lote** (o CalcadaDosLotesTest): 2.889 lotes nas 5 cidades (o cimentado 1.049, 36%; o ladrilho 498, a lajota 367, a
+  terra 341, o concreto com junta 282, a pedra portuguesa 189, o caco 163); a maior fila do mesmo material, 2 (nenhuma de 5); de 48.853
+  colunas de calçada, 10.115 (21%) com o material de um lote; a pedra portuguesa em 30% das praças da vila e 29% das rotatórias. A prova:
+  na regra de antes nenhuma cidade tem a calçada dos lotes, e o topo da calçada pela conta é igual em 1.189 colunas.
+- **O quartel e a delegacia** (o QuartelEDelegaciaTest, 600 quartéis e 600 delegacias de lote sorteado): o poste de descida em 48% (inteiro
+  138, arrancado 62, tapado 35, só o tapete 35, torto 19), a sirene da torre em 43% (4 cornetas 126, 3 64, o cogumelo 65); 5.605 blocos de
+  parede de cima em 416 delegacias de 2 andares. A prova do limite (400 de cada): só as células do poste, da sirene e das paredes mudam;
+  o hospital e a escola (800) iguais; nos 300 desenhos do hash de antes (o CorteDaQuedaTest), um a um, só o quartel e a delegacia
+  mudam; os 300 desenhos com a parte 3 (o HidrantesTest), na regra de antes da 2R o `DIGITAL_DOS_DESENHOS_COM_A_PARTE_3` exato, e com
+  ela o `DIGITAL_DOS_DESENHOS_COM_A_2R`. Quem lê o desenho cru (a varredura da queda na metrópole e o medidor de variedade) o lê SEM a
+  2R (o `Arquiteto.desenhoCruSemA2R`): os planos da queda e as silhuetas ficam os de antes.
+- **A base 11**: 209 pátios de delegacia em 240; 549 baias em 240 quartéis (por quartel: 0 baia 1, 1 baia 38, 2 baias 92, 3 baias 109;
+  o fundo livre de 1 a 11, 88 baias de 9 ou mais: o caminhão inteiro), 208 pátios de quartel; nos 60 presídios, 60 administrações, 55
+  revistas e 108 pavilhões. Cada retângulo dentro do lote, o chão firme e livre no Volume do mundo.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:

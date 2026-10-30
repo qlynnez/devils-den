@@ -2296,7 +2296,7 @@ public final class QuedaNaMetropole {
 						continue;
 					}
 				}
-				Arquiteto.Desenho cru = Arquiteto.desenhoCru(p);
+				Arquiteto.Desenho cru = Arquiteto.desenhoCruSemA2R(p);
 				v.desenhosLidos++;
 				Volume vol = cru.volume();
 				int[] topo = new int[vol.largura * vol.profundidade];
@@ -2999,7 +2999,7 @@ public final class QuedaNaMetropole {
 			for (Map.Entry<Long, Classe> f : new TreeMap<>(forcadas).entrySet()) {
 				if (!golpeados.containsKey(f.getKey())) {
 					Predio p = c.porSemente.get(f.getKey());
-					Arquiteto.Desenho cru = Arquiteto.desenhoCru(p);
+					Arquiteto.Desenho cru = Arquiteto.desenhoCruSemA2R(p);
 					Golpeado g = new Golpeado(p, cru.armacao(), new int[cru.volume().largura * cru.volume().profundidade], cru.volume().largura);
 					if (mergulho) {
 						g.tau = k.voo;
@@ -3182,7 +3182,7 @@ public final class QuedaNaMetropole {
 			if (longe - perto < 2 * meiaComprida || perto < 0) {
 				return null;
 			}
-			Volume v = Arquiteto.desenhoCru(p).volume();
+			Volume v = Arquiteto.desenhoCruSemA2R(p).volume();
 			double meio = (perto + longe) / 2;
 			for (int passo = 0; meio - passo >= perto + meiaComprida || meio + passo <= longe - meiaComprida; passo++) {
 				for (int lado = -1; lado <= 1; lado += 2) {

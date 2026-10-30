@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "devilsden_ruinas:block/r2_tampa_4_1_0",
+  "bottom": "devilsden_ruinas:block/calcada",
+  "side": "devilsden_ruinas:block/calcada",
+  "particle": "devilsden_ruinas:block/calcada"
+ }
+}

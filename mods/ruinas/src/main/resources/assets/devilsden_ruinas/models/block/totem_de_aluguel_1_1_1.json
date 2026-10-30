@@ -1,0 +1,118 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "corpo": "devilsden_ruinas:block/r2_totem_1",
+  "tela": "devilsden_ruinas:block/r2_tela_quebrada",
+  "painel": "devilsden_ruinas:block/r2_painel_solar",
+  "chapa": "devilsden_ruinas:block/r2_chapa_base",
+  "leitor": "devilsden_ruinas:block/r2_leitor",
+  "particle": "devilsden_ruinas:block/r2_totem_1"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    5
+   ],
+   "to": [
+    13,
+    12,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    4.95
+   ],
+   "to": [
+    12,
+    10,
+    4.95
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tela",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#tela",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    12,
+    4
+   ],
+   "to": [
+    14,
+    13,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#painel"
+    },
+    "south": {
+     "texture": "#painel"
+    },
+    "east": {
+     "texture": "#painel"
+    },
+    "west": {
+     "texture": "#painel"
+    },
+    "up": {
+     "texture": "#painel"
+    },
+    "down": {
+     "texture": "#painel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     12.5,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  }
+ ]
+}

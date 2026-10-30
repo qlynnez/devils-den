@@ -650,6 +650,12 @@ class InterioresTest {
 	 * Medida na integração: 0xB24015796F1595AB em 161.327 móveis (na regra de antes, 0xD4500E78B75EBA7A em 162.067).
 	 */
 	static final long DIGITAL_DAS_RECEITAS = 0xB24015796F1595ABL;
+	/**
+	 * A DIGITAL das receitas COM A 2R (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026; ◆): o poste de descida no fundo da garagem do
+	 * quartel e as paredes de dentro do andar de cima da delegacia (as Ruínas) mudam os móveis só desses dois. Na regra de antes da 2R
+	 * (RegraDa2R), a DIGITAL_DAS_RECEITAS e a DIGITAL_DAS_RECEITAS_DE_ANTES exatas; o comA2RSoMudamOQuartelEADelegacia confere tipo a tipo.
+	 */
+	static final long DIGITAL_DAS_RECEITAS_COM_A_2R = 0x242CE44FF1F3CE23L;
 
 	/** A amostra das provas da parte 2: os tipos do TIPOS (40 dos grandes, 200 dos outros), com a semente de cada tipo. */
 	private interface PorPredio {
@@ -671,16 +677,55 @@ class InterioresTest {
 	void asReceitasDeHojeNaoMudam() {
 		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente (com os postos de hoje)
 		int[] n = {0};
-		long h = digitalDasReceitas(n);
+		// a 2R (30/10/2026) muda o quartel e a delegacia de propósito: a prova da parte 2 é na regra de antes dela
+		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> digitalDasReceitas(n));
 		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS, h, "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
+	}
+
+	@Test
+	void comA2RSoMudamOQuartelEADelegacia() {
+		int[] n = {0};
+		long h = digitalDasReceitas(n);
+		System.out.println("[InterioresTest] a digital das receitas com a 2R: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
+		// tipo a tipo: com a 2R e na regra de antes dela, só o quartel e a delegacia mudam
+		Map<Tipo, Long> hoje = new EnumMap<>(Tipo.class);
+		Map<Tipo, Long> antes = new EnumMap<>(Tipo.class);
+		for (Tipo tipo : TIPOS) {
+			hoje.put(tipo, digitalDoTipo(tipo));
+			antes.put(tipo, com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> digitalDoTipo(tipo)));
+		}
+		List<Tipo> mudaram = new ArrayList<>();
+		for (Tipo tipo : TIPOS) {
+			if (!hoje.get(tipo).equals(antes.get(tipo))) {
+				mudaram.add(tipo);
+				assertTrue(tipo == Tipo.DELEGACIA || tipo == Tipo.BOMBEIROS, "a 2R mudou os móveis de " + tipo);
+			}
+		}
+		System.out.println("[InterioresTest] com a 2R, os móveis mudaram só em " + mudaram);
+		assertEquals(DIGITAL_DAS_RECEITAS_COM_A_2R, h, "as receitas com a 2R mudaram");
+	}
+
+	/** A digital dos móveis de antes do pós-passe de um tipo só (a mesma amostra do digitalDasReceitas). */
+	private static long digitalDoTipo(Tipo tipo) {
+		long h = 0x2D0A_D161_7A15L ^ tipo.ordinal();
+		SplittableRandom r = new SplittableRandom(2026_10_17L ^ tipo.name().hashCode());
+		int quantos = tipo == Tipo.TORRE || tipo == Tipo.HOSPITAL || tipo == Tipo.EDIFICIO || tipo == Tipo.SHOPPING ? 40 : 200;
+		for (int k = 0; k < quantos; k++) {
+			Predio p = predio(tipo, r);
+			for (Interiores.Movel m : Interiores.deAntes(p, Arquiteto.projetar(p, List.of()))) {
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.x() * 1_000_003L + m.y() * 1009L + m.z());
+				h = com.devilsden.ruinas.povoado.Povoados.mistura(h * 31 + m.mobilia().name().hashCode() * 7L + m.rumo());
+			}
+		}
+		return h;
 	}
 
 	@Test
 	void naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes() {
 		// a prova do limite da costura da onda 2: o que mudou nas receitas é só o arranjo do posto (e a casa do dono no sobrado dele)
 		int[] n = {0};
-		long h = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> digitalDasReceitas(n));
+		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> digitalDasReceitas(n)));
 		System.out.println("[InterioresTest] na regra de antes do posto: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS_DE_ANTES, h, "na regra de antes do posto, as receitas não dão a digital de antes");
 	}

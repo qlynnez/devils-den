@@ -1,0 +1,229 @@
+{
+ "variants": {
+  "facing=north,ferrugem=1,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_1"
+  },
+  "facing=east,ferrugem=1,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_1",
+   "y": 90
+  },
+  "facing=south,ferrugem=1,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_1",
+   "y": 180
+  },
+  "facing=west,ferrugem=1,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_1",
+   "y": 270
+  },
+  "facing=north,ferrugem=2,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_2"
+  },
+  "facing=east,ferrugem=2,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_2",
+   "y": 90
+  },
+  "facing=south,ferrugem=2,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_2",
+   "y": 180
+  },
+  "facing=west,ferrugem=2,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_2",
+   "y": 270
+  },
+  "facing=north,ferrugem=3,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_3"
+  },
+  "facing=east,ferrugem=3,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_3",
+   "y": 90
+  },
+  "facing=south,ferrugem=3,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_3",
+   "y": 180
+  },
+  "facing=west,ferrugem=3,forma=0": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_0_3",
+   "y": 270
+  },
+  "facing=north,ferrugem=1,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_1"
+  },
+  "facing=east,ferrugem=1,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_1",
+   "y": 90
+  },
+  "facing=south,ferrugem=1,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_1",
+   "y": 180
+  },
+  "facing=west,ferrugem=1,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_1",
+   "y": 270
+  },
+  "facing=north,ferrugem=2,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_2"
+  },
+  "facing=east,ferrugem=2,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_2",
+   "y": 90
+  },
+  "facing=south,ferrugem=2,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_2",
+   "y": 180
+  },
+  "facing=west,ferrugem=2,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_2",
+   "y": 270
+  },
+  "facing=north,ferrugem=3,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_3"
+  },
+  "facing=east,ferrugem=3,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_3",
+   "y": 90
+  },
+  "facing=south,ferrugem=3,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_3",
+   "y": 180
+  },
+  "facing=west,ferrugem=3,forma=1": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_1_3",
+   "y": 270
+  },
+  "facing=north,ferrugem=1,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_1"
+  },
+  "facing=east,ferrugem=1,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_1",
+   "y": 90
+  },
+  "facing=south,ferrugem=1,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_1",
+   "y": 180
+  },
+  "facing=west,ferrugem=1,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_1",
+   "y": 270
+  },
+  "facing=north,ferrugem=2,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_2"
+  },
+  "facing=east,ferrugem=2,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_2",
+   "y": 90
+  },
+  "facing=south,ferrugem=2,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_2",
+   "y": 180
+  },
+  "facing=west,ferrugem=2,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_2",
+   "y": 270
+  },
+  "facing=north,ferrugem=3,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_3"
+  },
+  "facing=east,ferrugem=3,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_3",
+   "y": 90
+  },
+  "facing=south,ferrugem=3,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_3",
+   "y": 180
+  },
+  "facing=west,ferrugem=3,forma=2": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_2_3",
+   "y": 270
+  },
+  "facing=north,ferrugem=1,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_1"
+  },
+  "facing=east,ferrugem=1,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_1",
+   "y": 90
+  },
+  "facing=south,ferrugem=1,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_1",
+   "y": 180
+  },
+  "facing=west,ferrugem=1,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_1",
+   "y": 270
+  },
+  "facing=north,ferrugem=2,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_2"
+  },
+  "facing=east,ferrugem=2,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_2",
+   "y": 90
+  },
+  "facing=south,ferrugem=2,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_2",
+   "y": 180
+  },
+  "facing=west,ferrugem=2,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_2",
+   "y": 270
+  },
+  "facing=north,ferrugem=3,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_3"
+  },
+  "facing=east,ferrugem=3,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_3",
+   "y": 90
+  },
+  "facing=south,ferrugem=3,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_3",
+   "y": 180
+  },
+  "facing=west,ferrugem=3,forma=3": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_3_3",
+   "y": 270
+  },
+  "facing=north,ferrugem=1,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_1"
+  },
+  "facing=east,ferrugem=1,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_1",
+   "y": 90
+  },
+  "facing=south,ferrugem=1,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_1",
+   "y": 180
+  },
+  "facing=west,ferrugem=1,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_1",
+   "y": 270
+  },
+  "facing=north,ferrugem=2,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_2"
+  },
+  "facing=east,ferrugem=2,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_2",
+   "y": 90
+  },
+  "facing=south,ferrugem=2,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_2",
+   "y": 180
+  },
+  "facing=west,ferrugem=2,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_2",
+   "y": 270
+  },
+  "facing=north,ferrugem=3,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_3"
+  },
+  "facing=east,ferrugem=3,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_3",
+   "y": 90
+  },
+  "facing=south,ferrugem=3,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_3",
+   "y": 180
+  },
+  "facing=west,ferrugem=3,forma=4": {
+   "model": "devilsden_ruinas:block/sirene_de_alerta_4_3",
+   "y": 270
+  }
+ }
+}
