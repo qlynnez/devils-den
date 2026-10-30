@@ -1,6 +1,6 @@
 ---
 title: Trailer 3 — Fora das cidades (a noite, o vírus noturno e a fuga) — o roteiro
-atualizado: 24/10/2026
+atualizado: 28/10/2026
 cobre: o roteiro do Trailer 3 do Devils Den (Alpha 1.0), reescrito e aprovado em 22/10/2026 com o pedido do dono — as estruturas de fora das cidades à noite, a busca por recursos, a criatura do vírus noturno vista só de relance, a fogueira e a mão na porta na pausa da música, a fuga, a voz do ElevenLabs, a música "Bonesaw" medida, o fotorrealismo e a máquina, o custo e as dúvidas
 ---
 
@@ -416,5 +416,30 @@ dono pedir: `python lab/video/fila_render_t3.py rodar` (retoma de onde parou se 
 **O custo**: ~5,0 M tokens dos 13 agentes (a estimativa era de 4,5 a 7 M). Na cota da conta, a semanal do plano antigo foi de 7% a
 67% (60 pontos, com as outras sessões do dono na mesma conta: passou da estimativa de 22 a 36 pontos, e o dono foi avisado); depois
 da mudança de plano do dono (24/10/2026), de 6% a 13%. O relógio: de 22/10 20:31 a 24/10 05:47, com as esperas da cota no meio.
+
+### O render em blocos de horas (28/10/2026)
+
+**O pedido do dono:** não dá para deixar o computador ligado 3 dias, só algumas horas por vez; renderizar aos poucos e juntar tudo
+num vídeo; o render tem de acabar em **30/10/2026 às 07:30**; e se ele mandar parar antes, parar com segurança, sem corromper nem
+perder qualidade. Ele falou em "cerca de 35 horas de render": as 35 h são o relógio até o prazo (28/10 20:22 a 30/10 07:30, 35,1 h);
+o render completo é 73,5 h.
+
+**O que foi feito** (`lab/video/render_blocos_t3.py`, testado em 28/10/2026 numa pasta à parte):
+- **Blocos**: `iniciar --horas 3` (ou `--ate 23:30`) roda um bloco; os quadros ficam em `quadros\<cena>\`, os mesmos da fila, então o
+  próximo bloco pula o que está pronto e "juntar tudo" é juntar a pasta (`juntar`: o vídeo bruto com a música, quadro que falta em
+  preto). `agendar "2026-10-28 22:00" 4` marca um bloco (acorda o computador).
+- **Parada segura**: dentro do Blender, depois de gravar cada quadro, ele decide se o PRÓXIMO cabe antes do limite (o menor entre o
+  fim do bloco e o prazo, com 10 % de folga) e se existe o arquivo `render\PARAR`; senão sai com o quadro já gravado. Testado: o
+  PARAR parou depois do quadro 136, o bloco de 2 min parou sozinho sem começar quadro que não cabia, e o bloco seguinte recomeçou no 137.
+  `parar` espera o quadro em andamento (até ~9 min nos do Cycles); `parar --forcar` mata na hora e só o quadro em andamento se perde.
+- **Integridade**: antes de cada bloco, todo PNG vazio ou sem o fecho `IEND` (cortado por um kill) é apagado e refeito.
+- **O prazo**: duas tarefas do Windows (`DevilsDen_Render_PARAR_prazo` às 07:30 e `DevilsDen_Render_FORCAR_prazo` às 07:45 do dia 30);
+  o controlador também recusa iniciar depois do prazo e mata um Blender que passe 10 min do limite.
+- **Atalhos** (na área de trabalho, pasta "Render Trailer 3", e em `trailer-03\render\`): `RENDER_1_INICIAR_BLOCO`, `RENDER_2_PARAR`,
+  `RENDER_2b_PARAR_AGORA`, `RENDER_3_STATUS`, `RENDER_4_JUNTAR_VIDEO`. Funcionam sem o Claude.
+- **Perfis de qualidade** (medidos em 28/10/2026, `render\perfis.json`): final (128 amostras) 73,5 h; **equilibrado** (EEVEE 64, Cycles
+  64) ~35,6 h; **rápido** (EEVEE 48, Cycles 32) ~25,4 h. Fatores sobre o final: EEVEE 0,38 (48) e 0,45 (64); Cycles 0,28 (32) e 0,54
+  (64). Lado a lado, a diferença é quase invisível nos quadros da fogueira (`medida\perfis\comparacao.png`). Cada quadro grava o perfil
+  em `render\frames.jsonl`; rodar de novo num perfil maior refaz só os quadros de perfil menor ("melhorar").
 
 Vizinhos: [[trailers-2-3-4]] · [[trailer-02-decoracoes]] · [[trailer-04-biomas]] · [[../lore/02-o-virus-noturno]]   Origem: [[lancamentos-e-trailers]] · [[virus-noturno-e-dia-z]]
