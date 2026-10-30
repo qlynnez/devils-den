@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 30/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt)
 ---
 
 # Ferramentas de teste
@@ -139,6 +139,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | d3-dentro.txt | a decoração parte 3, a frente 1D, a DECORAÇÃO DE DENTRO (18/10/2026), num mundo NOVO (teste_d3_1d; repetida: teste_d3_1d_b, _c): o saguão com o check-in e os assentos, a espera, a restituição com a esteira, a revista, o hangar e a torre; o mercado com as gôndolas caídas, os produtos no chão, a caixa arrombada e o saque; o aberto e o quebrado; a área de serviço com o tanque; o berço; o buffet, a maca, a TV no suporte e o colchão no chão; as cenas do teto caído, da última rodada e do mercado saqueado, de longe e de perto (`/dd decoracao ir AMBIENTE` e `/dd decoracao cena`) ([[14-a-decoracao]]) |
 | d3-conserto.txt | o CONSERTO DA ONDA 1 da decoração parte 3 (25/10/2026), num mundo NOVO (teste_d3_conserto; repetida: teste_d3_conserto_b, _c): as 5 fotos que falharam em 18/10/2026, refeitas com as buscas novas (a seção "O conserto da onda 1"): o metrô com os miúdos da decoração de fora, o aeroporto por dentro num terminal só (o saguão com o check-in, os assentos e o carrinho de bebê, a espera com a TV, a restituição, a esteira de perto e de cima), o carro partido, a mina grande e as quatro minas de cima com os arranjos diferentes (o pedido do dono de 25/10/2026); 20 fotos, 8,3 min de esperas, 7 lugares longe ([[20-a-mineradora]], [[12-os-aeroportos]], [[14-a-decoracao]]) |
 | d3-2b-conserto.txt | o CONSERTO DA 2B (a revisão do integrador, 30/10/2026), num mundo NOVO (teste_d3_2b_d): a queda de nariz com a rocha nova (de perto, de lado e de cima), a parabólica nova (três lados) e a rachada do batalhão da metrópole (-41577, 4059), os ouriços do bloqueio de perto e de baixo, a queda com a rede (do lado do pano e de cima); 12 fotos, cada lugar pelo ponto do jogo ([[16-as-bases-militares]]) |
+| d3-2c.txt e d3-2c-b.txt a d3-2c-e.txt | a decoração parte 3, a onda 2, a frente 2C, OS VEÍCULOS DOS PÚBLICOS E O ATENDIMENTO DE SOLO (30/10/2026), em cinco mundos NOVOS (teste_d3_2c e _b a _e): o camburão, o pátio de apreensão, o caminhão na baia, o carro de treino, o resgate, a ambulância de caixa, a da marquise e o socorro; o gerador, o rebocador, a esteira, a barra, a cena do atendimento, o motor no berço, as malas novas e o carrinho de bordo; o caça em manutenção, as peças do hangar dele e os pertences (o `/dd veiculos2c`; a seção da frente 2C, abaixo) |
 | d3-2r-d.txt e d3-2r-e.txt | a 4ª e a 5ª rodada da frente 2R (30/10/2026, a revisão do integrador), em mundos NOVOS (teste_d3_2r_d e _e): a sirene inteira, a cabeça e o pé de perto (a de 4 cornetas, a de 3, a da torre), a máquina inteira por vários lados, o poço raso da regra nova ([[08-cidades-e-estradas]], [[11-o-metro]]) |
 | d3-2r-c.txt | a 3ª rodada da frente 2R (30/10/2026, depois da pausa), num mundo NOVO (teste_d3_2r_c): a tampa de ferro só no asfalto (a regra nova) e a máquina de bilhetes sem a frente (a textura nova); 6 fotos ([[08-cidades-e-estradas]], [[11-o-metro]]) |
 | d3-2r-b.txt | a 2ª rodada da frente 2R (30/10/2026), num mundo NOVO (teste_d3_2r_b): a tampa de ferro e a caixa da calçada, a sirene da torre e o poste de descida pelas peças do mundo, o andar de cima da delegacia pela porta, o abrigo da rodovia no quadriculado, a sirene de pé, a máquina com a frente e o sanfonado arrombado ([[08-cidades-e-estradas]], [[11-o-metro]]) |
@@ -319,6 +320,60 @@ com a textura nova (-15546, 61, -7121). Pela revisão do integrador: o d3-2r-d (
 a 4 blocos e 8 acima e o `tp @s ~ ~ ~ ~ ~-60` que levanta o olhar) e a máquina inteira da estação 4 da metrópole (-15553, -7267),
 (-15546, 56, -7526): a da estação 7 tem um acesso do lado, e a câmera na frente dela cai na rocha (o espectador vê através). Cada lugar pelo `/dd ir` no centro da
 cidade e a busca de lá; o metrô e o andar de cima, no espectador com a visão noturna.
+
+### A frente 2C da decoração parte 3 (30/10/2026): o /dd veiculos2c e os roteiros d3-2c
+Os veículos dos públicos, as malas novas e o atendimento de solo da 2C ([[09-os-carros]], [[12-os-aeroportos]], [[16-as-bases-militares]]).
+Os comandos (proposta do agente):
+- `/dd veiculos2c ir COISA INDICE VISTA DIST ALT` (o `IrNosVeiculos2C`, pelo `Veiculos2C.achar` do Carros): a câmera a DIST da INDICE-ésima
+  coisa mais perto DE ONDE O JOGADOR ESTÁ e ALT acima dela, com a VISTA de sempre. As COISAS (`Veiculos2C.COISAS`): `camburao` (todos),
+  `camburao_na_delegacia`, `camburao_no_bloqueio`, `camburao_no_presidio`, `patio_de_apreensao`, `caminhao_na_baia`, `baia_vazia` (a
+  com a mancha), `carro_de_treino`, `resgate`, `ambulancia_de_caixa` (a do hospital, a da baia e a do resgate), `ambulancia_na_marquise`,
+  `socorro`, `gerador`, `rebocador`, `esteira`, `barra`, `cena_atendimento`, `motor_no_berco`, `caca_em_manutencao`, `pecas_do_hangar`,
+  `pertences`, `malas_novas`, `carrinho_de_bordo`; e os miúdos de perto, `mala_rigida` (a de bordo e a grande), `bolsa_de_viagem`,
+  `desencarcerador` (o do resgate e o do treino), `bolsa_de_resgate` (a do socorro) e `teto_cortado` (o do resgate e o do treino). A busca é da
+  conta e alarga: 2.000, 6.000, 16.000 e 32.000 blocos.
+- `/dd veiculos2c contar RAIO`: quantas de cada coisa a até RAIO, no chat e no log.
+
+**As buscas na conta** (o `Veiculos2CNasBuscasTest`, no mundo da semente 20261003, da metrópole das rodadas (-2720, -4573)): o camburão do
+bloqueio a 214 blocos, o do presídio a 3.807; NENHUM camburão na frente de delegacia a até 32.000 (no raio de 16.000, 17 delegacias e
+nenhuma com a viatura na frente: o NaFrente de hoje); o carro de treino a 451; a ambulância debaixo da marquise e o socorro a 72 (o mesmo
+hospital); a baia vazia com a mancha a 4.681; o caça em manutenção e as peças do hangar a 4.323; o pátio de apreensão a 9.488; o motor no berço,
+o gerador, a barra, as malas novas e o carrinho de bordo a ~12.600 a 13.100 (o mesmo aeroporto); o caminhão na baia a 13.698; os pertences a
+13.395; a esteira, o rebocador e a cena a ~17.000; o resgate a 19.374; a ambulância de caixa a 38.741 (a do resgate: a do hospital não aparece a
+até 32.000, com 2 ambulâncias na frente de 11 hospitais a até 16.000); de perto, a bolsa de resgate a 68 (o socorro), o teto cortado a 449 e o
+desencarcerador a 5.240 (carros de treino), a mala rígida e a bolsa de viagem a ~12.600 (os destroços do aeroporto). O teste exige que ao menos
+24 das 28 coisas se achem; acham-se 27.
+
+**No jogo, as peças dos lotes e das rodovias não são as da conta** (o chão e o estrago mudam o que cabe): o que o jogo achou (a 1ª rodada):
+
+| coisa | no jogo |
+|---|---|
+| o camburão do bloqueio | (-2716, 69, -4787), o mesmo da conta |
+| o camburão do presídio | (6503, 64, 4285) (a conta: (-1740, -8252); no jogo, o desenho daquele presídio não deixa trocar) |
+| o pátio de apreensão (motos e carros, 8 veículos) | (-10381..-10363, 66, 1036..1039), o mesmo |
+| o caminhão na baia (o bombeiro) | (1118, 60, 8576), o mesmo |
+| o carro de treino | (-2360, 71, -4302), o mesmo |
+| o resgate (5 veículos, 4 miúdos) | (2191, 73, 14168), o mesmo |
+| a ambulância de caixa (do resgate) | (-27891, 71, -6268) (a conta achou uma a 38.741) |
+| a ambulância da marquise e o socorro | (-5360, 85, -2391) (a conta: o hospital da metrópole, a 72) |
+| o gerador | (7383, 69, 3613), o mesmo |
+| a bolsa de resgate do socorro | (-5356, 85, -2392), o mesmo hospital da marquise (a 4ª rodada) |
+| o desencarcerador (carro de treino); o teto cortado (resgate) | (255, 64, -260); (2189, 73, 14165) |
+| os pertences (8 malas, a regra nova do chão) | (-9043, 66, 4133), a busca a partir do resgate |
+| a mala de bordo e a bolsa de viagem dos destroços | (7020, 67, 3409) e (7032, 68, 3412) |
+| a barra solta; o motor no berço (no hangar) | (7368, 69, 3578); (7543, 69, 3576), no mesmo aeroporto (a 2ª rodada, a busca de lá) |
+| as malas novas (a mala grande) e o carrinho de bordo, nos destroços | (7111, 69, 3406) e (7110, 69, 3404), no mesmo aeroporto |
+| o caça em manutenção (3 na linha de voo) e as peças do hangar dele | (13488..13514, 69, -853) e (13520, 69, -874): a base a ~16.000 (a 3ª rodada; a conta achou uma a 4.323) |
+| o rebocador engatado, a esteira e a cena do atendimento parado | (32209, 63, -2209) e (32199, 63, -2224), o aeroporto mais perto da base do caça |
+| os pertences (9 malas, num bloqueio de entrada na encosta) | (36128, 70, -27250), a busca a partir do aeroporto |
+
+**Os roteiros:** o d3-2c (teste_d3_2c, 15 fotos: a polícia, os bombeiros, o resgate e o hospital; o limite de 20 min do roteiro acabou no
+gerador, e o arquivo ficou só com o que ele fotografou), o d3-2c-b (teste_d3_2c_b, 10 fotos: o presídio de cima, o pátio de perto, o caminhão
+dentro da baia no espectador e o aeroporto do gerador), o d3-2c-c (teste_d3_2c_c, 11 fotos: a base do caça, o aeroporto da esteira e os
+pertences), o d3-2c-d (teste_d3_2c_d, 7 fotos: os miúdos de perto e os pertences com a regra nova do chão) e o d3-2c-e (teste_d3_2c_e: o teto
+na frente do carro do resgate, o desencarcerador e a bolsa de viagem de cima). Do -b em diante, cada lugar longe é procurado uma vez e as coisas
+do mesmo aeroporto e da mesma base saem da busca a partir de onde a câmera está; dentro dos prédios (a baia, o hangar), o espectador com a visão
+noturna; os miúdos, com a câmera mais alta (o y da conta fica abaixo do chão do jogo fora da pista). Cada rodada levou de 7 a 21 min.
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

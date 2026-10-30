@@ -17,7 +17,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * `desencarcerador`, EM 39 e EM 26): a primeira cena da rodovia. O carro de rodas sozinho com a frente batida pesada (o hatch ou o sedã da Frota
  * de uma rodovia, os mesmos que o CarroPartido olha, e nunca um que parte) vira, em CHANCE deles, o CARRO DO TETO CORTADO
  * (HATCH_SEM_TETO, SEDA_SEM_TETO: o teto, as colunas e as portas tirados, o para-brisa dobrado no capô; na cor, na ferrugem, nas rodas e na frente
- * amassada dele), e em volta: o TETO jogado virado no acostamento (PECA_TETO_DE_CARRO), uma ou duas PORTAS caídas (PECA_PORTA_DE_CARRO), o
+ * amassada dele), e em volta: o TETO jogado na frente dele, na faixa (PECA_TETO_DE_CARRO), uma ou duas PORTAS caídas (PECA_PORTA_DE_CARRO), o
  * DESENCARCERADOR no chão do lado (o alargador, o cortador ou o conjunto com a motobomba), 3 a 5 CONES das Ruínas e, em COM_O_CAMINHAO deles, o
  * caminhão de bombeiro ou a ambulância de caixa do resgate parado atrás. Proposta do agente: λ ≈ 0,07 por caminhada de 10 km (o teto da ficha,
  * 0,1). O sorteio é à parte (o SAL, pela semente do carro): a Frota não muda; o carro sai e entra a cena (a troca, como o CarroPartido).
@@ -110,10 +110,14 @@ public final class Resgates {
 		int forma = r.nextInt(3);
 		int cor = r.nextInt(4);
 		long st = r.nextLong();
-		// o teto jogado do lado direito, a 2,5 a 3,5 blocos do meio do carro, torto, virado em TETO_VIRADO
-		double ld = 2.5 + r.nextDouble();
-		Carro teto = new Carro(TipoDeCarro.PECA_TETO_DE_CARRO, c.x() + dx * ld, c.z() + dz * ld, c.chao(), (float) (c.rumo() + (r.nextDouble() - 0.5) * 60),
-				0, viradoTeto ? 180 : 0, Postura.Apoio.CHAO, c.cor(), -1, c.ferrugem(), 0, 0, -1, -1, 0, 0, 0, st);
+		// o teto jogado NA FRENTE do carro, na faixa dele (a até meio bloco para um lado ou o outro), torto, virado em TETO_VIRADO. ⛑ 30/10/2026 (a
+		// 4ª rodada de fotos): do lado direito, a 2,5 a 3,5 blocos do meio, ele caía fora do asfalto, na altura da pista, e sumia no chão do
+		// acostamento
+		double ld = r.nextDouble() - 0.5;
+		double frente = c.tipo().comprimento / 32.0 + 1.4;
+		Carro teto = new Carro(TipoDeCarro.PECA_TETO_DE_CARRO, c.x() + fx * frente + dx * ld, c.z() + fz * frente + dz * ld, c.chao(),
+				(float) (c.rumo() + (r.nextDouble() - 0.5) * 60), 0, viradoTeto ? 180 : 0, Postura.Apoio.CHAO, c.cor(), -1, c.ferrugem(), 0, 0, -1, -1, 0,
+				0, 0, st);
 		porSeCabe(Frota.assentarNaPista(teto, t, rodovias.greide(), rodovias.desgaste()), veiculos, outros);
 		// as portas caídas (de cara ou de costas), dos dois lados
 		for (int k = 0; k < portas; k++) {
@@ -147,9 +151,16 @@ public final class Resgates {
 		// os miúdos: o desencarcerador do lado esquerdo do carro (o motorista), os cones em volta
 		List<Miudos2C.Miudo> miudos = new ArrayList<>();
 		int y = (int) Math.floor(c.chao() + 0.01);
-		double[] lugar = {c.x() - dx * 1.8 + fx * 0.8, c.z() - dz * 1.8 + fz * 0.8};
-		miudos.add(new Miudos2C.Miudo((int) Math.floor(lugar[0]), y, (int) Math.floor(lugar[1]), Miudos2C.Coisa.DESENCARCERADOR, forma, cor,
-				rumoDoBloco(c.rumo() + 90)));
+		// ⛑ 30/10/2026 (o diagnóstico da cena no mundo da semente 20261003): a porta caída do lado esquerdo tomava a célula do desencarcerador, e o
+		// filtro de baixo o tirava; agora ele fica no primeiro de quatro lugares em volta do carro sem veículo nenhum em cima
+		for (double[] la : new double[][] {{-1.8, 0.8}, {-1.8, -1.0}, {-2.6, 0}, {1.6, 1.2}}) {
+			Miudos2C.Miudo d = new Miudos2C.Miudo((int) Math.floor(c.x() + dx * la[0] + fx * la[1]), y, (int) Math.floor(c.z() + dz * la[0] + fz * la[1]),
+					Miudos2C.Coisa.DESENCARCERADOR, forma, cor, rumoDoBloco(c.rumo() + 90));
+			if (!emAlgum(d, veiculos) && !emAlgum(d, frota)) {
+				miudos.add(d);
+				break;
+			}
+		}
 		for (int k = 0; k < cones; k++) {
 			double ang = Math.toRadians(c.rumo() + 30 + k * (300.0 / cones));
 			double dist = 3.5 + (k % 2) * 0.8;

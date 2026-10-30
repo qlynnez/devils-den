@@ -1,0 +1,90 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 3ª rodada, num mundo NOVO (teste_d3_2c_c), a semente 20261003.
+# A base do caça (o caça em manutenção e as peças do hangar dele, no espectador), o aeroporto da esteira (o rebocador, a esteira, a cena do atendimento parado) e os pertences largados no bloqueio da entrada de uma base.
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- caca_em_manutencao
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir caca_em_manutencao 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir caca_em_manutencao 0 diagonal 12 5
+sincronizar 3000
+esperar 120
+foto d3c_c_caca_em_manutencao
+comando dd veiculos2c ir caca_em_manutencao 0 diagonal 7 2
+sincronizar 3000
+esperar 120
+foto d3c_c_caca_em_manutencao_perto
+comando dd veiculos2c ir caca_em_manutencao 1 diagonal 12 5
+sincronizar 3000
+esperar 120
+foto d3c_c_caca_em_manutencao_1
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- pecas_do_hangar
+comando dd veiculos2c ir pecas_do_hangar 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir pecas_do_hangar 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d3c_c_pecas_do_hangar
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- rebocador
+comando dd veiculos2c ir rebocador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir rebocador 0 diagonal 10 4
+sincronizar 3000
+esperar 120
+foto d3c_c_rebocador
+# ------------------------------------------------------------------- esteira
+comando dd veiculos2c ir esteira 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir esteira 0 diagonal 10 4
+sincronizar 3000
+esperar 120
+foto d3c_c_esteira
+comando dd veiculos2c ir esteira 0 lado 9 3
+sincronizar 3000
+esperar 120
+foto d3c_c_esteira_lado
+# ------------------------------------------------------------------- cena_atendimento
+comando dd veiculos2c ir cena_atendimento 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir cena_atendimento 0 cima 0 45
+sincronizar 3000
+esperar 120
+foto d3c_c_cena_atendimento_cima
+comando dd veiculos2c ir cena_atendimento 0 diagonal 18 10
+sincronizar 3000
+esperar 120
+foto d3c_c_cena_atendimento
+# ------------------------------------------------------------------- pertences
+comando dd veiculos2c ir pertences 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir pertences 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d3c_c_pertences
+comando dd veiculos2c ir pertences 0 cima 0 12
+sincronizar 3000
+esperar 120
+foto d3c_c_pertences_cima

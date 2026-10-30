@@ -26,7 +26,7 @@ public final class Veiculos2C {
 	public static final List<String> COISAS = List.of("camburao", "camburao_na_delegacia", "camburao_no_bloqueio", "camburao_no_presidio",
 			"patio_de_apreensao", "caminhao_na_baia", "baia_vazia", "carro_de_treino", "resgate", "ambulancia_de_caixa", "ambulancia_na_marquise",
 			"socorro", "gerador", "rebocador", "esteira", "barra", "cena_atendimento", "motor_no_berco", "caca_em_manutencao", "pecas_do_hangar",
-			"pertences", "malas_novas", "carrinho_de_bordo");
+			"pertences", "malas_novas", "carrinho_de_bordo", "mala_rigida", "bolsa_de_viagem", "desencarcerador", "bolsa_de_resgate", "teto_cortado");
 
 	/** Um alvo da câmera: o meio, o chão, o rumo (o do jogo) e o que é. */
 	public record Alvo(double x, double y, double z, float rumo, String texto) {
@@ -49,7 +49,8 @@ public final class Veiculos2C {
 		List<Alvo> l = new ArrayList<>();
 		switch (coisa) {
 			case "camburao", "camburao_na_delegacia", "camburao_no_presidio", "patio_de_apreensao", "caminhao_na_baia", "baia_vazia", "carro_de_treino",
-					"ambulancia_de_caixa", "ambulancia_na_marquise", "socorro" -> cidade(r, coisa, x0, z0, x1, z1, l);
+					"ambulancia_de_caixa", "ambulancia_na_marquise", "socorro", "desencarcerador", "bolsa_de_resgate", "teto_cortado" -> cidade(r, coisa, x0, z0, x1,
+					z1, l);
 			default -> {
 			}
 		}
@@ -62,7 +63,7 @@ public final class Veiculos2C {
 				}
 			}
 		}
-		if (coisa.equals("resgate")) {
+		if (coisa.equals("resgate") || coisa.equals("ambulancia_de_caixa") || coisa.equals("desencarcerador") || coisa.equals("teto_cortado")) {
 			Set<Long> vistos = new HashSet<>();
 			for (Trecho t : r.trechosPerto(x0, z0, x1, z1)) {
 				if (t.rua() || t.ferrovia() || !vistos.add(t.semente())) {
@@ -70,12 +71,26 @@ public final class Veiculos2C {
 				}
 				for (Resgates.Cena c : Resgates.daRodovia(r, t)) {
 					Carro v = c.veiculos().get(0);
-					l.add(de(v, c.veiculos().size() + " veículos, " + c.miudos().size() + " miúdos"));
+					if (coisa.equals("resgate")) {
+						l.add(de(v, c.veiculos().size() + " veículos, " + c.miudos().size() + " miúdos"));
+					}
+					// a ambulância de caixa do resgate (a do hospital é rara: no mundo da semente 20261003, nenhuma a até 32.000 da metrópole das
+					// rodadas, com 2 ambulâncias na frente de 11 hospitais a até 16.000)
+					for (Carro a : c.veiculos()) {
+						if (coisa.equals("ambulancia_de_caixa") && a.tipo() == TipoDeCarro.AMBULANCIA_DE_CAIXA) {
+							l.add(de(a, "no resgate da rodovia"));
+						}
+						if (coisa.equals("teto_cortado") && a.tipo() == TipoDeCarro.PECA_TETO_DE_CARRO) {
+							l.add(de(a, "no resgate da rodovia"));
+						}
+					}
+					miudos(c.miudos(), coisa, "no resgate da rodovia", l);
 				}
 			}
 		}
 		if (coisa.equals("gerador") || coisa.equals("rebocador") || coisa.equals("esteira") || coisa.equals("barra") || coisa.equals("cena_atendimento")
-				|| coisa.equals("motor_no_berco") || coisa.equals("malas_novas") || coisa.equals("carrinho_de_bordo")) {
+				|| coisa.equals("motor_no_berco") || coisa.equals("malas_novas") || coisa.equals("carrinho_de_bordo") || coisa.equals("mala_rigida")
+				|| coisa.equals("bolsa_de_viagem")) {
 			for (PlantaDoAeroporto p : r.aeroportos().perto(x0, z0, x1, z1, 0)) {
 				aeroporto(r, p, coisa, l);
 			}
@@ -153,10 +168,21 @@ public final class Veiculos2C {
 							if (coisa.equals("caminhao_na_baia") && b.veiculo() != null) {
 								l.add(de(b.veiculo(), "na baia"));
 							}
+							if (coisa.equals("ambulancia_de_caixa") && b.veiculo() != null && b.veiculo().tipo() == TipoDeCarro.AMBULANCIA_DE_CAIXA) {
+								l.add(de(b.veiculo(), "na baia do quartel"));
+							}
 							if (coisa.equals("baia_vazia") && b.estado() == NoQuartel.EstadoDaBaia.VAZIA_COM_MANCHA) {
 								var ret = b.retangulo();
 								l.add(new Alvo((ret.x0() + ret.x1() + 1) / 2.0, ret.y(), (ret.z0() + ret.z1() + 1) / 2.0, 0, String.format(Locale.ROOT,
 										"a baia vazia com a mancha em (%d..%d, %d, %d..%d)", ret.x0(), ret.x1(), ret.y(), ret.z0(), ret.z1())));
+							}
+						}
+						miudos(q.miudos(), coisa, "no carro de treino", l);
+						if (coisa.equals("teto_cortado")) {
+							for (Carro c : q.veiculos()) {
+								if (c.tipo() == TipoDeCarro.PECA_TETO_DE_CARRO) {
+									l.add(de(c, "no carro de treino"));
+								}
 							}
 						}
 						if (coisa.equals("carro_de_treino")) {
@@ -183,6 +209,7 @@ public final class Veiculos2C {
 						if (coisa.equals("socorro") && f.socorro() != null) {
 							l.add(de(a, "o socorro interrompido"));
 						}
+						miudos(f.miudos(), coisa, "no socorro", l);
 					}
 					default -> {
 					}
@@ -212,13 +239,36 @@ public final class Veiculos2C {
 				l.add(de(c, (c.extras() & c.tipo().bit("motor")) != 0 ? "com o motor" : "o berço vazio"));
 			}
 		}
-		if (coisa.equals("malas_novas") || coisa.equals("carrinho_de_bordo")) {
+		if (coisa.equals("malas_novas") || coisa.equals("carrinho_de_bordo") || coisa.equals("mala_rigida") || coisa.equals("bolsa_de_viagem")) {
 			for (Avioes.Miudo m : Avioes.doAeroporto(p, r).miudos()) {
 				Miudos2C.Miudo n = Destrocos2C.trocar(m);
-				if (n != null && (n.coisa() == Miudos2C.Coisa.CARRINHO_DE_BORDO) == coisa.equals("carrinho_de_bordo")) {
+				boolean quer = n != null && switch (coisa) {
+					case "carrinho_de_bordo" -> n.coisa() == Miudos2C.Coisa.CARRINHO_DE_BORDO;
+					case "mala_rigida" -> n.coisa() == Miudos2C.Coisa.MALA_DE_BORDO || n.coisa() == Miudos2C.Coisa.MALA_GRANDE;
+					case "bolsa_de_viagem" -> n.coisa() == Miudos2C.Coisa.BOLSA_DE_VIAGEM;
+					default -> n.coisa() != Miudos2C.Coisa.CARRINHO_DE_BORDO;
+				};
+				if (quer) {
 					l.add(new Alvo(n.x() + 0.5, n.y(), n.z() + 0.5, 0, String.format(Locale.ROOT, "%s nos destroços em (%d, %d, %d)", n.coisa(), n.x(), n.y(),
 							n.z())));
 				}
+			}
+		}
+	}
+
+	/** Os miúdos da coisa (o desencarcerador, a bolsa de resgate) numa lista de miúdos de um lugar. */
+	private static void miudos(List<Miudos2C.Miudo> ms, String coisa, String onde, List<Alvo> l) {
+		Miudos2C.Coisa quer = switch (coisa) {
+			case "desencarcerador" -> Miudos2C.Coisa.DESENCARCERADOR;
+			case "bolsa_de_resgate" -> Miudos2C.Coisa.BOLSA_DE_RESGATE;
+			default -> null;
+		};
+		if (quer == null) {
+			return;
+		}
+		for (Miudos2C.Miudo m : ms) {
+			if (m.coisa() == quer) {
+				l.add(new Alvo(m.x() + 0.5, m.y(), m.z() + 0.5, 0, String.format(Locale.ROOT, "%s (%s) em (%d, %d, %d)", m.coisa(), onde, m.x(), m.y(), m.z())));
 			}
 		}
 	}

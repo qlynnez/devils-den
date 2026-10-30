@@ -461,19 +461,28 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 	static boolean porMiudos2C(WorldGenLevel level, List<Miudos2C.Miudo> miudos, BlockPos.MutableBlockPos pos) {
 		boolean fez = false;
 		for (Miudos2C.Miudo m : miudos) {
-			BlockState aqui = level.getBlockState(pos.set(m.x(), m.y(), m.z()));
-			if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE)) {
-				continue;
+			// ⛑ 30/10/2026 (a 3ª rodada de fotos da 2C: os pertences de um bloqueio na encosta, 3 das 9 malas no chão): a conta dá o y do lugar
+			// (a pista, o pátio); fora dele o chão sobe e desce, e a mala procura a célula livre de chão firme a até 2 dele, a mais perto primeiro
+			for (int dy : DESVIOS_DO_MIUDO) {
+				int y = m.y() + dy;
+				BlockState aqui = level.getBlockState(pos.set(m.x(), y, m.z()));
+				if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE)) {
+					continue;
+				}
+				BlockState baixo = level.getBlockState(pos.set(m.x(), y - 1, m.z()));
+				if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+					continue;
+				}
+				level.setBlock(pos.set(m.x(), y, m.z()), Miudos2C.estado(m), 2);
+				fez = true;
+				break;
 			}
-			BlockState baixo = level.getBlockState(pos.set(m.x(), m.y() - 1, m.z()));
-			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
-				continue;
-			}
-			level.setBlock(pos.set(m.x(), m.y(), m.z()), Miudos2C.estado(m), 2);
-			fez = true;
 		}
 		return fez;
 	}
+
+	/** Os desvios de altura que o miúdo da 2C tenta, do y da conta para fora. */
+	private static final int[] DESVIOS_DO_MIUDO = {0, 1, -1, 2, -2};
 
 	/** As peças sem os lugares que caem numa coluna de ponto de coleta (a peça sem nenhum lugar sai). */
 	static List<JuntoDosCarros.Solta> semAColeta(List<JuntoDosCarros.Solta> pecas, Set<Long> daColeta) {
