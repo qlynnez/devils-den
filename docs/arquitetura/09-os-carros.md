@@ -1388,7 +1388,10 @@ O que as rodadas ensinaram:
   aeroporto e da mesma base a partir de onde a câmera está;
 - dentro da baia e do hangar, só o espectador com a visão noturna mostra; o presídio esconde o camburão atrás do muro (de cima, sim);
 - o y da conta não é o do chão do jogo fora da pista: os miúdos da 2C procuram o chão a até 2 dele (os pertences na encosta: de 3 para 8
-  malas no chão), o teto do resgate foi para a frente do carro, na faixa (no acostamento, ele sumia), e a câmera dos miúdos fica mais alta.
+  malas no chão), o teto do resgate foi para a frente do carro, na faixa (no acostamento, ele sumia), e a câmera dos miúdos fica mais alta;
+- ⚠ o teto e as portas do RESGATE NA RODOVIA não aparecem no jogo (a 1ª e a 6ª rodada, o mesmo resgate): na conta estão na cena (o teste
+  confere o lugar e a pegada com o meio; a busca do jogo conta 5 veículos), e o carro de treino mostra o teto e a porta; a causa não foi
+  achada (a suspeita: a peça baixa assentada pela `Frota.assentarNaPista` tem o bloco do meio na laje da pista). Fica para a revisão.
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar
