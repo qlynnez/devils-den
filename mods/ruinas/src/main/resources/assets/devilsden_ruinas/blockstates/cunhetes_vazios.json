@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha_aberta"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha_aberta",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha_aberta",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/cunhetes_pilha_aberta",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/cunhetes_deitada"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/cunhetes_deitada",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/cunhetes_deitada",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/cunhetes_deitada",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/cunhetes_espalhadas"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/cunhetes_espalhadas",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/cunhetes_espalhadas",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/cunhetes_espalhadas",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/cunhetes_amassada",
+      "y": 270
+    }
+  }
+}

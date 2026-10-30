@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lona": "devilsden_ruinas:block/lona_areia",
+    "corda": "devilsden_ruinas:block/corda",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "particle": "devilsden_ruinas:block/lona_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#lona"
+        },
+        "west": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        -0.05,
+        3.9
+      ],
+      "to": [
+        6,
+        5.1,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corda"
+        },
+        "south": {
+          "texture": "#corda"
+        },
+        "east": {
+          "texture": "#corda"
+        },
+        "west": {
+          "texture": "#corda"
+        },
+        "up": {
+          "texture": "#corda"
+        },
+        "down": {
+          "texture": "#corda"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        -0.05,
+        3.9
+      ],
+      "to": [
+        11,
+        5.1,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corda"
+        },
+        "south": {
+          "texture": "#corda"
+        },
+        "east": {
+          "texture": "#corda"
+        },
+        "west": {
+          "texture": "#corda"
+        },
+        "up": {
+          "texture": "#corda"
+        },
+        "down": {
+          "texture": "#corda"
+        }
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.militar.BasesDoMundo;
 import com.devilsden.ruinas.militar.BloqueiosMilitares;
 import com.devilsden.ruinas.militar.PlantaDaBase;
+import com.devilsden.ruinas.militar.QuedasDeHelicoptero;
 import com.devilsden.ruinas.povoado.Povoados;
 
 import net.minecraft.core.BlockPos;
@@ -31,6 +32,9 @@ import net.minecraft.world.level.WorldGenLevel;
  */
 public final class NaBase implements Estrada.DepoisDasRuinas {
 	static final long SAL = 0xCA77_0BA5L;
+	/** A frente 2B da decoração parte 3 (30/10/2026): o amassado do carro batido do bloqueio rompido e o helicóptero da queda no ermo. */
+	static final long SAL_DO_ROMPIDO = 0xCA77_0058L;
+	static final long SAL_DA_QUEDA = 0xCA77_0059L;
 	private static final Map<Long, List<Carro>> CARROS = new ConcurrentHashMap<>();
 	private static final Map<Long, List<Militares.Transporte>> AVIOES = new ConcurrentHashMap<>();
 	/** Os carros comuns da fila parada antes do bloqueio. */
@@ -136,13 +140,20 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 					continue;
 				}
 				Frota.Sorteio s = Frota.sorteio(r, 0, false);
-				s = new Frota.Sorteio(s.cor(), s.cor2(), s.ferrugem(), s.vidro(), s.rodas(), v.civil() ? s.portaAberta() : -1, v.civil() ? s.portaFaltando() : -1,
-						s.extras(), false, v.giro(), s.semente());
+				// o carro do bloqueio rompido batido na barreira (a frente 2B da decoração parte 3, 30/10/2026): a porta do motorista aberta
+				int aberta = v.batido() ? 0 : v.civil() ? s.portaAberta() : -1;
+				s = new Frota.Sorteio(s.cor(), s.cor2(), s.ferrugem(), s.vidro(), s.rodas(), aberta, v.civil() ? s.portaFaltando() : -1, s.extras(), false,
+						v.giro(), s.semente());
 				Carro pose = Frota.naPista(v.t(), greide, desgaste, s, tipo, v.s(), v.lado(), v.sentido(), Mistura.Lugar.RODOVIA, null);
 				if (pose == null) {
 					continue;
 				}
 				c = v.civil() ? pose : Militares.montar(tipo, pose.x(), pose.z(), pose.chao(), pose.rumo(), v.grau(), base, v.semente());
+				if (v.batido()) {
+					// o amassado da frente de hoje (o do bloqueio policial: o NoBloqueio), pelo sorteio próprio
+					SplittableRandom q = new SplittableRandom(Povoados.mistura(v.semente() ^ SAL_DO_ROMPIDO));
+					c = Amassado.coerente(c.comAmassado(Frota.juntar(c.amassado(), Amassado.sortear(Amassado.Situacao.DE_FRENTE, q, false))), q);
+				}
 				if (!v.civil() && c.deRodas()) {
 					c = c.comAngulos(pose.inclinacao(), c.rolagem());
 				}
@@ -191,7 +202,32 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 				}
 			}
 		}
+		// o helicóptero da queda no ermo (a frente 2B da decoração parte 3, 30/10/2026)
+		for (QuedasDeHelicoptero.Queda q : QuedasDeHelicoptero.de(rodovias).perto(x0 - a, z0 - a, x1 + a, z1 + a, 0)) {
+			saida.add(daQueda(q));
+		}
 		return saida;
+	}
+
+	/**
+	 * O HELICÓPTERO DA QUEDA (a frente 2B da decoração parte 3, 30/10/2026; a ficha MI 40): o Militares.montar no grau 2 (o destruído: a pintura
+	 * da base, os amassados), no meio do assento da conta das Ruínas, o nariz para o fim do sulco, sem o rotor (arrancado na queda) e com a
+	 * cauda partida; o JEITO da queda: de lado (90 graus), capotado com os esquis para cima (180), de nariz contra o espinho de rocha (a
+	 * inclinação de 28 graus, o nariz para baixo) e o de perto do bloqueio, de lado, com a rede caída ao lado (a rede é das Ruínas).
+	 */
+	public static Carro daQueda(QuedasDeHelicoptero.Queda q) {
+		TipoDeCarro t = TipoDeCarro.HELICOPTERO;
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(q.semente() ^ SAL_DA_QUEDA));
+		Carro c = Militares.montar(t, q.x() + 0.5, q.z() + 0.5, q.y() + 1, q.rumo(), Militares.DESTRUIDO, q.base(), q.semente());
+		int e = c.extras() & ~(t.bit("rotor") | t.bit("rotor_torto"));
+		e = (e & ~t.bit("cauda")) | (r.nextDouble() < 0.8 ? t.bit("cauda_partida") : 0);
+		float lado = r.nextBoolean() ? 90 : -90;
+		Carro semRotor = c.comPintura(c.cor(), c.cor2(), e);
+		return switch (q.jeito()) {
+			case CAPOTADO -> semRotor.comAngulos(0, 180);
+			case DE_NARIZ -> semRotor.comAngulos(-28, (float) (r.nextDouble() * 16 - 8));
+			default -> semRotor.comAngulos(0, lado);
+		};
 	}
 
 	@Override

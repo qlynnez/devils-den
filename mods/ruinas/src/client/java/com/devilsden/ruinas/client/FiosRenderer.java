@@ -25,9 +25,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * ponta que faltou: o meio-vão cujo poste da outra ponta está num chunk carregado e não tem o bloco do alto da rede (a Estrada não o pôs)
  * vira o fio pendurado. Desenhado mesmo fora da tela do pé (o fio passa do bloco), uma vez por quadro e só no campo de visão
  * (GuardaDoQuadro): até 128 blocos nos postes e 256 nas torres.
+ * <p>
+ * A BASE 7 (a decoração parte 3, a frente 2B, 30/10/2026; proposta do agente): o MATERIAL de cada fio (o cabo de antes; o estai de aço claro;
+ * a FITA ZEBRADA vermelha e branca ou amarela e preta, as listras de 2 px com a troca de cor seca, desbotada no rosa e na palha; a linha da
+ * pipa), os ENFEITES no vão (a PIPA de papel com a rabiola, só a ARMAÇÃO das varetas, o par de TÊNIS pendurado pelos cadarços, a SACOLA
+ * presa), as QUEDAS CURTAS (pedaços comuns, de pé) e as PONTAS FORA DOS POSTES (a ponta de lá conferida no bloco exato: sem o cone, o
+ * cavalete, a âncora, a fita cai pendurada). Cada tira começa e acaba com o vértice repetido (os triângulos de emenda da tira somem).
  */
 public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 	private static final int PEDACOS = 24;
+	/** As listras da fita: 2 px (o pedaço de 1/8 de bloco). */
+	private static final double LISTRA = 2 / 16.0;
 
 	public FiosRenderer(BlockEntityRendererProvider.Context contexto) {
 	}
@@ -40,13 +48,21 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		Level level = be.getLevel();
 		BlockPos origem = be.getBlockPos();
 		boolean daTorre = be.getBlockState().is(BlocosDaEnergia.PONTA_DA_TORRE);
+		VertexConsumer v = buffers.getBuffer(RenderType.leash());
+		Matrix4f m = pose.last().pose();
 		for (FichaDosFios.Fio f : be.fios()) {
 			FichaDosFios.Fio fio = f.confere() && faltou(level, origem, f) ? pendurado(f) : f;
-			desenhar(fio, pose, buffers, level, origem, luz, daTorre);
+			desenhar(fio, v, m, level, origem, luz, daTorre);
+			if (fio.enfeite() != FichaDosFios.Enfeite.NENHUM) {
+				enfeite(fio, v, m, level, origem, luz);
+			}
 		}
 	}
 
-	/** O poste da outra ponta faltou? (o chunk dele carregado e nenhum bloco da rede no alto, a um bloco para cima ou para baixo) */
+	/**
+	 * A ponta de lá faltou? (o chunk dela carregado e nada que segure o fio no bloco: na rede, a um bloco para cima ou para baixo; nas pontas
+	 * fora dos postes, o bloco exato)
+	 */
 	private static boolean faltou(Level level, BlockPos origem, FichaDosFios.Fio f) {
 		if (level == null) {
 			return false;
@@ -55,26 +71,56 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		if (!level.hasChunkAt(alvo)) {
 			return false;
 		}
-		for (int dy = -1; dy <= 1; dy++) {
+		int de = FichaDosFios.exato(f.estilo()) ? 0 : -1;
+		for (int dy = de; dy <= -de; dy++) {
 			BlockState s = level.getBlockState(alvo.offset(0, dy, 0));
-			if (s.is(BlocosDaEnergia.ISOLADOR_DO_POSTE) || s.is(BlocosDaEnergia.CRUZETA) || s.is(BlocosDaEnergia.PONTA_DA_TORRE)) {
+			if (BlocosDaEnergia.seguraFio(s)) {
 				return false;
 			}
 		}
 		return true;
 	}
 
-	/** O meio-vão que perdeu a outra ponta: o fio pendurado da ponta de cá (1 bloco para o lado do vão, 3 para baixo). */
+	/** O pedaço que perdeu a outra ponta: o fio pendurado da ponta de cá (1 bloco para o lado do vão, 3 para baixo; a fita, 1,2). */
 	private static FichaDosFios.Fio pendurado(FichaDosFios.Fio f) {
 		double hx = f.bx() - f.ax();
 		double hz = f.bz() - f.az();
 		double hl = Math.max(1e-6, Math.hypot(hx, hz));
 		double ay = f.ay() + f.dy();
-		return new FichaDosFios.Fio(f.ax(), ay, f.az(), f.ax() + hx / hl, ay - 3, f.az() + hz / hl, 0.12, 0, 1, 0, f.grossura(), false, 0, 0, 0);
+		boolean fita = f.material() == FichaDosFios.Material.FITA_VERMELHA || f.material() == FichaDosFios.Material.FITA_AMARELA;
+		int estilo = f.estilo() & 31;
+		if (f.material() == FichaDosFios.Material.ESTAI) {
+			// o estai que perdeu o mastro: deitado no chão, da âncora para o lado do mastro
+			return new FichaDosFios.Fio(f.ax(), ay, f.az(), f.ax() + hx / hl * 2.5, ay - 0.55, f.az() + hz / hl * 2.5, 0, 0, 1, 0, f.grossura(), false, 0, 0, 0,
+					estilo);
+		}
+		double desce = fita ? 0.6 : 3;
+		return new FichaDosFios.Fio(f.ax(), ay, f.az(), f.ax() + hx / hl * (fita ? 0.3 : 1), ay - desce, f.az() + hz / hl * (fita ? 0.3 : 1), 0.12, 0, 1, 0,
+				f.grossura(), false, 0, 0, 0, estilo);
 	}
 
-	/** Uma fita de PEDACOS pedaços de ta a tb (a tira que vai e volta, como a guia: as duas faces em X). */
-	private static void desenhar(FichaDosFios.Fio f, PoseStack pose, MultiBufferSource buffers, Level level, BlockPos origem, int luz, boolean daTorre) {
+	/** A cor do fio em cada listra (r, g, b), pelo material, o desbotado e o lugar da listra; o cabo pelo cinza de antes. */
+	private static float[] cor(FichaDosFios.Fio f, int listra, boolean daTorre) {
+		boolean d = FichaDosFios.desbotado(f.estilo());
+		return switch (f.material()) {
+			case CABO -> {
+				float c = daTorre ? 0.34F : 0.22F;
+				yield new float[] {c, c, c};
+			}
+			case ESTAI -> new float[] {0.46F, 0.47F, 0.46F};
+			case LINHA -> new float[] {0.80F, 0.78F, 0.70F};
+			case FITA_VERMELHA -> listra % 2 == 0 ? (d ? new float[] {0.86F, 0.58F, 0.58F} : new float[] {0.78F, 0.13F, 0.11F})
+					: (d ? new float[] {0.88F, 0.86F, 0.80F} : new float[] {0.93F, 0.92F, 0.88F});
+			case FITA_AMARELA -> listra % 2 == 0 ? (d ? new float[] {0.84F, 0.79F, 0.56F} : new float[] {0.92F, 0.76F, 0.10F})
+					: (d ? new float[] {0.30F, 0.29F, 0.27F} : new float[] {0.09F, 0.09F, 0.09F});
+		};
+	}
+
+	/**
+	 * Uma tira de ta a tb (a que vai e a que volta, como a guia: as duas faces em X). O cabo e o estai, PEDACOS pedaços com o tom alternado
+	 * da guia; a fita, um pedaço por listra (2 px), o vértice repetido na troca de cor (a listra seca).
+	 */
+	private static void desenhar(FichaDosFios.Fio f, VertexConsumer v, Matrix4f m, Level level, BlockPos origem, int luz, boolean daTorre) {
 		double[] a = f.em(f.ta());
 		double[] b = f.em(f.tb());
 		int luzA = luzEm(level, origem, a, luz);
@@ -86,37 +132,158 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		float g = f.grossura() / 2;
 		float ox = hl < 1e-6 ? g : (float) (hz / hl) * g;
 		float oz = hl < 1e-6 ? 0 : (float) (-hx / hl) * g;
-		VertexConsumer v = buffers.getBuffer(RenderType.leash());
-		Matrix4f m = pose.last().pose();
-		float cinza = daTorre ? 0.34F : 0.22F;
-		for (int i = 0; i <= PEDACOS; i++) {
-			par(v, m, f, i, false, luzA, luzB, ox, oz, g, cinza);
-		}
-		for (int i = PEDACOS; i >= 0; i--) {
-			par(v, m, f, i, true, luzA, luzB, ox, oz, g, cinza);
+		boolean fita = f.material() == FichaDosFios.Material.FITA_VERMELHA || f.material() == FichaDosFios.Material.FITA_AMARELA;
+		double comprimento = Math.hypot(hl, b[1] - a[1]);
+		int n = fita ? Math.max(2, Math.min(400, (int) Math.round(comprimento / LISTRA))) : PEDACOS;
+		for (boolean volta : new boolean[] {false, true}) {
+			int ultima = -1;
+			for (int k = 0; k <= n; k++) {
+				int i = volta ? n - k : k;
+				// a listra do pedaço que começa (ou acaba) neste vértice
+				int listra = volta ? Math.max(0, i - 1) : Math.min(n - 1, i);
+				float[] c = cor(f, listra, daTorre);
+				if (fita && ultima >= 0 && listra != ultima) {
+					// a troca de cor: o vértice repetido com a cor da listra de antes, depois o da nova
+					par(v, m, f, i, n, volta, luzA, luzB, ox, oz, g, cor(f, ultima, daTorre), 1.0F, k == 0, false);
+				}
+				float tom = fita ? 1.0F : i % 2 == (volta ? 1 : 0) ? 0.8F : 1.0F;
+				par(v, m, f, i, n, volta, luzA, luzB, ox, oz, g, c, tom, k == 0, k == n);
+				ultima = listra;
+			}
 		}
 	}
 
-	private static void par(VertexConsumer v, Matrix4f m, FichaDosFios.Fio f, int i, boolean volta, int luzA, int luzB, float ox, float oz, float g,
-			float cinza) {
-		float r = i / (float) PEDACOS;
+	/** O par de vértices do ponto i de n (com o vértice repetido no começo e no fim da tira: a emenda com a tira de antes some). */
+	private static void par(VertexConsumer v, Matrix4f m, FichaDosFios.Fio f, int i, int n, boolean volta, int luzA, int luzB, float ox, float oz, float g,
+			float[] c, float tom, boolean primeiro, boolean ultimo) {
+		float r = i / (float) n;
 		double t = f.ta() + (f.tb() - f.ta()) * r;
 		double[] p = f.em(t);
-		int bloco = (int) (LightTexture.block(luzA) + (LightTexture.block(luzB) - LightTexture.block(luzA)) * r);
-		int ceu = (int) (LightTexture.sky(luzA) + (LightTexture.sky(luzB) - LightTexture.sky(luzA)) * r);
-		int luz = LightTexture.pack(bloco, ceu);
-		float tom = i % 2 == (volta ? 1 : 0) ? 0.8F : 1.0F;
-		float c = cinza * tom;
+		int luz = misturar(luzA, luzB, r);
 		float x = (float) p[0];
 		float y = (float) p[1];
 		float z = (float) p[2];
-		if (!volta) {
-			v.vertex(m, x - ox, y + g, z - oz).color(c, c, c, 1.0F).uv2(luz).endVertex();
-			v.vertex(m, x + ox, y - g, z + oz).color(c, c, c, 1.0F).uv2(luz).endVertex();
-		} else {
-			v.vertex(m, x - ox, y - g, z - oz).color(c, c, c, 1.0F).uv2(luz).endVertex();
-			v.vertex(m, x + ox, y + g, z + oz).color(c, c, c, 1.0F).uv2(luz).endVertex();
+		float sy = volta ? -g : g;
+		if (primeiro) {
+			vertice(v, m, x - ox, y + sy, z - oz, c, tom, luz);
 		}
+		vertice(v, m, x - ox, y + sy, z - oz, c, tom, luz);
+		vertice(v, m, x + ox, y - sy, z + oz, c, tom, luz);
+		if (ultimo) {
+			vertice(v, m, x + ox, y - sy, z + oz, c, tom, luz);
+		}
+	}
+
+	private static void vertice(VertexConsumer v, Matrix4f m, float x, float y, float z, float[] c, float tom, int luz) {
+		v.vertex(m, x, y, z).color(c[0] * tom, c[1] * tom, c[2] * tom, 1.0F).uv2(luz).endVertex();
+	}
+
+	private static int misturar(int luzA, int luzB, float r) {
+		int bloco = (int) (LightTexture.block(luzA) + (LightTexture.block(luzB) - LightTexture.block(luzA)) * r);
+		int ceu = (int) (LightTexture.sky(luzA) + (LightTexture.sky(luzB) - LightTexture.sky(luzA)) * r);
+		return LightTexture.pack(bloco, ceu);
+	}
+
+	// ============================================================================================ os enfeites no vão (a base 7)
+	/**
+	 * O ENFEITE no ponto t do fio, no plano de pé que contém o fio (visto do lado da estrada): cada peça é um quadrilátero colorido (a tira de
+	 * 4 vértices, com os repetidos nas pontas). A PIPA: o losango de papel de 8 × 10 px desbotado (a cor pela variante), as varetas em cruz e a
+	 * rabiola de 10 px; a ARMAÇÃO: só as varetas, uma ponta de papel; o TÊNIS: o par pelos cadarços, 4 × 2 px cada, pendurado dos dois lados;
+	 * a SACOLA: o plástico branco sujo de 6 × 8 px, enroscado.
+	 */
+	private static void enfeite(FichaDosFios.Fio f, VertexConsumer v, Matrix4f m, Level level, BlockPos origem, int luzDoBloco) {
+		double t = f.ta() + (f.tb() - f.ta()) * FichaDosFios.pontoDoEnfeite(f.estilo());
+		double[] p = f.em(t);
+		int luz = luzEm(level, origem, p, luzDoBloco);
+		double hx = f.bx() - f.ax();
+		double hz = f.bz() - f.az();
+		double hl = Math.max(1e-6, Math.hypot(hx, hz));
+		// o eixo ao longo do fio (no chão) e o de pé
+		float ux = (float) (hx / hl);
+		float uz = (float) (hz / hl);
+		float px = (float) p[0];
+		float py = (float) p[1];
+		float pz = (float) p[2];
+		float s = 1 / 16F;
+		int variante = FichaDosFios.variante(f.estilo());
+		float[][] cores = {{0.72F, 0.24F, 0.22F}, {0.25F, 0.38F, 0.62F}, {0.82F, 0.70F, 0.24F}, {0.30F, 0.55F, 0.30F}};
+		float[] papel = cores[variante & 3];
+		float[] vareta = {0.42F, 0.34F, 0.24F};
+		switch (f.enfeite()) {
+			case PIPA -> {
+				// o losango: o alto a 1 px acima do fio, a ponta de baixo a 10 px abaixo; a largura de 8 px ao longo do fio
+				quad(v, m, px, py + s, pz, px + ux * 4 * s, py - 4 * s, pz + uz * 4 * s, px - ux * 4 * s, py - 4 * s, pz - uz * 4 * s, px, py - 9 * s, pz, papel, luz);
+				vareta(v, m, px, py + s, pz, px, py - 9 * s, pz, ux, uz, vareta, luz);
+				vareta(v, m, px - ux * 4 * s, py - 4 * s, pz - uz * 4 * s, px + ux * 4 * s, py - 4 * s, pz + uz * 4 * s, 0, 0, vareta, luz);
+				// a rabiola: os laços alternados descendo
+				for (int k = 0; k < 4; k++) {
+					float y0 = py - (9 + 2.5F * k) * s;
+					float dx = (k % 2 == 0 ? 1 : -1) * 0.8F * s;
+					quad(v, m, px + ux * dx, y0, pz + uz * dx, px + ux * (dx + 1.2F * s), y0 - 1.2F * s, pz + uz * (dx + 1.2F * s), px + ux * (dx - 1.2F * s),
+							y0 - 1.2F * s, pz + uz * (dx - 1.2F * s), px + ux * dx, y0 - 2.4F * s, pz + uz * dx, cores[(variante + 1 + k) & 3], luz);
+				}
+			}
+			case ARMACAO -> {
+				vareta(v, m, px, py + s, pz, px, py - 9 * s, pz, ux, uz, vareta, luz);
+				vareta(v, m, px - ux * 4 * s, py - 4 * s, pz - uz * 4 * s, px + ux * 4 * s, py - 4 * s, pz + uz * 4 * s, 0, 0, vareta, luz);
+				// o resto do papel rasgado numa ponta
+				quad(v, m, px + ux * 4 * s, py - 4 * s, pz + uz * 4 * s, px + ux * 2 * s, py - 2 * s, pz + uz * 2 * s, px + ux * 2.5F * s, py - 5 * s,
+						pz + uz * 2.5F * s, px + ux * 1.5F * s, py - 3.5F * s, pz + uz * 1.5F * s, papel, luz);
+			}
+			case TENIS -> {
+				// os cadarços (2 a 3 px) e os dois pés pendurados dos dois lados do fio, de través dele (o X de pé)
+				float[] lona = {0.82F, 0.80F, 0.76F};
+				float[] sola = {0.20F, 0.20F, 0.21F};
+				for (int lado : new int[] {-1, 1}) {
+					float cx = px + ux * lado * 1.2F * s;
+					float cz = pz + uz * lado * 1.2F * s;
+					float desce = (lado < 0 ? 3 : 4) * s;
+					vareta(v, m, px, py, pz, cx, py - desce, cz, 0, 0, new float[] {0.75F, 0.74F, 0.70F}, luz);
+					float wx = -uz * 2 * s;
+					float wz = ux * 2 * s;
+					quad(v, m, cx - wx, py - desce, cz - wz, cx + wx, py - desce, cz + wz, cx - wx, py - desce - 3 * s, cz - wz, cx + wx, py - desce - 3 * s,
+							cz + wz, lona, luz);
+					quad(v, m, cx - wx, py - desce - 3 * s, cz - wz, cx + wx, py - desce - 3 * s, cz + wz, cx - wx, py - desce - 4 * s, cz - wz, cx + wx,
+							py - desce - 4 * s, cz + wz, sola, luz);
+				}
+			}
+			case SACOLA -> {
+				float[] plastico = {0.86F, 0.85F, 0.80F};
+				quad(v, m, px - ux * 2 * s, py, pz - uz * 2 * s, px + ux * 3 * s, py + s, pz + uz * 3 * s, px - ux * 3 * s, py - 7 * s, pz - uz * 3 * s,
+						px + ux * 2 * s, py - 8 * s, pz + uz * 2 * s, plastico, luz);
+				float wx = -uz * 2 * s;
+				float wz = ux * 2 * s;
+				quad(v, m, px - wx, py, pz - wz, px + wx, py, pz + wz, px - wx, py - 6 * s, pz - wz, px + wx, py - 7 * s, pz + wz,
+						new float[] {0.78F, 0.77F, 0.72F}, luz);
+			}
+			default -> {
+			}
+		}
+	}
+
+	/** Um quadrilátero (a, b em cima; c, d embaixo) como uma tira de 4 vértices, com os repetidos nas pontas. */
+	private static void quad(VertexConsumer v, Matrix4f m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx,
+			float dy, float dz, float[] c, int luz) {
+		vertice(v, m, ax, ay, az, c, 1, luz);
+		vertice(v, m, ax, ay, az, c, 1, luz);
+		vertice(v, m, bx, by, bz, c, 1, luz);
+		vertice(v, m, cx, cy, cz, c, 1, luz);
+		vertice(v, m, dx, dy, dz, c, 1, luz);
+		vertice(v, m, dx, dy, dz, c, 1, luz);
+	}
+
+	/** Uma vareta de 0,6 px de a a b (o quadrilátero fino de través dela, no plano de pé que contém o fio). */
+	private static void vareta(VertexConsumer v, Matrix4f m, float ax, float ay, float az, float bx, float by, float bz, float ux, float uz, float[] c, int luz) {
+		float dx = bx - ax;
+		float dy = by - ay;
+		float dz = bz - az;
+		float h = (float) Math.sqrt(dx * dx + dz * dz);
+		float w = 0.3F / 16;
+		// de través: a vareta de pé leva a largura ao longo do fio; a deitada, de pé
+		float wx = h < 1e-4 ? ux * w : 0;
+		float wy = h < 1e-4 ? 0 : w;
+		float wz = h < 1e-4 ? uz * w : 0;
+		quad(v, m, ax - wx, ay + wy, az - wz, ax + wx, ay - wy, az + wz, bx - wx, by + wy, bz - wz, bx + wx, by - wy, bz + wz, c, luz);
 	}
 
 	/** A luz no ponto (relativo ao canto do bloco), ou a do bloco, se o mundo não estiver à mão. */

@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lona": "devilsden_ruinas:block/mochila_oliva",
+    "corda": "devilsden_ruinas:block/corda",
+    "particle": "devilsden_ruinas:block/mochila_oliva"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#lona"
+        },
+        "west": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        1,
+        6
+      ],
+      "to": [
+        15,
+        4,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#lona"
+        },
+        "west": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        2,
+        7.5
+      ],
+      "to": [
+        15.6,
+        3,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corda"
+        },
+        "south": {
+          "texture": "#corda"
+        },
+        "east": {
+          "texture": "#corda"
+        },
+        "west": {
+          "texture": "#corda"
+        },
+        "up": {
+          "texture": "#corda"
+        },
+        "down": {
+          "texture": "#corda"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        7.5
+      ],
+      "to": [
+        11,
+        5.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corda"
+        },
+        "south": {
+          "texture": "#corda"
+        },
+        "east": {
+          "texture": "#corda"
+        },
+        "west": {
+          "texture": "#corda"
+        },
+        "up": {
+          "texture": "#corda"
+        },
+        "down": {
+          "texture": "#corda"
+        }
+      }
+    }
+  ]
+}

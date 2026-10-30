@@ -1,18 +1,123 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,forma=0": {
       "model": "devilsden_ruinas:block/sacos_de_areia"
     },
-    "facing=east": {
+    "facing=east,forma=0": {
       "model": "devilsden_ruinas:block/sacos_de_areia",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,forma=0": {
       "model": "devilsden_ruinas:block/sacos_de_areia",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,forma=0": {
       "model": "devilsden_ruinas:block/sacos_de_areia",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_baixa"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_baixa",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_baixa",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_baixa",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_rasgada"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_rasgada",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_rasgada",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_rasgada",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_solto"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_solto",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_solto",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_solto",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/sacos_de_areia_murcha",
       "y": 270
     }
   }

@@ -75,11 +75,30 @@ public enum Material {
 	 * BlocosDaMineradora (ObrasDaIndustria.estado).
 	 */
 	MINA_ROCHA(Jeito.SIMPLES, true), MINA_RACHAO(Jeito.SIMPLES, true), MINA_PO_DE_PEDRA(Jeito.SIMPLES, true), MINA_MINERIO(Jeito.SIMPLES, true),
-	MINA_VOLANTE(Jeito.VIRADO, false), MINA_CORREIA(Jeito.VIRADO, false);
+	MINA_VOLANTE(Jeito.VIRADO, false), MINA_CORREIA(Jeito.VIRADO, false),
+	// ---- a divisa da decoração parte 3, a onda 2 (30/10/2026): as entradas novas da frente 2B; nenhuma outra frente mexe neste bloco ----
+	/**
+	 * AS BASES POR FORA (a decoração parte 3, a frente 2B, 30/10/2026; no fim do enum: o código das células de antes não muda): o OURIÇO, a
+	 * REDE de camuflagem, o MAPA de operações, o GERADOR de campanha, os COTURNOS, o EQUIPAMENTO do soldado, o RÁDIO de campanha, os CUNHETES,
+	 * a CONCERTINA CORTADA e a BARREIRA TOMBADA (virados: o extra é a forma do bloco, a PecaComForma), o MASTRO de treliça (o eixo), a ÂNCORA
+	 * do estai e o NÓ dos fios (a base 7: o bloco de ar que guarda os fios de pontas soltas). Os de antes que ganharam a forma pelo extra: a
+	 * CAIXA_MILITAR, os SACOS_DE_AREIA, o CATRE e a MESA_DOBRAVEL (o extra 0 é o de antes); a LONA, as formas novas nos bits 1 a 3.
+	 */
+	OURICO(Jeito.VIRADO, false), REDE(Jeito.VIRADO, false), MAPA(Jeito.VIRADO, false), GERADOR(Jeito.VIRADO, false), COTURNOS(Jeito.VIRADO, false),
+	EQUIPAMENTO(Jeito.VIRADO, false), RADIO_DE_CAMPANHA(Jeito.VIRADO, false), CUNHETES(Jeito.VIRADO, false), CONCERTINA_CORTADA(Jeito.VIRADO, false),
+	BARREIRA_TOMBADA(Jeito.VIRADO, false), MASTRO(Jeito.EIXO, false), ANCORA_DO_ESTAI(Jeito.SIMPLES, false), NO_DOS_FIOS(Jeito.SIMPLES, false);
 
-	/** O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede). */
+	/**
+	 * O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede; desde a frente 2B da decoração parte 3,
+	 * 3 a cruz, 4 a dobrada, 5 a arriada no chão, 6 a arriada sobre o catre: os bits 1 a 3, os de antes com o mesmo número).
+	 */
 	public static int lona(int cor, int forma) {
-		return (cor & 1) | (forma & 3) << 1;
+		return (cor & 1) | (forma & 7) << 1;
+	}
+
+	/** O extra da REDE de camuflagem (2B): a cor (0 a verde, 1 a areia) e o jeito (0 o teto, 1 o rasgado, 2 a parede, 3 a caída). */
+	public static int rede(int cor, int jeito) {
+		return (cor & 1) * 4 + (jeito & 3);
 	}
 
 	/** O que o 'dir' da célula quer dizer. */

@@ -1,0 +1,263 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "couro": "devilsden_ruinas:block/couro_areia",
+    "sola": "devilsden_ruinas:block/sola_de_borracha",
+    "particle": "devilsden_ruinas:block/couro_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        5
+      ],
+      "to": [
+        7,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sola"
+        },
+        "south": {
+          "texture": "#sola"
+        },
+        "east": {
+          "texture": "#sola"
+        },
+        "west": {
+          "texture": "#sola"
+        },
+        "up": {
+          "texture": "#sola"
+        },
+        "down": {
+          "texture": "#sola"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        5
+      ],
+      "to": [
+        7,
+        3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#couro"
+        },
+        "south": {
+          "texture": "#couro"
+        },
+        "east": {
+          "texture": "#couro"
+        },
+        "west": {
+          "texture": "#couro"
+        },
+        "up": {
+          "texture": "#couro"
+        },
+        "down": {
+          "texture": "#couro"
+        }
+      }
+    },
+    {
+      "from": [
+        3.25,
+        3,
+        8
+      ],
+      "to": [
+        6.75,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#couro"
+        },
+        "south": {
+          "texture": "#couro"
+        },
+        "east": {
+          "texture": "#couro"
+        },
+        "west": {
+          "texture": "#couro"
+        },
+        "up": {
+          "texture": "#couro"
+        },
+        "down": {
+          "texture": "#couro"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        4.5,
+        0.3,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sola"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0,
+        3.5
+      ],
+      "to": [
+        6,
+        0.3,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sola"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sola"
+        },
+        "south": {
+          "texture": "#sola"
+        },
+        "east": {
+          "texture": "#sola"
+        },
+        "west": {
+          "texture": "#sola"
+        },
+        "up": {
+          "texture": "#sola"
+        },
+        "down": {
+          "texture": "#sola"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        4,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#couro"
+        },
+        "south": {
+          "texture": "#couro"
+        },
+        "east": {
+          "texture": "#couro"
+        },
+        "west": {
+          "texture": "#couro"
+        },
+        "up": {
+          "texture": "#couro"
+        },
+        "down": {
+          "texture": "#couro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        0.25,
+        8
+      ],
+      "to": [
+        12,
+        3.75,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#couro"
+        },
+        "south": {
+          "texture": "#couro"
+        },
+        "east": {
+          "texture": "#couro"
+        },
+        "west": {
+          "texture": "#couro"
+        },
+        "up": {
+          "texture": "#couro"
+        },
+        "down": {
+          "texture": "#couro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

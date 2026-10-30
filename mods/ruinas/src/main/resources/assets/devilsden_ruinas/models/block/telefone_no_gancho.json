@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "r": "devilsden_ruinas:block/radio_de_campanha",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "preto": "devilsden_ruinas:block/plastico_preto",
+    "couro": "devilsden_ruinas:block/couro_do_telefone",
+    "carretel": "devilsden_ruinas:block/carretel",
+    "placas": "devilsden_ruinas:block/placas_do_radio",
+    "cabo": "devilsden_ruinas:block/cabo_preto",
+    "particle": "devilsden_ruinas:block/radio_de_campanha"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#couro"
+        },
+        "south": {
+          "texture": "#couro"
+        },
+        "east": {
+          "texture": "#couro"
+        },
+        "west": {
+          "texture": "#couro"
+        },
+        "up": {
+          "texture": "#couro"
+        },
+        "down": {
+          "texture": "#couro"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        2,
+        7
+      ],
+      "to": [
+        12.5,
+        3,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        1,
+        7.2
+      ],
+      "to": [
+        12.6,
+        3,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5,
+        6
+      ],
+      "to": [
+        10.5,
+        6.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#preto"
+        },
+        "south": {
+          "texture": "#preto"
+        },
+        "east": {
+          "texture": "#preto"
+        },
+        "west": {
+          "texture": "#preto"
+        },
+        "up": {
+          "texture": "#preto"
+        },
+        "down": {
+          "texture": "#preto"
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package com.devilsden.ruinas.militar;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.SplittableRandom;
 
 import com.devilsden.ruinas.industria.Material;
@@ -167,8 +169,15 @@ public final class Acampamento {
 	}
 
 	/** O acampamento com o segundo ninho permitido (o de dentro das bases: o jeito de antes). */
-	public static void desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta, SplittableRandom r) {
-		desenhar(o, u0, v0, lu, lv, barracas, chegaPeloInicio, cor, falta, true, r);
+	public static Campanha.Feito desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta,
+			SplittableRandom r) {
+		return desenhar(o, u0, v0, lu, lv, barracas, chegaPeloInicio, cor, falta, true, true, r);
+	}
+
+	/** O do bloqueio (o de antes: 'segundoNinho' sem a rampa). */
+	public static Campanha.Feito desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta,
+			boolean segundoNinho, SplittableRandom r) {
+		return desenhar(o, u0, v0, lu, lv, barracas, chegaPeloInicio, cor, falta, segundoNinho, false, r);
 	}
 
 	/**
@@ -183,22 +192,30 @@ public final class Acampamento {
 	 * fileira (a barraca de 6 de fundo chega à penúltima). Nenhuma célula de lona, vara, catre ou mesa fica no ninho nem em cima dele
 	 * (BloqueiosMilitaresTest.nenhumaBarracaEncostaNoNinho).
 	 */
-	public static void desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta, boolean segundoNinho,
-			SplittableRandom r) {
+	public static Campanha.Feito desenhar(Obra o, int u0, int v0, int lu, int lv, int barracas, boolean chegaPeloInicio, int cor, double falta,
+			boolean segundoNinho, boolean naBase, SplittableRandom r) {
 		int n = Math.max(1, Math.min(2, barracas));
 		int fundo = lv >= 12 ? 5 + r.nextInt(2) : 5;
 		int vb = v0 + 5;
+		// a frente 2B da decoração parte 3 (30/10/2026): os quadros dos ninhos e das barracas, para o que vem no fim (nenhum sorteio)
+		List<Quadro> ninhos = new ArrayList<>();
+		List<Campanha.Barraca> feitas = new ArrayList<>();
 		// o ninho na ponta de quem chega, na beira da via (b para longe de quem chega: a frente para ele)
 		Quadro qn = chegaPeloInicio ? new Quadro(u0, v0, true, false, 3) : new Quadro(u0 + lu - 3, v0, true, true, 3);
 		ninho(o, qn, r);
+		ninhos.add(qn);
 		// às vezes o segundo, na outra ponta, virado para o outro lado da via (quem sai da cidade)
 		if (r.nextDouble() < SEGUNDO_NINHO && segundoNinho) {
-			ninho(o, chegaPeloInicio ? new Quadro(u0 + lu - 3, v0, true, true, 3) : new Quadro(u0, v0, true, false, 3), r);
+			Quadro q2 = chegaPeloInicio ? new Quadro(u0 + lu - 3, v0, true, true, 3) : new Quadro(u0, v0, true, false, 3);
+			ninho(o, q2, r);
+			ninhos.add(q2);
 		}
 		// as barracas: a cumeeira para longe da via, a entrada virada para ela
 		int[] us = n == 2 ? new int[] {u0 + 2, u0 + lu - 2 - LARGURA_DA_BARRACA} : new int[] {chegaPeloInicio ? u0 + lu - 2 - LARGURA_DA_BARRACA : u0 + 2};
 		for (int ub : us) {
-			barraca(o, new Quadro(ub, vb, false, false, fundo), fundo, cor, falta, r);
+			Quadro qb = new Quadro(ub, vb, false, false, fundo);
+			barraca(o, qb, fundo, cor, falta, r);
+			feitas.add(new Campanha.Barraca(qb, fundo));
 		}
 		// a mesa dobrável na frente, entre as barracas (ou do lado da única), com a caixa e os galões
 		int um = n == 2 ? u0 + lu / 2 - 1 : chegaPeloInicio ? u0 + 5 : u0 + lu - 7;
@@ -235,5 +252,8 @@ public final class Acampamento {
 				lixos--;
 			}
 		}
+		// a frente 2B (30/10/2026): a cena do desmontado, a barraca arriada, os miúdos, as caixas, o gerador e o ninho (o sorteio próprio,
+		// depois de tudo: o de antes não muda; nada na regra de antes)
+		return Campanha.noAcampamento(o, new Campanha.NoAcampamento(u0, v0, lu, lv, List.copyOf(ninhos), List.copyOf(feitas), um, vm, cor, falta, naBase));
 	}
 }

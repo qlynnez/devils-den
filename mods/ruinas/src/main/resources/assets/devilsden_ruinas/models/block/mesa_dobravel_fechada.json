@@ -1,0 +1,106 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tampo": "devilsden_ruinas:block/mesa_tampo",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "particle": "devilsden_ruinas:block/mesa_tampo"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7
+      ],
+      "to": [
+        16,
+        15,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tampo"
+        },
+        "south": {
+          "texture": "#tampo"
+        },
+        "east": {
+          "texture": "#tampo"
+        },
+        "west": {
+          "texture": "#tampo"
+        },
+        "up": {
+          "texture": "#tampo"
+        },
+        "down": {
+          "texture": "#tampo"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        8.5
+      ],
+      "to": [
+        3,
+        14,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        1,
+        8.5
+      ],
+      "to": [
+        14,
+        14,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    }
+  ]
+}

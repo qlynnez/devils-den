@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/gerador_oliva"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/gerador_oliva",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/gerador_oliva",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/gerador_oliva",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/gerador_oliva_sem_cabo"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/gerador_oliva_sem_cabo",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/gerador_oliva_sem_cabo",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/gerador_oliva_sem_cabo",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/gerador_oliva_saqueado"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/gerador_oliva_saqueado",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/gerador_oliva_saqueado",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/gerador_oliva_saqueado",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/gerador_oliva_tombado"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/gerador_oliva_tombado",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/gerador_oliva_tombado",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/gerador_oliva_tombado",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/gerador_coberto"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/gerador_coberto",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/gerador_coberto",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/gerador_coberto",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/gerador_amarelo"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/gerador_amarelo",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/gerador_amarelo",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/gerador_amarelo",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_saqueado"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_saqueado",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_saqueado",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_saqueado",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_tombado"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_tombado",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_tombado",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/gerador_amarelo_tombado",
+      "y": 270
+    }
+  }
+}

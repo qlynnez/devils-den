@@ -347,18 +347,18 @@ objeto pequeno e a cena.
   os coturnos e o equipamento soltos, o extintor e o relógio de hoje), a SALA_DE_RADIO, o PAIOL, a GARAGEM_MILITAR, o HANGAR_DO_CACA, a
   TORRE_DA_BASE e a GUARITA_MILITAR; o 2º andar como o térreo; o prédio bombardeado com o tombado e o gasto no máximo. Na onda 1, com os
   móveis de hoje (a maior lacuna: nenhum interior nas bases); os novos entram nas ondas 2 a 4.
-- [ ] **B** base 7 — os enfeites nos fios (não conta entre os 289) · **2B** · [julgamento, os enfeites nos fios]
+- [x] **B** base 7 — os enfeites nos fios (não conta entre os 289) · **2B** · [julgamento, os enfeites nos fios]
   O `bloco/FiosBlockEntity` e o `client/FiosRenderer` das Ruínas com um segundo material (a fita zebrada), as pontas fora dos postes da rede
   (o cavalete, o cone, o poste de luz, a porta), o enfeite no vão (o tipo e o ponto: a pipa, o tênis, a sacola) e as quedas curtas. Servem: a
   `fita_zebrada`, o `preso_no_fio`, os estais das `antenas_da_base`, o `transformador_de_poste`.
 
 #### Estrutura nova
 
-- [ ] **B** `barraca_grande` — a barraca grande: o hospital, o comando, o dormitório · **2B** · [MI 11] ◆
+- [x] **B** `barraca_grande` — a barraca grande: o hospital, o comando, o dormitório · **2B** · [MI 11] ◆
   Onde: o acampamento das bases · ocasional. Variações: a hospital com a cruz vermelha; a de comando com o mapa e o rádio; o dormitório; a
   arriada (as varas do meio quebradas, a lona por cima de tudo); a rasgada com o teto aberto. O jogador fica de pé dentro (o doc 16 diz que
   na de hoje não fica). A parte nova no fim do `Acampamento` e do `DesenhosDaBase` (os sorteios de antes não mudam).
-- [ ] **B** `antenas_da_base` — o mastro estaiado, a parabólica e o radar · **2B** · [MI 16] ◆
+- [x] **B** `antenas_da_base` — o mastro estaiado, a parabólica e o radar · **2B** · [MI 16] ◆
   Onde: a base (o radar na base aérea) · comum na base. Variações: o mastro inteiro com os estais (base 7); partido, a metade de cima no
   chão; caído; a parabólica inteira ou rachada; o radar no pedestal ou tombado. O `Material` de hoje; as partes novas no fim do
   `DesenhosDaBase`; a casinha da sala de rádio.
@@ -388,17 +388,17 @@ objeto pequeno e a cena.
 - [ ] **B** `bau_de_pe_de_cama` — o baú de pé de cama (guardado) · **2S** · [MI 5]
   Onde: o alojamento · ocasional. Variações: fechado com a argola do cadeado; aberto e vazio; arrombado, a tampa caída; tombado entreaberto;
   o de madeira crua (raro). O guardado de hoje: o da receita nasce vazio.
-- [ ] **B** `mapa_de_operacoes` — o mapa de operações, sem letra · **2B** · [MI 14]
+- [x] **B** `mapa_de_operacoes` — o mapa de operações, sem letra · **2B** · [MI 14]
   Onde: a sala de rádio, a torre, a barraca de comando; o escritório da mineradora (do `mapa_da_cava`, fundido) · ocasional. Variações: o
   mapa; a carta de 2 ou 3 emendados; rasgado; arrancado (só os alfinetes e o retângulo mais claro); no cavalete; o cavalete caído; a planta
   da cava com os anéis das bancadas e a foto aérea (na mina). Bloco das Ruínas; a decoração empresta na parede.
-- [ ] **B** `gerador_de_campanha` — o gerador de campanha · **2B** · [MI 15]
+- [x] **B** `gerador_de_campanha` — o gerador de campanha · **2B** · [MI 15]
   Onde: o acampamento, o bloqueio, a garagem · ocasional; o saqueado em metade. Variações: inteiro com o cabo enrolado; o cabo no chão até a
   barraca; sem o alternador (o saque: a energia é a moeda); tombado; o amarelo de obra; coberto com a lona.
-- [ ] **B** `rede_de_camuflagem` — a rede de camuflagem · **2B** · [MI 29]
+- [x] **B** `rede_de_camuflagem` — a rede de camuflagem · **2B** · [MI 29]
   Onde: os ninhos, as casamatas, o pátio, o acampamento · ocasional. Variações: o teto esticado sobre o ninho; rasgado com a ponta pendurada;
   a parede na vara; caída amontoada; a verde; a areia. Recortada no cliente como a lona e o varal.
-- [ ] **B** `ourico` — o ouriço e o dente de concreto · **2B** · [MI 30]
+- [x] **B** `ourico` — o ouriço e o dente de concreto · **2B** · [MI 30]
   Onde: os bloqueios militares, a portaria das bases · ocasional. Variações: o ouriço de pé, tombado ou meio enterrado; o dente inteiro ou
   partido com o vergalhão; a fila arrastada para o acostamento. Obstáculo, não arma; nenhum carro em cima (a reserva da Frota).
 - [ ] **C** `caldeirao_basculante` — o caldeirão de 100 litros do rancho · **4A** · [MI 8]
@@ -425,10 +425,10 @@ objeto pequeno e a cena.
 - [ ] **B** `beliche_do_quartel` — a roupa de cama e o estrado despencado · **2S** · [MI 2]
   Onde: o alojamento · comum; o despencado ocasional. Variações: arrumado com o cobertor oliva; o colchão enrolado no estrado nu; desfeito;
   o de antes (o da cela); despencado, o estrado de cima em diagonal até o chão. O `beliche` ganha variante.
-- [ ] **B** `caixa_militar_aberta` — a caixa militar aberta, arrombada, desmanchada · **2B** · [MI 18]
+- [x] **B** `caixa_militar_aberta` — a caixa militar aberta, arrombada, desmanchada · **2B** · [MI 18]
   Onde: o acampamento, o ninho, o paiol · ocasional. Variações: a fechada de hoje; aberta com a palha; a tampa no chão; arrombada com a palha
   espalhada; desmanchada em tábuas. A forma no bloco e no `Material` (como a LONA).
-- [ ] **B** `sacos_de_areia_rasgados` — os sacos baixos, rasgados e soltos · **2B** · [MI 31]
+- [x] **B** `sacos_de_areia_rasgados` — os sacos baixos, rasgados e soltos · **2B** · [MI 31]
   Onde: os ninhos, as casamatas, as guaritas · comum. Variações: a parede de 3 fiadas de hoje; a de 2; a rasgada com a areia escorrida; o
   saco solto caído; a murcha. O nível da parede continua (só a fiada de cima cai).
 - [ ] **B** `caca_em_manutencao` — o caça em manutenção · **2C** · [MI 24]
@@ -447,16 +447,16 @@ objeto pequeno e a cena.
 
 #### Objeto pequeno
 
-- [ ] **B** `coturnos` — os coturnos · **2B** · [MI 4]
+- [x] **B** `coturnos` — os coturnos · **2B** · [MI 4]
   Onde: o alojamento (emprestados), as barracas, a guarita · ocasional. Variações: o par de pé; um caído; os dois cruzados; um pé só; o
   marrom-areia; o cano dobrado. O primeiro do módulo do calçado (a seção 4).
-- [ ] **B** `equipamento_de_soldado` — a mochila, o saco de lona e o capacete · **2B** · [MI 6]
+- [x] **B** `equipamento_de_soldado` — a mochila, o saco de lona e o capacete · **2B** · [MI 6]
   Onde: o alojamento, a guarita, o ninho, o hangar · ocasional. Variações: a mochila de pé ou de bruços; o saco deitado; o capacete de boca
   para cima, de lado com a rede, o de piloto. Sem emblema. A mochila de campanha é o primeiro desenho da mochila (a seção 4).
-- [ ] **B** `radio_de_campanha` — o rádio de mochila e o telefone de campanha · **2B** · [MI 13]
+- [x] **B** `radio_de_campanha` — o rádio de mochila e o telefone de campanha · **2B** · [MI 13]
   Onde: o ninho, o acampamento, a guarita, a torre de vigia · ocasional. Variações: a antena dobrada ou esticada no chão; o telefone com o
   fone no gancho ou fora; o carretel com o fio puxado; o rádio aberto e saqueado. Mudo.
-- [ ] **B** `cunhetes_vazios` — as latas de munição vazias · **2B** · [MI 17] (nota 3, sobe a B: o `paiol_arrombado` usa)
+- [x] **B** `cunhetes_vazios` — as latas de munição vazias · **2B** · [MI 17] (nota 3, sobe a B: o `paiol_arrombado` usa)
   Onde: o paiol, as casamatas, os ninhos · comum no paiol. Variações: a pilha de 3 fechada; a de 2 com a de cima aberta; uma deitada com a
   tampa solta; espalhadas; amassada. Vazias, sem estêncil (a regra das armas).
 
@@ -469,10 +469,10 @@ objeto pequeno e a cena.
   Onde: o paiol de toda base · por base. Variações: arrombado com a porta no chão; com a porta só torta; o lacrado em ordem; meio enterrado
   (a rampa de entulho até 1/3 do chão). Os `cunhetes_vazios` e a `caixa_militar_aberta` (2B); a folha do portão deitada pelo
   `DesenhosDaBase.paiol`.
-- [ ] **B** `acampamento_desmontado` — a barraca arriada e o acampamento desmontado · **2B** · [MI 32]
+- [x] **B** `acampamento_desmontado` — a barraca arriada e o acampamento desmontado · **2B** · [MI 32]
   Onde: os acampamentos · rara. Variações: a barraca só nas varas com a lona dobrada; arriada sobre os catres; os catres dobrados ou sem a
   lona; a mesa fechada ou tombada. As formas novas da `Lona`, do catre e da mesa dobrável; o sorteio da cena no fim do `Acampamento`.
-- [ ] **B** `bloqueio_rompido` — o bloqueio militar rompido · **2B** (+2C) · [MI 33]
+- [x] **B** `bloqueio_rompido` — o bloqueio militar rompido · **2B** (+2C) · [MI 33]
   Onde: os bloqueios das entradas · rara, uma por metrópole no máximo. Variações: o carro civil batido na barreira; a barreira tombada ou
   girada no meio da pista; a concertina cortada; o caminhão militar na diagonal; a fila do outro lado. As formas novas da concertina e da
   barreira; o carro e a fila pelo `NoBloqueio`.
@@ -480,7 +480,7 @@ objeto pequeno e a cena.
   Onde: os bloqueios das entradas · rara. Variações: o monte de malas abertas; com a bicicleta deitada; a mesa com as cadeiras e as malas em
   volta; espalhado até a pista; junto do carro de porta-malas aberto. A carga espalhada e a mancha que a decoração enche; o
   `colchao_no_chao`; a cadeira de campanha entra na onda 4.
-- [ ] **B** `queda_de_helicoptero` — a queda do helicóptero no ermo · **2B** (+2C) · [MI 40]
+- [x] **B** `queda_de_helicoptero` — a queda do helicóptero no ermo · **2B** (+2C) · [MI 40]
   Onde: o ermo perto das bases · raríssima. Variações: de lado no fim do sulco; capotado com os esquis para cima; de nariz num espinho de
   rocha; a cauda longe no começo do sulco; perto do bloqueio com a rede de camuflagem por cima. O sítio no molde do `QuedasDoMundo` (o sulco,
   o chão queimado); o `Militares.montar` no grau 2; a `pa_do_rotor` entra na onda 4.

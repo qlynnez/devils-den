@@ -80,6 +80,18 @@ public final class DesenhosDaBase {
 
 		/** O primeiro canto (u, v) onde cabe uma parte de w × d com a margem livre em volta, dentro da cerca de dentro; ou null. */
 		int[] achar(int w, int d, int margem) {
+			return this.achar(w, d, margem, this.r, false);
+		}
+
+		/**
+		 * O mesmo, com o começo pelo sorteio 'q' (a frente 2B: o sorteio próprio, o de antes não anda) e longe também do RETÂNGULO de cada parte
+		 * já posta (o acampamento tem células vazias na beira: a parte nova não encosta nele).
+		 */
+		int[] achar(int w, int d, int margem, SplittableRandom q) {
+			return this.achar(w, d, margem, q, true);
+		}
+
+		private int[] achar(int w, int d, int margem, SplittableRandom q, boolean longeDasPartes) {
 			int u0 = CERCA_DE_DENTRO + 2;
 			int v0 = CERCA_DE_DENTRO + 8;
 			int u1 = this.o.lu - CERCA_DE_DENTRO - 3 - w;
@@ -93,14 +105,25 @@ public final class DesenhosDaBase {
 					lugares.add(new int[] {u, v});
 				}
 			}
-			int inicio = this.r.nextInt(lugares.size());
+			int inicio = q.nextInt(lugares.size());
 			for (int k = 0; k < lugares.size(); k++) {
 				int[] p = lugares.get((inicio + k) % lugares.size());
-				if (this.livre(p[0] - margem, p[1] - margem, p[0] + w - 1 + margem, p[1] + d - 1 + margem)) {
+				if (this.livre(p[0] - margem, p[1] - margem, p[0] + w - 1 + margem, p[1] + d - 1 + margem)
+						&& (!longeDasPartes || this.longeDasPartes(p[0] - margem, p[1] - margem, p[0] + w - 1 + margem, p[1] + d - 1 + margem))) {
 					return p;
 				}
 			}
 			return null;
+		}
+
+		/** O retângulo não encosta no de nenhuma parte já posta? */
+		boolean longeDasPartes(int u0, int v0, int u1, int v1) {
+			for (Parte q : this.partes) {
+				if (q.u0() <= u1 && u0 <= q.u1() && q.v0() <= v1 && v0 <= q.v1()) {
+					return false;
+				}
+			}
+			return true;
 		}
 
 		boolean livre(int u0, int v0, int u1, int v1) {
@@ -241,13 +264,26 @@ public final class DesenhosDaBase {
 			if (at == null) {
 				continue;
 			}
-			Acampamento.desenhar(o, at[0], at[1], la, Acampamento.FUNDO, la == Acampamento.COM_DUAS ? 2 : 1, r.nextBoolean(), cor, p.falta, r);
+			Campanha.Feito feito = Acampamento.desenhar(o, at[0], at[1], la, Acampamento.FUNDO, la == Acampamento.COM_DUAS ? 2 : 1, r.nextBoolean(), cor,
+					p.falta, r);
 			p.parte("acampamento", at[0], at[1], la, Acampamento.FUNDO);
 			p.marcos.add(new Marco("acampamento", at[0] + la / 2.0, at[1] + 1, 1));
+			// a frente 2B (30/10/2026): o acampamento desmontado e o ninho com a rede (os marcos do dev; nenhum na regra de antes)
+			if (feito.desmontado()) {
+				p.marcos.add(new Marco("acampamento_desmontado", at[0] + la / 2.0, at[1] + 7, 1));
+			}
+			if (feito.ninhoComRede() != null) {
+				p.marcos.add(new Marco("ninho_com_rede", feito.ninhoComRede()[0], feito.ninhoComRede()[1], 2));
+			}
 			feitos++;
 		}
 		if (feitos > 0) {
 			p.texto.add(feitos + " acampamento(s) com as barracas");
+		}
+		// a FRENTE 2B da decoração parte 3 (30/10/2026; depois de tudo, o sorteio próprio: os de antes não mudam; nada na regra de antes):
+		// as antenas, a barraca grande, as casamatas e as guaritas, os ouriços da portaria e a rede no pátio
+		if (!Campanha.deAntes()) {
+			frente2B(p, porte, semente);
 		}
 		int tiradas = o.suporte();
 		String descricao = String.format(Locale.ROOT, "%s: %s; %d torre(s)%s%s; estado %.2f (%d soltas tiradas)", porte.name().toLowerCase(Locale.ROOT),
@@ -1006,6 +1042,224 @@ public final class DesenhosDaBase {
 		}
 		p.parte("casamata", u0, v0, 5, 4);
 		p.marcos.add(new Marco("casamata", u0 + 2.5, v0 + 2, 2));
+	}
+
+	// ================================================================================== a frente 2B da decoração parte 3 (30/10/2026)
+	/**
+	 * O QUE A FRENTE 2B PÕE NA BASE (depois de tudo; o sorteio próprio pela obra, Campanha.sorteio: os de antes não mudam), cada coisa no seu
+	 * lugar livre e com a parte nova no FIM da lista (a decoração lê as partes pelo nome e pela ordem: as de antes ficam com o mesmo índice):
+	 * as ANTENAS (o mastro estaiado com a casinha da sala de rádio, a parabólica, o radar: Antenas), a BARRACA GRANDE (BarracaGrande), o
+	 * que muda nas CASAMATAS (a rede, os sacos, os miúdos: Campanha.ninho) e nos sacos das GUARITAS e da chicana, os OURIÇOS na frente da
+	 * portaria e a REDE sobre uma vaga vazia do pátio.
+	 */
+	private static void frente2B(Prancheta p, Porte porte, long semente) {
+		Obra o = p.o;
+		SplittableRandom q = Campanha.sorteio(o, 0, 0, Campanha.C_BASE);
+		int cor = q.nextDouble() < 0.6 ? 0 : 1;
+		List<Parte> antes = List.copyOf(p.partes);
+		// ---- o mastro estaiado e a casinha
+		if (q.nextDouble() < Antenas.MASTRO) {
+			// de 16 a 21 de alto (a ficha pedia 18 a 26; a obra da base tem 24 de altura, e o dipolo vai um acima do alto)
+			int altura = 16 + q.nextInt(6);
+			boolean caido = q.nextDouble() < Antenas.CAIDO + Antenas.CAIDO_NO_RUIM * p.falta;
+			Antenas.Estado e = !caido ? Antenas.Estado.INTEIRO : q.nextBoolean() ? Antenas.Estado.PARTIDO : Antenas.Estado.CAIDO;
+			int giro = q.nextInt(4);
+			int queda0 = q.nextInt(4);
+			// as tentativas: as âncoras a 8 com a casinha; a 6 com a casinha (a base apertada); a 6 e a 5 sem a casinha (o mastro sozinho)
+			for (int[] tentativa : new int[][] {{8, 1}, {6, 1}, {6, 0}, {5, 0}}) {
+				int raio = tentativa[0];
+				boolean comCasinha = tentativa[1] == 1;
+				int[][] an = Antenas.ancoras(0, 0, giro, raio);
+				// o quadrante da casinha sem âncora dentro, e a queda num eixo sem âncora
+				int[] quadrante = null;
+				for (int[] s : new int[][] {{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}) {
+					boolean livre = true;
+					for (int[] a : an) {
+						boolean dentroU = s[0] > 0 ? a[0] >= 1 && a[0] <= 10 : a[0] <= -1 && a[0] >= -10;
+						boolean dentroV = s[1] > 0 ? a[1] >= 1 && a[1] <= 8 : a[1] <= -1 && a[1] >= -8;
+						livre &= !(dentroU && dentroV);
+					}
+					if (livre) {
+						quadrante = s;
+						break;
+					}
+				}
+				if (comCasinha && quadrante == null) {
+					continue;
+				}
+				int queda = queda0;
+				for (int k = 0; k < 4; k++) {
+					int[] d = Antenas.passo(queda);
+					boolean temAncora = false;
+					for (int[] a : an) {
+						temAncora |= d[0] != 0 ? a[1] == 0 && Integer.signum(a[0]) == d[0] : a[0] == 0 && Integer.signum(a[1]) == d[1];
+					}
+					if (!temAncora) {
+						break;
+					}
+					queda = (queda + 1) & 3;
+				}
+				int[] r = Antenas.retangulo(0, 0, altura, e, queda, raio);
+				// a casinha (8 × 6) no quadrante livre: de 2 a 9 do pé em u e de 2 a 7 em v
+				int cu0 = quadrante != null && quadrante[0] > 0 ? 2 : -9;
+				int cv0 = quadrante != null && quadrante[1] > 0 ? 2 : -7;
+				if (comCasinha) {
+					r[0] = Math.min(r[0], cu0 - 2);
+					r[1] = Math.min(r[1], cv0 - 2);
+					r[2] = Math.max(r[2], cu0 + 9);
+					r[3] = Math.max(r[3], cv0 + 7);
+				}
+				int[] at = p.achar(r[2] - r[0] + 1, r[3] - r[1] + 1, 1, q);
+				if (at == null) {
+					continue;
+				}
+				int u = at[0] - r[0];
+				int v = at[1] - r[1];
+				Antenas.Mastro m = Antenas.mastro(o, u, v, altura, e, queda, giro, raio, q);
+				boolean mapa = comCasinha && Antenas.casinha(o, u + cu0, v + cv0, p.falta, q);
+				p.parte("antenas", at[0], at[1], r[2] - r[0] + 1, r[3] - r[1] + 1);
+				if (comCasinha) {
+					p.parte("sala_de_radio", u + cu0, v + cv0, 8, 6);
+					p.marcos.add(new Marco("sala_de_radio", u + cu0 + 4, v + cv0 + 3, 2));
+				}
+				String nome = switch (e) {
+					case INTEIRO -> "mastro";
+					case PARTIDO -> "mastro_partido";
+					case CAIDO -> "mastro_caido";
+				};
+				p.marcos.add(new Marco(nome, u + 0.5, v + 0.5, e == Antenas.Estado.INTEIRO ? altura / 2 : 2));
+				p.texto.add(String.format(Locale.ROOT, "o %s de %d com %d estais%s%s", nome.replace('_', ' '), m.altura(), m.estais(),
+						comCasinha ? " e a sala de rádio" : "", mapa ? " (o mapa na parede)" : ""));
+				break;
+			}
+		}
+		// ---- a parabólica (no batalhão e na base aérea) e o radar (na base aérea)
+		if (porte != Porte.POSTO && q.nextDouble() < Antenas.PARABOLICA) {
+			boolean rachada = q.nextDouble() < Antenas.CAIDO + Antenas.CAIDO_NO_RUIM * p.falta;
+			int[] at = p.achar(7, 7, 1, q);
+			if (at != null) {
+				Antenas.parabolica(o, at[0] + 3, at[1] + 3, q.nextInt(4), rachada, q);
+				p.parte("parabolica", at[0], at[1], 7, 7);
+				p.marcos.add(new Marco(rachada ? "parabolica_rachada" : "parabolica", at[0] + 3.5, at[1] + 3.5, 4));
+			}
+		}
+		if (porte == Porte.BASE_AEREA && q.nextDouble() < Antenas.RADAR) {
+			boolean tombado = q.nextDouble() < Antenas.CAIDO + Antenas.CAIDO_NO_RUIM * p.falta;
+			int[] at = p.achar(8, 9, 1, q);
+			if (at != null) {
+				Antenas.radar(o, at[0] + 2, at[1] + 1, tombado, q);
+				p.parte("radar", at[0], at[1], 8, 9);
+				p.marcos.add(new Marco(tombado ? "radar_tombado" : "radar", at[0] + 4, at[1] + 3, 5));
+			}
+		}
+		// ---- a barraca grande
+		double chance = porte == Porte.POSTO ? BarracaGrande.NO_POSTO : BarracaGrande.NO_BATALHAO;
+		if (q.nextDouble() < chance) {
+			int fundo = 8 + q.nextInt(3);
+			BarracaGrande.Vocacao voc = BarracaGrande.Vocacao.values()[q.nextInt(3)];
+			boolean arriada = q.nextDouble() < BarracaGrande.ARRIADA + BarracaGrande.ARRIADA_NO_RUIM * p.falta;
+			boolean rasgada = q.nextDouble() < BarracaGrande.RASGADA;
+			int[] at = p.achar(BarracaGrande.LARGURA + 2, fundo + 3, 1, q);
+			if (at != null) {
+				BarracaGrande.Feita b = BarracaGrande.desenhar(o, at[0] + 1, at[1] + 2, fundo, voc, arriada, rasgada, cor, q);
+				p.parte("barraca_grande", at[0], at[1], BarracaGrande.LARGURA + 2, fundo + 3);
+				p.marcos.add(new Marco("barraca_grande", at[0] + 4, at[1] + 2 + fundo / 2.0, 2));
+				p.marcos.add(new Marco("barraca_" + voc.name().toLowerCase(Locale.ROOT), at[0] + 4, at[1] + 2 + fundo / 2.0, 2));
+				if (b.arriada() || b.rasgada()) {
+					p.marcos.add(new Marco(b.arriada() ? "barraca_arriada" : "barraca_rasgada", at[0] + 4, at[1] + 2 + fundo / 2.0, 2));
+				}
+				p.texto.add("a barraca grande (" + voc.name().toLowerCase(Locale.ROOT) + (b.arriada() ? ", arriada" : b.rasgada() ? ", rasgada" : "") + ")");
+			}
+		}
+		// ---- as casamatas (o ninho de 5 × 4) e os sacos das guaritas e da chicana
+		boolean casamataComRede = false;
+		for (Parte c : antes) {
+			if (c.nome().equals("casamata")) {
+				boolean rede = Campanha.ninho(o, new Acampamento.Quadro(c.u0(), c.v0(), false, false, 4), 5, 4, cor, p.falta, q);
+				if (rede && !casamataComRede) {
+					p.marcos.add(new Marco("casamata_com_rede", c.u0() + 2.5, c.v0() + 2, 2));
+					casamataComRede = true;
+				}
+			} else if (c.nome().equals("guarita")) {
+				for (int u = c.u0(); u <= c.u1(); u++) {
+					mudarSaco(o, u, 1, c.v0() - 1, p.falta, q);
+				}
+			}
+		}
+		for (int v : new int[] {CERCA_DE_DENTRO + 9, CERCA_DE_DENTRO + 13}) {
+			for (int u = p.uMeio - MEIA_RUA; u <= p.uMeio + MEIA_RUA; u++) {
+				mudarSaco(o, u, 1, v, p.falta, q);
+			}
+		}
+		// ---- os ouriços na frente da portaria (de fora da cerca, nas duas beiras da rua: a fila torta, com os vãos)
+		if (q.nextDouble() < Campanha.OURICOS_NA_PORTARIA) {
+			int n = 0;
+			for (int lado : new int[] {-1, 1}) {
+				for (int k = MEIA_RUA + 2; k <= MEIA_RUA + 9; k++) {
+					int u = p.uMeio + lado * k;
+					if (q.nextDouble() < 0.45 || o.em(u, 1, 0).solido() || u < 0 || u >= o.lu) {
+						continue;
+					}
+					o.por(u, 1, 0, Material.OURICO, q.nextInt(4), Campanha.escolha(q, 50, 20, 10, 12, 8));
+					n++;
+				}
+			}
+			if (n > 0) {
+				p.marcos.add(new Marco("ouricos_da_portaria", p.uMeio + 0.5, 0.5, 1));
+			}
+		}
+		// ---- a rede sobre uma vaga vazia do pátio (o veículo que saiu)
+		if (q.nextDouble() < Campanha.REDE_NO_PATIO) {
+			for (Parte c : antes) {
+				if (!c.nome().equals("patio")) {
+					continue;
+				}
+				int redes = 1 + (q.nextDouble() < 0.4 ? 1 : 0);
+				int filas = (c.u1() - c.u0() + 1 - 2) / 11;
+				int porFila = (c.v1() - c.v0() + 1 - 2) / 5;
+				for (int f = 0; f < filas && redes > 0; f++) {
+					for (int k = 0; k < porFila && redes > 0; k++) {
+						int cu = c.u0() + 1 + 11 * f + 5;
+						int cv = c.v0() + 1 + 5 * k + 2;
+						boolean vazia = true;
+						for (Veiculo vei : p.veiculos) {
+							vazia &= !(Math.abs(vei.u() - (cu + 0.5)) < 4 && Math.abs(vei.v() - (cv + 0.5)) < 3);
+						}
+						if (!vazia || q.nextDouble() < 0.5) {
+							continue;
+						}
+						for (int du : new int[] {-2, 2}) {
+							for (int dv : new int[] {-1, 1}) {
+								for (int y = 1; y <= 2; y++) {
+									o.porSeVazio(cu + du, y, cv + dv, Material.VARA, 1);
+								}
+							}
+						}
+						for (int du = -2; du <= 2; du++) {
+							for (int dv = -1; dv <= 1; dv++) {
+								o.porSeVazio(cu + du, 3, cv + dv, Material.REDE, 0);
+								if (o.em(cu + du, 3, cv + dv) == Material.REDE) {
+									o.por(cu + du, 3, cv + dv, Material.REDE, q.nextInt(4), Material.rede(cor, q.nextDouble() < 0.08 ? 1 : 0));
+								}
+							}
+						}
+						p.marcos.add(new Marco("rede_no_patio", cu + 0.5, cv + 0.5, 3));
+						redes--;
+					}
+				}
+			}
+		}
+	}
+
+	/** O saco de uma fiada só (a guarita, a chicana): a forma nova pelo sorteio (a baixa, a rasgada, a murcha), só onde há saco. */
+	private static void mudarSaco(Obra o, int u, int y, int v, double falta, SplittableRandom q) {
+		if (o.em(u, y, v) != Material.SACOS_DE_AREIA || o.em(u, y + 1, v).solido()) {
+			return;
+		}
+		int f = Campanha.formaDoSaco(q, falta);
+		if (f != 0) {
+			o.por(u, y, v, Material.SACOS_DE_AREIA, Obra.dir(o.codigoEm(u, y, v)), f);
+		}
 	}
 
 	/**

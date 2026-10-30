@@ -1,0 +1,201 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lona": "devilsden_ruinas:block/sacos_de_areia",
+    "ponta": "devilsden_ruinas:block/sacos_de_areia_ponta",
+    "areia": "devilsden_ruinas:block/areia_escorrida",
+    "rasgo": "devilsden_ruinas:block/saco_rasgado",
+    "particle": "devilsden_ruinas:block/sacos_de_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        8,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#ponta"
+        },
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#ponta"
+        },
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        2
+      ],
+      "to": [
+        4,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#ponta"
+        },
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        2
+      ],
+      "to": [
+        12,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#ponta"
+        },
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        5,
+        2
+      ],
+      "to": [
+        16,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#ponta"
+        },
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10,
+        4
+      ],
+      "to": [
+        14,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#lona"
+        },
+        "west": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        }
+      }
+    }
+  ]
+}

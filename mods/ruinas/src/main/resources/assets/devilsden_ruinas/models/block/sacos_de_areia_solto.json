@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lona": "devilsden_ruinas:block/sacos_de_areia",
+    "ponta": "devilsden_ruinas:block/sacos_de_areia_ponta",
+    "areia": "devilsden_ruinas:block/areia_escorrida",
+    "rasgo": "devilsden_ruinas:block/saco_rasgado",
+    "particle": "devilsden_ruinas:block/sacos_de_areia"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "up": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        0.5,
+        5.5
+      ],
+      "to": [
+        2,
+        4.5,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#ponta"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        0.5,
+        5.5
+      ],
+      "to": [
+        14.5,
+        4.5,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#ponta"
+        }
+      }
+    }
+  ]
+}

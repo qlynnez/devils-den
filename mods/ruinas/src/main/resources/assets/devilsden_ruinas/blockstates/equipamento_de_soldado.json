@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_pe"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_pe",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_pe",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_pe",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_brucos"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_brucos",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_brucos",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/equipamento_mochila_de_brucos",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/equipamento_saco_de_lona"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/equipamento_saco_de_lona",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/equipamento_saco_de_lona",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/equipamento_saco_de_lona",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_boca"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_boca",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_boca",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_boca",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_lado"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_lado",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_lado",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_lado",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/equipamento_capacete_de_piloto",
+      "y": 270
+    }
+  }
+}

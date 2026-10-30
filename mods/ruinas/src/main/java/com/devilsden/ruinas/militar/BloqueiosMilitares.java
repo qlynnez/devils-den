@@ -104,9 +104,18 @@ public final class BloqueiosMilitares {
 	 * Uma peça: o material (as da base), a frente (o rumo do mundo, 0 norte; a parede fica de través), a pilha e o NÍVEL (o y do topo do
 	 * chão debaixo dela: os sacos dos ninhos, desde 17/10/2026; NO_CHAO, o chão firme da coluna).
 	 */
-	public record Peca(int x, int z, Material m, int rumo, int pilha, int nivel) {
+	public record Peca(int x, int z, Material m, int rumo, int pilha, int nivel, int extra, int desde) {
 		public Peca(int x, int z, Material m, int rumo, int pilha) {
 			this(x, z, m, rumo, pilha, NO_CHAO);
+		}
+
+		public Peca(int x, int z, Material m, int rumo, int pilha, int nivel) {
+			this(x, z, m, rumo, pilha, nivel, 0, 1);
+		}
+
+		/** A mesma peça com a FORMA (o extra; a frente 2B da decoração parte 3, 30/10/2026). */
+		public Peca comExtra(int e) {
+			return new Peca(this.x, this.z, this.m, this.rumo, this.pilha, this.nivel, e, this.desde);
 		}
 	}
 
@@ -116,7 +125,12 @@ public final class BloqueiosMilitares {
 	 * (x, z, o chão e o rumo do jogo).
 	 */
 	public record Veiculo(String tipo, int grau, long semente, boolean civil, Trecho t, double s, double lado, int sentido, float giro, double x, double z,
-			double chao, float rumo) {
+			double chao, float rumo, boolean batido) {
+		public Veiculo(String tipo, int grau, long semente, boolean civil, Trecho t, double s, double lado, int sentido, float giro, double x, double z,
+				double chao, float rumo) {
+			this(tipo, grau, semente, civil, t, s, lado, sentido, giro, x, z, chao, rumo, false);
+		}
+
 		public boolean naRodovia() {
 			return this.t != null;
 		}
@@ -130,7 +144,12 @@ public final class BloqueiosMilitares {
 	 * cada coluna: o chunk põe o chão dela no y; vazia quando o acampamento não fica mais alto que a via).
 	 */
 	public record Bloqueio(String onde, Povoado cidade, Trecho t, double estacao, List<Peca> pecas, List<Veiculo> veiculos, List<double[]> reservas, int x,
-			int z, int y, List<Colocada> acampamentos, List<int[]> rampa) {
+			int z, int y, List<Colocada> acampamentos, List<int[]> rampa, boolean rompido) {
+		public Bloqueio(String onde, Povoado cidade, Trecho t, double estacao, List<Peca> pecas, List<Veiculo> veiculos, List<double[]> reservas, int x,
+				int z, int y, List<Colocada> acampamentos, List<int[]> rampa) {
+			this(onde, cidade, t, estacao, pecas, veiculos, reservas, x, z, y, acampamentos, rampa, false);
+		}
+
 		/** O retângulo {x0, z0, x1, z1} das peças, dos acampamentos (com o anel), da rampa e dos veículos (com 6 de folga para o comprimento deles). */
 		public int[] caixa() {
 			int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
@@ -253,6 +272,14 @@ public final class BloqueiosMilitares {
 			Bloqueio b = naEntrada(c, t, povoados, ler, recusas);
 			if (b != null) {
 				feitos.add(b);
+			}
+		}
+		// o BLOQUEIO ROMPIDO (a frente 2B da decoração parte 3, 30/10/2026): no máximo um por metrópole, pelo sorteio próprio da cidade
+		if (!feitos.isEmpty() && !Campanha.deAntes()) {
+			SplittableRandom r = new SplittableRandom(Povoados.mistura(sem ^ Campanha.SAL ^ Campanha.C_ROMPIDO * 0x9E37_79B9_7F4A_7C15L));
+			if (r.nextDouble() < Campanha.ROMPIDO) {
+				int i = r.nextInt(feitos.size());
+				feitos.set(i, Campanha.romper(feitos.get(i), r));
 			}
 		}
 		return new BloqueiosMilitares(feitos, recusas);
@@ -542,8 +569,11 @@ public final class BloqueiosMilitares {
 		List<Peca> pecas = nivelarOsNinhos(f.pecas(), nivel, terreno);
 		// o acampamento dos soldados ao lado da pista, atrás dos sacos de areia (16/10/2026), no nível do terreno (17/10/2026)
 		Lugar acampamento = acampamento((tt, l) -> ponto(t, s + d * tt, d * l), nivel, comp.semente(), terreno, pecas, recusas);
-		return new Bloqueio("entrada", c, t, s, List.copyOf(pecas), List.copyOf(veiculos), reservas, (int) Math.floor(meio[0]), (int) Math.floor(meio[1]),
-				nivel, acampamento == null ? List.of() : List.of(acampamento.obra()), acampamento == null ? List.of() : acampamento.rampa());
+		Bloqueio feito = new Bloqueio("entrada", c, t, s, List.copyOf(pecas), List.copyOf(veiculos), reservas, (int) Math.floor(meio[0]),
+				(int) Math.floor(meio[1]), nivel, acampamento == null ? List.of() : List.of(acampamento.obra()),
+				acampamento == null ? List.of() : acampamento.rampa());
+		// a frente 2B da decoração parte 3 (30/10/2026; depois do acampamento, dentro da caixa de antes): os ouriços, os sacos, a rede, os miúdos
+		return Campanha.noBloqueio(feito, (tt, l) -> ponto(t, s + d * tt, d * l), rumoDaVia, comp.semente(), MEIA);
 	}
 
 	/**
@@ -581,7 +611,7 @@ public final class BloqueiosMilitares {
 				}
 			}
 			if (encostado) {
-				saida.add(new Peca(p.x(), p.z(), p.m(), p.rumo(), p.pilha(), nivel));
+				saida.add(new Peca(p.x(), p.z(), p.m(), p.rumo(), p.pilha(), nivel, p.extra(), p.desde()));
 			}
 		}
 		return saida;
@@ -1063,9 +1093,11 @@ public final class BloqueiosMilitares {
 		Terreno lembrado = lembrando(terreno);
 		List<Peca> pecas = nivelarOsNinhos(f.pecas(), nivel, lembrado);
 		Lugar acampamento = lembrado == null ? null : acampamento(onde, nivel, comp.semente(), lembrado, pecas, null);
-		return new Bloqueio("base", c, null, distancia, List.copyOf(pecas), List.copyOf(veiculos), List.of(), (int) Math.floor(meio[0]),
+		Bloqueio b = new Bloqueio("base", c, null, distancia, List.copyOf(pecas), List.copyOf(veiculos), List.of(), (int) Math.floor(meio[0]),
 				(int) Math.floor(meio[1]), nivel, acampamento == null ? List.of() : List.of(acampamento.obra()),
 				acampamento == null ? List.of() : acampamento.rampa());
+		// a frente 2B da decoração parte 3 (30/10/2026): o mesmo do bloqueio da entrada (o rompido, não: só nas entradas das metrópoles)
+		return Campanha.noBloqueio(b, onde, rumoDaVia, comp.semente(), PlantaDaBase.MEIO_ACESSO);
 	}
 
 	@Override

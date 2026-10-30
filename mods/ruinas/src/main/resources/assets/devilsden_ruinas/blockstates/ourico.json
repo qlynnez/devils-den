@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/ourico"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/ourico",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/ourico",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/ourico",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/ourico_tombado"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/ourico_tombado",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/ourico_tombado",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/ourico_tombado",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/ourico_enterrado"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/ourico_enterrado",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/ourico_enterrado",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/ourico_enterrado",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/ourico_dente"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/ourico_dente",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/ourico_dente",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/ourico_dente",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/ourico_dente_partido",
+      "y": 270
+    }
+  }
+}

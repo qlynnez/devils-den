@@ -1,0 +1,85 @@
+# O CONSERTO DA FRENTE 2B (30/10/2026; a revisão do integrador das fotos da rodada teste_d3_2b_c): a rocha da queda de nariz (o afloramento
+# natural no lugar da coluna lisa), a parabólica (o prato redondo e côncavo, inclinado para o céu, com o braço), os ouriços do bloqueio de
+# perto e de baixo, e a queda com a rede (o pano estendido ao lado do helicóptero no lugar das 4 trouxas). A 2ª rodada curta (de novo
+# teste_d3_2b_d, o save apagado): o prato fino (a 1ª saiu grosso, um cogumelo visto de trás) e a rachada pelo ponto que a 1ª achou. Como funciona:
+# docs/arquitetura/16-as-bases-militares.md e 05-ferramentas-de-teste.md ("A frente 2B"). Tudo PROPOSTA do agente.
+# MUNDO NOVO (teste_d3_2b_d, a semente 20261003): a rocha, o prato e a rede só nascem em chunk novo; a foto só prova se o log diz
+# "[roteiro] criando o mundo". Cada lugar pelo "/dd ir" no ponto que o jogo achou nas rodadas da 2B (o doc 05); o CampanhaNasBuscasTest
+# segue este roteiro também. Nenhum bloco mudou: a vitrine dos blocos fica a do d3-2b.
+# O que olhar: a rocha com a base larga e torta afinando até o topo, a pedra misturada, o nariz encostado numa face; o prato redondo, sem
+# os cantos, com a borda na frente do miolo, deitado para trás no pedestal, o tubo saindo do meio (a rachada, se houver ao alcance, sem o
+# gomo de um canto e o pedaço no chão); os ouriços no primeiro plano com a rodovia atrás; o pano da rede no chão de través do helicóptero.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2b_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1. a queda de nariz (perto da base aérea da metrópole (23716, -4111))
+comando dd ir 22814 -4294 40 0 90
+sincronizar 2400
+esperar 500
+comando dd campanha ir queda 0 diagonal 12 5
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz
+comando dd campanha ir queda 0 lado 10 3
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz_lado
+comando dd campanha ir queda 0 cima 0 26
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz_cima
+# ------------------------------------------------------------------- 2. a parabólica da mesma base aérea, de perto (três lados)
+comando dd campanha ir parabolica 0 diagonal 8 4
+sincronizar 2400
+esperar 200
+foto d3b_parabolica
+comando dd campanha ir parabolica 0 outro_lado 8 3
+sincronizar 2400
+esperar 100
+foto d3b_parabolica_outro_lado
+comando dd campanha ir parabolica 0 diagonal_tras 8 4
+sincronizar 2400
+esperar 100
+foto d3b_parabolica_tras
+# ------------------------------------------------------------------- 3. os ouriços do bloqueio da entrada da metrópole (4295, -5063)
+comando dd ir 4625 -4641 40 0 90
+sincronizar 2400
+esperar 500
+comando dd campanha ir ouricos 0 frente 5 1
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_ouricos
+comando dd campanha ir ouricos 0 tras 5 1
+sincronizar 2400
+esperar 100
+foto d3b_bloqueio_ouricos_tras
+# ------------------------------------------------------------------- 4. a queda com a rede
+comando dd ir -26825 7429 40 0 90
+sincronizar 2400
+esperar 500
+comando dd campanha ir queda_com_rede 0 cima 0 18
+sincronizar 2400
+esperar 100
+foto d3b_queda_com_rede_cima
+comando dd campanha ir queda_com_rede 0 outro_lado 10 4
+sincronizar 2400
+esperar 100
+foto d3b_queda_com_rede
+# ------------------------------------------------------------------- 5. a parabólica rachada do batalhão da metrópole (-41577, 4059) (a 1ª
+# rodada curta a achou a 39.182 da metrópole das rodadas, em 6 min de varredura: daí o dd ir no ponto)
+comando dd ir -40943 4042 40 0 90
+sincronizar 2400
+esperar 500
+comando dd campanha ir parabolica_rachada 0 diagonal 8 4
+sincronizar 2400
+esperar 100
+foto d3b_parabolica_rachada
+comando dd campanha ir parabolica_rachada 0 diagonal_tras 8 4
+sincronizar 2400
+esperar 100
+foto d3b_parabolica_rachada_tras

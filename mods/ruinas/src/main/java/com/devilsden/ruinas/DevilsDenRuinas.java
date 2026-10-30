@@ -80,6 +80,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.SubestacoesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.energia.LinhasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		// a queda do helicóptero no ermo (a decoração parte 3, a frente 2B, 30/10/2026): a cratera e o espinho da Terra não nascem no sítio
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.militar.QuedasDeHelicoptero.de(Rodovias.de(level.getLevel()))
+				.reservado(x0, z0, x1, z1));
 		// e o das mineradoras (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a 1M), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.mineradora.MineradorasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);

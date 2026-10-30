@@ -42,9 +42,33 @@ public final class BlocosDaEnergia {
 	public static final Block PONTA_DA_TORRE = registrar("ponta_da_torre", new IsoladorDoPoste(metal().strength(3.0F, 6.0F),
 			Shapes.or(Block.box(6, 0, 6, 10, 12, 10), Block.box(7, 12, 7, 9, 16, 9))));
 
-	/** Os fios (o pé de cada um: o isolador, o meio da cruzeta, o toco de madeira e a ponta da torre). */
+	/**
+	 * A BASE 7 da decoração parte 3 (a frente 2B, 30/10/2026; as pontas fora dos postes da rede): o NÓ DOS FIOS (a célula de ar que guarda os
+	 * fios de pontas soltas: a fita entre os cones, o cabo do gerador, o estai frouxo; não se vê nem se esbarra; sem item) e a ÂNCORA DO ESTAI
+	 * (o bloco de concreto com o olhal que guarda os estais do mastro das antenas da base).
+	 */
+	public static final Block NO_DOS_FIOS = registrarSemItem("no_dos_fios", new com.devilsden.ruinas.bloco.NoDosFios(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.NONE).noCollission().noOcclusion().instabreak().noLootTable().replaceable().pushReaction(
+					net.minecraft.world.level.material.PushReaction.DESTROY)));
+	public static final Block ANCORA_DO_ESTAI = registrar("ancora_do_estai", new com.devilsden.ruinas.bloco.AncoraDoEstai(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(2.5F, 6.0F).noOcclusion()));
+
+	/** Os fios (o pé de cada um: o isolador, o meio da cruzeta, o toco de madeira, a ponta da torre e, desde a base 7, o nó e a âncora). */
 	public static final BlockEntityType<FiosBlockEntity> TIPO_FIOS = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, DevilsDenRuinas.id("fios"),
-			BlockEntityType.Builder.of(FiosBlockEntity::new, ISOLADOR_DO_POSTE, CRUZETA, POSTE_DE_MADEIRA, PONTA_DA_TORRE).build(null));
+			BlockEntityType.Builder.of(FiosBlockEntity::new, ISOLADOR_DO_POSTE, CRUZETA, POSTE_DE_MADEIRA, PONTA_DA_TORRE, NO_DOS_FIOS, ANCORA_DO_ESTAI)
+					.build(null));
+
+	/**
+	 * A ponta de um fio ainda tem onde prender? (o renderizador confere a ponta de lá: sem ela, o fio cai pendurado.) Os da rede (o isolador,
+	 * a cruzeta, a ponta da torre) e, desde a base 7, as pontas fora dos postes: o cone, o cavalete, o poste de luz (o de pé e o torto), a
+	 * porta, a âncora do estai, o mastro de treliça, o nó dos fios, o gerador de campanha e a vara.
+	 */
+	public static boolean seguraFio(BlockState s) {
+		return s.is(ISOLADOR_DO_POSTE) || s.is(CRUZETA) || s.is(PONTA_DA_TORRE) || s.is(ANCORA_DO_ESTAI) || s.is(NO_DOS_FIOS)
+				|| s.is(BlocosMilitares.MASTRO_DE_TRELICA) || s.is(BlocosMilitares.GERADOR_DE_CAMPANHA) || s.is(BlocosMilitares.VARA)
+				|| s.is(BlocosDaPolicia.CONE) || s.is(BlocosDaPolicia.CAVALETE) || s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.POSTE_TORTO)
+				|| s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
+	}
 
 	private BlocosDaEnergia() {
 	}
@@ -65,6 +89,11 @@ public final class BlocosDaEnergia {
 		return bloco;
 	}
 
+	private static Block registrarSemItem(String nome, Block bloco) {
+		Registry.register(BuiltInRegistries.BLOCK, DevilsDenRuinas.id(nome), bloco);
+		return bloco;
+	}
+
 	/**
 	 * O que a rede pôs em pé ou deitado na beira da estrada (a Estrada.daEstrada: não é chão, e o corte e o vizinho gerado depois não tiram):
 	 * o poste de madeira, o alto torto, a cruzeta e o isolador.
@@ -75,7 +104,7 @@ public final class BlocosDaEnergia {
 
 	/** Chamado no início do mod (o DevilsDenRuinas): carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
-		List<Block> todos = List.of(POSTE_DE_MADEIRA, POSTE_DE_MADEIRA_TORTO, CRUZETA, ISOLADOR_DO_POSTE, VIGA_DIAGONAL, PONTA_DA_TORRE);
+		List<Block> todos = List.of(POSTE_DE_MADEIRA, POSTE_DE_MADEIRA_TORTO, CRUZETA, ISOLADOR_DO_POSTE, VIGA_DIAGONAL, PONTA_DA_TORRE, ANCORA_DO_ESTAI);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }

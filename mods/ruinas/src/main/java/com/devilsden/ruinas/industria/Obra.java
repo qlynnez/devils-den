@@ -1,6 +1,8 @@
 package com.devilsden.ruinas.industria;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * UMA OBRA DA INDÚSTRIA (M4A5, 16/10/2026): o desenho bloco a bloco de um lote inteiro (ou da entrada), numa caixa local de u (ao longo
@@ -275,11 +277,37 @@ public final class Obra {
 				colunas[v * this.lu + u] = c;
 			}
 		}
-		return new Pronta(this.lu, altura, this.lv, colunas);
+		return new Pronta(this.lu, altura, this.lv, colunas, List.copyOf(this.fios));
 	}
 
-	/** A obra compactada: as colunas (os pares y, código), de u e v. */
-	public record Pronta(int lu, int la, int lv, short[][] colunas) {
+	// ============================================================================================ os fios da obra (a base 7)
+	/**
+	 * UM FIO DA OBRA (a base 7 da decoração parte 3, a frente 2B, 30/10/2026): o fio (a FichaDosFios.Fio, com os pontos no quadro LOCAL da obra:
+	 * x = u, y, z = v, contínuos; a ponta de lá conferida em (cx, cy, cz) local) e a célula que o guarda (u, y, v: a âncora do estai, o nó dos
+	 * fios). O chunk passa os dois para o mundo pela colocada e grava no FiosBlockEntity da célula (ObrasDaBase).
+	 */
+	public record FioNaObra(int u, int y, int v, com.devilsden.ruinas.estrada.FichaDosFios.Fio fio) {
+	}
+
+	private final List<FioNaObra> fios = new ArrayList<>();
+
+	/** Prende o fio (no quadro local) na célula (u, y, v), que tem de guardar fios (o nó, a âncora). */
+	public void prenderFio(int u, int y, int v, com.devilsden.ruinas.estrada.FichaDosFios.Fio fio) {
+		this.fios.add(new FioNaObra(u, y, v, fio));
+	}
+
+	/** Os fios presos até aqui. */
+	public List<FioNaObra> fios() {
+		return List.copyOf(this.fios);
+	}
+
+	/** A obra compactada: as colunas (os pares y, código), de u e v; desde a base 7, os fios presos nela (vazio na obra de antes). */
+	public record Pronta(int lu, int la, int lv, short[][] colunas, List<FioNaObra> fios) {
+		/** A obra sem fio (a de antes). */
+		public Pronta(int lu, int la, int lv, short[][] colunas) {
+			this(lu, la, lv, colunas, List.of());
+		}
+
 		/** Os pares (y, código) da coluna (u, v), ou null. */
 		public short[] coluna(int u, int v) {
 			return u < 0 || v < 0 || u >= this.lu || v >= this.lv ? null : this.colunas[v * this.lu + u];

@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mochila": "devilsden_ruinas:block/mochila_oliva",
+    "isolante": "devilsden_ruinas:block/isolante",
+    "particle": "devilsden_ruinas:block/mochila_oliva"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mochila"
+        },
+        "south": {
+          "texture": "#mochila"
+        },
+        "east": {
+          "texture": "#mochila"
+        },
+        "west": {
+          "texture": "#mochila"
+        },
+        "up": {
+          "texture": "#mochila"
+        },
+        "down": {
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        6,
+        5.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mochila"
+        },
+        "south": {
+          "texture": "#mochila"
+        },
+        "east": {
+          "texture": "#mochila"
+        },
+        "west": {
+          "texture": "#mochila"
+        },
+        "up": {
+          "texture": "#mochila"
+        },
+        "down": {
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        5.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mochila"
+        },
+        "south": {
+          "texture": "#mochila"
+        },
+        "east": {
+          "texture": "#mochila"
+        },
+        "west": {
+          "texture": "#mochila"
+        },
+        "up": {
+          "texture": "#mochila"
+        },
+        "down": {
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#isolante"
+        },
+        "south": {
+          "texture": "#isolante"
+        },
+        "east": {
+          "texture": "#isolante"
+        },
+        "west": {
+          "texture": "#isolante"
+        },
+        "up": {
+          "texture": "#isolante"
+        },
+        "down": {
+          "texture": "#isolante"
+        }
+      }
+    }
+  ]
+}

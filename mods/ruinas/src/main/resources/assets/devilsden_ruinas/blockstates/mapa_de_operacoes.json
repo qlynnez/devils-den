@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes",
+      "y": 270
+    },
+    "facing=north,forma=1": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_esq"
+    },
+    "facing=east,forma=1": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_esq",
+      "y": 90
+    },
+    "facing=south,forma=1": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_esq",
+      "y": 180
+    },
+    "facing=west,forma=1": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_esq",
+      "y": 270
+    },
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_dir"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_dir",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_dir",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_dir",
+      "y": 270
+    },
+    "facing=north,forma=3": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_rasgado"
+    },
+    "facing=east,forma=3": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_rasgado",
+      "y": 90
+    },
+    "facing=south,forma=3": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_rasgado",
+      "y": 180
+    },
+    "facing=west,forma=3": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_rasgado",
+      "y": 270
+    },
+    "facing=north,forma=4": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_arrancado"
+    },
+    "facing=east,forma=4": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_arrancado",
+      "y": 90
+    },
+    "facing=south,forma=4": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_arrancado",
+      "y": 180
+    },
+    "facing=west,forma=4": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_arrancado",
+      "y": 270
+    },
+    "facing=north,forma=5": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete"
+    },
+    "facing=east,forma=5": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete",
+      "y": 90
+    },
+    "facing=south,forma=5": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete",
+      "y": 180
+    },
+    "facing=west,forma=5": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete",
+      "y": 270
+    },
+    "facing=north,forma=6": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete_caido"
+    },
+    "facing=east,forma=6": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete_caido",
+      "y": 90
+    },
+    "facing=south,forma=6": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete_caido",
+      "y": 180
+    },
+    "facing=west,forma=6": {
+      "model": "devilsden_ruinas:block/mapa_de_operacoes_cavalete_caido",
+      "y": 270
+    },
+    "facing=north,forma=7": {
+      "model": "devilsden_ruinas:block/mapa_da_cava"
+    },
+    "facing=east,forma=7": {
+      "model": "devilsden_ruinas:block/mapa_da_cava",
+      "y": 90
+    },
+    "facing=south,forma=7": {
+      "model": "devilsden_ruinas:block/mapa_da_cava",
+      "y": 180
+    },
+    "facing=west,forma=7": {
+      "model": "devilsden_ruinas:block/mapa_da_cava",
+      "y": 270
+    }
+  }
+}

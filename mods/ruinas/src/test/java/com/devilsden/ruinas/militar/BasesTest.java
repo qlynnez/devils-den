@@ -343,7 +343,9 @@ class BasesTest {
 				assertEquals(java.util.Arrays.deepHashCode(velha.obra().obra().colunas()), java.util.Arrays.deepHashCode(p.obra().obra().colunas()), "a obra mudou");
 				assertEquals(velha.veiculos(), p.veiculos(), "os veículos do núcleo mudaram");
 				assertTrue(java.util.Arrays.equals(velha.alcance(), p.alcance()), "o alcance mudou");
-				assertEquals(BloqueiosMilitaresTest.retratoSemOAcampamento(velha.bloqueio()), BloqueiosMilitaresTest.retratoSemOAcampamento(p.bloqueio()),
+				// sem as peças da frente 2B (30/10/2026): a rede segue os sacos que o terreno nivela, e a planta velha é sem a leitura do terreno
+				assertEquals(BloqueiosMilitaresTest.retratoSemOAcampamento(DigitaisMilitaresTest.semAFrente(velha.bloqueio())),
+						BloqueiosMilitaresTest.retratoSemOAcampamento(DigitaisMilitaresTest.semAFrente(p.bloqueio())),
 						"o bloqueio do acesso mudou");
 				juncoesMudaram += velha.alturaDaJuncao() != p.alturaDaJuncao() ? 1 : 0;
 				maiorDegrau = Math.max(maiorDegrau, Math.abs(velha.alturaDaJuncao() - p.alturaDaJuncao()));

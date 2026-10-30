@@ -457,9 +457,16 @@ def conferir():
 
 
 if __name__ == "__main__":
+    import sys
+
+    import militar_2b
+
     texturas()
     modelos()
     texturas_do_acampamento()
     modelos_do_acampamento()
+    # a frente 2B da decoracao parte 3 (30/10/2026): as formas novas e os blocos novos (lab/militar_2b.py; os blockstates das formas trocam os
+    # de antes da caixa, dos sacos, do catre, da mesa e da lona)
+    militar_2b.gerar(sys.modules[__name__])
     nomes_e_tags()
     conferir()
