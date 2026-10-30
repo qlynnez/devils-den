@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "corpo": "devilsden_ruinas:block/r2_maquina_0",
+  "tela": "devilsden_ruinas:block/r2_tela",
+  "teclado": "devilsden_ruinas:block/r2_teclado",
+  "aberta": "devilsden_ruinas:block/r2_maquina_aberta",
+  "sem": "devilsden_ruinas:block/r2_maquina_sem_frente",
+  "leitor": "devilsden_ruinas:block/r2_leitor",
+  "particle": "devilsden_ruinas:block/r2_maquina_0"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    4
+   ],
+   "to": [
+    15,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#aberta"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    -9
+   ],
+   "to": [
+    1,
+    16,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  }
+ ]
+}

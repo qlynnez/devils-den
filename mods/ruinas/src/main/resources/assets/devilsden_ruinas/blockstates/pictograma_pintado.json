@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "desenho=0,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_0"
+  },
+  "desenho=0,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_0",
+   "y": 90
+  },
+  "desenho=0,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_0",
+   "y": 180
+  },
+  "desenho=0,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_0",
+   "y": 270
+  },
+  "desenho=0,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_1"
+  },
+  "desenho=0,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_1",
+   "y": 90
+  },
+  "desenho=0,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_1",
+   "y": 180
+  },
+  "desenho=0,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_0_1",
+   "y": 270
+  },
+  "desenho=1,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_0"
+  },
+  "desenho=1,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_0",
+   "y": 90
+  },
+  "desenho=1,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_0",
+   "y": 180
+  },
+  "desenho=1,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_0",
+   "y": 270
+  },
+  "desenho=1,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_1"
+  },
+  "desenho=1,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_1",
+   "y": 90
+  },
+  "desenho=1,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_1",
+   "y": 180
+  },
+  "desenho=1,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_1_1",
+   "y": 270
+  },
+  "desenho=2,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_0"
+  },
+  "desenho=2,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_0",
+   "y": 90
+  },
+  "desenho=2,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_0",
+   "y": 180
+  },
+  "desenho=2,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_0",
+   "y": 270
+  },
+  "desenho=2,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_1"
+  },
+  "desenho=2,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_1",
+   "y": 90
+  },
+  "desenho=2,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_1",
+   "y": 180
+  },
+  "desenho=2,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/pictograma_pintado_2_1",
+   "y": 270
+  }
+ }
+}

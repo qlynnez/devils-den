@@ -80,6 +80,12 @@ class PreviaDoMetroTest {
 		CORES.put(Material.MAPA, new Color(240, 240, 230));
 		CORES.put(Material.NUMERO, new Color(250, 220, 40));
 		CORES.put(Material.ORELHAO, new Color(230, 110, 30));
+		// a frente 2R (30/10/2026): a catraca, o portão de serviço, a máquina de bilhetes, o guichê e o portão sanfonado
+		CORES.put(Material.CATRACA, new Color(190, 196, 202));
+		CORES.put(Material.PORTAO_DE_SERVICO, new Color(150, 200, 220));
+		CORES.put(Material.MAQUINA, new Color(60, 140, 200));
+		CORES.put(Material.GUICHE, new Color(170, 210, 220));
+		CORES.put(Material.SANFONADO, new Color(90, 110, 90));
 		CORES.put(Material.LIMPAR_ACIMA, new Color(240, 240, 255));
 	}
 

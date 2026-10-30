@@ -31,6 +31,12 @@ class FrotaSemAQuedaTest {
 	 * mudam a Frota desta cidade DE PROPÓSITO. O limite da mudança é a prova abaixo: só mudam as ruas com bloqueio ou perto do presídio.
 	 */
 	static final long HASH_DA_FROTA_COM_O_M4A3 = 0x1B69706862CF807BL;
+	/**
+	 * A Frota com a 2R (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026): o poço da tampa de bueiro sumida entra nas reservas da rua
+	 * (o carro sorteado em cima dele sai) e muda a Frota DE PROPÓSITO, só nas ruas com o poço (a prova: comA2RSoMudamAsRuasDosPocos). Na regra
+	 * de antes da 2R, os dois hashes de antes, exatos.
+	 */
+	static final long HASH_DA_FROTA_COM_A_2R = 0L;
 
 	private static Povoado cidade(Rodovias r) {
 		for (int cx = 0; cx < 16; cx++) {
@@ -61,7 +67,7 @@ class FrotaSemAQuedaTest {
 		Rodovias antes = ComposicoesTest.mundo(11).semM4A3().semComercio();
 		Povoado cidade = cidade(antes);
 		assertNotNull(cidade);
-		List<List<Carro>> deAntes = frota(antes, cidade);
+		List<List<Carro>> deAntes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> frota(antes, cidade));
 		int n = deAntes.stream().mapToInt(List::size).sum();
 		long h = HashDeAntes.hash(new ArrayList<Object>(deAntes));
 		System.out.printf(Locale.ROOT, "[medida] a Frota da metrópole %s (sem a queda, sem o M4A3): %d carros em %d ruas, o hash 0x%016XL (o de antes "
@@ -81,8 +87,10 @@ class FrotaSemAQuedaTest {
 		// sem o comércio (16/10/2026: o banco e a oficina têm a prova própria, o ComercioNaFrotaTest)
 		Rodovias r = ComposicoesTest.mundo(11).semComercio();
 		Povoado cidade = cidade(r);
-		List<List<Carro>> agora = frota(r, cidade);
-		List<List<Carro>> deAntes = frota(ComposicoesTest.mundo(11).semM4A3().semComercio(), cidade);
+		// a 2R (os poços nas reservas) tem a prova própria: aqui, na regra de antes dela
+		List<List<Carro>> agora = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> frota(r, cidade));
+		List<List<Carro>> deAntes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> frota(ComposicoesTest.mundo(11).semM4A3().semComercio(),
+				cidade));
 		Frota.esquecer();
 		NaCalcada.esquecer();
 		NoBloqueio.esquecer();
@@ -103,5 +111,38 @@ class FrotaSemAQuedaTest {
 		System.out.printf(Locale.ROOT, "[medida] com o M4A3: %d de %d ruas mudaram (%d com bloqueio; o presídio sorteado: %s, fora da cidade), o hash "
 				+ "0x%016XL%n", mudaram, pl.ruas().size(), comBloqueio, com.devilsden.ruinas.presidio.Presidios.sorteada(r.povoados(), cidade), h);
 		assertEquals(HASH_DA_FROTA_COM_O_M4A3, h, "a Frota com o M4A3 mudou");
+	}
+
+	/** Com a 2R só mudam as ruas com o poço da tampa sumida nas reservas (as reservas de antes e mais o poço, no fim da lista da rua). */
+	@Test
+	void comA2RSoMudamAsRuasDosPocos() {
+		Rodovias antes = ComposicoesTest.mundo(11).semM4A3().semComercio();
+		Povoado cidade = cidade(antes);
+		List<List<Carro>> deAntes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> frota(antes, cidade));
+		List<Integer> reservasDeAntes = new ArrayList<>();
+		for (Trecho rua : antes.plantaDaMetropole(cidade).ruas()) {
+			reservasDeAntes.add(com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> antes.sinalizacaoDe(rua).reservas(rua).size()));
+		}
+		Rodovias r = ComposicoesTest.mundo(11).semM4A3().semComercio();
+		List<List<Carro>> agora = frota(r, cidade);
+		Frota.esquecer();
+		NaCalcada.esquecer();
+		NoBloqueio.esquecer();
+		List<Trecho> ruas = r.plantaDaMetropole(cidade).ruas();
+		int mudaram = 0;
+		int comPoco = 0;
+		for (int k = 0; k < ruas.size(); k++) {
+			boolean poco = r.sinalizacaoDe(ruas.get(k)).reservas(ruas.get(k)).size() > reservasDeAntes.get(k);
+			comPoco += poco ? 1 : 0;
+			if (agora.get(k).equals(deAntes.get(k))) {
+				continue;
+			}
+			mudaram++;
+			assertTrue(poco, "a rua " + k + " mudou sem o poço");
+		}
+		long h = HashDeAntes.hash(new ArrayList<Object>(agora));
+		System.out.printf(Locale.ROOT, "[medida] com a 2R: %d de %d ruas mudaram (%d com o poço da tampa), o hash 0x%016XL%n", mudaram, ruas.size(), comPoco, h);
+		assertTrue(comPoco > 0, "nenhum poço nas ruas da cidade: a prova não prova nada");
+		assertEquals(HASH_DA_FROTA_COM_A_2R, h, "a Frota com a 2R mudou");
 	}
 }

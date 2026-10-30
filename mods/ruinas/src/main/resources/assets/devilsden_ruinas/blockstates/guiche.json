@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "cima=false,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_0_0"
+  },
+  "cima=false,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_0_0",
+   "y": 90
+  },
+  "cima=false,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_0_0",
+   "y": 180
+  },
+  "cima=false,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_0_0",
+   "y": 270
+  },
+  "cima=false,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_0_1"
+  },
+  "cima=false,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_0_1",
+   "y": 90
+  },
+  "cima=false,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_0_1",
+   "y": 180
+  },
+  "cima=false,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_0_1",
+   "y": 270
+  },
+  "cima=false,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_0_2"
+  },
+  "cima=false,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_0_2",
+   "y": 90
+  },
+  "cima=false,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_0_2",
+   "y": 180
+  },
+  "cima=false,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_0_2",
+   "y": 270
+  },
+  "cima=true,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_1_0"
+  },
+  "cima=true,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_1_0",
+   "y": 90
+  },
+  "cima=true,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_1_0",
+   "y": 180
+  },
+  "cima=true,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_1_0",
+   "y": 270
+  },
+  "cima=true,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_1_1"
+  },
+  "cima=true,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_1_1",
+   "y": 90
+  },
+  "cima=true,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_1_1",
+   "y": 180
+  },
+  "cima=true,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_1_1",
+   "y": 270
+  },
+  "cima=true,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/guiche_1_2"
+  },
+  "cima=true,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/guiche_1_2",
+   "y": 90
+  },
+  "cima=true,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/guiche_1_2",
+   "y": 180
+  },
+  "cima=true,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/guiche_1_2",
+   "y": 270
+  }
+ }
+}

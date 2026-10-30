@@ -1,0 +1,107 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "poste": "devilsden_ruinas:block/poste",
+  "chapa": "devilsden_ruinas:block/r2_caixa_chapa",
+  "dentro": "devilsden_ruinas:block/r2_caixa_aberta",
+  "particle": "devilsden_ruinas:block/r2_caixa_chapa"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#poste"
+    },
+    "south": {
+     "texture": "#poste"
+    },
+    "east": {
+     "texture": "#poste"
+    },
+    "west": {
+     "texture": "#poste"
+    },
+    "up": {
+     "texture": "#poste"
+    },
+    "down": {
+     "texture": "#poste"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    1
+   ],
+   "to": [
+    12,
+    13,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dentro"
+    },
+    "south": {
+     "texture": "#chapa"
+    },
+    "east": {
+     "texture": "#chapa"
+    },
+    "west": {
+     "texture": "#chapa"
+    },
+    "up": {
+     "texture": "#chapa"
+    },
+    "down": {
+     "texture": "#chapa"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    3,
+    -4
+   ],
+   "to": [
+    4,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa"
+    },
+    "south": {
+     "texture": "#chapa"
+    },
+    "east": {
+     "texture": "#chapa"
+    },
+    "west": {
+     "texture": "#chapa"
+    },
+    "up": {
+     "texture": "#chapa"
+    },
+    "down": {
+     "texture": "#chapa"
+    }
+   }
+  }
+ ]
+}

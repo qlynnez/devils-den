@@ -275,6 +275,13 @@ public final class Construcao {
 				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 			}
 			BlockState estado = bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto);
+			if (peca == Peca.CALCADA && p.tipo() == Predio.Tipo.PRACA) {
+				// a praça da vila de pedra portuguesa (a calçada de cada lote, a 2R: 30% das vilas; o desenho da praça não muda)
+				int pedra = com.devilsden.ruinas.estrada.CalcadaDosLotes.pedraDaPraca(p.semente());
+				if (pedra >= 0) {
+					estado = com.devilsden.ruinas.estrada.CalcadaDosLotes.bloco(estado, pedra, com.devilsden.ruinas.estrada.CalcadaDosLotes.desgastePorPosicao(p.semente(), x, z));
+				}
+			}
 			if (peca == Peca.POSTE || peca == Peca.CANO || peca == Peca.LUMINARIA) {
 				estado = juntaDoPoste(v, lx, ly, lz, estado);
 			}
@@ -439,6 +446,13 @@ public final class Construcao {
 			case BANCA, BANCA_TOMBADA, CAIXOTES -> virado(BlocosDoComercio.BANCA_DA_FEIRA, rumo);
 			case LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA -> virado(BlocosDoComercio.LONA_DA_FEIRA, rumo);
 			case ESTEIRA_DE_RESTITUICAO -> virado(com.devilsden.ruinas.BlocosDaRua.ESTEIRA_DE_RESTITUICAO, rumo);
+			// a 2R (30/10/2026): o poste de descida, as tábuas do furo e a sirene da torre
+			case DESCIDA_CANO, DESCIDA_TAPETE, DESCIDA_SO_TAPETE, DESCIDA_GUARDA_CORPO, DESCIDA_FURO_ABERTO, DESCIDA_GUARDA_CORPO_TORTO, DESCIDA_TOPO,
+					DESCIDA_DEITADO -> virado(com.devilsden.ruinas.BlocosDaRua2R.POSTE_DE_DESCIDA, rumo).setValue(com.devilsden.ruinas.BlocosDaRua2R.FORMA_8,
+							peca.ordinal() - Peca.DESCIDA_CANO.ordinal());
+			case TABUAS_NO_FURO -> com.devilsden.terra.BlocosTerra.TABUAS_MORTAS.defaultBlockState();
+			case SIRENE_QUATRO, SIRENE_TRES, SIRENE_COGUMELO -> virado(com.devilsden.ruinas.BlocosDaRua2R.SIRENE_DE_ALERTA, rumo)
+					.setValue(com.devilsden.ruinas.BlocosDaRua2R.FORMA_5, peca.ordinal() - Peca.SIRENE_QUATRO.ordinal()).setValue(com.devilsden.ruinas.BlocosDaRua.FERRUGEM, 2);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

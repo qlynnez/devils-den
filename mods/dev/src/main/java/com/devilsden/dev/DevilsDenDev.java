@@ -81,6 +81,10 @@ public class DevilsDenDev implements ModInitializer {
 		// helicóptero), /dd campanha vitrine (todas as formas dos blocos militares da 2B) e /dd fios vitrine (a base 7: as fitas, as pontas fora
 		// dos postes, os enfeites no vão, as quedas curtas, o estai)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaCampanha.registrar(dispatcher));
+		// a frente 2R da decoração parte 3 (30/10/2026): /dd rua2r ir CENA INDICE VISTA DIST ALT e /dd rua2r contar RAIO (a banca, a sirene, os
+		// abrigos, a estação dos compartilhados, as tampas, a calçada de cada lote, o metrô: a catraca, a máquina, o guichê, o sanfonado; o poste
+		// de descida, a sirene da torre e o andar de cima da delegacia)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaRua2R.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaCampanha.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosFios.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo

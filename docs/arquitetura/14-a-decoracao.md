@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
-atualizado: 25/10/2026
+atualizado: 30/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora
 ---
 
@@ -461,6 +461,13 @@ O resto é proposta do agente; os números saíram da medida do `InterioresTest`
 - **Os empréstimos e as tabelas da parte 2** (`Interiores.ONDE` e `ONDE_EMPRESTADO`): o extintor também no terminal, no hangar e na sala de
   controle; o relógio no saguão e na espera; a luminária no terminal; o varal na área de serviço; a mala no saguão, na espera e na
   restituição. A complementaridade da parte 3 é o `Interiores.ONDE_DA_PARTE_3` (as tabelas das famílias).
+
+### O que a 2R deixa para a decoração (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026)
+A 2R não mexe no mod da decoração; ela publica: as células da base 10 sem as peças novas do metrô (a catraca, a máquina, o guichê, o
+sanfonado: nada em cima delas); a base 11 (os retângulos do pátio de trás da delegacia, das baias e do pátio do quartel, da
+administração, da revista e dos pavilhões do presídio: o `QuartelEDelegacia`, [[08-cidades-e-estradas]]); a banca (`parte2R(Tipo.BANCA)`,
+o gancho dos jornais e das revistas da 3I) e o abrigo de alvenaria (o banco, para o lixo no canto e o jornal: a decoração). A calçada de
+cada lote é laje de baixo do jogo (o `LajeDaCalcadaDoLote`): o `Mobiliar.cabeNaLaje` a reconhece como a de sempre.
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

@@ -1405,8 +1405,11 @@ class CorteDaQuedaTest {
 	void semCorteODeHoje() {
 		Rodovias r = HashDeAntes.mundo();
 		List<Povoado> cidades = HashDeAntes.cidades(r);
-		List<Volume> desenhos = HashDeAntes.desenhos(r, cidades);
+		// o mundo do hash é o sem a parte 3, e sem a 2R também (o Rodovias.volume dele já a desliga); o projetar direto, na regra de antes. A
+		// 2R (◆, 30/10/2026), um a um: com ela, só o quartel e a delegacia mudam
+		List<Volume> desenhos = RegraDa2R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades));
 		assertEquals(QuedaNaMetropoleTest.HASH_DOS_DESENHOS, HashDeAntes.hash(desenhos), "os 300 desenhos mudaram");
+		List<Volume> com2R = HashDeAntes.desenhos(r, cidades);
 		// pelo Rodovias.volume (o caminho do jogo, que procura a queda): os mesmos prédios, o mesmo hash
 		List<Volume> peloRodovias = new ArrayList<>();
 		List<Predio> mesmos = new ArrayList<>();
@@ -1416,10 +1419,21 @@ class CorteDaQuedaTest {
 			peloRodovias.add(r.volume(mesmos.get(i), explosoes.get(i)));
 		}
 		assertEquals(QuedaNaMetropoleTest.HASH_DOS_DESENHOS, HashDeAntes.hash(peloRodovias), "os 300 desenhos pelo Rodovias.volume mudaram");
+		Map<String, Integer> mudaram2R = new TreeMap<>();
+		for (int i = 0; i < mesmos.size(); i++) {
+			if (HashDeAntes.hash(List.of(com2R.get(i))) != HashDeAntes.hash(List.of(desenhos.get(i)))) {
+				Predio.Tipo tipo = mesmos.get(i).tipo();
+				mudaram2R.merge(tipo.name(), 1, Integer::sum);
+				assertTrue(tipo == Predio.Tipo.BOMBEIROS || tipo == Predio.Tipo.DELEGACIA, "a 2R mudou o desenho de " + tipo);
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova da 2R nos 300 desenhos: na regra de antes, o hash de antes; com ela, mudaram só %s%n", mudaram2R);
 		// a prova: o sorteio próprio desligado (a semente da queda tirada do sorteio do prédio, sempre) muda os desenhos sem a queda
 		List<Volume> comSorteio = new ArrayList<>();
 		for (int i = 0; i < mesmos.size(); i++) {
-			comSorteio.add(Arquiteto.projetar(mesmos.get(i), explosoes.get(i), null, EnumSet.of(RegraDoCorte.SORTEIO_PROPRIO), null));
+			int j = i;
+			comSorteio.add(RegraDa2R.naRegraDeAntes(() -> Arquiteto.projetar(mesmos.get(j), explosoes.get(j), null, EnumSet.of(RegraDoCorte.SORTEIO_PROPRIO),
+					null)));
 		}
 		boolean mudou = HashDeAntes.hash(comSorteio) != QuedaNaMetropoleTest.HASH_DOS_DESENHOS;
 		// e com a chave "todas" (a queda nas 3 metrópoles), o Rodovias.volume pega a queda em algum dos desenhos delas

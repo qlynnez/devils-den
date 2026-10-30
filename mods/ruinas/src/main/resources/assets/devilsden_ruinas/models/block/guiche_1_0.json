@@ -1,0 +1,63 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "vidro": "devilsden_ruinas:block/r2_guiche_vidro",
+  "moldura": "devilsden_ruinas:block/r2_moldura",
+  "furo": "devilsden_ruinas:block/r2_guiche_furo",
+  "particle": "devilsden_ruinas:block/r2_moldura"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.5
+   ],
+   "to": [
+    16,
+    16,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vidro"
+    },
+    "south": {
+     "texture": "#vidro"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    7.4
+   ],
+   "to": [
+    11,
+    7,
+    7.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#furo",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#furo",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

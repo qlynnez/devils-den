@@ -100,7 +100,15 @@ public final class PlanoDoMetro {
 		 * do mezanino (v = o estado | a cor << 3 | a concha de cima << 5 | a frente << 6). O nome do plano era PAINEL: já é o painel da cor
 		 * (a faixa), e o do anúncio virou ANUNCIO.
 		 */
-		ANUNCIO, MAPA, NUMERO, ORELHAO
+		ANUNCIO, MAPA, NUMERO, ORELHAO,
+		/**
+		 * A frente 2R da decoração parte 3 (a onda 2, 30/10/2026; ⚑ proposta do agente), no fim: a CATRACA no lugar da grade da linha de
+		 * catracas (v = o estado | a frente << 3), o PORTÃO DE SERVIÇO na ponta da linha (v = o estado | a frente << 3), a MÁQUINA DE BILHETES
+		 * (v = o estado | a cor da linha << 3 | o cima << 5 | a frente << 6), o GUICHÊ no lugar do vidro da bilheteria (v = o estado | o cima
+		 * << 2 | a frente << 3) e o PORTÃO SANFONADO na passagem do acesso (v = o estado | a parte << 3 | a linha << 5 | a cor << 7 | a frente
+		 * << 9).
+		 */
+		CATRACA, PORTAO_DE_SERVICO, MAQUINA, GUICHE, SANFONADO
 	}
 
 	public record Faixa(int y0, int y1, Material material, int v) {
@@ -1032,10 +1040,29 @@ public final class PlanoDoMetro {
 			luminariaDeTeto(r, s, lado, y + 13, y + 10);
 		}
 		if (e.catracas() && Math.abs(ds) == 17 && a <= 7 && a % 2 == 0) {
-			r.peca(s, lado, y + 10, Material.GRADE, r.painelDeTraves());
+			if (com.devilsden.ruinas.cidade.RegraDa2R.ativa()) {
+				// a catraca de verdade (a 2R, RU 25 ◆): o pedestal no lugar da grade, o braço atravessando o vão; o caminho nunca fecha
+				r.peca(s, lado, y + 10, Material.CATRACA, estadoDaCatraca(d2r(r.m(), e.semente(), (long) ds * 32 + lado, C_CATRACA))
+						| r.frente(ds > 0 ? 1 : -1, 0) << 3);
+			} else {
+				r.peca(s, lado, y + 10, Material.GRADE, r.painelDeTraves());
+			}
+		}
+		if (e.catracas() && Math.abs(ds) == 17 && lado == 7 * ladoDoServico(r.m(), e) && com.devilsden.ruinas.cidade.RegraDa2R.ativa()
+				&& !noAcesso(r, s, lado) && !noAcesso(r, s, 8 * sinal)) {
+			double u = d2r(r.m(), e.semente(), ds, C_ESTADO_DO_SERVICO);
+			int estado = u < 0.30 ? 0 : u < 0.90 ? 1 : 2;
+			r.peca(s, lado, y + 10, Material.PORTAO_DE_SERVICO, estado | r.frente(ds > 0 ? 1 : -1, 0) << 3);
 		}
 		if (a >= 5 && noAcesso(r, s, lado)) {
 			return;
+		}
+		if (a >= 6) {
+			for (int[] mq : maquinasDoMezanino(r.m(), e)) {
+				if (mq[0] == ds && mq[1] == lado) {
+					r.peca(s, lado, y + 10 + (mq[3] == 3 ? 0 : mq[2]), Material.MAQUINA, mq[3] | r.l().cor() << 3 | mq[2] << 5 | r.frente(0, -sinal) << 6);
+				}
+			}
 		}
 		if (e.bancos() && a == 7 && (Math.abs(ds) == 2 || Math.abs(ds) == 3)) {
 			r.peca(s, lado, y + 10, Material.ESCADA, r.frente(0, sinal));
@@ -1096,6 +1123,15 @@ public final class PlanoDoMetro {
 		}
 		if (l == 5 && ds == 20) {
 			r.peca(s, lado, piso, Material.CONCRETO, 0);
+			if (com.devilsden.ruinas.cidade.RegraDa2R.ativa()) {
+				// o guichê (a 2R, RU 26): o vidro com o furo de voz e a concha do troco, inteiro, trincado ou sem, no lugar do vidro de antes
+				int estado = estadoDoGuiche(r.m(), e);
+				int frente = r.frente(0, -e.ladoDaBilheteria());
+				r.peca(s, lado, piso + 1, Material.GUICHE, estado | frente << 3);
+				r.peca(s, lado, piso + 2, Material.GUICHE, estado | 1 << 2 | frente << 3);
+				r.peca(s, lado, piso + 3, Material.CONCRETO, 0);
+				return;
+			}
 			Material vidro = r.dado(s, lado, piso, PlantaDoMetro.R_VIDRO) < 0.5 ? Material.VIDRO_QUEBRADO : Material.VIDRO_SUJO;
 			r.peca(s, lado, piso + 1, piso + 2, vidro, r.painelAoLongo());
 		} else if (l == 5 || ds == 19 || ds == 21) {
@@ -1304,6 +1340,9 @@ public final class PlanoDoMetro {
 		estragoDoAcesso(r, a, f, us);
 		cobertura(r, a, uAberto, uFimDaCobertura, gTopo);
 		totem(r, a, e, gTopo);
+		if (com.devilsden.ruinas.cidade.RegraDa2R.ativa()) {
+			acesso2R(r, a);
+		}
 	}
 
 	/** O entulho da escada: entulhada até o teto na metade de baixo, o entulho espalhado nos degraus, a areia nos de cima. */
@@ -1567,4 +1606,360 @@ public final class PlanoDoMetro {
 	static long mistura(long a) {
 		return Povoados.mistura(a);
 	}
+
+	// ======================================================= o metrô da 2R (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026)
+	// A catraca de verdade no lugar da grade (RU 25 ◆), o portão de serviço na ponta da linha, as máquinas de bilhetes do mezanino e do patamar
+	// da rasa, o guichê da bilheteria (RU 26) e o portão sanfonado na passagem do acesso (RU 29 ◆). ⚑ Os números são proposta do agente. Na
+	// regra de antes (RegraDa2R), o plano é o de antes, coluna a coluna (o MetroDa2RTest).
+
+	/** O sal da 2R no metrô (o da rua da 2R; os canais 2280 a 2299). */
+	static final long SAL_DA_2R = Sinalizacao.SAL_DA_RUA_2R;
+	static final int C_CATRACA = 2280, C_SERVICO = 2281, C_ESTADO_DO_SERVICO = 2282, C_MAQUINAS = 2283, C_QUANTAS = 2284, C_ESTADO_DA_MAQUINA = 2285,
+			C_GUICHE = 2286, C_SANFONADO = 2287, C_ESTADO_DO_SANFONADO = 2288, C_COR_DO_SANFONADO = 2289, C_FECHO = 2290, C_MAQUINA_DA_RASA = 2291,
+			C_ESTADO_DA_MAQUINA_DA_RASA = 2292, C_CATRACAS_DA_RASA = 2293, C_ESTADO_DA_CATRACA_DA_RASA = 2294, C_QUANTAS_DA_RASA = 2295;
+	/** As chances (⚑): as máquinas em 60% dos mezaninos e em 30% dos patamares da rasa; o sanfonado em 35% dos acessos; as catracas da rasa, 40%. */
+	static final double MAQUINAS_NO_MEZANINO = 0.60, MAQUINA_NA_RASA = 0.30, SANFONADO = 0.35, CATRACAS_NA_RASA = 0.40;
+
+	/** Os estados do portão sanfonado (BlocosDaRua2R: na ordem). */
+	public static final int FECHADO = 0, MEIO = 1, ABERTO = 2, ARROMBADO = 3, CAIDO = 4, CADEADO_CORTADO = 5;
+
+	/** O dado da 2R no metrô: a semente (da estação ou do acesso) misturada com o sal próprio. */
+	static double d2r(PlantaDoMetro m, long a, long b, long canal) {
+		return m.dado(Povoados.mistura(a ^ SAL_DA_2R), b, canal);
+	}
+
+	/** O estado da catraca pelo sorteio: inteira 35%, o braço caído 25%, sem o braço 15%, a tampa aberta 15%, arrancada 7%, tombada 3%. */
+	static int estadoDaCatraca(double u) {
+		return u < 0.35 ? 0 : u < 0.60 ? 1 : u < 0.75 ? 2 : u < 0.90 ? 3 : u < 0.97 ? 4 : 5;
+	}
+
+	/** O estado da máquina pelo sorteio: inteira 30%, a tela estilhaçada 30%, arrombada 25%, tombada 10%, sem a frente 5%. */
+	static int estadoDaMaquina(double u) {
+		return u < 0.30 ? 0 : u < 0.60 ? 1 : u < 0.85 ? 2 : u < 0.95 ? 3 : 4;
+	}
+
+	/** O estado do guichê da bilheteria: o vidro inteiro 40%, trincado 35%, sem o vidro 25%. */
+	static int estadoDoGuiche(PlantaDoMetro m, Estacao e) {
+		double u = d2r(m, e.semente(), 3, C_GUICHE);
+		return u < 0.40 ? 0 : u < 0.75 ? 1 : 2;
+	}
+
+	/** O lado (+1 ou −1) da vaga a 7 da linha de catracas onde fica o portão de serviço (a ponta da linha). */
+	static int ladoDoServico(PlantaDoMetro m, Estacao e) {
+		return d2r(m, e.semente(), 0, C_SERVICO) < 0.5 ? 1 : -1;
+	}
+
+	/**
+	 * As MÁQUINAS DE BILHETES do mezanino (a mesma conta do plano e da base 10): em MAQUINAS_NO_MEZANINO dos mezaninos, de 2 a 4 em fila,
+	 * encostadas na parede do OUTRO lado da bilheteria, na parte de fora da linha de catracas (ds × o lado da bilheteria de 19 a 22), viradas
+	 * para o meio; nenhuma onde um acesso chega. Cada célula: {ds, lado, cima (0 ou 1), estado}; a tombada deita para o meio (a parte de cima
+	 * na coluna 6, no mesmo piso). Vazia na regra de antes, na rasa e na baldeação.
+	 */
+	public static List<int[]> maquinasDoMezanino(PlantaDoMetro m, Estacao e) {
+		List<int[]> l = new ArrayList<>();
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa() || e.baldeacao() || m.linhas().get(e.linha()).classe() != Classe.FUNDA
+				|| d2r(m, e.semente(), 1, C_MAQUINAS) >= MAQUINAS_NO_MEZANINO) {
+			return l;
+		}
+		Ref r = new Ref(null, m, m.linhas().get(e.linha()));
+		int lb = e.ladoDaBilheteria();
+		int n = 2 + (int) (d2r(m, e.semente(), 2, C_QUANTAS) * 3);
+		int parede = -7 * lb;
+		for (int i = 0; i < n; i++) {
+			int ds = lb * (19 + i);
+			int s = e.s() + ds;
+			if (noAcesso(r, s, parede) || noAcesso(r, s, parede + lb) || noAcesso(r, s, -8 * lb)) {
+				continue;
+			}
+			if (e.pontaCaida() != 0 && ds * e.pontaCaida() > PlantaDoMetro.MEIA_CAIXA - 3 - e.pontaComprimento()) {
+				continue;
+			}
+			int estado = estadoDaMaquina(d2r(m, e.semente(), 8 + i, C_ESTADO_DA_MAQUINA));
+			l.add(new int[] {ds, parede, 0, estado});
+			l.add(new int[] {ds, estado == 3 ? parede + lb : parede, 1, estado});
+		}
+		return l;
+	}
+
+	/**
+	 * O PORTÃO SANFONADO do acesso (RU 29 ◆; a mesma conta do plano e da base 10): {estado, cor, a ponta do fecho invertida (0 ou 1)}, ou null.
+	 * Em SANFONADO dos acessos que não estão entulhados: fechado com o cadeado 20%, o cadeado cortado 5%, meio aberto 25%, aberto 30%,
+	 * arrombado 15%, caído no chão 5%. Nunca fecha o último acesso aberto da estação (a regra da única entrada): se nenhum outro acesso dela
+	 * fica aberto (os entulhados e os fechados não contam), o fechado fica meio aberto.
+	 */
+	public static int[] portaoDoAcesso(PlantaDoMetro m, Acesso a) {
+		int[] cru = portaoCru(m, a);
+		if (cru == null || !fecha(cru[0])) {
+			return cru;
+		}
+		// os outros acessos da mesma estação, na ordem da lista: o fechado vale só se sobra um aberto contando os fechados que vieram antes
+		boolean abertoDepois = false;
+		boolean abertoAntes = false;
+		boolean antes = true;
+		for (Acesso b : m.acessos()) {
+			if (b == a) {
+				antes = false;
+				continue;
+			}
+			if (b.estacao() != a.estacao() || b.entulhado()) {
+				continue;
+			}
+			int[] pb = portaoCru(m, b);
+			boolean aberto = pb == null || !fecha(pb[0]);
+			if (aberto && antes) {
+				abertoAntes = true;
+			} else if (antes) {
+				// um fechado antes deste: ele vale (é ele que conta primeiro); este só fecha se ainda sobra um aberto
+				continue;
+			} else if (aberto) {
+				abertoDepois = true;
+			}
+		}
+		return abertoAntes || abertoDepois ? cru : new int[] {MEIO, cru[1], cru[2]};
+	}
+
+	/** O estado fecha a passagem (o fechado com o cadeado e o do cadeado cortado, ainda encostado)? */
+	static boolean fecha(int estado) {
+		return estado == FECHADO || estado == CADEADO_CORTADO;
+	}
+
+	private static int[] portaoCru(PlantaDoMetro m, Acesso a) {
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa() || a.entulhado() || d2r(m, a.semente(), 1, C_SANFONADO) >= SANFONADO) {
+			return null;
+		}
+		double u = d2r(m, a.semente(), 2, C_ESTADO_DO_SANFONADO);
+		int estado = u < 0.20 ? FECHADO : u < 0.25 ? CADEADO_CORTADO : u < 0.50 ? MEIO : u < 0.80 ? ABERTO : u < 0.95 ? ARROMBADO : CAIDO;
+		return new int[] {estado, (int) (d2r(m, a.semente(), 3, C_COR_DO_SANFONADO) * 3), d2r(m, a.semente(), 4, C_FECHO) < 0.5 ? 1 : 0};
+	}
+
+	/** A célula (a parte de 0 a 2 ao longo da passagem, a linha de 0 a 2 de baixo para cima) do portão sanfonado tem bloco? */
+	public static boolean celulaDoPortao(int estado, int parte, int linha) {
+		return switch (estado) {
+			case MEIO -> parte >= 1 || linha == 2;
+			case ABERTO -> parte == 2 || linha == 2;
+			case CAIDO -> linha == 0;
+			default -> true;
+		};
+	}
+
+	/** As catracas da passagem do acesso da estação RASA (a linha curta, RU 25): quantas (0, 2 ou 3), em CATRACAS_NA_RASA dos acessos dela. */
+	public static int catracasDaRasa(PlantaDoMetro m, Acesso a) {
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa() || a.entulhado() || m.linhas().get(a.linha()).classe() != Classe.RASA
+				|| d2r(m, a.semente(), 5, C_CATRACAS_DA_RASA) >= CATRACAS_NA_RASA) {
+			return 0;
+		}
+		return d2r(m, a.semente(), 6, C_QUANTAS_DA_RASA) < 0.5 ? 2 : 3;
+	}
+
+	/** As fileiras (u) das catracas da rasa: as duas pontas, ou as três. */
+	public static int[] fileirasDasCatracas(int n) {
+		return n == 3 ? new int[] {0, 1, 2} : n == 2 ? new int[] {0, 2} : new int[0];
+	}
+
+	/** A máquina de bilhetes do patamar de baixo da RASA (u = 1, encostada na parede de fora): o estado, ou −1 (sem). */
+	public static int maquinaDaRasa(PlantaDoMetro m, Acesso a) {
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa() || a.entulhado() || m.linhas().get(a.linha()).classe() != Classe.RASA
+				|| d2r(m, a.semente(), 7, C_MAQUINA_DA_RASA) >= MAQUINA_NA_RASA) {
+			return -1;
+		}
+		return estadoDaMaquina(d2r(m, a.semente(), 8, C_ESTADO_DA_MAQUINA_DA_RASA));
+	}
+
+	/**
+	 * O que a 2R põe no acesso: o PORTÃO SANFONADO na coluna 9 da passagem (as fileiras 0 a 2, as linhas 0 a 2 do vão), as CATRACAS da rasa na
+	 * coluna 8 (a parede da estação) e a MÁQUINA DE BILHETES no patamar de baixo da rasa (a fileira 1, a coluna 3 da escada, encostada na parede
+	 * de fora). No piso de meio bloco, debaixo de cada peça, a calçada inteira no lugar da laje (a soleira: o piso dela fica meio bloco acima).
+	 */
+	private static void acesso2R(Ref r, Acesso a) {
+		double p = a.piso();
+		int f = (int) Math.floor(p + 1e-9);
+		boolean laje = p - f >= 0.5 - 1e-9;
+		int piso = laje ? f + 1 : f;
+		int sig = a.lado();
+		int d = a.sentido();
+		int lmin = a.ladoDe();
+		int[] pt = portaoDoAcesso(r.m(), a);
+		if (pt != null) {
+			for (int u = 0; u <= 2; u++) {
+				int s = a.s0() + d * u;
+				int lado = sig * lmin;
+				int parte = pt[2] == 1 ? 2 - u : u;
+				if (laje && celulaDoPortao(pt[0], parte, 0)) {
+					r.peca(s, lado, f, Material.CALCADA, 0);
+				}
+				for (int linha = 0; linha <= 2; linha++) {
+					if (celulaDoPortao(pt[0], parte, linha)) {
+						r.peca(s, lado, piso + linha, Material.SANFONADO, pt[0] | parte << 3 | linha << 5 | pt[1] << 7 | r.frente(0, -sig) << 9);
+					}
+				}
+			}
+		}
+		for (int u : fileirasDasCatracas(catracasDaRasa(r.m(), a))) {
+			int s = a.s0() + d * u;
+			int lado = sig * (lmin - 1);
+			if (laje) {
+				r.peca(s, lado, f, Material.CALCADA, 0);
+			}
+			r.peca(s, lado, piso, Material.CATRACA, estadoDaCatraca(d2r(r.m(), a.semente(), 16 + u, C_ESTADO_DA_CATRACA_DA_RASA)) | r.frente(0, -sig) << 3);
+		}
+		int mq = maquinaDaRasa(r.m(), a);
+		if (mq >= 0) {
+			int s = a.s0() + d;
+			int cor = r.l().cor();
+			int frente = r.frente(0, -sig);
+			int lado = sig * (lmin + 3);
+			if (laje) {
+				r.peca(s, lado, f, Material.CALCADA, 0);
+			}
+			r.peca(s, lado, piso, Material.MAQUINA, mq | cor << 3 | frente << 6);
+			if (mq == 3) {
+				int lado2 = sig * (lmin + 2);
+				if (laje) {
+					r.peca(s, lado2, f, Material.CALCADA, 0);
+				}
+				r.peca(s, lado2, piso, Material.MAQUINA, mq | cor << 3 | 1 << 5 | frente << 6);
+			} else {
+				r.peca(s, lado, piso + 1, Material.MAQUINA, mq | cor << 3 | 1 << 5 | frente << 6);
+			}
+		}
+	}
+
+	/**
+	 * A célula (u, j) do acesso (j −1 a coluna 8, 0 a 9, 1 a 3 a escada; a base 10) tem uma peça da 2R no piso (o portão sanfonado, a catraca da
+	 * rasa, a máquina do patamar)? A base 10 a tira do chão livre.
+	 */
+	public static boolean ocupadaNoAcesso2R(PlantaDoMetro m, Acesso a, int u, int j) {
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa() || u < 0 || u > 2) {
+			return false;
+		}
+		if (j == 0) {
+			int[] pt = portaoDoAcesso(m, a);
+			return pt != null && celulaDoPortao(pt[0], pt[2] == 1 ? 2 - u : u, 0);
+		}
+		if (j == -1) {
+			for (int k : fileirasDasCatracas(catracasDaRasa(m, a))) {
+				if (k == u) {
+					return true;
+				}
+			}
+			return false;
+		}
+		int mq = maquinaDaRasa(m, a);
+		return mq >= 0 && u == 1 && (j == 3 || mq == 3 && j == 2);
+	}
+
+	/** A célula (ds, lado) do mezanino tem uma máquina de bilhetes (a base 10 a tira do chão livre)? */
+	public static boolean maquinaNoMezanino(PlantaDoMetro m, Estacao e, int ds, int lado) {
+		for (int[] mq : maquinasDoMezanino(m, e)) {
+			if (mq[0] == ds && mq[1] == lado) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Uma peça da 2R no metrô, no mundo (para o /dd rua2r e as contas): o tipo, o bloco de baixo dela, o estado, a estação e a FRENTE (fx, fz:
+	 * o passo de um bloco para o lado de onde se vê a peça de frente; a catraca e o portão de serviço, para fora da área paga; a máquina e o
+	 * guichê, para o meio do vão; o sanfonado e o da rasa, para o lado da estação).
+	 */
+	public record Peca2R(String tipo, int x, int y, int z, int estado, int estacao, int fx, int fz) {
+	}
+
+	/** O passo de um bloco ao longo da linha (s + 1) e de lado (lado + 1), na fileira s. */
+	private static int[] aoLongo(Linha li, int s) {
+		return new int[] {Integer.signum(li.x(s + 1, 0) - li.x(s, 0)), Integer.signum(li.z(s + 1, 0) - li.z(s, 0))};
+	}
+
+	private static int[] deLado(Linha li, int s) {
+		return new int[] {Integer.signum(li.x(s, 1) - li.x(s, 0)), Integer.signum(li.z(s, 1) - li.z(s, 0))};
+	}
+
+	/**
+	 * Todas as peças da 2R no metrô da cidade (a mesma conta do plano, sem pôr nada): cada catraca do mezanino, cada máquina (o bloco de
+	 * baixo), o guichê (o de baixo), o portão sanfonado (a parte do meio da linha de baixo ou, no aberto, o feixe), as catracas e a máquina da
+	 * rasa. O y é o do bloco da peça.
+	 */
+	public static List<Peca2R> pecasDa2R(PlantaDoMetro m) {
+		List<Peca2R> l = new ArrayList<>();
+		if (!com.devilsden.ruinas.cidade.RegraDa2R.ativa()) {
+			return l;
+		}
+		for (int k = 0; k < m.estacoes().size(); k++) {
+			Estacao e = m.estacoes().get(k);
+			Linha li = m.linhas().get(e.linha());
+			int y = Math.floorDiv(e.topo(), 16);
+			boolean mezanino = li.classe() == Classe.FUNDA && !e.baldeacao();
+			if (!mezanino) {
+				continue;
+			}
+			Ref rf = new Ref(null, m, li);
+			int[] ao = aoLongo(li, e.s());
+			int[] dl = deLado(li, e.s());
+			if (e.catracas()) {
+				int ls = 7 * ladoDoServico(m, e);
+				for (int ds : new int[] {-17, 17}) {
+					int sd = Integer.signum(ds);
+					for (int lado = -6; lado <= 6; lado += 2) {
+						l.add(new Peca2R("catraca", li.x(e.s() + ds, lado), y + 10, li.z(e.s() + ds, lado),
+								estadoDaCatraca(d2r(m, e.semente(), (long) ds * 32 + lado, C_CATRACA)), k, sd * ao[0], sd * ao[1]));
+					}
+					// o portão de serviço (a mesma conta do plano: fora dos acessos)
+					if (!noAcesso(rf, e.s() + ds, ls) && !noAcesso(rf, e.s() + ds, 8 * Integer.signum(ls))) {
+						double u = d2r(m, e.semente(), ds, C_ESTADO_DO_SERVICO);
+						l.add(new Peca2R("portao_de_servico", li.x(e.s() + ds, ls), y + 10, li.z(e.s() + ds, ls), u < 0.30 ? 0 : u < 0.90 ? 1 : 2, k,
+								sd * ao[0], sd * ao[1]));
+					}
+				}
+			}
+			for (int[] mq : maquinasDoMezanino(m, e)) {
+				if (mq[2] == 0) {
+					int sl = -Integer.signum(mq[1]);
+					l.add(new Peca2R("maquina", li.x(e.s() + mq[0], mq[1]), y + 10, li.z(e.s() + mq[0], mq[1]), mq[3], k, sl * dl[0], sl * dl[1]));
+				}
+			}
+			if (e.bilheteria()) {
+				int lb = e.ladoDaBilheteria();
+				boolean noCaminho = false;
+				Ref r = new Ref(null, m, li);
+				for (int ds = 18; ds <= 22 && !noCaminho; ds++) {
+					for (int lado = 5; lado <= 8; lado++) {
+						noCaminho |= noAcesso(r, e.s() + ds * lb, lado * lb);
+					}
+				}
+				if (!noCaminho) {
+					l.add(new Peca2R("guiche", li.x(e.s() + 20 * lb, 5 * lb), y + 11, li.z(e.s() + 20 * lb, 5 * lb), estadoDoGuiche(m, e), k, -lb * dl[0],
+							-lb * dl[1]));
+				}
+			}
+		}
+		for (Acesso a : m.acessos()) {
+			Linha li = m.linhas().get(a.linha());
+			double p = a.piso();
+			int f = (int) Math.floor(p + 1e-9);
+			int piso = p - f >= 0.5 - 1e-9 ? f + 1 : f;
+			int[] dl = deLado(li, a.s0());
+			int sl = -Integer.signum(a.lado());
+			int[] pt = portaoDoAcesso(m, a);
+			if (pt != null) {
+				int u = pt[0] == ABERTO ? (pt[2] == 1 ? 0 : 2) : 1;
+				int s = a.s0() + a.sentido() * u;
+				l.add(new Peca2R("sanfonado", li.x(s, a.lado() * a.ladoDe()), piso, li.z(s, a.lado() * a.ladoDe()), pt[0], a.estacao(), sl * dl[0],
+						sl * dl[1]));
+			}
+			for (int u : fileirasDasCatracas(catracasDaRasa(m, a))) {
+				int s = a.s0() + a.sentido() * u;
+				l.add(new Peca2R("catraca_da_rasa", li.x(s, a.lado() * (a.ladoDe() - 1)), piso, li.z(s, a.lado() * (a.ladoDe() - 1)),
+						estadoDaCatraca(d2r(m, a.semente(), 16 + u, C_ESTADO_DA_CATRACA_DA_RASA)), a.estacao(), sl * dl[0], sl * dl[1]));
+			}
+			int mq = maquinaDaRasa(m, a);
+			if (mq >= 0) {
+				int s = a.s0() + a.sentido();
+				l.add(new Peca2R("maquina_da_rasa", li.x(s, a.lado() * (a.ladoDe() + 3)), piso, li.z(s, a.lado() * (a.ladoDe() + 3)), mq, a.estacao(),
+						sl * dl[0], sl * dl[1]));
+			}
+		}
+		return l;
+	}
 }
+

@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "cor=0,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_0"
+  },
+  "cor=0,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_0",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_0",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_0",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_1"
+  },
+  "cor=1,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_1",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_1",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_1",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_2"
+  },
+  "cor=2,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_2",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_2",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_2",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_3"
+  },
+  "cor=3,estado=0,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_3",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_3",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_0_3",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_0"
+  },
+  "cor=0,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_0",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_0",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_0",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_1"
+  },
+  "cor=1,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_1",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_1",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_1",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_2"
+  },
+  "cor=2,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_2",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_2",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_2",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_3"
+  },
+  "cor=3,estado=1,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_3",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_3",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_1_3",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_0"
+  },
+  "cor=0,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_0",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_0",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_0",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_1"
+  },
+  "cor=1,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_1",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_1",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_1",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_2"
+  },
+  "cor=2,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_2",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_2",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_2",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_3"
+  },
+  "cor=3,estado=2,facing=east": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_3",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_3",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west": {
+   "model": "devilsden_ruinas:block/trava_de_bicicleta_2_3",
+   "y": 270
+  }
+ }
+}

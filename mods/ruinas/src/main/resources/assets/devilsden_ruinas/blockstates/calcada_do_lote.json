@@ -1,0 +1,256 @@
+{
+ "variants": {
+  "desgaste=0,material=0": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_0_0"
+  },
+  "desgaste=1,material=0": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_0_1"
+  },
+  "desgaste=2,material=0": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_0_2"
+  },
+  "desgaste=3,material=0": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_0_3"
+  },
+  "desgaste=0,material=1": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_1_0"
+  },
+  "desgaste=1,material=1": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_1_1"
+  },
+  "desgaste=2,material=1": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_1_2"
+  },
+  "desgaste=3,material=1": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_1_3"
+  },
+  "desgaste=0,material=2": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_2_0"
+  },
+  "desgaste=1,material=2": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_2_1"
+  },
+  "desgaste=2,material=2": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_2_2"
+  },
+  "desgaste=3,material=2": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_2_3"
+  },
+  "desgaste=0,material=3": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_3_0"
+  },
+  "desgaste=1,material=3": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_3_1"
+  },
+  "desgaste=2,material=3": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_3_2"
+  },
+  "desgaste=3,material=3": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_3_3"
+  },
+  "desgaste=0,material=4": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_4_0"
+  },
+  "desgaste=1,material=4": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_4_1"
+  },
+  "desgaste=2,material=4": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_4_2"
+  },
+  "desgaste=3,material=4": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_4_3"
+  },
+  "desgaste=0,material=5": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_5_0"
+  },
+  "desgaste=1,material=5": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_5_1"
+  },
+  "desgaste=2,material=5": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_5_2"
+  },
+  "desgaste=3,material=5": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_5_3"
+  },
+  "desgaste=0,material=6": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_6_0"
+  },
+  "desgaste=1,material=6": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_6_1"
+  },
+  "desgaste=2,material=6": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_6_2"
+  },
+  "desgaste=3,material=6": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_6_3"
+  },
+  "desgaste=0,material=7": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_7_0"
+  },
+  "desgaste=1,material=7": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_7_1"
+  },
+  "desgaste=2,material=7": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_7_2"
+  },
+  "desgaste=3,material=7": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_7_3"
+  },
+  "desgaste=0,material=8": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_8_0"
+  },
+  "desgaste=1,material=8": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_8_1"
+  },
+  "desgaste=2,material=8": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_8_2"
+  },
+  "desgaste=3,material=8": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_8_3"
+  },
+  "desgaste=0,material=9": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_9_0"
+  },
+  "desgaste=1,material=9": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_9_1"
+  },
+  "desgaste=2,material=9": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_9_2"
+  },
+  "desgaste=3,material=9": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_9_3"
+  },
+  "desgaste=0,material=10": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_10_0"
+  },
+  "desgaste=1,material=10": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_10_1"
+  },
+  "desgaste=2,material=10": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_10_2"
+  },
+  "desgaste=3,material=10": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_10_3"
+  },
+  "desgaste=0,material=11": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_11_0"
+  },
+  "desgaste=1,material=11": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_11_1"
+  },
+  "desgaste=2,material=11": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_11_2"
+  },
+  "desgaste=3,material=11": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_11_3"
+  },
+  "desgaste=0,material=12": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_12_0"
+  },
+  "desgaste=1,material=12": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_12_1"
+  },
+  "desgaste=2,material=12": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_12_2"
+  },
+  "desgaste=3,material=12": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_12_3"
+  },
+  "desgaste=0,material=13": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_13_0"
+  },
+  "desgaste=1,material=13": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_13_1"
+  },
+  "desgaste=2,material=13": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_13_2"
+  },
+  "desgaste=3,material=13": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_13_3"
+  },
+  "desgaste=0,material=14": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_14_0"
+  },
+  "desgaste=1,material=14": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_14_1"
+  },
+  "desgaste=2,material=14": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_14_2"
+  },
+  "desgaste=3,material=14": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_14_3"
+  },
+  "desgaste=0,material=15": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_15_0"
+  },
+  "desgaste=1,material=15": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_15_1"
+  },
+  "desgaste=2,material=15": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_15_2"
+  },
+  "desgaste=3,material=15": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_15_3"
+  },
+  "desgaste=0,material=16": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_16_0"
+  },
+  "desgaste=1,material=16": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_16_1"
+  },
+  "desgaste=2,material=16": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_16_2"
+  },
+  "desgaste=3,material=16": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_16_3"
+  },
+  "desgaste=0,material=17": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_17_0"
+  },
+  "desgaste=1,material=17": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_17_1"
+  },
+  "desgaste=2,material=17": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_17_2"
+  },
+  "desgaste=3,material=17": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_17_3"
+  },
+  "desgaste=0,material=18": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_18_0"
+  },
+  "desgaste=1,material=18": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_18_1"
+  },
+  "desgaste=2,material=18": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_18_2"
+  },
+  "desgaste=3,material=18": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_18_3"
+  },
+  "desgaste=0,material=19": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_19_0"
+  },
+  "desgaste=1,material=19": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_19_1"
+  },
+  "desgaste=2,material=19": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_19_2"
+  },
+  "desgaste=3,material=19": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_19_3"
+  },
+  "desgaste=0,material=20": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_20_0"
+  },
+  "desgaste=1,material=20": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_20_1"
+  },
+  "desgaste=2,material=20": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_20_2"
+  },
+  "desgaste=3,material=20": {
+   "model": "devilsden_ruinas:block/calcada_do_lote_20_3"
+  }
+ }
+}

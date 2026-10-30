@@ -1,0 +1,95 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "vidro": "devilsden_ruinas:block/r2_guiche_trincado",
+  "moldura": "devilsden_ruinas:block/r2_moldura",
+  "furo": "devilsden_ruinas:block/r2_guiche_furo",
+  "particle": "devilsden_ruinas:block/r2_moldura"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.5
+   ],
+   "to": [
+    16,
+    16,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vidro"
+    },
+    "south": {
+     "texture": "#vidro"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    16,
+    1,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#moldura"
+    },
+    "south": {
+     "texture": "#moldura"
+    },
+    "east": {
+     "texture": "#moldura"
+    },
+    "west": {
+     "texture": "#moldura"
+    },
+    "up": {
+     "texture": "#moldura"
+    },
+    "down": {
+     "texture": "#moldura"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    6
+   ],
+   "to": [
+    11,
+    2,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#moldura"
+    },
+    "south": {
+     "texture": "#moldura"
+    },
+    "east": {
+     "texture": "#moldura"
+    },
+    "west": {
+     "texture": "#moldura"
+    },
+    "up": {
+     "texture": "#moldura"
+    },
+    "down": {
+     "texture": "#moldura"
+    }
+   }
+  }
+ ]
+}

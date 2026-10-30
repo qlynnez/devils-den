@@ -149,7 +149,8 @@ class PainelDeAnuncioTest {
 		for (PlantaDoMetro m : metros(6)) {
 			for (Estacao e : m.estacoes()) {
 				int[] b = caixa(m, e);
-				Plano hoje = PlanoDoMetro.doRetangulo(m, b[0], b[1], b[2], b[3]);
+				// a prova da 1R é com a 2R desligada (a da 2R é o MetroDa2RTest)
+				Plano hoje = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> PlanoDoMetro.doRetangulo(m, b[0], b[1], b[2], b[3]));
 				Plano antes = RegraDaParte3.naRegraDeAntes(() -> PlanoDoMetro.doRetangulo(m, b[0], b[1], b[2], b[3]));
 				assertEquals(antes.colunas().size(), hoje.colunas().size());
 				for (int i = 0; i < hoje.colunas().size(); i++) {

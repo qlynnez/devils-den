@@ -545,13 +545,22 @@ class PlanoDoMetroTest {
 				for (int u = 0; u <= 2; u++) {
 					int s = a.s0() + a.sentido() * u;
 					for (int lado : a.naPraca() ? new int[] {a.ladoDe() + 2} : new int[] {dentro, 8, 9, 11}) {
+						// a 2R (30/10/2026): a célula com o portão sanfonado, a catraca da rasa ou a máquina do patamar (o MetroDa2RTest confere
+						// que a catraca deixa passar, que o portão nunca fecha a última entrada e que a escada tem sempre uma coluna livre)
+						if (PlanoDoMetro.ocupadaNoAcesso2R(m, a, u, lado - a.ladoDe())) {
+							continue;
+						}
+						// o trilho de cima do portão sanfonado (a linha 2) no piso inteiro fica em f + 2: quem passa (1,8 de altura, de pé em f) cabe
+						// debaixo dele; no piso de laje, o trilho fica em f + 3
+						int[] pt = lado - a.ladoDe() == 0 ? PlanoDoMetro.portaoDoAcesso(m, a) : null;
+						boolean trilho = pt != null && a.piso() - f < 0.5 - 1e-9 && PlanoDoMetro.celulaDoPortao(pt[0], pt[2] == 1 ? 2 - u : u, 2);
 						int x = l.x(s, lado * a.lado());
 						int z = l.z(s, lado * a.lado());
 						Plano plano = PlanoDoMetro.doChunk(m, Math.floorDiv(x, 16) * 16, Math.floorDiv(z, 16) * 16);
 						boolean ar = false;
 						for (Coluna c : plano.colunas()) {
 							if (c.x() == x && c.z() == z) {
-								ar = arEntre(c, f + 1, f + 2);
+								ar = arEntre(c, f + 1, trilho ? f + 1 : f + 2);
 							}
 						}
 						assertTrue(ar, "sem passagem no acesso da estação " + e.s() + " (linha " + l.numero() + ") em u " + u + ", lado " + lado);

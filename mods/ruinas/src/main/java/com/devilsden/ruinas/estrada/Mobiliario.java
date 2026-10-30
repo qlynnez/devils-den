@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.devilsden.ruinas.BlocosDaPolicia;
 import com.devilsden.ruinas.BlocosDaRua;
+import com.devilsden.ruinas.BlocosDaRua2R;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -87,6 +88,17 @@ public final class Mobiliario {
 					}
 				}
 			}
+			// a rua da 2R (a frente 2R, 30/10/2026): a sirene, a banca, o abrigo, a estação dos compartilhados (a lista à parte) e as tampas
+			for (Objeto o : s.parte2RNoChunk(cx, cz)) {
+				for (Bloco b : o.blocos()) {
+					if (b.x() >= x0 && b.x() <= x0 + 15 && b.z() >= z0 && b.z() <= z0 + 15) {
+						fez |= colocar(level, pos, b);
+					}
+				}
+			}
+			for (Sinalizacao.Tampa tp : s.tampasNoChunk(cx, cz)) {
+				fez |= tampar(level, pos, tp, x0, z0);
+			}
 		}
 		// os bloqueios policiais das cidades (M4A3): as mesmas regras da peça deitada no chão (o chão firme da própria coluna)
 		for (Bloqueios.Bloqueio bq : rodovias.bloqueiosPerto(x0, z0, x0 + 15, z0 + 15)) {
@@ -156,6 +168,12 @@ public final class Mobiliario {
 	// --------------------------------------------------------------------------------- as peças
 	private static boolean colocar(WorldGenLevel level, BlockPos.MutableBlockPos pos, Bloco b) {
 		int y = b.y();
+		if (b.coisa() == Coisa.ATERRO2R) {
+			return aterro2R(level, pos, b);
+		}
+		if (b.coisa() == Coisa.TRILHA) {
+			return trilha(level, pos, b);
+		}
 		if (y == Sinalizacao.NO_CHAO) {
 			// deitada no chão: o chão firme da própria coluna (pula o ar e as plantas; na água, nada)
 			int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, b.x(), b.z()) - 1;
@@ -172,14 +190,15 @@ public final class Mobiliario {
 		BlockState atual = level.getBlockState(pos.set(b.x(), y, b.z()));
 		switch (b.coisa()) {
 			case SAPATA -> {
-				if (!atual.is(BlocosRuinas.LAJE_DE_CALCADA)) {
+				// a laje da calçada de hoje ou a de um lote (a 2R): a sapata de concreto debaixo da peça em pé
+				if (!BlocosDaRua2R.lajeDeCalcada(atual)) {
 					return false;
 				}
 				level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 2);
 				return true;
 			}
 			case PLATAFORMA -> {
-				if (!atual.is(BlocosRuinas.LAJE_DE_CALCADA) && !livre(atual)) {
+				if (!BlocosDaRua2R.lajeDeCalcada(atual) && !livre(atual)) {
 					return false;
 				}
 				level.setBlock(pos, BlocosRuinas.CALCADA.defaultBlockState(), 2);
@@ -197,7 +216,10 @@ public final class Mobiliario {
 					return false;
 				}
 				boolean firme = b.coisa() == Coisa.BICICLETARIO || b.coisa() == Coisa.HIDRANTE || b.coisa() == Coisa.ORELHAO && !b.marca()
-						|| b.coisa() == Coisa.ORELHAO && b.estado() % 8 == BlocosDaRua.ORELHAO_CAIDO;
+						|| b.coisa() == Coisa.ORELHAO && b.estado() % 8 == BlocosDaRua.ORELHAO_CAIDO || firme2R(b);
+				if (b.coisa() == Coisa.PINTURA_NO_CHAO && !pinturaAssenta(level, pos, b, y)) {
+					return false;
+				}
 				if (firme
 						&& !level.getBlockState(pos.set(b.x(), y - 1, b.z())).isFaceSturdy(level, pos.set(b.x(), y - 1, b.z()), Direction.UP)) {
 					// o arco do bicicletário fica em chão firme (a sapata de concreto já entrou: vem antes na lista)
@@ -221,6 +243,154 @@ public final class Mobiliario {
 				return true;
 			}
 		}
+	}
+
+	/**
+	 * A peça da 2R que fica em chão firme (como o arco do bicicletário): a caixa de comando no pé do poste da sirene, a cabeça caída, a trava, o
+	 * totem e o poste de recarga, o bloco de baixo da banca e a porta dela no chão.
+	 */
+	private static boolean firme2R(Bloco b) {
+		return switch (b.coisa()) {
+			case CAIXA_DE_COMANDO, TRAVA, RECARGA -> true;
+			case SIRENE -> !b.marca();
+			case TOTEM -> (b.estado() >> 4 & 1) == 0 || (b.estado() & 3) == 3;
+			case BANCA -> (b.estado() >> 3 & 1) == 0;
+			default -> false;
+		};
+	}
+
+	/** A pintura do chão assenta: na laje (desenhada meio bloco abaixo), a laje de baixo da calçada; no bloco inteiro, a face firme. */
+	private static boolean pinturaAssenta(WorldGenLevel level, BlockPos.MutableBlockPos pos, Bloco b, int y) {
+		BlockState baixo = level.getBlockState(pos.set(b.x(), y - 1, b.z()));
+		if ((b.estado() >> 3 & 1) == 1) {
+			return baixo.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+					&& baixo.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
+		}
+		return baixo.isFaceSturdy(level, pos, Direction.UP);
+	}
+
+	/**
+	 * A coluna do chão até o y (a 2R: a baia e o chão do abrigo da beira da rodovia): o aterro do bioma do chão firme até y − 1, no y o asfalto
+	 * do bioma (estado 0) ou o concreto (1), e o ar em cima até y + 4 (o talude que sobe é cortado). Lê só a própria coluna.
+	 */
+	private static boolean aterro2R(WorldGenLevel level, BlockPos.MutableBlockPos pos, Bloco b) {
+		int y = b.y();
+		Piso piso = Piso.de(level.getBiome(pos.set(b.x(), y, b.z())));
+		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, b.x(), b.z()) - 1;
+		for (int yy = Math.min(topo, y + 6); yy > y; yy--) {
+			BlockState s = level.getBlockState(pos.set(b.x(), yy, b.z()));
+			if (!s.isAir() && s.getFluidState().isEmpty()) {
+				level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+			}
+		}
+		int chao = Math.min(topo, y - 1);
+		BlockState s = level.getBlockState(pos.set(b.x(), chao, b.z()));
+		while (chao > y - 12 && (s.isAir() || s.canBeReplaced())) {
+			chao--;
+			s = level.getBlockState(pos.set(b.x(), chao, b.z()));
+		}
+		for (int yy = chao + 1; yy < y; yy++) {
+			level.setBlock(pos.set(b.x(), yy, b.z()), piso.aterro.defaultBlockState(), 2);
+		}
+		level.setBlock(pos.set(b.x(), y, b.z()), (b.estado() == 1 ? BlocosRuinas.CONCRETO : piso.asfalto).defaultBlockState(), 2);
+		return true;
+	}
+
+	/** A trilha de terra (a 2R): o bloco de cima do chão da própria coluna vira a terra batida, se for o chão natural (nunca o asfalto nem a obra). */
+	private static boolean trilha(WorldGenLevel level, BlockPos.MutableBlockPos pos, Bloco b) {
+		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, b.x(), b.z()) - 1;
+		BlockState s = level.getBlockState(pos.set(b.x(), topo, b.z()));
+		while (topo > level.getMinBuildHeight() && (s.isAir() || s.canBeReplaced() && s.getFluidState().isEmpty())) {
+			topo--;
+			s = level.getBlockState(pos.set(b.x(), topo, b.z()));
+		}
+		boolean terra = s.is(net.minecraft.tags.BlockTags.DIRT);
+		boolean chao = terra || s.is(com.devilsden.terra.BlocosTerra.AREIA_QUEIMADA) || s.is(com.devilsden.terra.BlocosTerra.ROCHA_DESTRUIDA)
+				|| s.is(Blocks.GRAVEL) || s.is(Blocks.PACKED_MUD);
+		if (!s.getFluidState().isEmpty() || !s.isFaceSturdy(level, pos, Direction.UP) || !chao) {
+			return false;
+		}
+		// a terra batida que contrasta com o chão: no chão de terra, a lama batida; nos outros, a terra grossa
+		level.setBlock(pos, (terra ? Blocks.PACKED_MUD : Blocks.COARSE_DIRT).defaultBlockState(), 2);
+		return true;
+	}
+
+	/**
+	 * A TAMPA no chão (a 2R): troca o bloco do asfalto da pista (um dos quatro) ou o topo inteiro da calçada (a de hoje ou a de um lote) pelo
+	 * bloco da tampa no mesmo piso; a sumida abre o poço (o ar no lugar, o fundo com o lixo embaixo e, no de 2, o degrau de ferro na parede, de
+	 * subir) só se o chão embaixo for cheio (nunca na ponte), e o anel de concreto nas paredes do poço dentro do chunk; senão, fica a deslocada.
+	 */
+	private static boolean tampar(WorldGenLevel level, BlockPos.MutableBlockPos pos, Sinalizacao.Tampa tp, int x0, int z0) {
+		BlockState atual = level.getBlockState(pos.set(tp.x(), tp.y(), tp.z()));
+		int piso;
+		if (tp.forma() == BlocosDaRua2R.CAIXA) {
+			if (!atual.is(BlocosRuinas.CALCADA) && !atual.is(BlocosDaRua2R.CALCADA_DO_LOTE)) {
+				return false;
+			}
+			piso = 4;
+		} else {
+			FaixaDePedestre.Piso p = pisoDoAsfalto(atual.getBlock());
+			if (p == null) {
+				return false;
+			}
+			piso = p.ordinal();
+		}
+		if (!level.getBlockState(pos.set(tp.x(), tp.y() + 1, tp.z())).isAir()) {
+			return false;
+		}
+		Direction frente = lado(tp.rumo());
+		int estado = tp.estado();
+		if (tp.poco() > 0) {
+			boolean cheio = true;
+			for (int d = 1; d <= tp.poco() + 1; d++) {
+				BlockState s = level.getBlockState(pos.set(tp.x(), tp.y() - d, tp.z()));
+				cheio &= !s.isAir() && s.getFluidState().isEmpty() && s.isFaceSturdy(level, pos, Direction.UP);
+			}
+			if (cheio) {
+				level.setBlock(pos.set(tp.x(), tp.y(), tp.z()), Blocks.AIR.defaultBlockState(), 2);
+				int fundo = tp.y() - tp.poco();
+				level.setBlock(pos.set(tp.x(), fundo, tp.z()), BlocosDaRua2R.FUNDO_DE_BUEIRO.defaultBlockState()
+						.setValue(HorizontalDirectionalBlock.FACING, frente).setValue(BlocosDaRua2R.ESTADO_2, 0), 2);
+				if (tp.poco() == 2) {
+					level.setBlock(pos.set(tp.x(), tp.y() - 1, tp.z()), BlocosDaRua2R.FUNDO_DE_BUEIRO.defaultBlockState()
+							.setValue(HorizontalDirectionalBlock.FACING, frente).setValue(BlocosDaRua2R.ESTADO_2, 1), 2);
+				}
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					int nx = tp.x() + d.getStepX();
+					int nz = tp.z() + d.getStepZ();
+					if (nx < x0 || nx > x0 + 15 || nz < z0 || nz > z0 + 15) {
+						continue;
+					}
+					for (int yy = fundo; yy < tp.y(); yy++) {
+						BlockState s = level.getBlockState(pos.set(nx, yy, nz));
+						if (!s.isAir() && s.getFluidState().isEmpty()) {
+							level.setBlock(pos, (yy == fundo ? BlocosRuinas.CONCRETO_RACHADO : BlocosRuinas.CONCRETO).defaultBlockState(), 2);
+						}
+					}
+				}
+				return true;
+			}
+			estado = 3;
+		}
+		level.setBlock(pos.set(tp.x(), tp.y(), tp.z()), BlocosDaRua2R.TAMPA_DE_BUEIRO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+				.setValue(BlocosDaRua2R.PISO, piso).setValue(BlocosDaRua2R.FORMA_3, tp.forma()).setValue(BlocosDaRua.ESTADO_4, Math.min(3, estado)), 2);
+		return true;
+	}
+
+	/** O bloco do abrigo de alvenaria (a 2R) pelo índice do plano (Sinalizacao: REBOCO a ENTULHO_SOLTO). */
+	static BlockState parede2R(int i) {
+		return switch (i) {
+			case 1 -> BlocosRuinas.REBOCO_RACHADO.defaultBlockState();
+			case 2 -> BlocosRuinas.TIJOLO_QUEIMADO.defaultBlockState();
+			case 3 -> com.devilsden.terra.BlocosTerra.TABUAS_MORTAS.defaultBlockState();
+			case 4 -> BlocosRuinas.PAINEL_AMARELO.defaultBlockState();
+			case 5 -> BlocosRuinas.PAINEL_VERDE.defaultBlockState();
+			case 6 -> BlocosRuinas.PAINEL_AZUL.defaultBlockState();
+			case 8, 9 -> com.devilsden.ruinas.BlocosDoMetro.LAJE_DE_CONCRETO.defaultBlockState();
+			case 10 -> BlocosRuinas.LAJE_DE_TELHA.defaultBlockState();
+			case 11 -> BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState();
+			default -> BlocosRuinas.REBOCO.defaultBlockState();
+		};
 	}
 
 	/** O lugar está livre para uma peça: ar, planta (sem água) ou o entulho das explosões. */
@@ -285,6 +455,29 @@ public final class Mobiliario {
 			case ORELHAO -> BlocosDaRua.ORELHAO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(BlocosDaRua.ESTADO_7, Mth.clamp(b.estado() % 8, 0, 6)).setValue(BlocosDaRua.COR, Mth.clamp(b.estado() / 8, 0, 3))
 					.setValue(BlocosDaRua.CIMA, b.marca());
+			// a rua da 2R (a frente 2R, 30/10/2026): a sirene, a banca, o pictograma, a pintura, a estação e o abrigo
+			case SIRENE -> BlocosDaRua2R.SIRENE_DE_ALERTA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.FORMA_5, Mth.clamp(b.estado() & 7, 0, 4)).setValue(BlocosDaRua.FERRUGEM, Mth.clamp(b.estado() >> 3, 1, 3));
+			case CAIXA_DE_COMANDO -> BlocosDaRua2R.CAIXA_DE_COMANDO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.ESTADO_2, b.estado() & 1);
+			case BANCA -> BlocosDaRua2R.BANCA_DE_JORNAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.PARTE_7, Mth.clamp(b.estado() & 7, 0, 6)).setValue(BlocosDaRua.CIMA, (b.estado() >> 3 & 1) == 1)
+					.setValue(BlocosDaRua.ESTADO_5, Mth.clamp(b.estado() >> 4 & 7, 0, 4)).setValue(BlocosDaRua2R.COR_6, Mth.clamp(b.estado() >> 7 & 7, 0, 5));
+			case PICTOGRAMA -> BlocosDaRua2R.PICTOGRAMA_PINTADO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.DESENHO, Mth.clamp(b.estado() & 3, 0, 2)).setValue(BlocosDaRua2R.ESTADO_2, b.estado() >> 2 & 1);
+			case PINTURA_NO_CHAO -> BlocosDaRua2R.PINTURA_NO_CHAO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.FORMA_3, Mth.clamp(b.estado() & 3, 0, 2)).setValue(BlocosDaRua2R.ESTADO_2, b.estado() >> 2 & 1)
+					.setValue(BlocosDaRua2R.LAJE, (b.estado() >> 3 & 1) == 1);
+			case TRAVA -> BlocosDaRua2R.TRAVA_DE_BICICLETA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua.ESTADO_3, Mth.clamp(b.estado() & 3, 0, 2)).setValue(BlocosDaRua.COR, b.estado() >> 2 & 3);
+			case TOTEM -> BlocosDaRua2R.TOTEM_DE_ALUGUEL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua.ESTADO_4, b.estado() & 3).setValue(BlocosDaRua.COR, b.estado() >> 2 & 3)
+					.setValue(BlocosDaRua.CIMA, (b.estado() >> 4 & 1) == 1);
+			case RECARGA -> BlocosDaRua2R.POSTE_DE_RECARGA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(BlocosDaRua2R.ESTADO_2, b.estado() & 1).setValue(BlocosDaRua.COR, b.estado() >> 1 & 3);
+			case PAREDE2R -> b.estado() == 8 || b.estado() == 9 || b.estado() == 10 || b.estado() == 11
+					? parede2R(b.estado()).setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.BOTTOM)
+					: parede2R(b.estado());
 			default -> BlocosRuinas.POSTE.defaultBlockState();
 		};
 	}

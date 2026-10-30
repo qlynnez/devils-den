@@ -156,9 +156,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {
+			// a calçada de cada lote (a 2R, 30/10/2026): o material de cada lote das cidades em volta (vazia na regra de antes)
+			List<CalcadaDosLotes> calcadas = CalcadaDosLotes.perto(rodovias, x0, z0);
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
-					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas);
+					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas, calcadas);
 					fez = true;
 				}
 			}
@@ -237,7 +239,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	}
 
 	// ------------------------------------------------------------------------------ uma coluna
-	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas) {
+	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas,
+			List<CalcadaDosLotes> calcadas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		double a = Math.abs(c.lado());
 		Via via = c.trecho().via();
@@ -287,7 +290,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				colocar(level, pos.set(x, h + 1, z), r > 0.55 ? BlocosRuinas.CONCRETO : BlocosRuinas.CONCRETO_RACHADO);
 			}
 		} else if (c.trecho().rua()) {
-			calcada(level, pos, x, z, h, meioBloco, piso, d);
+			calcada(level, pos, x, z, h, meioBloco, piso, d, c, calcadas);
 		} else {
 			colocar(level, pos.set(x, h, z), piso.acostamento);
 		}
@@ -299,7 +302,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * A altura de cima, sem ler o mundo: Leito.topoDaCalcada.
 	 */
 	private static void calcada(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, Piso piso,
-			Desgaste d) {
+			Desgaste d, Coluna c, List<CalcadaDosLotes> calcadas) {
 		double r = d.ruido(x, z, 2.0, 14);
 		if (r < Leito.SEM_CALCADA) {
 			colocar(level, pos.set(x, h, z), piso.cobertura);
@@ -307,8 +310,27 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		}
 		colocar(level, pos.set(x, h, z), BlocosRuinas.CALCADA);
 		if (r >= Leito.SEM_LAJE) {
-			colocar(level, pos.set(x, h + 1, z), meioBloco ? BlocosRuinas.CALCADA : BlocosRuinas.LAJE_DE_CALCADA);
+			Block antes = meioBloco ? BlocosRuinas.CALCADA : BlocosRuinas.LAJE_DE_CALCADA;
+			// a calçada de cada lote (a 2R, RU 34 ◆): o bloco de cima no material do lote da frente, na mesma forma (o cubo ou a laje de baixo)
+			for (CalcadaDosLotes cl : calcadas) {
+				int[] m = cl.material(c.trecho(), c.estacao(), c.lado(), x, z, chaoDoPiso(piso));
+				if (m != null) {
+					level.setBlock(pos.set(x, h + 1, z), CalcadaDosLotes.bloco(antes.defaultBlockState(), m[0], m[1]), 2);
+					return;
+				}
+			}
+			colocar(level, pos.set(x, h + 1, z), antes);
 		}
+	}
+
+	/** O chão do bioma para a terra batida da calçada do lote: 0 a areia, 1 o cascalho, 2 a lama seca, 3 a terra grossa. */
+	static int chaoDoPiso(Piso piso) {
+		return switch (piso) {
+			case ARENOSO -> 0;
+			case DE_LAMA -> 2;
+			case DE_TERRA -> 3;
+			default -> 1;
+		};
 	}
 
 
@@ -473,7 +495,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 					// a laje da calçada não é firme por cima: a sapata de concreto no lugar dela, como a do semáforo (⛑ 07/10/2026:
 					// sem ela, ~40% dos postes desenhados das ruas não nasciam; o dono mandou consertar). O poste que sumiu não deixa
 					// sapata
-					if (p.estado() == PostesDeLuz.Estado.SUMIDO || !embaixo.is(BlocosRuinas.LAJE_DE_CALCADA)) {
+					if (p.estado() == PostesDeLuz.Estado.SUMIDO || !com.devilsden.ruinas.BlocosDaRua2R.lajeDeCalcada(embaixo)) {
 						continue;
 					}
 					level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 2);

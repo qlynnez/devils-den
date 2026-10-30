@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "inox": "devilsden_ruinas:block/r2_inox",
+  "validador": "devilsden_ruinas:block/r2_validador",
+  "pictos": "devilsden_ruinas:block/r2_pictos",
+  "dentro": "devilsden_ruinas:block/r2_catraca_dentro",
+  "chapa": "devilsden_ruinas:block/r2_chapa_base",
+  "particle": "devilsden_ruinas:block/r2_inox"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    5,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    5.01,
+    4
+   ],
+   "to": [
+    5,
+    5.01,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#validador",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#validador",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

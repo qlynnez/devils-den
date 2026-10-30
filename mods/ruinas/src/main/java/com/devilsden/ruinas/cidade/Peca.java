@@ -113,7 +113,16 @@ public enum Peca {
 	 * sentido do relógio visto de cima). A reta ou a curva sai da vizinhança no desenho; o estado (a placa levantada, o vão, a mala), da
 	 * posição (PrediosDoAeroporto.esteira).
 	 */
-	ESTEIRA_DE_RESTITUICAO;
+	ESTEIRA_DE_RESTITUICAO,
+	// ---------------------------------------------------------- a decoração parte 3, a onda 2, a frente 2R (30/10/2026)
+	/**
+	 * O POSTE DE DESCIDA dos bombeiros (QuartelEDelegacia; o rumo é a frente do bloco): o cano de latão, o tapete com o pé do cano, só o tapete,
+	 * o guarda-corpo do furo com o cano, o furo aberto (só o guarda-corpo), o guarda-corpo torto, o alto do cano com a flange e o cano deitado
+	 * no chão (na ordem da forma do bloco poste_de_descida); as TÁBUAS mortas que tapam o furo; e a SIRENE no alto da torre de treino (as 4
+	 * cornetas, as 3, o cogumelo).
+	 */
+	DESCIDA_CANO, DESCIDA_TAPETE, DESCIDA_SO_TAPETE, DESCIDA_GUARDA_CORPO, DESCIDA_FURO_ABERTO, DESCIDA_GUARDA_CORPO_TORTO, DESCIDA_TOPO,
+	DESCIDA_DEITADO, TABUAS_NO_FURO, SIRENE_QUATRO, SIRENE_TRES, SIRENE_COGUMELO;
 
 	/** É uma das lonas da feira? */
 	public boolean lona() {

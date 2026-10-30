@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "latao": "devilsden_ruinas:block/r2_latao",
+  "tapete": "devilsden_ruinas:block/r2_tapete",
+  "corrimao": "devilsden_ruinas:block/r2_corrimao",
+  "flange": "devilsden_ruinas:block/r2_flange",
+  "particle": "devilsden_ruinas:block/r2_latao"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    0
+   ],
+   "to": [
+    9,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#latao"
+    },
+    "south": {
+     "texture": "#latao"
+    },
+    "east": {
+     "texture": "#latao"
+    },
+    "west": {
+     "texture": "#latao"
+    },
+    "up": {
+     "texture": "#latao"
+    },
+    "down": {
+     "texture": "#latao"
+    }
+   }
+  }
+ ]
+}

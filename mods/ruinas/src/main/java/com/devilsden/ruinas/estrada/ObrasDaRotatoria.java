@@ -57,7 +57,7 @@ public final class ObrasDaRotatoria {
 					if (colunas != null) {
 						colunas[lz * 16 + lx] = null;
 					}
-					coluna(level, pos, rodovias.desgaste(), c);
+					coluna(level, pos, rodovias.desgaste(), c, CalcadaDosLotes.pedraDaRotatoria(r.semente()));
 					fez = true;
 				}
 			}
@@ -65,7 +65,7 @@ public final class ObrasDaRotatoria {
 		return fez;
 	}
 
-	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, Desgaste d, Coluna c) {
+	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, Desgaste d, Coluna c, int pedra) {
 		int x = c.x();
 		int z = c.z();
 		Piso piso = Piso.de(level.getBiome(pos.set(x, c.base(), z)));
@@ -77,11 +77,18 @@ public final class ObrasDaRotatoria {
 		Estrada.limparAcima(level, pos, x, c.base(), z);
 		// o asfalto da coluna: o do bioma ou a alternativa em manchas (a regra da Estrada.pista)
 		Block asfalto = d.ruido(x, z, 6.0, 10) < piso.chanceAsfalto ? piso.asfalto : piso.alternativa;
+		boolean primeira = true;
 		for (Faixa f : c.faixas()) {
 			BlockState b = bloco(f, piso, asfalto);
 			if (b == null) {
 				continue;
 			}
+			// os cantos da rotatória de pedra portuguesa (a calçada de cada lote, a 2R: 30% das metrópoles): o bloco de cima do calçamento
+			if (pedra >= 0 && !primeira && c.zona() == Rotatoria.Zona.CANTO
+					&& (f.material() == Rotatoria.Material.CALCADA || f.material() == Rotatoria.Material.LAJE_DE_CALCADA)) {
+				b = CalcadaDosLotes.bloco(b, pedra, CalcadaDosLotes.desgastePorPosicao(c.zona().ordinal() * 31L + pedra, x, z));
+			}
+			primeira = false;
 			for (int y = f.y0(); y <= f.y1(); y++) {
 				level.setBlock(pos.set(x, y, z), b, 2);
 			}

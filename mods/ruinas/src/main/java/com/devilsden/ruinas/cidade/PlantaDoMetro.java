@@ -1572,6 +1572,10 @@ public final class PlantaDoMetro {
 					if (x < x0 || x > x1 || z < z0 || z > z1) {
 						continue;
 					}
+					// a 2R (30/10/2026): o portão sanfonado, as catracas e a máquina da rasa ocupam a célula
+					if (com.devilsden.ruinas.estrada.PlanoDoMetro.ocupadaNoAcesso2R(this, a, u, j)) {
+						continue;
+					}
 					if (u <= 2 && j <= 0) {
 						l.add(new ChaoDoMetro(x, z, baixo, Chao.PASSAGEM, a.linha(), a.estacao()));
 					} else if (u <= 2 && j >= 1) {
@@ -1712,6 +1716,10 @@ public final class PlantaDoMetro {
 			return false;
 		}
 		if (e.bancos() && a == 7 && (Math.abs(ds) == 2 || Math.abs(ds) == 3)) {
+			return false;
+		}
+		// a 2R (30/10/2026): as máquinas de bilhetes encostadas na parede (e a tombada, uma coluna para dentro)
+		if (a >= 6 && com.devilsden.ruinas.estrada.PlanoDoMetro.maquinaNoMezanino(this, e, ds, lado)) {
 			return false;
 		}
 		if (a == 7 && com.devilsden.ruinas.estrada.PlanoDoMetro.ocupadaNaParte3(this, e, e.s() + ds, lado > 0 ? 1 : -1, true)

@@ -1,0 +1,332 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "latao": "devilsden_ruinas:block/r2_latao",
+  "tapete": "devilsden_ruinas:block/r2_tapete",
+  "corrimao": "devilsden_ruinas:block/r2_corrimao",
+  "flange": "devilsden_ruinas:block/r2_flange",
+  "particle": "devilsden_ruinas:block/r2_latao"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    1,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    15
+   ],
+   "to": [
+    1,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    0,
+    15
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    7,
+    1
+   ],
+   "to": [
+    1,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    7,
+    1
+   ],
+   "to": [
+    16,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    7,
+    15
+   ],
+   "to": [
+    15,
+    8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    1
+   ],
+   "to": [
+    1,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    14,
+    1
+   ],
+   "to": [
+    16,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    14,
+    15
+   ],
+   "to": [
+    15,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corrimao"
+    },
+    "south": {
+     "texture": "#corrimao"
+    },
+    "east": {
+     "texture": "#corrimao"
+    },
+    "west": {
+     "texture": "#corrimao"
+    },
+    "up": {
+     "texture": "#corrimao"
+    },
+    "down": {
+     "texture": "#corrimao"
+    }
+   }
+  }
+ ]
+}

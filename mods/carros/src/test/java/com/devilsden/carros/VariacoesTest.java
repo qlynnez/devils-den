@@ -438,13 +438,17 @@ class VariacoesTest {
 		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as três na regra de antes da parte 3 (Estacionar.semAParte3: sem o carro partido, as
 		// motos da polícia, os patinetes, o fora de estrada e o caminhão do aterro); a prova do limite deles é o
 		// CarroPartidoTest.aParte3SoAcrescentaOsDelaETrocaOsPartidos
-		long antes = Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
-				() -> com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> osVeiculosDosChunks(" (na regra de antes dos postes e do posto)"))));
+		// a 2R (30/10/2026): as três na regra de antes dela (os poços das tampas nas reservas mudam a Frota das ruas com o poço; a prova é o
+		// FrotaSemAQuedaTest.comA2RSoMudamAsRuasDosPocos)
+		long antes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos
+				.naRegraDeAntes(() -> com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> osVeiculosDosChunks(
+						" (na regra de antes dos postes e do posto)")))));
 		DevilsDenCarros.esquecerOMundo();
-		long comARede = Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
-				() -> osVeiculosDosChunks(" (com a rede da rodovia, o posto de antes)")));
+		long comARede = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> com.devilsden.ruinas.cidade.Estabelecimentos
+				.naRegraDeAntes(() -> osVeiculosDosChunks(" (com a rede da rodovia, o posto de antes)"))));
 		DevilsDenCarros.esquecerOMundo();
-		long hoje = Estacionar.semAParte3(() -> osVeiculosDosChunks(" (com a rede da rodovia e os arranjos do posto)"));
+		long hoje = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> osVeiculosDosChunks(
+				" (com a rede da rodovia e os arranjos do posto)")));
 		DevilsDenCarros.esquecerOMundo();
 		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes e do posto)");
 		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, comARede, "os veículos de antes dos chunks mudaram além do decorador e da rede (o posto de antes)");
@@ -527,9 +531,12 @@ class VariacoesTest {
 	void naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes() {
 		DevilsDenCarros.esquecerOMundo();
 		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as duas na regra de antes da parte 3 (Estacionar.semAParte3)
-		Decorados antes = Estacionar.semAParte3(() -> Variacoes.naRegraDeAntes(VariacoesTest::decoradosDosChunks));
+		// a 2R (30/10/2026): os poços das tampas nas reservas mudam a Frota das ruas com o poço (a prova: o FrotaSemAQuedaTest); aqui, na regra de
+		// antes dela
+		Decorados antes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> Variacoes.naRegraDeAntes(
+				VariacoesTest::decoradosDosChunks)));
 		DevilsDenCarros.esquecerOMundo();
-		Decorados hoje = Estacionar.semAParte3(VariacoesTest::decoradosDosChunks);
+		Decorados hoje = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(VariacoesTest::decoradosDosChunks));
 		DevilsDenCarros.esquecerOMundo();
 		long hAntes = HashDeAntes.hash(new ArrayList<Object>(antes.carros()));
 		long hHoje = HashDeAntes.hash(new ArrayList<Object>(hoje.carros()));

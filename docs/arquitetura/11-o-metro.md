@@ -1,6 +1,6 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 25/10/2026
+atualizado: 30/10/2026
 cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest
 ---
 # O metrô (mod Ruínas, M4A1c)
@@ -391,7 +391,33 @@ das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada n
 - **A superfície** (a opção B do estudo: uma ponta saindo do túnel até um pátio do metrô fora da cidade): só se o dono
   pedir.
 
+### A 2R no metrô (a decoração parte 3, a onda 2, a frente 2R, 30/10/2026; ◆)
+O pedido do dono e a lista (`docs/design/estudos/decoracao3/lista.md`: a `catraca`, a `maquina_de_bilhetes`, o `portao_sanfonado`). Com a
+`RegraDa2R` ligada, o `PlanoDoMetro` põe cinco materiais novos (no fim do `Material`: `CATRACA`, `PORTAO_DE_SERVICO`, `MAQUINA`, `GUICHE`,
+`SANFONADO`; o sal da 2R, os canais 2280 a 2295), e o `ObrasDoMetro` os traduz nos blocos do `BlocosDaRua2R`:
+- **a catraca** no lugar da GRADE de hoje, nas mesmas colunas da linha do mezanino (|ds| = 17): o pedestal e o braço; inteira (o braço
+  travado) 35%, o braço caído (a passagem liberada) 25%, sem o braço 15%, a tampa aberta com o cofre vazio 15%, arrancada (a chapa com os
+  parafusos) 7%, tombada 3%; o caminho nunca fecha (o braço não é sólido). **O portão de serviço** na ponta da linha (o lado sorteado,
+  fora dos acessos): fechado 30%, aberto 60%, arrancado 10%;
+- **a máquina de bilhetes** em 60% dos mezaninos, de 2 a 4 em fila, encostadas na parede do outro lado da bilheteria, por fora da linha
+  (ds de 19 a 22): inteira 30%, a tela estilhaçada 30%, arrombada 25%, tombada de cara no chão 10%, sem a frente 5%; **o guichê** no vidro
+  da bilheteria (o vidro inteiro 40%, trincado 35%, sem 25%);
+- **o portão sanfonado** em 35% dos acessos, no patamar de baixo (a coluna da parede j = 0, u de 0 a 2): fechado com o cadeado, meio
+  aberto, aberto (o feixe no canto), arrombado, caído, o cadeado cortado (20, 25, 30, 15, 5 e 5%); **nunca fecha a última entrada aberta da estação** (vira meio
+  aberto); na rasa, as catracas em 40% dos acessos (na coluna j = −1) e a máquina em 30% (no patamar, j = 3).
+A base 10 (o `chaoEm`, o `livreNoMezanino`) não dá as células das peças da 2R: a decoração não põe nada em cima delas. O `pecasDa2R(m)`
+lista cada peça no mundo (o tipo, o bloco, o estado, a estação e a frente), para o `/dd rua2r` e as contas.
+
 ## Medido
+
+### A 2R no metrô (o MetroDa2RTest, 30/10/2026, na conta; as fotos no doc 05)
+A prova do limite: de 127.204 colunas do plano das metrópoles do mundo 11, 707 mudaram, todas nas peças da 2R (o ar virou a catraca 87,
+a máquina 90, o portão de serviço 34 e o sanfonado 413; a grade virou a catraca 340; a laje virou a soleira 119; o vidro virou o guichê
+30); na regra de antes, o plano de antes, coluna a coluna. As catracas: 56 linhas, 392 catracas (inteira 128, o braço caído 113, sem o
+braço 58, a tampa aberta 64, arrancada 18, tombada 11) e 46 portões de serviço (fechado 12, aberto 31, arrancado 3); a catraca e o
+portão nunca fecham a passagem. O sanfonado em 55 de 162 acessos (34%: fechado 7, meio aberto 15, aberto 16, arrombado 13, caído 4),
+nunca na última entrada aberta; as catracas da rasa em 26 de 82 acessos da rasa (32%), a máquina da rasa em 21 (26%); as máquinas em 30
+de 58 mezaninos (52%). A base 10: 76.034 células de chão, nenhuma com uma peça da 2R em cima; 657 peças da 2R no piso inteiro.
 
 ### Na conta (PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, 07/10/2026)
 Num relevo de mentira (o do PlantaDaMetropoleTest, ±9 blocos; uma em quatro cidades num mais acidentado, ±36). Os números

@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 30/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt)
 ---
 
 # Ferramentas de teste
@@ -139,6 +139,8 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | d3-dentro.txt | a decoração parte 3, a frente 1D, a DECORAÇÃO DE DENTRO (18/10/2026), num mundo NOVO (teste_d3_1d; repetida: teste_d3_1d_b, _c): o saguão com o check-in e os assentos, a espera, a restituição com a esteira, a revista, o hangar e a torre; o mercado com as gôndolas caídas, os produtos no chão, a caixa arrombada e o saque; o aberto e o quebrado; a área de serviço com o tanque; o berço; o buffet, a maca, a TV no suporte e o colchão no chão; as cenas do teto caído, da última rodada e do mercado saqueado, de longe e de perto (`/dd decoracao ir AMBIENTE` e `/dd decoracao cena`) ([[14-a-decoracao]]) |
 | d3-conserto.txt | o CONSERTO DA ONDA 1 da decoração parte 3 (25/10/2026), num mundo NOVO (teste_d3_conserto; repetida: teste_d3_conserto_b, _c): as 5 fotos que falharam em 18/10/2026, refeitas com as buscas novas (a seção "O conserto da onda 1"): o metrô com os miúdos da decoração de fora, o aeroporto por dentro num terminal só (o saguão com o check-in, os assentos e o carrinho de bebê, a espera com a TV, a restituição, a esteira de perto e de cima), o carro partido, a mina grande e as quatro minas de cima com os arranjos diferentes (o pedido do dono de 25/10/2026); 20 fotos, 8,3 min de esperas, 7 lugares longe ([[20-a-mineradora]], [[12-os-aeroportos]], [[14-a-decoracao]]) |
 | d3-2b-conserto.txt | o CONSERTO DA 2B (a revisão do integrador, 30/10/2026), num mundo NOVO (teste_d3_2b_d): a queda de nariz com a rocha nova (de perto, de lado e de cima), a parabólica nova (três lados) e a rachada do batalhão da metrópole (-41577, 4059), os ouriços do bloqueio de perto e de baixo, a queda com a rede (do lado do pano e de cima); 12 fotos, cada lugar pelo ponto do jogo ([[16-as-bases-militares]]) |
+| d3-2r-b.txt | a 2ª rodada da frente 2R (30/10/2026), num mundo NOVO (teste_d3_2r_b): a tampa de ferro e a caixa da calçada, a sirene da torre e o poste de descida pelas peças do mundo, o andar de cima da delegacia pela porta, o abrigo da rodovia no quadriculado, a sirene de pé, a máquina com a frente e o sanfonado arrombado ([[08-cidades-e-estradas]], [[11-o-metro]]) |
+| d3-2r.txt | a decoração parte 3, a onda 2, a frente 2R, A RUA, O METRÔ, O QUARTEL E A DELEGACIA (30/10/2026), num mundo NOVO (teste_d3_2r): a estação dos compartilhados, as tampas (o poço, a grelha, a caixa), a calçada de três lotes, a banca, a sirene e o canto de pedra portuguesa da rotatória da metrópole das rodadas; a sirene da torre e o poste de descida do quartel, o andar de cima da delegacia; no metrô, a catraca, o portão de serviço, a máquina de bilhetes, o guichê, o sanfonado (o fechado, o arrombado) e a catraca e a máquina da rasa; a praça de pedra portuguesa, o abrigo de alvenaria, o abrigo da beira da rodovia, a banca e a sirene da vila, cada um pela busca do jogo ([[08-cidades-e-estradas]], [[11-o-metro]]) |
 | d3-2b.txt | a decoração parte 3, a onda 2, a frente 2B, AS BASES POR FORA (30/10/2026), num mundo NOVO (teste_d3_2b; repetida: teste_d3_2b_b, _c, _e): a vitrine dos fios (a base 7) e a dos blocos (todas as formas), o posto e o bloqueio da metrópole das rodadas, as antenas (o mastro, o caído, a sala de rádio, a parabólica, o radar), a casamata e o pátio com a rede, os bloqueios com os ouriços, o rompido e o desmontado, as barracas grandes (a inteira por dentro e as arriadas), o acampamento desmontado e as quedas do helicóptero, cada lugar longe pelo ponto que o jogo achou (a seção "A frente 2B"); 42 fotos, 7,8 min de esperas ([[16-as-bases-militares]], [[18-a-energia]], [[09-os-carros]]) |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -267,6 +269,49 @@ cada lugar longe pelo `/dd ir` no ponto que o JOGO achou (a tabela acima), de on
 também: na 2ª rodada, a varredura a partir da metrópole levou 6 min). 42 fotos, 7,8 min de esperas. As barracas por dentro,
 no espectador com a visão noturna. As rodadas: teste_d3_2b (a 1ª: as buscas da metrópole, as vitrines no buraco do morro), teste_d3_2b_b (a
 2ª: os pontos do jogo, os consertos da 1ª), teste_d3_2b_c (a 3ª: os ouriços do bloqueio de cima e as vitrines sem o graveto solto).
+
+### A frente 2R da decoração parte 3 (30/10/2026): o /dd rua2r e o roteiro d3-2r
+A rua, o metrô, o quartel e a delegacia da 2R ([[08-cidades-e-estradas]], [[11-o-metro]]). Os comandos (proposta do agente):
+- `/dd rua2r ir CENA INDICE VISTA DIST ALT` (o `IrNaRua2R`): a câmera a DIST da INDICE-ésima coisa mais perto e ALT acima dela, com a
+  VISTA de sempre. As CENAS: na rua, `banca` (e `banca_fechada`, `banca_aberta`, `banca_arrombada`, `banca_queimada`,
+  `banca_armacao`), `sirene` (`sirene_quatro`, `sirene_tres`, `sirene_cogumelo`, `sirene_torta`), `abrigo` (`abrigo_inteiro`,
+  `abrigo_sem_teto`, `abrigo_meio_desabado`, `abrigo_so_banco`), `abrigo_rodovia` e `abrigo_rodovia_trilha`, `estacao` e
+  `estacao_metro`, `tampa`, `tampa_poco`, `grelha`, `caixa`; o chão, `calcada` (três lotes seguidos de materiais diferentes, nenhum
+  o cimentado), `praca_pedra`, `rotatoria_pedra`; o metrô, `catraca`, `portao_de_servico`, `maquina`, `guiche`, `sanfonado`,
+  `sanfonado_fechado`, `sanfonado_arrombado`, `sanfonado_caido`, `catraca_da_rasa`, `maquina_da_rasa` (pelo
+  `PlanoDoMetro.pecasDa2R`, com a frente de cada peça); os prédios, `poste_de_descida`, `sirene_da_torre` e `delegacia_de_cima` (o
+  desenho cru contra o da regra de antes: as células que a 2R pôs). A busca é da conta, cidade a cidade da mais perto, e alarga: 2.000,
+  6.000, 16.000 e 32.000 blocos.
+- `/dd rua2r contar RAIO`: quantas de cada cena nas cidades a até RAIO e a mais perto de cada uma, no chat e no log.
+  Desde a 2ª rodada: `sirene_de_pe` (todas menos a caída), `maquina_inteira` (a inteira e a da tela estilhaçada); a `tampa` é só a de
+  ferro no lugar (sem o poço); o poste de descida e a sirene da torre pelas peças do Volume do MUNDO (com o estrago: na 1ª, a sirene do
+  desenho cru caiu numa torre que o estrago levou) e o andar de cima da delegacia pela PORTA de um cômodo (a parede nova de pé, o ar dos
+  dois lados).
+
+**No jogo, as peças da rua não são as da conta, e as cidades são** (a 1ª rodada, 30/10/2026): o lugar de cada cidade e de cada prédio é o
+mesmo, mas o que mede o greide (o meio bloco, a encosta, o chão de cada coluna) muda a peça: a estação da metrópole das rodadas está no
+mesmo lugar com outro sorteio (6 travas e o totem da tela estilhaçada; a conta, 8 e o inteiro), a tampa do poço a ~60 de onde a conta a
+põe. A busca do jogo anda até achar; o `Rua2RNasBuscasTest` prova o caminho na conta. O que o jogo achou (a 1ª e a 2ª rodada):
+
+| cena | no jogo |
+|---|---|
+| a estação (perto do metrô) | (-2726, 69, -4745), a 172 da metrópole das rodadas |
+| a tampa do poço; a de ferro; a grelha; a caixa | (-2623, 71, -4656); (-2724, 63, -4601); (-2622, 71, -4660); (-2714, 65, -4645) |
+| o canto de pedra da rotatória | (-2694, 66, -4547) |
+| a calçada de três lotes (o concreto com junta, a terra, a lajota) | (-2601, 68, -8068), na metrópole (-2385, -8151) |
+| a catraca, o portão de serviço (estação 5) | (-2823, 62, -4435); (-2857, 62, -4436) |
+| o sanfonado fechado, a catraca e a máquina da rasa | na metrópole (7124, 4425): (7134, 63, 4753); (6901, 51, 4265); (6798, 53, 4285) |
+| a máquina e o guichê do mezanino (estação 7) | (-15546, 61, -7121); (-15558, 62, -7119), na metrópole (-15553, -7267) |
+| o sanfonado arrombado | (-19426, 56, 3402), na metrópole (-19435, 3253) |
+| a banca (arrombada) e a sirene (caída) da praça | a vila (-4577, -4869): (-4581, 69, -4876); (-4577, 69, -4861) |
+| a sirene de pé (4 cornetas) | a vila (-6558, -7549): (-6550, 72, -7549) |
+| a praça de pedra (as ondas) e o abrigo (sem o teto, tijolo) | a vila (-5235, -6559): o centro; (-5232, 66, -6441) |
+| o abrigo da beira da rodovia (inteiro, a barra azul) | (-5420, 71, -6700), perto da vila (-5235, -6559) |
+| a sirene da torre; o poste de descida; o andar de cima da delegacia | o quartel da vila (-11089, -6413): (-11027, 89, -6359); o quartel da vila (-17945, -10526): (-17885, 60, -10581); a delegacia da vila (-16090, -8818): (-16104, 67, -8762) |
+
+**Os roteiros** (o `Rua2RNasBuscasTest` segue os dois passo a passo): o d3-2r (teste_d3_2r, 30 fotos, 7,0 min de esperas; a rodada
+levou 10 min) e o d3-2r-b (teste_d3_2r_b, 14 fotos, 5,1 min; 7 min), só o que a 1ª não provou. Cada lugar pelo `/dd ir` no centro da
+cidade e a busca de lá; o metrô e o andar de cima, no espectador com a visão noturna.
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

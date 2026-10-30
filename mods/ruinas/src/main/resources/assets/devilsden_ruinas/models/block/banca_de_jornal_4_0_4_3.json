@@ -1,0 +1,47 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chapa": "devilsden_ruinas:block/r2_banca_chapa_3",
+  "porta": "devilsden_ruinas:block/r2_banca_porta_3",
+  "faixa": "devilsden_ruinas:block/r2_banca_faixa_3",
+  "queimada": "devilsden_ruinas:block/r2_banca_queimada",
+  "teto": "devilsden_ruinas:block/r2_banca_teto",
+  "armacao": "devilsden_ruinas:block/r2_banca_armacao",
+  "expositor": "devilsden_ruinas:block/r2_banca_expositor",
+  "particle": "devilsden_ruinas:block/r2_banca_chapa_3"
+ },
+ "elements": [
+  {
+   "from": [
+    7.5,
+    0,
+    7.5
+   ],
+   "to": [
+    8.5,
+    0.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#armacao"
+    },
+    "south": {
+     "texture": "#armacao"
+    },
+    "east": {
+     "texture": "#armacao"
+    },
+    "west": {
+     "texture": "#armacao"
+    },
+    "up": {
+     "texture": "#armacao"
+    },
+    "down": {
+     "texture": "#armacao"
+    }
+   }
+  }
+ ]
+}

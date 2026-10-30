@@ -1,0 +1,120 @@
+# A 2ª RODADA DA FRENTE 2R (30/10/2026; o roteiro inteiro é o d3-2r, a 1ª rodada no mundo teste_d3_2r): só o que a 1ª não provou, num
+# mundo NOVO (teste_d3_2r_b). O que a 1ª ensinou: a busca "tampa" achava a do poço (agora só a de ferro inteira no lugar); a caixa da calçada
+# saiu tapada pelo saco de lixo da decoração (agora de cima, outra caixa); a sirene da vila era a caída e a árvore seca tapava (agora a de pé,
+# sirene_de_pe); a sirene da torre e o poste mirados pelo desenho cru caíam onde o estrago tinha levado a torre (agora as peças no Volume do
+# mundo); o andar de cima da delegacia de perto de uma parede só (agora pela porta de um cômodo); o abrigo da rodovia em diagonal virava um
+# bloco fechado (agora no quadriculado, de frente para a pista); as duas máquinas fotografadas eram as sem a frente (agora maquina_inteira);
+# o sanfonado arrombado longe saiu antes do chão (agora com a espera). As fotos boas da 1ª ficam (o mundo dela também foi criado na rodada).
+# O Rua2RNasBuscasTest (dev) segue este roteiro também, passo a passo na conta da semente.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". Por dentro: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2r_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1. a metrópole das rodadas (-2720, -4573): a tampa de ferro e a caixa
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir tampa 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir tampa 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_b_tampa
+comando dd rua2r ir tampa 1 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_b_tampa_outra
+comando dd rua2r ir caixa 1 cima 0 3
+sincronizar 2400
+esperar 100
+foto d3r_b_caixa_cima
+comando dd rua2r ir caixa 2 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_b_caixa
+# ------------------------------------------------------------------- 2. o quartel e a delegacia mais perto (as peças no mundo)
+comando dd rua2r ir sirene_da_torre 0 cima 0 60
+sincronizar 8000
+esperar 500
+comando dd rua2r ir sirene_da_torre 0 diagonal 10 3
+sincronizar 2400
+esperar 100
+foto d3r_b_sirene_da_torre
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir poste_de_descida 0 cima 0 40
+sincronizar 6000
+esperar 400
+comando dd rua2r ir poste_de_descida 0 frente 4 1
+sincronizar 2400
+esperar 100
+foto d3r_b_poste_de_descida
+comando dd rua2r ir poste_de_descida 0 lado 2 4
+sincronizar 2400
+esperar 100
+foto d3r_b_poste_de_descida_furo
+comando dd rua2r ir delegacia_de_cima 0 cima 0 40
+sincronizar 6000
+esperar 400
+comando dd rua2r ir delegacia_de_cima 0 frente 3 0
+sincronizar 2400
+esperar 100
+foto d3r_b_delegacia_de_cima
+comando dd rua2r ir delegacia_de_cima 0 tras 3 0
+sincronizar 2400
+esperar 100
+foto d3r_b_delegacia_de_cima_outro_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- 3. a vila (-5235, -6559): o abrigo da beira da rodovia no quadriculado
+comando dd ir -5235 -6559 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir abrigo_rodovia 0 cima 0 40
+sincronizar 8000
+esperar 400
+comando dd rua2r ir abrigo_rodovia 0 frente 8 3
+sincronizar 2400
+esperar 100
+foto d3r_b_abrigo_rodovia
+comando dd rua2r ir abrigo_rodovia 0 diagonal 8 3
+sincronizar 2400
+esperar 100
+foto d3r_b_abrigo_rodovia_diagonal
+# ------------------------------------------------------------------- 4. a sirene de pé mais perto da vila (-4577, -4869)
+comando dd ir -4577 -4869 60 0 90
+sincronizar 8000
+esperar 300
+comando dd rua2r ir sirene_de_pe 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd rua2r ir sirene_de_pe 0 diagonal 8 3
+sincronizar 2400
+esperar 100
+foto d3r_b_sirene_de_pe
+# ------------------------------------------------------------------- 5. a metrópole (-15553, -7267): a máquina com a frente e o sanfonado arrombado
+comando dd ir -15553 -7267 90 0 90
+sincronizar 8000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir maquina_inteira 0 frente 3 1
+sincronizar 6000
+esperar 300
+foto d3r_b_maquina
+comando dd rua2r ir sanfonado_arrombado 0 cima 0 40
+sincronizar 8000
+esperar 500
+comando dd rua2r ir sanfonado_arrombado 0 frente 4 1
+sincronizar 2400
+esperar 100
+foto d3r_b_sanfonado_arrombado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+esperar 40

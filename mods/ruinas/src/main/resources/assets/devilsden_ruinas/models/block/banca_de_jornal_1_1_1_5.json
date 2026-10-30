@@ -1,0 +1,120 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chapa": "devilsden_ruinas:block/r2_banca_chapa_5",
+  "porta": "devilsden_ruinas:block/r2_banca_porta_5",
+  "faixa": "devilsden_ruinas:block/r2_banca_faixa_5",
+  "queimada": "devilsden_ruinas:block/r2_banca_queimada",
+  "teto": "devilsden_ruinas:block/r2_banca_teto",
+  "armacao": "devilsden_ruinas:block/r2_banca_armacao",
+  "expositor": "devilsden_ruinas:block/r2_banca_expositor",
+  "particle": "devilsden_ruinas:block/r2_banca_chapa_5"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    10,
+    -0.5
+   ],
+   "to": [
+    16,
+    13,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#faixa"
+    },
+    "south": {
+     "texture": "#faixa"
+    },
+    "east": {
+     "texture": "#faixa"
+    },
+    "west": {
+     "texture": "#faixa"
+    },
+    "up": {
+     "texture": "#faixa"
+    },
+    "down": {
+     "texture": "#faixa"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    -7
+   ],
+   "to": [
+    16,
+    13,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#porta"
+    },
+    "south": {
+     "texture": "#porta"
+    },
+    "east": {
+     "texture": "#porta"
+    },
+    "west": {
+     "texture": "#porta"
+    },
+    "up": {
+     "texture": "#porta"
+    },
+    "down": {
+     "texture": "#porta"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     13,
+     0
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    -1
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#teto"
+    },
+    "south": {
+     "texture": "#teto"
+    },
+    "east": {
+     "texture": "#teto"
+    },
+    "west": {
+     "texture": "#teto"
+    },
+    "up": {
+     "texture": "#teto"
+    },
+    "down": {
+     "texture": "#teto"
+    }
+   }
+  }
+ ]
+}

@@ -323,7 +323,7 @@ public final class ObrasDaQueda {
 			if (!s.is(BlocosRuinas.ASFALTO_RACHADO)) {
 				level.setBlock(pos, BlocosRuinas.ASFALTO_RACHADO.defaultBlockState(), 2);
 			}
-		} else if (asfalto(s) || s.is(BlocosRuinas.CALCADA) || s.is(BlocosRuinas.CONCRETO) || s.is(BlocosRuinas.CONCRETO_RACHADO)) {
+		} else if (asfalto(s) || s.is(BlocosRuinas.CALCADA) || com.devilsden.ruinas.BlocosDaRua2R.calcadaDoLote(s) || s.is(BlocosRuinas.CONCRETO) || s.is(BlocosRuinas.CONCRETO_RACHADO)) {
 			level.setBlock(pos, BlocosDoAeroporto.CONCRETO_QUEIMADO.defaultBlockState(), 2);
 		} else if (!s.hasBlockEntity() && !s.is(BlocosDoAeroporto.CONCRETO_QUEIMADO)) {
 			level.setBlock(pos, BlocosDoAeroporto.CHAO_QUEIMADO.defaultBlockState(), 2);

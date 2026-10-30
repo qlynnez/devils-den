@@ -1,0 +1,220 @@
+# A FRENTE 2R DA ONDA 2 DA DECORAÇÃO PARTE 3: A RUA, O METRÔ, O QUARTEL E A DELEGACIA (30/10/2026; a lista em
+# docs/design/estudos/decoracao3/lista.md, as 11 linhas da 2R; o estado em docs/design/estudos/decoracao3/LEIA.md; como funciona:
+# docs/arquitetura/08-cidades-e-estradas.md, 11-o-metro.md, 14-a-decoracao.md e 05-ferramentas-de-teste.md). Tudo PROPOSTA do agente.
+# MUNDO NOVO (a semente 20261003): o que a frente pôs só nasce em chunk novo; a foto só prova se o log diz "[roteiro] criando o mundo".
+# Os lugares (cada um pelo /dd ir no centro da cidade que a conta achou, e a busca do jogo, /dd rua2r ir CENA INDICE VISTA DIST ALT, de
+# lá): 1. a metrópole das rodadas (-2720, -4573): a estação dos compartilhados (a doca, as travas, o totem, a zona pintada), as tampas (a
+# do poço, a de ferro, a grelha, a caixa da calçada), o canto de pedra portuguesa da rotatória, a calçada de três lotes; o metrô (a
+# catraca e o portão de serviço do mezanino, o sanfonado, a catraca e a máquina da rasa); 2. a vila (-4577, -4869): a banca e a sirene da
+# praça; 3. a vila (-5235, -6559): a praça de pedra portuguesa e o abrigo de alvenaria; o abrigo da beira da rodovia mais perto; 4. a
+# metrópole (4295, -5063): a sirene da torre e o poste de descida do quartel, o andar de cima da delegacia; 5. a metrópole (-15553, -7267):
+# a máquina de bilhetes e o guichê do mezanino, o sanfonado arrombado. O Rua2RNasBuscasTest (dev) segue este roteiro passo a passo na
+# conta da semente e prova que cada "/dd rua2r ir" acha uma coisa da cena a partir de onde a câmera está.
+# O que olhar:
+# - A ESTAÇÃO: as travas em fila na calçada (as inteiras, as arrancadas), o totem (inteiro, a tela estilhaçada, sem o painel, caído, só a
+#   chapa), a zona dos patinetes pintada no chão (a borda, o canto, o pictograma; a apagada), o poste de recarga torto;
+# - AS TAMPAS: a de ferro (inteira, rachada, afundada, deslocada; a sumida com o poço raso, o anel de concreto e o degrau), a grelha na
+#   sarjeta, a caixa da calçada aberta e vazia;
+# - A CALÇADA: o retalho lote a lote (o ladrilho, a pedra portuguesa, a lajota, o caco, o concreto com junta, a terra), cada lote com o
+#   seu, o cimentado de hoje entre eles; a sapata dos postes de concreto; o que está em cima continua sentado;
+# - A BANCA (a chapa, as portas; fechada, aberta e revirada, arrombada, queimada, só a armação) e a SIRENE (as cornetas no poste, a caixa
+#   de comando; o cogumelo, o poste torto, a caída com a cabeça no chão);
+# - O METRÔ (o espectador, com a visão noturna): a catraca no lugar da grade (o braço travado, caído, sem, a tampa aberta, arrancada,
+#   tombada), o portão de serviço do lado, a máquina de bilhetes (a tela, arrombada, tombada, sem a frente), o guichê da bilheteria (o vidro
+#   inteiro, trincado ou sem), o sanfonado no patamar do acesso (fechado com o cadeado, meio aberto, o feixe, arrombado, caído);
+# - O QUARTEL: o cano de latão do poste de descida no fundo da garagem (o tapete, o furo na laje; o arrancado deitado, o tapado com as
+#   tábuas), a sirene no alto da torre de treino; A DELEGACIA: as paredes de dentro do andar de cima, com as portas dos cômodos;
+# - O ABRIGO DE ALVENARIA (o banco de concreto, as paredes de reboco, tijolo ou madeira, o teto de laje ou telha; inteiro, sem o teto,
+#   meio desabado, só o banco) e o da beira da rodovia (a baia, a trilha de terra batida).
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". Por dentro: o espectador com a visão noturna.
+# Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
+mundo teste_d3_2r 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- 1. a metrópole das rodadas (-2720, -4573): a rua
+comando dd ir -2720 -4573 90 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r contar 1500
+sincronizar 6000
+comando dd rua2r ir estacao 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir estacao 0 diagonal 7 4
+sincronizar 2400
+esperar 100
+foto d3r_estacao
+comando dd rua2r ir estacao 0 frente 9 3
+sincronizar 2400
+esperar 100
+foto d3r_estacao_frente
+comando dd rua2r ir tampa_poco 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir tampa_poco 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_tampa_poco
+comando dd rua2r ir tampa_poco 0 cima 0 3
+sincronizar 2400
+esperar 100
+foto d3r_tampa_poco_cima
+comando dd rua2r ir tampa 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_tampa
+comando dd rua2r ir grelha 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_grelha
+comando dd rua2r ir caixa 0 diagonal 3 2
+sincronizar 2400
+esperar 100
+foto d3r_caixa
+comando dd rua2r ir rotatoria_pedra 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir rotatoria_pedra 0 diagonal 10 7
+sincronizar 2400
+esperar 100
+foto d3r_rotatoria_pedra
+comando dd rua2r ir calcada 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir calcada 0 frente 7 4
+sincronizar 2400
+esperar 100
+foto d3r_calcada
+comando dd rua2r ir calcada 0 diagonal 9 5
+sincronizar 2400
+esperar 100
+foto d3r_calcada_diagonal
+# ------------------------------------------------------------------- 1b. o metrô da metrópole das rodadas (o espectador, com a visão noturna)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir catraca 0 frente 5 1
+sincronizar 6000
+esperar 300
+foto d3r_catraca
+comando dd rua2r ir catraca 3 diagonal 3 1
+sincronizar 2400
+esperar 100
+foto d3r_catraca_perto
+comando dd rua2r ir portao_de_servico 0 frente 3 1
+sincronizar 2400
+esperar 100
+foto d3r_portao_de_servico
+comando dd rua2r ir sanfonado_fechado 0 frente 4 1
+sincronizar 6000
+esperar 300
+foto d3r_sanfonado_fechado
+comando dd rua2r ir catraca_da_rasa 0 frente 4 1
+sincronizar 2400
+esperar 100
+foto d3r_catraca_da_rasa
+comando dd rua2r ir maquina_da_rasa 0 frente 3 1
+sincronizar 2400
+esperar 100
+foto d3r_maquina_da_rasa
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- 2. a vila (-4577, -4869): a banca e a sirene da praça
+comando dd ir -4577 -4869 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir banca 0 frente 6 2
+sincronizar 2400
+esperar 100
+foto d3r_banca
+comando dd rua2r ir banca 0 diagonal 7 3
+sincronizar 2400
+esperar 100
+foto d3r_banca_diagonal
+comando dd rua2r ir sirene 0 diagonal 9 3
+sincronizar 2400
+esperar 100
+foto d3r_sirene
+# ------------------------------------------------------------------- 3. a vila (-5235, -6559): a praça de pedra e o abrigo; o abrigo da rodovia
+comando dd ir -5235 -6559 60 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir praca_pedra 0 diagonal 12 9
+sincronizar 2400
+esperar 100
+foto d3r_praca_pedra
+comando dd rua2r ir abrigo 0 cima 0 30
+sincronizar 6000
+esperar 300
+comando dd rua2r ir abrigo 0 frente 6 2
+sincronizar 2400
+esperar 100
+foto d3r_abrigo
+comando dd rua2r ir abrigo 0 diagonal 6 3
+sincronizar 2400
+esperar 100
+foto d3r_abrigo_diagonal
+comando dd rua2r ir abrigo_rodovia 0 cima 0 40
+sincronizar 8000
+esperar 400
+comando dd rua2r ir abrigo_rodovia 0 diagonal 9 4
+sincronizar 2400
+esperar 100
+foto d3r_abrigo_rodovia
+# ------------------------------------------------------------------- 4. a metrópole (4295, -5063): o quartel e a delegacia
+comando dd ir 4295 -5063 90 0 90
+sincronizar 8000
+esperar 400
+comando dd rua2r ir sirene_da_torre 0 cima 0 50
+sincronizar 6000
+esperar 300
+comando dd rua2r ir sirene_da_torre 0 diagonal 9 2
+sincronizar 2400
+esperar 100
+foto d3r_sirene_da_torre
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir poste_de_descida 0 frente 4 1
+sincronizar 2400
+esperar 100
+foto d3r_poste_de_descida
+comando dd rua2r ir poste_de_descida 0 cima 0 6
+sincronizar 2400
+esperar 100
+foto d3r_poste_de_descida_furo
+comando dd rua2r ir delegacia_de_cima 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd rua2r ir delegacia_de_cima 0 frente 3 0
+sincronizar 2400
+esperar 100
+foto d3r_delegacia_de_cima
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- 5. a metrópole (-15553, -7267): a máquina e o guichê do mezanino
+comando dd ir -15553 -7267 90 0 90
+sincronizar 8000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd rua2r ir maquina 0 frente 3 1
+sincronizar 6000
+esperar 300
+foto d3r_maquina
+comando dd rua2r ir guiche 0 frente 3 0
+sincronizar 2400
+esperar 100
+foto d3r_guiche
+comando dd rua2r ir sanfonado_arrombado 0 frente 4 1
+sincronizar 2400
+esperar 100
+foto d3r_sanfonado_arrombado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+esperar 40
