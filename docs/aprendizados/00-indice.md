@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 24/10/2026
+atualizado: 30/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **46 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **47 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -54,6 +54,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[quem-le-o-desenho-muda-junto]] | o desenho de um prédio é lido por outros mods (os carros das bombas, as pilhas de pneus, os cômodos): mudar o desenho anda a digital deles, com o lugar e o lote intactos; procure quem lê o tipo antes de dizer "o resto igual", e prove com a regra de antes do desenho | FORTE | build |
 | [[o-escritor-e-quem-chama]] | quem escreve um bloco no mundo é quem chama o método que o escreve, não só o `case` dele: antes de dizer "os N escritores" ou "o arquivo é só meu", procure os chamadores do ajudante compartilhado (o `ObrasDaIndustria.estado`, o `Mobiliario.estado`); o que o `case` precisa a mais (a posição, a semente) só chega pelos arquivos deles | ÚTIL | build |
 | [[a-parede-do-piso-nao-e-a-de-cima]] | o que se pendura na parede (o quadro, o relógio, o extintor, o espelho, o varal) confere a parede no bloco onde fica, não a do piso: a janela começa no bloco de cima; no Volume, a peça de trás no y dele; no mundo, a face firme só no mesmo chunk (no vizinho vale a conta) | FORTE | jogo |
+| [[a-conta-nao-e-o-mundo]] | contar o que o plano quer pôr não prova o que o mundo recebe: a regra de colocação (a face firme, o chão que a obra fez) recusa em silêncio; o teste passa cada item pela regra do mundo, no chão da obra, ou lê o save | FORTE | build |
 | [[a-neblina-do-blender-vai-numa-caixa]] | no Blender 5.2 a neblina posta no "mundo" é infinita e engole o céu e o sol (render preto): ela vai numa caixa de volume do tamanho da cena | FORTE | video |
 | [[o-volume-longe-se-faz-em-miniatura]] | volume a mais de 1 km vira bloco no EEVEE: faça em miniatura, com a câmera perto, e ponha na cena como placa; o Cycles pela HIP da 680M derrubou o Blender | FORTE | video |
 | [[o-blender-por-codigo-confia-no-tipo]] | por código, reavalie a cena antes de medir (o objeto novo não tem posição), ache o nó pelo tipo (o Blender do dono é em português) e regrave a chave no mesmo quadro (a Action do 5.x não tem fcurves) | ÚTIL | video |
@@ -111,6 +112,7 @@ render e a pós).
 | "mudei só o desenho do prédio, por que a digital do outro mod mudou?" / "o plano diz que a digital fica igual" / "quais digitais um desenho novo muda?" | [[quem-le-o-desenho-muda-junto]] |
 | "quem põe este bloco no mundo?" / "troquei o bloco e as bases (o aterro) mudaram junto" / "o mapa de conflitos diz que o arquivo é só meu" / "o método não tem a posição" | [[o-escritor-e-quem-chama]] |
 | "vou pendurar algo na parede (o quadro, o relógio, o extintor, o espelho, a TV)" / "o enfeite de parede ficou no ar, na frente da janela" / "o cômodo diz que a célula encosta na parede" / "o varal vai de parede a parede" | [[a-parede-do-piso-nao-e-a-de-cima]] |
+| "a conta diz que tem N, a foto mostra vazio" / "o teste conta os itens do plano" / "o item novo está no mundo?" | [[a-conta-nao-e-o-mundo]] |
 | "o render saiu preto" / "vamos pôr neblina (poeira) na cena do vídeo" / "o céu sumiu no Blender" | [[a-neblina-do-blender-vai-numa-caixa]] |
 | "vamos pôr uma explosão (nuvem, fumaça) no horizonte" / "o volume saiu em blocos" / "vamos renderizar no Cycles" | [[o-volume-longe-se-faz-em-miniatura]] |
 | "a câmera foi parar debaixo do chão" / "o nó Principled BSDF não existe" / "action.fcurves deu erro" | [[o-blender-por-codigo-confia-no-tipo]] |
