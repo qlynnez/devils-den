@@ -723,6 +723,9 @@ mostrou o que falta da grande atualização com o custo (o conserto das 5 fotos 
    conserto.
 4. **O medidor:** os três limites que a vocação das vilas passou (a silhueta da escola 0,182, a do mercado 0,125, os caminhões de lixo
    longe da caçamba 0,455) sobem para o valor medido.
+5. **O saguão a céu aberto** (a pergunta seguinte, no mesmo dia): o terminal dos internacionais perde o teto do saguão em 5 de 8 (o
+   estrago dos andares), e sem teto o jogo não o mobiliava (nenhum balcão de check-in). O dono: "Sim, mobilia o saguão a céu aberto na
+   onda 2."
 
 ## As decisões do dono (03/10/2026)
 

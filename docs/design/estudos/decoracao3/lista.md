@@ -89,6 +89,16 @@ pendências, não contam entre os 289; todas A, todas na onda 1 ([[plano-onda1]]
   Onde: o quarto da casa (o de casal ou o segundo quarto) · raro a ocasional (proposta: 20 a 35% das casas com dois quartos). Variações:
   inteiro, gasto, tombado; a grade com uma ripa faltando; o mosquiteiro rasgado. O `quarto_de_crianca` (3D) o usa.
 
+### 1.2 O acréscimo de 25/10/2026 (o dono, depois do conserto da onda 1)
+
+Não conta entre os 289. Na onda 2, na frente **2A** (o aeroporto por dentro).
+
+- [ ] **A** ⚑ o saguão a céu aberto — o saguão do terminal mobiliado mesmo sem o teto · **2A** · [o conserto da onda 1, [[LEIA]]]
+  O dono (25/10/2026): "Sim, mobilia o saguão a céu aberto na onda 2." Hoje o `Interiores` não trata como cômodo o saguão que perdeu o
+  teto no corte dos andares (5 dos 8 internacionais a até 32.000 blocos na semente 20261003), e o terminal fica sem nenhum balcão de
+  check-in. Os móveis do saguão (o check-in, os assentos, o carrinho de bebê, o lixo) gastos pelo tempo; a digital do aeroporto muda com
+  a prova do limite (só os saguões sem teto mudam).
+
 ## 2. Os números da lista
 
 **Por área** (os 289; as bases à parte)
