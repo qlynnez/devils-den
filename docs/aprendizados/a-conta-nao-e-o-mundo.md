@@ -3,7 +3,7 @@ title: A conta não é o mundo: o que vai ao jogo se prova no que o mundo aceita
 atualizado: 30/10/2026
 forca: FORTE
 tema: build
-responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo"
+responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo" · "a peça planejada não nasceu"
 ---
 
 ## A regra
@@ -22,12 +22,18 @@ o item seria recusado; na dúvida, lê o save.
   do lastro.
 - **A prova depois do conserto:** o `InterioresDoMetro.assentaNoPlano` passa cada miúdo pelo plano do chunk dele, o
   mesmo que o `ObrasDoMetro` constrói. Nas 4 metrópoles de teste, os 609 miúdos de chão assentam; antes, só 345.
+- **30/10/2026, a frente 2R (a tampa de bueiro):** a tampa era planejada nas ruas pela conta, mas a Estrada cobre parte da
+  pista de terra (a cobertura, o buraco, a borda esfarelada), e ali a tampa não nasceu: a foto `d3r_b_tampa` mostrou a rua
+  coberta de terra, sem a tampa. O conserto: a tampa só onde a Estrada põe o asfalto, pela mesma conta do `Estrada.pista`
+  (3.910 tampas de ferro; antes da regra, 4.251; [[../arquitetura/08-cidades-e-estradas]], "A frente 2R da cidade").
 
 ## Como usar
 - **Ao medir uma colocação nova:** além de contar no plano, chame a regra de colocação do mundo (o `Mobiliar.cabe`, o
   `Mobiliar.cabeNaLaje`, o suporte) sobre o chão que a obra faz de verdade. O número que vale é o dos aceitos.
 - **Quando a conta e a foto discordam:** leia o save (a região, bloco a bloco) antes de mexer na câmera ou na busca.
 - **Na entrega:** "N no plano" e "N no mundo" são frases diferentes; diga qual foi medida.
+- **A peça que vai sobre a obra de outro** (a tampa na pista da Estrada): planeje pela regra de quem escreve aquele chão no
+  mundo, não pela planta.
 
 ## Os limites
 - **O chão do teste:** no relevo de mentira dos testes, o y é o do teste; no jogo, vale o da obra de verdade

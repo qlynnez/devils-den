@@ -2124,7 +2124,7 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
 - **A rua** (o Rua2RTest, as 79 cidades: as 5 do hash de antes, 67 vilas e 12 metrópoles do mundo 11 com tudo): a banca em 21 das 67 vilas
   (31%) e em 8 das 12 metrópoles (o sorteio da rotatória é de 40%; a amostra é pequena); a sirene em 16 vilas (24%) e 4 metrópoles; o
   abrigo de alvenaria em 30 dos 103 pontos de placa (29%); em 427.532 blocos de rua, 3.910 tampas de ferro (uma a cada ~110 blocos; 200
-  poços, 5%), 5.499 grelhas e 4.199 caixas (com a regra do asfalto; antes dela, 4.251, 218 e 7.366); os estados: o abrigo inteiro 17, sem o teto 4, meio desabado 5, só o banco 4; a banca fechada
+  poços, 5%), 5.499 grelhas e 4.199 caixas (com a regra do asfalto, [[../aprendizados/a-conta-nao-e-o-mundo]]; antes dela, 4.251, 218 e 7.366); os estados: o abrigo inteiro 17, sem o teto 4, meio desabado 5, só o banco 4; a banca fechada
   9, aberta e revirada 6, arrombada 2, queimada 5, só a armação 7; a sirene de 4 cornetas 6, de 3 7, o cogumelo 3, o poste torto 4. Cada
   peça na calçada (ou na praça) da própria rua, longe das outras; a pintura da zona só onde a obra põe a laje. O abrigo da beira da
   rodovia: 60 em 106 rodovias que chegam nas vilas, 30% das 199 pontas de vila (221 km; 31 com a trilha), todos fora do círculo das
@@ -2132,7 +2132,7 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   sinalização de uma metrópole do hash, de 5,2 ms de CPU sem a parte 3 para 15,6 com a parte 3 e a 2R (o `oCustoDaParte3`, no build
   inteiro de 30/10/2026; numa rodada de antes, com a máquina ocupada, 13,0 e 28,6); a 1ª versão da 2R, que perguntava o Leito a TODAS as
   ruas da cidade em cada uma das ~20 mil colunas, custava 330,7: agora o índice das ruas por célula de 32, o `leito2R`, dá o mesmo Leito,
-  as mesmas peças. **A Frota** (o FrotaSemAQuedaTest, a metrópole sem a queda do mundo 11): com a 2R, 6 das 661 ruas mudam, todas com o
+  as mesmas peças ([[../aprendizados/o-leito-de-todas-as-ruas-estoura-o-custo]]). **A Frota** (o FrotaSemAQuedaTest, a metrópole sem a queda do mundo 11): com a 2R, 6 das 661 ruas mudam, todas com o
   poço nas reservas (39 ruas têm o poço; o carro sorteado em cima dele sai), o `HASH_DA_FROTA_COM_A_2R` 0x11E46DBAC4C3BB73; na regra de
   antes, os hashes de antes exatos (o VariacoesTest também, na regra de antes). **A decoração** (o InterioresTest): com a 2R só os móveis do
   quartel mudam (o poste de descida no fundo da garagem), a `DIGITAL_DAS_RECEITAS_COM_A_2R` 0x242CE44FF1F3CE23 em 161.294 móveis; as
@@ -2151,7 +2151,8 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   o hospital e a escola (800) iguais; nos 300 desenhos do hash de antes (o CorteDaQuedaTest), um a um, só o quartel e a delegacia
   mudam; os 300 desenhos com a parte 3 (o HidrantesTest), na regra de antes da 2R o `DIGITAL_DOS_DESENHOS_COM_A_PARTE_3` exato, e com
   ela o `DIGITAL_DOS_DESENHOS_COM_A_2R`. Quem lê o desenho cru (a varredura da queda na metrópole e o medidor de variedade) o lê SEM a
-  2R (o `Arquiteto.desenhoCruSemA2R`): os planos da queda e as silhuetas ficam os de antes.
+  2R (o `Arquiteto.desenhoCruSemA2R`): os planos da queda e as silhuetas ficam os de antes
+  ([[../aprendizados/o-desenho-cru-tem-leitores]]).
 - **A base 11**: 209 pátios de delegacia em 240; 549 baias em 240 quartéis (por quartel: 0 baia 1, 1 baia 38, 2 baias 92, 3 baias 109;
   o fundo livre de 1 a 11, 88 baias de 9 ou mais: o caminhão inteiro), 208 pátios de quartel; nos 60 presídios, 60 administrações, 55
   revistas e 108 pavilhões. Cada retângulo dentro do lote, o chão firme e livre no Volume do mundo.
