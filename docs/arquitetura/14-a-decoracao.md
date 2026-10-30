@@ -229,10 +229,19 @@ docs/design/estudos/decoracao3/plano-onda1.md (4.4). Tudo o mais é proposta do 
   deles (as ondas 3 e 4). O `Mobiliar.industria` põe o torno sem a variante: o retoque (`InterioresDaIndustria.retocar`, no mesmo gancho)
   troca a variante de cada torno posto.
 - **O metrô** (`InterioresDoMetro`): pela base 10 da 1R (o `PlantaDoMetro.chaoEm` e o `paredesEm`), cada célula de chão, pelo dado da
-  posição, ganha um miúdo na chance do ambiente dela (a plataforma e a ilha 3,5%, o mezanino 3%, o patamar e a passagem 5%, o lastro 2%) e
-  a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula. Desde a integração da onda 1 (18/10/2026), com a base 10 de verdade: o
+  posição, ganha um miúdo na chance do ambiente dela (a plataforma e a ilha 3,5%, o mezanino 3%, o patamar e a passagem 5%; o lastro,
+  nenhum) e a parede de azulejo, às vezes, o extintor e o relógio. Conta pura por célula. Desde a integração da onda 1 (18/10/2026), com a base 10 de verdade: o
   `InterioresDoMetroTest.oMetroDeVerdadePelaBase10` confere, em 4 metrópoles com metrô, os miúdos só nas células de chão e os de parede só
-  nas de azulejo, na chance de cada ambiente.
+  nas de azulejo, na chance de cada ambiente. O CONSERTO DO METRÔ (30/10/2026; as fotos do d3-conserto mostraram a plataforma vazia, e o
+  save não tinha nenhum miúdo de chão no metrô, só os relógios: [[05-ferramentas-de-teste]], "O metrô vazio nas fotos"): o miúdo pedia a
+  face firme embaixo, e a plataforma da estação de cota inteira é a laje DE BAIXO (37 das 42 estações da amostra). Na célula de meia-laje
+  (`PlantaDoMetro.naLaje`), o miúdo vira a camada fina desenhada meio bloco abaixo (`LixoNasRuas.naLaje`, a regra da calçada de meia-laje:
+  o lixo, a papelada e a caixa; os `_NA_LAJE` da latinha, da PET, dos jornais e das revistas seguem reservados), conferida no mundo pela laje
+  de baixo (`Mobiliar.cabeNaLaje`); a latinha, a PET, os jornais, as revistas e a cadeira ficam no mezanino e nas plataformas de piso
+  inteiro. A via ficou sem miúdo (era 2%: a base 10 dava o y do ar de cima do lastro, e nem no bloco certo ele assenta, com a beira do
+  lastro 2 px abaixo do bloco e os trilhos do dono). A prova: `InterioresDoMetro.assentaNoPlano` (o miúdo no plano do chunk dele, o que o
+  `ObrasDoMetro` constrói) e o `InterioresDoMetroTest.cadaMiudoAssentaNoPlanoDoChunk`: os 609 miúdos de chão das 4 metrópoles assentam
+  (345 de bloco inteiro e 264 na camada fina); antes, 345.
 - **A rua** (`LixoNasRuas`, como funciona em [[17-o-lixo-e-o-aterro]]): os montes de hoje nas mesmas colunas com a divisão nova
   (`LixoNasRuas.sortear`, o preto em 26%), a variante de cada miúdo pela posição (`LixoNasRuas.variante`), os jornais na porta (de 2 a 4
   rolos e o estado, de porta em porta: `varianteDaPorta`, a revisão de 18/10/2026) e o carrinho de bebê (`LixoNasRuas.daCidade`, chamado pelo `InterioresDoMetro.construir`: o Mobiliar põe os miúdos na variante 0, e o retoque troca a

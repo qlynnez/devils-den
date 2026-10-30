@@ -1052,15 +1052,17 @@ public final class PlantaDaMineradora {
 		double e = this.sitio.estado();
 		long so = Povoados.mistura(semente ^ C_OBRAS);
 		int meio = this.w / 2;
-		this.obras.add(this.colocar(DesenhosDaMineradora.guarita(so, e), meio + 5, 1, this.h));
-		this.obras.add(this.colocar(DesenhosDaMineradora.cancela(so, e), meio - 4, 4, this.h));
+		// a guarita, a cancela e a oficina espelham com a planta (a porta para a pista, o mourão do lado da guarita, o portão para o pátio): a
+		// Colocada só gira (o conserto do arranjo, 30/10/2026: na espelhada, a porta da guarita e o portão da oficina davam para a cerca)
+		this.obras.add(this.colocar(DesenhosDaMineradora.guarita(so, e, this.espelho), meio + 5, 1, this.h));
+		this.obras.add(this.colocar(DesenhosDaMineradora.cancela(so, e, this.espelho), meio - 4, 4, this.h));
 		this.obras.add(this.colocar(DesenhosDaMineradora.britador(so, e, this.matacaoNaMoega, this.sitio.rocha()), this.bu0, V_DO_BRITADOR, this.h));
 		if (this.silo) {
 			this.obras.add(this.colocar(DesenhosDaMineradora.silo(so, e), this.uDoSilo(), V_DO_SILO, this.h));
 		}
 		if (this.sitio.grande()) {
 			this.obras.add(this.colocar(DesenhosDaMineradora.escritorio(so, e), meio + 10, 4, this.h));
-			this.obras.add(this.colocar(DesenhosDaMineradora.oficina(so, e), 5, 18, this.h));
+			this.obras.add(this.colocar(DesenhosDaMineradora.oficina(so, e, this.espelho), 5, 18, this.h));
 		}
 	}
 

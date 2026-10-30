@@ -486,7 +486,8 @@ class PlantaDaMineradoraTest {
 	 * as minas), e as outras digitais do build ficam iguais.
 	 */
 	static final long DIGITAL_DAS_MINAS_DE_ANTES = 0x3AE1D0BAD56F236DL;
-	static final long DIGITAL_DAS_MINAS = 0xEE6A0C9F8C5FB70CL;
+	/** A de hoje: 0xEE6A0C9F8C5FB70C no arranjo (25/10/2026); 0x8BD07C2EB8FDD62D com a guarita, a cancela e a oficina espelhadas (30/10/2026). */
+	static final long DIGITAL_DAS_MINAS = 0x8BD07C2EB8FDD62DL;
 
 	@Test
 	void aDigitalDasMinas() {
@@ -503,6 +504,62 @@ class PlantaDaMineradoraTest {
 	 * 30 a 70% delas, e pelo menos 12 dos 16 arranjos (com o lado da rampa); nenhuma caminhada vê duas minas, e as plantas iguais de antes (a
 	 * mesma forma) agora se separam. A prova: na regra de antes, um arranjo só (o de 18/10/2026).
 	 */
+	/**
+	 * A PORTA DA GUARITA E O PORTÃO DA OFICINA DÃO PARA DENTRO (a revisão do arranjo, 30/10/2026): a Colocada só gira, e na planta espelhada
+	 * a guarita e a oficina iam para o lugar espelhado com o desenho de antes: a porta da guarita dava para a cerca, e não para a pista, e o
+	 * portão da oficina, para a cerca, e não para o pátio. Em toda mina (as espelhadas e as direitas), no mundo: o passo para fora da porta
+	 * (e do portão) chega mais perto do eixo da portaria (a pista e o pátio) que a parede dela.
+	 */
+	@Test
+	void aPortaDaGuaritaEOPortaoDaOficinaDaoParaDentro() {
+		int[] guaritas = new int[2];
+		int[] oficinas = new int[2];
+		int ambiguas = 0;
+		for (PlantaDaMineradora p : todas()) {
+			double[] eixo = p.sitio().portaria();
+			int e = p.espelhada() ? 1 : 0;
+			for (Colocada c : p.obras()) {
+				Obra.Pronta o = c.obra();
+				boolean guarita = o.lu() == 3 && o.lv() == 3;
+				boolean oficina = o.lu() == 12 && o.lv() == 20;
+				if (!guarita && !oficina) {
+					continue;
+				}
+				// o lado aberto: a coluna da porta (o ar em y 1 e 2, v 1) ou do portão (o ar em todo o vão de 6 × 6, v 7 a 12)
+				int aberto = -1;
+				int abertos = 0;
+				for (int u : new int[] {0, o.lu() - 1}) {
+					boolean livre = true;
+					for (int y = 1; y <= (guarita ? 2 : 6); y++) {
+						for (int v = guarita ? 1 : 7; v <= (guarita ? 1 : 12); v++) {
+							livre &= o.em(u, y, v) == Material.AR;
+						}
+					}
+					if (livre) {
+						aberto = u;
+						abertos++;
+					}
+				}
+				assertTrue(abertos > 0, "sem a porta: " + p);
+				if (abertos > 1) {
+					// os dois buracos do estrago da guarita bem no lugar da porta do outro lado: não dá para saber qual é a porta
+					ambiguas++;
+					continue;
+				}
+				double vMeio = guarita ? 1.5 : 10;
+				double[] face = c.mundo(aberto == 0 ? 0 : o.lu(), vMeio);
+				double[] fora = c.mundo(aberto == 0 ? -1 : o.lu() + 1, vMeio);
+				assertTrue(Math.hypot(fora[0] - eixo[0], fora[1] - eixo[1]) < Math.hypot(face[0] - eixo[0], face[1] - eixo[1]),
+						(guarita ? "a porta da guarita" : "o portão da oficina") + " dá para a cerca: " + p.arranjo() + " " + p);
+				(guarita ? guaritas : oficinas)[e]++;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as portas para dentro: %d guaritas e %d oficinas das direitas, %d e %d das espelhadas (%d guaritas com os"
+				+ " dois lados furados, de fora)%n", guaritas[0], oficinas[0], guaritas[1], oficinas[1], ambiguas);
+		assertTrue(guaritas[0] > 0 && guaritas[1] > 0 && oficinas[0] > 0 && oficinas[1] > 0, "faltou a direita ou a espelhada");
+		assertTrue(ambiguas * 10 <= guaritas[0] + guaritas[1], "guaritas furadas demais para a conta");
+	}
+
 	@Test
 	void oArranjoVariaDeUmaMinaParaOutra() {
 		List<PlantaDaMineradora> l = todas();

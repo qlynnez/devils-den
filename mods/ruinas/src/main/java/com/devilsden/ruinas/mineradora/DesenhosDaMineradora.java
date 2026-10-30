@@ -46,12 +46,16 @@ public final class DesenhosDaMineradora {
 		}
 	}
 
-	/** A GUARITA da portaria (3 × 3): o reboco, a porta para a pista (u = 0), a janela de vidro para a frente e o teto de laje. */
-	static Obra.Pronta guarita(long semente, double estado) {
+	/**
+	 * A GUARITA da portaria (3 × 3): o reboco, a porta para a pista (u = 0; na planta ESPELHADA, u = 2: a Colocada só gira, e a guarita
+	 * espelhada fica do outro lado da pista; o conserto do arranjo, 30/10/2026), a janela de vidro para a frente e o teto de laje.
+	 */
+	static Obra.Pronta guarita(long semente, double estado, boolean espelhada) {
 		Obra o = new Obra(3, 5, 3, semente ^ 0x61A7L);
 		casinha(o, 3, estado, Material.REBOCO, Material.REBOCO_RACHADO);
-		o.por(0, 1, 1, Material.AR);
-		o.por(0, 2, 1, Material.AR);
+		int porta = espelhada ? o.lu - 1 : 0;
+		o.por(porta, 1, 1, Material.AR);
+		o.por(porta, 2, 1, Material.AR);
 		o.por(1, 2, 0, o.dado(1, 2, 0, 3) < 0.5 ? Material.VIDRO_QUEBRADO : Material.VIDRO, 0);
 		if (estado >= 0.4) {
 			teto(o, 4, estado, Material.LAJE_CONCRETO, 0.35);
@@ -60,14 +64,18 @@ public final class DesenhosDaMineradora {
 		return o.compactar();
 	}
 
-	/** A CANCELA DE TUBO da portaria: o mourão no lado de fora da pista e a barra atravessando na altura 1; no estrago, só o toco. */
-	static Obra.Pronta cancela(long semente, double estado) {
+	/**
+	 * A CANCELA DE TUBO da portaria: o mourão no lado de fora da pista (o da guarita: u = 8; na planta ESPELHADA, u = 0) e a barra atravessando
+	 * na altura 1; no estrago, só o toco junto do mourão.
+	 */
+	static Obra.Pronta cancela(long semente, double estado, boolean espelhada) {
 		Obra o = new Obra(9, 2, 1, semente ^ 0xCA2DL);
-		int mourao = 8;
+		int mourao = espelhada ? 0 : 8;
 		o.por(mourao, 1, 0, Material.TUBO, 1);
 		int ate = o.dado(0, 0, 0, 4) < (1 - estado) * 0.6 ? 6 : 0;
-		for (int x = ate; x < mourao; x++) {
-			o.por(x, 1, 0, Material.TUBO, 0);
+		for (int k = ate; k < 8; k++) {
+			// k conta da ponta solta (0) para o mourão (7); o toco (k de 6 a 7) fica junto dele
+			o.por(espelhada ? 8 - k : k, 1, 0, Material.TUBO, 0);
 		}
 		o.suporte();
 		return o.compactar();
@@ -278,7 +286,7 @@ public final class DesenhosDaMineradora {
 	 * de +u (o pátio), a ponte rolante (a viga atravessando no alto, o moitão na corrente) e o telhado de chapa, sem pedaços pelo estrago
 	 * ("a oficina sem o telhado"). Por dentro vazia (o pneu gigante e as bancadas são da decoração, nas ondas 3 e 4; o caminhão é do Carros).
 	 */
-	static Obra.Pronta oficina(long semente, double estado) {
+	static Obra.Pronta oficina(long semente, double estado, boolean espelhada) {
 		Obra o = new Obra(12, 10, 20, semente ^ 0x0F1CL);
 		int alto = 8;
 		o.caixa(0, 0, 0, o.lu - 1, 0, o.lv - 1, Material.CONCRETO);
@@ -297,18 +305,20 @@ public final class DesenhosDaMineradora {
 				}
 			}
 		}
-		// o portão aberto no lado de +u (6 de largura, 6 de alto)
+		// o portão aberto no lado de +u (6 de largura, 6 de alto); na planta ESPELHADA, no de −u (o pátio fica do outro lado: a Colocada só gira)
+		int portao = espelhada ? 0 : o.lu - 1;
 		for (int v = 7; v <= 12; v++) {
 			for (int y = 1; y <= 6; y++) {
-				o.por(o.lu - 1, y, v, Material.AR);
+				o.por(portao, y, v, Material.AR);
 			}
 		}
 		// a ponte rolante: a viga de lado a lado no alto, no meio, e o moitão pendurado
 		for (int u = 1; u < o.lu - 1; u++) {
 			o.por(u, alto, 10, Material.VIGA, 0);
 		}
-		o.por(5, alto - 1, 10, Material.CORRENTE, 1);
-		o.por(5, alto - 2, 10, Material.CORRENTE, 1);
+		int moitao = espelhada ? o.lu - 1 - 5 : 5;
+		o.por(moitao, alto - 1, 10, Material.CORRENTE, 1);
+		o.por(moitao, alto - 2, 10, Material.CORRENTE, 1);
 		// o telhado de chapa com os buracos (a oficina mais estragada fica quase sem ele)
 		teto(o, alto + 1, estado, Material.CHAPA, 1.1);
 		o.suporte();

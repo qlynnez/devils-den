@@ -44,14 +44,21 @@ arranjo. Agora, pela semente da mina (o canal 2129, `C_ARRANJO`, um sorteio para
 - **o GIRO da cava:** a rampa desce ao longo da parede da FRENTE da cava (do canto da boca para o outro lado), e não da do lado; a boca fica
   no mesmo canto e a estrada de mina chega nela como antes; as bancadas que cabem contam o comprimento ao longo da rampa (a grande girada
   pode ficar com 3 em vez de 4); o desabado foge da parede da frente, e o marco do minério na face da rampa fica depois do fim dela.
+- **As obras espelham com a planta** (a revisão do arranjo, 30/10/2026): a `Colocada` só gira, e na espelhada a guarita e a oficina iam
+  para o lugar espelhado com o desenho de antes (a porta da guarita e o portão da oficina davam para a cerca; o mourão da cancela, do lado
+  oposto ao da guarita). A guarita, a cancela e a oficina saem espelhadas (`DesenhosDaMineradora`, com o `espelhada`): a porta para a pista,
+  o mourão do lado da guarita, o portão para o pátio (o `PlantaDaMineradoraTest.aPortaDaGuaritaEOPortaoDaOficinaDaoParaDentro`, no
+  mundo, nas 76 guaritas e 17 oficinas). O britador, o silo e o escritório ficam como são (o que não é simétrico neles é só a cara).
 - Com o lado da rampa de antes (`C_RAMPA`), são 16 arranjos; nas 76 minas dos mundos de teste saem 15 (espelhadas 33, trocadas 46, giradas
   42). O `/dd mineradora ir` e o `contar` dizem o arranjo (`PlantaDaMineradora.arranjo()`), e a assinatura da `Mina` (o medidor) também.
 - **Quem lê as posições:** os caminhões (o `NaMineradora` do mod Carros) vêm do `lugaresDoCaminhao`, que já sai no mundo: seguem o arranjo
   sem mudar nada lá (o `NaMineradoraTest` passa); a carga da gôndola é só a arte do bloco (não lê a mina).
 - **A digital e a prova do limite** (o `PlantaDaMineradoraTest`): a digital das minas do mundo 11 (coluna a coluna do núcleo, as obras, as
   correias, os cavaletes, os caminhões e os marcos) era `0x3AE1D0BAD56F236D` em 38 minas e 937.632 colunas (o código de 18/10/2026) e passou a
-  `0xEE6A0C9F8C5FB70C`, de propósito; na regra de antes (`RegraDoArranjo.naRegraDeAntes`), as plantas feitas de novo dão a de antes, exata
-  (só o arranjo mudou). O sítio não muda (o `MineradorasTest` passa igual), e as outras digitais do build ficam iguais.
+  `0xEE6A0C9F8C5FB70C`, de propósito, e a `0x8BD07C2EB8FDD62D` com as obras espelhadas (30/10/2026); na regra de antes
+  (`RegraDoArranjo.naRegraDeAntes`), as plantas feitas de novo dão a de antes, exata (só o arranjo mudou). O sítio não muda (o
+  `MineradorasTest` passa igual), e as outras digitais do build ficam iguais. Dentro da regra de antes, o `MineradorasDoMundo` não lê nem
+  guarda a planta (a de antes guardada valia para o teste que viesse depois).
 
 ### A planta (`PlantaDaMineradora`, numa caixa local u ao longo da frente e v para dentro, girada para o mundo)
 - **O tamanho:** a pequena de 120 a 132 × 164 a 176; a grande de 168 a 188 × 236 a 264.

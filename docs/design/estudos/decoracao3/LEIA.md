@@ -54,6 +54,15 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   longe da caçamba 0,455: [[../../../arquitetura/08-cidades-e-estradas]]). ⚠ Achado para o dono decidir: o saguão do internacional perde o
   teto em 5 dos 8 internacionais a até 32.000 (o alto cortado pelo estrago de sempre) e fica sem o check-in (a decoração só mobília o cômodo
   com teto); o roteiro do conserto vai ao terminal regional que tem tudo.
+- **As fotos do conserto (25/10/2026, do integrador) e o conserto do metrô (30/10/2026, feito):** o aeroporto por dentro, a esteira, o carro
+  partido e as minas variando apareceram; o metrô saiu VAZIO nas fotos de 3 blocos. O save confirmou: nenhum miúdo de chão no metrô, só os
+  relógios de parede. A plataforma de 37 das 42 estações é a laje de baixo (meia-laje), e o miúdo pedia a face firme; a via dava o y do ar.
+  Agora a meia-laje leva a camada fina (a regra da calçada) e a via, nada; provado no plano de cada chunk
+  ([[../../../arquitetura/05-ferramentas-de-teste]], "O metrô vazio nas fotos"). Na revisão do arranjo da mina, a porta da guarita e o
+  portão da oficina da mina espelhada davam para a cerca: consertado (a digital das minas → `0x8BD07C2EB8FDD62D`). ⚑ As fotos do metrô
+  pedem o save teste_d3_conserto apagado (os chunks velhos não mudam). ⚠ Para o dono: na meia-laje, o miúdo é a camada fina (o lixo, a
+  papelada, a caixa); a latinha, a PET, os jornais e as revistas de verdade só no mezanino e nas plataformas de piso inteiro, até os
+  `_NA_LAJE` deles.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:

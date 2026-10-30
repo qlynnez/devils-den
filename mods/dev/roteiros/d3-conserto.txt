@@ -27,6 +27,10 @@
 # - A MINA GRANDE: de longe, de cima e a oficina; e AS QUATRO MINAS DE CIMA, cada uma com um ARRANJO (o pedido do dono): a britagem (o
 #   britador, as correias e as pilhas) do mesmo lado do estacionamento ou do outro, a rampa da cava na parede do lado ou na da frente (a
 #   cava girada), a rampa à esquerda ou à direita. O chat e o log de cada "/dd mineradora ir" dizem o arranjo.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false" (na 1ª rodada de 25/10/2026, as fotos de cima das minas,
+# a 170 e 200 blocos, saíram tapadas pelas nuvens). O metrô de cima, na diagonal (3 blocos e 3 de altura): os miúdos são baixos.
+# O metrô (o conserto de 30/10/2026): na 1ª rodada a plataforma saiu vazia (a laje de meia altura não segurava o miúdo); agora a camada
+# fina (o lixo, a papelada, a caixa) na plataforma de meia-laje. O mundo velho não muda: apagar o save teste_d3_conserto antes de rodar.
 # Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
 mundo teste_d3_conserto 20261003
 comando gamerule doDaylightCycle false
@@ -43,14 +47,18 @@ comando dd decoracao_fora contar 600
 sincronizar 6000
 comando gamemode spectator
 comando effect give @s minecraft:night_vision 999999 0 true
-comando dd decoracao_fora ir metro 0 frente 3 1
+comando dd decoracao_fora ir metro 0 diagonal 3 3
 sincronizar 6000
 esperar 400
 foto d3x_metro_0
-comando dd decoracao_fora ir metro 4 diagonal 5 2
+comando dd decoracao_fora ir metro 4 diagonal 3 3
 sincronizar 3000
 esperar 300
 foto d3x_metro_4
+comando dd decoracao_fora ir metro 9 diagonal 4 3
+sincronizar 3000
+esperar 300
+foto d3x_metro_9
 comando effect clear @s minecraft:night_vision
 comando gamemode creative
 # ------------------------------------------------------------------- 2. o aeroporto por dentro: o terminal regional (3343, -31416)
@@ -117,7 +125,7 @@ comando dd mineradora ir grande 0 diagonal 160 75
 sincronizar 45000
 esperar 600
 foto d3x_grande_3_4
-comando dd mineradora ir grande 0 cima 0 200
+comando dd mineradora ir grande 0 cima 0 160
 sincronizar 30000
 esperar 400
 foto d3x_grande_cima

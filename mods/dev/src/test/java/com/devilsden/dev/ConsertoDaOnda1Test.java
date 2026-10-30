@@ -33,6 +33,7 @@ import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.PrediosDoAeroporto;
 import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.estrada.PlanoDoMetro;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.SementeDoJogo;
 import com.devilsden.ruinas.mineradora.MineradorasDoMundo;
@@ -149,6 +150,41 @@ class ConsertoDaOnda1Test {
 		t.append(String.format(Locale.ROOT, "%n  5. o metrô da metrópole (%d, %d), raio %d: de (%d, %d), a caixa de antes acha 0 miúdos; a de agora, %d (o mais perto a %.0f)",
 				PX, PZ, cidade.metropole().raio(), fx, PZ, agora.size(), agora.get(0).distancia()));
 		System.out.println("[medida] as causas das 5 falhas, na semente " + SEMENTE + ":" + t);
+	}
+
+	// ====================================================================================================== o metrô das fotos
+	/**
+	 * O METRÔ DAS FOTOS (o conserto do metrô, 30/10/2026): no d3-conserto do integrador, as fotos do metrô (de 3 blocos) não mostraram nenhum
+	 * miúdo, e o save (teste_d3_conserto) não tinha nenhum miúdo de chão nas 106 seções do metrô, só 4 relógios de parede: as duas estações
+	 * vistas têm o piso em meio bloco (a laje de calçada de baixo em y 55 e 58) e o miúdo pedia a face firme embaixo; o da via ficava no ar
+	 * (a base 10 dava o y do ar de cima do lastro). Agora cada miúdo de chão a até 64 blocos do ponto das fotos assenta no plano do chunk dele
+	 * (InterioresDoMetro.assentaNoPlano: o que o ObrasDoMetro constrói), e nenhum é da via; a lista dos 10 mais perto são os índices do roteiro.
+	 */
+	@Test
+	void oMetroDasFotosAssenta() {
+		PlantaDaMetropole cidade = mundo.plantaDaMetropole(IrNaCidade.metropolesNoRaio(mundo, PX, PZ, 10, 0).get(0));
+		List<IrNaDecoracaoDeFora.Achado> l = IrNaDecoracaoDeFora.noMetro(null, mundo, PX, PZ, 4000);
+		int perto = 0;
+		int finas = 0;
+		StringBuilder t = new StringBuilder();
+		for (int i = 0; i < l.size(); i++) {
+			Interiores.Movel m = l.get(i).m();
+			if (i < 10) {
+				t.append(String.format(Locale.ROOT, "%n  %d. %s em (%d, %d, %d)", i, l.get(i).texto(), m.x(), m.y(), m.z()));
+			}
+			if (m.mobilia().naParede() || Math.hypot(m.x() - PX, m.z() - PZ) > 64) {
+				continue;
+			}
+			perto++;
+			if (m.mobilia().naLaje()) {
+				finas++;
+			}
+			assertTrue(InterioresDoMetro.assentaNoPlano(m, PlanoDoMetro.doChunk(cidade.metro(), m.x() & ~15, m.z() & ~15)), "não assenta no plano: " + m);
+		}
+		System.out.println("[medida] o metrô das fotos: " + l.size() + " miúdos na cidade; " + perto + " de chão a até 64 do ponto das fotos, todos"
+				+ " assentados (" + finas + " na camada fina da meia-laje); os 10 mais perto:" + t);
+		assertTrue(perto > 0 && finas > 0, "o metrô das fotos sem miúdo de chão perto, ou sem a camada fina");
+		assertTrue(l.size() >= 10, "o roteiro pede o metrô 9");
 	}
 
 	// ====================================================================================================== 2. o check-in

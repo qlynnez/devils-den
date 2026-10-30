@@ -176,6 +176,7 @@ class PainelDeAnuncioTest {
 	void aBase10ConfereComOPlano() {
 		Map<PlantaDoMetro.Chao, Integer> conta = new TreeMap<>();
 		int paredes = 0;
+		Map<Material, Integer> lastros = new TreeMap<>();
 		for (PlantaDoMetro m : metros(4)) {
 			for (Estacao e : m.estacoes()) {
 				int[] b = caixa(m, e);
@@ -186,13 +187,25 @@ class PainelDeAnuncioTest {
 				}
 				for (PlantaDoMetro.ChaoDoMetro c : m.chaoEm(b[0], b[1], b[2], b[3])) {
 					conta.merge(c.chao(), 1, Integer::sum);
-					if (c.chao() == PlantaDoMetro.Chao.LASTRO || c.chao() == PlantaDoMetro.Chao.PATAMAR || c.chao() == PlantaDoMetro.Chao.PASSAGEM) {
+					if (c.chao() == PlantaDoMetro.Chao.PATAMAR || c.chao() == PlantaDoMetro.Chao.PASSAGEM) {
 						continue;
 					}
 					Coluna col = porXZ.get(((long) c.x() << 32) ^ (c.z() & 0xFFFFFFFFL));
 					assertTrue(col != null, "o chão fora do plano: " + c);
 					Material piso = material(col, c.y());
 					Material emCima = material(col, c.y() + 1);
+					if (c.chao() == PlantaDoMetro.Chao.LASTRO) {
+						// o conserto do metrô (30/10/2026): o y do lastro é o bloco do topo dele (dava o do ar de cima, um acima)
+						lastros.merge(piso == null ? Material.AR : piso, 1, Integer::sum);
+						assertTrue(piso == Material.LASTRO || piso == Material.LASTRO_INCLINADO || piso == Material.TRILHO, () -> "o lastro fora do lastro: " + c
+								+ " (" + piso + "; a cota " + m.estacoes().get(c.estacao()).cota() + ", " + m.linhas().get(c.linha()).classe() + ", o lado "
+								+ m.linhas().get(c.linha()).lado(c.x(), c.z()) + "; " + col.faixas().stream().filter(f -> f.y1() >= c.y() - 2 && f.y0() <= c.y() + 2)
+										.map(f -> f.y0() + "-" + f.y1() + ":" + f.material() + "/" + f.v()).toList() + ")");
+						assertTrue(emCima != Material.LASTRO && emCima != Material.LASTRO_INCLINADO && emCima != Material.TRILHO, "lastro em cima do lastro: "
+								+ c + " (" + emCima + ")");
+						assertFalse(m.naLaje(c), "o lastro na laje: " + c);
+						continue;
+					}
 					assertTrue(piso != null && piso != Material.AR, "o piso não é firme: " + c + " (" + piso + ")");
 					assertTrue(emCima == null || emCima == Material.AR, "o chão tem algo em cima: " + c + " (" + emCima + ")");
 					double pl = m.estacoes().get(c.estacao()).plataforma();
@@ -209,7 +222,8 @@ class PainelDeAnuncioTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a base 10 em 4 metrópoles: %s; %d células de parede livres%n", conta, paredes);
+		System.out.printf(Locale.ROOT, "[medida] a base 10 em 4 metrópoles: %s; %d células de parede livres; o bloco do lastro: %s%n", conta, paredes,
+				lastros);
 		assertTrue(conta.getOrDefault(PlantaDoMetro.Chao.LASTRO, 0) > 0 && conta.getOrDefault(PlantaDoMetro.Chao.PATAMAR, 0) > 0);
 		assertTrue(conta.getOrDefault(PlantaDoMetro.Chao.PLATAFORMA, 0) + conta.getOrDefault(PlantaDoMetro.Chao.ILHA, 0) > 0);
 		assertTrue(paredes > 0);

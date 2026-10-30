@@ -252,6 +252,11 @@ public final class MineradorasDoMundo {
 	}
 
 	private PlantaDaMineradora planta(Sitio s) {
+		if (RegraDoArranjo.antes()) {
+			// a regra de antes (só as provas) nunca lê nem guarda: a guardada é a de hoje, e a de antes guardada valeria para quem viesse depois
+			// (a ordem dos testes; a revisão do arranjo, 30/10/2026)
+			return this.nova(s);
+		}
 		long chave = s.cidade().semente();
 		Optional<PlantaDaMineradora> guardada = this.plantas.get(chave);
 		if (guardada != null) {

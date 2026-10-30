@@ -155,7 +155,7 @@ dizia "só há 0", a câmera ficava parada e a foto saía do lugar errado; a "es
 | a esteira (d3-cidade, `/dd cidade ir esteira`) | a busca ia pelas metrópoles do `Rodovias.metropolesPerto`, que só vê as 9 células de vila (de 2.048) em volta do meio da caixa (a conta da caixa de um chunk): a de 16.000 viu 2 metrópoles, nenhuma com aeroporto. A esteira nasce em todo terminal (a 1R está certa) | pelos aeroportos da caixa (`aeroportos().perto`), a até 24.000 |
 | o carro partido (d3-veiculos, `/dd veiculos ir metade`) | raro de propósito (λ ≈ 0,15 por 10 km): nenhum a até 4.000 da metrópole; o mais perto, a 7.071; 6 na caixa de 16.000 | as buscas de 4.000, 8.000 e 16.000 (`IrNosVeiculos.buscas`; a de 16.000 leva ~8 s na conta) |
 | a mina grande (d3-mineradora, `/dd mineradora ir grande`) | nenhuma a até 16.000 (na caixa de 32.000, 16 minas e 3 grandes: ~1 grande a cada 1.300 km²); a mais perto, a da metrópole (-14288, 16397), a 24.245 | as buscas de 4.000, 16.000 e 32.000 (`IrNaMineradora.BUSCAS`; a de 32.000 leva ~10 s na conta e bem mais no jogo, que mede o chão de verdade: o roteiro vai antes para perto da mina) |
-| o metrô (d3-fora, `/dd decoracao_fora ir metro` e o `contar`) | os miúdos vinham da caixa de 512 em volta de QUEM CHAMA, e não da do metrô: o d3-fora chamou longe das cidades (e o contar, no ponto de nascer), e achou "o metrô {}". A decoração de fora do metrô existe (a 1F está certa) | a caixa da cidade inteira (o círculo e 32), e as metrópoles pelas células em volta (`IrNaCidade.metropolesNoRaio`, também no painel, no mapa e no número do `/dd cidade ir`): o metrô da metrópole das rodadas tem 139 miúdos |
+| o metrô (d3-fora, `/dd decoracao_fora ir metro` e o `contar`) | os miúdos vinham da caixa de 512 em volta de QUEM CHAMA, e não da do metrô: o d3-fora chamou longe das cidades (e o contar, no ponto de nascer), e achou "o metrô {}". A decoração de fora do metrô existe (a 1F está certa) | a caixa da cidade inteira (o círculo e 32), e as metrópoles pelas células em volta (`IrNaCidade.metropolesNoRaio`, também no painel, no mapa e no número do `/dd cidade ir`): o metrô da metrópole das rodadas tem 139 miúdos (107 desde o conserto do metrô, 30/10/2026: a via ficou sem) |
 
 **Achado no caminho (para o dono decidir):** o check-in só entra no saguão que é cômodo, e o cômodo pede teto (o `Comodos`, a até 12 blocos).
 O saguão do internacional (o de 3 andares) perdeu o teto em 5 dos 8 terminais internacionais a até 32.000 (o alto cortado pelo estrago do
@@ -164,14 +164,50 @@ balcão nenhum (o `ConsertoDaOnda1Test.oCheckInSoNoSaguaoComTeto`; dos 6 regiona
 (3343, -31416), o único a até 32.000 com o check-in, o carrinho de bebê no saguão e a TV na espera.
 
 **O roteiro d3-conserto** (o `ConsertoDaOnda1Test.oRoteiroAchaCadaAlvo` o segue passo a passo, de onde a câmera está em cada passo, e falha
-se um comando não acha): o metrô, a partir do meio da metrópole (-2720, -4573): o lixo espalhado na plataforma (-2718, y 52, -4573), a 3
-blocos, e o jornal enrolado (-2716, y 53, -4581); o aeroporto, do `dd ir 3357 -31366`: todos os `decoracao ir` (o saguão de 1.018 células, o
+se um comando não acha): o metrô, a partir do meio da metrópole (-2720, -4573), de cima na diagonal (3 blocos e 3 de altura), os miúdos
+0, 4 e 9: desde o conserto do metrô (30/10/2026, a seção abaixo), a camada fina na plataforma de meia-laje, em (-2714, -4572), (-2716,
+-4581) e (-2715, -4564) (o y da conta é o do relevo do teste; no jogo, o da estação de verdade); o aeroporto, do `dd ir 3357 -31366`: todos os `decoracao ir` (o saguão de 1.018 células, o
 check-in, os assentos, o carrinho, a espera de 686 e a de 486 com a TV, a restituição de 428) e a esteira (3352, -31365) no MESMO terminal
 (3343, -31416)-(3371, -31317), de dentro dele; o carro partido, do `dd ir -3800 2400`: a metade dianteira em (-3864, 2405), a 64 blocos; a
 mina grande, do meio dela (-13618, 17084): o marco a 1 bloco e a oficina a 122; as três pequenas, do meio de cada uma, a até 1 bloco: a da
 metrópole (-2860, 14275), a de (2348, 8635) e a de (14485, -20578). As quatro de cima têm arranjos diferentes (espelhada e trocada; espelhada
 no lugar; espelhada, trocada e girada; direita, no lugar e girada). 20 fotos, 8,3 min de esperas (o orçamento, 12), 7 lugares longe. As
-minas dependem do chão de verdade (o sítio mede o desnível): no jogo, o "ir" acha a mina que o chão deixou, da mesma cidade.
+minas dependem do chão de verdade (o sítio mede o desnível): no jogo, o "ir" acha a mina que o chão deixou, da mesma cidade. A mina grande
+de cima vai a 160 blocos (a 200, a neblina tapava), e as nuvens ficam desligadas no cliente de teste (`renderClouds:"false"` no
+`run/options.txt`: na 1ª rodada, as fotos de cima saíram tapadas por elas).
+
+### O metrô vazio nas fotos (30/10/2026): o miúdo sem chão, e a revisão do arranjo da mina
+O integrador rodou o d3-conserto num mundo novo (teste_d3_conserto, a semente 20261003): o `contar` achava 139 miúdos no metrô e o `ir`
+apontava cada um, mas as fotos de 3 blocos mostravam a plataforma VAZIA. O conserto de 25/10/2026 dera "a 1F está certa" só pela conta.
+O save, lido bloco a bloco (um leitor de região em Python, no rascunho da sessão): nenhum miúdo de chão nas 106 seções do metrô a até ~190
+blocos, só 4 relógios de parede. As duas causas:
+- **A plataforma de meia-laje:** a estação de cota inteira tem a plataforma 1,5 acima do lastro, em meio bloco: a laje de calçada DE BAIXO
+  (y 55 e 58 nas duas estações vistas). O `Mobiliar.cabe` pede a face firme embaixo, e a laje de baixo não tem: o miúdo nunca entrava. Na
+  amostra das 4 metrópoles do `InterioresDoMetroTest`, 37 das 42 estações são de meia-laje. A base 10 avisava (`PlantaDoMetro.naLaje`), e a
+  1F não usava. O conserto: na célula de meia-laje, o miúdo vira a CAMADA FINA desenhada meio bloco abaixo (`LixoNasRuas.naLaje`, a regra da
+  calçada de meia-laje: o lixo, a papelada e a caixa; os `_NA_LAJE` da latinha, da PET, dos jornais e das revistas seguem reservados),
+  conferida no mundo pela laje de baixo (`Mobiliar.cabeNaLaje`, o mesmo teste da calçada).
+- **A via:** a base 10 dava ao lastro o y do AR de cima dele (o Y do `PlanoDoMetro`), e o miúdo ficava um bloco no ar; nem no bloco certo
+  ele assenta (a beira do lastro inclinado fica 2 px abaixo do bloco, e o dono tem os trilhos e os dormentes por cima). A via fica sem
+  miúdo (`InterioresDoMetro.NA_VIA` 0, era 0,02); a base 10 dá agora o bloco do topo do lastro, sem os pilares do meio da rasa.
+
+A prova, sem o jogo: `InterioresDoMetro.assentaNoPlano` confere o miúdo no plano do chunk dele (`PlanoDoMetro.doChunk`, o que o
+`ObrasDoMetro` constrói antes da decoração): o ar onde ele fica e, embaixo, a face cheia ou a laje de baixo. O
+`InterioresDoMetroTest.cadaMiudoAssentaNoPlanoDoChunk`: os 609 miúdos de chão das 4 metrópoles assentam (345 de bloco inteiro, 264 na
+camada fina); antes, só 345 dos 609 (e a via, nenhum). O `ConsertoDaOnda1Test.oMetroDasFotosAssenta`: o metrô da metrópole das fotos tem
+107 miúdos; os 17 de chão a até 64 do ponto das fotos assentam, todos na camada fina. O `PainelDeAnuncioTest.aBase10ConfereComOPlano`
+confere também o lastro (o bloco dele é o lastro inclinado ou o dono, e nada de lastro em cima). ⚑ O mundo teste_d3_conserto já tem os
+chunks do metrô: as fotos novas pedem o save apagado (o "mundo" do roteiro abre o que existe).
+
+**A revisão do arranjo da mina** (o espelho, a troca e o giro de 25/10/2026, [[20-a-mineradora]]): o determinismo (os três pela semente
+da mina, no canal 2129), a prova do limite (na regra de antes, a digital de antes exata; nenhuma outra digital do build mudou), os
+caminhões (os lugares pela conta espelhada, o Carros sem mudar) e as correias conferem. O defeito: a `Colocada` só gira, e na mina
+ESPELHADA a guarita e a oficina iam para o lugar espelhado com o desenho de antes: a porta da guarita dava para a cerca, e não para a
+pista, o portão da oficina também (e não para o pátio), e o mourão da cancela ficava do lado oposto ao da guarita. Os três desenhos
+espelham com a planta (`DesenhosDaMineradora.guarita`, `cancela` e `oficina`, com o `espelhada`); o
+`PlantaDaMineradoraTest.aPortaDaGuaritaEOPortaoDaOficinaDaoParaDentro` confere, no mundo, as 76 guaritas e as 17 oficinas (com o desenho
+de antes, falha na primeira espelhada). A digital das minas `0xEE6A0C9F8C5FB70C` → `0x8BD07C2EB8FDD62D`; na regra de antes, a de antes
+exata. E a regra de antes não lê nem guarda a planta do `MineradorasDoMundo` (a guardada valia para o teste que viesse depois).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

@@ -289,8 +289,11 @@ resposta 1); a garrafa escura com a onda branca no fundo vermelho pode ficar, se
   peças novas, coluna a coluna.
 - **Para os outros mods** (a BASE 10: o `chaoEm()` e o `paredesEm()` da PlantaDoMetro, a conta pura): o chão da plataforma da rasa, da
   ilha da funda, do mezanino, dos patamares dos acessos, da passagem pela parede e do lastro da caixa, sem as células ocupadas (os
-  bancos, as escadas e as aberturas, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída, o orelhão);
-  o `naLaje()` diz o chão de meio bloco. As paredes de azulejo livres (sem as peças da parte 3, sem os acessos e a baldeação), com o rumo
+  bancos, as escadas e as aberturas, as catracas, a bilheteria, a laje de entulho, a luminária que pode cair, a ponta caída, o orelhão,
+  e no lastro os pilares do meio da rasa); o `naLaje()` diz o chão de meio bloco. O y é o bloco do piso; no lastro, o bloco do topo dele
+  (o lastro inclinado da beira ou o dono dos trilhos: nenhum tem a face de cima cheia). Até o conserto do metrô (30/10/2026), o lastro dava o
+  y do ar de cima dele (o Y do `PlanoDoMetro`) e as colunas dos pilares (`PlanoDoMetro.pilarDoMeio`); a decoração (a 1F) punha um miúdo ali,
+  no ar, e o `Mobiliar` o recusava ([[05-ferramentas-de-teste]], "O metrô vazio nas fotos"). As paredes de azulejo livres (sem as peças da parte 3, sem os acessos e a baldeação), com o rumo
   de quem olha e a altura livre. O `ocupadaNaParte3()` e o `itensDaParte3()` do PlanoDoMetro dizem o que a parte 3 pôs (a mesma conta).
 - **O /dd:** `/dd cidade ir painel|mapa|numero INDICE VISTA DIST ALT` (a até 6.000 blocos) e o `/dd cidade contar RAIO`. Desde o conserto
   da onda 1 (25/10/2026), as metrópoles da busca vêm pelas células em volta (`IrNaCidade.metropolesNoRaio`, só as de raio 465 ou mais), e não
@@ -422,8 +425,9 @@ que valem saem do `/dd metro contar` num mundo novo.
 - **A prova do limite** (6 metrópoles, as caixas das estações): 59.356 colunas, 2.884 com as peças novas; tirando-as, a coluna é a da
   regra de antes, faixa a faixa.
 - **A base 10** (4 metrópoles, as caixas das estações): plataforma 6.657 células, ilha 2.291, mezanino 8.761, passagem 428, lastro
-  13.819 (os patamares de cima ficam fora da caixa); cada chão firme e com ar em cima no plano, a laje de meio bloco certa; 2.114 células
-  de parede livres, com o azulejo atrás.
+  13.711 (sem os pilares do meio, desde 30/10/2026: eram 13.819; os patamares de cima ficam fora da caixa); cada chão firme e com ar em cima
+  no plano, a laje de meio bloco certa; o lastro no bloco do topo dele (9.459 no lastro inclinado, 4.252 no dono); 2.114 células de parede
+  livres, com o azulejo atrás.
 
 ### As prévias (PreviaDoMetroTest)
 Os cortes de través (a vala e a estação da rasa, o tubo e o mezanino da funda, a baldeação), os de ao longo (a plataforma,
