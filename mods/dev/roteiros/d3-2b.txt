@@ -8,7 +8,9 @@
 # rodada (o log saida_d3-2b.log, no doc 05), e a busca de lá acha o alvo a até 4.000. O CampanhaNasBuscasTest (dev) segue este roteiro
 # passo a passo na conta da semente e prova que cada "/dd campanha ir" acha uma coisa da cena a partir de onde a câmera está. Na 3ª
 # (teste_d3_2b_c): os ouriços do bloqueio vistos de cima (na 2ª, o teto de um veículo tapava a diagonal) e as vitrines sem o graveto solto
-# (o arbusto seco que perdia o chão quebrava e largava o item).
+# (o arbusto seco que perdia o chão quebrava e largava o item). Desde o conserto da revisão do integrador (30/10/2026; o roteiro
+# curto d3-2b-conserto): a queda de nariz também de lado, os ouriços de perto e de baixo, a queda com a rede do lado do pano e de cima, a
+# parabólica de frente (a diagonal de trás é a que olha para o prato).
 # Os lugares: 1. as duas vitrines, longe da cidade, com o ar em volta limpo: a dos fios em (-1200, -4660) (a base 7: /dd fios vitrine) e a
 # dos blocos em (-1200, -4560) (todas as formas: /dd campanha vitrine); 2. o posto e o bloqueio militar da metrópole das rodadas (o
 # mastro, o ninho com a rede, os ouriços da portaria, a rede e o gerador do bloqueio); 3. o posto da metrópole (-2385, -8151) (o mastro
@@ -42,7 +44,7 @@
 #   espinho de rocha, o com a rede caída ao lado; o rádio largado.
 # As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". A barraca por dentro: o espectador com a visão noturna.
 # Nada aceso, sem água, sem fogo, nenhuma letra; nada voando, nada enterrado, nada dentro de outra coisa.
-mundo teste_d3_2b_c 20261003
+mundo teste_d3_2b_e 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon
@@ -204,7 +206,7 @@ comando dd campanha ir sala_de_radio 0 diagonal 9 3
 sincronizar 2400
 esperar 100
 foto d3b_sala_de_radio
-comando dd campanha ir parabolica 0 diagonal 8 4
+comando dd campanha ir parabolica 0 diagonal_tras 8 4
 sincronizar 2400
 esperar 100
 foto d3b_parabolica
@@ -212,6 +214,10 @@ comando dd campanha ir queda 0 diagonal 14 5
 sincronizar 2400
 esperar 100
 foto d3b_queda_de_nariz
+comando dd campanha ir queda 0 lado 10 3
+sincronizar 2400
+esperar 100
+foto d3b_queda_de_nariz_lado
 comando dd campanha ir queda 0 cima 0 32
 sincronizar 2400
 esperar 100
@@ -236,7 +242,7 @@ foto d3b_rede_no_patio
 comando dd ir 4625 -4641 40 0 90
 sincronizar 2400
 esperar 400
-comando dd campanha ir ouricos 0 cima 0 14
+comando dd campanha ir ouricos 0 tras 5 1
 sincronizar 2400
 esperar 100
 foto d3b_bloqueio_ouricos
@@ -288,10 +294,14 @@ foto d3b_acampamento_desmontado
 comando dd ir -26825 7429 40 0 90
 sincronizar 2400
 esperar 400
-comando dd campanha ir queda_com_rede 0 diagonal 12 5
+comando dd campanha ir queda_com_rede 0 outro_lado 10 4
 sincronizar 2400
 esperar 100
 foto d3b_queda_com_rede
+comando dd campanha ir queda_com_rede 0 cima 0 18
+sincronizar 2400
+esperar 100
+foto d3b_queda_com_rede_cima
 # ------------------------------------------------------------------- 14. a barraca de comando inteira do posto da metrópole (-60136, -10260)
 comando dd ir -60320 -9593 40 0 90
 sincronizar 2400

@@ -92,7 +92,17 @@ class CampanhaNasBuscasTest {
 
 	@Test
 	void oRoteiroAchaCadaAlvo() throws IOException {
-		List<Passo> passos = Roteiro.ler(Files.readAllLines(Path.of("roteiros", "d3-2b.txt"), StandardCharsets.UTF_8));
+		seguir("d3-2b.txt", 20);
+	}
+
+	/** O roteiro curto do conserto da 2B (a revisão do integrador, 30/10/2026): a rocha, a parabólica, os ouriços e a rede. */
+	@Test
+	void oRoteiroDoConsertoAchaCadaAlvo() throws IOException {
+		seguir("d3-2b-conserto.txt", 10);
+	}
+
+	private static void seguir(String nome, int minimo) throws IOException {
+		List<Passo> passos = Roteiro.ler(Files.readAllLines(Path.of("roteiros", nome), StandardCharsets.UTF_8));
 		double px = 0;
 		double pz = 0;
 		int esperas = 0;
@@ -137,9 +147,9 @@ class CampanhaNasBuscasTest {
 				}
 			}
 		}
-		System.out.println(String.format(Locale.ROOT, "[medida] o roteiro d3-2b: %d buscas, %d fotos, %.1f min de esperas:%s", buscas, fotos.size(),
+		System.out.println(String.format(Locale.ROOT, "[medida] o roteiro %s: %d buscas, %d fotos, %.1f min de esperas:%s", nome, buscas, fotos.size(),
 				esperas / 20.0 / 60, t));
-		assertTrue(buscas >= 20, "poucas buscas: " + buscas);
+		assertTrue(buscas >= minimo, "poucas buscas: " + buscas);
 		assertFalse(fotos.isEmpty(), "nenhuma foto");
 		// as esperas cabem com folga na rodada (o executor fecha o jogo aos 20 min; o mundo novo e as buscas levam o resto)
 		assertTrue(esperas / 20.0 * 1000 < Roteiro.TEMPO_MAXIMO_MS * 0.6, "as esperas não cabem na rodada: " + esperas / 20.0 / 60 + " min");

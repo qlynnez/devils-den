@@ -39,7 +39,7 @@ class DigitaisMilitaresTest {
 	static final long ACAMPAMENTOS_DE_ANTES = 0xCCC76E41A9A4360BL;
 	static final long SACOS_DE_ANTES = 0x7D9FFDD38492E18DL;
 	/** As digitais com a frente 2B (30/10/2026). */
-	static final long DESENHOS_2B = 0xFCAA7D084603B33AL;
+	static final long DESENHOS_2B = 0x52C360851207243DL;
 	static final long ACAMPAMENTOS_2B = 0xEE5214D62E345597L;
 	static final long SACOS_2B = 0x63C76F2A6E8AC4A8L;
 	/** As peças novas da frente (as que o bloqueio de antes não tinha). */

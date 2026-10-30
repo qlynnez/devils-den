@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * das cidades, dos trilhos e de todo sítio de antes. O SÍTIO (no molde do QuedasDoMundo, pequeno): o ASSENTO do helicóptero no chão aplainado
  * (a mediana do chão cru, a volta em smoothstep), o SULCO de 10 a 18 blocos atrás dele (o fundo revirado, a terra jogada dos lados), o CHÃO
  * QUEIMADO debaixo e em manchas (o queimado estático: nada aceso), e o jeito: DE LADO no fim do sulco, CAPOTADO com os esquis para cima, DE
- * NARIZ contra um espinho de rocha (o espinho de pedra que o sítio põe) ou, perto do bloqueio da base, COM A REDE de camuflagem caída ao lado;
+ * NARIZ contra a rocha (o afloramento de pedra que o sítio põe) ou, perto do bloqueio da base, COM A REDE de camuflagem caída ao lado;
  * em 30%, o rádio de campanha largado perto (a tripulação saiu: ninguém à vista). O helicóptero é do mod Carros (Militares.montar no grau 2,
  * NaBase.daQueda), no ponto e no chão desta conta. É o NÍVEL 8 da ordem de leitura: lê todos os sítios de antes (as bases, os bloqueios, os
  * presídios, os aterros, a energia, as minas) e nenhum de antes a lê; a Terra não põe a cratera nem o espinho dela no sítio (o terreno
@@ -77,10 +77,6 @@ public final class QuedasDeHelicoptero {
 			return new double[] {t / (this.sulco + 3), l};
 		}
 
-		/** O meio do espinho de rocha do DE_NARIZ (na frente do nariz). */
-		int[] espinho() {
-			return new int[] {(int) Math.floor(this.x + 0.5 + this.dx * 5.5), (int) Math.floor(this.z + 0.5 + this.dz * 5.5)};
-		}
 	}
 
 	/** Os motivos das recusas dos candidatos (o teste e o /dd campanha contar). */
@@ -264,9 +260,10 @@ public final class QuedasDeHelicoptero {
 	}
 
 	// ================================================================================================ no chunk
-	/** As quedas neste chunk: o assento aplainado, o sulco, o chão queimado, o espinho, o rádio e a rede; diz se mexeu em algo. */
+	/** As quedas neste chunk: o assento aplainado, o sulco, o chão queimado, a rocha, o rádio e a rede; diz se mexeu em algo. */
 	public static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
-		List<Queda> perto = de(rodovias).perto(x0, z0, x0 + 15, z0 + 15, 0);
+		// a folga de 4: a rocha do de nariz passa da caixa do sítio na frente (30/10/2026); a coluna e os miúdos só mexem no que é deles
+		List<Queda> perto = de(rodovias).perto(x0, z0, x0 + 15, z0 + 15, 4);
 		if (perto.isEmpty()) {
 			return false;
 		}
@@ -342,25 +339,11 @@ public final class QuedasDeHelicoptero {
 		return true;
 	}
 
-	/** O espinho de rocha (o de nariz), o rádio largado perto e a rede caída (o perto do bloqueio), só nas colunas do chunk. */
+	/** A rocha (o de nariz), o rádio largado perto e a rede caída (o perto do bloqueio), só nas colunas do chunk. */
 	private static boolean miudos(WorldGenLevel level, BlockPos.MutableBlockPos pos, Queda q, int x0, int z0) {
 		boolean fez = false;
 		if (q.jeito() == Jeito.DE_NARIZ) {
-			int[] e = q.espinho();
-			for (int du = 0; du <= 1; du++) {
-				for (int dv = 0; dv <= 1; dv++) {
-					int x = e[0] + du;
-					int z = e[1] + dv;
-					if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15) {
-						continue;
-					}
-					int alto = du == 0 && dv == 0 ? 6 : 2 + (int) (dado(q, x, z, 4) * 3);
-					for (int y = 1; y <= alto; y++) {
-						level.setBlock(pos.set(x, q.y() + y, z), (y > 3 ? Blocks.ANDESITE : Blocks.STONE).defaultBlockState(), 2);
-					}
-					fez = true;
-				}
-			}
+			fez |= rocha(level, pos, q, x0, z0);
 		}
 		SplittableRandom r = new SplittableRandom(q.semente() ^ 0x2B0B_0001L);
 		if (q.radio()) {
@@ -370,12 +353,86 @@ public final class QuedasDeHelicoptero {
 			fez |= porNoChao(level, pos, x, z, x0, z0, Material.RADIO_DE_CAMPANHA, r.nextInt(4), Campanha.formaDoRadio(r));
 		}
 		if (q.jeito() == Jeito.COM_REDE) {
+			// a rede caída ao lado (30/10/2026, a revisão do integrador: as 4 trouxas de antes, baixas e da cor do chão, não apareciam na foto):
+			// o pano estendido no chão de través do helicóptero, de 3 a 5 do eixo e 3 para cada lado ao longo dele, a borda comida, uma ou
+			// outra trouxa; o lado e a cor pela semente
 			int cor = r.nextBoolean() ? 1 : 0;
-			double a = r.nextDouble() * Math.PI * 2;
-			for (int k = 0; k < 4; k++) {
-				int x = (int) Math.floor(q.x() + 0.5 + Math.cos(a) * (4.5 + k * 0.4) + (k % 2));
-				int z = (int) Math.floor(q.z() + 0.5 + Math.sin(a) * (4.5 + k * 0.4) + (k / 2));
-				fez |= porNoChao(level, pos, x, z, x0, z0, Material.REDE, r.nextInt(4), Material.rede(cor, 3));
+			double lado = r.nextBoolean() ? 1 : -1;
+			for (int ao = -3; ao <= 3; ao++) {
+				for (int at = 3; at <= 5; at++) {
+					double borda = Math.abs(ao) / 3.5 + (at - 3) / 3.0;
+					boolean tem = r.nextDouble() < 0.97 - 0.4 * borda;
+					int jeito = r.nextDouble() < 0.2 ? 3 : 0;
+					int rumo = r.nextInt(4);
+					if (!tem) {
+						continue;
+					}
+					double px = q.x() + 0.5 + q.dx() * ao - q.dz() * at * lado;
+					double pz = q.z() + 0.5 + q.dz() * ao + q.dx() * at * lado;
+					fez |= porNoChao(level, pos, (int) Math.floor(px), (int) Math.floor(pz), x0, z0, Material.REDE, rumo, Material.rede(cor, jeito));
+				}
+			}
+		}
+		return fez;
+	}
+
+	/**
+	 * A ROCHA do de nariz (30/10/2026, a revisão do integrador: a coluna lisa de 2 × 2 parecia um pilar de concreto): o afloramento natural
+	 * na frente do nariz, a face de cá a ~5,8 do meio do assento (onde o nariz encosta). A base larga e irregular (de 4 a 6 de diâmetro, a
+	 * elipse torta, a borda comida), afinando até o topo (de 4 a 6 de alto, o topo fora do meio: os degraus tortos), cada coluna no chão dela;
+	 * a pedra misturada (a pedra, o pedregulho, o andesito; o cascalho no pé; a pedra do chão do lugar, se o chão é de pedra) e um ou outro
+	 * bloco faltando no alto. Tudo pela semente da queda: uma rocha diferente em cada queda.
+	 */
+	private static boolean rocha(WorldGenLevel level, BlockPos.MutableBlockPos pos, Queda q, int x0, int z0) {
+		SplittableRandom r = new SplittableRandom(q.semente() ^ 0x2B0B_0002L);
+		double rt = 2.0 + r.nextDouble();
+		double rl = 2.0 + r.nextDouble();
+		int alto = 4 + r.nextInt(3);
+		double giro = (r.nextDouble() - 0.5) * 0.9;
+		double topoT = (r.nextDouble() - 0.5) * 1.2;
+		double topoL = (r.nextDouble() - 0.5) * 1.2;
+		double cx = q.x() + 0.5 + q.dx() * (5.8 + rt);
+		double cz = q.z() + 0.5 + q.dz() * (5.8 + rt);
+		BlockState[] pedras = {Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(),
+				Blocks.STONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState()};
+		double cos = Math.cos(giro);
+		double sin = Math.sin(giro);
+		boolean fez = false;
+		for (int x = (int) Math.floor(cx - 5); x <= (int) Math.ceil(cx + 5); x++) {
+			for (int z = (int) Math.floor(cz - 5); z <= (int) Math.ceil(cz + 5); z++) {
+				if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15) {
+					continue;
+				}
+				double ex = x + 0.5 - cx;
+				double ez = z + 0.5 - cz;
+				double t = ex * q.dx() + ez * q.dz();
+				double l = -ex * q.dz() + ez * q.dx();
+				double t2 = t * cos - l * sin;
+				double l2 = t * sin + l * cos;
+				double rr = Math.hypot(t2 / rt, l2 / rl);
+				if (rr > 0.9 + dado(q, x, z, 5) * 0.3) {
+					continue;
+				}
+				double rTopo = Math.hypot((t2 - topoT) / rt, (l2 - topoL) / rl);
+				int h = (int) Math.round(alto * (1 - 0.8 * rTopo) + (dado(q, x, z, 6) - 0.5) * 1.8);
+				h = Math.max(1, Math.min(alto, h));
+				int chao = Estrada.chao(level, pos, x, z);
+				BlockState local = level.getBlockState(pos.set(x, chao, z));
+				boolean dePedra = local.getMapColor(level, pos) == net.minecraft.world.level.material.MapColor.STONE
+						&& local.isCollisionShapeFullBlock(level, pos);
+				for (int y = 1; y <= h; y++) {
+					double u = dado(q, x, z, 10 + y);
+					BlockState s;
+					if (y == 1 && u < 0.3) {
+						s = Blocks.GRAVEL.defaultBlockState();
+					} else if (dePedra && u > 0.7) {
+						s = local;
+					} else {
+						s = pedras[(int) (dado(q, x, z, 20 + y) * pedras.length)];
+					}
+					level.setBlock(pos.set(x, chao + y, z), s, 2);
+				}
+				fez = true;
 			}
 		}
 		return fez;

@@ -30,7 +30,8 @@ palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SA
   7, guardados na âncora), a CASINHA da sala de rádio ao pé (8 × 6, a parede do fundo cega, com o MAPA DE OPERAÇÕES em 60% e às vezes o
   gerador debaixo da janela; a parte `sala_de_radio`, que a decoração mobília como a SALA_DE_RADIO), o PARTIDO (a metade de cima deitada ao
   lado, os estais de baixo frouxos e os de cima no chão) e o CAÍDO (deitado, os estais no chão); a PARABÓLICA no batalhão e na base aérea (o
-  prato de chapa em degraus no pedestal de concreto, o braço do alimentador; a rachada sem um gomo, o pedaço no chão); o RADAR na base
+  prato de chapa redondo de 5 × 5 sem os cantos, de um bloco de grosso, côncavo, deitado para trás, na coluna de concreto, o braço do
+  alimentador saindo do miolo; a rachada sem o gomo de um canto, o pedaço no chão); o RADAR na base
   aérea (a grade curva no pedestal em cima da casinha de concreto; o tombado no chão). A **BARRACA GRANDE** (`BarracaGrande`, ◆): 6 × 8 a
   10, as paredes de lona de 2, o teto até a cumeeira a 4 do chão (o jogador anda de pé dentro), as varas a cada 3, a aba enrolada em cima da
   entrada; o HOSPITAL (a cruz vermelha no quadrado branco nas duas águas, os catres em duas fileiras), o COMANDO (as mesas emendadas, o
@@ -48,6 +49,16 @@ palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SA
   32 × 16 cortado no meio, com a ponta ESQUERDA no u maior (o mapa olha para −v: quem olha para ele tem o +u à esquerda; a 1ª rodada de
   fotos mostrou as pontas trocadas e o mesmo desenho duas vezes). Na barraca ARRIADA, o que ficava de pé dentro (a mesa, o rádio, o mapa no
   cavalete, a caixa, os cunhetes) fica debaixo da lona, como o catre (a arriada sobre; a foto mostrou as mesas de pé em cima da lona).
+- **A revisão do integrador** (30/10/2026, as fotos da rodada teste_d3_2b_c; o roteiro curto `d3-2b-conserto.txt`, a rodada
+  teste_d3_2b_d): a ROCHA do de nariz era uma coluna lisa de 2 × 2 (um pilar de concreto): agora é o afloramento natural na frente do nariz
+  (`QuedasDeHelicoptero.rocha`), a face de cá a ~5,8 do meio do assento, a base em elipse torta de 4 a 6 de diâmetro com a borda comida,
+  afinando até 4 a 6 de alto com o topo fora do meio (os degraus tortos), cada coluna no chão dela, a pedra misturada (a pedra, o
+  pedregulho, o andesito, o cascalho no pé, a pedra do chão do lugar, se o chão é de pedra), tudo pela semente da queda; a busca do chunk
+  ganhou a folga de 4 (a rocha passa da caixa do sítio). A PARABÓLICA eram 3 degraus de chapa (uma escada): agora o prato redondo e
+  côncavo de um bloco de grosso, com só os enchimentos de trás que o prendem pela face (`Antenas.parabolica`; o sorteio igual ao de antes).
+  A REDE da queda com a rede estava posta (o save lido: as 4 trouxas a ~4 do helicóptero), mas baixa e da cor do chão: agora é o pano
+  estendido de través do helicóptero, de 3 a 5 do eixo e 3 para cada lado ao longo dele, a borda comida, uma ou outra trouxa. Os ouriços
+  do bloqueio, de perto e de baixo.
 - **No jogo** (as rodadas de 30/10/2026, [[05-ferramentas-de-teste]]): as bases do jogo não são as da conta (o sítio e o porte medem o
   chão de verdade; o teste mede o chão de relevo). A até 16.000 da metrópole das rodadas, no jogo, só postos: 3 mastros (1 caído), as redes
   nos ninhos, nas casamatas e nos bloqueios, os ouriços; a base aérea mais perto com a sala de rádio e a parabólica fica a ~25.600, e a
@@ -70,7 +81,7 @@ palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SA
   guardada no `Rodovias.sitioDaVariacao`): 1 em ~6 bases (a semente da base), no ermo a 180 a 360 do núcleo, a 40 ou mais de toda rodovia e
   a até 160 de uma, longe das cidades, dos trilhos, dos núcleos e dos acessos das bases e de todo sítio; o ASSENTO aplainado (a mediana do
   chão cru, a volta em smoothstep), o SULCO de 10 a 18 atrás (o fundo revirado, a terra jogada), o chão queimado (estático), o JEITO (de
-  lado, capotado, de nariz contra o espinho de rocha que o sítio põe, e, perto do bloqueio da base, com a rede caída ao lado) e o rádio
+  lado, capotado, de nariz contra a ROCHA que o sítio põe, e, perto do bloqueio da base, com a REDE caída ao lado) e o rádio
   largado em 30%. O helicóptero é o `NaBase.daQueda` (o Militares.montar no grau 2, sem o rotor, a cauda partida). O terreno reservado não
   deixa a cratera e o espinho da Terra no sítio. **Medido:** 2 quedas nas 35 bases dos mundos 11 e 22; no mundo da semente 20261003, 3
   quedas nas 34 bases a até 64.000 (9%: de nariz, capotada e com a rede; nenhuma de lado): 4 bases sorteadas, 3 acharam o sítio (os
@@ -91,8 +102,8 @@ palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SA
   ThreadLocal, num mundo novo), os desenhos das bases (`0xF5DF4DB569C1C83AL`), os acampamentos dos bloqueios (`0xCCC76E41A9A4360BL`), os sacos
   (`0x7D9FFDD38492E18DL`), os bloqueios sem o acampamento (`0xA5082F9B4550BC59L`), os veículos das bases e dos bloqueios no Carros e os
   interiores das bases na decoração saem EXATOS (`DigitaisMilitaresTest`, `DigitalDosMilitaresTest`, `DigitalDosInterioresDaBaseTest`). Com a
-  frente: os desenhos `0xFCAA7D084603B33AL`, os acampamentos `0xEE5214D62E345597L`, os sacos `0x63C76F2A6E8AC4A8L`, os bloqueios
-  `0x41788F012BC87DA5L` (a `DIGITAL_DOS_BLOQUEIOS` do `BloqueiosMilitaresTest`). O LIMITE: nos 180 desenhos, 18.766 colunas mudaram, todas nas
+  frente: os desenhos `0x52C360851207243DL`, os acampamentos `0xEE5214D62E345597L`, os sacos `0x63C76F2A6E8AC4A8L`, os bloqueios
+  `0x41788F012BC87DA5L` (a `DIGITAL_DOS_BLOQUEIOS` do `BloqueiosMilitaresTest`). O LIMITE: nos 180 desenhos, 19.237 colunas mudaram, todas nas
   partes que a frente põe ou mexe (as partes de antes iguais e na mesma ordem, os veículos iguais); nos 164 bloqueios, a caixa, as reservas e o
   lugar e o nível do acampamento iguais em todos, e o que não rompeu tem as peças e os veículos de antes; no Carros, os veículos das bases
   iguais e só os dos 24 rompidos mudam (o `RodoviasDeAntesTest`, a Frota, igual); na decoração, os cômodos e os móveis de antes iguais, um a

@@ -204,42 +204,77 @@ public final class Antenas {
 	}
 
 	/**
-	 * A PARABÓLICA no pé (u, v): o pedestal de concreto de 2 × 2 e 2 de alto, o prato de chapa de 3 × 3 em degraus (as fileiras subindo para
-	 * o rumo 'olha') e o braço do alimentador (o tubo saindo do meio); a RACHADA sem um gomo de canto (o pedaço no chão ao lado).
+	 * A PARABÓLICA no meio (u, v) da parte de 7 × 7 (30/10/2026, a revisão do integrador: os 3 degraus de antes liam como uma escada): o
+	 * PRATO de chapa redondo de 5 × 5 sem os cantos, de UM bloco de grosso, olhando para o rumo 'olha' e deitado para trás (as duas fileiras
+	 * de cima recuam um: inclinado para o céu), CÔNCAVO (o miolo de 3 × 3 um bloco atrás da borda), na coluna de concreto do pedestal (na
+	 * placa de 3 × 3), e o BRAÇO do alimentador (o tubo saindo do miolo para a frente). Atrás da chapa, só os enchimentos que a prendem pela
+	 * face (o suporte da obra tira o que não chega ao chão): entre a borda e o miolo e entre uma fileira e a de cima. A RACHADA sem o gomo de um
+	 * canto (o pedaço no chão ao lado).
 	 */
 	static void parabolica(Obra o, int u, int v, int olha, boolean rachada, SplittableRandom r) {
 		int[] d = passo(olha);
 		int[] t = passo(olha + 1);
-		for (int a = 0; a <= 1; a++) {
-			for (int b = 0; b <= 1; b++) {
-				o.por(u + a, 0, v + b, Material.CONCRETO);
-				for (int y = 1; y <= 2; y++) {
-					o.por(u + a, y, v + b, Material.CONCRETO);
-				}
+		// a placa e a coluna do pedestal
+		for (int a = -1; a <= 1; a++) {
+			for (int b = -1; b <= 1; b++) {
+				o.por(u + t[0] * a + d[0] * b, 0, v + t[1] * a + d[1] * b, Material.CONCRETO);
 			}
 		}
+		for (int y = 1; y <= 2; y++) {
+			o.por(u, y, v, Material.CONCRETO);
+		}
+		// o gomo que falta na rachada: um canto da borda (o de cima ou o de baixo, de um lado ou do outro); o mesmo sorteio de antes
 		int falta = rachada ? r.nextInt(4) : -1;
-		int k = 0;
-		for (int linha = 0; linha < 3; linha++) {
-			for (int col = -1; col <= 1; col++) {
-				int pu = u + t[0] * col + d[0] * (linha - 1);
-				int pv = v + t[1] * col + d[1] * (linha - 1);
-				boolean canto = col != 0 && linha != 1;
-				if (canto && k++ == falta) {
-					// o gomo que caiu, no chão ao lado do pedestal
-					o.porSeVazio(u - d[0] * 2, 1, v - d[1] * 2, Material.CHAPA, 0);
+		int ladoDoGomo = falta % 2 == 0 ? -1 : 1;
+		boolean gomoEmCima = falta >= 0 && falta < 2;
+		// a chapa: a célula (a, b) do prato fica em f (para a frente, a partir do pedestal), y = 3 + b; Integer.MIN_VALUE = não tem
+		int[][] frente = new int[5][5];
+		for (int b = 0; b <= 4; b++) {
+			for (int a = -2; a <= 2; a++) {
+				boolean tem = !(Math.abs(a) == 2 && (b == 0 || b == 4));
+				if (falta >= 0 && Integer.signum(a) == ladoDoGomo && Math.abs(a) + (gomoEmCima ? b - 2 : 2 - b) >= 3) {
+					tem = false;
+				}
+				int tilt = b <= 2 ? 0 : -1;
+				boolean miolo = Math.abs(a) <= 1 && b >= 1 && b <= 3;
+				frente[a + 2][b] = tem ? tilt - (miolo ? 1 : 0) : Integer.MIN_VALUE;
+			}
+		}
+		for (int b = 0; b <= 4; b++) {
+			for (int a = -2; a <= 2; a++) {
+				int f = frente[a + 2][b];
+				if (f == Integer.MIN_VALUE) {
 					continue;
 				}
-				// os degraus encostados pela face (cada fileira de 2 de alto, a de cima subindo um): nada voando
-				o.por(pu, 3 + linha, pv, Material.CHAPA);
-				if (linha > 0) {
-					o.por(pu, 2 + linha, pv, Material.CHAPA);
+				chapa(o, u, v, d, t, a, b, f);
+				// os enchimentos atrás: para a vizinha do lado (a + 1) e para a de cima (b + 1), atrás da que está mais na frente
+				if (a < 2 && frente[a + 3][b] != Integer.MIN_VALUE) {
+					int g = frente[a + 3][b];
+					for (int k = Math.max(f, g) - 1; k >= Math.min(f, g); k--) {
+						chapa(o, u, v, d, t, f > g ? a : a + 1, b, k);
+					}
+				}
+				if (b < 4 && frente[a + 2][b + 1] != Integer.MIN_VALUE) {
+					int g = frente[a + 2][b + 1];
+					for (int k = Math.max(f, g) - 1; k >= Math.min(f, g); k--) {
+						chapa(o, u, v, d, t, a, f > g ? b : b + 1, k);
+					}
 				}
 			}
 		}
-		// o braço do alimentador (o tubo do meio do prato para a frente, em cima)
-		o.por(u + d[0], 5, v + d[1], Material.TUBO, d[0] != 0 ? 0 : 2);
-		o.por(u + d[0] * 2, 5, v + d[1] * 2, Material.TUBO, d[0] != 0 ? 0 : 2);
+		if (falta >= 0) {
+			// o gomo que caiu, no chão ao lado do pé
+			o.porSeVazio(u + t[0] * 3 * ladoDoGomo + d[0] * 2, 1, v + t[1] * 3 * ladoDoGomo + d[1] * 2, Material.CHAPA, 0);
+		}
+		// o braço do alimentador: do miolo para a frente, na altura do meio do prato (a chapa do miolo fica em f = -1)
+		for (int f = 0; f <= 2; f++) {
+			o.por(u + d[0] * f, 5, v + d[1] * f, Material.TUBO, d[0] != 0 ? 0 : 2);
+		}
+	}
+
+	/** Uma célula da chapa da parabólica: a de través, b de altura (y = 3 + b), f para a frente do pedestal. */
+	private static void chapa(Obra o, int u, int v, int[] d, int[] t, int a, int b, int f) {
+		o.por(u + t[0] * a + d[0] * f, 3 + b, v + t[1] * a + d[1] * f, Material.CHAPA);
 	}
 
 	/**
