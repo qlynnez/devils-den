@@ -442,4 +442,19 @@ o render completo é 73,5 h.
   (64). Lado a lado, a diferença é quase invisível nos quadros da fogueira (`medida\perfis\comparacao.png`). Cada quadro grava o perfil
   em `render\frames.jsonl`; rodar de novo num perfil maior refaz só os quadros de perfil menor ("melhorar").
 
+### A pós (29/10/2026)
+
+`lab/video/pos_t3.py`, no molde do `pos_t2.py`. Os 1.663 quadros do render (perfil rápido) entram pelo número do quadro (= o tempo, 24 qps);
+o plano 31 e o meio do 35 são preto; o letreiro (37 e 38) é feito na pós. **80,00 s, 1.920 quadros, vídeo e áudio com a mesma
+duração.** A visão noturna é verde fósforo (a luminância, as altas luzes estouradas com bloom, grão que muda a cada quadro, vinheta,
+linhas finas), nos planos 10, 13, 15, 17, 29, 33, 35 (de 1680 em diante) e 36; a criatura segue um vazio preto. O glitch vem em
+rajadas (165 quadros): raro na introdução, mais na busca, quase nada na fogueira, forte na fuga e nos cortes dela, mais ainda quando
+a lanterna falha (19, 34, 35); o bote do 36 se desfaz até o letreiro, que entra de pancada em 71,75 s (quadro 1722) sobre o último
+quadro do 36 desfocado e escurecido; o preto vem em 78,6 s (quadro 1886), com a criatura perto no fim. A música para em 41,58 s
+(o quadro 998, m = 49,58) e volta em 49,6 s; a voz é a 2ª tomada curta, de ~1,2 a ~10,6 s, 6,5 dB acima do fundo da introdução. Os
+níveis medidos estão no diário (`producao.md`) e em `trailer-03\som
+iveis.txt`. Os mp4 (fora do Git): `docs/video/reels/trailer-03-terror/`.
+**Ficou fraco / a decidir:** o som foi medido, não ouvido (o dono ouve primeiro); a porta rangendo e o crepitar saem baixos em
+valor absoluto, mas são o som mais forte da pausa; a mesa que tomba (28) tem o efeito ~18 dB abaixo da música no pico dela.
+
 Vizinhos: [[trailers-2-3-4]] · [[trailer-02-decoracoes]] · [[trailer-04-biomas]] · [[../lore/02-o-virus-noturno]]   Origem: [[lancamentos-e-trailers]] · [[virus-noturno-e-dia-z]]
