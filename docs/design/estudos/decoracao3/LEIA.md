@@ -1,6 +1,6 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 25/10/2026
+atualizado: 30/10/2026
 cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
@@ -11,8 +11,10 @@ em `f3cf1083`, que envelhece).
 
 ## O estado
 
-**A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito (25/10/2026, no ramo
-`worktree-agent-ae482fd3fb82030d9`, para o integrador): faltam as fotos dele (o `d3-conserto`).** O dono respondeu às 13 perguntas e tirou as restrições
+**A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
+(`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
+em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-50]]); a 2B em andamento.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
 registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]].
 
@@ -63,6 +65,15 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   pedem o save teste_d3_conserto apagado (os chunks velhos não mudam). ⚠ Para o dono: na meia-laje, o miúdo é a camada fina (o lixo, a
   papelada, a caixa); a latinha, a PET, os jornais e as revistas de verdade só no mezanino e nas plataformas de piso inteiro, até os
   `_NA_LAJE` deles.
+- **As fotos do conserto, de novo (30/10/2026, o main `e445d00c`, o mundo `teste_d3_conserto` apagado e criado de novo, as nuvens
+  desligadas):** as 21 saíram, sem nenhum "só há 0": o metrô com a camada fina de lixo na plataforma nas 3 estações; o aeroporto
+  por dentro (o saguão, o check-in, os assentos, o carrinho de bebê, a espera, a TV de tubo, a restituição e a esteira); o carro
+  partido; a mina grande de cima (a 160, agora sem a neblina) e a oficina com o portão para o pátio; as três minas pequenas com
+  arranjos diferentes. As pranchas: `docs/design/fotos/decoracao3-conserto/prancha-conserto-aeroporto-e-metro.png` e
+  `prancha-conserto-carro-partido-e-minas.png`. A lição que ficou: [[../../../aprendizados/a-conta-nao-e-o-mundo]].
+- **A onda 2 (desde 30/10/2026), uma frente por vez:** sem a reserva da onda 1 (com uma frente só, ela registra os próprios nomes);
+  cada frente sai do main, faz, prova, roda as próprias fotos e se julga; o integrador faz o merge e as pranchas. A ordem: a 2B (as
+  bases por fora e a base 7), a 2R, a 2C, a 2S e a 2A (com o saguão a céu aberto, a 1.2 da [[lista]]).
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
