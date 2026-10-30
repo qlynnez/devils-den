@@ -89,8 +89,8 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   ainda não rodado. As pranchas: `docs/design/fotos/decoracao3-2b/` (6 pranchas; as cópias das fotos reduzidas a 960 de largura).
   ⚠ No jogo, as bases não são as da conta: o roteiro vai pelos pontos que o jogo achou
   ([[../../../arquitetura/05-ferramentas-de-teste]]; a lição [[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). A barraca
-  hospital, o mastro partido e as quedas de lado e capotada não estão a até 64.000 no jogo. ⚠ Para o dono: cerca de 40% das barracas
-  grandes saem estragadas (a arriada e a rasgada); a antena dobrada do rádio de campanha parece um "7".
+  hospital, o mastro partido e as quedas de lado e capotada não estão a até 64.000 no jogo. O dono decidiu (30/10/2026): as barracas
+  grandes ficam como estão (~40% saem estragadas, a arriada e a rasgada), e a antena dobrada do rádio, que parece um "7", também.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
