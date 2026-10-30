@@ -14,9 +14,10 @@ em `f3cf1083`, que envelhece).
 **A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
-conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-50]]); a 2B em andamento.** O dono respondeu às 13 perguntas e tirou as restrições
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-50]]); a 2B feita e integrada (`70d63fb8`, 30/10/2026; as
+pranchas em `docs/design/fotos/decoracao3-2b/`); a próxima é a 2R.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]].
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B (63 ao todo).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -74,6 +75,22 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 - **A onda 2 (desde 30/10/2026), uma frente por vez:** sem a reserva da onda 1 (com uma frente só, ela registra os próprios nomes);
   cada frente sai do main, faz, prova, roda as próprias fotos e se julga; o integrador faz o merge e as pranchas. A ordem: a 2B (as
   bases por fora e a base 7), a 2R, a 2C, a 2S e a 2A (com o saguão a céu aberto, a 1.2 da [[lista]]).
+- **A onda 2, a frente 2B (30/10/2026, feita no ramo `worktree-agent-a60c0a7cea20d7f20`, os commits `675cfcd5` e o conserto `9d32704b`;
+  o merge `70d63fb8` e as pranchas são do integrador):** as 16 linhas da 2B (a base 7 dos fios; as antenas ◆ e a barraca grande ◆ com a
+  prova do limite; o acampamento desmontado, a rede, o gerador, os ouriços, as caixas, os sacos, os coturnos, o equipamento, o rádio, os
+  cunhetes, o mapa; o bloqueio rompido e a queda do helicóptero, com o mínimo do Carros). As digitais de antes saem exatas na regra de
+  antes; com a frente, os desenhos `0x52C360851207243D`, os acampamentos `0xEE5214D62E345597`, os sacos `0x63C76F2A6E8AC4A8` e os
+  bloqueios `0x41788F012BC87DA5`. O build inteiro passou (1.037 casos em 168 classes). Três rodadas de fotos (`teste_d3_2b`, `_b`, `_c`);
+  a 1ª pediu os consertos das vitrines, da fita da porta, da carta do mapa e da lona arriada. Na revisão das fotos, o integrador devolveu
+  4 pontos ao mesmo agente: a rocha da queda de nariz (uma coluna lisa, com cara de pilar) virou um afloramento natural de pedra
+  misturada; a parabólica (com cara de escada) virou um prato redondo e côncavo, com o braço e a coluna; a rede da queda (4 trouxas da
+  cor do chão, que sumiam) virou um pano estendido ao lado do helicóptero; os ouriços do bloqueio, fotografados de perto. A rodada
+  curta do conserto: `teste_d3_2b_d` (o roteiro `d3-2b-conserto`); o `d3-2b` inteiro já tem as câmeras novas e o mundo `teste_d3_2b_e`,
+  ainda não rodado. As pranchas: `docs/design/fotos/decoracao3-2b/` (6 pranchas; as cópias das fotos reduzidas a 960 de largura).
+  ⚠ No jogo, as bases não são as da conta: o roteiro vai pelos pontos que o jogo achou
+  ([[../../../arquitetura/05-ferramentas-de-teste]]; a lição [[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). A barraca
+  hospital, o mastro partido e as quedas de lado e capotada não estão a até 64.000 no jogo. ⚠ Para o dono: cerca de 40% das barracas
+  grandes saem estragadas (a arriada e a rasgada); a antena dobrada do rádio de campanha parece um "7".
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -114,7 +131,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026) e a 2B (30/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -130,7 +147,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (47 riscadas: a onda 1, 18/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (63 riscadas: a onda 1, 18/10/2026, e a 2B, 30/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]

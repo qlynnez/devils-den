@@ -1,9 +1,9 @@
 ---
 title: O chão de mentira dos testes se calibra pelo jogo, senão a medida mede o chão e não a regra
-atualizado: 09/10/2026
+atualizado: 30/10/2026
 forca: FORTE
 tema: jogo
-responde: "no teste dava certo e no jogo não" · "quantos cabem no chão?" · "o lote cabe no terreno?" · "vamos medir a regra num mundo de mentira" · "quantas quedas de avião acham lugar?"
+responde: "no teste dava certo e no jogo não" · "quantos cabem no chão?" · "o lote cabe no terreno?" · "vamos medir a regra num mundo de mentira" · "quantas quedas de avião acham lugar?" · "a base que o teste achou não está no jogo" · "para onde o roteiro manda a câmera?"
 ---
 
 ## A regra
@@ -45,12 +45,26 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
   num mundo de teste que tem as mesmas coisas que recusam no jogo (os povoados, as rodovias, os vulcões); agora ela é conferida nos
   mundos de teste, numa faixa de 3 desvios do jogo (de 40% a 79%), e o mundo suave sai dela.
 
+30/10/2026 (as bases por fora, a frente 2B da onda 2 da decoração 3, [[../arquitetura/16-as-bases-militares]] e
+[[../arquitetura/05-ferramentas-de-teste]], "A frente 2B"; a mesma armadilha, agora no LUGAR):
+- **No teste**, o `CampanhaNasBuscasTest` (o chão de relevo, o sal do jogo, a semente 20261003) achava cada alvo do roteiro de fotos a
+  até 64.000 da metrópole das rodadas, nas 34 bases e nos 110 bloqueios da conta;
+- **no jogo**, o sítio e o porte de cada base medem o chão de verdade, e as bases são outras: o posto da metrópole das rodadas fica a
+  ~260 de onde a conta o põe; a metrópole (-2385, -8151) tem a base aérea na conta e o posto no jogo; a sala de rádio mais perto fica a
+  ~25.600 e a barraca grande inteira, a ~57.800. A barraca hospital, o mastro partido e as quedas de lado e capotada não estão a até
+  64.000 no jogo (na conta, 1 hospital e 1 capotada no círculo);
+- **a 1ª rodada de fotos** buscou no jogo e esperou pouco: a varredura de 64.000 levou 6,5 min (as plantas das bases no chão de
+  verdade), e a câmera fotografou antes de chegar. As rodadas seguintes foram aos pontos que o jogo achou, com o `/dd ir` em cada um.
+
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no
   ondulado; e dizer no documento de que chão saiu o número.
 - Antes de propor uma regra de "cabe no terreno", procurar a contagem do jogo que a confere, e pedir ao integrador uma se não houver.
 - Os testes de calibração (o `oChaoDeRelevoEDoJogo` do PlantaDoTerminalTest e o `oChaoDasQuedasEDoJogo` do QuedasDoMundoTest) ficam:
   se alguém suavizar o chão, eles falham.
+- Roteiro de fotos de coisa cujo lugar depende do chão (o sítio, o porte, a queda): o teste prova o alcance da busca, não o lugar.
+  Rode a busca uma vez no jogo, guarde os pontos que ele achou e mande o roteiro a eles (o `/dd ir`); a varredura longa leva minutos no
+  jogo, e a câmera espera por ela. A frequência da conta e a do mundo são números diferentes: diga de que chão saiu cada uma.
 - A regra que muda pela medida do jogo guarda a regra antiga no código (um `Regra` com as duas, como o PlantaDoTerminal e a
   QuedasDoMundo): é ela que confere a calibração.
 
@@ -69,4 +83,5 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 terminal" · o que o chão de relevo mostrou depois, nas divisas da obra: [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] · as quedas de
 avião (09/10/2026): o QuedasDoMundoTest e o QuedasTest no relevo, o `/dd aviao contar` e o `/dd aviao quedas`,
 [[../arquitetura/12-os-aeroportos]], "Medido no jogo" e "O que o dono decide" · a lição vizinha, do teto de cada coluna (o chão cru em
-células de 4): [[o-canto-da-celula-e-o-teto-da-coluna]]
+células de 4): [[o-canto-da-celula-e-o-teto-da-coluna]] · as bases por fora (30/10/2026): o `CampanhaNasBuscasTest` e o
+`/dd campanha`, [[../arquitetura/05-ferramentas-de-teste]] ("A frente 2B") · a lição irmã, da colocação: [[a-conta-nao-e-o-mundo]]
