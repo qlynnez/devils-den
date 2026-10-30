@@ -29,7 +29,7 @@ META = {
     "fundoSemRodas": 0,
     "extras": {"carenagem": 0, "lona": 0, "motor": 0, "turbina": 0},
     "perfil": [[-28, 28, 10]],
-    "perfilExtras": {"carenagem": [-28, 28, 33], "lona": [-28, 28, 33], "motor": [-28, 28, 31], "turbina": [-28, 28, 23]},
+    "perfilExtras": {"carenagem": [-28, 28, 33], "lona": [-28, 28, 33], "motor": [-28, 28, 34], "turbina": [-28, 28, 23]},
     "amassa": False,
 }
 AMARELO = "cor:C8A23A"
@@ -59,7 +59,7 @@ def modelo():
     m.grupo(g, (0, 0, 0))
     pc.cubo(m, "fan_anel", (-12, 10, -26), (12, 31, -16), ALUMINIO, {"n": "fan"}, g)
     pc.cubo(m, "casco", (-9, 12, -16), (9, 28, 12), ALUMINIO, None, g)
-    for k, (x0, y0, z0, z1) in enumerate(((-10.5, 14, -12, 4), (9, 16, -8, 8), (-6, 28, -10, 6))):
+    for k, (x0, y0, z0, z1) in enumerate(((-10.5, 14, -11, 4), (9, 16, -8, 8), (-6, 28, -10, 6))):
         pc.cubo(m, f"caixa{k}", (x0, y0, z0), (x0 + 1.5, y0 + 6, z1), "aco_escuro", None, g, uv=f"motor/caixa{k}")
     for k, z in enumerate((-12, -4, 4)):
         pc.cubo(m, f"anel{k}", (-9.5, 11.5, z), (9.5, 28.5, z + 1), "aco", None, g, uv="motor/anel")

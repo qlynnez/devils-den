@@ -469,6 +469,20 @@ administração, da revista e dos pavilhões do presídio: o `QuartelEDelegacia`
 o gancho dos jornais e das revistas da 3I) e o abrigo de alvenaria (o banco, para o lixo no canto e o jornal: a decoração). A calçada de
 cada lote é laje de baixo do jogo (o `LajeDaCalcadaDoLote`): o `Mobiliar.cabeNaLaje` a reconhece como a de sempre.
 
+### O que a 2C deixa para a decoração (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026)
+A 2C (o mod Carros, [[09-os-carros]]) não mexe no mod da decoração; ela publica:
+- **as MALAS NOVAS** (um desenho compartilhado, a lista §4): os `BlocoMiudo` `mala_de_bordo`, `mala_grande` e `bolsa_de_viagem` do
+  `BlocosCarros` (a forma de 0 a 2, a cor de 0 a 3, o rumo: `BlocoMiudo.estado`; a mistura das famílias em `Miudos2C.mala`), para a 2A (a fila
+  do último voo, a restituição esquecida) e a 3I emprestarem como a mala de hoje; e o `carrinho_de_bordo`, o `desencarcerador` (a garagem do
+  quartel, a bancada) e a `bolsa_de_resgate`;
+- **as baias do quartel** (`NoQuartel.baias(rodovias, planta, predio)`: o retângulo da base 11 e o estado, `CAMINHAO`, `VAZIA_COM_MANCHA` ou
+  `VAZIA`): a GARAGEM dos bombeiros (a 2A) põe a mancha de óleo e os dois calços amarelos na `VAZIA_COM_MANCHA`; o caminhão já está nas
+  células da baia ocupada (o `veiculosDoChunk`: nada em cima dele);
+- **as duas manchas novas da `Carga`** (no `Carga.manchasPerto`, que o `Mobiliar` já lê): o `SOCORRO` atrás da ambulância do hospital
+  (o gancho para a 2S pôr a maca de rodas, de pé ou tombada, e o cilindro de oxigênio) e a `REVISTA` dos pertences no bloqueio militar
+  (as caixas, as sacolas, os papéis, o colchão). Até a frente que as enche, o `switch` do `Mobiliar` as enche pelo `default` (as sacolas,
+  a papelada, as caixas e os jornais da bagagem).
+
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem

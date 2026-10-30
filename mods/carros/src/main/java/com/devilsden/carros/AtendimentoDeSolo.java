@@ -22,8 +22,9 @@ import com.devilsden.ruinas.povoado.Povoados;
  * nariz, de frente para ela, com o cabo ESTICADO até debaixo do nariz (ou enrolado, ou cortado: o cobre levado); as portas de inspeção ABERTAS
  * com o miolo vazio em 80% deles; o pneu no aro, tombado em 6%; e 1 ou 2 SOLTOS no pátio por aeroporto;</li>
  * <li>o REBOCADOR DE AVIÕES (AE 32): em REBOCADOR das posições com jato (no máximo 2 por aeroporto), na frente do nariz, de frente para o
- * avião, ENGATADO pela barra na roda do nariz (60%), ou solto com a barra atrás, ou sem ela; a cabine sem os vidros (o vidro "sem"), o giroflex
- * apagado; e a BARRA SOLTA no chão (PECA_BARRA_DE_REBOQUE) junto de 1 a 3 posições;</li>
+ * avião, ENGATADO pela barra na roda do nariz (60%), ou solto com a barra atrás, ou sem ela; sem lugar na frente do nariz (o mais comum: a
+ * barra de parada a 12 do terminal), solto AO LADO do avião, do lado esquerdo, paralelo à fuselagem; a cabine sem os vidros (o vidro "sem"), o
+ * giroflex apagado; e a BARRA SOLTA no chão (PECA_BARRA_DE_REBOQUE) junto de 1 a 3 posições;</li>
  * <li>a ESTEIRA DE PORÃO (AE 33 ⚑): em ESTEIRA das posições com jato ou turbo-hélice, de través ao avião, do lado direito, a ponta na porta do
  * porão (a lança do Mecanismo a sobe até a soleira dele), com 1 a 3 malas paradas na subida em 30%, a lona inteira, rasgada ou sem; abaixada e
  * parada na beira da posição quando a porta não serve; tombada em 5%;</li>
@@ -335,6 +336,19 @@ public final class AtendimentoDeSolo {
 		for (double extra : engatado ? new double[] {0, 0.5, 1.0} : new double[] {1.5, 3, 4.5}) {
 			double[] w = ref.em(roda - meio - extra, 0);
 			Carro c = NoAeroporto.comMeio(t, sv, w[0], w[1], pt.chao, rumo + (float) ((q.nextDouble() - 0.5) * 4), 0, ex, true);
+			if (c != null && pt.por(c, Mecanismo.REPOUSO, NoAeroporto.Cena.SOLTO, i)) {
+				return true;
+			}
+		}
+		// ⛑ 30/10/2026 (a medida do Frente2CTest: nenhum rebocador em 8 aeroportos, as 24 tentativas fora do pátio): o nariz para a 12 do terminal
+		// (menos onde um lote chega perto), e o rebocador com a barra pede ~10 na frente dele. Sem lugar ali, SOLTO ao lado do avião, do lado
+		// esquerdo (o direito é do gerador e da esteira), paralelo à fuselagem e de frente para onde o nariz aponta, a barra atrás em 40% (ou sem)
+		int exLado = (q.nextDouble() < 0.4 ? t.bit("barra_tras") : 0) | (giroflex ? t.bit("giroflex") : 0);
+		double lado = -(ref.medidas()[2] + 0.8 + t.largura / 32.0);
+		float rumoLado = Trens.rumo(ref.f()[0], ref.f()[1]);
+		for (double atras : new double[] {roda + 1, roda + 4, roda + 7, roda + 10, roda + 13}) {
+			double[] w = ref.em(atras, lado);
+			Carro c = NoAeroporto.comMeio(t, sv, w[0], w[1], pt.chao, rumoLado + (float) ((q.nextDouble() - 0.5) * 6), 0, exLado, true);
 			if (c != null && pt.por(c, Mecanismo.REPOUSO, NoAeroporto.Cena.SOLTO, i)) {
 				return true;
 			}

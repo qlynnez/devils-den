@@ -38,7 +38,10 @@ CRUZ = "cor:D8D6CE+cruz:A8302A:12"
 CRUZ_DO_TETO = "cor:D8D6CE+cruz:A8302A:14"
 PORTA_LATERAL = (-18, -4)   # o vão da porta de correr (z), do lado direito
 ARMARIOS = {"armario_1": (-1, 5, 17), "armario_2": (-1, 22, 34), "armario_3": (1, 5, 17)}   # o lado (-1 esquerdo) e o z
-LADOS_DOS_AMASSADOS = {"frente": ("normal", "leve", "parede"), "traseira": ("normal", "leve"), "teto": ("normal", "leve"),
+Y_ARMARIO = (9, 21)         # a altura das portinhas dos armários de fora (embaixo da cruz)
+X_FOLHA = WM - 3            # as folhas de trás vão do meio até aqui; daqui à quina, a coluna com a lanterna
+# a frente e a traseira não amassam (a régua dos amassados de ponta é a dos carros, que recuam a ponta: o CarrosTest confere o recuo de cada canto)
+LADOS_DOS_AMASSADOS = {"frente": ("normal",), "traseira": ("normal",), "teto": ("normal", "leve"),
                        "lado_e": ("normal", "leve", "pesada_frente", "pesada_tras", "raspada"),
                        "lado_d": ("normal", "leve", "pesada_frente", "pesada_tras", "raspada")}
 
@@ -80,8 +83,14 @@ def cabine(m):
                 uv="caixa/coluna_a")
         g = "porta_esquerda" if s < 0 else "porta_direita"
         m.grupo(g, (s * WC, 10, z0))
-        tr.cubo(m, f"porta_{lado}", (xa, 4, z0), (xb, 19, z1), "pintura", {"o" if s > 0 else "l": "interior"}, g, zona=f"lado_{lado}",
-                uv="caixa/porta")
+        # a porta com o recorte da roda da frente (a roda vai de EIXOS[0] - RAIO a EIXOS[0] + RAIO, até 2 * RAIO de altura): por cima dela
+        # inteira, e embaixo só antes e depois da roda (a face de fora da roda e a da porta no mesmo plano pontilhavam no jogo)
+        dentro = {"o" if s > 0 else "l": "interior"}
+        tr.cubo(m, f"porta_{lado}", (xa, 2 * RAIO, z0), (xb, 19, z1), "pintura", dentro, g, zona=f"lado_{lado}", uv="caixa/porta")
+        tr.cubo(m, f"porta_frente_{lado}", (xa, 4, z0), (xb, 2 * RAIO, EIXOS[0] - RAIO - 0.5), "pintura", dentro, g, zona=f"lado_{lado}",
+                uv="caixa/porta_frente")
+        tr.cubo(m, f"porta_tras_{lado}", (xa, 4, EIXOS[0] + RAIO + 0.5), (xb, 2 * RAIO, z1), "pintura", dentro, g, zona=f"lado_{lado}",
+                uv="caixa/porta_tras")
         tr.cubo(m, f"vidro_porta_{lado}", (s * (WC - 0.5), 19, z0 + 1), (s * (WC - 0.5), Y_CABINE - 2, z1 - 1), "vidro", None, g)
         tr.cubo(m, f"moldura_porta_{lado}", (xa, Y_CABINE - 2, z0), (xb, Y_CABINE - 1, z1), "pintura", None, g, uv="caixa/moldura")
     tr.gc.bancos(m, 9, z0 + 6, z0 + 12, WC)
@@ -110,27 +119,30 @@ def modulo(m):
         if s > 0:
             # o alto do vão da porta (a chapa por cima dela)
             tr.painel(m, "sobre_porta", x, 42, y1, PORTA_LATERAL[0], PORTA_LATERAL[1], "pintura", lado, zona=True, uv="caixa/sobre_porta")
-        # a cruz no quadrado branco, no meio do lado (atrás da porta de correr)
-        tr.cubo(m, f"cruz_{lado}", (s * WM, 20, 20), (s * WM, 36, 36), CRUZ, None, uv=f"caixa/cruz")
+        # a cruz no quadrado branco, no alto do meio do lado (por cima das portinhas dos armários, que ficam embaixo)
+        tr.cubo(m, f"cruz_{lado}", (s * WM, 24, 20), (s * WM, 40, 36), CRUZ, None, uv=f"caixa/cruz")
         # as luzes das quinas de trás (apagadas) e as portinhas fechadas dos armários (a veneziana)
         tr.cubo(m, f"luz_quina_{lado}", (s * WM, 38, z1 - 4), (s * WM, 41, z1 - 1), "luz:A02A22", None, uv="caixa/luz")
         for nome, (ladoA, za, zb) in ARMARIOS.items():
             if ladoA == s:
-                tr.cubo(m, f"portinha_{nome}", (s * WM, 20, za), (s * WM, 32, zb), "grade_aco", None,
+                tr.cubo(m, f"portinha_{nome}", (s * WM, Y_ARMARIO[0], za), (s * WM, Y_ARMARIO[1], zb), "grade_aco", None,
                         uv="caixa/portinha")
         if s < 0:
-            tr.cubo(m, "portinha_tras_d", (WM, 20, 22), (WM, 32, 34), "grade_aco", None, uv="caixa/portinha")
-    # a traseira: o batente de cima e o de baixo das folhas, o degrau, as lanternas
+            tr.cubo(m, "portinha_tras_d", (WM, Y_ARMARIO[0], 22), (WM, Y_ARMARIO[1], 34), "grade_aco", None, uv="caixa/portinha")
+    # a traseira: o batente de cima e o de baixo das folhas, as colunas das quinas (as lanternas nelas, fora das folhas), o degrau
     tr.cubo(m, "batente_alto", (-WM + 0.6, 44, z1), (WM - 0.6, y1, z1 + 0.7), "pintura", {"n": "interior"}, zona="traseira")
     tr.cubo(m, "batente_baixo", (-WM + 0.6, y0, z1), (WM - 0.6, 8, z1 + 0.7), "pintura", {"n": "interior"}, zona="traseira")
     tr.cubo(m, "degrau", (-12, 4, z1 + 0.7), (12, 5, L1 - 0.3), "aco", None)
     for lado, s, _ in tr.lados():
-        xa, xb = sorted((s * 15, s * 18))
+        xa, xb = sorted((s * X_FOLHA, s * WM))
+        # a coluna até a FOLGA do plano das folhas; a lanterna no plano delas, ao lado (a ponta de trás continua a das folhas, L1)
+        tr.cubo(m, f"quina_{lado}", (xa, 8, z1), (xb, 44, z1 + 1 - tr.FOLGA), "pintura", {"n": "interior"}, zona="traseira", uv="caixa/quina")
         tr.cubo(m, f"lanterna_{lado}", (xa, 9, z1 + 1), (xb, 14, z1 + 1), "lanterna", None, uv="caixa/lanterna")
-    # por dentro: o banco do lado esquerdo, os armários de porta transparente do direito, o cilindro verde e o trilho do soro
-    tr.cubo(m, "banco_lado", (-WM + 1, y0 + 1, 0), (-11, y0 + 6, 40), "interior", None)
+    # por dentro: o banco do lado esquerdo (em cima da caixa da roda de trás, que entra no módulo até 2 * RAIO), os armários de porta
+    # transparente do direito, o cilindro verde (atrás da caixa da roda) e o trilho do soro
+    tr.cubo(m, "banco_lado", (-WM + 1, y0 + 1, 0), (-11, 2 * RAIO + 1, 40), "interior", None)
     tr.cubo(m, "armarios_dentro", (11, 22, -2), (WM - 1, 40, 30), "cor:B8B8B0", {"o": "vidro"})
-    tr.cubo(m, "cilindro", (13, y0 + 1, 36), (16, y0 + 18, 39), "cor:3C6E48", None)
+    tr.cubo(m, "cilindro", (13, y0 + 1, 41), (16, y0 + 18, 44), "cor:3C6E48", None)
     tr.cubo(m, "trilho_soro", (-1, y1 - 2, 6), (1, y1 - 1, 40), "aco", None)
     tr.cubo(m, "poltrona", (-6, y0 + 1, -18), (6, y0 + 8, -12), "banco", None)
 
@@ -142,7 +154,7 @@ def acessorios(m):
     g = "extra_folhas_fechadas"
     m.grupo(g, (0, 0, 0))
     for lado, s, _ in tr.lados():
-        xa, xb = sorted((0, s * WM))
+        xa, xb = sorted((0, s * X_FOLHA))
         tr.cubo(m, f"folha_{lado}", (xa, 8, z1 + 1), (xb, 44, z1 + 1), "pintura", None, g, uv="caixa/folha")
         tr.cubo(m, f"janela_folha_{lado}", (xa + 3, 32, z1 + 1 + tr.FOLGA), (xb - 3, 40, z1 + 1 + tr.FOLGA), "vidro", None, g,
                 uv="caixa/janela_folha")
@@ -151,8 +163,8 @@ def acessorios(m):
     m.grupo(g, (0, 0, 0))
     for lado, s, _ in tr.lados():
         gf = f"folha_aberta_{lado}"
-        m.grupo(gf, (s * WM, 0, z1 + 1), pai=g, rotacao=(0, -s * 100, 0))
-        xa, xb = sorted((0, s * WM))
+        m.grupo(gf, (s * X_FOLHA, 0, z1 + 1), pai=g, rotacao=(0, -s * 100, 0))
+        xa, xb = sorted((0, s * X_FOLHA))
         tr.cubo(m, f"folha_ab_{lado}", (xa, 8, z1 + 1), (xb, 44, z1 + 1), "pintura", None, gf, uv="caixa/folha")
         tr.cubo(m, f"janela_ab_{lado}", (xa + 3, 32, z1 + 1 + tr.FOLGA), (xb - 3, 40, z1 + 1 + tr.FOLGA), "vidro", None, gf,
                 uv="caixa/janela_folha")
@@ -168,17 +180,19 @@ def acessorios(m):
     tr.cubo(m, "porta_corrida", (WM + 3 * tr.FOLGA, 8, za + d), (WM + 3 * tr.FOLGA, 42, zb + d), "pintura", None, g, uv="caixa/porta_lateral")
     tr.cubo(m, "janela_corrida", (WM + 4 * tr.FOLGA, 30, za + d + 3), (WM + 4 * tr.FOLGA, 38, zb + d - 3), "vidro", None, g,
             uv="caixa/janela_lateral")
-    tr.cubo(m, "degrau_lateral", (WM - 2, 6, za), (WM + 1, 7, zb), "aco", None, g)
+    # o degrau por fora, embaixo do piso (no plano do piso, as faces de cima e de baixo dos dois pontilhavam)
+    tr.cubo(m, "degrau_lateral", (WM, 5, za), (WM + 1.5, 6, zb), "aco", None, g)
     # os armários de fora abertos: o vão escuro por cima da portinha e a portinha girada 100 graus para a frente
     for nome, (s, za2, zb2) in ARMARIOS.items():
         g = f"extra_{nome}"
         m.grupo(g, (0, 0, 0))
         x = s * WM
-        tr.cubo(m, f"{nome}_vao", (x + s * 2 * tr.FOLGA, 20.5, za2 + 0.5), (x + s * 2 * tr.FOLGA, 31.5, zb2 - 0.5), "interior", None, g,
-                uv="caixa/vao")
+        ya, yb = Y_ARMARIO
+        tr.cubo(m, f"{nome}_vao", (x + s * 2 * tr.FOLGA, ya + 0.5, za2 + 0.5), (x + s * 2 * tr.FOLGA, yb - 0.5, zb2 - 0.5), "interior", None,
+                g, uv="caixa/vao")
         gp = f"{nome}_portinha"
         m.grupo(gp, (x, 0, za2), pai=g, rotacao=(0, s * 100, 0))
-        tr.cubo(m, f"{nome}_folha", (x + s * 3 * tr.FOLGA, 20, za2), (x + s * 3 * tr.FOLGA, 32, zb2), "grade_aco", None, gp,
+        tr.cubo(m, f"{nome}_folha", (x + s * 3 * tr.FOLGA, ya, za2), (x + s * 3 * tr.FOLGA, yb, zb2), "grade_aco", None, gp,
                 uv="caixa/portinha")
     # o giroflex: a barra no alto da frente do módulo (as lentes vermelhas apagadas e o meio branco)
     g = "extra_giroflex"

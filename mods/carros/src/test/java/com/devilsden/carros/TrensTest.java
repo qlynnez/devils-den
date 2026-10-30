@@ -276,7 +276,9 @@ class TrensTest {
 			// as seções de avião (M4A2a): as formas pelo papel (AmassadoDoAviao); o AvioesBaseTest confere. Os militares (M4A4) amassam
 			// como os carros e os caminhões: o MilitaresTest confere
 			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo (MAQUINA) amassa como os caminhões (a frente reta): o CarrosTest confere
-			if (t.aviao() || t.militar() || MilitaresTest.DA_VARIACAO_NO_FIM.contains(t)) {
+			// ⛑ 30/10/2026 (a frente 2C): os carros do teto cortado amassam a frente como o carro da rua de que vieram (a batida do resgate): o
+			// CarrosTest confere
+			if (t.aviao() || t.militar() || MilitaresTest.DA_VARIACAO_NO_FIM.contains(t) || CORTADOS.containsKey(t)) {
 				continue;
 			}
 			for (Amassado.Zona z : Amassado.Zona.values()) {
@@ -602,6 +604,146 @@ class TrensTest {
 	private record Face(String dono, String extra, boolean plano, int eixo, int sentido, double[] ret) {
 	}
 
+	/**
+	 * ⛑ 30/10/2026 (a decoração parte 3, a frente 2C): os carros do teto cortado (o resgate na rodovia, o pátio da delegacia, o treino do
+	 * quartel) e o carro da rua de que cada um veio (lab/veiculos/_sem_teto.py: o desenho dele, sem o teto, as colunas e as portas).
+	 */
+	private static final Map<TipoDeCarro, TipoDeCarro> CORTADOS = Map.of(TipoDeCarro.HATCH_SEM_TETO, TipoDeCarro.HATCH, TipoDeCarro.SEDA_SEM_TETO,
+			TipoDeCarro.SEDA);
+
+	/** As brigas de um tipo: a contagem das faces pintadas, cada briga por extenso e o par dela (os nomes sem a zona do amassado, e o eixo). */
+	private record Brigas(int pintadas, List<String> textos, List<String> pares) {
+	}
+
+	/** O nome da peça sem o sufixo da zona do amassado (lataria_p4__traseira_0_2 vira lataria_p4): o mesmo no original e no cortado. */
+	private static String semZona(String nome) {
+		return nome.replaceAll("__(frente|traseira|teto|lado_e|lado_d)_\\d+_\\d+$", "");
+	}
+
+	/**
+	 * As faces pintadas de peças diferentes no mesmo plano (ver o teste de baixo). Com 'daRuaTambem', também as brigas da geometria de antes
+	 * dos tipos da rua (as que o teste deixa de fora: ⛑ 30/10/2026, para comparar o carro do teto cortado com o original).
+	 */
+	private static Brigas brigas(TipoDeCarro t, boolean daRuaTambem) throws IOException {
+		String[] nomesFace = {"west", "east", "down", "up", "north", "south"};
+		JsonObject json = json(t);
+		List<BufferedImage> camadas = camadas(t);
+		JsonObject res = json.getAsJsonObject("resolution");
+		int w = res.get("width").getAsInt();
+		int h = res.get("height").getAsInt();
+		// a soma das áreas (a "summed-area table") dos pixels com tinta em alguma camada
+		int[][] tinta = new int[h + 1][w + 1];
+		for (BufferedImage img : camadas) {
+			assertEquals(w, img.getWidth(), t + ": a largura da textura");
+			assertEquals(h, img.getHeight(), t + ": a altura da textura");
+		}
+		for (int y = 0; y < h; y++) {
+			for (int x = 0; x < w; x++) {
+				int a = 0;
+				for (BufferedImage img : camadas) {
+					a |= (img.getRGB(x, y) >>> 24) != 0 ? 1 : 0;
+				}
+				tinta[y + 1][x + 1] = a + tinta[y][x + 1] + tinta[y + 1][x] - tinta[y][x];
+			}
+		}
+		Map<String, List<JsonObject>> cadeia = new HashMap<>();
+		cadeias(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), List.of(), cadeia);
+		Map<String, List<Face>> planos = new HashMap<>();
+		int pintadas = 0;
+		for (JsonElement e : json.getAsJsonArray("elements")) {
+			JsonObject el = e.getAsJsonObject();
+			String uuid = el.get("uuid").getAsString();
+			String extra = "";
+			StringBuilder girados = new StringBuilder();
+			boolean escondido = false;
+			for (JsonObject g : cadeia.getOrDefault(uuid, List.of())) {
+				String nome = g.get("name").getAsString();
+				escondido |= nome.matches(".*__(frente|traseira|teto|lado_e|lado_d)_[1-9]$");
+				// o vidro inteiro e o trincado do avião (M4A2a: grupos que nunca aparecem juntos, como dois acessórios)
+				if (nome.startsWith("extra_") || nome.equals("vidro_inteiro") || nome.equals("vidro_trincado")) {
+					extra = nome;
+				}
+				if (g.has("rotation")) {
+					float[] r = numeros(g, "rotation");
+					if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
+						girados.append(nome).append('/');
+					}
+				}
+			}
+			if (escondido) {
+				continue;
+			}
+			if (el.has("rotation")) {
+				float[] r = numeros(el, "rotation");
+				if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
+					girados.append(uuid);
+				}
+			}
+			float[] de = numeros(el, "from");
+			float[] ate = numeros(el, "to");
+			for (int f = 0; f < 6; f++) {
+				int eixo = f / 2;
+				int sentido = f % 2 == 0 ? -1 : 1;
+				int a = (eixo + 1) % 3;
+				int b = (eixo + 2) % 3;
+				double[] ret = {Math.min(de[a], ate[a]), Math.max(de[a], ate[a]), Math.min(de[b], ate[b]), Math.max(de[b], ate[b])};
+				if (ret[1] - ret[0] < 1e-6 || ret[3] - ret[2] < 1e-6) {
+					continue;
+				}
+				// a face com "texture": null não se monta (M4A2a: ModeloDoCarro.faces; os aviões): não briga com nada
+				JsonObject face = el.getAsJsonObject("faces").getAsJsonObject(nomesFace[f]);
+				if (face.has("texture") && face.get("texture").isJsonNull()) {
+					continue;
+				}
+				// pintada? algum pixel com tinta na região de UV da face
+				JsonArray uv = face.getAsJsonArray("uv");
+				int u0 = Math.max(0, (int) Math.floor(Math.min(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
+				int u1 = Math.min(w, (int) Math.ceil(Math.max(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
+				int v0 = Math.max(0, (int) Math.floor(Math.min(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
+				int v1 = Math.min(h, (int) Math.ceil(Math.max(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
+				if (u1 <= u0 || v1 <= v0 || tinta[v1][u1] - tinta[v0][u1] - tinta[v1][u0] + tinta[v0][u0] == 0) {
+					continue;
+				}
+				pintadas++;
+				double coord = sentido > 0 ? Math.max(de[eixo], ate[eixo]) : Math.min(de[eixo], ate[eixo]);
+				boolean plano = Math.abs(ate[eixo] - de[eixo]) < 1e-6;
+				String chave = eixo + " " + Math.round(coord * 1000) + " " + girados;
+				planos.computeIfAbsent(chave, k -> new ArrayList<>()).add(new Face(el.get("name").getAsString(), extra, plano, eixo, sentido, ret));
+			}
+		}
+		List<String> textos = new ArrayList<>();
+		List<String> pares = new ArrayList<>();
+		for (List<Face> faces : planos.values()) {
+			for (int i = 0; i < faces.size(); i++) {
+				for (int j = i + 1; j < faces.size(); j++) {
+					Face p = faces.get(i);
+					Face q = faces.get(j);
+					if (p.dono().equals(q.dono()) || !p.extra().isEmpty() && !q.extra().isEmpty() && !p.extra().equals(q.extra())
+							|| !p.plano() && !q.plano() && p.sentido() != q.sentido()) {
+						continue;
+					}
+					if (!daRuaTambem && t.categoria.daRua() && !daVariacao(p.extra()) && !daVariacao(q.extra())) {
+						continue;
+					}
+					// a cópia embutida de um tipo da rua (a moto da caçamba, a bicicleta do teto: lab/veiculos/_carga_no_carro.py, embutir) é o
+					// modelo dele, que este teste não confere (é da rua): as brigas dentro dela são as do original; as dela com o carro, sim
+					if (!copia(p.dono()).isEmpty() && copia(p.dono()).equals(copia(q.dono()))) {
+						continue;
+					}
+					double area = Math.max(0, Math.min(p.ret()[1], q.ret()[1]) - Math.max(p.ret()[0], q.ret()[0]))
+							* Math.max(0, Math.min(p.ret()[3], q.ret()[3]) - Math.max(p.ret()[2], q.ret()[2]));
+					if (area > 0.01) {
+						textos.add(p.dono() + " e " + q.dono() + " (" + "xyz".charAt(p.eixo()) + ", " + String.format("%.2f", area) + " px²)");
+						String um = semZona(p.dono());
+						String outro = semZona(q.dono());
+						pares.add((um.compareTo(outro) < 0 ? um + " e " + outro : outro + " e " + um) + " " + p.eixo());
+					}
+				}
+			}
+		}
+		return new Brigas(pintadas, textos, pares);
+	}
+
 	@Test
 	void asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano() throws IOException {
 		// ⛑ 07/10/2026 (a revisão do M4A1b) — duas faces pintadas de peças diferentes no mesmo plano, uma por cima da outra,
@@ -611,7 +753,6 @@ class TrensTest {
 		// tinta em alguma camada (a "nada" é transparente em todas). Ficam de fora: as duas faces do mesmo plano (o mesmo
 		// quadrado: a ordem do desenho decide, sem pontilhar; o vidro é assim nos carros), dois sólidos encostados de costas (as
 		// faces ficam uma dentro da outra), as formas amassadas, os acessórios entre si e as peças de giros diferentes.
-		String[] nomesFace = {"west", "east", "down", "up", "north", "south"};
 		// ⛑ 17/10/2026 (a atualização de variação; o plano §5.2, as provas): também os carros da rua com os acessórios novos (a carga no teto e na
 		// caçamba, o baú de entrega), só nas brigas em que uma das faces é de um acessório da variação (a geometria de antes deles não muda)
 		List<TipoDeCarro> tipos = new ArrayList<>(novos());
@@ -625,118 +766,20 @@ class TrensTest {
 			}
 		}
 		for (TipoDeCarro t : tipos) {
-			JsonObject json = json(t);
-			List<BufferedImage> camadas = camadas(t);
-			JsonObject res = json.getAsJsonObject("resolution");
-			int w = res.get("width").getAsInt();
-			int h = res.get("height").getAsInt();
-			// a soma das áreas (a "summed-area table") dos pixels com tinta em alguma camada
-			int[][] tinta = new int[h + 1][w + 1];
-			for (BufferedImage img : camadas) {
-				assertEquals(w, img.getWidth(), t + ": a largura da textura");
-				assertEquals(h, img.getHeight(), t + ": a altura da textura");
-			}
-			for (int y = 0; y < h; y++) {
-				for (int x = 0; x < w; x++) {
-					int a = 0;
-					for (BufferedImage img : camadas) {
-						a |= (img.getRGB(x, y) >>> 24) != 0 ? 1 : 0;
-					}
-					tinta[y + 1][x + 1] = a + tinta[y][x + 1] + tinta[y + 1][x] - tinta[y][x];
-				}
-			}
-			Map<String, List<JsonObject>> cadeia = new HashMap<>();
-			cadeias(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), List.of(), cadeia);
-			Map<String, List<Face>> planos = new HashMap<>();
-			int pintadas = 0;
-			for (JsonElement e : json.getAsJsonArray("elements")) {
-				JsonObject el = e.getAsJsonObject();
-				String uuid = el.get("uuid").getAsString();
-				String extra = "";
-				StringBuilder girados = new StringBuilder();
-				boolean escondido = false;
-				for (JsonObject g : cadeia.getOrDefault(uuid, List.of())) {
-					String nome = g.get("name").getAsString();
-					escondido |= nome.matches(".*__(frente|traseira|teto|lado_e|lado_d)_[1-9]$");
-					// o vidro inteiro e o trincado do avião (M4A2a: grupos que nunca aparecem juntos, como dois acessórios)
-					if (nome.startsWith("extra_") || nome.equals("vidro_inteiro") || nome.equals("vidro_trincado")) {
-						extra = nome;
-					}
-					if (g.has("rotation")) {
-						float[] r = numeros(g, "rotation");
-						if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
-							girados.append(nome).append('/');
-						}
-					}
-				}
-				if (escondido) {
-					continue;
-				}
-				if (el.has("rotation")) {
-					float[] r = numeros(el, "rotation");
-					if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
-						girados.append(uuid);
-					}
-				}
-				float[] de = numeros(el, "from");
-				float[] ate = numeros(el, "to");
-				for (int f = 0; f < 6; f++) {
-					int eixo = f / 2;
-					int sentido = f % 2 == 0 ? -1 : 1;
-					int a = (eixo + 1) % 3;
-					int b = (eixo + 2) % 3;
-					double[] ret = {Math.min(de[a], ate[a]), Math.max(de[a], ate[a]), Math.min(de[b], ate[b]), Math.max(de[b], ate[b])};
-					if (ret[1] - ret[0] < 1e-6 || ret[3] - ret[2] < 1e-6) {
-						continue;
-					}
-					// a face com "texture": null não se monta (M4A2a: ModeloDoCarro.faces; os aviões): não briga com nada
-					JsonObject face = el.getAsJsonObject("faces").getAsJsonObject(nomesFace[f]);
-					if (face.has("texture") && face.get("texture").isJsonNull()) {
-						continue;
-					}
-					// pintada? algum pixel com tinta na região de UV da face
-					JsonArray uv = face.getAsJsonArray("uv");
-					int u0 = Math.max(0, (int) Math.floor(Math.min(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
-					int u1 = Math.min(w, (int) Math.ceil(Math.max(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
-					int v0 = Math.max(0, (int) Math.floor(Math.min(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
-					int v1 = Math.min(h, (int) Math.ceil(Math.max(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
-					if (u1 <= u0 || v1 <= v0 || tinta[v1][u1] - tinta[v0][u1] - tinta[v1][u0] + tinta[v0][u0] == 0) {
-						continue;
-					}
-					pintadas++;
-					double coord = sentido > 0 ? Math.max(de[eixo], ate[eixo]) : Math.min(de[eixo], ate[eixo]);
-					boolean plano = Math.abs(ate[eixo] - de[eixo]) < 1e-6;
-					String chave = eixo + " " + Math.round(coord * 1000) + " " + girados;
-					planos.computeIfAbsent(chave, k -> new ArrayList<>()).add(new Face(el.get("name").getAsString(), extra, plano, eixo, sentido, ret));
-				}
-			}
+			Brigas b = brigas(t, false);
 			// a deriva do avião (M4A2a) é de poucas placas grandes (as peças planas, em meia escala); as peças soltas dos carros (16/10/2026:
-			// a porta, o capô e o para-choque, de 6 e 7 cubos), 20
-			assertTrue(pintadas > (t.aviao() ? 8 : JuntoDosCarros.TIPOS.contains(t) ? 20 : 50), t + ": as faces pintadas (" + pintadas + ")");
+			// a porta, o capô e o para-choque, de 6 e 7 cubos), 20; ⛑ 30/10/2026 (a frente 2C): as peças soltas da 2C (o teto cortado, a barra
+			// de reboque, o motor no berço, o canopi e o tanque subalar), 20 também
+			int minimo = t.aviao() ? 8 : JuntoDosCarros.TIPOS.contains(t) || MilitaresTest.PECAS_DA_2C.contains(t) ? 20 : 50;
+			assertTrue(b.pintadas() > minimo, t + ": as faces pintadas (" + b.pintadas() + ")");
+			// ⛑ 30/10/2026 (a frente 2C): o carro do teto cortado é o da rua sem o teto; as brigas que o original já tem (a caixa de roda na
+			// lataria, o aro no pneu: a geometria de antes dele, que este teste não confere) são dele, como as da cópia embutida; as que o
+			// corte criou, não
+			Set<String> doOriginal = CORTADOS.containsKey(t) ? new HashSet<>(brigas(CORTADOS.get(t), true).pares()) : Set.of();
 			List<String> brigas = new ArrayList<>();
-			for (List<Face> faces : planos.values()) {
-				for (int i = 0; i < faces.size(); i++) {
-					for (int j = i + 1; j < faces.size(); j++) {
-						Face p = faces.get(i);
-						Face q = faces.get(j);
-						if (p.dono().equals(q.dono()) || !p.extra().isEmpty() && !q.extra().isEmpty() && !p.extra().equals(q.extra())
-								|| !p.plano() && !q.plano() && p.sentido() != q.sentido()) {
-							continue;
-						}
-						if (t.categoria.daRua() && !daVariacao(p.extra()) && !daVariacao(q.extra())) {
-							continue;
-						}
-						// a cópia embutida de um tipo da rua (a moto da caçamba, a bicicleta do teto: lab/veiculos/_carga_no_carro.py, embutir) é o
-						// modelo dele, que este teste não confere (é da rua): as brigas dentro dela são as do original; as dela com o carro, sim
-						if (!copia(p.dono()).isEmpty() && copia(p.dono()).equals(copia(q.dono()))) {
-							continue;
-						}
-						double area = Math.max(0, Math.min(p.ret()[1], q.ret()[1]) - Math.max(p.ret()[0], q.ret()[0]))
-								* Math.max(0, Math.min(p.ret()[3], q.ret()[3]) - Math.max(p.ret()[2], q.ret()[2]));
-						if (area > 0.01) {
-							brigas.add(p.dono() + " e " + q.dono() + " (" + "xyz".charAt(p.eixo()) + ", " + String.format("%.2f", area) + " px²)");
-						}
-					}
+			for (int i = 0; i < b.textos().size(); i++) {
+				if (!doOriginal.contains(b.pares().get(i))) {
+					brigas.add(b.textos().get(i));
 				}
 			}
 			assertTrue(brigas.isEmpty(), t + ": faces pintadas no mesmo plano: " + brigas);

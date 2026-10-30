@@ -68,9 +68,10 @@ def corpo(m):
     tr.cubo(m, "veneziana_t", (-W + 3, Y_CAIXA + 4, ZC1 + tr.FOLGA), (W - 3, Y_TOPO - 3, ZC1 + tr.FOLGA), "grade_aco", None, uv="gpu/veneziana")
     tr.cubo(m, "fundo", (-W + 1, Y_CAIXA, ZC0 + 1), (W - 1, Y_CAIXA + 1, ZC1 - 1), "chassi", {"c": "interior"})
     tr.painel(m, "lado", W, Y_CAIXA, Y_TOPO - tr.FOLGA, ZC0 + 1, ZC1 - 1, "pintura", "d", zona=True, uv="gpu/lado_d")
-    # o lado esquerdo: a frente da primeira porta, o meio entre elas e o fim
+    # o lado esquerdo: a frente da primeira porta, o meio entre elas (só entre as faixas da moldura, que passam por cima dele) e o fim
     for k, (za, zb) in enumerate(((ZC0 + 1, PORTAS[0][0]), (PORTAS[0][1], PORTAS[1][0]), (PORTAS[1][1], ZC1 - 1))):
-        tr.painel(m, f"lado_pedaco{k}", -W, Y_CAIXA, Y_TOPO - tr.FOLGA, za, zb, "pintura", "e", zona=True, uv=f"gpu/lado_e{k}")
+        ya, yb = (Y_CAIXA + 2, Y_TOPO - 3) if k == 1 else (Y_CAIXA, Y_TOPO - tr.FOLGA)
+        tr.painel(m, f"lado_pedaco{k}", -W, ya, yb, za, zb, "pintura", "e", zona=True, uv=f"gpu/lado_e{k}")
     # a faixa de cima e a de baixo das portas (a moldura do vão)
     tr.painel(m, "moldura_alto", -W, Y_TOPO - 3, Y_TOPO - tr.FOLGA, PORTAS[0][0], PORTAS[1][1], "pintura", "e", zona=True, uv="gpu/moldura_alto")
     tr.painel(m, "moldura_baixo", -W, Y_CAIXA, Y_CAIXA + 2, PORTAS[0][0], PORTAS[1][1], "pintura", "e", zona=True, uv="gpu/moldura_baixo")
@@ -129,7 +130,7 @@ def cabo(m):
     m.grupo(g, (0, 0, 0))
     # do carretel desce até o chão na frente da caixa, corre pelo chão 2,5 m para a frente e sobe na ponta (o plugue no nariz do avião)
     tr.cubo(m, "desce", (x - 0.5, 1, ZC0 + 4), (x + 0.5, 12, ZC0 + 5), borracha, {"c": "nada"}, g)
-    tr.cubo(m, "no_chao", (x - 0.5, tr.FOLGA, Z0 - 40), (x + 0.5, 1.3, ZC0 + 5), borracha, None, g)
+    tr.cubo(m, "no_chao", (x - 0.5, tr.FOLGA, Z0 - 40), (x + 0.5, 1, ZC0 + 5), borracha, None, g)
     gs = "cabo_sobe"
     m.grupo(gs, (x, 1, Z0 - 40), pai=g, rotacao=(40, 0, 0))
     tr.cubo(m, "sobe", (x - 0.5, 0.5, Z0 - 56), (x + 0.5, 1.5, Z0 - 40.5), borracha, None, gs)

@@ -524,7 +524,7 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"carenagem", "lona", "motor", "turbina"}, new double[] {0, 0, 0, 0}, 0, 1, 2, 3)
-			.perfil(new int[][] {{-28, 28, 10}, {-28, 28, 33, 0}, {-28, 28, 33, 1}, {-28, 28, 31, 2}, {-28, 28, 23, 3}})),
+			.perfil(new int[][] {{-28, 28, 10}, {-28, 28, 33, 0}, {-28, 28, 33, 1}, {-28, 28, 34, 2}, {-28, 28, 23, 3}})),
 	PECA_CANOPI(new Ficha(Categoria.PECA, 50, 14)
 			.abertura(0.0F)
 			.eixos(0, 0).massa(0.1F)
@@ -636,7 +636,7 @@ public enum TipoDeCarro {
 			.portas(3)
 			.semRodas(4)
 			.afunda(0)
-			.formas(0b111, 0b11, 0b11, 0b11111, 0b11111)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
 			.extras(new String[] {"armario_1", "armario_2", "armario_3", "folhas_abertas", "folhas_fechadas", "giroflex", "maca", "porta_lateral_aberta", "porta_lateral_fechada"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 5)
 			.perfil(new int[][] {{-50, -49, 8}, {-49, -42, 17}, {-42, -22, 32}, {-22, 8, 46}, {8, 22, 47}, {22, 50, 46}, {-21, -17, 49, 5}})),
 	GERADOR_DE_SOLO(new Ficha(Categoria.MAQUINA, 42, 29)
@@ -662,7 +662,7 @@ public enum TipoDeCarro {
 			.eixos(-44, 40).massa(3.5F)
 			.portas(0)
 			.afunda(0)
-			.formas(0b1, 0b1, 0b1, 0b11111, 0b1)
+			.formas(0b1, 0b1, 0b1, 0b11111, 0b11111)
 			.extras(new String[] {"lona", "lona_rasgada", "malas_1", "malas_2", "malas_3"}, new double[] {0, 0, 0, 0, 0})
 			.perfil(new int[][] {{-60, -58, 7}, {-58, -57, 10}, {-57, -34, 15}, {-34, -10, 10}, {-10, -6, 12}, {-6, 18, 10}, {18, 46, 33}, {46, 52, 10}, {52, 57, 12}, {57, 58, 10}, {58, 60, 7}, {-58, 58, 10, 0}, {-58, 58, 10, 1}, {-58, 58, 10, 2}, {-58, 58, 10, 3}, {-58, 58, 10, 4}})),
 	HATCH_SEM_TETO(new Ficha(Categoria.MAQUINA, 58, 28)

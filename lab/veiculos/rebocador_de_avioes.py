@@ -101,7 +101,7 @@ def cabine(m):
     tr.cubo(m, "vidro_e", (x0 + 0.75, y0 + 4, z0 + 1.5), (x0 + 0.75, Y_CABINE - 1.5, z1 - 1.5), "vidro", None)
     tr.cubo(m, "vidro_d", (x1 - 0.75, y0 + 4, z0 + 1.5), (x1 - 0.75, Y_CABINE - 1.5, z1 - 1.5), "vidro", None)
     # a chapa de baixo da cabine (até a linha dos vidros), dos dois lados de fora
-    tr.cubo(m, "saia_f", (x0, y0 + tr.FOLGA, z0), (x1, y0 + 4, z0 + 0.5), "pintura", {"s": "interior"}, uv="rebocador/saia_fx")
+    tr.cubo(m, "saia_f", (x0 + 1.5, y0 + tr.FOLGA, z0), (x1 - 1.5, y0 + 4, z0 + 0.5), "pintura", {"s": "interior"}, uv="rebocador/saia_fx")
     tr.cubo(m, "saia_e", (x0, y0 + tr.FOLGA, z0 + 1.5), (x0 + 0.5, y0 + 4, z1 - 1.5), "pintura", {"l": "interior"}, uv="rebocador/saia_ez")
     tr.cubo(m, "banco", (x0 + 4, y0 + tr.FOLGA, z0 + 10), (x1 - 4, y0 + 5, z0 + 15), "banco", {"b": "nada"})
     tr.cubo(m, "encosto", (x0 + 4, y0 + 5, z0 + 14), (x1 - 4, y0 + 11, z0 + 15), "banco")

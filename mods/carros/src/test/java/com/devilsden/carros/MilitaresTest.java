@@ -92,10 +92,20 @@ class MilitaresTest {
 	static final List<TipoDeCarro> DA_PARTE_3_NO_FIM = List.of(TipoDeCarro.MOTO_DA_POLICIA, TipoDeCarro.PATINETE, TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA);
 	static final List<TipoDeCarro> PECAS_DA_PARTE_3 = List.of(TipoDeCarro.PECA_METADE_DIANTEIRA, TipoDeCarro.PECA_METADE_TRASEIRA);
 
+	/**
+	 * Os tipos da FRENTE 2C da decoração parte 3 (a onda 2, 30/10/2026): no fim do enum, depois dos da parte 3, MAQUINA (fora da rua: a Mistura
+	 * nunca os dá), e as PECA da 2C, depois das metades e antes do JIPE. Fora da impressão digital, como os da parte 3.
+	 */
+	static final List<TipoDeCarro> DA_2C_NO_FIM = List.of(TipoDeCarro.AMBULANCIA_DE_CAIXA, TipoDeCarro.GERADOR_DE_SOLO, TipoDeCarro.REBOCADOR_DE_AVIOES,
+			TipoDeCarro.ESTEIRA_DE_PORAO, TipoDeCarro.HATCH_SEM_TETO, TipoDeCarro.SEDA_SEM_TETO);
+	static final List<TipoDeCarro> PECAS_DA_2C = List.of(TipoDeCarro.PECA_TETO_DE_CARRO, TipoDeCarro.PECA_BARRA_DE_REBOQUE, TipoDeCarro.PECA_MOTOR_DE_AVIAO,
+			TipoDeCarro.PECA_CANOPI, TipoDeCarro.PECA_TANQUE_SUBALAR);
+
 	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3. */
 	static List<TipoDeCarro> depoisDoCaca() {
 		List<TipoDeCarro> l = new ArrayList<>(DA_VARIACAO_NO_FIM);
 		l.addAll(DA_PARTE_3_NO_FIM);
+		l.addAll(DA_2C_NO_FIM);
 		return l;
 	}
 
@@ -108,7 +118,7 @@ class MilitaresTest {
 			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo também (DA_VARIACAO_NO_FIM; as peças novas estão no TIPOS)
 			// ⛑ 18/10/2026 (a decoração parte 3): os da parte 3 também (DA_PARTE_3_NO_FIM e as metades do carro partido, PECAS_DA_PARTE_3)
 			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t) || DA_PARTE_3_NO_FIM.contains(t)
-					|| PECAS_DA_PARTE_3.contains(t)) {
+					|| PECAS_DA_PARTE_3.contains(t) || DA_2C_NO_FIM.contains(t) || PECAS_DA_2C.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();
@@ -167,6 +177,63 @@ class MilitaresTest {
 		}
 	}
 
+	/** A cadeia dos grupos de cada elemento, do de fora para o de dentro (pelo outliner), com o giro e a origem de cada um. */
+	private static void cadeias(JsonObject g, List<JsonObject> cima, Map<String, List<JsonObject>> saida) {
+		List<JsonObject> estes = new ArrayList<>(cima);
+		estes.add(g);
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonPrimitive()) {
+				saida.put(f.getAsString(), estes);
+			} else {
+				cadeias(f.getAsJsonObject(), estes, saida);
+			}
+		}
+	}
+
+	/** Algum giro na cadeia (ou no próprio elemento)? O from/to do cubo girado não é a posição dele no mundo. */
+	private static boolean girado(JsonObject el, List<JsonObject> cadeia) {
+		List<JsonObject> todos = new ArrayList<>(cadeia);
+		todos.add(el);
+		for (JsonObject g : todos) {
+			if (g.has("rotation")) {
+				float[] r = numeros(g, "rotation");
+				if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** O ponto do modelo depois dos giros da cadeia: o do grupo de dentro primeiro, cada um em volta da origem dele (os giros de um eixo só). */
+	private static double[] girar(double[] p, List<JsonObject> cadeia) {
+		double[] q = p.clone();
+		for (int k = cadeia.size() - 1; k >= 0; k--) {
+			JsonObject g = cadeia.get(k);
+			if (!g.has("rotation")) {
+				continue;
+			}
+			float[] r = numeros(g, "rotation");
+			float[] o = numeros(g, "origin");
+			int eixos = 0;
+			for (int eixo = 0; eixo < 3; eixo++) {
+				if (r[eixo] == 0) {
+					continue;
+				}
+				eixos++;
+				double a = Math.toRadians(r[eixo]);
+				int i = (eixo + 1) % 3;
+				int j = (eixo + 2) % 3;
+				double di = q[i] - o[i];
+				double dj = q[j] - o[j];
+				q[i] = o[i] + di * Math.cos(a) - dj * Math.sin(a);
+				q[j] = o[j] + di * Math.sin(a) + dj * Math.cos(a);
+			}
+			assertTrue(eixos <= 1, g.get("name").getAsString() + ": o giro de um eixo só");
+		}
+		return q;
+	}
+
 	private static float[] numeros(JsonObject o, String chave) {
 		float[] n = new float[3];
 		for (int i = 0; i < 3; i++) {
@@ -181,8 +248,10 @@ class MilitaresTest {
 			assertTrue(t.raio > 0 && t.raio <= 160, t + ": o raio " + t.raio);
 			JsonObject j = json(t);
 			Map<String, List<String>> doElemento = new HashMap<>();
+			Map<String, List<JsonObject>> cadeia = new HashMap<>();
 			for (JsonElement g : j.getAsJsonArray("outliner")) {
 				grupos(g.getAsJsonObject(), List.of(), doElemento);
+				cadeias(g.getAsJsonObject(), List.of(), cadeia);
 			}
 			double maior = 0;
 			float minX = Float.MAX_VALUE;
@@ -201,7 +270,11 @@ class MilitaresTest {
 					double z = (i & 4) == 0 ? de[2] : ate[2];
 					maior = Math.max(maior, Math.sqrt(x * x + y * y + z * z));
 				}
-				minY = Math.min(minY, de[1]);
+				// ⛑ 30/10/2026 (a frente 2C): os cubos dos grupos girados (as pernas do macaco tripé do caça em manutenção) ficam de fora do pé,
+				// como nas medidas do CarrosTest: o from/to deles não é a posição girada (a perna inclinada chega ao chão: conferida embaixo)
+				if (!girado(el, cadeia.getOrDefault(el.get("uuid").getAsString(), List.of()))) {
+					minY = Math.min(minY, de[1]);
+				}
 				boolean extra = false;
 				for (String g : doElemento.getOrDefault(el.get("uuid").getAsString(), List.of())) {
 					if (g.startsWith("extra_")) {
@@ -224,6 +297,20 @@ class MilitaresTest {
 			for (int i = 0; i < t.quantosExtras(); i++) {
 				assertTrue(extras.contains(t.extra(i)), t + ": o acessório " + t.extra(i) + " no modelo");
 			}
+			// ⛑ 30/10/2026 (a frente 2C): a ponta de baixo de cada perna do macaco tripé (lab/veiculos/_patio.py), girada, no chão (y = 0)
+			int pernas = 0;
+			for (JsonElement e : j.getAsJsonArray("elements")) {
+				JsonObject el = e.getAsJsonObject();
+				if (!el.get("name").getAsString().matches(".*_perna\\d_tubo")) {
+					continue;
+				}
+				pernas++;
+				float[] de = numeros(el, "from");
+				float[] ate = numeros(el, "to");
+				double[] pe = girar(new double[] {(de[0] + ate[0]) / 2, de[1], (de[2] + ate[2]) / 2}, cadeia.get(el.get("uuid").getAsString()));
+				assertEquals(0, pe[1], 0.01, t + " " + el.get("name").getAsString() + ": a perna do macaco no chão");
+			}
+			assertEquals(t == TipoDeCarro.CACA ? 9 : 0, pernas, t + ": as pernas dos três macacos tripé (o do nariz e os das asas)");
 			for (int[] k : t.caixasDoAviao()) {
 				for (int i = 0; i < 3; i++) {
 					assertTrue(k[i + 3] - k[i] >= 9, t + ": a caixa " + java.util.Arrays.toString(k) + " fina demais");

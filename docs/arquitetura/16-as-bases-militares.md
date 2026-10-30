@@ -366,6 +366,21 @@ bloqueios, nenhum veículo com a lataria num bloco sólido da obra ou numa peça
 nenhum par de bloqueios encostado; nenhuma peça no alcance ou no acesso de um aeroporto; e o transporte de 4 bases aéreas (40 seções),
 procurado mais longe, sem seção em cima de algo nem fora do núcleo.
 
+### A frente 2C nas bases (a decoração parte 3, a onda 2, 30/10/2026; o `NaBase2C`, no mod Carros)
+Um passo depois do `NaBase` (o `NaBase.perto` pede o `NaBase2C.daBase` e o `NaBase2C.doBloqueio` em cima da lista de antes; na
+`RegraDa2C.naRegraDeAntes`, a lista de antes, exata). Tudo é proposta do agente:
+- **O CAÇA EM MANUTENÇÃO** (`caca_em_manutencao`, MI 24): o caça de cada parte "hangar_do_caca" do desenho (o retângulo no mundo pela
+  `Colocada`) ganha, em 70% deles, de 1 a 3 acessórios de solo (os calços amarelos nas três rodas, os três macacos tripé debaixo do nariz e
+  das asas, a tubeira aberta com as tampas do motor levantadas, as vedações vermelhas das tomadas e da tubeira com as fitas, a lona do canopi,
+  a escada de embarque encostada); o da "linha_de_voo", a escada em 15%, os calços em 30%, as vedações em 20%. Os calços, a escada e os
+  macacos só com o trem; a lona do canopi só com o canopi fechado; nada no destruído. No chão do hangar, a TURBINA FINA no berço (35%), o
+  CANOPI SOLTO (20%) e o TANQUE no carrinho (25%), cada um no primeiro lugar livre de dentro do hangar. O calço e o macaco tripé são os
+  desenhos compartilhados do `lab/veiculos/_patio.py` (a 4C e a 4A usam).
+- **OS PERTENCES LARGADOS NA REVISTA** (`pertences_largados`, MI 34): em 20% dos bloqueios das "entrada" (nunca no rompido), no acostamento
+  do lado de quem chegava, entre a barreira e o primeiro carro da fila: o monte de 6 a 14 malas (as novas e a de hoje, metade abertas), a
+  bicicleta deitada em 40%, o porta-malas do primeiro carro da fila aberto em 50% e a mancha `REVISTA` da `Carga` para a decoração. A mesa e a
+  cadeira de campanha ficam para a onda 4.
+
 ## A prova de que o resto fica igual
 
 - `BasesTest.oRestoSaiIgualComOuSemAsBases`: os aeroportos, as pistas de terra, as quedas, os distritos industriais, os postos das

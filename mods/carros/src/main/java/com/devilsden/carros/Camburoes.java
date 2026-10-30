@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
 import com.devilsden.ruinas.cidade.Planta;
@@ -66,7 +66,7 @@ public final class Camburoes {
 	 * As viaturas de um LUGAR ('doLugar': a lista inteira dele) com as trocas: cada viatura sorteada vira o camburão se ele cabe ('cabe': o desenho
 	 * do lote ou as reservas da rua) sem encostar nos outros veículos do lugar (já com as trocas de antes dele) nem nos 'vizinhos'.
 	 */
-	static List<Carro> trocar(List<Carro> doLugar, double chance, long cidade, boolean metropole, List<Carro> vizinhos, Predicate<Carro> cabe) {
+	static List<Carro> trocar(List<Carro> doLugar, double chance, long cidade, boolean metropole, List<Carro> vizinhos, BiPredicate<Carro, Carro> cabe) {
 		if (!RegraDa2C.ativa() || doLugar.isEmpty()) {
 			return doLugar;
 		}
@@ -80,7 +80,7 @@ public final class Camburoes {
 			List<Carro> outros = new ArrayList<>(saida);
 			outros.remove(i);
 			outros.addAll(vizinhos);
-			if (Pegada.temMeio(c) && cabe.test(c) && !NaFrente.encostaEmAlgum(c, outros)) {
+			if (Pegada.temMeio(c) && cabe.test(c, v) && !NaFrente.encostaEmAlgum(c, outros)) {
 				saida.set(i, c);
 			}
 		}
@@ -104,18 +104,26 @@ public final class Camburoes {
 			Frota.Cidade cidade = ruas.isEmpty() ? null : Frota.cidade(rodovias, ruas.get(0));
 			long sc = cidade != null ? cidade.semente() : p.semente();
 			boolean metro = cidade != null && cidade.metropole();
-			return trocar(daFrente, NA_DELEGACIA, sc, metro, vizinhos, c -> naRua(rodovias, ruas, c));
+			return trocar(daFrente, NA_DELEGACIA, sc, metro, vizinhos, (c, v) -> naRua(rodovias, ruas, c, v));
 		});
 	}
 
-	/** O camburão na rua não encosta nas reservas de nenhum trecho perto (o mobiliário, os bloqueios). */
-	private static boolean naRua(Rodovias rodovias, List<Trecho> ruas, Carro c) {
+	/**
+	 * O camburão na rua não encosta em nenhuma reserva de trecho perto (o mobiliário, os bloqueios) que a viatura de hoje no lugar dele não
+	 * encosta. ⛑ 30/10/2026 (o diagnóstico do mundo da semente 20261003: nenhum camburão nos bloqueios a até 32.000): a viatura do bloqueio fica
+	 * DENTRO da reserva do próprio bloqueio (as 19 de 10 bloqueios), e a regra "nenhuma reserva" nunca deixava trocar; agora só valem as
+	 * reservas novas (a pegada maior do camburão em cima de um poste, de um banco, de outro bloqueio).
+	 */
+	private static boolean naRua(Rodovias rodovias, List<Trecho> ruas, Carro c, Carro deHoje) {
 		for (Trecho t : ruas) {
 			com.devilsden.ruinas.estrada.Sinalizacao s = rodovias.sinalizacaoDe(t);
 			List<double[]> r = new ArrayList<>(s != null ? s.reservas(t) : List.of());
 			r.addAll(rodovias.reservasDosBloqueios(t));
-			if (Frota.encosta(c, t, r)) {
-				return false;
+			for (double[] k : r) {
+				List<double[]> uma = List.<double[]>of(k);
+				if (Frota.encosta(c, t, uma) && !Frota.encosta(deHoje, t, uma)) {
+					return false;
+				}
 			}
 		}
 		return true;
@@ -147,7 +155,7 @@ public final class Camburoes {
 			vizinhos.addAll(Frota.daEstrada(rodovias, b.t()));
 			Frota.Cidade cidade = Frota.cidade(rodovias, b.t());
 			long sc = cidade != null ? cidade.semente() : b.t().semente();
-			return trocar(deAntes, NO_BLOQUEIO, sc, cidade != null && cidade.metropole(), vizinhos, c -> naRua(rodovias, List.of(b.t()), c));
+			return trocar(deAntes, NO_BLOQUEIO, sc, cidade != null && cidade.metropole(), vizinhos, (c, v) -> naRua(rodovias, List.of(b.t()), c, v));
 		});
 	}
 
@@ -160,7 +168,7 @@ public final class Camburoes {
 			long cidade = planta instanceof PlantaDoPresidio pp ? pp.cidade().semente() : p.semente();
 			Volume v = desenho.get();
 			List<Carro> motos = MotosDaPolicia.doPresidio(rodovias, planta, p);
-			return trocar(doPresidio, NO_PRESIDIO, cidade, true, motos, c -> Vagas.cabe(c, p, v, List.of()));
+			return trocar(doPresidio, NO_PRESIDIO, cidade, true, motos, (c, deHoje) -> Vagas.cabe(c, p, v, List.of()));
 		});
 	}
 

@@ -148,8 +148,8 @@ def numeros(m):
 def manutencao(m):
     """O CAÇA EM MANUTENÇÃO (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026; a lista §3.3, `caca_em_manutencao`, MI 24): os acessórios
     de solo, cada um sorteado pelo lugar (nunca o mesmo kit; mods/carros NaBase): os CALÇOS amarelos nas três rodas (o desenho compartilhado
-    do lab/veiculos/_patio.py, que o `calco_de_roda` da 4C usa), os três MACACOS TRIPÉ debaixo do nariz e das asas (o caça erguido 6 px: o
-    chão do modelo fica 6 px abaixo das rodas; o desenho do `macaco_de_aviao` da 4A), a TUBEIRA ABERTA (sem a turbina: as tampas do
+    do lab/veiculos/_patio.py, que o `calco_de_roda` da 4C usa), os três MACACOS TRIPÉ debaixo do nariz e das asas, com a cabeça encostada
+    na barriga e no intradorso (o desenho do `macaco_de_aviao` da 4A; a origem do caça fica no chão: o MilitaresTest), a TUBEIRA ABERTA (sem a turbina: as tampas do
     compartimento do motor levantadas e o vão escuro), as VEDAÇÕES vermelhas nas tomadas de ar e na tubeira com as fitas penduradas (pano
     liso, sem letra), a VEDAÇÃO DO CANOPI (a lona cinza amarrada sobre o vidro) e a ESCADA de embarque amarela encostada na cabine."""
     import _patio as pt
@@ -160,9 +160,9 @@ def manutencao(m):
         pt.par_de_calcos(m, f"calcos_{ld}", x, 7, 5, grupo=g)
     g = "extra_trem_macaco"
     m.grupo(g, (0, 0, 0))
-    pt.macaco_tripe(m, "macaco_nariz", 0, -68, 26, pai=g, y0=-6)
+    pt.macaco_tripe(m, "macaco_nariz", 0, -68, 26, pai=g)
     for ld, x in (("e", -40), ("d", 40)):
-        pt.macaco_tripe(m, f"macaco_{ld}", x, 18, Y_ASA0, pai=g, y0=-6)
+        pt.macaco_tripe(m, f"macaco_{ld}", x, 18, Y_ASA0, pai=g)
     g = "extra_tubeira_aberta"
     m.grupo(g, (0, 0, 0))
     for ld, sx in (("e", -1), ("d", 1)):
@@ -196,7 +196,7 @@ def manutencao(m):
     for k in range(6):
         y = 6 + k * 8
         m.cubo(f"escada_degrau{k}", (-27.5, y, -71), (-26.5, y + 1, -67), "aco", grupo=ge)
-    m.cubo("escada_ganchos", (-27.5, 49, -73), (-25.5, 51, -65), "aco", grupo=ge)
+    m.cubo("escada_ganchos", (-27.4, 49, -73), (-25.5, 51, -65), "aco", grupo=ge)
 
 
 def caixas(m):

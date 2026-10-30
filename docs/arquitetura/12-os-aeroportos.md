@@ -393,6 +393,24 @@ por ar). Manter o registro deixaria na aba de construção o brinquedo de 1 m qu
 com os tipos escada, escada_na_porta, fila, trator e carreta ([[05-ferramentas-de-teste]]); o roteiro proposto,
 `mods/dev/roteiros/ajuste-m4a1-logistica.txt`.
 
+### O atendimento de solo, o motor no berço e os destroços (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026; o mod Carros)
+Um passo depois do `NoAeroporto` (os veículos de hoje e os aviões não mudam; os novos desviam deles pela mesma regra: a caixa longe das de
+hoje, as colunas no pátio e no chão livre, a caixa com a altura longe das dos aviões, nenhuma célula numa célula de avião), o
+`AtendimentoDeSolo` põe, em volta do avião de cada POSIÇÃO (as famílias de jato e o turbo-hélice; as medidas de cada família: a roda do nariz,
+o porão, a meia fuselagem, a soleira, a envergadura, os motores, `AtendimentoDeSolo.FAMILIAS`, proposta do agente):
+- o GERADOR DE SOLO (25% das posições): à direita e à frente da roda do nariz, de frente para ela, o cabo esticado até debaixo do nariz (ou
+  enrolado, ou cortado), as portas de inspeção abertas e o miolo vazio em 80%; e 1 ou 2 soltos por aeroporto;
+- o REBOCADOR (25% das posições com jato, no máximo 2 por aeroporto): de frente para o avião, a barra engatada na roda do nariz (60%), ou
+  solto com a barra atrás, ou sem ela; e a BARRA SOLTA no chão junto de 1 a 3 posições;
+- a ESTEIRA DE PORÃO (35% das posições): de través do lado direito, a ponta na fuselagem na altura do porão (a lança do Mecanismo sobe a
+  esteira até a soleira da família), 1 a 3 malas paradas na subida em 30%, a lona inteira, rasgada ou sem; tombada em 5%;
+- a CENA DO ATENDIMENTO PARADO (25% dos aeroportos, uma posição): tudo junto, os cones das Ruínas nas pontas das asas e na frente dos
+  motores e as malas novas caídas debaixo do porão (a abandonada às pressas espalha as malas; a saqueada as abre).
+O `Destrocos2C` põe o MOTOR NO BERÇO em 40% dos hangares (de 24 de lado ou mais: o lote do HANGAR, `Vagas.cabe` no desenho dele, longe do avião
+do hangar), o berço vazio em 25% deles; e troca, na mesma célula, metade das malas dos destroços por uma das novas e 12% das chapas
+retorcidas pelo CARRINHO DE BORDO (as chapas só saem em volta do partido e do destroçado). A câmera: o `/dd veiculos2c ir gerador|rebocador|
+esteira|barra|cena_atendimento|motor_no_berco|malas_novas|carrinho_de_bordo` ([[05-ferramentas-de-teste]]).
+
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um
 fora da pista e, desde o M4A2e1, um na frente de cada hangarzinho (a aviação geral, abaixo); o rumo na convenção do

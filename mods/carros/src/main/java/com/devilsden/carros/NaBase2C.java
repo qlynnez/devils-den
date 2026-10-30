@@ -19,7 +19,7 @@ import com.devilsden.ruinas.povoado.Povoados;
  * cada coisa nova num sorteio à parte, pela semente da base ou do bloqueio):
  * <ul>
  * <li>O CAÇA EM MANUTENÇÃO (a lista §3.3, `caca_em_manutencao`, MI 24): no HANGAR DO CAÇA, NO_HANGAR dos caças ganham de 1 a 3 acessórios de solo
- * (nunca o mesmo kit: os calços, os macacos tripé com o caça erguido 6 px, a tubeira aberta sem a turbina, as vedações vermelhas com as fitas, a
+ * (nunca o mesmo kit: os calços, os macacos tripé debaixo do nariz e das asas, a tubeira aberta sem a turbina, as vedações vermelhas com as fitas, a
  * vedação do canopi, a escada encostada); na LINHA DE VOO, a escada em 15%, os calços em 30%, as vedações em 20% (os macacos e a tubeira só no
  * hangar). As regras: os calços e a escada só com o trem; as vedações só no parado (o grau 0); nada no destruído. E no chão do hangar: a TURBINA
  * FINA no berço (o motor_no_berco, a forma do caça) em TURBINA dos hangares (com o caça da tubeira aberta em metade deles), o CANOPI SOLTO em
@@ -121,7 +121,7 @@ public final class NaBase2C {
 		return new DaBase(List.copyOf(saida), List.of(), null);
 	}
 
-	/** O caça do hangar: de 1 a 3 acessórios de solo (NO_HANGAR deles), com as regras; erguido 6 px nos macacos. */
+	/** O caça do hangar: de 1 a 3 acessórios de solo (NO_HANGAR deles), com as regras. */
 	static Carro noHangar(Carro c, SplittableRandom r) {
 		TipoDeCarro t = TipoDeCarro.CACA;
 		boolean tem = r.nextDouble() < NO_HANGAR;
@@ -160,7 +160,7 @@ public final class NaBase2C {
 		return !c.deRodas() || (c.extras() & TipoDeCarro.CACA.bit("trem")) == 0 && c.ferrugem() >= 3;
 	}
 
-	/** As regras: os calços, a escada e os macacos só com o trem; a vedação do canopi só com o canopi fechado; erguido nos macacos. */
+	/** As regras: os calços, a escada e os macacos só com o trem; a vedação do canopi só com o canopi fechado; nos macacos, sem os calços. */
 	static Carro coerente(Carro c, int ex, boolean temTrem) {
 		TipoDeCarro t = TipoDeCarro.CACA;
 		if (!temTrem) {
@@ -170,9 +170,8 @@ public final class NaBase2C {
 			ex &= ~t.bit("vedacao_do_canopi");
 		}
 		if ((ex & t.bit("trem_macaco")) != 0) {
-			// no macaco, as rodas soltas do chão: o caça sobe 6 px e os calços saem
+			// nos macacos (a cabeça encostada na barriga e na asa), sem os calços
 			ex &= ~t.bit("trem_calcos");
-			return c.comPintura(c.cor(), c.cor2(), ex).comChao(c.chao() + 6 / 16.0);
 		}
 		return c.comPintura(c.cor(), c.cor2(), ex);
 	}
@@ -187,7 +186,7 @@ public final class NaBase2C {
 		boolean canopi = r.nextDouble() < CANOPI;
 		boolean tanque = r.nextDouble() < TANQUE;
 		long s = r.nextLong();
-		double chao = caca.chao() - ((caca.extras() & TipoDeCarro.CACA.bit("trem_macaco")) != 0 ? 6 / 16.0 : 0);
+		double chao = caca.chao();
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(s));
 		if (turbina) {
 			Carro c = new Carro(TipoDeCarro.PECA_MOTOR_DE_AVIAO, 0, 0, chao, 0, 0, 0, Postura.Apoio.CHAO, 0xC8A23A, -1, 2, 0, 0, -1, -1, 0,

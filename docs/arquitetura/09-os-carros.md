@@ -1102,6 +1102,64 @@ do agente.
   da frente e a porta do motorista aberta, e o helicóptero de cada queda (2 no mundo 11) dentro da caixa dela; o `MilitaresSemSobreposicaoTest` (2.388
   veículos, nenhuma sobreposição) e o `RodoviasDeAntesTest` (a Frota igual) passam.
 
+### A decoração parte 3, a frente 2C: os veículos dos públicos, as malas novas e o atendimento de solo (30/10/2026)
+O pedido do dono (17/10/2026, [[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista executável
+(`docs/design/estudos/decoracao3/lista.md`) pôs na 2C as 17 linhas do B dos veículos dos públicos: o camburão, o pátio de apreensão, o
+desencarcerador, o carro do teto cortado, o caminhão na baia, o caça em manutenção, os pertences largados, a ambulância de caixa, o socorro
+na marquise, o gerador de solo, o rebocador, a esteira de porão, o motor no berço, a mala rígida, a bolsa de viagem, o carrinho de bordo e a
+cena do atendimento parado. Tudo aqui é PROPOSTA do agente (as chances, as formas, os lugares); a palavra final é a foto no jogo (o roteiro
+`mods/dev/roteiros/d3-2c.txt`, no mundo novo `teste_d3_2c`).
+
+⚑ **A chave é a `RegraDa2C`** (Carros): na regra de antes (o ThreadLocal das provas), na regra de antes da parte 3 (`Estacionar.semAParte3`)
+e no mundo sem a parte 3 (`RegraDaParte3.antes`, das Ruínas), nada da 2C nasce e cada lista de antes sai exata. Com ela, cada coisa nova sai
+de um SORTEIO À PARTE (os sais `0xCA77_0060` a `0x006B`) e entra DEPOIS dos veículos de antes (nenhum sorteio de antes anda); as trocas (o
+camburão no lugar da viatura, a ambulância de caixa e a da marquise no lugar da ambulância, o carro do teto cortado no lugar do batido de
+frente) só acontecem se o novo cabe sem encostar em ninguém, senão o de antes fica.
+
+| tipo | medidas (px) | o que é |
+|---|---|---|
+| AMBULANCIA_DE_CAIXA | 100 x 36 x 46 (o giroflex a 49) | a cabine baixa de caminhão leve e o MÓDULO quadrado, mais largo e mais alto que ela; a faixa da cidade (a cor 2) embaixo e no alto, a cruz vermelha num quadrado branco nos lados e no teto; os acessórios: as duas folhas de trás (fechadas ou abertas), a porta de correr (fechada ou corrida), 3 armários de fora abertos, o giroflex, a maca (o socorro a tira); a do RESGATE dos bombeiros é o vermelho com a faixa branca (`Pinturas.ambulanciaDeCaixa`) |
+| GERADOR_DE_SOLO | 42 x 29 x 22 | a caixa de chapa com as venezianas, o painel dos mostradores sem número, o carretel; as portas de inspeção fechadas ou ABERTAS com o miolo vazio; o cabo esticado até o nariz, enrolado ou cortado (o cobre levado) |
+| REBOCADOR_DE_AVIOES | 108 x 45 x 18 (a cabine a 34) | o corpo chato de lastro, as 4 rodas encaixadas, a cabine baixa no canto; a BARRA DE REBOQUE amarela de 4,5 m engatada na frente ou atrás (a solta é a PECA_BARRA_DE_REBOQUE, 80 x 7); o giroflex âmbar |
+| ESTEIRA_DE_PORAO | 120 x 32 (a cabine a 33) | o chassi, a cabine aberta do operador, a ESTEIRA na "lanca" do Mecanismo (a ponta sobe até a soleira do porão), a lona inteira ou rasgada, 1 a 3 malas paradas na subida |
+| HATCH_SEM_TETO, SEDA_SEM_TETO | 58 e 68 x 28 | o hatch e o sedã cortados pela função `lab/veiculos/_sem_teto.py`: sem o teto, as colunas no toco de 2 px, sem as portas, o para-brisa dobrado no capô; amassa a frente como o carro (o resgate é o batido de frente) |
+| PECA_TETO_DE_CARRO | 30 x 26 x 4 | o teto cortado com os tocos das colunas, na cor do carro; virado (a rolagem 180) em 60% |
+| PECA_MOTOR_DE_AVIAO | 64 x 28 (até 34) | o berço amarelo de transporte; o TURBOFAN sem a carenagem (o fan, os anéis, as caixas, o cone), com a carenagem ou a lona rasgada; a TURBINA FINA do caça; sem nenhum, o berço vazio |
+| PECA_CANOPI, PECA_TANQUE_SUBALAR | 50 x 14, 52 x 13 | o canopi solto do caça nos calços de madeira (o vidro do sorteio); o tanque subalar no carrinho |
+
+Os de antes que ganham acessórios (a chance 0 na ficha; o nome depois dos de antes; `TipoDeCarro.ACESSORIOS_DA_2C`, que o `Pinturas.de` e o
+`Pinturas.militar` não sorteiam, `semSorteio`): a PICAPE_DUPLA com o XADREZ do camburão (a caixa gradeada na caçamba com a faixa da farda e a
+estrela, a porta fechada ou pendurada, as frestas, o giroflex comprido, o farol de busca: `Pinturas.camburao`) e o CACA em manutenção (os
+calços, os macacos tripé, a tubeira aberta, as vedações vermelhas com as fitas, a lona do canopi, a escada encostada). Os MIÚDOS novos
+(`BlocoMiudo`, `lab/gera_miudos_2c.py`; `Miudos2C`): a mala de bordo, a mala grande, a bolsa de viagem (com a sacola xadrez), o carrinho de
+bordo, o desencarcerador e a bolsa de resgate (3 formas x 4 cores cada), postos por último no chunk como a mala de hoje.
+
+**Os lugares:**
+- **O camburão** (`Camburoes`): troca a viatura da frente da delegacia (30%), 1 em 4 viaturas dos bloqueios, 25% das do presídio e 10% dos
+  pátios de apreensão; na pose da viatura, só se a pegada maior não encosta nos veículos do lugar, nos vizinhos (a Frota da rua, as motos da
+  polícia) e cabe na rua (as reservas) ou no desenho (`Vagas.cabe`).
+- **O pátio de apreensão** (`NoPatioDaDelegacia`): no pátio de trás da delegacia (a base 11), em 20% das delegacias da metrópole e 8% das da
+  vila: só motos (6 a 14), motos e carros, o monte (algumas de rodas para o alto), a fileira certinha, o meio vazio (3 motos); a viatura velha
+  sem rodas (10%), o camburão (10%), a moto da polícia (20%: o pátio de trás que a 1C deixou para a base 11), o carro do teto cortado (5%), a
+  bicicleta jogada (40%); a moto sem roda só aqui.
+- **O quartel** (`NoQuartel`): em 40% dos quartéis, cada baia da base 11 sorteia o CAMINHÃO dentro (40%; um por quartel; o bombeiro se a baia
+  tem o fundo dele, senão a ambulância de caixa do resgate), a VAZIA COM A MANCHA (40%) e a VAZIA (20%): o contrato `NoQuartel.baias` com a
+  decoração; e o CARRO DE TREINO em 30% dos pátios de trás (o cortado sem rodas em cima de 4 pilhas de pneus, o teto ao lado, uma porta, o
+  desencarcerador em metade).
+- **O resgate na rodovia** (`Resgates`): o hatch ou o sedã de rodas, sozinho, com a frente batida pesada (os mesmos do `CarroPartido`, nunca
+  um que parte), em 6% deles, vira o do teto cortado com o teto virado no acostamento, uma ou duas portas, o desencarcerador do lado, 3 a 5
+  cones e, em metade, o caminhão de bombeiro ou a ambulância de caixa do resgate parado atrás.
+- **O hospital** (`NoHospital`): a ambulância do `NaFrente` vai para debaixo da MARQUISE em 40% (ao comprido da fachada: de ré, a van de 5,5
+  blocos não cabe nos 4 de fundo do lote), vira a de CAIXA em 35% (10% na vila) e tem o SOCORRO em 8% (a porta de trás aberta, a bolsa de
+  resgate no chão, a mancha `SOCORRO`: o gancho da 2S).
+- **O pátio do aeroporto, os hangares e os destroços** (`AtendimentoDeSolo`, `Destrocos2C`): [[12-os-aeroportos]].
+- **As bases** (`NaBase2C`: o caça em manutenção, as peças do hangar do caça, os pertences no bloqueio): [[16-as-bases-militares]].
+
+**No mundo:** o `Estacionar.veiculosDoChunk` soma os da cidade e da rodovia aos de antes (antes do filtro da queda e da coleta); o `construir`
+põe os do pátio do aeroporto com o Mecanismo (a esteira), os motores dos hangares e, por último, os miúdos da 2C (`porMiudos2C`: a célula livre,
+a face de cima firme embaixo); o `NaBase` põe os da base e as malas dos pertences. A câmera: `/dd veiculos2c ir COISA INDICE VISTA DIST ALT` e
+`/dd veiculos2c contar RAIO` ([[05-ferramentas-de-teste]]).
+
 ## Medido
 
 ### Na conta (CarrosTest, 16 testes, 06/10/2026)

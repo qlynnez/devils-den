@@ -30,6 +30,7 @@ Z0, Z1 = -60, 60
 EIXOS = (-44, 40)
 RAIO = 5
 X_RODA = 13
+LARGURA_DA_RODA = 4
 Y_CHASSI = (5, 10)
 XE = 6                      # o eixo da esteira (do lado direito)
 ME = 6.5                    # a meia largura da esteira (13 px = 0,8 m)
@@ -62,8 +63,16 @@ META = {
 def chassi(m):
     preto = tr.PRETO
     y0, y1 = Y_CHASSI
-    tr.seg(m, "chassi", (-W + 2, y0, Z0 + 2), (W - 2, y1, Z1 - 2), "pintura", {"c": "chassi"}, passo=58, zona=None)
-    tr.painel(m, "saia", -W + 2, y0, y1, Z0 + 2, Z1 - 2, "pintura", "e", zona=True, uv="esteira/saia")
+    # o miolo do chassi entre as rodas e as laterais de fora delas, em três pedaços (o vão de cada roda aberto): a roda dentro do chassi
+    # de largura inteira tinha a face de fora e a de cima nos planos do chassi (pontilhavam no jogo). As laterais amassam nos lados
+    xr = X_RODA - LARGURA_DA_RODA / 2
+    tr.seg(m, "chassi", (-xr, y0, Z0 + 2), (xr, y1, Z1 - 2), "pintura", {"c": "chassi"}, passo=58, zona=None)
+    trechos = ((Z0 + 2, EIXOS[0] - RAIO - 0.5), (EIXOS[0] + RAIO + 0.5, EIXOS[1] - RAIO - 0.5), (EIXOS[1] + RAIO + 0.5, Z1 - 2))
+    for lado, s, _ in tr.lados():
+        xa, xb = sorted((s * xr, s * (W - 2)))
+        for k, (za, zb) in enumerate(trechos):
+            tr.seg(m, f"lateral_{lado}{k}", (xa, y0, za), (xb, y1, zb), "pintura", {"c": "chassi"}, passo=58, zona=f"lado_{lado}",
+                   uv=f"esteira/lateral{k}")
     tr.cubo(m, "para_choque_f", (-W + 2, 3, Z0 + tr.FOLGA), (W - 2, 7, Z0 + 2), "borracha", {"s": "nada"}, uv="esteira/para_choque")
     tr.cubo(m, "para_choque_t", (-W + 2, 3, Z1 - 2), (W - 2, 7, Z1 - tr.FOLGA), "borracha", {"n": "nada"}, uv="esteira/para_choque")
     # a coluna de trás que segura o pivô da esteira e a de frente (o macaco que a sobe: o pé fica no chassi)
@@ -80,7 +89,7 @@ def chassi(m):
     for k, z in enumerate((zc0 + 1, zc1 - 2)):
         tr.cubo(m, f"pilar{k}", (xc0, 18, z), (xc0 + 1.5, 32, z + 1), preto, {"b": "nada", "c": "nada"}, uv="esteira/pilar")
     tr.cubo(m, "teto", (xc0, 32, zc0), (xc1 - 4, 33, zc1), "pintura", {"b": "interior"}, zona="teto")
-    tr.cubo(m, "para_brisa", (xc0 + 1.5, 22, zc0 + 0.5), (xc1 - 5, 31.5, zc0 + 0.5), "grade", None)
+    tr.cubo(m, "tela_da_cabine", (xc0 + 1.5, 22, zc0 + 0.5), (xc1 - 5, 31.5, zc0 + 0.5), "grade", None)
     # o capô do motor na frente esquerda (a caixa baixa) e as faixas de alerta na ponta
     tr.cubo(m, "capo", (-W + 1, y1, Z0 + 3), (-1, 15, Z0 + 26), "pintura", {"b": "nada"}, zona="frente")
     tr.cubo(m, "alerta", (-W + 2, 7, Z0), (W - 2, 10, Z0), tr.ALERTA, None)
@@ -135,7 +144,7 @@ def modelo():
     tr.preparar(m, tr.SO_LADOS, vidro=False)
     chassi(m)
     esteira(m)
-    sv.rodas(m, X_RODA, EIXOS, RAIO, 4, "esteira")
+    sv.rodas(m, X_RODA, EIXOS, RAIO, LARGURA_DA_RODA, "esteira")
     tr.gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas")
     return m
 
