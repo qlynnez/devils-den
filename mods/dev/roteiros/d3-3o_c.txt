@@ -1,0 +1,59 @@
+# A FRENTE 3O, a 2ª rodada, parte c (31/10/2026): as placas e o saque do cobre refeitos (a 1ª: a mão saiu preta, o saque no canto) e o
+# rombo (a 1ª rodada esgotou os 20 minutos antes dele). Duas vistas por coisa. Mundo novo.
+mundo teste_d3_3o_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o origem -2720 -4573
+comando dd obras3o ir placa_seta 1 frente 3 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_seta_b
+comando dd obras3o ir placa_mao 0 frente 3 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_mao_b
+comando dd obras3o ir placa_mao 1 frente 3 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_mao_b2
+comando dd obras3o ir saque_do_cobre 0 diagonal_tras 6 4
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_b
+comando dd obras3o ir saque_do_cobre 0 cima 0 10
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_cima_b
+comando dd obras3o ir saque_do_cobre 1 diagonal 6 4
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_b2
+comando dd obras3o ir saque_patio_inteiro 0 diagonal_tras 8 5
+sincronizar 24000
+esperar 500
+foto d3o_saque_patio_inteiro_b
+comando dd obras3o ir saque_patio_inteiro 0 outro_lado 8 5
+sincronizar 24000
+esperar 500
+foto d3o_saque_patio_inteiro_b2
+comando dd obras3o ir rombo 0 frente 6 2
+sincronizar 24000
+esperar 500
+foto d3o_rombo
+comando dd obras3o ir rombo 0 tras 6 2
+sincronizar 24000
+esperar 500
+foto d3o_rombo_2
+comando dd obras3o ir picape_do_saque 0 diagonal 6 3
+sincronizar 24000
+esperar 500
+foto d3o_picape_do_saque
+distancia 12
+sair

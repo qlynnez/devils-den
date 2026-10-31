@@ -1,6 +1,6 @@
 ---
 title: A mineradora — a pedreira de brita parada na franja das metrópoles, com o minério de ferro empobrecido do dono (a frente 1M da decoração parte 3)
-atualizado: 25/10/2026
+atualizado: 31/10/2026
 cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia, PedraDaMina, PoDePedra, RegraDoArranjo —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora; desde 25/10/2026, o ARRANJO que varia de uma mina para outra (o pedido do dono) com a digital da mina, e a busca do /dd mineradora ir a 32.000 (o roteiro d3-conserto)
 ---
 
@@ -110,6 +110,25 @@ arranjo. Agora, pela semente da mina (o canal 2129, `C_ARRANJO`, um sorteio para
   o ESTADO inteira, esqueleto, rasgada, com a brita ou no chão). O cliente põe a correia e o volante no recorte (`CamadasDaMineradora`).
 - O `Material` ganhou, no fim, `MINA_ROCHA`, `MINA_RACHAO`, `MINA_PO_DE_PEDRA`, `MINA_MINERIO`, `MINA_VOLANTE` e `MINA_CORREIA` (o código das
   células de antes não muda).
+
+### A 3O na mina: a peneira, o pneu gigante, a drenagem e as placas (a decoração parte 3, a frente 3O, 31/10/2026)
+⚑ Proposta do agente, para o dono julgar nas fotos. O `PlantaDaMineradora.obras3O` (no fim do construtor; o sorteio próprio, a semente do
+sítio com o `SAL_3O`, 0x3D300B5AC0B42251) põe as obras novas no FIM da lista: as de antes, os marcos de antes, as correias e os caminhões
+ficam iguais e na mesma ordem, e o chão de cada coluna não muda. Cada peça só em pátio (ou no fundo da cava) plano e livre, longe das
+obras, das correias, dos cavaletes e dos caminhões; girada e espelhada com a planta (o `dirNaObra`). Na `RegraDa3O` de antes, nada.
+- A BOMBA DE DRENAGEM a diesel nos patins, no fundo da cava, com a mangueira chata até a bacia seca (50% das cavas).
+- A TORRE DE PENEIRAMENTO na grande (60%): a viga, os pisos de grade, as PENEIRAS VIBRATÓRIAS e o britador cônico; um andar desabado às
+  vezes. Na oficina da grande: a PENEIRA DE RESERVA de lado no pátio (40%), as TELAS encostadas na parede (50%), o PNEU GIGANTE de pé na
+  parede de fora (70%) e a fileira dos EPIs ao norte do portão (60%).
+- Os PNEUS GIGANTES do pátio (65% das minas: 1 ou 2 deitados perto da oficina ou do estacionamento, raro dois empilhados, o cortado às
+  vezes) e o MEIO PNEU DE MARCO na beira da estrada de mina, a cada 30 a 60 blocos (até 3).
+- Os CARRETÉIS (70% das minas, de 2 a 4, quase todos vazios) e a placa do capacete na guarita.
+- Os blocos `peneira_vibratoria` e `pneu_gigante` (no `BlocosDaMineradora`, sobre a `PecaComVariante`; o pneu de 2 × 2 em 4 partes, de pé
+  ou deitado; a arte em `lab/obras_3o.py`); o carretel, a bomba e a placa são os da indústria ([[15-a-industria]]).
+- **Medido** (o `Frente3OTest`, 76 minas, 17 grandes): a drenagem em 33 (43%), a torre em 10 das 17 grandes, a peneira de reserva em 8, as
+  telas em 11, o pneu de pé em 13; o pneu gigante em 44 das 76 (58%: 32, 7, 4, 19, 8 e 6 minas com 0 a 5), 67 meios pneus de marco; o
+  carretel em 49 (64%); a placa da guarita em 48 (63%). Nenhum detalhe em todas as minas (o teste cobra o teto de 80%). A digital das minas
+  do mundo 11 passa a 0xF5A82D4ED8FCEABB; na `RegraDa3O` de antes, a de 30/10/2026 (0x8BD07C2EB8FDD62D), exata.
 
 ### O contrato (`MineradorasDoMundo`, o plano-onda1 §3, 1)
 `de(Rodovias)`, `ocupa`, `reservado`, `lugaresDoCaminhao` (o `LugarDoCaminhao` com a cena e a frota), `minas` (a `Mina` com a forma e o

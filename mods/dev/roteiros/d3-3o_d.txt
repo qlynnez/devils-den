@@ -1,0 +1,60 @@
+# A FRENTE 3O, a 2ª rodada, parte d (31/10/2026): a mina (a 1ª rodada esgotou os 20 minutos antes dela): a pequena a ~7.500, a grande
+# a ~24.000 a 32.000 (o sincronizar longo). Mundo novo. A peneira de reserva, a placa dos EPIs da oficina e a torre desabada: o jogo não
+# achou nenhuma a até 32.000 (a mina do jogo não é a da conta: a grande de 2006, 26392 é de encosta no jogo, de poço na conta).
+mundo teste_d3_3o_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o origem -2720 -4573
+comando dd obras3o ir pneu_marco 0 diagonal 5 2
+sincronizar 24000
+esperar 500
+foto d3o_pneu_marco
+comando dd obras3o ir pneu_deitado 0 diagonal 5 3
+sincronizar 24000
+esperar 500
+foto d3o_pneu_deitado
+comando dd obras3o ir carretel_mina 0 diagonal 5 2
+sincronizar 24000
+esperar 500
+foto d3o_carretel_mina
+comando dd obras3o ir pneu_cortado 0 diagonal 5 3
+sincronizar 24000
+esperar 500
+foto d3o_pneu_cortado
+comando dd obras3o ir placa_guarita 0 frente 4 0
+sincronizar 24000
+esperar 500
+foto d3o_placa_guarita
+comando dd obras3o ir bomba_de_drenagem 0 diagonal 6 3
+sincronizar 24000
+esperar 500
+foto d3o_bomba_de_drenagem
+comando dd obras3o ir bomba_de_drenagem 0 outro_lado 7 4
+sincronizar 24000
+esperar 500
+foto d3o_bomba_de_drenagem_2
+comando dd obras3o ir telas 0 diagonal 4 1
+sincronizar 24000
+esperar 500
+foto d3o_telas
+comando dd obras3o ir pneu_de_pe 0 diagonal 5 2
+sincronizar 24000
+esperar 500
+foto d3o_pneu_de_pe
+comando dd obras3o ir torre_de_peneiramento 0 diagonal 14 6
+sincronizar 24000
+esperar 500
+foto d3o_torre_de_peneiramento
+comando dd obras3o ir torre_de_peneiramento 0 outro_lado 10 4
+sincronizar 24000
+esperar 500
+foto d3o_torre_de_peneiramento_2
+distancia 12
+sair

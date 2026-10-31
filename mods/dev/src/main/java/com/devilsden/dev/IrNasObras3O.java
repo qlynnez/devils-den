@@ -42,6 +42,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -67,8 +68,8 @@ final class IrNasObras3O {
 	static final List<String> DAS_CIDADES = List.of("seccionadora_da_cidade");
 	static final List<String> DA_MINA = List.of("bomba_de_drenagem", "torre_de_peneiramento", "torre_desabada", "peneira_reserva", "telas", "pneu_de_pe",
 			"pneu_deitado", "pneu_cortado", "pneu_marco", "carretel_mina", "placa_epi_mina", "placa_guarita");
-	static final List<String> DA_REDE = List.of("transformador", "transformador_estourado", "transformador_caido", "transformador_saqueado",
-			"transformador_pendurado");
+	static final List<String> DA_REDE = List.of("transformador", "transformador_no_poste", "transformador_estourado", "transformador_caido",
+			"transformador_saqueado", "transformador_pendurado");
 	static final List<String> DA_CERCA = List.of("cerca", "cerca_arrebentada", "cerca_caida", "cerca_so_mouroes", "porteira", "porteira_fechada",
 			"porteira_aberta", "porteira_caida", "porteira_so_batentes", "porteira_estrado");
 	static final int[] ALCANCES = {4000, 16000, 32000};
@@ -159,8 +160,7 @@ final class IrNasObras3O {
 					for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, r.desgaste())) {
 						int base = FichaDosFios.base(t, r.greide(), p);
 						TransformadorDePoste.Lugar l = TransformadorDePoste.lugar(t, r.desgaste(), pedacos, p, base);
-						if (l != null && (coisa.equals("transformador") || coisa.equals("transformador_" + l.estado().name().toLowerCase(Locale.ROOT)
-								.replace("no_poste", "x")))) {
+						if (l != null && (coisa.equals("transformador") || coisa.equals("transformador_" + l.estado().name().toLowerCase(Locale.ROOT)))) {
 							saida.add(new IrNaCampanha.Achado(new double[] {l.x() + 0.5, l.y(), l.z() + 0.5}, Trens.rumo(p.foraX(), p.foraZ()),
 									"o transformador " + l.estado().name().toLowerCase(Locale.ROOT) + " do poste " + p.x() + ", " + p.z(), 0));
 						}
@@ -245,10 +245,16 @@ final class IrNasObras3O {
 			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
 		};
 		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		ServerLevel level = jogador.serverLevel();
 		double alvoY = a.ponto()[1] + 0.5;
+		if (DA_CERCA.contains(coisa)) {
+			// a cerca e a porteira: o alvo no chão de verdade (o relevo do jogo não é o da conta: a 1ª rodada saiu dentro do barranco)
+			alvoY = topo(level, (int) Math.floor(a.ponto()[0]), (int) Math.floor(a.ponto()[2])) + 0.5;
+		}
 		double camX = a.ponto()[0] + para[0] * distancia;
 		double camZ = a.ponto()[2] + para[1] * distancia;
-		double camY = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		// a câmera nunca dentro do chão: 2 acima do topo da coluna dela (o cerca_longe da 1ª rodada saiu preto)
+		double camY = Math.max(alvoY + IntegerArgumentType.getInteger(ctx, "altura"), topo(level, (int) Math.floor(camX), (int) Math.floor(camZ)) + 2);
 		double horizontal = Math.hypot(a.ponto()[0] - camX, a.ponto()[2] - camZ);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
 		float yaw = vista.equals("cima") ? a.rumo() : (float) Math.toDegrees(Math.atan2(-(a.ponto()[0] - camX), a.ponto()[2] - camZ));
@@ -260,6 +266,11 @@ final class IrNasObras3O {
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
+	}
+
+	/** O bloco do topo da coluna (x, z) no mundo (o chunk é gerado se preciso). */
+	static int topo(ServerLevel level, int x, int z) {
+		return level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {

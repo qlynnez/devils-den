@@ -496,6 +496,62 @@ no mundo; as fotos que saíram no céu; a roupa vestida, a bancada da oficina, o
 ⚑ A 1ª foto de um lugar longe sai no CÉU (os chunks ainda por desenhar: o saguão a céu aberto, a revista do presídio, o balcão do portão, o
 raio-x arrombado e a fila da 2ª rodada): o `sincronizar` só espera os comandos do servidor; na chegada a um lugar novo, `esperar 500` (25 s).
 
+### A frente 3O da decoração parte 3 (31/10/2026): o /dd obras3o e os roteiros d3-3o
+A indústria e a energia por fora, a mina, o transformador de poste, a cerca e a porteira da 3O ([[15-a-industria]], [[18-a-energia]],
+[[20-a-mineradora]], [[08-cidades-e-estradas]]). Os comandos (o `IrNasObras3O`; proposta do agente):
+- `/dd obras3o origem X Z`: a ORIGEM FIXA das buscas do "ir" (a lição da 2A: sem ela, a posição do jogador).
+- `/dd obras3o ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA (`lado`,
+  `outro_lado`, `frente`, `tras`, `diagonal`, `diagonal_tras`, `cima`), ALT acima, olhando para ela. ⚑ A câmera fica no mínimo 2 acima do
+  topo do mundo na coluna dela, e o alvo da cerca e da porteira é o chão do jogo (a 1ª rodada saiu dentro do barranco e preta: o relevo do
+  jogo não é o da conta). As COISAS: da indústria (`bobina`, `bobina_pendurada`, `moitao`, `bomba`, `recipientes`, `carretel`,
+  `carretel_mesa`, `carretel_vazio`, `placa_epi`, `placa_seta`, `placa_mao`, `placa_raio`, `seccionadora`, `seccionadora_no_portico`,
+  `saque_do_cobre`, `saque_patio_inteiro`, `rombo`, `picape_do_saque`), da cidade (`seccionadora_da_cidade`), da mina (`bomba_de_drenagem`,
+  `torre_de_peneiramento`, `torre_desabada`, `peneira_reserva`, `telas`, `pneu_de_pe`, `pneu_deitado`, `pneu_cortado`, `pneu_marco`,
+  `carretel_mina`, `placa_epi_mina`, `placa_guarita`), da rede (`transformador`, qualquer estado, e `transformador_no_poste`, `_estourado`,
+  `_caido`, `_saqueado`, `_pendurado`) e da cerca (`cerca`, a inteira, `cerca_arrebentada`, `cerca_caida`, `cerca_so_mouroes`, `porteira`,
+  `porteira_fechada`, `_aberta`, `_caida`, `_so_batentes`, `porteira_estrado`). As buscas alargam: a indústria e a mina a 4.000, 16.000 e
+  32.000; a rede e a cerca a 2.000, 6.000 e 16.000. ⚑ A busca da mina a 32.000 leva minutos no jogo (o `d3-3o_d` gastou 3 numa só): ponha
+  a origem no meio do sítio, e ela acha a coisa a até 4.000 (o `d3-3o_e`).
+- `/dd obras3o contar RAIO`: quantas de cada coisa a até RAIO, no chat e no log.
+- `/dd obras3o vitrine` e `/dd obras3o vitrine ver N`: o tablado com uma fileira por bloco novo (20 fileiras, uma a cada 7 em x, a 1ª a 6
+  ao sul de quem chama), cada forma e variante; o "ver" põe a câmera de frente para a fileira N.
+
+**As buscas na conta** (o `Obras3ONasBuscasTest`, no mundo da semente 20261003, da metrópole das rodadas (-2720, -4573)): o distrito de
+(-2385, -8151) a ~4.300 (a bobina, o moitão, o carretel, a placa dos EPIs, a do raio, a seccionadora); a química de (2348, 8635) a ~14.900
+(a bomba, os recipientes); o saque a 18.673; a mina pequena de (4295, -5063) a ~7.500 (os pneus, o carretel); a torre na grande de
+(-28498, -17233) a 28.334; o transformador a 1.359; a cerca a ~1.180 e a porteira fechada a 1.183. Nenhum rombo a até 32.000 na conta.
+
+**No jogo, os lugares não ficam onde a conta diz** (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]: a mina de
+(4295, -5063) é de poço no jogo e de encosta na conta; a grande de (2006, 26392), o contrário). O que o jogo achou da origem fixa:
+
+| coisa | no jogo |
+|---|---|
+| o transformador no poste | o poste de (-544, -2812), a 2.799 |
+| o estourado, o caído, o saqueado, o pendurado | os postes de (1025, -1883), (-4227, -12273), (-4058, -4818) e (-8185, -4556) |
+| a cerca inteira, a arrebentada, só os mourões | (-1573, 49, -4872), (-1563, 76, -4789) e (-1529, 67, -4583), a ~1.180 |
+| a cerca caída | (-769, 58, -1960) e (-4805, 70, -1826) |
+| a porteira fechada, a aberta com o estrado, só os batentes, a fechada com o estrado | (-1538, 64, -4629); (-11854, 71, 2686); (2771, 68, -8215); (1742, 65, -11038) |
+| a seccionadora da cidade | a subestação grande da metrópole das rodadas, em (-2223, 72, -4897) |
+| a bobina, o moitão, a placa dos EPIs, o carretel, a placa do raio, a seccionadora | o distrito de (-2385, -8151): (-2753, 63, -8758), (-2773, 65, -8724), (-2774, 64, -8700), (-2846, 63, -8597), (-2834, 64, -8684) e (-2853, 65, -8646) |
+| a bomba, os recipientes, a seta, a mão | o distrito de (-9339, 4539), a ~11.600 (a mão boa é a de índice 1, em (-10141, 65, 4390)) |
+| a bobina pendurada | a metalúrgica de (-25678, 7336), a 26.436 |
+| a seccionadora no pórtico | a química de (-17096, 8354), em (-17855, 68, 8208) |
+| o saque do cobre (e o pátio inteiro) | os silos de (-21186, -17412), em (-21120, 68, -18100); a química de (14485, -20578), em (13907, 69, -20949) |
+| o rombo | o lote da subestação de (4485, -31729), em (5240, 72, -31744), a 28.314 |
+| o meio pneu de marco, o pneu deitado, o carretel | a mina pequena de (4295, -5063), a ~7.500 |
+| o pneu cortado | a mina pequena de (-22955, -8542), em (-23411, 70, -8003) |
+| a placa da guarita, a bomba de drenagem | a mina pequena de (2348, 8635), em (2875, 72, 9362) e (2848, 64, 9503) |
+| a torre de peneiramento, o pneu de pé, as telas | a mina grande de (2006, 26392), em (1301, 70, 26819), a ~31.600 |
+
+Nenhuma peneira de reserva, placa dos EPIs da oficina, torre desabada nem picape do saque a até 32.000 no jogo (na amostra do
+`Frente3OTest`, sim). A porteira caída de (268, 74, -1338) não aparece nas fotos (a duna: a conferir).
+
+**Os roteiros** (cada um num mundo novo; os 20 minutos de um roteiro, o `Roteiro.TEMPO_MAXIMO_MS`, cabem ~50 fotos perto ou ~12 longe: o
+`d3-3o` esgotou antes do rombo e da mina): `d3-3o` (a vitrine, a rede, a cerca e a porteira, as subestações, a indústria e o saque: 54
+fotos), `d3-3o_b` (a rede com o transformador no poste, a cerca, a porteira e as seccionadoras refeitas, duas vistas por coisa: 21),
+`d3-3o_c` (as placas, o saque e o rombo: 10), `d3-3o_d` (a mina: 11) e `d3-3o_e` (a origem no meio de cada sítio: o saque de cima, o
+pórtico, a placa da guarita, a oficina da grande: 12).
+
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
   baixo, e voa até o primeiro achado. ⚠ Gera os chunks que faltam, e um raio grande demora: use

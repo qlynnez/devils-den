@@ -1,5 +1,5 @@
 # A FRENTE 3O (31/10/2026, a decoração parte 3, a onda 3: a indústria e a energia por fora, a mina, o transformador de poste, a cerca e a
-# porteira): a 1ª rodada, num mundo NOVO (teste_d3_3o), a semente 20261003. A vitrine no ar (uma fileira por bloco novo, cada forma e
+# porteira): a 1ª rodada (o rombo e a mina passaram para o d3-3o_c e o d3-3o_d: com eles, os 20 minutos esgotavam), num mundo NOVO (teste_d3_3o), a semente 20261003. A vitrine no ar (uma fileira por bloco novo, cada forma e
 # variante); depois cada coisa pela busca do jogo a partir da ORIGEM FIXA na metrópole das rodadas (-2720, -4573; o /dd obras3o origem), a
 # mesma do Obras3ONasBuscasTest; a câmera de 3/4 a 4 a 6 blocos, o objeto inteiro no quadro; a cerca e a porteira de perto e de longe. Na
 # chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As buscas longas (a mina grande, a ~24.000) pedem o
@@ -240,54 +240,5 @@ comando dd obras3o ir saque_patio_inteiro 0 diagonal 8 5
 sincronizar 12000
 esperar 500
 foto d3o_saque_patio_inteiro
-comando dd obras3o ir rombo 0 frente 6 2
-sincronizar 12000
-esperar 500
-foto d3o_rombo
-# ------------------------------------------------------------------------------------------ a mina (a pequena perto; a grande a ~24.000)
-comando dd obras3o ir pneu_marco 0 diagonal 5 2
-sincronizar 12000
-esperar 500
-foto d3o_pneu_marco
-comando dd obras3o ir pneu_deitado 0 diagonal 5 3
-sincronizar 12000
-esperar 500
-foto d3o_pneu_deitado
-comando dd obras3o ir carretel_mina 0 diagonal 5 2
-sincronizar 12000
-esperar 500
-foto d3o_carretel_mina
-comando dd obras3o ir placa_guarita 0 frente 4 0
-sincronizar 12000
-esperar 500
-foto d3o_placa_guarita
-comando dd obras3o ir bomba_de_drenagem 0 diagonal 6 3
-sincronizar 12000
-esperar 500
-foto d3o_bomba_de_drenagem
-comando dd obras3o ir torre_de_peneiramento 0 diagonal 14 6
-sincronizar 24000
-esperar 600
-foto d3o_torre_de_peneiramento
-comando dd obras3o ir pneu_de_pe 0 diagonal 5 2
-sincronizar 24000
-esperar 500
-foto d3o_pneu_de_pe
-comando dd obras3o ir peneira_reserva 0 diagonal 5 2
-sincronizar 24000
-esperar 500
-foto d3o_peneira_reserva
-comando dd obras3o ir telas 0 diagonal 4 1
-sincronizar 24000
-esperar 500
-foto d3o_telas
-comando dd obras3o ir placa_epi_mina 0 frente 4 0
-sincronizar 24000
-esperar 500
-foto d3o_placa_epi_mina
-comando dd obras3o ir pneu_cortado 0 diagonal 5 3
-sincronizar 24000
-esperar 500
-foto d3o_pneu_cortado
 distancia 12
 sair

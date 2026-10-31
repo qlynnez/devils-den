@@ -1,6 +1,6 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
@@ -144,7 +144,7 @@ mão-francesa com os 2 isoladores), `viga_diagonal` (a viga de metal de canto a 
 entity `fios`. As texturas por código (o eucalipto cinza do sol com as rachaduras, os anéis do topo, a madeira de dentro das lascas, a
 travessa escura com o escorrido dos parafusos, a porcelana, o aço galvanizado com os pontos de ferrugem; a viga e a ponta usam a textura da
 viga de metal de hoje). Sem fogo: a madeira não pega da lava. Sem palavra, sem pictograma. Os nomes da reserva que ficaram para depois:
-`braco_da_luminaria`, `transformador_de_poste` e `placa_da_torre` (a placa com o número).
+`braco_da_luminaria` e `placa_da_torre` (a placa com o número); o `transformador_de_poste` entrou na 3O (abaixo).
 
 ### O carro no poste de madeira (Carros, NoPoste)
 
@@ -154,6 +154,27 @@ mesmo) e o tronco mais grosso (3 px de raio). O batido cujo poste a rede apaga n
 `NoPoste.semPosteNoMundo` (a revisão: 11 dos 199 batidos do mundo 11 ficavam batidos no nada), que o `Frota.daEstrada` chama depois do
 `NoTrilho.conferir` (desde a costura da integração da onda 1, 17/10/2026; com os aterros sanitários da 1L e as caixas dos acampamentos da 1C,
 14 dos 199). Só nas provas, o `NoPoste.semConferirOMundo` desliga a linha (a Frota de antes da costura).
+
+### O transformador de poste e a seccionadora (a decoração parte 3, a frente 3O, 31/10/2026)
+
+⚑ Proposta do agente, para o dono julgar nas fotos; a chave é a `RegraDa3O` (na regra de antes, nada disto).
+
+- **O TRANSFORMADOR DE POSTE** (a ficha LA 8): a conta é a `RedeDaRodovia.transformador` (os canais 2014 a 2016, a chance 0,13), só nos
+  postes de madeira inteiros das zonas das vilas (onde a rede dá luz às casas), nunca em dois postes seguidos. O estado: NO POSTE (2 abaixo
+  da cruzeta, com as QUEDAS CURTAS das três buchas até os isoladores: os fios guardados no block entity do próprio transformador),
+  ESTOURADO (o queimado estático: a tampa aberta, a bucha partida sem fio; nada aceso), CAÍDO amassado no chão do acostamento junto do pé,
+  SAQUEADO (caído e aberto: o cobre levado) e PENDURADO (no poste inclinado, junto do alto do toco). No mundo: `estrada/TransformadorDePoste`
+  (o gancho na `Estrada`, depois dos fios: só onde o mundo tem ar; o pé do caído, em chão firme). O bloco `transformador_de_poste` (uma
+  `PecaComFios`: a FACING para longe do poste, a forma, a cor). **Medido** (o `Frente3OTest`): 221 de 1.943 postes de madeira das zonas
+  das vilas (11,4%: 1 a cada ~9), {NO_POSTE 187, ESTOURADO 34, CAIDO 26, SAQUEADO 21, PENDURADO 19}, 629 quedas de bucha.
+- **A CHAVE SECCIONADORA** (a ficha IN 17; o bloco `chave_seccionadora`, uma `PecaComVariante`: aberta, fechada, desencontrada, sem lâmina,
+  com o isolador quebrado, a lâmina caída e o comando de manivela): no lote SUBESTACAO e nas subestações das plantas ([[15-a-industria]]) e
+  nas das cidades (o `DesenhosDaEnergia` chama o `Obras3O.naSubestacaoDaCidade` depois do suporte, na semente do desenho com o sal): na da
+  METRÓPOLE, a fileira de 3 na frente de cada transformador (v = 12, entre os tanques e o pórtico; 70% das subestações, 85% dos
+  transformadores), o carretel (40%) e a placa do raio no alambrado (60%); na da VILA, a subestação pequena (no pórtico do pátio, 40%; a
+  placa, 50%). A subestação da cidade não é mobiliada pela decoração (a máscara da 3O vale só nos lotes da indústria). **Medido:** a
+  seccionadora em 138 de 194 subestações da metrópole (71%) e em 219 de 1.671 das vilas (13%); a prova do limite: 986 células mudadas,
+  todas da 3O.
 
 ## As medidas e as provas (17/10/2026)
 
