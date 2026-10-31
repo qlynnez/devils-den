@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.SementeDoJogo;
 
 /**
  * AS BUSCAS DO /dd publicos2a (a frente 2A da decoração parte 3, 31/10/2026) no mundo da SEMENTE 20261003 (o Rodovias inteiro no chão de

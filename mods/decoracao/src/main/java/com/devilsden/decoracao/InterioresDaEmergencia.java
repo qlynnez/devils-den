@@ -79,7 +79,7 @@ public final class InterioresDaEmergencia {
 	static final double KITS = 0.4;
 	static final double ROUPA = 0.3;
 	static final double MACA_NA_GARAGEM = 0.38;
-	static final double DESENCARCERADOR_NA_GARAGEM = 0.3;
+	static final double DESENCARCERADOR_NA_GARAGEM = 0.4;
 	static final double ENFERMARIA_NO_PRESIDIO = 0.5;
 	static final double OFICINA_NO_PRESIDIO = 0.7;
 
@@ -209,10 +209,10 @@ public final class InterioresDaEmergencia {
 				promover(a, refazer, daOficina, Ambiente.OFICINA_DO_PRESIDIO);
 			}
 			default -> {
-				// o terminal: a revista refeita (o raio-x, o pórtico e as bandejas da 2A)
+				// o terminal: a revista refeita (o raio-x, o pórtico e as bandejas da 2A) e a espera com o portão (o balcão antes das fileiras)
 				if (Ambiente.doTipo(p.tipo()) == Ambiente.SAGUAO) {
 					for (int k = 0; k < a.length; k++) {
-						refazer[k] = a[k] == Ambiente.REVISTA;
+						refazer[k] = a[k] == Ambiente.REVISTA || a[k] == Ambiente.ESPERA && !InterioresDoAeroporto.portoesDo(p, comodos.get(k)).isEmpty();
 					}
 				}
 			}
@@ -265,6 +265,7 @@ public final class InterioresDaEmergencia {
 				}
 				case DELEGACIA -> investigadores(a, n);
 				case REVISTA -> InterioresDoAeroporto.revista2A(a, n, p.tipo() == Predio.Tipo.PRESIDIO);
+				case ESPERA -> InterioresDoAeroporto.espera2A(a, n, p);
 				case ENFERMARIA -> Interiores.mobiliar(a, Ambiente.ENFERMARIA);
 				default -> receita(a, amb, n);
 			}

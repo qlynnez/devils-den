@@ -1957,7 +1957,7 @@ public final class Interiores {
 					return false;
 				}
 			}
-			if (!InterioresDaSaude.TETO_FIRME.contains(this.v.em(x, this.c.y + teto, z))) {
+			if (!InterioresDoAeroporto.tetoFirme(m, this.v.em(x, this.c.y + teto, z))) {
 				return false;
 			}
 			if (m.doTrilho()) {

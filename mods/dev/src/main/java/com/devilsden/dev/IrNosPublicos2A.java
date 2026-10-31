@@ -169,7 +169,7 @@ final class IrNosPublicos2A {
 		List<Object[]> l = new ArrayList<>();
 		switch (c.onde()) {
 			case TERMINAL -> {
-				for (NoPredio n : IrNaDecoracao.terminais(r, px, pz, busca)) {
+				for (IrNaDecoracao.NoPredio n : IrNaDecoracao.terminais(r, px, pz, busca)) {
 					l.add(new Object[] {n.planta(), n.predio()});
 				}
 			}

@@ -708,6 +708,16 @@ public final class InterioresDoAeroporto {
 			Map.entry(Mobilia.CARRINHO_DE_BAGAGEM, EnumSet.of(Ambiente.SAGUAO, Ambiente.RESTITUICAO)),
 			Map.entry(Mobilia.ORGANIZADOR_DE_FILA, EnumSet.of(Ambiente.AGENCIA, Ambiente.SAGUAO, Ambiente.REVISTA, Ambiente.ESPERA)));
 
+	/**
+	 * O TETO FIRME para o pendurado (a base 1 da 2S): as peças que a Construcao escreve em bloco inteiro, a face de baixo firme
+	 * (InterioresDaSaude.TETO_FIRME); para os da 2A (o monitor, a placa, o painel suspenso), também o TELHADO (a laje de cima do prédio: o
+	 * concreto, o concreto rachado ou as tábuas, em bloco inteiro; o terminal e a espera têm o telhado por teto). Os da 2S ficam como estão.
+	 */
+	static boolean tetoFirme(Mobilia m, Peca p) {
+		return InterioresDaSaude.TETO_FIRME.contains(p) || p == Peca.TELHADO && (m == Mobilia.MONITOR_DE_VOO || m == Mobilia.PLACA_DE_PICTOGRAMA
+				|| m == Mobilia.PAINEL_DE_PALHETAS);
+	}
+
 	/** As chaves dos sorteios da 2A no aeroporto (o pós-passe de cada cômodo; o painel do terminal) e a da cena no SAL_CENAS. */
 	static final long CHAVE_DO_TERMINAL = 0x2A11L;
 	static final long CHAVE_DO_PAINEL = 0x2A13L;
@@ -812,7 +822,7 @@ public final class InterioresDoAeroporto {
 				}
 			}
 			case ESPERA -> {
-				portoes(p, s, q, fita);
+				monitoresDosPortoes(s, q);
 				if (n >= 12) {
 					placas(s, q, cor, new int[] {EMBARQUE, SANITARIO, ALIMENTACAO, SETA});
 				}
@@ -1134,46 +1144,67 @@ public final class InterioresDoAeroporto {
 		}
 	}
 
-	/**
-	 * O PORTÃO (AE 11): em cada porta de ponte de embarque da espera (a marca PORTAO da 1R, onde ela pintou o número em cima da porta), o
-	 * BALCÃO DO PORTÃO ao lado da porta, virado para a sala (85%; inteiro 55%, sem o monitor 20%, com os papéis 15%, o microfone torto 10%; o
-	 * tombado pelo estado), o MONITOR pendurado em cima dele (50%) e a FILA RETA de 2 fileiras de organizadores na frente da porta (50%).
-	 */
-	static void portoes(Predio p, Interiores.Sala s, Interiores.Arranjo q, int fita) {
+	/** As marcas dos portões (a porta de cada ponte de embarque: a 1R pintou o número em cima dela) que dão para o cômodo 'c'. */
+	static List<com.devilsden.ruinas.cidade.Volume.Marca> portoesDo(Predio p, Comodo c) {
+		List<com.devilsden.ruinas.cidade.Volume.Marca> l = new ArrayList<>();
+		if (p.tipo() != Predio.Tipo.TERMINAL) {
+			return l;
+		}
 		for (com.devilsden.ruinas.cidade.Volume.Marca m : com.devilsden.ruinas.cidade.Arquiteto.desenhoCru(p).volume().marcas()) {
-			if (m.tipo() != com.devilsden.ruinas.cidade.Volume.PORTAO || m.y() - 2 != s.c.y) {
-				continue;
+			int r = m.rumo() & 3;
+			if (m.tipo() == com.devilsden.ruinas.cidade.Volume.PORTAO && m.y() - 2 == c.y
+					&& (c.contem(m.x() + Comodos.DX[r], m.z() + Comodos.DZ[r]) || c.contem(m.x(), m.z()))) {
+				l.add(m);
 			}
+		}
+		return l;
+	}
+
+	/**
+	 * A ESPERA COM O PORTÃO (AE 11; refeita pela 2A: InterioresDaEmergencia.comodos): em cada porta de ponte de embarque, ANTES das fileiras
+	 * de assentos (senão a primeira fileira, a 2 do vidro, toma o lugar dele), o BALCÃO DO PORTÃO ao lado da porta, virado para a sala (85%;
+	 * inteiro 55%, sem o monitor 20%, com os papéis 15%, o microfone torto 10%; o tombado pelo estado) e a FILA RETA de 2 fileiras de
+	 * organizadores na frente da porta (50%); depois, a receita da espera de sempre (as fileiras de assentos, as lixeiras, o vaso, o lixo).
+	 */
+	static void espera2A(Interiores.Arranjo a, int n, Predio p) {
+		int fita = corDaFita(p);
+		for (com.devilsden.ruinas.cidade.Volume.Marca m : portoesDo(p, a.c)) {
 			int r = m.rumo() & 3;
 			int lat = (r + 1) & 3;
-			if (!s.c.contem(m.x() + Comodos.DX[r], m.z() + Comodos.DZ[r]) && !s.c.contem(m.x(), m.z())) {
-				continue;
-			}
-			if (q.r.nextDouble() < BALCAO_NO_PORTAO) {
-				for (int off : new int[] {2, -2, 3, -3}) {
-					int x = m.x() + off * Comodos.DX[lat] + Comodos.DX[r];
-					int z = m.z() + off * Comodos.DZ[lat] + Comodos.DZ[r];
-					if (q.por(x, z, Mobilia.BALCAO_DO_PORTAO, r)) {
-						int i = z * s.w + x;
-						s.a.variante[i] = sortear(q.r, new int[] {0, 1, 2, 3}, 0.55, 0.2, 0.15);
-						if (q.r.nextDouble() < 0.5) {
-							s.noTeto(i, Mobilia.MONITOR_DE_VOO, r, varianteDoMonitor(q.r), q);
+			if (a.r.nextDouble() < BALCAO_NO_PORTAO) {
+				posto:
+				for (int d = 1; d <= 2; d++) {
+					for (int off : new int[] {2, -2, 3, -3, 1, -1}) {
+						int x = m.x() + off * Comodos.DX[lat] + d * Comodos.DX[r];
+						int z = m.z() + off * Comodos.DZ[lat] + d * Comodos.DZ[r];
+						if (a.por(x, z, Mobilia.BALCAO_DO_PORTAO, r)) {
+							a.variante[z * a.w + x] = sortear(a.r, new int[] {0, 1, 2, 3}, 0.55, 0.2, 0.15);
+							break posto;
 						}
-						break;
 					}
 				}
 			}
-			if (q.r.nextDouble() < FILA_NO_PORTAO) {
+			if (a.r.nextDouble() < FILA_NO_PORTAO) {
 				for (int l : new int[] {1, -1}) {
 					for (int d = 2; d <= 4; d++) {
 						int x = m.x() + l * Comodos.DX[lat] + d * Comodos.DX[r];
 						int z = m.z() + l * Comodos.DZ[lat] + d * Comodos.DZ[r];
 						// a fita do poste corre para o rumo + 1: o rumo - 1 a deixa ao longo da fila (para dentro da sala)
-						if (q.por(x, z, Mobilia.ORGANIZADOR_DE_FILA, (r + 3) & 3)) {
-							s.a.variante[z * s.w + x] = d == 4 ? 4 : fita;
+						if (a.por(x, z, Mobilia.ORGANIZADOR_DE_FILA, (r + 3) & 3)) {
+							a.variante[z * a.w + x] = d == 4 ? 4 : fita;
 						}
 					}
 				}
+			}
+		}
+		espera(a, n);
+	}
+
+	/** O MONITOR pendurado em cima do balcão do portão (50%). */
+	static void monitoresDosPortoes(Interiores.Sala s, Interiores.Arranjo q) {
+		for (int i : s.onde(Mobilia.BALCAO_DO_PORTAO)) {
+			if (q.r.nextDouble() < 0.5) {
+				s.noTeto(i, Mobilia.MONITOR_DE_VOO, s.a.rumo[i], varianteDoMonitor(q.r), q);
 			}
 		}
 	}

@@ -402,7 +402,7 @@ class Frente2ATest {
 								"o do alto sem a parede: " + m);
 						alto++;
 					} else {
-						assertTrue(v.em(lx, ly, lz) == Peca.AR && v.em(lx, ly - 1, lz) == Peca.AR && InterioresDaSaude.TETO_FIRME.contains(v.em(lx, ly + 1, lz)),
+						assertTrue(v.em(lx, ly, lz) == Peca.AR && v.em(lx, ly - 1, lz) == Peca.AR && InterioresDoAeroporto.tetoFirme(m.mobilia(), v.em(lx, ly + 1, lz)),
 								"o pendurado sem o teto: " + m);
 						teto++;
 					}

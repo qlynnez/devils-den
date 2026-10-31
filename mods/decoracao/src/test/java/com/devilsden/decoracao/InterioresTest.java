@@ -204,7 +204,7 @@ class InterioresTest {
 				}
 				int topo = m.mobilia().doTrilho() ? ly + 2 : ly + 1;
 				assertTrue(v.em(lx, ly, lz) == Peca.AR && v.em(lx, ly - 1, lz) == Peca.AR, "o pendurado dentro de algo: " + m);
-				assertTrue(InterioresDaSaude.TETO_FIRME.contains(v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
+				assertTrue(InterioresDoAeroporto.tetoFirme(m.mobilia(), v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
 				continue;
 			}
 			if (m.mobilia().naParede()) {
