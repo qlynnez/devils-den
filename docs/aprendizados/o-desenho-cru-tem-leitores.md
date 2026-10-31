@@ -20,11 +20,15 @@ de um jeito que os leitores não vejam: eles leem o desenho SEM ela (o `Arquitet
 - **31/10/2026, a frente 2A (as receitas da decoração):** o mesmo vale fora do desenho da cidade. As provas das frentes de antes (a
   `DigitaisDa2STest`, três do `InterioresTest` e a da 1R) liam as receitas que a 2A muda e quebrariam por um motivo que não é delas;
   passaram a ler a regra de antes da 2A (a `RegraDa2A`).
+- **31/10/2026, a frente 3R (o andaime, o tapume, o coreto e os cartazes):** as peças no desenho mudavam o sorteio do estrago. Entraram no
+  fim do `Arquiteto.projetar`, pelo `Obras3R.depoisDoEstrago`: o prédio que a queda pegou fica sem a 3R, e o Volume não muda de tamanho.
+  Nas receitas, a 2S e a 2A passaram a ler a regra de antes da 3R (o coreto).
 
 ## Como usar
 - Antes de pôr uma peça no desenho, procure quem chama o `Arquiteto.desenhoCru` e decida, para cada leitor, se ele deve vê-la.
 - A prova: o `HASH_DOS_PLANOS` e o `HASH_DOS_DESENHOS` de antes exatos, e a prova do limite nos desenhos (só as células da peça mudam).
 - Quando a queda mudar sem que a frente mexa nela, olhe primeiro o que entrou no desenho cru.
+- Outra saída: pôr a peça DEPOIS do estrago, no fim do projeto (a 3R). Os leitores do desenho cru não a veem.
 
 ## Os limites
 - O desenho sem a 2R é de uma frente: a próxima que puser peça no desenho precisa da mesma separação. Nas receitas, a prova de uma

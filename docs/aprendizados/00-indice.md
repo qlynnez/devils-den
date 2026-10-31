@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **52 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **53 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -28,6 +28,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[comando-do-roteiro-so-envia]] | no roteiro, "comando" só envia; depois de comando demorado, "sincronizar" antes da foto | ÚTIL | build |
 | [[foto-de-mudanca-so-em-mundo-novo]] | a foto que prova uma mudança na geração só vale num mundo NOVO: o save reaberto guarda os chunks do código antigo | FORTE | build |
 | [[a-janela-do-teste-recebe-o-teclado]] | a janela do teste pode roubar o foco do dono; o executor ignora teclado e mouse, e o log diz onde cada foto saiu | ÚTIL | build |
+| [[o-build-inteiro-divide-a-pasta-e-o-executor]] | parar o bash da vaga não para o gradle (o daemon segue na mesma pasta e quebra o build seguinte): pare os java da pasta e a vaga; e o mundo num campo estático de teste vive até o fim da suíte do módulo: solte-o no @AfterAll | ÚTIL | build |
 | [[semente-no-terreno-vem-de-um-ruido]] | função de densidade não recebe a semente: um ruído próprio vira o "sal", e terreno e features chegam ao mesmo ruído | FORTE | jogo |
 | [[bioma-por-geometria-pela-temperatura]] | bioma por geometria (raro, redondo, com tamanho mínimo) entra trocando a temperatura no roteador por um valor que só ele aceita | FORTE | jogo |
 | [[dentro-de-casa-e-nao-ver-o-ceu]] | abrigado é não ver o céu (canSeeSky); para limpo dentro e tempo ruim fora, a neblina começa na distância até o céu aberto | ÚTIL | jogo |
@@ -91,6 +92,7 @@ render e a pós).
 | "a foto saiu antes de a câmera chegar" / "a foto saiu igual à anterior" | [[comando-do-roteiro-so-envia]] |
 | "a foto não mostra o conserto" / "o mundo foi regenerado?" | [[foto-de-mudanca-so-em-mundo-novo]] |
 | "a foto saiu em outro lugar" / "o jogador andou sozinho" / "posso usar o computador durante o teste?" | [[a-janela-do-teste-recebe-o-teclado]] |
+| "matei o build e o seguinte deu NoClassDefFoundError" / "o build caiu sem memória nas últimas classes" / "como paro um build da vaga?" | [[o-build-inteiro-divide-a-pasta-e-o-executor]] |
 | "sortear onde fica cada vulcão (cidade, cratera)" / "o terreno e a feature precisam concordar no lugar" | [[semente-no-terreno-vem-de-um-ruido]] |
 | "quero um bioma raro, redondo, em volta de algo" / "o bioma tem de ter tamanho mínimo" | [[bioma-por-geometria-pela-temperatura]] |
 | "o clima não deve entrar em casa" / "de dentro, o lado de fora continua feio" / "o jogador está abrigado?" | [[dentro-de-casa-e-nao-ver-o-ceu]] |

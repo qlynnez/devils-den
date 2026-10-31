@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O feita e integrada (`c6051037`, 31/10/2026; as pranchas em `decoracao3-3o/`); a próxima é a 3R.** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O e a 3R feitas e integradas (`c6051037` e `9cfba486`, 31/10/2026; as pranchas em `decoracao3-3o/` e `decoracao3-3r/`); a próxima é a 3C.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A e as 11 da 3O (137 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O e as 9 da 3R (146 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -200,6 +200,29 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   inteiro (reforçar a fuligem?); a cerca em 37% do meio das rodovias e a porteira com λ 0,75 (a ficha pedia ~30% e ~1); o pneu gigante e o
   carretel fora de todas as minas (58% e 64%, contra "2 a 5 por mina" na ficha: o teto de 80% venceu); parar de a decoração mobiliar as
   faixas do pátio a céu aberto (trabalho da decoração); uma fonte "cerca" no medidor.
+- **A onda 3, a frente 3R (31/10/2026, feita no ramo `worktree-agent-a97e69556bae6fe08`: os WIP `acbc1a3d`, `d189c5be`, `17d3eba7`,
+  `bfaeb7ba` e `2a53b1da` e o fechamento `cb0a3c57`; o merge `9cfba486` e as pranchas são do integrador):** as 9 linhas da rua, da obra,
+  da praça e da rodovia (a fita zebrada nos bloqueios, na interdição do prédio caído e no X da porta da delegacia; o cartaz colado nos
+  muros, nas fachadas, no tapume e no anel do poste; a barricada dos moradores; o andaime com a tela e o tapume de obra ◆; a caçamba de
+  entulho, o tipo novo `PontosDeColeta.Tipo.ENTULHO`; o coreto da praça e do parque; a borracharia de estrada, um lugar novo da
+  `PlantaDaRodovia`; a defensa metálica nas pontes e nos aterros altos; a cruz de beira de estrada com a capelinha) e o ponto de táxi e de
+  mototáxi (+3R: as vagas pintadas, a guarita e o contrato `Rua3R.pontosDeTaxi` para a 3C). A chave é a `RegraDa3R`: na regra de antes, as
+  digitais de antes saem exatas (a da 2R, os hashes da queda, as da `PlantaDaVila` e da `PlantaDaRodovia`, as receitas); com ela, mudam só
+  os esqueletos, os muros, a praça e o parque (os desenhos `0x304AD94AE1E4A9B1`, as receitas `0xBD8BFA62484D1A60`; nas 5 cidades do hash,
+  64 esqueletos, 71 muros, uma praça e um parque, e 2.757 prédios iguais). As peças entram no desenho depois do estrago (o
+  `Obras3R.depoisDoEstrago`; [[../../../aprendizados/o-desenho-cru-tem-leitores]]). Os contratos para a 3C: os carros da barricada
+  (`CARRO_DA_BARRICADA`), a picape da interdição (`Rua3R.interdicoes`), as defensas amassadas (`Defensas.amassadas`) e os pontos de táxi;
+  para a 3I, os móveis da barricada (`moveis()`). O build: 1.104 casos em 184 classes, nenhuma falha (pela vaga, das 17:00 às 18:01, no
+  código de `2a53b1da`; o `cb0a3c57` só muda o doc 05). As rodadas: `teste_d3_3r` e `_b` a `_h`. As pranchas:
+  `docs/design/fotos/decoracao3-3r/` (7 pranchas; as fotos reduzidas a 960 de largura). As fotos acharam três coisas que a conta não via:
+  a laje de baixo da rua de meio bloco recusava a peça (agora vira laje dupla), a cruz caía na coluna da defensa, e a cruz e a defensa
+  amassada da conta caíam dentro das cidades das pontas ([[../../../aprendizados/a-conta-nao-e-o-mundo]]); dois builds caíram antes do
+  final, um pelas provas de antes que liam o coreto e outro sem memória no executor das Ruínas
+  ([[../../../aprendizados/o-build-inteiro-divide-a-pasta-e-o-executor]]). Não apareceram no jogo: o táxi da estação (o jogo não achou
+  nenhum a até 32.000), a cruz dupla (só na vitrine) e a defensa amassada de perto. ⚠ Para o dono: a caçamba em 18% dos esqueletos e 7%
+  dos muros (a lista diz "ocasional": subir?); a defensa em 67% dos pedaços que a pedem (vale como o que define a ponte?); a borracharia
+  com λ 0,43 (a ficha pedia ~0,8); a cruz com λ 0,35; a barricada em 4% das vilas; as 12 imagens do cartaz são as do painel de anúncio; as
+  cores da tela do andaime e da caçamba.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -240,7 +263,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026), a 2S e a 2A (31/10/2026: a onda 2 inteira) e a 3O (31/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026), a 2S e a 2A (31/10/2026: a onda 2 inteira), a 3O e a 3R (31/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -256,7 +279,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (137 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, a 2S, a 2A e a 3O, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (146 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, a 2S, a 2A, a 3O e a 3R, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]

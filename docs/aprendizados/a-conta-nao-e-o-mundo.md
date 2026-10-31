@@ -33,6 +33,10 @@ o item seria recusado; na dúvida, lê o save.
   desencarcerador e os cones vão só para uma coluna de topo inteiro, ao lado do carro ou no acostamento (o `Resgates.chaoInteiro`: nas 20
   cenas da amostra, os 82 miúdos em topo inteiro e o desencarcerador em todas). Na encosta, os pertences do bloqueio procuram o chão a até
   2 blocos da altura da conta ([[../arquitetura/09-os-carros]], "A decoração parte 3, a frente 2C").
+- **31/10/2026, a frente 3R (a rua, a obra e a rodovia):** três coisas que a conta não via, e só as fotos acharam: a laje de baixo da rua
+  de meio bloco recusava a peça (agora vira laje dupla debaixo dela); a cruz caía na coluna da defensa e era recusada (agora não nasce
+  onde a defensa está); e 4 das 19 cruzes da conta e a defensa amassada do contrato caíam dentro das cidades das pontas (o
+  `Defensas.naCidadeDaPonta` as tira de lá).
 
 ## Como usar
 - **Ao medir uma colocação nova:** além de contar no plano, chame a regra de colocação do mundo (o `Mobiliar.cabe`, o

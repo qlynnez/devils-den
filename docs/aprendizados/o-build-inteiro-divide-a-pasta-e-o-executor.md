@@ -1,0 +1,34 @@
+---
+title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
+atualizado: 31/10/2026
+forca: ÚTIL
+tema: build
+responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos"
+---
+
+## A regra
+- **Parar o build da vaga é parar o gradle, não o bash.** Matar o bash do script de vaga não para o gradle: o cliente java segue vivo, o
+  daemon continua o build na mesma pasta, e o build seguinte, na mesma pasta, dá `NoClassDefFoundError`. Para parar de verdade: o
+  TaskStop do comando, o Stop-Process dos `java` que têm a pasta de build na linha de comando, e apagar a vaga se o `quem` dela for seu.
+- **O executor dos testes de um módulo é um só para a suíte inteira.** Um mundo guardado num campo estático de um teste (para os outros
+  casos da classe) vive até o fim da suíte do módulo e soma com os das outras classes. Solte-o no `@AfterAll`, e não deixe mapas
+  estáticos crescendo.
+
+## O que foi medido
+- **31/10/2026, a frente 3R:** um build parado pelo bash seguiu rodando no daemon e quebrou o seguinte na mesma pasta. Depois, o build
+  inteiro caiu sem memória no executor das Ruínas, porque o `Frente3RTest` guardava num campo estático o mundo das 137 cidades até o fim
+  da suíte. O conserto foi um `@AfterAll` que solta o mundo, e as defensas amassadas saíram de um mapa estático e passaram a ficar no
+  `Rodovias`. O build seguinte passou: 1.104 casos em 184 classes.
+
+## Como usar
+- Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).
+- Teste que monta um mundo grande para vários casos: `@BeforeAll` para montar e `@AfterAll` para soltar, nunca um campo estático sem
+  dono.
+
+## Os limites
+- A medida é de um módulo (as Ruínas, com o executor de memória maior). Os outros módulos têm executores menores e caem antes.
+
+## De onde veio
+O `Frente3RTest` e o `Defensas` das Ruínas · o script da vaga (`vaga_de_build.sh`, em `C:\Users\pedro\.devilsden-build\integrador\`)
+· [[../arquitetura/05-ferramentas-de-teste]] · a frente 3R no `docs/design/estudos/decoracao3/LEIA.md` · a memória do executor do
+Carros (a integração da onda 1): [[../arquitetura/13-os-avioes]]
