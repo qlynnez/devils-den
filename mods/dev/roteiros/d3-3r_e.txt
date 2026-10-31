@@ -1,0 +1,38 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 5ª rodada, a da laje da pista (a barricada, a interdição e a cruz que a rua
+# de meio bloco recusava: agora a laje de baixo vira a laje dupla), num mundo NOVO (teste_d3_3r_e), a semente 20261003, a origem fixa
+# (-2720, -4573). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir interdicao 0 diagonal 7 5
+sincronizar 10000
+esperar 600
+foto d3r_interdicao
+comando dd rua3r ir interdicao 0 cima 0 9
+sincronizar 10000
+esperar 600
+foto d3r_interdicao_cima
+comando dd rua3r ir barricada 0 diagonal 9 6
+sincronizar 10000
+esperar 600
+foto d3r_barricada
+comando dd rua3r ir barricada 0 cima 0 12
+sincronizar 10000
+esperar 600
+foto d3r_barricada_cima
+comando dd rua3r ir cruz_caida 0 diagonal 4 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida
+comando dd rua3r ir cruz 0 diagonal 4 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz

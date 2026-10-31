@@ -1,0 +1,150 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3: a fita zebrada, o cartaz colado, a barricada dos moradores, o andaime com a tela,
+# a caçamba de entulho, o coreto, a borracharia, a defensa, a cruz e o ponto de táxi): a 3ª rodada (a revisão das fotos das duas primeiras: a
+# vitrine com as fileiras afastadas, o andaime dos esqueletos baixos inteiro no quadro, o cartaz de perto, o táxi de cima, a defensa longe do
+# trilho, a cruz no acostamento, a barricada pela rua e a porta lacrada pela marca), num mundo NOVO (teste_d3_3r_c), a semente 20261003. A vitrine no ar (uma fileira
+# por bloco novo, cada forma e cada variante); depois cada coisa pela busca do jogo a partir da ORIGEM FIXA na metrópole das rodadas
+# (-2720, -4573; o /dd rua3r origem), a mesma do Rua3RNasBuscasTest; a câmera de 3/4 a 4 a 10 blocos, o objeto inteiro no quadro (o andaime e
+# o coreto inteiros). Na chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt
+# com renderClouds:"false".
+mundo teste_d3_3r_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r vitrine
+sincronizar 3000
+esperar 160
+comando dd rua3r vitrine ver 0
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_cartazes
+comando dd rua3r vitrine ver 1
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_anel_e_tapume
+comando dd rua3r vitrine ver 2
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_andaime
+comando dd rua3r vitrine ver 3
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_cacamba
+comando dd rua3r vitrine ver 4
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_coluna_e_pneu
+comando dd rua3r vitrine ver 5
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_defensa
+comando dd rua3r vitrine ver 6
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_cruz
+comando dd rua3r vitrine ver 7
+sincronizar 2000
+esperar 60
+foto d3r_vitrine_guarita_e_vagas
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir andaime_inteiro 0 diagonal 18 8
+sincronizar 6000
+esperar 450
+foto d3r_andaime_inteiro
+comando dd rua3r ir andaime_tela_em_cima 0 diagonal 18 8
+sincronizar 6000
+esperar 450
+foto d3r_andaime_tela_em_cima
+comando dd rua3r ir andaime_desabado 0 diagonal 16 7
+sincronizar 6000
+esperar 450
+foto d3r_andaime_desabado
+comando dd rua3r ir andaime_sem_tela 0 diagonal 16 7
+sincronizar 6000
+esperar 450
+foto d3r_andaime_sem_tela
+comando dd rua3r ir andaime_dois_niveis 0 diagonal 14 6
+sincronizar 6000
+esperar 450
+foto d3r_andaime_dois_niveis
+comando dd rua3r ir cartaz_fachada 0 frente 8 1
+sincronizar 6000
+esperar 450
+foto d3r_cartaz_fachada
+comando dd rua3r ir cartaz_muro 0 frente 6 1
+sincronizar 6000
+esperar 450
+foto d3r_cartaz_muro
+comando dd rua3r ir cartaz_poste 0 frente 3 0
+sincronizar 6000
+esperar 450
+foto d3r_cartaz_poste
+comando dd rua3r ir cacamba 0 diagonal 5 3
+sincronizar 6000
+esperar 450
+foto d3r_cacamba
+comando dd rua3r ir cacamba_tombada 0 diagonal 5 3
+sincronizar 6000
+esperar 450
+foto d3r_cacamba_tombada
+comando dd rua3r ir taxi_hospital 0 cima 0 12
+sincronizar 6000
+esperar 450
+foto d3r_taxi_hospital
+comando dd rua3r ir taxi_rua 0 cima 0 12
+sincronizar 6000
+esperar 450
+foto d3r_taxi_rua
+comando dd rua3r ir mototaxi 0 cima 0 12
+sincronizar 6000
+esperar 450
+foto d3r_mototaxi
+comando dd rua3r ir interdicao 0 lado 9 4
+sincronizar 6000
+esperar 450
+foto d3r_interdicao
+comando dd rua3r ir defensa_ponte 0 diagonal 7 3
+sincronizar 10000
+esperar 600
+foto d3r_defensa_ponte
+comando dd rua3r ir defensa_ponte 0 frente 10 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_seguindo_a_pista
+comando dd rua3r ir defensa 0 diagonal 6 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_aterro
+comando dd rua3r ir defensa_amassada 0 diagonal 6 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada
+comando dd rua3r ir cruz 0 frente 5 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz
+comando dd rua3r ir cruz_caida 0 frente 4 3
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida
+comando dd rua3r ir borracharia_inteira 0 diagonal 14 6
+sincronizar 10000
+esperar 600
+foto d3r_borracharia
+comando dd rua3r ir barricada 0 frente 12 5
+sincronizar 10000
+esperar 600
+foto d3r_barricada
+comando dd rua3r ir barricada 0 lado 10 5
+sincronizar 10000
+esperar 600
+foto d3r_barricada_lado
+comando dd rua3r ir porta_lacrada 0 frente 6 1
+sincronizar 10000
+esperar 600
+foto d3r_porta_lacrada

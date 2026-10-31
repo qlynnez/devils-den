@@ -540,7 +540,7 @@ class Frente3RTest {
 			for (Rua3R.Peca p : rd.pecas()) {
 				cruzes++;
 				Povoados.Posicao q = Povoados.posicao(t, p.x() + 0.5, p.z() + 0.5);
-				assertTrue(Math.abs(q.lado()) >= t.via().borda - 0.5, "a cruz em cima do acostamento");
+				assertTrue(Math.abs(q.lado()) >= t.via().meiaPista && Math.abs(q.lado()) < t.via().borda + 0.5, "a cruz fora do acostamento");
 			}
 		}
 		double caminhadas = km() / 10;

@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 31/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt)
 ---
 
 # Ferramentas de teste
@@ -551,6 +551,33 @@ Nenhuma peneira de reserva, placa dos EPIs da oficina, torre desabada nem picape
 fotos), `d3-3o_b` (a rede com o transformador no poste, a cerca, a porteira e as seccionadoras refeitas, duas vistas por coisa: 21),
 `d3-3o_c` (as placas, o saque e o rombo: 10), `d3-3o_d` (a mina: 11) e `d3-3o_e` (a origem no meio de cada sítio: o saque de cima, o
 pórtico, a placa da guarita, a oficina da grande: 12).
+
+### A frente 3R da decoração parte 3 (31/10/2026): o /dd rua3r e os roteiros d3-3r
+A fita zebrada, o cartaz colado, a barricada dos moradores, o andaime com a tela, o tapume, a caçamba de entulho, o coreto, a borracharia, a
+defensa, a cruz e o ponto de táxi da 3R ([[08-cidades-e-estradas]], "A rua, a obra, a praça e a rodovia da 3R"). Os comandos (o
+`IrNaRua3R` e a `VitrineDa3R`; proposta do agente):
+- `/dd rua3r origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador).
+- `/dd rua3r ir CENA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST na VISTA (`lado`, `outro_lado`,
+  `frente`, `tras`, `diagonal`, `diagonal_tras`, `cima`), ALT acima. As CENAS: a fita (`fita`, `fita_esticada`, `fita_frouxa`,
+  `fita_partida`, `fita_caida`, `porta_lacrada`, `interdicao`, `interdicao_picape`, `interdicao_cavaletes`, `interdicao_caida`), o cartaz
+  (`cartaz_muro`, `cartaz_fachada`, `cartaz_tapume`, `cartaz_poste`), a barricada (`barricada` e os jeitos), a obra (`andaime` e os jeitos,
+  `tapume`, `cacamba`, `cacamba_tombada`, `cacamba_calcada`), o coreto (`coreto`, `coreto_parque` e os estados, `coreto_chapa`), a rodovia
+  (`borracharia`, `borracharia_inteira`, `borracharia_desabada`, `borracharia_so_a_placa`, `defensa`, `defensa_ponte`, `defensa_amassada`,
+  `cruz`, `cruz_capelinha`, `cruz_caida`, `cruz_duas`) e o táxi (`taxi`, `taxi_hospital`, `taxi_estacao`, `taxi_rua`, `guarita_tombada`,
+  `mototaxi`). As buscas vão a 2.000, 6.000 e 16.000 (as raras, a barricada, a defensa, a interdição e a porta lacrada, a 32.000); a da
+  defensa mede o chão cru a cada 32 das rodovias a até 4.000.
+- `/dd rua3r contar RAIO`: quantas de cada cena a até RAIO e a mais perto (a defensa só até 4.000).
+- `/dd rua3r vitrine` e `/dd rua3r vitrine ver N`: as formas dos blocos novos em 8 fileiras no chão debaixo de quem chama (0 os cartazes, 1 o
+  anel e o tapume, 2 o andaime, 3 a caçamba, 4 a coluna e o pneu-placa, 5 a defensa, 6 a cruz, 7 a guarita e as vagas) e a câmera de frente
+  para a fileira N.
+- **As mais perto da metrópole das rodadas** (-2720, -4573), no mundo da semente 20261003 pela conta (o `Rua3RNasBuscasTest`; o que lê o
+  chão pode sair em outro lugar no jogo): o coreto a 121 (o do parque), o andaime a 103, a caçamba a 103, a fachada com cartaz a 38, o tapume
+  a 263, o anel no poste a 137, a interdição a 190, a fita a 428, o táxi a 461, o mototáxi a 1.873, a defensa numa ponte a 1.776, a
+  borracharia a 4.942, a barricada a 6.520, a cruz a 6.740, a porta lacrada a 10.427.
+- **Os roteiros:** `d3-3r.txt` (o mundo `teste_d3_3r`: a vitrine no ar e a cidade: o coreto, o andaime, o tapume, a caçamba, o cartaz, a
+  fita, o táxi) e `d3-3r_b.txt` (o `teste_d3_3r_b`: a borracharia, a defensa, a cruz, a barricada, a interdição, a porta lacrada, o táxi da
+  estação), a semente 20261003, a origem fixa; a câmera de 3/4 a 4 a 14 blocos, o andaime e o coreto inteiros no quadro; a espera de 25 s na
+  chegada a um lugar novo. As nuvens: o run/options.txt com renderClouds:"false".
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

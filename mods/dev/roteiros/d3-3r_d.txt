@@ -1,0 +1,42 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 4ª rodada, a das fotos que a revisão devolveu (a cruz e a barricada, que de
+# lado sumiam no relevo e nos prédios, a interdição, o anel no poste e a defensa amassada), de cima ou de perto, num mundo NOVO
+# (teste_d3_3r_d), a semente 20261003, a origem fixa (-2720, -4573). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir cartaz_poste 0 frente 2 0
+sincronizar 6000
+esperar 450
+foto d3r_cartaz_poste
+comando dd rua3r ir interdicao 0 cima 0 10
+sincronizar 6000
+esperar 450
+foto d3r_interdicao
+comando dd rua3r ir cruz 0 cima 0 7
+sincronizar 10000
+esperar 600
+foto d3r_cruz
+comando dd rua3r ir cruz_caida 0 cima 0 7
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida
+comando dd rua3r ir cruz_capelinha 0 diagonal 5 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz_capelinha
+comando dd rua3r ir barricada 0 cima 0 14
+sincronizar 10000
+esperar 600
+foto d3r_barricada
+comando dd rua3r ir defensa_amassada 0 cima 0 8
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada

@@ -142,7 +142,8 @@ final class IrNaRua3R {
 				int jeito = cena.equals("interdicao_picape") ? 0 : cena.equals("interdicao_cavaletes") ? 1 : cena.equals("interdicao_caida") ? 2 : -1;
 				for (Rua3R.Interdicao i : rc.interdicoes()) {
 					if (jeito < 0 || i.jeito() == jeito) {
-						l.add(achado(i.x() + 0.5, alturaDaRua(r, i.x(), i.z()), i.z() + 0.5, yawDoRumo(0), "a interdição (o jeito " + i.jeito() + ")"));
+						double[] dir = Povoados.direcaoNaEstacao(i.t(), i.estacao());
+						l.add(achado(i.x() + 0.5, alturaDaRua(r, i.x(), i.z()), i.z() + 0.5, Trens.rumo(dir[0], dir[1]), "a interdição (o jeito " + i.jeito() + ")"));
 					}
 				}
 			} else if (cena.equals("cartaz_poste")) {
@@ -190,7 +191,8 @@ final class IrNaRua3R {
 			for (Bloqueios.Barricada b : r.bloqueios(c).barricadas()) {
 				String jeito = b.jeito().name().toLowerCase(Locale.ROOT);
 				if (cena.equals("barricada") || jeito.startsWith(cena.substring("barricada_".length()).replace("pneus", "pneus_e"))) {
-					l.add(achado(b.x() + 0.5, alturaDaRua(r, b.x(), b.z()), b.z() + 0.5, yawDoRumo(0), "a barricada (" + jeito + ")"));
+					double[] dir = Povoados.direcaoNaEstacao(b.t(), b.estacao());
+					l.add(achado(b.x() + 0.5, alturaDaRua(r, b.x(), b.z()), b.z() + 0.5, Trens.rumo(dir[0], dir[1]), "a barricada (" + jeito + ")"));
 				}
 			}
 			return l;
@@ -223,7 +225,8 @@ final class IrNaRua3R {
 			double cz = (p.z0() + p.z1() + 1) / 2.0;
 			if (cena.startsWith("andaime")) {
 				Obras3R.JeitoDoAndaime j = Obras3R.andaime(p);
-				if (j == null || !cena.equals("andaime") && !cena.equals("andaime_" + j.name().toLowerCase(Locale.ROOT))) {
+				// o andaime inteiro no quadro: só os esqueletos de até 6 andares (os das vilas e os baixos da metrópole)
+				if (j == null || p.andares() > 6 || !cena.equals("andaime") && !cena.equals("andaime_" + j.name().toLowerCase(Locale.ROOT))) {
 					continue;
 				}
 				l.add(achado(cx, p.piso() + 4, cz, yawDaFrente(p.frente()), "o andaime (" + j + ", " + p.andares() + " andares)"));
@@ -243,7 +246,11 @@ final class IrNaRua3R {
 					l.add(achado(cx, p.piso() + 2, cz, yawDaFrente(p.frente()), "o coreto (" + e + (chapa ? ", de chapa" : "") + ", " + p.tipo() + ")"));
 				}
 			} else if (cena.equals("porta_lacrada")) {
-				l.add(achado(cx, p.piso() + 1, cz, yawDaFrente(p.frente()), "a delegacia com a porta lacrada"));
+				for (Volume.Marca m : r.volume(p, planta.explosoes()).marcas()) {
+					if (m.tipo() == Volume.PORTA) {
+						l.add(achado(p.x0() + m.x() + 0.5, p.piso() + 1, p.z0() + m.z() + 0.5, yawDoRumo(m.rumo()), "a delegacia com a porta lacrada"));
+					}
+				}
 			} else {
 				// o tapume e os cartazes: pelo Volume do prédio (os colados e as peças)
 				Volume v = r.volume(p, planta.explosoes());
@@ -313,7 +320,8 @@ final class IrNaRua3R {
 			} else if (cena.equals("defensa_amassada")) {
 				for (double[] a : Defensas.amassadas(r, t)) {
 					double[] w = Bloqueios.ponto(t, a[0], a[1] * (t.via().borda - 0.5));
-					l.add(achado(w[0], Math.floor(r.greide().altura(t, a[0])) + 1, w[1], 0, "a defensa amassada"));
+					double[] dir = Povoados.direcaoNaEstacao(t, a[0]);
+					l.add(achado(w[0], Math.floor(r.greide().altura(t, a[0])) + 1, w[1], Trens.rumo(dir[0], dir[1]), "a defensa amassada"));
 				}
 			} else {
 				// a defensa: o chão cru a cada 32 blocos (o lado direito), a ponte ou o aterro alto e o pedaço com a defensa
@@ -327,10 +335,26 @@ final class IrNaRua3R {
 						int chao = r.greide().chaoEm((int) Math.floor(w[0]), (int) Math.floor(w[1]));
 						boolean ponte = Leito.ponte(h, chao);
 						Defensas.Onde onde = Defensas.onde(t, s, h, chao, ponte);
-						if (onde == null || cena.equals("defensa_ponte") && onde != Defensas.Onde.PONTE || !Defensas.temNoPedaco(t, s, lado, onde)) {
+						if (onde == null || onde == Defensas.Onde.CURVA || cena.equals("defensa_ponte") && onde != Defensas.Onde.PONTE
+								|| !Defensas.temNoPedaco(t, s, lado, onde)) {
 							continue;
 						}
-						l.add(achado(w[0], h + 1, w[1], 0, "a defensa (" + onde + ")"));
+						boolean comprido = true;
+						for (int d = -8; d <= 8 && comprido; d += 16) {
+							double[] wd = Bloqueios.ponto(t, s + d, lado * (t.via().borda - 0.5));
+							int hd = (int) Math.floor(r.greide().altura(t, s + d));
+							comprido = Defensas.onde(t, s + d, hd, r.greide().chaoEm((int) Math.floor(wd[0]), (int) Math.floor(wd[1])), false) != null
+									&& hd - r.greide().chaoEm((int) Math.floor(wd[0]), (int) Math.floor(wd[1])) >= Defensas.ATERRO_ALTO;
+						}
+						boolean trilho = false;
+						for (Trecho f : r.trechosPerto((int) w[0] - 40, (int) w[1] - 40, (int) w[0] + 40, (int) w[1] + 40)) {
+							trilho |= f.ferrovia();
+						}
+						if (!comprido || trilho) {
+							continue;
+						}
+						double[] dir = Povoados.direcaoNaEstacao(t, s);
+						l.add(achado(w[0], h + 1, w[1], Trens.rumo(dir[0], dir[1]), "a defensa (" + onde + ")"));
 					}
 				}
 			}

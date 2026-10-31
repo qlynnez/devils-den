@@ -63,7 +63,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <li>o CARTAZ NO POSTE (RU 35): o anel de papel na altura da mão em 15% dos postes de luz inteiros das avenidas do centro da metrópole e da
  * cruz da vila;</li>
  * <li>a CRUZ DE BEIRA DE ESTRADA (LA 19): na beira de fora do acostamento, perto de um poste batido (a posição dos batidos é a dos
- * PostesDeLuz, a mesma que o NoPoste do Carros lê), de uma curva ou solta; uma, duas ou três, caída com as flores, a capelinha;</li>
+ * PostesDeLuz, a mesma que o NoPoste do Carros lê), de uma curva ou solta, na coluna de fora do acostamento; uma, duas ou três, caída com as flores, a capelinha;</li>
  * <li>a BARRICADA DOS MORADORES (LA 40): a conta é dos Bloqueios (o tipo BARRICADA); aqui só se põem as peças dela.</li>
  * </ul>
  */
@@ -864,9 +864,15 @@ public final class Rua3R {
 				continue;
 			}
 			int lado = (int) cd[1];
-			double[] w = Bloqueios.ponto(t, s, lado * (t.via().borda + 1.0));
+			// no acostamento, na coluna de fora (o chão firme da Estrada; no talude, a escada e a laje recusavam a cruz)
+			double[] w = Bloqueios.ponto(t, s, lado * (t.via().borda - 0.5));
 			int x = (int) Math.floor(w[0]);
 			int z = (int) Math.floor(w[1]);
+			// a coluna é a mesma da defensa: onde ela está, a cruz não nasce (a 6ª rodada de fotos achou a cruz caída recusada pela lâmina)
+			if (temDefensa(r, t, s, lado, x, z)) {
+				feita.conta.merge("na defensa (não nasce)", 1, Integer::sum);
+				continue;
+			}
 			double[] dir = Povoados.direcaoNaEstacao(t, s);
 			int paraAPista = Sinalizacao.rumo(dir[1] * lado, -dir[0] * lado);
 			long sc = Povoados.mistura(t.semente() ^ (long) (s * 16));
@@ -889,6 +895,14 @@ public final class Rua3R {
 			feita.porChunk.computeIfAbsent(chave(p.x() >> 4, p.z() >> 4), k -> new ArrayList<>()).add(p);
 		}
 		return feita;
+	}
+
+	/** A defensa (a Defensas, pelo chão cru do greide) está na coluna de fora do acostamento desta estação e deste lado? */
+	static boolean temDefensa(Rodovias r, Trecho t, double s, int lado, int x, int z) {
+		int h = (int) Math.floor(r.greide().altura(t, s));
+		int chao = r.greide().chaoEm(x, z);
+		Defensas.Onde onde = Defensas.onde(t, s, h, chao, Leito.ponte(h, chao));
+		return onde != null && Defensas.temNoPedaco(t, s, lado, onde) && Defensas.forma(t, s, lado) >= 0;
 	}
 
 	// ============================================================================================ o chunk
@@ -970,10 +984,14 @@ public final class Rua3R {
 			level.setBlock(pos, estado(p), 2);
 			return true;
 		}
-		// no chão firme: a laje da calçada (a de hoje e a dos lotes) vira o bloco inteiro de calçada, e a peça fica em cima
+		// no chão firme: a laje da calçada (a de hoje e a dos lotes) vira o bloco inteiro de calçada, e a peça fica em cima; a laje de baixo da
+		// pista (a rua de meio bloco: a 1ª revisão das fotos achou a barricada sumida nela) vira a laje dupla do mesmo material
 		if (BlocosDaRua2R.lajeDeCalcada(chao)) {
 			level.setBlock(pos, BlocosRuinas.CALCADA.defaultBlockState(), 2);
 			chao = BlocosRuinas.CALCADA.defaultBlockState();
+		} else if (chao.getBlock() instanceof SlabBlock && chao.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
+			chao = chao.setValue(SlabBlock.TYPE, SlabType.DOUBLE);
+			level.setBlock(pos, chao, 2);
 		}
 		if (!chao.isFaceSturdy(level, pos.set(p.x(), topo, p.z()), Direction.UP)) {
 			return false;
