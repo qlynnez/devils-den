@@ -1,9 +1,9 @@
 ---
 title: Um zero na medida é defeito: todo item novo tem um teste que exige ao menos um no mundo de amostra
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 forca: FORTE
 tema: build
-responde: "os testes passaram, mas não aparece nenhum" · "a medida deu 0" · "o teste de não encostar passou" · "todos verdes e a foto vazia" · "é só raro"
+responde: "os testes passaram, mas não aparece nenhum" · "a medida deu 0" · "o teste de não encostar passou" · "todos verdes e a foto vazia" · "é só raro" · "a variante saiu sem a marca dela"
 ---
 
 ## A regra
@@ -16,15 +16,23 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
   rebocador engatado pede uns 10) e 0 camburões nos bloqueios (a regra "nenhuma reserva",
   [[a-troca-no-lugar-confere-so-o-que-e-novo]]). Os dois passavam por todos os testes de "não encosta". Os consertos: sem lugar na
   frente do nariz, o rebocador fica solto ao lado do avião (7 em 8 aeroportos); o camburão troca 190 de 817 viaturas dos bloqueios.
+- **31/10/2026, a frente 2S:** o paiol meio enterrado (10% das bases) saía sem a terra: a receita procurava a entrada do cômodo, que o
+  cômodo da base não marca, e a lista das células perto dela ficava vazia, em silêncio. Os testes do paiol passavam, porque nenhum exigia
+  a terra; só a foto achou. O conserto: a terra entra por um lado sorteado, e o `Frente2STest` exige a terra em todo paiol enterrado da
+  amostra. Na revisão do integrador, o miúdo de entulho ainda não se lia como terra (a ficha pede a rampa até 1/3 do chão): agora a areia
+  queimada sobe 2 blocos na beira e desce em meios blocos, e o teste exige em todo paiol enterrado ao menos 3 colunas e a mais alta com
+  1,5 bloco ou mais.
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de
   proteção, e o teto quando a ficha pede raridade.
 - Item que só tem teto (`<= N`) ou que passa com `== 0 ||` não está provado.
+- O mínimo mede também o que DEFINE cada variante (a terra do paiol enterrado, o pano no chão da cortina caída), não só o item: a variante
+  que nasce sem a sua marca passa nos testes do item.
 
 ## Os limites
 - O mínimo vale no mundo de amostra do teste; no jogo, a prova é a foto num mundo novo ([[a-conta-nao-e-o-mundo]]).
 
 ## De onde veio
-[[../arquitetura/09-os-carros]] ("A decoração parte 3, a frente 2C") · o `Frente2CTest` · a frente 2C no
+[[../arquitetura/09-os-carros]] ("A decoração parte 3, a frente 2C") · o `Frente2CTest` · o `Frente2STest` e o paiol da 2S ([[../arquitetura/16-as-bases-militares]]) · as frentes 2C e 2S no
 `docs/design/estudos/decoracao3/LEIA.md`

@@ -1,9 +1,9 @@
 ---
 title: O chão de mentira dos testes se calibra pelo jogo, senão a medida mede o chão e não a regra
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 forca: FORTE
 tema: jogo
-responde: "no teste dava certo e no jogo não" · "quantos cabem no chão?" · "o lote cabe no terreno?" · "vamos medir a regra num mundo de mentira" · "quantas quedas de avião acham lugar?" · "a base que o teste achou não está no jogo" · "para onde o roteiro manda a câmera?"
+responde: "no teste dava certo e no jogo não" · "quantos cabem no chão?" · "o lote cabe no terreno?" · "vamos medir a regra num mundo de mentira" · "quantas quedas de avião acham lugar?" · "a base que o teste achou não está no jogo" · "para onde o roteiro manda a câmera?" · "a busca do /dd travou o jogo"
 ---
 
 ## A regra
@@ -56,6 +56,14 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 - **a 1ª rodada de fotos** buscou no jogo e esperou pouco: a varredura de 64.000 levou 6,5 min (as plantas das bases no chão de
   verdade), e a câmera fotografou antes de chegar. As rodadas seguintes foram aos pontos que o jogo achou, com o `/dd ir` em cada um.
 
+31/10/2026 (a saúde e os interiores da base, a frente 2S da onda 2, [[../arquitetura/14-a-decoracao]] e
+[[../arquitetura/05-ferramentas-de-teste]], "A frente 2S"; agora nos PRÉDIOS da cidade):
+- **No teste**, o `Saude2SNasBuscasTest` achava o hospital de cada setor e as cenas raras perto da metrópole das rodadas;
+- **no jogo**, o hospital da metrópole sai ~35 blocos deslocado do da conta e com outros setores; a capela, o corredor lotado e o foco
+  caído mais perto ficam a 18 a 21 km;
+- **a busca do jogo cresce com a área:** a 16.000 blocos leva ~1 min 40 s, a 32.000 ~6 min, e a de 64.000 travou o servidor por mais de 6
+  min na 1ª rodada. Cada busca ganhou o seu limite: o hospital a até 16.000, as cenas raras a até 32.000, a base a até 64.000.
+
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no
   ondulado; e dizer no documento de que chão saiu o número.
@@ -65,6 +73,8 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 - Roteiro de fotos de coisa cujo lugar depende do chão (o sítio, o porte, a queda): o teste prova o alcance da busca, não o lugar.
   Rode a busca uma vez no jogo, guarde os pontos que ele achou e mande o roteiro a eles (o `/dd ir`); a varredura longa leva minutos no
   jogo, e a câmera espera por ela. A frequência da conta e a do mundo são números diferentes: diga de que chão saiu cada uma.
+- Limite cada busca do `/dd` pelo alvo (o comum perto, o raro mais longe): a varredura cresce com a área e trava o jogo. Isso vale também
+  para os prédios da cidade, que saem deslocados no jogo.
 - A regra que muda pela medida do jogo guarda a regra antiga no código (um `Regra` com as duas, como o PlantaDoTerminal e a
   QuedasDoMundo): é ela que confere a calibração.
 
@@ -84,4 +94,4 @@ terminal" · o que o chão de relevo mostrou depois, nas divisas da obra: [[a-ob
 avião (09/10/2026): o QuedasDoMundoTest e o QuedasTest no relevo, o `/dd aviao contar` e o `/dd aviao quedas`,
 [[../arquitetura/12-os-aeroportos]], "Medido no jogo" e "O que o dono decide" · a lição vizinha, do teto de cada coluna (o chão cru em
 células de 4): [[o-canto-da-celula-e-o-teto-da-coluna]] · as bases por fora (30/10/2026): o `CampanhaNasBuscasTest` e o
-`/dd campanha`, [[../arquitetura/05-ferramentas-de-teste]] ("A frente 2B") · a lição irmã, da colocação: [[a-conta-nao-e-o-mundo]]
+`/dd campanha`, [[../arquitetura/05-ferramentas-de-teste]] ("A frente 2B") · a saúde (31/10/2026): o `Saude2SNasBuscasTest` e o `/dd saude2s` ("A frente 2S") · a lição irmã, da colocação: [[a-conta-nao-e-o-mundo]]

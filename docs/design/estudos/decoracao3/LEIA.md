@@ -14,10 +14,10 @@ em `f3cf1083`, que envelhece).
 **A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
-conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R e a 2C feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/` e `decoracao3-2c/`); a próxima é a 2S.** O dono respondeu às 13 perguntas e tirou as restrições
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C e a 2S feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e`, 31/10/2026; as
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/` e `decoracao3-2s/`); a próxima é a 2A.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R e as 17 da 2C (91 ao todo).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C e as 16 da 2S (107 ao todo).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -127,6 +127,35 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   onda 4). ⚠ Para o dono: o socorro ao comprido debaixo da marquise (o "de ré" não cabe nos 4 blocos de fundo do lote); o rebocador
   engatado só onde há lugar na frente do nariz (ou afastar a barra de parada nas Ruínas); o caminhão na baia em só 5 de 25 cenas; perto da
   metrópole das rodadas nenhuma delegacia tem viatura na frente (17 a até 16.000), e o camburão de frente não aparece ali.
+- **A onda 2, a frente 2S (31/10/2026, feita no ramo `worktree-agent-aebcb5ae1175ed60d`: os WIP `1433e5ef` e `0fd0aad7`, o fechamento
+  `1fed9280` e a revisão do integrador, `67f19229`; o merge `6f47274e` e as pranchas são do integrador):** as 16 linhas da 2S. A saúde: os
+  7 setores do hospital no pós-passe ◆ (a triagem, o consultório, o laboratório, a farmácia interna, o corredor de cima, o centro
+  cirúrgico e a UTI), a base 1 (o TETO), a régua de gases, a cortina de trilho, a maca de exame com a escadinha, a bancada de laboratório
+  com a capela, a mesa cirúrgica com o foco, o carro de limpeza com a placa de piso molhado, os remédios espalhados, a faixa-guia no piso,
+  a farmácia saqueada, o corredor lotado e o socorro da 2C com a maca e o cilindro. Os interiores da base: o beliche do quartel (a roupa
+  de cama e o despencado), o baú de pé de cama, a partida às pressas e os três paióis (o arrombado, o lacrado e o meio enterrado). A chave
+  é a `RegraDa2S`: na regra de antes e nos mundos sem a parte 3, as digitais de antes saem exatas (os 20 tipos; as bases
+  `0x3165D4F87550BA00`; os interiores das bases `0x455A4F7BADE81B8B`, em 28.149 móveis); com ela, o HOSPITAL `0x483AA9260FADA879` e a
+  FARMÁCIA `0x47518A955C7A941A` (a prova do limite: 13.396 móveis de antes iguais, 1.748 novos, todos da lista da 2S, e 767 cômodos
+  refeitos) e as bases `0x0B58947BEF0A2D38`, com a rampa da revisão (fora do alojamento e do paiol, os 7.462 móveis iguais). A base 1 fica
+  publicada para a 2A: 1.927 pendurados, todos com o ar livre embaixo e o teto firme. O `Frente2STest` exige o mínimo de cada linha. O
+  build: 1.081 casos em 178 classes, nenhuma falha (o build inteiro pela vaga, das 01:28 às 02:16, no código de `1fed9280`; a decoração e
+  o dev refeitos no código final, das 02:36 às 02:41). As rodadas: `teste_d3_2s` e `_b` a `_f`. As pranchas:
+  `docs/design/fotos/decoracao3-2s/` (7 pranchas; as fotos reduzidas a 960 de largura). As fotos devolveram ao próprio agente a escadinha
+  tombada (parecia um ralo no chão; agora fica deitada de lado) e o paiol meio enterrado sem a terra (o cômodo da base não marca a
+  entrada, e a receita a procurava; agora a terra entra por um lado sorteado); a revisão do integrador devolveu o paiol meio enterrado,
+  cuja terra ainda não se lia (agora a rampa da ficha: a areia queimada do ermo com 2 blocos na beira, descendo em meios blocos com a laje
+  de entulho até ~1/3 do chão; 153 colunas nas 14 bases da amostra), a cortina caída, que se lia pendurada (agora o trilho torto e o pano
+  amontoado no chão), e a foto clara do beliche despencado ([[../../../aprendizados/um-zero-na-medida-e-defeito]]). As buscas do `/dd`
+  travaram o servidor por mais de 6 min na 1ª rodada; agora o hospital vai a até 16.000, as cenas raras a até 32.000 e a base a até 64.000
+  ([[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). Os cortes: a porta do paiol no chão ou torta (o desenho do bunker é
+  das Ruínas e a porta fica fechada; o arrombado se lê por dentro), o laboratório da indústria e da mina e o posto, o baú de madeira crua
+  (o bloco guardado não tem variantes) e a curva e o T da faixa-guia (ficaram a reta e a seta); RAIO_X, LAVANDERIA e NECROTÉRIO ficam para
+  a onda 4. ⚠ Para o dono: os cortes; a capela em 24% dos laboratórios (a bancada ocupa as paredes antes); as cenas raras (o corredor
+  lotado com λ ≈ 0,04 e a farmácia saqueada com λ ≈ 0,32); o despencado em 8,6% dos beliches e o baú no pé em 26% (a ficha pedia 30 a 50%;
+  o salão cheio e o corredor livre recusam metade); as cores das cortinas (verde-água, azul, xadrez bege) e das faixas (azul, amarela,
+  verde), sem letras. ⚑ No jogo, os prédios não ficam onde a conta diz: o hospital da metrópole das rodadas sai ~35 blocos deslocado e com
+  outros setores, e o roteiro vai aos pontos que o jogo achou.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -167,7 +196,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026) e a 2S (31/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -183,7 +212,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (91 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (107 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, e a 2S, 31/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]
