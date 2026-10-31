@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a próxima é a 3O.** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O feita e integrada (`c6051037`, 31/10/2026; as pranchas em `decoracao3-3o/`); a próxima é a 3R.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S e as 19 da 2A (126 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A e as 11 da 3O (137 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -181,6 +181,25 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   suspenso); a placa na parede foi para o alto (a base 2), e não logo acima do piso como a lista dizia; a faixa do balcão do portão de uma
   cor só (poderia variar por terminal); o tom escuro dos riscos; as chances propostas (o painel em 60% dos regionais e 25% dos
   internacionais, a fila do último voo em 25% dos saguões, o balcão em 85% dos portões); a central militar na sala de rádio das bases.
+- **A onda 3, a frente 3O (31/10/2026, feita no ramo `worktree-agent-a9258f3f4d525c2ea`: os WIP `82da3087`, `82afd0ad` e `8595b6e7` e o
+  fechamento `6ecf9fe1`; o merge `c6051037` e as pranchas são do integrador):** a onda 3 roda como a 2, uma frente por vez (3O → 3R → 3C →
+  3I → 3D). As 11 linhas da indústria e da energia por fora (a bobina de aço e o moitão, a bomba centrífuga, o contentor e a bombona, a
+  chave seccionadora, o carretel de cabo, a placa de segurança só com o pictograma, o transformador de poste e o saque do cobre), da mina
+  (a peneira vibratória e a torre, o pneu gigante e o meio pneu de marco, a bomba de drenagem no fundo da cava) e da rodovia (a cerca de
+  arame farpado e a porteira, uma obra linear nova). A chave é a `RegraDa3O`: na regra de antes, as digitais de antes saem exatas (as
+  minas `0x8BD07C2EB8FDD62D` e, na regra do arranjo, `0x3AE1D0BAD56F236D`); com ela, mudam só as minas (`0xF5A82D4ED8FCEABB`) e as células
+  da 3O (4.237 em 300 lotes da indústria; 986 nas subestações das cidades). ⚑ A máscara `Obras3O.daDecoracao`: a decoração trata como
+  cômodo as faixas do pátio a céu aberto entre as células com teto, e uma peça da 3O ali mudava o cômodo e, pelo sorteio, todos os móveis
+  da obra; agora a 3O foge dessas faixas, e as seis digitais do `InterioresDaIndustriaTest` saem exatas
+  ([[../../../aprendizados/ao-ar-nao-e-fora-do-comodo]]). O teto de 80%: nenhum detalhe em todos os lugares dele (o carretel e o pneu
+  saíam em todas as minas). O build: 1.096 casos em 182 classes, nenhuma falha (pela vaga, das 10:29 às 11:26, no código de `6ecf9fe1`).
+  As rodadas: `teste_d3_3o` e `_b` a `_e`. As pranchas: `docs/design/fotos/decoracao3-3o/` (7 pranchas; as fotos reduzidas a 960 de
+  largura). O integrador não devolveu nada; tirou das pranchas a seta e as telas, que não aparecem nas fotos. No jogo, a até 32.000, não
+  apareceram a peneira de reserva, a placa de EPIs da oficina, a torre desabada e o marco da picape do saque (a mina do jogo tem outra
+  forma). ⚠ Para o dono: o transformador em 1 de cada ~9 postes de madeira das vilas; o estourado, que de longe quase não se distingue do
+  inteiro (reforçar a fuligem?); a cerca em 37% do meio das rodovias e a porteira com λ 0,75 (a ficha pedia ~30% e ~1); o pneu gigante e o
+  carretel fora de todas as minas (58% e 64%, contra "2 a 5 por mina" na ficha: o teto de 80% venceu); parar de a decoração mobiliar as
+  faixas do pátio a céu aberto (trabalho da decoração); uma fonte "cerca" no medidor.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -221,7 +240,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026), a 2S e a 2A (31/10/2026: a onda 2 inteira) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026), a 2S e a 2A (31/10/2026: a onda 2 inteira) e a 3O (31/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -237,7 +256,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (126 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, e a 2S e a 2A, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (137 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, a 2S, a 2A e a 3O, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]

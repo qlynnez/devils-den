@@ -66,6 +66,9 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 - **a busca andava com a câmera** (a frente 2A, no mesmo dia): o `/dd` buscava a partir de onde a câmera estava, e o kit de prontidão saiu
   a 5.000 blocos da garagem; a origem fixa (`/dd publicos2a origem`) resolveu. Os riscos da delegacia, a 125 blocos na conta, estavam a
   5.500 no jogo.
+- **a mina do jogo tem outra forma** (a frente 3O, no mesmo dia): a cava é de poço no jogo onde a conta a faz de encosta, ou o contrário,
+  e a busca do jogo a até 32.000 não achou três variantes que a amostra do teste tem (a peneira de reserva, a torre desabada, a placa de
+  EPIs da oficina).
 
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no

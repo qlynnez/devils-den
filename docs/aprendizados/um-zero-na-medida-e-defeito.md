@@ -25,6 +25,8 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
 - **31/10/2026, a frente 2A:** o painel de palhetas na parede deu zero, e o suspenso escondia o zero na soma: o saguão não tem parede de
   verdade no alto, só pilares e vidro. Agora o painel vai num bloco no pilar em 60% desses casos, antes do suspenso. O telhado do terminal
   também escondia os pendurados (8% antes do conserto).
+- **31/10/2026, a frente 3O (o espelho do zero):** o carretel e o pneu gigante saíam em TODAS as minas, contra a regra do dono de nada com
+  cara de padrão. O teste da frente passou a cobrar o teto de 80% em cada linha, ao lado do mínimo.
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de

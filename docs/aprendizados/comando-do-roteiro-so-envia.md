@@ -24,6 +24,9 @@ O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
   lugar longe (a milhares de blocos) saiu só no céu, 5 na 2ª rodada. A saída foi `esperar 500` (25 s) na chegada a cada lugar longe, antes
   da foto.
 
+31/10/2026, a frente 3O: a 1ª rodada esgotou os 20 minutos do roteiro antes do rombo e da mina, porque a busca da mina a até 32.000 leva
+  minutos. A saída foi pôr a origem da busca no meio do sítio e dividir o roteiro em rodadas.
+
 ## Como usar
 - `comando dd ir_fluido ...` → `sincronizar 12000` → `esperar 140` → `foto ...`
 - Foto que saiu idêntica à anterior: falta `sincronizar`, ou o comando falhou. O log do jogo mostra
