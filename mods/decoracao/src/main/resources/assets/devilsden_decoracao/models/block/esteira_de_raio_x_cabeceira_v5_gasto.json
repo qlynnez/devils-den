@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/esteira_de_raio_x_cabeceira_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_gabinete_gasto",
+    "d3a_gabinete": "devilsden_decoracao:block/d3a_gabinete_gasto",
+    "esteira": "devilsden_decoracao:block/esteira_gasto",
+    "d3a_chumbo": "devilsden_decoracao:block/d3a_chumbo_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto"
+  }
+}

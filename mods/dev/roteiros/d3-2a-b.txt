@@ -1,0 +1,87 @@
+# A FRENTE 2A (31/10/2026): a 3ª rodada, num mundo NOVO (teste_d3_2a_c), a semente 20261003, depois do julgamento da 2ª (o d3-2a, no
+# teste_d3_2a_b). O que ela refaz: os RISCOS NA PAREDE (os traços com o vão entre eles: colados, viravam um borrão preto) e o BALCÃO DO
+# PORTÃO (o rodapé, a faixa azul e as quinas: a caixa cinza lia como uma lixeira), na vitrine e no mundo; as fotos que saíram no céu (a
+# 1ª foto de cada lugar longe: os chunks ainda por desenhar; agora 25 s de espera na chegada): o saguão a céu aberto, a revista do
+# presídio, o balcão do portão, o raio-x arrombado e a fila do último voo; e as de perto que faltavam (a roupa vestida, a bancada da
+# oficina, o raio-x do presídio, o beliche do alojamento). A origem fixa das buscas: a metrópole das rodadas (-2720, -4573).
+mundo teste_d3_2a_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar: os riscos (a fileira 4) e o balcão do portão (a 12)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd publicos2a vitrine
+sincronizar 2000
+esperar 120
+comando dd publicos2a vitrine ver 4 0
+sincronizar 2000
+esperar 60
+foto d3a_vitrine_riscos_1
+comando dd publicos2a vitrine ver 4 1
+sincronizar 2000
+esperar 60
+foto d3a_vitrine_riscos_2
+comando dd publicos2a vitrine ver 12 0
+sincronizar 2000
+esperar 60
+foto d3a_vitrine_balcao_do_portao_1
+comando dd publicos2a vitrine ver 12 1
+sincronizar 2000
+esperar 60
+foto d3a_vitrine_balcao_do_portao_2
+# ------------------------------------------------------------------------------------------ a origem das buscas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd publicos2a origem -2720 -4573
+comando dd publicos2a ir riscos 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_riscos
+comando dd publicos2a ir beliche_do_alojamento 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_beliche_do_alojamento
+comando dd publicos2a ir roupa 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_roupa
+comando dd publicos2a ir riscos_do_presidio 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_riscos_do_presidio
+comando dd publicos2a ir revista_do_presidio 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_revista_do_presidio
+comando dd publicos2a ir raio_x_do_presidio 0 diagonal 3 0
+sincronizar 20000
+esperar 150
+foto d3a_raio_x_do_presidio
+comando dd publicos2a ir bancada_da_oficina 0 diagonal 3 0
+sincronizar 20000
+esperar 150
+foto d3a_bancada_da_oficina
+comando dd publicos2a ir saguao_sem_teto 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_saguao_sem_teto
+comando dd publicos2a ir balcao_do_portao 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_balcao_do_portao
+comando dd publicos2a ir raio_x_arrombado 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_raio_x_arrombado
+comando dd publicos2a ir fila_do_ultimo_voo 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_fila_do_ultimo_voo

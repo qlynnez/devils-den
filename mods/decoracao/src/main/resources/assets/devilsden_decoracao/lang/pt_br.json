@@ -164,5 +164,21 @@
   "block.devilsden_decoracao.mesa_cirurgica": "Mesa cirúrgica",
   "block.devilsden_decoracao.foco_cirurgico": "Foco cirúrgico (apagado)",
   "block.devilsden_decoracao.remedios_espalhados": "Remédios espalhados",
-  "block.devilsden_decoracao.faixa_guia_no_piso": "Faixa-guia no piso"
+  "block.devilsden_decoracao.faixa_guia_no_piso": "Faixa-guia no piso",
+  "block.devilsden_decoracao.mesa_de_interrogatorio": "Mesa de interrogatório",
+  "block.devilsden_decoracao.central_de_radio": "Central de rádio (muda)",
+  "block.devilsden_decoracao.quadro_de_investigacao": "Quadro da investigação",
+  "block.devilsden_decoracao.riscos_na_parede": "Riscos na parede",
+  "block.devilsden_decoracao.epi_de_prontidao": "EPI de prontidão",
+  "block.devilsden_decoracao.roupa_de_protecao_quimica": "Roupa de proteção química",
+  "block.devilsden_decoracao.mancha_na_baia": "Mancha de óleo e calços",
+  "block.devilsden_decoracao.esteira_de_bagagem": "Esteira de bagagem (parada)",
+  "block.devilsden_decoracao.esteira_de_raio_x": "Raio-x da revista (desligado)",
+  "block.devilsden_decoracao.bandejas_da_revista": "Bandejas da revista",
+  "block.devilsden_decoracao.portico_detector": "Pórtico detector (desligado)",
+  "block.devilsden_decoracao.balcao_do_portao": "Balcão do portão",
+  "block.devilsden_decoracao.painel_de_palhetas": "Painel de palhetas (vazio)",
+  "block.devilsden_decoracao.monitor_de_voo": "Monitor de voo (apagado)",
+  "block.devilsden_decoracao.placa_de_pictograma": "Placa de pictograma",
+  "block.devilsden_decoracao.carrinho_de_bagagem": "Carrinho de bagagem"
 }

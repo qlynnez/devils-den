@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/central_de_radio_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_oliva_gasto",
+    "d3s_oliva": "devilsden_decoracao:block/d3s_oliva_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

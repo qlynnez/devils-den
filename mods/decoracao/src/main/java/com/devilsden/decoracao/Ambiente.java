@@ -145,7 +145,23 @@ public enum Ambiente {
 	/** O CENTRO CIRÚRGICO (o 1º andar): a mesa cirúrgica no meio, o foco no teto, o carrinho de emergência, o monitor, o soro, o cilindro. */
 	CENTRO_CIRURGICO,
 	/** A UTI (as salas vizinhas do centro cirúrgico): as camas com a régua de gases na cabeceira, os monitores, o soro, a cortina de trilho. */
-	UTI;
+	UTI,
+	// ================================================================ a decoração parte 3, onda 2 (a frente 2A, 31/10/2026; a lista §3.1 e §3.2: os cômodos do quartel, da delegacia e do presídio)
+	// Promovidos no pós-passe (InterioresDaEmergencia.comodos), como os setores da 2S: o Interiores.ambientes não muda, e a sala promovida é
+	// refeita com a receita dela e o sorteio da 2A. A REVISTA do presídio é a mesma do terminal; a ENFERMARIA do presídio, a de sempre. A
+	// SALA_DE_PROVAS e o CARTORIO da delegacia nascem na onda 4 (a lista), com o armário de provas e a máquina de escrever.
+	/** A GARAGEM do quartel (o cômodo do térreo das baias): os armários e os capacetes na parede, o EPI de prontidão ao lado da baia, a roupa de produtos perigosos. */
+	GARAGEM_DOS_BOMBEIROS,
+	/** O PLANTÃO do quartel (a sala do lado da garagem, o escritório do desenho): a central de rádio, o mapa na parede, a mesa. */
+	PLANTAO,
+	/** O ALOJAMENTO do quartel (o andar de cima): os beliches de ferro, os armários, a mesa, o sofá com a TV de tubo (o da base é o ALOJAMENTO). */
+	ALOJAMENTO_DOS_BOMBEIROS,
+	/** O INTERROGATÓRIO da delegacia de 2 andares (uma das salas de cima): a mesa chumbada com a argola, as duas cadeiras. */
+	INTERROGATORIO,
+	/** A ADMINISTRAÇÃO do presídio (o térreo do prédio da eclusa): o escritório e a diretoria, a sala saqueada às vezes. */
+	ADMINISTRACAO,
+	/** A OFICINA do presídio (a de marcenaria, o térreo grande de um pavilhão): as bancadas, os engradados, as caixas (a de costura na onda 4). */
+	OFICINA_DO_PRESIDIO;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main

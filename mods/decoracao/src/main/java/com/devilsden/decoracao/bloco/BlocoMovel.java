@@ -79,6 +79,15 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			case BOTIJAO_DE_GAS -> Block.box(4.5, 0, 4.5, 11.5, h, 11.5);
 			// a parte 3 (a 1D): a TV de tubo no suporte, no bloco de cima do piso, encostada na parede de trás (só o contorno: sem colisão)
 			case TV_NO_SUPORTE -> Block.box(3, 3, 4, 13, 14, 16);
+			// a 2A (31/10/2026): o pórtico só segura nos dois painéis (o vão do meio passa); a roupa encostada na parede; a esteira e as camadas baixas
+			case PORTICO_DETECTOR -> net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 5, 2.5, h, 11), Block.box(13.5, 0, 5, 16, h, 11));
+			case ROUPA_DE_PROTECAO_QUIMICA -> Block.box(2, 0, 9, 14, h, 16);
+			case QUADRO_DE_INVESTIGACAO -> Block.box(1, 1, 15, 15, 14, 16);
+			case RISCOS_NA_PAREDE -> Block.box(1, 1, 15.5, 15, 15, 16);
+			case MANCHA_NA_BAIA, BANDEJAS_DA_REVISTA -> Block.box(1, 0, 1, 15, Math.min(h, 4), 15);
+			case PAINEL_DE_PALHETAS, PLACA_DE_PICTOGRAMA, MONITOR_DE_VOO -> Block.box(1, 4, 1, 15, 16, 15);
+			case CARRINHO_DE_BAGAGEM -> Block.box(3, 0, 0, 13, h, 16);
+			case BALCAO_DO_PORTAO -> Block.box(2, 0, 4, 14, h, 12);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}

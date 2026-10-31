@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_bagagem_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "d3a_galvanizado": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "d3a_lona_bolsa": "devilsden_decoracao:block/d3a_lona_bolsa_gasto"
+  }
+}

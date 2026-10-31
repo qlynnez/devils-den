@@ -69,6 +69,11 @@ public final class Comodos {
 		 * deles fica livre (InterioresDoAeroporto.beiraLivre). Vazio no cômodo de sempre.
 		 */
 		public List<int[]> aneis = List.of();
+		/**
+		 * A CÉU ABERTO (a frente 2A da decoração parte 3, 31/10/2026; o acréscimo do dono, a lista §1.2): o saguão do terminal que perdeu o teto
+		 * no corte dos andares (Comodos.aCeuAberto): as células sem teto (o teto 0), os móveis gastos pelo tempo. False no cômodo de sempre.
+		 */
+		public boolean aCeuAberto;
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
 			this.y = y;
@@ -377,6 +382,88 @@ public final class Comodos {
 	}
 
 	/**
+	 * O SAGUÃO A CÉU ABERTO (a frente 2A da decoração parte 3, 31/10/2026; o acréscimo do dono de 25/10/2026, a lista §1.2: "Sim, mobilia o
+	 * saguão a céu aberto na onda 2"): o cômodo das células do andar 'y' que têm o chão de dentro (o piso firme embaixo, o ar nela, nada sólido
+	 * em cima) e NENHUM teto até ALCANCE_DO_TETO (o alto cortado pelo estrago do Arquiteto), ligadas às células de 'partida' (a fileira do
+	 * check-in) pelos rumos, sem passar pelas portas (o gargalo) nem pelas células com teto (as dos outros cômodos). A beira com o que não é
+	 * dele vira entrada (o vão aberto); o teto de cada célula é 0. Null se nenhuma célula de partida é assim.
+	 */
+	static Comodo aCeuAberto(Volume v, int y, List<Integer> partida, boolean[] deOutro) {
+		int w = v.largura;
+		int d = v.profundidade;
+		boolean[] boa = new boolean[w * d];
+		// as células dos cômodos de antes (o buraco no teto, cercado de teto, já é de um deles) não entram: vistas desde o começo
+		boolean[] visto = deOutro.clone();
+		List<Integer> celulas = new ArrayList<>();
+		List<Integer> fila = new ArrayList<>();
+		for (int i : partida) {
+			int x = i % w;
+			int z = i / w;
+			if (i >= 0 && i < w * d && !visto[i] && semTeto(v, x, y, z)) {
+				visto[i] = true;
+				fila.add(i);
+			}
+		}
+		for (int q = 0; q < fila.size(); q++) {
+			int c = fila.get(q);
+			boa[c] = true;
+			celulas.add(c);
+			for (int k = 0; k < 4; k++) {
+				int nx = c % w + DX[k];
+				int nz = c / w + DZ[k];
+				if (nx < 0 || nz < 0 || nx >= w || nz >= d) {
+					continue;
+				}
+				int ni = nz * w + nx;
+				if (!visto[ni] && semTeto(v, nx, y, nz)) {
+					visto[ni] = true;
+					fila.add(ni);
+				}
+			}
+		}
+		if (celulas.isEmpty()) {
+			return null;
+		}
+		java.util.Collections.sort(celulas);
+		Comodo cm = new Comodo(y, w, d, celulas);
+		cm.aCeuAberto = true;
+		boolean[] porta = new boolean[w * d];
+		for (int c : cm.celulas) {
+			int cx = c % w;
+			int cz = c / w;
+			cm.piso[c] = v.em(cx, y - 1, cz);
+			byte p = 0;
+			byte vd = 0;
+			for (int k = 0; k < 4; k++) {
+				int nx = cx + DX[k];
+				int nz = cz + DZ[k];
+				Peca vizinha = v.em(nx, y, nz);
+				if (encostavel(vizinha)) {
+					p |= (byte) (1 << k);
+				} else if (vidro(vizinha)) {
+					vd |= (byte) (1 << k);
+				}
+				boolean dentroDoLote = nx >= 0 && nz >= 0 && nx < w && nz < d;
+				if (!vizinha.solida() && (!dentroDoLote || !boa[nz * w + nx])) {
+					cm.entrada[c] = true;
+				}
+			}
+			cm.paredes[c] = p;
+			cm.vidros[c] = vd;
+			cm.teto[c] = 0;
+			cm.reservada[c] = cm.entrada[c] || pertoDeEscada(v, cx, y, cz);
+		}
+		cm.passagem = porta;
+		cm.portas = contarPortas(v, cm, y);
+		return cm;
+	}
+
+	/** A célula do saguão a céu aberto: o chão de dentro, fora do vão da porta, e nenhum teto até ALCANCE_DO_TETO. */
+	private static boolean semTeto(Volume v, int x, int y, int z) {
+		return chao(v, x, y, z, false) && teto(v, x, y, z, ALCANCE_DO_TETO) == null && !gargalo(v, x, y, z);
+	}
+
+	/**
 	 * Um PEDAÇO do cômodo (a parte 3, 18/10/2026: o térreo do terminal partido em saguão, revista e restituição): as células dadas, com o piso,
 	 * as paredes, os vidros, o teto, as entradas e as reservadas do pai; a beira com o resto do pai vira ENTRADA (o vão aberto entre os dois: o
 	 * caminho dos móveis parte dela e nada se põe nela). A zona diz o que o pedaço é.
@@ -402,6 +489,7 @@ public final class Comodos {
 		}
 		c.passagem = pai.passagem;
 		c.portas = pai.portas + 1;
+		c.aCeuAberto = pai.aCeuAberto;
 		return c;
 	}
 

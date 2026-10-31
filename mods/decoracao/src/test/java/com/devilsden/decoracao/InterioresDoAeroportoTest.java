@@ -173,6 +173,12 @@ class InterioresDoAeroportoTest {
 	 * do miolo do anel, e o hangar e a torre saem iguais (aParte3DaCidadeSoMudaOSaguaoEOMioloDoAnel).
 	 */
 	static final long DIGITAL_DO_AEROPORTO = 0x109D2EE627656C63L;
+	/**
+	 * A digital COM A 2A (a decoração parte 3, a onda 2, 31/10/2026; ◆ a lista §1.2): o saguão a céu aberto (o terminal que perdeu o teto do
+	 * saguão ganha os pedaços dele no fim dos cômodos, com o check-in) muda as receitas só nesses terminais. A prova: na regra de antes da 2A,
+	 * a de antes, exata (aDigitalDoAeroporto); o limite, no Frente2ATest.oSaguaoACeuAberto (as receitas dos cômodos de antes iguais).
+	 */
+	static final long DIGITAL_DO_AEROPORTO_COM_A_2A = 0xCE9EBFB02D7592CDL;
 	/** A digital da 1D (a revisão dela, 18/10/2026), que a regra de antes da 1R refaz. */
 	static final long DIGITAL_DO_AEROPORTO_DA_1D = 0x1899542EC5E40996L;
 
@@ -203,9 +209,12 @@ class InterioresDoAeroportoTest {
 	@Test
 	void aDigitalDoAeroporto() {
 		Map<Tipo, Integer> porTipo = new HashMap<>();
-		long[] d = digitalDoAeroporto(porTipo);
-		System.out.println("[InterioresDoAeroportoTest] a digital do aeroporto: 0x" + Long.toHexString(d[0]).toUpperCase() + " em " + d[1] + " móveis " + porTipo);
+		long[] d = RegraDa2A.naRegraDeAntes(() -> digitalDoAeroporto(porTipo));
+		System.out.println("[InterioresDoAeroportoTest] a digital do aeroporto (na regra de antes da 2A): 0x" + Long.toHexString(d[0]).toUpperCase() + " em " + d[1] + " móveis " + porTipo);
 		assertEquals(DIGITAL_DO_AEROPORTO, d[0], "as receitas do aeroporto mudaram");
+		long[] com2A = digitalDoAeroporto(new HashMap<>());
+		System.out.println("[InterioresDoAeroportoTest] com a 2A (o saguão a céu aberto): 0x" + Long.toHexString(com2A[0]).toUpperCase() + " em " + com2A[1] + " móveis");
+		assertEquals(DIGITAL_DO_AEROPORTO_COM_A_2A, com2A[0], "as receitas do aeroporto com a 2A mudaram");
 	}
 
 	/**
@@ -216,7 +225,7 @@ class InterioresDoAeroportoTest {
 	@Test
 	void aRegraDeAntesDaCidadeDaADigitalDaDecoracao() {
 		Map<Tipo, Integer> porTipo = new HashMap<>();
-		long[] d = com.devilsden.ruinas.cidade.RegraDaParte3.naRegraDeAntes(() -> digitalDoAeroporto(porTipo));
+		long[] d = com.devilsden.ruinas.cidade.RegraDaParte3.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> digitalDoAeroporto(porTipo)));
 		System.out.println("[InterioresDoAeroportoTest] na regra de antes da 1R: 0x" + Long.toHexString(d[0]).toUpperCase() + " em " + d[1] + " móveis " + porTipo);
 		assertEquals(DIGITAL_DO_AEROPORTO_DA_1D, d[0], "na regra de antes da 1R, a decoração do aeroporto não é a do ramo da 1D");
 	}
@@ -332,7 +341,8 @@ class InterioresDoAeroportoTest {
 			return List.of(outros, h, n, terminais);
 		};
 		java.util.List<Object> antes = com.devilsden.ruinas.cidade.RegraDaParte3.naRegraDeAntes(conta);
-		java.util.List<Object> hoje = conta.get();
+		// a 2A (31/10/2026) acrescenta o saguão a céu aberto no fim dos cômodos: a prova da 1R é na regra de antes da 2A (a da 2A é o Frente2ATest)
+		java.util.List<Object> hoje = RegraDa2A.naRegraDeAntes(conta);
 		System.out.println("[InterioresDoAeroportoTest] fora do saguão e do miolo do anel: " + ((List<?>) hoje.get(0)).size() + " cômodos iguais em "
 				+ hoje.get(3) + " terminais e nos hangares e torres; o hangar e a torre: 0x" + Long.toHexString((Long) hoje.get(1)).toUpperCase()
 				+ " em " + hoje.get(2) + " móveis");

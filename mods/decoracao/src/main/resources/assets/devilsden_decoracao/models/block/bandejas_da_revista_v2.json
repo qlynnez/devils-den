@@ -1,0 +1,352 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_bandeja",
+    "d3a_bandeja": "devilsden_decoracao:block/d3a_bandeja",
+    "couro": "devilsden_decoracao:block/couro",
+    "cromado": "devilsden_decoracao:block/cromado",
+    "latao": "devilsden_decoracao:block/latao"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        1.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.5,
+            15,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.5,
+            15,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1.5,
+        5
+      ],
+      "to": [
+        13,
+        1.8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14.2,
+            13,
+            14.5
+          ],
+          "texture": "#couro"
+        },
+        "south": {
+          "uv": [
+            3,
+            14.2,
+            13,
+            14.5
+          ],
+          "texture": "#couro"
+        },
+        "east": {
+          "uv": [
+            5,
+            14.2,
+            6,
+            14.5
+          ],
+          "texture": "#couro"
+        },
+        "west": {
+          "uv": [
+            5,
+            14.2,
+            6,
+            14.5
+          ],
+          "texture": "#couro"
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#couro"
+        },
+        "down": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#couro"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        1.5,
+        8
+      ],
+      "to": [
+        11,
+        2.1,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            13.9,
+            11,
+            14.5
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            9,
+            13.9,
+            11,
+            14.5
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            8,
+            13.9,
+            10,
+            14.5
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            8,
+            13.9,
+            10,
+            14.5
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            9,
+            8,
+            11,
+            10
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            9,
+            8,
+            11,
+            10
+          ],
+          "texture": "#cromado"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1.5,
+        9
+      ],
+      "to": [
+        5,
+        1.8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.2,
+            5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.2,
+            5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "east": {
+          "uv": [
+            9,
+            14.2,
+            10,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "west": {
+          "uv": [
+            9,
+            14.2,
+            10,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "up": {
+          "uv": [
+            4,
+            9,
+            5,
+            10
+          ],
+          "texture": "#latao"
+        },
+        "down": {
+          "uv": [
+            4,
+            9,
+            5,
+            10
+          ],
+          "texture": "#latao"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1.5,
+        10.5
+      ],
+      "to": [
+        6.5,
+        1.8,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            14.2,
+            6.5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            14.2,
+            6.5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            14.2,
+            11.5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            14.2,
+            11.5,
+            14.5
+          ],
+          "texture": "#latao"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.5
+          ],
+          "texture": "#latao"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            10.5,
+            6.5,
+            11.5
+          ],
+          "texture": "#latao"
+        }
+      }
+    }
+  ]
+}

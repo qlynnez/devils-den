@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/organizador_de_fila_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

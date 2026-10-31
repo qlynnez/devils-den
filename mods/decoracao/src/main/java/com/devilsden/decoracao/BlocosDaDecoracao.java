@@ -4,9 +4,11 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.devilsden.decoracao.bloco.BlocoGuardado;
+import com.devilsden.decoracao.bloco.BlocoGuardadoComVariante;
 import com.devilsden.decoracao.bloco.BlocoMovel;
 import com.devilsden.decoracao.bloco.BlocoMovelComVariante;
 import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
+import com.devilsden.decoracao.bloco.BlocoMovelDuploComVariante;
 import com.devilsden.decoracao.bloco.GuardadoBlockEntity;
 
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -37,7 +39,9 @@ public final class BlocosDaDecoracao {
 			BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(madeira ? MapColor.WOOD : MapColor.METAL)
 					.strength(madeira ? 1.5F : 2.0F, 3.0F).sound(madeira ? SoundType.WOOD : SoundType.METAL).noOcclusion();
 			// a parte 2 (17/10/2026): o móvel com variantes desenhadas (a mesa, a cadeira giratória, o balcão, a mesa de bar)
-			BlocoMovel b = m.duplo() ? new BlocoMovelDuplo(m, p) : m.guardado() ? new BlocoGuardado(m, p)
+			// a base 6 (a 2A, 31/10/2026): a variante também no de dois blocos (o raio-x) e no guardado (os que pedirem, nas frentes seguintes)
+			BlocoMovel b = m.duplo() ? (m.variantes() > 1 ? new BlocoMovelDuploComVariante(m, p) : new BlocoMovelDuplo(m, p))
+					: m.guardado() ? (m.variantes() > 1 ? new BlocoGuardadoComVariante(m, p) : new BlocoGuardado(m, p))
 					: m.variantes() > 1 ? new BlocoMovelComVariante(m, p) : new BlocoMovel(m, p);
 			ResourceLocation id = DevilsDenDecoracao.id(m.id());
 			Registry.register(BuiltInRegistries.BLOCK, id, b);

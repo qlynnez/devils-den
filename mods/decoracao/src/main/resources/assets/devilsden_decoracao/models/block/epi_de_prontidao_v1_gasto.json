@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/epi_de_prontidao_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "aco_vermelho": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d3a_casaco": "devilsden_decoracao:block/d3a_casaco_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "d3a_refletivo": "devilsden_decoracao:block/d3a_refletivo_gasto"
+  }
+}

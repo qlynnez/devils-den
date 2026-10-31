@@ -106,7 +106,8 @@ class DigitaisDa2STest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisSaoAsDeAntes() {
-		Map<Tipo, Long> d = RegraDa2S.naRegraDeAntes(() -> digitaisDosPredios(amostra()));
+		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a regra de antes da 2S é também a de antes da 2A
+		Map<Tipo, Long> d = RegraDa2S.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> digitaisDosPredios(amostra())));
 		for (Tipo t : InterioresTest.TIPOS) {
 			assertEquals(DE_ANTES.get(t), d.get(t), t + ": na regra de antes da 2S, a digital de antes");
 		}
@@ -117,7 +118,8 @@ class DigitaisDa2STest {
 
 	@Test
 	void comA2SSoMudamOHospitalEAFarmacia() {
-		Map<Tipo, Long> d = digitaisDosPredios(amostra());
+		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a prova da 2S é na regra de antes da 2A (a da 2A é o Frente2ATest)
+		Map<Tipo, Long> d = RegraDa2A.naRegraDeAntes(() -> digitaisDosPredios(amostra()));
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo t : InterioresTest.TIPOS) {
 			if (!DE_ANTES.get(t).equals(d.get(t))) {

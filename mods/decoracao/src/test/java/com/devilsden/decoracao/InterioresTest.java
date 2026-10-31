@@ -195,9 +195,16 @@ class InterioresTest {
 				// a base 1 (a 2S, 30/10/2026): o pendurado no bloco DELE (o y é o dele), no ar do Volume com o bloco de baixo livre, debaixo
 				// do teto em bloco inteiro (a face de baixo firme no mundo), um por célula
 				assertTrue(noTeto.add(chave), "dois pendurados na mesma célula: " + m);
+				// a base 2 (a 2A, 31/10/2026): o pendurado de parede (o painel no alto, a placa na parede), com a parede de verdade atrás na
+				// altura dele e o ar no bloco dele
+				if (m.mobilia().naParedeNaVariante(m.variante())) {
+					assertTrue(!v.em(lx, ly, lz).solida(), "o de parede no alto dentro de algo: " + m);
+					assertTrue(Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly, lz - Comodos.DZ[m.rumo()])), "o de parede no alto sem a parede atrás: " + m);
+					continue;
+				}
 				int topo = m.mobilia().doTrilho() ? ly + 2 : ly + 1;
 				assertTrue(v.em(lx, ly, lz) == Peca.AR && v.em(lx, ly - 1, lz) == Peca.AR, "o pendurado dentro de algo: " + m);
-				assertTrue(InterioresDaSaude.TETO_FIRME.contains(v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
+				assertTrue(InterioresDoAeroporto.tetoFirme(m.mobilia(), v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
 				continue;
 			}
 			if (m.mobilia().naParede()) {
@@ -673,6 +680,17 @@ class InterioresTest {
 		void ver(Predio p, Volume v);
 	}
 
+	/**
+	 * A amostra na regra de antes da 2A (a decoração parte 3, a onda 2, 31/10/2026): as provas da parte 2 e da 1D (o limite do pós-passe, as
+	 * faixas da parte 3) são as delas; as da 2A (a delegacia, o quartel, o terminal, o presídio, a casa) estão no Frente2ATest.
+	 */
+	private static void amostraSemA2A(PorPredio f) {
+		RegraDa2A.naRegraDeAntes(() -> {
+			amostra(f);
+			return null;
+		});
+	}
+
 	private static void amostra(PorPredio f) {
 		for (Tipo tipo : TIPOS) {
 			SplittableRandom r = new SplittableRandom(2026_10_17L ^ tipo.name().hashCode());
@@ -788,7 +806,7 @@ class InterioresTest {
 		int[] variados = {0};
 		int[] quadros = new int[2];
 		long[] nanos = new long[2];
-		amostra((p, v) -> {
+		amostraSemA2A((p, v) -> {
 			long t0 = System.nanoTime();
 			Interiores.deAntes(p, v);
 			long t1 = System.nanoTime();
@@ -1064,7 +1082,7 @@ class InterioresTest {
 	void asVariantesDaMesaEDaCadeira() {
 		// a mesa de escritório: o monitor de hoje em ~55% (50 a 62%), cada uma das outras 5 aparece; a cadeira giratória nas 3 cores; o balcão
 		// e a mesa de bar com as variantes deles
-		int[] mesa = new int[6];
+		int[] mesa = new int[7];
 		int[] cadeira = new int[3];
 		int[] balcao = new int[4];
 		int[] bar = new int[2];
@@ -1224,7 +1242,7 @@ class InterioresTest {
 		// a lista §7.1: cada item novo em 20 a 60% dos cômodos dele (os cômodos com móveis das receitas e de 6 ou mais; o que define o cômodo,
 		// até 80%: o tanque na área de serviço); nenhum fora da lista dele (a complementaridade); o berço é medido por casa (aAreaDeServicoEOBerco)
 		Map<Predio, Interiores.Mobiliado> cenas = new HashMap<>();
-		List<DaParteTres> lista = parteTresDaAmostra(cenas);
+		List<DaParteTres> lista = RegraDa2A.naRegraDeAntes(() -> parteTresDaAmostra(cenas));
 		Map<Ambiente, Integer> total = new EnumMap<>(Ambiente.class);
 		Map<String, Integer> com = new java.util.TreeMap<>();
 		for (DaParteTres c : lista) {
@@ -1275,7 +1293,7 @@ class InterioresTest {
 			q[2] += c.quebram();
 			q[3] += c.quebrados();
 		}
-		amostra((p, v) -> {
+		amostraSemA2A((p, v) -> {
 			Map<Long, Interiores.Movel> porCelula = new HashMap<>();
 			for (Interiores.Movel m : Interiores.de(p, v)) {
 				assertTrue(m.estado() != Mobilia.Estado.ABERTO || m.mobilia().abre(), "aberto sem abrir: " + m);

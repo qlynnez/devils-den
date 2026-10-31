@@ -1,7 +1,7 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
 atualizado: 31/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b; desde 31/10/2026 (a frente 2A), o InterioresDaEmergencia (os cômodos da delegacia, do quartel e do presídio e as peças deles), o aeroporto da 2A no InterioresDoAeroporto (o saguão a céu aberto, a revista e a espera refeitas, o pós-passe e o painel), o Comodos.aCeuAberto, a base 2 (a parede no alto: Mobilia.naParedeNaVariante, a Sala.naParedeAlta, o Mobiliar.porNaParedeAlta), a base 6 (a variante maior: o MAXIMO 15, o bloco/BlocoMovelDuploComVariante e o bloco/BlocoGuardadoComVariante), a RegraDa2A, os 16 blocos novos e as variantes do organizador de fila e da mesa (lab/decoracao3_2a.py; a bota de bombeiro no lab/calcado.py), o teste Frente2ATest, o /dd publicos2a (IrNosPublicos2A) e o roteiro d3-2a
 ---
 
 # A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
@@ -590,6 +590,115 @@ a foto no jogo. A chave é a `RegraDa2S` (decoração): na regra de antes (o Thr
   variantes são as cores da reta e da seta), o carrinho de medicação, o hamper e o lavabo (a onda 4), as armas largadas da partida às
   pressas (o armário de armas aberto mostra as armas: o desenho da 1F), a porta do paiol no chão e a torta (o desenho do paiol é das Ruínas:
   o portão de aço fica, e o arrombado se lê por dentro).
+
+### A parte 3, a frente 2A: a emergência e o aeroporto por dentro (a decoração parte 3, a onda 2, 31/10/2026)
+O pedido do dono é o da decoração parte 3 (`docs/design/estudos/decoracao3/LEIA.md`; a lista em `docs/design/estudos/decoracao3/lista.md`,
+1.2, 3.1, 3.2 e 3.5; as fichas AE 2, 5, 6, 9, 11, 14, 15, 16, 21, EM 10, 12, 13, 17, 23, 25, 40 e LA 33) e o acréscimo dele de 25/10/2026 ("Sim,
+mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente**; a palavra final é a foto no jogo. A chave é a `RegraDa2A`
+(decoração): na regra de antes e no mundo sem a parte 3, nada da 2A nasce, e as digitais de antes saem exatas.
+- **O SAGUÃO A CÉU ABERTO** (◆, a lista §1.2; `InterioresDoAeroporto.saguaoACeuAberto` e `Comodos.aCeuAberto`): no terminal em que NENHUM
+  cômodo tem a fileira do check-in (o saguão de 3 andares do internacional que perdeu o teto no corte dos andares; o regional também, quando
+  perde), o saguão vira cômodo sem teto: as células do térreo com o chão de dentro e nenhum teto até 12, ligadas às da fileira, fora das
+  portas e dos cômodos de antes (o buraco no teto já é deles); partido como o de sempre (a metade da frente é o SAGUAO, com a fileira; a do
+  fundo, a RESTITUICAO, com os anéis; sem a revista). Os pedaços vão no FIM do `Interiores.comodos`: o sorteio das receitas é um só para o
+  prédio, na ordem da lista, e as receitas dos cômodos de antes saem iguais (a ala que era partida continua como era). Os móveis do saguão a
+  céu aberto ficam gastos pelo tempo (o inteiro vira o gasto em 85%; o que tomba, tombado em mais 10%); sem teto, nada pendurado nem a
+  luminária. Medido: com o alto cortado, o check-in em 84% dos lugares da fileira, 94% dos móveis gastos ou tombados, 6.841 móveis das
+  receitas de antes iguais (12 internacionais, `Frente2ATest.oSaguaoACeuAberto`); no mundo da semente 20261003, os 5 internacionais e o
+  regional sem teto a até 32.000 da metrópole das rodadas ganharam o check-in (o `ConsertoDaOnda1Test`, que antes provava o "sem").
+- **OS CÔMODOS DA EMERGÊNCIA** (◆, `InterioresDaEmergencia.promocao`, conta pura; o gancho `comodos` no `parteDois`, logo depois dos setores da
+  2S): o `Interiores.ambientes` não muda (a digital das receitas fica a de hoje); a sala promovida é REFEITA com a receita dela e o sorteio da
+  2A (`InterioresDaEmergencia.SAL`), como os setores da 2S. A DELEGACIA de 2 andares (as paredes de cima são a base 11 da 2R): das salas de
+  cima de uma porta só (o hall da escada tem mais), a menor em que a mesa chumbada cabe no meio (9 células ou mais, uma longe da parede; a
+  1ª rodada de fotos achou uma de 6, sem a mesa) é o INTERROGATORIO e as outras, os investigadores (a DELEGACIA refeita: os
+  arquivos, as mesas agrupadas com as giratórias, o armário de armas em 30%); a de 1 andar fica com a sala grande de antes, e a mesa da ilha
+  vira a mesa chumbada (o `doPredio`, 60%). O QUARTEL: o cômodo do térreo com as células das baias (a base 11) é a GARAGEM_DOS_BOMBEIROS
+  (as baias reservadas: o caminhão e a mancha); o maior dos outros do térreo, o PLANTAO; o maior do andar de cima, o
+  ALOJAMENTO_DOS_BOMBEIROS (o nome reservado na onda 1: o da base é o ALOJAMENTO). O PRESÍDIO (a resposta 7 do dono: vale o código; o
+  corredor, a administração e a revista não ficam vazios), pelos retângulos da base 11: o térreo da administração é a ADMINISTRACAO (o
+  escritório e a diretoria; a sala saqueada da parte 2 pode cair nela: o `DA_SALA_SAQUEADA`), o andar de cima dela, a ENFERMARIA (em metade
+  dos presídios; senão também a administração); a sala da revista, a REVISTA (a mesma do terminal); o térreo grande do 2º pavilhão, a
+  OFICINA_DO_PRESIDIO (a de marcenaria, em 70%; a de costura na onda 4). A SALA_DE_PROVAS e o CARTORIO nascem na onda 4.
+- **As receitas**: a GARAGEM (do lado da baia, nunca dentro, o CABIDEIRO DE PRONTIDÃO em 60% e a fila de 2 a 4 KITS de saída rápida em 40%,
+  com o bico para o caminhão; o vestiário na parede, a ROUPA de produtos perigosos em 30%, as mangueiras, a maca em 38%, a bancada, o banco;
+  e, no pós-passe, o DESENCARCERADOR da 2C encostado, em 40%); o PLANTÃO (a mesa com a giratória, a CENTRAL DE RÁDIO em 70%, os arquivos, o
+  armário, o bebedouro); o ALOJAMENTO (os beliches de ferro com as roupas de cama do quartel da 2S, os armários, a mesa de jantar, o sofá e a
+  TV de tubo); o INTERROGATÓRIO (a MESA CHUMBADA no meio, posta certa pelo `mesaNoMeio`: cada célula longe da parede, cada rumo; na amostra,
+  em 10 de 10 interrogatórios; as duas cadeiras frente a frente, a de lá tombada em 25%, o arquivo, a papelada); a
+  ADMINISTRAÇÃO (os arquivos, a diretoria em 60%: a cadeira de diretor e a fixa da visita, as mesas, o bebedouro, o vaso); a OFICINA (as
+  bancadas em corridas e em fileiras, os engradados, os tambores, as caixas); a REVISTA (`InterioresDoAeroporto.revista2A`, abaixo).
+- **O pós-passe da emergência** (`InterioresDaEmergencia.parteTres`, com o sorteio da 2A): na DELEGACIA, a CENTRAL DE RÁDIO na parede (70%;
+  sem lugar, no lugar de um arquivo), o RÁDIO DE BASE numa mesa (50%: o 7º desenho da mesa de escritório) e o QUADRO DA INVESTIGAÇÃO (40%; nos
+  investigadores, 60%; às vezes 2 ou 3 emendados; o despencado de vez com os papéis caídos embaixo); na sala de controle da torre do
+  aeroporto, a central (30%: o `parteTres2A`); no PLANTÃO, o quadro só com o mapa
+  (40%) e o rádio na mesa (60%); na CELA, os RISCOS NA PAREDE (35%; na sala das celas de grade, na parede de trás de um beliche); no
+  alojamento, as roupas de cama. O `doPredio`: a mesa chumbada da delegacia de 1 andar e as MARCAS DE ALTURA no menor quarto da casa e do
+  sobrado de 2 quartos ou mais (25%: a variante 6 dos riscos). A MANCHA DE ÓLEO E OS CALÇOS no meio da baia VAZIA_COM_MANCHA (o contrato
+  `NoQuartel.baias` da 2C) vão no mundo (`manchasNasBaias`, no `Mobiliar.construir`): a conta pura do Interiores não tem o Rodovias.
+- **O aeroporto da 2A** (`InterioresDoAeroporto`, a família; a lista §3.5): a REVISTA e a ESPERA com portão são REFEITAS (o gancho da
+  emergência): a revista com a LINHA DO RAIO-X (o túnel na parede ou solto e a mesa de roletes à frente: o de dois blocos com a variante, a
+  mesma nas duas metades), o PÓRTICO ao lado do túnel (o vão no sentido da esteira) e as BANDEJAS no chão (70% das linhas); 1 linha no
+  regional, 2 ou 3 no internacional, em 85% dos terminais; no presídio, o raio-x em 60% e o pórtico em 70%; a espera com o BALCÃO DO PORTÃO
+  ao lado de cada porta de ponte (a marca PORTAO da 1R, onde ela pintou o número; 85%), posto ANTES das fileiras de assentos, e a FILA RETA de
+  2 fileiras de organizadores (50%). O pós-passe (`parteTres2A`, depois do carrinho de bebê da 1D, que não anda): no saguão, a ESTEIRA DE
+  BAGAGEM atrás de cada trecho de balcões (80%; a reta, a sem a lona, a com a mala; numa ponta a curva e a boca com a cortina de tiras), a
+  SERPENTINA na frente de um trecho (55%; a derrubada em 25%), os CARRINHOS DE BAGAGEM (60%: de 2 a 8 soltos e 1 ou 2 filas encaixadas perto
+  da porta), os MONITORES pendurados sobre a fileira (60% dos internacionais, 35% dos regionais) e as PLACAS (60%); na restituição, os
+  carrinhos, o monitor de cada anel e as placas (a mala); na revista, o monitor e as placas; na espera, o monitor em cima do balcão do
+  portão e as placas; em todos, as variantes dos ORGANIZADORES (a cor da fita do terminal: a azul de hoje, a vermelha, a preta; a
+  arrebentada 20%, sem a fita 10%, só a base 5%; a agência do banco não muda). O PAINEL DE PALHETAS (`doTerminal2A`, um por terminal em 60%
+  dos regionais e 25% dos internacionais): no alto da parede do saguão (a base 2), senão no da restituição (o pequeno, de 2 ou 3 blocos),
+  senão o de 1 bloco no alto de um PILAR (60%: o saguão não tem parede de verdade no alto, só os pilares e o vidro; sem o pilar, nenhum
+  painel ficava na parede na amostra e as variantes de 0 a 4 não apareciam: o achado da 2ª rodada de fotos), senão suspenso na frente da
+  fileira (a base 1); as palhetas caídas no chão embaixo em 40%. Medido (60 terminais, 26 internacionais): o painel em 23; 16 blocos na
+  parede ou no pilar (as variantes de 0 a 4: 7, 4, 2, 1 e 2), 25 suspensos, 8 palhetas caídas. A CENA da 2A: a FILA DO ÚLTIMO VOO (o
+  `Interiores.Cena`, o `SAL_CENAS` com a chave `0xD3C0_0006L`; 25% dos saguões com a fileira de 4 balcões ou mais): a serpentina com 3 a 8
+  malas e bolsas da 2C nas voltas (o emprestado `MIUDO_DOS_CARROS`, pelo `Miudos2C.mala`) e 1 ou 2 carrinhos carregados.
+- **O teto de telhado** (`InterioresDoAeroporto.tetoFirme`): o terminal e a espera têm por teto o TELHADO (o concreto, o rachado ou as tábuas,
+  em bloco inteiro, a face de baixo firme), que o `InterioresDaSaude.TETO_FIRME` da base 1 não tinha (o hospital tem a laje): os pendurados
+  da 2A (o monitor, a placa, o painel suspenso) aceitam o telhado; os da 2S ficam como estão (sem isso, só 8% dos monitores ficavam
+  pendurados na conta).
+- **A BASE 2, A PAREDE NO ALTO** (publicada para as frentes seguintes): o pendurado que, numa variante, vai na parede (`Mobilia.naParedeNaVariante`:
+  o painel de palhetas nas variantes 0 a 4, a placa de pictograma na 14 e na 15) fica no bloco 'altura' acima do piso (`Sala.naParedeAlta`:
+  o CIMA de hoje é o 1; o saguão de pé-direito duplo dá o 2 e o 3), com o y do bloco dele (como o do teto), o ar nele e a parede de verdade
+  atrás nessa altura (`Comodos.encostavel`), abaixo do teto da célula ou sem teto nenhum; no mundo, o `Mobiliar.porNaParedeAlta` (o ar, fora
+  dos veículos, a face firme da parede de trás dentro do chunk). **A BASE 6, A VARIANTE MAIOR**: o `BlocoMovelComVariante.MAXIMO` subiu de 5
+  para 15 (os valores de antes continuam valendo nos saves: o blockstate de todo móvel com variante ganhou as chaves de 6 a 15); a colisão
+  pode seguir a variante (`Mobilia.alturaDaVariante`: o EPI, o cabideiro alto e o kit baixo); a variante no de dois blocos
+  (`BlocoMovelDuploComVariante`: o raio-x é o primeiro; o gerador escreve as duas partes de cada variante, `nome_parte_vN`) e no guardado
+  (`BlocoGuardadoComVariante`, para o armário do soldado e o baú de madeira crua das frentes seguintes). O desenho da ESTEIRA (a reta, a
+  curva e a boca, no `lab/decoracao3_2a.py`: `esteira_reta`, `esteira_curva`, `esteira_boca`) fica para a `esteira_de_roletes` da 3I; o
+  MONITOR DE VOO (o pendurado de duas telas), para o `metro_na_decoracao`.
+- **Os 16 blocos novos** (o bloco da 2A no fim do `Mobilia` e a ficha dela; os desenhos e as texturas `d3a_` no `lab/decoracao3_2a.py`, que o
+  gerador junta; a bota de borracha no módulo do calçado, `lab/calcado.py`): a MESA DE INTERROGATÓRIO (4: só a argola, as algemas abertas, a
+  pasta e o copinho, os dois; não tomba), a CENTRAL DE RÁDIO (5: cheia, os nichos vazios com os cabos, o microfone pendurado até o chão, a
+  militar oliva com a chave de Morse, a militar saqueada), o QUADRO DA INVESTIGAÇÃO (6: o mapa, os alfinetes, as fotos e o barbante, meio
+  despencado, rasgado, despencado de vez), os RISCOS NA PAREDE (7: poucos, a parede cheia, o sol e a casinha, a contagem riscada, a carvão,
+  apagados, as marcas de altura; o sulco escuro de sujeira: o risco claro da 1ª rodada sumia no reboco cinza), o EPI DE PRONTIDÃO (6: o
+  cabideiro cheio, meio vazio, vazio com o capacete; o kit, com a bota tombada, com
+  o casaco jogado), a ROUPA DE PROTEÇÃO QUÍMICA (6: a amarela, a laranja, rasgada, duas, o cabide com o contador sozinho, a amarela com o
+  contador; o tombado, amontoada com o visor para cima), a MANCHA NA BAIA (3), a ESTEIRA DE BAGAGEM (6), o RAIO-X (6, de dois blocos), as
+  BANDEJAS (5), o PÓRTICO (4: o bege, o cinza, sem um painel, com a fita; o tombado, deitado), o BALCÃO DO PORTÃO (4; o rodapé escuro
+  recuado, a faixa azul da companhia sem letra e as quinas cromadas: a caixa cinza inteira da 1ª rodada lia como uma lixeira), o PAINEL DE PALHETAS
+  (7; o tombado, as palhetas caídas), o MONITOR DE VOO (5; o tombado, caído com a tela estilhaçada), a PLACA DE PICTOGRAMA (16: os 6
+  pictogramas no amarelo e no azul, suspensos, pendurada por um cabo, na parede; o tombado, caída com a figura para cima) e o CARRINHO DE
+  BAGAGEM (6). E as variantes de hoje: o ORGANIZADOR DE FILA (6; o 0 é o de hoje) e o 7º desenho da MESA DE ESCRITÓRIO (o rádio de base).
+  Nada de letra (o painel vazio, as telas apagadas, a placa só com o pictograma, o mapa sem palavra, as fotos sem rosto); nada aceso.
+- **As provas** (`Frente2ATest`): na regra de antes, os 20 tipos da amostra do InterioresTest com as digitais do main f4360468, exatas, e o
+  terminal (`0x53DBB7D3109E653B`) e o presídio (`0x0F7154152A0556B1`); com a 2A, só a delegacia (`0xE91E7A20A953CBD6`), o quartel
+  (`0xB37B1591E2A0142C`) e o sobrado (`0x55DDAEBE3C140036`: as marcas de altura) mudam entre os 20, e o terminal (`0x4F0270E583A158F7`) e o
+  presídio (`0xDBD109E6EB459A9A`); o LIMITE: nos cômodos que a 2A não refaz, 12.464 móveis de antes iguais, 57 trocados no lugar (a mesa
+  chumbada, a central no lugar do arquivo, o rádio na mesa, as variantes dos organizadores) e 899 novos, todos da lista da 2A (250 cômodos
+  refeitos); a regra do mundo na conta (351 pendurados com o ar e o teto firme, 11 da parede no alto com a parede atrás, 3.131 peças do chão
+  no ar e no piso firme, 122 raio-x com as duas metades); as peças nos lugares delas (cada linha aparece; a complementaridade). A digital do
+  aeroporto por dentro (as receitas: `InterioresDoAeroportoTest`) na regra de antes é a de antes, `0x109D2EE627656C63`; com a 2A,
+  `0xCE9EBFB02D7592CD` (o saguão a céu aberto dos terminais sem o teto). As provas de antes que a 2A muda passaram a ser feitas na regra de
+  antes dela (a lição [[../aprendizados/o-desenho-cru-tem-leitores]]): o `DigitaisDa2STest`, três do `InterioresTest` (o limite do pós-passe,
+  as faixas da parte 3 e as da mesa) e a da 1R no `InterioresDoAeroportoTest`.
+- **No jogo**: o `/dd publicos2a` e o roteiro `d3-2a` ([[05-ferramentas-de-teste]], "A frente 2A").
+- ⚑ **Fora desta frente** (o corte): o monitor de pedestal e o de parede (o monitor da 2A é o pendurado; o tombado é o caído no chão), a
+  SALA_DE_PROVAS e o CARTORIO (a onda 4), o carrinho de bebê na fila do último voo (o da 1D é um por terminal, posto depois), a central
+  militar na sala de rádio das bases (o desenho existe: as variantes 3 e 4; a sala de rádio é do `InterioresDaBase`).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

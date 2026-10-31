@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_bandeja",
+    "d3a_bandeja": "devilsden_decoracao:block/d3a_bandeja"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            10,
+            15,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            1,
+            10,
+            15,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        6,
+        3.5
+      ],
+      "to": [
+        14.5,
+        6.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            9.5,
+            14.5,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            9.5,
+            14.5,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            9.5,
+            12.5,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            9.5,
+            12.5,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      }
+    }
+  ]
+}

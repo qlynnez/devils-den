@@ -1495,7 +1495,9 @@ import decoracao3_dentro  # noqa: E402
 import decoracao3_fora  # noqa: E402
 # a onda 2 (a frente 2S, 30/10/2026): a saúde e os interiores da base (o lab/decoracao3_saude.py), no fim
 import decoracao3_saude  # noqa: E402
-FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude)
+# a onda 2 (a frente 2A, 31/10/2026): a emergência e o aeroporto por dentro (o lab/decoracao3_2a.py), no fim
+import decoracao3_2a  # noqa: E402
+FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude, decoracao3_2a)
 for _familia in FAMILIAS_DA_PARTE_3:
     MOVEIS.update(_familia.moveis(sys.modules[__name__]))
     VARIANTES.update(_familia.variantes(sys.modules[__name__]))
@@ -1507,7 +1509,8 @@ for _familia in FAMILIAS_DA_PARTE_3:
         _desenhos = getattr(_familia, _nome, None)
         if _desenhos:
             _tabela.update(_desenhos(sys.modules[__name__]))
-MAXIMO_DA_VARIANTE = 5
+# a base 6 (a frente 2A, 31/10/2026: a variante maior): o BlocoMovelComVariante.MAXIMO subiu de 5 para 15 (a chave "variante" de 0 a 15)
+MAXIMO_DA_VARIANTE = 15
 # as cores pela posição (a lista do blockstate; o jogo sorteia): o botijão azul, verde ou cinza (sem marca)
 CORES = {"botijao_de_gas": ("aco_azul", ("aco_verde", "aco_cinza"))}
 # o relógio de parede nas quatro horas paradas do relógio da estação (a mesma arte: as texturas são as das Ruínas, sem cópia)
@@ -1594,8 +1597,10 @@ def modelos_do_desenho(pasta, nome, caixas, tomba, tira=None):
                                           "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in mats}}})
     if tomba:
         deitado = TOMBADOS[nome]() if nome in TOMBADOS else tombar(caixas)
+        # a 2A (31/10/2026): o tombado desenhado pode usar materiais que o de pé não usa (o caído no chão dos pendurados)
+        md = materiais(caixas + deitado)
         escrever(pasta, nome + "_tombado", {"parent": "minecraft:block/block",
-                                            "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in mats}},
+                                            "textures": {"particle": textura(mats[0], True), **{m: textura(m, True) for m in md}},
                                             "elements": [elemento(c) for c in deitado]})
         return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_tombado"}
     return {"inteiro": nome, "gasto": nome + "_gasto", "tombado": nome + "_gasto"}
@@ -1609,12 +1614,25 @@ def gerar():
     for nome, (_, _, fazer, tomba, _) in MOVEIS.items():
         variantes = {}
         if nome in DUPLOS:
+            # a base 6 (a 2A): o de dois blocos com as VARIANTES (o raio-x): cada variante tem as duas partes; a chave "variante" de 0 a 15
+            dv = VARIANTES.get(nome)
             for parte in PARTES:
                 est = modelos_do_desenho(pasta_m, nome + "_" + parte, DUPLOS[nome][parte](), False, tira=DUPLOS[nome]["tira"])
                 novos_do_movel(pasta_m, nome, parte)
                 est = com_os_novos(pasta_m, nome, est, parte)
+                ests = [est]
+                for v, desenho in enumerate(dv or [], start=1):
+                    e = modelos_do_desenho(pasta_m, f"{nome}_{parte}_v{v}", desenho[parte](), False, tira=DUPLOS[nome]["tira"])
+                    ests.append(com_os_novos(pasta_m, nome, e, parte))
                 for estado in ESTADOS:
                     for facing, y in FACINGS.items():
+                        if dv:
+                            for v in range(MAXIMO_DA_VARIANTE + 1):
+                                modelo = {"model": NS + "block/" + ests[v if v < len(ests) else 0][estado]}
+                                if y:
+                                    modelo["y"] = y
+                                variantes[f"estado={estado},facing={facing},parte={parte},variante={v}"] = modelo
+                            continue
                         v = {"model": NS + "block/" + est[estado]}
                         if y:
                             v["y"] = y

@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/portico_detector_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_portico_cinza_gasto",
+    "d3a_portico_cinza": "devilsden_decoracao:block/d3a_portico_cinza_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3a_luzes": "devilsden_decoracao:block/d3a_luzes_gasto"
+  }
+}

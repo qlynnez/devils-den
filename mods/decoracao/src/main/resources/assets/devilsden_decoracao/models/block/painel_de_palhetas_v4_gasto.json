@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/painel_de_palhetas_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d3a_moldura": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d3a_palhetas_faltando": "devilsden_decoracao:block/d3a_palhetas_faltando_gasto"
+  }
+}

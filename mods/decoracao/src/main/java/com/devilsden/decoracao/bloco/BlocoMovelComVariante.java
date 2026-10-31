@@ -17,15 +17,38 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * criativo e o mundo velho continuam iguais).
  *
  * A propriedade é ESTÁTICA e a mesma para todos (de 0 a 5): o createBlockStateDefinition roda no construtor do Block, antes dos campos da
- * subclasse; o modelo das variantes que o móvel não tem repete as dele (o lab/gera_decoracao.py escreve as 6 chaves de cada um).
+ * subclasse; o modelo das variantes que o móvel não tem repete as dele (o lab/gera_decoracao.py escreve as chaves de cada um).
+ *
+ * A BASE 6, A VARIANTE MAIOR (a frente 2A da decoração parte 3, 31/10/2026; a lista §3.1): o MAXIMO subiu de 5 para 15 (16 desenhos: a
+ * placa de pictograma tem os 6 pictogramas nas 2 cores, suspensa, pendurada e na parede; a mesa de escritório, o 7º, o rádio de base). Os
+ * valores de antes (de 0 a 5) continuam valendo nos saves (a propriedade é gravada pelo nome e pelo valor). A colisão pode seguir a
+ * variante (Mobilia.alturaDaVariante: o EPI de prontidão, o cabideiro alto e o kit baixo).
  */
 public class BlocoMovelComVariante extends BlocoMovel {
-	public static final int MAXIMO = 5;
+	public static final int MAXIMO = 15;
 	public static final IntegerProperty VARIANTE = IntegerProperty.create("variante", 0, MAXIMO);
+	/** A caixa em pé de cada variante cuja altura não é a do móvel (vazio: todas a do móvel). */
+	private final java.util.Map<Integer, java.util.Map<net.minecraft.core.Direction, net.minecraft.world.phys.shapes.VoxelShape>> porVariante = new java.util.HashMap<>();
 
 	public BlocoMovelComVariante(Mobilia mobilia, BlockBehaviour.Properties propriedades) {
 		super(mobilia, propriedades);
 		this.registerDefaultState(this.defaultBlockState().setValue(VARIANTE, 0));
+		for (int v = 0; v <= MAXIMO; v++) {
+			int h = mobilia.alturaDaVariante(v);
+			if (h != mobilia.altura) {
+				this.porVariante.put(v, com.devilsden.ruinas.bloco.Formas.nasQuatro(Block.box(1, 0, 1, 15, Math.max(1, h), 15)));
+			}
+		}
+	}
+
+	@Override
+	public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState estado, net.minecraft.world.level.BlockGetter mundo, net.minecraft.core.BlockPos pos,
+			net.minecraft.world.phys.shapes.CollisionContext contexto) {
+		var dela = this.porVariante.get(estado.getValue(VARIANTE));
+		if (dela == null || estado.getValue(ESTADO) == EstadoDoMovel.TOMBADO) {
+			return super.getShape(estado, mundo, pos, contexto);
+		}
+		return dela.get(estado.getValue(FACING));
 	}
 
 	@Override

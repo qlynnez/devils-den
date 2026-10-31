@@ -1,0 +1,110 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_oleo",
+    "d3a_oleo": "devilsden_decoracao:block/d3a_oleo",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_oleo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        9
+      ],
+      "to": [
+        5.5,
+        4,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            12,
+            5.5,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            3,
+            12,
+            5.5,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            9,
+            12,
+            12.5,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            9,
+            12,
+            12.5,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            3,
+            9,
+            5.5,
+            12.5
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            3,
+            9,
+            5.5,
+            12.5
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

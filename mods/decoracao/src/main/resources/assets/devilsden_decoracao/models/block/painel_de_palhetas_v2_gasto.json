@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/painel_de_palhetas_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d3a_moldura": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d3a_palhetas_tortas": "devilsden_decoracao:block/d3a_palhetas_tortas_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto"
+  }
+}

@@ -401,6 +401,8 @@ public final class Interiores {
 			case PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO -> InterioresDoMetro.receita(a, amb, n);
 			// a onda 2 (a frente 2S, 30/10/2026): os setores do hospital
 			case CORREDOR_DO_HOSPITAL, TRIAGEM, CONSULTORIO, LABORATORIO, FARMACIA_INTERNA, CENTRO_CIRURGICO, UTI -> InterioresDaSaude.receita(a, amb, n);
+			// a onda 2 (a frente 2A, 31/10/2026): os cômodos do quartel, da delegacia e do presídio
+			case GARAGEM_DOS_BOMBEIROS, PLANTAO, ALOJAMENTO_DOS_BOMBEIROS, INTERROGATORIO, ADMINISTRACAO, OFICINA_DO_PRESIDIO -> InterioresDaEmergencia.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1458,7 +1460,12 @@ public final class Interiores {
 		/** O varal com os panos (Ruínas, BlocosMilitares), de parede a parede, no bloco de cima do piso. */
 		VARAL,
 		/** A mala (Carros, BlocosCarros, o BlocoMiudo): a forma (0 deitada, 1 de pé, 2 aberta) + 3 × a cor (de 0 a 3). */
-		MALA
+		MALA,
+		/**
+		 * Os MIÚDOS NOVOS dos Carros (a frente 2A, 31/10/2026; as malas novas da 2C, um desenho compartilhado da lista §4: a mala rígida de bordo
+		 * e a grande, a bolsa de viagem; e o desencarcerador da garagem): a forma é a coisa do Miudos2C × 16 + a forma dela × 4 + a cor.
+		 */
+		MIUDO_DOS_CARROS
 	}
 
 	/**
@@ -1483,7 +1490,10 @@ public final class Interiores {
 		/** A farmácia saqueada: as prateleiras de remédio com o andar caído e tombadas, os remédios no chão, o armário aberto, as cestas. */
 		FARMACIA_SAQUEADA,
 		/** O corredor lotado: os leitos encostados nas paredes de um corredor do hospital (e a triagem lotada na recepção). */
-		CORREDOR_LOTADO
+		CORREDOR_LOTADO,
+		// a onda 2 (a frente 2A, 31/10/2026): a cena do aeroporto (InterioresDoAeroporto.cena2A)
+		/** A fila do último voo: a serpentina do check-in com as malas, as bolsas e os carrinhos de bagagem largados nas voltas, na ordem da fila. */
+		FILA_DO_ULTIMO_VOO
 	}
 
 	/**
@@ -1498,19 +1508,29 @@ public final class Interiores {
 	 * pode entrar (a coluna "onde" do EVD B3; o relógio também na sala, do EVD B4). O InterioresTest reprova o móvel fora da lista dele.
 	 */
 	public static final Map<Mobilia, Set<Ambiente>> ONDE = Map.of(
-			Mobilia.CADEIRA_DE_DIRETOR, EnumSet.of(Ambiente.DIRETORIA, Ambiente.ESCRITORIO, Ambiente.DELEGACIA, Ambiente.AGENCIA),
-			Mobilia.CADEIRA_FIXA, EnumSet.of(Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA),
-			Mobilia.ARQUIVO_REVIRADO, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS),
+			Mobilia.CADEIRA_DE_DIRETOR, EnumSet.of(Ambiente.DIRETORIA, Ambiente.ESCRITORIO, Ambiente.DELEGACIA, Ambiente.AGENCIA,
+					// a onda 2 (a 2A): a diretoria do presídio
+					Ambiente.ADMINISTRACAO),
+			Mobilia.CADEIRA_FIXA, EnumSet.of(Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA,
+					// a onda 2 (a 2A): a visita da diretoria do presídio e a cadeira do interrogatório
+					Ambiente.ADMINISTRACAO, Ambiente.INTERROGATORIO),
+			Mobilia.ARQUIVO_REVIRADO, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS,
+					// a onda 2 (a 2A): a sala saqueada da administração do presídio
+					Ambiente.ADMINISTRACAO),
 			Mobilia.PAPEIS_ESPALHADOS, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS,
 					Ambiente.RECEPCAO, Ambiente.ESCOLA,
 					// a onda 2 (a 2S): os setores do hospital ganham o de antes dos públicos (o consultório, a farmácia interna)
-					Ambiente.CONSULTORIO),
+					Ambiente.CONSULTORIO,
+					// a onda 2 (a 2A): os cômodos novos dos públicos
+					Ambiente.PLANTAO, Ambiente.INTERROGATORIO, Ambiente.ADMINISTRACAO),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
 					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
 					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque
 					Ambiente.SAGUAO, Ambiente.ESPERA,
 					// a onda 2 (a 2S): o corredor, a triagem e o consultório do hospital
-					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO),
+					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO,
+					// a onda 2 (a 2A): o plantão, o alojamento e a administração
+					Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.ADMINISTRACAO),
 			Mobilia.EXTINTOR, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.ENFERMARIA,
 					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.DELEGACIA, Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.MERCADO, Ambiente.DEPOSITO,
 					Ambiente.SHOPPING, Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.OFICINA, Ambiente.MECANICA, Ambiente.FARMACIA, Ambiente.VENDINHA,
@@ -1520,7 +1540,10 @@ public final class Interiores {
 					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA, Ambiente.HANGAR, Ambiente.ESCRITORIO_DA_INDUSTRIA,
 					// a onda 2 (a 2S): os setores do hospital
 					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.LABORATORIO, Ambiente.FARMACIA_INTERNA,
-					Ambiente.CENTRO_CIRURGICO, Ambiente.UTI),
+					Ambiente.CENTRO_CIRURGICO, Ambiente.UTI,
+					// a onda 2 (a 2A): os cômodos novos do quartel e do presídio
+					Ambiente.GARAGEM_DOS_BOMBEIROS, Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.ADMINISTRACAO,
+					Ambiente.OFICINA_DO_PRESIDIO),
 			Mobilia.ESPELHO_DE_BANHEIRO, EnumSet.of(Ambiente.BANHEIRO),
 			Mobilia.BOTIJAO_DE_GAS, EnumSet.of(Ambiente.COZINHA, Ambiente.QUITINETE),
 			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA,
@@ -1537,7 +1560,9 @@ public final class Interiores {
 	public static final Map<Mobilia, Set<Ambiente>> ONDE_DA_PARTE_3 = uniao(InterioresDoAeroporto.ONDE, InterioresDoComercio.ONDE,
 			InterioresDaCasa.ONDE, InterioresDaBase.ONDE, InterioresDoMetro.ONDE, InterioresDaIndustria.ONDE, LixoNasRuas.ONDE_DENTRO,
 			// a onda 2 (a frente 2S, 30/10/2026): a saúde e os interiores da base da 2S
-			InterioresDaSaude.ONDE, InterioresDaBase.ONDE_DA_2S);
+			InterioresDaSaude.ONDE, InterioresDaBase.ONDE_DA_2S,
+			// a onda 2 (a frente 2A, 31/10/2026): a emergência e o aeroporto por dentro da 2A
+			InterioresDaEmergencia.ONDE, InterioresDoAeroporto.ONDE_DA_2A);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1559,14 +1584,21 @@ public final class Interiores {
 					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA,
 					// a onda 2 (a 2S): os setores do hospital (o centro cirúrgico não: a luz dele é o foco, no teto)
 					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.LABORATORIO, Ambiente.FARMACIA_INTERNA,
-					Ambiente.UTI),
+					Ambiente.UTI,
+					// a onda 2 (a 2A): os cômodos novos do quartel, da delegacia e do presídio
+					Ambiente.GARAGEM_DOS_BOMBEIROS, Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.INTERROGATORIO,
+					Ambiente.ADMINISTRACAO, Ambiente.OFICINA_DO_PRESIDIO),
 			// a parte 3 (a 1D): o varal da área de serviço; a mala esquecida no saguão, na espera e na restituição
 			Emprestimo.VARAL, EnumSet.of(Ambiente.QUITINETE, Ambiente.LAVANDERIA, Ambiente.AREA_DE_SERVICO),
-			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE, Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO));
+			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE, Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO),
+			// a onda 2 (a 2A): as malas novas da 2C na fila do último voo e o desencarcerador na garagem do quartel
+			Emprestimo.MIUDO_DOS_CARROS, EnumSet.of(Ambiente.SAGUAO, Ambiente.GARAGEM_DOS_BOMBEIROS));
 
 	/** Os ambientes da sala saqueada (o EVD B5; a sala de controle da indústria não tem o pós-passe). */
 	static final Set<Ambiente> DA_SALA_SAQUEADA = EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA,
-			Ambiente.CAIXAS);
+			Ambiente.CAIXAS,
+			// a onda 2 (a 2A): a administração do presídio (a lista: "a sala saqueada na administração"; antes da 2A, nenhum cômodo do presídio era dela)
+			Ambiente.ADMINISTRACAO);
 
 	/** Um dado de 0 a 1 pela semente do prédio, o sal e a chave (a conta pura: o mesmo em qualquer ordem dos chunks). */
 	static double dado(long semente, long sal, long chave) {
@@ -1629,6 +1661,9 @@ public final class Interiores {
 		// a onda 2 (a frente 2S, 30/10/2026): os SETORES DO HOSPITAL, promovidos do mesmo jeito (a sala do setor refeita com a receita dele e o
 		// sorteio da 2S; as outras não andam)
 		InterioresDaSaude.setores(p, comodos, base, salas);
+		// a onda 2 (a frente 2A, 31/10/2026): os CÔMODOS da delegacia, do quartel e do presídio e a REVISTA do terminal, promovidos e refeitos
+		// do mesmo jeito (o sorteio da 2A; os outros cômodos não andam)
+		InterioresDaEmergencia.comodos(p, v, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1797,7 +1832,9 @@ public final class Interiores {
 			return Cena.TETO_CAIDO;
 		}
 		// a onda 2 (a frente 2S): as cenas da saúde, depois das da 1D (os dados delas não mudam)
-		return InterioresDaSaude.cena(semente, c, s);
+		Cena daSaude = InterioresDaSaude.cena(semente, c, s);
+		// a onda 2 (a frente 2A): a fila do último voo, depois das da saúde
+		return daSaude != null ? daSaude : InterioresDoAeroporto.cena2A(semente, c, s);
 	}
 
 	/**
@@ -1833,10 +1870,22 @@ public final class Interiores {
 			// a onda 2 (a frente 2S, 30/10/2026): o pós-passe da saúde, com o sorteio dela (a régua, a cortina, o foco, os remédios, o
 			// carrinho da limpeza e as cenas da 2S)
 			InterioresDaSaude.parteTres(p, s, aqui);
+			// a onda 2 (a frente 2A, 31/10/2026): o pós-passe da emergência, com o sorteio da 2A
+			InterioresDaEmergencia.parteTres(p, s, aqui);
 		}
 		InterioresDaCasa.bercos(p, comodos, salas, tres);
 		InterioresDoAeroporto.carrinhoDeBebe(p, comodos, salas, tres);
 		InterioresDaSaude.faixas(p, comodos, salas);
+		// a onda 2 (a frente 2A): o pós-passe do aeroporto, com o sorteio da 2A, depois do carrinho de bebê da 1D (ele não anda)
+		for (int k = 0; k < salas.length; k++) {
+			if (salas[k] != null && salas[k].ambiente != Ambiente.NENHUM) {
+				InterioresDoAeroporto.parteTres2A(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
+			}
+		}
+		// a onda 2 (a frente 2A): o do prédio inteiro (o painel de palhetas do terminal; a mesa chumbada da delegacia de 1 andar; as marcas de
+		// altura da casa)
+		InterioresDoAeroporto.doTerminal2A(p, comodos, salas);
+		InterioresDaEmergencia.doPredio(p, comodos, salas);
 	}
 
 
@@ -1856,6 +1905,8 @@ public final class Interiores {
 		final List<Movel> deTeto = new ArrayList<>();
 		/** A célula já tem um pendurado no teto (um por célula). */
 		final boolean[] tetoOcupado;
+		/** A BASE 2 (a frente 2A, 31/10/2026): os blocos da parede no alto já usados (a célula e a altura). */
+		final java.util.Set<Long> altoOcupado = new java.util.HashSet<>();
 		boolean saqueada;
 
 		Sala(Arranjo a, Predio p, Volume v, Ambiente ambiente) {
@@ -1906,7 +1957,7 @@ public final class Interiores {
 					return false;
 				}
 			}
-			if (!InterioresDaSaude.TETO_FIRME.contains(this.v.em(x, this.c.y + teto, z))) {
+			if (!InterioresDoAeroporto.tetoFirme(m, this.v.em(x, this.c.y + teto, z))) {
 				return false;
 			}
 			if (m.doTrilho()) {
@@ -1918,6 +1969,43 @@ public final class Interiores {
 			this.tetoOcupado[i] = true;
 			Mobilia.Estado e = quem.sortear(m);
 			this.deTeto.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y + acima, this.p.z0() + z, m, rumo & 3,
+					e == Mobilia.Estado.TOMBADO ? Mobilia.Estado.GASTO : e, false, variante));
+			return true;
+		}
+
+		/**
+		 * A BASE 2, A PAREDE NO ALTO (a frente 2A, 31/10/2026; publicada para as frentes seguintes): o pendurado de parede (Mobilia.noTeto com
+		 * Mobilia.naParedeNaVariante: o painel de palhetas no alto da parede do saguão, a placa presa na parede) no bloco 'altura' acima do
+		 * piso da célula i (o CIMA de hoje é o 1; o saguão de pé-direito duplo dá o 2 e o 3), encostado na parede de trás (no rumo oposto ao da
+		 * frente): a parede de verdade nessa altura (Comodos.encostavel), o ar no bloco dele, abaixo do teto da célula (ou sem teto nenhum: o
+		 * saguão a céu aberto), a célula do cômodo, fora das entradas e dos outros pendurados. O y do Movel é o do bloco DELE (como o do teto).
+		 * No mundo, o Mobiliar.porNaParedeAlta. Devolve se pôs.
+		 */
+		boolean naParedeAlta(int i, Mobilia m, int rumo, int variante, int altura, Arranjo quem) {
+			int x = i % this.w;
+			int z = i / this.w;
+			if (!m.noTeto() || !m.naParedeNaVariante(variante) || altura < 1 || !this.c.contem(x, z) || this.c.reservada[i]) {
+				return false;
+			}
+			int teto = this.c.teto[i];
+			long chave = ((long) i << 8) | altura;
+			if (teto != 0 && altura >= teto || altura == 1 && (this.naParede[i] || !this.livreEmCima(x, z, true)) || this.altoOcupado.contains(chave)
+					|| teto != 0 && altura == teto - 1 && (this.tetoOcupado[i] || this.temLuminaria(i))) {
+				return false;
+			}
+			int lado = (rumo + 2) & 3;
+			if (this.v.em(x, this.c.y + altura, z).solida() || !Comodos.encostavel(this.v.em(x + Comodos.DX[lado], this.c.y + altura, z + Comodos.DZ[lado]))) {
+				return false;
+			}
+			this.altoOcupado.add(chave);
+			if (altura == 1) {
+				this.naParede[i] = true;
+			}
+			if (teto != 0 && altura == teto - 1) {
+				this.tetoOcupado[i] = true;
+			}
+			Mobilia.Estado e = quem.sortear(m);
+			this.deTeto.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y + altura, this.p.z0() + z, m, rumo & 3,
 					e == Mobilia.Estado.TOMBADO ? Mobilia.Estado.GASTO : e, false, variante));
 			return true;
 		}
@@ -2406,7 +2494,7 @@ public final class Interiores {
 		}
 
 		/** Marca a célula livre com o emprestado do chão (passável: a mala baixa, a luminária caída) e o guarda. */
-		private boolean emprestarNoChao(int x, int z, Emprestimo qual, int rumo, int forma) {
+		boolean emprestarNoChao(int x, int z, Emprestimo qual, int rumo, int forma) {
 			if (!this.a.livre(x, z)) {
 				return false;
 			}

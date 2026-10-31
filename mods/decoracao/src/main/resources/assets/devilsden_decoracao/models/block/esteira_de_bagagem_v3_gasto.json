@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/esteira_de_bagagem_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "esteira": "devilsden_decoracao:block/esteira_gasto",
+    "d3a_roletes": "devilsden_decoracao:block/d3a_roletes_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3a_tiras_faltando": "devilsden_decoracao:block/d3a_tiras_faltando_gasto"
+  }
+}

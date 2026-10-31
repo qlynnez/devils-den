@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/quadro_de_investigacao",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_cortica_gasto",
+    "d3a_cortica": "devilsden_decoracao:block/d3a_cortica_gasto",
+    "d3a_quadro_mapa": "devilsden_decoracao:block/d3a_quadro_mapa_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto"
+  }
+}
