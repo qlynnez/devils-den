@@ -154,6 +154,14 @@ public final class Defensas {
 	}
 
 	/**
+	 * O ponto está dentro de uma das cidades das pontas do trecho (o raio e mais 40)? Lá o chão é o da terraplenagem e a coluna é da rua
+	 * (a 7ª rodada de fotos achou a amassada da conta numa rua da metrópole, a 335 do centro): nem a defensa nem a cruz nascem.
+	 */
+	public static boolean naCidadeDaPonta(Trecho t, double x, double z) {
+		return Math.hypot(x - t.a().x(), z - t.a().z()) < t.a().raio() + 40 || Math.hypot(x - t.b().x(), z - t.b().z()) < t.b().raio() + 40;
+	}
+
+	/**
 	 * O CONTRATO amassadas (a 3R expõe, a 3C chama: o carro batido na defensa amassada, no molde do NoPoste): os pedaços amassados do trecho
 	 * ({estação do meio, lado}) onde a defensa existe pela conta (o chão cru do greide no meio do pedaço: a ponte ou o aterro alto, ou a
 	 * curva); guardados por trecho. O custo: uma medida do chão cru por pedaço amassado candidato (~8% dos pedaços de 8).
@@ -171,6 +179,9 @@ public final class Defensas {
 						continue;
 					}
 					double[] w = Bloqueios.ponto(t, s, lado * (t.via().borda - 0.5));
+					if (naCidadeDaPonta(t, w[0], w[1])) {
+						continue;
+					}
 					int h = (int) Math.floor(r.greide().altura(t, s));
 					int chao = (int) Math.floor(r.greide().chaoEm((int) Math.floor(w[0]), (int) Math.floor(w[1])));
 					Onde onde = onde(t, s, h, chao, Leito.ponte(h, chao));

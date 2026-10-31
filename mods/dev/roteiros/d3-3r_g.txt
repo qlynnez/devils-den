@@ -1,0 +1,38 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 7ª rodada, a da cruz longe da defensa (a cruz caída, as duas), da defensa
+# amassada vista da pista e da interdição de lado, num mundo NOVO (teste_d3_3r_g), a semente 20261003, a origem fixa (-2720, -4573). As
+# nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir defensa_amassada 0 frente 7 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada_frente
+comando dd rua3r ir defensa_amassada 0 tras 7 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada_tras
+comando dd rua3r ir interdicao_cavaletes 0 lado 5 1
+sincronizar 10000
+esperar 600
+foto d3r_interdicao_cavaletes_lado
+comando dd rua3r ir cruz_caida 0 diagonal 4 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida
+comando dd rua3r ir cruz_caida 0 lado 4 1
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida_lado
+comando dd rua3r ir cruz_duas 0 diagonal 4 2
+sincronizar 10000
+esperar 600
+foto d3r_cruz_duas

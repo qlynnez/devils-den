@@ -1,0 +1,22 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 8ª rodada, a da defensa amassada depois do contrato fora das cidades das pontas
+# (a 7ª achou a da conta numa rua da metrópole), num mundo NOVO (teste_d3_3r_h), a semente 20261003, a origem fixa (-2720, -4573). As
+# nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir defensa_amassada 0 frente 7 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada_frente
+comando dd rua3r ir defensa_amassada 0 diagonal 6 3
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada_diagonal

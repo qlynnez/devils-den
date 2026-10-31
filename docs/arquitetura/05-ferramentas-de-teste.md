@@ -574,10 +574,19 @@ defensa, a cruz e o ponto de táxi da 3R ([[08-cidades-e-estradas]], "A rua, a o
   chão pode sair em outro lugar no jogo): o coreto a 121 (o do parque), o andaime a 103, a caçamba a 103, a fachada com cartaz a 38, o tapume
   a 263, o anel no poste a 137, a interdição a 190, a fita a 428, o táxi a 461, o mototáxi a 1.873, a defensa numa ponte a 1.776, a
   borracharia a 4.942, a barricada a 6.520, a cruz a 6.740, a porta lacrada a 10.427.
-- **Os roteiros:** `d3-3r.txt` (o mundo `teste_d3_3r`: a vitrine no ar e a cidade: o coreto, o andaime, o tapume, a caçamba, o cartaz, a
-  fita, o táxi) e `d3-3r_b.txt` (o `teste_d3_3r_b`: a borracharia, a defensa, a cruz, a barricada, a interdição, a porta lacrada, o táxi da
-  estação), a semente 20261003, a origem fixa; a câmera de 3/4 a 4 a 14 blocos, o andaime e o coreto inteiros no quadro; a espera de 25 s na
+- **Os roteiros (8 rodadas, cada uma num mundo novo, a semente 20261003, a origem fixa):** `d3-3r.txt` (`teste_d3_3r`: a vitrine no ar e
+  a cidade: o coreto, o andaime, o tapume, a caçamba, o cartaz, a fita, o táxi); `d3-3r_b.txt` (`_b`: a borracharia, a defensa, a cruz, a
+  barricada, a interdição, a porta lacrada, o táxi da estação); `d3-3r_c.txt` (`_c`: a vitrine de 15 em 15 e o que as duas primeiras não
+  mostraram: o andaime inteiro no quadro, o cartaz de perto, o táxi de cima, a defensa longe do trilho e seguindo a pista, a porta lacrada
+  pela marca da porta); `d3-3r_d.txt` a `d3-3r_h.txt` (`_d` a `_h`: o anel no poste de perto, a capelinha, a barricada, a interdição, a
+  cruz caída, a defensa amassada). A câmera de 3/4 a 4 a 18 blocos (de cima, a 6 a 14, para o táxi e a barricada); a espera de 25 s na
   chegada a um lugar novo. As nuvens: o run/options.txt com renderClouds:"false".
+- **O que as rodadas ensinaram (o código mudou):** a cruz no talude (a escada e a laje a recusavam) foi para a coluna de fora do
+  acostamento (1ª); a barricada, a interdição e a cruz sumiam na rua de meio bloco: a laje de baixo da pista vira a laje dupla debaixo da
+  peça (4ª); a cruz caída da conta não nascia porque a lâmina da defensa ocupava a mesma coluna: a cruz não nasce onde a defensa está
+  (6ª); a defensa amassada do contrato caía numa rua da metrópole, a 335 do centro, e 4 das 19 cruzes da conta, dentro das cidades das
+  pontas do trecho: o `Defensas.naCidadeDaPonta` (o raio e mais 40) tira as duas de lá (7ª). Não apareceram no jogo, a até 32.000: o
+  táxi da estação (o mundo do teste tem uma estação só) e as duas cruzes.
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

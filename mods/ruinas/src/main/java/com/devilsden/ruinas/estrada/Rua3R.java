@@ -866,8 +866,18 @@ public final class Rua3R {
 			int lado = (int) cd[1];
 			// no acostamento, na coluna de fora (o chão firme da Estrada; no talude, a escada e a laje recusavam a cruz)
 			double[] w = Bloqueios.ponto(t, s, lado * (t.via().borda - 0.5));
-			int x = (int) Math.floor(w[0]);
-			int z = (int) Math.floor(w[1]);
+			// o bloco cujo meio a Estrada põe nessa coluna (na pista na diagonal, o bloco do ponto pode cair na pista ou no talude)
+			int[] col = colunaDeFora(t, (int) Math.floor(w[0]), (int) Math.floor(w[1]), lado);
+			if (col == null) {
+				feita.conta.merge("sem a coluna de fora", 1, Integer::sum);
+				continue;
+			}
+			int x = col[0];
+			int z = col[1];
+			if (Defensas.naCidadeDaPonta(t, x + 0.5, z + 0.5)) {
+				feita.conta.merge("na cidade da ponta (não nasce)", 1, Integer::sum);
+				continue;
+			}
 			// a coluna é a mesma da defensa: onde ela está, a cruz não nasce (a 6ª rodada de fotos achou a cruz caída recusada pela lâmina)
 			if (temDefensa(r, t, s, lado, x, z)) {
 				feita.conta.merge("na defensa (não nasce)", 1, Integer::sum);
@@ -884,8 +894,10 @@ public final class Rua3R {
 			if (forma == BlocosDaRua3R.DUAS_CRUZES && dado(sc, 1, C_CRUZ_JEITO) < 0.5) {
 				// a terceira, ao lado (ao longo da pista)
 				int[] ao = Sinalizacao.passo(Sinalizacao.rumo(dir[0], dir[1]));
-				feita.pecas.add(new Peca(x + ao[0], z + ao[1], CRUZ, paraAPista, BlocosDaRua3R.CRUZ_SEM_TINTA, NO_CHAO));
-				feita.conta.merge("três cruzes", 1, Integer::sum);
+				if (naColunaDeFora(t, x + ao[0], z + ao[1], lado)) {
+					feita.pecas.add(new Peca(x + ao[0], z + ao[1], CRUZ, paraAPista, BlocosDaRua3R.CRUZ_SEM_TINTA, NO_CHAO));
+					feita.conta.merge("três cruzes", 1, Integer::sum);
+				}
 			}
 			feita.conta.merge(new String[] {"perto de um batido", "na curva", "solta"}[(int) cd[2]], 1, Integer::sum);
 			feita.conta.merge("forma " + forma, 1, Integer::sum);
@@ -895,6 +907,31 @@ public final class Rua3R {
 			feita.porChunk.computeIfAbsent(chave(p.x() >> 4, p.z() >> 4), k -> new ArrayList<>()).add(p);
 		}
 		return feita;
+	}
+
+	/** O meio do bloco (x, z) está na coluna de fora do acostamento do lado (|lado| em [borda − 1, borda): a coluna da defensa)? */
+	static boolean naColunaDeFora(Trecho t, int x, int z, int lado) {
+		double a = Povoados.posicao(t, x + 0.5, z + 0.5).lado() * lado;
+		return a >= t.via().borda - 1 && a < t.via().borda;
+	}
+
+	/** O bloco da coluna de fora do acostamento mais perto de (x, z), entre os 9 em volta (o do meio primeiro); null se nenhum. */
+	static int[] colunaDeFora(Trecho t, int x, int z, int lado) {
+		int[] melhor = null;
+		double erro = Double.MAX_VALUE;
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				double a = Povoados.posicao(t, x + dx + 0.5, z + dz + 0.5).lado() * lado;
+				if (a >= t.via().borda - 1 && a < t.via().borda) {
+					double e = Math.abs(a - (t.via().borda - 0.5)) + 0.3 * (Math.abs(dx) + Math.abs(dz));
+					if (e < erro) {
+						erro = e;
+						melhor = new int[] {x + dx, z + dz};
+					}
+				}
+			}
+		}
+		return melhor;
 	}
 
 	/** A defensa (a Defensas, pelo chão cru do greide) está na coluna de fora do acostamento desta estação e deste lado? */
