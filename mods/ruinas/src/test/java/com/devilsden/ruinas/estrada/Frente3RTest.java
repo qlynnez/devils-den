@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.BlocosDaRua3R;
@@ -45,6 +46,15 @@ class Frente3RTest {
 	private static Rodovias mundo;
 	private static List<Povoado> cidades;
 	private static List<Trecho> rodovias;
+
+	/** Solta o mundo das 137 cidades no fim da classe: a suíte das Ruínas roda num executor só (1.536 MB), e o mundo guardado faltou
+	 * no fim dela (o build de 31/10/2026 15:55 caiu sem memória). */
+	@AfterAll
+	static synchronized void soltar() {
+		mundo = null;
+		cidades = null;
+		rodovias = null;
+	}
 
 	static synchronized Rodovias mundo() {
 		if (mundo == null) {

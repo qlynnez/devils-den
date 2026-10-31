@@ -34,7 +34,10 @@ public final class Defensas {
 
 	public enum Onde { PONTE, ATERRO, CURVA }
 
-	private static final Map<Long, List<double[]>> AMASSADAS = new ConcurrentHashMap<>();
+	/** As amassadas de cada trecho, guardadas no Rodovias (o sitioDaVariacao), e não num mapa estático que só cresce. */
+	static final class Amassadas {
+		final Map<Long, List<double[]>> porTrecho = new ConcurrentHashMap<>();
+	}
 
 	private Defensas() {
 	}
@@ -170,7 +173,7 @@ public final class Defensas {
 		if (!RegraDa3R.ativa() || t.rua() || t.ferrovia()) {
 			return List.of();
 		}
-		return AMASSADAS.computeIfAbsent(t.semente() ^ System.identityHashCode(r), k -> {
+		return r.sitioDaVariacao(Amassadas.class, x -> new Amassadas()).porTrecho.computeIfAbsent(t.semente(), k -> {
 			List<double[]> l = new ArrayList<>();
 			for (long sub = 1; (sub + 1) * 8 < t.comprimento() - 8; sub++) {
 				for (int lado : new int[] {-1, 1}) {
