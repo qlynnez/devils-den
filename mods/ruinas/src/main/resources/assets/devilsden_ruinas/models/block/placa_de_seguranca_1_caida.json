@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "placa": "devilsden_ruinas:block/placa_1_0",
+    "verso": "devilsden_ruinas:block/d3o_chapa_verso",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "particle": "devilsden_ruinas:block/placa_1_0"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0.0,
+        2.0
+      ],
+      "to": [
+        14.0,
+        0.6,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#verso",
+          "uv": [
+            2.0,
+            15.4,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#verso",
+          "uv": [
+            2.0,
+            15.4,
+            14.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#verso",
+          "uv": [
+            2.0,
+            15.4,
+            14.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#verso",
+          "uv": [
+            2.0,
+            15.4,
+            14.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#placa",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#verso",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            14.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

@@ -470,7 +470,8 @@ class IndustriasTest {
 			}
 		}
 		for (long[] c : Industrias.CANAIS) {
-			assertTrue(c[1] >= 1800 && c[1] <= 1829, "fora da faixa: " + c[1]);
+			// a faixa da indústria: 1800 a 1829; desde a 3O da decoração parte 3 (31/10/2026), 1830 a 1839 (o saque do cobre)
+			assertTrue(c[1] >= 1800 && c[1] <= 1839, "fora da faixa: " + c[1]);
 		}
 	}
 }

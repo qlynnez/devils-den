@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_terra:block/tronco_morto",
+    "topo": "devilsden_terra:block/tronco_morto_topo",
+    "lascas": "devilsden_ruinas:block/energia_lascas",
+    "particle": "devilsden_terra:block/tronco_morto"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        8.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5.0,
+            8.0,
+            11.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            5.0,
+            8.0,
+            11.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            5.0,
+            8.0,
+            11.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            5.0,
+            8.0,
+            11.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#topo",
+          "uv": [
+            5.0,
+            5.0,
+            11.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#topo",
+          "uv": [
+            5.0,
+            5.0,
+            11.0,
+            11.0
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cor": "devilsden_ruinas:block/bomba_2",
+    "aletas": "devilsden_ruinas:block/bomba_aletas_2",
+    "ponta": "devilsden_ruinas:block/bomba_motor_ponta_2",
+    "voluta": "devilsden_ruinas:block/bomba_voluta_2",
+    "skid": "devilsden_ruinas:block/d3o_skid",
+    "laranja": "devilsden_ruinas:block/d3o_laranja",
+    "ferro": "devilsden_ruinas:block/d3o_ferro",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "furos": "devilsden_ruinas:block/bomba_furos",
+    "borracha": "devilsden_ruinas:block/d3o_borracha",
+    "particle": "devilsden_ruinas:block/bomba_2"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        0.6,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#borracha",
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#borracha",
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#borracha",
+          "uv": [
+            6.0,
+            15.4,
+            10.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#borracha",
+          "uv": [
+            6.0,
+            15.4,
+            10.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#borracha",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#borracha",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        }
+      }
+    }
+  ]
+}

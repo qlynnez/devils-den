@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "base": "devilsden_ruinas:block/viga_de_metal",
+    "porcelana": "devilsden_ruinas:block/energia_porcelana",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "lamina": "devilsden_ruinas:block/seccionadora_lamina_0",
+    "comando": "devilsden_ruinas:block/seccionadora_comando",
+    "particle": "devilsden_ruinas:block/viga_de_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        3.0,
+        0.0,
+        7.5
+      ],
+      "to": [
+        13.0,
+        1.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamina",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lamina",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lamina",
+          "uv": [
+            7.5,
+            15.0,
+            8.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lamina",
+          "uv": [
+            7.5,
+            15.0,
+            8.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lamina",
+          "uv": [
+            3.0,
+            7.5,
+            13.0,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#lamina",
+          "uv": [
+            3.0,
+            7.5,
+            13.0,
+            8.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

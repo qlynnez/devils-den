@@ -161,6 +161,7 @@ class PlantaDaMineradoraTest {
 	/** As obras não encostam nas pilhas, na cava, nas correias nem nos caminhões (menos o da oficina, dentro dela). */
 	@Test
 	void asObrasFicamLivres() {
+		// (temBomba: a obra da bomba de drenagem da 3O)
 		int conferidas = 0;
 		for (PlantaDaMineradora p : todas()) {
 			Set<Long> correias = new HashSet<>();
@@ -172,7 +173,9 @@ class PlantaDaMineradoraTest {
 				for (int x = r[0]; x <= r[2]; x++) {
 					for (int z = r[1]; z <= r[3]; z++) {
 						Chao ch = p.chao(x, z);
-						assertTrue(ch != Chao.PILHA && ch != Chao.CAVA && ch != Chao.RAMPA && ch != Chao.FORA, "a obra em " + ch + ": " + p);
+						// a bomba de drenagem da 3O (31/10/2026) fica no fundo da cava, de propósito (o Frente3OTest confere o chão dela)
+						boolean drenagem = ch == Chao.CAVA && c.obra().em(0, 1, 0) != null && (temBomba(c.obra()));
+						assertTrue(ch != Chao.PILHA && (ch != Chao.CAVA || drenagem) && ch != Chao.RAMPA && ch != Chao.FORA, "a obra em " + ch + ": " + p);
 						int[] uv = c.local(x, z);
 						short[] col = c.obra().coluna(uv[0], uv[1]);
 						for (int i = 0; col != null && i < col.length; i += 2) {
@@ -422,6 +425,19 @@ class PlantaDaMineradoraTest {
 	 * face e o minério nela, a pilha, o monte da cava, o alambrado, o desabado e a bacia), e as obras (o canto, o chão, a frente e as colunas do
 	 * desenho), as correias, os cavaletes, os lugares dos caminhões e os marcos da câmera.
 	 */
+	/** A obra tem a bomba de drenagem da 3O (a bomba nos patins, a forma 5)? */
+	static boolean temBomba(com.devilsden.ruinas.industria.Obra.Pronta o) {
+		for (int u = 0; u < o.lu(); u++) {
+			for (int v = 0; v < o.lv(); v++) {
+				com.devilsden.ruinas.industria.Material m = o.em(u, 1, v);
+				if (m == com.devilsden.ruinas.industria.Material.BOMBA || m == com.devilsden.ruinas.industria.Material.BOMBA_2) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	static long digital(PlantaDaMineradora p, Povoados povo) {
 		long h = 0x313E_7A0A_D161_7A15L;
 		Mineradoras.Sitio s = p.sitio();
@@ -486,16 +502,24 @@ class PlantaDaMineradoraTest {
 	 * as minas), e as outras digitais do build ficam iguais.
 	 */
 	static final long DIGITAL_DAS_MINAS_DE_ANTES = 0x3AE1D0BAD56F236DL;
-	/** A de hoje: 0xEE6A0C9F8C5FB70C no arranjo (25/10/2026); 0x8BD07C2EB8FDD62D com a guarita, a cancela e a oficina espelhadas (30/10/2026). */
-	static final long DIGITAL_DAS_MINAS = 0x8BD07C2EB8FDD62DL;
+	/**
+	 * A de hoje: 0xEE6A0C9F8C5FB70C no arranjo (25/10/2026); 0x8BD07C2EB8FDD62D com a guarita, a cancela e a oficina espelhadas (30/10/2026:
+	 * DIGITAL_DAS_MINAS_SEM_A_3O); com as obras da frente 3O da decoração parte 3 no fim da lista (31/10/2026), a DIGITAL_DAS_MINAS. A prova do
+	 * limite da 3O: na RegraDa3O de antes, a de 30/10/2026 exata (o Frente3OTest confere que as obras, os marcos, as correias e os caminhões de
+	 * antes ficam iguais e na mesma ordem, e que cada obra nova fica no chão plano dela).
+	 */
+	static final long DIGITAL_DAS_MINAS_SEM_A_3O = 0x8BD07C2EB8FDD62DL;
+	static final long DIGITAL_DAS_MINAS = 0xF5A82D4ED8FCEABBL;
 
 	@Test
 	void aDigitalDasMinas() {
 		long[] hoje = digitalDasMinas(false);
-		long[] antes = RegraDoArranjo.naRegraDeAntes(() -> digitalDasMinas(true));
-		System.out.printf(Locale.ROOT, "[medida] a digital das minas do mundo 11: 0x%X em %d minas e %d colunas; na regra de antes do arranjo, 0x%X%n", hoje[0],
-				hoje[1], hoje[2], antes[0]);
+		long[] antes = RegraDoArranjo.naRegraDeAntes(() -> com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true)));
+		long[] semA3O = com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true));
+		System.out.printf(Locale.ROOT, "[medida] a digital das minas do mundo 11: 0x%X em %d minas e %d colunas; na regra de antes do arranjo, 0x%X; na da 3O,"
+				+ " 0x%X%n", hoje[0], hoje[1], hoje[2], antes[0], semA3O[0]);
 		assertEquals(DIGITAL_DAS_MINAS_DE_ANTES, antes[0], "na regra de antes, a mina não é a de 18/10/2026");
+		assertEquals(DIGITAL_DAS_MINAS_SEM_A_3O, semA3O[0], "na regra de antes da 3O, a mina não é a de 30/10/2026");
 		assertEquals(DIGITAL_DAS_MINAS, hoje[0], "a planta da mina mudou");
 	}
 

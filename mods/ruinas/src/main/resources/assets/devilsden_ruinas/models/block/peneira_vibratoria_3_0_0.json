@@ -1,0 +1,266 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "caixa": "devilsden_ruinas:block/peneira_caixa_0",
+    "bocas": "devilsden_ruinas:block/peneira_bocas_0",
+    "tela": "devilsden_ruinas:block/peneira_tela",
+    "rasgada": "devilsden_ruinas:block/peneira_tela_rasgada",
+    "mola": "devilsden_ruinas:block/peneira_mola",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "borracha": "devilsden_ruinas:block/peneira_borracha",
+    "motor": "devilsden_ruinas:block/bomba_2",
+    "particle": "devilsden_ruinas:block/peneira_caixa_0"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        2.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa",
+          "uv": [
+            0.0,
+            14.0,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            14.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#caixa",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#caixa",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            1.0,
+            16.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            1.0,
+            16.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        12.0,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa",
+          "uv": [
+            0.0,
+            4.0,
+            14.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            4.0,
+            16.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#caixa",
+          "uv": [
+            13.5,
+            4.0,
+            15.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#caixa",
+          "uv": [
+            1.0,
+            4.0,
+            2.5,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            1.0,
+            16.0,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            13.5,
+            16.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        13.5
+      ],
+      "to": [
+        16.0,
+        12.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa",
+          "uv": [
+            0.0,
+            4.0,
+            14.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            4.0,
+            16.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#caixa",
+          "uv": [
+            1.0,
+            4.0,
+            2.5,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#caixa",
+          "uv": [
+            13.5,
+            4.0,
+            15.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            13.5,
+            16.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#caixa",
+          "uv": [
+            2.0,
+            1.0,
+            16.0,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        11.5,
+        2.5
+      ],
+      "to": [
+        16.0,
+        12.0,
+        13.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#tela",
+          "uv": [
+            2.0,
+            2.5,
+            16.0,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        2.5
+      ],
+      "to": [
+        2.5,
+        11.5,
+        13.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bocas",
+          "uv": [
+            2.5,
+            4.5,
+            13.5,
+            14.0
+          ]
+        }
+      }
+    }
+  ]
+}

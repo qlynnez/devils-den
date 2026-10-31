@@ -59,6 +59,11 @@ public final class DesenhosDaEnergia {
 		}
 		List<int[]> chegada = Desenhos.subestacaoPequena(o, 2, 2, f, porte, espelhada, 1 - estado, r);
 		o.suporte();
+		if (com.devilsden.ruinas.industria.RegraDa3O.ativa()) {
+			// a 3O (31/10/2026): as seccionadoras no pórtico, a placa do raio, o carretel; depois do suporte, num sorteio próprio
+			com.devilsden.ruinas.industria.Obras3O.naSubestacaoDaCidade(o, false, semente, f, porte);
+			o.suporte();
+		}
 		String forma = f.name().toLowerCase(Locale.ROOT) + (porte == 1 ? "_grande" : "_pequena");
 		return new Desenho(o.compactar(), chegada, forma, "subestação da vila: " + forma + (espelhada ? ", espelhada" : ""), lu / 2);
 	}
@@ -144,6 +149,11 @@ public final class DesenhosDaEnergia {
 			}
 		}
 		o.suporte();
+		if (com.devilsden.ruinas.industria.RegraDa3O.ativa()) {
+			// a 3O (31/10/2026): as seccionadoras na frente dos transformadores, o carretel, a placa do raio; a forma (o rótulo do medidor) não muda
+			com.devilsden.ruinas.industria.Obras3O.naSubestacaoDaCidade(o, true, semente, null, 0);
+			o.suporte();
+		}
 		String forma = String.format(Locale.ROOT, "grande_%dt_%dp_%dc", postos, nPorticos, nTorres);
 		return new Desenho(o.compactar(), chegada, forma, String.format(Locale.ROOT, "subestação da metrópole: %d transformadores, %d pórtico(s), %d torre(s) "
 				+ "de chegada, a casa de comando à %s", postos, nPorticos, nTorres, casaNaEsquerda ? "esquerda" : "direita"), portao);

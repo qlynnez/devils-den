@@ -187,5 +187,22 @@
   "block.devilsden_ruinas.guiche": "Ticket Window",
   "block.devilsden_ruinas.portao_sanfonado": "Folding Gate",
   "block.devilsden_ruinas.calcada_do_lote": "Lot Sidewalk",
-  "block.devilsden_ruinas.laje_da_calcada_do_lote": "Lot Sidewalk Slab"
+  "block.devilsden_ruinas.laje_da_calcada_do_lote": "Lot Sidewalk Slab",
+  "block.devilsden_ruinas.bobina_de_aco": "Steel Coil",
+  "block.devilsden_ruinas.moitao": "Crane Hook Block",
+  "block.devilsden_ruinas.bomba_centrifuga": "Centrifugal Pump",
+  "block.devilsden_ruinas.contentor_ibc": "IBC Tote",
+  "block.devilsden_ruinas.bombona": "Plastic Drum",
+  "block.devilsden_ruinas.carretel_de_cabo": "Cable Reel",
+  "block.devilsden_ruinas.cadeira_de_plastico": "Plastic Chair",
+  "block.devilsden_ruinas.placa_de_seguranca": "Safety Sign",
+  "block.devilsden_ruinas.tampa_da_canaleta": "Cable Trench Lid",
+  "block.devilsden_ruinas.toco_de_cabo": "Cut Cable Stubs",
+  "block.devilsden_ruinas.chave_seccionadora": "Disconnect Switch",
+  "block.devilsden_ruinas.transformador_de_poste": "Pole Transformer",
+  "block.devilsden_ruinas.peneira_vibratoria": "Vibrating Screen",
+  "block.devilsden_ruinas.pneu_gigante": "Giant Tire",
+  "block.devilsden_ruinas.mourao": "Fence Post",
+  "block.devilsden_ruinas.porteira": "Farm Gate",
+  "block.devilsden_ruinas.latao_de_leite": "Milk Can"
 }

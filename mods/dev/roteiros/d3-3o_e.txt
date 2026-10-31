@@ -1,0 +1,69 @@
+# A FRENTE 3O, a 3ª rodada, parte e (31/10/2026): os retoques do saque, do pórtico, da porteira caída, da placa da guarita e da oficina da
+# mina grande. A busca da mina a 32.000 da metrópole leva minutos: aqui a ORIGEM vai para o meio de cada sítio (os pontos que o jogo achou
+# no d3-3o_c e no d3-3o_d), e a busca acha a coisa a até 4.000. Mundo novo.
+mundo teste_d3_3o_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o origem 14485 -20578
+comando dd obras3o ir saque_do_cobre 0 cima 0 6
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_c
+comando dd obras3o ir saque_do_cobre 0 diagonal 3 6
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_c2
+comando dd obras3o origem -21186 -17412
+comando dd obras3o ir saque_do_cobre 0 cima 0 6
+sincronizar 24000
+esperar 500
+foto d3o_saque_do_cobre_c3
+comando dd obras3o origem -17096 8354
+comando dd obras3o ir seccionadora_no_portico 0 frente 5 2
+sincronizar 24000
+esperar 500
+foto d3o_seccionadora_no_portico_c
+comando dd obras3o ir seccionadora_no_portico 0 tras 5 2
+sincronizar 24000
+esperar 500
+foto d3o_seccionadora_no_portico_c2
+comando dd obras3o origem 268 -1338
+comando dd obras3o ir porteira_caida 0 cima 0 12
+sincronizar 24000
+esperar 500
+foto d3o_porteira_caida_c
+comando dd obras3o origem 2348 8635
+comando dd obras3o ir placa_guarita 0 diagonal 4 0
+sincronizar 24000
+esperar 500
+foto d3o_placa_guarita_b
+comando dd obras3o ir placa_guarita 0 lado 4 0
+sincronizar 24000
+esperar 500
+foto d3o_placa_guarita_b2
+comando dd obras3o origem 2006 26392
+comando dd obras3o ir telas 0 diagonal 6 3
+sincronizar 24000
+esperar 500
+foto d3o_telas_b
+comando dd obras3o ir telas 0 outro_lado 6 3
+sincronizar 24000
+esperar 500
+foto d3o_telas_b2
+comando dd obras3o ir pneu_de_pe 0 diagonal 6 3
+sincronizar 24000
+esperar 500
+foto d3o_pneu_de_pe_b
+comando dd obras3o ir pneu_de_pe 0 outro_lado 6 3
+sincronizar 24000
+esperar 500
+foto d3o_pneu_de_pe_b2
+distancia 12
+sair

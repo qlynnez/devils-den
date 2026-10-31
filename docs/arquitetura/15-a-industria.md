@@ -1,6 +1,6 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 17/10/2026
+atualizado: 31/10/2026
 cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
 ---
 
@@ -139,6 +139,57 @@ depois do `Estacionar`, só onde está livre. **Medido:** 941 veículos pedidos 
   0,85 e 0,3, a entrada), na pasta da variável DEVILSDEN_PREVIAS. Algumas, em `docs/design/fotos/m4a5/` (16/10/2026).
 - `/dd industria ir CENA INDICE VISTA DIST ALT` e `/dd industria contar RAIO NOME` (o `IrNaIndustria`, em [[05-ferramentas-de-teste]]).
 - O roteiro `mods/dev/roteiros/industriais.txt`, num mundo NOVO (teste_m4a5): ainda não rodado (nada fotografado no jogo).
+
+## A indústria por fora (a decoração parte 3, a frente 3O, 31/10/2026)
+
+O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista executável
+(`docs/design/estudos/decoracao3/lista.md`, a §3.6) pôs na 3O a bobina de aço, a bomba centrífuga, o contentor IBC e a bombona, a chave
+seccionadora, o carretel de cabo, a placa de segurança (só o pictograma) e a cena do saque do cobre. ⚑ Os números são proposta do agente,
+para o dono julgar nas fotos. A chave é a `RegraDa3O` (industria): na regra de antes (o ThreadLocal dos testes, e sempre que a regra de
+antes da parte 3 vale, como no mundo semParte3), nada da 3O nasce, e cada digital volta à de antes, exata.
+
+- **Onde entra.** O `Obras3O.noLote`, no fim do `Desenhos.planta` (depois do suporte), num sorteio PRÓPRIO (a semente do lote com o
+  `Obras3O.SAL`, 0x3D300B5AC0B42250: o r do desenho não anda, e o resto do lote sai igual); um segundo suporte só tira o que é da 3O. Cada
+  peça só onde a coluna está vazia de y 1 até o alto da obra (ao ar), com o chão de y 0, longe dos veículos pedidos pelo desenho (6 do meio
+  de cada um) e fora do que a decoração mobilia (abaixo). Os marcos novos, no fim da lista, levam a câmera do `/dd obras3o`.
+- **Por lote.** A METALÚRGICA: as filas de 2 a 5 BOBINAS de lado (a nova, a enferrujada, a amassada, a de chapa desenrolada, a tombada; 50%
+  dos lotes, de 3 a 8) e, no dente de serra, o MOITÃO na corrente da ponte rolante (40% dos ganchos) com a BOBINA PENDURADA nele (8%: as
+  células cheias são as de antes, e a decoração do galpão não perde lugar). A QUÍMICA: a fila de 2 a 6 BOMBAS perto dos tanques (60%; a sem
+  o motor, às vezes com ele solto na frente) e a fila de 4 a 10 CONTENTORES e BOMBONAS com um tombado (60%). Os SILOS e o ARMAZÉM: os
+  recipientes (30%, de 2 a 4); o armazém, as bobinas (20%). Todo lote de planta: de 1 a 3 CARRETÉIS (25%; em 15% dos grupos, o último
+  deitado como MESA com 1 ou 2 CADEIRAS de plástico). As PLACAS nas paredes de fora (60% dos lotes; o lote da subestação tem as dele): perto
+  de cada porta (40%), a fileira de 1 a 3 EPIs (o capacete, a bota, a luva, o protetor); a SETA (25%) e a MÃO com a barra (20%) num lugar
+  sorteado; nenhuma a menos de 5 de outra; 10% caídas no chão.
+- **A subestação.** O lote SUBESTACAO: a fileira de 3 SECCIONADORAS (as fases, cada uma na base de viga de 2) na frente de 85% dos
+  transformadores, em 70% dos lotes (abertas 60%, fechadas 25%, desencontradas 10%, uma lâmina caída 5%; o isolador quebrado em 8%; o
+  comando de manivela no pé em metade das fileiras); os carretéis (40%); a placa do RAIO (ou a da alta tensão) no alambrado (50%) e numa
+  parede da casa de comando (40%). A subestação pequena de cada planta: as seccionadoras em cima da travessa do pórtico (40% dos pátios) e
+  a placa (50%: no alambrado, na parede da cabine, no poste do H). As da cidade em [[18-a-energia]].
+- **O SAQUE DO COBRE** (a cena IN 20; no máximo uma por distrito): o distrito tira a cena com a `CHANCE_DO_SAQUE` (0,5) e escolhe o lote
+  (`PlantaDaIndustria.loteDoSaque`, o canal 1830): a CANALETA aberta pelo caminho (do fundo da casa de comando à frente dos pórticos; na
+  pequena, atrás do pórtico ou ao lado da cabine), com os TOCOS de cabo no fundo e as TAMPAS arrancadas na beira (de pé, tortas,
+  quebradas); em 40%, o PÁTIO INTEIRO (as lâminas das seccionadoras levadas, as aletas dos transformadores encostadas no alambrado, os
+  carretéis vazios); em 50%, o ROMBO no alambrado do fundo; em 10%, o lugar da PICAPE dos ladrões (o marco `picape_do_saque`: a picape com o
+  cabo na caçamba é do Carros, a frente 3C).
+- **⚑ O que a decoração mobilia (`Obras3O.daDecoracao`).** A decoração mobilia os cômodos da obra pela conta dela (o `Comodos`): a célula
+  com o chão em y 0, o ar em y 1 e 2 e um teto de y 3 a 13, e a do BURACO NO TETO (sem teto, mas que acha a de teto andando pelo chão a até
+  16 nos dois rumos de um eixo). O buraco pega faixas do pátio entre as portas e as coberturas, ao ar: com a 3O nelas, os cômodos mudavam de
+  forma, e os móveis com eles (o `InterioresDaIndustriaTest` reprovou nos SILOS; o diagnóstico achou também o armazém, a química, a
+  metalúrgica e a subestação). A máscara faz a mesma conta na obra de antes da 3O e proíbe as células de dentro, as encostadas nelas e as do
+  caminho de um buraco (a de teto a até 16 de um lado e a até 32 do outro); o saque só abre a coluna que não vira cômodo (o `podeAbrir`), e
+  a vala põe o toco só no fundo de cascalho (nunca um chão novo). As frequências quase não mudaram (o pátio é grande).
+- **Os blocos** (`BlocosDaIndustria`; a arte em `lab/obras_3o.py`, chamado pelo `lab/gera_energia.py`): `bobina_de_aco`, `moitao`,
+  `bomba_centrifuga`, `contentor_ibc`, `bombona`, `carretel_de_cabo`, `cadeira_de_plastico`, `placa_de_seguranca` (a `PlacaDeSeguranca`: o
+  pictograma, o estado e o SUPORTE: a parede, o alambrado, caída), `tampa_da_canaleta` e `toco_de_cabo`, sobre a `PecaComVariante` (a
+  FACING, a FORMA de 0 a 7, a VARIANTE de 0 a 3). Sem letra nem marca: só o pictograma; as texturas 16 × 16 por código. O `Material` ganhou,
+  no fim, as entradas da 3O (o extra: a forma nos bits 0 a 2 e o bit baixo da variante no 3, `Material.extra3O`; o terminado em `_2` soma 2
+  à variante).
+- **Medido** (o `Frente3OTest`, 31/10/2026; os 82 distritos da amostra): a metalúrgica (91 lotes) com a bobina em 54%, o moitão 46%, o
+  carretel 26% e a placa 71%; a química (66) com a bomba em 68%, os recipientes 70% e a placa 53%; os silos (75) com os recipientes em 43% e
+  a placa 61%; o armazém (37) com a bobina em 22%, os recipientes 14% e a placa 57%; o lote da subestação (34) com a seccionadora em 79%, a
+  placa 68% e o carretel 56%. Nenhuma linha passa de 80% dos lotes de um tipo (o teste cobra). O saque em 22 de 82 distritos (27%), nunca
+  dois; o λ 0,033 por caminhada de 10 km (o teto da ficha, 0,5). A prova do limite: 300 lotes, 4.237 células mudadas, todas da 3O; na regra
+  de antes, as obras de antes; as seis digitais da decoração da indústria (o `InterioresDaIndustriaTest`) exatas com a 3O.
 
 ## O que ficou fraco (para a revisão do dono)
 

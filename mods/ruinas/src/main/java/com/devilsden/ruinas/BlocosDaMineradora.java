@@ -42,6 +42,29 @@ public final class BlocosDaMineradora {
 	public static final Block MINERIO_DE_FERRO_EMPOBRECIDO = registrar("minerio_de_ferro_empobrecido", new Block(rocha(MapColor.RAW_IRON)
 			.strength(2.0F, 6.0F)));
 
+	// ---- a decoração parte 3, a frente 3O (31/10/2026): os blocos novos, no fim ----
+	/**
+	 * A PENEIRA VIBRATÓRIA (IN 30): a caixa de chapa de 2 blocos de comprido, inclinada, com os decks de tela, as 4 MOLAS helicoidais nos
+	 * cantos, o motor vibrador do lado e as calhas de saída em leque (a FACING olha para a ponta de baixo, a da descarga). FORMA: 0 inteira, 1
+	 * uma mola partida (a caixa caída de um canto), 2 o deck de cima rasgado, 3 de lado no chão (a de reserva no pátio), 4 as telas de aço
+	 * encostadas na parede, 5 as de borracha laranja, 6 uma tela solta deitada no chão. VARIANTE: o bit 0 é a PARTE (0 a ponta de baixo, 1 a de
+	 * cima; as formas 4 a 6 são de um bloco só) e o bit 1 a cor da caixa (0 o amarelo, 1 o verde desbotados). Parada: nada vibra.
+	 */
+	public static final Block PENEIRA_VIBRATORIA = registrar("peneira_vibratoria", new com.devilsden.ruinas.bloco.PecaComVariante(metal().noOcclusion(),
+			Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 1, 16, 14, 15),
+			Block.box(1, 0, 11, 15, 15, 16), Block.box(1, 0, 11, 15, 15, 16), Block.box(1, 0, 1, 15, 1, 15)));
+	/**
+	 * O PNEU GIGANTE do caminhão fora de estrada (IN 32; a arte comum do pneu do plano da variação 9.7, em escala: a banda com os gomos em V, o
+	 * flanco cinza de pó, o aro claro; nenhum quarto desenho de pneu), 2 × 2 blocos nas 4 PARTES (a VARIANTE: a coluna, 0 ou 1, andando para a
+	 * direita da FACING, mais 2 na fileira de cima; deitado, a fileira é a de trás). FORMA: 0 de pé com o aro, 1 de pé só a borracha, 2 de pé
+	 * gasto (a banda careca, os rasgos com a lona de aço), 3 deitado com o aro, 4 deitado só a borracha, 5 deitado gasto, 6 o meio pneu
+	 * enterrado de marco (o arco de cima, com as faixas brancas desbotadas: as partes 0 e 1), 7 o meio pneu cortado solto, deitado.
+	 */
+	public static final Block PNEU_GIGANTE = registrar("pneu_gigante", new com.devilsden.ruinas.bloco.PecaComVariante(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 4.0F).sound(SoundType.WOOL).noOcclusion(), Block.box(0, 0, 1, 16, 16, 15),
+			Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 0, 16, 14, 16), Block.box(0, 0, 0, 16, 14, 16),
+			Block.box(0, 0, 0, 16, 14, 16), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 0, 16, 7, 16)));
+
 	private BlocosDaMineradora() {
 	}
 
@@ -73,7 +96,7 @@ public final class BlocosDaMineradora {
 	/** Chamado no início do mod: carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
 		List<Block> todos = List.of(CAVA_GRANITO, CAVA_BASALTO, CAVA_CALCARIO, PO_DE_PEDRA, RACHAO, VOLANTE_DO_BRITADOR, TRECHO_DE_CORREIA,
-				MINERIO_DE_FERRO_EMPOBRECIDO);
+				MINERIO_DE_FERRO_EMPOBRECIDO, PENEIRA_VIBRATORIA, PNEU_GIGANTE);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }

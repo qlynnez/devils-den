@@ -54,6 +54,15 @@ public final class Desenhos {
 
 	/** O mesmo; sem a subestação da planta só na prova do limite (o PlantaDaIndustriaTest: o resto do lote sai igual). */
 	static Lote planta(TipoDePlanta tipo, int lu, int lv, long semente, double estado, boolean comSubestacao) {
+		return planta(tipo, lu, lv, semente, estado, comSubestacao, false);
+	}
+
+	/** O lote da planta com o SAQUE DO COBRE (a frente 3O: a PlantaDaIndustria escolhe no máximo um lote por distrito). */
+	public static Lote plantaComSaque(TipoDePlanta tipo, int lu, int lv, long semente, double estado) {
+		return planta(tipo, lu, lv, semente, estado, true, true);
+	}
+
+	static Lote planta(TipoDePlanta tipo, int lu, int lv, long semente, double estado, boolean comSubestacao, boolean saque) {
 		Obra o = new Obra(lu, ALTURA, lv, semente);
 		SplittableRandom r = new SplittableRandom(semente);
 		List<Veiculo> veiculos = new ArrayList<>();
@@ -73,6 +82,12 @@ public final class Desenhos {
 			subestacaoDaPlanta(o, semente, estado, veiculos, marcos);
 		}
 		o.suporte();
+		if (RegraDa3O.ativa()) {
+			// a indústria por fora da 3O (a decoração parte 3, 31/10/2026): depois do suporte, num sorteio próprio e só no vazio; o segundo
+			// suporte só pode tirar o que ela pôs (o de antes já estava preso)
+			Obras3O.noLote(o, tipo, semente, estado, veiculos, marcos, saque);
+			o.suporte();
+		}
 		return new Lote(o.compactar(), List.copyOf(veiculos), List.copyOf(marcos), descricao);
 	}
 

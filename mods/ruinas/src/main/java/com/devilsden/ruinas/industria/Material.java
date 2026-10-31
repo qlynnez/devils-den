@@ -86,7 +86,26 @@ public enum Material {
 	 */
 	OURICO(Jeito.VIRADO, false), REDE(Jeito.VIRADO, false), MAPA(Jeito.VIRADO, false), GERADOR(Jeito.VIRADO, false), COTURNOS(Jeito.VIRADO, false),
 	EQUIPAMENTO(Jeito.VIRADO, false), RADIO_DE_CAMPANHA(Jeito.VIRADO, false), CUNHETES(Jeito.VIRADO, false), CONCERTINA_CORTADA(Jeito.VIRADO, false),
-	BARREIRA_TOMBADA(Jeito.VIRADO, false), MASTRO(Jeito.EIXO, false), ANCORA_DO_ESTAI(Jeito.SIMPLES, false), NO_DOS_FIOS(Jeito.SIMPLES, false);
+	BARREIRA_TOMBADA(Jeito.VIRADO, false), MASTRO(Jeito.EIXO, false), ANCORA_DO_ESTAI(Jeito.SIMPLES, false), NO_DOS_FIOS(Jeito.SIMPLES, false),
+	// ---- a divisa da decoração parte 3, a onda 3 (31/10/2026): as entradas novas da frente 3O; nenhuma outra frente mexe neste bloco ----
+	/**
+	 * A INDÚSTRIA E A ENERGIA POR FORA, A MINA (a decoração parte 3, a frente 3O, 31/10/2026; no fim do enum: o código das células de antes
+	 * não muda), todos virados: o extra é a FORMA (os bits 0 a 2) e o bit baixo da VARIANTE (o bit 3: extra3O); o material terminado em _2
+	 * soma 2 à variante (a cor 2 e 3 da bomba, a ferrugem forte da bobina, a peneira verde, as partes de cima do pneu gigante). As placas: na
+	 * parede, no alambrado (a chapa no mourão ou na tela do bloco de trás) e caída no chão. Os blocos são os do BlocosDaIndustria, do
+	 * BlocosDaEnergia e do BlocosDaMineradora (ObrasDaIndustria.estado).
+	 */
+	BOBINA(Jeito.VIRADO, false), BOBINA_2(Jeito.VIRADO, false), MOITAO(Jeito.VIRADO, false), BOMBA(Jeito.VIRADO, false), BOMBA_2(Jeito.VIRADO, false),
+	CONTENTOR(Jeito.VIRADO, false), BOMBONA(Jeito.VIRADO, false), BOMBONA_2(Jeito.VIRADO, false), CARRETEL(Jeito.VIRADO, false),
+	CADEIRA(Jeito.VIRADO, false), PLACA(Jeito.VIRADO, false), PLACA_2(Jeito.VIRADO, false), PLACA_NO_ALAMBRADO(Jeito.VIRADO, false),
+	PLACA_NO_ALAMBRADO_2(Jeito.VIRADO, false), PLACA_CAIDA(Jeito.VIRADO, false), TAMPA_DA_CANALETA(Jeito.VIRADO, false), TOCO_DE_CABO(Jeito.VIRADO, false),
+	SECCIONADORA(Jeito.VIRADO, false), PENEIRA(Jeito.VIRADO, false), PENEIRA_2(Jeito.VIRADO, false), PNEU_GIGANTE(Jeito.VIRADO, false),
+	PNEU_GIGANTE_2(Jeito.VIRADO, false);
+
+	/** O extra da 3O: a forma (0 a 7) e o bit baixo da variante. */
+	public static int extra3O(int forma, int variante) {
+		return (forma & 7) | (variante & 1) << 3;
+	}
 
 	/**
 	 * O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede; desde a frente 2B da decoração parte 3,

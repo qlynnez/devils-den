@@ -6,6 +6,8 @@ import java.util.Locale;
 
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.industria.Industrias;
+import com.devilsden.ruinas.industria.Material;
+import com.devilsden.ruinas.industria.Obra;
 import com.devilsden.ruinas.industria.ObrasDaIndustria;
 import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
 import com.devilsden.ruinas.mineradora.Mineradoras.Sitio;
@@ -318,6 +320,10 @@ public final class PlantaDaMineradora {
 		this.forma = (s.grande() ? "grande" : "pequena") + "_" + this.n + "_bancadas_" + (this.encosta() ? "encosta" : "poco") + "_"
 				+ Mineradoras.nomeDaRocha(s.rocha());
 		this.marcos(fundo);
+		if (com.devilsden.ruinas.industria.RegraDa3O.ativa()) {
+			// a 3O da decoração parte 3 (31/10/2026): no fim, num sorteio próprio; as obras e os marcos de antes ficam na mesma ordem
+			this.obras3O(povoados, fundo);
+		}
 	}
 
 	/** A planta do sítio: o acesso é o primeiro candidato que não passa perto de 'lotesAEvitar' ({x0, z0, x1, z1}). */
@@ -1199,6 +1205,360 @@ public final class PlantaDaMineradora {
 		}
 		double[] es = this.mundo(U_DA_PRIMEIRA_VAGA + VAGA, 9);
 		this.marcos.add(new Marco("estacionamento", es[0], es[1], this.h + 1, paraDentro));
+	}
+
+	// ============================================================================================ a 3O na mina (a decoração parte 3)
+	/** O sal do sorteio da 3O na mina (a semente da mina com ele: os canais da planta não andam). */
+	static final long SAL_3O = 0x3D30_0B5A_C0B4_2251L;
+
+	/**
+	 * O que a frente 3O põe na mina (31/10/2026; a lista 3.7 e 3.6; proposta do agente), como obras novas no FIM da lista (as de antes e os
+	 * marcos de antes ficam na mesma ordem; o chão de cada coluna não muda): a BOMBA DE DRENAGEM a diesel nos patins no fundo da cava, com a
+	 * mangueira chata até a bacia seca (50% das cavas); a TORRE DE PENEIRAMENTO na grande (60%: a viga, os pisos de grade, as peneiras e o
+	 * britador cônico; um andar desabado às vezes), a PENEIRA DE RESERVA de lado no pátio da oficina (40%) e as TELAS encostadas na parede dela
+	 * (50%); os PNEUS GIGANTES (de pé na parede da oficina, deitados no pátio, o meio pneu de MARCO na beira da estrada de mina: de 2 a 5); os
+	 * CARRETÉIS (de 2 a 4, quase todos vazios); as PLACAS (o capacete na guarita, a fileira dos EPIs na oficina). Cada peça só em pátio (ou no
+	 * fundo da cava) plano e livre: longe das obras, das correias, dos cavaletes e dos caminhões.
+	 */
+	private void obras3O(Povoados povoados, int fundo) {
+		java.util.SplittableRandom r = new java.util.SplittableRandom(this.sitio.semente() ^ SAL_3O);
+		if (r.nextDouble() < 0.5) {
+			this.bombaDeDrenagem(r, povoados, fundo);
+		}
+		if (this.sitio.grande() && r.nextDouble() < 0.6) {
+			this.torreDePeneiramento(r, povoados);
+		}
+		if (this.sitio.grande()) {
+			this.naOficina3O(r, povoados);
+		}
+		// nenhum detalhe em todas (o dono, 06/10/2026: "nada com cara de padrão"): os pneus do pátio em 65% das minas, os carretéis em 70%
+		if (r.nextDouble() < 0.65) {
+			this.pneus3O(r, povoados);
+		}
+		boolean comCarreteis = r.nextDouble() < 0.7;
+		int carreteis = 2 + r.nextInt(3);
+		double[] perto = this.sitio.grande() ? new double[] {20, 30} : new double[] {U_DA_PRIMEIRA_VAGA + VAGA * 2 + 6, 10};
+		int[] l = comCarreteis ? this.acharNoPatio(r, povoados, carreteis, 1, perto, 30) : null;
+		if (l != null) {
+			Obra o = new Obra(carreteis, 2, 1, this.sitio.semente());
+			for (int i = 0; i < carreteis; i++) {
+				double f = r.nextDouble();
+				int forma = f < 0.5 ? 2 : f < 0.8 ? 4 : f < 0.9 ? 5 : r.nextBoolean() ? 1 : 3;
+				o.por(i, 1, 0, Material.CARRETEL, r.nextInt(4), Material.extra3O(forma, r.nextDouble() < 0.35 ? 1 : 0));
+			}
+			this.porItem(o, l[0], l[1], this.h, "carretel_mina", carreteis / 2.0, 0.5);
+		}
+		this.placas3O(r);
+	}
+
+	/** A obra pequena da 3O no canto local (u0, v0), no chão y0, e o marco no meio dela (du, dv do canto). */
+	private void porItem(Obra o, int u0, int v0, int y0, String marco, double du, double dv) {
+		this.obras.add(this.colocar(o.compactar(), u0, v0, y0));
+		double[] m = this.mundo(u0 + du, v0 + dv);
+		this.marcos.add(new Marco(marco, m[0], m[1], y0 + 1, this.yaw(0, -1)));
+	}
+
+	/** O rumo local L (0 −v, 1 +u, 2 +v, 3 −u) dentro de uma obra posta pela Colocada (que só gira): o espelho troca o +u e o −u. */
+	private int dirNaObra(int l) {
+		return this.espelho && (l & 1) == 1 ? l ^ 2 : l;
+	}
+
+	/**
+	 * O retângulo local [u0, u1] × [v0, v1] (com a folga de 1) é do chão 'chao' plano na altura y, sem monte, bacia, desabado, matacão ou
+	 * leira, longe (2) das obras, das correias e dos cavaletes e (6) dos caminhões? 'bacia': a bacia seca vale (a ponta da mangueira).
+	 */
+	private boolean livre3O(Povoados povo, int u0, int v0, int u1, int v1, Chao chao, int y, boolean bacia) {
+		for (int u = u0 - 1; u <= u1 + 1; u++) {
+			for (int v = v0 - 1; v <= v1 + 1; v++) {
+				if (u < 1 || v < 1 || u > this.w - 2 || v > this.d - 2 || this.chaoLocal(u, v) != chao || this.alvoLocal(u, v, chao, this.h) != y) {
+					return false;
+				}
+				int[] m = this.mundoDaColuna(u, v);
+				if (this.leira(m[0], m[1], povo) > 0 || this.matacao(m[0], m[1], povo) || this.monteNaCava(m[0], m[1]) != null
+						|| this.desabado(m[0], m[1]) || !bacia && this.bacia(m[0], m[1])) {
+					return false;
+				}
+			}
+		}
+		int[] a = this.mundoDaColuna(u0, v0);
+		int[] b = this.mundoDaColuna(u1, v1);
+		int x0 = Math.min(a[0], b[0]) - 2;
+		int z0 = Math.min(a[1], b[1]) - 2;
+		int x1 = Math.max(a[0], b[0]) + 2;
+		int z1 = Math.max(a[1], b[1]) + 2;
+		for (Colocada c : this.obras) {
+			int[] q = c.retangulo();
+			if (q[0] <= x1 && q[2] >= x0 && q[1] <= z1 && q[3] >= z0) {
+				return false;
+			}
+		}
+		for (BlocoDeCorreia c : this.correias) {
+			if (c.x() >= x0 && c.x() <= x1 && c.z() >= z0 && c.z() <= z1) {
+				return false;
+			}
+		}
+		for (Cavalete c : this.cavaletes) {
+			if (c.x() >= x0 && c.x() <= x1 && c.z() >= z0 && c.z() <= z1) {
+				return false;
+			}
+		}
+		for (LugarDoCaminhao l : this.lugares) {
+			if (l.x() > x0 - 4 && l.x() < x1 + 5 && l.z() > z0 - 4 && l.z() < z1 + 5) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** O canto de um retângulo livre de w × d no pátio, o mais perto de 'perto' (a grade de 2 em 2 até o 'raio'; o desempate sorteado). */
+	private int[] acharNoPatio(java.util.SplittableRandom r, Povoados povo, int w, int d, double[] perto, int raio) {
+		java.util.List<int[]> grade = new java.util.ArrayList<>();
+		for (int dv = -raio; dv <= raio; dv += 2) {
+			for (int du = -raio; du <= raio; du += 2) {
+				grade.add(new int[] {(int) perto[0] + du, (int) perto[1] + dv, r.nextInt(6)});
+			}
+		}
+		grade.sort((p, q) -> Double.compare(Math.hypot(p[0] - perto[0], p[1] - perto[1]) + p[2] * 0.6, Math.hypot(q[0] - perto[0], q[1] - perto[1]) + q[2] * 0.6));
+		for (int[] c : grade) {
+			// a conta barata antes: os quatro cantos no pátio
+			if (this.chaoLocal(c[0], c[1]) != Chao.PATIO || this.chaoLocal(c[0] + w - 1, c[1] + d - 1) != Chao.PATIO
+					|| this.chaoLocal(c[0] + w - 1, c[1]) != Chao.PATIO || this.chaoLocal(c[0], c[1] + d - 1) != Chao.PATIO) {
+				continue;
+			}
+			if (this.livre3O(povo, c[0], c[1], c[0] + w - 1, c[1] + d - 1, Chao.PATIO, this.h, false)) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	/** A bomba de drenagem a diesel (amarela, nos patins) no fundo da cava, com 2 ou 3 lances de mangueira chata até a bacia seca (ou o meio). */
+	private void bombaDeDrenagem(java.util.SplittableRandom r, Povoados povo, int fundo) {
+		double cu = this.baciaR > 0 ? this.baciaU : (this.cu0 + this.cu1) / 2.0;
+		double cv = this.baciaR > 0 ? this.baciaV : this.cv1 - this.n * this.p - 8;
+		int lances = 2 + r.nextInt(2);
+		for (int raio = (int) this.baciaR + 2; raio <= (int) this.baciaR + 14; raio += 2) {
+			for (int k = 0; k < 16; k++) {
+				double ang = (k + r.nextDouble() * 0.5) * Math.PI / 8;
+				int u = (int) Math.round(cu + Math.cos(ang) * raio);
+				int v = (int) Math.round(cv + Math.sin(ang) * raio);
+				// a fila (a bomba e os lances) ao longo de u, para o lado do meio da bacia
+				int sentido = cu >= u ? 1 : -1;
+				int ua = Math.min(u, u + sentido * lances);
+				int ub = Math.max(u, u + sentido * lances);
+				if (!this.livre3O(povo, u, v, u, v, Chao.CAVA, fundo, false) || !this.livre3O(povo, ua, v, ub, v, Chao.CAVA, fundo, true)) {
+					continue;
+				}
+				Obra o = new Obra(lances + 1, 2, 1, this.sitio.semente());
+				// a bomba numa ponta e os lances até a outra: a sucção dela (o +u do modelo virado para o norte) aponta para os lances
+				boolean bombaNoComeco = sentido > 0 != this.espelho;
+				for (int i = 0; i <= lances; i++) {
+					int a = bombaNoComeco ? i : lances - i;
+					if (i == 0) {
+						o.por(a, 1, 0, Material.BOMBA_2, bombaNoComeco ? 0 : 2, Material.extra3O(5, 1));
+					} else {
+						o.por(a, 1, 0, Material.BOMBA, 0, Material.extra3O(i == lances && r.nextBoolean() ? 7 : 6, 0));
+					}
+				}
+				this.porItem(o, ua, v, fundo, "bomba_de_drenagem", sentido > 0 ? 0.5 : lances + 0.5, 0.5);
+				return;
+			}
+		}
+	}
+
+	/**
+	 * A TORRE DE PENEIRAMENTO (8 × 8, 3 pisos): os quatro pilares de viga, os pisos de grade em y 4, 8 e 12 (o furo da escada de mão), o
+	 * guarda-corpo de grade com falhas, de 1 a 3 peneiras nos pisos (de 2 blocos), o britador cônico embaixo; em 15%, o andar do meio
+	 * desabado (o piso só com a borda e a peneira dele de lado no piso de baixo).
+	 */
+	private void torreDePeneiramento(java.util.SplittableRandom r, Povoados povo) {
+		double[] perto = {this.troca ? this.qu - 26 : this.qu + 26, V_DO_BRITADOR + 10};
+		int[] l = this.acharNoPatio(r, povo, 8, 8, perto, 34);
+		if (l == null) {
+			return;
+		}
+		Obra o = new Obra(8, 16, 8, this.sitio.semente() ^ 0x7033L);
+		for (int[] c : new int[][] {{0, 0}, {7, 0}, {0, 7}, {7, 7}}) {
+			for (int y = 1; y <= 14; y++) {
+				o.por(c[0], y, c[1], Material.VIGA, 1);
+			}
+		}
+		boolean desabado = r.nextDouble() < 0.15;
+		int cor = r.nextInt(2);
+		Material peneira = cor == 0 ? Material.PENEIRA : Material.PENEIRA_2;
+		int[] pisos = {4, 8, 12};
+		int peneiras = 1 + r.nextInt(3);
+		for (int k = 0; k < 3; k++) {
+			int y = pisos[k];
+			boolean caiu = desabado && k == 1;
+			for (int a = 0; a < 8; a++) {
+				for (int b = 0; b < 8; b++) {
+					boolean pilar = (a == 0 || a == 7) && (b == 0 || b == 7);
+					boolean escada = a == 1 && b == 1;
+					boolean borda = a == 0 || a == 7 || b == 0 || b == 7;
+					if (pilar || escada) {
+						continue;
+					}
+					if (!caiu || borda && o.dado(a, y, b, 1) < 0.6) {
+						o.por(a, y, b, Material.GRADE_DE_PISO);
+					}
+					if (borda && !caiu && o.dado(a, y + 1, b, 2) < 0.7) {
+						o.por(a, y + 1, b, Material.GRADE, a == 0 || a == 7 ? 2 : 0);
+					}
+				}
+			}
+			if (k < peneiras && !caiu) {
+				double e = r.nextDouble();
+				int forma = e < 0.15 ? 1 : e < 0.45 ? 2 : 0;
+				for (int parte = 0; parte < 2; parte++) {
+					o.por(3 + parte, y + 1, 4, peneira, 0, Material.extra3O(forma, parte));
+				}
+			}
+			if (caiu) {
+				// a peneira do andar que desabou, de lado no piso de baixo
+				for (int parte = 0; parte < 2; parte++) {
+					o.por(3 + parte, pisos[0] + 1, 2, peneira, 0, Material.extra3O(3, parte));
+				}
+			}
+		}
+		for (int y = 1; y <= 13; y++) {
+			o.por(1, y, 1, Material.ESCADA_DE_MAO, 2);
+		}
+		// o britador cônico embaixo: o corpo de chapa de 2 × 2 × 2 e o eixo
+		o.caixa(3, 1, 3, 4, 2, 4, Material.CHAPA);
+		o.por(3, 3, 3, Material.TUBO, 1);
+		o.suporte();
+		this.porItem(o, l[0], l[1], this.h, desabado ? "torre_desabada" : "torre_de_peneiramento", 4, 4);
+	}
+
+	/**
+	 * Na oficina da grande (u 5 a 16, v 18 a 37; o portão no +u, de v 25 a 30): o pneu gigante de pé encostado na parede de fora (ao sul do
+	 * portão: 70%), a PENEIRA DE RESERVA de lado no pátio (40%), as TELAS encostadas na parede (50%) e a fileira dos EPIs ao norte do portão (60%).
+	 */
+	private void naOficina3O(java.util.SplittableRandom r, Povoados povo) {
+		// o pneu de pé em 70% das oficinas (nenhum detalhe em todas)
+		if (r.nextDouble() < 0.7 && this.livre3OEncostado(povo, 17, 33, 17, 34)) {
+			Obra o = new Obra(1, 3, 2, this.sitio.semente());
+			int forma = new int[] {0, 1, 2}[r.nextInt(3)];
+			for (int parte = 0; parte < 4; parte++) {
+				Material m = parte >= 2 ? Material.PNEU_GIGANTE_2 : Material.PNEU_GIGANTE;
+				o.por(0, 1 + (parte >> 1), parte & 1, m, 1, Material.extra3O(forma, parte));
+			}
+			this.porItem(o, 17, 33, this.h, "pneu_de_pe", 0.5, 1);
+		}
+		if (r.nextDouble() < 0.4) {
+			int[] l = this.acharNoPatio(r, povo, 2, 1, new double[] {21, 34}, 10);
+			if (l != null) {
+				Obra o = new Obra(2, 2, 1, this.sitio.semente());
+				Material peneira = r.nextBoolean() ? Material.PENEIRA : Material.PENEIRA_2;
+				for (int parte = 0; parte < 2; parte++) {
+					o.por(parte, 1, 0, peneira, 0, Material.extra3O(3, parte));
+				}
+				this.porItem(o, l[0], l[1], this.h, "peneira_reserva", 1, 0.5);
+			}
+		}
+		if (r.nextDouble() < 0.5 && this.livre3OEncostado(povo, 17, 36, 17, 36)) {
+			Obra o = new Obra(1, 2, 1, this.sitio.semente());
+			o.por(0, 1, 0, Material.PENEIRA, this.dirNaObra(1), Material.extra3O(r.nextBoolean() ? 4 : 5, 0));
+			this.porItem(o, 17, 36, this.h, "telas", 0.5, 0.5);
+		}
+		if (r.nextDouble() < 0.6) {
+			int n = 1 + r.nextInt(3);
+			if (this.livre3OEncostado(povo, 17, 20, 17, 20 + n - 1)) {
+				Obra o = new Obra(1, 3, n, this.sitio.semente());
+				for (int i = 0; i < n; i++) {
+					int estado = com.devilsden.ruinas.industria.Obras3O.estadoDaPlaca(r);
+					o.por(0, 2, i, com.devilsden.ruinas.industria.Obras3O.placa(false, estado), this.dirNaObra(1),
+							Material.extra3O(1 + (i + r.nextInt(4)) % 4, estado));
+				}
+				this.porItem(o, 17, 20, this.h, "placa_epi", 0.5, n / 2.0);
+			}
+		}
+	}
+
+	/** O livre de uma peça encostada numa parede: o pátio plano na altura do pátio (a peça e a coluna da frente), longe dos caminhões. */
+	private boolean livre3OEncostado(Povoados povo, int u0, int v0, int u1, int v1) {
+		for (int u = u0; u <= u1 + 1; u++) {
+			for (int v = v0; v <= v1; v++) {
+				if (this.chaoLocal(u, v) != Chao.PATIO || this.alvoLocal(u, v, Chao.PATIO, this.h) != this.h) {
+					return false;
+				}
+				int[] m = this.mundoDaColuna(u, v);
+				if (this.leira(m[0], m[1], povo) > 0 || this.matacao(m[0], m[1], povo)) {
+					return false;
+				}
+			}
+		}
+		double[] a = this.mundo(u0, v0);
+		for (LugarDoCaminhao l : this.lugares) {
+			if (Math.hypot(l.x() - a[0], l.z() - a[1]) < 7) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Os pneus gigantes no pátio: 1 ou 2 deitados (raro, dois empilhados; o cortado às vezes) perto da oficina (grande) ou do estacionamento
+	 * (pequena), e o meio pneu de MARCO na beira da estrada de mina, a cada 30 a 60 blocos ao longo dela (até 3).
+	 */
+	private void pneus3O(java.util.SplittableRandom r, Povoados povo) {
+		double[] perto = this.sitio.grande() ? new double[] {22, 24} : new double[] {U_DA_PRIMEIRA_VAGA + VAGA * 2 + 4, 6};
+		int deitados = 1 + r.nextInt(2);
+		for (int k = 0; k < deitados; k++) {
+			int[] l = this.acharNoPatio(r, povo, 2, 2, perto, 26);
+			if (l == null) {
+				break;
+			}
+			boolean empilhado = r.nextDouble() < 0.1;
+			double f = r.nextDouble();
+			int forma = f < 0.08 ? 7 : f < 0.38 ? 3 : f < 0.75 ? 4 : 5;
+			Obra o = new Obra(2, 3, 2, this.sitio.semente());
+			for (int parte = 0; parte < 4; parte++) {
+				if (forma == 7 && parte >= 2) {
+					continue;
+				}
+				Material m = parte >= 2 ? Material.PNEU_GIGANTE_2 : Material.PNEU_GIGANTE;
+				for (int y = 1; y <= (empilhado && forma != 7 ? 2 : 1); y++) {
+					o.por(parte & 1, y, parte >> 1, m, 0, Material.extra3O(forma, parte));
+				}
+			}
+			this.porItem(o, l[0], l[1], this.h, forma == 7 ? "pneu_cortado" : "pneu_deitado", 1, 1);
+		}
+		// o marco: na beira de cá da estrada de mina (o pátio em v = cv0 − 9, a estrada logo atrás), a cada 30 a 60 ao longo de u
+		int ur = this.sentido > 0 ? this.cu0 + 3 : this.cu1 - 3;
+		int ua = Math.min(ur, this.qu) - 4;
+		int ub = Math.max(ur, this.qu) + 4;
+		int vm = this.cv0 - 9;
+		int u = this.sentido > 0 ? ua + 2 : ub - 3;
+		int marcos = 0;
+		while (u >= ua && u <= ub - 1 && marcos < 3) {
+			if (this.livre3OEncostado(povo, u, vm, u + 1, vm) && this.chaoLocal(u, vm + 1) == Chao.ESTRADA) {
+				Obra o = new Obra(2, 2, 1, this.sitio.semente());
+				for (int parte = 0; parte < 2; parte++) {
+					o.por(parte, 1, 0, Material.PNEU_GIGANTE, 0, Material.extra3O(6, parte));
+				}
+				this.porItem(o, u, vm, this.h, "pneu_marco", 1, 0.5);
+				marcos++;
+				u += (this.sentido > 0 ? 1 : -1) * (30 + r.nextInt(31));
+			} else {
+				u += this.sentido > 0 ? 2 : -2;
+			}
+		}
+	}
+
+	/** As placas da mina: o capacete na parede de trás da guarita (70%). */
+	private void placas3O(java.util.SplittableRandom r) {
+		int meio = this.w / 2;
+		if (r.nextDouble() < 0.7) {
+			int u = meio + 6;
+			if (this.chaoLocal(u, 4) == Chao.PATIO) {
+				Obra o = new Obra(1, 3, 1, this.sitio.semente());
+				int estado = com.devilsden.ruinas.industria.Obras3O.estadoDaPlaca(r);
+				o.por(0, 2, 0, com.devilsden.ruinas.industria.Obras3O.placa(false, estado), this.dirNaObra(2), Material.extra3O(1, estado));
+				this.porItem(o, u, 4, this.h, "placa_guarita", 0.5, 0.5);
+			}
+		}
 	}
 
 	// ============================================================================================ o acesso

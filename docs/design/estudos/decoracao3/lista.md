@@ -816,28 +816,28 @@ objeto pequeno e a cena.
   Onde: a entrada do distrito; o escritório da mina · um por obra. Variações: o relógio inteiro, sem o vidro ou arrancado (os furos na
   parede e o relógio no chão); o porta-cartões cheio, pela metade, vazio; de 0 a 6 cartões no chão; bege ou cinza. O mostrador do relógio de
   hoje.
-- [ ] **B** `bobina_de_aco` — a bobina de aço e a pendurada no gancho da ponte · **3O** · [IN 5]
+- [x] **B** `bobina_de_aco` — a bobina de aço e a pendurada no gancho da ponte · **3O** · [IN 5]
   Onde: os pátios e os galpões da metalúrgica; o armazém · comum no pátio; a pendurada rara. Variações: deitada no berço, de pé ou rolada; as
   cintas inteiras, partidas ou nenhuma (a língua de chapa no chão); a ferrugem 1 a 3; a fila de 2 a 5; a pendurada (8% dos galpões com a
   ponte); o moitão sozinho na corrente. O `Material` novo; a decoração empresta.
-- [ ] **B** `bomba_centrifuga` — a bomba com o motor · **3O** · [IN 9]
+- [x] **B** `bomba_centrifuga` — a bomba com o motor · **3O** · [IN 9]
   Onde: a química (o envase, a casa de bombas); o fundo da cava (a de drenagem) · comum na química. Variações: inteira; gasta; sem o motor
   (25%); o motor desacoplado no chão; azul, verde, cinza; o par no mesmo skid; a de drenagem a diesel, nos patins, com a mangueira chata.
-- [ ] **B** `contentor_e_bombona` — o contentor IBC e a bombona · **3O** · [IN 11]
+- [x] **B** `contentor_e_bombona` — o contentor IBC e a bombona · **3O** · [IN 11]
   Onde: o envase, a doca, o pátio · comum no envase. Variações: o contentor inteiro, gasto, só a gaiola, tombado, empilhado de 2; a bombona
   azul, branca ou preta, de pé, deitada, amassada; a fila com uma tombada. Vazios.
-- [ ] **B** `chave_seccionadora` — a seccionadora de lâminas abertas · **3O** · [IN 17]
+- [x] **B** `chave_seccionadora` — a seccionadora de lâminas abertas · **3O** · [IN 17]
   Onde: o pátio das subestações · comum nas grandes. Variações: as 3 abertas (60%: a última manobra foi desligar); fechadas;
   desencontradas; uma lâmina caída; um isolador quebrado; sem as lâminas (o cobre levado).
-- [ ] **B** `carretel_de_cabo` — o carretel de cabo · **3O** · [IN 19]
+- [x] **B** `carretel_de_cabo` — o carretel de cabo · **3O** · [IN 19]
   Onde: os pátios das subestações e dos lotes; a mina; a obra e a feira (emprestado) · 25 a 40%. Variações: de pé; deitado; quebrado; com
   cabo, pouco ou vazio; o grande e o pequeno; de 1 a 3 juntos; deitado como mesa com 1 ou 2 cadeiras de plástico (da `bobina_de_cabo`,
   fundida).
-- [ ] **B** `placa_de_seguranca` — as placas só com o pictograma · **3O** (+3I) · [IN 23]
+- [x] **B** `placa_de_seguranca` — as placas só com o pictograma · **3O** (+3I) · [IN 23]
   Onde: a indústria, a mina, as subestações, as torres, o aterro · comum na indústria. Variações: 7 pictogramas pela cara do lugar (o raio
   perto do que é elétrico, o EPI na porta, a seta na saída); o retângulo branco com o raio vermelho e o triângulo (da `placa_de_alta_tensao`,
   fundida); desbotada; torta; furada de bala; caída; de 1 a 3 juntas. Bloco das Ruínas para as obras de fora; a decoração empresta dentro.
-- [ ] **B** `transformador_de_poste` — o transformador inteiro, estourado, caído e saqueado · **3O** · [LA 8]
+- [x] **B** `transformador_de_poste` — o transformador inteiro, estourado, caído e saqueado · **3O** · [LA 8]
   Onde: a rede de madeira perto das vilas · ocasional. Variações: no poste, inteiro; estourado (a tampa aberta, a fuligem escorrida, uma
   bucha partida: o queimado estático, nada aceso); caído amassado; caído e saqueado (as bobinas de cobre arrancadas); pendurado no poste
   inclinado. O sorteio próprio por poste (o `RedeDaRodovia`, os canais novos); as quedas curtas da base 7. Um corte da 1E.
@@ -875,7 +875,7 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `saque_do_cobre` — o saque do cobre · **3O** · [IN 20]
+- [x] **B** `saque_do_cobre` — o saque do cobre · **3O** · [IN 20]
   Onde: as subestações do distrito · rara (~1 em 3 distritos), uma por distrito. Variações: só a canaleta aberta (60%) ou o pátio inteiro;
   o rombo no alambrado (50%); a picape dos ladrões com o cabo enrolado na caçamba (10%, um extra novo da picape). Usa a `chave_seccionadora`
   e o `carretel_de_cabo` (3O); o `banco_de_baterias` saqueado entra na onda 4.
@@ -937,10 +937,10 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **B** `peneira_vibratoria` — a peneira vibratória e a torre de peneiramento · **3O** · [IN 30]
+- [x] **B** `peneira_vibratoria` — a peneira vibratória e a torre de peneiramento · **3O** · [IN 30]
   Onde: a mineradora · 1 a 3 por mina grande. Variações: a torre inteira; uma mola partida; o deck de cima rasgado; a peneira de reserva no
   pátio, de lado; as telas de aço ou de borracha; a torre com um andar desabado. O bloco de 2 partes.
-- [ ] **B** `pneu_gigante` — o pneu gigante e o meio pneu de marco · **3O** · [IN 32]
+- [x] **B** `pneu_gigante` — o pneu gigante e o meio pneu de marco · **3O** · [IN 32]
   Onde: a oficina e as estradas da mina · 2 a 5 por mina. Variações: de pé; deitado; o meio pneu enterrado de marco (só nas estradas); com o
   aro ou só a borracha; gasto, cortado; 2 deitados empilhados (raro). A arte comum do pneu em escala, sem um quarto desenho; o bloco de 4
   partes.
@@ -1517,7 +1517,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   com a carcaça de um carro no pátio; só o pneu-placa e o chão de terra. Um lugar novo na `PlantaDaRodovia` (o molde do posto); o tipo novo
   no fim do `Predio.Tipo` e a linha no `Ambiente.POR_NOME` (a OFICINA de hoje) no mesmo commit (a reserva da onda 3); o pneu-placa é o pneu
   comum pintado.
-- [ ] **B** `cerca_e_porteira` — a cerca de arame farpado e a porteira · **3O** · [LA 18]
+- [x] **B** `cerca_e_porteira` — a cerca de arame farpado e a porteira · **3O** · [LA 18]
   Onde: a beira das rodovias entre as cidades · comum (a porteira ocasional). Variações: inteira; caída (os mourões deitados, o arame no
   chão); arrebentada; só os mourões; a porteira aberta, fechada, caída ou só os batentes; com o estrado dos latões. Uma obra linear nova no
   molde da `RedeDaRodovia`; os mourões fogem dos postes, das placas, dos postos e das passagens; a porteira no molde da cancela.

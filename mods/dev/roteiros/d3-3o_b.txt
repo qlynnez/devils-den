@@ -1,0 +1,100 @@
+# A FRENTE 3O, a 2ª rodada (31/10/2026): as fotos refeitas da rede, da cerca, da porteira e das seccionadoras (a 1ª rodada: a câmera
+# dentro do barranco ou atrás do pórtico, o transformador generico achava o saqueado). A câmera agora fica 2 acima do chão de verdade e o
+# alvo da cerca e da porteira é o chão do jogo (o IrNasObras3O). Duas vistas por coisa (a melhor vai para a prancha). Mundo novo.
+mundo teste_d3_3o_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o origem -2720 -4573
+comando dd obras3o ir transformador_no_poste 0 diagonal 4 0
+sincronizar 12000
+esperar 500
+foto d3o_transformador_no_poste
+comando dd obras3o ir transformador_no_poste 0 outro_lado 4 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_no_poste_2
+comando dd obras3o ir transformador_estourado 0 diagonal 3 0
+sincronizar 12000
+esperar 500
+foto d3o_transformador_estourado_b
+comando dd obras3o ir transformador_estourado 0 outro_lado 3 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_estourado_b2
+comando dd obras3o ir transformador_caido 0 diagonal 4 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_caido_b
+comando dd obras3o ir transformador_caido 0 outro_lado 4 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_caido_b2
+comando dd obras3o ir transformador_saqueado 0 diagonal 4 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_saqueado_b
+comando dd obras3o ir transformador_saqueado 0 outro_lado 4 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_saqueado_b2
+comando dd obras3o ir transformador_pendurado 0 diagonal 4 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_pendurado_b
+comando dd obras3o ir transformador_pendurado 0 outro_lado 4 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_pendurado_b2
+comando dd obras3o ir cerca 1 diagonal 5 1
+sincronizar 12000
+esperar 500
+foto d3o_cerca_perto_b
+comando dd obras3o ir cerca 1 lado 26 10
+sincronizar 12000
+esperar 500
+foto d3o_cerca_longe_b
+comando dd obras3o ir cerca_caida 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_cerca_caida_b
+comando dd obras3o ir cerca_caida 1 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_cerca_caida_b2
+comando dd obras3o ir porteira_fechada 0 frente 12 6
+sincronizar 12000
+esperar 500
+foto d3o_porteira_estrada_de_terra_b
+comando dd obras3o ir porteira_caida 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_caida_b
+comando dd obras3o ir porteira_caida 0 outro_lado 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_caida_b2
+comando dd obras3o ir seccionadora 0 outro_lado 6 3
+sincronizar 12000
+esperar 500
+foto d3o_seccionadora_b
+comando dd obras3o ir seccionadora 0 frente 7 3
+sincronizar 12000
+esperar 500
+foto d3o_seccionadora_b2
+comando dd obras3o ir seccionadora_no_portico 0 lado 6 2
+sincronizar 24000
+esperar 500
+foto d3o_seccionadora_no_portico_b
+comando dd obras3o ir seccionadora_no_portico 0 outro_lado 6 2
+sincronizar 24000
+esperar 500
+foto d3o_seccionadora_no_portico_b2
+distancia 12
+sair

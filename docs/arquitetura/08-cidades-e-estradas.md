@@ -791,6 +791,34 @@ ampliada): a `sirene_de_alerta` e a `caixa_de_comando`, a `banca_de_jornal` (as 
 `catraca`, o `portao_de_servico`, a `maquina_de_bilhetes`, o `guiche`, o `portao_sanfonado`, a `calcada_do_lote` e a
 `laje_da_calcada_do_lote`. As formas do `PecaDaRua3` guardadas por estado (a cache dele é pela forma).
 
+### A cerca e a porteira da rodovia (CercaDaRodovia; a decoração parte 3, a frente 3O, 31/10/2026)
+O pedido do dono (a lista executável, a §3.17: `cerca_e_porteira`, a ficha LA 18). ⚑ Os números são proposta do agente, para o dono julgar
+nas fotos. Uma obra LINEAR no molde da `RedeDaRodovia` (os pedaços pela conta do trecho, o lado, o sorteio próprio: os canais 2300 a 2315);
+na `RegraDa3O` de antes, nada.
+- **Os pedaços.** Só no meio da rodovia, fora das zonas das cidades (as da rede, mais 40), em pedaços de 300 a 900; 30% com cerca, de um
+  lado (10% dos dois); cada pedaço com a distância ao eixo (13,5 a 17,5: fora do talude da pista), 3 ou 4 fios, o tom do mourão (o
+  eucalipto cinza 75%, o tratado escuro) e o estado em trechos de 50 a 100: INTEIRA 55%, ARREBENTADA 22% (vãos com um ou dois fios partidos
+  pendurados), CAÍDA 10% (os mourões deitados, o arame no chão) e SÓ OS MOURÕES 13%.
+- **Os mourões** a cada 3 ao longo do eixo; 3% faltam, 3% são tocos e 4% tombando. O ARAME é desenhado no cliente (o `FiosRenderer`, o
+  material ARAME da `FichaDosFios`: o fio enferrujado com as farpas), guardado no mourão de cá de cada vão (o bloco `mourao` é uma
+  `PecaComFios`) até o de lá: o que falta deixa o arame pendurado; sem fio no vão que sobe ou desce mais de 2.
+- **A porteira** (o bloco `porteira`, no molde da cancela): tentada a cada 400 a 1.000 blocos de cerca (as aceitas, uma a cada ~1.000: a
+  ficha pede de 600 a 1.500), onde a cerca corre perto de um eixo do mundo (até 35°) e o vão de 4 está no chão plano (até 2 de desnível):
+  os dois mourões grossos e a folha de tábua com a diagonal FECHADA (40%), ABERTA para fora (30%), CAÍDA no chão (20%) ou SÓ OS BATENTES
+  (10%); a ESTRADA DE TERRA que entra de 20 a 80 no ermo e some (a terra grossa cada vez mais rala) e a ligação até o talude da pista; em
+  20%, o ESTRADO DO LEITE do lado da pista (o tablado de 1 × 2 com 1 a 3 latões vazios e amassados, o bloco `latao_de_leite`).
+- **A recusa** (a mesma conta no teste e no mundo): o mourão e a porteira fogem das outras vias (as rodovias, as ruas e o trilho, a 14 do
+  eixo), dos sítios (o distrito, a base e os bloqueios, o presídio, o aterro, a subestação, a linha, a mina, a queda do helicóptero, o chão
+  da metrópole) e dos prédios (os postos e as ruínas da beira, a 3). No mundo, o mourão só nasce no chão natural (o topo na altura do chão
+  cru e o ar em cima: a cratera, o lago e o tronco o recusam). O gancho: `CercaDaRodovia.construir`, no `Estrada.place` depois dos trilhos.
+  Os blocos em `BlocosDaCerca`.
+- **Medido** (o `Frente3OTest`, 31/10/2026): a cerca em 49,8 km de 135,7 km do meio das rodovias (37%), 6,2 km dos dois lados; 17.929
+  mourões (554 recusados, 3,1%; 1.370 deitados), os estados {INTEIRA 10.160, ARREBENTADA 3.856, CAIDA 1.733, SO_MOUROES 2.180}; 41.818 fios
+  esticados, 2.806 pontas partidas, 1.653 vãos caídos; 54 porteiras {FECHADA 23, ABERTA 15, CAIDA 8, SO_BATENTES 8}, 7 com o estrado, uma a
+  cada 1.037 blocos de cerca: λ 0,75 por caminhada de 10 km (a ficha, ~1). O custo: o plano 0,001 ms por rodovia (guardado), a recusa 0,62
+  ms por chunk com mourão; nenhum laço por todos os trechos. A cerca não entra em nenhuma fonte do medidor (o `VariedadeTest` e as catracas
+  ficam iguais).
+
 ### As juntas do poste (JuntasDoPoste, PecaDoPoste; o pedido do dono de 07/10/2026)
 O dono, ao aprovar o M4A1 ([[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do
 M4A2"): "O bloco de poste horizontal não se liga ao vertical, assim como o bloco do semáforo não se conecta ao poste

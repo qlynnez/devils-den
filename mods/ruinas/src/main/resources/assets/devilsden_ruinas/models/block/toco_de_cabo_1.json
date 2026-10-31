@@ -1,0 +1,300 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cabo": "devilsden_ruinas:block/d3o_cabo_preto",
+    "corte": "devilsden_ruinas:block/d3o_cobre_corte",
+    "particle": "devilsden_ruinas:block/d3o_cabo_preto"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        8.0,
+        1.2,
+        4.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabo",
+          "uv": [
+            8.0,
+            14.8,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cabo",
+          "uv": [
+            2.0,
+            14.8,
+            8.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#cabo",
+          "uv": [
+            11.8,
+            14.8,
+            13.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cabo",
+          "uv": [
+            3.0,
+            14.8,
+            4.2,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cabo",
+          "uv": [
+            2.0,
+            3.0,
+            8.0,
+            4.2
+          ]
+        },
+        "down": {
+          "texture": "#cabo",
+          "uv": [
+            2.0,
+            11.8,
+            8.0,
+            13.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          0.0,
+          3.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        14.0,
+        1.2,
+        6.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabo",
+          "uv": [
+            2.0,
+            14.8,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cabo",
+          "uv": [
+            9.0,
+            14.8,
+            14.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#cabo",
+          "uv": [
+            9.8,
+            14.8,
+            11.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cabo",
+          "uv": [
+            5.0,
+            14.8,
+            6.2,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cabo",
+          "uv": [
+            9.0,
+            5.0,
+            14.0,
+            6.2
+          ]
+        },
+        "down": {
+          "texture": "#cabo",
+          "uv": [
+            9.0,
+            9.8,
+            14.0,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.0,
+        0.0,
+        10.0
+      ],
+      "to": [
+        11.0,
+        1.2,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabo",
+          "uv": [
+            5.0,
+            14.8,
+            12.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cabo",
+          "uv": [
+            4.0,
+            14.8,
+            11.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#cabo",
+          "uv": [
+            4.8,
+            14.8,
+            6.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cabo",
+          "uv": [
+            10.0,
+            14.8,
+            11.2,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cabo",
+          "uv": [
+            4.0,
+            10.0,
+            11.0,
+            11.2
+          ]
+        },
+        "down": {
+          "texture": "#cabo",
+          "uv": [
+            4.0,
+            4.8,
+            11.0,
+            6.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0.0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        12.0,
+        0.0,
+        12.0
+      ],
+      "to": [
+        13.2,
+        1.2,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabo",
+          "uv": [
+            2.8,
+            14.8,
+            4.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cabo",
+          "uv": [
+            12.0,
+            14.8,
+            13.2,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#cabo",
+          "uv": [
+            1.0,
+            14.8,
+            4.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cabo",
+          "uv": [
+            12.0,
+            14.8,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cabo",
+          "uv": [
+            12.0,
+            12.0,
+            13.2,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#cabo",
+          "uv": [
+            12.0,
+            1.0,
+            13.2,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
+}

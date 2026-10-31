@@ -1,0 +1,244 @@
+# A FRENTE 3O (31/10/2026, a decoração parte 3, a onda 3: a indústria e a energia por fora, a mina, o transformador de poste, a cerca e a
+# porteira): a 1ª rodada (o rombo e a mina passaram para o d3-3o_c e o d3-3o_d: com eles, os 20 minutos esgotavam), num mundo NOVO (teste_d3_3o), a semente 20261003. A vitrine no ar (uma fileira por bloco novo, cada forma e
+# variante); depois cada coisa pela busca do jogo a partir da ORIGEM FIXA na metrópole das rodadas (-2720, -4573; o /dd obras3o origem), a
+# mesma do Obras3ONasBuscasTest; a câmera de 3/4 a 4 a 6 blocos, o objeto inteiro no quadro; a cerca e a porteira de perto e de longe. Na
+# chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As buscas longas (a mina grande, a ~24.000) pedem o
+# sincronizar longo. As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3o 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o vitrine
+sincronizar 2000
+esperar 120
+comando dd obras3o vitrine ver 0
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_bobina
+comando dd obras3o vitrine ver 1
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_bomba
+comando dd obras3o vitrine ver 2
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_contentor
+comando dd obras3o vitrine ver 3
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_bombona
+comando dd obras3o vitrine ver 4
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_carretel
+comando dd obras3o vitrine ver 5
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_cadeira
+comando dd obras3o vitrine ver 6
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_placas
+comando dd obras3o vitrine ver 7
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_placas_estados
+comando dd obras3o vitrine ver 8
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_moitao
+comando dd obras3o vitrine ver 9
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_tampa
+comando dd obras3o vitrine ver 10
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_toco
+comando dd obras3o vitrine ver 11
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_seccionadora
+comando dd obras3o vitrine ver 12
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_transformador
+comando dd obras3o vitrine ver 13
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_peneira
+comando dd obras3o vitrine ver 14
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_telas
+comando dd obras3o vitrine ver 15
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_pneu_de_pe
+comando dd obras3o vitrine ver 16
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_pneu_deitado
+comando dd obras3o vitrine ver 17
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_mourao
+comando dd obras3o vitrine ver 18
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_porteira
+comando dd obras3o vitrine ver 19
+sincronizar 2000
+esperar 50
+foto d3o_vitrine_latao
+# ------------------------------------------------------------------------------------------ a origem fixa das buscas
+comando dd obras3o origem -2720 -4573
+# ------------------------------------------------------------------------------------------ a rede: o transformador de poste (perto de uma vila)
+comando dd obras3o ir transformador 0 lado 5 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador
+comando dd obras3o ir transformador_estourado 0 lado 5 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_estourado
+comando dd obras3o ir transformador_caido 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_caido
+comando dd obras3o ir transformador_saqueado 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_transformador_saqueado
+comando dd obras3o ir transformador_pendurado 0 lado 5 1
+sincronizar 12000
+esperar 500
+foto d3o_transformador_pendurado
+# ------------------------------------------------------------------------------------------ a cerca e a porteira (de perto e de longe)
+comando dd obras3o ir cerca 0 diagonal 5 1
+sincronizar 12000
+esperar 500
+foto d3o_cerca_perto
+comando dd obras3o ir cerca 0 lado 26 10
+sincronizar 6000
+esperar 200
+foto d3o_cerca_longe
+comando dd obras3o ir cerca_arrebentada 0 diagonal 5 1
+sincronizar 12000
+esperar 500
+foto d3o_cerca_arrebentada
+comando dd obras3o ir cerca_caida 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_cerca_caida
+comando dd obras3o ir cerca_so_mouroes 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_cerca_so_mouroes
+comando dd obras3o ir porteira_fechada 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_fechada
+comando dd obras3o ir porteira_fechada 0 cima 0 22
+sincronizar 6000
+esperar 200
+foto d3o_porteira_estrada_de_terra
+comando dd obras3o ir porteira_aberta 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_aberta
+comando dd obras3o ir porteira_caida 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_caida
+comando dd obras3o ir porteira_so_batentes 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_so_batentes
+comando dd obras3o ir porteira_estrado 0 diagonal 6 2
+sincronizar 12000
+esperar 500
+foto d3o_porteira_estrado
+# ------------------------------------------------------------------------------------------ as subestações das cidades
+comando dd obras3o ir seccionadora_da_cidade 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_seccionadora_da_cidade
+# ------------------------------------------------------------------------------------------ a indústria (o distrito mais perto com cada coisa)
+comando dd obras3o ir seccionadora 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_seccionadora
+comando dd obras3o ir seccionadora_no_portico 0 diagonal 5 3
+sincronizar 12000
+esperar 500
+foto d3o_seccionadora_no_portico
+comando dd obras3o ir bobina 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_bobina
+comando dd obras3o ir bobina 1 diagonal 5 2
+sincronizar 12000
+esperar 300
+foto d3o_bobina_2
+comando dd obras3o ir moitao 0 diagonal 4 0
+sincronizar 12000
+esperar 500
+foto d3o_moitao
+comando dd obras3o ir bobina_pendurada 0 diagonal 4 -1
+sincronizar 12000
+esperar 500
+foto d3o_bobina_pendurada
+comando dd obras3o ir bomba 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_bomba
+comando dd obras3o ir recipientes 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_recipientes
+comando dd obras3o ir carretel 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_carretel
+comando dd obras3o ir carretel_mesa 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d3o_carretel_mesa
+comando dd obras3o ir placa_epi 0 frente 4 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_epi
+comando dd obras3o ir placa_seta 0 frente 4 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_seta
+comando dd obras3o ir placa_mao 0 frente 4 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_mao
+comando dd obras3o ir placa_raio 0 frente 4 0
+sincronizar 12000
+esperar 500
+foto d3o_placa_raio
+comando dd obras3o ir saque_do_cobre 0 diagonal 5 3
+sincronizar 12000
+esperar 500
+foto d3o_saque_do_cobre
+comando dd obras3o ir saque_do_cobre 0 cima 0 14
+sincronizar 6000
+esperar 200
+foto d3o_saque_do_cobre_cima
+comando dd obras3o ir saque_patio_inteiro 0 diagonal 8 5
+sincronizar 12000
+esperar 500
+foto d3o_saque_patio_inteiro
+distancia 12
+sair
