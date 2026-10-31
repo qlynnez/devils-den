@@ -122,7 +122,22 @@ public enum Peca {
 	 * cornetas, as 3, o cogumelo).
 	 */
 	DESCIDA_CANO, DESCIDA_TAPETE, DESCIDA_SO_TAPETE, DESCIDA_GUARDA_CORPO, DESCIDA_FURO_ABERTO, DESCIDA_GUARDA_CORPO_TORTO, DESCIDA_TOPO,
-	DESCIDA_DEITADO, TABUAS_NO_FURO, SIRENE_QUATRO, SIRENE_TRES, SIRENE_COGUMELO;
+	DESCIDA_DEITADO, TABUAS_NO_FURO, SIRENE_QUATRO, SIRENE_TRES, SIRENE_COGUMELO,
+	// ---------------------------------------------------------- a decoração parte 3, a onda 3, a frente 3R (31/10/2026)
+	/**
+	 * O ANDAIME da fachada do esqueleto (Andaimes; o rumo é a frente do andaime, para a rua; o tubo de pé e a prancha saem da posição na
+	 * Construcao): o quadro sem a tela, com a tela inteira, com as tiras penduradas e furada; no chão, os tubos, as pranchas e a tela embolada.
+	 */
+	ANDAIME, ANDAIME_TELA, ANDAIME_TIRAS, ANDAIME_FURADA, ANDAIME_TUBOS_NO_CHAO, ANDAIME_PRANCHAS_NO_CHAO, ANDAIME_TELA_EMBOLADA,
+	/** O TAPUME de obra na frente do muro (Andaimes; o rumo é a face de fora): o de baixo e o de cima. */
+	TAPUME, TAPUME_CIMA,
+	/**
+	 * O CORETO da praça e do parque (Coretos): a coluna de ferro pintada, o capitel (o alto da coluna), o toco da coluna quebrada e o piso
+	 * de ladrilho ou de pedra portuguesa da plataforma.
+	 */
+	CORETO_COLUNA, CORETO_CAPITEL, CORETO_TOCO, CORETO_PISO,
+	/** A BORRACHARIA de beira de estrada (Borracharias): o pneu-placa no alto do poste de madeira, o poste dele e o pneu-placa caído no chão. */
+	PNEU_PLACA, POSTE_DA_PLACA, PNEU_PLACA_CAIDO, POSTE_DA_PLACA_DEITADO;
 
 	/** É uma das lonas da feira? */
 	public boolean lona() {

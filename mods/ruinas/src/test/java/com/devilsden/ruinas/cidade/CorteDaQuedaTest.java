@@ -1407,9 +1407,10 @@ class CorteDaQuedaTest {
 		List<Povoado> cidades = HashDeAntes.cidades(r);
 		// o mundo do hash é o sem a parte 3, e sem a 2R também (o Rodovias.volume dele já a desliga); o projetar direto, na regra de antes. A
 		// 2R (◆, 30/10/2026), um a um: com ela, só o quartel e a delegacia mudam
-		List<Volume> desenhos = RegraDa2R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades));
+		// e na regra de antes da 3R (31/10/2026: o andaime, o tapume e o coreto mudam o projetar direto de propósito; o Frente3RTest)
+		List<Volume> desenhos = RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades)));
 		assertEquals(QuedaNaMetropoleTest.HASH_DOS_DESENHOS, HashDeAntes.hash(desenhos), "os 300 desenhos mudaram");
-		List<Volume> com2R = HashDeAntes.desenhos(r, cidades);
+		List<Volume> com2R = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades));
 		// pelo Rodovias.volume (o caminho do jogo, que procura a queda): os mesmos prédios, o mesmo hash
 		List<Volume> peloRodovias = new ArrayList<>();
 		List<Predio> mesmos = new ArrayList<>();

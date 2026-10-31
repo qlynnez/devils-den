@@ -181,6 +181,8 @@ public enum Ambiente {
 			Map.entry("DELEGACIA", DELEGACIA), Map.entry("BOMBEIROS", BOMBEIROS), Map.entry("PRESIDIO", CELA),
 			// o comércio (16/10/2026): a agência do banco, a oficina mecânica e a feira a céu aberto
 			Map.entry("BANCO", AGENCIA), Map.entry("OFICINA", MECANICA), Map.entry("FEIRA", FEIRA),
+			// a borracharia de beira de estrada (a 3R, 31/10/2026): a OFICINA do posto (as bancadas, os pneus, o compressor)
+			Map.entry("BORRACHARIA", OFICINA),
 			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
 			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),
 			// a parte 3 (a 1D): o hangar ganha a oficina na parede (o ambiente HANGAR)

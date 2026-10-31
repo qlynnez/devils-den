@@ -89,7 +89,57 @@ public final class PontosDeColeta {
 
 	/** A lixeira de casa ou a caçamba do comércio. */
 	public enum Tipo {
-		LIXEIRA, CACAMBA
+		LIXEIRA, CACAMBA,
+		/**
+		 * A CAÇAMBA DE ENTULHO estacionária de aço (a decoração parte 3, a onda 3, a frente 3R, 31/10/2026; LA 4): 3 × 2 blocos na frente do
+		 * esqueleto e do muro, na pista junto do meio-fio ou na calçada. O ponto é a célula da parte 0 (a da frente, a da esquerda de quem olha a
+		 * frente); as outras pelo celulas(ponto); o modelo é a cor (0 a 4) e o estado o da caçamba (BlocosDaRua3R.CACAMBA_CHEIA a FURADA). O foco
+		 * do LixoNasRuas em volta é da decoração (a 3I).
+		 */
+		ENTULHO
+	}
+
+	/** O sal da caçamba de entulho (a 3R; os canais 2450 a 2459). */
+	public static final long SAL_DA_CACAMBA_DE_ENTULHO = 0xCAC4_E417_0003_2450L;
+	/**
+	 * As chances de tentar a caçamba de entulho (⚑ a ficha: 25% dos esqueletos e 8% dos muros, no máximo uma por lado de quarteirão; a
+	 * caçamba de 3 × 2 cabe em ~40% das tentativas, o Frente3RTest mede o que fica).
+	 */
+	public static final double ENTULHO_NO_ESQUELETO = 0.55, ENTULHO_NO_MURO = 0.18;
+
+	static double dadoDoEntulho(long semente, long k, long canal) {
+		long h = Povoados.mistura(semente ^ SAL_DA_CACAMBA_DE_ENTULHO ^ Povoados.mistura(k * 0x9E3779B97F4A7C15L ^ canal * 0xC2B2AE3D27D4EB4FL));
+		return (h >>> 11) * 0x1.0p-53;
+	}
+
+	/** O passo do eixo x do desenho (a coluna) e o do z (a fileira de trás) para a frente 'rumo' (o desenho olha para o norte; o rumo gira). */
+	static int[][] eixos(int rumo) {
+		return switch (rumo & 3) {
+			case 1 -> new int[][] {{0, 1}, {-1, 0}};
+			case 2 -> new int[][] {{-1, 0}, {0, -1}};
+			case 3 -> new int[][] {{0, -1}, {1, 0}};
+			default -> new int[][] {{1, 0}, {0, 1}};
+		};
+	}
+
+	/**
+	 * As células da caçamba de entulho: {x, z, parte} das 6 (a parte 0 a 2 a fileira da frente, da esquerda para a direita de quem olha a
+	 * frente; 3 a 5 a de trás) e, na tombada, as do entulho espalhado na frente ({x, z, -1}).
+	 */
+	public static List<int[]> celulas(Ponto p) {
+		int[][] e = eixos(p.rumo());
+		List<int[]> l = new ArrayList<>();
+		for (int parte = 0; parte < 6; parte++) {
+			int col = parte % 3;
+			int fil = parte / 3;
+			l.add(new int[] {p.x() + col * e[0][0] + fil * e[1][0], p.z() + col * e[0][1] + fil * e[1][1], parte});
+		}
+		if (p.tipo() == Tipo.ENTULHO && p.estado() == 3) {
+			for (int col = 0; col < 3; col++) {
+				l.add(new int[] {p.x() + col * e[0][0] - e[1][0], p.z() + col * e[0][1] - e[1][1], -1});
+			}
+		}
+		return l;
 	}
 
 	/**
@@ -240,6 +290,8 @@ public final class PontosDeColeta {
 		private final Map<Long, List<Trecho>> trilhosDoChunk = new HashMap<>();
 		private final List<Ponto> pontos = new ArrayList<>();
 		private final Set<Long> ladosComCacamba = new HashSet<>();
+		/** Os lados de quarteirão com a caçamba de entulho (a 3R: no máximo uma por lado). */
+		private final Set<Long> ladosComEntulho = new HashSet<>();
 
 		Planejador(Rodovias rodovias, Povoado cidade) {
 			this.rodovias = rodovias;
@@ -298,6 +350,16 @@ public final class PontosDeColeta {
 				double c = chanceDaCacamba(p.tipo());
 				if (c > 0 && dado(p.semente(), 0, C_CACAMBA) < c) {
 					this.cacamba(p);
+				}
+			}
+			// a CAÇAMBA DE ENTULHO (a 3R, 31/10/2026): na frente do esqueleto e do muro, com o sal próprio, depois de todos os pontos de antes
+			// (eles ficam os de antes; ela foge deles)
+			if (RegraDa3R.ativa()) {
+				for (Predio p : this.predios) {
+					double c = p.tipo() == Predio.Tipo.ESQUELETO ? ENTULHO_NO_ESQUELETO : p.tipo() == Predio.Tipo.MURO ? ENTULHO_NO_MURO : 0;
+					if (c > 0 && dadoDoEntulho(p.semente(), 0, 2450) < c) {
+						this.entulho(p);
+					}
 				}
 			}
 			Map<Long, List<Ponto>> porChunk = new HashMap<>();
@@ -534,6 +596,108 @@ public final class PontosDeColeta {
 			int modelo = um < 0.45 ? 0 : um < 0.80 ? 1 : 2;
 			this.pontos.add(new Ponto(c[0], c[1], y, Tipo.LIXEIRA, modelo, estadoDaLixeira(forma, ferrugem, cheia), rumo(f[2], f[3]), false));
 			return true;
+		}
+
+		/**
+		 * A caçamba de entulho do esqueleto ou do muro (a 3R): 3 ao longo da rua (perto do meio da frente) e 2 de fundo, na pista junto do meio-fio
+		 * (60%) ou na calçada; as 6 células na faixa certa, livres, no mesmo y; a frente para o meio da rua. A cor (amarela 35, laranja 25, azul
+		 * 20, verde 15, vermelha 5) e o estado (cheia 32, pela metade 26, vazia 16, tombada 12, só na pista, furada 14).
+		 */
+		private void entulho(Predio p) {
+			Object[] achada = this.ruaDaFachada(p);
+			if (achada == null) {
+				return;
+			}
+			Trecho t = (Trecho) achada[0];
+			Posicao pos = (Posicao) achada[1];
+			int[] f = (int[]) achada[2];
+			long lado = t.semente() * 2 + (pos.lado() >= 0 ? 1 : 0);
+			if (this.ladosComEntulho.contains(lado)) {
+				return;
+			}
+			long s = p.semente();
+			boolean naPista = dadoDoEntulho(s, 1, 2451) < 0.6;
+			boolean emX = f[2] == 0;
+			int meio = (emX ? f[0] : f[1]) + (int) (dadoDoEntulho(s, 2, 2451) * 5) - 2;
+			int lo = emX ? p.x0() : p.z0();
+			int hi = emX ? p.x1() : p.z1();
+			if (meio - 1 < lo || meio + 1 > hi) {
+				return;
+			}
+			// as 3 linhas que saem da fachada: as 2 células da calçada ou as 2 primeiras da pista de cada uma (de dentro para fora)
+			List<int[]> perto = new ArrayList<>();
+			List<int[]> longe = new ArrayList<>();
+			for (int d = -1; d <= 1; d++) {
+				int fx = emX ? meio + d : f[0];
+				int fz = emX ? f[1] : meio + d;
+				List<int[]> l = this.linha(t, fx, fz, f[2], f[3], 2);
+				List<int[]> daqui = new ArrayList<>();
+				for (int[] k : l) {
+					if (k[2] == (naPista ? 1 : 0)) {
+						daqui.add(k);
+					}
+				}
+				if (daqui.size() < 2) {
+					return;
+				}
+				perto.add(daqui.get(daqui.size() - 2));
+				longe.add(daqui.get(daqui.size() - 1));
+				if (naPista) {
+					perto.set(perto.size() - 1, daqui.get(0));
+					longe.set(longe.size() - 1, daqui.get(1));
+				}
+			}
+			int y = Integer.MIN_VALUE;
+			for (List<int[]> fileira : List.of(perto, longe)) {
+				for (int[] k : fileira) {
+					if (!this.livre(t, k[0], k[1], naPista)) {
+						return;
+					}
+					int yk = this.y(t, k[0], k[1], naPista);
+					if (yk == Integer.MIN_VALUE || y != Integer.MIN_VALUE && yk != y) {
+						return;
+					}
+					y = yk;
+				}
+			}
+			// a frente para o meio da rua (o rumo da normal da fachada); a parte 0 é a da fileira de fora, na ponta do eixo x do desenho
+			int rumo = rumo(f[2], f[3]);
+			int[][] e = eixos(rumo);
+			int[] ancora = null;
+			int melhor = Integer.MAX_VALUE;
+			for (int[] k : longe) {
+				int proj = k[0] * e[0][0] + k[1] * e[0][1];
+				if (proj < melhor) {
+					melhor = proj;
+					ancora = k;
+				}
+			}
+			double uc = dadoDoEntulho(s, 3, 2452);
+			int cor = uc < 0.35 ? 0 : uc < 0.60 ? 1 : uc < 0.80 ? 2 : uc < 0.95 ? 3 : 4;
+			double ue = dadoDoEntulho(s, 4, 2453);
+			int estado = ue < 0.32 ? 0 : ue < 0.58 ? 1 : ue < 0.74 ? 2 : ue < 0.86 && naPista ? 3 : 4;
+			Ponto ponto = new Ponto(ancora[0], ancora[1], y, Tipo.ENTULHO, cor, estado, rumo, naPista);
+			// as células de verdade (pelo desenho girado) têm de ser as 6 conferidas; na tombada, o entulho espalhado na pista e livre
+			Set<Long> conferidas = new HashSet<>();
+			for (List<int[]> fileira : List.of(perto, longe)) {
+				for (int[] k : fileira) {
+					conferidas.add(chave(k[0], k[1]));
+				}
+			}
+			for (int[] c : celulas(ponto)) {
+				if (c[2] >= 0 && !conferidas.contains(chave(c[0], c[1]))) {
+					return;
+				}
+				if (c[2] < 0) {
+					Leito le = this.leito(c[0], c[1]);
+					if (le == null || le.rua().semente() != t.semente() || le.faixa() != Leito.Faixa.PISTA) {
+						ponto = new Ponto(ancora[0], ancora[1], y, Tipo.ENTULHO, cor, 4, rumo, naPista);
+						break;
+					}
+				}
+			}
+			this.pontos.add(ponto);
+			this.ladosComEntulho.add(lado);
 		}
 
 		/** A caçamba do prédio de comércio: ao lado da entrada, na calçada, na pista encostada ou rolada no meio da rua. */

@@ -204,5 +204,17 @@
   "block.devilsden_ruinas.pneu_gigante": "Giant Tire",
   "block.devilsden_ruinas.mourao": "Fence Post",
   "block.devilsden_ruinas.porteira": "Farm Gate",
-  "block.devilsden_ruinas.latao_de_leite": "Milk Can"
+  "block.devilsden_ruinas.latao_de_leite": "Milk Can",
+  "block.devilsden_ruinas.cartaz_colado": "Pasted Poster",
+  "block.devilsden_ruinas.cartaz_no_poste": "Poster on Pole",
+  "block.devilsden_ruinas.tapume": "Construction Hoarding",
+  "block.devilsden_ruinas.andaime": "Scaffolding",
+  "block.devilsden_ruinas.andaime_caido": "Fallen Scaffolding",
+  "block.devilsden_ruinas.cacamba_de_entulho": "Rubble Skip",
+  "block.devilsden_ruinas.coluna_do_coreto": "Bandstand Column",
+  "block.devilsden_ruinas.pneu_placa": "White Tire Sign",
+  "block.devilsden_ruinas.defensa_metalica": "Guardrail",
+  "block.devilsden_ruinas.cruz_de_beira_de_estrada": "Roadside Cross",
+  "block.devilsden_ruinas.guarita_de_taxi": "Taxi Booth",
+  "block.devilsden_ruinas.vaga_pintada": "Painted Parking Bay"
 }

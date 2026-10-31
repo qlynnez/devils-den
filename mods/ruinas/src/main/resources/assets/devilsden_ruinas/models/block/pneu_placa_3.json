@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "flanco": "devilsden_ruinas:block/r3_pneu_flanco_branco",
+  "banda": "devilsden_ruinas:block/r3_pneu_banda_branca",
+  "poste": "devilsden_ruinas:block/poste_de_madeira",
+  "prego": "devilsden_ruinas:block/r3_poste_c",
+  "particle": "devilsden_ruinas:block/poste_de_madeira"
+ },
+ "elements": [
+  {
+   "from": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    10.0,
+    4.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#poste"
+    },
+    "south": {
+     "texture": "#poste"
+    },
+    "east": {
+     "texture": "#poste"
+    },
+    "west": {
+     "texture": "#poste"
+    },
+    "up": {
+     "texture": "#poste"
+    },
+    "down": {
+     "texture": "#poste"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "papel": "devilsden_ruinas:block/r3_cartaz_6_rasgado",
+  "particle": "devilsden_ruinas:block/r3_cartaz_6"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    15.9
+   ],
+   "to": [
+    16.0,
+    16.0,
+    15.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#papel",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

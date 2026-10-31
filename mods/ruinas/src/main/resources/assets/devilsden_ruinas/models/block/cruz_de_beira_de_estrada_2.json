@@ -1,0 +1,145 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "branca": "devilsden_ruinas:block/r3_cruz_branca",
+  "cano": "devilsden_ruinas:block/r3_cruz_cano",
+  "crua": "devilsden_ruinas:block/r3_cruz_crua",
+  "pedras": "devilsden_ruinas:block/r3_pedras",
+  "flores": "devilsden_ruinas:block/r3_flores",
+  "capelinha": "devilsden_ruinas:block/r3_capelinha",
+  "frente": "devilsden_ruinas:block/r3_capelinha_frente",
+  "semvidro": "devilsden_ruinas:block/r3_capelinha_sem_vidro",
+  "telhado": "devilsden_ruinas:block/r3_telhadinho",
+  "particle": "devilsden_ruinas:block/r3_cruz_crua"
+ },
+ "elements": [
+  {
+   "from": [
+    4.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    12.0,
+    2.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pedras"
+    },
+    "south": {
+     "texture": "#pedras"
+    },
+    "east": {
+     "texture": "#pedras"
+    },
+    "west": {
+     "texture": "#pedras"
+    },
+    "up": {
+     "texture": "#pedras"
+    },
+    "down": {
+     "texture": "#pedras"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    2.0,
+    5.5
+   ],
+   "to": [
+    10.5,
+    3.0,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pedras"
+    },
+    "south": {
+     "texture": "#pedras"
+    },
+    "east": {
+     "texture": "#pedras"
+    },
+    "west": {
+     "texture": "#pedras"
+    },
+    "up": {
+     "texture": "#pedras"
+    },
+    "down": {
+     "texture": "#pedras"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    2.0,
+    7.0
+   ],
+   "to": [
+    9.0,
+    16.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#crua"
+    },
+    "south": {
+     "texture": "#crua"
+    },
+    "east": {
+     "texture": "#crua"
+    },
+    "west": {
+     "texture": "#crua"
+    },
+    "up": {
+     "texture": "#crua"
+    },
+    "down": {
+     "texture": "#crua"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    11.0,
+    7.0
+   ],
+   "to": [
+    13.0,
+    13.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#crua"
+    },
+    "south": {
+     "texture": "#crua"
+    },
+    "east": {
+     "texture": "#crua"
+    },
+    "west": {
+     "texture": "#crua"
+    },
+    "up": {
+     "texture": "#crua"
+    },
+    "down": {
+     "texture": "#crua"
+    }
+   }
+  }
+ ]
+}

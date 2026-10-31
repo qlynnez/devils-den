@@ -1,0 +1,232 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chapa": "devilsden_ruinas:block/r3_cacamba_chapa",
+  "furada": "devilsden_ruinas:block/r3_cacamba_furada",
+  "dentro": "devilsden_ruinas:block/r3_cacamba_dentro",
+  "entulho": "devilsden_ruinas:block/r3_cacamba_entulho",
+  "alca": "devilsden_ruinas:block/r3_cacamba_alca",
+  "particle": "devilsden_ruinas:block/r3_cacamba_chapa"
+ },
+ "elements": [
+  {
+   "from": [
+    6.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    16,
+    2.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dentro"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#dentro"
+    },
+    "west": {
+     "texture": "#dentro"
+    },
+    "up": {
+     "texture": "#dentro"
+    },
+    "down": {
+     "texture": "#dentro"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    16,
+    10.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#chapa",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    10.0,
+    0.5
+   ],
+   "to": [
+    16,
+    20.0,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#chapa",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    6.0,
+    21.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#chapa",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#chapa",
+     "tintindex": 0
+    }
+   },
+   "rotation": {
+    "origin": [
+     6.0,
+     0.0,
+     9.0
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    2.0,
+    15.0,
+    0
+   ],
+   "to": [
+    4.0,
+    18.0,
+    0.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#alca"
+    },
+    "south": {
+     "texture": "#alca"
+    },
+    "east": {
+     "texture": "#alca"
+    },
+    "west": {
+     "texture": "#alca"
+    },
+    "up": {
+     "texture": "#alca"
+    },
+    "down": {
+     "texture": "#alca"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    2.0,
+    3.0
+   ],
+   "to": [
+    16,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#entulho"
+    },
+    "south": {
+     "texture": "#entulho"
+    },
+    "east": {
+     "texture": "#entulho"
+    },
+    "west": {
+     "texture": "#entulho"
+    },
+    "up": {
+     "texture": "#entulho"
+    },
+    "down": {
+     "texture": "#entulho"
+    }
+   }
+  }
+ ]
+}

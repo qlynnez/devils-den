@@ -192,7 +192,7 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **B** `fita_zebrada` — a fita de isolamento e a interdição do desabamento · **3R** · [EM 5]
+- [x] **B** `fita_zebrada` — a fita de isolamento e a interdição do desabamento · **3R** · [EM 5]
   Onde: os bloqueios, a porta da delegacia, o prédio caído · ocasional a rara. Variações: esticada; frouxa; partida, pendurada de um lado;
   caída no asfalto; enrolada no poste; desbotada; o X de duas fitas na porta da delegacia; a interdição com a picape, só com os cavaletes ou
   só a fita caída. Pede a base 7 (o segundo material e as pontas fora dos postes, onda 2); o plano `Bloqueios` escolhe os pares.
@@ -1085,7 +1085,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   lajota, o caco, a terra...); os 4 desenhos e as 3 cores do ladrilho; as ondas e o geométrico da pedra portuguesa; inteiro, com peças
   faltando, rachado, remendado; o degrau entre os lotes; a pedra portuguesa na praça da vila (30%) e nos cantos da rotatória (30%). A
   `Estrada` e o `Leito` sabem o lote de cada trecho (a leitura do `PontosDeColeta`); a sapata dos postes continua de concreto.
-- [ ] **B** `cartaz_colado` — o lambe-lambe nos muros, nos postes e nos tapumes · **3R** · [RU 35]
+- [x] **B** `cartaz_colado` — o lambe-lambe nos muros, nos postes e nos tapumes · **3R** · [RU 35]
   Onde: os muros, as fachadas cegas, os postes, as escadas do metrô; dentro, a espera do posto, o corredor e o consultório (do
   `cartaz_de_saude`, fundido: a 4S põe no CIMA) · ocasional. Variações: o grupo de 3 a 8; o solitário; rasgado até a altura da mão; as
   camadas; desbotado; enrugado; no poste (o anel); no tapume; no vidro do abrigo; os 6 pictogramas de saúde. Só imagem: o jogo de imagens do
@@ -1102,7 +1102,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Cena
 
-- [ ] **B** `barricada_dos_moradores` — a rua fechada com o que havia · **3R** (+3C, +3I) · [LA 40]
+- [x] **B** `barricada_dos_moradores` — a rua fechada com o que havia · **3R** (+3C, +3I) · [LA 40]
   Onde: uma rua de vila · raríssima. Variações: a dos carros; a dos móveis; a dos pneus e dos tambores; rompida (um carro empurrado, os móveis
   espalhados na pista); dupla (duas linhas a 6 blocos). Um tipo novo na conta dos `Bloqueios` (as reservas para a Frota); os carros pelo
   `NoBloqueio`; os móveis grandes na pista pela decoração (a base 3).
@@ -1426,7 +1426,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Estrutura nova
 
-- [ ] **B** `andaime_com_tela` — o andaime com a tela verde rasgada · **3R** · [LA 5] ◆
+- [x] **B** `andaime_com_tela` — o andaime com a tela verde rasgada · **3R** · [LA 5] ◆
   Onde: a fachada do esqueleto, a reforma · ocasional. Variações: inteiro com a tela; a tela só em cima, as tiras penduradas; sem a tela;
   desabado em parte (os tubos tortos, as pranchas no chão, a tela embolada); só os dois primeiros níveis; a tela verde, azul ou laranja. No
   fim do desenho do ESQUELETO, com o sorteio próprio (o molde dos pallets do mercado: a prova do limite).
@@ -1445,7 +1445,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: a obra, a calçada da reforma; a loja de material, a garagem, o quintal (dos `sacos_de_cimento`, fundidos) · comum na obra.
   Variações: as cinco formas; a pilha pela metade; em cima do pallet emprestado; o saco desfeito (só a pedra com a forma dele); a pilha de 4 ou
   de 2 sacos; rasgada; tombada em leque. Desenha o saco empedrado que os `miudos_dos_silos` usam.
-- [ ] **B** `cacamba_de_entulho` — a caçamba estacionária de aço · **3R** · [LA 4]
+- [x] **B** `cacamba_de_entulho` — a caçamba estacionária de aço · **3R** · [LA 4]
   Onde: a frente do esqueleto e do muro, o lote vazio · ocasional. Variações: cheia até a boca (o entulho e o lixo por cima); pela metade;
   vazia, o fundo enferrujado; tombada com o entulho espalhado na rua; furada e amassada; as cores. O ponto novo no `PontosDeColeta` (o mesmo
   contrato `perto`); o bloco de 3 × 2; o foco do `LixoNasRuas` em volta.
@@ -1467,7 +1467,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Estrutura nova
 
-- [ ] **B** `coreto` — o coreto da praça · **3R** (+3D) · [RU 38]
+- [x] **B** `coreto` — o coreto da praça · **3R** (+3D) · [RU 38]
   Onde: o centro da praça da vila, o parque · ocasional. Variações: inteiro (a telha com falhas); sem o telhado (o telhado caído dentro); o
   telhado meio desabado; faltando 2 ou 3 colunas; a grade arrancada; a escada quebrada; as estantes de pé e tombadas; o de telha e o de chapa.
   O `Arquiteto.praca` e o desenho do PARQUE; a vocação da vila (o kit, onda 1).
@@ -1512,7 +1512,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Estrutura nova
 
-- [ ] **B** `borracharia_de_estrada` — a borracharia com o pneu branco no poste · **3R** · [LA 16]
+- [x] **B** `borracharia_de_estrada` — a borracharia com o pneu branco no poste · **3R** · [LA 16]
   Onde: a beira das rodovias · ocasional. Variações: de tábua; de chapa; de tijolo à vista; desabada (o telhado no chão, o pneu-placa caído);
   com a carcaça de um carro no pátio; só o pneu-placa e o chão de terra. Um lugar novo na `PlantaDaRodovia` (o molde do posto); o tipo novo
   no fim do `Predio.Tipo` e a linha no `Ambiente.POR_NOME` (a OFICINA de hoje) no mesmo commit (a reserva da onda 3); o pneu-placa é o pneu
@@ -1528,11 +1528,11 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Bloco novo
 
-- [ ] **B** `defensa_metalica` — o guard-rail · **3R** (+3C) · [LA 17]
+- [x] **B** `defensa_metalica` — o guard-rail · **3R** (+3C) · [LA 17]
   Onde: as pontes, os aterros altos, as curvas · comum na estrutura. Variações: inteira; amassada para fora (a cena nova do carro batido
   nela, pelo Carros no molde do `NoPoste`); arrancada (2 a 6 faltando, um pedaço pendurado na encosta); a lâmina no chão, os postes de pé; os
   postes tortos; a ferrugem forte. O painel que emenda; a `Estrada` (nenhum bloco da pista muda).
-- [ ] **B** `cruz_de_beira_de_estrada` — a cruz com as flores e a capelinha · **3R** · [LA 19]
+- [x] **B** `cruz_de_beira_de_estrada` — a cruz com as flores e a capelinha · **3R** · [LA 19]
   Onde: o acostamento · rara. Variações: uma cruz; duas ou três; caída, as flores espalhadas; sem tinta; a capelinha inteira; sem o vidro, a
   cera escorrida. Sem nome nem data. A peça do acostamento na `Sinalizacao`; lê a posição dos batidos (o `NoPoste`, só lido).
 - [ ] **C** `balanca_decimal` — a balança de ferro de pesar carga · **4D** · [LA 10]

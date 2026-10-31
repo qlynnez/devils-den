@@ -61,6 +61,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		// a decoração parte 3, a onda 2, a frente 2R (30/10/2026): a sirene, a banca, o abrigo, a estação dos compartilhados, a tampa de bueiro,
 		// a calçada de cada lote, o poste de descida, a catraca, a máquina de bilhetes, o guichê e o portão sanfonado
 		BlocosDaRua2R.iniciar();
+		// a decoração parte 3, a onda 3, a frente 3R (31/10/2026): o cartaz colado, o tapume, o andaime, a caçamba de entulho, o coreto, o
+		// pneu-placa da borracharia, a defensa metálica, a cruz de beira de estrada, a guarita e a vaga do ponto de táxi
+		BlocosDaRua3R.iniciar();
 		// a decoração parte 3, a onda 3, a frente 3O (31/10/2026): a indústria e a energia por fora (a bobina, a bomba, o contentor e a bombona, o
 		// carretel, a placa de segurança, a canaleta do saque), a seccionadora e o transformador de poste (no BlocosDaEnergia), a peneira e o pneu
 		// gigante (no BlocosDaMineradora) e a cerca da rodovia (o mourão, a porteira, o latão de leite)

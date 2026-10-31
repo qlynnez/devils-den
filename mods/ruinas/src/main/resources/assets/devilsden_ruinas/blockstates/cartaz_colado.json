@@ -1,0 +1,1624 @@
+{
+ "variants": {
+  "facing=north,forma=0,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_0"
+  },
+  "facing=east,forma=0,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_1"
+  },
+  "facing=east,forma=1,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_2"
+  },
+  "facing=east,forma=2,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_3"
+  },
+  "facing=east,forma=3,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_4"
+  },
+  "facing=east,forma=4,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_5"
+  },
+  "facing=east,forma=5,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=0": {
+   "model": "devilsden_ruinas:block/cartaz_colado_0_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_0"
+  },
+  "facing=east,forma=0,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_1"
+  },
+  "facing=east,forma=1,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_2"
+  },
+  "facing=east,forma=2,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_3"
+  },
+  "facing=east,forma=3,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_4"
+  },
+  "facing=east,forma=4,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_5"
+  },
+  "facing=east,forma=5,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=1": {
+   "model": "devilsden_ruinas:block/cartaz_colado_1_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_0"
+  },
+  "facing=east,forma=0,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_1"
+  },
+  "facing=east,forma=1,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_2"
+  },
+  "facing=east,forma=2,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_3"
+  },
+  "facing=east,forma=3,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_4"
+  },
+  "facing=east,forma=4,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_5"
+  },
+  "facing=east,forma=5,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=2": {
+   "model": "devilsden_ruinas:block/cartaz_colado_2_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_0"
+  },
+  "facing=east,forma=0,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_1"
+  },
+  "facing=east,forma=1,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_2"
+  },
+  "facing=east,forma=2,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_3"
+  },
+  "facing=east,forma=3,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_4"
+  },
+  "facing=east,forma=4,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_5"
+  },
+  "facing=east,forma=5,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=3": {
+   "model": "devilsden_ruinas:block/cartaz_colado_3_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_0"
+  },
+  "facing=east,forma=0,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_1"
+  },
+  "facing=east,forma=1,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_2"
+  },
+  "facing=east,forma=2,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_3"
+  },
+  "facing=east,forma=3,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_4"
+  },
+  "facing=east,forma=4,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_5"
+  },
+  "facing=east,forma=5,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=4": {
+   "model": "devilsden_ruinas:block/cartaz_colado_4_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_0"
+  },
+  "facing=east,forma=0,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_1"
+  },
+  "facing=east,forma=1,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_2"
+  },
+  "facing=east,forma=2,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_3"
+  },
+  "facing=east,forma=3,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_4"
+  },
+  "facing=east,forma=4,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_5"
+  },
+  "facing=east,forma=5,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=5": {
+   "model": "devilsden_ruinas:block/cartaz_colado_5_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_0"
+  },
+  "facing=east,forma=0,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_1"
+  },
+  "facing=east,forma=1,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_2"
+  },
+  "facing=east,forma=2,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_3"
+  },
+  "facing=east,forma=3,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_4"
+  },
+  "facing=east,forma=4,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_5"
+  },
+  "facing=east,forma=5,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=6": {
+   "model": "devilsden_ruinas:block/cartaz_colado_6_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_0"
+  },
+  "facing=east,forma=0,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_1"
+  },
+  "facing=east,forma=1,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_2"
+  },
+  "facing=east,forma=2,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_3"
+  },
+  "facing=east,forma=3,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_4"
+  },
+  "facing=east,forma=4,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_5"
+  },
+  "facing=east,forma=5,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=7": {
+   "model": "devilsden_ruinas:block/cartaz_colado_7_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_0"
+  },
+  "facing=east,forma=0,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_1"
+  },
+  "facing=east,forma=1,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_2"
+  },
+  "facing=east,forma=2,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_3"
+  },
+  "facing=east,forma=3,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_4"
+  },
+  "facing=east,forma=4,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_5"
+  },
+  "facing=east,forma=5,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=8": {
+   "model": "devilsden_ruinas:block/cartaz_colado_8_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_0"
+  },
+  "facing=east,forma=0,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_1"
+  },
+  "facing=east,forma=1,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_2"
+  },
+  "facing=east,forma=2,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_3"
+  },
+  "facing=east,forma=3,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_4"
+  },
+  "facing=east,forma=4,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_5"
+  },
+  "facing=east,forma=5,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=9": {
+   "model": "devilsden_ruinas:block/cartaz_colado_9_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_0"
+  },
+  "facing=east,forma=0,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_1"
+  },
+  "facing=east,forma=1,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_2"
+  },
+  "facing=east,forma=2,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_3"
+  },
+  "facing=east,forma=3,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_4"
+  },
+  "facing=east,forma=4,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_5"
+  },
+  "facing=east,forma=5,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=10": {
+   "model": "devilsden_ruinas:block/cartaz_colado_10_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_0"
+  },
+  "facing=east,forma=0,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_1"
+  },
+  "facing=east,forma=1,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_2"
+  },
+  "facing=east,forma=2,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_3"
+  },
+  "facing=east,forma=3,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_4"
+  },
+  "facing=east,forma=4,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_5"
+  },
+  "facing=east,forma=5,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=11": {
+   "model": "devilsden_ruinas:block/cartaz_colado_11_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_0"
+  },
+  "facing=east,forma=0,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_1"
+  },
+  "facing=east,forma=1,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_2"
+  },
+  "facing=east,forma=2,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_3"
+  },
+  "facing=east,forma=3,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_4"
+  },
+  "facing=east,forma=4,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_5"
+  },
+  "facing=east,forma=5,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=12": {
+   "model": "devilsden_ruinas:block/cartaz_colado_12_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_0"
+  },
+  "facing=east,forma=0,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_1"
+  },
+  "facing=east,forma=1,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_2"
+  },
+  "facing=east,forma=2,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_3"
+  },
+  "facing=east,forma=3,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_4"
+  },
+  "facing=east,forma=4,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_5"
+  },
+  "facing=east,forma=5,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=13": {
+   "model": "devilsden_ruinas:block/cartaz_colado_13_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_0"
+  },
+  "facing=east,forma=0,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_1"
+  },
+  "facing=east,forma=1,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_2"
+  },
+  "facing=east,forma=2,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_3"
+  },
+  "facing=east,forma=3,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_4"
+  },
+  "facing=east,forma=4,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_5"
+  },
+  "facing=east,forma=5,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=14": {
+   "model": "devilsden_ruinas:block/cartaz_colado_14_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_0"
+  },
+  "facing=east,forma=0,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_1"
+  },
+  "facing=east,forma=1,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_2"
+  },
+  "facing=east,forma=2,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_3"
+  },
+  "facing=east,forma=3,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_4"
+  },
+  "facing=east,forma=4,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_5"
+  },
+  "facing=east,forma=5,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=15": {
+   "model": "devilsden_ruinas:block/cartaz_colado_15_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_0"
+  },
+  "facing=east,forma=0,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_1"
+  },
+  "facing=east,forma=1,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_2"
+  },
+  "facing=east,forma=2,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_3"
+  },
+  "facing=east,forma=3,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_4"
+  },
+  "facing=east,forma=4,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_5"
+  },
+  "facing=east,forma=5,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=16": {
+   "model": "devilsden_ruinas:block/cartaz_colado_16_5",
+   "y": 270
+  },
+  "facing=north,forma=0,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_0"
+  },
+  "facing=east,forma=0,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_0",
+   "y": 90
+  },
+  "facing=south,forma=0,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_0",
+   "y": 180
+  },
+  "facing=west,forma=0,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_0",
+   "y": 270
+  },
+  "facing=north,forma=1,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_1"
+  },
+  "facing=east,forma=1,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_1",
+   "y": 90
+  },
+  "facing=south,forma=1,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_1",
+   "y": 180
+  },
+  "facing=west,forma=1,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_1",
+   "y": 270
+  },
+  "facing=north,forma=2,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_2"
+  },
+  "facing=east,forma=2,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_2",
+   "y": 90
+  },
+  "facing=south,forma=2,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_2",
+   "y": 180
+  },
+  "facing=west,forma=2,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_2",
+   "y": 270
+  },
+  "facing=north,forma=3,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_3"
+  },
+  "facing=east,forma=3,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_3",
+   "y": 90
+  },
+  "facing=south,forma=3,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_3",
+   "y": 180
+  },
+  "facing=west,forma=3,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_3",
+   "y": 270
+  },
+  "facing=north,forma=4,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_4"
+  },
+  "facing=east,forma=4,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_4",
+   "y": 90
+  },
+  "facing=south,forma=4,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_4",
+   "y": 180
+  },
+  "facing=west,forma=4,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_4",
+   "y": 270
+  },
+  "facing=north,forma=5,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_5"
+  },
+  "facing=east,forma=5,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_5",
+   "y": 90
+  },
+  "facing=south,forma=5,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_5",
+   "y": 180
+  },
+  "facing=west,forma=5,imagem=17": {
+   "model": "devilsden_ruinas:block/cartaz_colado_17_5",
+   "y": 270
+  }
+ }
+}

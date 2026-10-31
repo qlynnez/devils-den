@@ -188,6 +188,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// as lixeiras e as caçambas (a atualização de variação, a frente 1L; o commit de reserva, 16/10/2026): depois do mobiliário (lê as
 		// reservas da Sinalizacao sem mudá-la), antes das peças dos bloqueios
 		fez = ColetaNoChunk.construir(level, x0, z0, rodovias, trechos) || fez;
+		// a rua da 3R (a decoração parte 3, a frente 3R, 31/10/2026): a fita, a interdição, o ponto de táxi, o cartaz no poste, a cruz e a
+		// barricada, depois da coleta e das peças dos bloqueios (as fitas leem os cones no mundo); nada na regra de antes
+		fez = Rua3R.construir(level, x0, z0, rodovias) || fez;
 		// as peças dos bloqueios militares (16/10/2026: as entradas das metrópoles e os acessos das bases), no chão firme da coluna, com a
 		// rodovia pronta; os veículos deles são do mod Carros (NaBase)
 		fez = com.devilsden.ruinas.militar.ObrasDaBase.pecas(level, x0, z0, bases) || fez;
@@ -287,6 +290,12 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
 			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
+			// a defensa metálica da 3R (31/10/2026) no lugar da mureta, na coluna de fora da ponte da rodovia (Defensas; null na regra de antes)
+			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, true, d);
+			if (defensa != null) {
+				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+				return;
+			}
 			// a mureta da ponte: um bloco de altura, com falhas
 			double r = d.ruido(x, z, 2.0, 12);
 			if (r > 0.3) {
@@ -296,6 +305,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			calcada(level, pos, x, z, h, meioBloco, piso, d, c, calcadas);
 		} else {
 			colocar(level, pos.set(x, h, z), piso.acostamento);
+			// a defensa metálica da 3R (31/10/2026) em cima do acostamento do aterro alto e da curva fechada (Defensas; nenhum bloco da pista muda)
+			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, false, d);
+			if (defensa != null) {
+				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+			}
 		}
 	}
 

@@ -707,7 +707,8 @@ class InterioresTest {
 		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente (com os postos de hoje)
 		int[] n = {0};
 		// a 2R (30/10/2026) muda o quartel e a delegacia de propósito: a prova da parte 2 é na regra de antes dela
-		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> digitalDasReceitas(n));
+		// e a 3R (31/10/2026: o coreto muda a praça e o parque de propósito; o comA3RSoMudamAPracaEOParque)
+		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDasReceitas(n)));
 		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS, h, "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
 	}
@@ -715,14 +716,15 @@ class InterioresTest {
 	@Test
 	void comA2RSoMudamOQuartelEADelegacia() {
 		int[] n = {0};
-		long h = digitalDasReceitas(n);
+		// na regra de antes da 3R (o coreto: o comA3RSoMudamAPracaEOParque)
+		long h = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDasReceitas(n));
 		System.out.println("[InterioresTest] a digital das receitas com a 2R: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		// tipo a tipo: com a 2R e na regra de antes dela, só o quartel e a delegacia mudam
 		Map<Tipo, Long> hoje = new EnumMap<>(Tipo.class);
 		Map<Tipo, Long> antes = new EnumMap<>(Tipo.class);
 		for (Tipo tipo : TIPOS) {
-			hoje.put(tipo, digitalDoTipo(tipo));
-			antes.put(tipo, com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> digitalDoTipo(tipo)));
+			hoje.put(tipo, com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDoTipo(tipo)));
+			antes.put(tipo, com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDoTipo(tipo))));
 		}
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo tipo : TIPOS) {
@@ -733,6 +735,31 @@ class InterioresTest {
 		}
 		System.out.println("[InterioresTest] com a 2R, os móveis mudaram só em " + mudaram);
 		assertEquals(DIGITAL_DAS_RECEITAS_COM_A_2R, h, "as receitas com a 2R mudaram");
+	}
+
+	/** A digital das receitas com a 3R (o coreto na praça e no parque; a do comA2R... na regra de antes da 3R). */
+	static final long DIGITAL_DAS_RECEITAS_COM_A_3R = 0xBD8BFA62484D1A60L;
+
+	/**
+	 * A PROVA DO LIMITE da 3R na decoração (31/10/2026): tipo a tipo, com a 3R e na regra de antes dela, só a praça e o parque mudam (o coreto no
+	 * meio, que a decoração mobília como a PRACA: a 3D põe o que vai dentro e em volta); o resto, móvel a móvel, igual.
+	 */
+	@Test
+	void comA3RSoMudamAPracaEOParque() {
+		int[] n = {0};
+		long h = digitalDasReceitas(n);
+		System.out.println("[InterioresTest] a digital das receitas com a 3R: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
+		List<Tipo> mudaram = new ArrayList<>();
+		for (Tipo tipo : TIPOS) {
+			if (digitalDoTipo(tipo) != com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDoTipo(tipo))) {
+				mudaram.add(tipo);
+				assertTrue(tipo == Tipo.PRACA || tipo == Tipo.PARQUE, "a 3R mudou os móveis de " + tipo);
+			}
+		}
+		System.out.println("[InterioresTest] com a 3R, os móveis mudaram só em " + mudaram);
+		if (DIGITAL_DAS_RECEITAS_COM_A_3R != 0L) {
+			assertEquals(DIGITAL_DAS_RECEITAS_COM_A_3R, h, "as receitas com a 3R mudaram");
+		}
 	}
 
 	/** A digital dos móveis de antes do pós-passe de um tipo só (a mesma amostra do digitalDasReceitas). */
@@ -754,7 +781,8 @@ class InterioresTest {
 	void naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes() {
 		// a prova do limite da costura da onda 2: o que mudou nas receitas é só o arranjo do posto (e a casa do dono no sobrado dele)
 		int[] n = {0};
-		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> digitalDasReceitas(n)));
+		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
+				() -> digitalDasReceitas(n))));
 		System.out.println("[InterioresTest] na regra de antes do posto: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS_DE_ANTES, h, "na regra de antes do posto, as receitas não dão a digital de antes");
 	}

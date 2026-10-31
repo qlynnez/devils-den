@@ -1,0 +1,46 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "baixo": "devilsden_ruinas:block/r3_guarita_baixo",
+  "cima": "devilsden_ruinas:block/r3_guarita_cima",
+  "janela": "devilsden_ruinas:block/r3_guarita_janela",
+  "quebrada": "devilsden_ruinas:block/r3_guarita_janela_quebrada",
+  "porta": "devilsden_ruinas:block/r3_guarita_porta",
+  "dentro": "devilsden_ruinas:block/r3_guarita_dentro",
+  "particle": "devilsden_ruinas:block/r3_guarita_baixo"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    16.0,
+    12.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cima"
+    },
+    "south": {
+     "texture": "#cima"
+    },
+    "east": {
+     "texture": "#cima"
+    },
+    "west": {
+     "texture": "#cima"
+    },
+    "down": {
+     "texture": "#cima"
+    },
+    "up": {
+     "texture": "#janela"
+    }
+   }
+  }
+ ]
+}

@@ -85,6 +85,10 @@ public class DevilsDenDev implements ModInitializer {
 		// abrigos, a estação dos compartilhados, as tampas, a calçada de cada lote, o metrô: a catraca, a máquina, o guichê, o sanfonado; o poste
 		// de descida, a sirene da torre e o andar de cima da delegacia)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaRua2R.registrar(dispatcher));
+		// a frente 3R da decoração parte 3 (31/10/2026): /dd rua3r ir CENA INDICE VISTA DIST ALT e /dd rua3r contar RAIO (a fita, o cartaz, a
+		// barricada, o andaime, o tapume, a caçamba, o coreto, a borracharia, a defensa, a cruz, o ponto de táxi e o de mototáxi)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaRua3R.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa3R.registrar(dispatcher));
 		// a frente 2C da decoração parte 3 (30/10/2026): /dd veiculos2c ir COISA INDICE VISTA DIST ALT e /dd veiculos2c contar RAIO (o camburão, o
 		// pátio de apreensão, as baias, o treino, o resgate, a ambulância de caixa, a marquise, o socorro, o atendimento de solo, o motor no berço,
 		// o caça em manutenção, as peças do hangar, os pertences, as malas novas e o carrinho de bordo dos destroços)

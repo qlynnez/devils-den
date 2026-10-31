@@ -59,5 +59,14 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		for (net.minecraft.world.level.block.Block b : com.devilsden.ruinas.BlocosDaRua2R.todos()) {
 			BlockRenderLayerMap.INSTANCE.putBlock(b, b == com.devilsden.ruinas.BlocosDaRua2R.GUICHE ? RenderType.translucent() : RenderType.cutout());
 		}
+		// a decoração parte 3, a onda 3, a frente 3R (31/10/2026): os recortes (a malha da tela do andaime é recortada, sem translúcido); as cores da
+		// caçamba, da tela e da coluna do coreto são o tinto pela propriedade "cor" (um modelo por forma)
+		for (net.minecraft.world.level.block.Block b : com.devilsden.ruinas.BlocosDaRua3R.todos()) {
+			BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutout());
+		}
+		net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(
+				(estado, mundo, pos, tinto) -> tinto == 0 ? com.devilsden.ruinas.BlocosDaRua3R.cor(estado) : 0xFFFFFF,
+				com.devilsden.ruinas.BlocosDaRua3R.CACAMBA_DE_ENTULHO, com.devilsden.ruinas.BlocosDaRua3R.ANDAIME,
+				com.devilsden.ruinas.BlocosDaRua3R.ANDAIME_CAIDO, com.devilsden.ruinas.BlocosDaRua3R.COLUNA_DO_CORETO);
 	}
 }

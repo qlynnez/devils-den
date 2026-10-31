@@ -328,7 +328,8 @@ class PlantaDaVilaTest {
 		int vilas = 0;
 		for (int i = 0; i < 12; i++) {
 			Povoado vila = new Povoado(Povoados.Tipo.VILA, 1000 + i * 4096, 2000, 100 + i * 4, 4242 + i);
-			PlantaDaVila novo = PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS);
+			// na regra de antes da 3R (31/10/2026: o coreto marca a praça pela vocação; o limite dele é do Frente3RTest)
+			PlantaDaVila novo = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS));
 			PlantaDaVila velho = RegraDaParte3.naRegraDeAntes(() -> PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS));
 			vilas++;
 			assertEquals(velho.ruas().size(), novo.ruas().size());

@@ -69,7 +69,13 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * elevador de carro) e a FEIRA (a feirinha a céu aberto num quarteirão das vilas: as barracas de lona e as bancas de caixotes).
 		 * Contam como estabelecimento. ⚑ No fim do enum.
 		 */
-		BANCO, OFICINA, FEIRA;
+		BANCO, OFICINA, FEIRA,
+		/**
+		 * A BORRACHARIA de beira de estrada (a decoração parte 3, a onda 3, a frente 3R, 31/10/2026; Borracharias): o barraco de tábua, de
+		 * chapa ou de tijolo à vista com a frente aberta, o pátio de terra com as pilhas de pneus e o pneu-placa branco no poste da beira da
+		 * pista. Conta como estabelecimento; a decoração a mobília como a OFICINA do posto. ⚑ No fim do enum.
+		 */
+		BORRACHARIA;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

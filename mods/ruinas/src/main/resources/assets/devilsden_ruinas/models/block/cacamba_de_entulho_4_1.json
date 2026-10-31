@@ -1,0 +1,153 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chapa": "devilsden_ruinas:block/r3_cacamba_chapa",
+  "furada": "devilsden_ruinas:block/r3_cacamba_furada",
+  "dentro": "devilsden_ruinas:block/r3_cacamba_dentro",
+  "entulho": "devilsden_ruinas:block/r3_cacamba_entulho",
+  "alca": "devilsden_ruinas:block/r3_cacamba_alca",
+  "particle": "devilsden_ruinas:block/r3_cacamba_chapa"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    16,
+    2.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dentro"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#dentro"
+    },
+    "west": {
+     "texture": "#dentro"
+    },
+    "up": {
+     "texture": "#dentro"
+    },
+    "down": {
+     "texture": "#dentro"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    16,
+    10.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#furada",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10.0,
+    0.5
+   ],
+   "to": [
+    16,
+    20.0,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#furada",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#furada",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    2.0,
+    3.0
+   ],
+   "to": [
+    16,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#entulho"
+    },
+    "south": {
+     "texture": "#entulho"
+    },
+    "east": {
+     "texture": "#entulho"
+    },
+    "west": {
+     "texture": "#entulho"
+    },
+    "up": {
+     "texture": "#entulho"
+    },
+    "down": {
+     "texture": "#entulho"
+    }
+   }
+  }
+ ]
+}

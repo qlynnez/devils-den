@@ -1,0 +1,53 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "lamina": "devilsden_ruinas:block/r3_lamina_ferrugem",
+  "amassada": "devilsden_ruinas:block/r3_lamina_amassada",
+  "poste": "devilsden_ruinas:block/r3_poste_c",
+  "particle": "devilsden_ruinas:block/r3_lamina"
+ },
+ "elements": [
+  {
+   "from": [
+    7.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    9.0,
+    11.0,
+    7.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#poste"
+    },
+    "south": {
+     "texture": "#poste"
+    },
+    "east": {
+     "texture": "#poste"
+    },
+    "west": {
+     "texture": "#poste"
+    },
+    "up": {
+     "texture": "#poste"
+    },
+    "down": {
+     "texture": "#poste"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     8.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 45,
+    "rescale": true
+   }
+  }
+ ]
+}
