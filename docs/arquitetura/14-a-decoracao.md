@@ -527,7 +527,8 @@ a foto no jogo. A chave é a `RegraDa2S` (decoração): na regra de antes (o Thr
   sozinha, a placa caída; a placa só com o pictograma do boneco escorregando, sem letra), a RÉGUA DE GASES (de parede: a calha bege, as três
   tomadas de cor, o fluxômetro, o copo do umidificador vazio, o interruptor e a luz apagada; 5 variantes: completa, só as tomadas, rachada,
   pendurada de uma ponta, só os furos e um resto de calha), a CORTINA DE TRILHO (o trilho, a tela furada, o pano pregueado; 6 variantes:
-  fechada verde-água, azul-clara e bege de quadradinhos, meio aberta, caída de uma ponta, só o trilho com o pano no chão; o gasto, rasgada:
+  fechada verde-água, azul-clara e bege de quadradinhos, meio aberta, CAÍDA (a revisão do integrador, 31/10/2026: o trilho torto meio
+  solto, preso numa ponta, um resto do pano no gancho e o pano amontoado no chão), só o trilho com o pano no chão; o gasto, rasgada:
   os buracos vazados e a barra desfiada), a MACA DE EXAME (o divã de aço branco, o vinil azul-petróleo com a cabeceira erguida, o rolo e o
   lençol de papel, a gaveta; 6 variantes: com o papel, sem, o papel rasgado pendurado, só a armação, a escadinha de dois degraus, a
   escadinha tombada), a BANCADA DE LABORATÓRIO (as portinhas de aço bege e o tampo de fórmica; 6 variantes: o microscópio, os tubos de

@@ -98,9 +98,13 @@ public final class InterioresDaBase {
 		ARROMBADO, LACRADO, ENTERRADO
 	}
 
-	/** O bloco militar da 2B (as Ruínas) que a 2S empresta por dentro da base: os coturnos, o equipamento, os cunhetes, a caixa militar. */
+	/**
+	 * O bloco militar da 2B (as Ruínas) que a 2S empresta por dentro da base: os coturnos, o equipamento, os cunhetes, a caixa militar; e a
+	 * TERRA do paiol meio enterrado (a coluna da rampa: a forma é a altura em meios blocos, de 1 a 4; a areia queimada da Terra e a laje de
+	 * entulho das Ruínas na meia).
+	 */
 	public enum Militar {
-		COTURNOS, EQUIPAMENTO, CUNHETES, CAIXA_MILITAR
+		COTURNOS, EQUIPAMENTO, CUNHETES, CAIXA_MILITAR, TERRA
 	}
 
 	/** Um bloco militar emprestado (no quadro da obra, ou do mundo em noMundo): o lugar, qual, a forma (a do PecaComForma) e o rumo. */
@@ -547,11 +551,27 @@ public final class InterioresDaBase {
 					}
 				}
 				perto.sort(java.util.Comparator.comparingInt(i -> dist[i]));
-				int terco = Math.max(2, c.tamanho() / 3);
-				for (int k = 0; k < Math.min(terco, perto.size()); k++) {
-					int i = perto.get(k);
-					if (!q.por(i % q.w, i / q.w, r.nextDouble() < 0.55 ? Mobilia.ENTULHO_SOLTO : Mobilia.LIXO_ESPALHADO, r.nextInt(4))) {
-						q.por(i % q.w, i / q.w, Mobilia.LIXO_ESPALHADO, r.nextInt(4));
+				// a RAMPA de terra (a revisão do integrador, 31/10/2026: o entulho miúdo sozinho lia como paiol bagunçado, não meio enterrado):
+				// a areia queimada do ermo alta na beira (2 blocos) e descendo até ~1/3 do fundo do chão, em meios blocos (a laje de entulho
+				// na meia), só nas células livres de móvel; depois dela, o pé da rampa com o entulho solto e o lixo
+				int fundo = 1;
+				for (int i : c.celulas) {
+					fundo = Math.max(fundo, dist[i] + 1);
+				}
+				int rampa = Math.max(2, (fundo + 2) / 3);
+				for (int i : perto) {
+					int d = dist[i];
+					int x = i % q.w;
+					int z = i / q.w;
+					if (d < rampa) {
+						int meios = Math.max(1, 4 - d * 4 / rampa - (r.nextDouble() < 0.3 ? 1 : 0));
+						if (q.livre(x, z) && usadas.add(i)) {
+							deles.add(new int[] {x, z, Militar.TERRA.ordinal(), meios, 0});
+						}
+					} else if (d < rampa + 2 && r.nextDouble() < 0.6) {
+						if (!q.por(x, z, r.nextDouble() < 0.55 ? Mobilia.ENTULHO_SOLTO : Mobilia.LIXO_ESPALHADO, r.nextInt(4))) {
+							q.por(x, z, Mobilia.LIXO_ESPALHADO, r.nextInt(4));
+						}
 					}
 				}
 				soltos(q, r, usadas, deles, Militar.CAIXA_MILITAR, 1 + r.nextInt(2), new int[] {4});
@@ -574,11 +594,15 @@ public final class InterioresDaBase {
 
 	/** O bloco militar da 2B (as Ruínas) do emprestado, virado e com a forma. */
 	static net.minecraft.world.level.block.state.BlockState militar(Emprestado e) {
+		if (e.qual() == Militar.TERRA) {
+			return com.devilsden.terra.BlocosTerra.AREIA_QUEIMADA.defaultBlockState();
+		}
 		net.minecraft.world.level.block.Block b = switch (e.qual()) {
 			case COTURNOS -> com.devilsden.ruinas.BlocosMilitares.COTURNOS;
 			case EQUIPAMENTO -> com.devilsden.ruinas.BlocosMilitares.EQUIPAMENTO_DE_SOLDADO;
 			case CUNHETES -> com.devilsden.ruinas.BlocosMilitares.CUNHETES_VAZIOS;
 			case CAIXA_MILITAR -> com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR;
+			case TERRA -> com.devilsden.terra.BlocosTerra.AREIA_QUEIMADA;
 		};
 		return b.defaultBlockState().setValue(com.devilsden.ruinas.bloco.PecaComForma.FACING, com.devilsden.decoracao.bloco.BlocoMovel.direcao(e.rumo()))
 				.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, e.forma());
@@ -939,7 +963,16 @@ public final class InterioresDaBase {
 			// móveis, só onde o mundo tem ar e a face firme embaixo, fora dos veículos
 			for (Emprestado e : mob.militares()) {
 				if (e.x() >= x0 && e.x() <= x0 + 15 && e.z() >= z0 && e.z() <= z0 + 15 && Mobiliar.cabe(level, pos, e.x(), e.y(), e.z(), veiculos)) {
-					level.setBlock(pos.set(e.x(), e.y(), e.z()), militar(e), 2);
+					if (e.qual() == Militar.TERRA) {
+						// a coluna da rampa do paiol meio enterrado: a areia queimada inteira de baixo para cima, a laje de entulho na meia,
+						// cada bloco só no ar (o de baixo já é a face firme do de cima)
+						int y = e.y();
+						for (int meios = e.forma(); meios > 0 && level.getBlockState(pos.set(e.x(), y, e.z())).isAir(); meios -= 2, y++) {
+							level.setBlock(pos, meios >= 2 ? militar(e) : com.devilsden.ruinas.BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState(), 2);
+						}
+					} else {
+						level.setBlock(pos.set(e.x(), e.y(), e.z()), militar(e), 2);
+					}
 					fez = true;
 				}
 			}

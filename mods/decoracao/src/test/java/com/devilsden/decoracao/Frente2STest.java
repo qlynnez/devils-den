@@ -341,6 +341,9 @@ class Frente2STest {
 		int terra = 0;
 		int semTerra = 0;
 		int terraDosOutros = 0;
+		int colunasDeTerra = 0;
+		int meiosDeTerra = 0;
+		int semRampa = 0;
 		for (Porte p : Porte.values()) {
 			for (int k = 0; k < InterioresDaBaseTest.AMOSTRA; k++) {
 				InterioresDaBase.Mobiliada b = InterioresDaBaseTest.base(p, k);
@@ -381,10 +384,25 @@ class Frente2STest {
 						aqui += m.mobilia() == Mobilia.ENTULHO_SOLTO || m.mobilia() == Mobilia.LIXO_ESPALHADO ? 1 : 0;
 					}
 					if (b.paiol() == InterioresDaBase.Paiol.ENTERRADO) {
+						// a RAMPA (a revisão do integrador, 31/10/2026): as colunas de terra e a mais alta, em meios blocos
+						int colunas = 0;
+						int alta = 0;
+						for (InterioresDaBase.Emprestado e : b.militares()) {
+							if (e.qual() == InterioresDaBase.Militar.TERRA) {
+								colunas++;
+								alta = Math.max(alta, e.forma());
+								meiosDeTerra += e.forma();
+							}
+						}
+						colunasDeTerra += colunas;
+						semRampa += colunas < 3 || alta < 3 ? 1 : 0;
 						terra += aqui;
 						semTerra += aqui == 0 ? 1 : 0;
 					} else {
 						terraDosOutros += aqui;
+						for (InterioresDaBase.Emprestado e : b.militares()) {
+							assertTrue(e.qual() != InterioresDaBase.Militar.TERRA, "a terra fora do paiol meio enterrado");
+						}
 					}
 				}
 			}
@@ -402,9 +420,10 @@ class Frente2STest {
 		assertTrue(militares > 0, "nenhum bloco militar emprestado");
 		double media = terra / (double) paiois[2];
 		double mediaDosOutros = terraDosOutros / (double) (paiois[0] + paiois[1]);
-		System.out.printf(Locale.ROOT, "[medida] o paiol meio enterrado: %d entulhos e lixos em %d bases (%.1f por base; %d sem nenhum); nas bases dos "
-				+ "outros paióis, %.1f por base%n", terra, paiois[2], media, semTerra, mediaDosOutros);
-		assertTrue(media >= mediaDosOutros + 2 && semTerra <= paiois[2] / 10, "a terra do paiol meio enterrado: " + media + " por base contra "
-				+ mediaDosOutros + ", " + semTerra + " sem nenhuma");
+		System.out.printf(Locale.ROOT, "[medida] o paiol meio enterrado: a rampa de terra com %d colunas em %d bases (%.1f por base, %.1f meios blocos de "
+				+ "altura em média; %d sem a rampa de 3 colunas e 1,5 bloco); o pé da rampa com %d entulhos e lixos (%.1f por base; nas bases dos outros "
+				+ "paióis, %.1f)%n", colunasDeTerra, paiois[2], colunasDeTerra / (double) paiois[2], meiosDeTerra / (double) Math.max(1, colunasDeTerra),
+				semRampa, terra, media, mediaDosOutros);
+		assertEquals(0, semRampa, "todo paiol meio enterrado da amostra com a rampa (3 colunas, a mais alta com 1,5 bloco ou mais)");
 	}
 }

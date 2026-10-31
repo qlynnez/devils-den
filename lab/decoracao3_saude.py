@@ -295,15 +295,21 @@ def _trilho(g, x0=0, x1=16):
 
 def cortina(g, mat, aberta=False, caida=False, so_trilho=False):
     """A CORTINA DE TRILHO, de 3 de alto (o bloco do meio do pé-direito de 3): o trilho no teto, a tela e o pano pregueado até 4 px do chão;
-    a meio aberta, o pano amontoado numa ponta; a caída de uma ponta, o pano só na metade do trilho e a dobra no chão; só o trilho, o pano
-    amontoado no chão."""
+    a meio aberta, o pano amontoado numa ponta; a caída, o trilho torto meio solto, um resto do pano no gancho e o pano amontoado no chão; só
+    o trilho, o pano amontoado no chão."""
     B = g.B
     if so_trilho:
         return _trilho(g) + [B((1, -16, 0.2), (15, -14.5, 4.5), mat, uvdy=-16), B((3, -14.5, 0.8), (12, -13.5, 3.4), mat, uvdy=-16)]
     if aberta:
         return _trilho(g) + _pano(g, 0, 5, 0.1, 1.9, mat)
     if caida:
-        return _trilho(g) + _pano(g, 0, 9, 0.6, 1.4, mat) + [B((9, -16, 0.2), (16, -14.5, 3.5), mat, uvdy=-16)]
+        # a revisão do integrador (31/10/2026): a de antes (o pano na metade do trilho e a dobra pequena) não lia como caída. Agora o
+        # trilho meio solto, torto (preso numa ponta, a outra 6 px abaixo), um resto do pano ainda no gancho da ponta presa e o pano
+        # amontoado no chão, para o lado do leito
+        return [B((0, 31, 0.3), (16, 32, 1.7), "cromado", rot={"origin": [0, 31.5, 1], "axis": "z", "angle": -22.5}),
+                B((0, 27, 0.8), (3, 31, 1.2), "d3s_tela", sem=("up", "down"))] + _pano(g, 0, 3, 0.6, 1.4, mat, y0=10, y1=27) + [
+                B((0.5, -16, 0.5), (15.5, -13.5, 7.5), mat, uvdy=-16), B((2, -13.5, 1), (13, -11.5, 6.5), mat, uvdy=-16),
+                B((4, -11.5, 2), (10, -10, 5.5), mat, uvdy=-16), B((11, -13.5, 3), (15, -12, 8.5), mat, uvdy=-16)]
     return _trilho(g) + _pano(g, 0, 16, 0.6, 1.4, mat)
 
 
