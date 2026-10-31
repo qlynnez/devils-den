@@ -74,3 +74,24 @@ def coturno(x, z, de_pe=True, cano_dobrado=False, giro=0.0):
         els.append(_el((x, 0, z), (x + 3, 4, z + 4), "couro", rot=rot))
         els.append(_el((x, 0.25, z + 4), (x + 3, 3.75, z + 9), "couro", rot=rot))
     return els
+
+
+def bota_de_bombeiro(x, z, de_pe=True, giro=0.0):
+    """A BOTA DE BORRACHA do bombeiro (a frente 2A, 31/10/2026: as botas do epi_de_prontidao, o kit de saida rapida; proposta do agente): um
+    pe' com o bico para o norte, o canto em (x, z): a sola de 1 px, o pe' de 4 x 8 px, o cano alto de borracha ate' 11 px com a faixa
+    refletiva de 1 px perto da boca ("faixa") e a alca de puxar atras. Deitada: o pe' de lado (a sola para o leste), o cano para o sul. As
+    texturas sao as de quem chama ("sola", "couro" = a borracha do cano, "faixa")."""
+    els = []
+    rot = {"origin": [x + 2, 0, z + 4], "axis": "y", "angle": giro} if giro else None
+    if de_pe:
+        els.append(_el((x, 0, z), (x + 4, 1, z + 8), "sola", rot=rot))
+        els.append(_el((x + 0.2, 1, z), (x + 3.8, 3, z + 8), "couro", rot=rot))
+        els.append(_el((x + 0.3, 3, z + 3.5), (x + 3.7, 11, z + 8), "couro", rot=rot))
+        els.append(_el((x + 0.25, 9, z + 3.45), (x + 3.75, 10, z + 8.05), "faixa", rot=rot))
+        els.append(_el((x + 1.6, 9.5, z + 8), (x + 2.4, 11.5, z + 8.6), "sola", "nsewu", rot=rot))
+    else:
+        els.append(_el((x + 3, 0, z), (x + 4, 4, z + 8), "sola", rot=rot))
+        els.append(_el((x, 0, z), (x + 3, 3.6, z + 4), "couro", rot=rot))
+        els.append(_el((x, 0.2, z + 4), (x + 3.4, 3.8, z + 12), "couro", rot=rot))
+        els.append(_el((x, 0.15, z + 10), (x + 3.45, 3.85, z + 11), "faixa", rot=rot))
+    return els

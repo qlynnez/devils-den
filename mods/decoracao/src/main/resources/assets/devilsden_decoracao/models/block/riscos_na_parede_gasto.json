@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/riscos_na_parede",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_riscos_poucos_gasto",
+    "d3a_riscos_poucos": "devilsden_decoracao:block/d3a_riscos_poucos_gasto"
+  }
+}

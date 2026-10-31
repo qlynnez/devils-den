@@ -164,5 +164,21 @@
   "block.devilsden_decoracao.mesa_cirurgica": "Operating table",
   "block.devilsden_decoracao.foco_cirurgico": "Surgical light (off)",
   "block.devilsden_decoracao.remedios_espalhados": "Scattered medicine",
-  "block.devilsden_decoracao.faixa_guia_no_piso": "Floor guide line"
+  "block.devilsden_decoracao.faixa_guia_no_piso": "Floor guide line",
+  "block.devilsden_decoracao.mesa_de_interrogatorio": "Interrogation table",
+  "block.devilsden_decoracao.central_de_radio": "Radio station (dead)",
+  "block.devilsden_decoracao.quadro_de_investigacao": "Investigation board",
+  "block.devilsden_decoracao.riscos_na_parede": "Wall tally marks",
+  "block.devilsden_decoracao.epi_de_prontidao": "Turnout gear",
+  "block.devilsden_decoracao.roupa_de_protecao_quimica": "Hazmat suit",
+  "block.devilsden_decoracao.mancha_na_baia": "Oil stain and chocks",
+  "block.devilsden_decoracao.esteira_de_bagagem": "Baggage conveyor (stopped)",
+  "block.devilsden_decoracao.esteira_de_raio_x": "Security X-ray (off)",
+  "block.devilsden_decoracao.bandejas_da_revista": "Security trays",
+  "block.devilsden_decoracao.portico_detector": "Walk-through detector (off)",
+  "block.devilsden_decoracao.balcao_do_portao": "Gate podium",
+  "block.devilsden_decoracao.painel_de_palhetas": "Split-flap board (blank)",
+  "block.devilsden_decoracao.monitor_de_voo": "Flight monitor (off)",
+  "block.devilsden_decoracao.placa_de_pictograma": "Pictogram sign",
+  "block.devilsden_decoracao.carrinho_de_bagagem": "Luggage trolley"
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/placa_de_pictograma_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_preto_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3a_picto_3_amarela": "devilsden_decoracao:block/d3a_picto_3_amarela_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

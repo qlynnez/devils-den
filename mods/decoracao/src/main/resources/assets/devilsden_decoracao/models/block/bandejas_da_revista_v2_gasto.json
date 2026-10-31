@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/bandejas_da_revista_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_bandeja_gasto",
+    "d3a_bandeja": "devilsden_decoracao:block/d3a_bandeja_gasto",
+    "couro": "devilsden_decoracao:block/couro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "latao": "devilsden_decoracao:block/latao_gasto"
+  }
+}

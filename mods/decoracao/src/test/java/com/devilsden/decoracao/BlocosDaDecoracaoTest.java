@@ -40,7 +40,8 @@ class BlocosDaDecoracaoTest {
 			assertTrue(Files.exists(ASSETS.resolve("models/block/" + modelo + "_gasto.json")), id + ": sem o modelo gasto");
 			if (m.duplo()) {
 				assertTrue(Files.exists(ASSETS.resolve("models/block/" + id + "_pes.json")), id + ": duplo sem os pés");
-				assertTrue(estados.contains(",parte=pes\""), id + ": duplo sem a parte dos pés no blockstate");
+				// a base 6 (a 2A): o de dois blocos com a variante tem a chave depois da parte
+				assertTrue(estados.contains(",parte=pes\"") || estados.contains(",parte=pes,variante=0\""), id + ": duplo sem a parte dos pés no blockstate");
 			}
 			if (m.tomba) {
 				assertTrue(Files.exists(ASSETS.resolve("models/block/" + id + "_tombado.json")), id + ": tomba sem o modelo tombado");
@@ -72,7 +73,9 @@ class BlocosDaDecoracaoTest {
 				assertTrue(estados.contains(",variante=" + v + "\""), m + ": falta a variante " + v + " no blockstate");
 			}
 			for (int v = 1; v < m.variantes(); v++) {
-				String nome = m.id() + "_v" + v;
+				// a base 6 (a 2A): no de dois blocos, cada variante tem as duas partes (a cabeceira e os pés)
+				String nome = m.duplo() ? m.id() + "_cabeceira_v" + v : m.id() + "_v" + v;
+				assertTrue(!m.duplo() || Files.exists(ASSETS.resolve("models/block/" + m.id() + "_pes_v" + v + ".json")), m + ": sem os pés da variante " + v);
 				assertTrue(Files.exists(ASSETS.resolve("models/block/" + nome + ".json")), m + ": sem o modelo da variante " + v);
 				assertTrue(Files.exists(ASSETS.resolve("models/block/" + nome + "_gasto.json")), m + ": sem o gasto da variante " + v);
 				assertTrue(!m.tomba || Files.exists(ASSETS.resolve("models/block/" + nome + "_tombado.json")), m + ": sem o tombado da variante " + v);

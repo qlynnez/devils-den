@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mancha_na_baia_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_oleo_gasto",
+    "d3a_oleo": "devilsden_decoracao:block/d3a_oleo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto"
+  }
+}

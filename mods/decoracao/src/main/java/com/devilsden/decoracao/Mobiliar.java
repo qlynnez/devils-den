@@ -172,6 +172,12 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 							fez |= emprestar(level, pos, e, veiculosEm(rodovias, veiculos, e.x(), e.z()));
 						}
 					}
+					// a onda 2 (a frente 2A, 31/10/2026): a mancha de óleo e os calços nas baias vazias do quartel (o contrato das baias da 2C)
+					for (Interiores.Movel m : InterioresDaEmergencia.manchasNasBaias(rodovias, planta, p)) {
+						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+						}
+					}
 				} catch (RuntimeException e) {
 					// a conta dos veículos (dos Carros) que falha deixa o chunk sem os móveis que faltam; o mundo não cai
 					avisar(x0, z0, e);
@@ -506,6 +512,10 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		// a base 1 (a frente 2S, 30/10/2026): o pendurado no teto (o tombado dele é o caído no chão: vai como os outros)
 		if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
+			// a base 2 (a frente 2A, 31/10/2026): o pendurado de parede (o painel no alto da parede, a placa na parede), pela variante
+			if (m.mobilia().naParedeNaVariante(m.variante())) {
+				return porNaParedeAlta(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
+			}
 			return porNoTeto(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		}
 		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
@@ -602,6 +612,23 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	}
 
 	/**
+	 * A BASE 2, A PAREDE NO ALTO (a frente 2A, 31/10/2026): o pendurado de parede (o painel de palhetas no alto da parede do saguão, a placa
+	 * presa na parede: Mobilia.naParedeNaVariante) no y DELE, só onde ele tem ar e nenhum veículo, e a parede de trás (no rumo oposto ao da
+	 * frente) tem a face firme virada para ele, dentro do chunk (o paredeAtras: a do vizinho vale pela conta, como o de parede da parte 2).
+	 */
+	static boolean porNaParedeAlta(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos, int x0, int z0) {
+		pos.set(m.x(), m.y(), m.z());
+		if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), m.y(), m.z())) || !level.getBlockState(pos).isAir()) {
+			return false;
+		}
+		if (!paredeAtras(level, pos, m.x(), m.y(), m.z(), m.rumo(), x0, z0)) {
+			return false;
+		}
+		level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
+		return true;
+	}
+
+	/**
 	 * O SOCORRO (a frente 2S, 30/10/2026: o "+2S" da linha socorro_na_marquise): a maca de rodas e o cilindro na mancha do socorro que a 2C
 	 * deixou atrás da ambulância do hospital (InterioresDaSaude.socorrosPerto), no y do chão da ambulância ou 1 acima (a pista em meia laje:
 	 * a face firme embaixo), fora dos veículos. Na rua e debaixo da marquise (o lote do hospital, onde a mancha da bagagem não ia).
@@ -652,6 +679,9 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			case VARAL -> com.devilsden.ruinas.BlocosMilitares.VARAL.defaultBlockState()
 					.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, BlocoMovel.direcao(e.rumo()));
 			case MALA -> com.devilsden.carros.BlocosCarros.MALA.estado(e.forma() % 3, e.forma() / 3, e.rumo());
+			// a onda 2 (a frente 2A): as malas novas e o desencarcerador da 2C (o Miudos2C diz o bloco)
+			case MIUDO_DOS_CARROS -> com.devilsden.carros.Miudos2C.estado(new com.devilsden.carros.Miudos2C.Miudo(e.x(), y, e.z(),
+					com.devilsden.carros.Miudos2C.Coisa.values()[e.forma() / 16], (e.forma() / 4) % 4, e.forma() % 4, e.rumo()));
 		};
 		if (e.acima() == 0) {
 			if (!cabe(level, pos, e.x(), y, e.z(), veiculos)) {

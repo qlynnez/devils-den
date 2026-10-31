@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/bandejas_da_revista_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_bandeja_gasto",
+    "d3a_bandeja": "devilsden_decoracao:block/d3a_bandeja_gasto"
+  }
+}

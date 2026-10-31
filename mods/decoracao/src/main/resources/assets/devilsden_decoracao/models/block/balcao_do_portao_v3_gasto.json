@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_do_portao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_laminado_gasto",
+    "d3d_laminado": "devilsden_decoracao:block/d3d_laminado_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

@@ -1,0 +1,254 @@
+# A FRENTE 2A (31/10/2026, a decoração parte 3, a onda 2: a emergência e o aeroporto por dentro): a 1ª rodada, num mundo NOVO (teste_d3_2a),
+# a semente 20261003: a VITRINE da 2A no ar (cada bloco com as variantes e os estados), os cômodos novos pelo /dd decoracao ir (a câmera
+# dentro do cômodo) e as peças pelo /dd publicos2a ir (a câmera 2 ou 3 blocos na frente delas, no espectador com a visão noturna), a partir da
+# metrópole das rodadas (-2720, -4573): a delegacia, o quartel e a casa a até 16.000, o presídio a até 64.000 e o terminal a até 32.000 (o
+# saguão a céu aberto: o internacional que perdeu o teto). ⚑ No jogo os prédios não ficam onde a conta diz (a lição
+# o-chao-de-mentira-se-calibra-pelo-jogo): esta rodada guarda no log os pontos que a busca do jogo achou; a final vai a eles pelo tp. As
+# nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_2a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd publicos2a vitrine
+sincronizar 2000
+esperar 120
+foto d3a_vitrine
+comando dd publicos2a vitrine ver 0
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_mesa_chumbada
+comando dd publicos2a vitrine ver 1
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_central
+comando dd publicos2a vitrine ver 2
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_radio_na_mesa
+comando dd publicos2a vitrine ver 3
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_quadro
+comando dd publicos2a vitrine ver 4
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_riscos
+comando dd publicos2a vitrine ver 5
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_epi
+comando dd publicos2a vitrine ver 6
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_roupa
+comando dd publicos2a vitrine ver 7
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_mancha
+comando dd publicos2a vitrine ver 8
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_esteira
+comando dd publicos2a vitrine ver 9
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_raio_x
+comando dd publicos2a vitrine ver 10
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_bandejas
+comando dd publicos2a vitrine ver 11
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_portico
+comando dd publicos2a vitrine ver 12
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_balcao_do_portao
+comando dd publicos2a vitrine ver 13
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_painel
+comando dd publicos2a vitrine ver 14
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_monitor
+comando dd publicos2a vitrine ver 15
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_placa
+comando dd publicos2a vitrine ver 16
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_carrinho
+comando dd publicos2a vitrine ver 17
+sincronizar 2000
+esperar 50
+foto d3a_vitrine_organizador
+# ------------------------------------------------------------------------------------------ a cidade: o quartel, a delegacia, a casa
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir garagem_dos_bombeiros 0
+sincronizar 6000
+esperar 150
+foto d3a_garagem
+comando dd publicos2a ir cabideiro 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_cabideiro
+comando dd publicos2a ir kit 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3a_kit
+comando dd publicos2a ir roupa 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_roupa
+comando dd publicos2a ir mancha 0 diagonal 3 -1
+sincronizar 6000
+esperar 100
+foto d3a_mancha
+comando dd decoracao ir plantao 0
+sincronizar 6000
+esperar 120
+foto d3a_plantao
+comando dd publicos2a ir central 0 diagonal 3 -1
+sincronizar 6000
+esperar 100
+foto d3a_central
+comando dd publicos2a ir radio_na_mesa 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3a_radio_na_mesa
+comando dd decoracao ir alojamento_dos_bombeiros 0
+sincronizar 6000
+esperar 120
+foto d3a_alojamento
+comando dd decoracao ir interrogatorio 0
+sincronizar 6000
+esperar 120
+foto d3a_interrogatorio
+comando dd publicos2a ir mesa_chumbada 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3a_mesa_chumbada
+comando dd publicos2a ir investigadores 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_investigadores
+comando dd publicos2a ir quadro 0 frente 2 0
+sincronizar 6000
+esperar 100
+foto d3a_quadro
+comando dd publicos2a ir quadro_despencado 0 frente 2 0
+sincronizar 6000
+esperar 100
+foto d3a_quadro_despencado
+comando dd publicos2a ir riscos 0 frente 2 0
+sincronizar 6000
+esperar 100
+foto d3a_riscos
+comando dd publicos2a ir marcas_de_altura 0 frente 2 0
+sincronizar 6000
+esperar 100
+foto d3a_marcas_de_altura
+# ------------------------------------------------------------------------------------------ o presídio (a até 64.000)
+comando dd publicos2a ir administracao 0 diagonal 4 1
+sincronizar 12000
+esperar 200
+foto d3a_administracao
+comando dd publicos2a ir revista_do_presidio 0 diagonal 4 1
+sincronizar 6000
+esperar 120
+foto d3a_revista_do_presidio
+comando dd publicos2a ir enfermaria_do_presidio 0 diagonal 4 1
+sincronizar 6000
+esperar 120
+foto d3a_enfermaria_do_presidio
+comando dd publicos2a ir oficina_do_presidio 0 diagonal 4 1
+sincronizar 6000
+esperar 120
+foto d3a_oficina_do_presidio
+comando dd publicos2a ir riscos_do_presidio 0 frente 2 0
+sincronizar 6000
+esperar 100
+foto d3a_riscos_do_presidio
+# ------------------------------------------------------------------------------------------ o terminal (a até 32.000)
+comando dd publicos2a ir saguao_sem_teto 0 diagonal 8 6
+sincronizar 12000
+esperar 250
+foto d3a_saguao_sem_teto
+comando dd publicos2a ir check_in_sem_teto 0 diagonal 4 1
+sincronizar 6000
+esperar 120
+foto d3a_check_in_sem_teto
+comando dd publicos2a ir esteira 0 diagonal 3 1
+sincronizar 6000
+esperar 100
+foto d3a_esteira
+comando dd publicos2a ir esteira_boca 0 diagonal 3 1
+sincronizar 6000
+esperar 100
+foto d3a_esteira_boca
+comando dd publicos2a ir serpentina 0 diagonal 5 2
+sincronizar 6000
+esperar 100
+foto d3a_serpentina
+comando dd publicos2a ir fila_do_ultimo_voo 0 diagonal 6 3
+sincronizar 6000
+esperar 100
+foto d3a_fila_do_ultimo_voo
+comando dd publicos2a ir carrinho 0 diagonal 2 0
+sincronizar 6000
+esperar 100
+foto d3a_carrinho
+comando dd publicos2a ir carrinhos_encaixados 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_carrinhos_encaixados
+comando dd publicos2a ir monitor 0 diagonal 3 -2
+sincronizar 6000
+esperar 100
+foto d3a_monitor
+comando dd publicos2a ir placa 0 diagonal 3 -2
+sincronizar 6000
+esperar 100
+foto d3a_placa
+comando dd publicos2a ir painel 0 frente 4 -1
+sincronizar 6000
+esperar 100
+foto d3a_painel
+comando dd publicos2a ir painel_suspenso 0 diagonal 4 -2
+sincronizar 6000
+esperar 100
+foto d3a_painel_suspenso
+comando dd publicos2a ir raio_x 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_raio_x
+comando dd publicos2a ir raio_x_arrombado 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_raio_x_arrombado
+comando dd publicos2a ir portico 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_portico
+comando dd publicos2a ir bandejas 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3a_bandejas
+comando dd publicos2a ir balcao_do_portao 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3a_balcao_do_portao

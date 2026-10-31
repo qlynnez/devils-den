@@ -110,6 +110,18 @@
     "devilsden_decoracao:bancada_de_laboratorio",
     "devilsden_decoracao:capela_de_exaustao",
     "devilsden_decoracao:mesa_cirurgica",
-    "devilsden_decoracao:foco_cirurgico"
+    "devilsden_decoracao:foco_cirurgico",
+    "devilsden_decoracao:mesa_de_interrogatorio",
+    "devilsden_decoracao:central_de_radio",
+    "devilsden_decoracao:mancha_na_baia",
+    "devilsden_decoracao:esteira_de_bagagem",
+    "devilsden_decoracao:esteira_de_raio_x",
+    "devilsden_decoracao:bandejas_da_revista",
+    "devilsden_decoracao:portico_detector",
+    "devilsden_decoracao:balcao_do_portao",
+    "devilsden_decoracao:painel_de_palhetas",
+    "devilsden_decoracao:monitor_de_voo",
+    "devilsden_decoracao:placa_de_pictograma",
+    "devilsden_decoracao:carrinho_de_bagagem"
   ]
 }

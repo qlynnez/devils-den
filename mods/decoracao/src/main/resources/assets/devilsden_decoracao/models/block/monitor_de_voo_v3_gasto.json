@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/monitor_de_voo_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_cinza_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}

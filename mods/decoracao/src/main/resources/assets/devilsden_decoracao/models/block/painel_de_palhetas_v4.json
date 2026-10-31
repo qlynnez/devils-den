@@ -1,0 +1,241 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_moldura",
+    "d3a_moldura": "devilsden_decoracao:block/d3a_moldura",
+    "d3a_palhetas_faltando": "devilsden_decoracao:block/d3a_palhetas_faltando"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1,
+        14
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_palhetas_faltando"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            14,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            14,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            14,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0,
+          15,
+          15
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        0,
+        14.5,
+        13.5
+      ],
+      "to": [
+        16,
+        15.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.5,
+            16.0,
+            1.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.5,
+            16.0,
+            1.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            0.5,
+            16.0,
+            1.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.5,
+            16.0,
+            1.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0,
+          15,
+          15
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        0,
+        0.5,
+        13.5
+      ],
+      "to": [
+        16,
+        1.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            14.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            14.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0,
+          15,
+          15
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ]
+}

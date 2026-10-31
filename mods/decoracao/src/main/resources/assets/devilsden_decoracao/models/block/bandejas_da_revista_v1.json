@@ -1,0 +1,308 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_bandeja",
+    "d3a_bandeja": "devilsden_decoracao:block/d3a_bandeja"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0.0,
+        3
+      ],
+      "to": [
+        12,
+        1.0,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15.0,
+            12,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            2,
+            15.0,
+            12,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            15.0,
+            10,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            15.0,
+            10,
+            16.0
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            12,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            12,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        0.4,
+        3
+      ],
+      "to": [
+        13,
+        1.4,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14.6,
+            13,
+            15.6
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            3,
+            14.6,
+            13,
+            15.6
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.6,
+            10,
+            15.6
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.6,
+            10,
+            15.6
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0.8,
+        3
+      ],
+      "to": [
+        14,
+        1.8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.2,
+            14,
+            15.2
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.2,
+            14,
+            15.2
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.2,
+            10,
+            15.2
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.2,
+            10,
+            15.2
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            14,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            14,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        1.2000000000000002,
+        3
+      ],
+      "to": [
+        15,
+        2.2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13.8,
+            15,
+            14.8
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "south": {
+          "uv": [
+            5,
+            13.8,
+            15,
+            14.8
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "east": {
+          "uv": [
+            3,
+            13.8,
+            10,
+            14.8
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "west": {
+          "uv": [
+            3,
+            13.8,
+            10,
+            14.8
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "up": {
+          "uv": [
+            5,
+            3,
+            15,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        },
+        "down": {
+          "uv": [
+            5,
+            3,
+            15,
+            10
+          ],
+          "texture": "#d3a_bandeja"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

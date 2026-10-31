@@ -107,7 +107,17 @@ public enum Mobilia {
 	// faixa-guia do piso (os desenhos no lab/decoracao3_saude.py) ----
 	BAU_DE_PE_DE_CAMA(true, 9), CARRO_DE_LIMPEZA(true, 14), REGUA_DE_GASES(false, 1), CORTINA_DE_TRILHO(false, 1), MACA_DE_EXAME(false, 10),
 	BANCADA_DE_LABORATORIO(false, 13), CAPELA_DE_EXAUSTAO(false, 26), MESA_CIRURGICA(false, 13), FOCO_CIRURGICO(true, 1),
-	REMEDIOS_ESPALHADOS(false, 1), FAIXA_GUIA_NO_PISO(false, 1);
+	REMEDIOS_ESPALHADOS(false, 1), FAIXA_GUIA_NO_PISO(false, 1),
+	// ================================================================ a decoração parte 3, onda 2 (a frente 2A, 31/10/2026; a lista §3.1, §3.2 e §3.5)
+	// ---- o bloco da 2A (a emergência e o aeroporto por dentro; os desenhos no lab/decoracao3_2a.py): a mesa chumbada do interrogatório, a
+	// central de rádio, o quadro da investigação e os riscos na parede da cela; o EPI de prontidão e a roupa de produtos perigosos do quartel
+	// e a mancha da baia vazia (o contrato das baias da 2C); a esteira de bagagem do check-in, o raio-x (de dois blocos) com as bandejas e o
+	// pórtico da revista, o balcão do portão, o painel de palhetas, o monitor de voo e a placa de pictograma (os do teto e da parede no alto)
+	// e o carrinho de bagagem ----
+	MESA_DE_INTERROGATORIO(false, 12), CENTRAL_DE_RADIO(true, 20), QUADRO_DE_INVESTIGACAO(false, 1), RISCOS_NA_PAREDE(false, 1),
+	EPI_DE_PRONTIDAO(true, 28), ROUPA_DE_PROTECAO_QUIMICA(true, 28), MANCHA_NA_BAIA(false, 1), ESTEIRA_DE_BAGAGEM(false, 8),
+	ESTEIRA_DE_RAIO_X(false, 20), BANDEJAS_DA_REVISTA(false, 6), PORTICO_DETECTOR(true, 30), BALCAO_DO_PORTAO(true, 18),
+	PAINEL_DE_PALHETAS(true, 1), MONITOR_DE_VOO(true, 1), PLACA_DE_PICTOGRAMA(true, 1), CARRINHO_DE_BAGAGEM(true, 15);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -127,13 +137,14 @@ public enum Mobilia {
 	/** Dois blocos (a cabeceira na parede e os pés à frente: as camas, a escada rolante, a sinuca)? */
 	public boolean duplo() {
 		return this == CAMA_HOSPITALAR || this == ESCADA_ROLANTE || this == MESA_DE_SINUCA || this == CAMA_DE_CASAL || this == CAMA_DE_SOLTEIRO
-				|| DUPLOS_2S.contains(this);
+				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this);
 	}
 
 	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
 	public boolean passavel() {
 		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS
-				|| this == PORTA_DE_CELA || this == PAPEIS_ESPALHADOS || this == LIVROS_CAIDOS || this.naLaje() || this.semColisao();
+				|| this == PORTA_DE_CELA || this == PAPEIS_ESPALHADOS || this == LIVROS_CAIDOS || this.naLaje() || this.semColisao()
+				|| PASSAVEIS_2A.contains(this);
 	}
 
 	/**
@@ -142,7 +153,7 @@ public enum Mobilia {
 	 */
 	public boolean semColisao() {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
-				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this);
+				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this);
 	}
 
 	/**
@@ -152,7 +163,7 @@ public enum Mobilia {
 	 */
 	public boolean naParede() {
 		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO || NA_PAREDE_1D.contains(this)
-				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this);
+				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this) || NA_PAREDE_2A.contains(this);
 	}
 
 	/**
@@ -162,7 +173,25 @@ public enum Mobilia {
 	 * pendurado é o caído no chão: vai no chão, como os outros.
 	 */
 	public boolean noTeto() {
-		return NO_TETO_2S.contains(this);
+		return NO_TETO_2S.contains(this) || NO_TETO_2A.contains(this);
+	}
+
+	/**
+	 * O pendurado que, NESTA VARIANTE, vai na PAREDE em vez do teto (a frente 2A, 31/10/2026; a base 2, a parede no alto): o painel de
+	 * palhetas no alto da parede do saguão (as variantes 0 a 4; a 5 e a 6 são o suspenso, no teto) e a placa de pictograma presa na parede (a
+	 * 14 e a 15). Vai no bloco DELE, como o do teto (o y do Movel é o dele): o ar nele e a parede de trás firme na altura dele
+	 * (Interiores.Sala.naParedeAlta; no mundo, o Mobiliar.porNaParedeAlta). Sem colisão. O TOMBADO é o caído no chão, como o do teto.
+	 */
+	public boolean naParedeNaVariante(int variante) {
+		return this == PAINEL_DE_PALHETAS && variante <= 4 || this == PLACA_DE_PICTOGRAMA && variante >= 14;
+	}
+
+	/**
+	 * A altura do formato NESTA VARIANTE (a 2A: o EPI de prontidão é o cabideiro alto nas variantes 0 a 2 e o kit de saída rápida, baixo, no
+	 * chão, nas 3 a 5): o BlocoMovelComVariante dá a colisão por ela; os outros, a altura do móvel.
+	 */
+	public int alturaDaVariante(int variante) {
+		return this == EPI_DE_PRONTIDAO && variante >= 3 ? 10 : this.altura;
 	}
 
 	/**
@@ -190,7 +219,8 @@ public enum Mobilia {
 	 */
 	public boolean precisaDoDeCima() {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
-				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this);
+				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this)
+				|| PEDEM_O_DE_CIMA_2A.contains(this);
 	}
 
 	/**
@@ -206,7 +236,7 @@ public enum Mobilia {
 	/** O modelo (de alguma variante) passa de 16 px: o bloco de cima não fica livre de todo (a parte 2, 17/10/2026)? */
 	public boolean passaDoBloco() {
 		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
-				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this);
+				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -230,7 +260,8 @@ public enum Mobilia {
 
 	/** Tem o inventário (abre como baú)? */
 	public boolean guardado() {
-		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this);
+		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
+				|| GUARDADOS_2A.contains(this);
 	}
 
 	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
@@ -253,7 +284,8 @@ public enum Mobilia {
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
-		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this);
+		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
+				|| DE_MADEIRA_2A.contains(this);
 	}
 
 	/**
@@ -264,12 +296,13 @@ public enum Mobilia {
 	 */
 	public int variantes() {
 		return switch (this) {
-			case MESA_DE_ESCRITORIO -> 6;
+			// a 2A (31/10/2026; a base 6): o 7º desenho da mesa, o rádio de base da central_de_radio
+			case MESA_DE_ESCRITORIO -> 7;
 			case CADEIRA_GIRATORIA -> 3;
 			case BALCAO -> 4;
 			case MESA_DE_BAR -> 2;
 			// a parte 3: pelas fichas das frentes (abaixo); sem linha, 1
-			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, 1)));
+			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this, 1))));
 		};
 	}
 
@@ -365,6 +398,44 @@ public enum Mobilia {
 	 */
 	private static final Map<Mobilia, Integer> VARIANTES_2S = Map.of(BELICHE, 5, CARRO_DE_LIMPEZA, 4, REGUA_DE_GASES, 5, CORTINA_DE_TRILHO, 6,
 			MACA_DE_EXAME, 6, BANCADA_DE_LABORATORIO, 6, CAPELA_DE_EXAUSTAO, 3, FOCO_CIRURGICO, 4, REMEDIOS_ESPALHADOS, 4, FAIXA_GUIA_NO_PISO, 6);
+	// ---- a ficha da 2A (a onda 2, 31/10/2026; só a 2A mexe nestas linhas; os desenhos no lab/decoracao3_2a.py) ----
+	// o quadro da investigação e os riscos são de parede (o CIMA); o painel de palhetas, o monitor de voo e a placa de pictograma são os
+	// pendurados (a base 1, o teto; o painel e a placa também na parede, por variante: naParedeNaVariante), sem colisão; a mancha da baia e as
+	// bandejas são camadas (o jogador passa por cima); o pórtico passa pelo vão (a colisão é só a dos dois painéis: BlocoMovel); o raio-x é de
+	// dois blocos (o túnel e a mesa de roletes) com as variantes (a base 6); o quadro de cortiça e a roupa e o EPI (de pano) pedem o machado
+	private static final Set<Mobilia> SEM_COLISAO_2A = Set.of(QUADRO_DE_INVESTIGACAO, RISCOS_NA_PAREDE, MANCHA_NA_BAIA, BANDEJAS_DA_REVISTA,
+			PAINEL_DE_PALHETAS, MONITOR_DE_VOO, PLACA_DE_PICTOGRAMA);
+	private static final Set<Mobilia> NA_PAREDE_2A = Set.of(QUADRO_DE_INVESTIGACAO, RISCOS_NA_PAREDE);
+	private static final Set<Mobilia> NO_TETO_2A = Set.of(PAINEL_DE_PALHETAS, MONITOR_DE_VOO, PLACA_DE_PICTOGRAMA);
+	private static final Set<Mobilia> PASSAVEIS_2A = Set.of(PORTICO_DETECTOR);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_2A = Set.of();
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_2A = Set.of(ESTEIRA_DE_BAGAGEM, CARRINHO_DE_BAGAGEM);
+	private static final Set<Mobilia> GUARDADOS_2A = Set.of();
+	private static final Set<Mobilia> DE_MADEIRA_2A = Set.of(QUADRO_DE_INVESTIGACAO, RISCOS_NA_PAREDE, EPI_DE_PRONTIDAO, ROUPA_DE_PROTECAO_QUIMICA);
+	private static final Set<Mobilia> DUPLOS_2A = Set.of(ESTEIRA_DE_RAIO_X);
+	/**
+	 * As variantes da 2A (a 0 é o desenho do moveis do lab; a do organizador de fila e a da mesa são as de hoje): a mesa de interrogatório 4
+	 * (só a argola; as algemas abertas na argola; a pasta e o copinho; as algemas e a pasta), a central de rádio 5 (cheia; os nichos vazios com
+	 * os cabos; o microfone pendurado até o chão; a militar, oliva com a chave de Morse; a militar saqueada), o quadro 6 (o mapa só; com os
+	 * alfinetes; as fotos e o barbante; meio despencado; rasgado; despencado com as fotos caídas no chão), os riscos 7 (poucos; a parede cheia;
+	 * o sol e a casinha; a contagem riscada em X; a carvão; apagados pela metade; as marcas de altura da casa), o EPI 6 (o cabideiro cheio,
+	 * meio vazio, vazio com o capacete; o kit inteiro, com a bota tombada, com o casaco jogado), a roupa 6 (a amarela; a laranja; rasgada; duas
+	 * lado a lado; o cabide vazio com o contador sozinho; a amarela com o contador), a mancha 3 (com os dois calços; só a mancha; um calço
+	 * caído), a esteira 6 (a reta; a curva; a boca com a cortina; a boca com as tiras faltando; a reta sem a lona; a reta com a mala), o
+	 * raio-x 6 (inteiro; a cortina rasgada; o painel arrombado; a mala presa; as bandejas em pilha na mesa; a bandeja com os pertences), as
+	 * bandejas 5 (a pilha alta; caídas em leque; com os pertences; a virada; a pilha baixa), o pórtico 4 (o bege; o cinza; sem um painel; com a
+	 * fita de interdição), o balcão do portão 4 (inteiro; sem o monitor; com os papéis; o microfone torto), o painel 7 (todo preto; com as
+	 * palhetas faltando; com as tortas; a moldura vazia; pendurado torto: os cinco na parede; o suspenso; o suspenso com as faltando), o monitor
+	 * 5 (as duas apagadas; uma trincada; uma faltando com os cabos; as duas faltando; o torto por um cabo), a placa 16 (os 6 pictogramas no
+	 * amarelo e no azul, suspensos; pendurada por um cabo, amarela e azul; na parede, amarela e azul), o carrinho 6 (vazio; com a mala e a
+	 * bolsa; com a mochila; a fila de três encaixados; sem uma roda; o vazio gasto de lado), o organizador de fila 6 (a fita azul de hoje; a
+	 * vermelha; a preta; a arrebentada pendurada; sem a fita; só a base).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_2A = Map.ofEntries(Map.entry(MESA_DE_INTERROGATORIO, 4), Map.entry(CENTRAL_DE_RADIO, 5),
+			Map.entry(QUADRO_DE_INVESTIGACAO, 6), Map.entry(RISCOS_NA_PAREDE, 7), Map.entry(EPI_DE_PRONTIDAO, 6), Map.entry(ROUPA_DE_PROTECAO_QUIMICA, 6),
+			Map.entry(MANCHA_NA_BAIA, 3), Map.entry(ESTEIRA_DE_BAGAGEM, 6), Map.entry(ESTEIRA_DE_RAIO_X, 6), Map.entry(BANDEJAS_DA_REVISTA, 5),
+			Map.entry(PORTICO_DETECTOR, 4), Map.entry(BALCAO_DO_PORTAO, 4), Map.entry(PAINEL_DE_PALHETAS, 7), Map.entry(MONITOR_DE_VOO, 5),
+			Map.entry(PLACA_DE_PICTOGRAMA, 16), Map.entry(CARRINHO_DE_BAGAGEM, 6), Map.entry(ORGANIZADOR_DE_FILA, 6));
 
 	/**
 	 * O estado do móvel: o de sempre (já velho), o gasto e o tombado; e, desde a parte 3 (a 1D, 18/10/2026), o ABERTO (as portas e as gavetas

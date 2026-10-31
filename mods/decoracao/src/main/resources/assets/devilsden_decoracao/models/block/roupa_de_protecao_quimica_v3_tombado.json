@@ -1,0 +1,353 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d3a_roupa_amarela": "devilsden_decoracao:block/d3a_roupa_amarela_gasto",
+    "d3a_visor": "devilsden_decoracao:block/d3a_visor_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d3a_roupa_laranja": "devilsden_decoracao:block/d3a_roupa_laranja_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        2.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            13.5,
+            14,
+            16.0
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "south": {
+          "uv": [
+            2,
+            13.5,
+            14,
+            16.0
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "east": {
+          "uv": [
+            3,
+            13.5,
+            14,
+            16.0
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "west": {
+          "uv": [
+            3,
+            13.5,
+            14,
+            16.0
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "texture": "#d3a_roupa_laranja"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        2.5,
+        4.5
+      ],
+      "to": [
+        12,
+        4,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            12,
+            12,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            12,
+            12,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            12,
+            12.5,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            12,
+            12.5,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            4.5,
+            12,
+            12.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.5,
+            12,
+            12.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2.5,
+        9
+      ],
+      "to": [
+        11,
+        5.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            10.5,
+            11,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "south": {
+          "uv": [
+            5,
+            10.5,
+            11,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "east": {
+          "uv": [
+            9,
+            10.5,
+            14,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "west": {
+          "uv": [
+            9,
+            10.5,
+            14,
+            13.5
+          ],
+          "texture": "#d3a_roupa_laranja"
+        },
+        "up": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#d3a_visor"
+        },
+        "down": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#d3a_roupa_laranja"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0,
+        6
+      ],
+      "to": [
+        3,
+        1.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            14.5,
+            3,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            14.5,
+            3,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            6,
+            14.5,
+            9,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            6,
+            14.5,
+            9,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            6,
+            3,
+            9
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            6,
+            3,
+            9
+          ],
+          "texture": "#plastico_preto"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            2,
+            14,
+            5,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            2,
+            14,
+            5,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            2,
+            15,
+            5
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            2,
+            15,
+            5
+          ],
+          "texture": "#plastico_preto"
+        }
+      }
+    }
+  ]
+}

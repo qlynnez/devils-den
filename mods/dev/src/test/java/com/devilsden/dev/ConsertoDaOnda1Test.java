@@ -213,14 +213,20 @@ class ConsertoDaOnda1Test {
 				}
 				comTeto += teto ? 1 : 0;
 			}
+			// a frente 2A (31/10/2026; o acréscimo do dono, a lista §1.2): o saguão a céu aberto ganha o check-in; na regra de antes dela, nenhum
 			int balcoes = 0;
-			for (Interiores.Movel m : Mobiliar.mobiliadoDoPredio(mundo, n.planta(), p).moveis()) {
+			for (Interiores.Movel m : Interiores.mobiliado(p, v).moveis()) {
 				balcoes += m.mobilia() == Mobilia.BALCAO_DE_CHECK_IN ? 1 : 0;
 			}
+			int balcoesAntes = 0;
+			for (Interiores.Movel m : com.devilsden.decoracao.RegraDa2A.naRegraDeAntes(() -> Interiores.mobiliado(p, v)).moveis()) {
+				balcoesAntes += m.mobilia() == Mobilia.BALCAO_DE_CHECK_IN ? 1 : 0;
+			}
 			String teto = comTeto == 0 ? "o saguão sem teto" : comTeto < fileira.size() ? "o saguão com parte do teto" : "o saguão com teto";
-			conta.merge(p.andares() + " andares, " + teto + ", " + (balcoes > 0 ? "com" : "sem") + " o check-in", 1, Integer::sum);
+			conta.merge(p.andares() + " andares, " + teto + ", " + (balcoes > 0 ? "com" : "sem") + " o check-in (antes da 2A: " + (balcoesAntes > 0 ? "com" : "sem") + ")", 1, Integer::sum);
 			if (comTeto == 0) {
-				assertEquals(0, balcoes, "o check-in no saguão sem teto: " + p);
+				assertEquals(0, balcoesAntes, "o check-in no saguão sem teto na regra de antes da 2A: " + p);
+				assertTrue(balcoes >= 0.8 * fileira.size(), "o saguão a céu aberto sem o check-in: " + balcoes + " de " + fileira.size() + " em " + p);
 			}
 		}
 		System.out.println("[medida] o check-in nos terminais a até 32.000 de (" + PX + ", " + PZ + "): " + conta);
