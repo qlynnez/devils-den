@@ -127,17 +127,20 @@ semente da base, da parte e do cômodo: o sorteio de antes não anda), na `Regra
 - **O PAIOL** (`InterioresDaBase.Paiol`, pela semente da base): o ARROMBADO (75%: as caixas de papelão e os engradados tombados, as caixas
   militares abertas, arrombadas e desmanchadas e os cunhetes abertos espalhados), o LACRADO (15%: tudo em ordem, nada tombado, os armários
   de armas fechados, as caixas militares fechadas em fila na parede e os cunhetes empilhados) e o MEIO ENTERRADO (10%: o entulho e o lixo da
-  terra que entrou até 1/3 do chão, a partir da porta; a caixa desmanchada). ⚑ A porta: o portão de aço do paiol é do desenho das Ruínas
+  terra que entrou até 1/3 do chão, a partir da porta; a caixa desmanchada). ⚑ O cômodo da base não marca a entrada (o `distancias()`
+  do Arranjo sai todo -1): a terra entra por um lado sorteado, o terço de células mais perto daquela beira (as fotos de 31/10/2026, d3-2s-b
+  e d3-2s-d, mostraram o paiol "meio enterrado" sem nada; o conserto e o teste que exige a terra vieram delas). ⚑ A porta: o portão de aço do paiol é do desenho das Ruínas
   (`DesenhosDaBase.paiol`) e fica fechado em todos (a folha deitada no chão e a torta são o "+2B" da linha: ficaram fora); o arrombado se lê
   por dentro.
 - **Os blocos militares emprestados** (os da 2B, das Ruínas: os coturnos, o equipamento do soldado, os cunhetes, a caixa militar; a forma do
   `PecaComForma`): o `InterioresDaBase.Emprestado` na `Mobiliada.militares`, girado com a colocada (o `noMundo`) e posto pelo `construir` só
   onde o mundo tem ar e a face firme embaixo, fora dos veículos da base, numa célula livre de móvel (o teste confere).
 - **Medido** (`Frente2STest.aBaseDaSaude`, as 120 bases do `InterioresDaBaseTest`): 13.624 beliches (o de antes 9%, o arrumado 30%, o
-  enrolado 22%, o desfeito 30%, o despencado 8,6%, nenhum par vizinho), os baús, a partida em 31 de 120 bases, o paiol arrombado em 83,
-  lacrado em 23 e enterrado em 14, 945 blocos militares emprestados. A prova (`DigitaisDa2STest`): na regra de antes da 2S, a digital de antes
-  das 120 bases exata (`0x3165D4F87550BA00`); com a 2S, fora do alojamento e do paiol, todo móvel igual, e neles os de antes no lugar. A
-  prova da 2B (`DigitalDosInterioresDaBaseTest`) roda na regra de antes da 2S.
+  enrolado 22%, o desfeito 30%, o despencado 8,6%, nenhum par vizinho), 3.523 baús (26% dos beliches), a partida em 31 de 120 bases, o
+  paiol arrombado em 83, lacrado em 23 e enterrado em 14 (a terra: 14,1 entulhos e lixos por base, nenhuma sem; nas bases dos outros paióis,
+  4,6), 940 blocos militares emprestados. A prova (`DigitaisDa2STest`): na regra de antes da 2S, a digital de antes das 120 bases exata
+  (`0x3165D4F87550BA00`); com a 2S (`0x5E573135431FDF4B`), fora do alojamento e do paiol, todo móvel igual (7.462), e neles os de antes no
+  lugar (20.988). A prova da 2B (`DigitalDosInterioresDaBaseTest`) roda na regra de antes da 2S.
 
 ## As correções do chão (a atualização de variação, frente 1C, 17/10/2026)
 

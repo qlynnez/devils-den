@@ -558,7 +558,9 @@ a foto no jogo. A chave é a `RegraDa2S` (decoração): na regra de antes (o Thr
   chão por dentro (o vidro é das Ruínas: fica); a meio saqueada, 15%, uma parede só); o CORREDOR LOTADO (2,8% dos corredores de cima: as
   camas no hall, as macas de rodas encostadas numa parede só, o soro ou o monitor, os biombos em metade, as cadeiras de rodas, a papelada; e
   a TRIAGEM LOTADA na recepção, 1,2%). **Medido** (`Frente2STest.asCenasDaSaudeFicamRaras`): a farmácia saqueada em 32 de 600 farmácias (λ ≈
-  0,32 por caminhada, com ~6 farmácias por caminhada); o corredor lotado em 12 e a triagem lotada em 1 de 200 hospitais.
+  0,32 por caminhada, com ~6 farmácias por caminhada) e a interna em 2 de 200 hospitais; o corredor lotado em 12 e a triagem lotada em 1
+  de 200 hospitais (λ ≈ 0,04). No jogo (as rodadas de 31/10/2026), a capela, o corredor lotado e o foco caído não aparecem a 16.000 de
+  (-4505, -4941): os mais perto ficam a ~18.000 a 21.000 (a busca do jogo até 32.000; o doc 05).
 - **O SOCORRO NA MARQUISE** (o "+2S" da linha da 2C): a mancha `SOCORRO` deixa de ser enchida como a da bagagem (`InterioresDaSaude.daSaude`,
   no `Mobiliar.manchas`); no lugar, o `InterioresDaSaude.socorrosPerto` (pela `NoHospital.Frente` de cada hospital perto: a mancha e a
   ambulância) põe a MACA DE RODAS no meio da mancha (de pé 60%, tombada 40%; em 25%, só a bolsa da 2C e o cilindro) e o CILINDRO DE

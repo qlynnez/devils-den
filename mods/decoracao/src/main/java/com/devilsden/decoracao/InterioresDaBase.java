@@ -526,6 +526,26 @@ public final class InterioresDaBase {
 						perto.add(i);
 					}
 				}
+				if (perto.isEmpty()) {
+					// o cômodo da base não marca a entrada (as fotos de 31/10/2026, d3-2s-b e d3-2s-d: o paiol meio enterrado saía sem a
+					// terra): ela entra por um lado sorteado, e o terço mais perto dessa beira fica com o entulho e o lixo
+					int minX = Integer.MAX_VALUE;
+					int maxX = Integer.MIN_VALUE;
+					int minZ = Integer.MAX_VALUE;
+					int maxZ = Integer.MIN_VALUE;
+					for (int i : c.celulas) {
+						minX = Math.min(minX, i % q.w);
+						maxX = Math.max(maxX, i % q.w);
+						minZ = Math.min(minZ, i / q.w);
+						maxZ = Math.max(maxZ, i / q.w);
+					}
+					int lado = r.nextInt(4);
+					int[] beira = {minZ, maxX, maxZ, minX};
+					for (int i : c.celulas) {
+						perto.add(i);
+						dist[i] = Math.abs((lado % 2 == 0 ? i / q.w : i % q.w) - beira[lado]);
+					}
+				}
 				perto.sort(java.util.Comparator.comparingInt(i -> dist[i]));
 				int terco = Math.max(2, c.tamanho() / 3);
 				for (int k = 0; k < Math.min(terco, perto.size()); k++) {

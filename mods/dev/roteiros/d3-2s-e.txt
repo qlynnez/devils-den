@@ -1,0 +1,38 @@
+# A FRENTE 2S (31/10/2026, a decoração parte 3, a onda 2): a 5ª rodada, num mundo NOVO (teste_d3_2s_e), a semente 20261003. O paiol MEIO
+# ENTERRADO com o conserto: o cômodo da base não marca a entrada, e a terra (o entulho e o lixo) não saía; agora ela entra por um lado
+# sorteado (o terço de células mais perto daquela beira). O paiol que o jogo achou na 3ª rodada, na base perto da metrópole (-3388, 75,
+# -4576), dos quatro lados. As nuvens: o run/options.txt.
+mundo teste_d3_2s_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -3388 -4576 40 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd saude2s ir paiol_enterrado 0 frente 2 0
+sincronizar 12000
+esperar 200
+foto d3s_e_paiol_enterrado
+comando dd saude2s ir paiol_enterrado 0 tras 2 0
+sincronizar 6000
+esperar 80
+foto d3s_e_paiol_enterrado_2
+comando dd saude2s ir paiol_enterrado 0 lado 2 0
+sincronizar 6000
+esperar 80
+foto d3s_e_paiol_enterrado_3
+comando dd saude2s ir paiol_enterrado 0 outro_lado 2 0
+sincronizar 6000
+esperar 80
+foto d3s_e_paiol_enterrado_4
+comando dd saude2s ir paiol_enterrado 0 cima 0 1
+sincronizar 6000
+esperar 80
+foto d3s_e_paiol_enterrado_de_cima
+comando gamemode creative
+sair

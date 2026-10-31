@@ -338,6 +338,9 @@ class Frente2STest {
 		int[] paiois = new int[3];
 		int militares = 0;
 		int vizinhos = 0;
+		int terra = 0;
+		int semTerra = 0;
+		int terraDosOutros = 0;
 		for (Porte p : Porte.values()) {
 			for (int k = 0; k < InterioresDaBaseTest.AMOSTRA; k++) {
 				InterioresDaBase.Mobiliada b = InterioresDaBaseTest.base(p, k);
@@ -370,6 +373,20 @@ class Frente2STest {
 				if (b.paiol() != null) {
 					paiois[b.paiol().ordinal()]++;
 				}
+				if (b.paiol() != null) {
+					// a terra que entrou no paiol meio enterrado (o entulho e o lixo da 2S; a foto de 31/10/2026 mostrou o paiol sem ela),
+					// contra a das bases dos outros paióis (o entulho da 2B, o de antes)
+					int aqui = 0;
+					for (Interiores.Movel m : b.moveis()) {
+						aqui += m.mobilia() == Mobilia.ENTULHO_SOLTO || m.mobilia() == Mobilia.LIXO_ESPALHADO ? 1 : 0;
+					}
+					if (b.paiol() == InterioresDaBase.Paiol.ENTERRADO) {
+						terra += aqui;
+						semTerra += aqui == 0 ? 1 : 0;
+					} else {
+						terraDosOutros += aqui;
+					}
+				}
 			}
 		}
 		int bases = 3 * InterioresDaBaseTest.AMOSTRA;
@@ -383,5 +400,11 @@ class Frente2STest {
 		assertTrue(partidas >= bases * 0.12 && partidas <= bases * 0.4, "a partida (1 em 4 bases): " + partidas);
 		assertTrue(paiois[0] > paiois[1] && paiois[1] > 0 && paiois[2] > 0, "os paióis");
 		assertTrue(militares > 0, "nenhum bloco militar emprestado");
+		double media = terra / (double) paiois[2];
+		double mediaDosOutros = terraDosOutros / (double) (paiois[0] + paiois[1]);
+		System.out.printf(Locale.ROOT, "[medida] o paiol meio enterrado: %d entulhos e lixos em %d bases (%.1f por base; %d sem nenhum); nas bases dos "
+				+ "outros paióis, %.1f por base%n", terra, paiois[2], media, semTerra, mediaDosOutros);
+		assertTrue(media >= mediaDosOutros + 2 && semTerra <= paiois[2] / 10, "a terra do paiol meio enterrado: " + media + " por base contra "
+				+ mediaDosOutros + ", " + semTerra + " sem nenhuma");
 	}
 }

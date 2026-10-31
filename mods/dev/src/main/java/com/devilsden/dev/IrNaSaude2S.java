@@ -45,9 +45,17 @@ final class IrNaSaude2S {
 	 */
 	static final int[] ALCANCES_DO_HOSPITAL = {2000, 6000, 16000};
 
-	/** As buscas de 'coisa' no jogo: a base pela lista longa, o hospital (os setores, as peças, as cenas, o socorro) só até 16.000. */
+	/**
+	 * As raras do hospital (a 2ª rodada, 31/10/2026: nenhuma a 16.000 no jogo; na conta, a mais perto da metrópole a ~15.300 a 16.000): a
+	 * capela, o corredor lotado e o foco caído vão até 32.000. A 1ª busca dessa caixa leva minutos (o roteiro pede "sincronizar 12000"); as
+	 * seguintes, na mesma caixa, saem do que o Rodovias já guardou.
+	 */
+	static final java.util.Set<String> RARAS = java.util.Set.of("capela", "corredor_lotado", "foco_caido");
+	static final int[] ALCANCES_DAS_RARAS = {2000, 6000, 16000, 32000};
+
+	/** As buscas de 'coisa' no jogo: a base pela lista longa, as raras do hospital até 32.000, o resto do hospital até 16.000. */
 	static int[] alcances(String coisa) {
-		return Saude2S.eDaBase(coisa) ? ALCANCES : ALCANCES_DO_HOSPITAL;
+		return Saude2S.eDaBase(coisa) ? ALCANCES : RARAS.contains(coisa) ? ALCANCES_DAS_RARAS : ALCANCES_DO_HOSPITAL;
 	}
 
 	private IrNaSaude2S() {

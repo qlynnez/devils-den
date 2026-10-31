@@ -1,0 +1,60 @@
+# A FRENTE 2S (31/10/2026, a decoração parte 3, a onda 2): a 4ª rodada, num mundo NOVO (teste_d3_2s_d), a semente 20261003. As raras do
+# hospital, que a 2ª rodada não achou a 16.000 de (-4505, -4941) (na conta, a mais perto da metrópole fica a ~15.300 a 16.000): a capela de
+# exaustão, o corredor lotado e o foco caído, pela busca do jogo até 32.000 (a 1ª leva minutos: o "sincronizar 12000"; as outras saem do que
+# o Rodovias já guardou). Em cada uma, a peça de perto pelo /dd saude2s ir e o cômodo pelo /dd decoracao ir, de lá. As nuvens: o run/options.txt.
+mundo teste_d3_2s_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -4505 -4941 40 0 90
+sincronizar 6000
+esperar 300
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------- a capela de exaustão
+comando dd saude2s ir capela 0 frente 2 0
+sincronizar 12000
+esperar 400
+foto d3s_d_capela
+comando dd decoracao ir laboratorio 0 capela_de_exaustao
+sincronizar 6000
+esperar 120
+foto d3s_d_laboratorio_da_capela
+# ------------------------------------------------------------------- o corredor lotado (a cena)
+comando dd ir -4505 -4941 40 0 90
+sincronizar 6000
+esperar 100
+comando dd saude2s ir corredor_lotado 0 cima 0 0
+sincronizar 12000
+esperar 400
+foto d3s_d_corredor_lotado_de_cima
+comando dd decoracao ir corredor_lotado 0
+sincronizar 6000
+esperar 120
+foto d3s_d_corredor_lotado
+# ------------------------------------------------------------------- o foco caído
+comando dd ir -4505 -4941 40 0 90
+sincronizar 6000
+esperar 100
+comando dd saude2s ir foco_caido 0 diagonal 2 0
+sincronizar 12000
+esperar 400
+foto d3s_d_foco_caido
+comando dd saude2s ir foco_caido 0 cima 0 0
+sincronizar 6000
+esperar 80
+foto d3s_d_foco_caido_de_cima
+# ------------------------------------------------------------------- o paiol meio enterrado: o lado da porta (o entulho e o lixo da terra que entrou)
+comando dd saude2s ir paiol_enterrado 0 tras 2 0
+sincronizar 12000
+esperar 400
+foto d3s_d_paiol_enterrado
+comando dd saude2s ir paiol_enterrado 0 lado 2 0
+sincronizar 6000
+esperar 80
+foto d3s_d_paiol_enterrado_2
+comando gamemode creative
+sair

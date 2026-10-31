@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 30/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt)
+atualizado: 31/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-e.txt)
 ---
 
 # Ferramentas de teste
@@ -382,6 +382,59 @@ distância 1 ainda deixa o miúdo pequeno: a câmera do voar põe o PÉ a 'altur
 meia laje; o log guarda os lugares) e o d3-2c-n (o tp a 1,4 bloco de cada um, olhando 49 graus para baixo, dos dois lados). Do -b em diante, cada lugar longe é procurado uma vez e as coisas
 do mesmo aeroporto e da mesma base saem da busca a partir de onde a câmera está; dentro dos prédios (a baia, o hangar), o espectador com a visão
 noturna; os miúdos, com a câmera mais alta (o y da conta fica abaixo do chão do jogo fora da pista). Cada rodada levou de 7 a 21 min.
+
+### A frente 2S da decoração parte 3 (31/10/2026): o /dd saude2s e os roteiros d3-2s
+A saúde e os interiores da base da 2S ([[14-a-decoracao]], [[16-as-bases-militares]]). Os comandos (proposta do agente):
+- `/dd saude2s ir COISA INDICE VISTA DIST ALT` (o `IrNaSaude2S`, pelo `Saude2S.achar` da decoração): a câmera a DIST da INDICE-ésima
+  coisa mais perto DE ONDE O JOGADOR ESTÁ e ALT acima dela, com a VISTA de sempre (o `IrNaColeta.voar`). As COISAS (`Saude2S.COISAS`): os
+  setores (`triagem`, `consultorio`, `laboratorio`, `farmacia_interna`, `corredor`, `centro_cirurgico`, `uti`: o meio do cômodo), as peças
+  (`maca_de_exame`, `escadinha`, `regua`, `regua_pendurada`, `cortina`, `cortina_meio_aberta`, `cortina_caida`, `foco`, `foco_caido`,
+  `mesa_cirurgica`, `bancada`, `capela`, `carrinho`, `placa`, `remedios`, `faixa`: o lugar do móvel; o de parede, o bloco de cima), as cenas
+  (`farmacia_saqueada`, `corredor_lotado`), o `socorro` (a maca ou o cilindro da mancha da 2C) e a base (`beliche_arrumado`,
+  `beliche_enrolado`, `beliche_despencado`, `bau`, `bau_arrombado`, `partida`, `paiol_arrombado`, `paiol_lacrado`, `paiol_enterrado`). As
+  buscas alargam: a base a 2.000, 6.000, 16.000, 32.000 e 64.000 (o BasesDoMundo é leve); as raras do hospital (a capela, o corredor
+  lotado, o foco caído) até 32.000; o resto do hospital só até 16.000.
+  ⚑ A 1ª rodada travou o servidor por mais de 6 min no socorro: sem socorro a 16.000 no jogo, a busca foi às caixas de 32.000 e 64.000
+  (o retrato da thread, o jstack: o `Rodovias.plantasPerto`). No jogo, a 1ª busca de 16.000 leva ~1 min 40 s; as seguintes na mesma caixa,
+  ~4 s (o Rodovias guarda as plantas). Busca rara pede `sincronizar 12000` no roteiro.
+- `/dd saude2s contar RAIO`: quantas de cada coisa a até RAIO, no chat e no log.
+- `/dd saude2s vitrine` e `/dd saude2s vitrine ver N`: o tablado com uma fileira por bloco novo (o beliche, o baú, o carro de limpeza, a
+  régua, a cortina, a maca de exame, a bancada, a capela, a mesa cirúrgica, o foco, os remédios, a faixa), cada variante inteira e depois o
+  gasto, o tombado, o aberto e o quebrado; o de parede com a parede atrás, o pendurado e o do trilho com o teto em cima, o duplo com as duas
+  metades; uma fileira a cada 7 blocos, e o "ver N" põe a câmera de frente para a fileira N, a 6 blocos (a fileira inteira no quadro). Com a
+  câmera virada para o sul, a 1ª coluna (a variante 0) fica na DIREITA da foto. O roteiro faz a vitrine no ar (o `/dd ir X Z 14 0 0`): no
+  chão, a câmera de perto ficou dentro do morro.
+
+**As buscas na conta** (o `Saude2SNasBuscasTest`, no mundo da semente 20261003, da metrópole das rodadas (-2720, -4573), com a lista longa
+de buscas): os setores e as peças do hospital da metrópole a 60 a 93 blocos; a farmácia saqueada a 312; o socorro a 68; a cortina meio
+aberta, a caída e o carrinho a ~1.380; a placa a 3.430; o corredor lotado e o foco caído a ~15.310 (o mesmo hospital) e a capela a 15.954;
+a base perto (os beliches, os baús, o paiol enterrado) a ~670; o paiol arrombado a 4.470; a partida a 16.679; o paiol lacrado a 45.810.
+
+**No jogo, os prédios não ficam onde a conta diz** (o chão de relevo dos testes; o diagnóstico de 31/10/2026: na conta, o `/dd decoracao ir
+triagem` acha a triagem no hospital da metrópole, a ~60 de (-2690, -4640); no jogo, a 1.313, noutro hospital; o hospital de (-1584, -5360)
+da conta fica em (-1619, -5395) no jogo, ~35 blocos deslocado e com outros setores). O que o jogo achou:
+
+| coisa | no jogo |
+|---|---|
+| a triagem e o consultório | o hospital de (-1619..-1596, -5395..-5372) |
+| o laboratório, a farmácia interna, o corredor, o centro cirúrgico, a UTI e as peças | o hospital de (-2324..-2281, -8142..-8102) (a maca de exame (-2286, 80, -8109), a régua (-2308, 76, -8125), a mesa cirúrgica (-2284, 76, -8109), os remédios (-2289, 76, -8117), a faixa (-2295, 84, -8120), as cortinas (-2292, 81, -8116), o carrinho (-2316, 88, -8134), a placa (-2321, 80, -8127)) |
+| a farmácia saqueada | a farmácia de (-4507..-4500, -4950..-4940) |
+| os beliches e os baús | a base de (-3371, 75, -4617) (a da conta fica a ~670 da metrópole, noutro lugar) |
+| a partida às pressas e o paiol arrombado | a base de (7837..7852, 69, 4348) |
+| o paiol lacrado; o meio enterrado | (-26661, 71, 7405); (-14993, 87, 16564) |
+| o socorro (a maca e o cilindro) | (-5356, 85, -2391), o hospital da marquise da 2C |
+| a capela, o corredor lotado e o foco caído | NENHUM a 16.000 de (-4505, -4941) (a 2ª rodada); até 32.000 (a 4ª): a capela (gasto, meio aberta) em (-6565, 74, 13301), no laboratório de 6 células do hospital de (-6587..-6562, 13286..13311); o corredor lotado no hospital de (-24885..-24860, -4144..-4118) (166 células: 22 camas, 12 cadeiras de espera); o foco caído em (-442, 100, 15197). A 1ª busca de 32.000 levou 6 min 22 s; as outras duas, ~20 s |
+| o paiol meio enterrado (com o conserto da terra) | (-3388, 75, -4576), na base perto da metrópole (a 5ª rodada) |
+
+**Os roteiros:** o d3-2s (teste_d3_2s, a 1ª rodada, 14 fotos que valem: os setores e as peças do hospital; a vitrine no chão, o socorro e o
+resto saíram dele: a rodada foi parada no socorro), o d3-2s-b (teste_d3_2s_b, a 2ª: a vitrine no ar fileira a fileira, as peças de novo
+com o olho 2 acima do piso, o centro cirúrgico e o corredor pelo `/dd decoracao ir AMBIENTE 0 MOVEL`, a farmácia saqueada, a base e o
+socorro; 17 min), o d3-2s-c (teste_d3_2s_c, a 3ª: a maca de exame e as cortinas a 2 blocos, de frente e de trás; os beliches de cima e de
+lado; o socorro de cima e dos lados; 5 min), o d3-2s-d (teste_d3_2s_d, a 4ª: as raras até 32.000; 10 min) e o d3-2s-e (teste_d3_2s_e,
+a 5ª: o paiol meio enterrado dos quatro lados e de cima, depois do conserto da terra; 2 min).
+Dentro dos cômodos de 3 de largo, a câmera a 4 blocos na diagonal cai na parede (o espectador vê através dela): a 2 blocos, de frente ou
+de trás; a peça do chão com o olho 2,1 acima do piso (a ALT 0; com a -1, o olho fica rente ao chão); a faixa de lado (ao longo do
+corredor: a frente dela aponta para a parede) e de cima.
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
