@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **49 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **51 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -57,6 +57,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-conta-nao-e-o-mundo]] | contar o que o plano quer pôr não prova o que o mundo recebe: a regra de colocação (a face firme, o chão que a obra fez) recusa em silêncio; o teste passa cada item pela regra do mundo, no chão da obra, ou lê o save | FORTE | build |
 | [[o-leito-de-todas-as-ruas-estoura-o-custo]] | peça da rua que pergunta o Leito a todas as ruas, coluna por coluna, estoura o custo (169 ms na 1R, 330,7 na 2R): pergunte só às ruas da célula, num índice que guarda a ordem da planta (o mesmo empate, as mesmas digitais) | FORTE | jogo |
 | [[o-desenho-cru-tem-leitores]] | o desenho cru do Arquiteto é lido pela varredura da queda e pelo medidor de silhuetas: peça nova no desenho entra de um jeito que eles não vejam (o desenho sem ela), senão os planos da queda e as silhuetas mudam | FORTE | jogo |
+| [[um-zero-na-medida-e-defeito]] | os testes de proteção (não encosta, não sobrepõe, é raro) passam com zero itens: todo item novo tem um teste que exige ao menos um no mundo de amostra, e um zero na medida é defeito a explicar antes do build | FORTE | build |
+| [[a-troca-no-lugar-confere-so-o-que-e-novo]] | o veículo novo que entra no lugar de um de hoje confere só o que acrescenta: a reserva que o de hoje já ocupa não pode barrar a troca, senão ela nunca acontece e nenhum teste percebe | FORTE | jogo |
 | [[a-neblina-do-blender-vai-numa-caixa]] | no Blender 5.2 a neblina posta no "mundo" é infinita e engole o céu e o sol (render preto): ela vai numa caixa de volume do tamanho da cena | FORTE | video |
 | [[o-volume-longe-se-faz-em-miniatura]] | volume a mais de 1 km vira bloco no EEVEE: faça em miniatura, com a câmera perto, e ponha na cena como placa; o Cycles pela HIP da 680M derrubou o Blender | FORTE | video |
 | [[o-blender-por-codigo-confia-no-tipo]] | por código, reavalie a cena antes de medir (o objeto novo não tem posição), ache o nó pelo tipo (o Blender do dono é em português) e regrave a chave no mesmo quadro (a Action do 5.x não tem fcurves) | ÚTIL | video |
@@ -117,6 +119,8 @@ render e a pós).
 | "a conta diz que tem N, a foto mostra vazio" / "o teste conta os itens do plano" / "o item novo está no mundo?" | [[a-conta-nao-e-o-mundo]] |
 | "a sinalização ficou lenta" / "o custo da queda estourou no Carros" / "vamos perguntar a todas as ruas da cidade" | [[o-leito-de-todas-as-ruas-estoura-o-custo]] |
 | "vamos pôr a peça no desenho do prédio" / "os planos da queda mudaram" / "a silhueta mudou sem a gente mexer nela" | [[o-desenho-cru-tem-leitores]] |
+| "os testes passaram, mas não aparece nenhum" / "a medida deu 0" / "é só raro" | [[um-zero-na-medida-e-defeito]] |
+| "a troca deu zero" / "o veículo novo entra no lugar do de hoje" / "por que a troca nunca acontece?" | [[a-troca-no-lugar-confere-so-o-que-e-novo]] |
 | "o render saiu preto" / "vamos pôr neblina (poeira) na cena do vídeo" / "o céu sumiu no Blender" | [[a-neblina-do-blender-vai-numa-caixa]] |
 | "vamos pôr uma explosão (nuvem, fumaça) no horizonte" / "o volume saiu em blocos" / "vamos renderizar no Cycles" | [[o-volume-longe-se-faz-em-miniatura]] |
 | "a câmera foi parar debaixo do chão" / "o nó Principled BSDF não existe" / "action.fcurves deu erro" | [[o-blender-por-codigo-confia-no-tipo]] |

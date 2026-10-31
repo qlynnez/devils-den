@@ -3,7 +3,7 @@ title: A conta não é o mundo: o que vai ao jogo se prova no que o mundo aceita
 atualizado: 30/10/2026
 forca: FORTE
 tema: build
-responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo" · "a peça planejada não nasceu"
+responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo" · "a peça planejada não nasceu" · "sumiu na meia laje"
 ---
 
 ## A regra
@@ -26,6 +26,13 @@ o item seria recusado; na dúvida, lê o save.
   pista de terra (a cobertura, o buraco, a borda esfarelada), e ali a tampa não nasceu: a foto `d3r_b_tampa` mostrou a rua
   coberta de terra, sem a tampa. O conserto: a tampa só onde a Estrada põe o asfalto, pela mesma conta do `Estrada.pista`
   (3.910 tampas de ferro; antes da regra, 4.251; [[../arquitetura/08-cidades-e-estradas]], "A frente 2R da cidade").
+- **30/10/2026, a frente 2C (a pista de meia laje):** a pista da rodovia sobe em meia laje (meio bloco acima do chão), e a regra do mundo
+  descarta o que ficaria no ar: a peça de veículo mais baixa que meio bloco perdia a célula do meio (25 de 62 peças; o teto e as portas do
+  carro cortado no resgate não apareciam no jogo), e o miúdo, que pede a face firme, nunca nascia na pista (o desencarcerador do resgate).
+  Os testes passavam porque o chão deles era inteiro. Os consertos: a peça baixa ganha a célula do meio (o `Estacionar.celulaDoMeio`), e o
+  desencarcerador e os cones vão só para uma coluna de topo inteiro, ao lado do carro ou no acostamento (o `Resgates.chaoInteiro`: nas 20
+  cenas da amostra, os 82 miúdos em topo inteiro e o desencarcerador em todas). Na encosta, os pertences do bloqueio procuram o chão a até
+  2 blocos da altura da conta ([[../arquitetura/09-os-carros]], "A decoração parte 3, a frente 2C").
 
 ## Como usar
 - **Ao medir uma colocação nova:** além de contar no plano, chame a regra de colocação do mundo (o `Mobiliar.cabe`, o
@@ -34,6 +41,8 @@ o item seria recusado; na dúvida, lê o save.
 - **Na entrega:** "N no plano" e "N no mundo" são frases diferentes; diga qual foi medida.
 - **A peça que vai sobre a obra de outro** (a tampa na pista da Estrada): planeje pela regra de quem escreve aquele chão no
   mundo, não pela planta.
+- **O chão que sobe em meia laje** (a pista da rodovia, a plataforma do metrô): ponha a meia laje no chão do teste e passe a peça pela
+  regra do mundo; o que é mais baixo que meio bloco, ou pede a face firme, não nasce ali.
 
 ## Os limites
 - **O chão do teste:** no relevo de mentira dos testes, o y é o do teste; no jogo, vale o da obra de verdade

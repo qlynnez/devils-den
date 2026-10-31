@@ -1142,7 +1142,8 @@ bordo, o desencarcerador e a bolsa de resgate (3 formas x 4 cores cada), postos 
   pátios de apreensão; na pose da viatura, só se a pegada maior não encosta nos veículos do lugar, nos vizinhos (a Frota da rua, as motos da
   polícia) e cabe na rua ou no desenho (`Vagas.cabe`). Na rua, valem só as reservas NOVAS (o mobiliário, os bloqueios): as que a viatura de
   hoje no lugar dele não pega (⛑ 30/10/2026: a viatura do bloqueio fica dentro da reserva do próprio bloqueio, e a regra de "nenhuma reserva"
-  nunca deixava trocar: no mundo da semente 20261003, as 19 viaturas de 10 bloqueios, nenhum camburão).
+  nunca deixava trocar: no mundo da semente 20261003, as 19 viaturas de 10 bloqueios, nenhum camburão;
+  [[../aprendizados/a-troca-no-lugar-confere-so-o-que-e-novo]]).
 - **O pátio de apreensão** (`NoPatioDaDelegacia`): no pátio de trás da delegacia (a base 11), em 20% das delegacias da metrópole e 8% das da
   vila: só motos (6 a 14), motos e carros, o monte (algumas de rodas para o alto), a fileira certinha, o meio vazio (3 motos); a viatura velha
   sem rodas (10%), o camburão (10%), a moto da polícia (20%: o pátio de trás que a 1C deixou para a base 11), o carro do teto cortado (5%), a
@@ -1353,7 +1354,8 @@ No mundo 11 (`ComposicoesTest.mundo`), com os tipos e os lugares da seção "A d
   das caminhadas. As 76 checagens passam: o caminhão de lixo 0,533 por caminhada (a catraca 0,55) e nenhum fora da rua.
 
 ### Na conta (a decoração parte 3, a frente 2C, 30/10/2026: Frente2CTest e as provas de antes)
-No mundo 11 (`ComposicoesTest.mundo`; as bases também no 22), com os lugares da seção "A decoração parte 3, a frente 2C":
+No mundo 11 (`ComposicoesTest.mundo`; as bases também no 22), com os lugares da seção "A decoração parte 3, a frente 2C", e cada linha
+com o mínimo exigido no `Frente2CTest` ([[../aprendizados/um-zero-na-medida-e-defeito]]):
 - **o camburão:** na frente de 6 das 38 delegacias com a viatura (de 88; o sorteio é 30%, e a pegada maior não cabe em metade delas), em 190
   das 817 viaturas dos bloqueios das cidades (23%) e em 95 das 353 viaturas de 51 presídios (27%).
 - **o pátio de apreensão:** em 20 das 88 delegacias (23%; todas têm o pátio de trás da base 11): só motos 10, motos e carros 5, o monte 4, a

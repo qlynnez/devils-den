@@ -14,10 +14,10 @@ em `f3cf1083`, que envelhece).
 **A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
-conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B e a 2R feitas e integradas (`70d63fb8` e `415293a0`, 30/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/` e `decoracao3-2r/`); a próxima é a 2C.** O dono respondeu às 13 perguntas e tirou as restrições
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R e a 2C feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026; as
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/` e `decoracao3-2c/`); a próxima é a 2S.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B e as 11 da 2R (74 ao todo).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R e as 17 da 2C (91 ao todo).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -105,6 +105,28 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   largura). Os cortes: o sanfonado nas lojas e farmácias, a banca tombada e a da praça seca das torres, o degrau entre os lotes, a
   vitrine dos blocos. ⚠ Para o dono: a banca na rotatória (40%), o sanfonado nas lojas, a pedra portuguesa em 30% das praças, os pesos
   dos materiais da calçada e a frequência das tampas (uma a cada ~110 blocos de rua).
+- **A onda 2, a frente 2C (30/10/2026, feita no ramo `worktree-agent-a09a2c52ac38b0774`: os WIP `0e94c113`, `3b75cb78` e `f79f5108`, o
+  fechamento `ce01fd12` e as duas revisões do integrador, `5f7e46fd` e `aaceabab`; o merge `acbad7d1` e as pranchas são do integrador):**
+  as 17 linhas da 2C no Carros: o camburão (na frente da delegacia, nos bloqueios, nos presídios e nos pátios), o pátio de apreensão, o
+  desencarcerador, o carro do teto cortado (o treino no quartel e o resgate na rodovia), o caminhão na baia, o caça em manutenção, os
+  pertences largados, a ambulância de caixa, o socorro na marquise, o gerador, o rebocador, a esteira de porão, o motor no berço, a mala
+  rígida, a bolsa de viagem, o carrinho de bordo e a cena do atendimento parado. A chave é a `RegraDa2C`: na regra de antes, as listas de
+  antes saem exatas; com ela, só os veículos da 2C entram, e trocam só as viaturas, as ambulâncias e os carros do resgate (a prova do
+  limite em 10.022 chunks: 115 veículos da 2C e 38 trocas). A medida achou dois zeros, consertados: o rebocador (0 em 8 aeroportos; agora
+  7, solto ao lado do avião quando o nariz não deixa lugar) e o camburão do bloqueio (0 de 817 viaturas; agora 190;
+  [[../../../aprendizados/a-troca-no-lugar-confere-so-o-que-e-novo]] e [[../../../aprendizados/um-zero-na-medida-e-defeito]]). A revisão
+  das fotos devolveu duas vezes ao mesmo agente: na 1ª, o teto e as portas do resgate, que sumiam na meia laje da pista (a peça baixa sem
+  a célula do meio), e as formas do motor no berço, da mala rígida, da bolsa de viagem e do desencarcerador; na 2ª, o desencarcerador do
+  resgate, que a regra dos miúdos nunca punha na pista (agora só numa coluna de topo inteiro, fora da meia laje, como os cones: o
+  `Resgates.chaoInteiro`; nas 20 cenas da amostra, os 82 miúdos em topo inteiro e o desencarcerador em todas), o build inteiro no código
+  final e os mínimos no `Frente2CTest` ([[../../../aprendizados/a-conta-nao-e-o-mundo]]). O build: 1.069 casos em 175 classes, nenhuma
+  falha (pela vaga, das 22:47 às 23:09, no código final). As rodadas: `teste_d3_2c` e `_b` a `_n`. As pranchas:
+  `docs/design/fotos/decoracao3-2c/` (6 pranchas; as fotos reduzidas a 960 de largura). Os cortes: a van sem maca ou com o armário aberto,
+  a porta do xadrez arrancada no chão, as formas rachada e de estojo de violão das malas, o carrinho meio enterrado, as persianas abertas
+  (para a 4C), a ambulância de caixa na rua, os tambores no carro de treino, a mesa, a cadeira, a carreta e o calço do atendimento (para a
+  onda 4). ⚠ Para o dono: o socorro ao comprido debaixo da marquise (o "de ré" não cabe nos 4 blocos de fundo do lote); o rebocador
+  engatado só onde há lugar na frente do nariz (ou afastar a barra de parada nas Ruínas); o caminhão na baia em só 5 de 25 cenas; perto da
+  metrópole das rodadas nenhuma delegacia tem viatura na frente (17 a até 16.000), e o camburão de frente não aparece ali.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -145,7 +167,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B e a 2R (30/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -161,7 +183,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (74 riscadas: a onda 1, 18/10/2026, a 2B e a 2R, 30/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (91 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]
