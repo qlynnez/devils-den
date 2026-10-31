@@ -1103,6 +1103,8 @@ public final class Estabelecimentos {
 		}
 		int meio = (bx0 + bx1) / 2;
 		Arquiteto.porta(v, meio, bz0, true);
+		// a marca da porta (a 3R, 31/10/2026: o X da fita zebrada da porta lacrada; nenhuma célula muda)
+		v.marcar(meio, 1, bz0, N, Volume.PORTA, 0);
 		for (int x = meio - 1; x <= meio + 2; x++) {
 			v.por(x, 3, bz0 - 1, Peca.LAJE);
 		}

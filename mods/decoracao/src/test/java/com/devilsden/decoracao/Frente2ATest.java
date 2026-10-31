@@ -113,7 +113,7 @@ class Frente2ATest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
-		Map<Tipo, Long> d = RegraDa2A.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
+		Map<Tipo, Long> d = RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra())));
 		Map<Tipo, Long> main = doMain();
 		for (Tipo t : InterioresTest.TIPOS) {
 			assertEquals(main.get(t), d.get(t), t + ": na regra de antes da 2A, a digital do main");
@@ -130,7 +130,7 @@ class Frente2ATest {
 
 	@Test
 	void comA2ASoMudamOsLugaresDela() {
-		Map<Tipo, Long> d = DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra());
+		Map<Tipo, Long> d = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		Map<Tipo, Long> main = doMain();
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo t : InterioresTest.TIPOS) {

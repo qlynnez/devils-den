@@ -92,7 +92,88 @@ public final class PlantaDaRodovia implements Planta {
 				planta.tentar(povoados, greide, desgaste, k * CADA + 400 + povoados.dado(t.semente(), k, 504) * 800, 10 + k);
 			}
 		}
+		// a borracharia de beira de estrada (a 3R, 31/10/2026): um lugar novo, depois dos postos, com o sal próprio, no fim da lista (os postos
+		// e o sorteio deles ficam os de antes; quem lê os prédios da rodovia (a cerca, as placas, a pista de terra) foge dela como foge do posto)
+		if (RegraDa3R.ativa()) {
+			planta.borracharias(povoados, greide, desgaste);
+		}
 		return planta;
+	}
+
+	/** As borracharias da rodovia (Borracharias): a cada CADA blocos, a chance; longe dos postos, de outra e das cidades (LONGE). */
+	private void borracharias(Povoados povoados, Greide greide, Desgaste desgaste) {
+		Trecho t = this.rodovia;
+		double comprimento = t.comprimento();
+		int postos = this.predios.size();
+		for (int k = 0; (k + 1) * Borracharias.CADA < comprimento; k++) {
+			if (Borracharias.dado(t.semente(), k, Borracharias.C_LUGAR) >= Borracharias.CHANCE) {
+				continue;
+			}
+			double s = k * Borracharias.CADA + 300 + Borracharias.dado(t.semente(), k, Borracharias.C_LUGAR + 100) * (Borracharias.CADA - 600);
+			if (s < t.a().raio() + Borracharias.LONGE || s > comprimento - t.b().raio() - Borracharias.LONGE) {
+				continue;
+			}
+			boolean longe = true;
+			for (int i = 0; i < this.predios.size() && longe; i++) {
+				Predio q = this.predios.get(i);
+				Povoados.Posicao pq = Povoados.posicao(t, (q.x0() + q.x1() + 1) / 2.0, (q.z0() + q.z1() + 1) / 2.0);
+				longe = pq == null || Math.abs(pq.estacao() - s) >= Borracharias.LONGE;
+			}
+			if (longe) {
+				this.borracharia(povoados, greide, desgaste, s, k, postos);
+			}
+		}
+	}
+
+	/** Uma borracharia na estação s (o molde do tentar do posto: o lote fora da pista, a pista plana, o chão perto do asfalto, longe de tudo). */
+	private void borracharia(Povoados povoados, Greide greide, Desgaste desgaste, double s, long k, int postos) {
+		Trecho t = this.rodovia;
+		if (desgaste.destruido(t, s) || desgaste.destruido(t, s - 20) || desgaste.destruido(t, s + 20)) {
+			return;
+		}
+		long semente = Povoados.mistura(t.semente() ^ Borracharias.SAL_DAS_BORRACHARIAS ^ Povoados.mistura(k * 0x9E37L + 0xB0AAL));
+		int lado = Borracharias.dado(semente, 0, Borracharias.C_LADO) < 0.5 ? 1 : -1;
+		double[] p = Povoados.pontoNaEstacao(t, s);
+		double[] dir = Povoados.direcaoNaEstacao(t, s);
+		double nx = -dir[1] * lado;
+		double nz = dir[0] * lado;
+		Frente frente = Math.abs(nx) >= Math.abs(nz) ? nx > 0 ? Frente.OESTE : Frente.LESTE : nz > 0 ? Frente.NORTE : Frente.SUL;
+		int[] lote = Borracharias.lote(semente);
+		boolean troca = frente == Frente.LESTE || frente == Frente.OESTE;
+		int lx = troca ? lote[1] : lote[0];
+		int lz = troca ? lote[0] : lote[1];
+		int[] faixa = Povoados.indicesPerto(t, p[0] - 60, p[1] - 60, p[0] + 60, p[1] + 60, 0);
+		if (faixa == null) {
+			return;
+		}
+		int[] r = null;
+		for (int passo = 0; passo < 12 && r == null; passo++) {
+			double d = Borracharias.RECUO + passo + (troca ? lx : lz) / 2.0;
+			int mx = (int) Math.floor(p[0] + nx * d);
+			int mz = (int) Math.floor(p[1] + nz * d);
+			int[] c = {mx - lx / 2, mz - lz / 2, mx - lx / 2 + lx - 1, mz - lz / 2 + lz - 1};
+			if (doLado(t, c, faixa, lado, Borracharias.RECUO)) {
+				r = c;
+			}
+		}
+		if (r == null) {
+			return;
+		}
+		double h = greide.altura(t, s);
+		if (Math.abs(greide.altura(t, s + 10) - greide.altura(t, s - 10)) > 2) {
+			return;
+		}
+		int piso = (int) Math.floor(h);
+		for (int[] c : new int[][] {{(r[0] + r[2]) / 2, (r[1] + r[3]) / 2}, {r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
+			if (Math.abs(greide.chaoEm(c[0], c[1]) - piso) > 3) {
+				return;
+			}
+		}
+		if (!this.longeDeTudo(povoados, r) || !CorredorDoTrilho.longe(r, this.trilhos)) {
+			return;
+		}
+		double estado = 0.8 + 0.15 * Borracharias.dado(semente, 0, Borracharias.C_ESTADO);
+		this.predios.add(new Predio(Tipo.BORRACHARIA, r[0], r[1], r[2], r[3], 1, piso, Borracharias.estilo(semente), frente, estado, semente));
 	}
 
 	/** "candidatos 40, ... postos 12": o que aconteceu com os candidatos a posto até agora, neste jogo. */
@@ -168,13 +249,18 @@ public final class PlantaDaRodovia implements Planta {
 
 	/** Todo o contorno do lote fica do lado 'lado' da pista, a RECUO ou mais do meio dela. */
 	private static boolean doLado(Trecho t, int[] r, int[] faixa, int lado) {
+		return doLado(t, r, faixa, lado, RECUO);
+	}
+
+	/** O contorno do lote do lado 'lado', a 'recuo' ou mais do meio da pista (a borracharia, a 3R: mais longe que o posto). */
+	private static boolean doLado(Trecho t, int[] r, int[] faixa, int lado, double recuo) {
 		for (int x = r[0]; x <= r[2]; x++) {
 			for (int z = r[1]; z <= r[3]; z++) {
 				if (x != r[0] && x != r[2] && z != r[1] && z != r[3]) {
 					continue;
 				}
 				Povoados.Posicao pos = Povoados.posicao(t, x + 0.5, z + 0.5, faixa[0], faixa[1]);
-				if (pos == null || pos.lado() * lado < RECUO) {
+				if (pos == null || pos.lado() * lado < recuo) {
 					return false;
 				}
 			}

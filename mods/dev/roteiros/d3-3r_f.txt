@@ -1,0 +1,30 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 6ª rodada, a das três que a 5ª ainda não mostrou de perto (a cruz caída, a
+# defensa amassada e a interdição com os cavaletes), num mundo NOVO (teste_d3_3r_f), a semente 20261003, a origem fixa (-2720, -4573). As
+# nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+comando dd rua3r ir cruz_caida 0 cima 0 6
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida_cima
+comando dd rua3r ir cruz_caida 0 lado 4 1
+sincronizar 10000
+esperar 600
+foto d3r_cruz_caida_lado
+comando dd rua3r ir defensa_amassada 0 diagonal 5 2
+sincronizar 10000
+esperar 600
+foto d3r_defensa_amassada_diagonal
+comando dd rua3r ir interdicao_cavaletes 0 diagonal 6 3
+sincronizar 10000
+esperar 600
+foto d3r_interdicao_cavaletes_diagonal

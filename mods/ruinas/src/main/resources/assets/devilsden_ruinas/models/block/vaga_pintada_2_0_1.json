@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "tinta": "devilsden_ruinas:block/r3_vaga_carro_apagada",
+  "particle": "devilsden_ruinas:block/r3_vaga_carro"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "to": [
+    16.0,
+    0.05,
+    16.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#tinta",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

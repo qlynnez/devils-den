@@ -29,7 +29,8 @@ class PlantaDaRodoviaTest {
 			Povoado b = new Povoado(Povoados.Tipo.VILA, a.x() + (int) (Math.cos(angulo) * 3200), a.z() + (int) (Math.sin(angulo) * 3200), 120, 2000 + i);
 			Trecho t = POVOADOS.trecho(a, b);
 			km += t.comprimento() / 1000;
-			for (Predio p : PlantaDaRodovia.de(t, POVOADOS, plano, desgaste).predios()) {
+			// os postos (a borracharia da 3R, 31/10/2026, fica no fim da lista: o Frente3RTest; aqui, a regra de antes)
+			for (Predio p : com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> PlantaDaRodovia.de(t, POVOADOS, plano, desgaste)).predios()) {
 				postos++;
 				assertEquals(Tipo.POSTO, p.tipo());
 				assertEquals(70, p.piso(), "o pátio do posto fica na altura do asfalto");

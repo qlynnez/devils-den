@@ -275,6 +275,10 @@ public final class Construcao {
 				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 			}
 			BlockState estado = bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto);
+			if (Obras3R.minha(peca)) {
+				// a 3R (31/10/2026): o andaime, o tapume, o coreto e o pneu-placa, o estado pela posição e pela semente do prédio
+				estado = Obras3R.estado(v, lx, ly, lz, peca, v.rumo(lx, ly, lz), p, x, piso + ly, z);
+			}
 			if (peca == Peca.CALCADA && p.tipo() == Predio.Tipo.PRACA) {
 				// a praça da vila de pedra portuguesa (a calçada de cada lote, a 2R: 30% das vilas; o desenho da praça não muda)
 				int pedra = com.devilsden.ruinas.estrada.CalcadaDosLotes.pedraDaPraca(p.semente());
@@ -317,6 +321,15 @@ public final class Construcao {
 			if (n.x() == lx && n.z() == lz && level.getBlockState(pos.set(x, piso + n.y(), z)).isAir()) {
 				level.setBlock(pos, numero(n), 2);
 			}
+		}
+		// a 3R (31/10/2026): os cartazes colados (a lista à parte, na célula de ar colada na parede) e o X da fita na porta da delegacia
+		for (Volume.Marca c : v.colados()) {
+			if (c.x() == lx && c.z() == lz && level.getBlockState(pos.set(x, piso + c.y(), z)).isAir()) {
+				level.setBlock(pos, Obras3R.cartaz(c), 2);
+			}
+		}
+		if (p.tipo() == Predio.Tipo.DELEGACIA) {
+			Obras3R.fitaNaPorta(level, pos, p, v, lx, lz, x, z);
 		}
 	}
 

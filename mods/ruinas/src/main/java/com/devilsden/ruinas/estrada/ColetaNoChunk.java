@@ -41,9 +41,53 @@ public final class ColetaNoChunk {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Ponto p : PontosDeColeta.perto(rodovias, x0, z0, x0 + 15, z0 + 15)) {
-			fez |= por(level, pos, p);
+			if (p.tipo() != PontosDeColeta.Tipo.ENTULHO) {
+				fez |= por(level, pos, p);
+			}
+		}
+		// a caçamba de entulho (a 3R, 31/10/2026): as 6 partes (e o entulho da tombada) que caem neste chunk, o ponto pode estar no vizinho
+		for (Ponto p : PontosDeColeta.perto(rodovias, x0 - 3, z0 - 3, x0 + 18, z0 + 18)) {
+			if (p.tipo() == PontosDeColeta.Tipo.ENTULHO) {
+				for (int[] c : PontosDeColeta.celulas(p)) {
+					if (c[0] >= x0 && c[0] <= x0 + 15 && c[1] >= z0 && c[1] <= z0 + 15) {
+						fez |= parteDoEntulho(level, pos, p, c);
+					}
+				}
+			}
 		}
 		return fez;
+	}
+
+	/** Uma parte da caçamba de entulho (ou o entulho espalhado da tombada) na célula c ({x, z, parte}). */
+	private static boolean parteDoEntulho(WorldGenLevel level, BlockPos.MutableBlockPos pos, Ponto p, int[] c) {
+		pos.set(c[0], p.y(), c[1]);
+		if (level.isOutsideBuildHeight(pos) || !livre(level.getBlockState(pos))) {
+			return false;
+		}
+		BlockState baixo = level.getBlockState(pos.set(c[0], p.y() - 1, c[1]));
+		if (baixo.getBlock() instanceof SlabBlock && baixo.getValue(SlabBlock.TYPE) == SlabType.BOTTOM && !p.naPista()) {
+			level.setBlock(pos, BlocosRuinas.CALCADA.defaultBlockState(), 2);
+			baixo = level.getBlockState(pos);
+		}
+		if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+			return false;
+		}
+		BlockState s;
+		if (c[2] < 0) {
+			s = (c[0] + c[1]) % 2 == 0 ? BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState() : BlocosRuinas.ENTULHO.defaultBlockState();
+		} else {
+			Direction frente = switch (p.rumo() & 3) {
+				case 1 -> Direction.EAST;
+				case 2 -> Direction.SOUTH;
+				case 3 -> Direction.WEST;
+				default -> Direction.NORTH;
+			};
+			s = com.devilsden.ruinas.BlocosDaRua3R.CACAMBA_DE_ENTULHO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(com.devilsden.ruinas.BlocosDaRua3R.PARTE_6, c[2]).setValue(com.devilsden.ruinas.BlocosDaRua3R.COR_5, p.modelo() % 5)
+					.setValue(com.devilsden.ruinas.BlocosDaRua3R.ESTADO_5, p.estado() % 5);
+		}
+		level.setBlock(pos.set(c[0], p.y(), c[1]), s, 2);
+		return true;
 	}
 
 	/** O bloco do ponto (a lixeira pelo modelo, a forma, a ferrugem e a sacola; a caçamba pelo estado), virado pelo rumo. */

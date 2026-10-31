@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "prancha": "devilsden_ruinas:block/r3_prancha",
+  "particle": "devilsden_ruinas:block/r3_prancha"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    15.0,
+    1.0,
+    7.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#prancha"
+    },
+    "south": {
+     "texture": "#prancha"
+    },
+    "east": {
+     "texture": "#prancha"
+    },
+    "west": {
+     "texture": "#prancha"
+    },
+    "up": {
+     "texture": "#prancha"
+    },
+    "down": {
+     "texture": "#prancha"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    1.0,
+    8.0
+   ],
+   "to": [
+    16.0,
+    2.0,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#prancha"
+    },
+    "south": {
+     "texture": "#prancha"
+    },
+    "east": {
+     "texture": "#prancha"
+    },
+    "west": {
+     "texture": "#prancha"
+    },
+    "up": {
+     "texture": "#prancha"
+    },
+    "down": {
+     "texture": "#prancha"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "tubo": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tubo"
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_travessa"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "prancha": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_prancha"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tela": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_inteira"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tela": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_tiras"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tela": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_furada"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tubo": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tubo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_travessa",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "prancha": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_prancha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tela": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_inteira",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tela": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_tiras",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tela": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_furada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tubo": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tubo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_travessa",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "prancha": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_prancha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tela": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_inteira",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tela": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_tiras",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tela": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_furada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tubo": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tubo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_travessa",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "prancha": "true"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_prancha",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tela": "1"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_inteira",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tela": "2"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_tiras",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tela": "3"
+   },
+   "apply": {
+    "model": "devilsden_ruinas:block/andaime_tela_furada",
+    "y": 270
+   }
+  }
+ ]
+}

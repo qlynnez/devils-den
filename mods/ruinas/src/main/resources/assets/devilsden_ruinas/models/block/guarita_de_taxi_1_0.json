@@ -1,0 +1,191 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "baixo": "devilsden_ruinas:block/r3_guarita_baixo",
+  "cima": "devilsden_ruinas:block/r3_guarita_cima",
+  "janela": "devilsden_ruinas:block/r3_guarita_janela",
+  "quebrada": "devilsden_ruinas:block/r3_guarita_janela_quebrada",
+  "porta": "devilsden_ruinas:block/r3_guarita_porta",
+  "dentro": "devilsden_ruinas:block/r3_guarita_dentro",
+  "particle": "devilsden_ruinas:block/r3_guarita_baixo"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    14.0
+   ],
+   "to": [
+    15.0,
+    16.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#baixo"
+    },
+    "south": {
+     "texture": "#baixo"
+    },
+    "east": {
+     "texture": "#baixo"
+    },
+    "west": {
+     "texture": "#baixo"
+    },
+    "up": {
+     "texture": "#baixo"
+    },
+    "down": {
+     "texture": "#baixo"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    2.0,
+    16.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#baixo"
+    },
+    "south": {
+     "texture": "#baixo"
+    },
+    "east": {
+     "texture": "#baixo"
+    },
+    "west": {
+     "texture": "#baixo"
+    },
+    "up": {
+     "texture": "#baixo"
+    },
+    "down": {
+     "texture": "#baixo"
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    15.0,
+    16.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#baixo"
+    },
+    "south": {
+     "texture": "#baixo"
+    },
+    "east": {
+     "texture": "#baixo"
+    },
+    "west": {
+     "texture": "#baixo"
+    },
+    "up": {
+     "texture": "#baixo"
+    },
+    "down": {
+     "texture": "#baixo"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    0.5,
+    14.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dentro"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    5.0,
+    10.0
+   ],
+   "to": [
+    13.0,
+    6.5,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dentro"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#dentro"
+    },
+    "west": {
+     "texture": "#dentro"
+    },
+    "up": {
+     "texture": "#dentro"
+    },
+    "down": {
+     "texture": "#dentro"
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    12.0,
+    12.0
+   ],
+   "to": [
+    14.0,
+    13.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dentro"
+    },
+    "south": {
+     "texture": "#dentro"
+    },
+    "east": {
+     "texture": "#dentro"
+    },
+    "west": {
+     "texture": "#dentro"
+    },
+    "up": {
+     "texture": "#dentro"
+    },
+    "down": {
+     "texture": "#dentro"
+    }
+   }
+  }
+ ]
+}

@@ -479,6 +479,10 @@ public final class LixoNasRuas {
 
 		/** A lixeira cheia, caída ou só com o poste tem o foco (CHANCE_DO_FOCO delas); a caçamba, sempre. */
 		static boolean foco(PontosDeColeta.Ponto q) {
+			// a caçamba de entulho (a 3R, 31/10/2026: o gancho mínimo na decoração): o foco em volta dela é da 3I; até lá, nenhum
+			if (q.tipo() == PontosDeColeta.Tipo.ENTULHO) {
+				return false;
+			}
 			if (q.tipo() == PontosDeColeta.Tipo.CACAMBA) {
 				return true;
 			}

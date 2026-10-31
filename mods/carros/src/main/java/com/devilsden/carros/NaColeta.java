@@ -323,6 +323,12 @@ public final class NaColeta {
 		int[][] rumos = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
 		for (PontosDeColeta.Ponto p : pontos) {
 			s.add(Estacionar.coluna(p.x(), p.z()));
+			// a caçamba de entulho (a 3R, 31/10/2026: o gancho mínimo no Carros): as 6 células dela e o entulho da tombada
+			if (p.tipo() == PontosDeColeta.Tipo.ENTULHO) {
+				for (int[] c : PontosDeColeta.celulas(p)) {
+					s.add(Estacionar.coluna(c[0], c[1]));
+				}
+			}
 			if (p.tipo() == PontosDeColeta.Tipo.CACAMBA) {
 				int[] d = rumos[Math.floorMod(p.rumo(), 4)];
 				s.add(Estacionar.coluna(p.x() + d[0], p.z() + d[1]));

@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "tela": "devilsden_ruinas:block/r3_tela_inteira",
+  "particle": "devilsden_ruinas:block/r3_tela_inteira"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "to": [
+    16.0,
+    16.0,
+    0.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tela",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tela",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

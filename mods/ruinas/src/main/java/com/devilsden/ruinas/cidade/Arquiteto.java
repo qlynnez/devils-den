@@ -71,6 +71,7 @@ public final class Arquiteto {
 		SplittableRandom r = new SplittableRandom(p.semente());
 		Desenho desenho = desenho(p, r);
 		Volume v = desenho.volume().girado(p.frente());
+		// (a 3R troca o v no fim: o coreto pede um Volume mais alto)
 		// só a prova do teste 5 (o sorteio próprio desligado): a semente da queda tirada do sorteio do prédio, sempre, mesmo sem a queda
 		long sal = desligadas.contains(RegraDoCorte.SORTEIO_PROPRIO) ? r.nextLong() : 0;
 		if (p.tipo() == Tipo.ROTATORIA) {
@@ -118,6 +119,11 @@ public final class Arquiteto {
 				PrediosDoAeroporto.parte3(v, p);
 			}
 		}
+		// a 3R (31/10/2026): depois de todo o estrago e de todo o sorteio do prédio, com o sal próprio: o andaime na frente do esqueleto (só
+		// onde a fachada ficou de pé), o tapume na frente do muro, o coreto no meio da praça e do parque (o Volume ganha a altura do telhado
+		// dele) e o lambe-lambe nas faces cegas (os colados). O desenho cru e o sorteio do estrago ficam os de antes: só as células da 3R mudam
+		// (no prédio que a queda de avião pegou, nada da 3R: o núcleo e o corte ficam os da queda)
+		v = queda != null ? v : Obras3R.depoisDoEstrago(v, p);
 		if (etapas != null) {
 			etapas.add(copia(v));
 		}
@@ -141,7 +147,9 @@ public final class Arquiteto {
 	 * (não mudam o golpe nem a silhueta), e os planos da queda e as silhuetas ficam os de antes; o corte do avião as leva como leva o resto.
 	 */
 	public static Desenho desenhoCruSemA2R(Predio p) {
-		return RegraDa2R.naRegraDeAntes(() -> desenhoCru(p));
+		// e sem as da 3R (a frente 3R, 31/10/2026: o andaime do esqueleto, o tapume do muro, o coreto da praça e do parque): os mesmos leitores
+		// leem o desenho de antes, e os planos da queda e as silhuetas ficam os de antes
+		return RegraDa2R.naRegraDeAntes(() -> RegraDa3R.naRegraDeAntes(() -> desenhoCru(p)));
 	}
 
 	/** O desenho do tipo do prédio (de frente para o norte), pelo sorteio r (o começo do sorteio do projetar). */
@@ -165,6 +173,7 @@ public final class Arquiteto {
 			case ROTATORIA -> Monumentos.desenhar(Monumentos.centro(p), w, d, p.estado(), r);
 			case PRESIDIO -> PrediosDoPresidio.desenhar(w, d, p.andares(), p.estado(), p.semente(), r);
 			case BANCO, OFICINA, FEIRA -> PrediosDoComercio.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
+			case BORRACHARIA -> Borracharias.desenhar(w, d, p.estilo(), p.estado(), p.semente());
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 	}
@@ -2449,6 +2458,8 @@ public final class Arquiteto {
 			// o aeroporto (M4A1d), provisório como o resto: o terminal como o shopping, o hangar como o galpão, a torre como o escritório
 			case TERMINAL -> "shopping";
 			case HANGAR -> "galpao";
+			// a borracharia de beira de estrada (a 3R, 31/10/2026): a oficina pequena
+			case BORRACHARIA -> "galpao";
 			case TORRE_DE_CONTROLE -> "escritorio";
 			// a ferrovia (M4A1b)
 			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
@@ -2486,6 +2497,7 @@ public final class Arquiteto {
 			case ESTACIONAMENTO -> u < 0.3 ? 1 : 0;
 			case TERMINAL -> 4 + (int) (u * 9);
 			case HANGAR -> 2 + (int) (u * 5);
+			case BORRACHARIA -> u < 0.5 ? 1 : 0;
 			case TORRE_DE_CONTROLE -> 1 + (int) (u * 3);
 			case ARMAZEM -> 3 + (int) (u * 5);
 			case PATIO_DE_CARGA -> u < 0.3 ? 1 : 0;

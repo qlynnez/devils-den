@@ -204,5 +204,17 @@
   "block.devilsden_ruinas.pneu_gigante": "Pneu Gigante",
   "block.devilsden_ruinas.mourao": "Mourão",
   "block.devilsden_ruinas.porteira": "Porteira",
-  "block.devilsden_ruinas.latao_de_leite": "Latão de Leite"
+  "block.devilsden_ruinas.latao_de_leite": "Latão de Leite",
+  "block.devilsden_ruinas.cartaz_colado": "Cartaz Colado",
+  "block.devilsden_ruinas.cartaz_no_poste": "Cartaz no Poste",
+  "block.devilsden_ruinas.tapume": "Tapume de Obra",
+  "block.devilsden_ruinas.andaime": "Andaime",
+  "block.devilsden_ruinas.andaime_caido": "Andaime Caído",
+  "block.devilsden_ruinas.cacamba_de_entulho": "Caçamba de Entulho",
+  "block.devilsden_ruinas.coluna_do_coreto": "Coluna do Coreto",
+  "block.devilsden_ruinas.pneu_placa": "Pneu-Placa",
+  "block.devilsden_ruinas.defensa_metalica": "Defensa Metálica",
+  "block.devilsden_ruinas.cruz_de_beira_de_estrada": "Cruz de Beira de Estrada",
+  "block.devilsden_ruinas.guarita_de_taxi": "Guarita do Táxi",
+  "block.devilsden_ruinas.vaga_pintada": "Vaga Pintada"
 }

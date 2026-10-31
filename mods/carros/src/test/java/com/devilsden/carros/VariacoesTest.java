@@ -533,10 +533,11 @@ class VariacoesTest {
 		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as duas na regra de antes da parte 3 (Estacionar.semAParte3)
 		// a 2R (30/10/2026): os poços das tampas nas reservas mudam a Frota das ruas com o poço (a prova: o FrotaSemAQuedaTest); aqui, na regra de
 		// antes dela
-		Decorados antes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> Variacoes.naRegraDeAntes(
-				VariacoesTest::decoradosDosChunks)));
+		// e na regra de antes da 3R (31/10/2026: a caçamba de entulho na coleta e a barricada nas reservas mudam a Frota de propósito)
+		Decorados antes = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> Estacionar.semAParte3(() -> Variacoes.naRegraDeAntes(
+				VariacoesTest::decoradosDosChunks))));
 		DevilsDenCarros.esquecerOMundo();
-		Decorados hoje = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> Estacionar.semAParte3(VariacoesTest::decoradosDosChunks));
+		Decorados hoje = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> Estacionar.semAParte3(VariacoesTest::decoradosDosChunks)));
 		DevilsDenCarros.esquecerOMundo();
 		long hAntes = HashDeAntes.hash(new ArrayList<Object>(antes.carros()));
 		long hHoje = HashDeAntes.hash(new ArrayList<Object>(hoje.carros()));

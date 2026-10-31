@@ -152,6 +152,16 @@
     "devilsden_ruinas:chave_seccionadora",
     "devilsden_ruinas:transformador_de_poste",
     "devilsden_ruinas:peneira_vibratoria",
-    "devilsden_ruinas:latao_de_leite"
+    "devilsden_ruinas:latao_de_leite",
+    "devilsden_ruinas:cartaz_no_poste",
+    "devilsden_ruinas:tapume",
+    "devilsden_ruinas:andaime",
+    "devilsden_ruinas:andaime_caido",
+    "devilsden_ruinas:cacamba_de_entulho",
+    "devilsden_ruinas:coluna_do_coreto",
+    "devilsden_ruinas:pneu_placa",
+    "devilsden_ruinas:defensa_metalica",
+    "devilsden_ruinas:cruz_de_beira_de_estrada",
+    "devilsden_ruinas:guarita_de_taxi"
   ]
 }

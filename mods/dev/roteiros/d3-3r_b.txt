@@ -1,0 +1,83 @@
+# A FRENTE 3R (31/10/2026, a decoração parte 3, a onda 3): a 2ª rodada, a da rodovia e das raras (a borracharia, a defensa, a cruz, a
+# barricada dos moradores, a interdição do prédio caído, o táxi da estação), num mundo NOVO (teste_d3_3r_b), a semente 20261003, pela busca
+# do jogo a partir da ORIGEM FIXA na metrópole das rodadas (-2720, -4573; o /dd rua3r origem), a mesma do Rua3RNasBuscasTest. As buscas
+# longas (a barricada, a ~16.000 ou mais) pedem o sincronizar longo. As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3r_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 30 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r origem -2720 -4573
+# ------------------------------------------------------------------------------------------ a borracharia de beira de estrada
+comando dd rua3r ir borracharia_inteira 0 diagonal 13 5
+sincronizar 8000
+esperar 500
+foto d3r_borracharia
+comando dd rua3r ir borracharia_inteira 0 frente 8 2
+sincronizar 4000
+esperar 200
+foto d3r_borracharia_frente
+comando dd rua3r ir borracharia_desabada 0 diagonal 12 5
+sincronizar 8000
+esperar 500
+foto d3r_borracharia_desabada
+comando dd rua3r ir borracharia_so_a_placa 0 diagonal 10 4
+sincronizar 8000
+esperar 500
+foto d3r_borracharia_so_a_placa
+# ------------------------------------------------------------------------------------------ a defensa: de perto e seguindo a pista; a amassada
+comando dd rua3r ir defensa_ponte 0 cima 6 3
+sincronizar 8000
+esperar 500
+foto d3r_defensa_ponte
+comando dd rua3r ir defensa 0 cima 5 2
+sincronizar 8000
+esperar 500
+foto d3r_defensa_aterro
+comando dd rua3r ir defensa_amassada 0 cima 5 2
+sincronizar 8000
+esperar 500
+foto d3r_defensa_amassada
+# ------------------------------------------------------------------------------------------ a cruz de beira de estrada
+comando dd rua3r ir cruz 0 frente 5 2
+sincronizar 8000
+esperar 500
+foto d3r_cruz
+comando dd rua3r ir cruz_capelinha 0 frente 5 2
+sincronizar 8000
+esperar 500
+foto d3r_cruz_capelinha
+comando dd rua3r ir cruz_caida 0 frente 5 3
+sincronizar 8000
+esperar 500
+foto d3r_cruz_caida
+# ------------------------------------------------------------------------------------------ as raras: a barricada, a interdição, o táxi da estação
+comando dd rua3r ir barricada 0 diagonal 11 5
+sincronizar 12000
+esperar 600
+foto d3r_barricada
+comando dd rua3r ir barricada 1 diagonal 11 5
+sincronizar 12000
+esperar 600
+foto d3r_barricada_2
+comando dd rua3r ir interdicao 0 diagonal 10 5
+sincronizar 8000
+esperar 500
+foto d3r_interdicao
+comando dd rua3r ir interdicao_cavaletes 0 diagonal 10 5
+sincronizar 12000
+esperar 600
+foto d3r_interdicao_cavaletes
+comando dd rua3r ir porta_lacrada 0 frente 6 1
+sincronizar 12000
+esperar 600
+foto d3r_porta_lacrada
+comando dd rua3r ir taxi_estacao 0 diagonal 10 5
+sincronizar 8000
+esperar 500
+foto d3r_taxi_estacao

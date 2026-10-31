@@ -1,0 +1,2254 @@
+{
+ "variants": {
+  "cor=0,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0"
+  },
+  "cor=0,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0"
+  },
+  "cor=1,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0"
+  },
+  "cor=2,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0"
+  },
+  "cor=3,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0"
+  },
+  "cor=4,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_0",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1"
+  },
+  "cor=0,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1"
+  },
+  "cor=1,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1"
+  },
+  "cor=2,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1"
+  },
+  "cor=3,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1"
+  },
+  "cor=4,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_1",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2"
+  },
+  "cor=0,estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2"
+  },
+  "cor=1,estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2"
+  },
+  "cor=2,estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2"
+  },
+  "cor=3,estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2"
+  },
+  "cor=4,estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_2",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3"
+  },
+  "cor=0,estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3"
+  },
+  "cor=1,estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3"
+  },
+  "cor=2,estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3"
+  },
+  "cor=3,estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3"
+  },
+  "cor=4,estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_3",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4"
+  },
+  "cor=0,estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4"
+  },
+  "cor=1,estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4"
+  },
+  "cor=2,estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4"
+  },
+  "cor=3,estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4"
+  },
+  "cor=4,estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_4",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5"
+  },
+  "cor=0,estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5"
+  },
+  "cor=1,estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5"
+  },
+  "cor=2,estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 270
+  },
+  "cor=3,estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5"
+  },
+  "cor=3,estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 90
+  },
+  "cor=3,estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 180
+  },
+  "cor=3,estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 270
+  },
+  "cor=4,estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5"
+  },
+  "cor=4,estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 90
+  },
+  "cor=4,estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 180
+  },
+  "cor=4,estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_0_5",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0"
+  },
+  "cor=0,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0"
+  },
+  "cor=1,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0"
+  },
+  "cor=2,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0"
+  },
+  "cor=3,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0"
+  },
+  "cor=4,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_0",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1"
+  },
+  "cor=0,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1"
+  },
+  "cor=1,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1"
+  },
+  "cor=2,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1"
+  },
+  "cor=3,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1"
+  },
+  "cor=4,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_1",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2"
+  },
+  "cor=0,estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2"
+  },
+  "cor=1,estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2"
+  },
+  "cor=2,estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2"
+  },
+  "cor=3,estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2"
+  },
+  "cor=4,estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_2",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3"
+  },
+  "cor=0,estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3"
+  },
+  "cor=1,estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3"
+  },
+  "cor=2,estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3"
+  },
+  "cor=3,estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3"
+  },
+  "cor=4,estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_3",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4"
+  },
+  "cor=0,estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4"
+  },
+  "cor=1,estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4"
+  },
+  "cor=2,estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4"
+  },
+  "cor=3,estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4"
+  },
+  "cor=4,estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_4",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5"
+  },
+  "cor=0,estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5"
+  },
+  "cor=1,estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5"
+  },
+  "cor=2,estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 270
+  },
+  "cor=3,estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5"
+  },
+  "cor=3,estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 90
+  },
+  "cor=3,estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 180
+  },
+  "cor=3,estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 270
+  },
+  "cor=4,estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5"
+  },
+  "cor=4,estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 90
+  },
+  "cor=4,estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 180
+  },
+  "cor=4,estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_1_5",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0"
+  },
+  "cor=0,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0"
+  },
+  "cor=1,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0"
+  },
+  "cor=2,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0"
+  },
+  "cor=3,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0"
+  },
+  "cor=4,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_0",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1"
+  },
+  "cor=0,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1"
+  },
+  "cor=1,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1"
+  },
+  "cor=2,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1"
+  },
+  "cor=3,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1"
+  },
+  "cor=4,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_1",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2"
+  },
+  "cor=0,estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2"
+  },
+  "cor=1,estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2"
+  },
+  "cor=2,estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2"
+  },
+  "cor=3,estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2"
+  },
+  "cor=4,estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_2",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3"
+  },
+  "cor=0,estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3"
+  },
+  "cor=1,estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3"
+  },
+  "cor=2,estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3"
+  },
+  "cor=3,estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3"
+  },
+  "cor=4,estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_3",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4"
+  },
+  "cor=0,estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4"
+  },
+  "cor=1,estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4"
+  },
+  "cor=2,estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4"
+  },
+  "cor=3,estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4"
+  },
+  "cor=4,estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_4",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5"
+  },
+  "cor=0,estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5"
+  },
+  "cor=1,estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5"
+  },
+  "cor=2,estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 270
+  },
+  "cor=3,estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5"
+  },
+  "cor=3,estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 90
+  },
+  "cor=3,estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 180
+  },
+  "cor=3,estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 270
+  },
+  "cor=4,estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5"
+  },
+  "cor=4,estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 90
+  },
+  "cor=4,estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 180
+  },
+  "cor=4,estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_2_5",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0"
+  },
+  "cor=0,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0"
+  },
+  "cor=1,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0"
+  },
+  "cor=2,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0"
+  },
+  "cor=3,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0"
+  },
+  "cor=4,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_0",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1"
+  },
+  "cor=0,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1"
+  },
+  "cor=1,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1"
+  },
+  "cor=2,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1"
+  },
+  "cor=3,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1"
+  },
+  "cor=4,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_1",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2"
+  },
+  "cor=0,estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2"
+  },
+  "cor=1,estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2"
+  },
+  "cor=2,estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2"
+  },
+  "cor=3,estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2"
+  },
+  "cor=4,estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_2",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3"
+  },
+  "cor=0,estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3"
+  },
+  "cor=1,estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3"
+  },
+  "cor=2,estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3"
+  },
+  "cor=3,estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3"
+  },
+  "cor=4,estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_3",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4"
+  },
+  "cor=0,estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4"
+  },
+  "cor=1,estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4"
+  },
+  "cor=2,estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4"
+  },
+  "cor=3,estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4"
+  },
+  "cor=4,estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_4",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5"
+  },
+  "cor=0,estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5"
+  },
+  "cor=1,estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5"
+  },
+  "cor=2,estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 270
+  },
+  "cor=3,estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5"
+  },
+  "cor=3,estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 90
+  },
+  "cor=3,estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 180
+  },
+  "cor=3,estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 270
+  },
+  "cor=4,estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5"
+  },
+  "cor=4,estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 90
+  },
+  "cor=4,estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 180
+  },
+  "cor=4,estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_3_5",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0"
+  },
+  "cor=0,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0"
+  },
+  "cor=1,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0"
+  },
+  "cor=2,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0"
+  },
+  "cor=3,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0"
+  },
+  "cor=4,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_0",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1"
+  },
+  "cor=0,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1"
+  },
+  "cor=1,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1"
+  },
+  "cor=2,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1"
+  },
+  "cor=3,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1"
+  },
+  "cor=4,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_1",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2"
+  },
+  "cor=0,estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2"
+  },
+  "cor=1,estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2"
+  },
+  "cor=2,estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2"
+  },
+  "cor=3,estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2"
+  },
+  "cor=4,estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_2",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3"
+  },
+  "cor=0,estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3"
+  },
+  "cor=1,estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3"
+  },
+  "cor=2,estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3"
+  },
+  "cor=3,estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3"
+  },
+  "cor=4,estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_3",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4"
+  },
+  "cor=0,estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4"
+  },
+  "cor=1,estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4"
+  },
+  "cor=2,estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4"
+  },
+  "cor=3,estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4"
+  },
+  "cor=4,estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_4",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5"
+  },
+  "cor=0,estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5"
+  },
+  "cor=1,estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5"
+  },
+  "cor=2,estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 270
+  },
+  "cor=3,estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5"
+  },
+  "cor=3,estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 90
+  },
+  "cor=3,estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 180
+  },
+  "cor=3,estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 270
+  },
+  "cor=4,estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5"
+  },
+  "cor=4,estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 90
+  },
+  "cor=4,estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 180
+  },
+  "cor=4,estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/cacamba_de_entulho_4_5",
+   "y": 270
+  }
+ }
+}

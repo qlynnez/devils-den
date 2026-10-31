@@ -189,6 +189,22 @@ public final class PlantaDaVila implements Planta {
 			ComercioDaCidade.naVila(planta.predios, vila, povoados, planta.sobras, estadoDaVila);
 		}
 
+		// 4c. o coreto da praça (a 3R, 31/10/2026): a chance pela vocação da vila (a da igreja, a praça da matriz, mais); a marca é nos andares
+		// da praça (1 o de telha, 2 o de chapa), que o Arquiteto lê; sem a 3R, a praça de antes
+		if (RegraDa3R.ativa()) {
+			int coreto = Obras3R.coretoDaPraca(sv, kit(vila, povoados, tentativa(vila, povoados)).vocacao().ordinal());
+			if (coreto > 0) {
+				for (int k = 0; k < planta.predios.size(); k++) {
+					Predio q = planta.predios.get(k);
+					if (q.tipo() == Tipo.PRACA) {
+						planta.predios.set(k, new Predio(Tipo.PRACA, q.x0(), q.z0(), q.x1(), q.z1(), coreto, q.piso(), q.estilo(), q.frente(), q.estado(),
+								q.semente()));
+						break;
+					}
+				}
+			}
+		}
+
 		// 5. as explosões
 		int quantas = 2 + raio / 40;
 		for (int e = 0; e < quantas; e++) {

@@ -30,6 +30,22 @@ public final class Volume {
 
 	/** Os tipos de marca (PrediosDoAeroporto): a fileira do check-in, o anel e o centro da restituição, o portão, o número pintado. */
 	public static final int FILEIRA = 1, ANEL = 2, CENTRO_DO_ANEL = 3, PORTAO = 4, NUMERO = 5;
+	/** A porta da delegacia (a 3R, 31/10/2026: o X da fita zebrada; a célula de baixo da folha do oeste do desenho, o rumo para fora). */
+	public static final int PORTA = 6;
+	/**
+	 * Os CARTAZES COLADOS (a decoração parte 3, a frente 3R, 31/10/2026): a lista à parte que o Obras3R.cartazes deixa no fim do projetar,
+	 * como os números (a célula de ar colada na parede, o rumo para fora, o valor: a imagem | a forma << 5). Nenhuma célula muda: o hash do
+	 * desenho, a decoração e os leitores do desenho cru não os veem; a Construcao os põe.
+	 */
+	private final java.util.List<Marca> colados = new java.util.ArrayList<>();
+
+	public void colar(int x, int y, int z, int rumo, int valor) {
+		this.colados.add(new Marca(x, y, z, rumo & 3, 7, valor));
+	}
+
+	public java.util.List<Marca> colados() {
+		return this.colados;
+	}
 
 	public void marcar(int x, int y, int z, int rumo, int tipo, int valor) {
 		this.marcas.add(new Marca(x, y, z, rumo & 3, tipo, valor));

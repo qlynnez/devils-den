@@ -1,6 +1,6 @@
 ---
 title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
-atualizado: 18/10/2026
+atualizado: 31/10/2026
 cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo
 ---
 
@@ -41,6 +41,17 @@ medidos têm a data.
   `Lixeira` (`lixeira_suspensa`, `lixeira_de_grade`, `lixeira_com_tampa`: a facing para a rua, o estado, a ferrugem e a sacola: 96 estados
   cada) e a `Cacamba` (`cacamba_de_lixo`: a plástica de 1.000 L, as rodinhas, a tampa; 16 estados). Sem palavra nem marca. O cliente põe as
   lixeiras no recorte (`CamadasDoLixo`). A lixeira de muro e a caçamba metálica ficam reservadas (o corte).
+
+### A caçamba de entulho (a decoração parte 3, a onda 3, a frente 3R, 31/10/2026)
+Um tipo novo de ponto no mesmo plano e no mesmo contrato `perto` (o `PontosDeColeta.Tipo.ENTULHO`; [[08-cidades-e-estradas]], "A rua, a
+obra, a praça e a rodovia da 3R"): a caçamba estacionária de aço de 3 × 2 na frente do esqueleto e do muro, planejada DEPOIS de todos os
+pontos de antes (eles ficam os de antes), com o sal próprio (`SAL_DA_CACAMBA_DE_ENTULHO`, os canais 2450 a 2459). O ponto é a célula da parte
+0 (a da frente, à esquerda de quem olha a frente); as 6 partes (e o entulho espalhado da tombada) pelo `PontosDeColeta.celulas(ponto)`; o
+modelo do ponto é a cor (0 a 4) e o estado o da caçamba (cheia, pela metade, vazia, tombada, furada). Quem põe é o `ColetaNoChunk` (as partes
+que caem no chunk; o ponto pode estar no vizinho). Os leitores: o `NaColeta.colunas` (o Carros) põe as 6 células nas que o carro evita (o
+gancho mínimo da 3R); o `LixoNasRuas.foco` (a decoração) não faz o foco dela (o foco em volta é da 3I); o `IrNaColeta` e o medidor a contam
+como mais um ponto. Medido no `Frente3RTest`: em 18% dos esqueletos e 7% dos muros do mundo 11 (a tentativa em 55% e 18%; a de 3 × 2 cabe em
+~40%), 198 na pista e 216 na calçada.
 
 ### O lixo novo das calçadas (Decoração)
 - **Os montes de hoje** ficam nas **mesmas colunas** (o canal 0 do `LixoNasRuas`, 4%); muda só a divisão do canal 1 (`LixoNasRuas.sortear`):
