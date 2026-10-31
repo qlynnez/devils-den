@@ -103,6 +103,13 @@
     "devilsden_decoracao:produtos_no_chao",
     "devilsden_decoracao:torno_mecanico",
     "devilsden_decoracao:latinha",
-    "devilsden_decoracao:carrinho_de_bebe"
+    "devilsden_decoracao:carrinho_de_bebe",
+    "devilsden_decoracao:carro_de_limpeza",
+    "devilsden_decoracao:regua_de_gases",
+    "devilsden_decoracao:maca_de_exame",
+    "devilsden_decoracao:bancada_de_laboratorio",
+    "devilsden_decoracao:capela_de_exaustao",
+    "devilsden_decoracao:mesa_cirurgica",
+    "devilsden_decoracao:foco_cirurgico"
   ]
 }

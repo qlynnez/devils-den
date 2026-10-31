@@ -130,6 +130,10 @@ public final class Guardados {
 				Mobilia.ARMARIO_DE_ACO;
 			case PAIOL -> Mobilia.ARMARIO_DE_ARMAS;
 			case GARAGEM_MILITAR, HANGAR_DO_CACA, USINAGEM -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			// a onda 2 (a 2S, 30/10/2026): os setores do hospital guardam como o quarto de hoje (por completude: o guardado lê o ambiente de
+			// base, e os setores só nascem no pós-passe; o baú do hospital continua o mesmo)
+			case CORREDOR_DO_HOSPITAL, TRIAGEM, CONSULTORIO, LABORATORIO, FARMACIA_INTERNA, CENTRO_CIRURGICO, UTI ->
+				u < 0.3 ? Mobilia.CARRINHO_DE_EMERGENCIA : Mobilia.ARMARIO_DE_REMEDIOS;
 			case NENHUM -> switch (tipo) {
 				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;

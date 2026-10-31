@@ -399,6 +399,8 @@ public final class Interiores {
 			case ALOJAMENTO, SALA_DE_RADIO, PAIOL, GARAGEM_MILITAR, HANGAR_DO_CACA, TORRE_DA_BASE, GUARITA_MILITAR -> InterioresDaBase.receita(a, amb, n);
 			case USINAGEM -> InterioresDaIndustria.receita(a, amb, n);
 			case PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO -> InterioresDoMetro.receita(a, amb, n);
+			// a onda 2 (a frente 2S, 30/10/2026): os setores do hospital
+			case CORREDOR_DO_HOSPITAL, TRIAGEM, CONSULTORIO, LABORATORIO, FARMACIA_INTERNA, CENTRO_CIRURGICO, UTI -> InterioresDaSaude.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1476,7 +1478,12 @@ public final class Interiores {
 		/** O bar da última rodada: as garrafas e os copos em todas as mesas, as cadeiras tombadas, os cacos (a pendência da parte 2). */
 		ULTIMA_RODADA,
 		/** O mercado saqueado: as gôndolas, as prateleiras caídas, os produtos, as caixas arrombadas, as portas abertas. */
-		MERCADO_SAQUEADO
+		MERCADO_SAQUEADO,
+		// a onda 2 (a frente 2S, 30/10/2026): as cenas da saúde (InterioresDaSaude.cena)
+		/** A farmácia saqueada: as prateleiras de remédio com o andar caído e tombadas, os remédios no chão, o armário aberto, as cestas. */
+		FARMACIA_SAQUEADA,
+		/** O corredor lotado: os leitos encostados nas paredes de um corredor do hospital (e a triagem lotada na recepção). */
+		CORREDOR_LOTADO
 	}
 
 	/**
@@ -1495,21 +1502,30 @@ public final class Interiores {
 			Mobilia.CADEIRA_FIXA, EnumSet.of(Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA),
 			Mobilia.ARQUIVO_REVIRADO, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS),
 			Mobilia.PAPEIS_ESPALHADOS, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.DELEGACIA, Ambiente.AGENCIA, Ambiente.CAIXAS,
-					Ambiente.RECEPCAO, Ambiente.ESCOLA),
+					Ambiente.RECEPCAO, Ambiente.ESCOLA,
+					// a onda 2 (a 2S): os setores do hospital ganham o de antes dos públicos (o consultório, a farmácia interna)
+					Ambiente.CONSULTORIO),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
 					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
 					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque
-					Ambiente.SAGUAO, Ambiente.ESPERA),
+					Ambiente.SAGUAO, Ambiente.ESPERA,
+					// a onda 2 (a 2S): o corredor, a triagem e o consultório do hospital
+					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO),
 			Mobilia.EXTINTOR, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.ENFERMARIA,
 					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.DELEGACIA, Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.MERCADO, Ambiente.DEPOSITO,
 					Ambiente.SHOPPING, Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.OFICINA, Ambiente.MECANICA, Ambiente.FARMACIA, Ambiente.VENDINHA,
 					Ambiente.LANCHONETE, Ambiente.RESTAURANTE, Ambiente.BAR, Ambiente.LOJA_DE_ROUPA, Ambiente.ELETRONICOS, Ambiente.LAVANDERIA,
 					Ambiente.CABELEIREIRO, Ambiente.IGREJA,
 					// a parte 3 (a 1D, 18/10/2026): o terminal, o hangar e a sala de controle da torre
-					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA, Ambiente.HANGAR, Ambiente.ESCRITORIO_DA_INDUSTRIA),
+					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA, Ambiente.HANGAR, Ambiente.ESCRITORIO_DA_INDUSTRIA,
+					// a onda 2 (a 2S): os setores do hospital
+					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.LABORATORIO, Ambiente.FARMACIA_INTERNA,
+					Ambiente.CENTRO_CIRURGICO, Ambiente.UTI),
 			Mobilia.ESPELHO_DE_BANHEIRO, EnumSet.of(Ambiente.BANHEIRO),
 			Mobilia.BOTIJAO_DE_GAS, EnumSet.of(Ambiente.COZINHA, Ambiente.QUITINETE),
-			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA),
+			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA,
+					// a onda 2 (a 2S): a espera curta do corredor do hospital
+					Ambiente.CORREDOR_DO_HOSPITAL),
 			Mobilia.LIVROS_CAIDOS, EnumSet.of(Ambiente.ESCOLA, Ambiente.SALA, Ambiente.IGREJA));
 
 	/**
@@ -1519,7 +1535,9 @@ public final class Interiores {
 	 * fonte decoracao2 do medidor e o InterioresTest o leem como "os móveis da parte 2". O teste de cada frente reprova o móvel fora da lista dele.
 	 */
 	public static final Map<Mobilia, Set<Ambiente>> ONDE_DA_PARTE_3 = uniao(InterioresDoAeroporto.ONDE, InterioresDoComercio.ONDE,
-			InterioresDaCasa.ONDE, InterioresDaBase.ONDE, InterioresDoMetro.ONDE, InterioresDaIndustria.ONDE, LixoNasRuas.ONDE_DENTRO);
+			InterioresDaCasa.ONDE, InterioresDaBase.ONDE, InterioresDoMetro.ONDE, InterioresDaIndustria.ONDE, LixoNasRuas.ONDE_DENTRO,
+			// a onda 2 (a frente 2S, 30/10/2026): a saúde e os interiores da base da 2S
+			InterioresDaSaude.ONDE, InterioresDaBase.ONDE_DA_2S);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1538,7 +1556,10 @@ public final class Interiores {
 					Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.OFICINA, Ambiente.LAVANDERIA, Ambiente.CABELEIREIRO, Ambiente.DEPOSITO,
 					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.MECANICA, Ambiente.COZINHA, Ambiente.QUITINETE,
 					// a parte 3 (a 1D, 18/10/2026): o terminal (o pé-direito alto do saguão leva a grade inteira)
-					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA),
+					Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO, Ambiente.REVISTA,
+					// a onda 2 (a 2S): os setores do hospital (o centro cirúrgico não: a luz dele é o foco, no teto)
+					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.LABORATORIO, Ambiente.FARMACIA_INTERNA,
+					Ambiente.UTI),
 			// a parte 3 (a 1D): o varal da área de serviço; a mala esquecida no saguão, na espera e na restituição
 			Emprestimo.VARAL, EnumSet.of(Ambiente.QUITINETE, Ambiente.LAVANDERIA, Ambiente.AREA_DE_SERVICO),
 			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE, Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO));
@@ -1605,6 +1626,9 @@ public final class Interiores {
 		// a parte 3 (a 1D, 18/10/2026): a ÁREA DE SERVIÇO, promovida antes do resto (o cômodo pequeno colado na cozinha troca a receita de quarto
 		// pela dela, com o sorteio da parte 3; os outros cômodos não andam)
 		InterioresDaCasa.areasDeServico(p, comodos, base, salas);
+		// a onda 2 (a frente 2S, 30/10/2026): os SETORES DO HOSPITAL, promovidos do mesmo jeito (a sala do setor refeita com a receita dele e o
+		// sorteio da 2S; as outras não andam)
+		InterioresDaSaude.setores(p, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1772,7 +1796,8 @@ public final class Interiores {
 		if (s.ambiente != Ambiente.NENHUM && n >= 6 && buracos(c) >= 2 && dadoDaCena(semente, CHAVE_TETO_CAIDO, c) < TETO_CAIDO) {
 			return Cena.TETO_CAIDO;
 		}
-		return null;
+		// a onda 2 (a frente 2S): as cenas da saúde, depois das da 1D (os dados delas não mudam)
+		return InterioresDaSaude.cena(semente, c, s);
 	}
 
 	/**
@@ -1805,9 +1830,13 @@ public final class Interiores {
 			InterioresDoComercio.parteTres(s, tres[k], aqui);
 			InterioresDaCasa.parteTres(s, tres[k]);
 			InterioresDoAeroporto.parteTres(s, tres[k]);
+			// a onda 2 (a frente 2S, 30/10/2026): o pós-passe da saúde, com o sorteio dela (a régua, a cortina, o foco, os remédios, o
+			// carrinho da limpeza e as cenas da 2S)
+			InterioresDaSaude.parteTres(p, s, aqui);
 		}
 		InterioresDaCasa.bercos(p, comodos, salas, tres);
 		InterioresDoAeroporto.carrinhoDeBebe(p, comodos, salas, tres);
+		InterioresDaSaude.faixas(p, comodos, salas);
 	}
 
 
@@ -1823,6 +1852,10 @@ public final class Interiores {
 		final boolean[] emprestada;
 		final List<Movel> deParede = new ArrayList<>();
 		final List<Emprestado> emprestados = new ArrayList<>();
+		/** A BASE 1 (a frente 2S, 30/10/2026): os pendurados no teto (o y de cada um é o do bloco DELE, não o do piso: Mobilia.noTeto). */
+		final List<Movel> deTeto = new ArrayList<>();
+		/** A célula já tem um pendurado no teto (um por célula). */
+		final boolean[] tetoOcupado;
 		boolean saqueada;
 
 		Sala(Arranjo a, Predio p, Volume v, Ambiente ambiente) {
@@ -1834,6 +1867,92 @@ public final class Interiores {
 			this.ambiente = ambiente;
 			this.naParede = new boolean[a.ocupa.length];
 			this.emprestada = new boolean[a.ocupa.length];
+			this.tetoOcupado = new boolean[a.ocupa.length];
+		}
+
+		/**
+		 * A BASE 1, O TETO PARA OUTROS BLOCOS (a frente 2S, 30/10/2026; publicada também para a 2A: a placa de pictograma suspensa, o monitor
+		 * de voo, o painel de palhetas; e depois o forro caído): pendura o móvel 'm' (Mobilia.noTeto) no teto da célula i, na conta do Volume,
+		 * com a regra que o mundo usa (o Mobiliar.porNoTeto). O PENDURADO vai no bloco debaixo do teto, com o pé-direito de 3 ou mais (o
+		 * modelo desce até 4 px no bloco de baixo, que fica livre); o DO TRILHO (Mobilia.doTrilho: a cortina) vai no bloco do meio do pé-direito
+		 * de 3, e a célula do chão fica livre de móvel (o pano passa por ela) e de parede (o bloco de cima é dele). Em todo caso: a célula do
+		 * cômodo, fora das entradas, o ar no Volume de cima a baixo, a peça do teto em bloco inteiro (InterioresDaSaude.TETO_FIRME: a face de
+		 * baixo firme), nenhum outro pendurado nem a luminária da parte 2 na célula. Devolve se pendurou.
+		 */
+		boolean noTeto(int i, Mobilia m, int rumo, int variante, Arranjo quem) {
+			if (!m.noTeto() || !this.c.contem(i % this.w, i / this.w) || this.c.reservada[i] || this.tetoOcupado[i] || this.temLuminaria(i)) {
+				return false;
+			}
+			int x = i % this.w;
+			int z = i / this.w;
+			int teto = this.c.teto[i];
+			int acima;
+			int de;
+			if (m.doTrilho()) {
+				if (teto != 3 || !quem.livre(x, z) || this.naParede[i]) {
+					return false;
+				}
+				acima = 1;
+				de = 0;
+			} else {
+				if (teto < 3 || teto - 2 == 1 && this.naParede[i]) {
+					return false;
+				}
+				acima = teto - 1;
+				de = teto - 2;
+			}
+			for (int dy = de; dy < teto; dy++) {
+				if (this.v.em(x, this.c.y + dy, z) != Peca.AR) {
+					return false;
+				}
+			}
+			if (!InterioresDaSaude.TETO_FIRME.contains(this.v.em(x, this.c.y + teto, z))) {
+				return false;
+			}
+			if (m.doTrilho()) {
+				// a célula do chão: livre de móvel (o pano passa; nada sai na saída) e do de parede (o bloco de cima é da cortina)
+				this.a.ocupa[i] = Mobilia.PAPELADA;
+				this.emprestada[i] = true;
+				this.naParede[i] = true;
+			}
+			this.tetoOcupado[i] = true;
+			Mobilia.Estado e = quem.sortear(m);
+			this.deTeto.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y + acima, this.p.z0() + z, m, rumo & 3,
+					e == Mobilia.Estado.TOMBADO ? Mobilia.Estado.GASTO : e, false, variante));
+			return true;
+		}
+
+		/** A luminária de teto da parte 2 (o emprestado pendurado) já está na célula i? */
+		boolean temLuminaria(int i) {
+			int x = this.p.x0() + i % this.w;
+			int z = this.p.z0() + i / this.w;
+			for (Emprestado e : this.emprestados) {
+				if (e.qual() == Emprestimo.LUMINARIA_DE_TETO && e.acima() > 0 && e.x() == x && e.z() == z) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * O de parede na célula i, no rumo dado (a parede atrás dele), com a variante e o sorteio dados (a 2S: a régua de gases na cabeceira da
+		 * cama): a regra do naParede da parte 2 (a parede de verdade no bloco de cima, o bloco de cima livre), sem contar a cama hospitalar
+		 * embaixo, que não passa da altura da régua (o modelo dela fica abaixo de 16 px).
+		 */
+		boolean naParedeEm(int i, Mobilia m, int rumo, int variante, Arranjo quem) {
+			int x = i % this.w;
+			int z = i / this.w;
+			if (this.c.reservada[i] || this.naParede[i] || (this.c.paredes[i] & (1 << ((rumo + 2) & 3))) == 0
+					|| this.v.em(x, this.c.y + 1, z).solida() || !this.paredeEmCima(x, z, (rumo + 2) & 3)) {
+				return false;
+			}
+			Mobilia embaixo = this.emprestada[i] ? null : this.a.ocupa[i];
+			if (embaixo != null && embaixo != Mobilia.CAMA_HOSPITALAR && !this.livreEmCima(x, z, true)) {
+				return false;
+			}
+			this.naParede[i] = true;
+			this.deParede.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y, this.p.z0() + z, m, rumo & 3, quem.sortear(m), false, variante));
+			return true;
 		}
 
 		/**
@@ -2590,6 +2709,8 @@ public final class Interiores {
 						this.a.estado[i], this.a.pes[i], this.a.variante[i]));
 			}
 			moveis.addAll(this.deParede);
+			// a base 1 (a 2S): os pendurados no teto, depois dos de parede
+			moveis.addAll(this.deTeto);
 			fora.addAll(this.emprestados);
 		}
 	}

@@ -1,0 +1,245 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_faixa_amarela",
+    "d3s_faixa_amarela": "devilsden_decoracao:block/d3s_faixa_amarela"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.5
+      ],
+      "to": [
+        10,
+        0.25,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            15.75,
+            10,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.75,
+            10,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.5,
+            10,
+            2.5
+          ],
+          "texture": "#d3s_faixa_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0.25,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            15.75,
+            12,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "south": {
+          "uv": [
+            10,
+            15.75,
+            12,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.75,
+            3,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.75,
+            3,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "up": {
+          "uv": [
+            10,
+            0.0,
+            12,
+            3
+          ],
+          "texture": "#d3s_faixa_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        0.5
+      ],
+      "to": [
+        13.5,
+        0.25,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            15.75,
+            13.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "south": {
+          "uv": [
+            12,
+            15.75,
+            13.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "up": {
+          "uv": [
+            12,
+            0.5,
+            13.5,
+            2.5
+          ],
+          "texture": "#d3s_faixa_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        0,
+        1
+      ],
+      "to": [
+        14.7,
+        0.25,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            15.75,
+            14.7,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            15.75,
+            14.7,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "east": {
+          "uv": [
+            1,
+            15.75,
+            2,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "west": {
+          "uv": [
+            1,
+            15.75,
+            2,
+            16.0
+          ],
+          "texture": "#d3s_faixa_amarela"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            1,
+            14.7,
+            2
+          ],
+          "texture": "#d3s_faixa_amarela"
+        }
+      }
+    }
+  ]
+}

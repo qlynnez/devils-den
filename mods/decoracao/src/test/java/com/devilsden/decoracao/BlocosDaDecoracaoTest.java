@@ -112,7 +112,8 @@ class BlocosDaDecoracaoTest {
 				assertTrue(!quebrado, m + ": não quebra e tem o modelo do quebrado");
 			}
 		}
-		assertTrue(abrem >= 11 && quebram == 11, "os da lista da 1D: " + abrem + " abrem, " + quebram + " quebram");
+		// a onda 2 (a 2S, 30/10/2026): mais o baú de pé de cama (o arrombado) e a mesa cirúrgica (o braço caído), que quebram
+		assertTrue(abrem >= 11 && quebram == 11 + 2, "os da lista da 1D e da 2S: " + abrem + " abrem, " + quebram + " quebram");
 	}
 
 	/**

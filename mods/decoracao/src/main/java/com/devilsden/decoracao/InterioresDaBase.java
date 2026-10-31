@@ -69,6 +69,44 @@ public final class InterioresDaBase {
 			Mobilia.REVISTAS, EnumSet.of(Ambiente.ALOJAMENTO, Ambiente.GUARITA_MILITAR),
 			Mobilia.JORNAL_ENROLADO, EnumSet.of(Ambiente.GUARITA_MILITAR, Ambiente.TORRE_DA_BASE));
 
+	/**
+	 * Os ambientes de cada móvel da FRENTE 2S nas bases (a onda 2, 30/10/2026; o Interiores.ONDE_DA_PARTE_3 junta; o teste da 2S reprova o
+	 * móvel fora da lista dele): o baú de pé de cama no alojamento; o colchão arrastado e as folhas da partida às pressas; o entulho do paiol
+	 * meio enterrado.
+	 */
+	static final Map<Mobilia, Set<Ambiente>> ONDE_DA_2S = Map.of(
+			Mobilia.BAU_DE_PE_DE_CAMA, EnumSet.of(Ambiente.ALOJAMENTO),
+			Mobilia.COLCHAO_NO_CHAO, EnumSet.of(Ambiente.ALOJAMENTO),
+			Mobilia.PAPEIS_ESPALHADOS, EnumSet.of(Ambiente.ALOJAMENTO),
+			Mobilia.ENTULHO_SOLTO, EnumSet.of(Ambiente.PAIOL));
+
+	/** O sal da 2S nas bases (o sorteio próprio de cada cômodo, à parte do SAL de antes: os de antes não andam; único no SaisTest). */
+	static final long SAL_DA_2S = 0xBA5E_DEC0_2500_0002L;
+	/** A partida às pressas: 1 em 4 bases (o alojamento de um prédio só). */
+	static final double PARTIDA = 0.25;
+	/**
+	 * O baú no pé de cada beliche (a ficha: 30 a 50% deles). ⛑ 30/10/2026, a medida: com 0,4, 20% dos beliches (a densidade do salão e o
+	 * corredor livre recusam metade); com 0,65, a faixa.
+	 */
+	static final double BAU = 0.65;
+	/** O beliche despencado (6 a 10% deles; até 25% no prédio bombardeado; nunca dois vizinhos). */
+	static final double DESPENCADO = 0.08;
+	static final double DESPENCADO_BOMBARDEADO = 0.25;
+
+	/** O PAIOL da 2S: o arrombado (a porta no chão ou só torta: a leitura de dentro), o lacrado em ordem, o meio enterrado. */
+	public enum Paiol {
+		ARROMBADO, LACRADO, ENTERRADO
+	}
+
+	/** O bloco militar da 2B (as Ruínas) que a 2S empresta por dentro da base: os coturnos, o equipamento, os cunhetes, a caixa militar. */
+	public enum Militar {
+		COTURNOS, EQUIPAMENTO, CUNHETES, CAIXA_MILITAR
+	}
+
+	/** Um bloco militar emprestado (no quadro da obra, ou do mundo em noMundo): o lugar, qual, a forma (a do PecaComForma) e o rumo. */
+	public record Emprestado(int x, int y, int z, Militar qual, int forma, int rumo) {
+	}
+
 	/** O estado ABERTO da 1D (o Mobilia.Estado; ligado na costura da integração da onda 1, 18/10/2026). */
 	static final Mobilia.Estado ABERTO = Mobilia.Estado.ABERTO;
 
@@ -86,7 +124,13 @@ public final class InterioresDaBase {
 	 * A base mobiliada: os móveis (no quadro da obra, ou do mundo em noMundo), o ambiente de cada um (na mesma ordem), os cômodos e as chaves
 	 * dos armários de armas abertos.
 	 */
-	public record Mobiliada(List<Interiores.Movel> moveis, List<Ambiente> ambientes, List<ComodoDaBase> comodos, Set<Long> abertos) {
+	public record Mobiliada(List<Interiores.Movel> moveis, List<Ambiente> ambientes, List<ComodoDaBase> comodos, Set<Long> abertos,
+			List<Emprestado> militares, Paiol paiol, boolean partida) {
+		/** A base mobiliada sem a 2S (os de antes: nenhum emprestado, o paiol de hoje, sem a partida). */
+		public Mobiliada(List<Interiores.Movel> moveis, List<Ambiente> ambientes, List<ComodoDaBase> comodos, Set<Long> abertos) {
+			this(moveis, ambientes, comodos, abertos, List.of(), null, false);
+		}
+
 		/** O armário de armas da célula está aberto? */
 		public boolean aberto(Interiores.Movel m) {
 			return m.mobilia() == Mobilia.ARMARIO_DE_ARMAS && this.abertos.contains(chave(m.x(), m.y(), m.z()));
@@ -177,6 +221,18 @@ public final class InterioresDaBase {
 			}
 		}
 		List<DesenhosDaBase.Parte> partes = d.partes();
+		// a onda 2 (a frente 2S, 30/10/2026): o paiol da base e a partida às pressas (um alojamento: o primeiro), pela semente da base e o
+		// sal da 2S (os sorteios de antes não andam)
+		boolean dois = RegraDa2S.ativa();
+		List<Emprestado> militares = new ArrayList<>();
+		Paiol paiol = dois ? paiolDe(semente) : null;
+		int partida = -1;
+		boolean soOTerreo = dado2S(semente, 0x9A27_0002L) < 0.5;
+		if (dois && dado2S(semente, 0x9A27_0001L) < PARTIDA) {
+			for (int k = 0; k < partes.size() && partida < 0; k++) {
+				partida = partes.get(k).nome().equals("alojamento") ? k : -1;
+			}
+		}
 		for (int indice = 0; indice < partes.size(); indice++) {
 			DesenhosDaBase.Parte parte = partes.get(indice);
 			if (!PARTES.contains(parte.nome())) {
@@ -211,6 +267,22 @@ public final class InterioresDaBase {
 				arr.semDuplo = true;
 				Interiores.mobiliar(arr, a);
 				List<Interiores.Movel> deParede = paredes(arr, vol, a, r);
+				// a onda 2 (a frente 2S): no alojamento, a roupa de cama, o despencado, o baú no pé e a partida às pressas; no paiol, o
+				// arrombado, o lacrado e o enterrado; com o sorteio da 2S (o r de antes não anda)
+				if (dois && (a == Ambiente.ALOJAMENTO || a == Ambiente.PAIOL)) {
+					SplittableRandom q2 = new SplittableRandom(Povoados.mistura(semente ^ SAL_DA_2S ^ (indice + 1) * 0x9E3779B97F4A7C15L
+							^ ((long) c.y << 32 ^ c.celulas[0]) * 0x2545_F491_4F6C_DD1DL));
+					Interiores.Arranjo q = new Interiores.Arranjo(arr, q2);
+					List<int[]> deles = new ArrayList<>();
+					if (a == Ambiente.ALOJAMENTO) {
+						alojamento2S(q, bombardeado, indice == partida && (!soOTerreo || c.y <= 1), deles);
+					} else {
+						paiol2S(q, paiol, deles);
+					}
+					for (int[] e : deles) {
+						militares.add(new Emprestado(u0 + e[0], c.y, v0 + e[1], Militar.values()[e[2]], e[3], e[4]));
+					}
+				}
 				int antes = moveis.size();
 				double su = 0;
 				double sv = 0;
@@ -263,10 +335,233 @@ public final class InterioresDaBase {
 						}
 					}
 				}
+				// a 2S: na partida às pressas, os armários de armas do alojamento abertos (as armas à mostra: o desenho da 1F)
+				if (dois && a == Ambiente.ALOJAMENTO && indice == partida && (!soOTerreo || c.y <= 1)) {
+					for (Interiores.Movel m : armarios) {
+						abertos.add(chave(m.x(), m.y(), m.z()));
+					}
+				}
+				// a 2S: o paiol lacrado tem os armários de armas fechados, em ordem (depois do sorteio de antes; o arrombado fica com o aberto
+				// da 1F, de 30 a 50% dos paióis: o saque dele é contado pelas caixas e pelos cunhetes)
+				if (dois && a == Ambiente.PAIOL && paiol == Paiol.LACRADO) {
+					for (Interiores.Movel m : armarios) {
+						abertos.remove(chave(m.x(), m.y(), m.z()));
+					}
+				}
 				comodos.add(new ComodoDaBase(parte.nome(), a, c.y, c.tamanho(), su / c.tamanho(), sv / c.tamanho(), bombardeado, moveis.size() - antes));
 			}
 		}
-		return new Mobiliada(List.copyOf(moveis), List.copyOf(ambientes), List.copyOf(comodos), Set.copyOf(abertos));
+		if (!dois) {
+			return new Mobiliada(List.copyOf(moveis), List.copyOf(ambientes), List.copyOf(comodos), Set.copyOf(abertos));
+		}
+		return new Mobiliada(List.copyOf(moveis), List.copyOf(ambientes), List.copyOf(comodos), Set.copyOf(abertos), List.copyOf(militares), paiol,
+				partida >= 0);
+	}
+
+	/** Um dado da 2S pela semente da base (a chave diz qual). */
+	static double dado2S(long semente, long chave) {
+		return (Povoados.mistura(semente ^ SAL_DA_2S ^ chave * 0x9E3779B97F4A7C15L) >>> 11) * 0x1.0p-53;
+	}
+
+	/** O PAIOL da base (a ficha MI 19): o arrombado em 75% (a porta no chão ou só torta), o lacrado em 15%, o meio enterrado em 10%. */
+	static Paiol paiolDe(long semente) {
+		double u = dado2S(semente, 0x9A10_0001L);
+		return u < 0.75 ? Paiol.ARROMBADO : u < 0.90 ? Paiol.LACRADO : Paiol.ENTERRADO;
+	}
+
+	/**
+	 * O ALOJAMENTO DA 2S (as fichas MI 2, 5 e 7), no Arranjo do cômodo com o sorteio da 2S: a ROUPA DE CAMA de cada beliche (o arrumado com o
+	 * cobertor oliva 35%, o colchão enrolado no estrado nu 25%, o desfeito 30%, o de antes 10%), o DESPENCADO (8%; 25% no bombardeado; nunca
+	 * dois vizinhos), o BAÚ no pé de 40% dos beliches (fechado; aberto 25%; arrombado 15%); e, na PARTIDA ÀS PRESSAS, os beliches desfeitos
+	 * (70%), os armários e os baús abertos, a cadeira tombada, as folhas em 20 a 40% do chão livre, os coturnos e o equipamento largados no
+	 * corredor (as Ruínas: 'deles' recebe {x, z, o Militar, a forma, o rumo}), os capacetes em fila perto da porta (40%) e o colchão arrastado
+	 * até a porta (30%).
+	 */
+	static void alojamento2S(Interiores.Arranjo q, boolean bombardeado, boolean partida, List<int[]> deles) {
+		SplittableRandom r = q.r;
+		Comodo c = q.c;
+		List<Integer> beliches = new ArrayList<>();
+		for (int i : c.celulas) {
+			if (q.ocupa[i] == Mobilia.BELICHE) {
+				beliches.add(i);
+			}
+		}
+		Set<Integer> despencados = new HashSet<>();
+		for (int i : beliches) {
+			double u = r.nextDouble();
+			int v = partida ? (u < 0.7 ? 3 : u < 0.85 ? 2 : 1) : u < 0.35 ? 1 : u < 0.6 ? 2 : u < 0.9 ? 3 : 0;
+			boolean vizinho = false;
+			for (int k = 0; k < 4; k++) {
+				int x = i % q.w + Comodos.DX[k];
+				int z = i / q.w + Comodos.DZ[k];
+				vizinho |= c.contem(x, z) && despencados.contains(z * q.w + x);
+			}
+			if (!vizinho && r.nextDouble() < (bombardeado ? DESPENCADO_BOMBARDEADO : DESPENCADO)) {
+				v = 4;
+				despencados.add(i);
+			}
+			q.variante[i] = v;
+		}
+		for (int i : beliches) {
+			if (q.variante[i] == 4 || r.nextDouble() >= BAU) {
+				continue;
+			}
+			int f = q.rumo[i];
+			int x = i % q.w + Comodos.DX[f];
+			int z = i / q.w + Comodos.DZ[f];
+			if (q.por(x, z, Mobilia.BAU_DE_PE_DE_CAMA, f)) {
+				int j = z * q.w + x;
+				double u = r.nextDouble();
+				if (q.estado[j] != Mobilia.Estado.TOMBADO) {
+					q.estado[j] = partida || u < 0.25 ? Mobilia.Estado.ABERTO : u < 0.40 ? Mobilia.Estado.QUEBRADO : q.estado[j];
+				}
+			}
+		}
+		if (!partida) {
+			return;
+		}
+		for (int i : c.celulas) {
+			if (q.ocupa[i] == Mobilia.ARMARIO_DE_ACO && r.nextDouble() < 0.8) {
+				q.estado[i] = Mobilia.Estado.ABERTO;
+			} else if (q.ocupa[i] == Mobilia.CADEIRA_DE_MADEIRA && r.nextDouble() < 0.6) {
+				q.estado[i] = Mobilia.Estado.TOMBADO;
+			}
+		}
+		int[] dist = q.distancias();
+		Set<Integer> usadas = new HashSet<>();
+		// os capacetes em fila no chão perto da porta (o equipamento, as formas 3 e 4: de boca para cima, de lado com a rede)
+		if (r.nextDouble() < 0.4) {
+			int postos = 0;
+			for (int i : c.celulas) {
+				if (postos >= 2 + r.nextInt(3)) {
+					break;
+				}
+				if (dist[i] >= 1 && dist[i] <= 2 && q.livre(i % q.w, i / q.w) && usadas.add(i)) {
+					deles.add(new int[] {i % q.w, i / q.w, Militar.EQUIPAMENTO.ordinal(), r.nextDouble() < 0.6 ? 3 : 4, r.nextInt(4)});
+					postos++;
+				}
+			}
+		}
+		// o colchão arrastado até a porta, barrando por dentro (o 1D: largado ou dobrado)
+		if (r.nextDouble() < 0.3) {
+			for (int i : c.celulas) {
+				if (dist[i] == 1 && !usadas.contains(i) && q.por(i % q.w, i / q.w, Mobilia.COLCHAO_NO_CHAO, r.nextInt(4))) {
+					q.variante[i] = r.nextDouble() < 0.7 ? 0 : 1;
+					usadas.add(i);
+					break;
+				}
+			}
+		}
+		// os coturnos (um pé só aqui e ali) e as mochilas e os sacos de lona largados no caminho
+		for (int k = 3 + r.nextInt(4); k > 0; k--) {
+			for (int t = 0; t < 8; t++) {
+				int i = c.celulas[r.nextInt(c.celulas.length)];
+				if (!q.livre(i % q.w, i / q.w) || !usadas.add(i)) {
+					continue;
+				}
+				boolean coturno = r.nextDouble() < 0.5;
+				int forma = coturno ? (r.nextDouble() < 0.4 ? 3 : r.nextDouble() < 0.5 ? 1 : 2) : (r.nextDouble() < 0.5 ? 1 : 2);
+				deles.add(new int[] {i % q.w, i / q.w, (coturno ? Militar.COTURNOS : Militar.EQUIPAMENTO).ordinal(), forma, r.nextInt(4)});
+				break;
+			}
+		}
+		// as folhas espalhadas em 20 a 40% do chão livre
+		double fracao = 0.2 + 0.2 * r.nextDouble();
+		for (int i : c.celulas) {
+			if (!usadas.contains(i) && q.livre(i % q.w, i / q.w) && r.nextDouble() < fracao) {
+				q.por(i % q.w, i / q.w, Mobilia.PAPEIS_ESPALHADOS, r.nextInt(4));
+			}
+		}
+	}
+
+	/**
+	 * O PAIOL DA 2S (a ficha MI 19), no Arranjo do cômodo com o sorteio da 2S: o ARROMBADO (as caixas de papelão e os engradados tombados,
+	 * as caixas militares abertas, arrombadas e desmanchadas e os cunhetes abertos espalhados: as Ruínas, 'deles'), o LACRADO (tudo em ordem:
+	 * nada tombado, as caixas militares fechadas em fila na parede, os cunhetes empilhados) e o MEIO ENTERRADO (o entulho e o lixo da terra
+	 * que entrou pela porta até 1/3 do chão, a caixa desmanchada).
+	 */
+	static void paiol2S(Interiores.Arranjo q, Paiol estado, List<int[]> deles) {
+		SplittableRandom r = q.r;
+		Comodo c = q.c;
+		Set<Integer> usadas = new HashSet<>();
+		switch (estado) {
+			case ARROMBADO -> {
+				for (int i : c.celulas) {
+					if ((q.ocupa[i] == Mobilia.CAIXA_DE_PAPELAO && r.nextDouble() < 0.6 || q.ocupa[i] == Mobilia.ENGRADADOS && r.nextDouble() < 0.4)
+							&& q.ocupa[i].tomba) {
+						q.estado[i] = Mobilia.Estado.TOMBADO;
+					}
+				}
+				soltos(q, r, usadas, deles, Militar.CAIXA_MILITAR, 2 + r.nextInt(3), new int[] {1, 2, 3, 4});
+				soltos(q, r, usadas, deles, Militar.CUNHETES, 2 + r.nextInt(3), new int[] {2, 3, 4});
+			}
+			case LACRADO -> {
+				for (int i : c.celulas) {
+					if (q.ocupa[i] != null && q.estado[i] == Mobilia.Estado.TOMBADO) {
+						q.estado[i] = Mobilia.Estado.GASTO;
+					}
+				}
+				List<int[]> encostos = q.encostos(false);
+				int caixas = 3 + r.nextInt(3);
+				int cunhetes = 2 + r.nextInt(2);
+				for (int[] e : encostos) {
+					int i = e[1] * q.w + e[0];
+					if (caixas + cunhetes == 0 || !usadas.add(i)) {
+						continue;
+					}
+					if (caixas > 0) {
+						deles.add(new int[] {e[0], e[1], Militar.CAIXA_MILITAR.ordinal(), 0, e[2]});
+						caixas--;
+					} else {
+						deles.add(new int[] {e[0], e[1], Militar.CUNHETES.ordinal(), 0, e[2]});
+						cunhetes--;
+					}
+				}
+			}
+			case ENTERRADO -> {
+				int[] dist = q.distancias();
+				List<Integer> perto = new ArrayList<>();
+				for (int i : c.celulas) {
+					if (dist[i] >= 0) {
+						perto.add(i);
+					}
+				}
+				perto.sort(java.util.Comparator.comparingInt(i -> dist[i]));
+				int terco = Math.max(2, c.tamanho() / 3);
+				for (int k = 0; k < Math.min(terco, perto.size()); k++) {
+					int i = perto.get(k);
+					if (!q.por(i % q.w, i / q.w, r.nextDouble() < 0.55 ? Mobilia.ENTULHO_SOLTO : Mobilia.LIXO_ESPALHADO, r.nextInt(4))) {
+						q.por(i % q.w, i / q.w, Mobilia.LIXO_ESPALHADO, r.nextInt(4));
+					}
+				}
+				soltos(q, r, usadas, deles, Militar.CAIXA_MILITAR, 1 + r.nextInt(2), new int[] {4});
+			}
+		}
+	}
+
+	/** 'quantos' blocos militares soltos nas células livres, cada um com uma das formas dadas. */
+	private static void soltos(Interiores.Arranjo q, SplittableRandom r, Set<Integer> usadas, List<int[]> deles, Militar qual, int quantos, int[] formas) {
+		for (int k = quantos; k > 0; k--) {
+			for (int t = 0; t < 8; t++) {
+				int i = q.c.celulas[r.nextInt(q.c.celulas.length)];
+				if (q.livre(i % q.w, i / q.w) && usadas.add(i)) {
+					deles.add(new int[] {i % q.w, i / q.w, qual.ordinal(), formas[r.nextInt(formas.length)], r.nextInt(4)});
+					break;
+				}
+			}
+		}
+	}
+
+	/** O bloco militar da 2B (as Ruínas) do emprestado, virado e com a forma. */
+	static net.minecraft.world.level.block.state.BlockState militar(Emprestado e) {
+		net.minecraft.world.level.block.Block b = switch (e.qual()) {
+			case COTURNOS -> com.devilsden.ruinas.BlocosMilitares.COTURNOS;
+			case EQUIPAMENTO -> com.devilsden.ruinas.BlocosMilitares.EQUIPAMENTO_DE_SOLDADO;
+			case CUNHETES -> com.devilsden.ruinas.BlocosMilitares.CUNHETES_VAZIOS;
+			case CAIXA_MILITAR -> com.devilsden.ruinas.BlocosMilitares.CAIXA_MILITAR;
+		};
+		return b.defaultBlockState().setValue(com.devilsden.ruinas.bloco.PecaComForma.FACING, com.devilsden.decoracao.bloco.BlocoMovel.direcao(e.rumo()))
+				.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, e.forma());
 	}
 
 	/**
@@ -345,7 +640,14 @@ public final class InterioresDaBase {
 			double[] q = c.mundo(k.u(), k.v());
 			comodos.add(new ComodoDaBase(k.parte(), k.ambiente(), c.y0() + k.y(), k.tamanho(), q[0], q[1], k.bombardeado(), k.moveis()));
 		}
-		return new Mobiliada(List.copyOf(moveis), local.ambientes(), List.copyOf(comodos), Set.copyOf(abertos));
+		// a 2S: os blocos militares emprestados, girados como os móveis
+		List<Emprestado> militares = new ArrayList<>();
+		for (Emprestado e : local.militares()) {
+			double[] q = c.mundo(e.x() + 0.5, e.z() + 0.5);
+			militares.add(new Emprestado((int) Math.floor(q[0]), c.y0() + e.y(), (int) Math.floor(q[1]), e.qual(), e.forma(), c.rumo(e.rumo())));
+		}
+		return new Mobiliada(List.copyOf(moveis), local.ambientes(), List.copyOf(comodos), Set.copyOf(abertos), List.copyOf(militares),
+				local.paiol(), local.partida());
 	}
 
 	/** A base mobiliada no mundo, feita uma vez e guardada (pela semente da base). */
@@ -612,6 +914,14 @@ public final class InterioresDaBase {
 				Mobilia.Estado e = mob.aberto(m) ? ABERTO : m.estado();
 				level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), e, m.variante()), 2);
 				fez = true;
+			}
+			// a onda 2 (a frente 2S): os blocos militares emprestados da 2B (os coturnos, o equipamento, os cunhetes, as caixas), depois dos
+			// móveis, só onde o mundo tem ar e a face firme embaixo, fora dos veículos
+			for (Emprestado e : mob.militares()) {
+				if (e.x() >= x0 && e.x() <= x0 + 15 && e.z() >= z0 && e.z() <= z0 + 15 && Mobiliar.cabe(level, pos, e.x(), e.y(), e.z(), veiculos)) {
+					level.setBlock(pos.set(e.x(), e.y(), e.z()), militar(e), 2);
+					fez = true;
+				}
 			}
 		}
 		return fez;

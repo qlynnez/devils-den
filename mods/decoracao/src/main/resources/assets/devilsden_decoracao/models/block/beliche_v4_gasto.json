@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/beliche_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado_gasto"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/bancada_de_laboratorio_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege_gasto",
+    "aco_bege": "devilsden_decoracao:block/aco_bege_gasto",
+    "d3s_portinhas": "devilsden_decoracao:block/d3s_portinhas_gasto",
+    "d3s_formica_manchada": "devilsden_decoracao:block/d3s_formica_manchada_gasto"
+  }
+}

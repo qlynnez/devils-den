@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/faixa_guia_no_piso",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_faixa_azul_gasto",
+    "d3s_faixa_azul": "devilsden_decoracao:block/d3s_faixa_azul_gasto"
+  }
+}

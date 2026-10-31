@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/carro_de_limpeza_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "d3s_placa": "devilsden_decoracao:block/d3s_placa_gasto"
+  }
+}

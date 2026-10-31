@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/faixa_guia_no_piso_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_faixa_amarela_gasto",
+    "d3s_faixa_amarela": "devilsden_decoracao:block/d3s_faixa_amarela_gasto"
+  }
+}

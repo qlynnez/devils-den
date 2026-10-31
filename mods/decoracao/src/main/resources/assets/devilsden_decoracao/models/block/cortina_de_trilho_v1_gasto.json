@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/cortina_de_trilho_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3s_tela": "devilsden_decoracao:block/d3s_tela_gasto",
+    "d3s_cortina_azul": "devilsden_decoracao:block/d3s_cortina_azul_gasto"
+  }
+}

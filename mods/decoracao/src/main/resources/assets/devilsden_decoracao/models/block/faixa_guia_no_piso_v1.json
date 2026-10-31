@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_faixa_verde",
+    "d3s_faixa_verde": "devilsden_decoracao:block/d3s_faixa_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.5
+      ],
+      "to": [
+        16,
+        0.25,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            15.75,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3s_faixa_verde"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.75,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3s_faixa_verde"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_verde"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            15.75,
+            2.5,
+            16.0
+          ],
+          "texture": "#d3s_faixa_verde"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#d3s_faixa_verde"
+        }
+      }
+    }
+  ]
+}

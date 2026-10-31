@@ -39,7 +39,8 @@ class DigitalDosInterioresDaBaseTest {
 	@Test
 	void naRegraDeAntesOsInterioresSaoOsDeAntes() {
 		StringBuilder s = new StringBuilder();
-		int n = Campanha.naRegraDeAntes(() -> {
+		// a onda 2 (a 2S, 30/10/2026): a regra de antes da 2B é também sem a 2S (a 2S vem depois dela)
+		int n = RegraDa2S.naRegraDeAntes(() -> Campanha.naRegraDeAntes(() -> {
 			int moveis = 0;
 			for (Porte p : Porte.values()) {
 				for (int k = 0; k < InterioresDaBaseTest.AMOSTRA; k++) {
@@ -49,7 +50,7 @@ class DigitalDosInterioresDaBaseTest {
 				}
 			}
 			return moveis;
-		});
+		}));
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes: os interiores das bases 0x%016XL (%d móveis)%n", fnv(s.toString()), n);
 		assertEquals(DE_ANTES, fnv(s.toString()), "os interiores das bases na regra de antes");
 	}
@@ -61,8 +62,9 @@ class DigitalDosInterioresDaBaseTest {
 		for (Porte p : Porte.values()) {
 			for (int k = 0; k < InterioresDaBaseTest.AMOSTRA; k++) {
 				final int kk = k;
-				InterioresDaBase.Mobiliada antes = Campanha.naRegraDeAntes(() -> InterioresDaBaseTest.base(p, kk));
-				InterioresDaBase.Mobiliada agora = InterioresDaBaseTest.base(p, k);
+				InterioresDaBase.Mobiliada antes = RegraDa2S.naRegraDeAntes(() -> Campanha.naRegraDeAntes(() -> InterioresDaBaseTest.base(p, kk)));
+				// a onda 2 (a 2S, 30/10/2026): a prova da 2B é sem a 2S (a dela, no alojamento e no paiol, é o DigitaisDa2STest)
+				InterioresDaBase.Mobiliada agora = RegraDa2S.naRegraDeAntes(() -> InterioresDaBaseTest.base(p, kk));
 				// os cômodos de antes, na mesma ordem e com os mesmos móveis (o resto é da casinha)
 				List<InterioresDaBase.ComodoDaBase> novos = new ArrayList<>(agora.comodos());
 				assertEquals(antes.comodos(), novos.subList(0, antes.comodos().size()), p + " " + k + ": um cômodo de antes mudou");

@@ -98,7 +98,12 @@ class PreviaDosInterioresTest {
 				{Mobilia.PRATELEIRAS_CAIDAS, 0xB0B4B8}, {Mobilia.PRODUTOS_NO_CHAO, 0xC86040}, {Mobilia.BERCO, 0xE0D0B0},
 				// a 1F
 				{Mobilia.TORNO_MECANICO, 0x4A6A50}, {Mobilia.LATINHA, 0xB8BCC4}, {Mobilia.JORNAL_ENROLADO, 0xD0CCB8},
-				{Mobilia.PILHA_DE_JORNAIS, 0xC4C0AC}, {Mobilia.REVISTAS, 0xA05878}, {Mobilia.CARRINHO_DE_BEBE, 0x5878A0}};
+				{Mobilia.PILHA_DE_JORNAIS, 0xC4C0AC}, {Mobilia.REVISTAS, 0xA05878}, {Mobilia.CARRINHO_DE_BEBE, 0x5878A0},
+				// a onda 2, a 2S (30/10/2026)
+				{Mobilia.BAU_DE_PE_DE_CAMA, 0x545E3A}, {Mobilia.CARRO_DE_LIMPEZA, 0xD6B428}, {Mobilia.REGUA_DE_GASES, 0xCEC4A8},
+				{Mobilia.CORTINA_DE_TRILHO, 0x96C6BA}, {Mobilia.MACA_DE_EXAME, 0x225662}, {Mobilia.BANCADA_DE_LABORATORIO, 0xE0E0DA},
+				{Mobilia.CAPELA_DE_EXAUSTAO, 0xB0A68A}, {Mobilia.MESA_CIRURGICA, 0x28282E}, {Mobilia.FOCO_CIRURGICO, 0xD6D6D0},
+				{Mobilia.REMEDIOS_ESPALHADOS, 0xE45A50}, {Mobilia.FAIXA_GUIA_NO_PISO, 0x3A62A6}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}
