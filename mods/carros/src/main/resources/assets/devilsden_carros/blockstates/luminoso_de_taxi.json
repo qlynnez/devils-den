@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_branco"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_branco",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_branco",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_branco",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_amarelo"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_amarelo",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_amarelo",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_amarelo",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_laranja"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_azul_claro"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_azul_claro",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_azul_claro",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_pe_azul_claro",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_branco"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_branco",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_branco",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_branco",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_amarelo"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_amarelo",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_amarelo",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_amarelo",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_laranja"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_azul_claro"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_azul_claro",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_azul_claro",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_de_lado_azul_claro",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_branco"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_branco",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_branco",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_branco",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_amarelo"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_amarelo",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_amarelo",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_amarelo",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_laranja"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_azul_claro"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_azul_claro",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_azul_claro",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/luminoso_de_taxi_quebrado_azul_claro",
+      "y": 270
+    }
+  }
+}

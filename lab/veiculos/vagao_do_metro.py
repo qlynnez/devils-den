@@ -174,6 +174,76 @@ def dentro(m):
                 tr.cubo(m, f"balaustre_{lado}{k}{j}", (xa, Y_PISO, z), (xb, Y_LADO - 1, z + 1), AMARELO, {"b": "nada"}, uv="metro/balaustre")
 
 
+def dentro_3c(m):
+    """O VAGÃO POR DENTRO (a frente 3C, 31/10/2026; a linha `vagao_do_metro_por_dentro`, RU 28): QUATRO acessórios novos (o vagão já tinha 20, e
+    nenhum acessório vai ao bit 24 ou acima: os bits da variante dos aviões), depois dos de antes (o bit é a ordem alfabética: "vagao_*" vem
+    depois de "testa"), fora do sorteio (quem liga é o lugar: VagoesDoMetro3C); as variantes de dentro deles pelas PEÇAS QUE FALTAM da base 9:
+    - "vagao_alcas": as ALÇAS de mão na barra do teto, penduradas ("falta_2" esconde) ou caídas no piso, jogadas para a frente ("falta_3"
+      esconde), e os ASSENTOS PREFERENCIAIS perto das portas na cor 2 (a cor da linha), com o pictograma;
+    - "vagao_anuncios": os ANÚNCIOS em cima das janelas (as 12 imagens do painel_de_anuncio da 1R), uns inteiros, outros rasgados;
+    - "vagao_lixo": o LIXO do piso espalhado ("falta_0" esconde) ou jogado na ponta da frente pelo TRANCO do vagão contra o desabamento
+      ("falta_1" esconde), com o guarda-chuva esquecido no banco;
+    - "vagao_mapa": a FAIXA DO MAPA em cima de cada porta (o papel claro e a linha na cor da linha, com as estações: a arte do mapa_do_metro
+      da 1R); a de uma porta, arrancada (as marcas da cola)."""
+    xi = M - 1.7                       # o plano de dentro dos lados (um pouco para dentro da parede)
+    # a faixa do mapa em cima de cada porta, dos dois lados (a da porta do meio da direita, arrancada: só as marcas)
+    m.grupo("extra_vagao_mapa", (0, 0, 0))
+    for lado, s, _ in tr.lados():
+        face = "o" if s > 0 else "l"
+        for k, c in enumerate(PORTAS):
+            f = {g: "nada" for g in "nslocb"}
+            if lado == "d" and k == 1:
+                f[face] = "nada+fuligem:B8B2A0"
+                m.cubo(f"mapa_marca_{lado}{k}", (s * xi, Y_PORTA + 1, c - 9), (s * xi, Y_PORTA + 5, c + 9), "nada", faces=f, grupo="extra_vagao_mapa")
+                continue
+            f[face] = "mapa_fundo"
+            m.cubo(f"mapa_fundo_{lado}{k}", (s * xi, Y_PORTA + 1, c - 9), (s * xi, Y_PORTA + 5, c + 9), "nada", faces=f, grupo="extra_vagao_mapa")
+            f = {g: "nada" for g in "nslocb"}
+            f[face] = "pintura2+pontos:F0F0EA"
+            m.cubo(f"mapa_linha_{lado}{k}", (s * (xi - 0.2), Y_PORTA + 2.5, c - 8), (s * (xi - 0.2), Y_PORTA + 3.5, c + 8), "nada", faces=f,
+                   grupo="extra_vagao_mapa")
+    # os anúncios em cima das janelas: inteiros e rasgados no mesmo vagão
+    m.grupo("extra_vagao_anuncios", (0, 0, 0))
+    k = 0
+    for lado, s, _ in tr.lados():
+        face = "o" if s > 0 else "l"
+        for j, (a, b) in enumerate(JANELAS):
+            f = {g: "nada" for g in "nslocb"}
+            f[face] = ("anuncio_rasgado_" if k % 3 == 1 else "anuncio_") + str((k * 5 + 3) % 12)
+            k += 1
+            m.cubo(f"anuncio_{lado}{j}", (s * xi, Y_JANELA[1] + 1, a + 1), (s * xi, Y_LADO - 1, b - 1), "nada", faces=f, grupo="extra_vagao_anuncios")
+    # as alças: a barra do teto, as penduradas (falta_2) e as caídas no piso (falta_3); os preferenciais na cor da linha
+    m.grupo("extra_vagao_alcas", (0, 0, 0))
+    m.grupo("falta_2", (0, 0, 0), pai="extra_vagao_alcas")
+    m.grupo("falta_3", (0, 0, 0), pai="extra_vagao_alcas")
+    for lado, s, _ in tr.lados():
+        x = s * (M - 9)
+        tr.cubo(m, f"barra_{lado}", (x - 0.5, Y_LADO - 2, -96), (x + 0.5, Y_LADO - 1, 96), "aco", None, "extra_vagao_alcas")
+        for k, z in enumerate(range(-90, 92, 12)):
+            m.cubo(f"alca_{lado}{k}", (x - 0.5, Y_LADO - 6, z), (x + 0.5, Y_LADO - 2, z + 1), "plastico", grupo="falta_2")
+            # a caída: cada uma no seu lugar, perto da ponta da frente (sem duas no mesmo plano)
+            xc = -s * (2 + k * 1.3)
+            zc = -100 + k * 2.6
+            m.cubo(f"alca_caida_{lado}{k}", (xc, Y_PISO + 0.05 * k, zc), (xc + 1, Y_PISO + 0.6 + 0.05 * k, zc + 2.2), "plastico", grupo="falta_3")
+        for j, (a, b) in enumerate(((-20, -12.5), (12.5, 20))):
+            xa, xb = sorted((s * (M - 1.6), s * (M - 6.9)))
+            m.cubo(f"pref_assento_{lado}{j}", (xa, Y_PISO + 7.1, a), (xb, Y_PISO + 7.6, b), "pintura2", faces={"b": "nada"}, grupo="extra_vagao_alcas")
+            xa, xb = sorted((s * (M - 3.1), s * (M - 3.4)))
+            m.cubo(f"pref_encosto_{lado}{j}", (xa, Y_PISO + 7.5, a), (xb, Y_PISO + 14.5, b), "preferencial_azul",
+                   faces={"l" if s < 0 else "o": "preferencial_amarelo" if j else "preferencial_azul"}, grupo="extra_vagao_alcas")
+    # o lixo do piso (o copo, o jornal, a latinha): espalhado (falta_0) ou jogado na ponta da frente pelo tranco (falta_1); o guarda-chuva
+    m.grupo("extra_vagao_lixo", (0, 0, 0))
+    m.grupo("falta_0", (0, 0, 0), pai="extra_vagao_lixo")
+    m.grupo("falta_1", (0, 0, 0), pai="extra_vagao_lixo")
+    pedacos = (("papelao", 3, 2), ("plastico", 1.5, 2.5), ("aco", 1, 1.5), ("papelao", 2.5, 3), ("plastico", 2, 1))
+    for nome, frente in (("falta_0", False), ("falta_1", True)):
+        for k, (mat, w, d) in enumerate(pedacos * (2 if frente else 1)):
+            x = ((k * 7) % 30) - 15
+            z = (-100 + (k * 5) % 14) if frente else (-80 + k * 37) % 180 - 90
+            m.cubo(f"lixo_{nome}_{k}", (x, Y_PISO, z), (x + w, Y_PISO + 0.7, z + d), mat, grupo=nome)
+    m.cubo("guarda_chuva", (M - 6, Y_PISO + 7, -40), (M - 5, Y_PISO + 8, -24), "plastico", grupo="falta_0")
+
+
 def folha(m, nome, grupo, s, z0, x, zona, uv="metro/folha"):
     """Uma folha de porta (20 px de largura, do piso ao alto do vão) no plano x, de z0 a z0 + 20: a chapa de baixo canelada, a
     faixa da cor, a janela com os montantes e a chapa de cima (planos de uma face pintada; as folhas iguais dividem a caixa de
@@ -281,6 +351,7 @@ def modelo():
         xa, xb = sorted((s * (M - 1.5), s * (M - 3)))
         tr.cubo(m, f"encosto_ponta_{lado}", (xa, Y_PISO + 7, -100), (xb, Y_PISO + 15, -87), "banco", None, "extra_testa", uv="metro/encosto_ponta")
     cabine(m)
+    dentro_3c(m)
     tr.gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")
     return m
 

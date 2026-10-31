@@ -101,11 +101,20 @@ class MilitaresTest {
 	static final List<TipoDeCarro> PECAS_DA_2C = List.of(TipoDeCarro.PECA_TETO_DE_CARRO, TipoDeCarro.PECA_BARRA_DE_REBOQUE, TipoDeCarro.PECA_MOTOR_DE_AVIAO,
 			TipoDeCarro.PECA_CANOPI, TipoDeCarro.PECA_TANQUE_SUBALAR);
 
-	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3. */
+	/**
+	 * Os tipos da FRENTE 3C da decoração parte 3 (a onda 3, 31/10/2026): no fim do enum, depois dos da 2C (a escavadeira, a pá carregadeira, a
+	 * carroça, o carro-forte, a porta arrancada dele e a bicicleta de peças), MAQUINA e PECA (fora da rua: a Mistura nunca os dá). Fora da
+	 * impressão digital, como os da 2C.
+	 */
+	static final List<TipoDeCarro> DA_3C_NO_FIM = List.of(TipoDeCarro.ESCAVADEIRA_HIDRAULICA, TipoDeCarro.PA_CARREGADEIRA, TipoDeCarro.CARROCA_DE_CATADOR,
+			TipoDeCarro.CARRO_FORTE, TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE, TipoDeCarro.BICICLETA_DEPENADA);
+
+	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3, os da 2C e os da 3C. */
 	static List<TipoDeCarro> depoisDoCaca() {
 		List<TipoDeCarro> l = new ArrayList<>(DA_VARIACAO_NO_FIM);
 		l.addAll(DA_PARTE_3_NO_FIM);
 		l.addAll(DA_2C_NO_FIM);
+		l.addAll(DA_3C_NO_FIM);
 		return l;
 	}
 
@@ -118,7 +127,7 @@ class MilitaresTest {
 			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo também (DA_VARIACAO_NO_FIM; as peças novas estão no TIPOS)
 			// ⛑ 18/10/2026 (a decoração parte 3): os da parte 3 também (DA_PARTE_3_NO_FIM e as metades do carro partido, PECAS_DA_PARTE_3)
 			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t) || DA_PARTE_3_NO_FIM.contains(t)
-					|| PECAS_DA_PARTE_3.contains(t) || DA_2C_NO_FIM.contains(t) || PECAS_DA_2C.contains(t)) {
+					|| PECAS_DA_PARTE_3.contains(t) || DA_2C_NO_FIM.contains(t) || PECAS_DA_2C.contains(t) || DA_3C_NO_FIM.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();

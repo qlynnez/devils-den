@@ -124,6 +124,20 @@ public class CarroBlockEntity extends BlockEntity {
 				m.putFloat("inclina0", this.mecanismo.inclinaTruque0());
 				m.putFloat("inclina1", this.mecanismo.inclinaTruque1());
 			}
+			// a base 9 (a frente 3C, 31/10/2026): só quando há (as fichas de antes saem com a tag de antes)
+			Mecanismo.Base9 b9 = this.mecanismo.base9();
+			if (!b9.equals(Mecanismo.Base9.NADA)) {
+				CompoundTag n = new CompoundTag();
+				n.putFloat("casa", b9.giroCasa());
+				n.putFloat("lanca", b9.lanca());
+				n.putFloat("braco", b9.braco());
+				n.putFloat("cacamba", b9.cacamba());
+				n.putFloat("articulacao", b9.articulacao());
+				n.putFloat("torre", b9.torre());
+				n.putFloat("basculada", b9.basculada());
+				n.putByte("faltando", (byte) b9.faltando());
+				m.put("base9", n);
+			}
 			tag.put("mecanismo", m);
 		}
 		if (this.grupo != null) {
@@ -165,7 +179,7 @@ public class CarroBlockEntity extends BlockEntity {
 		if (tag.contains("mecanismo")) {
 			CompoundTag m = tag.getCompound("mecanismo");
 			this.mecanismo = new Mecanismo(m.getFloat("truque0"), m.getFloat("truque1"), m.getByte("soltos"), m.contains("corrida") ? m.getFloat("corrida") : 1,
-					m.getFloat("garfo"), m.getFloat("lanca"), m.getFloat("inclina0"), m.getFloat("inclina1"));
+					m.getFloat("garfo"), m.getFloat("lanca"), m.getFloat("inclina0"), m.getFloat("inclina1"), base9(m));
 		} else {
 			this.mecanismo = Mecanismo.REPOUSO;
 		}
@@ -272,6 +286,16 @@ public class CarroBlockEntity extends BlockEntity {
 	}
 
 	/** As peças que se mexem (os truques, a porta que corre, o garfo, a lança: M4A1b). */
+	/** A base 9 guardada (a frente 3C), ou nada. */
+	private static Mecanismo.Base9 base9(CompoundTag m) {
+		if (!m.contains("base9")) {
+			return Mecanismo.Base9.NADA;
+		}
+		CompoundTag n = m.getCompound("base9");
+		return new Mecanismo.Base9(n.getFloat("casa"), n.getFloat("lanca"), n.getFloat("braco"), n.getFloat("cacamba"), n.getFloat("articulacao"),
+				n.getFloat("torre"), n.getFloat("basculada"), n.getByte("faltando"));
+	}
+
 	public Mecanismo mecanismo() {
 		return this.mecanismo;
 	}

@@ -363,7 +363,7 @@ def esconder_formas(m, pose, formas, pedidos="todos"):
     """Esconde as formas dos amassados que não são as pedidas (a normal nas outras zonas), os grupos escondidos de saída
     (menos os aros, que a pose decide) e os acessórios que não foram pedidos."""
     for g in m.grupos:
-        if "__" in g and not g.endswith("_r"):
+        if "__" in g and not g.endswith("_r") and not g.endswith("__b9"):
             zona, i = g.split("__")[1].rsplit("_", 1)
             if int(i) != formas.get(zona, 0):
                 pose["ocultos"].append(g)
@@ -371,8 +371,9 @@ def esconder_formas(m, pose, formas, pedidos="todos"):
             pose["ocultos"].append(g)
     for g in m.grupos:
         # as formas amassadas de um acessório ("extra_porta_e0__lado_e_1": as folhas do vagão do metrô) vão com ele (o pai)
-        if g.startswith("extra_") and "__" not in g:
-            if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
+        # (a base 9, a frente 3C: o "extra_<nome>__b9", a parte do acessório que sobe com o basculante, vai com o nome dele)
+        if g.startswith("extra_") and ("__" not in g or g.endswith("__b9")):
+            if pedidos == "nenhum" or (pedidos != "todos" and g[6:].split("__")[0] not in pedidos.split(",")):
                 pose["ocultos"].append(g)
 
 
@@ -400,6 +401,25 @@ def mecanismo(m, meta, pose, aberta):
         if "spreader" in m.grupos:
             r = m.rotacoes.get("spreader", (0, 0, 0))
             pose["rotacoes"]["spreader"] = (-math.radians(r[0]) + d, -math.radians(r[1]), math.radians(r[2]))
+    # a base 9 (a frente 3C, 31/10/2026; Mecanismo.Base9 e o CarroRenderer): --casa G e --articulacao A em yRot (+), --juntas L,B,C, --torre T e
+    # --basculada B em xRot (-), por cima da rotação do arquivo; --faltas 0,1 esconde os "falta_k"
+    def girar(grupo, dx=0.0, dy=0.0):
+        r = m.rotacoes.get(grupo, (0, 0, 0))
+        pose["rotacoes"][grupo] = (-math.radians(r[0]) - math.radians(dx), -math.radians(r[1]) + math.radians(dy), math.radians(r[2]))
+    if "casa" in m.grupos:
+        girar("casa", dy=float(arg("casa", "0")))
+    if "articulada" in m.grupos:
+        girar("articulada", dy=float(arg("articulacao", "0")))
+    juntas = [float(j) for j in arg("juntas", "0,0,0").split(",")] + [0, 0, 0]
+    for k, g in enumerate(("junta_lanca", "junta_braco", "junta_cacamba")):
+        if g in m.grupos:
+            girar(g, dx=juntas[k])
+    if "torre" in m.grupos:
+        girar("torre", dx=float(arg("torre", "0")))
+    if "basculante" in m.grupos:
+        girar("basculante", dx=float(arg("basculada", "0")))
+    for k in filter(None, arg("faltas", "").split(",")):
+        pose["ocultos"].append(f"falta_{k}")
 
 
 def _textura_de(nome):

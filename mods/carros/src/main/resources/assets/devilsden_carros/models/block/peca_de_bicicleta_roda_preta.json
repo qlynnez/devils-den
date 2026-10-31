@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_carros:block/peca_de_bicicleta_roda",
+  "textures": {
+    "peca_de_bicicleta": "devilsden_carros:block/peca_de_bicicleta_preta",
+    "cinta": "devilsden_carros:block/m3c_cinta",
+    "aco": "devilsden_carros:block/m3c_aco",
+    "selim": "devilsden_carros:block/peca_de_bicicleta_preta"
+  }
+}

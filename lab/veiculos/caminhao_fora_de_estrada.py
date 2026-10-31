@@ -14,6 +14,12 @@ no jogo. Nenhuma letra nem nome de marca (a regra do dono); o número da frota, 
   número de 1 a 99 liga um de cada, ou só a unidade), nos dois lados da caçamba e no para-choque, na ordem de quem lê de fora.
 
 Medidas: 140 x 64 x 62 px (8,75 x 4 x 3,9 m). Não amassa. Não tem portas (os grupos das portas e o porta-malas são vazios).
+
+A BASE 9 (a frente 3C, 31/10/2026; os cubos de antes, na mesma ordem: a textura sai igual): a CAÇAMBA com a canopla no grupo "basculante",
+presa atrás (o pivô no rabo dela): a caçamba BASCULADA (Mecanismo.Base9.basculada) sobe a frente; os algarismos dos lados da caçamba no
+"extra_frota_*__b9", filho dela (o jogo liga com o acessório: o do para-choque fica no "extra_frota_*"); o pneu da frente esquerda no
+"falta_0" (o caminhão SEM UM PNEU, com o eixo no CALÇO: o acessório "pneu_calco", o novo, depois dos de antes; o pneu gigante da 3O no chão
+ao lado é do NaMineradora3C).
 """
 import os
 import sys
@@ -45,7 +51,7 @@ META = {
     "massa": 40.0,
     "amassa": False,
     "fundoSemRodas": 10,
-    "extras": dict({"carga": 0.0}, **{f"frota_{p}{d}": 0.0 for p in "du" for d in range(10)}),
+    "extras": dict({"carga": 0.0, "pneu_calco": 0.0}, **{f"frota_{p}{d}": 0.0 for p in "du" for d in range(10)}),
 }
 
 
@@ -104,7 +110,9 @@ def modelo():
     m.cubo("cabine_teto", (-30, 58, -64), (-10, 59, -42), faces={"b": "nada"})
     m.cubo("armario", (12, 42, -66), (30, 52, -48), faces={"b": "nada", "o": "pintura+faixa:2E2C28:2:3"})
     m.cubo("filtro_de_ar", (14, 52, -64), (20, 56, -58), "aco")
-    # ---------------------------------------------------------------- a caçamba (a cor 2) e a canopla
+    # ---------------------------------------------------------------- a caçamba (a cor 2) e a canopla, no "basculante" (a base 9)
+    m.grupo("basculante", (0, 32, 70))
+    antes = len(m.cubos)
     gc.seg(m, "cacamba_piso", (-31, 32, -38), (31, 34, 66), "pintura2", {"b": "chassi"}, passo=26)
     for ld, x in (("e", -31), ("d", 30)):
         gc.seg(m, f"cacamba_lado_{ld}", (x, 34, -38), (x + 1, 56, 66), "pintura2", {"l" if ld == "e" else "o": "interior"}, passo=26)
@@ -115,6 +123,8 @@ def modelo():
     m.cubo("cacamba_frente", (-31, 34, -40), (31, 60, -38), "pintura2")
     m.cubo("canopla", (-32, 60, -70), (32, 62, -38), "pintura2")
     m.cubo("cacamba_rabo", (-31, 32, 66), (31, 36, 70), "pintura2", {"b": "chassi"})
+    for c in m.cubos[antes:]:
+        c["grupo"] = "basculante"
     for ld, x in (("e", -24), ("d", 20)):
         gc.seg(m, f"viga_{ld}", (x, 30, -36), (x + 4, 32, 64), "aco_escuro", passo=48)
         xc = -20 if ld == "e" else 16
@@ -131,12 +141,24 @@ def modelo():
             g = f"extra_frota_{pos}{d}"
             m.grupo(g, (0, 0, 0))
             ze, zd = lados[pos]
-            numero(m, f"frota_{pos}{d}_e", g, "o", -MEIO + 1, ((38, 54), ze), d)
-            numero(m, f"frota_{pos}{d}_d", g, "l", MEIO - 1, ((38, 54), zd), d)
+            # os dos lados da caçamba no __b9, filho do basculante (sobem com ela)
+            m.grupo(g + "__b9", (0, 32, 70), pai="basculante")
+            numero(m, f"frota_{pos}{d}_e", g + "__b9", "o", -MEIO + 1, ((38, 54), ze), d)
+            numero(m, f"frota_{pos}{d}_d", g + "__b9", "l", MEIO - 1, ((38, 54), zd), d)
             xs = (2, 10) if pos == "d" else (-10, -2)
             numero(m, f"frota_{pos}{d}_f", g, "n", -L + 1, (xs, (7, 15)), d)
     # ---------------------------------------------------------------- as rodas gigantes (a dupla atrás)
     gc.rodas_eixos(m, X_RODA, EIXOS, raio=RAIO, largura=LARGURA_RODA, duplas=(1,))
+    # a base 9: o pneu da frente esquerda no falta_0 (o sem pneu) e o calço debaixo da ponta do eixo (o acessório pneu_calco)
+    m.grupo("falta_0", (0, 0, 0), pai="rodas")
+    for c in m.cubos:
+        if c["nome"] == "roda_00e":
+            c["grupo"] = "falta_0"
+    m.grupo("extra_pneu_calco", (0, 0, 0))
+    xc = -X_RODA
+    m.cubo("calco_baixo", (xc - 5, 0, EIXOS[0] - 7), (xc + 5, 6, EIXOS[0] + 7), "madeira_de_pallet", grupo="extra_pneu_calco")
+    m.cubo("calco_meio", (xc - 4, 6, EIXOS[0] - 6), (xc + 4, 11, EIXOS[0] + 6), "madeira_de_pallet", grupo="extra_pneu_calco")
+    m.cubo("calco_cima", (xc - 3, 11, EIXOS[0] - 4), (xc + 3, 14, EIXOS[0] + 4), "madeira_de_pallet", grupo="extra_pneu_calco")
     gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas")
     return m
 

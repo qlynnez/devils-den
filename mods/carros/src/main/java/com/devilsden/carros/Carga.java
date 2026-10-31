@@ -74,6 +74,11 @@ public final class Carga {
 			l.addAll(NoHospital.manchasPerto(rodovias, x0, z0));
 			l.addAll(NaBase2C.manchasPerto(rodovias, x0, z0));
 		}
+		// a frente 3C (31/10/2026): a carga espalhada da carroça tombada (sem a 3C, nenhuma)
+		if (RegraDa3C.ativa()) {
+			l = new ArrayList<>(l);
+			l.addAll(Veiculos3C.manchasPerto(rodovias, x0, z0));
+		}
 		return l;
 	}
 

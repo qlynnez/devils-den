@@ -53,6 +53,11 @@ public class DevilsDenCarros implements ModInitializer {
 		NaColeta.esquecer();
 		// a decoração parte 3 (18/10/2026, a frente 1C)
 		MotosDaPolicia.esquecer();
+		// a frente 3C (31/10/2026): a calçada, os pontos de táxi, os carros-fortes da rodovia
+		Calcada3C.esquecer();
+		Taxis.esquecer();
+		CarrosFortes.esquecer();
+		Acrescimos3C.esquecer();
 		NoAterroSanitario.esquecer();
 		Paleteiras.esquecer();
 		QuedasNaMetropole.esquecer();

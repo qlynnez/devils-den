@@ -69,6 +69,8 @@ public final class ModeloDoCarro {
 	public final ResourceLocation pintura2;
 	/** Os acessórios (os grupos extra_*), na ordem do TipoDeCarro (o bit i do Carro.extras); null se o modelo não tem. */
 	public final ModelPart[] extras;
+	/** A parte de cada acessório que sobe com a base 9 ("extra_<nome>__b9": o número da frota nos lados da caçamba basculada), ou null. */
+	public final ModelPart[] extrasB9;
 	public final ResourceLocation[] detalhes = new ResourceLocation[3];
 	/** Os truques dos trens ([0] o da frente, [1] o de trás; null o que o modelo não tem). */
 	public final ModelPart[] truques = new ModelPart[2];
@@ -80,6 +82,17 @@ public final class ModeloDoCarro {
 	public final ModelPart garfo;
 	public final ModelPart lanca;
 	public final ModelPart spreader;
+	/**
+	 * As partes da BASE 9 (a frente 3C, 31/10/2026; Mecanismo.Base9), null nos tipos que não têm: a casa ("casa"), as três juntas
+	 * ("junta_lanca", "junta_braco", "junta_cacamba"), a frente articulada ("articulada"), a torre ("torre"), a caçamba basculada
+	 * ("basculante") e as peças que faltam ("falta_0" a "falta_3").
+	 */
+	public final ModelPart casa;
+	public final ModelPart[] juntas = new ModelPart[3];
+	public final ModelPart articulada;
+	public final ModelPart torre;
+	public final ModelPart basculante;
+	public final ModelPart[] faltas = new ModelPart[4];
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
 	/**
 	 * A camada do destroço dos aviões (⛑ 08/10/2026, o desgaste refeito: o &lt;tipo&gt;_ferrugem_4.png, em tons de cinza e em meia
@@ -157,8 +170,10 @@ public final class ModeloDoCarro {
 			this.pintura2Variantes = null;
 		}
 		this.extras = new ModelPart[tipo.quantosExtras()];
+		this.extrasB9 = new ModelPart[tipo.quantosExtras()];
 		for (int i = 0; i < this.extras.length; i++) {
 			this.extras[i] = this.partes.get("extra_" + tipo.extra(i));
+			this.extrasB9[i] = this.partes.get("extra_" + tipo.extra(i) + "__b9");
 		}
 		String[] vidros = {"inteiro", "trincado", "sem"};
 		for (int i = 0; i < 3; i++) {
@@ -174,6 +189,16 @@ public final class ModeloDoCarro {
 		this.garfo = this.partes.get("garfo_de_carga");
 		this.lanca = this.partes.get("lanca");
 		this.spreader = this.partes.get("spreader");
+		this.casa = this.partes.get("casa");
+		this.juntas[0] = this.partes.get("junta_lanca");
+		this.juntas[1] = this.partes.get("junta_braco");
+		this.juntas[2] = this.partes.get("junta_cacamba");
+		this.articulada = this.partes.get("articulada");
+		this.torre = this.partes.get("torre");
+		this.basculante = this.partes.get("basculante");
+		for (int k = 0; k < 4; k++) {
+			this.faltas[k] = this.partes.get("falta_" + k);
+		}
 	}
 
 	/** As quatro folhas das portas dobráveis ("porta_esquerda_f0"...), ou null se o modelo não tem alguma. */

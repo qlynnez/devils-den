@@ -24,7 +24,9 @@ public final class Miudos2C {
 
 	/** O que o miúdo é. */
 	public enum Coisa {
-		MALA_DE_BORDO, MALA_GRANDE, BOLSA_DE_VIAGEM, CARRINHO_DE_BORDO, DESENCARCERADOR, BOLSA_DE_RESGATE, MALA, CONE
+		MALA_DE_BORDO, MALA_GRANDE, BOLSA_DE_VIAGEM, CARRINHO_DE_BORDO, DESENCARCERADOR, BOLSA_DE_RESGATE, MALA, CONE,
+		/** Os da frente 3C (31/10/2026; lab/gera_miudos_3c.py): as cédulas (a nota de dinheiro), o malote, o luminoso de táxi caído, a peça de bicicleta. */
+		CEDULAS, MALOTE, LUMINOSO_DE_TAXI, PECA_DE_BICICLETA
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -72,6 +74,10 @@ public final class Miudos2C {
 			case DESENCARCERADOR -> BlocosCarros.DESENCARCERADOR;
 			case BOLSA_DE_RESGATE -> BlocosCarros.BOLSA_DE_RESGATE;
 			case MALA -> BlocosCarros.MALA;
+			case CEDULAS -> BlocosCarros.CEDULAS;
+			case MALOTE -> BlocosCarros.MALOTE;
+			case LUMINOSO_DE_TAXI -> BlocosCarros.LUMINOSO_DE_TAXI;
+			case PECA_DE_BICICLETA -> BlocosCarros.PECA_DE_BICICLETA;
 			case CONE -> null;
 		};
 		return b == null ? BlocosDaPolicia.CONE.defaultBlockState() : b.estado(m.forma(), m.cor(), m.rumo());

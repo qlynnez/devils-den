@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_carros:block/luminoso_de_taxi_quebrado",
+  "textures": {
+    "luminoso_de_taxi": "devilsden_carros:block/luminoso_de_taxi_amarelo",
+    "cinta": "devilsden_carros:block/m3c_cinta",
+    "aco": "devilsden_carros:block/m3c_aco",
+    "selim": "devilsden_carros:block/luminoso_de_taxi_amarelo"
+  }
+}

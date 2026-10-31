@@ -54,6 +54,20 @@ public final class BlocosCarros {
 	public static final BlocoMiudo BOLSA_DE_RESGATE = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("bolsa_de_resgate"),
 			new BlocoMiudo(macio(), Block.box(4, 0, 5.5, 12, 7, 10.5), Block.box(3, 0, 5.5, 13, 6, 15), Block.box(4, 0, 4.5, 12, 5, 13)));
 
+	/**
+	 * OS MIÚDOS DA FRENTE 3C (a decoração parte 3, a onda 3, 31/10/2026; lab/gera_miudos_3c.py; Miudos2C.Coisa): as CÉDULAS (a nota de dinheiro,
+	 * o desenho compartilhado que a 3D usa: espalhadas, o maço, amassadas), o MALOTE do carro-forte, o LUMINOSO DE TÁXI caído e a PEÇA DE
+	 * BICICLETA que sobrou da depenada (a roda solta, a empenada, o selim). A forma de 0 a 2 e a cor de 0 a 3 (a FACING); sem item, como a mala.
+	 */
+	public static final BlocoMiudo CEDULAS = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("cedulas"),
+			new BlocoMiudo(macio(), Block.box(1, 0, 1, 15, 1, 15), Block.box(4, 0, 4.8, 12, 2.2, 9.7), Block.box(3, 0, 4, 11, 1.5, 12.5)));
+	public static final BlocoMiudo MALOTE = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("malote"),
+			new BlocoMiudo(macio(), Block.box(4, 0, 5, 12, 7, 11), Block.box(3, 0, 4, 13, 1.5, 12), Block.box(4, 0, 5, 14, 3.5, 13)));
+	public static final BlocoMiudo LUMINOSO_DE_TAXI = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("luminoso_de_taxi"),
+			new BlocoMiudo(macio(), Block.box(4, 0, 6, 12, 3, 10), Block.box(5, 0, 6, 8, 8, 10), Block.box(4, 0, 2, 13, 1.5, 10)));
+	public static final BlocoMiudo PECA_DE_BICICLETA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("peca_de_bicicleta"),
+			new BlocoMiudo(metal(), Block.box(1, 0, 1, 15, 1, 15), Block.box(1, 0, 1, 15, 4, 15), Block.box(5, 0, 5, 11, 2, 15)));
+
 	private BlocosCarros() {
 	}
 

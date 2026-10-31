@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_carros:block/cedulas_maco",
+  "textures": {
+    "cedulas": "devilsden_carros:block/cedulas_roxa",
+    "cinta": "devilsden_carros:block/m3c_cinta",
+    "aco": "devilsden_carros:block/m3c_aco",
+    "selim": "devilsden_carros:block/cedulas_roxa"
+  }
+}

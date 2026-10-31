@@ -44,13 +44,13 @@ public enum TipoDeCarro {
 	HATCH(new Ficha(Categoria.CARRO, 58, 28)
 			.abertura(1.5F)
 			.eixos(-18, 17).massa(1.0F)
-			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5)
-			.perfil(new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}, {-7, 23, 25, 0}, {-6, 22, 40, 1}, {-6, 22, 40, 2}, {-7, 7, 32, 3}, {-6, 6, 31, 4}, {9, 20, 30, 5}})),
+			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b", "xadrez_luminoso", "xadrez_portas"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5, 6)
+			.perfil(new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}, {-7, 23, 25, 0}, {-6, 22, 40, 1}, {-6, 22, 40, 2}, {-7, 7, 32, 3}, {-6, 6, 31, 4}, {9, 20, 30, 5}, {1, 5, 27, 6}})),
 	SEDA(new Ficha(Categoria.CARRO, 68, 28)
 			.abertura(1.2F)
 			.eixos(-22, 22).massa(1.2F)
-			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5)
-			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-9, 16, 25, 0}, {-10, 18, 40, 1}, {-10, 18, 40, 2}, {-9, 4, 32, 3}, {-8, 4, 31, 4}, {4, 16, 30, 5}})),
+			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b", "xadrez_luminoso", "xadrez_portas"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5, 6)
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-9, 16, 25, 0}, {-10, 18, 40, 1}, {-10, 18, 40, 2}, {-9, 4, 32, 3}, {-8, 4, 31, 4}, {4, 16, 30, 5}, {-4, 0, 27, 6}})),
 	PICAPE(new Ficha(Categoria.CARRO, 74, 30)
 			.abertura(-1.5F)
 			.eixos(-24, 23).massa(1.6F)
@@ -110,7 +110,7 @@ public enum TipoDeCarro {
 			.portas(4)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"bau", "carenagem", "entrega"}, new double[] {0.25, 0.15, 0})
+			.extras(new String[] {"bau", "carenagem", "entrega", "mototaxi", "mototaxi_n0", "mototaxi_n1", "mototaxi_n2", "mototaxi_n3", "mototaxi_n4", "mototaxi_n5", "mototaxi_n6", "mototaxi_n7", "mototaxi_n8", "mototaxi_n9"}, new double[] {0.25, 0.15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
 			.secao(new double[][] {{-1, 0}, {1, 0}, {5, 4}, {6, 15}, {6, 18}, {-6, 18}, {-6, 15}, {-5.5, 1.4}, {-4.8, 0.8}})
 			.perfil(new int[][] {{-15, 15, 18}, {8, 15, 19, 0}, {7, 15, 22, 2}})),
 	BICICLETA(new Ficha(Categoria.BICICLETA, 28, 10).abertura(0.0F).eixos(-9, 9).massa(0.015F).portas(0).semRodas(1.5).afunda(0)
@@ -160,11 +160,15 @@ public enum TipoDeCarro {
 			.perfil(new int[][] {{-38, -36, 11}, {-36, -31, 12}, {-31, 23, 37}, {23, 24, 12}, {24, 34, 19}, {34, 36, 12}, {36, 38, 11}, {-8, 22, 41, 0},
 				{-13, -7, 41, 1}})),
 	// --- M4A1c: o vagão do metrô (os trens parados do metrô: lab/veiculos/vagao_do_metro.py; a ficha, do lab/tipos_java.py) ---
-	VAGAO_DO_METRO(new Ficha(Categoria.TREM, 208, 46).abertura(0.0F).eixos(-74, 74).massa(32.0F).portas(0).trilho(224, 74, 7).semRodas(6).afunda(0)
+	VAGAO_DO_METRO(new Ficha(Categoria.TREM, 208, 46)
+			.abertura(0.0F)
+			.eixos(-74, 74).massa(32.0F)
+			.portas(0)
+			.trilho(224, 74, 7)
+			.semRodas(6)
+			.afunda(0)
 			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
-			.extras(new String[] {"cabine", "caida_d0", "caida_d1", "caida_d2", "caida_e0", "caida_e1", "caida_e2", "meia_d0", "meia_d1", "meia_d2",
-				"meia_e0", "meia_e1", "meia_e2", "porta_d0", "porta_d1", "porta_d2", "porta_e0", "porta_e1", "porta_e2", "testa"},
-					new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1})
+			.extras(new String[] {"cabine", "caida_d0", "caida_d1", "caida_d2", "caida_e0", "caida_e1", "caida_e2", "meia_d0", "meia_d1", "meia_d2", "meia_e0", "meia_e1", "meia_e2", "porta_d0", "porta_d1", "porta_d2", "porta_e0", "porta_e1", "porta_e2", "testa", "vagao_alcas", "vagao_anuncios", "vagao_lixo", "vagao_mapa"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0})
 			.perfil(new int[][] {{-104, 104, 60}})),
 	// --- o ajuste do M4A1 (07/10/2026): o pátio do aeroporto em escala real e a logística (lab/veiculos/; as fichas, do
 	// lab/tipos_java.py). A escada e a plataforma do caminhão da escada são só desenho (a "lanca": NoAeroporto) ---
@@ -623,7 +627,7 @@ public enum TipoDeCarro {
 			.semRodas(10)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
+			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9", "pneu_calco"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
 			.perfil(new int[][] {{-70, -38, 62}, {-38, 66, 58}, {66, 70, 36}})),
 	// --- A DECORAÇÃO PARTE 3, A ONDA 2, A FRENTE 2C (30/10/2026), MAQUINA (fora da rua: a Mistura nunca os sorteia), no fim do enum, depois
 	// do CAMINHAO_FORA_DE_ESTRADA: nenhum ordinal de antes anda. A AMBULÂNCIA DE CAIXA (a UTI móvel de módulo quadrado), o GERADOR DE SOLO,
@@ -679,6 +683,63 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b11011111, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 22}, {18, 34, 14}})),
+	// --- A DECORAÇÃO PARTE 3, A ONDA 3, A FRENTE 3C (31/10/2026), MAQUINA (fora da rua: a Mistura nunca os sorteia), no fim do enum, depois
+	// do SEDA_SEM_TETO: nenhum ordinal de antes anda. A ESCAVADEIRA HIDRÁULICA e a PÁ CARREGADEIRA da mina (as juntas da base 9: Mecanismo.Base9;
+	// NaMineradora3C), a CARROÇA DE CATADOR, o CARRO-FORTE, a BICICLETA DEPENADA (a de peças: a presa, a empenada, a de entrega) e o TRICICLO
+	// DE CARGA. Os modelos em lab/veiculos/; as fichas, do lab/tipos_java.py ---
+	ESCAVADEIRA_HIDRAULICA(new Ficha(Categoria.MAQUINA, 74, 56)
+			.abertura(0.0F)
+			.eixos(-24, 24).massa(36.0F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9", "lanca_partida"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
+			.perfil(new int[][] {{-37, -22, 14}, {-22, 37, 48}, {-37, -22, 25, 20}})),
+	PA_CARREGADEIRA(new Ficha(Categoria.MAQUINA, 100, 48)
+			.abertura(0.0F)
+			.eixos(-32, 26).massa(24.0F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9", "pneu_calco"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
+			.perfil(new int[][] {{-50, -6, 28}, {-6, 18, 56}, {18, 50, 40}, {-50, -6, 28, 0}})),
+	CARROCA_DE_CATADOR(new Ficha(Categoria.MAQUINA, 36, 25)
+			.abertura(0.0F)
+			.eixos(0, 8).massa(0.08F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"bag", "cadeira", "caixote", "garrafas", "latinhas", "papelao", "sucata"}, new double[] {0, 0, 0, 0, 0, 0, 0}, 1)
+			.perfil(new int[][] {{-18, -4, 9}, {-4, 18, 16}, {-4, 18, 23, 0}, {-4, 18, 23, 1}, {-4, 18, 15, 3}, {-4, 18, 14, 4}, {-4, 18, 15, 5}, {-4, 18, 17, 6}})),
+	CARRO_FORTE(new Ficha(Categoria.MAQUINA, 106, 42)
+			.abertura(-1.9F, true)
+			.eixos(-38, 32).massa(9.0F)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"espelhos", "furos", "lateral_rasgada", "malotes", "queimado"}, new double[] {0, 0, 0, 0, 0}, 4)
+			.perfil(new int[][] {{-52, -24, 46}, {-24, 52, 52}, {30, 52, 53, 4}})),
+	PECA_PORTA_DO_CARRO_FORTE(new Ficha(Categoria.PECA, 34, 36)
+			.abertura(0.0F)
+			.eixos(-8, 8).massa(0.5F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-17, 17, 3}})),
+	BICICLETA_DEPENADA(new Ficha(Categoria.MAQUINA, 28, 10)
+			.abertura(0.0F)
+			.eixos(-9, 9).massa(0.015F)
+			.portas(0)
+			.semRodas(1.5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"caixa", "caixa_aberta", "cesta", "corrente_caida", "garupa", "roda_empenada", "trava_cabo", "trava_u"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0})
+			.secao(new double[][] {{-0.5, 0}, {0.5, 0}, {4.5, 2}, {5, 15}, {5, 16}, {-5, 16}, {-5, 15}, {-4.5, 5}})
+			.perfil(new int[][] {{-14, 14, 16}, {5, 13, 20, 0}, {5, 13, 20, 1}})),
 	;
 
 	/**
@@ -797,6 +858,12 @@ public enum TipoDeCarro {
 	private final int[][] caixasExplicitas;
 	/** O canto mais longe da origem (px, 3D; a seção de avião: no máximo 160, a regra dos 10 m), ou 0. */
 	public final int raio;
+	/**
+	 * A EXCEÇÃO DO RAIO (a base 9, a frente 3C, 31/10/2026: a escada erguida do auto-escada da 4C): até onde (px, da origem) vai a parte SÓ DE
+	 * DESENHO (a lança, a escada: foraDaCaixa no lab), quando passa dos 10 m; 0 no resto. Não entra na colisão nem no ALCANCE (a busca do bloco
+	 * do meio); o CarroRenderer desenha o veículo de mais longe.
+	 */
+	public final int desenho;
 	/** A escala do desenho (2: o modelo em meia escala, desenhado x2; 1 nos outros). */
 	public final int escala;
 
@@ -828,6 +895,7 @@ public enum TipoDeCarro {
 		this.corre = f.corre;
 		this.caixasExplicitas = f.caixas;
 		this.raio = f.raio;
+		this.desenho = f.desenho;
 		this.escala = f.escala;
 	}
 
@@ -939,9 +1007,26 @@ public enum TipoDeCarro {
 	public static final java.util.Set<String> ACESSORIOS_DA_2C = java.util.Set.of("xadrez", "xadrez_farol", "xadrez_frestas", "xadrez_giroflex",
 			"xadrez_porta", "xadrez_porta_aberta", "trem_calcos", "trem_macaco", "tubeira_aberta", "vedacao_do_canopi", "vedacoes", "via_escada");
 
-	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o da frente 2C: a chance 0, o lugar liga)? */
+	/**
+	 * OS ACESSÓRIOS DA FRENTE 3C nos tipos de antes (a decoração parte 3, a onda 3, 31/10/2026): o luminoso e a faixa xadrez do TÁXI no hatch e no
+	 * sedã (Taxis), o colete e o número do MOTOTÁXI na moto (Taxis) e o VAGÃO DO METRÔ POR DENTRO (VagoesDoMetro3C). A chance deles na ficha é
+	 * 0, o nome vem depois dos de antes de cada tipo (o bit é a ordem alfabética: os de antes não andam) e o sorteio da pintura não tira o dado
+	 * deles (Pinturas.de).
+	 */
+	public static final java.util.Set<String> ACESSORIOS_DA_3C;
+
+	static {
+		java.util.Set<String> s = new java.util.HashSet<>(java.util.List.of("xadrez_luminoso", "xadrez_portas", "mototaxi", "vagao_alcas",
+				"vagao_anuncios", "vagao_lixo", "vagao_mapa"));
+		for (int d = 0; d < 10; d++) {
+			s.add("mototaxi_n" + d);
+		}
+		ACESSORIOS_DA_3C = java.util.Set.copyOf(s);
+	}
+
+	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o das frentes 2C e 3C: a chance 0, o lugar liga)? */
 	public boolean semSorteio(int i) {
-		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]);
+		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]) || ACESSORIOS_DA_3C.contains(this.extras[i]);
 	}
 
 	// ------------------------------------------------------------------------------------- as portas
@@ -1254,6 +1339,7 @@ public enum TipoDeCarro {
 		int corre;
 		int[][] caixas;
 		int raio;
+		int desenho;
 		int escala = 1;
 
 		Ficha(Categoria categoria, int comprimento, int largura) {
@@ -1357,6 +1443,12 @@ public enum TipoDeCarro {
 		/** As caixas da colisão da seção de avião ({x0, y0, z0, x1, y1, z1[, bit]}, px; o lab/tipos_java.py tira do modelo). */
 		Ficha caixas(int[][] k) {
 			this.caixas = k;
+			return this;
+		}
+
+		/** A exceção do raio: até onde (px) vai a parte só de desenho (a base 9). */
+		Ficha desenho(int px) {
+			this.desenho = px;
 			return this;
 		}
 

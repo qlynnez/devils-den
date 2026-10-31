@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#cedulas"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        2,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cedulas",
+          "uv": [
+            4,
+            5,
+            12,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#cedulas",
+          "uv": [
+            4,
+            6.5,
+            12,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#cedulas",
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cedulas",
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cedulas",
+          "uv": [
+            6.5,
+            14,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cedulas",
+          "uv": [
+            5,
+            14,
+            9.5,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        4.8
+      ],
+      "to": [
+        9,
+        2.2,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cinta",
+          "uv": [
+            7,
+            13.8,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cinta",
+          "uv": [
+            7,
+            13.8,
+            9,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cinta",
+          "uv": [
+            6.3,
+            13.8,
+            11.2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cinta",
+          "uv": [
+            4.8,
+            13.8,
+            9.7,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#cinta",
+          "uv": [
+            7,
+            4.8,
+            9,
+            9.7
+          ]
+        },
+        "down": {
+          "texture": "#cinta",
+          "uv": [
+            7,
+            6.3,
+            9,
+            11.2
+          ]
+        }
+      }
+    }
+  ]
+}

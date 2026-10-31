@@ -297,6 +297,22 @@ def _teto(m, meio, y, z0, z1, bicicleta=True):
             m.perfil_extras["teto_bicicleta" + ("_b" if v else "")] = cc.bicicleta_no_teto(m, meio, y, z0, z1, v)
 
 
+def _taxi(m, meio, y_teto, z_luminoso, z0_faixa, z1_faixa):
+    """O TÁXI (a frente 3C, 31/10/2026; a linha `taxi`, RU 20): o LUMINOSO do teto (a caixinha na cor do carro com a faixa xadrez preta e
+    branca dos lados, sem palavra: "xadrez_luminoso") e a FAIXA XADREZ na lataria de trás, que não abre ("xadrez_portas"); os nomes depois dos
+    de antes (o bit é a ordem alfabética) e fora do sorteio da pintura (TipoDeCarro.ACESSORIOS_DA_3C): quem liga é o lugar (Taxis)."""
+    m.grupo("extra_xadrez_luminoso", (0, 0, 0))
+    m.cubo("luminoso_base", (-2.5, y_teto, z_luminoso - 1), (2.5, y_teto + 0.5, z_luminoso + 1), "plastico", grupo="extra_xadrez_luminoso")
+    m.cubo("luminoso", (-4, y_teto + 0.5, z_luminoso - 2), (4, y_teto + 3.5, z_luminoso + 2), "pintura",
+           faces={"l": "pintura+xadrez:262626:EEEEE8:1:3", "o": "pintura+xadrez:262626:EEEEE8:1:3", "n": "pintura+xadrez:262626:EEEEE8:1:3",
+                  "s": "pintura+xadrez:262626:EEEEE8:1:3"}, grupo="extra_xadrez_luminoso")
+    m.grupo("extra_xadrez_portas", (0, 0, 0))
+    for lado, x, face in (("e", -meio - 0.3, "o"), ("d", meio + 0.3, "l")):
+        faces = {f: "nada" for f in "nslocb"}
+        faces[face] = "nada+xadrez:262626:EEEEE8:0:2"
+        m.cubo(f"faixa_xadrez_{lado}", (x, 8, z0_faixa), (x, 10, z1_faixa), "nada", faces=faces, grupo="extra_xadrez_portas")
+
+
 def hatch():
     m = Modelo("hatch")
     meio = 14
@@ -318,6 +334,7 @@ def hatch():
            grupo="porta_malas")
     rodas(m, meio - 2, -18, 17)
     _teto(m, meio, 23, -7, 23)
+    _taxi(m, meio, 23, 3, 9, 24)
     return m
 
 
@@ -341,6 +358,7 @@ def seda():
     m.cubo("tampa", (-meio + 1, 13, 19), (meio - 1, 14, 33), faces={"b": "interior"}, grupo="porta_malas")
     rodas(m, meio - 2, -22, 22)
     _teto(m, meio, 23, -9, 16)
+    _taxi(m, meio, 23, -2, 6, 31)
     return m
 
 
@@ -641,6 +659,26 @@ def decalque(det, reg, pedido, rng):
         alvo = dist <= r * (0.55 + 0.45 * np.cos(5 * (ang + np.pi / 2)) ** 2)
     elif tipo == "listras":
         alvo = ((xx + yy) // 3) % 2 == 0
+    elif tipo == "fuligem":
+        # a frente 3C (31/10/2026): o QUEIMADO ESTÁTICO (a fuligem em manchas, mais forte embaixo; nada aceso)
+        alvo = (ruido(int(rng.integers(1 << 30)), (h, w), escala=3) + (yy / max(1, h)) * 0.35) > 0.78
+    elif tipo == "furos":
+        # os FUROS DE BALA (a frente 3C: como nas placas): os pontos escuros com a borda clara da tinta lascada
+        alvo = np.zeros((h, w), bool)
+        claro = np.zeros((h, w), bool)
+        for _ in range(max(1, w * h // 40)):
+            x, y = int(rng.integers(1, max(2, w - 1))), int(rng.integers(1, max(2, h - 1)))
+            claro[max(0, y - 1):y + 2, max(0, x - 1):x + 2] = True
+            alvo[y, x] = True
+        claro &= ~alvo
+        det[v0:v1, u0:u1, :3][claro] = (170, 170, 164)
+        det[v0:v1, u0:u1, 3][claro] = 255
+    elif tipo == "rebites":
+        # os REBITES da blindagem (a frente 3C): os pontos escuros em fileiras
+        alvo = (yy % 5 == 1) & (xx % 4 == 1)
+    elif tipo == "pontos":
+        # as ESTAÇÕES da faixa do mapa (a frente 3C): os pontos claros na linha, a cada 4 px
+        alvo = (xx % 4 == 1) & (yy >= h // 2 - 1) & (yy <= h // 2)
     elif tipo == "numero":
         # os militares (M4A4, 15/10/2026): o NÚMERO PINTADO ("numero:RRGGBB:TEXTO[:hv]"; o dono: sem palavra nem logo, número pode), em
         # algarismos de 3 x 5 px na escala que cabe, no meio da face, com a tinta lascada (uns pixels faltando). Só os militares
@@ -1087,6 +1125,133 @@ MATERIAIS_FIXOS.update({
     "grade_de_carro": _grade_de_carro,
     "colmeia": _colmeia,
 })
+
+
+# --------------------------------------------------------------------- os materiais da frente 3C (a decoração parte 3, a onda 3, 31/10/2026)
+def _esteira(det, reg, rng, face):
+    """A esteira da escavadeira: as sapatas de aço escuro com as garras atravessadas (a cada 3 px), gastas e com a ferrugem nas bordas."""
+    h, w = _bloco(det, reg, (52, 50, 48), 14, rng)
+    u0, v0, u1, v1 = reg
+    yy, xx = np.mgrid[0:h, 0:w]
+    # a garra corre de lado: nas faces de lado (l, o) a correia anda em u; em cima e embaixo, em v
+    corre_em_u = face in ("l", "o", "n", "s")
+    k = (xx if corre_em_u else yy) % 3
+    escuro = k == 0
+    det[v0:v1, u0:u1, :3][escuro] = (28, 28, 27)
+    claro = k == 1
+    det[v0:v1, u0:u1, :3][claro] = np.clip(det[v0:v1, u0:u1, :3][claro].astype(int) + 22, 0, 255).astype(np.uint8)
+    mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=3) > 0.72
+    det[v0:v1, u0:u1, :3][mancha] = (96, 58, 34)
+
+
+def _bag(det, reg, rng, face):
+    """O bag de ráfia branco (o big bag do catador): a trama larga em xadrez, a sujeira de baixo e a costura escura."""
+    h, w = _bloco(det, reg, (214, 210, 196), 10, rng)
+    u0, v0, u1, v1 = reg
+    yy, xx = np.mgrid[0:h, 0:w]
+    trama = (yy + xx) % 2 == 0
+    det[v0:v1, u0:u1, :3][trama] = (det[v0:v1, u0:u1, :3][trama] * 0.92).astype(np.uint8)
+    suja = (yy > h * 0.6) & (rng.random((h, w)) < 0.35)
+    det[v0:v1, u0:u1, :3][suja] = (det[v0:v1, u0:u1, :3][suja] * 0.8).astype(np.uint8)
+    if face not in ("c", "b") and h >= 4:
+        det[v0 + 1, u0:u1, :3] = (150, 146, 132)
+
+
+def _reciclavel(det, reg, rng, face):
+    """A boca do bag cheia: as garrafas PET (o verde, o azul, o transparente) e as latinhas de alumínio misturadas, sem letra."""
+    h, w = _bloco(det, reg, (120, 128, 120), 30, rng)
+    u0, v0, u1, v1 = reg
+    cores = [(150, 196, 170), (120, 170, 200), (206, 214, 214), (176, 180, 184), (196, 198, 200), (70, 120, 80), (180, 60, 50)]
+    for _ in range(max(2, w * h // 5)):
+        x, y = int(rng.integers(0, w)), int(rng.integers(0, h))
+        c = cores[int(rng.integers(len(cores)))]
+        x1, y1 = min(w, x + 1 + int(rng.integers(2))), min(h, y + 1 + int(rng.integers(2)))
+        det[v0 + y:v0 + y1, u0 + x:u0 + x1, :3] = c
+
+
+def _papelao_camadas(det, reg, rng, face):
+    """O papelão desmontado em camadas amarradas: o pardo com as linhas escuras de 1 px (cada folha) e a corda clara atravessando."""
+    h, w = _bloco(det, reg, (156, 122, 82), 14, rng)
+    u0, v0, u1, v1 = reg
+    if face not in ("c", "b"):
+        for y in range(1, h, 2):
+            det[v0 + y, u0:u1, :3] = (det[v0 + y, u0:u1, :3] * 0.78).astype(np.uint8)
+    for x in (w // 3, 2 * w // 3):
+        if 0 <= x < w:
+            det[v0:v1, u0 + x, :3] = (196, 184, 150)
+
+
+def _anuncio(det, reg, rng, k, rasgado=False):
+    """O ANÚNCIO SEM PALAVRA do vagão (a frente 3C): uma das 12 imagens do painel_de_anuncio da 1R (lab/gera_rua.py, IMAGENS: o desenho
+    compartilhado), na medida da face, envelhecida; o rasgado tira tiras de alto a baixo e mostra o papel de baixo."""
+    import gera_rua
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    if h < 1 or w < 1:
+        return
+    c = gera_rua.IMAGENS[k % len(gera_rua.IMAGENS)](max(w, 2), max(h, 2), rng)[:h, :w]
+    c = c * (0.88 + rng.random((h, w, 1)) * 0.08) + np.array((150, 140, 120)) * 0.06
+    if rasgado:
+        for x in range(w):
+            if rng.random() < 0.38:
+                ate = int(rng.integers(h // 3, h + 1))
+                c[:ate, x] = (214, 208, 190) if rng.random() < 0.6 else (160, 150, 130)
+    det[v0:v1, u0:u1, :3] = np.clip(c, 0, 255).astype(np.uint8)
+    det[v0:v1, u0:u1, 3] = 255
+
+
+def _mapa_fundo(det, reg, rng, face):
+    """O fundo claro da faixa do mapa sobre as portas (a arte do mapa_do_metro da 1R: o papel claro com as bordas escuras)."""
+    h, w = _bloco(det, reg, (226, 222, 210), 6, rng)
+    u0, v0, u1, v1 = reg
+    if h >= 3:
+        det[v0, u0:u1, :3] = (64, 64, 70)
+        det[v1 - 1, u0:u1, :3] = (64, 64, 70)
+
+
+def _colete(det, reg, rng, face):
+    """O colete do mototaxista: o laranja com a faixa refletiva cinza (sem letra; o número é o decalque do lado de trás)."""
+    h, w = _bloco(det, reg, (226, 112, 34), 12, rng)
+    u0, v0, u1, v1 = reg
+    if h >= 4:
+        y = h * 2 // 3
+        det[v0 + y:v0 + y + 1, u0:u1, :3] = (186, 190, 190)
+
+
+def _preferencial(det, reg, rng, face, cor):
+    """O assento preferencial do vagão numa cor (o azul-escuro ou o amarelo), com o pictograma branco no encosto (a cadeira de rodas, a
+    bengala ou a grávida: a silhueta sem rosto, como a da placa de pedestre)."""
+    h, w = _bloco(det, reg, cor, 10, rng)
+    u0, v0, u1, v1 = reg
+    if face in ("n", "s", "l", "o") and h >= 6 and w >= 5:
+        cx, cy = w // 2, h // 2
+        figura = int(rng.integers(3))
+        branco = (236, 236, 230)
+        det[v0 + cy - 3:v0 + cy - 2, u0 + cx - 1:u0 + cx + 1, :3] = branco
+        det[v0 + cy - 2:v0 + cy + 1, u0 + cx - 1:u0 + cx + 1, :3] = branco
+        if figura == 0:
+            det[v0 + cy + 1:v0 + cy + 3, u0 + cx - 2:u0 + cx + 2, :3] = branco
+        elif figura == 1:
+            det[v0 + cy - 2:v0 + cy + 3, u0 + cx + 1:u0 + cx + 2, :3] = branco
+            det[v0 + cy + 1:v0 + cy + 3, u0 + cx - 1:u0 + cx, :3] = branco
+        else:
+            det[v0 + cy - 1:v0 + cy + 1, u0 + cx - 2:u0 + cx - 1, :3] = branco
+            det[v0 + cy + 1:v0 + cy + 3, u0 + cx - 1:u0 + cx + 1, :3] = branco
+
+
+MATERIAIS_FIXOS.update({
+    "esteira": _esteira,
+    "bag": _bag,
+    "reciclavel": _reciclavel,
+    "papelao_camadas": _papelao_camadas,
+    "mapa_fundo": _mapa_fundo,
+    "colete": _colete,
+    "preferencial_azul": lambda det, reg, rng, face: _preferencial(det, reg, rng, face, (40, 56, 110)),
+    "preferencial_amarelo": lambda det, reg, rng, face: _preferencial(det, reg, rng, face, (214, 176, 40)),
+})
+for _k in range(12):
+    MATERIAIS_FIXOS[f"anuncio_{_k}"] = (lambda kk: lambda det, reg, rng, face: _anuncio(det, reg, rng, kk))(_k)
+    MATERIAIS_FIXOS[f"anuncio_rasgado_{_k}"] = (lambda kk: lambda det, reg, rng, face: _anuncio(det, reg, rng, kk, True))(_k)
 
 
 def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
