@@ -25,6 +25,18 @@ public final class Veiculos3C {
 	private Veiculos3C() {
 	}
 
+	/**
+	 * A cor num TOM sorteado (cada canal ±10: a regra do medidor, nenhuma ficha idêntica numa caminhada; a cor continua a mesma de longe: a
+	 * pintura à mão da carroça, a cor dos táxis da cidade, a da bicicleta).
+	 */
+	static int tom(int cor, java.util.SplittableRandom q) {
+		int r = Math.max(0, Math.min(255, ((cor >> 16) & 255) + q.nextInt(21) - 10));
+		int g = Math.max(0, Math.min(255, ((cor >> 8) & 255) + q.nextInt(21) - 10));
+		int b = Math.max(0, Math.min(255, (cor & 255) + q.nextInt(21) - 10));
+		return (r << 16) | (g << 8) | b;
+	}
+
+
 	private static boolean noRetangulo(Carro c, int x0, int z0, int a) {
 		return c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1;
 	}
@@ -122,7 +134,7 @@ public final class Veiculos3C {
 		} else {
 			return null;
 		}
-		Carro n = new Carro(t, c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem(), c.apoio(), c.cor(), cor2, c.ferrugem(), c.vidro(), c.rodas(),
+		Carro n = new Carro(t, c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem(), c.apoio(), tom(c.cor(), q), cor2, c.ferrugem(), c.vidro(), c.rodas(),
 				c.portaAberta(), c.portaFaltando(), c.amassado(), extras, c.fila(), c.semente());
 		return new Object[] {n, Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, faltando))};
 	}

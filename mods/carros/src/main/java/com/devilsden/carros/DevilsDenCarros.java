@@ -58,6 +58,7 @@ public class DevilsDenCarros implements ModInitializer {
 		Taxis.esquecer();
 		CarrosFortes.esquecer();
 		Acrescimos3C.esquecer();
+		NaMineradora3C.esquecer();
 		NoAterroSanitario.esquecer();
 		Paleteiras.esquecer();
 		QuedasNaMetropole.esquecer();

@@ -888,7 +888,7 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **B** base 9 — o Mecanismo novo dos veículos (não conta entre os 289) · **3C** · [julgamento, o Mecanismo]
+- [x] **B** base 9 — o Mecanismo novo dos veículos (não conta entre os 289) · **3C** · [julgamento, o Mecanismo]
   O giro da casa e as três juntas (a `escavadeira_hidraulica`); a articulação no corpo (a `pa_carregadeira`); a torre até 90 graus (a
   `perfuratriz`); a caçamba basculada (o `caminhao_fora_de_estrada`); o corpo inteiro inclinado (o `tombador_de_caminhao` e o caminhão de lixo
   na rampa do aterro); a exceção do RAIO de 10 m (a escada erguida do `auto_escada`). Hoje: uma lança de 0 a 45 graus com a garra de nível, e
@@ -924,11 +924,11 @@ objeto pequeno e a cena.
   `pneu_gigante` ao lado na onda 3); na oficina sem os pneus de trás, nos cavaletes; tombado de lado na leira (3%, um por mina no máximo); a
   ferrugem e os amassados de hoje; a caçamba basculada (15%, com a base 9, onda 3); o número da frota pintado (a ?1 respondida). O `NaMineradora`
   lê o contrato da 1M.
-- [ ] **B** `escavadeira_hidraulica` — a escavadeira de esteiras ⚑ · **3C** · [IN 37]
+- [x] **B** `escavadeira_hidraulica` — a escavadeira de esteiras ⚑ · **3C** · [IN 37]
   Onde: a mineradora · 1 a 3 por mina. Variações: o descanso (a caçamba no chão); cavando a pilha de desmonte; carregando o caminhão (10%: o
   último carregamento); a casa girada de 0 a 180 graus; sem a caçamba (a `cacamba_solta_e_dentes` ao lado); a lança partida (5%); a cabine
   sem os vidros. Pede a base 9.
-- [ ] **B** `pa_carregadeira` — a pá carregadeira de rodas ⚑ · **3C** · [IN 38]
+- [x] **B** `pa_carregadeira` — a pá carregadeira de rodas ⚑ · **3C** · [IN 38]
   Onde: a mineradora · 1 a 2 por mina. Variações: a caçamba no chão, levantada ou enfiada na pilha comida; cheia de brita; a junta virada;
   sem uma roda; sem a caçamba. Pede a base 9.
 - [ ] **C** `perfuratriz` — a perfuratriz de bancada ⚑ · **4C** · [IN 39]
@@ -980,7 +980,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Veículo novo
 
-- [ ] **B** `carroca_de_catador` — a carroça de empurrar com o bag, o papelão e as latinhas · **3C** · [RU 13]
+- [x] **B** `carroca_de_catador` — a carroça de empurrar com o bag, o papelão e as latinhas · **3C** · [RU 13]
   Onde: o meio-fio junto das caçambas, o mercado, a feira, a portaria do aterro · ocasional. Variações: descansando nos varais; nivelada num
   caixote; tombada (o papelão escorregado, as garrafas e as latas rolando: a mancha do lixo de verdade); sem uma roda; vazia; as 3 cores; a
   carga cheia, pela metade ou só o bag; a de sucata e a de garrafas (do `carrinho_de_catador`, fundido). Fora da Mistura, por um sorteio
@@ -1135,12 +1135,12 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Variante ou estado novo
 
-- [ ] **B** `bicicleta_estados_novos` — a presa e depenada, a encostada, a empenada, a de entrega · **3C** · [RU 17]
+- [x] **B** `bicicleta_estados_novos` — a presa e depenada, a encostada, a empenada, a de entrega · **3C** · [RU 17]
   Onde: as calçadas, os bicicletários, os postes da metrópole · ocasional a rara. Variações: presa sem a roda da frente, sem as duas, sem o
   selim ou sem o guidão; a corrente caída; o cadeado em U e o cabo; encostada na parede, no muro, na árvore, na lixeira, no poste; empenada;
   a de entrega com a caixa lisa fechada ou aberta; a roda solta, o quadro e o selim soltos (as PECA novas). Hoje a bicicleta sai sempre com
   as rodas.
-- [ ] **B** `taxi` — o táxi na cor da cidade, o ponto de táxi e o ponto de mototáxi · **3C** (+3R) · [RU 20] ?1
+- [x] **B** `taxi` — o táxi na cor da cidade, o ponto de táxi e o ponto de mototáxi · **3C** (+3R) · [RU 20] ?1
   Onde: as ruas da metrópole, a frente do hospital e da estação; a praça da vila · ocasional. Variações: o sedã e o hatch; as 6 cores por
   cidade; com e sem o luminoso (o caído ao lado); a faixa xadrez nas portas; o ponto com a fila, com um só ou vazio (as vagas pintadas e a
   guarita); a guarita inteira, sem a porta ou tombada; o mototáxi com 2 a 5 motos e os coletes (o número do colete pintado: a ?1 respondida). A
@@ -1192,7 +1192,7 @@ O dono: "posters nas paredes, coisas do gênero".
 
 #### Variante ou estado novo
 
-- [ ] **B** `vagao_do_metro_por_dentro` — o mapa sobre as portas, os anúncios, as alças, os assentos, o lixo · **3C** · [RU 28]
+- [x] **B** `vagao_do_metro_por_dentro` — o mapa sobre as portas, os anúncios, as alças, os assentos, o lixo · **3C** · [RU 28]
   Onde: o vagão do metrô; a plataforma das portas abertas · comum a rara. Variações: a faixa do mapa inteira ou arrancada; os anúncios
   inteiros, rasgados ou sem; as alças penduradas e caídas; os preferenciais nas 2 cores; o lixo pouco ou muito; o tranco (tudo jogado para a
   frente no vagão contra o desabamento); a mancha na plataforma; os esquecidos; a cabine revirada. Os acessórios novos do `VAGAO_DO_METRO`
@@ -1313,7 +1313,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Veículo novo
 
-- [ ] **B** `carro_forte` — o carro-forte e o arrombado da estrada · **3C** · [LA 23]
+- [x] **B** `carro_forte` — o carro-forte e o arrombado da estrada · **3C** · [LA 23]
   Onde: a frente do banco, a rodovia · rara; a cena, raríssima. Variações: parado inteiro; a porta de trás aberta com os malotes no chão; o
   arrombado (a porta de trás arrancada a 1 a 3 blocos, a lateral rasgada, o queimado estático em volta, as cédulas na pista, os furos de bala
   na lataria como nas placas; em 40%, a viatura batida atrás); capotado no acostamento; as cores. A mancha "cédulas" na

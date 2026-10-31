@@ -163,7 +163,7 @@ public final class Calcada3C {
 		TipoDeCarro t = TipoDeCarro.CARROCA_DE_CATADOR;
 		Frota.Sorteio so = Frota.sorteio(q, 0, false);
 		double u = q.nextDouble();
-		String cena = u < 0.55 ? "descansando" : u < 0.8 ? "nivelada" : u < 0.92 ? "tombada" : "sem_roda";
+		String cena = u < 0.55 ? "descansando" : u < 0.77 ? "nivelada" : u < 0.92 ? "tombada" : "sem_roda";
 		double c = q.nextDouble();
 		int extras = c < 0.3 ? t.bit("bag") | t.bit("papelao") | (q.nextBoolean() ? t.bit("latinhas") : 0)
 				: c < 0.5 ? t.bit("bag") | t.bit("latinhas") : c < 0.68 ? t.bit("bag") : c < 0.8 ? t.bit("sucata") : c < 0.9 ? t.bit("garrafas") : 0;
@@ -175,7 +175,8 @@ public final class Calcada3C {
 		}
 		float rolagem = cena.equals("tombada") ? (q.nextBoolean() ? 90 : -88) : cena.equals("sem_roda") ? -14 : 0;
 		Mecanismo.Base9 b9 = new Mecanismo.Base9(0, cena.equals("descansando") ? -13 - q.nextInt(4) : 0, 0, 0, 0, 0, 0, cena.equals("sem_roda") ? 1 : 0);
-		Carro carro = new Carro(t, 0, 0, 0, 0, 0, rolagem, Postura.Apoio.CHAO, CORES_DA_CARROCA[q.nextInt(3)], MADEIRA, Math.max(1, so.ferrugem()), 2, 0, -1,
+		Carro carro = new Carro(t, 0, 0, 0, 0, 0, rolagem, Postura.Apoio.CHAO, Veiculos3C.tom(CORES_DA_CARROCA[q.nextInt(3)], q), Veiculos3C.tom(MADEIRA, q),
+				Math.max(1, so.ferrugem()), 2, 0, -1,
 				-1, 0, extras, 0, so.semente());
 		return new Object[] {carro, Mecanismo.daBase9(b9), cena};
 	}
@@ -184,7 +185,7 @@ public final class Calcada3C {
 	static Object[] bicicleta(SplittableRandom q, boolean metropole) {
 		Frota.Sorteio so = Frota.sorteio(q, 0, false);
 		boolean presa = q.nextDouble() < (metropole ? 0.85 : 0.5);
-		int cor = new int[] {0x8E3328, 0x2E4A6E, 0x3A3A3A, 0x4E7A44, 0xC8A640, 0xD8D6CE}[q.nextInt(6)];
+		int cor = Veiculos3C.tom(new int[] {0x8E3328, 0x2E4A6E, 0x3A3A3A, 0x4E7A44, 0xC8A640, 0xD8D6CE}[q.nextInt(6)], q);
 		float rolagem = (float) ((q.nextBoolean() ? 1 : -1) * (5 + q.nextDouble() * 5));
 		if (!presa) {
 			Carro c = new Carro(TipoDeCarro.BICICLETA, 0, 0, 0, 0, 0, rolagem, Postura.Apoio.BICICLETARIO, cor, -1, so.ferrugem(), 0, 0, -1, -1, 0,

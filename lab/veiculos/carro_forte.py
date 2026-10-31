@@ -59,7 +59,7 @@ def modelo():
     # o baú blindado: os lados com os rebites, a faixa escura (a cor 2), as janelinhas e as seteiras
     for lado, sx, x, interno, _zona in cam.lados():
         gc.seg(m, f"bau_lado_{lado}", (x, YB0, ZB0), (x + 1, YB1 - 1, ZB1), "pintura+rebites:3A3A38", {interno: "interior"}, passo=26)
-        gc.seg(m, f"faixa_{lado}", (x - sx * 0.3, 30, ZB0 + 2), (x + 1 - sx * 0.3, 34, ZB1 - 2), "pintura2", {interno: "nada"}, passo=26)
+        gc.seg(m, f"faixa_{lado}", (x + sx * 0.3, 30, ZB0 + 2), (x + 1 + sx * 0.3, 34, ZB1 - 2), "pintura2", {interno: "nada"}, passo=26)
         xv = x + (1.3 if sx > 0 else -0.3)
         for k, z in enumerate((-12, 10, 32)):
             m.cubo(f"janelinha_{lado}{k}", (xv - 0.5, 38, z), (xv + 0.5, 42, z + 6), "vidro")
@@ -67,8 +67,8 @@ def modelo():
         for k, z in enumerate((-4, 21, 44)):
             m.cubo(f"seteira_{lado}{k}", (xv - 0.5, 26, z), (xv + 0.5, 28, z + 2), "aco_escuro")
     gc.seg(m, "bau_teto", (-meio, YB1 - 1, ZB0), (meio, YB1, ZB1), "pintura+rebites:3A3A38", {"b": "interior"}, passo=26)
-    gc.seg(m, "bau_piso", (-meio + 1, YB0, ZB0 + 1), (meio - 1, YB0 + 1, ZB1 - 1), "chassi", {"c": "interior"}, passo=26)
-    m.cubo("bau_frente", (-meio + 1, YB0, ZB0), (meio - 1, YB1, ZB0 + 1), "pintura", faces={"s": "interior"})
+    gc.seg(m, "bau_piso", (-meio + 1, YB0 + 1, ZB0 + 1), (meio - 1, YB0 + 2, ZB1 - 1), "chassi", {"c": "interior"}, passo=26)
+    m.cubo("bau_frente", (-meio + 1, YB0, ZB0), (meio - 1, YB1 - 1, ZB0 + 1), "pintura", faces={"s": "interior"})
     m.cubo("bau_moldura_tras", (-meio + 1, YB1 - 4, ZB1 - 1), (meio - 1, YB1 - 1, ZB1), "aco_escuro")
     m.cubo("bau_soleira", (-meio + 1, YB0, ZB1 - 1), (meio - 1, YB0 + 2, ZB1), "aco_escuro")
     # a porta pesada de trás: uma folha, a dobradiça no canto direito (porta_malas, abre de lado); a folha no falta_0 (o arrombado)
@@ -79,7 +79,7 @@ def modelo():
     m.cubo("porta_tranca", (-4, 30, ZB1), (4, 34, ZB1 + 1), "aco", grupo="falta_0")
     m.cubo("porta_visor", (-3, 40, ZB1), (3, 43, ZB1 + 0.3), "vidro", grupo="falta_0")
     # o para-choque reforçado e o de trás
-    m.cubo("para_choque_reforco", (-meio - 1, 5, -L - 1), (meio + 1, 12, -L + 1), "aco_escuro")
+    m.cubo("para_choque_reforco", (-meio - 1, 5.1, -L - 1), (meio + 1, 12, -L + 1), "aco_escuro", faces={"b": "nada"})
     cam.para_choque_tras(m, L - 1)
     cam.tanque_diesel(m, -21, -10)
     cam.espelhos(m, -L + 2)
@@ -93,13 +93,12 @@ def modelo():
            grupo="extra_furos")
     m.grupo("extra_lateral_rasgada", (0, 0, 0))
     m.cubo("rasgo", (-meio - 0.4, 24, 6), (-meio - 0.4, 40, 24), "nada", faces={"o": "nada+fuligem:1E1C1A"}, grupo="extra_lateral_rasgada")
-    m.cubo("rasgo_chapa", (-meio - 3, 30, 22), (-meio, 31, 30), "aco", grupo="extra_lateral_rasgada")
+    m.cubo("rasgo_chapa", (-meio - 3, 30.2, 22), (-meio, 31.2, 30), "aco", grupo="extra_lateral_rasgada")
     m.grupo("extra_queimado", (0, 0, 0))
     m.cubo("queimado_tras", (-meio, YB0, ZB1 + 0.5), (meio, YB1, ZB1 + 0.5), "nada", faces={"s": "nada+fuligem:1E1C1A"}, grupo="extra_queimado")
-    m.cubo("queimado_teto", (-meio, YB1 + 0.3, 30), (meio, YB1 + 0.3, ZB1), "nada", faces={"c": "nada+fuligem:1E1C1A"}, grupo="extra_queimado")
     m.grupo("extra_malotes", (0, 0, 0))
     for k, (x0, z0) in enumerate(((-12, 36), (2, 40), (-6, 44), (6, 30))):
-        m.cubo(f"malote_{k}", (x0, YB0 + 1, z0), (x0 + 8, YB0 + 6, z0 + 6), "saco", grupo="extra_malotes")
+        m.cubo(f"malote_{k}", (x0, YB0 + 2, z0), (x0 + 8, YB0 + 7, z0 + 6), "saco", grupo="extra_malotes")
     cam.rodas(m, EIXOS, duplas={1}, tracao={1})
     return m
 

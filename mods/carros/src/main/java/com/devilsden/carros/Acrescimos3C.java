@@ -151,7 +151,7 @@ public final class Acrescimos3C {
 			return l;
 		}
 		int a = TipoDeCarro.ALCANCE_DA_RUA;
-		for (Povoado c : r.povoados().nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), 1)) {
+		for (Povoado c : r.povoados().nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), Math.max(1, (Math.max(x1 - x0, z1 - z0) / 2 + 3000) / com.devilsden.ruinas.povoado.Povoados.CELULA_VILA + 1))) {
 			if (c.tipo() != Povoados.Tipo.VILA && c.tipo() != Povoados.Tipo.METROPOLE) {
 				continue;
 			}

@@ -25,14 +25,15 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * O "ir" acha as coisas a até o alcance da coisa (a busca seguinte só se a de antes não tem o INDICE-ésimo; o mais perto é o 0) e põe a câmera
  * como o /dd coleta ir (IrNaColeta.voar). Cada busca tem o seu limite (a lição o-chao-de-mentira-se-calibra-pelo-jogo: a varredura cresce com
- * a área): a mina até 32.000 (a grande mais perto da metrópole das rodadas fica a ~24.000), o arrombado da rodovia até 24.000, o resto da
- * cidade até 6.000.
+ * a área): a mina até 48.000 (a grande mais perto da metrópole das rodadas fica a ~24.000; a lança partida e a pá sem a caçamba, raras, mais
+ * longe), o arrombado da rodovia, a barricada, a interdição, a carroça sem roda e a depenada do bicicletário até 24.000, o resto da cidade até
+ * 6.000.
  */
 final class IrNosVeiculos3C {
 	/** As buscas da cidade (blocos, em x e em z), da primeira para a mais larga. */
 	static final int[] DA_CIDADE = {1500, 3000, 6000};
 	/** As da mina e as da rodovia. */
-	static final int[] DA_MINA = {4000, 12000, 32000};
+	static final int[] DA_MINA = {4000, 16000, 32000, 48000};
 	static final int[] DA_RODOVIA = {3000, 8000, 16000, 24000};
 
 	private IrNosVeiculos3C() {
@@ -52,7 +53,9 @@ final class IrNosVeiculos3C {
 		if (coisa.startsWith("escavadeira") || coisa.startsWith("pa") || coisa.startsWith("fora_de_estrada")) {
 			return DA_MINA;
 		}
-		return coisa.equals("carro_forte_arrombado") ? DA_RODOVIA : DA_CIDADE;
+		return coisa.equals("carro_forte_arrombado") || coisa.equals("carro_da_barricada") || coisa.equals("picape_da_interdicao")
+				|| coisa.equals("carroca_sem_roda") || coisa.equals("carroca_tombada") || coisa.equals("bicicleta_no_bicicletario") ? DA_RODOVIA
+						: DA_CIDADE;
 	}
 
 	/** Os alvos da primeira busca que tem o INDICE-ésimo, ou os da última (o "ir" e o Veiculos3CNasBuscasTest). */

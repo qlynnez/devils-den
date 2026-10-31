@@ -156,9 +156,10 @@ def modelo():
             c["grupo"] = "falta_0"
     m.grupo("extra_pneu_calco", (0, 0, 0))
     xc = -X_RODA
-    m.cubo("calco_baixo", (xc - 5, 0, EIXOS[0] - 7), (xc + 5, 6, EIXOS[0] + 7), "madeira_de_pallet", grupo="extra_pneu_calco")
-    m.cubo("calco_meio", (xc - 4, 6, EIXOS[0] - 6), (xc + 4, 11, EIXOS[0] + 6), "madeira_de_pallet", grupo="extra_pneu_calco")
-    m.cubo("calco_cima", (xc - 3, 11, EIXOS[0] - 4), (xc + 3, 14, EIXOS[0] + 4), "madeira_de_pallet", grupo="extra_pneu_calco")
+    # (nenhuma face no plano das do pneu, que ele substitui: o TrensTest confere)
+    m.cubo("calco_baixo", (xc - 4.5, 0.1, EIXOS[0] - 6.5), (xc + 4.5, 6, EIXOS[0] + 6.5), "madeira_de_pallet", faces={"b": "nada"}, grupo="extra_pneu_calco")
+    m.cubo("calco_meio", (xc - 3.5, 6, EIXOS[0] - 5.5), (xc + 3.5, 11, EIXOS[0] + 5.5), "madeira_de_pallet", grupo="extra_pneu_calco")
+    m.cubo("calco_cima", (xc - 2.5, 11, EIXOS[0] - 3.5), (xc + 2.5, 14, EIXOS[0] + 3.5), "madeira_de_pallet", grupo="extra_pneu_calco")
     gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas")
     return m
 

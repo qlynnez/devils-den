@@ -720,8 +720,8 @@ public enum TipoDeCarro {
 			.semRodas(5)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"espelhos", "furos", "lateral_rasgada", "malotes", "queimado"}, new double[] {0, 0, 0, 0, 0}, 4)
-			.perfil(new int[][] {{-52, -24, 46}, {-24, 52, 52}, {30, 52, 53, 4}})),
+			.extras(new String[] {"espelhos", "furos", "lateral_rasgada", "malotes", "queimado"}, new double[] {0, 0, 0, 0, 0})
+			.perfil(new int[][] {{-52, -24, 46}, {-24, 52, 52}})),
 	PECA_PORTA_DO_CARRO_FORTE(new Ficha(Categoria.PECA, 34, 36)
 			.abertura(0.0F)
 			.eixos(-8, 8).massa(0.5F)

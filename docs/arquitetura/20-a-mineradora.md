@@ -135,6 +135,16 @@ obras, das correias, dos cavaletes e dos caminhões; girada e espelhada com a pl
 tamanho: o dev e o medidor), e para o dev `perto` e `planta`. A fonte `mineradora` do medidor (`dev/variedade/fontes/Mineradora`): as
 minas pelo meio, o rótulo é a forma.
 
+### As máquinas da mina (a decoração parte 3, a frente 3C, 31/10/2026)
+O Carros põe, a partir da planta (só leitura: `NaMineradora3C`; [[09-os-carros]], "A decoração parte 3, a frente 3C"), a ESCAVADEIRA HIDRÁULICA
+no pé da pilha de desmonte, no fundo da cava, e a segunda carregando o caminhão do fundo (a casa girada, a caçamba sobre a dele); a PÁ
+CARREGADEIRA na frente de uma pilha de brita do pátio (a da pilha comida, enfiada na parede cortada); o caminhão parado com a caçamba
+BASCULADA (15%) e o SEM PNEU com o calço e o PNEU GIGANTE da 3O deitado ao lado. As poses são a base 9 (o Mecanismo). A regra do chão é a da
+3O: cada coluna do chão pedido (a `CAVA` ou o pátio) com o topo da planta (`alvo`) no chão da máquina, sem obra, correia, cavalete, leira,
+matacão, mato, pilha (`topoDaPilha`, `monteNaCava`) nem outro veículo. A escavadeira em 76% das minas e a pá em 72% (o teto de 80%: a
+máquina diz "mina", mas não está em todas). Medido no `Frente3CTest` (105 minas dos mundos 11 e 22). A câmera: `/dd veiculos3c ir
+escavadeira|pa|fora_de_estrada_basculado|fora_de_estrada_sem_pneu ...` ([[05-ferramentas-de-teste]]).
+
 ## As medidas (18/10/2026, nos testes, mundos 11 e 22; os caminhões e as câmeras depois da revisão)
 
 | o quê | medido | o alvo |

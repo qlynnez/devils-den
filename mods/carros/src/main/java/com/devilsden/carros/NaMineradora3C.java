@@ -209,8 +209,28 @@ public final class NaMineradora3C {
 		return Povoados.mistura(((long) p.sitio().x0() << 32) ^ (p.sitio().z0() & 0xFFFFFFFFL) ^ NaMineradora.SAL);
 	}
 
-	/** As máquinas, as trocas, as poses e os pneus de uma mina. Conta pura. */
+	/** As contas guardadas por mina (o canto do sítio): a câmera do /dd e os chunks da mina não refazem a busca dos lugares. */
+	private static final java.util.Map<Long, DaMina> GUARDADAS = new java.util.concurrent.ConcurrentHashMap<>();
+
+	static void esquecer() {
+		GUARDADAS.clear();
+	}
+
+	/** As máquinas, as trocas, as poses e os pneus de uma mina, guardados. Conta pura. */
 	public static DaMina daMina(MineradorasDoMundo minas, PlantaDaMineradora p) {
+		if (GUARDADAS.size() > 512) {
+			GUARDADAS.clear();
+		}
+		long k = ((long) p.sitio().x0() << 32) ^ (p.sitio().z0() & 0xFFFFFFFFL);
+		DaMina d = GUARDADAS.get(k);
+		if (d == null) {
+			d = calcular(minas, p);
+			GUARDADAS.putIfAbsent(k, d);
+		}
+		return d;
+	}
+
+	private static DaMina calcular(MineradorasDoMundo minas, PlantaDaMineradora p) {
 		Povoados povo = minas.povoados();
 		long semente = Povoados.mistura(((long) p.sitio().x0() << 32) ^ (p.sitio().z0() & 0xFFFFFFFFL) ^ SAL);
 		SplittableRandom r = new SplittableRandom(semente);
@@ -343,7 +363,7 @@ public final class NaMineradora3C {
 		double raio = pl.altura() * pl.talude();
 		int chao = pl.base() + 1;
 		double dado = r.nextDouble();
-		String cena = dado < 0.45 ? "descanso" : dado < 0.75 ? "cavando" : dado < 0.91 ? "sem_cacamba" : "lanca_partida";
+		String cena = dado < 0.45 ? "descanso" : dado < 0.74 ? "cavando" : dado < 0.88 ? "sem_cacamba" : "lanca_partida";
 		double giro0 = r.nextDouble() * 360;
 		for (int k = 0; k < 16; k++) {
 			double ang = Math.toRadians(giro0 + k * 22.5);

@@ -122,7 +122,7 @@ def frente(m):
     m.grupo("articulada", PIVO_ARTICULADA)
     g = "articulada"
     m.cubo("chassi_frente", (-12, 12, -L), (12, 26, JUNTA_Z), "pintura", faces={"b": "aco_escuro"}, grupo=g)
-    m.cubo("junta_do_meio", (-6, 14, JUNTA_Z - 3), (6, 24, JUNTA_Z + 3), "aco_escuro", grupo=g)
+    m.cubo("junta_do_meio", (-6, 14, JUNTA_Z - 3), (6, 23.8, JUNTA_Z + 3), "aco_escuro", grupo=g)
     m.cubo("eixo_frente", (-15, 11, EIXO_FRENTE - 3), (15, 15, EIXO_FRENTE + 3), "aco_escuro", grupo=g)
     for ld, x0 in (("e", -24), ("d", 15)):
         m.cubo(f"para_lama_frente_{ld}", (x0, 28, EIXO_FRENTE - 14), (x0 + 9, 29, EIXO_FRENTE + 12), "pintura", grupo=g)
@@ -136,7 +136,8 @@ def frente(m):
     roda(m, "roda_fd", EIXO_FRENTE, X_RODA, "rodas_frente", "aros_frente")
     # o calço de madeira debaixo da ponta do eixo sem a roda
     m.grupo("extra_pneu_calco", (0, 0, 0), pai=g)
-    m.cubo("calco_baixo", (-21, 0, EIXO_FRENTE - 5), (-13, 5, EIXO_FRENTE + 5), "madeira_de_pallet", grupo="extra_pneu_calco")
+    m.cubo("calco_baixo", (-21, 0.1, EIXO_FRENTE - 5), (-13, 5, EIXO_FRENTE + 5), "madeira_de_pallet", faces={"b": "nada"},
+           grupo="extra_pneu_calco")
     m.cubo("calco_cima", (-20, 5, EIXO_FRENTE - 4), (-14, 11, EIXO_FRENTE + 4), "madeira_de_pallet", grupo="extra_pneu_calco")
     # os braços (em linha reta para a frente no arquivo) com os cilindros e o elo do meio
     m.grupo("junta_lanca", PIVO_BRACOS, pai=g, rotacao=(ROT_BRACOS, 0, 0))

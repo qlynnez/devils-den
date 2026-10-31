@@ -224,7 +224,8 @@ def dentro_3c(m):
             # a caída: cada uma no seu lugar, perto da ponta da frente (sem duas no mesmo plano)
             xc = -s * (2 + k * 1.3)
             zc = -100 + k * 2.6
-            m.cubo(f"alca_caida_{lado}{k}", (xc, Y_PISO + 0.05 * k, zc), (xc + 1, Y_PISO + 0.6 + 0.05 * k, zc + 2.2), "plastico", grupo="falta_3")
+            m.cubo(f"alca_caida_{lado}{k}", (xc, Y_PISO + 0.1 + 0.05 * k, zc), (xc + 1, Y_PISO + 0.6 + 0.05 * k, zc + 2.2), "plastico",
+                   faces={"b": "nada"}, grupo="falta_3")
         for j, (a, b) in enumerate(((-20, -12.5), (12.5, 20))):
             xa, xb = sorted((s * (M - 1.6), s * (M - 6.9)))
             m.cubo(f"pref_assento_{lado}{j}", (xa, Y_PISO + 7.1, a), (xb, Y_PISO + 7.6, b), "pintura2", faces={"b": "nada"}, grupo="extra_vagao_alcas")
@@ -240,7 +241,7 @@ def dentro_3c(m):
         for k, (mat, w, d) in enumerate(pedacos * (2 if frente else 1)):
             x = ((k * 7) % 30) - 15
             z = (-100 + (k * 5) % 14) if frente else (-80 + k * 37) % 180 - 90
-            m.cubo(f"lixo_{nome}_{k}", (x, Y_PISO, z), (x + w, Y_PISO + 0.7, z + d), mat, grupo=nome)
+            m.cubo(f"lixo_{nome}_{k}", (x, Y_PISO + 0.1 + 0.02 * k, z), (x + w, Y_PISO + 0.7 + 0.02 * k, z + d), mat, faces={"b": "nada"}, grupo=nome)
     m.cubo("guarda_chuva", (M - 6, Y_PISO + 7, -40), (M - 5, Y_PISO + 8, -24), "plastico", grupo="falta_0")
 
 

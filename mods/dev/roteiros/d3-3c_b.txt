@@ -1,0 +1,166 @@
+# A FRENTE 3C (31/10/2026), a 2ª rodada, num mundo NOVO (teste_d3_3c_b), a semente 20261003: a 1ª (teste_d3_3c) parou na escavadeira carregando
+# (a busca da mina a 32.000 travou o servidor 5,7 min, sem a conta guardada; agora guardada e a 2ª busca a 16.000), o vagão saiu escuro (sem a
+# visão noturna) e a carroça tombada não se achou (6%; agora 15%). Aqui: a VITRINE no ar (as poses da base 9 e os estados novos, um a um, de lado:
+# o /dd veiculos3c vitrine), as duas minas mais perto (a de ~7.500 e a de ~14.800, pelos pontos que o jogo achou na 1ª: a pá no chão, o sem pneu,
+# a escavadeira carregando, a pá enfiada), o vagão por dentro com a visão noturna, a carroça (descansando, nivelada, tombada) e a bicicleta
+# depenada de perto.
+mundo teste_d3_3c_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 0 lado 12 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_escavadeira_descanso
+comando dd veiculos3c vitrine ver 1 lado 12 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_escavadeira_cavando
+comando dd veiculos3c vitrine ver 2 diagonal 12 5
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_escavadeira_carregando
+comando dd veiculos3c vitrine ver 3 lado 11 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_escavadeira_sem_cacamba
+comando dd veiculos3c vitrine ver 4 diagonal 11 5
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_escavadeira_lanca_partida
+comando dd veiculos3c vitrine ver 5 diagonal 10 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_pa_no_chao_articulada
+comando dd veiculos3c vitrine ver 6 lado 10 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_pa_levantada
+comando dd veiculos3c vitrine ver 7 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_pa_sem_cacamba
+comando dd veiculos3c vitrine ver 8 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_pa_sem_roda
+comando dd veiculos3c vitrine ver 9 lado 13 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_fora_de_estrada_basculado
+comando dd veiculos3c vitrine ver 10 diagonal 11 4
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_fora_de_estrada_sem_pneu
+comando dd veiculos3c vitrine ver 11 diagonal 4 2
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_carroca_descansando
+comando dd veiculos3c vitrine ver 12 diagonal 4 2
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_carroca_tombada
+comando dd veiculos3c vitrine ver 13 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_carro_forte_arrombado
+comando dd veiculos3c vitrine ver 14 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_bicicleta_depenada
+comando dd veiculos3c vitrine ver 15 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_bicicleta_de_entrega
+comando dd veiculos3c vitrine ver 16 diagonal 5 2
+sincronizar 2000
+esperar 80
+foto d3c3b_vitrine_taxi
+# ------------------------------------------------------------------------------------------ a cidade: o vagão (a visão noturna), a carroça, a bicicleta
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos3c ir vagao 0 cima 0 30
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir vagao 0 frente 4 1
+sincronizar 3000
+esperar 160
+foto d3c3b_vagao_por_dentro
+comando dd veiculos3c ir vagao 0 lado 3 1
+sincronizar 3000
+esperar 120
+foto d3c3b_vagao_pela_porta
+comando effect clear @s minecraft:night_vision
+comando dd veiculos3c ir carroca_descansando 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_descansando 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3b_carroca_descansando
+comando dd veiculos3c ir carroca_nivelada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_nivelada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3b_carroca_nivelada
+comando dd veiculos3c ir carroca_tombada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_tombada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3b_carroca_tombada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir bicicleta_depenada 0 cima 0 30
+sincronizar 6000
+esperar 400
+comando dd veiculos3c ir bicicleta_depenada 0 diagonal 2 1
+sincronizar 3000
+esperar 120
+foto d3c3b_bicicleta_depenada
+# ------------------------------------------------------------------------------------------ a mina de ~7.500: a pá no chão, o sem pneu
+comando dd ir 4700 -6040 140 0 90
+sincronizar 12000
+esperar 600
+comando dd veiculos3c ir pa 0 cima 0 50
+sincronizar 6000
+esperar 400
+comando dd veiculos3c ir pa 0 diagonal 10 4
+sincronizar 3000
+esperar 160
+foto d3c3b_pa_no_chao
+comando dd veiculos3c ir fora_de_estrada_sem_pneu 0 diagonal 11 4
+sincronizar 3000
+esperar 160
+foto d3c3b_fora_de_estrada_sem_pneu
+# ------------------------------------------------------------------------------------------ a mina de ~14.800: a escavadeira carregando, a pá enfiada
+comando dd ir 3420 8860 140 0 90
+sincronizar 12000
+esperar 600
+comando dd veiculos3c ir escavadeira_carregando 0 cima 0 50
+sincronizar 6000
+esperar 400
+comando dd veiculos3c ir escavadeira_carregando 0 diagonal 13 6
+sincronizar 3000
+esperar 160
+foto d3c3b_escavadeira_carregando
+comando dd veiculos3c ir pa_enfiada 0 lado 10 4
+sincronizar 3000
+esperar 160
+foto d3c3b_pa_enfiada

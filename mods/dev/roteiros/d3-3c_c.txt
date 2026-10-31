@@ -1,0 +1,85 @@
+# A FRENTE 3C (31/10/2026), a 3ª rodada, num mundo NOVO (teste_d3_3c_c), a semente 20261003: só a VITRINE no ar (o /dd veiculos3c vitrine), as
+# poses da base 9 e os estados novos um a um, de lado. Na 2ª (teste_d3_3c_b) o "ver K" levava o K e o índice da câmera (IrNaColeta.camera) e
+# a câmera não saiu do lugar: agora o K é o índice da câmera.
+mundo teste_d3_3c_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 0 lado 12 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_escavadeira_descanso
+comando dd veiculos3c vitrine ver 1 lado 12 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_escavadeira_cavando
+comando dd veiculos3c vitrine ver 2 diagonal 12 5
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_escavadeira_carregando
+comando dd veiculos3c vitrine ver 3 lado 11 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_escavadeira_sem_cacamba
+comando dd veiculos3c vitrine ver 4 diagonal 11 5
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_escavadeira_lanca_partida
+comando dd veiculos3c vitrine ver 5 diagonal 10 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_pa_no_chao_articulada
+comando dd veiculos3c vitrine ver 6 lado 10 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_pa_levantada
+comando dd veiculos3c vitrine ver 7 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_pa_sem_cacamba
+comando dd veiculos3c vitrine ver 8 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_pa_sem_roda
+comando dd veiculos3c vitrine ver 9 lado 13 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_fora_de_estrada_basculado
+comando dd veiculos3c vitrine ver 10 diagonal 11 4
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_fora_de_estrada_sem_pneu
+comando dd veiculos3c vitrine ver 11 diagonal 4 2
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_carroca_descansando
+comando dd veiculos3c vitrine ver 12 diagonal 4 2
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_carroca_tombada
+comando dd veiculos3c vitrine ver 13 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_carro_forte_arrombado
+comando dd veiculos3c vitrine ver 14 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_bicicleta_depenada
+comando dd veiculos3c vitrine ver 15 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_bicicleta_de_entrega
+comando dd veiculos3c vitrine ver 16 diagonal 5 2
+sincronizar 2000
+esperar 80
+foto d3c3c_vitrine_taxi

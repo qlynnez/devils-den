@@ -88,8 +88,8 @@ def esteiras(m):
         gc.seg(m, f"esteira_baixo_{ld}", (xa, 0, -L + 8), (xb, 3, L - 8), "esteira", passo=34)
         m.cubo(f"esteira_frente_{ld}", (xa, 2, -L), (xb, Y_ESTEIRA - 2, -L + 6), "esteira")
         m.cubo(f"esteira_tras_{ld}", (xa, 2, L - 6), (xb, Y_ESTEIRA - 2, L), "esteira")
-        m.cubo(f"esteira_frente_baixo_{ld}", (xa, 1, -L + 4), (xb, 3, -L + 8), "esteira")
-        m.cubo(f"esteira_tras_baixo_{ld}", (xa, 1, L - 8), (xb, 3, L - 4), "esteira")
+        m.cubo(f"esteira_frente_baixo_{ld}", (xa + 0.1, 1, -L + 4), (xb - 0.1, 3, -L + 8), "esteira")
+        m.cubo(f"esteira_tras_baixo_{ld}", (xa + 0.1, 1, L - 8), (xb - 0.1, 3, L - 4), "esteira")
         xq = (xa + 2, xb - 2)
         gc.seg(m, f"quadro_{ld}", (xq[0], 3, -L + 6), (xq[1], Y_ESTEIRA - 3, L - 6), "pintura", {"l": "aco_escuro", "o": "aco_escuro"},
                passo=34)
@@ -119,12 +119,12 @@ def casa(m):
     m.cubo("caixa_direita", (10, 22, -22), (24, 32, 4), "pintura", faces={"n": "pintura+faixa:2E2C28:7:8"}, grupo=g)
     # o capô do motor (a grade dos lados), o contrapeso atrás
     m.cubo("capo", (-24, 22, 4), (24, 36, 28), "pintura", faces={"l": "grade", "o": "grade", "c": "pintura"}, grupo=g)
-    m.cubo("contrapeso", (-24, 16, 28), (24, 36, L), "pintura", faces={"s": "pintura+listras:2E2C28", "b": "aco_escuro"}, grupo=g)
+    m.cubo("contrapeso", (-23.8, 16, 28), (23.8, 36, L), "pintura", faces={"s": "pintura+listras:2E2C28", "b": "aco_escuro"}, grupo=g)
     m.cubo("escapamento", (14, 36, 14), (17, 44, 17), "aco_escuro", grupo=g)
     m.cubo("filtro", (-6, 36, 10), (2, 40, 18), "aco", grupo=g)
     # o pé da lança: as duas orelhas na frente da casa
     for ld, x in (("e", X_LANCA - 6), ("d", X_LANCA + 4)):
-        m.cubo(f"orelha_{ld}", (x, 20, -22), (x + 2, 30, -12), "aco_escuro", grupo=g)
+        m.cubo(f"orelha_{ld}", (x, 20, -22.2), (x + 2, 30, -12), "aco_escuro", grupo=g)
     # os tocos dos cilindros arrancados (a lança partida)
     m.grupo("extra_lanca_partida", PIVO_CASA, pai="casa")
     for ld, x in (("e", X_LANCA - 5), ("d", X_LANCA + 3)):
@@ -157,7 +157,7 @@ def lanca(m):
         m.cubo(f"lanca_haste_{ld}", (x + 0.5, y - 8.5, -76), (x + 1.5, y - 5.5, -58), "aco", grupo="junta_lanca")
     m.cubo("braco_cilindro", (X_LANCA - 1.5, y + 5, -90), (X_LANCA + 1.5, y + 9, -52), "pintura", grupo="junta_lanca")
     m.cubo("braco_haste", (X_LANCA - 1, y + 5.5, -106), (X_LANCA + 1, y + 8.5, -90), "aco", grupo="junta_lanca")
-    m.cubo("lanca_tubos", (x0 + 1, y + 5, -60), (x0 + 3, y + 6, -24), "borracha", grupo="junta_lanca")
+    m.cubo("lanca_tubos", (x0 + 0.5, y + 5, -60), (x0 + 2, y + 6, -24), "borracha", grupo="junta_lanca")
     # o braço
     m.grupo("junta_braco", PIVO_BRACO, pai="junta_lanca", rotacao=(ROT_BRACO, 0, 0))
     gc.seg(m, "braco", (x0 + 1, y - 4, PIVO_CACAMBA[2]), (x1 - 1, y + 4, PIVO_BRACO[2] + 3), "pintura", grupo="junta_braco", passo=24)

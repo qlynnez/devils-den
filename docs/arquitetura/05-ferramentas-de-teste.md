@@ -1304,6 +1304,22 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   - 51% de oceano;
   - 25 zumbis e 26 esqueletos, entre outros mobs.
 
+### A frente 3C da decoração parte 3 (31/10/2026): o /dd veiculos3c e o roteiro d3-3c
+`/dd veiculos3c ir COISA INDICE VISTA DIST ALT` e `/dd veiculos3c contar RAIO` (`IrNosVeiculos3C`; a busca é o `Veiculos3C.achar`, a mesma
+conta que o mundo põe). As COISAS: `escavadeira` e as cenas dela (`_descanso`, `_cavando`, `_carregando`, `_sem_cacamba`, `_lanca_partida`), `pa`
+e as dela (`_enfiada`, `_no_chao`, `_levantada`, `_sem_cacamba`, `_sem_roda`), `fora_de_estrada_basculado`, `fora_de_estrada_sem_pneu`, `carroca`
+e as dela (`_descansando`, `_nivelada`, `_tombada`, `_sem_roda`), `bicicleta_presa`, `_depenada`, `_encostada`, `_no_bicicletario`,
+`_de_entrega`, `_empenada`, `taxi`, `taxi_no_ponto`, `mototaxi`, `carro_forte_no_banco`, `carro_forte_arrombado`, `vagao`, `carro_da_barricada`,
+`picape_da_interdicao`, `carro_na_defensa`. CADA BUSCA TEM O SEU LIMITE (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]): a
+mina 4.000, 12.000, 32.000 e 48.000; o arrombado da rodovia, a barricada, a interdição, a carroça sem roda e a depenada do bicicletário até
+24.000; o resto da cidade 1.500, 3.000 e 6.000. Medido no `Veiculos3CNasBuscasTest` (a semente 20261003, a partir da metrópole das rodadas,
+-2720, -4573): o táxi a 139 blocos, o do ponto a 82, o vagão a 138, a bicicleta presa a 168 (a empenada a 117, a encostada a 251, a de entrega a
+1.364), o carro-forte no banco a 245, o mototáxi a 1.322, a carroça a 1.336, a escavadeira e a pá a ~7.570 (a mina grande mais perto fica a
+~24.000: a escavadeira no descanso a 23.628), o fora de estrada sem pneu a 7.510 e o basculado a 26.987, o arrombado a 10.027, o carro na
+defensa a 4.612; a busca mais cara, a da mina a 32.000, 15 s. O roteiro `d3-3c.txt` (o mundo `teste_d3_3c`): cada coisa pela busca a partir
+da origem fixa; a câmera alta em cima primeiro (os chunks), depois a de 3/4 (as máquinas de lado e de 3/4 a 10 a 13 blocos; o vagão por
+dentro, no corredor).
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não

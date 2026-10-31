@@ -59,7 +59,7 @@ public final class Taxis {
 		if (q.nextDouble() < 0.65) {
 			e |= c.tipo().bit("xadrez_portas");
 		}
-		return c.comPintura(corDaCidade(cidade), c.cor2(), e);
+		return c.comPintura(Veiculos3C.tom(corDaCidade(cidade), q), c.cor2(), e);
 	}
 
 	/** É da troca: o hatch ou o sedã de rodas, inteiro, com o dado dele abaixo da parte dos táxis. */
@@ -213,7 +213,8 @@ public final class Taxis {
 			return l;
 		}
 		int a = TipoDeCarro.ALCANCE_DA_RUA;
-		for (Povoado c : rodovias.povoados().nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), 1)) {
+		// as cidades do quadrado inteiro (no chunk, as das 9 células do meio; na câmera do /dd, as do quadrado grande)
+		for (Povoado c : rodovias.povoados().nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), Math.max(1, (Math.max(x1 - x0, z1 - z0) / 2 + 3000) / com.devilsden.ruinas.povoado.Povoados.CELULA_VILA + 1))) {
 			if (c.tipo() != Povoados.Tipo.VILA && c.tipo() != Povoados.Tipo.METROPOLE) {
 				continue;
 			}

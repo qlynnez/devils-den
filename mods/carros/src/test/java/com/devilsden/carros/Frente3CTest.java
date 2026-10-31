@@ -349,6 +349,20 @@ class Frente3CTest {
 					}
 				}
 				for (Povoado cid : cidades) {
+					// as bicicletas dos bicicletários (as da vila: a Frota das ruas dela)
+					if (cid != m) {
+						for (var t : r.trechosPerto(cid.x() - cid.raio(), cid.z() - cid.raio(), cid.x() + cid.raio(), cid.z() + cid.raio())) {
+							if (!t.rua()) {
+								continue;
+							}
+							for (Carro c : Frota.daEstrada(r, t)) {
+								if (c.tipo() == TipoDeCarro.BICICLETA && Bicicletarios.presa(c)) {
+									n.merge("bicicletas_presas", 1, Integer::sum);
+									n.merge("depenada_no_bicicletario", Veiculos3C.bicicletaTrocada(c) != null ? 1 : 0, Integer::sum);
+								}
+							}
+						}
+					}
 					for (var p : com.devilsden.ruinas.estrada.Rua3R.pontosDeTaxi(r, cid)) {
 						n.merge("pontos_" + p.tipo(), 1, Integer::sum);
 					}
@@ -395,6 +409,7 @@ class Frente3CTest {
 					n.merge("forte_viatura", c.viatura() != null ? 1 : 0, Integer::sum);
 					n.merge("forte_cedulas", (int) c.miudos().stream().filter(x -> x.coisa() == Miudos2C.Coisa.CEDULAS).count(), Integer::sum);
 				}
+				n.merge("defensas_amassadas", com.devilsden.ruinas.estrada.Defensas.amassadas(r11, t).size(), Integer::sum);
 				for (Carro c : Acrescimos3C.daRodovia(r11, t)) {
 					n.merge("carro_na_defensa", 1, Integer::sum);
 				}
