@@ -1,7 +1,7 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
-atualizado: 30/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias)
+atualizado: 31/10/2026
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b
 ---
 
 # A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
@@ -482,6 +482,111 @@ A 2C (o mod Carros, [[09-os-carros]]) não mexe no mod da decoração; ela publi
   (o gancho para a 2S pôr a maca de rodas, de pé ou tombada, e o cilindro de oxigênio) e a `REVISTA` dos pertences no bloqueio militar
   (as caixas, as sacolas, os papéis, o colchão). Até a frente que as enche, o `switch` do `Mobiliar` as enche pelo `default` (as sacolas,
   a papelada, as caixas e os jornais da bagagem).
+
+### A parte 3, a frente 2S: a saúde e os interiores da base (a decoração parte 3, a onda 2, 30 e 31/10/2026)
+O pedido do dono é o da decoração parte 3 (`docs/design/estudos/decoracao3/LEIA.md`; a lista em `docs/design/estudos/decoracao3/lista.md`,
+3.3 e 3.4; as fichas MI 2, 5, 7, 19 e SA 4, 7, 8, 13, 14, 15, 19, 24, 26, 36, 37, 39). Tudo daqui é **proposta do agente**; a palavra final é
+a foto no jogo. A chave é a `RegraDa2S` (decoração): na regra de antes (o ThreadLocal das provas) e no mundo sem a parte 3
+(`RegraDaParte3.antes`), nada da 2S nasce, e as digitais de antes saem exatas.
+- **Os SETORES DO HOSPITAL** (◆, `InterioresDaSaude.setores`, o gancho no `parteDois` logo depois da área de serviço da 1D): o
+  `Interiores.ambientes` não muda (o hospital continua a recepção e os quartos: as receitas, o guardado e a digital das receitas iguais); no
+  pós-passe, a regra (`InterioresDaSaude.setoresDe`, conta pura) dá a cada sala o setor, e a sala do setor é REFEITA com a receita dele e o
+  sorteio da 2S (`InterioresDaSaude.SAL`), como a área de serviço. No TÉRREO, as 2 salas mais perto da recepção (pelo `Comodos.distancia`;
+  1 no térreo de menos de 5 salas) são a TRIAGEM; depois, pela ordem do hospital (a ponta do saguão ou a do fundo, pelo dado dele), o
+  LABORATORIO (50% dos hospitais), a FARMACIA_INTERNA (60%) e 2 a 4 CONSULTORIOS. Em cada ANDAR DE CIMA, o cômodo grande (o corredor de 2,
+  o hall da escada e as 2 primeiras salas, que o desenho do hospital emenda num cômodo só) é o CORREDOR_DO_HOSPITAL; no 1º andar, o
+  CENTRO_CIRURGICO (a maior sala, nos hospitais de 4 andares ou mais; em metade dos de 3) e a UTI (1 a 3 salas perto dele); 15% das salas
+  de cima viram CONSULTORIO; o resto, a ENFERMARIA de hoje. O RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO nascem na onda 4 (a lista).
+  **Medido** (`Frente2STest`, 80 hospitais de 3 a 6 andares): a triagem em 68, o laboratório em 32, a farmácia interna em 35, 488
+  consultórios, o corredor em 273 de 301 andares de cima, o centro cirúrgico em 68 de 68 hospitais de 4+ andares e 7 de 12 de 3, a UTI em 75.
+- **As receitas dos setores** (`InterioresDaSaude.receita`): o CORREDOR (o posto de enfermagem: a corrida de balcões com a giratória; a
+  espera curta, as cadeiras em fila que a parte 2 troca pela longarina; a maca de rodas encostada, a cadeira de rodas, o soro, o cilindro,
+  a papelada; o meio livre); a TRIAGEM (a maca de exame com a escadinha, a cama com o soro, a maca de rodas, o carrinho de emergência, o
+  biombo, o cilindro); o CONSULTÓRIO (a maca de exame em 90%, a mesa do médico com a giratória e a cadeira do paciente, o armário, o
+  arquivo); o LABORATÓRIO (a corrida de bancadas em 1 ou 2 paredes, cada tampo com a variante dele, a capela em 60%, as giratórias, os
+  cacos); a FARMÁCIA INTERNA (a bancada em 35%, as prateleiras de remédio, o armário, o balcão de entrega, as caixas); o CENTRO CIRÚRGICO (a
+  mesa cirúrgica no meio, o carrinho, o monitor, o soro, o cilindro); a UTI (as camas, uma a cada 6 células, com o soro e o monitor, o
+  carrinho, os cilindros). A parte 2 completa os setores pelas tabelas dela (o extintor, o relógio, a longarina, as folhas, a luminária:
+  os setores entram no `Interiores.ONDE` e no `ONDE_EMPRESTADO`; o centro cirúrgico sem a luminária: a luz dele é o foco).
+- **A BASE 1, O TETO PARA OUTROS BLOCOS** (publicada para a 2A: a placa de pictograma suspensa, o monitor de voo pendurado, o painel de
+  palhetas suspenso; e depois o forro caído): o `Mobilia.noTeto()` (a ficha da frente: a 2S põe o foco e a cortina; a 2A acrescenta os dela
+  na ficha dela, com o `||` no método) e o `Mobilia.doTrilho()` (a cortina, de 3 de alto). Na conta, a `Interiores.Sala.noTeto(i, móvel,
+  rumo, variante, quem)`: o PENDURADO vai no bloco debaixo do teto da célula (o pé-direito de 3 ou mais; o modelo desce até 4 px no bloco
+  de baixo, que fica livre de móvel de parede); o DO TRILHO, no bloco do meio do pé-direito de 3 (o modelo de y −12 a 32: de 4 px do chão
+  ao teto), e a célula do chão fica livre (o pano passa por ela, sem colisão: ela fica marcada, sem sair na saída); em todo caso a célula
+  do cômodo, fora das entradas, o ar no Volume de cima a baixo, a peça do teto em bloco inteiro (`InterioresDaSaude.TETO_FIRME`: a laje, o
+  concreto, a parede, o pilar, o piso; a Construcao os escreve em bloco inteiro: a face de baixo firme) e nenhum outro pendurado nem a
+  luminária da parte 2 na célula. O `Movel` do pendurado tem o y do bloco DELE (não o do piso); a `Sala.saida` o devolve depois dos de
+  parede. No mundo, o `Mobiliar.porNoTeto`: o ar no bloco e no de baixo (na cortina, também no do chão) e a face de baixo firme do teto
+  (`isFaceSturdy(DOWN)`), fora dos veículos, na coluna do chunk dele. O TOMBADO de um pendurado é o caído no chão (vai como os outros).
+- **Os 11 blocos novos** (o bloco da 2S no fim do `Mobilia` e a ficha dela; os desenhos e as texturas `d3s_` no `lab/decoracao3_saude.py`,
+  que o gerador junta; o gerador ganhou os `duplos` e os `tombados` das famílias): o BAÚ DE PÉ DE CAMA (o guardado, o compensado oliva, as
+  cantoneiras, as alças de corda, o fecho com a argola; o aberto, a tampa em pé e o forro vazio; o arrombado, o quebrado: a tampa caída
+  encostada na frente e o fecho arrancado; o tombado), o CARRINHO DA LIMPEZA (seco: as rodinhas, a bandeja, o balde amarelo com o
+  espremedor, o esfregão de pé, o saco preto no aro, os frascos sem rótulo; 4 variantes: completo, sem o esfregão, a placa de piso de pé
+  sozinha, a placa caída; a placa só com o pictograma do boneco escorregando, sem letra), a RÉGUA DE GASES (de parede: a calha bege, as três
+  tomadas de cor, o fluxômetro, o copo do umidificador vazio, o interruptor e a luz apagada; 5 variantes: completa, só as tomadas, rachada,
+  pendurada de uma ponta, só os furos e um resto de calha), a CORTINA DE TRILHO (o trilho, a tela furada, o pano pregueado; 6 variantes:
+  fechada verde-água, azul-clara e bege de quadradinhos, meio aberta, caída de uma ponta, só o trilho com o pano no chão; o gasto, rasgada:
+  os buracos vazados e a barra desfiada), a MACA DE EXAME (o divã de aço branco, o vinil azul-petróleo com a cabeceira erguida, o rolo e o
+  lençol de papel, a gaveta; 6 variantes: com o papel, sem, o papel rasgado pendurado, só a armação, a escadinha de dois degraus, a
+  escadinha tombada), a BANCADA DE LABORATÓRIO (as portinhas de aço bege e o tampo de fórmica; 6 variantes: o microscópio, os tubos de
+  ensaio vazios com as tampinhas de cor, a vidraria e os frascos âmbar, a balança de precisão, a centrífuga, a vazia com as manchas) e a
+  CAPELA DE EXAUSTÃO (28 px: a câmara, a janela de guilhotina fechada, meio aberta ou estilhaçada, o duto até o teto), a MESA CIRÚRGICA (de
+  dois blocos: a base creme, a coluna cromada, o colchonete preto em seções, as pranchas de braço abertas; o gasto, sem as pranchas; o
+  quebrado, um braço caído no chão e o colchonete escorregado) e o FOCO CIRÚRGICO (o pendurado, apagado: a cúpula de fixação, os braços,
+  1 ou 2 cúpulas com as lentes em favo; 4 variantes: 1 cúpula, 2, o torto de 1, o torto de 2; o tombado, o caído no chão ao pé da mesa), os
+  REMÉDIOS ESPALHADOS (a camada sem colisão: as caixinhas sem letra com a faixa de cor, as cartelas prateadas, os frascos âmbar com a tampa
+  ao lado, a bula; 4 variantes: o monte, o rastro saindo da prateleira, só as cartelas e os frascos, o monte espelhado) e a FAIXA-GUIA NO
+  PISO (o vinil de 0,25 px na beira da célula; 6 variantes: a reta azul, a verde, a amarela; a seta de cada cor; o gasto, descascada: a
+  cola amarela e os buracos). E o BELICHE de hoje ganhou as variantes do quartel (o `BlocoMovelComVariante`: a 0 é a de hoje, a da cela;
+  o arrumado com o cobertor oliva, o colchão enrolado no estrado nu de molas, o desfeito com o cobertor pendurado, o DESPENCADO, o estrado
+  de cima em diagonal sobre o colchão de baixo amassado).
+- **O pós-passe da 2S** (`InterioresDaSaude.parteTres`, no laço do `Interiores.parteTres`, depois dos da 1D, com o sorteio da 2S): a RÉGUA na
+  parede da cabeceira de cada cama (`Sala.naParedeEm`: a parede de verdade no bloco de cima; a cama hospitalar embaixo não passa da altura
+  dela) em 40% das camas da enfermaria, 90% da UTI, 60% da triagem e uma no centro cirúrgico; a CORTINA ao lado das camas e da maca de exame
+  (até 4 células por cômodo; a cor do cômodo); o FOCO no teto em cima da cabeceira da mesa cirúrgica (12% caído no chão); os REMÉDIOS (a
+  farmácia 30%, a farmácia interna 40%, a enfermaria 25%; o rastro na frente de uma prateleira); o CARRINHO DA LIMPEZA (25% dos corredores,
+  26% das recepções; a placa de pé ao lado em 40%, a placa caída sozinha às vezes). Depois de tudo, a FAIXA-GUIA (`InterioresDaSaude.faixas`)
+  em 40% dos hospitais: nos trechos de corredor de 2 (as duas células entre as paredes) do corredor de cima e da recepção, a faixa na beira
+  de uma célula virada para a outra (a linha no meio), a segunda cor na outra célula em metade deles, a seta na ponta de cada trecho; a
+  entrada (reservada) fica sem.
+- **As cenas da 2S** (no `Interiores.Cena`, depois das da 1D: `FARMACIA_SAQUEADA`, `CORREDOR_LOTADO`; o `SAL_CENAS` com as chaves
+  `0xD3C0_0004L` e `0xD3C0_0005L`; no máximo uma por prédio): a FARMÁCIA SAQUEADA (5% dos salões de farmácia de 12 ou mais do térreo e das
+  farmácias internas: 40% das prateleiras de remédio com um andar caído, 30% tombadas, a gôndola, a balança e as cadeiras tombadas, o
+  armário de remédios aberto e vazio, as cestas no chão, os remédios em 30 a 50% do chão livre; a arrombada, 25%, com os cacos da vitrine no
+  chão por dentro (o vidro é das Ruínas: fica); a meio saqueada, 15%, uma parede só); o CORREDOR LOTADO (2,8% dos corredores de cima: as
+  camas no hall, as macas de rodas encostadas numa parede só, o soro ou o monitor, os biombos em metade, as cadeiras de rodas, a papelada; e
+  a TRIAGEM LOTADA na recepção, 1,2%). **Medido** (`Frente2STest.asCenasDaSaudeFicamRaras`): a farmácia saqueada em 32 de 600 farmácias (λ ≈
+  0,32 por caminhada, com ~6 farmácias por caminhada); o corredor lotado em 12 e a triagem lotada em 1 de 200 hospitais.
+- **O SOCORRO NA MARQUISE** (o "+2S" da linha da 2C): a mancha `SOCORRO` deixa de ser enchida como a da bagagem (`InterioresDaSaude.daSaude`,
+  no `Mobiliar.manchas`); no lugar, o `InterioresDaSaude.socorrosPerto` (pela `NoHospital.Frente` de cada hospital perto: a mancha e a
+  ambulância) põe a MACA DE RODAS no meio da mancha (de pé 60%, tombada 40%; em 25%, só a bolsa da 2C e o cilindro) e o CILINDRO DE
+  OXIGÊNIO do outro lado da bolsa (tombado 70%), no y do chão da ambulância ou 1 acima (o `Mobiliar.socorros`: a face firme embaixo).
+  Também debaixo da marquise (o lote do hospital), onde a mancha da bagagem não ia (ela só enchia o que tem `Leito`).
+- **As tabelas** (`InterioresDaSaude.ONDE`, no `Interiores.ONDE_DA_PARTE_3`): cada item da 2S só nos ambientes dele (a maca de rodas da 1D
+  também no corredor e na triagem: a complementaridade da 1D passou a ser a união das tabelas). **Medido** (`Frente2STest`, 120 hospitais e
+  300 farmácias, os cômodos de 6 ou mais): o foco em 97% dos centros cirúrgicos, a régua em 41% das enfermarias, 39% das triagens, 58% dos
+  centros e 71% das UTIs, a cortina em 38% das triagens, 25% dos consultórios e 48% das UTIs, a maca de exame em 89% dos consultórios e 51%
+  das triagens, os remédios em 30% das farmácias, 24% das enfermarias e 44% das farmácias internas, o carrinho em 28% dos corredores e 23% das
+  recepções; a faixa-guia em 50 de 120 hospitais (28 com duas cores).
+- **As provas** (`DigitaisDa2STest`; as de antes tiradas no main f2bf2cf2, antes da frente): o prédio MOBILIADO inteiro (os móveis, os
+  emprestados, os ambientes finais e a cena) dos 20 tipos da amostra e os interiores das 120 bases: na regra de antes, EXATOS; com a 2S, só o
+  hospital (`0x483AA9260FADA879`) e a farmácia (`0x47518A955C7A941A`) mudam, e o LIMITE: nos cômodos que não são setor nem têm a cena da 2S
+  (ou a da 1D que ela tirou), todo móvel de antes continua no lugar (13.396), e o que é novo é da lista da 2S (1.748); nas bases, fora do
+  alojamento e do paiol, tudo igual (7.462 móveis), e no alojamento e no paiol os móveis de antes no lugar (20.988). A regra do MUNDO na conta
+  (`Frente2STest.aContaPassaPelaRegraDoMundo`, a lição [[../aprendizados/a-conta-nao-e-o-mundo]]): os 1.927 pendurados (1.849 cortinas) com o
+  ar de cima a baixo e o teto em bloco inteiro, nenhum na coluna da luminária; as 2.193 réguas com o ar e a parede atrás no bloco delas; as
+  5.228 peças do chão no ar e no piso firme. Os testes de antes que a 2S muda: o `InterioresTest` (a enfermaria pelo ambiente final, a
+  complementaridade da 1D pela união, o limite do pós-passe com os setores e o cômodo da cena da 2S refeitos, o pendurado na conferência) e a
+  prova da 2B nas bases (`DigitalDosInterioresDaBaseTest`, na regra de antes da 2S).
+- **Os interiores da base da 2S**: [[16-as-bases-militares]] (o alojamento e o paiol). **No jogo**: o `/dd saude2s` e os roteiros `d3-2s` e
+  `d3-2s-b` ([[05-ferramentas-de-teste]], "A frente 2S").
+- ⚑ **Fora desta frente** (o corte): o laboratório da indústria e da mina (a bancada fundida: o tampo dos corpos de prova e das peneiras, a
+  3I), o posto de saúde (a onda 4), a variante num guardado (o baú de madeira crua: a base 6, da 2A), a curva e o T da faixa-guia (as 6
+  variantes são as cores da reta e da seta), o carrinho de medicação, o hamper e o lavabo (a onda 4), as armas largadas da partida às
+  pressas (o armário de armas aberto mostra as armas: o desenho da 1F), a porta do paiol no chão e a torta (o desenho do paiol é das Ruínas:
+  o portão de aço fica, e o arrombado se lê por dentro).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

@@ -407,11 +407,15 @@ def maca_de_exame(g, papel=True, rasgado=False, estofado=True):
 
 
 def escadinha(g, tombada=False):
-    """A ESCADINHA de dois degraus da maca (o aço cromado com a borracha preta nos degraus), de pé ou tombada de lado."""
+    """A ESCADINHA de dois degraus da maca (o aço cromado com a borracha preta nos degraus), de pé ou tombada de lado: deitada sobre um dos
+    lados, o perfil de escada dele no chão e o do outro lado 10 px acima, os degraus em pé entre os dois com a borracha virada para o lado
+    (a foto de 31/10/2026: a tombada chapada no chão lia como um ralo)."""
     B = g.B
     if tombada:
-        return [B((3, 0, 2), (13, 1, 7), "cromado", {"up": "borracha"}), B((3, 0, 8), (13, 1, 13), "cromado", {"up": "borracha"}),
-                B((3, 0, 2), (4, 1.5, 13), "cromado"), B((12, 0, 2), (13, 1.5, 13), "cromado")]
+        c = [B((6.5, 0, 4), (7.5, 10, 9), "cromado", {"east": "borracha"}), B((10.5, 0, 8), (11.5, 10, 13), "cromado", {"east": "borracha"})]
+        for y in (0, 9):
+            c += [B((3, y, 4), (6.5, y + 1, 5), "cromado"), B((3, y, 8), (10.5, y + 1, 9), "cromado"), B((3, y, 12), (10.5, y + 1, 13), "cromado")]
+        return c
     c = [B((3, 3.5, 4), (13, 4.5, 9), "cromado", {"up": "borracha"}), B((3, 7.5, 8), (13, 8.5, 13), "cromado", {"up": "borracha"})]
     for x in (3, 12):
         c += [B((x, 0, 4), (x + 1, 3.5, 5), "cromado"), B((x, 0, 12), (x + 1, 7.5, 13), "cromado"), B((x, 0, 8), (x + 1, 7.5, 9), "cromado")]

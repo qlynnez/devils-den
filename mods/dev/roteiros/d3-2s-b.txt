@@ -1,0 +1,215 @@
+# A FRENTE 2S (31/10/2026, a decoração parte 3, a onda 2): a 2ª rodada, num mundo NOVO (teste_d3_2s_b), a semente 20261003. O que a 1ª
+# (d3-2s) não provou: a vitrine de perto (agora no AR, uma fileira a cada 7 blocos, a câmera de frente para cada uma pelo "vitrine ver"); as
+# peças que saíram com a câmera no chão ou na parede (os remédios: o olho 2 acima do piso; a faixa: de lado, ao longo do corredor, e de
+# cima); a escadinha tombada redesenhada; o centro cirúrgico com a mesa e o corredor com a faixa (o /dd decoracao ir com o móvel); as cenas;
+# a base; o socorro. ⚑ No jogo os prédios não ficam onde a conta diz (a conta usa o chão de relevo dos testes: o hospital da metrópole
+# das rodadas sai ~35 blocos deslocado e com outros setores): o roteiro pousa nos pontos que o JOGO achou na 1ª rodada (o hospital do
+# laboratório em (-2324, -8142) a (-2281, -8102)) e no socorro que a 2C achou no jogo (-5360, -2391), e daí a busca do jogo (o /dd saude2s
+# ir: o hospital até 16.000; a base até 64.000). As nuvens: o run/options.txt.
+mundo teste_d3_2s_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- a vitrine no ar (14 acima do chão), de longe e fileira a fileira
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd saude2s vitrine
+sincronizar 2000
+esperar 120
+foto d3s_b_vitrine
+comando dd saude2s vitrine ver 0
+sincronizar 2000
+esperar 60
+foto d3s_b_vitrine_beliche
+comando dd saude2s vitrine ver 1
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_bau
+comando dd saude2s vitrine ver 2
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_carrinho
+comando dd saude2s vitrine ver 3
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_regua
+comando dd saude2s vitrine ver 4
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_cortina
+comando dd saude2s vitrine ver 5
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_maca_de_exame
+comando dd saude2s vitrine ver 6
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_bancada
+comando dd saude2s vitrine ver 7
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_capela
+comando dd saude2s vitrine ver 8
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_mesa_cirurgica
+comando dd saude2s vitrine ver 9
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_foco
+comando dd saude2s vitrine ver 10
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_remedios
+comando dd saude2s vitrine ver 11
+sincronizar 2000
+esperar 50
+foto d3s_b_vitrine_faixa
+# ------------------------------------------------------------------- o hospital do laboratório (o ponto do jogo na 1ª rodada)
+comando dd ir -2302 -8122 40 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir centro_cirurgico 0 mesa_cirurgica
+sincronizar 6000
+esperar 120
+foto d3s_b_centro_cirurgico
+comando dd decoracao ir corredor_do_hospital 0 faixa_guia_no_piso
+sincronizar 6000
+esperar 100
+foto d3s_b_corredor
+comando dd saude2s ir mesa_cirurgica 0 lado 3 0
+sincronizar 6000
+esperar 100
+foto d3s_b_mesa_cirurgica
+comando dd saude2s ir escadinha 0 diagonal 2 0
+sincronizar 6000
+esperar 100
+foto d3s_b_escadinha
+comando dd saude2s ir maca_de_exame 0 diagonal 2 0
+sincronizar 6000
+esperar 100
+foto d3s_b_maca_de_exame
+comando dd saude2s ir remedios 0 diagonal 2 0
+sincronizar 6000
+esperar 100
+foto d3s_b_remedios
+comando dd saude2s ir faixa 0 lado 3 0
+sincronizar 6000
+esperar 100
+foto d3s_b_faixa
+comando dd saude2s ir faixa 0 cima 0 0
+sincronizar 6000
+esperar 80
+foto d3s_b_faixa_de_cima
+comando dd saude2s ir cortina 0 diagonal 4 0
+sincronizar 6000
+esperar 100
+foto d3s_b_cortina
+comando dd saude2s ir cortina_meio_aberta 0 diagonal 4 0
+sincronizar 6000
+esperar 120
+foto d3s_b_cortina_meio_aberta
+comando dd saude2s ir cortina_caida 0 diagonal 3 0
+sincronizar 6000
+esperar 120
+foto d3s_b_cortina_caida
+comando dd saude2s ir carrinho 0 diagonal 2 0
+sincronizar 6000
+esperar 120
+foto d3s_b_carrinho
+comando dd saude2s ir placa 0 diagonal 2 0
+sincronizar 6000
+esperar 120
+foto d3s_b_placa
+# ------------------------------------------------------------------- as cenas e a capela (a busca do jogo leva a câmera; o /dd decoracao ir, de lá, enquadra o cômodo)
+comando dd decoracao ir farmacia_saqueada 0
+sincronizar 6000
+esperar 200
+foto d3s_b_farmacia_saqueada
+comando dd saude2s ir capela 0 frente 2 0
+sincronizar 6000
+esperar 200
+foto d3s_b_capela
+comando dd decoracao ir laboratorio 0 capela_de_exaustao
+sincronizar 6000
+esperar 100
+foto d3s_b_laboratorio_da_capela
+comando dd saude2s ir corredor_lotado 0 cima 0 0
+sincronizar 6000
+esperar 300
+foto d3s_b_corredor_lotado_de_cima
+comando dd decoracao ir corredor_lotado 0
+sincronizar 6000
+esperar 120
+foto d3s_b_corredor_lotado
+comando dd saude2s ir foco_caido 0 diagonal 2 0
+sincronizar 6000
+esperar 200
+foto d3s_b_foco_caido
+# ------------------------------------------------------------------- a base (a busca do jogo a partir do ponto da conta: a base no jogo cai noutro lugar)
+comando gamemode creative
+comando effect clear @s minecraft:night_vision
+comando dd ir -3330 -4700 60 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd saude2s ir beliche_arrumado 0 frente 3 -1
+sincronizar 12000
+esperar 300
+foto d3s_b_beliche_arrumado
+comando dd saude2s ir beliche_enrolado 0 frente 3 -1
+sincronizar 6000
+esperar 100
+foto d3s_b_beliche_enrolado
+comando dd saude2s ir beliche_despencado 0 diagonal 3 -1
+sincronizar 6000
+esperar 150
+foto d3s_b_beliche_despencado
+comando dd saude2s ir bau 0 diagonal 2 0
+sincronizar 6000
+esperar 100
+foto d3s_b_bau
+comando dd saude2s ir bau_arrombado 0 diagonal 2 0
+sincronizar 6000
+esperar 150
+foto d3s_b_bau_arrombado
+comando dd saude2s ir partida 0 frente 2 0
+sincronizar 12000
+esperar 300
+foto d3s_b_partida
+comando dd saude2s ir paiol_arrombado 0 frente 2 0
+sincronizar 12000
+esperar 300
+foto d3s_b_paiol_arrombado
+comando dd saude2s ir paiol_lacrado 0 frente 2 0
+sincronizar 12000
+esperar 300
+foto d3s_b_paiol_lacrado
+comando dd saude2s ir paiol_enterrado 0 frente 2 0
+sincronizar 12000
+esperar 300
+foto d3s_b_paiol_enterrado
+# ------------------------------------------------------------------- o socorro (o hospital em que a 2C achou o socorro no jogo)
+comando gamemode creative
+comando effect clear @s minecraft:night_vision
+comando dd ir -5380 -2410 60 0 90
+sincronizar 6000
+esperar 400
+comando dd saude2s ir socorro 0 diagonal 5 2
+sincronizar 6000
+esperar 150
+foto d3s_b_socorro
+comando dd saude2s ir socorro 0 frente 3 0
+sincronizar 6000
+esperar 80
+foto d3s_b_socorro_perto
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

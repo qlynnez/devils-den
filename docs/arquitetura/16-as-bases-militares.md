@@ -1,7 +1,7 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
-atualizado: 30/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt; desde 30/10/2026 (a frente 2C, no mod Carros), o caça em manutenção, as peças do hangar do caça e os pertences no bloqueio da entrada (NaBase2C)
+atualizado: 31/10/2026
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt; desde 30/10/2026 (a frente 2C, no mod Carros), o caça em manutenção, as peças do hangar do caça e os pertences no bloqueio da entrada (NaBase2C); desde 31/10/2026 (a frente 2S, na decoração), as bases por dentro: a roupa de cama e o despencado dos beliches, o baú de pé de cama, a partida às pressas, o paiol arrombado, lacrado e enterrado, os blocos militares da 2B emprestados (InterioresDaBase, Frente2STest, DigitaisDa2STest)
 ---
 
 # As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 16/10/2026; as correções do chão, 17/10/2026)
@@ -108,6 +108,36 @@ palavra final é a foto no jogo. O sorteio da frente é PRÓPRIO (o `Campanha.SA
   lugar e o nível do acampamento iguais em todos, e o que não rompeu tem as peças e os veículos de antes; no Carros, os veículos das bases
   iguais e só os dos 24 rompidos mudam (o `RodoviasDeAntesTest`, a Frota, igual); na decoração, os cômodos e os móveis de antes iguais, um a
   um, e 34 salas de rádio novas (300 móveis).
+
+## A decoração parte 3, a frente 2S: as bases por dentro (31/10/2026)
+
+A lista (`docs/design/estudos/decoracao3/lista.md`, 3.3: `bau_de_pe_de_cama`, `beliche_do_quartel`, `partida_as_pressas`, `paiol_arrombado`;
+as fichas MI 2, 5, 7 e 19). Tudo **proposta do agente**. Os interiores das bases são da decoração ([[14-a-decoracao]], o `InterioresDaBase` da
+1F); a 2S acrescenta, no ALOJAMENTO e no PAIOL de cada parte com nome, um passe com o sorteio PRÓPRIO (`InterioresDaBase.SAL_DA_2S`, pela
+semente da base, da parte e do cômodo: o sorteio de antes não anda), na `RegraDa2S` (a regra de antes dá as bases de antes exatas):
+- **O alojamento:** a ROUPA DE CAMA de cada beliche (a variante: o arrumado com o cobertor oliva 35%, o colchão enrolado no estrado nu de
+  molas 25%, o desfeito com o cobertor pendurado 30%, o de antes, o da cela, 10%), o DESPENCADO (o estrado de cima em diagonal sobre o colchão
+  de baixo amassado: 8%, 25% no prédio bombardeado, nunca dois vizinhos) e o BAÚ DE PÉ DE CAMA na célula da frente do beliche (no corredor,
+  onde a densidade e o caminho deixam; fechado com a argola, aberto em 25%, arrombado em 15%, às vezes tombado). Não há baú do jogo nas obras
+  da base: o baú nasce só da receita, vazio.
+- **A PARTIDA ÀS PRESSAS** (a cena rara: 1 em 4 bases, o primeiro alojamento; só o térreo ou os dois andares): os beliches desfeitos (70%), os
+  armários de aço abertos (80%) e os de armas abertos (as armas à mostra: o desenho da 1F), os baús abertos, a cadeira tombada, as folhas em
+  20 a 40% do chão livre, os coturnos e o equipamento largados no corredor, às vezes os capacetes em fila perto da porta e o colchão
+  arrastado até ela.
+- **O PAIOL** (`InterioresDaBase.Paiol`, pela semente da base): o ARROMBADO (75%: as caixas de papelão e os engradados tombados, as caixas
+  militares abertas, arrombadas e desmanchadas e os cunhetes abertos espalhados), o LACRADO (15%: tudo em ordem, nada tombado, os armários
+  de armas fechados, as caixas militares fechadas em fila na parede e os cunhetes empilhados) e o MEIO ENTERRADO (10%: o entulho e o lixo da
+  terra que entrou até 1/3 do chão, a partir da porta; a caixa desmanchada). ⚑ A porta: o portão de aço do paiol é do desenho das Ruínas
+  (`DesenhosDaBase.paiol`) e fica fechado em todos (a folha deitada no chão e a torta são o "+2B" da linha: ficaram fora); o arrombado se lê
+  por dentro.
+- **Os blocos militares emprestados** (os da 2B, das Ruínas: os coturnos, o equipamento do soldado, os cunhetes, a caixa militar; a forma do
+  `PecaComForma`): o `InterioresDaBase.Emprestado` na `Mobiliada.militares`, girado com a colocada (o `noMundo`) e posto pelo `construir` só
+  onde o mundo tem ar e a face firme embaixo, fora dos veículos da base, numa célula livre de móvel (o teste confere).
+- **Medido** (`Frente2STest.aBaseDaSaude`, as 120 bases do `InterioresDaBaseTest`): 13.624 beliches (o de antes 9%, o arrumado 30%, o
+  enrolado 22%, o desfeito 30%, o despencado 8,6%, nenhum par vizinho), os baús, a partida em 31 de 120 bases, o paiol arrombado em 83,
+  lacrado em 23 e enterrado em 14, 945 blocos militares emprestados. A prova (`DigitaisDa2STest`): na regra de antes da 2S, a digital de antes
+  das 120 bases exata (`0x3165D4F87550BA00`); com a 2S, fora do alojamento e do paiol, todo móvel igual, e neles os de antes no lugar. A
+  prova da 2B (`DigitalDosInterioresDaBaseTest`) roda na regra de antes da 2S.
 
 ## As correções do chão (a atualização de variação, frente 1C, 17/10/2026)
 

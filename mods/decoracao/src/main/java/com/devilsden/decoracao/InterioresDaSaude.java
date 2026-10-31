@@ -823,11 +823,7 @@ public final class InterioresDaSaude {
 				if (p.tipo() != Predio.Tipo.HOSPITAL || !p.encosta(x0, z0, x0 + 15, z0 + 15, 16)) {
 					continue;
 				}
-				NoHospital.Frente f = NoHospital.doPredio(rodovias, planta, p, NaFrente.doPredio(rodovias, p));
-				if (f.socorro() == null || f.veiculos().isEmpty()) {
-					continue;
-				}
-				for (Interiores.Movel m : doSocorro(f.socorro(), f.veiculos().get(0))) {
+				for (Interiores.Movel m : socorroDoHospital(rodovias, planta, p)) {
 					if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
 						saida.add(m);
 					}
@@ -835,6 +831,18 @@ public final class InterioresDaSaude {
 			}
 		}
 		return saida;
+	}
+
+	/** O socorro de um hospital (a maca e o cilindro da mancha dele; vazio sem o socorro da 2C ou fora da 2S). */
+	public static List<Interiores.Movel> socorroDoHospital(Rodovias rodovias, Planta planta, Predio p) {
+		if (!RegraDa2S.ativa()) {
+			return List.of();
+		}
+		NoHospital.Frente f = NoHospital.doPredio(rodovias, planta, p, NaFrente.doPredio(rodovias, p));
+		if (f.socorro() == null || f.veiculos().isEmpty()) {
+			return List.of();
+		}
+		return doSocorro(f.socorro(), f.veiculos().get(0));
 	}
 
 	/** O que vai na mancha do socorro, atrás da ambulância 'amb' (a maca e o cilindro), pela semente da mancha. */
