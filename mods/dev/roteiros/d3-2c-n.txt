@@ -1,0 +1,68 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 14ª rodada (a 2ª revisão do integrador, o código final), num mundo
+# NOVO (teste_d3_2c_n), a semente 20261003. O DESENCARCERADOR NA CENA DO RESGATE (o conserto: só no topo inteiro, fora da meia laje), em
+# três cenas (o tipo é sorteado por cena), nos lugares que o jogo achou na 13ª (d3-2c-m): a busca do resgate carrega a cena e a câmera vai
+# pelo tp a 1,4 bloco do miúdo em diagonal, o olho 1,6 acima dele (olhando 49 graus para baixo: o V das garras e as mangueiras), dos dois lados. As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_2c_n 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- a cena do resgate 0: o desencarcerador em (2189, 72, 14165)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir resgate 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s 2190.5 72.2 14166.5 135 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_0
+comando tp @s 2188.5 72.2 14164.5 -45 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_0_outro_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- a cena do resgate 1: o desencarcerador em (-11352, 71, 14190)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir resgate 1 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s -11350.5 71.2 14191.5 135 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_1
+comando tp @s -11352.5 71.2 14189.5 -45 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_1_outro_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- a cena do resgate 2: o desencarcerador em (14298, 72, -20813)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir resgate 2 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s 14299.5 72.2 -20811.5 135 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_2
+comando tp @s 14297.5 72.2 -20813.5 -45 49
+sincronizar 2000
+esperar 100
+foto d3c_n_desencarcerador_2_outro_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

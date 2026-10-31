@@ -267,7 +267,7 @@ class Frente2CTest {
 		Set<Long> vistos = new HashSet<>();
 		for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
 			for (PlantaDoAeroporto p : r.aeroportos().perto(m.x() - 2000, m.z() - 2000, m.x() + 2000, m.z() + 2000, 0)) {
-				if (!vistos.add(p.sitio().semente()) || aeroportos >= 8) {
+				if (!vistos.add(p.sitio().semente())) {
 					continue;
 				}
 				aeroportos++;
@@ -295,8 +295,16 @@ class Frente2CTest {
 		}
 		System.out.printf("[medida] %d aeroportos (%d posições; a cena em %d): %s; engatados %d, esteiras erguidas %d, %d miúdos; %d motores no berço"
 				+ " nos hangares%n", aeroportos, posicoes, comCena, tipos, engatados, esteirasErguidas, miudos, motores);
+		// ⛑ 30/10/2026 (a 2ª revisão do integrador: "um zero na medida é defeito"): o mínimo de cada linha do atendimento no mundo de amostra
 		assertTrue(aeroportos > 0, "algum aeroporto");
 		assertTrue(tipos.getOrDefault(TipoDeCarro.GERADOR_DE_SOLO, 0) > 0, "algum gerador");
+		assertTrue(tipos.getOrDefault(TipoDeCarro.REBOCADOR_DE_AVIOES, 0) > 0, "algum rebocador");
+		assertTrue(engatados > 0, "algum rebocador engatado pela barra na roda do nariz");
+		assertTrue(tipos.getOrDefault(TipoDeCarro.PECA_BARRA_DE_REBOQUE, 0) > 0, "alguma barra solta");
+		assertTrue(tipos.getOrDefault(TipoDeCarro.ESTEIRA_DE_PORAO, 0) > 0, "alguma esteira");
+		assertTrue(esteirasErguidas > 0, "alguma esteira erguida na porta do porão");
+		assertTrue(comCena > 0, "alguma cena do atendimento parado");
+		assertTrue(motores > 0, "algum motor no berço");
 	}
 
 	@Test
@@ -363,7 +371,11 @@ class Frente2CTest {
 		}
 		System.out.printf("[medida] %d bases: %d caças (%d com os acessórios de solo, %d no macaco), %d peças no hangar do caça; %d bloqueios das"
 				+ " entradas: os pertences em %d (%d malas)%n", bases, cacas, comAcessorio, noMacaco, pecas, bloqueios, comPertences, malas);
-		assertTrue(cacas == 0 || comAcessorio > 0, "algum caça em manutenção");
+		// ⛑ 30/10/2026 (a 2ª revisão do integrador: "um zero na medida é defeito"): o mínimo de cada linha nas bases da amostra
+		assertTrue(cacas > 0 && comAcessorio > 0, "algum caça em manutenção");
+		assertTrue(noMacaco > 0, "algum caça no macaco tripé");
+		assertTrue(pecas > 0, "alguma peça no hangar do caça");
+		assertTrue(comPertences > 0 && malas > 0, "algum bloqueio com os pertences largados");
 		assertTrue(comPertences <= Math.max(2, bloqueios * 0.45), "os pertences são raros");
 	}
 
@@ -385,6 +397,7 @@ class Frente2CTest {
 		}
 		System.out.printf("[medida] das %d malas, %d viram uma das novas; das %d chapas, %d viram o carrinho de bordo%n", 4000 - 1334, novas, 1334, carrinhos);
 		assertTrue(novas > 800 && novas < 1700, "metade das malas, menos a de hoje sorteada (20%)");
+		assertTrue(carrinhos > 0, "algum carrinho de bordo (a 2ª revisão do integrador: o mínimo de cada linha)");
 	}
 
 	@Test
@@ -539,5 +552,54 @@ class Frente2CTest {
 		System.out.printf("[medida] o resgate no chão que a obra faz: %d veículos (%d peças), no chão da conta e na meia laje; %d sem a célula da"
 				+ " coluna do meio (todos peças baixas na meia laje: o bloco do meio vai na célula de cima)%n", veiculos, pecas, semCelulaNaLaje);
 		assertTrue(semCelulaNaLaje > 0, "a meia laje tira a célula do meio das peças baixas (o caso do jogo; sem ele o teste não prova nada)");
+	}
+
+	@Test
+	void osMiudosDoResgateCaemNumaCelulaQueOMundoAceita() {
+		// ⛑ 30/10/2026 (a 2ª revisão do integrador): o desencarcerador do resgate da rodovia nunca nascia no jogo. O mundo só põe o miúdo na célula
+		// de cima de um topo INTEIRO (Estacionar.porMiudos2C: a face de cima do bloco de baixo firme, nada flutua); a pista que sobe em MEIA LAJE
+		// tem o topo em y + 0,5 (Frota.apoio: o degrau), e o miúdo planejado em cima dela some. Aqui, cada miúdo planejado de cada cena (o
+		// desencarcerador e os cones) cai numa coluna de apoio inteiro, na célula logo acima dele (o y do miúdo é o topo), e toda cena tem o
+		// desencarcerador
+		Set<Long> vistos = new HashSet<>();
+		int cenas = 0;
+		int miudos = 0;
+		int comDesencarcerador = 0;
+		int colunasEmMeiaLaje = 0;
+		for (long sal : new long[] {11, 22}) {
+			Rodovias r = ComposicoesTest.mundo(sal);
+			for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+				for (Trecho t : r.trechosPerto(m.x() - 3000, m.z() - 3000, m.x() + 3000, m.z() + 3000)) {
+					if (t.rua() || t.ferrovia() || !vistos.add(t.semente())) {
+						continue;
+					}
+					for (Resgates.Cena cena : Resgates.daRodovia(r, t)) {
+						cenas++;
+						Carro carro = cena.veiculos().get(0);
+						// o caso do jogo existe na amostra: as colunas em volta do carro com o topo de meio bloco
+						for (int dx = -4; dx <= 4; dx++) {
+							for (int dz = -4; dz <= 4; dz++) {
+								double a = Frota.apoio(t, r.greide(), (int) Math.floor(carro.x()) + dx, (int) Math.floor(carro.z()) + dz, true);
+								colunasEmMeiaLaje += !Double.isNaN(a) && Math.abs(a - Math.rint(a)) > 1e-6 ? 1 : 0;
+							}
+						}
+						boolean des = false;
+						for (Miudos2C.Miudo mi : cena.miudos()) {
+							miudos++;
+							des |= mi.coisa() == Miudos2C.Coisa.DESENCARCERADOR;
+							double a = Frota.apoio(t, r.greide(), mi.x(), mi.z(), true);
+							assertFalse(Double.isNaN(a), mi + ": numa coluna que não apoia nada (fora da estrada)");
+							assertEquals(a, mi.y(), 1e-6, mi + ": não está em cima de um topo inteiro (o topo da coluna é " + a + ": o mundo não o põe)");
+						}
+						comDesencarcerador += des ? 1 : 0;
+					}
+				}
+			}
+		}
+		System.out.printf("[medida] os miúdos do resgate no chão que a obra faz: %d cenas, %d miúdos, todos em cima de um topo inteiro; o"
+				+ " desencarcerador em %d; %d colunas de meia laje em volta dos carros (o caso do jogo)%n", cenas, miudos, comDesencarcerador,
+				colunasEmMeiaLaje);
+		assertTrue(colunasEmMeiaLaje > 0, "a amostra tem a meia laje em volta de algum carro (sem ela o teste não prova nada)");
+		assertEquals(cenas, comDesencarcerador, "toda cena do resgate tem o desencarcerador");
 	}
 }

@@ -414,10 +414,11 @@ do hangar), o berço vazio em 25% deles; e troca, na mesma célula, metade das m
 retorcidas pelo CARRINHO DE BORDO (as chapas só saem em volta do partido e do destroçado). A câmera: o `/dd veiculos2c ir gerador|rebocador|
 esteira|barra|cena_atendimento|motor_no_berco|malas_novas|carrinho_de_bordo` ([[05-ferramentas-de-teste]]).
 
-**Medido** (o `Frente2CTest.oAtendimentoDeSoloNosAeroportos`, no mundo 11, 30/10/2026): em 8 aeroportos (45 posições), 11 geradores (os das
-posições e os soltos), 7 rebocadores (todos ao lado do avião: nenhum engatado na amostra, a frente do nariz não tem lugar), 8 esteiras (6
-erguidas na porta do porão), 6 barras soltas, a cena em 1 aeroporto (4 miúdos: os cones e as malas) e 7 motores no berço nos hangares; nenhum
-veículo novo encosta num de hoje do pátio, todos com a coluna do meio. As malas novas e o carrinho de bordo dos destroços: [[09-os-carros]].
+**Medido** (o `Frente2CTest.oAtendimentoDeSoloNosAeroportos`, nos 24 aeroportos do mundo 11, 30/10/2026; desde a 2ª revisão do integrador,
+a amostra inteira e o mínimo de cada linha, "um zero na medida é defeito"): 120 posições, 33 geradores (os das posições e os soltos), 10
+rebocadores (2 engatados pela barra na roda do nariz: só onde a frente do nariz tem lugar), 23 esteiras (16 erguidas na porta do porão), 10
+barras soltas, a cena em 4 aeroportos (19 miúdos: os cones e as malas) e 17 motores no berço nos hangares; nenhum veículo novo encosta num de
+hoje do pátio, todos com a coluna do meio. As malas novas e o carrinho de bordo dos destroços: [[09-os-carros]].
 
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um

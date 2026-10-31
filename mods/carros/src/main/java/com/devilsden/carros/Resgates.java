@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -148,28 +149,75 @@ public final class Resgates {
 			}
 			porSeCabe(Frota.assentarNaPista(caminhao, t, rodovias.greide(), rodovias.desgaste()), veiculos, outros);
 		}
-		// os miúdos: o desencarcerador do lado esquerdo do carro (o motorista), os cones em volta
+		// os miúdos: o desencarcerador do lado esquerdo do carro (o motorista), os cones em volta. ⛑ 30/10/2026 (a 2ª revisão do integrador: o
+		// desencarcerador do resgate nunca nascia no jogo): cada um só numa coluna que o mundo aceita, a de topo INTEIRO (chaoInteiro: a pista
+		// que sobe em meia laje tem o topo em y + 0,5, e o miúdo não flutua nela; o acostamento e o chão de fora são de bloco inteiro), na célula
+		// de cima dele; o desencarcerador no primeiro dos lugares em volta do carro que serve, o cone um pouco mais longe se o dele não serve
 		List<Miudos2C.Miudo> miudos = new ArrayList<>();
-		int y = (int) Math.floor(c.chao() + 0.01);
-		// ⛑ 30/10/2026 (o diagnóstico da cena no mundo da semente 20261003): a porta caída do lado esquerdo tomava a célula do desencarcerador, e o
-		// filtro de baixo o tirava; agora ele fica no primeiro de quatro lugares em volta do carro sem veículo nenhum em cima
-		for (double[] la : new double[][] {{-1.8, 0.8}, {-1.8, -1.0}, {-2.6, 0}, {1.6, 1.2}}) {
-			Miudos2C.Miudo d = new Miudos2C.Miudo((int) Math.floor(c.x() + dx * la[0] + fx * la[1]), y, (int) Math.floor(c.z() + dz * la[0] + fz * la[1]),
-					Miudos2C.Coisa.DESENCARCERADOR, forma, cor, rumoDoBloco(c.rumo() + 90));
+		Greide greide = rodovias.greide();
+		double[][] lugares = {{-1.8, 0.8}, {-1.8, -1.0}, {-2.6, 0}, {1.6, 1.2}, {2.4, 0.4}, {2.4, -1.2}, {-3.2, 1.0}, {3.2, 0}, {-3.6, -1.4}, {3.8, 1.6}};
+		for (double[] la : lugares) {
+			int bx = (int) Math.floor(c.x() + dx * la[0] + fx * la[1]);
+			int bz = (int) Math.floor(c.z() + dz * la[0] + fz * la[1]);
+			Integer y = chaoInteiro(t, greide, bx, bz);
+			if (y == null) {
+				continue;
+			}
+			Miudos2C.Miudo d = new Miudos2C.Miudo(bx, y, bz, Miudos2C.Coisa.DESENCARCERADOR, forma, cor, rumoDoBloco(c.rumo() + 90));
 			if (!emAlgum(d, veiculos) && !emAlgum(d, frota)) {
 				miudos.add(d);
 				break;
 			}
 		}
+		if (miudos.isEmpty()) {
+			// nenhum dos lugares serve (a meia laje em volta toda): a coluna de topo inteiro mais perto do lado do motorista, a até 6 blocos dele
+			int cx = (int) Math.floor(c.x() - dx * 1.8);
+			int cz = (int) Math.floor(c.z() - dz * 1.8);
+			Miudos2C.Miudo melhor = null;
+			int menor = Integer.MAX_VALUE;
+			for (int ox = -6; ox <= 6; ox++) {
+				for (int oz = -6; oz <= 6; oz++) {
+					Integer y = ox * ox + oz * oz < menor ? chaoInteiro(t, greide, cx + ox, cz + oz) : null;
+					if (y == null) {
+						continue;
+					}
+					Miudos2C.Miudo d = new Miudos2C.Miudo(cx + ox, y, cz + oz, Miudos2C.Coisa.DESENCARCERADOR, forma, cor, rumoDoBloco(c.rumo() + 90));
+					if (!emAlgum(d, veiculos) && !emAlgum(d, frota)) {
+						melhor = d;
+						menor = ox * ox + oz * oz;
+					}
+				}
+			}
+			if (melhor != null) {
+				miudos.add(melhor);
+			}
+		}
 		for (int k = 0; k < cones; k++) {
 			double ang = Math.toRadians(c.rumo() + 30 + k * (300.0 / cones));
-			double dist = 3.5 + (k % 2) * 0.8;
-			int x = (int) Math.floor(c.x() - Math.sin(ang) * dist);
-			int z = (int) Math.floor(c.z() + Math.cos(ang) * dist);
-			miudos.add(new Miudos2C.Miudo(x, y, z, Miudos2C.Coisa.CONE, 0, 0, 0));
+			for (double dist : new double[] {3.5 + (k % 2) * 0.8, 4.6 + (k % 2) * 0.8}) {
+				int x = (int) Math.floor(c.x() - Math.sin(ang) * dist);
+				int z = (int) Math.floor(c.z() + Math.cos(ang) * dist);
+				Integer y = chaoInteiro(t, greide, x, z);
+				if (y != null) {
+					miudos.add(new Miudos2C.Miudo(x, y, z, Miudos2C.Coisa.CONE, 0, 0, 0));
+					break;
+				}
+			}
 		}
 		miudos.removeIf(m -> emAlgum(m, veiculos) || emAlgum(m, frota));
 		return new Cena(c.semente(), List.copyOf(veiculos), List.copyOf(miudos));
+	}
+
+	/**
+	 * A altura do miúdo na coluna (bx, bz) da rodovia: a célula de cima do topo, se o topo do que apoia ali é INTEIRO (Frota.apoio: a pista, o
+	 * acostamento, o barranco); null na meia laje (o topo em y + 0,5: o miúdo flutuaria, o mundo não o põe) e onde nada apoia.
+	 */
+	static Integer chaoInteiro(Trecho t, Greide greide, int bx, int bz) {
+		double a = Frota.apoio(t, greide, bx, bz, true);
+		if (Double.isNaN(a) || Math.abs(a - Math.rint(a)) > 1e-6) {
+			return null;
+		}
+		return (int) Math.rint(a);
 	}
 
 	/** O rumo do bloco (0 norte a 3 oeste) mais perto do rumo do jogo (0 sul, 90 oeste, 180 norte, 270 leste). */

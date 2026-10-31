@@ -1363,7 +1363,12 @@ No mundo 11 (`ComposicoesTest.mundo`; as bases também no 22), com os lugares da
 - **o hospital:** 97 hospitais, a ambulância na frente de 36: a de caixa em 10 (28%), debaixo da marquise em 5 (14%: a laje e os pilares de
   pé, a van no desenho), o socorro em 2 (6%).
 - **o resgate na rodovia:** 9 cenas em 1.847 km de rodovia, λ = 0,049 por caminhada de 10 km (o teto do teste, 0,2); 4 com o caminhão ou a
-  ambulância de caixa atrás; 42 miúdos (o desencarcerador, que agora procura um de quatro lugares em volta do carro sem veículo em cima, e os cones); nenhum veículo da cena encosta num carro da rodovia.
+  ambulância de caixa atrás; 36 miúdos (o desencarcerador e os cones); nenhum veículo da cena encosta num carro da rodovia.
+- **os miúdos do resgate no chão que a obra faz** (`osMiudosDoResgateCaemNumaCelulaQueOMundoAceita`, a 2ª revisão do integrador): nos mundos 11
+  e 22, 20 cenas e 82 miúdos, todos na célula de cima de um topo INTEIRO (`Resgates.chaoInteiro`, pelo `Frota.apoio`: a pista em meia laje tem
+  o topo em y + 0,5, e o miúdo não nasce nela), o desencarcerador em todas (nos lugares em volta do carro, ou na coluna de topo inteiro mais
+  perto do lado do motorista); 477 colunas de meia laje em volta dos carros (o caso do jogo). Antes do conserto, o teste falhava: um
+  desencarcerador planejado em cima de um topo de 65,5.
 - **o aeroporto e as bases:** [[12-os-aeroportos]] e [[16-as-bases-militares]].
 - **as malas novas:** das 2.666 malas da amostra de 4.000 miúdos dos destroços, 1.035 viram uma das novas (39%: a metade, menos a de hoje
   sorteada); das 1.334 chapas, 137 viram o carrinho de bordo (10%); na mesma célula; na regra de antes, a de hoje.
@@ -1395,8 +1400,9 @@ O que as rodadas ensinaram:
 - dentro da baia e do hangar, só o espectador com a visão noturna mostra; o presídio esconde o camburão atrás do muro (de cima, sim);
 - o y da conta não é o do chão do jogo fora da pista: os miúdos da 2C procuram o chão a até 2 dele (os pertences na encosta: de 3 para 8
   malas no chão), o teto do resgate foi para a frente do carro, na faixa (no acostamento, ele sumia), e a câmera dos miúdos fica mais alta;
-- ⚠ o miúdo da 2C não nasce na MEIA LAJE da pista (a regra de todos os miúdos, a de hoje também: a face de cima do bloco de baixo firme,
-  nada flutua): o desencarcerador do resgate, quando cai na pista que sobe, some (a 9ª rodada); o do carro de treino aparece;
+- ⛑ o miúdo não nasce na MEIA LAJE da pista (a regra de todos os miúdos, a de hoje também: a face de cima do bloco de baixo firme, nada
+  flutua): o desencarcerador do resgate sumia (a 9ª rodada); desde a 2ª revisão do integrador, a cena só planeja o miúdo numa coluna de topo
+  inteiro (`Resgates.chaoInteiro`), e a 13ª rodada (`d3-2c-m`) o mostra em três cenas;
 - ⛑ o teto e as portas do RESGATE NA RODOVIA não nasciam no jogo (a 1ª e a 6ª rodada; o save `teste_d3_2c_f` sem nenhum bloco carro na
   frente do carro cortado). A CAUSA: a pista do jogo sobe em MEIA LAJE (o asfalto de baixo em y, a laje até y + 0,5); a peça baixa
   assentada nela (o teto de 4 px, a porta deitada) vai de y + 0,5 a y + 0,75 e não chega à metade de célula nenhuma (`Pegada.varrer`: a
