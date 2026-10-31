@@ -778,6 +778,14 @@ public final class InterioresDoAeroporto {
 	 * móveis gastos pelo tempo.
 	 */
 	static void parteTres2A(Predio p, Interiores.Sala s, Interiores.Cena cena) {
+		// a sala de controle da torre (a lista: a central de rádio também na sala de controle; 30% delas)
+		if (RegraDa2A.ativa() && p.tipo() == Predio.Tipo.TORRE_DE_CONTROLE && s.ambiente == Ambiente.ESCRITORIO_DA_INDUSTRIA && s.c.tamanho() >= 8) {
+			Interiores.Arranjo q = new Interiores.Arranjo(s.a, sorteio2A(p.semente(), s.c, CHAVE_DO_TERMINAL));
+			if (q.r.nextDouble() < 0.3) {
+				InterioresDaEmergencia.central(q, false);
+			}
+			return;
+		}
 		if (!RegraDa2A.ativa() || Ambiente.doTipo(p.tipo()) != Ambiente.SAGUAO || s.ambiente == Ambiente.NENHUM) {
 			return;
 		}

@@ -52,7 +52,7 @@ public final class InterioresDaEmergencia {
 	/** Os ambientes de cada peça da emergência (a complementaridade: o Frente2ATest reprova a peça fora da lista dela). */
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.ofEntries(
 			Map.entry(Mobilia.MESA_DE_INTERROGATORIO, EnumSet.of(Ambiente.INTERROGATORIO, Ambiente.DELEGACIA)),
-			Map.entry(Mobilia.CENTRAL_DE_RADIO, EnumSet.of(Ambiente.DELEGACIA, Ambiente.PLANTAO)),
+			Map.entry(Mobilia.CENTRAL_DE_RADIO, EnumSet.of(Ambiente.DELEGACIA, Ambiente.PLANTAO, Ambiente.ESCRITORIO_DA_INDUSTRIA)),
 			Map.entry(Mobilia.QUADRO_DE_INVESTIGACAO, EnumSet.of(Ambiente.DELEGACIA, Ambiente.PLANTAO)),
 			Map.entry(Mobilia.RISCOS_NA_PAREDE, EnumSet.of(Ambiente.CELA, Ambiente.QUARTO)),
 			Map.entry(Mobilia.EPI_DE_PRONTIDAO, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
@@ -125,7 +125,8 @@ public final class InterioresDaEmergencia {
 		int andarDeCima = 1 + Predio.ALTURA_DO_ANDAR;
 		switch (p.tipo()) {
 			case DELEGACIA -> {
-				// as salas de cima de uma porta só (o hall da escada tem mais): a menor é o interrogatório, as outras, os investigadores
+				// as salas de cima de uma porta só (o hall da escada tem mais): a menor em que a mesa chumbada cabe no meio (9 células ou mais,
+				// uma longe da parede) é o interrogatório, as outras, os investigadores
 				List<Integer> salas = new ArrayList<>();
 				for (int k = 0; k < comodos.size(); k++) {
 					Comodo c = comodos.get(k);
@@ -134,9 +135,15 @@ public final class InterioresDaEmergencia {
 					}
 				}
 				salas.sort(Comparator.comparingInt((Integer k) -> comodos.get(k).tamanho()).thenComparingInt(k -> k));
-				for (int j = 0; j < salas.size(); j++) {
-					int k = salas.get(j);
-					a[k] = j == 0 ? Ambiente.INTERROGATORIO : Ambiente.DELEGACIA;
+				int interrogatorio = -1;
+				for (int k : salas) {
+					if (comodos.get(k).tamanho() >= 9 && temMeio(comodos.get(k))) {
+						interrogatorio = k;
+						break;
+					}
+				}
+				for (int k : salas) {
+					a[k] = k == interrogatorio ? Ambiente.INTERROGATORIO : Ambiente.DELEGACIA;
 					refazer[k] = true;
 				}
 			}
@@ -500,7 +507,7 @@ public final class InterioresDaEmergencia {
 			return;
 		}
 		Mobilia cadeira = a.r.nextDouble() < 0.6 ? Mobilia.CADEIRA_DE_MADEIRA : Mobilia.CADEIRA_FIXA;
-		if (a.ilha(Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
+		if (mesaNoMeio(a, Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
 			for (int i : a.c.celulas) {
 				if (a.ocupa[i] != Mobilia.MESA_DE_INTERROGATORIO) {
 					continue;
@@ -521,6 +528,49 @@ public final class InterioresDaEmergencia {
 		for (int k = 1 + n / 12; k > 0; k--) {
 			a.solto(Mobilia.PAPELADA);
 		}
+	}
+
+	/** Tem uma célula longe da parede (a mesa chumbada cabe no meio, com uma cadeira de cada lado). */
+	static boolean temMeio(Comodo c) {
+		for (int i : c.celulas) {
+			if (c.paredes[i] == 0) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A MESA NO MEIO, certa (a ilha do Arranjo tenta 10 células ao acaso e erra na sala de 3 por 3): cada célula longe da parede, a partir
+	 * de uma sorteada, em cada rumo, a partir de um sorteado; a cadeira na frente, virada para a mesa.
+	 */
+	static boolean mesaNoMeio(Interiores.Arranjo a, Mobilia mesa, Mobilia cadeira) {
+		List<Integer> meio = new ArrayList<>();
+		for (int i : a.c.celulas) {
+			if (a.c.paredes[i] == 0) {
+				meio.add(i);
+			}
+		}
+		if (meio.isEmpty()) {
+			return false;
+		}
+		int k0 = a.r.nextInt(meio.size());
+		int f0 = a.r.nextInt(4);
+		for (int k = 0; k < meio.size(); k++) {
+			int i = meio.get((k0 + k) % meio.size());
+			int x = i % a.w;
+			int z = i / a.w;
+			for (int j = 0; j < 4; j++) {
+				int f = (f0 + j) & 3;
+				int cx = x + Comodos.DX[f];
+				int cz = z + Comodos.DZ[f];
+				if (a.livre(cx, cz) && a.por(x, z, mesa, f)) {
+					a.por(cx, cz, cadeira, (f + 2) & 3);
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/** A variante da mesa chumbada: só a argola 30%, as algemas abertas 30%, a pasta e o copinho 30%, as algemas e a pasta 10%. */

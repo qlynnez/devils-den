@@ -141,7 +141,8 @@ def materiais(t):
         """Os RISCOS arranhados no reboco (o vazado em volta): os grupos de 4 traços com o 5º atravessado; risco não é letra nem número."""
         def gerar(nome, gasto):
             m = vazia()
-            cor = (40, 38, 36) if tipo == "carvao" else (214, 210, 200)
+            # o arranhado fundo no reboco claro: o sulco escuro de sujeira (o claro de antes sumia na parede cinza); o apagado, mais fraco
+            cor = {"carvao": (30, 28, 26), "apagados": (112, 106, 98)}.get(tipo, (72, 66, 60))
             grupos = {"poucos": [(2, 2), (2, 8)], "cheia": [(y, x) for y in (1, 6, 11) for x in (1, 6, 11)],
                       "x": [(3, 2), (3, 8), (9, 2), (9, 8)], "carvao": [(2, 3), (2, 9), (8, 3)], "apagados": [(2, 2), (2, 8), (8, 2), (8, 8)],
                       "desenho": [(10, 2), (10, 8)], "altura": []}[tipo]

@@ -38,18 +38,27 @@ import net.minecraft.world.level.block.state.BlockState;
  * A câmera e a contagem da frente 2A da decoração parte 3 (a onda 2, 31/10/2026: a emergência e o aeroporto por dentro):
  * <pre>
  * /dd publicos2a ir COISA INDICE VISTA DIST ALT
+ * /dd publicos2a origem X Z       (a origem fixa das buscas do "ir"; sem ela, a posição do jogador)
  * /dd publicos2a contar RAIO
  * /dd publicos2a vitrine          (e /dd publicos2a vitrine ver N: a câmera de frente para a fileira N)
  * </pre>
  * O "ir" acha as coisas da 2A (COISAS: os cômodos novos, as peças e as variantes que valem mostrar, a cena) a até as buscas de cada uma, da
- * mais perto para a mais longe, e põe a câmera como o /dd coleta ir (IrNaColeta.voar); dentro do prédio a câmera do voar fica longe: o roteiro
- * a põe pelo tp, no ponto que o log deu. O terminal só pelos aeroportos (IrNaDecoracao.terminais: a até 32.000, o conserto da onda 1); o
+ * mais perto para a mais longe; dentro do prédio, a câmera de perto, no cômodo (fora dele, a do /dd coleta ir: IrNaColeta.voar). A 1ª rodada
+ * (31/10/2026) buscava a partir da câmera, que andava de busca em busca: a 2ª fixa a origem (o "origem", a metrópole das rodadas), e cada
+ * busca acha a mesma coisa que o Publicos2ANasBuscasTest mede. O terminal só pelos aeroportos (IrNaDecoracao.terminais: a até 32.000, o conserto da onda 1); o
  * presídio pelo índice dos presídios (a até 64.000); a delegacia, o quartel e a casa pelas plantas da caixa, a até 16.000 (a lição da 2S: a
  * caixa de 32.000 das plantas trava o servidor). Conta pura (o Publicos2ANasBuscasTest a mede na semente 20261003).
  */
 final class IrNosPublicos2A {
-	/** Um alvo: o lugar (o y do bloco do móvel, ou o do chão do cômodo), o rumo da câmera (graus, o do jogo) e o texto do log. */
-	record Alvo(double x, double y, double z, float rumo, String texto) {
+	/**
+	 * Um alvo: o lugar (o y do bloco do móvel, ou o do chão do cômodo), o rumo da câmera (graus, o do jogo), o texto do log e, dentro do
+	 * prédio, a CÂMERA DE PERTO ({x, y dos pés, z, yaw, pitch}: a até 3 células do móvel, dentro do cômodo, numa célula sem móvel, de 3/4 quando
+	 * dá, olhando para ele na altura dele; no cômodo, a célula mais longe do meio olhando para ele), ou null (a câmera do voar).
+	 */
+	record Alvo(double x, double y, double z, float rumo, String texto, double[] camera) {
+		Alvo(double x, double y, double z, float rumo, String texto) {
+			this(x, y, z, rumo, texto, null);
+		}
 	}
 
 	/** Onde a coisa mora: o terminal, o presídio ou a cidade (a delegacia, o quartel, a casa). */
@@ -60,6 +69,9 @@ final class IrNosPublicos2A {
 	/** Uma coisa da 2A: onde mora, os tipos de prédio, o móvel (o predicado) ou o cômodo (o ambiente final). */
 	record Coisa(Onde onde, Predicate<Predio> tipo, Predicate<Interiores.Movel> peca, Ambiente comodo, boolean deCima, boolean aCeuAberto) {
 	}
+
+	/** A origem fixa das buscas do "ir" ({x, z}: o /dd publicos2a origem); null, a posição do jogador. */
+	private static int[] deOnde;
 
 	static final int[] BUSCAS_DO_TERMINAL = {4000, 12000, 24000, 32000};
 	static final int[] BUSCAS_DO_PRESIDIO = {4000, 16000, 32000, 64000};
@@ -215,19 +227,20 @@ final class IrNosPublicos2A {
 			Volume v = precisaDosComodos ? r.volume(p, planta.explosoes()) : null;
 			List<Comodos.Comodo> comodos = precisaDosComodos ? Interiores.comodos(p, v) : List.of();
 			if (c.peca() != null) {
+				List<Comodos.Comodo> todos = comodos.isEmpty() ? Interiores.comodos(p, r.volume(p, planta.explosoes())) : comodos;
 				for (Interiores.Movel m : mob.moveis()) {
 					if (!c.peca().test(m)) {
 						continue;
 					}
-					if (c.aCeuAberto() && !emCeuAberto(p, comodos, m)) {
+					if (c.aCeuAberto() && !emCeuAberto(p, todos, m)) {
 						continue;
 					}
-					if (c.comodo() != null && !noAmbiente(p, comodos, mob, m, c.comodo())) {
+					if (c.comodo() != null && !noAmbiente(p, todos, mob, m, c.comodo())) {
 						continue;
 					}
 					double acima = m.mobilia().naParede() ? 1 : 0;
 					l.add(new Alvo(m.x() + 0.5, m.y() + acima, m.z() + 0.5, graus(m.rumo()), String.format(Locale.ROOT, "%s (%s, v%d) no %s em (%d, %d, %d)", coisa,
-							m.estado().name().toLowerCase(Locale.ROOT), m.variante(), nome, m.x(), (int) (m.y() + acima), m.z())));
+							m.estado().name().toLowerCase(Locale.ROOT), m.variante(), nome, m.x(), (int) (m.y() + acima), m.z()), deperto(p, todos, mob, m)));
 				}
 				continue;
 			}
@@ -247,11 +260,116 @@ final class IrNosPublicos2A {
 				double mx = p.x0() + sx / cm.tamanho();
 				double mz = p.z0() + sz / cm.tamanho();
 				l.add(new Alvo(mx, p.piso() + cm.y, mz, 0f, String.format(Locale.ROOT, "%s (%d células) no %s em (%.0f, %d, %.0f)", coisa, cm.tamanho(), nome, mx,
-						p.piso() + cm.y, mz)));
+						p.piso() + cm.y, mz), noComodo(p, cm, mob, mx, mz, coisa.equals("saguao_sem_teto"))));
 			}
 		}
 		l.sort(Comparator.comparingDouble(a -> Math.hypot(a.x() - px, a.z() - pz)));
 		return l;
+	}
+
+	/** As células do chão ocupadas por móveis que fecham o caminho (e pelos emprestados do chão), no andar 'y' (o do piso do cômodo). */
+	private static java.util.Set<Long> ocupadas(Interiores.Mobiliado mob, int y) {
+		java.util.Set<Long> s = new java.util.HashSet<>();
+		for (Interiores.Movel m : mob.moveis()) {
+			if (m.y() == y && !m.mobilia().naParede() && !(m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) && !m.mobilia().passavel()) {
+				s.add(BlockPos.asLong(m.x(), y, m.z()));
+			}
+		}
+		for (Interiores.Emprestado e : mob.emprestados()) {
+			if (e.y() == y && e.acima() == 0) {
+				s.add(BlockPos.asLong(e.x(), y, e.z()));
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * A CÂMERA DE PERTO de um móvel (o molde do "de perto" do /dd decoracao ir): no cômodo do chão dele (o pendurado e o da parede no alto: o
+	 * cômodo da coluna, logo abaixo), a até 3 células na frente dele (ou de um lado, ou de trás), numa célula sem móvel; de 3/4 (uma célula de
+	 * lado) quando dá; olhando para ele, na altura dele. Null fora de um cômodo.
+	 */
+	static double[] deperto(Predio p, List<Comodos.Comodo> comodos, Interiores.Mobiliado mob, Interiores.Movel m) {
+		int ix = m.x() - p.x0();
+		int iz = m.z() - p.z0();
+		Comodos.Comodo c = null;
+		for (Comodos.Comodo k : comodos) {
+			int piso = p.piso() + k.y;
+			if (k.contem(ix, iz) && piso <= m.y() && (c == null || k.y > c.y)) {
+				c = k;
+			}
+		}
+		if (c == null) {
+			return null;
+		}
+		int y = p.piso() + c.y;
+		java.util.Set<Long> ocup = ocupadas(mob, y);
+		int melhorD = 0;
+		int melhorR = m.rumo() & 3;
+		for (int r : new int[] {m.rumo() & 3, (m.rumo() + 1) & 3, (m.rumo() + 3) & 3, (m.rumo() + 2) & 3}) {
+			int d = 0;
+			for (int k = 1; k <= 3 && c.contem(ix + k * Comodos.DX[r], iz + k * Comodos.DZ[r]); k++) {
+				d = k;
+			}
+			while (d > 0 && ocup.contains(BlockPos.asLong(m.x() + d * Comodos.DX[r], y, m.z() + d * Comodos.DZ[r]))) {
+				d--;
+			}
+			if (d > melhorD) {
+				melhorD = d;
+				melhorR = r;
+			}
+			if (d >= 2) {
+				break;
+			}
+		}
+		if (melhorD == 0) {
+			return null;
+		}
+		int cx = ix + melhorD * Comodos.DX[melhorR];
+		int cz = iz + melhorD * Comodos.DZ[melhorR];
+		// de 3/4: uma célula de lado, se é do cômodo e está livre
+		for (int lado : new int[] {(melhorR + 1) & 3, (melhorR + 3) & 3}) {
+			int lx = cx + Comodos.DX[lado];
+			int lz = cz + Comodos.DZ[lado];
+			if (melhorD >= 2 && c.contem(lx, lz) && !ocup.contains(BlockPos.asLong(p.x0() + lx, y, p.z0() + lz))) {
+				cx = lx;
+				cz = lz;
+				break;
+			}
+		}
+		double camX = p.x0() + cx + 0.5;
+		double camZ = p.z0() + cz + 0.5;
+		boolean noAlto = m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO;
+		double alvoY = m.y() + (m.mobilia().naParede() ? 1.5 : noAlto ? 0.5 : 0.45);
+		double dist = Math.hypot(m.x() + 0.5 - camX, m.z() + 0.5 - camZ);
+		float yaw = (float) Math.toDegrees(Math.atan2(-(m.x() + 0.5 - camX), m.z() + 0.5 - camZ));
+		// o pendurado: a câmera sobe até o olho ficar 1,5 abaixo dele (do chão, o monitor do saguão de pé-direito duplo saía visto por baixo)
+		double pes = noAlto ? Math.max(y + 0.1, alvoY - 1.5 - 1.62) : y + 0.1;
+		float pitch = (float) Math.toDegrees(Math.atan2(pes + 1.62 - alvoY, Math.max(0.5, dist)));
+		return new double[] {camX, pes, camZ, yaw, pitch};
+	}
+
+	/** A câmera no cômodo: a célula livre mais longe do meio, olhando para ele (o saguão a céu aberto, do alto: 7 acima, de cima). */
+	static double[] noComodo(Predio p, Comodos.Comodo c, Interiores.Mobiliado mob, double mx, double mz, boolean doAlto) {
+		int y = p.piso() + c.y;
+		java.util.Set<Long> ocup = ocupadas(mob, y);
+		int melhor = -1;
+		double longe = -1;
+		for (int i : c.celulas) {
+			int x = p.x0() + i % c.largura;
+			int z = p.z0() + i / c.largura;
+			double d = Math.hypot(x + 0.5 - mx, z + 0.5 - mz);
+			if (!ocup.contains(BlockPos.asLong(x, y, z)) && !c.reservada[i] && d > longe) {
+				longe = d;
+				melhor = i;
+			}
+		}
+		if (melhor < 0) {
+			return null;
+		}
+		double cx = p.x0() + melhor % c.largura + 0.5;
+		double cz = p.z0() + melhor / c.largura + 0.5;
+		float yaw = (float) Math.toDegrees(Math.atan2(-(mx - cx), mz - cz));
+		return new double[] {cx, y + (doAlto ? 7 : 0.1), cz, yaw, doAlto ? 35 : 12};
 	}
 
 	/** O móvel está num pedaço do saguão a céu aberto? */
@@ -281,9 +399,12 @@ final class IrNosPublicos2A {
 			ir = ir.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa))));
 		}
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("publicos2a").then(ir)
+				.then(Commands.literal("origem").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
+						.executes(IrNosPublicos2A::origem))))
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(16, 8000)).executes(IrNosPublicos2A::contar)))
 				.then(Commands.literal("vitrine").executes(IrNosPublicos2A::vitrine).then(Commands.literal("ver")
-						.then(Commands.argument("fileira", IntegerArgumentType.integer(0, DA_VITRINE.length - 1)).executes(IrNosPublicos2A::ver))))));
+						.then(Commands.argument("fileira", IntegerArgumentType.integer(0, DA_VITRINE.length - 1)).executes(IrNosPublicos2A::ver)
+								.then(Commands.argument("parte", IntegerArgumentType.integer(0, 3)).executes(IrNosPublicos2A::ver)))))));
 	}
 
 	/** Os alvos da primeira busca que tem o INDICE-ésimo, ou os da última (o "ir" e o Publicos2ANasBuscasTest). */
@@ -302,7 +423,9 @@ final class IrNosPublicos2A {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		Rodovias r = Rodovias.de(jogador.serverLevel());
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
-		List<Alvo> l = nasBuscas(r, coisa, jogador.getBlockX(), jogador.getBlockZ(), indice);
+		int px = deOnde != null ? deOnde[0] : jogador.getBlockX();
+		int pz = deOnde != null ? deOnde[1] : jogador.getBlockZ();
+		List<Alvo> l = nasBuscas(r, coisa, px, pz, indice);
 		if (indice >= l.size()) {
 			int[] b = buscas(coisa);
 			String falha = "[dd] só há " + l.size() + " (" + coisa + ") a até " + b[b.length - 1] + " blocos";
@@ -311,7 +434,28 @@ final class IrNosPublicos2A {
 			return 0;
 		}
 		Alvo a = l.get(indice);
+		if (a.camera() != null) {
+			// dentro do prédio: a câmera de perto, no cômodo (o voar ficava longe, do lado de fora da parede)
+			double[] cam = a.camera();
+			jogador.getAbilities().flying = true;
+			jogador.onUpdateAbilities();
+			jogador.teleportTo(jogador.serverLevel(), cam[0], cam[1], cam[2], (float) cam[3], (float) cam[4]);
+			String texto = String.format(Locale.ROOT, "[dd] publicos2a %s %d: %s; a câmera em (%.1f, %.1f, %.1f) yaw %.0f pitch %.0f", coisa, indice, a.texto(),
+					cam[0], cam[1], cam[2], cam[3], cam[4]);
+			DevilsDenDev.LOGGER.info(texto);
+			ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+			return 1;
+		}
 		return IrNaColeta.voar(ctx, jogador, new double[] {a.x(), a.y(), a.z()}, a.rumo(), a.texto(), "publicos2a " + coisa + " " + indice);
+	}
+
+	/** A origem fixa das buscas do "ir" (a 2ª rodada: a metrópole das rodadas; as buscas não andam com a câmera). */
+	private static int origem(CommandContext<CommandSourceStack> ctx) {
+		deOnde = new int[] {IntegerArgumentType.getInteger(ctx, "x"), IntegerArgumentType.getInteger(ctx, "z")};
+		String texto = String.format(Locale.ROOT, "[dd] publicos2a origem das buscas: (%d, %d)", deOnde[0], deOnde[1]);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {
@@ -408,7 +552,11 @@ final class IrNosPublicos2A {
 		return 1;
 	}
 
-	/** A câmera de frente para a fileira N da última vitrine: a 6 blocos, o olho 2 acima do tablado, centrada nas colunas dela. */
+	/**
+	 * A câmera de frente para a fileira N da última vitrine, DE PERTO (a 1ª rodada, 31/10/2026: a 6 blocos a câmera ficava na parede da
+	 * fileira de antes e as peças saíam pequenas): de 3,5 a 5,2 blocos dela (o que cabe na largura da foto), o olho um pouco acima do tablado,
+	 * olhando um pouco para baixo (para cima na dos pendurados); de 5 em 5 colunas (a PARTE 0, as 5 primeiras; a 1, as 5 seguintes...).
+	 */
 	private static int ver(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		if (origem == null) {
@@ -416,12 +564,24 @@ final class IrNosPublicos2A {
 			return 0;
 		}
 		int linha = IntegerArgumentType.getInteger(ctx, "fileira");
-		double x = origem[0] + COLUNAS[linha] - 1 + 0.5;
-		double z = origem[2] + linha * PASSO - 6 - (COLUNAS[linha] > 10 ? 3 : 0);
+		int parte = 0;
+		try {
+			parte = IntegerArgumentType.getInteger(ctx, "parte");
+		} catch (IllegalArgumentException e) {
+			parte = 0;
+		}
+		int colunas = COLUNAS[linha];
+		int de = Math.min(parte * 5, colunas - 1);
+		int ate = Math.min(colunas - 1, de + 4);
+		double x = origem[0] + (de + ate) + 0.5;
+		// a largura da foto (16:10, o campo de 70 na vertical): a meia largura é 1,12 vez a distância
+		double d = Math.max(3.5, Math.min(5.2, ((ate - de) + 0.8) / 1.12));
+		double z = origem[2] + linha * PASSO - d;
+		boolean noAlto = DA_VITRINE[linha].noTeto();
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
-		jogador.teleportTo(jogador.serverLevel(), x, origem[1] + 0.6, z, 0, 8);
-		String texto = String.format(Locale.ROOT, "[dd] publicos2a vitrine ver %d: %s, %d colunas", linha, DA_VITRINE[linha].id(), COLUNAS[linha]);
+		jogador.teleportTo(jogador.serverLevel(), x, origem[1] + (noAlto ? 0.2 : 0.4), z, 0, noAlto ? -18 : 14);
+		String texto = String.format(Locale.ROOT, "[dd] publicos2a vitrine ver %d %d: %s, as colunas %d a %d de %d", linha, parte, DA_VITRINE[linha].id(), de, ate, colunas);
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
