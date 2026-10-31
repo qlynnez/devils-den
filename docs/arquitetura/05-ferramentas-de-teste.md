@@ -571,9 +571,9 @@ defensa, a cruz e o ponto de táxi da 3R ([[08-cidades-e-estradas]], "A rua, a o
   anel e o tapume, 2 o andaime, 3 a caçamba, 4 a coluna e o pneu-placa, 5 a defensa, 6 a cruz, 7 a guarita e as vagas) e a câmera de frente
   para a fileira N.
 - **As mais perto da metrópole das rodadas** (-2720, -4573), no mundo da semente 20261003 pela conta (o `Rua3RNasBuscasTest`; o que lê o
-  chão pode sair em outro lugar no jogo): o coreto a 121 (o do parque), o andaime a 103, a caçamba a 103, a fachada com cartaz a 38, o tapume
-  a 263, o anel no poste a 137, a interdição a 190, a fita a 428, o táxi a 461, o mototáxi a 1.873, a defensa numa ponte a 1.776, a
-  borracharia a 4.942, a barricada a 6.520, a cruz a 6.740, a porta lacrada a 10.427.
+  chão pode sair em outro lugar no jogo): a fachada com cartaz a 38, o táxi a 82, o anel no poste a 84, a caçamba a 103, o coreto a 121
+  (o do parque), o andaime a 181, a interdição a 190, o tapume a 263, a fita a 428, o mototáxi a 1.322, a defensa numa ponte a 1.776, a
+  borracharia a 4.942, a barricada a 6.520, a cruz a 6.739, a porta lacrada a 10.419.
 - **Os roteiros (8 rodadas, cada uma num mundo novo, a semente 20261003, a origem fixa):** `d3-3r.txt` (`teste_d3_3r`: a vitrine no ar e
   a cidade: o coreto, o andaime, o tapume, a caçamba, o cartaz, a fita, o táxi); `d3-3r_b.txt` (`_b`: a borracharia, a defensa, a cruz, a
   barricada, a interdição, a porta lacrada, o táxi da estação); `d3-3r_c.txt` (`_c`: a vitrine de 15 em 15 e o que as duas primeiras não
