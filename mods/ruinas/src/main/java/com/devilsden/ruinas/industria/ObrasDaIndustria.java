@@ -306,11 +306,47 @@ public final class ObrasDaIndustria {
 			case MASTRO -> eixo(com.devilsden.ruinas.BlocosMilitares.MASTRO_DE_TRELICA, c.eixo(dir));
 			case ANCORA_DO_ESTAI -> com.devilsden.ruinas.BlocosDaEnergia.ANCORA_DO_ESTAI.defaultBlockState();
 			case NO_DOS_FIOS -> com.devilsden.ruinas.BlocosDaEnergia.NO_DOS_FIOS.defaultBlockState();
+			// a indústria e a energia por fora e a mina (a decoração parte 3, a frente 3O, 31/10/2026): o extra é a forma e o bit baixo da
+			// variante (Material.extra3O); o material _2 soma 2 à variante
+			case BOBINA -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOBINA_DE_ACO, c.rumo(dir), extra, 0);
+			case BOBINA_2 -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOBINA_DE_ACO, c.rumo(dir), extra, 2);
+			case MOITAO -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.MOITAO, c.rumo(dir), extra, 0);
+			case BOMBA -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOMBA_CENTRIFUGA, c.rumo(dir), extra, 0);
+			case BOMBA_2 -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOMBA_CENTRIFUGA, c.rumo(dir), extra, 2);
+			case CONTENTOR -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.CONTENTOR_IBC, c.rumo(dir), extra, 0);
+			case BOMBONA -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOMBONA, c.rumo(dir), extra, 0);
+			case BOMBONA_2 -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.BOMBONA, c.rumo(dir), extra, 2);
+			case CARRETEL -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.CARRETEL_DE_CABO, c.rumo(dir), extra, 0);
+			case CADEIRA -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.CADEIRA_DE_PLASTICO, c.rumo(dir), extra, 0);
+			case PLACA -> placa(c.rumo(dir), extra, 0, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte.PAREDE);
+			case PLACA_2 -> placa(c.rumo(dir), extra, 2, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte.PAREDE);
+			case PLACA_NO_ALAMBRADO -> placa(c.rumo(dir), extra, 0, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte.ALAMBRADO);
+			case PLACA_NO_ALAMBRADO_2 -> placa(c.rumo(dir), extra, 2, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte.ALAMBRADO);
+			case PLACA_CAIDA -> placa(c.rumo(dir), extra, 0, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte.CHAO);
+			case TAMPA_DA_CANALETA -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.TAMPA_DA_CANALETA, c.rumo(dir), extra, 0);
+			case TOCO_DE_CABO -> comVariante(com.devilsden.ruinas.BlocosDaIndustria.TOCO_DE_CABO, c.rumo(dir), extra, 0);
+			case SECCIONADORA -> comVariante(com.devilsden.ruinas.BlocosDaEnergia.CHAVE_SECCIONADORA, c.rumo(dir), extra, 0);
+			case PENEIRA -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PENEIRA_VIBRATORIA, c.rumo(dir), extra, 0);
+			case PENEIRA_2 -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PENEIRA_VIBRATORIA, c.rumo(dir), extra, 2);
+			case PNEU_GIGANTE -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PNEU_GIGANTE, c.rumo(dir), extra, 0);
+			case PNEU_GIGANTE_2 -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PNEU_GIGANTE, c.rumo(dir), extra, 2);
 		};
 	}
 
 	private static BlockState virado(Block b, int rumo) {
 		return b.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(rumo));
+	}
+
+	/** O bloco com a forma e a variante (a PecaComVariante, a frente 3O): a forma pelos bits 0 a 2 do extra, a variante pelo bit 3 mais 'somar'. */
+	private static BlockState comVariante(Block b, int rumo, int extra, int somar) {
+		return virado(b, rumo).setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, extra & 7).setValue(com.devilsden.ruinas.bloco.PecaComVariante.VARIANTE,
+				Math.min(3, (extra >> 3 & 1) + somar));
+	}
+
+	/** A placa de segurança (a frente 3O): o pictograma pela forma, o estado pela variante, o suporte. */
+	private static BlockState placa(int rumo, int extra, int somar, com.devilsden.ruinas.bloco.PlacaDeSeguranca.Suporte suporte) {
+		return comVariante(com.devilsden.ruinas.BlocosDaIndustria.PLACA_DE_SEGURANCA, rumo, extra, somar).setValue(com.devilsden.ruinas.bloco.PlacaDeSeguranca.SUPORTE,
+				suporte);
 	}
 
 	/** O bloco com a forma (a PecaComForma, a frente 2B da decoração parte 3): virado pelo rumo, a forma pelo extra (0 a 7). */

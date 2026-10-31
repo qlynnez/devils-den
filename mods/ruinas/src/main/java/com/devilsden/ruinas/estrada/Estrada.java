@@ -172,6 +172,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			postes(level, rodovias, x0, z0, trechos, colunas, quedas);
 		}
 		fez |= trilhos;
+		// a cerca de arame farpado e a porteira da rodovia (a decoração parte 3, a frente 3O, 31/10/2026): fora da faixa da pista (a 13,5 a 17,5
+		// do eixo), depois dos postes e antes dos prédios (ela foge deles pela conta)
+		fez = CercaDaRodovia.construir(level, x0, z0, rodovias) || fez;
 		// a cerca e a mobília do aeroporto (M4A1d): depois das ruas (o limparAcima delas não as apaga), antes dos prédios
 		fez = ChaoDoAeroporto.mobiliar(level, x0, z0, rodovias) || fez;
 		// depois das estradas, os prédios das vilas e das ruínas, o mobiliário das ruas e o que os outros mods pediram (os carros)
@@ -503,6 +506,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				poste(level, pos, bx, topo + 1, bz, p);
 				if (pedacos != null) {
 					fios(level, pos, t, d, rodovias.greide(), pedacos, p, topo + 1, apagado);
+					// o transformador de poste da 3O (a decoração parte 3, 31/10/2026): a conta na RedeDaRodovia, o bloco e as quedas no TransformadorDePoste
+					TransformadorDePoste.escrever(level, pos, t, d, pedacos, p, topo + 1);
 				}
 			}
 		}

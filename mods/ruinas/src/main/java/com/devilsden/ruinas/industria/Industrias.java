@@ -153,11 +153,13 @@ public final class Industrias {
 	public static final long R_MANCHA = 1817;
 	public static final long R_MATO = 1818;
 	public static final long R_PO = 1819;
+	/** O saque do cobre da 3O (a decoração parte 3, 31/10/2026): se o distrito tem a cena (no máximo uma) e em que lote ela fica. */
+	public static final long C_SAQUE_3O = 1830;
 	/** Os pares (sal, canal); nenhum se repete com os de outra conta (IndustriasTest). */
 	public static final long[][] CANAIS = {{SAL_INDUSTRIA, C_TEM}, {SAL_INDUSTRIA, C_NUMERO}, {SAL_INDUSTRIA, C_TIPO}, {SAL_INDUSTRIA, C_LARGURA},
 			{SAL_INDUSTRIA, C_FUNDO}, {SAL_INDUSTRIA, C_CRUZ}, {SAL_INDUSTRIA, C_FOLGA}, {SAL_INDUSTRIA, C_GIRO}, {SAL_INDUSTRIA, C_LADO},
 			{SAL_INDUSTRIA, C_ESTADO}, {SAL_INDUSTRIA, C_CERCA}, {SAL_INDUSTRIA, C_VARIANTE}, {SAL_INDUSTRIA, C_ARRANJO}, {SAL_INDUSTRIA, C_ESTRAGO},
-			{SAL_INDUSTRIA, C_VEICULOS}, {SAL_INDUSTRIA, C_MEDIDAS}, {0, R_RACHADO}, {0, R_MANCHA}, {0, R_MATO}, {0, R_PO}};
+			{SAL_INDUSTRIA, C_VEICULOS}, {SAL_INDUSTRIA, C_MEDIDAS}, {SAL_INDUSTRIA, C_SAQUE_3O}, {0, R_RACHADO}, {0, R_MANCHA}, {0, R_MATO}, {0, R_PO}};
 
 	/** Os motivos de cada candidato recusado, somados no jogo todo (o /dd industria contar). */
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "ruina", "aeroporto", "pista",

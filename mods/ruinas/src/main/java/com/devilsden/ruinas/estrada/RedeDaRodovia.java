@@ -91,9 +91,13 @@ public final class RedeDaRodovia {
 	public static final long C_FLECHA = 2011;
 	public static final long C_INCLINADO = 2012;
 	static final long C_NEUTRO = 2013;
+	/** O transformador de poste (a decoração parte 3, a frente 3O, 31/10/2026): se o poste tem, o estado e o lado dele. */
+	public static final long C_TRANSFORMADOR = 2014;
+	public static final long C_TRANSFORMADOR_ESTADO = 2015;
+	public static final long C_TRANSFORMADOR_LADO = 2016;
 	/** Todos os canais da rede (o RedeDaRodoviaTest confere: nenhum se repete, nenhum é de outra tabela). */
 	public static final long[] CANAIS = {C_PONTA_A, C_PONTA_B, C_PEDACO, C_REGIME, C_LADO, C_DERRUBADA, C_DERRUBADA_ONDE, C_DERRUBADA_QUANTOS, C_ALTURA,
-			C_VAO, C_FIO_PARTIDO, C_FLECHA, C_INCLINADO, C_NEUTRO};
+			C_VAO, C_FIO_PARTIDO, C_FLECHA, C_INCLINADO, C_NEUTRO, C_TRANSFORMADOR, C_TRANSFORMADOR_ESTADO, C_TRANSFORMADOR_LADO};
 
 	private static final ThreadLocal<Boolean> ANTES = ThreadLocal.withInitial(() -> false);
 
@@ -243,6 +247,47 @@ public final class RedeDaRodovia {
 				|| com.devilsden.ruinas.militar.BasesDoMundo.de(r).reservado(x0, z0, x1, z1) || r.presidios().reservado(x0, z0, x1, z1)
 				|| com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(r).ocupa(x0, z0, x1, z1)
 				|| com.devilsden.ruinas.energia.SubestacoesDoMundo.de(r).ocupa(x0, z0, x1, z1);
+	}
+
+	// ============================================================================================ o transformador de poste (a 3O)
+	/** O estado do transformador de poste: no poste inteiro, estourado (o queimado estático), caído amassado, caído e saqueado, pendurado. */
+	public enum Transformador { NO_POSTE, ESTOURADO, CAIDO, SAQUEADO, PENDURADO }
+
+	/** A chance de um poste de madeira da zona da vila ter o transformador (a ficha: 1 a cada 6 a 10 postes, nunca em dois seguidos). */
+	public static final double CHANCE_DO_TRANSFORMADOR = 0.13;
+
+	/**
+	 * O TRANSFORMADOR DE POSTE do poste p (a decoração parte 3, a frente 3O, 31/10/2026; a ficha LA 8; proposta do agente), pela conta do
+	 * trecho, no sorteio PRÓPRIO do poste (os canais 2014 a 2016: o dado 31 dele não anda): só na madeira com fio da zona de uma vila (o
+	 * pedaço da ponta), nunca em dois postes de madeira seguidos; no poste inteiro, o de pé (85%) ou o estourado (15%); no inclinado, o
+	 * pendurado; no caído (e na sequência derrubada), o caído amassado (60%) ou o saqueado (40%); nos outros, nenhum. Null: sem transformador
+	 * (e sempre na regra de antes da rede ou da 3O).
+	 */
+	public static Transformador transformador(Trecho t, Desgaste d, List<Pedaco> pedacos, PostesDeLuz.Poste p) {
+		if (ANTES.get() || !com.devilsden.ruinas.industria.RegraDa3O.ativa() || p.feitio() != PostesDeLuz.Feitio.MADEIRA || t.rua() || t.ferrovia()) {
+			return null;
+		}
+		Pedaco pe = em(pedacos, p.estacao());
+		if (pe.regime() != Regime.MADEIRA || !daVila(t, pe) || !sorteado(t, d, p.k()) || sorteado(t, d, p.k() - 2)) {
+			return null;
+		}
+		double u = d.dado(t.semente(), p.k(), C_TRANSFORMADOR_ESTADO);
+		return switch (p.estado()) {
+			case INTEIRO -> u < 0.15 ? Transformador.ESTOURADO : Transformador.NO_POSTE;
+			case INCLINADO -> Transformador.PENDURADO;
+			case CAIDO -> u < 0.4 ? Transformador.SAQUEADO : Transformador.CAIDO;
+			default -> null;
+		};
+	}
+
+	/** O poste k foi sorteado para o transformador (antes da regra dos dois seguidos)? */
+	static boolean sorteado(Trecho t, Desgaste d, long k) {
+		return d.dado(t.semente(), k, C_TRANSFORMADOR) < CHANCE_DO_TRANSFORMADOR;
+	}
+
+	/** O pedaço é a zona de uma vila (o da ponta a ou o da ponta b, quando ela é vila)? */
+	static boolean daVila(Trecho t, Pedaco pe) {
+		return pe.s0() <= 1e-9 && t.a().tipo() == Povoados.Tipo.VILA || pe.s1() >= t.comprimento() - 1e-6 && t.b().tipo() == Povoados.Tipo.VILA;
 	}
 
 	/** O regime da estação s do trecho (a rodovia; a rua e a avenida são ANTIGA). */

@@ -1,0 +1,236 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/transformador_0",
+    "topo": "devilsden_ruinas:block/transformador_topo_0",
+    "porcelana": "devilsden_ruinas:block/energia_porcelana",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "fuligem": "devilsden_ruinas:block/transformador_estourado",
+    "dentro": "devilsden_ruinas:block/transformador_dentro",
+    "particle": "devilsden_ruinas:block/transformador_0"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0.0,
+        2.0
+      ],
+      "to": [
+        9.0,
+        0.6,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            7.0,
+            15.4,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            1.0,
+            15.4,
+            9.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            10.0,
+            15.4,
+            14.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            2.0,
+            15.4,
+            6.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lado",
+          "uv": [
+            1.0,
+            2.0,
+            9.0,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#lado",
+          "uv": [
+            1.0,
+            10.0,
+            9.0,
+            14.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.0,
+          0.0,
+          4.0
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        7.0,
+        0.0,
+        8.0
+      ],
+      "to": [
+        15.0,
+        0.6,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            1.0,
+            15.4,
+            9.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            7.0,
+            15.4,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            4.0,
+            15.4,
+            8.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            8.0,
+            15.4,
+            12.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lado",
+          "uv": [
+            7.0,
+            8.0,
+            15.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#lado",
+          "uv": [
+            7.0,
+            4.0,
+            15.0,
+            8.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        0.0,
+        11.0
+      ],
+      "to": [
+        11.0,
+        0.6,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5.0,
+            15.4,
+            13.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            3.0,
+            15.4,
+            11.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            1.0,
+            15.4,
+            5.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            11.0,
+            15.4,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lado",
+          "uv": [
+            3.0,
+            11.0,
+            11.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#lado",
+          "uv": [
+            3.0,
+            1.0,
+            11.0,
+            5.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.0,
+          0.0,
+          13.0
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

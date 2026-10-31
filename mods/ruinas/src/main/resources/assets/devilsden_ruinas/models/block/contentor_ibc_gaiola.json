@@ -1,0 +1,419 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gaiola": "devilsden_ruinas:block/d3o_gaiola",
+    "pallet": "devilsden_ruinas:block/pallet_madeira",
+    "aco": "devilsden_ruinas:block/d3o_aco",
+    "particle": "devilsden_ruinas:block/d3o_gaiola"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        2.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#pallet",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        2.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            1.2,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            1.2
+          ]
+        },
+        "down": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            14.8,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        2.0,
+        14.8
+      ],
+      "to": [
+        15.0,
+        16.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            1.2,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            14.8,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        2.0,
+        1.2
+      ],
+      "to": [
+        1.2,
+        16.0,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            1.2,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gaiola",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gaiola",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.2,
+            1.2,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.2,
+            1.2,
+            14.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.8,
+        2.0,
+        1.2
+      ],
+      "to": [
+        15.0,
+        16.0,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            1.2,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            0.0,
+            15.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gaiola",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gaiola",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            1.2,
+            15.0,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#gaiola",
+          "uv": [
+            14.8,
+            1.2,
+            15.0,
+            14.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        15.8,
+        1.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            0.2
+          ]
+        },
+        "south": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            0.2
+          ]
+        },
+        "east": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            0.2
+          ]
+        },
+        "west": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            0.2
+          ]
+        },
+        "up": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gaiola",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    }
+  ]
+}

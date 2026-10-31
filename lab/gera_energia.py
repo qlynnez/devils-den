@@ -349,5 +349,11 @@ if __name__ == "__main__":
     porcelana()
     isolador()
     modelos()
+    # a frente 3O da decoracao parte 3 (31/10/2026): a industria e a energia por fora, a mina e a cerca (o lab/obras_3o.py)
+    import sys
+
+    import obras_3o
+
+    obras_3o.gerar(sys.modules[__name__])
     nomes_e_tags()
     conferir()

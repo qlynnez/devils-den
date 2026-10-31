@@ -36,6 +36,8 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 	private static final int PEDACOS = 24;
 	/** As listras da fita: 2 px (o pedaço de 1/8 de bloco). */
 	private static final double LISTRA = 2 / 16.0;
+	/** A distância entre as farpas do arame farpado (a frente 3O): 2 px. */
+	private static final double FARPA = 2 / 16.0;
 
 	public FiosRenderer(BlockEntityRendererProvider.Context contexto) {
 	}
@@ -109,6 +111,8 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 			}
 			case ESTAI -> new float[] {0.46F, 0.47F, 0.46F};
 			case LINHA -> new float[] {0.80F, 0.78F, 0.70F};
+			// o arame farpado da cerca (a frente 3O): o aço enferrujado, mais claro desbotado
+			case ARAME -> d ? new float[] {0.50F, 0.46F, 0.42F} : new float[] {0.40F, 0.33F, 0.28F};
 			case FITA_VERMELHA -> listra % 2 == 0 ? (d ? new float[] {0.86F, 0.58F, 0.58F} : new float[] {0.78F, 0.13F, 0.11F})
 					: (d ? new float[] {0.88F, 0.86F, 0.80F} : new float[] {0.93F, 0.92F, 0.88F});
 			case FITA_AMARELA -> listra % 2 == 0 ? (d ? new float[] {0.84F, 0.79F, 0.56F} : new float[] {0.92F, 0.76F, 0.10F})
@@ -133,8 +137,11 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		float ox = hl < 1e-6 ? g : (float) (hz / hl) * g;
 		float oz = hl < 1e-6 ? 0 : (float) (-hx / hl) * g;
 		boolean fita = f.material() == FichaDosFios.Material.FITA_VERMELHA || f.material() == FichaDosFios.Material.FITA_AMARELA;
+		// o arame farpado (a frente 3O): um pedaço a cada 2/3 de farpa, e o vértice de cada farpa com o triplo da grossura (o losango)
+		boolean arame = f.material() == FichaDosFios.Material.ARAME;
 		double comprimento = Math.hypot(hl, b[1] - a[1]);
-		int n = fita ? Math.max(2, Math.min(400, (int) Math.round(comprimento / LISTRA))) : PEDACOS;
+		int n = fita ? Math.max(2, Math.min(400, (int) Math.round(comprimento / LISTRA))) : arame ? Math.max(3, Math.min(240,
+				(int) Math.round(comprimento * 3 / FARPA))) : PEDACOS;
 		for (boolean volta : new boolean[] {false, true}) {
 			int ultima = -1;
 			for (int k = 0; k <= n; k++) {
@@ -147,7 +154,8 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 					par(v, m, f, i, n, volta, luzA, luzB, ox, oz, g, cor(f, ultima, daTorre), 1.0F, k == 0, false);
 				}
 				float tom = fita ? 1.0F : i % 2 == (volta ? 1 : 0) ? 0.8F : 1.0F;
-				par(v, m, f, i, n, volta, luzA, luzB, ox, oz, g, c, tom, k == 0, k == n);
+				float farpa = arame && i % 3 == 1 ? 3.0F : 1.0F;
+				par(v, m, f, i, n, volta, luzA, luzB, ox * farpa, oz * farpa, g * farpa, c, tom, k == 0, k == n);
 				ultima = listra;
 			}
 		}

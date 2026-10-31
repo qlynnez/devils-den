@@ -68,7 +68,9 @@ public final class FichaDosFios {
 	 * da pipa (o fio fino e claro).
 	 */
 	public enum Material {
-		CABO, ESTAI, FITA_VERMELHA, FITA_AMARELA, LINHA
+		CABO, ESTAI, FITA_VERMELHA, FITA_AMARELA, LINHA,
+		/** O ARAME FARPADO da cerca da rodovia (a decoração parte 3, a frente 3O, 31/10/2026): o fio fino enferrujado com as farpas a cada 2 px. */
+		ARAME
 	}
 
 	/** O ENFEITE no vão (a base 7): o tipo, desenhado no ponto t do fio (a pipa inteira, só a armação, o par de tênis pelos cadarços, a sacola). */
@@ -80,6 +82,8 @@ public final class FichaDosFios {
 	public static final float GROSSURA_DA_FITA = 1.5F / 16;
 	public static final float GROSSURA_DO_ESTAI = 1 / 14F;
 	public static final float GROSSURA_DA_LINHA = 0.5F / 16;
+	/** A grossura do arame farpado (a frente 3O): 0,6 px; as farpas, o triplo. */
+	public static final float GROSSURA_DO_ARAME = 0.6F / 16;
 
 	/**
 	 * O ESTILO de um fio (o int do Fio): o material (os bits 0 a 3), o desbotado (4), o enfeite (5 a 8), o ponto t do enfeite (9 a 16: t × 255),
@@ -153,7 +157,8 @@ public final class FichaDosFios {
 	 */
 	public static Fio fita(double[] a, double[] b, Material m, double frouxa, boolean desbotada, int[] la) {
 		double vao = Math.hypot(b[0] - a[0], b[2] - a[2]);
-		float g = m == Material.CABO ? GROSSURA : m == Material.ESTAI ? GROSSURA_DO_ESTAI : m == Material.LINHA ? GROSSURA_DA_LINHA : GROSSURA_DA_FITA;
+		float g = m == Material.CABO ? GROSSURA : m == Material.ESTAI ? GROSSURA_DO_ESTAI : m == Material.LINHA ? GROSSURA_DA_LINHA
+				: m == Material.ARAME ? GROSSURA_DO_ARAME : GROSSURA_DA_FITA;
 		int estilo = estilo(m, desbotada, Enfeite.NENHUM, 0, true, 0);
 		return new Fio(a[0], a[1], a[2], b[0], b[1], b[2], vao * frouxa, 0, 1, 0, g, la != null, la == null ? 0 : la[0], la == null ? 0 : la[1],
 				la == null ? 0 : la[2], estilo);
@@ -174,7 +179,8 @@ public final class FichaDosFios {
 	public static Fio queda(double[] a, double hx, double hz, double comprimento, Material m, boolean desbotada, double u) {
 		double hl = Math.max(1e-6, Math.hypot(hx, hz));
 		double lado = 0.15 + 0.25 * u;
-		float g = m == Material.CABO ? GROSSURA : m == Material.ESTAI ? GROSSURA_DO_ESTAI : m == Material.LINHA ? GROSSURA_DA_LINHA : GROSSURA_DA_FITA;
+		float g = m == Material.CABO ? GROSSURA : m == Material.ESTAI ? GROSSURA_DO_ESTAI : m == Material.LINHA ? GROSSURA_DA_LINHA
+				: m == Material.ARAME ? GROSSURA_DO_ARAME : GROSSURA_DA_FITA;
 		return new Fio(a[0], a[1], a[2], a[0] + hx / hl * lado * comprimento, a[1] - comprimento, a[2] + hz / hl * lado * comprimento, 0.04 * comprimento,
 				0, 1, 0, g, false, 0, 0, 0, estilo(m, desbotada, Enfeite.NENHUM, 0, false, 0));
 	}
@@ -182,7 +188,7 @@ public final class FichaDosFios {
 	/** O CABO NO CHÃO (a base 7): os pedaços retos de um ponto ao outro, deitados no chão dado (os y já no chão), sem barriga. */
 	public static List<Fio> noChao(List<double[]> pontos, Material m) {
 		List<Fio> l = new ArrayList<>();
-		float g = m == Material.CABO ? GROSSURA * 1.4F : m == Material.ESTAI ? GROSSURA_DO_ESTAI : GROSSURA_DA_FITA;
+		float g = m == Material.CABO ? GROSSURA * 1.4F : m == Material.ESTAI ? GROSSURA_DO_ESTAI : m == Material.ARAME ? GROSSURA_DO_ARAME : GROSSURA_DA_FITA;
 		int estilo = estilo(m, false, Enfeite.NENHUM, 0, false, 0);
 		for (int i = 0; i + 1 < pontos.size(); i++) {
 			double[] a = pontos.get(i);

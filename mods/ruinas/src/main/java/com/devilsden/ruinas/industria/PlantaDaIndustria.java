@@ -160,6 +160,20 @@ public final class PlantaDaIndustria {
 		int h = s.altura();
 		this.muro = povoados.dado(semente, 0, Industrias.C_CERCA) < 0.35;
 		this.ladoDoEstacionamento = povoados.dado(semente, 1, Industrias.C_CERCA) < 0.5 ? 1 : -1;
+		// o saque do cobre da 3O (a decoração parte 3, 31/10/2026): no máximo um por distrito (~1 em 3), num lote com subestação (o lote
+		// SUBESTACAO e as plantas com a subestação delas); na regra de antes, nenhum
+		int loteDoSaque = -1;
+		if (RegraDa3O.ativa() && povoados.dado(semente, 0, Industrias.C_SAQUE_3O) < Obras3O.CHANCE_DO_SAQUE) {
+			List<Integer> comSubestacao = new ArrayList<>();
+			for (int i = 0; i < s.desenho().lotes().size(); i++) {
+				if (s.desenho().lotes().get(i).tipo() != Industrias.TipoDePlanta.ARMAZEM) {
+					comSubestacao.add(i);
+				}
+			}
+			if (!comSubestacao.isEmpty()) {
+				loteDoSaque = comSubestacao.get((int) (povoados.dado(semente, 1, Industrias.C_SAQUE_3O) * comSubestacao.size()));
+			}
+		}
 		int k = 0;
 		for (LoteLocal l : s.desenho().lotes()) {
 			int b0 = l.lado() > 0 ? Industrias.MEIA_RUA + 1 : -(Industrias.MEIA_RUA + l.fundo());
@@ -168,7 +182,8 @@ public final class PlantaDaIndustria {
 			Frente frente = s.emX() ? (l.lado() > 0 ? Frente.NORTE : Frente.SUL) : (l.lado() > 0 ? Frente.OESTE : Frente.LESTE);
 			double estado = ESTADO[0] + (ESTADO[1] - ESTADO[0]) * povoados.dado(semente, k, Industrias.C_ESTADO);
 			long sl = Povoados.mistura(semente ^ (k + 1) * 0x9E3779B97F4A7C15L);
-			Desenhos.Lote d = Desenhos.planta(l.tipo(), l.a1() - l.a0() + 1, l.fundo(), sl, estado);
+			Desenhos.Lote d = k == loteDoSaque ? Desenhos.plantaComSaque(l.tipo(), l.a1() - l.a0() + 1, l.fundo(), sl, estado)
+					: Desenhos.planta(l.tipo(), l.a1() - l.a0() + 1, l.fundo(), sl, estado);
 			Colocada c = new Colocada(d.obra(), r[0], r[1], h, frente);
 			this.lotes.add(new LoteNoMundo(l, r[0], r[1], r[2], r[3], frente, estado, c, d.descricao()));
 			this.somarVeiculos(c, d.veiculos(), sl);

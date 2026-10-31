@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/poste_de_madeira",
+    "topo": "devilsden_ruinas:block/poste_de_madeira_topo",
+    "lascas": "devilsden_ruinas:block/energia_lascas",
+    "particle": "devilsden_ruinas:block/poste_de_madeira"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#topo",
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#topo",
+          "uv": [
+            6.0,
+            12.0,
+            10.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#lado",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#lado",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            10.0
+          ]
+        }
+      }
+    }
+  ]
+}

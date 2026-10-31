@@ -1,0 +1,203 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "banda_u": "devilsden_ruinas:block/pneu_banda_u",
+    "banda_v": "devilsden_ruinas:block/pneu_banda_v",
+    "flanco": "devilsden_ruinas:block/pneu_flanco_1",
+    "dentro": "devilsden_ruinas:block/pneu_dentro",
+    "aro": "devilsden_ruinas:block/pneu_aro",
+    "aro_lado": "devilsden_ruinas:block/pneu_aro_lado",
+    "secao": "devilsden_ruinas:block/d3o_secao",
+    "particle": "devilsden_ruinas:block/pneu_banda_u"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "to": [
+        15.52,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#banda_v",
+          "uv": [
+            0.0,
+            2.0,
+            6.4,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#banda_u",
+          "uv": [
+            0.48,
+            2.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        4.16
+      ],
+      "to": [
+        11.84,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#banda_v",
+          "uv": [
+            0.0,
+            2.0,
+            11.84,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#banda_u",
+          "uv": [
+            4.16,
+            2.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.48
+      ],
+      "to": [
+        6.4,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#banda_v",
+          "uv": [
+            0.0,
+            2.0,
+            15.52,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#banda_u",
+          "uv": [
+            9.6,
+            2.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        14.01,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#flanco",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        -0.01,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#flanco",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "to": [
+        7.0,
+        14.0,
+        8.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#dentro",
+          "uv": [
+            0.0,
+            2.0,
+            7.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.6,
+        0.0,
+        9.0
+      ],
+      "to": [
+        8.0,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#dentro",
+          "uv": [
+            9.0,
+            2.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

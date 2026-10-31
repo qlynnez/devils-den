@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/poste_de_madeira",
+    "topo": "devilsden_ruinas:block/poste_de_madeira_topo",
+    "lascas": "devilsden_ruinas:block/energia_lascas",
+    "particle": "devilsden_ruinas:block/poste_de_madeira"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        9.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            6.0,
+            7.0,
+            10.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            6.0,
+            7.0,
+            10.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            6.0,
+            7.0,
+            10.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            6.0,
+            7.0,
+            10.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#topo",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#topo",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.6,
+        9.0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        10.6,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            5.4,
+            9.4,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            5.4,
+            9.4,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            5.4,
+            9.4,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            5.4,
+            9.4,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ]
+        },
+        "down": {
+          "texture": "#lascas",
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ]
+        }
+      }
+    }
+  ]
+}

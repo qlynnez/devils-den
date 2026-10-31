@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=north,forma=0,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_0"
+    },
+    "facing=east,forma=0,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_0",
+      "y": 90
+    },
+    "facing=south,forma=0,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_0",
+      "y": 180
+    },
+    "facing=west,forma=0,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_0",
+      "y": 270
+    },
+    "facing=north,forma=0,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_1"
+    },
+    "facing=east,forma=0,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_1",
+      "y": 90
+    },
+    "facing=south,forma=0,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_1",
+      "y": 180
+    },
+    "facing=west,forma=0,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_1",
+      "y": 270
+    },
+    "facing=north,forma=0,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2"
+    },
+    "facing=east,forma=0,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 90
+    },
+    "facing=south,forma=0,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 180
+    },
+    "facing=west,forma=0,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 270
+    },
+    "facing=north,forma=0,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2"
+    },
+    "facing=east,forma=0,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 90
+    },
+    "facing=south,forma=0,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 180
+    },
+    "facing=west,forma=0,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_0_2",
+      "y": 270
+    },
+    "facing=north,forma=1,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_0"
+    },
+    "facing=east,forma=1,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_0",
+      "y": 90
+    },
+    "facing=south,forma=1,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_0",
+      "y": 180
+    },
+    "facing=west,forma=1,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_0",
+      "y": 270
+    },
+    "facing=north,forma=1,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_1"
+    },
+    "facing=east,forma=1,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_1",
+      "y": 90
+    },
+    "facing=south,forma=1,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_1",
+      "y": 180
+    },
+    "facing=west,forma=1,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_1",
+      "y": 270
+    },
+    "facing=north,forma=1,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2"
+    },
+    "facing=east,forma=1,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 90
+    },
+    "facing=south,forma=1,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 180
+    },
+    "facing=west,forma=1,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 270
+    },
+    "facing=north,forma=1,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2"
+    },
+    "facing=east,forma=1,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 90
+    },
+    "facing=south,forma=1,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 180
+    },
+    "facing=west,forma=1,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_1_2",
+      "y": 270
+    },
+    "facing=north,forma=2,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_0"
+    },
+    "facing=east,forma=2,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_0",
+      "y": 90
+    },
+    "facing=south,forma=2,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_0",
+      "y": 180
+    },
+    "facing=west,forma=2,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_0",
+      "y": 270
+    },
+    "facing=north,forma=2,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_1"
+    },
+    "facing=east,forma=2,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_1",
+      "y": 90
+    },
+    "facing=south,forma=2,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_1",
+      "y": 180
+    },
+    "facing=west,forma=2,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_1",
+      "y": 270
+    },
+    "facing=north,forma=2,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2"
+    },
+    "facing=east,forma=2,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 90
+    },
+    "facing=south,forma=2,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 180
+    },
+    "facing=west,forma=2,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 270
+    },
+    "facing=north,forma=2,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2"
+    },
+    "facing=east,forma=2,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 90
+    },
+    "facing=south,forma=2,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 180
+    },
+    "facing=west,forma=2,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_2_2",
+      "y": 270
+    },
+    "facing=north,forma=3,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_0"
+    },
+    "facing=east,forma=3,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_0",
+      "y": 90
+    },
+    "facing=south,forma=3,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_0",
+      "y": 180
+    },
+    "facing=west,forma=3,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_0",
+      "y": 270
+    },
+    "facing=north,forma=3,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_1"
+    },
+    "facing=east,forma=3,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_1",
+      "y": 90
+    },
+    "facing=south,forma=3,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_1",
+      "y": 180
+    },
+    "facing=west,forma=3,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_1",
+      "y": 270
+    },
+    "facing=north,forma=3,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2"
+    },
+    "facing=east,forma=3,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 90
+    },
+    "facing=south,forma=3,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 180
+    },
+    "facing=west,forma=3,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 270
+    },
+    "facing=north,forma=3,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2"
+    },
+    "facing=east,forma=3,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 90
+    },
+    "facing=south,forma=3,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 180
+    },
+    "facing=west,forma=3,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_3_2",
+      "y": 270
+    },
+    "facing=north,forma=4,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_0"
+    },
+    "facing=east,forma=4,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_0",
+      "y": 90
+    },
+    "facing=south,forma=4,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_0",
+      "y": 180
+    },
+    "facing=west,forma=4,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_0",
+      "y": 270
+    },
+    "facing=north,forma=4,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_1"
+    },
+    "facing=east,forma=4,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_1",
+      "y": 90
+    },
+    "facing=south,forma=4,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_1",
+      "y": 180
+    },
+    "facing=west,forma=4,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_1",
+      "y": 270
+    },
+    "facing=north,forma=4,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2"
+    },
+    "facing=east,forma=4,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 90
+    },
+    "facing=south,forma=4,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 180
+    },
+    "facing=west,forma=4,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 270
+    },
+    "facing=north,forma=4,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2"
+    },
+    "facing=east,forma=4,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 90
+    },
+    "facing=south,forma=4,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 180
+    },
+    "facing=west,forma=4,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_4_2",
+      "y": 270
+    },
+    "facing=north,forma=5,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_0"
+    },
+    "facing=east,forma=5,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_0",
+      "y": 90
+    },
+    "facing=south,forma=5,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_0",
+      "y": 180
+    },
+    "facing=west,forma=5,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_0",
+      "y": 270
+    },
+    "facing=north,forma=5,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_1"
+    },
+    "facing=east,forma=5,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_1",
+      "y": 90
+    },
+    "facing=south,forma=5,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_1",
+      "y": 180
+    },
+    "facing=west,forma=5,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_1",
+      "y": 270
+    },
+    "facing=north,forma=5,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2"
+    },
+    "facing=east,forma=5,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 90
+    },
+    "facing=south,forma=5,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 180
+    },
+    "facing=west,forma=5,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 270
+    },
+    "facing=north,forma=5,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2"
+    },
+    "facing=east,forma=5,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 90
+    },
+    "facing=south,forma=5,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 180
+    },
+    "facing=west,forma=5,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_5_2",
+      "y": 270
+    },
+    "facing=north,forma=6,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0"
+    },
+    "facing=east,forma=6,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 90
+    },
+    "facing=south,forma=6,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 180
+    },
+    "facing=west,forma=6,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 270
+    },
+    "facing=north,forma=6,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1"
+    },
+    "facing=east,forma=6,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 90
+    },
+    "facing=south,forma=6,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 180
+    },
+    "facing=west,forma=6,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 270
+    },
+    "facing=north,forma=6,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2"
+    },
+    "facing=east,forma=6,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 90
+    },
+    "facing=south,forma=6,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 180
+    },
+    "facing=west,forma=6,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 270
+    },
+    "facing=north,forma=6,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2"
+    },
+    "facing=east,forma=6,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 90
+    },
+    "facing=south,forma=6,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 180
+    },
+    "facing=west,forma=6,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 270
+    },
+    "facing=north,forma=7,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0"
+    },
+    "facing=east,forma=7,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 90
+    },
+    "facing=south,forma=7,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 180
+    },
+    "facing=west,forma=7,variante=0": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_0",
+      "y": 270
+    },
+    "facing=north,forma=7,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1"
+    },
+    "facing=east,forma=7,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 90
+    },
+    "facing=south,forma=7,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 180
+    },
+    "facing=west,forma=7,variante=1": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_1",
+      "y": 270
+    },
+    "facing=north,forma=7,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2"
+    },
+    "facing=east,forma=7,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 90
+    },
+    "facing=south,forma=7,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 180
+    },
+    "facing=west,forma=7,variante=2": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 270
+    },
+    "facing=north,forma=7,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2"
+    },
+    "facing=east,forma=7,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 90
+    },
+    "facing=south,forma=7,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 180
+    },
+    "facing=west,forma=7,variante=3": {
+      "model": "devilsden_ruinas:block/bobina_de_aco_6_2",
+      "y": 270
+    }
+  }
+}
