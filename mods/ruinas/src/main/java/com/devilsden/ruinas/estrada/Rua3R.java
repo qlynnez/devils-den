@@ -58,9 +58,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * fita caída). O X da porta da delegacia é do Obras3R (o desenho dela);</li>
  * <li>o PONTO DE TÁXI (+3R, a linha do taxi, RU 20): as vagas pintadas na pista junto do meio-fio (3 a 6, o pictograma do carro) e a guarita
  * na calçada (inteira, sem a porta, tombada), na frente de 40% dos hospitais, das estações e dos shoppings e numa ou duas ruas de cada
- * metrópole; o PONTO DE MOTOTÁXI em 25% das praças das vilas (as vagas da moto e o banco); o CONTRATO pontosDeTaxi para a 3C (os carros,
+ * metrópole; o PONTO DE MOTOTÁXI em 32% das praças das vilas (~23% cabem) (as vagas da moto e o banco); o CONTRATO pontosDeTaxi para a 3C (os carros,
  * as motos e a fila);</li>
- * <li>o CARTAZ NO POSTE (RU 35): o anel de papel na altura da mão em 15% dos postes de luz inteiros das avenidas do centro da metrópole e da
+ * <li>o CARTAZ NO POSTE (RU 35): o anel de papel na altura da mão em 25% dos postes de luz inteiros das avenidas do centro da metrópole e da
  * cruz da vila;</li>
  * <li>a CRUZ DE BEIRA DE ESTRADA (LA 19): na beira de fora do acostamento, perto de um poste batido (a posição dos batidos é a dos
  * PostesDeLuz, a mesma que o NoPoste do Carros lê), de uma curva ou solta, na coluna de fora do acostamento; uma, duas ou três, caída com as flores, a capelinha;</li>
@@ -74,7 +74,7 @@ public final class Rua3R {
 			C_MOTOTAXI = 2437, C_POSTE = 2438, C_CRUZ = 2439, C_CRUZ_JEITO = 2440, C_RUA_DO_TAXI = 2441;
 
 	/** As chances (⚑ a lista e as fichas): a fita no bloqueio, a interdição por desabamento, o ponto de táxi na frente, o mototáxi, o anel. */
-	public static final double FITA_NO_BLOQUEIO = 0.40, INTERDICAO = 0.125, TAXI_NA_FRENTE = 0.40, MOTOTAXI_NA_PRACA = 0.25, CARTAZ_NO_POSTE = 0.15;
+	public static final double FITA_NO_BLOQUEIO = 0.40, INTERDICAO = 0.125, TAXI_NA_FRENTE = 0.40, MOTOTAXI_NA_PRACA = 0.32, CARTAZ_NO_POSTE = 0.25;
 
 	// ----------------------------------------------------------------------------------------------- as peças (a conta pura: só números)
 	/** O que a peça é (o estado do bloco sai na hora de pôr). */

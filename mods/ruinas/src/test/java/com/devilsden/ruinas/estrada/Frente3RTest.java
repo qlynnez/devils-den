@@ -302,7 +302,7 @@ class Frente3RTest {
 		assertTrue(comTapume >= muros * 0.2 && comTapume <= muros * 0.6, "o tapume fora de 20 a 60% dos muros");
 		assertTrue(comCoreto >= pracas * 0.2 && comCoreto <= pracas * 0.6, "o coreto fora de 20 a 60% das praças");
 		assertTrue(parquesComCoreto > 0, "nenhum coreto no parque");
-		assertTrue(tapumeComCartaz > 0, "nenhum cartaz no tapume");
+		assertTrue(tapumeComCartaz >= comTapume * 0.2 && tapumeComCartaz <= comTapume * 0.6, "o cartaz fora de 20 a 60% dos tapumes");
 		assertTrue(lacradas > 0 && lacradas <= delegacias * 0.3, "a porta lacrada fora de (0, 30%] das delegacias");
 		for (String tipo : new String[] {"MURO", "CASA"}) {
 			int[] cc = cartaz.get(tipo);

@@ -42,7 +42,7 @@ public final class Obras3R {
 	/** O sal das obras da 3R no desenho (os canais 2400 a 2419). */
 	public static final long SAL_DAS_OBRAS_3R = 0x0B3A_3E00_0003_2400L;
 	static final long C_ANDAIME = 2400, C_JEITO = 2401, C_COR = 2402, C_TAPUME = 2403, C_CORETO = 2404, C_CORETO_JEITO = 2405, C_CARTAZ = 2406,
-			C_IMAGEM = 2407, C_FITA = 2408, C_POSICAO = 2409, C_PISO = 2410;
+			C_IMAGEM = 2407, C_FITA = 2408, C_POSICAO = 2409, C_PISO = 2410, C_TAPUME_COLADO = 2411;
 
 	/** As chances (⚑): o andaime no esqueleto de 3 andares ou mais e no de 2; o tapume no muro; o coreto no parque e na praça por vocação. */
 	public static final double ANDAIME_ALTO = 0.42, ANDAIME_BAIXO = 0.22, TAPUME_NO_MURO = 0.35, CORETO_NO_PARQUE = 0.20;
@@ -261,8 +261,14 @@ public final class Obras3R {
 		return u < 0.45 ? 0 : u < 0.8 ? 1 : 2;
 	}
 
+	/** O tapume com cartaz (o resto, sem nenhum): 92% dos tapumes saíam com algum, acima do teto de 80% (31/10/2026, o julgamento). */
+	public static final double TAPUME_COLADO = 0.55;
+
 	/** O cartaz no tapume da coluna (x, z) do mundo: 0 nenhum, ou 1 a 12 (a imagem + 1); os vizinhos repetem a imagem (o lambe-lambe). */
 	public static int cartazNoTapume(long semente, int x, int z) {
+		if (dado(semente, 0, C_TAPUME_COLADO) >= TAPUME_COLADO) {
+			return 0;
+		}
 		int par = Math.floorDiv(x + z, 3);
 		if (dado(semente, par, C_CARTAZ) >= 0.45) {
 			return 0;
