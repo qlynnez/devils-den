@@ -1,6 +1,6 @@
 ---
 title: O desenho cru da cidade tem leitores: peça nova no desenho fica fora do que a queda e o medidor leem
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 forca: FORTE
 tema: jogo
 responde: "vamos pôr a peça no desenho do prédio" · "os planos da queda mudaram" · "o HASH_DOS_PLANOS mudou" · "a silhueta mudou sem a gente mexer nela" · "por que a queda mudou se a frente é da rua?"
@@ -17,6 +17,9 @@ de um jeito que os leitores não vejam: eles leem o desenho SEM ela (o `Arquitet
   entraram no desenho. Nos 300 desenhos do hash de antes, só o quartel e a delegacia mudaram (a prova do limite). Mas a varredura da
   queda e o medidor liam o desenho cru: com as peças miúdas, os planos da queda e as silhuetas mudariam. O conserto: os dois leem o
   `Arquiteto.desenhoCruSemA2R`; o `HASH_DOS_PLANOS` ficou o de antes (`0x1670BCC282AA849E`), e o `HASH_DOS_DESENHOS` também.
+- **31/10/2026, a frente 2A (as receitas da decoração):** o mesmo vale fora do desenho da cidade. As provas das frentes de antes (a
+  `DigitaisDa2STest`, três do `InterioresTest` e a da 1R) liam as receitas que a 2A muda e quebrariam por um motivo que não é delas;
+  passaram a ler a regra de antes da 2A (a `RegraDa2A`).
 
 ## Como usar
 - Antes de pôr uma peça no desenho, procure quem chama o `Arquiteto.desenhoCru` e decida, para cada leitor, se ele deve vê-la.
@@ -24,8 +27,9 @@ de um jeito que os leitores não vejam: eles leem o desenho SEM ela (o `Arquitet
 - Quando a queda mudar sem que a frente mexa nela, olhe primeiro o que entrou no desenho cru.
 
 ## Os limites
-- O desenho sem a 2R é de uma frente: a próxima que puser peça no desenho precisa da mesma separação.
+- O desenho sem a 2R é de uma frente: a próxima que puser peça no desenho precisa da mesma separação. Nas receitas, a prova de uma
+  frente de antes lê a regra de antes de cada frente que veio depois dela.
 
 ## De onde veio
 [[../arquitetura/08-cidades-e-estradas]] ("A frente 2R da cidade", o quartel e a delegacia) · o `Arquiteto.desenhoCruSemA2R`, o
-`CorteDaQuedaTest` e o `QuedaNaMetropoleTest` · a frente 2R no `docs/design/estudos/decoracao3/LEIA.md`
+`CorteDaQuedaTest` e o `QuedaNaMetropoleTest` · as frentes 2R e 2A no `docs/design/estudos/decoracao3/LEIA.md`

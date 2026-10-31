@@ -63,6 +63,9 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
   caído mais perto ficam a 18 a 21 km;
 - **a busca do jogo cresce com a área:** a 16.000 blocos leva ~1 min 40 s, a 32.000 ~6 min, e a de 64.000 travou o servidor por mais de 6
   min na 1ª rodada. Cada busca ganhou o seu limite: o hospital a até 16.000, as cenas raras a até 32.000, a base a até 64.000.
+- **a busca andava com a câmera** (a frente 2A, no mesmo dia): o `/dd` buscava a partir de onde a câmera estava, e o kit de prontidão saiu
+  a 5.000 blocos da garagem; a origem fixa (`/dd publicos2a origem`) resolveu. Os riscos da delegacia, a 125 blocos na conta, estavam a
+  5.500 no jogo.
 
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no
@@ -74,7 +77,7 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
   Rode a busca uma vez no jogo, guarde os pontos que ele achou e mande o roteiro a eles (o `/dd ir`); a varredura longa leva minutos no
   jogo, e a câmera espera por ela. A frequência da conta e a do mundo são números diferentes: diga de que chão saiu cada uma.
 - Limite cada busca do `/dd` pelo alvo (o comum perto, o raro mais longe): a varredura cresce com a área e trava o jogo. Isso vale também
-  para os prédios da cidade, que saem deslocados no jogo.
+  para os prédios da cidade, que saem deslocados no jogo. E a busca parte de uma origem fixa, não de onde a câmera está.
 - A regra que muda pela medida do jogo guarda a regra antiga no código (um `Regra` com as duas, como o PlantaDoTerminal e a
   QuedasDoMundo): é ela que confere a calibração.
 

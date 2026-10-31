@@ -14,10 +14,10 @@ em `f3cf1083`, que envelhece).
 **A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
-conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C e a 2S feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/` e `decoracao3-2s/`); a próxima é a 2A.** O dono respondeu às 13 perguntas e tirou as restrições
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a próxima é a 3O.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C e as 16 da 2S (107 ao todo).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S e as 19 da 2A (126 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -56,7 +56,8 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   exata; [[../../../arquitetura/20-a-mineradora]]) e os TRÊS TETOS do medidor no medido (a escola 0,182, o mercado 0,125, os caminhões
   longe da caçamba 0,455: [[../../../arquitetura/08-cidades-e-estradas]]). ⚠ Achado para o dono decidir: o saguão do internacional perde o
   teto em 5 dos 8 internacionais a até 32.000 (o alto cortado pelo estrago de sempre) e fica sem o check-in (a decoração só mobília o cômodo
-  com teto); o roteiro do conserto vai ao terminal regional que tem tudo.
+  com teto); o roteiro do conserto vai ao terminal regional que tem tudo. O dono decidiu mobiliá-lo (a §1.2 da [[lista]]):
+  feito na 2A (31/10/2026).
 - **As fotos do conserto (25/10/2026, do integrador) e o conserto do metrô (30/10/2026, feito):** o aeroporto por dentro, a esteira, o carro
   partido e as minas variando apareceram; o metrô saiu VAZIO nas fotos de 3 blocos. O save confirmou: nenhum miúdo de chão no metrô, só os
   relógios de parede. A plataforma de 37 das 42 estações é a laje de baixo (meia-laje), e o miúdo pedia a face firme; a via dava o y do ar.
@@ -156,6 +157,30 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   o salão cheio e o corredor livre recusam metade); as cores das cortinas (verde-água, azul, xadrez bege) e das faixas (azul, amarela,
   verde), sem letras. ⚑ No jogo, os prédios não ficam onde a conta diz: o hospital da metrópole das rodadas sai ~35 blocos deslocado e com
   outros setores, e o roteiro vai aos pontos que o jogo achou.
+- **A onda 2, a frente 2A (31/10/2026, feita no ramo `worktree-agent-a8387eba9d70559f3`: os WIP `59a970a5`, `4ade4303` e `42276eb9`, o
+  julgamento `d7b3c794` e o fechamento `7ae08057`; o merge `39b386fd` e as pranchas são do integrador):** as 19 linhas da 2A e o saguão a
+  céu aberto (a §1.2). A emergência ◆: a garagem dos bombeiros pelas baias da base 11, o plantão e o alojamento; o interrogatório e os
+  investigadores no andar de cima da delegacia; a administração, a revista, a enfermaria e a oficina do presídio (a resposta 7). Os
+  móveis: a mesa chumbada, a central de rádio e o rádio na mesa, o quadro da investigação, os riscos e as marcas de altura, o EPI de
+  prontidão, a roupa de produtos perigosos e a mancha da baia. O aeroporto por dentro: a esteira de bagagem, o raio-x de dois blocos com
+  as bandejas, o pórtico, o balcão do portão, o painel de palhetas (no pilar ou suspenso), o monitor, a placa de pictograma, o carrinho, o
+  organizador com a serpentina e a fila do último voo; o saguão a céu aberto (o `Comodos.aCeuAberto`: nos 12 internacionais com o alto
+  cortado, o check-in em 84% dos lugares). Publicadas: a base 2 (a parede no alto) e a base 6 (a variante até 15); o desenho da esteira
+  (para a 3I) e o monitor (para o metrô). A chave é a `RegraDa2A`: na regra de antes, as digitais de antes saem exatas; com ela, mudam só
+  a delegacia `0xE91E7A20A953CBD6`, o quartel `0xB37B1591E2A0142C` e o sobrado `0x55DDAEBE3C140036` (as marcas de altura) entre os 20
+  tipos, o terminal `0x4F0270E583A158F7`, o presídio `0xDBD109E6EB459A9A` e o aeroporto por dentro `0xCE9EBFB02D7592CD` (o limite: 12.464
+  móveis de antes iguais, 57 trocados no lugar, 899 novos e 250 cômodos refeitos; no saguão a céu aberto, 6.841 iguais). O build: 1.088
+  casos em 180 classes, nenhuma falha (pela vaga, das 05:09 às 05:58, no código de `7ae08057`). As rodadas: `teste_d3_2a` e `_b` a `_d`.
+  As pranchas: `docs/design/fotos/decoracao3-2a/` (8 pranchas; as fotos reduzidas a 960 de largura). As fotos devolveram ao próprio agente
+  o interrogatório sem a mesa, os riscos que viravam borrão, o balcão do portão com cara de lixeira, o painel na parede (um zero: o saguão
+  não tem parede no alto; agora no pilar; [[../../../aprendizados/um-zero-na-medida-e-defeito]]) e as câmeras (a origem da busca fixa, a
+  câmera dentro do cômodo, a espera de 25 s na chegada; [[../../../aprendizados/comando-do-roteiro-so-envia]]). Os cortes: o monitor de
+  pedestal e o de parede, a central militar (as variantes 3 e 4 desenhadas; a sala de rádio é das bases), a SALA_DE_PROVAS e o CARTORIO
+  (para a onda 4) e o carrinho de bebê na fila do último voo. No jogo, nenhum painel suspenso nem palheta no chão a até 32.000 da
+  metrópole das rodadas (na amostra, 25 e 8). ⚠ Para o dono: o painel de 1 bloco no pilar (a proposta do agente; a alternativa é só o
+  suspenso); a placa na parede foi para o alto (a base 2), e não logo acima do piso como a lista dizia; a faixa do balcão do portão de uma
+  cor só (poderia variar por terminal); o tom escuro dos riscos; as chances propostas (o painel em 60% dos regionais e 25% dos
+  internacionais, a fila do último voo em 25% dos saguões, o balcão em 85% dos portões); a central militar na sala de rádio das bases.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -196,7 +221,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 |---|---|---|
 | [[LEIA]] | esta porta | feito |
 | [[plano-onda1]] | a fase 0 enxuta da onda 1: as regras, o registro único, os contratos, as 5 frentes, o que a reserva pôs no código e o que divergiu | feito (18/10/2026) |
-| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026) e a 2S (31/10/2026) |
+| [[lista]] | a lista executável (com as respostas do dono de 18/10/2026): as 10 pendências da variação e os 4 acréscimos do dono, os 289 aceitos por área e por tipo, as 11 bases, os desenhos compartilhados, as perguntas com o padrão, a estimativa e a execução em 4 ondas com os donos dos arquivos | **pronta**; a onda 1 riscada (18/10/2026), a 2B, a 2R e a 2C (30/10/2026), a 2S e a 2A (31/10/2026: a onda 2 inteira) |
 | [[auditoria]] | o sistema de auditoria e o resultado da rodada 1 (os números, os motivos, se secou, a meta) | feito |
 | [[julgamento-1]] | o veredito do juiz para os 320 candidatos | feito |
 | [[inventario]] | tudo o que já existe no jogo em 17/10/2026, as regras e as lacunas | feito |
@@ -212,7 +237,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (107 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, e a 2S, 31/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (126 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, e a 2S e a 2A, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]

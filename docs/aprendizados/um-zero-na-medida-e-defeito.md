@@ -22,13 +22,17 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
   amostra. Na revisão do integrador, o miúdo de entulho ainda não se lia como terra (a ficha pede a rampa até 1/3 do chão): agora a areia
   queimada sobe 2 blocos na beira e desce em meios blocos, e o teste exige em todo paiol enterrado ao menos 3 colunas e a mais alta com
   1,5 bloco ou mais.
+- **31/10/2026, a frente 2A:** o painel de palhetas na parede deu zero, e o suspenso escondia o zero na soma: o saguão não tem parede de
+  verdade no alto, só pilares e vidro. Agora o painel vai num bloco no pilar em 60% desses casos, antes do suspenso. O telhado do terminal
+  também escondia os pendurados (8% antes do conserto).
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de
   proteção, e o teto quando a ficha pede raridade.
 - Item que só tem teto (`<= N`) ou que passa com `== 0 ||` não está provado.
 - O mínimo mede também o que DEFINE cada variante (a terra do paiol enterrado, o pano no chão da cortina caída), não só o item: a variante
-  que nasce sem a sua marca passa nos testes do item.
+  que nasce sem a sua marca passa nos testes do item. E cada "onde" da lista se conta à parte: o total de um item esconde o zero de
+  um dos lugares (o painel na parede e o suspenso, na 2A).
 
 ## Os limites
 - O mínimo vale no mundo de amostra do teste; no jogo, a prova é a foto num mundo novo ([[a-conta-nao-e-o-mundo]]).

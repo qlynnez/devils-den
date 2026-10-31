@@ -1,9 +1,9 @@
 ---
 title: No roteiro, "comando" só envia; o que demora pede "sincronizar"
-atualizado: 03/10/2026
+atualizado: 31/10/2026
 forca: ÚTIL
 tema: build
-responde: "a foto saiu antes de a câmera chegar" · "a foto saiu igual à anterior" · "o roteiro não esperou o comando"
+responde: "a foto saiu antes de a câmera chegar" · "a foto saiu igual à anterior" · "o roteiro não esperou o comando" · "a foto saiu só no céu"
 ---
 
 ## A regra
@@ -20,6 +20,10 @@ O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
 - **A correção:** o passo `sincronizar` manda `/dd sinal N` e espera o arquivo `saida/sinal-N`. O
   servidor executa os comandos em ordem, então o sinal só aparece depois de tudo o que veio antes.
 
+31/10/2026, a frente 2A da onda 2 da decoração 3: o `sincronizar` esperou o servidor, mas não os chunks do cliente. A 1ª foto de cada
+  lugar longe (a milhares de blocos) saiu só no céu, 5 na 2ª rodada. A saída foi `esperar 500` (25 s) na chegada a cada lugar longe, antes
+  da foto.
+
 ## Como usar
 - `comando dd ir_fluido ...` → `sincronizar 12000` → `esperar 140` → `foto ...`
 - Foto que saiu idêntica à anterior: falta `sincronizar`, ou o comando falhou. O log do jogo mostra
@@ -27,7 +31,7 @@ O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
 
 ## Os limites
 - `sincronizar` espera o servidor, não a tela. O `esperar` depois dele continua necessário, para os
-  chunks aparecerem desenhados.
+  chunks aparecerem desenhados. Num lugar longe, a espera curta não basta: 500 ticks (25 s) na chegada (a 2A, 31/10/2026).
 
 ## De onde veio
-`mods/dev` (Roteiro, ExecutorRoteiro, ComandosDev) · [[../arquitetura/05-ferramentas-de-teste]]
+`mods/dev` (Roteiro, ExecutorRoteiro, ComandosDev) · [[../arquitetura/05-ferramentas-de-teste]] · a frente 2A (31/10/2026): o roteiro `d3-2a` e a passagem dela
