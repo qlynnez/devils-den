@@ -143,15 +143,16 @@ def materiais(t):
             m = vazia()
             # o arranhado fundo no reboco claro: o sulco escuro de sujeira (o claro de antes sumia na parede cinza); o apagado, mais fraco
             cor = {"carvao": (30, 28, 26), "apagados": (112, 106, 98)}.get(tipo, (72, 66, 60))
-            grupos = {"poucos": [(2, 2), (2, 8)], "cheia": [(y, x) for y in (1, 6, 11) for x in (1, 6, 11)],
-                      "x": [(3, 2), (3, 8), (9, 2), (9, 8)], "carvao": [(2, 3), (2, 9), (8, 3)], "apagados": [(2, 2), (2, 8), (8, 2), (8, 8)],
-                      "desenho": [(10, 2), (10, 8)], "altura": []}[tipo]
+            # os grupos de 4 traços com 1 px de vão entre eles (colados, viravam um borrão) e o 5º atravessado; 2 grupos por fileira
+            grupos = {"poucos": [(2, 1), (2, 9)], "cheia": [(y, x) for y in (1, 6, 11) for x in (1, 9)],
+                      "x": [(3, 1), (3, 9), (9, 1), (9, 9)], "carvao": [(2, 1), (2, 9), (8, 1)], "apagados": [(2, 1), (2, 9), (8, 1), (8, 9)],
+                      "desenho": [(10, 1), (10, 9)], "altura": []}[tipo]
             for k, (y, x) in enumerate(grupos):
                 if tipo == "apagados" and k % 2 == 1:
                     continue
                 for j in range(4):
-                    linha(m, y, x + j, y + 4, x + j, cor)
-                linha(m, y + 3, x - 1, y + 1, x + 4, cor)
+                    linha(m, y, x + 2 * j, y + 4, x + 2 * j, cor)
+                linha(m, y + 3, max(0, x - 1), y + 1, x + 7, cor)
             if tipo == "x":
                 linha(m, 1, 1, 14, 14, cor)
                 linha(m, 1, 14, 14, 1, cor)
@@ -761,7 +762,12 @@ def balcao_do_portao(g, monitor=True, papeis=False, microfone_torto=False):
     cartão de embarque, o microfone de haste; sem o monitor (o furo e os cabos); com os papéis sem letra no tampo; o microfone torto."""
     B = g.B
     inclinado = {"origin": [8, 15, 8], "axis": "x", "angle": -22.5}
-    c = [B((2, 0, 4), (14, 15, 12), "d3d_laminado"), B((1.5, 14.6, 3.5), (14.5, 15.6, 12.5), "d3d_laminado", rot=inclinado),
+    # a 1ª rodada (31/10/2026): a caixa cinza inteira lia como uma lixeira; o rodapé escuro recuado, a faixa azul da companhia na frente (sem
+    # letra) e as quinas de alumínio fazem o púlpito
+    c = [B((3, 0, 5), (13, 1.5, 11), "ferro_escuro"), B((2, 1.5, 4), (14, 15, 12), "d3d_laminado"),
+         B((1.8, 6, 3.6), (14.2, 11, 4), "aco_azul", sem=("south",)),
+         B((1.6, 1.5, 3.6), (2.2, 15, 4.2), "cromado"), B((13.8, 1.5, 3.6), (14.4, 15, 4.2), "cromado"),
+         B((1.5, 14.6, 3.5), (14.5, 15.6, 12.5), "d3d_laminado", rot=inclinado),
          B((10, 15.6, 4.4), (13, 17, 6.2), "plastico_preto", {"north": "tela"})]
     if monitor:
         c.append(B((4, 15.6, 6), (12, 16, 11), "plastico_preto", {"up": "tela"}, rot=inclinado))

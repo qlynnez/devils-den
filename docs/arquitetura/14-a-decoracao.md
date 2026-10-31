@@ -609,7 +609,8 @@ mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente*
 - **OS CÔMODOS DA EMERGÊNCIA** (◆, `InterioresDaEmergencia.promocao`, conta pura; o gancho `comodos` no `parteDois`, logo depois dos setores da
   2S): o `Interiores.ambientes` não muda (a digital das receitas fica a de hoje); a sala promovida é REFEITA com a receita dela e o sorteio da
   2A (`InterioresDaEmergencia.SAL`), como os setores da 2S. A DELEGACIA de 2 andares (as paredes de cima são a base 11 da 2R): das salas de
-  cima de uma porta só (o hall da escada tem mais), a menor é o INTERROGATORIO e as outras, os investigadores (a DELEGACIA refeita: os
+  cima de uma porta só (o hall da escada tem mais), a menor em que a mesa chumbada cabe no meio (9 células ou mais, uma longe da parede; a
+  1ª rodada de fotos achou uma de 6, sem a mesa) é o INTERROGATORIO e as outras, os investigadores (a DELEGACIA refeita: os
   arquivos, as mesas agrupadas com as giratórias, o armário de armas em 30%); a de 1 andar fica com a sala grande de antes, e a mesa da ilha
   vira a mesa chumbada (o `doPredio`, 60%). O QUARTEL: o cômodo do térreo com as células das baias (a base 11) é a GARAGEM_DOS_BOMBEIROS
   (as baias reservadas: o caminhão e a mancha); o maior dos outros do térreo, o PLANTAO; o maior do andar de cima, o
@@ -622,7 +623,8 @@ mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente*
   com o bico para o caminhão; o vestiário na parede, a ROUPA de produtos perigosos em 30%, as mangueiras, a maca em 38%, a bancada, o banco;
   e, no pós-passe, o DESENCARCERADOR da 2C encostado, em 40%); o PLANTÃO (a mesa com a giratória, a CENTRAL DE RÁDIO em 70%, os arquivos, o
   armário, o bebedouro); o ALOJAMENTO (os beliches de ferro com as roupas de cama do quartel da 2S, os armários, a mesa de jantar, o sofá e a
-  TV de tubo); o INTERROGATÓRIO (a MESA CHUMBADA no meio, as duas cadeiras frente a frente, a de lá tombada em 25%, o arquivo, a papelada); a
+  TV de tubo); o INTERROGATÓRIO (a MESA CHUMBADA no meio, posta certa pelo `mesaNoMeio`: cada célula longe da parede, cada rumo; na amostra,
+  em 10 de 10 interrogatórios; as duas cadeiras frente a frente, a de lá tombada em 25%, o arquivo, a papelada); a
   ADMINISTRAÇÃO (os arquivos, a diretoria em 60%: a cadeira de diretor e a fixa da visita, as mesas, o bebedouro, o vaso); a OFICINA (as
   bancadas em corridas e em fileiras, os engradados, os tambores, as caixas); a REVISTA (`InterioresDoAeroporto.revista2A`, abaixo).
 - **O pós-passe da emergência** (`InterioresDaEmergencia.parteTres`, com o sorteio da 2A): na DELEGACIA, a CENTRAL DE RÁDIO na parede (70%;
@@ -646,7 +648,10 @@ mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente*
   portão e as placas; em todos, as variantes dos ORGANIZADORES (a cor da fita do terminal: a azul de hoje, a vermelha, a preta; a
   arrebentada 20%, sem a fita 10%, só a base 5%; a agência do banco não muda). O PAINEL DE PALHETAS (`doTerminal2A`, um por terminal em 60%
   dos regionais e 25% dos internacionais): no alto da parede do saguão (a base 2), senão no da restituição (o pequeno, de 2 ou 3 blocos),
-  senão suspenso na frente da fileira (a base 1); as palhetas caídas no chão embaixo em 40%. A CENA da 2A: a FILA DO ÚLTIMO VOO (o
+  senão o de 1 bloco no alto de um PILAR (60%: o saguão não tem parede de verdade no alto, só os pilares e o vidro; sem o pilar, nenhum
+  painel ficava na parede na amostra e as variantes de 0 a 4 não apareciam: o achado da 2ª rodada de fotos), senão suspenso na frente da
+  fileira (a base 1); as palhetas caídas no chão embaixo em 40%. Medido (60 terminais, 26 internacionais): o painel em 23; 16 blocos na
+  parede ou no pilar (as variantes de 0 a 4: 7, 4, 2, 1 e 2), 25 suspensos, 8 palhetas caídas. A CENA da 2A: a FILA DO ÚLTIMO VOO (o
   `Interiores.Cena`, o `SAL_CENAS` com a chave `0xD3C0_0006L`; 25% dos saguões com a fileira de 4 balcões ou mais): a serpentina com 3 a 8
   malas e bolsas da 2C nas voltas (o emprestado `MIUDO_DOS_CARROS`, pelo `Miudos2C.mala`) e 1 ou 2 carrinhos carregados.
 - **O teto de telhado** (`InterioresDoAeroporto.tetoFirme`): o terminal e a espera têm por teto o TELHADO (o concreto, o rachado ou as tábuas,
@@ -669,20 +674,22 @@ mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente*
   pasta e o copinho, os dois; não tomba), a CENTRAL DE RÁDIO (5: cheia, os nichos vazios com os cabos, o microfone pendurado até o chão, a
   militar oliva com a chave de Morse, a militar saqueada), o QUADRO DA INVESTIGAÇÃO (6: o mapa, os alfinetes, as fotos e o barbante, meio
   despencado, rasgado, despencado de vez), os RISCOS NA PAREDE (7: poucos, a parede cheia, o sol e a casinha, a contagem riscada, a carvão,
-  apagados, as marcas de altura), o EPI DE PRONTIDÃO (6: o cabideiro cheio, meio vazio, vazio com o capacete; o kit, com a bota tombada, com
+  apagados, as marcas de altura; o sulco escuro de sujeira: o risco claro da 1ª rodada sumia no reboco cinza), o EPI DE PRONTIDÃO (6: o
+  cabideiro cheio, meio vazio, vazio com o capacete; o kit, com a bota tombada, com
   o casaco jogado), a ROUPA DE PROTEÇÃO QUÍMICA (6: a amarela, a laranja, rasgada, duas, o cabide com o contador sozinho, a amarela com o
   contador; o tombado, amontoada com o visor para cima), a MANCHA NA BAIA (3), a ESTEIRA DE BAGAGEM (6), o RAIO-X (6, de dois blocos), as
-  BANDEJAS (5), o PÓRTICO (4: o bege, o cinza, sem um painel, com a fita; o tombado, deitado), o BALCÃO DO PORTÃO (4), o PAINEL DE PALHETAS
+  BANDEJAS (5), o PÓRTICO (4: o bege, o cinza, sem um painel, com a fita; o tombado, deitado), o BALCÃO DO PORTÃO (4; o rodapé escuro
+  recuado, a faixa azul da companhia sem letra e as quinas cromadas: a caixa cinza inteira da 1ª rodada lia como uma lixeira), o PAINEL DE PALHETAS
   (7; o tombado, as palhetas caídas), o MONITOR DE VOO (5; o tombado, caído com a tela estilhaçada), a PLACA DE PICTOGRAMA (16: os 6
   pictogramas no amarelo e no azul, suspensos, pendurada por um cabo, na parede; o tombado, caída com a figura para cima) e o CARRINHO DE
   BAGAGEM (6). E as variantes de hoje: o ORGANIZADOR DE FILA (6; o 0 é o de hoje) e o 7º desenho da MESA DE ESCRITÓRIO (o rádio de base).
   Nada de letra (o painel vazio, as telas apagadas, a placa só com o pictograma, o mapa sem palavra, as fotos sem rosto); nada aceso.
 - **As provas** (`Frente2ATest`): na regra de antes, os 20 tipos da amostra do InterioresTest com as digitais do main f4360468, exatas, e o
   terminal (`0x53DBB7D3109E653B`) e o presídio (`0x0F7154152A0556B1`); com a 2A, só a delegacia (`0xE91E7A20A953CBD6`), o quartel
-  (`0xB37B1591E2A0142C`) e o sobrado (`0x55DDAEBE3C140036`: as marcas de altura) mudam entre os 20, e o terminal (`0x3D556F64096B364B`) e o
+  (`0xB37B1591E2A0142C`) e o sobrado (`0x55DDAEBE3C140036`: as marcas de altura) mudam entre os 20, e o terminal (`0x4F0270E583A158F7`) e o
   presídio (`0xDBD109E6EB459A9A`); o LIMITE: nos cômodos que a 2A não refaz, 12.464 móveis de antes iguais, 57 trocados no lugar (a mesa
-  chumbada, a central no lugar do arquivo, o rádio na mesa, as variantes dos organizadores) e 898 novos, todos da lista da 2A (250 cômodos
-  refeitos); a regra do mundo na conta (364 pendurados com o ar e o teto firme, os da parede no alto com a parede atrás, 3.127 peças do chão
+  chumbada, a central no lugar do arquivo, o rádio na mesa, as variantes dos organizadores) e 899 novos, todos da lista da 2A (250 cômodos
+  refeitos); a regra do mundo na conta (351 pendurados com o ar e o teto firme, 11 da parede no alto com a parede atrás, 3.131 peças do chão
   no ar e no piso firme, 122 raio-x com as duas metades); as peças nos lugares delas (cada linha aparece; a complementaridade). A digital do
   aeroporto por dentro (as receitas: `InterioresDoAeroportoTest`) na regra de antes é a de antes, `0x109D2EE627656C63`; com a 2A,
   `0xCE9EBFB02D7592CD` (o saguão a céu aberto dos terminais sem o teto). As provas de antes que a 2A muda passaram a ser feitas na regra de

@@ -735,6 +735,8 @@ public final class InterioresDoAeroporto {
 	static final double PAINEL_NO_REGIONAL = 0.6;
 	static final double PAINEL_NO_INTERNACIONAL = 0.25;
 	static final double PALHETAS_NO_CHAO = 0.4;
+	/** O painel pequeno no pilar, quando nenhuma parede de verdade sobe no saguão nem na restituição (antes do suspenso). */
+	static final double PAINEL_NO_PILAR = 0.6;
 	static final double BALCAO_NO_PORTAO = 0.85;
 	static final double FILA_NO_PORTAO = 0.5;
 	static final double RAIO_X = 0.85;
@@ -1249,9 +1251,11 @@ public final class InterioresDoAeroporto {
 	/**
 	 * O PAINEL DE PALHETAS do terminal (AE 14, ⚑; um por terminal em 60% dos regionais e 25% dos internacionais): no saguão do check-in, de 3 a
 	 * 6 blocos de largura (de 1 ou 2 de altura), NO ALTO DA PAREDE (a base 2: no 2º e no 3º bloco acima do piso, onde a parede de verdade
-	 * sobe), de preferência na de trás, virado para a frente; sem parede, SUSPENSO na frente da fileira (a base 1). Cada bloco: todo preto
-	 * (50%), com as palhetas faltando (30%), com as tortas (15%), a moldura vazia (5%); o de 2 blocos pendurado torto (10%). Embaixo, as
-	 * palhetas caídas no chão (40%: o tombado, de 1 a 4).
+	 * sobe), de preferência na de trás, virado para a frente; sem parede, o pequeno na da restituição; sem ela, o de 1 bloco NO ALTO DE UM
+	 * PILAR (60%: o saguão não tem parede de verdade no alto, só os pilares e o vidro; a 2ª rodada de fotos, 31/10/2026: na amostra, nenhum
+	 * painel ficava na parede, e as variantes de 0 a 4 não apareciam); senão, SUSPENSO na frente da fileira (a base 1). Cada bloco: todo preto
+	 * (50%), com as palhetas faltando (30%), com as tortas (15%), a moldura vazia (5%); o pendurado torto (10%). Embaixo, as palhetas caídas no
+	 * chão (40%: o tombado, de 1 a 4).
 	 */
 	static void doTerminal2A(Predio p, List<Comodo> comodos, Interiores.Sala[] salas) {
 		if (!RegraDa2A.ativa() || Ambiente.doTipo(p.tipo()) != Ambiente.SAGUAO) {
@@ -1293,6 +1297,9 @@ public final class InterioresDoAeroporto {
 					q = qr;
 				}
 			}
+		}
+		if (postas.isEmpty() && q.r.nextDouble() < PAINEL_NO_PILAR) {
+			postas = naParedeAlta(s, q, 1, 1, rumoDoCheckIn, torto);
 		}
 		if (postas.isEmpty()) {
 			postas = suspenso(s, q, balcoes, largura, rumoDoCheckIn);

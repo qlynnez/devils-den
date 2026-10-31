@@ -139,17 +139,22 @@ final class IrNosPublicos2A {
 		COISAS.put("enfermaria_do_presidio", new Coisa(pr, PRESIDIO, null, Ambiente.ENFERMARIA, false, false));
 		COISAS.put("oficina_do_presidio", new Coisa(pr, PRESIDIO, null, Ambiente.OFICINA_DO_PRESIDIO, false, false));
 		COISAS.put("riscos_do_presidio", new Coisa(pr, PRESIDIO, m(Mobilia.RISCOS_NA_PAREDE, x -> true), null, false, false));
+		// a 2ª rodada (31/10/2026): o cômodo de longe não mostrava as bancadas da oficina nem o raio-x da revista do presídio
+		COISAS.put("bancada_da_oficina", new Coisa(pr, PRESIDIO, m(Mobilia.BANCADA_DE_FERRAMENTAS, x -> true), Ambiente.OFICINA_DO_PRESIDIO, false, false));
+		COISAS.put("raio_x_do_presidio", new Coisa(pr, PRESIDIO, m(Mobilia.ESTEIRA_DE_RAIO_X, x -> !x.pes()), Ambiente.REVISTA, false, false));
 		Onde c = Onde.CIDADE;
 		COISAS.put("garagem", new Coisa(c, QUARTEL, null, Ambiente.GARAGEM_DOS_BOMBEIROS, false, false));
 		COISAS.put("cabideiro", new Coisa(c, QUARTEL, m(Mobilia.EPI_DE_PRONTIDAO, x -> x.variante() <= 2 && !tombado(x)), null, false, false));
 		COISAS.put("kit", new Coisa(c, QUARTEL, m(Mobilia.EPI_DE_PRONTIDAO, x -> x.variante() >= 3), null, false, false));
-		COISAS.put("roupa", new Coisa(c, QUARTEL, m(Mobilia.ROUPA_DE_PROTECAO_QUIMICA, x -> !tombado(x)), null, false, false));
+		COISAS.put("roupa", new Coisa(c, QUARTEL, m(Mobilia.ROUPA_DE_PROTECAO_QUIMICA, x -> !de(x, 4) && !tombado(x)), null, false, false));
+		COISAS.put("roupa_contador", new Coisa(c, QUARTEL, m(Mobilia.ROUPA_DE_PROTECAO_QUIMICA, x -> de(x, 4) && !tombado(x)), null, false, false));
 		COISAS.put("roupa_caida", new Coisa(c, QUARTEL, m(Mobilia.ROUPA_DE_PROTECAO_QUIMICA, IrNosPublicos2A::tombado), null, false, false));
 		COISAS.put("mancha", new Coisa(c, QUARTEL, m(Mobilia.MANCHA_NA_BAIA, x -> true), null, false, false));
 		COISAS.put("plantao", new Coisa(c, QUARTEL, null, Ambiente.PLANTAO, false, false));
 		COISAS.put("central", new Coisa(c, x -> DELEGACIA.test(x) || QUARTEL.test(x), m(Mobilia.CENTRAL_DE_RADIO, x -> true), null, false, false));
 		COISAS.put("radio_na_mesa", new Coisa(c, x -> DELEGACIA.test(x) || QUARTEL.test(x), m(Mobilia.MESA_DE_ESCRITORIO, x -> de(x, 6)), null, false, false));
 		COISAS.put("alojamento", new Coisa(c, QUARTEL, null, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, false, false));
+		COISAS.put("beliche_do_alojamento", new Coisa(c, QUARTEL, m(Mobilia.BELICHE, x -> true), Ambiente.ALOJAMENTO_DOS_BOMBEIROS, false, false));
 		COISAS.put("interrogatorio", new Coisa(c, DELEGACIA, null, Ambiente.INTERROGATORIO, false, false));
 		COISAS.put("investigadores", new Coisa(c, DELEGACIA, null, Ambiente.DELEGACIA, true, false));
 		COISAS.put("mesa_chumbada", new Coisa(c, DELEGACIA, m(Mobilia.MESA_DE_INTERROGATORIO, x -> true), null, false, false));
@@ -259,8 +264,29 @@ final class IrNosPublicos2A {
 				}
 				double mx = p.x0() + sx / cm.tamanho();
 				double mz = p.z0() + sz / cm.tamanho();
+				double[] camera;
+				if (coisa.equals("fila_do_ultimo_voo")) {
+					// a câmera nas malas da fila (a 2ª rodada, 31/10/2026: do canto do saguão de 959 células, a cena nem aparecia)
+					double bx = 0;
+					double bz = 0;
+					int nb = 0;
+					for (Interiores.Emprestado e : mob.emprestados()) {
+						if (e.qual() == Interiores.Emprestimo.MIUDO_DOS_CARROS && e.y() == p.piso() + cm.y && cm.contem(e.x() - p.x0(), e.z() - p.z0())) {
+							bx += e.x() + 0.5;
+							bz += e.z() + 0.5;
+							nb++;
+						}
+					}
+					if (nb > 0) {
+						mx = bx / nb;
+						mz = bz / nb;
+					}
+					camera = pertoDe(p, cm, mob, mx, mz, 4.5);
+				} else {
+					camera = noComodo(p, cm, mob, mx, mz, coisa.equals("saguao_sem_teto"));
+				}
 				l.add(new Alvo(mx, p.piso() + cm.y, mz, 0f, String.format(Locale.ROOT, "%s (%d células) no %s em (%.0f, %d, %.0f)", coisa, cm.tamanho(), nome, mx,
-						p.piso() + cm.y, mz), noComodo(p, cm, mob, mx, mz, coisa.equals("saguao_sem_teto"))));
+						p.piso() + cm.y, mz), camera));
 			}
 		}
 		l.sort(Comparator.comparingDouble(a -> Math.hypot(a.x() - px, a.z() - pz)));
@@ -370,6 +396,31 @@ final class IrNosPublicos2A {
 		double cz = p.z0() + melhor / c.largura + 0.5;
 		float yaw = (float) Math.toDegrees(Math.atan2(-(mx - cx), mz - cz));
 		return new double[] {cx, y + (doAlto ? 7 : 0.1), cz, yaw, doAlto ? 35 : 12};
+	}
+
+	/** A câmera a 'dist' de um ponto do cômodo (a cena): a célula livre com a distância mais perto de 'dist', 1 acima do chão, olhando para ele. */
+	static double[] pertoDe(Predio p, Comodos.Comodo c, Interiores.Mobiliado mob, double mx, double mz, double dist) {
+		int y = p.piso() + c.y;
+		java.util.Set<Long> ocup = ocupadas(mob, y);
+		int melhor = -1;
+		double erro = Double.MAX_VALUE;
+		for (int i : c.celulas) {
+			int x = p.x0() + i % c.largura;
+			int z = p.z0() + i / c.largura;
+			double e = Math.abs(Math.hypot(x + 0.5 - mx, z + 0.5 - mz) - dist);
+			if (!ocup.contains(BlockPos.asLong(x, y, z)) && !c.reservada[i] && e < erro) {
+				erro = e;
+				melhor = i;
+			}
+		}
+		if (melhor < 0) {
+			return null;
+		}
+		double cx = p.x0() + melhor % c.largura + 0.5;
+		double cz = p.z0() + melhor / c.largura + 0.5;
+		float yaw = (float) Math.toDegrees(Math.atan2(-(mx - cx), mz - cz));
+		float pitch = (float) Math.toDegrees(Math.atan2(1.0 + 1.62 - 0.4, Math.max(0.5, Math.hypot(mx - cx, mz - cz))));
+		return new double[] {cx, y + 1.0, cz, yaw, pitch};
 	}
 
 	/** O móvel está num pedaço do saguão a céu aberto? */

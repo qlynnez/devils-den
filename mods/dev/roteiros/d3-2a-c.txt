@@ -1,0 +1,29 @@
+# A FRENTE 2A (31/10/2026): a 4ª rodada, num mundo NOVO (teste_d3_2a_d), a semente 20261003, depois do julgamento da 3ª (o d3-2a-b). O
+# que ela refaz: o PAINEL DE PALHETAS no alto do pilar (a amostra não tinha nenhum painel na parede: o saguão não tem parede de verdade no
+# alto; agora o de 1 bloco no pilar, antes do suspenso) e a FILA DO ÚLTIMO VOO com a câmera nas malas (do canto do saguão de 959 células a
+# cena nem aparecia). A origem fixa das buscas: a metrópole das rodadas (-2720, -4573); 25 s de espera na chegada a cada lugar longe.
+mundo teste_d3_2a_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd publicos2a origem -2720 -4573
+comando dd publicos2a ir painel 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_painel
+comando dd publicos2a ir painel 1 diagonal 3 0
+sincronizar 20000
+esperar 150
+foto d3a_painel_2
+comando dd publicos2a ir fila_do_ultimo_voo 0 diagonal 3 0
+sincronizar 20000
+esperar 500
+foto d3a_fila_do_ultimo_voo

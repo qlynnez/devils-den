@@ -93,7 +93,7 @@ pendências, não contam entre os 289; todas A, todas na onda 1 ([[plano-onda1]]
 
 Não conta entre os 289. Na onda 2, na frente **2A** (o aeroporto por dentro).
 
-- [ ] **A** ⚑ o saguão a céu aberto — o saguão do terminal mobiliado mesmo sem o teto · **2A** · [o conserto da onda 1, [[LEIA]]]
+- [x] **A** ⚑ o saguão a céu aberto — o saguão do terminal mobiliado mesmo sem o teto · **2A** · [o conserto da onda 1, [[LEIA]]]
   O dono (25/10/2026): "Sim, mobilia o saguão a céu aberto na onda 2." Hoje o `Interiores` não trata como cômodo o saguão que perdeu o
   teto no corte dos andares (5 dos 8 internacionais a até 32.000 blocos na semente 20261003), e o terminal fica sem nenhum balcão de
   check-in. Os móveis do saguão (o check-in, os assentos, o carrinho de bebê, o lixo) gastos pelo tempo; a digital do aeroporto muda com
@@ -152,14 +152,14 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **B** `comodos_do_quartel_e_da_delegacia` — os cômodos do quartel e da delegacia · **2A** · [EM 40] ◆
+- [x] **B** `comodos_do_quartel_e_da_delegacia` — os cômodos do quartel e da delegacia · **2A** · [EM 40] ◆
   Os ambientes novos no fim do `Ambiente`: a GARAGEM_DOS_BOMBEIROS, o PLANTAO e o ALOJAMENTO do quartel; o INTERROGATORIO, a SALA_DE_PROVAS e
   o CARTORIO da delegacia; a escolha pelo andar, pela porta de aço e pelo tamanho. Variações: a delegacia de 1 andar (o interrogatório no
   canto da sala grande, no lugar da ilha de hoje) e a de 2, com as salas; o quartel de 2 ou de 3 baias; o do aeroporto. Pede a base 11 (as
   paredes do andar de cima da delegacia ◆). A SALA_DE_PROVAS e o CARTORIO nascem na onda 4, com o `armario_de_provas` e a
   `maquina_de_escrever`. O ALOJAMENTO é pedido também pelos `interiores_da_base`: um nome com a receita pelo tipo do prédio, ou dois (a fase 0
   decide).
-- [ ] **B** `comodos_do_presidio` — a administração, a revista, a enfermaria e a oficina do presídio · **2A** · [LA 33] ◆ ?7
+- [x] **B** `comodos_do_presidio` — a administração, a revista, a enfermaria e a oficina do presídio · **2A** · [LA 33] ◆ ?7
   Variações: a administração com a diretoria; a revista com o pórtico e o raio-x; a enfermaria (50%); a oficina de marcenaria (as bancadas e
   as tábuas) e a de costura (com a `maquina_de_costura`, onda 4); a sala saqueada na administração. Pede a base 11 (os retângulos publicados).
   A oficina do presídio pede nome próprio (não é a OFICINA do posto); a REVISTA é a mesma do terminal. A ?7 respondida (18/10/2026): vale o código; o corredor, a administração e a sala de revista não ficam vazios.
@@ -168,7 +168,7 @@ objeto pequeno e a cena.
   retângulos da administração, da revista e dos pavilhões do presídio; as paredes de dentro do andar de cima da delegacia (o
   `Estabelecimentos.delegacia` ◆). Servem: a moto da polícia no pátio, o `patio_de_apreensao`, o `caminhao_na_baia`, a
   `frota_dos_bombeiros`, o carro de treino do `carro_do_teto_cortado`, os `comodos_do_presidio`, os `comodos_do_quartel_e_da_delegacia`.
-- [ ] **B** base 6 — a variante maior (não conta entre os 289) · **2A** · [julgamento, a variante]
+- [x] **B** base 6 — a variante maior (não conta entre os 289) · **2A** · [julgamento, a variante]
   Subir o `BlocoMovelComVariante.MAXIMO` (hoje 5: a mesa de escritório já usa os 6 desenhos) para o 7º e o 8º desenho da mesa (a
   `central_de_radio` e a `maquina_de_escrever`); a variante num guardado (o `armario_do_soldado`: o `BlocoGuardado` não tem); a variante num
   móvel de dois blocos (a colcha do `quarto_de_crianca`, a cama do `leito_de_uti`). O blockstate de todo móvel com variante muda: conferir
@@ -196,17 +196,17 @@ objeto pequeno e a cena.
   Onde: os bloqueios, a porta da delegacia, o prédio caído · ocasional a rara. Variações: esticada; frouxa; partida, pendurada de um lado;
   caída no asfalto; enrolada no poste; desbotada; o X de duas fitas na porta da delegacia; a interdição com a picape, só com os cavaletes ou
   só a fita caída. Pede a base 7 (o segundo material e as pontas fora dos postes, onda 2); o plano `Bloqueios` escolhe os pares.
-- [ ] **B** `mesa_de_interrogatorio` — a mesa chumbada com a argola e as algemas · **2A** · [EM 10]
+- [x] **B** `mesa_de_interrogatorio` — a mesa chumbada com a argola e as algemas · **2A** · [EM 10]
   Onde: a delegacia (o INTERROGATORIO) · ocasional. Variações: só a argola; as algemas abertas presas na argola (30%); a pasta e o copinho; a
   cadeira do lado de lá tombada; a gasta. Não tomba.
-- [ ] **B** `central_de_radio` — o rádio de base na mesa e a estante dos rádios de mão · **2A** · [EM 12]
+- [x] **B** `central_de_radio` — o rádio de base na mesa e a estante dos rádios de mão · **2A** · [EM 12]
   Onde: a delegacia (o PLANTAO), o quartel, a sala de controle; a SALA_DE_RADIO das bases · ocasional. Variações: a variante na mesa (o 7º
   desenho da `mesa_de_escritorio`); a central cheia; os nichos vazios com os cabos soltos; o microfone pendurado até o chão; tombada com os
   rádios no chão; a gasta; a forma militar (os rádios oliva, a chave de Morse) e a saqueada (da `bancada_de_radio`, fundida). Pede a base 6.
-- [ ] **B** `quadro_de_investigacao` — o mapa da cidade, os alfinetes, as fotos e o barbante · **2A** · [EM 13]
+- [x] **B** `quadro_de_investigacao` — o mapa da cidade, os alfinetes, as fotos e o barbante · **2A** · [EM 13]
   Onde: a delegacia, o quartel · ocasional. Variações: o mapa só (sem palavra); com os alfinetes; o quadro com as fotos e o
   barbante; meio despencado; rasgado; as fotos caídas no chão; 2 ou 3 emendados (raríssimo). Na parede (o CIMA).
-- [ ] **B** `riscos_na_parede` — os riscos de contagem na parede · **2A** · [EM 17]
+- [x] **B** `riscos_na_parede` — os riscos de contagem na parede · **2A** · [EM 17]
   Onde: a cela (da delegacia e do presídio); as marcas de altura na casa (da `riscos_na_parede` das lacunas, fundida) · ocasional.
   Variações: poucos; a parede cheia; com o desenho riscado (o sol, a casinha); a contagem riscada (o X); a giz, a carvão; apagados pela
   metade. Na parede, sem colisão; risco não é letra.
@@ -286,10 +286,10 @@ objeto pequeno e a cena.
   Onde: as calçadas · comum na avenida. Variações: inteiro; desbotado; sem as tampas (a corrente pendurada); torto, batido (1 em 4 com o
   carro encostado: o `NoPoste` aceita o hidrante como alvo); arrancado, deitado com o toco; branco ou prata (5%); a ferrugem 1 a 3. Seco. A
   reserva na `Sinalizacao`.
-- [ ] **B** `epi_de_prontidao` — o cabideiro aberto e as botas com a calça arriada · **2A** · [EM 23]
+- [x] **B** `epi_de_prontidao` — o cabideiro aberto e as botas com a calça arriada · **2A** · [EM 23]
   Onde: a garagem do quartel, do lado da baia, nunca dentro · ocasional. Variações: o cabideiro cheio, meio vazio, vazio ou tombado; o kit
   inteiro, com uma bota tombada, com o casaco jogado; a fila de 2 a 4 kits. A farda vazia. Pede a GARAGEM; as botas no módulo do calçado.
-- [ ] **B** `roupa_de_protecao_quimica` — a roupa de produtos perigosos e o contador de radiação · **2A** · [EM 25]
+- [x] **B** `roupa_de_protecao_quimica` — a roupa de produtos perigosos e o contador de radiação · **2A** · [EM 25]
   Onde: a garagem do quartel · rara. Variações: pendurada; caída amontoada, o visor para cima; rasgada; duas lado a lado; o cabide vazio com
   o contador sozinho; a laranja. O contador mudo.
 - [x] **B** `desencarcerador` — as ferramentas hidráulicas de resgate · **2C** · [EM 26] (nota 3, sobe a B: o `carro_do_teto_cortado` usa)
@@ -632,7 +632,7 @@ objeto pequeno e a cena.
   terminal destruído (a densidade de 15%, as lojas reviradas); o hangar grande e o hangarzinho. A IMIGRACAO e as caras FREE SHOP e
   REVISTARIA nascem na onda 4, com os itens que as definem; a REVISTA ganha o raio-x e o pórtico na onda 2. As fotos de antes do terminal
   deixam de valer (a ?13 respondida: pode continuar).
-- [ ] **B** base 2 — a parede no alto (não conta entre os 289) · **2A** · [julgamento, a parede no alto]
+- [x] **B** base 2 — a parede no alto (não conta entre os 289) · **2A** · [julgamento, a parede no alto]
   O 2º e o 3º bloco da parede do saguão de pé-direito duplo (o CIMA de hoje só põe no bloco de cima do piso). Serve o `painel_de_palhetas`.
 
 #### Estrutura nova
@@ -679,30 +679,30 @@ objeto pequeno e a cena.
   Onde: a sala de embarque, o meio do saguão; o metrô (emprestado pelo `metro_na_decoracao`) · define a espera; 60% dos saguões. Variações:
   o perfurado de aço; o estofado azul ou preto; com a mesinha e a lixeira; sem os assentos (só a viga e os braços); de um lado só; a fileira
   tombada. As vizinhas emendam.
-- [ ] **B** `esteira_de_bagagem` — a esteira coletora atrás do check-in ⚑ · **2A** · [AE 2]
+- [x] **B** `esteira_de_bagagem` — a esteira coletora atrás do check-in ⚑ · **2A** · [AE 2]
   Onde: atrás da fileira do check-in · 80% das fileiras. Variações (6 desenhos): a reta; a curva; a boca com a cortina inteira; a boca com as
   tiras faltando; a reta sem a lona; a reta com a mala esquecida. A mesma família de desenho da `esteira_de_roletes`.
-- [ ] **B** `esteira_de_raio_x` — o túnel do raio-x com a mesa de roletes e as bandejas · **2A** · [AE 5]
+- [x] **B** `esteira_de_raio_x` — o túnel do raio-x com a mesa de roletes e as bandejas · **2A** · [AE 5]
   Onde: a revista do terminal; a do presídio (com os `comodos_do_presidio`) · 85% dos terminais. Variações: o túnel inteiro; a cortina
   rasgada; o painel arrombado com os fios para fora (o saque do cobre); a mala presa no túnel; as bandejas em pilha, caídas em leque, com os
   pertences, viradas.
-- [ ] **B** `portico_detector` — o pórtico detector de metais · **2A** · [AE 6]
+- [x] **B** `portico_detector` — o pórtico detector de metais · **2A** · [AE 6]
   Onde: a revista do terminal e do presídio · 1 por linha de raio-x. Variações: inteiro; tombado (deitado, 2 blocos); sem um painel; com a
   fita de interdição do organizador. O vão passa.
-- [ ] **B** `balcao_do_portao` — o púlpito do portão · **2A** · [AE 11] ?1
+- [x] **B** `balcao_do_portao` — o púlpito do portão · **2A** · [AE 11] ?1
   Onde: a sala de embarque · define o portão. Variações: inteiro; sem o monitor; com os papéis sem letra no tampo; tombado; o número na
   parede inteiro, desbotado ou meio apagado, ou sozinho sem o balcão (a ?1 respondida: o número pintado pela 1R, na onda 1).
-- [ ] **B** `painel_de_palhetas` — o painel de voos de palhetas, vazio ⚑ · **2A** · [AE 14]
+- [x] **B** `painel_de_palhetas` — o painel de voos de palhetas, vazio ⚑ · **2A** · [AE 14]
   Onde: o alto da parede do saguão (base 2); suspenso (base 1) · 25 a 60% dos terminais. Variações: todo preto; com palhetas faltando; com
   palhetas tortas (lisas, como uma letra que não se lê); a moldura vazia; pendurado torto; as palhetas caídas no chão.
-- [ ] **B** `monitor_de_voo` — as telas planas apagadas ⚑ · **2A** · [AE 15]
+- [x] **B** `monitor_de_voo` — as telas planas apagadas ⚑ · **2A** · [AE 15]
   Onde: o saguão, o portão, a restituição; o metrô (emprestado) · 35 a 60%. Variações: as duas apagadas; uma trincada; uma faltando (os
   cabos pendurados); as duas faltando; o pedestal tombado com a tela no chão; o pendurado torto por um cabo (base 1). Os televisores do
   pedido.
-- [ ] **B** `placa_de_pictograma` — a placa suspensa com os 6 pictogramas · **2A** · [AE 16] ?9
+- [x] **B** `placa_de_pictograma` — a placa suspensa com os 6 pictogramas · **2A** · [AE 16] ?9
   Onde: todo o terminal; o metrô (emprestada) · 60% dos cômodos. Variações: os 6 pictogramas (as silhuetas de homem e de mulher no sanitário: a ?9 respondida); suspensa
   (base 1); pendurada por um cabo; caída no chão; na parede (o CIMA); o fundo amarelo ou azul. Sem palavra.
-- [ ] **B** `carrinho_de_bagagem` — o carrinho de bagagem e a fila encaixada · **2A** · [AE 21]
+- [x] **B** `carrinho_de_bagagem` — o carrinho de bagagem e a fila encaixada · **2A** · [AE 21]
   Onde: o saguão, a restituição · 60% dos saguões. Variações: vazio; com a mala e a bolsa; com a mochila; a fila de três encaixados (as
   vizinhas emendam a fila de 6 a 12); tombado; sem uma roda.
 - [ ] **C** `maquina_de_embalar_malas` — a plastificação: o prato, o mastro, o filme verde · **4A** · [AE 7]
@@ -729,7 +729,7 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **B** `organizador_de_fila` — as variantes do organizador, a serpentina e a fila do último voo ⚑ · **2A** · [AE 9]
+- [x] **B** `organizador_de_fila` — as variantes do organizador, a serpentina e a fila do último voo ⚑ · **2A** · [AE 9]
   Onde: o check-in, a revista, o portão · a serpentina em 50 a 60%; a cena em 25%. Variações (6 desenhos): a fita azul de hoje, a vermelha,
   a preta, a arrebentada pendurada, sem a fita, só a base; a serpentina inteira ou derrubada (40 a 70% dos postes tombados); a cena rara "a
   fila do último voo" (3 a 8 malas, bolsas e mochilas nas voltas, 1 ou 2 carrinhos de bagagem). O desenho 0 mantém a agência como está.

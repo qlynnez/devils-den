@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 31/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt)
 ---
 
 # Ferramentas de teste
@@ -437,6 +437,64 @@ altura da cama, o paiol meio enterrado com a rampa de terra, dos quatro lados e 
 Dentro dos cômodos de 3 de largo, a câmera a 4 blocos na diagonal cai na parede (o espectador vê através dela): a 2 blocos, de frente ou
 de trás; a peça do chão com o olho 2,1 acima do piso (a ALT 0; com a -1, o olho fica rente ao chão); a faixa de lado (ao longo do
 corredor: a frente dela aponta para a parede) e de cima.
+
+### A frente 2A da decoração parte 3 (31/10/2026): o /dd publicos2a e os roteiros d3-2a
+A emergência (a delegacia, o quartel, o presídio) e o aeroporto por dentro da 2A ([[14-a-decoracao]], [[12-os-aeroportos]]). Os comandos
+(o `IrNosPublicos2A`; proposta do agente):
+- `/dd publicos2a origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador). ⚑ A 1ª rodada buscava a partir da câmera,
+  que andava de busca em busca: o kit saiu a 5.000 blocos do quartel da garagem e o terminal a 30.000 da metrópole. Com a origem na
+  metrópole das rodadas, cada busca do jogo acha a mesma coisa que o `Publicos2ANasBuscasTest` mede (a menos do chão: abaixo).
+- `/dd publicos2a ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem. Dentro de um cômodo, a CÂMERA DE PERTO
+  (`deperto`: a até 3 células na frente do móvel, ou de um lado, ou de trás, numa célula sem móvel, de 3/4 quando dá, olhando para ele na
+  altura dele; o pendurado, com o olho 1,5 abaixo dele: do chão, o monitor do saguão de pé-direito duplo saía visto por baixo); o cômodo,
+  da célula livre mais longe do meio (o saguão a céu aberto, de 7 acima, de cima); a fila do último voo, a 4,5 das malas da cena, 1 acima
+  do chão; fora de um cômodo (a mancha da baia), a VISTA do `IrNaColeta.voar`. As COISAS: os cômodos (`garagem`, `plantao`, `alojamento`,
+  `interrogatorio`, `investigadores`, `administracao`, `revista_do_presidio`, `enfermaria_do_presidio`, `oficina_do_presidio`,
+  `saguao_sem_teto`), as peças (`cabideiro`, `kit`, `roupa`, `roupa_contador`, `roupa_caida`, `mancha`, `central`, `radio_na_mesa`,
+  `beliche_do_alojamento`, `mesa_chumbada`, `quadro`, `quadro_despencado`, `riscos`, `marcas_de_altura`, `riscos_do_presidio`,
+  `bancada_da_oficina`, `raio_x_do_presidio`, `check_in_sem_teto`, `esteira`, `esteira_boca`, `esteira_mala`, `serpentina`,
+  `organizador_arrebentado`, os `carrinho*`, os `monitor*`, as `placa*`, `painel`, `painel_suspenso`, `palhetas_no_chao`, `raio_x`,
+  `raio_x_arrombado`, `portico`, `portico_tombado`, `bandejas`, `balcao_do_portao`) e a cena (`fila_do_ultimo_voo`). As buscas: o terminal
+  pelos aeroportos (`IrNaDecoracao.terminais`) a 4.000, 12.000, 24.000 e 32.000; o presídio pelo índice dos presídios a até 64.000; a
+  delegacia, o quartel e a casa pelas plantas a 2.000, 6.000 e 16.000.
+- `/dd publicos2a contar RAIO`: quantas de cada coisa a até RAIO, no chat e no log.
+- `/dd publicos2a vitrine` e `/dd publicos2a vitrine ver N [PARTE]`: o tablado com uma fileira por bloco da 2A (as 16 novas, o organizador
+  de fila e o 7º desenho da mesa de escritório), cada variante inteira, o gasto e o tombado; o de parede com a parede atrás, o pendurado com o
+  teto em cima, o da parede no alto (a base 2) com a parede atrás a 2 do chão, o de dois blocos com as duas metades. O "ver" põe a câmera de
+  frente para a fileira N, de 5 em 5 colunas (a PARTE 0, as 5 primeiras; a 1, as seguintes; até 3), de 3,5 a 5,2 blocos dela (o que cabe
+  na largura da foto). Com a câmera virada para o sul, a 1ª coluna (a variante 0) fica na DIREITA da foto.
+
+**As buscas na conta** (o `Publicos2ANasBuscasTest`, no mundo da semente 20261003, da metrópole das rodadas (-2720, -4573)): o quartel
+(a garagem, o cabideiro, o plantão, o rádio na mesa, o alojamento) a ~440; a central e os riscos da delegacia a ~130; as marcas de altura a
+143; o interrogatório, a mesa chumbada e os investigadores a ~3.655; o presídio (a administração, a revista, a oficina, os riscos) a ~3.810,
+a enfermaria e o raio-x da revista a ~10.800; o terminal mais perto, o internacional sem o teto do saguão, a 12.952 (o check-in, a esteira,
+a serpentina, os carrinhos, o monitor, as placas, o raio-x, o pórtico, as bandejas); o balcão do portão a 17.048; o painel (no pilar) a
+25.865; a fila do último voo a 31.175. Nenhum painel suspenso nem palhetas caídas a até 32.000 (na amostra do Frente2ATest, sim).
+
+**No jogo, os prédios não ficam onde a conta diz** (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). O que o jogo achou
+da origem fixa (as rodadas 2 a 4):
+
+| coisa | no jogo |
+|---|---|
+| a garagem, o cabideiro, a roupa caída, o plantão, o rádio na mesa, o alojamento e o beliche | o quartel de (-2369, 70, -4318) |
+| a central, o interrogatório (24 células), a mesa chumbada, os investigadores e o quadro | a delegacia de (-2640..-2632, 71..75, -4637..-4631) |
+| os riscos e o quadro despencado | a delegacia de (-3319..-3308, 64, 846..847) (na conta, a 125 da metrópole) |
+| as marcas de altura | o sobrado de (-2808, 76, -4686) |
+| o kit e a mancha | o quartel de (257..260, 64, -253) |
+| a roupa vestida (as duas) | o quartel de (6854, 65, 10392) |
+| a administração e os riscos do presídio | o presídio de (-2499..-2483, 71..72, -8802..-8785) |
+| a revista, o raio-x, a oficina, a bancada e a enfermaria do presídio | o presídio de (-8919..-8891, 69..73, 4218..4241) |
+| o saguão a céu aberto (653 células), o check-in, a esteira, a serpentina, os carrinhos, o monitor, as placas, o raio-x, o pórtico e as bandejas | o terminal de (7187..7354, 69..75, 3640..3667) |
+| o balcão do portão e o pórtico tombado | o terminal de (3320..3500, 80..84, -20457..-20446) |
+| o raio-x arrombado e o painel | o terminal de (8190..8214, 71..82, -28015..-27996) |
+| a fila do último voo (959 células) | o terminal de (-22654, 79, -28543) |
+
+**Os roteiros:** o d3-2a (a 1ª rodada no teste_d3_2a, 04:01 a 04:11, que achou os problemas; a FINAL no teste_d3_2a_b, 04:25 a 04:36: a
+vitrine de 5 em 5 e as 47 coisas da origem fixa), o d3-2a-b (teste_d3_2a_c, 04:39 a 04:47: os riscos e o balcão redesenhados, na vitrine e
+no mundo; as fotos que saíram no céu; a roupa vestida, a bancada da oficina, o raio-x do presídio, o beliche do alojamento) e o d3-2a-c
+(teste_d3_2a_d: o painel no pilar e a fila com a câmera nas malas).
+⚑ A 1ª foto de um lugar longe sai no CÉU (os chunks ainda por desenhar: o saguão a céu aberto, a revista do presídio, o balcão do portão, o
+raio-x arrombado e a fila da 2ª rodada): o `sincronizar` só espera os comandos do servidor; na chegada a um lugar novo, `esperar 500` (25 s).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
