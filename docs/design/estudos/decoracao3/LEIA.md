@@ -14,7 +14,7 @@ em `f3cf1083`, que envelhece).
 **A onda 1 feita e integrada (18/10/2026), para o dono revisar; o conserto das 5 fotos que falharam feito, integrado no main
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
-conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-50]]); a 2B e a 2R feitas e integradas (`70d63fb8` e `415293a0`, 30/10/2026; as
+conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B e a 2R feitas e integradas (`70d63fb8` e `415293a0`, 30/10/2026; as
 pranchas em `docs/design/fotos/decoracao3-2b/` e `decoracao3-2r/`); a próxima é a 2C.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
 registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B e as 11 da 2R (74 ao todo).
