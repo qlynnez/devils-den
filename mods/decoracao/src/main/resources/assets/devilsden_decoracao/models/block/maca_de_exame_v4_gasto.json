@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/maca_de_exame_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

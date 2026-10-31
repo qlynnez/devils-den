@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/regua_de_gases_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_calha_gasto",
+    "d3s_calha": "devilsden_decoracao:block/d3s_calha_gasto",
+    "plastico_verde": "devilsden_decoracao:block/plastico_verde_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

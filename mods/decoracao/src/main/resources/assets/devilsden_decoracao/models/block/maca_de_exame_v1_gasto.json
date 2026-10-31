@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/maca_de_exame_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3s_vinil": "devilsden_decoracao:block/d3s_vinil_gasto"
+  }
+}

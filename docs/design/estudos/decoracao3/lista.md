@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -385,7 +385,7 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **B** `bau_de_pe_de_cama` — o baú de pé de cama (guardado) · **2S** · [MI 5]
+- [x] **B** `bau_de_pe_de_cama` — o baú de pé de cama (guardado) · **2S** · [MI 5]
   Onde: o alojamento · ocasional. Variações: fechado com a argola do cadeado; aberto e vazio; arrombado, a tampa caída; tombado entreaberto;
   o de madeira crua (raro). O guardado de hoje: o da receita nasce vazio.
 - [x] **B** `mapa_de_operacoes` — o mapa de operações, sem letra · **2B** · [MI 14]
@@ -422,7 +422,7 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **B** `beliche_do_quartel` — a roupa de cama e o estrado despencado · **2S** · [MI 2]
+- [x] **B** `beliche_do_quartel` — a roupa de cama e o estrado despencado · **2S** · [MI 2]
   Onde: o alojamento · comum; o despencado ocasional. Variações: arrumado com o cobertor oliva; o colchão enrolado no estrado nu; desfeito;
   o de antes (o da cela); despencado, o estrado de cima em diagonal até o chão. O `beliche` ganha variante.
 - [x] **B** `caixa_militar_aberta` — a caixa militar aberta, arrombada, desmanchada · **2B** · [MI 18]
@@ -462,10 +462,10 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `partida_as_pressas` — o alojamento evacuado · **2S** · [MI 7]
+- [x] **B** `partida_as_pressas` — o alojamento evacuado · **2S** · [MI 7]
   Onde: 1 alojamento por base · rara (1 em 4 bases). Variações: só o térreo revirado; os dois andares; o `colchao_no_chao` arrastado até a
   porta; os capacetes em fila perto da porta. Os objetos e, às vezes, as armas largadas (o dono, 18/10/2026). O `SAL_CENAS`.
-- [ ] **B** `paiol_arrombado` — o paiol arrombado e o lacrado · **2S** (+2B) · [MI 19]
+- [x] **B** `paiol_arrombado` — o paiol arrombado e o lacrado · **2S** (+2B) · [MI 19]
   Onde: o paiol de toda base · por base. Variações: arrombado com a porta no chão; com a porta só torta; o lacrado em ordem; meio enterrado
   (a rampa de entulho até 1/3 do chão). Os `cunhetes_vazios` e a `caixa_militar_aberta` (2B); a folha do portão deitada pelo
   `DesenhosDaBase.paiol`.
@@ -489,14 +489,14 @@ objeto pequeno e a cena.
 
 #### Capacidade nova de colocação
 
-- [ ] **A** `setores_do_hospital` — a regra que dá a cada sala o seu setor · **2S** · [SA 39] ◆
+- [x] **A** `setores_do_hospital` — a regra que dá a cada sala o seu setor · **2S** · [SA 39] ◆
   Os ambientes no fim do `Ambiente`: o CORREDOR_DO_HOSPITAL, a TRIAGEM, o CONSULTORIO, o RAIO_X, o LABORATORIO, a FARMACIA_INTERNA, o
   CENTRO_CIRURGICO, a UTI, a LAVANDERIA_HOSPITALAR e o NECROTERIO; as receitas no `Interiores`. Variações: começar pela ponta do saguão ou
   pela do fundo; o hospital pequeno (3 andares) sem centro cirúrgico; o destruído (os setores do térreo só onde o cômodo sobrou). Hoje todo
   cômodo fora a recepção é enfermaria. Vai na onda 2, com os itens que enchem os setores; o RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO
   (a ?3 respondida em 18/10/2026: entra) nascem na onda 4, com as máquinas deles. O LABORATORIO é o mesmo da indústria e da mina; o CONSULTORIO, o do
   posto de saúde.
-- [ ] **B** base 1 — o TETO para outros blocos (não conta entre os 289) · **2S** · [julgamento, pendurar no teto]
+- [x] **B** base 1 — o TETO para outros blocos (não conta entre os 289) · **2S** · [julgamento, pendurar no teto]
   Pendurar no teto outro bloco que não a luminária (o TETO da parte 2 só põe a `luminaria_de_teto` emprestada). Servem: a
   `cortina_de_trilho` e o foco da `mesa_cirurgica_e_foco` (2S); a `placa_de_pictograma` suspensa, o `monitor_de_voo` pendurado e o
   `painel_de_palhetas` suspenso (a 2A, na costura da onda 2); o `forro_caido` pendurado (depois).
@@ -522,24 +522,24 @@ objeto pequeno e a cena.
 
 #### Bloco novo
 
-- [ ] **B** `carro_de_limpeza` — o carrinho da limpeza e a placa de piso escorregadio · **2S** · [SA 13]
+- [x] **B** `carro_de_limpeza` — o carrinho da limpeza e a placa de piso escorregadio · **2S** · [SA 13]
   Onde: o corredor, a recepção, o posto · ocasional. Variações: completo; sem o esfregão; com a placa ao lado; a placa sozinha, caída;
   tombado. A placa só com o pictograma. Seco.
-- [ ] **B** `regua_de_gases` — o painel de cabeceira com as tomadas de gás · **2S** · [SA 14]
+- [x] **B** `regua_de_gases` — o painel de cabeceira com as tomadas de gás · **2S** · [SA 14]
   Onde: a enfermaria, a UTI, a emergência, o centro cirúrgico · comum na UTI. Variações: completa; só as tomadas; rachada; pendurada de uma
   ponta; só os furos e um resto de calha. No bloco de cima da cabeceira (o CIMA, ligado à receita das camas).
-- [ ] **B** `cortina_de_trilho` — a cortina pregueada que desce do trilho do teto · **2S** · [SA 15]
+- [x] **B** `cortina_de_trilho` — a cortina pregueada que desce do trilho do teto · **2S** · [SA 15]
   Onde: a enfermaria, a UTI, a emergência, o consultório · ocasional. Variações: fechada; meio aberta, o pano amontoado numa ponta; rasgada;
   caída de uma ponta; só o trilho com os ganchos. Pede a base 1 e o móvel de 3 de alto sem colisão.
-- [ ] **B** `maca_de_exame` — o divã do consultório com o papel e a escadinha · **2S** · [SA 19]
+- [x] **B** `maca_de_exame` — o divã do consultório com o papel e a escadinha · **2S** · [SA 19]
   Onde: o consultório, a triagem, o posto · comum no consultório. Variações: com o papel; sem; o papel rasgado pendurado; só a armação; com a
   escadinha ao pé ou tombada.
-- [ ] **B** `bancada_de_laboratorio` — a bancada de fórmica e a capela · **2S** · [SA 24]
+- [x] **B** `bancada_de_laboratorio` — a bancada de fórmica e a capela · **2S** · [SA 24]
   Onde: o laboratório do hospital, a farmácia interna, o posto; o laboratório da indústria e da mina (da equipe da indústria, fundida) ·
   comum no laboratório. Variações: os 6 tampos pelo lugar (o microscópio e os tubos, a vidraria, os corpos de prova, as peneiras, a balança,
   a vazia); o gasto; a revirada (a vidraria quebrada no chão: os `cacos_de_vidro` de hoje); a capela com a janela fechada, meio aberta ou
   estilhaçada; os corpos de prova em fila no chão. O microscópio no bloco de cima.
-- [ ] **B** `mesa_cirurgica_e_foco` — a mesa cirúrgica e o foco pendurado no teto · **2S** · [SA 26]
+- [x] **B** `mesa_cirurgica_e_foco` — a mesa cirúrgica e o foco pendurado no teto · **2S** · [SA 26]
   Onde: o centro cirúrgico · rara. Variações: os braços abertos ou recolhidos; o colchonete rasgado; o foco de 1 ou de 2 cúpulas; o foco
   pendurado torto; o foco caído no chão. Pede a base 1. A mesa no meio do cômodo (como a sinuca).
 - [ ] **C** `cadeira_de_pressao` — a cadeira do aparelho automático de pressão · **4S** · [SA 1]
@@ -598,10 +598,10 @@ objeto pequeno e a cena.
 
 #### Objeto pequeno
 
-- [ ] **B** `remedios_espalhados` — as caixinhas, as cartelas e os frascos no chão, com volume · **2S** · [SA 4]
+- [x] **B** `remedios_espalhados` — as caixinhas, as cartelas e os frascos no chão, com volume · **2S** · [SA 4]
   Onde: a farmácia, a farmácia interna, a enfermaria · ocasional. Variações: o monte; o rastro saindo do pé de uma prateleira; só as
   cartelas e os frascos; o espelhado. No molde dos miúdos da 1L.
-- [ ] **B** `faixa_guia_no_piso` — as faixas de cor no chão dos corredores · **2S** · [SA 8]
+- [x] **B** `faixa_guia_no_piso` — as faixas de cor no chão dos corredores · **2S** · [SA 8]
   Onde: o corredor do hospital e do posto · ocasional. Variações: a reta; a curva; o T; a ponta com a seta; a descascada; 1 a 3 faixas, cada
   cor para um setor. Sem palavra; a camada de 1 px.
 - [ ] **C** `lixeira_de_pedal` — a lixeira branca de pedal · **4S** · [SA 31]
@@ -609,11 +609,11 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `farmacia_saqueada` — a farmácia revirada · **2S** · [SA 7]
+- [x] **B** `farmacia_saqueada` — a farmácia revirada · **2S** · [SA 7]
   Onde: a farmácia, a farmácia interna · rara. Variações: a saqueada por dentro; a arrombada, com a vitrine estilhaçada; a meio saqueada (um
   corredor). Usa a prateleira de remédios com o andar caído (do `gondola_com_andar_caido`, onda 1) e os `remedios_espalhados`; a
   `geladeira_de_vacinas` entra na onda 4. O mecanismo da sala saqueada.
-- [ ] **B** `corredor_lotado` — o corredor cheio de leitos · **2S** · [SA 36]
+- [x] **B** `corredor_lotado` — o corredor cheio de leitos · **2S** · [SA 36]
   Onde: um andar do hospital · rara. Variações: o corredor inteiro; só o hall da escada; com ou sem os biombos; a triagem do térreo (as macas
   e as camas em fileira na recepção, a cena reservada da parte 2). A `maca` (onda 1); o teto por cidade.
 - [x] **B** `socorro_na_marquise` — a ambulância de ré e o socorro interrompido · **2C** (+2S) · [SA 37]

@@ -127,7 +127,25 @@ public enum Ambiente {
 	/** A USINAGEM (o galpão pela planta): os tornos em fileira com o corredor. */
 	USINAGEM,
 	/** O metrô, fora dos Predio: a plataforma (a rasa e a ilha), o mezanino, o acesso (os patamares, as passagens) e a via (o lastro). */
-	PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO;
+	PLATAFORMA_DO_METRO, MEZANINO_DO_METRO, ACESSO_DO_METRO, VIA_DO_METRO,
+	// ================================================================ a decoração parte 3, onda 2 (a frente 2S, 30/10/2026; a lista §3.4, setores_do_hospital)
+	// Os SETORES DO HOSPITAL, promovidos no pós-passe (InterioresDaSaude.setores): o Interiores.ambientes não muda (o hospital continua a
+	// recepção e os quartos), e a sala promovida troca a receita pela do setor. O RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO nascem na
+	// onda 4, com as máquinas deles (a lista).
+	/** O CORREDOR de cada andar de cima (o corredor, o hall da escada e as 2 primeiras salas): o posto de enfermagem, a espera curta, as macas. */
+	CORREDOR_DO_HOSPITAL,
+	/** A TRIAGEM (a sala de emergência do térreo, as 2 salas mais perto do saguão): as macas de exame, a cama, o carrinho, o biombo. */
+	TRIAGEM,
+	/** O CONSULTÓRIO (o do hospital; o do posto de saúde, na onda 4, é o mesmo): a maca de exame, a mesa do médico, a cadeira do paciente. */
+	CONSULTORIO,
+	/** O LABORATÓRIO do hospital (o da indústria e o da mina, fundidos, ficam para a 3I): a corrida de bancadas, a capela, o armário. */
+	LABORATORIO,
+	/** A FARMÁCIA INTERNA do hospital: as prateleiras de remédio nas paredes, o armário, a bancada, o balcão de entrega. */
+	FARMACIA_INTERNA,
+	/** O CENTRO CIRÚRGICO (o 1º andar): a mesa cirúrgica no meio, o foco no teto, o carrinho de emergência, o monitor, o soro, o cilindro. */
+	CENTRO_CIRURGICO,
+	/** A UTI (as salas vizinhas do centro cirúrgico): as camas com a régua de gases na cabeceira, os monitores, o soro, a cortina de trilho. */
+	UTI;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main

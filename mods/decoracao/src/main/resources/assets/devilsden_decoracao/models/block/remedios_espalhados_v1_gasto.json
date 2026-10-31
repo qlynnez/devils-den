@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/remedios_espalhados_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3s_caixinhas_gasto",
+    "d3s_caixinhas": "devilsden_decoracao:block/d3s_caixinhas_gasto",
+    "d3s_cartela": "devilsden_decoracao:block/d3s_cartela_gasto",
+    "d3s_ambar": "devilsden_decoracao:block/d3s_ambar_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

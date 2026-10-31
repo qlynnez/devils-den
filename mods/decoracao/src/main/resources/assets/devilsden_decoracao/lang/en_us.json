@@ -153,5 +153,16 @@
   "block.devilsden_decoracao.jornal_enrolado": "Rolled newspaper",
   "block.devilsden_decoracao.pilha_de_jornais": "Newspaper bundle",
   "block.devilsden_decoracao.revistas": "Magazines",
-  "block.devilsden_decoracao.carrinho_de_bebe": "Baby stroller (empty)"
+  "block.devilsden_decoracao.carrinho_de_bebe": "Baby stroller (empty)",
+  "block.devilsden_decoracao.bau_de_pe_de_cama": "Footlocker",
+  "block.devilsden_decoracao.carro_de_limpeza": "Janitor cart (dry)",
+  "block.devilsden_decoracao.regua_de_gases": "Bedhead gas panel",
+  "block.devilsden_decoracao.cortina_de_trilho": "Hospital track curtain",
+  "block.devilsden_decoracao.maca_de_exame": "Examination couch",
+  "block.devilsden_decoracao.bancada_de_laboratorio": "Laboratory bench",
+  "block.devilsden_decoracao.capela_de_exaustao": "Fume hood",
+  "block.devilsden_decoracao.mesa_cirurgica": "Operating table",
+  "block.devilsden_decoracao.foco_cirurgico": "Surgical light (off)",
+  "block.devilsden_decoracao.remedios_espalhados": "Scattered medicine",
+  "block.devilsden_decoracao.faixa_guia_no_piso": "Floor guide line"
 }

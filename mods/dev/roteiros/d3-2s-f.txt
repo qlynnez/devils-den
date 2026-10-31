@@ -1,0 +1,87 @@
+# A FRENTE 2S (31/10/2026, a decoração parte 3, a onda 2): a 6ª rodada, a da revisão do integrador, num mundo NOVO (teste_d3_2s_f), a
+# semente 20261003. A cortina caída redesenhada (o trilho torto meio solto, o pano amontoado no chão), na vitrine e no hospital do
+# laboratório (-2312, 77, -8124); o beliche despencado de dentro do alojamento, na altura da cama (a base perto da metrópole, o 2º andar
+# em (-3371, 79, -4617)); o paiol meio enterrado com a RAMPA de terra (a areia queimada alta numa beira, descendo até ~1/3 do chão), dos
+# quatro lados e de cima (-3388, 75, -4576). As nuvens: o run/options.txt.
+mundo teste_d3_2s_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- a vitrine: a fileira da cortina e a caída de perto (a coluna 4)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd saude2s vitrine
+sincronizar 2000
+esperar 100
+comando dd saude2s vitrine ver 4
+sincronizar 2000
+esperar 60
+foto d3s_f_vitrine_cortina
+comando tp @s ~1.5 ~0.4 ~3.5 0 12
+sincronizar 2000
+esperar 40
+foto d3s_f_vitrine_cortina_caida
+# ------------------------------------------------------------------- a cortina caída no hospital do laboratório
+comando dd ir -2312 -8124 40 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd saude2s ir cortina_caida 0 frente 2 -1
+sincronizar 6000
+esperar 120
+foto d3s_f_cortina_caida
+comando dd saude2s ir cortina_caida 0 tras 2 -1
+sincronizar 6000
+esperar 80
+foto d3s_f_cortina_caida_2
+comando dd saude2s ir cortina_caida 0 diagonal 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_cortina_caida_3
+# ------------------------------------------------------------------- a base perto da metrópole: o beliche despencado e o paiol meio enterrado
+comando gamemode creative
+comando effect clear @s minecraft:night_vision
+comando dd ir -3371 -4617 40 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd saude2s ir beliche_despencado 0 frente 2 0
+sincronizar 6000
+esperar 150
+foto d3s_f_beliche_despencado
+comando dd saude2s ir beliche_despencado 0 frente 3 -1
+sincronizar 6000
+esperar 80
+foto d3s_f_beliche_despencado_2
+comando dd saude2s ir beliche_despencado 0 diagonal 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_beliche_despencado_3
+comando dd saude2s ir paiol_enterrado 0 cima 0 1
+sincronizar 12000
+esperar 200
+foto d3s_f_paiol_enterrado_de_cima
+comando dd saude2s ir paiol_enterrado 0 frente 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_paiol_enterrado
+comando dd saude2s ir paiol_enterrado 0 tras 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_paiol_enterrado_2
+comando dd saude2s ir paiol_enterrado 0 lado 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_paiol_enterrado_3
+comando dd saude2s ir paiol_enterrado 0 outro_lado 2 0
+sincronizar 6000
+esperar 80
+foto d3s_f_paiol_enterrado_4
+comando gamemode creative
+sair

@@ -345,6 +345,8 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		fez |= manchas(level, pos, x0, z0, rodovias, trechos, veiculos);
 		fez |= frenteDeTrabalho(level, pos, x0, z0, rodovias, veiculos);
+		// a onda 2 (a frente 2S, 30/10/2026): o socorro na marquise (a maca e o cilindro na mancha do socorro)
+		fez |= socorros(level, pos, x0, z0, rodovias, veiculos);
 		return fez;
 	}
 
@@ -406,6 +408,10 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		boolean fez = false;
 		for (Carga.Mancha m : manchas) {
+			// a onda 2 (a frente 2S): a mancha do socorro é da saúde (a maca e o cilindro: o socorros), não a da bagagem
+			if (InterioresDaSaude.daSaude(m)) {
+				continue;
+			}
 			Set<Long> ocupadas = new HashSet<>();
 			for (int[] c : m.ocupadas()) {
 				ocupadas.add(LixoNasRuas.chave(c[0], c[c.length - 1]));
@@ -498,6 +504,10 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		if (m.mobilia().naParede()) {
 			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
 		}
+		// a base 1 (a frente 2S, 30/10/2026): o pendurado no teto (o tombado dele é o caído no chão: vai como os outros)
+		if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
+			return porNoTeto(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
+		}
 		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		if (y == Integer.MIN_VALUE) {
 			return false;
@@ -565,6 +575,50 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		// a parte 3 (a 1D, 18/10/2026): o de parede com a variante (a TV no suporte: com a TV ou só o suporte)
 		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
 		return true;
+	}
+
+	/**
+	 * O PENDURADO NO TETO (a base 1, a frente 2S, 30/10/2026; a mesma regra da luminária da parte 2, para os blocos da decoração): no y DELE
+	 * (a conta: o bloco debaixo do teto; a cortina do trilho, o bloco do meio do pé-direito de 3), só onde ele e o bloco de baixo (o modelo
+	 * desce nele; na cortina, também o do chão) têm ar e nenhum veículo, e o bloco de cima do pendurado (o teto) tem a face de baixo firme.
+	 * Nunca lê o chunk vizinho: a coluna é a dele.
+	 */
+	static boolean porNoTeto(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos) {
+		int y = m.y();
+		int de = m.mobilia().doTrilho() ? y - 1 : y - 1;
+		int teto = m.mobilia().doTrilho() ? y + 2 : y + 1;
+		for (int k = de; k < teto; k++) {
+			pos.set(m.x(), k, m.z());
+			if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), k, m.z())) || !level.getBlockState(pos).isAir()) {
+				return false;
+			}
+		}
+		pos.set(m.x(), teto, m.z());
+		if (level.isOutsideBuildHeight(pos) || !level.getBlockState(pos).isFaceSturdy(level, pos, Direction.DOWN)) {
+			return false;
+		}
+		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
+		return true;
+	}
+
+	/**
+	 * O SOCORRO (a frente 2S, 30/10/2026: o "+2S" da linha socorro_na_marquise): a maca de rodas e o cilindro na mancha do socorro que a 2C
+	 * deixou atrás da ambulância do hospital (InterioresDaSaude.socorrosPerto), no y do chão da ambulância ou 1 acima (a pista em meia laje:
+	 * a face firme embaixo), fora dos veículos. Na rua e debaixo da marquise (o lote do hospital, onde a mancha da bagagem não ia).
+	 */
+	private static boolean socorros(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias, Map<Long, Set<Long>> veiculos) {
+		boolean fez = false;
+		for (Interiores.Movel m : InterioresDaSaude.socorrosPerto(rodovias, x0, z0)) {
+			Set<Long> deles = veiculosEm(rodovias, veiculos, m.x(), m.z());
+			for (int y = m.y(); y <= m.y() + 1; y++) {
+				if (cabe(level, pos, m.x(), y, m.z(), deles)) {
+					level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+					fez = true;
+					break;
+				}
+			}
+		}
+		return fez;
 	}
 
 	/**

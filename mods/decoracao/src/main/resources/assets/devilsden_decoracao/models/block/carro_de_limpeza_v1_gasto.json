@@ -1,0 +1,14 @@
+{
+  "parent": "devilsden_decoracao:block/carro_de_limpeza_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "saco": "devilsden_decoracao:block/saco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "plastico_verde": "devilsden_decoracao:block/plastico_verde_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

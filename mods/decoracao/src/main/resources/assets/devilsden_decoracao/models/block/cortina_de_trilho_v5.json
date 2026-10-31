@@ -1,0 +1,265 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado",
+    "cromado": "devilsden_decoracao:block/cromado",
+    "d3s_tela": "devilsden_decoracao:block/d3s_tela",
+    "d3s_cortina_verde": "devilsden_decoracao:block/d3s_cortina_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        31,
+        0.3
+      ],
+      "to": [
+        16,
+        32,
+        1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            0.3,
+            0.0,
+            1.7,
+            0.0
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            0.3,
+            0.0,
+            1.7,
+            0.0
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.3,
+            16.0,
+            1.7
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.3,
+            16.0,
+            1.7
+          ],
+          "texture": "#cromado"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        27,
+        0.8
+      ],
+      "to": [
+        16,
+        31,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#d3s_tela"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#d3s_tela"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            0.0,
+            1.2,
+            0.0
+          ],
+          "texture": "#d3s_tela"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            0.0,
+            1.2,
+            0.0
+          ],
+          "texture": "#d3s_tela"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        -16,
+        0.2
+      ],
+      "to": [
+        15,
+        -14.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.5,
+            15,
+            16.0
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.5,
+            15,
+            16.0
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "east": {
+          "uv": [
+            0.2,
+            14.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "west": {
+          "uv": [
+            0.2,
+            14.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "up": {
+          "uv": [
+            1,
+            0.2,
+            15,
+            4.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "down": {
+          "uv": [
+            1,
+            0.2,
+            15,
+            4.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        -14.5,
+        0.8
+      ],
+      "to": [
+        12,
+        -13.5,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13.5,
+            12,
+            14.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "south": {
+          "uv": [
+            3,
+            13.5,
+            12,
+            14.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            13.5,
+            3.4,
+            14.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            13.5,
+            3.4,
+            14.5
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "up": {
+          "uv": [
+            3,
+            0.8,
+            12,
+            3.4
+          ],
+          "texture": "#d3s_cortina_verde"
+        },
+        "down": {
+          "uv": [
+            3,
+            0.8,
+            12,
+            3.4
+          ],
+          "texture": "#d3s_cortina_verde"
+        }
+      }
+    }
+  ]
+}

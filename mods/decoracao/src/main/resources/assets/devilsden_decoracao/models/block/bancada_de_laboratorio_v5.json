@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege",
+    "aco_bege": "devilsden_decoracao:block/aco_bege",
+    "d3s_portinhas": "devilsden_decoracao:block/d3s_portinhas",
+    "d3s_formica_manchada": "devilsden_decoracao:block/d3s_formica_manchada"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3s_portinhas"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        2
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#d3s_formica_manchada"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#d3s_formica_manchada"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#d3s_formica_manchada"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#d3s_formica_manchada"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3s_formica_manchada"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3s_formica_manchada"
+        }
+      }
+    }
+  ]
+}

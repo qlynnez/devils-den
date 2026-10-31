@@ -1493,13 +1493,16 @@ VARIANTES = {"mesa_de_escritorio": [mesa_notebook, mesa_papeis, mesa_impressora,
 # cada frente mexe só no seu
 import decoracao3_dentro  # noqa: E402
 import decoracao3_fora  # noqa: E402
-for _familia in (decoracao3_dentro, decoracao3_fora):
+# a onda 2 (a frente 2S, 30/10/2026): a saúde e os interiores da base (o lab/decoracao3_saude.py), no fim
+import decoracao3_saude  # noqa: E402
+FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude)
+for _familia in FAMILIAS_DA_PARTE_3:
     MOVEIS.update(_familia.moveis(sys.modules[__name__]))
     VARIANTES.update(_familia.variantes(sys.modules[__name__]))
 # a parte 3 (a 1D): os desenhos dos estados novos de cada família (o da 1F por cima: o armário de armas aberto é dela)
 ABERTOS = {}
 QUEBRADOS = {}
-for _familia in (decoracao3_dentro, decoracao3_fora):
+for _familia in FAMILIAS_DA_PARTE_3:
     for _tabela, _nome in ((ABERTOS, "abertos"), (QUEBRADOS, "quebrados")):
         _desenhos = getattr(_familia, _nome, None)
         if _desenhos:
@@ -1518,6 +1521,10 @@ DUPLOS = {"cama_hospitalar": {"cabeceira": cama_cabeceira, "pes": cama_pes, "tir
           "mesa_de_sinuca": {"cabeceira": lambda: mesa_de_sinuca("cabeceira"), "pes": lambda: mesa_de_sinuca("pes"), "tira": None},
           "cama_de_casal": {"cabeceira": lambda: cama_de_casal("cabeceira"), "pes": lambda: cama_de_casal("pes"), "tira": None},
           "cama_de_solteiro": {"cabeceira": lambda: cama_de_solteiro("cabeceira"), "pes": lambda: cama_de_solteiro("pes"), "tira": None}}
+# a onda 2 (a frente 2S, 30/10/2026): os de dois blocos e os tombados desenhados das famílias (a mesa cirúrgica; o foco caído no chão)
+for _familia in FAMILIAS_DA_PARTE_3:
+    DUPLOS.update(getattr(_familia, "duplos", lambda g: {})(sys.modules[__name__]))
+    TOMBADOS.update(getattr(_familia, "tombados", lambda g: {})(sys.modules[__name__]))
 PARTES = ("cabeceira", "pes")
 
 

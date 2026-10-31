@@ -1,0 +1,97 @@
+# A FRENTE 2S (31/10/2026, a decoração parte 3, a onda 2: a saúde e os interiores da base): a 1ª rodada, num mundo NOVO (teste_d3_2s), a
+# semente 20261003: os setores do hospital pelo /dd decoracao ir (a câmera dentro do cômodo) e as peças pelo /dd saude2s ir (a câmera 2 ou 3
+# blocos na frente delas, no espectador com a visão noturna), a partir da metrópole das rodadas (-2720, -4573). ⚑ No jogo o hospital da
+# metrópole não tem os setores da conta (a conta usa o chão de relevo dos testes; o Diag de 31/10/2026: na conta o /dd decoracao ir acha a
+# triagem nele, a ~60; no jogo, a 1.313, noutro hospital): a busca do jogo levou a câmera ao hospital de (-1619, -5395) (a triagem e o
+# consultório) e ao de (-2324, -8142) a (-2281, -8102) (o resto). A rodada de 31/10/2026 (00:24 a 00:35) tinha também a vitrine (no chão:
+# a câmera de perto ficou dentro do morro), o socorro (a busca dele, sem socorro a 16.000 no jogo, foi às caixas de 32.000 e 64.000 e
+# travou o servidor: a rodada foi parada) e o resto; esses passos saíram daqui e foram para a d3-2s-b, com a vitrine no ar e as buscas do
+# hospital só até 16.000. As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_2s 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- o hospital da metrópole das rodadas: os setores (a câmera dentro do cômodo)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 400
+comando dd ir -2690 -4640 40 0 90
+sincronizar 6000
+esperar 300
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir triagem 0
+sincronizar 6000
+esperar 120
+foto d3s_triagem
+comando dd decoracao ir consultorio 0
+sincronizar 6000
+esperar 100
+foto d3s_consultorio
+comando dd decoracao ir laboratorio 0
+sincronizar 6000
+esperar 100
+foto d3s_laboratorio
+comando dd decoracao ir farmacia_interna 0
+sincronizar 6000
+esperar 100
+foto d3s_farmacia_interna
+comando dd decoracao ir corredor_do_hospital 0
+sincronizar 6000
+esperar 100
+foto d3s_corredor
+comando dd decoracao ir centro_cirurgico 0
+sincronizar 6000
+esperar 100
+foto d3s_centro_cirurgico
+comando dd decoracao ir uti 0
+sincronizar 6000
+esperar 100
+foto d3s_uti
+# as peças (a câmera na frente delas, a 2 ou 3 blocos; o olho ~1 acima do alvo)
+comando dd saude2s ir maca_de_exame 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_maca_de_exame
+comando dd saude2s ir escadinha 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_escadinha
+comando dd saude2s ir regua 0 frente 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_regua
+comando dd saude2s ir regua_pendurada 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_regua_pendurada
+comando dd saude2s ir cortina 0 diagonal 3 -1
+sincronizar 6000
+esperar 100
+foto d3s_cortina
+comando dd saude2s ir foco 0 diagonal 2 -2
+sincronizar 6000
+esperar 100
+foto d3s_foco
+comando dd saude2s ir mesa_cirurgica 0 diagonal 3 0
+sincronizar 6000
+esperar 100
+foto d3s_mesa_cirurgica
+comando dd saude2s ir bancada 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_bancada
+comando dd saude2s ir remedios 0 diagonal 2 -1
+sincronizar 6000
+esperar 100
+foto d3s_remedios
+comando dd saude2s ir faixa 0 frente 3 0
+sincronizar 6000
+esperar 100
+foto d3s_faixa
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

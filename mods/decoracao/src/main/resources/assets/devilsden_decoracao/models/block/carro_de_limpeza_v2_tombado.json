@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "d3s_placa": "devilsden_decoracao:block/d3s_placa_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        0.5999999999999996,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            5,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            6,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            6,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#d3s_placa"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3.4000000000000004,
+        6
+      ],
+      "to": [
+        11,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            11,
+            12.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            12.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            6,
+            12,
+            16.0,
+            12.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            6,
+            12,
+            16.0,
+            12.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#d3s_placa"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1.4000000000000004,
+        6.1
+      ],
+      "to": [
+        11,
+        2.5999999999999996,
+        6.800000000000001
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13.4,
+            11,
+            14.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            5,
+            13.4,
+            11,
+            14.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            6.1,
+            13.4,
+            6.8,
+            14.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            6.1,
+            13.4,
+            6.8,
+            14.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            6.1,
+            11,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            5,
+            6.1,
+            11,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      }
+    }
+  ]
+}

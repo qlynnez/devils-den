@@ -185,11 +185,21 @@ class InterioresTest {
 		Ambiente[] ambientes = Interiores.ambientes(p, comodos);
 		Map<Long, Interiores.Movel> porCelula = new HashMap<>();
 		Set<Long> deParede = new HashSet<>();
+		Set<Long> noTeto = new HashSet<>();
 		for (Interiores.Movel m : moveis) {
 			long chave = ((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z();
 			int lx = m.x() - p.x0();
 			int ly = m.y() - p.piso();
 			int lz = m.z() - p.z0();
+			if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
+				// a base 1 (a 2S, 30/10/2026): o pendurado no bloco DELE (o y é o dele), no ar do Volume com o bloco de baixo livre, debaixo
+				// do teto em bloco inteiro (a face de baixo firme no mundo), um por célula
+				assertTrue(noTeto.add(chave), "dois pendurados na mesma célula: " + m);
+				int topo = m.mobilia().doTrilho() ? ly + 2 : ly + 1;
+				assertTrue(v.em(lx, ly, lz) == Peca.AR && v.em(lx, ly - 1, lz) == Peca.AR, "o pendurado dentro de algo: " + m);
+				assertTrue(InterioresDaSaude.TETO_FIRME.contains(v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
+				continue;
+			}
 			if (m.mobilia().naParede()) {
 				// o de parede da parte 2 (17/10/2026): no bloco de cima do piso, no ar do Volume, com a parede de verdade atrás, um por célula
 				assertTrue(deParede.add(chave), "dois de parede na mesma célula: " + m);
@@ -419,10 +429,11 @@ class InterioresTest {
 			Predio p = predio(Tipo.HOSPITAL, r);
 			Volume v = Arquiteto.projetar(p, List.of());
 			List<Comodo> comodos = Interiores.comodos(p, v);
-			Ambiente[] amb = Interiores.ambientes(p, comodos);
-			List<Interiores.Movel> moveis = Interiores.de(p, v);
+			// a onda 2 (a 2S, 30/10/2026): a enfermaria é a do ambiente FINAL (os setores do hospital refazem as outras salas)
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			List<Interiores.Movel> moveis = mob.moveis();
 			for (int c = 0; c < comodos.size(); c++) {
-				if (amb[c] != Ambiente.ENFERMARIA || comodos.get(c).tamanho() < 20) {
+				if (mob.ambientes().get(c) != Ambiente.ENFERMARIA || comodos.get(c).tamanho() < 20) {
 					continue;
 				}
 				quartos++;
@@ -763,7 +774,9 @@ class InterioresTest {
 			Mobilia.MACA, Mobilia.COLCHAO_NO_CHAO, Mobilia.PRATELEIRAS_CAIDAS, Mobilia.PRODUTOS_NO_CHAO, Mobilia.BERCO, Mobilia.ENTULHO_SOLTO,
 			Mobilia.LIXO_ESPALHADO, Mobilia.GARRAFAS_QUEBRADAS,
 			// e o canto de serviço da cozinha (o tanque e a máquina de lavar ao lado); a fileira do buffet no restaurante (a revisão da 1D)
-			Mobilia.TANQUE_DE_LAVAR, Mobilia.MAQUINA_DE_LAVAR, Mobilia.BUFFET);
+			Mobilia.TANQUE_DE_LAVAR, Mobilia.MAQUINA_DE_LAVAR, Mobilia.BUFFET,
+			// a onda 2 (a 2S, 30/10/2026): os do chão do pós-passe dela fora dos setores (os remédios, a faixa-guia, o carrinho da limpeza)
+			Mobilia.REMEDIOS_ESPALHADOS, Mobilia.FAIXA_GUIA_NO_PISO, Mobilia.CARRO_DE_LIMPEZA);
 
 	@Test
 	void oPosPasseSoTrocaNoLugarEAcrescenta() {
@@ -785,17 +798,20 @@ class InterioresTest {
 			assertEquals(mob, Interiores.mobiliado(p, v), "o mesmo resultado duas vezes");
 			Map<Long, Interiores.Movel> depois = new HashMap<>();
 			for (Interiores.Movel m : mob.moveis()) {
-				if (!m.mobilia().naParede()) {
+				// a base 1 (a 2S): o pendurado no teto não é do chão
+				if (!m.mobilia().naParede() && !(m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO)) {
 					assertTrue(depois.put(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z(), m) == null, "dois no chão da mesma célula: " + m);
 				}
 				assertTrue(m.variante() < m.mobilia().variantes(), "a variante fora do móvel: " + m);
 			}
 			Set<Long> deAntes = new HashSet<>();
-			// a parte 3: a área de serviço é refeita (o quarto pequeno colado na cozinha troca a receita): as células dela ficam de fora
+			// a parte 3: a área de serviço é refeita (o quarto pequeno colado na cozinha troca a receita): as células dela ficam de fora; a
+			// onda 2 (a 2S): os setores do hospital também (refeitos com a receita do setor), e o cômodo da cena da 2S (a cena o refaz)
 			Set<Long> refeitas = new HashSet<>();
 			List<Comodo> cs = Interiores.comodos(p, v);
 			for (int k = 0; k < cs.size(); k++) {
-				if (mob.ambientes().get(k) == Ambiente.AREA_DE_SERVICO) {
+				boolean cenaDa2S = k == mob.comodoDaCena() && (mob.cena() == Interiores.Cena.FARMACIA_SAQUEADA || mob.cena() == Interiores.Cena.CORREDOR_LOTADO);
+				if (mob.ambientes().get(k) == Ambiente.AREA_DE_SERVICO || InterioresDaSaude.SETORES.contains(mob.ambientes().get(k)) || cenaDa2S) {
 					for (int i : cs.get(k).celulas) {
 						refeitas.add(((long) (p.x0() + i % cs.get(k).largura) << 40) ^ ((long) (p.piso() + cs.get(k).y) << 20) ^ (p.z0() + i / cs.get(k).largura));
 					}
@@ -1213,7 +1229,8 @@ class InterioresTest {
 		Map<String, Integer> com = new java.util.TreeMap<>();
 		for (DaParteTres c : lista) {
 			for (Mobilia m : c.novos()) {
-				assertTrue(ONDE_DA_1D.get(m).contains(c.ambiente()), m + " fora dos ambientes dele: " + c.ambiente());
+				// a onda 2 (a 2S): a lista dele é a união das famílias (a maca de rodas da 1D também no corredor e na triagem da 2S)
+				assertTrue(Interiores.ONDE_DA_PARTE_3.get(m).contains(c.ambiente()), m + " fora dos ambientes dele: " + c.ambiente());
 			}
 			if (c.dasReceitas() == 0 || c.tamanho() < 6) {
 				continue;

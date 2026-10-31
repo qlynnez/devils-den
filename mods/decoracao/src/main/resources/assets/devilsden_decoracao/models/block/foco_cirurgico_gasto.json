@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/foco_cirurgico",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3s_cupula": "devilsden_decoracao:block/d3s_cupula_gasto",
+    "d3s_favo": "devilsden_decoracao:block/d3s_favo_gasto"
+  }
+}

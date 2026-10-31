@@ -1,0 +1,232 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo",
+    "d3s_placa": "devilsden_decoracao:block/d3s_placa"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        10,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#d3s_placa"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            6,
+            6,
+            6.6,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            6,
+            6,
+            6.6,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            6.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            6.6
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          6.3
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        9.4
+      ],
+      "to": [
+        11,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#d3s_placa"
+        },
+        "east": {
+          "uv": [
+            9.4,
+            6,
+            10,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            9.4,
+            6,
+            10,
+            16.0
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            9.4,
+            11,
+            10
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            5,
+            9.4,
+            11,
+            10
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          9.7
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        9.2,
+        7.4
+      ],
+      "to": [
+        11,
+        9.9,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6.1,
+            11,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "south": {
+          "uv": [
+            5,
+            6.1,
+            11,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            6.1,
+            8.6,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            6.1,
+            8.6,
+            6.8
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "up": {
+          "uv": [
+            5,
+            7.4,
+            11,
+            8.6
+          ],
+          "texture": "#plastico_amarelo"
+        },
+        "down": {
+          "uv": [
+            5,
+            7.4,
+            11,
+            8.6
+          ],
+          "texture": "#plastico_amarelo"
+        }
+      }
+    }
+  ]
+}
