@@ -70,7 +70,7 @@ public final class CercaDaRodovia {
 	static final long C_CAMINHO = 2313;
 	static final long C_ARREBENTADO = 2314;
 	static final long C_LATOES = 2315;
-	/** Todos os canais da cerca (o CercaDaRodoviaTest confere: nenhum se repete, nenhum é da rede). */
+	/** Todos os canais da cerca (o Frente3OTest confere: nenhum se repete, nenhum é da rede). */
 	public static final long[] CANAIS = {C_PEDACO, C_TEM, C_LADO, C_DOIS_LADOS, C_DISTANCIA, C_FIOS, C_TOM, C_ESTADO, C_TRECHO_DO_ESTADO, C_MOURAO,
 			C_PORTEIRA, C_PORTEIRA_ESTADO, C_ESTRADO, C_CAMINHO, C_ARREBENTADO, C_LATOES};
 

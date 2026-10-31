@@ -509,7 +509,7 @@ class PlantaDaMineradoraTest {
 	 * antes ficam iguais e na mesma ordem, e que cada obra nova fica no chão plano dela).
 	 */
 	static final long DIGITAL_DAS_MINAS_SEM_A_3O = 0x8BD07C2EB8FDD62DL;
-	static final long DIGITAL_DAS_MINAS = 0x880CB511ADE86031L;
+	static final long DIGITAL_DAS_MINAS = 0xF5A82D4ED8FCEABBL;
 
 	@Test
 	void aDigitalDasMinas() {

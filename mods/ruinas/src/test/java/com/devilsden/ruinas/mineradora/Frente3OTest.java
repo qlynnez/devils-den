@@ -152,7 +152,13 @@ class Frente3OTest {
 		int[] sub = lotes.get(TipoDePlanta.SUBESTACAO);
 		assertTrue(met[1] >= 0.30 * met[0] && met[1] <= 0.70 * met[0], "a bobina fora de 30 a 70% das metalúrgicas");
 		assertTrue(qui[2] >= 0.35 * qui[0] && qui[2] <= 0.80 * qui[0], "a bomba fora de 35 a 80% das químicas");
-		assertTrue(sub[5] >= 0.6 * sub[0], "a seccionadora em menos de 60% dos lotes de subestação");
+		assertTrue(sub[5] >= 0.5 * sub[0] && sub[5] <= 0.8 * sub[0], "a seccionadora fora de 50 a 80% dos lotes de subestação");
+		// o raro fica raro: nenhuma linha passa de 80% dos lotes de um tipo (nem a placa, que é a mais comum)
+		lotes.forEach((t, c) -> {
+			for (int j = 1; j <= 7; j++) {
+				assertTrue(c[j] <= 0.8 * c[0], t + ": a coluna " + j + " em mais de 80% dos lotes");
+			}
+		});
 		assertTrue(n.getOrDefault("SECCIONADORA:0", 0) >= 0.35 * soma(n, "SECCIONADORA:0", "SECCIONADORA:1", "SECCIONADORA:2"), "poucas abertas");
 		assertEquals(0, saqueDuplo, "um distrito com dois saques");
 		assertTrue(comSaque >= 0.18 * distritos && comSaque <= 0.45 * distritos, "o saque fora de ~1 em 3 distritos");
@@ -245,7 +251,7 @@ class Frente3OTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] as subestações das cidades: a seccionadora em %d de %d da metrópole e %d de %d da vila; as células %s;"
 				+ " a prova: %d células mudadas, todas da 3O%n", metro[1], metro[0], vila[1], vila[0], n, mudadas);
-		assertTrue(metro[1] >= 0.6 * metro[0], "a seccionadora em menos de 60% das da metrópole");
+		assertTrue(metro[1] >= 0.55 * metro[0] && metro[1] <= 0.8 * metro[0], "a seccionadora fora de 55 a 80% das da metrópole");
 		assertTrue(vila[1] > 0 && n.getOrDefault("PLACA_NO_ALAMBRADO:0", 0) + n.getOrDefault("PLACA_NO_ALAMBRADO:7", 0) > 0 && soma(n, "CARRETEL") > 0);
 	}
 
@@ -306,6 +312,11 @@ class Frente3OTest {
 		assertTrue(drenagem >= 0.3 * minas && drenagem <= 0.7 * minas, "a bomba de drenagem fora de 30 a 70% das cavas");
 		int torres = marcos.getOrDefault("torre_de_peneiramento", 0) + marcos.getOrDefault("torre_desabada", 0);
 		assertTrue(torres >= 0.3 * grandes, "a torre em menos de 30% das grandes");
+		// nenhum detalhe em todas as minas (o dono, 06/10/2026): o pneu gigante e o carretel em no máximo 80% delas
+		int comPneu = minas - pneus[0];
+		assertTrue(comPneu >= 0.5 * minas && comPneu <= 0.8 * minas, "o pneu gigante fora de 50 a 80% das minas: " + comPneu);
+		int comCarretel = marcos.getOrDefault("carretel_mina", 0);
+		assertTrue(comCarretel >= 0.4 * minas && comCarretel <= 0.8 * minas, "o carretel fora de 40 a 80% das minas: " + comCarretel);
 	}
 
 	/** O mundo de teste da planta (o do sal dela). */

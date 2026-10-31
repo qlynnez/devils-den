@@ -1231,10 +1231,14 @@ public final class PlantaDaMineradora {
 		if (this.sitio.grande()) {
 			this.naOficina3O(r, povoados);
 		}
-		this.pneus3O(r, povoados);
+		// nenhum detalhe em todas (o dono, 06/10/2026: "nada com cara de padrão"): os pneus do pátio em 65% das minas, os carretéis em 70%
+		if (r.nextDouble() < 0.65) {
+			this.pneus3O(r, povoados);
+		}
+		boolean comCarreteis = r.nextDouble() < 0.7;
 		int carreteis = 2 + r.nextInt(3);
 		double[] perto = this.sitio.grande() ? new double[] {20, 30} : new double[] {U_DA_PRIMEIRA_VAGA + VAGA * 2 + 6, 10};
-		int[] l = this.acharNoPatio(r, povoados, carreteis, 1, perto, 30);
+		int[] l = comCarreteis ? this.acharNoPatio(r, povoados, carreteis, 1, perto, 30) : null;
 		if (l != null) {
 			Obra o = new Obra(carreteis, 2, 1, this.sitio.semente());
 			for (int i = 0; i < carreteis; i++) {
@@ -1429,10 +1433,11 @@ public final class PlantaDaMineradora {
 
 	/**
 	 * Na oficina da grande (u 5 a 16, v 18 a 37; o portão no +u, de v 25 a 30): o pneu gigante de pé encostado na parede de fora (ao sul do
-	 * portão), a PENEIRA DE RESERVA de lado no pátio (40%), as TELAS encostadas na parede (50%) e a fileira dos EPIs ao norte do portão (60%).
+	 * portão: 70%), a PENEIRA DE RESERVA de lado no pátio (40%), as TELAS encostadas na parede (50%) e a fileira dos EPIs ao norte do portão (60%).
 	 */
 	private void naOficina3O(java.util.SplittableRandom r, Povoados povo) {
-		if (this.livre3OEncostado(povo, 17, 33, 17, 34)) {
+		// o pneu de pé em 70% das oficinas (nenhum detalhe em todas)
+		if (r.nextDouble() < 0.7 && this.livre3OEncostado(povo, 17, 33, 17, 34)) {
 			Obra o = new Obra(1, 3, 2, this.sitio.semente());
 			int forma = new int[] {0, 1, 2}[r.nextInt(3)];
 			for (int parte = 0; parte < 4; parte++) {

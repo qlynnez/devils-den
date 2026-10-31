@@ -98,7 +98,10 @@ public final class Obras3O {
 		if (tipo != TipoDePlanta.SUBESTACAO && r.nextDouble() < 0.25) {
 			carreteis(o, r, veiculos, marcos, 3, false);
 		}
-		placasNasParedes(o, r, veiculos, marcos);
+		if (tipo != TipoDePlanta.SUBESTACAO) {
+			// o lote da subestação tem as placas dele (o alambrado e a casa de comando): com as de parede, passava de 80% dos lotes
+			placasNasParedes(o, r, veiculos, marcos);
+		}
 		if (tipo == TipoDePlanta.METALURGICA || tipo == TipoDePlanta.QUIMICA || tipo == TipoDePlanta.SILOS) {
 			for (Marco m : List.copyOf(marcos)) {
 				if (m.nome().startsWith("subestacao_da_planta_")) {
@@ -668,8 +671,8 @@ public final class Obras3O {
 		if (r.nextDouble() < 0.4 || patioInteiro) {
 			carreteis(o, r, veiculos, marcos, patioInteiro ? 3 : 2, patioInteiro);
 		}
-		placasNoAlambrado(o, r, 1, lv - 2, 1, lu - 2, 0.6, marcos);
-		if (r.nextDouble() < 0.5) {
+		placasNoAlambrado(o, r, 1, lv - 2, 1, lu - 2, 0.5, marcos);
+		if (r.nextDouble() < 0.4) {
 			// a do raio (ou a da alta tensão) numa parede da casa de comando (u de lu − 13 a lu − 6, v de 4 a 9)
 			List<int[]> lugares = new ArrayList<>();
 			for (int v = 5; v <= 8; v++) {
@@ -704,8 +707,8 @@ public final class Obras3O {
 
 	/** As fileiras de seccionadoras na frente dos transformadores (85% deles) no v dado. */
 	static void seccionadorasNaFrente(Obra o, SplittableRandom r, List<Integer> transformadores, int v, boolean semLamina, List<Marco> marcos) {
-		// a subestação com as seccionadoras: 75% (o saque do pátio inteiro sempre: as lâminas levadas contam a cena)
-		if (r.nextDouble() >= 0.75 && !semLamina) {
+		// a subestação com as seccionadoras: 70% (o saque do pátio inteiro sempre: as lâminas levadas contam a cena; o teto é 80%)
+		if (r.nextDouble() >= 0.70 && !semLamina) {
 			return;
 		}
 		boolean marcou = false;
