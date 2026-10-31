@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_preta"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_grafite"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_grafite",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_grafite",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_grafite",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_marinho"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_marinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_marinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_marinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_vermelha"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_vermelha",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_vermelha",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_erguida_vermelha",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_preta"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_grafite"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_grafite",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_grafite",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_grafite",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_marinho"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_marinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_marinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_marinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_vermelha"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_vermelha",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_vermelha",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_de_bordo_de_pe_vermelha",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_preta"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_grafite"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_grafite",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_grafite",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_grafite",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_marinho"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_marinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_marinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_marinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_vermelha"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_vermelha",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_vermelha",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_de_bordo_deitada_vermelha",
+      "y": 270
+    }
+  }
+}

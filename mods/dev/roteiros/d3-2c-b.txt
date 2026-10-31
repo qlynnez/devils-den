@@ -1,0 +1,102 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 2ª rodada, num mundo NOVO (teste_d3_2c_b), a semente 20261003.
+# O camburão do presídio de cima (a 1ª deu no muro), o pátio de apreensão de perto, o caminhão dentro da baia (no espectador) e o aeroporto do gerador: o gerador, a barra solta, o motor no berço (no hangar), as malas novas e o carrinho de bordo dos destroços.
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- camburao_no_presidio
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir camburao_no_presidio 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir camburao_no_presidio 0 cima 0 12
+sincronizar 3000
+esperar 120
+foto d3c_b_camburao_no_presidio_cima
+# ------------------------------------------------------------------- camburao_no_presidio
+comando dd veiculos2c ir camburao_no_presidio 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir camburao_no_presidio 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d3c_b_camburao_no_presidio
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- patio_de_apreensao
+comando dd veiculos2c ir patio_de_apreensao 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir patio_de_apreensao 0 cima 0 10
+sincronizar 3000
+esperar 120
+foto d3c_b_patio_de_apreensao_cima
+# ------------------------------------------------------------------- caminhao_na_baia
+comando dd veiculos2c ir caminhao_na_baia 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir caminhao_na_baia 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d3c_b_caminhao_na_baia
+comando dd veiculos2c ir caminhao_na_baia 0 lado 3 1
+sincronizar 3000
+esperar 120
+foto d3c_b_caminhao_na_baia_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- gerador
+comando dd veiculos2c ir gerador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir gerador 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d3c_b_gerador
+# ------------------------------------------------------------------- barra
+comando dd veiculos2c ir barra 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir barra 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d3c_b_barra
+# ------------------------------------------------------------------- motor_no_berco
+comando dd veiculos2c ir motor_no_berco 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir motor_no_berco 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d3c_b_motor_no_berco
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- malas_novas
+comando dd veiculos2c ir malas_novas 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir malas_novas 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_b_malas_novas
+# ------------------------------------------------------------------- carrinho_de_bordo
+comando dd veiculos2c ir carrinho_de_bordo 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir carrinho_de_bordo 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_b_carrinho_de_bordo

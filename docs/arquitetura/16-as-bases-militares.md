@@ -1,7 +1,7 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
 atualizado: 30/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt; desde 30/10/2026 (a frente 2C, no mod Carros), o caça em manutenção, as peças do hangar do caça e os pertences no bloqueio da entrada (NaBase2C)
 ---
 
 # As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 16/10/2026; as correções do chão, 17/10/2026)
@@ -365,6 +365,27 @@ montados (nenhuma base aérea nesse mundo), nenhum par na mesma coluna; nos 85 b
 bloqueios, nenhum veículo com a lataria num bloco sólido da obra ou numa peça do bloqueio (fora a barreira, que o Estacionar troca);
 nenhum par de bloqueios encostado; nenhuma peça no alcance ou no acesso de um aeroporto; e o transporte de 4 bases aéreas (40 seções),
 procurado mais longe, sem seção em cima de algo nem fora do núcleo.
+
+### A frente 2C nas bases (a decoração parte 3, a onda 2, 30/10/2026; o `NaBase2C`, no mod Carros)
+Um passo depois do `NaBase` (o `NaBase.perto` pede o `NaBase2C.daBase` e o `NaBase2C.doBloqueio` em cima da lista de antes; na
+`RegraDa2C.naRegraDeAntes`, a lista de antes, exata). Tudo é proposta do agente:
+- **O CAÇA EM MANUTENÇÃO** (`caca_em_manutencao`, MI 24): o caça de cada parte "hangar_do_caca" do desenho (o retângulo no mundo pela
+  `Colocada`) ganha, em 70% deles, de 1 a 3 acessórios de solo (os calços amarelos nas três rodas, os três macacos tripé debaixo do nariz e
+  das asas, a tubeira aberta com as tampas do motor levantadas, as vedações vermelhas das tomadas e da tubeira com as fitas, a lona do canopi,
+  a escada de embarque encostada); o da "linha_de_voo", a escada em 15%, os calços em 30%, as vedações em 20%. Os calços, a escada e os
+  macacos só com o trem; a lona do canopi só com o canopi fechado; nada no destruído. No chão do hangar, a TURBINA FINA no berço (35%), o
+  CANOPI SOLTO (20%) e o TANQUE no carrinho (25%), cada um no primeiro lugar livre de dentro do hangar. O calço e o macaco tripé são os
+  desenhos compartilhados do `lab/veiculos/_patio.py` (a 4C e a 4A usam).
+- **OS PERTENCES LARGADOS NA REVISTA** (`pertences_largados`, MI 34): em 20% dos bloqueios das "entrada" (nunca no rompido), no acostamento
+  do lado de quem chegava, entre a barreira e o primeiro carro da fila: o monte de 6 a 14 malas (as novas e a de hoje, metade abertas), a
+  bicicleta deitada em 40%, o porta-malas do primeiro carro da fila aberto em 50% e a mancha `REVISTA` da `Carga` para a decoração. A mesa e a
+  cadeira de campanha ficam para a onda 4.
+
+**Medido** (o `Frente2CTest.oCacaEmManutencaoEOsPertencesNasBases`, nos mundos 11 e 22, 30/10/2026): 56 bases, 377 caças, 127 com os
+acessórios de solo (34%), 11 no macaco; 73 peças no hangar do caça, nenhuma dividindo coluna com um veículo da base; a 2C só acrescenta as
+peças (a lista de antes fica). 138 bloqueios das entradas (sem os rompidos): os pertences em 33 (24%), 326 malas (9,9 por cena). O
+`MilitaresTest` confere o caça novo: o raio, as medidas, o pé no chão (sem os cubos girados) e a ponta de cada uma das 9 pernas dos 3 macacos
+tripé, girada, em y = 0.
 
 ## A prova de que o resto fica igual
 

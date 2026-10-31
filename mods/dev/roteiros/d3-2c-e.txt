@@ -1,0 +1,58 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 5ª rodada, num mundo NOVO (teste_d3_2c_e), a semente 20261003.
+# O teto cortado na frente do carro do resgate (a regra nova), o desencarcerador e a bolsa de viagem de cima, no espectador (a câmera mais alta: o y da conta fica abaixo do chão do jogo).
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- teto_cortado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir teto_cortado 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir teto_cortado 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d3c_e_teto_cortado
+# ------------------------------------------------------------------- desencarcerador
+comando dd veiculos2c ir desencarcerador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir desencarcerador 0 cima 0 5
+sincronizar 3000
+esperar 120
+foto d3c_e_desencarcerador
+comando dd veiculos2c ir desencarcerador 0 diagonal 4 5
+sincronizar 3000
+esperar 120
+foto d3c_e_desencarcerador_diagonal
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- bolsa_de_viagem
+comando dd veiculos2c ir bolsa_de_viagem 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir bolsa_de_viagem 0 cima 0 5
+sincronizar 3000
+esperar 120
+foto d3c_e_bolsa_de_viagem
+comando dd veiculos2c ir bolsa_de_viagem 1 cima 0 5
+sincronizar 3000
+esperar 120
+foto d3c_e_bolsa_de_viagem_1
+comando dd veiculos2c ir bolsa_de_viagem 2 cima 0 5
+sincronizar 3000
+esperar 120
+foto d3c_e_bolsa_de_viagem_2
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

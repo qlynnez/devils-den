@@ -194,7 +194,7 @@ public final class Pinturas {
 		for (int i = 0; i < chances.length; i++) {
 			// os acessórios da atualização de variação (17/10/2026; a crítica do plano, ponto 3) não gastam o sorteio: a chance deles é 0 e
 			// quem os liga é o Variacoes; um dado a mais andaria os dados do NaIndustria.deServico (a ferrugem, o vidro, as rodas, a semente)
-			if (t.daVariacao(i)) {
+			if (t.semSorteio(i)) {
 				continue;
 			}
 			if (q.nextDouble() < chances[i]) {
@@ -365,6 +365,10 @@ public final class Pinturas {
 		int cor2 = camuflagem == 0 ? cor : tom(f[1 + q.nextInt(f.length - 1)], q);
 		int extras = 0;
 		for (int i = 0; i < t.quantosExtras(); i++) {
+			// os acessórios da frente 2C (o caça em manutenção, 30/10/2026) não tiram o dado: a sequência dos veículos militares de hoje não anda
+			if (t.semSorteio(i)) {
+				continue;
+			}
 			if (q.nextDouble() < t.chance(i)) {
 				extras |= 1 << i;
 			}
@@ -583,5 +587,52 @@ public final class Pinturas {
 		int cor = pesado(FROTA_DA_MINA, daCidade(mina, 0xD3C1_0052L));
 		int cacamba = daCidade(mina, 0xD3C1_0053L) < 0.3 ? CACAMBA_CINZA : cor;
 		return new Pintura(tom(cor, q), tom(cacamba, q), 0);
+	}
+
+	// ============================================================= a decoração parte 3, a onda 2, a frente 2C (30/10/2026; a lista §3.1, 3.4 e 3.5)
+
+	/**
+	 * A PINTURA DO CAMBURÃO (a picape dupla da polícia com o xadrez na caçamba; EM 2): a farda da cidade, a mesma da viatura (a lataria na cor 1,
+	 * a faixa do xadrez na cor 2), e os acessórios do camburão: o XADREZ sempre; a porta de trás FECHADA (60%), PENDURADA aberta (30%) ou
+	 * ARRANCADA (10%: o vão aberto); as FRESTAS de ventilação (40%); o GIROFLEX comprido da cabine (85%, apagado); o FAROL de busca (40%). Nunca a
+	 * capota nem o santo-antônio (o xadrez ocupa a caçamba). Proposta do agente; nenhuma letra (a regra do dono).
+	 */
+	public static Pintura camburao(long cidade, boolean metropole, SplittableRandom q) {
+		TipoDeCarro t = TipoDeCarro.PICAPE_DUPLA;
+		int[] farda = farda(cidade, metropole, false);
+		int extras = t.bit("xadrez");
+		double u = q.nextDouble();
+		extras |= u < 0.6 ? t.bit("xadrez_porta") : u < 0.9 ? t.bit("xadrez_porta_aberta") : 0;
+		extras |= q.nextDouble() < 0.4 ? t.bit("xadrez_frestas") : 0;
+		extras |= q.nextDouble() < 0.85 ? t.bit("xadrez_giroflex") : 0;
+		extras |= q.nextDouble() < 0.4 ? t.bit("xadrez_farol") : 0;
+		return new Pintura(tom(farda[0], q), farda[1], extras);
+	}
+
+	/**
+	 * A PINTURA DA AMBULÂNCIA DE CAIXA (SA 40): o branco da ambulância de hoje com a FAIXA DA CIDADE (a mesma da ambulância de hoje); a do
+	 * RESGATE DOS BOMBEIROS ('resgate'): o vermelho do bombeiro da cidade com a faixa branca (a cruz no quadrado branco é do modelo). Os acessórios
+	 * são do lugar (NoHospital, NasBaias, Resgates).
+	 */
+	public static Pintura ambulanciaDeCaixa(long cidade, boolean resgate, SplittableRandom q) {
+		if (resgate) {
+			return new Pintura(tom(pesado(BOMBEIRO, daCidade(cidade, 0xB0B0)), q), tom(0xD8D6CE, q), 0);
+		}
+		return new Pintura(tom(pesado(AMBULANCIA, q.nextDouble()), q), pesado(FAIXA_DA_AMBULANCIA, daCidade(cidade, 0xA3B0)), 0);
+	}
+
+	/** As cores do gerador de solo: as do pátio civil (o amarelo, o branco, o laranja). */
+	private static final int[] GERADOR_CIVIL = {0xC8A23A, 50, 0xD8D6CE, 30, 0xC0702C, 20};
+
+	/**
+	 * A PINTURA DO GERADOR DE SOLO (AE 31; o carrinho de partida fundido, MI 25): o amarelo, o branco e o laranja do pátio civil, ou o VERDE-OLIVA
+	 * da base aérea ('militar': a família de cor da base, a mesma dos veículos dela). Os acessórios são do lugar (AtendimentoDeSolo, NaBase2C).
+	 */
+	public static Pintura deSolo(boolean militar, long base, SplittableRandom q) {
+		if (militar) {
+			int[] f = MILITAR[indiceDoPeso(FAMILIAS_DE_TERRA, daCidade(base, 0xA4_0001L))];
+			return new Pintura(tom(f[0], q), -1, 0);
+		}
+		return new Pintura(tom(pesado(GERADOR_CIVIL, q.nextDouble()), q), -1, 0);
 	}
 }

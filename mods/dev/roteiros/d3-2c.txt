@@ -1,0 +1,135 @@
+# A RODADA DA FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros), num mundo NOVO (teste_d3_2c), a semente 20261003. Cada coisa
+# da 2C a partir da metrópole das rodadas (-2720, -4573), pela busca do jogo (o /dd veiculos2c ir: o log guarda o lugar que ela achou),
+# de cima para carregar e depois de perto e de 3/4, de dia, sem chuva. O Veiculos2CNasBuscasTest (dev) acha as mesmas na conta.
+# A 1ª rodada (o limite de 20 min do roteiro acabou no gerador): a polícia, os bombeiros, o resgate e o hospital; o resto no d3-2c-b e no d3-2c-c.
+# As nuvens: o run/options.txt do cliente de teste com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- camburao_no_bloqueio
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir camburao_no_bloqueio 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir camburao_no_bloqueio 0 diagonal 7 3
+sincronizar 3000
+esperar 120
+foto d3c_camburao_no_bloqueio
+comando dd veiculos2c ir camburao_no_bloqueio 0 outro_lado 7 3
+sincronizar 3000
+esperar 120
+foto d3c_camburao_no_bloqueio_outro_lado
+# ------------------------------------------------------------------- camburao_no_presidio
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir camburao_no_presidio 0 cima 0 40
+sincronizar 12000
+esperar 500
+comando dd veiculos2c ir camburao_no_presidio 0 diagonal 8 4
+sincronizar 3000
+esperar 120
+foto d3c_camburao_no_presidio
+# ------------------------------------------------------------------- patio_de_apreensao
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir patio_de_apreensao 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir patio_de_apreensao 0 cima 0 18
+sincronizar 3000
+esperar 120
+foto d3c_patio_de_apreensao_cima
+comando dd veiculos2c ir patio_de_apreensao 0 diagonal 10 7
+sincronizar 3000
+esperar 120
+foto d3c_patio_de_apreensao
+# ------------------------------------------------------------------- caminhao_na_baia
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir caminhao_na_baia 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir caminhao_na_baia 0 frente 6 1
+sincronizar 3000
+esperar 120
+foto d3c_caminhao_na_baia
+comando dd veiculos2c ir caminhao_na_baia 0 cima 0 14
+sincronizar 3000
+esperar 120
+foto d3c_caminhao_na_baia_cima
+# ------------------------------------------------------------------- carro_de_treino
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir carro_de_treino 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir carro_de_treino 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d3c_carro_de_treino
+comando dd veiculos2c ir carro_de_treino 0 cima 0 10
+sincronizar 3000
+esperar 120
+foto d3c_carro_de_treino_cima
+# ------------------------------------------------------------------- resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir resgate 0 cima 0 40
+sincronizar 12000
+esperar 500
+comando dd veiculos2c ir resgate 0 diagonal 9 4
+sincronizar 3000
+esperar 120
+foto d3c_resgate
+comando dd veiculos2c ir resgate 0 cima 0 16
+sincronizar 3000
+esperar 120
+foto d3c_resgate_cima
+# ------------------------------------------------------------------- ambulancia_de_caixa
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir ambulancia_de_caixa 0 cima 0 40
+sincronizar 12000
+esperar 500
+comando dd veiculos2c ir ambulancia_de_caixa 0 diagonal 8 3
+sincronizar 3000
+esperar 120
+foto d3c_ambulancia_de_caixa
+comando dd veiculos2c ir ambulancia_de_caixa 0 tras 7 2
+sincronizar 3000
+esperar 120
+foto d3c_ambulancia_de_caixa_tras
+# ------------------------------------------------------------------- ambulancia_na_marquise
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir ambulancia_na_marquise 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir ambulancia_na_marquise 0 diagonal 8 3
+sincronizar 3000
+esperar 120
+foto d3c_ambulancia_na_marquise
+# ------------------------------------------------------------------- socorro
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir socorro 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos2c ir socorro 0 tras 5 2
+sincronizar 3000
+esperar 120
+foto d3c_socorro

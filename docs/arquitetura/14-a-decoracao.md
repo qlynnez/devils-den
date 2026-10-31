@@ -1,7 +1,7 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
 atualizado: 30/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias)
 ---
 
 # A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
@@ -468,6 +468,20 @@ sanfonado: nada em cima delas); a base 11 (os retângulos do pátio de trás da 
 administração, da revista e dos pavilhões do presídio: o `QuartelEDelegacia`, [[08-cidades-e-estradas]]); a banca (`parte2R(Tipo.BANCA)`,
 o gancho dos jornais e das revistas da 3I) e o abrigo de alvenaria (o banco, para o lixo no canto e o jornal: a decoração). A calçada de
 cada lote é laje de baixo do jogo (o `LajeDaCalcadaDoLote`): o `Mobiliar.cabeNaLaje` a reconhece como a de sempre.
+
+### O que a 2C deixa para a decoração (a decoração parte 3, a onda 2, a frente 2C, 30/10/2026)
+A 2C (o mod Carros, [[09-os-carros]]) não mexe no mod da decoração; ela publica:
+- **as MALAS NOVAS** (um desenho compartilhado, a lista §4): os `BlocoMiudo` `mala_de_bordo`, `mala_grande` e `bolsa_de_viagem` do
+  `BlocosCarros` (a forma de 0 a 2, a cor de 0 a 3, o rumo: `BlocoMiudo.estado`; a mistura das famílias em `Miudos2C.mala`), para a 2A (a fila
+  do último voo, a restituição esquecida) e a 3I emprestarem como a mala de hoje; e o `carrinho_de_bordo`, o `desencarcerador` (a garagem do
+  quartel, a bancada) e a `bolsa_de_resgate`;
+- **as baias do quartel** (`NoQuartel.baias(rodovias, planta, predio)`: o retângulo da base 11 e o estado, `CAMINHAO`, `VAZIA_COM_MANCHA` ou
+  `VAZIA`): a GARAGEM dos bombeiros (a 2A) põe a mancha de óleo e os dois calços amarelos na `VAZIA_COM_MANCHA`; o caminhão já está nas
+  células da baia ocupada (o `veiculosDoChunk`: nada em cima dele);
+- **as duas manchas novas da `Carga`** (no `Carga.manchasPerto`, que o `Mobiliar` já lê): o `SOCORRO` atrás da ambulância do hospital
+  (o gancho para a 2S pôr a maca de rodas, de pé ou tombada, e o cilindro de oxigênio) e a `REVISTA` dos pertences no bloqueio militar
+  (as caixas, as sacolas, os papéis, o colchão). Até a frente que as enche, o `switch` do `Mobiliar` as enche pelo `default` (as sacolas,
+  a papelada, as caixas e os jornais da bagagem).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

@@ -1,0 +1,66 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 4ª rodada, num mundo NOVO (teste_d3_2c_d), a semente 20261003.
+# Os miúdos de perto: a bolsa de resgate do socorro, o desencarcerador e o teto cortado (o resgate ou o treino), os pertences (as malas agora seguem o chão a até 2 do y da conta), a mala rígida e a bolsa de viagem dos destroços.
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- bolsa_de_resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir bolsa_de_resgate 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir bolsa_de_resgate 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_d_bolsa_de_resgate
+# ------------------------------------------------------------------- desencarcerador
+comando dd veiculos2c ir desencarcerador 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir desencarcerador 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_d_desencarcerador
+# ------------------------------------------------------------------- teto_cortado
+comando dd veiculos2c ir teto_cortado 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir teto_cortado 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d3c_d_teto_cortado
+# ------------------------------------------------------------------- pertences
+comando dd veiculos2c ir pertences 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir pertences 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d3c_d_pertences
+comando dd veiculos2c ir pertences 0 cima 0 12
+sincronizar 3000
+esperar 120
+foto d3c_d_pertences_cima
+# ------------------------------------------------------------------- mala_rigida
+comando dd veiculos2c ir mala_rigida 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando dd veiculos2c ir mala_rigida 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_d_mala_rigida
+# ------------------------------------------------------------------- bolsa_de_viagem
+comando dd veiculos2c ir bolsa_de_viagem 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando dd veiculos2c ir bolsa_de_viagem 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c_d_bolsa_de_viagem

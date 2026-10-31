@@ -228,7 +228,7 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **B** `camburao` — a picape da polícia com o xadrez na caçamba · **2C** · [EM 2]
+- [x] **B** `camburao` — a picape da polícia com o xadrez na caçamba · **2C** · [EM 2]
   Onde: a frente da delegacia (troca a viatura em 30% delas), os bloqueios (1 em 4), o pátio do presídio (25%), o pátio da delegacia (10%) ·
   ocasional: troca viaturas, não aumenta. Variações: a porta do xadrez fechada, pendurada ou arrancada no chão; com as frestas de ventilação;
   com e sem o santo-antônio e o farol; as 4 fardas; capotado e de lado. O acessório "xadrez" na PICAPE_DUPLA (a chance 0 na ficha, a pintura
@@ -255,7 +255,7 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `patio_de_apreensao` — as motos e os carros apreendidos no pátio de trás · **2C** · [EM 21]
+- [x] **B** `patio_de_apreensao` — as motos e os carros apreendidos no pátio de trás · **2C** · [EM 21]
   Onde: o pátio de trás da delegacia (pede a base 11) · ocasional. Variações: só motos (o cemitério de motos); motos e carros; o monte em 2
   alturas com as rodas para o alto; a fileira certinha; meio vazio (3 motos e a mancha de óleo); a viatura velha sem rodas (10%). Um lugar
   novo no Carros, no molde do `NoPresidio`; a moto sem roda vale só aqui.
@@ -292,7 +292,7 @@ objeto pequeno e a cena.
 - [ ] **B** `roupa_de_protecao_quimica` — a roupa de produtos perigosos e o contador de radiação · **2A** · [EM 25]
   Onde: a garagem do quartel · rara. Variações: pendurada; caída amontoada, o visor para cima; rasgada; duas lado a lado; o cabide vazio com
   o contador sozinho; a laranja. O contador mudo.
-- [ ] **B** `desencarcerador` — as ferramentas hidráulicas de resgate · **2C** · [EM 26] (nota 3, sobe a B: o `carro_do_teto_cortado` usa)
+- [x] **B** `desencarcerador` — as ferramentas hidráulicas de resgate · **2C** · [EM 26] (nota 3, sobe a B: o `carro_do_teto_cortado` usa)
   Onde: o resgate da rodovia; a garagem do quartel (a decoração empresta) · rara. Variações: o alargador; o cortador; o conjunto com a
   motobomba (2 blocos); desbotado; na bancada de ferramentas. Mora no Carros, como a mala (o Carros não lê a decoração).
 - [x] **B** `poste_de_descida` — o cano de latão, o furo na laje e o tapete · **2R** · [EM 28] ◆
@@ -314,7 +314,7 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **B** `carro_do_teto_cortado` — o carro de treino e o resgate interrompido · **2C** · [EM 39]
+- [x] **B** `carro_do_teto_cortado` — o carro de treino e o resgate interrompido · **2C** · [EM 39]
   Onde: o pátio de trás do quartel (pede a base 11), a rodovia, o pátio de apreensão · rara a raríssima. Variações: o teto ao lado, virado
   ou jogado no acostamento; só as portas tiradas; o de treino sobre os pneus ou os tambores; o resgate com ou sem o caminhão, com o
   `desencarcerador` e os cones; de lado. Uma variação nova no `Variacoes` (o hatch e o sedã), a peça do teto no `JuntoDosCarros`, a cena da
@@ -332,7 +332,7 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `caminhao_na_baia` — o caminhão dentro da garagem e a baia vazia com a mancha · **2C** · [EM 30]
+- [x] **B** `caminhao_na_baia` — o caminhão dentro da garagem e a baia vazia com a mancha · **2C** · [EM 30]
   Onde: o quartel (pede a base 11: as baias) · ocasional. Variações: o caminhão na baia (40%); a baia vazia com a mancha e os calços (40%); a
   vazia sem nada (20%); com as persianas abertas e o equipamento no chão em volta (20%); sem as rodas, no eixo; a porta fechada, meio aberta
   ou sem porta. Um lugar novo no Carros, no molde do `NoPresidio`; a mancha e os calços pela decoração (a GARAGEM).
@@ -431,7 +431,7 @@ objeto pequeno e a cena.
 - [x] **B** `sacos_de_areia_rasgados` — os sacos baixos, rasgados e soltos · **2B** · [MI 31]
   Onde: os ninhos, as casamatas, as guaritas · comum. Variações: a parede de 3 fiadas de hoje; a de 2; a rasgada com a areia escorrida; o
   saco solto caído; a murcha. O nível da parede continua (só a fiada de cima cai).
-- [ ] **B** `caca_em_manutencao` — o caça em manutenção · **2C** · [MI 24]
+- [x] **B** `caca_em_manutencao` — o caça em manutenção · **2C** · [MI 24]
   Onde: o hangar do caça, a linha de voo · ocasional. Variações: a escada encostada; as capas com as fitas; a capa do canopi; os calços; no
   macaco tripé; sem a turbina (o `motor_no_berco` ao lado); o canopi solto no chão; o tanque no carrinho. O calço e o macaco nascem aqui como
   extras do modelo (a seção 4); o `Pinturas.coerenteMilitar` casa os extras com o trem.
@@ -476,7 +476,7 @@ objeto pequeno e a cena.
   Onde: os bloqueios das entradas · rara, uma por metrópole no máximo. Variações: o carro civil batido na barreira; a barreira tombada ou
   girada no meio da pista; a concertina cortada; o caminhão militar na diagonal; a fila do outro lado. As formas novas da concertina e da
   barreira; o carro e a fila pelo `NoBloqueio`.
-- [ ] **B** `pertences_largados` — os pertences largados na revista · **2C** (+2B) · [MI 34]
+- [x] **B** `pertences_largados` — os pertences largados na revista · **2C** (+2B) · [MI 34]
   Onde: os bloqueios das entradas · rara. Variações: o monte de malas abertas; com a bicicleta deitada; a mesa com as cadeiras e as malas em
   volta; espalhado até a pista; junto do carro de porta-malas aberto. A carga espalhada e a mancha que a decoração enche; o
   `colchao_no_chao`; a cadeira de campanha entra na onda 4.
@@ -515,7 +515,7 @@ objeto pequeno e a cena.
 
 #### Veículo novo
 
-- [ ] **B** `ambulancia_de_caixa` — a ambulância de módulo quadrado · **2C** · [SA 40]
+- [x] **B** `ambulancia_de_caixa` — a ambulância de módulo quadrado · **2C** · [SA 40]
   Onde: a frente do hospital, no meio-fio (não cabe debaixo da marquise: 50 px contra 48), as ruas · ocasional entre as ambulâncias.
   Variações: as folhas de trás fechadas ou abertas; a porta de correr aberta; 1 a 3 armários de fora abertos; com ou sem o giroflex (80%); a
   do resgate dos bombeiros (vermelha, a faixa branca, a cruz num quadrado branco).
@@ -616,7 +616,7 @@ objeto pequeno e a cena.
 - [ ] **B** `corredor_lotado` — o corredor cheio de leitos · **2S** · [SA 36]
   Onde: um andar do hospital · rara. Variações: o corredor inteiro; só o hall da escada; com ou sem os biombos; a triagem do térreo (as macas
   e as camas em fileira na recepção, a cena reservada da parte 2). A `maca` (onda 1); o teto por cidade.
-- [ ] **B** `socorro_na_marquise` — a ambulância de ré e o socorro interrompido · **2C** (+2S) · [SA 37]
+- [x] **B** `socorro_na_marquise` — a ambulância de ré e o socorro interrompido · **2C** (+2S) · [SA 37]
   Onde: a frente do hospital · raríssima (o socorro). Variações: de ré e fechada; de ré com a porta aberta; o socorro com a maca de pé ou
   tombada; só a bolsa e o cilindro. O lugar na marquise pelo `NaFrente`; os 2 grupos novos na `ambulancia.py`; uma mancha nova no
   `Carga.manchasPerto`; a `maca` (onda 1); o bloco da bolsa de resgate.
@@ -648,17 +648,17 @@ objeto pequeno e a cena.
 
 #### Veículo novo
 
-- [ ] **B** `gerador_de_solo` — a fonte de força de solo, aberta e vazia, com o cabo · **2C** · [AE 31]
+- [x] **B** `gerador_de_solo` — a fonte de força de solo, aberta e vazia, com o cabo · **2C** · [AE 31]
   Onde: o nariz dos aviões, a faixa de serviço; a linha de voo e o hangar do caça (pintado de oliva, do `carrinho_de_partida`, fundido) · 25%
   das posições. Variações: o cabo esticado até o nariz, enrolado ou cortado; as portas abertas e o miolo vazio; o pneu no aro; tombado (6%);
   o oliva e o amarelo civil.
-- [ ] **B** `rebocador_de_avioes` — o rebocador baixo e a barra de reboque · **2C** · [AE 32] ?11
+- [x] **B** `rebocador_de_avioes` — o rebocador baixo e a barra de reboque · **2C** · [AE 32] ?11
   Onde: o nariz dos jatos · 25% das posições com jato. Variações: engatado no avião pela barra; solto com a barra atrás; sem a barra; a barra
   solta no pátio (a PECA nova); a cabine sem os vidros; o giroflex apagado.
-- [ ] **B** `esteira_de_porao` — o caminhão da esteira do porão ⚑ · **2C** · [AE 33]
+- [x] **B** `esteira_de_porao` — o caminhão da esteira do porão ⚑ · **2C** · [AE 33]
   Onde: a porta do porão · 35% das posições. Variações: erguida na porta; abaixada; 1 a 3 malas paradas na subida; a lona rasgada; sem a
   lona; tombada (5%).
-- [ ] **B** `motor_no_berco` — o motor a jato no berço de transporte (PECA) · **2C** · [AE 37]
+- [x] **B** `motor_no_berco` — o motor a jato no berço de transporte (PECA) · **2C** · [AE 37]
   Onde: o hangar grande; o hangar do caça (a turbina fina, da `turbina_no_berco`, fundida) · 40% dos hangares grandes. Variações: com ou sem
   a carenagem; o berço vazio; com a lona rasgada; deitada sem o berço, calçada; a desmontada; a cena rara do avião em manutenção (o jato com
   a carenagem aberta, o motor ao lado, as plataformas e os macacos: com os itens da onda 4).
@@ -739,14 +739,14 @@ objeto pequeno e a cena.
 
 #### Objeto pequeno
 
-- [ ] **B** `mala_rigida` — a mala rígida de rodinhas, a de bordo e a grande ⚑ · **2C** · [AE 22]
+- [x] **B** `mala_rigida` — a mala rígida de rodinhas, a de bordo e a grande ⚑ · **2C** · [AE 22]
   Onde: o terminal (emprestada pela decoração), os destroços, a carga · metade das malas novas. Variações: a de bordo de pé com o puxador
   erguido ou recolhido; a grande de pé ou deitada; aberta como concha; rachada; embrulhada no filme verde; as cores (o vermelho e o rosa em
   5%). Dois `BlocoMiudo` novos no Carros.
-- [ ] **B** `bolsa_de_viagem` — a bolsa mole de lona e a sacola xadrez ⚑ · **2C** · [AE 23]
+- [x] **B** `bolsa_de_viagem` — a bolsa mole de lona e a sacola xadrez ⚑ · **2C** · [AE 23]
   Onde: o terminal, a carga, os destroços · 30% das malas novas. Variações: cheia; murcha; aberta com a roupa saindo; a preta, a marinho, a
   esportiva; a sacola xadrez cheia ou rasgada; o estojo de violão como forma (a nota do juiz sobre os `volumes_especiais`, rejeitados).
-- [ ] **B** `carrinho_de_bordo` — o carrinho de serviço de bordo · **2C** · [AE 38]
+- [x] **B** `carrinho_de_bordo` — o carrinho de serviço de bordo · **2C** · [AE 38]
   Onde: os destroços dos aviões (1 a 3 por jato destroçado), as quedas no ermo · Variações: de pé fechado; a porta aberta com as prateleiras
   vazias; tombado com as gavetinhas espalhadas; amassado; meio enterrado na areia.
 - [ ] **C** `medidor_de_bagagem` — a gaiola de medir a mala de mão · **4A** · [AE 10]
@@ -767,7 +767,7 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **B** `cena_atendimento_parado` — o avião no meio do atendimento de solo · **2C** · [AE 39]
+- [x] **B** `cena_atendimento_parado` — o avião no meio do atendimento de solo · **2C** · [AE 39]
   Onde: uma posição do pátio · 25% dos aeroportos. Variações: a do jato médio (a escada na porta); a do jato largo (a ponte e as carretas); a
   do turbo-hélice (a esteira de porão atrás); a abandonada às pressas (a escada tombada, as malas espalhadas); a saqueada (o gerador aberto,
   o porão aberto). Junta o `gerador_de_solo`, o `rebocador_de_avioes` e a `esteira_de_porao` (2C) e o cone das Ruínas; a carreta e o calço

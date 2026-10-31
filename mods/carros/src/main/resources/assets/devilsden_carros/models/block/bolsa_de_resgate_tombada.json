@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#resgate"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4.5
+      ],
+      "to": [
+        12,
+        5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            12,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            12,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "up": {
+          "uv": [
+            4,
+            4.5,
+            12,
+            10.5
+          ],
+          "texture": "#resgate"
+        },
+        "down": {
+          "uv": [
+            4,
+            4.5,
+            12,
+            10.5
+          ],
+          "texture": "#resgate"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        10.5
+      ],
+      "to": [
+        11,
+        0.6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "south": {
+          "uv": [
+            6,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            15.4,
+            13,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            15.4,
+            13,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "up": {
+          "uv": [
+            6,
+            10.5,
+            11,
+            13
+          ],
+          "texture": "#resgate"
+        },
+        "down": {
+          "uv": [
+            6,
+            10.5,
+            11,
+            13
+          ],
+          "texture": "#resgate"
+        }
+      }
+    }
+  ]
+}

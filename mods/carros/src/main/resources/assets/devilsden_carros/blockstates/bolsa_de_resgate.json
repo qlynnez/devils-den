@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_vermelha"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_vermelha",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_vermelha",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_vermelha",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja_desbotada"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja_desbotada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja_desbotada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_laranja_desbotada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_azul"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_azul",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_azul",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_fechada_azul",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_vermelha"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_vermelha",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_vermelha",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_vermelha",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja_desbotada"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja_desbotada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja_desbotada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_laranja_desbotada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_azul"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_azul",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_azul",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_aberta_azul",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_vermelha"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_vermelha",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_vermelha",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_vermelha",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja_desbotada"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja_desbotada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja_desbotada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_laranja_desbotada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_azul"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_azul",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_azul",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/bolsa_de_resgate_tombada_azul",
+      "y": 270
+    }
+  }
+}

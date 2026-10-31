@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#resgate"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        5.5
+      ],
+      "to": [
+        12,
+        6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10,
+            12,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "south": {
+          "uv": [
+            4,
+            10,
+            12,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            10,
+            10.5,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            10,
+            10.5,
+            16.0
+          ],
+          "texture": "#resgate"
+        },
+        "up": {
+          "uv": [
+            4,
+            5.5,
+            12,
+            10.5
+          ],
+          "texture": "#resgate"
+        },
+        "down": {
+          "uv": [
+            4,
+            5.5,
+            12,
+            10.5
+          ],
+          "texture": "#resgate"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        7.5
+      ],
+      "to": [
+        10,
+        7,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            9,
+            10,
+            10
+          ],
+          "texture": "#preto"
+        },
+        "south": {
+          "uv": [
+            6,
+            9,
+            10,
+            10
+          ],
+          "texture": "#preto"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            9,
+            8.5,
+            10
+          ],
+          "texture": "#preto"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            9,
+            8.5,
+            10
+          ],
+          "texture": "#preto"
+        },
+        "up": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            8.5
+          ],
+          "texture": "#preto"
+        },
+        "down": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            8.5
+          ],
+          "texture": "#preto"
+        }
+      }
+    }
+  ]
+}

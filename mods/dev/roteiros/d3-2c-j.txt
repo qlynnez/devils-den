@@ -1,0 +1,94 @@
+# A FRENTE 2C (30/10/2026, a decoração parte 3, a onda 2: o Carros): a 10ª (a revisão do integrador, o código final) rodada, num mundo NOVO (teste_d3_2c_j), a semente 20261003.
+# De perto, no aeroporto dos destroços: o motor no berço pela frente (o fan) e de lado, as malas de bordo e grandes, a bolsa de viagem e o carrinho de bordo.
+# A busca do jogo (o /dd veiculos2c ir) a partir de onde a câmera está; o log guarda o lugar achado. O Veiculos2CNasBuscasTest (dev) acha na
+# conta as mesmas da metrópole das rodadas. As nuvens: o run/options.txt com renderClouds:"false". Nada aceso, sem água, sem fogo, nenhuma letra.
+mundo teste_d3_2c_j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------- motor_no_berco
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos2c ir motor_no_berco 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir motor_no_berco 0 frente 4 2
+sincronizar 3000
+esperar 120
+foto d3c_j_motor_no_berco
+comando dd veiculos2c ir motor_no_berco 0 lado 4 1
+sincronizar 3000
+esperar 120
+foto d3c_j_motor_no_berco_lado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- mala_de_bordo
+comando dd veiculos2c ir mala_de_bordo 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir mala_de_bordo 0 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_mala_de_bordo
+comando dd veiculos2c ir mala_de_bordo 1 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_mala_de_bordo_1
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- mala_grande
+comando dd veiculos2c ir mala_grande 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir mala_grande 0 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_mala_grande
+comando dd veiculos2c ir mala_grande 1 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_mala_grande_1
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- bolsa_de_viagem
+comando dd veiculos2c ir bolsa_de_viagem 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir bolsa_de_viagem 0 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_bolsa_de_viagem
+comando dd veiculos2c ir bolsa_de_viagem 1 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_bolsa_de_viagem_1
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+# ------------------------------------------------------------------- carrinho_de_bordo
+comando dd veiculos2c ir carrinho_de_bordo 0 cima 0 40
+sincronizar 4000
+esperar 160
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir carrinho_de_bordo 0 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_carrinho_de_bordo
+comando dd veiculos2c ir carrinho_de_bordo 1 diagonal 1 1
+sincronizar 3000
+esperar 120
+foto d3c_j_carrinho_de_bordo_1
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

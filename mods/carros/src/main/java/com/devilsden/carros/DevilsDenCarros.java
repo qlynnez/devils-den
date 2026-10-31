@@ -56,6 +56,20 @@ public class DevilsDenCarros implements ModInitializer {
 		NoAterroSanitario.esquecer();
 		Paleteiras.esquecer();
 		QuedasNaMetropole.esquecer();
+		// a decoração parte 3, a frente 2C (30/10/2026)
+		esquecerA2C();
+	}
+
+	/** Esquece o que a frente 2C guarda (os mundos novos; os testes da regra de antes). */
+	static void esquecerA2C() {
+		Camburoes.esquecer();
+		NoPatioDaDelegacia.esquecer();
+		NoQuartel.esquecer();
+		Resgates.esquecer();
+		NoHospital.esquecer();
+		AtendimentoDeSolo.esquecer();
+		Destrocos2C.esquecer();
+		NaBase2C.esquecer();
 	}
 
 	public static ResourceLocation id(String caminho) {
