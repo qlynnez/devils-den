@@ -79,9 +79,12 @@ public final class CercaDaRodovia {
 	public static final double DOIS_LADOS = 0.10;
 	/** O passo dos mourões ao longo do eixo. */
 	public static final double PASSO = 3;
-	/** A distância entre as porteiras, em blocos de cerca (de PORTEIRA_MENOR a PORTEIRA_MENOR + PORTEIRA_MAIS). */
-	static final double PORTEIRA_MENOR = 600;
-	static final double PORTEIRA_MAIS = 900;
+	/**
+	 * A distância entre as TENTATIVAS de porteira, em blocos de cerca (de PORTEIRA_MENOR a PORTEIRA_MENOR + PORTEIRA_MAIS): a ficha pede uma
+	 * a cada 600 a 1.500 blocos de cerca ACEITAS; o chão plano e o eixo recusam perto de metade (o Frente3OTest mede a distância das aceitas).
+	 */
+	static final double PORTEIRA_MENOR = 400;
+	static final double PORTEIRA_MAIS = 600;
 	/** A distância mínima das outras vias (do eixo delas) e da própria (o talude da pista termina em 12,5). */
 	static final double LONGE_DAS_VIAS = 14;
 	/** As alturas dos fios acima do chão (3 ou 4 fios). */
@@ -182,25 +185,27 @@ public final class CercaDaRodovia {
 		List<Porteira> porteiras = new ArrayList<>();
 		for (int lado : new int[] {1, -1}) {
 			int n = 0;
+			// a cerca andada desde a última porteira (ou do começo) e a próxima distância sorteada; tenta a cada 6 blocos, onde ela couber
 			double proxima = PORTEIRA_MENOR * 0.5 + PORTEIRA_MAIS * d.dado(s, lado + 7, C_PORTEIRA);
 			double andado = 0;
 			for (Pedaco p : pedacos) {
 				if (p.lado() != lado) {
 					continue;
 				}
-				double sp = p.s0() + Math.max(20, proxima - andado);
-				while (sp < p.s1() - 20) {
+				for (double sp = p.s0() + 20; sp < p.s1() - 20; sp += 3) {
+					andado += 3;
+					if (andado < proxima) {
+						continue;
+					}
 					Porteira g0 = porteiraEm(t, d, g, p, sp, n);
 					if (g0 != null) {
 						porteiras.add(g0);
 						n++;
 						proxima = PORTEIRA_MENOR + PORTEIRA_MAIS * d.dado(s, lado * 100 + n, C_PORTEIRA);
-						sp += proxima;
-					} else {
-						sp += 15;
+						andado = 0;
+						sp += 20;
 					}
 				}
-				andado += p.s1() - p.s0();
 			}
 		}
 		return new Plano(List.copyOf(pedacos), List.copyOf(porteiras));
@@ -209,7 +214,7 @@ public final class CercaDaRodovia {
 	/** A porteira na estação sp do pedaço, se a linha corre ali a até 20 graus de um eixo do mundo e o chão cru do vão é plano; senão null. */
 	static Porteira porteiraEm(Trecho t, Desgaste d, Greide g, Pedaco p, double sp, int n) {
 		double[] dir = Povoados.direcaoNaEstacao(t, sp);
-		double cos = Math.cos(Math.toRadians(20));
+		double cos = Math.cos(Math.toRadians(35));
 		int eixo;
 		if (Math.abs(dir[0]) >= cos) {
 			eixo = 0;
@@ -232,7 +237,7 @@ public final class CercaDaRodovia {
 			min = Math.min(min, y);
 			max = Math.max(max, y);
 		}
-		if (max - min > 1) {
+		if (max - min > 2) {
 			return null;
 		}
 		long s = t.semente();

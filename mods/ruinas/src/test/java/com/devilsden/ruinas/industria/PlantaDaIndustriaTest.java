@@ -106,8 +106,10 @@ class PlantaDaIndustriaTest {
 				int lu = 64 + 4 * (k % 10);
 				int lv = 64 + 4 * (k % 8);
 				long semente = 1000L * t.ordinal() + k;
-				Desenhos.Lote com = Desenhos.planta(t, lu, lv, semente, estado);
-				Desenhos.Lote semEla = Desenhos.planta(t, lu, lv, semente, estado, false);
+				// na regra de antes da 3O (31/10/2026): a frente põe as peças dela no vazio do lote, e o vazio muda com a subestação (a prova
+				// da 3O é a do Frente3OTest)
+				Desenhos.Lote com = RegraDa3O.naRegraDeAntes(() -> Desenhos.planta(t, lu, lv, semente, estado));
+				Desenhos.Lote semEla = RegraDa3O.naRegraDeAntes(() -> Desenhos.planta(t, lu, lv, semente, estado, false));
 				lotes++;
 				Desenhos.Marco m = null;
 				for (Desenhos.Marco q : com.marcos()) {
