@@ -33,9 +33,11 @@ package com.devilsden.carros;
  * @param lanca o quanto a lança do reach stacker sobe acima da abaixada (graus, de 0 a LANCA_MAXIMA; a garra fica de nível)
  * @param inclinaTruque0 a inclinação do truque da frente (graus, em relação ao corpo; positiva sobe a ponta da frente dele)
  * @param inclinaTruque1 a do truque de trás
+ * @param base9 as juntas da BASE 9 (a decoração parte 3, a frente 3C, 31/10/2026): a casa, a lança, o braço, a caçamba, a articulação, a
+ *        torre, a caçamba basculada e as peças que faltam (Base9; Base9.NADA nos de antes)
  */
 public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float corrida, float garfo, float lanca, float inclinaTruque0,
-		float inclinaTruque1) {
+		float inclinaTruque1, Base9 base9) {
 	/** Os truques retos e no lugar, a porta toda aberta (se aberta), o garfo embaixo, a lança abaixada. */
 	public static final Mecanismo REPOUSO = new Mecanismo(0, 0, 0, 1, 0, 0);
 	/** O quanto o garfo sobe pela torre (px; lab/veiculos/empilhadeira.py). */
@@ -51,7 +53,18 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 		this(giroTruque0, giroTruque1, soltos, corrida, garfo, lanca, 0, 0);
 	}
 
+	public Mecanismo(float giroTruque0, float giroTruque1, int soltos, float corrida, float garfo, float lanca, float inclinaTruque0,
+			float inclinaTruque1) {
+		this(giroTruque0, giroTruque1, soltos, corrida, garfo, lanca, inclinaTruque0, inclinaTruque1, Base9.NADA);
+	}
+
+	/** Só a base 9 (a máquina da mina, a caçamba basculada, a peça que falta): o resto no repouso. */
+	public static Mecanismo daBase9(Base9 b) {
+		return b == null || b.equals(Base9.NADA) ? REPOUSO : new Mecanismo(0, 0, 0, 1, 0, 0, 0, 0, b);
+	}
+
 	public Mecanismo {
+		base9 = base9 == null ? Base9.NADA : base9;
 		giroTruque0 = limitar(giroTruque0, -GIRO_MAXIMO, GIRO_MAXIMO);
 		giroTruque1 = limitar(giroTruque1, -GIRO_MAXIMO, GIRO_MAXIMO);
 		inclinaTruque0 = Float.isNaN(inclinaTruque0) ? 0 : limitar(inclinaTruque0, -INCLINA_MAXIMA, INCLINA_MAXIMA);
@@ -74,7 +87,7 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 
 	/** O mesmo, com as inclinações dos truques. */
 	public Mecanismo comInclinacoes(float frente, float tras) {
-		return new Mecanismo(this.giroTruque0, this.giroTruque1, this.soltos, this.corrida, this.garfo, this.lanca, frente, tras);
+		return new Mecanismo(this.giroTruque0, this.giroTruque1, this.soltos, this.corrida, this.garfo, this.lanca, frente, tras, this.base9);
 	}
 
 	/** O truque k falta (foi arrancado)? */
@@ -88,5 +101,70 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 
 	private static float limitar(float v, float a, float b) {
 		return Float.isNaN(v) ? a : Math.max(a, Math.min(b, v));
+	}
+
+	/**
+	 * A BASE 9 (a decoração parte 3, a frente 3C, 31/10/2026; a lista §3.7 e o julgamento-1, "O Mecanismo novo dos veículos"): a POSE PARADA
+	 * das máquinas (nada se mexe: as animações ficam por último), cada número aplicado a uma parte do modelo achada pelo nome (o CarroRenderer e
+	 * o ModeloDoCarro), em volta do pivô dela, por cima da rotação do arquivo. Os sentidos, no espaço do gerador (a frente em -z, a direita em
+	 * +x, y para cima), num lugar só:
+	 * <ul>
+	 * <li>o GIRO DA CASA (a parte "casa": a casa da escavadeira em cima das esteiras) e a ARTICULAÇÃO ("articulada": a frente da pá
+	 * carregadeira em volta da junta do meio): o positivo leva a ponta da frente para a DIREITA (+x), o horário visto de cima, como o giro do
+	 * truque (no modelo, yRot = +giro);</li>
+	 * <li>as três JUNTAS ("junta_lanca", "junta_braco", "junta_cacamba", cada uma filha da de antes), a TORRE ("torre": a perfuratriz da 4C,
+	 * de 0 a 90) e a CAÇAMBA BASCULADA ("basculante": a caçamba do fora de estrada, presa atrás): o positivo SOBE a ponta da frente (-z), como
+	 * a lança de hoje (no modelo, xRot = a do arquivo - o número);</li>
+	 * <li>AS PEÇAS QUE FALTAM ("falta_0" a "falta_3": a roda da pá, o pneu do fora de estrada, a caçamba da escavadeira): o bit k some com a
+	 * parte "falta_k" (como o truque solto).</li>
+	 * </ul>
+	 * O CORPO INTEIRO INCLINADO (o tombador da 4R, o caminhão de lixo na rampa) é a inclinação do próprio Carro (a Pegada e o assento seguem);
+	 * a EXCEÇÃO DO RAIO (a escada erguida do auto-escada, 4C) é o desenho da ficha (TipoDeCarro.desenho): a parte só de desenho pode passar dos
+	 * 10 m, a colisão e o ALCANCE não mudam. Conta pura; os limites abaixo. A conta das juntas no mundo (onde a ponta vai parar) é a Juntas.
+	 *
+	 * @param giroCasa o giro da casa (graus, de -180 a 180)
+	 * @param lanca a junta da lança (graus, de -60 a 85, sobre a do arquivo)
+	 * @param braco a junta do braço (graus, de -160 a 160, sobre a do arquivo)
+	 * @param cacamba a junta da caçamba (graus, de -180 a 180, sobre a do arquivo)
+	 * @param articulacao a junta do meio da pá carregadeira (graus, de -40 a 40)
+	 * @param torre a torre da perfuratriz (graus, de 0 a 90)
+	 * @param basculada a caçamba basculada (graus, de 0 a 60)
+	 * @param faltando as peças que faltam (o bit k: a parte "falta_k", de 0 a 3)
+	 */
+	public record Base9(float giroCasa, float lanca, float braco, float cacamba, float articulacao, float torre, float basculada, int faltando) {
+		/** Nada da base 9 (os veículos de antes). */
+		public static final Base9 NADA = new Base9(0, 0, 0, 0, 0, 0, 0, 0);
+		public static final float LANCA_MINIMA = -60;
+		public static final float LANCA_MAXIMA = 85;
+		public static final float BRACO_MAXIMO = 160;
+		public static final float CACAMBA_MAXIMA = 180;
+		public static final float ARTICULACAO_MAXIMA = 40;
+		public static final float TORRE_MAXIMA = 90;
+		public static final float BASCULADA_MAXIMA = 60;
+
+		public Base9 {
+			giroCasa = Float.isNaN(giroCasa) ? 0 : (float) (((giroCasa % 360) + 540) % 360 - 180);
+			lanca = limitar(lanca, LANCA_MINIMA, LANCA_MAXIMA);
+			braco = limitar(braco, -BRACO_MAXIMO, BRACO_MAXIMO);
+			cacamba = limitar(cacamba, -CACAMBA_MAXIMA, CACAMBA_MAXIMA);
+			articulacao = limitar(articulacao, -ARTICULACAO_MAXIMA, ARTICULACAO_MAXIMA);
+			torre = limitar(torre, 0, TORRE_MAXIMA);
+			basculada = limitar(basculada, 0, BASCULADA_MAXIMA);
+			faltando &= 0xF;
+		}
+
+		/** A parte "falta_k" falta? */
+		public boolean falta(int k) {
+			return (this.faltando >> k & 1) != 0;
+		}
+
+		/** O mesmo, com as juntas da máquina (a casa, a lança, o braço, a caçamba). */
+		public static Base9 juntas(float giroCasa, float lanca, float braco, float cacamba, int faltando) {
+			return new Base9(giroCasa, lanca, braco, cacamba, 0, 0, 0, faltando);
+		}
+
+		private static float limitar(float v, float a, float b) {
+			return Float.isNaN(v) ? 0 : Math.max(a, Math.min(b, v));
+		}
 	}
 }

@@ -1,0 +1,229 @@
+# A FRENTE 3C (31/10/2026, a decoração parte 3, a onda 3: a base 9 do Mecanismo, a escavadeira e a pá carregadeira da mina, o fora de estrada
+# basculado e o sem pneu, a carroça de catador, a bicicleta nos estados novos, o táxi e o mototáxi, o vagão do metrô por dentro, o carro-forte):
+# a 1ª rodada, num mundo NOVO (teste_d3_3c), a semente 20261003. Cada coisa pela busca do jogo a partir da ORIGEM FIXA na metrópole das rodadas
+# (-2720, -4573; o /dd ir), a mesma do Veiculos3CNasBuscasTest; primeiro a câmera alta em cima (os chunks se desenham), depois a de 3/4 a 3 a 12
+# blocos (as máquinas inteiras no quadro; cada pose da base 9 de lado); no vagão, a câmera dentro, no corredor. Na chegada a um lugar novo, a
+# espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_3c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+# ------------------------------------------------------------------------------------------ a cidade: o táxi, a carroça, a bicicleta
+comando dd veiculos3c ir taxi 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir taxi 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d3c3_taxi_na_rua
+comando dd veiculos3c ir taxi_no_ponto 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir taxi_no_ponto 0 diagonal 7 3
+sincronizar 3000
+esperar 120
+foto d3c3_taxi_no_ponto
+comando dd veiculos3c ir mototaxi 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir mototaxi 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d3c3_mototaxi
+comando dd veiculos3c ir mototaxi 0 tras 3 2
+sincronizar 3000
+esperar 80
+foto d3c3_mototaxi_colete
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir carroca_descansando 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_descansando 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d3c3_carroca_descansando
+comando dd veiculos3c ir carroca_nivelada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_nivelada 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d3c3_carroca_nivelada
+comando dd veiculos3c ir carroca_tombada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_tombada 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d3c3_carroca_tombada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir bicicleta_depenada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir bicicleta_depenada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3_bicicleta_depenada
+comando dd veiculos3c ir bicicleta_encostada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir bicicleta_encostada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3_bicicleta_encostada
+comando dd veiculos3c ir bicicleta_de_entrega 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir bicicleta_de_entrega 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3_bicicleta_de_entrega
+comando dd veiculos3c ir bicicleta_empenada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir bicicleta_empenada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3_bicicleta_empenada
+comando dd veiculos3c ir bicicleta_no_bicicletario 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir bicicleta_no_bicicletario 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3_bicicleta_no_bicicletario
+# ------------------------------------------------------------------------------------------ o carro-forte no banco e o vagão por dentro
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir carro_forte_no_banco 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carro_forte_no_banco 0 diagonal 8 3
+sincronizar 3000
+esperar 120
+foto d3c3_carro_forte_no_banco
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir vagao 0 cima 0 30
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir vagao 0 frente 4 1
+sincronizar 3000
+esperar 160
+foto d3c3_vagao_por_dentro
+comando dd veiculos3c ir vagao 0 lado 3 1
+sincronizar 3000
+esperar 120
+foto d3c3_vagao_pela_janela
+# ------------------------------------------------------------------------------------------ o carro-forte arrombado na rodovia
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir carro_forte_arrombado 0 cima 0 40
+sincronizar 12000
+esperar 600
+comando dd veiculos3c ir carro_forte_arrombado 0 diagonal_tras 9 3
+sincronizar 3000
+esperar 160
+foto d3c3_carro_forte_arrombado
+comando dd veiculos3c ir carro_forte_arrombado 0 tras 6 2
+sincronizar 3000
+esperar 120
+foto d3c3_carro_forte_arrombado_atras
+# ------------------------------------------------------------------------------------------ a mina: a escavadeira, a pá, o fora de estrada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos3c ir escavadeira 0 cima 0 50
+sincronizar 15000
+esperar 700
+comando dd veiculos3c ir escavadeira 0 lado 12 4
+sincronizar 3000
+esperar 160
+foto d3c3_escavadeira_lado
+comando dd veiculos3c ir escavadeira 0 diagonal 11 5
+sincronizar 3000
+esperar 120
+foto d3c3_escavadeira_diagonal
+comando dd veiculos3c ir escavadeira_carregando 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir escavadeira_carregando 0 diagonal 13 6
+sincronizar 3000
+esperar 160
+foto d3c3_escavadeira_carregando
+comando dd veiculos3c ir escavadeira_cavando 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir escavadeira_cavando 0 lado 12 4
+sincronizar 3000
+esperar 160
+foto d3c3_escavadeira_cavando
+comando dd veiculos3c ir escavadeira_lanca_partida 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir escavadeira_lanca_partida 0 diagonal 11 4
+sincronizar 3000
+esperar 160
+foto d3c3_escavadeira_lanca_partida
+comando dd veiculos3c ir escavadeira_sem_cacamba 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir escavadeira_sem_cacamba 0 lado 10 4
+sincronizar 3000
+esperar 160
+foto d3c3_escavadeira_sem_cacamba
+comando dd veiculos3c ir pa 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir pa 0 diagonal 10 4
+sincronizar 3000
+esperar 160
+foto d3c3_pa_carregadeira
+comando dd veiculos3c ir pa_enfiada 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir pa_enfiada 0 lado 10 4
+sincronizar 3000
+esperar 160
+foto d3c3_pa_enfiada
+comando dd veiculos3c ir pa_levantada 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir pa_levantada 0 lado 10 4
+sincronizar 3000
+esperar 160
+foto d3c3_pa_levantada
+comando dd veiculos3c ir pa_sem_roda 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir pa_sem_roda 0 diagonal 8 3
+sincronizar 3000
+esperar 160
+foto d3c3_pa_sem_roda
+comando dd veiculos3c ir fora_de_estrada_basculado 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir fora_de_estrada_basculado 0 lado 13 4
+sincronizar 3000
+esperar 160
+foto d3c3_fora_de_estrada_basculado
+comando dd veiculos3c ir fora_de_estrada_sem_pneu 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir fora_de_estrada_sem_pneu 0 diagonal 11 4
+sincronizar 3000
+esperar 160
+foto d3c3_fora_de_estrada_sem_pneu

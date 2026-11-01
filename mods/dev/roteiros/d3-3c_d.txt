@@ -1,0 +1,48 @@
+# A FRENTE 3C (31/10/2026), a 4ª rodada, num mundo NOVO (teste_d3_3c_d), a semente 20261003: os ACRÉSCIMOS +3C nos contratos da 3R (o
+# carro da barricada dos moradores, a picape da interdição do prédio caído e o carro batido na defensa amassada da rodovia), pelo /dd
+# veiculos3c ir (a busca a partir da metrópole das rodadas).
+mundo teste_d3_3c_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_da_barricada 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir carro_da_barricada 0 diagonal 9 4
+sincronizar 3000
+esperar 160
+foto d3c3d_carro_da_barricada
+comando dd veiculos3c ir carro_da_barricada 0 lado 12 6
+sincronizar 3000
+esperar 120
+foto d3c3d_carro_da_barricada_de_lado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir picape_da_interdicao 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir picape_da_interdicao 0 diagonal 9 4
+sincronizar 3000
+esperar 160
+foto d3c3d_picape_da_interdicao
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir carro_na_defensa 0 diagonal 7 3
+sincronizar 3000
+esperar 160
+foto d3c3d_carro_na_defensa
+comando dd veiculos3c ir carro_na_defensa 0 frente 8 3
+sincronizar 3000
+esperar 120
+foto d3c3d_carro_na_defensa_de_frente

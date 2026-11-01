@@ -569,6 +569,45 @@ public final class NaCalcada {
 	}
 
 	/**
+	 * A BICICLETA NO POSTE DE LUZ (a frente 3C, 31/10/2026; Calcada3C): no lado do poste, com a roda da frente encostada nele (o meio a 1,25
+	 * bloco do poste ao longo da rua, de frente para ele), pelas travas da calçada de sempre menos a do poste (a coluna do próprio poste fica de
+	 * fora da pegada) e sem encostar em nenhum de 'outros'; a inclinação do molde (a frente que desce sem a roda) fica. Null se não serve.
+	 */
+	static Carro aoPoste(Rodovias rodovias, Trecho t, Bairro b, PostesDeLuz.Poste poste, Carro molde, List<Carro> outros) {
+		double de = b.margem(t.a(), t);
+		double ate = t.comprimento() - b.margem(t.b(), t);
+		if (ate <= de) {
+			return null;
+		}
+		Sinalizacao sinal = rodovias.sinalizacaoDe(t);
+		List<double[]> reservas = new ArrayList<>(sinal != null ? sinal.reservas(t) : List.of());
+		reservas.addAll(rodovias.reservasDosBloqueios(t));
+		List<Trecho> vizinhas = b.vizinhas(t);
+		Frota.Sorteio so = new Frota.Sorteio(molde.cor(), molde.cor2(), molde.ferrugem(), molde.vidro(), molde.rodas(), molde.portaAberta(),
+				molde.portaFaltando(), molde.extras(), false, 0, molde.semente());
+		float[] pose = {molde.rolagem(), molde.apoio().ordinal()};
+		for (double passo : new double[] {1.25, -1.25}) {
+			Onde l = new Onde(t, poste.lado(), passo > 0 ? -1 : 1, 0, 0.35, de, ate);
+			Carro c = naCalcada(rodovias.greide(), rodovias.desgaste(), b, vizinhas, List.of(), reservas, outros, so, molde.tipo(), pose, l,
+					poste.estacao() + passo);
+			if (c == null) {
+				continue;
+			}
+			if (molde.inclinacao() != 0) {
+				c = c.comAngulos(molde.inclinacao(), c.rolagem());
+			}
+			boolean noPoste = false;
+			for (Pegada.Celula cel : Pegada.celulas(c)) {
+				noPoste |= cel.x() == poste.x() && cel.z() == poste.z();
+			}
+			if (!noPoste && Pegada.temMeio(c)) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * O PATINETE (o molde: o lugar é da calçada): a pintura da frota da cidade ou a comum (Pinturas.patinete), a BATERIA em 75% (sem ela, a caixa
 	 * vazia debaixo do deck), as rodas sempre; a pose em que ele para sozinho (lab/veiculos/patinete.py, as poses medidas): DEITADO de lado em 65%
 	 * (60% para a esquerda, -87,9 graus: a manopla e o descanso; +81,6 para a direita) e DE PÉ NO DESCANSO em 35% (-9,5 graus).

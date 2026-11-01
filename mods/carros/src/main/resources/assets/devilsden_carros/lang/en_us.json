@@ -8,5 +8,9 @@
   "block.devilsden_carros.bolsa_de_viagem": "Travel bag",
   "block.devilsden_carros.carrinho_de_bordo": "Airline trolley",
   "block.devilsden_carros.desencarcerador": "Hydraulic rescue tool",
-  "block.devilsden_carros.bolsa_de_resgate": "Rescue bag"
+  "block.devilsden_carros.bolsa_de_resgate": "Rescue bag",
+  "block.devilsden_carros.cedulas": "Banknotes",
+  "block.devilsden_carros.malote": "Cash bag",
+  "block.devilsden_carros.luminoso_de_taxi": "Taxi roof sign",
+  "block.devilsden_carros.peca_de_bicicleta": "Bicycle part"
 }

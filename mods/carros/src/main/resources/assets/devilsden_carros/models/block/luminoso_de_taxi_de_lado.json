@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#luminoso_de_taxi"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        8,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            8,
+            8,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            5,
+            8,
+            8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            6,
+            8,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            6,
+            8,
+            10,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            5,
+            6,
+            8,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

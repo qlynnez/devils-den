@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#luminoso_de_taxi"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        12,
+        1.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            4,
+            14.5,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            4,
+            14.5,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            6,
+            14.5,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            6,
+            14.5,
+            10,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        0.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            3,
+            15.5,
+            7,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            9,
+            15.5,
+            13,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            11,
+            15.5,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            2,
+            15.5,
+            5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            9,
+            2,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#luminoso_de_taxi",
+          "uv": [
+            9,
+            11,
+            13,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          0,
+          3.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

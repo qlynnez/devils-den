@@ -129,6 +129,9 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			if (m.extras[i] != null) {
 				m.extras[i].visible = (be.extras() >> i & 1) != 0;
 			}
+			if (m.extrasB9[i] != null) {
+				m.extrasB9[i].visible = (be.extras() >> i & 1) != 0;
+			}
 		}
 		for (ModelPart r : m.todasAsRodas) {
 			r.visible = be.rodas() == 0;
@@ -271,6 +274,37 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 				m.spreader.xRot += sobe;
 			}
 		}
+		// a base 9 (a frente 3C, 31/10/2026; os sentidos no Mecanismo.Base9): o giro da casa e a articulação em yRot (+, como o truque), as
+		// juntas, a torre e a caçamba basculada em xRot (-, como a lança), por cima da pose do arquivo; a peça que falta some
+		Mecanismo.Base9 b9 = mec.base9();
+		if (m.casa != null) {
+			m.casa.resetPose();
+			m.casa.yRot += (float) Math.toRadians(b9.giroCasa());
+		}
+		if (m.articulada != null) {
+			m.articulada.resetPose();
+			m.articulada.yRot += (float) Math.toRadians(b9.articulacao());
+		}
+		float[] juntas = {b9.lanca(), b9.braco(), b9.cacamba()};
+		for (int k = 0; k < 3; k++) {
+			if (m.juntas[k] != null) {
+				m.juntas[k].resetPose();
+				m.juntas[k].xRot -= (float) Math.toRadians(juntas[k]);
+			}
+		}
+		if (m.torre != null) {
+			m.torre.resetPose();
+			m.torre.xRot -= (float) Math.toRadians(b9.torre());
+		}
+		if (m.basculante != null) {
+			m.basculante.resetPose();
+			m.basculante.xRot -= (float) Math.toRadians(b9.basculada());
+		}
+		for (int k = 0; k < 4; k++) {
+			if (m.faltas[k] != null) {
+				m.faltas[k].visible = !b9.falta(k);
+			}
+		}
 	}
 
 	@Override
@@ -292,6 +326,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		if (be.tipo().aviao() && be.grupo() != null) {
 			return meio(be).closerThan(camera, DISTANCIA_DO_AVIAO);
 		}
-		return Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, DISTANCIA);
+		// a exceção do raio (a base 9): a parte só de desenho que passa dos 10 m aparece de mais longe
+		return Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, DISTANCIA + be.tipo().desenho / 16.0);
 	}
 }

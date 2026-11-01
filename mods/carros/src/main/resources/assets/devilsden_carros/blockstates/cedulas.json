@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_verde"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_verde",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_verde",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_verde",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_azul"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_azul",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_azul",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_azul",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_laranja"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_roxa"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_roxa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_roxa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/cedulas_espalhadas_roxa",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_verde"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_verde",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_verde",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_verde",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_azul"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_azul",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_azul",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_azul",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_laranja"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_roxa"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_roxa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_roxa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/cedulas_maco_roxa",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_verde"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_verde",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_verde",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_verde",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_azul"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_azul",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_azul",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_azul",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_laranja"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_laranja",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_laranja",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_laranja",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_roxa"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_roxa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_roxa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/cedulas_amassadas_roxa",
+      "y": 270
+    }
+  }
+}

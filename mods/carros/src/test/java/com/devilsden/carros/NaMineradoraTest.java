@@ -23,7 +23,8 @@ class NaMineradoraTest {
 	@Test
 	void oNumeroDaFrotaACargaEAPoseDeCadaCena() {
 		TipoDeCarro t = TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA;
-		assertEquals(21, t.quantosExtras(), "a carga e os 20 algarismos");
+		// ⛑ 31/10/2026 (a frente 3C): e o calço do sem pneu (o acessório novo, depois dos de antes)
+		assertEquals(22, t.quantosExtras(), "a carga, os 20 algarismos e o calço");
 		Set<Integer> vistos = new HashSet<>();
 		for (int frota = 1; frota <= 99; frota++) {
 			int e = NaMineradora.numero(t, frota);

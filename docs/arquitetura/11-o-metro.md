@@ -1,6 +1,6 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 30/10/2026
+atualizado: 31/10/2026
 cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest
 ---
 # O metrô (mod Ruínas, M4A1c)
@@ -407,6 +407,16 @@ O pedido do dono e a lista (`docs/design/estudos/decoracao3/lista.md`: a `catrac
   aberto); na rasa, as catracas em 40% dos acessos (na coluna j = −1) e a máquina em 30% (no patamar, j = 3).
 A base 10 (o `chaoEm`, o `livreNoMezanino`) não dá as células das peças da 2R: a decoração não põe nada em cima delas. O `pecasDa2R(m)`
 lista cada peça no mundo (o tipo, o bloco, o estado, a estação e a frente), para o `/dd rua2r` e as contas.
+
+### O vagão por dentro (a decoração parte 3, a frente 3C, 31/10/2026)
+O VAGAO_DO_METRO ganhou 4 acessórios por dentro (o Carros: `VagoesDoMetro3C`, no `Estacionar.construir`, depois do `VagoesDoMetro.perto`;
+[[09-os-carros]], "A decoração parte 3, a frente 3C"): a FAIXA DO MAPA em cima de cada porta (o papel claro com a linha na cor da linha e as
+estações, a arte do `mapa_do_metro` da 1R; a de uma porta arrancada, só as marcas), os ANÚNCIOS em cima das janelas (as 12 imagens do
+`painel_de_anuncio` da 1R, uns inteiros, outros rasgados), as ALÇAS na barra do teto com os ASSENTOS PREFERENCIAIS perto das portas, e o LIXO
+do piso; as variantes de dentro deles pelas peças que faltam da base 9 (as alças penduradas ou caídas; o lixo espalhado ou jogado na ponta
+da frente pelo TRANCO do vagão contra o desabamento). Só 4 bits: nenhum acessório vai ao bit 24 ou acima (os da variante dos aviões). Num
+sorteio à parte de cada vagão (o lugar, as portas, a cabine e os truques iguais). A câmera: `/dd veiculos3c ir vagao 0 frente 4 1` (dentro, no
+corredor).
 
 ## Medido
 

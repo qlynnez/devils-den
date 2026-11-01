@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.devilsden.carros.bloco.BlocoMiudo;
@@ -71,7 +72,17 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 	 * de variação (17/10/2026), os que têm uma VARIAÇÃO (os decorados da Frota, da rotatória e das vagas com a variação, e os caminhões de lixo):
 	 * a carga deles (Carga) e o que caiu (Variacoes.caidos) saem daqui; a decoração lê as manchas pela Carga.
 	 */
-	public record DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras, List<Carro> comVariacao) {
+	public record DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras, List<Carro> comVariacao, Map<Carro, Mecanismo> poses,
+			List<NaMineradora3C.Pneu> pneus, List<Miudos2C.Miudo> miudos3C) {
+		public DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras, List<Carro> comVariacao) {
+			this(carros, paleteiras, comVariacao, Map.of(), List.of(), List.of());
+		}
+
+		/** A pose (a base 9) do veículo: a da 3C, ou o repouso. */
+		public Mecanismo pose(Carro c) {
+			Mecanismo m = this.poses.get(c);
+			return m == null ? Mecanismo.REPOUSO : m;
+		}
 	}
 
 	/**
@@ -94,6 +105,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// a Frota, a rotatória e as vagas saem como antes e passam pelo decorador das variações (a atualização de variação, 17/10/2026); os
 		// outros lugares (a frente dos prédios, a oficina, o presídio, os bloqueios) não passam
 		Set<Carro> doDecorador = Collections.newSetFromMap(new IdentityHashMap<>());
+		// a frente 3C: as poses da base 9 de cada veículo e os pneus gigantes ao lado
+		Map<Carro, Mecanismo> poses = new java.util.HashMap<>();
+		List<NaMineradora3C.Pneu> pneus = new ArrayList<>();
+		List<Miudos2C.Miudo> miudos3C = new ArrayList<>();
 		List<Carro> carros = new ArrayList<>(decorar(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15), doDecorador));
 		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
 		carros.addAll(decorar(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15), doDecorador));
@@ -174,6 +189,12 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				carros.addAll(NoPatioDaDelegacia.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 				carros.addAll(NoQuartel.perto(rodovias, x0, z0, x0 + 15, z0 + 15).veiculos());
 			}
+			// a frente 3C (31/10/2026; a RegraDa3C): as MÁQUINAS DA MINA (a escavadeira e a pá carregadeira, com a pose da base 9), o fora de
+			// estrada de antes com a caçamba basculada e o sem pneu com o calço (a troca no lugar), os pneus gigantes ao lado; passam pelos
+			// filtros, como os outros
+			if (RegraDa3C.ativa()) {
+				Veiculos3C.noChunk(rodovias, x0, z0, carros, poses, pneus, miudos3C);
+			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
@@ -196,7 +217,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				comVariacao.add(c);
 			}
 		}
-		return new DeAntes(carros, paleteiras, comVariacao);
+		return new DeAntes(carros, paleteiras, comVariacao, poses.isEmpty() ? Map.of() : poses, pneus, miudos3C);
 	}
 
 	/** Está na regra de antes da parte 3 do Carros (a RegraDa2C lê: a 2C também fica de fora)? */
@@ -262,6 +283,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// a frente 3C (31/10/2026): o vagão por dentro (os acessórios novos, num sorteio à parte de cada vagão)
+		doMetro = VagoesDoMetro3C.dentro(doMetro);
 		// os aviões dos aeroportos (M4A2e2): as seções, as peças soltas, os blocos miúdos e o chão queimado das cenas com fogo
 		Avioes.NoChunk avioes = Avioes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// as quedas de avião fora dos aeroportos (M4A2f): junto com os aviões dos aeroportos; os montes de areia em volta, por último
@@ -283,6 +306,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// os carros da oficina mecânica (16/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
 		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, NaOficina.foraDasOficinas(rodovias, x0, z0, carros));
 		pecasSoltas.addAll(NaOficina.pecasPerto(rodovias, x0, z0));
+		// a frente 3C (31/10/2026): a porta arrancada do carro-forte da rodovia, deitada atrás dele (o mundo escolhe o lugar que serve)
+		if (RegraDa3C.ativa()) {
+			pecasSoltas.addAll(Veiculos3C.pecasSoltas(rodovias, x0, z0));
+		}
 		// o que caiu dos virados com a bicicleta em cima ou a moto na caçamba (a atualização de variação, 17/10/2026): a bicicleta e a moto
 		// deitadas do lado, postas como as peças
 		for (Carro c : deAntes.comVariacao()) {
@@ -325,7 +352,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				BlockState estado = (mestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
 				level.setBlock(pos, estado, 2);
 				if (mestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
-					be.guardar(c);
+					// a pose da base 9 (a frente 3C): a da máquina da mina, a do caminhão basculado; o repouso nos outros
+					be.guardar(c, deAntes.pose(c));
 				}
 				fez = true;
 			}
@@ -376,6 +404,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		fez |= miudos(level, avioes.miudos(), pos);
 		fez |= carga(level, carga, pos);
 		fez |= porMiudos2C(level, miudos2C, pos);
+		fez |= porPneus(level, deAntes.pneus(), pos);
+		fez |= porMiudos2C(level, deAntes.miudos3C(), pos);
 		fez |= quedas.montes(level, pos);
 		fez |= metropole.montes(level, pos);
 		return fez;
@@ -465,6 +495,31 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		l.addAll(NoHospital.miudosPerto(rodovias, x0, z0));
 		l.addAll(AtendimentoDeSolo.miudosPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		return l;
+	}
+
+	/**
+	 * O PNEU GIGANTE DEITADO da 3O ao lado do caminhão sem pneu e da pá sem uma roda (a frente 3C, 31/10/2026; o contrato da 3O,
+	 * BlocosDaMineradora.PNEU_GIGANTE: o bloco de 4 partes, a variante é a parte, a forma 3 a 5 do deitado), como o NaMineradora3C achou: só na
+	 * célula livre, com o chão de baixo firme.
+	 */
+	static boolean porPneus(WorldGenLevel level, List<NaMineradora3C.Pneu> pneus, BlockPos.MutableBlockPos pos) {
+		boolean fez = false;
+		for (NaMineradora3C.Pneu p : pneus) {
+			BlockState aqui = level.getBlockState(pos.set(p.x(), p.y(), p.z()));
+			if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE) || aqui.is(BlocosCarros.CARRO)) {
+				continue;
+			}
+			if (!level.getBlockState(pos.set(p.x(), p.y() - 1, p.z())).isFaceSturdy(level, pos, Direction.UP)) {
+				continue;
+			}
+			BlockState pneu = com.devilsden.ruinas.BlocosDaMineradora.PNEU_GIGANTE.defaultBlockState()
+					.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH)
+					.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, p.forma())
+					.setValue(com.devilsden.ruinas.bloco.PecaComVariante.VARIANTE, p.parte());
+			level.setBlock(pos.set(p.x(), p.y(), p.z()), pneu, 2);
+			fez = true;
+		}
+		return fez;
 	}
 
 	/** Os miúdos da 2C, como os de hoje: só na célula livre (o ar, a planta: nunca um pedaço de veículo), com a face de cima firme embaixo. */

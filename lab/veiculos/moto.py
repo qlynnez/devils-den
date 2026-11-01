@@ -146,6 +146,19 @@ def modelo():
     for ld, x in (("e", -6), ("d", 4)):
         m.cubo(f"espelho_{ld}", (x, 17, zg - 0.5), (x + 2, 18, zg + 0.5), "plastico", faces={"s": "vidro"})
 
+    # ---------------------------------------------------------------- o MOTOTÁXI (a frente 3C, 31/10/2026; a linha `taxi`, RU 20): o COLETE
+    # laranja pendurado no guidão ("mototaxi") e o NÚMERO pintado nas costas dele ("mototaxi_n0" a "mototaxi_n9": a resposta 1 do dono, os
+    # números valem); os nomes depois dos de antes, fora do sorteio da pintura (quem liga é o ponto de mototáxi: Taxis)
+    m.grupo("extra_mototaxi", (0, 0, 0))
+    m.cubo("colete", (-3, 9.5, zg + 0.5), (3, 15, zg + 1.5), "colete", grupo="extra_mototaxi")
+    m.cubo("colete_gola", (-1.5, 15, zg + 0.5), (1.5, 16, zg + 1.5), "colete", grupo="extra_mototaxi")
+    for d in range(10):
+        g = f"extra_mototaxi_n{d}"
+        m.grupo(g, (0, 0, 0))
+        faces = {f: "nada" for f in "nslocb"}
+        faces["s"] = f"nada+numero:2A2A2A:{d}"
+        m.cubo(f"colete_numero_{d}", (-2, 10.5, zg + 1.8), (2, 14.5, zg + 1.8), "nada", faces=faces, grupo=g)
+
     # ---------------------------------------------------------------- os acessórios
     # o BAULETO (o baú de hoje, 25% das motos: a atualização de variação, 17/10/2026, o padrão da pergunta 1 do plano; o mesmo sorteio):
     # o comum, menor e arredondado, na cor 2, no bagageiro em cima da rabeta; a tampa mais estreita em cima (o arredondado) e a linha dela
