@@ -186,7 +186,10 @@ public final class Taxis {
 					int extras = TipoDeCarro.MOTO.bit("mototaxi") | TipoDeCarro.MOTO.bit("mototaxi_n" + (numero + i) % 10);
 					double x = p.x() + d[0] * i + 0.5;
 					double z = p.z() + d[1] * i + 0.5;
-					l.add(new Carro(TipoDeCarro.MOTO, x, z, praca.piso() + 1, rumo, 0, rolagem, Postura.Apoio.DESCANSO, so.cor(), -1, so.ferrugem(), so.vidro(), 0,
+					// o tom da cor (o medidor da variedade: as motos do ponto têm os acessórios fixos, e duas de pontos diferentes saíam com a ficha
+					// idêntica)
+					l.add(new Carro(TipoDeCarro.MOTO, x, z, praca.piso() + 1, rumo, 0, rolagem, Postura.Apoio.DESCANSO, Veiculos3C.tom(so.cor(), r), -1,
+							so.ferrugem(), so.vidro(), 0,
 							-1, -1, 0, extras, 0, so.semente()));
 				}
 			}

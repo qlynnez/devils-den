@@ -427,6 +427,9 @@ class Frente3CTest {
 		// as frequências: o táxi de 1,5 a 4% dos carros da rua da metrópole; o carro-forte em 10 a 30% dos bancos; a faixa do mapa nas chances
 		double taxis = n.get("taxis_na_rua") / (double) n.get("carros_da_metropole");
 		assertTrue(taxis > 0.015 && taxis < 0.04, "o táxi fora de 1,5 a 4% dos carros da metrópole: " + taxis);
+		// a carroça tombada é a minoria (o sorteio dá 15%; até 31/10/2026 a calçada recusava a de pé e a tombada saía em 40%)
+		int carrocas = n.get("carroca_descansando") + n.get("carroca_nivelada") + n.get("carroca_tombada") + n.getOrDefault("carroca_sem_roda", 0);
+		assertTrue(n.get("carroca_tombada") <= 0.3 * carrocas, "a carroça tombada acima de 30% das carroças: " + n.get("carroca_tombada") + " de " + carrocas);
 		double fortes = n.get("forte_no_banco") / (double) bancos;
 		assertTrue(fortes > 0.1 && fortes < 0.3, "o carro-forte fora de 10 a 30% dos bancos: " + fortes);
 		assertTrue(n.get("vagao_mapa") > 0.7 * metro && n.get("vagao_mapa") < 0.95 * metro, "a faixa do mapa fora de 70 a 95% dos vagões");

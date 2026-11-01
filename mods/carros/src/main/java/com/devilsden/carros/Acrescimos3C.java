@@ -74,7 +74,8 @@ public final class Acrescimos3C {
 				SplittableRandom q = new SplittableRandom(Povoados.mistura(v.semente() ^ SAL));
 				Frota.Sorteio so = Frota.sorteio(q, 0, false);
 				TipoDeCarro tipo = new TipoDeCarro[] {TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.PICAPE, TipoDeCarro.VAN}[q.nextInt(4)];
-				so = new Frota.Sorteio(so.cor(), so.cor2(), Math.max(2, so.ferrugem()), 2, q.nextDouble() < 0.5 ? 2 : 1, -1, so.portaFaltando(), 0, false,
+				so = new Frota.Sorteio(Veiculos3C.tom(so.cor(), q), so.cor2(), Math.max(2, so.ferrugem()), 2, q.nextDouble() < 0.5 ? 2 : 1, -1, so.portaFaltando(), 0,
+						false,
 						so.giro(), so.semente());
 				float rolagem = q.nextDouble() < 0.5 ? 180 : (q.nextBoolean() ? 90 : -90);
 				Carro c = naPista(r, b.t(), so, tipo, v.estacao(), v.lado(), v.sentido() == 0 ? 1 : v.sentido(), v.giro(), rolagem, Mistura.Lugar.RUA_VILA,
@@ -91,11 +92,13 @@ public final class Acrescimos3C {
 			}
 			SplittableRandom q = new SplittableRandom(Povoados.mistura(k ^ ((long) in.x() * 31 + in.z()) ^ SAL));
 			Frota.Sorteio so = Frota.sorteio(q, 0, false);
-			so = new Frota.Sorteio(0xB0302A, 0xE6E6E0, so.ferrugem(), so.vidro(), 0, 0, -1, 0, false, so.giro(), so.semente());
+			// o vermelho exato (a busca do /dd o reconhece por ele); o branco com o tom
+			int branco = Veiculos3C.tom(0xE6E6E0, q);
+			so = new Frota.Sorteio(0xB0302A, branco, so.ferrugem(), so.vidro(), 0, 0, -1, 0, false, so.giro(), so.semente());
 			Carro c = naPista(r, in.t(), so, TipoDeCarro.PICAPE_DUPLA, in.estacao(), in.lado(), 1, in.giro(), 0, Mistura.Lugar.RUA_METROPOLE,
 					new ArrayList<>(Frota.daEstrada(r, in.t())));
 			if (c != null) {
-				l.add(c.comPintura(0xB0302A, 0xE6E6E0, 0));
+				l.add(c.comPintura(0xB0302A, branco, 0));
 			}
 		}
 		return List.copyOf(l);
@@ -120,12 +123,15 @@ public final class Acrescimos3C {
 		List<Carro> l = new ArrayList<>();
 		List<Carro> outros = new ArrayList<>(Frota.daEstrada(r, t));
 		for (double[] a : amassadas) {
-			SplittableRandom q = new SplittableRandom(Povoados.mistura(t.semente() ^ Double.doubleToLongBits(a[0]) ^ SAL));
+			// o lado entra no sorteio: a defensa amassada dos dois lados na mesma estação (a ponte) dava o mesmo carro duas vezes, com a mesma
+			// semente, um em cada lado (o medidor da variedade: "veículos com a ficha idêntica")
+			SplittableRandom q = new SplittableRandom(Povoados.mistura(t.semente() ^ Double.doubleToLongBits(a[0]) ^ (a[1] >= 0 ? 0x51DE_0001L : 0x51DE_0002L) ^ SAL));
 			if (q.nextDouble() >= CARRO_NA_DEFENSA) {
 				continue;
 			}
 			Frota.Sorteio so = Frota.sorteio(q, 0, false);
-			so = new Frota.Sorteio(so.cor(), so.cor2(), Math.max(1, so.ferrugem()), q.nextDouble() < 0.5 ? 1 : 2, so.rodas(), -1, -1, 0, false, so.giro(),
+			so = new Frota.Sorteio(Veiculos3C.tom(so.cor(), q), so.cor2(), Math.max(1, so.ferrugem()), q.nextDouble() < 0.5 ? 1 : 2, so.rodas(), -1, -1, 0,
+					false, so.giro(),
 					so.semente());
 			TipoDeCarro tipo = q.nextBoolean() ? TipoDeCarro.HATCH : TipoDeCarro.SEDA;
 			int lado = a[1] >= 0 ? 1 : -1;

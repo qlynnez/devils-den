@@ -1242,9 +1242,16 @@ o HATCH e o SEDÃ (o luminoso do táxi `xadrez_luminoso`, a caixinha com a faixa
   o TRANCO (as alças caídas e o lixo jogados na ponta da frente).
 - **Os acréscimos** (`Acrescimos3C`): os CARROS DA BARRICADA dos moradores (o papel `CARRO_DA_BARRICADA` da 3R: atravessados, capotados ou de
   lado), a PICAPE DA INTERDIÇÃO (`Rua3R.interdicoes`: a picape de comando vermelha com a porta aberta) e o CARRO BATIDO NA DEFENSA AMASSADA
-  (`Defensas.amassadas`, em metade delas).
+  (`Defensas.amassadas`, em metade delas; o lado entra no sorteio, e a defensa amassada dos dois lados da ponte na mesma estação dá dois
+  carros diferentes).
 
-A câmera: `/dd veiculos3c ir COISA INDICE VISTA DIST ALT` e `/dd veiculos3c contar RAIO` ([[05-ferramentas-de-teste]]).
+O TOM DA COR (`Veiculos3C.tom`: ±10 em cada canal, ~9 mil tons de cada cor): a carroça (as duas cores), as bicicletas (a do poste e as
+trocadas), o táxi (a cor da cidade), as motos do mototáxi, o carro-forte, os carros da barricada e da defensa e o branco da picape da
+interdição (o vermelho fica exato: a busca do `/dd` o reconhece por ele). Sem ele, o medidor da variedade (`VariedadeTest.aRepeticaoEm10Km`)
+achava a ficha idêntica numa caminhada; a que ficou até o fim era o carro da defensa dos dois lados da ponte, com a mesma semente.
+
+A câmera: `/dd veiculos3c ir COISA INDICE VISTA DIST ALT`, `/dd veiculos3c contar RAIO` e a vitrine `/dd veiculos3c vitrine`
+([[05-ferramentas-de-teste]]).
 
 ## Medido
 
@@ -1471,16 +1478,40 @@ O `Frente3CTest` (os mundos 11 e 22 do `ComposicoesTest.mundo`): a BASE 9 da con
 escavadeira em 82 (78%) e a pá em 71 (68%), todas as cenas presentes (a escavadeira no descanso, cavando, carregando, sem a caçamba e com a
 lança partida; a pá enfiada, no chão, levantada e sem a caçamba), as casas em 12 giros de 30 graus, 20 dos 120 caminhões parados basculados,
 29 sem pneu com o calço e um pneu gigante ao lado de cada sem pneu e de cada pá sem roda; cada coluna da pegada no topo da planta e sem outro
-veículo, nenhuma pose furando o chão. A RUA em volta de 8 metrópoles (194 km de rua; 227 km de rodovia a até 6.000 de 4 delas): ~45
-carroças (uma a cada ~4,4 km; a mancha de cada tombada), 87 bicicletas no poste (52 depenadas, 19 presas, 16 encostadas; sem a roda da frente
+veículo, nenhuma pose furando o chão. A RUA em volta de 8 metrópoles (194 km de rua; 227 km de rodovia a até 6.000 de 4 delas): 44
+carroças (uma a cada ~4,4 km: 25 descansando, 9 niveladas e 10 tombadas, cada tombada com a mancha; o lugar se acha com a carroça de pé, e
+a sem roda, que não cabe nele, fica descansando; antes, cada cena procurava o lugar com a pose dela e a tombada, mais estreita, saía em
+40%: o teste agora barra acima de 30%), 87 bicicletas no poste (52 depenadas, 19 presas, 16 encostadas; sem a roda da frente
 30, sem o selim 25, sem o guidão 6; 24 peças no chão), 13 depenadas em 32 presas dos bicicletários das vilas (40%), 4 de entrega e 13 empenadas
 em 473 soltas; o táxi em 30 de 1.115 hatches e sedãs da metrópole (2,7%), 29 nos 29 pontos de táxi e 105 motos de mototáxi nos 35 pontos; o
 carro-forte em 13 de 53 bancos (25%; 3 com a porta aberta) e 2 arrombados em 227 km de rodovia (λ ~0,09 por 10 km; ≤ 0,5); nos 24 vagões, a
-faixa do mapa em 21, os anúncios em 18, as alças em 16 (caídas em 5), o lixo em 16 (o tranco em 2). A PROVA DO LIMITE em 4.624 chunks (a 1ª
-metrópole do mundo 11 e 5 minas): na regra de antes da 3C, as listas de antes; com ela, nenhum veículo de antes some, os trocados no lugar
-(o táxi, a bicicleta, o sem pneu, o caminhão do carro-forte) saem no mesmo lugar e com a mesma semente, e o que entra é só da 3C. As provas de
+faixa do mapa em 21, os anúncios em 18, as alças em 16 (caídas em 5), o lixo em 16 (o tranco em 2); nenhuma defensa amassada na amostra
+(o carro da defensa se viu no jogo: [[05-ferramentas-de-teste]]). A PROVA DO LIMITE em 6.373 chunks (a 1ª metrópole do mundo 11 e 5
+minas): na regra de antes da 3C, as listas de antes; com ela, os 2.831 veículos de antes iguais, nenhum some, os trocados no lugar (16
+táxis, 16 bicicletas, 8 sem pneu; o caminhão do carro-forte) saem no mesmo lugar e com a mesma semente, e o que entra é só da 3C (38
+carroças, 29 escavadeiras, 21 pás, 42 bicicletas de peças e 10 de hoje no poste, 4 carros-fortes, 6 hatches e 4 sedãs dos pontos de táxi e dos acréscimos). As provas de
 antes tiveram a regra do enum (o `MilitaresTest.DA_3C_NO_FIM`), a contagem dos acessórios do fora de estrada (o calço) e a prova da 1C na regra
 de antes da 3C; o `TrensTest` desconta as brigas da cabine do caminhão baú no carro-forte e as da bicicleta de hoje na de peças.
+
+### No jogo (a frente 3C: os roteiros d3-3c a d3-3c_d, os mundos teste_d3_3c a _d, a semente 20261003, 31/10/2026)
+As fotos (`d3c3_*`, `d3c3b_*`, `d3c3c_*` e `d3c3d_*`; os lugares e as rodadas em [[05-ferramentas-de-teste]]): na mina, a escavadeira cavando
+ao lado da pilha, a escavadeira carregando o fora de estrada (a lança sobre a caçamba dele), a pá no chão e a pá enfiada na pilha, o fora de
+estrada sem pneu no calço com os pneus gigantes ao lado; na vitrine, cada pose da base 9 de lado (a escavadeira no descanso, cavando,
+carregando com a casa girada, sem a caçamba e com a lança partida; a pá cheia com a junta virada, levantada, sem a caçamba e sem a roda; o
+basculado a 45 graus); na rua, o táxi (o luminoso e a faixa xadrez), os táxis no ponto, as motos do mototáxi com o colete e o número, a
+carroça descansando, nivelada e tombada (a carga espalhada), as bicicletas no poste (a depenada, a encostada), a de entrega e a empenada; o
+carro-forte no banco e o arrombado na rodovia (a porta e os malotes no chão); o vagão por dentro (com a visão noturna); os acréscimos: o carro
+capotado na barricada dos moradores, a picape vermelha da interdição com a porta aberta junto da fita zebrada e o sedã batido na defensa
+amassada.
+
+O que as rodadas ensinaram:
+- a busca da mina a 32.000 sem a conta guardada travou o servidor 5,7 min e a 1ª rodada parou na 19ª foto: a conta de cada mina agora fica
+  guardada (`NaMineradora3C.daMina`) e a 2ª busca é a 16.000;
+- a variante que a busca não acha deixa a câmera no alvo anterior e a foto repete a de antes (a carroça tombada a 6%, na 1ª; a 15% desde a 2ª);
+- o vagão do metrô por dentro sai preto sem a visão noturna (o roteiro dá o efeito antes e o tira depois);
+- a vitrine da 2ª rodada pedia o K e o índice da câmera do `/dd` e a câmera não saiu do lugar (as 17 fotos iguais, descartadas): o K é o índice;
+- um teste parcial de um módulo rodado DURANTE o build inteiro na mesma pasta de build apaga os resultados dele (`NoSuchFileException` do
+  `in-progress-results-generic.bin`) e mistura os recursos: o build das 19:47 caiu em 3 casos do `QuedasNaMetropoleTest` que, sozinhos, passam.
 
 ### No jogo (a frente 2C: os roteiros d3-2c a d3-2c-e, os mundos teste_d3_2c a _e, a semente 20261003, 30/10/2026)
 As fotos (`d3c_*` a `d3c_e_*`; os lugares que o jogo achou e os roteiros em [[05-ferramentas-de-teste]]): o camburão do bloqueio (o xadrez

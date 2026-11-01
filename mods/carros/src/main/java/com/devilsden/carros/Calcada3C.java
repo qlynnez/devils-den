@@ -118,16 +118,33 @@ public final class Calcada3C {
 		for (double[] l : lugares) {
 			SplittableRandom q = new SplittableRandom(r.nextLong());
 			Object[] molde = carroca(q);
-			Carro c = NaCalcada.naCalcadaDaParte3(rodovias, t, b, l[0], (int) l[1], q.nextBoolean() ? 1 : -1, (q.nextDouble() * 2 - 1) * 12,
-					q.nextDouble(), (Carro) molde[0], outros);
+			Carro m0 = (Carro) molde[0];
+			String cena = (String) molde[2];
+			Mecanismo mecanismo = (Mecanismo) molde[1];
+			int sentido = q.nextBoolean() ? 1 : -1;
+			double giro = (q.nextDouble() * 2 - 1) * 12;
+			double meio = q.nextDouble();
+			// O LUGAR SE ACHA COM A CARROÇA DE PÉ e a cena entra depois, no mesmo lugar (31/10/2026): a de pé é a mais larga na calçada, e a
+			// tombada, deitada, cabe onde ela cabe. Antes, cada cena procurava o lugar com a pose dela: a de pé era recusada em ~7 de 10 lugares e
+			// a tombada saía em 40% das carroças (o Frente3CTest). A que não cabe no lugar da de pé fica descansando nos varais
+			Carro dePe = m0.rolagem() == 0 ? m0 : m0.comGiro(m0.rumo(), m0.inclinacao(), 0);
+			Carro c = NaCalcada.naCalcadaDaParte3(rodovias, t, b, l[0], (int) l[1], sentido, giro, meio, dePe, outros);
 			if (c == null) {
 				continue;
 			}
+			if (m0.rolagem() != 0) {
+				Carro naCena = NaCalcada.naCalcadaDaParte3(rodovias, t, b, l[0], (int) l[1], sentido, giro, meio, m0, outros);
+				if (naCena != null) {
+					c = naCena;
+				} else {
+					cena = "descansando";
+					mecanismo = Mecanismo.daBase9(new Mecanismo.Base9(0, -14, 0, 0, 0, 0, 0, 0));
+				}
+			}
 			outros.add(c);
-			String cena = (String) molde[2];
 			Carga.Mancha mancha = cena.equals("tombada") ? new Carga.Mancha(c.x(), c.z(), 1.8 + 0.8 * q.nextDouble(), Carga.Tipo.LIXO, q.nextLong(),
 					List.of()) : null;
-			itens.add(new Item(c, (Mecanismo) molde[1], cena, mancha, List.of()));
+			itens.add(new Item(c, mecanismo, cena, mancha, List.of()));
 		}
 		// a bicicleta no poste
 		SplittableRandom rb = new SplittableRandom(Povoados.mistura(t.semente() ^ SAL_DA_BICICLETA));

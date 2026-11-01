@@ -1311,7 +1311,7 @@ e as dela (`_enfiada`, `_no_chao`, `_levantada`, `_sem_cacamba`, `_sem_roda`), `
 e as dela (`_descansando`, `_nivelada`, `_tombada`, `_sem_roda`), `bicicleta_presa`, `_depenada`, `_encostada`, `_no_bicicletario`,
 `_de_entrega`, `_empenada`, `taxi`, `taxi_no_ponto`, `mototaxi`, `carro_forte_no_banco`, `carro_forte_arrombado`, `vagao`, `carro_da_barricada`,
 `picape_da_interdicao`, `carro_na_defensa`. CADA BUSCA TEM O SEU LIMITE (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]): a
-mina 4.000, 12.000, 32.000 e 48.000; o arrombado da rodovia, a barricada, a interdição, a carroça sem roda e a depenada do bicicletário até
+mina 4.000, 16.000, 32.000 e 48.000 (a conta de cada mina guardada: `NaMineradora3C.daMina`); o arrombado da rodovia, a barricada, a interdição, a carroça sem roda e a depenada do bicicletário até
 24.000; o resto da cidade 1.500, 3.000 e 6.000. Medido no `Veiculos3CNasBuscasTest` (a semente 20261003, a partir da metrópole das rodadas,
 -2720, -4573): o táxi a 139 blocos, o do ponto a 82, o vagão a 138, a bicicleta presa a 168 (a empenada a 117, a encostada a 251, a de entrega a
 1.364), o carro-forte no banco a 245, o mototáxi a 1.322, a carroça a 1.336, a escavadeira e a pá a ~7.570 (a mina grande mais perto fica a
@@ -1319,6 +1319,20 @@ mina 4.000, 12.000, 32.000 e 48.000; o arrombado da rodovia, a barricada, a inte
 defensa a 4.612; a busca mais cara, a da mina a 32.000, 15 s. O roteiro `d3-3c.txt` (o mundo `teste_d3_3c`): cada coisa pela busca a partir
 da origem fixa; a câmera alta em cima primeiro (os chunks), depois a de 3/4 (as máquinas de lado e de 3/4 a 10 a 13 blocos; o vagão por
 dentro, no corredor).
+
+A VITRINE DA 3C (`/dd veiculos3c vitrine` e `/dd veiculos3c vitrine ver K VISTA DIST ALT`; `VitrineDa3C`): as poses da base 9 e os estados
+novos lado a lado no ar, num chão de pedra de 21 × 21 (x de -2320 a cada 24 blocos, y 150, z -4573, a 400 blocos da metrópole das rodadas),
+os 17 itens: a escavadeira no descanso, cavando, carregando, sem a caçamba e com a lança partida; a pá no chão (a junta virada, cheia),
+levantada, sem a caçamba e sem a roda; o fora de estrada basculado e o sem pneu; a carroça descansando e a tombada; o carro-forte arrombado; a
+bicicleta depenada e a de entrega; o táxi. As poses são as da conta (`NaMineradora3C.Escavadeira.alcancar`, `Mecanismo.Base9`), postas pelo
+`Estacionar.colocar` chunk a chunk. O K é o índice da câmera do `/dd` (`IrNaColeta.camera`: INDICE VISTA DIST ALT). As rodadas da frente
+(31/10/2026, cada uma num mundo novo da semente 20261003): `d3-3c` (`teste_d3_3c`: a rua, o banco, o arrombado e a mina de ~7.500; a busca da
+mina a 32.000 sem a conta guardada travou o servidor 5,7 min e a rodada parou na 19ª foto; o vagão saiu escuro), `d3-3c_b` (`teste_d3_3c_b`: o
+vagão com a visão noturna, `effect give @s minecraft:night_vision`, a carroça, as duas minas mais perto; a vitrine pedia o K e o índice e a
+câmera não saiu do lugar), `d3-3c_c` (`teste_d3_3c_c`: a vitrine) e `d3-3c_d` (`teste_d3_3c_d`: os acréscimos, a barricada, a interdição e a
+defensa; a busca da barricada a ~11 km levou ~4 min) e `d3-3c_e` (`teste_d3_3c_e`, no código final: o carro da defensa, a carroça
+descansando e a nivelada; a tombada não se achou a até 24.000 blocos: a da 2ª rodada deixou de ser tombada quando o lugar da carroça
+passou a se achar com ela de pé).
 
 ## Onde quebra, e como se percebe
 

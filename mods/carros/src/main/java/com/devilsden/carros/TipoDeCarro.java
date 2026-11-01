@@ -685,8 +685,8 @@ public enum TipoDeCarro {
 			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 22}, {18, 34, 14}})),
 	// --- A DECORAÇÃO PARTE 3, A ONDA 3, A FRENTE 3C (31/10/2026), MAQUINA (fora da rua: a Mistura nunca os sorteia), no fim do enum, depois
 	// do SEDA_SEM_TETO: nenhum ordinal de antes anda. A ESCAVADEIRA HIDRÁULICA e a PÁ CARREGADEIRA da mina (as juntas da base 9: Mecanismo.Base9;
-	// NaMineradora3C), a CARROÇA DE CATADOR, o CARRO-FORTE, a BICICLETA DEPENADA (a de peças: a presa, a empenada, a de entrega) e o TRICICLO
-	// DE CARGA. Os modelos em lab/veiculos/; as fichas, do lab/tipos_java.py ---
+	// NaMineradora3C), a CARROÇA DE CATADOR, o CARRO-FORTE (e a PORTA arrancada dele, a PECA) e a BICICLETA DEPENADA (a de peças: a presa,
+	// a empenada, a de entrega). Os modelos em lab/veiculos/; as fichas, do lab/tipos_java.py ---
 	ESCAVADEIRA_HIDRAULICA(new Ficha(Categoria.MAQUINA, 74, 56)
 			.abertura(0.0F)
 			.eixos(-24, 24).massa(36.0F)

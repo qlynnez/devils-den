@@ -1,0 +1,47 @@
+# A FRENTE 3C (31/10/2026), a 5ª rodada, num mundo NOVO (teste_d3_3c_e), a semente 20261003, no código final: o carro batido na defensa
+# (o lado entra no sorteio desde a 4ª) e a carroça (o lugar se acha com ela de pé desde a 4ª: a tombada voltou a ser a minoria).
+mundo teste_d3_3c_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa 0 cima 0 50
+sincronizar 8000
+esperar 500
+comando dd veiculos3c ir carro_na_defensa 0 diagonal 7 3
+sincronizar 3000
+esperar 160
+foto d3c3e_carro_na_defensa
+comando dd veiculos3c ir carro_na_defensa 0 frente 8 3
+sincronizar 3000
+esperar 120
+foto d3c3e_carro_na_defensa_de_frente
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carroca_tombada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_tombada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3e_carroca_tombada
+comando dd veiculos3c ir carroca_descansando 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_descansando 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3e_carroca_descansando
+comando dd veiculos3c ir carroca_nivelada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos3c ir carroca_nivelada 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d3c3e_carroca_nivelada

@@ -45,11 +45,11 @@ public final class CarrosFortes {
 		DA_RODOVIA.clear();
 	}
 
-	/** A pintura do carro-forte: a cor (50, 30, 20%) e a faixa escura. */
+	/** A pintura do carro-forte: a cor (50, 30, 20%; com o tom, Veiculos3C.tom) e a faixa escura. */
 	static Carro pintado(Carro c, SplittableRandom q, int extras) {
 		double u = q.nextDouble();
-		int cor = CORES[u < 0.5 ? 0 : u < 0.8 ? 1 : 2];
-		return c.comPintura(cor, cor == CORES[2] ? 0x5A5C5E : 0x2E3032, extras);
+		int k = u < 0.5 ? 0 : u < 0.8 ? 1 : 2;
+		return c.comPintura(Veiculos3C.tom(CORES[k], q), k == 2 ? 0x5A5C5E : 0x2E3032, extras);
 	}
 
 	// ============================================================================================ na frente do banco
