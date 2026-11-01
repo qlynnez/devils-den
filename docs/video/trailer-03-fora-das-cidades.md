@@ -457,4 +457,54 @@ iveis.txt`. Os mp4 (fora do Git): `docs/video/reels/trailer-03-terror/`.
 **Ficou fraco / a decidir:** o som foi medido, não ouvido (o dono ouve primeiro); a porta rangendo e o crepitar saem baixos em
 valor absoluto, mas são o som mais forte da pausa; a mesa que tomba (28) tem o efeito ~18 dB abaixo da música no pico dela.
 
+### A legenda do Instagram (29/10/2026)
+
+**O pedido do dono:** a legenda do post, "seguindo exatamente a mesma estrutura de legenda que nós utilizamos para os outros dois
+trailers" ([[02-nomes-e-legendas]]): o título, o gancho dentro dos ~125 caracteres, o contexto, a pergunta de suspense (que puxa o
+Trailer 4), o Diário de Desenvolvimento só com o que aparece no vídeo, o rodapé e as 5 hashtags. **1772 caracteres** (o limite é 2.200).
+
+**O que ficou de fora de propósito:** a lore do vírus noturno e o Dia Z (o dono só disse que o jogo "ainda não tem" a criatura; a
+legenda a trata como cinema e não conta a origem: se ele quiser, entra no contexto); os biomas e as modificações (sem novidade neste
+vídeo: a seção sai, como manda o molde). O que é cinema está dito no rodapé (o soldado, a criatura, a fogueira, as portas, os objetos,
+as animações), para o "nada inventado" do dono valer também aqui. O crédito do ElevenLabs cobre a narração e os efeitos sonoros.
+Os lugares da lista são os que aparecem nos 36 planos; o metrô não aparece e não entra.
+
+```
+☢️ DEVILS DEN · TRAILER 3 | Alpha 1.0
+
+Quando o sol some, as estruturas esquecidas fora das cidades deixam de estar vazias. Uma lanterna, um corredor escuro... e algo que não quer ser visto.
+
+Este trailer sai das cidades e entra nos lugares que o mundo abandonou depois do holocausto nuclear: o posto da estrada, o aeroporto, o presídio, a base militar, a ferrovia, a indústria. À noite, a única luz é a que você carrega. E ela pode apagar.
+
+E o que acontece quando o sol volta a nascer? 👁️
+
+📓 DIÁRIO DE DESENVOLVIMENTO · Alpha 1.0
+
+🏙️ O mundo depois do fim
+Os lugares fora das cidades:
+• Linhas de alta tensão
+• Aterro sanitário
+• Mineradora, com a cava
+• Avião caído no ermo
+• Aeroporto, com a torre de controle e o hangar
+• Presídio, com o alambrado e as celas
+• Base militar, com o portão, o paiol e o pátio das viaturas
+• Posto de estrada, com a loja e as bombas
+• Ferrovia, com o terminal de carga e os contêineres
+• Distrito industrial, com a sala de controle e os tanques
+• Prédio de escritórios, com a escada e os corredores
+
+🔜 Próximos passos
+O Trailer 4 mostra os biomas e as catástrofes que moldam o mundo, do amanhecer à erupção. O terror da noite, o Fear The Reaper, vem depois.
+
+🎬 Os cenários vêm de mundos gerados pelo próprio modpack, bloco a bloco: nenhum foi montado à mão. O soldado, a criatura, a fogueira, as portas e os objetos que ele usa são cinematográficos, e as animações deste trailer também: nada disso existe no jogo ainda.
+🧱 Minecraft Java 1.20.1 · Fabric
+📦 Em breve na CurseForge
+🎵 Ghostemane: Bonesaw
+🎙️ Narração e sons gerados no ElevenLabs (elevenlabs.io)
+Não é um produto oficial do Minecraft. Não é aprovado pela Mojang nem pela Microsoft, nem associado a elas.
+
+#DevilsDen #Minecraft #Modpack #MinecraftMods #PosApocaliptico
+```
+
 Vizinhos: [[trailers-2-3-4]] · [[trailer-02-decoracoes]] · [[trailer-04-biomas]] · [[../lore/02-o-virus-noturno]]   Origem: [[lancamentos-e-trailers]] · [[virus-noturno-e-dia-z]]
