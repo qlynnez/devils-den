@@ -69,6 +69,8 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 - **a mina do jogo tem outra forma** (a frente 3O, no mesmo dia): a cava é de poço no jogo onde a conta a faz de encosta, ou o contrário,
   e a busca do jogo a até 32.000 não achou três variantes que a amostra do teste tem (a peneira de reserva, a torre desabada, a placa de
   EPIs da oficina).
+- **a busca da mina guarda a conta** (a frente 3C, no mesmo dia): a busca da mina a 32.000 blocos sem a conta guardada travou o servidor
+  por 5,7 min; com a conta guardada, leva 15 s.
 
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no

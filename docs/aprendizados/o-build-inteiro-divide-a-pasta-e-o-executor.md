@@ -19,9 +19,13 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   inteiro caiu sem memória no executor das Ruínas, porque o `Frente3RTest` guardava num campo estático o mundo das 137 cidades até o fim
   da suíte. O conserto foi um `@AfterAll` que solta o mundo, e as defensas amassadas saíram de um mapa estático e passaram a ficar no
   `Rodovias`. O build seguinte passou: 1.104 casos em 184 classes.
+- **31/10/2026, a frente 3C:** testes parciais do Carros e do dev rodados durante o build inteiro, na mesma pasta, apagaram os resultados
+  dele (o `NoSuchFileException` do `in-progress-results-generic.bin`) e misturaram os recursos: 3 casos do `QuedasNaMetropoleTest` caíram
+  e, sozinhos, passam.
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).
+- Nenhum gradle na pasta enquanto o build inteiro dela roda: o teste parcial vai para outra pasta, ou espera.
 - Teste que monta um mundo grande para vários casos: `@BeforeAll` para montar e `@AfterAll` para soltar, nunca um campo estático sem
   dono.
 

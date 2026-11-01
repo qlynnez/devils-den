@@ -1,6 +1,6 @@
 ---
 title: O cubo de um modelo embutido mora num subgrupo do acessório; "é acessório?" se pergunta pela cadeia de grupos, não pelo nome do grupo dele
-atualizado: 17/10/2026
+atualizado: 31/10/2026
 forca: FORTE
 tema: arte
 responde: "embuti a bicicleta (a moto, outro modelo) num acessório do carro" · "o teto afundado do carro mudou sem eu mexer no teto" · "a ficha (o afunda, o perfil) mudou com um acessório novo" · "o acessório amassou junto com a lataria"
@@ -27,6 +27,9 @@ BICICLETA embutida no teto do hatch, do sedã e da picape dupla (`lab/veiculos/_
   embutida na caçamba) ia de ~830 para 1.356 cubos (as motos duplicadas nas formas).
 - **Depois** (o `de_acessorio` nos quatro lugares do `amassados.py`): as fichas de antes iguais (o `afunda` 3, 3, 2 e 1), só com os
   acessórios novos; a picape com 832 cubos.
+- **31/10/2026, a frente 3C (o bit 24):** o bit de cada acessório é a ordem alfabética, e o acessório novo vem depois dos de antes; nenhum
+  chega ao bit 24 (o `AvioesBaseTest`). O vagão do metrô tinha 20 acessórios: a 3C ficou com 4 e pôs as outras variações nas peças que
+  faltam da base 9, que não gastam bit.
 
 ## Como usar
 - Ao embutir um modelo (ou criar um subgrupo girado) dentro de um acessório, procure no `lab/` os `startswith("extra_")` que olham o
