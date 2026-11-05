@@ -245,7 +245,9 @@ class InterioresDaIndustriaTest {
 	// ======================================================================== a decoração parte 3 (a frente 3I, 05/11/2026): o pós-passe da 3I
 
 	/** As DIGITAIS COM A 3I (na amostra do digitais, 05/11/2026): só as obras onde a 3I pôs ou trocou algo mudam (a prova do limite). */
-	static final java.util.Map<String, Long> DIGITAIS_DA_3I = java.util.Map.of();
+	static final java.util.Map<String, Long> DIGITAIS_DA_3I = java.util.Map.of(
+			"ARMAZEM", 0x5527922EDE961256L, "ENTRADA", 0xCFE237F90995D63EL, "METALURGICA", 0xCAA1D9E8EC6AA7AAL,
+			"QUIMICA", 0x4DA96AE891E5D29BL, "SILOS", 0x6D3F733A353EF0A7L, "SUBESTACAO", 0x6BB62C476A16102EL);
 
 	/** O que o pós-passe da 3I pode ACRESCENTAR numa obra (a lista §3.6; a bancada do posto de solda; as caixas do dominó; o do chão do relógio). */
 	static final Set<Mobilia> NOVOS_DA_3I = java.util.EnumSet.of(Mobilia.PRENSA_EXCENTRICA, Mobilia.POSTO_DE_SOLDA, Mobilia.BANCADA_DE_FERRAMENTAS,

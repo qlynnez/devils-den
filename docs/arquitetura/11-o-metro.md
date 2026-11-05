@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 31/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest
+atualizado: 05/11/2026
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest; desde 05/11/2026, o abrigo no metrô e o lixo da 3I (o Metro3I da decoração)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -417,6 +417,25 @@ do piso; as variantes de dentro deles pelas peças que faltam da base 9 (as alç
 da frente pelo TRANCO do vagão contra o desabamento). Só 4 bits: nenhum acessório vai ao bit 24 ou acima (os da variante dos aviões). Num
 sorteio à parte de cada vagão (o lugar, as portas, a cabine e os truques iguais). A câmera: `/dd veiculos3c ir vagao 0 frente 4 1` (dentro, no
 corredor).
+
+### O abrigo no metrô e o lixo da 3I (a decoração parte 3, a frente 3I, 05/11/2026)
+O pedido do dono é o da decoração parte 3 (a lista, §3.8 e §3.11; as fichas RU 4, 9, 10 e 30). ⚑ Proposta do agente. O código fica na
+decoração (`Metro3I`, chamado pelo `InterioresDoMetro.construir` depois do metrô da 1F; a chave `RegraDa3I`), pela base 10 (o
+`PlantaDoMetro.chaoEm`), com o sorteio próprio e só nas células que a 1F deixou vazias:
+- **O ABRIGO NO METRÔ** (a cena RU 30, uma estação só por metrô): na ponta de um lado da plataforma rasa de bloco inteiro (as 9 estações da
+  ponta, as colunas 4 a 7) ou no mezanino da funda sem a baldeação (até a parede dele, a 15); de 6 a 12 colchões em fileira na parede (o
+  largado e o dobrado), os catres, as caixas militares e de papelão e os galões no fundo, a mesa dobrável com as cadeiras de plástico, as
+  latas e as garrafas no chão, o lixo acumulado na parede; ARRUMADO (as fileiras alinhadas, de costas para a parede) ou REVIRADO às pressas
+  (40%: os colchões tortos, as caixas tombadas, o lixo espalhado). Os empréstimos das Ruínas (o catre, a caixa militar, os galões, a mesa
+  dobrável) como eles são. Os metrôs só de rasa de meia-laje (~1 em 5) não têm onde pôr os colchões: o sorteio é 25% dos que têm a estação
+  (`ABRIGO_ENTRE_OS_QUE_TEM`), ~20% de todos.
+- **O LIXO ACUMULADO NO PÉ DA ESCADA** (RU 9): em metade dos acessos abertos (sem o entulho), no patamar de baixo, a célula da beira colada na
+  parede do lado, de costas para ela: a areia que desceu (o baixo); só no patamar de bloco inteiro.
+- **Os miúdos** (RU 4 e 10): o copo e o perdido (o guarda-chuva, o calçado) na plataforma e na ilha, a embalagem e o copo no mezanino, o
+  perdido no patamar; só no piso de bloco inteiro (na meia-laje, a camada fina da 1F).
+- **Medido** (o `Frente3ITest.oMetroDa3I`, 80 metrôs; 05/11/2026): o abrigo em 12 de 80 (15%; 65 com a estação de bloco inteiro, 81%; o
+  sorteio entre eles 0,25), cada peça numa célula de chão inteiro da base 10, um bloco acima do piso, numa estação só; o pé da escada em
+  223 de 1.052 acessos abertos (21%).
 
 ## Medido
 

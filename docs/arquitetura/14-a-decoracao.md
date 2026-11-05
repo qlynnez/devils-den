@@ -1,7 +1,7 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
 atualizado: 05/11/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b; desde 31/10/2026 (a frente 2A), o InterioresDaEmergencia (os cômodos da delegacia, do quartel e do presídio e as peças deles), o aeroporto da 2A no InterioresDoAeroporto (o saguão a céu aberto, a revista e a espera refeitas, o pós-passe e o painel), o Comodos.aCeuAberto, a base 2 (a parede no alto: Mobilia.naParedeNaVariante, a Sala.naParedeAlta, o Mobiliar.porNaParedeAlta), a base 6 (a variante maior: o MAXIMO 15, o bloco/BlocoMovelDuploComVariante e o bloco/BlocoGuardadoComVariante), a RegraDa2A, os 16 blocos novos e as variantes do organizador de fila e da mesa (lab/decoracao3_2a.py; a bota de bombeiro no lab/calcado.py), o teste Frente2ATest, o /dd publicos2a (IrNosPublicos2A) e o roteiro d3-2a
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b; desde 31/10/2026 (a frente 2A), o InterioresDaEmergencia (os cômodos da delegacia, do quartel e do presídio e as peças deles), o aeroporto da 2A no InterioresDoAeroporto (o saguão a céu aberto, a revista e a espera refeitas, o pós-passe e o painel), o Comodos.aCeuAberto, a base 2 (a parede no alto: Mobilia.naParedeNaVariante, a Sala.naParedeAlta, o Mobiliar.porNaParedeAlta), a base 6 (a variante maior: o MAXIMO 15, o bloco/BlocoMovelDuploComVariante e o bloco/BlocoGuardadoComVariante), a RegraDa2A, os 16 blocos novos e as variantes do organizador de fila e da mesa (lab/decoracao3_2a.py; a bota de bombeiro no lab/calcado.py), o teste Frente2ATest, o /dd publicos2a (IrNosPublicos2A) e o roteiro d3-2a; desde 05/11/2026 (a frente 3I), o Industria3I, o Rua3I (as bases 3, 4 e 8 e a beira do lote), o Metro3I, a RegraDa3I, os 15 blocos novos e as variantes novas da porta-pallet, do colchão e do tapete (lab/decoracao3_3i.py; a botina, o tênis e o sapato no lab/calcado.py), os testes Frente3ITest e Presos3ITest, o /dd decoracao3i (IrNa3I, VitrineDa3I) e os roteiros d3-3i, d3-3i_b, d3-3i_c e d3-3i_d
 ---
 
 # A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
@@ -711,6 +711,62 @@ mobilia o saguão a céu aberto na onda 2"). Tudo daqui é **proposta do agente*
 - ⚑ **Fora desta frente** (o corte): o monitor de pedestal e o de parede (o monitor da 2A é o pendurado; o tombado é o caído no chão), a
   SALA_DE_PROVAS e o CARTORIO (a onda 4), o carrinho de bebê na fila do último voo (o da 1D é um por terminal, posto depois), a central
   militar na sala de rádio das bases (o desenho existe: as variantes 3 e 4; a sala de rádio é do `InterioresDaBase`).
+
+### A parte 3, a frente 3I: a indústria por dentro, o lixo de verdade da rua e o metrô (a decoração parte 3, a onda 3, 05/11/2026)
+O pedido do dono é o da decoração parte 3 (a lista em `docs/design/estudos/decoracao3/lista.md`, §3.6, §3.8, §3.11 e §3.12; as fichas IN 3, 4,
+7, 21, 22, 24, 26, RU 3, 4, 5, 7, 8, 9, 10, 12, 30 e CO 23) e as palavras dele sobre o lixo: "latas no chão, garrafas plásticas no chão que
+não sejam meros pixels, mas que sejam realmente um objeto muito pequeno no chão, mas que seja um objeto distinguível". Tudo daqui é
+**proposta do agente**; a palavra final é a foto no jogo. A chave é a `RegraDa3I` (decoração; `ativa()` só fora da regra de antes da 3I e da
+parte 3): na regra de antes e no mundo sem a parte 3, nada da 3I nasce, e as digitais de antes saem exatas.
+- **Os blocos novos** (15, o bloco da 3I no fim da `Mobilia`, com a ficha própria: `SEM_COLISAO_3I`, `NA_PAREDE_3I`, `PEDEM_O_DE_CIMA_3I`,
+  `PASSAM_DO_BLOCO_3I`, `DE_MADEIRA_3I`, `VARIANTES_3I`; a arte em `lab/decoracao3_3i.py`, o prefixo `d3i_`, 16 × 16 por código; a botina, o
+  tênis e o sapato no `lab/calcado.py`): `prensa_excentrica` (8 variantes), `posto_de_solda` (13), `esteira_de_roletes` (10),
+  `relogio_de_ponto` (12: 8 na parede, 4 no chão), `epis_largados` (13), `saco_de_lixo_rasgado` (12), `casco_de_garrafa` (12),
+  `copo_descartavel` (14), `embalagem_de_comida` (14), `sacola_enganchada` (12), `lixo_acumulado` (16: 4 chãos × 4 formas), `guarda_chuva`
+  (8), `objeto_perdido` (11: o chinelo, o tênis, o sapato, o boné), `guarda_sol` (13) e `folha_presa` (6). As variantes novas nos de hoje:
+  a `prateleira_porta_pallet` (o andar caído, 1 a 5; o dominó, 6 e 7), o `colchao_no_chao` (o em pé, 2: inclinado 22,5 graus sobre a
+  beira de baixo de trás, o canto de cima na parede) e o `tapete_sujo` (o enrolado, 1). A altura por variante (`alturaDaVariante`): o posto
+  (a cortina caída 2, a máquina 11, o carrinho 16, a cortina baixa 5), o lixo acumulado (o baixo 4) e o guarda-sol (o caído 2, na mesa 12);
+  o formato de pé do relógio, da sacola, da folha e do guarda-sol (o mastro) no `BlocoMovel.formaEmPe`.
+- **A indústria por dentro** (`Industria3I`, o pós-passe no `InterioresDaIndustria.local`; os de parede no `daParede`; no mundo, o
+  retoque no gancho da 1F, `InterioresDaBase.construir`): a prensa, o posto de solda, a esteira, os EPIs, o andar caído, o dominó, o
+  relógio de ponto, a placa de segurança por dentro e o turno interrompido; a descrição e as medidas em [[15-a-industria]].
+- **As bases 3, 4 e 8** (`Rua3I`, publicadas): o VENTO DA CIDADE (`vento`: um rumo sorteado pela semente da cidade; os 4 saem na mesma
+  proporção, 400 cidades), a CALÇADA DA FRENTE (`calcadaDaFrente`: as colunas de calçada de rua defronte da fachada, fora da frente da porta
+  e da cota do lixo, com a do meio-fio marcada; 46.826 células nas 7 cidades) e o ENGANCHADO (`ganchos`: a célula vazia ao lado da cerca
+  na base, do tronco morto no alto e da concertina do alto do presídio, com o rumo e o contra o vento; o vazio é o AR e o NADA do Volume, o
+  vão entre as árvores do parque). A BEIRA DO LOTE: nas ruas das cidades a calçada começa a 1 do lote (a coluna entre eles é o talude da
+  rua), e o encostado no lote (o lixo da fachada, a sacola cheia no muro, o colchão em pé, o gancho de fora) fica nela, no chão dela pela
+  conta (`chaoDaBeira`: o chão aplainado da metrópole, a Terraplenagem, depois do talude da rua, a conta do `Estrada.talude`), só onde o
+  chão natural não entra; na vila, nada na beira.
+- **O lixo de verdade da rua** (`Rua3I.construir`, pelo `LixoNasRuas.daCidade`; o chunk sem rua, pelo `Rua3I.semRua`): o SACO RASGADO (a
+  troca no mundo de 30% dos sacos dos montes e dos focos, no mesmo lugar, pela posição); os focos da porta (o CASCO no bar, o COPO na
+  lanchonete, a EMBALAGEM no comércio); as MESAS NA CALÇADA (25% dos bares e das lanchonetes; de 1 a 3 mesas com as cadeiras, uma tombada;
+  ou só as cadeiras empilhadas) com o GUARDA-SOL em metade delas (aberto no pé, na mesa, fechado, só as varetas, caído atravessado); o
+  BOTA-FORA (0,4% das casas e dos sobrados: o da mudança, o da reforma, o da limpeza de casa); o LIXO ACUMULADO contra o vento (na fachada,
+  no alambrado, no vidro e na parede do abrigo; o chão do bioma no mundo); a SACOLA ENGANCHADA (no alambrado e na grade, no tronco, na
+  concertina, a cheia na grade de fora e a cheia no chão encostada no muro); a FOLHA PRESA (no alambrado, no vidro do abrigo, no poste); o
+  FOCO DO PONTO (os copos, as embalagens, o jornal, o guarda-chuva em volta do banco); os JORNAIS DA BANCA aberta e revirada ou arrombada (o
+  gancho da 2R); os MÓVEIS DA BARRICADA dos moradores (o contrato da 3R, na pista; na meia-laje, a laje dupla debaixo do móvel, como a 3R).
+  Na cota do lixo (`LixoNasRuas.PlanoDaRua`, o passo 5 da 3I): os OBJETOS PERDIDOS (o guarda-chuva e o calçado) e o foco da caçamba de
+  entulho. Só ~metade dos prédios com cerca ou árvore prende lixo (`GANCHOS_DO_PREDIO`: raro fica raro). A descrição e as medidas do lixo
+  em [[17-o-lixo-e-o-aterro]].
+- **O metrô** (`Metro3I`, no `InterioresDoMetro.construir`, depois da 1F): o abrigo no metrô, o lixo acumulado no pé da escada, os copos e
+  os perdidos na plataforma; em [[11-o-metro]].
+- **Nada flutuando** (o `Presos3ITest`): cada peça presa da 3I (a sacola e a folha na grade, no poste, no tronco e na concertina; o relógio
+  na parede e o arrancado no chão; o guarda-sol no pé e na mesa; o colchão em pé; o lixo acumulado na parede, no canto e na grade; as
+  porta-pallets do dominó) encosta no plano do que a segura (o painel a 7 px do bloco de trás, z = 23; o cano do poste, z = 22; a parede, z =
+  16; o chão, y = 0; a seguinte do dominó, x = 16 ou 0), a menos de 0,02 px, por um elemento grosso, sem passar dele e sem pedaço solto:
+  124 modelos (as variantes e os gastos), nenhum solto. Na amostra, cada item da rua com a variante do apoio dele.
+- **As provas** (o `Frente3ITest`): a indústria nas faixas e a regra do mundo dela; o turno; a rua nas faixas (cada "onde" à parte, o
+  mínimo do que define cada variante); a regra do mundo da rua (os da calçada no topo inteiro dela, os da beira no chão dela com a parede ou
+  a grade atrás, os da grade com o painel atrás); o vento e a calçada da frente; os focos que só acrescentam (1.419 focos de antes iguais em
+  1.330 ruas; os novos só da lista da 3I); a banca, a barricada e o lugar dos ganchos; a concertina do presídio; o metrô; o custo (só a
+  medida). A prova do limite da indústria no `InterioresDaIndustriaTest.aProvaDoLimiteDa3I` (as digitais da 3I travadas no `DIGITAIS_DA_3I`).
+- **O que fica de fora** (para a 3D, dona das receitas, e para as outras frentes): os itens dentro dos cômodos (o bar, a lanchonete, a
+  sala, a quitinete, a escola, a cela, o escritório) e o estoque do mercado; a mina por dentro; a empilhadeira do dominó (a 3C); o varal e
+  a lona do abrigo no metrô (pedem dois apoios); o vagão parado ao lado do abrigo (o mod Carros); o bota-fora grande do terreno baldio; o
+  guarda-chuva a mais nas cidades da chuva ácida; o lixo acumulado no térreo aberto; a sacola enrolada no cano.
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
