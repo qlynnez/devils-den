@@ -872,8 +872,21 @@ public final class Industria3I {
 						continue;
 					}
 					Interiores.Movel antes = i < postos.size() ? postos.get(i) : null;
-					boolean mudouOEstado = antes != null && antes.estado() != m.estado() && antes.x() == m.x() && antes.z() == m.z();
-					if (m.variante() == 0 && !mudouOEstado && (antes == null || antes.variante() == 0)) {
+					// o que só o turno acrescenta (os EPIs largados ao lado das bancadas, no fim da lista): o Mobiliar.industria põe a lista sem o
+					// turno; aqui, o de depois dela, só onde o mundo tem ar e a face firme embaixo (a 1ª rodada de fotos achou o EPI do turno na
+					// conta e o chão vazio no jogo: o retoque só trocava a variante de quem já estava lá)
+					if (antes == null) {
+						if (!m.mobilia().duplo()) {
+							int y = Mobiliar.ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculos);
+							if (y != Integer.MIN_VALUE) {
+								level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
+								fez = true;
+							}
+						}
+						continue;
+					}
+					boolean mudouOEstado = antes.estado() != m.estado() && antes.x() == m.x() && antes.z() == m.z();
+					if (m.variante() == 0 && !mudouOEstado && antes.variante() == 0) {
 						continue;
 					}
 					BlockState s = level.getBlockState(pos.set(m.x(), m.y(), m.z()));
