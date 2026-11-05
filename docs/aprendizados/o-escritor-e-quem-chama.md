@@ -1,6 +1,6 @@
 ---
 title: O escritor de um bloco é quem chama o método que o escreve, não só quem tem o case
-atualizado: 17/10/2026
+atualizado: 05/11/2026
 forca: ÚTIL
 tema: build
 responde: "quem põe este bloco no mundo?" · "troquei o bloco e as bases (o aterro) mudaram junto" · "o mapa de conflitos diz que o arquivo é só meu" · "o método não tem a posição"
@@ -19,6 +19,8 @@ constante (`Construcao`, `ObrasDaIndustria`, `ObrasDoMetro`, `Mobiliario`) e deu
 `ObrasDoAterroSanitario` e pela `ObrasDaEnergia` (duas vezes), de outras frentes: o vidro pela posição (o estágio e o ponto de cada
 janela) só cabia num método novo com a posição, usado pela indústria; as bases e o aterro ficaram com o painel de antes até o integrador
 passar a posição nas cinco chamadas.
+- **05/11/2026, a frente 3I:** quem chama decide também ONDE o método roda: o `LixoNasRuas.daCidade` saía antes no chunk sem rua, e
+  os ganchos do miolo do parque e do presídio fora da cidade nunca nasceriam; o conserto foi o `Rua3I.semRua` na saída.
 
 ## Como usar
 - No plano: para cada bloco que muda, `grep` da constante E do método que a devolve; a lista dos chamadores vai no mapa de conflitos.

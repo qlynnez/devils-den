@@ -1,6 +1,6 @@
 ---
 title: A faixa entre a rua e o lote que nenhum prédio cobre mostra o morro (e o talude da rua)
-atualizado: 06/10/2026
+atualizado: 05/11/2026
 forca: FORTE
 tema: jogo
 responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte de terra na frente do prédio" · "quarteirão com o prédio recuado" · "como fazer os quarteirões da metrópole?" · "a cidade grande ficou sobre o morro"
@@ -35,6 +35,10 @@ responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte 
 - **Rodada 2 (mundo teste_m3m):** o chão da metrópole inteiro aplainado antes de tudo (a
   Terraplenagem), com as ruas subindo no máximo 1 em 12. Medido com o `/dd perfil` (563 pontos em
   volta de uma avenida): fora dos lotes e das ruas, nenhum ponto diferente do chão planejado.
+- **05/11/2026, a frente 3I (a beira do lote):** nas ruas das cidades a calçada começa a 1 do lote; a coluna do meio é o talude da
+  rua. O que encosta no lote (o lixo da fachada, a sacola cheia no muro, o colchão em pé) fica nessa coluna, no chão dela: na
+  metrópole, o chão aplainado depois do talude (`Rua3I.chaoDaBeira`, a conta do `Estrada.talude`); na vila, o chão natural, que a
+  conta não sabe: nada ali. Com o topo da calçada no lugar do chão da beira, a conta punha 11 lixos na fachada e o mundo, quase nenhum.
 
 ## Como usar
 - As metrópoles (M3c3): o dono de todo o chão é o chão aplainado. O preço: no morro, o chão sobe

@@ -1,6 +1,6 @@
 ---
 title: O desenho cru da cidade tem leitores: peça nova no desenho fica fora do que a queda e o medidor leem
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 forca: FORTE
 tema: jogo
 responde: "vamos pôr a peça no desenho do prédio" · "os planos da queda mudaram" · "o HASH_DOS_PLANOS mudou" · "a silhueta mudou sem a gente mexer nela" · "por que a queda mudou se a frente é da rua?"
@@ -23,6 +23,11 @@ de um jeito que os leitores não vejam: eles leem o desenho SEM ela (o `Arquitet
 - **31/10/2026, a frente 3R (o andaime, o tapume, o coreto e os cartazes):** as peças no desenho mudavam o sorteio do estrago. Entraram no
   fim do `Arquiteto.projetar`, pelo `Obras3R.depoisDoEstrago`: o prédio que a queda pegou fica sem a 3R, e o Volume não muda de tamanho.
   Nas receitas, a 2S e a 2A passaram a ler a regra de antes da 3R (o coreto).
+- **05/11/2026, a frente 3I (o mesmo vale fora do desenho):** a lista do lixo da rua (o `LixoNasRuas.focosDoChunk`) é lida pelo
+  medidor de repetição (a fonte `lixo`, a `Coleta` do dev), que separa o lixo pela distância ao ponto de coleta. Os objetos perdidos
+  da 3I (o guarda-chuva e o calçado, longe da lixeira de propósito) caíram no `foco_solto`, e o build inteiro furou a
+  complementaridade (68, o limite 0) depois de todos os testes da decoração passarem. O conserto foi no leitor: a família `perdido`.
+  Antes de acrescentar à lista de alguém, procure quem a lê (`grep` pelo método) e decida como cada leitor conta o novo.
 
 ## Como usar
 - Antes de pôr uma peça no desenho, procure quem chama o `Arquiteto.desenhoCru` e decida, para cada leitor, se ele deve vê-la.

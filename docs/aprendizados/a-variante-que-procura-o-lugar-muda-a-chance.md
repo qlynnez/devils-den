@@ -19,6 +19,9 @@ medida do teste confere a chance de cada variante contra o sorteio.
   se o caminhão cabia, e ele só cabe na baia funda (8,4 blocos; 22 dos 61 quartéis a têm): o dono pediu 15 em 25 cenas e saíam 5, e um
   sorteio que não olha o lugar não passava de ~40%. O conserto: a cena se sorteia sabendo se há lugar (68% dos quartéis com a baia
   funda, 26% dos outros), e o caminhão vai para a primeira baia onde cabe: 15 de 23 cenas (o `Frente2CTest`).
+- **05/11/2026, a frente 3I (as cenas que só cabem em parte dos lugares):** o abrigo no metrô pede a estação de bloco inteiro, que
+  ~1 em 5 metrôs não tem; o turno interrompido, o galpão de planta de pé, que ~1 em 4 distritos não tem. O sorteio é a ficha dividida
+  pela parte que tem lugar: o abrigo 0,25 dos 80% (12 de 80 metrôs); o turno 0,18 dos ~3 em 4.
 
 ## Como usar
 - Ache o lugar com a forma mais larga da família e sorteie a variante depois.

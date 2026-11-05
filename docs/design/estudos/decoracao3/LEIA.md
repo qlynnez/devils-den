@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a próxima é a 3I.** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a próxima é a 3D, que fecha a onda 3.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R e as 8 da 3C (154 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C e as 20 da 3I (174 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -267,6 +267,39 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   [[../../../aprendizados/duas-faces-no-mesmo-plano-piscam]]. ⚠ Para o dono: o painel suspenso não aparece no mundo a até 32.000 blocos
   da metrópole das rodadas (as fotos dele são da vitrine, onde o bloco branco faz o teto); a cena da baia caiu de 25 para 23 quartéis, mas
   o caminhão está em 65% delas; as fotos do carro-forte são de antes de um ajuste de 1 px nos montantes, que não se vê.
+- **A onda 3, a frente 3I (05/11/2026, feita no ramo `worktree-agent-a46e25caa87cae692`: os WIP 1 a 9, de `86967861` a `e9c4b79e`, e o
+  fechamento `82b66d29`; o merge `f393c491` e as pranchas são do integrador):** as 20 linhas da indústria por dentro, do lixo de verdade
+  da rua e do metrô. A INDÚSTRIA (o `Industria3I`): a prensa excêntrica (33% das usinagens), o posto de solda (30%), a esteira de roletes
+  (47% dos galpões), o relógio de ponto (46% das entradas: pede a parede de verdade atrás), a porta-pallet com o andar caído (11,6% de
+  todas) e o dominó (22 na amostra, a 22,5 graus), os EPIs largados (37%) e a cena do turno interrompido (9 de 71 distritos); a placa de
+  segurança da 3O por dentro (557 em 719 galpões). A RUA (o `Rua3I` e o `LixoNasRuas`): as bases 3 (a calçada da frente: 46.826 células
+  nas 7 cidades), 4 (o enganchado) e 8 (o vento: um rumo por cidade); o lixo acumulado (na fachada, na grade, no abrigo e no pé da escada
+  do metrô, em 21% dos acessos), o casco de garrafa, o saco de lixo rasgado (30% dos sacos), o copo descartável, a embalagem de comida, a
+  sacola enganchada (na grade, no tronco, na concertina de 8 de 16 presídios), os objetos perdidos (0,4% da calçada, dentro da cota) e a
+  cena bota-fora (λ 0,33 por 10 km); os móveis da barricada da 3R pela base 3, os jornais da banca aberta da 2R (10 de 11) e a folha de
+  jornal presa no poste, no alambrado e no vidro do abrigo. O METRÔ E O BAR: o abrigo no metrô (12 de 80 metrôs; só nas estações de bloco
+  inteiro) e as mesas na calçada com o guarda-sol (20% dos bares e lanchonetes). 15 blocos novos (`d3i_`) e as variantes novas da
+  porta-pallet, do colchão em pé e do tapete enrolado. A chave é a `RegraDa3I`: na regra de antes, as 6 digitais da indústria saem exatas;
+  com ela, mudam só as cinco obras (o armazém, a entrada, a metalúrgica, a química e os silos; a prova do limite em 240 obras: 27.832
+  móveis de antes iguais e 1.785 trocados no lugar, só na variante da porta-pallet), e a subestação, as colunas do lixo e os 1.419 focos
+  de antes ficam iguais. Nada flutuando: o `Presos3ITest` prova 124 modelos encostados no que os segura; o `GiroDosModelosTest` barra o
+  giro fora de 0, 22,5 e 45 graus (o de 12 virava o cubo roxo). O medidor: os perdidos da calçada são a família `perdido` da fonte `lixo`
+  (o build das 19:23 furou a complementaridade com eles no `foco_solto`). O build: 1.131 casos em 192 classes, nenhuma falha (pela vaga,
+  das 19:23 às 20:15 e, na decoração e no dev, das 20:22 às 20:32). As rodadas: `teste_d3_3i` e `_b` a `_h`; a revisão do integrador
+  devolveu ao mesmo agente as fotos da vitrine (da 1ª rodada, com o cubo roxo ao fundo e a câmera longe) e as fotos da rua em que o objeto
+  quase não aparece. Saíram três lições novas ([[../../../aprendizados/o-giro-do-modelo-so-tem-cinco-angulos]],
+  [[../../../aprendizados/o-tombado-gira-na-beira-do-lado-da-queda]] e [[../../../aprendizados/o-nada-do-volume-tambem-e-ar]]) e casos
+  em quatro ([[../../../aprendizados/a-faixa-que-sobra-mostra-o-morro]], [[../../../aprendizados/a-variante-que-procura-o-lugar-muda-a-chance]],
+  [[../../../aprendizados/o-escritor-e-quem-chama]] e [[../../../aprendizados/o-desenho-cru-tem-leitores]]). Os cortes: os itens dentro
+  dos cômodos, o estoque do mercado e o lixo no térreo aberto (para a 3D), a mina por dentro (a decoração não mobília a oficina nem o
+  escritório da mina), a empilhadeira do dominó (a 3C não publicou o contrato), o varal e a lona do abrigo (pedem dois apoios), o vagão
+  ao lado do abrigo (do Carros), o bota-fora do terreno baldio, o guarda-chuva a mais na chuva ácida e a sacola enrolada no cano. ⚠ Para o
+  dono: as raridades propostas (a prensa em 35% das usinagens, o posto em 40%, a esteira em 50%, os EPIs em 35%, o andar caído em 16% e o
+  dominó em 4% dos galpões grandes, o relógio em 60%, o turno em ~1 de cada 8 distritos; as mesas em 25% e o guarda-sol em metade delas,
+  o casco e o copo em 30%, a embalagem em 20%, o bota-fora em 0,4%, os perdidos em 0,4% da calçada, os ganchos em metade dos prédios, o
+  abrigo em ~20% dos metrôs); o abrigo só nas estações de bloco inteiro; a beira do lote só na metrópole; a sacola cheia na grade de fora
+  (as casas não têm portão); o dominó a 22,5 graus, sem a de 45 e sem a empilhadeira; os cortes. Só na vitrine (nenhum a até 32.000 da
+  origem das rodadas): a cortina rasgada, o relógio arrancado e o gargalo partido.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
@@ -323,7 +356,7 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
 ## Os números
 
 320 candidatos (8 equipes × 40) → **289 aceitos** (279 decorações e 10 capacidades), 24 fundidos num aceito, 7 rejeitados por pouco valor;
-nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (154 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, a 2S, a 2A, a 3O, a 3R e a 3C, 31/10/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
+nenhum por já existir, por alucinação ou por quebrar regra. A lista: **314 linhas a riscar** (174 riscadas: a onda 1, 18/10/2026, a 2B, a 2R e a 2C, 30/10/2026, a 2S, a 2A, a 3O, a 3R e a 3C, 31/10/2026, a 3I, 05/11/2026; e o saguão a céu aberto, o acréscimo de 25/10/2026) (os 289, as 10 pendências da variação, as 11 bases e os 4 acréscimos das respostas do dono); A 32, B 137, C 120; 4 ondas de 5 frentes, cada onda com as pranchas para o dono no fim.
 
 Vizinhos: [[plano-onda1]] · [[../../01-capitulo-1-ambientacao]] · [[../../02-roteiro-capitulo-1]] · [[../variacao/LEIA]] · [[../expansao/LEIA]]   Origem:
 [[estimar-custo-antes]] · [[nada-com-cara-de-padrao]] · [[sem-minerios-por-enquanto]]
