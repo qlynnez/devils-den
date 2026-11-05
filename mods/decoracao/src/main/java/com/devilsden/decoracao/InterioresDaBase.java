@@ -931,6 +931,8 @@ public final class InterioresDaBase {
 	 */
 	static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		boolean fez = InterioresDaIndustria.retocar(level, x0, z0);
+		// a onda 3 (a frente 3I, 05/11/2026): a indústria por dentro da 3I (as variantes, os de parede e o turno), depois do retoque do torno
+		fez |= Industria3I.construir(level, x0, z0);
 		BasesDoMundo mundo = BasesDoMundo.de(rodovias);
 		List<PlantaDaBase> perto = mundo.perto(x0, z0, x0 + 15, z0 + 15, 0);
 		if (perto.isEmpty()) {

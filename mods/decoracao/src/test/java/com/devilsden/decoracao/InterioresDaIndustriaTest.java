@@ -154,7 +154,8 @@ class InterioresDaIndustriaTest {
 	@Test
 	void aProvaDoLimiteDoGalpaoPelaPlanta() {
 		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
-		java.util.Map<String, Long> h = digitais(n);
+		// desde a 3I (05/11/2026): a prova da 1F é a de antes da 3I (o pós-passe dela tem a prova própria: aProvaDoLimiteDa3I)
+		java.util.Map<String, Long> h = RegraDa3I.naRegraDeAntes(() -> digitais(n));
 		StringBuilder t = new StringBuilder();
 		h.forEach((k, v) -> t.append(String.format(java.util.Locale.ROOT, " %s=0x%016XL(%d)", k, v, n.get(k))));
 		System.out.println("[InterioresDaIndustriaTest] as digitais:" + t);
@@ -238,6 +239,84 @@ class InterioresDaIndustriaTest {
 		assertTrue(comFundo >= 0.8 * usinagens, "a usinagem sem o fundo do galpão: " + comFundo + " de " + usinagens);
 		for (int q : variantes) {
 			assertTrue(q > 0, "uma variante do torno que nunca sai: " + java.util.Arrays.toString(variantes));
+		}
+	}
+
+	// ======================================================================== a decoração parte 3 (a frente 3I, 05/11/2026): o pós-passe da 3I
+
+	/** As DIGITAIS COM A 3I (na amostra do digitais, 05/11/2026): só as obras onde a 3I pôs ou trocou algo mudam (a prova do limite). */
+	static final java.util.Map<String, Long> DIGITAIS_DA_3I = java.util.Map.of();
+
+	/** O que o pós-passe da 3I pode ACRESCENTAR numa obra (a lista §3.6; a bancada do posto de solda; as caixas do dominó; o do chão do relógio). */
+	static final Set<Mobilia> NOVOS_DA_3I = java.util.EnumSet.of(Mobilia.PRENSA_EXCENTRICA, Mobilia.POSTO_DE_SOLDA, Mobilia.BANCADA_DE_FERRAMENTAS,
+			Mobilia.ESTEIRA_DE_ROLETES, Mobilia.EPIS_LARGADOS, Mobilia.CAIXA_DE_PAPELAO, Mobilia.ENGRADADOS, Mobilia.RELOGIO_DE_PONTO);
+
+	/**
+	 * A PROVA DO LIMITE DA 3I (a lição a-troca-no-lugar-confere-so-o-que-e-novo): na regra de antes, as seis digitais de antes exatas (a da
+	 * usinagem e as cinco de antes da 1F); com a 3I, em cada obra da amostra, os móveis de antes no mesmo lugar, na mesma ordem, com o mesmo
+	 * móvel e o mesmo rumo (só a prateleira porta-pallet troca a variante: o andar caído e o dominó; nada mais troca o estado), e o que é novo
+	 * é da lista da 3I. A entrada, a subestação e os lotes sem nada da 3I saem iguais.
+	 */
+	@Test
+	void aProvaDoLimiteDa3I() {
+		java.util.Map<String, Integer> n0 = new java.util.TreeMap<>();
+		java.util.Map<String, Long> antes = RegraDa3I.naRegraDeAntes(() -> digitais(n0));
+		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DE_ANTES.entrySet()) {
+			assertEquals(e.getKey().equals("METALURGICA") ? DIGITAL_DA_USINAGEM : e.getValue(), antes.get(e.getKey()), e.getKey() + " na regra de antes");
+		}
+		int obras = 0;
+		int mudaram = 0;
+		int iguais = 0;
+		int trocas = 0;
+		java.util.Map<Mobilia, Integer> novos = new java.util.TreeMap<>();
+		SplittableRandom r = new SplittableRandom(2026_10_18L);
+		for (int k = 0; k < 40; k++) {
+			long semente = r.nextLong();
+			double estado = 0.2 + 0.75 * r.nextDouble();
+			List<Object[]> lista = new java.util.ArrayList<>();
+			lista.add(new Object[] {Desenhos.entrada(150, 50, 75, r.nextBoolean() ? 1 : -1, semente, estado).obra(), InterioresDaIndustria.DeQue.ENTRADA});
+			for (TipoDePlanta t : TipoDePlanta.values()) {
+				int lu = t == TipoDePlanta.SUBESTACAO ? 44 + r.nextInt(12) : 64 + r.nextInt(36);
+				int lv = 64 + r.nextInt(28);
+				lista.add(new Object[] {Desenhos.planta(t, lu, lv, semente ^ t.ordinal(), estado).obra(), InterioresDaIndustria.deQue(t)});
+			}
+			for (Object[] o : lista) {
+				Obra.Pronta obra = (Obra.Pronta) o[0];
+				InterioresDaIndustria.DeQue de = (InterioresDaIndustria.DeQue) o[1];
+				List<Interiores.Movel> velhos = RegraDa3I.naRegraDeAntes(() -> InterioresDaIndustria.local(obra, de, semente, estado));
+				List<Interiores.Movel> com = InterioresDaIndustria.local(obra, de, semente, estado);
+				obras++;
+				assertTrue(com.size() >= velhos.size(), "a 3I tirou móveis: " + de);
+				for (int i = 0; i < velhos.size(); i++) {
+					Interiores.Movel a = velhos.get(i);
+					Interiores.Movel b = com.get(i);
+					assertTrue(a.x() == b.x() && a.y() == b.y() && a.z() == b.z() && a.mobilia() == b.mobilia() && a.rumo() == b.rumo(),
+							"a 3I mudou o lugar de um móvel de antes: " + a + " -> " + b);
+					if (!a.equals(b)) {
+						assertEquals(Mobilia.PRATELEIRA_PORTA_PALLET, a.mobilia(), "a 3I trocou o que não é dela: " + a + " -> " + b);
+						assertEquals(a.estado(), b.estado(), "a porta-pallet trocou o estado: " + b);
+						trocas++;
+					} else {
+						iguais++;
+					}
+				}
+				for (int i = velhos.size(); i < com.size(); i++) {
+					Interiores.Movel m = com.get(i);
+					assertTrue(NOVOS_DA_3I.contains(m.mobilia()), "um móvel novo fora da lista da 3I: " + m);
+					novos.merge(m.mobilia(), 1, Integer::sum);
+				}
+				mudaram += com.equals(velhos) ? 0 : 1;
+			}
+		}
+		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+		java.util.Map<String, Long> h = digitais(n);
+		StringBuilder t = new StringBuilder();
+		h.forEach((k, v) -> t.append(String.format(java.util.Locale.ROOT, " %s=0x%016XL(%d)", k, v, n.get(k))));
+		System.out.println("[InterioresDaIndustriaTest] a 3I: " + mudaram + " de " + obras + " obras mudaram; " + iguais + " móveis de antes iguais, "
+				+ trocas + " trocados no lugar; os novos " + novos + "; as digitais com a 3I:" + t);
+		assertTrue(mudaram > 0 && trocas > 0, "a 3I não mudou nada na amostra");
+		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DA_3I.entrySet()) {
+			assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " com a 3I");
 		}
 	}
 

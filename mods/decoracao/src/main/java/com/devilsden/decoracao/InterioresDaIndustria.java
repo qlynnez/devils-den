@@ -41,15 +41,27 @@ public final class InterioresDaIndustria {
 	public enum DeQue {
 		ENTRADA, LOTE, SUBESTACAO,
 		/** O lote da METALÚRGICA (a decoração parte 3, a frente 1F, 18/10/2026: o galpão pela planta): o galpão dela é a USINAGEM. */
-		METALURGICA
+		METALURGICA,
+		/**
+		 * Os lotes da QUÍMICA, dos SILOS e do ARMAZÉM (a 3I, 05/11/2026): o galpão de hoje, igual ao LOTE nas receitas (o GALPÃO); a 3I os
+		 * separa para a carga da esteira (a bombona do envase, o saco do ensacamento, a caixa do armazém) e os EPIs (não no armazém).
+		 */
+		QUIMICA, SILOS, ARMAZEM
 	}
 
 	/**
 	 * O quê de um lote do tipo. Desde a decoração parte 3 (o galpão pela planta, 18/10/2026), a metalúrgica é a USINAGEM; a química e os silos
-	 * continuam o GALPÃO de hoje até as máquinas deles (o envase, onda 3; o ensacamento, onda 4); o armazém fica o galpão.
+	 * continuam o GALPÃO de hoje até as máquinas deles (o envase, onda 3; o ensacamento, onda 4); o armazém fica o galpão. Desde a 3I
+	 * (05/11/2026), cada um com o seu quê (o mesmo GALPÃO: as receitas e as digitais iguais).
 	 */
 	public static DeQue deQue(TipoDePlanta tipo) {
-		return tipo == TipoDePlanta.SUBESTACAO ? DeQue.SUBESTACAO : tipo == TipoDePlanta.METALURGICA ? DeQue.METALURGICA : DeQue.LOTE;
+		return switch (tipo) {
+			case SUBESTACAO -> DeQue.SUBESTACAO;
+			case METALURGICA -> DeQue.METALURGICA;
+			case QUIMICA -> DeQue.QUIMICA;
+			case SILOS -> DeQue.SILOS;
+			case ARMAZEM -> DeQue.ARMAZEM;
+		};
 	}
 
 	/** A obra como Volume (no quadro local: x = u, z = v): o y 0 sólido é o PISO; o concreto nos y múltiplos de 4, a LAJE; o resto pelo jeito. */
@@ -111,7 +123,7 @@ public final class InterioresDaIndustria {
 			a[k] = switch (de) {
 				case ENTRADA -> n < 6 ? Ambiente.NENHUM : c.y == 1 && n <= 80 ? Ambiente.REFEITORIO : Ambiente.ESCRITORIO_DA_INDUSTRIA;
 				case SUBESTACAO -> n < 6 ? Ambiente.NENHUM : Ambiente.ESCRITORIO_DA_INDUSTRIA;
-				case LOTE -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.GALPAO;
+				case LOTE, QUIMICA, SILOS, ARMAZEM -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.GALPAO;
 				case METALURGICA -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.USINAGEM;
 			};
 		}
@@ -160,10 +172,35 @@ public final class InterioresDaIndustria {
 	 * a conta de antes, igual (a prova no InterioresDaIndustriaTest).
 	 */
 	public static List<Interiores.Movel> local(Obra.Pronta o, DeQue de, long semente, double estado) {
+		return local(o, de, semente, estado, false);
+	}
+
+	/**
+	 * O mesmo, com o TURNO INTERROMPIDO da 3I (o distrito escolhe o lote: Industria3I.loteDoTurno) ou sem. Desde a 3I (05/11/2026), o
+	 * pós-passe dela depois das receitas (Industria3I.posPasse: só troca no lugar e acrescenta; na regra de antes, nada).
+	 */
+	public static List<Interiores.Movel> local(Obra.Pronta o, DeQue de, long semente, double estado, boolean turno) {
 		Volume v = volume(o);
 		List<Comodo> comodos = Comodos.de(v);
-		SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ SAL));
 		Ambiente[] ambientes = ambientes(de, comodos);
+		List<Interiores.Movel> antes = receitas(comodos, ambientes, de, semente, estado);
+		return RegraDa3I.ativa() ? Industria3I.posPasse(de, semente, estado, v, comodos, ambientes, antes, turno) : antes;
+	}
+
+	/** Os DE PAREDE da 3I numa obra (o relógio de ponto, as placas de segurança), no quadro local; na regra de antes, nenhum. */
+	static List<Industria3I.NaParede> daParede(Obra.Pronta o, DeQue de, long semente, double estado) {
+		if (!RegraDa3I.ativa()) {
+			return List.of();
+		}
+		Volume v = volume(o);
+		List<Comodo> comodos = Comodos.de(v);
+		Ambiente[] ambientes = ambientes(de, comodos);
+		return Industria3I.daParede(de, semente, estado, v, comodos, ambientes, local(o, de, semente, estado));
+	}
+
+	/** As receitas da obra (a conta de antes da 3I, igual: a prova no InterioresDaIndustriaTest). */
+	private static List<Interiores.Movel> receitas(List<Comodo> comodos, Ambiente[] ambientes, DeQue de, long semente, double estado) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ SAL));
 		if (de != DeQue.METALURGICA) {
 			return Interiores.mobiliarComodos(comodos, ambientes, r, estado, false, Predio.Frente.NORTE, 0, 0, 0, true);
 		}
@@ -185,9 +222,14 @@ public final class InterioresDaIndustria {
 
 	/** Os móveis da obra colocada, no quadro do MUNDO (o y do chão da colocada mais o y local; o rumo girado pela frente dela). */
 	public static List<Interiores.Movel> noMundo(Colocada c, DeQue de, double estado) {
+		return noMundo(c, de, estado, false);
+	}
+
+	/** O mesmo, com o turno interrompido da 3I ou sem. */
+	public static List<Interiores.Movel> noMundo(Colocada c, DeQue de, double estado, boolean turno) {
 		long semente = Povoados.mistura(((long) c.x0() << 32) ^ (c.z0() & 0xFFFFFFFFL) ^ (long) c.y0() * 0x9E3779B97F4A7C15L);
 		List<Interiores.Movel> saida = new ArrayList<>();
-		for (Interiores.Movel m : local(c.obra(), de, semente, estado)) {
+		for (Interiores.Movel m : local(c.obra(), de, semente, estado, turno)) {
 			double[] p = c.mundo(m.x() + 0.5, m.z() + 0.5);
 			saida.add(new Interiores.Movel((int) Math.floor(p[0]), c.y0() + m.y(), (int) Math.floor(p[1]), m.mobilia(), c.rumo(m.rumo()), m.estado(),
 					m.pes(), m.variante()));
