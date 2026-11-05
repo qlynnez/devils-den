@@ -449,13 +449,51 @@ def texturas():
                     t[y, x, :3] *= 0.72
         disco(t)
         salvar(t, f"transformador_topo_{v}")
-    t, r = base("transformador_estourado", (104, 116, 104), 6)
-    for x in range(16):
-        topo = int(r.integers(6, 16))
-        for y in range(topo):
-            k = 0.85 * (1 - y / max(1, topo)) + 0.1
-            t[y, x, :3] = misturar(t[y, x, :3], (24, 22, 20), k)
+    # o ESTOURADO (a resposta do dono de 01/11/2026, "reforcar a fuligem: e' barato e resolve"; o conserto de 05/11/2026): a fuligem
+    # escorrida PRETA e GROSSA, que se le' a 10 blocos do inteiro: a faixa de cima toda queimada (as linhas 0 a 6: o alto do tanque, que
+    # vai das linhas 3 a 14 na UV do lado), os escorridos largos (2 a 4 colunas) ate' perto do pe', a tinta queimada (marrom) na ponta de
+    # cada escorrido e so' umas tiras da tinta de antes, escurecida pelo calor; nada aceso
+    preto = np.array((17, 15, 14), float)
+    queimada = np.array((78, 54, 36), float)
+    t, r = base("transformador_estourado", (88, 96, 86), 6)
+    x = 0
+    while x < 16:
+        largo = int(r.integers(2, 5))
+        comprido = int(r.integers(10, 16))
+        curto = int(r.integers(7, 10))
+        for k, coluna in enumerate(range(x, min(16, x + largo))):
+            # o escorrido arredondado: as colunas da beira param uma linha antes
+            fim = comprido - (1 if k in (0, largo - 1) and largo > 2 else 0)
+            for y in range(16):
+                if y < fim:
+                    t[y, coluna, :3] = preto + (r.random(3) - 0.5) * 8
+                elif y == fim:
+                    t[y, coluna, :3] = queimada + (r.random(3) - 0.5) * 10
+        x += largo
+        # o vao entre dois escorridos: a fuligem so' no alto
+        for coluna in range(x, min(16, x + int(r.integers(1, 3)))):
+            for y in range(16):
+                if y < curto:
+                    t[y, coluna, :3] = preto + (r.random(3) - 0.5) * 8
+                elif y == curto:
+                    t[y, coluna, :3] = queimada + (r.random(3) - 0.5) * 10
+            x += 1
     salvar(t, "transformador_estourado")
+    # a tampa do estourado (a de cima, aberta, e a de baixo): o disco preto de fuligem com a borda da tinta queimada
+    t, r = base("transformador_topo_estourado", (24, 22, 20), 10)
+    for y in range(16):
+        for x in range(16):
+            d = np.hypot(x + 0.5 - 8, y + 0.5 - 8)
+            if 6.3 < d < 7.6:
+                t[y, x, :3] = misturar(t[y, x, :3], (70, 50, 36), 0.6)
+    manchas(t, r, (12, 11, 10), 3, 2.4, 0.7)
+    disco(t)
+    salvar(t, "transformador_topo_estourado")
+    # o de dentro do estourado (o que se ve' pela tampa aberta): o oleo queimado no fundo, preto com o brilho escuro; o disco
+    t, r = base("transformador_dentro_estourado", (14, 12, 11), 6)
+    manchas(t, r, (46, 36, 28), 3, 1.8, 0.7)
+    disco(t, raio=7.6)
+    salvar(t, "transformador_dentro_estourado")
     t, r = base("transformador_dentro", (36, 34, 32), 6)
     for (x, y) in ((2, 3), (13, 5), (6, 12)):
         t[y, x, :3] = (176, 100, 48)
@@ -856,7 +894,9 @@ def modelos():
         tt = {"lado": f"transformador_{v}", "topo": f"transformador_topo_{v}", "porcelana": "energia_porcelana", "aco": "d3o_aco",
               "fuligem": "transformador_estourado", "dentro": "transformador_dentro"}
         modelo(f"transformador_de_poste_0_{v}", tt, transformador(False))
-        modelo(f"transformador_de_poste_1_{v}", tt, transformador(True))
+        # o estourado: as tampas e o de dentro queimados (o conserto de 05/11/2026)
+        modelo(f"transformador_de_poste_1_{v}", dict(tt, topo="transformador_topo_estourado", dentro="transformador_dentro_estourado"),
+               transformador(True))
         caido = cilindro("x", 5, 8, 5, 2, 14, "lado", "topo")
         caido[1] = el((2, 0.9, 4.4), (14, 8.4, 11.6), "lado", "nsud")
         modelo(f"transformador_de_poste_2_{v}", tt, caido + [el((14, 3, 6), (15.5, 5, 8), "porcelana"), el((9, 0, 12.5), (13, 1.6, 14.1), "porcelana",
@@ -1048,6 +1088,8 @@ def transformador(estourado):
     els = cil("y", 8, 9, 5, 2, 13, lado) + [tampa("y", 8, 9, 5, 2, "topo", False)]
     if estourado:
         els.append(tampa("y", 8, 9, 5, 13, "topo", True, giro("x", 45, (8, 13, 4))))
+        # o conserto de 05/11/2026: pela tampa aberta, o fundo queimado (o oleo preto) em vez do vazio (o cilindro so' tem as faces de fora)
+        els.append(tampa("y", 8, 9, 4.6, 12, "dentro", True))
     else:
         els.append(tampa("y", 8, 9, 5, 13, "topo", True))
     for (x0, z0) in ((2, 6), (2, 10), (13, 6), (13, 10)):
@@ -1057,6 +1099,9 @@ def transformador(estourado):
         els.append(el((x - 0.8, 13, 7.2), (x + 0.8, alto, 8.8), "porcelana"))
         if alto > 15:
             els.append(el((x - 1.3, 14, 6.7), (x + 1.3, 14.7, 9.3), "porcelana"))
+        else:
+            # a bucha partida: o toco com a quebra preta (o conserto de 05/11/2026: a fuligem em volta da quebra, que se le' de longe)
+            els.append(el((x - 1.0, 13.6, 7.0), (x + 1.0, 14.7, 9.0), "fuligem"))
     els += [el((5, 8, 13.6), (11, 11, 21), "aco"), el((2.8, 9, 3.8), (13.2, 10, 14.2), "aco", "nsew")]
     return els
 

@@ -783,13 +783,17 @@ def balcao_do_portao(g, monitor=True, papeis=False, microfone_torto=False):
 
 def painel(g, tex="d3a_palhetas", torto=False, suspenso=False, tortas=False):
     """O PAINEL DE PALHETAS (AE 14, ⚑), VAZIO (sem letra nem número): o bloco de 16 x 16 que emenda com os vizinhos, a moldura de alumínio
-    preto em cima e embaixo, as 4 fileiras de palhetas; na PAREDE NO ALTO (encostado: a base 2) ou SUSPENSO pelos cabos (no meio do bloco
-    debaixo do teto: a base 1); pendurado torto (preso por uma ponta); as palhetas tortas saltando."""
+    preto em cima e embaixo, as 4 fileiras de palhetas; na PAREDE NO ALTO (encostado: a base 2) ou SUSPENSO no teto (no bloco debaixo dele:
+    a base 1; desde 05/11/2026 encostado no teto pelo perfil de fixação, sem ar entre ele e o teto); pendurado torto (preso por uma ponta);
+    as palhetas tortas saltando."""
     B = g.B
     if suspenso:
-        return [B((0, 2, 7), (16, 13, 9), "d3a_moldura", {"north": tex, "south": tex}), B((0, 12.5, 6.6), (16, 13.5, 9.4), "d3a_moldura"),
-                B((0, 1.5, 6.6), (16, 2.5, 9.4), "d3a_moldura"), B((3, 13.5, 7.8), (3.4, 16, 8.2), "ferro_escuro"),
-                B((12.6, 13.5, 7.8), (13, 16, 8.2), "ferro_escuro")]
+        # ⛑ 05/11/2026 (as respostas do dono: nada flutuando, "se puder apoiá-lo... seria aceitável"): o painel ENCOSTADO no teto pelo perfil
+        # de fixação da largura toda; antes, dois cabos de 0,4 px (que somem de longe) e 2,5 px de ar entre o painel e o teto. A UV é a de
+        # antes (uvdy): as palhetas não mudam
+        return [B((0, 4, 7), (16, 15, 9), "d3a_moldura", {"north": tex, "south": tex}, uvdy=2),
+                B((0, 14.5, 6.6), (16, 15.5, 9.4), "d3a_moldura", uvdy=2), B((0, 3.5, 6.6), (16, 4.5, 9.4), "d3a_moldura", uvdy=2),
+                B((0, 15.5, 7.2), (16, 16, 8.8), "ferro_escuro")]
     giro = {"origin": [0, 15, 15], "axis": "z", "angle": -22.5} if torto else None
     c = [B((0, 1, 14), (16, 15, 16), "d3a_moldura", {"north": tex}, rot=giro), B((0, 14.5, 13.5), (16, 15.5, 16), "d3a_moldura", rot=giro),
          B((0, 0.5, 13.5), (16, 1.5, 16), "d3a_moldura", rot=giro)]
@@ -809,12 +813,15 @@ def palhetas_caidas(g):
 def monitor_de_voo(g, telas=(True, True), trincada=False, torto=False):
     """O MONITOR DE VOO (AE 15, ⚑), APAGADO, pendurado no teto (a base 1: o bloco debaixo dele): o tubo de 1 px, o suporte e as duas telas
     planas de costas uma para a outra (a moldura preta fina, o preto-azulado com o reflexo); uma trincada em teia; uma ou as duas faltando (o
-    suporte com os cabos pendurados); o torto, pendurado por um cabo."""
+    suporte com os cabos pendurados); o torto, pendurado por um cabo (de 1 px, com a braçadeira no teto: 05/11/2026)."""
     B = g.B
     giro = {"origin": [2, 10, 8], "axis": "z", "angle": 22.5} if torto else None
     c = [B((6.5, 15.6, 6.5), (9.5, 16, 9.5), "aco_cinza")]
     if torto:
-        c += [B((2, 10, 7.8), (2.3, 16, 8.1), "plastico_preto"), B((12, 8, 7.8), (12.3, 11, 8.1), "plastico_preto")]
+        # ⛑ 05/11/2026 (nada flutuando): o cabo que segura o torto com 1 px (o de 0,3 px sumia de longe e a tela parecia solta no ar) e a
+        # braçadeira dele no teto
+        c += [B((1.5, 10, 7.5), (2.5, 16, 8.5), "plastico_preto"), B((1, 15.4, 7), (3, 16, 9), "aco_cinza"),
+              B((12, 8, 7.8), (12.3, 11, 8.1), "plastico_preto")]
     else:
         c.append(B((7.5, 10.6, 7.5), (8.5, 15.6, 8.5), "aco_cinza"))
     c.append(B((1, 10, 7.2), (15, 10.6, 8.8), "ferro_escuro", rot=giro))
@@ -836,15 +843,19 @@ def monitor_caido(g):
 
 def placa(g, tex, forma="suspensa"):
     """A PLACA DE PICTOGRAMA (AE 16): a caixa de 16 x 8 x 2 px com a figura nas duas faces (o fundo amarelo com a figura preta, ou o azul
-    com a branca); suspensa pelos dois cabos (a base 1), pendurada por um cabo só (inclinada), na parede (encostada, sem cabo: a base 2)."""
+    com a branca); suspensa no teto (a base 1; desde 05/11/2026 encostada nele pelo perfil de fixação), pendurada por uma ponta (inclinada,
+    presa no pedaço do perfil), na parede (encostada: a base 2)."""
     B = g.B
     if forma == "parede":
         return [B((0, 4, 14), (16, 12, 16), "plastico_preto", {"north": tex})]
-    giro = {"origin": [2.6, 12, 8], "axis": "z", "angle": -22.5} if forma == "pendurada" else None
-    c = [B((0, 4, 7), (16, 12, 9), "plastico_preto", {"north": tex, "south": tex}, rot=giro), B((2.5, 12, 7.8), (2.8, 16, 8.1), "ferro_escuro")]
-    if forma != "pendurada":
-        c.append(B((13.2, 12, 7.8), (13.5, 16, 8.1), "ferro_escuro"))
-    return c
+    # ⛑ 05/11/2026 (as respostas do dono: nada flutuando): a placa ENCOSTADA no teto pelo perfil de fixação (antes, dois cabos de 0,3 px e
+    # 4 px de ar entre ela e o teto); a pendurada, presa por uma ponta no pedaço do perfil que ficou (antes, um cabo de 0,3 px no ar). A UV é
+    # a de antes (uvdy): a figura não muda
+    if forma == "pendurada":
+        giro = {"origin": [0.5, 15, 8], "axis": "z", "angle": -22.5}
+        return [B((0, 7, 7), (16, 15, 9), "plastico_preto", {"north": tex, "south": tex}, rot=giro, uvdy=3),
+                B((0, 15, 7.3), (4, 16, 8.7), "ferro_escuro")]
+    return [B((0, 7, 7), (16, 15, 9), "plastico_preto", {"north": tex, "south": tex}, uvdy=3), B((0, 15, 7.3), (16, 16, 8.7), "ferro_escuro")]
 
 
 def placa_caida(g, tex):

@@ -23,7 +23,9 @@ import com.devilsden.ruinas.povoado.Povoados;
  * a ficha): o CAMINHÃO dentro, de frente para o portão (40%; no máximo um por quartel: o caminhão de bombeiro de hoje se a baia tem o fundo dele,
  * senão a ambulância de caixa do resgate), a baia VAZIA COM A MANCHA de óleo e os calços (40%; a mancha e os calços são da decoração: o contrato
  * `baias`, abaixo) e a VAZIA (20%). O caminhão sem as rodas, no eixo, em SEM_RODAS. A porta da baia (fechada, meio aberta, sem porta) é a do
- * desenho de hoje.</li>
+ * desenho de hoje. ⚑ Com a resposta do dono (01/11/2026, o conserto de 05/11/2026: ~15 de 25 cenas com o caminhão), a cena vai a
+ * NA_BAIA_COM_LUGAR dos quartéis onde ele cabe em alguma baia e a NA_BAIA_SEM_LUGAR dos outros, e a cena com lugar sem o caminhão do sorteio
+ * o recebe na primeira baia onde cabe (RegraDasRespostas).</li>
  * <li>O CARRO DE TREINO (a lista §3.2, `carro_do_teto_cortado`, EM 39): em TREINO dos quartéis com o pátio de trás, o hatch ou o sedã do teto
  * cortado SEM AS RODAS em cima de 4 PILHAS DE PNEUS (as PECA_PNEUS_EMPILHADOS de hoje, de 2 pneus), o teto jogado ao lado (virado ou não), uma
  * porta caída e, em metade deles, o DESENCARCERADOR no chão.</li>
@@ -33,6 +35,14 @@ import com.devilsden.ruinas.povoado.Povoados;
 public final class NoQuartel {
 	public static final long SAL = 0xCA77_0062L;
 	static final double NA_BAIA = 0.40;
+	/**
+	 * A CENA DAS BAIAS COM A RESPOSTA DO DONO (01/11/2026: o caminhão de bombeiro na baia "pode subir para 15 a cada 25 cenas"; eram 5 de 25): o
+	 * caminhão só cabe nas baias fundas (o de bombeiro pede 8,4 blocos; a ambulância de caixa, 6,65), e só ~36% dos quartéis têm uma. A cena
+	 * prefere o quartel onde ele cabe (NA_BAIA_COM_LUGAR) e rareia no que não cabe (NA_BAIA_SEM_LUGAR): o total das cenas fica perto dos 40% de
+	 * antes, e a cena com lugar sempre tem o caminhão (o Frente2CTest mede ~60% das cenas). Na RegraDasRespostas de antes, o NA_BAIA.
+	 */
+	static final double NA_BAIA_COM_LUGAR = 0.68;
+	static final double NA_BAIA_SEM_LUGAR = 0.26;
 	static final double CAMINHAO = 0.40;
 	static final double COM_MANCHA = 0.40;
 	static final double SEM_RODAS = 0.15;
@@ -116,7 +126,7 @@ public final class NoQuartel {
 	/** A conta pura (o teste chama esta com o desenho do mundo). */
 	static Quartel sortear(Predio p, Volume v, Frota.Cidade cidade) {
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL));
-		boolean naBaia = r.nextDouble() < NA_BAIA;
+		double uCena = r.nextDouble();
 		boolean treino = r.nextDouble() < TREINO;
 		long sb = r.nextLong();
 		long st = r.nextLong();
@@ -124,12 +134,32 @@ public final class NoQuartel {
 		List<Carro> veiculos = new ArrayList<>();
 		List<Miudos2C.Miudo> miudos = new ArrayList<>();
 		Set<Long> ocupadas = new HashSet<>();
+		// o sorteio de cada baia (o de antes, na ordem das baias: o estado e a semente do veículo)
+		List<Retangulo> retangulos = QuartelEDelegacia.baiasDoQuartel(p, v);
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(sb));
+		double[] us = new double[retangulos.size()];
+		long[] svs = new long[retangulos.size()];
+		for (int i = 0; i < us.length; i++) {
+			us[i] = q.nextDouble();
+			svs[i] = q.nextLong();
+		}
+		// a resposta do dono (RegraDasRespostas): a primeira baia onde o caminhão cabe (ou nenhuma) muda a chance da cena
+		boolean resposta = com.devilsden.ruinas.cidade.RegraDasRespostas.ativa();
+		int lugar = -1;
+		if (resposta) {
+			for (int i = 0; i < us.length && lugar < 0; i++) {
+				if (naBaia(p, v, retangulos.get(i), svs[i], cidade, new HashSet<>()) != null) {
+					lugar = i;
+				}
+			}
+		}
+		boolean naBaia = uCena < (!resposta ? NA_BAIA : lugar >= 0 ? NA_BAIA_COM_LUGAR : NA_BAIA_SEM_LUGAR);
 		if (naBaia) {
-			SplittableRandom q = new SplittableRandom(Povoados.mistura(sb));
 			boolean jaTemCaminhao = false;
-			for (Retangulo b : QuartelEDelegacia.baiasDoQuartel(p, v)) {
-				double u = q.nextDouble();
-				long sv = q.nextLong();
+			for (int i = 0; i < us.length; i++) {
+				Retangulo b = retangulos.get(i);
+				double u = us[i];
+				long sv = svs[i];
 				EstadoDaBaia e = u < CAMINHAO ? EstadoDaBaia.CAMINHAO : u < CAMINHAO + COM_MANCHA ? EstadoDaBaia.VAZIA_COM_MANCHA : EstadoDaBaia.VAZIA;
 				Carro c = null;
 				if (e == EstadoDaBaia.CAMINHAO) {
@@ -142,6 +172,15 @@ public final class NoQuartel {
 					}
 				}
 				baias.add(new Baia(b, e, c));
+			}
+			// a cena com lugar e sem o caminhão do sorteio: ele entra na primeira baia onde cabe (a mancha ou a vazia dela some)
+			if (resposta && !jaTemCaminhao && lugar >= 0) {
+				Retangulo b = retangulos.get(lugar);
+				Carro c = naBaia(p, v, b, svs[lugar], cidade, ocupadas);
+				if (c != null) {
+					veiculos.add(c);
+					baias.set(lugar, new Baia(b, EstadoDaBaia.CAMINHAO, c));
+				}
 			}
 		}
 		if (treino) {

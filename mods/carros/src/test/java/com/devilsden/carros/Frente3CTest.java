@@ -87,6 +87,223 @@ class Frente3CTest {
 		return new float[] {pivo[0] - v.x, pivo[1] - v.y, pivo[2] + v.z};
 	}
 
+	// ============================================================================================ nenhum decalque no ar (as respostas do dono)
+	private static final Path TEXTURAS = Path.of("src/main/resources/assets/devilsden_carros/textures/carro");
+	private static final String[] FACES = {"east", "west", "up", "down", "south", "north"};
+
+	/** Um cubo do .bbmodel: o de e o até (px), a cadeia dos grupos que somem (sem o "carro"), as regiões de UV por face e se é girado. */
+	private record Cubo(String nome, double[] de, double[] ate, List<String> grupos, Map<String, int[]> uv, boolean girado) {
+	}
+
+	/** Os cubos do .bbmodel do tipo, com a cadeia de grupos de cada um (o outliner). */
+	static List<Cubo> cubos(String tipo) throws IOException {
+		JsonObject json = JsonParser.parseString(Files.readString(MODELOS.resolve(tipo + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
+		Map<String, List<String>> cadeia = new HashMap<>();
+		for (JsonElement e : json.getAsJsonArray("outliner")) {
+			if (e.isJsonObject()) {
+				cadeias(e.getAsJsonObject(), new ArrayList<>(), cadeia);
+			}
+		}
+		List<Cubo> l = new ArrayList<>();
+		for (JsonElement e : json.getAsJsonArray("elements")) {
+			JsonObject o = e.getAsJsonObject();
+			double[] de = new double[3];
+			double[] ate = new double[3];
+			for (int i = 0; i < 3; i++) {
+				de[i] = o.getAsJsonArray("from").get(i).getAsDouble();
+				ate[i] = o.getAsJsonArray("to").get(i).getAsDouble();
+			}
+			Map<String, int[]> uv = new HashMap<>();
+			JsonObject faces = o.getAsJsonObject("faces");
+			for (String f : FACES) {
+				if (faces.has(f) && !faces.getAsJsonObject(f).get("texture").isJsonNull()) {
+					int[] r = new int[4];
+					for (int i = 0; i < 4; i++) {
+						r[i] = (int) Math.round(faces.getAsJsonObject(f).getAsJsonArray("uv").get(i).getAsDouble());
+					}
+					uv.put(f, r);
+				}
+			}
+			l.add(new Cubo(o.get("name").getAsString(), de, ate, cadeia.getOrDefault(o.get("uuid").getAsString(), List.of()), uv, o.has("rotation")));
+		}
+		return l;
+	}
+
+	private static void cadeias(JsonObject g, List<String> acima, Map<String, List<String>> cadeia) {
+		List<String> aqui = new ArrayList<>(acima);
+		if (!g.get("name").getAsString().equals("carro")) {
+			aqui.add(g.get("name").getAsString());
+		}
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonObject()) {
+				cadeias(f.getAsJsonObject(), aqui, cadeia);
+			} else {
+				cadeia.put(f.getAsString(), aqui);
+			}
+		}
+	}
+
+	/** As camadas de textura do tipo que o jogo desenha com o vidro inteiro (a pintura, a pintura 2, os detalhes, as ferrugens). */
+	static List<java.awt.image.BufferedImage> camadas(String tipo) throws IOException {
+		List<java.awt.image.BufferedImage> l = new ArrayList<>();
+		for (String s : new String[] {"_pintura", "_pintura2", "_detalhes_inteiro", "_ferrugem_1", "_ferrugem_2", "_ferrugem_3"}) {
+			Path p = TEXTURAS.resolve(tipo + s + ".png");
+			if (Files.exists(p)) {
+				l.add(javax.imageio.ImageIO.read(p.toFile()));
+			}
+		}
+		return l;
+	}
+
+	/** A parte opaca da região (o texel opaco em alguma camada: o recorte do jogo é alfa abaixo de 0,1), de 0 a 1. */
+	static double opaca(List<java.awt.image.BufferedImage> camadas, int[] r) {
+		int u0 = Math.min(r[0], r[2]);
+		int u1 = Math.max(r[0], r[2]);
+		int v0 = Math.min(r[1], r[3]);
+		int v1 = Math.max(r[1], r[3]);
+		int n = 0;
+		int opacos = 0;
+		for (int v = v0; v < v1; v++) {
+			for (int u = u0; u < u1; u++) {
+				n++;
+				for (java.awt.image.BufferedImage im : camadas) {
+					if (u < im.getWidth() && v < im.getHeight() && (im.getRGB(u, v) >>> 24) > 25) {
+						opacos++;
+						break;
+					}
+				}
+			}
+		}
+		return n == 0 ? 0 : opacos / (double) n;
+	}
+
+	/**
+	 * Os DECALQUES NO AR de um modelo: o plano (o cubo de espessura zero) com a face em parte opaca e em parte transparente (os furos, a
+	 * fuligem, a estrela) cujo retângulo não tem atrás, a até 1 px, a face opaca de um cubo que aparece sempre junto com ele (a cadeia de
+	 * grupos do cubo de trás dentro da do plano: a porta que some ou gira leva junto o que está nela). Pelo transparente do decalque no ar se
+	 * vê o que há atrás dele: o vazio (a traseira "invisível" do carro-forte arrombado, as respostas do dono de 01/11/2026).
+	 */
+	static List<String> decalquesNoAr(String tipo) throws IOException {
+		return decalquesNoAr(tipo, false);
+	}
+
+	/**
+	 * 'soNaPorta': só os decalques que têm a chapa atrás, mas numa parte que some ou se mexe sem eles (a porta, o porta-malas, a peça que
+	 * falta): o defeito da traseira do carro-forte. Sem ele, também os planos sem chapa nenhuma atrás (nos outros veículos são as peças
+	 * finas de propósito: a roda raiada, o vidro estourado, a pele do avião).
+	 */
+	static List<String> decalquesNoAr(String tipo, boolean soNaPorta) throws IOException {
+		List<Cubo> cs = cubos(tipo);
+		List<java.awt.image.BufferedImage> camadas = camadas(tipo);
+		List<String> noAr = new ArrayList<>();
+		Map<String, Double> opacas = new HashMap<>();
+		for (Cubo c : cs) {
+			if (c.girado()) {
+				continue;
+			}
+			for (int a = 0; a < 3; a++) {
+				if (Math.abs(c.ate()[a] - c.de()[a]) > 1e-6) {
+					continue;
+				}
+				int b1 = (a + 1) % 3;
+				int b2 = (a + 2) % 3;
+				for (int s : new int[] {1, -1}) {
+					String face = FACES[2 * a + (s > 0 ? 0 : 1)];
+					int[] r = c.uv().get(face);
+					if (r == null) {
+						continue;
+					}
+					double op = opaca(camadas, r);
+					if (op <= 0 || op >= 0.999) {
+						continue;
+					}
+					double plano = c.de()[a];
+					int furos = 0;
+					int soNaParteQueSome = 0;
+					int pontos = 0;
+					for (double p1 = c.de()[b1] + 0.25; p1 < c.ate()[b1]; p1 += 0.5) {
+						for (double p2 = c.de()[b2] + 0.25; p2 < c.ate()[b2]; p2 += 0.5) {
+							pontos++;
+							boolean atras = false;
+							boolean atrasNoutra = false;
+							for (Cubo e : cs) {
+								if (e == c || e.girado() || e.ate()[a] - e.de()[a] < 1e-3) {
+									continue;
+								}
+								if (p1 < e.de()[b1] || p1 > e.ate()[b1] || p2 < e.de()[b2] || p2 > e.ate()[b2]) {
+									continue;
+								}
+								double f = s > 0 ? e.ate()[a] : e.de()[a];
+								boolean perto = s > 0 ? f <= plano + 1e-6 && f >= plano - 1.0 : f >= plano - 1e-6 && f <= plano + 1.0;
+								int[] re = e.uv().get(face);
+								if (perto && re != null && opacas.computeIfAbsent(e.nome() + "/" + face, k -> opaca(camadas, re)) > 0.9) {
+									if (c.grupos().containsAll(e.grupos())) {
+										atras = true;
+										break;
+									}
+									// a parte que some ou se mexe sem o decalque: a porta, o porta-malas, a peça que falta (as formas dos amassados
+									// "__" não contam aqui: são outra conta)
+									for (String g : e.grupos()) {
+										atrasNoutra |= !c.grupos().contains(g) && !g.contains("__") && (g.startsWith("porta_") || g.startsWith("falta_"));
+									}
+								}
+							}
+							furos += atras ? 0 : 1;
+							soNaParteQueSome += !atras && atrasNoutra ? 1 : 0;
+						}
+					}
+					if (soNaPorta ? soNaParteQueSome > 0 : furos > 0) {
+						noAr.add(c.nome() + " (" + face + ", " + c.grupos() + "): " + (soNaPorta ? soNaParteQueSome : furos) + " de " + pontos
+								+ (soNaPorta ? " pontos com a chapa atrás só numa parte que some sem ele" : " pontos sem a chapa atrás"));
+					}
+				}
+			}
+		}
+		return noAr;
+	}
+
+	/**
+	 * AS RESPOSTAS DO DONO (01/11/2026), a traseira do carro-forte: nenhum decalque no ar no carro-forte nem na porta arrancada (todo furo e
+	 * toda fuligem a menos de 1 px de uma chapa opaca que aparece junto); o baú tem o de dentro (o "cofre": as paredes, o piso, o teto e a
+	 * frente) e os suportes dos malotes. Nos outros veículos, a mesma conta só mede (o pedido: olhar, não consertar).
+	 */
+	@Test
+	void nenhumDecalqueNoArNoCarroForte() throws IOException {
+		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.CARRO_FORTE, TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE}) {
+			List<String> noAr = decalquesNoAr(t.nome());
+			assertTrue(noAr.isEmpty(), t + ": decalques no ar: " + noAr);
+		}
+		// o de dentro do baú: as faces de dentro das paredes, do piso, do teto e da frente, opacas e escuras (o "cofre": nunca a pintura)
+		List<Cubo> cs = cubos(TipoDeCarro.CARRO_FORTE.nome());
+		List<java.awt.image.BufferedImage> camadas = camadas(TipoDeCarro.CARRO_FORTE.nome());
+		int dentro = 0;
+		int prateleiras = 0;
+		for (Cubo c : cs) {
+			String face = c.nome().startsWith("bau_lado_e") ? "east" : c.nome().startsWith("bau_lado_d") ? "west" : c.nome().startsWith("bau_piso") ? "up"
+					: c.nome().startsWith("bau_teto") ? "down" : c.nome().equals("bau_frente") ? "south" : null;
+			if (face != null) {
+				assertTrue(opaca(camadas, c.uv().get(face)) > 0.99, "o de dentro do baú com buraco: " + c.nome());
+				dentro++;
+			}
+			prateleiras += c.nome().startsWith("prateleira_") ? 1 : 0;
+		}
+		assertTrue(dentro >= 9 && prateleiras == 4, "o baú sem o de dentro ou sem as prateleiras: " + dentro + " faces, " + prateleiras + " prateleiras");
+		// os outros veículos: só a medida (o relatório diz)
+		Map<String, Integer> outros = new TreeMap<>();
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			if (t == TipoDeCarro.CARRO_FORTE || t == TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE || !Files.exists(MODELOS.resolve(t.nome() + ".bbmodel"))) {
+				continue;
+			}
+			List<String> noAr = decalquesNoAr(t.nome(), true);
+			if (!noAr.isEmpty()) {
+				outros.put(t.nome(), noAr.size());
+				System.out.println("[medida] decalques presos numa parte que some em " + t.nome() + ": " + noAr);
+			}
+		}
+		System.out.println("[medida] o carro-forte e a porta sem decalque no ar; " + dentro + " faces de dentro do baú, " + prateleiras
+				+ " prateleiras; os outros veículos com decalque no ar: " + outros);
+	}
+
 	@Test
 	void aBase9DaContaEADoJogo() throws IOException {
 		// a escavadeira: os pivôs e a pose do arquivo da conta (NaMineradora3C.Escavadeira) são os do .bbmodel

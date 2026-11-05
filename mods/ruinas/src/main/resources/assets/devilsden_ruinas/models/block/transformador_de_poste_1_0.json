@@ -2,11 +2,11 @@
   "parent": "minecraft:block/block",
   "textures": {
     "lado": "devilsden_ruinas:block/transformador_0",
-    "topo": "devilsden_ruinas:block/transformador_topo_0",
+    "topo": "devilsden_ruinas:block/transformador_topo_estourado",
     "porcelana": "devilsden_ruinas:block/energia_porcelana",
     "aco": "devilsden_ruinas:block/d3o_aco",
     "fuligem": "devilsden_ruinas:block/transformador_estourado",
-    "dentro": "devilsden_ruinas:block/transformador_dentro",
+    "dentro": "devilsden_ruinas:block/transformador_dentro_estourado",
     "particle": "devilsden_ruinas:block/transformador_0"
   },
   "elements": [
@@ -213,6 +213,29 @@
         ],
         "axis": "x",
         "angle": 45
+      }
+    },
+    {
+      "from": [
+        3.4,
+        12.0,
+        4.4
+      ],
+      "to": [
+        12.6,
+        12.01,
+        13.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#dentro",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
       }
     },
     {
@@ -823,6 +846,74 @@
             7.2,
             11.6,
             8.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.8,
+        13.6,
+        7.0
+      ],
+      "to": [
+        11.8,
+        14.7,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fuligem",
+          "uv": [
+            4.2,
+            1.3,
+            6.2,
+            2.4
+          ]
+        },
+        "south": {
+          "texture": "#fuligem",
+          "uv": [
+            9.8,
+            1.3,
+            11.8,
+            2.4
+          ]
+        },
+        "east": {
+          "texture": "#fuligem",
+          "uv": [
+            7.0,
+            1.3,
+            9.0,
+            2.4
+          ]
+        },
+        "west": {
+          "texture": "#fuligem",
+          "uv": [
+            7.0,
+            1.3,
+            9.0,
+            2.4
+          ]
+        },
+        "up": {
+          "texture": "#fuligem",
+          "uv": [
+            9.8,
+            7.0,
+            11.8,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#fuligem",
+          "uv": [
+            9.8,
+            7.0,
+            11.8,
+            9.0
           ]
         }
       }

@@ -106,6 +106,11 @@ public final class PontosDeColeta {
 	 * caçamba de 3 × 2 cabe em ~40% das tentativas, o Frente3RTest mede o que fica).
 	 */
 	public static final double ENTULHO_NO_ESQUELETO = 0.55, ENTULHO_NO_MURO = 0.18;
+	/**
+	 * A tentativa nos esqueletos com a resposta do dono (01/11/2026: a caçamba de 18% para 20% dos esqueletos; o muro fica como está): o dado
+	 * entre ENTULHO_NO_ESQUELETO e esta tenta na 2ª passada (planejar). O Frente3RTest mede o que fica (a faixa de 19 a 22%).
+	 */
+	public static final double ENTULHO_NO_ESQUELETO_COM_A_RESPOSTA = 0.62;
 
 	static double dadoDoEntulho(long semente, long k, long canal) {
 		long h = Povoados.mistura(semente ^ SAL_DA_CACAMBA_DE_ENTULHO ^ Povoados.mistura(k * 0x9E3779B97F4A7C15L ^ canal * 0xC2B2AE3D27D4EB4FL));
@@ -359,6 +364,17 @@ public final class PontosDeColeta {
 					double c = p.tipo() == Predio.Tipo.ESQUELETO ? ENTULHO_NO_ESQUELETO : p.tipo() == Predio.Tipo.MURO ? ENTULHO_NO_MURO : 0;
 					if (c > 0 && dadoDoEntulho(p.semente(), 0, 2450) < c) {
 						this.entulho(p);
+					}
+				}
+				// a resposta do dono (01/11/2026): a caçamba sobe de 18% para ~20% dos esqueletos. As novas numa 2ª passada, só nos esqueletos
+				// do dado entre a tentativa de antes e a de agora, depois de todas as de antes: as de antes ficam onde estavam (o muro também),
+				// e a nova só entra no lado de quarteirão sem caçamba e nas células livres (RegraDasRespostas)
+				if (RegraDasRespostas.ativa()) {
+					for (Predio p : this.predios) {
+						double u = p.tipo() == Predio.Tipo.ESQUELETO ? dadoDoEntulho(p.semente(), 0, 2450) : 1;
+						if (u >= ENTULHO_NO_ESQUELETO && u < ENTULHO_NO_ESQUELETO_COM_A_RESPOSTA) {
+							this.entulho(p);
+						}
 					}
 				}
 			}

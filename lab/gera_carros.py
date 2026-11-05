@@ -676,6 +676,17 @@ def decalque(det, reg, pedido, rng):
     elif tipo == "rebites":
         # os REBITES da blindagem (a frente 3C): os pontos escuros em fileiras
         alvo = (yy % 5 == 1) & (xx % 4 == 1)
+    elif tipo == "rasgo":
+        # o RASGO na chapa (o carro-forte da frente 3C; o conserto das respostas do dono, 05/11/2026): o buraco OPACO e escuro, de borda
+        # irregular, com a chapa clara rasgada em volta; nunca transparente (pelo buraco se vê o escuro de dentro, não o que há atrás)
+        cy, cx = h / 2 - 0.5, w / 2 - 0.5
+        ang = np.arctan2(yy - cy, xx - cx)
+        dist = np.hypot((yy - cy) / max(1.0, h / 2), (xx - cx) / max(1.0, w / 2))
+        borda = 0.6 + 0.16 * np.sin(5 * ang + rng.random() * 6.28) + 0.07 * np.sin(11 * ang)
+        alvo = dist <= borda
+        anel = (dist > borda) & (dist <= borda + 0.17)
+        det[v0:v1, u0:u1, :3][anel] = (156, 154, 148)
+        det[v0:v1, u0:u1, 3][anel] = 255
     elif tipo == "pontos":
         # as ESTAÇÕES da faixa do mapa (a frente 3C): os pontos claros na linha, a cada 4 px
         alvo = (xx % 4 == 1) & (yy >= h // 2 - 1) & (yy <= h // 2)
@@ -871,7 +882,27 @@ MATERIAIS_FIXOS = {
     "fan": lambda det, reg, rng, face: _fan(det, reg, rng, face),
     "escape": lambda det, reg, rng, face: _bloco(det, reg, (40, 36, 34), 10, rng),
     "radar": lambda det, reg, rng, face: _aco(det, reg, rng, face, (96, 94, 88)),
+    # o conserto das respostas do dono (05/11/2026): o DE DENTRO do baú blindado do carro-forte; só ele lê esta chave
+    "cofre": lambda det, reg, rng, face: _cofre(det, reg, rng, face),
 }
+
+
+def _cofre(det, reg, rng, face):
+    """O DE DENTRO DO BAÚ BLINDADO (o carro-forte; o conserto das respostas do dono, 05/11/2026: pela traseira aberta, o lado de dentro tem de
+    se ler como o de dentro): a chapa de aço escura, que não tinge com a cor do carro, com as juntas das placas e os rebites; no piso ("c"),
+    a chapa xadrez."""
+    h, w = _bloco(det, reg, (46, 47, 49), 8, rng)
+    u0, v0, u1, v1 = reg
+    if face == "c":
+        yy, xx = np.mgrid[0:h, 0:w]
+        gomo = ((xx + yy) % 4 == 0) & (yy % 2 == 0)
+        det[v0:v1, u0:u1, :3][gomo] = (76, 77, 80)
+        return
+    for x in range(u0 + 7, u1 - 1, 8):
+        det[v0:v1, x, :3] = (30, 30, 32)
+    for y in range(v0 + 2, v1 - 1, 6):
+        for x in range(u0 + 3, u1 - 1, 8):
+            det[y, x, :3] = (84, 84, 86)
 
 
 def _aluminio(det, reg, rng):

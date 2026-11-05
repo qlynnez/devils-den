@@ -163,8 +163,10 @@ public final class CarrosFortes {
 		TipoDeCarro tipo = TipoDeCarro.CARRO_FORTE;
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(antes.semente() ^ SAL_DA_ESTRADA ^ 0xF07EL));
 		boolean capotado = q.nextDouble() < 0.15;
+		// ⛑ 05/11/2026 (o conserto das respostas do dono: as poses que abrem o carro-forte): o capotado não leva os malotes no baú (de cabeça
+		// para baixo, ficavam colados no piso, que vira o teto: no ar); os dele estão no chão, com as cédulas. O dado é tirado do mesmo jeito
 		int extras = tipo.bit("furos") | (q.nextDouble() < 0.6 ? tipo.bit("queimado") : 0) | (q.nextDouble() < 0.5 ? tipo.bit("lateral_rasgada") : 0)
-				| (q.nextDouble() < 0.5 ? tipo.bit("malotes") : 0);
+				| (q.nextDouble() < 0.5 && !capotado ? tipo.bit("malotes") : 0);
 		Carro c = new Carro(tipo, antes.x(), antes.z(), antes.chao(), antes.rumo(), 0, capotado ? 180 : 0, Postura.Apoio.CHAO, 0, 0,
 				Math.max(2, antes.ferrugem()), q.nextDouble() < 0.6 ? 1 : 2, 0, -1, -1, 0, 0, 0, antes.semente());
 		c = Frota.assentarNaPista(c, t, rodovias.greide(), rodovias.desgaste());
