@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/esteira_de_roletes_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "d3a_galvanizado": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

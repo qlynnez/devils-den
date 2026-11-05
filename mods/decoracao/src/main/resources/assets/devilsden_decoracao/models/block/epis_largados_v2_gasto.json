@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/epis_largados_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_capacete_amarelo_gasto",
+    "d3i_capacete_amarelo": "devilsden_decoracao:block/d3i_capacete_amarelo_gasto",
+    "d3i_carneira": "devilsden_decoracao:block/d3i_carneira_gasto"
+  }
+}

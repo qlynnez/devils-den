@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_papel_pardo",
+    "d3i_papel_pardo": "devilsden_decoracao:block/d3i_papel_pardo"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            14,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            14,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "east": {
+          "uv": [
+            6,
+            14,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "west": {
+          "uv": [
+            6,
+            14,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#d3i_papel_pardo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        7
+      ],
+      "to": [
+        9,
+        2.8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13.2,
+            9,
+            14
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "south": {
+          "uv": [
+            6,
+            13.2,
+            9,
+            14
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.2,
+            9,
+            14
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.2,
+            9,
+            14
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": "#d3i_papel_pardo"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": "#d3i_papel_pardo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

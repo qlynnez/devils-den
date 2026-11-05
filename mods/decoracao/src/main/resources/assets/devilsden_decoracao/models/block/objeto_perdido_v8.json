@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_bone_vermelho",
+    "d3i_bone_vermelho": "devilsden_decoracao:block/d3i_bone_vermelho"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "south": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "east": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "west": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#d3i_bone_vermelho"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            12.4,
+            10.5,
+            13
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            12.4,
+            10.5,
+            13
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            12.4,
+            10.5,
+            13
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            12.4,
+            10.5,
+            13
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#d3i_bone_vermelho"
+        }
+      }
+    },
+    {
+      "from": [
+        7.6,
+        3.6,
+        7.6
+      ],
+      "to": [
+        8.4,
+        4,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            12,
+            8.4,
+            12.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            12,
+            8.4,
+            12.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            12,
+            8.4,
+            12.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            12,
+            8.4,
+            12.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#d3i_bone_vermelho"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0,
+        1.5
+      ],
+      "to": [
+        10.5,
+        0.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            15.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            15.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            15.5,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            15.5,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            1.5,
+            10.5,
+            5
+          ],
+          "texture": "#d3i_bone_vermelho"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            1.5,
+            10.5,
+            5
+          ],
+          "texture": "#d3i_bone_vermelho"
+        }
+      }
+    }
+  ]
+}

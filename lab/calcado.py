@@ -95,3 +95,54 @@ def bota_de_bombeiro(x, z, de_pe=True, giro=0.0):
         els.append(_el((x, 0.2, z + 4), (x + 3.4, 3.8, z + 12), "couro", rot=rot))
         els.append(_el((x, 0.15, z + 10), (x + 3.45, 3.85, z + 11), "faixa", rot=rot))
     return els
+
+
+def botina(x, z, de_pe=True, rachada=False, giro=0.0):
+    """A BOTINA DE SEGURANCA (a frente 3I, 05/11/2026: os epis_largados; proposta do agente): um pe' com o bico para o norte, o canto em
+    (x, z): a sola de borracha de 1 px, o BICO DE ACO aparecendo na frente do couro gasto ("bico"), o pe' e o cano curto com a boca aberta
+    (o lado de dentro escuro, "dentro"); a rachada com o cano mais baixo. Deitada: o pe' de lado (a sola para o leste), o cano para o sul."""
+    els = []
+    rot = {"origin": [x + 2, 0, z + 3.5], "axis": "y", "angle": giro} if giro else None
+    if de_pe:
+        alto = 4.6 if rachada else 5.6
+        els.append(_el((x, 0, z), (x + 4, 1, z + 6.5), "sola", rot=rot))
+        els.append(_el((x + 0.1, 1, z - 0.1), (x + 3.9, 2.8, z + 2), "bico", rot=rot))
+        els.append(_el((x + 0.2, 1, z + 2), (x + 3.8, 3, z + 6.5), "couro", rot=rot))
+        els.append(_el((x + 0.3, 3, z + 3), (x + 3.7, alto, z + 6.5), "couro", "nsewd", rot=rot))
+        els.append(_el((x + 0.8, alto - 0.6, z + 3.5), (x + 3.2, alto - 0.5, z + 6), "dentro", "u", rot=rot))
+    else:
+        els.append(_el((x + 3, 0, z), (x + 4, 4, z + 6.5), "sola", rot=rot))
+        els.append(_el((x - 0.1, 0, z - 0.1), (x + 3, 3.4, z + 2), "bico", rot=rot))
+        els.append(_el((x, 0, z + 2), (x + 3, 3.6, z + 6.5), "couro", rot=rot))
+        els.append(_el((x, 0.2, z + 6.5), (x + 3, 3.4, z + 9), "couro", "newud", rot=rot))
+        els.append(_el((x + 0.5, 0.7, z + 8.9), (x + 2.5, 2.9, z + 9), "dentro", "s", rot=rot))
+    return els
+
+
+def tenis(x, z, de_lado=False, sola_para_cima=False, giro=0.0):
+    """O TENIS perdido (a frente 3I: os objetos_perdidos; o tenis do preso_no_fio da 4R usa o mesmo desenho): a sola branca, o cabedal na
+    cor ("couro"), a faixa do lado ("detalhe") e a boca com o lado de dentro escuro ("dentro"); de lado (a sola para o leste) ou de sola
+    para cima. O bico para o norte, o canto em (x, z)."""
+    els = []
+    rot = {"origin": [x + 1.75, 0, z + 3.5], "axis": "y", "angle": giro} if giro else None
+    if de_lado:
+        els.append(_el((x + 2.5, 0, z), (x + 3.5, 3.5, z + 7), "sola", rot=rot))
+        els.append(_el((x, 0, z + 0.5), (x + 2.5, 3.1, z + 7), "couro", "nseud", rot=rot))
+        els.append(_el((x + 0.5, 3.1, z + 2), (x + 2.2, 3.3, z + 5), "detalhe", rot=rot))
+        els.append(_el((x - 0.1, 0.6, z + 4.2), (x, 2.6, z + 6.4), "dentro", "w", rot=rot))
+    elif sola_para_cima:
+        els.append(_el((x + 0.2, 0, z + 0.5), (x + 3.3, 2, z + 7), "couro", rot=rot))
+        els.append(_el((x, 2, z), (x + 3.5, 3, z + 7), "sola", rot=rot))
+    else:
+        els.append(_el((x, 0, z), (x + 3.5, 1, z + 7), "sola", rot=rot))
+        els.append(_el((x + 0.2, 1, z + 0.5), (x + 3.3, 3, z + 7), "couro", rot=rot))
+        els.append(_el((x + 0.15, 1.5, z + 2), (x + 3.35, 2.2, z + 5), "detalhe", rot=rot))
+        els.append(_el((x + 0.6, 3, z + 4.2), (x + 2.9, 3.1, z + 6.4), "dentro", "u", rot=rot))
+    return els
+
+
+def sapato(x, z, giro=0.0):
+    """O SAPATO SOCIAL preto perdido (a frente 3I): a sola fina, o cabedal baixo e a boca com o lado de dentro escuro."""
+    rot = {"origin": [x + 1.75, 0, z + 3.5], "axis": "y", "angle": giro} if giro else None
+    return [_el((x, 0, z), (x + 3.5, 0.8, z + 7), "sola", rot=rot), _el((x + 0.2, 0.8, z + 0.5), (x + 3.3, 2.5, z + 7), "couro", rot=rot),
+            _el((x + 0.6, 2.5, z + 4), (x + 2.9, 2.6, z + 6.5), "dentro", "u", rot=rot)]

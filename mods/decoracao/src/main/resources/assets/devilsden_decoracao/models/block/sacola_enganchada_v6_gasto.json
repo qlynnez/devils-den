@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/sacola_enganchada_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_sacola_branca_gasto",
+    "d3i_sacola_branca": "devilsden_decoracao:block/d3i_sacola_branca_gasto"
+  }
+}

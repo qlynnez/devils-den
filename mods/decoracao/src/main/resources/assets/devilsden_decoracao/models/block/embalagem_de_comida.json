@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_pizza",
+    "d3i_pizza": "devilsden_decoracao:block/d3i_pizza"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        1.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_pizza"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_pizza"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_pizza"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            14.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_pizza"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#d3i_pizza"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#d3i_pizza"
+        }
+      }
+    }
+  ]
+}

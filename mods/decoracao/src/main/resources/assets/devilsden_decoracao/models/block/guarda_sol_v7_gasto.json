@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/guarda_sol_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

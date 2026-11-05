@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/objeto_perdido_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "d3i_couro_preto": "devilsden_decoracao:block/d3i_couro_preto_gasto",
+    "d3i_dentro_do_saco": "devilsden_decoracao:block/d3i_dentro_do_saco_gasto"
+  }
+}

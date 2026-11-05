@@ -1,0 +1,472 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_copinho",
+    "d3i_copinho": "devilsden_decoracao:block/d3i_copinho",
+    "d3i_copo_dentro": "devilsden_decoracao:block/d3i_copo_dentro"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        7
+      ],
+      "to": [
+        12,
+        2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "east": {
+          "uv": [
+            7,
+            14,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "west": {
+          "uv": [
+            7,
+            14,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            12,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "down": {
+          "uv": [
+            3,
+            7,
+            12,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        7
+      ],
+      "to": [
+        12.1,
+        2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            14,
+            12.1,
+            16.0
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "south": {
+          "uv": [
+            12,
+            14,
+            12.1,
+            16.0
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "east": {
+          "uv": [
+            7,
+            14,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "west": {
+          "uv": [
+            7,
+            14,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "up": {
+          "uv": [
+            12,
+            7,
+            12.1,
+            9
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "down": {
+          "uv": [
+            12,
+            7,
+            12.1,
+            9
+          ],
+          "texture": "#d3i_copo_dentro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        7
+      ],
+      "to": [
+        3.4,
+        2.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13.8,
+            3.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "south": {
+          "uv": [
+            3,
+            13.8,
+            3.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            3.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "down": {
+          "uv": [
+            3,
+            7,
+            3.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        7
+      ],
+      "to": [
+        5.4,
+        2.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13.8,
+            5.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "south": {
+          "uv": [
+            5,
+            13.8,
+            5.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            5.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            5.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7,
+        2,
+        7
+      ],
+      "to": [
+        7.4,
+        2.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            13.8,
+            7.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "south": {
+          "uv": [
+            7,
+            13.8,
+            7.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            7.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            7.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        2,
+        7
+      ],
+      "to": [
+        9.4,
+        2.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            13.8,
+            9.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "south": {
+          "uv": [
+            9,
+            13.8,
+            9.4,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.8,
+            9,
+            14
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "up": {
+          "uv": [
+            9,
+            7,
+            9.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        },
+        "down": {
+          "uv": [
+            9,
+            7,
+            9.4,
+            9
+          ],
+          "texture": "#d3i_copinho"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

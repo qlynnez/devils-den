@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/posto_de_solda_v12",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3i_cilindro_preto": "devilsden_decoracao:block/d3i_cilindro_preto_gasto",
+    "d3i_mangueira_verde": "devilsden_decoracao:block/d3i_mangueira_verde_gasto",
+    "d3i_mangueira_vermelha": "devilsden_decoracao:block/d3i_mangueira_vermelha_gasto",
+    "d3i_cilindro_vinho": "devilsden_decoracao:block/d3i_cilindro_vinho_gasto"
+  }
+}

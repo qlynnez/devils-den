@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_cartao",
+    "d3i_cartao": "devilsden_decoracao:block/d3i_cartao"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        5,
+        0.2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15.8,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "south": {
+          "uv": [
+            3,
+            15.8,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "east": {
+          "uv": [
+            2,
+            15.8,
+            6,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "west": {
+          "uv": [
+            2,
+            15.8,
+            6,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            5,
+            6
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            5,
+            6
+          ],
+          "texture": "#d3i_cartao"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4,
+          0,
+          4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        7
+      ],
+      "to": [
+        8,
+        0.2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15.8,
+            8,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "south": {
+          "uv": [
+            6,
+            15.8,
+            8,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "east": {
+          "uv": [
+            7,
+            15.8,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "west": {
+          "uv": [
+            7,
+            15.8,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            8,
+            11
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            8,
+            11
+          ],
+          "texture": "#d3i_cartao"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          0,
+          9
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

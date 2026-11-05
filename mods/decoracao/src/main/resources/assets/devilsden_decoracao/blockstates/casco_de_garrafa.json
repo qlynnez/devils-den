@@ -1,0 +1,1204 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=inteiro,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1"
+    },
+    "estado=inteiro,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2"
+    },
+    "estado=inteiro,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3"
+    },
+    "estado=inteiro,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4"
+    },
+    "estado=inteiro,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5"
+    },
+    "estado=inteiro,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6"
+    },
+    "estado=inteiro,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7"
+    },
+    "estado=inteiro,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8"
+    },
+    "estado=inteiro,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9"
+    },
+    "estado=inteiro,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10"
+    },
+    "estado=inteiro,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11"
+    },
+    "estado=inteiro,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=inteiro,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=inteiro,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=inteiro,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=inteiro,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=inteiro,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=inteiro,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=gasto,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=gasto,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto"
+    },
+    "estado=gasto,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto"
+    },
+    "estado=gasto,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto"
+    },
+    "estado=gasto,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto"
+    },
+    "estado=gasto,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto"
+    },
+    "estado=gasto,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto"
+    },
+    "estado=gasto,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto"
+    },
+    "estado=gasto,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto"
+    },
+    "estado=gasto,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto"
+    },
+    "estado=gasto,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto"
+    },
+    "estado=gasto,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto"
+    },
+    "estado=gasto,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=gasto,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=gasto,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=gasto,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=gasto,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=tombado,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto"
+    },
+    "estado=tombado,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto"
+    },
+    "estado=tombado,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto"
+    },
+    "estado=tombado,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto"
+    },
+    "estado=tombado,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto"
+    },
+    "estado=tombado,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto"
+    },
+    "estado=tombado,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto"
+    },
+    "estado=tombado,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto"
+    },
+    "estado=tombado,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto"
+    },
+    "estado=tombado,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto"
+    },
+    "estado=tombado,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto"
+    },
+    "estado=tombado,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=tombado,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=tombado,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=tombado,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=tombado,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=aberto,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=aberto,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1"
+    },
+    "estado=aberto,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2"
+    },
+    "estado=aberto,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3"
+    },
+    "estado=aberto,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4"
+    },
+    "estado=aberto,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5"
+    },
+    "estado=aberto,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6"
+    },
+    "estado=aberto,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7"
+    },
+    "estado=aberto,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8"
+    },
+    "estado=aberto,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9"
+    },
+    "estado=aberto,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10"
+    },
+    "estado=aberto,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11"
+    },
+    "estado=aberto,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=aberto,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=aberto,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=aberto,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa"
+    },
+    "estado=aberto,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=aberto,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 90
+    },
+    "estado=aberto,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=aberto,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 180
+    },
+    "estado=aberto,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=aberto,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=quebrado,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto"
+    },
+    "estado=quebrado,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto"
+    },
+    "estado=quebrado,facing=north,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto"
+    },
+    "estado=quebrado,facing=north,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto"
+    },
+    "estado=quebrado,facing=north,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto"
+    },
+    "estado=quebrado,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto"
+    },
+    "estado=quebrado,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto"
+    },
+    "estado=quebrado,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto"
+    },
+    "estado=quebrado,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto"
+    },
+    "estado=quebrado,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto"
+    },
+    "estado=quebrado,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto"
+    },
+    "estado=quebrado,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=quebrado,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=quebrado,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=quebrado,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto"
+    },
+    "estado=quebrado,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v1_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v2_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=3": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v3_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=4": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v4_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=5": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v5_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v6_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v7_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v8_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v9_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v10_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_v11_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/casco_de_garrafa_gasto",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/posto_de_solda_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3i_cortina_vermelha": "devilsden_decoracao:block/d3i_cortina_vermelha_gasto"
+  }
+}

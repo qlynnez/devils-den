@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/copo_descartavel_v12",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_vidro_americano_gasto",
+    "d3i_vidro_americano": "devilsden_decoracao:block/d3i_vidro_americano_gasto",
+    "d3i_copo_dentro": "devilsden_decoracao:block/d3i_copo_dentro_gasto"
+  }
+}

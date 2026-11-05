@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_sacola_branca",
+    "d3i_sacola_branca": "devilsden_decoracao:block/d3i_sacola_branca"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        5,
+        15.5
+      ],
+      "to": [
+        12,
+        11,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "south": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "east": {
+          "uv": [
+            15.5,
+            5,
+            16.0,
+            11
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "west": {
+          "uv": [
+            15.5,
+            5,
+            16.0,
+            11
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "up": {
+          "uv": [
+            4,
+            15.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "down": {
+          "uv": [
+            4,
+            15.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        15.6
+      ],
+      "to": [
+        7,
+        13,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3,
+            7,
+            5
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "south": {
+          "uv": [
+            5,
+            3,
+            7,
+            5
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "east": {
+          "uv": [
+            15.6,
+            3,
+            16.0,
+            5
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "west": {
+          "uv": [
+            15.6,
+            3,
+            16.0,
+            5
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "up": {
+          "uv": [
+            5,
+            15.6,
+            7,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "down": {
+          "uv": [
+            5,
+            15.6,
+            7,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        3,
+        15.6
+      ],
+      "to": [
+        10,
+        5,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            11,
+            10,
+            13
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "south": {
+          "uv": [
+            9,
+            11,
+            10,
+            13
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "east": {
+          "uv": [
+            15.6,
+            11,
+            16.0,
+            13
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "west": {
+          "uv": [
+            15.6,
+            11,
+            16.0,
+            13
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "up": {
+          "uv": [
+            9,
+            15.6,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "down": {
+          "uv": [
+            9,
+            15.6,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_sacola_branca"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        6,
+        14.7
+      ],
+      "to": [
+        10,
+        10,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            10,
+            10
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            10,
+            10
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "east": {
+          "uv": [
+            14.7,
+            6,
+            15.5,
+            10
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "west": {
+          "uv": [
+            14.7,
+            6,
+            15.5,
+            10
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "up": {
+          "uv": [
+            5,
+            14.7,
+            10,
+            15.5
+          ],
+          "texture": "#d3i_sacola_branca"
+        },
+        "down": {
+          "uv": [
+            5,
+            14.7,
+            10,
+            15.5
+          ],
+          "texture": "#d3i_sacola_branca"
+        }
+      }
+    }
+  ]
+}

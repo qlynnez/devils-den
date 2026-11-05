@@ -88,6 +88,12 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			case PAINEL_DE_PALHETAS, PLACA_DE_PICTOGRAMA, MONITOR_DE_VOO -> Block.box(1, 4, 1, 15, 16, 15);
 			case CARRINHO_DE_BAGAGEM -> Block.box(3, 0, 0, 13, h, 16);
 			case BALCAO_DO_PORTAO -> Block.box(2, 0, 4, 14, h, 12);
+			// a 3I (05/11/2026): o relógio de ponto na parede, a sacola e a folha presas no que as segura (só o contorno: sem colisão); o
+			// guarda-sol só segura no mastro (a lona fica no alto)
+			case RELOGIO_DE_PONTO -> Block.box(1, 0.5, 12, 15.5, 15.5, 16);
+			case SACOLA_ENGANCHADA -> Block.box(4, 0, 12, 12, 12, 16);
+			case FOLHA_PRESA -> Block.box(4, 0, 14, 12, 10, 16);
+			case GUARDA_SOL -> Block.box(7, 0, 7, 9, h, 9);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}

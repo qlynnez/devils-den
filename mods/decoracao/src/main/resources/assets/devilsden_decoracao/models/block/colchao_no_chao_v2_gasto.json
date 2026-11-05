@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/colchao_no_chao_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/colchao_listrado_gasto",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado_gasto"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/tapete_sujo_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tapete_gasto",
+    "tapete": "devilsden_decoracao:block/tapete_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

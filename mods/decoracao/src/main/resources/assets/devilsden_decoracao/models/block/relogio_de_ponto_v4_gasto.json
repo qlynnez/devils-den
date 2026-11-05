@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/relogio_de_ponto_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_ponto_bege_gasto",
+    "d3i_ponto_bege": "devilsden_decoracao:block/d3i_ponto_bege_gasto",
+    "d3i_cartoes_metade": "devilsden_decoracao:block/d3i_cartoes_metade_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "mostrador_2": "devilsden_ruinas:block/relogio_2"
+  }
+}

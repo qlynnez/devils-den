@@ -1,0 +1,308 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vidro_verde",
+    "vidro_verde": "devilsden_decoracao:block/vidro_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        5.2,
+        0.3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            15.7,
+            5.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "south": {
+          "uv": [
+            4,
+            15.7,
+            5.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.7,
+            6,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.7,
+            6,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5.2,
+            6
+          ],
+          "texture": "#vidro_verde"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5.2,
+            6
+          ],
+          "texture": "#vidro_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.6,
+          0,
+          5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        7
+      ],
+      "to": [
+        10.2,
+        0.3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            15.7,
+            10.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "south": {
+          "uv": [
+            9,
+            15.7,
+            10.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "east": {
+          "uv": [
+            7,
+            15.7,
+            9,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "west": {
+          "uv": [
+            7,
+            15.7,
+            9,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "up": {
+          "uv": [
+            9,
+            7,
+            10.2,
+            9
+          ],
+          "texture": "#vidro_verde"
+        },
+        "down": {
+          "uv": [
+            9,
+            7,
+            10.2,
+            9
+          ],
+          "texture": "#vidro_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.6,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        11
+      ],
+      "to": [
+        7.2,
+        0.3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15.7,
+            7.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "south": {
+          "uv": [
+            6,
+            15.7,
+            7.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "east": {
+          "uv": [
+            11,
+            15.7,
+            13,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "west": {
+          "uv": [
+            11,
+            15.7,
+            13,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "up": {
+          "uv": [
+            6,
+            11,
+            7.2,
+            13
+          ],
+          "texture": "#vidro_verde"
+        },
+        "down": {
+          "uv": [
+            6,
+            11,
+            7.2,
+            13
+          ],
+          "texture": "#vidro_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        13.2,
+        0.3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            15.7,
+            13.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "south": {
+          "uv": [
+            12,
+            15.7,
+            13.2,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "east": {
+          "uv": [
+            12,
+            15.7,
+            14,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "west": {
+          "uv": [
+            12,
+            15.7,
+            14,
+            16.0
+          ],
+          "texture": "#vidro_verde"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            13.2,
+            14
+          ],
+          "texture": "#vidro_verde"
+        },
+        "down": {
+          "uv": [
+            12,
+            12,
+            13.2,
+            14
+          ],
+          "texture": "#vidro_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.6,
+          0,
+          13
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    }
+  ]
+}

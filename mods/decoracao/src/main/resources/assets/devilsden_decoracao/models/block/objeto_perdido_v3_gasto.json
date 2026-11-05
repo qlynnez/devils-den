@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/objeto_perdido_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_chinelo_verde_gasto",
+    "d3i_chinelo_verde": "devilsden_decoracao:block/d3i_chinelo_verde_gasto"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/copo_descartavel_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_copinho_gasto",
+    "d3i_copinho": "devilsden_decoracao:block/d3i_copinho_gasto"
+  }
+}

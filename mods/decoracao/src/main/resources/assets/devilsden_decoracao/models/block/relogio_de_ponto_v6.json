@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_ponto_bege",
+    "d3i_ponto_bege": "devilsden_decoracao:block/d3i_ponto_bege",
+    "d3i_cartoes_cheio": "devilsden_decoracao:block/d3i_cartoes_cheio",
+    "d3i_furos": "devilsden_decoracao:block/d3i_furos"
+  },
+  "elements": [
+    {
+      "from": [
+        10,
+        0.5,
+        15
+      ],
+      "to": [
+        15.5,
+        15.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_cartoes_cheio"
+        },
+        "south": {
+          "uv": [
+            10,
+            0.5,
+            15.5,
+            15.5
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "east": {
+          "uv": [
+            15,
+            0.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "west": {
+          "uv": [
+            15,
+            0.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "up": {
+          "uv": [
+            10,
+            15,
+            15.5,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "down": {
+          "uv": [
+            10,
+            15,
+            15.5,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        1.5,
+        15.9
+      ],
+      "to": [
+        9,
+        14.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_furos"
+        }
+      }
+    }
+  ]
+}

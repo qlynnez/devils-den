@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/casco_de_garrafa_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vidro_verde_gasto",
+    "vidro_verde": "devilsden_decoracao:block/vidro_verde_gasto",
+    "d3i_rotulo": "devilsden_decoracao:block/d3i_rotulo_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto"
+  }
+}

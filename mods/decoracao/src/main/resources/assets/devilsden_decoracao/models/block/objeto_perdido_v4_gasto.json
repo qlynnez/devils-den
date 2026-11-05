@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/objeto_perdido_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_sola_branca_gasto",
+    "d3i_sola_branca": "devilsden_decoracao:block/d3i_sola_branca_gasto",
+    "d3i_tenis_branco": "devilsden_decoracao:block/d3i_tenis_branco_gasto",
+    "d3i_tenis_azul": "devilsden_decoracao:block/d3i_tenis_azul_gasto",
+    "d3i_dentro_do_saco": "devilsden_decoracao:block/d3i_dentro_do_saco_gasto"
+  }
+}
