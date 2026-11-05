@@ -895,7 +895,9 @@ def _porta_pallet(g, caido=None, carga="caixas", inclinada=0):
         c.append(B((1.5, 0.5, 2), (14.5, 1.5, 14), "madeira_clara", rot=_giro_x(-22.5, 1, 14)))
     else:
         # o estrado caído de frente no chão, metade na célula da frente, e a carga em volta
-        c.append(B((1.5, 0, -7), (14.5, 1, 6), "madeira_clara", rot=_giro(-12, 8, -0.5)))
+        # o giro de 22,5 (o jogo só aceita 0, 22,5 e 45 graus: o de 12 virava o cubo roxo do modelo que falta); o estrado de 12 × 12 cabe
+        # na largura do bloco depois do giro
+        c.append(B((2, 0, -6.5), (14, 1, 5.5), "madeira_clara", rot=_giro(-22.5, 8, -0.5)))
         if carga == "caixas":
             c += [B((2, 1, -5), (7, 6, 0), "papelao", rot=_giro(22.5, 4.5, -2.5)), B((9, 0, -9), (14, 4, -4), "papelao", rot=_giro(-22.5, 11.5, -6.5)),
                   B((8, 1, 1), (12, 5, 5), "papelao")]
@@ -1187,7 +1189,7 @@ def _caixinha(g, cor, de_pe=True, pisada=False, x=7, z=7, ang=0):
 def variantes_da_embalagem(g):
     B = g.B
     return [lambda: _pizza_aberta(g, meio=True), lambda: _pizza_aberta(g),
-            lambda: _pizza(g, 3, 3, 9) + _pizza(g, 3.5, 3.2, 9, 1.5, 22.5) + _pizza(g, 3, 3.8, 9, 3, -12),
+            lambda: _pizza(g, 3, 3, 9) + _pizza(g, 3.5, 3.2, 9, 1.5, 22.5) + _pizza(g, 3, 3.8, 9, 3, -22.5),
             lambda: _marmita(g), lambda: _marmita(g, aberta=True), lambda: _marmita(g, partida=True),
             lambda: [B((6, 0, 6.5), (10, 5, 9.5), "d3i_papel_pardo"), B((6.2, 5, 7), (9.8, 5.6, 9), "d3i_papel_pardo")],
             lambda: [B((4.5, 0, 6), (11, 2, 10), "d3i_papel_pardo", rot=_giro(-22.5)), B((6, 2, 7), (9, 2.8, 9), "d3i_papel_pardo", rot=_giro(-22.5))],

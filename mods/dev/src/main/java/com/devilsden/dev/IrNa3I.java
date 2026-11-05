@@ -436,11 +436,24 @@ final class IrNa3I {
 			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
 		};
 		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		int altura = IntegerArgumentType.getInteger(ctx, "altura");
 		ServerLevel level = jogador.serverLevel();
 		double alvoY = a.ponto()[1] + 0.4;
-		double camX = a.ponto()[0] + para[0] * distancia;
-		double camZ = a.ponto()[2] + para[1] * distancia;
-		double camY = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		// a câmera não atravessa a parede nem o pilar (a 1ª rodada saiu atrás do pilar da usinagem e dentro do teto da entrada): anda do alvo
+		// para o lado da vista, subindo junto, e para antes do primeiro bloco que não é ar na altura do corpo ou do olho; no mínimo a 1,2
+		double t = vista.equals("cima") ? altura : distancia;
+		for (double q = 0.6; q <= t + 1e-9; q += 0.2) {
+			double x = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : q);
+			double z = a.ponto()[2] + para[1] * (vista.equals("cima") ? 0 : q);
+			double y = vista.equals("cima") ? alvoY + q : alvoY + altura * q / Math.max(1e-9, t);
+			if (q >= 1.2 && (cheio(level, x, y, z) || cheio(level, x, y + 1.0, z) || cheio(level, x, y + 1.62, z))) {
+				t = q - 0.2;
+				break;
+			}
+		}
+		double camX = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : t);
+		double camZ = a.ponto()[2] + para[1] * (vista.equals("cima") ? 0 : t);
+		double camY = vista.equals("cima") ? alvoY + t : alvoY + altura * Math.min(1, t / Math.max(1, distancia));
 		double horizontal = Math.hypot(a.ponto()[0] - camX, a.ponto()[2] - camZ);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
 		float yaw = vista.equals("cima") ? a.rumo() : (float) Math.toDegrees(Math.atan2(-(a.ponto()[0] - camX), a.ponto()[2] - camZ));
@@ -452,6 +465,11 @@ final class IrNa3I {
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
+	}
+
+	/** O bloco da posição (x, y, z) do mundo não é ar (o que tapa a câmera)? */
+	private static boolean cheio(ServerLevel level, double x, double y, double z) {
+		return !level.getBlockState(net.minecraft.core.BlockPos.containing(x, y, z)).isAir();
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {

@@ -1,0 +1,141 @@
+# A FRENTE 3I (05/11/2026): a 5ª rodada, O CONSERTO, num mundo NOVO (teste_d3_3i_e), a semente 20261003. A 1ª rodada mostrou o cubo roxo
+# e preto do modelo que falta no andar caído da porta-pallet (as variantes 1, 2, 4 e 5) e na pilha de pizzas (a 3 da embalagem: o giro de
+# 12 graus, que o jogo recusa; agora 22,5, e o GiroDosModelosTest confere todos), a câmera atrás do pilar e dentro do teto (agora ela para
+# antes do primeiro bloco cheio) e os galpões escuros (a visão noturna dentro). As origens nos lugares que O JOGO achou na 1ª rodada (o
+# saida_d3-3i_b.log): o distrito de (-2385, -8151), o de (19785, -17549) da usinagem, o de (4485, -31729) do posto, o de (2348, 8635) dos
+# EPIs, o de (32102, -10732) dos cartões, o de (1650, -40008) do dominó e o de (16571, -28452) do turno.
+mundo teste_d3_3i_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao3i vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a vitrine: a porta-pallet (4) e a embalagem (9)
+comando dd decoracao3i vitrine ver 4 0
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_porta_pallet_0_2
+comando dd decoracao3i vitrine ver 4 1
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_porta_pallet_3_5
+comando dd decoracao3i vitrine ver 4 2
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_porta_pallet_6_7
+comando dd decoracao3i vitrine ver 9 0
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_embalagem_0_2
+comando dd decoracao3i vitrine ver 9 1
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_embalagem_3_5
+comando dd decoracao3i vitrine ver 9 2
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_embalagem_6_8
+comando dd decoracao3i vitrine ver 9 3
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_embalagem_9_11
+comando dd decoracao3i vitrine ver 9 4
+sincronizar 2000
+esperar 50
+foto d3i_e_vitrine_embalagem_12_13
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ o distrito de (-2385, -8151): o andar caído, a esteira, a placa
+comando dd decoracao3i origem -2385 -8151
+comando dd decoracao3i ir andar_caido 0 frente 4 1
+sincronizar 40000
+esperar 500
+foto d3i_e_andar_caido
+comando dd decoracao3i ir andar_caido 1 diagonal 4 1
+sincronizar 12000
+esperar 160
+foto d3i_e_andar_caido_outro
+comando dd decoracao3i ir esteira 0 lado 4 2
+sincronizar 12000
+esperar 160
+foto d3i_e_esteira
+comando dd decoracao3i ir esteira_faltando 0 lado 3 1
+sincronizar 12000
+esperar 160
+foto d3i_e_esteira_faltando
+comando dd decoracao3i ir placa 0 frente 3 0
+sincronizar 12000
+esperar 160
+foto d3i_e_placa_por_dentro
+# ------------------------------------------------------------------------------------------ o distrito de (19785, -17549): a usinagem com a prensa e o posto, a prensa sem a correia
+comando dd decoracao3i origem 19785 -17549
+comando dd decoracao3i ir usinagem 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_e_usinagem_prensa
+comando dd decoracao3i ir usinagem 0 diagonal 4 1
+sincronizar 12000
+esperar 160
+foto d3i_e_usinagem_prensa_diagonal
+comando dd decoracao3i ir prensa_sem_correia 0 frente 3 1
+sincronizar 12000
+esperar 160
+foto d3i_e_prensa_sem_correia
+# ------------------------------------------------------------------------------------------ o distrito de (4485, -31729): o posto de solda
+comando dd decoracao3i origem 4485 -31729
+comando dd decoracao3i ir posto_de_solda 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_e_posto_de_solda
+comando dd decoracao3i ir posto_de_solda 0 diagonal 4 1
+sincronizar 12000
+esperar 160
+foto d3i_e_posto_de_solda_diagonal
+# ------------------------------------------------------------------------------------------ o distrito de (2348, 8635): os EPIs
+comando dd decoracao3i origem 2348 8635
+comando dd decoracao3i ir epis 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_e_epis
+comando dd decoracao3i ir epis 0 frente 2 1
+sincronizar 12000
+esperar 160
+foto d3i_e_epis_frente
+# ------------------------------------------------------------------------------------------ o distrito de (32102, -10732): os cartões e o relógio no chão
+comando dd decoracao3i origem 32102 -10732
+comando dd decoracao3i ir cartoes_no_chao 0 frente 2 1
+sincronizar 40000
+esperar 500
+foto d3i_e_cartoes_no_chao
+# ------------------------------------------------------------------------------------------ o distrito de (1650, -40008): o dominó e o galpão desabado
+comando dd decoracao3i origem 1650 -40008
+comando dd decoracao3i ir domino 0 frente 6 2
+sincronizar 40000
+esperar 500
+foto d3i_e_domino
+comando dd decoracao3i ir domino 0 diagonal 6 2
+sincronizar 12000
+esperar 160
+foto d3i_e_domino_diagonal
+comando dd decoracao3i ir galpao_desabado 0 frente 8 3
+sincronizar 12000
+esperar 160
+foto d3i_e_galpao_desabado
+# ------------------------------------------------------------------------------------------ o distrito de (16571, -28452): o turno interrompido
+comando dd decoracao3i origem 16571 -28452
+comando dd decoracao3i ir turno 0 frente 5 2
+sincronizar 40000
+esperar 500
+foto d3i_e_turno
+comando dd decoracao3i ir turno 0 lado 5 2
+sincronizar 12000
+esperar 160
+foto d3i_e_turno_lado
+comando effect clear @s minecraft:night_vision
+sair

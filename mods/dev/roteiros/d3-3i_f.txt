@@ -1,0 +1,200 @@
+# A FRENTE 3I (05/11/2026): a 6ª rodada, A RUA DE NOVO, num mundo NOVO (teste_d3_3i_f), a semente 20261003. A 3ª rodada (d3-3i_c) pôs a
+# câmera dentro da parede, atrás do ônibus e do pilar: agora a câmera do /dd decoracao3i para antes do primeiro bloco cheio entre ela e a
+# coisa, e cada coisa ganha a vista de cima (na rua, sem teto) e uma de perto, mais baixa. A origem fixa na metrópole das rodadas
+# (-2720, -4573), onde a busca do jogo achou cada coisa a até ~500 blocos.
+mundo teste_d3_3i_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+# ------------------------------------------------------------------------------------------ a metrópole das rodadas
+comando dd decoracao3i origem -2720 -4573
+comando dd decoracao3i ir mesas 0 cima 0 5
+sincronizar 40000
+esperar 500
+foto d3i_f_mesas_cima
+comando dd decoracao3i ir mesas 0 frente 4 2
+sincronizar 12000
+esperar 160
+foto d3i_f_mesas_frente
+comando dd decoracao3i ir mesas 0 tras 4 2
+sincronizar 12000
+esperar 160
+foto d3i_f_mesas_tras
+comando dd decoracao3i ir guarda_sol_na_mesa 0 cima 0 5
+sincronizar 40000
+esperar 500
+foto d3i_f_guarda_sol_na_mesa_cima
+comando dd decoracao3i ir guarda_sol_na_mesa 0 lado 4 2
+sincronizar 12000
+esperar 160
+foto d3i_f_guarda_sol_na_mesa_lado
+comando dd decoracao3i ir copo_lanchonete 0 lado 2 1
+sincronizar 40000
+esperar 500
+foto d3i_f_copo_lado
+comando dd decoracao3i ir copo_lanchonete 0 outro_lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_copo_outro_lado
+comando dd decoracao3i ir embalagem 0 cima 0 2
+sincronizar 40000
+esperar 500
+foto d3i_f_embalagem_cima
+comando dd decoracao3i ir embalagem 0 lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_embalagem_lado
+comando dd decoracao3i ir embalagem 0 outro_lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_embalagem_outro_lado
+comando dd decoracao3i ir copo_ponto 0 cima 0 3
+sincronizar 40000
+esperar 500
+foto d3i_f_foco_do_ponto_cima
+comando dd decoracao3i ir copo_ponto 0 lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_foco_do_ponto_lado
+comando dd decoracao3i ir copo_ponto 0 outro_lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_foco_do_ponto_outro_lado
+comando dd decoracao3i ir acumulado_abrigo 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_f_acumulado_no_abrigo_frente
+comando dd decoracao3i ir acumulado_abrigo 0 cima 0 3
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_no_abrigo_cima
+comando dd decoracao3i ir folha_vidro 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_folha_no_vidro_frente
+comando dd decoracao3i ir folha_vidro 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_folha_no_vidro_diagonal
+comando dd decoracao3i ir sacola_grade 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_sacola_na_grade_frente
+comando dd decoracao3i ir sacola_grade 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_sacola_na_grade_diagonal
+comando dd decoracao3i ir sacola_cheia 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_sacola_cheia_na_grade_frente
+comando dd decoracao3i ir sacola_cheia 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_sacola_cheia_na_grade_diagonal
+comando dd decoracao3i ir sacola_tronco 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_sacola_no_tronco_frente
+comando dd decoracao3i ir sacola_tronco 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_sacola_no_tronco_diagonal
+comando dd decoracao3i ir sacola_muro 0 frente 2 1
+sincronizar 40000
+esperar 500
+foto d3i_f_sacola_cheia_no_muro_frente
+comando dd decoracao3i ir sacola_muro 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_sacola_cheia_no_muro_diagonal
+comando dd decoracao3i ir folha_grade 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_folha_na_grade_frente
+comando dd decoracao3i ir folha_grade 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_folha_na_grade_diagonal
+comando dd decoracao3i ir folha_poste 0 frente 2 0
+sincronizar 40000
+esperar 500
+foto d3i_f_folha_no_poste_frente
+comando dd decoracao3i ir folha_poste 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_folha_no_poste_diagonal
+comando dd decoracao3i ir acumulado_fachada 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_f_acumulado_na_fachada_frente
+comando dd decoracao3i ir acumulado_fachada 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_na_fachada_diagonal
+comando dd decoracao3i ir acumulado_fachada 0 cima 0 4
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_na_fachada_cima
+comando dd decoracao3i ir acumulado_grade 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_f_acumulado_na_grade_frente
+comando dd decoracao3i ir acumulado_grade 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_na_grade_diagonal
+comando dd decoracao3i ir bota_fora 0 cima 0 7
+sincronizar 40000
+esperar 500
+foto d3i_f_bota_fora_cima
+comando dd decoracao3i ir bota_fora 0 frente 6 2
+sincronizar 12000
+esperar 160
+foto d3i_f_bota_fora_frente
+# ------------------------------------------------------------------------------------------ o metrô da metrópole (com a visão noturna)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao3i ir acumulado_escada 0 frente 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_no_pe_da_escada
+comando dd decoracao3i ir acumulado_escada 0 diagonal 3 1
+sincronizar 12000
+esperar 160
+foto d3i_f_acumulado_no_pe_da_escada_diagonal
+comando dd decoracao3i ir copo_metro 0 lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_copo_na_plataforma
+comando dd decoracao3i ir copo_metro 0 outro_lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_f_copo_na_plataforma_outro_lado
+comando effect clear @s minecraft:night_vision
+# ------------------------------------------------------------------------------------------ a vila de (-4577, -4869): a banca aberta e revirada
+comando dd decoracao3i origem -4577 -4869
+comando dd decoracao3i ir banca 0 cima 0 4
+sincronizar 40000
+esperar 500
+foto d3i_f_banca_cima
+comando dd decoracao3i ir banca 0 frente 4 1
+sincronizar 12000
+esperar 160
+foto d3i_f_banca_frente
+# ------------------------------------------------------------------------------------------ a vila de (-5235, -6559): o guarda-sol aberto
+comando dd decoracao3i origem -5235 -6559
+comando dd decoracao3i ir guarda_sol 0 cima 0 5
+sincronizar 40000
+esperar 500
+foto d3i_f_guarda_sol_cima
+comando dd decoracao3i ir guarda_sol 0 lado 4 1
+sincronizar 12000
+esperar 160
+foto d3i_f_guarda_sol_lado
+sair
