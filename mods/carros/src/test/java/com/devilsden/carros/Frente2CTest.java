@@ -199,7 +199,67 @@ class Frente2CTest {
 		assertTrue(camburoesNoBloqueio > 0 && camburoesNoBloqueio <= viaturasNoBloqueio * 0.45, "o camburão troca ~25% das viaturas dos bloqueios");
 		assertTrue(patios > 0 && patios <= delegacias * 0.4, "o pátio de apreensão é ocasional");
 		assertTrue(caminhoes > 0, "algum caminhão na baia");
+		// a resposta do dono (01/11/2026): o caminhão na baia em ~15 de 25 cenas (eram 5 de 25); a cena perto dos 40% de antes
+		assertTrue(caminhoes >= comCena * 0.45 && caminhoes <= comCena * 0.75, "o caminhão fora de 45 a 75% das cenas: " + caminhoes + " de " + comCena);
+		assertTrue(comCena >= comBaias * 0.3 && comCena <= comBaias * 0.55, "a cena fora de 30 a 55% dos quartéis com as baias: " + comCena + " de " + comBaias);
 		assertTrue(caixas + marquises > 0, "alguma ambulância da 2C");
+	}
+
+	/**
+	 * A RESPOSTA DO DONO NAS BAIAS (01/11/2026; o conserto de 05/11/2026): o LIMITE. Nos quartéis das metrópoles do mundo 11, a conta do quartel
+	 * na RegraDasRespostas de antes e com ela: o treino (o carro cortado, as pilhas, o teto, a porta) e os miúdos iguais; o caminhão de antes
+	 * fica, na mesma baia e igual; o que muda são só as baias (a cena que entra ou sai, o caminhão novo no lugar da mancha ou da vazia).
+	 */
+	@Test
+	void aRespostaDoDonoSoMudaAsBaias() {
+		Rodovias r = ComposicoesTest.mundo(11);
+		int quarteis = 0;
+		int iguais = 0;
+		int cenasAntes = 0;
+		int cenasHoje = 0;
+		int caminhoesAntes = 0;
+		int caminhoesHoje = 0;
+		int ganharam = 0;
+		int perderam = 0;
+		for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+			PlantaDaMetropole planta = r.plantaDaMetropole(m);
+			for (Predio p : planta.predios()) {
+				if (p.tipo() != Predio.Tipo.BOMBEIROS) {
+					continue;
+				}
+				quarteis++;
+				Volume v = r.volume(p, planta.explosoes());
+				Frota.Cidade cidade = NoPatioDaDelegacia.cidadeDa(planta, p.semente());
+				NoQuartel.Quartel antes = com.devilsden.ruinas.cidade.RegraDasRespostas.naRegraDeAntes(() -> NoQuartel.sortear(p, v, cidade));
+				NoQuartel.Quartel hoje = NoQuartel.sortear(p, v, cidade);
+				Set<Carro> nasBaiasAntes = new HashSet<>();
+				Set<Carro> nasBaiasHoje = new HashSet<>();
+				for (NoQuartel.Baia b : antes.baias()) {
+					if (b.veiculo() != null) {
+						nasBaiasAntes.add(b.veiculo());
+						assertTrue(hoje.baias().contains(b), "o caminhão de antes saiu da baia dele: " + b);
+					}
+				}
+				for (NoQuartel.Baia b : hoje.baias()) {
+					if (b.veiculo() != null) {
+						nasBaiasHoje.add(b.veiculo());
+					}
+				}
+				assertEquals(antes.veiculos().stream().filter(c -> !nasBaiasAntes.contains(c)).toList(),
+						hoje.veiculos().stream().filter(c -> !nasBaiasHoje.contains(c)).toList(), "o treino mudou com a resposta");
+				assertEquals(antes.miudos(), hoje.miudos(), "os miúdos do treino mudaram com a resposta");
+				cenasAntes += antes.baias().isEmpty() ? 0 : 1;
+				cenasHoje += hoje.baias().isEmpty() ? 0 : 1;
+				caminhoesAntes += nasBaiasAntes.size();
+				caminhoesHoje += nasBaiasHoje.size();
+				ganharam += antes.baias().isEmpty() && !hoje.baias().isEmpty() ? 1 : 0;
+				perderam += !antes.baias().isEmpty() && hoje.baias().isEmpty() ? 1 : 0;
+				iguais += antes.equals(hoje) ? 1 : 0;
+			}
+		}
+		System.out.printf("[medida] a resposta nas baias: %d quartéis (%d iguais); as cenas %d -> %d (%d entraram, %d saíram); os caminhões %d -> %d%n",
+				quarteis, iguais, cenasAntes, cenasHoje, ganharam, perderam, caminhoesAntes, caminhoesHoje);
+		assertTrue(caminhoesHoje > caminhoesAntes && iguais > 0, "a resposta não mudou as baias");
 	}
 
 	/** Cada veículo dentro do lote, no desenho do mundo (Vagas.cabe), sem dividir coluna com outro (as pilhas de pneus ficam debaixo do carro). */

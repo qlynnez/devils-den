@@ -1,6 +1,6 @@
 ---
 title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo
 ---
 
@@ -52,6 +52,15 @@ que caem no chunk; o ponto pode estar no vizinho). Os leitores: o `NaColeta.colu
 gancho mínimo da 3R); o `LixoNasRuas.foco` (a decoração) não faz o foco dela (o foco em volta é da 3I); o `IrNaColeta` e o medidor a contam
 como mais um ponto. Medido no `Frente3RTest`: em 18% dos esqueletos e 7% dos muros do mundo 11 (a tentativa em 55% e 18%; a de 3 × 2 cabe em
 ~40%), 198 na pista e 216 na calçada.
+
+⚑ **A resposta do dono (01/11/2026; o conserto de 05/11/2026): a caçamba sobe de 18% para ~20% dos esqueletos; o muro fica como está.** As
+novas numa 2ª PASSADA, depois de todas as de antes (o `planejar`): só os esqueletos do dado entre a tentativa de antes (0,55) e a de agora
+(`ENTULHO_NO_ESQUELETO_COM_A_RESPOSTA`, 0,62) tentam, no lado de quarteirão sem caçamba e nas células livres; as de antes, a do muro e os
+outros pontos ficam onde estavam. A chave é a `RegraDasRespostas` das Ruínas (a regra de antes do conserto, só para as provas). Medido no
+`Frente3RTest` (a faixa nova: de 19 a 22% dos esqueletos): 317 de 1.579 esqueletos (20,1%; antes 291), o muro 142 de 1.999 (um muro perto
+de uma caçamba nova; as do muro, iguais), 206 na pista e 234 na calçada. O limite (`aRespostaDoDonoSoAcrescentaCacambasNosEsqueletos`, nas 70
+primeiras cidades da amostra): 12 caçambas novas, cada uma na frente de um esqueleto; os 1.854 pontos de coleta de antes iguais; a rua da 3R
+(328 peças, fitas, anéis e pontos de táxi) igual.
 
 ### O lixo novo das calçadas (Decoração)
 - **Os montes de hoje** ficam nas **mesmas colunas** (o canal 0 do `LixoNasRuas`, 4%); muda só a divisão do canal 1 (`LixoNasRuas.sortear`):

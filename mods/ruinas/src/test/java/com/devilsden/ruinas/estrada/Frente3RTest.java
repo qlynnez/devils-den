@@ -27,6 +27,7 @@ import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PontosDeColeta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.RegraDa3R;
+import com.devilsden.ruinas.cidade.RegraDasRespostas;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -488,11 +489,135 @@ class Frente3RTest {
 		}
 		assertTrue(barricadas > 0, "nenhuma barricada");
 		assertTrue(barricadas / caminhadasNasVilas <= 0.5, "a barricada passa de λ 0,5 por caminhada");
-		assertTrue(comCacamba >= esqueletos * 0.15 && comCacamba <= esqueletos * 0.45, "a caçamba fora da faixa nos esqueletos");
+		// a resposta do dono (01/11/2026): a caçamba sobe de 18% (291 de 1.579 na amostra) para ~20% dos esqueletos; o muro fica como está (7%)
+		assertTrue(comCacamba >= esqueletos * 0.19 && comCacamba <= esqueletos * 0.22, "a caçamba fora de 19 a 22% dos esqueletos: " + comCacamba + " de "
+				+ esqueletos);
 		assertTrue(murosComCacamba >= muros * 0.03 && murosComCacamba <= muros * 0.2, "a caçamba fora da faixa nos muros");
 		for (int e = 0; e < 5; e++) {
 			assertTrue(estados.getOrDefault(e, 0) > 0, "nenhuma caçamba no estado " + e);
 		}
+	}
+
+	/**
+	 * A RESPOSTA DO DONO (01/11/2026; o conserto de 05/11/2026): a caçamba de entulho de 18% para ~20% dos esqueletos, o muro como está. O
+	 * LIMITE, nas 70 primeiras cidades da amostra (as 5 do hash, as vilas e as metrópoles): na RegraDasRespostas de antes, os pontos de coleta
+	 * de hoje; com ela, todos os pontos de antes iguais (a lixeira, a caçamba do comércio, a caçamba de entulho do esqueleto e a do muro) e só
+	 * entram caçambas de entulho, cada uma na frente de um esqueleto; a rua da 3R (as peças, as fitas, os anéis e os pontos de táxi) só muda a
+	 * até 4 blocos de uma caçamba nova (a 3R foge das células delas).
+	 */
+	@Test
+	void aRespostaDoDonoSoAcrescentaCacambasNosEsqueletos() {
+		Rodovias com = mundo();
+		Rodovias sem = RegraDasRespostas.naRegraDeAntes(HashDeAntes::comTudo);
+		int deAntes = 0;
+		int novas = 0;
+		int pecasIguais = 0;
+		int pecasMudaram = 0;
+		for (Povoado c : cidades.subList(0, Math.min(70, cidades.size()))) {
+			List<PontosDeColeta.Ponto> antes = RegraDasRespostas.naRegraDeAntes(() -> PontosDeColeta.plano(sem, c).pontos());
+			List<PontosDeColeta.Ponto> hoje = PontosDeColeta.plano(com, c).pontos();
+			Set<PontosDeColeta.Ponto> h = new HashSet<>(hoje);
+			for (PontosDeColeta.Ponto q : antes) {
+				assertTrue(h.contains(q), "um ponto de coleta de antes mudou com a resposta: " + q);
+				deAntes++;
+			}
+			Set<PontosDeColeta.Ponto> a = new HashSet<>(antes);
+			List<PontosDeColeta.Ponto> asNovas = new ArrayList<>();
+			for (PontosDeColeta.Ponto q : hoje) {
+				if (a.contains(q)) {
+					continue;
+				}
+				assertEquals(PontosDeColeta.Tipo.ENTULHO, q.tipo(), "um ponto novo que não é a caçamba de entulho: " + q);
+				boolean doEsqueleto = false;
+				for (Predio p : planta(com, c).predios()) {
+					doEsqueleto |= p.tipo() == Predio.Tipo.ESQUELETO && p.encosta(q.x(), q.z(), q.x(), q.z(), 6);
+				}
+				assertTrue(doEsqueleto, "a caçamba nova longe de um esqueleto: " + q);
+				asNovas.add(q);
+				novas++;
+			}
+			// a rua da 3R: o que muda fica em volta de uma caçamba nova
+			Rua3R.Cidade ra = RegraDasRespostas.naRegraDeAntes(() -> Rua3R.daCidade(sem, c));
+			Rua3R.Cidade rh = Rua3R.daCidade(com, c);
+			List<int[]> deAntesDaRua = new ArrayList<>();
+			List<int[]> deHojeDaRua = new ArrayList<>();
+			Set<String> chavesAntes = new HashSet<>();
+			Set<String> chavesHoje = new HashSet<>();
+			for (Rua3R.Peca p : ra.pecas()) {
+				chavesAntes.add("peca " + p);
+				deAntesDaRua.add(new int[] {p.x(), p.z()});
+			}
+			for (Rua3R.Peca p : rh.pecas()) {
+				chavesHoje.add("peca " + p);
+				deHojeDaRua.add(new int[] {p.x(), p.z()});
+			}
+			for (Rua3R.Fita f : ra.fitas()) {
+				chavesAntes.add("fita " + f);
+			}
+			for (Rua3R.Fita f : rh.fitas()) {
+				chavesHoje.add("fita " + f);
+			}
+			for (int[] k : ra.aneis()) {
+				chavesAntes.add("anel " + java.util.Arrays.toString(k));
+			}
+			for (int[] k : rh.aneis()) {
+				chavesHoje.add("anel " + java.util.Arrays.toString(k));
+			}
+			for (Rua3R.PontoDeTaxi p : ra.pontos()) {
+				chavesAntes.add("taxi " + p.tipo() + " " + p.x() + " " + p.z() + " " + p.rumo() + " " + p.vagas() + " " + p.guaritaX() + " " + p.guaritaZ() + " "
+						+ p.estadoDaGuarita());
+			}
+			for (Rua3R.PontoDeTaxi p : rh.pontos()) {
+				chavesHoje.add("taxi " + p.tipo() + " " + p.x() + " " + p.z() + " " + p.rumo() + " " + p.vagas() + " " + p.guaritaX() + " " + p.guaritaZ() + " "
+						+ p.estadoDaGuarita());
+			}
+			Set<String> sairam = new HashSet<>(chavesAntes);
+			sairam.removeAll(chavesHoje);
+			Set<String> entraram = new HashSet<>(chavesHoje);
+			entraram.removeAll(chavesAntes);
+			pecasIguais += chavesAntes.size() - sairam.size();
+			pecasMudaram += sairam.size() + entraram.size();
+			for (Rua3R.Peca p : ra.pecas()) {
+				if (sairam.contains("peca " + p)) {
+					assertTrue(pertoDeUma(asNovas, p.x(), p.z(), 4), "uma peça da 3R saiu longe das caçambas novas: " + p);
+				}
+			}
+			for (Rua3R.Peca p : rh.pecas()) {
+				if (entraram.contains("peca " + p)) {
+					assertTrue(pertoDeUma(asNovas, p.x(), p.z(), 4), "uma peça da 3R entrou longe das caçambas novas: " + p);
+				}
+			}
+			for (Rua3R.Fita f : ra.fitas()) {
+				if (sairam.contains("fita " + f)) {
+					assertTrue(pertoDeUma(asNovas, f.ax(), f.az(), 4) || pertoDeUma(asNovas, f.bx(), f.bz(), 4), "uma fita saiu longe das caçambas novas: " + f);
+				}
+			}
+			for (Rua3R.Fita f : rh.fitas()) {
+				if (entraram.contains("fita " + f)) {
+					assertTrue(pertoDeUma(asNovas, f.ax(), f.az(), 4) || pertoDeUma(asNovas, f.bx(), f.bz(), 4), "uma fita entrou longe das caçambas novas: " + f);
+				}
+			}
+			for (String k : sairam) {
+				assertFalse(k.startsWith("taxi ") || k.startsWith("anel "), "um ponto de táxi ou um anel mudou com a resposta: " + k);
+			}
+			for (String k : entraram) {
+				assertFalse(k.startsWith("taxi ") || k.startsWith("anel "), "um ponto de táxi ou um anel mudou com a resposta: " + k);
+			}
+		}
+		System.out.println("[3R] a resposta do dono: " + novas + " caçambas novas nos esqueletos; " + deAntes + " pontos de coleta de antes iguais; a rua da 3R: "
+				+ pecasIguais + " iguais, " + pecasMudaram + " mudaram (todas a até 4 blocos de uma caçamba nova)");
+		assertTrue(novas > 0, "nenhuma caçamba nova com a resposta");
+	}
+
+	private static boolean pertoDeUma(List<PontosDeColeta.Ponto> l, int x, int z, int d) {
+		for (PontosDeColeta.Ponto q : l) {
+			for (int[] k : PontosDeColeta.celulas(q)) {
+				if (Math.abs(k[0] - x) <= d && Math.abs(k[1] - z) <= d) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static List<Trecho> ruasPerto(Rodovias r, Povoado c, int x, int z) {

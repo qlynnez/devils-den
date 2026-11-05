@@ -1,0 +1,100 @@
+# O CONSERTO DAS RESPOSTAS DO DONO (05/11/2026): a 2ª rodada, num mundo NOVO (teste_d3_respostas_b), a semente 20261003. O que a 1ª não
+# pegou: na vitrine da 3C, o carro-forte do banco com a porta de trás aberta é o item 17 e o capotado o 18 (a 1ª pediu o 18 e o 19; a
+# vitrine tem 19 itens); na da 3O, o estourado e o inteiro lado a lado a ~10 blocos, de 3/4 (na 1ª, a fileira da seccionadora tapava); na da
+# 2A, o painel suspenso de lado a ~3,6 blocos (na 1ª, a câmera ficou a menos de 1 bloco). As nuvens: o run/options.txt sem nuvens.
+mundo teste_d3_respostas_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine da 3C: a porta aberta (17) e o capotado (18)
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 17 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto dresp_b_vitrine_porta_aberta
+comando dd veiculos3c vitrine ver 17 tras 6 1
+sincronizar 2000
+esperar 80
+foto dresp_b_vitrine_porta_aberta_por_dentro
+comando dd veiculos3c vitrine ver 18 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto dresp_b_vitrine_capotado
+comando dd veiculos3c vitrine ver 18 tras 6 1
+sincronizar 2000
+esperar 80
+foto dresp_b_vitrine_capotado_atras
+# ------------------------------------------------------------------------------------------ a vitrine da 3O: o estourado e o inteiro a ~10 blocos
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o vitrine
+sincronizar 2000
+esperar 120
+comando dd obras3o vitrine ver 12
+sincronizar 2000
+esperar 60
+comando tp @s ~-0.5 ~-0.8 ~-12 -37 3
+sincronizar 2000
+esperar 60
+foto dresp_b_vitrine_transformadores_10_blocos
+comando tp @s ~2.2 ~0 ~2.9 -37 4
+sincronizar 1000
+esperar 40
+foto dresp_b_vitrine_transformadores_6_blocos
+# ------------------------------------------------------------------------------------------ a vitrine da 2A: o painel suspenso de lado
+comando dd ir -1200 -4300 14 0 0
+sincronizar 6000
+esperar 300
+comando dd publicos2a vitrine
+sincronizar 2000
+esperar 120
+comando dd publicos2a vitrine ver 13 1
+sincronizar 2000
+esperar 60
+comando tp @s ~2 ~0.78 ~2 56 0
+sincronizar 1000
+esperar 40
+foto dresp_b_vitrine_painel_suspenso_de_lado
+# ------------------------------------------------------------------------------------------ o transformador inteiro no poste a ~10 blocos (na 1ª,
+# o "transformador" achou o saqueado: o inteiro é o "transformador_no_poste")
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd obras3o origem -2720 -4573
+comando dd obras3o ir transformador_no_poste 0 lado 10 2
+sincronizar 6000
+esperar 300
+foto dresp_b_transformador_inteiro_10_blocos
+comando dd obras3o ir transformador_estourado 0 lado 10 2
+sincronizar 6000
+esperar 300
+foto dresp_b_transformador_estourado_10_blocos
+# ------------------------------------------------------------------------------------------ o caminhão na baia de frente e de 3/4 (na 1ª, a câmera
+# da diagonal ficou no teto)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos2c ir caminhao_na_baia 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir caminhao_na_baia 0 frente 7 1
+sincronizar 3000
+esperar 120
+foto dresp_b_caminhao_na_baia_de_frente
+comando dd veiculos2c ir caminhao_na_baia 0 diagonal 5 1
+sincronizar 3000
+esperar 120
+foto dresp_b_caminhao_na_baia_3_4
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
