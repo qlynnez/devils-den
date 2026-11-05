@@ -463,10 +463,11 @@ public enum Mobilia {
 	// os miúdos (o jogador passa por cima): os EPIs, o casco, o copo, a embalagem, o guarda-chuva e o objeto perdido; a sacola enganchada e a
 	// folha presa encostam no que as segura (sem colisão); o relógio de ponto é de parede (o CIMA); o guarda-sol tem a lona no bloco de cima
 	// (a colisão é só a do mastro: BlocoMovel); o papel, o plástico fino, o pano e o lixo pedem o machado
-	private static final Set<Mobilia> SEM_COLISAO_3I = Set.of(SACOLA_ENGANCHADA, FOLHA_PRESA);
+	private static final Set<Mobilia> SEM_COLISAO_3I = Set.of(SACOLA_ENGANCHADA, FOLHA_PRESA, EPIS_LARGADOS, CASCO_DE_GARRAFA, COPO_DESCARTAVEL,
+			EMBALAGEM_DE_COMIDA, GUARDA_CHUVA, OBJETO_PERDIDO);
 	private static final Set<Mobilia> NA_PAREDE_3I = Set.of(RELOGIO_DE_PONTO);
-	private static final Set<Mobilia> MIUDOS_3I = Set.of(EPIS_LARGADOS, CASCO_DE_GARRAFA, COPO_DESCARTAVEL, EMBALAGEM_DE_COMIDA, GUARDA_CHUVA,
-			OBJETO_PERDIDO);
+	/** Os MIÚDOS do monte (o sorteio do LixoNasRuas): nenhum da 3I (os dela vão pelos focos e pelas bases; os montes de hoje ficam como estão). */
+	private static final Set<Mobilia> MIUDOS_3I = Set.of();
 	private static final Set<Mobilia> PEDEM_O_DE_CIMA_3I = Set.of(GUARDA_SOL);
 	/** A esteira com a bombona passa um pouco do bloco (17 px). */
 	private static final Set<Mobilia> PASSAM_DO_BLOCO_3I = Set.of(ESTEIRA_DE_ROLETES);
@@ -501,7 +502,7 @@ public enum Mobilia {
 	 * grade; 2 a pequena; 3 e 4 no poste; 5 na parede), o tapete 2 (o de hoje, o enrolado).
 	 */
 	private static final Map<Mobilia, Integer> VARIANTES_3I = Map.ofEntries(Map.entry(PRENSA_EXCENTRICA, 8), Map.entry(POSTO_DE_SOLDA, 13),
-			Map.entry(ESTEIRA_DE_ROLETES, 10), Map.entry(RELOGIO_DE_PONTO, 12), Map.entry(PRATELEIRA_PORTA_PALLET, 10), Map.entry(EPIS_LARGADOS, 13),
+			Map.entry(ESTEIRA_DE_ROLETES, 10), Map.entry(RELOGIO_DE_PONTO, 12), Map.entry(PRATELEIRA_PORTA_PALLET, 8), Map.entry(EPIS_LARGADOS, 13),
 			Map.entry(SACO_DE_LIXO_RASGADO, 12), Map.entry(CASCO_DE_GARRAFA, 12), Map.entry(COPO_DESCARTAVEL, 14), Map.entry(EMBALAGEM_DE_COMIDA, 14),
 			Map.entry(SACOLA_ENGANCHADA, 12), Map.entry(LIXO_ACUMULADO, 16), Map.entry(GUARDA_CHUVA, 8), Map.entry(OBJETO_PERDIDO, 11),
 			Map.entry(GUARDA_SOL, 13), Map.entry(FOLHA_PRESA, 6), Map.entry(TAPETE_SUJO, 2));

@@ -1,0 +1,61 @@
+# A FRENTE 3I (05/11/2026): a 4ª rodada, AS LONGES (o guarda-sol caído e o perdido no metrô, o colchão em pé, os móveis da barricada, a
+# sacola na concertina do presídio, o abrigo no metrô), num mundo NOVO (teste_d3_3i_d), a semente 20261003; a ORIGEM em cada lugar que o
+# Decoracao3INasBuscasTest achou a partir da metrópole das rodadas (de 10.000 a 18.400 dela). Dentro do metrô, a câmera na plataforma ou no
+# mezanino.
+mundo teste_d3_3i_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+# ------------------------------------------------------------------------------------------ a metrópole de (7124, 4425): o guarda-sol caído atravessado, o perdido no metrô
+comando dd decoracao3i origem 7124 4425
+comando dd decoracao3i ir guarda_sol_caido 0 diagonal 4 2
+sincronizar 40000
+esperar 500
+foto d3i_guarda_sol_caido
+comando dd decoracao3i ir perdido_metro 0 cima 0 2
+sincronizar 40000
+esperar 500
+foto d3i_perdido_na_plataforma
+# ------------------------------------------------------------------------------------------ a metrópole de (10326, -7978): o colchão em pé do bota-fora
+comando dd decoracao3i origem 10326 -7978
+comando dd decoracao3i ir colchao_em_pe 0 diagonal 4 1
+sincronizar 40000
+esperar 500
+foto d3i_colchao_em_pe
+comando dd decoracao3i ir colchao_em_pe 0 frente 4 1
+sincronizar 12000
+esperar 160
+foto d3i_colchao_em_pe_frente
+# ------------------------------------------------------------------------------------------ a vila de (-11005, 1651): os móveis da barricada
+comando dd decoracao3i origem -11005 1651
+comando dd decoracao3i ir barricada_moveis 0 diagonal 6 3
+sincronizar 40000
+esperar 500
+foto d3i_barricada_moveis
+# ------------------------------------------------------------------------------------------ o presídio perto de (-2917, 13700): a sacola na concertina
+comando dd decoracao3i origem -2917 13700
+comando dd decoracao3i ir sacola_concertina 0 frente 4 0
+sincronizar 40000
+esperar 500
+foto d3i_sacola_na_concertina
+comando dd decoracao3i ir sacola_concertina 0 diagonal 6 1
+sincronizar 12000
+esperar 160
+foto d3i_sacola_na_concertina_longe
+# ------------------------------------------------------------------------------------------ a metrópole do abrigo no metrô (-19429, 3026)
+comando dd decoracao3i origem -19429 3026
+comando dd decoracao3i ir abrigo_metro 0 diagonal 5 1
+sincronizar 40000
+esperar 500
+foto d3i_abrigo_no_metro
+comando dd decoracao3i ir abrigo_metro 0 lado 6 1
+sincronizar 12000
+esperar 160
+foto d3i_abrigo_no_metro_lado
+sair

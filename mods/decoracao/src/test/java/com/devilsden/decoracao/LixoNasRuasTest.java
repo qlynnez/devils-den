@@ -121,6 +121,12 @@ class LixoNasRuasTest {
 	private static Rodovias rodovias;
 	private static List<Povoado> cidades;
 
+	/** As 7 cidades do mundo de teste 11 (5 vilas e 2 metrópoles; a 3I, 05/11/2026, mede a rua nelas). */
+	static synchronized List<Povoado> cidades() {
+		mundo();
+		return cidades;
+	}
+
 	/** O mundo de teste 11 no chão de ondas (o das sondas da decoração: a decoração não vê o relevo das Ruínas) e as 7 cidades. */
 	static synchronized Rodovias mundo() {
 		if (rodovias == null) {

@@ -277,6 +277,13 @@ public final class LixoNasRuas {
 		}
 	}
 
+	/** O lixo novo de uma rua SEM o cache (as provas: a regra de antes da 3I refaz a conta; o plano guardado é o da regra de agora). */
+	static List<Lixo> focosDaRuaSemCache(Rodovias rodovias, Trecho t) {
+		Cache cache = rodovias.sitioDaVariacao(Cache.class, r -> new Cache());
+		Cidade c = cidade(rodovias, cache, t);
+		return c == null ? List.of() : List.copyOf(new PlanoDaRua(rodovias, t, c).planejar());
+	}
+
 	/** A cidade (vila ou metrópole) dona da rua, com as entradas, as peças e os pontos; null se a rua não é de nenhuma. */
 	private static Cidade cidade(Rodovias rodovias, Cache cache, Trecho t) {
 		for (Povoado no : rodovias.povoados().nosPerto(t.a().x(), t.a().z(), 1)) {
@@ -828,7 +835,8 @@ public final class LixoNasRuas {
 			temRua |= t.rua();
 		}
 		if (!temRua) {
-			return false;
+			// a 3I: os ganchos longe da rua (o miolo do parque, o presídio fora da cidade); nada na regra de antes
+			return Rua3I.semRua(level, x0, z0, rodovias);
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;

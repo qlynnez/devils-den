@@ -29,14 +29,19 @@ import net.minecraft.world.level.block.state.BlockState;
  * as garrafas; arrumado (a última noite) ou revirado às pressas. Os empréstimos das Ruínas (o catre, a caixa militar, os galões, a mesa
  * dobrável) como eles são. A chave é a RegraDa3I.
  */
-final class Metro3I {
+public final class Metro3I {
 	static final long SAL = 0x3E70_DEC0_3000_3103L;
 	static final double COPO_NA_PLATAFORMA = 0.005;
 	static final double PERDIDO_NO_METRO = 0.0015;
 	static final double EMBALAGEM_NO_MEZANINO = 0.003;
-	static final double ACUMULADO_NA_ESCADA = 0.40;
+	static final double ACUMULADO_NA_ESCADA = 0.50;
 	/** A chance do abrigo por metrópole com metrô (a ficha: em 20% delas, uma estação só). */
 	static final double ABRIGO = 0.20;
+	/**
+	 * O sorteio do abrigo entre os metrôs que têm a estação dele (a rasa de bloco inteiro ou a funda sem a baldeação): os só de rasa de
+	 * meia-laje (~1 em 5, medido) não têm onde pôr os colchões; ABRIGO / 0,8 dá o ABRIGO de todos.
+	 */
+	static final double ABRIGO_ENTRE_OS_QUE_TEM = ABRIGO / 0.8;
 	/** Quantas estações da ponta da plataforma o abrigo ocupa (as células de s). */
 	static final int COMPRIMENTO_DO_ABRIGO = 9;
 	private static final int METROS = 64;
@@ -45,7 +50,7 @@ final class Metro3I {
 	}
 
 	/** Um item da 3I no metrô: o móvel (ou o empréstimo das Ruínas, com a forma), no y do bloco dele (um acima do piso). */
-	record Peca(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, int variante, String emprestado, int forma) {
+	public record Peca(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, int variante, String emprestado, int forma) {
 	}
 
 	static double dado(long semente, int x, int z, int canal) {
@@ -65,7 +70,7 @@ final class Metro3I {
 	 * Os itens da 3I no metrô do retângulo (a conta pura, pela base 10): os miúdos novos nas células de chão de bloco inteiro que a 1F deixou
 	 * vazias, o lixo acumulado no pé das escadas e as peças do abrigo que caem no retângulo.
 	 */
-	static List<Peca> doMetro(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
+	public static List<Peca> doMetro(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
 		List<Peca> saida = new ArrayList<>();
 		long s = metro.semente();
 		Set<Long> da1F = new HashSet<>();
@@ -116,7 +121,7 @@ final class Metro3I {
 	 * O LIXO ACUMULADO NO PÉ DA ESCADA (RU 9; a base 10): em ACUMULADO_NA_ESCADA dos acessos abertos (sem o entulho), no patamar de baixo, a
 	 * célula da beira (a coluna 3) colada na parede do lado do acesso, de costas para ela; a areia que desceu (a variante 1: a areia, o baixo).
 	 */
-	static List<Peca> peDaEscada(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
+	public static List<Peca> peDaEscada(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
 		List<Peca> saida = new ArrayList<>();
 		for (PlantaDoMetro.Acesso a : metro.acessos()) {
 			if (a.x1() < x0 - 2 || a.x0() > x1 + 2 || a.z1() < z0 - 2 || a.z0() > z1 + 2 || a.entulhado()
@@ -150,7 +155,7 @@ final class Metro3I {
 	}
 
 	/** O ABRIGO do metrô (a cena rara), feito uma vez e guardado: vazio na maioria dos metrôs. */
-	static List<Peca> abrigo(PlantaDoMetro metro) {
+	public static List<Peca> abrigo(PlantaDoMetro metro) {
 		synchronized (ABRIGOS) {
 			List<Peca> l = ABRIGOS.get(metro.semente());
 			if (l != null) {
@@ -164,23 +169,32 @@ final class Metro3I {
 		}
 	}
 
-	/** A estação do abrigo (o índice em metro.estacoes()), ou -1: ABRIGO dos metrôs, uma estação de plataforma rasa de bloco inteiro. */
+	/**
+	 * A estação do abrigo (o índice em metro.estacoes()), ou -1: ABRIGO dos metrôs, uma estação só: a rasa de plataforma de bloco inteiro (na
+	 * ponta da plataforma) ou a funda sem a baldeação (no mezanino, sempre de bloco inteiro: a lista, "na ponta da plataforma; no mezanino").
+	 */
 	static int estacaoDoAbrigo(PlantaDoMetro metro) {
 		long s = metro.semente();
-		if (dado(s, 0, 0, 20) >= ABRIGO || metro.estacoes().isEmpty()) {
+		if (metro.estacoes().isEmpty() || dado(s, 0, 0, 20) >= ABRIGO_ENTRE_OS_QUE_TEM) {
 			return -1;
 		}
 		int ini = (int) (dado(s, 0, 0, 21) * metro.estacoes().size());
 		for (int q = 0; q < metro.estacoes().size(); q++) {
 			int k = (ini + q) % metro.estacoes().size();
-			PlantaDoMetro.Estacao e = metro.estacoes().get(k);
-			double p = e.plataforma();
-			boolean inteira = p - Math.floor(p) < 0.5 - 1e-9;
-			if (inteira && metro.linhas().get(e.linha()).classe() != PlantaDoMetro.Classe.FUNDA && e.pontaCaida() == 0) {
+			if (serveAoAbrigo(metro, k)) {
 				return k;
 			}
 		}
 		return -1;
+	}
+
+	/** A estação k serve ao abrigo: sem a ponta caída, a rasa de plataforma de bloco inteiro ou a funda sem a baldeação (o mezanino)? */
+	static boolean serveAoAbrigo(PlantaDoMetro metro, int k) {
+		PlantaDoMetro.Estacao e = metro.estacoes().get(k);
+		double p = e.plataforma();
+		boolean inteira = p - Math.floor(p) < 0.5 - 1e-9;
+		boolean funda = metro.linhas().get(e.linha()).classe() == PlantaDoMetro.Classe.FUNDA;
+		return e.pontaCaida() == 0 && (funda ? !e.baldeacao() : inteira);
 	}
 
 	/**
@@ -198,14 +212,18 @@ final class Metro3I {
 		long s = metro.semente();
 		PlantaDoMetro.Estacao e = metro.estacoes().get(k);
 		PlantaDoMetro.Linha li = metro.linhas().get(e.linha());
+		boolean mezanino = li.classe() == PlantaDoMetro.Classe.FUNDA;
+		PlantaDoMetro.Chao qual = mezanino ? PlantaDoMetro.Chao.MEZANINO : PlantaDoMetro.Chao.PLATAFORMA;
 		int sinal = dado(s, 1, 1, 22) < 0.5 ? 1 : -1;
 		int ponta = dado(s, 1, 1, 23) < 0.5 ? 1 : -1;
 		boolean revirado = dado(s, 1, 1, 24) < 0.4;
+		// a ponta: as estações mais longe do meio (a plataforma até a caixa da estação; o mezanino até a parede dele, a 15)
+		int fim = mezanino ? 14 : PlantaDoMetro.MEIA_CAIXA - 2;
 		int cx = li.x(e.s(), 0);
 		int cz = li.z(e.s(), 0);
 		Map<Long, ChaoDoMetro> chao = new LinkedHashMap<>();
 		for (ChaoDoMetro c : metro.chaoEm(cx - 40, cz - 40, cx + 40, cz + 40)) {
-			if (c.estacao() == k && c.chao() == PlantaDoMetro.Chao.PLATAFORMA && !metro.naLaje(c)) {
+			if (c.estacao() == k && c.chao() == qual && !metro.naLaje(c)) {
 				chao.put(chave(c.x(), c.z()), c);
 			}
 		}
@@ -214,7 +232,7 @@ final class Metro3I {
 		// a parede é a do lado 'sinal' (a coluna 8): o rumo de quem está de costas para ela, olhando os trilhos
 		int rumoDeCostas = Rua3I.rumo(li.x(e.s(), 0) - li.x(e.s(), 8 * sinal), li.z(e.s(), 0) - li.z(e.s(), 8 * sinal));
 		for (int d = 0; d < COMPRIMENTO_DO_ABRIGO; d++) {
-			int st = e.s() + ponta * (PlantaDoMetro.MEIA_CAIXA - 2 - d);
+			int st = e.s() + ponta * (fim - d);
 			for (int a = 7; a >= 4; a--) {
 				int x = li.x(st, a * sinal);
 				int z = li.z(st, a * sinal);

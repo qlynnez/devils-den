@@ -50,19 +50,22 @@ import net.minecraft.world.level.block.state.BlockState;
  * Os móveis voltam no quadro LOCAL da obra (como o InterioresDaIndustria.local); os de parede, numa lista à parte (daParede), porque o
  * Mobiliar.industria só põe os do chão. No mundo, o retoque (construir) põe as variantes e os de parede e faz o turno.
  */
-final class Industria3I {
+public final class Industria3I {
 	/** O sal da 3I na indústria (o sorteio próprio do pós-passe, à parte do das receitas). */
 	static final long SAL = 0x31DE_C0D3_0000_3101L;
 	static final double PRENSA = 0.35;
 	static final double POSTO = 0.40;
 	static final double CARRINHO = 0.30;
 	static final double ESTEIRA = 0.50;
-	static final double EPIS = 0.30;
-	static final double ANDAR_CAIDO = 0.12;
+	static final double EPIS = 0.35;
+	static final double ANDAR_CAIDO = 0.16;
 	static final double DOMINO = 0.04;
 	static final double RELOGIO = 0.60;
-	/** A chance do turno interrompido por distrito (~1 em 8: a ficha IN 26). */
-	static final double TURNO = 0.125;
+	/**
+	 * A chance do turno interrompido por distrito (a ficha IN 26: ~1 em 8 distritos): só o distrito com um galpão de planta de pé (a
+	 * metalúrgica, a química, os silos, no estado 0,45 ou mais) o tem, ~3 em 4 deles (medido, 05/11/2026); o sorteio a 0,18 dá ~1 em 8.
+	 */
+	static final double TURNO = 0.18;
 	static final double PLACA_NA_PORTA = 0.5;
 	static final double PLACA_NO_QUADRO = 0.3;
 
@@ -70,9 +73,9 @@ final class Industria3I {
 	}
 
 	/** Um de parede da 3I na indústria, no quadro LOCAL da obra: o y do ar de cima do piso (o bloco do CIMA é o de cima dele, y + 1). */
-	record NaParede(int x, int y, int z, int rumo, Mobilia mobilia, int variante, Mobilia.Estado estado, int pictograma, int estadoDaPlaca) {
+	public record NaParede(int x, int y, int z, int rumo, Mobilia mobilia, int variante, Mobilia.Estado estado, int pictograma, int estadoDaPlaca) {
 		/** É a placa de segurança da 3O (o bloco das Ruínas)? */
-		boolean placa() {
+		public boolean placa() {
 			return this.mobilia == null;
 		}
 	}
@@ -97,6 +100,8 @@ final class Industria3I {
 		}
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ SAL));
 		boolean turnoAqui = turno && estado >= 0.45;
+		// os EPIs do turno vão no fim (a conta sem o turno é o começo da conta com ele: só o estado e a variante trocam no lugar)
+		List<Interiores.Movel> doTurno = new ArrayList<>();
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
 			Ambiente a = amb[k];
@@ -154,8 +159,9 @@ final class Industria3I {
 					domino(arr, novo);
 				}
 			}
+			boolean[] novoDoTurno = new boolean[c.reservada.length];
 			if (turnoAqui && de != DeQue.ARMAZEM) {
-				turno(arr, novo, de);
+				turno(arr, novoDoTurno, de, new SplittableRandom(Povoados.mistura(semente ^ SAL ^ 0x7E2A1L ^ (long) k << 20)));
 			}
 			// as trocas no lugar (os de antes) e os novos, na ordem das células
 			for (int i : c.celulas) {
@@ -164,13 +170,16 @@ final class Industria3I {
 				}
 				Interiores.Movel m = new Interiores.Movel(i % c.largura, c.y, i / c.largura, arr.ocupa[i], arr.rumo[i], arr.estado[i], false,
 						arr.variante[i]);
-				if (novo[i]) {
+				if (novoDoTurno[i]) {
+					doTurno.add(m);
+				} else if (novo[i]) {
 					saida.add(m);
 				} else if (indice[i] >= 0 && !m.equals(antes.get(indice[i]))) {
 					saida.set(indice[i], m);
 				}
 			}
 		}
+		saida.addAll(doTurno);
 		return saida;
 	}
 
@@ -375,6 +384,22 @@ final class Industria3I {
 				tirar(a, novo, postas);
 				continue;
 			}
+			// a CURVA de 90 graus no fim (40% das linhas sem a ponta): o último trecho vira a curva, e a linha segue de través de 2 a 4
+			if (!ponta && a.r.nextDouble() < 0.4) {
+				int[] ult = linha.get(postas.size() - 1);
+				int perp = eixo == 0 ? (a.r.nextBoolean() ? 0 : 2) : (a.r.nextBoolean() ? 1 : 3);
+				int iu = ult[1] * a.w + ult[0];
+				a.variante[iu] = 4;
+				a.rumo[iu] = rumoDaCurva(eixo == 0 ? 3 : 0, perp);
+				for (int q = 1, mais = 2 + a.r.nextInt(3); q <= mais; q++) {
+					int x = ult[0] + q * Comodos.DX[perp];
+					int z = ult[1] + q * Comodos.DZ[perp];
+					if (!vaga(a, x, z) || a.c.paredes[z * a.w + x] != 0
+							|| !por(a, novo, x, z, Mobilia.ESTEIRA_DE_ROLETES, (perp & 1) == 0 ? 1 : 0, gastoOuInteiro(a), cargaDaEsteira(de, a.r.nextDouble(), false))) {
+						break;
+					}
+				}
+			}
 			if (a.r.nextDouble() < 0.15) {
 				int[] c = linha.get(a.r.nextInt(postas.size()));
 				int lado = eixo == 0 ? (a.r.nextBoolean() ? 0 : 2) : (a.r.nextBoolean() ? 1 : 3);
@@ -385,26 +410,50 @@ final class Industria3I {
 		return false;
 	}
 
+	/**
+	 * O rumo da CURVA da esteira que liga os rumos 'de' e 'para' (o desenho, de frente para o norte, liga o oeste e o sul: a do rumo r liga
+	 * (r + 3) e (r + 2)).
+	 */
+	static int rumoDaCurva(int de, int para) {
+		for (int r = 0; r < 4; r++) {
+			int a = (r + 3) & 3;
+			int b = (r + 2) & 3;
+			if (a == de && b == para || a == para && b == de) {
+				return r;
+			}
+		}
+		return 0;
+	}
+
 	/** A variante dos EPIs: as botinas 12%, o capacete emborcado nas 5 cores 35%, as luvas 10%, o abafador 13%, as combinações 25%, o gasto 5%. */
 	static int varianteDoEpi(double u) {
 		return u < 0.12 ? 0 : u < 0.47 ? 1 + (int) ((u - 0.12) / 0.07) : u < 0.57 ? 6 : u < 0.64 ? 7 : u < 0.70 ? 8 : u < 0.78 ? 9 : u < 0.87 ? 10
 				: u < 0.95 ? 11 : 12;
 	}
 
-	/** Os EPIs LARGADOS numa célula livre ao lado de uma bancada ou de uma máquina (a variante dada, ou sorteada com -1). */
+	/**
+	 * Os EPIs LARGADOS numa célula livre ao lado de uma bancada, de uma máquina, do armário ou da porta-pallet (a variante dada, ou sorteada
+	 * com -1); as que encostam neles, na ordem sorteada.
+	 */
 	static boolean epi(Interiores.Arranjo a, boolean[] novo, int variante) {
-		int[] celulas = a.c.celulas;
-		for (int t = 0; t < 16; t++) {
-			int i = celulas[a.r.nextInt(celulas.length)];
+		List<int[]> perto = new ArrayList<>();
+		for (int i : a.c.celulas) {
 			Mobilia m = a.ocupa[i];
 			if (m != Mobilia.BANCADA_DE_FERRAMENTAS && m != Mobilia.TORNO_MECANICO && m != Mobilia.PRENSA_EXCENTRICA && m != Mobilia.POSTO_DE_SOLDA
-					&& m != Mobilia.ARMARIO_DE_ACO) {
+					&& m != Mobilia.ARMARIO_DE_ACO && m != Mobilia.PRATELEIRA_PORTA_PALLET && m != Mobilia.TAMBOR) {
 				continue;
 			}
-			int k = a.r.nextInt(4);
-			int x = i % a.w + Comodos.DX[k];
-			int z = i / a.w + Comodos.DZ[k];
-			if (por(a, novo, x, z, Mobilia.EPIS_LARGADOS, a.r.nextInt(4), a.r.nextDouble() < 0.6 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO,
+			for (int k = 0; k < 4; k++) {
+				int x = i % a.w + Comodos.DX[k];
+				int z = i / a.w + Comodos.DZ[k];
+				if (vaga(a, x, z)) {
+					perto.add(new int[] {x, z});
+				}
+			}
+		}
+		for (int t = 0; t < 8 && !perto.isEmpty(); t++) {
+			int[] c = perto.get(a.r.nextInt(perto.size()));
+			if (por(a, novo, c[0], c[1], Mobilia.EPIS_LARGADOS, a.r.nextInt(4), a.r.nextDouble() < 0.6 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO,
 					variante >= 0 ? variante : varianteDoEpi(a.r.nextDouble()))) {
 				return true;
 			}
@@ -450,9 +499,11 @@ final class Industria3I {
 	}
 
 	/**
-	 * O DOMINÓ: a primeira fileira de 3 ou mais prateleiras porta-pallet de pé (o mesmo rumo, ponta com ponta) ganha de 3 a 6 inclinadas no
-	 * mesmo sentido (a primeira torta, 22,5 graus; as do meio a 45, apoiadas na seguinte; a última de pé) e o tapete de 2 a 4 caixas e
-	 * engradados no corredor da frente delas. Sem a empilhadeira (o corte: a 3C não publicou o contrato).
+	 * O DOMINÓ: a primeira fileira de 3 ou mais prateleiras porta-pallet de pé (o mesmo rumo, ponta com ponta) cai em cadeia: de 3 a 6 no
+	 * mesmo sentido, cada tombada (22,5 graus, de pé na beira de baixo do lado para onde cai, o pé escorregado) com o canto de cima apoiado
+	 * na seguinte, a última de pé (a que segurou); o pé da primeira escorrega para a célula de trás dela, que tem de estar livre no cômodo
+	 * (senão, o outro sentido; senão, a fileira seguinte). E o tapete de 2 a 4 caixas e engradados no corredor da frente delas. Sem a
+	 * empilhadeira (o corte: a 3C não publicou o contrato).
 	 */
 	static boolean domino(Interiores.Arranjo a, boolean[] novo) {
 		for (int i : a.c.celulas) {
@@ -480,19 +531,33 @@ final class Industria3I {
 				continue;
 			}
 			int quantas = Math.min(fila.size(), 3 + a.r.nextInt(4));
-			boolean paraOLado = a.r.nextBoolean();
-			// inclinam no sentido 'para': a de trás (a primeira tombada) torta, as do meio a 45, a última de pé
-			int para = paraOLado ? lado : (lado + 2) & 3;
-			List<Integer> elas = paraOLado ? fila.subList(0, quantas) : fila.subList(fila.size() - quantas, fila.size());
-			if (!paraOLado) {
-				elas = new ArrayList<>(elas);
-				java.util.Collections.reverse(elas);
+			boolean primeiro = a.r.nextBoolean();
+			List<Integer> elas = null;
+			int para = -1;
+			for (int t = 0; t < 2 && elas == null; t++) {
+				boolean paraOLado = primeiro ^ t == 1;
+				// tombam no sentido 'para', a partir da ponta da fileira de onde ele vem; a de trás da primeira, livre
+				List<Integer> estas = new ArrayList<>(paraOLado ? fila.subList(0, quantas) : fila.subList(fila.size() - quantas, fila.size()));
+				if (!paraOLado) {
+					java.util.Collections.reverse(estas);
+				}
+				int sentido = paraOLado ? lado : (lado + 2) & 3;
+				int c0 = estas.get(0);
+				if (vaga(a, c0 % a.w - Comodos.DX[sentido], c0 / a.w - Comodos.DZ[sentido])) {
+					elas = estas;
+					para = sentido;
+				}
+			}
+			if (elas == null) {
+				continue;
 			}
 			boolean leste = para == ((rumo + 1) & 3);
 			for (int q = 0; q < elas.size() - 1; q++) {
-				a.variante[elas.get(q)] = q == 0 ? (leste ? 6 : 8) : (leste ? 7 : 9);
+				a.variante[elas.get(q)] = leste ? 6 : 7;
 			}
 			a.variante[elas.get(elas.size() - 1)] = 0;
+			int c0 = elas.get(0);
+			reservar(a, c0 % a.w - Comodos.DX[para], c0 / a.w - Comodos.DZ[para]);
 			// o tapete no corredor da frente
 			int postas = 0;
 			for (int q = 0; q < elas.size() - 1 && postas < 4; q++) {
@@ -514,7 +579,7 @@ final class Industria3I {
 	 * torno; a chapa debaixo do martelo da prensa; a carga em todo trecho da esteira; a cortina de pé e a máquina com os cabos; nenhuma
 	 * prateleira caída; os EPIs ao lado de metade das bancadas.
 	 */
-	static void turno(Interiores.Arranjo a, boolean[] novo, DeQue de) {
+	static void turno(Interiores.Arranjo a, boolean[] novo, DeQue de, SplittableRandom r) {
 		List<Integer> bancadas = new ArrayList<>();
 		for (int i : a.c.celulas) {
 			Mobilia m = a.ocupa[i];
@@ -528,8 +593,8 @@ final class Industria3I {
 				case TORNO_MECANICO -> a.variante[i] = 4;
 				case PRENSA_EXCENTRICA -> a.variante[i] = a.variante[i] == 5 || a.variante[i] == 6 ? 6 : 4;
 				case ESTEIRA_DE_ROLETES -> {
-					if (a.variante[i] != 5 && a.variante[i] != 9) {
-						a.variante[i] = cargaDaEsteira(de, a.r.nextDouble(), true);
+					if (a.variante[i] != 5 && a.variante[i] != 9 && a.variante[i] != 4) {
+						a.variante[i] = cargaDaEsteira(de, r.nextDouble(), true);
 					}
 				}
 				case POSTO_DE_SOLDA -> {
@@ -543,13 +608,13 @@ final class Industria3I {
 			}
 		}
 		for (int b : bancadas) {
-			if (a.r.nextDouble() >= 0.5) {
+			if (r.nextDouble() >= 0.5) {
 				continue;
 			}
 			for (int k = 0; k < 4; k++) {
 				int x = b % a.w + Comodos.DX[k];
 				int z = b / a.w + Comodos.DZ[k];
-				if (por(a, novo, x, z, Mobilia.EPIS_LARGADOS, a.r.nextInt(4), Mobilia.Estado.INTEIRO, a.r.nextBoolean() ? 10 : 1 + a.r.nextInt(5))) {
+				if (por(a, novo, x, z, Mobilia.EPIS_LARGADOS, r.nextInt(4), Mobilia.Estado.INTEIRO, r.nextBoolean() ? 10 : 1 + r.nextInt(5))) {
 					break;
 				}
 			}
@@ -743,7 +808,7 @@ final class Industria3I {
 	// ================================================================================================ o turno do distrito
 
 	/** O lote do turno interrompido no distrito (o índice em p.lotes(), um galpão de planta), ou -1 (~1 em 8 distritos). */
-	static int loteDoTurno(PlantaDaIndustria p) {
+	public static int loteDoTurno(PlantaDaIndustria p) {
 		PlantaDaIndustria.Colocada e = p.entrada();
 		long s = Povoados.mistura(((long) e.x0() << 32) ^ (e.z0() & 0xFFFFFFFFL) ^ SAL ^ 0x7E2A0L);
 		SplittableRandom r = new SplittableRandom(s);
@@ -852,7 +917,7 @@ final class Industria3I {
 	}
 
 	/** Os de parede de uma obra colocada, no quadro do MUNDO (girados pela colocada). */
-	static List<NaParede> daParedeNoMundo(PlantaDaIndustria.Colocada c, DeQue de, double estado) {
+	public static List<NaParede> daParedeNoMundo(PlantaDaIndustria.Colocada c, DeQue de, double estado) {
 		long semente = Povoados.mistura(((long) c.x0() << 32) ^ (c.z0() & 0xFFFFFFFFL) ^ (long) c.y0() * 0x9E3779B97F4A7C15L);
 		List<NaParede> saida = new ArrayList<>();
 		for (NaParede w : InterioresDaIndustria.daParede(c.obra(), de, semente, estado)) {

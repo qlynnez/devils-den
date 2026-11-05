@@ -848,11 +848,30 @@ def variantes_do_relogio_de_ponto(g):
             lambda: _relogio_no_chao(g, 6, "cinza")]
 
 
+def _deslocar(g, caixas, dx):
+    """As caixas 'dx' px para o lado (x), com a UV de antes (a de cada face fica a do lugar de onde saíram: a textura não espreme na beira)."""
+    novas = []
+    for c in caixas:
+        a, b = c["de"], c["ate"]
+        uvs = dict(c.get("uvs") or {})
+        for f in ("north", "south", "east", "west", "up", "down"):
+            uvs.setdefault(f, g.uv(f, [a[0], a[1] - c.get("uvdy", 0), a[2]], [b[0], b[1] - c.get("uvdy", 0), b[2]]))
+        rot = dict(c["rot"], origin=[c["rot"]["origin"][0] + dx, c["rot"]["origin"][1], c["rot"]["origin"][2]]) if c["rot"] else None
+        novas.append({**c, "de": [a[0] + dx, a[1], a[2]], "ate": [b[0] + dx, b[1], b[2]], "rot": rot, "uvs": uvs})
+    return novas
+
+
+# o dominó: a prateleira inclinada 22,5 graus sobre a beira de baixo do lado para onde cai, com o pé escorregado o bastante para o canto de
+# cima encostar na beira do bloco (onde está a seguinte): 26 px de montante × sen 22,5°
+TOPO_NA_SEGUINTE = 26 * 0.38268343236508984
+
+
 def _porta_pallet(g, caido=None, carga="caixas", inclinada=0):
     """A PRATELEIRA PORTA-PALLET de hoje (os montantes laranja, as longarinas azuis, os dois estrados) e o ANDAR CAÍDO (IN 21, a variante): a
     longarina da frente do andar solta de um lado e pendurada (presa no montante do oeste) ou caída inteira no chão, o estrado escorregado e
-    caído de frente no chão (na célula da frente: o corredor) com as caixas, os sacos de ráfia ou vazio; o DOMINÓ: a prateleira inclinada
-    para um lado (22,5 graus, a primeira torta; 45, apoiada na seguinte)."""
+    caído de frente no chão (na célula da frente: o corredor) com as caixas, os sacos de ráfia ou vazio; o DOMINÓ ('inclinada' 1 para o
+    leste, -1 para o oeste): a prateleira tombada de lado 22,5 graus, de pé só na beira de baixo do lado para onde cai, o pé escorregado e o
+    canto de cima apoiado na seguinte (na beira do bloco); a de trás, do mesmo jeito, apoiada nela."""
     B = g.B
     c = []
     for x in (0, 14.5):
@@ -883,16 +902,20 @@ def _porta_pallet(g, caido=None, carga="caixas", inclinada=0):
         elif carga == "sacos":
             c += [B((2, 1, -6), (8, 4, -1), "d3i_rafia", rot=_giro(22.5, 5, -3.5)), B((8.5, 0, -8), (14.5, 3, -3), "d3i_rafia"),
                   B((7, 1, 0), (13, 4, 4.5), "d3i_rafia", rot=_giro(-22.5, 10, 2.25))]
-    if inclinada:
-        c = _rodar(c, _giro_z(inclinada, 0 if inclinada < 0 else 16, 0))
+    if inclinada > 0:
+        # para o leste: o giro negativo em z (o topo vai para +x) sobre a beira de baixo do leste; o pé escorrega para o oeste
+        c = _deslocar(g, _rodar(c, _giro_z(-22.5, 16, 0)), -TOPO_NA_SEGUINTE)
+    elif inclinada < 0:
+        c = _deslocar(g, _rodar(c, _giro_z(22.5, 0, 0)), TOPO_NA_SEGUINTE)
     return c
 
 
 def variantes_da_porta_pallet(g):
+    """As variantes 1 a 7 (a 0 é a de hoje): o andar caído (1 o de baixo com as caixas, 2 o de cima, 3 a longarina caída inteira, 4 o de
+    baixo com os sacos, 5 o de cima vazio) e o dominó (6 tombada para o leste, 7 para o oeste)."""
     return [lambda: _porta_pallet(g, "baixo"), lambda: _porta_pallet(g, "cima"), lambda: _porta_pallet(g, "inteira"),
             lambda: _porta_pallet(g, "baixo", "sacos"), lambda: _porta_pallet(g, "cima", None),
-            lambda: _porta_pallet(g, inclinada=-22.5), lambda: _porta_pallet(g, inclinada=-45), lambda: _porta_pallet(g, inclinada=22.5),
-            lambda: _porta_pallet(g, inclinada=45)]
+            lambda: _porta_pallet(g, inclinada=1), lambda: _porta_pallet(g, inclinada=-1)]
 
 
 BOTINA = {"sola": "borracha", "couro": "d3i_couro_botina", "bico": "d3i_bico_de_aco", "dentro": "d3i_dentro_do_saco"}
@@ -1232,22 +1255,27 @@ def variantes_da_sacola(g):
 CHAOS_DO_ACUMULADO = ("areia", "po", "terra", "cinza")
 
 
-def _acumulado(g, chao, canto=False, alto=True):
+def _acumulado(g, chao, canto=False, alto=True, grade=False):
     """O LIXO ACUMULADO pelo vento (RU 9): a rampa de lixo misturado com o chão do bioma, alta junto da parede (as costas, z = 16) e fina para
     fora, em degraus de 2 px (como a neve que o vento encosta); NO CANTO, o quarto de cone das duas paredes (a de trás e a do leste); o alto
-    (10 px) e o baixo (4 px); meio enterrados, o gargalo de uma garrafa, a ponta de um jornal e uma latinha."""
+    (10 px) e o baixo (4 px); meio enterrados, o gargalo de uma garrafa, a ponta de um jornal e uma latinha. NA GRADE (o alambrado, a grade,
+    o portão de aço, a concertina, o vidro do abrigo: o plano a 7 px do bloco de trás), o baixo encostado no plano (z = NA_GRADE): o lixo
+    passa a beira do bloco e para no painel, sem o vão de 7 px."""
     B = g.B
     mat = "d3i_acumulado_" + chao
-    alturas = (10, 8, 6, 4, 2.4, 1.2) if alto else (4, 3, 2, 1)
+    alturas = (10, 8, 6, 4, 2.4, 1.2) if alto else (4, 3, 2, 1.2, 0.6)
+    fundo = NA_GRADE if grade else 16.0
     c = []
     for k, h in enumerate(alturas):
         if canto:
             w = 3 + 2 * k
             c.append(B((16 - w, 0, 16 - w), (16, h, 16), mat))
         else:
-            z0 = 14 - 2 * k
+            z0 = fundo - 2 - 2 * k
             x0 = 0.5 * (k % 2) + (1 if k >= 4 else 0)
             c.append(B((x0, 0, z0), (16 - x0 * 0.5, h, z0 + 2), mat))
+    if grade:
+        return c + [B((7, 2, fundo - 3.5), (9.5, 2.7, fundo - 2), "lata_vermelha"), B((2, 1.2, fundo - 7.5), (4.5, 1.6, fundo - 6), "jornal")]
     if alto:
         c += [B((5, 5, 11.5), (6.5, 9, 13), "vidro_marrom"), B((10, 3.6, 10.2), (12.5, 4.4, 11.8), "lata_vermelha"),
               B((2, 2, 8.6), (5, 2.6, 10.6), "jornal")]
@@ -1260,10 +1288,12 @@ def _acumulado(g, chao, canto=False, alto=True):
 
 
 def variantes_do_acumulado(g):
+    """As 16 variantes: por chão (a areia queimada, o pó, a terra, a cinza: 4 × o chão), a forma: 0 o alto na parede, 1 o baixo na parede,
+    2 o alto no canto, 3 o baixo na grade (encostado no painel a 7 px do bloco de trás)."""
     v = []
     for chao in CHAOS_DO_ACUMULADO:
-        for (canto, alto) in ((False, True), (False, False), (True, True), (True, False)):
-            v.append(lambda chao=chao, canto=canto, alto=alto: _acumulado(g, chao, canto, alto))
+        for (canto, alto, grade) in ((False, True, False), (False, False, False), (True, True, False), (False, False, True)):
+            v.append(lambda chao=chao, canto=canto, alto=alto, grade=grade: _acumulado(g, chao, canto, alto, grade))
     return v[1:]
 
 
@@ -1424,6 +1454,11 @@ def variantes_da_folha(g):
 # ======================================================================================================== o que o gerador lê
 
 
+# o colchão em pé (a cena bota-fora, o abrigo no metrô): inclinado 22,5 graus sobre a beira de baixo de trás, longe da parede o bastante para
+# o canto de cima de trás encostar nela (z = 16): 15,5 px de altura × sen 22,5°
+COLCHAO_NA_PAREDE = 15.5 * 0.38268343236508984
+
+
 def moveis(g):
     """Os móveis da família (o lab/gera_decoracao.py se passa em 'g'): o nome, o desenho, se tomba e a ferramenta."""
     desenhos = {
@@ -1470,7 +1505,8 @@ def variantes(g):
         # o colchão no chão da 1D ganha o EM PÉ (a lista §4: a forma em pé é do colchão; a cena bota-fora e o abrigo no metrô): encostado na
         # parede de trás (z = 16), inclinado, até 24 px (o bloco de cima livre)
         "colchao_no_chao": list(g.VARIANTES["colchao_no_chao"]) + [
-            lambda: [B((1, 0, 11.5), (15, 15.5, 14.5), "colchao_listrado", rot=_giro_x(22.5, 0, 14.5))]],
+            lambda: [B((1, 0, 16 - COLCHAO_NA_PAREDE - 3), (15, 15.5, 16 - COLCHAO_NA_PAREDE), "colchao_listrado",
+                       rot=_giro_x(22.5, 0, 16 - COLCHAO_NA_PAREDE))]],
         # o tapete de hoje ganha o ENROLADO (o rolo de 3 x 3 x 14 px, amarrado: a cena bota-fora)
         "tapete_sujo": [lambda: [B((1, 0, 6.5), (15, 3, 9.5), "tapete"), B((1.2, 0.4, 6), (14.8, 2.6, 10), "tapete"),
                                  B((4, 0, 6.3), (4.6, 3.2, 9.7), "ferro_escuro"), B((11, 0, 6.3), (11.6, 3.2, 9.7), "ferro_escuro")]],

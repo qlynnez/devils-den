@@ -25,10 +25,10 @@
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_v7"
     },
     "estado=inteiro,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet"
     },
     "estado=inteiro,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet"
     },
     "estado=inteiro,facing=north,variante=10": {
       "model": "devilsden_decoracao:block/prateleira_porta_pallet"
@@ -81,11 +81,11 @@
       "y": 90
     },
     "estado=inteiro,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=10": {
@@ -145,11 +145,11 @@
       "y": 180
     },
     "estado=inteiro,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=10": {
@@ -209,11 +209,11 @@
       "y": 270
     },
     "estado=inteiro,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=10": {
@@ -265,10 +265,10 @@
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_v7_gasto"
     },
     "estado=gasto,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=gasto,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=gasto,facing=north,variante=10": {
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
@@ -321,11 +321,11 @@
       "y": 90
     },
     "estado=gasto,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=10": {
@@ -385,11 +385,11 @@
       "y": 180
     },
     "estado=gasto,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=10": {
@@ -449,11 +449,11 @@
       "y": 270
     },
     "estado=gasto,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=10": {
@@ -505,10 +505,10 @@
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_v7_gasto"
     },
     "estado=tombado,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=tombado,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=tombado,facing=north,variante=10": {
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
@@ -561,11 +561,11 @@
       "y": 90
     },
     "estado=tombado,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=10": {
@@ -625,11 +625,11 @@
       "y": 180
     },
     "estado=tombado,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=10": {
@@ -689,11 +689,11 @@
       "y": 270
     },
     "estado=tombado,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=10": {
@@ -745,10 +745,10 @@
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_v7"
     },
     "estado=aberto,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet"
     },
     "estado=aberto,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet"
     },
     "estado=aberto,facing=north,variante=10": {
       "model": "devilsden_decoracao:block/prateleira_porta_pallet"
@@ -801,11 +801,11 @@
       "y": 90
     },
     "estado=aberto,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 90
     },
     "estado=aberto,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 90
     },
     "estado=aberto,facing=east,variante=10": {
@@ -865,11 +865,11 @@
       "y": 180
     },
     "estado=aberto,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 180
     },
     "estado=aberto,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 180
     },
     "estado=aberto,facing=south,variante=10": {
@@ -929,11 +929,11 @@
       "y": 270
     },
     "estado=aberto,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 270
     },
     "estado=aberto,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet",
       "y": 270
     },
     "estado=aberto,facing=west,variante=10": {
@@ -985,10 +985,10 @@
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_v7_gasto"
     },
     "estado=quebrado,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=quebrado,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto"
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
     },
     "estado=quebrado,facing=north,variante=10": {
       "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto"
@@ -1041,11 +1041,11 @@
       "y": 90
     },
     "estado=quebrado,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=10": {
@@ -1105,11 +1105,11 @@
       "y": 180
     },
     "estado=quebrado,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=10": {
@@ -1169,11 +1169,11 @@
       "y": 270
     },
     "estado=quebrado,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v8_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_porta_pallet_v9_gasto",
+      "model": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=10": {

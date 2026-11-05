@@ -58,7 +58,7 @@ public final class Rua3I {
 	static final long SAL = 0x3A1A_DEC0_3000_3102L;
 	static final double SACO_RASGADO = 0.30;
 	static final double MESAS = 0.25;
-	static final double GUARDA_SOL = 0.35;
+	static final double GUARDA_SOL = 0.50;
 	static final double CASCO_NO_BAR = 0.30;
 	static final double COPO_NA_LANCHONETE = 0.30;
 	static final double EMBALAGEM_NO_COMERCIO = 0.20;
@@ -69,7 +69,15 @@ public final class Rua3I {
 	static final double FOLHA_NA_GRADE = 0.025;
 	static final double ACUMULADO_NA_GRADE = 0.04;
 	static final double SACOLA_NO_TRONCO = 0.05;
-	static final double CHEIA_NO_PORTAO = 0.04;
+	static final double CHEIA_NA_GRADE = 0.10;
+	static final double SACOLA_NA_CONCERTINA = 0.03;
+	/**
+	 * Os prédios com cerca e árvore em que o vento prende lixo (o lugar: raro fica raro, nem toda cerca; dentro dele, cada face pelo sorteio
+	 * dela): a cerca do estacionamento e da escola, o parque, o presídio.
+	 */
+	static final double GANCHOS_DO_PREDIO = 0.5;
+	/** Até onde a busca dos ganchos sobe (a concertina do alto da muralha e do alambrado do presídio). */
+	static final int ALTO_DOS_GANCHOS = 8;
 	static final double CHEIA_NO_MURO = 0.03;
 	static final double FOCO_DO_PONTO_METROPOLE = 0.40;
 	static final double FOCO_DO_PONTO_VILA = 0.20;
@@ -95,7 +103,9 @@ public final class Rua3I {
 		/** No tronco morto de trás (o bloco inteiro), em qualquer altura. */
 		TRONCO,
 		/** No poste de luz de trás (o cano de 6 a 10 px), no chão. */
-		POSTE
+		POSTE,
+		/** Na concertina de trás (o rolo de farpa do alto da muralha e do alambrado: o painel de 7 a 9 px), pendurado em qualquer altura. */
+		CONCERTINA
 	}
 
 	/** Um item da rua da 3I no mundo: a coluna, o y do bloco dele, o móvel, o rumo, o estado, a variante e o apoio. */
@@ -106,10 +116,15 @@ public final class Rua3I {
 	 * Uma célula da CALÇADA DA FRENTE (a base 3): a coluna, o topo da calçada pela conta (com meio: a meia-laje), o rumo para a rua, a coluna
 	 * a partir do lote (0 a encostada nele), a posição ao longo da fachada (de 0, o canto), se é a do meio-fio (o caminho: nada que feche).
 	 */
-	public record Frente(int x, int z, double topo, int rumo, int coluna, int ao, boolean meioFio) {
+	public record Frente(int x, int z, double topo, int rumo, int coluna, int ao, boolean meioFio, int distancia) {
 		/** O topo é de bloco inteiro (fora da meia-laje)? */
 		public boolean inteira() {
 			return Math.abs(this.topo - Math.rint(this.topo)) < 1e-6;
+		}
+
+		/** A célula encosta no lote (a calçada começa na beira dele: a parede ou o muro do lote fica atrás dela)? */
+		public boolean colada() {
+			return this.distancia == 0;
 		}
 	}
 
@@ -204,12 +219,12 @@ public final class Rua3I {
 					coluna.add(null);
 					continue;
 				}
-				coluna.add(new Frente(x, z, Mobiliar.topo(rodovias, l, x, z), normal, coluna.size(), a, false));
+				coluna.add(new Frente(x, z, Mobiliar.topo(rodovias, l, x, z), normal, coluna.size(), a, false, k));
 			}
 			for (int k = 0; k < coluna.size(); k++) {
 				Frente f = coluna.get(k);
 				if (f != null) {
-					saida.add(pista && k == coluna.size() - 1 ? new Frente(f.x(), f.z(), f.topo(), f.rumo(), f.coluna(), f.ao(), true) : f);
+					saida.add(pista && k == coluna.size() - 1 ? new Frente(f.x(), f.z(), f.topo(), f.rumo(), f.coluna(), f.ao(), true, f.distancia()) : f);
 				}
 			}
 		}
@@ -225,30 +240,34 @@ public final class Rua3I {
 
 	/**
 	 * Os GANCHOS do prédio (a base 4; publicada): para cada peça de cerca do Volume no y 1 (a base: o alambrado, a grade, o portão de aço, a
-	 * concertina) e cada tronco morto (no y 2 e 3: o alto), as células de AR vizinhas dentro do Volume (com o chão embaixo, na base) e as de
-	 * fora do lote (a coluna do mundo; o chão o Mobiliar confere), no quadro do MUNDO; o rumo da célula para fora da cerca; contra o vento se
-	 * a célula está do lado de onde o vento vem (o lixo que ele empurra fica preso nessa face).
+	 * concertina), cada tronco morto (no y 2 e 3: o alto) e a concertina do alto (do presídio: o rolo de farpa em cima da muralha e do
+	 * alambrado, até ALTO_DOS_GANCHOS), as células vazias vizinhas (o AR e o NADA do Volume: o vão entre as árvores do parque) dentro do Volume
+	 * (na base, com o chão firme embaixo) e as de fora do lote (a coluna do mundo; o chão, a conta da calçada e da beira), no quadro do MUNDO;
+	 * o rumo da célula para fora da cerca; contra o vento se a célula está do lado de onde o vento vem (o lixo que ele empurra fica preso
+	 * nessa face). O do tronco e o da concertina do alto ficam pendurados (noChao falso).
 	 */
 	public static List<Gancho> ganchos(Predio p, Volume v, int vento) {
 		List<Gancho> saida = new ArrayList<>();
 		int contra = vento < 0 ? -1 : (vento + 2) & 3;
 		for (int x = 0; x < v.largura; x++) {
 			for (int z = 0; z < v.profundidade; z++) {
-				for (int y = 1; y <= 3 && y < v.altura; y++) {
+				for (int y = 1; y <= ALTO_DOS_GANCHOS && y < v.altura; y++) {
 					Peca q = v.em(x, y, z);
-					boolean tronco = q == Peca.TRONCO && y >= 2;
-					if (!(painel(q) && y == 1) && !tronco) {
+					boolean tronco = q == Peca.TRONCO && y >= 2 && y <= 3;
+					boolean base = painel(q) && y == 1;
+					boolean concertina = q == Peca.CONCERTINA && y > 1;
+					if (!base && !tronco && !concertina) {
 						continue;
 					}
 					for (int d = 0; d < 4; d++) {
 						int nx = x + Comodos.DX[d];
 						int nz = z + Comodos.DZ[d];
 						boolean dentro = v.dentro(nx, y, nz);
-						if (dentro && v.em(nx, y, nz) != Peca.AR) {
+						if (dentro && v.em(nx, y, nz) != Peca.AR && v.em(nx, y, nz) != Peca.NADA) {
 							continue;
 						}
-						boolean noChao = !dentro || v.dentro(nx, y - 1, nz) && v.em(nx, y - 1, nz) != Peca.AR;
-						if (!tronco && !noChao) {
+						boolean noChao = base && (!dentro || v.dentro(nx, y - 1, nz) && v.em(nx, y - 1, nz).solida());
+						if (base && !noChao) {
 							continue;
 						}
 						saida.add(new Gancho(p.x0() + nx, p.piso() + y, p.z0() + nz, d, q, d == contra, noChao));
@@ -272,7 +291,7 @@ public final class Rua3I {
 	}
 
 	/** A cara do térreo da LOJA (a mesma conta do Interiores.ambientes: a semente do prédio com o sal das caras); o ambiente de base nos outros. */
-	static Ambiente cara(Predio p) {
+	public static Ambiente cara(Predio p) {
 		if (p.tipo() != Predio.Tipo.LOJA) {
 			return Ambiente.doTipo(p.tipo());
 		}
@@ -280,7 +299,7 @@ public final class Rua3I {
 	}
 
 	/** Os itens da rua da 3I que o prédio põe (a calçada da frente e os ganchos), feitos uma vez e guardados. */
-	static List<Item> doPredio(Rodovias rodovias, Planta planta, Predio p) {
+	public static List<Item> doPredio(Rodovias rodovias, Planta planta, Predio p) {
 		Cache cache = rodovias.sitioDaVariacao(Cache.class, r -> new Cache());
 		synchronized (cache) {
 			List<Item> l = cache.predios.get(p.semente());
@@ -299,10 +318,12 @@ public final class Rua3I {
 	static List<Item> itensDoPredio(Rodovias rodovias, Planta planta, Predio p) {
 		List<Item> saida = new ArrayList<>();
 		Povoado cidade = cidadeEm(rodovias, (p.x0() + p.x1()) / 2, (p.z0() + p.z1()) / 2);
-		if (cidade == null) {
+		boolean presidio = p.tipo() == Predio.Tipo.PRESIDIO;
+		if (cidade == null && !presidio) {
 			return saida;
 		}
-		int vento = vento(cidade.semente());
+		// o vento da cidade; o presídio fora dela (o sítio inteiro: a concertina), o vento do próprio sítio
+		int vento = vento(cidade != null ? cidade.semente() : p.semente());
 		List<Trecho> vias = new ArrayList<>();
 		for (Trecho t : rodovias.trechosPerto(p.x0() - 12, p.z0() - 12, p.x1() + 12, p.z1() + 12)) {
 			if (!t.ferrovia()) {
@@ -328,16 +349,16 @@ public final class Rua3I {
 				miudosNaPorta(frente, s, 5, Mobilia.EMBALAGEM_DE_COMIDA, usadas, saida);
 			}
 			if ((p.tipo() == Predio.Tipo.CASA || p.tipo() == Predio.Tipo.SOBRADO) && dado(s, 1, 6) < BOTA_FORA) {
-				botaFora(frente, s, usadas, saida);
+				botaFora(rodovias, planta, vias, p, v, frente, s, usadas, saida);
 			}
 			if ((p.tipo() == Predio.Tipo.CASA || p.tipo() == Predio.Tipo.SOBRADO) && dado(s, 1, 7) < CHEIA_NO_MURO) {
-				cheiaNoMuro(frente, s, usadas, saida);
+				cheiaNoMuro(rodovias, planta, vias, p, v, frente, s, usadas, saida);
 			}
-			acumuladoNaFachada(p, v, frente, vento, s, usadas, saida);
+			acumuladoNaFachada(rodovias, planta, vias, p, v, frente, vento, s, usadas, saida);
 		}
-		if (v != null) {
+		if (v != null && dado(s, 1, 8) < GANCHOS_DO_PREDIO) {
 			for (Gancho g : ganchos(p, v, vento)) {
-				gancho(p, g, s, vias, rodovias, usadas, saida);
+				gancho(planta, p, g, s, vias, rodovias, usadas, saida);
 			}
 		}
 		return saida;
@@ -437,7 +458,7 @@ public final class Rua3I {
 			Frente f = achar(frente, usadas, 1, true, dado(s, 2, 26));
 			if (f != null) {
 				double u = dado(s, 2, 27);
-				int v = u < 0.45 ? (int) (dado(s, 2, 28) * 4) : u < 0.55 ? 4 : u < 0.70 ? 5 + (int) (dado(s, 2, 29) * 2) : u < 0.78 ? 7 : 8 + (int) (dado(s, 2, 31) * 2);
+				int v = u < 0.55 ? (int) (dado(s, 2, 28) * 4) : u < 0.65 ? 4 : u < 0.78 ? 5 + (int) (dado(s, 2, 29) * 2) : u < 0.83 ? 7 : 8 + (int) (dado(s, 2, 31) * 2);
 				por(saida, usadas, f, Mobilia.GUARDA_SOL, (int) (dado(s, 2, 32) * 4), v >= 8 ? Mobilia.Estado.GASTO : Mobilia.Estado.GASTO, v, Apoio.CHAO);
 			}
 		}
@@ -461,7 +482,8 @@ public final class Rua3I {
 	 * sofá), o da REFORMA (o entulho, a privada e a pia arrancadas, o vaso quebrado) e o da LIMPEZA DE CASA (a TV de tubo, a cadeira, o tapete
 	 * enrolado, os sacos, um rasgado).
 	 */
-	static void botaFora(List<Frente> frente, long s, Set<Long> usadas, List<Item> saida) {
+	static void botaFora(Rodovias rodovias, Planta planta, List<Trecho> vias, Predio p, Volume v, List<Frente> frente, long s, Set<Long> usadas,
+			List<Item> saida) {
 		double u = dado(s, 4, 1);
 		Object[][] coisas = u < 0.35
 				? new Object[][] {{Mobilia.COLCHAO_NO_CHAO, 2}, {Mobilia.CAIXA_DE_PAPELAO, 0}, {Mobilia.SOFA, 0}, {Mobilia.CAIXA_DE_PAPELAO, 0},
@@ -477,6 +499,10 @@ public final class Rua3I {
 				dentro.add(f);
 			}
 		}
+		// o bota-fora quer a calçada de pelo menos 2 colunas (a do meio-fio fica livre: o caminho)
+		if (dentro.isEmpty()) {
+			return;
+		}
 		dentro.sort(java.util.Comparator.comparingInt(Frente::ao));
 		if (dentro.size() < 3) {
 			return;
@@ -491,16 +517,32 @@ public final class Rua3I {
 			}
 			double e = dado(s, 4, 10 + k);
 			Mobilia.Estado est = m.tomba && e < 0.3 ? Mobilia.Estado.TOMBADO : m.quebra() && e < 0.45 ? Mobilia.Estado.QUEBRADO : Mobilia.Estado.GASTO;
+			// o colchão em pé só encostado na parede do lote (na célula colada nela, entre o lote e a calçada); senão, largado no chão
+			if (m == Mobilia.COLCHAO_NO_CHAO && variante == 2) {
+				int[] c = colada(rodovias, planta, vias, p, v, f);
+				if (c != null && !usadas.contains(chave(c[0], c[2]))) {
+					usadas.add(chave(c[0], c[2]));
+					saida.add(new Item(c[0], c[1], c[2], m, f.rumo(), Mobilia.Estado.GASTO, 2, Apoio.PAREDE));
+					continue;
+				}
+				variante = 0;
+			}
 			int rumo = m == Mobilia.COLCHAO_NO_CHAO ? f.rumo() : (int) (dado(s, 4, 20 + k) * 4);
-			por(saida, usadas, f, m, rumo, est, variante, m == Mobilia.COLCHAO_NO_CHAO && variante == 2 ? Apoio.PAREDE : Apoio.CHAO);
+			por(saida, usadas, f, m, rumo, est, variante, Apoio.CHAO);
 		}
 	}
 
 	/** A SACOLA CHEIA no chão encostada no muro da casa (o lixo de casa posto para fora: a variante 10 ou 11 da sacola). */
-	static void cheiaNoMuro(List<Frente> frente, long s, Set<Long> usadas, List<Item> saida) {
-		Frente f = achar(frente, usadas, 0, true, dado(s, 6, 1));
-		if (f != null) {
-			por(saida, usadas, f, Mobilia.SACOLA_ENGANCHADA, f.rumo(), Mobilia.Estado.GASTO, dado(s, 6, 2) < 0.5 ? 10 : 11, Apoio.PAREDE);
+	static void cheiaNoMuro(Rodovias rodovias, Planta planta, List<Trecho> vias, Predio p, Volume v, List<Frente> frente, long s, Set<Long> usadas,
+			List<Item> saida) {
+		int ini = (int) (dado(s, 6, 1) * Math.max(1, frente.size()));
+		for (int q = 0; q < frente.size(); q++) {
+			Frente f = frente.get((ini + q) % frente.size());
+			int[] c = f.coluna() == 0 ? colada(rodovias, planta, vias, p, v, f) : null;
+			if (c != null && usadas.add(chave(c[0], c[2]))) {
+				saida.add(new Item(c[0], c[1], c[2], Mobilia.SACOLA_ENGANCHADA, f.rumo(), Mobilia.Estado.GASTO, dado(s, 6, 2) < 0.5 ? 10 : 11, Apoio.PAREDE));
+				return;
+			}
 		}
 	}
 
@@ -514,7 +556,8 @@ public final class Rua3I {
 	 * do lote no bloco é parede), só nas fachadas viradas contra o vento (o lixo que ele empurra encosta nelas), em ACUMULADO_NA_FACHADA das
 	 * células; o alto e o baixo; no canto, o quarto de cone, quando a do lado também é parede.
 	 */
-	static void acumuladoNaFachada(Predio p, Volume v, List<Frente> frente, int vento, long s, Set<Long> usadas, List<Item> saida) {
+	static void acumuladoNaFachada(Rodovias rodovias, Planta planta, List<Trecho> vias, Predio p, Volume v, List<Frente> frente, int vento, long s,
+			Set<Long> usadas, List<Item> saida) {
 		if (vento < 0 || v == null) {
 			return;
 		}
@@ -524,14 +567,11 @@ public final class Rua3I {
 			return;
 		}
 		for (Frente f : frente) {
-			if (f.coluna() != 0 || !f.inteira() || usadas.contains(chave(f.x(), f.z())) || dado(f.x(), f.z(), 7) >= ACUMULADO_NA_FACHADA) {
+			if (f.coluna() != 0 || dado(f.x(), f.z(), 7) >= ACUMULADO_NA_FACHADA) {
 				continue;
 			}
-			int y = (int) Math.rint(f.topo()) - p.piso();
-			int lx = f.x() - b[4] - p.x0();
-			int lz = f.z() - b[5] - p.z0();
-			if (!v.dentro(lx, y, lz) || !Industria3I.paredeDeVerdade(v.em(lx, y, lz)) && v.em(lx, y, lz) != Peca.PAREDE_GASTA
-					&& v.em(lx, y, lz) != Peca.BASE && v.em(lx, y, lz) != Peca.PILAR) {
+			int[] c = colada(rodovias, planta, vias, p, v, f);
+			if (c == null || usadas.contains(chave(c[0], c[2]))) {
 				continue;
 			}
 			double u = dado(f.x(), f.z(), 8);
@@ -539,34 +579,107 @@ public final class Rua3I {
 			Apoio apoio = Apoio.PAREDE;
 			// o canto: a do lado (a direita de quem olha para fora da parede) também é parede no Volume
 			int dir = (f.rumo() + 1) & 3;
-			int cx = f.x() + Comodos.DX[dir] - p.x0();
-			int cz = f.z() + Comodos.DZ[dir] - p.z0();
-			if (u > 0.85 && v.dentro(cx, y, cz) && Industria3I.paredeDeVerdade(v.em(cx, y, cz))) {
+			int cx = c[0] + Comodos.DX[dir] - p.x0();
+			int cz = c[2] + Comodos.DZ[dir] - p.z0();
+			if (u > 0.85 && v.dentro(cx, c[1] - p.piso(), cz) && Industria3I.paredeDeVerdade(v.em(cx, c[1] - p.piso(), cz))) {
 				forma = 2;
 				apoio = Apoio.CANTO;
 			}
-			usadas.add(chave(f.x(), f.z()));
-			saida.add(new Item(f.x(), (int) Math.rint(f.topo()), f.z(), Mobilia.LIXO_ACUMULADO, f.rumo(), Mobilia.Estado.INTEIRO, forma, apoio));
+			usadas.add(chave(c[0], c[2]));
+			saida.add(new Item(c[0], c[1], c[2], Mobilia.LIXO_ACUMULADO, f.rumo(), Mobilia.Estado.INTEIRO, forma, apoio));
 		}
 	}
 
+	/** A peça do Volume é a parede do lote (de encostar: a parede, a gasta, a base, o pilar, o concreto)? */
+	static boolean paredeDoLote(Peca q) {
+		return Industria3I.paredeDeVerdade(q) || q == Peca.PAREDE_GASTA || q == Peca.BASE || q == Peca.PILAR;
+	}
+
+	/** Um chão que a conta não sabe (o natural entra nele). */
+	static final int SEM_CHAO = Integer.MIN_VALUE;
+
 	/**
-	 * O que um GANCHO recebe (a base 4; a sacola, a folha e o lixo acumulado na grade, contra o vento; a sacola também fora dele, menos; a
-	 * cheia pendurada no portão da casa; a sacola no tronco morto, no alto). A célula de fora do lote vale só na calçada de rua, no topo da
-	 * base da cerca (a conta não é o mundo: o chão de fora é o da calçada).
+	 * O CHÃO DA BEIRA do lote (o y do bloco de cima, pela conta), na coluna (x, z) fora da calçada (o talude da rua, entre ela e o lote): o
+	 * chão aplainado da metrópole (a Terraplenagem, antes das ruas) depois do talude da rua dona da coluna (a conta do Estrada.talude, a mesma
+	 * do BloqueiosMilitares.chaoDepoisDaRodovia: preso a 1 para 1 do asfalto, menos ao lado da ponte). SEM_CHAO onde o chão natural entra (a
+	 * vila, a borda da metrópole) ou a coluna é da calçada ou da pista: a conta não diz o chão ali.
 	 */
-	static void gancho(Predio p, Gancho g, long s, List<Trecho> vias, Rodovias rodovias, Set<Long> usadas, List<Item> saida) {
+	static int chaoDaBeira(Rodovias rodovias, Planta planta, List<Trecho> vias, int x, int z) {
+		if (!(planta instanceof com.devilsden.ruinas.cidade.PlantaDaMetropole m)) {
+			return SEM_CHAO;
+		}
+		int cru = m.chaoAplainado(x, z, -4096);
+		if (cru != m.chaoAplainado(x, z, 4096)) {
+			return SEM_CHAO;
+		}
+		Leito l = Leito.em(vias, x, z);
+		if (l == null) {
+			return cru;
+		}
+		if (l.faixa() != Leito.Faixa.FORA) {
+			return SEM_CHAO;
+		}
+		int h = (int) Math.floor(rodovias.greide().altura(l.rua(), l.estacao()));
+		if (cru < h && Leito.ponte(h, cru)) {
+			return cru;
+		}
+		int d = (int) Math.ceil(Math.abs(l.lado()) - l.rua().via().borda + 1e-6);
+		return Math.max(h - d, Math.min(h + d, cru));
+	}
+
+	/**
+	 * A CÉLULA COLADA NA PAREDE DO LOTE defronte da calçada da frente f (a coluna de dentro): a da beira do lote, com a parede do lote atrás no
+	 * Volume (o muro, a fachada) no y do item; {x, y, z} ou null. Na calçada colada no lote (a 0 dele), o topo inteiro da calçada; na que começa
+	 * a 1 ou mais dele (as ruas das cidades: a beira é o talude da rua), o chão da beira pela conta (chaoDaBeira, só onde ela o sabe).
+	 */
+	static int[] colada(Rodovias rodovias, Planta planta, List<Trecho> vias, Predio p, Volume v, Frente f) {
+		if (v == null) {
+			return null;
+		}
+		int[] b = beira(p);
+		int x = f.x() - b[4] * f.distancia();
+		int z = f.z() - b[5] * f.distancia();
+		int y;
+		if (f.distancia() == 0) {
+			if (!f.inteira()) {
+				return null;
+			}
+			y = (int) Math.rint(f.topo());
+		} else {
+			int chao = chaoDaBeira(rodovias, planta, vias, x, z);
+			if (chao == SEM_CHAO) {
+				return null;
+			}
+			y = chao + 1;
+		}
+		int lx = x - b[4] - p.x0();
+		int lz = z - b[5] - p.z0();
+		int ly = y - p.piso();
+		if (ly < 1 || !v.dentro(lx, ly, lz) || !paredeDoLote(v.em(lx, ly, lz))) {
+			return null;
+		}
+		return new int[] {x, y, z};
+	}
+
+	/**
+	 * O que um GANCHO recebe (a base 4): contra o vento, a sacola, a folha e o lixo acumulado na grade (a sacola também fora dele, menos); a
+	 * CHEIA pendurada na grade de fora do lote (o lixo de casa posto para fora, longe do cachorro); a sacola no tronco morto, no alto; a
+	 * sacola rasgada na concertina (a do chão e a do alto do presídio, pendurada). A célula de fora do lote, na base, vale no chão de verdade:
+	 * na calçada de rua, no topo inteiro dela; na beira do lote (o talude da rua), no chão dela pela conta (chaoDaBeira); fora da cota do lixo.
+	 */
+	static void gancho(Planta planta, Predio p, Gancho g, long s, List<Trecho> vias, Rodovias rodovias, Set<Long> usadas, List<Item> saida) {
 		if (usadas.contains(chave(g.x(), g.z()) ^ (long) g.y() << 52)) {
 			return;
 		}
 		boolean dentroDoLote = g.x() >= p.x0() && g.x() <= p.x1() && g.z() >= p.z0() && g.z() <= p.z1();
-		if (!dentroDoLote && g.de() != Peca.TRONCO) {
+		if (!dentroDoLote && g.noChao()) {
 			Leito l = Leito.em(vias, g.x(), g.z());
-			if (l == null || !l.rua().rua() || l.faixa() != Leito.Faixa.CALCADA) {
-				return;
-			}
-			double topo = Mobiliar.topo(rodovias, l, g.x(), g.z());
-			if (Math.abs(topo - g.y()) > 1e-6 || LixoNasRuas.ocupadaPeloLixo(rodovias, l.rua(), g.x(), g.z())) {
+			if (l != null && l.rua().rua() && l.faixa() == Leito.Faixa.CALCADA) {
+				double topo = Mobiliar.topo(rodovias, l, g.x(), g.z());
+				if (Math.abs(topo - g.y()) > 1e-6 || LixoNasRuas.ocupadaPeloLixo(rodovias, l.rua(), g.x(), g.z())) {
+					return;
+				}
+			} else if (chaoDaBeira(rodovias, planta, vias, g.x(), g.z()) + 1 != g.y()) {
 				return;
 			}
 		}
@@ -577,23 +690,30 @@ public final class Rua3I {
 			if (g.contraOVento() && u < SACOLA_NO_TRONCO) {
 				it = new Item(g.x(), g.y(), g.z(), Mobilia.SACOLA_ENGANCHADA, g.rumo(), Mobilia.Estado.GASTO, q < 0.6 ? 7 : 8, Apoio.TRONCO);
 			}
-		} else if (g.noChao()) {
-			boolean casa = p.tipo() == Predio.Tipo.CASA || p.tipo() == Predio.Tipo.SOBRADO;
-			if (casa && g.de() == Peca.PORTAO && !dentroDoLote && u < CHEIA_NO_PORTAO) {
+		} else if (!g.noChao()) {
+			// a concertina do alto: a sacola rasgada nas farpas, pendurada (mais contra o vento)
+			if (u < (g.contraOVento() ? SACOLA_NA_CONCERTINA : SACOLA_NA_CONCERTINA / 4)) {
+				it = new Item(g.x(), g.y(), g.z(), Mobilia.SACOLA_ENGANCHADA, g.rumo(), Mobilia.Estado.GASTO, 6, Apoio.CONCERTINA);
+			}
+		} else {
+			// a cheia só na grade de fora do lote (o resto do sorteio, reescalado, fica o de antes)
+			boolean podeCheia = !dentroDoLote && (g.de() == Peca.ALAMBRADO || g.de() == Peca.GRADE_X || g.de() == Peca.GRADE_Z);
+			double w = podeCheia ? (u - CHEIA_NA_GRADE) / (1 - CHEIA_NA_GRADE) : u;
+			if (podeCheia && u < CHEIA_NA_GRADE) {
 				it = new Item(g.x(), g.y(), g.z(), Mobilia.SACOLA_ENGANCHADA, g.rumo(), Mobilia.Estado.GASTO, 9, Apoio.PAINEL);
 			} else if (g.contraOVento()) {
-				if (u < SACOLA_NA_GRADE) {
+				if (w < SACOLA_NA_GRADE) {
 					int v = q < 0.75 ? (int) (q / 0.75 * 4) : q < 0.85 ? 4 : 5;
 					if (g.de() == Peca.CONCERTINA) {
 						v = 6;
 					}
 					it = new Item(g.x(), g.y(), g.z(), Mobilia.SACOLA_ENGANCHADA, g.rumo(), Mobilia.Estado.GASTO, v, Apoio.PAINEL);
-				} else if (u < SACOLA_NA_GRADE + FOLHA_NA_GRADE) {
+				} else if (w < SACOLA_NA_GRADE + FOLHA_NA_GRADE) {
 					it = new Item(g.x(), g.y(), g.z(), Mobilia.FOLHA_PRESA, g.rumo(), Mobilia.Estado.GASTO, q < 0.5 ? 0 : q < 0.8 ? 1 : 2, Apoio.PAINEL);
-				} else if (u < SACOLA_NA_GRADE + FOLHA_NA_GRADE + ACUMULADO_NA_GRADE) {
+				} else if (w < SACOLA_NA_GRADE + FOLHA_NA_GRADE + ACUMULADO_NA_GRADE) {
 					it = new Item(g.x(), g.y(), g.z(), Mobilia.LIXO_ACUMULADO, g.rumo(), Mobilia.Estado.INTEIRO, 3, Apoio.PAINEL);
 				}
-			} else if (u < SACOLA_FORA_DO_VENTO) {
+			} else if (w < SACOLA_FORA_DO_VENTO) {
 				it = new Item(g.x(), g.y(), g.z(), Mobilia.SACOLA_ENGANCHADA, g.rumo(), Mobilia.Estado.GASTO, (int) (q * 4), Apoio.PAINEL);
 			}
 		}
@@ -611,7 +731,7 @@ public final class Rua3I {
 	 * contra o vento), as BARRICADAS dos moradores (os móveis grandes na pista: o contrato da 3R) e as BANCAS abertas e reviradas ou
 	 * arrombadas (os jornais e as revistas em leque na calçada da frente: o gancho da 2R).
 	 */
-	static List<Item> daRua(Rodovias rodovias, int x0, int z0) {
+	public static List<Item> daRua(Rodovias rodovias, int x0, int z0) {
 		List<Item> saida = new ArrayList<>();
 		List<Trecho> trechos = rodovias.trechosPerto(x0 - 2, z0 - 2, x0 + 17, z0 + 17);
 		List<Trecho> vias = new ArrayList<>();
@@ -854,6 +974,20 @@ public final class Rua3I {
 			fez = true;
 		}
 		Set<Long> veiculos = null;
+		for (Item it : doChunk(rodovias, x0, z0)) {
+			if (veiculos == null) {
+				veiculos = Mobiliar.veiculos(rodovias, x0, z0);
+			}
+			fez |= por(level, pos, it, veiculos, x0, z0);
+		}
+		return fez;
+	}
+
+	/**
+	 * Os itens da rua da 3I no chunk de canto (x0, z0), pela conta (o construir põe cada um pelo apoio dele): os da rua (daRua) e os dos
+	 * prédios que encostam no chunk (a calçada da frente e os ganchos; o doPredio, guardado por prédio).
+	 */
+	static List<Item> doChunk(Rodovias rodovias, int x0, int z0) {
 		List<Item> itens = new ArrayList<>(daRua(rodovias, x0, z0));
 		for (Planta planta : rodovias.plantasPerto(x0 - 12, z0 - 12, x0 + 27, z0 + 27)) {
 			for (Predio p : planta.predios()) {
@@ -867,13 +1001,18 @@ public final class Rua3I {
 				}
 			}
 		}
-		for (Item it : itens) {
-			if (veiculos == null) {
-				veiculos = Mobiliar.veiculos(rodovias, x0, z0);
-			}
-			fez |= por(level, pos, it, veiculos, x0, z0);
+		return itens;
+	}
+
+	/**
+	 * O chunk SEM RUA (chamado pelo LixoNasRuas.daCidade, que sai antes sem ela): os ganchos dos prédios longe da rua (o miolo do parque e da
+	 * praça, o presídio fora da cidade), só na cidade ou perto de um presídio (a conta barata antes). Diz se mexeu em algo.
+	 */
+	static boolean semRua(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		if (!RegraDa3I.ativa() || cidadeEm(rodovias, x0 + 8, z0 + 8) == null && rodovias.presidios().perto(x0, z0, x0 + 15, z0 + 15, 40).isEmpty()) {
+			return false;
 		}
-		return fez;
+		return construir(level, x0, z0, rodovias, List.of());
 	}
 
 	/** A variante do saco rasgado pela posição: o rasgado de lado, o aberto pelo nó, o murcho (no saco); o grupo com um rasgado (nos sacos); a cor. */
@@ -899,7 +1038,7 @@ public final class Rua3I {
 		boolean atrasNoChunk = bx >= x0 && bx <= x0 + 15 && bz >= z0 && bz <= z0 + 15;
 		int variante = it.variante();
 		boolean laje = false;
-		if (it.apoio() != Apoio.TRONCO) {
+		if (it.apoio() != Apoio.TRONCO && it.apoio() != Apoio.CONCERTINA) {
 			BlockState baixo = level.getBlockState(pos.set(it.x(), it.y() - 1, it.z()));
 			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
 				// a barricada na pista de meia-laje: a laje de baixo vira dupla debaixo do móvel (o jeito da 3R)
@@ -924,7 +1063,7 @@ public final class Rua3I {
 					}
 				}
 			}
-			case PAINEL -> {
+			case PAINEL, CONCERTINA -> {
 				if (atrasNoChunk && !painelAtras(level.getBlockState(pos.set(bx, it.y(), bz)), frente)) {
 					return false;
 				}
