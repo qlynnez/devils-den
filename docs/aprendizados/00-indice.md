@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **55 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **57 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -63,6 +63,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[ao-ar-nao-e-fora-do-comodo]] | a decoração conta como cômodo o pátio sem teto entre as células com teto (a até 16 blocos): quem põe peça no pátio de uma obra usa antes a mesma conta (a máscara) e prova com as digitais da decoração exatas | FORTE | jogo |
 | [[um-zero-na-medida-e-defeito]] | os testes de proteção (não encosta, não sobrepõe, é raro) passam com zero itens: todo item novo tem um teste que exige ao menos um no mundo de amostra, e um zero na medida é defeito a explicar antes do build | FORTE | build |
 | [[a-troca-no-lugar-confere-so-o-que-e-novo]] | o veículo novo que entra no lugar de um de hoje confere só o que acrescenta: a reserva que o de hoje já ocupa não pode barrar a troca, senão ela nunca acontece e nenhum teste percebe | FORTE | jogo |
+| [[o-decalque-no-ar]] | o decalque (plano em parte transparente: os furos, a fuligem, o rasgo) só vale colado a 0,3–0,7 px de uma chapa que aparece sempre junto; na peça que pode faltar, ele vai com a peça; o furo de bala é marca opaca | FORTE | jogo |
+| [[o-pendurado-preso-de-verdade]] | o pendurado só existe preso de verdade: o apoio firme (o teto acima, a parede atrás) e o modelo encostado nele por peças de 1 px ou mais, sem ar (o fio de 0,3 px some de longe) | FORTE | jogo |
 | [[a-neblina-do-blender-vai-numa-caixa]] | no Blender 5.2 a neblina posta no "mundo" é infinita e engole o céu e o sol (render preto): ela vai numa caixa de volume do tamanho da cena | FORTE | video |
 | [[o-volume-longe-se-faz-em-miniatura]] | volume a mais de 1 km vira bloco no EEVEE: faça em miniatura, com a câmera perto, e ponha na cena como placa; o Cycles pela HIP da 680M derrubou o Blender | FORTE | video |
 | [[o-blender-por-codigo-confia-no-tipo]] | por código, reavalie a cena antes de medir (o objeto novo não tem posição), ache o nó pelo tipo (o Blender do dono é em português) e regrave a chave no mesmo quadro (a Action do 5.x não tem fcurves) | ÚTIL | video |
@@ -129,6 +131,8 @@ render e a pós).
 | "é a céu aberto, a decoração não chega lá" / "a peça no pátio mudou os móveis do galpão" / "as digitais da decoração mudaram sem a gente mexer nela" | [[ao-ar-nao-e-fora-do-comodo]] |
 | "os testes passaram, mas não aparece nenhum" / "a medida deu 0" / "é só raro" | [[um-zero-na-medida-e-defeito]] |
 | "a troca deu zero" / "o veículo novo entra no lugar do de hoje" / "por que a troca nunca acontece?" | [[a-troca-no-lugar-confere-so-o-que-e-novo]] |
+| "a traseira ficou invisível" / "vejo através do carro" / "os furos estão boiando" / "vou pôr o furo na porta" | [[o-decalque-no-ar]] |
+| "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" | [[o-pendurado-preso-de-verdade]] |
 | "o render saiu preto" / "vamos pôr neblina (poeira) na cena do vídeo" / "o céu sumiu no Blender" | [[a-neblina-do-blender-vai-numa-caixa]] |
 | "vamos pôr uma explosão (nuvem, fumaça) no horizonte" / "o volume saiu em blocos" / "vamos renderizar no Cycles" | [[o-volume-longe-se-faz-em-miniatura]] |
 | "a câmera foi parar debaixo do chão" / "o nó Principled BSDF não existe" / "action.fcurves deu erro" | [[o-blender-por-codigo-confia-no-tipo]] |

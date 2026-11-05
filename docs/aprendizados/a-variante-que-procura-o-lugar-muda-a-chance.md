@@ -1,6 +1,6 @@
 ---
 title: A variante que procura o lugar com a própria pose muda a chance: a mais estreita cabe mais
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 forca: FORTE
 tema: jogo
 responde: "a variante saiu muito mais do que o sorteio" · "a tombada saiu em 40%" · "a variante nunca aparece" · "a chance medida não bate com a ficha"
@@ -15,6 +15,10 @@ medida do teste confere a chance de cada variante contra o sorteio.
 - **31/10/2026, a frente 3C (a carroça de catador):** a carroça tombada saía em 40% das carroças, com 15% no sorteio, e a sem roda em
   0%, porque cada cena procurava o lugar com a própria pose. O conserto: o lugar se acha com a carroça de pé, e o teste barra a tombada
   acima de 30% (medido: 10 de 44). A sem roda, que nunca cabe na calçada, saiu da lista e virou a descansando.
+- **05/11/2026, o conserto das respostas do dono (o caminhão de bombeiro na baia):** o caso ao contrário. A cena se sorteava sem olhar
+  se o caminhão cabia, e ele só cabe na baia funda (8,4 blocos; 22 dos 61 quartéis a têm): o dono pediu 15 em 25 cenas e saíam 5, e um
+  sorteio que não olha o lugar não passava de ~40%. O conserto: a cena se sorteia sabendo se há lugar (68% dos quartéis com a baia
+  funda, 26% dos outros), e o caminhão vai para a primeira baia onde cabe: 15 de 23 cenas (o `Frente2CTest`).
 
 ## Como usar
 - Ache o lugar com a forma mais larga da família e sorteie a variante depois.

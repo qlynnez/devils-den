@@ -1,6 +1,6 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 30/10/2026
+atualizado: 05/11/2026
 cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
@@ -15,7 +15,7 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); a próxima é a 3I.** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a próxima é a 3I.** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
 registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R e as 8 da 3C (154 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
@@ -244,6 +244,29 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   sorteio (medido 25%; a ficha dizia 5%); a lança partida em ~13% das escavadeiras; a carroça tombada em 15% no sorteio; as 6 cores de
   táxi por cidade; as alças preferenciais na cor da linha; só 4 acessórios no vagão (o limite do bit 24); a arte da nota de dinheiro; a
   picape de comando vermelha; o arrombado com λ ~0,09.
+- **O conserto das respostas do dono (05/11/2026, feito no ramo `worktree-agent-a2e2c33adc71a53d3`: os WIP `e179d892`, `411d9cda` e
+  `63c56e83`; o merge `6e566215` e as pranchas são do integrador):** os cinco pontos das respostas de 01/11/2026 ([[respostas-dos-75]]),
+  feitos antes da renovação da semanal pela liberação do dono ("sem se importar com o gasto de tokens dessa vez"). A TRASEIRA DO
+  CARRO-FORTE ARROMBADO: os furos e a fuligem de trás eram decalques no lugar da porta, que o arrombado nunca tem, e ficavam no ar; agora
+  o baú por dentro é de aço escuro (o `cofre`, com as juntas e o piso de chapa xadrez), com o batente, duas prateleiras de cada lado com
+  os montantes e os malotes, a fuligem só nas chapas que aparecem junto, os furos de trás na porta arrancada e o rasgo opaco; o capotado
+  sem malotes no baú (o `Frente3CTest.nenhumDecalqueNoArNoCarroForte`; nenhum outro veículo tem o defeito). A CAÇAMBA DE ENTULHO em 20,1%
+  dos esqueletos (317 de 1.579; antes 18,4%), numa 2ª passada depois das de antes; o muro igual. O TRANSFORMADOR ESTOURADO preto de
+  fuligem escorrida, com o fundo queimado pela tampa aberta e a quebra preta na bucha (a luminância do lado 33,7 contra 108 do inteiro; o
+  `TransformadorEstouradoTest`). O CAMINHÃO DE BOMBEIRO NA BAIA em 15 de 23 cenas (65%; antes 5 de 25): a cena se sorteia sabendo se o
+  caminhão cabe (só 22 dos 61 quartéis têm a baia funda) e ele vai para a primeira baia onde cabe. NADA FLUTUANDO: o painel suspenso e a
+  placa de pictograma encostados no teto pelo perfil, a placa pendurada por uma ponta e o monitor torto por um cabo de 1 px (o
+  `PenduradosPresosTest`: 38 modelos e 2.289 pendurados da amostra presos; nos modelos de antes, 16 soltos). A chave é a
+  `RegraDasRespostas` das Ruínas: nenhuma digital mudou, e os limites novos provam que só as caçambas dos esqueletos e as baias mudam. O
+  build: 1.116 casos em 188 classes (pela vaga, das 13:11 às 14:25), com uma falha de tempo, o `QuedasNaMetropoleTest.oCusto` (312,5 ms
+  com os módulos ao lado), que passou com o Carros sozinho na ordem normal (250,0 ms); a sonda A/B mostrou o mesmo custo com e sem o
+  conserto. As rodadas: `teste_d3_respostas` e `_b`. As pranchas: `docs/design/fotos/decoracao3-respostas/` (5 pranchas, 25 fotos
+  reduzidas a 960 de largura; a foto de lado do caminhão na baia saiu perto demais e ficou de fora). Saíram duas lições novas
+  ([[../../../aprendizados/o-decalque-no-ar]] e [[../../../aprendizados/o-pendurado-preso-de-verdade]]) e um caso novo em
+  [[../../../aprendizados/a-variante-que-procura-o-lugar-muda-a-chance]] e outro em
+  [[../../../aprendizados/duas-faces-no-mesmo-plano-piscam]]. ⚠ Para o dono: o painel suspenso não aparece no mundo a até 32.000 blocos
+  da metrópole das rodadas (as fotos dele são da vitrine, onde o bloco branco faz o teto); a cena da baia caiu de 25 para 23 quartéis, mas
+  o caminhão está em 65% delas; as fotos do carro-forte são de antes de um ajuste de 1 px nos montantes, que não se vê.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:

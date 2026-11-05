@@ -1,6 +1,6 @@
 ---
 title: Duas faces pintadas de peças diferentes no mesmo plano piscam no jogo, e a prévia não mostra
-atualizado: 07/10/2026
+atualizado: 05/11/2026
 forca: FORTE
 tema: jogo
 responde: "a peça pisca (fica pontilhada) quando a câmera anda" · "na prévia está certo, no jogo não" · "vou encostar esta peça na parede (no piso, no plano)" · "a tranca (o degrau, o friso) some ou fica manchado"
@@ -34,6 +34,9 @@ gerador (as faces pintadas, a geometria normal e os acessórios):
   (as faces "nada" não pedem caixa).
 - Os 15 carros de antes têm 277 pares pela mesma busca (o aro na roda, a caixa de roda no fundo da
   lataria...); ficaram como estão: a rodada do M4A1b não podia mudá-los.
+- **05/11/2026, o conserto das respostas do dono (o carro-forte por dentro):** os montantes de 1 px dentro das prateleiras e das abas
+  do baú deram 40 pares. O build inteiro achou (o `TrensTest`); a prévia não. O conserto: o montante 1 px na frente da beira, dois
+  sólidos de costas.
 
 ## Como usar
 - Ao desenhar uma peça encostada num plano (o friso, a tranca, o degrau, o que fica em cima de um piso),

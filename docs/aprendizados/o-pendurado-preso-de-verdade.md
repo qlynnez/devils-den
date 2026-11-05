@@ -1,0 +1,34 @@
+---
+title: O pendurado só existe preso de verdade: encostado no que o segura, por peças de 1 px ou mais
+atualizado: 05/11/2026
+forca: FORTE
+tema: jogo
+responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar por um fio fino" · "tem um vão entre a peça e o teto"
+---
+
+## A regra
+- O dono, 01/11/2026: "queremos evitar blocos flutuantes ao máximo". O pendurado tem o apoio firme no mundo (o teto logo acima, a
+  parede ou o pilar atrás) e o modelo encostado nele, sem ar entre os dois.
+- A peça que segura (o perfil, a braçadeira, o cabo) toca a face do apoio e tem 1 px ou mais em duas medidas. O fio de 0,3 px some de
+  longe, e a peça parece boiar.
+- Onde não há apoio firme, a peça vai para o pilar ou para o chão; nunca fica suspensa no ar.
+
+## O que foi medido
+- **05/11/2026, o conserto das respostas do dono:** o painel suspenso e a placa de pictograma (a base 1 da 2S, usados pela 2A)
+  chegavam ao teto por cabos de 0,3 a 0,4 px, com 2,5 a 4 px de ar entre a peça e o teto; a placa pendurada e o monitor torto, por
+  fios finos. Agora o painel e a placa encostam no teto por um perfil da largura toda, a placa pendurada fica presa por uma ponta e o
+  monitor torto pende de um cabo de 1 px com a braçadeira. O `PenduradosPresosTest` lê cada modelo em voxels de 1/4 de px: 16 dos 38
+  modelos estavam soltos antes, 0 agora; os 2.289 pendurados da amostra da 2S e da 2A têm o apoio firme e o modelo encostado nele.
+
+## Como usar
+- Desenhe a partir do apoio: primeiro a peça que segura, encostada na face do teto ou da parede; depois a peça pendurada.
+- Rode o `PenduradosPresosTest` em todo pendurado novo, e confira no mundo o apoio (o teto firme acima, a parede atrás).
+
+## Os limites
+- O que não aparece no mundo perto das rodadas (o painel suspenso, a até 32.000 blocos) só se prova na vitrine, com o bloco no papel
+  do teto.
+- A peça na parede tem a sua lição: [[a-parede-do-piso-nao-e-a-de-cima]].
+
+## De onde veio
+`lab/decoracao3_2a.py` · o `PenduradosPresosTest` · [[../arquitetura/14-a-decoracao]] · [[../arquitetura/12-os-aeroportos]] · as
+respostas do dono: [[respostas-dos-75]]
