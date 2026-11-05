@@ -1,6 +1,6 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
@@ -167,6 +167,13 @@ mesmo) e o tronco mais grosso (3 px de raio). O batido cujo poste a rede apaga n
   (o gancho na `Estrada`, depois dos fios: só onde o mundo tem ar; o pé do caído, em chão firme). O bloco `transformador_de_poste` (uma
   `PecaComFios`: a FACING para longe do poste, a forma, a cor). **Medido** (o `Frente3OTest`): 221 de 1.943 postes de madeira das zonas
   das vilas (11,4%: 1 a cada ~9), {NO_POSTE 187, ESTOURADO 34, CAIDO 26, SAQUEADO 21, PENDURADO 19}, 629 quedas de bucha.
+  ⚑ **A resposta do dono (01/11/2026: "reforçar a fuligem; é barato e resolve o problema"; o conserto de 05/11/2026):** o estourado quase
+  não se distinguia do inteiro de longe. A forma e a conta ficam; mudam as texturas do `lab/obras_3o.py`: a `transformador_estourado` (os
+  lados e as aletas) é a FULIGEM ESCORRIDA preta e grossa (a faixa de cima toda queimada, os escorridos largos de 2 a 4 colunas até perto do
+  pé, a ponta de cada um na tinta queimada marrom, só umas tiras da tinta de antes); as tampas na `transformador_topo_estourado` (o disco
+  preto com a borda queimada); e no modelo do estourado (`transformador_de_poste_1_*`) o FUNDO QUEIMADO pela tampa aberta (o disco
+  `transformador_dentro_estourado` 1 px abaixo da boca: antes se via o vazio, o cilindro só tem as faces de fora) e a QUEBRA PRETA da bucha
+  partida (a fuligem em volta do toco). Nada aceso. As digitais de posição não mudam (só o modelo e a textura).
 - **A CHAVE SECCIONADORA** (a ficha IN 17; o bloco `chave_seccionadora`, uma `PecaComVariante`: aberta, fechada, desencontrada, sem lâmina,
   com o isolador quebrado, a lâmina caída e o comando de manivela): no lote SUBESTACAO e nas subestações das plantas ([[15-a-industria]]) e
   nas das cidades (o `DesenhosDaEnergia` chama o `Obras3O.naSubestacaoDaCidade` depois do suporte, na semente do desenho com o sal): na da

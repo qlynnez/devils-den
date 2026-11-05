@@ -1,0 +1,172 @@
+# O CONSERTO DAS RESPOSTAS DO DONO (05/11/2026; as respostas de 01/11/2026 ao resumo das ondas 2 e 3 da decoração parte 3): a 1ª rodada,
+# num mundo NOVO (teste_d3_respostas), a semente 20261003. As vitrines no ar (o carro-forte arrombado por trás e por dentro, com a porta de
+# trás aberta e capotado; o transformador estourado ao lado do inteiro, de longe; o painel suspenso de frente, de 3/4 e de lado) e as buscas
+# do jogo a partir da ORIGEM FIXA na metrópole das rodadas (-2720, -4573): o carro-forte arrombado da rodovia (os ângulos das fotos da 3C),
+# o caminhão de bombeiro na baia, o transformador estourado e o inteiro a 10 blocos, o painel suspenso no saguão e a caçamba. Na chegada a
+# um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_respostas 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine da 3C no ar: as poses que abrem o carro-forte
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 13 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_arrombado
+comando dd veiculos3c vitrine ver 13 tras 6 2
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_arrombado_atras
+comando dd veiculos3c vitrine ver 13 tras 5 1
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_arrombado_por_dentro
+comando dd veiculos3c vitrine ver 13 lado 8 2
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_arrombado_lado_rasgado
+comando dd veiculos3c vitrine ver 18 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_porta_aberta
+comando dd veiculos3c vitrine ver 18 tras 6 1
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_porta_aberta_por_dentro
+comando dd veiculos3c vitrine ver 19 diagonal_tras 8 3
+sincronizar 2000
+esperar 80
+foto dresp_vitrine_capotado
+# ------------------------------------------------------------------------------------------ a vitrine da 3O: o estourado ao lado do inteiro
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd obras3o vitrine
+sincronizar 2000
+esperar 120
+comando dd obras3o vitrine ver 12
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_transformadores_perto
+comando tp @s ~-5.5 ~1 ~ -90 13
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_transformadores_10_blocos
+# ------------------------------------------------------------------------------------------ a vitrine da 2A: o painel suspenso (a fixação)
+comando dd ir -1200 -4300 14 0 0
+sincronizar 6000
+esperar 300
+comando dd publicos2a vitrine
+sincronizar 2000
+esperar 120
+comando dd publicos2a vitrine ver 13 1
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_painel_suspenso
+comando tp @s ~-0.3 ~0.38 ~2.1 20 -11
+sincronizar 1000
+esperar 40
+foto dresp_vitrine_painel_suspenso_3_4
+comando tp @s ~0.4 ~0.32 ~1.9 90 0
+sincronizar 1000
+esperar 40
+foto dresp_vitrine_painel_suspenso_de_lado
+comando dd publicos2a vitrine ver 15 0
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_placas
+comando dd publicos2a vitrine ver 15 2
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_placas_penduradas
+comando dd publicos2a vitrine ver 14 0
+sincronizar 2000
+esperar 60
+foto dresp_vitrine_monitores
+# ------------------------------------------------------------------------------------------ a origem das buscas: a metrópole das rodadas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+comando dd publicos2a origem -2720 -4573
+comando dd obras3o origem -2720 -4573
+comando dd rua3r origem -2720 -4573
+# ------------------------------------------------------------------------------------------ o carro-forte arrombado da rodovia (os ângulos da 3C)
+comando dd veiculos3c ir carro_forte_arrombado 0 cima 0 40
+sincronizar 12000
+esperar 600
+comando dd veiculos3c ir carro_forte_arrombado 0 diagonal_tras 9 3
+sincronizar 3000
+esperar 160
+foto dresp_carro_forte_arrombado
+comando dd veiculos3c ir carro_forte_arrombado 0 tras 6 2
+sincronizar 3000
+esperar 120
+foto dresp_carro_forte_arrombado_atras
+comando dd veiculos3c ir carro_forte_arrombado 0 tras 5 1
+sincronizar 3000
+esperar 120
+foto dresp_carro_forte_arrombado_por_dentro
+# ------------------------------------------------------------------------------------------ o transformador: o estourado e o inteiro a ~10 blocos
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd obras3o ir transformador_estourado 0 lado 10 2
+sincronizar 6000
+esperar 300
+foto dresp_transformador_estourado_10_blocos
+comando dd obras3o ir transformador_estourado 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto dresp_transformador_estourado_perto
+comando dd obras3o ir transformador 0 lado 10 2
+sincronizar 6000
+esperar 300
+foto dresp_transformador_inteiro_10_blocos
+# ------------------------------------------------------------------------------------------ a caçamba de entulho do esqueleto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd rua3r ir cacamba 0 diagonal 6 3
+sincronizar 6000
+esperar 300
+foto dresp_cacamba
+# ------------------------------------------------------------------------------------------ dentro dos prédios (no espectador, a visão noturna)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos2c ir caminhao_na_baia 0 cima 0 40
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd veiculos2c ir caminhao_na_baia 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto dresp_caminhao_na_baia
+comando dd veiculos2c ir caminhao_na_baia 0 lado 3 1
+sincronizar 3000
+esperar 120
+foto dresp_caminhao_na_baia_lado
+comando dd publicos2a ir painel_suspenso 0 diagonal 3 0
+sincronizar 8000
+esperar 300
+foto dresp_painel_suspenso
+comando dd publicos2a ir painel_suspenso 0 lado 3 0
+sincronizar 3000
+esperar 120
+foto dresp_painel_suspenso_de_lado
+comando dd publicos2a ir placa 0 diagonal 3 0
+sincronizar 8000
+esperar 120
+foto dresp_placa_no_teto
+comando effect clear @s minecraft:night_vision
+comando gamemode creative

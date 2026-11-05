@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt)
 ---
 
@@ -1333,6 +1333,19 @@ câmera não saiu do lugar), `d3-3c_c` (`teste_d3_3c_c`: a vitrine) e `d3-3c_d` 
 defensa; a busca da barricada a ~11 km levou ~4 min) e `d3-3c_e` (`teste_d3_3c_e`, no código final: o carro da defensa, a carroça
 descansando e a nivelada; a tombada não se achou a até 24.000 blocos: a da 2ª rodada deixou de ser tombada quando o lugar da carroça
 passou a se achar com ela de pé).
+
+### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
+As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
+trás aberta e os malotes) e o 18 (o arrombado capotado): agora 19 itens, do 0 ao 18; a DA 3O põe o POSTE DE MADEIRA atrás dos transformadores
+pendurados (o inteiro e o estourado, nada flutuando nem na vitrine). O `tp @s ~dx ~dy ~dz YAW PITCH` do jogo, no roteiro, leva a câmera a
+partir do "ver" de uma vitrine (o estourado e o inteiro lado a lado de 3/4; o painel suspenso de lado). As rodadas (cada uma num mundo novo da
+semente 20261003): `d3-respostas` (`teste_d3_respostas`, das 11:41 às 11:51: as vitrines do arrombado, do transformador e do painel; o
+arrombado da rodovia, o mesmo da 3C, em 6.527, -8.455, achado em ~3 min; o estourado a 4.612 da origem, a caçamba a 103, o caminhão na baia em
+-11.107, -381, a placa no teto do terminal; inválidas: a vitrine 3C 18 e 19, que eram o 17 e o 18; a 3O de 10 blocos, com a fileira da
+seccionadora na frente; o painel de lado, a menos de 1 bloco; o caminhão na diagonal, no teto; o painel suspenso do mundo, que o jogo não acha
+a até 32.000, como na 2A; o "transformador", que acha o saqueado: o inteiro é o `transformador_no_poste`) e `d3-respostas_b`
+(`teste_d3_respostas_b`, das 11:52 às 11:59: o que faltou). As fotos `dresp_*` e `dresp_b_*`; as inválidas em
+`run/screenshots/invalidas_respostas/`.
 
 ## Onde quebra, e como se percebe
 

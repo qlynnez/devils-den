@@ -98,6 +98,14 @@ final class VitrineDa3C {
 		TipoDeCarro s = TipoDeCarro.SEDA;
 		l.add(new Item(carro(s, l.size(), 0, 0, Postura.Apoio.CHAO, 0xE2B83A, -1, s.bit("xadrez_luminoso") | s.bit("xadrez_portas")), Mecanismo.REPOUSO,
 				"táxi"));
+		// o conserto das respostas do dono (05/11/2026): as outras poses que abrem o carro-forte, no fim (os de antes não andam): a porta de trás
+		// aberta do banco (com os malotes nas prateleiras) e o arrombado capotado (sem os malotes no baú: os dele ficam no chão)
+		Carro aberto = carro(forte, l.size(), 0, 0, Postura.Apoio.CHAO, 0xD8D6CE, 0x2E3032, forte.bit("malotes") | forte.bit("espelhos"));
+		l.add(new Item(new Carro(forte, aberto.x(), aberto.z(), aberto.chao(), aberto.rumo(), 0, 0, Postura.Apoio.CHAO, aberto.cor(), aberto.cor2(),
+				aberto.ferrugem(), aberto.vidro(), 0, 2, -1, 0, aberto.extras(), 0, aberto.semente()), Mecanismo.REPOUSO,
+				"carro-forte do banco com a porta de trás aberta"));
+		l.add(new Item(carro(forte, l.size(), 180, 0, Postura.Apoio.CHAO, 0x2E2F31, 0x5A5C5E, forte.bit("furos") | forte.bit("queimado")),
+				Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, 1)), "carro-forte arrombado capotado"));
 		return l;
 	}
 

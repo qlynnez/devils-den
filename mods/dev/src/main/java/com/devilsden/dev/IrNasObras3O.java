@@ -375,8 +375,14 @@ final class IrNasObras3O {
 					level.setBlock(p.above(), s.setValue(PecaComForma.FORMA, 1), 2);
 				}
 				if (fi.bloco() == BlocosDaIndustria.MOITAO || fi.bloco() == BlocosDaEnergia.TRANSFORMADOR_DE_POSTE && forma <= 1) {
-					// o pendurado: um bloco acima do chão
+					// o pendurado: um bloco acima do chão; o transformador no poste de madeira atrás dele, a leste (o conserto das respostas do
+					// dono, 05/11/2026: nada flutuando, nem na vitrine; o estourado ao lado do inteiro, para a foto de longe)
 					level.setBlock(p.above(), s, 2);
+					if (fi.bloco() == BlocosDaEnergia.TRANSFORMADOR_DE_POSTE) {
+						for (int dy = 0; dy <= 3; dy++) {
+							level.setBlock(p.east().above(dy), BlocosDaEnergia.POSTE_DE_MADEIRA.defaultBlockState(), 2);
+						}
+					}
 					continue;
 				}
 				level.setBlock(p, s, 2);
