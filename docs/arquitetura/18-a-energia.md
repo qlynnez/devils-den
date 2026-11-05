@@ -173,7 +173,11 @@ mesmo) e o tronco mais grosso (3 px de raio). O batido cujo poste a rede apaga n
   pé, a ponta de cada um na tinta queimada marrom, só umas tiras da tinta de antes); as tampas na `transformador_topo_estourado` (o disco
   preto com a borda queimada); e no modelo do estourado (`transformador_de_poste_1_*`) o FUNDO QUEIMADO pela tampa aberta (o disco
   `transformador_dentro_estourado` 1 px abaixo da boca: antes se via o vazio, o cilindro só tem as faces de fora) e a QUEBRA PRETA da bucha
-  partida (a fuligem em volta do toco). Nada aceso. As digitais de posição não mudam (só o modelo e a textura).
+  partida (a fuligem em volta do toco). Nada aceso. As digitais de posição não mudam (só o modelo e a textura). A prova é o
+  `TransformadorEstouradoTest` (o mínimo do ponto): a luminância média do lado do estourado (as linhas 3 a 14, as que o tanque mostra) é 33,7,
+  contra 108 a 109 do inteiro (o teste pede no máximo a metade), quase preta em 73% (pede 50%) e no alto em 99% (pede 80%); a de antes era
+  85,9, sem nenhum quase preto. E o modelo do estourado com as tampas e o fundo queimados. No jogo (as rodadas `d3-respostas`), o estourado
+  e o inteiro a 10 blocos no poste e lado a lado na vitrine: o preto se lê de longe.
 - **A CHAVE SECCIONADORA** (a ficha IN 17; o bloco `chave_seccionadora`, uma `PecaComVariante`: aberta, fechada, desencontrada, sem lâmina,
   com o isolador quebrado, a lâmina caída e o comando de manivela): no lote SUBESTACAO e nas subestações das plantas ([[15-a-industria]]) e
   nas das cidades (o `DesenhosDaEnergia` chama o `Obras3O.naSubestacaoDaCidade` depois do suporte, na semente do desenho com o sal): na da

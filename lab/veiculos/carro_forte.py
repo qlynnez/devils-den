@@ -88,8 +88,9 @@ def modelo():
         for k, y in enumerate((YB0 + 11, YB0 + 22)):
             m.cubo(f"prateleira_{lado}{k}", (x0, y, ZB0 + 4), (x1, y + 1, ZB1 - 5), "aco_escuro")
             m.cubo(f"aba_{lado}{k}", (x0 if sx > 0 else x1 - 1, y + 1, ZB0 + 4), (x0 + 1 if sx > 0 else x1, y + 2.5, ZB1 - 5), "aco_escuro")
+        # os montantes na frente da beira das prateleiras (encostados de costas nela: nenhuma face pintada no mesmo plano, o TrensTest)
         for k, z in enumerate((ZB0 + 4, ZB0 + 32, ZB1 - 6)):
-            m.cubo(f"montante_{lado}{k}", (x0 if sx > 0 else x1 - 1, YB0 + 2, z), (x0 + 1 if sx > 0 else x1, YB1 - 1, z + 1), "aco_escuro")
+            m.cubo(f"montante_{lado}{k}", (x0 - 1 if sx > 0 else x1, YB0 + 2, z), (x0 if sx > 0 else x1 + 1, YB1 - 1, z + 1), "aco_escuro")
     # a porta pesada de trás: uma folha, a dobradiça no canto direito (porta_malas, abre de lado); a folha no falta_0 (o arrombado)
     m.grupo("porta_malas", (meio - 1, 34, ZB1))
     m.grupo("falta_0", (meio - 1, 34, ZB1), pai="porta_malas")
