@@ -958,7 +958,8 @@ public final class Rua3I {
 		boolean fez = false;
 		// a troca dos sacos pelo rasgado (o mesmo lugar, o mesmo rumo e o estado: só a peça muda)
 		for (LixoNasRuas.Lixo l : montes) {
-			if (l.mobilia() != Mobilia.SACO_DE_LIXO && l.mobilia() != Mobilia.SACOS_DE_LIXO || dado(l.x(), l.z(), 60) >= SACO_RASGADO) {
+			int variante = rasgado(l);
+			if (variante < 0) {
 				continue;
 			}
 			double topo = Mobiliar.topo(rodovias, l.leito(), l.x(), l.z());
@@ -969,7 +970,6 @@ public final class Rua3I {
 			if (s.getBlock() != BlocosDaDecoracao.bloco(l.mobilia())) {
 				continue;
 			}
-			int variante = varianteDoRasgado(l.mobilia(), l.x(), l.z());
 			level.setBlock(pos, BlocosDaDecoracao.bloco(Mobilia.SACO_DE_LIXO_RASGADO).estado(l.rumo(), Mobilia.Estado.GASTO, variante), 2);
 			fez = true;
 		}
@@ -1013,6 +1013,17 @@ public final class Rua3I {
 			return false;
 		}
 		return construir(level, x0, z0, rodovias, List.of());
+	}
+
+	/**
+	 * O saco do monte ou do foco que vira o rasgado no mundo (SACO_RASGADO, pela posição; o construir troca só onde o bloco é o saco e o
+	 * topo é inteiro): a variante do rasgado, ou -1 (não é saco, ou fica inteiro). Público para o /dd decoracao3i achar o rasgado no mundo.
+	 */
+	public static int rasgado(LixoNasRuas.Lixo l) {
+		if (l.mobilia() != Mobilia.SACO_DE_LIXO && l.mobilia() != Mobilia.SACOS_DE_LIXO || dado(l.x(), l.z(), 60) >= SACO_RASGADO) {
+			return -1;
+		}
+		return varianteDoRasgado(l.mobilia(), l.x(), l.z());
 	}
 
 	/** A variante do saco rasgado pela posição: o rasgado de lado, o aberto pelo nó, o murcho (no saco); o grupo com um rasgado (nos sacos); a cor. */

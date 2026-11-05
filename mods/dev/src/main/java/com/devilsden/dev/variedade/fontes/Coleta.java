@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.devilsden.decoracao.LixoNasRuas;
+import com.devilsden.decoracao.Mobilia;
 import com.devilsden.dev.variedade.Fonte;
 import com.devilsden.ruinas.cidade.PontosDeColeta;
 import com.devilsden.ruinas.estrada.Leito;
@@ -17,6 +18,9 @@ import com.devilsden.ruinas.povoado.Povoados;
  * forma), "foco" (cada coluna do lixo novo a até PERTO de um ponto de coleta), "sarjeta" (o miúdo da sarjeta e do meio da pista, longe
  * dos pontos: o "lixo que o vento junta" do LixoNasRuas, só na pista) e "foco_solto" (o lixo novo na CALÇADA longe de todo ponto: a
  * complementaridade, o limite é 0). O foco da lixeira vai a até 2 e o da caçamba a até 3 (LixoNasRuas): PERTO é 6, com a folga da caçamba.
+ * A 3I (05/11/2026): o foco da caçamba de ENTULHO (a até 3 dela, que também é ponto de coleta) cai no "foco" pela mesma conta; os OBJETOS
+ * PERDIDOS da calçada (o guarda-chuva e o calçado, LixoNasRuas, o passo 5 do plano da rua) são a família "perdido": não são lixo de ponto
+ * nenhum (o sinal de quem fugiu, de propósito longe da lixeira), e contá-los no "foco_solto" furaria a complementaridade com o desenho.
  */
 public final class Coleta implements Fonte {
 	/** A distância do foco ao ponto de coleta mais perto que ainda conta como "do ponto" (blocos). */
@@ -51,7 +55,8 @@ public final class Coleta implements Fonte {
 					// longe de todo ponto: o miúdo da sarjeta e do meio da pista (o "lixo que o vento junta", LixoNasRuas, o passo 4 do plano da
 					// rua: só na PISTA, com o teto de 1% dela) é do desenho; na calçada, seria o foco solto
 					boolean naPista = f.leito() != null && f.leito().faixa() == Leito.Faixa.PISTA;
-					String familia = melhor <= PERTO ? "foco" : naPista ? "sarjeta" : "foco_solto";
+					boolean perdido = f.mobilia() == Mobilia.GUARDA_CHUVA || f.mobilia() == Mobilia.OBJETO_PERDIDO;
+					String familia = perdido ? "perdido" : melhor <= PERTO ? "foco" : naPista ? "sarjeta" : "foco_solto";
 					l.add(new Coisa(familia, f.x() + 0.5, f.z() + 0.5, f.mobilia().name(), Povoados.mistura(f.mobilia().ordinal() * 31L + f.rumo())));
 				}
 			}

@@ -12,6 +12,7 @@ import com.devilsden.decoracao.Ambiente;
 import com.devilsden.decoracao.Industria3I;
 import com.devilsden.decoracao.Interiores;
 import com.devilsden.decoracao.InterioresDaIndustria;
+import com.devilsden.decoracao.LixoNasRuas;
 import com.devilsden.decoracao.Metro3I;
 import com.devilsden.decoracao.Mobilia;
 import com.devilsden.decoracao.Rua3I;
@@ -24,6 +25,7 @@ import com.devilsden.ruinas.industria.IndustriasDoMundo;
 import com.devilsden.ruinas.industria.PlantaDaIndustria;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.presidio.PlantaDoPresidio;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -49,7 +51,8 @@ import net.minecraft.server.level.ServerPlayer;
  * As COISAS: as da INDÚSTRIA (a usinagem com a prensa e o posto de solda, cada peça e a variante que a define, o andar caído, o dominó, o
  * galpão com os dois, o turno interrompido, o relógio de ponto na parede, o arrancado e os cartões no chão, a placa de segurança); as da
  * RUA (as mesas na calçada e o guarda-sol, os focos da porta, o bota-fora, a sacola, a folha e o lixo acumulado em cada apoio, o ponto de
- * ônibus, a banca, os móveis da barricada); a do PRESÍDIO (a sacola na concertina); as do METRÔ (o abrigo, o pé da escada, o copo e o
+ * ônibus, a banca, os móveis da barricada; o saco que o mundo troca pelo rasgado e o guarda-chuva e o calçado perdidos na calçada, do lixo
+ * da cota); a do PRESÍDIO (a sacola na concertina); as do METRÔ (o abrigo, o pé da escada, o copo e o
  * perdido da plataforma). As buscas alargam: a indústria e o presídio a 4.000, 16.000 e 32.000; a cidade e o metrô a 2.000, 6.000 e
  * 16.000 (as raras até 32.000); a cidade mais perto primeiro, até bastar.
  */
@@ -58,7 +61,8 @@ final class IrNa3I {
 			"esteira_faltando", "epis", "andar_caido", "domino", "galpao_desabado", "turno", "relogio", "relogio_arrancado", "cartoes_no_chao", "placa");
 	static final List<String> DA_RUA = List.of("mesas", "guarda_sol", "guarda_sol_caido", "guarda_sol_na_mesa", "casco", "copo_lanchonete", "embalagem",
 			"bota_fora", "colchao_em_pe", "sacola_grade", "sacola_cheia", "sacola_tronco", "sacola_muro", "acumulado_fachada", "acumulado_grade",
-			"acumulado_abrigo", "folha_grade", "folha_vidro", "folha_poste", "copo_ponto", "banca", "barricada_moveis");
+			"acumulado_abrigo", "folha_grade", "folha_vidro", "folha_poste", "copo_ponto", "banca", "barricada_moveis", "saco_rasgado",
+			"guarda_chuva_calcada", "calcado_calcada");
 	static final List<String> DO_PRESIDIO = List.of("sacola_concertina");
 	static final List<String> DO_METRO = List.of("abrigo_metro", "acumulado_escada", "copo_metro", "perdido_metro");
 	static final int[] ALCANCES_LONGE = {4000, 16000, 32000};
@@ -223,6 +227,26 @@ final class IrNa3I {
 				for (Rua3I.Item i : Rua3I.daRua(r, x0, z0)) {
 					l.add(new DaCidade(i, "rua"));
 				}
+				// o lixo da cota (LixoNasRuas): o saco que o mundo troca pelo rasgado (Rua3I.rasgado, a conta do construir) e os objetos
+				// perdidos da calçada (o passo 5 do plano da rua); só no topo inteiro, onde o mundo os põe
+				List<Trecho> trechos = r.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+				List<LixoNasRuas.Lixo> montes = new ArrayList<>(LixoNasRuas.doChunk(trechos, x0, z0));
+				montes.addAll(LixoNasRuas.focosDoChunk(r, trechos, x0, z0));
+				for (LixoNasRuas.Lixo m : montes) {
+					int rasgado = Rua3I.rasgado(m);
+					boolean perdido = m.mobilia() == Mobilia.GUARDA_CHUVA || m.mobilia() == Mobilia.OBJETO_PERDIDO;
+					if (rasgado < 0 && !perdido) {
+						continue;
+					}
+					double topo = LixoNasRuas.topoDaColuna(r, m);
+					if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
+						continue;
+					}
+					Mobilia qual = rasgado >= 0 ? Mobilia.SACO_DE_LIXO_RASGADO : m.mobilia();
+					int v = rasgado >= 0 ? rasgado : LixoNasRuas.variante(m.mobilia(), m.x(), m.z());
+					l.add(new DaCidade(new Rua3I.Item(m.x(), (int) Math.rint(topo), m.z(), qual, m.rumo(), Mobilia.Estado.GASTO, v, Rua3I.Apoio.CHAO),
+							"lixo"));
+				}
 			}
 		}
 		List<DaCidade> pronta = List.copyOf(l);
@@ -263,6 +287,9 @@ final class IrNa3I {
 			case "copo_ponto" -> m == Mobilia.COPO_DESCARTAVEL && rua;
 			case "banca" -> rua && (m == Mobilia.REVISTAS || m == Mobilia.PILHA_DE_JORNAIS || m == Mobilia.JORNAL_ENROLADO);
 			case "barricada_moveis" -> rua && (m == Mobilia.SOFA || m == Mobilia.GELADEIRA || m == Mobilia.GUARDA_ROUPA || m == Mobilia.COLCHAO_NO_CHAO);
+			case "saco_rasgado" -> m == Mobilia.SACO_DE_LIXO_RASGADO && d.de().equals("lixo");
+			case "guarda_chuva_calcada" -> m == Mobilia.GUARDA_CHUVA && d.de().equals("lixo");
+			case "calcado_calcada" -> m == Mobilia.OBJETO_PERDIDO && d.de().equals("lixo");
 			default -> false;
 		};
 	}

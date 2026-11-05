@@ -160,7 +160,10 @@ cima, virado pelo vento, só a armação) e o calçado (o chinelo, o tênis de l
   abrigo (10%) e no pé do poste inteiro (2,5%); o foco do ponto de ônibus (40% dos pontos da metrópole, 20% dos da vila); os jornais da
   banca aberta e revirada (85% delas); o bota-fora (0,4% das casas: λ 0,33 por 10 km de rua, o teto da ficha 0,5).
 - **A cota de hoje fica**: os montes e os focos de antes saem iguais, na mesma ordem (o `Frente3ITest.osFocosDaRuaSoAcrescentam`: 1.419
-  focos iguais em 1.330 ruas); o que a 3I acrescenta vai no fim da lista (306 guarda-chuvas, 250 objetos, 44 do foco da caçamba).
+  focos iguais em 1.330 ruas); o que a 3I acrescenta vai no fim da lista (306 guarda-chuvas, 250 objetos, 44 do foco da caçamba). No
+  medidor de repetição (a fonte `lixo`, a `Coleta` do dev), o perdido é a família `perdido`, longe da lixeira de propósito (fora do
+  `foco_solto`, que segue em 0: o build inteiro de 05/11/2026 furou nele, 68, antes da família), e o foco da caçamba de entulho cai no
+  `foco` (ela também é ponto de coleta).
 - **Medido** (o `Frente3ITest`, nas 7 cidades do mundo de teste 11 e nas lojas de mais 6 metrópoles, 05/11/2026): as mesas em 20% dos 94
   bares e lanchonetes; o casco em 38 portas de bar, o copo em 20 de lanchonete e em 30 pontos, a embalagem em 110 lugares; o lixo
   acumulado em 11 fachadas, 7 grades e 18 abrigos; a sacola em 23 grades, 7 troncos e 1 muro; a folha em 7 grades, 4 postes e 1 vidro; 78

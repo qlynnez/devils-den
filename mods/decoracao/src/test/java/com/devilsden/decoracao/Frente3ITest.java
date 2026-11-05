@@ -602,8 +602,8 @@ class Frente3ITest {
 				}
 				// a troca do saco pelo rasgado (no mundo: os sacos dos focos e dos montes, pela posição)
 				for (LixoNasRuas.Lixo l : com) {
-					if ((l.mobilia() == Mobilia.SACO_DE_LIXO || l.mobilia() == Mobilia.SACOS_DE_LIXO) && Rua3I.dado(l.x(), l.z(), 60) < Rua3I.SACO_RASGADO) {
-						rasgado[Rua3I.varianteDoRasgado(l.mobilia(), l.x(), l.z())]++;
+					if (Rua3I.rasgado(l) >= 0) {
+						rasgado[Rua3I.rasgado(l)]++;
 					}
 				}
 				ruas++;
@@ -615,8 +615,8 @@ class Frente3ITest {
 				for (int z0 = Math.floorDiv(c.z() - raio, 16) * 16; z0 <= c.z() + raio && chunks < 600; z0 += 16) {
 					chunks++;
 					for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(r.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
-						if ((l.mobilia() == Mobilia.SACO_DE_LIXO || l.mobilia() == Mobilia.SACOS_DE_LIXO) && Rua3I.dado(l.x(), l.z(), 60) < Rua3I.SACO_RASGADO) {
-							rasgado[Rua3I.varianteDoRasgado(l.mobilia(), l.x(), l.z())]++;
+						if (Rua3I.rasgado(l) >= 0) {
+							rasgado[Rua3I.rasgado(l)]++;
 						}
 					}
 				}
