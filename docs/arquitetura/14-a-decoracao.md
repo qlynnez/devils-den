@@ -757,7 +757,9 @@ parte 3): na regra de antes e no mundo sem a parte 3, nada da 3I nasce, e as dig
   na parede e o arrancado no chão; o guarda-sol no pé e na mesa; o colchão em pé; o lixo acumulado na parede, no canto e na grade; as
   porta-pallets do dominó) encosta no plano do que a segura (o painel a 7 px do bloco de trás, z = 23; o cano do poste, z = 22; a parede, z =
   16; o chão, y = 0; a seguinte do dominó, x = 16 ou 0), a menos de 0,02 px, por um elemento grosso, sem passar dele e sem pedaço solto:
-  124 modelos (as variantes e os gastos), nenhum solto. Na amostra, cada item da rua com a variante do apoio dele.
+  124 modelos (as variantes e os gastos), nenhum solto. Na amostra, cada item da rua com a variante do apoio dele. E o GIRO QUE O JOGO
+  ACEITA (o `GiroDosModelosTest`): todo modelo da decoração só gira 0, 22,5 ou 45 graus (o de 12 do estrado do andar caído e da pilha de
+  pizzas virava o cubo roxo do modelo que falta na 1ª rodada de fotos).
 - **As provas** (o `Frente3ITest`): a indústria nas faixas e a regra do mundo dela; o turno; a rua nas faixas (cada "onde" à parte, o
   mínimo do que define cada variante); a regra do mundo da rua (os da calçada no topo inteiro dela, os da beira no chão dela com a parede ou
   a grade atrás, os da grade com o painel atrás); o vento e a calçada da frente; os focos que só acrescentam (1.419 focos de antes iguais em

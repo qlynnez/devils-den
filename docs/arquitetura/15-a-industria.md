@@ -216,7 +216,8 @@ posto de solda, a esteira de roletes, o relógio de ponto, a porta-pallet desaba
   alta tensão perto do quadro elétrico).
 - **O TURNO INTERROMPIDO** (a cena IN 26, a única sem saque; `Industria3I.loteDoTurno`): num galpão de planta de pé (a metalúrgica, a
   química, os silos, no estado 0,45 ou mais) de 20% dos distritos que o têm (~1 em 8 de todos): nada tombado, a carga em todo trecho reto
-  da esteira, a peça presa em todo torno, nenhuma porta-pallet caída, os EPIs largados ao lado das bancadas (no fim da lista).
+  da esteira, a peça presa em todo torno, nenhuma porta-pallet caída, os EPIs largados ao lado das bancadas (no fim da lista; no mundo, o
+  retoque da 3I põe esses acrescentados, que o Mobiliar.industria não conhece: a 2ª rodada de fotos achou o chão vazio antes do conserto).
 - **Medido** (o `Frente3ITest`, 90 obras de cada tipo; 05/11/2026): a prensa em 33% das 82 usinagens e o posto em 30%; a esteira em 47%
   dos 382 galpões de planta e os EPIs em 37%; o andar caído em 3.880 de 33.373 porta-pallets (11,6%); 22 dominós; o relógio em 41 de 90
   entradas (46%); 557 placas em 719 galpões; o turno em 9 de 71 distritos (12,7%). A prova do limite (o `InterioresDaIndustriaTest.aProvaDoLimiteDa3I`): os
