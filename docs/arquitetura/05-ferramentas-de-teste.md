@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 05/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i, d3-3i_b, d3-3i_c e d3-3i_d
 ---
 
 # Ferramentas de teste
@@ -587,6 +587,73 @@ defensa, a cruz e o ponto de táxi da 3R ([[08-cidades-e-estradas]], "A rua, a o
   (6ª); a defensa amassada do contrato caía numa rua da metrópole, a 335 do centro, e 4 das 19 cruzes da conta, dentro das cidades das
   pontas do trecho: o `Defensas.naCidadeDaPonta` (o raio e mais 40) tira as duas de lá (7ª). Não apareceram no jogo, a até 32.000: o
   táxi da estação (o mundo do teste tem uma estação só) e as duas cruzes.
+
+### A frente 3I da decoração parte 3 (05/11/2026): o /dd decoracao3i, a vitrine e os roteiros d3-3i
+A indústria por dentro, o lixo de verdade da rua com o vento e o metrô da 3I ([[14-a-decoracao]], [[15-a-industria]], [[17-o-lixo-e-o-aterro]],
+[[11-o-metro]]). Os comandos (o `IrNa3I` e a `VitrineDa3I`; proposta do agente):
+- `/dd decoracao3i origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador).
+- `/dd decoracao3i ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA (`lado`,
+  `outro_lado`, `frente`, `tras`, `diagonal`, `diagonal_tras`, `cima`), ALT acima, olhando para ela. As COISAS: da indústria (`usinagem`, a
+  prensa e o posto no mesmo lote; `prensa`, `prensa_sem_correia`, `posto_de_solda`, `cortina_rasgada`, `esteira`, `esteira_faltando`, `epis`,
+  `andar_caido`, `domino`, `galpao_desabado`, o andar caído e o dominó no mesmo lote; `turno`, `relogio`, `relogio_arrancado`,
+  `cartoes_no_chao`, `placa`), da rua (`mesas`, `guarda_sol`, `guarda_sol_caido`, `guarda_sol_na_mesa`, `casco`, `copo_lanchonete`,
+  `embalagem`, `bota_fora`, `colchao_em_pe`, `sacola_grade`, `sacola_cheia`, `sacola_tronco`, `sacola_muro`, `acumulado_fachada`,
+  `acumulado_grade`, `acumulado_abrigo`, `folha_grade`, `folha_vidro`, `folha_poste`, `copo_ponto`, `banca`, `barricada_moveis`), do presídio
+  (`sacola_concertina`) e do metrô (`abrigo_metro`, `acumulado_escada`, `copo_metro`, `perdido_metro`). As buscas alargam: a indústria e o
+  presídio a 4.000, 16.000 e 32.000; a cidade e o metrô a 2.000, 6.000 e 16.000 (as raras até 32.000); a cidade e o distrito mais perto
+  primeiro, até bastar (os itens de cada cidade, feitos uma vez e guardados: 8 cidades).
+- `/dd decoracao3i contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
+- `/dd decoracao3i vitrine` e `/dd decoracao3i vitrine ver N K`: o tablado (a 6 ao sul de quem chama, uma fileira a cada 7 em x, 18
+  fileiras: um bloco novo por fileira, cada variante a 2 blocos da outra; o dominó a 4, com a de pé ao lado) com o que segura cada peça (a
+  parede de concreto, o alambrado, a concertina no alto do alambrado, o poste de luz, o tronco morto, a parede do lado no canto); o "ver"
+  põe a câmera do oeste na janela K (3 peças) da fileira N, na distância da fileira (os miúdos a 2,5; as máquinas a 7).
+
+**As buscas na conta** (o `Decoracao3INasBuscasTest`, no mundo da semente 20261003, da metrópole das rodadas (-2720, -4573)): na metrópole
+mesma, a até ~460 blocos, as mesas (147), o guarda-sol na mesa, o casco, o copo da lanchonete e do ponto, a embalagem, o bota-fora (411), a
+sacola na grade, a cheia, no tronco e no muro, o lixo acumulado da fachada, da grade e do abrigo, a folha na grade, no vidro e no poste, o
+pé da escada e o copo do metrô; a banca na vila de (-4577, -4869), a 1.883; o guarda-sol aberto na vila de (-5235, -6559), a 3.212; o
+distrito de (-2385, -8151), a ~4.400 (o posto de solda, a cortina rasgada, a esteira, o rolete faltando, o andar caído, a placa); a usinagem
+com a prensa e o posto no de (14133, -1311), a 16.466 (e os cartões no chão); a prensa sem a correia no de (19655, 3763), a 24.802; os EPIs
+e o relógio no de (2348, 8635), a ~14.900; o dominó e o galpão desabado no de (14485, -20578), a 22.780; o turno no de (4051, -21126), a
+18.645; o guarda-sol caído e o perdido no metrô na metrópole de (7124, 4425), a ~13.600; o colchão em pé na de (10326, -7978), a 13.103; os
+móveis da barricada na vila de (-11005, 1651), a 10.467; a sacola na concertina no presídio perto de (-2917, 13700), a 18.274; o abrigo no
+metrô em (-19429, 43, 3026), a 18.355. Nenhum relógio arrancado a até 32.000 (a vitrine o mostra).
+
+**Os roteiros** (cada um num mundo novo; a origem em cada lugar que a conta achou, a busca de cada coisa a até 4.000: a lição da 3O, a
+busca longa leva minutos no jogo): `d3-3i` (a vitrine: 68 fotos), `d3-3i_b` (a indústria por dentro, 6 distritos: 20), `d3-3i_c` (a rua e o
+metrô da metrópole das rodadas, a banca e o guarda-sol aberto nas vilas: 29) e `d3-3i_d` (as longes: o guarda-sol caído, o perdido no
+metrô, o colchão em pé, a barricada, a concertina, o abrigo no metrô: 9).
+
+**No jogo, a indústria não fica onde a conta diz** (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]: os lotes dos distritos
+saem outros no chão de verdade). O que o jogo achou (os saida_d3-3i_b.log, _c e _d da pasta de build, 05/11/2026):
+
+| coisa | no jogo |
+|---|---|
+| a esteira, o rolete faltando, o andar caído, a placa por dentro | o distrito de (-2385, -8151): (-2770, 63, -8652), (-2833, 63, -8747), (-2761, 63, -8650), (-2763, 64, -8661) |
+| o posto de solda | o distrito de (4485, -31729), em (5186, 72, -31761), a 24.795 da origem do distrito de (-2385, -8151); nenhuma cortina rasgada a até 32.000 dele |
+| a usinagem com a prensa e o posto, a prensa sem a correia | o distrito de (19785, -17549): (20447, 71, -18210) e (20431, 71, -18149) |
+| os EPIs | o distrito de (2348, 8635), em (2350, 64, 9346) |
+| o relógio de ponto | a entrada do distrito de (-9339, 4539), em (-10072, 65, 4515) |
+| os cartões e o relógio no chão | a entrada do distrito de (32102, -10732), em (31973, 64, -11459) |
+| o dominó e o galpão desabado | o armazém do distrito de (1650, -40008), em (1814, 68, -40737) |
+| o turno interrompido | a metalúrgica do distrito de (16571, -28452), em (16200, 67, -29248) |
+| as mesas, o casco, o copo, a embalagem, o ponto, o abrigo, a grade, o tronco, o muro, a fachada, o bota-fora, o pé da escada, o copo do metrô | a metrópole das rodadas, a até ~410 blocos (as do `Decoracao3INasBuscasTest`, no y do chão do jogo) |
+| a banca e o guarda-sol na mesa | a vila de (-4577, -4869) |
+| o guarda-sol aberto | a vila de (-9933, -16779), a 11.218 da de (-5235, -6559), que não tem |
+| o guarda-sol caído, o perdido no metrô | a metrópole de (7124, 4425): (7375, 67, 4643) e (7113, 63, 4752) |
+| o colchão em pé | a metrópole de (7676, -19995), em (7869, 64, -19632) |
+| os móveis da barricada | a vila de (-11005, 1651), em (-11061, 67, 1749) |
+| a sacola na concertina | o presídio perto de (-2917, 13700), em (-2909, 78, 13727) |
+| o abrigo no metrô | (-19428, 54, 3025), 17 peças |
+
+**As rodadas** (05/11/2026; cada roteiro num mundo novo, `criando o mundo` no log de cada um): `d3-3i` (a vitrine: 68 fotos; o andar caído
+da porta-pallet e a pilha de pizzas saíram como o cubo roxo do modelo que falta: o giro de 12 graus), `d3-3i_b`
+(a indústria: 20; a câmera atrás do pilar e dentro do teto, os galpões escuros), `d3-3i_c` (a rua: 29; a câmera dentro das casas e atrás
+do ônibus), `d3-3i_d` (as longes: 9; o metrô escuro), `d3-3i_e` (o conserto: a vitrine da porta-pallet e da embalagem com o giro de 22,5, a
+indústria com a visão noturna e a câmera que para antes do primeiro bloco cheio: 26), `d3-3i_f` (a rua de novo, com a vista de cima e a de
+perto, e o metrô da metrópole com a visão noturna: 44) e `d3-3i_g` (as longes de novo e o turno: 15; os EPIs que o turno acrescenta só
+apareceram no jogo depois do conserto do retoque, WIP 7). As fotos que valem, com as legendas, estão no legendas_3i.json da pasta de
+build (5 pranchas, 118 fotos).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
