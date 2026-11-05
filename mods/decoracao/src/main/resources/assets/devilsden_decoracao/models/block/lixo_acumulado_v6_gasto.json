@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/lixo_acumulado_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_acumulado_po_gasto",
+    "d3i_acumulado_po": "devilsden_decoracao:block/d3i_acumulado_po_gasto",
+    "vidro_marrom": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "lata_vermelha": "devilsden_decoracao:block/lata_vermelha_gasto",
+    "jornal": "devilsden_decoracao:block/jornal_gasto"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/embalagem_de_comida_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_papel_pardo_gasto",
+    "d3i_papel_pardo": "devilsden_decoracao:block/d3i_papel_pardo_gasto"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_tenis_branco",
+    "d3i_tenis_branco": "devilsden_decoracao:block/d3i_tenis_branco",
+    "d3i_sola_branca": "devilsden_decoracao:block/d3i_sola_branca"
+  },
+  "elements": [
+    {
+      "from": [
+        6.2,
+        0,
+        4.5
+      ],
+      "to": [
+        9.3,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            14,
+            9.3,
+            16.0
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            14,
+            9.3,
+            16.0
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            14,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            14,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            4.5,
+            9.3,
+            11
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            4.5,
+            9.3,
+            11
+          ],
+          "texture": "#d3i_tenis_branco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        4
+      ],
+      "to": [
+        9.5,
+        3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13,
+            9.5,
+            14
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "south": {
+          "uv": [
+            6,
+            13,
+            9.5,
+            14
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "east": {
+          "uv": [
+            4,
+            13,
+            11,
+            14
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "west": {
+          "uv": [
+            4,
+            13,
+            11,
+            14
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "up": {
+          "uv": [
+            6,
+            4,
+            9.5,
+            11
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "down": {
+          "uv": [
+            6,
+            4,
+            9.5,
+            11
+          ],
+          "texture": "#d3i_sola_branca"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

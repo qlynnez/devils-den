@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/epis_largados_v9",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "d3i_bico_de_aco": "devilsden_decoracao:block/d3i_bico_de_aco_gasto",
+    "d3i_couro_botina": "devilsden_decoracao:block/d3i_couro_botina_gasto",
+    "d3i_dentro_do_saco": "devilsden_decoracao:block/d3i_dentro_do_saco_gasto",
+    "d3i_capacete_amarelo": "devilsden_decoracao:block/d3i_capacete_amarelo_gasto",
+    "d3i_carneira": "devilsden_decoracao:block/d3i_carneira_gasto"
+  }
+}

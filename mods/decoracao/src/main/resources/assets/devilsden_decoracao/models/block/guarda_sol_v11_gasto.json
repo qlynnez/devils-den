@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/guarda_sol_v11",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3i_lona_azul": "devilsden_decoracao:block/d3i_lona_azul_gasto"
+  }
+}

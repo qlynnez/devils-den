@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/prateleira_porta_pallet_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_laranja_gasto",
+    "aco_laranja": "devilsden_decoracao:block/aco_laranja_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto"
+  }
+}

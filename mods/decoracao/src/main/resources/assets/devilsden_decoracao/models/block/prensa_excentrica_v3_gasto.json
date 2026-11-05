@@ -1,0 +1,14 @@
+{
+  "parent": "devilsden_decoracao:block/prensa_excentrica_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_tinta_verde_gasto",
+    "d3i_tinta_verde": "devilsden_decoracao:block/d3i_tinta_verde_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d3i_zebra": "devilsden_decoracao:block/d3i_zebra_gasto",
+    "d3i_volante": "devilsden_decoracao:block/d3i_volante_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto"
+  }
+}

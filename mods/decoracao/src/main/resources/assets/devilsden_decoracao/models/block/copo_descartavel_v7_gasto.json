@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/copo_descartavel_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_copo_branco_gasto",
+    "d3i_copo_branco": "devilsden_decoracao:block/d3i_copo_branco_gasto",
+    "d3i_tampa_de_copo": "devilsden_decoracao:block/d3i_tampa_de_copo_gasto",
+    "d3i_canudo_azul": "devilsden_decoracao:block/d3i_canudo_azul_gasto"
+  }
+}

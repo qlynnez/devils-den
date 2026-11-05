@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_copo_amarelo",
+    "d3i_copo_amarelo": "devilsden_decoracao:block/d3i_copo_amarelo",
+    "d3i_tampa_de_copo": "devilsden_decoracao:block/d3i_tampa_de_copo"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        0,
+        6
+      ],
+      "to": [
+        10.5,
+        1.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3i_copo_amarelo"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            14.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3i_copo_amarelo"
+        },
+        "east": {
+          "uv": [
+            6,
+            14.5,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_copo_amarelo"
+        },
+        "west": {
+          "uv": [
+            6,
+            14.5,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_copo_amarelo"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            6,
+            10.5,
+            10
+          ],
+          "texture": "#d3i_copo_amarelo"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            6,
+            10.5,
+            10
+          ],
+          "texture": "#d3i_copo_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        4
+      ],
+      "to": [
+        12.5,
+        0.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        },
+        "south": {
+          "uv": [
+            9,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.5,
+            7.5,
+            16.0
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.5,
+            7.5,
+            16.0
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        },
+        "up": {
+          "uv": [
+            9,
+            4,
+            12.5,
+            7.5
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        },
+        "down": {
+          "uv": [
+            9,
+            4,
+            12.5,
+            7.5
+          ],
+          "texture": "#d3i_tampa_de_copo"
+        }
+      }
+    }
+  ]
+}

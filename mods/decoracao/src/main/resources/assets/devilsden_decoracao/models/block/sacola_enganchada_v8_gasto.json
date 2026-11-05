@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/sacola_enganchada_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_sacola_preta_gasto",
+    "d3i_sacola_preta": "devilsden_decoracao:block/d3i_sacola_preta_gasto"
+  }
+}

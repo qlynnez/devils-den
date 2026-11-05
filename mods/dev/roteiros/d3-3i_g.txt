@@ -1,0 +1,91 @@
+# A FRENTE 3I (05/11/2026): a 7ª rodada, AS LONGES DE NOVO, num mundo NOVO (teste_d3_3i_g), a semente 20261003. A 4ª rodada (d3-3i_d)
+# saiu escura no metrô (o abrigo e o perdido: agora com a visão noturna) e longe demais na barricada e no colchão em pé (agora a câmera para
+# antes do primeiro bloco cheio, e as vistas de cima). E o turno com os EPIs que ele acrescenta (a 1ª rodada achou o EPI do turno
+# na conta e o chão vazio no jogo: o retoque agora os põe). As origens nos lugares que o jogo achou: o abrigo em (-19428, 54, 3025), o perdido
+# em (7113, 63, 4752), o colchão em pé em (7869, 64, -19632), a geladeira da barricada em (-11061, 67, 1749).
+mundo teste_d3_3i_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ o abrigo no metrô
+comando dd decoracao3i origem -19429 3026
+comando dd decoracao3i ir abrigo_metro 0 diagonal 5 1
+sincronizar 40000
+esperar 500
+foto d3i_g_abrigo_no_metro
+comando dd decoracao3i ir abrigo_metro 0 lado 6 1
+sincronizar 12000
+esperar 160
+foto d3i_g_abrigo_no_metro_lado
+comando dd decoracao3i ir abrigo_metro 0 frente 4 2
+sincronizar 12000
+esperar 160
+foto d3i_g_abrigo_no_metro_frente
+# ------------------------------------------------------------------------------------------ a metrópole de (7124, 4425): o perdido na plataforma
+comando dd decoracao3i origem 7124 4425
+comando dd decoracao3i ir perdido_metro 0 lado 2 1
+sincronizar 40000
+esperar 500
+foto d3i_g_perdido_na_plataforma
+comando dd decoracao3i ir perdido_metro 0 outro_lado 2 1
+sincronizar 12000
+esperar 160
+foto d3i_g_perdido_na_plataforma_outro_lado
+comando effect clear @s minecraft:night_vision
+# ------------------------------------------------------------------------------------------ a metrópole de (7676, -19995): o colchão em pé do bota-fora
+comando dd decoracao3i origem 7676 -19995
+comando dd decoracao3i ir colchao_em_pe 0 frente 3 1
+sincronizar 40000
+esperar 500
+foto d3i_g_colchao_em_pe
+comando dd decoracao3i ir colchao_em_pe 0 diagonal 4 2
+sincronizar 12000
+esperar 160
+foto d3i_g_colchao_em_pe_diagonal
+comando dd decoracao3i ir colchao_em_pe 0 cima 0 5
+sincronizar 12000
+esperar 160
+foto d3i_g_colchao_em_pe_cima
+# ------------------------------------------------------------------------------------------ a vila de (-11005, 1651): os móveis da barricada
+comando dd decoracao3i origem -11005 1651
+comando dd decoracao3i ir barricada_moveis 0 cima 0 7
+sincronizar 40000
+esperar 500
+foto d3i_g_barricada_moveis_cima
+comando dd decoracao3i ir barricada_moveis 0 frente 5 2
+sincronizar 12000
+esperar 160
+foto d3i_g_barricada_moveis_frente
+comando dd decoracao3i ir barricada_moveis 1 diagonal 5 2
+sincronizar 12000
+esperar 160
+foto d3i_g_barricada_moveis_outro
+# ------------------------------------------------------------------------------------------ o turno de novo (os EPIs que ele acrescenta: o retoque agora os põe)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao3i origem 2348 8635
+comando dd decoracao3i ir epis 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_g_epis
+comando dd decoracao3i ir epis 0 cima 0 2
+sincronizar 12000
+esperar 160
+foto d3i_g_epis_de_cima
+comando dd decoracao3i ir epis 1 diagonal 2 1
+sincronizar 12000
+esperar 160
+foto d3i_g_epis_outro
+comando dd decoracao3i origem 16571 -28452
+comando dd decoracao3i ir turno 0 diagonal 6 2
+sincronizar 40000
+esperar 500
+foto d3i_g_turno
+comando effect clear @s minecraft:night_vision
+sair

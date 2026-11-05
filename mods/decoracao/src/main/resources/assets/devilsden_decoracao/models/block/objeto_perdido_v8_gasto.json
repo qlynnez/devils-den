@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/objeto_perdido_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_bone_vermelho_gasto",
+    "d3i_bone_vermelho": "devilsden_decoracao:block/d3i_bone_vermelho_gasto"
+  }
+}

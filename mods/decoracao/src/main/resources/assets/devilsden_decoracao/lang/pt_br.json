@@ -180,5 +180,20 @@
   "block.devilsden_decoracao.painel_de_palhetas": "Painel de palhetas (vazio)",
   "block.devilsden_decoracao.monitor_de_voo": "Monitor de voo (apagado)",
   "block.devilsden_decoracao.placa_de_pictograma": "Placa de pictograma",
-  "block.devilsden_decoracao.carrinho_de_bagagem": "Carrinho de bagagem"
+  "block.devilsden_decoracao.carrinho_de_bagagem": "Carrinho de bagagem",
+  "block.devilsden_decoracao.prensa_excentrica": "Prensa excêntrica (parada)",
+  "block.devilsden_decoracao.posto_de_solda": "Posto de solda",
+  "block.devilsden_decoracao.esteira_de_roletes": "Esteira de roletes (parada)",
+  "block.devilsden_decoracao.relogio_de_ponto": "Relógio de ponto",
+  "block.devilsden_decoracao.epis_largados": "EPIs largados",
+  "block.devilsden_decoracao.saco_de_lixo_rasgado": "Saco de lixo rasgado",
+  "block.devilsden_decoracao.casco_de_garrafa": "Casco de garrafa",
+  "block.devilsden_decoracao.copo_descartavel": "Copo descartável",
+  "block.devilsden_decoracao.embalagem_de_comida": "Embalagem de comida",
+  "block.devilsden_decoracao.sacola_enganchada": "Sacola enganchada",
+  "block.devilsden_decoracao.lixo_acumulado": "Lixo acumulado pelo vento",
+  "block.devilsden_decoracao.guarda_chuva": "Guarda-chuva perdido",
+  "block.devilsden_decoracao.objeto_perdido": "Objeto perdido",
+  "block.devilsden_decoracao.guarda_sol": "Guarda-sol",
+  "block.devilsden_decoracao.folha_presa": "Folha de jornal presa"
 }

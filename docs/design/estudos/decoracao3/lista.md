@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 31/10/2026
+atualizado: 05/11/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -802,17 +802,17 @@ objeto pequeno e a cena.
   sem (o esqueleto dos roletes); a correia rasgada pendurada no vão; caída ao longo da linha; roletes faltando; a brita velha no V ou o pó de
   cimento; o trecho caído (raro). O bloco no eixo, como o poste. Na onda 1, na mina; a troca nos silos e no alto-forno muda a digital (o dono
   decide pelas fotos).
-- [ ] **B** `prensa_excentrica` — a prensa de estampar com o volante ⚑ · **3I** · [IN 3]
+- [x] **B** `prensa_excentrica` — a prensa de estampar com o volante ⚑ · **3I** · [IN 3]
   Onde: a usinagem · 35%. Variações: o corpo em C ou a de duas colunas; o volante com a correia, sem a correia, sem o volante; a grade no
   lugar, aberta ou arrancada no chão; a chapa esquecida debaixo do martelo; 3 cores; não tomba.
-- [ ] **B** `posto_de_solda` — a cortina, a máquina de solda e o carrinho de oxicorte · **3I** · [IN 4]
+- [x] **B** `posto_de_solda` — a cortina, a máquina de solda e o carrinho de oxicorte · **3I** · [IN 4]
   Onde: a usinagem; a oficina da mina; as mecânicas · 40%. Variações: a cortina inteira, rasgada ou caída; o vermelho-escuro, o âmbar, o
   verde-escuro; a máquina com os cabos, sem os cabos (o cobre levado) ou aberta; o carrinho com um cilindro faltando ou tombado.
-- [ ] **B** `esteira_de_roletes` — a esteira de roletes, a linha no chão ⚑ · **3I** · [IN 7]
+- [x] **B** `esteira_de_roletes` — a esteira de roletes, a linha no chão ⚑ · **3I** · [IN 7]
   Onde: a usinagem, o envase, o ensacamento, o armazém · comum nas salas de planta. Variações: o reto, a curva, a ponta; gasto (roletes
   faltando); caído (um pé dobrado); a carga: a caixa, o saco, nada, a caixa caída do lado; o trecho solto largado. A família de desenho da
   `esteira_de_bagagem`.
-- [ ] **B** `relogio_de_ponto` — o relógio de ponto e o porta-cartões · **3I** · [IN 22]
+- [x] **B** `relogio_de_ponto` — o relógio de ponto e o porta-cartões · **3I** · [IN 22]
   Onde: a entrada do distrito; o escritório da mina · um por obra. Variações: o relógio inteiro, sem o vidro ou arrancado (os furos na
   parede e o relógio no chão); o porta-cartões cheio, pela metade, vazio; de 0 a 6 cartões no chão; bege ou cinza. O mostrador do relógio de
   hoje.
@@ -858,14 +858,14 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **B** `porta_pallet_desabado` — a porta-pallet com o andar caído e o dominó · **3I** (+3C) · [IN 21]
+- [x] **B** `porta_pallet_desabado` — a porta-pallet com o andar caído e o dominó · **3I** (+3C) · [IN 21]
   Onde: os galpões; o estoque do mercado · ocasional; o dominó raro. Variações: o andar de baixo, o do meio ou o de cima; a longarina
   inclinada ou caída inteira; o pallet com as caixas, com os sacos ou vazio; o dominó de 3 a 6; sem a empilhadeira em 40% dos dominós (a
   empilhadeira dentro do galpão pelo Carros).
 
 #### Objeto pequeno
 
-- [ ] **B** `epis_largados` — as botinas, o capacete, as luvas, o protetor de ouvido · **3I** · [IN 24]
+- [x] **B** `epis_largados` — as botinas, o capacete, as luvas, o protetor de ouvido · **3I** · [IN 24]
   Onde: o vestiário; os galpões; a mina ao ar · comum no vestiário, raro ao ar. Variações: as 4 formas e as combinações; o capacete branco,
   amarelo, azul, verde ou vermelho; 2 arranjos; o gasto. O capacete é o dos `capacetes_no_gancho` de hoje; as botinas, do módulo do calçado.
 - [ ] **C** `miudos_dos_silos` — o saco de cimento empedrado e a caneca caída · **4A** · [IN 15]
@@ -879,7 +879,7 @@ objeto pequeno e a cena.
   Onde: as subestações do distrito · rara (~1 em 3 distritos), uma por distrito. Variações: só a canaleta aberta (60%) ou o pátio inteiro;
   o rombo no alambrado (50%); a picape dos ladrões com o cabo enrolado na caçamba (10%, um extra novo da picape). Usa a `chave_seccionadora`
   e o `carretel_de_cabo` (3O); o `banco_de_baterias` saqueado entra na onda 4.
-- [ ] **B** `turno_interrompido` — o turno interrompido · **3I** · [IN 26]
+- [x] **B** `turno_interrompido` — o turno interrompido · **3I** · [IN 26]
   Onde: os galpões de planta, a sala de controle, a oficina da mina · rara (~1 em 8 distritos). Variações: a usinagem (as peças no torno e
   na prensa); o envase (as bombonas em fila, uma tampa ao lado); o ensacamento (os sacos na esteira, um caído no fim: com a ensacadeira, onda
   4); a oficina da mina (o pneu gigante a meio de trocar); só no prédio inteiro ou gasto. A única cena sem saque.
@@ -967,14 +967,14 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Capacidade nova de colocação
 
-- [ ] **B** base 3 — a calçada da frente (não conta entre os 289) · **3I** · [julgamento, a calçada da frente]
+- [x] **B** base 3 — a calçada da frente (não conta entre os 289) · **3I** · [julgamento, a calçada da frente]
   O ao ar defronte da loja e da casa, fora da cota do lixo e da frente da porta (o modo do `LixoNasRuas`: o topo da calçada pela conta).
   Servem: as `mesas_na_calcada`, a `cena_bota_fora`, a `barricada_dos_moradores` (os móveis na pista), a `gaiola_de_botijoes` (se não for
   peça do posto), a cadeira na calçada do `quintal_e_varanda`, o rastro na calçada do `mercado_saqueado`.
-- [ ] **B** base 4 — o ENGANCHADO (não conta entre os 289) · **3I** · [julgamento, o enganchado]
+- [x] **B** base 4 — o ENGANCHADO (não conta entre os 289) · **3I** · [julgamento, o enganchado]
   O bloco de ar ao lado da cerca, da grade, do portão ou do tronco, com o modelo encostado na face (como o PA de dentro), lendo o Volume.
   Serve a `sacola_enganchada`; nas cercas das obras de fora (o aterro, o presídio, as bases), pelas Ruínas.
-- [ ] **B** base 8 — o vento da cidade (não conta entre os 289) · **3I** · [julgamento, o vento]
+- [x] **B** base 8 — o vento da cidade (não conta entre os 289) · **3I** · [julgamento, o vento]
   Um rumo sorteado por cidade: o lixo encosta do lado de baixo do vento. Servem: o `lixo_acumulado`, a `sacola_enganchada`, a folha presa do
   `jornal_dobrado`.
 
@@ -988,7 +988,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Bloco novo
 
-- [ ] **B** `lixo_acumulado` — o lixo que o vento juntou · **3I** · [RU 9]
+- [x] **B** `lixo_acumulado` — o lixo que o vento juntou · **3I** · [RU 9]
   Onde: as fachadas, os abrigos, os alambrados, as escadas do metrô, os térreos abertos · ocasional. Variações: encostado na parede; no
   canto; a faixa ao longo do muro e do alambrado; atrás do banco do abrigo; no pé da escada do metrô (com a areia que desceu); no térreo
   aberto (entrou pela vitrine); os 4 chãos dos biomas; o alto (10 px) e o baixo (4 px). A colisão em degraus de até 8 px, que não fecha o
@@ -1010,11 +1010,11 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   amarrada inteira ou rasgada; as revistas em leque; os 3 amarelados; o enrugado da chuva; os jornais na porta (2 a 5 enrolados empilhados na
   frente do portão, cada um mais amarelo que o de cima: a entrega que ninguém recolheu, pela porta do `PontosDeColeta`); o esquecido no banco
   do ponto; a folha presa no poste, no alambrado ou no vidro do abrigo (com a base 8, onda 3). Sem letra: as colunas em blocos de cinza.
-- [ ] **B** `casco_de_garrafa` — a garrafa de vidro inteira, a quebrada e o gargalo · **3I** · [RU 3]
+- [x] **B** `casco_de_garrafa` — a garrafa de vidro inteira, a quebrada e o gargalo · **3I** · [RU 3]
   Onde: a porta do bar, a calçada, a praça; o bar, a cozinha · ocasional fora, comum no bar. Variações: de pé; deitada; o gargalo partido; só
   o gargalo; o fundo com os dentes; os cacos da cor; a 600 marrom, a long neck marrom e verde, a de vinho, a de cachaça; com e sem o rótulo
   liso; as `garrafas_de_vidro` de hoje refeitas; o engradado com os gargalos à mostra (a variante dos `engradados`).
-- [ ] **B** `saco_de_lixo_rasgado` — o saco rasgado, o aberto pelo nó, o murcho · **3I** · [RU 8]
+- [x] **B** `saco_de_lixo_rasgado` — o saco rasgado, o aberto pelo nó, o murcho · **3I** · [RU 8]
   Onde: onde o saco já vai · comum (25 a 35% dos sacos). Variações: rasgado de lado, com o leque; aberto pelo nó, tombado; murcho e vazio; um
   dos sacos do grupo rasgado; as 3 cores; o leque com os miúdos novos. O estado novo no blockstate do saco: não ocupa mais a cota.
 
@@ -1026,19 +1026,19 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   de conserva aberta, deitada, amassada, enferrujada (a arte da lata de conserva é a dos `produtos_no_chao`, da 1D); o par e o trio (as
   `latas_amassadas` refeitas); na meia-laje. O deslocamento pela posição (o OffsetType do jogo: conferir no MCP mcmodding no 1.20.1) ou os 4
   giros do FACING.
-- [ ] **B** `copo_descartavel` — o copinho de café, o copo com tampa e canudo, o copo americano · **3I** · [RU 4]
+- [x] **B** `copo_descartavel` — o copinho de café, o copo com tampa e canudo, o copo americano · **3I** · [RU 4]
   Onde: o ponto de ônibus, a lanchonete, o metrô; o escritório, perto do bebedouro · ocasional. Variações: de pé; tombado (a tampa solta, o
   canudo fora); amassado; a pilha de copinhos encaixados; o copo americano inteiro e quebrado (o mesmo desenho dos `cacos_de_louca`); as 4
   cores das faixas. O foco novo do ponto pelo `Sinalizacao.pontosDeOnibus`.
-- [ ] **B** `embalagem_de_comida` — a caixa de pizza, a marmita de isopor, o saco de papel, a caixinha de suco · **3I** · [RU 5]
+- [x] **B** `embalagem_de_comida` — a caixa de pizza, a marmita de isopor, o saco de papel, a caixinha de suco · **3I** · [RU 5]
   Onde: a calçada do comércio; a lanchonete, a quitinete, a escola, a cela · ocasional. Variações: a caixa fechada, entreaberta ou aberta; a
   pilha de 2 a 4; a marmita fechada, aberta ou partida; o saco inteiro ou amassado; a caixinha de pé, deitada ou pisada; as cores. Nenhuma
   marca.
-- [ ] **B** `sacola_enganchada` — a sacola presa na cerca, na grade e no galho · **3I** · [RU 7]
+- [x] **B** `sacola_enganchada` — a sacola presa na cerca, na grade e no galho · **3I** · [RU 7]
   Onde: os alambrados, as grades, os portões, as árvores mortas, a cerca do aterro · ocasional. Variações: na grade e no portão; no alambrado
   (1 a 3 em fila na base); na concertina, rasgada nas farpas; no galho (1 ou 2 no alto); enrolada no cano; a cheia pendurada no portão; a
   cheia no chão encostada no muro; as 4 cores; mais do lado de baixo do vento. Pede as bases 4 e 8.
-- [ ] **B** `objetos_perdidos` — o guarda-chuva, o chinelo, o tênis, o sapato e o boné · **3I** · [RU 10]
+- [x] **B** `objetos_perdidos` — o guarda-chuva, o chinelo, o tênis, o sapato e o boné · **3I** · [RU 10]
   Onde: a calçada, a faixa de pedestre, o ponto, o metrô; a sala, o quarto · rara. Variações: o guarda-chuva fechado, aberto de boca para
   cima, virado pelo vento ou só a armação; o chinelo sozinho ou o par separado; o tênis de lado ou de sola para cima; o sapato social; o boné;
   as cores; mais guarda-chuva nas cidades da chuva ácida. O calçado do módulo do calçado (a seção 4); conta na cota como 1 coisa.
@@ -1049,7 +1049,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 
 #### Cena
 
-- [ ] **B** `cena_bota_fora` — os móveis velhos na calçada que a coleta nunca levou · **3I** · [RU 12]
+- [x] **B** `cena_bota_fora` — os móveis velhos na calçada que a coleta nunca levou · **3I** · [RU 12]
   Onde: a frente das casas; o terreno baldio · rara (λ 0,2 a 0,4). Variações: o da mudança (o `colchao_no_chao` em pé, as caixas, as malas, o
   sofá); o da reforma (o entulho, a privada e a pia arrancadas, o vaso quebrado); o da limpeza de casa (a TV, a cadeira, o tapete enrolado, os
   sacos); o grande do terreno baldio (8 a 15 coisas, os pneus: o descarte irregular). Pede a base 3; o terreno baldio pede a leitura dos lotes
@@ -1205,7 +1205,7 @@ O dono: "posters nas paredes, coisas do gênero".
 
 #### Cena
 
-- [ ] **B** `cena_abrigo_no_metro` — a estação que virou abrigo · **3I** · [RU 30]
+- [x] **B** `cena_abrigo_no_metro` — a estação que virou abrigo · **3I** · [RU 30]
   Onde: uma estação por metrópole · raríssima. Variações: na ponta da plataforma; no mezanino; arrumado (a última noite); revirado às pressas;
   com o vagão parado ao lado, as portas abertas. O `colchao_no_chao` e os empréstimos das Ruínas (o catre, a caixa militar, os galões, o
   varal, a lona, a mesa dobrável); o `SAL_CENAS`.
@@ -1304,7 +1304,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: o MERCADO · rara: 3% dos mercados, uma por prédio. Variações: o saque leve (só o fundo, as geladeiras e os caixas); o pesado (o salão
   inteiro); com o rastro na calçada (com a base 3, onda 3); só o estoque; o dominó (3 gôndolas tombadas no mesmo rumo). Usa as gôndolas, as
   prateleiras caídas, os produtos, a caixa arrombada e o `estado_aberto` (todos na 1D) e os carrinhos de hoje; o `SAL_CENAS`.
-- [ ] **B** `mesas_na_calcada` — as mesas e as cadeiras do bar na calçada; o guarda-sol · **3I** · [CO 23]
+- [x] **B** `mesas_na_calcada` — as mesas e as cadeiras do bar na calçada; o guarda-sol · **3I** · [CO 23]
   Onde: a calçada do bar, da lanchonete, da padaria · 25% dos bares. Variações: uma mesa e duas cadeiras; três mesas, uma tombada; o
   guarda-sol aberto ou caído atravessado; só as cadeiras empilhadas na fachada. O guarda-sol é bloco novo (do `guarda_sol`, fundido: também na
   feira e no quintal): aberto, rasgado, fechado, tombado, só as varetas, sem o pé. Pede a base 3.

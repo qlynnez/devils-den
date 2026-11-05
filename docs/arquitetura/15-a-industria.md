@@ -1,7 +1,7 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 31/10/2026
-cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
+atualizado: 05/11/2026
+cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido)
 ---
 
 # A indústria (M4A5, a 1ª rodada, 16/10/2026)
@@ -190,6 +190,41 @@ antes da parte 3 vale, como no mundo semParte3), nada da 3O nasce, e cada digita
   placa 68% e o carretel 56%. Nenhuma linha passa de 80% dos lotes de um tipo (o teste cobra). O saque em 22 de 82 distritos (27%), nunca
   dois; o λ 0,033 por caminhada de 10 km (o teto da ficha, 0,5). A prova do limite: 300 lotes, 4.237 células mudadas, todas da 3O; na regra
   de antes, as obras de antes; as seis digitais da decoração da indústria (o `InterioresDaIndustriaTest`) exatas com a 3O.
+
+## A indústria por dentro (a decoração parte 3, a frente 3I, 05/11/2026)
+
+O pedido do dono é o da decoração parte 3 (a lista executável, `docs/design/estudos/decoracao3/lista.md`, a §3.6: a prensa excêntrica, o
+posto de solda, a esteira de roletes, o relógio de ponto, a porta-pallet desabada, os EPIs largados e a cena do turno interrompido; o
+"+3I" da 3O: a placa de segurança também por dentro). ⚑ Tudo é proposta do agente, para o dono julgar nas fotos. A chave é a `RegraDa3I`
+(decoração): na regra de antes e no mundo sem a parte 3, nada da 3I nasce. O código fica na decoração (o `Industria3I`; o como funciona em
+[[14-a-decoracao]]); aqui, o que a indústria ganhou por dentro:
+- **O pós-passe** (`Industria3I.posPasse`, chamado pelo `InterioresDaIndustria.local` depois das receitas de hoje, com o sorteio próprio):
+  os móveis de antes ficam no lugar e na ordem (a prova do limite: só a variante da porta-pallet troca no lugar), e o que entra vai no fim
+  da lista. A PRENSA EXCÊNTRICA (8 variantes: o corpo em C ou as duas colunas, as 3 cores, sem a correia, sem o volante, a grade aberta e a
+  caída) em 35% das usinagens, encostada, a frente livre; o POSTO DE SOLDA (13: a cortina inteira, rasgada e caída, a máquina com os cabos,
+  a aberta, o carrinho de oxicorte) em 40% das usinagens, a corrida de 4 células com a bancada; a ESTEIRA DE ROLETES (10: a carga, a curva, a
+  ponta, o rolete faltando, o trecho caído, a caixa do lado, o trecho solto) em 50% dos galpões de planta (fora da subestação); os EPIs (13:
+  as botinas, o capacete emborcado com a carneira, as luvas, o abafador) ao lado da bancada, do torno, da prensa, do armário e da
+  porta-pallet, em 35% dos galpões (fora do armazém); o ANDAR CAÍDO da porta-pallet (5 variantes: o de baixo com as caixas ou os sacos, o de
+  cima, a longarina caída inteira, o de cima vazio) em 16% das porta-pallets de frente livre, nunca duas vizinhas (a frente fica reservada:
+  o estrado e as caixas no corredor); o DOMINÓ em 4% dos galpões de 120 células ou mais: a fileira de 3 a 6 tomba em cadeia, cada uma de
+  pé só na beira de baixo do lado da queda, o pé escorregado e o canto de cima apoiado na seguinte, a última de pé (a célula de trás da
+  primeira livre); o tapete de caixas e engradados no corredor.
+- **O relógio de ponto** (12 variantes: na parede, bege ou cinza, os cartões cheio, pela metade ou vazio, sem o vidro, ARRANCADO com os
+  furos na parede; no chão, o porta-cartões caído e os cartões espalhados) na entrada do distrito em 60% (a parede de verdade atrás, no bloco
+  de cima do piso); a PLACA DE SEGURANÇA da 3O por dentro (o bloco dela, na forma de parede: os EPIs e a seta perto das portas, o raio e a
+  alta tensão perto do quadro elétrico).
+- **O TURNO INTERROMPIDO** (a cena IN 26, a única sem saque; `Industria3I.loteDoTurno`): num galpão de planta de pé (a metalúrgica, a
+  química, os silos, no estado 0,45 ou mais) de 18% dos distritos que o têm (~1 em 8 de todos): nada tombado, a carga em todo trecho reto
+  da esteira, a peça presa em todo torno, nenhuma porta-pallet caída, os EPIs largados ao lado das bancadas (no fim da lista; no mundo, o
+  retoque da 3I põe esses acrescentados, que o Mobiliar.industria não conhece: a 2ª rodada de fotos achou o chão vazio antes do conserto).
+- **Medido** (o `Frente3ITest`, 90 obras de cada tipo; 05/11/2026): a prensa em 33% das 82 usinagens e o posto em 30%; a esteira em 47%
+  dos 382 galpões de planta e os EPIs em 37%; o andar caído em 3.880 de 33.373 porta-pallets (11,6%); 22 dominós; o relógio em 41 de 90
+  entradas (46%); 557 placas em 719 galpões; o turno em 9 de 71 distritos (12,7%). A prova do limite (o `InterioresDaIndustriaTest.aProvaDoLimiteDa3I`): os
+  móveis de antes iguais e na mesma ordem, os trocados só a porta-pallet, os novos só da lista da 3I; as digitais de antes exatas na regra
+  de antes e as da 3I travadas (`DIGITAIS_DA_3I`).
+- Fica de fora: a empilhadeira do dominó (a 3C não publicou o contrato); a mina por dentro (a decoração não mobilia a oficina nem o
+  escritório da mina).
 
 ## O que ficou fraco (para a revisão do dono)
 

@@ -1,0 +1,266 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_sola_branca",
+    "d3i_sola_branca": "devilsden_decoracao:block/d3i_sola_branca",
+    "d3i_tenis_azul": "devilsden_decoracao:block/d3i_tenis_azul",
+    "d3i_tenis_branco": "devilsden_decoracao:block/d3i_tenis_branco",
+    "d3i_dentro_do_saco": "devilsden_decoracao:block/d3i_dentro_do_saco"
+  },
+  "elements": [
+    {
+      "from": [
+        8.5,
+        0,
+        4
+      ],
+      "to": [
+        9.5,
+        3.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            12.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            12.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "east": {
+          "uv": [
+            4,
+            12.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "west": {
+          "uv": [
+            4,
+            12.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            4,
+            9.5,
+            11
+          ],
+          "texture": "#d3i_sola_branca"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            4,
+            9.5,
+            11
+          ],
+          "texture": "#d3i_sola_branca"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        4.5
+      ],
+      "to": [
+        8.5,
+        3.1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12.9,
+            8.5,
+            16.0
+          ],
+          "texture": "#d3i_tenis_azul"
+        },
+        "south": {
+          "uv": [
+            6,
+            12.9,
+            8.5,
+            16.0
+          ],
+          "texture": "#d3i_tenis_azul"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            12.9,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_tenis_azul"
+        },
+        "up": {
+          "uv": [
+            6,
+            4.5,
+            8.5,
+            11
+          ],
+          "texture": "#d3i_tenis_azul"
+        },
+        "down": {
+          "uv": [
+            6,
+            4.5,
+            8.5,
+            11
+          ],
+          "texture": "#d3i_tenis_azul"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6.5,
+        3.1,
+        6
+      ],
+      "to": [
+        8.2,
+        3.3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            12.7,
+            8.2,
+            12.9
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            12.7,
+            8.2,
+            12.9
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "east": {
+          "uv": [
+            6,
+            12.7,
+            9,
+            12.9
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "west": {
+          "uv": [
+            6,
+            12.7,
+            9,
+            12.9
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6,
+            8.2,
+            9
+          ],
+          "texture": "#d3i_tenis_branco"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6,
+            8.2,
+            9
+          ],
+          "texture": "#d3i_tenis_branco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        5.9,
+        0.6,
+        8.2
+      ],
+      "to": [
+        6,
+        2.6,
+        10.4
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            8.2,
+            13.4,
+            10.4,
+            15.4
+          ],
+          "texture": "#d3i_dentro_do_saco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.75,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

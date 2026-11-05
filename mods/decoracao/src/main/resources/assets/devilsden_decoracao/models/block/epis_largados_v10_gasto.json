@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/epis_largados_v10",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_raspa_gasto",
+    "d3i_raspa": "devilsden_decoracao:block/d3i_raspa_gasto",
+    "d3i_abafador_laranja": "devilsden_decoracao:block/d3i_abafador_laranja_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

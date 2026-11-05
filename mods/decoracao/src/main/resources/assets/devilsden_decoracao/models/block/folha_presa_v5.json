@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_folha_amarela",
+    "d3i_folha_amarela": "devilsden_decoracao:block/d3i_folha_amarela"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        0,
+        15.75
+      ],
+      "to": [
+        12.0,
+        10.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "east": {
+          "uv": [
+            15.75,
+            6.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "west": {
+          "uv": [
+            15.75,
+            6.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "up": {
+          "uv": [
+            4.0,
+            15.75,
+            12.0,
+            16.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "down": {
+          "uv": [
+            4.0,
+            15.75,
+            12.0,
+            16.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        8.0,
+        14.9
+      ],
+      "to": [
+        11.0,
+        10.0,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            6.0,
+            11.0,
+            8.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            6.0,
+            11.0,
+            8.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "east": {
+          "uv": [
+            14.9,
+            6.0,
+            15.75,
+            8.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "west": {
+          "uv": [
+            14.9,
+            6.0,
+            15.75,
+            8.0
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            14.9,
+            11.0,
+            15.75
+          ],
+          "texture": "#d3i_folha_amarela"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            14.9,
+            11.0,
+            15.75
+          ],
+          "texture": "#d3i_folha_amarela"
+        }
+      }
+    }
+  ]
+}

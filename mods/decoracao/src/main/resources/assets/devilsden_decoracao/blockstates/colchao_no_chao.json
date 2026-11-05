@@ -7,7 +7,7 @@
       "model": "devilsden_decoracao:block/colchao_no_chao_v1"
     },
     "estado=inteiro,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao"
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2"
     },
     "estado=inteiro,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/colchao_no_chao"
@@ -57,7 +57,7 @@
       "y": 90
     },
     "estado=inteiro,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=3": {
@@ -121,7 +121,7 @@
       "y": 180
     },
     "estado=inteiro,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=3": {
@@ -185,7 +185,7 @@
       "y": 270
     },
     "estado=inteiro,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=3": {
@@ -247,7 +247,7 @@
       "model": "devilsden_decoracao:block/colchao_no_chao_v1_gasto"
     },
     "estado=gasto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto"
     },
     "estado=gasto,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
@@ -297,7 +297,7 @@
       "y": 90
     },
     "estado=gasto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=3": {
@@ -361,7 +361,7 @@
       "y": 180
     },
     "estado=gasto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=3": {
@@ -425,7 +425,7 @@
       "y": 270
     },
     "estado=gasto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=3": {
@@ -487,7 +487,7 @@
       "model": "devilsden_decoracao:block/colchao_no_chao_v1_gasto"
     },
     "estado=tombado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto"
     },
     "estado=tombado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
@@ -537,7 +537,7 @@
       "y": 90
     },
     "estado=tombado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=3": {
@@ -601,7 +601,7 @@
       "y": 180
     },
     "estado=tombado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=3": {
@@ -665,7 +665,7 @@
       "y": 270
     },
     "estado=tombado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=3": {
@@ -727,7 +727,7 @@
       "model": "devilsden_decoracao:block/colchao_no_chao_v1"
     },
     "estado=aberto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao"
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2"
     },
     "estado=aberto,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/colchao_no_chao"
@@ -777,7 +777,7 @@
       "y": 90
     },
     "estado=aberto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 90
     },
     "estado=aberto,facing=east,variante=3": {
@@ -841,7 +841,7 @@
       "y": 180
     },
     "estado=aberto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 180
     },
     "estado=aberto,facing=south,variante=3": {
@@ -905,7 +905,7 @@
       "y": 270
     },
     "estado=aberto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2",
       "y": 270
     },
     "estado=aberto,facing=west,variante=3": {
@@ -967,7 +967,7 @@
       "model": "devilsden_decoracao:block/colchao_no_chao_v1_gasto"
     },
     "estado=quebrado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto"
     },
     "estado=quebrado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/colchao_no_chao_gasto"
@@ -1017,7 +1017,7 @@
       "y": 90
     },
     "estado=quebrado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=3": {
@@ -1081,7 +1081,7 @@
       "y": 180
     },
     "estado=quebrado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=3": {
@@ -1145,7 +1145,7 @@
       "y": 270
     },
     "estado=quebrado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/colchao_no_chao_gasto",
+      "model": "devilsden_decoracao:block/colchao_no_chao_v2_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=3": {

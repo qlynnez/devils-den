@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_caixinha_azul",
+    "d3i_caixinha_azul": "devilsden_decoracao:block/d3i_caixinha_azul"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        7
+      ],
+      "to": [
+        11,
+        2.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_caixinha_azul"
+        },
+        "south": {
+          "uv": [
+            6,
+            13.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_caixinha_azul"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#d3i_caixinha_azul"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#d3i_caixinha_azul"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            11,
+            9.5
+          ],
+          "texture": "#d3i_caixinha_azul"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            11,
+            9.5
+          ],
+          "texture": "#d3i_caixinha_azul"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          0,
+          8.25
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

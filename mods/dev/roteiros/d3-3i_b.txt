@@ -1,0 +1,109 @@
+# A FRENTE 3I (05/11/2026): a 2ª rodada, A INDÚSTRIA POR DENTRO, num mundo NOVO (teste_d3_3i_b), a semente 20261003. Cada coisa pela busca
+# do jogo, com a ORIGEM no distrito que o Decoracao3INasBuscasTest achou a partir da metrópole das rodadas (-2720, -4573): o de (-2385, -8151)
+# a ~4.300 (o posto de solda, a esteira, o andar caído, a placa), o de (14133, -1311) a ~16.500 (a usinagem com a prensa e o posto, os
+# cartões no chão), o de (19655, 3763) (a prensa sem a correia), o de (2348, 8635) (os EPIs, o relógio de ponto), o de (14485, -20578) (o
+# dominó, o galpão desabado) e o de (4051, -21126) (o turno); a busca de cada um a até 4.000 (a lição da 3O: a busca longa leva minutos).
+# A câmera dentro do galpão, de 3/4, a 4 a 6 blocos das máquinas e a 2 ou 3 dos miúdos; a chegada a um distrito novo, a espera longa.
+mundo teste_d3_3i_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+# ------------------------------------------------------------------------------------------ o distrito de (-2385, -8151): o posto de solda, a esteira, o andar caído, a placa
+comando dd decoracao3i origem -2385 -8151
+comando dd decoracao3i ir posto_de_solda 0 diagonal 4 1
+sincronizar 40000
+esperar 500
+foto d3i_posto_de_solda
+comando dd decoracao3i ir cortina_rasgada 0 frente 4 1
+sincronizar 12000
+esperar 160
+foto d3i_cortina_rasgada
+comando dd decoracao3i ir esteira 0 diagonal 5 2
+sincronizar 12000
+esperar 160
+foto d3i_esteira
+comando dd decoracao3i ir esteira_faltando 0 lado 3 1
+sincronizar 12000
+esperar 160
+foto d3i_esteira_faltando
+comando dd decoracao3i ir andar_caido 0 frente 4 1
+sincronizar 12000
+esperar 160
+foto d3i_andar_caido
+comando dd decoracao3i ir andar_caido 1 diagonal 4 1
+sincronizar 12000
+esperar 160
+foto d3i_andar_caido_outro
+comando dd decoracao3i ir placa 0 frente 3 0
+sincronizar 12000
+esperar 160
+foto d3i_placa_por_dentro
+# ------------------------------------------------------------------------------------------ o distrito de (14133, -1311): a usinagem com a prensa e o posto, os cartões no chão
+comando dd decoracao3i origem 14133 -1311
+comando dd decoracao3i ir usinagem 0 diagonal 5 2
+sincronizar 40000
+esperar 500
+foto d3i_usinagem_prensa
+comando dd decoracao3i ir usinagem 0 lado 4 1
+sincronizar 12000
+esperar 160
+foto d3i_usinagem_prensa_lado
+comando dd decoracao3i ir cartoes_no_chao 0 cima 0 3
+sincronizar 12000
+esperar 160
+foto d3i_cartoes_no_chao
+# ------------------------------------------------------------------------------------------ o distrito de (19655, 3763): a prensa sem a correia
+comando dd decoracao3i origem 19655 3763
+comando dd decoracao3i ir prensa_sem_correia 0 diagonal 4 1
+sincronizar 40000
+esperar 500
+foto d3i_prensa_sem_correia
+# ------------------------------------------------------------------------------------------ o distrito de (2348, 8635): os EPIs, o relógio de ponto
+comando dd decoracao3i origem 2348 8635
+comando dd decoracao3i ir epis 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_epis
+comando dd decoracao3i ir epis 0 cima 0 3
+sincronizar 12000
+esperar 160
+foto d3i_epis_de_cima
+comando dd decoracao3i ir relogio 0 frente 3 0
+sincronizar 12000
+esperar 160
+foto d3i_relogio
+comando dd decoracao3i ir relogio 0 diagonal 3 0
+sincronizar 12000
+esperar 160
+foto d3i_relogio_diagonal
+# ------------------------------------------------------------------------------------------ o distrito de (14485, -20578): o dominó e o galpão desabado
+comando dd decoracao3i origem 14485 -20578
+comando dd decoracao3i ir domino 0 frente 6 2
+sincronizar 40000
+esperar 500
+foto d3i_domino
+comando dd decoracao3i ir domino 0 diagonal 7 3
+sincronizar 12000
+esperar 160
+foto d3i_domino_diagonal
+comando dd decoracao3i ir galpao_desabado 0 frente 8 3
+sincronizar 12000
+esperar 160
+foto d3i_galpao_desabado
+# ------------------------------------------------------------------------------------------ o distrito de (4051, -21126): o turno interrompido
+comando dd decoracao3i origem 4051 -21126
+comando dd decoracao3i ir turno 0 diagonal 6 2
+sincronizar 40000
+esperar 500
+foto d3i_turno
+comando dd decoracao3i ir turno 0 lado 5 2
+sincronizar 12000
+esperar 160
+foto d3i_turno_lado
+sair

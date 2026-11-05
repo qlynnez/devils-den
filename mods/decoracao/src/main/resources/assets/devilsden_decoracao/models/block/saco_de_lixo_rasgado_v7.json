@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/saco_verde",
+    "saco_verde": "devilsden_decoracao:block/saco_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1.2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14.8,
+            13,
+            16.0
+          ],
+          "texture": "#saco_verde"
+        },
+        "south": {
+          "uv": [
+            3,
+            14.8,
+            13,
+            16.0
+          ],
+          "texture": "#saco_verde"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.8,
+            13,
+            16.0
+          ],
+          "texture": "#saco_verde"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.8,
+            13,
+            16.0
+          ],
+          "texture": "#saco_verde"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#saco_verde"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#saco_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        1.2,
+        5
+      ],
+      "to": [
+        10,
+        2,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            14,
+            10,
+            14.8
+          ],
+          "texture": "#saco_verde"
+        },
+        "south": {
+          "uv": [
+            5,
+            14,
+            10,
+            14.8
+          ],
+          "texture": "#saco_verde"
+        },
+        "east": {
+          "uv": [
+            5,
+            14,
+            8,
+            14.8
+          ],
+          "texture": "#saco_verde"
+        },
+        "west": {
+          "uv": [
+            5,
+            14,
+            8,
+            14.8
+          ],
+          "texture": "#saco_verde"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            10,
+            8
+          ],
+          "texture": "#saco_verde"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            10,
+            8
+          ],
+          "texture": "#saco_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

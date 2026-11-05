@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/casco_de_garrafa_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "vidro_marrom": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "d3i_vidro_dentro": "devilsden_decoracao:block/d3i_vidro_dentro_gasto",
+    "d3i_rotulo": "devilsden_decoracao:block/d3i_rotulo_gasto"
+  }
+}

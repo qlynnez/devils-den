@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/embalagem_de_comida_v9",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_caixinha_laranja_gasto",
+    "d3i_caixinha_laranja": "devilsden_decoracao:block/d3i_caixinha_laranja_gasto"
+  }
+}

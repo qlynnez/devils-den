@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/posto_de_solda_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "d3i_solda_azul": "devilsden_decoracao:block/d3i_solda_azul_gasto",
+    "d3i_solda_azul_vz": "devilsden_decoracao:block/d3i_solda_azul_vz_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -1,0 +1,71 @@
+# A FRENTE 3I (05/11/2026): a 8ª rodada, O LIXO DA COTA NO MUNDO, num mundo NOVO (teste_d3_3i_h), a semente 20261003. O julgamento achou
+# duas linhas só na vitrine: o saco de lixo rasgado (a troca que o mundo faz em 30% dos sacos dos montes e dos focos, no Rua3I.construir) e o
+# guarda-chuva e o calçado perdidos na calçada (o passo 5 do plano da rua; o boné do metrô já saiu na 7ª). As buscas novas do /dd
+# (saco_rasgado, guarda_chuva_calcada, calcado_calcada) a partir da metrópole das rodadas; três de cada, de perto (2 blocos) e de cima.
+mundo teste_d3_3i_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3i origem -2720 -4573
+# ------------------------------------------------------------------------------------------ o saco rasgado (a troca no mundo)
+comando dd decoracao3i ir saco_rasgado 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_h_saco_rasgado_0
+comando dd decoracao3i ir saco_rasgado 0 cima 0 2
+sincronizar 12000
+esperar 160
+foto d3i_h_saco_rasgado_0_cima
+comando dd decoracao3i ir saco_rasgado 1 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_saco_rasgado_1
+comando dd decoracao3i ir saco_rasgado 1 cima 0 2
+sincronizar 12000
+esperar 160
+foto d3i_h_saco_rasgado_1_cima
+comando dd decoracao3i ir saco_rasgado 2 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_saco_rasgado_2
+# ------------------------------------------------------------------------------------------ o guarda-chuva perdido na calçada
+comando dd decoracao3i ir guarda_chuva_calcada 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_h_guarda_chuva_0
+comando dd decoracao3i ir guarda_chuva_calcada 0 cima 0 2
+sincronizar 12000
+esperar 160
+foto d3i_h_guarda_chuva_0_cima
+comando dd decoracao3i ir guarda_chuva_calcada 1 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_guarda_chuva_1
+comando dd decoracao3i ir guarda_chuva_calcada 2 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_guarda_chuva_2
+# ------------------------------------------------------------------------------------------ o calçado perdido na calçada
+comando dd decoracao3i ir calcado_calcada 0 diagonal 2 1
+sincronizar 40000
+esperar 500
+foto d3i_h_calcado_0
+comando dd decoracao3i ir calcado_calcada 0 cima 0 2
+sincronizar 12000
+esperar 160
+foto d3i_h_calcado_0_cima
+comando dd decoracao3i ir calcado_calcada 1 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_calcado_1
+comando dd decoracao3i ir calcado_calcada 2 diagonal 2 1
+sincronizar 20000
+esperar 300
+foto d3i_h_calcado_2
+sair

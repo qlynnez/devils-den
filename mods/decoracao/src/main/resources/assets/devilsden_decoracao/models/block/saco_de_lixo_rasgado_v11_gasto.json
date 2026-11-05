@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/saco_de_lixo_rasgado_v11",
+  "textures": {
+    "particle": "devilsden_decoracao:block/saco_azul_gasto",
+    "saco_azul": "devilsden_decoracao:block/saco_azul_gasto",
+    "d3i_rasgo": "devilsden_decoracao:block/d3i_rasgo_gasto",
+    "lixo": "devilsden_decoracao:block/lixo_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto"
+  }
+}

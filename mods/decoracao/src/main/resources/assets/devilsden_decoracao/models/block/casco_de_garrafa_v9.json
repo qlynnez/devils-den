@@ -1,0 +1,385 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vidro_marrom",
+    "vidro_marrom": "devilsden_decoracao:block/vidro_marrom"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        4.2,
+        0.3,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15.7,
+            4.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "south": {
+          "uv": [
+            3,
+            15.7,
+            4.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "east": {
+          "uv": [
+            3,
+            15.7,
+            5,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "west": {
+          "uv": [
+            3,
+            15.7,
+            5,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            5
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            4.2,
+            5
+          ],
+          "texture": "#vidro_marrom"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.6,
+          0,
+          4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        5
+      ],
+      "to": [
+        9.2,
+        0.3,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            15.7,
+            9.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "south": {
+          "uv": [
+            8,
+            15.7,
+            9.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "east": {
+          "uv": [
+            5,
+            15.7,
+            7,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "west": {
+          "uv": [
+            5,
+            15.7,
+            7,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "up": {
+          "uv": [
+            8,
+            5,
+            9.2,
+            7
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "down": {
+          "uv": [
+            8,
+            5,
+            9.2,
+            7
+          ],
+          "texture": "#vidro_marrom"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.6,
+          0,
+          6
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        9
+      ],
+      "to": [
+        6.2,
+        0.3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15.7,
+            6.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "south": {
+          "uv": [
+            5,
+            15.7,
+            6.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "east": {
+          "uv": [
+            9,
+            15.7,
+            11,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "west": {
+          "uv": [
+            9,
+            15.7,
+            11,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "up": {
+          "uv": [
+            5,
+            9,
+            6.2,
+            11
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "down": {
+          "uv": [
+            5,
+            9,
+            6.2,
+            11
+          ],
+          "texture": "#vidro_marrom"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.6,
+          0,
+          10
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        11,
+        0,
+        10
+      ],
+      "to": [
+        12.2,
+        0.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            15.7,
+            12.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "south": {
+          "uv": [
+            11,
+            15.7,
+            12.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "east": {
+          "uv": [
+            10,
+            15.7,
+            12,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "west": {
+          "uv": [
+            10,
+            15.7,
+            12,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "up": {
+          "uv": [
+            11,
+            10,
+            12.2,
+            12
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "down": {
+          "uv": [
+            11,
+            10,
+            12.2,
+            12
+          ],
+          "texture": "#vidro_marrom"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "to": [
+        13.2,
+        0.3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            15.7,
+            13.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "south": {
+          "uv": [
+            12,
+            15.7,
+            13.2,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.7,
+            6,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.7,
+            6,
+            16.0
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            13.2,
+            6
+          ],
+          "texture": "#vidro_marrom"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            13.2,
+            6
+          ],
+          "texture": "#vidro_marrom"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.6,
+          0,
+          5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

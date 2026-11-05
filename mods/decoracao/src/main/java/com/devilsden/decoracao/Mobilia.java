@@ -117,7 +117,16 @@ public enum Mobilia {
 	MESA_DE_INTERROGATORIO(false, 12), CENTRAL_DE_RADIO(true, 20), QUADRO_DE_INVESTIGACAO(false, 1), RISCOS_NA_PAREDE(false, 1),
 	EPI_DE_PRONTIDAO(true, 28), ROUPA_DE_PROTECAO_QUIMICA(true, 28), MANCHA_NA_BAIA(false, 1), ESTEIRA_DE_BAGAGEM(false, 8),
 	ESTEIRA_DE_RAIO_X(false, 20), BANDEJAS_DA_REVISTA(false, 6), PORTICO_DETECTOR(true, 30), BALCAO_DO_PORTAO(true, 18),
-	PAINEL_DE_PALHETAS(true, 1), MONITOR_DE_VOO(true, 1), PLACA_DE_PICTOGRAMA(true, 1), CARRINHO_DE_BAGAGEM(true, 15);
+	PAINEL_DE_PALHETAS(true, 1), MONITOR_DE_VOO(true, 1), PLACA_DE_PICTOGRAMA(true, 1), CARRINHO_DE_BAGAGEM(true, 15),
+	// ================================================================ a decoração parte 3, onda 3 (a frente 3I, 05/11/2026; a lista §3.6, §3.8, §3.11 e §3.12)
+	// ---- o bloco da 3I (a decoração de fora; os desenhos no lab/decoracao3_3i.py): a prensa excêntrica, o posto de solda, a esteira de
+	// roletes, o relógio de ponto e os EPIs largados da indústria por dentro; o saco de lixo rasgado, o casco de garrafa, o copo
+	// descartável, a embalagem de comida, a sacola enganchada, o lixo acumulado, o guarda-chuva e os objetos perdidos da rua; o guarda-sol
+	// das mesas na calçada; a folha de jornal presa (a 1F a deixou para a onda 3, com o vento) ----
+	PRENSA_EXCENTRICA(false, 31), POSTO_DE_SOLDA(false, 26), ESTEIRA_DE_ROLETES(false, 11), RELOGIO_DE_PONTO(false, 1), EPIS_LARGADOS(false, 3),
+	SACO_DE_LIXO_RASGADO(false, 8), CASCO_DE_GARRAFA(false, 3), COPO_DESCARTAVEL(false, 3), EMBALAGEM_DE_COMIDA(false, 3),
+	SACOLA_ENGANCHADA(false, 1), LIXO_ACUMULADO(false, 8), GUARDA_CHUVA(false, 3), OBJETO_PERDIDO(false, 3), GUARDA_SOL(false, 28),
+	FOLHA_PRESA(false, 1);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -153,7 +162,7 @@ public enum Mobilia {
 	 */
 	public boolean semColisao() {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
-				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this);
+				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this) || SEM_COLISAO_3I.contains(this);
 	}
 
 	/**
@@ -163,7 +172,7 @@ public enum Mobilia {
 	 */
 	public boolean naParede() {
 		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO || NA_PAREDE_1D.contains(this)
-				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this) || NA_PAREDE_2A.contains(this);
+				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this) || NA_PAREDE_2A.contains(this) || NA_PAREDE_3I.contains(this);
 	}
 
 	/**
@@ -191,7 +200,16 @@ public enum Mobilia {
 	 * chão, nas 3 a 5): o BlocoMovelComVariante dá a colisão por ela; os outros, a altura do móvel.
 	 */
 	public int alturaDaVariante(int variante) {
-		return this == EPI_DE_PRONTIDAO && variante >= 3 ? 10 : this.altura;
+		// a 3I (05/11/2026): o posto de solda (a cortina alta, a caída, a máquina, o carrinho), o lixo acumulado (o alto e o baixo, em degraus
+		// que não fecham o caminho) e o guarda-sol (o mastro; a mesa; o caído)
+		return switch (this) {
+			case EPI_DE_PRONTIDAO -> variante >= 3 ? 10 : this.altura;
+			case POSTO_DE_SOLDA -> variante == 5 ? 2 : variante >= 6 && variante <= 9 ? 11 : variante == 10 || variante == 11 ? 16 : variante == 12 ? 5
+					: this.altura;
+			case LIXO_ACUMULADO -> (variante & 1) == 1 ? 4 : this.altura;
+			case GUARDA_SOL -> variante == 8 || variante == 9 ? 2 : variante >= 10 ? 12 : this.altura;
+			default -> this.altura;
+		};
 	}
 
 	/**
@@ -204,7 +222,7 @@ public enum Mobilia {
 
 	/** Um MIÚDO do lixo novo das ruas (a atualização de variação, 17/10/2026): a sacola rasgada, o jornal, as garrafas, as latas, os cacos? */
 	public boolean miudo() {
-		return this.ordinal() >= SACOLA_RASGADA.ordinal() && this.ordinal() <= CACOS_DE_VIDRO.ordinal() || MIUDOS_1F.contains(this);
+		return this.ordinal() >= SACOLA_RASGADA.ordinal() && this.ordinal() <= CACOS_DE_VIDRO.ordinal() || MIUDOS_1F.contains(this) || MIUDOS_3I.contains(this);
 	}
 
 	/** Lixo de VOLUME (a cota do lixo: 1 por célula de 8 blocos de calçada): o saco, os sacos, a caixa, o pneu, o entulho? */
@@ -220,7 +238,7 @@ public enum Mobilia {
 	public boolean precisaDoDeCima() {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
 				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this)
-				|| PEDEM_O_DE_CIMA_2A.contains(this);
+				|| PEDEM_O_DE_CIMA_2A.contains(this) || PEDEM_O_DE_CIMA_3I.contains(this);
 	}
 
 	/**
@@ -236,7 +254,8 @@ public enum Mobilia {
 	/** O modelo (de alguma variante) passa de 16 px: o bloco de cima não fica livre de todo (a parte 2, 17/10/2026)? */
 	public boolean passaDoBloco() {
 		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
-				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this);
+				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this)
+				|| PASSAM_DO_BLOCO_3I.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -262,6 +281,7 @@ public enum Mobilia {
 	public boolean guardado() {
 		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
 				|| GUARDADOS_2A.contains(this);
+		// a 3I não tem guardado novo
 	}
 
 	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
@@ -285,7 +305,7 @@ public enum Mobilia {
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
-				|| DE_MADEIRA_2A.contains(this);
+				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this);
 	}
 
 	/**
@@ -301,8 +321,11 @@ public enum Mobilia {
 			case CADEIRA_GIRATORIA -> 3;
 			case BALCAO -> 4;
 			case MESA_DE_BAR -> 2;
+			// a 3I (05/11/2026): o colchão no chão da 1D ganha o em pé (a 2); a porta-pallet e o tapete, pela ficha da 3I
+			case COLCHAO_NO_CHAO -> 3;
 			// a parte 3: pelas fichas das frentes (abaixo); sem linha, 1
-			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this, 1))));
+			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this,
+					VARIANTES_3I.getOrDefault(this, 1)))));
 		};
 	}
 
@@ -436,6 +459,53 @@ public enum Mobilia {
 			Map.entry(MANCHA_NA_BAIA, 3), Map.entry(ESTEIRA_DE_BAGAGEM, 6), Map.entry(ESTEIRA_DE_RAIO_X, 6), Map.entry(BANDEJAS_DA_REVISTA, 5),
 			Map.entry(PORTICO_DETECTOR, 4), Map.entry(BALCAO_DO_PORTAO, 4), Map.entry(PAINEL_DE_PALHETAS, 7), Map.entry(MONITOR_DE_VOO, 5),
 			Map.entry(PLACA_DE_PICTOGRAMA, 16), Map.entry(CARRINHO_DE_BAGAGEM, 6), Map.entry(ORGANIZADOR_DE_FILA, 6));
+	// ---- a ficha da 3I (a onda 3, 05/11/2026; só a 3I mexe nestas linhas; os desenhos no lab/decoracao3_3i.py) ----
+	// os miúdos (o jogador passa por cima): os EPIs, o casco, o copo, a embalagem, o guarda-chuva e o objeto perdido; a sacola enganchada e a
+	// folha presa encostam no que as segura (sem colisão); o relógio de ponto é de parede (o CIMA); o guarda-sol tem a lona no bloco de cima
+	// (a colisão é só a do mastro: BlocoMovel); o papel, o plástico fino, o pano e o lixo pedem o machado
+	private static final Set<Mobilia> SEM_COLISAO_3I = Set.of(SACOLA_ENGANCHADA, FOLHA_PRESA, EPIS_LARGADOS, CASCO_DE_GARRAFA, COPO_DESCARTAVEL,
+			EMBALAGEM_DE_COMIDA, GUARDA_CHUVA, OBJETO_PERDIDO);
+	private static final Set<Mobilia> NA_PAREDE_3I = Set.of(RELOGIO_DE_PONTO);
+	/** Os MIÚDOS do monte (o sorteio do LixoNasRuas): nenhum da 3I (os dela vão pelos focos e pelas bases; os montes de hoje ficam como estão). */
+	private static final Set<Mobilia> MIUDOS_3I = Set.of();
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_3I = Set.of(GUARDA_SOL);
+	/** A esteira com a bombona passa um pouco do bloco (17 px). */
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_3I = Set.of(ESTEIRA_DE_ROLETES);
+	private static final Set<Mobilia> DE_MADEIRA_3I = Set.of(SACO_DE_LIXO_RASGADO, COPO_DESCARTAVEL, EMBALAGEM_DE_COMIDA, SACOLA_ENGANCHADA,
+			LIXO_ACUMULADO, GUARDA_CHUVA, OBJETO_PERDIDO, GUARDA_SOL, FOLHA_PRESA);
+	/**
+	 * As variantes da 3I (a 0 é o desenho do moveis do lab; a da prateleira porta-pallet e a do tapete são as de hoje; o colchão no chão
+	 * tem o em pé no switch do variantes): a prensa 8 (0 o corpo em C verde, com a correia e a grade; 1 o laranja sem a correia, caída no
+	 * chão; 2 o petróleo sem o volante, a grade aberta; 3 o verde com a grade arrancada no chão da frente e a chapa; 4 o laranja com a
+	 * chapa; 5 a de duas colunas petróleo; 6 a de duas colunas laranja com a chapa; 7 o petróleo com a grade aberta), o posto de solda 13
+	 * (0 a 2 a cortina vermelha, âmbar e verde; 3 e 4 as rasgadas; 5 a caída; 6 e 7 a máquina azul e a laranja com os cabos; 8 a azul sem
+	 * os cabos; 9 a laranja aberta; 10 o carrinho de oxicorte; 11 com um cilindro; 12 tombado), a esteira de roletes 10 (0 vazia; 1 a
+	 * caixa; 2 o saco; 3 a bombona; 4 a curva; 5 a ponta; 6 a gasta; 7 a caída; 8 a caixa caída do lado; 9 o trecho solto de lado), o
+	 * relógio de ponto 12 (na parede: 0 bege cheio; 1 bege pela metade; 2 cinza cheio; 3 cinza vazio; 4 bege sem o vidro; 5 cinza sem o
+	 * vidro; 6 arrancado bege, só os furos e o porta-cartões; 7 arrancado cinza; no CHÃO, a célula debaixo dele: 8 dois cartões; 9 cinco;
+	 * 10 o relógio bege caído e um cartão; 11 o cinza e seis: o de parede não desce para o chão, a regra da 2A), a prateleira porta-pallet 10 (0 a de hoje; 1 o andar de baixo caído com as caixas; 2 o de cima; 3 a longarina
+	 * caída inteira; 4 o de baixo com os sacos; 5 o de cima vazio; o dominó: 6 a 22,5 e 7 a 45 graus para o leste, 8 e 9 para o oeste),
+	 * os EPIs 13 (0 as botinas; 1 a 5 o capacete emborcado branco, amarelo, azul, verde, vermelho; 6 as luvas; 7 e 8 o abafador laranja e
+	 * verde; 9 a botina e o capacete; 10 as luvas e o abafador; 11 os quatro; 12 o gasto), o saco rasgado 12 (o rasgado de lado, o aberto
+	 * pelo nó, o murcho e o grupo com um rasgado, cada um no preto, no verde e no azul), o casco 12 (0 a 600 de pé; 1 deitada; 2 a long
+	 * neck verde; 3 a long neck marrom deitada; 4 a de vinho; 5 a de cachaça; 6 o gargalo partido; 7 só o gargalo; 8 o fundo com os
+	 * dentes; 9 e 10 os cacos marrons e verdes; 11 as duas deitadas), o copo 14 (0 o copinho; 1 amassado; 2 tombado; 3 a pilha; 4 a 7 o de
+	 * tampa e canudo nas 4 cores; 8 e 9 o tombado; 10 o amassado; 11 o americano inteiro; 12 quebrado; 13 os dois copinhos), a embalagem 14
+	 * (0 a pizza fechada; 1 entreaberta; 2 aberta; 3 a pilha; 4 a marmita fechada; 5 aberta; 6 partida; 7 o saco de papel; 8 amassado; 9 a
+	 * 11 a caixinha de pé, de pé, deitada; 12 pisada; 13 a pizza aberta com a caixinha), a sacola 12 (0 a 3 na grade, branca, azul, preta,
+	 * leitosa; 4 alta; 5 duas; 6 na concertina; 7 e 8 no tronco; 9 a cheia pendurada no portão; 10 e 11 a cheia no chão), o lixo
+	 * acumulado 16 (4 × o chão: a areia, o pó, a terra, a cinza; + a forma: 0 na parede alto, 1 na parede baixo, 2 no canto alto, 3 no
+	 * canto baixo), o guarda-chuva 8 (0 e 1 fechado preto e azul-marinho; 2 a 4 aberto de boca para cima, preto, cinza, listrado; 5 e 6
+	 * virado pelo vento; 7 só a armação), o objeto perdido 11 (0 a 3 o chinelo azul, preto, amarelo, verde; 4 e 5 o tênis de lado; 6 de
+	 * sola para cima; 7 o sapato; 8 e 9 o boné; 10 o boné virado), o guarda-sol 13 (0 a 3 aberto no pé, vermelho, amarelo, azul, branco; 4
+	 * rasgado; 5 e 6 fechado; 7 só as varetas; 8 e 9 caído atravessado; 10 e 11 na mesa; 12 fechado na mesa), a folha presa 6 (0 e 1 na
+	 * grade; 2 a pequena; 3 e 4 no poste; 5 na parede), o tapete 2 (o de hoje, o enrolado).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_3I = Map.ofEntries(Map.entry(PRENSA_EXCENTRICA, 8), Map.entry(POSTO_DE_SOLDA, 13),
+			Map.entry(ESTEIRA_DE_ROLETES, 10), Map.entry(RELOGIO_DE_PONTO, 12), Map.entry(PRATELEIRA_PORTA_PALLET, 8), Map.entry(EPIS_LARGADOS, 13),
+			Map.entry(SACO_DE_LIXO_RASGADO, 12), Map.entry(CASCO_DE_GARRAFA, 12), Map.entry(COPO_DESCARTAVEL, 14), Map.entry(EMBALAGEM_DE_COMIDA, 14),
+			Map.entry(SACOLA_ENGANCHADA, 12), Map.entry(LIXO_ACUMULADO, 16), Map.entry(GUARDA_CHUVA, 8), Map.entry(OBJETO_PERDIDO, 11),
+			Map.entry(GUARDA_SOL, 13), Map.entry(FOLHA_PRESA, 6), Map.entry(TAPETE_SUJO, 2));
 
 	/**
 	 * O estado do móvel: o de sempre (já velho), o gasto e o tombado; e, desde a parte 3 (a 1D, 18/10/2026), o ABERTO (as portas e as gavetas

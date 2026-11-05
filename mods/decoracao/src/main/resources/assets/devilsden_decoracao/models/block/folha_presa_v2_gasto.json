@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/folha_presa_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_folha_gasto",
+    "d3i_folha": "devilsden_decoracao:block/d3i_folha_gasto"
+  }
+}

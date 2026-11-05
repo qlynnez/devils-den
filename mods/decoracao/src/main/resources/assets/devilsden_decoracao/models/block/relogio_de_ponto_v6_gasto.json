@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/relogio_de_ponto_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_ponto_bege_gasto",
+    "d3i_ponto_bege": "devilsden_decoracao:block/d3i_ponto_bege_gasto",
+    "d3i_cartoes_cheio": "devilsden_decoracao:block/d3i_cartoes_cheio_gasto",
+    "d3i_furos": "devilsden_decoracao:block/d3i_furos_gasto"
+  }
+}

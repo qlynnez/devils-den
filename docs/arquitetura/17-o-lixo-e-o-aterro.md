@@ -1,7 +1,7 @@
 ---
 title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
 atualizado: 05/11/2026
-cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo
+cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo; desde 05/11/2026, o lixo de verdade da rua da 3I (o Rua3I da decoração: o vento, a calçada da frente, o enganchado, a beira do lote, os miúdos novos; os objetos perdidos e o foco da caçamba na cota do LixoNasRuas)
 ---
 
 # O lixo e o aterro sanitário (a frente 1L da atualização de variação, 17/10/2026)
@@ -139,6 +139,37 @@ primeiras cidades da amostra): 12 caçambas novas, cada uma na frente de um esqu
 | o lado de quarteirão | 35 de 2.558 acima de 10%, todos pelos montes de hoje e pelos pontos (0 pelo lixo novo) | nenhum pelo lixo novo |
 | o aterro | 77 de 247 metrópoles (31%); 0,343 por círculo de 5 km (mundos 11 e 22); λ 0,050 por caminhada de 10 km (60 caminhadas, nenhuma com dois) | 0,26 a 0,48 por círculo; λ ≤ 0,12 |
 | os degraus | 0 vizinhos com mais de 1 de diferença em 12 aterros; da portaria se chega andando à frente de trabalho | — |
+
+## O lixo de verdade da rua (a decoração parte 3, a frente 3I, 05/11/2026)
+
+O pedido do dono é o da decoração parte 3 (a lista, §3.8; as fichas RU 3, 4, 5, 7, 8, 9, 10 e 12) e as palavras dele: "latas no chão,
+garrafas plásticas no chão que não sejam meros pixels, mas que sejam realmente um objeto muito pequeno no chão, mas que seja um objeto
+distinguível". ⚑ Tudo é proposta do agente. O código fica na decoração (`Rua3I`, `LixoNasRuas`; o como funciona em [[14-a-decoracao]]); a
+chave é a `RegraDa3I`. Os miúdos novos têm de 2 a 8 px, com a forma legível de perto: o casco (a garrafa inteira, deitada, o gargalo
+partido, o fundo com os dentes, os cacos), o copo (o copinho de café, o de tampa com o canudo, o tombado com o canudo fora, o americano), a
+embalagem (a caixa de pizza fechada e aberta, a marmita de isopor, o saco de papel, a caixinha), o guarda-chuva (fechado, de boca para
+cima, virado pelo vento, só a armação) e o calçado (o chinelo, o tênis de lado e de sola para cima, o sapato, o boné).
+- **O vento da cidade** (a base 8): o lixo que ele leva encosta na face do obstáculo virada contra ele: o lixo acumulado (a rampa de lixo
+  misturado com o chão do bioma, o alto de 10 px e o baixo de 4, o quarto de cone no canto, o baixo encostado no painel da grade), a sacola
+  e a folha de jornal.
+- **Onde cada coisa fica**: o saco rasgado no lugar de 30% dos sacos dos montes e dos focos (o rasgado de lado, o aberto pelo nó, o
+  murcho; o grupo com um rasgado; 3 cores); os focos da porta do bar (o casco), da lanchonete (o copo) e do comércio (a embalagem) na calçada
+  da frente; os objetos perdidos e o foco da caçamba de entulho na cota (o `PlanoDaRua`: um foco a mais só onde a cota deixa); o lixo
+  acumulado na fachada contra o vento (3% das células da beira), no alambrado e no abrigo do ponto (25% dos abrigos); a sacola nas grades
+  de ~metade dos prédios com cerca, no tronco morto, na concertina do presídio (metade dos presídios); a folha no alambrado, no vidro do
+  abrigo (10%) e no pé do poste inteiro (2,5%); o foco do ponto de ônibus (40% dos pontos da metrópole, 20% dos da vila); os jornais da
+  banca aberta e revirada (85% delas); o bota-fora (0,4% das casas: λ 0,33 por 10 km de rua, o teto da ficha 0,5).
+- **A cota de hoje fica**: os montes e os focos de antes saem iguais, na mesma ordem (o `Frente3ITest.osFocosDaRuaSoAcrescentam`: 1.419
+  focos iguais em 1.330 ruas); o que a 3I acrescenta vai no fim da lista (306 guarda-chuvas, 250 objetos, 44 do foco da caçamba). No
+  medidor de repetição (a fonte `lixo`, a `Coleta` do dev), o perdido é a família `perdido`, longe da lixeira de propósito (fora do
+  `foco_solto`, que segue em 0: o build inteiro de 05/11/2026 furou nele, 68, antes da família), e o foco da caçamba de entulho cai no
+  `foco` (ela também é ponto de coleta).
+- **Medido** (o `Frente3ITest`, nas 7 cidades do mundo de teste 11 e nas lojas de mais 6 metrópoles, 05/11/2026): as mesas em 20% dos 94
+  bares e lanchonetes; o casco em 38 portas de bar, o copo em 20 de lanchonete e em 30 pontos, a embalagem em 110 lugares; o lixo
+  acumulado em 11 fachadas, 7 grades e 18 abrigos; a sacola em 23 grades, 7 troncos e 1 muro; a folha em 7 grades, 4 postes e 1 vidro; 78
+  sacolas na concertina de 8 de 16 presídios; a banca com os jornais em 10 de 11 abertas (80 cidades); 5 móveis em 3 barricadas; o lugar dos
+  ganchos: 22% dos prédios com cerca contra o vento prendem lixo. A variante que define cada coisa sai (o gargalo partido, o copo tombado,
+  a pizza aberta, o guarda-chuva virado, o saco aberto pelo nó, a sacola na concertina, o guarda-sol caído e o na mesa).
 
 ## Onde quebra, e como se percebe
 - **O monte que sumiu:** a lixeira (ou a caçamba) ficou na coluna de um monte de hoje: o ponto é das Ruínas e vem antes; o monte não
