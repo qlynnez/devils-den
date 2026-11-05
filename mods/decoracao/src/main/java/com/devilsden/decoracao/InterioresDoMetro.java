@@ -236,6 +236,8 @@ public final class InterioresDoMetro {
 				fez = true;
 			}
 		}
+		// a onda 3 (a frente 3I, 05/11/2026): o metrô da 3I (o copo, a embalagem, os perdidos, o pé da escada, o abrigo), depois do da 1F
+		fez |= Metro3I.construir(level, x0, z0, rodovias);
 		return fez;
 	}
 }

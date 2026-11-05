@@ -82,9 +82,14 @@ public final class LixoNasRuas {
 	static final int C_PORTA = 23;
 	/** Quantos rolos e o estado dos jornais na porta (a revisão da 1F, 18/10/2026: cada porta com os seus, pela posição). */
 	static final int C_PORTA_QUAL = 24;
+	/** Os objetos perdidos da calçada (a 3I, 05/11/2026: o guarda-chuva e o calçado, na cota): se tem e qual. */
+	static final int C_PERDIDO = 25;
+	static final int C_PERDIDO_QUAL = 26;
+	/** A chance de cada coluna de calçada da metrópole ter um objeto perdido (a vila, 40% dela; a ficha RU 10: 1 a cada 200 a 500). */
+	static final double PERDIDO_NA_CALCADA = 0.004;
 	/** Os canais em uso; 17 a 19 e 25 a 39 de reserva (o LixoNasRuasTest confere que nenhum se repete). */
 	static final int[] CANAIS = {0, 1, 2, 3, C_FOCO, C_QUANTOS, C_ONDE_X, C_ONDE_Z, C_QUAL, C_RUMO, C_MANCHA, C_MANCHA_ONDE, C_MANCHA_QUAL, C_FRENTE,
-			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL, C_VARIANTE, C_CARRINHO, C_CARRINHO_QUAL, C_PORTA, C_PORTA_QUAL};
+			C_FRENTE_QUAL, C_SARJETA, C_SARJETA_QUAL, C_VARIANTE, C_CARRINHO, C_CARRINHO_QUAL, C_PORTA, C_PORTA_QUAL, C_PERDIDO, C_PERDIDO_QUAL};
 	/** O lixo novo na SARJETA (a coluna de pista junto do meio-fio: o vento junta ali) e no meio da pista (o plano §5.3 C). */
 	static final double CHANCE_NA_SARJETA = 0.01;
 	static final double CHANCE_NO_MEIO_DA_PISTA = 0.001;
@@ -198,7 +203,7 @@ public final class LixoNasRuas {
 
 	// ================================================================================================= os focos e a cota
 	/** O que a cota de uma cidade precisa saber: as colunas das entradas dos lotes, as das peças do mobiliário e os pontos de coleta. */
-	record Cidade(Set<Long> entradas, Set<Long> pecas, List<PontosDeColeta.Ponto> pontos) {
+	record Cidade(Set<Long> entradas, Set<Long> pecas, List<PontosDeColeta.Ponto> pontos, boolean metropole) {
 	}
 
 	/** O cache por Rodovias (o sitioDaVariacao: o Rodovias não muda), com teto: o lixo novo de cada rua e o que cada cidade precisa. */
@@ -213,6 +218,13 @@ public final class LixoNasRuas {
 			@Override
 			protected boolean removeEldestEntry(Map.Entry<Long, Cidade> mais) {
 				return this.size() > CIDADES;
+			}
+		};
+		/** A cota de cada rua (a 3I: as colunas que o lixo de hoje ocupa, para a calçada da frente ficar fora dela). */
+		final Map<Long, Set<Long>> ocupadas = new LinkedHashMap<>(256, 0.75F, true) {
+			@Override
+			protected boolean removeEldestEntry(Map.Entry<Long, Set<Long>> mais) {
+				return this.size() > RUAS;
 			}
 		};
 	}
@@ -297,13 +309,51 @@ public final class LixoNasRuas {
 					pecas.add(chave(b.x(), b.z()));
 				}
 			}
-			Cidade c = new Cidade(entradas, pecas, PontosDeColeta.plano(rodovias, no).pontos());
+			Cidade c = new Cidade(entradas, pecas, PontosDeColeta.plano(rodovias, no).pontos(), no.tipo() == Povoados.Tipo.METROPOLE);
 			synchronized (cache) {
 				Cidade antes = cache.cidades.putIfAbsent(no.semente(), c);
 				return antes != null ? antes : c;
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * A coluna da rua está na COTA DO LIXO (a base 3 da 3I, 05/11/2026: a calçada da frente fica fora dela)? O monte de hoje (o canal 0), o
+	 * lixo novo da rua (os focos e a sarjeta), o ponto de coleta e a peça do mobiliário da cidade dona da rua.
+	 */
+	static boolean ocupadaPeloLixo(Rodovias rodovias, Trecho t, int x, int z) {
+		if (dado(x, z, 0) < CHANCE) {
+			return true;
+		}
+		if (t.a() == null || t.b() == null) {
+			return false;
+		}
+		Cache cache = rodovias.sitioDaVariacao(Cache.class, r -> new Cache());
+		Set<Long> dela;
+		synchronized (cache) {
+			dela = cache.ocupadas.get(t.semente());
+		}
+		if (dela == null) {
+			dela = new HashSet<>();
+			Cidade c = cidade(rodovias, cache, t);
+			if (c != null) {
+				dela.addAll(c.pecas());
+				for (PontosDeColeta.Ponto q : c.pontos()) {
+					dela.add(chave(q.x(), q.z()));
+				}
+			}
+			if (reta(t)) {
+				for (Lixo l : focosDaRua(rodovias, t)) {
+					dela.add(chave(l.x(), l.z()));
+				}
+			}
+			synchronized (cache) {
+				Set<Long> antes = cache.ocupadas.putIfAbsent(t.semente(), dela);
+				dela = antes != null ? antes : dela;
+			}
+		}
+		return dela.contains(chave(x, z));
 	}
 
 	/** O ponto de coleta tem o foco (a lixeira cheia, caída ou só com o poste, CHANCE_DO_FOCO delas; a caçamba, sempre)? */
@@ -415,6 +465,7 @@ public final class LixoNasRuas {
 							continue;
 						}
 						this.lados[lado(l)][0]++;
+						this.calcadas.add(new int[] {x, z});
 						if (dado(x, z, 0) < CHANCE) {
 							Mobilia m = sortear(dado(x, z, 1));
 							this.ocupadas.put(chave(x, z), m);
@@ -474,8 +525,47 @@ public final class LixoNasRuas {
 					saida.add(l);
 				}
 			}
+			// 5. a 3I (05/11/2026), depois de todo o lixo de antes (que fica onde estava: só o novo entra, se cabe na cota): o FOCO DA CAÇAMBA DE
+			// ENTULHO (a 3R deixou para a 3I: o entulho, os sacos e as caixas em volta dela) e os OBJETOS PERDIDOS da calçada (o guarda-chuva e o
+			// calçado: raros, um sinal; contam na cota como 1 coisa). Na regra de antes, nada
+			if (RegraDa3I.ativa()) {
+				for (PontosDeColeta.Ponto q : desta) {
+					if (q.tipo() != PontosDeColeta.Tipo.ENTULHO || dado(q.x(), q.z(), C_FOCO) >= 0.6) {
+						continue;
+					}
+					int n = 2 + (int) (dado(q.x(), q.z(), C_QUANTOS) * 3);
+					for (int k = 0; k < n; k++) {
+						for (int tentativa = 0; tentativa < 5; tentativa++) {
+							int i = 100 + k * 8 + tentativa;
+							int x = q.x() + (int) Math.floor(dado(q.x(), q.z(), i, C_ONDE_X) * 7) - 3;
+							int z = q.z() + (int) Math.floor(dado(q.x(), q.z(), i, C_ONDE_Z) * 7) - 3;
+							double u = dado(q.x(), q.z(), i, C_QUAL);
+							Mobilia m = u < 0.35 ? Mobilia.ENTULHO_SOLTO : u < 0.55 ? Mobilia.SACOS_DE_LIXO : u < 0.75 ? Mobilia.CAIXA_DE_PAPELAO
+									: u < 0.9 ? Mobilia.LIXO_ESPALHADO : Mobilia.SACOLA_RASGADA;
+							Lixo l = this.tentar(x, z, m, (int) (dado(q.x(), q.z(), i, C_RUMO) * 4), q.naPista());
+							if (l != null) {
+								saida.add(l);
+								break;
+							}
+						}
+					}
+				}
+				for (int[] c : this.calcadas) {
+					if (dado(c[0], c[1], C_PERDIDO) >= PERDIDO_NA_CALCADA * (this.cidade.metropole() ? 1 : 0.4)) {
+						continue;
+					}
+					Mobilia m = dado(c[0], c[1], C_PERDIDO_QUAL) < 0.55 ? Mobilia.GUARDA_CHUVA : Mobilia.OBJETO_PERDIDO;
+					Lixo l = this.tentar(c[0], c[1], m, (int) (dado(c[0], c[1], C_RUMO) * 4), false);
+					if (l != null) {
+						saida.add(l);
+					}
+				}
+			}
 			return saida;
 		}
+
+		/** As colunas de calçada desta rua (a 3I: os objetos perdidos). */
+		private final List<int[]> calcadas = new ArrayList<>();
 
 		/** A lixeira cheia, caída ou só com o poste tem o foco (CHANCE_DO_FOCO delas); a caçamba, sempre. */
 		static boolean foco(PontosDeColeta.Ponto q) {
@@ -572,14 +662,24 @@ public final class LixoNasRuas {
 	 * amarelo), a pilha (inteira, rasgada, a pequena), as revistas (em leque, empilhadas, a aberta) e o carrinho (a capota erguida azul, a
 	 * baixada vinho, dobrado, sem uma roda, vinho, cinza).
 	 */
-	private static final java.util.Map<Mobilia, double[]> PESOS_DAS_VARIANTES = java.util.Map.of(
-			Mobilia.GARRAFA_PET, new double[] {30, 20, 5, 20, 15, 10},
-			Mobilia.LATINHA, new double[] {22, 20, 18, 8, 17, 15},
-			Mobilia.JORNAL_NO_CHAO, new double[] {40, 25, 20, 15},
-			Mobilia.JORNAL_ENROLADO, new double[] {40, 20, 10, 0, 30},
-			Mobilia.PILHA_DE_JORNAIS, new double[] {40, 40, 20},
-			Mobilia.REVISTAS, new double[] {45, 25, 30},
-			Mobilia.CARRINHO_DE_BEBE, new double[] {25, 15, 10, 15, 20, 15});
+	private static final java.util.Map<Mobilia, double[]> PESOS_DAS_VARIANTES = java.util.Map.ofEntries(
+			java.util.Map.entry(Mobilia.GARRAFA_PET, new double[] {30, 20, 5, 20, 15, 10}),
+			java.util.Map.entry(Mobilia.LATINHA, new double[] {22, 20, 18, 8, 17, 15}),
+			java.util.Map.entry(Mobilia.JORNAL_NO_CHAO, new double[] {40, 25, 20, 15}),
+			java.util.Map.entry(Mobilia.JORNAL_ENROLADO, new double[] {40, 20, 10, 0, 30}),
+			java.util.Map.entry(Mobilia.PILHA_DE_JORNAIS, new double[] {40, 40, 20}),
+			java.util.Map.entry(Mobilia.REVISTAS, new double[] {45, 25, 30}),
+			java.util.Map.entry(Mobilia.CARRINHO_DE_BEBE, new double[] {25, 15, 10, 15, 20, 15}),
+			// a 3I (05/11/2026; o lab/decoracao3_3i.py): o casco (a 600 de pé, deitada, as long neck, a de vinho, a de cachaça, o gargalo
+			// partido, só o gargalo, o fundo, os cacos, as duas), o copo (o copinho, amassado, tombado, a pilha, o de tampa nas 4 cores, os
+			// tombados, o amassado, o americano inteiro e quebrado, os dois copinhos), a embalagem (a pizza fechada, entreaberta, aberta, a
+			// pilha, a marmita fechada, aberta, partida, o saco de papel, amassado, as caixinhas, a pisada, a pizza com a caixinha), o
+			// guarda-chuva e os objetos perdidos
+			java.util.Map.entry(Mobilia.CASCO_DE_GARRAFA, new double[] {12, 14, 8, 8, 6, 6, 12, 8, 6, 10, 6, 4}),
+			java.util.Map.entry(Mobilia.COPO_DESCARTAVEL, new double[] {12, 8, 8, 4, 6, 6, 6, 6, 6, 6, 6, 4, 4, 6}),
+			java.util.Map.entry(Mobilia.EMBALAGEM_DE_COMIDA, new double[] {10, 8, 8, 4, 8, 8, 6, 8, 8, 6, 6, 6, 6, 4}),
+			java.util.Map.entry(Mobilia.GUARDA_CHUVA, new double[] {20, 10, 15, 10, 5, 15, 10, 15}),
+			java.util.Map.entry(Mobilia.OBJETO_PERDIDO, new double[] {9, 9, 9, 9, 12, 12, 8, 10, 8, 8, 6}));
 
 	/** A variante desenhada do miúdo na coluna (x, z), pelos pesos (a conta pura: o mesmo em qualquer ordem dos chunks); 0 sem variante. */
 	public static int variante(Mobilia m, int x, int z) {
@@ -770,6 +870,9 @@ public final class LixoNasRuas {
 			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(l.mobilia()).estado(l.rumo(), e, v), 2);
 			fez = true;
 		}
+		// a onda 3 (a frente 3I, 05/11/2026): a rua da 3I (o saco rasgado no lugar dos sacos, a calçada da frente, o enganchado, o vento, os
+		// abrigos, os postes, a barricada e a banca); na regra de antes, nada
+		fez |= Rua3I.construir(level, x0, z0, rodovias, montes);
 		return fez;
 	}
 }
