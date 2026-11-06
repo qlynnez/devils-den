@@ -193,7 +193,23 @@ public enum Ambiente {
 	/** O CORETO da praça e do parque (o piso da plataforma, o y 2): as estantes de partitura, as cadeiras. */
 	CORETO,
 	/** O COFRE do banco (o chão de concreto atrás da porta redonda) e o pé do caixa eletrônico: as cédulas espalhadas. */
-	COFRE;
+	COFRE,
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4R, 06/11/2026; a lista §3.4 e §3.14)
+	// As caras que as Ruínas da 4R desenham e a decoração ainda não mobília (NASCEM VAZIAS: a 4D e a 4S as enchem): a GARAGEM da casa (o
+	// cômodo de dentro da garagem, Obras4R.garagem) e as salas do POSTO DE SAÚDE (PostosDeSaude.salas; o consultório do posto é o
+	// CONSULTORIO da 2S). O Comodos4R marca a zona do cômodo; o Interiores.ambientes a respeita.
+	/** A GARAGEM da casa (a 4R): o carro (o Carros, a 4C) e a tralha (a 4D). */
+	GARAGEM,
+	/** A ESPERA do posto de saúde (a 4R): as longarinas, o balcão de recepção, a TV, o bebedouro (a 4S). */
+	ESPERA_DO_POSTO,
+	/** A SALA DE VACINA do posto (a 4R): a geladeira de vacinas, a mesa, a cadeira de coleta (a 4S). */
+	SALA_DE_VACINA,
+	/** A SALA DE CURATIVO do posto (a 4R): a maca de exame, o carrinho de curativo (a 4S). */
+	SALA_DE_CURATIVO,
+	/** A ODONTOLOGIA do posto (a 4R): a cadeira de dentista (a 4S). */
+	ODONTOLOGIA,
+	/** A FARMÁCIA BÁSICA do posto (a 4R): o balcão, as prateleiras de remédio, o armário (a 4S). */
+	FARMACIA_BASICA;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
@@ -215,6 +231,8 @@ public enum Ambiente {
 			Map.entry("BANCO", AGENCIA), Map.entry("OFICINA", MECANICA), Map.entry("FEIRA", FEIRA),
 			// a borracharia de beira de estrada (a 3R, 31/10/2026): a OFICINA do posto (as bancadas, os pneus, o compressor)
 			Map.entry("BORRACHARIA", OFICINA),
+			// o posto de saúde (a 4R, 06/11/2026): a espera; as salas pela zona (Comodos4R)
+			Map.entry("POSTO_DE_SAUDE", ESPERA_DO_POSTO),
 			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
 			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),
 			// a parte 3 (a 1D): o hangar ganha a oficina na parede (o ambiente HANGAR)
@@ -247,6 +265,12 @@ public enum Ambiente {
 	public boolean da3D() {
 		return this.aoArDa3D() || this == OBRA || this == RESTOS || this == PADARIA || this == ACOUGUE || this == MATERIAL_DE_CONSTRUCAO
 				|| this == QUARTO_DE_CRIANCA;
+	}
+
+	/** O ambiente é da 4R (a garagem e as salas do posto de saúde: nascem vazios, a decoração da onda 4 os enche)? */
+	public boolean da4R() {
+		return this == GARAGEM || this == ESPERA_DO_POSTO || this == SALA_DE_VACINA || this == SALA_DE_CURATIVO || this == ODONTOLOGIA
+				|| this == FARMACIA_BASICA;
 	}
 
 	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */

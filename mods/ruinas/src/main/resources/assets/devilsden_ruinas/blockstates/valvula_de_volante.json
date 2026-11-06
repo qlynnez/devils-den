@@ -1,0 +1,454 @@
+{
+ "variants": {
+  "cor=0,crosta=false,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0"
+  },
+  "cor=0,crosta=false,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 90
+  },
+  "cor=0,crosta=false,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 180
+  },
+  "cor=0,crosta=false,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 270
+  },
+  "cor=0,crosta=false,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0"
+  },
+  "cor=0,crosta=false,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 90
+  },
+  "cor=0,crosta=false,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 180
+  },
+  "cor=0,crosta=false,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 270
+  },
+  "cor=0,crosta=false,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0"
+  },
+  "cor=0,crosta=false,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 90
+  },
+  "cor=0,crosta=false,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 180
+  },
+  "cor=0,crosta=false,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 270
+  },
+  "cor=0,crosta=false,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0"
+  },
+  "cor=0,crosta=false,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 90
+  },
+  "cor=0,crosta=false,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 180
+  },
+  "cor=0,crosta=false,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 270
+  },
+  "cor=0,crosta=false,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0"
+  },
+  "cor=0,crosta=false,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 90
+  },
+  "cor=0,crosta=false,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 180
+  },
+  "cor=0,crosta=false,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 270
+  },
+  "cor=0,crosta=true,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1"
+  },
+  "cor=0,crosta=true,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 90
+  },
+  "cor=0,crosta=true,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 180
+  },
+  "cor=0,crosta=true,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 270
+  },
+  "cor=0,crosta=true,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1"
+  },
+  "cor=0,crosta=true,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 90
+  },
+  "cor=0,crosta=true,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 180
+  },
+  "cor=0,crosta=true,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 270
+  },
+  "cor=0,crosta=true,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1"
+  },
+  "cor=0,crosta=true,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 90
+  },
+  "cor=0,crosta=true,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 180
+  },
+  "cor=0,crosta=true,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 270
+  },
+  "cor=0,crosta=true,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1"
+  },
+  "cor=0,crosta=true,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 90
+  },
+  "cor=0,crosta=true,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 180
+  },
+  "cor=0,crosta=true,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 270
+  },
+  "cor=0,crosta=true,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1"
+  },
+  "cor=0,crosta=true,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 90
+  },
+  "cor=0,crosta=true,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 180
+  },
+  "cor=0,crosta=true,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 270
+  },
+  "cor=1,crosta=false,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0"
+  },
+  "cor=1,crosta=false,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 90
+  },
+  "cor=1,crosta=false,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 180
+  },
+  "cor=1,crosta=false,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 270
+  },
+  "cor=1,crosta=false,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0"
+  },
+  "cor=1,crosta=false,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 90
+  },
+  "cor=1,crosta=false,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 180
+  },
+  "cor=1,crosta=false,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 270
+  },
+  "cor=1,crosta=false,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0"
+  },
+  "cor=1,crosta=false,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 90
+  },
+  "cor=1,crosta=false,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 180
+  },
+  "cor=1,crosta=false,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 270
+  },
+  "cor=1,crosta=false,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0"
+  },
+  "cor=1,crosta=false,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 90
+  },
+  "cor=1,crosta=false,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 180
+  },
+  "cor=1,crosta=false,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 270
+  },
+  "cor=1,crosta=false,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0"
+  },
+  "cor=1,crosta=false,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 90
+  },
+  "cor=1,crosta=false,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 180
+  },
+  "cor=1,crosta=false,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 270
+  },
+  "cor=1,crosta=true,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1"
+  },
+  "cor=1,crosta=true,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 90
+  },
+  "cor=1,crosta=true,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 180
+  },
+  "cor=1,crosta=true,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 270
+  },
+  "cor=1,crosta=true,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1"
+  },
+  "cor=1,crosta=true,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 90
+  },
+  "cor=1,crosta=true,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 180
+  },
+  "cor=1,crosta=true,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 270
+  },
+  "cor=1,crosta=true,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1"
+  },
+  "cor=1,crosta=true,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 90
+  },
+  "cor=1,crosta=true,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 180
+  },
+  "cor=1,crosta=true,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 270
+  },
+  "cor=1,crosta=true,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1"
+  },
+  "cor=1,crosta=true,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 90
+  },
+  "cor=1,crosta=true,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 180
+  },
+  "cor=1,crosta=true,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 270
+  },
+  "cor=1,crosta=true,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1"
+  },
+  "cor=1,crosta=true,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 90
+  },
+  "cor=1,crosta=true,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 180
+  },
+  "cor=1,crosta=true,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 270
+  },
+  "cor=2,crosta=false,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0"
+  },
+  "cor=2,crosta=false,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 90
+  },
+  "cor=2,crosta=false,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 180
+  },
+  "cor=2,crosta=false,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_0",
+   "y": 270
+  },
+  "cor=2,crosta=false,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0"
+  },
+  "cor=2,crosta=false,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 90
+  },
+  "cor=2,crosta=false,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 180
+  },
+  "cor=2,crosta=false,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_0",
+   "y": 270
+  },
+  "cor=2,crosta=false,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0"
+  },
+  "cor=2,crosta=false,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 90
+  },
+  "cor=2,crosta=false,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 180
+  },
+  "cor=2,crosta=false,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_0",
+   "y": 270
+  },
+  "cor=2,crosta=false,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0"
+  },
+  "cor=2,crosta=false,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 90
+  },
+  "cor=2,crosta=false,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 180
+  },
+  "cor=2,crosta=false,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_0",
+   "y": 270
+  },
+  "cor=2,crosta=false,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0"
+  },
+  "cor=2,crosta=false,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 90
+  },
+  "cor=2,crosta=false,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 180
+  },
+  "cor=2,crosta=false,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_0",
+   "y": 270
+  },
+  "cor=2,crosta=true,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1"
+  },
+  "cor=2,crosta=true,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 90
+  },
+  "cor=2,crosta=true,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 180
+  },
+  "cor=2,crosta=true,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_0_1",
+   "y": 270
+  },
+  "cor=2,crosta=true,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1"
+  },
+  "cor=2,crosta=true,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 90
+  },
+  "cor=2,crosta=true,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 180
+  },
+  "cor=2,crosta=true,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_1_1",
+   "y": 270
+  },
+  "cor=2,crosta=true,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1"
+  },
+  "cor=2,crosta=true,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 90
+  },
+  "cor=2,crosta=true,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 180
+  },
+  "cor=2,crosta=true,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_2_1",
+   "y": 270
+  },
+  "cor=2,crosta=true,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1"
+  },
+  "cor=2,crosta=true,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 90
+  },
+  "cor=2,crosta=true,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 180
+  },
+  "cor=2,crosta=true,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_3_1",
+   "y": 270
+  },
+  "cor=2,crosta=true,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1"
+  },
+  "cor=2,crosta=true,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 90
+  },
+  "cor=2,crosta=true,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 180
+  },
+  "cor=2,crosta=true,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/valvula_de_volante_4_1",
+   "y": 270
+  }
+ }
+}

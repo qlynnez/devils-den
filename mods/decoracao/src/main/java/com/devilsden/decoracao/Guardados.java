@@ -162,6 +162,10 @@ public final class Guardados {
 			case PADARIA, ACOUGUE, MATERIAL_DE_CONSTRUCAO -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
 			case QUARTO_DE_CRIANCA -> u < 0.5 ? Mobilia.GUARDA_ROUPA : u < 0.85 ? Mobilia.GAVETEIRO : Mobilia.CRIADO_MUDO;
 			case QUINTAL, VARANDA, LAJE_DA_CASA, QUADRA, PATIO_DA_ESCOLA, CORETO, COFRE -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
+			// a onda 4 (a 4R, 06/11/2026): a garagem guarda como a oficina; as salas do posto, como a farmácia (por completude: a frente que as
+			// mobiliar troca as linhas dela)
+			case GARAGEM -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			case ESPERA_DO_POSTO, SALA_DE_VACINA, SALA_DE_CURATIVO, ODONTOLOGIA, FARMACIA_BASICA -> Mobilia.ARMARIO_DE_REMEDIOS;
 			case NENHUM -> switch (tipo) {
 				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;

@@ -1,0 +1,304 @@
+{
+ "variants": {
+  "estado=0,facing=north,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_0"
+  },
+  "estado=0,facing=east,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_0",
+   "y": 90
+  },
+  "estado=0,facing=south,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_0",
+   "y": 180
+  },
+  "estado=0,facing=west,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_0",
+   "y": 270
+  },
+  "estado=0,facing=north,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_0"
+  },
+  "estado=0,facing=east,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_0",
+   "y": 90
+  },
+  "estado=0,facing=south,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_0",
+   "y": 180
+  },
+  "estado=0,facing=west,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_0",
+   "y": 270
+  },
+  "estado=0,facing=north,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_0"
+  },
+  "estado=0,facing=east,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_0",
+   "y": 90
+  },
+  "estado=0,facing=south,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_0",
+   "y": 180
+  },
+  "estado=0,facing=west,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_0",
+   "y": 270
+  },
+  "estado=0,facing=north,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_0"
+  },
+  "estado=0,facing=east,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_0",
+   "y": 90
+  },
+  "estado=0,facing=south,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_0",
+   "y": 180
+  },
+  "estado=0,facing=west,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_0",
+   "y": 270
+  },
+  "estado=0,facing=north,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_0"
+  },
+  "estado=0,facing=east,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_0",
+   "y": 90
+  },
+  "estado=0,facing=south,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_0",
+   "y": 180
+  },
+  "estado=0,facing=west,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_0",
+   "y": 270
+  },
+  "estado=1,facing=north,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_1"
+  },
+  "estado=1,facing=east,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_1",
+   "y": 90
+  },
+  "estado=1,facing=south,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_1",
+   "y": 180
+  },
+  "estado=1,facing=west,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_1",
+   "y": 270
+  },
+  "estado=1,facing=north,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_1"
+  },
+  "estado=1,facing=east,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_1",
+   "y": 90
+  },
+  "estado=1,facing=south,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_1",
+   "y": 180
+  },
+  "estado=1,facing=west,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_1",
+   "y": 270
+  },
+  "estado=1,facing=north,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_1"
+  },
+  "estado=1,facing=east,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_1",
+   "y": 90
+  },
+  "estado=1,facing=south,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_1",
+   "y": 180
+  },
+  "estado=1,facing=west,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_1",
+   "y": 270
+  },
+  "estado=1,facing=north,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_1"
+  },
+  "estado=1,facing=east,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_1",
+   "y": 90
+  },
+  "estado=1,facing=south,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_1",
+   "y": 180
+  },
+  "estado=1,facing=west,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_1",
+   "y": 270
+  },
+  "estado=1,facing=north,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_1"
+  },
+  "estado=1,facing=east,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_1",
+   "y": 90
+  },
+  "estado=1,facing=south,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_1",
+   "y": 180
+  },
+  "estado=1,facing=west,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_1",
+   "y": 270
+  },
+  "estado=2,facing=north,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_2"
+  },
+  "estado=2,facing=east,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_2",
+   "y": 90
+  },
+  "estado=2,facing=south,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_2",
+   "y": 180
+  },
+  "estado=2,facing=west,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_2",
+   "y": 270
+  },
+  "estado=2,facing=north,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_2"
+  },
+  "estado=2,facing=east,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_2",
+   "y": 90
+  },
+  "estado=2,facing=south,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_2",
+   "y": 180
+  },
+  "estado=2,facing=west,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_2",
+   "y": 270
+  },
+  "estado=2,facing=north,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_2"
+  },
+  "estado=2,facing=east,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_2",
+   "y": 90
+  },
+  "estado=2,facing=south,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_2",
+   "y": 180
+  },
+  "estado=2,facing=west,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_2",
+   "y": 270
+  },
+  "estado=2,facing=north,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_2"
+  },
+  "estado=2,facing=east,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_2",
+   "y": 90
+  },
+  "estado=2,facing=south,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_2",
+   "y": 180
+  },
+  "estado=2,facing=west,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_2",
+   "y": 270
+  },
+  "estado=2,facing=north,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_2"
+  },
+  "estado=2,facing=east,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_2",
+   "y": 90
+  },
+  "estado=2,facing=south,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_2",
+   "y": 180
+  },
+  "estado=2,facing=west,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_2",
+   "y": 270
+  },
+  "estado=3,facing=north,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_3"
+  },
+  "estado=3,facing=east,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_3",
+   "y": 90
+  },
+  "estado=3,facing=south,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_3",
+   "y": 180
+  },
+  "estado=3,facing=west,materia=0": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_0_3",
+   "y": 270
+  },
+  "estado=3,facing=north,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_3"
+  },
+  "estado=3,facing=east,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_3",
+   "y": 90
+  },
+  "estado=3,facing=south,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_3",
+   "y": 180
+  },
+  "estado=3,facing=west,materia=1": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_1_3",
+   "y": 270
+  },
+  "estado=3,facing=north,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_3"
+  },
+  "estado=3,facing=east,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_3",
+   "y": 90
+  },
+  "estado=3,facing=south,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_3",
+   "y": 180
+  },
+  "estado=3,facing=west,materia=2": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_2_3",
+   "y": 270
+  },
+  "estado=3,facing=north,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_3"
+  },
+  "estado=3,facing=east,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_3",
+   "y": 90
+  },
+  "estado=3,facing=south,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_3",
+   "y": 180
+  },
+  "estado=3,facing=west,materia=3": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_3_3",
+   "y": 270
+  },
+  "estado=3,facing=north,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_3"
+  },
+  "estado=3,facing=east,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_3",
+   "y": 90
+  },
+  "estado=3,facing=south,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_3",
+   "y": 180
+  },
+  "estado=3,facing=west,materia=4": {
+   "model": "devilsden_ruinas:block/fardo_de_reciclavel_4_3",
+   "y": 270
+  }
+ }
+}

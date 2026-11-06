@@ -1,0 +1,144 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "devilsden_ruinas:block/r4_pipa_papel",
+  "v": "devilsden_ruinas:block/r4_vareta",
+  "l": "devilsden_ruinas:block/r4_linha",
+  "s": "devilsden_ruinas:block/r4_sacola",
+  "sola": "devilsden_ruinas:block/r4_tenis_sola",
+  "couro": "devilsden_ruinas:block/r4_tenis_couro",
+  "detalhe": "devilsden_ruinas:block/r4_tenis_detalhe",
+  "dentro": "devilsden_ruinas:block/r4_tenis_dentro",
+  "particle": "devilsden_ruinas:block/r4_sacola"
+ },
+ "elements": [
+  {
+   "from": [
+    6.0,
+    12.0,
+    7.0
+   ],
+   "to": [
+    10.0,
+    16.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    5.0,
+    5.0
+   ],
+   "to": [
+    12.0,
+    12.0,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    3.0,
+    6.0
+   ],
+   "to": [
+    11.0,
+    5.0,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    10.0,
+    4.5
+   ],
+   "to": [
+    8.0,
+    12.0,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

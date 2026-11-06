@@ -1,0 +1,129 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "m": "devilsden_ruinas:block/r4_fardo_sucata",
+  "c": "devilsden_ruinas:block/r4_cinta",
+  "particle": "devilsden_ruinas:block/r4_fardo_sucata"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    15.0,
+    12.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0.0,
+    3.0
+   ],
+   "to": [
+    15.2,
+    12.2,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0.0,
+    7.5
+   ],
+   "to": [
+    15.2,
+    12.2,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0.0,
+    12.0
+   ],
+   "to": [
+    15.2,
+    12.2,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

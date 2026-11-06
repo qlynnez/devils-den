@@ -137,7 +137,17 @@ public enum Peca {
 	 */
 	CORETO_COLUNA, CORETO_CAPITEL, CORETO_TOCO, CORETO_PISO,
 	/** A BORRACHARIA de beira de estrada (Borracharias): o pneu-placa no alto do poste de madeira, o poste dele e o pneu-placa caído no chão. */
-	PNEU_PLACA, POSTE_DA_PLACA, PNEU_PLACA_CAIDO, POSTE_DA_PLACA_DEITADO;
+	PNEU_PLACA, POSTE_DA_PLACA, PNEU_PLACA_CAIDO, POSTE_DA_PLACA_DEITADO,
+	// ---------------------------------------------------------- a decoração parte 3, a onda 4, a frente 4R (06/11/2026)
+	/**
+	 * As peças da 4R no desenho dos prédios (Obras4R), todas DEPOIS do estrago: o bloco de cada uma é o da BlocosDa4R, e a forma, a parte, o
+	 * estado e a cor saem da marca da célula (a Volume.MARCA_4R, o código do Obras4R); o rumo é a frente do bloco. A teresa, a escada
+	 * prolongável, as mangueiras e a corda da torre, a porta giratória e o porta-objetos, a gaiola de botijões, a tabela de basquete, a
+	 * parede da cabine da polícia e o giroflex, a rampa da pista de skate, o letreiro do posto de saúde; a biruta e a luz de borda do heliponto
+	 * (os blocos do aeroporto).
+	 */
+	TERESA, ESCADA_PROLONGAVEL, MANGUEIRA_DA_TORRE, CORDA_DE_RAPEL, PORTA_GIRATORIA, PORTA_OBJETOS, GAIOLA_DE_BOTIJOES, TABELA_DE_BASQUETE,
+	PAREDE_DA_CABINE, GIROFLEX, RAMPA_DE_SKATE, LETREIRO_DO_POSTO, BIRUTA_DO_HELIPONTO, LUZ_DO_HELIPONTO;
 
 	/** É uma das lonas da feira? */
 	public boolean lona() {

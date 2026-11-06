@@ -1,0 +1,544 @@
+{
+ "variants": {
+  "cor=0,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0"
+  },
+  "cor=0,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 270
+  },
+  "cor=0,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0"
+  },
+  "cor=0,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 90
+  },
+  "cor=0,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 180
+  },
+  "cor=0,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1"
+  },
+  "cor=0,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 270
+  },
+  "cor=0,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1"
+  },
+  "cor=0,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 90
+  },
+  "cor=0,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 180
+  },
+  "cor=0,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2"
+  },
+  "cor=0,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 270
+  },
+  "cor=0,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2"
+  },
+  "cor=0,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 90
+  },
+  "cor=0,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 180
+  },
+  "cor=0,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3"
+  },
+  "cor=0,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 270
+  },
+  "cor=0,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3"
+  },
+  "cor=0,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 90
+  },
+  "cor=0,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 180
+  },
+  "cor=0,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4"
+  },
+  "cor=0,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 270
+  },
+  "cor=0,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4"
+  },
+  "cor=0,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 90
+  },
+  "cor=0,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 180
+  },
+  "cor=0,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 270
+  },
+  "cor=0,estado=5,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5"
+  },
+  "cor=0,estado=5,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 90
+  },
+  "cor=0,estado=5,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 180
+  },
+  "cor=0,estado=5,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 270
+  },
+  "cor=0,estado=5,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5"
+  },
+  "cor=0,estado=5,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 90
+  },
+  "cor=0,estado=5,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 180
+  },
+  "cor=0,estado=5,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0"
+  },
+  "cor=1,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 270
+  },
+  "cor=1,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0"
+  },
+  "cor=1,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 90
+  },
+  "cor=1,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 180
+  },
+  "cor=1,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1"
+  },
+  "cor=1,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 270
+  },
+  "cor=1,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1"
+  },
+  "cor=1,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 90
+  },
+  "cor=1,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 180
+  },
+  "cor=1,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2"
+  },
+  "cor=1,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 270
+  },
+  "cor=1,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2"
+  },
+  "cor=1,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 90
+  },
+  "cor=1,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 180
+  },
+  "cor=1,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3"
+  },
+  "cor=1,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 270
+  },
+  "cor=1,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3"
+  },
+  "cor=1,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 90
+  },
+  "cor=1,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 180
+  },
+  "cor=1,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4"
+  },
+  "cor=1,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 270
+  },
+  "cor=1,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4"
+  },
+  "cor=1,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 90
+  },
+  "cor=1,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 180
+  },
+  "cor=1,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 270
+  },
+  "cor=1,estado=5,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5"
+  },
+  "cor=1,estado=5,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 90
+  },
+  "cor=1,estado=5,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 180
+  },
+  "cor=1,estado=5,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 270
+  },
+  "cor=1,estado=5,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5"
+  },
+  "cor=1,estado=5,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 90
+  },
+  "cor=1,estado=5,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 180
+  },
+  "cor=1,estado=5,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0"
+  },
+  "cor=2,estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_0",
+   "y": 270
+  },
+  "cor=2,estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0"
+  },
+  "cor=2,estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 90
+  },
+  "cor=2,estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 180
+  },
+  "cor=2,estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_0",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1"
+  },
+  "cor=2,estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_1",
+   "y": 270
+  },
+  "cor=2,estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1"
+  },
+  "cor=2,estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 90
+  },
+  "cor=2,estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 180
+  },
+  "cor=2,estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_1",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2"
+  },
+  "cor=2,estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_2",
+   "y": 270
+  },
+  "cor=2,estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2"
+  },
+  "cor=2,estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 90
+  },
+  "cor=2,estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 180
+  },
+  "cor=2,estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_2",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3"
+  },
+  "cor=2,estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_3",
+   "y": 270
+  },
+  "cor=2,estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3"
+  },
+  "cor=2,estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 90
+  },
+  "cor=2,estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 180
+  },
+  "cor=2,estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_3",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4"
+  },
+  "cor=2,estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_4",
+   "y": 270
+  },
+  "cor=2,estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4"
+  },
+  "cor=2,estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 90
+  },
+  "cor=2,estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 180
+  },
+  "cor=2,estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_4",
+   "y": 270
+  },
+  "cor=2,estado=5,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5"
+  },
+  "cor=2,estado=5,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 90
+  },
+  "cor=2,estado=5,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 180
+  },
+  "cor=2,estado=5,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_0_5",
+   "y": 270
+  },
+  "cor=2,estado=5,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5"
+  },
+  "cor=2,estado=5,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 90
+  },
+  "cor=2,estado=5,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 180
+  },
+  "cor=2,estado=5,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/gaiola_de_botijoes_1_5",
+   "y": 270
+  }
+ }
+}

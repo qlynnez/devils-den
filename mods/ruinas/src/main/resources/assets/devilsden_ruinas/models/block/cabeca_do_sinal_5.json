@@ -1,0 +1,122 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cx": "devilsden_ruinas:block/r4_caixa_do_sinal",
+  "lr": "devilsden_ruinas:block/r4_lente_do_sinal_vermelha",
+  "la": "devilsden_ruinas:block/r4_lente_do_sinal_amarela",
+  "lv": "devilsden_ruinas:block/r4_lente_do_sinal_verde",
+  "lq": "devilsden_ruinas:block/r4_lente_quebrada",
+  "m": "devilsden_ruinas:block/r4_mastro_preto",
+  "pa": "devilsden_ruinas:block/r4_pa_do_sinal",
+  "particle": "devilsden_ruinas:block/r4_caixa_do_sinal"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    13.0,
+    4.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cx"
+    },
+    "south": {
+     "texture": "#cx"
+    },
+    "east": {
+     "texture": "#cx"
+    },
+    "west": {
+     "texture": "#cx"
+    },
+    "up": {
+     "texture": "#cx"
+    },
+    "down": {
+     "texture": "#cx"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    4.0,
+    5.0
+   ],
+   "to": [
+    7.0,
+    4.3,
+    8.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lr"
+    }
+   }
+  },
+  {
+   "from": [
+    8.0,
+    4.0,
+    5.0
+   ],
+   "to": [
+    11.0,
+    4.3,
+    8.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lq"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.0,
+    12.0
+   ],
+   "to": [
+    6.0,
+    1.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cx"
+    },
+    "south": {
+     "texture": "#cx"
+    },
+    "east": {
+     "texture": "#cx"
+    },
+    "west": {
+     "texture": "#cx"
+    },
+    "up": {
+     "texture": "#cx"
+    },
+    "down": {
+     "texture": "#cx"
+    }
+   },
+   "rotation": {
+    "origin": [
+     4.0,
+     0.0,
+     13.5
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

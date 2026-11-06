@@ -1,0 +1,96 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "x": "devilsden_ruinas:block/r4_chapa_xadrez",
+  "g": "devilsden_ruinas:block/r4_grelha",
+  "c": "devilsden_ruinas:block/r4_concreto_do_fosso",
+  "k": "devilsden_ruinas:block/r4_cromado",
+  "m": "devilsden_ruinas:block/r4_mureta_listrada",
+  "y": "devilsden_ruinas:block/r4_viga_amarela",
+  "f": "devilsden_ruinas:block/r4_ferro_escuro",
+  "particle": "devilsden_ruinas:block/r4_chapa_xadrez"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    2.0,
+    16.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#x"
+    },
+    "down": {
+     "texture": "#x"
+    },
+    "east": {
+     "texture": "#x"
+    },
+    "west": {
+     "texture": "#x"
+    },
+    "north": {
+     "texture": "#x"
+    },
+    "south": {
+     "texture": "#x"
+    }
+   },
+   "rotation": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": "x",
+    "angle": -22.5,
+    "rescale": true
+   }
+  },
+  {
+   "from": [
+    6.0,
+    -3.0,
+    0.0
+   ],
+   "to": [
+    10.0,
+    0.0,
+    16.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#y"
+    },
+    "east": {
+     "texture": "#y"
+    },
+    "west": {
+     "texture": "#y"
+    },
+    "north": {
+     "texture": "#y"
+    },
+    "south": {
+     "texture": "#y"
+    }
+   },
+   "rotation": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": "x",
+    "angle": -22.5,
+    "rescale": true
+   }
+  }
+ ]
+}

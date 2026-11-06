@@ -1,0 +1,193 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "v": "devilsden_ruinas:block/r4_vidro_estilhacado",
+  "inox": "devilsden_ruinas:block/r4_inox",
+  "particle": "devilsden_ruinas:block/r4_inox"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    0
+   ],
+   "to": [
+    16,
+    1.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    12.0
+   ],
+   "to": [
+    16,
+    1.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    1.0,
+    0
+   ],
+   "to": [
+    1.6,
+    16,
+    5.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    1.0,
+    4.5
+   ],
+   "to": [
+    2.0,
+    16,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    15.0,
+    1.0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.0,
+    4.899999999999999
+   ],
+   "to": [
+    18.0,
+    2.0,
+    6.100000000000001
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     16.0,
+     5.5
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}
