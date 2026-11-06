@@ -1646,7 +1646,7 @@ variação.
 - **A ordem dos merges em cada onda:** as Ruínas das obras → as Ruínas da cidade → o Carros → a decoração de fora → a decoração de dentro.
   Quem expõe entra antes de quem chama; a decoração lê todo mundo e ninguém a lê.
 - **O trabalho:** o worktree sai da reserva; só os arquivos da frente; durante o trabalho, só os testes das classes dela e as digitais que
-  ela muda; o build inteiro no fim de cada passo, **no máximo 2 builds inteiros ao mesmo tempo** na máquina; os 13 testes que afirmam tempo
+  ela muda; o build inteiro no fim de cada passo, **no máximo 2 builds inteiros ao mesmo tempo** na máquina (desde 06/11/2026, **1 por vez**: [[vaga-um-build-por-vez]]); os 13 testes que afirmam tempo
   rodam sozinhos com a máquina livre se falharem carregados; nenhum teste novo afirma tempo; nenhum commit (o integrador commita).
 - **As provas:** o que muda de propósito (os ◆) muda com a prova do limite (só os prédios, os cômodos ou os trechos do item mudam); o resto
   das digitais, igual. As frequências no teste da frente e no medidor: cada item novo em 20 a 60% dos cômodos dele, as cenas com λ ≤ 0,5 por

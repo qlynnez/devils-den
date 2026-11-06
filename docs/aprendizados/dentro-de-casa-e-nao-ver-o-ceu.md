@@ -1,6 +1,6 @@
 ---
 title: "Dentro de casa" é não ver o céu; a neblina de dentro começa na parede
-atualizado: 04/10/2026
+atualizado: 06/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "o clima não deve entrar em casa" · "de dentro, o lado de fora tem de continuar feio" · "como saber se o jogador está abrigado?"
@@ -22,6 +22,9 @@ responde: "o clima não deve entrar em casa" · "de dentro, o lado de fora tem d
 - **Depois:** com 16 raios de até 24 blocos, procurados a cada meio segundo, o interior da caixa
   ficou limpo, e a areia fechou a vista logo depois do vidro. Do lado de fora, a tempestade
   continuou.
+- **06/11/2026, a frente 3D (o avesso, na decoração):** o "ao ar" é ver o céu. A laje da casa pedia o piso de laje embaixo e o ar em
+  dois blocos em cima, e achava o SÓTÃO debaixo das duas águas (o piso de laje e o ar até a telha): a laje dividia a célula com o
+  quarto do sótão. O conserto: o céu aberto até o alto do Volume.
 
 ## Como usar
 - O mesmo "abrigado" serve ao servidor: a lentidão da areia usa o canSeeSky dos olhos, e a

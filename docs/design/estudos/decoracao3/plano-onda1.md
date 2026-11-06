@@ -21,7 +21,7 @@ menos) e o berço nas casas; o objeto que lembra uma marca SEM o nome (a garrafa
 dono dizer, nunca nasce sozinho no subsolo, só nas estruturas.
 
 **As do trabalho** (a [[lista]] §7.1): um dono por nome e por arquivo; só os arquivos da família; durante o trabalho, só os testes das
-classes da frente e as digitais que ela muda; o build inteiro só pelo script de vaga (no máximo 2 na máquina); o teste de tempo que falha
+classes da frente e as digitais que ela muda; o build inteiro só pelo script de vaga (no máximo 2 na máquina; desde 06/11/2026, 1 por vez: [[vaga-um-build-por-vez]]); o teste de tempo que falha
 com a máquina carregada roda sozinho e só é defeito se falhar sozinho; o que muda de propósito muda com a **prova do limite** (só os itens
 da frente mudam, as outras digitais iguais); as frequências (cada item novo em 20 a 60% dos cômodos dele; a cena rara com λ ≤ 0,5 por
 caminhada de 10 km, no máximo uma por prédio; cada item só nos ambientes dele); as texturas 16 × 16 por código; o roteiro num mundo novo de

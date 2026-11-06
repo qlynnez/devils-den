@@ -1,6 +1,6 @@
 ---
 title: O que se pendura na parede confere a parede no bloco onde ele fica, não a do piso: a janela começa no bloco de cima
-atualizado: 17/10/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: jogo
 responde: "vou pendurar algo na parede (o quadro, o relógio, o extintor, o espelho, a TV, o ar-condicionado)" · "o enfeite de parede ficou no ar, na frente da janela" · "o cômodo diz que a célula encosta na parede" · "o varal (o fio) vai de parede a parede" · "a peça fica no bloco de cima do piso"
@@ -25,6 +25,10 @@ y + 1 do Volume (`Interiores.Sala.paredeEmCima`), e o `Mobiliar` conferia a face
 revisão da frente (17/10/2026) achou que essa conferência lia também o chunk vizinho (a parede atrás do enfeite da beira do chunk): o
 enfeite saía ou não pela ordem dos chunks. Ficou assim: o quadro sem a parede no y + 1 sai na conta (o pós-passe, `Interiores.Sala.carregar`;
 a receita dele não mudou, a digital das receitas fica igual), e o mundo só é lido dentro do chunk (`Mobiliar.paredeAtras`).
+- **06/11/2026, a frente 3D (o cômodo refeito):** o cômodo REFEITO (o `refazer` da 3D, da 2S e da 2A: a receita direto no Arranjo)
+  não passa pelo `Sala.carregar`, que é onde sai o quadro sem a parede de verdade no bloco de cima; o quarto de criança refeito deixou
+  o quadro no ar, na frente da janela (o `conferir` do `InterioresTest` acusou). O conserto: a mesma regra depois do refeito
+  (`Sala.semQuadroNoAr`).
 
 ## Como usar
 - Pôr algo pendurado: confira a parede de trás no y da peça na conta pura (o Volume) e o ar no bloco dela; no mundo, só a parede do
