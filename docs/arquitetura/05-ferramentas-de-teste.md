@@ -693,6 +693,14 @@ e o mundo de onde a 1ª parou; 30 fotos), `d3-3d_c` (`teste_d3_3d_c`: a obra, a 
 (`teste_d3_3d_d`: as caras novas pelo que as define, a rede de dentro, o quintal, a obra e as bandeirinhas de perto; 12); as três últimas
 geradas pelo `roteiro_3d_bc.py` do scratchpad. A câmera do `ir` procura o rumo mais livre dos oito em volta quando a parede está perto (a 1ª
 rodada saía de cima, colada na parede); a padaria, o açougue e o material de construção miram o forno, o balcão refrigerado e as pilhas.
+As rodadas DE PERTO (06/11/2026, a revisão do integrador depois do merge `105118e9`, como a `d3-3i_j` da 3I; o código de `607532cd`; o
+`roteiro_3d_ef.py` do scratchpad; as fotos `d3d_e_*`): o `ir COISA K VISTA 3 0` (a 3 da coisa, os pés 0,4 acima dela) e um passo à frente
+na linha do olhar (`tp @s ^ ^ ^0.6` a `^1.0`). `d3-3d_e` (`teste_d3_3d_e`: as fracas e as sem foto da metrópole; 19), `d3-3d_f`
+(`teste_d3_3d_f`: as longes, a cadeira na calçada e o carrinho na escola da vila, as bandeirinhas de lado e de frente; 5), `d3-3d_g`
+(`teste_d3_3d_g`: as que a coluna do esqueleto ou a parede ainda tapavam, por outros rumos, `lado`, `outro_lado`, `diagonal_tras` e `tras`,
+e um passo maior; 13) e `d3-3d_h` (`teste_d3_3d_h`: as bandeirinhas de baixo, olhando de 35 a 40 graus para cima; 3, só o céu: o alvo da
+busca é o cordão embolado no pé do alambrado, e de lá o olhar para cima não cruza o cordão). Dentro do esqueleto, a coluna tapa: o
+`outro_lado` e o `lado` caem no mesmo rumo (o mais livre dos oito), e o `diagonal_tras` às vezes encosta na coluna.
 
 **As buscas medidas** (o `Decoracao3DNasBuscasTest`, 06/11/2026, a semente 20261003 a partir de (-2720, -4573); as 35 coisas achadas): na
 metrópole das rodadas, a padaria a 220 blocos (o forno), o açougue a 232 (o balcão refrigerado), o material de construção a 168 (as

@@ -1,0 +1,107 @@
+# A FRENTE 3D (06/11/2026): a rodada _e, num mundo NOVO (teste_d3_3d_e): as fotos do mundo DE PERTO (a revisão do integrador, como a d3-3i_j): o ir a 3 da coisa, os pés 0,4 acima dela, e um passo à frente na linha do olhar; as fracas e as nove sem foto
+mundo teste_d3_3d_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir padaria 0 diagonal 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 25000
+esperar 416
+foto d3d_e_padaria_0
+comando dd decoracao3d ir forno 0 frente 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 25000
+esperar 416
+foto d3d_e_forno_0_frente
+comando dd decoracao3d ir balcao_refrigerado 1 frente 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 25000
+esperar 416
+foto d3d_e_balcao_refrigerado_1_frente
+comando dd decoracao3d ir rede 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 25000
+esperar 416
+foto d3d_e_rede_0
+comando dd decoracao3d ir quintal 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_quintal_0
+comando dd decoracao3d ir quintal 1 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_quintal_1
+comando dd decoracao3d ir quintal 3 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_quintal_3
+comando dd decoracao3d ir quintal 4 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_quintal_4
+comando dd decoracao3d ir churrasqueira 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_churrasqueira_0
+comando dd decoracao3d ir churrasqueira 1 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_churrasqueira_1
+comando dd decoracao3d ir obra 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_obra_0
+comando dd decoracao3d ir betoneira 0 diagonal 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 20000
+esperar 333
+foto d3d_e_betoneira_0
+comando dd decoracao3d ir betoneira 1 diagonal 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 20000
+esperar 333
+foto d3d_e_betoneira_1
+comando dd decoracao3d ir carrinho_de_mao 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_carrinho_de_mao_0
+comando dd decoracao3d ir carrinho_de_mao 1 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_carrinho_de_mao_1
+comando dd decoracao3d ir carrinho_de_mao 2 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_carrinho_de_mao_2
+comando dd decoracao3d ir material_de_obra 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_material_de_obra_0
+comando dd decoracao3d ir material_de_obra 1 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_material_de_obra_1
+comando dd decoracao3d ir material_de_obra 2 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 333
+foto d3d_e_material_de_obra_2
