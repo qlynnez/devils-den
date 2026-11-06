@@ -6,8 +6,8 @@
     "plastico_branco": "devilsden_decoracao:block/plastico_branco",
     "cromado": "devilsden_decoracao:block/cromado",
     "d33_tijolo": "devilsden_decoracao:block/d33_tijolo",
-    "vidro": "devilsden_decoracao:block/vidro",
-    "d33_inox": "devilsden_decoracao:block/d33_inox"
+    "d33_inox": "devilsden_decoracao:block/d33_inox",
+    "vidro": "devilsden_decoracao:block/vidro"
   },
   "elements": [
     {
@@ -964,6 +964,142 @@
     },
     {
       "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            3,
+            10,
+            6
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            6,
+            3,
+            10,
+            6
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            6,
+            3,
+            10,
+            6
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            6,
+            3,
+            10,
+            6
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        7.6,
+        13,
+        7.6
+      ],
+      "to": [
+        8.4,
+        16,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            0.0,
+            8.4,
+            3
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            0.0,
+            8.4,
+            3
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            0.0,
+            8.4,
+            3
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            0.0,
+            8.4,
+            3
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#cromado"
+        }
+      }
+    },
+    {
+      "from": [
         3.6,
         10,
         11.6
@@ -1163,142 +1299,6 @@
             11.4
           ],
           "texture": "#vidro"
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        10,
-        6
-      ],
-      "to": [
-        10,
-        13,
-        10
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            6,
-            3,
-            10,
-            6
-          ],
-          "texture": "#d33_inox"
-        },
-        "south": {
-          "uv": [
-            6,
-            3,
-            10,
-            6
-          ],
-          "texture": "#d33_inox"
-        },
-        "east": {
-          "uv": [
-            6,
-            3,
-            10,
-            6
-          ],
-          "texture": "#d33_inox"
-        },
-        "west": {
-          "uv": [
-            6,
-            3,
-            10,
-            6
-          ],
-          "texture": "#d33_inox"
-        },
-        "up": {
-          "uv": [
-            6,
-            6,
-            10,
-            10
-          ],
-          "texture": "#d33_inox"
-        },
-        "down": {
-          "uv": [
-            6,
-            6,
-            10,
-            10
-          ],
-          "texture": "#d33_inox"
-        }
-      }
-    },
-    {
-      "from": [
-        7.6,
-        13,
-        7.6
-      ],
-      "to": [
-        8.4,
-        16,
-        8.4
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            7.6,
-            0.0,
-            8.4,
-            3
-          ],
-          "texture": "#cromado"
-        },
-        "south": {
-          "uv": [
-            7.6,
-            0.0,
-            8.4,
-            3
-          ],
-          "texture": "#cromado"
-        },
-        "east": {
-          "uv": [
-            7.6,
-            0.0,
-            8.4,
-            3
-          ],
-          "texture": "#cromado"
-        },
-        "west": {
-          "uv": [
-            7.6,
-            0.0,
-            8.4,
-            3
-          ],
-          "texture": "#cromado"
-        },
-        "up": {
-          "uv": [
-            7.6,
-            7.6,
-            8.4,
-            8.4
-          ],
-          "texture": "#cromado"
-        },
-        "down": {
-          "uv": [
-            7.6,
-            7.6,
-            8.4,
-            8.4
-          ],
-          "texture": "#cromado"
         }
       }
     },

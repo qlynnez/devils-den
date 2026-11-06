@@ -7,6 +7,7 @@
     "d33_refratario": "devilsden_decoracao:block/d33_refratario",
     "d33_pedra_do_forno": "devilsden_decoracao:block/d33_pedra_do_forno",
     "d33_inox": "devilsden_decoracao:block/d33_inox",
+    "d33_visor": "devilsden_decoracao:block/d33_visor",
     "cromado": "devilsden_decoracao:block/cromado",
     "d33_assadeira": "devilsden_decoracao:block/d33_assadeira"
   },
@@ -829,6 +830,74 @@
     },
     {
       "from": [
+        4,
+        6,
+        0.2
+      ],
+      "to": [
+        12,
+        8.8,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.2,
+            12,
+            10
+          ],
+          "texture": "#d33_visor"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.2,
+            12,
+            10
+          ],
+          "texture": "#d33_visor"
+        },
+        "east": {
+          "uv": [
+            0.2,
+            7.2,
+            0.4,
+            10
+          ],
+          "texture": "#d33_visor"
+        },
+        "west": {
+          "uv": [
+            0.2,
+            7.2,
+            0.4,
+            10
+          ],
+          "texture": "#d33_visor"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.2,
+            12,
+            0.4
+          ],
+          "texture": "#d33_visor"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.2,
+            12,
+            0.4
+          ],
+          "texture": "#d33_visor"
+        }
+      }
+    },
+    {
+      "from": [
         3,
         9.4,
         0
@@ -1033,6 +1102,74 @@
     },
     {
       "from": [
+        4,
+        12,
+        -2.8
+      ],
+      "to": [
+        12,
+        12.15,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            3.85,
+            12,
+            4
+          ],
+          "texture": "#d33_visor"
+        },
+        "south": {
+          "uv": [
+            4,
+            3.85,
+            12,
+            4
+          ],
+          "texture": "#d33_visor"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            3.85,
+            0.0,
+            4
+          ],
+          "texture": "#d33_visor"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            3.85,
+            0.0,
+            4
+          ],
+          "texture": "#d33_visor"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        }
+      }
+    },
+    {
+      "from": [
         3,
         12,
         3
@@ -1164,6 +1301,74 @@
             1
           ],
           "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        20,
+        0.2
+      ],
+      "to": [
+        12,
+        22.8,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        },
+        "south": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        },
+        "east": {
+          "uv": [
+            0.2,
+            0.0,
+            0.4,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        },
+        "west": {
+          "uv": [
+            0.2,
+            0.0,
+            0.4,
+            0.0
+          ],
+          "texture": "#d33_visor"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.2,
+            12,
+            0.4
+          ],
+          "texture": "#d33_visor"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.2,
+            12,
+            0.4
+          ],
+          "texture": "#d33_visor"
         }
       }
     },

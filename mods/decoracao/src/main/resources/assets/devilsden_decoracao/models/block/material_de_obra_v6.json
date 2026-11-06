@@ -20,10 +20,10 @@
       "faces": {
         "north": {
           "uv": [
-            1,
-            12,
-            7.5,
-            16.0
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },
@@ -88,10 +88,10 @@
       "faces": {
         "north": {
           "uv": [
-            8.5,
-            12,
-            15.0,
-            16.0
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },
@@ -156,10 +156,10 @@
       "faces": {
         "north": {
           "uv": [
-            1,
-            8,
-            7.5,
-            12
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },
@@ -224,10 +224,10 @@
       "faces": {
         "north": {
           "uv": [
-            8.5,
-            8,
-            15.0,
-            12
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },
@@ -292,10 +292,10 @@
       "faces": {
         "north": {
           "uv": [
-            1,
-            4,
-            7.5,
-            8
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },
@@ -360,10 +360,10 @@
       "faces": {
         "north": {
           "uv": [
-            8.5,
-            4,
-            15.0,
-            8
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#d33_bloco_de_concreto"
         },

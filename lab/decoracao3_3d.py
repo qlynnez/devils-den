@@ -429,6 +429,7 @@ def materiais(t):
         "d33_refratario": tijolo((150, 84, 60)),
         "d33_pedra_do_forno": t.concreto((100, 94, 88)),
         "d33_assadeira": t.metal((94, 96, 98)),
+        "d33_visor": liso((34, 38, 42)),
         "d33_blusa_branca": t.tecido((222, 220, 212)),
         "d33_maco": maco,
         "d33_formica_bege": t.plastico((214, 204, 178)),
@@ -610,7 +611,13 @@ def _balcao_refrigerado(g, estado=0, ponta=0):
         for x0 in (1, 6, 11):
             c.append(B((x0, 9.4, 4.5), (x0 + 4, 10.1, 11.5), "d33_bandeja"))
     if estado == 2:
-        c += [B((1, 9.4, 3.5), (15, 9.5, 13), "cacos", sem=("north", "south", "east", "west", "down")),
+        # o vidro ESTOURADO: sem o vidro inteiro da frente e o de cima; os cacos que ficaram presos no caixilho (a faixa de baixo do vidro
+        # da frente e duas pontas quebradas, no plano dele, giradas na mesma dobradiça) e os do leito e do chão da frente
+        del c[4:6]
+        giro = _giro_x(22.5, 9, 2.5)
+        c += [B((0, 9, 2.5), (16, 11.2, 2.8), vidro, sem=lados, rot=giro), B((0, 11.2, 2.5), (3.5, 14.6, 2.8), vidro, sem=("east",), rot=giro),
+              B((11.5, 11.2, 2.5), (16, 13.4, 2.8), vidro, sem=("west",), rot=giro),
+              B((1, 9.4, 3.5), (15, 9.5, 13), "cacos", sem=("north", "south", "east", "west", "down")),
               B((1, 0, 0), (15, 0.1, 2.5), "cacos", sem=("north", "south", "east", "west", "down"))]
     if estado == 3:
         # a borracha solta pendurada do vidro de cima, caindo para o leste (o giro de -22,5 em z: a ponta solta desce)
@@ -646,18 +653,23 @@ def _forno(g, aberta=None, pequeno=False, caida=False):
     for k, (y0, y1) in enumerate(camaras):
         if aberta == k or (caida and k == len(camaras) - 1):
             if aberta == k:
-                # a porta deitada na dobradiça de baixo (o pé da câmara), para a frente; o puxador embaixo dela
-                c += [B((1.5, y0 - 0.6, 1 - (y1 - y0)), (14.5, y0, 1), "d33_inox"),
-                      B((3, y0 - 1.1, 1 - (y1 - y0) + 0.8), (13, y0 - 0.6, 1 - (y1 - y0) + 1.4), "cromado")]
+                # a porta deitada na dobradiça de baixo (o pé da câmara), para a frente; o puxador embaixo dela; o visor na face de cima
+                h = y1 - y0
+                c += [B((1.5, y0 - 0.6, 1 - h), (14.5, y0, 1), "d33_inox"),
+                      B((3, y0 - 1.1, 1 - h + 0.8), (13, y0 - 0.6, 1 - h + 1.4), "cromado"),
+                      B((4, y0, 1 - h + 2.2), (12, y0 + 0.15, 0), "d33_visor")]
             if k == 1 and not pequeno:
                 c.append(B((3, 12, 3), (13, 12.6, 12), "d33_assadeira"))
             continue
-        c += [B((1.5, y0, 0.4), (14.5, y1, 1), "d33_inox"), B((3, y1 - 1.6, 0), (13, y1 - 1, 0.4), "cromado")]
+        # a porta fechada: o inox, o VISOR escuro (o vidro da câmara) e o puxador cromado em cima dele
+        c += [B((1.5, y0, 0.4), (14.5, y1, 1), "d33_inox"), B((4, y0 + 1, 0.2), (12, y1 - 2.2, 0.4), "d33_visor"),
+              B((3, y1 - 1.6, 0), (13, y1 - 1, 0.4), "cromado")]
     if caida:
         # a porta de cima encostada na frente: do chão, a 4,2 px para fora, até tocar a frente do forno (z = 0,4) na altura de 10 px
         h = 11.0
         z0 = 0.4 - h * math.sin(math.radians(22.5))
         c += [B((1.5, 0, z0 - 0.6), (14.5, h, z0), "d33_inox", rot=_giro_x(22.5, 0, z0)),
+              B((4, 3, z0 - 0.8), (12, 8, z0 - 0.6), "d33_visor", rot=_giro_x(22.5, 0, z0)),
               B((3, 1, z0 - 1.0), (13, 1.6, z0 - 0.6), "cromado", rot=_giro_x(22.5, 0, z0))]
     return c
 
@@ -873,21 +885,59 @@ def _churrasqueira_desmoronada(g):
             B((3.5, 0, 0.5), (7.5, 2, 2.5), "d33_tijolo_rachado", rot=_giro(-22.5, 5.5, 1.5)), B((9, 0, 0), (13, 1, 2.6), "d33_carvao")]
 
 
+def _meio_tambor(pz, py, deitado):
+    """O PERFIL DO MEIO TAMBOR (o corte no plano z-y do tambor de 200 L cortado ao meio no comprido, o eixo em x): o fundo, as duas
+    diagonais de 45 graus e os dois lados, as chapas de 0,6 px, a boca de 9,2 px; e as duas tampas das pontas (o octógono em degraus). De pé
+    ('deitado' falso): a boca para cima, o pivô (pz, py) no meio da boca. Deitado de lado: o mesmo perfil girado 90 graus no x (a boca para o
+    norte, o fundo para o sul), o pivô no meio da boca. Devolve as caixas do perfil (z0, y0, z1, y1, giro) e as das tampas (z0, y0, z1, y1)."""
+    r = 4.6
+    t = r * math.tan(math.radians(22.5))
+    # a diagonal com a face de fora na linha do octógono (o meio 0,3 px para dentro, na normal)
+    d = (r + t) / 2
+    e = 0.3 / math.sqrt(2)
+    perfil = [(0.0, -r + 0.3, 2 * t, 0.6, 0), (-r + 0.3, -t / 2, 0.6, t, 0), (r - 0.3, -t / 2, 0.6, t, 0),
+              (-d + e, -d + e, math.hypot(r - t, r - t), 0.6, 45), (d - e, -d + e, math.hypot(r - t, r - t), 0.6, -45)]
+    tampas = [(-t, -r + 0.6, t, 0.0), (-r + 0.6, -t, r - 0.6, 0.0)]
+    caixas = []
+    for cz, cy, lz, ly, ang in perfil:
+        if deitado:
+            # +y vai para -z e +z vai para +y (a boca para o norte): o comprido troca de eixo (z por y) e o giro fica o mesmo
+            cz, cy, lz, ly = -cy, cz, ly, lz
+        caixas.append((pz + cz - lz / 2, py + cy - ly / 2, pz + cz + lz / 2, py + cy + ly / 2, ang))
+    tps = []
+    for z0, y0, z1, y1 in tampas:
+        if deitado:
+            z0, y0, z1, y1 = -y1, z0, -y0, z1
+        tps.append((pz + z0, py + y0, pz + z1, py + y1))
+    return caixas, tps
+
+
 def _churrasqueira_de_tambor(g, tombada=False):
-    """A DE TAMBOR (o meio tambor deitado nos pés de ferro, a grelha em cima e o carvão frio dentro); a TOMBADA (o tambor caído de lado no chão,
-    o carvão e a cinza derramados na frente)."""
+    """A DE TAMBOR (o meio tambor de 200 L deitado no comprido, a boca para cima, nos quatro pés de ferro; o carvão frio no fundo, a grelha
+    na boca, a alça na tampa); a TOMBADA (o meio tambor caído de lado no chão, a boca para a frente: o carvão e a cinza derramados na frente,
+    a grelha caída no chão, os pés para trás)."""
     B = g.B
-    if tombada:
-        return [B((2, 0, 4), (14, 6, 13), "d33_tambor_preto", {"north": "d33_carvao"}), B((3, 0, 0.5), (13, 0.6, 4), "d33_carvao"),
-                B((1, 0, 13), (8, 1, 14), "ferro_escuro", rot=_giro(22.5, 4.5, 13.5)), B((9, 0, 13.5), (15, 1, 14.5), "ferro_escuro")]
     c = []
-    for x, z in ((2.5, 4), (12.5, 4), (2.5, 11), (12.5, 11)):
-        c.append(B((x, 0, z), (x + 1, 7, z + 1), "ferro_escuro"))
-    c += [B((2, 7, 3.5), (14, 9, 12.5), "d33_tambor_preto"), B((1.5, 9, 3), (14.5, 12, 4), "d33_tambor_preto"),
-          B((1.5, 9, 12), (14.5, 12, 13), "d33_tambor_preto"), B((1.5, 9, 4), (2.5, 12, 12), "d33_tambor_preto"),
-          B((13.5, 9, 4), (14.5, 12, 12), "d33_tambor_preto"), B((2.5, 9, 4), (13.5, 9.6, 12), "d33_carvao"),
-          B((2.5, 11.4, 4), (13.5, 11.8, 12), "d33_grelha", sem=("north", "south", "east", "west")),
-          B((14.5, 11, 7), (15.5, 14, 9), "ferro_escuro")]
+    if tombada:
+        pz, py = 4.6, 4.6
+    else:
+        pz, py = 8.0, 11.6
+    perfil, tampas = _meio_tambor(pz, py, tombada)
+    for z0, y0, z1, y1, ang in perfil:
+        c.append(B((2, y0, z0), (14, y1, z1), "d33_tambor_preto", rot=_giro_x(ang, (y0 + y1) / 2, (z0 + z1) / 2) if ang else None))
+    for z0, y0, z1, y1 in tampas:
+        c += [B((1.5, y0, z0), (2, y1, z1), "d33_tambor_preto"), B((14, y0, z0), (14.5, y1, z1), "d33_tambor_preto")]
+    if tombada:
+        # o carvão e a cinza derramados na frente da boca, a grelha caída no chão, os pés deitados atrás
+        c += [B((3, 0, 0.4), (13, 0.6, 4.6), "d33_carvao"), B((2.5, 0.6, 1), (12.5, 0.9, 4.2), "d33_grelha", sem=("north", "south", "east", "west")),
+              B((3, 0, 9.2), (4, 1, 15.5), "ferro_escuro"), B((12, 0, 9.2), (13, 1, 15.5), "ferro_escuro")]
+        return c
+    for x in (2.5, 12.5):
+        for z in (6.4, 8.6):
+            c.append(B((x, 0, z), (x + 1, 7.05, z + 1), "ferro_escuro"))
+    c += [B((2.4, 7.6, 6.2), (13.6, 8.3, 9.8), "d33_carvao"),
+          B((2.4, 11.0, 4.0), (13.6, 11.3, 12.0), "d33_grelha", sem=("north", "south", "east", "west")),
+          B((14.5, 9.5, 7.2), (15.5, 10.5, 8.8), "ferro_escuro")]
     return c
 
 
@@ -1185,7 +1235,8 @@ def _blocos_de_concreto(g):
     c = []
     for k in range(3):
         for x in (1, 8.5):
-            c.append(B((x, k * 4, 3), (x + 6.5, k * 4 + 4, 13), "d33_bloco_de_concreto_lado", {"north": "d33_bloco_de_concreto"}))
+            c.append(B((x, k * 4, 3), (x + 6.5, k * 4 + 4, 13), "d33_bloco_de_concreto_lado", {"north": "d33_bloco_de_concreto"},
+                       uvs={"north": [0, 0, 16, 16]}))
     return c
 
 
@@ -1360,17 +1411,26 @@ def _pipoca(g, estado="fechado"):
     y = 13 + dy
     for x, z in ((3, 4), (12.4, 4), (3, 11.4), (12.4, 11.4)):
         c.append(B((x, y, z), (x + 0.6, y + 9, z + 0.6), "cromado"))
-    c += [B((3, y + 9, 4), (13, y + 10, 12), "d33_carrinho_vermelho"), B((3.6, y, 11.6), (12.4, y + 9, 11.8), vidro),
-          B((3.2, y, 4.6), (3.4, y + 9, 11.4), vidro), B((12.6, y, 4.6), (12.8, y + 9, 11.4), vidro),
+    c += [B((3, y + 9, 4), (13, y + 10, 12), "d33_carrinho_vermelho"),
           B((6, y, 6), (10, y + 3, 10), "d33_inox"), B((7.6, y + 3, 7.6), (8.4, y + 6, 8.4), "cromado")]
+    if estado == "quebrado":
+        # o VIDRO QUEBRADO: os cacos presos nos caixilhos (a faixa de baixo de cada lado e as pontas, uma pendurada do teto), os do fundo e
+        # os do chão da frente
+        c += [B((3.6, y, 11.6), (12.4, y + 2.5, 11.8), vidro), B((3.6, y + 2.5, 11.6), (6.5, y + 6, 11.8), vidro),
+              B((3.2, y, 4.6), (3.4, y + 3, 11.4), vidro), B((3.2, y + 3, 8.5), (3.4, y + 7.5, 11.4), vidro),
+              B((12.6, y, 4.6), (12.8, y + 2, 11.4), vidro), B((12.6, y + 6.5, 4.6), (12.8, y + 9, 7.5), vidro),
+              B((3.6, y, 4.2), (12.4, y + 1.5, 4.4), vidro), B((9.5, y + 1.5, 4.2), (12.4, y + 4, 4.4), vidro),
+              B((3.6, y, 4.6), (12.4, y + 0.1, 11.4), "cacos", sem=("north", "south", "east", "west", "down")),
+              B((4, 0, 0.5), (12, 0.1, 2.5), "cacos", sem=("north", "south", "east", "west", "down"))]
+        return c
+    c += [B((3.6, y, 11.6), (12.4, y + 9, 11.8), vidro), B((3.2, y, 4.6), (3.4, y + 9, 11.4), vidro),
+          B((12.6, y, 4.6), (12.8, y + 9, 11.4), vidro)]
     if estado == "aberto":
         c.append(B((3.6, y, 3.8), (12.4, y + 9, 4.0), vidro, rot=_giro(-45, 3.6, 3.9, y)))
     else:
         c.append(B((3.6, y, 4.2), (12.4, y + 9, 4.4), vidro))
         if estado == "fechado":
             c.append(B((3.6, y, 4.6), (12.4, y + 1.5, 11.4), "d33_pipoca"))
-    if estado == "quebrado":
-        c.append(B((3.6, y, 4.6), (12.4, y + 0.1, 11.4), "cacos", sem=("north", "south", "east", "west", "down")))
     return c
 
 

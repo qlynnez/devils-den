@@ -313,15 +313,18 @@ final class IrNa3D {
 		ServerLevel level = jogador.serverLevel();
 		double alvoY = a.ponto()[1] + 0.4;
 		// a câmera não atravessa a parede nem o pilar: anda do alvo para o lado da vista, subindo junto, e para antes do primeiro bloco que
-		// não é ar na altura do corpo ou do olho; no mínimo a 1,2
-		double t = vista.equals("cima") ? altura : distancia;
-		for (double q = 0.6; q <= t + 1e-9; q += 0.2) {
-			double x = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : q);
-			double z = a.ponto()[2] + para[1] * (vista.equals("cima") ? 0 : q);
-			double y = vista.equals("cima") ? alvoY + q : alvoY + altura * q / Math.max(1e-9, t);
-			if (q >= 1.2 && (cheio(level, x, y, z) || cheio(level, x, y + 1.0, z) || cheio(level, x, y + 1.62, z))) {
-				t = q - 0.2;
-				break;
+		// não é ar na altura do corpo ou do olho; no mínimo a 1,2. Dentro do cômodo (a parede perto), o melhor dos oito rumos em volta (o mais
+		// livre; a vista pedida no empate): a câmera dentro, de longe o bastante para ver a peça inteira (06/11/2026, a 1ª rodada da 3D)
+		double t = livre(level, a.ponto(), para, vista.equals("cima"), distancia, altura, alvoY);
+		if (!vista.equals("cima") && t < distancia - 0.3) {
+			for (int k = 0; k < 8; k++) {
+				double ang = Math.PI / 4 * k;
+				double[] p = {f[0] * Math.cos(ang) + d[0] * Math.sin(ang), f[1] * Math.cos(ang) + d[1] * Math.sin(ang)};
+				double tp = livre(level, a.ponto(), p, false, distancia, altura, alvoY);
+				if (tp > t + 0.4) {
+					t = tp;
+					para = p;
+				}
 			}
 		}
 		double camX = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : t);
@@ -338,6 +341,20 @@ final class IrNa3D {
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
+	}
+
+	/** A distância livre do alvo no rumo 'para' (até 'distancia'; a câmera sobe junto até 'altura'), no mínimo 1,2. */
+	private static double livre(ServerLevel level, double[] ponto, double[] para, boolean cima, int distancia, int altura, double alvoY) {
+		double t = cima ? altura : distancia;
+		for (double q = 0.6; q <= t + 1e-9; q += 0.2) {
+			double x = ponto[0] + para[0] * (cima ? 0 : q);
+			double z = ponto[2] + para[1] * (cima ? 0 : q);
+			double y = cima ? alvoY + q : alvoY + altura * q / Math.max(1e-9, t);
+			if (q >= 1.2 && (cheio(level, x, y, z) || cheio(level, x, y + 1.0, z) || cheio(level, x, y + 1.62, z))) {
+				return q - 0.2;
+			}
+		}
+		return t;
 	}
 
 	/** O bloco da posição (x, y, z) do mundo não é ar (o que tapa a câmera)? */
