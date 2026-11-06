@@ -848,6 +848,10 @@ pós-passe, com o sorteio dela (`Interiores3D.SAL`, um por cômodo).
   escolas (127 de 3.000), λ ≈ 0,08 por caminhada de 10 km. O limite: 49.625 móveis de antes no lugar nos cômodos que a 3D não refaz, 442
   novos dela neles; as trocas, 60 geladeiras (o canto do açougue) e o parquinho (12 balanços, 13 escorregadores, 14 gangorras). O custo
   (só a medida): de 0,5 a 1,0 ms por prédio, com e sem a 3D; a diferença oscila com a máquina de uma volta para a outra.
+- **O que ficou de fora** (para a onda 4, com o porquê no relatório da frente): o triciclo de carga do `comercio_ambulante` (o veículo do
+  Carros que a 3C cortou), o ambulante na saída do metrô (a base 10 ainda não existe), a cena da rua das bandeirinhas (os cordões
+  atravessando a rua da vila: o apoio é o poste das Ruínas), a cadeira de fio nas mesas da calçada da 3I, a rede do caminhoneiro no posto,
+  o carrinho de mão na garagem e no galpão, o material na calçada da reforma.
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

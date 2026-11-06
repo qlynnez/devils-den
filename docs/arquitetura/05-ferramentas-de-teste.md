@@ -695,7 +695,8 @@ geradas pelo `roteiro_3d_bc.py` do scratchpad. A câmera do `ir` procura o rumo 
 rodada saía de cima, colada na parede); a padaria, o açougue e o material de construção miram o forno, o balcão refrigerado e as pilhas.
 
 **As buscas medidas** (o `Decoracao3DNasBuscasTest`, 06/11/2026, a semente 20261003 a partir de (-2720, -4573); as 35 coisas achadas): na
-metrópole das rodadas, a padaria a 202 blocos, o açougue a 232, o material de construção a 165, o balcão refrigerado a 95 (o canto do
+metrópole das rodadas, a padaria a 220 blocos (o forno), o açougue a 232 (o balcão refrigerado), o material de construção a 168 (as
+pilhas), o balcão refrigerado a 95 (o canto do
 açougue do mercado), o forno a 125, o manequim a 77, o cofre a 164, o caixa eletrônico a 158, as cédulas dos caixas a 58, a churrascaria
 a 235, o quintal a 129, a varanda larga a 265, a laje a 181, o quarto de criança a 144, o armário aéreo a 37, a rede a 35 (a da varanda a
 273), a cadeira de fio a 33, a churrasqueira a 169, o baú a 32, os brinquedos a 35, os restos a 264, a obra a 69, a betoneira a 100, o
