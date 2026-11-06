@@ -501,8 +501,10 @@ class Frente2CTest {
 			final int cx = (int) (k >> 32) * 16;
 			final int cz = (int) k * 16;
 			QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
-			List<Carro> antes = RegraDa2C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
-			List<Carro> hoje = Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros();
+			// ⛑ 06/11/2026 (a frente 4C): a prova da 2C na regra de antes da 4C (a frota dos bombeiros nas baias vazias, a perfuratriz e o
+			// pipa da mina e as trocas no lugar dela leem o que as frentes de antes puseram; a prova da 4C é o Frente4CTest)
+			List<Carro> antes = RegraDa4C.naRegraDeAntes(() -> RegraDa2C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros()));
+			List<Carro> hoje = RegraDa4C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
 			Set<Carro> da2C = new HashSet<>(NoPatioDaDelegacia.perto(r, cx, cz, cx + 15, cz + 15));
 			da2C.addAll(NoQuartel.perto(r, cx, cz, cx + 15, cz + 15).veiculos());
 			Resgates.Troca rt = Resgates.perto(r, cx, cz, cx + 15, cz + 15);
