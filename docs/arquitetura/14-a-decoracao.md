@@ -833,6 +833,8 @@ pós-passe, com o sorteio dela (`Interiores3D.SAL`, um por cômodo).
   refaz (todo móvel de antes no lugar, menos as trocas dela); as frequências (as caras, o quarto de criança, os quintais vazios, cada item na
   faixa, nenhum acima de 80%); os mínimos (cada bloco, cada variante e cada lugar do ONDE); o berço com o quarto de criança; a cena rara e o
   cordão de apoio a apoio; o custo (só a medida). O `Varandas3DTest` nas Ruínas; o `Decoracao3DNasBuscasTest` no dev.
+  O build inteiro no código final (06/11/2026, pela vaga): 1.146 casos em 196 classes, nenhuma falha (as falhas de tempo do 1º, com dois
+  builds na máquina, passaram no 2º, sozinho).
 - **As medidas** (06/11/2026, a amostra do `Frente3DTest` no código final: 700 casas, 300 sobrados, 120 edifícios, 300 esqueletos, 300
   muros, 240 praças, 120 parques, 400 escolas e mais 3.000 nas cenas, 240 bancos, 2.000 lojas, 160 mercados): as caras novas em 11,9% das
   lojas (a padaria 120, o açougue 61, o material de construção 57 de 2.000); o quarto de criança em 24,9% das casas de dois quartos e o
