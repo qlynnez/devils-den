@@ -141,11 +141,12 @@ def carregado(m):
     g = "extra_sapa_ferramentas"
     m.grupo(g, (0, 0, 0))
     x0 = -MEIO - 1.5
-    m.cubo("sapa_pa_cabo", (x0, 11, -1), (x0 + 1, 12, 18), madeira, grupo=g)
-    m.cubo("sapa_pa_lamina", (x0, 9.5, 18), (x0 + 1, 13.5, 23), "aco", grupo=g)
-    m.cubo("sapa_picareta_cabo", (x0, 14, 0), (x0 + 1, 15, 20), madeira, grupo=g)
-    m.cubo("sapa_picareta_cabeca", (x0, 12, 20), (x0 + 1, 17, 21), "aco", grupo=g)
-    for k, z in enumerate((3, 13)):
+    # entre as rodas, na frente do para-lama de trás (a aba amassada não encosta nelas); a pá e a picareta sem dividir plano
+    m.cubo("sapa_pa_cabo", (x0, 11, -9), (x0 + 1, 12, 2), madeira, grupo=g)
+    m.cubo("sapa_pa_lamina", (x0, 9.5, 2), (x0 + 1, 13.5, 6.5), "aco", grupo=g)
+    m.cubo("sapa_picareta_cabo", (x0, 14, -8), (x0 + 1, 15, 9), madeira, grupo=g)
+    m.cubo("sapa_picareta_cabeca", (x0, 12, 9), (x0 + 1, 17, 10), "aco", grupo=g)
+    for k, z in enumerate((-6, 7)):
         m.cubo(f"sapa_presilha_{k}", (-MEIO - 0.5, 10.5, z), (-MEIO, 15.5, z + 1), "aco_escuro", grupo=g)
         m.cubo(f"sapa_presilha_fora_{k}", (x0 - 0.5, 10.5, z), (x0, 15.5, z + 1), "aco_escuro", grupo=g)
     g = "extra_socorro_macas"

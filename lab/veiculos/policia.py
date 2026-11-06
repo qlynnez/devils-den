@@ -42,6 +42,8 @@ META = {
     "amassa": True,
     "fundoSemRodas": 3,
     "extras": {"giroflex": 0.85, "impulsor": 0.70},
+    # a antena torta (a frente 4C): o alto do lance girado 38 graus (a conta do perfil não gira o grupo): a ponta em y 36,5, z até 19,3
+    "perfilExtras": {"viatura_antena_torta": [14, 20, 37]},
     # a frente 4C (05/11/2026): os acessórios da viatura, a chance 0 (o lugar liga: Viaturas4C)
     # as fardas: a cor da lataria e a cor 2 (a faixa) andam juntas, por cidade (a vila só usa A e C)
     "cores": [["D8D6CE", 45], ["2E2F31", 25], ["A9ABAD", 20], ["2C3E66", 10]],

@@ -135,7 +135,7 @@ def corpo(m):
     for ld, x0 in (("e", -MEIO + 2), ("d", MEIO - 6)):
         m.cubo(f"lanterna_{ld}", (x0, 16, z1), (x0 + 4, 22, z1 + 0.5), "lanterna")
     for k, x0 in enumerate((-14, -9)):
-        m.cubo(f"escada_tras_{k}", (x0, 10, z1), (x0 + 1, Y_TETO + 3, z1 + 1), "aco")
+        m.cubo(f"escada_tras_{k}", (x0, 10, z1), (x0 + 1, Y_TETO + 2, z1 + 1), "aco")
     for k, y in enumerate(range(14, Y_TETO, 6)):
         m.cubo(f"degrau_tras_{k}", (-13, y, z1), (-9, y + 1, z1 + 1), "aco")
     # a faixa refletiva na saia (o decalque a 0,3 px, em pedaços entre os arcos das rodas) e na traseira
@@ -143,7 +143,7 @@ def corpo(m):
     # os trechos: a cabine (o da porta no grupo dela: abre com ela), o corpo entre os arcos das rodas; nada no vão entre a cabine e o corpo
     trechos = ((-L + 2, -80, "carro"), (-80, -60, "PORTA"), (-60, Z_CAB - 1, "carro"),
                (EIXOS[0] + RAIO + 1, EIXOS[1] - RAIO - 1, "carro"), (EIXOS[2] + RAIO + 1, L, "carro"))
-    for ld, x, face in (("e", -MEIO - 0.3, "o"), ("d", MEIO + 0.3, "l")):
+    for ld, x, face in (("e", -MEIO, "o"), ("d", MEIO, "l")):
         for k, (a, b, g) in enumerate(trechos):
             faces = dict(so)
             faces[face] = "refletiva"
@@ -182,11 +182,24 @@ def espelhos(m):
             m.cubo(f"braco_espelho_{k}{ld}", (ba, y, -L + 6), (bb, y + 1, -L + 7), "aco_escuro", grupo=g)
 
 
+def recuar(m, prefixos, folga=0.3):
+    """A lataria debaixo dos decalques recua 'folga' px para dentro (a face de fora): o decalque fica rente à largura (a Ficha de px inteiros e
+    o CarrosTest medem a mesma largura) sem dividir o plano com a chapa (a lição das faces no mesmo plano)."""
+    for c in m.cubos:
+        if not c["nome"].startswith(prefixos):
+            continue
+        if c["de"][0] <= -MEIO + 1e-6:
+            c["de"][0] += folga
+        if c["ate"][0] >= MEIO - 1e-6:
+            c["ate"][0] -= folga
+
+
 def modelo():
     m = gc.Modelo("cci_do_aeroporto", lado=512)
     m.amassa = False
     cabine(m)
     corpo(m)
+    recuar(m, ("saia_", "canto_e", "canto_d", "porta_e", "porta_d", "cabine_lado_"))
     canhoes(m)
     espelhos(m)
     gc.grupos_vazios(m, "porta_malas")

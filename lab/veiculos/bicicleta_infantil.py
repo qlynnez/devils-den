@@ -57,6 +57,8 @@ def _ponto(p, ang, n):
 
 def modelo():
     m = gc.Modelo("bicicleta_infantil", lado=64)
+    # sem vidro: um PNG de detalhes só (o TrensTest)
+    m.detalhe_unico = True
     m.amassa = False
     m.ferrugem_fina = True
     F, R = (RAIO, EIXO_F), (RAIO, EIXO_T)

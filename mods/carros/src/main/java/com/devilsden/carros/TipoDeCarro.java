@@ -73,7 +73,7 @@ public enum TipoDeCarro {
 			.eixos(-22, 22).massa(1.4F)
 			.afunda(1)
 			.extras(new String[] {"giroflex", "impulsor", "viatura_antena", "viatura_antena_partida", "viatura_antena_torta", "viatura_colete_capo", "viatura_colete_teto", "viatura_farol_frente", "viatura_farol_lado", "viatura_giroflex_pendurado", "viatura_giroflex_torto", "viatura_microfone"}, new double[] {0.85, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 2, 3, 4, 6, 10)
-			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}, {14, 15, 37, 2}, {14, 15, 29, 3}, {14, 15, 38, 4}, {-26, -18, 14, 5}, {2, 10, 24, 6}, {7, 11, 24, 9}, {-2, 2, 25, 10}})),
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}, {14, 15, 37, 2}, {14, 15, 29, 3}, {14, 20, 37, 4}, {-26, -18, 14, 5}, {2, 10, 24, 6}, {7, 11, 24, 9}, {-2, 2, 25, 10}})),
 	AMBULANCIA(new Ficha(Categoria.SERVICO, 88, 32).abertura(-1.7F, true).eixos(-30, 30).massa(3.2F)
 			.extras(new String[] {"ar", "giroflex"}, new double[] {0.45, 0.8}, 0, 1)
 			.perfil(new int[][] {{-44, -38, 16}, {-38, 44, 40}, {4, 18, 42, 0}, {-37, 43, 42, 1}})),
@@ -766,7 +766,7 @@ public enum TipoDeCarro {
 			.extras(new String[] {"cesto", "giroflex", "sapatas_baixadas"}, new double[] {0, 0, 0}, 0, 1)
 			.desenho(560)
 			.perfil(new int[][] {{-84, -83, 10}, {-83, -71, 44}, {-71, -67, 46}, {-67, -48, 44}, {-48, 84, 36}, {-82, -78, 46, 1}})),
-	AUTO_RESGATE(new Ficha(Categoria.MAQUINA, 145, 41)
+	AUTO_RESGATE(new Ficha(Categoria.MAQUINA, 145, 40)
 			.abertura(0.0F)
 			.eixos(-56, 44).massa(11.0F)
 			.portas(3)
@@ -775,7 +775,7 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"espelhos", "giroflex", "holofote", "persianas_carga"}, new double[] {0, 0, 0, 0}, 1, 2)
 			.perfil(new int[][] {{-72, -71, 11}, {-71, -70, 26}, {-70, -40, 46}, {-40, -38, 16}, {-38, 72, 46}, {72, 73, 21}, {-66, -62, 48, 1}, {26, 64, 51, 2}})),
-	PICAPE_DE_COMANDO(new Ficha(Categoria.MAQUINA, 80, 31)
+	PICAPE_DE_COMANDO(new Ficha(Categoria.MAQUINA, 80, 30)
 			.abertura(-1.5F)
 			.eixos(-27, 27).massa(2.0F)
 			.afunda(0)
@@ -791,7 +791,7 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"conteiner", "conteiner_aberto", "pallet"}, new double[] {0, 0, 0})
 			.perfil(new int[][] {{-30, -10, 5}, {-10, -8, 11}, {-8, 22, 8}, {22, 24, 11}, {-5, 19, 34, 0}, {-5, 19, 34, 1}, {-10, 24, 28, 2}})),
-	CCI_DO_AEROPORTO(new Ficha(Categoria.MAQUINA, 178, 49)
+	CCI_DO_AEROPORTO(new Ficha(Categoria.MAQUINA, 178, 48)
 			.abertura(0.0F)
 			.eixos(-40, 46).massa(26.0F)
 			.portas(3)
@@ -799,7 +799,7 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"canhao_baixo", "espelhos"}, new double[] {0, 0})
-			.perfil(new int[][] {{-89, -88, 6}, {-88, -87, 22}, {-87, -84, 48}, {-84, -52, 50}, {-52, -50, 14}, {-50, -46, 50}, {-46, 0, 51}, {0, 6, 52}, {6, 40, 51}, {40, 46, 52}, {46, 82, 51}, {82, 88, 50}, {88, 89, 53}, {-89, -88, 10, 0}})),
+			.perfil(new int[][] {{-89, -88, 6}, {-88, -87, 22}, {-87, -84, 48}, {-84, -52, 50}, {-52, -50, 14}, {-50, -46, 50}, {-46, 0, 51}, {0, 6, 52}, {6, 40, 51}, {40, 46, 52}, {46, 82, 51}, {82, 88, 50}, {88, 89, 52}, {-89, -88, 10, 0}})),
 	CAMINHAO_TANQUE_MILITAR(new Ficha(Categoria.MILITAR, 128, 40)
 			.abertura(0.0F)
 			.eixos(-50, 42).massa(12.0F)
@@ -838,7 +838,7 @@ public enum TipoDeCarro {
 			.extras(new String[] {"carga", "carga_lona", "cozinha", "gerador", "seta_d", "seta_e", "tanque", "torre_de_luz", "torre_de_luz_de_pe"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5, 6, 7)
 			.desenho(120)
 			.perfil(new int[][] {{-44, -16, 11}, {-16, 22, 14}, {22, 23, 12}, {-16, 22, 24, 0}, {-17, 23, 32, 1}, {-14, 21, 46, 2}, {-12, 19, 40, 3}, {-14, -2, 55, 4}, {-14, -2, 55, 5}, {-15, 23, 37, 6}, {-14, 23, 33, 7}})),
-	PECA_PA_DO_ROTOR(new Ficha(Categoria.PECA, 6, 6)
+	PECA_PA_DO_ROTOR(new Ficha(Categoria.PECA, 112, 25)
 			.abertura(0.0F)
 			.eixos(0, 0).massa(0.2F)
 			.portas(0)
@@ -846,7 +846,7 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"cavaletes", "inteira", "partida", "torta"}, new double[] {0, 0, 0, 0})
-			.perfil(new int[][] {{-56, -50, 3}, {-49, -50, 13, 0}, {-50, -50, 2, 1}, {-50, -50, 2, 2}, {-50, -50, 2, 3}})),
+			.perfil(new int[][] {{-56, -50, 3}, {-50, 56, 1}, {-49, 56, 13, 0}, {-50, 56, 2, 1}, {-50, 52, 2, 2}, {-50, 56, 2, 3}})),
 	PERFURATRIZ(new Ficha(Categoria.MAQUINA, 120, 45)
 			.abertura(0.0F)
 			.eixos(-40, 40).massa(22.0F)

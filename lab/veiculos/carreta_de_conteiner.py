@@ -115,6 +115,8 @@ def pallet(m, g):
 
 def modelo():
     m = gc.Modelo("carreta_de_conteiner", lado=256)
+    # sem vidro: um PNG de detalhes só (o TrensTest)
+    m.detalhe_unico = True
     m.amassa = False
     plataforma(m)
     m.grupo("extra_conteiner", (0, 0, 0))

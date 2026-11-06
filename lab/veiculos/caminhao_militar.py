@@ -90,7 +90,8 @@ def carregado(m):
     g = "extra_tropa_lona_enrolada"
     m.grupo(g, (0, 0, 0))
     for ld, x0, x1 in (("e", -cam.MEIO - 1.5, -cam.MEIO + 2.5), ("d", cam.MEIO - 2.5, cam.MEIO + 1.5)):
-        gc.seg(m, f"tropa_rolo_{ld}", (x0, Y_ARCO - 1, ZC0), (x1, Y_ARCO + 3, ZC1), "lona", grupo=g, passo=25)
+        # (o fundo do rolo 0,3 px acima do de baixo da barra do arco: as duas faces não dividem o plano)
+        gc.seg(m, f"tropa_rolo_{ld}", (x0, Y_ARCO - 0.7, ZC0), (x1, Y_ARCO + 3, ZC1), "lona", grupo=g, passo=25)
         for k, z in enumerate((ZC0 + 8, 14, ZC1 - 10)):
             m.cubo(f"tropa_amarra_{ld}{k}", (x0 - 0.3, Y_ARCO - 1.3, z), (x1 + 0.3, Y_ARCO + 3.3, z + 1), "cor:2E2E2A", grupo=g)
     g = "extra_tropa_carga_caida"

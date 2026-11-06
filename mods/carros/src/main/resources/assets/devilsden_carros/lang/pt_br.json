@@ -12,5 +12,9 @@
   "block.devilsden_carros.cedulas": "Cédulas",
   "block.devilsden_carros.malote": "Malote",
   "block.devilsden_carros.luminoso_de_taxi": "Luminoso de táxi",
-  "block.devilsden_carros.peca_de_bicicleta": "Peça de bicicleta"
+  "block.devilsden_carros.peca_de_bicicleta": "Peça de bicicleta",
+  "block.devilsden_carros.caixa_de_isopor": "Caixa de isopor",
+  "block.devilsden_carros.calco_de_roda": "Calço de roda",
+  "block.devilsden_carros.rolo_de_mangueira": "Rolo de mangueira",
+  "block.devilsden_carros.cilindro_de_ar": "Cilindro de ar"
 }

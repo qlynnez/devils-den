@@ -57,7 +57,14 @@ def _de_grupo_que_sai(m, g):
 
 def decalques(m):
     """A chama nas portas da frente e a faixa na cor 2 da cintura (y 8 a 10), a 0,3 px da lataria; o pedaço da porta no grupo dela."""
-    for ld, x, face, porta in (("e", -MEIO - 0.3, "o", "porta_esquerda"), ("d", MEIO + 0.3, "l", "porta_direita")):
+    for c in m.cubos:
+        if c["nome"].startswith(("para_lama_", "porta_", "quarto_", "cacamba_e", "cacamba_d")) and c["grupo"] in ("carro", "porta_esquerda",
+                                                                                                        "porta_direita"):
+            if c["de"][0] <= -MEIO + 1e-6:
+                c["de"][0] += 0.3
+            if c["ate"][0] >= MEIO - 1e-6:
+                c["ate"][0] -= 0.3
+    for ld, x, face, porta in (("e", -MEIO, "o", "porta_esquerda"), ("d", MEIO, "l", "porta_direita")):
         m.cubo(f"chama_{ld}", (x, 10.5, -14), (x, 16.5, -7), "nada", faces={face: "chama"}, grupo=porta)
         so = {f: "nada" for f in "nslocb"}
         for k, (z0, z1, g) in enumerate(((-39, -18, "carro"), (-18, -3, porta), (-3, 38, "carro"))):

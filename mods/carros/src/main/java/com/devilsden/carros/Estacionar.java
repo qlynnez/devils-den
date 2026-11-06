@@ -195,6 +195,12 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			if (RegraDa3C.ativa()) {
 				Veiculos3C.noChunk(rodovias, x0, z0, carros, poses, pneus, miudos3C);
 			}
+			// a frente 4C (05/11/2026; a RegraDa4C): as TROCAS NO LUGAR (a viatura com os acessórios, as persianas abertas do caminhão de
+			// bombeiro, o auto-resgate do resgate na rodovia) e os veículos NOVOS dos quartéis, do aeroporto, da mina e da calçada (Veiculos4C),
+			// com as poses da base 9 e os miúdos; passam pelos filtros, como os outros
+			if (RegraDa4C.ativa()) {
+				Veiculos4C.noChunk(rodovias, x0, z0, carros, poses, miudos3C);
+			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou

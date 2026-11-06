@@ -57,7 +57,14 @@ def modelo():
     cam.chassi(m, -L + 3, L - 3, 10, 16)
     # a chama nas portas da cabine (no grupo de cada porta: abre com ela) e a faixa da cabine (cor 2), fora das portas
     zp0 = EIXOS[0] - cam.RAIO
-    for ld, x, face, porta in (("e", -cam.MEIO - 0.3, "o", "porta_esquerda"), ("d", cam.MEIO + 0.3, "l", "porta_direita")):
+    # (a chapa da porta recua 0,3 px e a chama fica rente à largura: a Ficha de px inteiros e o CarrosTest medem 40)
+    for c in m.cubos:
+        if c["nome"] in ("porta_e", "porta_d"):
+            if c["nome"] == "porta_e":
+                c["de"][0] += 0.3
+            else:
+                c["ate"][0] -= 0.3
+    for ld, x, face, porta in (("e", -cam.MEIO, "o", "porta_esquerda"), ("d", cam.MEIO, "l", "porta_direita")):
         m.cubo(f"chama_{ld}", (x, cam.Y_PISO + 1, zp0 + 3), (x, cam.Y_CINTURA - 1, zp0 + 13), "nada", faces={face: "chama"}, grupo=porta)
     # --- o corpo dos compartimentos (de z -38 a 71): o piso, o teto, a saia, a faixa, as persianas que abrem e os montantes
     y0, y1 = 22, 44

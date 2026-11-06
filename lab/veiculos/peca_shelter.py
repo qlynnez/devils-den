@@ -51,6 +51,8 @@ def macacos(m):
 
 def modelo():
     m = gc.Modelo("peca_shelter", lado=256)
+    # sem vidro: um PNG de detalhes só (o TrensTest)
+    m.detalhe_unico = True
     m.amassa = False
     m.pos_pintura = mil.camuflagem
     cs.shelter(m, "carro", Y0, Z0, Z1, porta_grupo=False)

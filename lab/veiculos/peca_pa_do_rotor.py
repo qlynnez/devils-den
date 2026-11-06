@@ -48,11 +48,16 @@ def pa(m, g, y, z0, z1, nome="pa"):
 
 def modelo():
     m = gc.Modelo("peca_pa_do_rotor", lado=256)
+    # sem vidro: um PNG de detalhes só (o TrensTest)
+    m.detalhe_unico = True
     m.amassa = False
     z0, z1 = -50, 56
     # o punho da raiz (fixo), deitado no chão
     m.cubo("punho", (-3, 0, -56), (3, 2.5, z0), "aco")
     m.cubo("punho_pinos", (-1, 2.5, -55), (1, 3, -51), "cor:2A2A2A")
+    # a CAIXA da peça (só a medida: as faces sem nada, não se desenha): a Ficha e a Pegada cobrem a pá inteira de qualquer jeito (a partida
+    # caída de lado, os cavaletes), não só o punho; quem a põe confere o chão e os vizinhos da pá toda
+    gc.seg(m, "caixa_da_pa", (-7, 0, -56), (18, 1, 56), "nada", passo=28)
     # a inteira, deitada
     g = "extra_inteira"
     m.grupo(g, (0, 0, 0))

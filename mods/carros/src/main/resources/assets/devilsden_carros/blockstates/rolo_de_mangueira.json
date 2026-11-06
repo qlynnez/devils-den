@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_bege"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_bege",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_bege",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_bege",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_branca"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_branca",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_branca",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_branca",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_vermelha"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_vermelha",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_vermelha",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_vermelha",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_amarela"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_amarela",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_amarela",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_deitado_amarela",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_bege"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_bege",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_bege",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_bege",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_branca"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_branca",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_branca",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_branca",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_vermelha"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_vermelha",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_vermelha",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_vermelha",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_amarela"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_amarela",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_amarela",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_em_pe_amarela",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_bege"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_bege",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_bege",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_bege",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_branca"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_branca",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_branca",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_branca",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_vermelha"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_vermelha",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_vermelha",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_vermelha",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_amarela"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_amarela",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_amarela",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/rolo_de_mangueira_desenrolado_amarela",
+      "y": 270
+    }
+  }
+}

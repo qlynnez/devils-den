@@ -75,7 +75,7 @@ def chassi(m):
         m.cubo(f"para_lama_suporte_{ld}", (x0 + (7 if ld == "e" else -0.5), Y_ESTRADO - 3, EIXO - 1), (x0 + (7.5 if ld == "e" else 0), 2 * RAIO + 2, EIXO + 1),
                "aco_escuro")
     for ld, x0 in (("e", -MEIO + 1), ("d", MEIO - 5)):
-        m.cubo(f"lanterna_{ld}", (x0, 9, Z1), (x0 + 4, 12, Z1 + 0.5), "lanterna")
+        m.cubo(f"lanterna_{ld}", (x0, 9, Z1), (x0 + 4, 12, Z1 + 1), "lanterna")
 
 
 def carga(m):
@@ -184,6 +184,8 @@ def seta(m):
 
 def modelo():
     m = gc.Modelo("reboque_militar", lado=256)
+    # sem vidro: um PNG de detalhes só (o TrensTest)
+    m.detalhe_unico = True
     m.amassa = False
     m.pos_pintura = mil.camuflagem
     chassi(m)

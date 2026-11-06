@@ -156,7 +156,8 @@ def pipa(m):
         m.grupo(g, (0, cam.ALTO + 3, -66), rotacao=(0, rot, 0))
         m.cubo(f"{nome}_corpo", (-1.5, cam.ALTO + 3, -67.5), (1.5, cam.ALTO + 6, -64.5), "aco", grupo=g)
         m.cubo(f"{nome}_cano", (-1, cam.ALTO + 4, -76), (1, cam.ALTO + 6, -67.5), "aco", grupo=g)
-        m.cubo(f"{nome}_bocal", (-1.5, cam.ALTO + 3.5, -78), (1.5, cam.ALTO + 6.5, -76), "aco_escuro", grupo=g)
+        # o bocal até o px inteiro de cima (a altura do perfil é a do modelo: o CarrosTest)
+        m.cubo(f"{nome}_bocal", (-1.5, cam.ALTO + 3.5, -78), (1.5, cam.ALTO + 7, -76), "aco_escuro", grupo=g)
     # a mangueira de enchimento: da boca da frente (z -30, y 48) pelo lado esquerdo do tanque até o chão, deitada um pouco no chão
     g = "extra_rega_mangueira"
     m.grupo(g, (0, 0, 0))
