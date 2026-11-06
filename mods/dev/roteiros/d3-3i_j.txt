@@ -1,0 +1,180 @@
+# A FRENTE 3I (05/11/2026): a 10ª rodada, AS FOTOS DO MUNDO DE PERTO, num mundo NOVO (teste_d3_3i_j), a semente 20261003, no código final.
+# A revisão do integrador (05/11/2026, ~21:10): nas fotos do mundo em que o objeto quase não aparece (os cartões de ponto, o turno, os
+# EPIs do turno; as mesas e o guarda-sol, os cascos, a embalagem, as sacolas, o lixo acumulado, o copo da plataforma), a câmera de perto:
+# o "ir COISA K VISTA 2 0" (a 2 da coisa, os pés 0,4 acima dela) e um passo à frente na linha do olhar (tp ^ ^ ^0.6), a coisa no meio do
+# quadro, de 3/4. Os EPIs do turno com a origem no ponto do turno que o jogo achou (16200, -29248): os da 7ª rodada eram de outro distrito.
+# As origens nos lugares que o jogo achou (o doc 05).
+mundo teste_d3_3i_j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+# ------------------------------------------------------------------------------------------ a rua da metrópole das rodadas
+comando dd decoracao3i origem -2720 -4573
+comando dd decoracao3i ir mesas 0 diagonal 3 0
+sincronizar 30000
+esperar 400
+foto d3i_j_mesas
+comando dd decoracao3i ir mesas 0 frente 3 0
+sincronizar 12000
+esperar 160
+foto d3i_j_mesas_frente
+comando dd decoracao3i ir mesas 1 diagonal 3 0
+sincronizar 12000
+esperar 160
+foto d3i_j_mesas_outra
+comando dd decoracao3i ir casco 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 300
+foto d3i_j_casco
+comando dd decoracao3i ir casco 0 lado 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_casco_lado
+comando dd decoracao3i ir casco 1 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_casco_outro
+comando dd decoracao3i ir embalagem 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 300
+foto d3i_j_embalagem
+comando dd decoracao3i ir embalagem 1 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_embalagem_outra
+comando dd decoracao3i ir embalagem 2 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_embalagem_mais
+comando dd decoracao3i ir sacola_cheia 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_cheia
+comando dd decoracao3i ir sacola_cheia 0 frente 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_cheia_frente
+comando dd decoracao3i ir sacola_tronco 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_tronco
+comando dd decoracao3i ir sacola_tronco 0 frente 2 0
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_tronco_frente
+comando dd decoracao3i ir sacola_grade 1 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_grade
+comando dd decoracao3i ir sacola_grade 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_sacola_grade_outra
+comando dd decoracao3i ir acumulado_fachada 0 diagonal 2 0
+comando tp @s ^ ^ ^0.5
+sincronizar 12000
+esperar 160
+foto d3i_j_acumulado_fachada
+comando dd decoracao3i ir acumulado_fachada 0 frente 2 0
+comando tp @s ^ ^ ^0.5
+sincronizar 12000
+esperar 160
+foto d3i_j_acumulado_fachada_frente
+comando dd decoracao3i ir acumulado_grade 0 diagonal 2 0
+comando tp @s ^ ^ ^0.5
+sincronizar 12000
+esperar 160
+foto d3i_j_acumulado_grade
+comando dd decoracao3i ir acumulado_grade 0 frente 2 0
+comando tp @s ^ ^ ^0.5
+sincronizar 12000
+esperar 160
+foto d3i_j_acumulado_grade_frente
+# ------------------------------------------------------------------------------------------ o metrô da metrópole (com a visão noturna)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao3i ir copo_metro 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 20000
+esperar 300
+foto d3i_j_copo_metro
+comando dd decoracao3i ir copo_metro 0 lado 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_copo_metro_lado
+comando effect clear @s minecraft:night_vision
+# ------------------------------------------------------------------------------------------ o guarda-sol na mesa (a vila de -4577, -4869)
+comando dd decoracao3i ir guarda_sol_na_mesa 0 diagonal 3 0
+sincronizar 30000
+esperar 400
+foto d3i_j_guarda_sol_na_mesa
+comando dd decoracao3i ir guarda_sol_na_mesa 0 lado 3 0
+sincronizar 12000
+esperar 160
+foto d3i_j_guarda_sol_na_mesa_lado
+# ------------------------------------------------------------------------------------------ a indústria (com a visão noturna)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao3i origem 32102 -10732
+comando dd decoracao3i ir cartoes_no_chao 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 40000
+esperar 500
+foto d3i_j_cartoes_no_chao
+comando dd decoracao3i ir cartoes_no_chao 0 frente 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_cartoes_no_chao_frente
+comando dd decoracao3i origem 16571 -28452
+comando dd decoracao3i ir turno 0 diagonal 3 0
+sincronizar 40000
+esperar 500
+foto d3i_j_turno
+comando dd decoracao3i ir turno 0 frente 3 0
+sincronizar 12000
+esperar 160
+foto d3i_j_turno_frente
+comando dd decoracao3i ir turno 0 lado 3 0
+sincronizar 12000
+esperar 160
+foto d3i_j_turno_lado
+comando dd decoracao3i origem 16200 -29248
+comando dd decoracao3i ir epis 0 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_epis_turno
+comando dd decoracao3i ir epis 0 frente 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_epis_turno_frente
+comando dd decoracao3i ir epis 1 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_epis_turno_outro
+comando dd decoracao3i ir epis 2 diagonal 2 0
+comando tp @s ^ ^ ^0.6
+sincronizar 12000
+esperar 160
+foto d3i_j_epis_turno_mais
+comando effect clear @s minecraft:night_vision
+sair

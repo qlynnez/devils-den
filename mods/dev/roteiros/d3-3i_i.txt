@@ -1,0 +1,383 @@
+# A FRENTE 3I (05/11/2026): a 9ª rodada, A VITRINE INTEIRA DE NOVO, num mundo NOVO (teste_d3_3i_i), a semente 20261003, no código final.
+# A revisão do integrador (05/11/2026, ~21:10): as fotos da vitrine eram da 1ª rodada, antes do conserto do giro de 12 graus, com o cubo
+# roxo do modelo recusado ao fundo; e a câmera ficava longe e alta (as peças miúdas). Agora: o mesmo "vitrine ver N K" e um tp relativo que
+# põe os pés no piso do tablado, a câmera de 3/4 (do oeste, um pouco ao norte da janela): os miúdos a ~2,4 blocos da linha das peças, as
+# máquinas e o relógio a 3 a 3,6, o guarda-sol a 4,4; a porta-pallet de duas em duas (o passo dela é 4).
+mundo teste_d3_3i_i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao3i vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 0: prensa (8)
+comando dd decoracao3i vitrine ver 0 0
+comando tp @s ~3.60 ~-2.85 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_prensa_0_2
+comando dd decoracao3i vitrine ver 0 1
+comando tp @s ~3.60 ~-2.85 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_prensa_3_5
+comando dd decoracao3i vitrine ver 0 2
+comando tp @s ~3.60 ~-2.85 ~-1.00 -74.8 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_prensa_6_7
+# ------------------------------------------------------------------------------------------ a fileira 1: posto (13)
+comando dd decoracao3i vitrine ver 1 0
+comando tp @s ~2.60 ~-2.40 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_posto_0_2
+comando dd decoracao3i vitrine ver 1 1
+comando tp @s ~2.60 ~-2.40 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_posto_3_5
+comando dd decoracao3i vitrine ver 1 2
+comando tp @s ~2.60 ~-2.40 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_posto_6_8
+comando dd decoracao3i vitrine ver 1 3
+comando tp @s ~2.60 ~-2.40 ~-1.00 -77.5 14
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_posto_9_11
+comando dd decoracao3i vitrine ver 1 4
+comando tp @s ~2.60 ~-2.40 ~-1.00 -73.6 18
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_posto_12_12
+# ------------------------------------------------------------------------------------------ a fileira 2: esteira (10)
+comando dd decoracao3i vitrine ver 2 0
+comando tp @s ~2.00 ~-2.05 ~-1.00 -76.7 22
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_esteira_0_2
+comando dd decoracao3i vitrine ver 2 1
+comando tp @s ~2.00 ~-2.05 ~-1.00 -76.7 22
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_esteira_3_5
+comando dd decoracao3i vitrine ver 2 2
+comando tp @s ~2.00 ~-2.05 ~-1.00 -76.7 22
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_esteira_6_8
+comando dd decoracao3i vitrine ver 2 3
+comando tp @s ~2.00 ~-2.05 ~-1.00 -71.6 22
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_esteira_9_9
+# ------------------------------------------------------------------------------------------ a fileira 3: relogio (12)
+comando dd decoracao3i vitrine ver 3 0
+comando tp @s ~0.50 ~-1.57 ~-1.00 -76.7 3
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_relogio_0_2
+comando dd decoracao3i vitrine ver 3 1
+comando tp @s ~0.50 ~-1.57 ~-1.00 -76.7 3
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_relogio_3_5
+comando dd decoracao3i vitrine ver 3 2
+comando tp @s ~0.50 ~-1.57 ~-1.00 -76.7 12
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_relogio_6_8
+comando dd decoracao3i vitrine ver 3 3
+comando tp @s ~0.50 ~-1.57 ~-1.00 -76.7 26
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_relogio_9_11
+# ------------------------------------------------------------------------------------------ a fileira 4: porta_pallet (8)
+comando dd decoracao3i vitrine ver 4 0
+comando tp @s ~3.40 ~-2.85 ~-3.00 -77.9 12
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_porta_pallet_0_1
+comando dd decoracao3i vitrine ver 4 1
+comando tp @s ~3.40 ~-2.85 ~-7.00 -77.9 12
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_porta_pallet_2_3
+comando dd decoracao3i vitrine ver 4 1
+comando tp @s ~3.40 ~-2.85 ~1.00 -77.9 12
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_porta_pallet_4_5
+comando dd decoracao3i vitrine ver 4 2
+comando tp @s ~3.40 ~-2.85 ~-1.00 -77.9 12
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_porta_pallet_6_7
+# ------------------------------------------------------------------------------------------ a fileira 5: epis (13)
+comando dd decoracao3i vitrine ver 5 0
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_epis_0_2
+comando dd decoracao3i vitrine ver 5 1
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_epis_3_5
+comando dd decoracao3i vitrine ver 5 2
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_epis_6_8
+comando dd decoracao3i vitrine ver 5 3
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_epis_9_11
+comando dd decoracao3i vitrine ver 5 4
+comando tp @s ~0.60 ~-1.35 ~-1.00 -67.4 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_epis_12_12
+# ------------------------------------------------------------------------------------------ a fileira 6: saco_rasgado (12)
+comando dd decoracao3i vitrine ver 6 0
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_saco_rasgado_0_2
+comando dd decoracao3i vitrine ver 6 1
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_saco_rasgado_3_5
+comando dd decoracao3i vitrine ver 6 2
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_saco_rasgado_6_8
+comando dd decoracao3i vitrine ver 6 3
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_saco_rasgado_9_11
+# ------------------------------------------------------------------------------------------ a fileira 7: casco (12)
+comando dd decoracao3i vitrine ver 7 0
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_casco_0_2
+comando dd decoracao3i vitrine ver 7 1
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_casco_3_5
+comando dd decoracao3i vitrine ver 7 2
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_casco_6_8
+comando dd decoracao3i vitrine ver 7 3
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_casco_9_11
+# ------------------------------------------------------------------------------------------ a fileira 8: copo (14)
+comando dd decoracao3i vitrine ver 8 0
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_copo_0_2
+comando dd decoracao3i vitrine ver 8 1
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_copo_3_5
+comando dd decoracao3i vitrine ver 8 2
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_copo_6_8
+comando dd decoracao3i vitrine ver 8 3
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_copo_9_11
+comando dd decoracao3i vitrine ver 8 4
+comando tp @s ~0.10 ~-1.12 ~-1.00 -70.1 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_copo_12_13
+# ------------------------------------------------------------------------------------------ a fileira 9: embalagem (14)
+comando dd decoracao3i vitrine ver 9 0
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_embalagem_0_2
+comando dd decoracao3i vitrine ver 9 1
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_embalagem_3_5
+comando dd decoracao3i vitrine ver 9 2
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_embalagem_6_8
+comando dd decoracao3i vitrine ver 9 3
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_embalagem_9_11
+comando dd decoracao3i vitrine ver 9 4
+comando tp @s ~0.10 ~-1.12 ~-1.00 -70.1 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_embalagem_12_13
+# ------------------------------------------------------------------------------------------ a fileira 10: sacola (12)
+comando dd decoracao3i vitrine ver 10 0
+comando tp @s ~0.40 ~-1.35 ~-1.00 -76.0 20
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_sacola_0_2
+comando dd decoracao3i vitrine ver 10 1
+comando tp @s ~0.40 ~-1.35 ~-1.00 -76.0 20
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_sacola_3_5
+comando dd decoracao3i vitrine ver 10 2
+comando tp @s ~0.40 ~-1.35 ~-1.00 -76.0 -4
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_sacola_6_8
+comando dd decoracao3i vitrine ver 10 3
+comando tp @s ~0.40 ~-1.35 ~-1.00 -76.0 22
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_sacola_9_11
+# ------------------------------------------------------------------------------------------ a fileira 11: acumulado (16)
+comando dd decoracao3i vitrine ver 11 0
+comando tp @s ~0.90 ~-1.57 ~-1.00 -76.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_0_2
+comando dd decoracao3i vitrine ver 11 1
+comando tp @s ~0.90 ~-1.57 ~-1.00 -76.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_3_5
+comando dd decoracao3i vitrine ver 11 2
+comando tp @s ~0.90 ~-1.57 ~-1.00 -76.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_6_8
+comando dd decoracao3i vitrine ver 11 3
+comando tp @s ~0.90 ~-1.57 ~-1.00 -76.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_9_11
+comando dd decoracao3i vitrine ver 11 4
+comando tp @s ~0.90 ~-1.57 ~-1.00 -76.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_12_14
+comando dd decoracao3i vitrine ver 11 5
+comando tp @s ~0.90 ~-1.57 ~-1.00 -69.0 24
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_acumulado_15_15
+# ------------------------------------------------------------------------------------------ a fileira 12: guarda_chuva (8)
+comando dd decoracao3i vitrine ver 12 0
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_chuva_0_2
+comando dd decoracao3i vitrine ver 12 1
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_chuva_3_5
+comando dd decoracao3i vitrine ver 12 2
+comando tp @s ~0.60 ~-1.35 ~-1.00 -70.1 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_chuva_6_7
+# ------------------------------------------------------------------------------------------ a fileira 13: objeto (11)
+comando dd decoracao3i vitrine ver 13 0
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_objeto_0_2
+comando dd decoracao3i vitrine ver 13 1
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_objeto_3_5
+comando dd decoracao3i vitrine ver 13 2
+comando tp @s ~0.10 ~-1.12 ~-1.00 -75.6 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_objeto_6_8
+comando dd decoracao3i vitrine ver 13 3
+comando tp @s ~0.10 ~-1.12 ~-1.00 -70.1 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_objeto_9_10
+# ------------------------------------------------------------------------------------------ a fileira 14: guarda_sol (13)
+comando dd decoracao3i vitrine ver 14 0
+comando tp @s ~2.60 ~-2.55 ~-1.00 -79.3 6
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_sol_0_2
+comando dd decoracao3i vitrine ver 14 1
+comando tp @s ~2.60 ~-2.55 ~-1.00 -79.3 6
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_sol_3_5
+comando dd decoracao3i vitrine ver 14 2
+comando tp @s ~2.60 ~-2.55 ~-1.00 -79.3 10
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_sol_6_8
+comando dd decoracao3i vitrine ver 14 3
+comando tp @s ~2.60 ~-2.55 ~-1.00 -79.3 10
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_sol_9_11
+comando dd decoracao3i vitrine ver 14 4
+comando tp @s ~2.60 ~-2.55 ~-1.00 -77.2 8
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_guarda_sol_12_12
+# ------------------------------------------------------------------------------------------ a fileira 15: folha (6)
+comando dd decoracao3i vitrine ver 15 0
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 18
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_folha_0_2
+comando dd decoracao3i vitrine ver 15 1
+comando tp @s ~0.60 ~-1.35 ~-1.00 -75.6 18
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_folha_3_5
+# ------------------------------------------------------------------------------------------ a fileira 16: colchao (2)
+comando dd decoracao3i vitrine ver 16 0
+comando tp @s ~1.00 ~-1.80 ~-1.00 -73.2 18
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_colchao_0_1
+# ------------------------------------------------------------------------------------------ a fileira 17: tapete (2)
+comando dd decoracao3i vitrine ver 17 0
+comando tp @s ~1.10 ~-1.57 ~-1.00 -70.1 28
+sincronizar 2000
+esperar 60
+foto d3i_i_vitrine_tapete_0_1
+sair
