@@ -85,14 +85,16 @@ public final class ModeloDoCarro {
 	/**
 	 * As partes da BASE 9 (a frente 3C, 31/10/2026; Mecanismo.Base9), null nos tipos que não têm: a casa ("casa"), as três juntas
 	 * ("junta_lanca", "junta_braco", "junta_cacamba"), a frente articulada ("articulada"), a torre ("torre"), a caçamba basculada
-	 * ("basculante") e as peças que faltam ("falta_0" a "falta_3").
+	 * ("basculante") e as peças que faltam ("falta_0" a "falta_7": desde a frente 4C, 05/11/2026, as 8 persianas do bombeiro).
 	 */
 	public final ModelPart casa;
 	public final ModelPart[] juntas = new ModelPart[3];
 	public final ModelPart articulada;
 	public final ModelPart torre;
 	public final ModelPart basculante;
-	public final ModelPart[] faltas = new ModelPart[4];
+	public final ModelPart[] faltas = new ModelPart[com.devilsden.carros.Mecanismo.Base9.FALTAS];
+	/** Os lances da escada que corre (a frente 4C, 05/11/2026: o auto-escada; "lance_1" a "lance_3", cada um filho do de antes), ou null. */
+	public final ModelPart[] lances = new ModelPart[3];
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
 	/**
 	 * A camada do destroço dos aviões (⛑ 08/10/2026, o desgaste refeito: o &lt;tipo&gt;_ferrugem_4.png, em tons de cinza e em meia
@@ -196,7 +198,10 @@ public final class ModeloDoCarro {
 		this.articulada = this.partes.get("articulada");
 		this.torre = this.partes.get("torre");
 		this.basculante = this.partes.get("basculante");
-		for (int k = 0; k < 4; k++) {
+		for (int k = 0; k < this.lances.length; k++) {
+			this.lances[k] = this.partes.get("lance_" + (k + 1));
+		}
+		for (int k = 0; k < this.faltas.length; k++) {
 			this.faltas[k] = this.partes.get("falta_" + k);
 		}
 	}

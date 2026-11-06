@@ -113,8 +113,98 @@ def modelo():
     # --- os acessórios
     cam.espelhos(m, -L + 2)
     cam.quebra_sol(m, L)
+    pipa(m)
+    socorro(m)
     cam.rodas(m, EIXOS, duplas={1, 2}, tracao={1})
     return m
+
+
+def pipa(m):
+    """O CAMINHÃO-PIPA da mina, VAZIO E SECO (a decoração parte 3, a frente 4C, 05/11/2026; a lista §3.7, `caminhao_pipa`, IN 40): os extras novos
+    (a chance 0: o lugar liga, NaMineradora4C; os nomes depois dos de antes: "rega_*"):
+    - a BARRA DE ASPERSÃO atrás, embaixo do para-choque (o cano de 1 px de través, os 6 bicos em leque, as duas mãos-francesas no para-choque):
+      inteira ("rega_barra"), TORTA ("rega_barra_torta": a ponta direita caída 20 graus) ou CAÍDA ("rega_barra_caida": solta da mão-francesa da
+      direita, pendurada pela da esquerda até o chão);
+    - o PIVÔ do canhão em cima da cabine ("rega_pivo": a base e o anel; sozinho, o pivô vazio) e o CANHÃO de aspersão nele, para a frente
+      ("rega_canhao") ou de lado ("rega_canhao_lado");
+    - a MANGUEIRA DE ENCHIMENTO caída do lado ("rega_mangueira": da boca de visita da frente, descendo o tanque até o chão);
+    - o PÓ DE PEDRA grudado na metade de baixo do tanque ("rega_po": a camada de pó, na cor da rocha clara, no tanque de sempre).
+    Nada de água: a ferrugem escorrida dos bicos é a da ferrugem de sempre."""
+    # a barra: as duas mãos-francesas presas no para-choque (y 6, z 74..76) descendo até o cano (y 3..4, z 75..76)
+    for nome, rot in (("rega_barra", None), ("rega_barra_torta", (0, 0, -20)), ("rega_barra_caida", (0, 0, -62))):
+        g = f"extra_{nome}"
+        m.grupo(g, (0, 0, 0))
+        for k, x in enumerate((-12, 11)):
+            if nome == "rega_barra_caida" and k == 1:
+                continue
+            m.cubo(f"{nome}_mao_{k}", (x, 4, 74.5), (x + 1, 6, 75.5), "aco_escuro", grupo=g)
+        sub = g if rot is None else f"{nome}_cano"
+        if rot is not None:
+            # gira em volta da mão-francesa da esquerda (x -12): a ponta direita desce
+            m.grupo(sub, (-11.5, 3.5, 75), pai=g, rotacao=rot)
+        m.cubo(f"{nome}_cano_0", (-18, 3, 74.5), (0, 4, 75.5), "aco", grupo=sub)
+        m.cubo(f"{nome}_cano_1", (0, 3, 74.5), (18, 4, 75.5), "aco", grupo=sub)
+        for k, x in enumerate((-15, -9, -3, 3, 9, 15)):
+            m.cubo(f"{nome}_bico_{k}", (x - 0.5, 1.5, 75.5), (x + 0.5, 3, 76.5), "aco_escuro", grupo=sub)
+    # o pivô (a base no teto da cabine) e o canhão (o cano grosso e o bocal), para a frente ou de lado
+    g = "extra_rega_pivo"
+    m.grupo(g, (0, cam.ALTO, -66))
+    m.cubo("rega_pivo_base", (-3, cam.ALTO, -69), (3, cam.ALTO + 1, -63), "aco_escuro", grupo=g)
+    m.cubo("rega_pivo_anel", (-2, cam.ALTO + 1, -68), (2, cam.ALTO + 3, -64), "aco", grupo=g)
+    for nome, rot in (("rega_canhao", 0), ("rega_canhao_lado", 90)):
+        g = f"extra_{nome}"
+        m.grupo(g, (0, cam.ALTO + 3, -66), rotacao=(0, rot, 0))
+        m.cubo(f"{nome}_corpo", (-1.5, cam.ALTO + 3, -67.5), (1.5, cam.ALTO + 6, -64.5), "aco", grupo=g)
+        m.cubo(f"{nome}_cano", (-1, cam.ALTO + 4, -76), (1, cam.ALTO + 6, -67.5), "aco", grupo=g)
+        m.cubo(f"{nome}_bocal", (-1.5, cam.ALTO + 3.5, -78), (1.5, cam.ALTO + 6.5, -76), "aco_escuro", grupo=g)
+    # a mangueira de enchimento: da boca da frente (z -30, y 48) pelo lado esquerdo do tanque até o chão, deitada um pouco no chão
+    g = "extra_rega_mangueira"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("rega_mangueira_alto", (-6, 47, -27), (-4, 49, -25), "pneu", grupo=g)
+    m.cubo("rega_mangueira_ombro", (-20, 46, -27), (-6, 48, -25), "pneu", grupo=g)
+    m.cubo("rega_mangueira_desce", (-22, 0, -27), (-20, 48, -25), "pneu", grupo=g)
+    m.cubo("rega_mangueira_chao", (-30, 0, -28), (-22, 2, -24), "pneu", grupo=g)
+    # o pó de pedra: a camada clara a 0,3 px da face de baixo do tanque (a camada larga, y 23..30), dos dois lados
+    g = "extra_rega_po"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0, face in (("e", -20.3, "o"), ("d", 20.3, "l")):
+        m.cubo(f"rega_po_{ld}", (x0, 23, ZT0 + 2), (x0, 31, ZT1 - 2), "nada", faces={face: "nada+fuligem:B8B2A4"}, grupo=g)
+
+
+def socorro(m):
+    """O AUTO-TANQUE DOS BOMBEIROS (a frente 4C, 05/11/2026; a lista §3.2, `frota_dos_bombeiros`, EM 35): o caminhão-tanque de hoje na pintura
+    dos bombeiros (a cor 1 e a cor 2 vermelhas da cidade: o Pinturas.autoTanque) com os extras novos (a chance 0; "socorro_*"):
+    - a CHAMA nas portas da cabine (no grupo de cada porta: abre com ela; o material "chama" do gerador);
+    - a FAIXA na cor dos bombeiros da cidade, a branca ou a amarela, no tanque (a camada larga) e na cabine (embaixo dos vidros, fora das
+      portas), meio px por fora da chapa;
+    - o GIROFLEX na cabine (a barra vermelha e branca, apagada) e as luzes das quinas de trás;
+    - o CARRETEL DE MANGUEIRA atrás, do lado direito da escada (o tambor no suporte, a mangueira de lona enrolada)."""
+    for ld, x, face, porta in (("e", -cam.MEIO, "o", "porta_esquerda"), ("d", cam.MEIO, "l", "porta_direita")):
+        g = f"extra_socorro_chama_{ld}"
+        m.grupo(g, (x, 30, EIXOS[0] - cam.RAIO), pai=porta)
+        z0 = EIXOS[0] - cam.RAIO + 3
+        m.cubo(f"socorro_chama_{ld}", (x + (-0.3 if ld == "e" else 0.3), cam.Y_PISO + 1, z0), (x + (-0.3 if ld == "e" else 0.3), cam.Y_CINTURA - 1, z0 + 10),
+               "nada", faces={face: "chama"}, grupo=g)
+    for cor_nome, cor in (("branca", "D8D6CE"), ("amarela", "C8A640")):
+        g = f"extra_socorro_faixa_{cor_nome}"
+        m.grupo(g, (0, 0, 0))
+        for ld, x0, x1 in (("e", -20.5, -20), ("d", 20, 20.5)):
+            gc.seg(m, f"socorro_faixa_{cor_nome}_{ld}", (x0, 30, ZT0 + 1), (x1, 33, ZT1 - 1), f"cor:{cor}", grupo=g, passo=38)
+            xc0, xc1 = (-cam.MEIO - 0.5, -cam.MEIO) if ld == "e" else (cam.MEIO, cam.MEIO + 0.5)
+            m.cubo(f"socorro_faixa_{cor_nome}_cab_{ld}", (xc0, 22, EIXOS[0] + cam.RAIO), (xc1, 25, Z_CABINE), f"cor:{cor}", grupo=g)
+    g = "extra_socorro_giroflex"
+    m.grupo(g, (0, cam.ALTO, 0))
+    m.cubo("socorro_giroflex_e", (-14, cam.ALTO, -60), (-3, cam.ALTO + 2, -56), "luz:B02A22", grupo=g)
+    m.cubo("socorro_giroflex_meio", (-3, cam.ALTO, -60), (3, cam.ALTO + 2, -56), "luz:E8E4D8", grupo=g)
+    m.cubo("socorro_giroflex_d", (3, cam.ALTO, -60), (14, cam.ALTO + 2, -56), "luz:B02A22", grupo=g)
+    for ld, x0 in (("e", -16), ("d", 12)):
+        m.cubo(f"socorro_giroflex_tras_{ld}", (x0, 46, ZT1 - 3), (x0 + 4, 48, ZT1), "luz:B02A22", grupo=g)
+    g = "extra_socorro_carretel"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("socorro_carretel_suporte_e", (1, 18, ZT1 + 2), (2, 34, ZT1 + 6), "aco_escuro", grupo=g)
+    m.cubo("socorro_carretel_suporte_d", (17, 18, ZT1 + 2), (18, 34, ZT1 + 6), "aco_escuro", grupo=g)
+    m.cubo("socorro_carretel_tambor", (2, 21, ZT1 + 2), (17, 31, ZT1 + 6), "rolo_lona", faces={"l": "aco", "o": "aco"}, grupo=g)
+    m.cubo("socorro_carretel_eixo", (2, 25, ZT1 + 3.5), (17, 27, ZT1 + 4.5), "aco_escuro", grupo=g)
 
 
 META["notas"] = (

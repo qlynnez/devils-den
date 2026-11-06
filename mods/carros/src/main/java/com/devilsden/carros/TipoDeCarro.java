@@ -68,9 +68,12 @@ public enum TipoDeCarro {
 			.afunda(2)
 			.extras(new String[] {"capota", "santo_antonio", "teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b", "xadrez", "xadrez_farol", "xadrez_frestas", "xadrez_giroflex", "xadrez_porta", "xadrez_porta_aberta"}, new double[] {0.2, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 2, 3, 4, 5, 6, 7, 9, 10, 11)
 			.perfil(new int[][] {{-40, -20, 13}, {-20, 13, 25}, {13, 40, 18}, {15, 16, 25, 1}, {-19, 12, 27, 2}, {-18, 10, 42, 3}, {-18, 10, 42, 4}, {-19, -5, 34, 5}, {-18, -6, 33, 6}, {-3, 9, 32, 7}, {14, 40, 27, 8}, {14, 18, 30, 9}, {21, 36, 25, 10}, {-9, -5, 27, 11}, {38, 40, 23, 12}})),
-	POLICIA(new Ficha(Categoria.SERVICO, 68, 28).abertura(1.2F).eixos(-22, 22).massa(1.4F).afunda(1)
-			.extras(new String[] {"giroflex", "impulsor"}, new double[] {0.85, 0.7}, 0)
-			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}})),
+	POLICIA(new Ficha(Categoria.SERVICO, 68, 28)
+			.abertura(1.2F)
+			.eixos(-22, 22).massa(1.4F)
+			.afunda(1)
+			.extras(new String[] {"giroflex", "impulsor", "viatura_antena", "viatura_antena_partida", "viatura_antena_torta", "viatura_colete_capo", "viatura_colete_teto", "viatura_farol_frente", "viatura_farol_lado", "viatura_giroflex_pendurado", "viatura_giroflex_torto", "viatura_microfone"}, new double[] {0.85, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 2, 3, 4, 6, 10)
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}, {14, 15, 37, 2}, {14, 15, 29, 3}, {14, 15, 38, 4}, {-26, -18, 14, 5}, {2, 10, 24, 6}, {7, 11, 24, 9}, {-2, 2, 25, 10}})),
 	AMBULANCIA(new Ficha(Categoria.SERVICO, 88, 32).abertura(-1.7F, true).eixos(-30, 30).massa(3.2F)
 			.extras(new String[] {"ar", "giroflex"}, new double[] {0.45, 0.8}, 0, 1)
 			.perfil(new int[][] {{-44, -38, 16}, {-38, 44, 40}, {4, 18, 42, 0}, {-37, 43, 42, 1}})),
@@ -84,11 +87,15 @@ public enum TipoDeCarro {
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35})
 			.perfil(new int[][] {{-76, -48, 46}, {-48, 76, 58}, {-70, -50, 57, 1}})),
-	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(1.4F).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
+	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40)
+			.abertura(1.4F)
+			.eixos(-62, 46).massa(10.0F)
+			.semRodas(5)
+			.afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {11, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"espelhos", "quebra_sol"}, new double[] {0.8, 0.3})
-			.perfil(new int[][] {{-76, -48, 46}, {-48, 72, 49}, {72, 76, 46}})),
+			.extras(new String[] {"espelhos", "quebra_sol", "rega_barra", "rega_barra_caida", "rega_barra_torta", "rega_canhao", "rega_canhao_lado", "rega_mangueira", "rega_pivo", "rega_po", "socorro_carretel", "socorro_chama_d", "socorro_chama_e", "socorro_faixa_amarela", "socorro_faixa_branca", "socorro_giroflex"}, new double[] {0.8, 0.3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 5, 6)
+			.perfil(new int[][] {{-76, -48, 46}, {-48, 72, 49}, {72, 76, 46}, {-76, -64, 53, 5}, {-76, -64, 53, 6}, {-69, -63, 49, 8}})),
 	CAMINHAO_ABERTO(new Ficha(Categoria.CAMINHAO, 128, 40).abertura(-1.5F).eixos(-50, 34).massa(8.0F).semRodas(5).afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {11, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
@@ -99,10 +106,14 @@ public enum TipoDeCarro {
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"carga", "espelhos", "quebra_sol"}, new double[] {0.35, 0.75, 0.3})
 			.perfil(new int[][] {{-68, -46, 46}, {-46, -36, 48}, {-36, 68, 44}})),
-	BOMBEIRO(new Ficha(Categoria.SERVICO, 128, 40).abertura(1.4F).eixos(-46, 34).massa(12.0F).semRodas(5).afunda(0)
+	BOMBEIRO(new Ficha(Categoria.SERVICO, 128, 40)
+			.abertura(1.4F)
+			.eixos(-46, 34).massa(12.0F)
+			.semRodas(5)
+			.afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 10}, {8, 2}, {3, 10}, {3, 10}, {0, 0}, {1, 10}, {10, 22}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"canhao", "escada", "giroflex"}, new double[] {0.4, 0.75, 0.8}, 0, 1, 2)
+			.extras(new String[] {"canhao", "escada", "giroflex", "persianas_carga"}, new double[] {0.4, 0.75, 0.8, 0}, 0, 1, 2)
 			.perfil(new int[][] {{-64, 64, 44}, {43, 56, 46, 0}, {-44, 50, 46, 1}, {-61, 63, 46, 2}})),
 	MOTO(new Ficha(Categoria.MOTO, 30, 12)
 			.abertura(0.8F)
@@ -556,8 +567,8 @@ public enum TipoDeCarro {
 			.portas(3)
 			.afunda(0)
 			.formas(0b11111111, 0b1, 0b1, 0b1111111, 0b1111111)
-			.extras(new String[] {"capota", "galoes", "numero_a", "numero_b", "numero_c", "para_brisa", "para_brisa_dobrado", "santo_antonio"}, new double[] {0.45, 0.35, 0.3, 0.25, 0.2, 0.75, 0.15, 0.8}, 0, 4, 5, 6, 7)
-			.perfil(new int[][] {{-34, -32, 9}, {-32, -12, 17}, {-12, -11, 15}, {-11, -10, 18}, {-10, -2, 15}, {-2, 31, 17}, {31, 32, 12}, {-15, 29, 27, 0}, {28, 32, 19, 1}, {-29, -18, 18, 4}, {-15, -14, 26, 5}, {-24, -15, 18, 6}, {4, 5, 26, 7}})),
+			.extras(new String[] {"capota", "galoes", "numero_a", "numero_b", "numero_c", "para_brisa", "para_brisa_dobrado", "santo_antonio", "sapa_ferramentas", "socorro_cruz", "socorro_macas", "transmissao_antena"}, new double[] {0.45, 0.35, 0.3, 0.25, 0.2, 0.75, 0.15, 0.8, 0, 0, 0, 0}, 0, 4, 5, 6, 7, 10)
+			.perfil(new int[][] {{-34, -32, 9}, {-32, -12, 17}, {-12, -11, 15}, {-11, -10, 18}, {-10, -2, 15}, {-2, 31, 17}, {31, 32, 12}, {-15, 29, 27, 0}, {28, 32, 19, 1}, {-29, -18, 18, 4}, {-15, -14, 26, 5}, {-24, -15, 18, 6}, {4, 5, 26, 7}, {4, 27, 29, 10}, {-25, 32, 31, 11}})),
 	CAMINHAO_MILITAR(new Ficha(Categoria.MILITAR, 128, 40)
 			.abertura(-1.5F)
 			.eixos(-50, 42).massa(10.0F)
@@ -565,8 +576,8 @@ public enum TipoDeCarro {
 			.afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {12, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"espelhos", "lona", "lona_rasgada", "numero_a", "numero_b", "quebra_sol"}, new double[] {0.7, 0.6, 0.25, 0.35, 0.3, 0.3})
-			.perfil(new int[][] {{-64, -63, 11}, {-63, -62, 26}, {-62, -36, 46}, {-36, -34, 16}, {-34, -31, 31}, {-31, -30, 46}, {-30, -8, 31}, {-8, -7, 46}, {-7, 15, 31}, {15, 16, 46}, {16, 38, 31}, {38, 39, 46}, {39, 60, 31}, {60, 61, 46}, {61, 63, 31}, {63, 64, 29}, {-35, 64, 48, 1}, {-35, 64, 48, 2}, {-64, -62, 45, 5}})),
+			.extras(new String[] {"espelhos", "lona", "lona_rasgada", "numero_a", "numero_b", "quebra_sol", "tropa_carga_caida", "tropa_lona_enrolada", "tropa_mochilas"}, new double[] {0.7, 0.6, 0.25, 0.35, 0.3, 0.3, 0, 0, 0}, 7)
+			.perfil(new int[][] {{-64, -63, 11}, {-63, -62, 26}, {-62, -36, 46}, {-36, -34, 16}, {-34, -31, 31}, {-31, -30, 46}, {-30, -8, 31}, {-8, -7, 46}, {-7, 15, 31}, {15, 16, 46}, {16, 38, 31}, {38, 39, 46}, {39, 60, 31}, {60, 61, 46}, {61, 63, 31}, {63, 64, 29}, {-35, 64, 48, 1}, {-35, 64, 48, 2}, {-64, -62, 45, 5}, {-34, 63, 50, 7}})),
 	BLINDADO(new Ficha(Categoria.MILITAR, 113, 42)
 			.abertura(-1.5F)
 			.eixos(-36, 30).massa(18.0F)
@@ -574,11 +585,11 @@ public enum TipoDeCarro {
 			.semRodas(6)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1111111, 0b1111111)
-			.extras(new String[] {"caixas", "numero_a", "numero_b", "rede", "torre"}, new double[] {0.45, 0.35, 0.25, 0.3, 0.6}, 0, 4)
-			.perfil(new int[][] {{-56, -55, 14}, {-55, -54, 19}, {-54, -53, 22}, {-53, -50, 23}, {-50, -47, 27}, {-47, -44, 31}, {-44, -40, 34}, {-40, -32, 35}, {-32, -8, 34}, {-8, 2, 35}, {2, 20, 34}, {20, 30, 35}, {30, 56, 34}, {56, 57, 30}, {30, 44, 39, 0}, {10, 50, 36, 3}, {-41, 6, 43, 4}})),
+			.extras(new String[] {"caixas", "numero_a", "numero_b", "rede", "torre", "tropa_escotilha", "tropa_interior"}, new double[] {0.45, 0.35, 0.25, 0.3, 0.6, 0, 0}, 0, 4, 5)
+			.perfil(new int[][] {{-56, -55, 14}, {-55, -54, 19}, {-54, -53, 22}, {-53, -50, 23}, {-50, -47, 27}, {-47, -44, 31}, {-44, -40, 34}, {-40, -32, 35}, {-32, -8, 34}, {-8, 2, 35}, {2, 20, 34}, {20, 30, 35}, {30, 56, 34}, {56, 57, 30}, {30, 44, 39, 0}, {10, 50, 36, 3}, {-41, 6, 43, 4}, {21, 31, 45, 5}})),
 	HELICOPTERO(new Ficha(Categoria.MILITAR, 100, 34).abertura(0.0F).eixos(0, 0).massa(5.0F).portas(3).corre(26).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"cauda", "cauda_partida", "numero_a", "numero_b", "rotor", "rotor_torto"}, new double[] {0.8, 0.15, 0.3, 0.3, 0.7, 0.2})
+			.extras(new String[] {"cauda", "cauda_partida", "numero_a", "numero_b", "rotor", "rotor_torto", "socorro_cruz", "socorro_guincho", "socorro_macas", "travas_capas", "travas_escora", "travas_rotor", "tropa_bancos"}, new double[] {0.8, 0.15, 0.3, 0.3, 0.7, 0.2, 0, 0, 0, 0, 0, 0, 0})
 			.raio(141).caixas(new int[][] {{-17, 0, -60, 17, 40, 8}, {-15, 10, -72, 15, 40, -60}, {-13, 13, -88, 13, 30, -72}, {-9, 40, -44, 9, 50, 6}, {-5, 50, -21, 5, 59, -11}, {-7, 24, 8, 7, 38, 50, 0}, {-5, 28, 50, 5, 38, 96, 0}, {-5, 38, 80, 5, 60, 100, 0}, {-7, 24, 8, 7, 38, 41, 1}})),
 	CACA(new Ficha(Categoria.MILITAR, 232, 152).abertura(0.0F).eixos(0, 0).massa(9.0F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
@@ -740,6 +751,122 @@ public enum TipoDeCarro {
 			.extras(new String[] {"caixa", "caixa_aberta", "cesta", "corrente_caida", "garupa", "roda_empenada", "trava_cabo", "trava_u"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0})
 			.secao(new double[][] {{-0.5, 0}, {0.5, 0}, {4.5, 2}, {5, 15}, {5, 16}, {-5, 16}, {-5, 15}, {-4.5, 5}})
 			.perfil(new int[][] {{-14, 14, 16}, {5, 13, 20, 0}, {5, 13, 20, 1}})),
+	// --- A FRENTE 4C DA DECORAÇÃO PARTE 3 (a onda 4, 05/11/2026; a RegraDa4C): os bombeiros (o AUTO_ESCADA, com a escada na base 9 e a
+	// EXTENSÃO dos lances; o AUTO_RESGATE de persianas; a PICAPE_DE_COMANDO, o desenho da picape dupla), a CARRETA_DE_CONTEINER e o
+	// CCI_DO_AEROPORTO, os militares (o CAMINHAO_TANQUE_MILITAR, o CAMINHAO_COM_SHELTER e a caixa apeada, PECA_SHELTER, o REBOQUE_MILITAR
+	// de um eixo, a PECA_PA_DO_ROTOR), a PERFURATRIZ da mina (a torre na base 9) e a BICICLETA_INFANTIL. MAQUINA, MILITAR e PECA: fora
+	// da Mistura (nunca na rua sorteada); no fim do enum, nenhum ordinal de antes anda. Os modelos em lab/veiculos/ ---
+	AUTO_ESCADA(new Ficha(Categoria.MAQUINA, 168, 40)
+			.abertura(0.0F)
+			.eixos(-64, 47).massa(18.0F)
+			.portas(3)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cesto", "giroflex", "sapatas_baixadas"}, new double[] {0, 0, 0}, 0, 1)
+			.desenho(560)
+			.perfil(new int[][] {{-84, -83, 10}, {-83, -71, 44}, {-71, -67, 46}, {-67, -48, 44}, {-48, 84, 36}, {-82, -78, 46, 1}})),
+	AUTO_RESGATE(new Ficha(Categoria.MAQUINA, 145, 41)
+			.abertura(0.0F)
+			.eixos(-56, 44).massa(11.0F)
+			.portas(3)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"espelhos", "giroflex", "holofote", "persianas_carga"}, new double[] {0, 0, 0, 0}, 1, 2)
+			.perfil(new int[][] {{-72, -71, 11}, {-71, -70, 26}, {-70, -40, 46}, {-40, -38, 16}, {-38, 72, 46}, {72, 73, 21}, {-66, -62, 48, 1}, {26, 64, 51, 2}})),
+	PICAPE_DE_COMANDO(new Ficha(Categoria.MAQUINA, 80, 31)
+			.abertura(-1.5F)
+			.eixos(-27, 27).massa(2.0F)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"caixa", "giroflex", "santo_antonio"}, new double[] {0, 0, 0.5}, 1)
+			.perfil(new int[][] {{-40, -39, 6}, {-39, -20, 13}, {-20, 13, 25}, {13, 39, 18}, {39, 40, 7}, {-15, -11, 27, 1}, {15, 16, 25, 2}})),
+	CARRETA_DE_CONTEINER(new Ficha(Categoria.MAQUINA, 54, 29)
+			.abertura(0.0F)
+			.eixos(-4, 18).massa(0.6F)
+			.portas(0)
+			.semRodas(2)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"conteiner", "conteiner_aberto", "pallet"}, new double[] {0, 0, 0})
+			.perfil(new int[][] {{-30, -10, 5}, {-10, -8, 11}, {-8, 22, 8}, {22, 24, 11}, {-5, 19, 34, 0}, {-5, 19, 34, 1}, {-10, 24, 28, 2}})),
+	CCI_DO_AEROPORTO(new Ficha(Categoria.MAQUINA, 178, 49)
+			.abertura(0.0F)
+			.eixos(-40, 46).massa(26.0F)
+			.portas(3)
+			.semRodas(6)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"canhao_baixo", "espelhos"}, new double[] {0, 0})
+			.perfil(new int[][] {{-89, -88, 6}, {-88, -87, 22}, {-87, -84, 48}, {-84, -52, 50}, {-52, -50, 14}, {-50, -46, 50}, {-46, 0, 51}, {0, 6, 52}, {6, 40, 51}, {40, 46, 52}, {46, 82, 51}, {82, 88, 50}, {88, 89, 53}, {-89, -88, 10, 0}})),
+	CAMINHAO_TANQUE_MILITAR(new Ficha(Categoria.MILITAR, 128, 40)
+			.abertura(0.0F)
+			.eixos(-50, 42).massa(12.0F)
+			.portas(3)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"espelhos", "mangueira_puxada", "numero_a", "numero_b", "quebra_sol", "tampas", "tampas_abertas"}, new double[] {0.7, 0, 0.35, 0.3, 0.3, 0, 0})
+			.desenho(140)
+			.perfil(new int[][] {{-64, -63, 11}, {-63, -62, 26}, {-62, -36, 46}, {-36, -32, 16}, {-32, -28, 42}, {-28, -12, 43}, {-12, -4, 44}, {-4, 24, 43}, {24, 32, 44}, {32, 40, 43}, {40, 44, 42}, {44, 45, 16}, {45, 53, 40}, {53, 63, 29}, {63, 64, 14}, {-64, -62, 45, 4}, {-12, 32, 45, 5}, {-14, 34, 51, 6}})),
+	CAMINHAO_COM_SHELTER(new Ficha(Categoria.MILITAR, 128, 40)
+			.abertura(0.0F)
+			.eixos(-50, 42).massa(11.0F)
+			.portas(3)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"espelhos", "numero_b", "quebra_sol", "shelter", "shelter_cruz", "shelter_macas", "shelter_mastro", "shelter_porta", "shelter_porta_aberta", "shelter_porta_no_chao", "shelter_racks"}, new double[] {0.7, 0.3, 0.3, 0, 0, 0, 0, 0, 0, 0, 0}, 6)
+			.perfil(new int[][] {{-64, -63, 11}, {-63, -62, 26}, {-62, -36, 46}, {-36, -34, 16}, {-34, -31, 21}, {-31, -29, 22}, {-29, 57, 21}, {57, 59, 22}, {59, 62, 21}, {62, 63, 16}, {63, 64, 14}, {-64, -62, 45, 2}, {-32, 61, 48, 3}, {7, 21, 42, 4}, {-30, 47, 41, 5}, {-30, 55, 72, 6}, {58, 60, 44, 7}, {-27, 41, 43, 10}})),
+	PECA_SHELTER(new Ficha(Categoria.PECA, 97, 45)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(3.0F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cruz", "mastro"}, new double[] {0, 0}, 1)
+			.perfil(new int[][] {{-48, -47, 1}, {-47, -46, 27}, {-46, 46, 37}, {46, 47, 27}, {47, 49, 1}, {-44, 41, 61, 1}})),
+	REBOQUE_MILITAR(new Ficha(Categoria.MILITAR, 67, 41)
+			.abertura(0.0F)
+			.eixos(6, 6).massa(1.2F)
+			.portas(0)
+			.semRodas(4)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"carga", "carga_lona", "cozinha", "gerador", "seta_d", "seta_e", "tanque", "torre_de_luz", "torre_de_luz_de_pe"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5, 6, 7)
+			.desenho(120)
+			.perfil(new int[][] {{-44, -16, 11}, {-16, 22, 14}, {22, 23, 12}, {-16, 22, 24, 0}, {-17, 23, 32, 1}, {-14, 21, 46, 2}, {-12, 19, 40, 3}, {-14, -2, 55, 4}, {-14, -2, 55, 5}, {-15, 23, 37, 6}, {-14, 23, 33, 7}})),
+	PECA_PA_DO_ROTOR(new Ficha(Categoria.PECA, 6, 6)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.2F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cavaletes", "inteira", "partida", "torta"}, new double[] {0, 0, 0, 0})
+			.perfil(new int[][] {{-56, -50, 3}, {-49, -50, 13, 0}, {-50, -50, 2, 1}, {-50, -50, 2, 2}, {-50, -50, 2, 3}})),
+	PERFURATRIZ(new Ficha(Categoria.MAQUINA, 120, 45)
+			.abertura(0.0F)
+			.eixos(-40, 40).massa(22.0F)
+			.portas(1)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"hastes", "hastes_no_chao", "malha", "numero"}, new double[] {0, 0, 0, 0})
+			.desenho(210)
+			.perfil(new int[][] {{-60, -58, 12}, {-58, -50, 18}, {-50, -40, 30}, {-40, -14, 48}, {-14, 8, 30}, {8, 10, 42}, {10, 20, 43}, {20, 28, 48}, {28, 44, 43}, {44, 47, 56}, {47, 52, 43}, {52, 56, 49}, {56, 58, 42}, {58, 60, 18}, {-60, -58, 146, 0}})),
+	BICICLETA_INFANTIL(new Ficha(Categoria.MAQUINA, 19, 11)
+			.abertura(0.0F)
+			.eixos(-6, 6).massa(0.008F)
+			.portas(0)
+			.semRodas(1)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cestinha", "rodinha_d", "rodinha_e"}, new double[] {0, 0, 0})
+			.secao(new double[][] {{-5.5, 10.2}, {-5, 1.5}, {-4, 0}, {4, 0}, {5, 1.5}, {5.5, 10.2}, {5.5, 13.7}, {-5.5, 13.7}})
+			.perfil(new int[][] {{-10, -7, 7}, {-7, -6, 8}, {-6, -5, 10}, {-5, -4, 13}, {-4, -2, 14}, {-2, -1, 3}, {-1, 0, 5}, {0, 1, 11}, {1, 3, 14}, {3, 5, 12}, {5, 7, 10}, {7, 9, 8}, {9, 10, 7}})),
 	;
 
 	/**
@@ -1024,9 +1151,26 @@ public enum TipoDeCarro {
 		ACESSORIOS_DA_3C = java.util.Set.copyOf(s);
 	}
 
-	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o das frentes 2C e 3C: a chance 0, o lugar liga)? */
+	/**
+	 * OS ACESSÓRIOS DA FRENTE 4C nos tipos de antes (a decoração parte 3, a onda 4, 05/11/2026): os da VIATURA (a antena, o farol de busca, o
+	 * giroflex torto ou pendurado, o microfone, o colete: Viaturas4C), a CARGA das persianas do caminhão de bombeiro (Bombeiros4C), o PIPA e o
+	 * AUTO-TANQUE no caminhão-tanque (NaMineradora4C, Bombeiros4C) e os militares CARREGADOS, AMARRADOS e de RESGATE (o helicóptero, o jipe, o
+	 * caminhão, o blindado: NaBase4C). A chance deles na ficha é 0, o nome vem depois dos de antes de cada tipo (o bit é a ordem alfabética: os
+	 * de antes não andam) e o sorteio da pintura não tira o dado deles (Pinturas.de e Pinturas.militar). Só os nomes dos tipos de antes: os dos
+	 * tipos novos da 4C sorteiam como sempre (não há veículo de antes deles para andar).
+	 */
+	public static final java.util.Set<String> ACESSORIOS_DA_4C = java.util.Set.of("viatura_antena", "viatura_antena_partida", "viatura_antena_torta",
+			"viatura_colete_capo", "viatura_colete_teto", "viatura_farol_frente", "viatura_farol_lado", "viatura_giroflex_pendurado",
+			"viatura_giroflex_torto", "viatura_microfone", "persianas_carga", "rega_barra", "rega_barra_caida", "rega_barra_torta", "rega_canhao",
+			"rega_canhao_lado", "rega_mangueira", "rega_pivo", "rega_po", "socorro_carretel", "socorro_chama_d", "socorro_chama_e",
+			"socorro_faixa_amarela", "socorro_faixa_branca", "socorro_giroflex", "socorro_cruz", "socorro_guincho", "socorro_macas", "travas_capas",
+			"travas_escora", "travas_rotor", "tropa_bancos", "sapa_ferramentas", "transmissao_antena", "tropa_carga_caida", "tropa_lona_enrolada",
+			"tropa_mochilas", "tropa_escotilha", "tropa_interior");
+
+	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o das frentes 2C, 3C e 4C: a chance 0, o lugar liga)? */
 	public boolean semSorteio(int i) {
-		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]) || ACESSORIOS_DA_3C.contains(this.extras[i]);
+		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]) || ACESSORIOS_DA_3C.contains(this.extras[i])
+				|| ACESSORIOS_DA_4C.contains(this.extras[i]);
 	}
 
 	// ------------------------------------------------------------------------------------- as portas
