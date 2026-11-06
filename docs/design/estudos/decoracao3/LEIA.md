@@ -286,8 +286,10 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   giro fora de 0, 22,5 e 45 graus (o de 12 virava o cubo roxo). O medidor: os perdidos da calçada são a família `perdido` da fonte `lixo`
   (o build das 19:23 furou a complementaridade com eles no `foco_solto`). O build: 1.131 casos em 192 classes, nenhuma falha (pela vaga,
   das 19:23 às 20:15 e, na decoração e no dev, das 20:22 às 20:32). As rodadas: `teste_d3_3i` e `_b` a `_h`; a revisão do integrador
-  devolveu ao mesmo agente as fotos da vitrine (da 1ª rodada, com o cubo roxo ao fundo e a câmera longe) e as fotos da rua em que o objeto
-  quase não aparece. Saíram três lições novas ([[../../../aprendizados/o-giro-do-modelo-so-tem-cinco-angulos]],
+  devolveu ao mesmo agente as fotos da vitrine (da 1ª rodada, com o cubo roxo ao fundo de 32 delas e a câmera longe) e as da rua em que o
+  objeto quase não aparecia: refeitas nas rodadas `_i` (a vitrine inteira no código final, a câmera a 2,4 a 3,6 blocos) e `_j` (o mundo
+  de perto), sem nenhum "Invalid rotation" nem "Failed to load model" nos logs (a volta `776f08b5`, o merge `ea1aff55`). As pranchas:
+  `docs/design/fotos/decoracao3-3i/` (15 pranchas, 131 fotos reduzidas a 960 de largura; as grandes divididas em partes de até 10). Saíram três lições novas ([[../../../aprendizados/o-giro-do-modelo-so-tem-cinco-angulos]],
   [[../../../aprendizados/o-tombado-gira-na-beira-do-lado-da-queda]] e [[../../../aprendizados/o-nada-do-volume-tambem-e-ar]]) e casos
   em quatro ([[../../../aprendizados/a-faixa-que-sobra-mostra-o-morro]], [[../../../aprendizados/a-variante-que-procura-o-lugar-muda-a-chance]],
   [[../../../aprendizados/o-escritor-e-quem-chama]] e [[../../../aprendizados/o-desenho-cru-tem-leitores]]). Os cortes: os itens dentro
