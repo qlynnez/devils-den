@@ -140,8 +140,17 @@ public final class Veiculos4C {
 				}
 			}
 		} else if (coisa.startsWith("bicicleta_infantil")) {
+			// as ruas das cidades do retângulo (⛑ 06/11/2026: o trechosPerto dá as ruas só das cidades perto do meio dele)
 			java.util.Set<Long> vistos = new java.util.HashSet<>();
-			for (com.devilsden.ruinas.povoado.Povoados.Trecho t : r.trechosPerto(x0, z0, x1, z1)) {
+			List<com.devilsden.ruinas.povoado.Povoados.Trecho> ruas = new ArrayList<>();
+			for (com.devilsden.ruinas.cidade.Planta planta : plantasDasCidades(r, x0, z0, x1, z1)) {
+				if (planta instanceof com.devilsden.ruinas.cidade.PlantaDaVila v) {
+					ruas.addAll(v.ruas());
+				} else if (planta instanceof com.devilsden.ruinas.cidade.PlantaDaMetropole m) {
+					ruas.addAll(m.ruas());
+				}
+			}
+			for (com.devilsden.ruinas.povoado.Povoados.Trecho t : ruas) {
 				if (!t.rua() || !vistos.add(t.semente())) {
 					continue;
 				}

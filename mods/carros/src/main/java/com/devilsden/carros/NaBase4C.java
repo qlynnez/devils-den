@@ -224,8 +224,8 @@ public final class NaBase4C {
 				}
 				double u = r.nextDouble();
 				long sv = r.nextLong();
-				TipoDeCarro t = u < 0.35 ? TipoDeCarro.CAMINHAO_TANQUE_MILITAR : u < 0.62 ? TipoDeCarro.CAMINHAO_COM_SHELTER
-						: u < 0.82 ? TipoDeCarro.REBOQUE_MILITAR : TipoDeCarro.PECA_SHELTER;
+				TipoDeCarro t = u < 0.33 ? TipoDeCarro.CAMINHAO_TANQUE_MILITAR : u < 0.55 ? TipoDeCarro.CAMINHAO_COM_SHELTER
+						: u < 0.75 ? TipoDeCarro.REBOQUE_MILITAR : TipoDeCarro.PECA_SHELTER;
 				Carro c;
 				if (t == TipoDeCarro.PECA_SHELTER) {
 					c = apeado(vaga[0], vaga[1], chao, (float) vaga[2], base, sv);
@@ -297,6 +297,12 @@ public final class NaBase4C {
 			} else if (u < SHELTER_NAS_ANTENAS + APEADO_NAS_ANTENAS) {
 				Carro c = apeado(0, 0, chao, 0, base, sv);
 				Carro posto = aoLado(p, parte, c, r, ocupadas);
+				if (posto == null) {
+					// sem lugar rente à parte (a caixa de 6 x 3 blocos nos macacos): no chão livre em volta das antenas, a 4 a 12 blocos do meio
+					double[] ret = NaBase2C.noMundo(p, parte);
+					Carro solto = perto(p, c, (ret[0] + ret[2]) / 2, (ret[1] + ret[3]) / 2, 4, 12, r, ocupadas);
+					posto = solto == null ? null : solto.comPintura(c.cor(), c.cor2(), c.extras());
+				}
 				if (posto != null) {
 					novos.add(posto);
 				}

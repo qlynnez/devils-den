@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 05/11/2026
+atualizado: 06/11/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -233,7 +233,7 @@ objeto pequeno e a cena.
   ocasional: troca viaturas, não aumenta. Variações: a porta do xadrez fechada, pendurada ou arrancada no chão; com as frestas de ventilação;
   com e sem o santo-antônio e o farol; as 4 fardas; capotado e de lado. O acessório "xadrez" na PICAPE_DUPLA (a chance 0 na ficha, a pintura
   liga).
-- [ ] **C** `acessorios_da_viatura` — a antena, o farol de busca, o giroflex arrancado, o microfone, o colete · **4C** · [EM 3]
+- [x] **C** `acessorios_da_viatura` — a antena, o farol de busca, o giroflex arrancado, o microfone, o colete · **4C** · [EM 3]
   Onde: as viaturas · comum a rara. Variações: a antena reta, torta ou partida; o farol para a frente ou de lado; o giroflex torto, pendurado
   ou no chão (a peça solta); o microfone só com a porta aberta; o colete no capô, no teto ou no chão. Conferir se a textura de 256 cabe.
 - [ ] **C** `estados_do_cone_e_do_cavalete` — os cones empilhados, o pisca, o partido, o esmagado · **4R** · [EM 6]
@@ -275,7 +275,7 @@ objeto pequeno e a cena.
 
 #### Veículo novo
 
-- [ ] **C** `auto_escada` — o caminhão da escada mecânica e o resgate na janela · **4C** · [EM 36]
+- [x] **C** `auto_escada` — o caminhão da escada mecânica e o resgate na janela · **4C** · [EM 36]
   Onde: o quartel da metrópole, a rua · rara a raríssima. Variações: a escada recolhida; as sapatas baixadas; erguida até a janela
   (raríssimo); erguida e torta; partida, os lances na rua; com e sem o cesto. A erguida passa do RAIO de 10 m dos veículos: pede a base 9 (a
   exceção) ou a escada em peças; a recolhida cabe. A fuligem da janela é o concreto queimado de hoje.
@@ -319,11 +319,11 @@ objeto pequeno e a cena.
   ou jogado no acostamento; só as portas tiradas; o de treino sobre os pneus ou os tambores; o resgate com ou sem o caminhão, com o
   `desencarcerador` e os cones; de lado. Uma variação nova no `Variacoes` (o hatch e o sedã), a peça do teto no `JuntoDosCarros`, a cena da
   rodovia por sorteio próprio na Frota.
-- [ ] **C** `frota_dos_bombeiros` — o auto-tanque, o auto-resgate e a picape de comando · **4C** · [EM 35]
+- [x] **C** `frota_dos_bombeiros` — o auto-tanque, o auto-resgate e a picape de comando · **4C** · [EM 35]
   Onde: o quartel (as baias da base 11), a interdição, o resgate · ocasional. Variações: as 3 pinturas sobre o tanque, o baú e a picape
   dupla; com e sem o giroflex; a caçamba vazia ou com a caixa; a persiana do resgate aberta; o verde-limão (10% das cidades). A chama do
   `lab/veiculos/bombeiro.py` vai para o gerador.
-- [ ] **C** `persianas_abertas` — os compartimentos abertos do caminhão de bombeiro · **4C** · [EM 37]
+- [x] **C** `persianas_abertas` — os compartimentos abertos do caminhão de bombeiro · **4C** · [EM 37]
   Onde: o caminhão de bombeiro · ocasional. Variações: 1 aberta; 2 a 4 de um lado; todas; cheio; vazio; o que caiu no chão do lado (o rolo,
   o cilindro, o cone); a persiana arrancada no chão. Conferir o espaço na textura de 512.
 - [ ] **C** `mangueira_estendida` — a mangueira desenrolada no chão · **4S** · [EM 29]
@@ -368,16 +368,16 @@ objeto pequeno e a cena.
 
 #### Veículo novo
 
-- [ ] **C** `pa_do_rotor` — a pá do rotor solta (PECA) · **4C** · [MI 23]
+- [x] **C** `pa_do_rotor` — a pá do rotor solta (PECA) · **4C** · [MI 23]
   Onde: junto do helicóptero sem rotor, a queda · ocasional. Variações: inteira deitada; torta; partida em duas; nos cavaletes; cravada
   inclinada (só na queda). Hoje o rotor arrancado some.
-- [ ] **C** `caminhao_tanque_militar` — o caminhão-tanque militar · **4C** · [MI 36]
+- [x] **C** `caminhao_tanque_militar` — o caminhão-tanque militar · **4C** · [MI 36]
   Onde: o pátio, os tanques, a linha de voo · ocasional. Variações: de pé com a mangueira enrolada; a mangueira puxada até o caça; as bocas
   abertas; o avariado; o destruído no chão queimado (o grau 2 de hoje).
-- [ ] **C** `caminhao_com_shelter` — o caminhão com o shelter: as comunicações e a ambulância · **4C** · [MI 37]
+- [x] **C** `caminhao_com_shelter` — o caminhão com o shelter: as comunicações e a ambulância · **4C** · [MI 37]
   Onde: o pátio, as antenas, a barraca hospital · ocasional. Variações: o de comunicações com o mastro deitado; a ambulância com a cruz e a
   porta aberta; o shelter apeado nos macacos (a caixa como PECA); a caixa arrombada; o destruído.
-- [ ] **C** `reboque_militar` — o reboque de um eixo com os corpos · **4C** · [MI 38]
+- [x] **C** `reboque_militar` — o reboque de um eixo com os corpos · **4C** · [MI 38]
   Onde: o pátio, o acampamento, o bloqueio; pintado de obra ou de polícia, os bloqueios de avenida e a interdição (do
   `reboque_de_sinalizacao`, fundido) · ocasional. Variações: a carga com a lona ou aberta; o tanque vazio; o gerador rebocável; a cozinha de
   campanha; a torre de luz de pé ou tombada; a seta apagada para um lado; solto com a lança no chão; tombado; sem as rodas; engatado no jipe
@@ -438,10 +438,10 @@ objeto pequeno e a cena.
 - [ ] **C** `armario_do_soldado` — o armário oliva com o porta-cadeado · **4A** · [MI 3]
   Onde: o alojamento, a sala de rádio, a garagem · comum no alojamento. Variações: o cinza de antes; o oliva fechado; o aberto e o arrombado
   (pelo `estado_aberto`); o tombado. Pede a base 6 (a variante num guardado).
-- [ ] **C** `helicoptero_amarrado_e_de_resgate` — o amarrado, o de resgate e o escorado · **4C** · [MI 27]
+- [x] **C** `helicoptero_amarrado_e_de_resgate` — o amarrado, o de resgate e o escorado · **4C** · [MI 27]
   Onde: os helipontos, a garagem aérea; o heliponto do hospital (o `heliponto_completo`) · ocasional. Variações: o rotor amarrado com as
   meias; as portas abertas; o de resgate com as macas e a cruz; o guincho; as capas; a cauda partida escorada.
-- [ ] **C** `viaturas_carregadas` — o jipe, o caminhão e o blindado carregados · **4C** · [MI 39]
+- [x] **C** `viaturas_carregadas` — o jipe, o caminhão e o blindado carregados · **4C** · [MI 39]
   Onde: o pátio, a garagem, o bloqueio · por acessório. Variações: o jipe com a antena, com a pá e a picareta, o jipe ambulância; o caminhão
   com as mochilas, com a lona enrolada, com a carga caída; o blindado com a rampa ou a escotilha aberta. Quebra o trio que se repete.
 
@@ -662,10 +662,10 @@ objeto pequeno e a cena.
   Onde: o hangar grande; o hangar do caça (a turbina fina, da `turbina_no_berco`, fundida) · 40% dos hangares grandes. Variações: com ou sem
   a carenagem; o berço vazio; com a lona rasgada; deitada sem o berço, calçada; a desmontada; a cena rara do avião em manutenção (o jato com
   a carenagem aberta, o motor ao lado, as plataformas e os macacos: com os itens da onda 4).
-- [ ] **C** `carreta_de_conteiner` — a carreta de roletes com o contêiner ou o pallet · **4C** · [AE 34] ?11
+- [x] **C** `carreta_de_conteiner` — a carreta de roletes com o contêiner ou o pallet · **4C** · [AE 34] ?11
   Onde: as filas de bagagem · 40% das filas do internacional. Variações: o contêiner fechado ou aberto (as malas dentro); o pallet com a
   rede; vazia; tombada; o contêiner no chão. O desenho da `PECA_CONTEINER` de hoje.
-- [ ] **C** `cci_do_aeroporto` — o carro contra incêndio do aeroporto · **4C** · [EM 38]
+- [x] **C** `cci_do_aeroporto` — o carro contra incêndio do aeroporto · **4C** · [EM 38]
   Onde: a frente do quartel do aeroporto, perto do avião destruído · rara. Variações: o canhão do teto para a frente ou de lado; as portas
   abertas; atolado na areia; o canhão do para-choque arrancado; amassado; os pneus no aro. Sem fogo: só o queimado de hoje em volta do avião.
 
@@ -755,10 +755,10 @@ objeto pequeno e a cena.
   Onde: o terminal, a escola, o quarto, a carga · 15% das malas novas. Variações: de pé; deitada; aberta com as coisas saindo; a cargueira
   de pé ou tombada; as 4 cores. O id reservado da decoração; o Carros a pede pelo id. Segue o desenho da mochila de campanha do
   `equipamento_de_soldado`.
-- [ ] **C** `caixa_de_isopor` — a caixa de isopor com a fita · **4C** · [AE 27]
+- [x] **C** `caixa_de_isopor` — a caixa de isopor com a fita · **4C** · [AE 27]
   Onde: a restituição, a carga, a feira · 40% dos terminais. Variações: fechada com a fita; aberta; quebrada com os farelos; amassada; a
   pequena, de mão. `BlocoMiudo` no Carros; a decoração empresta.
-- [ ] **C** `calco_de_roda` — o par de calços com a corda · **4C** · [AE 29]
+- [x] **C** `calco_de_roda` — o par de calços com a corda · **4C** · [AE 29]
   Onde: a roda do nariz dos aviões parados · 40% das rodas do nariz. Variações: amarrado e solto; o par na roda; um só; de madeira, amarelo
   ou de borracha. O desenho nasce no `caca_em_manutencao`.
 - [ ] **C** `miudos_do_patio` — o colete, o abafador, os bastões, as etiquetas · **4R** · [AE 30]
@@ -931,7 +931,7 @@ objeto pequeno e a cena.
 - [x] **B** `pa_carregadeira` — a pá carregadeira de rodas ⚑ · **3C** · [IN 38]
   Onde: a mineradora · 1 a 2 por mina. Variações: a caçamba no chão, levantada ou enfiada na pilha comida; cheia de brita; a junta virada;
   sem uma roda; sem a caçamba. Pede a base 9.
-- [ ] **C** `perfuratriz` — a perfuratriz de bancada ⚑ · **4C** · [IN 39]
+- [x] **C** `perfuratriz` — a perfuratriz de bancada ⚑ · **4C** · [IN 39]
   Onde: a mineradora · 1 por mina. Variações: a torre em pé na malha de furos; deitada ao longo do carro (o transporte); torta, caída para um
   lado; as hastes no carrossel ou no chão. Pede a base 9 (a torre até 90 graus).
 
@@ -950,7 +950,7 @@ objeto pequeno e a cena.
 
 #### Variante ou estado novo
 
-- [ ] **C** `caminhao_pipa` — o caminhão-pipa vazio · **4C** · [IN 40]
+- [x] **C** `caminhao_pipa` — o caminhão-pipa vazio · **4C** · [IN 40]
   Onde: a mineradora; raro no aterro · 1 por mina (70%). Variações: a barra inteira, torta ou caída; o canhão para a frente, de lado ou o
   pivô vazio; amarelo ou branco; a mangueira de enchimento caída. Os extras novos do `CAMINHAO_TANQUE`. Vazio e seco.
 
@@ -1125,7 +1125,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   frente; o guidão partido; a bateria arrancada (a caixa vazia debaixo do deck: a energia é a moeda, a ideia só mostra a falta); as cores da
   frota por cidade. O tipo novo de duas rodas no fim do `TipoDeCarro`; o `NaCalcada` com a terceira classe; o encostado e a pilha na
   `Postura`. A zona da estação (2R) e o patamar do acesso (a base 10).
-- [ ] **C** `bicicleta_infantil` — a bicicleta aro 16 com as rodinhas · **4C** · [RU 16]
+- [x] **C** `bicicleta_infantil` — a bicicleta aro 16 com as rodinhas · **4C** · [RU 16]
   Onde: as calçadas da vila, as praças, a frente da escola · rara. Variações: de pé nas rodinhas (a única bicicleta que fica de pé
   sozinha); apoiada numa rodinha; tombada sem uma rodinha; encostada no muro; com e sem a cestinha; as 5 cores.
 - [ ] **C** `onibus_articulado` — o ônibus de sanfona e o canivete atravessado na avenida · **4C** · [RU 19]

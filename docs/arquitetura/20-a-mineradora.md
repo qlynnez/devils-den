@@ -1,6 +1,6 @@
 ---
 title: A mineradora — a pedreira de brita parada na franja das metrópoles, com o minério de ferro empobrecido do dono (a frente 1M da decoração parte 3)
-atualizado: 31/10/2026
+atualizado: 06/11/2026
 cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia, PedraDaMina, PoDePedra, RegraDoArranjo —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora; desde 25/10/2026, o ARRANJO que varia de uma mina para outra (o pedido do dono) com a digital da mina, e a busca do /dd mineradora ir a 32.000 (o roteiro d3-conserto)
 ---
 
@@ -144,6 +144,20 @@ BASCULADA (15%) e o SEM PNEU com o calço e o PNEU GIGANTE da 3O deitado ao lado
 matacão, mato, pilha (`topoDaPilha`, `monteNaCava`) nem outro veículo. A escavadeira em 76% das minas e a pá em 72% (o teto de 80%: a
 máquina diz "mina", mas não está em todas). Medido no `Frente3CTest` (105 minas dos mundos 11 e 22). A câmera: `/dd veiculos3c ir
 escavadeira|pa|fora_de_estrada_basculado|fora_de_estrada_sem_pneu ...` ([[05-ferramentas-de-teste]]).
+
+### A perfuratriz e o caminhão-pipa (a decoração parte 3, a frente 4C, 06/11/2026)
+O Carros põe, a partir da planta (só leitura: `NaMineradora4C`, o sal `0xCA77_0088`; [[09-os-carros]], "A decoração parte 3, a frente 4C"),
+depois dos caminhões de antes e das máquinas da 3C (as pegadas deles ocupadas), na mesma REGRA DO CHÃO DA OBRA da 3C: a PERFURATRIZ (⚑ o
+objeto que o dono pediu, IN 39: "1 por mina") na BANCADA DA CAVA (o degrau plano da cava, fora da rampa; as colunas da frente, onde o pé da
+torre e a malha de furos ficam, no mesmo degrau), em 85% das minas (a segunda em metade das grandes): a torre EM PÉ na malha de furos (55%: as
+hastes no carrossel), DEITADA ao longo do carro (o transporte: 25%; as hastes no chão do lado em metade) ou TORTA, caída para um lado (20%: a
+casa de lado e a torre a 15 a 30 graus). A torre é a base 9 (a casa e a torre; deitada, a extensão a leva ao descanso) e só desenho (o
+`TipoDeCarro.desenho`). O CAMINHÃO-PIPA (IN 40: o caminhão-tanque com os acessórios `rega_*`) em 70% das minas, no pátio, na estrada ou na
+pista: a barra de borrifo inteira, torta ou caída, o canhão para a frente, de lado ou o pivô vazio, a mangueira de enchimento caída em 30%, o
+pó de pedra; o amarelo ou o branco. Vazio e seco: nada de água. O pipa raro no aterro ficou de fora (o relatório da 4C). Medido no
+`Frente4CTest.naMinaAPerfuratrizEOPipaNoChaoDaObra` (105 minas dos mundos 11 e 22: a perfuratriz em 88, a torre em pé em 55,
+deitada em 21 e torta em 26; o pipa em 81, 77%). A câmera: `/dd veiculos4c ir perfuratriz|perfuratriz_em_pe|
+perfuratriz_deitada|perfuratriz_torta|pipa ...` ([[05-ferramentas-de-teste]]).
 
 ## As medidas (18/10/2026, nos testes, mundos 11 e 22; os caminhões e as câmeras depois da revisão)
 

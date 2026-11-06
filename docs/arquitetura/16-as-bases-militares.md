@@ -1,6 +1,6 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
-atualizado: 31/10/2026
+atualizado: 06/11/2026
 cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt; desde 30/10/2026 (a frente 2C, no mod Carros), o caça em manutenção, as peças do hangar do caça e os pertences no bloqueio da entrada (NaBase2C); desde 31/10/2026 (a frente 2S, na decoração), as bases por dentro: a roupa de cama e o despencado dos beliches, o baú de pé de cama, a partida às pressas, o paiol arrombado, lacrado e enterrado, os blocos militares da 2B emprestados (InterioresDaBase, Frente2STest, DigitaisDa2STest)
 ---
 
@@ -424,6 +424,36 @@ acessórios de solo (34%), 11 no macaco; 73 peças no hangar do caça, nenhuma d
 peças (a lista de antes fica). 138 bloqueios das entradas (sem os rompidos): os pertences em 33 (24%), 326 malas (9,9 por cena). O
 `MilitaresTest` confere o caça novo: o raio, as medidas, o pé no chão (sem os cubos girados) e a ponta de cada uma das 9 pernas dos 3 macacos
 tripé, girada, em y = 0.
+
+### A frente 4C nas bases (a decoração parte 3, a onda 4, 06/11/2026; o `NaBase4C`, no mod Carros)
+Um passo depois do `NaBase2C` (o `NaBase.perto` pede o `NaBase4C.daBase` e o `NaBase4C.doBloqueio` em cima da lista da 2C; na
+`RegraDa4C.naRegraDeAntes`, a lista de antes, exata; os sais `0xCA77_0085` e `0x0086`). Tudo é proposta do agente ([[09-os-carros]], "A
+decoração parte 3, a frente 4C"):
+- **AS VIATURAS CARREGADAS** (`viaturas_carregadas`, MI 39: "quebra o trio que se repete"), a troca no lugar de 35% dos jipes, caminhões e
+  blindados de rodas no chão: o JIPE com a antena de chicote, com a pá e a picareta, ou o jipe ambulância (as macas e a cruz); o CAMINHÃO com as
+  mochilas, com a lona enrolada ou com a carga escorregada pela guarda de trás aberta (o chão de trás livre); o BLINDADO com a escotilha ou a
+  rampa abertas (o de dentro à mostra).
+- **O HELICÓPTERO** (`helicoptero_amarrado_e_de_resgate`, MI 27): o AMARRADO (30%: as pás nas meias, as cordas, as capas em metade), o DE
+  RESGATE (20%: a cruz, as macas, o guincho em metade, a porta da direita aberta), o de cauda partida ESCORADO e o de porta aberta com os
+  bancos da tropa; e A PÁ DO ROTOR SOLTA (`pa_do_rotor`, MI 23) junto de 85% dos helicópteros sem rotor (deitada, torta, partida em duas ou
+  nos cavaletes no hangar), no chão livre do desenho a 2 a 6 blocos dele.
+- **OS VEÍCULOS NOVOS**, cada um no chão livre de uma parte do desenho (o piso sem obra em cima: o `PlantaDaBase` e o `Obra.Pronta.em` com o
+  `Material.NADA`), sem encostar em ninguém: o CAMINHÃO-TANQUE MILITAR (MI 36) numa vaga vazia do pátio (35% delas, até 2 por base), ao lado dos tanques de
+  combustível (55%) e na LINHA DE VOO, ao lado de um caça a 9 a 11 blocos, com a mangueira puxada até ele (30%); o CAMINHÃO COM O SHELTER
+  (MI 37), o das comunicações junto das antenas (40%, o mastro deitado e os racks), a AMBULÂNCIA junto da barraca hospital (50%, a cruz, as
+  macas, a porta aberta ou no chão) e o SHELTER APEADO nos macacos (a PECA_SHELTER: 40% das antenas, rente a elas ou a 4 a 12 blocos, e um
+  quarto das vagas vazias do pátio); o REBOQUE DE UM EIXO (MI 38) no pátio,
+  solto ou ENGATADO no jipe (20%: o olhal no gancho de trás dele, a menos de meio bloco), e no acampamento (55%: a cozinha de campanha, o
+  gerador, o tanque d'água, a carga com e sem a lona, a torre de luz). O grau de cada veículo novo: o parado (70%), o avariado (22%), o
+  destruído (8%, o queimado de hoje), pelo `Militares.montar` (a pintura da base).
+
+**Medido** (o `Frente4CTest.nasBasesAsViaturasCarregadasOHelicopteroEOsNovos`, nos mundos 11 e 22, 06/11/2026): 55 bases, 243 jipes, 179 helicópteros. As
+carregadas: o jipe com a antena 39, com a pá e a picareta 32, o ambulância 12; o caminhão com as mochilas 38, com a lona enrolada 19, com a
+carga caída 2; o blindado com a escotilha 13 e com o de dentro 7. O helicóptero com o rotor amarrado 40 (as capas 20), o de resgate 62 (o
+guincho 36), o escorado 6, a tropa 6; a pá do rotor 49 (inteira 27, partida 10, torta 8, nos cavaletes 4). Os novos: o caminhão-tanque
+militar 40 (a mangueira puxada até o caça 31, as bocas abertas 1), o do shelter 15 (as comunicações 12, a ambulância 3; a porta aberta 4,
+no chão 2), o shelter apeado 10 (18% das bases), o reboque 55 (engatado no jipe 45; a carga 17, com a lona 11, o tanque 13, o gerador 9, a
+torre de luz 16). Cada um no chão livre do desenho, nenhum encostado noutro veículo da base.
 
 ## A prova de que o resto fica igual
 
