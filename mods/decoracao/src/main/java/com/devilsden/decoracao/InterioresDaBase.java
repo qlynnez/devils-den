@@ -287,6 +287,16 @@ public final class InterioresDaBase {
 						militares.add(new Emprestado(u0 + e[0], c.y, v0 + e[1], Militar.values()[e[2]], e[3], e[4]));
 					}
 				}
+				// a onda 4 (a frente 4A, 06/11/2026): o caldeirão do refeitório, a plataforma e o macaco do hangar e da garagem, o console da torre e
+				// da sala de rádio, a central militar, o armário do soldado e o baú de madeira crua, com o sorteio da 4A (o r de antes e o da 2S
+				// não andam; os de parede ficam como estão)
+				if (RegraDa4A.ativa()) {
+					java.util.Set<Integer> comParede = new HashSet<>();
+					for (Interiores.Movel m : deParede) {
+						comParede.add(m.z() * c.largura + m.x());
+					}
+					Base4A.noComodo(new Interiores.Arranjo(arr, Base4A.sorteio(semente, indice, c)), vol, a, comParede);
+				}
 				int antes = moveis.size();
 				double su = 0;
 				double sv = 0;

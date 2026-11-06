@@ -135,7 +135,18 @@ public enum Mobilia {
 	BALCAO_REFRIGERADO(false, 13), FORNO_DE_PADARIA(false, 26), MANEQUIM_DESMONTADO(false, 3), CEDULAS_ESPALHADAS(false, 1),
 	ARMARIO_AEREO(false, 1), CADEIRA_DE_FIO(true, 15), REDE_DE_DORMIR(false, 1), CHURRASQUEIRA(false, 28), BAU_DE_BRINQUEDOS(true, 9),
 	BRINQUEDOS_NO_CHAO(false, 2), MESINHA_INFANTIL(true, 10), BETONEIRA(false, 24), CARRINHO_DE_MAO(true, 9), MATERIAL_DE_OBRA(false, 12),
-	BANDEIRINHAS(false, 1), LENHA_EMPILHADA(false, 9), CARRINHO_AMBULANTE(false, 28), ESTANTE_DE_PARTITURA(true, 16);
+	BANDEIRINHAS(false, 1), LENHA_EMPILHADA(false, 9), CARRINHO_AMBULANTE(false, 28), ESTANTE_DE_PARTITURA(true, 16),
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4A, 06/11/2026; a lista §3.3, §3.5, §3.6 e §3.8)
+	// ---- o bloco da 4A (o aeroporto por dentro, a base, a indústria por dentro e a rua; os desenhos no lab/decoracao3_4a.py): o caldeirão
+	// basculante do rancho, a plataforma de manutenção e o console de radar da base (e do hangar e da torre civis); a passarela rolante, a
+	// máquina de embalar malas, o guarda-volumes (o guardado do terminal), a torre de perfumes do free shop, o expositor da revistaria, a
+	// cabine da imigração, o macaco de avião, o medidor de bagagem e a mochila do terminal; o reator, a ensacadeira, o banco de baterias, o
+	// banco do vestiário e os miúdos dos silos da indústria; a lixeira de coleta seletiva da rua ----
+	CALDEIRAO_BASCULANTE(false, 16), PLATAFORMA_DE_MANUTENCAO(false, 30), CONSOLE_DE_RADAR(true, 16), ESTEIRA_ROLANTE_PLANA(false, 16),
+	MAQUINA_DE_EMBALAR_MALAS(false, 28), GUARDA_VOLUMES(false, 30), TORRE_DE_PERFUMES(false, 28), EXPOSITOR_DE_REVISTAS(false, 24),
+	CABINE_DE_IMIGRACAO(false, 30), MACACO_DE_AVIAO(false, 28), MEDIDOR_DE_BAGAGEM(true, 13), MOCHILA(false, 8), REATOR_DE_AGITACAO(false, 28),
+	ENSACADEIRA(false, 28), BANCO_DE_BATERIAS(false, 16), BANCO_DE_VESTIARIO(false, 14), MIUDOS_DOS_SILOS(false, 3),
+	LIXEIRA_DE_COLETA_SELETIVA(true, 14);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -156,6 +167,8 @@ public enum Mobilia {
 	public boolean duplo() {
 		return this == CAMA_HOSPITALAR || this == ESCADA_ROLANTE || this == MESA_DE_SINUCA || this == CAMA_DE_CASAL || this == CAMA_DE_SOLTEIRO
 				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this);
+		// a 4A não tem de dois blocos (o tombado comprido da plataforma, do macaco, da torre e do expositor é a variante que avança meio
+		// bloco na célula da frente, livre na conta)
 	}
 
 	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
@@ -172,7 +185,7 @@ public enum Mobilia {
 	public boolean semColisao() {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
 				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this) || SEM_COLISAO_3I.contains(this)
-				|| SEM_COLISAO_3D.contains(this);
+				|| SEM_COLISAO_3D.contains(this) || SEM_COLISAO_4A.contains(this);
 	}
 
 	/**
@@ -237,6 +250,15 @@ public enum Mobilia {
 			case MATERIAL_DE_OBRA -> variante == 1 || variante == 2 || variante == 3 ? 6 : variante == 7 ? 5 : variante == 8 ? 4 : this.altura;
 			case CARRINHO_AMBULANTE -> variante == 9 ? 14 : variante == 10 ? 12 : this.altura;
 			case CARRINHO_DE_MAO -> variante == 4 ? 16 : variante == 5 ? 12 : this.altura;
+			// a 4A (06/11/2026): os tombados compridos no chão (a plataforma, a máquina de embalar, a torre, o expositor, o macaco), o caldeirão
+			// basculado até o fim, o banco do vestiário com o cabideiro e o quebrado, a lixeira de inox caída
+			case PLATAFORMA_DE_MANUTENCAO -> variante == 4 ? 8 : this.altura;
+			case MAQUINA_DE_EMBALAR_MALAS -> variante == 4 ? 6 : this.altura;
+			case TORRE_DE_PERFUMES -> variante == 5 ? 8 : this.altura;
+			case EXPOSITOR_DE_REVISTAS -> variante == 5 ? 5 : this.altura;
+			case MACACO_DE_AVIAO -> variante == 3 ? 8 : variante == 4 ? 5 : this.altura;
+			case BANCO_DE_VESTIARIO -> variante >= 2 && variante <= 5 ? 26 : variante == 6 ? 8 : this.altura;
+			case LIXEIRA_DE_COLETA_SELETIVA -> variante == 10 ? 4 : this.altura;
 			default -> this.altura;
 		};
 	}
@@ -267,7 +289,8 @@ public enum Mobilia {
 	public boolean precisaDoDeCima() {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
 				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this)
-				|| PEDEM_O_DE_CIMA_2A.contains(this) || PEDEM_O_DE_CIMA_3I.contains(this) || PEDEM_O_DE_CIMA_3D.contains(this);
+				|| PEDEM_O_DE_CIMA_2A.contains(this) || PEDEM_O_DE_CIMA_3I.contains(this) || PEDEM_O_DE_CIMA_3D.contains(this)
+				|| PEDEM_O_DE_CIMA_4A.contains(this);
 	}
 
 	/**
@@ -284,7 +307,7 @@ public enum Mobilia {
 	public boolean passaDoBloco() {
 		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
 				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this)
-				|| PASSAM_DO_BLOCO_3I.contains(this) || PASSAM_DO_BLOCO_3D.contains(this);
+				|| PASSAM_DO_BLOCO_3I.contains(this) || PASSAM_DO_BLOCO_3D.contains(this) || PASSAM_DO_BLOCO_4A.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -309,7 +332,7 @@ public enum Mobilia {
 	/** Tem o inventário (abre como baú)? */
 	public boolean guardado() {
 		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
-				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this);
+				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this);
 		// a 3I não tem guardado novo
 	}
 
@@ -334,7 +357,7 @@ public enum Mobilia {
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
-				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this);
+				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this) || DE_MADEIRA_4A.contains(this);
 	}
 
 	/**
@@ -353,8 +376,10 @@ public enum Mobilia {
 			// a 3I (05/11/2026): o colchão no chão da 1D ganha o em pé (a 2); a porta-pallet e o tapete, pela ficha da 3I
 			case COLCHAO_NO_CHAO -> 3;
 			// a parte 3: pelas fichas das frentes (abaixo); sem linha, 1
-			default -> VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this,
-					VARIANTES_3I.getOrDefault(this, VARIANTES_3D.getOrDefault(this, 1))))));
+			// a 4A (06/11/2026): a ficha dela (os novos e as variantes novas do armário de aço, da caixa de papelão, do baú de pé de cama e do
+			// monitor de voo) vem antes das outras (os de hoje que ela muda têm a linha só nela)
+			default -> VARIANTES_4A.getOrDefault(this, VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this,
+					VARIANTES_2A.getOrDefault(this, VARIANTES_3I.getOrDefault(this, VARIANTES_3D.getOrDefault(this, 1)))))));
 		};
 	}
 
@@ -587,6 +612,60 @@ public enum Mobilia {
 			Map.entry(MESINHA_INFANTIL, 3), Map.entry(BETONEIRA, 8), Map.entry(CARRINHO_DE_MAO, 7), Map.entry(MATERIAL_DE_OBRA, 11),
 			Map.entry(BANDEIRINHAS, 16), Map.entry(LENHA_EMPILHADA, 3), Map.entry(CARRINHO_AMBULANTE, 11), Map.entry(ESTANTE_DE_PARTITURA, 3),
 			Map.entry(CAMA_DE_SOLTEIRO, 5), Map.entry(BALANCO, 6), Map.entry(ESCORREGADOR, 5), Map.entry(GANGORRA, 4));
+	// ---- a ficha da 4A (a onda 4, 06/11/2026; só a 4A mexe nestas linhas; os desenhos no lab/decoracao3_4a.py) ----
+	// a mochila e os miúdos dos silos são do chão (o jogador passa por cima); o caldeirão (a tampa aberta de pé atrás, até 28 px) e o banco
+	// do vestiário (o cabideiro, 26 px) pedem o bloco de cima; o console passa um pouco do bloco (o capuz da tela); o guarda-volumes é o
+	// guardado do terminal (com as variantes: a base 6); o pano da mochila e as ripas do banco pedem o machado
+	private static final Set<Mobilia> SEM_COLISAO_4A = Set.of(MOCHILA, MIUDOS_DOS_SILOS);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_4A = Set.of(CALDEIRAO_BASCULANTE, BANCO_DE_VESTIARIO);
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_4A = Set.of(CONSOLE_DE_RADAR);
+	private static final Set<Mobilia> GUARDADOS_4A = Set.of(GUARDA_VOLUMES);
+	private static final Set<Mobilia> DE_MADEIRA_4A = Set.of(MOCHILA, BANCO_DE_VESTIARIO);
+	/**
+	 * As variantes da 4A (a 0 é o desenho do moveis do lab; a do armário de aço e a da caixa de papelão são as de hoje): o caldeirão 5 (0 de pé
+	 * com a tampa aberta; 1 basculado 22,5 graus; 2 sem a tampa; 3 sem o volante; 4 basculado até o fim, a tampa caída no chão), a plataforma 6
+	 * (0 a amarela; 1 a cinza; 2 a amarela sem o guarda-corpo de um lado; 3 a cinza com um degrau faltando; 4 a tombada de lado, deitada,
+	 * avançando na célula da frente; 5 a amarela gasta com um degrau faltando), o console 4 (0 inteiro com o capuz; 1 a tela trincada; 2 a
+	 * tela arrancada, o buraco com os fios; 3 o de duas telas), a passarela rolante 6 (0 o meio; 1 a ponta com o pente; 2 o meio sem o vidro
+	 * de um lado, os cacos no piso; 3 o meio com o corrimão arrancado e enrolado; 4 a ponta sem o pente, o fosso; 5 o meio com a mala de bordo
+	 * esquecida), a máquina de embalar 5 (0 inteira; 1 o filme rasgado pendurado; 2 o rolo sumido; 3 a mala embrulhada no prato; 4 tombada, o
+	 * mastro deitado e o rolo solto), o guarda-volumes 12 (a cor × 3 + o estado: 0 a 2 fechado cinza, laranja e azul; 3 a 5 metade arrombada;
+	 * 6 a 8 todas arrombadas; 9 a 11 todas arrombadas com as portinhas no chão), a torre de perfumes 6 (0 cheia; 1 saqueada; 2 quebrada; 3 a de
+	 * parede cheia; 4 a de parede saqueada; 5 tombada com os frascos espalhados), o expositor 6 (0 cheio; 1 revirado; 2 vazio; 3 o de ilha; 4
+	 * o de ilha revirado; 5 tombado de frente com as revistas em leque), a cabine 5 (0 inteira; 1 o vidro estilhaçado; 2 a portinhola
+	 * arrancada; 3 os papéis espalhados; 4 revirada), o macaco 6 (0 aberto de pé; 1 erguido; 2 dobrado encostado na parede; 3 sem uma perna,
+	 * caído de lado; 4 tombado, deitado; 5 erguido debaixo da asa, a sapata no alto), o medidor 12 (a cor × 3 + o estado: o azul, o vermelho,
+	 * o amarelo, o cinza; vazio, com a mala entalada, torto), a mochila 12 (0 a 3 a escolar de pé, preta, azul, vermelha, verde; 4 e 5
+	 * deitada; 6 e 7 aberta com as coisas saindo; 8 e 9 a cargueira de pé; 10 e 11 a cargueira tombada), o reator 5 (0 inteiro com a boca
+	 * aberta; 1 a boca fechada; 2 gasto, a camisa meio arrancada; 3 sem o motor; 4 sem a escadinha), a ensacadeira 6 (0 o saco no bico, o pó
+	 * cinza; 1 o saco no bico, o pó bege; 2 sem o saco; 3 o saco caído no pé; 4 gasta, a balança torta; 5 o funil caído no chão), o banco de
+	 * baterias 6 (0 inteiro; 1 gasto; 2 a 4 saqueado, três jeitos; 5 dois elementos caídos na frente), o banco do vestiário 7 (0 e 1 o banco
+	 * cinza e bege; 2 com o cabideiro vazio; 3 e 4 o macacão azul-marinho e cinza; 5 a toalha; 6 quebrado), os miúdos dos silos 8 (0 um saco
+	 * com o papel; 1 dois sacos meio descascados; 2 três, só a pedra; 3 duas canecas; 4 quatro canecas; 5 o saco e as canecas; 6 e 7 os
+	 * espelhados), a lixeira 11 (0 a seletiva de 4 cores; 1 com um cesto virado; 2 com um faltando; 3 a de aro com o saco; 4 o saco rasgado
+	 * com o lixo no pé; 5 sem o saco; 6 o poste torto; 7 a de inox na parede; 8 a portinhola aberta; 9 amassada; 10 caída no chão); e as de
+	 * hoje: o armário de aço 4 (0 o azul de hoje; 1 o oliva do soldado fechado, com o porta-cadeado; 2 o oliva aberto e revirado, a farda no
+	 * pé; 3 o oliva arrombado, a porta no chão), a caixa de papelão 6 (0 a de hoje; 1 amarrada com a corda azul; 2 com o barbante; 3 a fita
+	 * em cruz e a etiqueta lisa; 4 embrulhada no filme verde; 5 a amarrada rasgada, a aba aberta), o armário de bombeiro 5 (0 o vermelho de
+	 * hoje; 1 e 2 o do vestiário da fábrica, cinza e bege, fechados; 3 e 4 os mesmos abertos e vazios, as portas escancaradas).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_4A = Map.ofEntries(Map.entry(CALDEIRAO_BASCULANTE, 5),
+			Map.entry(PLATAFORMA_DE_MANUTENCAO, 6), Map.entry(CONSOLE_DE_RADAR, 4), Map.entry(ESTEIRA_ROLANTE_PLANA, 6),
+			Map.entry(MAQUINA_DE_EMBALAR_MALAS, 5), Map.entry(GUARDA_VOLUMES, 12), Map.entry(TORRE_DE_PERFUMES, 6), Map.entry(EXPOSITOR_DE_REVISTAS, 6),
+			Map.entry(CABINE_DE_IMIGRACAO, 5), Map.entry(MACACO_DE_AVIAO, 6), Map.entry(MEDIDOR_DE_BAGAGEM, 12), Map.entry(MOCHILA, 12),
+			Map.entry(REATOR_DE_AGITACAO, 5), Map.entry(ENSACADEIRA, 6), Map.entry(BANCO_DE_BATERIAS, 6), Map.entry(BANCO_DE_VESTIARIO, 7),
+			Map.entry(MIUDOS_DOS_SILOS, 8), Map.entry(LIXEIRA_DE_COLETA_SELETIVA, 11), Map.entry(ARMARIO_DE_ACO, 4), Map.entry(CAIXA_DE_PAPELAO, 6),
+			// o vestiário da fábrica (IN 25): os armários de veneziana de hoje na cor dele (a base 6 no guardado)
+			Map.entry(ARMARIO_DE_BOMBEIRO, 5),
+			// o corte da 2S (o baú de madeira crua: a base 6 no guardado): 0 o oliva de hoje, 1 o de madeira crua
+			Map.entry(BAU_DE_PE_DE_CAMA, 2));
+
+	/** O de chão que avança meio bloco na célula da FRENTE (a 4A: o tombado comprido): a célula da frente tem de estar livre e fica reservada. */
+	public boolean avancaNaFrente(int variante) {
+		return this == PLATAFORMA_DE_MANUTENCAO && variante == 4 || this == TORRE_DE_PERFUMES && variante == 5
+				|| this == EXPOSITOR_DE_REVISTAS && variante == 5 || this == MACACO_DE_AVIAO && variante == 4
+				|| this == MAQUINA_DE_EMBALAR_MALAS && variante == 4;
+	}
 
 	/**
 	 * O estado do móvel: o de sempre (já velho), o gasto e o tombado; e, desde a parte 3 (a 1D, 18/10/2026), o ABERTO (as portas e as gavetas

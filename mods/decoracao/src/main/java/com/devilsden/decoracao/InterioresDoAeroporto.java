@@ -396,13 +396,15 @@ public final class InterioresDoAeroporto {
 		int primeira = -1;
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
-			if (c.y <= 1 || c.tamanho() < 40) {
+			// a 4A (06/11/2026): a ala cortada conta com o tamanho de antes do corte, e os pedaços da 4A não entram (a praça de alimentação e a
+			// espera ficam nas mesmas alas)
+			if (c.y <= 1 || tamanhoDeAntes(c) < 40 || c.zona != null && c.zona.da4A()) {
 				continue;
 			}
-			if (primeira < 0 || c.tamanho() > comodos.get(primeira).tamanho()) {
+			if (primeira < 0 || tamanhoDeAntes(c) > tamanhoDeAntes(comodos.get(primeira))) {
 				segunda = primeira;
 				primeira = k;
-			} else if (segunda < 0 || c.tamanho() > comodos.get(segunda).tamanho()) {
+			} else if (segunda < 0 || tamanhoDeAntes(c) > tamanhoDeAntes(comodos.get(segunda))) {
 				segunda = k;
 			}
 		}
@@ -421,9 +423,14 @@ public final class InterioresDoAeroporto {
 				double u = (hash >>> 11) * 0x1.0p-53;
 				a[k] = n < 8 || alto && n <= 40 ? Ambiente.NENHUM : Interiores.caraDoShopping(u);
 			} else {
-				a[k] = n < PEDACO_MINIMO ? Ambiente.NENHUM : praca && k == segunda ? Ambiente.PRACA_DE_ALIMENTACAO : Ambiente.ESPERA;
+				a[k] = tamanhoDeAntes(c) < PEDACO_MINIMO ? Ambiente.NENHUM : praca && k == segunda ? Ambiente.PRACA_DE_ALIMENTACAO : Ambiente.ESPERA;
 			}
 		}
+	}
+
+	/** O tamanho do cômodo antes do corte da 4A (a ala de cima cortada conta inteira); o de sempre no resto. */
+	static int tamanhoDeAntes(Comodo c) {
+		return c.antesDoCorte != null ? c.antesDoCorte.tamanho() : c.tamanho();
 	}
 
 	// ----------------------------------------------------------------------------------------------------------------- as receitas

@@ -193,7 +193,19 @@ public enum Ambiente {
 	/** O CORETO da praça e do parque (o piso da plataforma, o y 2): as estantes de partitura, as cadeiras. */
 	CORETO,
 	/** O COFRE do banco (o chão de concreto atrás da porta redonda) e o pé do caixa eletrônico: as cédulas espalhadas. */
-	COFRE;
+	COFRE,
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4A, 06/11/2026; a lista §3.5 e §3.6)
+	// Os PEDAÇOS DAS ALAS DE CIMA do terminal (Aeroporto4A.cortar: o terminal não tem lojas de parede; a imigração, o free shop e a revistaria
+	// são pedaços cortados da ala, no FIM do Interiores.comodos; as receitas de sempre leem a ala inteira, e nada delas anda) e o VESTIÁRIO da
+	// entrada do distrito (promovido e refeito, Industria4A). Nenhum móvel deles nas receitas de sempre: todos refeitos com o sorteio da 4A.
+	/** A IMIGRAÇÃO do internacional (a faixa da ala de cima perto do alto da escada): a fileira de cabines sem país, a fila na frente. */
+	IMIGRACAO,
+	/** O FREE SHOP do internacional (um canto da ala de cima, depois da imigração): as torres de perfume em ilhas e na parede, o caixa. */
+	FREE_SHOP,
+	/** A REVISTARIA (um canto da ala de cima, no regional e no internacional): os expositores em degraus nas paredes e em ilhas, o caixa. */
+	REVISTARIA,
+	/** O VESTIÁRIO da entrada do distrito (o cômodo pequeno do térreo colado no refeitório): os bancos com o cabideiro, os armários. */
+	VESTIARIO;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
@@ -247,6 +259,11 @@ public enum Ambiente {
 	public boolean da3D() {
 		return this.aoArDa3D() || this == OBRA || this == RESTOS || this == PADARIA || this == ACOUGUE || this == MATERIAL_DE_CONSTRUCAO
 				|| this == QUARTO_DE_CRIANCA;
+	}
+
+	/** O ambiente é de um pedaço da ala de cima do terminal (a 4A: a imigração, o free shop, a revistaria): nenhum móvel nas receitas de sempre. */
+	public boolean da4A() {
+		return this == IMIGRACAO || this == FREE_SHOP || this == REVISTARIA;
 	}
 
 	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */

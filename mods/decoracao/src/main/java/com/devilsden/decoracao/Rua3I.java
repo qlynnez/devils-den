@@ -844,6 +844,8 @@ public final class Rua3I {
 				}
 			}
 		}
+		// a 4A (06/11/2026): a lixeira de aro ao lado do banco do ponto da avenida, depois dos daqui (fora das células deles)
+		Rua4A.noAbrigo(o, cidade, dele, usadas, bancos, saida);
 	}
 
 	/** As FOLHAS PRESAS no pé dos postes de luz inteiros das ruas (FOLHA_NO_POSTE deles), do lado contra o vento, na calçada do mesmo topo. */

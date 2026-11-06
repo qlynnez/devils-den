@@ -180,7 +180,14 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					}
 					// a onda 3 (a frente 3D, 05/11/2026): o que a 3D põe na calçada da frente (a base 3 da 3I): a cadeira de fio da casa da vila, o
 					// carrinho ambulante da escola e o rastro do mercado saqueado, fora das células que a 3I usou ali
-					for (Interiores.Movel m : Interiores3D.daCalcada(rodovias, planta, p, mobiliado)) {
+					List<Interiores.Movel> da3D = Interiores3D.daCalcada(rodovias, planta, p, mobiliado);
+					for (Interiores.Movel m : da3D) {
+						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+						}
+					}
+					// a onda 4 (a frente 4A, 06/11/2026): a lixeira seletiva na calçada da frente do mercado, fora das células da 3I e da 3D
+					for (Interiores.Movel m : Rua4A.daCalcada(rodovias, planta, p, da3D)) {
 						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
 							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 						}
@@ -242,6 +249,10 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 				: g.mobilia();
 		// a 3D (05/11/2026): o baú de brinquedos do loot, fechado, na cor pela posição (as variantes 0 a 3)
 		int variante = qual == Mobilia.BAU_DE_BRINQUEDOS ? (int) (LixoNasRuas.dado(g.x(), g.z(), 0x3D) * 4) : 0;
+		// a 4A (06/11/2026): o guarda-volumes do loot, fechado, na cor do terminal (a variante que o Guardados deu)
+		if (qual == Mobilia.GUARDA_VOLUMES && g.variante() >= 0) {
+			variante = g.variante();
+		}
 		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(qual).estado(g.rumo(), g.estado(), variante), 2)) {
 			return false;
 		}

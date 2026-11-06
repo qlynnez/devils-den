@@ -184,7 +184,13 @@ public final class InterioresDaIndustria {
 		List<Comodo> comodos = Comodos.de(v);
 		Ambiente[] ambientes = ambientes(de, comodos);
 		List<Interiores.Movel> antes = receitas(comodos, ambientes, de, semente, estado);
-		return RegraDa3I.ativa() ? Industria3I.posPasse(de, semente, estado, v, comodos, ambientes, antes, turno) : antes;
+		if (!RegraDa3I.ativa()) {
+			return antes;
+		}
+		// a 4A (06/11/2026): o vestiário e o laboratório refeitos (os outros cômodos não andam) e o contexto do pós-passe; na regra de antes, null
+		Industria4A.Contexto ctx = Industria4A.contexto(o, de, semente, comodos, ambientes);
+		return Industria3I.posPasse(de, semente, estado, v, comodos, ambientes, Industria4A.refazer(ctx, ambientes, comodos, antes, semente, estado), turno,
+				ctx);
 	}
 
 	/** Os DE PAREDE da 3I numa obra (o relógio de ponto, as placas de segurança), no quadro local; na regra de antes, nenhum. */
