@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.Blocks;
  * auto-escada até a janela) ficam longe; o que o mundo põe perto tem a foto no mundo. As poses são as da conta (Bombeiros4C.poseDaEscada,
  * persianasAbertas, NaMineradora4C, Aeroporto4C.cciMecanismo): os mesmos números da base 9 que o mundo guarda.
  * <pre>
- * /dd veiculos4c vitrine            monta a fileira (60 blocos ao sul da da 3C, no y 150)
+ * /dd veiculos4c vitrine            monta a fileira (60 blocos ao sul da da 3C, no y 150; 39 itens desde 06/11/2026)
  * /dd veiculos4c vitrine ver K VISTA DIST ALT
  * </pre>
  */
@@ -73,6 +73,12 @@ final class VitrineDa4C {
 			}
 		}
 		return c.comPintura(c.cor(), c.cor2(), (c.extras() & ~sorteados) | bits(t, nomes));
+	}
+
+	/** O militar com os acessórios pedidos, tirando antes os de antes da lista 'sem' (o rotor, a cauda, a lona). */
+	private static Carro militarSem(TipoDeCarro t, int k, String[] sem, String... nomes) {
+		Carro c = militar(t, k, nomes);
+		return c.comPintura(c.cor(), c.cor2(), (c.extras() & ~bits(t, sem)) | bits(t, nomes));
 	}
 
 	static List<Item> itens() {
@@ -143,6 +149,56 @@ final class VitrineDa4C {
 				Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 90, 0, 0, 84)), "perfuratriz: a torre deitada (o transporte), as hastes no chão"));
 		l.add(new Item(carro(ct, l.size(), 0xC8A030, 0xD8D6CE, bits(ct, "rega_barra_caida", "rega_pivo", "rega_canhao_lado", "rega_mangueira", "rega_po",
 				"espelhos"), -1, 0), Mecanismo.REPOUSO, "caminhão-pipa: a barra caída, o canhão de lado, a mangueira caída"));
+		// ⛑ 06/11/2026 (a 2ª rodada: no jogo, a base perto da metrópole das rodadas não é a do teste, e a busca longa no jogo leva minutos): os da
+		// base e do aeroporto que ficaram sem foto do mundo, a partir do item 24 (os de antes não andam)
+		TipoDeCarro he = TipoDeCarro.HELICOPTERO;
+		String[] rotores = {"rotor", "rotor_torto", "cauda", "cauda_partida"};
+		l.add(new Item(militarSem(he, l.size(), rotores, "cauda", "travas_rotor", "travas_capas"), Mecanismo.REPOUSO,
+				"helicóptero amarrado: as pás nas meias, as cordas, as capas"));
+		Carro resgate = militarSem(he, l.size(), rotores, "cauda", "rotor", "socorro_cruz", "socorro_macas", "socorro_guincho");
+		l.add(new Item(resgate.comEstado(resgate.vidro(), 1, -1, resgate.amassado()), Mecanismo.REPOUSO,
+				"helicóptero de resgate: a cruz, as macas, o guincho, a porta aberta"));
+		l.add(new Item(militarSem(he, l.size(), rotores, "cauda_partida", "travas_escora", "rotor"), Mecanismo.REPOUSO,
+				"helicóptero de cauda partida, escorado"));
+		TipoDeCarro pa = TipoDeCarro.PECA_PA_DO_ROTOR;
+		Pinturas.Pintura daPa = Pinturas.militar(he, BASE, new SplittableRandom(0x4C4L));
+		for (String jeito : new String[] {"inteira", "partida", "cavaletes"}) {
+			l.add(new Item(new Carro(pa, X0 + l.size() * PASSO + 0.5, Z + 0.5, Y, 90, 0, 0, Postura.Apoio.CHAO, daPa.cor(), -1, 2, 0, 0, -1, -1, 0,
+					pa.bit(jeito), 0, 0x4C5L + l.size()), Mecanismo.REPOUSO, "a pá do rotor solta: " + jeito));
+		}
+		TipoDeCarro jp = TipoDeCarro.JIPE;
+		l.add(new Item(militar(jp, l.size(), "transmissao_antena"), Mecanismo.REPOUSO, "jipe com a antena de chicote"));
+		l.add(new Item(militar(jp, l.size(), "sapa_ferramentas"), Mecanismo.REPOUSO, "jipe com a pá e a picareta"));
+		l.add(new Item(militarSem(jp, l.size(), new String[] {"santo_antonio", "capota", "galoes"}, "socorro_macas", "socorro_cruz"), Mecanismo.REPOUSO,
+				"jipe ambulância: as macas e a cruz"));
+		TipoDeCarro cm = TipoDeCarro.CAMINHAO_MILITAR;
+		l.add(new Item(militar(cm, l.size(), "tropa_mochilas"), Mecanismo.REPOUSO, "caminhão militar com as mochilas"));
+		l.add(new Item(militarSem(cm, l.size(), new String[] {"lona", "lona_rasgada"}, "tropa_lona_enrolada", "tropa_mochilas"), Mecanismo.REPOUSO,
+				"caminhão militar com a lona enrolada"));
+		Carro caida = militar(cm, l.size(), "tropa_carga_caida");
+		l.add(new Item(caida.comEstado(caida.vidro(), 2, -1, caida.amassado()), Mecanismo.REPOUSO, "caminhão militar com a carga caída pela guarda"));
+		TipoDeCarro cc = TipoDeCarro.CARRETA_DE_CONTEINER;
+		l.add(new Item(carro(cc, l.size(), 0x46525A, -1, cc.bit("conteiner"), -1, 0), Mecanismo.REPOUSO, "carreta de contêiner: o contêiner fechado"));
+		l.add(new Item(carro(cc, l.size(), 0x3F5C80, -1, cc.bit("conteiner_aberto"), -1, 0), Mecanismo.REPOUSO,
+				"carreta de contêiner: o aberto com as malas, as caixas de isopor e os calços no chão"));
+		l.add(new Item(carro(cc, l.size(), 0xC8A23A, -1, cc.bit("pallet"), -1, 0), Mecanismo.REPOUSO, "carreta de contêiner: o pallet com a rede"));
+		return l;
+	}
+
+	/**
+	 * Os miúdos da vitrine: as caixas de isopor (a fila de cima) e os calços (a de baixo), as 3 formas, no chão de pedra ao lado da carreta
+	 * de contêiner aberto (o item 37), do lado da câmera da vista "diagonal" (o +z, com o rumo 90).
+	 */
+	static List<com.devilsden.carros.Miudos2C.Miudo> miudos() {
+		int k = 37;
+		int x = X0 + k * PASSO;
+		List<com.devilsden.carros.Miudos2C.Miudo> l = new ArrayList<>();
+		com.devilsden.carros.Miudos2C.Coisa isopor = com.devilsden.carros.Miudos2C.Coisa.CAIXA_DE_ISOPOR;
+		com.devilsden.carros.Miudos2C.Coisa calco = com.devilsden.carros.Miudos2C.Coisa.CALCO_DE_RODA;
+		for (int f = 0; f < 3; f++) {
+			l.add(new com.devilsden.carros.Miudos2C.Miudo(x - 1 + 2 * f, Y, Z + 3, isopor, f, f, f));
+			l.add(new com.devilsden.carros.Miudos2C.Miudo(x + 2 * f, Y, Z + 4, calco, f, f, f));
+		}
 		return l;
 	}
 
@@ -167,6 +223,11 @@ final class VitrineDa4C {
 				}
 			}
 			Item it = l.get(k);
+			for (com.devilsden.carros.Miudos2C.Miudo m : miudos()) {
+				if (Math.abs(m.x() - cx) <= MEIO) {
+					level.setBlock(pos.set(m.x(), m.y(), m.z()), com.devilsden.carros.Miudos2C.estado(m), 2);
+				}
+			}
 			for (int chx = Math.floorDiv(cx - MEIO, 16); chx <= Math.floorDiv(cx + MEIO, 16); chx++) {
 				for (int chz = Math.floorDiv(Z - MEIO, 16); chz <= Math.floorDiv(Z + MEIO, 16); chz++) {
 					Estacionar.colocar(level, it.carro(), it.mecanismo(), chx * 16, chz * 16, pos, null);

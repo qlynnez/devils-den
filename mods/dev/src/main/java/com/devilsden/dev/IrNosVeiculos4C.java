@@ -21,14 +21,17 @@ import net.minecraft.server.level.ServerPlayer;
  * A câmera e a contagem da frente 4C da decoração parte 3 (a onda 4, 05/11/2026; o Carros: Veiculos4C.achar):
  * <pre>
  * /dd veiculos4c ir COISA INDICE VISTA DIST ALT
+ * /dd veiculos4c perto COISA INDICE VISTA DIST ALT     o "ir" só com as duas primeiras buscas (a câmera já perto do ponto)
+ * /dd veiculos4c onde COISA                            a busca inteira, só o registro no log (a câmera não sai do lugar)
  * /dd veiculos4c contar RAIO
  * </pre>
  * O "ir" acha as coisas a até o alcance da coisa (a busca seguinte só se a de antes não tem o INDICE-ésimo; o mais perto é o 0) e põe a câmera
  * como o /dd coleta ir (IrNaColeta.voar). Cada busca tem o seu limite (a lição o-chao-de-mentira-se-calibra-pelo-jogo: a varredura cresce com
  * a área; 64.000 travou o servidor): as bases, as minas e os aeroportos até 48.000 (a planta de cada um é guardada); as delegacias, os quartéis
  * e o resgate na rodovia até 48.000 (⛑ 06/11/2026: a 6.000 da metrópole das rodadas não havia viatura nem quartel com a frota; as cidades
- * célula a célula, Veiculos4C.plantasDasCidades); as calçadas (a bicicleta infantil) até 24.000. No roteiro, a câmera vai antes ao ponto que o Veiculos4CNasBuscasTest achou (o /dd ir) e a busca do jogo
- * parte de lá (a busca longa no jogo leva minutos).
+ * célula a célula, Veiculos4C.plantasDasCidades); as calçadas (a bicicleta infantil) até 24.000. No roteiro, uma passada do "onde" acha os
+ * pontos no JOGO (o que depende do chão, o carro da frente da delegacia e os veículos da base, cai em outro lugar que no
+ * Veiculos4CNasBuscasTest), e as fotos vão a eles (o /dd ir) com o "perto" (a busca longa no jogo leva minutos; o executor fecha em 20).
  */
 final class IrNosVeiculos4C {
 	/** As buscas da calçada (blocos, em x e em z), da primeira para a mais larga. */
@@ -47,11 +50,15 @@ final class IrNosVeiculos4C {
 		// Veiculos4CNasBuscasTest achou, e no jogo o que depende do chão às vezes não está lá: a busca inteira, de lá, levou 3 a 5 minutos e a
 		// rodada esgotou os 20 minutos em 2 fotos do mundo
 		var perto = Commands.literal("perto");
+		// o "onde": a busca inteira a partir do jogador, só o registro do ponto (a câmera não sai do lugar): a 1ª passada da rodada acha no JOGO
+		// os pontos (o que depende do chão cai em outro lugar que no teste) e as fotos vão a eles
+		var onde = Commands.literal("onde");
 		for (String coisa : Veiculos4C.COISAS) {
 			ir = ir.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa, Integer.MAX_VALUE))));
 			perto = perto.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa, 2))));
+			onde = onde.then(Commands.literal(coisa).executes(c -> onde(c, coisa)));
 		}
-		dispatcher.register(Commands.literal("dd").then(Commands.literal("veiculos4c").then(ir).then(perto)
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("veiculos4c").then(ir).then(perto).then(onde)
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(16, 4000)).executes(IrNosVeiculos4C::contar)))));
 	}
 
@@ -96,6 +103,19 @@ final class IrNosVeiculos4C {
 		}
 		Veiculos4C.Alvo a = l.get(indice);
 		return IrNaColeta.voar(ctx, jogador, new double[] {a.x(), a.y(), a.z()}, a.rumo(), a.texto(), "veiculos4c " + coisa + " " + indice);
+	}
+
+	private static int onde(CommandContext<CommandSourceStack> ctx, String coisa) {
+		CommandSourceStack fonte = ctx.getSource();
+		BlockPos p = BlockPos.containing(fonte.getPosition());
+		long inicio = System.nanoTime();
+		List<Veiculos4C.Alvo> l = nasBuscas(Rodovias.de(fonte.getLevel()), coisa, p.getX(), p.getZ(), 0);
+		String texto = l.isEmpty() ? String.format(java.util.Locale.ROOT, "[dd] veiculos4c onde %s: nenhum (%.1f s)", coisa, (System.nanoTime() - inicio) / 1e9)
+				: String.format(java.util.Locale.ROOT, "[dd] veiculos4c onde %s: %s, a %.0f blocos (%.1f s)", coisa, l.get(0).texto(),
+						Math.hypot(l.get(0).x() - p.getX(), l.get(0).z() - p.getZ()), (System.nanoTime() - inicio) / 1e9);
+		DevilsDenDev.LOGGER.info(texto);
+		fonte.sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {
