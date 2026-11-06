@@ -1,0 +1,61 @@
+# A FRENTE 3D (06/11/2026): a rodada _d, num mundo NOVO (teste_d3_3d_d): as caras novas pelo que as define, a rede de dentro, o quintal, a obra e as bandeirinhas de perto
+mundo teste_d3_3d_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo (da metrópole das rodadas)
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir padaria 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_padaria_0
+comando dd decoracao3d ir padaria 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_padaria_1
+comando dd decoracao3d ir material_de_construcao 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_material_de_construcao_0
+comando dd decoracao3d ir material_de_construcao 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_material_de_construcao_1
+comando dd decoracao3d ir acougue 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_acougue_1
+comando dd decoracao3d ir rede 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_rede_1
+comando dd decoracao3d ir rede 2 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_rede_2
+comando dd decoracao3d ir quintal 3 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_quintal_3
+comando dd decoracao3d ir quintal 4 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_quintal_4
+comando dd decoracao3d ir carrinho_de_mao 2 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_carrinho_de_mao_2
+comando dd decoracao3d ir material_de_obra 2 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_material_de_obra_2
+comando dd decoracao3d ir bandeirinhas 0 lado 4 2
+sincronizar 30000
+esperar 500
+foto d3d_bandeirinhas_0_lado

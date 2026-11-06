@@ -155,9 +155,22 @@ final class IrNa3D {
 		List<String> l = new ArrayList<>();
 		Mobilia mo = m.mobilia();
 		switch (am) {
-			case PADARIA -> l.add("padaria");
-			case ACOUGUE -> l.add("acougue");
-			case MATERIAL_DE_CONSTRUCAO -> l.add("material_de_construcao");
+			// a cara nova pelo que a define (a câmera olha para ele, não para o lixo do chão): o forno, o balcão refrigerado, as pilhas
+			case PADARIA -> {
+				if (mo == Mobilia.FORNO_DE_PADARIA) {
+					l.add("padaria");
+				}
+			}
+			case ACOUGUE -> {
+				if (mo == Mobilia.BALCAO_REFRIGERADO) {
+					l.add("acougue");
+				}
+			}
+			case MATERIAL_DE_CONSTRUCAO -> {
+				if (mo == Mobilia.MATERIAL_DE_OBRA) {
+					l.add("material_de_construcao");
+				}
+			}
 			case QUINTAL -> l.add("quintal");
 			case VARANDA -> l.add("varanda");
 			case LAJE_DA_CASA -> l.add("laje");

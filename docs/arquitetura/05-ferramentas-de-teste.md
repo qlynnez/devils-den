@@ -686,6 +686,14 @@ O comércio, a casa, a obra, a praça e a escola da 3D ([[14-a-decoracao]], [[08
 linha das peças) e o mundo da metrópole das rodadas (-2720, -4573): dentro dos cômodos a câmera dentro, a espera de 25 s na chegada; ao ar a
 4 a 8 blocos.
 
+**As rodadas** (06/11/2026; cada uma num mundo novo, todas com "criando o mundo" e nenhum "Invalid rotation" ou "Failed to load model" no log
+do cliente): `d3-3d` (a vitrine inteira e o mundo até o armário aéreo: o roteiro tem o limite de 20 min, `Roteiro.TEMPO_MAXIMO_MS`, e parou em
+91 fotos), `d3-3d_b` (`teste_d3_3d_b`: as janelas da vitrine dos 5 modelos refeitos depois da 1ª, as fotos de dentro refeitas com a altura 0,
+e o mundo de onde a 1ª parou; 30 fotos), `d3-3d_c` (`teste_d3_3d_c`: a obra, a praça e a escola, as longes no fim; 24) e `d3-3d_d`
+(`teste_d3_3d_d`: as caras novas pelo que as define, a rede de dentro, o quintal, a obra e as bandeirinhas de perto; 12); as três últimas
+geradas pelo `roteiro_3d_bc.py` do scratchpad. A câmera do `ir` procura o rumo mais livre dos oito em volta quando a parede está perto (a 1ª
+rodada saía de cima, colada na parede); a padaria, o açougue e o material de construção miram o forno, o balcão refrigerado e as pilhas.
+
 **As buscas medidas** (o `Decoracao3DNasBuscasTest`, 06/11/2026, a semente 20261003 a partir de (-2720, -4573); as 35 coisas achadas): na
 metrópole das rodadas, a padaria a 202 blocos, o açougue a 232, o material de construção a 165, o balcão refrigerado a 95 (o canto do
 açougue do mercado), o forno a 125, o manequim a 77, o cofre a 164, o caixa eletrônico a 158, as cédulas dos caixas a 58, a churrascaria
