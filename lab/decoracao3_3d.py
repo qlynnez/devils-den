@@ -537,7 +537,8 @@ def roda(g, cx, cy, cz, raio, largura=1.5, mat="pneu"):
     B = g.B
     flanco = {"east": "pneu_flanco", "west": "pneu_flanco"}
     e = raio * 0.45
-    a = raio * 0.42
+    # o meio lado do octógono regular (tan 22,5): os pedaços girados 45 graus chegam ao raio exato (nem acima nem abaixo do chão)
+    a = raio * math.tan(math.radians(22.5))
     x0, x1 = cx, cx + largura
     caixas = [B((x0, cy + raio - e, cz - a), (x1, cy + raio, cz + a), mat, flanco),
               B((x0, cy - raio, cz - a), (x1, cy - raio + e, cz + a), mat, flanco),
@@ -612,7 +613,8 @@ def _balcao_refrigerado(g, estado=0, ponta=0):
         c += [B((1, 9.4, 3.5), (15, 9.5, 13), "cacos", sem=("north", "south", "east", "west", "down")),
               B((1, 0, 0), (15, 0.1, 2.5), "cacos", sem=("north", "south", "east", "west", "down"))]
     if estado == 3:
-        c.append(B((2, 12.2, 13.3), (12, 15.6, 13.5), "borracha", rot=_giro_z(22.5, 2, 15.6, 13.4)))
+        # a borracha solta pendurada do vidro de cima, caindo para o leste (o giro de -22,5 em z: a ponta solta desce)
+        c.append(B((2, 12.2, 13.3), (12, 15.6, 13.5), "borracha", rot=_giro_z(-22.5, 2, 15.6, 13.4)))
     for x0, fecha in ((0, oeste), (15.4, leste)):
         if fecha:
             c += [B((x0, 0, 2.5), (x0 + 0.6, 11.5, 16), "d33_balcao_branco"), B((x0 + 0.1, 11.5, 5.4), (x0 + 0.5, 15.6, 13.5), "vidro")]
@@ -925,7 +927,8 @@ def _bau_de_brinquedos(g, cor="azul", aberto=False, cheio=False):
     mat = "d33_bau_" + cor
     dentro = "d33_bau_dentro"
     if not aberto:
-        return [B((2, 0, 4), (14, 8.5, 14), mat), B((1.6, 8.5, 3.6), (14.4, 9.5, 14.4), mat), B((7, 6, 3.2), (9, 7.5, 3.6), "cromado")]
+        # o fecho encostado na frente da caixa (z de 3,6 a 4: a frente é z = 4)
+        return [B((2, 0, 4), (14, 8.5, 14), mat), B((1.6, 8.5, 3.6), (14.4, 9.5, 14.4), mat), B((7, 6, 3.6), (9, 7.5, 4), "cromado")]
     c = [B((2, 0, 4), (14, 1, 14), mat, {"up": dentro}), B((2, 1, 4), (14, 8.5, 5), mat, {"south": dentro}),
          B((2, 1, 13), (14, 8.5, 14), mat, {"north": dentro}), B((2, 1, 5), (3, 8.5, 13), mat, {"east": dentro}),
          B((13, 1, 5), (14, 8.5, 13), mat, {"west": dentro}),
@@ -1259,7 +1262,7 @@ def _cordao_partido(g, parte):
     if parte == "alto":
         c = [_barbante(g, PLANO_DO_LADO, 3.4, h0), B((PLANO_DO_LADO, h0 - 1.2, 7.4), (PLANO_DO_LADO + 1.2, h0 + 0.4, 8.6), "d3f_barbante"),
              B((2.7, 0, 7.75), (3.4, h0, 8.25), "d3f_barbante")]
-        for k, y in enumerate((h0 - 2, h0 - 7, h0 - 12)):
+        for k, y in enumerate((h0 - 2, h0 - 7, h0 - 11)):
             c += [B((3.4, y - 2.6, 7.9), (4.4, y, 8.1), "d33_bandeira_" + CORES_DAS_BANDEIRAS[k]),
                   B((4.4, y - 1.8, 7.9), (5.2, y - 0.8, 8.1), "d33_bandeira_" + CORES_DAS_BANDEIRAS[k])]
         return c
@@ -1549,11 +1552,11 @@ def _gangorra(g, jeito):
     giro = {"origin": [8, 3.5, 8], "axis": "z", "angle": 22.5}
     pe = [B((7, 0, 6), (9, 3, 10), "aco_azul")]
     if jeito == "partida":
-        return pe + [B((0, 3, 7), (8.5, 4, 9), "madeira_escura", rot=giro), B((2, 4, 7.5), (3, 7, 8.5), "cromado", rot=giro),
+        return pe + [B((0.05, 3, 7), (8.5, 4, 9), "madeira_escura", rot=giro), B((2, 4, 7.5), (3, 7, 8.5), "cromado", rot=giro),
                      B((9.5, 0, 6.5), (16, 1, 8.5), "madeira_escura", rot=_giro(22.5, 12.75, 7.5)),
                      B((13, 1, 7), (14, 4, 8), "cromado", rot=_giro(22.5, 12.75, 7.5))]
     if jeito == "sem_assento":
-        return pe + [B((0, 3, 7), (16, 4, 9), "madeira_escura", rot=giro), B((2, 4, 7.5), (3, 7, 8.5), "cromado", rot=giro),
+        return pe + [B((0.05, 3, 7), (16, 4, 9), "madeira_escura", rot=giro), B((2, 4, 7.5), (3, 7, 8.5), "cromado", rot=giro),
                      B((13.3, 4, 7.7), (13.7, 4.6, 8.3), "cromado", rot=giro)]
     return pe + [B((0, 0, 11), (16, 1, 13), "madeira_escura", rot=_giro(-22.5, 8, 12)), B((2, 1, 11.5), (3, 4, 12.5), "cromado", rot=_giro(-22.5, 8, 12)),
                  B((13, 1, 11.5), (14, 4, 12.5), "cromado", rot=_giro(-22.5, 8, 12))]

@@ -116,13 +116,20 @@ public final class Varandas3D {
 		int xa = meio - 1;
 		int xb = meio + (larga ? 2 : 1);
 		int zv = bz0 - 1;
+		// os cartazes colados da 3R (a célula de ar colada na parede: a lista à parte do Volume) ficam: a varanda não cobre a célula deles
+		java.util.Set<Long> colados = new java.util.HashSet<>();
+		for (Volume.Marca m : v.colados()) {
+			colados.add(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z());
+		}
 		boolean[] serve = new boolean[q.w0()];
 		for (int x = bx0; x <= bx1; x++) {
 			boolean chao = q.em(x, 0, zv) == Peca.CHAO;
 			boolean livre = true;
+			int[] c = Obras3R.girar(p, q.w0(), q.d0(), x, zv);
 			for (int y = 1; y <= 3; y++) {
 				Peca e = q.em(x, y, zv);
 				livre &= vazia(e) || e == Peca.PILAR && y <= 2 && (x == xa || x == xb) || e == Peca.TELHA_LAJE && y == 3;
+				livre &= !colados.contains(((long) c[0] << 40) ^ ((long) y << 20) ^ c[1]);
 			}
 			boolean segura = q.em(x, 3, bz0).solida() || q.em(x, 4, bz0).solida();
 			serve[x] = chao && livre && segura;

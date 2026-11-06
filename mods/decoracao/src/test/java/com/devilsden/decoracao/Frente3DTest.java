@@ -581,6 +581,33 @@ class Frente3DTest {
 		assertTrue(conta.size() >= 15, "poucos blocos novos na amostra: " + conta.keySet());
 	}
 
+	/**
+	 * O CARRINHO DE MÃO NO ATERRO (o "onde" à parte da linha carrinho_de_mao): na frente de trabalho dos aterros do mundo de teste 11, só nas
+	 * colunas que ficam sem o lixo (o lixo de antes não anda), na chance do Obra3D; na regra de antes, nenhum.
+	 */
+	@Test
+	void oCarrinhoDeMaoNoAterro() {
+		com.devilsden.ruinas.estrada.Rodovias r = LixoNasRuasTest.mundo();
+		int[] n = new int[4];
+		for (int[] f : com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(r).frentesDeTrabalho(-24000, -24000, 24000, 24000)) {
+			n[0]++;
+			for (int x = f[0]; x <= f[2]; x++) {
+				for (int z = f[1]; z <= f[3]; z++) {
+					n[1]++;
+					boolean semLixo = LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22;
+					n[2] += semLixo && Obra3D.carrinhoNoAterro(x, z) ? 1 : 0;
+					int xx = x;
+					int zz = z;
+					n[3] += semLixo && RegraDa3D.naRegraDeAntes(() -> Obra3D.carrinhoNoAterro(xx, zz)) ? 1 : 0;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o carrinho de mão no aterro: %d frentes de trabalho, %d colunas, %d carrinhos (%.2f por frente); na regra de antes, %d%n",
+				n[0], n[1], n[2], (double) n[2] / Math.max(1, n[0]), n[3]);
+		assertTrue(n[0] > 0 && n[2] > 0, "nenhum carrinho de mão nas frentes de trabalho");
+		assertEquals(0, n[3], "o carrinho no aterro na regra de antes");
+	}
+
 	/** O CUSTO: a conta do prédio mobiliado com a 3D e sem ela (os mesmos prédios), a média por prédio. */
 	@Test
 	void oCustoDaConta() {

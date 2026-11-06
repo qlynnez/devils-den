@@ -525,7 +525,9 @@ class QuedaNaMetropoleTest {
 		assertEquals(300, desenhos.size());
 		// o mundo do hash é o sem a parte 3, e sem a 2R também (a 2R, 30/10/2026, muda o quartel e a delegacia de propósito; as provas dela são
 		// o HidrantesTest.asDigitaisDaParte3, o QuartelEDelegaciaTest e o CorteDaQuedaTest.semCorteODeHoje): o projetar direto, na regra de antes
-		assertEquals(HASH_DOS_DESENHOS, HashDeAntes.hash(RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades)))),
+		// (e na regra de antes da varanda larga da 3D, 05/11/2026: o Varandas3DTest)
+		assertEquals(HASH_DOS_DESENHOS, HashDeAntes.hash(Varandas3D.naRegraDeAntes(() -> RegraDa2R.naRegraDeAntes(
+				() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cidades))))),
 				"os 300 desenhos mudaram (o projetar com a extração do desenho cru)");
 		// a prova: com a chave "todas" (a queda nas 3), a planta muda
 		Rodovias comChave = new Rodovias(HashDeAntes.povoados(HashDeAntes.MUNDO), RelevoDeMentira::chao, HashDeAntes.vulcoes(HashDeAntes.MUNDO),

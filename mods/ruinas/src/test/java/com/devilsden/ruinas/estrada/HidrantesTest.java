@@ -206,8 +206,10 @@ class HidrantesTest {
 		long daRua = HashDeAntes.hash(rua);
 		long[] vilas = {HashDeAntes.daSinalizacao(r.sinalizacao(cs.get(3))), HashDeAntes.daSinalizacao(r.sinalizacao(cs.get(4)))};
 		// na regra de antes da 3R (31/10/2026: o andaime, o tapume e o coreto; com ela, o DIGITAL_DOS_DESENHOS_COM_A_3R do Frente3RTest)
-		long desenhos = HashDeAntes.hash(com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cs))));
-		long desenhos2R = HashDeAntes.hash(com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cs)));
+		// e na regra de antes da varanda larga da 3D (05/11/2026: a casa muda de propósito; o Varandas3DTest)
+		long desenhos = HashDeAntes.hash(com.devilsden.ruinas.cidade.Varandas3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(
+				() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cs)))));
+		long desenhos2R = HashDeAntes.hash(com.devilsden.ruinas.cidade.Varandas3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> HashDeAntes.desenhos(r, cs))));
 		System.out.printf(Locale.ROOT, "[medida] as digitais da parte 3: a rua 0x%016XL (%d peças), as vilas 0x%016XL e 0x%016XL, os 300 desenhos 0x%016XL%n",
 				daRua, rua.size(), vilas[0], vilas[1], desenhos);
 		assertEquals(DIGITAL_DA_RUA_3, daRua, "a rua da parte 3 mudou");

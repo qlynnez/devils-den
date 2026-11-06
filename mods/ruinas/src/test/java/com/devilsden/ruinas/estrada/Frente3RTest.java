@@ -28,6 +28,7 @@ import com.devilsden.ruinas.cidade.PontosDeColeta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.RegraDa3R;
 import com.devilsden.ruinas.cidade.RegraDasRespostas;
+import com.devilsden.ruinas.cidade.Varandas3D;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -187,7 +188,8 @@ class Frente3RTest {
 		}
 		System.out.println("[3R] o limite: mudaram " + mudaram + ", iguais " + iguais);
 		assertTrue(iguais > 0 && !mudaram.isEmpty());
-		long digital = HashDeAntes.hash(HashDeAntes.desenhos(com, cs));
+		// na regra de antes da varanda larga da 3D (05/11/2026: a casa muda de propósito; o Varandas3DTest)
+		long digital = HashDeAntes.hash(Varandas3D.naRegraDeAntes(() -> HashDeAntes.desenhos(com, cs)));
 		System.out.printf("[3R] a digital dos 300 desenhos com a 3R: 0x%016XL%n", digital);
 		if (DIGITAL_DOS_DESENHOS_COM_A_3R != 0L) {
 			assertEquals(DIGITAL_DOS_DESENHOS_COM_A_3R, digital, "os 300 desenhos com a 3R mudaram");
