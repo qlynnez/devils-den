@@ -1,0 +1,109 @@
+# A FRENTE 3D (06/11/2026): a rodada _c, num mundo NOVO (teste_d3_3d_c): o resto do mundo (a obra, a praça, a escola; as longes no fim)
+mundo teste_d3_3d_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo (da metrópole das rodadas)
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir bau 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_bau_0
+comando dd decoracao3d ir bau 1 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_bau_1
+comando dd decoracao3d ir brinquedos 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_brinquedos_0
+comando dd decoracao3d ir brinquedos 1 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_brinquedos_1
+comando dd decoracao3d ir restos 0 diagonal 5 3
+sincronizar 20000
+esperar 333
+foto d3d_restos_0
+comando dd decoracao3d ir restos 1 diagonal 5 3
+sincronizar 20000
+esperar 333
+foto d3d_restos_1
+comando dd decoracao3d ir obra 0 diagonal 4 2
+sincronizar 20000
+esperar 333
+foto d3d_obra_0
+comando dd decoracao3d ir betoneira 0 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_betoneira_0
+comando dd decoracao3d ir betoneira 1 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_betoneira_1
+comando dd decoracao3d ir carrinho_de_mao 0 diagonal 3 1
+sincronizar 20000
+esperar 333
+foto d3d_carrinho_de_mao_0
+comando dd decoracao3d ir carrinho_de_mao 1 diagonal 3 1
+sincronizar 20000
+esperar 333
+foto d3d_carrinho_de_mao_1
+comando dd decoracao3d ir material_de_obra 0 diagonal 3 1
+sincronizar 20000
+esperar 333
+foto d3d_material_de_obra_0
+comando dd decoracao3d ir material_de_obra 1 diagonal 3 1
+sincronizar 20000
+esperar 333
+foto d3d_material_de_obra_1
+comando dd decoracao3d ir quadra 0 diagonal 8 4
+sincronizar 20000
+esperar 333
+foto d3d_quadra_0
+comando dd decoracao3d ir parquinho 0 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_parquinho_0
+comando dd decoracao3d ir parquinho 1 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_parquinho_1
+comando dd decoracao3d ir coreto 0 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_coreto_0
+comando dd decoracao3d ir coreto 1 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_coreto_1
+comando dd decoracao3d ir ambulante_praca 0 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_ambulante_praca_0
+comando dd decoracao3d ir ambulante_praca 1 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_ambulante_praca_1
+comando dd decoracao3d ir ambulante_escola 0 diagonal 4 1
+sincronizar 30000
+esperar 500
+foto d3d_ambulante_escola_0
+comando dd decoracao3d ir patio 0 diagonal 6 3
+sincronizar 30000
+esperar 500
+foto d3d_patio_0
+comando dd decoracao3d ir bandeirinhas 0 diagonal 8 3
+sincronizar 30000
+esperar 500
+foto d3d_bandeirinhas_0
+comando dd decoracao3d ir bandeirinhas 0 frente 6 2
+sincronizar 12000
+esperar 200
+foto d3d_bandeirinhas_0_frente

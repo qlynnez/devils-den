@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/bau_de_brinquedos_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bau_rosa_gasto",
+    "d33_bau_rosa": "devilsden_decoracao:block/d33_bau_rosa_gasto",
+    "d33_bau_dentro": "devilsden_decoracao:block/d33_bau_dentro_gasto",
+    "d33_bloco_vermelho": "devilsden_decoracao:block/d33_bloco_vermelho_gasto",
+    "d33_bloco_azul": "devilsden_decoracao:block/d33_bloco_azul_gasto",
+    "d33_bloco_amarelo": "devilsden_decoracao:block/d33_bloco_amarelo_gasto",
+    "d33_bola_vermelha": "devilsden_decoracao:block/d33_bola_vermelha_gasto",
+    "d33_bloco_verde": "devilsden_decoracao:block/d33_bloco_verde_gasto"
+  }
+}

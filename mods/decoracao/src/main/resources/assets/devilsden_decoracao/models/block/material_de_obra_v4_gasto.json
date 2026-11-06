@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/material_de_obra_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_tijolo_baiano_lado_gasto",
+    "d33_tijolo_baiano_lado": "devilsden_decoracao:block/d33_tijolo_baiano_lado_gasto",
+    "d33_tijolo_baiano": "devilsden_decoracao:block/d33_tijolo_baiano_gasto"
+  }
+}

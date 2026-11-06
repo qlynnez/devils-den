@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_rede_listrada",
+    "d33_rede_listrada": "devilsden_decoracao:block/d33_rede_listrada"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11.0,
+        3
+      ],
+      "to": [
+        16,
+        11.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "east": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            5.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "west": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            5.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_listrada"
+        }
+      }
+    }
+  ]
+}

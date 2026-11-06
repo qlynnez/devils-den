@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mesinha_infantil_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_verde": "devilsden_decoracao:block/plastico_verde_gasto"
+  }
+}

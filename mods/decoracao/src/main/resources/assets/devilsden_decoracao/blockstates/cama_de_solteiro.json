@@ -1,152 +1,2402 @@
 {
   "variants": {
-    "estado=inteiro,facing=north,parte=cabeceira": {
+    "estado=inteiro,facing=north,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
     },
-    "estado=inteiro,facing=east,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
-      "y": 90
+    "estado=inteiro,facing=north,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1"
     },
-    "estado=inteiro,facing=south,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
-      "y": 180
+    "estado=inteiro,facing=north,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2"
     },
-    "estado=inteiro,facing=west,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
-      "y": 270
+    "estado=inteiro,facing=north,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3"
     },
-    "estado=gasto,facing=north,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    "estado=inteiro,facing=north,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4"
     },
-    "estado=gasto,facing=east,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=south,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=west,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=north,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
-    },
-    "estado=tombado,facing=east,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=south,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=west,parte=cabeceira": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
-      "y": 270
-    },
-    "estado=aberto,facing=north,parte=cabeceira": {
+    "estado=inteiro,facing=north,parte=cabeceira,variante=5": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
     },
-    "estado=aberto,facing=east,parte=cabeceira": {
+    "estado=inteiro,facing=north,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=north,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
       "y": 90
     },
-    "estado=aberto,facing=south,parte=cabeceira": {
+    "estado=inteiro,facing=east,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
       "y": 180
     },
-    "estado=aberto,facing=west,parte=cabeceira": {
+    "estado=inteiro,facing=south,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
       "y": 270
     },
-    "estado=quebrado,facing=north,parte=cabeceira": {
+    "estado=inteiro,facing=west,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=north,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=north,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto"
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_gasto",
+      "y": 270
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=north,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira"
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v1",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v2",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v3",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_v4",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
     },
-    "estado=quebrado,facing=east,parte=cabeceira": {
+    "estado=quebrado,facing=north,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado"
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
       "y": 90
     },
-    "estado=quebrado,facing=south,parte=cabeceira": {
+    "estado=quebrado,facing=east,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
       "y": 180
     },
-    "estado=quebrado,facing=west,parte=cabeceira": {
+    "estado=quebrado,facing=south,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
       "y": 270
     },
-    "estado=inteiro,facing=north,parte=pes": {
+    "estado=quebrado,facing=west,parte=cabeceira,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=cabeceira,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_cabeceira_quebrado",
+      "y": 270
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
     },
-    "estado=inteiro,facing=east,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
-      "y": 90
+    "estado=inteiro,facing=north,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1"
     },
-    "estado=inteiro,facing=south,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
-      "y": 180
+    "estado=inteiro,facing=north,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2"
     },
-    "estado=inteiro,facing=west,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
-      "y": 270
+    "estado=inteiro,facing=north,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3"
     },
-    "estado=gasto,facing=north,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    "estado=inteiro,facing=north,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4"
     },
-    "estado=gasto,facing=east,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=south,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=west,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=north,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
-    },
-    "estado=tombado,facing=east,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=south,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=west,parte=pes": {
-      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
-      "y": 270
-    },
-    "estado=aberto,facing=north,parte=pes": {
+    "estado=inteiro,facing=north,parte=pes,variante=5": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
     },
-    "estado=aberto,facing=east,parte=pes": {
+    "estado=inteiro,facing=north,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=north,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
       "y": 90
     },
-    "estado=aberto,facing=south,parte=pes": {
+    "estado=inteiro,facing=east,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
       "y": 180
     },
-    "estado=aberto,facing=west,parte=pes": {
+    "estado=inteiro,facing=south,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
       "y": 270
     },
-    "estado=quebrado,facing=north,parte=pes": {
+    "estado=inteiro,facing=west,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=gasto,facing=north,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=north,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=gasto,facing=east,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=north,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto"
+    },
+    "estado=tombado,facing=east,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=east,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 90
+    },
+    "estado=tombado,facing=south,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=south,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 180
+    },
+    "estado=tombado,facing=west,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=west,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_gasto",
+      "y": 270
+    },
+    "estado=aberto,facing=north,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=north,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes"
+    },
+    "estado=aberto,facing=east,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=east,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 90
+    },
+    "estado=aberto,facing=south,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=south,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 180
+    },
+    "estado=aberto,facing=west,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v1",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v3",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_v4",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=aberto,facing=west,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes",
+      "y": 270
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
     },
-    "estado=quebrado,facing=east,parte=pes": {
+    "estado=quebrado,facing=north,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=north,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado"
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
       "y": 90
     },
-    "estado=quebrado,facing=south,parte=pes": {
+    "estado=quebrado,facing=east,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=0": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
       "y": 180
     },
-    "estado=quebrado,facing=west,parte=pes": {
+    "estado=quebrado,facing=south,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,parte=pes,variante=15": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=0": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=1": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=2": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=3": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=4": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=5": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=6": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=7": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=8": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=9": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=10": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=11": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=12": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=13": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=14": {
+      "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,parte=pes,variante=15": {
       "model": "devilsden_decoracao:block/cama_de_solteiro_pes_quebrado",
       "y": 270
     }

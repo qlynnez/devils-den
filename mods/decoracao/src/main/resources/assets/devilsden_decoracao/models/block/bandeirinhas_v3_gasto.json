@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/bandeirinhas_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_barbante_gasto",
+    "d3f_barbante": "devilsden_decoracao:block/d3f_barbante_gasto",
+    "d33_bandeira_verde": "devilsden_decoracao:block/d33_bandeira_verde_gasto",
+    "d33_bandeira_laranja": "devilsden_decoracao:block/d33_bandeira_laranja_gasto",
+    "d33_bandeira_branca": "devilsden_decoracao:block/d33_bandeira_branca_gasto",
+    "d33_bandeira_vermelha": "devilsden_decoracao:block/d33_bandeira_vermelha_gasto"
+  }
+}

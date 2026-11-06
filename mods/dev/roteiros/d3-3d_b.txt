@@ -1,0 +1,147 @@
+# A FRENTE 3D (06/11/2026): a rodada _b, num mundo NOVO (teste_d3_3d_b): as janelas da vitrine dos 5 modelos refeitos e as fotos de dentro refeitas (a câmera procura o rumo mais livre), e o mundo de onde a 1ª parou (o limite de 20 min)
+mundo teste_d3_3d_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao3d vitrine
+sincronizar 3000
+esperar 200
+comando dd decoracao3d vitrine ver 0 2
+comando tp @s ~2.60 ~-2.40 ~-1.00 -73.6 21
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_balcao_6_8
+comando dd decoracao3d vitrine ver 0 3
+comando tp @s ~2.60 ~-2.40 ~-1.00 -73.6 21
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_balcao_9_11
+comando dd decoracao3d vitrine ver 1 0
+comando tp @s ~3.40 ~-2.85 ~-1.00 -74.5 16
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_forno_0_2
+comando dd decoracao3d vitrine ver 1 1
+comando tp @s ~3.40 ~-2.85 ~-1.00 -74.5 16
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_forno_3_5
+comando dd decoracao3d vitrine ver 7 1
+comando tp @s ~2.60 ~-2.40 ~-1.00 -73.6 18
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_churrasqueira_3_5
+comando dd decoracao3d vitrine ver 13 2
+comando tp @s ~0.90 ~-1.27 ~-1.00 -69.0 30
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_material_6_8
+comando dd decoracao3d vitrine ver 16 0
+comando tp @s ~2.60 ~-2.40 ~-1.00 -73.6 17
+sincronizar 2000
+esperar 60
+foto d3d_vitrine_ambulante_0_2
+# ------------------------------------------------------------------------------------------ o mundo (da metrópole das rodadas)
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir padaria 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_padaria_0
+comando dd decoracao3d ir padaria 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_padaria_1
+comando dd decoracao3d ir acougue 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_acougue_0
+comando dd decoracao3d ir acougue 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_acougue_1
+comando dd decoracao3d ir material_de_construcao 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_material_de_construcao_0
+comando dd decoracao3d ir material_de_construcao 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_material_de_construcao_1
+comando dd decoracao3d ir balcao_refrigerado 0 frente 4 0
+sincronizar 25000
+esperar 416
+foto d3d_balcao_refrigerado_0_frente
+comando dd decoracao3d ir balcao_refrigerado 1 frente 4 0
+sincronizar 25000
+esperar 416
+foto d3d_balcao_refrigerado_1_frente
+comando dd decoracao3d ir forno 0 frente 4 0
+sincronizar 25000
+esperar 416
+foto d3d_forno_0_frente
+comando dd decoracao3d ir forno 1 frente 4 0
+sincronizar 25000
+esperar 416
+foto d3d_forno_1_frente
+comando dd decoracao3d ir manequim 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_manequim_0
+comando dd decoracao3d ir manequim 1 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d3d_manequim_1
+comando dd decoracao3d ir churrascaria 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_churrascaria_0
+comando dd decoracao3d ir quintal 0 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_quintal_0
+comando dd decoracao3d ir quintal 1 diagonal 5 2
+sincronizar 20000
+esperar 333
+foto d3d_quintal_1
+comando dd decoracao3d ir rede 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d3d_rede_0
+comando dd decoracao3d ir rede_varanda 0 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_rede_varanda_0
+comando dd decoracao3d ir rede_varanda 1 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_rede_varanda_1
+comando dd decoracao3d ir cadeira_de_fio 0 diagonal 3 0
+sincronizar 20000
+esperar 333
+foto d3d_cadeira_de_fio_0
+comando dd decoracao3d ir cadeira_de_fio 1 diagonal 3 0
+sincronizar 20000
+esperar 333
+foto d3d_cadeira_de_fio_1
+comando dd decoracao3d ir churrasqueira 0 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_churrasqueira_0
+comando dd decoracao3d ir churrasqueira 1 diagonal 4 1
+sincronizar 20000
+esperar 333
+foto d3d_churrasqueira_1
+comando dd decoracao3d ir cadeira_calcada 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d3d_cadeira_calcada_0

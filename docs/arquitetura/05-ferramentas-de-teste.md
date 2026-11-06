@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 05/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j
+atualizado: 06/11/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_d
 ---
 
 # Ferramentas de teste
@@ -668,6 +668,47 @@ duas pranchas da vitrine eram da 1ª rodada, com o cubo roxo do giro de 12 graus
 o objeto quase não aparecia em 16. A vitrine refeita inteira e as 16 de perto; nenhum "Invalid rotation" nem "Failed to load model" nos
 dois logs, e a contagem dos pixels magenta, que achou as 32 velhas, dá zero nas 131). As fotos que valem, com as legendas, estão no
 legendas_3i.json da pasta de build (6 pranchas, 131 fotos).
+
+### A frente 3D da decoração parte 3 (05/11/2026): o /dd decoracao3d, a vitrine e o roteiro d3-3d
+O comércio, a casa, a obra, a praça e a escola da 3D ([[14-a-decoracao]], [[08-cidades-e-estradas]]). Os comandos (o `IrNa3D` e a
+`VitrineDa3D`; proposta do agente):
+- `/dd decoracao3d origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador).
+- `/dd decoracao3d ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA, ALT acima,
+  olhando para ela (o de parede, o armário aéreo, no bloco de cima do piso). As COISAS: do comércio (`padaria`, `acougue`,
+  `material_de_construcao`, `balcao_refrigerado`, `forno`, `manequim`, `cofre`, `caixa_eletronico`, `cedulas_caixas`, `churrascaria`,
+  `rastro`), da casa (`quintal`, `varanda`, `laje`, `quarto_de_crianca`, `armario_aereo`, `rede`, `rede_varanda`, `cadeira_de_fio`,
+  `cadeira_calcada`, `churrasqueira`, `bau`, `brinquedos`), da obra (`restos`, `obra`, `betoneira`, `carrinho_de_mao`, `material_de_obra`) e
+  da praça e da escola (`quadra`, `patio`, `parquinho`, `coreto`, `ambulante_praca`, `ambulante_escola`, `bandeirinhas`). As buscas alargam a
+  2.000, 6.000, 16.000 e 32.000; as cidades mais perto primeiro, até bastar (os achados de cada cidade, feitos uma vez e guardados: 8
+  cidades; só os prédios dos tipos que a 3D toca).
+- `/dd decoracao3d contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
+- `/dd decoracao3d vitrine` e `/dd decoracao3d vitrine ver N K`: o tablado (a 6 ao sul de quem chama, uma fileira a cada 7 em x, 22
+  fileiras: um bloco novo por fileira e as de hoje com as variantes novas) com o que segura cada peça (a parede de concreto atrás, a parede
+  alta do armário aéreo, as paredes das pontas da rede, o alambrado das pontas do cordão no alto dele, a vidraça do manequim caído); o
+  balcão refrigerado em filas de três (as chapas nas pontas); o "ver" põe a câmera do oeste na janela K (3 peças) da fileira N.
+
+**O roteiro** `d3-3d` (o mundo novo `teste_d3_3d`, a semente 20261003; gerado pelo `roteiro_3d.py` do scratchpad da frente): a vitrine de perto
+(o "ver N K" e o tp relativo da 3I: os pés no piso do tablado, a câmera de 3/4 do oeste, um bloco ao norte da janela, a 2,2 a 4,4 blocos da
+linha das peças) e o mundo da metrópole das rodadas (-2720, -4573): dentro dos cômodos a câmera dentro, a espera de 25 s na chegada; ao ar a
+4 a 8 blocos.
+
+**As rodadas** (06/11/2026; cada uma num mundo novo, todas com "criando o mundo" e nenhum "Invalid rotation" ou "Failed to load model" no log
+do cliente): `d3-3d` (a vitrine inteira e o mundo até o armário aéreo: o roteiro tem o limite de 20 min, `Roteiro.TEMPO_MAXIMO_MS`, e parou em
+91 fotos), `d3-3d_b` (`teste_d3_3d_b`: as janelas da vitrine dos 5 modelos refeitos depois da 1ª, as fotos de dentro refeitas com a altura 0,
+e o mundo de onde a 1ª parou; 30 fotos), `d3-3d_c` (`teste_d3_3d_c`: a obra, a praça e a escola, as longes no fim; 24) e `d3-3d_d`
+(`teste_d3_3d_d`: as caras novas pelo que as define, a rede de dentro, o quintal, a obra e as bandeirinhas de perto; 12); as três últimas
+geradas pelo `roteiro_3d_bc.py` do scratchpad. A câmera do `ir` procura o rumo mais livre dos oito em volta quando a parede está perto (a 1ª
+rodada saía de cima, colada na parede); a padaria, o açougue e o material de construção miram o forno, o balcão refrigerado e as pilhas.
+
+**As buscas medidas** (o `Decoracao3DNasBuscasTest`, 06/11/2026, a semente 20261003 a partir de (-2720, -4573); as 35 coisas achadas): na
+metrópole das rodadas, a padaria a 220 blocos (o forno), o açougue a 232 (o balcão refrigerado), o material de construção a 168 (as
+pilhas), o balcão refrigerado a 95 (o canto do
+açougue do mercado), o forno a 125, o manequim a 77, o cofre a 164, o caixa eletrônico a 158, as cédulas dos caixas a 58, a churrascaria
+a 235, o quintal a 129, a varanda larga a 265, a laje a 181, o quarto de criança a 144, o armário aéreo a 37, a rede a 35 (a da varanda a
+273), a cadeira de fio a 33, a churrasqueira a 169, o baú a 32, os brinquedos a 35, os restos a 264, a obra a 69, a betoneira a 100, o
+carrinho de mão e o material de obra a 67, a quadra a 116, o parquinho a 86, o coreto a 121, o ambulante da praça a 68; nas vilas, a cadeira
+na calçada a 1.237, o ambulante da escola a 1.362, o pátio da escola a 3.137, as bandeirinhas a 3.457 e o rastro do mercado saqueado a
+5.906 (a cena já é rara).
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para

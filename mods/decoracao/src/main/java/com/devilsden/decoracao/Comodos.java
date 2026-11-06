@@ -458,6 +458,87 @@ public final class Comodos {
 		return cm;
 	}
 
+	/**
+	 * Os PEDAÇOS AO AR da 3D (a decoração parte 3, a onda 3, a frente 3D, 05/11/2026: o quintal, a varanda e a laje da casa, a quadra e o pátio
+	 * da escola, o piso do coreto, o cofre do banco): as células 'boas' do andar y (no quadro do Volume), em pedaços ligados pelos rumos, cada
+	 * pedaço um cômodo com a zona dada (a mesma regra do aCeuAberto: o piso, as paredes de encostar, os vidros, o teto de cada célula, a beira
+	 * com o que não é dele como entrada; e as 'reservadas' a mais: o caminho da porta, o portão). Com 'beiraAberta' falso (o quintal: a beira
+	 * do lote sem muro não é passagem), as entradas são só as reservadas a mais (o caminho da porta e do portão). Os pedaços de menos de
+	 * 'minimo' células ficam de fora.
+	 */
+	static List<Comodo> pedacosAoAr(Volume v, int y, boolean[] boa, boolean[] reservar, Ambiente zona, int minimo, boolean beiraAberta) {
+		int w = v.largura;
+		int d = v.profundidade;
+		List<Comodo> saida = new ArrayList<>();
+		boolean[] visto = new boolean[w * d];
+		for (int i = 0; i < w * d; i++) {
+			if (!boa[i] || visto[i]) {
+				continue;
+			}
+			List<Integer> celulas = new ArrayList<>();
+			List<Integer> fila = new ArrayList<>();
+			fila.add(i);
+			visto[i] = true;
+			for (int q = 0; q < fila.size(); q++) {
+				int c = fila.get(q);
+				celulas.add(c);
+				for (int k = 0; k < 4; k++) {
+					int nx = c % w + DX[k];
+					int nz = c / w + DZ[k];
+					if (nx < 0 || nz < 0 || nx >= w || nz >= d) {
+						continue;
+					}
+					int ni = nz * w + nx;
+					if (boa[ni] && !visto[ni]) {
+						visto[ni] = true;
+						fila.add(ni);
+					}
+				}
+			}
+			if (celulas.size() < minimo) {
+				continue;
+			}
+			java.util.Collections.sort(celulas);
+			Comodo cm = new Comodo(y, w, d, celulas);
+			cm.zona = zona;
+			cm.aCeuAberto = true;
+			boolean[] dele = new boolean[w * d];
+			for (int c : cm.celulas) {
+				dele[c] = true;
+			}
+			for (int c : cm.celulas) {
+				int cx = c % w;
+				int cz = c / w;
+				cm.piso[c] = v.em(cx, y - 1, cz);
+				byte p = 0;
+				byte vd = 0;
+				for (int k = 0; k < 4; k++) {
+					int nx = cx + DX[k];
+					int nz = cz + DZ[k];
+					Peca vizinha = v.em(nx, y, nz);
+					if (encostavel(vizinha)) {
+						p |= (byte) (1 << k);
+					} else if (vidro(vizinha)) {
+						vd |= (byte) (1 << k);
+					}
+					boolean dentroDoLote = nx >= 0 && nz >= 0 && nx < w && nz < d;
+					if (beiraAberta && !vizinha.solida() && (!dentroDoLote || !dele[nz * w + nx])) {
+						cm.entrada[c] = true;
+					}
+				}
+				cm.entrada[c] |= reservar != null && reservar[c];
+				cm.paredes[c] = p;
+				cm.vidros[c] = vd;
+				cm.teto[c] = (byte) alturaDoTeto(v, cx, y, cz);
+				cm.reservada[c] = cm.entrada[c] || pertoDeEscada(v, cx, y, cz);
+			}
+			cm.passagem = new boolean[w * d];
+			cm.portas = contarPortas(v, cm, y);
+			saida.add(cm);
+		}
+		return saida;
+	}
+
 	/** A célula do saguão a céu aberto: o chão de dentro, fora do vão da porta, e nenhum teto até ALCANCE_DO_TETO. */
 	private static boolean semTeto(Volume v, int x, int y, int z) {
 		return chao(v, x, y, z, false) && teto(v, x, y, z, ALCANCE_DO_TETO) == null && !gargalo(v, x, y, z);

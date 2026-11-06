@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/material_de_obra_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bloco_de_concreto_lado_gasto",
+    "d33_bloco_de_concreto_lado": "devilsden_decoracao:block/d33_bloco_de_concreto_lado_gasto",
+    "d33_bloco_de_concreto": "devilsden_decoracao:block/d33_bloco_de_concreto_gasto"
+  }
+}

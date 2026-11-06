@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/betoneira",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "pneu": "devilsden_decoracao:block/pneu_gasto",
+    "pneu_flanco": "devilsden_decoracao:block/pneu_flanco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d33_betoneira_laranja": "devilsden_decoracao:block/d33_betoneira_laranja_gasto",
+    "d33_massa": "devilsden_decoracao:block/d33_massa_gasto",
+    "d33_motor": "devilsden_decoracao:block/d33_motor_gasto"
+  }
+}

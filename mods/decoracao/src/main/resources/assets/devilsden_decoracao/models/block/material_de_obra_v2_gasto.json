@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/material_de_obra_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_saco_empedrado_gasto",
+    "d33_saco_empedrado": "devilsden_decoracao:block/d33_saco_empedrado_gasto",
+    "d33_massa": "devilsden_decoracao:block/d33_massa_gasto",
+    "d33_saco_de_cimento": "devilsden_decoracao:block/d33_saco_de_cimento_gasto"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/cama_de_solteiro_pes_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "colchao_listrado": "devilsden_decoracao:block/colchao_listrado_gasto",
+    "d33_colcha_quadrados": "devilsden_decoracao:block/d33_colcha_quadrados_gasto"
+  }
+}

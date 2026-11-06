@@ -53,31 +53,48 @@ public final class Guardados {
 		}
 		// o ambiente de cada célula de cômodo (o guardado pega o do cômodo vizinho)
 		Map<Long, Ambiente> porCelula = new HashMap<>();
+		// a 3D (05/11/2026): as células do quarto de criança (o baú do loot vira o baú de brinquedos em metade deles, fechado: o do loot nunca abre)
+		java.util.Set<Long> daCrianca = new java.util.HashSet<>();
 		if (Ambiente.doTipo(p.tipo()) != Ambiente.NENHUM) {
 			List<Comodo> comodos = Interiores.comodos(p, v);
 			Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+			java.util.Set<Integer> criancas = new java.util.HashSet<>(Casa3D.quartosDeCrianca(p, comodos, ambientes));
 			for (int k = 0; k < comodos.size(); k++) {
 				Comodo c = comodos.get(k);
+				// os pedaços ao ar da 3D (o quintal, a quadra, o cofre) não são o cômodo de um baú: o guardado fica o de antes
+				if (ambientes[k].aoArDa3D()) {
+					continue;
+				}
 				for (int i : c.celulas) {
 					porCelula.put(chave(i % c.largura, c.y, i / c.largura), ambientes[k]);
+					if (criancas.contains(k)) {
+						daCrianca.add(chave(i % c.largura, c.y, i / c.largura));
+					}
 				}
 			}
 		}
 		List<Guardado> saida = new ArrayList<>();
 		for (int[] g : achados) {
 			Ambiente a = null;
+			boolean crianca = false;
 			int rumo = v.rumo(g[0], g[1], g[2]);
 			// o cômodo da frente primeiro (o rumo do baú), depois os outros lados
 			for (int k = 0; k < 4 && a == null; k++) {
 				int d = (rumo + k) & 3;
-				Ambiente achado = porCelula.get(chave(g[0] + Comodos.DX[d], g[1], g[2] + Comodos.DZ[d]));
+				long vizinha = chave(g[0] + Comodos.DX[d], g[1], g[2] + Comodos.DZ[d]);
+				Ambiente achado = porCelula.get(vizinha);
 				a = achado == Ambiente.NENHUM ? null : achado;
+				crianca = a != null && daCrianca.contains(vizinha);
 			}
 			long h = Povoados.mistura(p.semente() ^ SAL ^ chave(g[0], g[1], g[2]) * 0x9E3779B97F4A7C15L);
 			double u = (h >>> 11) * 0x1.0p-53;
 			double w = (Povoados.mistura(h) >>> 11) * 0x1.0p-53;
 			boolean barril = v.em(g[0], g[1], g[2]) != Peca.BAU;
 			Mobilia m = movel(a == null ? Ambiente.doTipo(p.tipo()) : a, p.tipo().name(), barril, u);
+			// a 3D: no quarto de criança, o baú (não o barril) vira o baú de brinquedos em metade deles (o dado próprio: o de antes não anda)
+			if (crianca && !barril && Interiores3D.dado(p.semente(), 0xBA0B_0000L ^ chave(g[0], g[1], g[2])) < Casa3D.BAU_NO_LOOT) {
+				m = Mobilia.BAU_DE_BRINQUEDOS;
+			}
 			Mobilia.Estado e = w < 0.3 + 0.5 * (1 - Math.max(0, Math.min(1, p.estado()))) ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
 			saida.add(new Guardado(p.x0() + g[0], p.piso() + g[1], p.z0() + g[2], m, rumo, e, barril));
 		}
@@ -139,6 +156,12 @@ public final class Guardados {
 			case GARAGEM_DOS_BOMBEIROS, PLANTAO, ALOJAMENTO_DOS_BOMBEIROS -> Mobilia.ARMARIO_DE_BOMBEIRO;
 			case INTERROGATORIO, ADMINISTRACAO -> u < 0.5 ? Mobilia.ARMARIO_DE_ARMAS : Mobilia.ARQUIVO_DE_ACO;
 			case OFICINA_DO_PRESIDIO -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			// a onda 3 (a 3D, 05/11/2026): os ambientes novos guardam como os de antes deles (o esqueleto e o muro, o gaveteiro largado; as caras
+			// novas da loja, a vendinha; o quarto de criança, o quarto; os pedaços ao ar não são cômodo de baú: o tipo do prédio)
+			case OBRA, RESTOS -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
+			case PADARIA, ACOUGUE, MATERIAL_DE_CONSTRUCAO -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
+			case QUARTO_DE_CRIANCA -> u < 0.5 ? Mobilia.GUARDA_ROUPA : u < 0.85 ? Mobilia.GAVETEIRO : Mobilia.CRIADO_MUDO;
+			case QUINTAL, VARANDA, LAJE_DA_CASA, QUADRA, PATIO_DA_ESCOLA, CORETO, COFRE -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 			case NENHUM -> switch (tipo) {
 				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;

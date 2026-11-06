@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_fio_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

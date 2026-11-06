@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/escorregador_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_azul_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}

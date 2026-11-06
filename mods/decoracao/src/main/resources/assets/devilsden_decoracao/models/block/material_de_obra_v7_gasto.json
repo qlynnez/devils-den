@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/material_de_obra_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_telha_gasto",
+    "d33_telha": "devilsden_decoracao:block/d33_telha_gasto"
+  }
+}

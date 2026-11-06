@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_ambulante_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_carrinho_vermelho": "devilsden_decoracao:block/d33_carrinho_vermelho_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d3i_lona_vermelha": "devilsden_decoracao:block/d3i_lona_vermelha_gasto"
+  }
+}

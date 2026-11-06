@@ -113,13 +113,15 @@ class Frente2ATest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
-		Map<Tipo, Long> d = RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra())));
+		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
+		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
+				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()))));
 		Map<Tipo, Long> main = doMain();
 		for (Tipo t : InterioresTest.TIPOS) {
 			assertEquals(main.get(t), d.get(t), t + ": na regra de antes da 2A, a digital do main");
 		}
-		long terminal = RegraDa2A.naRegraDeAntes(() -> digital(amostra(Tipo.TERMINAL, 24, 1)));
-		long presidio = RegraDa2A.naRegraDeAntes(() -> digital(amostra(Tipo.PRESIDIO, 24, 2)));
+		long terminal = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> digital(amostra(Tipo.TERMINAL, 24, 1))));
+		long presidio = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> digital(amostra(Tipo.PRESIDIO, 24, 2))));
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes da 2A: os 20 tipos iguais aos do main; o terminal 0x%016XL, o presídio 0x%016XL%n",
 				terminal, presidio);
 		if (TERMINAL_DE_ANTES != 0) {
@@ -130,7 +132,8 @@ class Frente2ATest {
 
 	@Test
 	void comA2ASoMudamOsLugaresDela() {
-		Map<Tipo, Long> d = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
+		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
+				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra())));
 		Map<Tipo, Long> main = doMain();
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo t : InterioresTest.TIPOS) {

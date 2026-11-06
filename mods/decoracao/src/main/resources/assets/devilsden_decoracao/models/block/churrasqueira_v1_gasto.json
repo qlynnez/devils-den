@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/churrasqueira_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_tijolo_rachado_gasto",
+    "d33_tijolo_rachado": "devilsden_decoracao:block/d33_tijolo_rachado_gasto",
+    "d33_carvao": "devilsden_decoracao:block/d33_carvao_gasto",
+    "concreto": "devilsden_decoracao:block/concreto_gasto"
+  }
+}

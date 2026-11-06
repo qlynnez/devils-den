@@ -1,0 +1,291 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_blusa_branca",
+    "d33_blusa_branca": "devilsden_decoracao:block/d33_blusa_branca",
+    "manequim": "devilsden_decoracao:block/manequim"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        5
+      ],
+      "to": [
+        8.5,
+        3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            13,
+            8.5,
+            16.0
+          ],
+          "texture": "#d33_blusa_branca"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            13,
+            8.5,
+            16.0
+          ],
+          "texture": "#d33_blusa_branca"
+        },
+        "east": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d33_blusa_branca"
+        },
+        "west": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#d33_blusa_branca"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            5,
+            8.5,
+            11
+          ],
+          "texture": "#d33_blusa_branca"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            5,
+            8.5,
+            11
+          ],
+          "texture": "#d33_blusa_branca"
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        0,
+        5.5
+      ],
+      "to": [
+        11,
+        2.6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            13.4,
+            11,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            13.4,
+            11,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            5.5,
+            11,
+            10.5
+          ],
+          "texture": "#manequim"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            5.5,
+            11,
+            10.5
+          ],
+          "texture": "#manequim"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        0.6,
+        7.3
+      ],
+      "to": [
+        2.5,
+        2.2,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            13.8,
+            2.5,
+            15.4
+          ],
+          "texture": "#manequim"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            13.8,
+            2.5,
+            15.4
+          ],
+          "texture": "#manequim"
+        },
+        "east": {
+          "uv": [
+            7.3,
+            13.8,
+            8.7,
+            15.4
+          ],
+          "texture": "#manequim"
+        },
+        "west": {
+          "uv": [
+            7.3,
+            13.8,
+            8.7,
+            15.4
+          ],
+          "texture": "#manequim"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.3,
+            2.5,
+            8.7
+          ],
+          "texture": "#manequim"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.3,
+            2.5,
+            8.7
+          ],
+          "texture": "#manequim"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        0,
+        10.5
+      ],
+      "to": [
+        15.5,
+        3,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            13,
+            15.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            13,
+            15.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            13,
+            13.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            13,
+            13.5,
+            16.0
+          ],
+          "texture": "#manequim"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            10.5,
+            15.5,
+            13.5
+          ],
+          "texture": "#manequim"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            10.5,
+            15.5,
+            13.5
+          ],
+          "texture": "#manequim"
+        }
+      },
+      "rotation": {
+        "origin": [
+          14,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

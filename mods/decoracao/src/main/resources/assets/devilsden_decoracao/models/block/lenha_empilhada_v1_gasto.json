@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/lenha_empilhada_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_lenha_gasto",
+    "d33_lenha": "devilsden_decoracao:block/d33_lenha_gasto"
+  }
+}

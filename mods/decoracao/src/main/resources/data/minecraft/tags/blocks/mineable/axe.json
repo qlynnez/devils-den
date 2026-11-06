@@ -68,6 +68,13 @@
     "devilsden_decoracao:guarda_chuva",
     "devilsden_decoracao:objeto_perdido",
     "devilsden_decoracao:guarda_sol",
-    "devilsden_decoracao:folha_presa"
+    "devilsden_decoracao:folha_presa",
+    "devilsden_decoracao:cedulas_espalhadas",
+    "devilsden_decoracao:armario_aereo",
+    "devilsden_decoracao:rede_de_dormir",
+    "devilsden_decoracao:bau_de_brinquedos",
+    "devilsden_decoracao:brinquedos_no_chao",
+    "devilsden_decoracao:bandeirinhas",
+    "devilsden_decoracao:lenha_empilhada"
   ]
 }

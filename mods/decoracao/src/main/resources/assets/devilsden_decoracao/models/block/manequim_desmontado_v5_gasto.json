@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/manequim_desmontado_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_blusa_branca_gasto",
+    "d33_blusa_branca": "devilsden_decoracao:block/d33_blusa_branca_gasto",
+    "manequim": "devilsden_decoracao:block/manequim_gasto"
+  }
+}

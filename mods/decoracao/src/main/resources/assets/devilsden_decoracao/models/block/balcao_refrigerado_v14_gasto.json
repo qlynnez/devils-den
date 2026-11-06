@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_refrigerado_v14",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d33_balcao_branco": "devilsden_decoracao:block/d33_balcao_branco_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/material_de_obra_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_saco_empedrado_gasto",
+    "d33_saco_empedrado": "devilsden_decoracao:block/d33_saco_empedrado_gasto",
+    "d33_tijolo_baiano_lado": "devilsden_decoracao:block/d33_tijolo_baiano_lado_gasto",
+    "d33_tijolo_baiano": "devilsden_decoracao:block/d33_tijolo_baiano_gasto",
+    "d33_entulho": "devilsden_decoracao:block/d33_entulho_gasto"
+  }
+}

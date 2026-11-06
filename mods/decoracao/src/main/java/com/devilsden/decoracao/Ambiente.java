@@ -161,7 +161,39 @@ public enum Ambiente {
 	/** A ADMINISTRAÇÃO do presídio (o térreo do prédio da eclusa): o escritório e a diretoria, a sala saqueada às vezes. */
 	ADMINISTRACAO,
 	/** A OFICINA do presídio (a de marcenaria, o térreo grande de um pavilhão): as bancadas, os engradados, as caixas (a de costura na onda 4). */
-	OFICINA_DO_PRESIDIO;
+	OFICINA_DO_PRESIDIO,
+	// ================================================================ a decoração parte 3, onda 3 (a frente 3D, 05/11/2026; a lista §3.12 a §3.16)
+	// As CARAS NOVAS da loja e o QUARTO DE CRIANÇA são promovidos no pós-passe (Interiores3D.refazer), como os setores da 2S: o
+	// Interiores.ambientes não muda (a digital das receitas fica a de hoje). Os pedaços AO AR (o quintal, a varanda e a laje da casa; a quadra,
+	// o pátio e a frente da escola, a base 5; o piso do coreto; o cofre do banco) vão no FIM do Interiores.comodos e nascem com o ambiente
+	// deles (a zona); nenhum móvel deles nas receitas: todos refeitos no pós-passe com o sorteio da 3D. O ESQUELETO é a OBRA e o MURO os
+	// RESTOS (o doNome), na 3D.
+	/** A PADARIA (a cara nova da loja): o balcão com a estufa e as banquetas, o forno de lastro no fundo, o balcão refrigerado dos frios. */
+	PADARIA,
+	/** O AÇOUGUE (a cara nova da loja): o balcão refrigerado em fila de frente para a porta, o freezer, a bancada, o balcão com a caixa. */
+	ACOUGUE,
+	/** O MATERIAL DE CONSTRUÇÃO (a cara nova da loja): as prateleiras, os sacos de cimento, os tijolos, os carrinhos de mão, o balcão. */
+	MATERIAL_DE_CONSTRUCAO,
+	/** O QUARTO DE CRIANÇA (a cara nova do quarto: o menor das casas de 2 quartos ou mais): a cama com a colcha, o baú, os brinquedos, o berço. */
+	QUARTO_DE_CRIANCA,
+	/** O QUINTAL da casa e do sobrado (o CHAO do lote, a céu aberto: a frente, o corredor do lado, o fundo), fora do caminho da porta. */
+	QUINTAL,
+	/** A VARANDA LARGA da casa (a fileira do quintal colada na fachada, debaixo da laje de telha: os lados da porta). */
+	VARANDA,
+	/** A LAJE do sobrado (o terraço dentro da mureta, em cima do telhado de laje). */
+	LAJE_DA_CASA,
+	/** A OBRA parada (o esqueleto: o térreo e os andares com a laje em cima): a betoneira, o material, o carrinho de mão, o entulho. */
+	OBRA,
+	/** Os RESTOS da casa derrubada (o muro: o piso de dentro do contorno, a céu aberto): os móveis que sobraram no entulho. */
+	RESTOS,
+	/** A QUADRA da escola, a céu aberto (a base 5): as bandeirinhas da festa junina. */
+	QUADRA,
+	/** O PÁTIO de terra da escola (entre o bloco das salas e a quadra, a céu aberto, e o concreto do fundo sem quadra: a base 5): o parquinho. */
+	PATIO_DA_ESCOLA,
+	/** O CORETO da praça e do parque (o piso da plataforma, o y 2): as estantes de partitura, as cadeiras. */
+	CORETO,
+	/** O COFRE do banco (o chão de concreto atrás da porta redonda) e o pé do caixa eletrônico: as cédulas espalhadas. */
+	COFRE;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
@@ -196,7 +228,25 @@ public enum Ambiente {
 
 	/** O ambiente de base pelo nome do tipo (o PRESIDIO já tem a linha). */
 	public static Ambiente doNome(String nome) {
-		return POR_NOME.getOrDefault(nome, NENHUM);
+		Ambiente a = POR_NOME.getOrDefault(nome, NENHUM);
+		// a 3D (05/11/2026; a lista §3.15): o ESQUELETO deixa de ser NENHUM e é a OBRA (o tipo mais numeroso sem móvel); o MURO, os RESTOS (ao
+		// ar); na regra de antes da 3D e no mundo sem a parte 3, os de antes
+		if (a == NENHUM && ("ESQUELETO".equals(nome) || "MURO".equals(nome)) && RegraDa3D.ativa()) {
+			return "ESQUELETO".equals(nome) ? OBRA : RESTOS;
+		}
+		return a;
+	}
+
+	/** O ambiente é de um pedaço ao ar da 3D (o quintal, a varanda, a laje, a quadra, o pátio da escola, o coreto, o cofre)? */
+	public boolean aoArDa3D() {
+		return this == QUINTAL || this == VARANDA || this == LAJE_DA_CASA || this == QUADRA || this == PATIO_DA_ESCOLA || this == CORETO
+				|| this == COFRE;
+	}
+
+	/** O ambiente é da 3D (os pedaços ao ar, a OBRA e os RESTOS, as caras novas, o quarto de criança): nenhum móvel nas receitas de sempre. */
+	public boolean da3D() {
+		return this.aoArDa3D() || this == OBRA || this == RESTOS || this == PADARIA || this == ACOUGUE || this == MATERIAL_DE_CONSTRUCAO
+				|| this == QUARTO_DE_CRIANCA;
 	}
 
 	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */

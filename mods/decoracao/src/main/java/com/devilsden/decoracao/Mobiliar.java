@@ -178,6 +178,13 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 						}
 					}
+					// a onda 3 (a frente 3D, 05/11/2026): o que a 3D põe na calçada da frente (a base 3 da 3I): a cadeira de fio da casa da vila, o
+					// carrinho ambulante da escola e o rastro do mercado saqueado, fora das células que a 3I usou ali
+					for (Interiores.Movel m : Interiores3D.daCalcada(rodovias, planta, p, mobiliado)) {
+						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+						}
+					}
 				} catch (RuntimeException e) {
 					// a conta dos veículos (dos Carros) que falha deixa o chunk sem os móveis que faltam; o mundo não cai
 					avisar(x0, z0, e);
@@ -233,7 +240,9 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		// gaveteiro, com o mesmo loot (a revisão da 4ª leva: o alto atravessava o que estava em cima)
 		Mobilia qual = g.mobilia().precisaDoDeCima() && !livreEmCima(level, new BlockPos.MutableBlockPos(), g.x(), g.y(), g.z()) ? Mobilia.GAVETEIRO
 				: g.mobilia();
-		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(qual).estado(g.rumo(), g.estado()), 2)) {
+		// a 3D (05/11/2026): o baú de brinquedos do loot, fechado, na cor pela posição (as variantes 0 a 3)
+		int variante = qual == Mobilia.BAU_DE_BRINQUEDOS ? (int) (LixoNasRuas.dado(g.x(), g.z(), 0x3D) * 4) : 0;
+		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(qual).estado(g.rumo(), g.estado(), variante), 2)) {
 			return false;
 		}
 		if (!conteudo.isEmpty() && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
@@ -462,6 +471,15 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		for (int[] f : AterrosSanitariosDoMundo.de(rodovias).frentesDeTrabalho(x0, z0, x0 + 15, z0 + 15)) {
 			for (int x = Math.max(x0, f[0]); x <= Math.min(x0 + 15, f[2]); x++) {
 				for (int z = Math.max(z0, f[1]); z <= Math.min(z0 + 15, f[3]); z++) {
+					// a 3D (05/11/2026): o carrinho de mão largado na frente de trabalho, só nas colunas que ficam sem o lixo (o lixo de antes não anda)
+					if (LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22 && Obra3D.carrinhoNoAterro(x, z)
+							&& cabe(level, pos, x, f[4], z, veiculosEm(rodovias, veiculos, x, z))) {
+						double c = LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE_QUAL);
+						level.setBlock(pos.set(x, f[4], z), BlocosDaDecoracao.bloco(Mobilia.CARRINHO_DE_MAO).estado((int) (c * 31) & 3,
+								c < 0.3 ? Mobilia.Estado.TOMBADO : Mobilia.Estado.GASTO, c < 0.6 ? 1 : 0), 2);
+						fez = true;
+						continue;
+					}
 					if (LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22 || !cabe(level, pos, x, f[4], z, veiculosEm(rodovias, veiculos, x, z))) {
 						continue;
 					}
@@ -507,8 +525,13 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
 			Map<Long, Set<Long>> veiculos, int x0, int z0) {
-		if (m.mobilia().naParede()) {
+		// a 3D (05/11/2026): o de parede caído no chão (o armário aéreo com os cacos) vai no chão, como os outros do chão
+		if (m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
 			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
+		}
+		// a 3D: o cordão das bandeirinhas no ar (de um apoio ao outro: a conta já conferiu os apoios no Volume); o embolado no chão vai no chão
+		if (m.mobilia() == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(m.variante())) {
+			return porNoAr(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		}
 		// a base 1 (a frente 2S, 30/10/2026): o pendurado no teto (o tombado dele é o caído no chão: vai como os outros)
 		if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
@@ -584,6 +607,26 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		// a parte 3 (a 1D, 18/10/2026): o de parede com a variante (a TV no suporte: com a TV ou só o suporte)
 		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
+		return true;
+	}
+
+	/**
+	 * O DO AR (a 3D, 05/11/2026: o cordão das bandeirinhas por cima da quadra): no y DELE, só onde ele tem ar e nenhum veículo; os apoios (o
+	 * alambrado, a parede) a conta já conferiu no Volume, e o cordão inteiro sai da mesma conta (cada pedaço no chunk dele).
+	 */
+	static boolean porNoAr(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos) {
+		pos.set(m.x(), m.y(), m.z());
+		if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), m.y(), m.z())) || !level.getBlockState(pos).isAir()) {
+			return false;
+		}
+		// o pendurado do cordão partido (o bloco de baixo) só debaixo do pedaço do alto dele, já posto (a mesma coluna: o mesmo chunk; a conta
+		// o põe depois do do alto): nunca o barbante solto no ar
+		if (m.mobilia() == Mobilia.BANDEIRINHAS && m.variante() == Praca3D.PENDURADO
+				&& !level.getBlockState(pos.set(m.x(), m.y() + 1, m.z())).is(BlocosDaDecoracao.bloco(Mobilia.BANDEIRINHAS))) {
+			return false;
+		}
+		pos.set(m.x(), m.y(), m.z());
+		level.setBlock(pos, BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
 		return true;
 	}
 

@@ -116,7 +116,14 @@ class PreviaDosInterioresTest {
 				{Mobilia.RELOGIO_DE_PONTO, 0xC4B896}, {Mobilia.EPIS_LARGADOS, 0xD6B028}, {Mobilia.SACO_DE_LIXO_RASGADO, 0x2A2A2C},
 				{Mobilia.CASCO_DE_GARRAFA, 0x5C3618}, {Mobilia.COPO_DESCARTAVEL, 0xE8E6E0}, {Mobilia.EMBALAGEM_DE_COMIDA, 0xAA8860},
 				{Mobilia.SACOLA_ENGANCHADA, 0xDEDCD2}, {Mobilia.LIXO_ACUMULADO, 0x8C7A60}, {Mobilia.GUARDA_CHUVA, 0x222226},
-				{Mobilia.OBJETO_PERDIDO, 0x325AAA}, {Mobilia.GUARDA_SOL, 0xB02C28}, {Mobilia.FOLHA_PRESA, 0xCECCC4}};
+				{Mobilia.OBJETO_PERDIDO, 0x325AAA}, {Mobilia.GUARDA_SOL, 0xB02C28}, {Mobilia.FOLHA_PRESA, 0xCECCC4},
+				// a onda 3 (a frente 3D, 05/11/2026): o comércio, a casa, a obra, a praça e a escola
+				{Mobilia.BALCAO_REFRIGERADO, 0xD6D6D0}, {Mobilia.FORNO_DE_PADARIA, 0x38383A}, {Mobilia.MANEQUIM_DESMONTADO, 0xCEC8BE},
+				{Mobilia.CEDULAS_ESPALHADAS, 0x609668}, {Mobilia.ARMARIO_AEREO, 0xD6CCB2}, {Mobilia.CADEIRA_DE_FIO, 0xBE322C},
+				{Mobilia.REDE_DE_DORMIR, 0xE2D6B4}, {Mobilia.CHURRASQUEIRA, 0x9E523A}, {Mobilia.BAU_DE_BRINQUEDOS, 0x3C64B0},
+				{Mobilia.BRINQUEDOS_NO_CHAO, 0xC4342E}, {Mobilia.MESINHA_INFANTIL, 0xA62C28}, {Mobilia.BETONEIRA, 0xD67428},
+				{Mobilia.CARRINHO_DE_MAO, 0x9AA0A2}, {Mobilia.MATERIAL_DE_OBRA, 0x928E86}, {Mobilia.BANDEIRINHAS, 0xE4C43C},
+				{Mobilia.LENHA_EMPILHADA, 0x5C442E}, {Mobilia.CARRINHO_AMBULANTE, 0xB42E2A}, {Mobilia.ESTANTE_DE_PARTITURA, 0x3E3E40}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}

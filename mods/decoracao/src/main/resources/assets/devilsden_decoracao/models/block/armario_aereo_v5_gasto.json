@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_aereo_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_formica_bege_gasto",
+    "d33_formica_bege": "devilsden_decoracao:block/d33_formica_bege_gasto",
+    "d33_dentro_do_armario": "devilsden_decoracao:block/d33_dentro_do_armario_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}
