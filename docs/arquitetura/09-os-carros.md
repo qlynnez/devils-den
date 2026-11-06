@@ -1639,6 +1639,37 @@ dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da
 altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
 na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
 
+### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
+As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,
+o farol de busca, a porta aberta com o microfone pendurado pelo fio na fresta e o colete (a torta, a partida, o giroflex torto e o
+pendurado), o caminhão de bombeiro com uma, três e todas as persianas abertas (cheio e vazio), o auto-resgate aberto, o auto-tanque, a
+picape de comando, o auto-escada recolhido, erguido, até a janela e torto (o erguido e o da janela de longe, inteiros no quadro), o CCI com
+o canhão do teto de lado e o dos pneus no aro, o caminhão-tanque militar com a mangueira puxada, os dois shelters e o apeado nos macacos, o
+reboque com a torre de luz em pé e com a cozinha, a perfuratriz torta e deitada, o pipa, e os 15 da 2ª vitrine: os helicópteros amarrado, de
+resgate e escorado, a pá do rotor inteira, partida e nos cavaletes, o jipe e o caminhão militar carregados (três cada), a carreta de
+contêiner fechado, aberto e com o pallet, e as caixas de isopor e os calços no chão; NO MUNDO, nos pontos que o jogo achou: a viatura com a
+antena e com a antena torta na frente da delegacia (e a do microfone, o fio na fresta da porta aberta), a picape de comando e o auto-tanque
+na frente do quartel, a bicicleta infantil na frente da escola e tombada na calçada da vila, o blindado com a rampa baixada e o shelter
+ambulância na base perto, o shelter das comunicações no pátio, o jipe com a pá e a picareta e o reboque engatado nele (a 13,9 km), o
+helicóptero amarrado no heliponto (a 25,7 km), a perfuratriz em pé na bancada e o pipa na mina. As persianas no mundo não saíram: o caminhão
+fica na baia, entre as paredes (de lado, a câmera fica dentro delas; de frente e por trás, não se veem).
+
+O que as rodadas ensinaram:
+- ⚑ o ponto do teste não é o do jogo no que depende do chão (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]], que já
+  dizia isso: o roteiro devia ter ido aos pontos do jogo desde o começo): o `perto` a partir do ponto do teste não achou o jipe carregado,
+  os helicópteros, a pá nem o reboque engatado a até 12.000 blocos, nem a picape de comando a 3.000; a passada do `/dd veiculos4c onde` achou
+  no jogo a picape a 11.206 (no teste, 4.676), o jipe carregado a 13.858 e o helicóptero amarrado a 25.712 (no teste, ~4.400), a viatura
+  com a antena a 4.474 (no teste, 8.242); a cidade longe e a mina batem (o auto-tanque a 9.863 nos dois; o blindado e o shelter da base perto
+  a ~700 nos dois). As frequências da conta (o Frente4CTest) são por lugar; quantos lugares há perto é do chão do jogo;
+- a busca longa roda na linha do servidor e segura o jogo: a do helicóptero amarrado levou 877 s e o jogo ficou aberto 10 min depois do
+  TEMPO ESGOTADO, até ela acabar;
+- o build inteiro na mesma pasta durante a rodada (a trava apagada à mão com a rodada viva, o build enfileirado entrou) dividiu a máquina:
+  o jogo levou 5,5 min para abrir e o mundo 7 min para nascer;
+- as mochilas debaixo da lona fechada do caminhão quase não se veem (só pela boca de trás, no escuro): a foto delas é a do caminhão com a
+  lona enrolada;
+- a vitrine cresce no FIM (os itens de antes não andam: as fotos de antes continuam valendo), e o miúdo (o bloco) entra nela pelo
+  `Miudos2C.estado`, no chão do lado da câmera.
+
 ### No jogo (a frente 3C: os roteiros d3-3c a d3-3c_d, os mundos teste_d3_3c a _d, a semente 20261003, 31/10/2026)
 As fotos (`d3c3_*`, `d3c3b_*`, `d3c3c_*` e `d3c3d_*`; os lugares e as rodadas em [[05-ferramentas-de-teste]]): na mina, a escavadeira cavando
 ao lado da pilha, a escavadeira carregando o fora de estrada (a lança sobre a caçamba dele), a pá no chão e a pá enfiada na pilha, o fora de
