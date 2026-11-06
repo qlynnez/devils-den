@@ -121,6 +121,52 @@ def galoes(m):
         m.cubo(f"galao_alca_{ld}", (x0 + 1, 18, Z_TRAS + 1.5), (x0 + 4, 19, Z_TRAS + 2.5), "aco_escuro", grupo=g)
 
 
+def carregado(m):
+    """O JIPE CARREGADO (a decoração parte 3, a onda 4, a frente 4C, 05/11/2026; a lista §3.3, `viaturas_carregadas`, MI 39): a chance 0 (o
+    lugar liga, NaBase4C; os nomes depois dos de antes):
+    - a ANTENA DE CHICOTE ("transmissao_antena"): a base no para-choque de trás, o tubo de 1 px dobrado em arco para a frente, a ponta presa no
+      gancho do capô (nada solto no ar);
+    - as FERRAMENTAS DE SAPA ("sapa_ferramentas"): a pá e a picareta presas na lateral esquerda pelas duas presilhas (o cabo de madeira);
+    - o JIPE AMBULÂNCIA ("socorro_macas": o suporte de tubo atrás com as 2 macas de lona atravessadas, sem o santo-antônio; "socorro_cruz": o
+      quadrado branco com a cruz vermelha nos lados da caçamba e no capô)."""
+    madeira = "cor:8A6A44"
+    g = "extra_transmissao_antena"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("antena_base", (10, 7, Z_TRAS + 2), (12, 9, Z_TRAS + 4), "aco_escuro", grupo=g)
+    m.cubo("antena_pe", (10.5, 9, Z_TRAS + 2.5), (11.5, 30, Z_TRAS + 3.5), "aco_escuro", grupo=g)
+    # o arco: o tubo deitado por cima da caçamba até a frente, descendo até o gancho do capô
+    m.cubo("antena_arco", (10.5, 30, -24), (11.5, 31, Z_TRAS + 3.5), "aco_escuro", grupo=g)
+    m.cubo("antena_desce", (10.5, Y_CAPO + 1, -24), (11.5, 30, -23), "aco_escuro", grupo=g)
+    m.cubo("antena_gancho", (10, Y_CAPO, -25), (12, Y_CAPO + 1, -22), "aco_escuro", grupo=g)
+    g = "extra_sapa_ferramentas"
+    m.grupo(g, (0, 0, 0))
+    x0 = -MEIO - 1.5
+    # entre as rodas, na frente do para-lama de trás (a aba amassada não encosta nelas); a pá e a picareta sem dividir plano
+    m.cubo("sapa_pa_cabo", (x0, 11, -9), (x0 + 1, 12, 2), madeira, grupo=g)
+    m.cubo("sapa_pa_lamina", (x0, 9.5, 2), (x0 + 1, 13.5, 6.5), "aco", grupo=g)
+    m.cubo("sapa_picareta_cabo", (x0, 14, -8), (x0 + 1, 15, 9), madeira, grupo=g)
+    m.cubo("sapa_picareta_cabeca", (x0, 12, 9), (x0 + 1, 17, 10), "aco", grupo=g)
+    for k, z in enumerate((-6, 7)):
+        m.cubo(f"sapa_presilha_{k}", (-MEIO - 0.5, 10.5, z), (-MEIO, 15.5, z + 1), "aco_escuro", grupo=g)
+        m.cubo(f"sapa_presilha_fora_{k}", (x0 - 0.5, 10.5, z), (x0, 15.5, z + 1), "aco_escuro", grupo=g)
+    g = "extra_socorro_macas"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0 in (("e", -MEIO + 1), ("d", MEIO - 2)):
+        m.cubo(f"macas_pe_{ld}", (x0, Y_LADO, 4), (x0 + 1, 27, 5), "aco_escuro", grupo=g)
+        m.cubo(f"macas_pe_t_{ld}", (x0, Y_LADO, Z_TRAS - 2), (x0 + 1, 27, Z_TRAS - 1), "aco_escuro", grupo=g)
+        m.cubo(f"macas_trav_{ld}", (x0, 26, 5), (x0 + 1, 27, Z_TRAS - 2), "aco_escuro", grupo=g)
+    for k, (z0, y) in enumerate(((7, 27), (17, 27))):
+        m.cubo(f"maca_{k}", (-MEIO - 2, y, z0), (MEIO + 2, y + 1, z0 + 7), "cor:4E5A3C", grupo=g)
+        for j, x in enumerate((-MEIO - 2, MEIO + 1)):
+            m.cubo(f"maca_cabo_{k}{j}", (x, y + 1, z0), (x + 1, y + 2, z0 + 7), "aco", grupo=g)
+    g = "extra_socorro_cruz"
+    m.grupo(g, (0, 0, 0))
+    cruz = "cor:E2E0D8+cruz:B02A22:5"
+    m.cubo("cruz_e", (-MEIO - 0.3, 9, 6), (-MEIO - 0.3, 16, 13), "nada", faces={"o": cruz}, grupo=g)
+    m.cubo("cruz_d", (MEIO + 0.3, 9, 6), (MEIO + 0.3, 16, 13), "nada", faces={"l": cruz}, grupo=g)
+    m.cubo("cruz_capo", (-4, Y_CAPO + 0.3, -29), (4, Y_CAPO + 0.3, -21), "nada", faces={"c": cruz}, grupo=g)
+
+
 def numeros(m):
     """Os três números pintados (um de cada vez): nos lados da caçamba, no para-choque, no capô."""
     g = "extra_numero_a"
@@ -204,6 +250,7 @@ def modelo():
     capota(m)
     galoes(m)
     numeros(m)
+    carregado(m)
     m.grupo("porta_malas", (0, 0, 0))
     gc.rodas_eixos(m, X_RODA, list(EIXOS), raio=RAIO, largura=5)
     # a caixa de roda da frente fica abaixo do para-lama (as faces de trás dividiam o plano z -15) e do alto do pneu

@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#caixa_de_isopor"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3,
+            9,
+            13,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3,
+            9,
+            13,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            4,
+            9,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            4,
+            9,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        7,
+        4.5
+      ],
+      "to": [
+        12.5,
+        8,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3.5,
+            8,
+            12.5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            4.5,
+            8,
+            11.5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            4.5,
+            8,
+            11.5,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3.5,
+            4.5,
+            12.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#caixa_de_isopor",
+          "uv": [
+            3.5,
+            4.5,
+            12.5,
+            11.5
+          ]
+        }
+      }
+    }
+  ]
+}

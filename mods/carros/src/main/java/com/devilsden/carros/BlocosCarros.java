@@ -67,6 +67,20 @@ public final class BlocosCarros {
 			new BlocoMiudo(macio(), Block.box(4, 0, 6, 12, 3, 10), Block.box(5, 0, 6, 8, 8, 10), Block.box(4, 0, 2, 13, 1.5, 10)));
 	public static final BlocoMiudo PECA_DE_BICICLETA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("peca_de_bicicleta"),
 			new BlocoMiudo(metal(), Block.box(1, 0, 1, 15, 1, 15), Block.box(1, 0, 1, 15, 4, 15), Block.box(5, 0, 5, 11, 2, 15)));
+	/**
+	 * OS MIÚDOS DA FRENTE 4C (a decoração parte 3, a onda 4, 05/11/2026; lab/gera_miudos_4c.py; Miudos2C.Coisa): a CAIXA DE ISOPOR (AE 27, o
+	 * desenho compartilhado que a decoração empresta: fechada com a fita, aberta, quebrada com os farelos), o CALÇO DE RODA (AE 29: o par amarrado,
+	 * o par solto, um só), o ROLO DE MANGUEIRA e o CILINDRO DE AR que caíram da persiana do bombeiro (EM 37). A forma de 0 a 2 e a cor de 0 a 3
+	 * (a FACING); sem item, como a mala.
+	 */
+	public static final BlocoMiudo CAIXA_DE_ISOPOR = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("caixa_de_isopor"),
+			new BlocoMiudo(macio(), Block.box(3, 0, 4, 13, 8, 12), Block.box(3, 0, 3, 15, 7, 13), Block.box(2, 0, 2, 14, 4, 14.5)));
+	public static final BlocoMiudo CALCO_DE_RODA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("calco_de_roda"),
+			new BlocoMiudo(macio(), Block.box(2, 0, 5.5, 14, 3, 10.5), Block.box(1, 0, 1, 14, 3, 14), Block.box(6.5, 0, 5.5, 9.5, 3, 10.5)));
+	public static final BlocoMiudo ROLO_DE_MANGUEIRA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("rolo_de_mangueira"),
+			new BlocoMiudo(macio(), Block.box(3, 0, 3, 14.5, 2.5, 13), Block.box(6.5, 0, 3, 9.5, 10, 14.5), Block.box(2, 0, 3, 15.5, 2.5, 15)));
+	public static final BlocoMiudo CILINDRO_DE_AR = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("cilindro_de_ar"),
+			new BlocoMiudo(metal(), Block.box(3, 0, 6, 15, 3.5, 9.5), Block.box(6, 0, 6, 9.5, 13, 9.5), Block.box(3, 0, 6, 15, 3.5, 14.5)));
 
 	private BlocosCarros() {
 	}

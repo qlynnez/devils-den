@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_carros:block/caixa_de_isopor_quebrada",
+  "textures": {
+    "caixa_de_isopor": "devilsden_carros:block/caixa_de_isopor_cinza",
+    "corda": "devilsden_carros:block/m4c_corda",
+    "engate": "devilsden_carros:block/m4c_engate",
+    "metal": "devilsden_carros:block/m4c_metal",
+    "mascara": "devilsden_carros:block/m4c_mascara",
+    "fundo": "devilsden_carros:block/m4c_fundo_isopor"
+  }
+}

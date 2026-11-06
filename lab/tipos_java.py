@@ -107,6 +107,10 @@ def ficha(nome):
     base = [c for c in base if extra_de(m, c) is None and not fora_da_caixa(m, c, meta)]
     largura = round(max(c["ate"][0] for c in base) - min(c["de"][0] for c in base), 3)
     comprimento = round(max(c["ate"][2] for c in base) - min(c["de"][2] for c in base), 3)
+    # a Ficha do jogo é de px inteiros: o decalque a 0,3 px da lataria (a chama, a faixa da frota da 4C) ou a ponta de meio px sobe ao inteiro de
+    # cima (a frente 4C, 05/11/2026; os de antes já eram inteiros e não mudam)
+    largura = math.ceil(largura - 1e-6) if abs(largura - round(largura)) > 1e-6 else round(largura)
+    comprimento = math.ceil(comprimento - 1e-6) if abs(comprimento - round(comprimento)) > 1e-6 else round(comprimento)
     # o perfil da base: o do META (medido pelo agente com os grupos girados, que esta conta não gira) ou, sem ele,
     # o tirado do modelo
     p = [list(t) for t in meta["perfil"]] if "perfil" in meta else perfil(base)
@@ -125,7 +129,10 @@ def ficha(nome):
         baixo = min(c["de"][1] for c in cs)
         # sobe acima do perfil ali?
         ali = max([t[2] for t in p if t[0] < ate and t[1] > de] or [0])
-        if n in meta.get("perfilExtras", {}):
+        if n in meta.get("semPerfil", ()):
+            # o acessório só de desenho (a frente 4C: o cesto da escada, que sobe com ela): o bit fica, a colisão não
+            pass
+        elif n in meta.get("perfilExtras", {}):
             # o que o agente mediu (o defletor girado, a carga)
             de, ate, alto = meta["perfilExtras"][n]
             entradas.append([de, ate, alto, bit])
@@ -188,6 +195,9 @@ def java(f):
         linhas.append(f".extras(new String[] {{{nomes}}}, new double[] {{{chances}}}{teto})")
     if "secao" in meta:
         linhas.append(".secao(new double[][] {" + ", ".join(f"{{{x:g}, {y:g}}}" for x, y in meta["secao"]) + "})")
+    if meta.get("desenho"):
+        # a exceção do raio (a base 9, a frente 3C; a escada erguida do auto-escada da 4C): até onde vai a parte só de desenho (px)
+        linhas.append(f".desenho({meta['desenho']})")
     per = ", ".join(f"{{{a}, {b}, {c}}}" for a, b, c in f["perfil"])
     ent = "".join(f", {{{a}, {b}, {c}, {d}}}" for a, b, c, d in f["entradas"])
     linhas.append(f".perfil(new int[][] {{{per}{ent}}})),")

@@ -115,8 +115,8 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 	 * <li>as três JUNTAS ("junta_lanca", "junta_braco", "junta_cacamba", cada uma filha da de antes), a TORRE ("torre": a perfuratriz da 4C,
 	 * de 0 a 90) e a CAÇAMBA BASCULADA ("basculante": a caçamba do fora de estrada, presa atrás): o positivo SOBE a ponta da frente (-z), como
 	 * a lança de hoje (no modelo, xRot = a do arquivo - o número);</li>
-	 * <li>AS PEÇAS QUE FALTAM ("falta_0" a "falta_3": a roda da pá, o pneu do fora de estrada, a caçamba da escavadeira): o bit k some com a
-	 * parte "falta_k" (como o truque solto).</li>
+	 * <li>AS PEÇAS QUE FALTAM ("falta_0" a "falta_7": a roda da pá, o pneu do fora de estrada, a caçamba da escavadeira; desde a frente 4C,
+	 * 05/11/2026, as 8 persianas do caminhão de bombeiro): o bit k some com a parte "falta_k" (como o truque solto).</li>
 	 * </ul>
 	 * O CORPO INTEIRO INCLINADO (o tombador da 4R, o caminhão de lixo na rampa) é a inclinação do próprio Carro (a Pegada e o assento seguem);
 	 * a EXCEÇÃO DO RAIO (a escada erguida do auto-escada, 4C) é o desenho da ficha (TipoDeCarro.desenho): a parte só de desenho pode passar dos
@@ -129,9 +129,13 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 	 * @param articulacao a junta do meio da pá carregadeira (graus, de -40 a 40)
 	 * @param torre a torre da perfuratriz (graus, de 0 a 90)
 	 * @param basculada a caçamba basculada (graus, de 0 a 60)
-	 * @param faltando as peças que faltam (o bit k: a parte "falta_k", de 0 a 3)
+	 * @param faltando as peças que faltam (o bit k: a parte "falta_k", de 0 a 7; o byte da ficha guarda as 8)
+	 * @param extensao a EXTENSÃO da escada (a frente 4C, 05/11/2026: o auto-escada, EM 36), em px, de 0 a EXTENSAO_MAXIMA: os lances "lance_1" a
+	 *        "lance_3" correm um dentro do outro, cada um um terço dela para a ponta da frente (-z, no espaço da junta da lança: no modelo, o z
+	 *        menos o terço; o z o modelo não troca); 0 nos de antes (a ficha de antes não tem a chave)
 	 */
-	public record Base9(float giroCasa, float lanca, float braco, float cacamba, float articulacao, float torre, float basculada, int faltando) {
+	public record Base9(float giroCasa, float lanca, float braco, float cacamba, float articulacao, float torre, float basculada, int faltando,
+			float extensao) {
 		/** Nada da base 9 (os veículos de antes). */
 		public static final Base9 NADA = new Base9(0, 0, 0, 0, 0, 0, 0, 0);
 		public static final float LANCA_MINIMA = -60;
@@ -141,6 +145,13 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 		public static final float ARTICULACAO_MAXIMA = 40;
 		public static final float TORRE_MAXIMA = 90;
 		public static final float BASCULADA_MAXIMA = 60;
+		/** A extensão maior da escada (px: os três lances, 22,5 m a mais; a frente 4C). */
+		public static final float EXTENSAO_MAXIMA = 360;
+
+		/** A base 9 sem a extensão (as máquinas da 3C e todos os de antes). */
+		public Base9(float giroCasa, float lanca, float braco, float cacamba, float articulacao, float torre, float basculada, int faltando) {
+			this(giroCasa, lanca, braco, cacamba, articulacao, torre, basculada, faltando, 0);
+		}
 
 		public Base9 {
 			giroCasa = Float.isNaN(giroCasa) ? 0 : (float) (((giroCasa % 360) + 540) % 360 - 180);
@@ -150,8 +161,14 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 			articulacao = limitar(articulacao, -ARTICULACAO_MAXIMA, ARTICULACAO_MAXIMA);
 			torre = limitar(torre, 0, TORRE_MAXIMA);
 			basculada = limitar(basculada, 0, BASCULADA_MAXIMA);
-			faltando &= 0xF;
+			// ⛑ 05/11/2026 (a frente 4C): de 4 para 8 peças (as persianas do bombeiro); o byte da ficha (CarroBlockEntity) volta negativo
+			// acima de 127, e a máscara o desfaz
+			faltando &= 0xFF;
+			extensao = limitar(extensao, 0, EXTENSAO_MAXIMA);
 		}
+
+		/** As peças que faltam no máximo (os grupos "falta_0" a "falta_7"). */
+		public static final int FALTAS = 8;
 
 		/** A parte "falta_k" falta? */
 		public boolean falta(int k) {

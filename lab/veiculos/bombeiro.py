@@ -17,16 +17,17 @@ Medidas: 128 x 40 x 44 px sem os acessórios (8,0 x 2,5 x 2,75 m); com eles, 46 
 quartel, de 3 de pé-direito). Rodas de raio 8, a de trás dupla. Sem as rodas, o caminhão desce 5 px e
 apoia nos eixos (y 5), como o para-choque.
 
-A CHAMA (o material "chama", que o gerador ainda não tem) é desenhada aqui (_chama) e registrada no
-MATERIAIS_FIXOS do gerador que estiver rodando quando modelo() é chamado: ver as notas do META.
+A CHAMA (o material "chama") é do gerador desde 05/11/2026 (a frente 4C): gera_carros.MATERIAIS_FIXOS, _chama.
+
+As PERSIANAS ABERTAS (a frente 4C, 05/11/2026; EM 37): cada persiana fechada é a peça "falta_k" da base 9, com o compartimento por dentro
+e a carga no acessório "persianas_carga" (lab/veiculos/_persianas.py).
 """
 import os
 import sys
 
-import numpy as np
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import gera_carros as gc  # noqa: E402
+import _persianas  # noqa: E402
 
 MEIO = 20           # a metade da largura (px)
 L = 64              # a metade do comprimento
@@ -47,7 +48,7 @@ META = {
     "massa": 12.0,          # o auto bomba tanque com a água (~13 t) contra o hatch (~1,1 t)
     "amassa": True,
     "fundoSemRodas": 5,
-    "extras": {"escada": 0.75, "giroflex": 0.80, "canhao": 0.40},
+    "extras": {"escada": 0.75, "giroflex": 0.80, "canhao": 0.40, "persianas_carga": 0.0},
     "cores": [["A0342A", 70], ["8E2E28", 20], ["B8B848", 10]],
     "cores2": [["D8D6CE", 75], ["C8A640", 25]],
     "notas": (
@@ -59,55 +60,16 @@ META = {
         "roda do gerador sobem para y 8, o fundo da saia). A porta_malas é a persiana de trás, pivô "
         "(0, 40, 64), xRot +1,4 (levanta). Extras: extra_escada (75%: a escada no teto, z -44..50, até y 46, com o "
         "suporte), extra_giroflex (80%: a barra na cabine, z -61..-57, e as luzes das quinas de trás, até y 46), "
-        "extra_canhao (40%: o canhão d'água atrás, até y 46). A CHAMA das portas é o material 'chama' desenhado em "
-        "bombeiro.py (_chama, as cores do letreiro dos bombeiros D8782E/E8C04A/F0E0A0) e registrado em "
-        "gera_carros.MATERIAIS_FIXOS quando modelo() roda (o gerador não tem decalque de chama): ao levar para o "
-        "gerador, mover _chama para MATERIAIS_FIXOS e apagar o registro daqui. As portas da frente estão 0,2 px para "
+        "extra_canhao (40%: o canhão d'água atrás, até y 46). A CHAMA das portas é o material 'chama' do gerador "
+        "(gera_carros._chama, as cores do letreiro dos bombeiros D8782E/E8C04A/F0E0A0; desde 05/11/2026, a frente 4C). "
+        "As persianas dos lados: os grupos falta_0 a falta_7 (a base 9) e o extra_persianas_carga. As portas da frente estão 0,2 px para "
         "dentro (o adesivo da chama fica rente à lataria; a largura não passa de 40). As zonas: zF -61, zR 44, yc 17, "
         "ycT = ycL = yT = 40."
     ),
 }
 
-# a chama 8 x 8 (o desenho da especificação, das cores do letreiro dos bombeiros): # laranja, o amarelo,
-# Y o miolo claro, . vazio
-CHAMA = (
-    "....#...",
-    "...##...",
-    "...###..",
-    "..####.#",
-    ".##oo###",
-    ".#oooo##",
-    ".#oYYo#.",
-    "..####..",
-)
-CORES_CHAMA = {"#": (216, 120, 46), "o": (232, 192, 74), "Y": (240, 224, 160)}
-
-
-def _chama(det, reg, rng, face):
-    """O material 'chama': o desenho 8 x 8 esticado na face (o pixel mais perto), transparente fora dele."""
-    u0, v0, u1, v1 = reg
-    h, w = v1 - v0, u1 - u0
-    if face not in ("l", "o") or h <= 0 or w <= 0:
-        return
-    for y in range(h):
-        linha = CHAMA[min(7, y * 8 // h)]
-        for x in range(w):
-            # na face do lado direito (+X, "l") o desenho sai espelhado, para a chama lamber para a frente nos dois
-            col = x * 8 // w if face == "o" else 7 - x * 8 // w
-            ch = linha[min(7, col)]
-            if ch in CORES_CHAMA:
-                cor = np.clip(np.array(CORES_CHAMA[ch], float) + (rng.random(3) - 0.5) * 12, 0, 255)
-                det[v0 + y, u0 + x, :3] = cor.astype(np.uint8)
-                det[v0 + y, u0 + x, 3] = 255
-
-
-def _registrar_chama():
-    """Põe a 'chama' no MATERIAIS_FIXOS do gerador que está rodando (o gera_carros importado e, se ele roda como
-    programa, o __main__): o gerador ainda não tem esse material."""
-    for nome in ("gera_carros", "__main__"):
-        fixos = getattr(sys.modules.get(nome), "MATERIAIS_FIXOS", None)
-        if isinstance(fixos, dict):
-            fixos.setdefault("chama", _chama)
+# A CHAMA (o material "chama") mora no gerador desde 05/11/2026 (a frente 4C: "a chama do lab/veiculos/bombeiro.py vai para o gerador";
+# gera_carros.MATERIAIS_FIXOS, _chama: o mesmo desenho e o mesmo sorteio, o bombeiro sai igual), para a frota dos bombeiros inteira.
 
 
 def parede(m, nome, z0, z1, y0, y1, material="pintura", zona=True, grupo="carro", recuo=0.0, passo=16):
@@ -121,7 +83,6 @@ def parede(m, nome, z0, z1, y0, y1, material="pintura", zona=True, grupo="carro"
 
 
 def modelo():
-    _registrar_chama()
     m = gc.Modelo("bombeiro", lado=512)
     m.abertura = META["abertura"]
     meio = MEIO
@@ -177,10 +138,13 @@ def modelo():
     parede(m, "faixa", -28, 44, 17, 20, "pintura2")
     parede(m, "faixa_tras", 44, L, 17, 20, "pintura2", zona="traseira")
     montantes = (-28, -5, 24, 43, 63)
-    for i in range(len(montantes) - 1):
-        a, b = montantes[i] + 1, montantes[i + 1]
-        zona = "traseira" if a >= 44 else True
-        parede(m, f"persiana_{i}", a, b, 20, 40, "persiana", zona=zona)
+    # ⛑ 05/11/2026 (a frente 4C, as persianas abertas, EM 37): cada persiana fechada é a peça "falta_k" da base 9 (0 a 3 as da esquerda, 4
+    # a 7 as da direita, da frente para trás: aberta é a escondida), com o compartimento por dentro (o fundo, o piso, o teto, as divisórias,
+    # a prateleira e a caixa do rolo) e a carga no acessório "persianas_carga" (lab/veiculos/_persianas.py); o compartimento de trás acaba
+    # no painel da bomba (z 52). Os de antes saem com a base 9 vazia: todas fechadas, como eram
+    trechos = [(montantes[i] + 1, montantes[i + 1]) for i in range(len(montantes) - 1)]
+    trechos[-1] = (trechos[-1][0], trechos[-1][1], 52)
+    _persianas.compartimentos(m, meio, 20, 40, trechos, lambda z0: "traseira" if z0 >= 44 else True, carga="persianas_carga")
     for z in montantes:
         parede(m, f"montante_{z}", z, z + 1, 20, 40, zona="traseira" if z >= 44 else True)
     parede(m, "borda", -28, L, 40, 44, zona="teto")

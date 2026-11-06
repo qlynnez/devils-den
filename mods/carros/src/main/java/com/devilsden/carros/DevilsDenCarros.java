@@ -64,6 +64,8 @@ public class DevilsDenCarros implements ModInitializer {
 		QuedasNaMetropole.esquecer();
 		// a decoração parte 3, a frente 2C (30/10/2026)
 		esquecerA2C();
+		// a frente 4C (05/11/2026)
+		Veiculos4C.esquecer();
 	}
 
 	/** Esquece o que a frente 2C guarda (os mundos novos; os testes da regra de antes). */

@@ -1,0 +1,78 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, parte d: a PASSADA DAS BUSCAS no jogo (a cidade e a calçada), num mundo NOVO (teste_d3_4c_d), a semente 20261003. A 2ª rodada
+# mostrou que o ponto do Veiculos4CNasBuscasTest nem sempre é o do jogo (o que depende do chão: o carro da frente da delegacia, os veículos da
+# base): o /dd veiculos4c onde faz a busca inteira a partir da metrópole das rodadas e só REGISTRA o ponto (a câmera não sai do lugar); as
+# fotos vão a esses pontos depois. As buscas mais caras por último.
+mundo teste_d3_4c_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 6
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos4c onde bicicleta_infantil_na_escola
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde bicicleta_infantil
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde bicicleta_infantil_tombada
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde picape_de_comando
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_antena
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_antena_torta
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_farol
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_microfone
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_tanque
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde persianas
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde persianas_todas
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde persianas_caidas
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_colete
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_giroflex_pendurado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_resgate
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_resgate_aberto
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_antena_partida
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_giroflex_torto
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_escada
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_escada_torta
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_resgate_no_resgate
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde auto_escada_erguida
+sincronizar 6000
+esperar 20

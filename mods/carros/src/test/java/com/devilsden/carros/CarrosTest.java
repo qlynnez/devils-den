@@ -380,6 +380,20 @@ class CarrosTest {
 		}
 	}
 
+	/** A "casa" da base 9 e tudo o que está nela (a parte só de desenho do tipo com a exceção do raio), nos 'girados'. */
+	private static void soDesenho(JsonObject g, boolean dentro, Set<String> girados) {
+		String nome = g.get("name").getAsString();
+		boolean d = dentro || nome.equals("casa");
+		if (d) {
+			girados.add(nome);
+		}
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonObject()) {
+				soDesenho(f.getAsJsonObject(), d, girados);
+			}
+		}
+	}
+
 	private static JsonObject modelo(TipoDeCarro tipo) throws IOException {
 		return JsonParser.parseString(Files.readString(MODELOS.resolve(tipo.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
 	}
@@ -407,6 +421,12 @@ class CarrosTest {
 			Set<String> girados = new HashSet<>();
 			Set<String> acessorios = new HashSet<>();
 			gruposEspeciais(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), false, false, girados, acessorios);
+			// ⛑ 05/11/2026 (a frente 4C): a parte SÓ DE DESENHO da base 9 (a exceção do raio: TipoDeCarro.desenho; o META "foraDaCaixa" do lab), a
+			// "casa" e o que vem nela (a escada do auto-escada, a torre da perfuratriz, o canhão do CCI), fica de fora da medida como a girada: no
+			// arquivo ela está na pose de repouso, mas a colisão não a conta (a ficha, tipos_java)
+			if (tipo.desenho > 0) {
+				soDesenho(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), false, girados);
+			}
 			float minX = Float.MAX_VALUE;
 			float maxX = -Float.MAX_VALUE;
 			float minZ = Float.MAX_VALUE;

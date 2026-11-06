@@ -1,0 +1,611 @@
+# A FRENTE 4C (05/11/2026, a decoração parte 3, a onda 4, o Carros: a viatura com os acessórios, as persianas abertas, a frota dos bombeiros e o
+# auto-escada, as viaturas carregadas e o helicóptero amarrado e de resgate, a pá do rotor, o caminhão-tanque militar, o do shelter e a caixa
+# apeada, o reboque de um eixo, a carreta de contêiner, o CCI do aeroporto, os calços e a caixa de isopor, a perfuratriz e o pipa da mina, a
+# bicicleta infantil, na calçada da vila e na frente da escola): a 1ª rodada, num mundo NOVO (teste_d3_4c), a semente 20261003. Cada coisa: a
+# câmera vai ao ponto que o Veiculos4CNasBuscasTest achou (a partir da metrópole das rodadas, -2720, -4573; o /dd ir) e a busca do jogo parte de
+# lá (o que depende do chão cai um pouco em outro lugar: a busca acha o de verdade); primeiro a câmera alta em cima (os chunks se desenham),
+# depois a de 3/4 (os veículos a 5 a 12 blocos, de lado as poses, os miúdos a 2 a 3). Na chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt com
+# renderClouds:"false".
+mundo teste_d3_4c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -2000 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 0 diagonal 6 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_antena_farol_microfone_colete
+comando dd veiculos4c vitrine ver 1 diagonal 6 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_torta_farol_lado_giroflex_torto
+comando dd veiculos4c vitrine ver 2 outro_lado 6 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_partida_giroflex_pendurado
+comando dd veiculos4c vitrine ver 3 lado 10 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_bombeiro_uma_persiana
+comando dd veiculos4c vitrine ver 4 lado 10 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_bombeiro_tres_persianas
+comando dd veiculos4c vitrine ver 5 diagonal 11 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_bombeiro_todas_vazio
+comando dd veiculos4c vitrine ver 6 outro_lado 10 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_resgate_aberto
+comando dd veiculos4c vitrine ver 7 diagonal 11 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_tanque
+comando dd veiculos4c vitrine ver 8 diagonal 7 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_picape_de_comando
+comando dd veiculos4c vitrine ver 9 diagonal 13 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_recolhida
+comando dd veiculos4c vitrine ver 10 lado 26 12
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_erguida
+comando dd veiculos4c vitrine ver 11 diagonal 30 14
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_janela
+comando dd veiculos4c vitrine ver 12 lado 24 10
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_torta
+comando dd veiculos4c vitrine ver 13 diagonal 13 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_cci_canhao_de_lado
+comando dd veiculos4c vitrine ver 14 diagonal 13 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_cci_pneus_no_aro
+comando dd veiculos4c vitrine ver 15 diagonal_tras 13 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_tanque_militar
+comando dd veiculos4c vitrine ver 16 diagonal 11 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_shelter_comunicacoes
+comando dd veiculos4c vitrine ver 17 diagonal_tras 10 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_shelter_ambulancia
+comando dd veiculos4c vitrine ver 18 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_shelter_apeado
+comando dd veiculos4c vitrine ver 19 diagonal 14 7
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_reboque_torre_de_luz
+comando dd veiculos4c vitrine ver 20 diagonal 6 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_reboque_cozinha
+comando dd veiculos4c vitrine ver 21 diagonal 16 7
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_perfuratriz_torta
+comando dd veiculos4c vitrine ver 22 diagonal 13 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_perfuratriz_deitada
+comando dd veiculos4c vitrine ver 23 diagonal 11 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_pipa
+# ------------------------------------------------------------------------------------------ a cidade: a viatura
+# viatura_antena: a 8242 blocos da metrópole das rodadas, em (-7842, -11030)
+comando dd ir -7842 -11030 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_antena 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena
+# viatura_antena_torta: a 8896 blocos da metrópole das rodadas, em (-7876, 2676)
+comando dd ir -7876 2676 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_antena_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena_torta 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena_torta
+# viatura_antena_partida: a 18756 blocos da metrópole das rodadas, em (12612, -15375)
+comando dd ir 12612 -15375 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_antena_partida 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena_partida 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena_partida
+# viatura_farol: a 8896 blocos da metrópole das rodadas, em (-7876, 2676)
+comando dd ir -7876 2676 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_farol 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_farol 0 frente 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_farol
+# viatura_giroflex_torto: a 21610 blocos da metrópole das rodadas, em (-19685, 8812)
+comando dd ir -19685 8812 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_torto 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_torto 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d4c_viatura_giroflex_torto
+# viatura_giroflex_pendurado: a 17439 blocos da metrópole das rodadas, em (14046, -9371)
+comando dd ir 14046 -9371 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_pendurado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_pendurado 0 outro_lado 5 1
+sincronizar 3000
+esperar 120
+foto d4c_viatura_giroflex_pendurado
+# viatura_microfone: a 8242 blocos da metrópole das rodadas, em (-7842, -11030)
+comando dd ir -7842 -11030 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_microfone 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_microfone 0 lado 4 1
+sincronizar 3000
+esperar 120
+foto d4c_viatura_microfone
+# viatura_colete: a 16689 blocos da metrópole das rodadas, em (-4908, -21118)
+comando dd ir -4908 -21118 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir viatura_colete 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_colete 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d4c_viatura_colete
+# ------------------------------------------------------------------------------------------ os bombeiros
+# persianas: a 10683 blocos da metrópole das rodadas, em (-13371, -5400)
+comando dd ir -13371 -5400 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir persianas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas
+# persianas_todas: a 11922 blocos da metrópole das rodadas, em (3762, -14578)
+comando dd ir 3762 -14578 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir persianas_todas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas_todas 0 diagonal 9 3
+sincronizar 3000
+esperar 120
+foto d4c_persianas_todas
+# persianas_caidas: a 11922 blocos da metrópole das rodadas, em (3762, -14578)
+comando dd ir 3762 -14578 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir persianas_caidas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas_caidas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas_caidas
+# auto_resgate: a 16285 blocos da metrópole das rodadas, em (-17892, -10489)
+comando dd ir -17892 -10489 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate
+# auto_resgate_aberto: a 16285 blocos da metrópole das rodadas, em (-17892, -10489)
+comando dd ir -17892 -10489 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_resgate_aberto 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate_aberto 0 lado 9 2
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate_aberto
+# auto_tanque: a 9863 blocos da metrópole das rodadas, em (-11345, -9355)
+comando dd ir -11345 -9355 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_tanque 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_tanque 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_auto_tanque
+# picape_de_comando: a 4676 blocos da metrópole das rodadas, em (-6738, -2181)
+comando dd ir -6738 -2181 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir picape_de_comando 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir picape_de_comando 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_picape_de_comando
+# auto_resgate_no_resgate: a 19371 blocos da metrópole das rodadas, em (2197, 14163)
+comando dd ir 2197 14163 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_resgate_no_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate_no_resgate 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate_no_resgate
+# auto_escada: a 21361 blocos da metrópole das rodadas, em (-19388, 8785)
+comando dd ir -19388 8785 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_escada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada 0 diagonal 12 4
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada
+# auto_escada_erguida: a 46374 blocos da metrópole das rodadas, em (-20237, 38364)
+comando dd ir -20237 38364 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_escada_erguida 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada_erguida 0 diagonal 18 9
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_erguida
+# auto_escada_torta: a 30862 blocos da metrópole das rodadas, em (16946, -28358)
+comando dd ir 16946 -28358 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir auto_escada_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada_torta 0 diagonal 18 8
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_torta
+# ------------------------------------------------------------------------------------------ a calçada: a bicicleta infantil
+# bicicleta_infantil: a 88 blocos da metrópole das rodadas, em (-2790, -4520)
+comando dd ir -2790 -4520 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir bicicleta_infantil 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil
+# bicicleta_infantil_tombada: a 3373 blocos da metrópole das rodadas, em (439, -3392)
+comando dd ir 439 -3392 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil_tombada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil_tombada 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_tombada
+# bicicleta_infantil_na_escola: a 88 blocos da metrópole das rodadas, em (-2790, -4520)
+comando dd ir -2790 -4520 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir bicicleta_infantil_na_escola 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil_na_escola 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_na_escola
+# ------------------------------------------------------------------------------------------ as bases militares
+# jipe_carregado: a 4401 blocos da metrópole das rodadas, em (-1938, -8904)
+comando dd ir -1938 -8904 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir jipe_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir jipe_carregado 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_jipe_carregado
+# caminhao_carregado: a 10506 blocos da metrópole das rodadas, em (-8710, 4057)
+comando dd ir -8710 4057 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir caminhao_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir caminhao_carregado 0 diagonal_tras 9 4
+sincronizar 3000
+esperar 120
+foto d4c_caminhao_carregado
+# blindado_carregado: a 705 blocos da metrópole das rodadas, em (-3374, -4835)
+comando dd ir -3374 -4835 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir blindado_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir blindado_carregado 0 diagonal_tras 8 4
+sincronizar 3000
+esperar 120
+foto d4c_blindado_carregado
+# helicoptero_amarrado: a 4494 blocos da metrópole das rodadas, em (-1934, -8997)
+comando dd ir -1934 -8997 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir helicoptero_amarrado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_amarrado 0 diagonal 15 7
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_amarrado
+# helicoptero_resgate: a 4288 blocos da metrópole das rodadas, em (-2043, -8807)
+comando dd ir -2043 -8807 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir helicoptero_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_resgate 0 outro_lado 10 3
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_resgate
+# helicoptero_escorado: a 24500 blocos da metrópole das rodadas, em (-14967, 16646)
+comando dd ir -14967 16646 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir helicoptero_escorado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_escorado 0 diagonal_tras 11 4
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_escorado
+# pa_do_rotor: a 4313 blocos da metrópole das rodadas, em (-2040, -8831)
+comando dd ir -2040 -8831 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir pa_do_rotor 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir pa_do_rotor 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d4c_pa_do_rotor
+# tanque_militar: a 16620 blocos da metrópole das rodadas, em (13478, -854)
+comando dd ir 13478 -854 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir tanque_militar 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir tanque_militar 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_tanque_militar
+# tanque_na_linha: a 16620 blocos da metrópole das rodadas, em (13478, -854)
+comando dd ir 13478 -854 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir tanque_na_linha 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir tanque_na_linha 0 diagonal_tras 13 6
+sincronizar 3000
+esperar 120
+foto d4c_tanque_na_linha
+# shelter_comunicacoes: a 4379 blocos da metrópole das rodadas, em (-1927, -8879)
+comando dd ir -1927 -8879 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir shelter_comunicacoes 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir shelter_comunicacoes 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_shelter_comunicacoes
+# shelter_ambulancia: a 687 blocos da metrópole das rodadas, em (-3354, -4835)
+comando dd ir -3354 -4835 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir shelter_ambulancia 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir shelter_ambulancia 0 diagonal_tras 10 3
+sincronizar 3000
+esperar 120
+foto d4c_shelter_ambulancia
+# reboque: a 4395 blocos da metrópole das rodadas, em (-1922, -8894)
+comando dd ir -1922 -8894 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir reboque 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir reboque 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d4c_reboque
+# reboque_engatado: a 4395 blocos da metrópole das rodadas, em (-1922, -8894)
+comando dd ir -1922 -8894 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir reboque_engatado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir reboque_engatado 0 lado 9 3
+sincronizar 3000
+esperar 120
+foto d4c_reboque_engatado
+# ------------------------------------------------------------------------------------------ os aeroportos
+# carreta_de_conteiner: a 12963 blocos da metrópole das rodadas, em (7377, 3555)
+comando dd ir 7377 3555 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir carreta_de_conteiner 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir carreta_de_conteiner 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_carreta_de_conteiner
+# cci_no_quartel: a 24955 blocos da metrópole das rodadas, em (-14768, 17280)
+comando dd ir -14768 17280 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir cci_no_quartel 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir cci_no_quartel 0 diagonal 12 4
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_quartel
+# cci_no_destroco: a 27003 blocos da metrópole das rodadas, em (3181, -30923)
+comando dd ir 3181 -30923 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir cci_no_destroco 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir cci_no_destroco 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_destroco
+# calcos: a 12855 blocos da metrópole das rodadas, em (7194, 3609)
+comando dd ir 7194 3609 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir calcos 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir calcos 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_calcos
+# caixa_de_isopor: a 12966 blocos da metrópole das rodadas, em (7376, 3561)
+comando dd ir 7376 3561 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir caixa_de_isopor 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir caixa_de_isopor 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_caixa_de_isopor
+# ------------------------------------------------------------------------------------------ a mina
+# perfuratriz_em_pe: a 7560 blocos da metrópole das rodadas, em (4685, -6091)
+comando dd ir 4685 -6091 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir perfuratriz_em_pe 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_em_pe 0 diagonal 16 9
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_em_pe
+# perfuratriz_deitada: a 14766 blocos da metrópole das rodadas, em (3458, 8838)
+comando dd ir 3458 8838 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir perfuratriz_deitada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_deitada 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_deitada
+# perfuratriz_torta: a 28299 blocos da metrópole das rodadas, em (-28510, -16220)
+comando dd ir -28510 -16220 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir perfuratriz_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_torta 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_torta
+# pipa: a 7524 blocos da metrópole das rodadas, em (4661, -6029)
+comando dd ir 4661 -6029 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c ir pipa 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir pipa 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_pipa

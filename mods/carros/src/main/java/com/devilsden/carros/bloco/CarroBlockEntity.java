@@ -136,6 +136,10 @@ public class CarroBlockEntity extends BlockEntity {
 				n.putFloat("torre", b9.torre());
 				n.putFloat("basculada", b9.basculada());
 				n.putByte("faltando", (byte) b9.faltando());
+				// a extensão da escada (a frente 4C): só quando há (as fichas da 3C saem com a tag delas)
+				if (b9.extensao() != 0) {
+					n.putFloat("extensao", b9.extensao());
+				}
 				m.put("base9", n);
 			}
 			tag.put("mecanismo", m);
@@ -293,7 +297,7 @@ public class CarroBlockEntity extends BlockEntity {
 		}
 		CompoundTag n = m.getCompound("base9");
 		return new Mecanismo.Base9(n.getFloat("casa"), n.getFloat("lanca"), n.getFloat("braco"), n.getFloat("cacamba"), n.getFloat("articulacao"),
-				n.getFloat("torre"), n.getFloat("basculada"), n.getByte("faltando"));
+				n.getFloat("torre"), n.getFloat("basculada"), n.getByte("faltando"), n.getFloat("extensao"));
 	}
 
 	public Mecanismo mecanismo() {
