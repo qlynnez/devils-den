@@ -1,0 +1,104 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, parte e: num mundo NOVO (teste_d3_4c_e), a semente 20261003. os mais longe e a vitrine de novo (o auto-escada erguido e até a janela inteiros; as viaturas de perto). A câmera vai ao ponto que o
+# Veiculos4CNasBuscasTest achou (ou o que o jogo achou na 1ª rodada) e busca de lá só perto (/dd veiculos4c perto: as duas primeiras buscas);
+# o executor fecha o jogo em 20 minutos (a 1ª rodada esgotou o tempo em 2 fotos do mundo). As nuvens: o run/options.txt.
+mundo teste_d3_4c_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine de novo
+comando dd ir -2000 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 0 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_antena_farol_microfone_colete_perto
+comando dd veiculos4c vitrine ver 1 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_torta_farol_lado_giroflex_torto_perto
+comando dd veiculos4c vitrine ver 2 outro_lado 3 1
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_partida_giroflex_pendurado_perto
+comando dd veiculos4c vitrine ver 10 lado 42 18
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_erguida_inteira
+comando dd veiculos4c vitrine ver 11 diagonal 46 20
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_janela_inteira
+# ------------------------------------------------------------------------------------------ no mundo
+# viatura_antena_partida: em (15129, -6963), o ponto que o jogo achou na 1ª rodada
+comando dd ir 15129 -6963 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto viatura_antena_partida 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto viatura_antena_partida 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena_partida
+# helicoptero_escorado: em (-14967, 16646), a 24500 blocos da metrópole das rodadas
+comando dd ir -14967 16646 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto helicoptero_escorado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto helicoptero_escorado 0 diagonal_tras 11 4
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_escorado
+# cci_no_quartel: em (-14768, 17280), a 24955 blocos da metrópole das rodadas
+comando dd ir -14768 17280 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto cci_no_quartel 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto cci_no_quartel 0 diagonal 12 4
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_quartel
+# cci_no_destroco: em (3181, -30923), a 27003 blocos da metrópole das rodadas
+comando dd ir 3181 -30923 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto cci_no_destroco 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto cci_no_destroco 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_destroco
+# perfuratriz_torta: em (-28510, -16220), a 28299 blocos da metrópole das rodadas
+comando dd ir -28510 -16220 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto perfuratriz_torta 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto perfuratriz_torta 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_torta
+# auto_escada_torta: em (16946, -28358), a 30862 blocos da metrópole das rodadas
+comando dd ir 16946 -28358 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto auto_escada_torta 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto auto_escada_torta 0 diagonal 18 8
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_torta

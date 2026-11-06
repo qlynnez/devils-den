@@ -43,10 +43,15 @@ final class IrNosVeiculos4C {
 
 	static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
 		var ir = Commands.literal("ir");
+		// o "perto" (⛑ 06/11/2026, a 1ª rodada da 4C): só as duas primeiras buscas da coisa; o roteiro leva a câmera antes ao ponto que o
+		// Veiculos4CNasBuscasTest achou, e no jogo o que depende do chão às vezes não está lá: a busca inteira, de lá, levou 3 a 5 minutos e a
+		// rodada esgotou os 20 minutos em 2 fotos do mundo
+		var perto = Commands.literal("perto");
 		for (String coisa : Veiculos4C.COISAS) {
-			ir = ir.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa))));
+			ir = ir.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa, Integer.MAX_VALUE))));
+			perto = perto.then(Commands.literal(coisa).then(IrNaColeta.camera(c -> ir(c, coisa, 2))));
 		}
-		dispatcher.register(Commands.literal("dd").then(Commands.literal("veiculos4c").then(ir)
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("veiculos4c").then(ir).then(perto)
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(16, 4000)).executes(IrNosVeiculos4C::contar)))));
 	}
 
@@ -61,9 +66,15 @@ final class IrNosVeiculos4C {
 
 	/** Os alvos da primeira busca que tem o INDICE-ésimo, ou os da última (o "ir" e o Veiculos4CNasBuscasTest). */
 	static List<Veiculos4C.Alvo> nasBuscas(Rodovias r, String coisa, int px, int pz, int indice) {
+		return nasBuscas(r, coisa, px, pz, indice, Integer.MAX_VALUE);
+	}
+
+	/** As primeiras 'quantas' buscas da coisa. */
+	static List<Veiculos4C.Alvo> nasBuscas(Rodovias r, String coisa, int px, int pz, int indice, int quantas) {
 		List<Veiculos4C.Alvo> l = List.of();
-		for (int busca : alcances(coisa)) {
-			l = Veiculos4C.achar(r, coisa, px, pz, busca);
+		int[] a = alcances(coisa);
+		for (int k = 0; k < Math.min(quantas, a.length); k++) {
+			l = Veiculos4C.achar(r, coisa, px, pz, a[k]);
 			if (indice < l.size()) {
 				break;
 			}
@@ -71,14 +82,14 @@ final class IrNosVeiculos4C {
 		return l;
 	}
 
-	private static int ir(CommandContext<CommandSourceStack> ctx, String coisa) throws CommandSyntaxException {
+	private static int ir(CommandContext<CommandSourceStack> ctx, String coisa, int quantas) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		Rodovias r = Rodovias.de(jogador.serverLevel());
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
-		List<Veiculos4C.Alvo> l = nasBuscas(r, coisa, jogador.getBlockX(), jogador.getBlockZ(), indice);
+		List<Veiculos4C.Alvo> l = nasBuscas(r, coisa, jogador.getBlockX(), jogador.getBlockZ(), indice, quantas);
 		if (indice >= l.size()) {
 			int[] a = alcances(coisa);
-			String falha = "[dd] só há " + l.size() + " (" + coisa + ") a até " + a[a.length - 1] + " blocos";
+			String falha = "[dd] só há " + l.size() + " (" + coisa + ") a até " + a[Math.min(quantas, a.length) - 1] + " blocos";
 			DevilsDenDev.LOGGER.info(falha);
 			ctx.getSource().sendFailure(Component.literal(falha));
 			return 0;

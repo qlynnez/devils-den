@@ -1,0 +1,121 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, parte b: num mundo NOVO (teste_d3_4c_b), a semente 20261003. as bases perto, a bicicleta infantil. A câmera vai ao ponto que o
+# Veiculos4CNasBuscasTest achou (ou o que o jogo achou na 1ª rodada) e busca de lá só perto (/dd veiculos4c perto: as duas primeiras buscas);
+# o executor fecha o jogo em 20 minutos (a 1ª rodada esgotou o tempo em 2 fotos do mundo). As nuvens: o run/options.txt.
+mundo teste_d3_4c_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ no mundo
+# bicicleta_infantil_na_escola: em (-2790, -4520), a 88 blocos da metrópole das rodadas
+comando dd ir -2790 -4520 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto bicicleta_infantil_na_escola 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_infantil_na_escola 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_na_escola
+# bicicleta_infantil_tombada: em (439, -3392), a 3373 blocos da metrópole das rodadas
+comando dd ir 439 -3392 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto bicicleta_infantil_tombada 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_infantil_tombada 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_tombada
+# blindado_carregado: em (-3374, -4835), a 705 blocos da metrópole das rodadas
+comando dd ir -3374 -4835 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto blindado_carregado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto blindado_carregado 0 diagonal_tras 8 4
+sincronizar 3000
+esperar 120
+foto d4c_blindado_carregado
+# shelter_ambulancia: em (-3354, -4835), a 687 blocos da metrópole das rodadas
+comando dd ir -3354 -4835 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto shelter_ambulancia 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto shelter_ambulancia 0 diagonal_tras 10 3
+sincronizar 3000
+esperar 120
+foto d4c_shelter_ambulancia
+# jipe_carregado: em (-1938, -8904), a 4401 blocos da metrópole das rodadas
+comando dd ir -1938 -8904 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto jipe_carregado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto jipe_carregado 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_jipe_carregado
+# helicoptero_amarrado: em (-1934, -8997), a 4494 blocos da metrópole das rodadas
+comando dd ir -1934 -8997 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto helicoptero_amarrado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto helicoptero_amarrado 0 diagonal 15 7
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_amarrado
+# helicoptero_resgate: em (-2043, -8807), a 4288 blocos da metrópole das rodadas
+comando dd ir -2043 -8807 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto helicoptero_resgate 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto helicoptero_resgate 0 outro_lado 10 3
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_resgate
+# pa_do_rotor: em (-2040, -8831), a 4313 blocos da metrópole das rodadas
+comando dd ir -2040 -8831 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto pa_do_rotor 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto pa_do_rotor 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d4c_pa_do_rotor
+# shelter_comunicacoes: em (-1927, -8879), a 4379 blocos da metrópole das rodadas
+comando dd ir -1927 -8879 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto shelter_comunicacoes 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto shelter_comunicacoes 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_shelter_comunicacoes
+# reboque_engatado: em (-1922, -8894), a 4395 blocos da metrópole das rodadas
+comando dd ir -1922 -8894 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto reboque_engatado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto reboque_engatado 0 lado 9 3
+sincronizar 3000
+esperar 120
+foto d4c_reboque_engatado
