@@ -240,7 +240,8 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Carro c : carros) {
-			fez |= Estacionar.colocar(level, c, Mecanismo.REPOUSO, x0, z0, pos, null);
+			// a frente 4C (05/11/2026): a pose do blindado da escotilha aberta (a fechada some: NaBase4C.pose); os outros, o repouso de sempre
+			fez |= Estacionar.colocar(level, c, NaBase4C.pose(c), x0, z0, pos, null);
 		}
 		// as malas dos pertences largados na revista (a frente 2C), como os miúdos: só na célula livre, com a face de cima firme embaixo
 		if (RegraDa2C.ativa()) {

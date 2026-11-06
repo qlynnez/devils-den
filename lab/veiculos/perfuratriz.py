@@ -31,7 +31,7 @@ Y_ESTEIRA = 14
 Y_PISO = 18
 PIVO_CASA = (0, Y_PISO, -58)
 PIVO_TORRE = (0, 26, -63)
-Z_TORRE = (-68, -58)        # o mastro (8 px de lado, um pouco à frente do carro)
+Z_TORRE = (-68.5, -58.5)    # o mastro (8 px de lado, um pouco à frente do carro: 0,5 px da frente do piso, nenhuma face no plano dela)
 ALTO_TORRE = 176
 
 META = {
@@ -50,7 +50,8 @@ META = {
     "fundoSemRodas": 0,
     "extras": {"hastes": 0.0, "hastes_no_chao": 0.0, "malha": 0.0, "numero": 0.0},
     "foraDaCaixa": ["casa"],
-    "semPerfil": ["hastes_no_chao", "malha"],
+    # as hastes do carrossel sobem com a torre (no "lance_1": só desenho); as do chão e a malha, no chão
+    "semPerfil": ["hastes", "hastes_no_chao", "malha"],
     "desenho": 210,
     "cores": [["C8A030", 55], ["D07A2A", 30], ["D8D6CE", 15]],
     "notas": "",
@@ -111,13 +112,16 @@ def carro(m):
     m.cubo("banco", (-15, Y_PISO, -24), (-8, 24, -17), "banco")
     m.cubo("painel", (-18, Y_PISO, -39), (-5, 28, -36), "interior")
     # o corrimão em volta do piso da frente (à direita da cabine) e a escada de subir
+    # (os pés até embaixo do corrimão: nenhuma face no plano dele)
     for k, z in enumerate((-50, -30, -10)):
-        m.cubo(f"corrimao_pe_{k}", (19, Y_PISO, z), (20, Y_PISO + 12, z + 1), "cor:C8A030")
+        m.cubo(f"corrimao_pe_{k}", (19, Y_PISO, z), (20, Y_PISO + 11, z + 1), "cor:C8A030")
     m.cubo("corrimao", (19, Y_PISO + 11, -50), (20, Y_PISO + 12, 8), "cor:C8A030")
-    for k, y in enumerate((5, 10)):
-        m.cubo(f"degrau_{k}", (-24, y, -12), (-20, y + 1, -4), "aco_escuro")
-    for k, z in enumerate((-12, -5)):
-        m.cubo(f"degrau_pe_{k}", (-24, 5, z), (-23, Y_PISO - 2, z + 1), "aco_escuro")
+    # a escada de subir, rente ao lado esquerdo: os dois montantes encostados no piso e na esteira (nada solto), os degraus entre eles, acima
+    # dos roletes (⛑ 06/11/2026: a de antes ficava a 3 px da máquina, e o degrau de baixo no plano do rolete)
+    for k, z in enumerate((-13, -4)):
+        m.cubo(f"degrau_pe_{k}", (-22, 5, z), (-20, Y_PISO, z + 1), "aco_escuro")
+    for k, y in enumerate((6.5, 11)):
+        m.cubo(f"degrau_{k}", (-22, y, -12), (-20, y + 1, -4), "aco_escuro")
     # o berço da torre deitada (o descanso atrás, em cima da casa do motor)
     m.cubo("descanso_torre", (-5, 43, L - 8), (5, 49, L - 4), "aco_escuro")
 
@@ -125,7 +129,8 @@ def carro(m):
 def torre(m):
     """A torre na base 9: a casa (o pé, yRot) e a torre (xRot), em pé no arquivo."""
     m.grupo("casa", PIVO_CASA)
-    m.cubo("mesa_torre", (-8, Y_PISO - 2, -L + 1), (8, Y_PISO + 4, -L + 6), "aco_escuro", grupo="casa")
+    # a mesa em cima do piso (de antes, no plano de baixo dele)
+    m.cubo("mesa_torre", (-8, Y_PISO, -L + 2), (8, Y_PISO + 4, -L + 6), "aco_escuro", grupo="casa")
     m.cubo("braco_torre", (-6, 20, -L - 2), (6, 30, -L + 2), "pintura", grupo="casa")
     m.grupo("torre", PIVO_TORRE, pai="casa")
     # o mastro inteiro no "lance_1", filho da torre: deitada (torre 90), a EXTENSÃO da base 9 o sobe por cima da cabine e da casa do
@@ -149,16 +154,17 @@ def torre(m):
     m.cubo("torre_polia", (-1, ALTO_TORRE + 4, za + 2), (1, ALTO_TORRE + 8, zb - 2), "aco", grupo="lance_1")
     # a cabeça rotativa (na frente do mastro, a 7 m) e a haste descendo até o pé
     m.cubo("cabeca", (-5, 112, za - 6), (5, 126, za + 1), "aco_escuro", grupo="lance_1")
-    m.cubo("cabeca_motor", (-3, 126, za - 5), (3, 132, za), "pintura", grupo="lance_1")
+    m.cubo("cabeca_motor", (-3, 126, za - 5), (3, 132, za - 0.5), "pintura", grupo="lance_1")
     m.cubo("haste", (-1, 2, za - 3.5), (1, 112, za - 1.5), "aco", grupo="lance_1")
     # o cilindro que levanta a torre (do braço até o meio do mastro, preso nela)
-    m.cubo("torre_cilindro", (-1.5, 30, zb), (1.5, 70, zb + 3), "aco", grupo="lance_1")
+    m.cubo("torre_cilindro", (-1.5, 30, zb - 0.5), (1.5, 70, zb + 3), "aco", grupo="lance_1")
     # o carrossel (à direita do mastro): os dois discos e o eixo
     for k, y in enumerate((50, 146)):
         m.cubo(f"carrossel_disco_{k}", (5, y, za - 1), (13, y + 2, zb + 1), "aco_escuro", grupo="lance_1")
     m.cubo("carrossel_eixo", (8.5, 52, za + 3.5), (9.5, 146, zb - 3.5), "aco_escuro", grupo="lance_1")
     for k, y in enumerate((60, 136)):
-        m.cubo(f"carrossel_braco_{k}", (4, y, za + 3), (8.5, y + 2, za + 5), "aco_escuro", grupo="lance_1")
+        # o braço entra no mastro (x 2,5): preso nele, sem face no plano da grade (x 4)
+        m.cubo(f"carrossel_braco_{k}", (2.5, y, za + 3), (8.5, y + 2, za + 5), "aco_escuro", grupo="lance_1")
     g = "extra_hastes"
     m.grupo(g, (0, 0, 0), pai="lance_1")
     for k, (x0, z0) in enumerate(((5.5, za + 0.5), (10.5, za + 0.5), (5.5, zb - 2.5), (10.5, zb - 2.5), (5.5, za + 3.5))):

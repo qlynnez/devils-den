@@ -305,8 +305,17 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// a frente 2C (30/10/2026): o gerador de solo, o rebocador, a esteira de porão, a barra solta (o AtendimentoDeSolo) e os motores no berço
 		// dos hangares (Destrocos2C), depois dos de hoje; os miúdos dela (os cones, as malas, o desencarcerador, a bolsa de resgate) por último
 		doAeroporto.addAll(AtendimentoDeSolo.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// a frente 4C (05/11/2026): a carreta de contêiner no lugar da carreta de bagagem da fila (a mesma caixa) e o CCI do quartel do aeroporto e
+		// do destroço (Aeroporto4C); sem a 4C, os de antes
+		if (RegraDa4C.ativa()) {
+			doAeroporto = new ArrayList<>(Aeroporto4C.noPatio(rodovias, doAeroporto, x0, z0));
+		}
 		List<Carro> dosHangares = Destrocos2C.hangaresPerto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		List<Miudos2C.Miudo> miudos2C = miudos2C(rodovias, x0, z0);
+		// a frente 4C: os calços na roda do nariz e as caixas de isopor do pátio
+		if (RegraDa4C.ativa()) {
+			miudos2C.addAll(Aeroporto4C.miudosPerto(rodovias, x0, z0));
+		}
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
 		// os carros da oficina mecânica (16/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha

@@ -87,7 +87,7 @@ def modelo():
             for i, dz in enumerate((-2.5, 1.5)):
                 m.cubo(f"cavalete_perna_{k}{j}{i}", (x0, 0, z + dz), (x0 + 1, yc - 1.5, z + dz + 1), "madeira_de_pallet", grupo=g)
     pa(m, g, yc, z0 + 2, z1)
-    m.cubo("cavaletes_raiz", (-3, yc, z0 + 1), (3, yc + 1.5, z0 + 2), "aco", grupo=g)
+    m.cubo("cavaletes_raiz", (-3, yc, z0 + 1), (3, yc + 2, z0 + 2), "aco", grupo=g)
     gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")
     return m
 

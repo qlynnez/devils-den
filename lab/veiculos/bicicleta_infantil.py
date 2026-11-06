@@ -8,6 +8,7 @@ Os acessórios (o lugar liga): "rodinha_e" e "rodinha_d" (as duas, quase sempre;
 plástico na frente do guidão). As 5 cores (o rosa, o azul, o vermelho, o verde e o roxo, no tom: Calcada4C). De pé nas rodinhas (rolagem 0),
 apoiada numa rodinha (a rolagem pequena), tombada, encostada no muro (a Postura). 18 x 12 x 11 px (1,1 x 0,75 x 0,7 m).
 """
+import math
 import os
 import sys
 
@@ -44,7 +45,7 @@ META = {
     "cores": [["D86A9A", 20], ["3A8AD0", 20], ["D8402A", 20], ["8AC040", 20], ["8A5AC0", 20]],
     "cores2": None,
     # o corte de lado a lado com as rodinhas (_duas_rodas.medir com os extras): de pé, apoiada nas duas
-    "secao": [[-5.5, 10.2], [-5.0, 1.5], [-4.0, 0.0], [4.0, 0.0], [5.0, 1.5], [5.5, 10.2], [5.5, 13.7], [-5.5, 13.7]],
+    "secao": [[-5.5, 10.5], [-5.0, 1.5], [-4.0, 0.0], [4.0, 0.0], [5.0, 1.5], [5.5, 10.5], [5.5, 14.0], [-5.5, 14.0]],
     "notas": "",
 }
 
@@ -78,7 +79,8 @@ def modelo():
     dr.tubo(m, "tirantes", B, R, pares)
     dr.tubo(m, "escoras", R, S, pares)
     # o guidão alto (a haste sobe da caixa de direção), as manoplas com as fitas
-    yg, zg = cx_alto[0] + 3, cx_alto[1] + 0.5
+    # (o alto do guidão num px inteiro: 14; a ficha e o CarrosTest medem a altura em px inteiros)
+    yg, zg = math.ceil(cx_alto[0] + 4) - 1, cx_alto[1] + 0.5
     m.cubo("haste_guidao", (-0.5, cx_alto[0], cx_alto[1] - 0.5), (0.5, yg, cx_alto[1] + 0.5), "aco", grupo="caixa_direcao")
     m.cubo("guidao", (-3.5, yg, zg - 0.5), (3.5, yg + 1, zg + 0.5), "aco")
     for ld, x in (("e", -5.5), ("d", 3.5)):
@@ -111,7 +113,8 @@ def modelo():
     g = "extra_cestinha"
     m.grupo(g, (0, 0, 0))
     m.cubo("cestinha", (-2.5, yg - 3.5, zg - 4.5), (2.5, yg, zg - 1), "cor:E8E4D8", faces={"c": "nada"}, grupo=g)
-    m.cubo("cestinha_fundo", (-2.5, yg - 3.5, zg - 4.5), (2.5, yg - 3, zg - 1), "cor:E8E4D8", grupo=g)
+    # o fundo de dentro (visto pela boca aberta), 0,1 px para dentro das paredes: nenhuma face no plano das de fora
+    m.cubo("cestinha_fundo", (-2.4, yg - 3.4, zg - 4.4), (2.4, yg - 3, zg - 1.1), "cor:E8E4D8", grupo=g)
     m.cubo("cestinha_suporte", (-0.5, yg - 1, zg - 1), (0.5, yg, zg - 0.5), "aco_escuro", grupo=g)
     # as rodas aro 16 (e os aros, sem o pneu)
     m.grupo("rodas", (0, 0, 0))

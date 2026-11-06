@@ -101,14 +101,15 @@ def carregado(m):
         for k, z in enumerate((Z_TROPA + 6, 30, Z1 - 8)):
             m.cubo(f"tropa_pe_{ld}{k}", (x0 + 2, 7, z), (x0 + 3, 13, z + 1), "aco_escuro", grupo=g)
     # as mochilas nos bancos e no chão
-    for k, (x0, y0, z0, cor) in enumerate(((-BAIXO + 1, 14, 22, "56603A"), (BAIXO - 6, 14, 36, "4E5A3C"), (-3, 7, 44, "5C6440"), (-1, 7, 30, "4E5A3C"))):
+    # (as do banco na frente do encosto, 0,3 px: as faces não dividem o plano com ele)
+    for k, (x0, y0, z0, cor) in enumerate(((-BAIXO + 2.3, 14, 22, "56603A"), (BAIXO - 7.3, 14, 36, "4E5A3C"), (-3, 7, 44, "5C6440"), (-1, 7, 30, "4E5A3C"))):
         m.cubo(f"tropa_mochila_{k}", (x0, y0, z0), (x0 + 5, y0 + 6, z0 + 5), f"cor:{cor}", grupo=g)
         m.cubo(f"tropa_mochila_alca_{k}", (x0 + 1, y0 + 6, z0 + 1), (x0 + 4, y0 + 7, z0 + 2), "cor:2E2E2A", grupo=g)
     g = "extra_tropa_escotilha"
     m.grupo(g, (0, 0, 0))
     m.cubo("tropa_escotilha_furo", (5, Y_TETO + 0.2, 21), (13, Y_TETO + 0.2, 29), "nada", faces={"c": "cor:141414"}, grupo=g)
     m.cubo("tropa_escotilha_tampa", (4, Y_TETO + 1, 30), (14, Y_TETO + 11, 31), "pintura", faces={"n": "aco_escuro"}, grupo=g)
-    m.cubo("tropa_escotilha_dobradica", (4, Y_TETO, 29), (14, Y_TETO + 1, 31), "aco_escuro", grupo=g)
+    m.cubo("tropa_escotilha_dobradica", (4, Y_TETO, 30), (14, Y_TETO + 1, 31), "aco_escuro", grupo=g)
 
 
 def numeros(m):
@@ -149,7 +150,9 @@ def modelo():
     # ---------------------------------------------------------------- o casco de cima: as abas, o miolo, os lados de chapa
     # o miolo entre as abas (x ±13: o fundo dele não divide o plano com o das abas)
     gc.seg(m, "miolo", (-BAIXO, Y_ABA, Z_GLACIS), (BAIXO, Y_TETO - 1, Z_TROPA), "chassi", faces={"c": "nada"}, passo=26)
-    m.cubo("tropa_parede_frente", (-MEIO + 1, 7, Z_TROPA), (MEIO - 1, Y_TETO - 1, Z_TROPA + 1), DENTRO, faces={"n": "nada"})
+    # a parede da frente da tropa: a de baixo entre os lados do casco de baixo, a de cima até as abas (o fundo dela sem tinta: o da aba é a face)
+    m.cubo("tropa_parede_frente", (-BAIXO + 1, 7, Z_TROPA), (BAIXO - 1, Y_ABA, Z_TROPA + 1), DENTRO, faces={"n": "nada"})
+    m.cubo("tropa_parede_frente_alto", (-MEIO + 1, Y_ABA, Z_TROPA), (MEIO - 1, Y_TETO - 1, Z_TROPA + 1), DENTRO, faces={"n": "nada", "b": "nada"})
     for ld, x0, x1 in (("e", -MEIO, -BAIXO), ("d", BAIXO, MEIO)):
         gc.seg(m, f"aba_{ld}", (x0, Y_ABA, Z_GLACIS), (x1, Y_ABA + 1, Z1 - 1), "pintura", faces={"c": "nada"}, passo=26)
     for ld, x0, interno in (("e", -MEIO, "l"), ("d", MEIO - 1, "o")):
@@ -158,7 +161,10 @@ def modelo():
     gc.seg(m, "teto", (-MEIO + 1, Y_TETO - 1, Z_GLACIS), (MEIO - 1, Y_TETO, Z1 - 1), "pintura", faces={"b": "nada"}, passo=26)
     # as escotilhas fechadas do teto (o motorista e a de trás) e o lugar da torre (a tampa redonda)
     m.cubo("escotilha_motorista", (-16, Y_TETO, -40), (-8, Y_TETO + 1, -32), "pintura")
-    m.cubo("escotilha_tras", (4, Y_TETO, 20), (14, Y_TETO + 1, 30), "pintura")
+    # a escotilha de trás fechada mora na "falta_0" (a peça que falta da base 9): a ABERTA (o acessório tropa_escotilha, a tampa de pé e o furo)
+    # a esconde (NaBase4C.pose); os de antes, sem a pose, a mostram como sempre
+    m.grupo("falta_0", (0, 0, 0))
+    m.cubo("escotilha_tras", (4, Y_TETO, 20), (14, Y_TETO + 1, 30), "pintura", grupo="falta_0")
     m.cubo("tampa_da_torre", (-6, Y_TETO, -8), (6, Y_TETO + 1, 2), "aco_escuro")
     # ---------------------------------------------------------------- atrás: a parede, a rampa (porta_malas), as lanternas
     # a parede de trás com o vão da rampa (x -11..11, y 6..30): a rampa fechada o cobre

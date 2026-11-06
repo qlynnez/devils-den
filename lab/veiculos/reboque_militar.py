@@ -8,7 +8,7 @@ acessórios (o lugar liga um: NaBase4C, Reboques4C). Proposta do agente.
 - "gerador": o gerador rebocável (a caixa com as venezianas, o escape, o painel apagado atrás);
 - "cozinha": a cozinha de campanha (a caixa com as tampas das panelas e as duas chaminés);
 - "torre_de_luz": a torre de iluminação com o mastro DEITADO (a cabeça com os quatro refletores atrás); "torre_de_luz_de_pe": o mastro EM PÉ
-  (5 m), a cabeça no alto (só desenho: "semPerfil"); a tombada é a pose (o lugar deita o reboque de lado);
+  (5 m), a cabeça no alto (só desenho: o grupo "casa", o "foraDaCaixa"); a tombada é a pose (o lugar deita o reboque de lado);
 - "seta_e" e "seta_d": o PAINEL DE SETA (a sinalização de obra e da polícia, o fundido): o painel preto no poste, com as lentes apagadas
   desenhando a seta para a esquerda ou para a direita (nada aceso).
 Sem corpo, o chassi vazio. A cor: a militar (Pinturas.militar) ou a da obra e a da polícia (o lugar). Não amassa.
@@ -46,7 +46,10 @@ META = {
     "fundoSemRodas": 4,
     "extras": {"carga": 0.0, "carga_lona": 0.0, "cozinha": 0.0, "gerador": 0.0, "seta_d": 0.0, "seta_e": 0.0, "tanque": 0.0,
                "torre_de_luz": 0.0, "torre_de_luz_de_pe": 0.0},
-    "semPerfil": ["torre_de_luz_de_pe"],
+    # o mastro em pé da torre de luz (5 m) é só desenho: o grupo "casa" dentro do acessório (o CarrosTest não o mede; a exceção do raio, o
+    # "desenho"); o perfil do acessório é o da caixa do gerador (o tipos_java conta o acessório inteiro: o trecho medido à mão)
+    "foraDaCaixa": ["casa"],
+    "perfilExtras": {"torre_de_luz_de_pe": [-14, 6, 32]},
     "desenho": 120,
     "cores": [[mil.OLIVA, 60], [mil.AREIA, 25], [mil.CINZA, 15]],
     "notas": "",
@@ -66,14 +69,15 @@ def chassi(m):
     m.cubo("lanca_ponta", (-2, 8, -40), (2, 11, Z0 - 18), "pintura")
     m.cubo("olhal", (-2, 8.5, -44), (2, 10.5, -40), "aco_escuro")
     # o pé de apoio (a roda pequena levantada, presa no braço)
-    m.cubo("pe_apoio", (2, 3, -32), (4, 11, -30), "aco_escuro")
+    m.cubo("pe_apoio", (2, 3, -32), (4, 8, -30), "aco_escuro")
     m.cubo("pe_apoio_roda", (1.5, 1, -33), (4.5, 4, -29), "pneu")
     # o eixo e os para-lamas por cima das rodas
     m.cubo("eixo", (-15, RAIO - 1, EIXO - 1), (15, RAIO + 1, EIXO + 1), "chassi")
-    for ld, x0 in (("e", -X_RODA - 3.5), ("d", X_RODA - 3.5)):
-        m.cubo(f"para_lama_{ld}", (x0, 2 * RAIO + 1, EIXO - RAIO - 2), (x0 + 7, 2 * RAIO + 2, EIXO + RAIO + 2), "pintura")
-        m.cubo(f"para_lama_suporte_{ld}", (x0 + (7 if ld == "e" else -0.5), Y_ESTRADO - 3, EIXO - 1), (x0 + (7.5 if ld == "e" else 0), 2 * RAIO + 2, EIXO + 1),
-               "aco_escuro")
+    # os para-lamas por fora do estrado (de antes, o pedaço de dentro no plano de cima dele), e o suporte embaixo de cada um, no lado do estrado
+    for ld, xa, xb in (("e", -X_RODA - 3.5, -MEIO), ("d", MEIO, X_RODA + 3.5)):
+        m.cubo(f"para_lama_{ld}", (xa, 2 * RAIO + 1, EIXO - RAIO - 2), (xb, 2 * RAIO + 2, EIXO + RAIO + 2), "pintura")
+        xs = -MEIO - 0.5 if ld == "e" else MEIO
+        m.cubo(f"para_lama_suporte_{ld}", (xs, Y_ESTRADO - 3, EIXO - 1), (xs + 0.5, 2 * RAIO + 1, EIXO + 1), "aco_escuro")
     for ld, x0 in (("e", -MEIO + 1), ("d", MEIO - 5)):
         m.cubo(f"lanterna_{ld}", (x0, 9, Z1), (x0 + 4, 12, Z1 + 1), "lanterna")
 
@@ -156,12 +160,14 @@ def torre(m):
             for k, x0 in enumerate((-10, -4.5, 1, 6.5)):
                 m.cubo(f"{p}_refletor_{k}", (x0, yc - 3, zc + 2), (x0 + 4, yc + 3, zc + 5), "aco_escuro", faces={"s": "farol"}, grupo=g)
         else:
-            m.cubo(f"{p}_mastro", (-1.5, Y_ESTRADO + 18, -4.5), (1.5, Y_ESTRADO + 80, -1.5), "aco", grupo=g)
-            m.cubo(f"{p}_mastro_fino", (-1, Y_ESTRADO + 80, -4), (1, Y_ESTRADO + 88, -2), "aco", grupo=g)
+            # o mastro em pé e a cabeça: só desenho (a "casa", foraDaCaixa)
+            m.grupo("casa", (0, Y_ESTRADO + 18, -3), pai=g)
+            m.cubo(f"{p}_mastro", (-1.5, Y_ESTRADO + 18, -4.5), (1.5, Y_ESTRADO + 80, -1.5), "aco", grupo="casa")
+            m.cubo(f"{p}_mastro_fino", (-1, Y_ESTRADO + 80, -4), (1, Y_ESTRADO + 88, -2), "aco", grupo="casa")
             yc = Y_ESTRADO + 88
-            m.cubo(f"{p}_barra", (-10, yc, -4), (10, yc + 2, -2), "aco_escuro", grupo=g)
+            m.cubo(f"{p}_barra", (-10, yc, -4), (10, yc + 2, -2), "aco_escuro", grupo="casa")
             for k, x0 in enumerate((-10, -4.5, 1, 6.5)):
-                m.cubo(f"{p}_refletor_{k}", (x0, yc + 2, -5), (x0 + 4, yc + 7, -1), "aco_escuro", faces={"s": "farol"}, grupo=g)
+                m.cubo(f"{p}_refletor_{k}", (x0, yc + 2, -5), (x0 + 4, yc + 7, -1), "aco_escuro", faces={"s": "farol"}, grupo="casa")
             # os quatro braços de apoio abertos (as patolas: o mastro em pé pede)
             for k, (x0, x1) in enumerate(((-MEIO - 8, -MEIO), (MEIO, MEIO + 8))):
                 m.cubo(f"{p}_patola_{k}", (x0, 5, -10), (x1, 7, -8), "aco_escuro", grupo=g)
@@ -173,7 +179,8 @@ def seta(m):
     for nome, material in (("seta_e", "seta_e"), ("seta_d", "seta_d")):
         g = f"extra_{nome}"
         m.grupo(g, (0, 0, 0))
-        m.cubo(f"{nome}_poste", (-1.5, Y_ESTRADO, -10), (1.5, Y_ESTRADO + 22, -7), "aco_escuro", grupo=g)
+        # o poste em cima da caixa da bateria e até embaixo da borda do painel (nenhuma face no plano delas)
+        m.cubo(f"{nome}_poste", (-1.5, Y_ESTRADO + 8, -10), (1.5, Y_ESTRADO + 21, -7), "aco_escuro", grupo=g)
         m.cubo(f"{nome}_caixa", (-6, Y_ESTRADO, -14), (6, Y_ESTRADO + 8, -2), "pintura", grupo=g)
         m.cubo(f"{nome}_painel", (-15, Y_ESTRADO + 22, -8), (15, Y_ESTRADO + 40, -7), "cor:1E1E1C", faces={"s": material}, grupo=g)
         so = {f: "nada" for f in "nslocb"}

@@ -67,7 +67,9 @@ def decalques(m):
     for ld, x, face, porta in (("e", -MEIO, "o", "porta_esquerda"), ("d", MEIO, "l", "porta_direita")):
         m.cubo(f"chama_{ld}", (x, 10.5, -14), (x, 16.5, -7), "nada", faces={face: "chama"}, grupo=porta)
         so = {f: "nada" for f in "nslocb"}
-        for k, (z0, z1, g) in enumerate(((-39, -18, "carro"), (-18, -3, porta), (-3, 38, "carro"))):
+        # ⛑ 06/11/2026 (o julgamento da 4C): a faixa pula os arcos das rodas (z -33 a -21 e 21 a 33: a lataria cortada até y 11); por cima
+        # deles, ficava no ar (a lição o-decalque-no-ar) e no plano do pneu
+        for k, (z0, z1, g) in enumerate(((-39, -33, "carro"), (-21, -18, "carro"), (-18, -3, porta), (-3, 21, "carro"), (33, 38, "carro"))):
             faces = dict(so)
             faces[face] = "pintura2"
             m.cubo(f"faixa_{ld}{k}", (x, 8, z0), (x, 10, z1), "nada", faces=faces, grupo=g)
@@ -112,6 +114,31 @@ def modelo():
     decalques(m)
     giroflex(m)
     caixa(m)
+    # o que a picape dupla tem no mesmo plano (a geometria de antes dela, que o TrensTest não confere nos tipos da rua): a caixa da roda meio
+    # px acima do fundo da lataria (as de trás meio px para dentro da caixa de dentro da caçamba, em z); o aro 0,3 px para dentro do pneu (o aro só
+    # aparece sem o pneu); a lataria de trás cortada em volta das rodas de trás (o alto do pneu, y 10, era o alto dela: o vão da roda, com a
+    # caixa de dentro da caçamba por cima)
+    novos = []
+    for c in m.cubos:
+        n = c["nome"]
+        if n.startswith("caixa_de_roda_"):
+            c["de"][1] = 3.5
+            if n.startswith("caixa_de_roda_t"):
+                c["de"][2] += 0.5
+                c["ate"][2] -= 0.5
+        if n.startswith("aro_"):
+            s = 1 if c["de"][0] > 0 else -1
+            c["de"][0] -= s * 0.3
+            c["ate"][0] -= s * 0.3
+        if n == "lataria_tras":
+            (x0, y0, z0), (x1, y1, z1) = c["de"], c["ate"]
+            novos.append(dict(c, de=[-11, y0, z0], ate=[11, y1, z1]))
+            for ld, xa, xb in (("e", x0, -11), ("d", 11, x1)):
+                for k, (za, zb) in enumerate(((z0, 21), (33, z1))):
+                    novos.append(dict(c, nome=f"lataria_tras_{ld}{k}", de=[xa, y0, za], ate=[xb, y1, zb], faces=dict(c["faces"])))
+            continue
+        novos.append(c)
+    m.cubos = novos
     return m
 
 

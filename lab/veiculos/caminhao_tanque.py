@@ -205,7 +205,8 @@ def socorro(m):
     m.cubo("socorro_carretel_suporte_e", (1, 18, ZT1 + 2), (2, 34, ZT1 + 6), "aco_escuro", grupo=g)
     m.cubo("socorro_carretel_suporte_d", (17, 18, ZT1 + 2), (18, 34, ZT1 + 6), "aco_escuro", grupo=g)
     m.cubo("socorro_carretel_tambor", (2, 21, ZT1 + 2), (17, 31, ZT1 + 6), "rolo_lona", faces={"l": "aco", "o": "aco"}, grupo=g)
-    m.cubo("socorro_carretel_eixo", (2, 25, ZT1 + 3.5), (17, 27, ZT1 + 4.5), "aco_escuro", grupo=g)
+    # o eixo entra nos suportes (as pontas dentro deles: nenhuma face no plano do tambor nem do suporte)
+    m.cubo("socorro_carretel_eixo", (1.5, 25, ZT1 + 3.5), (17.5, 27, ZT1 + 4.5), "aco_escuro", grupo=g)
 
 
 META["notas"] = (

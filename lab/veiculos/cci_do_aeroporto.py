@@ -46,6 +46,8 @@ META = {
     "fundoSemRodas": 6,
     "extras": {"canhao_baixo": 0.0, "espelhos": 0.0},
     "foraDaCaixa": ["casa"],
+    # a exceção do raio (a base 9): o canhão do teto, só desenho, vai até ~110 px da origem
+    "desenho": 112,
     "cores": [["C8D43A", 60], ["B8302A", 40]],
     "notas": "",
 }
@@ -108,9 +110,12 @@ def cabine(m):
 def corpo(m):
     """O corpo do tanque: a saia com a faixa refletiva, os armários de persiana fechados, o teto com o passadiço e a traseira."""
     z0, z1 = Z_CAB + 2, L
-    gc.seg(m, "longarina_e", (-10, 9, -L + 4), (-6, 14, L - 2), "chassi", passo=24)
-    gc.seg(m, "longarina_d", (6, 9, -L + 4), (10, 14, L - 2), "chassi", passo=24)
-    gc.seg(m, "piso_corpo", (-MEIO + 1, 14, z0), (MEIO - 1, 15, z1 - 1), "chassi", {"c": "interior"}, passo=24)
+    # as longarinas: embaixo do assoalho da cabine (até y 13) e do piso do corpo (até y 14), sem face no plano deles
+    for ld, xa in (("e", -10), ("d", 6)):
+        gc.seg(m, f"longarina_{ld}", (xa, 9, -L + 4), (xa + 4, 13, Z_CAB - 1), "chassi", passo=24)
+        gc.seg(m, f"longarina_tras_{ld}", (xa, 9, Z_CAB - 1), (xa + 4, 14, L - 2), "chassi", passo=24)
+    # o piso do corpo meio px antes da caixa da roda da frente (z -50): nenhuma face no plano dela
+    gc.seg(m, "piso_corpo", (-MEIO + 1, 14, z0 - 0.5), (MEIO - 1, 15, z1 - 1), "chassi", {"c": "interior"}, passo=24)
     parede(m, "saia", z0, z1, 12, 20)
     # os armários: as persianas fechadas entre os montantes (do fim da cabine ao fim do corpo)
     montantes = (z0, -22, 10, 44, 66, z1 - 1)
@@ -121,7 +126,8 @@ def corpo(m):
     for z in montantes:
         for ld, x in (("e", -MEIO), ("d", MEIO - 1)):
             m.cubo(f"montante_{z}{ld}", (x, 20, z), (x + 1, 46, z + 1), "pintura")
-    parede(m, "borda", z0, z1, 46, Y_TETO)
+    # a borda de cima dos lados embaixo do teto (o teto vai de y 49 a 50, de lado a lado)
+    parede(m, "borda", z0, z1, 46, Y_TETO - 1)
     # o miolo do tanque (atrás das persianas: o que se vê é a persiana)
     m.cubo("tanque", (-MEIO + 2, 15, z0 + 1), (MEIO - 2, Y_TETO - 1, z1 - 2), "aco_escuro",
            faces={"n": "nada", "s": "nada", "l": "nada", "o": "nada", "b": "nada"})

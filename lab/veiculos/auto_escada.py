@@ -36,7 +36,7 @@ PIVO_LANCA = (0, 46, 54)
 # a escada: o lance de baixo (do pé, z 54, até a ponta, z -76) e os três que correm (cada um mais estreito, um pouco mais curto, dentro do de
 # antes); a extensão de cada um é um terço da Base9.extensao (até 120 px cada: 30 m com tudo)
 LANCE_BASE = (54, -76, 10, 46, 52)          # (z do pé, z da ponta, a meia largura dos trilhos, y de baixo, y de cima)
-LANCES = ((50, -74, 8.5, 46.5, 51), (46, -72, 7, 47, 50), (42, -70, 5.5, 47.5, 49))
+LANCES = ((50, -75, 8.5, 46.5, 51), (46, -74, 7, 47, 50), (42, -73, 5.5, 47.5, 49))
 
 META = {
     "tipo": "AUTO_ESCADA",
@@ -84,12 +84,15 @@ def cabine(m):
     m.cubo("testa", (-meio, 38, zf + 1), (meio, 44, zf + 2), "pintura2", faces={"s": "interior"})
     gc.seg(m, "teto_cabine", (-meio, 43, zf + 2), (meio, 44, Z_CAB), "pintura2", {"b": "interior"}, passo=18)
     m.cubo("radiador", (-7, 10, zf + 3), (7, 22, zf + 4), "aco_escuro", faces={"n": "radiador", "s": "nada"})
-    m.cubo("cabine_baixo", (-meio + 1, 8, zf + 4), (meio - 1, 17, Z_CAB), "chassi", faces={"c": "interior"})
+    # o miolo de baixo 0,5 px para dentro da lataria do lado (x 19): o aro da roda da frente (x 16 a 19) não divide o plano com ele
+    m.cubo("cabine_baixo", (-meio + 1.5, 8, zf + 4), (meio - 1.5, 17, Z_CAB), "chassi", faces={"c": "interior"})
     m.cubo("cabine_fundo", (-meio + 1, 17, Z_CAB - 1), (meio - 1, 43, Z_CAB), "interior")
-    parede(m, "quina_baixo", zf + 1, zf + 4, 8, 17)
-    parede(m, "quina", zf + 1, zf + 4, 17, 40)
+    # as quinas do lado atrás da chapa da frente (a frente, as colunas e a testa vão de z -83 a -82: nada no mesmo plano)
+    parede(m, "quina_baixo", zf + 2, zf + 4, 8, 17)
+    parede(m, "quina", zf + 2, zf + 4, 17, 40)
     parede(m, "degrau", zf + 4, zf + 9, 8, 17, "escada")
-    parede(m, "cabine_borda", zf + 1, Z_CAB, 40, 44, "pintura2", passo=18)
+    # a borda de cima do lado, embaixo do teto (o teto vai de y 43 a 44, de lado a lado) e atrás da testa
+    parede(m, "cabine_borda", zf + 2, Z_CAB, 40, 43, "pintura2", passo=18)
     zp0, zp1 = zf + 4, zf + 20
     m.grupo("porta_esquerda", (-meio, 28, zp0))
     m.grupo("porta_direita", (meio, 28, zp0))
@@ -113,13 +116,14 @@ def cabine(m):
     # o berço da ponta da escada, em cima da cabine (a escada recolhida apoia nele: nada no ar)
     for ld, x0 in (("e", -11), ("d", 9)):
         m.cubo(f"berco_pe_{ld}", (x0, 44, -71), (x0 + 2, 46, -67), "aco_escuro")
-    m.cubo("berco_trav", (-11, 45, -70), (11, 46, -68), "aco_escuro")
+    m.cubo("berco_trav", (-9, 45, -70), (9, 46, -68), "aco_escuro")
 
 
 def corpo(m):
     """O corpo: o piso de chapa, os armários de persiana dos dois lados entre os montantes, a faixa na cor 2, a saia e as caixas das sapatas."""
     meio = MEIO
-    gc.seg(m, "piso_corpo", (-meio + 1, 8, Z_CAB), (meio - 1, 9, L), "chassi", {"c": "interior"}, passo=24)
+    # o piso 0,5 px para dentro da lataria (o aro das rodas de trás) e até a traseira (z 83: a traseira é de 83 a 84)
+    gc.seg(m, "piso_corpo", (-meio + 1.5, 8, Z_CAB), (meio - 1.5, 9, L - 1), "chassi", {"c": "interior"}, passo=24)
     gc.seg(m, "deck", (-meio, Y_DECK - 1, Z_CAB), (meio, Y_DECK, L), "aco", {"b": "interior"}, passo=24)
     for k, (a, b) in enumerate(((Z_CAB, -44), (-36, 64), (72, L))):
         parede(m, f"saia{k}", a, b, 8, 14)
@@ -150,10 +154,13 @@ def lance(m, nome, grupo, z_pe, z_ponta, meia, y0, y1):
 def escada(m):
     """A mesa giratória (a casa), a escada (a falta_0: a escada inteira some na partida), a junta da lança, os lances, o cesto."""
     m.grupo("casa", PIVO_CASA)
+    # a mesa em cruz: o miolo e os dois braços da frente e de trás (pedaços que não se cobrem: nada no mesmo plano)
     m.cubo("mesa", (-12, Y_DECK, 38), (12, Y_DECK + 3, 58), "aco_escuro", grupo="casa")
-    m.cubo("mesa_b", (-8, Y_DECK, 34), (8, Y_DECK + 3, 62), "aco_escuro", grupo="casa")
+    m.cubo("mesa_f", (-8, Y_DECK, 34), (8, Y_DECK + 3, 38), "aco_escuro", grupo="casa")
+    m.cubo("mesa_t", (-8, Y_DECK, 58), (8, Y_DECK + 3, 62), "aco_escuro", grupo="casa")
     m.cubo("console", (12, Y_DECK + 3, 38), (17, Y_DECK + 9, 44), "aco", faces={"n": "cor:3A3C3A"}, grupo="casa")
-    for ld, x0 in (("e", -12), ("d", 10)):
+    # as orelhas da dobradiça por fora dos trilhos do lance de baixo (x 10 a 11): encostadas, sem dividir o plano
+    for ld, x0 in (("e", -13), ("d", 11)):
         m.cubo(f"orelha_{ld}", (x0, Y_DECK + 3, 50), (x0 + 2, PIVO_LANCA[1] + 2, 58), "pintura", grupo="casa")
     m.grupo("falta_0", PIVO_LANCA, pai="casa")
     m.grupo("junta_lanca", PIVO_LANCA, pai="falta_0")
@@ -171,17 +178,21 @@ def escada(m):
         m.grupo(g, (0, y0, zp), pai=pai)
         lance(m, f"lance{k}", g, zp, zt, meia, y0, y1)
         pai = g
-    # o cesto na ponta do último lance (a junta da caçamba: fica de nível)
+    # o cesto na ponta do último lance (a junta da caçamba: fica de nível). Recolhida, a ponta do último lance (z -73) fica dentro do lance de
+    # baixo (até z -76): o cesto mora na frente dele (de z -85 a -76, 1 px além da frente da cabine, por cima dela), no nível do último lance
+    # (o piso em y 47,5), preso na ponta pelo suporte; aberto em cima (o corrimão nos lados, na frente e atrás)
     zt = LANCES[-1][1]
-    m.grupo("junta_cacamba", (0, LANCES[-1][3], zt), pai=pai)
-    m.grupo("extra_cesto", (0, LANCES[-1][3], zt), pai="junta_cacamba")
+    y = LANCES[-1][3]
+    zc = LANCE_BASE[1]
+    m.grupo("junta_cacamba", (0, y, zt), pai=pai)
+    m.grupo("extra_cesto", (0, y, zt), pai="junta_cacamba")
     g = "extra_cesto"
-    m.cubo("cesto_piso", (-9, 44, zt - 10), (9, 45, zt - 2), "grade_aco", grupo=g)
+    m.cubo("cesto_suporte", (-2, y, zc), (2, y + 1, zt), "aco_escuro", grupo=g)
+    m.cubo("cesto_piso", (-9, y, zc - 9), (9, y + 1, zc), "grade_aco", grupo=g)
     for ld, x in (("e", -9), ("d", 8)):
-        m.cubo(f"cesto_lado_{ld}", (x, 45, zt - 10), (x + 1, 52, zt - 2), "grade_aco", grupo=g)
-    m.cubo("cesto_frente", (-9, 45, zt - 11), (9, 52, zt - 10), "grade_aco", grupo=g)
-    m.cubo("cesto_corrimao", (-9, 52, zt - 11), (9, 53, zt - 2), "aco", faces={"c": "aco"}, grupo=g)
-    m.cubo("cesto_suporte", (-2, 44, zt - 2), (2, 47, zt + 1), "aco_escuro", grupo=g)
+        m.cubo(f"cesto_lado_{ld}", (x, y + 1, zc - 9), (x + 1, y + 9, zc), "grade_aco", grupo=g)
+    m.cubo("cesto_frente", (-8, y + 1, zc - 9), (8, y + 9, zc - 8), "grade_aco", grupo=g)
+    m.cubo("cesto_corrimao", (-8, y + 8, zc - 1), (8, y + 9, zc), "aco", grupo=g)
 
 
 def acessorios(m):
@@ -213,9 +224,12 @@ def modelo():
     acessorios(m)
     gc.grupos_vazios(m, "porta_malas")
     gc.rodas_eixos(m, MEIO - 3, EIXOS, raio=8, largura=5, duplas={2})
+    # as caixas das rodas de trás em cima do piso do corpo (y 9: encostadas, sem dividir o plano); as da frente ficariam dentro do miolo de
+    # baixo da cabine (escondidas, no plano de cima dele): saem
+    m.cubos = [c for c in m.cubos if c["nome"] not in ("caixa_de_roda_0e", "caixa_de_roda_0d")]
     for c in m.cubos:
         if c["nome"].startswith("caixa_de_roda"):
-            c["de"][1] = 8
+            c["de"][1] = 9
     return m
 
 

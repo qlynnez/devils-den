@@ -97,6 +97,9 @@ public class DevilsDenDev implements ModInitializer {
 		// e a pá carregadeira da mina com as poses da base 9, o fora de estrada basculado e o sem pneu, a carroça, a bicicleta no poste e as trocadas,
 		// o táxi na rua e nos pontos, o mototáxi, o carro-forte no banco e o arrombado da rodovia, o vagão por dentro)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos3C.registrar(dispatcher));
+		// a frente 4C da decoração parte 3 (05/11/2026): a câmera e a contagem dos veículos novos e das trocas
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos4C.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa4C.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa3C.registrar(dispatcher));
 		// a frente 2S da decoração parte 3 (30/10/2026): /dd saude2s ir COISA INDICE VISTA DIST ALT e /dd saude2s contar RAIO (os setores do
 		// hospital, as peças novas da saúde, as cenas, o socorro e os interiores da base)

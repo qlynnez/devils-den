@@ -56,9 +56,11 @@ META = {
 }
 
 
-def shelter(m, g, y0, z0, z1, porta_grupo=True):
+def shelter(m, g, y0, z0, z1, porta_grupo=True, escadinha=True):
     """A caixa do shelter (de y0, de z0 a z1) no grupo g: as chapas de 1 px (as faces de dentro claras), as nervuras dos lados, os cantos, o
-    vão da porta atrás (à esquerda, de x -16 a -2) e a escadinha. 'porta_grupo': a porta fechada no acessório (no caminhão) ou fixa (na peça)."""
+    vão da porta atrás (à esquerda, de x -16 a -2) e a escadinha. 'porta_grupo': a porta fechada no acessório (no caminhão) ou fixa (na peça).
+    Os CANTOS de aço saem 0,5 px para baixo e para cima da caixa (o shelter apoia neles: nos travadores do caminhão; nenhuma face no plano do
+    piso nem do teto). 'escadinha': a pendurada debaixo da porta (na peça; no caminhão a porta dá na beira da plataforma)."""
     y1 = y0 + ALTO
     m.cubo(f"{g}_piso", (-MEIA, y0, z0), (MEIA, y0 + 1, z1), "pintura", faces={"c": CLARO}, grupo=g)
     m.cubo(f"{g}_teto", (-MEIA, y1 - 1, z0), (MEIA, y1, z1), "pintura", faces={"b": CLARO}, grupo=g)
@@ -76,13 +78,14 @@ def shelter(m, g, y0, z0, z1, porta_grupo=True):
     m.cubo(f"{g}_tras_cima", (-16, y0 + 23, zt), (-2, y1 - 1, z1), "pintura", faces={"n": CLARO}, grupo=g)
     # os cantos de aço (os oito: os travadores pegam os de baixo)
     for k, (xa, za) in enumerate(((-MEIA - 0.5, z0 - 0.5), (MEIA - 2.5, z0 - 0.5), (-MEIA - 0.5, z1 - 2.5), (MEIA - 2.5, z1 - 2.5))):
-        m.cubo(f"{g}_canto_baixo_{k}", (xa, y0, za), (xa + 3, y0 + 2, za + 3), "aco_escuro", grupo=g)
-        m.cubo(f"{g}_canto_alto_{k}", (xa, y1 - 2, za), (xa + 3, y1, za + 3), "aco_escuro", grupo=g)
+        m.cubo(f"{g}_canto_baixo_{k}", (xa, y0 - 0.5, za), (xa + 3, y0 + 2, za + 3), "aco_escuro", grupo=g)
+        m.cubo(f"{g}_canto_alto_{k}", (xa, y1 - 2, za), (xa + 3, y1 + 0.5, za + 3), "aco_escuro", grupo=g)
     # a escadinha de dois degraus pendurada debaixo da porta
-    for k, (xa, xb) in enumerate(((-16, -15), (-3, -2))):
-        m.cubo(f"{g}_escadinha_lado_{k}", (xa, y0 - 8, z1), (xb, y0, z1 + 1), "aco_escuro", grupo=g)
-    for k, y in enumerate((y0 - 7, y0 - 3)):
-        m.cubo(f"{g}_escadinha_degrau_{k}", (-15, y, z1), (-3, y + 1, z1 + 2), "aco_escuro", grupo=g)
+    if escadinha:
+        for k, (xa, xb) in enumerate(((-16, -15), (-3, -2))):
+            m.cubo(f"{g}_escadinha_lado_{k}", (xa, y0 - 8, z1), (xb, y0, z1 + 1), "aco_escuro", grupo=g)
+        for k, y in enumerate((y0 - 7, y0 - 3)):
+            m.cubo(f"{g}_escadinha_degrau_{k}", (-15, y, z1), (-3, y + 1, z1 + 2), "aco_escuro", grupo=g)
     if not porta_grupo:
         m.cubo(f"{g}_porta", (-16, y0 + 1, z1 - 0.7), (-2, y0 + 23, z1 - 0.2), "pintura", faces={"n": CLARO}, grupo=g)
         m.cubo(f"{g}_macaneta", (-5, y0 + 11, z1 - 0.2), (-3, y0 + 12, z1 + 0.5), "aco_escuro", grupo=g)
@@ -115,12 +118,13 @@ def mastro(m, g, y0, z0, z1):
 
 
 def macas(m, g, y0, z0, z1):
-    """As duas macas nos suportes da parede da esquerda (uma em cima da outra) e a da direita no chão, com o lençol."""
-    for k, (x0, y) in enumerate(((-MEIA + 1, y0 + 6), (-MEIA + 1, y0 + 15), (MEIA - 11, y0 + 1))):
-        m.cubo(f"{g}_maca_{k}", (x0 + 0.5, y, z0 + 8), (x0 + 9.5, y + 1, z1 - 12), "cor:4A5236", grupo=g)
-        m.cubo(f"{g}_lencol_{k}", (x0 + 1.5, y + 1, z0 + 10), (x0 + 8.5, y + 1.5, z1 - 22), "cor:C8C6BC", grupo=g)
+    """As duas macas nos suportes da parede da esquerda (uma em cima da outra) e a da direita no chão, depois do armário, com o lençol; cada
+    maca com 2 m (32 px: ⛑ 06/11/2026, o julgamento da 4C: eram 70 px, 4,4 m)."""
+    for k, (x0, y, za) in enumerate(((-MEIA + 1, y0 + 6, z0 + 10), (-MEIA + 1, y0 + 15, z0 + 10), (MEIA - 11, y0 + 1, z0 + 20))):
+        m.cubo(f"{g}_maca_{k}", (x0 + 0.5, y, za), (x0 + 9.5, y + 1, za + 32), "cor:4A5236", grupo=g)
+        m.cubo(f"{g}_lencol_{k}", (x0 + 1.5, y + 1, za + 2), (x0 + 8.5, y + 1.5, za + 24), "cor:C8C6BC", grupo=g)
         if k < 2:
-            for j, z in enumerate((z0 + 8, z1 - 13)):
+            for j, z in enumerate((za, za + 31)):
                 m.cubo(f"{g}_suporte_{k}{j}", (x0, y - 1, z), (x0 + 10, y, z + 1), "aco_escuro", grupo=g)
     m.cubo(f"{g}_armario", (MEIA - 7, y0 + 1, z0 + 1), (MEIA - 1, y0 + 20, z0 + 14), CLARO, faces={"o": "cor:8A8A80"}, grupo=g)
 
@@ -166,9 +170,10 @@ def modelo():
     m.amassa = False
     ctm.base_6x6(m)
     plataforma(m)
-    y0 = Y_PLATAFORMA
+    # a caixa 1 px acima da plataforma: os cantos de baixo (0,5 px abaixo dela) em cima dos travadores (0,5 px)
+    y0 = Y_PLATAFORMA + 1
     m.grupo("extra_shelter", (0, 0, 0))
-    shelter(m, "extra_shelter", y0, ZS0, ZS1)
+    shelter(m, "extra_shelter", y0, ZS0, ZS1, escadinha=False)
     m.grupo("extra_shelter_cruz", (0, 0, 0))
     cruz(m, "extra_shelter_cruz", y0, ZS0, ZS1)
     m.grupo("extra_shelter_mastro", (0, 0, 0))

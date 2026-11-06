@@ -1,0 +1,484 @@
+# A FRENTE 4C (05/11/2026, a decoração parte 3, a onda 4, o Carros: a viatura com os acessórios, as persianas abertas, a frota dos bombeiros e o
+# auto-escada, as viaturas carregadas e o helicóptero amarrado e de resgate, a pá do rotor, o caminhão-tanque militar, o do shelter e a caixa
+# apeada, o reboque de um eixo, a carreta de contêiner, o CCI do aeroporto, os calços e a caixa de isopor, a perfuratriz e o pipa da mina, a
+# bicicleta infantil, na calçada da vila e na frente da escola): a 1ª rodada, num mundo NOVO (teste_d3_4c), a semente 20261003. Cada coisa pela busca do jogo a partir da ORIGEM FIXA na
+# metrópole das rodadas (-2720, -4573; o /dd ir), a mesma do Veiculos4CNasBuscasTest: a volta à origem antes de cada busca (a busca parte do
+# jogador); primeiro a câmera alta em cima (os chunks se desenham), depois a de 3/4 (os veículos a 5 a 12 blocos, de lado as poses, os miúdos a
+# 2 a 3). Na chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt com
+# renderClouds:"false".
+mundo teste_d3_4c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+# ------------------------------------------------------------------------------------------ a cidade: a viatura
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_antena 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_antena_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena_torta 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena_torta
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_antena_partida 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_antena_partida 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_antena_partida
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_farol 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_farol 0 frente 6 2
+sincronizar 3000
+esperar 120
+foto d4c_viatura_farol
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_giroflex_torto 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_torto 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d4c_viatura_giroflex_torto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_giroflex_pendurado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_giroflex_pendurado 0 outro_lado 5 1
+sincronizar 3000
+esperar 120
+foto d4c_viatura_giroflex_pendurado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_microfone 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_microfone 0 lado 4 1
+sincronizar 3000
+esperar 120
+foto d4c_viatura_microfone
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir viatura_colete 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir viatura_colete 0 diagonal 5 3
+sincronizar 3000
+esperar 120
+foto d4c_viatura_colete
+# ------------------------------------------------------------------------------------------ os bombeiros
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir persianas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir persianas_todas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas_todas 0 diagonal 9 3
+sincronizar 3000
+esperar 120
+foto d4c_persianas_todas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir persianas_caidas 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir persianas_caidas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas_caidas
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_resgate_aberto 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate_aberto 0 lado 9 2
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate_aberto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_tanque 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_tanque 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_auto_tanque
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir picape_de_comando 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir picape_de_comando 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_picape_de_comando
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_resgate_no_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_resgate_no_resgate 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_auto_resgate_no_resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_escada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada 0 diagonal 12 4
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_escada_erguida 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada_erguida 0 diagonal 18 9
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_erguida
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_escada_janela 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada_janela 0 diagonal 20 10
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_janela
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir auto_escada_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir auto_escada_torta 0 diagonal 18 8
+sincronizar 3000
+esperar 120
+foto d4c_auto_escada_torta
+# ------------------------------------------------------------------------------------------ a calçada: a bicicleta infantil
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir bicicleta_infantil 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir bicicleta_infantil_tombada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil_tombada 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_tombada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir bicicleta_infantil_na_escola 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir bicicleta_infantil_na_escola 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d4c_bicicleta_infantil_na_escola
+# ------------------------------------------------------------------------------------------ as bases militares
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir jipe_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir jipe_carregado 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_jipe_carregado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir caminhao_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir caminhao_carregado 0 diagonal_tras 9 4
+sincronizar 3000
+esperar 120
+foto d4c_caminhao_carregado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir blindado_carregado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir blindado_carregado 0 diagonal_tras 8 4
+sincronizar 3000
+esperar 120
+foto d4c_blindado_carregado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir helicoptero_amarrado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_amarrado 0 diagonal 15 7
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_amarrado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir helicoptero_resgate 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_resgate 0 outro_lado 10 3
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_resgate
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir helicoptero_escorado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir helicoptero_escorado 0 diagonal_tras 11 4
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_escorado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir pa_do_rotor 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir pa_do_rotor 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d4c_pa_do_rotor
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir tanque_militar 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir tanque_militar 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_tanque_militar
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir tanque_na_linha 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir tanque_na_linha 0 diagonal_tras 13 6
+sincronizar 3000
+esperar 120
+foto d4c_tanque_na_linha
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir shelter_comunicacoes 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir shelter_comunicacoes 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_shelter_comunicacoes
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir shelter_ambulancia 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir shelter_ambulancia 0 diagonal_tras 10 3
+sincronizar 3000
+esperar 120
+foto d4c_shelter_ambulancia
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir shelter_apeado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir shelter_apeado 0 diagonal 9 3
+sincronizar 3000
+esperar 120
+foto d4c_shelter_apeado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir reboque 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir reboque 0 diagonal 5 2
+sincronizar 3000
+esperar 120
+foto d4c_reboque
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir reboque_engatado 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir reboque_engatado 0 lado 9 3
+sincronizar 3000
+esperar 120
+foto d4c_reboque_engatado
+# ------------------------------------------------------------------------------------------ os aeroportos
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir carreta_de_conteiner 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir carreta_de_conteiner 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_carreta_de_conteiner
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir cci_no_quartel 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir cci_no_quartel 0 diagonal 12 4
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_quartel
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir cci_no_destroco 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir cci_no_destroco 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_cci_no_destroco
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir calcos 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir calcos 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_calcos
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir caixa_de_isopor 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir caixa_de_isopor 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_caixa_de_isopor
+# ------------------------------------------------------------------------------------------ a mina
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir perfuratriz_em_pe 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_em_pe 0 diagonal 16 9
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_em_pe
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir perfuratriz_deitada 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_deitada 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_deitada
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir perfuratriz_torta 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir perfuratriz_torta 0 diagonal 15 6
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_torta
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 120
+comando dd veiculos4c ir pipa 0 cima 0 40
+sincronizar 6000
+esperar 500
+comando dd veiculos4c ir pipa 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_pipa

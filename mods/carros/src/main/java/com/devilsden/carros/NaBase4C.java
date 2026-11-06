@@ -37,8 +37,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * Pelo Militares.montar (a pintura da base, o grau, a ferrugem). Conta pura, guardada pela base.
  */
 public final class NaBase4C {
-	public static final long SAL_DAS_TROCAS = 0xCA77_0075L;
-	public static final long SAL_DOS_NOVOS = 0xCA77_0076L;
+	public static final long SAL_DAS_TROCAS = 0xCA77_0085L;
+	public static final long SAL_DOS_NOVOS = 0xCA77_0086L;
 	static final double CARREGADA = 0.35;
 	static final double HELICOPTERO_AMARRADO = 0.30;
 	static final double HELICOPTERO_RESGATE = 0.20;
@@ -47,8 +47,8 @@ public final class NaBase4C {
 	static final double REBOQUE_NO_JIPE = 0.20;
 	static final double TANQUE_NOS_TANQUES = 0.55;
 	static final double TANQUE_NA_LINHA = 0.30;
-	static final double SHELTER_NAS_ANTENAS = 0.45;
-	static final double APEADO_NAS_ANTENAS = 0.25;
+	static final double SHELTER_NAS_ANTENAS = 0.40;
+	static final double APEADO_NAS_ANTENAS = 0.40;
 	static final double SHELTER_NA_BARRACA = 0.50;
 	static final double REBOQUE_NO_ACAMPAMENTO = 0.55;
 
@@ -139,6 +139,14 @@ public final class NaBase4C {
 		return aberta == c.portaAberta() ? n : n.comEstado(n.vidro(), aberta, n.portaFaltando() == aberta ? -1 : n.portaFaltando(), n.amassado());
 	}
 
+	/** A pose do veículo da base (o NaBase.construir): o blindado da escotilha aberta sem a fechada (a falta_0); o resto, o repouso. */
+	public static Mecanismo pose(Carro c) {
+		if (c.tipo() == TipoDeCarro.BLINDADO && (c.extras() & c.tipo().bit("tropa_escotilha")) != 0) {
+			return Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, 1));
+		}
+		return Mecanismo.REPOUSO;
+	}
+
 	// ============================================================================================== a base
 
 	/** Os veículos da base com a 4C (as trocas e os novos); sem a 4C, os de antes. Guardados pela base. */
@@ -206,7 +214,8 @@ public final class NaBase4C {
 				novos.add(pa);
 			}
 		}
-		// as vagas vazias do pátio: o caminhão-tanque, o do shelter ou o reboque; e o reboque engatado no jipe
+		// as vagas vazias do pátio: o caminhão-tanque, o do shelter, o reboque ou o shelter apeado nos macacos (⛑ 06/11/2026, o julgamento da 4C:
+		// junto das antenas ele quase nunca cabia, 1 em 55 bases; na vaga, a caixa de 6 x 3 blocos cabe); e o reboque engatado no jipe
 		int vagas = 0;
 		for (DesenhosDaBase.Parte parte : partes(p, "patio")) {
 			for (double[] vaga : vagasVazias(p, parte, saida)) {
@@ -215,9 +224,15 @@ public final class NaBase4C {
 				}
 				double u = r.nextDouble();
 				long sv = r.nextLong();
-				TipoDeCarro t = u < 0.40 ? TipoDeCarro.CAMINHAO_TANQUE_MILITAR : u < 0.75 ? TipoDeCarro.CAMINHAO_COM_SHELTER : TipoDeCarro.REBOQUE_MILITAR;
-				Carro c = Militares.montar(t, vaga[0], vaga[1], chao, (float) vaga[2], grau(sv), base, sv);
-				c = vestir(c, new SplittableRandom(Povoados.mistura(sv ^ 0x7E57L)), "patio");
+				TipoDeCarro t = u < 0.35 ? TipoDeCarro.CAMINHAO_TANQUE_MILITAR : u < 0.62 ? TipoDeCarro.CAMINHAO_COM_SHELTER
+						: u < 0.82 ? TipoDeCarro.REBOQUE_MILITAR : TipoDeCarro.PECA_SHELTER;
+				Carro c;
+				if (t == TipoDeCarro.PECA_SHELTER) {
+					c = apeado(vaga[0], vaga[1], chao, (float) vaga[2], base, sv);
+				} else {
+					c = Militares.montar(t, vaga[0], vaga[1], chao, (float) vaga[2], grau(sv), base, sv);
+					c = vestir(c, new SplittableRandom(Povoados.mistura(sv ^ 0x7E57L)), "patio");
+				}
 				if (cabe(p, c, ocupadas)) {
 					novos.add(c);
 					vagas++;
@@ -233,7 +248,13 @@ public final class NaBase4C {
 				continue;
 			}
 			Carro rb = engatado(c, chao, base, q);
-			if (cabe(p, rb, ocupadas)) {
+			// o olhal encosta no para-choque do jipe (a mesma coluna): as colunas do próprio jipe não contam
+			Set<Long> doJipe = new HashSet<>();
+			ocupar(c, doJipe);
+			Set<Long> semOJipe = new HashSet<>(ocupadas);
+			semOJipe.removeAll(doJipe);
+			if (cabe(p, rb, semOJipe)) {
+				ocupar(rb, ocupadas);
 				novos.add(rb);
 			}
 		}
@@ -274,10 +295,7 @@ public final class NaBase4C {
 					novos.add(posto);
 				}
 			} else if (u < SHELTER_NAS_ANTENAS + APEADO_NAS_ANTENAS) {
-				TipoDeCarro tp = TipoDeCarro.PECA_SHELTER;
-				Pinturas.Pintura pp = Pinturas.militar(tp, base, new SplittableRandom(Povoados.mistura(sv ^ 0xA9EL)));
-				Carro c = new Carro(tp, 0, 0, chao, 0, 0, 0, Postura.Apoio.CHAO, pp.cor(), pp.cor2(), 2, 0, 0, -1, -1, 0,
-						(pp.extras() & ~(tp.bit("cruz") | tp.bit("mastro"))) | tp.bit("mastro"), 0, sv);
+				Carro c = apeado(0, 0, chao, 0, base, sv);
 				Carro posto = aoLado(p, parte, c, r, ocupadas);
 				if (posto != null) {
 					novos.add(posto);
@@ -309,6 +327,14 @@ public final class NaBase4C {
 		}
 		saida.addAll(novos);
 		return List.copyOf(saida);
+	}
+
+	/** O shelter apeado nos macacos (a PECA_SHELTER): a pintura da base, o mastro das comunicações. */
+	private static Carro apeado(double x, double z, double chao, float rumo, long base, long sv) {
+		TipoDeCarro tp = TipoDeCarro.PECA_SHELTER;
+		Pinturas.Pintura pp = Pinturas.militar(tp, base, new SplittableRandom(Povoados.mistura(sv ^ 0xA9EL)));
+		return new Carro(tp, x, z, chao, rumo, 0, 0, Postura.Apoio.CHAO, pp.cor(), pp.cor2(), 2, 0, 0, -1, -1, 0,
+				(pp.extras() & ~(tp.bit("cruz") | tp.bit("mastro"))) | tp.bit("mastro"), 0, sv);
 	}
 
 	/** O grau do veículo novo (o parado 70%, o avariado 22%, o destruído 8%). */
@@ -383,18 +409,21 @@ public final class NaBase4C {
 		double yaw = Math.toRadians(caca.rumo());
 		double fx = -Math.sin(yaw);
 		double fz = Math.cos(yaw);
-		for (int lado : new int[] {1, -1}) {
-			// a direita do caça (-fz, fx) vezes o lado, a 8 blocos do meio (a asa tem 4,75 de meia envergadura)
-			double dx = -fz * lado;
-			double dz = fx * lado;
-			double x = caca.x() + dx * 8;
-			double z = caca.z() + dz * 8;
-			// de costas para o caça: a frente aponta para longe dele
-			float rumo = Trens.rumo(dx, dz);
-			Carro c = Militares.montar(t, x, z, chao, rumo, 0, base, sv);
-			c = c.comPintura(c.cor(), c.cor2(), c.extras() | t.bit("tampas") | t.bit("mangueira_puxada"));
-			if (cabe(p, c, ocupadas) && livreAte(p, x, z, dx, dz, 8 - 4.75 - 0.5)) {
-				return c;
+		for (double d : new double[] {9, 10, 11}) {
+			for (int lado : new int[] {1, -1}) {
+				// a direita do caça (-fz, fx) vezes o lado, a 'd' blocos do meio (a asa tem 4,75 de meia envergadura; o caminhão, 4 de meio
+				// comprimento: a traseira fora da asa, a mangueira de 3,5 por baixo dela, até perto da fuselagem)
+				double dx = -fz * lado;
+				double dz = fx * lado;
+				double x = caca.x() + dx * d;
+				double z = caca.z() + dz * d;
+				// de costas para o caça: a frente aponta para longe dele
+				float rumo = Trens.rumo(dx, dz);
+				Carro c = Militares.montar(t, x, z, chao, rumo, 0, base, sv);
+				c = c.comPintura(c.cor(), c.cor2(), c.extras() | t.bit("tampas") | t.bit("mangueira_puxada"));
+				if (livreAte(p, x, z, dx, dz, d - 1.5) && cabe(p, c, ocupadas)) {
+					return c;
+				}
 			}
 		}
 		return null;

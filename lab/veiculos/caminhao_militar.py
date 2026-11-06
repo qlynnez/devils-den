@@ -93,7 +93,8 @@ def carregado(m):
         # (o fundo do rolo 0,3 px acima do de baixo da barra do arco: as duas faces não dividem o plano)
         gc.seg(m, f"tropa_rolo_{ld}", (x0, Y_ARCO - 0.7, ZC0), (x1, Y_ARCO + 3, ZC1), "lona", grupo=g, passo=25)
         for k, z in enumerate((ZC0 + 8, 14, ZC1 - 10)):
-            m.cubo(f"tropa_amarra_{ld}{k}", (x0 - 0.3, Y_ARCO - 1.3, z), (x1 + 0.3, Y_ARCO + 3.3, z + 1), "cor:2E2E2A", grupo=g)
+            # (o alto no px inteiro: a altura do perfil é a do modelo, o CarrosTest)
+            m.cubo(f"tropa_amarra_{ld}{k}", (x0 - 0.3, Y_ARCO - 1.3, z), (x1 + 0.3, Y_ARCO + 4, z + 1), "cor:2E2E2A", grupo=g)
     g = "extra_tropa_carga_caida"
     m.grupo(g, (0, 0, 0))
     for k, (x0, z0, w, h, cor) in enumerate(((-16, ZC1 - 14, 9, 7, "56603A"), (-4, ZC1 - 10, 8, 6, "4E5A3C"), (6, ZC1 - 16, 8, 9, "5C6440"))):

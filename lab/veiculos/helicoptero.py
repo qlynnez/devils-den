@@ -191,7 +191,8 @@ def acessorios_4c(m):
         gc.seg(m, f"travas_pa_{k}", (-4, y0, za), (4, y1, zb), "aco_escuro", grupo=g, passo=28)
         # a meia de lona na ponta (o saco que cobre os últimos 8 px) e a corda até a argola no chão
         # (a da frente começa 1 px antes da ponta: a ponta da pá fica no raio de antes, 141 px)
-        zm0, zm1 = (za + 1, za + 9) if k == 0 else (zb - 8, zb)
+        # (a de trás passa 0,3 px da ponta: a face dela não divide o plano com a da ponta da pá)
+        zm0, zm1 = (za + 1, za + 9) if k == 0 else (zb - 8, zb + 0.3)
         m.cubo(f"travas_meia_{k}", (-5, y0 - 1, zm0), (5, y1 + 1, zm1), "lona", grupo=g)
         zc = zm0 + 3 if k == 0 else zm1 - 4
         m.cubo(f"travas_corda_{k}", (-0.5, 1, zc), (0.5, y0 - 1, zc + 1), "cor:3A3428", grupo=g)
@@ -206,7 +207,8 @@ def acessorios_4c(m):
     g = "extra_travas_escora"
     m.grupo(g, (0, 0, 0))
     for ld, x0 in (("e", -5), ("d", 4)):
-        m.cubo(f"travas_escora_perna_{ld}", (x0, 0, 30), (x0 + 1, 24, 31), "aco_escuro", grupo=g)
+        # a perna entra no pé e no berço (0,3 px: as faces não dividem o plano com as deles)
+        m.cubo(f"travas_escora_perna_{ld}", (x0, 0.3, 30), (x0 + 1, 23.7, 31), "aco_escuro", grupo=g)
         m.cubo(f"travas_escora_pe_{ld}", (x0 - 1, 0, 28), (x0 + 2, 1, 33), "aco_escuro", grupo=g)
     m.cubo("travas_escora_berco", (-6, 23, 29), (6, 24, 32), "aco", grupo=g)
     g = "extra_socorro_cruz"

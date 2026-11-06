@@ -98,6 +98,17 @@ def modelo():
         m.cubo(f"holofote_lampada_{k}", (x0, y1 + 3, 60), (x0 + 6, y1 + 7, 64), "aco", faces={"s": "farol"}, grupo=g)
     gc.grupos_vazios(m, "porta_malas")
     cam.rodas(m, EIXOS, duplas={1}, tracao={1})
+    # as faces que não se cobrem (os ajustes do caminhão militar, caminhao_tanque_militar.fim_6x6, e os do corpo daqui): os degraus e os
+    # para-barros embaixo do assoalho e do piso do corpo; a caixa da roda da frente embaixo do assoalho; a cinta do diesel por dentro da saia
+    for c in m.cubos:
+        if c["nome"].startswith(("degraus_fundo_", "para_barro_")) and c["ate"][1] >= cam.Y_PISO - 1:
+            c["ate"][1] = cam.Y_PISO - 1
+        if c["nome"].startswith("para_barro_"):
+            c["ate"][1] = 16
+        if c["nome"].startswith("caixa_de_roda_0"):
+            c["ate"][1] = cam.Y_PISO - 2
+        if c["nome"].startswith("cinta_diesel_alto_"):
+            c["de"][0] = -cam.MEIO + 1
     return m
 
 

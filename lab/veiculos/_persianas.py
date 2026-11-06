@@ -109,7 +109,8 @@ def carregar(m, grupo, ld, sinal, meio, y0, y1, z0, z1, i):
                 break
             xa, xb = _x(sinal, meio, 1.2, 4.2)
             m.cubo(f"carga_rolo_{ld}{i}{k}", (xa, y0, za + 1), (xb, y0 + 6, za + 5), LONA, grupo=grupo)
-            m.cubo(f"carga_rolo_b_{ld}{i}{k}", (xa, y0 + 1, za), (xb, y0 + 5, za + 6), LONA, grupo=grupo)
+            # a cruz do rolo redondo: a de pé 0,2 px mais estreita (as faces de lado no plano da outra piscavam)
+            m.cubo(f"carga_rolo_b_{ld}{i}{k}", (xa + 0.2, y0 + 1, za), (xb - 0.2, y0 + 5, za + 6), LONA, grupo=grupo)
             # o segundo rolo, atrás do primeiro (encostado de costas)
             xc, xd = _x(sinal, meio, 4.2, 7.2)
             m.cubo(f"carga_rolo_c_{ld}{i}{k}", (xc, y0, za + 1), (xd, y0 + 6, za + 5), LONA, grupo=grupo)

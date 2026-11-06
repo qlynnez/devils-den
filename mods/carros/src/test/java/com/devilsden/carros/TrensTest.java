@@ -610,8 +610,12 @@ class TrensTest {
 	 */
 	// ⛑ 31/10/2026 (a frente 3C): o carro-forte tem a cabine do caminhão baú (lab/veiculos/_caminhao.py) e a bicicleta de peças é a de hoje:
 	// as brigas da cabine e as da bicicleta (o aro no pneu) são delas
+	// ⛑ 06/11/2026 (a frente 4C): a bicicleta infantil tem as rodas da bicicleta de hoje (lab/veiculos/_duas_rodas.py, roda: o aro no plano do
+	// pneu, que só aparece sem ele); os outros tipos novos da 4C não têm briga nenhuma (os de desenho emprestado, o auto-resgate da cabine do
+	// caminhão e a picape de comando da picape dupla, foram acertados no próprio modelo)
 	private static final Map<TipoDeCarro, TipoDeCarro> CORTADOS = Map.of(TipoDeCarro.HATCH_SEM_TETO, TipoDeCarro.HATCH, TipoDeCarro.SEDA_SEM_TETO,
-			TipoDeCarro.SEDA, TipoDeCarro.CARRO_FORTE, TipoDeCarro.CAMINHAO_BAU, TipoDeCarro.BICICLETA_DEPENADA, TipoDeCarro.BICICLETA);
+			TipoDeCarro.SEDA, TipoDeCarro.CARRO_FORTE, TipoDeCarro.CAMINHAO_BAU, TipoDeCarro.BICICLETA_DEPENADA, TipoDeCarro.BICICLETA,
+			TipoDeCarro.BICICLETA_INFANTIL, TipoDeCarro.BICICLETA);
 
 	/** As brigas de um tipo: a contagem das faces pintadas, cada briga por extenso e o par dela (os nomes sem a zona do amassado, e o eixo). */
 	private record Brigas(int pintadas, List<String> textos, List<String> pares) {

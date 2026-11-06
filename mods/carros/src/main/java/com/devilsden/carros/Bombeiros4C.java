@@ -40,16 +40,18 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * Cada coisa num sorteio à parte (os SAL), pela semente do veículo ou do quartel: os veículos de antes não andam. Conta pura, guardada.
  */
 public final class Bombeiros4C {
-	public static final long SAL_DAS_PERSIANAS = 0xCA77_0071L;
-	public static final long SAL_DA_FROTA = 0xCA77_0072L;
-	public static final long SAL_DA_ESCADA = 0xCA77_0073L;
-	public static final long SAL_DO_RESGATE = 0xCA77_0074L;
+	public static final long SAL_DAS_PERSIANAS = 0xCA77_0081L;
+	public static final long SAL_DA_FROTA = 0xCA77_0082L;
+	public static final long SAL_DA_ESCADA = 0xCA77_0083L;
+	public static final long SAL_DO_RESGATE = 0xCA77_0084L;
 	static final double PERSIANAS = 0.35;
 	static final double CHEIO = 0.60;
 	static final double CAIU = 0.45;
 	static final double FROTA_NA_BAIA = 0.55;
 	static final double RESGATE_NA_RODOVIA = 0.5;
 	static final double ESCADA_NA_METROPOLE = 0.25;
+	/** A frota no meio-fio da fachada dos quartéis sem o caminhão de antes ali (o auto-resgate, o auto-tanque, a picape). */
+	static final double FROTA_NA_FRENTE = 0.30;
 	/** Os compartimentos de cada lado (o caminhão de bombeiro e o auto-resgate: 4 e 4; os k da esquerda de 0 a 3, os da direita de 4 a 7). */
 	static final int POR_LADO = 4;
 	/** O meio de cada compartimento em z (px, da frente para trás): o do caminhão de bombeiro e o do auto-resgate. */
@@ -221,13 +223,91 @@ public final class Bombeiros4C {
 			}
 		}
 		// o auto-escada no meio-fio da fachada, nos quartéis da metrópole
+		List<Carro> naFrente = new ArrayList<>();
 		if (cidade != null && cidade.metropole()) {
 			Item escada = escadaNaFachada(rodovias, p, sc);
 			if (escada != null) {
 				l.add(escada);
+				naFrente.add(escada.carro());
+			}
+		}
+		// a frota no meio-fio da fachada (FROTA_NA_FRENTE dos quartéis sem o caminhão de antes ali): o auto-resgate, o auto-tanque ou a picape
+		SplittableRandom rf = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL_DA_FROTA ^ 0xF4E7EL));
+		double uf = rf.nextDouble();
+		double qual = rf.nextDouble();
+		long sf = rf.nextLong();
+		boolean comBombeiro = NaFrente.doPredio(rodovias, p).stream().anyMatch(c -> c.tipo() == TipoDeCarro.BOMBEIRO);
+		if (!comBombeiro && uf < FROTA_NA_FRENTE) {
+			TipoDeCarro t = qual < 0.35 ? TipoDeCarro.AUTO_RESGATE : qual < 0.65 ? TipoDeCarro.CAMINHAO_TANQUE : TipoDeCarro.PICAPE_DE_COMANDO;
+			SplittableRandom q2 = new SplittableRandom(Povoados.mistura(sf));
+			Carro molde = frota(t, 0, 0, 0, 0, sc, q2);
+			Carro c = naFachada(rodovias, p, molde, (q2.nextDouble() - 0.5) * 4, naFrente);
+			if (c != null) {
+				if (t == TipoDeCarro.AUTO_RESGATE && q2.nextDouble() < PERSIANAS) {
+					Object[] pa = persianasAbertas(c, q2);
+					l.add(new Item((Carro) pa[0], (Mecanismo) pa[1], "na_frente_aberto"));
+				} else {
+					l.add(new Item(c, Mecanismo.REPOUSO, "na_frente"));
+				}
 			}
 		}
 		return List.copyOf(l);
+	}
+
+	/**
+	 * O veículo no meio-fio da rua da fachada do quartel (o lugar do NaFrente: o meio da fachada, com o desvio, ou mais adiante), sem encostar nos
+	 * carros da rua, no mobiliário, nos bloqueios, no veículo de antes da frente nem nos 'mais'; null se nada serve. O molde dá a pintura e os
+	 * acessórios.
+	 */
+	static Carro naFachada(Rodovias rodovias, Predio p, Carro molde, double desvio, List<Carro> mais) {
+		TipoDeCarro tipo = molde.tipo();
+		int[] m = NaFrente.fachada(p);
+		Trecho rua = null;
+		Povoados.Posicao pos = null;
+		for (Trecho t : rodovias.trechosPerto(m[0] - 12, m[1] - 12, m[0] + 12, m[1] + 12)) {
+			Povoados.Posicao q = Povoados.posicao(t, m[0] + 0.5, m[1] + 0.5);
+			if (q == null || Math.abs(q.lado()) > 12 || q.estacao() < 9 || q.estacao() > t.comprimento() - 9) {
+				continue;
+			}
+			double[] dir = Povoados.direcaoNaEstacao(t, q.estacao());
+			if (Math.abs(dir[0] * m[2] + dir[1] * m[3]) > 0.3) {
+				continue;
+			}
+			if (pos == null || Math.abs(q.lado()) < Math.abs(pos.lado())) {
+				rua = t;
+				pos = q;
+			}
+		}
+		if (rua == null) {
+			return null;
+		}
+		Via via = rua.via();
+		int ladoDoPredio = pos.lado() >= 0 ? 1 : -1;
+		double lado = ladoDoPredio * (via == Via.AVENIDA ? Math.min(4.4, via.meiaPista - tipo.largura / 32.0 - 0.1)
+				: Math.min(1.55, via.meiaPista - tipo.largura / 32.0 + 0.05));
+		Frota.Cidade fc = Frota.cidade(rodovias, rua);
+		Mistura.Lugar lugar = via == Via.AVENIDA ? Mistura.Lugar.AVENIDA : fc != null && fc.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+		Frota.Sorteio so = new Frota.Sorteio(molde.cor(), molde.cor2(), molde.ferrugem(), molde.vidro(), 0, -1, -1, molde.extras(), false, 0,
+				molde.semente());
+		List<Carro> outros = new ArrayList<>(Frota.daEstrada(rodovias, rua));
+		outros.addAll(NaFrente.doPredio(rodovias, p));
+		outros.addAll(mais);
+		Sinalizacao s = rodovias.sinalizacaoDe(rua);
+		List<double[]> reservas = new ArrayList<>(s != null ? s.reservas(rua) : List.of());
+		reservas.addAll(rodovias.reservasDosBloqueios(rua));
+		int meiaFachada = (m[2] != 0 ? p.z1() - p.z0() : p.x1() - p.x0()) / 2;
+		for (double passo : new double[] {0, 7, -7, 13, -13}) {
+			if (Math.abs(desvio + passo) > Math.max(0, meiaFachada + 4)) {
+				continue;
+			}
+			Carro c = Frota.naPista(rua, rodovias.greide(), rodovias.desgaste(), so, tipo, pos.estacao() + desvio + passo, lado, ladoDoPredio, lugar, fc);
+			if (c == null || !c.deRodas() || Frota.encosta(c, rua, reservas) || NaFrente.encostaEmAlgum(c, outros)) {
+				continue;
+			}
+			// a pintura e os acessórios do molde (a pista pinta pelo tipo: a frota é dos bombeiros da cidade)
+			return c.comPintura(molde.cor(), molde.cor2(), molde.extras());
+		}
+		return null;
 	}
 
 	/** Um veículo da frota dentro da baia (de frente para o portão, a ponta a 0,4 dele), se cabe: o desenho do NoQuartel.naBaia. */
@@ -361,7 +441,8 @@ public final class Bombeiros4C {
 			if (c == null || !c.deRodas() || Frota.encosta(c, rua, reservas) || NaFrente.encostaEmAlgum(c, outros)) {
 				continue;
 			}
-			return poseDaEscada(c, p, m, pose, q);
+			// a pintura e os acessórios do molde (a pista pinta pelo tipo: o auto-escada é dos bombeiros da cidade)
+			return poseDaEscada(c.comPintura(molde.cor(), molde.cor2(), molde.extras()), p, m, pose, q);
 		}
 		return null;
 	}
@@ -427,9 +508,9 @@ public final class Bombeiros4C {
 		double fx = -Math.sin(yaw);
 		double fz = Math.cos(yaw);
 		Carro molde = frota(t, bombeiro.x() - fx * recuo, bombeiro.z() - fz * recuo, bombeiro.chao(), bombeiro.rumo(), bombeiro.cor() ^ 0xB0B0L, r);
-		// a cor da cidade do caminhão de antes (o mesmo vermelho) e a faixa dele
+		// a cor da cidade do caminhão de antes (o mesmo vermelho) e a faixa dele; a semente dele (a troca no lugar: a prova do limite o acha)
 		Carro c = new Carro(t, molde.x(), molde.z(), molde.chao(), molde.rumo(), bombeiro.inclinacao(), 0, Postura.Apoio.CHAO, bombeiro.cor(),
-				bombeiro.cor2(), bombeiro.ferrugem(), bombeiro.vidro(), 0, -1, -1, 0, molde.extras(), 0, molde.semente());
+				bombeiro.cor2(), bombeiro.ferrugem(), bombeiro.vidro(), 0, -1, -1, 0, molde.extras(), 0, bombeiro.semente());
 		if (r.nextDouble() < 0.7) {
 			Object[] pa = persianasAbertas(c, r);
 			return new Item((Carro) pa[0], (Mecanismo) pa[1], "no_resgate_aberto");

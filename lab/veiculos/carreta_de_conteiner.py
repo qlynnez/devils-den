@@ -4,7 +4,7 @@ resposta 11 do dono: "os dollies" ele tinha pedido): a plataforma baixa de rolet
 mesmo engate da carreta de bagagem de hoje (a frente 30 px do meio, o fundo 24: entra na fila de bagagem no lugar dela, NoAeroporto). Proposta
 do agente.
 
-- a PLATAFORMA de 2,1 x 1,8 m a 0,5 m do chão: a mesa de ROLETES (os cilindros a cada 2 px), as cantoneiras, os quatro BATENTES de canto, as
+- a PLATAFORMA de 2,1 x 1,6 m a 0,5 m do chão: a mesa de ROLETES (os cilindros a cada 2 px), as cantoneiras, os quatro BATENTES de canto, as
   quatro rodinhas, a BARRA de reboque dobrada para a frente com o olhal;
 - os acessórios (o lugar sorteia: AeroportoDaMeta 4C, Aeroporto4C): o CONTÊINER DE PORÃO ("conteiner": o desenho da PECA_CONTEINER de hoje, o
   LD3 com o canto chanfrado, a chapa com as juntas e a cortina de lona) ou ABERTO ("conteiner_aberto": a cortina levantada, enrolada em cima,
@@ -21,7 +21,8 @@ for _p in (_AQUI, os.path.dirname(_AQUI)):
         sys.path.insert(0, _p)
 import gera_carros as gc  # noqa: E402
 
-MEIO = 14.5         # a meia largura da plataforma (29 px = 1,8 m)
+MEIO = 13           # a meia largura da plataforma (26 px = 1,6 m: a MESMA caixa da carreta de bagagem, a troca no lugar da fila não
+                    # anda ninguém do pátio)
 Z0, Z1 = -10, 24    # a plataforma (o fundo é o mesmo da carreta de bagagem: 24)
 Y_MESA = 8          # o alto da mesa de roletes (0,5 m)
 ZC = (Z0 + Z1) / 2  # o meio da plataforma (o contêiner fica nele)
@@ -30,7 +31,7 @@ META = {
     "tipo": "CARRETA_DE_CONTEINER",
     "categoria": "MAQUINA",
     "comprimento": 54,
-    "largura": 29,
+    "largura": 26,
     "eixoFrente": -4,
     "eixoTras": 18,
     "raio": 3,
@@ -84,7 +85,7 @@ def conteiner(m, g, aberto):
     m.cubo(f"{g}_piso", (-11, yb, z0 + 1), (11, yb + 0.5, z1 - 1), "aluminio", faces={"c": "interior_aviao"}, grupo=g)
     # o quadro da porta (a boca do lado -x)
     for k, (za, zb) in enumerate(((z0, z0 + 1.5), (z1 - 1.5, z1))):
-        m.cubo(f"{g}_quadro_{k}", (-13, yb, za), (-12, y + 25, zb), "aluminio", grupo=g)
+        m.cubo(f"{g}_quadro_{k}", (-13, yb, za), (-12, y + 24, zb), "aluminio", grupo=g)
     m.cubo(f"{g}_quadro_cima", (-13, y + 24, z0), (-12, y + 26, z1), "aluminio", grupo=g)
     if not aberto:
         m.cubo(f"{g}_cortina", (-12.5, yb, z0 + 1.5), (-12.5, y + 24, z1 - 1.5), "lona_rasgada", faces={"l": "nada"}, grupo=g)
@@ -101,7 +102,8 @@ def conteiner(m, g, aberto):
 def pallet(m, g):
     """O pallet de avião: a chapa de alumínio de 2 x 1,5 m com o trilho da beira, as caixas de papelão empilhadas e a rede preta por cima."""
     y = Y_MESA
-    m.cubo(f"{g}_chapa", (-MEIO + 0.5, y, Z0 + 0.5), (MEIO - 0.5, y + 1, Z1 - 0.5), "aluminio", grupo=g)
+    # a chapa entre os batentes da frente e de trás (de antes, ela os cobria: as faces de baixo no mesmo plano)
+    m.cubo(f"{g}_chapa", (-MEIO + 0.5, y, Z0 + 2), (MEIO - 0.5, y + 1, Z1 - 2), "aluminio", grupo=g)
     for k, (x0, z0, w, d, h) in enumerate(((-12, -8, 11, 13, 9), (0, -8, 12, 13, 12), (-12, 6, 13, 15, 13), (2, 6, 10, 15, 8), (-6, -2, 10, 12, 6))):
         yb = y + 1 + (12 if k == 4 else 0)
         m.cubo(f"{g}_caixa_{k}", (x0, yb, z0), (x0 + w, yb + h, z0 + d), "papelao", grupo=g)

@@ -22,7 +22,7 @@ import com.devilsden.ruinas.povoado.Povoados;
  * ficaram de fora (o relatório da 4C).
  */
 public final class Viaturas4C {
-	public static final long SAL = 0xCA77_0070L;
+	public static final long SAL = 0xCA77_0080L;
 	static final double ANTENA = 0.55;
 	static final double FAROL = 0.30;
 	static final double GIROFLEX_TORTO = 0.10;

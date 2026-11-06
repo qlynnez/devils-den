@@ -51,8 +51,6 @@ META = {
     "extras": {"espelhos": 0.7, "mangueira_puxada": 0.0, "numero_a": 0.35, "numero_b": 0.3, "quebra_sol": 0.3, "tampas": 0.0,
                "tampas_abertas": 0.0},
     "semPerfil": ["mangueira_puxada"],
-    # as tampas abertas em pé (o grupo girado: a conta do perfil não gira)
-    "perfilExtras": {"tampas_abertas": [-14, 34, 51]},
     "desenho": 140,
     "cores": [[mil.OLIVA, 60], [mil.AREIA, 25], [mil.CINZA, 15]],
     "notas": "",
@@ -111,10 +109,13 @@ def tanque(m):
         gc.seg(m, f"tanque_{i}", (-hw, y0, ZT0), (hw, y1, ZT1), "pintura", faces, passo=28)
     # os berços
     for k, z in enumerate((-27, 2, 38)):
-        m.cubo(f"berco_{k}", (-11, 16, z), (11, Y_TANQUE - MEIA_ALTURA + 0.5, z + 3), "chassi")
+        # o berço 1 px mais largo que a fatia de baixo do tanque (x 11): a sela, sem face no plano dela
+        m.cubo(f"berco_{k}", (-12, 16, z), (12, Y_TANQUE - MEIA_ALTURA + 0.5, z + 3), "chassi")
     yt = Y_TANQUE + MEIA_ALTURA
     # o passadiço e o corrimão baixo
-    gc.seg(m, "passadico", (-4, yt, ZT0 + 4), (4, yt + 0.5, ZT1 - 4), "grade_aco", passo=28)
+    # (interrompido nas bocas de visita: elas ficam no teto do tanque, sem face no plano dele)
+    for k, (za, zb) in enumerate(((ZT0 + 4, -12), (-4, 24), (32, ZT1 - 4))):
+        gc.seg(m, f"passadico_{k}", (-4, yt, za), (4, yt + 0.5, zb), "grade_aco", passo=28)
     # as bocas de visita: o aro e o furo escuro
     for k, z in enumerate((-12, 24)):
         # o aro (quatro lados) e, 0,5 px abaixo da borda dele, o furo escuro
@@ -137,12 +138,12 @@ def tampas(m):
     m.grupo(g, (0, 0, 0))
     for k, z in enumerate((-12, 24)):
         m.cubo(f"tampa_{k}", (-3.5, yt + 1.5, z + 0.5), (3.5, yt + 2.5, z + 7.5), "aco", grupo=g)
+    # as abertas EM PÉ na dobradiça de trás (o cubo de pé, sem giro: a medida da altura e o perfil saem do próprio cubo; ⛑ 06/11/2026, o
+    # CarrosTest: a girada ficava fora da medida e o perfil dela era à mão)
     g = "extra_tampas_abertas"
     m.grupo(g, (0, 0, 0))
     for k, z in enumerate((-12, 24)):
-        gk = f"tampa_aberta_{k}"
-        m.grupo(gk, (0, yt + 1.5, z + 8), pai=g, rotacao=(-100, 0, 0))
-        m.cubo(f"tampa_aberta_{k}", (-3.5, yt + 1.5, z + 0.5), (3.5, yt + 2.5, z + 7.5), "aco", grupo=gk)
+        m.cubo(f"tampa_aberta_{k}", (-3.5, yt + 1.5, z + 7.5), (3.5, yt + 9, z + 8.5), "aco", grupo=g)
 
 
 def armario_e_carretel(m):
@@ -156,7 +157,8 @@ def armario_e_carretel(m):
     m.cubo("placa_risco_tras", (-8, 29.5, zp), (8, 39.5, zp), "nada", faces=so)
     mil.numero(m, "risco_tras_cima", "carro", "s", zp, ((-8, 8), (34.5, 39.5)), "30", "2A2A2A")
     mil.numero(m, "risco_tras_baixo", "carro", "s", zp, ((-8, 8), (29.5, 34.5)), "1863", "2A2A2A")
-    m.cubo("carretel_eixo", (-13, 22, 58), (13, 24, 60), "aco_escuro")
+    # o eixo passa 0,5 px dos discos (a ponta à vista: nenhuma face no plano do disco)
+    m.cubo("carretel_eixo", (-13.5, 22, 58), (13.5, 24, 60), "aco_escuro")
     for k, x0 in enumerate((-13, 11)):
         m.cubo(f"carretel_disco_{k}", (x0, 16, 54), (x0 + 2, 29, 63), "pintura")
     m.cubo("carretel_rolo", (-11, 16.5, 54.5), (11, 28.5, 62.5), "rolo_borracha")
