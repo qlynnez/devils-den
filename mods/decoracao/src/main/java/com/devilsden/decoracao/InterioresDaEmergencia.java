@@ -54,7 +54,7 @@ public final class InterioresDaEmergencia {
 			Map.entry(Mobilia.MESA_DE_INTERROGATORIO, EnumSet.of(Ambiente.INTERROGATORIO, Ambiente.DELEGACIA)),
 			Map.entry(Mobilia.CENTRAL_DE_RADIO, EnumSet.of(Ambiente.DELEGACIA, Ambiente.PLANTAO, Ambiente.ESCRITORIO_DA_INDUSTRIA)),
 			Map.entry(Mobilia.QUADRO_DE_INVESTIGACAO, EnumSet.of(Ambiente.DELEGACIA, Ambiente.PLANTAO)),
-			Map.entry(Mobilia.RISCOS_NA_PAREDE, EnumSet.of(Ambiente.CELA, Ambiente.QUARTO)),
+			Map.entry(Mobilia.RISCOS_NA_PAREDE, EnumSet.of(Ambiente.CELA, Ambiente.QUARTO, Ambiente.QUARTO_DE_CRIANCA)),
 			Map.entry(Mobilia.EPI_DE_PRONTIDAO, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
 			Map.entry(Mobilia.ROUPA_DE_PROTECAO_QUIMICA, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
 			Map.entry(Mobilia.MANCHA_NA_BAIA, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
@@ -899,7 +899,8 @@ public final class InterioresDaEmergencia {
 			int quartos = 0;
 			for (int k = 0; k < salas.length; k++) {
 				Interiores.Sala s = salas[k];
-				if (s != null && s.ambiente == Ambiente.QUARTO && s.c.tamanho() >= 6) {
+				// a 3D (05/11/2026): o quarto de criança (o menor quarto, promovido) segue contando como quarto: as marcas não andam
+				if (s != null && (s.ambiente == Ambiente.QUARTO || s.ambiente == Ambiente.QUARTO_DE_CRIANCA) && s.c.tamanho() >= 6) {
 					quartos++;
 					if (menor < 0 || s.c.tamanho() < salas[menor].c.tamanho()) {
 						menor = k;

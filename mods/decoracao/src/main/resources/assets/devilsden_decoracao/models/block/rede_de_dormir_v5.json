@@ -1,0 +1,360 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro",
+    "d3s_corda": "devilsden_decoracao:block/d3s_corda",
+    "d33_rede_listrada": "devilsden_decoracao:block/d33_rede_listrada"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        25,
+        7
+      ],
+      "to": [
+        1.2,
+        27,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.2,
+            0.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.2,
+            0.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7,
+            1.2,
+            9
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7,
+            1.2,
+            9
+          ],
+          "texture": "#ferro_escuro"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        25.5,
+        7.5
+      ],
+      "to": [
+        9,
+        26.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            7.5,
+            9,
+            8.5
+          ],
+          "texture": "#d3s_corda"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.5,
+            9,
+            8.5
+          ],
+          "texture": "#d3s_corda"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0.5,
+          26,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        5.6,
+        19,
+        6.5
+      ],
+      "to": [
+        7.4,
+        21,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.6,
+            0.0,
+            7.4,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "south": {
+          "uv": [
+            5.6,
+            0.0,
+            7.4,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            0.0,
+            9.5,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0.0,
+            9.5,
+            0.0
+          ],
+          "texture": "#d3s_corda"
+        },
+        "up": {
+          "uv": [
+            5.6,
+            6.5,
+            7.4,
+            9.5
+          ],
+          "texture": "#d3s_corda"
+        },
+        "down": {
+          "uv": [
+            5.6,
+            6.5,
+            7.4,
+            9.5
+          ],
+          "texture": "#d3s_corda"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.5,
+        3.5
+      ],
+      "to": [
+        6.5,
+        19.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.0,
+            6.5,
+            15.5
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.0,
+            6.5,
+            15.5
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            0.0,
+            12.5,
+            15.5
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            0.0,
+            12.5,
+            15.5
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            6.5,
+            12.5
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "down": {
+          "uv": [
+            6,
+            3.5,
+            6.5,
+            12.5
+          ],
+          "texture": "#d33_rede_listrada"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        0.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "east": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "west": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16.0
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_listrada"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_listrada"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_barbante",
+    "d3f_barbante": "devilsden_decoracao:block/d3f_barbante"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11.450000000000001,
+        7.75
+      ],
+      "to": [
+        4.2,
+        12.15,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3.85,
+            4.2,
+            4.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3.85,
+            4.2,
+            4.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "east": {
+          "uv": [
+            7.75,
+            3.85,
+            8.25,
+            4.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "west": {
+          "uv": [
+            7.75,
+            3.85,
+            8.25,
+            4.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.75,
+            4.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7.75,
+            4.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        3.8,
+        10.450000000000001,
+        7.75
+      ],
+      "to": [
+        8.2,
+        11.15,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.8,
+            4.85,
+            8.2,
+            5.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "south": {
+          "uv": [
+            3.8,
+            4.85,
+            8.2,
+            5.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "east": {
+          "uv": [
+            7.75,
+            4.85,
+            8.25,
+            5.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "west": {
+          "uv": [
+            7.75,
+            4.85,
+            8.25,
+            5.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "up": {
+          "uv": [
+            3.8,
+            7.75,
+            8.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "down": {
+          "uv": [
+            3.8,
+            7.75,
+            8.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        7.8,
+        9.450000000000001,
+        7.75
+      ],
+      "to": [
+        12.2,
+        10.15,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.8,
+            5.85,
+            12.2,
+            6.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "south": {
+          "uv": [
+            7.8,
+            5.85,
+            12.2,
+            6.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "east": {
+          "uv": [
+            7.75,
+            5.85,
+            8.25,
+            6.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "west": {
+          "uv": [
+            7.75,
+            5.85,
+            8.25,
+            6.55
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "up": {
+          "uv": [
+            7.8,
+            7.75,
+            12.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "down": {
+          "uv": [
+            7.8,
+            7.75,
+            12.2,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        11.8,
+        8.3,
+        7.75
+      ],
+      "to": [
+        16,
+        9.0,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.8,
+            7.0,
+            16.0,
+            7.7
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "south": {
+          "uv": [
+            11.8,
+            7.0,
+            16.0,
+            7.7
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "east": {
+          "uv": [
+            7.75,
+            7.0,
+            8.25,
+            7.7
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "west": {
+          "uv": [
+            7.75,
+            7.0,
+            8.25,
+            7.7
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "up": {
+          "uv": [
+            11.8,
+            7.75,
+            16.0,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        },
+        "down": {
+          "uv": [
+            11.8,
+            7.75,
+            16.0,
+            8.25
+          ],
+          "texture": "#d3f_barbante"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/cedulas_espalhadas_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_maco_gasto",
+    "d33_maco": "devilsden_decoracao:block/d33_maco_gasto",
+    "d33_nota_verde": "devilsden_decoracao:block/d33_nota_verde_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto",
+    "d33_nota_azul": "devilsden_decoracao:block/d33_nota_azul_gasto",
+    "d33_nota_laranja": "devilsden_decoracao:block/d33_nota_laranja_gasto",
+    "d33_nota_roxa": "devilsden_decoracao:block/d33_nota_roxa_gasto"
+  }
+}

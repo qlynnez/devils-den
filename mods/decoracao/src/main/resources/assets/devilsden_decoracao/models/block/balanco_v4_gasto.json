@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/balanco_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_azul_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto",
+    "corrente": "devilsden_decoracao:block/corrente_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

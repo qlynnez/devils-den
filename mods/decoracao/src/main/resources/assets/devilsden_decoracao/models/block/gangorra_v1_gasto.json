@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/gangorra_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_azul_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

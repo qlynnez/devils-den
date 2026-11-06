@@ -60,18 +60,22 @@ public final class Interiores {
 	/** Os cômodos do prédio: os de dentro, ou os pedaços a céu aberto (a praça, o parque). */
 	public static List<Comodo> comodos(Predio p, Volume v) {
 		Ambiente base = Ambiente.doTipo(p.tipo());
-		if (base == Ambiente.PRACA || base == Ambiente.FEIRA) {
-			return Comodos.aoAr(v);
+		List<Comodo> l;
+		// a 3D (05/11/2026): os RESTOS do muro são ao ar, como a praça e a feira
+		if (base == Ambiente.PRACA || base == Ambiente.FEIRA || base == Ambiente.RESTOS) {
+			l = Comodos.aoAr(v);
+		} else if (base == Ambiente.SAGUAO) {
+			// a parte 3 (a 1D, 18/10/2026): o térreo do terminal partido em saguão, revista e restituição; o hangar com o teto procurado mais alto
+			l = InterioresDoAeroporto.comodos(p, v);
+		} else if (base == Ambiente.HANGAR) {
+			l = Comodos.de(v, InterioresDoAeroporto.ALCANCE_DO_HANGAR);
+		} else {
+			// o posto (a 4ª leva) e a oficina mecânica (16/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
+			l = p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
 		}
-		// a parte 3 (a 1D, 18/10/2026): o térreo do terminal partido em saguão, revista e restituição; o hangar com o teto procurado mais alto
-		if (base == Ambiente.SAGUAO) {
-			return InterioresDoAeroporto.comodos(p, v);
-		}
-		if (base == Ambiente.HANGAR) {
-			return Comodos.de(v, InterioresDoAeroporto.ALCANCE_DO_HANGAR);
-		}
-		// o posto (a 4ª leva) e a oficina mecânica (16/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
-		return p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
+		// a 3D (05/11/2026): os pedaços AO AR no FIM (o quintal, a varanda e a laje da casa; a quadra e o pátio da escola; o coreto; o cofre):
+		// as receitas e os sorteios dos de antes não andam
+		return Interiores3D.comAoAr(p, v, l);
 	}
 
 	/**
@@ -123,6 +127,11 @@ public final class Interiores {
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
 			Ambiente a = ambientes[k];
+			// a 3D (05/11/2026): os ambientes dela (os pedaços ao ar, a obra, os restos) não têm receita de sempre: são refeitos no pós-passe,
+			// com o sorteio dela (o sorteio das receitas não anda)
+			if (a.da3D()) {
+				continue;
+			}
 			Arranjo arr = new Arranjo(c, estado, saqueada && a == Ambiente.VENDINHA, r, frente, a);
 			arr.mundoX = x0;
 			arr.mundoZ = z0;
@@ -180,12 +189,17 @@ public final class Interiores {
 		int recepcao = -1;
 		for (int k = 0; k < a.length; k++) {
 			Comodo c = comodos.get(k);
-			if (c.y == 1 && c.tamanho() >= minimo && (recepcao < 0 || c.tamanho() > comodos.get(recepcao).tamanho())) {
+			if (c.y == 1 && c.tamanho() >= minimo && !aoArDa3D(c) && (recepcao < 0 || c.tamanho() > comodos.get(recepcao).tamanho())) {
 				recepcao = k;
 			}
 		}
 		for (int k = 0; k < a.length; k++) {
 			Comodo c = comodos.get(k);
+			// a 3D (05/11/2026): o pedaço ao ar já sabe o que é (a zona: o quintal, a varanda, a laje, a quadra, o pátio, o coreto, o cofre)
+			if (aoArDa3D(c)) {
+				a[k] = c.zona;
+				continue;
+			}
 			int andar = (c.y - 1) / Predio.ALTURA_DO_ANDAR;
 			int n = c.tamanho();
 			long hash = Povoados.mistura(p.semente() ^ SAL_DAS_CARAS ^ ((long) c.y << 32) ^ c.celulas[0]);
@@ -333,7 +347,7 @@ public final class Interiores {
 		int menor = Integer.MAX_VALUE;
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
-			if (c.y != 1 || c.tamanho() < 4) {
+			if (c.y != 1 || c.tamanho() < 4 || aoArDa3D(c)) {
 				continue;
 			}
 			int d = Integer.MAX_VALUE;
@@ -351,6 +365,11 @@ public final class Interiores {
 	/** O ambiente de um cômodo do prédio (o dev e a prévia: a mesma conta do de). */
 	public static Ambiente ambiente(Predio p, List<Comodo> comodos, Comodo c) {
 		return ambientes(p, comodos)[comodos.indexOf(c)];
+	}
+
+	/** O cômodo é um pedaço ao ar da 3D (a zona dele diz o que é)? */
+	static boolean aoArDa3D(Comodo c) {
+		return c.zona != null && c.zona.aoArDa3D();
 	}
 
 	// ----------------------------------------------------------------------------------------------------------- as receitas
@@ -403,6 +422,12 @@ public final class Interiores {
 			case CORREDOR_DO_HOSPITAL, TRIAGEM, CONSULTORIO, LABORATORIO, FARMACIA_INTERNA, CENTRO_CIRURGICO, UTI -> InterioresDaSaude.receita(a, amb, n);
 			// a onda 2 (a frente 2A, 31/10/2026): os cômodos do quartel, da delegacia e do presídio
 			case GARAGEM_DOS_BOMBEIROS, PLANTAO, ALOJAMENTO_DOS_BOMBEIROS, INTERROGATORIO, ADMINISTRACAO, OFICINA_DO_PRESIDIO -> InterioresDaEmergencia.receita(a, amb, n);
+			// a onda 3 (a frente 3D, 05/11/2026): as caras novas da loja, o quarto de criança, os pedaços ao ar, a obra e os restos (só no
+			// refazer da 3D: as receitas de sempre não os chamam)
+			case PADARIA, ACOUGUE, MATERIAL_DE_CONSTRUCAO, COFRE -> Comercio3D.receita(a, amb, n);
+			case QUARTO_DE_CRIANCA, QUINTAL, VARANDA, LAJE_DA_CASA -> Casa3D.receita(a, amb, n);
+			case OBRA, RESTOS -> Obra3D.receita(a, amb, n);
+			case QUADRA, PATIO_DA_ESCOLA, CORETO -> Praca3D.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1493,7 +1518,10 @@ public final class Interiores {
 		CORREDOR_LOTADO,
 		// a onda 2 (a frente 2A, 31/10/2026): a cena do aeroporto (InterioresDoAeroporto.cena2A)
 		/** A fila do último voo: a serpentina do check-in com as malas, as bolsas e os carrinhos de bagagem largados nas voltas, na ordem da fila. */
-		FILA_DO_ULTIMO_VOO
+		FILA_DO_ULTIMO_VOO,
+		// a onda 3 (a frente 3D, 05/11/2026): a festa junina que não aconteceu (Praca3D.bandeirinhas)
+		/** As bandeirinhas: os cordões de alambrado a alambrado por cima da quadra da escola, as barracas, as cadeiras, a lenha apagada. */
+		BANDEIRINHAS
 	}
 
 	/**
@@ -1522,7 +1550,9 @@ public final class Interiores {
 					// a onda 2 (a 2S): os setores do hospital ganham o de antes dos públicos (o consultório, a farmácia interna)
 					Ambiente.CONSULTORIO,
 					// a onda 2 (a 2A): os cômodos novos dos públicos
-					Ambiente.PLANTAO, Ambiente.INTERROGATORIO, Ambiente.ADMINISTRACAO),
+					Ambiente.PLANTAO, Ambiente.INTERROGATORIO, Ambiente.ADMINISTRACAO,
+					// a onda 3 (a 3D): as partituras soltas no piso do coreto
+					Ambiente.CORETO),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
 					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
 					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque
@@ -1530,7 +1560,9 @@ public final class Interiores {
 					// a onda 2 (a 2S): o corredor, a triagem e o consultório do hospital
 					Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO,
 					// a onda 2 (a 2A): o plantão, o alojamento e a administração
-					Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.ADMINISTRACAO),
+					Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.ADMINISTRACAO,
+					// a onda 3 (a 3D): a padaria e o açougue
+					Ambiente.PADARIA, Ambiente.ACOUGUE),
 			Mobilia.EXTINTOR, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.ENFERMARIA,
 					Ambiente.AGENCIA, Ambiente.CAIXAS, Ambiente.DELEGACIA, Ambiente.BOMBEIROS, Ambiente.REFEITORIO, Ambiente.MERCADO, Ambiente.DEPOSITO,
 					Ambiente.SHOPPING, Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.OFICINA, Ambiente.MECANICA, Ambiente.FARMACIA, Ambiente.VENDINHA,
@@ -1543,7 +1575,9 @@ public final class Interiores {
 					Ambiente.CENTRO_CIRURGICO, Ambiente.UTI,
 					// a onda 2 (a 2A): os cômodos novos do quartel e do presídio
 					Ambiente.GARAGEM_DOS_BOMBEIROS, Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.ADMINISTRACAO,
-					Ambiente.OFICINA_DO_PRESIDIO),
+					Ambiente.OFICINA_DO_PRESIDIO,
+					// a onda 3 (a 3D): as caras novas da loja
+					Ambiente.PADARIA, Ambiente.ACOUGUE, Ambiente.MATERIAL_DE_CONSTRUCAO),
 			Mobilia.ESPELHO_DE_BANHEIRO, EnumSet.of(Ambiente.BANHEIRO),
 			Mobilia.BOTIJAO_DE_GAS, EnumSet.of(Ambiente.COZINHA, Ambiente.QUITINETE),
 			Mobilia.CADEIRA_EM_LONGARINA, EnumSet.of(Ambiente.RECEPCAO, Ambiente.DELEGACIA, Ambiente.FARMACIA,
@@ -1562,7 +1596,9 @@ public final class Interiores {
 			// a onda 2 (a frente 2S, 30/10/2026): a saúde e os interiores da base da 2S
 			InterioresDaSaude.ONDE, InterioresDaBase.ONDE_DA_2S,
 			// a onda 2 (a frente 2A, 31/10/2026): a emergência e o aeroporto por dentro da 2A
-			InterioresDaEmergencia.ONDE, InterioresDoAeroporto.ONDE_DA_2A);
+			InterioresDaEmergencia.ONDE, InterioresDoAeroporto.ONDE_DA_2A,
+			// a onda 3 (a frente 3D, 05/11/2026): o comércio, a casa, a obra e a praça da 3D
+			Comercio3D.ONDE, Casa3D.ONDE, Obra3D.ONDE, Praca3D.ONDE);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1587,7 +1623,9 @@ public final class Interiores {
 					Ambiente.UTI,
 					// a onda 2 (a 2A): os cômodos novos do quartel, da delegacia e do presídio
 					Ambiente.GARAGEM_DOS_BOMBEIROS, Ambiente.PLANTAO, Ambiente.ALOJAMENTO_DOS_BOMBEIROS, Ambiente.INTERROGATORIO,
-					Ambiente.ADMINISTRACAO, Ambiente.OFICINA_DO_PRESIDIO),
+					Ambiente.ADMINISTRACAO, Ambiente.OFICINA_DO_PRESIDIO,
+					// a onda 3 (a 3D): as caras novas da loja
+					Ambiente.PADARIA, Ambiente.ACOUGUE, Ambiente.MATERIAL_DE_CONSTRUCAO),
 			// a parte 3 (a 1D): o varal da área de serviço; a mala esquecida no saguão, na espera e na restituição
 			Emprestimo.VARAL, EnumSet.of(Ambiente.QUITINETE, Ambiente.LAVANDERIA, Ambiente.AREA_DE_SERVICO),
 			Emprestimo.MALA, EnumSet.of(Ambiente.QUARTO, Ambiente.QUITINETE, Ambiente.SAGUAO, Ambiente.ESPERA, Ambiente.RESTITUICAO),
@@ -1664,6 +1702,9 @@ public final class Interiores {
 		// a onda 2 (a frente 2A, 31/10/2026): os CÔMODOS da delegacia, do quartel e do presídio e a REVISTA do terminal, promovidos e refeitos
 		// do mesmo jeito (o sorteio da 2A; os outros cômodos não andam)
 		InterioresDaEmergencia.comodos(p, v, comodos, base, salas);
+		// a onda 3 (a frente 3D, 05/11/2026): as CARAS NOVAS da loja e o QUARTO DE CRIANÇA, promovidos e refeitos do mesmo jeito; e os pedaços
+		// ao ar, a obra e os restos (os ambientes da 3D, sem móvel nas receitas), refeitos com o sorteio da 3D (os outros cômodos não andam)
+		Interiores3D.refazer(p, v, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1828,13 +1869,18 @@ public final class Interiores {
 		if (s.ambiente == Ambiente.BAR && n >= 8 && !s.onde(Mobilia.MESA_DE_BAR).isEmpty() && dadoDaCena(semente, CHAVE_ULTIMA_RODADA, c) < ULTIMA_RODADA) {
 			return Cena.ULTIMA_RODADA;
 		}
-		if (s.ambiente != Ambiente.NENHUM && n >= 6 && buracos(c) >= 2 && dadoDaCena(semente, CHAVE_TETO_CAIDO, c) < TETO_CAIDO) {
+		// a 3D (05/11/2026): o teto caído nunca nos cômodos novos dela (os pedaços ao ar não têm teto; a obra e os restos são a céu aberto ou
+		// furados de propósito); os promovidos (a padaria, o quarto de criança) seguem o dado de sempre do cômodo
+		boolean novoDa3D = s.ambiente.aoArDa3D() || s.ambiente == Ambiente.OBRA || s.ambiente == Ambiente.RESTOS;
+		if (s.ambiente != Ambiente.NENHUM && !novoDa3D && n >= 6 && buracos(c) >= 2 && dadoDaCena(semente, CHAVE_TETO_CAIDO, c) < TETO_CAIDO) {
 			return Cena.TETO_CAIDO;
 		}
 		// a onda 2 (a frente 2S): as cenas da saúde, depois das da 1D (os dados delas não mudam)
 		Cena daSaude = InterioresDaSaude.cena(semente, c, s);
 		// a onda 2 (a frente 2A): a fila do último voo, depois das da saúde
-		return daSaude != null ? daSaude : InterioresDoAeroporto.cena2A(semente, c, s);
+		Cena da2A = daSaude != null ? daSaude : InterioresDoAeroporto.cena2A(semente, c, s);
+		// a onda 3 (a frente 3D): as bandeirinhas na quadra da escola, depois de todas (os dados delas não mudam)
+		return da2A != null ? da2A : Interiores3D.cena(semente, c, s);
 	}
 
 	/**
@@ -1886,6 +1932,15 @@ public final class Interiores {
 		// altura da casa)
 		InterioresDoAeroporto.doTerminal2A(p, comodos, salas);
 		InterioresDaEmergencia.doPredio(p, comodos, salas);
+		// a onda 3 (a frente 3D, 05/11/2026): o pós-passe dela, DEPOIS de tudo (o berço, o carrinho, as marcas de altura e os pendurados de
+		// antes não andam), com o sorteio da 3D em cada cômodo: o armário aéreo, a rede, o manequim desmontado, as cédulas, os cantos do
+		// mercado, a churrasqueira, o parquinho quebrado, o comércio ambulante e a cena das bandeirinhas
+		for (int k = 0; k < salas.length; k++) {
+			if (salas[k] != null && salas[k].ambiente != Ambiente.NENHUM) {
+				Interiores3D.parteTres(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
+			}
+		}
+		Interiores3D.doPredio(p, comodos, salas);
 	}
 
 
@@ -1907,6 +1962,8 @@ public final class Interiores {
 		final boolean[] tetoOcupado;
 		/** A BASE 2 (a frente 2A, 31/10/2026): os blocos da parede no alto já usados (a célula e a altura). */
 		final java.util.Set<Long> altoOcupado = new java.util.HashSet<>();
+		/** A 3D (05/11/2026): os do AR (o cordão das bandeirinhas e o pendurado dele: o y de cada um é o do bloco DELE, como o do teto). */
+		final List<Movel> noAr = new ArrayList<>();
 		boolean saqueada;
 
 		Sala(Arranjo a, Predio p, Volume v, Ambiente ambiente) {
@@ -2799,7 +2856,30 @@ public final class Interiores {
 			moveis.addAll(this.deParede);
 			// a base 1 (a 2S): os pendurados no teto, depois dos de parede
 			moveis.addAll(this.deTeto);
+			// a 3D: os do ar (o cordão das bandeirinhas), depois de todos
+			moveis.addAll(this.noAr);
 			fora.addAll(this.emprestados);
+		}
+
+		/**
+		 * O DE PAREDE DA 3D (o armário aéreo, 05/11/2026) na célula i, no rumo dado (a parede atrás), com a variante e o sorteio dados: a regra
+		 * do relógio da parte 2 (a parede de verdade no bloco de cima do piso, o bloco de cima livre de outro de parede, do varal e do que passa
+		 * de 1 bloco; o móvel de baixo pode passar um pouco do bloco, a pia e o fogão: o armário começa a 4 px do bloco de cima, acima da
+		 * torneira). Nunca tombado (o caído é a variante do chão). Devolve se pôs.
+		 */
+		boolean naParedeDa3D(int i, Mobilia m, int rumo, int variante, Arranjo quem) {
+			int x = i % this.w;
+			int z = i / this.w;
+			int atras = (rumo + 2) & 3;
+			if (this.c.reservada[i] || this.naParede[i] || (this.c.paredes[i] & (1 << atras)) == 0 || !this.livreEmCima(x, z, false)
+					|| !this.paredeEmCima(x, z, atras)) {
+				return false;
+			}
+			this.naParede[i] = true;
+			Mobilia.Estado e = quem.sortear(m);
+			this.deParede.add(new Movel(this.p.x0() + x, this.p.piso() + this.c.y, this.p.z0() + z, m, rumo & 3,
+					e == Mobilia.Estado.TOMBADO ? Mobilia.Estado.GASTO : e, false, variante));
+			return true;
 		}
 	}
 

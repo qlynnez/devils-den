@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/brinquedos_no_chao_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_eva_gasto",
+    "d33_eva": "devilsden_decoracao:block/d33_eva_gasto",
+    "d33_eva_peca": "devilsden_decoracao:block/d33_eva_peca_gasto"
+  }
+}

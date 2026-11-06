@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_rede_verde",
+    "d33_rede_verde": "devilsden_decoracao:block/d33_rede_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11.0,
+        3
+      ],
+      "to": [
+        16,
+        11.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "texture": "#d33_rede_verde"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "texture": "#d33_rede_verde"
+        },
+        "east": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            5.0
+          ],
+          "texture": "#d33_rede_verde"
+        },
+        "west": {
+          "uv": [
+            3,
+            4.5,
+            13,
+            5.0
+          ],
+          "texture": "#d33_rede_verde"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_verde"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#d33_rede_verde"
+        }
+      }
+    }
+  ]
+}

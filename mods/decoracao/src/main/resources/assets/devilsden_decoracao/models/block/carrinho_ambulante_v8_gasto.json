@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_ambulante_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "pneu": "devilsden_decoracao:block/pneu_gasto",
+    "pneu_flanco": "devilsden_decoracao:block/pneu_flanco_gasto",
+    "d3i_isopor": "devilsden_decoracao:block/d3i_isopor_gasto",
+    "d3i_lona_azul": "devilsden_decoracao:block/d3i_lona_azul_gasto"
+  }
+}

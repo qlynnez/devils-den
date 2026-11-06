@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_nota_verde",
+    "d33_nota_verde": "devilsden_decoracao:block/d33_nota_verde",
+    "d33_nota_azul": "devilsden_decoracao:block/d33_nota_azul",
+    "d33_nota_laranja": "devilsden_decoracao:block/d33_nota_laranja"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        0.0,
+        0
+      ],
+      "to": [
+        8.5,
+        0.1,
+        8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d33_nota_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.5,
+          0.0,
+          4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0.01,
+        7
+      ],
+      "to": [
+        14.5,
+        0.11,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d33_nota_azul"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0.01,
+          11
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        2.5,
+        0.02,
+        8
+      ],
+      "to": [
+        10.5,
+        0.12000000000000001,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d33_nota_laranja"
+        }
+      }
+    }
+  ]
+}

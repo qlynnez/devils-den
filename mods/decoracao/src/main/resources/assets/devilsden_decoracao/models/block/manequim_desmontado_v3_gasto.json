@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/manequim_desmontado_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tecido_vermelho_gasto",
+    "tecido_vermelho": "devilsden_decoracao:block/tecido_vermelho_gasto",
+    "manequim": "devilsden_decoracao:block/manequim_gasto"
+  }
+}

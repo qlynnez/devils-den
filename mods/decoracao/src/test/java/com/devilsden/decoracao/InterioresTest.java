@@ -180,7 +180,8 @@ class InterioresTest {
 	}
 
 	static void conferir(Predio p, Volume v, List<Interiores.Movel> moveis, Map<Ambiente, Map<Mobilia, Integer>> porAmbiente) {
-		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA || Ambiente.doTipo(p.tipo()) == Ambiente.FEIRA;
+		// a 3D (05/11/2026): os RESTOS do muro também são ao ar (o Comodos.aoAr)
+		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA || Ambiente.doTipo(p.tipo()) == Ambiente.FEIRA || Ambiente.doTipo(p.tipo()) == Ambiente.RESTOS;
 		List<Comodo> comodos = Interiores.comodos(p, v);
 		Ambiente[] ambientes = Interiores.ambientes(p, comodos);
 		Map<Long, Interiores.Movel> porCelula = new HashMap<>();
@@ -191,6 +192,11 @@ class InterioresTest {
 			int lx = m.x() - p.x0();
 			int ly = m.y() - p.piso();
 			int lz = m.z() - p.z0();
+			if (m.mobilia() == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(m.variante())) {
+				// a 3D (05/11/2026): o cordão das bandeirinhas no ar, no y do alto do alambrado (o Frente3DTest confere os apoios dele)
+				assertTrue(!v.em(lx, ly, lz).solida(), "o cordão dentro de algo: " + m);
+				continue;
+			}
 			if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
 				// a base 1 (a 2S, 30/10/2026): o pendurado no bloco DELE (o y é o dele), no ar do Volume com o bloco de baixo livre, debaixo
 				// do teto em bloco inteiro (a face de baixo firme no mundo), um por célula
@@ -228,7 +234,13 @@ class InterioresTest {
 			Peca aqui = v.em(lx, ly, lz);
 			// a oficina do posto (a 4ª leva): o ar de dentro não é desenhado (o NADA), em cima do concreto
 			boolean daOficina = aqui == Peca.NADA && v.em(lx, ly - 1, lz) == Peca.CONCRETO;
-			assertTrue(aoAr ? !aqui.solida() : aqui == Peca.AR || daOficina, "fora do ar do Volume: " + m + " em " + aqui);
+			// a 3D (05/11/2026): os pedaços a céu aberto do lote (o quintal, a quadra, o pátio, o coreto, os restos do muro) são o NADA do Volume
+			// (o ar do mundo: a lição "o NADA do Volume também é ar")
+			boolean aCeuAberto = false;
+			for (Comodo c : comodos) {
+				aCeuAberto |= c.aCeuAberto && c.y == ly && c.contem(lx, lz);
+			}
+			assertTrue(aoAr || aCeuAberto ? !aqui.solida() : aqui == Peca.AR || daOficina, "fora do ar do Volume: " + m + " em " + aqui);
 			assertTrue(v.em(lx, ly - 1, lz).solida(), "voando: " + m);
 			Comodo dele = null;
 			Ambiente amb = null;
@@ -685,10 +697,12 @@ class InterioresTest {
 	 * faixas da parte 3) são as delas; as da 2A (a delegacia, o quartel, o terminal, o presídio, a casa) estão no Frente2ATest.
 	 */
 	private static void amostraSemA2A(PorPredio f) {
-		RegraDa2A.naRegraDeAntes(() -> {
+		// e na regra de antes da 3D (05/11/2026): ela refaz as caras novas da loja e o quarto de criança e troca no lugar as geladeiras do canto
+		// do açougue (as provas dela estão no Frente3DTest)
+		RegraDa2A.naRegraDeAntes(() -> RegraDa3D.naRegraDeAntes(() -> {
 			amostra(f);
 			return null;
-		});
+		}));
 	}
 
 	private static void amostra(PorPredio f) {
@@ -1453,6 +1467,15 @@ class InterioresTest {
 
 	@Test
 	void aAreaDeServicoEOBerco() {
+		// a prova da 1D, na regra de antes da 3D (05/11/2026: o berço do quarto do bebê e a conta dos quartos com o de criança são do
+		// Frente3DTest.oBercoDaCasaComOQuartoDeCrianca)
+		RegraDa3D.naRegraDeAntes(() -> {
+			aAreaDeServicoEOBercoDa1D();
+			return null;
+		});
+	}
+
+	private static void aAreaDeServicoEOBercoDa1D() {
 		// a área de serviço (o cômodo pequeno colado na cozinha: rara nas casas desenhadas, o quarto fica em cima) com o tanque, quando há uma;
 		// o canto de serviço na cozinha (a faixa dele é a de todos: aParteTresNasFaixas); o berço em 20 a 35% das casas com dois quartos ou mais
 		// (a casa e o sobrado inteiros; o edifício andar a andar), no quarto

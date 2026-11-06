@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/brinquedos_no_chao_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bola_azul_gasto",
+    "d33_bola_azul": "devilsden_decoracao:block/d33_bola_azul_gasto"
+  }
+}

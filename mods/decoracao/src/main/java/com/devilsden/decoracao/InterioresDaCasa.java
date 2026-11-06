@@ -134,13 +134,22 @@ public final class InterioresDaCasa {
 	static void bercos(Predio p, List<Comodo> comodos, Interiores.Sala[] salas, Interiores.Arranjo[] tres) {
 		Map<Integer, List<Integer>> casas = new TreeMap<>();
 		for (int k = 0; k < salas.length; k++) {
-			if (salas[k] != null && tres[k] != null && salas[k].ambiente == Ambiente.QUARTO) {
+			// a 3D (05/11/2026): o quarto de criança (o menor quarto, promovido) segue contando como quarto (a conta dos dois quartos não anda)
+			if (salas[k] != null && tres[k] != null && (salas[k].ambiente == Ambiente.QUARTO || salas[k].ambiente == Ambiente.QUARTO_DE_CRIANCA)) {
 				casas.computeIfAbsent(p.tipo() == Predio.Tipo.EDIFICIO ? comodos.get(k).y : 0, y -> new ArrayList<>()).add(k);
 			}
 		}
 		for (Map.Entry<Integer, List<Integer>> e : casas.entrySet()) {
 			List<Integer> quartos = e.getValue();
 			if (quartos.size() < 2 || Interiores.dado(p.semente(), Interiores.SAL_PARTE_3, 0xBE2C_0000L + e.getKey()) >= BERCO) {
+				continue;
+			}
+			// a 3D: o quarto do bebê já tem o berço dele (um berço por casa); o quarto de criança fica no fim da ordem (o berço não anda)
+			boolean temBerco = false;
+			for (int k : quartos) {
+				temBerco |= salas[k].ambiente == Ambiente.QUARTO_DE_CRIANCA && !salas[k].onde(Mobilia.BERCO).isEmpty();
+			}
+			if (temBerco) {
 				continue;
 			}
 			List<Integer> ordem = new ArrayList<>();

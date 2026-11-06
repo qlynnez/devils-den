@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_eva",
+    "d33_eva": "devilsden_decoracao:block/d33_eva"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.4,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d33_eva"
+        }
+      }
+    }
+  ]
+}

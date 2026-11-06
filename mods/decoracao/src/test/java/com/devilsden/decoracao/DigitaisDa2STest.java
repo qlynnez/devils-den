@@ -107,11 +107,13 @@ class DigitaisDa2STest {
 	@Test
 	void naRegraDeAntesAsDigitaisSaoAsDeAntes() {
 		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a regra de antes da 2S é também a de antes da 2A
-		Map<Tipo, Long> d = RegraDa2S.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitaisDosPredios(amostra()))));
+		// (e a da 3D, 05/11/2026: ela muda a casa, a loja, a escola, a praça, o banco e o mercado; o Frente3DTest)
+		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2S.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(
+				() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitaisDosPredios(amostra())))));
 		for (Tipo t : InterioresTest.TIPOS) {
 			assertEquals(DE_ANTES.get(t), d.get(t), t + ": na regra de antes da 2S, a digital de antes");
 		}
-		long bases = RegraDa2S.naRegraDeAntes(DigitaisDa2STest::digitalDasBases);
+		long bases = RegraDa3D.naRegraDeAntes(() -> RegraDa2S.naRegraDeAntes(DigitaisDa2STest::digitalDasBases));
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes da 2S: os 20 tipos e as bases (0x%016XL) iguais aos de antes%n", bases);
 		assertEquals(BASES_DE_ANTES, bases, "as bases na regra de antes da 2S");
 	}
@@ -119,7 +121,9 @@ class DigitaisDa2STest {
 	@Test
 	void comA2SSoMudamOHospitalEAFarmacia() {
 		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a prova da 2S é na regra de antes da 2A (a da 2A é o Frente2ATest)
-		Map<Tipo, Long> d = RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitaisDosPredios(amostra())));
+		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
+		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
+				() -> digitaisDosPredios(amostra()))));
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo t : InterioresTest.TIPOS) {
 			if (!DE_ANTES.get(t).equals(d.get(t))) {

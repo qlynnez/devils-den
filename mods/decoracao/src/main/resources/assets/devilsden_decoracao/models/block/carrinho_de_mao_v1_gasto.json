@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_mao_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "d3a_galvanizado": "devilsden_decoracao:block/d3a_galvanizado_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "pneu": "devilsden_decoracao:block/pneu_gasto",
+    "pneu_flanco": "devilsden_decoracao:block/pneu_flanco_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d33_entulho": "devilsden_decoracao:block/d33_entulho_gasto"
+  }
+}

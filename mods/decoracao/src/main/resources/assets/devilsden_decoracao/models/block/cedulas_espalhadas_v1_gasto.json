@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/cedulas_espalhadas_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_nota_verde_gasto",
+    "d33_nota_verde": "devilsden_decoracao:block/d33_nota_verde_gasto",
+    "d33_nota_azul": "devilsden_decoracao:block/d33_nota_azul_gasto",
+    "d33_nota_laranja": "devilsden_decoracao:block/d33_nota_laranja_gasto",
+    "d33_nota_roxa": "devilsden_decoracao:block/d33_nota_roxa_gasto"
+  }
+}

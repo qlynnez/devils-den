@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/bandeirinhas_v10",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3f_barbante_gasto",
+    "d3f_barbante": "devilsden_decoracao:block/d3f_barbante_gasto"
+  }
+}

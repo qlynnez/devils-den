@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/rede_de_dormir_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_rede_listrada_gasto",
+    "d33_rede_listrada": "devilsden_decoracao:block/d33_rede_listrada_gasto"
+  }
+}

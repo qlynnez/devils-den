@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/forno_de_padaria_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d33_forno_esmalte": "devilsden_decoracao:block/d33_forno_esmalte_gasto",
+    "d33_refratario": "devilsden_decoracao:block/d33_refratario_gasto",
+    "d33_pedra_do_forno": "devilsden_decoracao:block/d33_pedra_do_forno_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

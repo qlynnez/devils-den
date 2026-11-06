@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/churrasqueira_v7",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d33_carvao": "devilsden_decoracao:block/d33_carvao_gasto"
+  }
+}

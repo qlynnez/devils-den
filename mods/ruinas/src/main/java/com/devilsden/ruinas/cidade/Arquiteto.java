@@ -124,6 +124,9 @@ public final class Arquiteto {
 		// dele) e o lambe-lambe nas faces cegas (os colados). O desenho cru e o sorteio do estrago ficam os de antes: só as células da 3R mudam
 		// (no prédio que a queda de avião pegou, nada da 3R: o núcleo e o corte ficam os da queda)
 		v = queda != null ? v : Obras3R.depoisDoEstrago(v, p);
+		// a 3D (05/11/2026): a varanda larga da casa, o único gancho da frente 3D nas Ruínas (o sal próprio, depois de tudo: só as células
+		// dela mudam; na regra de antes da 3D e no prédio da queda, nada)
+		v = queda != null ? v : Varandas3D.depoisDoEstrago(v, p);
 		if (etapas != null) {
 			etapas.add(copia(v));
 		}
