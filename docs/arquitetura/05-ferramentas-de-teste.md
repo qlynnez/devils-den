@@ -663,6 +663,29 @@ o guarda-chuva e o calçado da calçada só na vitrine: a troca do saco e o pass
 guarda-chuva saiu com a câmera dentro de um prédio, valem o 2º e o 3º). As fotos que valem, com as legendas, estão no legendas_3i.json da
 pasta de build (6 pranchas, 128 fotos).
 
+### A frente 3D da decoração parte 3 (05/11/2026): o /dd decoracao3d, a vitrine e o roteiro d3-3d
+O comércio, a casa, a obra, a praça e a escola da 3D ([[14-a-decoracao]], [[08-cidades-e-estradas]]). Os comandos (o `IrNa3D` e a
+`VitrineDa3D`; proposta do agente):
+- `/dd decoracao3d origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador).
+- `/dd decoracao3d ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA, ALT acima,
+  olhando para ela (o de parede, o armário aéreo, no bloco de cima do piso). As COISAS: do comércio (`padaria`, `acougue`,
+  `material_de_construcao`, `balcao_refrigerado`, `forno`, `manequim`, `cofre`, `caixa_eletronico`, `cedulas_caixas`, `churrascaria`,
+  `rastro`), da casa (`quintal`, `varanda`, `laje`, `quarto_de_crianca`, `armario_aereo`, `rede`, `rede_varanda`, `cadeira_de_fio`,
+  `cadeira_calcada`, `churrasqueira`, `bau`, `brinquedos`), da obra (`restos`, `obra`, `betoneira`, `carrinho_de_mao`, `material_de_obra`) e
+  da praça e da escola (`quadra`, `patio`, `parquinho`, `coreto`, `ambulante_praca`, `ambulante_escola`, `bandeirinhas`). As buscas alargam a
+  2.000, 6.000, 16.000 e 32.000; as cidades mais perto primeiro, até bastar (os achados de cada cidade, feitos uma vez e guardados: 8
+  cidades; só os prédios dos tipos que a 3D toca).
+- `/dd decoracao3d contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
+- `/dd decoracao3d vitrine` e `/dd decoracao3d vitrine ver N K`: o tablado (a 6 ao sul de quem chama, uma fileira a cada 7 em x, 22
+  fileiras: um bloco novo por fileira e as de hoje com as variantes novas) com o que segura cada peça (a parede de concreto atrás, a parede
+  alta do armário aéreo, as paredes das pontas da rede, o alambrado das pontas do cordão no alto dele, a vidraça do manequim caído); o
+  balcão refrigerado em filas de três (as chapas nas pontas); o "ver" põe a câmera do oeste na janela K (3 peças) da fileira N.
+
+**O roteiro** `d3-3d` (o mundo novo `teste_d3_3d`, a semente 20261003; gerado pelo `roteiro_3d.py` do scratchpad da frente): a vitrine de perto
+(o "ver N K" e o tp relativo da 3I: os pés no piso do tablado, a câmera de 3/4 do oeste, um bloco ao norte da janela, a 2,2 a 4,4 blocos da
+linha das peças) e o mundo da metrópole das rodadas (-2720, -4573): dentro dos cômodos a câmera dentro, a espera de 25 s na chegada; ao ar a
+4 a 8 blocos.
+
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
   baixo, e voa até o primeiro achado. ⚠ Gera os chunks que faltam, e um raio grande demora: use

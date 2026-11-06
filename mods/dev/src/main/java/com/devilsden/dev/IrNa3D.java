@@ -256,7 +256,9 @@ final class IrNa3D {
 				Interiores.Movel m = d.movel();
 				double dist = Math.hypot(m.x() + 0.5 - px, m.z() + 0.5 - pz);
 				if (dist <= raio) {
-					IrNaCampanha.Achado a = achado(m.x(), m.y(), m.z(), m.rumo(), m.mobilia().id() + " " + m.variante() + " (" + d.de() + ", " + nome + ")");
+					// o de parede (o armário aéreo) fica no bloco de cima do piso: a câmera olha para ele, não para o chão
+					int y = m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante()) ? m.y() + 1 : m.y();
+					IrNaCampanha.Achado a = achado(m.x(), y, m.z(), m.rumo(), m.mobilia().id() + " " + m.variante() + " (" + d.de() + ", " + nome + ")");
 					saida.add(new IrNaCampanha.Achado(a.ponto(), a.rumo(), a.texto(), dist));
 				}
 			}

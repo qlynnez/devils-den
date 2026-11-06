@@ -112,32 +112,27 @@ class Frente3DTest {
 		}
 	}
 
-	static List<Visto> vistos(Tipo t, int n, long sal) {
+	/** Os prédios da amostra de um tipo, um a um (nada guardado: o teste roda com 512 MB). */
+	static void vistos(Tipo t, int n, long sal, java.util.function.Consumer<Visto> f) {
 		SplittableRandom r = new SplittableRandom(0x3D3D_0000L ^ sal * 0x9E3779B97F4A7C15L ^ t.ordinal());
-		List<Visto> l = new ArrayList<>();
 		for (int k = 0; k < n; k++) {
 			Predio p = predioDa3D(t, r);
 			Volume v = Arquiteto.projetar(p, List.of());
-			l.add(new Visto(p, v, Interiores.comodos(p, v), Interiores.mobiliado(p, v)));
+			f.accept(new Visto(p, v, Interiores.comodos(p, v), Interiores.mobiliado(p, v)));
 		}
-		return l;
 	}
 
-	/** A amostra grande (uma vez por classe): os lugares da 3D, com mais casas, lojas e escolas. */
-	private static Map<Tipo, List<Visto>> grande;
+	/** Os tipos da amostra grande e quantos de cada (os lugares da 3D, com mais casas, lojas e escolas). */
+	static final Object[][] QUANTOS = {{Tipo.CASA, 700}, {Tipo.SOBRADO, 300}, {Tipo.EDIFICIO, 40}, {Tipo.ESQUELETO, 300}, {Tipo.MURO, 300},
+			{Tipo.PRACA, 240}, {Tipo.PARQUE, 120}, {Tipo.ESCOLA, 400}, {Tipo.BANCO, 240}, {Tipo.LOJA, 1200}, {Tipo.MERCADO, 160}, {Tipo.SHOPPING, 24},
+			{Tipo.FEIRA, 120}, {Tipo.OFICINA, 160}, {Tipo.CONVENIENCIA, 120}, {Tipo.FARMACIA, 80}, {Tipo.POSTO, 80}};
 
-	static synchronized Map<Tipo, List<Visto>> grande() {
-		if (grande == null) {
-			Map<Tipo, List<Visto>> m = new EnumMap<>(Tipo.class);
-			Object[][] quantos = {{Tipo.CASA, 700}, {Tipo.SOBRADO, 300}, {Tipo.EDIFICIO, 40}, {Tipo.ESQUELETO, 300}, {Tipo.MURO, 300}, {Tipo.PRACA, 240},
-					{Tipo.PARQUE, 120}, {Tipo.ESCOLA, 400}, {Tipo.BANCO, 240}, {Tipo.LOJA, 1200}, {Tipo.MERCADO, 160}, {Tipo.SHOPPING, 24},
-					{Tipo.FEIRA, 120}, {Tipo.OFICINA, 160}, {Tipo.CONVENIENCIA, 120}, {Tipo.FARMACIA, 80}, {Tipo.POSTO, 80}};
-			for (Object[] q : quantos) {
-				m.put((Tipo) q[0], vistos((Tipo) q[0], (Integer) q[1], 1));
-			}
-			grande = m;
+	/** A amostra grande, prédio a prédio, com o tipo (nada guardado). */
+	static void grande(java.util.function.BiConsumer<Tipo, Visto> f) {
+		for (Object[] q : QUANTOS) {
+			Tipo t = (Tipo) q[0];
+			vistos(t, (Integer) q[1], 1, x -> f.accept(t, x));
 		}
-		return grande;
 	}
 
 	// ================================================================================================= as digitais e o limite
@@ -254,71 +249,58 @@ class Frente3DTest {
 
 	@Test
 	void asFrequenciasMedidas() {
-		Map<Tipo, List<Visto>> g = grande();
-		// as caras novas: a fração das lojas (com o salão) que viram padaria, açougue e material de construção
-		int lojas = 0;
+		// as caras novas (a fração das lojas que viram padaria, açougue e material de construção), o quarto de criança (a fração das casas e dos
+		// sobrados com 2 quartos de 6 ou mais), os pedaços ao ar (o quintal vazio, 40 a 60%) e o que vai em cada lugar
+		int[] n = new int[4];
 		Map<Ambiente, Integer> caras = new EnumMap<>(Ambiente.class);
-		for (Visto x : g.get(Tipo.LOJA)) {
-			lojas++;
-			for (Ambiente a : x.mob().ambientes()) {
-				if (a == Ambiente.PADARIA || a == Ambiente.ACOUGUE || a == Ambiente.MATERIAL_DE_CONSTRUCAO) {
-					caras.merge(a, 1, Integer::sum);
+		Map<Ambiente, int[]> aoAr = new EnumMap<>(Ambiente.class);
+		Map<String, Integer> itens = new TreeMap<>();
+		Map<String, Integer> lugares = new TreeMap<>();
+		grande((t, x) -> {
+			if (t == Tipo.LOJA) {
+				n[0]++;
+				for (Ambiente a : x.mob().ambientes()) {
+					if (a == Ambiente.PADARIA || a == Ambiente.ACOUGUE || a == Ambiente.MATERIAL_DE_CONSTRUCAO) {
+						caras.merge(a, 1, Integer::sum);
+					}
 				}
 			}
-		}
-		int comCara = caras.values().stream().mapToInt(Integer::intValue).sum();
-		System.out.printf(Locale.ROOT, "[medida] as caras novas: %d de %d lojas (%.1f%%): %s%n", comCara, lojas, 100.0 * comCara / lojas, caras);
-		assertTrue(comCara > 0.08 * lojas && comCara < 0.16 * lojas, "as caras novas fora de 12%: " + comCara + " de " + lojas);
-		assertEquals(3, caras.size(), "uma cara nova sem nenhuma loja: " + caras);
-		// o quarto de criança: a fração das casas e dos sobrados com 2 quartos de 6 ou mais
-		int casas = 0;
-		int comQuarto = 0;
-		for (Tipo t : List.of(Tipo.CASA, Tipo.SOBRADO)) {
-			for (Visto x : g.get(t)) {
+			if (t == Tipo.CASA || t == Tipo.SOBRADO) {
 				int quartos = 0;
 				for (int k = 0; k < x.comodos().size(); k++) {
 					Ambiente a = x.ambiente(k);
 					quartos += (a == Ambiente.QUARTO || a == Ambiente.QUARTO_DE_CRIANCA) && x.comodos().get(k).tamanho() >= 6 ? 1 : 0;
 				}
 				if (quartos >= 2) {
-					casas++;
-					comQuarto += x.mob().ambientes().contains(Ambiente.QUARTO_DE_CRIANCA) ? 1 : 0;
+					n[1]++;
+					n[2] += x.mob().ambientes().contains(Ambiente.QUARTO_DE_CRIANCA) ? 1 : 0;
 				}
 			}
-		}
-		System.out.printf(Locale.ROOT, "[medida] o quarto de criança: %d de %d casas de 2 quartos (%.1f%%)%n", comQuarto, casas, 100.0 * comQuarto / casas);
-		assertTrue(comQuarto > 0.17 * casas && comQuarto < 0.33 * casas, "o quarto de criança fora de 25%");
-		// o quintal vazio (40 a 60%) e o que vai em cada pedaço ao ar
-		Map<Ambiente, int[]> aoAr = new EnumMap<>(Ambiente.class);
-		Map<String, Integer> itens = new TreeMap<>();
-		Map<String, Integer> lugares = new TreeMap<>();
-		for (List<Visto> l : g.values()) {
-			for (Visto x : l) {
-				Map<Integer, Set<Mobilia>> porComodo = new HashMap<>();
-				for (Interiores.Movel m : x.mob().moveis()) {
-					porComodo.computeIfAbsent(x.comodo(m), k -> EnumSet.noneOf(Mobilia.class)).add(m.mobilia());
+			Map<Integer, Set<Mobilia>> porComodo = new HashMap<>();
+			for (Interiores.Movel m : x.mob().moveis()) {
+				porComodo.computeIfAbsent(x.comodo(m), k -> EnumSet.noneOf(Mobilia.class)).add(m.mobilia());
+			}
+			for (int k = 0; k < x.comodos().size(); k++) {
+				Ambiente a = x.ambiente(k);
+				lugares.merge(a.name(), 1, Integer::sum);
+				Set<Mobilia> tem = porComodo.getOrDefault(k, Set.of());
+				for (Mobilia m : tem) {
+					itens.merge(a.name() + "/" + m.name(), 1, Integer::sum);
 				}
-				for (int k = 0; k < x.comodos().size(); k++) {
-					Ambiente a = x.ambiente(k);
-					lugares.merge(a.name(), 1, Integer::sum);
-					Set<Mobilia> tem = porComodo.getOrDefault(k, Set.of());
-					for (Mobilia m : tem) {
-						itens.merge(a.name() + "/" + m.name(), 1, Integer::sum);
-					}
-					if (a.aoArDa3D()) {
-						int[] c = aoAr.computeIfAbsent(a, q -> new int[2]);
-						c[0]++;
-						c[1] += tem.isEmpty() ? 1 : 0;
-					}
+				if (a.aoArDa3D()) {
+					int[] c = aoAr.computeIfAbsent(a, q -> new int[2]);
+					c[0]++;
+					c[1] += tem.isEmpty() ? 1 : 0;
 				}
 			}
-		}
+		});
+		int comCara = caras.values().stream().mapToInt(Integer::intValue).sum();
+		System.out.printf(Locale.ROOT, "[medida] as caras novas: %d de %d lojas (%.1f%%): %s%n", comCara, n[0], 100.0 * comCara / n[0], caras);
+		System.out.printf(Locale.ROOT, "[medida] o quarto de criança: %d de %d casas de 2 quartos (%.1f%%)%n", n[2], n[1], 100.0 * n[2] / n[1]);
 		for (Map.Entry<Ambiente, int[]> e : aoAr.entrySet()) {
 			System.out.printf(Locale.ROOT, "[medida] o ao ar %s: %d pedaços, %d vazios (%.0f%%)%n", e.getKey(), e.getValue()[0], e.getValue()[1],
 					100.0 * e.getValue()[1] / e.getValue()[0]);
 		}
-		int[] quintal = aoAr.get(Ambiente.QUINTAL);
-		assertTrue(quintal != null && quintal[1] >= 0.4 * quintal[0] && quintal[1] <= 0.6 * quintal[0], "o quintal vazio fora de 40 a 60%");
 		// cada item novo nos lugares dele: a fração dos cômodos daquele ambiente que o têm; nenhum acima de 80%
 		List<String> altos = new ArrayList<>();
 		for (Map.Entry<String, Integer> e : itens.entrySet()) {
@@ -326,13 +308,18 @@ class Frente3DTest {
 			if (!NOVOS.contains(Mobilia.valueOf(am[1]))) {
 				continue;
 			}
-			int n = lugares.get(am[0]);
-			double f = (double) e.getValue() / n;
-			System.out.printf(Locale.ROOT, "[medida]   %s em %d de %d %s (%.1f%%)%n", am[1], e.getValue(), n, am[0], 100 * f);
-			if (f > 0.8 && n >= 20) {
+			int l = lugares.get(am[0]);
+			double f = (double) e.getValue() / l;
+			System.out.printf(Locale.ROOT, "[medida]   %s em %d de %d %s (%.1f%%)%n", am[1], e.getValue(), l, am[0], 100 * f);
+			if (f > 0.8 && l >= 20) {
 				altos.add(e.getKey() + " " + Math.round(100 * f) + "%");
 			}
 		}
+		assertTrue(comCara > 0.08 * n[0] && comCara < 0.16 * n[0], "as caras novas fora de 12%: " + comCara + " de " + n[0]);
+		assertEquals(3, caras.size(), "uma cara nova sem nenhuma loja: " + caras);
+		assertTrue(n[2] > 0.17 * n[1] && n[2] < 0.33 * n[1], "o quarto de criança fora de 25%");
+		int[] quintal = aoAr.get(Ambiente.QUINTAL);
+		assertTrue(quintal != null && quintal[1] >= 0.4 * quintal[0] && quintal[1] <= 0.6 * quintal[0], "o quintal vazio fora de 40 a 60%");
 		assertTrue(altos.isEmpty(), "acima de 80%: " + altos);
 	}
 
@@ -342,62 +329,70 @@ class Frente3DTest {
 	 */
 	@Test
 	void oBercoDaCasaComOQuartoDeCrianca() {
-		int casas = 0;
-		int comBerco = 0;
-		int doBebe = 0;
-		for (Tipo t : List.of(Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO)) {
-			for (Visto x : grande().get(t)) {
-				Map<Integer, int[]> porCasa = new HashMap<>();
-				for (int c = 0; c < x.comodos().size(); c++) {
-					int[] casa = porCasa.computeIfAbsent(t == Tipo.EDIFICIO ? x.comodos().get(c).y : 0, y -> new int[3]);
-					Ambiente a = x.ambiente(c);
-					casa[0] += a == Ambiente.QUARTO || a == Ambiente.QUARTO_DE_CRIANCA ? 1 : 0;
+		int[] n = new int[3];
+		List<String> ruins = new ArrayList<>();
+		grande((t, x) -> {
+			if (t != Tipo.CASA && t != Tipo.SOBRADO && t != Tipo.EDIFICIO) {
+				return;
+			}
+			Map<Integer, int[]> porCasa = new HashMap<>();
+			for (int c = 0; c < x.comodos().size(); c++) {
+				int[] casa = porCasa.computeIfAbsent(t == Tipo.EDIFICIO ? x.comodos().get(c).y : 0, y -> new int[3]);
+				Ambiente a = x.ambiente(c);
+				casa[0] += a == Ambiente.QUARTO || a == Ambiente.QUARTO_DE_CRIANCA ? 1 : 0;
+			}
+			for (Interiores.Movel m : x.mob().moveis()) {
+				if (m.mobilia() != Mobilia.BERCO) {
+					continue;
 				}
-				for (Interiores.Movel m : x.mob().moveis()) {
-					if (m.mobilia() != Mobilia.BERCO) {
-						continue;
-					}
-					int c = x.comodo(m);
-					Ambiente a = x.ambiente(c);
-					assertTrue(a == Ambiente.QUARTO || a == Ambiente.QUARTO_DE_CRIANCA, "o berço fora do quarto: " + a);
-					int[] casa = porCasa.get(t == Tipo.EDIFICIO ? x.comodos().get(c).y : 0);
-					casa[1]++;
-					casa[2] += a == Ambiente.QUARTO_DE_CRIANCA ? 1 : 0;
+				int c = x.comodo(m);
+				Ambiente a = x.ambiente(c);
+				if (a != Ambiente.QUARTO && a != Ambiente.QUARTO_DE_CRIANCA) {
+					ruins.add("o berço fora do quarto: " + a);
+					continue;
 				}
-				for (int[] casa : porCasa.values()) {
-					assertTrue(casa[1] <= 1, "dois berços na mesma casa");
-					if (casa[0] >= 2) {
-						casas++;
-						comBerco += casa[1];
-						doBebe += casa[2];
-					}
+				int[] casa = porCasa.get(t == Tipo.EDIFICIO ? x.comodos().get(c).y : 0);
+				casa[1]++;
+				casa[2] += a == Ambiente.QUARTO_DE_CRIANCA ? 1 : 0;
+			}
+			for (int[] casa : porCasa.values()) {
+				if (casa[1] > 1) {
+					ruins.add("dois berços na mesma casa");
+				}
+				if (casa[0] >= 2) {
+					n[0]++;
+					n[1] += casa[1];
+					n[2] += casa[2];
 				}
 			}
-		}
-		double f = (double) comBerco / casas;
-		System.out.printf(Locale.ROOT, "[medida] o berço com a 3D: em %d de %d casas de dois quartos (%.1f%%), %d no quarto do bebê%n", comBerco, casas,
-				100 * f, doBebe);
-		assertTrue(f >= 0.20 && f <= 0.40 && doBebe > 0, "o berço fora da faixa com a 3D: " + f);
+		});
+		double f = (double) n[1] / n[0];
+		System.out.printf(Locale.ROOT, "[medida] o berço com a 3D: em %d de %d casas de dois quartos (%.1f%%), %d no quarto do bebê%n", n[1], n[0],
+				100 * f, n[2]);
+		assertTrue(ruins.isEmpty(), "o berço: " + ruins);
+		assertTrue(f >= 0.20 && f <= 0.40 && n[2] > 0, "o berço fora da faixa com a 3D: " + f);
 	}
+
+	/** As escolas das cenas (a amostra das bandeirinhas, que são raríssimas). */
+	static final int ESCOLAS_DAS_CENAS = 3000;
 
 	/** A cena das bandeirinhas: no máximo uma por prédio; a fração das escolas com ela e o λ por caminhada. */
 	@Test
 	void aCenaFicaRaraEOCordaoVaiDeApoioAApoio() {
-		int escolas = 0;
-		int comQuadra = 0;
-		int cenas = 0;
-		int pedacos = 0;
-		int pendurados = 0;
-		for (Visto x : vistos(Tipo.ESCOLA, 3000, 7)) {
-			escolas++;
-			comQuadra += x.mob().ambientes().contains(Ambiente.QUADRA) ? 1 : 0;
+		int[] n = new int[5];
+		List<String> ruins = new ArrayList<>();
+		vistos(Tipo.ESCOLA, ESCOLAS_DAS_CENAS, 7, x -> {
+			n[0]++;
+			n[1] += x.mob().ambientes().contains(Ambiente.QUADRA) ? 1 : 0;
 			if (x.mob().cena() != Interiores.Cena.BANDEIRINHAS) {
 				for (Interiores.Movel m : x.mob().moveis()) {
-					assertTrue(m.mobilia() != Mobilia.BANDEIRINHAS && m.mobilia() != Mobilia.LENHA_EMPILHADA, "as bandeirinhas fora da cena: " + m);
+					if (m.mobilia() == Mobilia.BANDEIRINHAS || m.mobilia() == Mobilia.LENHA_EMPILHADA) {
+						ruins.add("as bandeirinhas fora da cena: " + m);
+					}
 				}
-				continue;
+				return;
 			}
-			cenas++;
+			n[2]++;
 			Predio p = x.p();
 			Volume v = x.v();
 			Set<Long> doAlto = new HashSet<>();
@@ -409,15 +404,23 @@ class Frente3DTest {
 				int ly = m.y() - p.piso();
 				int lz = m.z() - p.z0();
 				int c = x.comodo(m);
-				assertEquals(Ambiente.QUADRA, x.ambiente(c), "o cordão fora da quadra: " + m);
+				if (x.ambiente(c) != Ambiente.QUADRA) {
+					ruins.add("o cordão fora da quadra: " + m);
+				}
 				if (Praca3D.noChaoDoCordao(m.variante())) {
-					assertTrue(!v.em(lx, ly, lz).solida() && v.em(lx, ly - 1, lz).solida(), "o embolado fora do chão: " + m);
+					if (v.em(lx, ly, lz).solida() || !v.em(lx, ly - 1, lz).solida()) {
+						ruins.add("o embolado fora do chão: " + m);
+					}
 					continue;
 				}
-				assertTrue(!v.em(lx, ly, lz).solida(), "o cordão dentro de algo: " + m);
+				if (v.em(lx, ly, lz).solida()) {
+					ruins.add("o cordão dentro de algo: " + m);
+				}
 				if (m.variante() == Praca3D.PENDURADO) {
-					assertTrue(doAlto.contains(((long) lx << 32) ^ lz), "o pendurado sem o pedaço do alto em cima: " + m);
-					pendurados++;
+					if (!doAlto.contains(((long) lx << 32) ^ lz)) {
+						ruins.add("o pendurado sem o pedaço do alto em cima: " + m);
+					}
+					n[4]++;
 					continue;
 				}
 				if (m.variante() == Praca3D.PENDURADO_DO_ALTO) {
@@ -427,18 +430,21 @@ class Frente3DTest {
 				int q = m.variante() % 6;
 				if (q == Praca3D.PONTA || m.variante() == Praca3D.PENDURADO_DO_ALTO) {
 					int lado = (m.rumo() + 3) & 3;
-					assertTrue(Praca3D.apoio(v.em(lx + Comodos.DX[lado], ly, lz + Comodos.DZ[lado])), "a ponta do cordão sem o apoio: " + m);
+					if (!Praca3D.apoio(v.em(lx + Comodos.DX[lado], ly, lz + Comodos.DZ[lado]))) {
+						ruins.add("a ponta do cordão sem o apoio: " + m);
+					}
 				}
-				pedacos++;
+				n[3]++;
 			}
-		}
-		// a caminhada de 10 km: ~1,8 escola por caminhada (as escolas das vilas e das metrópoles a até 64 blocos do caminho; o estudo da
-		// repetição da 3I) — o λ é a fração das escolas com a cena vezes isso
-		double fracao = (double) cenas / escolas;
+		});
+		// a caminhada de 10 km: ~1,8 escola por caminhada (as escolas das vilas e das metrópoles a até 64 blocos do caminho; ⚑ estimativa do
+		// agente, a partir do estudo da repetição) — o λ é a fração das escolas com a cena vezes isso
+		double fracao = (double) n[2] / n[0];
 		double lambda = fracao * 1.8;
 		System.out.printf(Locale.ROOT, "[medida] as bandeirinhas: %d cenas em %d escolas (%d com a quadra; %.2f%%), %d pedaços do cordão, %d pendurados; λ ≈ %.3f por caminhada%n",
-				cenas, escolas, comQuadra, 100 * fracao, pedacos, pendurados, lambda);
-		assertTrue(cenas > 0 && pedacos > 0, "a cena não apareceu na amostra");
+				n[2], n[0], n[1], 100 * fracao, n[3], n[4], lambda);
+		assertTrue(ruins.isEmpty(), "o cordão: " + ruins.subList(0, Math.min(10, ruins.size())));
+		assertTrue(n[2] > 0 && n[3] > 0, "a cena não apareceu na amostra");
 		assertTrue(lambda <= 0.5, "as bandeirinhas não ficaram raras: λ " + lambda);
 	}
 
@@ -447,20 +453,18 @@ class Frente3DTest {
 	void osMinimosNaoTemZero() {
 		Map<Mobilia, int[]> variantes = new EnumMap<>(Mobilia.class);
 		Map<Mobilia, Set<Ambiente>> onde = new EnumMap<>(Mobilia.class);
-		List<List<Visto>> todas = new ArrayList<>(grande().values());
-		todas.add(vistos(Tipo.ESCOLA, 3000, 7));
-		for (List<Visto> l : todas) {
-			for (Visto x : l) {
-				for (Interiores.Movel m : x.mob().moveis()) {
-					Mobilia mo = m.mobilia();
-					if (!NOVOS.contains(mo) && mo != Mobilia.CAMA_DE_SOLTEIRO && mo != Mobilia.BALANCO && mo != Mobilia.ESCORREGADOR && mo != Mobilia.GANGORRA) {
-						continue;
-					}
-					variantes.computeIfAbsent(mo, q -> new int[16])[m.variante()]++;
-					onde.computeIfAbsent(mo, q -> EnumSet.noneOf(Ambiente.class)).add(x.ambiente(x.comodo(m)));
+		java.util.function.Consumer<Visto> contar = x -> {
+			for (Interiores.Movel m : x.mob().moveis()) {
+				Mobilia mo = m.mobilia();
+				if (!NOVOS.contains(mo) && mo != Mobilia.CAMA_DE_SOLTEIRO && mo != Mobilia.BALANCO && mo != Mobilia.ESCORREGADOR && mo != Mobilia.GANGORRA) {
+					continue;
 				}
+				variantes.computeIfAbsent(mo, q -> new int[16])[m.variante()]++;
+				onde.computeIfAbsent(mo, q -> EnumSet.noneOf(Ambiente.class)).add(x.ambiente(x.comodo(m)));
 			}
-		}
+		};
+		grande((t, x) -> contar.accept(x));
+		vistos(Tipo.ESCOLA, ESCOLAS_DAS_CENAS, 7, contar);
 		List<String> zeros = new ArrayList<>();
 		for (Mobilia m : NOVOS) {
 			int[] v = variantes.get(m);
@@ -506,58 +510,74 @@ class Frente3DTest {
 
 	// ================================================================================================= a regra do mundo
 
+	/** A regra do mundo do móvel da 3D no Volume (o Mobiliar): vazio se aceita, ou o motivo. */
+	static String recusa(Predio p, Volume v, Interiores.Movel m) {
+		int lx = m.x() - p.x0();
+		int ly = m.y() - p.piso();
+		int lz = m.z() - p.z0();
+		if (m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
+			// o armário aéreo: o ar no bloco de cima e a parede de verdade atrás dele
+			return !v.em(lx, ly + 1, lz).solida() && Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly + 1, lz - Comodos.DZ[m.rumo()])) ? ""
+					: "o de parede sem a parede atrás";
+		}
+		if (m.mobilia() == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(m.variante())) {
+			return !v.em(lx, ly, lz).solida() ? "" : "o cordão dentro de algo";
+		}
+		if (v.em(lx, ly, lz).solida() || !v.em(lx, ly - 1, lz).solida()) {
+			return "o do chão fora do ar ou sem o piso";
+		}
+		if (m.mobilia().precisaDoDeCima() && v.em(lx, ly + 1, lz).solida()) {
+			return "o alto debaixo de algo";
+		}
+		if (m.mobilia() == Mobilia.REDE_DE_DORMIR && (m.variante() == 0 || m.variante() == 3 || m.variante() == 5)) {
+			// a ponta da rede: o gancho no bloco de cima, do lado oeste do modelo (o rumo + 3)
+			int lado = (m.rumo() + 3) & 3;
+			if (!Casa3D.gancho(v.em(lx + Comodos.DX[lado], ly + 1, lz + Comodos.DZ[lado]))) {
+				return "a ponta da rede sem o gancho";
+			}
+		}
+		if (m.mobilia() == Mobilia.CARRINHO_DE_MAO && m.variante() == 4) {
+			// o encostado: a parede atrás (as alças nela)
+			int atras = (m.rumo() + 2) & 3;
+			if (!Comodos.encostavel(v.em(lx + Comodos.DX[atras], ly, lz + Comodos.DZ[atras]))
+					&& !Comodos.encostavel(v.em(lx + Comodos.DX[atras], ly + 1, lz + Comodos.DZ[atras]))) {
+				return "o carrinho encostado sem a parede";
+			}
+		}
+		if (m.mobilia() == Mobilia.MANEQUIM_DESMONTADO && m.variante() >= 7) {
+			// o caído contra o vidro: a vidraça na frente
+			if (!Comodos.vidro(v.em(lx + Comodos.DX[m.rumo()], ly, lz + Comodos.DZ[m.rumo()]))
+					&& !Comodos.vidro(v.em(lx + Comodos.DX[m.rumo()], ly + 1, lz + Comodos.DZ[m.rumo()]))) {
+				return "o manequim caído sem a vidraça";
+			}
+		}
+		return "";
+	}
+
 	@Test
 	void aContaPassaPelaRegraDoMundo() {
 		Map<String, int[]> conta = new TreeMap<>();
-		List<List<Visto>> todas = new ArrayList<>(grande().values());
-		for (List<Visto> l : todas) {
-			for (Visto x : l) {
-				Predio p = x.p();
-				Volume v = x.v();
-				InterioresTest.conferir(p, v, x.mob().moveis(), new EnumMap<>(Ambiente.class));
-				for (Interiores.Movel m : x.mob().moveis()) {
-					if (!NOVOS.contains(m.mobilia())) {
-						continue;
-					}
-					int lx = m.x() - p.x0();
-					int ly = m.y() - p.piso();
-					int lz = m.z() - p.z0();
-					int[] c = conta.computeIfAbsent(m.mobilia().name(), q -> new int[2]);
-					c[0]++;
-					boolean aceito;
-					if (m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
-						// o armário aéreo: o ar no bloco de cima e a parede de verdade atrás dele
-						aceito = !v.em(lx, ly + 1, lz).solida() && Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly + 1, lz - Comodos.DZ[m.rumo()]));
-					} else if (m.mobilia() == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(m.variante())) {
-						aceito = !v.em(lx, ly, lz).solida();
-					} else {
-						aceito = !v.em(lx, ly, lz).solida() && v.em(lx, ly - 1, lz).solida();
-						if (m.mobilia().precisaDoDeCima()) {
-							aceito &= !v.em(lx, ly + 1, lz).solida();
-						}
-						if (m.mobilia() == Mobilia.REDE_DE_DORMIR && (m.variante() == 0 || m.variante() == 3 || m.variante() == 5)) {
-							// a ponta da rede: o gancho no bloco de cima, do lado oeste do modelo (o rumo + 3)
-							int lado = (m.rumo() + 3) & 3;
-							aceito &= Casa3D.gancho(v.em(lx + Comodos.DX[lado], ly + 1, lz + Comodos.DZ[lado]));
-						}
-						if (m.mobilia() == Mobilia.CARRINHO_DE_MAO && m.variante() == 4) {
-							// o encostado: a parede atrás (as alças nela)
-							int atras = (m.rumo() + 2) & 3;
-							aceito &= Comodos.encostavel(v.em(lx + Comodos.DX[atras], ly, lz + Comodos.DZ[atras]))
-									|| Comodos.encostavel(v.em(lx + Comodos.DX[atras], ly + 1, lz + Comodos.DZ[atras]));
-						}
-						if (m.mobilia() == Mobilia.MANEQUIM_DESMONTADO && m.variante() >= 7) {
-							// o caído contra o vidro: a vidraça na frente
-							aceito &= Comodos.vidro(v.em(lx + Comodos.DX[m.rumo()], ly, lz + Comodos.DZ[m.rumo()]))
-									|| Comodos.vidro(v.em(lx + Comodos.DX[m.rumo()], ly + 1, lz + Comodos.DZ[m.rumo()]));
-						}
-					}
-					c[1] += aceito ? 1 : 0;
-					assertTrue(aceito, "a regra do mundo recusa: " + m + " em " + p.tipo());
+		List<String> recusados = new ArrayList<>();
+		grande((t, x) -> {
+			Predio p = x.p();
+			Volume v = x.v();
+			InterioresTest.conferir(p, v, x.mob().moveis(), new EnumMap<>(Ambiente.class));
+			for (Interiores.Movel m : x.mob().moveis()) {
+				if (!NOVOS.contains(m.mobilia())) {
+					continue;
+				}
+				int[] c = conta.computeIfAbsent(m.mobilia().name(), q -> new int[2]);
+				c[0]++;
+				String r = recusa(p, v, m);
+				if (r.isEmpty()) {
+					c[1]++;
+				} else {
+					recusados.add(r + ": " + m + " em " + t);
 				}
 			}
-		}
+		});
 		System.out.println("[medida] a regra do mundo na conta da 3D (aceitos de postos): " + conta);
+		assertTrue(recusados.isEmpty(), "a regra do mundo recusa: " + recusados.subList(0, Math.min(10, recusados.size())));
 		assertTrue(conta.size() >= 15, "poucos blocos novos na amostra: " + conta.keySet());
 	}
 

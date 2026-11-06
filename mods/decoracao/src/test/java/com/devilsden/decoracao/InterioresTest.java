@@ -213,7 +213,8 @@ class InterioresTest {
 				assertTrue(InterioresDoAeroporto.tetoFirme(m.mobilia(), v.em(lx, topo, lz)), "o pendurado sem o teto firme: " + m + " em " + v.em(lx, topo, lz));
 				continue;
 			}
-			if (m.mobilia().naParede()) {
+			// (a 3D, 05/11/2026: o armário aéreo caído no chão, a variante 6, é do chão)
+			if (m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
 				// o de parede da parte 2 (17/10/2026): no bloco de cima do piso, no ar do Volume, com a parede de verdade atrás, um por célula
 				assertTrue(deParede.add(chave), "dois de parede na mesma célula: " + m);
 				assertTrue(!v.em(lx, ly + 1, lz).solida(), "o de parede dentro de algo: " + m + " em " + v.em(lx, ly + 1, lz));

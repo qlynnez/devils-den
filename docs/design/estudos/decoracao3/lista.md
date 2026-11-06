@@ -1090,7 +1090,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   `cartaz_de_saude`, fundido: a 4S põe no CIMA) · ocasional. Variações: o grupo de 3 a 8; o solitário; rasgado até a altura da mão; as
   camadas; desbotado; enrugado; no poste (o anel); no tapume; no vidro do abrigo; os 6 pictogramas de saúde. Só imagem: o jogo de imagens do
   `painel_de_anuncio` (1R). A Peca nova no desenho do muro e da fachada.
-- [ ] **B** `comercio_ambulante` — o triciclo de carga e os carrinhos de pipoca, de cachorro-quente e de picolé · **3D** (+3C) · [RU 18]
+- [x] **B** `comercio_ambulante` — o triciclo de carga e os carrinhos de pipoca, de cachorro-quente e de picolé · **3D** (+3C) · [RU 18]
   Onde: a praça, a frente da escola (a base 5), a saída do metrô (a base 10) · ocasional. Variações: o triciclo do picolé, dos churros, do
   gás; os carrinhos fechados, abertos ou revirados; tombado de frente; sem as rodas, num tijolo; o vidro quebrado; o guarda-sol fechado,
   rasgado ou caído; a ferrugem e o desbotado. Os carrinhos de 2 blocos na receita da praça; o triciclo no Carros; o botijão de hoje; o
@@ -1216,7 +1216,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Capacidade nova de colocação
 
-- [ ] **B** `caras_novas_da_loja` — a padaria, o açougue e o material de construção · **3D** · [CO 13] ◆
+- [x] **B** `caras_novas_da_loja` — a padaria, o açougue e o material de construção · **3D** · [CO 13] ◆
   Os ambientes no fim do `Ambiente` (PADARIA, ACOUGUE, MATERIAL_DE_CONSTRUCAO) com as receitas; os cantos do açougue e da padaria no mercado
   grande. Variações: a padaria de esquina (a máquina de café, as banquetas); a padaria pequena de vila (o forno de uma porta); o açougue de
   rua; os cantos no mercado; o material de construção. 12% das lojas: o sorteio da cara muda só nelas (a digital das receitas muda de
@@ -1224,11 +1224,11 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Bloco novo
 
-- [ ] **B** `balcao_refrigerado` — o balcão de vidro curvo com as bandejas vazias · **3D** · [CO 8]
+- [x] **B** `balcao_refrigerado` — o balcão de vidro curvo com as bandejas vazias · **3D** · [CO 8]
   Onde: o fundo do mercado, o açougue, a padaria · todo açougue; 35% dos salões. Variações: inteiro; sem as bandejas; o vidro estourado (os
   cacos de janela de hoje, dentro e na frente); a ponta fechada com a chapa; o gasto (a borracha da porta de trás pendurada). A fila emendada
   (o desenho da longarina); o vidro espremido na face (a lição da estufa).
-- [ ] **B** `forno_de_padaria` — o forno de lastro de três portas, frio · **3D** · [CO 10]
+- [x] **B** `forno_de_padaria` — o forno de lastro de três portas, frio · **3D** · [CO 10]
   Onde: a padaria, o canto da padaria do mercado · 85% das padarias. Variações: as portas fechadas; uma aberta (a pedra vazia, uma
   assadeira dentro); a porta caída na frente; o gasto (o visor trincado, a fuligem velha na boca); o forno pequeno de uma porta (a padaria de
   vila). Nada aceso.
@@ -1291,7 +1291,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: o mercado, o estoque, a vendinha · 35 a 50% dos salões. Variações: as latas (duas de pé, uma deitada, uma amassada); o pacote
   rasgado com o grão espalhado; as caixinhas e a longa vida (uma esmagada); a mistura; o fardo de longa vida com o plástico rasgado; 2
   arranjos e as cores das faixas. Sem letra. Desenha a lata de conserva que a `latinha` usa.
-- [ ] **B** `manequim_desmontado` — o tronco, a cabeça lisa e o braço no chão · **3D** · [CO 17]
+- [x] **B** `manequim_desmontado` — o tronco, a cabeça lisa e o braço no chão · **3D** · [CO 17]
   Onde: a loja de roupa, o shopping · 25 a 35% das lojas de roupa. Variações: o tronco e a cabeça; o braço longe; só o pé com a haste; o
   tronco caído na vitrine; a blusa vermelha, azul ou branca encardida. Nada com rosto.
 - [ ] **C** `roupas_no_chao` — as roupas e os cabides largados · **4D** · [CO 18]
@@ -1337,7 +1337,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Objeto pequeno
 
-- [ ] **B** `cedulas_espalhadas` — o dinheiro que não vale nada · **3D** · [LA 22]
+- [x] **B** `cedulas_espalhadas` — o dinheiro que não vale nada · **3D** · [LA 22]
   Onde: o cofre, os caixas, o caixa eletrônico; a `caixa_registradora_arrombada` · ocasional. Variações: poucas; muitas, cobrindo o chão do
   cofre; os maços empilhados; com a papelada. As notas com os números do valor, sem palavra. O cofre como lugar da camada (a exceção no `Interiores`); o pé
   do caixa eletrônico pela calçada.
@@ -1352,7 +1352,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Capacidade nova de colocação
 
-- [ ] **B** `quintal_e_varanda` — pôr no quintal e na varanda larga · **3D** · [CO 36] ◆
+- [x] **B** `quintal_e_varanda` — pôr no quintal e na varanda larga · **3D** · [CO 36] ◆
   O lote da casa e do sobrado: a varanda larga (os lados da porta), o quintal da frente, o corredor do lado, o fundo; a laje com a mureta; e,
   depois, a calçada da frente (a base 3). Lê o lote no Volume (o CHAO do `Arquiteto.quintal`, o PILAR e a TELHA_LAJE); o `Mobiliar` põe a céu
   aberto, como a praça e a feira. A varanda larga nas Ruínas muda o desenho só das casas com ela. 40 a 60% dos quintais seguem vazios.
@@ -1366,20 +1366,20 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Bloco novo
 
-- [ ] **B** `armario_aereo` — o armário na parede da cozinha, de porta pendurada · **3D** · [CO 29]
+- [x] **B** `armario_aereo` — o armário na parede da cozinha, de porta pendurada · **3D** · [CO 29]
   Onde: a cozinha, a quitinete · 45 a 60% das cozinhas. Variações: fechado; uma porta pendurada por uma dobradiça; sem as portas (a louça
   que ficou); despencado; caído no chão com os cacos; o gasto. Começa a 4 px do bloco de cima, acima da torneira.
-- [ ] **B** `cadeira_de_fio` — a cadeira de área de fio de plástico · **3D** · [CO 37]
+- [x] **B** `cadeira_de_fio` — a cadeira de área de fio de plástico · **3D** · [CO 37]
   Onde: a varanda, o quintal, a oficina · 55% das varandas largas. Variações: as 4 cores do fio; o gasto (os fios partidos); só a armação;
   tombada de costas; duas lado a lado viradas para a rua.
-- [ ] **B** `rede_de_dormir` — a rede listrada pendurada em barriga · **3D** · [CO 38]
+- [x] **B** `rede_de_dormir` — a rede listrada pendurada em barriga · **3D** · [CO 38]
   Onde: a sala, o quarto, a quitinete, a varanda, o quintal · 3 a 20%. Variações: inteira; rasgada; solta de uma ponta; caída no chão;
   desbotada. De parede a parede, como o varal. Parada.
-- [ ] **B** `churrasqueira` — a de alvenaria, a pré-moldada, a de tambor e a de ferro, frias · **3D** · [CO 39]
+- [x] **B** `churrasqueira` — a de alvenaria, a pré-moldada, a de tambor e a de ferro, frias · **3D** · [CO 39]
   Onde: o quintal, a varanda, a laje, o fundo do bar, a churrascaria · 6 a 10%. Variações: a de alvenaria com ou sem a grelha, os tijolos
   rachados, a desmoronada; a de ferro de pé ou tombada (o carvão e a cinza espalhados); a pré-moldada; a de tambor, de pé ou tombada (da
   `churrasqueira` das lacunas, fundida; o tambor de hoje); o espeto e a grelha largados em cima; o gasto (a fuligem escorrida). Nada aceso.
-- [ ] **B** `bau_de_brinquedos` — o baú pintado com a tampa aberta · **3D** · [CO 34] (nota 3, sobe a B: o `quarto_de_crianca` não se lê sem ele)
+- [x] **B** `bau_de_brinquedos` — o baú pintado com a tampa aberta · **3D** · [CO 34] (nota 3, sobe a B: o `quarto_de_crianca` não se lê sem ele)
   Onde: o quarto de criança · 60% deles. Variações: a tampa aberta com os brinquedos; fechado (o guardado); aberto e vazio; tombado de
   frente, os brinquedos espalhados; as 4 cores. Sem rosto.
 
@@ -1398,7 +1398,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Objeto pequeno
 
-- [ ] **B** `brinquedos_no_chao` — a bola, os blocos, o carrinho, o xilofone; o tapete de EVA · **3D** · [CO 35] (nota 3, sobe a B: idem)
+- [x] **B** `brinquedos_no_chao` — a bola, os blocos, o carrinho, o xilofone; o tapete de EVA · **3D** · [CO 35] (nota 3, sobe a B: idem)
   Onde: o quarto de criança, a sala, o quintal · 70% dos quartos de criança. Variações: a bola sozinha; os blocos espalhados; o carrinho de
   lado e o xilofone; o tapete de EVA inteiro ou faltando uma peça, a peça solta. Nada com rosto.
 - [ ] **C** `gaveta_no_chao` — a gaveta arrancada, de boca para baixo · **4D** · [CO 32]
@@ -1410,7 +1410,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Cena
 
-- [ ] **B** `quarto_de_crianca` — a cara nova do quarto, com o berço (o `berco` nasce na 1D, na onda 1) · **3D** · [CO 33] ◆
+- [x] **B** `quarto_de_crianca` — a cara nova do quarto, com o berço (o `berco` nasce na 1D, na onda 1) · **3D** · [CO 33] ◆
   Onde: o menor quarto · 25% das casas com 2 quartos ou mais (é uma cara, não uma rara). Variações: o arrumado (a cama feita, os brinquedos
   no baú); o revirado; o de dois (duas camas de solteiro); o meio esvaziado; com ou sem a mesinha. A cara QUARTO_DE_CRIANCA no
   `Interiores.ambientes`; a colcha como variante da cama de solteiro (a base 6); o `bau_de_brinquedos` e os `brinquedos_no_chao`.
@@ -1419,7 +1419,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Capacidade nova de colocação
 
-- [ ] **B** `restos_no_muro` — os móveis que sobraram no entulho · **3D** · [LA 6] ◆
+- [x] **B** `restos_no_muro` — os móveis que sobraram no entulho · **3D** · [LA 6] ◆
   A linha MURO → RESTOS no `Ambiente.POR_NOME` (hoje NENHUM), ao ar pelo `Comodos.aoAr`; o RESTOS na lista `ONDE` dos móveis da casa.
   Variações: a cozinha que sobrou (o fogão e a geladeira junto da chaminé); o banheiro (a privada e a pia de pé no meio do nada); o quarto;
   a sala; só o lixo e um móvel; nada (40% dos muros). Sem arte nova.
@@ -1433,15 +1433,15 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Bloco novo
 
-- [ ] **B** `betoneira` — a betoneira parada · **3D** · [LA 1] ◆
+- [x] **B** `betoneira` — a betoneira parada · **3D** · [LA 1] ◆
   Onde: a obra (o esqueleto) · comum na obra. Variações: a panela de boca para cima com o concreto empedrado; de boca para baixo, o monte
   empedrado na frente; tombada, a panela solta; sem o motor (o cobre levado); laranja, amarela ou vermelha. Cria o ambiente OBRA (o ESQUELETO
   deixa de ser NENHUM: é o tipo mais numeroso sem móvel).
-- [ ] **B** `carrinho_de_mao` — o carrinho de mão de pedreiro · **3D** · [CO 16]
+- [x] **B** `carrinho_de_mao` — o carrinho de mão de pedreiro · **3D** · [CO 16]
   Onde: a obra, o muro, a loja de material, o quintal, a feira, o aterro · 70% das obras paradas. Variações: de pé e vazio; com o entulho;
   com a massa empedrada ou um saco de cimento; encostado de pé na parede; de cabeça para baixo, encostado (como se guarda; do
   `carrinho_de_mao` das lacunas, fundido); tombado; sem a roda. A arte comum do pneu.
-- [ ] **B** `material_de_obra` — o cimento empedrado, o tijolo baiano, o bloco, a telha de fibrocimento · **3D** · [LA 3]
+- [x] **B** `material_de_obra` — o cimento empedrado, o tijolo baiano, o bloco, a telha de fibrocimento · **3D** · [LA 3]
   Onde: a obra, a calçada da reforma; a loja de material, a garagem, o quintal (dos `sacos_de_cimento`, fundidos) · comum na obra.
   Variações: as cinco formas; a pilha pela metade; em cima do pallet emprestado; o saco desfeito (só a pedra com a forma dele); a pilha de 4 ou
   de 2 sacos; rasgada; tombada em leque. Desenha o saco empedrado que os `miudos_dos_silos` usam.
@@ -1461,7 +1461,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Capacidade nova de colocação
 
-- [ ] **B** base 5 — o ao ar na escola (não conta entre os 289) · **3D** · [julgamento, o ao ar na escola]
+- [x] **B** base 5 — o ao ar na escola (não conta entre os 289) · **3D** · [julgamento, o ao ar na escola]
   A quadra e o pátio de terra da escola, ao ar (hoje a escola só tem os cômodos). Servem: a `mesa_de_pingue_pongue`, os
   `pneus_pintados_enterrados`, as `bandeirinhas` (a quadra), o `comercio_ambulante` (a frente da escola).
 
@@ -1494,7 +1494,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Variante ou estado novo
 
-- [ ] **B** `parquinho_quebrado` — o balanço, o escorregador e a gangorra quebrados; o trio variado · **3D** · [RU 40]
+- [x] **B** `parquinho_quebrado` — o balanço, o escorregador e a gangorra quebrados; o trio variado · **3D** · [RU 40]
   Onde: a praça, o parque, a escola · comum dentro do parquinho. Variações: o balanço por uma corrente, no chão, sem as correntes, de trave
   torta; o pórtico tombado (das lacunas, fundido); o escorregador de rampa solta, furado, sem escada, tombado; a gangorra partida, sem
   assento, fora do eixo; o trio de 1, 2 ou 3 peças em disposições sorteadas. O estado quebrado com as formas pela posição.
@@ -1504,7 +1504,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Cena
 
-- [ ] **B** `bandeirinhas` — a festa junina que não aconteceu · **3D** · [LA 30] ?10
+- [x] **B** `bandeirinhas` — a festa junina que não aconteceu · **3D** · [LA 30] ?10
   Onde: a quadra da escola, a rua da vila · raríssima. Variações: o cordão colorido; desbotado; partido, pendurado de um lado; caído e
   embolado; só o barbante; a cena da rua (3 a 6 cordões atravessando a rua). A lenha da fogueira empilhada, apagada (a ?10 respondida: "não haverá fogo", nada aceso). O bloco do cordão no molde do varal; o `SAL_CENAS`; pede a base 5.
 
