@@ -2123,6 +2123,23 @@ public final class Interiores {
 			}
 		}
 
+		/**
+		 * O QUADRO DO CÔMODO REFEITO (a frente 3D, 06/11/2026: o quarto de criança e as caras novas da loja, refeitos pela receita direto no
+		 * Arranjo, sem o carregar): a mesma regra do carregar, o quadro só fica com a parede de verdade atrás dele no bloco de cima do piso (a
+		 * janela que começa ali o deixava no ar). Só tira: o sorteio não anda.
+		 */
+		void semQuadroNoAr() {
+			for (int i = 0; i < this.a.ocupa.length; i++) {
+				Mobilia m = this.emprestada[i] ? null : this.a.ocupa[i];
+				if (m != null && m.noBlocoDeCima() && !this.paredeEmCima(i % this.w, i / this.w, (this.a.rumo[i] + 2) & 3)) {
+					this.a.ocupa[i] = null;
+					if (!m.passavel()) {
+						this.a.postos--;
+					}
+				}
+			}
+		}
+
 		boolean de(int i, Mobilia m) {
 			return this.a.ocupa[i] == m && !this.emprestada[i];
 		}

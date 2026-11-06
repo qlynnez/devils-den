@@ -40,7 +40,7 @@ public final class Obra3D {
 	static final double BETONEIRA = 0.35;
 	/** O material e o carrinho por cômodo da obra (de 6 células ou mais): no esqueleto inteiro, ~2 de cada 3 com algum. */
 	static final double MATERIAL_NA_OBRA = 0.35;
-	static final double CARRINHO_NA_OBRA = 0.30;
+	static final double CARRINHO_NA_OBRA = 0.36;
 	/** Os restos: 60% dos muros com algum móvel; o carrinho de mão em 10%. */
 	static final double RESTOS = 0.60;
 	static final double CARRINHO_NO_MURO = 0.10;

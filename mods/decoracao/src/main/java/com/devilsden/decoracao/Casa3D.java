@@ -56,22 +56,26 @@ public final class Casa3D {
 	static final double MESINHA = 0.5;
 	static final double ARMARIO_NA_COZINHA = 0.5;
 	static final double ARMARIO_NA_QUITINETE = 0.4;
-	static final double ARMARIO_NA_AREA = 0.3;
+	static final double ARMARIO_NA_AREA = 0.6;
 	static final double ARMARIO_NA_LANCHONETE = 0.15;
-	static final double REDE_NA_SALA = 0.03;
-	static final double REDE_NA_QUITINETE = 0.05;
-	static final double REDE_NA_VARANDA = 0.20;
-	static final double REDE_NO_QUINTAL = 0.03;
+	/**
+	 * A rede: o sorteio é a ficha (3 a 20%) dividida pela parte dos cômodos que têm o lugar (os dois ganchos de 2 a 4 células um do outro;
+	 * medido: ~8% das salas e dos quartos, ~10% das quitinetes, ~25% das varandas, ~3% dos quintais).
+	 */
+	static final double REDE_NA_SALA = 0.35;
+	static final double REDE_NA_QUITINETE = 0.30;
+	static final double REDE_NA_VARANDA = 0.50;
+	static final double REDE_NO_QUINTAL = 0.30;
 	static final double CADEIRA_NA_VARANDA = 0.55;
 	static final double CADEIRA_NO_QUINTAL = 0.12;
 	static final double CADEIRA_NA_LAJE = 0.15;
 	static final double CADEIRA_NA_SALA = 0.05;
 	static final double CADEIRA_NA_OFICINA = 0.15;
-	static final double CHURRASQUEIRA_NO_QUINTAL = 0.08;
+	static final double CHURRASQUEIRA_NO_QUINTAL = 0.05;
 	static final double CHURRASQUEIRA_NA_VARANDA = 0.06;
 	static final double CHURRASQUEIRA_NA_LAJE = 0.10;
 	/** O quintal vazio: o chão morto (a ficha: 40 a 60% dos quintais seguem vazios). */
-	static final double QUINTAL_VAZIO = 0.5;
+	static final double QUINTAL_VAZIO = 0.45;
 	/** A cadeira na calçada da frente da casa da vila (a base 3; a ficha CO 37: "depois, a calçada da frente das casas de vila"). */
 	static final double CADEIRA_NA_CALCADA = 0.04;
 	static final long CHAVE_DO_QUARTO = 0x3DCC_0001L;
@@ -343,8 +347,19 @@ public final class Casa3D {
 		} else if (r.nextDouble() < 0.03 / (1 - QUINTAL_VAZIO)) {
 			algo |= Obra3D.carrinho(a, r, 0.5);
 		}
-		if (!algo && r.nextDouble() < 0.4) {
-			cadeira(a, corDaCadeira(r, cor));
+		if (!algo) {
+			// o pedaço que o sorteio não deixou vazio não fica vazio por azar (o vazio é o QUINTAL_VAZIO): uma coisa da lista
+			double u = r.nextDouble();
+			if (u < 0.45) {
+				cadeira(a, corDaCadeira(r, cor));
+			} else if (u < 0.65) {
+				InterioresDoComercio.soltoComVariante(new Interiores.Sala(a, null, null, Ambiente.QUINTAL), a, Mobilia.BRINQUEDOS_NO_CHAO,
+						r.nextBoolean() ? 0 : 1);
+			} else if (u < 0.90) {
+				Obra3D.carrinho(a, r, 0.5);
+			} else {
+				churrasqueira(a, n, false);
+			}
 		}
 	}
 
@@ -571,7 +586,8 @@ public final class Casa3D {
 			case LANCHONETE -> ARMARIO_NA_LANCHONETE;
 			default -> 0;
 		};
-		if (n >= 4 && r.nextDouble() < armario) {
+		// a área de serviço é pequena (o cômodo colado na cozinha, o tanque): de 2 células
+		if (n >= (am == Ambiente.AREA_DE_SERVICO ? 2 : 4) && r.nextDouble() < armario) {
 			armarioAereo(s, q);
 		}
 		double rede = am == Ambiente.SALA || am == Ambiente.QUARTO ? REDE_NA_SALA : am == Ambiente.QUITINETE ? REDE_NA_QUITINETE : 0;
@@ -675,12 +691,20 @@ public final class Casa3D {
 		}
 		List<Comodo> saida = new ArrayList<>(Comodos.pedacosAoAr(v, 1, quintal, caminho, Ambiente.QUINTAL, 3, false));
 		saida.addAll(Comodos.pedacosAoAr(v, 1, varanda, caminho, Ambiente.VARANDA, 2, false));
-		if (p.tipo() == Predio.Tipo.SOBRADO) {
+		{
+			// a laje do alto (o sobrado: a laje do último andar, LAJE e as vigas; a casa de laje com mureta, 40% delas: o TELHADO), por dentro da
+			// mureta, a CÉU ABERTO (nada até o alto do Volume: o sótão debaixo das duas águas e a casinha da escada não são a laje)
 			int y = p.andares() * Predio.ALTURA_DO_ANDAR + 1;
 			boolean[] laje = new boolean[w * d];
 			for (int z = 0; z < d; z++) {
 				for (int x = 0; x < w; x++) {
-					if (v.em(x, y - 1, z) == Peca.TELHADO && vazia(v.em(x, y, z)) && vazia(v.em(x, y + 1, z))) {
+					Peca e = v.em(x, y - 1, z);
+					boolean piso = e == Peca.TELHADO || e == Peca.LAJE || e == Peca.LAJE_VIGA_X || e == Peca.LAJE_VIGA_Z;
+					boolean ceu = piso;
+					for (int yy = y; yy < v.altura && ceu; yy++) {
+						ceu = vazia(v.em(x, yy, z));
+					}
+					if (ceu) {
 						laje[z * w + x] = true;
 					}
 				}

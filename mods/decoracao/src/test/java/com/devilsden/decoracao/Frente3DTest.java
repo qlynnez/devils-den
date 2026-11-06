@@ -123,8 +123,8 @@ class Frente3DTest {
 	}
 
 	/** Os tipos da amostra grande e quantos de cada (os lugares da 3D, com mais casas, lojas e escolas). */
-	static final Object[][] QUANTOS = {{Tipo.CASA, 700}, {Tipo.SOBRADO, 300}, {Tipo.EDIFICIO, 40}, {Tipo.ESQUELETO, 300}, {Tipo.MURO, 300},
-			{Tipo.PRACA, 240}, {Tipo.PARQUE, 120}, {Tipo.ESCOLA, 400}, {Tipo.BANCO, 240}, {Tipo.LOJA, 1200}, {Tipo.MERCADO, 160}, {Tipo.SHOPPING, 24},
+	static final Object[][] QUANTOS = {{Tipo.CASA, 700}, {Tipo.SOBRADO, 300}, {Tipo.EDIFICIO, 120}, {Tipo.ESQUELETO, 300}, {Tipo.MURO, 300},
+			{Tipo.PRACA, 240}, {Tipo.PARQUE, 120}, {Tipo.ESCOLA, 400}, {Tipo.BANCO, 240}, {Tipo.LOJA, 2000}, {Tipo.MERCADO, 160}, {Tipo.SHOPPING, 24},
 			{Tipo.FEIRA, 120}, {Tipo.OFICINA, 160}, {Tipo.CONVENIENCIA, 120}, {Tipo.FARMACIA, 80}, {Tipo.POSTO, 80}};
 
 	/** A amostra grande, prédio a prédio, com o tipo (nada guardado). */
@@ -256,7 +256,39 @@ class Frente3DTest {
 		Map<Ambiente, int[]> aoAr = new EnumMap<>(Ambiente.class);
 		Map<String, Integer> itens = new TreeMap<>();
 		Map<String, Integer> lugares = new TreeMap<>();
+		// por prédio (a obra parada, o muro, a casa, a praça, a escola, o banco): a fração dos prédios do tipo com cada bloco novo; e a casa
+		// com o quintal todo vazio (todos os pedaços dele)
+		Map<String, int[]> porPredio = new TreeMap<>();
+		int[] casas = new int[2];
 		grande((t, x) -> {
+			if (EnumSet.of(Tipo.ESQUELETO, Tipo.MURO, Tipo.CASA, Tipo.SOBRADO, Tipo.PRACA, Tipo.PARQUE, Tipo.ESCOLA, Tipo.BANCO).contains(t)) {
+				Set<Mobilia> tem = EnumSet.noneOf(Mobilia.class);
+				for (Interiores.Movel m : x.mob().moveis()) {
+					tem.add(m.mobilia());
+				}
+				for (Mobilia m : NOVOS) {
+					int[] c = porPredio.computeIfAbsent(t + " com " + m, q -> new int[2]);
+					c[1]++;
+					c[0] += tem.contains(m) ? 1 : 0;
+				}
+			}
+			if (t == Tipo.CASA || t == Tipo.SOBRADO) {
+				boolean quintal = false;
+				boolean vazio = true;
+				for (int k = 0; k < x.comodos().size(); k++) {
+					if (x.ambiente(k) != Ambiente.QUINTAL) {
+						continue;
+					}
+					quintal = true;
+					for (Interiores.Movel m : x.mob().moveis()) {
+						vazio &= x.comodo(m) != k;
+					}
+				}
+				if (quintal) {
+					casas[0]++;
+					casas[1] += vazio ? 1 : 0;
+				}
+			}
 			if (t == Tipo.LOJA) {
 				n[0]++;
 				for (Ambiente a : x.mob().ambientes()) {
@@ -294,6 +326,13 @@ class Frente3DTest {
 				}
 			}
 		});
+		for (Map.Entry<String, int[]> e : porPredio.entrySet()) {
+			if (e.getValue()[0] > 0) {
+				System.out.printf(Locale.ROOT, "[medida]   por prédio: %s em %d de %d (%.1f%%)%n", e.getKey(), e.getValue()[0], e.getValue()[1],
+						100.0 * e.getValue()[0] / e.getValue()[1]);
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as casas com o quintal todo vazio: %d de %d (%.1f%%)%n", casas[1], casas[0], 100.0 * casas[1] / casas[0]);
 		int comCara = caras.values().stream().mapToInt(Integer::intValue).sum();
 		System.out.printf(Locale.ROOT, "[medida] as caras novas: %d de %d lojas (%.1f%%): %s%n", comCara, n[0], 100.0 * comCara / n[0], caras);
 		System.out.printf(Locale.ROOT, "[medida] o quarto de criança: %d de %d casas de 2 quartos (%.1f%%)%n", n[2], n[1], 100.0 * n[2] / n[1]);
@@ -320,6 +359,7 @@ class Frente3DTest {
 		assertTrue(n[2] > 0.17 * n[1] && n[2] < 0.33 * n[1], "o quarto de criança fora de 25%");
 		int[] quintal = aoAr.get(Ambiente.QUINTAL);
 		assertTrue(quintal != null && quintal[1] >= 0.4 * quintal[0] && quintal[1] <= 0.6 * quintal[0], "o quintal vazio fora de 40 a 60%");
+		assertTrue(casas[1] >= 0.4 * casas[0] && casas[1] <= 0.6 * casas[0], "a casa com o quintal todo vazio fora de 40 a 60%");
 		assertTrue(altos.isEmpty(), "acima de 80%: " + altos);
 	}
 
@@ -453,7 +493,11 @@ class Frente3DTest {
 	void osMinimosNaoTemZero() {
 		Map<Mobilia, int[]> variantes = new EnumMap<>(Mobilia.class);
 		Map<Mobilia, Set<Ambiente>> onde = new EnumMap<>(Mobilia.class);
+		Map<Ambiente, Integer> lugares = new EnumMap<>(Ambiente.class);
 		java.util.function.Consumer<Visto> contar = x -> {
+			for (Ambiente a : x.mob().ambientes()) {
+				lugares.merge(a, 1, Integer::sum);
+			}
 			for (Interiores.Movel m : x.mob().moveis()) {
 				Mobilia mo = m.mobilia();
 				if (!NOVOS.contains(mo) && mo != Mobilia.CAMA_DE_SOLTEIRO && mo != Mobilia.BALANCO && mo != Mobilia.ESCORREGADOR && mo != Mobilia.GANGORRA) {
@@ -465,6 +509,8 @@ class Frente3DTest {
 		};
 		grande((t, x) -> contar.accept(x));
 		vistos(Tipo.ESCOLA, ESCOLAS_DAS_CENAS, 7, contar);
+		// e mais edifícios: a área de serviço da 1D (o armário aéreo nela) só nasce nos apartamentos, e rara
+		vistos(Tipo.EDIFICIO, 400, 9, contar);
 		List<String> zeros = new ArrayList<>();
 		for (Mobilia m : NOVOS) {
 			int[] v = variantes.get(m);
@@ -491,7 +537,7 @@ class Frente3DTest {
 			}
 			for (Ambiente a : e.getValue()) {
 				if (!onde.getOrDefault(e.getKey(), Set.of()).contains(a)) {
-					zeros.add(e.getKey() + " em " + a);
+					zeros.add(e.getKey() + " em " + a + " (" + lugares.getOrDefault(a, 0) + " lugares)");
 				}
 			}
 		}

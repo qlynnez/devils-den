@@ -51,21 +51,27 @@ public final class Comercio3D {
 	static final double CARAS_NOVAS = 0.12;
 	static final double FORNO_NA_PADARIA = 0.78;
 	/** O açougue de bairro sem o balcão refrigerado e a loja de ferragem sem as pilhas (o teto de 80% do que define o lugar). */
-	static final double ACOUGUE_SEM_REFRIGERADO = 0.25;
+	static final double ACOUGUE_SEM_REFRIGERADO = 0.30;
 	static final double SEM_PILHAS = 0.25;
 	static final double REFRIGERADO_NA_PADARIA = 0.30;
+	/** A padaria de vila (a pequena e 30% das outras): o forno pequeno de uma porta e o balcão dos frios de um módulo só. */
+	static final double PADARIA_DE_VILA = 0.30;
 	static final double CANTO_DO_ACOUGUE = 0.35;
 	static final double CANTO_DA_PADARIA = 0.25;
-	static final double MANEQUIM_NA_LOJA = 0.30;
+	static final double MANEQUIM_NA_LOJA = 0.36;
 	static final double MANEQUIM_NO_SHOPPING = 0.15;
 	static final double CEDULAS_NO_COFRE = 0.35;
 	static final double CEDULAS_NO_CAIXA_ELETRONICO = 0.20;
 	static final double CEDULAS_NOS_CAIXAS = 0.15;
+	/** As notas soltas no chão da agência que não foi saqueada (a saqueada: espalhadas pelo salão). */
+	static final double CEDULAS_NA_AGENCIA = 0.15;
 	/** As notas em volta de cada caixa arrombada (a gaveta puxada, caída, a registradora arrancada; o caixa de mercado cortado). */
 	static final double NOTAS_NA_ARROMBADA = 0.5;
-	static final double CHURRASCARIA = 0.10;
-	static final double CHURRASQUEIRA_NO_BAR = 0.08;
-	static final double MATERIAL_NO_DEPOSITO = 0.05;
+	static final double CHURRASCARIA = 0.40;
+	static final double CHURRASQUEIRA_NO_BAR = 0.40;
+	static final double MATERIAL_NO_DEPOSITO = 0.12;
+	/** Os carrinhos de mão na loja de material de construção (nenhum detalhe que não a define acima de 60%). */
+	static final double CARRINHOS_NO_MATERIAL = 0.55;
 	static final double CARRINHO_NA_FEIRA = 0.40;
 	/** O rastro na calçada do mercado saqueado (a cena já é rara: 3% dos mercados). */
 	static final double RASTRO = 0.85;
@@ -141,6 +147,7 @@ public final class Comercio3D {
 			return;
 		}
 		boolean pequena = n < 20;
+		boolean deVila = pequena || r.nextDouble() < PADARIA_DE_VILA;
 		List<int[]> balcao = a.balcao(2, 2 + r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
 		for (int[] b : balcao) {
 			int i = b[1] * a.w + b[0];
@@ -158,8 +165,8 @@ public final class Comercio3D {
 				f = a.corrida(Mobilia.FORNO_DE_PADARIA, 1);
 			}
 			if (f != null) {
-				a.variante[f[1] * a.w + f[0]] = varianteDoForno(r, pequena);
-				if (!pequena && r.nextDouble() < 0.3) {
+				a.variante[f[1] * a.w + f[0]] = varianteDoForno(r, deVila);
+				if (!deVila && r.nextDouble() < 0.3) {
 					int lado = (f[2] + 1) & 3;
 					int x = f[0] + Comodos.DX[lado];
 					int z = f[1] + Comodos.DZ[lado];
@@ -170,7 +177,7 @@ public final class Comercio3D {
 			}
 		}
 		if (r.nextDouble() < REFRIGERADO_NA_PADARIA) {
-			refrigeradoNaParede(a, 2 + r.nextInt(2));
+			refrigeradoNaParede(a, deVila ? 1 : 2 + r.nextInt(2));
 		}
 		a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1 + r.nextInt(2));
 		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 1 + r.nextInt(2));
@@ -267,8 +274,8 @@ public final class Comercio3D {
 				a.variante[i] = v;
 			}
 		}
-		// os carrinhos de mão em 70% das lojas (nenhum detalhe em todas)
-		for (int k = r.nextDouble() < 0.7 ? 1 + r.nextInt(2) : 0; k > 0; k--) {
+		// os carrinhos de mão em parte das lojas (nenhum detalhe em todas)
+		for (int k = r.nextDouble() < CARRINHOS_NO_MATERIAL ? 1 + r.nextInt(2) : 0; k > 0; k--) {
 			Obra3D.carrinho(a, r, 0.5);
 		}
 		a.canto(Mobilia.ENGRADADOS);
@@ -286,7 +293,8 @@ public final class Comercio3D {
 	/** O balcão refrigerado numa parede (a corrida de 'quantos'), com as pontas. */
 	static void refrigeradoNaParede(Interiores.Arranjo a, int quantos) {
 		if (a.corrida(Mobilia.BALCAO_REFRIGERADO, quantos) != null) {
-			pontas(a, new ArrayList<>(a.daCorrida), estadoDoRefrigerado(a.r));
+			// o módulo sozinho (a padaria de vila, a corrida que só coube um): os quatro estados por igual
+			pontas(a, new ArrayList<>(a.daCorrida), a.daCorrida.size() == 1 ? a.r.nextInt(4) : estadoDoRefrigerado(a.r));
 		}
 	}
 
@@ -385,6 +393,11 @@ public final class Comercio3D {
 					s.a.variante[i] = r.nextDouble() < 0.5 ? 0 : r.nextDouble() < 0.5 ? 1 : 5;
 				}
 			}
+		} else if (am == Ambiente.AGENCIA && n >= 6 && r.nextDouble() < CEDULAS_NA_AGENCIA) {
+			// a agência de pé: as notas que caíram no chão do salão (poucas, a papelada junto)
+			for (int k = 1 + r.nextInt(2); k > 0; k--) {
+				soltas(s, tres, r.nextDouble() < 0.6 ? 0 : 5);
+			}
 		}
 		if (COM_NOTAS.contains(am)) {
 			notasNasArrombadas(s, tres, cena == Interiores.Cena.MERCADO_SAQUEADO ? 0.8 : NOTAS_NA_ARROMBADA);
@@ -395,14 +408,14 @@ public final class Comercio3D {
 				s.a.variante[e[1] * s.w + e[0]] = r.nextDouble() < 0.7 ? 0 : 1;
 			}
 		}
-		if (am == Ambiente.BAR && n >= 12 && r.nextDouble() < CHURRASQUEIRA_NO_BAR) {
-			int i = Obra3D.novo(tres, Mobilia.CHURRASQUEIRA, () -> tres.canto(Mobilia.CHURRASQUEIRA));
+		if (am == Ambiente.BAR && n >= 8 && r.nextDouble() < CHURRASQUEIRA_NO_BAR) {
+			int i = Obra3D.novo(tres, Mobilia.CHURRASQUEIRA, () -> tres.canto(Mobilia.CHURRASQUEIRA) || tres.solto(Mobilia.CHURRASQUEIRA));
 			if (i >= 0) {
 				s.a.variante[i] = r.nextDouble() < 0.5 ? 4 : 6;
 			}
 		}
-		if (am == Ambiente.DEPOSITO && n >= 8 && r.nextDouble() < MATERIAL_NO_DEPOSITO) {
-			int i = Obra3D.novo(tres, Mobilia.MATERIAL_DE_OBRA, () -> tres.canto(Mobilia.MATERIAL_DE_OBRA));
+		if (am == Ambiente.DEPOSITO && n >= 6 && r.nextDouble() < MATERIAL_NO_DEPOSITO) {
+			int i = Obra3D.novo(tres, Mobilia.MATERIAL_DE_OBRA, () -> tres.canto(Mobilia.MATERIAL_DE_OBRA) || tres.solto(Mobilia.MATERIAL_DE_OBRA));
 			if (i >= 0) {
 				s.a.variante[i] = r.nextDouble() < 0.6 ? 0 : 1;
 			}

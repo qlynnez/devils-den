@@ -71,7 +71,19 @@ public final class Interiores3D {
 			return l;
 		}
 		List<Comodo> todos = new ArrayList<>(l);
-		todos.addAll(mais);
+		// o pedaço ao ar nunca divide a célula com um cômodo de dentro (no mesmo y): o que dividir fica de fora
+		for (Comodo m : mais) {
+			boolean junto = false;
+			for (int k = 0; k < l.size() && !junto; k++) {
+				Comodo c = l.get(k);
+				for (int q = 0; q < m.celulas.length && !junto && c.y == m.y; q++) {
+					junto = c.contem(m.celulas[q] % m.largura, m.celulas[q] / m.largura);
+				}
+			}
+			if (!junto) {
+				todos.add(m);
+			}
+		}
 		return todos;
 	}
 
@@ -129,6 +141,8 @@ public final class Interiores3D {
 			a.mundoZ = p.z0();
 			Interiores.mobiliar(a, amb);
 			salas[k] = new Interiores.Sala(a, p, salas[k].v, amb);
+			// o quadro da receita só com a parede de verdade atrás no bloco de cima (a regra do carregar)
+			salas[k].semQuadroNoAr();
 			// o que pede o Volume (os apoios da rede no muro e nos pilares da varanda; o entulho e a chaminé dos restos)
 			switch (amb) {
 				case RESTOS -> Obra3D.restos(salas[k]);
