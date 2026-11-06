@@ -1,0 +1,27 @@
+# A FRENTE 3D (06/11/2026): a rodada _h, num mundo NOVO (teste_d3_3d_h): as bandeirinhas de baixo e de perto, o cordão contra o céu
+mundo teste_d3_3d_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir bandeirinhas 0 frente 2 0
+comando tp @s ~ ~ ~ ~ -40
+sincronizar 30000
+esperar 500
+foto d3d_e_bandeirinhas_0_ceu
+comando dd decoracao3d ir bandeirinhas 0 lado 3 0
+comando tp @s ~ ~ ~ ~ -35
+sincronizar 12000
+esperar 200
+foto d3d_e_bandeirinhas_0_ceu_lado
+comando dd decoracao3d ir bandeirinhas 0 outro_lado 3 0
+comando tp @s ~ ~ ~ ~ -35
+sincronizar 12000
+esperar 200
+foto d3d_e_bandeirinhas_0_ceu_outro_lado
