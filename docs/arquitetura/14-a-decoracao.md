@@ -833,6 +833,21 @@ pós-passe, com o sorteio dela (`Interiores3D.SAL`, um por cômodo).
   refaz (todo móvel de antes no lugar, menos as trocas dela); as frequências (as caras, o quarto de criança, os quintais vazios, cada item na
   faixa, nenhum acima de 80%); os mínimos (cada bloco, cada variante e cada lugar do ONDE); o berço com o quarto de criança; a cena rara e o
   cordão de apoio a apoio; o custo (só a medida). O `Varandas3DTest` nas Ruínas; o `Decoracao3DNasBuscasTest` no dev.
+- **As medidas** (06/11/2026, a amostra do `Frente3DTest` no código final: 700 casas, 300 sobrados, 120 edifícios, 300 esqueletos, 300
+  muros, 240 praças, 120 parques, 400 escolas e mais 3.000 nas cenas, 240 bancos, 2.000 lojas, 160 mercados): as caras novas em 11,9% das
+  lojas (a padaria 120, o açougue 61, o material de construção 57 de 2.000); o quarto de criança em 24,9% das casas de dois quartos e o
+  berço em 28,6% delas (15 no quarto do bebê); o quintal vazio em 51% dos pedaços e em 44,9% das casas (o quintal todo); a varanda 51%
+  vazia, a laje 79% (590 pedaços: o sobrado e a casa de laje). Cada item nos lugares dele: o balcão refrigerado em 72% dos açougues, 33%
+  das padarias e 37% dos mercados (o canto do açougue); o forno em 73% das padarias e 22% dos mercados; o manequim em 26% das lojas de
+  roupa e 18% dos shoppings; as cédulas em 24% dos cofres, 17% dos caixas, 18% das agências e de 4 a 46% dos comércios de caixa
+  arrombada; o armário aéreo em 49% das cozinhas, 40% das quitinetes e 10% das lanchonetes; a cadeira de fio em 36% das varandas, 21%
+  dos quintais, 13% das lajes e das mecânicas; a rede em 13% das varandas, 3% das salas e das quitinetes, 2% dos quartos; a churrasqueira
+  em 9% dos quintais e das lajes, 6% dos restaurantes (a churrascaria) e 4% dos bares; o baú em 48% dos quartos de criança, os brinquedos
+  em 59%, a mesinha em 33%; na obra, o carrinho de mão em 69% dos esqueletos, o material em 56% e a betoneira em 30%; o carrinho
+  ambulante em 12% das praças; as estantes de partitura em 44% dos coretos. Nenhum acima de 80%. A cena das bandeirinhas em 4,2% das
+  escolas (127 de 3.000), λ ≈ 0,08 por caminhada de 10 km. O limite: 49.625 móveis de antes no lugar nos cômodos que a 3D não refaz, 442
+  novos dela neles; as trocas, 60 geladeiras (o canto do açougue) e o parquinho (12 balanços, 13 escorregadores, 14 gangorras). O custo
+  (só a medida): de 0,5 a 1,0 ms por prédio, com e sem a 3D; a diferença oscila com a máquina de uma volta para a outra.
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

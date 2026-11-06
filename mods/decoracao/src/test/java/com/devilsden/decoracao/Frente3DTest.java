@@ -622,7 +622,11 @@ class Frente3DTest {
 				}
 			}
 		});
-		System.out.println("[medida] a regra do mundo na conta da 3D (aceitos de postos): " + conta);
+		StringBuilder t = new StringBuilder();
+		for (Map.Entry<String, int[]> e : conta.entrySet()) {
+			t.append(String.format(Locale.ROOT, " %s %d/%d", e.getKey(), e.getValue()[1], e.getValue()[0]));
+		}
+		System.out.println("[medida] a regra do mundo na conta da 3D (aceitos/postos):" + t);
 		assertTrue(recusados.isEmpty(), "a regra do mundo recusa: " + recusados.subList(0, Math.min(10, recusados.size())));
 		assertTrue(conta.size() >= 15, "poucos blocos novos na amostra: " + conta.keySet());
 	}

@@ -160,8 +160,10 @@ class Frente3RTest {
 				assertEquals(q.tipo(), p.tipo());
 				assertEquals(q.x0(), p.x0());
 				assertEquals(q.z0(), p.z0());
-				Volume vc = Arquiteto.projetar(p, planta(com, c).explosoes());
-				Volume vs = RegraDa3R.naRegraDeAntes(() -> Arquiteto.projetar(q, planta(sem, c).explosoes()));
+				// os dois na regra de antes da varanda larga da 3D (05/11/2026: ela pula a coluna do cartaz colado da 3R; o limite dela é o
+				// Varandas3DTest)
+				Volume vc = Varandas3D.naRegraDeAntes(() -> Arquiteto.projetar(p, planta(com, c).explosoes()));
+				Volume vs = Varandas3D.naRegraDeAntes(() -> RegraDa3R.naRegraDeAntes(() -> Arquiteto.projetar(q, planta(sem, c).explosoes())));
 				int dif = 0;
 				int cx = vc.largura / 2;
 				int cz = vc.profundidade / 2;
