@@ -26,6 +26,12 @@ import com.devilsden.ruinas.cidade.Volume;
  * hangarzinho; a torre de 14 e de 16). As regras de sempre (o InterioresTest.conferir) e as faixas dos itens novos.
  */
 class InterioresDoAeroportoTest {
+
+	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	/** Um terminal (o regional ou o internacional), virado para um lado qualquer. */
 	static Predio terminal(SplittableRandom r) {
 		boolean grande = r.nextDouble() < 0.4;
@@ -145,7 +151,9 @@ class InterioresDoAeroportoTest {
 				for (Interiores.Movel m : InterioresTest.doComodo(p, cm, mob.moveis())) {
 					int i = (m.z() - p.z0()) * cm.largura + (m.x() - p.x0());
 					todos++;
-					soltos += cm.paredes[i] == 0 && !m.mobilia().passavel() ? 1 : 0;
+					// a 4A (10/11/2026): o macaco de avião fica perto do lugar do avião de propósito (o aberto e o erguido a 2 ou 3 da parede, o
+					// debaixo da asa no meio do hangar grande: o Frente4ATest); a regra do meio livre é a dos móveis da oficina
+					soltos += cm.paredes[i] == 0 && !m.mobilia().passavel() && m.mobilia() != Mobilia.MACACO_DE_AVIAO ? 1 : 0;
 				}
 			}
 		}
@@ -305,6 +313,8 @@ class InterioresDoAeroportoTest {
 
 	@Test
 	void aParte3DaCidadeSoMudaOSaguaoEOMioloDoAnel() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		java.util.function.Supplier<java.util.List<Object>> conta = () -> {
 			java.util.List<String> outros = new java.util.ArrayList<>();
 			long h = 0x1D_AE20_0000L;

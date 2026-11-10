@@ -1,0 +1,98 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 2 (o terminal, o hangar, a torre, o presídio e a base), num mundo NOVO (teste_d3_4a), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, a espera de 25 s na chegada.
+mundo teste_d3_4a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir caixa_despachada 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d34_caixa_despachada_0
+comando dd decoracao4a ir caixa_no_filme 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_caixa_no_filme_0
+comando dd decoracao4a ir mochila_terminal 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d34_mochila_terminal_0
+comando dd decoracao4a ir macaco 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_0
+comando dd decoracao4a ir macaco_asa 0 lado 4 0
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_0
+comando dd decoracao4a ir plataforma_hangar 0 diagonal 5 1
+sincronizar 25000
+esperar 416
+foto d34_plataforma_hangar_0
+comando dd decoracao4a ir plataforma_tombada 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d34_plataforma_tombada_0
+comando dd decoracao4a ir console_torre 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_torre_0
+comando dd decoracao4a ir tela_arrancada 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_tela_arrancada_0
+comando dd decoracao4a ir caldeirao_presidio 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_caldeirao_presidio_0
+comando dd decoracao4a ir caldeirao_base 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_caldeirao_base_0
+comando dd decoracao4a ir caldeirao_basculado 0 lado 3 1
+sincronizar 25000
+esperar 416
+foto d34_caldeirao_basculado_0
+comando dd decoracao4a ir plataforma_base 0 diagonal 5 1
+sincronizar 25000
+esperar 416
+foto d34_plataforma_base_0
+comando dd decoracao4a ir console_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_base_0
+comando dd decoracao4a ir central_militar 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_central_militar_0
+comando dd decoracao4a ir armario_do_soldado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_armario_do_soldado_0
+comando dd decoracao4a ir armario_arrombado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_armario_arrombado_0
+comando dd decoracao4a ir bau_madeira_crua 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d34_bau_madeira_crua_0
+comando dd decoracao4a ir macaco_base 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_base_0
+comando dd decoracao4a ir rancho 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_rancho_0
+comando dd decoracao4a ir alojamento 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_alojamento_0
+comando dd decoracao4a ir torre_da_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_torre_da_base_0

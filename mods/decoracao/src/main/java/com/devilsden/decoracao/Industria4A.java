@@ -258,7 +258,8 @@ public final class Industria4A {
 				}
 			}
 		}
-		if (n >= 16) {
+		// o canto do banho (o box, a pia, a privada) em parte deles: o vestiário de troca não tem chuveiro
+		if (n >= 16 && r.nextDouble() < 0.6) {
 			a.canto(Mobilia.BOX_DE_BANHEIRO);
 			a.corrida(Mobilia.PIA_DE_BANHEIRO, 1);
 			if (r.nextDouble() < 0.6) {

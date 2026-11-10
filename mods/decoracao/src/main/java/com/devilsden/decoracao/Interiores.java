@@ -1977,7 +1977,7 @@ public final class Interiores {
 				Interiores4A.parteTres(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
 			}
 		}
-		Interiores4A.doPredio(p, comodos, salas);
+		Interiores4A.doPredio(p, comodos, salas, cena, comodoDaCena);
 	}
 
 

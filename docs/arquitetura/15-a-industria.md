@@ -1,7 +1,7 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 05/11/2026
-cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido)
+atualizado: 10/11/2026
+cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido); desde 10/11/2026, a indústria por dentro da 4A (o Industria4A da decoração: o vestiário e o laboratório, o reator, a ensacadeira, o banco de baterias, o caldeirão, o carrinho de mão, os miúdos, o pé dos silos, o extintor e o relógio de parede)
 ---
 
 # A indústria (M4A5, a 1ª rodada, 16/10/2026)
@@ -225,6 +225,27 @@ posto de solda, a esteira de roletes, o relógio de ponto, a porta-pallet desaba
   de antes e as da 3I travadas (`DIGITAIS_DA_3I`).
 - Fica de fora: a empilhadeira do dominó (a 3C não publicou o contrato); a mina por dentro (a decoração não mobilia a oficina nem o
   escritório da mina).
+
+### A indústria por dentro da 4A (a decoração parte 3, a onda 4, a frente 4A, 10/11/2026)
+O código fica na decoração (`Industria4A`; a chave `RegraDa4A`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4A"). Tudo sai pelas
+listas que a 3I já leva ao mundo: o `InterioresDaIndustria.local` passa o CONTEXTO da 4A ao `Industria3I.posPasse` (na regra de antes, null);
+nenhum gancho novo no mundo.
+- **O vestiário e o laboratório** (o refazer, antes do pós-passe da 3I): a entrada tem o refeitório num prédio de uma sala (6 × 10) e o
+  escritório de 2 ou 3 andares sem divisão (cada andar uma sala de ~100: o `Desenhos.entrada` e o `predioSimples`); o VESTIÁRIO fica no 2º
+  andar do escritório em 55% das entradas (os armários de veneziana na cor de fábrica, cinza ou bege, 35% abertos e vazios; as fileiras de
+  bancos com o cabideiro, o macacão e a toalha; o box, a pia e a privada; os EPIs no chão) e o LABORATÓRIO (a receita do laboratório da
+  saúde) num andar de cima que sobra, em 25%. As receitas leem os ambientes de antes (o sorteio do distrito não anda); só os promovidos são
+  refeitos, com o sorteio da 4A.
+- **No pós-passe da 3I** (depois dos itens dela e ANTES do turno, para o retoque no mundo ler a conta com e sem o turno alinhadas): o
+  REATOR COM AGITADOR na fileira de 1 a 3 no galpão do envase (a química, 35%), a ENSACADEIRA na cabeça da esteira de roletes do ensacamento
+  (os silos, 50%; o pó cinza no lote de cimento, o bege no de grãos) com o saco empedrado no pé, o BANCO DE BATERIAS na casa de comando da
+  subestação (60%, a fila de 2 a 4, o saqueado nunca igual ao vizinho) e na sala de controle (20%), o CALDEIRÃO no refeitório (30%), o
+  CARRINHO DE MÃO no galpão (15%) e os MIÚDOS DE VERDADE (a latinha, a PET, o jornal: 30% dos cômodos).
+- **O pé dos silos** (os sacos empedrados e as canecas do elevador, no chão ao ar colado na casca do silo e da torre do elevador; 55% dos
+  lotes dos silos, de 1 a 3 focos; o de grãos só com as canecas): o gancho mínimo, pela obra (a busca do ar de fora a partir da beira do
+  lote, o chão firme, a casca alta ao lado), sem contrato novo das Ruínas.
+- **Os de parede** (o corte da 1F, no fim do `Industria3I.daParede`): o extintor perto de uma porta em 45% dos galpões e dos cômodos da
+  entrada, o relógio de parede em 35% do refeitório, do escritório e do vestiário, fora das paredes da 3I.
 
 ## O que ficou fraco (para a revisão do dono)
 

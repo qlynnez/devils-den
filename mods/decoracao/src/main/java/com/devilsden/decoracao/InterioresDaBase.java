@@ -273,11 +273,11 @@ public final class InterioresDaBase {
 				List<Interiores.Movel> deParede = paredes(arr, vol, a, r);
 				// a onda 2 (a frente 2S): no alojamento, a roupa de cama, o despencado, o baú no pé e a partida às pressas; no paiol, o
 				// arrombado, o lacrado e o enterrado; com o sorteio da 2S (o r de antes não anda)
+				List<int[]> deles = new ArrayList<>();
 				if (dois && (a == Ambiente.ALOJAMENTO || a == Ambiente.PAIOL)) {
 					SplittableRandom q2 = new SplittableRandom(Povoados.mistura(semente ^ SAL_DA_2S ^ (indice + 1) * 0x9E3779B97F4A7C15L
 							^ ((long) c.y << 32 ^ c.celulas[0]) * 0x2545_F491_4F6C_DD1DL));
 					Interiores.Arranjo q = new Interiores.Arranjo(arr, q2);
-					List<int[]> deles = new ArrayList<>();
 					if (a == Ambiente.ALOJAMENTO) {
 						alojamento2S(q, bombardeado, indice == partida && (!soOTerreo || c.y <= 1), deles);
 					} else {
@@ -294,6 +294,10 @@ public final class InterioresDaBase {
 					java.util.Set<Integer> comParede = new HashSet<>();
 					for (Interiores.Movel m : deParede) {
 						comParede.add(m.z() * c.largura + m.x());
+					}
+					// e as células dos militares da 2S (os coturnos, o equipamento, as caixas: o bloco das Ruínas no chão, fora do Arranjo)
+					for (int[] e : deles) {
+						comParede.add(e[1] * c.largura + e[0]);
 					}
 					Base4A.noComodo(new Interiores.Arranjo(arr, Base4A.sorteio(semente, indice, c)), vol, a, comParede);
 				}

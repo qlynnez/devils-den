@@ -449,8 +449,10 @@ public final class Rua3I {
 					continue;
 				}
 				int rumo = rumo(f.x() - c.x(), f.z() - c.z());
-				por(saida, usadas, c, Mobilia.CADEIRA_DE_PLASTICO, rumo, dado(s, 3, 60 + 3 * k + q) < 0.4 ? Mobilia.Estado.TOMBADO : Mobilia.Estado.GASTO,
-						0, Apoio.CHAO);
+				// a 4A (10/11/2026; o corte da 3D): a cadeira de fio em volta de 25% das mesas (o dado próprio: o de antes não anda)
+				boolean deFio = RegraDa4A.ativa() && dado(s, 4, 70 + k) < 0.25;
+				por(saida, usadas, c, deFio ? Mobilia.CADEIRA_DE_FIO : Mobilia.CADEIRA_DE_PLASTICO, rumo, dado(s, 3, 60 + 3 * k + q) < 0.4
+						? Mobilia.Estado.TOMBADO : Mobilia.Estado.GASTO, deFio ? (int) (dado(s, 4, 80 + 3 * k + q) * 5) : 0, Apoio.CHAO);
 				cadeiras--;
 			}
 		}

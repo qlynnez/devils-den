@@ -67,10 +67,12 @@ class Frente4ATest {
 	static final Set<Mobilia> TROCADOS = EnumSet.of(Mobilia.ARMARIO_DE_ACO, Mobilia.BAU_DE_PE_DE_CAMA);
 	/** Os de hoje que a 4A põe fora dos pedaços dela (a caixa despachada, a central militar, os miúdos de verdade, o carrinho de mão, o EPI). */
 	static final Set<Mobilia> DE_HOJE_POSTOS = EnumSet.of(Mobilia.CAIXA_DE_PAPELAO, Mobilia.CENTRAL_DE_RADIO, Mobilia.LATINHA, Mobilia.GARRAFA_PET,
-			Mobilia.JORNAL_NO_CHAO, Mobilia.CARRINHO_DE_MAO, Mobilia.EPIS_LARGADOS, Mobilia.EXTINTOR, Mobilia.RELOGIO_DE_PAREDE);
+			Mobilia.JORNAL_NO_CHAO, Mobilia.CARRINHO_DE_MAO, Mobilia.EPIS_LARGADOS, Mobilia.EXTINTOR, Mobilia.RELOGIO_DE_PAREDE,
+			// o carrinho de bebê na fila do último voo (o corte da 2A)
+			Mobilia.CARRINHO_DE_BEBE);
 	/** O que define o lugar (pode passar de 80% dos cômodos dele: o cômodo nasce com o item). */
 	static final Set<String> DEFINEM = Set.of("IMIGRACAO/CABINE_DE_IMIGRACAO", "FREE_SHOP/TORRE_DE_PERFUMES", "REVISTARIA/EXPOSITOR_DE_REVISTAS",
-			"VESTIARIO/BANCO_DE_VESTIARIO");
+			"VESTIARIO/BANCO_DE_VESTIARIO", "VESTIARIO/ARMARIO_DE_BOMBEIRO");
 
 	// ================================================================================================= a amostra
 
@@ -267,6 +269,11 @@ class Frente4ATest {
 				int kk = k;
 				InterioresDaBase.Mobiliada antes = RegraDa4A.naRegraDeAntes(() -> InterioresDaBaseTest.base(pt, kk));
 				InterioresDaBase.Mobiliada hoje = InterioresDaBaseTest.base(pt, k);
+				// nenhum da 4A na célula de um militar da 2S (o bloco das Ruínas no chão: o Mobiliar não o poria)
+				Set<String> dosMilitares = new HashSet<>();
+				for (InterioresDaBase.Emprestado e : hoje.militares()) {
+					dosMilitares.add(e.x() + "," + e.y() + "," + e.z());
+				}
 				Map<String, Interiores.Movel> deHoje = new HashMap<>();
 				for (Interiores.Movel m : hoje.moveis()) {
 					deHoje.put(chave(m), m);
@@ -285,6 +292,7 @@ class Frente4ATest {
 				for (Interiores.Movel m : hoje.moveis()) {
 					if (!deAntes.contains(chave(m))) {
 						assertTrue(NOVOS.contains(m.mobilia()) || DE_HOJE_POSTOS.contains(m.mobilia()), pt + ": o novo da base não é da 4A: " + m);
+						assertTrue(!dosMilitares.contains(m.x() + "," + m.y() + "," + m.z()), pt + ": o da 4A na célula de um militar: " + m);
 						novos.merge(m.mobilia(), 1, Integer::sum);
 					}
 				}
@@ -341,8 +349,11 @@ class Frente4ATest {
 				}
 			}
 			Set<String> deHoje = new HashSet<>();
+			Set<Long> celulas = new HashSet<>();
 			for (Interiores.Movel m : hoje) {
 				deHoje.add(chave(m));
+				// a regra do Frente3ITest com a 4A: nunca dois na mesma célula
+				assertTrue(celulas.add(Industria3I.chave(m.x(), m.y(), m.z())), o.nome() + ": dois na mesma célula: " + m);
 			}
 			Set<String> deAntes = new HashSet<>();
 			for (Interiores.Movel m : antes) {
@@ -503,7 +514,7 @@ class Frente4ATest {
 	/** Conta as do mundo de teste (o LixoNasRuasTest.mundo): a lixeira no abrigo da avenida e na calçada do mercado. */
 	static int[] contarCidades(Conta c) {
 		Rodovias r = LixoNasRuasTest.mundo();
-		int[] n = new int[3];
+		int[] n = new int[6];
 		// os mercados: as 7 cidades e mais as vilas e as metrópoles das células em volta (o mercado é raro: a calçada dele mais ainda)
 		List<Povoado> comMercado = new ArrayList<>(LixoNasRuasTest.cidades());
 		for (int cx = 12; cx < 40 && comMercado.size() < 40; cx++) {
@@ -544,6 +555,28 @@ class Frente4ATest {
 				}
 			}
 		}
+		// a cadeira de fio em volta das mesas da calçada da 3I (o corte da 3D): as mesas, os prédios com uma de fio e as cadeiras de fio (as 7
+		// cidades e as vilas dos mercados: a mesa é rara)
+		for (Povoado cidade : comMercado) {
+			Planta planta = cidade.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(cidade) : r.planta(cidade);
+			int k = 0;
+			for (Predio p : planta.predios()) {
+				if (k++ >= 1500) {
+					break;
+				}
+				List<Rua3I.Item> itens = Rua3I.itensDoPredio(r, planta, p);
+				long mesas = itens.stream().filter(i -> i.mobilia() == Mobilia.MESA_DE_BAR).count();
+				long deFio = itens.stream().filter(i -> i.mobilia() == Mobilia.CADEIRA_DE_FIO).count();
+				n[3] += (int) mesas;
+				n[4] += mesas > 0 && deFio > 0 ? 1 : 0;
+				n[5] += (int) deFio;
+				for (Rua3I.Item i : itens) {
+					if (i.mobilia() == Mobilia.CADEIRA_DE_FIO) {
+						c.item(i.mobilia(), i.variante(), i.estado(), "mesa_da_calcada");
+					}
+				}
+			}
+		}
 		return n;
 	}
 
@@ -578,6 +611,9 @@ class Frente4ATest {
 		System.out.printf(Locale.ROOT, "[medida] os terminais: %d (%d internacionais), %d com a imigração, %d com o free shop; %d obras da indústria; %d metrôs; "
 				+ "%d mercados (%d lixeiras na calçada), %d lixeiras nos abrigos da avenida%n", terminais[0], terminais[1], terminais[2], terminais[3],
 				industria[0], metros, cidades[0], cidades[1], cidades[2]);
+		System.out.printf(Locale.ROOT, "[medida] as mesas da calçada da 3I: %d mesas, %d prédios com a cadeira de fio (%d cadeiras de fio)%n", cidades[3],
+				cidades[4], cidades[5]);
+		assertTrue(cidades[5] > 0, "nenhuma cadeira de fio nas mesas da calçada");
 		List<String> zeros = new ArrayList<>();
 		for (Mobilia m : NOVOS) {
 			int[] v = c.variantes.get(m);
@@ -692,7 +728,47 @@ class Frente4ATest {
 	void aContaPassaPelaRegraDoMundo() {
 		Map<String, int[]> conta = new TreeMap<>();
 		List<String> recusados = new ArrayList<>();
+		int[] fila = new int[2];
 		grande((t, x) -> {
+			// as regras do mundo de todas as frentes no prédio inteiro com a 4A (as entradas e a escada, a densidade, o caminho, o ar do Volume,
+			// o de parede e o pendurado: o InterioresTest.conferir)
+			try {
+				InterioresTest.conferir(x.p(), x.v(), x.mob().moveis(), new EnumMap<>(Ambiente.class));
+			} catch (AssertionError e) {
+				// o lugar da quebra: o prédio e os cômodos densos com o que têm (o da 4A marcado)
+				StringBuilder d = new StringBuilder();
+				for (int k = 0; k < x.comodos().size(); k++) {
+					Comodo c = x.comodos().get(k);
+					List<Interiores.Movel> dele = InterioresTest.doComodo(x.p(), c, x.mob().moveis());
+					long fechados = dele.stream().filter(m -> !m.mobilia().passavel() && !m.mobilia().naParede() && !m.mobilia().noTeto()).count();
+					if (fechados > Math.max(2, Math.round(c.tamanho() * Interiores.Arranjo.densidade(x.p().estado(), x.ambiente(k))) + 1)) {
+						d.append(String.format(Locale.ROOT, "%n  %s %d células: %s", x.ambiente(k), c.tamanho(),
+								dele.stream().map(m -> m.mobilia() + (NOVOS.contains(m.mobilia()) || DE_HOJE_POSTOS.contains(m.mobilia()) ? "*" : "")).toList()));
+					}
+				}
+				throw new AssertionError(t + " " + x.p() + ": " + e.getMessage() + d, e);
+			}
+			if (t == Tipo.TERMINAL) {
+				// o carrinho de bebê: no máximo um por terminal (a regra da 1D); o da fila do último voo colado num poste da serpentina
+				List<Interiores.Movel> carrinhos = x.mob().moveis().stream().filter(m -> m.mobilia() == Mobilia.CARRINHO_DE_BEBE).toList();
+				assertTrue(carrinhos.size() <= 1, "dois carrinhos de bebê no terminal: " + carrinhos);
+				if (x.mob().cena() == Interiores.Cena.FILA_DO_ULTIMO_VOO) {
+					fila[0]++;
+					Set<String> postes = new HashSet<>();
+					for (Interiores.Movel m : x.mob().moveis()) {
+						if (m.mobilia() == Mobilia.ORGANIZADOR_DE_FILA) {
+							postes.add(m.x() + "," + m.y() + "," + m.z());
+						}
+					}
+					for (Interiores.Movel c : carrinhos) {
+						boolean colado = false;
+						for (int k = 0; k < 4; k++) {
+							colado |= postes.contains((c.x() + Comodos.DX[k]) + "," + c.y() + "," + (c.z() + Comodos.DZ[k]));
+						}
+						fila[1] += colado ? 1 : 0;
+					}
+				}
+			}
 			for (Interiores.Movel m : x.mob().moveis()) {
 				if (!NOVOS.contains(m.mobilia()) || m.mobilia().noTeto()) {
 					continue;
@@ -730,6 +806,7 @@ class Frente4ATest {
 			t.append(String.format(Locale.ROOT, " %s %d/%d", e.getKey(), e.getValue()[1], e.getValue()[0]));
 		}
 		System.out.println("[medida] a regra do mundo na conta da 4A (aceitos/postos):" + t + "; a indústria " + industria[1] + "/" + industria[0]);
+		System.out.printf(Locale.ROOT, "[medida] o carrinho de bebê colado na serpentina da fila do último voo: %d de %d filas%n", fila[1], fila[0]);
 		assertTrue(recusados.isEmpty(), "a regra do mundo recusa: " + recusados.subList(0, Math.min(10, recusados.size())));
 		assertTrue(conta.size() >= 10 && industria[0] > 0, "poucos blocos novos na amostra: " + conta.keySet());
 	}

@@ -42,6 +42,12 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * LixoNasRuasTest); o metrô nas metrópoles de prova do InterioresDoMetroTest.
  */
 class Frente3ITest {
+
+	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	// ===================================================================================================== a indústria por dentro
 
 	/** As obras da amostra da indústria (a entrada e os 5 tipos de lote; 'k' de 0 a n), na ordem do InterioresDaIndustriaTest.digitais. */
@@ -72,6 +78,8 @@ class Frente3ITest {
 	 */
 	@Test
 	void aIndustriaPorDentroNasFaixas() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		int usinagens = 0;
 		int comPrensa = 0;
 		int comPosto = 0;

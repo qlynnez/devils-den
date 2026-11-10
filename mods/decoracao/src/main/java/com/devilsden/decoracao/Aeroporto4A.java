@@ -69,7 +69,9 @@ public final class Aeroporto4A {
 	static final double EMBRULHADAS_SOLTAS = 0.35;
 	static final double GUARDA_VOLUMES = 0.50;
 	static final double PASSARELA = 0.50;
-	static final double MEDIDOR_NO_PORTAO = 0.55;
+	static final double MEDIDOR_NO_PORTAO = 0.40;
+	/** O carrinho de bebê na fila do último voo (o corte da 2A). */
+	static final double CARRINHO_NA_FILA = 0.6;
 	static final int MEDIDORES_POR_TERMINAL = 3;
 	/** A imigração em todo internacional com a ala da escada (o que define o internacional: a ficha AE 20, 100%). */
 	static final double IMIGRACAO = 1.0;
@@ -144,6 +146,10 @@ public final class Aeroporto4A {
 		if (!a.livre(x, z) || s != null && s.emprestada[z * a.w + x]) {
 			return false;
 		}
+		// a densidade do mundo no prédio (com a sala do Interiores; sem ela, a base e a indústria, que têm as regras delas)
+		if (s != null && !m.passavel() && !Interiores4A.cabe(s, a)) {
+			return false;
+		}
 		if (s != null && (m.precisaDoDeCima() || m.avancaNaFrente(variante)) && s.v.em(x, a.c.y + 1, z).solida()) {
 			return false;
 		}
@@ -170,6 +176,11 @@ public final class Aeroporto4A {
 			a.c.reservada[(z + Comodos.DZ[rumo & 3]) * a.w + x + Comodos.DX[rumo & 3]] = true;
 		}
 		return true;
+	}
+
+	/** O 'por' da receita do pedaço do terminal (a imigração, o free shop, a revistaria): o de sempre, na densidade do mundo (o alvo + 1). */
+	static boolean porNaReceita(Interiores.Arranjo a, int x, int z, Mobilia m, int rumo, Mobilia.Estado e, int variante) {
+		return (m.passavel() || Interiores4A.cabe(null, a)) && por(null, a, x, z, m, rumo, e, variante);
 	}
 
 	/** O estado do que não tomba: o gasto pelo estado do prédio, senão o de sempre. */
@@ -503,7 +514,7 @@ public final class Aeroporto4A {
 			int c = ini + 2 * k;
 			int x = emX ? c : linha;
 			int z = emX ? linha : c;
-			if (a.c.contem(x, z) && por(null, a, x, z, Mobilia.CABINE_DE_IMIGRACAO, fechado, gastoOuInteiro(a), varianteDaCabine(r))) {
+			if (a.c.contem(x, z) && porNaReceita(a, x, z, Mobilia.CABINE_DE_IMIGRACAO, fechado, gastoOuInteiro(a), varianteDaCabine(r))) {
 				cabines.add(new int[] {x, z});
 				postas++;
 			}
@@ -524,7 +535,7 @@ public final class Aeroporto4A {
 					// fileira de trás fica aberta também no começo (a volta da fila)
 					boolean pontaDaFila = c == a1 || f == 1 && c == a0;
 					int rumoDaFita = emX ? 0 : 1;
-					if (a.c.contem(x, z) && por(null, a, x, z, Mobilia.ORGANIZADOR_DE_FILA, rumoDaFita, gastoOuInteiro(a), pontaDaFila ? 4 : fita)) {
+					if (a.c.contem(x, z) && porNaReceita(a, x, z, Mobilia.ORGANIZADOR_DE_FILA, rumoDaFita, gastoOuInteiro(a), pontaDaFila ? 4 : fita)) {
 						if (r.nextDouble() < 0.12) {
 							a.estado[z * a.w + x] = Mobilia.Estado.TOMBADO;
 						}
@@ -590,8 +601,8 @@ public final class Aeroporto4A {
 			}
 			int v = varianteDaTorre(r);
 			int rumo = r.nextInt(4);
-			if (por(null, a, l[0], l[1], Mobilia.TORRE_DE_PERFUMES, rumo, gastoOuInteiro(a), v)
-					|| v == 5 && por(null, a, l[0], l[1], Mobilia.TORRE_DE_PERFUMES, rumo, gastoOuInteiro(a), 1)) {
+			if (porNaReceita(a, l[0], l[1], Mobilia.TORRE_DE_PERFUMES, rumo, gastoOuInteiro(a), v)
+					|| v == 5 && porNaReceita(a, l[0], l[1], Mobilia.TORRE_DE_PERFUMES, rumo, gastoOuInteiro(a), 1)) {
 				ilhas--;
 				int i = l[1] * a.w + l[0];
 				if (a.variante[i] == 2) {
@@ -653,7 +664,7 @@ public final class Aeroporto4A {
 					int z = i / a.w;
 					int rumo = r.nextInt(4);
 					int v = r.nextDouble() < 0.12 ? 5 : r.nextDouble() < 0.55 ? 4 : 3;
-					if (a.c.paredes[i] == 0 && por(null, a, x, z, Mobilia.EXPOSITOR_DE_REVISTAS, rumo, gastoOuInteiro(a), v)) {
+					if (a.c.paredes[i] == 0 && porNaReceita(a, x, z, Mobilia.EXPOSITOR_DE_REVISTAS, rumo, gastoOuInteiro(a), v)) {
 						if (v == 5 || v == 4) {
 							a.por(x + Comodos.DX[(rumo + 2) & 3], z + Comodos.DZ[(rumo + 2) & 3], Mobilia.REVISTAS, r.nextInt(4));
 						}
@@ -689,7 +700,8 @@ public final class Aeroporto4A {
 					}
 				}
 				if (s.ambiente == Ambiente.SAGUAO && cena == Interiores.Cena.FILA_DO_ULTIMO_VOO) {
-					// a fila do último voo: uma ou duas mochilas nas voltas da serpentina, junto das malas
+					// a fila do último voo: uma ou duas mochilas nas voltas da serpentina, junto das malas; e o carrinho de bebê na fila (o
+					// corte da 2A: 35% das filas)
 					mochilaNaFila(s, q);
 				}
 				if (s.ambiente == Ambiente.ESPERA && s.c.tamanho() >= 12 && q.r.nextDouble() < MOCHILA_NA_ESPERA) {
@@ -742,6 +754,10 @@ public final class Aeroporto4A {
 
 	/** Um móvel solto (numa célula livre do cômodo) com a variante dada, pelo Arranjo do pós-passe; o estado sorteado. */
 	static boolean soltoComVariante(Interiores.Sala s, Interiores.Arranjo q, Mobilia m, int variante) {
+		// a densidade do mundo (a conta dos postos do Arranjo do pós-passe é a da cópia: o Interiores4A.cabe conta o cômodo de verdade)
+		if (!m.passavel() && !Interiores4A.cabe(s, q)) {
+			return false;
+		}
 		for (int t = 0; t < 10; t++) {
 			int i = s.c.celulas[q.r.nextInt(s.c.celulas.length)];
 			if (s.emprestada[i]) {
@@ -813,6 +829,22 @@ public final class Aeroporto4A {
 	}
 
 	/** A mochila na fila do último voo (a cena da 2A): perto dos postes do organizador, na volta livre. */
+	/** O carrinho de bebê na fila do último voo (o corte da 2A): numa célula colada num poste da serpentina, a variante pelos pesos da rua. */
+	static boolean carrinhoNaFila(Interiores.Sala s, Interiores.Arranjo q) {
+		List<Integer> postes = s.onde(Mobilia.ORGANIZADOR_DE_FILA);
+		java.util.Collections.shuffle(postes, new java.util.Random(q.r.nextLong()));
+		for (int pz : postes) {
+			int k = q.r.nextInt(4);
+			int x = pz % s.w + Comodos.DX[k];
+			int z = pz / s.w + Comodos.DZ[k];
+			if (s.c.contem(x, z) && !s.emprestada[z * s.w + x] && por(s, q, x, z, Mobilia.CARRINHO_DE_BEBE, q.r.nextInt(4), Mobilia.Estado.GASTO,
+					LixoNasRuas.varianteDoDado(Mobilia.CARRINHO_DE_BEBE, q.r.nextDouble()))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	static void mochilaNaFila(Interiores.Sala s, Interiores.Arranjo q) {
 		List<Integer> postes = s.onde(Mobilia.ORGANIZADOR_DE_FILA);
 		java.util.Collections.shuffle(postes, new java.util.Random(q.r.nextLong()));
@@ -987,9 +1019,22 @@ public final class Aeroporto4A {
 	 * restituição, na cor do terminal), a PASSARELA ROLANTE (o internacional, na ala da espera) e o MEDIDOR DE BAGAGEM (ao lado do balcão do
 	 * portão, até 3 por terminal).
 	 */
-	static void doTerminal(Predio p, List<Comodo> comodos, Interiores.Sala[] salas) {
+	static void doTerminal(Predio p, List<Comodo> comodos, Interiores.Sala[] salas, int daFila) {
 		if (p.tipo() != Predio.Tipo.TERMINAL) {
 			return;
+		}
+		// o CARRINHO DE BEBÊ na fila do último voo (o corte da 2A): só no terminal que ainda não tem nenhum (o da 1D: no máximo um por
+		// terminal), colado num poste da serpentina
+		if (daFila >= 0 && daFila < salas.length && salas[daFila] != null && salas[daFila].ambiente == Ambiente.SAGUAO
+				&& dado(p.semente(), 0x6A0B_0001L) < CARRINHO_NA_FILA) {
+			boolean tem = false;
+			for (Interiores.Sala x : salas) {
+				tem |= x != null && !x.onde(Mobilia.CARRINHO_DE_BEBE).isEmpty();
+			}
+			if (!tem) {
+				Interiores.Sala x = salas[daFila];
+				carrinhoNaFila(x, new Interiores.Arranjo(x.a, sorteio(p.semente(), x.c, CHAVE_DO_TERMINAL ^ 0x0B)));
+			}
 		}
 		boolean internacional = p.andares() >= 3;
 		Interiores.Sala saguao = null;
