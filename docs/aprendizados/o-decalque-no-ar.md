@@ -1,6 +1,6 @@
 ---
 title: O decalque só vale colado numa chapa que aparece junto com ele
-atualizado: 05/11/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: jogo
 responde: "a traseira ficou invisível" · "vejo através do carro" · "os furos estão boiando" · "vou pôr o furo na porta"
@@ -20,6 +20,8 @@ responde: "a traseira ficou invisível" · "vejo através do carro" · "os furos
   decalque sem chapa atrás): `furos_tras` com 3.128 de 3.128 pontos soltos e `queimado_tras` com 4.408 de 5.600; depois do conserto,
   0. Os furos de trás foram para a porta arrancada, a fuligem ficou só nas chapas da boca, e o rasgo da lateral virou um decalque
   opaco. A mesma conta nos outros veículos não achou nenhum.
+- **06/11/2026, a frente 4C (a faixa da picape):** a faixa da picape de comando corria a lateral inteira, também por cima dos arcos
+  das rodas (a lataria cortada até y 11): ficava no ar, no plano do pneu. A faixa agora pula os arcos.
 
 ## Como usar
 - Antes de pôr um decalque, pergunte se a chapa atrás dele pode sumir (a porta, a tampa, o acessório). Se pode, o decalque vai com ela.

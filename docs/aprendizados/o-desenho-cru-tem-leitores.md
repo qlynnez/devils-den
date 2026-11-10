@@ -1,6 +1,6 @@
 ---
 title: O desenho cru da cidade tem leitores: peça nova no desenho fica fora do que a queda e o medidor leem
-atualizado: 05/11/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: jogo
 responde: "vamos pôr a peça no desenho do prédio" · "os planos da queda mudaram" · "o HASH_DOS_PLANOS mudou" · "a silhueta mudou sem a gente mexer nela" · "por que a queda mudou se a frente é da rua?"
@@ -28,6 +28,12 @@ de um jeito que os leitores não vejam: eles leem o desenho SEM ela (o `Arquitet
   da 3I (o guarda-chuva e o calçado, longe da lixeira de propósito) caíram no `foco_solto`, e o build inteiro furou a
   complementaridade (68, o limite 0) depois de todos os testes da decoração passarem. O conserto foi no leitor: a família `perdido`.
   Antes de acrescentar à lista de alguém, procure quem a lê (`grep` pelo método) e decida como cada leitor conta o novo.
+- **06/11/2026, a frente 4C (as provas de antes, agora no Carros):** o `CarroPartidoTest` (a prova da parte 3) lia a regra de antes
+  da 2C e da 3C, não a da 4C: as trocas no lugar da 4C (a viatura com os acessórios, o jipe carregado) apareciam como "os de antes
+  mudaram". O `NoPresidioTest` procurava a viatura do bloqueio igual à do `NoPresidio`, e a 4C põe nela os acessórios. A prova do
+  limite da 2C rodava com a 4C ligada nos dois lados: com a 2C desligada, a frota da 4C ocupava as baias que a 2C enche. Os testes
+  parciais passavam; o build inteiro achou. O conserto: o `RegraDa4C.naRegraDeAntes` nessas provas. Antes do build, procure as provas
+  das frentes de antes (`grep naRegraDeAntes` e `veiculosDoChunk` nos testes) e ponha nelas a sua regra de antes.
 
 ## Como usar
 - Antes de pôr uma peça no desenho, procure quem chama o `Arquiteto.desenhoCru` e decida, para cada leitor, se ele deve vê-la.

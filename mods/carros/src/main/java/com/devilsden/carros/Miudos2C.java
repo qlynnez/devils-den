@@ -26,7 +26,9 @@ public final class Miudos2C {
 	public enum Coisa {
 		MALA_DE_BORDO, MALA_GRANDE, BOLSA_DE_VIAGEM, CARRINHO_DE_BORDO, DESENCARCERADOR, BOLSA_DE_RESGATE, MALA, CONE,
 		/** Os da frente 3C (31/10/2026; lab/gera_miudos_3c.py): as cédulas (a nota de dinheiro), o malote, o luminoso de táxi caído, a peça de bicicleta. */
-		CEDULAS, MALOTE, LUMINOSO_DE_TAXI, PECA_DE_BICICLETA
+		CEDULAS, MALOTE, LUMINOSO_DE_TAXI, PECA_DE_BICICLETA,
+		/** Os da frente 4C (05/11/2026; lab/gera_miudos_4c.py): a caixa de isopor, o calço de roda, o rolo de mangueira, o cilindro de ar. */
+		CAIXA_DE_ISOPOR, CALCO_DE_RODA, ROLO_DE_MANGUEIRA, CILINDRO_DE_AR
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -78,6 +80,10 @@ public final class Miudos2C {
 			case MALOTE -> BlocosCarros.MALOTE;
 			case LUMINOSO_DE_TAXI -> BlocosCarros.LUMINOSO_DE_TAXI;
 			case PECA_DE_BICICLETA -> BlocosCarros.PECA_DE_BICICLETA;
+			case CAIXA_DE_ISOPOR -> BlocosCarros.CAIXA_DE_ISOPOR;
+			case CALCO_DE_RODA -> BlocosCarros.CALCO_DE_RODA;
+			case ROLO_DE_MANGUEIRA -> BlocosCarros.ROLO_DE_MANGUEIRA;
+			case CILINDRO_DE_AR -> BlocosCarros.CILINDRO_DE_AR;
 			case CONE -> null;
 		};
 		return b == null ? BlocosDaPolicia.CONE.defaultBlockState() : b.estado(m.forma(), m.cor(), m.rumo());

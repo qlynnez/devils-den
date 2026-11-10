@@ -1,6 +1,6 @@
 ---
 title: Quem lê o desenho muda junto com ele (a digital do vizinho também anda)
-atualizado: 17/10/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: build
 responde: "mudei só o desenho do prédio, por que a digital do outro mod mudou?" · "o plano diz que a digital fica igual" · "quais digitais um desenho novo muda?" · "como provar que só o desenho mudou?"
@@ -22,6 +22,10 @@ volta das 2 metrópoles do teste mudaram de arranjo. Na regra de antes do posto 
 velhas voltaram exatas (`0x7B086732BFCA3CB0L` e `0x799D61DFB0E1FE6EL`, 7.645 carros); com os arranjos, `0x968B8EF2CDCE0BD8L` (7.651
 carros). Os outros leitores do desenho do posto (as pilhas de pneus, `JuntoDosCarros.doPosto`; a loja e a oficina da decoração,
 `Comodos.comOficina`) não têm digital própria hoje: os testes deles passaram sem mudança.
+- **06/11/2026, a frente 4C (os leitores dos modelos):** o `CarrosTest` mede a altura em px inteiros e sem os grupos girados: a tampa
+  girada do tanque militar (o perfil à mão) e o alto em meio px (a pá, o guidão) não batiam. E o `tipos_java.py` lê todos os modelos:
+  a mudança nele (tirar do perfil do acessório o que está no `foraDaCaixa`) mudava 3 fichas de antes (a esteira de porão, a pá
+  carregadeira, o cesto do auto-escada) e voltou atrás. Antes de mudar o gerador das fichas, compare TODAS (o `compara_fichas`).
 
 ## Como usar
 - No plano de uma mudança de desenho, a tabela das digitais pergunta, para cada tipo mexido: quem lê o desenho dele? (o Carros: vagas,

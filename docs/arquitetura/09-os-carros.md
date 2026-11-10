@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 05/11/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo (a base 9 da frente 3C), RegraDa3C, Veiculos3C, NaMineradora3C, Calcada3C, Taxis, CarrosFortes, VagoesDoMetro3C, Acrescimos3C, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta; desde 18/10/2026, a DECORAÇÃO PARTE 3 (a frente 1C): a MOTO DA POLÍCIA (MOTO_DA_POLICIA, MotosDaPolicia, Pinturas.motoDaPolicia), o PATINETE (PATINETE, NaCalcada.daParte3, Pinturas.patinete), o CAMINHÃO FORA DE ESTRADA da mina com o número da frota (CAMINHAO_FORA_DE_ESTRADA, NaMineradora, Pinturas.foraDeEstrada), o CARRO PARTIDO AO MEIO (PECA_METADE_DIANTEIRA e PECA_METADE_TRASEIRA, CarroPartido, lab/veiculos/_metade.py), o CAMINHÃO DE LIXO NO ATERRO (NoAterroSanitario) e a carga da gôndola com o minério de ferro empobrecido (os materiais minerio_empobrecido e rachao do gera_carros); lab/veiculos/moto_da_policia.py, patinete.py, caminhao_fora_de_estrada.py e peca_metade_*.py; os testes MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest e CarroPartidoTest; o /dd veiculos do devilsden_dev (IrNosVeiculos), o roteiro d3-veiculos.txt, a fonte veiculos3 do medidor (Veiculos3) e o caminhao_no_aterro da fonte integracao (Integracao); desde 30/10/2026 (a decoração parte 3, a frente 2B), o carro batido do bloqueio rompido e o helicóptero da queda no ermo (NaBase.daQueda) e o teste DigitalDosMilitaresTest; desde 30/10/2026 (a frente 2C), os veículos dos públicos e o atendimento de solo (RegraDa2C, Camburoes, NoPatioDaDelegacia, NoQuartel, Resgates, NoHospital, AtendimentoDeSolo, Destrocos2C, NaBase2C, Miudos2C, Veiculos2C; os 11 modelos novos, o xadrez da picape dupla e o caça em manutenção; os miúdos do lab/gera_miudos_2c.py), o teste Frente2CTest, o /dd veiculos2c (IrNosVeiculos2C), o Veiculos2CNasBuscasTest e o roteiro d3-2c.txt; desde 05/11/2026, o conserto das respostas do dono (o de dentro e os suportes do carro-forte, o material cofre e o decalque rasgo do gera_carros, o Frente3CTest.nenhumDecalqueNoArNoCarroForte; o caminhão na baia do NoQuartel e o Frente2CTest.aRespostaDoDonoSoMudaAsBaias; o roteiro d3-respostas.txt)
+atualizado: 06/11/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo (a base 9 da frente 3C, a extensão e as 8 faltas da 4C), RegraDa4C, Veiculos4C, Viaturas4C, Bombeiros4C, NaBase4C, Aeroporto4C, NaMineradora4C, Calcada4C, RegraDa3C, Veiculos3C, NaMineradora3C, Calcada3C, Taxis, CarrosFortes, VagoesDoMetro3C, Acrescimos3C, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta; desde 18/10/2026, a DECORAÇÃO PARTE 3 (a frente 1C): a MOTO DA POLÍCIA (MOTO_DA_POLICIA, MotosDaPolicia, Pinturas.motoDaPolicia), o PATINETE (PATINETE, NaCalcada.daParte3, Pinturas.patinete), o CAMINHÃO FORA DE ESTRADA da mina com o número da frota (CAMINHAO_FORA_DE_ESTRADA, NaMineradora, Pinturas.foraDeEstrada), o CARRO PARTIDO AO MEIO (PECA_METADE_DIANTEIRA e PECA_METADE_TRASEIRA, CarroPartido, lab/veiculos/_metade.py), o CAMINHÃO DE LIXO NO ATERRO (NoAterroSanitario) e a carga da gôndola com o minério de ferro empobrecido (os materiais minerio_empobrecido e rachao do gera_carros); lab/veiculos/moto_da_policia.py, patinete.py, caminhao_fora_de_estrada.py e peca_metade_*.py; os testes MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest e CarroPartidoTest; o /dd veiculos do devilsden_dev (IrNosVeiculos), o roteiro d3-veiculos.txt, a fonte veiculos3 do medidor (Veiculos3) e o caminhao_no_aterro da fonte integracao (Integracao); desde 30/10/2026 (a decoração parte 3, a frente 2B), o carro batido do bloqueio rompido e o helicóptero da queda no ermo (NaBase.daQueda) e o teste DigitalDosMilitaresTest; desde 30/10/2026 (a frente 2C), os veículos dos públicos e o atendimento de solo (RegraDa2C, Camburoes, NoPatioDaDelegacia, NoQuartel, Resgates, NoHospital, AtendimentoDeSolo, Destrocos2C, NaBase2C, Miudos2C, Veiculos2C; os 11 modelos novos, o xadrez da picape dupla e o caça em manutenção; os miúdos do lab/gera_miudos_2c.py), o teste Frente2CTest, o /dd veiculos2c (IrNosVeiculos2C), o Veiculos2CNasBuscasTest e o roteiro d3-2c.txt; desde 05/11/2026, o conserto das respostas do dono (o de dentro e os suportes do carro-forte, o material cofre e o decalque rasgo do gera_carros, o Frente3CTest.nenhumDecalqueNoArNoCarroForte; o caminhão na baia do NoQuartel e o Frente2CTest.aRespostaDoDonoSoMudaAsBaias; o roteiro d3-respostas.txt)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -1286,6 +1286,83 @@ quartéis onde o caminhão cabe em alguma baia (`NA_BAIA_COM_LUGAR`) e a 26% dos
 antes; e a cena com lugar e sem o caminhão do sorteio o recebe na primeira baia onde cabe (a mancha ou a vazia dela some). O sorteio de antes
 (o dado da cena, o treino, as sementes das baias) é tirado na mesma ordem: o carro de treino e os miúdos ficam os mesmos.
 
+### A decoração parte 3, a frente 4C: a viatura carregada, os bombeiros, os militares novos, o aeroporto, a perfuratriz e a bicicleta infantil (06/11/2026)
+O pedido do dono (17/10/2026, [[../design/01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista executável
+(`docs/design/estudos/decoracao3/lista.md`) pôs na 4C, a onda 4 do Carros, as linhas do C (o terceiro grau) das áreas: a polícia (§3.1), os
+bombeiros (§3.2), os militares (§3.3), o aeroporto (§3.5), a mineradora (§3.7) e a mobilidade (§3.10), e os cortes das frentes de antes. Esta é
+a 1ª parte (as linhas que não dependem da 4R); a 2ª (a fita de pregos, o heliponto, a via do metrô, a garagem e o lixão) vem depois da 4R no
+main. Tudo aqui é PROPOSTA do agente (as chances, as formas, os lugares); a palavra final é a foto no jogo (o roteiro
+`mods/dev/roteiros/d3-4c.txt`, no mundo novo `teste_d3_4c`).
+
+⚑ **A chave é a `RegraDa4C`** (Carros), o molde da `RegraDa3C`: na regra de antes (o ThreadLocal das provas), na regra de antes da parte 3
+(`Estacionar.semAParte3`) e no mundo sem a parte 3 (`RegraDaParte3.antes`), nada da 4C nasce e cada lista de antes sai exata. Com ela, cada
+coisa nova sai de um SORTEIO À PARTE (os sais `0xCA77_0080` a `0x0089`: ⛑ 06/11/2026, o julgamento achou a 1ª versão nos da 3C,
+`0x0070` a `0x0079`, que a `NaMineradora3C`, a `Calcada3C`, os `CarrosFortes`, os `Taxis`, o `VagoesDoMetro3C` e os `Acrescimos3C` já usam: o
+sorteio de um ficava preso ao do outro na mesma semente) e entra DEPOIS dos veículos de antes, dos da 2C e dos da 3C, por um ponto só, o
+`Veiculos4C.noChunk` (no `Estacionar.veiculosDoChunk`), mais o `NaBase4C` (no `NaBase.perto`) e o `Aeroporto4C` (no `Estacionar.construir`,
+o pátio); as TROCAS NO LUGAR (a viatura, o caminhão de bombeiro com as persianas, o do resgate que vira o auto-resgate, os militares
+carregados, o helicóptero, a carreta de bagagem que vira a de contêiner) mantêm o lugar, o chão e a semente de antes.
+
+**A BASE 9 GANHOU A EXTENSÃO** (`Mecanismo.Base9.extensao`, o 9º campo; o NBT só grava se diferente de zero: as fichas de antes saem com a tag
+de antes): os lances `lance_1` a `lance_3` (cada um filho do de antes) correm em -z um terço dela cada; e as PEÇAS QUE FALTAM vão a 8
+(`falta_0` a `falta_7`: as persianas). O CarroRenderer e o ModeloDoCarro leem as duas. A EXCEÇÃO DO RAIO (`TipoDeCarro.desenho`): a parte só
+de desenho do auto-escada (560 px), do CCI (o canhão do teto: 112), do caminhão-tanque militar (a mangueira puxada: 140), do reboque (a
+torre de luz de pé: 120) e da perfuratriz (a torre: 210) passa dos 10 m sem mudar a colisão nem o ALCANCE.
+
+| tipo | medidas (px) | o que é |
+|---|---|---|
+| AUTO_ESCADA | 168 x 40 (a escada só desenho) | a cabine dupla do bombeiro (a chama nas portas, a faixa na cor 2), 3 eixos, o corpo de armários de persiana fechados, as caixas das sapatas; a MESA GIRATÓRIA (a casa) com as orelhas, a ESCADA de 4 lances de aço (o de baixo na `junta_lanca`; os três que correm, a extensão; o último na `junta_braco`: a torta) inteira na `falta_0`; o CESTO de nível (`junta_cacamba`, o acessório `cesto`), recolhido na frente da ponta do lance de baixo, por cima da cabine; as `sapatas_baixadas` (as vigas, as pernas, as patas no chão); o giroflex |
+| AUTO_RESGATE | 145 x 40 | a cabine dos caminhões (`_caminhao.py`) no vermelho da cidade com a chama, o corpo de 4 compartimentos de cada lado com as PERSIANAS (a `falta_k`; o de dentro de alumínio, a prateleira, a caixa do rolo: `lab/veiculos/_persianas.py`) e a carga (`persianas_carga`: os rolos de lona, os cilindros do ar, as ferramentas, as caixas); o giroflex, o mastro de luz (`holofote`), os espelhos |
+| PICAPE_DE_COMANDO | 80 x 30 | o desenho da picape dupla (sem o camburão, o teto e a capota), a chama nas portas da frente, a faixa na cor 2 (fora dos arcos das rodas); o `giroflex` e a `caixa` (o baú de alumínio, os rolos e o cone na caçamba) |
+| CARRETA_DE_CONTEINER | 54 x 26 (a caixa da carreta de bagagem) | a mesa de roletes, os batentes amarelos, as rodinhas; o `conteiner` (o LD3 da PECA_CONTEINER com a cortina de lona) ou o `conteiner_aberto` (a cortina enrolada, as malas dentro), o `pallet` (a chapa, as caixas de papelão, a rede) |
+| CCI_DO_AEROPORTO | 178 x 48 (o canhão só desenho) | o carro contra incêndio de 3 eixos de raio 9: a cabine larga do motorista no meio, o para-brisa de três vidros, as persianas fechadas, a faixa refletiva (fora dos arcos), a escada de trás; o CANHÃO DO TETO na casa (para a frente ou de lado), o do para-choque (`canhao_baixo`: sem ele, o arrancado) |
+| CAMINHAO_TANQUE_MILITAR | 128 x 40 | a cabine e o chassi do caminhão militar (`caminhao_tanque_militar.base_6x6`), o TANQUE elíptico nos berços, o passadiço, as bocas de visita (as `tampas`, as `tampas_abertas`), a placa laranja com os números de risco, o armário da bomba, o carretel com a mangueira (a `mangueira_puxada` corre 3,5 blocos no chão: só desenho); a camuflagem |
+| CAMINHAO_COM_SHELTER | 128 x 40 | o mesmo chassi com a plataforma e os 4 travadores; o `shelter` (a caixa de chapa 1 px acima da plataforma, nos cantos de aço; o de dentro claro), a `shelter_cruz` (a ambulância), as `shelter_macas`, o `shelter_mastro` (as comunicações: o mastro deitado e as antenas), os `shelter_racks`, a porta fechada, aberta ou no chão |
+| PECA_SHELTER | 97 x 45 | o shelter apeado nos quatro macacos de canto (a `cruz`, o `mastro`) |
+| REBOQUE_MILITAR | 67 x 41 (com a lança e os para-lamas) | o reboque de um eixo: o estrado, a lança em A, o pé de apoio, os para-lamas; os corpos: a `carga` (com a `carga_lona`), o `tanque`, o `gerador`, a `cozinha` de campanha, a `torre_de_luz` (deitada) e a `torre_de_luz_de_pe`, o painel de seta (`seta_e`, `seta_d`) |
+| PECA_PA_DO_ROTOR | 112 x 25 | a pá solta: `inteira`, `torta`, `partida` (em duas) ou nos `cavaletes` |
+| PERFURATRIZ | 120 x 43 (a torre só desenho) | as esteiras, o carro com a casa do compressor, a cabine e o corrimão, a escada de subir; a TORRE de treliça na base 9 (a casa e a torre: em pé, deitada a 90 com a extensão, torta), a cabeça rotativa, o carrossel (`hastes`), as `hastes_no_chao`, a `malha` de furos, o `numero` |
+| BICICLETA_INFANTIL | 19 x 11 (aro 16, com as rodinhas) | o quadro baixo, as rodas pequenas, a `rodinha_e` e a `rodinha_d` (a única bicicleta que fica de pé sozinha), a `cestinha`; as 5 cores no tom |
+
+Os de antes que ganham acessórios (a chance 0 na ficha, os nomes depois dos de antes, `TipoDeCarro.ACESSORIOS_DA_4C`, fora do sorteio da
+pintura): a POLICIA (`viatura_antena`, `_torta`, `_partida`, `viatura_farol_frente` e `_lado`, `viatura_giroflex_torto` e `_pendurado`,
+`viatura_microfone`, `viatura_colete_capo` e `_teto`), o BOMBEIRO (as persianas na base 9 e a `persianas_carga`), o CAMINHAO_TANQUE (o pipa:
+`rega_barra`, `_torta`, `_caida`, `rega_canhao`, `_lado`, `rega_pivo`, `rega_mangueira`, `rega_po`; o auto-tanque: `socorro_chama_e` e `_d`,
+`socorro_faixa_branca` e `_amarela`, `socorro_giroflex`, `socorro_carretel`), o HELICOPTERO (`socorro_cruz`, `socorro_macas`,
+`socorro_guincho`, `travas_rotor`, `travas_capas`, `travas_escora`, `tropa_bancos`), o JIPE (`sapa_ferramentas`, `socorro_macas`,
+`transmissao_antena`), o CAMINHAO_MILITAR (`tropa_mochilas`, `tropa_lona_enrolada`, `tropa_carga_caida`) e o BLINDADO (`tropa_escotilha`,
+`tropa_interior`). Os MIÚDOS novos (`lab/gera_miudos_4c.py`; `Miudos2C.Coisa`): a CAIXA DE ISOPOR (fechada com a fita, aberta, quebrada; 4
+cores), o CALÇO DE RODA (o par amarrado, o par solto, um só; a madeira, o amarelo, a borracha, o laranja), o ROLO DE MANGUEIRA e o CILINDRO
+DE AR (o que cai da persiana aberta).
+
+**Os lugares:**
+- **A viatura** (`Viaturas4C`, a troca no lugar de toda viatura de rodas no chão: a frente da delegacia, os bloqueios, o pátio, o presídio):
+  a ANTENA (55%: a reta, a torta, o toco), o FAROL DE BUSCA (30%: para a frente ou de lado), o GIROFLEX TORTO (10% dos que têm) ou PENDURADO
+  pela beira direita (6%, nunca com a porta da direita aberta), o MICROFONE pendurado pelo fio (55% das de porta do motorista aberta), o
+  COLETE no capô ou no teto (10%); com o teto amassado, nada do teto; com a frente amassada, nada no capô.
+- **Os bombeiros** (`Bombeiros4C`): as PERSIANAS ABERTAS do caminhão de bombeiro e do auto-resgate (35% deles: uma 45%, de 2 a 4 de um lado
+  35%, todas 20%; cheio 60%; do cheio, o que CAIU no chão do lado em 45%: o rolo, o cilindro, o cone); a FROTA nas BAIAS VAZIAS dos quartéis
+  (55%: o auto-resgate, o auto-tanque, a picape de comando; o que não cabe vira a picape) e no meio-fio da fachada dos quartéis sem o
+  caminhão de antes ali (30%); o AUTO-RESGATE no lugar do caminhão de bombeiro do RESGATE NA RODOVIA (50%, recuado o que ele é mais
+  comprido); a pintura da cidade (`Pinturas.bombeiros`: o verde-limão de 10% das cidades). O AUTO-ESCADA no meio-fio da fachada de 25% dos
+  quartéis da METRÓPOLE: recolhida (55%; as sapatas em 30%), erguida (20%), ERGUIDA ATÉ A JANELA (10%: a casa virada para a fachada, a lança
+  e a extensão que levam o cesto a meio bloco de uma janela de um andar sorteado) e erguida e TORTA (15%).
+- **As bases** (`NaBase4C`; [[16-as-bases-militares]]): as VIATURAS CARREGADAS (35% dos jipes, caminhões e blindados de rodas no chão), o
+  HELICÓPTERO amarrado (30%), de resgate (20%) e escorado; a PÁ DO ROTOR junto do sem rotor (85%); o CAMINHÃO-TANQUE MILITAR (numa vaga vazia
+  do pátio, ao lado dos tanques, na linha de voo com a mangueira até o caça), o do SHELTER (as comunicações nas antenas, a ambulância na
+  barraca hospital, o apeado) e o REBOQUE (no pátio, engatado no jipe, no acampamento), cada um no chão livre do desenho (o piso sem obra).
+- **O aeroporto** (`Aeroporto4C`; [[12-os-aeroportos]]): a CARRETA DE CONTÊINER no lugar da carreta de bagagem das filas (40% das do
+  internacional, 15% das outras), o CCI na frente do quartel (70%) e perto do avião destruído (45%, atolado fora do pavimento), os CALÇOS na
+  roda do nariz (40% dos aviões parados), a CAIXA DE ISOPOR junto da carreta aberta ou do pallet (50%).
+- **A mina** (`NaMineradora4C`; [[20-a-mineradora]]): a PERFURATRIZ na bancada da cava (85% das minas; a segunda em metade das grandes), na
+  regra do chão da obra da 3C; o CAMINHÃO-PIPA (70% das minas: o caminhão-tanque com os `rega_*`) no pátio, na estrada ou na pista.
+- **A calçada** (`Calcada4C`, pelo `NaCalcada.naCalcadaDaParte3`): a BICICLETA INFANTIL nas ruas da VILA (uma a cada ~1.200 blocos de rua)
+  e na frente de 35% das ESCOLAS (da vila e da metrópole): de pé nas rodinhas (55%), apoiada numa rodinha (20%) ou tombada sem a rodinha de
+  baixo (25%); a cestinha em 30%. A praça da vila ficou de fora (o lote PRACA fica entre as rodovias que chegam no centro, sem calçada de rua).
+
+A câmera: `/dd veiculos4c ir COISA INDICE VISTA DIST ALT`, `/dd veiculos4c contar RAIO` e a vitrine `/dd veiculos4c vitrine`
+([[05-ferramentas-de-teste]]).
+
 ## Medido
 
 ### Na conta (CarrosTest, 16 testes, 06/10/2026)
@@ -1534,6 +1611,64 @@ de antes da 3C; o `TrensTest` desconta as brigas da cabine do caminhão baú no 
   5 -> 15. A prova do limite da 2C (os 10.022 chunks) não muda: 107 veículos da 2C e 38 trocados.
 - **O carro-forte:** nenhum decalque no ar no carro-forte nem na porta arrancada; as 13 faces de dentro do baú opacas e as 4 prateleiras
   (`nenhumDecalqueNoArNoCarroForte`); a posição de todos os carros-fortes é a de antes (só o modelo e o acessório do capotado mudam).
+
+### Na conta (a decoração parte 3, a frente 4C, 06/11/2026: Frente4CTest e as provas de antes)
+O `Frente4CTest` (os mundos 11 e 22 do `ComposicoesTest.mundo`), cada linha com o mínimo do que define cada variante (um zero na medida é
+defeito), as frequências contra a lista e a regra do lugar de verdade:
+- **A cidade** (as metrópoles dos dois mundos: 136 quartéis, 5,5 milhões de blocos de rua): 87 viaturas, a antena em 49 (56%: a reta 33, a
+  torta 10, a partida 6), o farol em 35, o microfone em 25, o giroflex torto em 4 e o pendurado em 5, o colete em 8; 44 caminhões de bombeiro,
+  as persianas abertas em 15 (34%: uma 8, de um lado 6, todas 1; cheio 9, vazio 6; o que caiu no chão em 5); a frota em 35 quartéis (26%:
+  o auto-resgate 14, 7 com as persianas abertas, o auto-tanque 9, a picape de comando 12, 6 com a caixa); o auto-escada em 25 quartéis
+  (recolhido 10, erguido 5, até a janela 7, torto 3; a janela é 10% pela conta, aqui por acaso mais: na semente das rodadas não há
+  nenhuma a até 48.000 blocos): o erguido a 0,027 por caminhada de 10 km (o teto da lista, 0,5), nenhum quartel com dois.
+- **As bases** ([[16-as-bases-militares]]): os números do `nasBasesAsViaturasCarregadasOHelicopteroEOsNovos`.
+- **Os aeroportos** ([[12-os-aeroportos]]): 44 aeroportos, 48 das 167 carretas das filas trocadas, 24 CCIs no quartel e 12 no destroço, 53
+  calços, 11 caixas de isopor.
+- **A mina** ([[20-a-mineradora]]): 105 minas, a perfuratriz em 88 (em pé 55, deitada 21, torta 26), o pipa em 81.
+- **A calçada:** 241.884 blocos de rua das vilas (as 60 primeiras de cada mundo) e 96 escolas: 104 bicicletas na calçada da vila (4,3 por
+  caminhada de 10 km), 23 na frente da escola (19 da vila, 4 da metrópole: 24%); de pé 65, apoiada 29, tombada 33 (sempre sem a rodinha de
+  baixo); nenhuma na calçada da rua da metrópole.
+- **A prova do limite** (os 6.013 chunks das metrópoles do mundo 11 e em volta): na regra de antes da 4C, as listas de antes; com ela, os
+  2.942 veículos de antes iguais (o lugar, o chão, a semente), as trocas no lugar só das viaturas (57: os acessórios novos) e o que entra é só
+  da 4C (os 18 pipas, as 16 perfuratrizes).
+Os de antes tiveram a regra do enum (o `MilitaresTest.DA_4C_NO_FIM`). O `TrensTest` confere as faces no mesmo plano de todos os tipos novos:
+a réplica dele em Python achou de uma vez as que ele, parando no 1º, escondia, e o modelo acertou (o miolo de baixo da cabine 0,5 px para
+dentro da lataria do lado, onde o aro da roda encostava; a borda de cima dos lados embaixo do teto; as quinas atrás da chapa da frente; a
+mesa giratória em cruz; os cantos do shelter 0,5 px para fora da caixa; o passadiço do tanque interrompido nas bocas; a faixa da picape fora
+dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da bicicleta de hoje (o `CORTADOS`). O `CarrosTest` mede a
+altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
+na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
+
+### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
+As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,
+o farol de busca, a porta aberta com o microfone pendurado pelo fio na fresta e o colete (a torta, a partida, o giroflex torto e o
+pendurado), o caminhão de bombeiro com uma, três e todas as persianas abertas (cheio e vazio), o auto-resgate aberto, o auto-tanque, a
+picape de comando, o auto-escada recolhido, erguido, até a janela e torto (o erguido e o da janela de longe, inteiros no quadro), o CCI com
+o canhão do teto de lado e o dos pneus no aro, o caminhão-tanque militar com a mangueira puxada, os dois shelters e o apeado nos macacos, o
+reboque com a torre de luz em pé e com a cozinha, a perfuratriz torta e deitada, o pipa, e os 15 da 2ª vitrine: os helicópteros amarrado, de
+resgate e escorado, a pá do rotor inteira, partida e nos cavaletes, o jipe e o caminhão militar carregados (três cada), a carreta de
+contêiner fechado, aberto e com o pallet, e as caixas de isopor e os calços no chão; NO MUNDO, nos pontos que o jogo achou: a viatura com a
+antena e com a antena torta na frente da delegacia (e a do microfone, o fio na fresta da porta aberta), a picape de comando e o auto-tanque
+na frente do quartel, a bicicleta infantil na frente da escola e tombada na calçada da vila, o blindado com a rampa baixada e o shelter
+ambulância na base perto, o shelter das comunicações no pátio, o jipe com a pá e a picareta e o reboque engatado nele (a 13,9 km), o
+helicóptero amarrado no heliponto (a 25,7 km), a perfuratriz em pé na bancada e o pipa na mina. As persianas no mundo não saíram: o caminhão
+fica na baia, entre as paredes (de lado, a câmera fica dentro delas; de frente e por trás, não se veem).
+
+O que as rodadas ensinaram:
+- ⚑ o ponto do teste não é o do jogo no que depende do chão (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]], que já
+  dizia isso: o roteiro devia ter ido aos pontos do jogo desde o começo): o `perto` a partir do ponto do teste não achou o jipe carregado,
+  os helicópteros, a pá nem o reboque engatado a até 12.000 blocos, nem a picape de comando a 3.000; a passada do `/dd veiculos4c onde` achou
+  no jogo a picape a 11.206 (no teste, 4.676), o jipe carregado a 13.858 e o helicóptero amarrado a 25.712 (no teste, ~4.400), a viatura
+  com a antena a 4.474 (no teste, 8.242); a cidade longe e a mina batem (o auto-tanque a 9.863 nos dois; o blindado e o shelter da base perto
+  a ~700 nos dois). As frequências da conta (o Frente4CTest) são por lugar; quantos lugares há perto é do chão do jogo;
+- a busca longa roda na linha do servidor e segura o jogo: a do helicóptero amarrado levou 877 s e o jogo ficou aberto 10 min depois do
+  TEMPO ESGOTADO, até ela acabar;
+- o build inteiro na mesma pasta durante a rodada (a trava apagada à mão com a rodada viva, o build enfileirado entrou) dividiu a máquina:
+  o jogo levou 5,5 min para abrir e o mundo 7 min para nascer;
+- as mochilas debaixo da lona fechada do caminhão quase não se veem (só pela boca de trás, no escuro): a foto delas é a do caminhão com a
+  lona enrolada;
+- a vitrine cresce no FIM (os itens de antes não andam: as fotos de antes continuam valendo), e o miúdo (o bloco) entra nela pelo
+  `Miudos2C.estado`, no chão do lado da câmera.
 
 ### No jogo (a frente 3C: os roteiros d3-3c a d3-3c_d, os mundos teste_d3_3c a _d, a semente 20261003, 31/10/2026)
 As fotos (`d3c3_*`, `d3c3b_*`, `d3c3c_*` e `d3c3d_*`; os lugares e as rodadas em [[05-ferramentas-de-teste]]): na mina, a escavadeira cavando

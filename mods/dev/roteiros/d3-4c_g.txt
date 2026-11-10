@@ -1,0 +1,84 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, as refeitas (g): num mundo NOVO (teste_d3_4c_g), a semente 20261003. As fotos da _f que não
+# mostram o item: na vitrine, o microfone na fresta da porta (a câmera atrás e à esquerda, pelo tp), a viatura 1 de perto, o helicóptero
+# escorado de lado, o jipe com a pá e a picareta do outro lado, o caminhão com as mochilas por trás; no mundo, as persianas pela frente e
+# por trás (de lado, a câmera ficava dentro da parede do quartel), o jipe carregado dos outros lados e o helicóptero amarrado no ponto
+# que o jogo achou (a passada _e, 877 s). Os saltos longos da câmera esperam o chunk ganhar desenho.
+mundo teste_d3_4c_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2000 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a vitrine
+comando dd veiculos4c vitrine ver 0 lado 3 1
+sincronizar 6000
+esperar 300
+comando tp @s -2317.5 151.5 -4630.0 121 17
+sincronizar 2000
+esperar 100
+foto d4c_vitrine_viatura_microfone_perto
+comando dd veiculos4c vitrine ver 1 diagonal 4 2
+sincronizar 3000
+esperar 200
+foto d4c_vitrine_viatura_torta_farol_lado_giroflex_torto_perto
+comando dd veiculos4c vitrine ver 26 lado 12 4
+sincronizar 6000
+esperar 300
+foto d4c_vitrine_helicoptero_escorado_lado
+comando dd veiculos4c vitrine ver 31 outro_lado 6 2
+sincronizar 3000
+esperar 200
+foto d4c_vitrine_jipe_sapa_outro_lado
+comando dd veiculos4c vitrine ver 33 tras 5 2
+sincronizar 3000
+esperar 200
+foto d4c_vitrine_caminhao_mochilas_tras
+# ------------------------------------------------------------------------------------------ no mundo
+# persianas: em (-2411, -15892), a 11324 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir -2411 -15892 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto persianas 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto persianas 0 frente 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas_frente
+comando dd veiculos4c perto persianas 0 tras 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas_tras
+# jipe_carregado: em (7857, 4379), a 13858 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir 7857 4379 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto jipe_carregado 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto jipe_carregado 0 outro_lado 6 2
+sincronizar 3000
+esperar 120
+foto d4c_jipe_carregado_outro_lado
+comando dd veiculos4c perto jipe_carregado 0 tras 6 3
+sincronizar 3000
+esperar 120
+foto d4c_jipe_carregado_tras
+# helicoptero_amarrado: em (22988, -4171), a 25712 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir 22988 -4171 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto helicoptero_amarrado 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto helicoptero_amarrado 0 diagonal 15 7
+sincronizar 3000
+esperar 120
+foto d4c_helicoptero_amarrado

@@ -1,0 +1,143 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, a última parte (f): num mundo NOVO (teste_d3_4c_f), a semente 20261003. A VITRINE com os 39
+# itens (os 15 novos: os helicópteros amarrado, de resgate e escorado, a pá do rotor, o jipe e o caminhão carregados, a carreta de contêiner
+# e as caixas de isopor e os calços no chão; de novo o auto-escada erguido e até a janela inteiros no quadro e as viaturas de perto) e, no
+# mundo, as que o JOGO achou na passada das buscas (d3-4c_d: o /dd veiculos4c onde), com o /dd veiculos4c perto. O executor fecha o jogo em
+# 20 minutos: a vitrine primeiro.
+mundo teste_d3_4c_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2000 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 24 diagonal 13 6
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_helicoptero_amarrado
+comando dd veiculos4c vitrine ver 25 outro_lado 11 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_helicoptero_resgate
+comando dd veiculos4c vitrine ver 26 diagonal_tras 12 5
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_helicoptero_escorado
+comando dd veiculos4c vitrine ver 27 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_pa_do_rotor_inteira
+comando dd veiculos4c vitrine ver 28 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_pa_do_rotor_partida
+comando dd veiculos4c vitrine ver 29 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_pa_do_rotor_cavaletes
+comando dd veiculos4c vitrine ver 30 diagonal 6 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_jipe_antena
+comando dd veiculos4c vitrine ver 31 diagonal 6 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_jipe_sapa
+comando dd veiculos4c vitrine ver 32 diagonal_tras 6 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_jipe_ambulancia
+comando dd veiculos4c vitrine ver 33 diagonal_tras 10 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_caminhao_mochilas
+comando dd veiculos4c vitrine ver 34 diagonal_tras 10 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_caminhao_lona_enrolada
+comando dd veiculos4c vitrine ver 35 diagonal_tras 10 4
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_caminhao_carga_caida
+comando dd veiculos4c vitrine ver 36 diagonal 7 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_carreta_conteiner
+comando dd veiculos4c vitrine ver 37 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_carreta_aberta_isopor_calcos
+comando dd veiculos4c vitrine ver 38 diagonal 7 3
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_carreta_pallet
+comando dd veiculos4c vitrine ver 0 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_antena_farol_microfone_colete_perto
+comando dd veiculos4c vitrine ver 1 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_torta_farol_lado_giroflex_torto_perto
+comando dd veiculos4c vitrine ver 2 outro_lado 3 1
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_viatura_partida_giroflex_pendurado_perto
+comando dd veiculos4c vitrine ver 10 lado 42 18
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_erguida_inteira
+comando dd veiculos4c vitrine ver 11 diagonal 46 20
+sincronizar 2000
+esperar 80
+foto d4c_vitrine_auto_escada_janela_inteira
+# ------------------------------------------------------------------------------------------ no mundo
+# viatura_microfone: em (-661, -885), a 4223 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir -661 -885 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto viatura_microfone 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto viatura_microfone 0 lado 4 1
+sincronizar 3000
+esperar 100
+foto d4c_viatura_microfone
+# persianas: em (-2411, -15892), a 11324 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir -2411 -15892 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto persianas 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto persianas 0 lado 8 2
+sincronizar 3000
+esperar 100
+foto d4c_persianas
+# picape_de_comando: em (7160, -9860), a 11206 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir 7160 -9860 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto picape_de_comando 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto picape_de_comando 0 diagonal 6 2
+sincronizar 3000
+esperar 100
+foto d4c_picape_de_comando
+# jipe_carregado: em (7857, 4379), a 13858 blocos da metrópole das rodadas (o ponto que o jogo achou)
+comando dd ir 7857 4379 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto jipe_carregado 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto jipe_carregado 0 diagonal 6 2
+sincronizar 3000
+esperar 100
+foto d4c_jipe_carregado

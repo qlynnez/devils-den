@@ -1,6 +1,6 @@
 ---
 title: Um zero na medida é defeito: todo item novo tem um teste que exige ao menos um no mundo de amostra
-atualizado: 31/10/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: build
 responde: "os testes passaram, mas não aparece nenhum" · "a medida deu 0" · "o teste de não encostar passou" · "todos verdes e a foto vazia" · "é só raro" · "a variante saiu sem a marca dela"
@@ -27,6 +27,10 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
   também escondia os pendurados (8% antes do conserto).
 - **31/10/2026, a frente 3O (o espelho do zero):** o carretel e o pneu gigante saíam em TODAS as minas, contra a regra do dono de nada com
   cara de padrão. O teste da frente passou a cobrar o teto de 80% em cada linha, ao lado do mínimo.
+- **06/11/2026, a frente 3D (dois zeros):** os mínimos acusaram "a cadeira de fio e a churrasqueira na laje: 0": a conta da laje
+  pedia o TELHADO no alto, e o sobrado tem a LAJE no último andar (a sonda do Volume no y do topo dos prédios da amostra); sem o zero,
+  a laje nunca teria nascido. E "o armário aéreo na área de serviço: 0 de 2 lugares": a área de serviço quase só nasce nos
+  apartamentos do edifício; o mínimo pede a amostra com o lugar (mais 400 edifícios só para ele), não a troca da chance.
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de

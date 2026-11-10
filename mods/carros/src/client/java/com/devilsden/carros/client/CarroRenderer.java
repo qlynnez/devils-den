@@ -300,7 +300,15 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			m.basculante.resetPose();
 			m.basculante.xRot -= (float) Math.toRadians(b9.basculada());
 		}
-		for (int k = 0; k < 4; k++) {
+		// a extensão da escada (a frente 4C): cada lance corre um terço dela para a ponta da frente (-z, no espaço do de antes; o z o modelo não
+		// troca), a partir da pose do arquivo
+		for (ModelPart l : m.lances) {
+			if (l != null) {
+				l.resetPose();
+				l.z -= b9.extensao() / 3.0F;
+			}
+		}
+		for (int k = 0; k < m.faltas.length; k++) {
 			if (m.faltas[k] != null) {
 				m.faltas[k].visible = !b9.falta(k);
 			}

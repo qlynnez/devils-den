@@ -1,0 +1,77 @@
+# A FRENTE 3D (06/11/2026): a rodada _g, num mundo NOVO (teste_d3_3d_g): as que a coluna do esqueleto ou a parede ainda tapavam na _e, por outros rumos e um passo maior
+mundo teste_d3_3d_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir obra 0 lado 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 25000
+esperar 416
+foto d3d_e_obra_0_lado
+comando dd decoracao3d ir obra 0 outro_lado 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 12000
+esperar 200
+foto d3d_e_obra_0_outro_lado
+comando dd decoracao3d ir carrinho_de_mao 1 lado 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 25000
+esperar 416
+foto d3d_e_carrinho_de_mao_1_lado
+comando dd decoracao3d ir carrinho_de_mao 1 diagonal_tras 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 12000
+esperar 200
+foto d3d_e_carrinho_de_mao_1_diagonal_tras
+comando dd decoracao3d ir carrinho_de_mao 0 lado 3 0
+comando tp @s ^ ^ ^0.8
+sincronizar 25000
+esperar 416
+foto d3d_e_carrinho_de_mao_0_lado
+comando dd decoracao3d ir material_de_obra 0 lado 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 25000
+esperar 416
+foto d3d_e_material_de_obra_0_lado
+comando dd decoracao3d ir material_de_obra 0 diagonal_tras 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 12000
+esperar 200
+foto d3d_e_material_de_obra_0_diagonal_tras
+comando dd decoracao3d ir material_de_obra 1 lado 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 25000
+esperar 416
+foto d3d_e_material_de_obra_1_lado
+comando dd decoracao3d ir material_de_obra 1 diagonal_tras 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 12000
+esperar 200
+foto d3d_e_material_de_obra_1_diagonal_tras
+comando dd decoracao3d ir balcao_refrigerado 1 diagonal 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 25000
+esperar 416
+foto d3d_e_balcao_refrigerado_1
+comando dd decoracao3d ir balcao_refrigerado 1 lado 3 0
+comando tp @s ^ ^ ^1.0
+sincronizar 12000
+esperar 200
+foto d3d_e_balcao_refrigerado_1_lado
+comando dd decoracao3d ir rede 0 outro_lado 3 0
+comando tp @s ^ ^ ^0.4
+sincronizar 25000
+esperar 416
+foto d3d_e_rede_0_outro_lado
+comando dd decoracao3d ir rede 0 tras 3 0
+comando tp @s ^ ^ ^0.4
+sincronizar 12000
+esperar 200
+foto d3d_e_rede_0_tras

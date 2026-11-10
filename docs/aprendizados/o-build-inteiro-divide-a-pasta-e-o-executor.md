@@ -1,6 +1,6 @@
 ---
 title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
-atualizado: 31/10/2026
+atualizado: 06/11/2026
 forca: ÚTIL
 tema: build
 responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos"
@@ -22,6 +22,14 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - **31/10/2026, a frente 3C:** testes parciais do Carros e do dev rodados durante o build inteiro, na mesma pasta, apagaram os resultados
   dele (o `NoSuchFileException` do `in-progress-results-generic.bin`) e misturaram os recursos: 3 casos do `QuedasNaMetropoleTest` caíram
   e, sozinhos, passam.
+- **06/11/2026, a frente 4C (a trava e o executor):** o `TaskStop` do build enfileirado não parou o `vaga_de_build.sh`, que esperava
+  a rodada acabar. A trava `vagas/cliente-modpack` foi apagada à mão, achando-a velha, com o `rodada_em.sh` vivo, e o build entrou NA
+  MESMA PASTA da rodada: o jogo levou 5,5 min para abrir, o mundo 7 min para nascer, e a passada esgotou o tempo. Antes de dar uma trava
+  por abandonada, confira os processos (o `rodada_em.sh`, o `vaga_de_build.sh` e os `java` da pasta); desde 06/11/2026 a vaga do build
+  guarda o PID. E o executor do Carros, com 2.560 MB, caiu sem memória nas MESMAS 3 últimas classes da integração da onda 1 (o
+  `TrensTest`, o `VagoesDoMetroTest` e o `VariacoesTest`): os 12 tipos novos (os desenhos que o `DesenhoDoModelo` guarda até o fim da
+  suíte) e as contas da 4C no `Estacionar` somaram ao que as classes de antes deixam vivo. Foi a 3.584 MB; o que segura memória entre
+  as classes segue para investigar.
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).

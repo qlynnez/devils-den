@@ -131,7 +131,9 @@ class NoPresidioTest {
 			PrediosDoPresidio.Veiculo q = PrediosDoPresidio.bloqueio(p).viaturas().get(0);
 			int x0 = Math.floorDiv((int) Math.floor(q.x()), 16) * 16;
 			int z0 = Math.floorDiv((int) Math.floor(q.z()), 16) * 16;
-			List<Carro> doChunk = Estacionar.veiculosDoChunk(rodovias, x0, z0, QuedasNaMetropole.NoChunk.NADA).carros();
+			// ⛑ 06/11/2026 (a frente 4C): na regra de antes da 4C (a viatura do bloqueio ganha no chunk os acessórios dela, a troca no lugar do
+			// Viaturas4C: o mesmo lugar e a mesma semente, outros extras; a prova é o Frente4CTest)
+			List<Carro> doChunk = RegraDa4C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(rodovias, x0, z0, QuedasNaMetropole.NoChunk.NADA).carros());
 			boolean achou = false;
 			for (Carro c : carros) {
 				if (Math.abs(c.x() - q.x()) < 1e-6 && Math.abs(c.z() - q.z()) < 1e-6) {

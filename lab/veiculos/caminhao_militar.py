@@ -70,6 +70,42 @@ def lona(m, nome, material):
     m.cubo(f"{nome}_rolo", (-cam.MEIO + 1, Y_ARCO - 5, z1), (cam.MEIO - 1, Y_ARCO - 1, z1 + 3), material, grupo=g)
 
 
+def carregado(m):
+    """O CAMINHÃO DE TROPA CARREGADO (a decoração parte 3, a onda 4, a frente 4C, 05/11/2026; a lista §3.3, `viaturas_carregadas`, MI 39): a
+    chance 0 (o lugar liga, NaBase4C; os nomes depois dos de antes, "tropa_*"):
+    - as MOCHILAS e os capacetes largados nos bancos ("tropa_mochilas");
+    - a LONA ENROLADA nos lados ("tropa_lona_enrolada": o rolo amarrado em cima de cada lado, os arcos à mostra; sem a lona inteira);
+    - a CARGA ESCORREGADA ("tropa_carga_caida", com a guarda de trás caída: as caixas e os galões escorregados até a ponta da carroceria e os
+      que caíram no chão atrás)."""
+    g = "extra_tropa_mochilas"
+    m.grupo(g, (0, 0, 0))
+    yb = Y_ASSOALHO + 7
+    for k, (ld, z, cor) in enumerate((("e", -26, "56603A"), ("e", -2, "4E5A3C"), ("d", -16, "5C6440"), ("d", 22, "56603A"), ("e", 40, "4E5A3C"))):
+        x0 = -cam.MEIO + 1 if ld == "e" else cam.MEIO - 6
+        m.cubo(f"tropa_mochila_{k}", (x0, yb, z), (x0 + 5, yb + 6, z + 5), f"cor:{cor}", grupo=g)
+        m.cubo(f"tropa_mochila_alca_{k}", (x0 + 1, yb + 6, z + 1), (x0 + 4, yb + 7, z + 2), "cor:2E2E2A", grupo=g)
+    for k, (ld, z) in enumerate((("d", 4), ("e", 16))):
+        x0 = -cam.MEIO + 1 if ld == "e" else cam.MEIO - 6
+        m.cubo(f"tropa_capacete_{k}", (x0, yb, z), (x0 + 5, yb + 3, z + 5), "cor:4A5236", grupo=g)
+    g = "extra_tropa_lona_enrolada"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0, x1 in (("e", -cam.MEIO - 1.5, -cam.MEIO + 2.5), ("d", cam.MEIO - 2.5, cam.MEIO + 1.5)):
+        # (o fundo do rolo 0,3 px acima do de baixo da barra do arco: as duas faces não dividem o plano)
+        gc.seg(m, f"tropa_rolo_{ld}", (x0, Y_ARCO - 0.7, ZC0), (x1, Y_ARCO + 3, ZC1), "lona", grupo=g, passo=25)
+        for k, z in enumerate((ZC0 + 8, 14, ZC1 - 10)):
+            # (o alto no px inteiro: a altura do perfil é a do modelo, o CarrosTest)
+            m.cubo(f"tropa_amarra_{ld}{k}", (x0 - 0.3, Y_ARCO - 1.3, z), (x1 + 0.3, Y_ARCO + 4, z + 1), "cor:2E2E2A", grupo=g)
+    g = "extra_tropa_carga_caida"
+    m.grupo(g, (0, 0, 0))
+    for k, (x0, z0, w, h, cor) in enumerate(((-16, ZC1 - 14, 9, 7, "56603A"), (-4, ZC1 - 10, 8, 6, "4E5A3C"), (6, ZC1 - 16, 8, 9, "5C6440"))):
+        m.cubo(f"tropa_caixa_{k}", (x0, Y_ASSOALHO + 2, z0), (x0 + w, Y_ASSOALHO + 2 + h, z0 + 8), f"cor:{cor}", grupo=g)
+    m.cubo("tropa_galao_0", (-12, Y_ASSOALHO + 2, ZC1 - 4), (-7, Y_ASSOALHO + 11, ZC1 - 1), "pintura", grupo=g)
+    # no chão atrás (a guarda caída deixa a carga escorregar): duas caixas e um galão deitado
+    for k, (x0, z0, w, h, cor) in enumerate(((-13, L + 6, 9, 7, "56603A"), (2, L + 3, 8, 6, "4E5A3C"))):
+        m.cubo(f"tropa_caixa_chao_{k}", (x0, 0, z0), (x0 + w, h, z0 + 8), f"cor:{cor}", grupo=g)
+    m.cubo("tropa_galao_chao", (11, 0, L + 12), (16, 3, L + 21), "pintura", grupo=g)
+
+
 def numeros(m):
     g = "extra_numero_a"
     m.grupo(g, (0, 0, 0))
@@ -129,6 +165,7 @@ def modelo():
     lona(m, "lona", "lona")
     lona(m, "lona_rasgada", "lona_rasgada")
     numeros(m)
+    carregado(m)
     cam.rodas(m, EIXOS, duplas=(), tracao={0, 1, 2})
     # as peças do _caminhao.py que dividiam a face de cima com o assoalho da cabine (y 17) e o para-barro com a travessa: um pixel
     # abaixo (a regra das faces que não se cobrem: o TrensTest procura os pares; os caminhões da rua não mudam)

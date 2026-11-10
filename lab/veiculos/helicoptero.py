@@ -55,6 +55,7 @@ META = {
     "amassa": False,
     "fundoSemRodas": 0,
     "extras": {"rotor": 0.7, "rotor_torto": 0.2, "cauda": 0.8, "cauda_partida": 0.15, "numero_a": 0.3, "numero_b": 0.3},
+    # a frente 4C (05/11/2026): socorro_*, travas_*, tropa_bancos com a chance 0 (o lugar liga: NaBase4C)
     "cores": [[mil.OLIVA, 70], [mil.CINZA_AZULADO, 20], [mil.AREIA, 10]],
     "notas": "",
 }
@@ -82,8 +83,13 @@ def cabine(m):
     """O corpo da cabine (em três pedaços: o da frente, o das portas, com o escuro de dentro nos lados, e o de trás), o teto,
     as portas de correr, a carenagem do motor, o escape, o mastro e o cubo."""
     m.cubo("cabine_frente", (-MEIO, Y_PISO, -60), (MEIO, Y_ALTO, Z_PORTA0), "pintura", faces={"n": "interior", "b": "chassi"})
-    m.cubo("cabine_portas", (-MEIO, Y_PISO, Z_PORTA0), (MEIO, Y_ALTO, Z_PORTA1), "pintura",
-           faces={"l": "interior", "o": "interior", "b": "chassi"})
+    # ⛑ 05/11/2026 (a frente 4C, o helicóptero de resgate e as portas abertas, MI 27): o corpo das portas é OCO (a peça aberta tem o lado de
+    # dentro: o piso, o teto, as paredes da frente e de trás, de cor escura), e não mais o cubo maciço com a face escura no vão; os bancos de
+    # lona e as macas são acessórios (tropa_bancos, socorro_macas)
+    m.cubo("cabine_portas_piso", (-MEIO, Y_PISO, Z_PORTA0), (MEIO, Y_PISO + 1, Z_PORTA1), "pintura", faces={"c": "chassi", "b": "chassi"})
+    m.cubo("cabine_portas_teto", (-MEIO, Y_ALTO - 1, Z_PORTA0), (MEIO, Y_ALTO, Z_PORTA1), "pintura", faces={"b": "interior"})
+    m.cubo("cabine_portas_frente", (-MEIO + 1, Y_PISO + 1, Z_PORTA0), (MEIO - 1, Y_ALTO - 1, Z_PORTA0 + 1), "interior", faces={"n": "nada"})
+    m.cubo("cabine_portas_fundo", (-MEIO + 1, Y_PISO + 1, Z_PORTA1 - 1), (MEIO - 1, Y_ALTO - 1, Z_PORTA1), "interior", faces={"s": "nada"})
     m.cubo("cabine_tras", (-MEIO, Y_PISO, Z_PORTA1), (MEIO, Y_ALTO, 8), "pintura", faces={"b": "chassi"})
     gc.seg(m, "teto", (-15, Y_ALTO, -60), (15, Y_ALTO + 2, 8), "pintura", passo=34)
     m.cubo("carenagem", (-9, Y_ALTO + 2, -44), (9, 50, 6), "pintura")
@@ -167,6 +173,77 @@ def numeros(m):
     mil.numero(m, "numero_b_d", g, "l", 5, ((29.5, 36.5), (51, 64)), "305")
 
 
+def acessorios_4c(m):
+    """O HELICÓPTERO AMARRADO, O DE RESGATE E O ESCORADO (a decoração parte 3, a onda 4, a frente 4C, 05/11/2026; a lista §3.3,
+    `helicoptero_amarrado_e_de_resgate`, MI 27): a chance 0 (o lugar liga, NaBase4C; os nomes depois dos de antes):
+    - o ROTOR AMARRADO ("travas_rotor", no lugar do rotor: o par do Pinturas): as duas pás quase ao comprido (8 graus, a de trás passa ao
+      lado da deriva), a MEIA de lona em cada ponta e a CORDA de 1 px da ponta até a argola no chão;
+    - as CAPAS de lona cinza ("travas_capas") na tomada de ar do motor e no vidro do piloto;
+    - a CAUDA PARTIDA ESCORADA ("travas_escora", só com a cauda partida): o cavalete de tubo debaixo do toco;
+    - o DE RESGATE: a CRUZ vermelha no quadrado branco ("socorro_cruz", nos lados do nariz e de trás da cabine: nunca nas portas, que correm),
+      o GUINCHO sobre a porta da direita ("socorro_guincho": o braço, o cabo e o gancho) e as MACAS de lona em dois andares dentro da cabine
+      ("socorro_macas");
+    - os BANCOS DE LONA da tropa ("tropa_bancos": o banco comprido na parede de trás da cabine, o encosto e os cintos)."""
+    g = "extra_travas_rotor"
+    m.grupo(g, (0, Y_CUBO + 2, Z_MASTRO), rotacao=(0, 8, 0))
+    y0, y1 = Y_CUBO + 2, Y_CUBO + 3
+    for k, (za, zb) in enumerate(((Z_MASTRO - R_ROTOR, Z_MASTRO - 3), (Z_MASTRO + 3, Z_MASTRO + R_ROTOR))):
+        gc.seg(m, f"travas_pa_{k}", (-4, y0, za), (4, y1, zb), "aco_escuro", grupo=g, passo=28)
+        # a meia de lona na ponta (o saco que cobre os últimos 8 px) e a corda até a argola no chão
+        # (a da frente começa 1 px antes da ponta: a ponta da pá fica no raio de antes, 141 px)
+        # (a de trás passa 0,3 px da ponta: a face dela não divide o plano com a da ponta da pá)
+        zm0, zm1 = (za + 1, za + 9) if k == 0 else (zb - 8, zb + 0.3)
+        m.cubo(f"travas_meia_{k}", (-5, y0 - 1, zm0), (5, y1 + 1, zm1), "lona", grupo=g)
+        zc = zm0 + 3 if k == 0 else zm1 - 4
+        m.cubo(f"travas_corda_{k}", (-0.5, 1, zc), (0.5, y0 - 1, zc + 1), "cor:3A3428", grupo=g)
+        m.cubo(f"travas_argola_{k}", (-1.5, 0, zc - 1), (1.5, 1, zc + 2), "aco_escuro", grupo=g)
+    g = "extra_travas_capas"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("travas_capa_motor", (-7, 52, -41), (7, 53, -27), "cor:6E706C", grupo=g)
+    for ld, x0 in (("e", -7.5), ("d", 7)):
+        m.cubo(f"travas_capa_motor_aba_{ld}", (x0, 49, -41), (x0 + 0.5, 52, -27), "cor:6E706C", grupo=g)
+    m.cubo("travas_capa_brisa", (-15, 30, -72.8), (15, 38.5, -72.3), "cor:6E706C", grupo=g)
+    m.cubo("travas_capa_queixo", (-12.5, 30.8, -82), (12.5, 31.3, -72.8), "cor:6E706C", grupo=g)
+    g = "extra_travas_escora"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0 in (("e", -5), ("d", 4)):
+        # a perna entra no pé e no berço (0,3 px: as faces não dividem o plano com as deles)
+        m.cubo(f"travas_escora_perna_{ld}", (x0, 0.3, 30), (x0 + 1, 23.7, 31), "aco_escuro", grupo=g)
+        m.cubo(f"travas_escora_pe_{ld}", (x0 - 1, 0, 28), (x0 + 2, 1, 33), "aco_escuro", grupo=g)
+    m.cubo("travas_escora_berco", (-6, 23, 29), (6, 24, 32), "aco", grupo=g)
+    g = "extra_socorro_cruz"
+    m.grupo(g, (0, 0, 0))
+    cruz = "cor:E2E0D8+cruz:B02A22:7"
+    for ld, x, face in (("e", -MEIO - 0.3, "o"), ("d", MEIO + 0.3, "l")):
+        m.cubo(f"socorro_cruz_tras_{ld}", (x, 18, -10), (x, 30, 2), "nada", faces={face: cruz}, grupo=g)
+        xn = -15.3 if ld == "e" else 15.3
+        m.cubo(f"socorro_cruz_nariz_{ld}", (xn, 15, -70), (xn, 25, -62), "nada", faces={face: cruz}, grupo=g)
+    g = "extra_socorro_guincho"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("socorro_guincho_base", (12, Y_ALTO + 2, -37), (16, Y_ALTO + 5, -33), "aco_escuro", grupo=g)
+    m.cubo("socorro_guincho_braco", (16, Y_ALTO + 3, -36), (23, Y_ALTO + 4, -34), "aco", grupo=g)
+    m.cubo("socorro_guincho_tambor", (20, Y_ALTO + 1, -36.5), (23, Y_ALTO + 3, -33.5), "aco_escuro", grupo=g)
+    m.cubo("socorro_guincho_cabo", (21, 26, -35.5), (22, Y_ALTO + 1, -34.5), "cor:2A2A2A", grupo=g)
+    m.cubo("socorro_guincho_gancho", (20.5, 23, -36), (22.5, 26, -34), "aco", grupo=g)
+    g = "extra_socorro_macas"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0, x1 in (("e", -MEIO + 1, -MEIO + 8), ("d", MEIO - 8, MEIO - 1)):
+        for k, y in enumerate((16, 26)):
+            m.cubo(f"socorro_maca_{ld}{k}", (x0, y, Z_PORTA0 + 2), (x1, y + 1, Z_PORTA1 - 2), "cor:4E5A3C", grupo=g)
+            for j, z in enumerate((Z_PORTA0 + 2, Z_PORTA1 - 3)):
+                m.cubo(f"socorro_maca_tubo_{ld}{k}{j}", (x0, y - 1, z), (x1, y, z + 1), "aco", grupo=g)
+        for j, z in enumerate((Z_PORTA0 + 1, Z_PORTA1 - 2)):
+            xa = x0 + 3
+            m.cubo(f"socorro_maca_pe_{ld}{j}", (xa, Y_PISO + 1, z), (xa + 1, Y_ALTO - 1, z + 1), "aco", grupo=g)
+    g = "extra_tropa_bancos"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("tropa_banco", (-MEIO + 1, 17, Z_PORTA1 - 6), (MEIO - 1, 18, Z_PORTA1 - 1), "cor:4E5A3C", grupo=g)
+    m.cubo("tropa_encosto", (-MEIO + 1, 18, Z_PORTA1 - 2), (MEIO - 1, 30, Z_PORTA1 - 1), "cor:4E5A3C", grupo=g)
+    for k, x in enumerate((-13, -1, 11)):
+        m.cubo(f"tropa_pe_{k}", (x, Y_PISO + 1, Z_PORTA1 - 5), (x + 1, 17, Z_PORTA1 - 4), "aco", grupo=g)
+        m.cubo(f"tropa_cinto_{k}", (x - 1, 18, Z_PORTA1 - 2.3), (x + 2, 28, Z_PORTA1 - 2), "cor:2E2E2A", grupo=g)
+
+
 def caixas(m):
     """As caixas da colisão (px, a origem no chão no meio): a cabine com os esquis, o nariz, a carenagem, o mastro; a cauda e o
     toco pelo acessório. O rotor e os estabilizadores não têm (só desenho)."""
@@ -194,6 +271,7 @@ def modelo():
     cauda(m)
     cauda_partida(m)
     numeros(m)
+    acessorios_4c(m)
     caixas(m)
     gc.grupos_vazios(m, "porta_malas", "rodas", "aros")
     return m

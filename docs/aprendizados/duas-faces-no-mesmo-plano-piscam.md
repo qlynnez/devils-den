@@ -1,6 +1,6 @@
 ---
 title: Duas faces pintadas de peças diferentes no mesmo plano piscam no jogo, e a prévia não mostra
-atualizado: 05/11/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: jogo
 responde: "a peça pisca (fica pontilhada) quando a câmera anda" · "na prévia está certo, no jogo não" · "vou encostar esta peça na parede (no piso, no plano)" · "a tranca (o degrau, o friso) some ou fica manchado"
@@ -37,6 +37,11 @@ gerador (as faces pintadas, a geometria normal e os acessórios):
 - **05/11/2026, o conserto das respostas do dono (o carro-forte por dentro):** os montantes de 1 px dentro das prateleiras e das abas
   do baú deram 40 pares. O build inteiro achou (o `TrensTest`); a prévia não. O conserto: o montante 1 px na frente da beira, dois
   sólidos de costas.
+- **06/11/2026, a frente 4C (as brigas escondidas):** o `TrensTest` para no PRIMEIRO tipo com brigas e esconde as dos outros; a
+  réplica dele em Python (o mesmo critério, sobre o .bbmodel e as texturas) lista todas de uma vez (11 tipos, ~200 brigas). E o
+  desenho emprestado de um tipo da rua (a cabine do `_caminhao.py`, a picape dupla, a bicicleta) traz as brigas dele, que o teste não
+  confere nos da rua: no tipo novo, ou se acerta a cópia (o miolo da cabine 0,5 px para dentro, o aro 0,3 px para dentro do pneu, a
+  lataria cortada em volta da roda), ou se declara a herança (o `CORTADOS`).
 
 ## Como usar
 - Ao desenhar uma peça encostada num plano (o friso, a tranca, o degrau, o que fica em cima de um piso),

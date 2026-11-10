@@ -42,6 +42,9 @@ META = {
     "amassa": True,
     "fundoSemRodas": 3,
     "extras": {"giroflex": 0.85, "impulsor": 0.70},
+    # a antena torta (a frente 4C): o alto do lance girado 38 graus (a conta do perfil não gira o grupo): a ponta em y 36,5, z até 19,3
+    "perfilExtras": {"viatura_antena_torta": [14, 20, 37]},
+    # a frente 4C (05/11/2026): os acessórios da viatura, a chance 0 (o lugar liga: Viaturas4C)
     # as fardas: a cor da lataria e a cor 2 (a faixa) andam juntas, por cidade (a vila só usa A e C)
     "cores": [["D8D6CE", 45], ["2E2F31", 25], ["A9ABAD", 20], ["2C3E66", 10]],
     "cores2": {"D8D6CE": "2C3E66", "2E2F31": "D8D6CE", "A9ABAD": "2C3E66", "2C3E66": "D8D6CE"},
@@ -131,5 +134,67 @@ def modelo():
     for ld, x in (("e", -8), ("d", 6)):
         m.cubo(f"impulsor_montante_{ld}", (x, 4, -34.5), (x + 2, 12, -33.5), "aco_escuro", grupo="extra_impulsor")
         m.cubo(f"impulsor_apoio_{ld}", (x, 8, -33.5), (x + 2, 10, -32.5), "aco_escuro", grupo="extra_impulsor")
+    acessorios_4c(m)
     gc.rodas(m, meio - 2, -22, 22)
     return m
+
+
+def acessorios_4c(m):
+    """OS ACESSÓRIOS DA VIATURA (a decoração parte 3, a onda 4, a frente 4C, 05/11/2026; a lista §3.1, `acessorios_da_viatura`, EM 3): a chance
+    0 na ficha (o lugar liga: Viaturas4C), os nomes depois dos de antes ("viatura_*": o bit é a ordem alfabética, os de antes não andam).
+    - a ANTENA do rádio no fim do teto (a vareta de 1 px e 14 de alto, a mola na base): reta, torta (o alto dobrado) ou partida (o toco);
+    - o FAROL DE BUSCA na coluna do motorista (o holofote de 3 px no braço, junto do retrovisor, apagado): para a frente ou para o lado;
+    - o GIROFLEX ARRANCADO (com o de hoje desligado): torto no teto (uma ponta levantada, a outra no teto) ou pendurado pela beira do lado
+      direito (preso pelo fio grosso no teto: nada flutuando); o caído no chão é o miúdo do lugar;
+    - o MICROFONE pendurado pelo fio da porta do motorista aberta (o fio de 1 px do painel, o microfone de 2 x 3 a meio caminho do chão: só
+      com a porta da esquerda aberta, o lugar confere);
+    - o COLETE largado no capô ou no teto (o preto ou o marinho é a cor fixa; 10 x 8 x 1, torto); o do chão é o miúdo."""
+    aco = "aco"
+    # a antena: a mola e a vareta no fim do teto, do lado direito
+    for nome in ("viatura_antena", "viatura_antena_torta", "viatura_antena_partida"):
+        g = f"extra_{nome}"
+        m.grupo(g, (9.5, 23, 14.5))
+        m.cubo(f"{nome}_mola", (9, 23, 14), (10, 24, 15), "aco_escuro", grupo=g)
+    # a vareta de 1 px (a de meio px some: o gerador arredonda a caixa de UV para 0; a lição o-pendurado-preso-de-verdade)
+    m.cubo("antena_vareta", (9, 24, 14), (10, 37, 15), aco, grupo="extra_viatura_antena")
+    m.cubo("antena_torta_baixo", (9, 24, 14), (10, 31, 15), aco, grupo="extra_viatura_antena_torta")
+    m.grupo("antena_torta_alto", (9.5, 31, 14.5), pai="extra_viatura_antena_torta", rotacao=(-38, 0, 0))
+    m.cubo("antena_torta_vareta", (9, 31, 14), (10, 38, 15), aco, grupo="antena_torta_alto")
+    m.cubo("antena_partida_toco", (9, 24, 14), (10, 29, 15), aco, grupo="extra_viatura_antena_partida")
+    # o farol de busca: o braço preso na coluna A do motorista (x -14, z -11) e o holofote redondo (a face do farol)
+    for nome, lado in (("viatura_farol_frente", False), ("viatura_farol_lado", True)):
+        g = f"extra_{nome}"
+        m.grupo(g, (-14.5, 19, -10.5))
+        m.cubo(f"{nome}_braco", (-15.5, 18.5, -11), (-14, 19.5, -10), "aco_escuro", grupo=g)
+        if lado:
+            m.cubo(f"{nome}_corpo", (-18.5, 17.5, -11.5), (-16, 20.5, -8.5), aco, faces={"o": "farol"}, grupo=g)
+            m.cubo(f"{nome}_ligacao", (-16, 18.5, -10.5), (-15.5, 19.5, -9.5), "aco_escuro", grupo=g)
+        else:
+            m.cubo(f"{nome}_corpo", (-17, 17.5, -13.5), (-14, 20.5, -11), aco, faces={"n": "farol"}, grupo=g)
+            m.cubo(f"{nome}_ligacao", (-16, 18.5, -11), (-15.5, 19.5, -10.5), "aco_escuro", grupo=g)
+    # o giroflex torto: o de hoje (a mesma barra), girado em z, uma ponta no teto e a outra levantada
+    g = "extra_viatura_giroflex_torto"
+    m.grupo(g, (-9, 23, 0), rotacao=(0, 18, 14))
+    m.cubo("giroflex_torto_vermelho", (-9, 23, -2), (-1, 25, 2), "luz:B02A22", grupo=g)
+    m.cubo("giroflex_torto_meio", (-1, 23, -2), (1, 25, 2), "aco_escuro", grupo=g)
+    m.cubo("giroflex_torto_azul", (1, 23, -2), (9, 25, 2), "luz:2A4AA0", grupo=g)
+    # o giroflex pendurado pela beira direita: a barra de pé ao lado da porta de trás (fora da porta da frente, que abre), presa no teto pelo
+    # fio grosso (1 px) e o suporte dobrado; a ponta de baixo a 3 px da lataria
+    g = "extra_viatura_giroflex_pendurado"
+    m.grupo(g, (14, 22, 9))
+    m.cubo("giroflex_pend_suporte", (12, 22.5, 8), (14.5, 23.5, 10), "aco_escuro", grupo=g)
+    m.cubo("giroflex_pend_fio", (14.5, 21, 8.5), (15.5, 23.5, 9.5), "aco_escuro", grupo=g)
+    m.cubo("giroflex_pend_vermelho", (14.5, 13, 7), (16.5, 21, 11), "luz:B02A22", grupo=g)
+    m.cubo("giroflex_pend_meio", (14.5, 11, 7), (16.5, 13, 11), "aco_escuro", grupo=g)
+    m.cubo("giroflex_pend_azul", (14.5, 3, 7), (16.5, 11, 11), "luz:2A4AA0", grupo=g)
+    # o microfone: o fio sai do painel (dentro, x -11), passa o vão da porta aberta e desce do lado de fora; o microfone a meio caminho
+    g = "extra_viatura_microfone"
+    m.grupo(g, (-12, 15, -6))
+    m.cubo("microfone_fio_dentro", (-15.5, 15, -6.5), (-11, 16, -5.5), "plastico", grupo=g)
+    m.cubo("microfone_fio_desce", (-16.5, 9, -6.5), (-15.5, 16, -5.5), "plastico", grupo=g)
+    m.cubo("microfone_corpo", (-17, 6, -7), (-15, 9, -5), "cor:2A2A2A", grupo=g)
+    # o colete largado no capô (o preto) e no teto (o marinho), tortos
+    m.grupo("extra_viatura_colete_capo", (-1, 13, -22), rotacao=(0, 24, 0))
+    m.cubo("colete_capo", (-6, 13, -26), (4, 14, -18), "cor:26282A", faces={"c": "cor:26282A+faixa:7A7C78:3:4"}, grupo="extra_viatura_colete_capo")
+    m.grupo("extra_viatura_colete_teto", (2, 23, 6), rotacao=(0, -31, 0))
+    m.cubo("colete_teto", (-3, 23, 2), (7, 24, 10), "cor:2A3448", faces={"c": "cor:2A3448+faixa:7A7C78:3:4"}, grupo="extra_viatura_colete_teto")

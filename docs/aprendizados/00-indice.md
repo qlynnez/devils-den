@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 30/10/2026
+atualizado: 06/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **60 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **62 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -76,6 +76,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-noite-de-mentira-pede-profundidade]] | a gravação de dia vira noite com lanterna só se a luz cair com a distância de cada ponto (um modelo de profundidade local): o perto claro, o fundo e o céu quase pretos; o círculo desenhado na tela parece pós-edição | ÚTIL | video |
 | [[o-som-organico-nao-sai-do-codigo]] | o som por código serve para o que já é ruído (o vento, o ronco, o vidro, o baque); o rangido, a voz da criatura e a respiração saem falsos: vêm do gerador de efeitos do ElevenLabs ou de gravação livre | FORTE | video |
 | [[um-blender-por-quadro-na-medida]] | a medida do render em resolução cheia é um Blender novo por quadro, com a máquina só para isso: na mesma sessão o 2º quadro sai preto, e dois Blenders juntos inflam os tempos até 2,5 vezes | FORTE | video |
+| [[a-busca-larga-ve-so-o-meio]] | a busca larga pelas plantas de perto (o `plantasPerto`, o `trechosPerto`) vê só ~6.000 blocos em volta do meio do retângulo: para buscar longe, peça a planta de cada cidade, célula por célula | FORTE | build |
+| [[o-sal-novo-se-le-no-codigo]] | o sal de uma frente nova se escolhe lendo o código inteiro (o grep dos `0xCA77_`), não a faixa da frente de antes: dois sorteios com o mesmo sal saem presos, e só o `SaisTest` do dev acusa | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -147,6 +149,8 @@ render e a pós).
 | "vamos escurecer o vídeo e pôr uma lanterna" / "a lanterna parece pós-edição" / "transformar o dia em noite" | [[a-noite-de-mentira-pede-profundidade]] |
 | "vamos gerar o rangido (a porta, a dobradiça) por código" / "o som da criatura" / "a respiração, os passos" | [[o-som-organico-nao-sai-do-codigo]] |
 | "vamos medir o tempo de um quadro de cada plano" / "o quadro de medida saiu preto" / "o tempo saiu alto demais" | [[um-blender-por-quadro-na-medida]] |
+| "a busca do /dd não achou nenhum" / "vou buscar a 24.000 blocos" / "a busca está lenta" | [[a-busca-larga-ve-so-o-meio]] |
+| "qual sal eu uso?" / "o sorteio saiu preso ao de outra frente" / "o SaisTest acusou dois donos" | [[o-sal-novo-se-le-no-codigo]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]
