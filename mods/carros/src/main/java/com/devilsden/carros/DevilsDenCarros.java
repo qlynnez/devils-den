@@ -28,6 +28,8 @@ public class DevilsDenCarros implements ModInitializer {
 		Estrada.DEPOIS.add(new NaIndustria());
 		// os veículos das bases militares e dos bloqueios militares das rodovias (16/10/2026), depois dos de antes
 		Estrada.DEPOIS.add(new NaBase());
+		// a malha de furos da 4R (a decoração parte 3, a onda 4, 10/11/2026): os furos na bancada, alinhados à perfuratriz da 4C, depois dela
+		Estrada.DEPOIS.add(new Malha4R());
 		// o que depende da chave da queda na metrópole (M4A2h-d, 10/10/2026: a chave é do arquivo do mundo, não da semente): os carros
 		// guardados pela semente da rua, do prédio e da cidade (a Frota e o bairro leem a queda: o NoPoste e o NaCalcada; as vagas, a frente
 		// dos prédios e as paleteiras, o desenho dos prédios, que a queda corta) e os planos do avião da cidade recomeçam a cada mundo aberto;
@@ -66,6 +68,8 @@ public class DevilsDenCarros implements ModInitializer {
 		esquecerA2C();
 		// a frente 4C (05/11/2026)
 		Veiculos4C.esquecer();
+		// a frente 4R (10/11/2026): a malha de furos
+		Malha4R.esquecer();
 	}
 
 	/** Esquece o que a frente 2C guarda (os mundos novos; os testes da regra de antes). */

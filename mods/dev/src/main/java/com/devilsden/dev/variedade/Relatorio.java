@@ -88,6 +88,7 @@ public final class Relatorio {
 		l.add(ate("duro", "presídios a até 512 (pior caminhada)", r.maximo("longe:presidio"), 1, "1"));
 		l.add(ate("duro", "distritos industriais a até 512 (pior caminhada)", r.maximo("longe:distrito_industrial"), 1, "1"));
 		l.add(ate("duro", "aterros sanitários a até 512 (pior caminhada)", r.maximo("longe:aterro_sanitario"), 1, "— (novo, a 2A)"));
+		l.add(ate("duro", "lixões das vilas a até 512 (pior caminhada)", r.maximo("longe:lixao"), 1, "— (novo, a 4R)"));
 		l.add(ate("duro", "quedas fora a até 512 (pior caminhada)", r.maximo("longe:queda"), 1, "1"));
 		l.add(ate("duro", "quedas na metrópole (pior caminhada)", r.maximo("rara:queda_na_metropole"), 1, "1"));
 		l.add(ate("duro", "pistas de terra a até 512 (pior caminhada)", r.maximo("longe:pista_de_terra"), 2, "2"));

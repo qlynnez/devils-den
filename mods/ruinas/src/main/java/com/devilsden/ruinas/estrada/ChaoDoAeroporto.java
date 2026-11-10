@@ -243,8 +243,57 @@ public final class ChaoDoAeroporto {
 			for (Objeto o : p.objetosEm(x0, z0, x0 + 15, z0 + 15)) {
 				fez |= objeto(level, pos, p, o, h, x0, z0);
 			}
+			// os miúdos do pátio (a 4R, AE 30): no chão firme e livre do pátio de placas, em volta dos tambores das posições
+			for (int[] m : miudosDoPatio(p, x0, z0, x0 + 15, z0 + 15)) {
+				if (!firme(level, pos, m[0], h, m[1])) {
+					continue;
+				}
+				fez |= colocarSeLivre(level, pos.set(m[0], h + 1, m[1]), com.devilsden.ruinas.BlocosDa4R.MIUDOS_DO_PATIO.defaultBlockState()
+						.setValue(HorizontalDirectionalBlock.FACING, Direction.from2DDataValue(m[4])).setValue(com.devilsden.ruinas.BlocosDa4R.FORMA_6, m[2])
+						.setValue(com.devilsden.ruinas.BlocosDa4R.ESPELHO, m[3] == 1));
+			}
 		}
 		return fez;
+	}
+
+	/** A chance de uma posição (o tambor dela) ter os miúdos do pátio (⚑ a ficha: 30% das posições, de 1 a 3). */
+	public static final double MIUDOS_NA_POSICAO = 0.30;
+
+	/**
+	 * OS MIÚDOS DO PÁTIO (a decoração parte 3, a onda 4, a frente 4R, AE 30; ⚑ proposta do agente), pela conta: de 1 a 3 em volta de 30% dos
+	 * tambores das posições (a 2 a 4 blocos, no chão de placa ou de asfalto sem tinta: longe das faixas da pista e da taxiway), cada um {x, z, forma, espelho, rumo} (o colete,
+	 * o abafador, os bastões, as etiquetas, a luva e a cinta, o monte); só os que caem em [x0, x1] × [z0, z1]. Nada na regra de antes.
+	 */
+	public static List<int[]> miudosDoPatio(PlantaDoAeroporto p, int x0, int z0, int x1, int z1) {
+		List<int[]> l = new java.util.ArrayList<>();
+		if (!com.devilsden.ruinas.cidade.RegraDa4R.ativa()) {
+			return l;
+		}
+		for (Objeto o : p.objetosEm(x0 - 4, z0 - 4, x1 + 4, z1 + 4)) {
+			if (o.coisa() != PlantaDoAeroporto.Coisa.TAMBOR) {
+				continue;
+			}
+			java.util.SplittableRandom r = new java.util.SplittableRandom(com.devilsden.ruinas.povoado.Povoados.mistura(((long) o.x() << 32)
+					^ (o.z() & 0xFFFFFFFFL) ^ 0x0B3A_4E00_0004_2697L));
+			if (r.nextDouble() >= MIUDOS_NA_POSICAO) {
+				continue;
+			}
+			int n = 1 + r.nextInt(3);
+			for (int i = 0; i < n; i++) {
+				int x = o.x() + (r.nextBoolean() ? 1 : -1) * (2 + r.nextInt(3));
+				int z = o.z() + (r.nextBoolean() ? 1 : -1) * r.nextInt(4);
+				double u = r.nextDouble();
+				int forma = u < 0.22 ? 0 : u < 0.40 ? 1 : u < 0.58 ? 2 : u < 0.76 ? 3 : u < 0.90 ? 4 : 5;
+				int espelho = r.nextBoolean() ? 1 : 0;
+				int rumo = r.nextInt(4);
+				PlantaDoAeroporto.Superficie s = p.superficie(x, z);
+				if (x < x0 || x > x1 || z < z0 || z > z1 || s == null || s.base() == PlantaDoAeroporto.Base.TERRA || s.tinta() != PlantaDoAeroporto.Tinta.NENHUMA) {
+					continue;
+				}
+				l.add(new int[] {x, z, forma, espelho, rumo});
+			}
+		}
+		return l;
 	}
 
 	private static boolean objeto(WorldGenLevel level, BlockPos.MutableBlockPos pos, PlantaDoAeroporto p, Objeto o, int h, int x0, int z0) {

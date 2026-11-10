@@ -986,8 +986,134 @@ public final class Rua4R {
 		return l;
 	}
 
+	// ============================================================================================ o sinal de mastro da ferrovia
+	/** O sinal caído no lastro, o torto e a lente quebrada (⚑ a ficha: o caído em 20%). */
+	public static final double SINAL_CAIDO = 0.20, SINAL_TORTO = 0.12, LENTE_QUEBRADA = 0.25;
+	static final long C_SINAL = 2619, C_SINAL_JEITO = 2620;
+
+	/**
+	 * Um SINAL DE MASTRO (LA 11) na beira da linha que chega na estação da vila: a coluna (x, z) no ombro de fora (o lado longe da vila), o
+	 * rumo para quem chega (a cabeça olha para ele), o jeito da cabeça (0 de 3 lentes, 1 de 2, 2 o braço na horizontal, 3 o braço a 45 graus),
+	 * caído (no lastro, a cabeça partida no chão), torto (o mastro dobrado, a cabeça no chão) e a lente quebrada.
+	 */
+	public record Sinal(int x, int z, int rumo, int jeito, boolean caido, boolean torto, boolean quebrada, int rumoDaLinha) {
+	}
+
+	static final class CacheDosSinais {
+		final Map<Long, List<Sinal>> sinais = new LinkedHashMap<>(64, 0.75F, true) {
+			@Override
+			protected boolean removeEldestEntry(Map.Entry<Long, List<Sinal>> mais) {
+				return this.size() > 128;
+			}
+		};
+	}
+
+	/** Os sinais de mastro da estação da vila (de cada lado da linha, o de entrada a 150 a 300 e o de aviso a 450 a 650), pela conta; vazio sem estação ou fora da 4R. */
+	public static List<Sinal> sinaisDaEstacao(Rodovias r, Povoado vila) {
+		if (!RegraDa4R.ativa()) {
+			return List.of();
+		}
+		CacheDosSinais cache = r.sitioDaVariacao(CacheDosSinais.class, x -> new CacheDosSinais());
+		synchronized (cache.sinais) {
+			List<Sinal> feitos = cache.sinais.get(vila.semente());
+			if (feitos != null) {
+				return feitos;
+			}
+		}
+		List<Sinal> l = new ArrayList<>();
+		com.devilsden.ruinas.cidade.PlantaDaEstacao pe = r.plantaDaEstacao(vila);
+		if (pe != null) {
+			com.devilsden.ruinas.povoado.Estacoes.Estacao e = pe.estacao();
+			Trecho t = e.trilho().trecho();
+			// de cada lado, o sinal de entrada (a 150 a 300) e o de aviso, mais longe (a 450 a 650)
+			for (int k : new int[] {-1, 1, -2, 2}) {
+				long s = Povoados.mistura(e.semente() ^ (k + 3) * 0x51L);
+				double longe = Math.abs(k) == 1 ? 150 + dado(s, 0, C_SINAL) * 150 : 450 + dado(s, 0, C_SINAL) * 200;
+				double si = e.estacao() + Integer.signum(k) * longe;
+				if (si < 12 || si > t.comprimento() - 12) {
+					continue;
+				}
+				double meia = Via.FERROVIA.meiaPista + 0.7;
+				double[] a = Bloqueios.ponto(t, si, meia);
+				double[] b = Bloqueios.ponto(t, si, -meia);
+				double[] w = Math.hypot(a[0] - vila.x(), a[1] - vila.z()) >= Math.hypot(b[0] - vila.x(), b[1] - vila.z()) ? a : b;
+				double[] dir = Povoados.direcaoNaEstacao(t, si);
+				int rumoParaFora = Sinalizacao.rumo(dir[0] * Integer.signum(k), dir[1] * Integer.signum(k));
+				double u = dado(s, 1, C_SINAL_JEITO);
+				int jeito = u < 0.45 ? 0 : u < 0.70 ? 1 : u < 0.85 ? 2 : 3;
+				boolean caido = dado(s, 2, C_SINAL_JEITO) < SINAL_CAIDO;
+				boolean torto = !caido && dado(s, 3, C_SINAL_JEITO) < SINAL_TORTO;
+				boolean quebrada = dado(s, 4, C_SINAL_JEITO) < LENTE_QUEBRADA;
+				l.add(new Sinal((int) Math.floor(w[0]), (int) Math.floor(w[1]), rumoParaFora, jeito, caido, torto, quebrada, Sinalizacao.rumo(dir[0], dir[1])));
+			}
+		}
+		List<Sinal> pronto = List.copyOf(l);
+		synchronized (cache.sinais) {
+			List<Sinal> antes = cache.sinais.putIfAbsent(vila.semente(), pronto);
+			return antes != null ? antes : pronto;
+		}
+	}
+
+	/** O sinal no mundo, no chunk do pé (o mastro de pé, o torto ou o caído no lastro); só no ombro de lastro ou cascalho, com o céu livre. */
+	static boolean sinal(WorldGenLevel level, BlockPos.MutableBlockPos pos, Sinal s, int x0, int z0) {
+		int topo = Rua3R.topo(level, pos, s.x(), s.z());
+		if (topo == Integer.MIN_VALUE) {
+			return false;
+		}
+		BlockState chao = level.getBlockState(pos.set(s.x(), topo, s.z()));
+		if (!chao.is(BlocosRuinas.LASTRO) && !chao.is(BlocosRuinas.CASCALHO) && !chao.is(BlocosRuinas.LASTRO_INCLINADO) && !chao.is(BlocosRuinas.CASCALHO_INCLINADO)) {
+			return false;
+		}
+		for (int y = topo + 1; y <= topo + 7; y++) {
+			if (!Rua3R.livre(level.getBlockState(pos.set(s.x(), y, s.z())))) {
+				return false;
+			}
+		}
+		Direction f = frente(s.rumo());
+		if (s.caido()) {
+			// deitado no lastro ao longo da linha (3 blocos) e a cabeça partida na ponta
+			int[] d = Sinalizacao.passo(s.rumoDaLinha());
+			for (int i = 0; i < 4; i++) {
+				int x = s.x() + d[0] * i;
+				int z = s.z() + d[1] * i;
+				if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15) {
+					break;
+				}
+				int t = Rua3R.topo(level, pos, x, z);
+				if (t == Integer.MIN_VALUE || Math.abs(t - topo) > 1 || !Rua3R.livre(level.getBlockState(pos.set(x, t + 1, z)))) {
+					break;
+				}
+				BlockState b = i < 3 ? BlocosDa4R.MASTRO_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente(s.rumoDaLinha()))
+						.setValue(BlocosDa4R.FORMA_5, BlocosDa4R.MASTRO_CAIDO)
+						: BlocosDa4R.CABECA_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f).setValue(BlocosDa4R.FORMA_6,
+								BlocosDa4R.CABECA_NO_CHAO);
+				level.setBlock(pos, b, 2);
+			}
+			return true;
+		}
+		level.setBlock(pos.set(s.x(), topo + 1, s.z()), BlocosDa4R.MASTRO_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f)
+				.setValue(BlocosDa4R.FORMA_5, BlocosDa4R.MASTRO_PE), 2);
+		if (s.torto()) {
+			// o mastro dobrado logo acima do pé, a cabeça partida no chão ao lado
+			level.setBlock(pos.set(s.x(), topo + 2, s.z()), BlocosDa4R.MASTRO_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f)
+					.setValue(BlocosDa4R.FORMA_5, BlocosDa4R.MASTRO_TORTO), 2);
+			return true;
+		}
+		for (int y = topo + 2; y <= topo + 4; y++) {
+			level.setBlock(pos.set(s.x(), y, s.z()), BlocosDa4R.MASTRO_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f)
+					.setValue(BlocosDa4R.FORMA_5, BlocosDa4R.MASTRO), 2);
+		}
+		level.setBlock(pos.set(s.x(), topo + 5, s.z()), BlocosDa4R.MASTRO_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f)
+				.setValue(BlocosDa4R.FORMA_5, BlocosDa4R.MASTRO_ALTO), 2);
+		int cabeca = s.quebrada() && s.jeito() <= 1 ? BlocosDa4R.CABECA_QUEBRADA : new int[] {BlocosDa4R.CABECA_3, BlocosDa4R.CABECA_2, BlocosDa4R.BRACO_HORIZONTAL,
+			BlocosDa4R.BRACO_45}[s.jeito()];
+		level.setBlock(pos.set(s.x(), topo + 6, s.z()), BlocosDa4R.CABECA_DO_SINAL.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, f)
+				.setValue(BlocosDa4R.FORMA_6, cabeca), 2);
+		return true;
+	}
+
 	// ============================================================================================ o chunk
-	/** As peças da 4R no chunk de canto (x0, z0): as das cidades perto; diz se pôs algo. */
+	/** As peças da 4R no chunk de canto (x0, z0): as das cidades perto e os sinais das estações perto; diz se pôs algo. */
 	public static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		if (!RegraDa4R.ativa()) {
 			return false;
@@ -1001,6 +1127,18 @@ public final class Rua4R {
 				fez |= por(level, pos, p);
 			}
 		}
+		for (Povoado no : rodovias.povoados().nosPerto(x0 + 8, z0 + 8, 1)) {
+			if (no.tipo() != Povoados.Tipo.VILA || no.distancia(x0 + 8, z0 + 8) > no.raio() + 420) {
+				continue;
+			}
+			for (Sinal s : sinaisDaEstacao(rodovias, no)) {
+				if (s.x() >= x0 && s.x() <= x0 + 15 && s.z() >= z0 && s.z() <= z0 + 15) {
+					fez |= sinal(level, pos, s, x0, z0);
+				}
+			}
+		}
+		// o lixão das vilas (Lixao4R), no chão do bioma da beira da rodovia
+		fez |= Lixao4R.construir(level, x0, z0, rodovias);
 		return fez;
 	}
 

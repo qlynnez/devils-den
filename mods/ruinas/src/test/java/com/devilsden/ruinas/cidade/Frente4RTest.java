@@ -573,6 +573,116 @@ class Frente4RTest {
 	}
 
 	@Test
+	void osTransportes() {
+		Rodovias r = mundo();
+		Map<String, Integer> conta = new TreeMap<>();
+		Set<Long> aeroportos = new HashSet<>();
+		Set<Long> chunks = new HashSet<>();
+		// as estações das vilas (todas as do mundo de amostra): os sinais de mastro
+		Set<Long> vilas = new HashSet<>();
+		for (com.devilsden.ruinas.povoado.Estacoes.Estacao e : r.ferrovias().estacoes().candidatasPerto(-40000, -40000, 40000, 40000, 0)) {
+			if (!vilas.add(e.vila().semente())) {
+				continue;
+			}
+			for (com.devilsden.ruinas.estrada.Rua4R.Sinal s : com.devilsden.ruinas.estrada.Rua4R.sinaisDaEstacao(r, e.vila())) {
+				conta.merge("sinal de mastro", 1, Integer::sum);
+				conta.merge(s.caido() ? "sinal caído" : s.torto() ? "sinal torto" : "sinal de pé, jeito " + s.jeito(), 1, Integer::sum);
+				if (s.quebrada()) {
+					conta.merge("sinal de lente quebrada", 1, Integer::sum);
+				}
+			}
+		}
+		conta.put("estações vistas", vilas.size());
+		// os aeroportos das metrópoles do mundo (as células de 0 a 23): os miúdos do pátio
+		for (int cx = 0; cx < 24; cx++) {
+			for (int cz = 0; cz < 24; cz++) {
+				Povoado c = r.povoados().metropoleDaCelula(cx, cz);
+				if (c == null) {
+					continue;
+				}
+				for (PlantaDoAeroporto a : r.aeroportos().perto(c.x() - (int) c.raio() - 900, c.z() - (int) c.raio() - 900, c.x() + (int) c.raio() + 900,
+						c.z() + (int) c.raio() + 900, 0)) {
+					if (!aeroportos.add((long) System.identityHashCode(a))) {
+						continue;
+					}
+					conta.merge("aeroporto", 1, Integer::sum);
+					for (int[] m : com.devilsden.ruinas.estrada.ChaoDoAeroporto.miudosDoPatio(a, -30_000_000, -30_000_000, 30_000_000, 30_000_000)) {
+						conta.merge("miúdo do pátio " + m[2], 1, Integer::sum);
+					}
+				}
+			}
+		}
+		for (Povoado c : cidades) {
+			if (c.tipo() != Povoados.Tipo.METROPOLE) {
+				continue;
+			}
+			// o metrô: o terceiro trilho pela conta do plano de cada chunk das linhas, e o auto de linha
+			PlantaDoMetro metro = r.plantaDaMetropole(c).metro();
+			if (metro == null) {
+				continue;
+			}
+			conta.merge("metrô", 1, Integer::sum);
+			if (com.devilsden.ruinas.estrada.Metro4R.autoDeLinha(metro) != null) {
+				conta.merge("auto de linha", 1, Integer::sum);
+			}
+			for (PlantaDoMetro.Linha l : metro.linhas()) {
+				for (int s = l.de(); s <= l.ate(); s += 8) {
+					for (int lado : new int[] {-4, 0, 4}) {
+						int x = l.x(s, lado) & ~15;
+						int z = l.z(s, lado) & ~15;
+						if (!chunks.add(((long) x << 32) ^ (z & 0xFFFFFFFFL))) {
+							continue;
+						}
+						for (int[] t : com.devilsden.ruinas.estrada.Metro4R.terceirosDoPlano(metro, com.devilsden.ruinas.estrada.PlanoDoMetro.doChunk(metro, x, z))) {
+							conta.merge("terceiro trilho " + t[3], 1, Integer::sum);
+						}
+					}
+				}
+			}
+		}
+		System.out.println("[4R transportes] " + conta);
+		for (String onde : List.of("sinal de mastro", "sinal caído", "sinal de pé, jeito 0", "sinal de pé, jeito 1", "sinal de pé, jeito 2", "miúdo do pátio 0",
+				"miúdo do pátio 1", "miúdo do pátio 2", "miúdo do pátio 3", "miúdo do pátio 4", "miúdo do pátio 5", "terceiro trilho 0", "terceiro trilho 1",
+				"terceiro trilho 2", "terceiro trilho 3", "auto de linha")) {
+			assertTrue(conta.getOrDefault(onde, 0) >= 1, "nenhum: " + onde);
+		}
+	}
+
+	@Test
+	void oLixaoDaVila() {
+		Rodovias r = mundo();
+		Map<String, Integer> conta = new TreeMap<>();
+		int vilas = 0;
+		for (Povoado c : cidades) {
+			if (c.tipo() != Povoados.Tipo.VILA) {
+				continue;
+			}
+			vilas++;
+			com.devilsden.ruinas.estrada.Lixao4R.Lixao l = com.devilsden.ruinas.estrada.Lixao4R.lixao(r, c);
+			if (l == null) {
+				continue;
+			}
+			conta.merge("lixão", 1, Integer::sum);
+			conta.merge(l.grande() ? "grande" : "pequeno", 1, Integer::sum);
+			if (l.queimado()) {
+				conta.merge("queimado", 1, Integer::sum);
+			}
+			Map<String, Integer> m = com.devilsden.ruinas.estrada.Lixao4R.contar(l);
+			assertTrue(m.getOrDefault("coluna", 0) > 200, "a mancha pequena demais: " + m);
+			for (Map.Entry<String, Integer> e : m.entrySet()) {
+				conta.merge("célula " + e.getKey(), e.getValue(), Integer::sum);
+			}
+			assertTrue(l.dentro(l.carcacaX(), l.carcacaZ()), "a carcaça fora da mancha");
+			assertNull(RegraDa4R.naRegraDeAntes(() -> com.devilsden.ruinas.estrada.Lixao4R.lixao(mundo, c)), "o lixão na regra de antes");
+		}
+		System.out.println("[4R lixão] " + vilas + " vilas: " + conta);
+		for (String onde : List.of("lixão", "grande", "pequeno", "queimado", "célula queimado", "célula fardo", "célula monte 3")) {
+			assertTrue(conta.getOrDefault(onde, 0) >= 1, "nenhum: " + onde);
+		}
+		assertTrue(conta.getOrDefault("lixão", 0) <= 0.15 * vilas, "o lixão comum demais");
+	}
+
+	@Test
 	void oPresoNoFio() {
 		Rodovias r = mundo();
 		Map<String, Integer> conta = new TreeMap<>();

@@ -2,6 +2,7 @@ package com.devilsden.ruinas.industria;
 
 import java.util.List;
 
+import com.devilsden.ruinas.BlocosDa4R;
 import com.devilsden.ruinas.BlocosDaLogistica;
 import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
@@ -330,6 +331,29 @@ public final class ObrasDaIndustria {
 			case PENEIRA_2 -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PENEIRA_VIBRATORIA, c.rumo(dir), extra, 2);
 			case PNEU_GIGANTE -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PNEU_GIGANTE, c.rumo(dir), extra, 0);
 			case PNEU_GIGANTE_2 -> comVariante(com.devilsden.ruinas.BlocosDaMineradora.PNEU_GIGANTE, c.rumo(dir), extra, 2);
+			// a frente 4R (a decoração parte 3, a onda 4, 10/11/2026): os blocos do BlocosDa4R; o extra (4 bits) de cada um
+			case OBSTACULO -> virado(BlocosDa4R.OBSTACULO_DE_TREINO, c.rumo(dir)).setValue(BlocosDa4R.FORMA_8, extra & 7);
+			case MACA -> virado(BlocosDa4R.MACA_DE_LONA, c.rumo(dir)).setValue(BlocosDa4R.FORMA_5, Math.min(4, extra & 7));
+			case CADEIRA_DE_CAMPANHA -> virado(BlocosDa4R.CADEIRA_DE_CAMPANHA, c.rumo(dir)).setValue(BlocosDa4R.FORMA_5, Math.min(4, extra & 7))
+					.setValue(BlocosDa4R.COR_2, extra >> 3 & 1);
+			case EXTINTOR -> virado(BlocosDa4R.EXTINTOR_SOBRE_RODAS, c.rumo(dir)).setValue(BlocosDa4R.FORMA_4, extra & 3)
+					.setValue(BlocosDa4R.DESBOTADA, (extra & 4) != 0);
+			case TOMBADOR -> virado(BlocosDa4R.TOMBADOR, c.rumo(dir)).setValue(BlocosDa4R.FORMA_8, extra & 7)
+					.setValue(BlocosDa4R.ALTURA_16, (extra & 7) == BlocosDa4R.TOMBADOR_TORTO ? ((extra & 8) != 0 ? 12 : 8) : 0);
+			case TOMBADOR_INCLINADO -> virado(BlocosDa4R.TOMBADOR, c.rumo(dir)).setValue(BlocosDa4R.FORMA_8, BlocosDa4R.TOMBADOR_INCLINADO)
+					.setValue(BlocosDa4R.ALTURA_16, extra & 15);
+			case VALVULA -> virado(BlocosDa4R.VALVULA_DE_VOLANTE, c.rumo(dir)).setValue(BlocosDa4R.FORMA_5, Math.min(4, extra & 7))
+					.setValue(BlocosDa4R.CROSTA, (extra & 8) != 0).setValue(BlocosDa4R.COR_3, Math.floorMod(c.x0() * 31 + c.z0() * 17, 3));
+			case CACAMBA, CACAMBA_GASTA, CACAMBA_SEM_DENTES -> virado(BlocosDa4R.CACAMBA_DE_ESCAVADEIRA, c.rumo(dir))
+					.setValue(BlocosDa4R.PARTE_4, extra & 3).setValue(BlocosDa4R.FORMA_3, Math.min(2, extra >> 2 & 3))
+					.setValue(BlocosDa4R.DENTES_3, m == Material.CACAMBA ? BlocosDa4R.DENTES_TODOS : m == Material.CACAMBA_GASTA ? BlocosDa4R.DENTES_ALGUNS
+							: BlocosDa4R.SEM_DENTES);
+			case DENTES -> virado(BlocosDa4R.DENTES_SOLTOS, c.rumo(dir)).setValue(BlocosDa4R.FORMA_3, Math.min(2, extra & 3));
+			case FURO -> virado(BlocosDa4R.FURO_DA_MALHA, c.rumo(dir)).setValue(BlocosDa4R.FORMA_4, extra & 3);
+			case FARDO_PRENSADO -> virado(BlocosDa4R.FARDO_DE_RECICLAVEL, c.rumo(dir)).setValue(BlocosDa4R.MATERIA_5, Math.min(4, extra & 7))
+					.setValue(BlocosDa4R.ESTADO_4, (extra & 8) != 0 ? BlocosDa4R.FARDO_TOMBADO : BlocosDa4R.FARDO_INTEIRO);
+			case FARDO_ESTRAGADO -> virado(BlocosDa4R.FARDO_DE_RECICLAVEL, c.rumo(dir)).setValue(BlocosDa4R.MATERIA_5, Math.min(4, extra & 7))
+					.setValue(BlocosDa4R.ESTADO_4, (extra & 8) != 0 ? BlocosDa4R.FARDO_QUEIMADO : BlocosDa4R.FARDO_DESMANCHADO);
 		};
 	}
 

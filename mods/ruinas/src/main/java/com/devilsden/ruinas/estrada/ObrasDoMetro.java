@@ -63,6 +63,8 @@ public final class ObrasDoMetro {
 				coluna(level, pos, c);
 				fez = true;
 			}
+			// a via do metrô da 4R (10/11/2026): o terceiro trilho e o sinal do túnel, pelo mesmo plano (nada na regra de antes)
+			fez |= Metro4R.depoisDoPlano(level, pos, metro, plano, x0, z0);
 		}
 		return fez;
 	}
