@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/esteira_rolante_plana_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_saia_gasto",
+    "d34_saia": "devilsden_decoracao:block/d34_saia_gasto",
+    "d34_piso_da_passarela": "devilsden_decoracao:block/d34_piso_da_passarela_gasto",
+    "d34_vidro_claro": "devilsden_decoracao:block/d34_vidro_claro_gasto",
+    "d34_corrimao": "devilsden_decoracao:block/d34_corrimao_gasto",
+    "d34_mala_preta": "devilsden_decoracao:block/d34_mala_preta_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

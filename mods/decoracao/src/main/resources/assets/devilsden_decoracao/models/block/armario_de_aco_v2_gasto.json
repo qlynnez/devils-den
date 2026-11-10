@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_aco_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_aco_oliva_gasto",
+    "d34_aco_oliva": "devilsden_decoracao:block/d34_aco_oliva_gasto",
+    "d34_armario_dentro": "devilsden_decoracao:block/d34_armario_dentro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d34_farda": "devilsden_decoracao:block/d34_farda_gasto"
+  }
+}

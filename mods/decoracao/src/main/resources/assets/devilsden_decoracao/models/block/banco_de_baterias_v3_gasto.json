@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/banco_de_baterias_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_rack_gasto",
+    "d34_rack": "devilsden_decoracao:block/d34_rack_gasto",
+    "d34_bateria_lado": "devilsden_decoracao:block/d34_bateria_lado_gasto",
+    "d34_bateria": "devilsden_decoracao:block/d34_bateria_gasto",
+    "d34_bateria_topo": "devilsden_decoracao:block/d34_bateria_topo_gasto"
+  }
+}

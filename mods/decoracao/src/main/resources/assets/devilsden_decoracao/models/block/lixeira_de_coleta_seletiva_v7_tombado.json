@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        5.800000000000001,
+        2
+      ],
+      "to": [
+        12.5,
+        6.800000000000001,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            9.2,
+            12.5,
+            10.2
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            9.2,
+            12.5,
+            10.2
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            2,
+            9.2,
+            12.5,
+            10.2
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            2,
+            9.2,
+            12.5,
+            10.2
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            2,
+            12.5,
+            12.5
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            2,
+            12.5,
+            12.5
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0.3000000000000007,
+        3
+      ],
+      "to": [
+        12,
+        5.800000000000001,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10.2,
+            12,
+            15.7
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            4,
+            10.2,
+            12,
+            15.7
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            3,
+            10.2,
+            12,
+            15.7
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            3,
+            10.2,
+            12,
+            15.7
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.0,
+        4.5
+      ],
+      "to": [
+        11,
+        0.3000000000000007,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15.7,
+            11,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            5,
+            15.7,
+            11,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.7,
+            10,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.7,
+            10,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            5,
+            4.5,
+            11,
+            10
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            5,
+            4.5,
+            11,
+            10
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0.0,
+        3.4000000000000004
+      ],
+      "to": [
+        10.5,
+        0.3000000000000007,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            15.7,
+            10.5,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            15.7,
+            10.5,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "east": {
+          "uv": [
+            3.4,
+            15.7,
+            4,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            15.7,
+            4,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            3.4,
+            10.5,
+            4
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            3.4,
+            10.5,
+            4
+          ],
+          "texture": "#ferro_escuro"
+        }
+      }
+    },
+    {
+      "from": [
+        3.8,
+        0.10000000000000142,
+        2.4000000000000004
+      ],
+      "to": [
+        12.2,
+        5.800000000000001,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            15.9
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            15.9
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            10.2,
+            3,
+            15.9
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            10.2,
+            3,
+            15.9
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            3.8,
+            2.4,
+            12.2,
+            3
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            3.8,
+            2.4,
+            12.2,
+            3
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/caixa_de_papelao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/papelao_gasto",
+    "papelao": "devilsden_decoracao:block/papelao_gasto",
+    "d34_fita": "devilsden_decoracao:block/d34_fita_gasto",
+    "d34_etiqueta": "devilsden_decoracao:block/d34_etiqueta_gasto"
+  }
+}

@@ -252,13 +252,14 @@ public enum Mobilia {
 			case CARRINHO_DE_MAO -> variante == 4 ? 16 : variante == 5 ? 12 : this.altura;
 			// a 4A (06/11/2026): os tombados compridos no chão (a plataforma, a máquina de embalar, a torre, o expositor, o macaco), o caldeirão
 			// basculado até o fim, o banco do vestiário com o cabideiro e o quebrado, a lixeira de inox caída
-			case PLATAFORMA_DE_MANUTENCAO -> variante == 4 ? 8 : this.altura;
-			case MAQUINA_DE_EMBALAR_MALAS -> variante == 4 ? 6 : this.altura;
-			case TORRE_DE_PERFUMES -> variante == 5 ? 8 : this.altura;
-			case EXPOSITOR_DE_REVISTAS -> variante == 5 ? 5 : this.altura;
-			case MACACO_DE_AVIAO -> variante == 3 ? 8 : variante == 4 ? 5 : this.altura;
+			// (as alturas medidas no modelo do lab/decoracao3_4a.py, 10/11/2026: o tombado de frente pelo tombar do gerador)
+			case PLATAFORMA_DE_MANUTENCAO -> variante == 4 ? 15 : this.altura;
+			case MAQUINA_DE_EMBALAR_MALAS -> variante == 4 ? 4 : this.altura;
+			case TORRE_DE_PERFUMES -> variante == 5 ? 12 : this.altura;
+			case EXPOSITOR_DE_REVISTAS -> variante == 5 ? 8 : this.altura;
+			case MACACO_DE_AVIAO -> variante == 3 ? 13 : variante == 4 ? 9 : this.altura;
 			case BANCO_DE_VESTIARIO -> variante >= 2 && variante <= 5 ? 26 : variante == 6 ? 8 : this.altura;
-			case LIXEIRA_DE_COLETA_SELETIVA -> variante == 10 ? 4 : this.altura;
+			case LIXEIRA_DE_COLETA_SELETIVA -> variante == 10 ? 7 : this.altura;
 			default -> this.altura;
 		};
 	}
@@ -624,12 +625,12 @@ public enum Mobilia {
 	/**
 	 * As variantes da 4A (a 0 é o desenho do moveis do lab; a do armário de aço e a da caixa de papelão são as de hoje): o caldeirão 5 (0 de pé
 	 * com a tampa aberta; 1 basculado 22,5 graus; 2 sem a tampa; 3 sem o volante; 4 basculado até o fim, a tampa caída no chão), a plataforma 6
-	 * (0 a amarela; 1 a cinza; 2 a amarela sem o guarda-corpo de um lado; 3 a cinza com um degrau faltando; 4 a tombada de lado, deitada,
-	 * avançando na célula da frente; 5 a amarela gasta com um degrau faltando), o console 4 (0 inteiro com o capuz; 1 a tela trincada; 2 a
+	 * (0 a amarela; 1 a cinza; 2 a amarela sem o guarda-corpo de um lado; 3 a cinza com um degrau faltando; 4 a tombada de frente, deitada,
+	 * avançando na célula da frente; 5 a amarela desbotada com um degrau faltando), o console 4 (0 inteiro com o capuz; 1 a tela trincada; 2 a
 	 * tela arrancada, o buraco com os fios; 3 o de duas telas), a passarela rolante 6 (0 o meio; 1 a ponta com o pente; 2 o meio sem o vidro
 	 * de um lado, os cacos no piso; 3 o meio com o corrimão arrancado e enrolado; 4 a ponta sem o pente, o fosso; 5 o meio com a mala de bordo
 	 * esquecida), a máquina de embalar 5 (0 inteira; 1 o filme rasgado pendurado; 2 o rolo sumido; 3 a mala embrulhada no prato; 4 tombada, o
-	 * mastro deitado e o rolo solto), o guarda-volumes 12 (a cor × 3 + o estado: 0 a 2 fechado cinza, laranja e azul; 3 a 5 metade arrombada;
+	 * mastro deitado e o rolo solto), o guarda-volumes 12 (o estado × 3 + a cor: 0 a 2 fechado cinza, laranja e azul; 3 a 5 metade arrombada;
 	 * 6 a 8 todas arrombadas; 9 a 11 todas arrombadas com as portinhas no chão), a torre de perfumes 6 (0 cheia; 1 saqueada; 2 quebrada; 3 a de
 	 * parede cheia; 4 a de parede saqueada; 5 tombada com os frascos espalhados), o expositor 6 (0 cheio; 1 revirado; 2 vazio; 3 o de ilha; 4
 	 * o de ilha revirado; 5 tombado de frente com as revistas em leque), a cabine 5 (0 inteira; 1 o vidro estilhaçado; 2 a portinhola
@@ -645,9 +646,10 @@ public enum Mobilia {
 	 * espelhados), a lixeira 11 (0 a seletiva de 4 cores; 1 com um cesto virado; 2 com um faltando; 3 a de aro com o saco; 4 o saco rasgado
 	 * com o lixo no pé; 5 sem o saco; 6 o poste torto; 7 a de inox na parede; 8 a portinhola aberta; 9 amassada; 10 caída no chão); e as de
 	 * hoje: o armário de aço 4 (0 o azul de hoje; 1 o oliva do soldado fechado, com o porta-cadeado; 2 o oliva aberto e revirado, a farda no
-	 * pé; 3 o oliva arrombado, a porta no chão), a caixa de papelão 6 (0 a de hoje; 1 amarrada com a corda azul; 2 com o barbante; 3 a fita
-	 * em cruz e a etiqueta lisa; 4 embrulhada no filme verde; 5 a amarrada rasgada, a aba aberta), o armário de bombeiro 5 (0 o vermelho de
-	 * hoje; 1 e 2 o do vestiário da fábrica, cinza e bege, fechados; 3 e 4 os mesmos abertos e vazios, as portas escancaradas).
+	 * pé; 3 o oliva arrombado, uma porta arrancada e a outra torta), a caixa de papelão 6 (0 a de hoje; 1 amarrada com a corda azul; 2 com
+	 * o barbante; 3 a fita em cruz e a etiqueta lisa; 4 embrulhada no filme verde; 5 a amarrada rasgada, a aba aberta), o armário de
+	 * bombeiro 5 (0 o vermelho de hoje; 1 e 2 o do vestiário da fábrica, cinza e bege, fechados; 3 e 4 os mesmos abertos e vazios, as
+	 * portas escancaradas).
 	 */
 	private static final Map<Mobilia, Integer> VARIANTES_4A = Map.ofEntries(Map.entry(CALDEIRAO_BASCULANTE, 5),
 			Map.entry(PLATAFORMA_DE_MANUTENCAO, 6), Map.entry(CONSOLE_DE_RADAR, 4), Map.entry(ESTEIRA_ROLANTE_PLANA, 6),

@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/mochila_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_mochila_preta_gasto",
+    "d34_mochila_preta": "devilsden_decoracao:block/d34_mochila_preta_gasto",
+    "d34_mochila_dentro": "devilsden_decoracao:block/d34_mochila_dentro_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}
