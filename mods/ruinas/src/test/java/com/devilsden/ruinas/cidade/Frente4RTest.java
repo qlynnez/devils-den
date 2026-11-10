@@ -70,7 +70,17 @@ class Frente4RTest {
 	/** Os prédios do mundo de amostra com a planta deles (as cidades e os presídios das metrópoles). */
 	static List<Object[]> predios(Rodovias r) {
 		List<Object[]> l = new ArrayList<>();
+		Set<Long> trechos = new HashSet<>();
 		for (Povoado c : cidades) {
+			// os postos de gasolina e as borracharias ficam na planta da rodovia
+			for (Povoados.Trecho t : r.rodoviasDaCidade(c)) {
+				if (!t.rua() && !t.ferrovia() && trechos.add(t.semente())) {
+					PlantaDaRodovia pr = r.plantaDaRodovia(t);
+					for (Predio p : pr.predios()) {
+						l.add(new Object[] {p, pr, c});
+					}
+				}
+			}
 			Planta pl = planta(r, c);
 			for (Predio p : pl.predios()) {
 				l.add(new Object[] {p, pl, c});
@@ -284,6 +294,7 @@ class Frente4RTest {
 					assertTrue(g == 0 || g == 2, "a gaiola sem as duas partes");
 					if (g > 0) {
 						conta.merge("gaiola " + t + " estado " + estado(v, Peca.GAIOLA_DE_BOTIJOES), 1, Integer::sum);
+						conta.merge("gaiola " + t, 1, Integer::sum);
 					}
 				}
 				case DELEGACIA, PRESIDIO -> {
@@ -295,6 +306,10 @@ class Frente4RTest {
 					}
 					if (t == Predio.Tipo.PRESIDIO && contar(v, Peca.TABELA_DE_BASQUETE, BlocosDa4R.TABELA_TABELA) > 0) {
 						conta.merge("tabela no presídio", 1, Integer::sum);
+					}
+					if (t == Predio.Tipo.PRESIDIO) {
+						// a conta da muralha (o lugar da teresa) acha a coluna de fora em todo presídio murado
+						conta.merge("presídio com lugar da teresa", Obras4R.lugaresDaTeresaNoPresidio(v).isEmpty() ? 0 : 1, Integer::sum);
 					}
 				}
 				case BOMBEIROS -> {
@@ -314,8 +329,12 @@ class Frente4RTest {
 				}
 				case ESCOLA -> {
 					conta.merge("tabela na escola", contar(v, Peca.TABELA_DE_BASQUETE, BlocosDa4R.TABELA_TABELA) > 0 ? 1 : 0, Integer::sum);
-					conta.merge("tabela caída", contar(v, Peca.TABELA_DE_BASQUETE, -1) > 0 && contar(v, Peca.TABELA_DE_BASQUETE, BlocosDa4R.TABELA_TABELA) == 0
-							? 1 : 0, Integer::sum);
+					for (int[] cel : Obras4R.celulas(v, Peca.TABELA_DE_BASQUETE)) {
+						Volume.Marca m = v.marcaEm(cel[0], cel[1], cel[2], Volume.MARCA_4R);
+						if (m != null && (m.valor() & 0xFF) == BlocosDa4R.TABELA_TABELA) {
+							conta.merge("tabela estado " + (m.valor() >>> 8 & 0xFF), 1, Integer::sum);
+						}
+					}
 				}
 				case PRACA, PARQUE -> {
 					Obras4R.Retangulo4R cab = Obras4R.cabine(p, v);
@@ -336,8 +355,52 @@ class Frente4RTest {
 				+ e.getValue()[1]).toList());
 		System.out.println("[4R] as obras: " + conta);
 		for (String k : new String[] {"porta-objetos", "torre com mangueira", "torre com corda", "torre com escada", "heliponto com biruta",
-				"heliponto com luzes", "heliponto com tela", "tabela na escola", "cabine PRACA", "cabine PARQUE", "pista de skate"}) {
+				"heliponto com luzes", "heliponto com tela", "tabela na escola", "cabine PRACA", "cabine PARQUE", "pista de skate",
+				"gaiola POSTO", "gaiola MERCADO", "presídio com lugar da teresa", "tabela estado 1", "tabela estado 2", "tabela estado 3", "tabela estado 4",
+				"teresa DELEGACIA"}) {
 			assertTrue(conta.getOrDefault(k, 0) > 0, "nenhum: " + k);
+		}
+	}
+
+	/**
+	 * O que DEFINE cada jeito da teresa (a cena raríssima: no mundo de amostra, 2 delegacias): numa coluna de 8 colada na parede, a de até o chão
+	 * desce até o y 1 (o pano encosta no chão), a curta acaba no y 3 com a ponta (2 de ar embaixo), a partida acaba com a ponta rasgada e o
+	 * resto amontoado no pé; o alto amarrado sempre em cima, o rumo para longe da parede.
+	 */
+	@Test
+	void aTeresaEmCadaJeito() {
+		Predio p = new Predio(Predio.Tipo.DELEGACIA, 0, 0, 2, 2, 1, 0, Predio.Estilo.REBOCO, Predio.Frente.NORTE, 0.5, 4242L);
+		for (int jeito = 0; jeito < 3; jeito++) {
+			Volume v = new Volume(3, 10, 3);
+			for (int x = 0; x < 3; x++) {
+				for (int z = 0; z < 3; z++) {
+					v.por(x, 0, z, Peca.BASE);
+				}
+			}
+			for (int y = 1; y <= 8; y++) {
+				v.por(1, y, 2, Peca.PAREDE);
+			}
+			Obras4R.teresaNaColuna(v, p, 1, 1, 8, 2, jeito, 0);
+			int[] forma = new int[10];
+			for (int y = 1; y <= 8; y++) {
+				Volume.Marca m = v.marcaEm(1, y, 1, Volume.MARCA_4R);
+				forma[y] = v.em(1, y, 1) == Peca.TERESA && m != null ? m.valor() & 0xFF : -1;
+				if (v.em(1, y, 1) == Peca.TERESA) {
+					assertEquals(0, v.rumo(1, y, 1), "a teresa virada para longe da parede (o norte)");
+				}
+			}
+			assertEquals(BlocosDa4R.TERESA_ALTO, forma[8], "o alto amarrado em cima");
+			switch (jeito) {
+				case 0 -> assertEquals(BlocosDa4R.TERESA_MEIO, forma[1], "até o chão: o pano no y 1");
+				case 1 -> {
+					assertEquals(BlocosDa4R.TERESA_PONTA, forma[3], "a curta: a ponta no y 3");
+					assertEquals(-1, forma[1], "a curta: o ar no pé");
+				}
+				default -> {
+					assertEquals(BlocosDa4R.TERESA_PARTIDA, forma[6], "a partida: a ponta rasgada");
+					assertEquals(BlocosDa4R.TERESA_MONTE, forma[1], "a partida: o resto amontoado no pé");
+				}
+			}
 		}
 	}
 
@@ -363,6 +426,12 @@ class Frente4RTest {
 			for (int i = 0; i < psAntes.size(); i++) {
 				Predio p = ps.get(i);
 				Predio q = psAntes.get(i);
+				if (p.tipo() == Predio.Tipo.POSTO_DE_SAUDE) {
+					// o muro ou a casa térrea que virou o posto (o mesmo lote)
+					assertTrue((q.tipo() == Predio.Tipo.MURO || q.tipo() == Predio.Tipo.CASA) && q.x0() == p.x0() && q.z1() == p.z1(), "o posto no lugar de " + q);
+					mudaram.merge("POSTO_DE_SAUDE (no lugar de " + q.tipo() + ")", 1, Integer::sum);
+					continue;
+				}
 				assertEquals(q, p, "um prédio de antes mudou na lista");
 				Volume vc = Arquiteto.projetar(p, planta(com, c).explosoes());
 				Volume vs = RegraDa4R.naRegraDeAntes(() -> Arquiteto.projetar(q, planta(sem, c).explosoes()));

@@ -56,7 +56,7 @@ public final class Obras4R {
 	public static final double TABELA_NA_ESCOLA = 0.45, TABELA_NO_PRESIDIO = 0.50, CABINE_NA_PRACA = 0.20, CABINE_NO_PARQUE = 0.35, SKATE = 0.30;
 
 	/** A chance da garagem na casa (⚑: o sorteio; o desenho recusa a casa estreita, rasa ou de fachada caída: o medido fica em ~20%). */
-	public static final double GARAGEM = 0.36;
+	public static final double GARAGEM = 0.62;
 
 	/** Os estados da garagem (a lista: fechada, meio aberta, sem a porta, virada depósito, desabada). */
 	public enum EstadoDaGaragem { FECHADA, MEIO_ABERTA, SEM_PORTA, DEPOSITO, DESABADA }
@@ -305,7 +305,7 @@ public final class Obras4R {
 					for (int k = 0; k < 2 && serve; k++) {
 						int cx = x + ox * k;
 						int cz = z + oz * k;
-						serve = !v.em(cx, 1, cz).solida() && !v.em(cx, 2, cz).solida() && chaoFirme(v.em(cx, 0, cz)) && v.em(cx, 0, cz) != Peca.CHAO
+						serve = !v.em(cx, 1, cz).solida() && !v.em(cx, 2, cz).solida() && chaoFirme(v.em(cx, 0, cz))
 								&& v.em(cx, 0, cz) != Peca.PISO && aCeuAberto(v, cx, cz) && parede(v.em(cx + DX[d], 1, cz + DZ[d]))
 								&& parede(v.em(cx + DX[d], 2, cz + DZ[d])) && v.dentro(cx + DX[f], 1, cz + DZ[f]) && !v.em(cx + DX[f], 1, cz + DZ[f]).solida();
 					}
@@ -342,7 +342,7 @@ public final class Obras4R {
 		for (int dz = -r; dz <= r; dz++) {
 			for (int dx = -r; dx <= r; dx++) {
 				Peca e = v.em(x + dx, 1, z + dz);
-				if (e == Peca.BOMBA_BAIXO || e == Peca.PORTAO || e == Peca.PORTAO_AMASSADO) {
+				if (e == Peca.BOMBA_BAIXO || Math.abs(dx) + Math.abs(dz) <= 1 && (e == Peca.PORTAO || e == Peca.PORTAO_AMASSADO)) {
 					return false;
 				}
 			}
@@ -361,7 +361,7 @@ public final class Obras4R {
 	 * A teresa numa coluna de ar colada numa parede (a parede no rumo 'parede' da coluna): do y 'alto' até o chão, pelo jeito (0 até o chão, 1
 	 * curta, 2 partida com o monte no pé); a cor de cada pedaço alterna (o lençol, o cobertor, o colchão).
 	 */
-	private static void teresaNaColuna(Volume v, Predio p, int x, int z, int alto, int parede, int jeito, int coluna) {
+	static void teresaNaColuna(Volume v, Predio p, int x, int z, int alto, int parede, int jeito, int coluna) {
 		int f = (parede + 2) & 3;
 		int fim = jeito == 1 ? 3 : jeito == 2 ? Math.max(2, alto - 2) : 1;
 		for (int y = alto; y >= fim; y--) {
@@ -443,6 +443,20 @@ public final class Obras4R {
 		if (dado(p.semente(), 0, C_TERESA) >= TERESA_NO_PRESIDIO) {
 			return;
 		}
+		List<int[]> lugares = lugaresDaTeresaNoPresidio(v);
+		if (lugares.isEmpty()) {
+			return;
+		}
+		int[] l = lugares.get((int) (dado(p.semente(), 2, C_TERESA) * lugares.size()));
+		int jeito = jeitoDaTeresa(p.semente());
+		teresaNaColuna(v, p, l[0], l[1], l[2], l[3], jeito == 3 ? 0 : jeito, 0);
+		if (dado(p.semente(), 3, C_TERESA) < 0.35) {
+			por4R(v, l[4], l[5], l[6], Peca.TERESA, l[3], codigo(BlocosDa4R.TERESA_COLCHAO, 0, 2, 0));
+		}
+	}
+
+	/** Os lugares da teresa na muralha do presídio (a coluna de fora livre até o chão, colada na muralha com a concertina em cima). */
+	static List<int[]> lugaresDaTeresaNoPresidio(Volume v) {
 		List<int[]> lugares = new ArrayList<>();
 		int mx = v.largura / 2;
 		int mz = v.profundidade / 2;
@@ -464,15 +478,7 @@ public final class Obras4R {
 				}
 			}
 		}
-		if (lugares.isEmpty()) {
-			return;
-		}
-		int[] l = lugares.get((int) (dado(p.semente(), 2, C_TERESA) * lugares.size()));
-		int jeito = jeitoDaTeresa(p.semente());
-		teresaNaColuna(v, p, l[0], l[1], l[2], l[3], jeito == 3 ? 0 : jeito, 0);
-		if (dado(p.semente(), 3, C_TERESA) < 0.35) {
-			por4R(v, l[4], l[5], l[6], Peca.TERESA, l[3], codigo(BlocosDa4R.TERESA_COLCHAO, 0, 2, 0));
-		}
+		return lugares;
 	}
 
 	// ============================================================================================ a torre de treino dos bombeiros
@@ -483,20 +489,22 @@ public final class Obras4R {
 	 * telhado. A ficha: 70% das torres com uma das duas (as mangueiras 50%, a corda 35%).
 	 */
 	static void torreDeTreino(Volume v, Predio p) {
+		// o poço: a célula de ar no nível do telhado (y 8 ou mais) com o chão firme embaixo e as paredes nos quatro lados, com 3 ou mais de ar
+		// em cima; o teto é a primeira peça sólida acima (ou nenhum: o alto da torre caiu no estrago, e as mangueiras ficam amontoadas no pé)
 		int[] poco = null;
 		for (int z = 1; z < v.profundidade - 1 && poco == null; z++) {
 			for (int x = 1; x < v.largura - 1 && poco == null; x++) {
-				for (int teto = v.altura - 1; teto > 8 && poco == null; teto--) {
-					if (v.em(x, teto, z) != Peca.TELHADO || v.em(x, teto - 1, z).solida()) {
+				for (int fundo = 8; fundo < v.altura - 4 && poco == null; fundo++) {
+					if (v.em(x, fundo, z).solida() || !v.em(x, fundo - 1, z).solida() || !parede(v.em(x + 1, fundo, z)) || !parede(v.em(x - 1, fundo, z))
+							|| !parede(v.em(x, fundo, z + 1)) || !parede(v.em(x, fundo, z - 1))) {
 						continue;
 					}
-					int fundo = teto - 1;
-					while (fundo - 1 > 0 && !v.em(x, fundo - 1, z).solida()) {
-						fundo--;
+					int teto = fundo;
+					while (teto < v.altura && !v.em(x, teto, z).solida()) {
+						teto++;
 					}
-					if (teto - fundo >= 4 && parede(v.em(x + 1, fundo, z)) && parede(v.em(x - 1, fundo, z)) && parede(v.em(x, fundo, z + 1))
-							&& parede(v.em(x, fundo, z - 1)) && v.em(x, fundo - 1, z).solida()) {
-						poco = new int[] {x, z, fundo, teto};
+					if (teto - fundo >= 4 && parede(v.em(x, fundo + 2, z + 1)) && parede(v.em(x, fundo + 2, z - 1))) {
+						poco = new int[] {x, z, fundo, teto < v.altura ? teto : -1, Math.min(teto, v.altura)};
 					}
 				}
 			}
@@ -507,10 +515,10 @@ public final class Obras4R {
 		int px = poco[0];
 		int pz = poco[1];
 		int fundo = poco[2];
-		int teto = poco[3];
+		int teto = poco[4];
 		if (dado(p.semente(), 0, C_MANGUEIRA) < MANGUEIRAS) {
 			int quantas = 1 + (int) (dado(p.semente(), 1, C_MANGUEIRA) * 3);
-			if (dado(p.semente(), 2, C_MANGUEIRA) < 0.25) {
+			if (poco[3] < 0 || dado(p.semente(), 2, C_MANGUEIRA) < 0.25) {
 				por4R(v, px, fundo, pz, Peca.MANGUEIRA_DA_TORRE, 0, codigo(BlocosDa4R.MANGUEIRA_CAIDA, 0, quantas, 0));
 			} else {
 				for (int y = teto - 1; y >= fundo + 1; y--) {

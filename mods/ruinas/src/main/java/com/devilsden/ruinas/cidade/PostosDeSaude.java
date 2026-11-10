@@ -70,42 +70,78 @@ public final class PostosDeSaude {
 	// ============================================================================================ onde (a planta)
 	/** O lote vazio cabe um posto (de frente 11 ou mais e de fundo 10 ou mais)? */
 	static boolean cabe(LoteVazio l) {
-		return l.largura() >= 11 && l.fundo() >= 10;
+		return l.largura() >= 10 && l.fundo() >= 10;
 	}
 
 	/**
-	 * O posto na VILA sem hospital (a PlantaDaVila o chama depois de todos os lotes, do comércio e do coreto): em 70% delas, o maior lote vazio
-	 * da cruz das ruas principais (até 0,7 do raio) que cabe; ou dois lotes vazios vizinhos (do mesmo lado da mesma rua, a 1 ou 2 um do outro)
-	 * juntos. Devolve o prédio (no fim da lista dos prédios), ou null.
+	 * O posto na VILA sem hospital (a PlantaDaVila o chama depois de todos os lotes, do comércio e do coreto), em 70% delas, no primeiro que
+	 * couber (de frente 11 ou mais e de fundo 10 ou mais): o maior lote vazio da cruz das ruas principais (até 0,7 do raio; dois vizinhos do
+	 * mesmo lado da mesma rua viram um lote só); o maior lote vazio da vila (até 0,85); o muro da casa derrubada da cruz (o lote que só tinha o
+	 * muro e o entulho); a casa térrea da cruz. O vazio vira um prédio no fim da lista; o muro e a casa trocam de tipo no lugar (o resto da
+	 * lista fica o de antes: só o lote que vira posto muda).
 	 */
-	static Predio naVila(Povoado vila, List<Predio> predios, List<LoteVazio> vazios) {
+	static void naVila(Povoado vila, List<Predio> predios, List<LoteVazio> vazios) {
 		if (!RegraDa4R.ativa()) {
-			return null;
+			return;
 		}
 		for (Predio p : predios) {
 			if (p.tipo() == Tipo.HOSPITAL) {
-				return null;
+				return;
 			}
 		}
 		if (dado(vila.semente(), 0, C_TEM) >= NA_VILA) {
-			return null;
+			return;
 		}
-		List<LoteVazio> candidatos = new ArrayList<>();
-		for (LoteVazio l : juntos(vazios)) {
-			if (l.principal() && l.distancia() <= 0.7 && cabe(l)) {
-				candidatos.add(l);
+		for (int passo = 0; passo < 2; passo++) {
+			List<LoteVazio> candidatos = new ArrayList<>();
+			for (LoteVazio l : juntos(vazios)) {
+				if ((passo == 1 || l.principal()) && l.distancia() <= (passo == 0 ? 0.7 : 0.85) && cabe(l)) {
+					candidatos.add(l);
+				}
+			}
+			if (!candidatos.isEmpty()) {
+				// o maior (a área), no empate o mais perto do centro
+				candidatos.sort((a, b) -> {
+					int c = Integer.compare(b.largura() * b.fundo(), a.largura() * a.fundo());
+					return c != 0 ? c : Double.compare(a.distancia(), b.distancia());
+				});
+				LoteVazio l = candidatos.get(Math.min(candidatos.size() - 1, (int) (dado(vila.semente(), 1, C_LOTE) * Math.min(2, candidatos.size()))));
+				predios.add(predio(l, vila.semente()));
+				return;
 			}
 		}
-		if (candidatos.isEmpty()) {
-			return null;
+		// sem lote vazio que caiba: o muro (a casa derrubada) e depois a casa térrea, perto da cruz (o meio do lote a até 20 da linha dela)
+		for (Tipo tipo : new Tipo[] {Tipo.MURO, Tipo.CASA}) {
+			int melhor = -1;
+			double perto = Double.MAX_VALUE;
+			for (int k = 0; k < predios.size(); k++) {
+				Predio q = predios.get(k);
+				if (q.tipo() != tipo || tipo == Tipo.CASA && q.andares() > 1) {
+					continue;
+				}
+				boolean deFrente = q.frente() == Frente.NORTE || q.frente() == Frente.SUL;
+				int largura = deFrente ? q.largura() : q.profundidade();
+				int fundo = deFrente ? q.profundidade() : q.largura();
+				double mx = (q.x0() + q.x1()) / 2.0;
+				double mz = (q.z0() + q.z1()) / 2.0;
+				double daCruz = Math.min(Math.abs(mx - vila.x()), Math.abs(mz - vila.z()));
+				double doMeio = Math.hypot(mx - vila.x(), mz - vila.z()) / vila.raio();
+				if (largura < 10 || fundo < 10 || daCruz > 20 || doMeio > 0.7) {
+					continue;
+				}
+				double ordem = doMeio + dado(q.semente(), 0, C_LOTE) * 0.2;
+				if (ordem < perto) {
+					perto = ordem;
+					melhor = k;
+				}
+			}
+			if (melhor >= 0) {
+				Predio q = predios.get(melhor);
+				LoteVazio l = new LoteVazio(q.x0(), q.z0(), q.x1(), q.z1(), q.piso(), q.frente(), q.semente(), true, 0);
+				predios.set(melhor, predio(l, vila.semente()));
+				return;
+			}
 		}
-		// o maior (a área), no empate o mais perto do centro
-		candidatos.sort((a, b) -> {
-			int c = Integer.compare(b.largura() * b.fundo(), a.largura() * a.fundo());
-			return c != 0 ? c : Double.compare(a.distancia(), b.distancia());
-		});
-		LoteVazio l = candidatos.get(Math.min(candidatos.size() - 1, (int) (dado(vila.semente(), 1, C_LOTE) * Math.min(2, candidatos.size()))));
-		return predio(l, vila.semente());
 	}
 
 	/** Os postos da METRÓPOLE: de 2 a 4, nos lotes vazios que cabem longe do centro (0,55 do raio para fora), espalhados (a 120 um do outro). */
@@ -185,14 +221,18 @@ public final class PostosDeSaude {
 		int iw = ix1 - ix0 + 1;
 		int id = iz1 - iz0 + 1;
 		int porta = (bx0 + bx1) / 2;
-		List<Cara> caras = new ArrayList<>(List.of(Cara.CONSULTORIO, Cara.SALA_DE_VACINA, Cara.SALA_DE_CURATIVO));
+		// o consultório sempre primeiro; as outras na ordem do sorteio do posto (o posto pequeno, de 2 ou 3 salas, fica com umas ou outras)
+		List<Cara> outras = new ArrayList<>(List.of(Cara.SALA_DE_VACINA, Cara.SALA_DE_CURATIVO, Cara.CONSULTORIO));
 		if (dado(semente, 0, C_ODONTO) < 0.70) {
-			caras.add(Cara.ODONTOLOGIA);
+			outras.add(Cara.ODONTOLOGIA);
 		}
 		if (dado(semente, 0, C_FARMACIA) < 0.60) {
-			caras.add(Cara.FARMACIA_BASICA);
+			outras.add(Cara.FARMACIA_BASICA);
 		}
+		outras.sort((a, b) -> Double.compare(dado(semente, a.ordinal(), C_SEMENTE), dado(semente, b.ordinal(), C_SEMENTE)));
+		List<Cara> caras = new ArrayList<>();
 		caras.add(Cara.CONSULTORIO);
+		caras.addAll(outras);
 		caras.add(Cara.CONSULTORIO);
 		List<Sala> salas = new ArrayList<>();
 		List<int[]> lugares = new ArrayList<>();

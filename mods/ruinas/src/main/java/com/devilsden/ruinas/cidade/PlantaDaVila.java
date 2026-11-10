@@ -230,10 +230,7 @@ public final class PlantaDaVila implements Planta {
 
 		// 4d. o posto de saúde (a 4R, 06/11/2026): na vila sem hospital, num lote vazio da cruz das ruas principais (no fim da lista dos
 		// prédios: os de antes ficam nos mesmos lugares); sem a 4R, o lote fica vazio
-		Predio posto = PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
-		if (posto != null) {
-			planta.predios.add(posto);
-		}
+		PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
 
 		// 5. as explosões
 		int quantas = 2 + raio / 40;
