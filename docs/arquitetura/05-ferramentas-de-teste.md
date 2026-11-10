@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 06/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_d
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g
 ---
 
 # Ferramentas de teste
@@ -699,6 +699,14 @@ e o mundo de onde a 1ª parou; 30 fotos), `d3-3d_c` (`teste_d3_3d_c`: a obra, a 
 (`teste_d3_3d_d`: as caras novas pelo que as define, a rede de dentro, o quintal, a obra e as bandeirinhas de perto; 12); as três últimas
 geradas pelo `roteiro_3d_bc.py` do scratchpad. A câmera do `ir` procura o rumo mais livre dos oito em volta quando a parede está perto (a 1ª
 rodada saía de cima, colada na parede); a padaria, o açougue e o material de construção miram o forno, o balcão refrigerado e as pilhas.
+As rodadas DE PERTO (06/11/2026, a revisão do integrador depois do merge `105118e9`, como a `d3-3i_j` da 3I; o código de `607532cd`; o
+`roteiro_3d_ef.py` do scratchpad; as fotos `d3d_e_*`): o `ir COISA K VISTA 3 0` (a 3 da coisa, os pés 0,4 acima dela) e um passo à frente
+na linha do olhar (`tp @s ^ ^ ^0.6` a `^1.0`). `d3-3d_e` (`teste_d3_3d_e`: as fracas e as sem foto da metrópole; 19), `d3-3d_f`
+(`teste_d3_3d_f`: as longes, a cadeira na calçada e o carrinho na escola da vila, as bandeirinhas de lado e de frente; 5), `d3-3d_g`
+(`teste_d3_3d_g`: as que a coluna do esqueleto ou a parede ainda tapavam, por outros rumos, `lado`, `outro_lado`, `diagonal_tras` e `tras`,
+e um passo maior; 13) e `d3-3d_h` (`teste_d3_3d_h`: as bandeirinhas de baixo, olhando de 35 a 40 graus para cima; 3, só o céu: o alvo da
+busca é o cordão embolado no pé do alambrado, e de lá o olhar para cima não cruza o cordão). Dentro do esqueleto, a coluna tapa: o
+`outro_lado` e o `lado` caem no mesmo rumo (o mais livre dos oito), e o `diagonal_tras` às vezes encosta na coluna.
 
 **As buscas medidas** (o `Decoracao3DNasBuscasTest`, 06/11/2026, a semente 20261003 a partir de (-2720, -4573); as 35 coisas achadas): na
 metrópole das rodadas, a padaria a 220 blocos (o forno), o açougue a 232 (o balcão refrigerado), o material de construção a 168 (as
@@ -1455,6 +1463,83 @@ câmera não saiu do lugar), `d3-3c_c` (`teste_d3_3c_c`: a vitrine) e `d3-3c_d` 
 defensa; a busca da barricada a ~11 km levou ~4 min) e `d3-3c_e` (`teste_d3_3c_e`, no código final: o carro da defensa, a carroça
 descansando e a nivelada; a tombada não se achou a até 24.000 blocos: a da 2ª rodada deixou de ser tombada quando o lugar da carroça
 passou a se achar com ela de pé).
+
+### A frente 4C da decoração parte 3 (06/11/2026): o /dd veiculos4c, a vitrine e os roteiros d3-4c
+`/dd veiculos4c ir COISA INDICE VISTA DIST ALT`, `/dd veiculos4c perto COISA INDICE VISTA DIST ALT` (o "ir" só com as duas primeiras
+buscas, a câmera já perto do ponto), `/dd veiculos4c onde COISA` (a busca inteira a partir do jogador, só o registro no log: a câmera não
+sai do lugar) e `/dd veiculos4c contar RAIO` (`IrNosVeiculos4C`; a busca é o `Veiculos4C.achar`, a mesma conta que o mundo põe;
+[[09-os-carros]], "A decoração parte 3, a frente 4C"). As COISAS (`Veiculos4C.COISAS`): a viatura (`viatura_antena`, `_antena_torta`,
+`_antena_partida`, `_farol`, `_giroflex_torto`, `_giroflex_pendurado`, `_microfone`, `_colete`), as persianas (`persianas`, `_todas`,
+`_caidas`), a frota (`auto_resgate`, `_aberto`, `auto_tanque`, `picape_de_comando`, `auto_resgate_no_resgate`), o auto-escada (`auto_escada`,
+`_erguida`, `_janela`, `_torta`), as bases (`jipe_carregado`, `caminhao_carregado`, `blindado_carregado`, `helicoptero_amarrado`, `_resgate`,
+`_escorado`, `pa_do_rotor`, `tanque_militar`, `tanque_na_linha`, `shelter_comunicacoes`, `_ambulancia`, `_apeado`, `reboque`,
+`reboque_engatado`), o aeroporto (`carreta_de_conteiner`, `cci_no_quartel`, `cci_no_destroco`, `calcos`, `caixa_de_isopor`), a mina
+(`perfuratriz`, `_em_pe`, `_deitada`, `_torta`, `pipa`) e a calçada (`bicicleta_infantil`, `_tombada`, `_na_escola`). CADA BUSCA TEM O SEU
+LIMITE: as bases, as minas e os aeroportos 4.000, 12.000, 24.000, 32.000 e 48.000 (a conta de cada lugar guardada); as delegacias, os
+quartéis e o resgate na rodovia 1.500, 3.000, 6.000, 12.000, 24.000 e 48.000; a calçada 1.500, 3.000, 6.000, 12.000 e 24.000. ⚑ A busca
+da cidade vai CIDADE POR CIDADE (`Veiculos4C.plantasDasCidades`: o `Rodovias.plantasPerto` e as ruas do `trechosPerto` só veem as cidades
+das células em volta do MEIO do retângulo, ~6.000 blocos; com ele, a busca de 24.000 não achava viatura nenhuma).
+
+Medido no `Veiculos4CNasBuscasTest` (a semente 20261003, a partir da metrópole das rodadas, -2720, -4573; todas se acham, menos as
+raríssimas): a bicicleta infantil a 88 blocos (na frente da escola; a tombada a 3.373), o blindado carregado e o shelter ambulância a ~700
+(a base perto), o jipe carregado, os helicópteros, a pá do rotor, o shelter das comunicações e o reboque engatado a ~4.300 a 4.500, a picape
+de comando a 4.676, o pipa e a perfuratriz em pé a ~7.500, a viatura com a antena e o microfone a 8.242 (a com o farol e a antena torta a
+8.896; a antena partida a 18.756, o giroflex torto a 21.610, o pendurado a 17.439, o colete a 16.689), o auto-tanque a 9.863, as persianas a
+10.683 (todas e o que caiu a 11.922), o caminhão carregado a 10.506, a carreta de contêiner, os calços e a caixa de isopor a ~12.900, a
+perfuratriz deitada a 14.766, o auto-resgate a 16.285, o caminhão-tanque militar (e na linha de voo) a 16.620, o auto-resgate do resgate na
+rodovia a 19.371, o auto-escada a 21.361 (o torto a 30.862, o erguido a 46.374), o helicóptero escorado a 24.500, o CCI no quartel a 24.955
+e no destroço a 27.003, a perfuratriz torta a 28.299. As RARÍSSIMAS (o `RARISSIMAS` do teste): o auto-escada até a janela e o shelter
+apeado, nenhum a até 48.000 (o Frente4CTest acha 7 e 10 na amostra dos mundos 11 e 22); a foto deles é a da VITRINE. A busca mais cara do
+teste: o erguido, 45 s; a do resgate na rodovia, 61 s.
+
+⚑ NO JOGO, O PONTO NÃO É O DO TESTE no que depende do chão (o carro da frente da delegacia, os veículos da base: o relevo do teste não é o
+do jogo; a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). A passada do `onde` (os roteiros `d3-4c_d` e `_e`, a câmera
+parada na metrópole das rodadas) achou no JOGO: o shelter ambulância a 681 e o blindado carregado a 701 (os mesmos do teste), a bicicleta
+infantil a 1.775 (a da escola e a tombada a 3.517), a viatura com o microfone a 4.223 e com a antena a 4.474 (no teste, 8.242), a antena
+torta e o farol a 8.982, o auto-tanque a 9.863 (o mesmo), a picape de comando a 11.206 (no teste, 4.676; a busca levou 517 s), as
+persianas a 11.324, o jipe carregado a 13.858 (84 s; no teste, ~4.400) e o helicóptero amarrado a 25.712 (877 s; no teste, ~4.400). Do ponto
+do teste, o `perto` (as duas primeiras buscas) não achou o jipe, os helicópteros, a pá nem o reboque a até 12.000 blocos, nem a picape a
+3.000: as fotos foram aos pontos do jogo, e o que fica longe no jogo tem a foto da vitrine.
+
+A VITRINE DA 4C (`/dd veiculos4c vitrine` e `/dd veiculos4c vitrine ver K VISTA DIST ALT`; `VitrineDa4C`): 39 itens no ar, num chão de
+pedra de 25 × 25 (x de -2320 a cada 28 blocos, y 150, z -4633, 60 blocos ao sul da da 3C): do 0 ao 23, as três viaturas com os
+acessórios, o caminhão de bombeiro com uma, três e todas as persianas abertas, o auto-resgate aberto, o auto-tanque, a picape de comando, o
+auto-escada recolhido, erguido, até a janela e torto, o CCI com o canhão de lado e o nos aros, o caminhão-tanque militar, os dois shelters e
+o apeado, o reboque com a torre de luz em pé e com a cozinha, a perfuratriz torta e deitada e o pipa; do 24 ao 38 (06/11/2026, no fim: os
+de antes não andam), o helicóptero amarrado, o de resgate e o escorado de cauda partida, a pá do rotor inteira, partida e nos cavaletes, o
+jipe com a antena, com a pá e a picareta e o de ambulância, o caminhão militar com as mochilas, com a lona enrolada e com a carga caída pela
+guarda, a carreta de contêiner fechado, aberto e com o pallet, e no chão, ao lado da do aberto (o +z, o lado da câmera "diagonal"), as
+caixas de isopor e os calços nas 3 formas (`VitrineDa4C.miudos`, o `Miudos2C.estado`). As poses e as trocas são as da conta (os números da
+base 9 do `Bombeiros4C.poseDaEscada`, do `persianasAbertas`, do `NaMineradora4C` e do `Aeroporto4C.cciMecanismo`; os acessórios do
+`NaBase4C.trocado`).
+
+As rodadas da frente (06/11/2026, cada uma num mundo novo da semente 20261003; o executor fecha o jogo em 20 minutos):
+`d3-4c` (`teste_d3_4c`, das 02:53 às 03:15: a vitrine inteira e 2 fotos do mundo, a viatura com a antena e a torta; TEMPO ESGOTADO: a busca
+inteira a partir do ponto do teste levava 3 a 5 min quando a coisa não estava lá), `d3-4c_b` (`teste_d3_4c_b`, das 03:26 às 03:52, com o
+`perto`: a bicicleta na escola e a tombada, o blindado carregado e o shelter ambulância, o shelter das comunicações; 5 erradas, as que o
+ponto do teste não tem no jogo), `d3-4c_c` (`teste_d3_4c_c`, das 03:52 às 04:16: a perfuratriz em pé, o pipa, o auto-tanque; a picape
+errada; TEMPO ESGOTADO), `d3-4c_d` e `d3-4c_e` (`teste_d3_4c_d` e `_e`, das 04:16 às 05:23: as passadas do `onde`) e `d3-4c_f`
+(`teste_d3_4c_f`, das 05:24 às 05:39: a vitrine com os 39 itens, 20 fotos, e 4 do mundo nos pontos do jogo, o microfone, as persianas, a
+picape e o jipe; inválidas: a viatura 1 de perto, só o céu, o chunk ainda sem desenho depois do salto de ~1.000 blocos da câmera; as
+persianas de lado, a câmera dentro da parede do quartel; o jipe com a pá e a picareta do lado de lá; o caminhão com as mochilas, que a lona
+esconde de cima) e `d3-4c_g` (`teste_d3_4c_g`, das 05:42 às 05:55, as refeitas: o microfone na fresta da porta, com a câmera atrás e à
+esquerda pelo `tp` do jogo depois do "ver"; a viatura 1 de perto; o helicóptero escorado de lado, sem as vizinhas no ar ao fundo, que eram
+as dos chunks ainda sem desenho; no mundo, o helicóptero amarrado a 25,7 km e o jipe da base do outro lado, com o reboque engatado;
+inválidas: o jipe do outro lado na vitrine, a pá e a picareta ficam na esquerda e a da `_f`, de perto, já as mostrava; o caminhão com as
+mochilas por trás, a lona fechada as esconde e a foto delas é a da lona enrolada; as persianas pela frente e por trás, o caminhão fica na
+baia entre as paredes e a foto delas é a da vitrine). As fotos `d4c_*` em `run/screenshots/`; as inválidas em
+`run/screenshots/invalidas_4c/`.
+
+O que as rodadas ensinaram:
+- o ponto do teste serve para a cidade e a mina, não para o que depende do chão: a passada do `onde` primeiro, as fotos depois;
+- a busca longa roda na linha do servidor: com o TEMPO ESGOTADO no meio dela, o jogo só fecha quando ela acaba (o helicóptero amarrado:
+  877 s, o jogo aberto 10 min depois do "saindo do jogo"); o roteiro põe as buscas caras por último, e a rodada que passou do tempo se fecha
+  à mão (o processo do cliente);
+- o build inteiro na MESMA pasta de build durante a rodada divide a máquina (com o de outra frente, eram dois builds e o jogo): na passada
+  `_e`, o jogo levou 5,5 min para abrir e o mundo 7 min para nascer (na `_c`, 5 e 4,4), o servidor ficou 206 s atrás ("Can't keep up") e a
+  passada esgotou o tempo na 4ª busca;
+- a trava `vagas/cliente-modpack` é do `rodada_em.sh` enquanto ele roda (os roteiros seguintes da lista também): apagada à mão com a rodada
+  viva, o build que esperava entrou no meio dela. Antes de dar a trava por abandonada, conferir o processo.
 
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de

@@ -1,6 +1,6 @@
 ---
 title: O desenho de 12 pixels engana; confira na prévia se ele lê como o objeto
-atualizado: 07/10/2026
+atualizado: 06/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não se entende no jogo" · "a textura parece outra coisa"
@@ -30,6 +30,11 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
   furos passaram a cair longe do desenho. Sorteados no que sobrava, 3 dos 4 furos da placa de ônibus
   caíam no contorno, onde o pixel transparente vira um dente na silhueta: o furo e o anel passaram a
   ficar inteiros dentro da chapa, sem encostar um no outro.
+- **06/11/2026, a frente 3D (o mesmo vale para o modelo inteiro):** na 1ª rodada, o forno de lastro sem o visor lia como um gaveteiro
+  de inox; a churrasqueira de tambor, uma caixa; o balcão de vidro estourado e o carrinho de pipoca de vidro quebrado, um vidro fosco
+  inteiro (a textura do vidro quebrado da 2S é quase opaca: o estourado se lê pelo vidro que FALTA, os cacos presos no caixilho); os
+  blocos de concreto, duas latas (a UV cortada repartia os furos entre os blocos). O que define o objeto (o visor, a curva, o furo, a
+  falta) entra no modelo antes da foto.
 
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),

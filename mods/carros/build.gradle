@@ -31,6 +31,10 @@ loom {
 // ⛑ A integração da onda 1 da decoração parte 3 (18/10/2026): com as 5 frentes juntas (a mina, os hidrantes, a vocação da vila, as motos,
 // os patinetes), o executor de 1536 MB caiu sem memória nas 3 últimas das 42 classes (o TrensTest, o VagoesDoMetroTest e o VariacoesTest,
 // que sozinhas passam): o que as classes de antes deixam vivo somou. 2560 MB; quem segura memória entre as classes fica para investigar.
+// ⛑ A frente 4C da decoração parte 3 (06/11/2026): com os 12 tipos novos da 4C e os acessórios novos nos de antes (os desenhos que o
+// DesenhoDoModelo guarda até o fim da suíte) e as contas da 4C dentro do Estacionar, o executor de 2560 MB caiu sem memória de novo nas
+// mesmas 3 últimas classes (258 de ~280 testes; o OutOfMemoryError no Balanco das Ruínas). 3584 MB (um build inteiro por vez na máquina
+// desde 06/11/2026); quem segura memória entre as classes continua para investigar.
 test {
-	maxHeapSize = '2560m'
+	maxHeapSize = '3584m'
 }

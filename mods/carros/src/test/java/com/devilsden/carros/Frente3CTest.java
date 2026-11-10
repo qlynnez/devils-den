@@ -694,8 +694,10 @@ class Frente3CTest {
 			final int cx = (int) (k >> 32) * 16;
 			final int cz = (int) k * 16;
 			QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
-			List<Carro> antes = RegraDa3C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
-			List<Carro> hoje = Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros();
+			// ⛑ 06/11/2026 (a frente 4C): a prova da 3C na regra de antes da 4C (a frota dos bombeiros nas baias vazias, a perfuratriz e o
+			// pipa da mina e as trocas no lugar dela leem o que as frentes de antes puseram; a prova da 4C é o Frente4CTest)
+			List<Carro> antes = RegraDa4C.naRegraDeAntes(() -> RegraDa3C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros()));
+			List<Carro> hoje = RegraDa4C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
 			Map<Long, Carro> hojePorSemente = new HashMap<>();
 			List<Carro> deHoje = new ArrayList<>(hoje);
 			for (Carro c : hoje) {

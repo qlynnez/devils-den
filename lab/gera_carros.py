@@ -1285,6 +1285,139 @@ for _k in range(12):
     MATERIAIS_FIXOS[f"anuncio_rasgado_{_k}"] = (lambda kk: lambda det, reg, rng, face: _anuncio(det, reg, rng, kk, True))(_k)
 
 
+# --------------------------------------------------------------------- os materiais da frente 4C (a decoração parte 3, a onda 4, 05/11/2026)
+# A CHAMA DOS BOMBEIROS (a lista §3.2, `frota_dos_bombeiros`: "a chama do lab/veiculos/bombeiro.py vai para o gerador"): o desenho 8 x 8
+# esticado na face, das cores do letreiro dos bombeiros (o laranja, o amarelo, o miolo claro), transparente fora dele; o mesmo do bombeiro.py
+# de antes (a mesma conta, o mesmo sorteio: o bombeiro sai byte a byte igual), agora para a frota inteira (o auto-tanque, o auto-resgate, a
+# picape de comando, o auto-escada)
+CHAMA = (
+    "....#...",
+    "...##...",
+    "...###..",
+    "..####.#",
+    ".##oo###",
+    ".#oooo##",
+    ".#oYYo#.",
+    "..####..",
+)
+CORES_CHAMA = {"#": (216, 120, 46), "o": (232, 192, 74), "Y": (240, 224, 160)}
+
+
+def _chama(det, reg, rng, face):
+    """O material 'chama': o desenho 8 x 8 esticado na face (o pixel mais perto), transparente fora dele (só nas faces de lado)."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    if face not in ("l", "o") or h <= 0 or w <= 0:
+        return
+    for y in range(h):
+        linha = CHAMA[min(7, y * 8 // h)]
+        for x in range(w):
+            # na face do lado direito (+X, "l") o desenho sai espelhado, para a chama lamber para a frente nos dois
+            col = x * 8 // w if face == "o" else 7 - x * 8 // w
+            ch = linha[min(7, col)]
+            if ch in CORES_CHAMA:
+                cor = np.clip(np.array(CORES_CHAMA[ch], float) + (rng.random(3) - 0.5) * 12, 0, 255)
+                det[v0 + y, u0 + x, :3] = cor.astype(np.uint8)
+                det[v0 + y, u0 + x, 3] = 255
+
+
+def _chapa_conteiner(det, reg, rng, face):
+    """A CHAPA DO CONTÊINER DE PORÃO na carreta (a frente 4C): o alumínio claro que não tinge, com a junta das chapas a cada 6 px (a linha
+    escura) e os rebites claros ao lado dela."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, (176, 178, 176), 10, rng)
+    yy, xx = np.mgrid[0:h, 0:w]
+    junta = (xx % 6 == 5) if face in ("n", "s", "l", "o") else (yy % 6 == 5)
+    det[v0:v1, u0:u1, :3][junta] = (110, 112, 112)
+
+
+def _rolo_lona(det, reg, rng, face, cor=(184, 162, 122)):
+    """O ROLO DE MANGUEIRA de lona bege (as persianas abertas, EM 37): nas faces de lado do rolo (l e o: o eixo dele em x), as voltas da
+    mangueira em anéis (o bege com a linha escura de cada volta) e o miolo escuro; nas outras, a lona com as voltas de lado. 'cor': a da
+    mangueira (o "rolo_borracha", a preta do caminhão-tanque militar, MI 36)."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, cor, 12, rng)
+    yy, xx = np.mgrid[0:h, 0:w]
+    if face in ("l", "o"):
+        d = np.hypot(yy + 0.5 - h / 2, xx + 0.5 - w / 2)
+        r = min(w, h) / 2
+        fora = d > r + 0.2
+        det[v0:v1, u0:u1, 3][fora] = 0
+        volta = (np.floor(d * 1.6) % 2 == 1) & ~fora
+        det[v0:v1, u0:u1, :3][volta] = (det[v0:v1, u0:u1, :3][volta] * 0.72).astype(np.uint8)
+        miolo = d < max(0.8, r * 0.28)
+        det[v0:v1, u0:u1, :3][miolo] = (40, 36, 30)
+    else:
+        volta = (xx % 2 == 1) if face in ("c", "b") else (yy % 2 == 1)
+        det[v0:v1, u0:u1, :3][volta] = (det[v0:v1, u0:u1, :3][volta] * 0.8).astype(np.uint8)
+
+
+def _roletes(det, reg, rng, face):
+    """A MESA DE ROLETES (a carreta de contêiner, AE 34): os cilindros de aço claros a cada 2 px, o vão escuro entre eles."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, (150, 150, 146), 10, rng)
+    yy, xx = np.mgrid[0:h, 0:w]
+    vao = (yy % 2 == 1)
+    det[v0:v1, u0:u1, :3][vao] = (44, 44, 44)
+
+
+def _sanfona(det, reg, rng, face):
+    """A SANFONA do ônibus articulado (RU 19): o fole de borracha preta canelado em dobras de 1 px (a dobra clara e a funda)."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, (40, 40, 42), 6, rng)
+    yy, xx = np.mgrid[0:h, 0:w]
+    dobra = (xx % 2 == 0) if face in ("l", "o", "c", "b") else (yy % 2 == 0)
+    det[v0:v1, u0:u1, :3][dobra] = (62, 62, 64)
+
+
+def _refletiva(det, reg, rng, face):
+    """A FAIXA REFLETIVA (o CCI do aeroporto, o reboque de obra): as listras diagonais vermelhas e brancas desbotadas."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, (214, 210, 200), 8, rng)
+    yy, xx = np.mgrid[0:h, 0:w]
+    lista = ((xx + yy) // 3) % 2 == 0
+    det[v0:v1, u0:u1, :3][lista] = (170, 50, 40)
+
+
+def _seta(det, reg, rng, face, sentido):
+    """O PAINEL DE SETA do reboque de sinalização (MI 38, o fundido): o painel preto com as LENTES apagadas (o âmbar baço) desenhando a seta
+    para a esquerda (sentido -1) ou para a direita (1), uma lente a cada 2 px; nada aceso."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    _bloco(det, reg, (26, 26, 24), 6, rng)
+    if w < 6 or h < 4:
+        return
+    yy, xx = np.mgrid[0:h, 0:w]
+    lente = (xx % 2 == 0) & (yy % 2 == 0)
+    # a seta: a haste no meio (um terço da altura) e a ponta em triângulo no lado do sentido
+    xn = (xx + 0.5) / w if sentido > 0 else 1 - (xx + 0.5) / w
+    yn = np.abs((yy + 0.5) / h - 0.5)
+    haste = (xn > 0.12) & (xn < 0.62) & (yn < 0.14)
+    ponta = (xn >= 0.55) & (xn < 0.9) & (yn < (0.9 - xn) * 1.35)
+    alvo = lente & (haste | ponta)
+    det[v0:v1, u0:u1, :3][alvo] = (np.array((128, 96, 40)) + (rng.random((int(alvo.sum()), 3)) - 0.5) * 14).clip(0, 255).astype(np.uint8)
+
+
+MATERIAIS_FIXOS.update({
+    "seta_e": lambda det, reg, rng, face: _seta(det, reg, rng, face, -1),
+    "seta_d": lambda det, reg, rng, face: _seta(det, reg, rng, face, 1),
+    # a rede de carga do pallet de avião (a malha larga, vazada) e o alumínio do contêiner de porão com as juntas das chapas
+    "rede_larga": lambda det, reg, rng, face: _vazado(det, reg, rng, (28, 28, 28), 4, 4),
+    "chapa_conteiner": lambda det, reg, rng, face: _chapa_conteiner(det, reg, rng, face),
+    "chama": _chama,
+    "rolo_lona": _rolo_lona,
+    "rolo_borracha": lambda det, reg, rng, face: _rolo_lona(det, reg, rng, face, (58, 58, 56)),
+    "roletes": _roletes,
+    "sanfona": _sanfona,
+    "refletiva": _refletiva,
+})
+
+
 def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
     u0, v0, u1, v1 = reg
     if u1 <= u0 or v1 <= v0:

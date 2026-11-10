@@ -1,0 +1,121 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, parte c: num mundo NOVO (teste_d3_4c_c), a semente 20261003. a picape de comando, a mina, o auto-tanque, as persianas, o aeroporto. A câmera vai ao ponto que o
+# Veiculos4CNasBuscasTest achou (ou o que o jogo achou na 1ª rodada) e busca de lá só perto (/dd veiculos4c perto: as duas primeiras buscas);
+# o executor fecha o jogo em 20 minutos (a 1ª rodada esgotou o tempo em 2 fotos do mundo). As nuvens: o run/options.txt.
+mundo teste_d3_4c_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ no mundo
+# picape_de_comando: em (-6738, -2181), a 4676 blocos da metrópole das rodadas
+comando dd ir -6738 -2181 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto picape_de_comando 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto picape_de_comando 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_picape_de_comando
+# perfuratriz_em_pe: em (4685, -6091), a 7560 blocos da metrópole das rodadas
+comando dd ir 4685 -6091 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto perfuratriz_em_pe 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto perfuratriz_em_pe 0 diagonal 16 9
+sincronizar 3000
+esperar 120
+foto d4c_perfuratriz_em_pe
+# pipa: em (4661, -6029), a 7524 blocos da metrópole das rodadas
+comando dd ir 4661 -6029 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto pipa 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto pipa 0 diagonal 11 4
+sincronizar 3000
+esperar 120
+foto d4c_pipa
+# auto_tanque: em (-11345, -9355), a 9863 blocos da metrópole das rodadas
+comando dd ir -11345 -9355 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto auto_tanque 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto auto_tanque 0 diagonal 10 3
+sincronizar 3000
+esperar 120
+foto d4c_auto_tanque
+# caminhao_carregado: em (-8710, 4057), a 10506 blocos da metrópole das rodadas
+comando dd ir -8710 4057 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto caminhao_carregado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto caminhao_carregado 0 diagonal_tras 9 4
+sincronizar 3000
+esperar 120
+foto d4c_caminhao_carregado
+# persianas: em (-13371, -5400), a 10683 blocos da metrópole das rodadas
+comando dd ir -13371 -5400 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto persianas 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto persianas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas
+# persianas_caidas: em (3762, -14578), a 11922 blocos da metrópole das rodadas
+comando dd ir 3762 -14578 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto persianas_caidas 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto persianas_caidas 0 lado 8 2
+sincronizar 3000
+esperar 120
+foto d4c_persianas_caidas
+# carreta_de_conteiner: em (7377, 3555), a 12963 blocos da metrópole das rodadas
+comando dd ir 7377 3555 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto carreta_de_conteiner 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carreta_de_conteiner 0 diagonal 6 2
+sincronizar 3000
+esperar 120
+foto d4c_carreta_de_conteiner
+# calcos: em (7194, 3609), a 12855 blocos da metrópole das rodadas
+comando dd ir 7194 3609 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto calcos 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto calcos 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_calcos
+# caixa_de_isopor: em (7376, 3561), a 12966 blocos da metrópole das rodadas
+comando dd ir 7376 3561 90 0 90
+sincronizar 3000
+esperar 500
+comando dd veiculos4c perto caixa_de_isopor 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto caixa_de_isopor 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c_caixa_de_isopor

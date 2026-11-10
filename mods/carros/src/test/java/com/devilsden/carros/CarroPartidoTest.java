@@ -197,8 +197,11 @@ class CarroPartidoTest {
 			final int cz = (int) k * 16;
 			QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
 			List<Carro> antes = Estacionar.semAParte3(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
-			// ⛑ 30/10/2026 (a frente 2C): a prova da parte 3 na regra de antes da 2C (a 2C tem a prova dela: o Frente2CTest)
-			List<Carro> hoje = RegraDa2C.naRegraDeAntes(() -> RegraDa3C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros()));
+			// ⛑ 30/10/2026 (a frente 2C): a prova da parte 3 na regra de antes da 2C (a 2C tem a prova dela: o Frente2CTest); ⛑ 06/11/2026 (a frente
+			// 4C): e na da 4C (as trocas no lugar dela, a viatura com os acessórios e o jipe carregado, mudariam os de antes; a prova dela é o
+			// Frente4CTest.aRegraDeAntesSaiExataEA4CSoAcrescentaOsDela)
+			List<Carro> hoje = RegraDa2C.naRegraDeAntes(() -> RegraDa3C.naRegraDeAntes(() -> RegraDa4C.naRegraDeAntes(
+					() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros())));
 			Set<Long> partidos = CarroPartido.perto(r, cx, cz, cx + 15, cz + 15).partidos();
 			List<Carro> esperados = new ArrayList<>(antes);
 			trocados += (int) esperados.stream().filter(c -> c.tipo() == TipoDeCarro.SEDA && partidos.contains(c.semente())).count();

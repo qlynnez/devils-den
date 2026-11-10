@@ -1,6 +1,6 @@
 ---
 title: No roteiro, "comando" só envia; o que demora pede "sincronizar"
-atualizado: 31/10/2026
+atualizado: 06/11/2026
 forca: ÚTIL
 tema: build
 responde: "a foto saiu antes de a câmera chegar" · "a foto saiu igual à anterior" · "o roteiro não esperou o comando" · "a foto saiu só no céu"
@@ -26,6 +26,9 @@ O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
 
 31/10/2026, a frente 3O: a 1ª rodada esgotou os 20 minutos do roteiro antes do rombo e da mina, porque a busca da mina a até 32.000 leva
   minutos. A saída foi pôr a origem da busca no meio do sítio e dividir o roteiro em rodadas.
+- **06/11/2026, a frente 3D (o limite do roteiro):** o limite de 20 min do roteiro (`Roteiro.TEMPO_MAXIMO_MS`) parou a 1ª rodada da
+  3D em 91 de 124 fotos; o mundo de dentro (25 s por foto) cabe em ~45 fotos por roteiro: divida antes (a vitrine num, o mundo em
+  dois).
 
 ## Como usar
 - `comando dd ir_fluido ...` → `sincronizar 12000` → `esperar 140` → `foto ...`

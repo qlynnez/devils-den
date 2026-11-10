@@ -610,8 +610,12 @@ class TrensTest {
 	 */
 	// ⛑ 31/10/2026 (a frente 3C): o carro-forte tem a cabine do caminhão baú (lab/veiculos/_caminhao.py) e a bicicleta de peças é a de hoje:
 	// as brigas da cabine e as da bicicleta (o aro no pneu) são delas
+	// ⛑ 06/11/2026 (a frente 4C): a bicicleta infantil tem as rodas da bicicleta de hoje (lab/veiculos/_duas_rodas.py, roda: o aro no plano do
+	// pneu, que só aparece sem ele); os outros tipos novos da 4C não têm briga nenhuma (os de desenho emprestado, o auto-resgate da cabine do
+	// caminhão e a picape de comando da picape dupla, foram acertados no próprio modelo)
 	private static final Map<TipoDeCarro, TipoDeCarro> CORTADOS = Map.of(TipoDeCarro.HATCH_SEM_TETO, TipoDeCarro.HATCH, TipoDeCarro.SEDA_SEM_TETO,
-			TipoDeCarro.SEDA, TipoDeCarro.CARRO_FORTE, TipoDeCarro.CAMINHAO_BAU, TipoDeCarro.BICICLETA_DEPENADA, TipoDeCarro.BICICLETA);
+			TipoDeCarro.SEDA, TipoDeCarro.CARRO_FORTE, TipoDeCarro.CAMINHAO_BAU, TipoDeCarro.BICICLETA_DEPENADA, TipoDeCarro.BICICLETA,
+			TipoDeCarro.BICICLETA_INFANTIL, TipoDeCarro.BICICLETA);
 
 	/** As brigas de um tipo: a contagem das faces pintadas, cada briga por extenso e o par dela (os nomes sem a zona do amassado, e o eixo). */
 	private record Brigas(int pintadas, List<String> textos, List<String> pares) {
@@ -773,8 +777,9 @@ class TrensTest {
 			// a porta, o capô e o para-choque, de 6 e 7 cubos), 20; ⛑ 30/10/2026 (a frente 2C): as peças soltas da 2C (o teto cortado, a barra
 			// de reboque, o motor no berço, o canopi e o tanque subalar), 20 também
 			// ⛑ 31/10/2026 (a frente 3C): a porta arrancada do carro-forte (a peça solta de 4 cubos), 8
+			// ⛑ 05/11/2026 (a frente 4C): a pá do rotor solta (a pá fina de poucos cubos), 8
 			int minimo = t.aviao() ? 8 : JuntoDosCarros.TIPOS.contains(t) || MilitaresTest.PECAS_DA_2C.contains(t)
-					|| t == TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE ? 8 : 50;
+					|| t == TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE || t == TipoDeCarro.PECA_PA_DO_ROTOR ? 8 : 50;
 			assertTrue(b.pintadas() > minimo, t + ": as faces pintadas (" + b.pintadas() + ")");
 			// ⛑ 30/10/2026 (a frente 2C): o carro do teto cortado é o da rua sem o teto; as brigas que o original já tem (a caixa de roda na
 			// lataria, o aro no pneu: a geometria de antes dele, que este teste não confere) são dele, como as da cópia embutida; as que o

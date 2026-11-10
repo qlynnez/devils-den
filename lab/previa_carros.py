@@ -420,6 +420,11 @@ def mecanismo(m, meta, pose, aberta):
         girar("basculante", dx=float(arg("basculada", "0")))
     for k in filter(None, arg("faltas", "").split(",")):
         pose["ocultos"].append(f"falta_{k}")
+    # a extensão da escada (a frente 4C, 05/11/2026: o auto-escada; Mecanismo.Base9.extensao): --extensao PX, cada lance um terço para a frente
+    ext = float(arg("extensao", "0"))
+    for k in (1, 2, 3):
+        if f"lance_{k}" in m.grupos and ext:
+            pose.setdefault("desloc", {})[f"lance_{k}"] = (0, 0, -ext / 3)
 
 
 def _textura_de(nome):

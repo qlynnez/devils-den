@@ -1,0 +1,37 @@
+# A FRENTE 3D (06/11/2026): a rodada _f, num mundo NOVO (teste_d3_3d_f): as longes de perto (a cadeira na calçada e o carrinho na escola da vila; as bandeirinhas de baixo, o cordão contra o céu)
+mundo teste_d3_3d_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 80 0 90
+sincronizar 8000
+esperar 400
+comando dd decoracao3d origem -2720 -4573
+comando dd decoracao3d ir cadeira_calcada 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 25000
+esperar 416
+foto d3d_e_cadeira_calcada_0
+comando dd decoracao3d ir ambulante_escola 0 diagonal 3 0
+comando tp @s ^ ^ ^0.6
+sincronizar 30000
+esperar 500
+foto d3d_e_ambulante_escola_0
+comando dd decoracao3d ir bandeirinhas 0 diagonal 4 0
+comando tp @s ~ ~ ~ ~ -22
+sincronizar 30000
+esperar 500
+foto d3d_e_bandeirinhas_0
+comando dd decoracao3d ir bandeirinhas 0 lado 5 0
+comando tp @s ~ ~ ~ ~ -18
+sincronizar 12000
+esperar 200
+foto d3d_e_bandeirinhas_0_lado
+comando dd decoracao3d ir bandeirinhas 0 frente 6 0
+comando tp @s ~ ~ ~ ~ -15
+sincronizar 12000
+esperar 200
+foto d3d_e_bandeirinhas_0_frente

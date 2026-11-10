@@ -1,0 +1,78 @@
+# A FRENTE 4C (06/11/2026), a 2ª rodada, parte e: a PASSADA DAS BUSCAS no jogo (as bases, o aeroporto e a mina), num mundo NOVO (teste_d3_4c_e), a semente 20261003. A 2ª rodada
+# mostrou que o ponto do Veiculos4CNasBuscasTest nem sempre é o do jogo (o que depende do chão: o carro da frente da delegacia, os veículos da
+# base): o /dd veiculos4c onde faz a busca inteira a partir da metrópole das rodadas e só REGISTRA o ponto (a câmera não sai do lugar); as
+# fotos vão a esses pontos depois. As buscas mais caras por último.
+mundo teste_d3_4c_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 6
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos4c onde blindado_carregado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde shelter_ambulancia
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde jipe_carregado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde helicoptero_amarrado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde helicoptero_resgate
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde pa_do_rotor
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde shelter_comunicacoes
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde reboque
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde reboque_engatado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde perfuratriz_em_pe
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde pipa
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde caminhao_carregado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde carreta_de_conteiner
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde calcos
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde caixa_de_isopor
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde perfuratriz_deitada
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde tanque_militar
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde tanque_na_linha
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde helicoptero_escorado
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde cci_no_quartel
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde cci_no_destroco
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde perfuratriz_torta
+sincronizar 6000
+esperar 20

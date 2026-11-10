@@ -1,6 +1,6 @@
 ---
 title: A variante que procura o lugar com a própria pose muda a chance: a mais estreita cabe mais
-atualizado: 05/11/2026
+atualizado: 06/11/2026
 forca: FORTE
 tema: jogo
 responde: "a variante saiu muito mais do que o sorteio" · "a tombada saiu em 40%" · "a variante nunca aparece" · "a chance medida não bate com a ficha"
@@ -22,6 +22,9 @@ medida do teste confere a chance de cada variante contra o sorteio.
 - **05/11/2026, a frente 3I (as cenas que só cabem em parte dos lugares):** o abrigo no metrô pede a estação de bloco inteiro, que
   ~1 em 5 metrôs não tem; o turno interrompido, o galpão de planta de pé, que ~1 em 4 distritos não tem. O sorteio é a ficha dividida
   pela parte que tem lugar: o abrigo 0,25 dos 80% (12 de 80 metrôs); o turno 0,18 dos ~3 em 4.
+- **06/11/2026, a frente 3D (a rede):** a rede pede os dois ganchos a 2 a 4 células um do outro, e só ~8% das salas e dos quartos,
+  ~10% das quitinetes, ~25% das varandas e ~3% dos quintais têm o lugar; o sorteio é a ficha (3 a 20%) dividida por essa parte (35,
+  30, 50 e 30%), e a medida dá de 2 a 13%.
 
 ## Como usar
 - Ache o lugar com a forma mais larga da família e sorteie a variante depois.

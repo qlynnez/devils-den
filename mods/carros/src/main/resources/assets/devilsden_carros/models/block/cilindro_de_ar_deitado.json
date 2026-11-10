@@ -1,0 +1,212 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#cilindro_de_ar"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        6
+      ],
+      "to": [
+        12,
+        3.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            4,
+            12.5,
+            13,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            3,
+            12.5,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            6.5,
+            12.5,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            6,
+            12.5,
+            9.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            3,
+            6,
+            12,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#cilindro_de_ar",
+          "uv": [
+            3,
+            6.5,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0.5,
+        6.5
+      ],
+      "to": [
+        13.5,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2.5,
+            13,
+            4,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            12,
+            13,
+            13.5,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            7,
+            13,
+            9.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6.5,
+            13,
+            9,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            12,
+            6.5,
+            13.5,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            12,
+            7,
+            13.5,
+            9.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        1,
+        7
+      ],
+      "to": [
+        15,
+        2.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            1,
+            13.5,
+            2.5,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            13.5,
+            13.5,
+            15,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            7.5,
+            13.5,
+            9,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            7,
+            13.5,
+            8.5,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            13.5,
+            7,
+            15,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            13.5,
+            7.5,
+            15,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

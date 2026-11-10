@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_carros:block/rolo_de_mangueira_deitado",
+  "textures": {
+    "rolo_de_mangueira": "devilsden_carros:block/rolo_de_mangueira_bege",
+    "corda": "devilsden_carros:block/m4c_corda",
+    "engate": "devilsden_carros:block/m4c_engate",
+    "metal": "devilsden_carros:block/m4c_metal",
+    "mascara": "devilsden_carros:block/m4c_mascara",
+    "fundo": "devilsden_carros:block/m4c_fundo_isopor"
+  }
+}

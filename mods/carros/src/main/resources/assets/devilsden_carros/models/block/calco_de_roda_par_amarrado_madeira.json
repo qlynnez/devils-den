@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_carros:block/calco_de_roda_par_amarrado",
+  "textures": {
+    "calco_de_roda": "devilsden_carros:block/calco_de_roda_madeira",
+    "corda": "devilsden_carros:block/m4c_corda",
+    "engate": "devilsden_carros:block/m4c_engate",
+    "metal": "devilsden_carros:block/m4c_metal",
+    "mascara": "devilsden_carros:block/m4c_mascara",
+    "fundo": "devilsden_carros:block/m4c_fundo_isopor"
+  }
+}

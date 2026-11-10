@@ -189,8 +189,9 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 		int a = TipoDeCarro.ALCANCE_DA_RUA + 10;
 		List<Carro> saida = new ArrayList<>();
 		for (PlantaDaBase p : mundo.perto(x0 - a, z0 - a, x1 + a, z1 + a, 0)) {
-			// a frente 2C (30/10/2026): os caças em manutenção e as peças do hangar do caça (sem a 2C, os de antes)
-			for (Carro c : NaBase2C.daBase(p, daBase(p)).veiculos()) {
+			// a frente 2C (30/10/2026): os caças em manutenção e as peças do hangar do caça (sem a 2C, os de antes); a frente 4C (05/11/2026): as
+			// viaturas carregadas, o helicóptero amarrado e o de resgate, a pá do rotor, os veículos novos (sem a 4C, os de antes)
+			for (Carro c : NaBase4C.daBase(p, NaBase2C.daBase(p, daBase(p)).veiculos())) {
 				if (c.x() >= x0 - a && c.x() <= x1 + a + 1 && c.z() >= z0 - a && c.z() <= z1 + a + 1) {
 					saida.add(c);
 				}
@@ -198,7 +199,7 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 		}
 		for (BloqueiosMilitares.Bloqueio b : mundo.bloqueiosPerto(x0, z0, x1, z1, a)) {
 			// a frente 2C (30/10/2026): os pertences largados na revista (o porta-malas aberto, a bicicleta; sem a 2C, os de antes)
-			for (Carro c : NaBase2C.doBloqueio(b, doBloqueio(b, rodovias)).veiculos()) {
+			for (Carro c : NaBase4C.doBloqueio(b, NaBase2C.doBloqueio(b, doBloqueio(b, rodovias)).veiculos())) {
 				if (c.x() >= x0 - a && c.x() <= x1 + a + 1 && c.z() >= z0 - a && c.z() <= z1 + a + 1) {
 					saida.add(c);
 				}
@@ -239,7 +240,8 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Carro c : carros) {
-			fez |= Estacionar.colocar(level, c, Mecanismo.REPOUSO, x0, z0, pos, null);
+			// a frente 4C (05/11/2026): a pose do blindado da escotilha aberta (a fechada some: NaBase4C.pose); os outros, o repouso de sempre
+			fez |= Estacionar.colocar(level, c, NaBase4C.pose(c), x0, z0, pos, null);
 		}
 		// as malas dos pertences largados na revista (a frente 2C), como os miúdos: só na célula livre, com a face de cima firme embaixo
 		if (RegraDa2C.ativa()) {

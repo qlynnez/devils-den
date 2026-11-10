@@ -614,6 +614,15 @@ public final class Pinturas {
 	 * RESGATE DOS BOMBEIROS ('resgate'): o vermelho do bombeiro da cidade com a faixa branca (a cruz no quadrado branco é do modelo). Os acessórios
 	 * são do lugar (NoHospital, NasBaias, Resgates).
 	 */
+	/**
+	 * A PINTURA DA FROTA DOS BOMBEIROS (a frente 4C, 05/11/2026; a lista §3.2, `frota_dos_bombeiros`, EM 35: "o verde-limão (10% das cidades)"):
+	 * a cor do caminhão de bombeiro da cidade (o vermelho, o vinho ou o verde-limão, pela cidade: a mesma conta do BOMBEIRO, sem gastar o sorteio
+	 * dele), no tom do veículo, e a faixa da cidade (o branco ou o amarelo). Sem acessórios (o lugar liga).
+	 */
+	public static Pintura bombeiros(long cidade, SplittableRandom q) {
+		return new Pintura(tom(pesado(BOMBEIRO, daCidade(cidade, 0xB0B0)), q), pesado(FAIXA_DO_BOMBEIRO, daCidade(cidade, 0xB0B1)), 0);
+	}
+
 	public static Pintura ambulanciaDeCaixa(long cidade, boolean resgate, SplittableRandom q) {
 		if (resgate) {
 			return new Pintura(tom(pesado(BOMBEIRO, daCidade(cidade, 0xB0B0)), q), tom(0xD8D6CE, q), 0);
