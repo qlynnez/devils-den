@@ -56,7 +56,9 @@ public final class Aeroporto4A {
 			Map.entry(Mobilia.PLATAFORMA_DE_MANUTENCAO, EnumSet.of(Ambiente.HANGAR)),
 			Map.entry(Mobilia.CONSOLE_DE_RADAR, EnumSet.of(Ambiente.ESCRITORIO_DA_INDUSTRIA)),
 			// os de antes que a 4A põe nos pedaços dela (o caixa, as revistas no pé do expositor, a fila da imigração, a cesta do free shop)
-			Map.entry(Mobilia.REVISTAS, EnumSet.of(Ambiente.REVISTARIA)));
+			Map.entry(Mobilia.REVISTAS, EnumSet.of(Ambiente.REVISTARIA)),
+			// a fila da imigração (o organizador de fita da 2A; os papéis da parte 2 vão no Interiores.ONDE)
+			Map.entry(Mobilia.ORGANIZADOR_DE_FILA, EnumSet.of(Ambiente.IMIGRACAO)));
 
 	// ---------------------------------------------------------------------------------------- as chances (⚑ proposta do agente)
 	/** O baú do saguão e da restituição que vira o guarda-volumes, com o loot (a ficha AE 17: 60%; o resto, o armário de aço de hoje). */
@@ -67,7 +69,7 @@ public final class Aeroporto4A {
 	static final double EMBRULHADAS_SOLTAS = 0.35;
 	static final double GUARDA_VOLUMES = 0.50;
 	static final double PASSARELA = 0.50;
-	static final double MEDIDOR_NO_PORTAO = 0.40;
+	static final double MEDIDOR_NO_PORTAO = 0.55;
 	static final int MEDIDORES_POR_TERMINAL = 3;
 	/** A imigração em todo internacional com a ala da escada (o que define o internacional: a ficha AE 20, 100%). */
 	static final double IMIGRACAO = 1.0;
@@ -76,6 +78,11 @@ public final class Aeroporto4A {
 	static final double MACACO_NO_HANGAR = 0.60;
 	static final double MACACO_NO_HANGARZINHO = 0.30;
 	static final double PLATAFORMA_NO_HANGAR = 0.30;
+	/**
+	 * O macaco ERGUIDO DEBAIXO DA ASA (a variante 5, a sapata no alto) no meio do hangar grande, o lugar do avião (35% deles, 1 ou 2): no mundo,
+	 * o Mobiliar só o deixa assim com o avião em cima (a célula do veículo a 2 ou 3 blocos do chão: a asa); sem a asa, vira o erguido (a 1).
+	 */
+	static final double MACACO_DEBAIXO_DA_ASA = 0.35;
 	static final double CONSOLE_NA_TORRE = 0.40;
 	static final double CAIXA_DESPACHADA = 0.25;
 	static final double CAIXAS_NA_RESTITUICAO = 0.35;
@@ -619,9 +626,20 @@ public final class Aeroporto4A {
 			e = a.corrida(Mobilia.EXPOSITOR_DE_REVISTAS, 1 + r.nextInt(3));
 			postos.addAll(a.daCorrida);
 		}
+		// o tombado de frente (18% das revistarias): um da parede caído para a frente, as revistas em leque na célula da frente (livre e reservada)
+		int tombado = -1;
+		if (!postos.isEmpty() && r.nextDouble() < 0.18) {
+			int[] p = postos.get(r.nextInt(postos.size()));
+			int fx = p[0] + Comodos.DX[p[2]];
+			int fz = p[1] + Comodos.DZ[p[2]];
+			if (a.livre(fx, fz)) {
+				tombado = p[1] * a.w + p[0];
+				a.c.reservada[fz * a.w + fx] = true;
+			}
+		}
 		for (int[] p : postos) {
 			int i = p[1] * a.w + p[0];
-			a.variante[i] = varianteDoExpositor(r);
+			a.variante[i] = i == tombado ? 5 : varianteDoExpositor(r);
 			a.estado[i] = gastoOuInteiro(a);
 			if (a.variante[i] == 1) {
 				a.por(p[0] + Comodos.DX[p[2]], p[1] + Comodos.DZ[p[2]], Mobilia.REVISTAS, r.nextInt(4));
@@ -830,6 +848,17 @@ public final class Aeroporto4A {
 		if (s.c.tamanho() >= 40 && r.nextDouble() < PLATAFORMA_NO_HANGAR) {
 			for (int k = 1 + r.nextInt(2); k > 0; k--) {
 				plataforma(s, q, false);
+			}
+		}
+		if (grande && r.nextDouble() < MACACO_DEBAIXO_DA_ASA) {
+			for (int k = 1 + r.nextInt(2); k > 0; k--) {
+				for (int t = 0; t < 16; t++) {
+					int i = s.c.celulas[r.nextInt(s.c.celulas.length)];
+					if (distanciaDaParede(s, i % s.w, i / s.w, 6) >= 6
+							&& por(s, q, i % s.w, i / s.w, Mobilia.MACACO_DE_AVIAO, r.nextInt(4), gastoOuInteiro(q), 5)) {
+						break;
+					}
+				}
 			}
 		}
 	}

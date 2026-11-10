@@ -1572,7 +1572,9 @@ public final class Interiores {
 					// a onda 2 (a 2A): os cômodos novos dos públicos
 					Ambiente.PLANTAO, Ambiente.INTERROGATORIO, Ambiente.ADMINISTRACAO,
 					// a onda 3 (a 3D): as partituras soltas no piso do coreto
-					Ambiente.CORETO),
+					Ambiente.CORETO,
+					// a onda 4 (a 4A): os formulários no chão da imigração do terminal
+					Ambiente.IMIGRACAO),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
 					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
 					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque

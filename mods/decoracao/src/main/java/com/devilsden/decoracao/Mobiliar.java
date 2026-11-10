@@ -564,6 +564,11 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
 		BlockState estado = bloco.estado(m.rumo(), m.estado(), m.variante());
+		// a 4A (10/11/2026): o macaco erguido debaixo da asa (a variante 5, a sapata no alto) só com o avião em cima (a célula do veículo a 2
+		// ou 3 blocos do chão: a asa); sem ela, o erguido (a 1)
+		if (m.mobilia() == Mobilia.MACACO_DE_AVIAO && m.variante() == 5 && !debaixoDaAsa(rodovias, m.x(), y, m.z())) {
+			estado = bloco.estado(m.rumo(), m.estado(), 1);
+		}
 		if (bloco instanceof BlocoMovelDuplo) {
 			// o móvel de dois blocos entra INTEIRO, as duas metades juntas, quando passa a cabeceira (os pés vêm com ela). Antes, cada metade
 			// conferia o ar da outra, e a segunda achava a primeira já posta: saía meia cama. O Interiores só deixa o duplo dentro de um
@@ -582,6 +587,23 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		}
 		level.setBlock(pos.set(m.x(), y, m.z()), estado, 2);
 		return true;
+	}
+
+	/**
+	 * A célula (x, y, z) está DEBAIXO DA ASA de um avião do aeroporto (a 4A, 10/11/2026: o macaco erguido com a sapata no alto): uma célula de
+	 * seção de avião (Avioes.perto, os do pátio e do hangar) a 2 ou 3 blocos acima, na mesma coluna.
+	 */
+	static boolean debaixoDaAsa(Rodovias rodovias, int x, int y, int z) {
+		int cx = x & ~15;
+		int cz = z & ~15;
+		for (Avioes.Secao s : Avioes.perto(rodovias, cx, cz, cx + 15, cz + 15).secoes()) {
+			for (Pegada.Celula cel : Pegada.celulas(s.carro())) {
+				if (cel.x() == x && cel.z() == z && (cel.y() == y + 2 || cel.y() == y + 3)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**

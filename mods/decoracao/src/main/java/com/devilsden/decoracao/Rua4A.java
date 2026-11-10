@@ -226,7 +226,7 @@ public final class Rua4A {
 	// ============================================================================================ o metrô
 
 	/** Um item da 4A no metrô: o y é o do bloco dele (um acima do piso); 'parede' diz se é a de inox de costas para a parede de azulejo. */
-	public record NoMetro(int x, int y, int z, int rumo, Mobilia.Estado estado, int variante, boolean parede) {
+	public record NoMetro(int x, int y, int z, int rumo, Mobilia.Estado estado, int variante, boolean parede, Ambiente onde) {
 	}
 
 	/**
@@ -256,15 +256,17 @@ public final class Rua4A {
 			double u = dado(s ^ c.x(), c.z(), 11);
 			int variante = u < 0.7 ? varianteDeAro(dado(s ^ c.x(), c.z(), 12)) : varianteDaSeletiva(dado(s ^ c.x(), c.z(), 12));
 			saida.add(new NoMetro(c.x(), c.y() + 1, c.z(), (int) (dado(s ^ c.x(), c.z(), 13) * 4), estado(variante, dado(s ^ c.x(), c.z(), 14)), variante,
-					false));
+					false, InterioresDoMetro.ambiente(c.chao())));
 		}
 		for (ParedeDeAzulejo p : metro.paredesEm(x0, z0, x1, z1)) {
-			if (p.altura() < 2 || p.de() == PlantaDoMetro.Chao.LASTRO || dado(s ^ p.x(), p.z(), 15) >= NA_PAREDE_DO_METRO
+			boolean serve = p.de() == PlantaDoMetro.Chao.PLATAFORMA || p.de() == PlantaDoMetro.Chao.ILHA || p.de() == PlantaDoMetro.Chao.MEZANINO;
+			if (p.altura() < 2 || !serve || dado(s ^ p.x(), p.z(), 15) >= NA_PAREDE_DO_METRO
 					|| !usadas.add(Metro3I.chave(p.x(), p.z()))) {
 				continue;
 			}
 			int variante = varianteDeInox(dado(s ^ p.x(), p.z(), 16));
-			saida.add(new NoMetro(p.x(), p.y() + 1, p.z(), (p.rumo() + 2) & 3, estado(variante, dado(s ^ p.x(), p.z(), 17)), variante, true));
+			saida.add(new NoMetro(p.x(), p.y() + 1, p.z(), (p.rumo() + 2) & 3, estado(variante, dado(s ^ p.x(), p.z(), 17)), variante, true,
+					InterioresDoMetro.ambiente(p.de())));
 		}
 		return saida;
 	}

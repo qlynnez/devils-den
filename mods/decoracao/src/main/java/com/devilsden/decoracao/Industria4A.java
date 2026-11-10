@@ -124,7 +124,7 @@ public final class Industria4A {
 			if (ve >= 0) {
 				a[ve] = Ambiente.VESTIARIO;
 			}
-			int lab = laboratorio(comodos, amb, semente);
+			int lab = laboratorio(comodos, amb, semente, ve);
 			if (lab >= 0) {
 				a[lab] = Ambiente.LABORATORIO;
 			}
@@ -136,45 +136,37 @@ public final class Industria4A {
 
 	// ============================================================================================ o refazer (o vestiário, o laboratório)
 
-	/** O índice do vestiário na entrada (o pequeno do térreo, de 8 a 30, que seria o refeitório, mais perto do refeitório grande), ou -1. */
+	/**
+	 * O índice do vestiário na entrada, ou -1: um andar de cima do escritório (de 8 a 150; o mais baixo deles, o 2º andar). A entrada tem o
+	 * refeitório num prédio de uma sala só e o escritório de 2 ou 3 andares sem divisão (cada andar uma sala de ~100): o vestiário do pessoal
+	 * da fábrica fica no andar de cima da administração (⚑ proposta do agente: medido em 11/2026, a entrada não tem outra sala pequena).
+	 */
 	static int vestiario(List<Comodo> comodos, Ambiente[] amb, long semente) {
 		if (dado(semente, 0x7E57_0001L) >= VESTIARIO) {
 			return -1;
 		}
-		int refeitorio = -1;
-		for (int k = 0; k < comodos.size(); k++) {
-			if (amb[k] == Ambiente.REFEITORIO && comodos.get(k).y == 1 && (refeitorio < 0 || comodos.get(k).tamanho() > comodos.get(refeitorio).tamanho())) {
-				refeitorio = k;
-			}
-		}
-		if (refeitorio < 0) {
-			return -1;
-		}
 		int melhor = -1;
-		int menor = Integer.MAX_VALUE;
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
-			if (k == refeitorio || amb[k] != Ambiente.REFEITORIO || c.y != 1 || c.tamanho() < 8 || c.tamanho() > 30) {
+			if (amb[k] != Ambiente.ESCRITORIO_DA_INDUSTRIA || c.y <= 1 || c.tamanho() < 8 || c.tamanho() > 150) {
 				continue;
 			}
-			int d = Comodos.distancia(comodos.get(refeitorio), c);
-			if (d < menor) {
-				menor = d;
+			if (melhor < 0 || c.y < comodos.get(melhor).y) {
 				melhor = k;
 			}
 		}
 		return melhor;
 	}
 
-	/** O índice do laboratório na entrada (uma sala de cima do escritório, de 8 a 40), ou -1. */
-	static int laboratorio(List<Comodo> comodos, Ambiente[] amb, long semente) {
+	/** O índice do laboratório na entrada (uma sala de cima do escritório, de 8 a 150, que não é o vestiário), ou -1. */
+	static int laboratorio(List<Comodo> comodos, Ambiente[] amb, long semente, int vestiario) {
 		if (dado(semente, 0x7E57_0002L) >= LABORATORIO) {
 			return -1;
 		}
 		List<Integer> salas = new ArrayList<>();
 		for (int k = 0; k < comodos.size(); k++) {
 			Comodo c = comodos.get(k);
-			if (amb[k] == Ambiente.ESCRITORIO_DA_INDUSTRIA && c.y > 1 && c.tamanho() >= 8 && c.tamanho() <= 40) {
+			if (k != vestiario && amb[k] == Ambiente.ESCRITORIO_DA_INDUSTRIA && c.y > 1 && c.tamanho() >= 8 && c.tamanho() <= 150) {
 				salas.add(k);
 			}
 		}
@@ -237,25 +229,33 @@ public final class Industria4A {
 		}
 		SplittableRandom r = a.r;
 		boolean bege = r.nextDouble() < 0.4;
-		a.corrida(Mobilia.ARMARIO_DE_BOMBEIRO, 2 + r.nextInt(4));
-		for (int[] p : a.daCorrida) {
-			int i = p[1] * a.w + p[0];
-			boolean aberto = r.nextDouble() < 0.35;
-			a.variante[i] = (bege ? 2 : 1) + (aberto ? 2 : 0);
-			if (a.estado[i] != Mobilia.Estado.INTEIRO) {
-				a.estado[i] = Mobilia.Estado.GASTO;
+		boolean grande = n >= 60;
+		for (int k = grande ? 2 : 1; k > 0; k--) {
+			a.corrida(Mobilia.ARMARIO_DE_BOMBEIRO, 2 + r.nextInt(grande ? 5 : 4));
+			for (int[] p : a.daCorrida) {
+				int i = p[1] * a.w + p[0];
+				boolean aberto = r.nextDouble() < 0.35;
+				a.variante[i] = (bege ? 2 : 1) + (aberto ? 2 : 0);
+				if (a.estado[i] != Mobilia.Estado.INTEIRO) {
+					a.estado[i] = Mobilia.Estado.GASTO;
+				}
 			}
 		}
+		// os bancos em fileira ao longo do comprido (uma no meio; no grande, duas, a um terço e a dois terços)
 		boolean emX = a.x1 - a.x0 >= a.z1 - a.z0;
-		int meio = emX ? (a.z0 + a.z1) / 2 : (a.x0 + a.x1) / 2;
-		int quantos = 2 + r.nextInt(5);
+		int[] meios = grande ? new int[] {emX ? a.z0 + (a.z1 - a.z0) / 3 : a.x0 + (a.x1 - a.x0) / 3, emX ? a.z0 + 2 * (a.z1 - a.z0) / 3
+				: a.x0 + 2 * (a.x1 - a.x0) / 3} : new int[] {emX ? (a.z0 + a.z1) / 2 : (a.x0 + a.x1) / 2};
 		boolean comCabideiro = r.nextDouble() < 0.6;
-		int postos = 0;
-		for (int t = emX ? a.x0 + 1 : a.z0 + 1; t <= (emX ? a.x1 - 1 : a.z1 - 1) && postos < quantos; t++) {
-			int x = emX ? t : meio;
-			int z = emX ? meio : t;
-			if (Aeroporto4A.por(null, a, x, z, Mobilia.BANCO_DE_VESTIARIO, emX ? 0 : 1, Aeroporto4A.gastoOuInteiro(a), varianteDoBanco(r, comCabideiro, bege))) {
-				postos++;
+		for (int meio : meios) {
+			int quantos = 2 + r.nextInt(5);
+			int postos = 0;
+			for (int t = emX ? a.x0 + 1 : a.z0 + 1; t <= (emX ? a.x1 - 1 : a.z1 - 1) && postos < quantos; t++) {
+				int x = emX ? t : meio;
+				int z = emX ? meio : t;
+				if (Aeroporto4A.por(null, a, x, z, Mobilia.BANCO_DE_VESTIARIO, emX ? 0 : 1, Aeroporto4A.gastoOuInteiro(a),
+						varianteDoBanco(r, comCabideiro, bege))) {
+					postos++;
+				}
 			}
 		}
 		if (n >= 16) {
@@ -427,7 +427,7 @@ public final class Industria4A {
 
 	/** A variante da ensacadeira: o saco no bico 50% (o pó pela cara do lote), sem o saco 20%, o saco caído no pé 12%, gasta 10%, o funil caído 8%. */
 	static int varianteDaEnsacadeira(SplittableRandom r, boolean cimento) {
-		return switch (Aeroporto4A.pesos(r, 50, 20, 12, 10, 8)) {
+		return switch (Aeroporto4A.pesos(r, 48, 20, 12, 10, 10)) {
 			case 0 -> cimento ? 0 : 1;
 			case 1 -> 2;
 			case 2 -> 3;
