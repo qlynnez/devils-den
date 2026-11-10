@@ -215,7 +215,7 @@ public final class MotosDaPolicia {
 	 * Uma moto (ou a dupla: a segunda 1,3 bloco adiante, no mesmo sentido) na calçada do lado 'lado' da rua, perto da estação 's', pelas travas
 	 * da calçada (NaCalcada.naCalcadaDaParte3), sem encostar na Frota da rua nem em 'outros'.
 	 */
-	private static List<Carro> naCalcada(Rodovias rodovias, Trecho rua, double s, int lado, boolean dupla, SplittableRandom r, List<Carro> outros) {
+	static List<Carro> naCalcada(Rodovias rodovias, Trecho rua, double s, int lado, boolean dupla, SplittableRandom r, List<Carro> outros) {
 		NaCalcada.Bairro b = NaCalcada.bairro(rodovias, rua);
 		if (b == null) {
 			return List.of();

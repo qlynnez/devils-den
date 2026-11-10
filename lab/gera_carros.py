@@ -388,6 +388,7 @@ def picape():
     # (o meio da moto a 23,25: um quarto de px fora da grade das faces da caçamba e da tampa, nenhuma no plano de outra)
     m.perfil_extras = {"cacamba_moto": cc.moto_na_cacamba(m, 13, 23.25, False), "cacamba_moto_tombada": cc.moto_na_cacamba(m, 13, 23.25, True)}
     cc.cintas_da_moto(m, 13, 23.25)
+    cc.rolo_de_cabo(m, 13, 21)
     return m
 
 

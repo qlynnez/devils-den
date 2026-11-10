@@ -54,8 +54,8 @@ public enum TipoDeCarro {
 	PICAPE(new Ficha(Categoria.CARRO, 74, 30)
 			.abertura(-1.5F)
 			.eixos(-24, 23).massa(1.6F)
-			.extras(new String[] {"cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada"}, new double[] {0, 0, 0})
-			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}, {18, 20, 31, 0}, {8, 39, 31, 1}, {8, 39, 25, 2}})),
+			.extras(new String[] {"cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada", "cacamba_rolo"}, new double[] {0, 0, 0, 0})
+			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}, {18, 20, 31, 0}, {8, 39, 31, 1}, {8, 39, 25, 2}, {14, 28, 19, 3}})),
 	VAN(new Ficha(Categoria.CARRO, 68, 30)
 			.abertura(1.4F)
 			.eixos(-21, 21).massa(1.8F)
@@ -85,7 +85,7 @@ public enum TipoDeCarro {
 	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {10, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35})
+			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol", "rede_de_dormir"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35, 0})
 			.perfil(new int[][] {{-76, -48, 46}, {-48, 76, 58}, {-70, -50, 57, 1}})),
 	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40)
 			.abertura(1.4F)
@@ -618,7 +618,7 @@ public enum TipoDeCarro {
 			.portas(0)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"alforje_d", "alforje_e", "antena", "bauleto", "cavalete", "giroflex", "para_brisa", "sirene"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0}, 6)
+			.extras(new String[] {"alforje_d", "alforje_e", "antena", "bauleto", "cavalete", "giroflex", "para_brisa", "sirene", "socorro_chama", "socorro_cruz"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 6)
 			.secao(new double[][] {{-7, 18}, {-6.2, 1.7}, {-5.5, 1.1}, {-1, 0}, {1, 0}, {5, 6}, {7, 18}, {7, 19}, {6, 21}, {-6, 21}, {-7, 19}})
 			.perfil(new int[][] {{-17, 17, 21}, {15, 16, 27, 2}, {-8, -5, 24, 6}})),
 	PATINETE(new Ficha(Categoria.MAQUINA, 20, 9)
@@ -1168,10 +1168,13 @@ public enum TipoDeCarro {
 			"travas_escora", "travas_rotor", "tropa_bancos", "sapa_ferramentas", "transmissao_antena", "tropa_carga_caida", "tropa_lona_enrolada",
 			"tropa_mochilas", "tropa_escotilha", "tropa_interior");
 
+	/** Os acessórios da 2ª parte da 4C (10/11/2026; a chance 0, quem liga é o lugar: Veiculos4C2): a chama da moto de resgate. */
+	public static final java.util.Set<String> ACESSORIOS_DA_4C2 = java.util.Set.of("socorro_chama", "cacamba_rolo", "rede_de_dormir");
+
 	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o das frentes 2C, 3C e 4C: a chance 0, o lugar liga)? */
 	public boolean semSorteio(int i) {
 		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]) || ACESSORIOS_DA_3C.contains(this.extras[i])
-				|| ACESSORIOS_DA_4C.contains(this.extras[i]);
+				|| ACESSORIOS_DA_4C.contains(this.extras[i]) || ACESSORIOS_DA_4C2.contains(this.extras[i]);
 	}
 
 	// ------------------------------------------------------------------------------------- as portas

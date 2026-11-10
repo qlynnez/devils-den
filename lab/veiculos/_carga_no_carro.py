@@ -232,3 +232,21 @@ def cintas_da_moto(m, y, z):
         xp = s * 14
         m.grupo(gr, (xp, y + 5, zc), pai=g, rotacao=(0, 0, s * ang))
         _cubo(m, f"cinta_moto_{lado}", (xp - 0.25, y + 5, zc - 0.5), (xp + 0.25, y + 5 + comprimento, zc + 0.5), CINTA_A, None, gr)
+
+def rolo_de_cabo(m, y, z):
+    """O ROLO DE CABO NA CAÇAMBA DA PICAPE (a 2ª parte da 4C, 10/11/2026; o corte da 3C, o marco `picape_do_saque` da 3O: a picape dos
+    ladrões do cobre, extra_cacamba_rolo): duas voltas quadradas de cabo deitadas no piso (y), o meio em z: a de baixo, o cabo encapado
+    preto; a de cima, o cobre já descascado; a ponta cortada pendurada por cima da parede da esquerda. A face de baixo de cada volta é
+    "nada" (o piso e a volta de baixo a escondem: nada no mesmo plano)."""
+    g = "extra_cacamba_rolo"
+    m.grupo(g, (0, 0, 0))
+    for nivel, (y0, mat) in enumerate(((y, "cor:2A2826"), (y + 2, "cor:B8733A"))):
+        r = 7 if nivel == 0 else 6
+        m.cubo(f"rolo_frente_{nivel}", (-r, y0, z - r), (r, y0 + 2, z - r + 2), mat, faces={"b": "nada"}, grupo=g)
+        m.cubo(f"rolo_tras_{nivel}", (-r, y0, z + r - 2), (r, y0 + 2, z + r), mat, faces={"b": "nada"}, grupo=g)
+        m.cubo(f"rolo_esq_{nivel}", (-r, y0, z - r + 2), (-r + 2, y0 + 2, z + r - 2), mat, faces={"b": "nada"}, grupo=g)
+        m.cubo(f"rolo_dir_{nivel}", (r - 2, y0, z - r + 2), (r, y0 + 2, z + r - 2), mat, faces={"b": "nada"}, grupo=g)
+    # a ponta cortada: sai da volta de cima e passa por cima da parede da esquerda (o alto da parede em y + 5), meio px por fora
+    m.cubo("rolo_ponta", (-13, y + 4, z - 1), (-6, y + 5, z), "cor:B8733A", faces={"b": "nada"}, grupo=g)
+    m.cubo("rolo_ponta_fora", (-15.5, y + 1, z - 1), (-15, y + 5.5, z), "cor:B8733A", grupo=g)
+

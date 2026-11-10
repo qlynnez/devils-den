@@ -469,7 +469,8 @@ class Frente4CTest {
 			final int cz = (int) k * 16;
 			QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
 			List<Carro> antes = RegraDa4C.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
-			List<Carro> hoje = Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros();
+			// ⛑ 10/11/2026 (a 2ª parte da 4C): a prova da 1ª parte na regra de antes da 2ª (a prova dela é o Frente4C2Test)
+			List<Carro> hoje = RegraDa4C2.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros());
 			Map<Long, Carro> hojePorSemente = new HashMap<>();
 			List<Carro> deHoje = new ArrayList<>(hoje);
 			for (Carro c : hoje) {

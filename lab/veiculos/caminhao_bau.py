@@ -45,7 +45,7 @@ META = {
     "massa": 10.0,
     "amassa": True,
     "fundoSemRodas": 5,
-    "extras": {"espelhos": 0.8, "quebra_sol": 0.35, "defletor": 0.35, "protetor": 0.6, "carga": 0.5},
+    "extras": {"espelhos": 0.8, "quebra_sol": 0.35, "defletor": 0.35, "protetor": 0.6, "carga": 0.5, "rede_de_dormir": 0.0},
     # a cabine (cor 1): os pesos da "cabine de caminhão" (desenho_veiculos.md, seção 6)
     "cores": [["D8D6CE", 300], ["E2DFD6", 120], ["CEC6B0", 80], ["8E3328", 70], ["A65038", 50], ["3F5C80", 60],
               ["2E4262", 50], ["A9ABAD", 90], ["C8A640", 50], ["556B4A", 40], ["B0652F", 40], ["2E2F31", 30], ["6B6E72", 20]],
@@ -124,6 +124,20 @@ def modelo():
     for k, (x0, z0, w, h, d) in enumerate(((2, 62, 12, 10, 11), (-14, 64, 13, 12, 10), (3, 51, 11, 9, 10), (4, 63, 9, 8, 9))):
         y0 = YB0 + 2 + (10 if k == 3 else 0)
         m.cubo(f"carga_{k}", (x0, y0, z0), (x0 + w, y0 + h, z0 + d), "caixote", grupo="extra_carga")
+    # a 2ª parte da 4C (10/11/2026; o corte da 3D: a REDE DO CAMINHONEIRO, a rede de dormir armada debaixo do caminhão parado): entre o tanque e
+    # o eixo de trás, presa nas longarinas pelas cordas das pontas; o pano listrado cai em barriga (os degraus de 1 px, o meio a ~5 px do
+    # chão). As cordas por dentro das longarinas (x -5 e 5), o pano por dentro das cordas: nada no mesmo plano
+    g = "extra_rede_de_dormir"
+    m.grupo(g, (0, 0, 0))
+    pano = "cor:B8402E+faixa:E0B84A:1:3"
+    corda = "cor:C8B890"
+    z0, z1 = -22, 20
+    for k, z in enumerate((z0, z1 - 1)):
+        for lado, x in (("e", -4.5), ("d", 4)):
+            m.cubo(f"rede_corda_{k}{lado}", (x, 8.5, z), (x + 0.5, 10, z + 1), corda, grupo=g)
+        m.cubo(f"rede_punho_{k}", (-4.5, 7.5, z), (4.5, 8.5, z + 1), corda, grupo=g)
+    for k, (za, zb, y) in enumerate(((z0 + 1, z0 + 8, 6.5), (z0 + 8, z0 + 16, 5.5), (z0 + 16, z1 - 16, 4.5), (z1 - 16, z1 - 8, 5.5), (z1 - 8, z1 - 1, 6.5))):
+        m.cubo(f"rede_pano_{k}", (-4, y, za), (4, y + 1, zb), pano, grupo=g)
     cam.rodas(m, EIXOS, duplas={1, 2}, tracao={1})
     return m
 

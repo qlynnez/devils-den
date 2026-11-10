@@ -131,6 +131,9 @@ public final class CarrosFortes {
 	}
 
 	// ============================================================================================ o arrombado na rodovia
+	/** A viatura batida atrás do arrombado (a lista §3.11 da 3C: 40%; o capotado nunca). */
+	static final double VIATURA_ATRAS = 0.4;
+
 	/** É o caminhão da troca: o sozinho de rodas da rodovia, do tamanho do carro-forte ou maior, com o dado dele abaixo da parte. */
 	static boolean daTroca(Carro c) {
 		boolean tipo = c.tipo() == TipoDeCarro.CAMINHAO_BAU || c.tipo() == TipoDeCarro.CAMINHAO_ABERTO || c.tipo() == TipoDeCarro.CAMINHAO_TANQUE
@@ -151,7 +154,9 @@ public final class CarrosFortes {
 			if (DA_RODOVIA.size() > 4096) {
 				DA_RODOVIA.clear();
 			}
-			Cena cena = DA_RODOVIA.computeIfAbsent(c.semente(), k -> cena(rodovias, t, c));
+			// ⛑ 10/11/2026 (a 2ª parte da 4C): a chave lembra a RegraDa4C2 (a viatura atrás tenta mais lugares com ela; a conta guardada de uma
+			// regra não serve à outra)
+			Cena cena = DA_RODOVIA.computeIfAbsent(c.semente() ^ (RegraDa4C2.ativa() ? 0x4C2L : 0), k -> cena(rodovias, t, c));
 			if (cena != null && cena.carroForte() != null) {
 				l.add(cena);
 			}
@@ -190,7 +195,7 @@ public final class CarrosFortes {
 		// a viatura batida atrás (40%): na pista, 7,5 blocos atrás, a frente amassada
 		Carro viatura = null;
 		Povoados.Posicao pos = Povoados.posicao(t, c.x(), c.z());
-		if (!capotado && pos != null && q.nextDouble() < 0.4) {
+		if (!capotado && pos != null && q.nextDouble() < VIATURA_ATRAS) {
 			double[] dir = Povoados.direcaoNaEstacao(t, pos.estacao());
 			int sentido = dir[0] * tx + dir[1] * tz > 0 ? -1 : 1;
 			Frota.Sorteio so = Frota.sorteio(q, 0, false);
@@ -199,6 +204,25 @@ public final class CarrosFortes {
 					Mistura.Lugar.RODOVIA, Frota.cidade(rodovias, t));
 			if (v != null && !NaFrente.encostaEmAlgum(v, List.of(c)) && !NaFrente.encostaEmAlgum(v, Frota.daEstrada(rodovias, t))) {
 				viatura = v.comAmassado(Amassado.com(v.amassado(), Amassado.Zona.FRENTE, 2));
+			}
+			// ⛑ 10/11/2026 (a 2ª parte da 4C, o corte da 3C: "0 em 2 na amostra"; a RegraDa4C2): a lista da Frota ainda tem o caminhão que o
+			// carro-forte trocou (o baú e o tanque, de 152 px, passam meio bloco da traseira dele): sem ele na conta, e mais para trás, na mesma
+			// faixa, se ali não cabe; o mesmo sorteio da viatura (a cor, a ferrugem), nenhum dado a mais do 'q'
+			if (viatura == null && RegraDa4C2.ativa()) {
+				List<Carro> semOAntes = new ArrayList<>();
+				for (Carro outro : Frota.daEstrada(rodovias, t)) {
+					if (outro.semente() != antes.semente()) {
+						semOAntes.add(outro);
+					}
+				}
+				for (double atras : new double[] {7.5, 8.5, 9.5, 11}) {
+					Carro w = Frota.naPista(t, rodovias.greide(), rodovias.desgaste(), so, TipoDeCarro.POLICIA, pos.estacao() - sentido * atras, pos.lado(),
+							sentido, Mistura.Lugar.RODOVIA, Frota.cidade(rodovias, t));
+					if (w != null && !NaFrente.encostaEmAlgum(w, List.of(c)) && !NaFrente.encostaEmAlgum(w, semOAntes)) {
+						viatura = w.comAmassado(Amassado.com(w.amassado(), Amassado.Zona.FRENTE, 2));
+						break;
+					}
+				}
 			}
 		}
 		// as cédulas e os malotes no chão de topo inteiro atrás (a pista sobe em meia laje: o miúdo só no acostamento e no chão de fora)
