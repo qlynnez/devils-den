@@ -168,7 +168,11 @@ public final class Obras4R {
 			case BOMBEIROS -> torreDeTreino(v, p);
 			case HOSPITAL -> heliponto(v, p);
 			case ESCOLA -> tabelas(v, p, TABELA_NA_ESCOLA, false);
-			case PRACA -> cabineNaPraca(v, p);
+			case PRACA -> {
+				cabineNaPraca(v, p);
+				fradesNaPraca(v, p);
+				pipaNaArvore(v, p);
+			}
 			case PARQUE -> parque(v, p);
 			default -> {
 			}
@@ -887,6 +891,81 @@ public final class Obras4R {
 		}
 	}
 
+	/** Os frades e a pipa na praça da vila (⚑ a ficha: os frades em 30% das praças; a pipa presa na árvore morta em 15%). */
+	public static final double FRADES_NA_PRACA = 0.30, PIPA_NA_PRACA = 0.15;
+	static final long C_FRADES = 2528, C_PIPA = 2529;
+
+	/**
+	 * Os FRADES de concreto na beira da praça da vila (30%): um lado sorteado, na fileira de fora, a cada 2 (longe dos cantos dos postes); o
+	 * jeito da praça (o tronco de cone, a meia bola, o cilindro), o rachado (15%) e o rolado (a meia bola um bloco para dentro, 10%).
+	 */
+	static void fradesNaPraca(Volume v, Predio p) {
+		if (dado(p.semente(), 0, C_FRADES) >= FRADES_NA_PRACA) {
+			return;
+		}
+		Quadro q = Quadro.de(v, p);
+		int w = q.w0();
+		int d = q.d0();
+		int lado = (int) (dado(p.semente(), 1, C_FRADES) * 4);
+		double u = dado(p.semente(), 2, C_FRADES);
+		int jeito = u < 0.4 ? BlocosDa4R.FRADE_CONE : u < 0.7 ? BlocosDa4R.FRADE_BOLA : BlocosDa4R.FRADE_CILINDRO;
+		int n = lado % 2 == 0 ? w : d;
+		for (int i = 3; i <= n - 4; i += 2) {
+			// a fileira de fora do lado (x ao longo de z = 0, z ao longo de x = w - 1, ...) e o passo para dentro
+			int[] c = switch (lado) {
+				case 0 -> new int[] {i, 0, 0, 1};
+				case 1 -> new int[] {w - 1, i, -1, 0};
+				case 2 -> new int[] {w - 1 - i, d - 1, 0, -1};
+				default -> new int[] {0, d - 1 - i, 1, 0};
+			};
+			double r = dado(p.semente(), 10 + i, C_FRADES);
+			int forma = r < 0.15 ? BlocosDa4R.FRADE_RACHADO : jeito;
+			int x = c[0];
+			int z = c[1];
+			if (jeito == BlocosDa4R.FRADE_BOLA && r > 0.90) {
+				forma = BlocosDa4R.FRADE_ROLADO;
+				x += c[2];
+				z += c[3];
+			}
+			if (!q.em(x, 0, z).solida() || !vazia(q.em(x, 1, z))) {
+				continue;
+			}
+			q.por4R(x, 1, z, Peca.FRADE, lado, codigo(forma, 0, 0, 0));
+		}
+	}
+
+	/** A PIPA presa na árvore morta da praça (15%): no alto do tronco mais alto, de costas para ele, do lado livre (a pipa inteira ou só a armação). */
+	static void pipaNaArvore(Volume v, Predio p) {
+		if (dado(p.semente(), 0, C_PIPA) >= PIPA_NA_PRACA) {
+			return;
+		}
+		Quadro q = Quadro.de(v, p);
+		int[] melhor = null;
+		for (int x = 0; x < q.w0(); x++) {
+			for (int z = 0; z < q.d0(); z++) {
+				for (int y = 1; y < v.altura - 1; y++) {
+					if (q.em(x, y, z) == Peca.TRONCO && q.em(x, y + 1, z) != Peca.TRONCO && (melhor == null || y > melhor[1])) {
+						melhor = new int[] {x, y, z};
+					}
+				}
+			}
+		}
+		if (melhor == null) {
+			return;
+		}
+		int r0 = (int) (dado(p.semente(), 1, C_PIPA) * 4);
+		int forma = dado(p.semente(), 2, C_PIPA) < 0.55 ? BlocosDa4R.PIPA_INTEIRA : BlocosDa4R.PIPA_ARMACAO;
+		for (int k = 0; k < 4; k++) {
+			int r = (r0 + k) & 3;
+			int x = melhor[0] + DX[r];
+			int z = melhor[2] + DZ[r];
+			if (q.dentro(x, melhor[1], z) && vazia(q.em(x, melhor[1], z))) {
+				q.por4R(x, melhor[1], z, Peca.PIPA_NA_ARVORE, r, codigo(forma, 0, 0, 0));
+				return;
+			}
+		}
+	}
+
 	// ============================================================================================ o parque: a pista de skate e a cabine
 	static void parque(Volume v, Predio p) {
 		Quadro q = Quadro.de(v, p);
@@ -1356,6 +1435,8 @@ public final class Obras4R {
 			case BIRUTA_DO_HELIPONTO -> virado(BlocosDoAeroporto.BIRUTA, rumo).setValue(Biruta.ESTADO, Biruta.Estado.values()[Math.min(2, a(k))]);
 			case LUZ_DO_HELIPONTO -> BlocosDoAeroporto.LUZ_DE_PISTA.defaultBlockState().setValue(LuzDePista.ESTADO,
 					LuzDePista.Estado.values()[Math.min(1, a(k))]);
+			case PIPA_NA_ARVORE -> virado(BlocosDa4R.PIPA_PRESA, rumo).setValue(BlocosDa4R.FORMA_5, Math.min(4, a(k)));
+			case FRADE -> virado(BlocosDa4R.PILARETE, rumo).setValue(BlocosDa4R.FORMA_10, Math.min(9, a(k)));
 			default -> net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
 		};
 	}

@@ -322,6 +322,8 @@ public final class FichaDosFios {
 				int baseN = base(t, g, n);
 				List<double[]> deLa = pontas(n, baseN, pedaco.fios());
 				int[] alto = blocoDoAlto(n, baseN);
+				// o preso no fio (a 4R, LA 39): o enfeite no meio-vão do poste de k menor (um só por vão), na rede de madeira perto das vilas
+				int enfeitado = sentido > 0 && partido < 0 ? Rua4R.fioEnfeitado(t, p, kMenor, vaoEmBlocos, Math.min(deCa.size(), deLa.size())) : -1;
 				for (int i = 0; i < Math.min(deCa.size(), deLa.size()); i++) {
 					double[] a = deCa.get(i);
 					if (i == partido) {
@@ -329,7 +331,12 @@ public final class FichaDosFios {
 						continue;
 					}
 					double[] b = deLa.get(i);
-					fios.add(new Fio(a[0], a[1], a[2], b[0], b[1], b[2], flecha, 0, 0.5, dy, GROSSURA, true, alto[0], alto[1], alto[2]));
+					Fio f = new Fio(a[0], a[1], a[2], b[0], b[1], b[2], flecha, 0, 0.5, dy, GROSSURA, true, alto[0], alto[1], alto[2]);
+					if (i == enfeitado) {
+						fios.addAll(Rua4R.comOEnfeite(t, g, f, kMenor, p.estacao(), sN));
+					} else {
+						fios.add(f);
+					}
 				}
 				continue;
 			}

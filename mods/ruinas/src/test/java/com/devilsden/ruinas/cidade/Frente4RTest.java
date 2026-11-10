@@ -483,4 +483,149 @@ class Frente4RTest {
 		}
 		System.out.println("[4R] os contratos iguais em dois mundos: " + vistos);
 	}
+
+	// ============================================================================================ a rua (a Rua4R), a praça e o fio
+	@Test
+	void aRuaDa4R() {
+		Rodovias r = mundo();
+		Map<String, Integer> conta = new TreeMap<>();
+		Map<Integer, Integer> formasDaFita = new TreeMap<>();
+		Map<String, Integer> obras = new TreeMap<>();
+		double metrosDeRua = 0;
+		int valas = 0;
+		for (Povoado c : cidades) {
+			com.devilsden.ruinas.estrada.Rua4R.Cidade rc = com.devilsden.ruinas.estrada.Rua4R.daCidade(r, c);
+			rc.conta.forEach((k, v) -> conta.merge(k, v, Integer::sum));
+			for (com.devilsden.ruinas.estrada.Rua4R.FitaDePregos f : rc.fitas()) {
+				assertTrue(f.celulas().size() >= 2, "a fita de pregos de uma célula só");
+				for (int[] x : f.celulas()) {
+					formasDaFita.merge(x[2], 1, Integer::sum);
+				}
+			}
+			for (com.devilsden.ruinas.estrada.Rua4R.ObraParada o : rc.obras()) {
+				obras.merge(o.tipo().name(), 1, Integer::sum);
+				if (o.t() != null) {
+					valas++;
+					assertTrue(!com.devilsden.ruinas.estrada.Rua4R.reservas(r, o.t()).isEmpty(), "a vala sem a reserva para o Carros");
+				}
+				if (!o.livres().isEmpty()) {
+					obras.merge(o.tipo().name() + " com lugar para os miúdos", 1, Integer::sum);
+				}
+			}
+			for (Povoados.Trecho t : c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c).ruas() : r.planta(c).ruas()) {
+				metrosDeRua += t.comprimento();
+			}
+		}
+		System.out.println("[4R rua] " + conta);
+		System.out.println("[4R rua] as formas da fita " + formasDaFita + ", as obras " + obras + ", " + valas + " valas em " + Math.round(metrosDeRua)
+				+ " blocos de rua (" + String.format(java.util.Locale.ROOT, "%.2f", valas / metrosDeRua * 10000) + " por 10 km)");
+		for (String onde : List.of("fita de pregos, esticada", "fita de pregos, meio recolhida", "fita de pregos, arrastada torta", "fita de pregos, partida",
+				"fita de pregos desbotada", "bloqueio pela metade", "pilha de 2", "pilha de 3", "pilha de 4", "pilha tombada", "pilha com um caído",
+				"cavalete com o pisca", "cavalete com o pisca quebrado", "cavalete partido", "cone esmagado", "pilarete listrado", "pilarete cinza",
+				"pilarete torto", "pilarete arrancado", "pilarete caído", "pilarete frade de cone", "pilarete frade de bola", "pilarete frade de cilindro",
+				"pilarete frade rachado", "pilarete frade rolado",
+				"pilaretes na esquina", "frades na esquina", "vala na pista", "vala na calçada", "vala de fundo 1", "vala de fundo 2", "tapume no lote vazio",
+				"tapume com portão", "preso no poste, a pipa", "preso no poste, a armação", "preso no poste, o tênis", "preso no poste, a sacola")) {
+			assertTrue(conta.getOrDefault(onde, 0) >= 1, "nenhum: " + onde);
+		}
+		boolean frente = false;
+		for (String k : conta.keySet()) {
+			frente |= k.startsWith("pilaretes na frente");
+		}
+		assertTrue(frente, "nenhuma fila de pilaretes na frente de um prédio grande");
+		// a raridade: a fita em ~35% dos bloqueios, o pela metade em ~20%; a vala rara (λ ≤ 0,4 por caminhada de 10 km de rua)
+		int vistos = conta.getOrDefault("bloqueio visto", 0);
+		int comFita = 0;
+		for (Map.Entry<String, Integer> e : conta.entrySet()) {
+			if (e.getKey().startsWith("fita de pregos, ")) {
+				comFita += e.getValue();
+			}
+		}
+		assertTrue(vistos > 20, "poucos bloqueios na amostra: " + vistos);
+		double fracaoDaFita = comFita / (double) vistos;
+		assertTrue(fracaoDaFita > 0.2 && fracaoDaFita < 0.45, "a fita em " + fracaoDaFita + " dos bloqueios");
+		double porDez = valas / metrosDeRua * 10000;
+		assertTrue(porDez >= 1.2 && porDez <= 3.4, "a vala fora da ficha (1 a cada 3 a 6 km de rua): " + porDez + " por 10 km");
+		// a praça da vila: os frades e a pipa na árvore
+		Map<String, Integer> praca = new TreeMap<>();
+		for (Object[] o : predios(r)) {
+			Predio p = (Predio) o[0];
+			if (p.tipo() != Predio.Tipo.PRACA) {
+				continue;
+			}
+			praca.merge("praça", 1, Integer::sum);
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (!Obras4R.celulas(v, Peca.FRADE).isEmpty()) {
+				praca.merge("com frades", 1, Integer::sum);
+			}
+			if (contar(v, Peca.FRADE, BlocosDa4R.FRADE_ROLADO) > 0) {
+				praca.merge("frade rolado", 1, Integer::sum);
+			}
+			if (!Obras4R.celulas(v, Peca.PIPA_NA_ARVORE).isEmpty()) {
+				praca.merge("pipa na árvore", 1, Integer::sum);
+				praca.merge(contar(v, Peca.PIPA_NA_ARVORE, BlocosDa4R.PIPA_ARMACAO) > 0 ? "a armação na árvore" : "a pipa inteira na árvore", 1, Integer::sum);
+			}
+		}
+		System.out.println("[4R praça] " + praca);
+		for (String onde : List.of("com frades", "pipa na árvore", "a armação na árvore", "a pipa inteira na árvore")) {
+			assertTrue(praca.getOrDefault(onde, 0) >= 1, "nenhuma praça: " + onde);
+		}
+	}
+
+	@Test
+	void oPresoNoFio() {
+		Rodovias r = mundo();
+		Map<String, Integer> conta = new TreeMap<>();
+		Set<Long> vistos = new HashSet<>();
+		double perto = 0;
+		for (Povoado c : cidades) {
+			for (Povoados.Trecho t : r.rodoviasDaCidade(c)) {
+				if (t.rua() || t.ferrovia() || !vistos.add(t.semente())) {
+					continue;
+				}
+				List<com.devilsden.ruinas.estrada.RedeDaRodovia.Pedaco> pedacos = com.devilsden.ruinas.estrada.RedeDaRodovia.pedacos(t, r.desgaste());
+				double espaco = com.devilsden.ruinas.estrada.PostesDeLuz.espaco(t);
+				for (long k = 0; k * espaco < t.comprimento(); k++) {
+					com.devilsden.ruinas.estrada.PostesDeLuz.Poste p = com.devilsden.ruinas.estrada.PostesDeLuz.daEstacao(t, r.desgaste(), pedacos, k);
+					if (p == null || p.feitio() != com.devilsden.ruinas.estrada.PostesDeLuz.Feitio.MADEIRA) {
+						continue;
+					}
+					boolean daVila = false;
+					for (Povoado no : new Povoado[] {t.a(), t.b()}) {
+						daVila |= no.tipo() == Povoados.Tipo.VILA && Math.hypot(p.x() - no.x(), p.z() - no.z()) <= no.raio()
+								+ com.devilsden.ruinas.estrada.Rua4R.PERTO_DA_VILA;
+					}
+					if (!daVila) {
+						continue;
+					}
+					perto += espaco;
+					int base = com.devilsden.ruinas.estrada.FichaDosFios.base(t, r.greide(), p);
+					for (com.devilsden.ruinas.estrada.FichaDosFios.Fio f : com.devilsden.ruinas.estrada.FichaDosFios.doPoste(t, r.desgaste(), r.greide(),
+							pedacos, p, base, x -> false)) {
+						if (f.enfeite() != com.devilsden.ruinas.estrada.FichaDosFios.Enfeite.NENHUM) {
+							conta.merge(f.enfeite().name(), 1, Integer::sum);
+						}
+						if (f.material() == com.devilsden.ruinas.estrada.FichaDosFios.Material.LINHA) {
+							conta.merge("a linha até o chão", 1, Integer::sum);
+						}
+					}
+				}
+			}
+		}
+		int enfeites = 0;
+		for (String e : List.of("PIPA", "ARMACAO", "TENIS", "SACOLA")) {
+			enfeites += conta.getOrDefault(e, 0);
+		}
+		System.out.println("[4R fio] " + conta + " em " + Math.round(perto) + " blocos de rede de madeira perto das vilas (um a cada "
+				+ (enfeites > 0 ? Math.round(perto / enfeites) : -1) + ")");
+		for (String onde : List.of("PIPA", "ARMACAO", "TENIS", "SACOLA", "a linha até o chão")) {
+			assertTrue(conta.getOrDefault(onde, 0) >= 1, "nenhum enfeite: " + onde);
+		}
+		assertTrue(perto / enfeites >= 1000 && perto / enfeites <= 4000, "o enfeite a cada " + perto / enfeites);
+		// na regra de antes, nenhum
+		RegraDa4R.naRegraDeAntes(() -> {
+			assertEquals(-1, com.devilsden.ruinas.estrada.Rua4R.fioEnfeitado(null, null, 0, 100, 3));
+			return null;
+		});
+	}
 }
