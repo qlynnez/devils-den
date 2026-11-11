@@ -1600,8 +1600,10 @@ o guarda-volumes arrombado de perto, o do loot e o caldeirão do presídio com a
 a torre da base e a mala entalada sem foto), `d3-4a_e` (`teste_d3_4a_e`, das 21:43 às 21:50: a indústria e a cidade de novo, com a visão
 noturna e outra vista; o reator sem o motor de novo na parede, a lixeira do mercado e a de inox do metrô não aparecem no ponto da conta,
 a do abrigo não se lê) e `d3-4a_f` (`teste_d3_4a_f`, das 21:51 às 21:53: o macaco debaixo do avião pelo tp, de leste, oeste e norte; o
-sul caiu dentro do avião). As fotos `d34_*` em `run/screenshots/` da pasta de build da frente; as legendas em `legendas_4a.json` (110
-fotos em 6 pranchas).
+sul caiu dentro do avião) e `d3-4a_g` (`teste_d3_4a_g`, das 22:06 às 22:10: a de inox do metrô depois da prova no plano do chunk, caída
+ao pé da parede, e o reator sem o motor visto de cima; a de aro do ponto da avenida e a lixeira do mercado de novo sem foto: a do mercado
+não está no ponto da conta, que tem uma caixa). As fotos `d34_*` em `run/screenshots/` da pasta de build da frente; as legendas em
+`legendas_4a.json` (112 fotos em 6 pranchas).
 
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
