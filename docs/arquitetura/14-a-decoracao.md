@@ -912,7 +912,8 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
 - **A rua** (`Rua4A`): a lixeira na calçada da frente de 15% dos mercados (`Mobiliar.construir`, depois da 3D), no metrô (a de aro e a
   seletiva no chão da plataforma e do mezanino que a 1F e a 3I deixaram vazio, a de inox na parede de azulejo: `InterioresDoMetro.construir`,
   depois da 3I; cada uma provada no plano do chunk, `InterioresDoMetro.assentaNoPlano`: a de inox da estação de meia-laje o mundo
-  recusava) e ao lado do banco de 20% dos pontos da avenida (no fim do `Rua3I.abrigo`); a cadeira de fio em volta de 25% das mesas da
+  recusava) e de lado do banco, na ponta da plataforma, em 20% dos pontos da avenida (no fim do `Rua3I.abrigo`; a frente do banco é a
+  rua, a laje do asfalto que o mundo recusava: a rodada `d3-4a_g`); a cadeira de fio em volta de 25% das mesas da
   calçada da 3I (o corte da 3D).
 - **Nada flutuando** (o `Presos4ATest`: 322 modelos, nenhum solto) e a regra do mundo na conta (o `Frente4ATest`).
 - **As regras do mundo de todas as frentes valem na conta da 4A** (10/11/2026: a rodada do módulo inteiro achou 4 quebras de verdade, todas
@@ -932,10 +933,10 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   no quarto de cima), o parque e a praça (a lixeira), o shopping, a escola, a casa, o sobrado e o edifício (a mochila), o terminal e o
   presídio (os outros 12 tipos iguais). Nos prédios, 43.624 móveis de antes no lugar, 1.140 nos pedaços refeitos (a imigração, o free shop,
   a revistaria e a ala cortada) e 441 novos fora deles; nas bases, 33.131 no lugar e 3.440 trocados no lugar; na indústria, 44.875 no lugar
-  e 1.567 nos refeitos. O custo da conta do prédio: de 8% a 14% a mais (~5,7 ms por prédio; o terminal lê as marcas dos portões no desenho
-  cru, uma vez por terminal).
+  e 1.567 nos refeitos. O custo da conta do prédio: de -1% a +14% nas 4 voltas medidas (o ruído da máquina com outro build: de 5 a 8 ms
+  por prédio; o terminal lê as marcas dos portões no desenho cru, uma vez por terminal).
 - **Medido na rua e na casa** (o mesmo teste): a lixeira seletiva em 28% das praças, 22% dos pátios de escola e 56% dos shoppings (a de inox
-  na parede também), na calçada de 3 dos 37 mercados, em 17 abrigos da avenida das 7 cidades e no metrô (221 no chão, 26 na parede, em 20
+  na parede também), na calçada de 3 dos 37 mercados, em 27 abrigos da avenida das 7 cidades e no metrô (221 no chão, 26 na parede, em 20
   metrôs, as que assentam no plano do chunk); a tombada na praça, no pátio, no shopping e no mezanino; a mochila em 8% das salas de aula, 10% dos quartos e 26% dos quartos de
   criança; a cadeira de fio em volta de 1 das 14 mesas da calçada das 7 cidades e das vilas dos mercados (as mesas da 3I são raras; a
   conta, 25% delas).

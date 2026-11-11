@@ -204,21 +204,36 @@ public final class Rua4A {
 				|| dado(o.x(), o.z(), 1) >= NO_ABRIGO) {
 			return;
 		}
-		int ini = (int) (dado(o.x(), o.z(), 2) * 4);
+		// a revisão das fotos (10/11/2026): a frente do banco é a RUA (a laje do asfalto: o mundo recusava a de aro ali) e as costas, o vidro; a
+		// lixeira vai NA PLATAFORMA DO PONTO, de lado do banco, até 2 adiante (a ponta da plataforma, sem banco nem poste no nível dele)
+		Set<Long> plataforma = new HashSet<>();
+		Set<Long> tomadas = new HashSet<>();
+		for (Sinalizacao.Bloco x : o.blocos()) {
+			long k = ((long) x.x() << 32) ^ (x.z() & 0xFFFFFFFFL);
+			if (x.coisa() == Sinalizacao.Coisa.PLATAFORMA) {
+				plataforma.add(k ^ ((long) x.y() << 20));
+			} else {
+				tomadas.add(k ^ ((long) x.y() << 20));
+			}
+		}
+		int ini = (int) (dado(o.x(), o.z(), 2) * 2);
 		for (Sinalizacao.Bloco b : bancos) {
-			for (int q = 0; q < 4; q++) {
-				int d = (ini + q) & 3;
-				int x = b.x() + Comodos.DX[d];
-				int z = b.z() + Comodos.DZ[d];
-				long k = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
-				if (dele.contains(k) || usadas.contains(k)) {
-					continue;
+			for (int q = 0; q < 2; q++) {
+				int d = (b.rumo() + 1 + 2 * ((ini + q) & 1)) & 3;
+				for (int passo = 1; passo <= 2; passo++) {
+					int x = b.x() + passo * Comodos.DX[d];
+					int z = b.z() + passo * Comodos.DZ[d];
+					long k = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+					if (usadas.contains(k) || !plataforma.contains(k ^ ((long) (b.y() - 1) << 20)) || tomadas.contains(k ^ ((long) b.y() << 20))
+							|| tomadas.contains(k ^ ((long) (b.y() + 1) << 20))) {
+						continue;
+					}
+					usadas.add(k);
+					int variante = varianteDeAro(dado(x, z, 3));
+					saida.add(new Rua3I.Item(x, b.y(), z, Mobilia.LIXEIRA_DE_COLETA_SELETIVA, (int) (dado(x, z, 4) * 4), estado(variante, dado(x, z, 5)),
+							variante, Rua3I.Apoio.CHAO));
+					return;
 				}
-				usadas.add(k);
-				int variante = varianteDeAro(dado(x, z, 3));
-				saida.add(new Rua3I.Item(x, b.y(), z, Mobilia.LIXEIRA_DE_COLETA_SELETIVA, (int) (dado(x, z, 4) * 4), estado(variante, dado(x, z, 5)),
-						variante, Rua3I.Apoio.CHAO));
-				return;
 			}
 		}
 	}
