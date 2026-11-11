@@ -1,6 +1,6 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 05/11/2026
+atualizado: 10/11/2026
 cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
@@ -215,6 +215,15 @@ mesmo) e o tronco mais grosso (3 px de raio). O batido cujo poste a rede apaga n
   subestações de 201 cidades em ~29 s; as linhas de 348 rodovias em ~29 s.
 - **As prévias** (`PreviaDaEnergiaTest`): as subestações (3 da metrópole, as 6 formas da vila, as 3 da planta), as torres (a reta e a
   diagonal, nos 4 estados) e os fios de lado (um pedaço ILUMINADA, um MADEIRA e uma sequência derrubada).
+
+## O preso no fio (a decoração parte 3, a frente 4R, 10/11/2026)
+O enfeite da base 7 (a `FichaDosFios.Enfeite`, que o FiosRenderer já desenhava) entra na rede de madeira perto das vilas: a
+`FichaDosFios.doPoste` pergunta ao `Rua4R.fioEnfeitado` no vão esticado do poste de k menor (um só por vão; nada na regra de antes): a
+chance é o vão em blocos sobre 760 (um a cada ~1.600 a 2.000 blocos de rede, a ficha pedia de 1.500 a 3.000), só se uma ponta do trecho é
+vila e o poste fica a até o raio dela mais 600. O enfeite (a pipa 40%, a armação 25%, o tênis 25%, a sacola 10%) no ponto de 0,55 a 0,95 do
+meio-vão; a pipa com a LINHA pendurada até o chão em 45% (a queda de material LINHA). Medido (o Frente4RTest): 61 enfeites em 97 km de rede
+de madeira perto das vilas (a pipa 32, a armação 13, o tênis 10, a sacola 6; a linha 17). A pipa, a armação, o tênis e a sacola também no alto
+de 2,7% dos postes das ruas das vilas (o bloco `pipa_presa`, a Rua4R) e a pipa na árvore morta da praça (o Obras4R).
 
 ## O comando e o roteiro
 

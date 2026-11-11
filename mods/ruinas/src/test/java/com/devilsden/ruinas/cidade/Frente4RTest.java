@@ -593,14 +593,16 @@ class Frente4RTest {
 			}
 		}
 		conta.put("estações vistas", vilas.size());
-		// os aeroportos das metrópoles do mundo (as células de 0 a 23): os miúdos do pátio
+		// os aeroportos das metrópoles do mundo (as células de 0 a 23): os miúdos do pátio, num mundo do método (os aeroportos guardados saem
+		// com ele: o executor não guarda 48 aeroportos até o fim da suíte)
+		Rodovias ra = HashDeAntes.comTudo();
 		for (int cx = 0; cx < 24; cx++) {
 			for (int cz = 0; cz < 24; cz++) {
-				Povoado c = r.povoados().metropoleDaCelula(cx, cz);
+				Povoado c = ra.povoados().metropoleDaCelula(cx, cz);
 				if (c == null) {
 					continue;
 				}
-				for (PlantaDoAeroporto a : r.aeroportos().perto(c.x() - (int) c.raio() - 900, c.z() - (int) c.raio() - 900, c.x() + (int) c.raio() + 900,
+				for (PlantaDoAeroporto a : ra.aeroportos().perto(c.x() - (int) c.raio() - 900, c.z() - (int) c.raio() - 900, c.x() + (int) c.raio() + 900,
 						c.z() + (int) c.raio() + 900, 0)) {
 					if (!aeroportos.add((long) System.identityHashCode(a))) {
 						continue;

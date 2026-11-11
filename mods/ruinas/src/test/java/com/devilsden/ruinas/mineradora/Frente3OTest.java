@@ -171,6 +171,8 @@ class Frente3OTest {
 	 */
 	@Test
 	void aProvaDoLimiteNaIndustria() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		SplittableRandom r = new SplittableRandom(3030);
 		int lotes = 0;
 		int mudadas = 0;
@@ -191,6 +193,8 @@ class Frente3OTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a prova do limite na indústria: %d lotes, %d células mudadas, todas da 3O%n", lotes, mudadas);
 		assertTrue(mudadas > 0);
+			return null;
+		});
 	}
 
 	/** As células que mudam de 'antes' para 'hoje' (falha se alguma não for da 3O ou do que ela pode mexer). */

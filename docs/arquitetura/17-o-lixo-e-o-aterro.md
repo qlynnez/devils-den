@@ -1,6 +1,6 @@
 ---
 title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
-atualizado: 05/11/2026
+atualizado: 10/11/2026
 cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo; desde 05/11/2026, o lixo de verdade da rua da 3I (o Rua3I da decoração: o vento, a calçada da frente, o enganchado, a beira do lote, os miúdos novos; os objetos perdidos e o foco da caçamba na cota do LixoNasRuas)
 ---
 
@@ -170,6 +170,19 @@ cima, virado pelo vento, só a armação) e o calçado (o chinelo, o tênis de l
   sacolas na concertina de 8 de 16 presídios; a banca com os jornais em 10 de 11 abertas (80 cidades); 5 móveis em 3 barricadas; o lugar dos
   ganchos: 22% dos prédios com cerca contra o vento prendem lixo. A variante que define cada coisa sai (o gargalo partido, o copo tombado,
   a pizza aberta, o guarda-chuva virado, o saco aberto pelo nó, a sacola na concertina, o guarda-sol caído e o na mesa).
+
+## O lixão da vila e o fardo de reciclável (a decoração parte 3, a frente 4R, 10/11/2026)
+O `estrada/Lixao4R`: em 10% das vilas (nunca a menos de 2.000 de um aterro), o lixão da BEIRA DA RODOVIA (sem a estrada de terra: a ficha
+deixa), numa rodovia da vila, de 60 a 200 além da borda dela, a 24 do eixo (fora da cerca da 3O), sem terraplenagem (o chão do bioma, nada
+em cima de árvore nem de água). A mancha irregular de 28 a 44 por 22 a 34: os MONTES de lixo compactado de 1 a 4 (o meio mais alto), os
+pneus, o entulho e a laje de entulho, os tambores; no GRANDE (35%), os FARDOS (inteiro, desmanchado, tombado; o queimado só no lixão
+queimado); o QUEIMADO (40%: o chão queimado estático em ~40% da mancha, nada aceso). Nada no caminho: as outras rodovias, os povoados, os
+postos, as indústrias, as bases e os bloqueios militares, os presídios, os aterros, as subestações, os aeroportos e as minas. O CONTRATO
+`Lixao4R.lixao(r, vila)` (o retângulo, o grande, o queimado e o lugar da CARCAÇA, a 4C; os descartes, a decoração); o `perto` lido pelo
+medidor (as raras de longe: "lixões das vilas a até 512", no máximo 1). O FARDO DE RECICLÁVEL (o bloco `fardo_de_reciclavel`: o papelão, a
+PET, a lata, o filme, a sucata; inteiro, desmanchado, tombado, queimado) no lixão e junto do portão de 25% dos armazéns (o Industria4R). Medido
+(o Frente4RTest): o lixão em 10 das 122 vilas (grande 8, pequeno 2, queimado 4), ~790 colunas de mancha cada, 134 fardos. O barraco do
+catador e a cerca caída ficaram de fora (o relatório).
 
 ## Onde quebra, e como se percebe
 - **O monte que sumiu:** a lixeira (ou a caçamba) ficou na coluna de um monte de hoje: o ponto é das Ruínas e vem antes; o monte não

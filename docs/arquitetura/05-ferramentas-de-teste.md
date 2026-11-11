@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 06/11/2026
+atualizado: 10/11/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g
 ---
 
@@ -1553,6 +1553,17 @@ seccionadora na frente; o painel de lado, a menos de 1 bloco; o caminhão na dia
 a até 32.000, como na 2A; o "transformador", que acha o saqueado: o inteiro é o `transformador_no_poste`) e `d3-respostas_b`
 (`teste_d3_respostas_b`, das 11:52 às 11:59: o que faltou). As fotos `dresp_*` e `dresp_b_*`; as inválidas em
 `run/screenshots/invalidas_respostas/`.
+
+### A frente 4R (10/11/2026): o /dd decoracao4r e o roteiro d3-4r
+O `/dd decoracao4r` (IrNa4R): `origem X Z`, `ir COISA INDICE VISTA DIST ALT`, `contar RAIO`, `vitrine` e `vitrine ver N` (a VitrineDa4R:
+uma fileira por bloco da 4R, os estados com a frente para o oeste, a parede de concreto atrás). As COISAS: os prédios (a garagem e a
+desabada, o posto, a porta giratória e a estilhaçada, a gaiola, a teresa, a torre, o heliponto, a tabela e a partida, a cabine, o skate, os
+frades e a pipa da praça), a rua e a rodovia (a fita de pregos e a partida, a pilha, o pisca, o cavalete partido, o cone esmagado, o
+pilarete e o arrancado, o frade da esquina, a vala na pista e na calçada, o tapume do lote, a pipa e o tênis no poste, o sinal de mastro e o
+caído, o lixão e o queimado, a pipa no fio) e as obras do mundo (a pista de obstáculos e o pórtico caído, as macas, os extintores, os
+tombadores, o barrilete, os fardos, a caçamba, a malha, os miúdos do pátio, o terceiro trilho, o auto de linha). As buscas alargam a 2.000,
+6.000, 16.000 e 32.000 (o fio e o terceiro trilho, até 6.000). O Frente4RNasBuscasTest mede cada uma a partir de (-2720, -4573), a semente
+20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas.
 
 ## Onde quebra, e como se percebe
 

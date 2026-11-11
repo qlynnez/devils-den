@@ -134,6 +134,8 @@ public final class Obras4R {
 			int[] c = Obras3R.girar(this.p, this.w0, this.d0, x, z);
 			this.v.por(c[0], y, c[1], peca, rumo + Obras3R.voltas(this.p));
 			this.v.marcar(c[0], y, c[1], 0, Volume.MARCA_4R, codigo);
+			// o cartaz colado da 3R na célula (a face da parede atrás da peça) fica escondido atrás dela: sai
+			this.v.colados().removeIf(m -> m.x() == c[0] && m.y() == y && m.z() == c[1]);
 		}
 
 		void marcar(int x, int y, int z, int tipo, int valor) {

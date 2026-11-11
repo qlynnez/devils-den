@@ -187,6 +187,17 @@ public final class Industria4R {
 					o.por(u0 + a, 0, v0 + s * k, Material.CONCRETO);
 				}
 			}
+			// na erguida, um cilindro debaixo de cada virada da placa (onde ela sobe um bloco: a célula de baixo encosta na placa de antes e na
+			// de cima; nada fica solto no ar)
+			if (estado == EstadoDoTombador.ERGUIDO) {
+				for (int k = 1; k < COMPRIMENTO_DO_TOMBADOR; k++) {
+					int yAntes = 1 + (int) Math.floor((2 + (k - 1) * SUBIDA) / 16);
+					int yAgora = 1 + (int) Math.floor((2 + k * SUBIDA) / 16);
+					if (yAgora > yAntes && o.em(u0 + 1, yAntes, v0 + s * k) == Material.NADA) {
+						o.por(u0 + 1, yAntes, v0 + s * k, Material.TOMBADOR, dir, BlocosDa4R.TOMBADOR_CILINDRO);
+					}
+				}
+			}
 			// os cilindros esticados (a terceira célula, debaixo da placa: o tubo a 45 graus chega nela); na torta, um só
 			int kc = 3;
 			o.por(u0 + 1, 1, v0 + s * kc, Material.TOMBADOR, dir, BlocosDa4R.TOMBADOR_CILINDRO);
@@ -245,10 +256,12 @@ public final class Industria4R {
 				}
 				int raio = (w - (v + 1)) / 2;
 				int cv = v + 1 + raio;
-				if (r.nextDouble() >= BARRILETE) {
+				// o sorteio de cada tanque pela posição dele (o tanque que não cabe não muda o dos outros)
+				SplittableRandom rt = sorteio(Povoados.mistura(o.dado(u, 0, cv, C_LOTE + 1) > 0.5 ? u * 31L + cv : u * 37L + cv * 7L), C_LOTE + 2);
+				if (rt.nextDouble() >= BARRILETE) {
 					continue;
 				}
-				if (barrilete(o, u + raio + 2, cv, r)) {
+				if (barrilete(o, u + raio + 2, cv, rt)) {
 					feitos++;
 					marcos.add(new Desenhos.Marco("barrilete", u + raio + 2.5, cv + 0.5, 1));
 				}

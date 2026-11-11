@@ -92,6 +92,8 @@ class ComercioNaCidadeTest {
 
 	@Test
 	void asVilasTemOBancoAOficinaEAFeira() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int n = 300;
 		int medias = 0;
 		int comBanco = 0;
@@ -132,6 +134,8 @@ class ComercioNaCidadeTest {
 		assertTrue(comOficina >= 0.5 * n && comOficina <= 0.75 * n, "oficinas: " + comOficina);
 		assertTrue(feiras >= 0.08 * n && feiras <= 0.2 * n && feiras <= dadoDaFeira, "feiras: " + feiras + " (o dado " + dadoDaFeira + ")");
 		assertTrue(bancosNaCruz >= 0.7 * bancos, "os bancos fora da cruz: " + bancosNaCruz + " de " + bancos);
+			return null;
+		});
 	}
 
 	@Test
