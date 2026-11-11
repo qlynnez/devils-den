@@ -2331,6 +2331,9 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   das 122 vilas (8%: grande 8, pequeno 2, queimado 4), a mancha de ~790 colunas, os montes de 1 a 4, os fardos no grande.
 - **Os contratos:** `Rua4R.fitasDePregos`, `Rua4R.obrasParadas`, `Rua4R.reservas`, `Lixao4R.lixao`, `Obras4R.garagem` e `garagemNoVolume`,
   `Obras4R.heliponto`, `cabine`, `pistaDeSkate`, `PostosDeSaude.salas` e `caraEm`, `PlantaDaVila.lotesVazios` e `PlantaDaMetropole.lotesVazios`.
+- **Os modelos (o `lab/gera_4r.py`):** o elemento que passa do bloco (de -16 a 32: as folhas da porta giratória, a escada, a tabela) leva a
+  UV explícita dentro de 0 a 16 (`r4_base.uv_dentro`); a conferência do gerador recusa a face com a UV fora do quadro (10/11/2026: sem ela, a
+  metade de baixo das folhas da porta saía roxa e preta, o vizinho do atlas).
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -2368,6 +2371,10 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Peça solta no monumento:** um desenho dos Monumentos deixou algo sem apoio; o Arquiteto faz desabar (vira entulho), e o
   RotatoriaTest reprova (360 desenhos conferidos antes do desabar).
 - **Água na fonte:** não pode haver (nenhum material da rotatória nem peça do desenho é líquido; o RotatoriaTest confere).
+- **Roxo e preto em parte de um bloco (não o cubo inteiro):** uma face de um elemento que passa do bloco ficou sem a `uv`, e a UV pela posição
+  saiu de 0 a 16: o jogo lê o vizinho dela no atlas (a porta giratória da 4R, 10/11/2026). Os blocos da 4R já saem com a UV dentro (o
+  `gera_4r` recusa); em 10/11/2026 ainda havia 106 modelos de outras frentes com face passando mais de 1 px (a banca de jornal, a caçamba de
+  entulho, a correia, a defensa metálica, a máquina de bilhetes).
 - **Prédio no meio da rua:** algum lote encostou na faixa de uma rua. O PlantaDaVilaTest confere
   todas as colunas de todos os prédios.
 - **Bloco voando num prédio:** o desabar do Arquiteto deixou passar algo. O ArquitetoTest confere 400

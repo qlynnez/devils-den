@@ -1557,13 +1557,16 @@ a até 32.000, como na 2A; o "transformador", que acha o saqueado: o inteiro é 
 ### A frente 4R (10/11/2026): o /dd decoracao4r e o roteiro d3-4r
 O `/dd decoracao4r` (IrNa4R): `origem X Z`, `ir COISA INDICE VISTA DIST ALT`, `contar RAIO`, `vitrine` e `vitrine ver N` (a VitrineDa4R:
 uma fileira por bloco da 4R, os estados com a frente para o oeste, a parede de concreto atrás). As COISAS: os prédios (a garagem e a
-desabada, o posto, a porta giratória e a estilhaçada, a gaiola, a teresa, a torre, o heliponto, a tabela e a partida, a cabine, o skate, os
-frades e a pipa da praça), a rua e a rodovia (a fita de pregos e a partida, a pilha, o pisca, o cavalete partido, o cone esmagado, o
+desabada, o posto, a porta giratória e a estilhaçada, a gaiola, a teresa, a torre e a corda da torre, o heliponto, a tabela e a partida, a
+cabine, o skate, os frades e a pipa da praça; a garagem e o posto se veem por fora, o ponto a 1,5 da porta e da fachada; a teresa e a corda,
+pelo lado da parede de onde pendem), a rua e a rodovia (a fita de pregos e a partida, a pilha, o pisca, o cavalete partido, o cone esmagado, o
 pilarete e o arrancado, o frade da esquina, a vala na pista e na calçada, o tapume do lote, a pipa e o tênis no poste, o sinal de mastro e o
 caído, o lixão e o queimado, a pipa no fio) e as obras do mundo (a pista de obstáculos e o pórtico caído, as macas, os extintores, os
 tombadores, o barrilete, os fardos, a caçamba, a malha, os miúdos do pátio, o terceiro trilho, o auto de linha). As buscas alargam a 2.000,
 6.000, 16.000 e 32.000 (o fio e o terceiro trilho, até 6.000). O Frente4RNasBuscasTest mede cada uma a partir de (-2720, -4573), a semente
-20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas.
+20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas. A 1ª rodada (10/11/2026)
+parou no sinal caído, que a busca do jogo não achou a até 32.000 (o roteiro para no comando que falha): o que faltava foi no `d3-4r_b` (o
+mundo teste_d3_4r_b), com o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo da UV, a garagem e o posto por fora).
 
 ## Onde quebra, e como se percebe
 
