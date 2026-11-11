@@ -30,16 +30,40 @@
      "texture": "#cx"
     },
     "east": {
-     "texture": "#cx"
+     "texture": "#cx",
+     "uv": [
+      0.0,
+      13.0,
+      14.5,
+      16.0
+     ]
     },
     "west": {
-     "texture": "#cx"
+     "texture": "#cx",
+     "uv": [
+      1.5,
+      13.0,
+      16.0,
+      16.0
+     ]
     },
     "up": {
-     "texture": "#cx"
+     "texture": "#cx",
+     "uv": [
+      5.0,
+      1.5,
+      11.0,
+      16.0
+     ]
     },
     "down": {
-     "texture": "#cx"
+     "texture": "#cx",
+     "uv": [
+      5.0,
+      0.0,
+      11.0,
+      14.5
+     ]
     }
    }
   },

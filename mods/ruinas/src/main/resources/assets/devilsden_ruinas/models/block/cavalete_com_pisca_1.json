@@ -277,16 +277,40 @@
    ],
    "faces": {
     "north": {
-     "texture": "#l"
+     "texture": "#l",
+     "uv": [
+      2.0,
+      0.0,
+      3.0,
+      1.5
+     ]
     },
     "south": {
-     "texture": "#l"
+     "texture": "#l",
+     "uv": [
+      13.0,
+      0.0,
+      14.0,
+      1.5
+     ]
     },
     "east": {
-     "texture": "#l"
+     "texture": "#l",
+     "uv": [
+      6.6,
+      0.0,
+      7.4,
+      1.5
+     ]
     },
     "west": {
-     "texture": "#l"
+     "texture": "#l",
+     "uv": [
+      8.6,
+      0.0,
+      9.4,
+      1.5
+     ]
     },
     "up": {
      "texture": "#l"

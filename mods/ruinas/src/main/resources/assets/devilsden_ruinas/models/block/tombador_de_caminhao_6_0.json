@@ -30,16 +30,40 @@
      "texture": "#x"
     },
     "east": {
-     "texture": "#x"
+     "texture": "#x",
+     "uv": [
+      0.0,
+      14.0,
+      16.0,
+      16.0
+     ]
     },
     "west": {
-     "texture": "#x"
+     "texture": "#x",
+     "uv": [
+      0.0,
+      14.0,
+      16.0,
+      16.0
+     ]
     },
     "north": {
-     "texture": "#x"
+     "texture": "#x",
+     "uv": [
+      0.0,
+      14.0,
+      16.0,
+      16.0
+     ]
     },
     "south": {
-     "texture": "#x"
+     "texture": "#x",
+     "uv": [
+      0.0,
+      14.0,
+      16.0,
+      16.0
+     ]
     }
    },
    "rotation": {

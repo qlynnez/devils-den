@@ -161,10 +161,22 @@
    ],
    "faces": {
     "north": {
-     "texture": "#inox"
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      14.0,
+      15.0,
+      15.0
+     ]
     },
     "south": {
-     "texture": "#inox"
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      14.0,
+      16.0,
+      15.0
+     ]
     },
     "east": {
      "texture": "#inox"
@@ -173,10 +185,22 @@
      "texture": "#inox"
     },
     "up": {
-     "texture": "#inox"
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      9.9,
+      16.0,
+      11.1
+     ]
     },
     "down": {
-     "texture": "#inox"
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      4.9,
+      16.0,
+      6.1
+     ]
     }
    },
    "rotation": {

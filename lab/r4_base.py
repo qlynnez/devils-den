@@ -193,9 +193,45 @@ def deitar_x(els, sentido=1):
     return saida
 
 
+def uv_auto(el, lado):
+    """A UV que o jogo da a face sem "uv" (o BlockElement.uvsByFace do 1.20.1): o recorte da face pela posicao do elemento."""
+    (x0, y0, z0), (x1, y1, z1) = el["from"], el["to"]
+    return {"down": [x0, 16 - z1, x1, 16 - z0], "up": [x0, z0, x1, z1],
+            "north": [16 - x1, 16 - y1, 16 - x0, 16 - y0], "south": [x0, 16 - y1, x1, 16 - y0],
+            "west": [z0, 16 - y1, z1, 16 - y0], "east": [16 - z1, 16 - y1, 16 - z0, 16 - y0]}[lado]
+
+
+def _no_quadro(a, b):
+    """O trecho [a, b] da UV dentro de 0 a 16: o que cabe desliza para dentro, o maior que 16 encolhe para o quadro inteiro."""
+    if 0 <= a and b <= 16:
+        return a, b
+    w = b - a
+    if w >= 16:
+        return 0.0, 16.0
+    return (0.0, w) if a < 0 else (16.0 - w, 16.0)
+
+
+def uv_dentro(els):
+    """A licao da porta giratoria (10/11/2026): a face sem "uv" de um elemento que passa do bloco (de -16 a 32) pega a UV pela posicao,
+    fora de 0 a 16, e o jogo le o vizinho dela no atlas (o roxo e preto na metade de baixo das folhas da porta). A UV vai explicita, dentro
+    do quadro; a face que ja cabe fica como estava (nenhum outro modelo muda)."""
+    for el in els:
+        for lado, f in el["faces"].items():
+            if "uv" in f:
+                continue
+            u0, v0, u1, v1 = uv_auto(el, lado)
+            if 0 <= min(u0, v0) and max(u1, v1) <= 16:
+                continue
+            a, b = _no_quadro(u0, u1)
+            c, d = _no_quadro(v0, v1)
+            f["uv"] = [round(a, 4), round(c, 4), round(b, 4), round(d, 4)]
+    return els
+
+
 def modelo(nome, texturas_, elementos, particula):
     t = {k: T(v) for k, v in texturas_.items()}
     t["particle"] = T(particula)
+    uv_dentro(elementos)
     g.escrever(os.path.join(ASSETS, "models", "block"), nome, {"parent": "minecraft:block/block", "textures": t, "elements": elementos})
 
 

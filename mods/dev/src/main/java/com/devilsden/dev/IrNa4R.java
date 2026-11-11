@@ -60,7 +60,7 @@ import net.minecraft.server.level.ServerPlayer;
 final class IrNa4R {
 	/** As coisas dos prédios (o desenho: as células da 4R e os contratos). */
 	static final List<String> DOS_PREDIOS = List.of("garagem", "garagem_desabada", "posto", "giratoria", "giratoria_estilhacada", "gaiola", "teresa",
-			"torre", "heliponto", "tabela", "tabela_partida", "cabine", "skate", "frades_praca", "pipa_arvore");
+			"torre", "corda_da_torre", "heliponto", "tabela", "tabela_partida", "cabine", "skate", "frades_praca", "pipa_arvore");
 	/** As da rua (a Rua4R) e da beira da rodovia. */
 	static final List<String> DA_RUA = List.of("fita_de_pregos", "fita_partida", "pilha", "pisca", "cavalete_partido", "cone_esmagado", "pilarete",
 			"pilarete_arrancado", "frade_esquina", "vala_pista", "vala_calcada", "tapume_lote", "pipa_poste", "tenis_poste", "sinal_de_mastro", "sinal_caido",
@@ -116,6 +116,7 @@ final class IrNa4R {
 			case "gaiola" -> new Object[] {Peca.GAIOLA_DE_BOTIJOES, -1, -1};
 			case "teresa" -> new Object[] {Peca.TERESA, -1, -1};
 			case "torre" -> new Object[] {Peca.MANGUEIRA_DA_TORRE, -1, -1};
+			case "corda_da_torre" -> new Object[] {Peca.CORDA_DE_RAPEL, -1, -1};
 			case "tabela" -> new Object[] {Peca.TABELA_DE_BASQUETE, BlocosDa4R.TABELA_TABELA, -1};
 			case "tabela_partida" -> new Object[] {Peca.TABELA_DE_BASQUETE, -1, BlocosDa4R.TABELA_PARTIDA};
 			case "cabine" -> new Object[] {Peca.PAREDE_DA_CABINE, -1, -1};
@@ -134,7 +135,10 @@ final class IrNa4R {
 		for (Predio p : planta.predios()) {
 			if (coisa.equals("posto")) {
 				if (p.tipo() == Predio.Tipo.POSTO_DE_SAUDE) {
-					l.add(achado((p.x0() + p.x1() + 1) / 2.0, p.piso() + 1, (p.z0() + p.z1() + 1) / 2.0, IrNaRua3R.yawDaFrente(p.frente()), "o posto de saúde (" + nome + ")"));
+					// a fachada por fora (a foto da 1ª rodada saía de dentro de uma sala vazia): o ponto a 1,5 da frente do lote, a câmera na rua
+					float yaw = IrNaRua3R.yawDaFrente(p.frente());
+					double[] fora = porFora((p.x0() + p.x1() + 1) / 2.0, (p.z0() + p.z1() + 1) / 2.0, p.x1() - p.x0() + 1, p.z1() - p.z0() + 1, yaw);
+					l.add(achado(fora[0], p.piso() + 1, fora[1], yaw, "o posto de saúde (" + nome + ")"));
 				}
 				continue;
 			}
@@ -150,8 +154,10 @@ final class IrNa4R {
 			if (garagem) {
 				Obras4R.Garagem g = Obras4R.garagem(p, v);
 				if (g != null && (coisa.equals("garagem") || g.estado() == Obras4R.EstadoDaGaragem.DESABADA)) {
-					l.add(achado((g.x0() + g.x1() + 1) / 2.0, g.y(), (g.z0() + g.z1() + 1) / 2.0, IrNaRua3R.yawDoRumo(g.rumoDaPorta()),
-							"a garagem (" + g.estado() + ", " + nome + ")"));
+					// a porta por fora (a 1ª rodada fotografava o chão de dentro): o ponto a 1,5 da parede da porta, a câmera na rua olhando a porta
+					float yaw = IrNaRua3R.yawDoRumo(g.rumoDaPorta());
+					double[] fora = porFora((g.x0() + g.x1() + 1) / 2.0, (g.z0() + g.z1() + 1) / 2.0, g.x1() - g.x0() + 1, g.z1() - g.z0() + 1, yaw);
+					l.add(achado(fora[0], g.y(), fora[1], yaw, "a garagem (" + g.estado() + ", " + nome + ")"));
 				}
 				continue;
 			}
@@ -168,11 +174,21 @@ final class IrNa4R {
 				if ((int) pc[1] >= 0 && (valor & 0xFF) != (int) pc[1] || (int) pc[2] >= 0 && (valor >>> 8 & 0xFF) != (int) pc[2]) {
 					continue;
 				}
-				l.add(achado(p.x0() + k[0] + 0.5, p.piso() + k[1], p.z0() + k[2] + 0.5, IrNaRua3R.yawDaFrente(p.frente()), coisa + " em " + p.tipo() + " (" + nome + ")"));
+				// a teresa e a corda pendem da parede para fora (o rumo da célula): a câmera sai por esse lado, não pela frente do prédio
+				boolean naParede = coisa.equals("teresa") || coisa.equals("corda_da_torre");
+				float yaw = naParede ? IrNaRua3R.yawDoRumo(v.rumo(k[0], k[1], k[2])) : IrNaRua3R.yawDaFrente(p.frente());
+				l.add(achado(p.x0() + k[0] + 0.5, p.piso() + k[1], p.z0() + k[2] + 0.5, yaw, coisa + " em " + p.tipo() + " (" + nome + ")"));
 				break;
 			}
 		}
 		return l;
+	}
+
+	/** O ponto a 1,5 bloco por fora da caixa (o meio em cx, cz; largura em x e em z), no rumo do yaw (só os quatro do eixo). */
+	private static double[] porFora(double cx, double cz, int largX, int largZ, float yaw) {
+		double[] f = Trens.frente(yaw);
+		double meio = Math.abs(f[0]) * largX / 2.0 + Math.abs(f[1]) * largZ / 2.0 + 1.5;
+		return new double[] {cx + f[0] * meio, cz + f[1] * meio};
 	}
 
 	private static Set<Predio.Tipo> tipoDa(String coisa) {
@@ -180,7 +196,7 @@ final class IrNa4R {
 			case "giratoria", "giratoria_estilhacada" -> Set.of(Predio.Tipo.BANCO);
 			case "gaiola" -> Set.of(Predio.Tipo.POSTO, Predio.Tipo.MERCADO);
 			case "teresa" -> Set.of(Predio.Tipo.DELEGACIA);
-			case "torre" -> Set.of(Predio.Tipo.BOMBEIROS);
+			case "torre", "corda_da_torre" -> Set.of(Predio.Tipo.BOMBEIROS);
 			case "tabela", "tabela_partida" -> Set.of(Predio.Tipo.ESCOLA);
 			case "cabine" -> Set.of(Predio.Tipo.PRACA, Predio.Tipo.PARQUE);
 			case "skate" -> Set.of(Predio.Tipo.PARQUE);

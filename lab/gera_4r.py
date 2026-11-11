@@ -79,9 +79,13 @@ def conferir():
                         erros.append("%s: o elemento ao contrario: %s %s" % (m, el["from"], el["to"]))
                 if "rotation" in el and el["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
                     erros.append("%s: o giro %s" % (m, el["rotation"]["angle"]))
-                for f in el["faces"].values():
+                for lado, f in el["faces"].items():
                     if f["texture"][1:] not in dados["textures"]:
                         erros.append("%s: a face cita #%s, que nao esta nas texturas" % (m, f["texture"][1:]))
+                    # a licao da porta giratoria: a UV fora de 0 a 16 le o vizinho no atlas (o roxo e preto)
+                    uv = f.get("uv") or r4_base.uv_auto(el, lado)
+                    if min(uv) < -1e-6 or max(uv) > 16 + 1e-6:
+                        erros.append("%s: a face %s com a UV fora do quadro: %s" % (m, lado, uv))
         if not os.path.exists(os.path.join(ASSETS, "models", "item", nome + ".json")):
             erros.append("%s: falta o modelo do item" % nome)
         if not os.path.exists(os.path.join(LOOT, nome + ".json")):
