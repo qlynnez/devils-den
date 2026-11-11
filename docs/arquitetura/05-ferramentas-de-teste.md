@@ -1541,6 +1541,22 @@ O que as rodadas ensinaram:
 - a trava `vagas/cliente-modpack` é do `rodada_em.sh` enquanto ele roda (os roteiros seguintes da lista também): apagada à mão com a rodada
   viva, o build que esperava entrou no meio dela. Antes de dar a trava por abandonada, conferir o processo.
 
+### A 2ª parte da frente 4C (10/11/2026): as coisas novas do /dd veiculos4c, a vitrine e os roteiros d3-4c2
+As coisas dos cortes da 2ª parte entram nos mesmos `/dd veiculos4c ir|perto|onde|contar COISA` (a busca é o `Busca4C2` do Carros, as mesmas
+funções que o mundo chama, as cidades célula a célula; ela vem antes da da 1ª parte, para os prefixos não trocarem de dono):
+`carro_no_hidrante`, `ambulancia_de_caixa`, `pilha_de_patinetes`, `caminhao_na_rampa`, `moto_de_resgate`, `bicicleta_na_praca`,
+`rede_do_caminhoneiro`, `moto_de_transito`, `patinete_no_patamar`, `porta_do_xadrez`, `picape_do_saque`, `treino_nos_tambores`,
+`viatura_atras`, `armario_aberto`, `mesa_do_atendimento` e `carreta_tombada`. A VITRINE (`VitrineDa4C`) ganhou os itens 39 a 51 no fim da
+fila (a moto de resgate e a de trânsito, o baú com a rede, a picape do saque, a van com o armário, a ambulância de caixa, a porta do xadrez, as
+pilhas de 2, 3 e 4 patinetes, a carreta tombada, o treino nos tambores, a mesa e a cadeira de pé e tombadas); o 51 é um lugar só de miúdos.
+
+Os roteiros: `d3-4c2_a` (a vitrine, 17 fotos, e uma passada do `onde` de cada coisa, das mais baratas às mais caras) e `d3-4c2_b` (as fotos
+do mundo nos pontos que o `onde` achou no JOGO, escritas do log da `_a` pelo `gera_roteiro_4c2.py` do agente, e as refeitas da vitrine). A
+`_a` (`teste_d3_4c2_a`, 10/11/2026, das 23:04 às 23:18 de Brasília): as 16 coisas achadas no jogo, a mais cara a picape do saque (289 s, a
+37.298 blocos), depois a moto de trânsito (177 s, a 13.949) e a rede do caminhoneiro (49 s, a 7.601); as de cidade em menos de 1 s.
+Os testes: o `Frente4C2Test` (as medidas no mundo e a prova da regra de antes), o `Frente4C2PecasTest` (as peças) e o `Busca4C2Test` (cada
+coisa achada a até 24.000 blocos de uma metrópole do mundo 11, e o alvo na lista do chunk dele; 45 s).
+
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
 trás aberta e os malotes) e o 18 (o arrombado capotado): agora 19 itens, do 0 ao 18; a DA 3O põe o POSTE DE MADEIRA atrás dos transformadores

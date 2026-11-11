@@ -290,6 +290,7 @@ class Frente4C2Test {
 						n.merge("picape_do_saque", 1, Integer::sum);
 						assertTrue((c.extras() & TipoDeCarro.PICAPE.bit("cacamba_rolo")) != 0, "a picape do saque sem o rolo de cabo");
 						assertTrue(Math.hypot(c.x() - m.x(), c.z() - m.z()) < 2, "a picape longe do marco");
+						assertEquals(m.y() + 1, c.chao(), 1e-9, "a picape fora do piso do sítio (o marco de altura 0 é o piso)");
 					}
 				}
 			}

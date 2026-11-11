@@ -34,8 +34,16 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * <li>A BICICLETA INFANTIL NA PRAÇA DA VILA (o corte da 4C da 1ª parte; a RU 16: "20% das praças"): no lote PRACA da vila, num chão livre do
  * desenho (o Vagas.cabe, com o coreto e os bancos), longe das motos do mototáxi.</li>
  * <li>O CARRO NO HIDRANTE TORTO (o corte da 1C; o plano-onda1 §3: "1 de cada 4 hidrantes tortos", o sal 0xCA77_0053): a conta do carro batido no
- * poste (o NoPoste, com o poste de mentira no lugar do hidrante e o sal dele): a frente amassada na forma do poste, de 45 a 70 graus da rua.</li>
+ * poste (o NoPoste, com o poste de mentira no lugar do hidrante e o sal dele): a frente amassada na forma do poste, de 45 a 70 graus da rua; em
+ * NO_HIDRANTE dos tortos (os 25% da ficha davam 0,71 por 10 km de rua, acima do teto da cena).</li>
+ * <li>A MOTO DE TRÂNSITO E A DE RESGATE (o corte da 1C): TRANSITO das motos da polícia da calçada na pintura de trânsito (o branco e o limão, no
+ * lugar); e, em RESGATE_NO_QUARTEL dos quartéis, a moto de resgate na calçada da frente (a cor dos bombeiros com o branco, socorro_chama, socorro_cruz, os alforjes).</li>
+ * <li>A REDE DO CAMINHONEIRO (o corte da 3D): REDE dos baús sozinhos e de rodas da rodovia com a rede_de_dormir armada debaixo.</li>
+ * <li>O CAMINHÃO DE LIXO NA RAMPA DO ATERRO (o corte da 1C e da 3C): em NA_RAMPA dos aterros, o caminhão da plataforma (a mesma semente) vai à
+ * rampa, assentado nas rodas pelo chão dela (o corpo inteiro inclinado); muda de lugar em vez de somar (a catraca do medidor).</li>
  * </ul>
+ * As peças (a porta do xadrez, a pilha de patinetes, o patinete no patamar, o armário da van) estão no Pecas4C2; a carreta, a mesa e a cadeira do
+ * atendimento de solo no AtendimentoDeSolo.extrasDa4C2; a picape do saque no NaIndustria; a viatura atrás do arrombado no CarrosFortes.
  */
 public final class Veiculos4C2 {
 	/** O sal do carro no hidrante (a reserva do plano-onda1 §3, a 1C). */
