@@ -46,7 +46,9 @@ META = {
     "massa": 3.2,           # o furgão equipado (~3,5 t) contra o hatch (~1,1 t)
     "amassa": True,
     "fundoSemRodas": 3,
-    "extras": {"giroflex": 0.80, "ar": 0.45},
+    # o armário de dentro aberto (a 2ª parte da frente 4C, 10/11/2026): chance 0, o lugar liga (Pecas4C2: a van do socorro do hospital); o
+    # nome vem depois dos de antes (o bit é a ordem alfabética: os de antes não andam)
+    "extras": {"giroflex": 0.80, "ar": 0.45, "van_armario_aberto": 0.0},
     "cores": [["D8D6CE", 50], ["E2DFD6", 30], ["CEC6B0", 20]],
     # a faixa da cidade (o laranja da especificação saiu: com a ferrugem por cima, a faixa laranja lia como
     # uma tira de ferrugem; o verde entrou no lugar)
@@ -172,4 +174,25 @@ def modelo():
     m.grupo("extra_ar", (0, 40, 0))
     m.cubo("ar", (-7, 40, 4), (7, 42, 18), "aco", grupo="extra_ar")
     gc.rodas(m, meio - 2, -30, 30, raio=5)
+    armario_aberto(m)
     return m
+
+
+def armario_aberto(m):
+    """O ARMÁRIO DE DENTRO ABERTO (a 2ª parte da frente 4C, 10/11/2026; o corte da 2C, a ficha SA 37 do socorro interrompido: "o armário de
+    dentro está aberto"; extra_van_armario_aberto, a chance 0: quem liga é o lugar, mods/carros Pecas4C2). O armário é o cubo fixo de antes
+    (x 10 a 15, y 13 a 30, z -18 a -9, a face aberta em x 10, para o corredor): por cima da face, o LADO DE DENTRO (o fundo escuro, 0,3 px para
+    fora dela) com as três PRATELEIRAS VAZIAS de aço, e a PORTINHA aberta, presa na quina da frente (z -18) e girada 80 graus para o corredor:
+    pela porta de trás aberta, vê-se a face de dentro dela e o armário vazio. Os cubos depois de todos os de antes (o sorteio das texturas dos
+    de antes não anda). A maca e o resto ficam (a maca é cubo fixo do modelo). Proposta do agente."""
+    g = "extra_van_armario_aberto"
+    m.grupo(g, (0, 0, 0))
+    # o lado de dentro: o fundo escuro, um plano a 0,3 px da face do armário (só a face do corredor pintada)
+    m.cubo("armario_fundo", (9.7, 14, -17), (9.7, 29, -10), "nada", faces={"o": "cor:2A2826"}, grupo=g)
+    # as prateleiras vazias: as chapas finas saindo do fundo (a face encostada nele, escondida)
+    for k, y in enumerate((17.5, 21.5, 25.5)):
+        m.cubo(f"armario_prateleira_{k}", (8.2, y, -17), (9.7, y + 0.6, -10), "cor:8A8A84", faces={"l": "nada"}, grupo=g)
+    # a portinha: fechada, cobriria a face (x 9,5 a 10); aberta, girada na quina da frente (o pivô em x 10, z -18) para o corredor
+    gp = "armario_portinha"
+    m.grupo(gp, (10, 13, -18), pai=g, rotacao=(0, -80, 0))
+    m.cubo("armario_porta", (9.5, 13.5, -18), (10, 29.5, -9), "plastico", faces={"l": "cor:6E6C66"}, grupo=gp)

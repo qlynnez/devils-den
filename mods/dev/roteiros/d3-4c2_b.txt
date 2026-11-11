@@ -1,0 +1,36 @@
+# A 2ª PARTE DA FRENTE 4C (10/11/2026), a rodada b: as FOTOS DO MUNDO nos pontos que o JOGO achou na passada do onde da rodada a (o log
+# saida_d3-4c2_a.log), num mundo NOVO (teste_d3_4c2_b), a semente 20261003. Cada coisa: a câmera vai ao ponto (o /dd ir), primeiro alta em cima
+# (os chunks se desenham), depois o /dd veiculos4c perto (só as duas primeiras buscas, a partir do ponto) na vista da foto. Os saltos longos
+# esperam o chunk ganhar desenho.
+# ⚑ MODELO: os pontos ainda não existem (a rodada a não rodou); depois dela, rode o gera_roteiro_4c2.py b, que lê o log e escreve este.
+mundo teste_d3_4c2_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+# ------------------------------------------------------------------------------------------ a cidade: a rua e a calçada
+# moto_de_transito: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_moto_de_transito, na vista diagonal 3 1
+# pilha_de_patinetes: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_pilha_de_patinetes, na vista diagonal 3 2
+# ambulancia_de_caixa: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_ambulancia_de_caixa, na vista diagonal_tras 8 3
+# carro_no_hidrante: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_carro_no_hidrante, na vista frente 5 2
+# bicicleta_na_praca: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_bicicleta_na_praca, na vista diagonal 3 1
+# ------------------------------------------------------------------------------------------ os quartéis, as delegacias e os hospitais
+# moto_de_resgate: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_moto_de_resgate, na vista diagonal 3 1
+# treino_nos_tambores: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_treino_nos_tambores, na vista lado 5 2
+# armario_aberto: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_armario_aberto, na vista tras 6 1
+# porta_do_xadrez: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_porta_do_xadrez, na vista diagonal 4 3
+# ------------------------------------------------------------------------------------------ o metrô (o patamar fica no acesso, embaixo da rua)
+# patinete_no_patamar: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_patinete_no_patamar, na vista frente 2 1
+# ------------------------------------------------------------------------------------------ as rodovias
+# rede_do_caminhoneiro: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_rede_do_caminhoneiro, na vista lado 7 1
+# viatura_atras: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_viatura_atras, na vista diagonal 10 4
+# ------------------------------------------------------------------------------------------ o aterro, o aeroporto e o distrito
+# caminhao_na_rampa: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_caminhao_na_rampa, na vista lado 10 3
+# carreta_tombada: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_carreta_tombada, na vista diagonal 6 3
+# mesa_do_atendimento: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_mesa_do_atendimento, na vista diagonal 4 2
+# picape_do_saque: SEM PONTO: o ponto vem do log da rodada a, pelo gera_roteiro_4c2.py b. A foto seria a d4c2_picape_do_saque, na vista diagonal_tras 6 3

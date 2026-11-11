@@ -778,8 +778,9 @@ class TrensTest {
 			// de reboque, o motor no berço, o canopi e o tanque subalar), 20 também
 			// ⛑ 31/10/2026 (a frente 3C): a porta arrancada do carro-forte (a peça solta de 4 cubos), 8
 			// ⛑ 05/11/2026 (a frente 4C): a pá do rotor solta (a pá fina de poucos cubos), 8
+			// ⛑ 10/11/2026 (a 2ª parte da 4C): a porta arrancada do xadrez (a peça solta de 5 cubos), 8
 			int minimo = t.aviao() ? 8 : JuntoDosCarros.TIPOS.contains(t) || MilitaresTest.PECAS_DA_2C.contains(t)
-					|| t == TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE || t == TipoDeCarro.PECA_PA_DO_ROTOR ? 8 : 50;
+					|| t == TipoDeCarro.PECA_PORTA_DO_CARRO_FORTE || t == TipoDeCarro.PECA_PA_DO_ROTOR || t == TipoDeCarro.PECA_PORTA_DO_XADREZ ? 8 : 50;
 			assertTrue(b.pintadas() > minimo, t + ": as faces pintadas (" + b.pintadas() + ")");
 			// ⛑ 30/10/2026 (a frente 2C): o carro do teto cortado é o da rua sem o teto; as brigas que o original já tem (a caixa de roda na
 			// lataria, o aro no pneu: a geometria de antes dele, que este teste não confere) são dele, como as da cópia embutida; as que o

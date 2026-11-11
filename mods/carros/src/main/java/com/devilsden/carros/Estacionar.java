@@ -205,6 +205,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			// treino, a bicicleta infantil na praça, o carro no hidrante torto: Veiculos4C2); passam pelos filtros, como os outros
 			if (RegraDa4C2.ativa()) {
 				Veiculos4C2.noChunk(rodovias, x0, z0, carros, poses, miudos3C);
+				// as peças da 2ª parte (Pecas4C2): a van do socorro com o armário aberto (no lugar) e a pilha de patinetes na calçada
+				Pecas4C2.noChunk(rodovias, x0, z0, carros);
 			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
@@ -315,11 +317,19 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		if (RegraDa4C.ativa()) {
 			doAeroporto = new ArrayList<>(Aeroporto4C.noPatio(rodovias, doAeroporto, x0, z0));
 		}
+		// a 2ª parte da 4C (10/11/2026): a carreta tombada da cena largada, depois de todos (AtendimentoDeSolo.extrasDa4C2)
+		if (RegraDa4C2.ativa()) {
+			doAeroporto.addAll(AtendimentoDeSolo.perto4C2(rodovias, x0, z0, x0 + 15, z0 + 15));
+		}
 		List<Carro> dosHangares = Destrocos2C.hangaresPerto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		List<Miudos2C.Miudo> miudos2C = miudos2C(rodovias, x0, z0);
 		// a frente 4C: os calços na roda do nariz e as caixas de isopor do pátio
 		if (RegraDa4C.ativa()) {
 			miudos2C.addAll(Aeroporto4C.miudosPerto(rodovias, x0, z0));
+		}
+		// a 2ª parte da 4C: a mesa e a cadeira da cena largada
+		if (RegraDa4C2.ativa()) {
+			miudos2C.addAll(AtendimentoDeSolo.miudosPerto4C2(rodovias, x0, z0, x0 + 15, z0 + 15));
 		}
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
@@ -329,6 +339,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// a frente 3C (31/10/2026): a porta arrancada do carro-forte da rodovia, deitada atrás dele (o mundo escolhe o lugar que serve)
 		if (RegraDa3C.ativa()) {
 			pecasSoltas.addAll(Veiculos3C.pecasSoltas(rodovias, x0, z0));
+		}
+		// a 2ª parte da 4C (10/11/2026; Pecas4C2): a porta arrancada do xadrez atrás do camburão e os patinetes nos patamares do metrô
+		if (RegraDa4C2.ativa()) {
+			pecasSoltas.addAll(Pecas4C2.pecasSoltas(rodovias, x0, z0, carros));
 		}
 		// o que caiu dos virados com a bicicleta em cima ou a moto na caçamba (a atualização de variação, 17/10/2026): a bicicleta e a moto
 		// deitadas do lado, postas como as peças

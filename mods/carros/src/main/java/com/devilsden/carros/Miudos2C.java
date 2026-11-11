@@ -31,7 +31,9 @@ public final class Miudos2C {
 		CAIXA_DE_ISOPOR, CALCO_DE_RODA, ROLO_DE_MANGUEIRA, CILINDRO_DE_AR,
 		/** A 2ª parte da 4C (10/11/2026): o TAMBOR das Ruínas (o bloco delas, sem forma nem cor), debaixo do carro de treino. No fim: a decoração
 		 * guarda o miúdo pelo ordinal (Mobiliar), e os de antes não andam. */
-		TAMBOR
+		TAMBOR,
+		/** A 2ª parte da 4C (10/11/2026): a MESA DOBRÁVEL e a CADEIRA DE PLÁSTICO das Ruínas (os blocos delas), no atendimento de solo largado. */
+		MESA_DOBRAVEL, CADEIRA_DE_PLASTICO
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -87,10 +89,27 @@ public final class Miudos2C {
 			case CALCO_DE_RODA -> BlocosCarros.CALCO_DE_RODA;
 			case ROLO_DE_MANGUEIRA -> BlocosCarros.ROLO_DE_MANGUEIRA;
 			case CILINDRO_DE_AR -> BlocosCarros.CILINDRO_DE_AR;
-			case CONE, TAMBOR -> null;
+			case CONE, TAMBOR, MESA_DOBRAVEL, CADEIRA_DE_PLASTICO -> null;
 		};
 		if (m.coisa() == Coisa.TAMBOR) {
 			return com.devilsden.ruinas.BlocosRuinas.TAMBOR.defaultBlockState();
+		}
+		if (m.coisa() == Coisa.MESA_DOBRAVEL || m.coisa() == Coisa.CADEIRA_DE_PLASTICO) {
+			// os blocos das Ruínas pela FACING (o rumo, como no BlocoMiudo) e a FORMA (a mesa: 0 de pé, 2 tombada de lado; a cadeira: 0 de pé, 1
+			// tombada de costas); a VARIANTE da cadeira é a cor (0 a branca encardida, 1 a verde)
+			net.minecraft.core.Direction d = switch (m.rumo() & 3) {
+				case 1 -> net.minecraft.core.Direction.EAST;
+				case 2 -> net.minecraft.core.Direction.SOUTH;
+				case 3 -> net.minecraft.core.Direction.WEST;
+				default -> net.minecraft.core.Direction.NORTH;
+			};
+			if (m.coisa() == Coisa.MESA_DOBRAVEL) {
+				return com.devilsden.ruinas.BlocosMilitares.MESA_DOBRAVEL.defaultBlockState().setValue(com.devilsden.ruinas.bloco.Letreiro.FACING, d)
+						.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, m.forma() == 2 ? 2 : 0);
+			}
+			return com.devilsden.ruinas.BlocosDaIndustria.CADEIRA_DE_PLASTICO.defaultBlockState().setValue(com.devilsden.ruinas.bloco.Letreiro.FACING, d)
+					.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, m.forma() == 1 ? 1 : 0)
+					.setValue(com.devilsden.ruinas.bloco.PecaComVariante.VARIANTE, m.cor() & 1);
 		}
 		return b == null ? BlocosDaPolicia.CONE.defaultBlockState() : b.estado(m.forma(), m.cor(), m.rumo());
 	}

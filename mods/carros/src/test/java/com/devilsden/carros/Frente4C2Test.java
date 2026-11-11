@@ -1,6 +1,7 @@
 package com.devilsden.carros;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -202,6 +203,68 @@ class Frente4C2Test {
 				}
 			}
 		}
+		// o caminhão do aterro na rampa e a carreta, a mesa e a cadeira do atendimento de solo largado
+		for (long sal : new long[] {11, 22}) {
+			Rodovias r = ComposicoesTest.mundo(sal);
+			Set<Long> aterros = new HashSet<>();
+			Set<Long> aeroportos = new HashSet<>();
+			for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+				for (com.devilsden.ruinas.residuos.PlantaDoAterroSanitario p : com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(r).perto(m.x() - 3000,
+						m.z() - 3000, m.x() + 3000, m.z() + 3000, 0)) {
+					if (!aterros.add(p.cidade().semente())) {
+						continue;
+					}
+					n.merge("aterros", 1, Integer::sum);
+					Veiculos4C2.Rampa rp = Veiculos4C2.naRampa(p);
+					if (rp != null) {
+						n.merge("caminhao_na_rampa", 1, Integer::sum);
+						assertTrue(Math.abs(rp.entra().inclinacao()) >= 3, "o caminhão da rampa sem a inclinação: " + rp.entra().inclinacao());
+						assertEquals(rp.sai().semente(), rp.entra().semente(), "o caminhão da rampa não é o da plataforma");
+					}
+				}
+				for (com.devilsden.ruinas.cidade.PlantaDoAeroporto p : r.aeroportos().perto(m.x() - 1500, m.z() - 1500, m.x() + 1500, m.z() + 1500, 0)) {
+					if (!aeroportos.add(p.sitio().semente())) {
+						continue;
+					}
+					AtendimentoDeSolo.Patio base = AtendimentoDeSolo.doAeroporto(p);
+					if (base.posicaoDaCena() < 0) {
+						continue;
+					}
+					// os de antes não mudam: o pátio da 2C é o mesmo na regra de antes, e o da 2ª parte vem à parte, fora das colunas deles
+					assertEquals(RegraDa4C2.naRegraDeAntes(() -> AtendimentoDeSolo.doAeroporto(p)).veiculos(), base.veiculos(), "o pátio da 2C mudou");
+					assertTrue(RegraDa4C2.naRegraDeAntes(() -> AtendimentoDeSolo.extrasDa4C2(p, r)).veiculos().isEmpty(), "a 2ª parte na regra de antes");
+					AtendimentoDeSolo.Patio pt = AtendimentoDeSolo.extrasDa4C2(p, r);
+					n.merge("cenas_do_atendimento", 1, Integer::sum);
+					if (base.largada().apressas()) {
+						n.merge("largadas_as_pressas", 1, Integer::sum);
+					}
+					Set<Long> colunas = new HashSet<>();
+					for (Miudos2C.Miudo mi : base.miudos()) {
+						colunas.add(AtendimentoDeSolo.coluna(mi.x(), mi.z()));
+					}
+					for (Miudos2C.Miudo mi : Aeroporto4C.doAeroporto(p, r).miudos()) {
+						colunas.add(AtendimentoDeSolo.coluna(mi.x(), mi.z()));
+					}
+					for (NoAeroporto.NoPatio v : pt.veiculos()) {
+						assertEquals(TipoDeCarro.CARRETA_DE_CONTEINER, v.carro().tipo(), "a 2ª parte pôs outro veículo na cena");
+						assertEquals(90, Math.abs(v.carro().rolagem()), 1e-6, "a carreta da cena de pé");
+						assertTrue(base.largada().apressas(), "a carreta tombada fora da largada às pressas");
+						for (Pegada.Celula cel : Pegada.celulas(v.carro())) {
+							assertFalse(colunas.contains(AtendimentoDeSolo.coluna(cel.x(), cel.z())), "a carreta em cima de um miúdo de antes");
+						}
+						n.merge("carreta_tombada", 1, Integer::sum);
+					}
+					for (Miudos2C.Miudo mi : pt.miudos()) {
+						assertFalse(colunas.contains(AtendimentoDeSolo.coluna(mi.x(), mi.z())), "o miúdo da 2ª parte na coluna de um de antes");
+						if (mi.coisa() == Miudos2C.Coisa.MESA_DOBRAVEL) {
+							n.merge("mesa_do_atendimento", 1, Integer::sum);
+						} else if (mi.coisa() == Miudos2C.Coisa.CADEIRA_DE_PLASTICO) {
+							n.merge("cadeira_do_atendimento", 1, Integer::sum);
+						}
+					}
+				}
+			}
+		}
 		// a picape do saque do cobre no marco da 3O (os distritos das indústrias dos dois mundos)
 		for (long sal : new long[] {11, 22}) {
 			Rodovias r = ComposicoesTest.mundo(sal);
@@ -235,7 +298,8 @@ class Frente4C2Test {
 		System.out.printf(Locale.ROOT, "[medida] os cortes da 2ª parte da 4C: %s; a rede %.2f por 10 km de rodovia%n", n, rede);
 		assertTrue(rede <= 0.5, "a rede do caminhoneiro passa de 0,5 por 10 km: " + rede);
 		for (String c : new String[] {"ambulancia_de_caixa_na_rua", "treino_nos_tambores", "bicicleta_na_praca", "carro_no_hidrante", "viatura_atras",
-				"moto_de_transito", "moto_de_resgate", "rede_do_caminhoneiro", "picape_do_saque"}) {
+				"moto_de_transito", "moto_de_resgate", "rede_do_caminhoneiro", "picape_do_saque", "caminhao_na_rampa", "carreta_tombada", "mesa_do_atendimento",
+				"cadeira_do_atendimento"}) {
 			assertTrue(n.getOrDefault(c, 0) > 0, "nenhum " + c);
 		}
 		// o raro fica raro: até 60% dos lugares (o carro de treino, o hidrante torto, a praça, a van da rua)
@@ -304,6 +368,13 @@ class Frente4C2Test {
 					assertEquals(a.x(), h.x(), 1e-9, "a de trânsito saiu do lugar");
 					assertEquals(a.extras(), h.extras(), "a de trânsito mudou os acessórios");
 					trocas.merge("moto_de_transito", 1, Integer::sum);
+				} else if (a.tipo() == TipoDeCarro.AMBULANCIA && h.tipo() == TipoDeCarro.AMBULANCIA
+						&& h.extras() == (a.extras() | TipoDeCarro.AMBULANCIA.bit("van_armario_aberto"))) {
+					assertEquals(a.x(), h.x(), 1e-9, "a van do armário saiu do lugar");
+					trocas.merge("armario_aberto", 1, Integer::sum);
+				} else if (a.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO && h.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO) {
+					// o caminhão da plataforma do aterro que foi para a rampa (a mesma semente)
+					trocas.merge("caminhao_na_rampa", 1, Integer::sum);
 				} else if (a.tipo() == TipoDeCarro.CAMINHAO_BAU && h.tipo() == TipoDeCarro.CAMINHAO_BAU) {
 					assertEquals(a.extras() | TipoDeCarro.CAMINHAO_BAU.bit("rede_de_dormir"), h.extras(), "o baú mudou além da rede");
 					assertEquals(a.x(), h.x(), 1e-9, "o baú da rede saiu do lugar");
@@ -323,6 +394,7 @@ class Frente4C2Test {
 			// atrás do arrombado
 			for (Carro c : deHoje) {
 				String novo = c.tipo() == TipoDeCarro.MOTO_DA_POLICIA && (c.extras() & TipoDeCarro.MOTO_DA_POLICIA.bit("socorro_cruz")) != 0 ? "moto_de_resgate"
+						: c.tipo() == TipoDeCarro.PECA_PILHA_DE_PATINETES ? "pilha_de_patinetes"
 						: c.tipo() == TipoDeCarro.BICICLETA_INFANTIL ? "bicicleta_na_praca"
 						: NoPoste.batidoNoPoste(c) ? "carro_no_hidrante"
 						: c.tipo() == TipoDeCarro.POLICIA ? "viatura_atras" : null;

@@ -58,6 +58,9 @@ public final class Veiculos4C2 {
 	public static final long SAL_DA_REDE = 0xCA77_008FL;
 	/** A rede do caminhoneiro (o corte da 3D): no caminhão baú sozinho, de rodas, da Frota da rodovia (proposta do agente). */
 	static final double REDE = 0.06;
+	public static final long SAL_DA_RAMPA = 0xCA77_005BL;
+	/** O caminhão do aterro na rampa (o corte da 3C/1C): em NA_RAMPA dos aterros, o da plataforma vai para o meio da rampa (o número é o mesmo). */
+	static final double NA_RAMPA = 0.5;
 	/** O tambor das Ruínas (o bloco de 11 x 15 x 11 px): o carro de treino em cima dele, sem as rodas. */
 	static final double ALTURA_DO_TAMBOR = 15 / 16.0;
 
@@ -68,6 +71,7 @@ public final class Veiculos4C2 {
 	private static final Map<Long, Optional<Carro>> DOS_HIDRANTES = new ConcurrentHashMap<>();
 	private static final Map<Long, List<Item>> DAS_PRACAS = new ConcurrentHashMap<>();
 	private static final Map<Long, List<Item>> DOS_QUARTEIS = new ConcurrentHashMap<>();
+	private static final Map<Long, Optional<Rampa>> DAS_RAMPAS = new ConcurrentHashMap<>();
 
 	private Veiculos4C2() {
 	}
@@ -76,6 +80,8 @@ public final class Veiculos4C2 {
 		DOS_HIDRANTES.clear();
 		DAS_PRACAS.clear();
 		DOS_QUARTEIS.clear();
+		DAS_RAMPAS.clear();
+		Pecas4C2.esquecer();
 	}
 
 	/**
@@ -159,6 +165,13 @@ public final class Veiculos4C2 {
 		for (Item it : quarteisPerto(rodovias, x0, z0, x0 + 15, z0 + 15)) {
 			carros.add(it.carro());
 		}
+		// o caminhão do aterro na rampa (sai o da plataforma, entra o da rampa: o mesmo número)
+		for (Rampa rp : rampasPerto(rodovias, x0, z0, x0 + 15, z0 + 15)) {
+			carros.remove(rp.sai());
+			if (!carros.contains(rp.entra())) {
+				carros.add(rp.entra());
+			}
+		}
 		// a bicicleta infantil na praça da vila e o carro no hidrante torto
 		for (Item it : pracasPerto(rodovias, x0, z0, x0 + 15, z0 + 15)) {
 			carros.add(it.carro());
@@ -210,6 +223,69 @@ public final class Veiculos4C2 {
 			return null;
 		}
 		return caixa;
+	}
+
+	// ============================================================================================== o caminhão de lixo na rampa do aterro
+	/** O caminhão que sai (o da plataforma) e o que entra (o mesmo, no meio da rampa, o corpo inteiro inclinado). */
+	record Rampa(Carro sai, Carro entra) {
+	}
+
+	/** As rampas dos aterros perto (o aterro que encosta no retângulo alargado). */
+	static List<Rampa> rampasPerto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
+		List<Rampa> l = new ArrayList<>();
+		int a = NaColeta.ALCANCE;
+		for (com.devilsden.ruinas.residuos.PlantaDoAterroSanitario p : com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.de(rodovias).perto(x0 - a,
+				z0 - a, x1 + a, z1 + a, 0)) {
+			if (DAS_RAMPAS.size() > 1024) {
+				DAS_RAMPAS.clear();
+			}
+			DAS_RAMPAS.computeIfAbsent(p.cidade().semente(), k -> Optional.ofNullable(naRampa(p))).ifPresent(l::add);
+		}
+		return l;
+	}
+
+	/**
+	 * O caminhão do aterro 'p' na RAMPA (NA_RAMPA dos aterros; a lista: "o corpo inteiro inclinado"): o da plataforma (a mesma pintura e a mesma
+	 * semente), de tampa fechada, no lugar da rampa que o aterro publica (o meio dela, o rumo ao longo), assentado nas rodas pelo chão da rampa
+	 * (os degraus de 1 bloco: a suspensão da Frota dá a inclinação). Null se não sorteou, não tem rampa ou não assenta.
+	 */
+	static Rampa naRampa(com.devilsden.ruinas.residuos.PlantaDoAterroSanitario p) {
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(p.cidade().semente() ^ SAL_DA_RAMPA));
+		if (q.nextDouble() >= NA_RAMPA) {
+			return null;
+		}
+		com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.LugarDoCaminhao rampa = null;
+		com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.LugarDoCaminhao plataforma = null;
+		for (com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.LugarDoCaminhao l : p.lugaresDoCaminhao()) {
+			if (l.cena() == com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.Cena.RAMPA) {
+				rampa = l;
+			} else if (l.cena() == com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo.Cena.PLATAFORMA) {
+				plataforma = l;
+			}
+		}
+		if (rampa == null || plataforma == null) {
+			return null;
+		}
+		Carro sai = null;
+		for (Carro c : NoAterroSanitario.daPlanta(p)) {
+			if (Math.abs(c.x() - plataforma.x()) < 1e-6 && Math.abs(c.z() - plataforma.z()) < 1e-6) {
+				sai = c;
+			}
+		}
+		if (sai == null) {
+			return null;
+		}
+		TipoDeCarro t = sai.tipo();
+		int extras = NaColeta.acessorios(t, new SplittableRandom(Povoados.mistura(sai.semente() ^ SAL_DA_RAMPA)), false);
+		Carro c = new Carro(t, rampa.x(), rampa.z(), rampa.y(), rampa.rumo(), 0, 0, Postura.Apoio.CHAO, sai.cor(), sai.cor2(), sai.ferrugem(), sai.vidro(),
+				0, -1, -1, 0, extras, 0, sai.semente());
+		int natural = rampa.y() - 1;
+		Carro assentado = Frota.apoiarNasRodas(c, (x, z) -> p.alvo((int) Math.floor(x), (int) Math.floor(z), natural) + 1.0,
+				(bx, bz) -> p.alvo(bx, bz, natural) + 1.0);
+		if (assentado == null || !assentado.deRodas() || !Pegada.temMeio(assentado)) {
+			return null;
+		}
+		return new Rampa(sai, assentado);
 	}
 
 	// ============================================================================================== a rede do caminhoneiro
@@ -372,7 +448,6 @@ public final class Veiculos4C2 {
 				}
 				if (DAS_PRACAS.size() > 2048) {
 					DAS_PRACAS.clear();
-		DOS_QUARTEIS.clear();
 				}
 				l.addAll(DAS_PRACAS.computeIfAbsent(p.semente(), k -> naPraca(rodovias, planta, p)));
 			}
