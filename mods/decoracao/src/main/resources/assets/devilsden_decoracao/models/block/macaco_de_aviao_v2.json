@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "devilsden_decoracao:block/d34_macaco_vermelho",
-    "d34_macaco_vermelho": "devilsden_decoracao:block/d34_macaco_vermelho",
+    "particle": "devilsden_decoracao:block/d34_macaco_camisa",
+    "d34_macaco_camisa": "devilsden_decoracao:block/d34_macaco_camisa",
     "d34_amarela": "devilsden_decoracao:block/d34_amarela",
     "cromado": "devilsden_decoracao:block/cromado"
   },
@@ -26,7 +26,7 @@
             10,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "south": {
           "uv": [
@@ -35,7 +35,7 @@
             10,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "east": {
           "uv": [
@@ -44,7 +44,7 @@
             15,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "west": {
           "uv": [
@@ -53,7 +53,7 @@
             15,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "up": {
           "uv": [
@@ -62,7 +62,7 @@
             10,
             15
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "down": {
           "uv": [
@@ -71,7 +71,7 @@
             10,
             15
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         }
       }
     },

@@ -78,6 +78,13 @@ final class IrNa4A {
 	static final List<String> DO_METRO = List.of("lixeira_metro", "inox_metro");
 	static final List<String> DA_RUA = List.of("lixeira_abrigo");
 	static final int[] ALCANCES_LONGE = {4000, 16000, 32000};
+	/** A base (a 4C: as bases são poucas; a rodada 1 da 4A não achou o console nem a central a até 32.000): mais a de 48.000. */
+	static final int[] ALCANCES_DA_BASE = {4000, 16000, 32000, 48000};
+
+	/** As coisas que a busca leva até 48.000: as da base e o macaco debaixo da asa (o hangar com o avião é raro). */
+	static boolean ateLonge(String coisa) {
+		return DA_BASE.contains(coisa) || coisa.equals("macaco_asa");
+	}
 	static final int[] ALCANCES = {2000, 6000, 16000};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
 	private static final int GUARDADOS = 12;
@@ -203,6 +210,15 @@ final class IrNa4A {
 			for (Guardados.Guardado g : Mobiliar.guardadosDoPredio(r, planta, p)) {
 				if (g.mobilia() == Mobilia.GUARDA_VOLUMES) {
 					l.add(achado(g.x(), g.y(), g.z(), g.rumo(), "o guarda-volumes do loot " + g.variante() + " (" + onde + ")"));
+				}
+			}
+			return l;
+		}
+		if (coisa.equals("macaco_asa")) {
+			// o erguido debaixo da asa é a conta do MUNDO (o plano dos aviões: Aeroporto4A.debaixoDasAsas), não a do prédio
+			if (planta instanceof PlantaDoAeroporto pa) {
+				for (Interiores.Movel m : com.devilsden.decoracao.Aeroporto4A.debaixoDasAsas(r, pa, p)) {
+					l.add(achado(m.x(), m.y(), m.z(), m.rumo(), "o macaco debaixo da asa (" + onde + ")"));
 				}
 			}
 			return l;
@@ -436,7 +452,7 @@ final class IrNa4A {
 	static List<IrNaCampanha.Achado> nasBuscas(Rodovias r, String coisa, int px, int pz, int indice) {
 		List<IrNaCampanha.Achado> achados = List.of();
 		boolean longe = DO_AEROPORTO.contains(coisa) || DO_PRESIDIO.contains(coisa) || DA_BASE.contains(coisa) || DA_INDUSTRIA.contains(coisa);
-		for (int raio : longe ? ALCANCES_LONGE : ALCANCES) {
+		for (int raio : ateLonge(coisa) ? ALCANCES_DA_BASE : longe ? ALCANCES_LONGE : ALCANCES) {
 			achados = achar(r, coisa, px, pz, raio, indice + 1);
 			if (achados.size() > indice) {
 				return achados;

@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "devilsden_decoracao:block/d34_macaco_vermelho",
-    "d34_macaco_vermelho": "devilsden_decoracao:block/d34_macaco_vermelho",
+    "particle": "devilsden_decoracao:block/d34_macaco_camisa",
+    "d34_macaco_camisa": "devilsden_decoracao:block/d34_macaco_camisa",
     "d34_amarela": "devilsden_decoracao:block/d34_amarela",
     "borracha": "devilsden_decoracao:block/borracha",
     "ferro_escuro": "devilsden_decoracao:block/ferro_escuro",
@@ -28,7 +28,7 @@
             10,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "south": {
           "uv": [
@@ -37,7 +37,7 @@
             10,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "east": {
           "uv": [
@@ -46,7 +46,7 @@
             12,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "west": {
           "uv": [
@@ -55,7 +55,7 @@
             12,
             16.0
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "up": {
           "uv": [
@@ -64,7 +64,7 @@
             10,
             12
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "down": {
           "uv": [
@@ -73,7 +73,7 @@
             10,
             12
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         }
       }
     },
@@ -735,7 +735,7 @@
             10,
             13
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "south": {
           "uv": [
@@ -744,7 +744,7 @@
             10,
             13
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "east": {
           "uv": [
@@ -753,7 +753,7 @@
             11,
             13
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "west": {
           "uv": [
@@ -762,7 +762,7 @@
             11,
             13
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "up": {
           "uv": [
@@ -771,7 +771,7 @@
             10,
             11
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         },
         "down": {
           "uv": [
@@ -780,7 +780,7 @@
             10,
             11
           ],
-          "texture": "#d34_macaco_vermelho"
+          "texture": "#d34_macaco_camisa"
         }
       }
     },

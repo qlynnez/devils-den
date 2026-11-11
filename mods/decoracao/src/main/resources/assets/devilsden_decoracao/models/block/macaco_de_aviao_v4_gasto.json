@@ -1,8 +1,8 @@
 {
   "parent": "devilsden_decoracao:block/macaco_de_aviao_v4",
   "textures": {
-    "particle": "devilsden_decoracao:block/d34_macaco_vermelho_gasto",
-    "d34_macaco_vermelho": "devilsden_decoracao:block/d34_macaco_vermelho_gasto",
+    "particle": "devilsden_decoracao:block/d34_macaco_camisa_gasto",
+    "d34_macaco_camisa": "devilsden_decoracao:block/d34_macaco_camisa_gasto",
     "cromado": "devilsden_decoracao:block/cromado_gasto",
     "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
     "d34_amarela": "devilsden_decoracao:block/d34_amarela_gasto"

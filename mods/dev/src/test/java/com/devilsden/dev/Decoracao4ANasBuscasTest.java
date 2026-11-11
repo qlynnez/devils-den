@@ -52,7 +52,7 @@ class Decoracao4ANasBuscasTest {
 				continue;
 			}
 			IrNaCampanha.Achado a = l.get(0);
-			assertTrue(a.distancia() <= 32000, coisa + " além da busca");
+			assertTrue(a.distancia() <= (IrNa4A.ateLonge(coisa) ? 48000 : 32000), coisa + " além da busca");
 			achadas++;
 			t.append(String.format(Locale.ROOT, "%n  %s: a %.0f blocos em (%.0f, %.0f, %.0f) (%d na busca): %s", coisa, a.distancia(), a.ponto()[0],
 					a.ponto()[1], a.ponto()[2], l.size(), a.texto()));

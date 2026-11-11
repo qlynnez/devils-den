@@ -233,7 +233,7 @@ nenhum gancho novo no mundo.
 - **O vestiário e o laboratório** (o refazer, antes do pós-passe da 3I): a entrada tem o refeitório num prédio de uma sala (6 × 10) e o
   escritório de 2 ou 3 andares sem divisão (cada andar uma sala de ~100: o `Desenhos.entrada` e o `predioSimples`); o VESTIÁRIO fica no 2º
   andar do escritório em 55% das entradas (os armários de veneziana na cor de fábrica, cinza ou bege, 35% abertos e vazios; as fileiras de
-  bancos com o cabideiro, o macacão e a toalha; o box, a pia e a privada; os EPIs no chão) e o LABORATÓRIO (a receita do laboratório da
+  bancos com o cabideiro, o macacão e a toalha; o canto do banho, o box, a pia e às vezes a privada, em 60%; os EPIs no chão) e o LABORATÓRIO (a receita do laboratório da
   saúde) num andar de cima que sobra, em 25%. As receitas leem os ambientes de antes (o sorteio do distrito não anda); só os promovidos são
   refeitos, com o sorteio da 4A.
 - **No pós-passe da 3I** (depois dos itens dela e ANTES do turno, para o retoque no mundo ler a conta com e sem o turno alinhadas): o
@@ -246,6 +246,13 @@ nenhum gancho novo no mundo.
   lote, o chão firme, a casca alta ao lado), sem contrato novo das Ruínas.
 - **Os de parede** (o corte da 1F, no fim do `Industria3I.daParede`): o extintor perto de uma porta em 45% dos galpões e dos cômodos da
   entrada, o relógio de parede em 35% do refeitório, do escritório e do vestiário, fora das paredes da 3I.
+- **Medido** (o `Frente4ATest`, 10/11/2026, as 480 obras de 80 distritos): o vestiário em 48 das 80 entradas (o box e a pia em 67% deles, a
+  privada em 27%, os EPIs no chão em 63%; 355 bancos e 353 armários de veneziana), LAB_DA_INDUSTRIA; o reator em 38% dos galpões da
+  química, a ensacadeira em 53% dos dos silos (o saco empedrado no pé dela e os miúdos em 63%), o banco de baterias em 25% das salas da
+  entrada e 12% das da subestação, o caldeirão em 28% dos refeitórios, 105 miúdos no pé dos silos ao ar, 446 extintores e 106 relógios
+  nas paredes. O limite: 44.875 móveis de antes no lugar, 1.567 nos cômodos refeitos (o vestiário e o laboratório), 180 obras com o turno
+  conferidas (a conta com e sem o turno alinhadas); os novos fora dos refeitos: 378 miúdos de verdade, 79 carrinhos de mão, 20 caldeirões,
+  94 reatores, 52 ensacadeiras, 87 bancos de baterias e 141 miúdos dos silos. Todos os da 4A pela regra do mundo (172 de 172 aceitos).
 
 ## O que ficou fraco (para a revisão do dono)
 

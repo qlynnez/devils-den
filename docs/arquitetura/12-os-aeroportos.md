@@ -457,15 +457,24 @@ O terminal, o hangar e a torre por dentro (a chave `RegraDa4A`; ⚑ proposta do 
 - **No terminal**: a PASSARELA ROLANTE parada na espera do internacional (de 6 a 14 trechos, as pontas com o pente ou o fosso), a MÁQUINA
   DE EMBALAR MALAS no saguão (55%: o filme rasgado, o rolo sumido, a mala embrulhada no prato, tombada; a mala e a caixa embrulhadas
   soltas), o GUARDA-VOLUMES na parede do saguão (50%, na cor do terminal; e no loot: o baú do saguão e da restituição vira o guarda-volumes
-  FECHADO em 60%, com o mesmo loot), o MEDIDOR DE BAGAGEM ao lado do balcão do portão (40% dos portões, na cor da companhia), as CAIXAS
-  DESPACHADAS (a corda azul, o barbante, a fita com a etiqueta, o filme verde) na restituição e na fila, a MOCHILA e o CARRINHO DE BEBÊ na
-  fila do último voo.
-- **No hangar**: o MACACO DE AVIÃO (60% dos hangares grandes, de 1 a 4; dobrado na parede, aberto e erguido perto da beira do meio; o
-  ERGUIDO DEBAIXO DA ASA, a sapata no alto, no meio do hangar grande: no mundo só com o avião em cima, `Mobiliar.debaixoDaAsa`, senão o
-  erguido comum) e a PLATAFORMA DE MANUTENÇÃO (30%). **Na torre**: o CONSOLE DE RADAR apagado na cabine (40%).
-- **Medido** (o `Frente4ATest`, 160 terminais (69 internacionais), 160 hangares e 120 torres; 10/11/2026): a imigração em 64 terminais (93%
-  dos internacionais), o free shop em 29 e a revistaria em 45; a passarela em 18 das 407 esperas, a máquina em 29% dos saguões, o
-  guarda-volumes em 23%, o medidor em 6% das esperas (o portão); o macaco em 50% dos hangares, a plataforma em 20%.
+  FECHADO em 60%, com o mesmo loot), o MEDIDOR DE BAGAGEM em 40% dos portões (ao lado do balcão do portão ou da porta da ponte, na cor
+  da companhia; até 3 por terminal), as CAIXAS DESPACHADAS (a corda azul, o barbante, a fita com a etiqueta, o filme verde) na restituição
+  e na fila, a MOCHILA e o CARRINHO DE BEBÊ na fila do último voo (o carrinho só no terminal que ainda não tem nenhum: o da 1D é no máximo
+  um por terminal).
+- **No hangar**: o MACACO DE AVIÃO amarelo (o desenho do macaco tripé da 2C; 60% dos hangares grandes, de 1 a 4; dobrado na parede, aberto
+  e erguido perto da beira do meio; o macaco é o único móvel do hangar fora da parede: a regra do meio livre é a dos móveis da oficina) e a
+  PLATAFORMA DE MANUTENÇÃO (30%); o ERGUIDO DEBAIXO DA ASA (a sapata no alto) é a conta do MUNDO: em 60% dos hangares com o avião, 1 ou 2
+  nas células do chão com o avião a 2 blocos e o ar até ele (`Aeroporto4A.debaixoDasAsas`, pelo plano dos aviões, `Avioes.doAeroporto`; o
+  gancho no `Mobiliar`). **Na torre**: o CONSOLE DE RADAR apagado nas salas de controle (40%).
+- **As regras de sempre**: a ala cortada tira da beira nova com o pedaço os móveis das receitas (a passagem); o que a 4A põe no cômodo
+  respeita a densidade do mundo (os fechados no máximo o alvo + 1: `Interiores4A.cabe`).
+- **Medido** (o `Frente4ATest`, 10/11/2026: 160 terminais, 69 internacionais, e mais 240 para as frequências por cômodo; 160 hangares e 120
+  torres): a imigração em 64 dos 160 terminais (93% dos internacionais) e o free shop em 29; nos 400, 157 imigrações (a cabine em 99%), 84
+  free shops e 124 revistarias (a torre e o expositor em todos); a passarela em 5,6% das esperas (as grandes do internacional), a máquina
+  em 30% dos saguões, o guarda-volumes em 25%, o medidor em 6,5% das esperas (ao lado do balcão do portão), as caixas despachadas em 39% das
+  restituições e 11% dos saguões, a mochila em 20% das esperas e 17% dos saguões e das restituições; o carrinho de bebê colado na
+  serpentina em 12 das 32 filas do último voo; o macaco em 50% dos hangares, a plataforma em 20%; o console em 79 salas das 120 torres.
+  Todos os da 4A passam pela regra do mundo (os aceitos são os postos).
 
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um

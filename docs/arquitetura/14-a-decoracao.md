@@ -873,7 +873,7 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   variante: o estado × 3 + a cor; fechado, metade arrombada, todas, as portinhas no chão; cinza, laranja, azul), `torre_de_perfumes` (6: a
   cheia, a saqueada, a quebrada com os frascos no chão, a de parede cheia e saqueada, a tombada de frente), `expositor_de_revistas` (6: o
   de parede em degraus cheio, revirado e vazio, o de ilha, o tombado de frente com as revistas em leque), `cabine_de_imigracao` (5: o vidro
-  estilhaçado, a portinhola arrancada, os papéis, a revirada), `macaco_de_aviao` (6: o tripé aberto e erguido, dobrado encostado na
+  estilhaçado, a portinhola arrancada, os papéis, a revirada), `macaco_de_aviao` (6, o tripé amarelo: aberto e erguido, dobrado encostado na
   parede, sem uma perna caído de lado, tombado até a célula da frente, o erguido debaixo da asa com a sapata), `medidor_de_bagagem` (12: a
   cor × 3 + o estado; vazio, a mala entalada, torto), `mochila` (12: a escolar de pé nas 4 cores, deitada, aberta com as coisas saindo; a
   cargueira de pé e tombada, o desenho da mochila de campanha da 2B, `lab/mochila.py`), `reator_de_agitacao` (5), `ensacadeira` (6: o saco
@@ -892,10 +892,14 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   sempre leem a lista sem o corte (`Interiores.semCorte`): nada delas anda; os pedaços são refeitos no `Interiores4A.refazer`.
 - **O pós-passe** (`Interiores4A.parteTres` e `doPredio`): no terminal, a passarela rolante na espera do internacional, a máquina de embalar
   no saguão (com a mala e a caixa embrulhadas soltas), o guarda-volumes na parede do saguão (e no loot: o baú do saguão e da restituição
-  vira o guarda-volumes fechado em 60%, `Guardados`), o medidor ao lado do balcão do portão, as caixas despachadas, a mochila (o terminal, a
-  sala de aula, o quarto) e o carrinho de bebê na fila do último voo; no hangar, o macaco (o debaixo da asa no meio do hangar grande: no
-  mundo, `Mobiliar.debaixoDaAsa`, só com o avião em cima) e a plataforma; na torre civil, o console; no presídio, o caldeirão do refeitório;
-  a lixeira seletiva na praça, no pátio da escola e no corredor do shopping (`Rua4A.parteTres`).
+  vira o guarda-volumes fechado em 60%, `Guardados`), o medidor em 40% dos portões (ao lado do balcão ou da porta), as caixas
+  despachadas, a mochila (o terminal, a sala de aula, o quarto) e o carrinho de bebê na fila do último voo; no hangar, o macaco amarelo (o
+  desenho do macaco tripé da 2C) e a plataforma; na torre civil, o console; no presídio, o caldeirão do refeitório; a lixeira seletiva na
+  praça, no pátio da escola e no corredor do shopping (`Rua4A.parteTres`).
+- **O macaco debaixo da asa é a conta do MUNDO** (`Aeroporto4A.debaixoDasAsas`, o gancho no `Mobiliar` depois da calçada; a busca do `/dd`):
+  a conta do prédio não sabe do avião (na 1ª versão, o erguido com a sapata ia no meio do hangar e o mundo, sem a asa em cima, o trocava
+  pelo comum: quase nenhum ficava); agora, em 60% dos hangares com o avião (o plano dos aviões dos Carros, `Avioes.doAeroporto`), 1 ou 2
+  nas células do chão com o avião a 2 blocos e o ar até ele.
 - **A base** (`Base4A.noComodo`, no `InterioresDaBase.local` depois da 2S): o caldeirão no rancho, a plataforma e o macaco no hangar do caça e
   na garagem, o console na torre e na sala de rádio, a central de rádio militar (as variantes 3 e 4 da 2A), o armário do soldado (a troca no
   lugar), o baú de madeira crua e os miúdos de verdade.
@@ -920,7 +924,18 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   como ocupados para a 4A na base (`InterioresDaBase.local`). O `Frente4ATest.aContaPassaPelaRegraDoMundo` chama o
   `InterioresTest.conferir` nos 1.540 prédios da amostra. As provas das frentes de antes (as digitais, os limites e as faixas da 1D, da 2S,
   da 2A, da 3I e da 3D) rodam na regra de antes da 4A (`RegraDa4A.naLinhaDoTeste`, desligada no `@AfterEach` de cada classe); as regras do
-  mundo delas (as entradas, a densidade, o carrinho) rodam com a 4A.
+  mundo delas (as entradas, a densidade, o carrinho) rodam com a 4A. A exceção de propósito: o macaco de avião é o único móvel do hangar
+  fora da parede (a regra do meio livre do `InterioresDoAeroportoTest` é a dos móveis da oficina; o macaco fica perto do lugar do avião).
+- **As digitais e o limite** (o `Frente4ATest`, 10/11/2026): na regra de antes da 4A, as digitais dos 20 tipos, o terminal
+  (0x4BB180509D4E6259) e o presídio (0xDBD109E6EB459A9A) do main de antes saem exatas. Com a 4A mudam só os lugares dela: a loja (a mochila
+  no quarto de cima), o parque e a praça (a lixeira), o shopping, a escola, a casa, o sobrado e o edifício (a mochila), o terminal e o
+  presídio (os outros 12 tipos iguais). Nos prédios, 43.624 móveis de antes no lugar, 1.140 nos pedaços refeitos (a imigração, o free shop,
+  a revistaria e a ala cortada) e 450 novos fora deles; nas bases, 33.131 no lugar e 3.440 trocados no lugar; na indústria, 44.875 no lugar
+  e 1.567 nos refeitos. O custo da conta do prédio: de 2% a 6% a mais (~4,5 ms por prédio).
+- **Medido na rua e na casa** (o mesmo teste): a lixeira seletiva em 28% das praças, 22% dos pátios de escola e 56% dos shoppings (a de inox
+  na parede também), na calçada de 3 dos 37 mercados, em 17 abrigos da avenida das 7 cidades e no metrô (267 no chão, 72 na parede, em 20
+  metrôs); a tombada na praça, no pátio, no shopping e no mezanino; a mochila em 8% das salas de aula, 10% dos quartos e 26% dos quartos de criança; a cadeira de
+  fio em CADEIRA_DE_FIO_4A.
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

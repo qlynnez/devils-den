@@ -25,11 +25,12 @@ import com.devilsden.ruinas.povoado.Povoados;
  * corte: semCorte, e nada delas anda);</li>
  * <li>O PÓS-PASSE do terminal (parteTres e doTerminal): a MÁQUINA DE EMBALAR perto da porta do saguão (55% dos internacionais, 35% dos
  * regionais; uma por terminal), o GUARDA-VOLUMES na parede do saguão ou da restituição (50% dos terminais; o baú do loot vira ele em 60%: o
- * Guardados), a PASSARELA ROLANTE na ala da espera do internacional (50%), o MEDIDOR DE BAGAGEM ao lado do balcão do portão (40% dos
- * portões, até 3 por terminal), a MOCHILA (na espera, na restituição e na fila do último voo) e a CAIXA DESPACHADA (25% das caixas do
- * terminal e mais algumas na restituição);</li>
- * <li>O HANGAR: o MACACO DE AVIÃO (60% dos hangares grandes, 30% dos hangarzinhos) e a PLATAFORMA DE MANUTENÇÃO (30%); a TORRE: o CONSOLE DE
- * RADAR na cabine (40%), virado para dentro, as costas no vidro;</li>
+ * Guardados), a PASSARELA ROLANTE na ala da espera do internacional (50%), o MEDIDOR DE BAGAGEM em 40% dos portões (ao lado do balcão do
+ * portão ou da porta; até 3 por terminal), a MOCHILA (na espera, na restituição e na fila do último voo), a CAIXA DESPACHADA (25% das
+ * caixas do terminal e mais algumas na restituição) e o CARRINHO DE BEBÊ na fila do último voo (só no terminal sem nenhum);</li>
+ * <li>O HANGAR: o MACACO DE AVIÃO (60% dos hangares grandes, 30% dos hangarzinhos; o erguido DEBAIXO DA ASA é a conta do mundo, no hangar
+ * com o avião: debaixoDasAsas) e a PLATAFORMA DE MANUTENÇÃO (30%); a TORRE: o CONSOLE DE RADAR nas salas de controle (40%), virado para
+ * dentro, as costas no vidro;</li>
  * <li>A MOCHILA também na sala de aula e no quarto (o mínimo: um acréscimo no pós-passe; as receitas da casa e da escola são da 3D e da 4D).</li>
  * </ul>
  */
@@ -81,10 +82,13 @@ public final class Aeroporto4A {
 	static final double MACACO_NO_HANGARZINHO = 0.30;
 	static final double PLATAFORMA_NO_HANGAR = 0.30;
 	/**
-	 * O macaco ERGUIDO DEBAIXO DA ASA (a variante 5, a sapata no alto) no meio do hangar grande, o lugar do avião (35% deles, 1 ou 2): no mundo,
-	 * o Mobiliar só o deixa assim com o avião em cima (a célula do veículo a 2 ou 3 blocos do chão: a asa); sem a asa, vira o erguido (a 1).
+	 * O macaco ERGUIDO DEBAIXO DA ASA (a variante 5, a sapata no alto; a cena do motor no berço da 2C): no hangar COM O AVIÃO (o plano dos
+	 * aviões dos Carros), em 60% deles (o avião parado no hangar está em manutenção), 1 ou 2 debaixo da asa ou da barriga (a célula do avião
+	 * a 2 blocos do chão, o ar até ela): a conta do mundo (debaixoDasAsas), não a do prédio (a conta do prédio não sabe do avião).
 	 */
-	static final double MACACO_DEBAIXO_DA_ASA = 0.35;
+	static final double MACACO_DEBAIXO_DA_ASA = 0.60;
+	/** Os macacos debaixo da asa de cada hangar, guardados pela semente do hangar (o Mobiliar pede por chunk). */
+	private static final java.util.Map<Long, List<Interiores.Movel>> ASAS = new java.util.concurrent.ConcurrentHashMap<>();
 	static final double CONSOLE_NA_TORRE = 0.40;
 	static final double CAIXA_DESPACHADA = 0.25;
 	static final double CAIXAS_NA_RESTITUICAO = 0.35;
@@ -882,17 +886,62 @@ public final class Aeroporto4A {
 				plataforma(s, q, false);
 			}
 		}
-		if (grande && r.nextDouble() < MACACO_DEBAIXO_DA_ASA) {
-			for (int k = 1 + r.nextInt(2); k > 0; k--) {
-				for (int t = 0; t < 16; t++) {
-					int i = s.c.celulas[r.nextInt(s.c.celulas.length)];
-					if (distanciaDaParede(s, i % s.w, i / s.w, 6) >= 6
-							&& por(s, q, i % s.w, i / s.w, Mobilia.MACACO_DE_AVIAO, r.nextInt(4), gastoOuInteiro(q), 5)) {
-						break;
-					}
+		// o erguido DEBAIXO DA ASA não é daqui: a conta do prédio não sabe do avião (o debaixoDasAsas, a conta do mundo)
+	}
+
+	/**
+	 * O MACACO ERGUIDO DEBAIXO DA ASA no hangar com o avião (a conta do MUNDO: o plano dos aviões do aeroporto, Avioes.doAeroporto, dos
+	 * Carros): em 60% dos hangares com o avião, 1 ou 2 macacos na variante 5 (a sapata no alto) nas células do chão do hangar com o avião a 2 blocos (a asa
+	 * ou a barriga) e o ar até ele, a 4 ou mais um do outro; o sorteio pela semente do hangar. Guardado por hangar; o Mobiliar o põe pela regra
+	 * de sempre (o ar, o chão, o veículo).
+	 */
+	public static List<Interiores.Movel> debaixoDasAsas(com.devilsden.ruinas.estrada.Rodovias rodovias, com.devilsden.ruinas.cidade.PlantaDoAeroporto planta,
+			Predio p) {
+		if (!RegraDa4A.ativa() || p.tipo() != Predio.Tipo.HANGAR) {
+			return List.of();
+		}
+		List<Interiores.Movel> g = ASAS.get(p.semente());
+		if (g != null) {
+			return g;
+		}
+		if (ASAS.size() > 256) {
+			ASAS.clear();
+		}
+		List<Interiores.Movel> novo = List.copyOf(asas(com.devilsden.carros.Avioes.doAeroporto(planta, rodovias).celulas(), p));
+		List<Interiores.Movel> antes = ASAS.putIfAbsent(p.semente(), novo);
+		return antes != null ? antes : novo;
+	}
+
+	/** Os macacos debaixo do avião do hangar 'p', pelas células dos aviões (as chaves do Montagem.chave). */
+	static List<Interiores.Movel> asas(Set<Long> aviao, Predio p) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL ^ 0xA5A5_0001L));
+		if (r.nextDouble() >= MACACO_DEBAIXO_DA_ASA) {
+			return List.of();
+		}
+		int y = p.piso() + 1;
+		List<int[]> lugares = new ArrayList<>();
+		for (int x = p.x0(); x <= p.x1(); x++) {
+			for (int z = p.z0(); z <= p.z1(); z++) {
+				if (aviao.contains(com.devilsden.carros.Montagem.chave(x, y + 2, z)) && !aviao.contains(com.devilsden.carros.Montagem.chave(x, y + 1, z))
+						&& !aviao.contains(com.devilsden.carros.Montagem.chave(x, y, z))) {
+					lugares.add(new int[] {x, z});
 				}
 			}
 		}
+		List<Interiores.Movel> saida = new ArrayList<>();
+		int quantos = 1 + r.nextInt(2);
+		for (int t = 0; t < 24 && saida.size() < quantos && !lugares.isEmpty(); t++) {
+			int[] l = lugares.get(r.nextInt(lugares.size()));
+			boolean longe = true;
+			for (Interiores.Movel m : saida) {
+				longe &= Math.abs(m.x() - l[0]) + Math.abs(m.z() - l[1]) >= 4;
+			}
+			if (longe) {
+				Mobilia.Estado e = r.nextDouble() < 0.3 + 0.5 * (1 - p.estado()) ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+				saida.add(new Interiores.Movel(l[0], y, l[1], Mobilia.MACACO_DE_AVIAO, r.nextInt(4), e, false, 5));
+			}
+		}
+		return saida;
 	}
 
 	/** Um macaco no hangar (o dobrado na parede 35%, o aberto 25% e o erguido 25% perto da beira do meio, o sem uma perna 8%, o tombado 7%). */
@@ -966,8 +1015,9 @@ public final class Aeroporto4A {
 	}
 
 	/**
-	 * A TORRE DE CONTROLE civil (MI 26): na cabine (o cômodo mais alto da torre, de 8 ou mais), em 40%, 1 ou 2 CONSOLES DE RADAR com as costas
-	 * no vidro (o operador olha a pista por cima da tela), virados para dentro; o estado sorteado (o tombado também).
+	 * A TORRE DE CONTROLE civil (MI 26): nas salas de controle da torre (as de 8 ou mais: a cabine envidraçada e as de baixo, os painéis da 1D),
+	 * em 40%, 1 ou 2 CONSOLES DE RADAR com as costas no vidro ou na parede (o operador olha a pista por cima da tela), virados para dentro; o
+	 * estado sorteado (o tombado também); a densidade do mundo manda (Interiores4A.cabe).
 	 */
 	static void torre(Predio p, Interiores.Sala s, Interiores.Arranjo q) {
 		if (s.c.tamanho() < 8 || q.r.nextDouble() >= CONSOLE_NA_TORRE) {
@@ -1016,8 +1066,8 @@ public final class Aeroporto4A {
 	/**
 	 * O DO TERMINAL INTEIRO (depois do pós-passe de todos os cômodos): a MÁQUINA DE EMBALAR (uma por terminal, no saguão do check-in, a 3 a 6
 	 * da porta da frente; e a mala e a caixa embrulhadas soltas pelo saguão), o GUARDA-VOLUMES (a parede de 3 a 6 armários no saguão ou na
-	 * restituição, na cor do terminal), a PASSARELA ROLANTE (o internacional, na ala da espera) e o MEDIDOR DE BAGAGEM (ao lado do balcão do
-	 * portão, até 3 por terminal).
+	 * restituição, na cor do terminal), a PASSARELA ROLANTE (o internacional, na ala da espera), o MEDIDOR DE BAGAGEM (40% dos portões, até 3
+	 * por terminal) e o CARRINHO DE BEBÊ na fila do último voo ('daFila': o cômodo da cena, ou -1).
 	 */
 	static void doTerminal(Predio p, List<Comodo> comodos, Interiores.Sala[] salas, int daFila) {
 		if (p.tipo() != Predio.Tipo.TERMINAL) {
@@ -1076,22 +1126,80 @@ public final class Aeroporto4A {
 				}
 			}
 		}
+		// o MEDIDOR DE BAGAGEM em 40% dos PORTÕES (a porta da ponte de embarque, a marca PORTAO da 1R; a ficha AE 10: "40% dos portões"): ao
+		// lado do balcão do portão, se o portão tem um, senão ao lado da porta; até 3 por terminal
+		List<Volume.Marca> portoes = null;
 		int medidores = 0;
 		int cor = corDoMedidor(p);
 		for (Interiores.Sala x : salas) {
 			if (x == null || x.ambiente != Ambiente.ESPERA || medidores >= MEDIDORES_POR_TERMINAL) {
 				continue;
 			}
+			if (portoes == null) {
+				portoes = portoes(p);
+			}
 			Interiores.Arranjo q = new Interiores.Arranjo(x.a, sorteio(p.semente(), x.c, CHAVE_DO_TERMINAL ^ 0x10));
-			for (int b : x.onde(Mobilia.BALCAO_DO_PORTAO)) {
+			for (Volume.Marca m : portoes) {
 				if (medidores >= MEDIDORES_POR_TERMINAL) {
 					break;
 				}
-				if (q.r.nextDouble() < MEDIDOR_NO_PORTAO && medidor(x, q, b, cor)) {
+				int r = m.rumo() & 3;
+				if (m.y() - 2 != x.c.y || !x.c.contem(m.x() + Comodos.DX[r], m.z() + Comodos.DZ[r]) && !x.c.contem(m.x(), m.z())
+						|| q.r.nextDouble() >= MEDIDOR_NO_PORTAO) {
+					continue;
+				}
+				int b = balcaoDoPortao(x, m);
+				if (b >= 0 ? medidor(x, q, b, cor) : medidorNaPorta(x, q, m, cor)) {
 					medidores++;
 				}
 			}
 		}
+	}
+
+	/** As marcas dos portões do terminal (a porta de cada ponte de embarque): uma conta do desenho cru por terminal. */
+	static List<Volume.Marca> portoes(Predio p) {
+		List<Volume.Marca> l = new ArrayList<>();
+		for (Volume.Marca m : com.devilsden.ruinas.cidade.Arquiteto.desenhoCru(p).volume().marcas()) {
+			if (m.tipo() == Volume.PORTAO) {
+				l.add(m);
+			}
+		}
+		return l;
+	}
+
+	/** O balcão do portão da porta 'm' (onde o InterioresDoAeroporto.espera2A o põe: 1 a 2 para dentro, até 3 de lado), ou -1. */
+	static int balcaoDoPortao(Interiores.Sala s, Volume.Marca m) {
+		int r = m.rumo() & 3;
+		int lat = (r + 1) & 3;
+		for (int d = 1; d <= 2; d++) {
+			for (int off = -3; off <= 3; off++) {
+				int x = m.x() + off * Comodos.DX[lat] + d * Comodos.DX[r];
+				int z = m.z() + off * Comodos.DZ[lat] + d * Comodos.DZ[r];
+				if (s.c.contem(x, z) && s.de(z * s.w + x, Mobilia.BALCAO_DO_PORTAO)) {
+					return z * s.w + x;
+				}
+			}
+		}
+		return -1;
+	}
+
+	/** O medidor ao lado da porta do portão sem o balcão: um passo para dentro, 2 ou 3 de lado, virado para a sala. */
+	static boolean medidorNaPorta(Interiores.Sala s, Interiores.Arranjo q, Volume.Marca m, int cor) {
+		int r = m.rumo() & 3;
+		int lat = (r + 1) & 3;
+		int estado = pesos(q.r, 55, 25, 20);
+		int c = q.r.nextDouble() < 0.75 ? cor : q.r.nextInt(4);
+		for (int off : new int[] {2, -2, 3, -3}) {
+			int x = m.x() + off * Comodos.DX[lat] + Comodos.DX[r];
+			int z = m.z() + off * Comodos.DZ[lat] + Comodos.DZ[r];
+			if (s.c.contem(x, z) && !s.emprestada[z * s.w + x]) {
+				Mobilia.Estado e = q.r.nextDouble() < 0.08 ? Mobilia.Estado.TOMBADO : gastoOuInteiro(q);
+				if (por(s, q, x, z, Mobilia.MEDIDOR_DE_BAGAGEM, r, e, c * 3 + estado)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/** A variante da máquina de embalar: inteira 40%, o filme rasgado 15%, o rolo sumido 10%, a mala embrulhada no prato 20%, tombada 15%. */

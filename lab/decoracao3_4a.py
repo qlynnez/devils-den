@@ -360,7 +360,7 @@ def materiais(t):
         "d34_revistas_poucas": revistas(True),
         "d34_expositor": t.metal((62, 64, 68)),
         "d34_cabine": t.plastico((150, 156, 164)),
-        "d34_macaco_vermelho": t.metal((168, 44, 36)),
+        "d34_macaco_camisa": t.metal((184, 140, 40)),
         "d34_medidor_fundo": fundo_do_medidor,
         "d34_mala_preta": t.plastico((42, 42, 46)),
         "d34_mala_vermelha": t.plastico((150, 44, 40)),
@@ -749,11 +749,12 @@ def variantes_da_cabine(g):
 
 
 def _macaco(g, jeito="aberto"):
-    """O MACACO DE AVIÃO (AE 35), o tripé: os três pés com a sapata, as três escoras a 45 graus até o cilindro vermelho, o colar, a haste
+    """O MACACO DE AVIÃO (AE 35), o tripé AMARELO (o desenho do macaco tripé da 2C, `_patio.macaco_tripe`): os três pés com a sapata, as
+    três escoras a 45 graus até o cilindro (a camisa num amarelo mais escuro), o colar, a haste
     cromada (recolhida ou ERGUIDA) e o topo; com a sapata de borracha no alto (o erguido debaixo da asa); DOBRADO encostado na parede;
     sem uma perna, CAÍDO DE LADO; TOMBADO, deitado até a célula da frente."""
     B = g.B
-    am, ve = "d34_amarela", "d34_macaco_vermelho"
+    am, ve = "d34_amarela", "d34_macaco_camisa"
     if jeito == "dobrado":
         return [B((6, 0, 11), (10, 16, 15), ve), B((3.5, 0, 13.5), (5.5, 20, 16), am), B((10.5, 0, 13.5), (12.5, 20, 16), am),
                 B((5.5, 17, 13.8), (10.5, 18, 15), am), B((7, 16, 11.5), (9, 22, 13.5), am), B((6.8, 22, 11.8), (9.2, 23, 13.2), "cromado")]

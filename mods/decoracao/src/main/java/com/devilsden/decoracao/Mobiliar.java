@@ -192,6 +192,14 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 						}
 					}
+					// a 4A (10/11/2026): o macaco erguido debaixo da asa do avião do hangar (a conta do mundo: o plano dos aviões dos Carros)
+					if (planta instanceof com.devilsden.ruinas.cidade.PlantaDoAeroporto aeroporto && p.tipo() == Predio.Tipo.HANGAR) {
+						for (Interiores.Movel m : Aeroporto4A.debaixoDasAsas(rodovias, aeroporto, p)) {
+							if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
+								fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+							}
+						}
+					}
 				} catch (RuntimeException e) {
 					// a conta dos veículos (dos Carros) que falha deixa o chunk sem os móveis que faltam; o mundo não cai
 					avisar(x0, z0, e);

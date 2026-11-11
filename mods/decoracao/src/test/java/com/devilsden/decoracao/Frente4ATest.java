@@ -464,6 +464,68 @@ class Frente4ATest {
 		}
 	}
 
+	/**
+	 * Conta os macacos debaixo da asa dos hangares dos aeroportos do mundo de teste (até 10 aeroportos em volta das 7 cidades): {aeroportos,
+	 * hangares, hangares com o avião, hangares com o macaco, macacos}. Cada macaco é provado debaixo do avião: a célula do avião a 2 blocos do
+	 * chão, o ar no bloco dele e no de cima, dentro do hangar.
+	 */
+	static int[] contarAsas(Conta c) {
+		Rodovias r = LixoNasRuasTest.mundo();
+		int[] n = new int[5];
+		Set<Long> vistos = new HashSet<>();
+		for (Povoado cidade : LixoNasRuasTest.cidades()) {
+			for (com.devilsden.ruinas.cidade.PlantaDoAeroporto pa : r.aeroportos().perto(cidade.x() - 24000, cidade.z() - 24000, cidade.x() + 24000,
+					cidade.z() + 24000, 0)) {
+				if (n[0] >= 10 || !vistos.add(pa.sitio().semente())) {
+					continue;
+				}
+				n[0]++;
+				Set<Long> aviao = com.devilsden.carros.Avioes.doAeroporto(pa, r).celulas();
+				for (Predio p : pa.predios()) {
+					if (p.tipo() != Tipo.HANGAR) {
+						continue;
+					}
+					n[1]++;
+					int y = p.piso() + 1;
+					boolean comAviao = false;
+					for (int x = p.x0(); x <= p.x1() && !comAviao; x++) {
+						for (int z = p.z0(); z <= p.z1() && !comAviao; z++) {
+							comAviao = aviao.contains(com.devilsden.carros.Montagem.chave(x, y + 2, z));
+						}
+					}
+					n[2] += comAviao ? 1 : 0;
+					List<Interiores.Movel> l = Aeroporto4A.debaixoDasAsas(r, pa, p);
+					n[3] += l.isEmpty() ? 0 : 1;
+					for (Interiores.Movel m : l) {
+						n[4]++;
+						assertTrue(p.contem(m.x(), m.z()) && m.y() == y && m.variante() == 5, "o macaco debaixo da asa fora do hangar: " + m);
+						assertTrue(aviao.contains(com.devilsden.carros.Montagem.chave(m.x(), y + 2, m.z()))
+								&& !aviao.contains(com.devilsden.carros.Montagem.chave(m.x(), y + 1, m.z()))
+								&& !aviao.contains(com.devilsden.carros.Montagem.chave(m.x(), y, m.z())), "o macaco debaixo da asa sem o avião em cima: " + m);
+						c.item(m.mobilia(), m.variante(), m.estado(), "debaixo_da_asa");
+					}
+				}
+			}
+		}
+		return n;
+	}
+
+	@Test
+	void oMacacoDebaixoDaAsaNoMundo() {
+		// a conta do MUNDO (o plano dos aviões dos Carros): só no hangar com o avião, debaixo dele; a conta do prédio não tem a variante 5
+		int[] n = contarAsas(new Conta());
+		System.out.printf(Locale.ROOT, "[medida] o macaco debaixo da asa: %d aeroportos, %d hangares, %d com o avião, %d com o macaco (%d macacos)%n", n[0],
+				n[1], n[2], n[3], n[4]);
+		assertTrue(n[4] > 0, "nenhum macaco debaixo da asa nos hangares do mundo de teste");
+		int[] v5 = new int[1];
+		vistos(Tipo.HANGAR, 160, 1, x -> {
+			for (Interiores.Movel m : x.mob().moveis()) {
+				v5[0] += m.mobilia() == Mobilia.MACACO_DE_AVIAO && m.variante() == 5 ? 1 : 0;
+			}
+		});
+		assertEquals(0, v5[0], "a variante 5 na conta do prédio (ela é a do mundo)");
+	}
+
 	/** Conta os da 4A nas bases (o ambiente de cada móvel). */
 	static void contarBases(Conta c) {
 		for (Porte pt : Porte.values()) {
@@ -608,12 +670,21 @@ class Frente4ATest {
 		});
 		int metros = contarMetro(c);
 		int[] cidades = contarCidades(c);
+		// o macaco erguido debaixo da asa (a variante 5): a conta do mundo, nos hangares com o avião (oMacacoDebaixoDaAsaNoMundo)
+		contarAsas(c);
 		System.out.printf(Locale.ROOT, "[medida] os terminais: %d (%d internacionais), %d com a imigração, %d com o free shop; %d obras da indústria; %d metrôs; "
 				+ "%d mercados (%d lixeiras na calçada), %d lixeiras nos abrigos da avenida%n", terminais[0], terminais[1], terminais[2], terminais[3],
 				industria[0], metros, cidades[0], cidades[1], cidades[2]);
 		System.out.printf(Locale.ROOT, "[medida] as mesas da calçada da 3I: %d mesas, %d prédios com a cadeira de fio (%d cadeiras de fio)%n", cidades[3],
 				cidades[4], cidades[5]);
 		assertTrue(cidades[5] > 0, "nenhuma cadeira de fio nas mesas da calçada");
+		// os promovidos da indústria (o refazer da 4A): o vestiário e o laboratório (o corte da 2S) nas entradas (uma por obra, com o refeitório)
+		int entradas = c.lugares.getOrDefault("REFEITORIO@ENTRADA", 0);
+		int vestiarios = c.lugares.getOrDefault("VESTIARIO@ENTRADA", 0);
+		int laboratorios = c.lugares.getOrDefault("LABORATORIO@ENTRADA", 0);
+		System.out.printf(Locale.ROOT, "[medida] a indústria por dentro: %d entradas, o vestiário em %d, o laboratório em %d%n", entradas, vestiarios,
+				laboratorios);
+		assertTrue(vestiarios > 0 && laboratorios > 0, "o vestiário ou o laboratório sem nenhum na indústria");
 		List<String> zeros = new ArrayList<>();
 		for (Mobilia m : NOVOS) {
 			int[] v = c.variantes.get(m);

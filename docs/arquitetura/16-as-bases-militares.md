@@ -469,7 +469,7 @@ agente; [[14-a-decoracao]], "a frente 4A"): só ACRESCENTA e TROCA NO LUGAR a va
   PET, o jornal: 25% dos cômodos; o corte da 1F).
 - **Medido** (o `Frente4ATest`, as 3 × 40 bases do `InterioresDaBaseTest`; 10/11/2026): 33.131 móveis de antes no lugar, 3.440 trocados no
   lugar (o armário do soldado e o baú), os novos: o caldeirão 37, a plataforma 122, o console 70, o macaco 26, a central militar 46, os
-  miúdos 384; nenhum móvel de antes saiu.
+  miúdos 384; nenhum móvel de antes saiu, e nenhum da 4A na célula de um militar da 2S (os coturnos, o equipamento e as caixas, o bloco das Ruínas no chão, contam como ocupados: a rodada do módulo inteiro achou um móvel da 4A na célula dos coturnos).
 
 ## A prova de que o resto fica igual
 
