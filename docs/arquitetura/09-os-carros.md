@@ -1696,6 +1696,19 @@ dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da
 altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
 na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
 
+### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _c, os mundos teste_d3_4c2_a a _c, a semente 20261003, 10/11/2026)
+A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
+JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;
+certas: a moto de trânsito, a pilha de patinetes, a ambulância de caixa na rua, o carro no hidrante, a bicicleta na praça, a moto de resgate,
+o treino nos tambores, a van do armário (o armário mal se vê de trás), a rede do caminhoneiro, a viatura atrás do carro-forte, a carreta
+tombada e a mesa com a cadeira no aeroporto. ERRADAS e consertadas: a PICAPE DO SAQUE enterrada até o teto (o marco de altura 0 é o PISO do
+sítio: o chão do carro é o de cima dele, `NaIndustria.picapeDoSaque`) e o ROLO DE CABO que lia como moldura (agora três voltas em octógono);
+a foto do caminhão na rampa preta (a câmera de lado dentro do maciço). A `_c` (00:38 a 00:46 de 11/11): a picape em cima do piso, o caminhão
+na rampa de cima e na diagonal. NÃO CONFIRMADOS no jogo: a PORTA DO XADREZ e o PATINETE DO PATAMAR não apareceram no ponto que a busca achou
+(a busca dá o candidato da peça solta; o mundo só a põe onde o chão e as células deixam, o `JuntoDosCarros` com o `ChaoDoMundo`: atrás do
+camburão havia o cavalete; no patamar, um bloco de entulho). As fotos `d4c2_*` em `run/screenshots/`; as inválidas em
+`run/screenshots/invalidas_4c/`; as legendas em `legendas_4c2.json` da pasta de build.
+
 ### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
 As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,
 o farol de busca, a porta aberta com o microfone pendurado pelo fio na fresta e o colete (a torta, a partida, o giroflex torto e o
