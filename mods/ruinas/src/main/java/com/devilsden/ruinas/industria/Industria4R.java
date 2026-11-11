@@ -92,16 +92,21 @@ public final class Industria4R {
 		return new int[] {tu0 + 1, Math.max(6, tv0 - 30)};
 	}
 
-	/** O retângulo [u0, u0 + 3] × [v0 − FOSSO, v0 + 15] livre (nada de y 1 a 8; o chão de y 0 é o do lote, sem obra)? */
+	/**
+	 * O retângulo [u0, u0 + 3] × [v0 − FOSSO, v0 + 15] livre (nada de y 1 até o alto da obra: a CÉU ABERTO; o chão de y 0 é o do lote, sem
+	 * obra)? A foto da rodada d3-4r_c (11/11/2026) achou a deitada dentro do galpão do lote (o livre de antes só pedia 3 de altura), com as
+	 * estantes da 3I em volta: o caminhão da 4C não entra ali. O 'alto' fica como o mínimo (o erguido pede 8, a obra sempre passa disso).
+	 */
 	static boolean livre(Obra o, int u0, int v0, int sentido, int alto) {
 		int va = sentido > 0 ? v0 - FOSSO : v0 - COMPRIMENTO_DO_TOMBADOR + 1;
 		int vb = sentido > 0 ? v0 + COMPRIMENTO_DO_TOMBADOR - 1 : v0 + FOSSO;
 		if (u0 - 1 < 1 || u0 + LARGURA_DO_TOMBADOR >= o.lu - 1 || va < 1 || vb >= o.lv - 1) {
 			return false;
 		}
+		int topo = Math.max(alto, o.la - 1);
 		for (int u = u0 - 1; u <= u0 + LARGURA_DO_TOMBADOR; u++) {
 			for (int v = va; v <= vb; v++) {
-				for (int y = 1; y <= alto; y++) {
+				for (int y = 1; y <= topo; y++) {
 					if (o.em(u, y, v) != Material.NADA) {
 						return false;
 					}

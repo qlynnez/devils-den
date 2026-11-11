@@ -1,6 +1,6 @@
-# A FRENTE 4R, a 2ª parte da rodada (10/11/2026): a 1ª (d3-4r) parou no sinal caído (a busca do jogo não achou nenhum a até 32.000:
-# o roteiro para no comando que falha); aqui o que ficou depois dele, no mundo NOVO teste_d3_4r_b (a mesma semente), e o sinal caído
-# por último. A origem fixa e a câmera, as da 1ª.
+# A FRENTE 4R, a 2ª parte da rodada (10/11/2026): a 1ª (d3-4r) esgotou os 20 minutos do roteiro na busca do sinal caído (dois minutos
+# a até 32.000, e nenhum: o comando que não acha não para o roteiro, mas a foto seguinte sai do lugar de antes); aqui o que ficou depois
+# dele, no mundo NOVO teste_d3_4r_b (a mesma semente), as fotos refeitas e o sinal caído por último. A origem fixa e a câmera, as da 1ª.
 mundo teste_d3_4r_b 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false

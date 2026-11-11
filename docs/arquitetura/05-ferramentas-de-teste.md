@@ -1565,8 +1565,11 @@ caído, o lixão e o queimado, a pipa no fio) e as obras do mundo (a pista de ob
 tombadores, o barrilete, os fardos, a caçamba, a malha, os miúdos do pátio, o terceiro trilho, o auto de linha). As buscas alargam a 2.000,
 6.000, 16.000 e 32.000 (o fio e o terceiro trilho, até 6.000). O Frente4RNasBuscasTest mede cada uma a partir de (-2720, -4573), a semente
 20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas. A 1ª rodada (10/11/2026)
-parou no sinal caído, que a busca do jogo não achou a até 32.000 (o roteiro para no comando que falha): o que faltava foi no `d3-4r_b` (o
-mundo teste_d3_4r_b), com o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo da UV, a garagem e o posto por fora).
+esgotou os 20 minutos do roteiro na busca do sinal caído (dois minutos até 32.000, e nenhum: "TEMPO ESGOTADO"); o comando que não acha
+nada não para o roteiro, mas a foto seguinte sai do lugar de antes (apague-a). O que faltava foi no `d3-4r_b` (o mundo teste_d3_4r_b), com
+o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo da UV, a garagem e o posto por fora). No jogo, a pista de
+obstáculos, o pórtico caído, as macas e o extintor dos tanques não se acharam a até 32.000 da origem (no mundo dos testes, sim): as bases
+dependem do chão; essas ficam na vitrine e no Militar4RTest.
 
 ## Onde quebra, e como se percebe
 
