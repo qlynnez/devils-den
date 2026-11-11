@@ -911,7 +911,8 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   de parede no fim do `Industria3I.daParede`.
 - **A rua** (`Rua4A`): a lixeira na calçada da frente de 15% dos mercados (`Mobiliar.construir`, depois da 3D), no metrô (a de aro e a
   seletiva no chão da plataforma e do mezanino que a 1F e a 3I deixaram vazio, a de inox na parede de azulejo: `InterioresDoMetro.construir`,
-  depois da 3I) e ao lado do banco de 20% dos pontos da avenida (no fim do `Rua3I.abrigo`); a cadeira de fio em volta de 25% das mesas da
+  depois da 3I; cada uma provada no plano do chunk, `InterioresDoMetro.assentaNoPlano`: a de inox da estação de meia-laje o mundo
+  recusava) e ao lado do banco de 20% dos pontos da avenida (no fim do `Rua3I.abrigo`); a cadeira de fio em volta de 25% das mesas da
   calçada da 3I (o corte da 3D).
 - **Nada flutuando** (o `Presos4ATest`: 322 modelos, nenhum solto) e a regra do mundo na conta (o `Frente4ATest`).
 - **As regras do mundo de todas as frentes valem na conta da 4A** (10/11/2026: a rodada do módulo inteiro achou 4 quebras de verdade, todas
@@ -930,12 +931,14 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   (0x4BB180509D4E6259) e o presídio (0xDBD109E6EB459A9A) do main de antes saem exatas. Com a 4A mudam só os lugares dela: a loja (a mochila
   no quarto de cima), o parque e a praça (a lixeira), o shopping, a escola, a casa, o sobrado e o edifício (a mochila), o terminal e o
   presídio (os outros 12 tipos iguais). Nos prédios, 43.624 móveis de antes no lugar, 1.140 nos pedaços refeitos (a imigração, o free shop,
-  a revistaria e a ala cortada) e 450 novos fora deles; nas bases, 33.131 no lugar e 3.440 trocados no lugar; na indústria, 44.875 no lugar
-  e 1.567 nos refeitos. O custo da conta do prédio: de 2% a 6% a mais (~4,5 ms por prédio).
+  a revistaria e a ala cortada) e 441 novos fora deles; nas bases, 33.131 no lugar e 3.440 trocados no lugar; na indústria, 44.875 no lugar
+  e 1.567 nos refeitos. O custo da conta do prédio: de 8% a 14% a mais (~5,7 ms por prédio; o terminal lê as marcas dos portões no desenho
+  cru, uma vez por terminal).
 - **Medido na rua e na casa** (o mesmo teste): a lixeira seletiva em 28% das praças, 22% dos pátios de escola e 56% dos shoppings (a de inox
-  na parede também), na calçada de 3 dos 37 mercados, em 17 abrigos da avenida das 7 cidades e no metrô (267 no chão, 72 na parede, em 20
-  metrôs); a tombada na praça, no pátio, no shopping e no mezanino; a mochila em 8% das salas de aula, 10% dos quartos e 26% dos quartos de criança; a cadeira de
-  fio em CADEIRA_DE_FIO_4A.
+  na parede também), na calçada de 3 dos 37 mercados, em 17 abrigos da avenida das 7 cidades e no metrô (221 no chão, 26 na parede, em 20
+  metrôs, as que assentam no plano do chunk); a tombada na praça, no pátio, no shopping e no mezanino; a mochila em 8% das salas de aula, 10% dos quartos e 26% dos quartos de
+  criança; a cadeira de fio em volta de 1 das 14 mesas da calçada das 7 cidades e das vilas dos mercados (as mesas da 3I são raras; a
+  conta, 25% delas).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

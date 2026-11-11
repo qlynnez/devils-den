@@ -441,8 +441,12 @@ decoração (`Metro3I`, chamado pelo `InterioresDoMetro.construir` depois do met
 O código fica na decoração (`Rua4A.doMetro` e `construirNoMetro`, chamado pelo `InterioresDoMetro.construir` depois do metrô da 3I; a chave
 `RegraDa4A`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4A"), pela base 10: a de aro (70%) e a seletiva de 4 cores no chão de
 bloco inteiro da plataforma, da ilha e do mezanino que a 1F e a 3I deixaram vazio (0,4% das células), e a de inox na frente das paredes de
-azulejo da plataforma e do mezanino (0,8% delas), de costas para a parede (no mundo, a face firme atrás dentro do chunk). Medido (o
-`Frente4ATest`, 20 metrôs; 10/11/2026): 267 lixeiras no chão (186 no mezanino, 81 na plataforma) e 72 na parede.
+azulejo da plataforma e do mezanino (0,8% delas), de costas para a parede (no mundo, a face firme atrás dentro do chunk). Cada uma passa
+pelo PLANO DO CHUNK (`InterioresDoMetro.assentaNoPlano`, a prova do conserto do metrô: o ar no bloco dela e o chão firme embaixo): a 1ª
+versão não conferia o chão da de inox, e a parede de azulejo da estação de meia-laje tem o chão de meio bloco na frente; a conta a
+contava e o mundo a recusava (a rodada `d3-4a_e`: a de inox mais perto da metrópole das rodadas não estava no ponto da conta). Medido (o
+`Frente4ATest`, 20 metrôs; 10/11/2026), só as que assentam: 221 no chão (186 no mezanino, 35 na plataforma) e 26 na parede
+(antes da prova, a conta dava 81 na plataforma e 72 na parede).
 
 ## Medido
 

@@ -1541,6 +1541,68 @@ O que as rodadas ensinaram:
 - a trava `vagas/cliente-modpack` é do `rodada_em.sh` enquanto ele roda (os roteiros seguintes da lista também): apagada à mão com a rodada
   viva, o build que esperava entrou no meio dela. Antes de dar a trava por abandonada, conferir o processo.
 
+### A frente 4A da decoração parte 3 (10/11/2026): o /dd decoracao4a, a vitrine e os roteiros d3-4a
+O aeroporto por dentro, a base, a indústria por dentro e a lixeira seletiva da 4A ([[14-a-decoracao]], [[12-os-aeroportos]],
+[[16-as-bases-militares]], [[15-a-industria]], [[11-o-metro]]). Os comandos (o `IrNa4A` e a `VitrineDa4A`; proposta do agente):
+- `/dd decoracao4a origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador; a lição da 2A: a busca não anda com a
+  câmera).
+- `/dd decoracao4a ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA (`lado`,
+  `outro_lado`, `frente`, `tras`, `diagonal`, `diagonal_tras`, `cima`), ALT acima. As buscas alargam a 4.000, 16.000 e 32.000 blocos (o
+  aeroporto, o presídio e a indústria; a base e o macaco debaixo da asa também a 48.000: as bases são poucas, e no jogo elas não caem onde o
+  teste diz) e a 2.000, 6.000 e 16.000 (a cidade, o metrô e o abrigo da avenida); o lugar mais perto primeiro, até bastar. A busca é a
+  conta (o `Interiores.mobiliado` do prédio, o `InterioresDaBase.daBase`, o `InterioresDaIndustria.local`, o `Rua4A.doMetro`, o
+  `Rua3I.abrigo` e, para o `macaco_asa`, o `Aeroporto4A.debaixoDasAsas`, pelo plano dos aviões), a mesma que o `Mobiliar` põe; o mundo
+  ainda confere a célula (o ar, o chão, o veículo, a parede atrás) e pode recusar.
+- `/dd decoracao4a contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
+- `/dd decoracao4a vitrine` e `/dd decoracao4a vitrine ver N K`: o tablado (`VitrineDa4A`: uma fileira por bloco novo e pelas variantes
+  novas dos de hoje, 22 fileiras; uma janela a cada 3 variantes), a câmera na janela K da fileira N.
+
+As COISAS (`IrNa4A.todas()`, 62): o AEROPORTO (`imigracao`, `cabine_estilhacada`, `free_shop`, `torre_saqueada`, `revistaria`,
+`expositor_revirado`, `passarela`, `passarela_sem_vidro`, `maquina_de_embalar`, `mala_embrulhada`, `guarda_volumes`,
+`guarda_volumes_arrombado`, `guarda_volumes_do_loot`, `medidor`, `mala_entalada`, `caixa_despachada`, `caixa_no_filme`,
+`mochila_terminal`, `macaco`, `macaco_asa`, `plataforma_hangar`, `plataforma_tombada`, `console_torre`, `tela_arrancada`), o PRESÍDIO
+(`caldeirao_presidio`), a BASE (`caldeirao_base`, `caldeirao_basculado`, `plataforma_base`, `console_base`, `central_militar`,
+`armario_do_soldado`, `armario_arrombado`, `bau_madeira_crua`, `macaco_base`, `rancho`, `alojamento`, `torre_da_base`), a INDÚSTRIA
+(`reator`, `reator_sem_motor`, `ensacadeira`, `saco_caido`, `silos`, `baterias`, `baterias_saqueado`, `vestiario`, `armarios_abertos`,
+`laboratorio`, `caldeirao_industria`, `extintor_industria`, `carrinho_galpao`), a CIDADE (`seletiva_praca`, `seletiva_escola`,
+`seletiva_shopping`, `inox_shopping`, `seletiva_tombada`, `seletiva_mercado`, `mochila_escola`, `mochila_quarto`, `mochila_aberta`), o
+METRÔ (`lixeira_metro`, `inox_metro`) e a RUA (`lixeira_abrigo`).
+
+Medido no `Decoracao4ANasBuscasTest` (10/11/2026; a semente 20261003, a partir da metrópole das rodadas, -2720, -4573, no mundo do
+`VariedadeTest`, o chão de relevo dos testes): a lixeira do abrigo a 57 blocos, a seletiva do shopping a 68, a mochila do quarto a 77 e a
+da escola a 85, a de inox do metrô a 138 e a do chão a 177, a mochila aberta a 275, o armário do soldado e o alojamento a ~670, a lixeira
+do mercado a 1.352, a de inox do shopping a 1.896, a seletiva da escola a 3.139 e a da praça a 3.853, a entrada do distrito da indústria
+(o vestiário, os armários, o extintor, as baterias, o carrinho de mão) a ~4.340, a base com o hangar do caça, o rancho, a torre, o console
+e a central a ~4.400, a seletiva tombada a 7.191, o baú de madeira crua a 10.472, o terminal com a imigração, a máquina, o guarda-volumes
+e as caixas a ~12.900 a 13.000 (o macaco a 13.049), o reator a 14.893 e os silos a 14.949, a ensacadeira a 16.495, o caldeirão da base a
+16.723, o free shop a 16.996, o laboratório e o caldeirão da indústria a ~23.750, o console da torre a 24.807, a revistaria a 25.874, o
+caldeirão do presídio a 25.910, a passarela a 28.215, o medidor a 28.310, a mala embrulhada a 30.707. Nenhum na busca: a mala entalada e
+o saco caído (raros: a foto deles é a da vitrine) e o macaco debaixo da asa (a 35% na 1ª conta; com os 60%, no jogo, a 13.076).
+
+⚑ NO JOGO, A BASE NÃO É A DO TESTE (a do teste a ~4.400, com a torre, o console e a central, não existe no jogo): no jogo, o console da
+sala de rádio a 44.431 e a central a 47.056, o caldeirão e a plataforma da base a ~16.600 (o mesmo do teste: 16.723), o macaco do hangar
+do caça a 25.673; a torre da base, nenhuma a até 48.000 (a foto do console da torre é a da sala de rádio e a da vitrine). O aeroporto cai onde o
+teste diz (o medidor a 28.310, o macaco a 13.049); a indústria nem sempre (o reator a 11.677 no jogo e a 14.893 no teste: o distrito mais
+perto é outro).
+
+⚑ AS FOTOS DE DENTRO PEDEM A VISÃO NOTURNA (`comando effect give @s minecraft:night_vision 999999 0 true`, a lição da 2A): o hangar, o
+galpão, o refeitório sem janela e o metrô saíram escuros na rodada sem ela. ⚑ O "ir" NÃO SERVE DEBAIXO DO AVIÃO: a asa fica a 2 blocos do
+chão, na altura dos olhos, e a câmera do "ir" para colada no macaco, olhando de cima (a busca do caminho livre bate na asa); a foto foi
+pelo `tp` absoluto no modo espectador, a 8 blocos do ponto que a busca do jogo achou, com os olhos abaixo da asa.
+
+As rodadas da frente (10/11/2026, cada uma num mundo novo da semente 20261003; o executor fecha o jogo em 20 minutos; os roteiros gerados
+pelo `gera_roteiro_4a.py` do scratchpad da frente, as refeitas à mão): `d3-4a` (`teste_d3_4a`, das 20:44 às 20:56: a vitrine inteira, 53
+fotos, e o terminal, 15; o medidor e a mala entalada sem foto: a busca não achou nenhum), `d3-4a_b` (das 20:56 às 21:08: o terminal, o
+hangar, a torre, o presídio e a base, 22; o console, a central e a torre da base sem foto, nenhum a até 32.000; o macaco vermelho),
+`d3-4a_c` (das 21:08 às 21:22: a indústria e a cidade, 25; o saco caído sem foto; escuras: o reator, o metrô; a câmera na parede: o reator
+sem o motor), `d3-4a_d` (`teste_d3_4a_d`, das 21:30 às 21:43, as refeitas: o macaco amarelo na vitrine e no mundo, o medidor nos portões,
+o guarda-volumes arrombado de perto, o do loot e o caldeirão do presídio com a visão noturna, o console e a central da base a até 48.000;
+a torre da base e a mala entalada sem foto), `d3-4a_e` (`teste_d3_4a_e`, das 21:43 às 21:50: a indústria e a cidade de novo, com a visão
+noturna e outra vista; o reator sem o motor de novo na parede, a lixeira do mercado e a de inox do metrô não aparecem no ponto da conta,
+a do abrigo não se lê) e `d3-4a_f` (`teste_d3_4a_f`, das 21:51 às 21:53: o macaco debaixo do avião pelo tp, de leste, oeste e norte; o
+sul caiu dentro do avião). As fotos `d34_*` em `run/screenshots/` da pasta de build da frente; as legendas em `legendas_4a.json` (110
+fotos em 6 pranchas).
+
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
 trás aberta e os malotes) e o 18 (o arrombado capotado): agora 19 itens, do 0 ao 18; a DA 3O põe o POSTE DE MADEIRA atrás dos transformadores

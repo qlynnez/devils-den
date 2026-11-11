@@ -471,10 +471,12 @@ O terminal, o hangar e a torre por dentro (a chave `RegraDa4A`; ⚑ proposta do 
 - **Medido** (o `Frente4ATest`, 10/11/2026: 160 terminais, 69 internacionais, e mais 240 para as frequências por cômodo; 160 hangares e 120
   torres): a imigração em 64 dos 160 terminais (93% dos internacionais) e o free shop em 29; nos 400, 157 imigrações (a cabine em 99%), 84
   free shops e 124 revistarias (a torre e o expositor em todos); a passarela em 5,6% das esperas (as grandes do internacional), a máquina
-  em 30% dos saguões, o guarda-volumes em 25%, o medidor em 6,5% das esperas (ao lado do balcão do portão), as caixas despachadas em 39% das
-  restituições e 11% dos saguões, a mochila em 20% das esperas e 17% dos saguões e das restituições; o carrinho de bebê colado na
-  serpentina em 12 das 32 filas do último voo; o macaco em 50% dos hangares, a plataforma em 20%; o console em 79 salas das 120 torres.
-  Todos os da 4A passam pela regra do mundo (os aceitos são os postos).
+  em 30% dos saguões, o guarda-volumes em 25%, o medidor em 7,8% das esperas (40% dos portões: as esperas sem portão são a maioria), as
+  caixas despachadas em 39% das restituições e 11% dos saguões, a mochila em 20% das esperas e 17% dos saguões e das restituições; o
+  carrinho de bebê colado na serpentina em 12 das 32 filas do último voo; o macaco em 39% dos hangares, a plataforma em 20%; o console em
+  79 salas das 120 torres. Todos os da 4A passam pela regra do mundo (os aceitos são os postos). O macaco debaixo da asa (a conta do mundo,
+  o `oMacacoDebaixoDaAsaNoMundo`): nos 9 aeroportos do mundo de teste, 27 hangares, 3 com o avião, 1 com 2 macacos; no jogo, debaixo da barriga do avião do hangar destruído a 13.076 blocos da metrópole
+  das rodadas (as fotos `d34_macaco_asa_*`).
 
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um

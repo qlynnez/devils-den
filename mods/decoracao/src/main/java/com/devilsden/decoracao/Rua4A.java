@@ -239,6 +239,7 @@ public final class Rua4A {
 			return saida;
 		}
 		long s = metro.semente();
+		Map<Long, com.devilsden.ruinas.estrada.PlanoDoMetro.Plano> planos = new java.util.HashMap<>();
 		Set<Long> usadas = new HashSet<>();
 		for (Interiores.Movel m : InterioresDoMetro.doMetro(metro, x0, z0, x1, z1)) {
 			usadas.add(Metro3I.chave(m.x(), m.z()));
@@ -255,6 +256,9 @@ public final class Rua4A {
 			}
 			double u = dado(s ^ c.x(), c.z(), 11);
 			int variante = u < 0.7 ? varianteDeAro(dado(s ^ c.x(), c.z(), 12)) : varianteDaSeletiva(dado(s ^ c.x(), c.z(), 12));
+			if (!assenta(metro, planos, c.x(), c.y() + 1, c.z())) {
+				continue;
+			}
 			saida.add(new NoMetro(c.x(), c.y() + 1, c.z(), (int) (dado(s ^ c.x(), c.z(), 13) * 4), estado(variante, dado(s ^ c.x(), c.z(), 14)), variante,
 					false, InterioresDoMetro.ambiente(c.chao())));
 		}
@@ -265,10 +269,27 @@ public final class Rua4A {
 				continue;
 			}
 			int variante = varianteDeInox(dado(s ^ p.x(), p.z(), 16));
+			// a prova do mundo (a revisão das fotos, 10/11/2026: a de inox do ponto da conta não estava no jogo): o ar e o chão firme no plano do
+			// chunk; a parede de azulejo da estação de meia-laje tem o chão de meio bloco na frente, e o mundo recusa
+			if (!assenta(metro, planos, p.x(), p.y() + 1, p.z())) {
+				continue;
+			}
 			saida.add(new NoMetro(p.x(), p.y() + 1, p.z(), (p.rumo() + 2) & 3, estado(variante, dado(s ^ p.x(), p.z(), 17)), variante, true,
 					InterioresDoMetro.ambiente(p.de())));
 		}
 		return saida;
+	}
+
+	/**
+	 * A lixeira ASSENTA no plano do metrô (o PlanoDoMetro do chunk dela, o mesmo que o ObrasDoMetro constrói antes da decoração; a prova do
+	 * conserto do metrô, InterioresDoMetro.assentaNoPlano): o ar no bloco dela e o chão firme embaixo (não a meia-laje). É o que o Mobiliar.cabe
+	 * confere no mundo: a conta só conta o que o mundo aceita.
+	 */
+	private static boolean assenta(PlantaDoMetro metro, Map<Long, com.devilsden.ruinas.estrada.PlanoDoMetro.Plano> planos, int x, int y, int z) {
+		com.devilsden.ruinas.estrada.PlanoDoMetro.Plano plano = planos.computeIfAbsent(LixoNasRuas.chave(x >> 4, z >> 4),
+				k -> com.devilsden.ruinas.estrada.PlanoDoMetro.doChunk(metro, x & ~15, z & ~15));
+		return InterioresDoMetro.assentaNoPlano(new Interiores.Movel(x, y, z, Mobilia.LIXEIRA_DE_COLETA_SELETIVA, 0, Mobilia.Estado.INTEIRO, false, 0),
+				plano);
 	}
 
 	/**

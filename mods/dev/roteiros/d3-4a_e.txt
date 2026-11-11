@@ -9,6 +9,15 @@ distancia 12
 # ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
 comando effect give @s minecraft:night_vision 999999 0 true
 comando dd decoracao4a origem -2720 -4573
+# ------------------------------------------------------------------------------------------ o macaco debaixo da asa de longe (a asa no quadro)
+comando dd decoracao4a ir macaco_asa 0 diagonal 7 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_1
+comando dd decoracao4a ir macaco_asa 0 lado 6 0
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_2
 # ------------------------------------------------------------------------------------------ a cidade (perto: as buscas rápidas primeiro)
 comando dd decoracao4a ir seletiva_escola 0 frente 3 1
 sincronizar 25000
