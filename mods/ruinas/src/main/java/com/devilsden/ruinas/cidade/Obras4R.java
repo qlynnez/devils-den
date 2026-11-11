@@ -179,6 +179,9 @@ public final class Obras4R {
 			default -> {
 			}
 		}
+		// o cartaz colado da 3R numa célula que a 4R ocupou (a rampa, o portão do muro, a parede da cabine, o entulho da garagem desabada) sai: o
+		// cartaz fica na face da parede, sempre no ar
+		v.colados().removeIf(m -> v.dentro(m.x(), m.y(), m.z()) && v.em(m.x(), m.y(), m.z()).solida());
 		return v;
 	}
 

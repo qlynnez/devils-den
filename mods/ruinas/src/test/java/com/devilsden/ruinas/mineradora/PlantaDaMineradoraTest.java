@@ -515,7 +515,8 @@ class PlantaDaMineradoraTest {
 	void aDigitalDasMinas() {
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
-		long[] hoje = digitalDasMinas(false);
+		// as plantas guardadas do mundo dos testes foram feitas com a 4R (as outras classes): na regra de antes dela, as refeitas
+		long[] hoje = digitalDasMinas(true);
 		long[] antes = RegraDoArranjo.naRegraDeAntes(() -> com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true)));
 		long[] semA3O = com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true));
 		System.out.printf(Locale.ROOT, "[medida] a digital das minas do mundo 11: 0x%X em %d minas e %d colunas; na regra de antes do arranjo, 0x%X; na da 3O,"

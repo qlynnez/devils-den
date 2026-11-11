@@ -719,6 +719,8 @@ class InterioresTest {
 
 	@Test
 	void asReceitasDeHojeNaoMudam() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente (com os postos de hoje)
 		int[] n = {0};
 		// a 2R (30/10/2026) muda o quartel e a delegacia de propósito: a prova da parte 2 é na regra de antes dela
@@ -726,10 +728,14 @@ class InterioresTest {
 		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDasReceitas(n)));
 		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS, h, "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
+			return null;
+		});
 	}
 
 	@Test
 	void comA2RSoMudamOQuartelEADelegacia() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int[] n = {0};
 		// na regra de antes da 3R (o coreto: o comA3RSoMudamAPracaEOParque)
 		long h = com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> digitalDasReceitas(n));
@@ -750,6 +756,8 @@ class InterioresTest {
 		}
 		System.out.println("[InterioresTest] com a 2R, os móveis mudaram só em " + mudaram);
 		assertEquals(DIGITAL_DAS_RECEITAS_COM_A_2R, h, "as receitas com a 2R mudaram");
+			return null;
+		});
 	}
 
 	/** A digital das receitas com a 3R (o coreto na praça e no parque; a do comA2R... na regra de antes da 3R). */
@@ -761,6 +769,8 @@ class InterioresTest {
 	 */
 	@Test
 	void comA3RSoMudamAPracaEOParque() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int[] n = {0};
 		long h = digitalDasReceitas(n);
 		System.out.println("[InterioresTest] a digital das receitas com a 3R: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
@@ -775,6 +785,8 @@ class InterioresTest {
 		if (DIGITAL_DAS_RECEITAS_COM_A_3R != 0L) {
 			assertEquals(DIGITAL_DAS_RECEITAS_COM_A_3R, h, "as receitas com a 3R mudaram");
 		}
+			return null;
+		});
 	}
 
 	/** A digital dos móveis de antes do pós-passe de um tipo só (a mesma amostra do digitalDasReceitas). */
@@ -794,12 +806,16 @@ class InterioresTest {
 
 	@Test
 	void naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// a prova do limite da costura da onda 2: o que mudou nas receitas é só o arranjo do posto (e a casa do dono no sobrado dele)
 		int[] n = {0};
 		long h = com.devilsden.ruinas.cidade.RegraDa2R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(
 				() -> digitalDasReceitas(n))));
 		System.out.println("[InterioresTest] na regra de antes do posto: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
 		assertEquals(DIGITAL_DAS_RECEITAS_DE_ANTES, h, "na regra de antes do posto, as receitas não dão a digital de antes");
+			return null;
+		});
 	}
 
 	/** A conta da digital das receitas (os móveis antes do pós-passe) na amostra; 'n' recebe quantos móveis. */

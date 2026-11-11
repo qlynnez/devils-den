@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.SementeDoJogo;
 
 /**
  * AS BUSCAS DO /dd decoracao4r (a frente 4R da decoração parte 3, 10/11/2026) no mundo da SEMENTE 20261003 (o Rodovias inteiro no chão de

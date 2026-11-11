@@ -179,7 +179,8 @@ têm a oficina (a ficha pedia 70% das minas: o relatório). A MALHA DE FUROS (o 
 perfuratriz da 4C): PELA METADE em 32% das perfuratrizes EM PÉ (no quadro dela: a fileira da torre feita só de um lado, as duas da frente
 inteiras, a 3 em 3; os seis furos desenhados no modelo da 4C ficam no meio) e COMPLETA (de 3 a 5 fileiras por 6 a 10 colunas, nos eixos do
 mundo) em 12% das minas sem a perfuratriz em pé, a 7 ou mais de toda máquina e caminhão; cada furo na bancada da cava, no mesmo degrau, só no
-ar com o chão firme embaixo (o furo com o montinho de pó 60%, com a tampinha 20%, o levado 20%). O Malha4RTest mede nas minas da 3C.
+ar com o chão firme embaixo (o furo com o montinho de pó 60%, com a tampinha 20%, o levado 20%). Medido (10/11/2026): a caçamba em 135 das
+200 oficinas do Mina4RTest (68%), os dentes em 113; a malha em 22 das 105 minas do Malha4RTest (21%: pela metade 16, completa 6; 440 furos).
 
 ## Onde quebra, e como se percebe
 - **A mina rara demais ou comum demais:** a `CHANCE` ou as folgas (a maioria dos candidatos cai no acesso e no Voronoi: os "motivos" do

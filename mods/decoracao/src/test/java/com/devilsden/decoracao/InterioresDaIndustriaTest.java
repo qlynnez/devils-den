@@ -153,6 +153,8 @@ class InterioresDaIndustriaTest {
 
 	@Test
 	void aProvaDoLimiteDoGalpaoPelaPlanta() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
 		// desde a 3I (05/11/2026): a prova da 1F é a de antes da 3I (o pós-passe dela tem a prova própria: aProvaDoLimiteDa3I)
 		java.util.Map<String, Long> h = RegraDa3I.naRegraDeAntes(() -> digitais(n));
@@ -167,6 +169,8 @@ class InterioresDaIndustriaTest {
 				assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " mudou (só a metalúrgica muda)");
 			}
 		}
+			return null;
+		});
 	}
 
 	/**
@@ -261,6 +265,8 @@ class InterioresDaIndustriaTest {
 	 */
 	@Test
 	void aProvaDoLimiteDa3I() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		java.util.Map<String, Integer> n0 = new java.util.TreeMap<>();
 		java.util.Map<String, Long> antes = RegraDa3I.naRegraDeAntes(() -> digitais(n0));
 		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DE_ANTES.entrySet()) {
@@ -320,6 +326,8 @@ class InterioresDaIndustriaTest {
 		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DA_3I.entrySet()) {
 			assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " com a 3I");
 		}
+			return null;
+		});
 	}
 
 	/** A variante do torno em toda a faixa do dado (as 6, nas partes da conta), e o lote destruído puxando para o gasto e o desmontado. */

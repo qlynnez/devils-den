@@ -139,6 +139,8 @@ class Frente3DTest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		StringBuilder s = new StringBuilder();
 		for (Tipo t : InterioresTest.TIPOS) {
@@ -157,6 +159,8 @@ class Frente3DTest {
 		assertEquals(MURO_DO_MAIN, muro, "o muro na regra de antes da 3D");
 		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 3D");
 		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 3D");
+			return null;
+		});
 	}
 
 	@Test
