@@ -179,7 +179,8 @@ pneus, o entulho e a laje de entulho, os tambores; no GRANDE (35%), os FARDOS (i
 queimado); o QUEIMADO (40%: o chão queimado estático em ~40% da mancha, nada aceso). Nada no caminho: as outras rodovias, os povoados, os
 postos, as indústrias, as bases e os bloqueios militares, os presídios, os aterros, as subestações, os aeroportos e as minas. O CONTRATO
 `Lixao4R.lixao(r, vila)` (o retângulo, o grande, o queimado e o lugar da CARCAÇA, a 4C; os descartes, a decoração); o `perto` lido pelo
-medidor (as raras de longe: "lixões das vilas a até 512", no máximo 1). O FARDO DE RECICLÁVEL (o bloco `fardo_de_reciclavel`: o papelão, a
+medidor (as raras de longe: "lixões das vilas a até 512", no máximo 2, como a pista de terra e o bloqueio militar: o 1º build
+com a 4R, 12/11/2026, mediu 2 na pior caminhada, duas vilas vizinhas com o lixão). O FARDO DE RECICLÁVEL (o bloco `fardo_de_reciclavel`: o papelão, a
 PET, a lata, o filme, a sucata; inteiro, desmanchado, tombado, queimado) no lixão e junto do portão de 25% dos armazéns (o Industria4R). Medido
 (o Frente4RTest): o lixão em 10 das 122 vilas (grande 8, pequeno 2, queimado 4), ~790 colunas de mancha cada, 134 fardos. O barraco do
 catador e a cerca caída ficaram de fora (o relatório).

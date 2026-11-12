@@ -506,7 +506,12 @@ class Frente4RTest {
 				obras.merge(o.tipo().name(), 1, Integer::sum);
 				if (o.t() != null) {
 					valas++;
-					assertTrue(!com.devilsden.ruinas.estrada.Rua4R.reservas(r, o.t()).isEmpty(), "a vala sem a reserva para o Carros");
+					// a vala feita cabe numa das reservas (a conta barata das 8 tentativas, 12/11/2026): o carro e a moto nunca caem nela
+					boolean coberta = false;
+					for (double[] q : com.devilsden.ruinas.estrada.Rua4R.reservas(r, o.t())) {
+						coberta |= q[0] <= o.estacao0() - 2 + 1e-9 && q[1] >= o.estacao1() + 2 - 1e-9;
+					}
+					assertTrue(coberta, "a vala sem a reserva para o Carros: " + o.estacao0() + " a " + o.estacao1());
 				}
 				if (!o.livres().isEmpty()) {
 					obras.merge(o.tipo().name() + " com lugar para os miúdos", 1, Integer::sum);

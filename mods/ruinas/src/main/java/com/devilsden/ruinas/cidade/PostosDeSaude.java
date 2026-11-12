@@ -33,7 +33,7 @@ public final class PostosDeSaude {
 	/** O sal do posto de saúde (os canais 2560 a 2579). */
 	public static final long SAL_DOS_POSTOS = 0x0B3A_4E00_0004_2560L;
 	static final long C_TEM = 2560, C_LOTE = 2561, C_QUANTOS = 2562, C_ODONTO = 2563, C_FARMACIA = 2564, C_MURO = 2565, C_FAIXA = 2566,
-			C_SEMENTE = 2567, C_ESTADO = 2568;
+			C_SEMENTE = 2567, C_ESTADO = 2568, C_JANELAS = 2569, C_MARQUISE = 2570;
 	/** A chance do posto na vila sem hospital (a ficha: 70%). */
 	public static final double NA_VILA = 0.70;
 	static final int A = Predio.ALTURA_DO_ANDAR;
@@ -295,11 +295,15 @@ public final class PostosDeSaude {
 		Arquiteto.corpo(v, bx0, bz0, bx1, bz1, topo, true);
 		Arquiteto.lajeComMureta(v, bx0, bz0, bx1, bz1, topo, r);
 		Peca faixa = dado(semente, 0, C_FAIXA) < 0.55 ? Peca.PAINEL_AZUL : Peca.PAINEL_VERDE;
-		// as janelas altas com a grade (y 2 e 3), a cada 3 nas quatro paredes
+		// a fachada varia pela semente (o medidor de repetição, 12/11/2026: dois postos da mesma largura saíam com a mesma fachada na mesma
+		// caminhada): as janelas a cada 3 ou a cada 2, a partir de 2 ou de 1; a marquise curta, longa ou nenhuma (abaixo)
+		int passo = dado(semente, 0, C_JANELAS) < 0.6 ? 3 : 2;
+		int comeco = dado(semente, 1, C_JANELAS) < 0.5 ? 2 : 1;
+		// as janelas altas com a grade (y 2 e 3), nas quatro paredes
 		for (int lado = 0; lado < 4; lado++) {
 			boolean emX = lado < 2;
 			int comprimento = emX ? bx1 - bx0 : bz1 - bz0;
-			for (int u = 2; u < comprimento - 1; u += 3) {
+			for (int u = comeco; u < comprimento - 1; u += passo) {
 				int x = emX ? bx0 + u : lado == 2 ? bx0 : bx1;
 				int z = emX ? lado == 0 ? bz0 : bz1 : bz0 + u;
 				for (int y = 2; y <= 3; y++) {
@@ -336,8 +340,12 @@ public final class PostosDeSaude {
 		// a porta da rua (larga, no meio da fachada), a marquise de concreto em cima e o letreiro na faixa
 		int porta = (bx0 + bx1) / 2;
 		Arquiteto.porta(v, porta, bz0, true);
-		for (int x = porta - 1; x <= porta + 2; x++) {
-			v.por(x, 3, bz0 - 1, Peca.LAJE_DE_CONCRETO);
+		double m = dado(semente, 0, C_MARQUISE);
+		int aba = m < 0.45 ? 1 : m < 0.80 ? 2 : -1;
+		for (int x = porta - aba; aba > 0 && x <= porta + 1 + aba; x++) {
+			if (x > bx0 && x < bx1) {
+				v.por(x, 3, bz0 - 1, Peca.LAJE_DE_CONCRETO);
+			}
 		}
 		v.por(porta, topo, bz0, Peca.LETREIRO_DO_POSTO, 0);
 		v.marcar(porta, topo, bz0, 0, Volume.MARCA_4R, Obras4R.codigo(0, estado < 0.45 ? 1 : 0, 0, 0));

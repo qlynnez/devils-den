@@ -23,8 +23,10 @@ dependencies {
 
 // A memória e a amostra do VariedadeTest: os dois mundos de 98 km com as plantas guardadas pedem a memória das Ruínas e do Carros (1,5 GB);
 // -Dvariedade=cheia no gradlew roda a amostra cheia (as 60 caminhadas e os 578 círculos).
+// Desde a 4R (12/11/2026), 2,5 GB: com 1,5 GB o executor caiu sem memória depois do 45º caso (as contas guardadas da rua, do lixão, do metrô e
+// dos sinais da 4R em cada Rodovias dos testes das buscas e da variedade), como o das Ruínas.
 test {
-	maxHeapSize = '1536m'
+	maxHeapSize = '2560m'
 	systemProperty 'variedade', System.getProperty('variedade', '')
 }
 

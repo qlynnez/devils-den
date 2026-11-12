@@ -196,16 +196,54 @@ public final class Rua4R {
 	 * carro e a moto que cairiam nelas; vazio fora da 4R e na rodovia.
 	 */
 	public static List<double[]> reservas(Rodovias r, Trecho t) {
-		if (!RegraDa4R.ativa() || !t.rua()) {
+		if (!RegraDa4R.ativa() || !t.rua() || t.ferrovia() || t.comprimento() < 44 || dado(t.semente(), 0, C_VALA) >= t.comprimento() / VALA_A_CADA) {
 			return List.of();
 		}
 		for (Povoado no : r.povoados().nosPerto(t.a().x(), t.a().z(), 1)) {
 			if ((no.tipo() == Povoados.Tipo.VILA || no.tipo() == Povoados.Tipo.METROPOLE) && no.distancia(t.a().x(), t.a().z()) <= no.raio() + 8
 					&& r.sinalizacao(no).temARua(t)) {
-				return daCidade(r, no).reservas.getOrDefault(t.semente(), List.of());
+				// a conta barata (12/11/2026: a 1ª conta da queda pagava a 4R da cidade inteira pela Frota, 421,9 ms contra a trava de 300): o
+				// retângulo de cada uma das 8 tentativas da vala desta rua, pelo sorteio da rua só, sem o plano da cidade. A vala feita é uma
+				// delas; as outras só tiram um carro a mais (o Frente4RTest confere que cada vala cabe numa reserva)
+				List<double[]> l = new ArrayList<>();
+				for (int k = 0; k < 8; k++) {
+					double[] q = retanguloDaVala(t, Povoados.mistura(t.semente() ^ (k + 1) * 0x9E37L));
+					if (q != null) {
+						l.add(new double[] {q[0] - 2, q[1] + 2, q[2], q[3]});
+					}
+				}
+				return l;
 			}
 		}
 		return List.of();
+	}
+
+	/**
+	 * O retângulo da vala da tentativa sv ({estação de, até, lado de, até}), o mesmo sorteio e a mesma conta do Planejador.vala (de pista ou de
+	 * calçada, o lado, o comprimento, o começo), ou null quando a rua não tem folga: a conta pura das reservas.
+	 */
+	static double[] retanguloDaVala(Trecho t, long sv) {
+		boolean naPista = dado(sv, 1, C_VALA_JEITO) < 0.40;
+		int lado = dado(sv, 2, C_VALA_JEITO) < 0.5 ? 1 : -1;
+		int comprimento = naPista ? 4 + (int) (dado(sv, 3, C_VALA_JEITO) * 5) : 4 + (int) (dado(sv, 3, C_VALA_JEITO) * 7);
+		double folga = t.comprimento() - 28 - comprimento;
+		if (folga <= 0) {
+			return null;
+		}
+		double s0 = 14 + dado(sv, 5, C_VALA_JEITO) * folga;
+		double s1 = s0 + comprimento;
+		Via via = t.via();
+		double colVala = lado * (naPista ? via.meiaPista - 0.5 : via.meiaPista + 1.5);
+		double colManilha = lado * (via.meiaPista + 0.5);
+		double colMonte = lado * (naPista ? via.meiaPista + 1.5 : via.meiaPista + 0.5);
+		double colCone = lado * (via.meiaPista - 1.5);
+		double lMin = Math.min(Math.min(colVala, colManilha), naPista ? colCone : colVala) - 0.6;
+		double lMax = Math.max(Math.max(colVala, colManilha), naPista ? colCone : colVala) + 0.6;
+		if (naPista) {
+			lMin = Math.min(lMin, colMonte - 0.6);
+			lMax = Math.max(lMax, colMonte + 0.6);
+		}
+		return new double[] {s0, s1, lMin, lMax};
 	}
 
 	// ============================================================================================ o planejador da cidade

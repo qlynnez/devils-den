@@ -2324,13 +2324,18 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   das avenidas (os frades em 35% delas); listrado, cinza, torto, arrancado, caído, os frades de cone, de bola, de cilindro, rachado, rolado. A
   obra parada: 140 valas em 806 km de rua (1,74 por 10 km: na calçada 87, na pista 53; de fundo 1 104 e 2 36), o tapume em 35 dos 290 lotes
   vazios do meio da metrópole (12%). A pipa no alto de 90 dos 3.347 postes das ruas das vilas (2,7%: a pipa 44, a armação 18, o tênis 20, a
-  sacola 8). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`).
+  sacola 8). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
+  retângulo de cada uma das 8 tentativas da vala da rua sorteada, sem o plano da cidade (antes, a Frota pagava a 4R da cidade inteira e a
+  1ª conta da queda foi a 421,9 ms contra a trava de 300); a vala feita é uma delas (o Frente4RTest confere cada uma).
 - **A rodovia e a ferrovia:** o enfeite no vão da rede de madeira perto das vilas, um a cada ~1.600 a 2.000 blocos de rede (a pipa, a armação,
   o tênis, a sacola; a linha até o chão em 45% das pipas). Os sinais de mastro: 4 por estação (o de entrada a 150 a 300, o de aviso a 450 a
   650), 32 nas 28 estações do mundo de amostra (de 3 lentes 9, de 2 8, o braço 6 e 3, caído 3, torto 3, de lente quebrada 11). O lixão em 10
   das 122 vilas (8%: grande 8, pequeno 2, queimado 4), a mancha de ~790 colunas, os montes de 1 a 4, os fardos no grande.
 - **Os contratos:** `Rua4R.fitasDePregos`, `Rua4R.obrasParadas`, `Rua4R.reservas`, `Lixao4R.lixao`, `Obras4R.garagem` e `garagemNoVolume`,
   `Obras4R.heliponto`, `cabine`, `pistaDeSkate`, `PostosDeSaude.salas` e `caraEm`, `PlantaDaVila.lotesVazios` e `PlantaDaMetropole.lotesVazios`.
+- **A fachada do posto varia pela semente:** as janelas altas a cada 3 ou a cada 2 (a partir de 2 ou de 1), a marquise curta, longa ou
+  nenhuma, a faixa azul ou verde, o muro baixo em 35%. O medidor de repetição (o VariedadeTest do 1º build com a 4R, 12/11/2026) pegou dois
+  postos da mesma largura com a mesma fachada na mesma caminhada, quando só a faixa e o muro variavam.
 - **Os modelos (o `lab/gera_4r.py`):** o elemento que passa do bloco (de -16 a 32: as folhas da porta giratória, a escada, a tabela) leva a
   UV explícita dentro de 0 a 16 (`r4_base.uv_dentro`); a conferência do gerador recusa a face com a UV fora do quadro (10/11/2026: sem ela, a
   metade de baixo das folhas da porta saía roxa e preta, o vizinho do atlas).

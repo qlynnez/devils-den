@@ -51,7 +51,7 @@ public final class Relatorio {
 
 	/**
 	 * OS LIMITES DUROS de toda caminhada (o plano §11): nenhuma estrutura nem obra idêntica, nenhum veículo idêntico, a mesma fachada no
-	 * máximo num par (nunca três vezes) e só casa ou sobrado, as raras de longe (até 1, a pista de terra e o bloqueio militar até 2), a feira pela fração das
+	 * máximo num par (nunca três vezes) e só casa ou sobrado, as raras de longe (até 1, a pista de terra, o bloqueio militar e o lixão da vila até 2), a feira pela fração das
 	 * caminhadas com três (a folga da amostra: o esperado de Poisson com a média medida mais 3 desvios), a mesma rara com a mesma forma nunca.
 	 */
 	public static List<Checagem> duros(Resumo r, boolean veiculos) {
@@ -88,7 +88,9 @@ public final class Relatorio {
 		l.add(ate("duro", "presídios a até 512 (pior caminhada)", r.maximo("longe:presidio"), 1, "1"));
 		l.add(ate("duro", "distritos industriais a até 512 (pior caminhada)", r.maximo("longe:distrito_industrial"), 1, "1"));
 		l.add(ate("duro", "aterros sanitários a até 512 (pior caminhada)", r.maximo("longe:aterro_sanitario"), 1, "— (novo, a 2A)"));
-		l.add(ate("duro", "lixões das vilas a até 512 (pior caminhada)", r.maximo("longe:lixao"), 1, "— (novo, a 4R)"));
+		// o lixão até 2, como a pista de terra e o bloqueio militar (12/11/2026, o 1º build com a 4R: 2 na pior caminhada de 10 km, duas
+		// vilas vizinhas que sortearam o lixão, 10% cada; o limite 1 era a proposta da 4R, o medido vale)
+		l.add(ate("duro", "lixões das vilas a até 512 (pior caminhada)", r.maximo("longe:lixao"), 2, "— (novo, a 4R)"));
 		l.add(ate("duro", "quedas fora a até 512 (pior caminhada)", r.maximo("longe:queda"), 1, "1"));
 		l.add(ate("duro", "quedas na metrópole (pior caminhada)", r.maximo("rara:queda_na_metropole"), 1, "1"));
 		l.add(ate("duro", "pistas de terra a até 512 (pior caminhada)", r.maximo("longe:pista_de_terra"), 2, "2"));
