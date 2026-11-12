@@ -457,6 +457,33 @@ class Frente4ATest {
 				c.itens.merge(a + "/" + m.name(), 1, Integer::sum);
 			}
 		}
+		// a CASA DE COMANDO de verdade da subestação (o lugar do banco de baterias na ficha IN 18): o escritório com os móveis de antes e uma
+		// parede livre. A subestação tem outros vãos fechados que o Comodos lê como cômodos e o ambiente dá como escritório, sem nenhuma parede
+		// livre (o banco nunca cabe neles): contados com eles, o banco saía em 12% "das salas da subestação" (o julgamento de 12/11/2026)
+		if (o.de() == InterioresDaIndustria.DeQue.SUBESTACAO) {
+			List<Interiores.Movel> antes = RegraDa4A.naRegraDeAntes(() -> InterioresDaIndustria.local(o.obra(), o.de(), o.semente(), o.estado()));
+			for (int k = 0; k < comodos.size(); k++) {
+				if (ctx.ambientes()[k] != Ambiente.ESCRITORIO_DA_INDUSTRIA) {
+					continue;
+				}
+				Comodo cc = comodos.get(k);
+				Interiores.Arranjo q = new Interiores.Arranjo(cc, 0.6, false, new SplittableRandom(1), Predio.Frente.NORTE, ctx.ambientes()[k]);
+				int deAntes = 0;
+				for (Interiores.Movel m : antes) {
+					if (m.y() == cc.y && cc.contem(m.x(), m.z())) {
+						q.ocupa[m.z() * cc.largura + m.x()] = m.mobilia();
+						deAntes++;
+					}
+				}
+				if (deAntes == 0 || q.encostos(false).isEmpty()) {
+					continue;
+				}
+				c.lugares.merge("CASA_DE_COMANDO@SUBESTACAO", 1, Integer::sum);
+				if (porComodo.getOrDefault(k, Set.of()).contains(Mobilia.BANCO_DE_BATERIAS)) {
+					c.itens.merge("CASA_DE_COMANDO@SUBESTACAO/BANCO_DE_BATERIAS", 1, Integer::sum);
+				}
+			}
+		}
 		for (Industria3I.NaParede w : InterioresDaIndustria.daParede(o.obra(), o.de(), o.semente(), o.estado())) {
 			if (w.mobilia() == Mobilia.EXTINTOR || w.mobilia() == Mobilia.RELOGIO_DE_PAREDE) {
 				c.onde.merge(w.mobilia().name() + "@industria", 1, Integer::sum);
@@ -685,6 +712,10 @@ class Frente4ATest {
 		System.out.printf(Locale.ROOT, "[medida] a indústria por dentro: %d entradas, o vestiário em %d, o laboratório em %d%n", entradas, vestiarios,
 				laboratorios);
 		assertTrue(vestiarios > 0 && laboratorios > 0, "o vestiário ou o laboratório sem nenhum na indústria");
+		int casas = c.lugares.getOrDefault("CASA_DE_COMANDO@SUBESTACAO", 0);
+		int comBaterias = c.itens.getOrDefault("CASA_DE_COMANDO@SUBESTACAO/BANCO_DE_BATERIAS", 0);
+		System.out.printf(Locale.ROOT, "[medida] o banco de baterias nas casas de comando da subestação: %d de %d%n", comBaterias, casas);
+		assertTrue(casas > 0 && comBaterias > 0, "nenhum banco de baterias nas casas de comando da subestação");
 		List<String> zeros = new ArrayList<>();
 		for (Mobilia m : NOVOS) {
 			int[] v = c.variantes.get(m);

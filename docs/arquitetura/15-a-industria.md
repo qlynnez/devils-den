@@ -1,6 +1,6 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 10/11/2026
+atualizado: 12/11/2026
 cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido); desde 10/11/2026, a indústria por dentro da 4A (o Industria4A da decoração: o vestiário e o laboratório, o reator, a ensacadeira, o banco de baterias, o caldeirão, o carrinho de mão, os miúdos, o pé dos silos, o extintor e o relógio de parede)
 ---
 
@@ -249,7 +249,9 @@ nenhum gancho novo no mundo.
 - **Medido** (o `Frente4ATest`, 10/11/2026, as 480 obras de 80 distritos): o vestiário em 48 das 80 entradas (o box e a pia em 67% deles, a
   privada em 27%, os EPIs no chão em 63%; 355 bancos e 353 armários de veneziana), o laboratório em 16 das 80 (20%); o reator em 38% dos
   galpões da química, a ensacadeira em 53% dos dos silos (o saco empedrado no pé dela e os miúdos em 63%), o banco de baterias em 25% das salas da
-  entrada e 12% das da subestação, o caldeirão em 28% dos refeitórios, 105 miúdos no pé dos silos ao ar, 446 extintores e 106 relógios
+  entrada (34 de 136) e em 48 das 80 casas de comando da subestação (60%; a medida da casa de comando de verdade desde o julgamento de
+  12/11/2026: o "12% das salas da subestação" de antes, 48 de 415, contava também os 335 vãos fechados da subestação que o `Comodos` lê
+  como cômodos e o ambiente dá como escritório, sem nenhuma parede livre: o banco nunca cabe neles), o caldeirão em 28% dos refeitórios, 105 miúdos no pé dos silos ao ar, 446 extintores e 106 relógios
   nas paredes. O limite: 44.875 móveis de antes no lugar, 1.567 nos cômodos refeitos (o vestiário e o laboratório), 180 obras com o turno
   conferidas (a conta com e sem o turno alinhadas); os novos fora dos refeitos: 378 miúdos de verdade, 79 carrinhos de mão, 20 caldeirões,
   94 reatores, 52 ensacadeiras, 87 bancos de baterias e 141 miúdos dos silos. Todos os da 4A pela regra do mundo (172 de 172 aceitos).
