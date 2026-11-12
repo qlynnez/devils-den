@@ -91,24 +91,56 @@ def materiais(t):
         return t.fim(m)
 
     def tela_radar(trincada):
-        """A TELA DO RADAR, APAGADA (nada aceso): o vidro verde-escuro com os anéis e a cruz um pouco mais claros, a moldura; a trincada
-        com as rachaduras claras."""
+        """A TELA DO RADAR, APAGADA (nada aceso): o vidro verde-escuro com os anéis e a cruz um pouco mais claros e o reflexo fosco no
+        alto, a MOLDURA REDONDA de metal claro e os cantos do gabinete (o julgamento de 12/11/2026: com a moldura escura, a tela apagada
+        sumia no gabinete e o console não mostrava a tela redonda); a trincada com as rachaduras claras."""
         def gerar(nome, gasto):
             r = rng(nome, gasto)
-            m = t.base((18, 28, 22), r, 4)
+            m = t.base((14, 22, 18), r, 3)
             for y in range(N):
                 for x in range(N):
                     d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
                     if abs(d - 2.6) < 0.5 or abs(d - 5.0) < 0.5:
-                        m[y, x, :3] = (34, 52, 40)
-                    if d > 7.2:
-                        m[y, x, :3] = (46, 50, 48)
-            m[7:9, 2:14, :3] = np.maximum(m[7:9, 2:14, :3], (28, 42, 32))
-            m[2:14, 7:9, :3] = np.maximum(m[2:14, 7:9, :3], (28, 42, 32))
+                        m[y, x, :3] = (38, 58, 46)
+                    if 6.3 < d <= 7.6:
+                        m[y, x, :3] = (128, 134, 130)
+                    elif d > 7.6:
+                        m[y, x, :3] = (52, 58, 55)
+            m[7:9, 2:14, :3] = np.maximum(m[7:9, 2:14, :3], (30, 46, 36))
+            m[2:14, 7:9, :3] = np.maximum(m[2:14, 7:9, :3], (30, 46, 36))
+            for y, x in ((3, 5), (3, 6), (4, 4), (4, 5), (5, 3)):
+                m[y, x, :3] = (66, 84, 74)
             if trincada or gasto:
                 t.rachaduras(m, r, 3 if trincada else 1, (150, 156, 152))
             return t.fim(m)
         return gerar
+
+    def mesa_do_radar(nome, gasto):
+        """A MESA DO CONSOLE DE RADAR, APAGADA (o julgamento de 12/11/2026: o painel de botões de hoje, com os dois mostradores brancos,
+        deixava a mesa com cara de fogão e roubava o olho da tela): o metal escuro, o trackball no meio da frente com as teclas miúdas dos
+        lados, a fileira de botões foscos e a de chaves de alavanca; nada aceso, sem letra. A face de cima da mesa usa as linhas 2 a 9 (a
+        UV dela, z de 2 a 10: a linha 2 é a beira da frente)."""
+        r = rng(nome, gasto)
+        m = t.base((66, 74, 70), r, 5)
+        m[2, :, :3] *= 0.72
+        m[9, :, :3] *= 0.8
+        for x in list(range(2, 6)) + list(range(10, 14)):
+            m[3:5, x, :3] = (44, 48, 48) if x % 2 else (84, 88, 86)
+        m[3:5, 7:9, :3] = (30, 32, 34)
+        m[3, 7, :3] = (70, 74, 76)
+        cores = ((120, 50, 44), (60, 90, 60), (150, 130, 60), (60, 70, 100), (96, 98, 100))
+        for x in range(2, 14, 2):
+            cor = cores[int(r.integers(len(cores)))]
+            if gasto and r.random() < 0.35:
+                cor = (24, 24, 24)
+            m[6, x:x + 1, :3] = cor
+        for x in range(2, 14, 2):
+            m[8, x, :3] = (34, 36, 36)
+            m[7, x, :3] = (150, 152, 148)
+        if gasto:
+            t.manchas(m, r, 4, (112, 62, 34), (1, 2.5), 0.6)
+            t.poeira(m, r, 0.1)
+        return t.fim(m)
 
     def fios(nome, gasto):
         """O FEIXE DE FIOS arrancado: os fios de cor, de pé, lado a lado."""
@@ -341,6 +373,7 @@ def materiais(t):
         "d34_console": t.metal((60, 68, 64)),
         "d34_tela_radar": tela_radar(False),
         "d34_tela_trincada": tela_radar(True),
+        "d34_mesa_do_radar": mesa_do_radar,
         "d34_fios": fios,
         "d34_saia": t.metal((150, 154, 158)),
         "d34_piso_da_passarela": piso_da_passarela,
@@ -518,7 +551,7 @@ def _console(g, tela="d34_tela_radar", jeito="inteiro"):
     B = g.B
     k = "d34_console"
     c = [B((1, 0, 4), (15, 9, 16), k), B((0.6, 0, 3.6), (15.4, 0.8, 16), "ferro_escuro"),
-         B((1, 9, 2), (15, 10, 10), k, {"up": "painel_de_botoes"}), B((1, 9, 10), (15, 10, 16), k)]
+         B((1, 9, 2), (15, 10, 10), k, {"up": "d34_mesa_do_radar"}), B((1, 9, 10), (15, 10, 16), k)]
     if jeito == "duas":
         return c + [B((1.5, 10, 10), (7.8, 17, 16), k, {"north": tela}), B((8.2, 10, 10), (14.5, 17, 16), k, {"north": tela}),
                     B((7.8, 10, 11), (8.2, 17, 16), k), B((1, 17, 8.5), (15, 18, 16), k)]
@@ -669,7 +702,8 @@ def _torre(g, jeito="cheia"):
 def _torre_tombada(g):
     """A TORRE TOMBADA de frente (avança na célula da frente: o tombar do gerador) e os frascos quebrados espalhados em volta."""
     B = g.B
-    return g.tombar(_torre(g)) + [B((0, 0, -15), (16, 0.2, -12.4), "d34_frascos_cacos"), B((0, 0, 14.2), (16, 0.2, 16), "d34_frascos_cacos")]
+    return g.tombar(_torre(g)) + [B((0, 0, -15), (16, 0.2, -12.4), "d34_frascos_cacos", uvs={"up": [0, 6, 16, 8.6]}),
+                                  B((0, 0, 14.2), (16, 0.2, 16), "d34_frascos_cacos")]
 
 
 def variantes_da_torre(g):
@@ -705,11 +739,13 @@ def _expositor(g, jeito="cheio"):
 
 
 def _expositor_tombado(g):
-    """O EXPOSITOR TOMBADO de frente (o tombar: avança na célula da frente) e as revistas em leque no chão da frente."""
+    """O EXPOSITOR TOMBADO de frente (o tombar: avança na célula da frente) e as revistas em leque no chão da frente: a UV de cima de
+    cada uma é uma capa (fora do bloco, a UV da conta caía em 0 e a revista saía da cor da grade: o julgamento de 12/11/2026)."""
     B = g.B
-    return g.tombar(_expositor(g)) + [B((2, 0, -13), (7, 0.3, -9), "d34_revistas", rot=_giro(22.5, 4.5, -11)),
-                                      B((7, 0, -14), (12, 0.3, -10), "d34_revistas", rot=_giro(-22.5, 9.5, -12)),
-                                      B((5, 0, -15.5), (10, 0.3, -11.5), "d34_revistas")]
+    return g.tombar(_expositor(g)) + [B((2, 0, -13), (7, 0.3, -9), "d34_revistas", rot=_giro(22.5, 4.5, -11), uvs={"up": [0.5, 2, 5.5, 6]}),
+                                      B((7, 0, -14), (12, 0.3, -10), "d34_revistas", rot=_giro(-22.5, 9.5, -12),
+                                        uvs={"up": [5.5, 10, 10.5, 14]}),
+                                      B((5, 0, -15.5), (10, 0.3, -11.5), "d34_revistas", uvs={"up": [10.5, 2, 15.5, 6]})]
 
 
 def variantes_do_expositor(g):

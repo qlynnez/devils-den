@@ -1,0 +1,71 @@
+# A FRENTE 4A (12/11/2026): a rodada de fotos 9, as refeitas do julgamento final, num mundo NOVO (teste_d3_4a_i), a semente 20261003, no código final: o CONSOLE DE RADAR com a tela redonda que se lê (a moldura redonda de metal claro; a mesa com as teclas, os botões miúdos e as chaves, sem os dois mostradores brancos do painel de hoje, que davam a cara de fogão), na vitrine e no mundo (a torre civil, a tela arrancada, a sala de rádio da base); o EXPOSITOR TOMBADO com as revistas do leque nas capas (fora do bloco, a UV de cima caía em 0 e a revista saía cinza) e a TORRE DE PERFUMES TOMBADA com os cacos da frente (a mesma UV), na vitrine e no free shop.
+mundo teste_d3_4a_i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4a vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 2: console_de_radar (4)
+comando dd decoracao4a vitrine ver 2 0
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_0_2
+comando dd decoracao4a vitrine ver 2 0
+comando tp @s ~0.80 ~-1.80 ~-1.00 -74 18
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_0_2_b
+comando dd decoracao4a vitrine ver 2 1
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_3_3
+# ------------------------------------------------------------------------------------------ a fileira 6: torre_de_perfumes (6), a tombada
+comando dd decoracao4a vitrine ver 6 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_torre_de_perfumes_3_5
+# ------------------------------------------------------------------------------------------ a fileira 7: expositor_de_revistas (6), o tombado
+comando dd decoracao4a vitrine ver 7 1
+comando tp @s ~1.50 ~-2.18 ~-1.00 -74 22
+sincronizar 2000
+esperar 60
+foto d34_vitrine_expositor_de_revistas_3_5
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+# a visão noturna (a lição da 2A: dentro dos cômodos sem janela, a foto saía escura)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir free_shop 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_free_shop_0
+comando dd decoracao4a ir torre_saqueada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_torre_saqueada_0
+comando dd decoracao4a ir console_torre 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_torre_0
+comando dd decoracao4a ir console_torre 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_console_torre_1
+comando dd decoracao4a ir tela_arrancada 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_tela_arrancada_0
+comando dd decoracao4a ir console_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_base_0
