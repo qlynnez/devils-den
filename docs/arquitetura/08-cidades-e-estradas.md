@@ -2376,6 +2376,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Peça solta no monumento:** um desenho dos Monumentos deixou algo sem apoio; o Arquiteto faz desabar (vira entulho), e o
   RotatoriaTest reprova (360 desenhos conferidos antes do desabar).
 - **Água na fonte:** não pode haver (nenhum material da rotatória nem peça do desenho é líquido; o RotatoriaTest confere).
+- **A peça no mundo e nada na foto (só uma lasca no chão):** o modelo deitado por código ficou abaixo do chão (o deitar leva o z para o y: a
+  pilha de cones tombada e a com um caído saíam de -10 a 0, o frade rolado meio enterrado; 12/11/2026). O leitor do save
+  (`integrador/ler_save.py`) separa: o bloco no lugar e o modelo enterrado. O `gera_4r` recusa a peça sem giro inteira abaixo do chão.
 - **Roxo e preto em parte de um bloco (não o cubo inteiro):** uma face de um elemento que passa do bloco ficou sem a `uv`, e a UV pela posição
   saiu de 0 a 16: o jogo lê o vizinho dela no atlas (a porta giratória da 4R, 10/11/2026). Os blocos da 4R já saem com a UV dentro (o
   `gera_4r` recusa); em 10/11/2026 ainda havia 106 modelos de outras frentes com face passando mais de 1 px (a banca de jornal, a caçamba de
