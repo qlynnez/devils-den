@@ -1,4 +1,4 @@
-# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, os mais longe (os ganchos no chão, o expositor tombado, o leque de assadeiras, as moendas, a estação da vila, o presídio e o ambulante do metrô), num mundo NOVO (teste_d3_4d_f), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); o alto (a coifa, o forro pendurado) com a câmera no piso olhando para cima; ao ar, a 4 a 6 blocos.
+# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, os mais longe (os ganchos no chão, o expositor tombado, o leque de assadeiras, as moendas, a estação da vila, o presídio e o ambulante do metrô), num mundo NOVO (teste_d3_4d_f), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, na altura dos olhos de quem está no piso (o ALT 0: a câmera anda no piso debaixo do alvo e passa pelos móveis), no modo espectador, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); ao ar, a 4 a 6 blocos.
 mundo teste_d3_4d_f 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -10,16 +10,17 @@ comando dd ir -2720 -4573 14 0 0
 sincronizar 6000
 esperar 300
 comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
 comando dd decoracao4d origem -2720 -4573
-comando dd decoracao4d ir ganchos_no_chao 0 diagonal 2 1
+comando dd decoracao4d ir ganchos_no_chao 0 diagonal 2 0
 sincronizar 40000
 esperar 416
 foto d4d_ganchos_no_chao_0
-comando dd decoracao4d ir expositor_tombado 0 diagonal 3 1
+comando dd decoracao4d ir expositor_tombado 0 diagonal 3 0
 sincronizar 40000
 esperar 416
 foto d4d_expositor_tombado_0
-comando dd decoracao4d ir assadeiras_leque 0 diagonal 3 1
+comando dd decoracao4d ir assadeiras_leque 0 diagonal 3 0
 sincronizar 40000
 esperar 416
 foto d4d_assadeiras_leque_0
@@ -35,7 +36,7 @@ comando dd decoracao4d ir moenda_tombada 0 diagonal 4 2
 sincronizar 40000
 esperar 416
 foto d4d_moenda_tombada_0
-comando dd decoracao4d ir balanca_estacao 0 diagonal 3 1
+comando dd decoracao4d ir balanca_estacao 0 diagonal 3 0
 sincronizar 40000
 esperar 416
 foto d4d_balanca_estacao_0
@@ -43,7 +44,7 @@ comando dd decoracao4d ir balanca_plataforma 0 diagonal 4 2
 sincronizar 40000
 esperar 416
 foto d4d_balanca_plataforma_0
-comando dd decoracao4d ir bandejao_presidio 0 diagonal 3 1
+comando dd decoracao4d ir bandejao_presidio 0 diagonal 3 0
 sincronizar 40000
 esperar 416
 foto d4d_bandejao_presidio_0

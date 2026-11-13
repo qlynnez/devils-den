@@ -473,7 +473,9 @@ final class IrNa4D {
 		double alvoY = a.ponto()[1] + 0.4;
 		// a câmera não atravessa a parede: anda do alvo para o lado da vista e para antes do primeiro bloco que não é ar; dentro do cômodo (a
 		// parede perto), o mais livre dos oito rumos em volta (a lição da 3D: a câmera dentro, de longe o bastante para ver a peça inteira)
-		double baseY = ALTOS.contains(coisa) ? alvoY - 2 : alvoY;
+		// a câmera anda na altura do piso debaixo do alvo (o de parede e o do alto ficam acima dele) e olha para o alvo (a passada de juiz de
+		// 13/11/2026: com a câmera na altura do de parede, a cabeça batia no teto e a foto saía colada na parede)
+		double baseY = ALTOS.contains(coisa) ? alvoY - 2 : pisoDebaixo(level, a.ponto());
 		double t = livre(level, a.ponto(), para, vista.equals("cima"), distancia, altura, baseY);
 		if (!vista.equals("cima") && t < distancia - 0.3) {
 			for (int k = 0; k < 8; k++) {
@@ -517,7 +519,26 @@ final class IrNa4D {
 	}
 
 	private static boolean cheio(ServerLevel level, double x, double y, double z) {
-		return !level.getBlockState(net.minecraft.core.BlockPos.containing(x, y, z)).isAir();
+		// a câmera passa pelos móveis da decoração e para em todo o resto (a parede, o teto, o telhado de escada e de laje, o vidro: a passada
+		// de juiz de 13/11/2026; nos cômodos apertados a gôndola e o balcão a deixavam colada no alvo, e só o bloco cheio deixava a câmera
+		// entrar no telhado da igreja)
+		net.minecraft.world.level.block.state.BlockState b = level.getBlockState(net.minecraft.core.BlockPos.containing(x, y, z));
+		return !b.isAir() && !(b.getBlock() instanceof com.devilsden.decoracao.bloco.BlocoMovel);
+	}
+
+	/** O y da câmera no piso debaixo do ponto (desce pelo ar e pelos móveis da decoração, até 3), mais 0,4. */
+	private static double pisoDebaixo(ServerLevel level, double[] ponto) {
+		int x = (int) Math.floor(ponto[0]);
+		int z = (int) Math.floor(ponto[2]);
+		int y = (int) Math.floor(ponto[1]);
+		for (int k = 0; k < 3; k++) {
+			net.minecraft.world.level.block.state.BlockState b = level.getBlockState(new net.minecraft.core.BlockPos(x, y - 1, z));
+			if (!b.isAir() && !(b.getBlock() instanceof com.devilsden.decoracao.bloco.BlocoMovel)) {
+				break;
+			}
+			y--;
+		}
+		return y + 0.4;
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {

@@ -1455,9 +1455,13 @@ def _balcao_novo(g, jeito):
         else:
             c.append(B((9, 17, 9.4), (9.4, 17.4, 9.8), "ferro_escuro"))
         return c
-    c += [B((4, 14, 8.5), (12, 18.5, 13.5), "d33_inox", {"north": "d4d_cafeteira"}), B((5, 13.6, 7.7), (7, 15, 8.5), "cromado"),
-          B((9, 13.6, 7.7), (11, 15, 8.5), "cromado")]
+    # (a passada de juiz de 13/11/2026: a caixa de inox sozinha lia como um micro-ondas; os porta-filtros com os cabos pretos e a bandeja de
+    # grelha embaixo dos grupos dizem máquina de café)
+    c += [B((4, 14, 8.5), (12, 18.5, 13.5), "d33_inox", {"north": "d4d_cafeteira"}), B((5, 15.6, 7.7), (7, 17, 8.5), "cromado"),
+          B((9, 15.6, 7.7), (11, 17, 8.5), "cromado"), B((4.5, 14, 6.5), (11.5, 14.4, 8.5), "grade")]
     if jeito == "cafe":
+        for x0 in (5, 9):
+            c += [B((x0 + 0.3, 15, 7.2), (x0 + 1.7, 15.6, 8.5), "cromado"), B((x0 + 0.6, 15.1, 4.6), (x0 + 1.4, 15.5, 7.2), "plastico_preto")]
         for x in (5, 7.4, 9.8):
             c.append(B((x, 18.5, 10), (x + 1.6, 20, 11.6), "louca", {"up": "d4d_xicara_dentro"}))
     else:
@@ -1471,15 +1475,21 @@ def _roupas(g, jeito):
     B = g.B
 
     def cabide(x, z, ang, mat="plastico_preto"):
-        return _rodar([B((x, 0, z), (x + 6, 0.4, z + 1.0), mat), B((x + 2.6, 0, z - 1.6), (x + 3.4, 0.4, z), mat),
-                       B((x, 0, z - 0.2), (x + 0.6, 0.4, z + 0.8), mat), B((x + 5.4, 0, z - 0.2), (x + 6, 0.4, z + 0.8), mat)],
-                      _giro(ang, x + 3, z))
+        # deitado no chão: a barra de baixo, os dois braços em degraus até o meio (o triângulo dos ombros) e o gancho em cima, virado (a
+        # passada de juiz de 13/11/2026: o T de antes, a barra com o cabo, lia como uma pistola no chão)
+        e = [B((x, 0, z), (x + 6, 0.4, z + 0.6), mat)]
+        for k in range(3):
+            e.append(B((x + k, 0, z - 0.5 * (k + 1)), (x + k + 1, 0.4, z - 0.5 * k), mat))
+            e.append(B((x + 5 - k, 0, z - 0.5 * (k + 1)), (x + 6 - k, 0.4, z - 0.5 * k), mat))
+        e += [B((x + 2.7, 0, z - 2.6), (x + 3.3, 0.4, z - 1.5), mat), B((x + 3.3, 0, z - 2.9), (x + 4.2, 0.4, z - 2.4), mat),
+              B((x + 3.7, 0, z - 2.4), (x + 4.2, 0.4, z - 2.0), mat)]
+        return _rodar(e, _giro(ang, x + 3, z - 1))
     if jeito == "cabides":
         return cabide(2, 4, 22.5) + cabide(8, 7, -45, "cromado") + cabide(3, 11, 0) + cabide(9, 13, 45, "cromado")
     if jeito in ("monte_quente", "monte_frio"):
         roupa = "d4d_roupa_quente" if jeito == "monte_quente" else "d4d_roupa_fria"
         return ([B((3, 0, 4), (11, 1.4, 11), roupa), B((4.5, 1.4, 5), (10, 2.4, 9.5), roupa, rot=_giro(22.5, 7, 7))]
-                + cabide(9, 12, -22.5) + cabide(1, 2, 45, "cromado"))
+                + cabide(9, 12, -22.5) + cabide(1, 4, 45, "cromado"))
     if jeito == "blusa":
         b = "d4d_blusa_azul"
         return _rodar([B((4, 0, 4), (12, 0.4, 12), b), B((1, 0, 4), (4, 0.4, 7), b), B((12, 0, 4), (15, 0.4, 7), b)], _giro(22.5))
@@ -1643,9 +1653,25 @@ def _computador(g, jeito="de_pe"):
     B = g.B
 
     def gabinete(x, z, deitado=False, rot=None):
+        # a CAIXA OCA sem a tampa do lado (a passada de juiz de 13/11/2026: o bloco cheio lia como uma caixa bege, e a frente e o lado de dentro
+        # pegavam um pedaço liso da textura): a chapa de dentro à mostra (a textura inteira), as baias escuras e o botão em relevo na frente
+        cheia = [0, 0, 16, 16]
         if deitado:
-            return [B((x, 0, z), (x + 9, 4, z + 9), "d4d_gabinete_bege", {"north": "d4d_gabinete_frente", "up": "d4d_gabinete_dentro"}, rot=rot)]
-        return [B((x, 0, z), (x + 4, 9, z + 9), "d4d_gabinete_bege", {"north": "d4d_gabinete_frente", "east": "d4d_gabinete_dentro"}, rot=rot)]
+            return [B((x, 0, z), (x + 9, 0.6, z + 9), "d4d_gabinete_bege", {"up": "d4d_gabinete_dentro"}, rot=rot, uvs={"up": cheia}),
+                    B((x, 0.6, z), (x + 9, 4, z + 0.6), "d4d_gabinete_bege", rot=rot),
+                    B((x, 0.6, z + 8.4), (x + 9, 4, z + 9), "d4d_gabinete_bege", rot=rot),
+                    B((x, 0.6, z + 0.6), (x + 0.6, 4, z + 8.4), "d4d_gabinete_bege", rot=rot),
+                    B((x + 8.4, 0.6, z + 0.6), (x + 9, 4, z + 8.4), "d4d_gabinete_bege", rot=rot),
+                    B((x + 1, 1.2, z - 0.2), (x + 4, 2.2, z), "plastico_preto", rot=rot), B((x + 1, 2.6, z - 0.2), (x + 4, 3.4, z), "plastico_preto", rot=rot),
+                    B((x + 6.5, 1.6, z - 0.2), (x + 7.5, 2.6, z), "cromado", rot=rot)]
+        return [B((x, 0, z), (x + 0.6, 9, z + 9), "d4d_gabinete_bege", {"east": "d4d_gabinete_dentro"}, rot=rot, uvs={"east": cheia}),
+                B((x + 0.6, 8.4, z), (x + 4, 9, z + 9), "d4d_gabinete_bege", rot=rot),
+                B((x + 0.6, 0, z), (x + 4, 0.6, z + 9), "d4d_gabinete_bege", rot=rot),
+                B((x + 0.6, 0.6, z), (x + 4, 8.4, z + 0.6), "d4d_gabinete_bege", rot=rot),
+                B((x + 0.6, 0.6, z + 8.4), (x + 4, 8.4, z + 9), "d4d_gabinete_bege", rot=rot),
+                B((x + 0.8, 6.6, z - 0.2), (x + 3.2, 7.6, z), "plastico_preto", rot=rot),
+                B((x + 0.8, 5.2, z - 0.2), (x + 3.2, 6.2, z), "plastico_preto", rot=rot),
+                B((x + 1.6, 2.4, z - 0.2), (x + 2.4, 3.2, z), "cromado", rot=rot)]
 
     def monitor(x, z, de_brucos=True, rot=None):
         """O monitor deitado: de bruços (as costas e o pé para cima) ou de costas (a tela estourada para cima, o pé quebrado ao lado)."""
@@ -1959,13 +1985,16 @@ def _balanca(g, cor="verde", jeito="pesos"):
     if jeito == "partida":
         return c + [B((7, 3, 11.5), (9, 12, 13.5), f), B((1, 0, 12), (12, 2, 14), f, rot=_giro(22.5, 6.5, 13)),
                     B((3, 3, 2), (13, 4, 3), "d4d_latao", rot=_giro(-22.5, 8, 2.5))]
+    # (a passada de juiz de 13/11/2026: a haste comprida com o peso lá embaixo lia como uma forca; agora o gancho curto e os pesos empilhados
+    # logo embaixo da ponta do travessão)
     c += [B((7, 3, 11.5), (9, 22, 13.5), f), B((3, 19, 11.9), (14.5, 20, 13.1), "d4d_latao"), B((9, 18.6, 11.7), (10, 20.4, 13.3), "cromado"),
-          B((14, 13.5, 12.2), (14.5, 19, 12.8), "cromado")]
+          B((14, 16.5, 12.2), (14.5, 19, 12.8), "cromado")]
     if jeito == "sem_pesos":
         for x, z in ((1, 13), (3.5, 14), (12.5, 13.5)):
             c.append(B((x, 0, z), (x + 2.5, 1, z + 2.5), "d4d_peso"))
         return c
-    c += [B((12.7, 12.5, 11.2), (15.7, 13.5, 13.8), "d4d_peso"), B((13, 11.5, 11.5), (15.4, 12.5, 13.5), "d4d_peso")]
+    c += [B((12.6, 15.5, 11.1), (15.8, 16.5, 13.9), "d4d_peso"), B((12.9, 14.5, 11.4), (15.5, 15.5, 13.6), "d4d_peso"),
+          B((13.2, 13.5, 11.7), (15.2, 14.5, 13.3), "d4d_peso")]
     if jeito == "saco":
         c += [B((3, 3, 2), (13, 7, 10), "d4d_juta"), B((5, 7, 3), (11, 8, 8), "d4d_juta")]
     return c

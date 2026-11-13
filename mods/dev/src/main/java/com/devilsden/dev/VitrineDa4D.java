@@ -137,7 +137,10 @@ final class VitrineDa4D {
 				BlockPos p = new BlockPos(x0 + 1, o.getY() + 1, o.getZ() + pe.dz());
 				Mobilia m = pe.mobilia();
 				Mobilia.Estado estado = pe.estado() != null ? pe.estado() : m.semColisao() ? Mobilia.Estado.INTEIRO : Mobilia.Estado.GASTO;
-				BlockState b = BlocosDaDecoracao.bloco(m).estado(3, estado, pe.variante());
+				// o confessionário de frente para a câmera (o rumo 0: as costas no leste, os pés no norte; a passada de juiz de 13/11/2026: no rumo 3
+				// a frente dava para o sul e a foto do oeste só via as costas)
+				int rumo = m == Mobilia.CONFESSIONARIO ? 0 : 3;
+				BlockState b = BlocosDaDecoracao.bloco(m).estado(rumo, estado, pe.variante());
 				switch (pe.apoio()) {
 					case PAREDE -> {
 						level.setBlock(p.east(), concreto, 2);
@@ -159,10 +162,12 @@ final class VitrineDa4D {
 						level.setBlock(p.above(2), concreto, 2);
 					}
 					case COSTAS -> {
-						level.setBlock(p.north(), concreto, 2);
-						level.setBlock(p.north().above(), concreto, 2);
-						level.setBlock(p.west().north(), concreto, 2);
-						level.setBlock(p.west().north().above(), concreto, 2);
+						// a parede atrás das costas (o leste do confessionário de rumo 0: as duas células dele, a dele e a dos pés ao norte)
+						for (BlockPos q : List.of(p, p.north())) {
+							level.setBlock(q.east(), concreto, 2);
+							level.setBlock(q.east().above(), concreto, 2);
+							level.setBlock(q.east().above(2), concreto, 2);
+						}
 					}
 					default -> {
 					}
@@ -170,7 +175,7 @@ final class VitrineDa4D {
 				if (m.duplo()) {
 					// a cabeceira (no leste), os pés no bloco do oeste
 					level.setBlock(p, b.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.CABECEIRA), 2);
-					level.setBlock(p.west(), b.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
+					level.setBlock(rumo == 0 ? p.north() : p.west(), b.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
 				} else if ((pe.apoio() == Apoio.ALTO || pe.apoio() == Apoio.TETO) && estado != Mobilia.Estado.TOMBADO) {
 					level.setBlock(p.above(2), b, 2);
 				} else if (m.naParede() && !m.noChaoNaVariante(pe.variante()) && estado != Mobilia.Estado.TOMBADO) {

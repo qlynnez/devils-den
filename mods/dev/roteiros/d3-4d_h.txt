@@ -1,0 +1,98 @@
+# A FRENTE 4D (13/11/2026): a rodada de conserto, a 2ª parte (o mundo, com a câmera nova), num mundo NOVO (teste_d3_4d_h).
+mundo teste_d3_4d_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir latas_obra 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_latas_obra_0_g
+comando dd decoracao4d ir persiana 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_persiana_0_g
+comando dd decoracao4d ir persiana_meia 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_persiana_meia_0_g
+comando dd decoracao4d ir caixas_desabadas 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_caixas_desabadas_0_g
+comando dd decoracao4d ir forro 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_forro_0_g
+comando dd decoracao4d ir computador 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_computador_0_g
+comando dd decoracao4d ir computador_teclado 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_computador_teclado_0_g
+comando dd decoracao4d ir computador_eletronicos 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_computador_eletronicos_0_g
+comando dd decoracao4d ir cacos 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_cacos_0_g
+comando dd decoracao4d ir miudos_bar 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_miudos_bar_0_g
+comando dd decoracao4d ir torno_mecanica 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_torno_mecanica_0_g
+comando dd decoracao4d ir skate_quarto 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_skate_quarto_0_g
+comando dd decoracao4d ir confessionario_rasgado 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4d_confessionario_rasgado_0_g
+comando dd decoracao4d ir coifa_caida 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_caida_0_g
+comando tp @s -2830.5 66.2 -4593.5 90 12
+sincronizar 25000
+esperar 300
+foto d4d_cabine_porta_g
+comando tp @s -2830.5 66.4 -4591.5 129 12
+sincronizar 25000
+esperar 300
+foto d4d_cabine_diagonal_g
+comando dd decoracao4d ir velario 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_velario_0_g
+comando dd decoracao4d ir velario_tombado 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_velario_tombado_0_g
+comando dd decoracao4d ir ganchos_no_chao 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_ganchos_no_chao_0_g
+comando dd decoracao4d ir expositor_tombado 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_expositor_tombado_0_g
+comando dd decoracao4d ir balanca_estacao 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_balanca_estacao_0_g
