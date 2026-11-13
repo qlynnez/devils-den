@@ -469,7 +469,7 @@ quebrada, torto pendurado, caído no chão ao pé da parede; de 3 lentes em 60%.
 parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou mais das estações e das pontas, fora dos desabamentos e dos
 arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
 3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
-
+
 O Carros lê o contrato (a 2ª parte da 4C, 13/11/2026; [[09-os-carros]], "A decoração parte 3, a frente 4C, a 2ª parte"): o
 `AUTO_DE_LINHA_DO_METRO` (o `AutoDeLinhaDoMetro`) parado na marca, com as rodas de trem no topo dos trilhos, longe do terceiro trilho e dos
 vagões, e os cones (os da via no modelo, os da passarela em bloco); medido nas 19 marcas dos 90 metrôs dos mundos 11 e 22. E o PATINETE no
