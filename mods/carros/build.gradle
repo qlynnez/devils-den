@@ -36,8 +36,9 @@ loom {
 // mesmas 3 últimas classes (258 de ~280 testes; o OutOfMemoryError no Balanco das Ruínas). 3584 MB (um build inteiro por vez na máquina
 // desde 06/11/2026); quem segura memória entre as classes continua para investigar.
 // ⛑ A 2ª parte da 4C (13/11/2026): com as classes novas dela (a busca no jogo, as estações dos compartilhados, o articulado, a oficina da
-// mina), o executor de 3584 MB caiu sem memória na 17ª classe (o OutOfMemoryError no Roteador das Ruínas; os mundos de conta guardam
-// por dentro tudo o que as classes pediram a eles). 4608 MB (ainda um build inteiro por vez na máquina).
+// mina), o executor de 3584 MB caiu sem memória na 17ª classe (o OutOfMemoryError no Roteador das Ruínas: o que as classes deixam vivo
+// nos guardados das Ruínas soma); com 4608 MB, no 233º teste (o NaMineradoraTest). 6144 MB (a máquina tem 22,7 GB; um build inteiro por
+// vez); quem segura memória entre as classes (as Ruínas) continua para investigar.
 test {
-	maxHeapSize = '4608m'
+	maxHeapSize = '6144m'
 }
