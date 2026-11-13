@@ -1,6 +1,6 @@
 ---
 title: O detalhe que todos de um tipo têm, no mesmo lugar, vira padrão (o dono vê a repetição)
-atualizado: 06/10/2026
+atualizado: 13/11/2026
 forca: FORTE
 tema: jogo
 responde: "todas as torres com…" · "todo prédio destruído perde o alto" · "um enfeite para todos os X" · "isso está com cara de padrão"
@@ -25,6 +25,8 @@ responde: "todas as torres com…" · "todo prédio destruído perde o alto" · 
   ficou no terço de baixo em 51, no do meio em 42 e no de cima em 25. Dos prédios de andares, 6,6%
   desabaram de um lado (500 sorteados). No jogo (mundo teste_m3n), a torre de 28 andares que antes
   tinha a fachada inteira ganhou uma ferida no meio.
+- **12/11/2026, a frente 4R (o posto repetido):** o medidor (o `VariedadeTest`) pegou dois postos de saúde com a mesma fachada na
+  mesma caminhada. Agora a fachada varia: as janelas a cada 2 ou 3, a marquise curta, longa ou nenhuma.
 
 ## Como usar
 - Antes de mostrar as fotos, procure o que se repete igual em todos (o mesmo enfeite no mesmo lugar,

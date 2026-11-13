@@ -582,7 +582,7 @@ objeto pequeno e a cena.
   dobrado. Os esqueletos em sacos pretos abertos e fechados; as gavetas abertas vazias ou fechadas (a ?3 respondida em 18/10/2026).
 - [x] **C** `balanca_antropometrica` — a balança alta de cursores · **4S** · [SA 34]
   Onde: o consultório do posto, a triagem · ocasional. Variações: inteira; sem a haste de altura; os cursores caídos; tombada.
-- [ ] **C** `cadeira_de_dentista` — o equipo do dentista · **4S** · [SA 35]
+- [x] **C** `cadeira_de_dentista` — o equipo do dentista · **4S** · [SA 35]
   Onde: a odontologia do posto · rara. Variações: verde-água; azul; o refletor pendurado; sem o refletor; o vinil rasgado. Se o duplo com o
   alto não couber, o refletor vira variante.
 
