@@ -29,6 +29,7 @@ class InterioresDaIndustriaTest {
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	@Test
 	void aEntradaEOsLotesMobiliados() {
@@ -269,6 +270,7 @@ class InterioresDaIndustriaTest {
 	void aProvaDoLimiteDa3I() {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 		java.util.Map<String, Integer> n0 = new java.util.TreeMap<>();
 		java.util.Map<String, Long> antes = RegraDa3I.naRegraDeAntes(() -> digitais(n0));
 		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DE_ANTES.entrySet()) {

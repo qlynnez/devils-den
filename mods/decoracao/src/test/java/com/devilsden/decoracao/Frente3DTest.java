@@ -48,6 +48,7 @@ class Frente3DTest {
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	/** As digitais do main 2abd32d7 (o worktree temporário do main, a mesma conta do DigitaisDa2STest), por tipo. */
 	static final Map<Tipo, Long> DO_MAIN = Map.ofEntries(Map.entry(Tipo.MERCADO, 0x727546A7D1AC8730L), Map.entry(Tipo.FARMACIA, 0x47518A955C7A941AL),
@@ -147,6 +148,7 @@ class Frente3DTest {
 	void naRegraDeAntesAsDigitaisDoMain() {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		StringBuilder s = new StringBuilder();
 		for (Tipo t : InterioresTest.TIPOS) {

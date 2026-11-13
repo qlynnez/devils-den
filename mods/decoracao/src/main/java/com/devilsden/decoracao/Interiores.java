@@ -448,6 +448,9 @@ public final class Interiores {
 			// a onda 4 (a frente 4A, 06/11/2026): os pedaços das alas de cima do terminal e o vestiário da indústria (só no refazer da 4A)
 			case IMIGRACAO, FREE_SHOP, REVISTARIA -> Aeroporto4A.receita(a, amb, n);
 			case VESTIARIO -> Industria4A.receita(a, amb, n);
+			// a onda 4 (a frente 4S, 12/11/2026): os setores e os cômodos promovidos da 4S (só no refazer da 4S)
+			case RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO -> Saude4S.receita(a, amb, n);
+			case SALA_DE_PROVAS, CARTORIO, OFICINA_DE_COSTURA, LAVANDERIA_DO_PRESIDIO -> Emergencia4S.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1622,7 +1625,9 @@ public final class Interiores {
 			// a onda 3 (a frente 3D, 05/11/2026): o comércio, a casa, a obra e a praça da 3D
 			Comercio3D.ONDE, Casa3D.ONDE, Obra3D.ONDE, Praca3D.ONDE,
 			// a onda 4 (a frente 4A, 06/11/2026): o aeroporto, a base, a indústria e a rua da 4A
-			Aeroporto4A.ONDE, Base4A.ONDE, Industria4A.ONDE, Rua4A.ONDE);
+			Aeroporto4A.ONDE, Base4A.ONDE, Industria4A.ONDE, Rua4A.ONDE,
+			// a onda 4 (a frente 4S, 12/11/2026): a saúde e a emergência da 4S
+			Saude4S.ONDE, Emergencia4S.ONDE);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1732,6 +1737,10 @@ public final class Interiores {
 		// a onda 4 (a frente 4A, 06/11/2026): os pedaços das alas de cima do terminal (a imigração, o free shop, a revistaria), refeitos com o
 		// sorteio da 4A (os outros cômodos não andam)
 		Interiores4A.refazer(p, v, comodos, base, salas);
+		// a onda 4 (a frente 4S, 12/11/2026): os setores do hospital que a 2S deixou (o raio-x, a lavanderia, o necrotério) e os cômodos da
+		// delegacia e do presídio que a 2A deixou (a sala de provas, o cartório, a oficina de costura, a lavanderia), refeitos com o sorteio da
+		// 4S (os outros cômodos não andam)
+		Interiores4S.refazer(p, v, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1978,6 +1987,14 @@ public final class Interiores {
 			}
 		}
 		Interiores4A.doPredio(p, comodos, salas, cena, comodoDaCena);
+		// a onda 4 (a frente 4S, 12/11/2026): o pós-passe dela, DEPOIS de tudo (o da 4A não anda), com o sorteio da 4S em cada cômodo: os itens
+		// da saúde e da emergência, o leito de UTI e a grade arrombada (trocados no lugar), o abrigo de mangueira; e o canto da identificação
+		for (int k = 0; k < salas.length; k++) {
+			if (salas[k] != null && salas[k].ambiente != Ambiente.NENHUM) {
+				Interiores4S.parteTres(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
+			}
+		}
+		Interiores4S.doPredio(p, comodos, salas);
 	}
 
 

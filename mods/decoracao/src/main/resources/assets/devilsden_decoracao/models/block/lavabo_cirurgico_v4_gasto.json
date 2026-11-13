@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/lavabo_cirurgico_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d34_inox_dentro": "devilsden_decoracao:block/d34_inox_dentro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

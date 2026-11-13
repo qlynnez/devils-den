@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/abrigo_de_mangueira_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "aco_vermelho": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "d4s_abrigo_dentro": "devilsden_decoracao:block/d4s_abrigo_dentro_gasto",
+    "d4s_vidro_limpo": "devilsden_decoracao:block/d4s_vidro_limpo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/porta_prontuarios_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "d4s_pasta_vermelha": "devilsden_decoracao:block/d4s_pasta_vermelha_gasto",
+    "d4s_pasta_azul": "devilsden_decoracao:block/d4s_pasta_azul_gasto",
+    "d4s_pasta_verde": "devilsden_decoracao:block/d4s_pasta_verde_gasto"
+  }
+}

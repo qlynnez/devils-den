@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/expositor_giratorio_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto",
+    "d4s_oculos_poucos": "devilsden_decoracao:block/d4s_oculos_poucos_gasto"
+  }
+}

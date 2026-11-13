@@ -146,7 +146,21 @@ public enum Mobilia {
 	MAQUINA_DE_EMBALAR_MALAS(false, 28), GUARDA_VOLUMES(false, 30), TORRE_DE_PERFUMES(false, 28), EXPOSITOR_DE_REVISTAS(false, 24),
 	CABINE_DE_IMIGRACAO(false, 30), MACACO_DE_AVIAO(false, 28), MEDIDOR_DE_BAGAGEM(true, 13), MOCHILA(false, 8), REATOR_DE_AGITACAO(false, 28),
 	ENSACADEIRA(false, 28), BANCO_DE_BATERIAS(false, 16), BANCO_DE_VESTIARIO(false, 14), MIUDOS_DOS_SILOS(false, 3),
-	LIXEIRA_DE_COLETA_SELETIVA(true, 14);
+	LIXEIRA_DE_COLETA_SELETIVA(true, 14),
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4S, 12/11/2026; a lista §3.1, §3.2 e §3.4)
+	// ---- o bloco da 4S (a saúde e a emergência por dentro; os desenhos no lab/decoracao3_4s.py): o armário de provas, o espelho do
+	// interrogatório, a régua de altura e o tripé da identificação, a máquina de costura e a bandeja da cela; o suporte de EPR, o abrigo de
+	// mangueira e a mangueira estendida dos bombeiros; a cadeira de aferir pressão, a geladeira de vacinas, o expositor giratório, o
+	// corrimão de parede, o porta-prontuários, o carro de medicação, o respirador, o carrinho de curativo, o negatoscópio, o aparelho de
+	// raio-x, a cadeira de coleta, o carro de anestesia, o lavabo cirúrgico, a lavadora industrial, a câmara fria de gavetas, a balança
+	// antropométrica, a cadeira de dentista e a lixeira de pedal da saúde ----
+	ARMARIO_DE_PROVAS(true, 28), ESPELHO_FALSO(false, 1), REGUA_DE_ALTURA(false, 1), TRIPE_DE_CAMERA(false, 26), MAQUINA_DE_COSTURA(true, 16),
+	BANDEJA_DA_CELA(false, 3), SUPORTE_DE_EPR(false, 15), ABRIGO_DE_MANGUEIRA(false, 1), MANGUEIRA_ESTENDIDA(false, 1),
+	CADEIRA_DE_PRESSAO(true, 14), GELADEIRA_DE_VACINAS(true, 26), EXPOSITOR_GIRATORIO(false, 24), CORRIMAO_DE_PAREDE(false, 1),
+	PORTA_PRONTUARIOS(false, 1), CARRO_DE_MEDICACAO(true, 15), RESPIRADOR(true, 22), CARRINHO_DE_CURATIVO(true, 14), NEGATOSCOPIO(false, 1),
+	APARELHO_DE_RAIO_X(false, 30), CADEIRA_DE_COLETA(true, 16), CARRO_DE_ANESTESIA(true, 26), LAVABO_CIRURGICO(false, 14),
+	LAVADORA_INDUSTRIAL(false, 22), CAMARA_FRIA_DE_GAVETAS(false, 30), BALANCA_ANTROPOMETRICA(true, 30), CADEIRA_DE_DENTISTA(false, 28),
+	LIXEIRA_DE_PEDAL(true, 11);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -166,7 +180,7 @@ public enum Mobilia {
 	/** Dois blocos (a cabeceira na parede e os pés à frente: as camas, a escada rolante, a sinuca)? */
 	public boolean duplo() {
 		return this == CAMA_HOSPITALAR || this == ESCADA_ROLANTE || this == MESA_DE_SINUCA || this == CAMA_DE_CASAL || this == CAMA_DE_SOLTEIRO
-				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this);
+				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this) || DUPLOS_4S.contains(this);
 		// a 4A não tem de dois blocos (o tombado comprido da plataforma, do macaco, da torre e do expositor é a variante que avança meio
 		// bloco na célula da frente, livre na conta)
 	}
@@ -185,7 +199,7 @@ public enum Mobilia {
 	public boolean semColisao() {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
 				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this) || SEM_COLISAO_3I.contains(this)
-				|| SEM_COLISAO_3D.contains(this) || SEM_COLISAO_4A.contains(this);
+				|| SEM_COLISAO_3D.contains(this) || SEM_COLISAO_4A.contains(this) || SEM_COLISAO_4S.contains(this);
 	}
 
 	/**
@@ -196,7 +210,7 @@ public enum Mobilia {
 	public boolean naParede() {
 		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO || NA_PAREDE_1D.contains(this)
 				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this) || NA_PAREDE_2A.contains(this) || NA_PAREDE_3I.contains(this)
-				|| NA_PAREDE_3D.contains(this);
+				|| NA_PAREDE_3D.contains(this) || NA_PAREDE_4S.contains(this);
 	}
 
 	/**
@@ -204,7 +218,8 @@ public enum Mobilia {
 	 * variante 6). O modelo dele é do chão (de y 0), e o Mobiliar o põe no bloco do piso, como os outros do chão, sem colisão.
 	 */
 	public boolean noChaoNaVariante(int variante) {
-		return this == ARMARIO_AEREO && variante == 6;
+		// a 4S (12/11/2026): o porta-prontuários caído no chão com as pastas (a 3) e o filme do negatoscópio caído (a 5)
+		return this == ARMARIO_AEREO && variante == 6 || this == PORTA_PRONTUARIOS && variante == 3 || this == NEGATOSCOPIO && variante == 5;
 	}
 
 	/**
@@ -260,6 +275,13 @@ public enum Mobilia {
 			case MACACO_DE_AVIAO -> variante == 3 ? 13 : variante == 4 ? 9 : this.altura;
 			case BANCO_DE_VESTIARIO -> variante >= 2 && variante <= 5 ? 26 : variante == 6 ? 8 : this.altura;
 			case LIXEIRA_DE_COLETA_SELETIVA -> variante == 10 ? 7 : this.altura;
+			// a 4S (12/11/2026): o tripé caído no chão; o cilindro de EPR rolado; o expositor tombado; a cadeira de rodas dobrada (a de pé
+			// com as manoplas, a caída de lado baixa); a balança sem a haste
+			case TRIPE_DE_CAMERA -> variante == 2 ? 3 : this.altura;
+			case SUPORTE_DE_EPR -> variante == 6 ? 4 : this.altura;
+			case EXPOSITOR_GIRATORIO -> variante == 4 ? 10 : this.altura;
+			case CADEIRA_DE_RODAS -> variante == 3 ? 6 : variante >= 1 ? 16 : this.altura;
+			case BALANCA_ANTROPOMETRICA -> variante == 1 ? 22 : this.altura;
 			default -> this.altura;
 		};
 	}
@@ -291,7 +313,7 @@ public enum Mobilia {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
 				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this)
 				|| PEDEM_O_DE_CIMA_2A.contains(this) || PEDEM_O_DE_CIMA_3I.contains(this) || PEDEM_O_DE_CIMA_3D.contains(this)
-				|| PEDEM_O_DE_CIMA_4A.contains(this);
+				|| PEDEM_O_DE_CIMA_4A.contains(this) || PEDEM_O_DE_CIMA_4S.contains(this);
 	}
 
 	/**
@@ -308,7 +330,8 @@ public enum Mobilia {
 	public boolean passaDoBloco() {
 		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
 				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this)
-				|| PASSAM_DO_BLOCO_3I.contains(this) || PASSAM_DO_BLOCO_3D.contains(this) || PASSAM_DO_BLOCO_4A.contains(this);
+				|| PASSAM_DO_BLOCO_3I.contains(this) || PASSAM_DO_BLOCO_3D.contains(this) || PASSAM_DO_BLOCO_4A.contains(this)
+				|| PASSAM_DO_BLOCO_4S.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -333,7 +356,7 @@ public enum Mobilia {
 	/** Tem o inventário (abre como baú)? */
 	public boolean guardado() {
 		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
-				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this);
+				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this) || GUARDADOS_4S.contains(this);
 		// a 3I não tem guardado novo
 	}
 
@@ -358,7 +381,8 @@ public enum Mobilia {
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
-				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this) || DE_MADEIRA_4A.contains(this);
+				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this) || DE_MADEIRA_4A.contains(this)
+				|| DE_MADEIRA_4S.contains(this);
 	}
 
 	/**
@@ -370,7 +394,9 @@ public enum Mobilia {
 	public int variantes() {
 		return switch (this) {
 			// a 2A (31/10/2026; a base 6): o 7º desenho da mesa, o rádio de base da central_de_radio
-			case MESA_DE_ESCRITORIO -> 7;
+			// a 4S (12/11/2026): o 8º ao 11º, a máquina de escrever do escrivão (com a folha no rolo, sem a folha com a pilha, coberta pela capa,
+			// a folha e a pilha)
+			case MESA_DE_ESCRITORIO -> 11;
 			case CADEIRA_GIRATORIA -> 3;
 			case BALCAO -> 4;
 			case MESA_DE_BAR -> 2;
@@ -379,8 +405,9 @@ public enum Mobilia {
 			// a parte 3: pelas fichas das frentes (abaixo); sem linha, 1
 			// a 4A (06/11/2026): a ficha dela (os novos e as variantes novas do armário de aço, da caixa de papelão, do baú de pé de cama e do
 			// monitor de voo) vem antes das outras (os de hoje que ela muda têm a linha só nela)
-			default -> VARIANTES_4A.getOrDefault(this, VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this,
-					VARIANTES_2A.getOrDefault(this, VARIANTES_3I.getOrDefault(this, VARIANTES_3D.getOrDefault(this, 1)))))));
+			// a 4S (12/11/2026): a ficha dela vem antes de todas (os de hoje que ela muda têm a linha só nela)
+			default -> VARIANTES_4S.getOrDefault(this, VARIANTES_4A.getOrDefault(this, VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this,
+					VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this, VARIANTES_3I.getOrDefault(this, VARIANTES_3D.getOrDefault(this, 1))))))));
 		};
 	}
 
@@ -662,11 +689,71 @@ public enum Mobilia {
 			// o corte da 2S (o baú de madeira crua: a base 6 no guardado): 0 o oliva de hoje, 1 o de madeira crua
 			Map.entry(BAU_DE_PE_DE_CAMA, 2));
 
+	// ---- a ficha da 4S (a onda 4, 12/11/2026; só a 4S mexe nestas linhas; os desenhos no lab/decoracao3_4s.py) ----
+	// sem colisão: o espelho, o abrigo de mangueira, o porta-prontuários e o negatoscópio (de parede, o CIMA), a régua de altura e o corrimão
+	// (colados na parede de trás da célula do chão), a mangueira estendida (a camada) e a bandeja (o miúdo da cela); pedem o bloco de cima
+	// a régua (até 30 px), a máquina de costura (a cabeça e o carretel, até 21 px) e o lavabo (a torneira alta); passam um pouco do bloco a
+	// cadeira de pressão (o encosto), o carrinho de curativo (os potes), a cadeira de coleta (o apoio de cabeça) e a lixeira aberta (a
+	// tampa erguida); a geladeira de vacinas é o guardado da farmácia; o aparelho de raio-x e a cadeira de dentista são de dois blocos;
+	// a régua (o adesivo) e a mangueira (a lona) pedem o machado
+	private static final Set<Mobilia> SEM_COLISAO_4S = Set.of(ESPELHO_FALSO, ABRIGO_DE_MANGUEIRA, PORTA_PRONTUARIOS, NEGATOSCOPIO, REGUA_DE_ALTURA,
+			CORRIMAO_DE_PAREDE, MANGUEIRA_ESTENDIDA, BANDEJA_DA_CELA);
+	private static final Set<Mobilia> NA_PAREDE_4S = Set.of(ESPELHO_FALSO, ABRIGO_DE_MANGUEIRA, PORTA_PRONTUARIOS, NEGATOSCOPIO);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_4S = Set.of(REGUA_DE_ALTURA, MAQUINA_DE_COSTURA, LAVABO_CIRURGICO);
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_4S = Set.of(CADEIRA_DE_PRESSAO, CARRINHO_DE_CURATIVO, CADEIRA_DE_COLETA, LIXEIRA_DE_PEDAL);
+	// (o carrinho de emergência com o desfibrilador é o carrinho baixo: o conjunto fica em 16 px e não entra aqui, senão a regra do de parede de
+	// cima mudaria também na regra de antes da 4S)
+	private static final Set<Mobilia> GUARDADOS_4S = Set.of(GELADEIRA_DE_VACINAS);
+	private static final Set<Mobilia> DE_MADEIRA_4S = Set.of(REGUA_DE_ALTURA, MANGUEIRA_ESTENDIDA);
+	private static final Set<Mobilia> DUPLOS_4S = Set.of(APARELHO_DE_RAIO_X, CADEIRA_DE_DENTISTA);
+	/**
+	 * As variantes da 4S (a 0 é o desenho do moveis do lab; a da grade e da porta da cela, da cadeira de rodas, da cama hospitalar, do
+	 * suporte de soro e do carrinho de emergência são as de hoje): o armário de provas 4 (0 cheio e fechado; 1 arrombado, a tela rasgada e
+	 * os sacos no chão; 2 vazio; 3 meio cheio), o espelho 13 (o estado x 4 + a ponta: o inteiro, o trincado e o estilhaçado; o sozinho, a
+	 * esquerda, o meio e a direita; 12 o torto pendurado por uma ponta), a régua 2 (0 a régua com os números; 1 o painel de faixas), o
+	 * tripé 3 (0 com a câmera; 1 sem a câmera; 2 caído no chão), a máquina de costura 7 (0 a industrial; 1 a industrial com a cabeça caída;
+	 * 2 a de pedal; 3 a de pedal com a cabeça caída; 4 a industrial coberta; 5 e 6 a industrial e a de pedal com os retalhos), a bandeja 7
+	 * (0 de pé encostada; 1 virada; 2 com a caneca; 3 só a caneca caída; 4 duas empilhadas; 5 três; 6 com a sacola de roupas), o suporte de
+	 * EPR 7 (0 cheio; 1 e 2 com um e com dois lugares vazios; 3 um conjunto caído na frente; 4 o visor trincado; 5 vazio; 6 só o cilindro
+	 * rolado no chão), o abrigo 7 (0 fechado; 1 o vidro quebrado; 2 aberto e vazio; 3 sem a porta; 4 a mangueira meio para fora; 5 com o
+	 * acionador; 6 desbotado), a mangueira 10 (0 a reta; 1 a curva; 2 o S; 3 a ponta com o esguicho; 4 o engate; 5 meio enrolada; 6 a
+	 * rasgada; 7 a reta suja; 8 a curva suja; 9 a ponta suja), a cadeira de pressão 4 (0 o petróleo; 1 o vinho; 2 e 3 sem o anel), a
+	 * geladeira 2 (0 inteira; 1 entreaberta e vazia), o expositor 5 (0 os óculos; 1 os pentes; 2 e 3 meio vazios; 4 tombado com os óculos
+	 * no chão), o corrimão 11 (o estilo x 4 + a ponta: o cromado com a faixa bege e o bege com a azul; o meio, a esquerda, a direita e o
+	 * sozinho; 8 o rachado; 9 a ponta solta caída; 10 só os suportes), o porta-prontuários 4 (0 cheio; 1 meio vazio; 2 vazio; 3 caído no
+	 * chão), o carro de medicação 3 (0 fechado; 1 as gavetinhas puxadas; 2 vazio), o respirador 3 (0 inteiro com os tubos em laço; 1 os
+	 * tubos soltos no chão; 2 sem o braço), o carrinho de curativo 3 (0 o de curativo; 1 o de instrumental; 2 vazio), o negatoscópio 6 (0
+	 * vazio; 1 o tórax; 2 a mão; 3 o joelho; 4 rachado com o tórax; 5 o filme caído no chão), o raio-x 4 (0 completo; 1 o cabeçote
+	 * pendurado; 2 a coluna tombada sobre a mesa; 3 só a mesa), a cadeira de coleta 3 (0 com uma prancha; 1 com as duas; 2 a prancha
+	 * solta), o carro de anestesia 3 (0 inteiro; 1 o fole murcho; 2 sem o monitor), o lavabo 6 (0 sozinho; 1 a esquerda; 2 o meio; 3 a
+	 * direita; 4 sem a torneira; 5 amassado), a lavadora 4 (0 fechada; 1 a porta aberta; 2 o vidro estilhaçado; 3 a porta caída no chão), a
+	 * câmara fria 7 (0 fechada; 1 a de baixo aberta, vazia; 2 a do meio com o saco fechado; 3 as duas abertas; 4 a porta de baixo caída; 5
+	 * a de baixo com o lençol; 6 a de cima com o saco aberto e o esqueleto), a balança 3 (0 inteira; 1 sem a haste; 2 os cursores caídos),
+	 * a cadeira de dentista 6 (0 verde-água; 1 azul; 2 o refletor pendurado; 3 azul sem o refletor; 4 e 5 o vinil rasgado), a lixeira 5 (0
+	 * branca; 1 de inox; 2 a tampa vermelha; 3 e 4 abertas com o saco); e as de hoje: a grade da cela 4 (0 a de hoje; 1 as barras
+	 * entortadas; 2 a serrada; 3 a ferrugem forte), a porta da cela 4 (0 a de hoje; 1 arrancada no chão; 2 entortada; 3 a ferrugem forte),
+	 * a cadeira de rodas 4 (0 a de hoje; 1 dobrada de pé; 2 a fila de duas dobradas; 3 dobrada e caída de lado), a cama hospitalar 3 (0 a
+	 * de hoje; 1 o leito de UTI erguido com as grades; 2 com uma grade baixada), o suporte de soro 3 (0 o de hoje; 1 com duas bombas; 2 com
+	 * três), o carrinho de emergência 3 (0 o de hoje; 1 com o desfibrilador; 2 o desfibrilador caído). A mesa de escritório tem a linha
+	 * dela no variantes (o 8º ao 11º desenho, a máquina de escrever).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_4S = Map.ofEntries(Map.entry(ARMARIO_DE_PROVAS, 4), Map.entry(ESPELHO_FALSO, 13),
+			Map.entry(REGUA_DE_ALTURA, 2), Map.entry(TRIPE_DE_CAMERA, 3), Map.entry(MAQUINA_DE_COSTURA, 7), Map.entry(BANDEJA_DA_CELA, 7),
+			Map.entry(SUPORTE_DE_EPR, 7), Map.entry(ABRIGO_DE_MANGUEIRA, 7), Map.entry(MANGUEIRA_ESTENDIDA, 10), Map.entry(CADEIRA_DE_PRESSAO, 4),
+			Map.entry(GELADEIRA_DE_VACINAS, 2), Map.entry(EXPOSITOR_GIRATORIO, 5), Map.entry(CORRIMAO_DE_PAREDE, 11), Map.entry(PORTA_PRONTUARIOS, 4),
+			Map.entry(CARRO_DE_MEDICACAO, 3), Map.entry(RESPIRADOR, 3), Map.entry(CARRINHO_DE_CURATIVO, 3), Map.entry(NEGATOSCOPIO, 6),
+			Map.entry(APARELHO_DE_RAIO_X, 4), Map.entry(CADEIRA_DE_COLETA, 3), Map.entry(CARRO_DE_ANESTESIA, 3), Map.entry(LAVABO_CIRURGICO, 6),
+			Map.entry(LAVADORA_INDUSTRIAL, 4), Map.entry(CAMARA_FRIA_DE_GAVETAS, 7), Map.entry(BALANCA_ANTROPOMETRICA, 3),
+			Map.entry(CADEIRA_DE_DENTISTA, 6), Map.entry(LIXEIRA_DE_PEDAL, 5), Map.entry(GRADE_DE_CELA, 4), Map.entry(PORTA_DE_CELA, 4),
+			Map.entry(CADEIRA_DE_RODAS, 4), Map.entry(CAMA_HOSPITALAR, 3), Map.entry(SUPORTE_DE_SORO, 3), Map.entry(CARRINHO_DE_EMERGENCIA, 3));
+
 	/** O de chão que avança meio bloco na célula da FRENTE (a 4A: o tombado comprido): a célula da frente tem de estar livre e fica reservada. */
 	public boolean avancaNaFrente(int variante) {
 		return this == PLATAFORMA_DE_MANUTENCAO && variante == 4 || this == TORRE_DE_PERFUMES && variante == 5
 				|| this == EXPOSITOR_DE_REVISTAS && variante == 5 || this == MACACO_DE_AVIAO && variante == 4
-				|| this == MAQUINA_DE_EMBALAR_MALAS && variante == 4;
+				|| this == MAQUINA_DE_EMBALAR_MALAS && variante == 4
+				// a 4S (12/11/2026): a câmara fria com a gaveta aberta (a bandeja puxada para a frente)
+				|| this == CAMARA_FRIA_DE_GAVETAS && variante != 0 && variante != 4;
 	}
 
 	/**

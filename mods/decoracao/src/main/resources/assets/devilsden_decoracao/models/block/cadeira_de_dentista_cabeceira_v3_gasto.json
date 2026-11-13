@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_dentista_cabeceira_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_vinil_azul_gasto",
+    "d4s_vinil_azul": "devilsden_decoracao:block/d4s_vinil_azul_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "d34_inox_dentro": "devilsden_decoracao:block/d34_inox_dentro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

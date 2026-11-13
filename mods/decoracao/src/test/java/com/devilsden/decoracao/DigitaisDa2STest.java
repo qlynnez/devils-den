@@ -39,11 +39,13 @@ class DigitaisDa2STest {
 	@org.junit.jupiter.api.BeforeEach
 	void naRegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 	}
 
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	/** As digitais de antes da 2S, por tipo (o main f2bf2cf2). */
 	static final Map<Tipo, Long> DE_ANTES = Map.ofEntries(Map.entry(Tipo.CASA, 0xC00B563EB07A046BL), Map.entry(Tipo.SOBRADO, 0x33A8963F275B2700L),

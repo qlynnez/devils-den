@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/corrimao_de_parede_v9",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto"
+  }
+}

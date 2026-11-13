@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/porta_de_cela_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d4s_ferrugem": "devilsden_decoracao:block/d4s_ferrugem_gasto"
+  }
+}

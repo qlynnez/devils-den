@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_emergencia_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "aco_vermelho": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "plastico_laranja": "devilsden_decoracao:block/plastico_laranja_gasto",
+    "d4s_desfibrilador": "devilsden_decoracao:block/d4s_desfibrilador_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

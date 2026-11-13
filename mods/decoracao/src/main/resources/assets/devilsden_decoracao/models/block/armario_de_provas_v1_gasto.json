@@ -1,0 +1,14 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_provas_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "d4s_tela_de_arame": "devilsden_decoracao:block/d4s_tela_de_arame_gasto",
+    "d4s_tela_rasgada": "devilsden_decoracao:block/d4s_tela_rasgada_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "latao": "devilsden_decoracao:block/latao_gasto",
+    "d4s_saco_arma": "devilsden_decoracao:block/d4s_saco_arma_gasto",
+    "d4s_saco_pardo": "devilsden_decoracao:block/d4s_saco_pardo_gasto"
+  }
+}

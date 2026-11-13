@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_mangueira_chao",
+    "d4s_mangueira_chao": "devilsden_decoracao:block/d4s_mangueira_chao"
+  },
+  "elements": [
+    {
+      "from": [
+        6.7,
+        0,
+        0
+      ],
+      "to": [
+        9.3,
+        0.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.7,
+            15.5,
+            9.3,
+            16.0
+          ],
+          "texture": "#d4s_mangueira_chao"
+        },
+        "south": {
+          "uv": [
+            6.7,
+            15.5,
+            9.3,
+            16.0
+          ],
+          "texture": "#d4s_mangueira_chao"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4s_mangueira_chao"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4s_mangueira_chao"
+        },
+        "up": {
+          "uv": [
+            6.7,
+            0.0,
+            9.3,
+            16.0
+          ],
+          "texture": "#d4s_mangueira_chao"
+        }
+      }
+    }
+  ]
+}

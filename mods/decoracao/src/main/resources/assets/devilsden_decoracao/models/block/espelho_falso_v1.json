@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_moldura",
+    "d3a_moldura": "devilsden_decoracao:block/d3a_moldura",
+    "d4s_espelho_escuro": "devilsden_decoracao:block/d4s_espelho_escuro"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        2,
+        15.2
+      ],
+      "to": [
+        16,
+        14,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            16.0,
+            14
+          ],
+          "texture": "#d4s_espelho_escuro"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            16.0,
+            14
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            15.2,
+            2,
+            15.8,
+            14
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            15.2,
+            2,
+            15.8,
+            14
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            1,
+            15.2,
+            16.0,
+            15.8
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            1,
+            15.2,
+            16.0,
+            15.8
+          ],
+          "texture": "#d3a_moldura"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        14.6
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            14.6,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            14.6,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            1,
+            14.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            1,
+            14.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        14.6
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            14.6,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            14.6,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            1,
+            14.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            1,
+            14.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        14.6
+      ],
+      "to": [
+        1,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "east": {
+          "uv": [
+            14.6,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "west": {
+          "uv": [
+            14.6,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14.6,
+            1,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            14.6,
+            1,
+            16.0
+          ],
+          "texture": "#d3a_moldura"
+        }
+      }
+    }
+  ]
+}

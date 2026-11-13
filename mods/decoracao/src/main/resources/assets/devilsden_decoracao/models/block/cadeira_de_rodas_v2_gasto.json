@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_rodas_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "tecido_cinza": "devilsden_decoracao:block/tecido_cinza_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

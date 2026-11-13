@@ -47,6 +47,7 @@ class Frente3ITest {
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	// ===================================================================================================== a indústria por dentro
 
@@ -80,6 +81,7 @@ class Frente3ITest {
 	void aIndustriaPorDentroNasFaixas() {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 		int usinagens = 0;
 		int comPrensa = 0;
 		int comPosto = 0;

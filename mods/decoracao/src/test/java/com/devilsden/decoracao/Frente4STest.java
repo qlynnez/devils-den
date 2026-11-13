@@ -1,0 +1,406 @@
+package com.devilsden.decoracao;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.Peca;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.cidade.Volume;
+
+/**
+ * A FRENTE 4S (a decoração parte 3, a onda 4, 12/11/2026): a saúde e a emergência por dentro.
+ * <ul>
+ * <li>NA REGRA DE ANTES (RegraDa4S.naRegraDeAntes): os 20 tipos da amostra do InterioresTest, o terminal e o presídio saem com as digitais do
+ * main a5e4e3a6 (com a 4A; as medidas do build final da 4A, 12/11/2026);</li>
+ * <li>COM A 4S, só mudam os lugares dela (o hospital, a farmácia, a conveniência e o posto, a delegacia, o quartel, o presídio e os
+ * públicos e o comércio do abrigo de mangueira), e o LIMITE: todo móvel de antes continua no lugar (o mesmo móvel na mesma célula), menos os
+ * dos cômodos que a 4S promove e refaz (o raio-x, a lavanderia e o necrotério do hospital; a sala de provas e o cartório da delegacia; a
+ * oficina de costura e a lavanderia do presídio); o novo fora deles é dela (os blocos novos e a cadeira de rodas dobrada); as trocas no
+ * lugar só mudam a variante (o leito de UTI, as bombas, o desfibrilador, a grade arrombada);</li>
+ * <li>OS MÍNIMOS (um zero na medida é defeito): cada bloco novo na amostra, cada "onde" da linha contado à parte e o que DEFINE cada
+ * variante; as FREQUÊNCIAS medidas (nenhum acima de 80%, menos o que define o lugar);</li>
+ * <li>A REGRA DO MUNDO na conta (o InterioresTest.conferir: o ar e o piso, a parede atrás do de parede, a densidade e o caminho, o duplo no
+ * mesmo chunk; e o bloco de cima do alto e a célula da frente do que avança nela).</li>
+ * </ul>
+ * O cadeira de dentista fica fora dos mínimos até o posto de saúde da 4R entrar (a odontologia é dele).
+ */
+class Frente4STest {
+	/** As digitais do main a5e4e3a6 (com a 4A): a régua da regra de antes da 4S. */
+	static final Map<Tipo, Long> DO_MAIN = doMain();
+	static final long TERMINAL_DO_MAIN = 0xAA68689FFE563B60L;
+	static final long PRESIDIO_DO_MAIN = 0xA2167B67C016EB61L;
+	/** Os tipos que a 4S pode mudar (os lugares dela na amostra do InterioresTest). */
+	static final Set<Tipo> DA_4S = EnumSet.of(Tipo.HOSPITAL, Tipo.FARMACIA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.DELEGACIA, Tipo.BOMBEIROS,
+			Tipo.BANCO, Tipo.MERCADO, Tipo.ESCOLA, Tipo.SHOPPING);
+	/** Os blocos novos da 4S. */
+	static final Set<Mobilia> NOVOS = EnumSet.copyOf(Presos4STest.NOVOS);
+	/** Os de hoje que a 4S troca no lugar (a variante: o leito de UTI, as bombas, o desfibrilador, a grade e a porta arrombadas). */
+	static final Set<Mobilia> TROCADOS = EnumSet.of(Mobilia.CAMA_HOSPITALAR, Mobilia.SUPORTE_DE_SORO, Mobilia.CARRINHO_DE_EMERGENCIA,
+			Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA);
+	/** Os cômodos que a 4S promove e refaz. */
+	static final Set<Ambiente> PROMOVIDOS = EnumSet.of(Ambiente.RAIO_X, Ambiente.LAVANDERIA_HOSPITALAR, Ambiente.NECROTERIO,
+			Ambiente.SALA_DE_PROVAS, Ambiente.CARTORIO, Ambiente.OFICINA_DE_COSTURA, Ambiente.LAVANDERIA_DO_PRESIDIO);
+	/** O que define o lugar (pode passar de 80% dos cômodos dele: o cômodo nasce com o item; e o corrimão, "comum no corredor"). */
+	static final Set<String> DEFINEM = Set.of("APARELHO_DE_RAIO_X@RAIO_X", "CAMARA_FRIA_DE_GAVETAS@NECROTERIO",
+			"LAVADORA_INDUSTRIAL@LAVANDERIA_HOSPITALAR", "LAVADORA_INDUSTRIAL@LAVANDERIA_DO_PRESIDIO", "ARMARIO_DE_PROVAS@SALA_DE_PROVAS",
+			"MAQUINA_DE_COSTURA@OFICINA_DE_COSTURA", "MESA_DE_ESCRITORIO#maquina@CARTORIO", "CAMA_HOSPITALAR#uti@UTI");
+
+	private static Map<Tipo, Long> doMain() {
+		Map<Tipo, Long> m = new EnumMap<>(Frente4ATest.DO_MAIN);
+		m.put(Tipo.CASA, 0x5652D161739F038AL);
+		m.put(Tipo.EDIFICIO, 0x80C3B9B943A6F762L);
+		m.put(Tipo.ESCOLA, 0x11B7F1720E643853L);
+		m.put(Tipo.LOJA, 0x02A527DE84A93B6EL);
+		m.put(Tipo.PARQUE, 0x7EC9CAA32DAF8F5BL);
+		m.put(Tipo.PRACA, 0x7C91CD56658DB187L);
+		m.put(Tipo.SHOPPING, 0x6FC23259A2F480CCL);
+		m.put(Tipo.SOBRADO, 0x64D7799108931063L);
+		return m;
+	}
+
+	// ================================================================================================= a amostra
+
+	/** Os tipos da amostra e quantos de cada (os lugares da 4S). */
+	static final Object[][] QUANTOS = {{Tipo.HOSPITAL, 140}, {Tipo.FARMACIA, 160}, {Tipo.CONVENIENCIA, 80}, {Tipo.POSTO, 80}, {Tipo.DELEGACIA, 320},
+			{Tipo.PRESIDIO, 60}, {Tipo.BOMBEIROS, 120}, {Tipo.SHOPPING, 30}, {Tipo.ESCOLA, 120}, {Tipo.BANCO, 80}, {Tipo.MERCADO, 60},
+			{Tipo.TERMINAL, 40}};
+
+	/** As medidas da amostra (feitas uma vez: a amostra é grande). */
+	record Medida(Map<String, Integer> pecas, Map<String, Integer> comodosCom, Map<Ambiente, Integer> comodos, List<String> fora, int predios) {
+	}
+
+	private static Medida medida;
+
+	/** A chave da peça: o móvel (e, nos de hoje, a marca da variante nova). Null: não é da 4S. */
+	static String daPeca(Interiores.Movel m) {
+		Mobilia mo = m.mobilia();
+		if (NOVOS.contains(mo)) {
+			return mo.name();
+		}
+		int v = m.variante();
+		return switch (mo) {
+			case CADEIRA_DE_RODAS -> v >= 1 ? "CADEIRA_DE_RODAS#dobrada" : null;
+			case MESA_DE_ESCRITORIO -> v >= 7 ? "MESA_DE_ESCRITORIO#maquina" : null;
+			case CAMA_HOSPITALAR -> v >= 1 && !m.pes() ? "CAMA_HOSPITALAR#uti" : null;
+			case SUPORTE_DE_SORO -> v >= 1 ? "SUPORTE_DE_SORO#bombas" : null;
+			case CARRINHO_DE_EMERGENCIA -> v >= 1 ? "CARRINHO_DE_EMERGENCIA#desfibrilador" : null;
+			case GRADE_DE_CELA -> v >= 1 ? "GRADE_DE_CELA#arrombada" : null;
+			case PORTA_DE_CELA -> v >= 1 ? "PORTA_DE_CELA#arrombada" : null;
+			// a maca de rodas da 1D no necrotério (a linha dela no ONDE da 4S)
+			case MACA -> "MACA";
+			default -> null;
+		};
+	}
+
+	/** O prédio da amostra (a delegacia de 1 ou de 2 andares do Frente2ATest; os outros, os do Frente4ATest). */
+	static Predio predio(Tipo t, SplittableRandom r) {
+		return t == Tipo.DELEGACIA ? Frente2ATest.delegacia(r) : Frente4ATest.predio(t, r);
+	}
+
+	/** Os prédios da amostra de um tipo, um a um (nada guardado). */
+	static void vistos(Tipo t, int n, long sal, java.util.function.Consumer<Frente4ATest.Visto> f) {
+		SplittableRandom r = new SplittableRandom(0x4545_0000L ^ sal * 0x9E3779B97F4A7C15L ^ t.ordinal());
+		for (int k = 0; k < n; k++) {
+			Predio p = predio(t, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			f.accept(new Frente4ATest.Visto(p, v, Interiores.comodos(p, v), Interiores.mobiliado(p, v)));
+		}
+	}
+
+	static synchronized Medida medida() {
+		if (medida != null) {
+			return medida;
+		}
+		Map<String, Integer> pecas = new TreeMap<>();
+		Map<String, Integer> comodosCom = new TreeMap<>();
+		Map<Ambiente, Integer> comodos = new EnumMap<>(Ambiente.class);
+		List<String> fora = new ArrayList<>();
+		int[] predios = {0};
+		for (Object[] q : QUANTOS) {
+			Tipo t = (Tipo) q[0];
+			vistos(t, (Integer) q[1], 4, x -> {
+				predios[0]++;
+				Map<Integer, Set<String>> porComodo = new HashMap<>();
+				for (Interiores.Movel m : x.mob().moveis()) {
+					String peca = daPeca(m);
+					if (peca == null) {
+						continue;
+					}
+					int k = x.comodo(m);
+					Ambiente amb = x.ambiente(k);
+					pecas.merge(peca, 1, Integer::sum);
+					pecas.merge(peca + "#v" + m.variante(), 1, Integer::sum);
+					porComodo.computeIfAbsent(k, kk -> new HashSet<>()).add(peca + "@" + amb);
+					if (NOVOS.contains(m.mobilia())) {
+						Set<Ambiente> onde = Interiores.ONDE_DA_PARTE_3.get(m.mobilia());
+						if (onde == null || !onde.contains(amb)) {
+							fora.add(m + " em " + amb);
+						}
+					}
+				}
+				for (int k = 0; k < x.comodos().size(); k++) {
+					if (x.comodos().get(k).tamanho() >= 4) {
+						comodos.merge(x.ambiente(k), 1, Integer::sum);
+					}
+				}
+				porComodo.forEach((k, s) -> s.forEach(c -> comodosCom.merge(c, 1, Integer::sum)));
+			});
+		}
+		medida = new Medida(pecas, comodosCom, comodos, fora, predios[0]);
+		return medida;
+	}
+
+	private static String chave(Interiores.Movel m) {
+		return m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia();
+	}
+
+	// ================================================================================================= as digitais e o limite
+
+	@Test
+	void naRegraDeAntesAsDigitaisDoMain() {
+		Map<Tipo, Long> d = RegraDa4S.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
+		long terminal = RegraDa4S.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.TERMINAL, 24, 1)));
+		long presidio = RegraDa4S.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.PRESIDIO, 24, 2)));
+		System.out.printf(Locale.ROOT, "[medida] na regra de antes da 4S: o terminal 0x%016XL, o presídio 0x%016XL%n", terminal, presidio);
+		for (Tipo t : InterioresTest.TIPOS) {
+			assertEquals(DO_MAIN.get(t), d.get(t), t + ": na regra de antes da 4S, a digital do main");
+		}
+		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 4S");
+		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 4S");
+	}
+
+	@Test
+	void comA4SSoMudamOsLugaresDela() {
+		Map<Tipo, Long> d = DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra());
+		List<Tipo> mudaram = new ArrayList<>();
+		for (Tipo t : InterioresTest.TIPOS) {
+			if (!DO_MAIN.get(t).equals(d.get(t))) {
+				mudaram.add(t);
+				System.out.printf(Locale.ROOT, "[medida] com a 4S: %s 0x%016XL%n", t, d.get(t));
+				assertTrue(DA_4S.contains(t), "a 4S mudou os móveis de " + t);
+			}
+		}
+		long terminal = Frente2ATest.digital(Frente2ATest.amostra(Tipo.TERMINAL, 24, 1));
+		long presidio = Frente2ATest.digital(Frente2ATest.amostra(Tipo.PRESIDIO, 24, 2));
+		System.out.printf(Locale.ROOT, "[medida] com a 4S, mudaram %s; o terminal 0x%016XL, o presídio 0x%016XL%n", mudaram, terminal, presidio);
+		assertTrue(presidio != PRESIDIO_DO_MAIN, "a 4S não mudou o presídio");
+		for (Tipo t : List.of(Tipo.HOSPITAL, Tipo.FARMACIA, Tipo.DELEGACIA, Tipo.BOMBEIROS)) {
+			assertTrue(mudaram.contains(t), "a 4S não mudou " + t);
+		}
+	}
+
+	/**
+	 * O LIMITE NOS PRÉDIOS: todo móvel de antes continua no lugar (o mesmo móvel na mesma célula), menos os dos cômodos que a 4S promove e
+	 * refaz; o novo fora deles é dela (os blocos novos; a cadeira de rodas dobrada); o que mudou no lugar é da lista das trocas, e só na
+	 * variante. Os cômodos e os ambientes de base são os mesmos.
+	 */
+	@Test
+	void oLimiteNosPredios() {
+		int conferidos = 0;
+		int trocados = 0;
+		int dosPromovidos = 0;
+		int refeitos = 0;
+		Map<Mobilia, Integer> novos = new TreeMap<>();
+		for (Tipo t : List.of(Tipo.HOSPITAL, Tipo.FARMACIA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.DELEGACIA, Tipo.PRESIDIO, Tipo.BOMBEIROS,
+				Tipo.SHOPPING, Tipo.ESCOLA, Tipo.BANCO, Tipo.MERCADO, Tipo.TERMINAL, Tipo.LOJA, Tipo.CASA)) {
+			SplittableRandom r = new SplittableRandom(0x4511_2026L ^ t.ordinal());
+			int n = t == Tipo.HOSPITAL || t == Tipo.SHOPPING || t == Tipo.TERMINAL ? 16 : t == Tipo.PRESIDIO ? 12 : 40;
+			for (int k = 0; k < n; k++) {
+				Predio p = predio(t, r);
+				Volume v = Arquiteto.projetar(p, List.of());
+				Interiores.Mobiliado antes = RegraDa4S.naRegraDeAntes(() -> Interiores.mobiliado(p, v));
+				Interiores.Mobiliado hoje = Interiores.mobiliado(p, v);
+				List<Comodo> comodos = Interiores.comodos(p, v);
+				Frente4ATest.Visto vh = new Frente4ATest.Visto(p, v, comodos, hoje);
+				assertEquals(antes.ambientes().size(), hoje.ambientes().size(), t + ": a 4S mudou os cômodos");
+				Set<Integer> promovidos = new HashSet<>();
+				for (int c = 0; c < hoje.ambientes().size(); c++) {
+					Ambiente a = hoje.ambientes().get(c);
+					if (a != antes.ambientes().get(c)) {
+						assertTrue(PROMOVIDOS.contains(a), t + ": a 4S mudou o ambiente de um cômodo para " + a);
+						promovidos.add(c);
+						refeitos++;
+					}
+				}
+				Map<String, Interiores.Movel> deHoje = new HashMap<>();
+				for (Interiores.Movel m : hoje.moveis()) {
+					deHoje.put(chave(m) + (m.mobilia().naParede() ? "P" : ""), m);
+				}
+				Set<String> deAntes = new HashSet<>();
+				for (Interiores.Movel m : antes.moveis()) {
+					String ch = chave(m) + (m.mobilia().naParede() ? "P" : "");
+					deAntes.add(ch);
+					int c = vh.comodo(m);
+					if (promovidos.contains(c)) {
+						dosPromovidos++;
+						continue;
+					}
+					Interiores.Movel h = deHoje.get(ch);
+					assertTrue(h != null, t + ": o móvel de antes saiu de um cômodo que a 4S não refaz: " + m);
+					conferidos++;
+					if (!h.equals(m)) {
+						assertTrue(TROCADOS.contains(m.mobilia()) && h.rumo() == m.rumo() && h.estado() == m.estado() && h.pes() == m.pes(),
+								t + ": a 4S trocou um móvel que não é dela: " + m + " -> " + h);
+						trocados++;
+					}
+				}
+				for (Interiores.Movel m : hoje.moveis()) {
+					String ch = chave(m) + (m.mobilia().naParede() ? "P" : "");
+					if (deAntes.contains(ch) || promovidos.contains(vh.comodo(m))) {
+						continue;
+					}
+					boolean dela = NOVOS.contains(m.mobilia()) || m.mobilia() == Mobilia.CADEIRA_DE_RODAS && m.variante() >= 1;
+					assertTrue(dela, t + ": o novo num cômodo que a 4S não refaz não é dela: " + m);
+					novos.merge(m.mobilia(), 1, Integer::sum);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o limite da 4S nos prédios: %d móveis de antes no lugar, %d trocados no lugar, %d dos %d cômodos "
+				+ "refeitos, os novos fora deles %s%n", conferidos, trocados, dosPromovidos, refeitos, novos);
+		assertTrue(conferidos > 5000 && trocados > 0 && refeitos > 0 && !novos.isEmpty(), "a amostra do limite é pequena");
+	}
+
+	// ================================================================================================= os mínimos e as frequências
+
+	/**
+	 * UM ZERO NA MEDIDA É DEFEITO: cada bloco novo da 4S na amostra (a cadeira de dentista, só com o posto de saúde da 4R), cada "onde" da
+	 * linha (o ONDE do Saude4S e do Emergencia4S) contado à parte, e o que DEFINE cada variante; nenhum fora dos ambientes dele.
+	 */
+	@Test
+	void osMinimosDeCadaLinha() {
+		Medida m = medida();
+		System.out.printf(Locale.ROOT, "[medida] a amostra da 4S: %d prédios; as peças %s%n", m.predios(), m.pecas());
+		assertTrue(m.fora().isEmpty(), "fora dos ambientes dele: " + m.fora());
+		List<String> zeros = new ArrayList<>();
+		for (Mobilia mo : NOVOS) {
+			if (mo != Mobilia.CADEIRA_DE_DENTISTA && m.pecas().getOrDefault(mo.name(), 0) == 0) {
+				zeros.add(mo.name());
+			}
+		}
+		for (Map<Mobilia, Set<Ambiente>> t : List.of(Saude4S.ONDE, Emergencia4S.ONDE)) {
+			t.forEach((mo, onde) -> {
+				for (Ambiente a : onde) {
+					if (mo != Mobilia.CADEIRA_DE_DENTISTA && m.comodosCom().getOrDefault(mo.name() + "@" + a, 0) == 0) {
+						zeros.add(mo.name() + "@" + a);
+					}
+				}
+			});
+		}
+		// o que define cada variante (a lista do brief: a marca que a variante precisa ter no mundo)
+		String[] variantes = {"ARMARIO_DE_PROVAS#v1", "ESPELHO_FALSO#v8", "ESPELHO_FALSO#v4", "TRIPE_DE_CAMERA#v2", "TRIPE_DE_CAMERA#v0",
+				"MAQUINA_DE_COSTURA#v1", "MAQUINA_DE_COSTURA#v2", "MAQUINA_DE_COSTURA#v4", "BANDEJA_DA_CELA#v0", "BANDEJA_DA_CELA#v1",
+				"SUPORTE_DE_EPR#v6", "SUPORTE_DE_EPR#v3", "ABRIGO_DE_MANGUEIRA#v1", "ABRIGO_DE_MANGUEIRA#v4", "MANGUEIRA_ESTENDIDA#v3",
+				"MANGUEIRA_ESTENDIDA#v2", "MANGUEIRA_ESTENDIDA#v1", "CADEIRA_DE_PRESSAO#v2", "GELADEIRA_DE_VACINAS#v1", "EXPOSITOR_GIRATORIO#v4",
+				"CORRIMAO_DE_PAREDE#v9", "CORRIMAO_DE_PAREDE#v0", "PORTA_PRONTUARIOS#v3", "CARRO_DE_MEDICACAO#v1", "RESPIRADOR#v1",
+				"CARRINHO_DE_CURATIVO#v1", "NEGATOSCOPIO#v5", "NEGATOSCOPIO#v1", "APARELHO_DE_RAIO_X#v1", "CADEIRA_DE_COLETA#v2",
+				"CARRO_DE_ANESTESIA#v1", "LAVABO_CIRURGICO#v4", "LAVADORA_INDUSTRIAL#v3", "CAMARA_FRIA_DE_GAVETAS#v2",
+				"CAMARA_FRIA_DE_GAVETAS#v6", "BALANCA_ANTROPOMETRICA#v1", "LIXEIRA_DE_PEDAL#v3", "REGUA_DE_ALTURA#v0", "REGUA_DE_ALTURA#v1",
+				"GRADE_DE_CELA#arrombada#v1", "GRADE_DE_CELA#arrombada#v2", "PORTA_DE_CELA#arrombada#v1", "MESA_DE_ESCRITORIO#maquina#v7",
+				"CADEIRA_DE_RODAS#dobrada#v1", "CAMA_HOSPITALAR#uti#v2", "SUPORTE_DE_SORO#bombas#v2", "CARRINHO_DE_EMERGENCIA#desfibrilador#v1",
+				"CARRINHO_DE_EMERGENCIA#desfibrilador#v2"};
+		for (String v : variantes) {
+			if (m.pecas().getOrDefault(v, 0) == 0) {
+				zeros.add(v);
+			}
+		}
+		assertTrue(zeros.isEmpty(), "um zero na medida: " + zeros);
+	}
+
+	/**
+	 * AS FREQUÊNCIAS (a lista §7.1: cada item em 20 a 60% dos lugares dele; até 80% só o que define o lugar): a medida de cada peça em cada
+	 * ambiente dela (os cômodos de 4 ou mais), e nenhum acima de 80%, menos o que define. As abaixo de 20% ficam anotadas (o medido vale).
+	 */
+	@Test
+	void asFrequenciasDeCadaLinha() {
+		Medida m = medida();
+		StringBuilder s = new StringBuilder();
+		List<String> acima = new ArrayList<>();
+		for (Map.Entry<String, Integer> e : m.comodosCom().entrySet()) {
+			String[] partes = e.getKey().split("@");
+			Ambiente a = Ambiente.valueOf(partes[1]);
+			int total = m.comodos().getOrDefault(a, 0);
+			if (total == 0) {
+				continue;
+			}
+			double f = e.getValue() / (double) total;
+			s.append(String.format(Locale.ROOT, "%s %.3f (%d de %d); ", e.getKey(), f, e.getValue(), total));
+			if (f > 0.8 && !DEFINEM.contains(e.getKey())) {
+				acima.add(e.getKey() + " " + f);
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as frequências da 4S por cômodo: %s%n", s);
+		System.out.printf(Locale.ROOT, "[medida] os cômodos da amostra: %s%n", m.comodos());
+		assertTrue(acima.isEmpty(), "acima de 80% dos lugares dele: " + acima);
+	}
+
+	// ================================================================================================= a regra do mundo
+
+	/**
+	 * A CONTA NÃO É O MUNDO: nos prédios da amostra, o mobiliado com a 4S passa na regra do mundo do InterioresTest (o ar e o piso, a parede
+	 * de verdade atrás do de parede, um por célula, fora das entradas, o duplo no mesmo chunk, a densidade e o caminho); e o que passa de 1
+	 * bloco tem o bloco de cima livre no Volume, o que avança na célula da frente a tem livre (sem móvel e no ar).
+	 */
+	@Test
+	void aRegraDoMundoNaConta() {
+		int predios = 0;
+		int altos = 0;
+		int avancam = 0;
+		for (Object[] q : QUANTOS) {
+			Tipo t = (Tipo) q[0];
+			int n = Math.max(8, (Integer) q[1] / 4);
+			int[] conta = {0, 0, 0};
+			vistos(t, n, 5, x -> {
+				InterioresTest.conferir(x.p(), x.v(), x.mob().moveis(), new HashMap<>());
+				Set<String> chao = new HashSet<>();
+				for (Interiores.Movel m : x.mob().moveis()) {
+					if (!m.mobilia().naParede() || m.mobilia().noChaoNaVariante(m.variante())) {
+						chao.add(m.x() + "," + m.y() + "," + m.z());
+					}
+				}
+				for (Interiores.Movel m : x.mob().moveis()) {
+					if (daPeca(m) == null || m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
+						continue;
+					}
+					int lx = m.x() - x.p().x0();
+					int ly = m.y() - x.p().piso();
+					int lz = m.z() - x.p().z0();
+					if (m.mobilia().precisaDoDeCima()) {
+						assertTrue(!x.v().em(lx, ly + 1, lz).solida(), t + ": o alto da 4S com o bloco de cima ocupado: " + m);
+						conta[1]++;
+					}
+					if (m.mobilia().avancaNaFrente(m.variante())) {
+						int fx = m.x() + Comodos.DX[m.rumo()];
+						int fz = m.z() + Comodos.DZ[m.rumo()];
+						assertTrue(!chao.contains(fx + "," + m.y() + "," + fz), t + ": o que avança tem um móvel na frente: " + m);
+						assertTrue(x.v().em(fx - x.p().x0(), ly, fz - x.p().z0()) == Peca.AR, t + ": o que avança tem algo na frente: " + m);
+						conta[2]++;
+					}
+				}
+				conta[0]++;
+			});
+			predios += conta[0];
+			altos += conta[1];
+			avancam += conta[2];
+		}
+		System.out.printf(Locale.ROOT, "[medida] a regra do mundo na conta da 4S: %d prédios, %d altos da 4S, %d que avançam na frente%n", predios,
+				altos, avancam);
+		assertTrue(predios > 200 && altos > 0 && avancam > 0, "a amostra da regra do mundo é pequena");
+	}
+}
