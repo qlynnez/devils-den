@@ -398,21 +398,24 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   base e o macaco debaixo da asa que a busca do jogo não alcançava (até 48.000), as fotos de dentro escuras (a visão noturna), a lixeira
   do metrô e a do ponto que o mundo recusava (o plano do chunk; a plataforma do ponto) e, por último, o console de radar sem a tela
   redonda (a moldura clara e a mesa própria) e o leque cinza do expositor tombado (a UV de fora do bloco). A revisão do integrador
-  aprovou as 116 e devolveu à mesma agente as fotos pequenas (os sacos no pé dos silos, a mochila no quarto) e os cortes sem foto no
-  mundo (o carrinho de bebê na fila, o relógio, os miúdos de verdade, a cadeira de fio): a rodada `d3-4a_k`. As pranchas:
-  `docs/design/fotos/decoracao3-4a/`, feitas depois da volta das fotos. Saíram quatro lições novas
-  ([[../../../aprendizados/a-copia-do-arranjo-nao-conta-o-comodo]], [[../../../aprendizados/o-corte-do-comodo-limpa-a-beira]],
-  [[../../../aprendizados/a-foto-de-dentro-pede-a-visao-noturna]] e [[../../../aprendizados/o-lugar-da-ficha-e-o-denominador]]) e casos
-  em cinco ([[../../../aprendizados/a-conta-nao-e-o-mundo]], [[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]],
-  [[../../../aprendizados/o-icone-pequeno-engana]], [[../../../aprendizados/o-build-inteiro-divide-a-pasta-e-o-executor]] e
-  [[../../../aprendizados/um-zero-na-medida-e-defeito]]). Ficaram de fora 6 cortes: o monitor de pedestal e o de parede (da 2A: pedem
-  variantes novas de um bloco da 2A e um lugar novo no saguão), a mina por dentro e o laboratório da mina (a decoração não recebe os
-  prédios da mina: pede um contrato das Ruínas), o varal e a lona do abrigo no metrô (pedem dois apoios, uma base nova), o guarda-chuva a
-  mais na chuva ácida (o bioma da chuva é do Atmosfera, que a decoração não lê) e a sacola enrolada no cano (a decoração não sabe dos
-  canos). As raridades abaixo da lista ficam como medidas (o dono, 01/11/2026: o medido vale): a máquina de embalar (30% dos saguões; a
-  lista, 35 a 55%), o guarda-volumes (25%; a lista, 50%), o macaco (39% dos hangares; a lista, 60%), a passarela, a mochila por cômodo, a
-  cadeira de fio (1 de 14 mesas) e a lixeira no mercado (3 de 37). Para o dono ver nas pranchas: o macaco amarelo, a cabine sem país, o
-  console apagado com a moldura e as caras novas (a imigração, o free shop, a revistaria e o vestiário).
+  aprovou as 116 e devolveu à mesma agente as fotos pequenas e os cortes sem foto no mundo: as rodadas `d3-4a_k` e `_l` (pelo `tp` aos
+  pontos que os saves das rodadas de antes mostraram, sem código; o merge `869a2f1a`) refizeram de perto os sacos no pé dos silos, a
+  mochila no quarto e o carrinho de mão, e mostraram no mundo o relógio da indústria, os miúdos de verdade na base e na indústria e a
+  cadeira de fio na mesa da calçada; o carrinho de bebê na fila não saiu: todas as filas a até 48.000 estão em terminais que já têm o
+  carrinho da 1D (a 4A só põe o dela no terminal sem nenhum; o primeiro, a 52.607). As pranchas: `docs/design/fotos/decoracao3-4a/` (15
+  pranchas, 121 fotos). Saíram quatro lições novas ([[../../../aprendizados/a-copia-do-arranjo-nao-conta-o-comodo]],
+  [[../../../aprendizados/o-corte-do-comodo-limpa-a-beira]], [[../../../aprendizados/a-foto-de-dentro-pede-a-visao-noturna]] e
+  [[../../../aprendizados/o-lugar-da-ficha-e-o-denominador]]) e casos em cinco ([[../../../aprendizados/a-conta-nao-e-o-mundo]],
+  [[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]], [[../../../aprendizados/o-icone-pequeno-engana]],
+  [[../../../aprendizados/o-build-inteiro-divide-a-pasta-e-o-executor]] e [[../../../aprendizados/um-zero-na-medida-e-defeito]]). Ficaram
+  de fora 6 cortes: o monitor de pedestal e o de parede (da 2A: pedem variantes novas de um bloco da 2A e um lugar novo no saguão), a
+  mina por dentro e o laboratório da mina (a decoração não recebe os prédios da mina: pede um contrato das Ruínas), o varal e a lona do
+  abrigo no metrô (pedem dois apoios, uma base nova), o guarda-chuva a mais na chuva ácida (o bioma da chuva é do Atmosfera, que a
+  decoração não lê) e a sacola enrolada no cano (a decoração não sabe dos canos). As raridades abaixo da lista ficam como medidas (o
+  dono, 01/11/2026: o medido vale): a máquina de embalar (30% dos saguões; a lista, 35 a 55%), o guarda-volumes (25%; a lista, 50%), o
+  macaco (39% dos hangares; a lista, 60%), a passarela, a mochila por cômodo, a cadeira de fio (1 de 14 mesas) e a lixeira no mercado (3
+  de 37). Para o dono ver nas pranchas: o macaco amarelo, a cabine sem país, o console apagado com a moldura e as caras novas (a
+  imigração, o free shop, a revistaria e o vestiário).
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
