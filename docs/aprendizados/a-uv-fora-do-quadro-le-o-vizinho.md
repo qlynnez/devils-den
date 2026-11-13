@@ -21,6 +21,9 @@ responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu corta
 - **13/11/2026, fora da 4R:** a mesma conferência acha 106 modelos de outras frentes com a UV fora do quadro por mais de 1 px. São a
   banca de jornal (36), a caçamba de entulho (30), a correia (~21), a defensa metálica (8) e a máquina de bilhetes (4). Ficam para a
   autoauditoria.
+- **13/11/2026, a frente 4D (o elemento DENTRO do bloco também):** a textura de frente desenhada para o quadro inteiro mostrou só o
+  pedaço que corresponde à posição do elemento: a face pequena recorta a textura, e o desenho sai cortado. É o mesmo defeito que a 4A
+  achou na tela do console ([[o-icone-pequeno-engana]]). A saída é a mesma: a `uv` explícita (ou `uvs`) na face, ou as peças em relevo.
 
 ## Como usar
 - No gerador, dê a `uv` explícita a toda face de elemento que passa do bloco e confira antes de escrever: a UV fica dentro de 0 a 16.
@@ -28,7 +31,7 @@ responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu corta
   textura ou o modelo que falta.
 
 ## Os limites
-- O elemento inteiro dentro do bloco pode ficar sem a `uv`: a posição já cai no quadro.
+- O elemento inteiro dentro do bloco não lê o vizinho, mas mostra só o pedaço da textura que fica na posição dele: a textura desenhada para a face inteira sai cortada (a 4A e a 4D). Dê a `uv` explícita também aí, quando a face for menor que o desenho.
 
 ## De onde veio
 O `lab/r4_base.py` (o `uv_dentro`) e a conferência do `lab/gera_4r.py` · a frente 4R no `docs/design/estudos/decoracao3/LEIA.md` ·

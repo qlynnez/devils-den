@@ -47,6 +47,12 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
   - a balança com o travessão no meio da coluna virou uma cruz.
   Refeitos com a espiral da lona, a carne em volta dos ossos e o travessão para um lado só. O joelho ainda lê como um H de longe: a revisão
   do integrador anotou para o dono.
+- **13/11/2026, a frente 4D (o que deita no chão se lê pela silhueta):**
+  - o cabide das roupas no chão, em T e depois num triângulo achatado preto, lia como uma pistola; virou um triângulo de 6 por 3 com o
+    gancho, de plástico claro e de arame, na proporção de verdade e na cor neutra;
+  - o gabinete do computador lia como uma caixa bege: virou a caixa oca sem a tampa do lado, com as baias e o botão;
+  - a máquina de café lia como um micro-ondas: ganhou os porta-filtros e a bandeja;
+  - a balança decimal com a haste comprida lia como uma forca: o gancho ficou curto, com os pesos logo embaixo do travessão.
 
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),

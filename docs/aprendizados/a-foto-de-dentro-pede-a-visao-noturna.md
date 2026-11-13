@@ -22,6 +22,9 @@ responde: "a foto saiu escura" · "a foto do hangar, do galpão ou do metrô" ·
   chão visto do teto: a câmera esbarra no teto e olha para baixo.
   - O cômodo se fotografa de 3/4, do meio dele (`diagonal 3 1`).
   - A peça de parede no alto saiu cortada na beira de cima com `frente 3 0`; com 4 blocos de distância, ela sai inteira.
+- **13/11/2026, a frente 4D (a câmera que anda no piso):** as fotos do `/dd decoracao4d` saíam pretas, coladas na parede ou dentro
+  do telhado. Com a câmera no alto, a cabeça batia no teto; parando só no bloco cheio, ela entrava no telhado. Agora a câmera anda no
+  piso debaixo do alvo, passa só pelos móveis da decoração e não para dentro de um deles.
 
 ## Como usar
 - No roteiro gerado, ponha a visão noturna no começo, antes da primeira foto de dentro.
