@@ -1718,7 +1718,7 @@ dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da
 altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
 na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
 
-### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _c, os mundos teste_d3_4c2_a a _c, a semente 20261003, 10/11/2026)
+### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _f, os mundos teste_d3_4c2_a a _f, a semente 20261003, 10 e 12/11/2026)
 A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
 JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;
 certas: a moto de trânsito, a pilha de patinetes, a ambulância de caixa na rua, o carro no hidrante, a bicicleta na praça, a moto de resgate,
@@ -1730,6 +1730,13 @@ na rampa de cima e na diagonal. NÃO CONFIRMADOS no jogo: a PORTA DO XADREZ e o 
 (a busca dá o candidato da peça solta; o mundo só a põe onde o chão e as células deixam, o `JuntoDosCarros` com o `ChaoDoMundo`: atrás do
 camburão havia o cavalete; no patamar, um bloco de entulho). As fotos `d4c2_*` em `run/screenshots/`; as inválidas em
 `run/screenshots/invalidas_4c/`; as legendas em `legendas_4c2.json` da pasta de build.
+Na retomada (12/11/2026): a `_d` (21:34 a 22:11): a vitrine dos itens 52 a 61 e, no mundo, o articulado reto no ponto da metrópole, a
+bicicleta da frota presa na garra (a frente erguida até o meio-fio), o patinete da zona, a largada e o carrinho meio enterrado na areia da
+queda; a PORTA DO XADREZ CONFIRMADA (no 3º candidato: deitada atrás do camburão, a grade à mostra; nos outros, o lugar ocupado); a busca do
+fora de estrada (48.000 blocos) esgotou o tempo. A `_e` (22:27 a 22:31): o fora de estrada no ponto da `_d`, mas de fora (só as paredes da
+oficina), e o patamar de BAIXO de novo sem o patinete (o lixo acumulado da 3I no pé da escada: em 6 pontos, nenhum; a conta, com os carros
+da rua lá em cima, punha 292 de 292: não era a sombra deles). O de baixo SAIU (só o de cima). A `_f` (22:32 a 22:37): o fora de estrada por
+dentro da oficina, sem os pneus de trás, nos cavaletes; o patinete no patamar de CIMA visto em dois acessos.
 
 ### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
 As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,
