@@ -45,7 +45,7 @@ import net.minecraft.server.level.ServerPlayer;
  * 2.000, 6.000 e 16.000 (a cidade) e a 4.000, 16.000 e 32.000 (o presídio e o terminal), a cidade mais perto primeiro, até bastar.
  */
 final class IrNa4S {
-	static final List<String> DO_HOSPITAL = List.of("raio_x", "cabecote_pendurado", "coluna_tombada", "negatoscopio_raio_x", "lavanderia",
+	static final List<String> DO_HOSPITAL = List.of("raio_x", "aparelho_raio_x", "cabecote_pendurado", "coluna_tombada", "negatoscopio_raio_x", "lavanderia",
 			"lavadora_aberta", "necroterio", "gaveta_com_saco", "saco_aberto", "corrimao", "corrimao_solto", "prontuarios", "prontuarios_caido",
 			"medicacao", "gavetinhas_puxadas", "dobradas", "leito_de_uti", "grade_baixada", "bombas", "desfibrilador", "desfibrilador_caido",
 			"respirador", "tubos_soltos", "curativo", "instrumental", "negatoscopio", "filme_no_chao", "coleta", "prancha_solta", "anestesia",
@@ -129,6 +129,7 @@ final class IrNa4S {
 		Mobilia mo = m.mobilia();
 		int v = m.variante();
 		return switch (coisa) {
+			case "aparelho_raio_x" -> mo == Mobilia.APARELHO_DE_RAIO_X && v == 0 && !m.pes();
 			case "cabecote_pendurado" -> mo == Mobilia.APARELHO_DE_RAIO_X && v == 1 && !m.pes();
 			case "coluna_tombada" -> mo == Mobilia.APARELHO_DE_RAIO_X && v == 2 && !m.pes();
 			case "negatoscopio_raio_x" -> mo == Mobilia.NEGATOSCOPIO && am == Ambiente.RAIO_X && v >= 1 && v <= 4;
@@ -343,12 +344,16 @@ final class IrNa4S {
 					continue;
 				}
 				List<IrNaCampanha.Achado> l = new ArrayList<>();
+				// (as caixas de 80 das estações vizinhas se cruzam: o mesmo abrigo uma vez só)
+				java.util.Set<String> vistos = new java.util.HashSet<>();
 				for (com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao e : metro.estacoes()) {
 					com.devilsden.ruinas.cidade.PlantaDoMetro.Linha li = metro.linhas().get(e.linha());
 					int cx = li.x(e.s(), 0);
 					int cz = li.z(e.s(), 0);
 					for (Interiores.Movel m : com.devilsden.decoracao.Emergencia4S.doMetro(metro, cx - 40, cz - 40, cx + 40, cz + 40)) {
-						l.add(achado(m.x(), m.y() + 1, m.z(), m.rumo(), "o abrigo " + m.variante() + " na parede do metrô"));
+						if (vistos.add(m.x() + "," + m.y() + "," + m.z())) {
+							l.add(achado(m.x(), m.y() + 1, m.z(), m.rumo(), "o abrigo " + m.variante() + " na parede do metrô"));
+						}
 					}
 				}
 				saida.addAll(medir(l, px, pz, raio));

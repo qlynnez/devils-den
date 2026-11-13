@@ -92,6 +92,8 @@ public final class Saude4S {
 	static final double DOBRADAS_NO_CORREDOR = 0.3;
 	static final double DOBRADAS_NA_RECEPCAO = 0.35;
 	static final double LEITO_DE_UTI = 0.75;
+	/** A UTI que recebe os leitos (o sorteio do cômodo, antes das camas): com as camas a 75%, ~76% das UTIs saem com o leito. */
+	static final double UTI_COM_LEITOS = 0.9;
 	static final double LEITO_NA_TRIAGEM = 0.3;
 	static final double RESPIRADOR_NA_UTI = 0.55;
 	static final double RESPIRADOR_NA_TRIAGEM = 0.25;
@@ -395,7 +397,10 @@ public final class Saude4S {
 				}
 			}
 			case UTI -> {
-				leitos(s, q, LEITO_DE_UTI, true);
+				// (13/11/2026, a passada de juiz: a troca é cama a cama, e a UTI com 2 a 4 camas saía com o leito em 84% delas, acima dos 80%
+				// do que define; agora a UTI sorteia antes, pelo dado dela, se recebe os leitos: os sorteios das camas continuam iguais)
+				leitos(s, q, LEITO_DE_UTI, Interiores.dado(p.semente(), SAL, (long) s.c.celulas[0] * 0x9E3779B97F4A7C15L ^ (long) s.c.y * 0x1E17_0001L)
+						< UTI_COM_LEITOS);
 				if (r.nextDouble() < RESPIRADOR_NA_UTI) {
 					respirador(s, q);
 				}
@@ -410,7 +415,7 @@ public final class Saude4S {
 				}
 			}
 			case TRIAGEM -> {
-				leitos(s, q, LEITO_NA_TRIAGEM, false);
+				leitos(s, q, LEITO_NA_TRIAGEM, true);
 				if (r.nextDouble() < RESPIRADOR_NA_TRIAGEM) {
 					respirador(s, q);
 				}
@@ -593,12 +598,16 @@ public final class Saude4S {
 	 * baixada), o soro com 2 ou 3 bombas de infusão, o carrinho de emergência com o desfibrilador em cima ou caído. Na UTI, o que a define; na
 	 * triagem (a emergência), menos.
 	 */
-	private static void leitos(Interiores.Sala s, Interiores.Arranjo q, double chance, boolean uti) {
+	private static void leitos(Interiores.Sala s, Interiores.Arranjo q, double chance, boolean comLeitos) {
+		boolean uti = s.ambiente == Ambiente.UTI;
 		for (int i : s.onde(Mobilia.CAMA_HOSPITALAR)) {
 			if (s.a.pes[i] || s.a.variante[i] != 0 || q.r.nextDouble() >= chance) {
 				continue;
 			}
 			int v = q.r.nextDouble() < 0.25 ? 2 : 1;
+			if (!comLeitos) {
+				continue;
+			}
 			s.a.variante[i] = v;
 			int px = i % s.w + Comodos.DX[s.a.rumo[i]];
 			int pz = i / s.w + Comodos.DZ[s.a.rumo[i]];

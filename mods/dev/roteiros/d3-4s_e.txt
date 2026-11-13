@@ -12,6 +12,14 @@ sincronizar 6000
 esperar 300
 comando effect give @s minecraft:night_vision 999999 0 true
 comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir aparelho_raio_x 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_aparelho_raio_x_0
+comando dd decoracao4s ir aparelho_raio_x 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_aparelho_raio_x_1
 comando dd decoracao4s ir sala_de_provas 0 diagonal 3 1
 sincronizar 25000
 esperar 416

@@ -199,6 +199,9 @@ class Frente3DTest {
 	 */
 	@Test
 	void oLimiteNosComodosQueA3DNaoRefaz() {
+		// a 4S (13/11/2026) põe peças no pós-passe dos cômodos que a 3D não refaz (a cadeira de pressão da farmácia, o corrimão, o abrigo):
+		// esta prova é na regra de antes dela (a da 4S é o Frente4STest)
+		RegraDa4S.naLinhaDoTeste(true);
 		int conferidos = 0;
 		int novos = 0;
 		Map<Mobilia, Integer> trocas = new TreeMap<>();

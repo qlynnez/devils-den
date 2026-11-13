@@ -409,6 +409,35 @@ class Frente4STest {
 		assertTrue(predios > 200 && altos > 0 && avancam > 0, "a amostra da regra do mundo é pequena");
 	}
 
+	// ================================================================================================= o custo
+
+	/** O CUSTO: a conta do prédio mobiliado com a 4S e sem ela (os mesmos prédios), a média por prédio (só a medida: nenhum teste afirma tempo). */
+	@Test
+	void oCustoDaConta() {
+		List<Predio> l = new ArrayList<>();
+		SplittableRandom r = new SplittableRandom(0x45C0_57L);
+		for (Tipo t : List.of(Tipo.HOSPITAL, Tipo.FARMACIA, Tipo.DELEGACIA, Tipo.PRESIDIO, Tipo.BOMBEIROS, Tipo.ESCOLA, Tipo.SHOPPING)) {
+			for (int k = 0; k < (t == Tipo.HOSPITAL || t == Tipo.SHOPPING || t == Tipo.PRESIDIO ? 12 : 30); k++) {
+				l.add(predio(t, r));
+			}
+		}
+		for (int volta = 0; volta < 2; volta++) {
+			long a0 = System.nanoTime();
+			for (Predio p : l) {
+				RegraDa4S.naRegraDeAntes(() -> Interiores.mobiliado(p, Arquiteto.projetar(p, List.of())));
+			}
+			long a1 = System.nanoTime();
+			for (Predio p : l) {
+				Interiores.mobiliado(p, Arquiteto.projetar(p, List.of()));
+			}
+			long a2 = System.nanoTime();
+			double antes = (a1 - a0) / 1e6 / l.size();
+			double hoje = (a2 - a1) / 1e6 / l.size();
+			System.out.printf(Locale.ROOT, "[medida] o custo (volta %d): %.2f ms por prédio sem a 4S, %.2f com ela (%+.0f%%)%n", volta, antes, hoje,
+					100 * (hoje / antes - 1));
+		}
+	}
+
 	// ================================================================================================= a indústria
 
 	/**

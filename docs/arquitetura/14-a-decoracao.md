@@ -1008,7 +1008,8 @@ do mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do qu
   expositor longe da parede (o tombado, 45% na farmácia saqueada); o expositor na conveniência e no posto; no CORREDOR do hospital, o
   porta-prontuários, o carro de medicação, a fila de 2 a 4 cadeiras de rodas dobradas e o corrimão por último (nas células da parede que
   sobraram, em trechos que emendam); na RECEPÇÃO, o porta-prontuários e as dobradas; na UTI, o LEITO (as variantes trocadas no lugar: a
-  cama, o soro com as bombas, o carrinho com o desfibrilador), o respirador ao lado da cabeceira, o lavabo; na TRIAGEM, o leito, o
+  cama, o soro com as bombas, o carrinho com o desfibrilador; a UTI sorteia antes, pelo dado dela, se recebe os leitos, 90%, e cada cama
+  vai a 75%: cama a cama só, a UTI de 2 a 4 camas saía com o leito em 84% delas, acima dos 80% do que define), o respirador ao lado da cabeceira, o lavabo; na TRIAGEM, o leito, o
   respirador, o carrinho de curativo, a cadeira de coleta e a balança; no CONSULTÓRIO, o curativo, o negatoscópio e a balança; no CENTRO
   CIRÚRGICO, o carro de anestesia ao lado da mesa, o lavabo perto da porta e o carrinho de instrumental; no RAIO_X, o negatoscópio; a
   lixeira de pedal em todo cômodo da saúde. Na DELEGACIA, o canto da identificação (35% das delegacias: a régua na parede e o tripé a 2

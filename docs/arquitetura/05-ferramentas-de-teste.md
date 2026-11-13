@@ -1638,10 +1638,11 @@ A saúde e a emergência por dentro (o pedido e o que a frente fez: [[14-a-decor
   pedido exige se acham dentro das buscas; a saída dá o lugar e a distância de cada uma.
 - Os roteiros (escritos pelo `roteiro4s.py` do scratchpad da frente): `d3-4s` (`teste_d3_4s`: a vitrine de perto, 68 fotos, de 3 em 3
   variantes), `d3-4s_b` (`teste_d3_4s_b`: a saúde no mundo, 45 fotos) e `d3-4s_c` (`teste_d3_4s_c`: a emergência no mundo, 38 fotos), cada
-  um no mundo novo dele, com a visão noturna e a espera de 25 s na chegada dentro dos cômodos. A rodada de conserto `d3-4s_d`
-  (`teste_d3_4s_d`, o `roteiro4s_d.py`): as janelas da vitrine refeitas (a mangueira meio enrolada, os filmes do negatoscópio, a balança) e,
-  no mundo, os cômodos novos de 3/4 (`diagonal 3 1`) em vez do `cima 7 7` (a lição: dentro do prédio, o "cima" esbarra no teto e a foto
-  sai do chão visto de cima, sem os móveis de pé), as fotos que saíram apertadas e os abrigos do metrô e da indústria.
+  um no mundo novo dele, com a visão noturna e a espera de 25 s na chegada dentro dos cômodos. As rodadas de conserto (o
+  `roteiro4s_de.py`): `d3-4s_d` (`teste_d3_4s_d`: as janelas da vitrine refeitas, a mangueira meio enrolada, os filmes do negatoscópio e a
+  balança; a saúde no mundo, 17 fotos) e `d3-4s_e` (`teste_d3_4s_e`: o aparelho de raio-x inteiro, a emergência, os abrigos do metrô e da
+  indústria, 19 fotos); os cômodos novos de 3/4 (`diagonal 3 1`) em vez do `cima 7 7` (dentro do prédio, o "cima" esbarra no teto e a foto
+  sai do chão visto de cima, sem os móveis de pé), as fotos que saíram apertadas e as que faltaram a 16.000 (pela busca longe).
 
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
