@@ -3,7 +3,7 @@
   "textures": {
     "particle": "devilsden_decoracao:block/d4d_roupa_quente_gasto",
     "d4d_roupa_quente": "devilsden_decoracao:block/d4d_roupa_quente_gasto",
-    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
     "cromado": "devilsden_decoracao:block/cromado_gasto"
   }
 }

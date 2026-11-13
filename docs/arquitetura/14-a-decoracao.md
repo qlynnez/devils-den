@@ -1151,6 +1151,12 @@ mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do que a
   mesa de pingue-pongue em 27% das praças e 31% das quadras). Abaixo da lista: a persiana em 7% dos escritórios (a cortina rasgada só nasce
   em ~30% deles), o forro pendurado em 4%, a fuligem em 8% das igrejas, o cofre em 6% das vendinhas e 4% dos estoques, o skate em 4% dos
   quartos. O custo: +2% por prédio (dentro do ruído das voltas).
+- **A passada de juiz** (13/11/2026, pelas fotos): o cabide das roupas no chão virou o triângulo dos ombros de 6 por 3 com o gancho, de
+  plástico claro e de arame (o T, a barra com o cabo, e depois o triângulo achatado, os dois pretos, liam como uma pistola no chão); o gabinete do computador virou a caixa oca sem a tampa do lado, com a chapa de dentro à mostra e as
+  baias e o botão em relevo (o bloco cheio lia como uma caixa bege, e a frente pegava um pedaço liso da textura: a UV de cada face é a da
+  posição do elemento); a máquina de café ganhou os porta-filtros com os cabos pretos e a bandeja de grelha (a caixa de inox sozinha lia
+  como um micro-ondas); a balança decimal, o gancho curto e os pesos empilhados logo embaixo da ponta do travessão (a haste comprida com o
+  peso lá embaixo lia como uma forca, o mesmo risco da balança da 4S).
 - **Nada flutuando** (o `Presos4DTest`: os modelos de cada variante, o gasto e o tombado de cada bloco novo e das variantes novas dos de
   hoje encostam no que os segura) e a regra do mundo na conta (o `Frente4DTest.aRegraDoMundoNaConta`: o `InterioresTest.conferir`, o bloco
   de cima do alto e a célula da frente do que avança).

@@ -96,3 +96,11 @@ comando dd decoracao4d ir balanca_estacao 0 diagonal 2 0
 sincronizar 25000
 esperar 416
 foto d4d_balanca_estacao_0_g
+comando dd decoracao4d ir pingue_pongue 1 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d4d_pingue_pongue_0_g
+comando dd decoracao4d ir pingue_pongue 2 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d4d_pingue_pongue_1_g

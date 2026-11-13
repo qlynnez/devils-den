@@ -1474,31 +1474,32 @@ def _roupas(g, jeito):
     guarda-roupa aberto, atrás); os cabides e a blusa. Os cabides: o de plástico preto e o de arame."""
     B = g.B
 
-    def cabide(x, z, ang, mat="plastico_preto"):
-        # deitado no chão: a barra de baixo, os dois braços em degraus até o meio (o triângulo dos ombros) e o gancho em cima, virado (a
-        # passada de juiz de 13/11/2026: o T de antes, a barra com o cabo, lia como uma pistola no chão)
-        e = [B((x, 0, z), (x + 6, 0.4, z + 0.6), mat)]
+    def cabide(x, z, ang, mat="plastico_branco"):
+        # deitado no chão: a barra de baixo, os ombros em degraus de 1 até o meio (o triângulo de 6 por 3, a proporção do cabide de
+        # verdade) e o gancho em cima, virado; de plástico claro ou de arame (a passada de juiz de 13/11/2026: o T de antes e o triângulo
+        # achatado de 1,5, pretos, liam como pistolas no chão)
+        e = [B((x, 0, z), (x + 6, 0.4, z + 0.5), mat)]
         for k in range(3):
-            e.append(B((x + k, 0, z - 0.5 * (k + 1)), (x + k + 1, 0.4, z - 0.5 * k), mat))
-            e.append(B((x + 5 - k, 0, z - 0.5 * (k + 1)), (x + 6 - k, 0.4, z - 0.5 * k), mat))
-        e += [B((x + 2.7, 0, z - 2.6), (x + 3.3, 0.4, z - 1.5), mat), B((x + 3.3, 0, z - 2.9), (x + 4.2, 0.4, z - 2.4), mat),
-              B((x + 3.7, 0, z - 2.4), (x + 4.2, 0.4, z - 2.0), mat)]
-        return _rodar(e, _giro(ang, x + 3, z - 1))
+            e.append(B((x + k, 0, z - (k + 1)), (x + k + 1, 0.4, z - k), mat))
+            e.append(B((x + 5 - k, 0, z - (k + 1)), (x + 6 - k, 0.4, z - k), mat))
+        e += [B((x + 2.75, 0, z - 4.2), (x + 3.25, 0.4, z - 3), mat), B((x + 3.25, 0, z - 4.7), (x + 4.3, 0.4, z - 4.2), mat),
+              B((x + 3.8, 0, z - 4.2), (x + 4.3, 0.4, z - 3.7), mat)]
+        return _rodar(e, _giro(ang, x + 3, z - 2))
     if jeito == "cabides":
-        return cabide(2, 4, 22.5) + cabide(8, 7, -45, "cromado") + cabide(3, 11, 0) + cabide(9, 13, 45, "cromado")
+        return cabide(2, 6, 22.5) + cabide(8.5, 8, -45, "cromado") + cabide(2.5, 13.5, 0, "plastico_azul") + cabide(9, 15, 45, "cromado")
     if jeito in ("monte_quente", "monte_frio"):
         roupa = "d4d_roupa_quente" if jeito == "monte_quente" else "d4d_roupa_fria"
         return ([B((3, 0, 4), (11, 1.4, 11), roupa), B((4.5, 1.4, 5), (10, 2.4, 9.5), roupa, rot=_giro(22.5, 7, 7))]
-                + cabide(9, 12, -22.5) + cabide(1, 4, 45, "cromado"))
+                + cabide(9, 15, -22.5) + cabide(1, 5, 45, "cromado"))
     if jeito == "blusa":
         b = "d4d_blusa_azul"
         return _rodar([B((4, 0, 4), (12, 0.4, 12), b), B((1, 0, 4), (4, 0.4, 7), b), B((12, 0, 4), (15, 0.4, 7), b)], _giro(22.5))
     if jeito == "alto":
         r = "d4d_roupa_quente"
-        return [B((1.5, 0, 9), (14.5, 2, 16), r), B((3, 2, 11), (13, 3.5, 16), "d4d_roupa_fria"), B((5, 0, 6), (11, 0.8, 9), r)] + cabide(2, 4, 22.5)
+        return [B((1.5, 0, 9), (14.5, 2, 16), r), B((3, 2, 11), (13, 3.5, 16), "d4d_roupa_fria"), B((5, 0, 6), (11, 0.8, 9), r)] + cabide(2, 5, 22.5)
     b = "d4d_blusa_vermelha"
     return (_rodar([B((6, 0, 6), (13, 0.4, 13), b), B((3.5, 0, 6), (6, 0.4, 9), b), B((13, 0, 6), (15.5, 0.4, 9), b)], _giro(-22.5, 9.5, 9.5))
-            + cabide(1, 3, 0) + cabide(2, 13, -45, "cromado"))
+            + cabide(1, 5, 0) + cabide(2, 13, -45, "cromado"))
 
 
 def variantes_das_roupas(g):

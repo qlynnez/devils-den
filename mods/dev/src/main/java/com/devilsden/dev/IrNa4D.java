@@ -488,6 +488,11 @@ final class IrNa4D {
 				}
 			}
 		}
+		// a câmera não para dentro de um móvel (ela passa por eles no caminho, mas a foto de dentro do modelo só mostra o lado de dentro dele:
+		// o banco da igreja na rodada d3-4d_h): recua para o alvo até ficar no ar
+		while (!vista.equals("cima") && t > 1.0 && dentroDeMovel(level, a.ponto(), para, t, baseY + altura * Math.min(1, t / Math.max(1, distancia)))) {
+			t -= 0.2;
+		}
 		double camX = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : t);
 		double camZ = a.ponto()[2] + para[1] * (vista.equals("cima") ? 0 : t);
 		double camY = vista.equals("cima") ? baseY + t : baseY + altura * Math.min(1, t / Math.max(1, distancia));
@@ -524,6 +529,18 @@ final class IrNa4D {
 		// entrar no telhado da igreja)
 		net.minecraft.world.level.block.state.BlockState b = level.getBlockState(net.minecraft.core.BlockPos.containing(x, y, z));
 		return !b.isAir() && !(b.getBlock() instanceof com.devilsden.decoracao.bloco.BlocoMovel);
+	}
+
+	/** A câmera em (ponto + para·t, y) tem um móvel nos pés, no corpo ou nos olhos? */
+	private static boolean dentroDeMovel(ServerLevel level, double[] ponto, double[] para, double t, double y) {
+		double x = ponto[0] + para[0] * t;
+		double z = ponto[2] + para[1] * t;
+		for (double dy : new double[] {0, 1.0, 1.62}) {
+			if (level.getBlockState(net.minecraft.core.BlockPos.containing(x, y + dy, z)).getBlock() instanceof com.devilsden.decoracao.bloco.BlocoMovel) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** O y da câmera no piso debaixo do ponto (desce pelo ar e pelos móveis da decoração, até 3), mais 0,4. */

@@ -4,7 +4,7 @@
     "particle": "devilsden_decoracao:block/d4d_roupa_quente",
     "d4d_roupa_quente": "devilsden_decoracao:block/d4d_roupa_quente",
     "d4d_roupa_fria": "devilsden_decoracao:block/d4d_roupa_fria",
-    "plastico_preto": "devilsden_decoracao:block/plastico_preto"
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco"
   },
   "elements": [
     {
@@ -215,12 +215,12 @@
       "from": [
         2,
         0,
-        4
+        5
       ],
       "to": [
         8,
         0.4,
-        4.6
+        5.5
       ],
       "faces": {
         "north": {
@@ -230,7 +230,7 @@
             8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -239,43 +239,43 @@
             8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            4,
+            5,
             15.6,
-            4.6,
+            5.5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            4,
+            5,
             15.6,
-            4.6,
+            5.5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             2,
-            4,
+            5,
             8,
-            4.6
+            5.5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             2,
-            4,
+            5,
             8,
-            4.6
+            5.5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -292,12 +292,12 @@
       "from": [
         2,
         0,
-        3.5
+        4
       ],
       "to": [
         3,
         0.4,
-        4.0
+        5
       ],
       "faces": {
         "north": {
@@ -307,7 +307,7 @@
             3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -316,43 +316,43 @@
             3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            3.5,
+            4,
             15.6,
-            4.0,
+            5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            3.5,
+            4,
             15.6,
-            4.0,
+            5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             2,
-            3.5,
+            4,
             3,
-            4.0
+            5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             2,
-            3.5,
+            4,
             3,
-            4.0
+            5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -369,12 +369,12 @@
       "from": [
         7,
         0,
-        3.5
+        4
       ],
       "to": [
         8,
         0.4,
-        4.0
+        5
       ],
       "faces": {
         "north": {
@@ -384,7 +384,7 @@
             8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -393,43 +393,43 @@
             8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            3.5,
+            4,
             15.6,
-            4.0,
+            5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            3.5,
+            4,
             15.6,
-            4.0,
+            5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             7,
-            3.5,
+            4,
             8,
-            4.0
+            5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             7,
-            3.5,
+            4,
             8,
-            4.0
+            5
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -446,12 +446,12 @@
       "from": [
         3,
         0,
-        3.0
+        3
       ],
       "to": [
         4,
         0.4,
-        3.5
+        4
       ],
       "faces": {
         "north": {
@@ -461,7 +461,7 @@
             4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -470,43 +470,43 @@
             4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            3.0,
+            3,
             15.6,
-            3.5,
+            4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            3.0,
+            3,
             15.6,
-            3.5,
+            4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             3,
-            3.0,
+            3,
             4,
-            3.5
+            4
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             3,
-            3.0,
+            3,
             4,
-            3.5
+            4
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -523,12 +523,12 @@
       "from": [
         6,
         0,
-        3.0
+        3
       ],
       "to": [
         7,
         0.4,
-        3.5
+        4
       ],
       "faces": {
         "north": {
@@ -538,7 +538,7 @@
             7,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -547,43 +547,43 @@
             7,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            3.0,
+            3,
             15.6,
-            3.5,
+            4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            3.0,
+            3,
             15.6,
-            3.5,
+            4,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             6,
-            3.0,
+            3,
             7,
-            3.5
+            4
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             6,
-            3.0,
+            3,
             7,
-            3.5
+            4
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -600,12 +600,12 @@
       "from": [
         4,
         0,
-        2.5
+        2
       ],
       "to": [
         5,
         0.4,
-        3.0
+        3
       ],
       "faces": {
         "north": {
@@ -615,7 +615,7 @@
             5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -624,43 +624,43 @@
             5,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            2.5,
+            2,
             15.6,
-            3.0,
+            3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            2.5,
+            2,
             15.6,
-            3.0,
+            3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             4,
-            2.5,
+            2,
             5,
-            3.0
+            3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             4,
-            2.5,
+            2,
             5,
-            3.0
+            3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -677,12 +677,12 @@
       "from": [
         5,
         0,
-        2.5
+        2
       ],
       "to": [
         6,
         0.4,
-        3.0
+        3
       ],
       "faces": {
         "north": {
@@ -692,7 +692,7 @@
             6,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
@@ -701,43 +701,43 @@
             6,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            2.5,
+            2,
             15.6,
-            3.0,
+            3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            2.5,
+            2,
             15.6,
-            3.0,
+            3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
             5,
-            2.5,
+            2,
             6,
-            3.0
+            3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
             5,
-            2.5,
+            2,
             6,
-            3.0
+            3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -752,69 +752,69 @@
     },
     {
       "from": [
-        4.7,
+        4.75,
         0,
-        1.4
+        0.7999999999999998
       ],
       "to": [
-        5.3,
+        5.25,
         0.4,
-        2.5
+        2
       ],
       "faces": {
         "north": {
           "uv": [
-            4.7,
+            4.75,
             15.6,
-            5.3,
+            5.25,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
-            4.7,
+            4.75,
             15.6,
-            5.3,
+            5.25,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            1.4,
+            0.8,
             15.6,
-            2.5,
+            2,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            1.4,
+            0.8,
             15.6,
-            2.5,
+            2,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
-            4.7,
-            1.4,
-            5.3,
-            2.5
+            4.75,
+            0.8,
+            5.25,
+            2
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
-            4.7,
-            1.4,
-            5.3,
-            2.5
+            4.75,
+            0.8,
+            5.25,
+            2
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -829,69 +829,69 @@
     },
     {
       "from": [
-        5.3,
+        5.25,
         0,
-        1.1
+        0.2999999999999998
       ],
       "to": [
-        6.2,
+        6.3,
         0.4,
-        1.6
+        0.7999999999999998
       ],
       "faces": {
         "north": {
           "uv": [
-            5.3,
+            5.25,
             15.6,
-            6.2,
+            6.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
-            5.3,
+            5.25,
             15.6,
-            6.2,
+            6.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            1.1,
+            0.3,
             15.6,
-            1.6,
+            0.8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            1.1,
+            0.3,
             15.6,
-            1.6,
+            0.8,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
-            5.3,
-            1.1,
-            6.2,
-            1.6
+            5.25,
+            0.3,
+            6.3,
+            0.8
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
-            5.3,
-            1.1,
-            6.2,
-            1.6
+            5.25,
+            0.3,
+            6.3,
+            0.8
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
@@ -906,69 +906,69 @@
     },
     {
       "from": [
-        5.7,
+        5.8,
         0,
-        1.6
+        0.7999999999999998
       ],
       "to": [
-        6.2,
+        6.3,
         0.4,
-        2.0
+        1.2999999999999998
       ],
       "faces": {
         "north": {
           "uv": [
-            5.7,
+            5.8,
             15.6,
-            6.2,
+            6.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "south": {
           "uv": [
-            5.7,
+            5.8,
             15.6,
-            6.2,
+            6.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "east": {
           "uv": [
-            1.6,
+            0.8,
             15.6,
-            2.0,
+            1.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "west": {
           "uv": [
-            1.6,
+            0.8,
             15.6,
-            2.0,
+            1.3,
             16.0
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "up": {
           "uv": [
-            5.7,
-            1.6,
-            6.2,
-            2.0
+            5.8,
+            0.8,
+            6.3,
+            1.3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         },
         "down": {
           "uv": [
-            5.7,
-            1.6,
-            6.2,
-            2.0
+            5.8,
+            0.8,
+            6.3,
+            1.3
           ],
-          "texture": "#plastico_preto"
+          "texture": "#plastico_branco"
         }
       },
       "rotation": {
