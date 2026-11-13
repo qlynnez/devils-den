@@ -1603,8 +1603,15 @@ a do abrigo não se lê) e `d3-4a_f` (`teste_d3_4a_f`, das 21:51 às 21:53: o ma
 sul caiu dentro do avião) e `d3-4a_g` (`teste_d3_4a_g`, das 22:06 às 22:10: a de inox do metrô depois da prova no plano do chunk, caída
 ao pé da parede, e o reator sem o motor visto de cima; a de aro do ponto da avenida e a lixeira do mercado de novo sem foto: no save, a
 célula da do mercado tem a rocha destruída do estrago, e o mundo a recusa, certo; a do ponto caía na frente do banco, na laje do asfalto)
-e `d3-4a_h` (`teste_d3_4a_h`, das 22:27 às 22:30: a de aro do ponto depois do conserto, de lado do banco na plataforma, em dois pontos). As
-fotos `d34_*` em `run/screenshots/` da pasta de build da frente; as legendas em `legendas_4a.json` (114 fotos em 6 pranchas). O
+e `d3-4a_h` (`teste_d3_4a_h`, das 22:27 às 22:30: a de aro do ponto depois do conserto, de lado do banco na plataforma, em dois pontos);
+em 12/11/2026, as refeitas do julgamento final: `d3-4a_i` (`teste_d3_4a_i`, das 21:01 às 21:10: o console de radar com a moldura redonda
+e a mesa própria, na vitrine, na torre civil e na sala de rádio da base, e o expositor e a torre de perfumes tombados com a UV de cima no
+leque e nos cacos, na vitrine e no free shop; a tela do console saiu um arco: a face da tela, de 7 px de altura, mostrava pela UV da
+conta só a metade de cima da textura) e `d3-4a_j` (`teste_d3_4a_j`, das 21:18 às 21:25: o console com a textura inteira na face da tela,
+a tela redonda inteira, na vitrine, na torre civil e na base). Uma rodada de fotos de outra frente pode começar com o build inteiro
+rodando (a trava `cliente-modpack` só segura o começo do build: a 4R começou a dela às 21:11 de 12/11, um minuto depois de o build da 4A
+começar). As fotos `d34_*` em `run/screenshots/` da pasta de build da frente; as legendas em
+`legendas_4a.json` (116 fotos em 6 pranchas). O
 `le_regiao.py` do integrador lê o bloco do save no ponto da conta: é o jeito de saber por que o mundo recusou.
 
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas

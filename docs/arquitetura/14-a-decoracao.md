@@ -867,9 +867,10 @@ família: `Aeroporto4A`, `Base4A`, `Industria4A`, `Rua4A`, um por cômodo), pelo
   registrado nos dois geradores): `caldeirao_basculante` (5: a tampa aberta de pé atrás, basculado a 22,5 e a 45 graus com a tampa caída,
   sem a tampa, sem o volante; seco, o lado de dentro), `plataforma_de_manutencao` (6: a amarela, a cinza, sem o guarda-corpo de um lado, o
   degrau faltando, a tombada de frente, a desbotada), `console_de_radar` (4: a tela redonda APAGADA com o capuz, trincada, arrancada com os
-  fios, o de duas telas; a moldura redonda de metal claro e a mesa própria, `d34_mesa_do_radar`, com as teclas, o trackball e os botões
-  miúdos: no julgamento de 12/11/2026, a tela escura sumia no gabinete e o painel de botões de hoje, deitado na mesa, com os dois
-  mostradores brancos, dava a cara de fogão), `esteira_rolante_plana` (6: o trecho de um bloco ao longo do rumo, a ponta com o pente, sem o pente com o fosso,
+  fios, o de duas telas; a moldura redonda de metal claro, a textura inteira na face da tela, e a mesa própria, `d34_mesa_do_radar`, com
+  as teclas, o trackball e os botões miúdos: no julgamento de 12/11/2026, a tela escura sumia no gabinete, a face de 7 px mostrava pela
+  UV da conta só a metade de cima do círculo, e o painel de botões de hoje, deitado na mesa, com os dois mostradores brancos, dava a cara
+  de fogão), `esteira_rolante_plana` (6: o trecho de um bloco ao longo do rumo, a ponta com o pente, sem o pente com o fosso,
   sem o vidro de um lado com os cacos, o corrimão arrancado, a mala de bordo), `maquina_de_embalar_malas` (5: o prato, o mastro, o rolo de
   filme verde; o filme rasgado, o rolo sumido, a mala embrulhada, tombada até a célula da frente), `guarda_volumes` (12, o guardado com
   variante: o estado × 3 + a cor; fechado, metade arrombada, todas, as portinhas no chão; cinza, laranja, azul), `torre_de_perfumes` (6: a
