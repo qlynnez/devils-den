@@ -1166,7 +1166,9 @@ public final class Rua4R {
 			}
 		}
 		for (Povoado no : rodovias.povoados().nosPerto(x0 + 8, z0 + 8, 1)) {
-			if (no.tipo() != Povoados.Tipo.VILA || no.distancia(x0 + 8, z0 + 8) > no.raio() + 420) {
+			// o sinal de aviso fica a até 650 da estação, ao longo da linha (o filtro de raio + 420 deixava de fora os de aviso: a foto e o save
+			// da rodada d3-4r_f, 12/11/2026, não tinham o sinal no lugar da conta)
+			if (no.tipo() != Povoados.Tipo.VILA || no.distancia(x0 + 8, z0 + 8) > no.raio() + 1000) {
 				continue;
 			}
 			for (Sinal s : sinaisDaEstacao(rodovias, no)) {
