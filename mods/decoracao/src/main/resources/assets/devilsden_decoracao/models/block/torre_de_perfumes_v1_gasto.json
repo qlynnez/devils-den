@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/torre_de_perfumes_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_torre_gasto",
+    "d34_torre": "devilsden_decoracao:block/d34_torre_gasto",
+    "d34_perfumes_poucos": "devilsden_decoracao:block/d34_perfumes_poucos_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d34_vidro_claro": "devilsden_decoracao:block/d34_vidro_claro_gasto"
+  }
+}

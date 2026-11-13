@@ -126,7 +126,10 @@ class InterioresDaBaseTest {
 						com.merge(x + "@" + c.ambiente(), 1, Integer::sum);
 						// a complementaridade: o novo da família só nos ambientes dele
 						Set<Ambiente> onde = InterioresDaBase.ONDE.get(x);
-						assertTrue(onde == null || onde.contains(c.ambiente()), x + " fora dos ambientes dele: " + c.ambiente());
+						// a 4A (06/11/2026): os de hoje que ela põe nos ambientes dela (a latinha, a garrafa e o jornal no refeitório...)
+						Set<Ambiente> da4A = RegraDa4A.ativa() ? Base4A.ONDE.get(x) : null;
+						assertTrue(onde == null || onde.contains(c.ambiente()) || da4A != null && da4A.contains(c.ambiente()),
+								x + " fora dos ambientes dele: " + c.ambiente());
 					}
 					if (c.ambiente() == Ambiente.PAIOL && tem.contains(Mobilia.ARMARIO_DE_ARMAS)) {
 						paiois++;

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/ensacadeira_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_ensacadeira_gasto",
+    "d34_ensacadeira": "devilsden_decoracao:block/d34_ensacadeira_gasto",
+    "painel_de_botoes": "devilsden_decoracao:block/painel_de_botoes_gasto",
+    "d34_po_cinza": "devilsden_decoracao:block/d34_po_cinza_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

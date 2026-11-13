@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/lixeira_de_coleta_seletiva_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto"
+  }
+}

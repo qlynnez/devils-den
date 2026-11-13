@@ -27,8 +27,15 @@ public final class Guardados {
 	private Guardados() {
 	}
 
-	/** Um guardado no mundo: o lugar, o móvel, o rumo (para onde a frente olha) e o estado (nunca tombado: o baú estava em pé). */
-	public record Guardado(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, boolean barril) {
+	/**
+	 * Um guardado no mundo: o lugar, o móvel, o rumo (para onde a frente olha), o estado (nunca tombado: o baú estava em pé) e, desde a 4A
+	 * (06/11/2026), a VARIANTE (o guarda-volumes do terminal, fechado, na cor do terminal; -1: a do Mobiliar, pela posição).
+	 */
+	public record Guardado(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, boolean barril, int variante) {
+		/** O guardado sem a variante da 4A (o Mobiliar a dá pela posição, como antes). */
+		public Guardado(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, boolean barril) {
+			this(x, y, z, mobilia, rumo, estado, barril, -1);
+		}
 	}
 
 	/** É uma peça de guardar do desenho (o baú, o barril em pé ou deitado)? */
@@ -96,6 +103,14 @@ public final class Guardados {
 				m = Mobilia.BAU_DE_BRINQUEDOS;
 			}
 			Mobilia.Estado e = w < 0.3 + 0.5 * (1 - Math.max(0, Math.min(1, p.estado()))) ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+			// a 4A (06/11/2026; a ficha AE 17): o baú do saguão e da restituição do terminal vira o GUARDA-VOLUMES em 60% (o dado próprio: o de
+			// antes não anda), fechado (o com loot nunca abre: Aeroporto4A.corDoGuardaVolumes dá a cor do terminal)
+			if (!barril && (a == Ambiente.SAGUAO || a == Ambiente.RESTITUICAO) && RegraDa4A.ativa()
+					&& Aeroporto4A.dado(p.semente(), 0x6A17_0000L ^ chave(g[0], g[1], g[2])) < Aeroporto4A.GUARDA_VOLUMES_NO_LOOT) {
+				saida.add(new Guardado(p.x0() + g[0], p.piso() + g[1], p.z0() + g[2], Mobilia.GUARDA_VOLUMES, rumo, e, false,
+						Aeroporto4A.corDoGuardaVolumes(p)));
+				continue;
+			}
 			saida.add(new Guardado(p.x0() + g[0], p.piso() + g[1], p.z0() + g[2], m, rumo, e, barril));
 		}
 		return saida;
@@ -162,6 +177,10 @@ public final class Guardados {
 			case PADARIA, ACOUGUE, MATERIAL_DE_CONSTRUCAO -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
 			case QUARTO_DE_CRIANCA -> u < 0.5 ? Mobilia.GUARDA_ROUPA : u < 0.85 ? Mobilia.GAVETEIRO : Mobilia.CRIADO_MUDO;
 			case QUINTAL, VARANDA, LAJE_DA_CASA, QUADRA, PATIO_DA_ESCOLA, CORETO, COFRE -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
+			// a onda 4 (a 4A, 06/11/2026): os pedaços da ala de cima do terminal guardam como a ala (o armário de aço; a imigração, o arquivo); o
+			// vestiário da indústria, o armário de aço (o guardado lê o ambiente de base, e o vestiário só nasce no pós-passe: por completude)
+			case FREE_SHOP, REVISTARIA, VESTIARIO -> Mobilia.ARMARIO_DE_ACO;
+			case IMIGRACAO -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
 			// a onda 4 (a 4R, 06/11/2026): a garagem guarda como a oficina; as salas do posto, como a farmácia (por completude: a frente que as
 			// mobiliar troca as linhas dela)
 			case GARAGEM -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;

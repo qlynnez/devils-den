@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mochila_v11",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_mochila_cargueira_azul_gasto",
+    "d34_mochila_cargueira_azul": "devilsden_decoracao:block/d34_mochila_cargueira_azul_gasto",
+    "d34_isolante": "devilsden_decoracao:block/d34_isolante_gasto"
+  }
+}

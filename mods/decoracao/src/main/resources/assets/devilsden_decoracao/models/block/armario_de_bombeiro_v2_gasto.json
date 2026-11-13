@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_bombeiro_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_aco_vest_bege_gasto",
+    "d34_aco_vest_bege": "devilsden_decoracao:block/d34_aco_vest_bege_gasto",
+    "d34_vene_bege": "devilsden_decoracao:block/d34_vene_bege_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -1,0 +1,675 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_pedra_de_cimento",
+    "d34_pedra_de_cimento": "devilsden_decoracao:block/d34_pedra_de_cimento"
+  },
+  "elements": [
+    {
+      "from": [
+        1.4,
+        0,
+        2.4
+      ],
+      "to": [
+        7.6,
+        3,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.4,
+            13,
+            7.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            1.4,
+            13,
+            7.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            13,
+            6.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            13,
+            6.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            1.4,
+            2.4,
+            7.6,
+            6.6
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            1.4,
+            2.4,
+            7.6,
+            6.6
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        2.8
+      ],
+      "to": [
+        8,
+        2.4,
+        6.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13.6,
+            8,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            1,
+            13.6,
+            8,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            2.8,
+            13.6,
+            6.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            2.8,
+            13.6,
+            6.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            1,
+            2.8,
+            8,
+            6.2
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            1,
+            2.8,
+            8,
+            6.2
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      }
+    },
+    {
+      "from": [
+        1.8,
+        0,
+        2
+      ],
+      "to": [
+        7.2,
+        2.4,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.8,
+            13.6,
+            7.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            1.8,
+            13.6,
+            7.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            2,
+            13.6,
+            7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            2,
+            13.6,
+            7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            1.8,
+            2,
+            7.2,
+            7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            1.8,
+            2,
+            7.2,
+            7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      }
+    },
+    {
+      "from": [
+        8.9,
+        0,
+        3.4
+      ],
+      "to": [
+        14.6,
+        2.6,
+        7.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.9,
+            13.4,
+            14.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            8.9,
+            13.4,
+            14.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            3.4,
+            13.4,
+            7.1,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            13.4,
+            7.1,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            8.9,
+            3.4,
+            14.6,
+            7.1
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            8.9,
+            3.4,
+            14.6,
+            7.1
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.75,
+          0,
+          5.25
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        8.5,
+        0,
+        3.8
+      ],
+      "to": [
+        15.0,
+        2.0,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            14.0,
+            6.7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            14.0,
+            6.7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            3.8,
+            15.0,
+            6.7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            3.8,
+            15.0,
+            6.7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.75,
+          0,
+          5.25
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        9.3,
+        0,
+        3
+      ],
+      "to": [
+        14.2,
+        2.0,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.3,
+            14.0,
+            14.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            9.3,
+            14.0,
+            14.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.0,
+            7.5,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.0,
+            7.5,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            9.3,
+            3,
+            14.2,
+            7.5
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            9.3,
+            3,
+            14.2,
+            7.5
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.75,
+          0,
+          5.25
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        4.4,
+        0,
+        9.9
+      ],
+      "to": [
+        10.6,
+        3,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4,
+            13,
+            10.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            4.4,
+            13,
+            10.6,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            9.9,
+            13,
+            14.1,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            9.9,
+            13,
+            14.1,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            4.4,
+            9.9,
+            10.6,
+            14.1
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            4.4,
+            9.9,
+            10.6,
+            14.1
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        10.3
+      ],
+      "to": [
+        11,
+        2.4,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13.6,
+            11,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            4,
+            13.6,
+            11,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            10.3,
+            13.6,
+            13.7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            10.3,
+            13.6,
+            13.7,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            4,
+            10.3,
+            11,
+            13.7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            4,
+            10.3,
+            11,
+            13.7
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        4.8,
+        0,
+        9.5
+      ],
+      "to": [
+        10.2,
+        2.4,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.8,
+            13.6,
+            10.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "south": {
+          "uv": [
+            4.8,
+            13.6,
+            10.2,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            13.6,
+            14.5,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            13.6,
+            14.5,
+            16.0
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "up": {
+          "uv": [
+            4.8,
+            9.5,
+            10.2,
+            14.5
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        },
+        "down": {
+          "uv": [
+            4.8,
+            9.5,
+            10.2,
+            14.5
+          ],
+          "texture": "#d34_pedra_de_cimento"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/maquina_de_embalar_malas_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_maquina_azul_gasto",
+    "d34_maquina_azul": "devilsden_decoracao:block/d34_maquina_azul_gasto",
+    "d34_prato": "devilsden_decoracao:block/d34_prato_gasto",
+    "painel_de_botoes": "devilsden_decoracao:block/painel_de_botoes_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

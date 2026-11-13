@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/banco_de_vestiario_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d34_banco_cinza": "devilsden_decoracao:block/d34_banco_cinza_gasto"
+  }
+}

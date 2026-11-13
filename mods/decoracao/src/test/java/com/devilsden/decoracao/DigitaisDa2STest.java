@@ -31,6 +31,20 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * não são setor nem têm a cena da 2S, todo móvel de antes continua no lugar (o que é novo é da 2S); nas bases, só o alojamento e o paiol.
  */
 class DigitaisDa2STest {
+
+	/**
+	 * As provas desta classe são as da frente dela, na regra de antes da 4A (06/11/2026: a 4A muda o terminal, as bases e a indústria; a prova
+	 * dela é o Frente4ATest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	/** As digitais de antes da 2S, por tipo (o main f2bf2cf2). */
 	static final Map<Tipo, Long> DE_ANTES = Map.ofEntries(Map.entry(Tipo.CASA, 0xC00B563EB07A046BL), Map.entry(Tipo.SOBRADO, 0x33A8963F275B2700L),
 			Map.entry(Tipo.PRACA, 0xB7080FA5C8088368L), Map.entry(Tipo.TORRE, 0x2CB3D70F696D7FFAL), Map.entry(Tipo.EDIFICIO, 0x5123AB879C7ECA6FL),

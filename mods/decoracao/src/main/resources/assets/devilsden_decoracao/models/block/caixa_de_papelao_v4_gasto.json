@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/caixa_de_papelao_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_filme_verde_gasto",
+    "d34_filme_verde": "devilsden_decoracao:block/d34_filme_verde_gasto"
+  }
+}

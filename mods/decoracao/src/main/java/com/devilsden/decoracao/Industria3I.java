@@ -92,6 +92,16 @@ public final class Industria3I {
 	 */
 	static List<Interiores.Movel> posPasse(DeQue de, long semente, double estado, Volume v, List<Comodo> comodos, Ambiente[] amb,
 			List<Interiores.Movel> antes, boolean turno) {
+		return posPasse(de, semente, estado, v, comodos, amb, antes, turno, null);
+	}
+
+	/**
+	 * O mesmo, com os ganchos da 4A (06/11/2026; 'ctx' é o contexto dela, ou null): os novos dela em cada cômodo depois dos da 3I e antes do
+	 * turno (Industria4A.noGalpao e noComodo, com o sorteio dela: o desta não anda), e os do pé dos silos antes dos do turno (o retoque no
+	 * mundo lê a conta sem o turno e a com ele alinhadas).
+	 */
+	static List<Interiores.Movel> posPasse(DeQue de, long semente, double estado, Volume v, List<Comodo> comodos, Ambiente[] amb,
+			List<Interiores.Movel> antes, boolean turno, Industria4A.Contexto ctx) {
 		List<Interiores.Movel> saida = new ArrayList<>(antes);
 		Map<Long, Integer> porCelula = new HashMap<>();
 		for (int i = 0; i < antes.size(); i++) {
@@ -108,6 +118,9 @@ public final class Industria3I {
 			if (a == Ambiente.REFEITORIO || a == Ambiente.ESCRITORIO_DA_INDUSTRIA) {
 				if (de == DeQue.ENTRADA && c.y == 1) {
 					relogioNoChao(c, k, comodos, amb, semente, v, porCelula, saida);
+				}
+				if (ctx != null) {
+					saida.addAll(Industria4A.noComodo(de, semente, v, c, k, ctx.ambientes()[k], saida));
 				}
 				continue;
 			}
@@ -159,6 +172,10 @@ public final class Industria3I {
 					domino(arr, novo);
 				}
 			}
+			// a 4A: os dela no galpão, depois dos daqui e antes do turno, com o sorteio dela
+			if (ctx != null) {
+				Industria4A.noGalpao(arr, novo, de, ctx, v, semente, k);
+			}
 			boolean[] novoDoTurno = new boolean[c.reservada.length];
 			if (turnoAqui && de != DeQue.ARMAZEM) {
 				turno(arr, novoDoTurno, de, new SplittableRandom(Povoados.mistura(semente ^ SAL ^ 0x7E2A1L ^ (long) k << 20)));
@@ -176,6 +193,18 @@ public final class Industria3I {
 					saida.add(m);
 				} else if (indice[i] >= 0 && !m.equals(antes.get(indice[i]))) {
 					saida.set(indice[i], m);
+				}
+			}
+		}
+		// a 4A: o pé dos silos (ao ar, fora dos cômodos), antes dos do turno
+		if (ctx != null) {
+			Set<Long> ocupadas = new java.util.HashSet<>();
+			for (Interiores.Movel m : saida) {
+				ocupadas.add(chave(m.x(), m.y(), m.z()));
+			}
+			for (Interiores.Movel m : ctx.aoAr()) {
+				if (ocupadas.add(chave(m.x(), m.y(), m.z()))) {
+					saida.add(m);
 				}
 			}
 		}
@@ -719,6 +748,20 @@ public final class Industria3I {
 	 * EPI e a seta; ao lado do quadro elétrico: o raio), cada um com a parede de verdade atrás no bloco de cima, sem móvel alto embaixo.
 	 */
 	static List<NaParede> daParede(DeQue de, long semente, double estado, Volume v, List<Comodo> comodos, Ambiente[] amb, List<Interiores.Movel> moveis) {
+		List<NaParede> saida = new ArrayList<>(daParedeDa3I(de, semente, estado, v, comodos, amb, moveis));
+		// a 4A (06/11/2026): o extintor e o relógio de parede (o corte da 1F), no fim, fora das paredes daqui; na regra de antes, nenhum
+		if (RegraDa4A.ativa()) {
+			Set<Long> usadas = new java.util.HashSet<>();
+			for (NaParede w : saida) {
+				usadas.add(chave(w.x(), w.y(), w.z()));
+			}
+			saida.addAll(Industria4A.naParede(de, semente, estado, v, comodos, amb, moveis, usadas));
+		}
+		return saida;
+	}
+
+	private static List<NaParede> daParedeDa3I(DeQue de, long semente, double estado, Volume v, List<Comodo> comodos, Ambiente[] amb,
+			List<Interiores.Movel> moveis) {
 		List<NaParede> saida = new ArrayList<>();
 		Map<Long, Mobilia> embaixo = new HashMap<>();
 		for (Interiores.Movel m : moveis) {
