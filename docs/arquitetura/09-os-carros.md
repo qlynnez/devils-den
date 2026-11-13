@@ -2045,6 +2045,38 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   saíram (virados, enterrados, de barranco ou baixos demais). Nenhum batido num poste que não nasce; as reservas da
   cancela entram nas da rodovia (mais de 400).
 
+
+### A autoauditoria final da decoração parte 3 (13/11/2026): os consertos do Carros
+
+Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e a prova no `AutoauditoriaCarrosTest`:
+- **O carro-forte arrombado só no pedaço de pé (B.2).** O `CarrosFortes.daRodovia` passa as cenas do plano (`doPlano`) pelo pedaço de pé da
+  rodovia (`dePe`: a `Rodovias.faixaConstruida` pelo chunk do meio do carro-forte, a mesma conta do `Frota.perto`, do `Resgates.perto` e do
+  `Busca4C2`). Antes, a cena nascia no pedaço da rodovia que entra na metrópole e não é construído (no lote, na calçada da beira) em 5 das
+  37 cenas dos mundos 33, 88, 121 e 132 (13,5%; a medida da 2ª parte da 4C). A prova, nos mundos 33 e 88: 19 cenas no plano, saem as 3 de
+  fora, e as 16 de pé são os mesmos objetos.
+- **A carroça descansando com a pega no chão (B.3).** A junta da caixa vai a `Calcada3C.JUNTA_DESCANSANDO` (-18,14°: a conta do .bbmodel no
+  espaço do jogo acha -18,148, com as duas rodas no chão); antes, de -13 a -16°, a pega ficava de 0,9 a 2,2 px no ar. O dado de antes segue
+  tirado (a cor, a madeira e a carga do molde não andam). Nas 221 descansando de 400 moldes, a pega a até 0,004 px do chão.
+- **O sem rodas sem o para-choque no chão (B.4).** O `Amassado.frenteSemChao`, no sem rodas de rodas para baixo dos tipos de
+  `PARA_CHOQUE_QUE_BAIXA` (o hatch, o sedã, a picape, a van, a picape dupla, a viatura e a ambulância), troca a leve (e a "b") pela nada e as
+  quinas pela parede, na frente e na traseira: a leve baixava o para-choque 2 px e as quinas 1,5 px abaixo do fundo do sem rodas, onde o
+  carro assenta (o desenho na conta do `LixaoDaVila4C2Test.maisBaixoDesenhado`; o pedido falava do hatch, do sedã e da picape, e da
+  frente: a medida achou os 7 tipos e as duas pontas). Depois, nenhum desenho abaixo do fundo; a prova do limite: 56 combinações trocadas
+  (o tipo, a ponta e a forma), 50.728 iguais (os outros tipos, as rodas, os aros, o virado, as outras formas e zonas).
+- **A célula do meio em cima da fita de pregos (B.6).** No `construir`, quando a célula do meio do carro está na `FITA_DE_PREGOS` da 4R, o
+  bloco do meio sobe para a célula de cima da coluna do meio (`Estacionar.acimaDaFita`; o carro baixo, sem célula de cima, a do ar com a
+  altura 1, o jeito da peça baixa da 2C), e a fita fica inteira debaixo dele; antes, o bloco do meio apagava a célula da fita (os 18 carros
+  da fila com o meio numa célula dela, o `ViaEFita4C2Test`; o defeito era de antes da 4C: o laço central põe o bloco do meio sempre).
+- **O texto do `/dd veiculos2c ir mala_rigida` (B.7)** diz a mala como o mundo a põe, depois da troca da 2ª parte da 4C (`MalasDa4C2.trocar`:
+  a rachada, a estourada, o estojo de violão).
+- **O terceiro trilho (B.5)** sobe o nível do bloco nas caixas do `AutoDeLinhaDoMetro.caixasDoTerceiro` ([[11-o-metro]]).
+- **A memória dos testes (B.8).** O Carros guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das
+  frentes, os planos dos aviões, das quedas e das pistas de terra), que seguram as plantas e os volumes do mundo da classe de teste que os
+  encheu; o `DevilsDenCarros.esquecerOMundo` solta a maioria, e muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas
+  de terra (`Avioes`, `Quedas`, `NasPistasDeTerra`) ninguém soltava. A `EsquecerDepoisDaClasse` (uma extensão do JUnit registrada sozinha:
+  o `junit-platform.properties` e o `META-INF/services` dos testes) solta tudo depois de cada classe. A memória do executor (6.144 MB) e o
+  `forkEvery` de 40 ficam como estavam ([[05-ferramentas-de-teste]], "A memória dos testes").
+
 ## Onde quebra, e como se percebe
 
 - **Um carro na ilha da rotatória, no meio-fio, na calçada de fora ou com uma roda no ar no anel:** a regra das zonas da

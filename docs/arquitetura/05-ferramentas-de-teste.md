@@ -806,6 +806,68 @@ classes depois dele ficaram sem XML; com 2 GB, as 24 classes passam (72 casos, 1
 rodam no mesmo executor; o `Mobiliar` guarda até 1.500 prédios mobiliados, estáticos) fica para investigar, como no Carros.
 **O que ele não vê** (ER §5): a luz, a textura e o modelo; o que o chunk recusa no mundo; o save reaberto. A palavra final é a foto.
 
+### A autoauditoria final da decoração parte 3 (13/11/2026): o medidor cheio, as fotos de antes e de depois e a memória dos testes
+**As fontes novas do medidor** (a lista §6: "o VariedadeTest cheio com as fontes novas"). A `decoracao3_dentro` cobre a parte 3 inteira (os
+blocos do `BUFFET` ao fim do enum) em todo prédio que o mundo mobília (as plantas do `Rodovias.plantasPerto`), com o que o `Mobiliar` põe
+junto (os guardados, a calçada da 3D e da 4A, o térreo da 4D, as manchas das baias da 2A, o macaco debaixo das asas da 4A): o cômodo (o
+denominador dos tetos: todo cômodo de 6 células ou mais com o ambiente, com ou sem móvel), o item por cômodo, o fora da lista (o
+`Interiores.ONDE_DA_PARTE_3`), as duas peças que dizem a mesma coisa no mesmo cômodo (os grupos do `MESMA_COISA` e o forro caído no cômodo
+da cena do teto caído), o arranjo inteiro repetido, as cenas, o bota-fora da calçada da 3I e a garagem da 4R. E seis fontes novas, no
+molde das de antes: a `decoracao3_base` (a base por dentro por base: o ambiente, o item, o fora, a partida e o paiol), a `decoracao3_metro`
+(o lixo e o abrigo da 3I, a lixeira da 4A, o abrigo de mangueira da 4S, o ambulante da 4D), a `decoracao3_rua` (a rua da 3I chunk a chunk, os
+miúdos da 4D e o bota-fora grande por lote vazio), a `decoracao3_industria` (a indústria por dentro por obra, o turno e o dominó), a
+`ruinas3` (a 2R, a 3R, a 3O, a 4R e a 2B pelos contratos das Ruínas: a sirene, a banca, a tampa, a fita zebrada, a interdição, a
+barricada, o ponto de táxi, a fita de pregos, a obra parada, os sinais de mastro, a cruz, a defensa amassada, a porteira, os marcos da base,
+do distrito e da mina, o bloqueio rompido, a queda do helicóptero) e a `veiculos3_ondas` (cada tipo novo do Carros com a ficha idêntica e as
+cenas: o resgate, o carro-forte, a carroça, as bicicletas, o carro na fita, a rede do caminhoneiro, o articulado, o auto de linha). O
+`PorChunk` guarda a conta grande (a cidade, a rodovia) indexada por chunk. O `Relatorio.parte3` confere os tetos (até 60% dos cômodos do
+ambiente; até 80% o que define o cômodo, a lista `DEFINEM`; com a folga da amostra de 2 desvios, nos ambientes com 20 cômodos ou mais), o λ
+de cada cena (até 0,5 por caminhada; o bota-fora da 3I e o da 4D juntos), a complementaridade (o fora e a mesma coisa: 0) e as repetições (o
+mesmo arranjo de cômodo, o mesmo veículo novo e a mesma cena rara com o mesmo jeito: 0); o `textoDaParte3` imprime as frações. A pequena do
+build confere a complementaridade de limite 0.
+
+**O censo da parte 3** (o `CensoDaParte3`, na amostra cheia). A fonte conta o que fica a até 64 blocos do caminho, e a base, o distrito
+industrial e o metrô são raros e grandes: nas 60 caminhadas, nenhuma base e nenhuma obra da indústria tinham o meio a até 64 do caminho (a
+`decoracao3_base` e a `decoracao3_industria` saíram vazias, e o λ das cenas delas, 0). O censo conta o mundo inteiro dos dois sais, uma vez
+por lugar, pelas mesmas contas do mundo: cada base cômodo a cômodo (o `InterioresDaBase.daBase`: os móveis saem na ordem dos cômodos, e o
+`ComodoDaBase.moveis` diz quantos), cada obra da indústria (a entrada e cada lote, pela `DeQue`: a obra não publica os ambientes) e cada
+metrô (o abrigo da 3I). Cada obra da indústria entra cômodo a cômodo pelo `InterioresDaIndustria.porDentro` (as contas do `noMundo` e do
+`daParedeNoMundo` no quadro local, com os cômodos e o ambiente de cada um; o lugar é a obra e o cômodo, "SILOS.GALPAO": a 1ª conta, por
+obra, dava a esteira em 81% dos armazéns porque o armazém tem vários galpões e cada um sorteia o dele). O `Relatorio.censoDaParte3` confere
+os mesmos tetos (a mesma folga e o mesmo mínimo de 20) e a complementaridade da base; o item que a ficha mede pela peça vai no `POR_PECA`
+(o baú no pé da cama: 74% dos alojamentos, 29% dos beliches; a ficha MI 5 pede 30 a 50% deles); o `textoDoCenso` imprime as frações e as
+cenas por lugar. O censo de 13/11/2026: 35 bases, 82 distritos e 90 metrôs nos dois mundos; ~25 s por mundo.
+
+**A medida cheia de 13/11/2026** (os dois mundos, as 60 caminhadas e o censo; ~8 min). A 1ª, com as fontes novas e sem nenhum conserto:
+77 checagens de antes, 3 furando (o caminhão de lixo por caminhada, os caminhões longe da caçamba e a cadeira de diretor na sala de provas);
+com a parte 3, 12 itens acima de 60% e 3 complementaridades (o guarda-sol na quadra, o lixo acumulado no térreo aberto, o forro no teto
+caído). Com a lista do que define o cômodo e a chance de cada um no código, passavam do teto de verdade a maca do consultório, a mesa
+cirúrgica, a régua da UTI, a maca da sala de curativo e as estantes do coreto; e, pelo código (poucos cômodos na amostra), as bancadas do
+laboratório e a mesa do interrogatório (em todos), o tanque da área de serviço (0,85) e, no censo, os bancos do vestiário (em todos).
+Depois dos consertos ([[14-a-decoracao]], "A autoauditoria final"): 123 checagens, todas passam (o número muda com os tetos que entram na lista: só o item acima de 60% vira checagem). O que não muda o mundo e
+mudou o medidor: o denominador dos tetos (o cômodo de 6 células ou mais com o ambiente, com ou sem móvel: a 1ª conta só via os com móvel,
+e o item que mobília sozinho o cômodo saía em todos), o que define o cômodo (`DEFINEM`, até 80%), a folga da amostra (o teto mais 2
+desvios da binomial) e as duas catracas do caminhão de lixo no medido (0,567 por caminhada e 0,500 longe da caçamba: a bissecção, cada
+frente na regra de antes, achou 1 caminhão a mais longe da caçamba pela 2R e 1 pela 3R; o `Relatorio.CAMINHOES_POR_CAMINHADA`). O
+bota-fora (o item B.11): o da calçada da 3I em 0,28 por caminhada e o grande do lote vazio da 4D em 0,42; juntos, a mesma cena, 0,70, acima
+do teto de 0,5: o do lote foi de 0,01 a 0,004 por lote (o mesmo dado; na medida final, 0,10 do lote e 0,28 da calçada, 0,38 por caminhada;
+em 1.518 lotes vazios, 134 peças antes e 80 hoje, cada uma de antes: o `AutoauditoriaDecoracaoTest`).
+
+**As rodadas** (cada uma num mundo novo, a semente 20261003, com a visão noturna): `d3-aa-antes` (`teste_d3_aa_antes`: a vitrine da 3R, a
+banca aberta, a máquina de bilhetes e o portão de serviço da 2R, a carroça descansando, o carro na fita, o terceiro trilho e a correia, no
+main de antes dos consertos; as três buscas do carro sem rodas pela forma, `dd ir_carro TIPO+sem_rodas+frente.N`, não acharam perto),
+`d3-aa-antes_b` (`teste_d3_aa_antes_b`: a vitrine de perto, pelo `tp @s ^ ^-1 ^5` a partir do "ver", a banca pelos lados e o carro sem rodas
+sem o tipo, `dd ir_carro sem_rodas+frente.N`: o sedã da leve, o hatch da quina e a picape da leve "b" achados; a quina direita não) e
+`d3-aa-depois` (`teste_d3_aa_depois`: as mesmas câmeras; os três carros sem rodas pelo lugar, `dd ir X Z 1 YAW 12`, porque a forma deles mudou
+e a busca pela forma não os acha mais).
+
+**A memória dos testes.** O executor dos testes do Carros precisou de 6.144 MB e do `forkEvery` de 40 (a 2ª parte da 4C). A causa: o Carros
+guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das frentes, os planos dos aviões, das quedas
+e das pistas de terra), que seguram as plantas e os volumes do mundo da classe que os encheu; o `DevilsDenCarros.esquecerOMundo` solta a
+maioria, muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas de terra ninguém soltava. A `EsquecerDepoisDaClasse`
+(dos testes do Carros, registrada sozinha pelo `junit-platform.properties`) solta tudo depois de cada classe. A memória e o `forkEvery` ficam
+como estavam ([[09-os-carros]], "A autoauditoria final").
+
 ### Os comandos das estradas (desde o M3a)
 Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar sem gerar terreno.
 - `/dd povoados RAIO PASSO NOME`: o mapa dos povoados e das rodovias num quadrado de lado 2×RAIO,
@@ -1775,6 +1837,11 @@ outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira 
 - **Mapa com "ar" no bloco do topo**: é sinal de altura lida errada. O caso real está na lição
   getheight-do-chunk-ja-e-o-topo.
 - **Rodada que não fecha**: há um limite de 20 minutos, e depois o jogo fecha sozinho.
+- **Um quadrado lilás, chapado e de frente para a câmera** (duas fotos do velário da 4D; a autoauditoria final, 13/11/2026, o item B.10): é
+  a cinza do ar, a partícula `WHITE_ASH` do jogo que a Atmosfera põe nos biomas da tag `cinzas_no_ar` (o `BiomasAtmosfera`, a densidade
+  0,006), passando perto da câmera; não é textura nem modelo. A prova: a cor da foto, 184, 175, 192 (uma só, sem desenho), é a da partícula
+  (o `javap` do `WhiteAshParticle` do jogo: 0,7294, 0,6941 e 0,7608, ou 186, 177 e 194). Nada a consertar; a foto que precisa sem ela se
+  refaz (a partícula passa).
 - **O roteiro da variedade para logo depois do mundo** (desde o M4A2h-e): o log diz "a chave queda_em_toda_metropole RECUSADA": o mundo
   já existia sem a chave (ela só liga no mundo novo, antes de qualquer chunk). Apague o mundo ou troque o nome no passo `mundo`. Se o
   log disser "não chegou ao mundo", o `ServerWorldEvents.LOAD` do mod dev não rodou (o `ChaveDoRoteiro` não está registrado no
