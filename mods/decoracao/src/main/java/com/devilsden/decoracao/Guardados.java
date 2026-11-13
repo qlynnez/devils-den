@@ -181,6 +181,10 @@ public final class Guardados {
 			// vestiário da indústria, o armário de aço (o guardado lê o ambiente de base, e o vestiário só nasce no pós-passe: por completude)
 			case FREE_SHOP, REVISTARIA, VESTIARIO -> Mobilia.ARMARIO_DE_ACO;
 			case IMIGRACAO -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
+			// a onda 4 (a 4R, 06/11/2026): a garagem guarda como a oficina; as salas do posto, como a farmácia (por completude: a frente que as
+			// mobiliar troca as linhas dela)
+			case GARAGEM -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			case ESPERA_DO_POSTO, SALA_DE_VACINA, SALA_DE_CURATIVO, ODONTOLOGIA, FARMACIA_BASICA -> Mobilia.ARMARIO_DE_REMEDIOS;
 			// a onda 4 (a 4S, 12/11/2026): os setores e os cômodos novos guardam como os de hoje do prédio deles (por completude: o guardado lê o
 			// ambiente de base, e eles só nascem no pós-passe; o baú do hospital, da delegacia e do presídio continua o mesmo)
 			case RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO -> u < 0.3 ? Mobilia.CARRINHO_DE_EMERGENCIA : Mobilia.ARMARIO_DE_REMEDIOS;

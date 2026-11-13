@@ -1,0 +1,22 @@
+# A FRENTE 4R, o sinal de mastro depois do conserto da construção (12/11/2026: o de aviso, a 450 a 650 da estação, ficava fora do
+# filtro de raio + 420 e não nascia) e mais uma tentativa do enfeite no fio. O mundo NOVO teste_d3_4r_g (a mesma semente).
+mundo teste_d3_4r_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir sinal_de_mastro 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_sinal_de_mastro
+comando dd decoracao4r ir sinal_de_mastro 1 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_sinal_de_mastro_2
+comando dd decoracao4r ir pipa_no_fio 1 lado 5 0
+sincronizar 6000
+esperar 500
+foto d4r_pipa_no_fio

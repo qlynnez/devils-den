@@ -1,0 +1,154 @@
+{
+ "variants": {
+  "cor=0,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_0"
+  },
+  "cor=0,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_0",
+   "y": 90
+  },
+  "cor=0,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_0",
+   "y": 180
+  },
+  "cor=0,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_0",
+   "y": 270
+  },
+  "cor=0,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_0"
+  },
+  "cor=0,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_0",
+   "y": 90
+  },
+  "cor=0,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_0",
+   "y": 180
+  },
+  "cor=0,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_0",
+   "y": 270
+  },
+  "cor=0,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_0"
+  },
+  "cor=0,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_0",
+   "y": 90
+  },
+  "cor=0,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_0",
+   "y": 180
+  },
+  "cor=0,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_0",
+   "y": 270
+  },
+  "cor=0,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_0"
+  },
+  "cor=0,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_0",
+   "y": 90
+  },
+  "cor=0,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_0",
+   "y": 180
+  },
+  "cor=0,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_0",
+   "y": 270
+  },
+  "cor=0,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_0"
+  },
+  "cor=0,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_0",
+   "y": 90
+  },
+  "cor=0,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_0",
+   "y": 180
+  },
+  "cor=0,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_0",
+   "y": 270
+  },
+  "cor=1,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_1"
+  },
+  "cor=1,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_1",
+   "y": 90
+  },
+  "cor=1,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_1",
+   "y": 180
+  },
+  "cor=1,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_0_1",
+   "y": 270
+  },
+  "cor=1,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_1"
+  },
+  "cor=1,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_1",
+   "y": 90
+  },
+  "cor=1,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_1",
+   "y": 180
+  },
+  "cor=1,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_1_1",
+   "y": 270
+  },
+  "cor=1,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_1"
+  },
+  "cor=1,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_1",
+   "y": 90
+  },
+  "cor=1,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_1",
+   "y": 180
+  },
+  "cor=1,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_2_1",
+   "y": 270
+  },
+  "cor=1,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_1"
+  },
+  "cor=1,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_1",
+   "y": 90
+  },
+  "cor=1,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_1",
+   "y": 180
+  },
+  "cor=1,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_3_1",
+   "y": 270
+  },
+  "cor=1,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_1"
+  },
+  "cor=1,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_1",
+   "y": 90
+  },
+  "cor=1,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_1",
+   "y": 180
+  },
+  "cor=1,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/cadeira_de_campanha_4_1",
+   "y": 270
+  }
+ }
+}

@@ -1,6 +1,6 @@
 ---
 title: A mineradora — a pedreira de brita parada na franja das metrópoles, com o minério de ferro empobrecido do dono (a frente 1M da decoração parte 3)
-atualizado: 06/11/2026
+atualizado: 10/11/2026
 cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia, PedraDaMina, PoDePedra, RegraDoArranjo —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora; desde 25/10/2026, o ARRANJO que varia de uma mina para outra (o pedido do dono) com a digital da mina, e a busca do /dd mineradora ir a 32.000 (o roteiro d3-conserto)
 ---
 
@@ -170,6 +170,17 @@ perfuratriz_deitada|perfuratriz_torta|pipa ...` ([[05-ferramentas-de-teste]]).
 | o caminho e as correias | da boca da rampa se chega andando ao fundo em 38 de 38 cavas; 152 linhas de correia sem emenda (±1 px), nenhum bloco enterrado; 102 lugares de caminhão no chão plano e livre (o mundo 11) | — |
 | o arranjo (25/10/2026) | nas 76 minas: espelhadas 33, trocadas 46, giradas 42; 15 dos 16 arranjos; o caminho a pé da boca ao fundo em 38 de 38 cavas, as 1.422 câmeras no ar, os caminhões no chão plano e livre, as correias sem emenda, com o arranjo | cada um em 30 a 70% das minas; 12 arranjos ou mais |
 | as câmeras do roteiro | as 1.422 (cada câmera do `d3-mineradora` em todo marco do nome dela, nas 76 minas) no ar; com os marcos do commit `74ddf50b`, 169 de 1.312 ficavam dentro da rocha ou do chão (entre elas, as do minério nas faces e as do desmonte) | nenhuma enterrada |
+
+## A caçamba solta e a malha de furos (a decoração parte 3, a frente 4R, 10/11/2026)
+A CAÇAMBA DE ESCAVADEIRA SOLTA (2 × 2, os 4 pedaços do bloco `cacamba_de_escavadeira`) no fundo da oficina da mina (o
+`DesenhosDaMineradora.cacambaNaOficina`, antes do telhado; 70% das oficinas): de boca para cima 50%, para baixo 35%, de lado 15%; com os 5
+dentes, com alguns, sem nenhum; e os DENTES SOLTOS junto do portão, por dentro (50%: no monte, na caixa, espalhados). Só as minas grandes
+têm a oficina (a ficha pedia 70% das minas: o relatório). A MALHA DE FUROS (o Carros, `Malha4R`, um DEPOIS das Ruínas, porque se alinha à
+perfuratriz da 4C): PELA METADE em 32% das perfuratrizes EM PÉ (no quadro dela: a fileira da torre feita só de um lado, as duas da frente
+inteiras, a 3 em 3; os seis furos desenhados no modelo da 4C ficam no meio) e COMPLETA (de 3 a 5 fileiras por 6 a 10 colunas, nos eixos do
+mundo) em 12% das minas sem a perfuratriz em pé, a 7 ou mais de toda máquina e caminhão; cada furo na bancada da cava, no mesmo degrau, só no
+ar com o chão firme embaixo (o furo com o montinho de pó 60%, com a tampinha 20%, o levado 20%). Medido (10/11/2026): a caçamba em 135 das
+200 oficinas do Mina4RTest (68%), os dentes em 113; a malha em 22 das 105 minas do Malha4RTest (21%: pela metade 16, completa 6; 440 furos).
 
 ## Onde quebra, e como se percebe
 - **A mina rara demais ou comum demais:** a `CHANCE` ou as folgas (a maioria dos candidatos cai no acesso e no Voronoi: os "motivos" do

@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "facing=north,forma=0,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_1"
+  },
+  "facing=east,forma=0,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_1",
+   "y": 90
+  },
+  "facing=south,forma=0,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_1",
+   "y": 180
+  },
+  "facing=west,forma=0,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_1",
+   "y": 270
+  },
+  "facing=north,forma=0,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_2"
+  },
+  "facing=east,forma=0,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_2",
+   "y": 90
+  },
+  "facing=south,forma=0,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_2",
+   "y": 180
+  },
+  "facing=west,forma=0,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_2",
+   "y": 270
+  },
+  "facing=north,forma=0,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_3"
+  },
+  "facing=east,forma=0,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_3",
+   "y": 90
+  },
+  "facing=south,forma=0,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_3",
+   "y": 180
+  },
+  "facing=west,forma=0,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_0_3",
+   "y": 270
+  },
+  "facing=north,forma=1,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_1"
+  },
+  "facing=east,forma=1,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_1",
+   "y": 90
+  },
+  "facing=south,forma=1,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_1",
+   "y": 180
+  },
+  "facing=west,forma=1,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_1",
+   "y": 270
+  },
+  "facing=north,forma=1,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_2"
+  },
+  "facing=east,forma=1,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_2",
+   "y": 90
+  },
+  "facing=south,forma=1,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_2",
+   "y": 180
+  },
+  "facing=west,forma=1,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_2",
+   "y": 270
+  },
+  "facing=north,forma=1,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_3"
+  },
+  "facing=east,forma=1,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_3",
+   "y": 90
+  },
+  "facing=south,forma=1,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_3",
+   "y": 180
+  },
+  "facing=west,forma=1,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_1_3",
+   "y": 270
+  },
+  "facing=north,forma=2,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_1"
+  },
+  "facing=east,forma=2,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_1",
+   "y": 90
+  },
+  "facing=south,forma=2,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_1",
+   "y": 180
+  },
+  "facing=west,forma=2,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_1",
+   "y": 270
+  },
+  "facing=north,forma=2,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_2"
+  },
+  "facing=east,forma=2,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_2",
+   "y": 90
+  },
+  "facing=south,forma=2,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_2",
+   "y": 180
+  },
+  "facing=west,forma=2,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_2",
+   "y": 270
+  },
+  "facing=north,forma=2,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_3"
+  },
+  "facing=east,forma=2,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_3",
+   "y": 90
+  },
+  "facing=south,forma=2,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_3",
+   "y": 180
+  },
+  "facing=west,forma=2,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_2_3",
+   "y": 270
+  },
+  "facing=north,forma=3,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_1"
+  },
+  "facing=east,forma=3,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_1",
+   "y": 90
+  },
+  "facing=south,forma=3,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_1",
+   "y": 180
+  },
+  "facing=west,forma=3,quantas=1": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_1",
+   "y": 270
+  },
+  "facing=north,forma=3,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_2"
+  },
+  "facing=east,forma=3,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_2",
+   "y": 90
+  },
+  "facing=south,forma=3,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_2",
+   "y": 180
+  },
+  "facing=west,forma=3,quantas=2": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_2",
+   "y": 270
+  },
+  "facing=north,forma=3,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_3"
+  },
+  "facing=east,forma=3,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_3",
+   "y": 90
+  },
+  "facing=south,forma=3,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_3",
+   "y": 180
+  },
+  "facing=west,forma=3,quantas=3": {
+   "model": "devilsden_ruinas:block/mangueira_da_torre_3_3",
+   "y": 270
+  }
+ }
+}

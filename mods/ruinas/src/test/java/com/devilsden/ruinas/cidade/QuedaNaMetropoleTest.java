@@ -505,6 +505,8 @@ class QuedaNaMetropoleTest {
 	// ======================================================================================= 2. as outras dezenove iguais
 	@Test
 	void asOutrasDezenoveFicamIguais() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		assertEquals(HashDeAntes.SAL, QuedaNaMetropole.SAL_QUEDA_NA_METROPOLE, "o sal do hash de antes não é o da queda");
 		assertEquals(HashDeAntes.C_TEM, QuedaNaMetropole.C_TEM);
 		assertEquals(HashDeAntes.CHANCE, QuedaNaMetropole.CHANCE, 1e-12);
@@ -555,6 +557,8 @@ class QuedaNaMetropoleTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] com o M4A3: %d das 3 metrópoles do hash sortearam o presídio (fora da cidade); as 3, a planta de antes%n",
 				sorteadas);
+			return null;
+		});
 	}
 
 	// ======================================================================================= 3. toda sorteada acha caminho

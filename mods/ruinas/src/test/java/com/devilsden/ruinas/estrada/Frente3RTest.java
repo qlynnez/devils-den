@@ -145,6 +145,8 @@ class Frente3RTest {
 	 */
 	@Test
 	void soOsLugaresDa3RMudamNosDesenhos() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Rodovias com = HashDeAntes.comTudo();
 		Rodovias sem = RegraDa3R.naRegraDeAntes(HashDeAntes::comTudo);
 		List<Povoado> cs = HashDeAntes.cidades(com);
@@ -196,6 +198,8 @@ class Frente3RTest {
 		if (DIGITAL_DOS_DESENHOS_COM_A_3R != 0L) {
 			assertEquals(DIGITAL_DOS_DESENHOS_COM_A_3R, digital, "os 300 desenhos com a 3R mudaram");
 		}
+			return null;
+		});
 	}
 
 	private static Volume soUma(Volume v, int x, int y, int z) {

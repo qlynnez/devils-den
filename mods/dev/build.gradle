@@ -23,11 +23,13 @@ dependencies {
 
 // A memória e a amostra do VariedadeTest: os dois mundos de 98 km com as plantas guardadas pedem a memória das Ruínas e do Carros (1,5 GB);
 // -Dvariedade=cheia no gradlew roda a amostra cheia (as 60 caminhadas e os 578 círculos).
-// Desde 13/11/2026 (a frente 4S), 2 GB: com a 19ª classe de busca (o Decoracao4SNasBuscasTest), o executor do dev acabou a memória no
-// VitrineDosAvioesTest, a última leva (o Roteador, Roteador.java:213, no build inteiro de 13/11/2026 03:33): as classes rodam no mesmo
-// executor, e os prédios mobiliados que o Mobiliar guarda (até 1.500, estáticos) passam de uma classe para a outra.
+// Desde a 4R (12/11/2026), 2,5 GB: com 1,5 GB o executor caiu sem memória depois do 45º caso (as contas guardadas da rua, do lixão, do metrô e
+// dos sinais da 4R em cada Rodovias dos testes das buscas e da variedade), como o das Ruínas.
+// E a 4S (13/11/2026) achou o mesmo com a 19ª classe de busca: com 1,5 GB, o executor acabou a memória no VitrineDosAvioesTest (o
+// Roteador): as classes rodam no mesmo executor, e os prédios mobiliados que o Mobiliar guarda (até 1.500, estáticos) passam de uma
+// classe para a outra; os 2,5 GB da 4R cobrem os dois.
 test {
-	maxHeapSize = '2048m'
+	maxHeapSize = '2560m'
 	systemProperty 'variedade', System.getProperty('variedade', '')
 }
 

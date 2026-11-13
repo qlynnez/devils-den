@@ -206,6 +206,22 @@ public enum Ambiente {
 	REVISTARIA,
 	/** O VESTIÁRIO da entrada do distrito (o cômodo pequeno do térreo colado no refeitório): os bancos com o cabideiro, os armários. */
 	VESTIARIO,
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4R, 06/11/2026; a lista §3.4 e §3.14)
+	// As caras que as Ruínas da 4R desenham e a decoração ainda não mobília (NASCEM VAZIAS: a 4D e a 4S as enchem): a GARAGEM da casa (o
+	// cômodo de dentro da garagem, Obras4R.garagem) e as salas do POSTO DE SAÚDE (PostosDeSaude.salas; o consultório do posto é o
+	// CONSULTORIO da 2S). O Comodos4R marca a zona do cômodo; o Interiores.ambientes a respeita.
+	/** A GARAGEM da casa (a 4R): o carro (o Carros, a 4C) e a tralha (a 4D). */
+	GARAGEM,
+	/** A ESPERA do posto de saúde (a 4R): as longarinas, o balcão de recepção, a TV, o bebedouro (a 4S). */
+	ESPERA_DO_POSTO,
+	/** A SALA DE VACINA do posto (a 4R): a geladeira de vacinas, a mesa, a cadeira de coleta (a 4S). */
+	SALA_DE_VACINA,
+	/** A SALA DE CURATIVO do posto (a 4R): a maca de exame, o carrinho de curativo (a 4S). */
+	SALA_DE_CURATIVO,
+	/** A ODONTOLOGIA do posto (a 4R): a cadeira de dentista (a 4S). */
+	ODONTOLOGIA,
+	/** A FARMÁCIA BÁSICA do posto (a 4R): o balcão, as prateleiras de remédio, o armário (a 4S). */
+	FARMACIA_BASICA,
 	// ================================================================ a decoração parte 3, onda 4 (a frente 4S, 12/11/2026; a lista §3.1 e §3.4)
 	// Os SETORES do hospital que a 2S deixou para a onda 4 (o RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO, com as máquinas deles) e os
 	// CÔMODOS da delegacia e do presídio que a 2A deixou (a SALA_DE_PROVAS e o CARTORIO, com o armário de provas e a máquina de escrever; a
@@ -246,6 +262,8 @@ public enum Ambiente {
 			Map.entry("BANCO", AGENCIA), Map.entry("OFICINA", MECANICA), Map.entry("FEIRA", FEIRA),
 			// a borracharia de beira de estrada (a 3R, 31/10/2026): a OFICINA do posto (as bancadas, os pneus, o compressor)
 			Map.entry("BORRACHARIA", OFICINA),
+			// o posto de saúde (a 4R, 06/11/2026): a espera; as salas pela zona (Comodos4R)
+			Map.entry("POSTO_DE_SAUDE", ESPERA_DO_POSTO),
 			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
 			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),
 			// a parte 3 (a 1D): o hangar ganha a oficina na parede (o ambiente HANGAR)
@@ -283,6 +301,12 @@ public enum Ambiente {
 	/** O ambiente é de um pedaço da ala de cima do terminal (a 4A: a imigração, o free shop, a revistaria): nenhum móvel nas receitas de sempre. */
 	public boolean da4A() {
 		return this == IMIGRACAO || this == FREE_SHOP || this == REVISTARIA;
+	}
+
+	/** O ambiente é da 4R (a garagem e as salas do posto de saúde: nascem vazios, a decoração da onda 4 os enche)? */
+	public boolean da4R() {
+		return this == GARAGEM || this == ESPERA_DO_POSTO || this == SALA_DE_VACINA || this == SALA_DE_CURATIVO || this == ODONTOLOGIA
+				|| this == FARMACIA_BASICA;
 	}
 
 	/** O ambiente é da 4S (os setores e os cômodos promovidos por ela): nenhum móvel nas receitas de sempre. */

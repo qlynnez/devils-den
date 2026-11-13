@@ -1673,6 +1673,32 @@ a até 32.000, como na 2A; o "transformador", que acha o saqueado: o inteiro é 
 (`teste_d3_respostas_b`, das 11:52 às 11:59: o que faltou). As fotos `dresp_*` e `dresp_b_*`; as inválidas em
 `run/screenshots/invalidas_respostas/`.
 
+### A frente 4R (10/11/2026): o /dd decoracao4r e o roteiro d3-4r
+O `/dd decoracao4r` (IrNa4R): `origem X Z`, `ir COISA INDICE VISTA DIST ALT`, `contar RAIO`, `vitrine` e `vitrine ver N` (a VitrineDa4R:
+uma fileira por bloco da 4R, os estados com a frente para o oeste, a parede de concreto atrás). As COISAS: os prédios (a garagem e a
+desabada, o posto, a porta giratória e a estilhaçada, a gaiola, a teresa, a torre e a corda da torre, o heliponto, a tabela e a partida, a
+cabine, o skate, os frades e a pipa da praça; a garagem e o posto se veem por fora, o ponto a 1,5 da porta e da fachada; a teresa e a corda,
+pelo lado da parede de onde pendem), a rua e a rodovia (a fita de pregos e a partida, a pilha, o pisca, o cavalete partido, o cone esmagado, o
+pilarete e o arrancado, o frade da esquina, a vala na pista e na calçada, o tapume do lote, a pipa e o tênis no poste, o sinal de mastro e o
+caído, o lixão e o queimado, a pipa no fio) e as obras do mundo (a pista de obstáculos e o pórtico caído, as macas, os extintores, os
+tombadores, o barrilete, os fardos, a caçamba, a malha, os miúdos do pátio, o terceiro trilho, o auto de linha). As buscas alargam a 2.000,
+6.000, 16.000 e 32.000 (o fio e o terceiro trilho, até 6.000). O Frente4RNasBuscasTest mede cada uma a partir de (-2720, -4573), a semente
+20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas. A 1ª rodada (10/11/2026)
+esgotou os 20 minutos do roteiro na busca do sinal caído (dois minutos até 32.000, e nenhum: "TEMPO ESGOTADO"); o comando que não acha
+nada não para o roteiro, mas a foto seguinte sai do lugar de antes (apague-a). O que faltava foi no `d3-4r_b` (o mundo teste_d3_4r_b), com
+o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo da UV, a garagem e o posto por fora). No jogo, a pista de
+obstáculos, o pórtico caído, as macas e o extintor dos tanques não se acharam a até 32.000 da origem (no mundo dos testes, sim): as bases
+dependem do chão; essas ficam na vitrine e no Militar4RTest. A `d3-4r_c` (11/11/2026) refez o terceiro trilho com a visão noturna (no túnel, sem ela, a foto sai
+escura) e achou o tombador deitado dentro de um galpão (consertado: só a céu aberto); a `d3-4r_d`, o tombador depois do conserto, de
+cima. As fotos das buscas sem achado ficam fora, em `run/screenshots/descartadas_4r/` da pasta de build. Em 12/11/2026: a `d3-4r_e` (as coisas
+das bases a partir da base aérea do jogo: nenhuma), a `d3-4r_v` (a vitrine de novo: com uma fileira a cada 4, a câmera ficava atrás das
+paredes da fileira de antes; agora a cada 16, o corredor limpo), a `d3-4r_f` (a pilha tombada e o frade rolado, que estavam enterrados no
+modelo; o tapume de cima, que não deu) e a `d3-4r_g` (o sinal de mastro depois do conserto da construção, a pipa no fio). O leitor do save
+(`integrador/ler_save.py SAVE X Z RAIO Y0 Y1 filtro`) separa o bloco que falta do modelo que não aparece. Em 13/11/2026, a `d3-4r_h` (o pedido do
+integrador): a vitrine de PERTO pelo `tp` no modo espectador, a 3 blocos de cada grupo de 3 variantes e na altura dos olhos (124 fotos
+`d4r_vitrine_<peça>_<i>_<j>`, o canto da vitrine em -1200, 67, -4654, a mesma conta em cada rodada), a pipa da árvore pelos 4 lados (só a do
+outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira apaga as paredes da fileira de antes onde os z coincidem.
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não

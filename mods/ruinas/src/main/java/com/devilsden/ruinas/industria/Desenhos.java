@@ -88,6 +88,9 @@ public final class Desenhos {
 			Obras3O.noLote(o, tipo, semente, estado, veiculos, marcos, saque);
 			o.suporte();
 		}
+		// a 4R (a decoração parte 3, a onda 4, 10/11/2026): o tombador, o barrilete e os fardos, depois da 3O, no vazio e com o sorteio próprio;
+		// sem o suporte depois (a plataforma erguida sobe em degraus: as células dela se encostam pela quina); nada na regra de antes
+		Industria4R.noLote(o, tipo, semente, marcos);
 		return new Lote(o.compactar(), List.copyOf(veiculos), List.copyOf(marcos), descricao);
 	}
 

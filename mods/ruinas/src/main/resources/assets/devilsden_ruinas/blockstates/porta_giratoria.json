@@ -1,0 +1,1084 @@
+{
+ "variants": {
+  "estado=0,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_0"
+  },
+  "estado=0,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_0"
+  },
+  "estado=0,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_0"
+  },
+  "estado=0,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_0"
+  },
+  "estado=0,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_0"
+  },
+  "estado=0,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_0"
+  },
+  "estado=0,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_0"
+  },
+  "estado=0,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_0"
+  },
+  "estado=0,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_0"
+  },
+  "estado=0,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_0"
+  },
+  "estado=0,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_0"
+  },
+  "estado=0,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_0",
+   "y": 270
+  },
+  "estado=0,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_0"
+  },
+  "estado=0,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_0",
+   "y": 90
+  },
+  "estado=0,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_0",
+   "y": 180
+  },
+  "estado=0,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_0",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_1"
+  },
+  "estado=1,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_1"
+  },
+  "estado=1,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_1"
+  },
+  "estado=1,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_1"
+  },
+  "estado=1,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_1"
+  },
+  "estado=1,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_1"
+  },
+  "estado=1,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_1"
+  },
+  "estado=1,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_1"
+  },
+  "estado=1,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_1"
+  },
+  "estado=1,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_1"
+  },
+  "estado=1,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_1"
+  },
+  "estado=1,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_1",
+   "y": 270
+  },
+  "estado=1,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_1"
+  },
+  "estado=1,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_1",
+   "y": 90
+  },
+  "estado=1,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_1",
+   "y": 180
+  },
+  "estado=1,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_1",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_2"
+  },
+  "estado=2,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_2"
+  },
+  "estado=2,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_2"
+  },
+  "estado=2,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_2"
+  },
+  "estado=2,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_2"
+  },
+  "estado=2,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_2"
+  },
+  "estado=2,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_2"
+  },
+  "estado=2,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_2"
+  },
+  "estado=2,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_2"
+  },
+  "estado=2,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_2"
+  },
+  "estado=2,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_2"
+  },
+  "estado=2,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_2",
+   "y": 270
+  },
+  "estado=2,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_2"
+  },
+  "estado=2,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_2",
+   "y": 90
+  },
+  "estado=2,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_2",
+   "y": 180
+  },
+  "estado=2,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_2",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_3"
+  },
+  "estado=3,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_3"
+  },
+  "estado=3,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_3"
+  },
+  "estado=3,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_3"
+  },
+  "estado=3,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_3"
+  },
+  "estado=3,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_3"
+  },
+  "estado=3,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_3"
+  },
+  "estado=3,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_3"
+  },
+  "estado=3,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_3"
+  },
+  "estado=3,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_3"
+  },
+  "estado=3,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_3"
+  },
+  "estado=3,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_3",
+   "y": 270
+  },
+  "estado=3,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_3"
+  },
+  "estado=3,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_3",
+   "y": 90
+  },
+  "estado=3,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_3",
+   "y": 180
+  },
+  "estado=3,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_3",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_4"
+  },
+  "estado=4,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_4"
+  },
+  "estado=4,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_4"
+  },
+  "estado=4,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_4"
+  },
+  "estado=4,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_4"
+  },
+  "estado=4,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_4"
+  },
+  "estado=4,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_4"
+  },
+  "estado=4,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_4"
+  },
+  "estado=4,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_4"
+  },
+  "estado=4,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_4"
+  },
+  "estado=4,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_4"
+  },
+  "estado=4,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_4",
+   "y": 270
+  },
+  "estado=4,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_4"
+  },
+  "estado=4,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_4",
+   "y": 90
+  },
+  "estado=4,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_4",
+   "y": 180
+  },
+  "estado=4,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_4",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_5"
+  },
+  "estado=5,facing=east,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=0": {
+   "model": "devilsden_ruinas:block/porta_giratoria_0_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_5"
+  },
+  "estado=5,facing=east,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=1": {
+   "model": "devilsden_ruinas:block/porta_giratoria_1_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_5"
+  },
+  "estado=5,facing=east,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=2": {
+   "model": "devilsden_ruinas:block/porta_giratoria_2_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_5"
+  },
+  "estado=5,facing=east,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=3": {
+   "model": "devilsden_ruinas:block/porta_giratoria_3_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_5"
+  },
+  "estado=5,facing=east,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=4": {
+   "model": "devilsden_ruinas:block/porta_giratoria_4_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_5"
+  },
+  "estado=5,facing=east,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=5": {
+   "model": "devilsden_ruinas:block/porta_giratoria_5_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_5"
+  },
+  "estado=5,facing=east,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=6": {
+   "model": "devilsden_ruinas:block/porta_giratoria_6_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_5"
+  },
+  "estado=5,facing=east,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=7": {
+   "model": "devilsden_ruinas:block/porta_giratoria_7_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_5"
+  },
+  "estado=5,facing=east,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=8": {
+   "model": "devilsden_ruinas:block/porta_giratoria_8_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_5"
+  },
+  "estado=5,facing=east,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=9": {
+   "model": "devilsden_ruinas:block/porta_giratoria_9_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_5"
+  },
+  "estado=5,facing=east,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=10": {
+   "model": "devilsden_ruinas:block/porta_giratoria_10_5",
+   "y": 270
+  },
+  "estado=5,facing=north,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_5"
+  },
+  "estado=5,facing=east,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_5",
+   "y": 90
+  },
+  "estado=5,facing=south,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_5",
+   "y": 180
+  },
+  "estado=5,facing=west,parte=11": {
+   "model": "devilsden_ruinas:block/porta_giratoria_11_5",
+   "y": 270
+  }
+ }
+}

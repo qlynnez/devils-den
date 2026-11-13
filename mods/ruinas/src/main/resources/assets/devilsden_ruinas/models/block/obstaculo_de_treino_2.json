@@ -1,0 +1,108 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "devilsden_ruinas:block/r4_tabua_de_treino",
+  "u": "devilsden_ruinas:block/r4_tubo_de_treino",
+  "m": "devilsden_ruinas:block/r4_malha_de_arame",
+  "c": "devilsden_ruinas:block/r4_corrente",
+  "particle": "devilsden_ruinas:block/r4_tabua_de_treino"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    7.0
+   ],
+   "to": [
+    3.0,
+    16.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    0.0,
+    7.0
+   ],
+   "to": [
+    15.0,
+    16.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    12.0,
+    7.5
+   ],
+   "to": [
+    16.0,
+    13.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  }
+ ]
+}

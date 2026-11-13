@@ -1,0 +1,144 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "devilsden_ruinas:block/r4_colete",
+  "l": "devilsden_ruinas:block/r4_abafador_laranja",
+  "a": "devilsden_ruinas:block/r4_abafador_amarelo",
+  "k": "devilsden_ruinas:block/r4_plastico_preto",
+  "b": "devilsden_ruinas:block/r4_bastao",
+  "e": "devilsden_ruinas:block/r4_etiqueta",
+  "v": "devilsden_ruinas:block/r4_luva",
+  "n": "devilsden_ruinas:block/r4_cinta_de_carga",
+  "particle": "devilsden_ruinas:block/r4_colete"
+ },
+ "elements": [
+  {
+   "from": [
+    9.0,
+    0.0,
+    3.0
+   ],
+   "to": [
+    13.0,
+    1.5,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#v"
+    },
+    "south": {
+     "texture": "#v"
+    },
+    "up": {
+     "texture": "#v"
+    },
+    "down": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    },
+    "east": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    9.3,
+    0.0,
+    1.5
+   ],
+   "to": [
+    12.7,
+    1.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#v"
+    },
+    "south": {
+     "texture": "#v"
+    },
+    "up": {
+     "texture": "#v"
+    },
+    "down": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    },
+    "east": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.0,
+    6.0
+   ],
+   "to": [
+    8.0,
+    0.6,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#n"
+    },
+    "south": {
+     "texture": "#n"
+    },
+    "up": {
+     "texture": "#n"
+    },
+    "down": {
+     "texture": "#n"
+    },
+    "west": {
+     "texture": "#n"
+    },
+    "east": {
+     "texture": "#n"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    0.0,
+    8.0
+   ],
+   "to": [
+    8.0,
+    0.6,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#n"
+    },
+    "south": {
+     "texture": "#n"
+    },
+    "up": {
+     "texture": "#n"
+    },
+    "down": {
+     "texture": "#n"
+    },
+    "west": {
+     "texture": "#n"
+    },
+    "east": {
+     "texture": "#n"
+    }
+   }
+  }
+ ]
+}

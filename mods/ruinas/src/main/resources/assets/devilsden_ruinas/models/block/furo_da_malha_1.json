@@ -1,0 +1,63 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "devilsden_ruinas:block/r4_furo_com_po",
+  "t": "devilsden_ruinas:block/r4_tampinha",
+  "h": "devilsden_ruinas:block/r4_haste",
+  "particle": "devilsden_ruinas:block/r4_furo_com_po"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    0.6,
+    16.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  },
+  {
+   "from": [
+    6.6,
+    0.6,
+    6.6
+   ],
+   "to": [
+    9.4,
+    1.6,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "down": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

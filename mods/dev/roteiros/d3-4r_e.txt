@@ -1,0 +1,27 @@
+# A FRENTE 4R, a 5ª parte da rodada (12/11/2026): as coisas das bases que o jogo não achou a até 32.000 da metrópole das rodadas (a d3-4r_b),
+# buscadas a partir da base aérea do extintor no heliponto (13423, -947): a pista de obstáculos, o pórtico caído, as macas, o extintor dos
+# tanques. O mundo NOVO teste_d3_4r_e (a mesma semente). A que não se achar sai do lugar de antes: apagar a foto.
+mundo teste_d3_4r_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem 13423 -947
+comando dd decoracao4r ir pista_de_obstaculos 0 diagonal 12 6
+sincronizar 12000
+esperar 500
+foto d4r_pista_de_obstaculos
+comando dd decoracao4r ir portico_caido 0 diagonal 6 3
+sincronizar 12000
+esperar 500
+foto d4r_portico_caido
+comando dd decoracao4r ir macas 0 diagonal 4 2
+sincronizar 12000
+esperar 500
+foto d4r_macas
+comando dd decoracao4r ir extintor_nos_tanques 0 diagonal 5 2
+sincronizar 12000
+esperar 500
+foto d4r_extintor_nos_tanques

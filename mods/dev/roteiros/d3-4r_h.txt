@@ -1,0 +1,576 @@
+# A FRENTE 4R, a vitrine DE PERTO (13/11/2026, o pedido do integrador depois da revisão das 65 fotos): a vitrine montada como na d3-4r_v
+# (o canto em -1200, 67, -4654: a mesma conta nas rodadas _v e _f), e a câmera pelo tp no modo espectador a 3 blocos de cada grupo de 3
+# variantes, na altura dos olhos; depois a pipa da árvore pelos 4 lados e o terceiro trilho de perto e de lado. O mundo NOVO teste_d3_4r_h.
+mundo teste_d3_4r_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir pipa_arvore 0 frente 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_arvore_frente
+comando dd decoracao4r ir pipa_arvore 0 tras 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_arvore_tras
+comando dd decoracao4r ir pipa_arvore 0 lado 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_arvore_lado
+comando dd decoracao4r ir pipa_arvore 0 outro_lado 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_arvore_outro_lado
+# ------------------------------------------------------------------------------------------ o terceiro trilho de perto e de lado
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto d4r_terceiro_trilho_lado
+comando dd decoracao4r ir terceiro_trilho 0 outro_lado 2 1
+sincronizar 6000
+esperar 500
+foto d4r_terceiro_trilho_outro_lado
+# ------------------------------------------------------------------------------------------ a vitrine de perto
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r vitrine
+sincronizar 12000
+esperar 400
+comando gamemode spectator
+# 0 teresa (16 estados)
+comando tp @s -1202.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_0_2
+comando tp @s -1202.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_3_5
+comando tp @s -1202.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_6_8
+comando tp @s -1202.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_9_11
+comando tp @s -1202.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_12_14
+comando tp @s -1202.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_teresa_15_15
+# 1 escada_prolongavel (16 estados)
+comando tp @s -1186.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_0_2
+comando tp @s -1186.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_3_5
+comando tp @s -1186.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_6_8
+comando tp @s -1186.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_9_11
+comando tp @s -1186.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_12_14
+comando tp @s -1186.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_escada_prolongavel_15_15
+# 2 mangueira_da_torre (12 estados)
+comando tp @s -1170.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mangueira_da_torre_0_2
+comando tp @s -1170.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mangueira_da_torre_3_5
+comando tp @s -1170.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mangueira_da_torre_6_8
+comando tp @s -1170.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mangueira_da_torre_9_11
+# 3 corda_de_rapel (16 estados)
+comando tp @s -1154.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_0_2
+comando tp @s -1154.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_3_5
+comando tp @s -1154.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_6_8
+comando tp @s -1154.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_9_11
+comando tp @s -1154.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_12_14
+comando tp @s -1154.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_corda_de_rapel_15_15
+# 4 porta_giratoria (16 estados)
+comando tp @s -1138.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_0_2
+comando tp @s -1138.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_3_5
+comando tp @s -1138.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_6_8
+comando tp @s -1138.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_9_11
+comando tp @s -1138.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_12_14
+comando tp @s -1138.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_giratoria_15_15
+# 5 porta_objetos (2 estados)
+comando tp @s -1122.5 67.0 -4652.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_porta_objetos_0_1
+# 6 gaiola_de_botijoes (16 estados)
+comando tp @s -1106.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_0_2
+comando tp @s -1106.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_3_5
+comando tp @s -1106.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_6_8
+comando tp @s -1106.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_9_11
+comando tp @s -1106.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_12_14
+comando tp @s -1106.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_gaiola_de_botijoes_15_15
+# 7 tabela_de_basquete (16 estados)
+comando tp @s -1090.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_0_2
+comando tp @s -1090.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_3_5
+comando tp @s -1090.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_6_8
+comando tp @s -1090.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_9_11
+comando tp @s -1090.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_12_14
+comando tp @s -1090.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tabela_de_basquete_15_15
+# 8 parede_da_cabine (16 estados)
+comando tp @s -1074.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_0_2
+comando tp @s -1074.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_3_5
+comando tp @s -1074.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_6_8
+comando tp @s -1074.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_9_11
+comando tp @s -1074.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_12_14
+comando tp @s -1074.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_parede_da_cabine_15_15
+# 9 giroflex (4 estados)
+comando tp @s -1058.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_giroflex_0_2
+comando tp @s -1058.5 67.0 -4647.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_giroflex_3_3
+# 10 rampa_de_skate (16 estados)
+comando tp @s -1042.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_0_2
+comando tp @s -1042.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_3_5
+comando tp @s -1042.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_6_8
+comando tp @s -1042.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_9_11
+comando tp @s -1042.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_12_14
+comando tp @s -1042.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_rampa_de_skate_15_15
+# 11 letreiro_do_posto (4 estados)
+comando tp @s -1026.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_letreiro_do_posto_0_2
+comando tp @s -1026.5 67.0 -4647.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_letreiro_do_posto_3_3
+# 12 fita_de_pregos (10 estados)
+comando tp @s -1010.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fita_de_pregos_0_2
+comando tp @s -1010.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fita_de_pregos_3_5
+comando tp @s -1010.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fita_de_pregos_6_8
+comando tp @s -1010.5 67.0 -4635.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fita_de_pregos_9_9
+# 13 cones_empilhados (6 estados)
+comando tp @s -994.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cones_empilhados_0_2
+comando tp @s -994.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cones_empilhados_3_5
+# 14 cavalete_com_pisca (3 estados)
+comando tp @s -978.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cavalete_com_pisca_0_2
+# 15 pilarete (10 estados)
+comando tp @s -962.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pilarete_0_2
+comando tp @s -962.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pilarete_3_5
+comando tp @s -962.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pilarete_6_8
+comando tp @s -962.5 67.0 -4635.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pilarete_9_9
+# 16 manilha (4 estados)
+comando tp @s -946.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_manilha_0_2
+comando tp @s -946.5 67.0 -4647.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_manilha_3_3
+# 17 pipa_presa (5 estados)
+comando tp @s -930.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pipa_presa_0_2
+comando tp @s -930.5 67.0 -4646.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_pipa_presa_3_4
+# 18 obstaculo_de_treino (8 estados)
+comando tp @s -914.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_obstaculo_de_treino_0_2
+comando tp @s -914.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_obstaculo_de_treino_3_5
+comando tp @s -914.5 67.0 -4640.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_obstaculo_de_treino_6_7
+# 19 maca_de_lona (5 estados)
+comando tp @s -898.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_maca_de_lona_0_2
+comando tp @s -898.5 67.0 -4646.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_maca_de_lona_3_4
+# 20 cadeira_de_campanha (10 estados)
+comando tp @s -882.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cadeira_de_campanha_0_2
+comando tp @s -882.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cadeira_de_campanha_3_5
+comando tp @s -882.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cadeira_de_campanha_6_8
+comando tp @s -882.5 67.0 -4635.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cadeira_de_campanha_9_9
+# 21 extintor_sobre_rodas (8 estados)
+comando tp @s -866.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_extintor_sobre_rodas_0_2
+comando tp @s -866.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_extintor_sobre_rodas_3_5
+comando tp @s -866.5 67.0 -4640.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_extintor_sobre_rodas_6_7
+# 22 tombador_de_caminhao (16 estados)
+comando tp @s -850.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_0_2
+comando tp @s -850.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_3_5
+comando tp @s -850.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_6_8
+comando tp @s -850.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_9_11
+comando tp @s -850.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_12_14
+comando tp @s -850.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_tombador_de_caminhao_15_15
+# 23 valvula_de_volante (16 estados)
+comando tp @s -834.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_0_2
+comando tp @s -834.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_3_5
+comando tp @s -834.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_6_8
+comando tp @s -834.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_9_11
+comando tp @s -834.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_12_14
+comando tp @s -834.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_valvula_de_volante_15_15
+# 24 cacamba_de_escavadeira (16 estados)
+comando tp @s -818.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_0_2
+comando tp @s -818.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_3_5
+comando tp @s -818.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_6_8
+comando tp @s -818.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_9_11
+comando tp @s -818.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_12_14
+comando tp @s -818.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cacamba_de_escavadeira_15_15
+# 25 dentes_soltos (3 estados)
+comando tp @s -802.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_dentes_soltos_0_2
+# 26 furo_da_malha (4 estados)
+comando tp @s -786.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_furo_da_malha_0_2
+comando tp @s -786.5 67.0 -4647.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_furo_da_malha_3_3
+# 27 fardo_de_reciclavel (16 estados)
+comando tp @s -770.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_0_2
+comando tp @s -770.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_3_5
+comando tp @s -770.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_6_8
+comando tp @s -770.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_9_11
+comando tp @s -770.5 67.0 -4627.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_12_14
+comando tp @s -770.5 67.0 -4623.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_fardo_de_reciclavel_15_15
+# 28 miudos_do_patio (12 estados)
+comando tp @s -754.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_miudos_do_patio_0_2
+comando tp @s -754.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_miudos_do_patio_3_5
+comando tp @s -754.5 67.0 -4639.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_miudos_do_patio_6_8
+comando tp @s -754.5 67.0 -4633.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_miudos_do_patio_9_11
+# 29 terceiro_trilho (5 estados)
+comando tp @s -738.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_terceiro_trilho_0_2
+comando tp @s -738.5 67.0 -4646.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_terceiro_trilho_3_4
+# 30 sinal_do_tunel (8 estados)
+comando tp @s -722.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_sinal_do_tunel_0_2
+comando tp @s -722.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_sinal_do_tunel_3_5
+comando tp @s -722.5 67.0 -4640.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_sinal_do_tunel_6_7
+# 31 cabeca_do_sinal (6 estados)
+comando tp @s -706.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cabeca_do_sinal_0_2
+comando tp @s -706.5 67.0 -4645.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_cabeca_do_sinal_3_5
+# 32 mastro_do_sinal (5 estados)
+comando tp @s -690.5 67.0 -4651.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mastro_do_sinal_0_2
+comando tp @s -690.5 67.0 -4646.5 -90 20
+sincronizar 2000
+esperar 40
+foto d4r_vitrine_mastro_do_sinal_3_4

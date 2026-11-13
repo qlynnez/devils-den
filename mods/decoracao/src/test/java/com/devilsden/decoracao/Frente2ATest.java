@@ -123,6 +123,8 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
 				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()))));
@@ -138,6 +140,8 @@ class Frente2ATest {
 			assertEquals(TERMINAL_DE_ANTES, terminal, "o terminal na regra de antes da 2A");
 			assertEquals(PRESIDIO_DE_ANTES, presidio, "o presídio na regra de antes da 2A");
 		}
+			return null;
+		});
 	}
 
 	@Test
@@ -145,6 +149,8 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
 				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra())));
 		Map<Tipo, Long> main = doMain();
@@ -159,6 +165,8 @@ class Frente2ATest {
 		assertTrue(mudaram.contains(Tipo.DELEGACIA) && mudaram.contains(Tipo.BOMBEIROS), "a 2A não mudou a delegacia e o quartel: " + mudaram);
 		System.out.printf(Locale.ROOT, "[medida] com a 2A: o terminal 0x%016XL, o presídio 0x%016XL%n", digital(amostra(Tipo.TERMINAL, 24, 1)),
 				digital(amostra(Tipo.PRESIDIO, 24, 2)));
+			return null;
+		});
 	}
 
 	/** A chave de um móvel (o lugar e o móvel). */

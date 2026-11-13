@@ -196,6 +196,8 @@ class HidrantesTest {
 
 	@Test
 	void asDigitaisDaParte3() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Rodovias r = new Rodovias(HashDeAntes.povoados(HashDeAntes.MUNDO), RelevoDeMentira::chao, HashDeAntes.vulcoes(HashDeAntes.MUNDO),
 				(x, z) -> HashDeAntes.PESOS).semComercio().semM4A3();
 		List<Povoado> cs = HashDeAntes.cidades(r);
@@ -218,6 +220,8 @@ class HidrantesTest {
 		assertEquals(DIGITAL_DOS_DESENHOS_COM_A_PARTE_3, desenhos, "os 300 desenhos mudaram");
 		System.out.printf(Locale.ROOT, "[medida] os 300 desenhos com a 2R: 0x%016XL%n", desenhos2R);
 		assertEquals(DIGITAL_DOS_DESENHOS_COM_A_2R, desenhos2R, "os 300 desenhos com a 2R mudaram");
+			return null;
+		});
 	}
 
 	/**

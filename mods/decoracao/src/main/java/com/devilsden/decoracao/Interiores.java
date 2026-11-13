@@ -73,6 +73,8 @@ public final class Interiores {
 			// o posto (a 4ª leva) e a oficina mecânica (16/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
 			l = p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
 		}
+		// a 4R (06/11/2026): a garagem da casa e as salas do posto de saúde (a zona do cômodo; nenhuma célula muda)
+		Comodos4R.marcar(p, v, l);
 		// a 3D (05/11/2026): os pedaços AO AR no FIM (o quintal, a varanda e a laje da casa; a quadra e o pátio da escola; o coreto; o cofre):
 		// as receitas e os sorteios dos de antes não andam
 		l = Interiores3D.comAoAr(p, v, l);
@@ -214,6 +216,11 @@ public final class Interiores {
 			Comodo c = comodos.get(k);
 			// a 3D (05/11/2026): o pedaço ao ar já sabe o que é (a zona: o quintal, a varanda, a laje, a quadra, o pátio, o coreto, o cofre)
 			if (aoArDa3D(c)) {
+				a[k] = c.zona;
+				continue;
+			}
+			// a 4R (06/11/2026): a garagem da casa e as salas do posto de saúde (a zona que o Comodos4R marcou)
+			if (Comodos4R.daZona(p, c)) {
 				a[k] = c.zona;
 				continue;
 			}

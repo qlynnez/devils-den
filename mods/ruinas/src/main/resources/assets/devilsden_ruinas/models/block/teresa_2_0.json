@@ -1,0 +1,108 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "devilsden_ruinas:block/r4_teresa_lencol",
+  "n": "devilsden_ruinas:block/r4_teresa_no",
+  "c": "devilsden_ruinas:block/r4_teresa_colchao",
+  "a": "devilsden_ruinas:block/r4_concertina_ponta",
+  "particle": "devilsden_ruinas:block/r4_teresa_lencol"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    4.0,
+    14.6
+   ],
+   "to": [
+    9.5,
+    16.0,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p"
+    },
+    "south": {
+     "texture": "#p"
+    },
+    "east": {
+     "texture": "#p"
+    },
+    "west": {
+     "texture": "#p"
+    },
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    2.0,
+    14.2
+   ],
+   "to": [
+    7.2,
+    4.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p"
+    },
+    "south": {
+     "texture": "#p"
+    },
+    "east": {
+     "texture": "#p"
+    },
+    "west": {
+     "texture": "#p"
+    },
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    1.5,
+    14.4
+   ],
+   "to": [
+    9.8,
+    4.0,
+    15.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p"
+    },
+    "south": {
+     "texture": "#p"
+    },
+    "east": {
+     "texture": "#p"
+    },
+    "west": {
+     "texture": "#p"
+    },
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  }
+ ]
+}

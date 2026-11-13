@@ -430,6 +430,8 @@ class VariacoesTest {
 
 	@Test
 	void osVeiculosDeAntesDosChunksSaoOsMesmos() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// a mesma conta do commit de reserva, que rodou numa JVM nova: sem os guardados de outras classes; na regra de antes dos postes (a de
 		// antes) e com a rede (a de hoje), cada uma num mundo novo, sem os guardados da outra (a Frota guarda os carros por trecho)
 		// desde a frente 2P (17/10/2026), as duas de antes também na regra de antes do posto (os carros das bombas leem o desenho dele), e a de
@@ -453,6 +455,8 @@ class VariacoesTest {
 		assertEquals(DIGITAL_DOS_CHUNKS, antes, "os veículos de antes dos chunks mudaram além do decorador (na regra de antes dos postes e do posto)");
 		assertEquals(DIGITAL_DOS_CHUNKS_COM_A_REDE, comARede, "os veículos de antes dos chunks mudaram além do decorador e da rede (o posto de antes)");
 		assertEquals(DIGITAL_DOS_CHUNKS_COM_OS_POSTOS, hoje, "os veículos de antes dos chunks mudaram além do decorador, da rede e dos arranjos do posto");
+			return null;
+		});
 	}
 
 	/** A projeção dos veículos dos chunks de 2 metrópoles do mundo 11 e das rodovias em volta (o hash), impressa com o rótulo. */
@@ -529,6 +533,8 @@ class VariacoesTest {
 	 */
 	@Test
 	void naRegraDeAntesDasChancesOsDecoradosSaoOsDeAntes() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		DevilsDenCarros.esquecerOMundo();
 		// ⛑ 18/10/2026 (a decoração parte 3, a frente 1C): as duas na regra de antes da parte 3 (Estacionar.semAParte3)
 		// a 2R (30/10/2026): os poços das tampas nas reservas mudam a Frota das ruas com o poço (a prova: o FrotaSemAQuedaTest); aqui, na regra de
@@ -596,6 +602,8 @@ class VariacoesTest {
 		System.out.printf(Locale.ROOT, "[medida] o conserto das raras: os caminhões de lixo de %d metrópoles, %d antes e %d hoje (os primeiros de cada cidade)%n",
 				metropoles, deAntes, deHoje);
 		assertTrue(mudaram > 0 && deHoje < deAntes, "a prova precisa de veículos mudados e de caminhões a menos");
+			return null;
+		});
 	}
 
 	/** Os decorados dos chunks (com os repetidos, na ordem), pela chave (o tipo, a semente, o lugar) e a variação de cada um, na regra de quem chama. */

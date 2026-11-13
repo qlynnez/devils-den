@@ -145,4 +145,35 @@ class FrotaSemAQuedaTest {
 		assertTrue(comPoco > 0, "nenhum poço nas ruas da cidade: a prova não prova nada");
 		assertEquals(HASH_DA_FROTA_COM_A_2R, h, "a Frota com a 2R mudou");
 	}
+
+	/**
+	 * A 4R (a obra parada, 12/11/2026): as RESERVAS da vala (Rua4R.reservas, o retângulo de cada uma das 8 tentativas da vala da rua sorteada)
+	 * tiram o carro sorteado em cima delas e mudam a Frota DE PROPÓSITO, só nas ruas sorteadas para a vala. As provas de antes do Carros
+	 * (VariacoesTest) rodam na regra de antes da 4R.
+	 */
+	@Test
+	void comA4RSoMudamAsRuasDasValas() {
+		Rodovias antes = ComposicoesTest.mundo(11).semM4A3().semComercio();
+		Povoado cidade = cidade(antes);
+		List<List<Carro>> deAntes = com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> frota(antes, cidade));
+		Rodovias r = ComposicoesTest.mundo(11).semM4A3().semComercio();
+		List<List<Carro>> agora = frota(r, cidade);
+		Frota.esquecer();
+		NaCalcada.esquecer();
+		NoBloqueio.esquecer();
+		List<Trecho> ruas = r.plantaDaMetropole(cidade).ruas();
+		int mudaram = 0;
+		int comVala = 0;
+		for (int k = 0; k < ruas.size(); k++) {
+			boolean vala = !com.devilsden.ruinas.estrada.Rua4R.reservas(r, ruas.get(k)).isEmpty();
+			comVala += vala ? 1 : 0;
+			if (agora.get(k).equals(deAntes.get(k))) {
+				continue;
+			}
+			mudaram++;
+			assertTrue(vala, "a rua " + k + " mudou sem a reserva da vala");
+		}
+		System.out.printf(Locale.ROOT, "[medida] com a 4R: %d de %d ruas mudaram (%d sorteadas para a vala)%n", mudaram, ruas.size(), comVala);
+		assertTrue(comVala > 0, "nenhuma rua sorteada para a vala na cidade: a prova não prova nada");
+	}
 }

@@ -119,6 +119,9 @@ public class DevilsDenDev implements ModInitializer {
 		// a frente 4A da decoração parte 3 (10/11/2026): /dd decoracao4a origem X Z, ir COISA INDICE VISTA DIST ALT, contar RAIO e vitrine (o
 		// aeroporto por dentro, a base, a indústria por dentro e a lixeira seletiva)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4A.registrar(dispatcher));
+		// a frente 4R da decoração parte 3 (10/11/2026): /dd decoracao4r origem X Z, ir COISA INDICE VISTA DIST ALT, contar RAIO e vitrine (as
+		// Ruínas: os prédios, a rua, a rodovia, as bases, a indústria, a mina, o aeroporto e o metrô)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4R.registrar(dispatcher));
 		// a frente 4S da decoração parte 3 (12/11/2026): /dd decoracao4s origem X Z, ir COISA INDICE VISTA DIST ALT, contar RAIO e vitrine (a
 		// saúde e a emergência por dentro)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4S.registrar(dispatcher));

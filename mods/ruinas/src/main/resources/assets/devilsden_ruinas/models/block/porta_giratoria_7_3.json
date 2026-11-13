@@ -1,0 +1,103 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "v": "devilsden_ruinas:block/r4_vidro_fume",
+  "inox": "devilsden_ruinas:block/r4_inox",
+  "particle": "devilsden_ruinas:block/r4_inox"
+ },
+ "elements": [
+  {
+   "from": [
+    14.4,
+    0,
+    0
+   ],
+   "to": [
+    15.0,
+    16.0,
+    5.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    0,
+    4.5
+   ],
+   "to": [
+    15.4,
+    16.0,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    14.399999999999999,
+    -15.0,
+    5.0
+   ],
+   "to": [
+    15.0,
+    16.0,
+    12.5
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v",
+     "uv": [
+      3.5,
+      0.0,
+      11.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#v",
+     "uv": [
+      5.0,
+      0.0,
+      12.5,
+      16.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.7,
+     0.0,
+     5.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  }
+ ]
+}

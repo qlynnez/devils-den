@@ -149,6 +149,8 @@ class Frente3DTest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		StringBuilder s = new StringBuilder();
 		for (Tipo t : InterioresTest.TIPOS) {
@@ -167,6 +169,8 @@ class Frente3DTest {
 		assertEquals(MURO_DO_MAIN, muro, "o muro na regra de antes da 3D");
 		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 3D");
 		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 3D");
+			return null;
+		});
 	}
 
 	@Test
@@ -202,6 +206,8 @@ class Frente3DTest {
 		// a 4S (13/11/2026) põe peças no pós-passe dos cômodos que a 3D não refaz (a cadeira de pressão da farmácia, o corrimão, o abrigo):
 		// esta prova é na regra de antes dela (a da 4S é o Frente4STest)
 		RegraDa4S.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int conferidos = 0;
 		int novos = 0;
 		Map<Mobilia, Integer> trocas = new TreeMap<>();
@@ -256,6 +262,8 @@ class Frente3DTest {
 		System.out.printf(Locale.ROOT, "[medida] o limite da 3D: %d móveis de antes no lugar nos cômodos que ela não refaz, %d novos dela neles, as trocas %s%n",
 				conferidos, novos, trocas);
 		assertTrue(conferidos > 10000 && novos > 0, "a amostra do limite é pequena");
+			return null;
+		});
 	}
 
 	// ================================================================================================= as frequências e os mínimos

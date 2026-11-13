@@ -147,6 +147,21 @@ semente da base, da parte e do cômodo: o sorteio de antes não anda), na `Regra
   igual (7.462), e neles os de antes no
   lugar (20.988). A prova da 2B (`DigitalDosInterioresDaBaseTest`) roda na regra de antes da 2S.
 
+## A decoração parte 3, a frente 4R: a pista de obstáculos, a maca, o extintor e a cadeira (10/11/2026)
+O `militar/Militar4R` e o `frente4R` do `DesenhosDaBase` (depois da frente 2B, antes do suporte; o sorteio próprio pela posição da obra, o
+SAL e os canais 2650 a 2669; nada na regra de antes). A PISTA DE OBSTÁCULOS (◆; 60% dos batalhões e 40% das bases aéreas; no posto falta
+lugar): o retângulo livre de 28 × 9 (ou 22 × 9, 18 × 8) longe das partes, o chão de cascalho, a raia de 4 no meio e de 3 a 5 dos 6
+obstáculos em ordem sorteada (o muro de tábuas de 2 de alto com a tábua podre caída ao lado, o pórtico de viga com as duas correntes ou
+CAÍDO (25%: a viga deitada e as correntes amontoadas), as barras, a trave de equilíbrio, o arame baixo de rastejar, a escada horizontal);
+sem boneco nem alvo. As MACAS DE LONA na barraca grande HOSPITAL de pé (de 2 a 6 no corredor: no chão, nos cavaletes, dobrada, só a
+armação; uma de pé encostada no fundo em 40%). O EXTINTOR SOBRE RODAS num canto da beira de 70% dos helipontos e junto de 40% dos tanques
+deitados. A CADEIRA DE CAMPANHA (o Acampamento chama o `Militar4R.noAcampamento` depois da Campanha): 1 ou 2 na frente da mesa dobrável de 60%
+dos acampamentos (viradas para ela), 1 atrás dos sacos de 30% dos ninhos, 1 ou 2 na mesa da barraca de comando. Os materiais novos no fim
+do `Material` (OBSTACULO, MACA, CADEIRA_DE_CAMPANHA, EXTINTOR). Medido (o Militar4RTest: os 3 portes × 60 sementes): a pista em 30 dos 60
+batalhões e 20 das 60 bases aéreas (o pórtico caído em 5); as macas em 9 barracas hospital (43 macas); o extintor em 156 helipontos e 51
+tanques; 95 cadeiras (abertas 57, tombadas 12, dobradas no chão 17, sem a lona 9). O limite: com a 4R, só mudam as células do retângulo da
+pista e as dos materiais da 4R (onde era NADA); na regra de antes, nada da 4R.
+
 ## As correções do chão (a atualização de variação, frente 1C, 17/10/2026)
 
 O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "A atualização de variação", item 1): os sacos de areia e as barracas, "mais

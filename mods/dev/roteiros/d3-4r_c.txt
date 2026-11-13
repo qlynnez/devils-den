@@ -1,0 +1,20 @@
+# A FRENTE 4R, a 3ª parte da rodada (11/11/2026): o terceiro trilho com a visão noturna (no túnel a foto da d3-4r_b saiu escura) e o
+# tombador deitado de cima (a diagonal da d3-4r_b entrava no galpão dos silos). O mundo NOVO teste_d3_4r_c (a mesma semente).
+mundo teste_d3_4r_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem -2720 -4573
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 500
+foto d4r_terceiro_trilho
+comando effect clear @s minecraft:night_vision
+comando dd decoracao4r ir tombador_deitado 0 cima 14 14
+sincronizar 6000
+esperar 500
+foto d4r_tombador_deitado

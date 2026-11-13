@@ -1,0 +1,241 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "v": "devilsden_ruinas:block/r4_vidro_estilhacado",
+  "inox": "devilsden_ruinas:block/r4_inox_amassado",
+  "particle": "devilsden_ruinas:block/r4_inox_amassado"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0,
+    11.0
+   ],
+   "to": [
+    1.6,
+    16.0,
+    16
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    0,
+    10.5
+   ],
+   "to": [
+    2.0,
+    16.0,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    -15.0,
+    3.5
+   ],
+   "to": [
+    1.6,
+    16.0,
+    11.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v",
+     "uv": [
+      5.0,
+      0.0,
+      12.5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#v",
+     "uv": [
+      3.5,
+      0.0,
+      11.0,
+      16.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     1.3,
+     0.0,
+     11.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    15.0,
+    0,
+    15.0
+   ],
+   "to": [
+    16,
+    16.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    -14.0,
+    10.2
+   ],
+   "to": [
+    17.5,
+    14.0,
+    10.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#v",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#v",
+     "uv": [
+      2.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     0.0,
+     10.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    3.0,
+    14.0,
+    9.9
+   ],
+   "to": [
+    18.0,
+    15.0,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      1.0,
+      15.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      1.0,
+      16.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      9.9,
+      16.0,
+      11.1
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      4.9,
+      16.0,
+      6.1
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     0.0,
+     10.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  }
+ ]
+}

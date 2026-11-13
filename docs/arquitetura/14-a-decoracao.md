@@ -1075,6 +1075,14 @@ pneu) e a pilha de pneus tombada com os pneus deitados. Em volta das lixeiras e 
 na sarjeta o lixo que o vento junta, com a COTA por célula de 8 blocos de calçada (`LixoNasRuas.focosDaRua`); e o `Mobiliar` enche as
 manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho do aterro sanitário.
 
+## A frente 4R na decoração (a decoração parte 3, a onda 4, 10/11/2026: o gancho mínimo)
+As caras novas no fim do `Ambiente` (GARAGEM, ESPERA_DO_POSTO, SALA_DE_VACINA, SALA_DE_CURATIVO, ODONTOLOGIA, FARMACIA_BASICA; `Ambiente.da4R()`)
+e a linha POSTO_DE_SAUDE no `POR_NOME`; os casos no `Guardados.movel` (a garagem: o tambor ou a bancada; as salas do posto: o armário de
+remédios); o `Comodos4R` marca a zona do cômodo da garagem (pelo `Obras4R.garagemNoVolume`) e das salas do posto (pelo `PostosDeSaude.caraEm`),
+chamado pelo `Interiores.comodos`; o `Interiores.ambientes` respeita a zona. O consultório do posto é o CONSULTORIO da 2S (a receita do
+hospital); as outras salas nascem vazias (a 4S as mobilia). A garagem e o posto mudam as receitas só nas casas com garagem e nos postos: as
+provas da decoração de antes leem a regra de antes da 4R.
+
 ## Onde quebra, e como se percebe
 - **O cubo roxo no jogo:** um móvel no enum sem os JSON (rodar `python lab/gera_decoracao.py`); o BlocosDaDecoracaoTest reprova antes.
 - **Um tipo novo de prédio (o quartel, a fábrica):** o InterioresTest reprova o tipo das Ruínas sem a linha no `Ambiente.POR_NOME`
