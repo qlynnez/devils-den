@@ -39,6 +39,8 @@ public final class Interiores4S {
 		}
 		Saude4S.setores(p, v, comodos, base, salas);
 		Emergencia4S.comodos(p, v, comodos, base, salas);
+		// o posto de saúde da 4R (13/11/2026): as salas que nascem vazias, refeitas com as receitas da 4S
+		Saude4S.posto(p, v, comodos, base, salas);
 	}
 
 	/** O pós-passe da 4S no cômodo (no fim do Interiores.parteTres, depois do da 4A), com o sorteio da 4S do cômodo. */

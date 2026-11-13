@@ -42,7 +42,11 @@ public final class Saude4S {
 	/** Os cômodos da saúde (a lixeira de pedal: "todos os lugares de saúde"). */
 	static final Set<Ambiente> DA_SAUDE = EnumSet.of(Ambiente.FARMACIA, Ambiente.RECEPCAO, Ambiente.ENFERMARIA, Ambiente.CORREDOR_DO_HOSPITAL,
 			Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.LABORATORIO, Ambiente.FARMACIA_INTERNA, Ambiente.CENTRO_CIRURGICO, Ambiente.UTI,
-			Ambiente.RAIO_X, Ambiente.LAVANDERIA_HOSPITALAR, Ambiente.NECROTERIO);
+			Ambiente.RAIO_X, Ambiente.LAVANDERIA_HOSPITALAR, Ambiente.NECROTERIO, Ambiente.ESPERA_DO_POSTO, Ambiente.SALA_DE_VACINA,
+			Ambiente.SALA_DE_CURATIVO, Ambiente.ODONTOLOGIA, Ambiente.FARMACIA_BASICA);
+	/** As salas do POSTO DE SAÚDE que a 4R desenha vazias e a 4S mobília (o consultório do posto é o CONSULTORIO da 2S, com a receita dela). */
+	static final Set<Ambiente> DO_POSTO = EnumSet.of(Ambiente.ESPERA_DO_POSTO, Ambiente.SALA_DE_VACINA, Ambiente.SALA_DE_CURATIVO,
+			Ambiente.ODONTOLOGIA, Ambiente.FARMACIA_BASICA);
 
 	/**
 	 * Os ambientes de cada móvel da 4S na saúde (a complementaridade: o Frente4STest reprova o móvel fora da lista dele; o
@@ -51,16 +55,18 @@ public final class Saude4S {
 	 */
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.ofEntries(
 			Map.entry(Mobilia.CADEIRA_DE_PRESSAO, EnumSet.of(Ambiente.FARMACIA)),
-			Map.entry(Mobilia.GELADEIRA_DE_VACINAS, EnumSet.of(Ambiente.FARMACIA, Ambiente.FARMACIA_INTERNA, Ambiente.LABORATORIO)),
+			Map.entry(Mobilia.GELADEIRA_DE_VACINAS, EnumSet.of(Ambiente.FARMACIA, Ambiente.FARMACIA_INTERNA, Ambiente.LABORATORIO,
+					Ambiente.SALA_DE_VACINA, Ambiente.FARMACIA_BASICA)),
 			Map.entry(Mobilia.EXPOSITOR_GIRATORIO, EnumSet.of(Ambiente.FARMACIA, Ambiente.VENDINHA)),
 			Map.entry(Mobilia.CORRIMAO_DE_PAREDE, EnumSet.of(Ambiente.CORREDOR_DO_HOSPITAL)),
-			Map.entry(Mobilia.PORTA_PRONTUARIOS, EnumSet.of(Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.RECEPCAO, Ambiente.UTI)),
+			Map.entry(Mobilia.PORTA_PRONTUARIOS, EnumSet.of(Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.RECEPCAO, Ambiente.UTI, Ambiente.ESPERA_DO_POSTO)),
 			Map.entry(Mobilia.CARRO_DE_MEDICACAO, EnumSet.of(Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.FARMACIA_INTERNA, Ambiente.UTI)),
 			Map.entry(Mobilia.RESPIRADOR, EnumSet.of(Ambiente.UTI, Ambiente.TRIAGEM)),
-			Map.entry(Mobilia.CARRINHO_DE_CURATIVO, EnumSet.of(Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.CENTRO_CIRURGICO)),
+			Map.entry(Mobilia.CARRINHO_DE_CURATIVO, EnumSet.of(Ambiente.TRIAGEM, Ambiente.CONSULTORIO, Ambiente.CENTRO_CIRURGICO,
+					Ambiente.SALA_DE_VACINA, Ambiente.SALA_DE_CURATIVO, Ambiente.ODONTOLOGIA)),
 			Map.entry(Mobilia.NEGATOSCOPIO, EnumSet.of(Ambiente.CONSULTORIO, Ambiente.RAIO_X)),
 			Map.entry(Mobilia.APARELHO_DE_RAIO_X, EnumSet.of(Ambiente.RAIO_X)),
-			Map.entry(Mobilia.CADEIRA_DE_COLETA, EnumSet.of(Ambiente.LABORATORIO, Ambiente.TRIAGEM)),
+			Map.entry(Mobilia.CADEIRA_DE_COLETA, EnumSet.of(Ambiente.LABORATORIO, Ambiente.TRIAGEM, Ambiente.SALA_DE_VACINA)),
 			Map.entry(Mobilia.CARRO_DE_ANESTESIA, EnumSet.of(Ambiente.CENTRO_CIRURGICO)),
 			Map.entry(Mobilia.LAVABO_CIRURGICO, EnumSet.of(Ambiente.CENTRO_CIRURGICO, Ambiente.UTI)),
 			Map.entry(Mobilia.LAVADORA_INDUSTRIAL, EnumSet.of(Ambiente.LAVANDERIA_HOSPITALAR, Ambiente.LAVANDERIA_DO_PRESIDIO)),
@@ -68,7 +74,11 @@ public final class Saude4S {
 			Map.entry(Mobilia.BALANCA_ANTROPOMETRICA, EnumSet.of(Ambiente.TRIAGEM, Ambiente.CONSULTORIO)),
 			Map.entry(Mobilia.LIXEIRA_DE_PEDAL, EnumSet.copyOf(DA_SAUDE)),
 			// a maca de rodas da 1D no necrotério (o corpo que esperava a gaveta)
-			Map.entry(Mobilia.MACA, EnumSet.of(Ambiente.NECROTERIO)));
+			Map.entry(Mobilia.MACA, EnumSet.of(Ambiente.NECROTERIO)),
+			// o posto de saúde (13/11/2026): a cadeira de dentista na odontologia; a maca de exame da 2S na sala de curativo; a TV da espera
+			Map.entry(Mobilia.CADEIRA_DE_DENTISTA, EnumSet.of(Ambiente.ODONTOLOGIA)),
+			Map.entry(Mobilia.MACA_DE_EXAME, EnumSet.of(Ambiente.SALA_DE_CURATIVO)),
+			Map.entry(Mobilia.TV_NO_SUPORTE, EnumSet.of(Ambiente.ESPERA_DO_POSTO)));
 
 	// ---------------------------------------------------------------------------------------- as chances (proposta do agente)
 	static final double RAIO_X_NO_HOSPITAL = 0.6;
@@ -76,6 +86,10 @@ public final class Saude4S {
 	static final double LAVANDERIA_NO_HOSPITAL = 0.5;
 	/** O que define o lugar (até 80%: o aparelho no raio-x, as lavadoras na lavanderia, a câmara fria no necrotério). */
 	static final double DEFINE = 0.78;
+	/** O sorteio das receitas das salas do posto (a chave do cômodo; a 4S refaz as salas que a 4R desenha vazias). */
+	static final long CHAVE_DO_POSTO = 0x4503L;
+	static final double PRONTUARIOS_NA_ESPERA = 0.3;
+	static final double TV_NA_ESPERA = 0.4;
 	static final double PRESSAO_NA_FARMACIA = 0.35;
 	static final double GELADEIRA_NA_FARMACIA = 0.3;
 	static final double GELADEIRA_NA_INTERNA = 0.4;
@@ -221,6 +235,146 @@ public final class Saude4S {
 			Interiores4S.regraDoMundo(v, a);
 			salas[k] = new Interiores.Sala(a, p, salas[k].v, setor[k]);
 			salas[k].semQuadroNoAr();
+		}
+	}
+
+	// ================================================================================================= o posto de saúde
+
+	/**
+	 * O POSTO DE SAÚDE POR DENTRO (a lista §3.4, SA 33; a 4R desenha o posto e as salas, que nascem VAZIAS: o contrato
+	 * PostosDeSaude.salas, a zona do Comodos4R): a 4S refaz cada sala do posto com a receita dela e o sorteio da 4S do cômodo (as
+	 * receitas de sempre e o consultório, que é o CONSULTORIO da 2S com a receita dela, não andam). Na regra de antes, nada (as salas vazias).
+	 */
+	static void posto(Predio p, Volume v, List<Comodo> comodos, Ambiente[] base, Interiores.Sala[] salas) {
+		if (p.tipo() != Predio.Tipo.POSTO_DE_SAUDE) {
+			return;
+		}
+		for (int k = 0; k < comodos.size(); k++) {
+			if (!DO_POSTO.contains(base[k])) {
+				continue;
+			}
+			Comodo c = comodos.get(k);
+			Interiores.Arranjo a = new Interiores.Arranjo(c, p.estado(), false, sorteio(p.semente(), c, CHAVE_DO_POSTO), p.frente(), base[k]);
+			a.mundoX = p.x0();
+			a.mundoZ = p.z0();
+			receitaDoPosto(a, base[k], c.tamanho());
+			Interiores4S.regraDoMundo(v, a);
+			salas[k] = new Interiores.Sala(a, p, salas[k] != null ? salas[k].v : v, base[k]);
+			salas[k].semQuadroNoAr();
+		}
+	}
+
+	/** A receita da sala do posto (o refazer da 4S). */
+	static void receitaDoPosto(Interiores.Arranjo a, Ambiente amb, int n) {
+		switch (amb) {
+			// a ESPERA: a recepção de hoje (o balcão a 2 passos da porta, virado para as cadeiras de espera em fileiras, os vasos, o bebedouro,
+			// a cadeira de rodas, a papelada); o porta-prontuários e a TV vêm no pós-passe
+			case ESPERA_DO_POSTO -> Interiores.recepcao(a, n);
+			case SALA_DE_VACINA -> vacina(a, n);
+			case SALA_DE_CURATIVO -> curativo(a, n);
+			case ODONTOLOGIA -> odontologia(a, n);
+			case FARMACIA_BASICA -> farmaciaBasica(a, n);
+			default -> {
+			}
+		}
+	}
+
+	/**
+	 * A SALA DE VACINA: a GELADEIRA DE VACINAS encostada (o que define, em DEFINE: inteira com os frascos vazios ou entreaberta e vazia), a
+	 * mesa com a cadeira, a cadeira de coleta, o carrinho de curativo, o armário de remédios.
+	 */
+	private static void vacina(Interiores.Arranjo a, int n) {
+		if (a.r.nextDouble() < DEFINE && a.corrida(Mobilia.GELADEIRA_DE_VACINAS, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.7, 0.3);
+			}
+		}
+		if (n >= 6 && a.r.nextDouble() < 0.6) {
+			a.corridaComCadeiras(Mobilia.MESA_DE_ESCRITORIO, 1, Mobilia.CADEIRA_GIRATORIA, 0.8);
+		}
+		if (a.r.nextDouble() < 0.4 && a.corrida(Mobilia.CADEIRA_DE_COLETA, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.6, 0.25, 0.15);
+			}
+		}
+		if (a.r.nextDouble() < 0.3 && a.corrida(Mobilia.CARRINHO_DE_CURATIVO, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.7, 0.1, 0.2);
+			}
+		}
+		if (a.r.nextDouble() < 0.3) {
+			a.corrida(Mobilia.ARMARIO_DE_REMEDIOS, 1);
+		}
+	}
+
+	/**
+	 * A SALA DE CURATIVO: o CARRINHO DE CURATIVO (o que define, em DEFINE: o de curativo, o vazio), a maca de exame encostada, o soro, o
+	 * armário de remédios.
+	 */
+	private static void curativo(Interiores.Arranjo a, int n) {
+		if (a.r.nextDouble() < 0.75) {
+			a.corrida(Mobilia.MACA_DE_EXAME, 1);
+		}
+		if (a.r.nextDouble() < DEFINE && a.corrida(Mobilia.CARRINHO_DE_CURATIVO, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.75, 0, 0.25);
+			}
+		}
+		if (a.r.nextDouble() < 0.35) {
+			a.corrida(Mobilia.SUPORTE_DE_SORO, 1);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.corrida(Mobilia.ARMARIO_DE_REMEDIOS, 1);
+		}
+	}
+
+	/**
+	 * A ODONTOLOGIA: a CADEIRA DE DENTISTA (o que define, em DEFINE; de dois blocos, a cabeceira na parede ou solta: a verde-água e a azul,
+	 * o refletor pendurado, sem o refletor, o vinil rasgado), o carrinho de instrumental, o armário de remédios, a mesa com a cadeira.
+	 */
+	private static void odontologia(Interiores.Arranjo a, int n) {
+		if (a.r.nextDouble() < DEFINE && (a.duploNaParede(Mobilia.CADEIRA_DE_DENTISTA) || a.duploSolto(Mobilia.CADEIRA_DE_DENTISTA))) {
+			int v = Interiores4S.pesos(a.r, 0.3 * (0.6 + 0.4 * a.estadoDoPredio), 0.3 * (0.6 + 0.4 * a.estadoDoPredio), 0.1, 0.1, 0.1, 0.1);
+			for (int i : a.c.celulas) {
+				if (a.ocupa[i] == Mobilia.CADEIRA_DE_DENTISTA) {
+					a.variante[i] = v;
+				}
+			}
+		}
+		if (a.r.nextDouble() < 0.5 && a.corrida(Mobilia.CARRINHO_DE_CURATIVO, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.15, 0.7, 0.15);
+			}
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.corrida(Mobilia.ARMARIO_DE_REMEDIOS, 1);
+		}
+		if (n >= 8 && a.r.nextDouble() < 0.3) {
+			a.corridaComCadeiras(Mobilia.MESA_DE_ESCRITORIO, 1, Mobilia.CADEIRA_GIRATORIA, 0.8);
+		}
+	}
+
+	/**
+	 * A FARMÁCIA BÁSICA: as PRATELEIRAS DE REMÉDIO na parede (o que define: 1 ou 2 fileiras), o balcão, o armário de remédios, a geladeira de
+	 * vacinas, as caixas.
+	 */
+	private static void farmaciaBasica(Interiores.Arranjo a, int n) {
+		for (int k = 1 + (n >= 10 && a.r.nextDouble() < 0.5 ? 1 : 0); k > 0; k--) {
+			a.corrida(Mobilia.PRATELEIRA_DE_REMEDIOS, 2 + a.r.nextInt(3));
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.BALCAO, 1 + a.r.nextInt(2));
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.corrida(Mobilia.ARMARIO_DE_REMEDIOS, 1);
+		}
+		if (a.r.nextDouble() < 0.25 && a.corrida(Mobilia.GELADEIRA_DE_VACINAS, 1) != null) {
+			for (int[] e : a.daCorrida) {
+				a.variante[e[1] * a.w + e[0]] = estrago(a, 0.6, 0.4);
+			}
+		}
+		if (a.r.nextDouble() < 0.3) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
 		}
 	}
 
@@ -454,6 +608,14 @@ public final class Saude4S {
 			case RAIO_X -> {
 				if (r.nextDouble() < NEGATOSCOPIO_NO_RAIO_X) {
 					negatoscopio(s, q);
+				}
+			}
+			case ESPERA_DO_POSTO -> {
+				if (r.nextDouble() < PRONTUARIOS_NA_ESPERA) {
+					portaProntuarios(s, q);
+				}
+				if (n >= 8 && r.nextDouble() < TV_NA_ESPERA) {
+					s.naParedeDaParteTres(Mobilia.TV_NO_SUPORTE, q, r.nextDouble() < 0.85 ? 0 : 1);
 				}
 			}
 			default -> {

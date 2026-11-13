@@ -56,11 +56,14 @@ final class IrNa4S {
 			"espelho", "espelho_estilhacado", "espelhos_emendados", "regua", "regua_faixas", "tripe", "tripe_caido", "bandeja_delegacia",
 			"grade_delegacia");
 	static final List<String> DO_PRESIDIO = List.of("costura", "cabeca_caida", "maquina_de_pedal", "maquina_coberta_costura", "lavanderia_presidio",
-			"bandeja", "bandeja_virada", "grade_entortada", "grade_serrada", "porta_arrancada");
+			"lavadora_presidio", "bandeja", "bandeja_virada", "grade_entortada", "grade_serrada", "porta_arrancada");
 	static final List<String> DO_QUARTEL = List.of("epr", "epr_caido", "cilindro_rolado", "mangueira", "mangueira_curva", "mangueira_ponta",
 			"mangueira_enrolada", "abrigo_quartel");
 	static final List<String> DO_ABRIGO = List.of("abrigo", "abrigo_quebrado", "abrigo_aberto", "abrigo_meio_fora", "abrigo_acionador",
 			"abrigo_terminal", "abrigo_metro", "abrigo_industria");
+	/** O posto de saúde da 4R por dentro (13/11/2026): as salas pelo meio, a cadeira de dentista e o refletor pendurado. */
+	static final List<String> DO_POSTO = List.of("posto_espera", "sala_de_vacina", "sala_de_curativo", "odontologia", "farmacia_basica",
+			"consultorio_posto", "dentista", "dentista_refletor");
 	static final int[] ALCANCES = {2000, 6000, 16000};
 	static final int[] ALCANCES_LONGE = {4000, 16000, 32000};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
@@ -77,6 +80,7 @@ final class IrNa4S {
 		l.addAll(DO_PRESIDIO);
 		l.addAll(DO_QUARTEL);
 		l.addAll(DO_ABRIGO);
+		l.addAll(DO_POSTO);
 		return l;
 	}
 
@@ -105,7 +109,8 @@ final class IrNa4S {
 	/** A coisa é o cômodo (o meio dele) e não uma peça? */
 	static boolean eComodo(String coisa) {
 		return switch (coisa) {
-			case "raio_x", "lavanderia", "necroterio", "sala_de_provas", "cartorio", "costura", "lavanderia_presidio" -> true;
+			case "raio_x", "lavanderia", "necroterio", "sala_de_provas", "cartorio", "costura", "lavanderia_presidio", "posto_espera", "sala_de_vacina",
+					"sala_de_curativo", "odontologia", "farmacia_basica", "consultorio_posto" -> true;
 			default -> false;
 		};
 	}
@@ -120,6 +125,12 @@ final class IrNa4S {
 			case "cartorio" -> Ambiente.CARTORIO;
 			case "costura" -> Ambiente.OFICINA_DE_COSTURA;
 			case "lavanderia_presidio" -> Ambiente.LAVANDERIA_DO_PRESIDIO;
+			case "posto_espera" -> Ambiente.ESPERA_DO_POSTO;
+			case "sala_de_vacina" -> Ambiente.SALA_DE_VACINA;
+			case "sala_de_curativo" -> Ambiente.SALA_DE_CURATIVO;
+			case "odontologia" -> Ambiente.ODONTOLOGIA;
+			case "farmacia_basica" -> Ambiente.FARMACIA_BASICA;
+			case "consultorio_posto" -> Ambiente.CONSULTORIO;
 			default -> null;
 		};
 	}
@@ -208,6 +219,9 @@ final class IrNa4S {
 			case "abrigo_meio_fora" -> mo == Mobilia.ABRIGO_DE_MANGUEIRA && v == 4;
 			case "abrigo_acionador" -> mo == Mobilia.ABRIGO_DE_MANGUEIRA && v == 5;
 			case "abrigo_terminal" -> mo == Mobilia.ABRIGO_DE_MANGUEIRA && (am == Ambiente.SAGUAO || am == Ambiente.ESPERA);
+			case "lavadora_presidio" -> mo == Mobilia.LAVADORA_INDUSTRIAL && am == Ambiente.LAVANDERIA_DO_PRESIDIO;
+			case "dentista" -> mo == Mobilia.CADEIRA_DE_DENTISTA && !m.pes();
+			case "dentista_refletor" -> mo == Mobilia.CADEIRA_DE_DENTISTA && v == 2 && !m.pes();
 			default -> false;
 		};
 	}
@@ -225,6 +239,9 @@ final class IrNa4S {
 		}
 		if (DO_QUARTEL.contains(coisa)) {
 			return t == Predio.Tipo.BOMBEIROS;
+		}
+		if (DO_POSTO.contains(coisa)) {
+			return t == Predio.Tipo.POSTO_DE_SAUDE;
 		}
 		return switch (coisa) {
 			case "abrigo", "abrigo_quebrado", "abrigo_aberto", "abrigo_meio_fora", "abrigo_acionador" -> t == Predio.Tipo.SHOPPING

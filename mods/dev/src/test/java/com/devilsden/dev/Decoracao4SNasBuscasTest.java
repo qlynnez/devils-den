@@ -28,7 +28,8 @@ class Decoracao4SNasBuscasTest {
 	static Rodovias mundo;
 
 	static final Set<String> PRECISAM = Set.of("raio_x", "lavanderia", "necroterio", "leito_de_uti", "corrimao", "pressao", "geladeira",
-			"expositor", "sala_de_provas", "cartorio", "espelho", "epr", "mangueira", "costura", "bandeja", "abrigo", "abrigo_metro", "abrigo_industria");
+			"expositor", "sala_de_provas", "cartorio", "espelho", "epr", "mangueira", "costura", "bandeja", "abrigo", "abrigo_metro", "abrigo_industria",
+			"posto_espera", "sala_de_vacina", "sala_de_curativo", "dentista");
 
 	@BeforeAll
 	static void montar() throws IOException {

@@ -628,7 +628,7 @@ public final class Interiores {
 		}
 	}
 
-	private static void recepcao(Arranjo a, int n) {
+	static void recepcao(Arranjo a, int n) {
 		// o retoque da 1ª leva: o balcão a 2 passos da porta da FRENTE (a fachada), virado para ela, e as fileiras de cadeiras viradas para
 		// o balcão, atrás dele, com o corredor no meio
 		// o retoque da 3ª leva (16/10/2026): as cadeiras VIRADAS PARA O BALCÃO (o rumo do meio do cômodo para ele), em fileiras a partir de 2

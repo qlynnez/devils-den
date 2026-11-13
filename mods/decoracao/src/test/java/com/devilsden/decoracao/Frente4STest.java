@@ -175,6 +175,9 @@ class Frente4STest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
+		// a frente 4R (no main desde 13/11/2026) muda a casa, o banco, o posto, a escola, a praça e o parque: as digitais do main de antes da 4S
+		// são as de antes da 4R (o main a5e4e3a6, com a 4A): esta prova é na regra de antes das duas
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa4S.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		long terminal = RegraDa4S.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.TERMINAL, 24, 1)));
 		long presidio = RegraDa4S.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.PRESIDIO, 24, 2)));
@@ -184,10 +187,14 @@ class Frente4STest {
 		}
 		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 4S");
 		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 4S");
+			return null;
+		});
 	}
 
 	@Test
 	void comA4SSoMudamOsLugaresDela() {
+		// na regra de antes da 4R (a 4R muda a casa, o banco, o posto, a escola, a praça e o parque: o que muda aqui é só o da 4S)
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra());
 		List<Tipo> mudaram = new ArrayList<>();
 		for (Tipo t : InterioresTest.TIPOS) {
@@ -204,6 +211,8 @@ class Frente4STest {
 		for (Tipo t : List.of(Tipo.HOSPITAL, Tipo.FARMACIA, Tipo.DELEGACIA, Tipo.BOMBEIROS)) {
 			assertTrue(mudaram.contains(t), "a 4S não mudou " + t);
 		}
+			return null;
+		});
 	}
 
 	/**
@@ -297,8 +306,9 @@ class Frente4STest {
 		for (Map<Mobilia, Set<Ambiente>> t : List.of(Saude4S.ONDE, Emergencia4S.ONDE)) {
 			t.forEach((mo, onde) -> {
 				for (Ambiente a : onde) {
-					// (o metrô e a indústria não são prédios: o abrigo neles é o oAbrigoNoMetro e o oAbrigoNaIndustria)
-					if (a == Ambiente.PLATAFORMA_DO_METRO || a == Ambiente.MEZANINO_DO_METRO
+					// (o metrô e a indústria não são prédios: o abrigo neles é o oAbrigoNoMetro e o oAbrigoNaIndustria; as salas do posto de
+					// saúde contam no oPostoPorDentro)
+					if (a == Ambiente.PLATAFORMA_DO_METRO || a == Ambiente.MEZANINO_DO_METRO || Saude4S.DO_POSTO.contains(a)
 							|| mo == Mobilia.ABRIGO_DE_MANGUEIRA && (a == Ambiente.GALPAO || a == Ambiente.USINAGEM)) {
 						continue;
 					}
@@ -407,6 +417,120 @@ class Frente4STest {
 		System.out.printf(Locale.ROOT, "[medida] a regra do mundo na conta da 4S: %d prédios, %d altos da 4S, %d que avançam na frente%n", predios,
 				altos, avancam);
 		assertTrue(predios > 200 && altos > 0 && avancam > 0, "a amostra da regra do mundo é pequena");
+	}
+
+	// ================================================================================================= o posto de saúde
+
+	/** Os postos de saúde da amostra (o tipo da 4R: de 1 andar, de reboco; de frente 10 a 22 e de fundo 10 a 18, as quatro frentes). */
+	static List<Predio> postos(int quantos) {
+		SplittableRandom r = new SplittableRandom(0x4540_5700L);
+		List<Predio> l = new ArrayList<>();
+		Predio.Frente[] frentes = Predio.Frente.values();
+		for (int k = 0; k < quantos; k++) {
+			int w = 10 + r.nextInt(13);
+			int d = 10 + r.nextInt(9);
+			Predio.Frente f = frentes[r.nextInt(frentes.length)];
+			boolean ns = f == Predio.Frente.NORTE || f == Predio.Frente.SUL;
+			int x0 = r.nextInt(4000) - 2000;
+			int z0 = r.nextInt(4000) - 2000;
+			double estado = 0.3 + 0.65 * r.nextDouble();
+			l.add(new Predio(Tipo.POSTO_DE_SAUDE, x0, z0, x0 + (ns ? w : d) - 1, z0 + (ns ? d : w) - 1, 1, 64 + r.nextInt(8),
+					Predio.Estilo.REBOCO, f, estado, r.nextLong()));
+		}
+		return l;
+	}
+
+	/** O que define cada sala do posto (a peça que diz o que a sala é). */
+	static final Map<Ambiente, Set<Mobilia>> DEFINE_O_POSTO = Map.of(Ambiente.ESPERA_DO_POSTO, Set.of(Mobilia.CADEIRA_DE_ESPERA, Mobilia.BALCAO,
+			Mobilia.BALCAO_COM_CAIXA), Ambiente.SALA_DE_VACINA, Set.of(Mobilia.GELADEIRA_DE_VACINAS), Ambiente.SALA_DE_CURATIVO,
+			Set.of(Mobilia.CARRINHO_DE_CURATIVO), Ambiente.ODONTOLOGIA, Set.of(Mobilia.CADEIRA_DE_DENTISTA), Ambiente.FARMACIA_BASICA,
+			Set.of(Mobilia.PRATELEIRA_DE_REMEDIOS));
+
+	/**
+	 * O POSTO DE SAÚDE POR DENTRO (a lista §3.4, SA 33): nos postos da amostra, na regra de antes da 4S nenhum móvel dela (as salas da 4R
+	 * vazias); com a 4S, os móveis de antes no lugar fora das salas do posto (o consultório, que é o da 2S, e o banheiro); o novo fora delas
+	 * é da 4S (o pós-passe do consultório); cada peça nos ambientes dela; cada sala com a peça que a define em 50 a 85% delas (a cadeira de
+	 * dentista, o que define a odontologia, até os 80% da regra, mais a folga da amostra); as variantes da cadeira de dentista (o refletor
+	 * pendurado); a regra do mundo (o InterioresTest.conferir).
+	 */
+	@Test
+	void oPostoPorDentro() {
+		Map<Ambiente, int[]> salas = new java.util.EnumMap<>(Ambiente.class);
+		Map<String, Integer> pecas = new TreeMap<>();
+		int[] n = new int[4];
+		for (Predio p : postos(160)) {
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Interiores.Mobiliado antes = RegraDa4S.naRegraDeAntes(() -> Interiores.mobiliado(p, v));
+			Interiores.Mobiliado hoje = Interiores.mobiliado(p, v);
+			Frente4ATest.Visto vh = new Frente4ATest.Visto(p, v, comodos, hoje);
+			InterioresTest.conferir(p, v, hoje.moveis(), new HashMap<>());
+			Set<String> deHoje = new HashSet<>();
+			for (Interiores.Movel m : hoje.moveis()) {
+				deHoje.add(m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia());
+			}
+			Set<String> deAntes = new HashSet<>();
+			for (Interiores.Movel m : antes.moveis()) {
+				assertTrue(!NOVOS.contains(m.mobilia()), "na regra de antes da 4S, um móvel da 4S no posto: " + m);
+				String chave = m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia();
+				deAntes.add(chave);
+				Ambiente am = vh.ambiente(vh.comodo(m));
+				if (!Saude4S.DO_POSTO.contains(am)) {
+					assertTrue(deHoje.contains(chave), "o móvel de antes saiu do lugar fora das salas do posto: " + m + " (" + am + ")");
+					n[1]++;
+				}
+			}
+			for (Interiores.Movel m : hoje.moveis()) {
+				Ambiente am = vh.ambiente(vh.comodo(m));
+				Set<Ambiente> onde = Interiores.ONDE_DA_PARTE_3.get(m.mobilia());
+				if (NOVOS.contains(m.mobilia()) && onde != null) {
+					assertTrue(onde.contains(am), "fora dos ambientes dele no posto: " + m + " (" + am + ")");
+				}
+				if (Saude4S.DO_POSTO.contains(am)) {
+					pecas.merge(m.mobilia().name() + "@" + am, 1, Integer::sum);
+					if (m.mobilia() == Mobilia.CADEIRA_DE_DENTISTA && !m.pes()) {
+						pecas.merge("CADEIRA_DE_DENTISTA#v" + m.variante(), 1, Integer::sum);
+					}
+					n[2]++;
+				} else if (!deAntes.contains(m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia())) {
+					assertTrue(NOVOS.contains(m.mobilia()), "o novo fora das salas do posto não é da 4S: " + m + " (" + am + ")");
+					n[3]++;
+				}
+			}
+			for (int k = 0; k < comodos.size(); k++) {
+				Ambiente am = vh.ambiente(k);
+				if (!Saude4S.DO_POSTO.contains(am)) {
+					continue;
+				}
+				int[] c = salas.computeIfAbsent(am, x -> new int[2]);
+				c[0]++;
+				boolean define = false;
+				for (Interiores.Movel m : hoje.moveis()) {
+					define |= vh.comodo(m) == k && DEFINE_O_POSTO.get(am).contains(m.mobilia());
+				}
+				c[1] += define ? 1 : 0;
+			}
+			n[0]++;
+		}
+		StringBuilder t = new StringBuilder();
+		salas.forEach((am, c) -> t.append(String.format(Locale.ROOT, " %s %d de %d (%.2f);", am, c[1], c[0], c[1] / (double) c[0])));
+		System.out.printf(Locale.ROOT, "[medida] o posto por dentro: %d postos, %d móveis de antes no lugar, %d nas salas do posto, %d da 4S no "
+				+ "consultório e na espera de fora delas; o que define cada sala:%s as peças %s%n", n[0], n[1], n[2], n[3], t, pecas);
+		for (Ambiente am : Saude4S.DO_POSTO) {
+			int[] c = salas.get(am);
+			assertTrue(c != null && c[0] > 0, "nenhuma sala " + am + " na amostra dos postos");
+			double f = c[1] / (double) c[0];
+			assertTrue(f >= 0.5, am + ": a peça que a define em menos da metade das salas: " + f);
+			if (am != Ambiente.ESPERA_DO_POSTO && am != Ambiente.FARMACIA_BASICA) {
+				assertTrue(f <= 0.85, am + ": o que a define acima de 80% (com a folga da amostra): " + f);
+			}
+		}
+		assertTrue(pecas.getOrDefault("CADEIRA_DE_DENTISTA#v2", 0) > 0, "nenhuma cadeira de dentista com o refletor pendurado");
+		for (String k : List.of("GELADEIRA_DE_VACINAS@SALA_DE_VACINA", "CADEIRA_DE_COLETA@SALA_DE_VACINA", "CARRINHO_DE_CURATIVO@SALA_DE_CURATIVO",
+				"MACA_DE_EXAME@SALA_DE_CURATIVO", "CADEIRA_DE_DENTISTA@ODONTOLOGIA", "PRATELEIRA_DE_REMEDIOS@FARMACIA_BASICA",
+				"LIXEIRA_DE_PEDAL@ODONTOLOGIA", "PORTA_PRONTUARIOS@ESPERA_DO_POSTO")) {
+			assertTrue(pecas.getOrDefault(k, 0) > 0, "nenhum " + k + " na amostra dos postos");
+		}
 	}
 
 	// ================================================================================================= o custo

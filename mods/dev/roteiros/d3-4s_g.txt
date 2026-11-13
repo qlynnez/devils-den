@@ -1,0 +1,86 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 7 (o posto de saúde por dentro, depois da 4R: cada sala de 3/4; a cadeira de dentista no mundo; o abrigo com o acionador e a lavadora do presídio de perto), num mundo NOVO (teste_d3_4s_g), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro de 3/4 com a espera de 25 s na chegada e a visão noturna.
+mundo teste_d3_4s_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir posto_espera 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_posto_espera_0
+comando dd decoracao4s ir posto_espera 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_posto_espera_1
+comando dd decoracao4s ir consultorio_posto 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_consultorio_posto_0
+comando dd decoracao4s ir sala_de_vacina 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_vacina_0
+comando dd decoracao4s ir sala_de_vacina 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_vacina_1
+comando dd decoracao4s ir sala_de_curativo 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_curativo_0
+comando dd decoracao4s ir sala_de_curativo 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_curativo_1
+comando dd decoracao4s ir odontologia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_odontologia_0
+comando dd decoracao4s ir odontologia 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_odontologia_1
+comando dd decoracao4s ir farmacia_basica 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_farmacia_basica_0
+comando dd decoracao4s ir farmacia_basica 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_farmacia_basica_1
+comando dd decoracao4s ir dentista 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_dentista_0
+comando dd decoracao4s ir dentista 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_dentista_1
+comando dd decoracao4s ir dentista_refletor 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_dentista_refletor_0
+comando dd decoracao4s ir abrigo_acionador 0 frente 4 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_acionador_0
+comando dd decoracao4s ir abrigo_acionador 1 frente 4 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_acionador_1
+comando dd decoracao4s ir lavadora_presidio 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavadora_presidio_0
+comando dd decoracao4s ir lavadora_presidio 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavadora_presidio_1
