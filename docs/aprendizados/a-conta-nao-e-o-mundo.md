@@ -1,6 +1,6 @@
 ---
 title: A conta não é o mundo: o que vai ao jogo se prova no que o mundo aceita
-atualizado: 12/11/2026
+atualizado: 13/11/2026
 forca: FORTE
 tema: build
 responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo" · "a peça planejada não nasceu" · "sumiu na meia laje"
@@ -44,6 +44,9 @@ o item seria recusado; na dúvida, lê o save.
   `InterioresDoMetro.assentaNoPlano`). A do ponto da avenida caía na frente do banco, na laje do asfalto: agora vai na ponta da
   plataforma, de lado do banco. E a lixeira do mercado da 1ª busca caía no entulho do estrago (no save, a rocha destruída), e o mundo a
   recusa, como deve.
+- **10 a 13/11/2026, a frente 4R (as obras que dependem do terreno):** a conta põe a pista de obstáculos e o pórtico caído, as macas,
+  o extintor dos tanques, o tombador erguido e o torto, a caçamba da oficina (só nas minas grandes), o auto de linha e o sinal caído. O
+  jogo não os achou a até 32.000 blocos de duas origens: as bases e as minas dependem do terreno, e as fotos deles são as da vitrine.
 
 ## Como usar
 - **Ao medir uma colocação nova:** além de contar no plano, chame a regra de colocação do mundo (o `Mobiliar.cabe`, o

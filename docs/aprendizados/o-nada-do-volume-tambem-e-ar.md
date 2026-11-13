@@ -1,6 +1,6 @@
 ---
 title: No Volume do prédio, o NADA também é vazio: a busca que pede o AR perde o vão entre as árvores do parque
-atualizado: 05/11/2026
+atualizado: 13/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "o parque não tem nenhum" · "a árvore nunca recebe" · "a busca das células vazias acha pouco"
@@ -15,6 +15,9 @@ responde: "o parque não tem nenhum" · "a árvore nunca recebe" · "a busca das
 - **05/11/2026, a frente 3I:** a busca dos ganchos (a sacola no tronco morto do parque) pedia a célula de AR ao lado do tronco: o parque,
   que é quase todo NADA, deu 5 células em 7 cidades e nenhuma sacola. Aceitando o NADA, 11 sacolas no tronco; o chão da base passou a
   ser o sólido.
+- **11/11/2026, a frente 4R (o tombador debaixo do teto):** o tombador deitado saiu DENTRO do galpão do lote dos silos, entre as
+  estantes da 3I: o lugar só pedia 3 blocos livres de altura. Agora ele vai só a céu aberto, com a coluna inteira vazia até o alto da
+  obra: 64 dos 178 lotes de grãos (36%; a lista dizia 40%).
 
 ## Como usar
 - Antes de escrever a busca no Volume, decida se ela procura o vazio (o AR e o NADA) ou o firme (a peça sólida).
