@@ -1,6 +1,6 @@
 ---
 title: A foto de dentro pede a visão noturna, e debaixo de um teto baixo o "ir" não serve
-atualizado: 12/11/2026
+atualizado: 13/11/2026
 forca: ÚTIL
 tema: build
 responde: "a foto saiu escura" · "a foto do hangar, do galpão ou do metrô" · "a câmera parou colada na peça, olhando de cima" · "a foto debaixo do avião"
@@ -18,6 +18,10 @@ responde: "a foto saiu escura" · "a foto do hangar, do galpão ou do metrô" ·
 - **10/11/2026, a frente 4A:** na rodada sem ela, o hangar, o galpão, o refeitório sem janela e o metrô saíram escuros (o reator e o
   metrô na `d3-4a_c`); refeitos com ela na `d3-4a_d` e na `_e`. O macaco erguido debaixo da asa saiu pelo `tp` na `d3-4a_f`, de leste,
   de oeste e de norte; a de sul caiu dentro do avião.
+- **13/11/2026, a frente 4S (o chão visto do teto):** os 7 cômodos novos fotografados pelo meio com `cima 7 7` saíram todos como o
+  chão visto do teto: a câmera esbarra no teto e olha para baixo.
+  - O cômodo se fotografa de 3/4, do meio dele (`diagonal 3 1`).
+  - A peça de parede no alto saiu cortada na beira de cima com `frente 3 0`; com 4 blocos de distância, ela sai inteira.
 
 ## Como usar
 - No roteiro gerado, ponha a visão noturna no começo, antes da primeira foto de dentro.

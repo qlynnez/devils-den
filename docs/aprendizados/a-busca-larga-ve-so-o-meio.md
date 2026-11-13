@@ -1,6 +1,6 @@
 ---
 title: A busca larga pelas plantas de perto vê só o meio do retângulo; para buscar longe, peça a planta de cada cidade
-atualizado: 06/11/2026
+atualizado: 13/11/2026
 forca: FORTE
 tema: build
 responde: "a busca do /dd não achou nenhum" · "vou buscar a 24.000 blocos" · "a busca está lenta" · "o plantasPerto acha a cidade?"
@@ -16,6 +16,11 @@ responde: "a busca do /dd não achou nenhum" · "vou buscar a 24.000 blocos" · 
 ## O que foi medido
 - **06/11/2026, a frente 4C (a semente 20261003):** a busca da viatura a 24.000 blocos pelo `plantasPerto` não achou nenhuma; cidade
   por cidade, a mais perto estava a 8.242 blocos, e a busca ficou mais rápida (os 570 lotes de ruína do retângulo saíram da conta).
+- **13/11/2026, a frente 4S (as variantes raras):** o armário arrombado, o espelho estilhaçado, o rolo da mangueira e o cilindro rolado
+  não se acharam a 16.000 blocos da metrópole das rodadas.
+  - A busca delas vai a 32.000.
+  - O conjunto emendado se busca pela ponta: o do meio só existe no de 3.
+  - O teste das buscas roda num mundo de mentira: o ponto da foto se confere no log da rodada, não no teste.
 
 ## Como usar
 - Antes de concluir "não existe no mundo", confira o alcance da busca: a que pergunta às plantas de perto vê ~6.000 blocos em volta
