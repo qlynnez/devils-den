@@ -39,6 +39,9 @@ loom {
 // mina), o executor de 3584 MB caiu sem memória na 17ª classe (o OutOfMemoryError no Roteador das Ruínas: o que as classes deixam vivo
 // nos guardados das Ruínas soma); com 4608 MB, no 233º teste (o NaMineradoraTest). 6144 MB (a máquina tem 22,7 GB; um build inteiro por
 // vez); quem segura memória entre as classes (as Ruínas) continua para investigar.
+// ⛑ As 5 linhas da 4R e os últimos cortes (13/11/2026): mais 6 classes pesadas (o lixão, a garagem e o heliponto, a fita e o metrô, as malas,
+// o patinete encostado): um executor novo a cada 40 classes, para o que elas deixam vivo nos guardados das Ruínas não somar até o fim.
 test {
 	maxHeapSize = '6144m'
+	forkEvery = 40
 }
