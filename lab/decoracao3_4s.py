@@ -351,6 +351,26 @@ def materiais(t):
             return t.fim(m)
         return gerar
 
+    def rolo_de_lona(nome, gasto):
+        """O ROLO DA MANGUEIRA MEIO ENROLADA visto de cima: a espiral da lona creme (a mesma cor da mangueira estendida) em volta do meio
+        (8, 8), as frestas escuras entre as voltas e o furo do meio; opaca (o rolo é um octógono no modelo, os cantos ficam fora dele)."""
+        r = rng(nome, gasto)
+        m = t.base((214, 204, 176), r, 8)
+        for y in range(N):
+            for x in range(N):
+                dx = x + 0.5 - 8
+                dy = y + 0.5 - 8
+                d = (dx * dx + dy * dy) ** 0.5
+                ang = np.arctan2(dy, dx) / (2 * np.pi)
+                if d < 1.3:
+                    m[y, x, :3] = (70, 62, 50)
+                elif (d / 2.0 + ang) % 1.0 < 0.3:
+                    m[y, x, :3] *= 0.62
+        if gasto:
+            t.manchas(m, r, 4, (120, 100, 70), (1.5, 3), 0.5)
+            t.poeira(m, r, 0.12)
+        return t.fim(m)
+
     # ---------------------------------------------------------------------------------------------------- a saúde
 
     def vinil(cor, rasgado=False):
@@ -518,22 +538,36 @@ def materiais(t):
             if qual == "torax":
                 # o tórax: o tecido cinza-azulado, os dois PULMÕES escuros, o mediastino e a coluna claros no meio, as COSTELAS em arco
                 # descendo para fora por cima dos pulmões e as CLAVÍCULAS no alto
-                m[..., :3] = (66, 72, 86)
-                for cx in (3.8, 12.2):
-                    m[((xx - cx) / 3.2) ** 2 + ((yy - 8.5) / 5.6) ** 2 < 1, :3] = (16, 18, 24)
-                m[1:15, 7:9, :3] = osso
-                m[6:12, 6:10, :3] = np.maximum(m[6:12, 6:10, :3], (150, 156, 166))
-                for y0 in (4, 6, 8, 10, 12):
+                # (13/11/2026, a foto da vitrine: as costelas de 2 em 2 linhas faziam uma escada; agora finas, de 3 em 3, cada uma
+                # saindo reta da coluna e caindo para fora, com duas linhas escuras do pulmão entre elas)
+                m[..., :3] = (62, 68, 82)
+                for cx in (4.2, 11.8):
+                    m[((xx - cx) / 3.0) ** 2 + ((yy - 8.2) / 5.4) ** 2 < 1, :3] = (16, 18, 26)
+                coracao = ((xx - 9.6) / 2.6) ** 2 + ((yy - 10.6) / 2.4) ** 2 < 1
+                m[coracao, :3] = np.maximum(m[coracao, :3], (96, 102, 116))
+                m[1:15, 7:9, :3] = (176, 182, 192)
+                for y in range(2, 15, 2):
+                    m[y, 7:9, :3] = (136, 142, 154)
+                for y0 in (4, 7, 10):
                     for d in range(1, 7):
-                        y = y0 + (d - 1) // 2
+                        y = y0 + (0 if d <= 2 else 1 if d <= 5 else 2)
                         for x in (7 - d, 8 + d):
                             if 0 <= x < N and y < N:
-                                m[y, x, :3] = meio_osso if d > 4 else (172, 178, 188)
-                m[2, 1:7, :3] = osso
-                m[2, 9:15, :3] = osso
+                                m[y, x, :3] = (150, 158, 170) if d <= 4 else meio_osso
+                m[2, 2:7, :3] = osso
+                m[2, 9:14, :3] = osso
+                m[3, 1, :3] = meio_osso
+                m[3, 14, :3] = meio_osso
             elif qual == "mao":
                 # a mão: o rádio e a ulna do antebraço embaixo, os ossinhos do punho, os metacarpos abrindo em leque e os dedos com as
                 # falanges (as juntas escuras); o polegar de lado
+                # a carne em volta dos ossos (o cinza do tecido: a palma, os dedos e o polegar), para ler como mão e não como letra
+                pele = (50, 56, 70)
+                m[8:16, 4:13, :3] = pele
+                for x, topo in ((5, 3), (7, 1), (9, 2), (11, 4)):
+                    m[max(topo - 1, 0):9, x - 1:x + 2, :3] = pele
+                for k in range(4):
+                    m[10 - k, max(3 - k, 0):7 - k, :3] = pele
                 m[13:16, 6:8, :3] = osso
                 m[13:16, 9:11, :3] = osso
                 m[11:13, 6:11, :3] = meio_osso
@@ -545,6 +579,10 @@ def materiais(t):
                     m[10 - k, 4 - k, :3] = osso
                     m[10 - k, 5 - k, :3] = osso
             else:
+                # a perna em volta dos ossos (o cinza do tecido, mais larga no joelho), para ler como perna e não como letra
+                pele = (50, 56, 70)
+                m[:, 3:14, :3] = pele
+                m[4:11, 2:15, :3] = pele
                 m[0:6, 6:10, :3] = osso
                 m[6:8, 5:11, :3] = osso
                 m[5:8, 11:13, :3] = meio_osso
@@ -726,6 +764,7 @@ def materiais(t):
         "d4s_mangueira_chao": mangueira_chao("limpa"),
         "d4s_mangueira_suja": mangueira_chao("suja"),
         "d4s_mangueira_rasgada": mangueira_chao("rasgada"),
+        "d4s_rolo_de_lona": rolo_de_lona,
         # a saúde
         "d4s_vinil_petroleo": vinil((36, 84, 96)),
         "d4s_vinil_vinho": vinil((110, 30, 44)),
@@ -1200,9 +1239,10 @@ def _mangueira(g, forma="reta", lona="d4s_mangueira_chao"):
     if forma == "engate":
         return [B((6.7, 0, 0), (9.3, a, 6.8), lona, sem=sem), B((6.7, 0, 9.2), (9.3, a, 16), lona, sem=sem),
                 B((6.4, 0, 6.6), (9.6, 2.2, 9.4), "latao")]
-    # meio enrolada: a reta até o meio e o rolo achatado (as voltas de lona)
-    return [B((6.7, 0, 10), (9.3, a, 16), lona, sem=sem), B((3, 0, 2), (13, 0.8, 10.6), lona, {"up": "mangueira"}),
-            B((4, 0.8, 3), (12, 1.6, 9.6), lona, {"up": "mangueira"})]
+    # meio enrolada: a reta do sul até o rolo achatado (as voltas de lona em octógono, a espiral da mesma lona por cima; as duas caixas
+    # do octógono em alturas um pouco diferentes, para a de cima não brigar com a outra)
+    return [B((6.7, 0, 12.4), (9.3, a, 16), lona, sem=sem), B((4, 0, 3), (12, 1.5, 13), lona, {"up": "d4s_rolo_de_lona"}, sem=sem),
+            B((3, 0, 4), (13, 1.4, 12), lona, {"up": "d4s_rolo_de_lona"}, sem=sem)]
 
 
 def variantes_da_mangueira(g):
@@ -1660,15 +1700,17 @@ def _balanca(g, haste=True, cursores_caidos=False):
     """A BALANÇA ANTROPOMÉTRICA, a balança alta de cursores (SA 34): a plataforma de borracha preta, a coluna branca, o TRAVESSÃO
     graduado com os dois cursores e a HASTE DE ALTURA cromada até 30 px com o esquadro; SEM A HASTE; os CURSORES CAÍDOS na plataforma."""
     B = g.B
+    # (13/11/2026, a foto da vitrine: o travessão centrado na coluna fazia uma cruz; agora ele sai do CABEÇOTE só para o oeste, como o
+    # da balança de verdade, com o fiel na ponta)
     c = [B((3, 0, 3), (13, 2, 13), "aco_branco", {"up": "d4s_tapete_borracha"}), B((7, 2, 12), (9, 22, 13.6), "aco_branco"),
-         B((2, 18, 11.4), (14, 19.4, 12), "d4s_travessao", {"north": "d4s_travessao"}), B((13.4, 17, 11.4), (14, 20, 12), "aco_branco"),
-         B((7.2, 19.4, 11.6), (8.8, 22, 12.4), "aco_branco")]
+         B((6.4, 18, 11.2), (9.6, 21, 13.6), "aco_branco"),
+         B((1.5, 18.6, 11.6), (6.4, 20, 12.2), "d4s_travessao", {"north": "d4s_travessao"}), B((1, 17.8, 11.3), (2, 20.8, 12.4), "aco_branco")]
     if haste:
         c += [B((7.5, 22, 12.4), (8.5, 30, 13.2), "cromado"), B((7.6, 29, 8), (8.4, 29.6, 12.4), "cromado")]
     if cursores_caidos:
         c += [B((4, 2, 4), (6, 3.2, 5.6), "cromado", rot=_giro(22.5, 5, 4.8)), B((9, 2, 6), (10.4, 3, 7.4), "cromado")]
     else:
-        c += [B((4, 17.6, 11), (5.6, 19.8, 12.4), "cromado"), B((9.5, 17.8, 11.1), (10.5, 19.6, 12.3), "cromado")]
+        c += [B((3, 18.2, 11.2), (4.4, 20.4, 12.6), "cromado"), B((5, 18.4, 11.3), (5.8, 20.2, 12.5), "cromado")]
     return c
 
 

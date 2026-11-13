@@ -3,6 +3,6 @@
   "textures": {
     "particle": "devilsden_decoracao:block/d4s_mangueira_chao_gasto",
     "d4s_mangueira_chao": "devilsden_decoracao:block/d4s_mangueira_chao_gasto",
-    "mangueira": "devilsden_decoracao:block/mangueira_gasto"
+    "d4s_rolo_de_lona": "devilsden_decoracao:block/d4s_rolo_de_lona_gasto"
   }
 }

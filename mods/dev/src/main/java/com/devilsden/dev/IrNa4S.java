@@ -60,7 +60,7 @@ final class IrNa4S {
 	static final List<String> DO_QUARTEL = List.of("epr", "epr_caido", "cilindro_rolado", "mangueira", "mangueira_curva", "mangueira_ponta",
 			"mangueira_enrolada", "abrigo_quartel");
 	static final List<String> DO_ABRIGO = List.of("abrigo", "abrigo_quebrado", "abrigo_aberto", "abrigo_meio_fora", "abrigo_acionador",
-			"abrigo_terminal");
+			"abrigo_terminal", "abrigo_metro", "abrigo_industria");
 	static final int[] ALCANCES = {2000, 6000, 16000};
 	static final int[] ALCANCES_LONGE = {4000, 16000, 32000};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
@@ -158,7 +158,8 @@ final class IrNa4S {
 			case "anestesia" -> mo == Mobilia.CARRO_DE_ANESTESIA && v == 0;
 			case "fole_murcho" -> mo == Mobilia.CARRO_DE_ANESTESIA && v == 1;
 			case "lavabo" -> mo == Mobilia.LAVABO_CIRURGICO;
-			case "lavabos_emendados" -> mo == Mobilia.LAVABO_CIRURGICO && v == 2;
+			// (a ponta de 2 ou de 3 emendados: o do meio, só nos de 3, não se achou a 16.000 no mundo das rodadas)
+			case "lavabos_emendados" -> mo == Mobilia.LAVABO_CIRURGICO && v >= 1 && v <= 3;
 			case "balanca" -> mo == Mobilia.BALANCA_ANTROPOMETRICA && v == 0;
 			case "balanca_sem_haste" -> mo == Mobilia.BALANCA_ANTROPOMETRICA && v == 1;
 			case "lixeira_de_pedal" -> mo == Mobilia.LIXEIRA_DE_PEDAL && v <= 2;
@@ -176,7 +177,8 @@ final class IrNa4S {
 			case "maquina_coberta" -> mo == Mobilia.MESA_DE_ESCRITORIO && v == 9;
 			case "espelho" -> mo == Mobilia.ESPELHO_FALSO && v < 4;
 			case "espelho_estilhacado" -> mo == Mobilia.ESPELHO_FALSO && v >= 8 && v <= 11;
-			case "espelhos_emendados" -> mo == Mobilia.ESPELHO_FALSO && v < 12 && v % 4 == 2;
+			// (uma ponta dos emendados de 2 ou de 3: o do meio, só nos de 3, não se achou a 16.000 no mundo das rodadas)
+			case "espelhos_emendados" -> mo == Mobilia.ESPELHO_FALSO && v < 12 && v % 4 != 0;
 			case "regua" -> mo == Mobilia.REGUA_DE_ALTURA && v == 0;
 			case "regua_faixas" -> mo == Mobilia.REGUA_DE_ALTURA && v == 1;
 			case "tripe" -> mo == Mobilia.TRIPE_DE_CAMERA && v == 0;
@@ -305,6 +307,55 @@ final class IrNa4S {
 			ordenar(saida);
 			return saida;
 		}
+		if (coisa.equals("abrigo_industria")) {
+			// o abrigo nos galpões da indústria (os de parede do Industria3I.daParedeNoMundo), o distrito mais perto primeiro
+			List<com.devilsden.ruinas.industria.PlantaDaIndustria> distritos = new ArrayList<>(com.devilsden.ruinas.industria.IndustriasDoMundo
+					.de(r, r.vulcoes()).perto(px - raio, pz - raio, px + raio, pz + raio, 0));
+			distritos.sort((a, b) -> Double.compare(Math.hypot(a.entrada().x0() - px, a.entrada().z0() - pz), Math.hypot(b.entrada().x0() - px,
+					b.entrada().z0() - pz)));
+			for (com.devilsden.ruinas.industria.PlantaDaIndustria p : distritos) {
+				if (bastou(saida, bastam, Math.hypot(p.entrada().x0() - px, p.entrada().z0() - pz) - 400)) {
+					break;
+				}
+				List<IrNaCampanha.Achado> l = new ArrayList<>();
+				for (com.devilsden.ruinas.industria.PlantaDaIndustria.LoteNoMundo lote : p.lotes()) {
+					for (com.devilsden.decoracao.Industria3I.NaParede w : com.devilsden.decoracao.Industria3I.daParedeNoMundo(lote.colocada(),
+							com.devilsden.decoracao.InterioresDaIndustria.deQue(lote.tipo()), lote.estado())) {
+						if (w.mobilia() == Mobilia.ABRIGO_DE_MANGUEIRA) {
+							l.add(achado(w.x(), w.y() + 1, w.z(), w.rumo(), "o abrigo " + w.variante() + " no galpão (o lote "
+									+ lote.tipo().name().toLowerCase(Locale.ROOT) + ")"));
+						}
+					}
+				}
+				saida.addAll(medir(l, px, pz, raio));
+				ordenar(saida);
+			}
+			return saida;
+		}
+		if (coisa.equals("abrigo_metro")) {
+			// o abrigo nas paredes de azulejo do metrô (o Emergencia4S.doMetro, estação a estação), nas metrópoles perto
+			for (Povoado c : r.povoados().nosPerto(px, pz, raio / Povoados.CELULA_VILA + 1)) {
+				if (c.tipo() != Povoados.Tipo.METROPOLE || c.distancia(px, pz) > raio + c.raio()) {
+					continue;
+				}
+				com.devilsden.ruinas.cidade.PlantaDoMetro metro = r.plantaDaMetropole(c).metro();
+				if (metro == null) {
+					continue;
+				}
+				List<IrNaCampanha.Achado> l = new ArrayList<>();
+				for (com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao e : metro.estacoes()) {
+					com.devilsden.ruinas.cidade.PlantaDoMetro.Linha li = metro.linhas().get(e.linha());
+					int cx = li.x(e.s(), 0);
+					int cz = li.z(e.s(), 0);
+					for (Interiores.Movel m : com.devilsden.decoracao.Emergencia4S.doMetro(metro, cx - 40, cz - 40, cx + 40, cz + 40)) {
+						l.add(achado(m.x(), m.y() + 1, m.z(), m.rumo(), "o abrigo " + m.variante() + " na parede do metrô"));
+					}
+				}
+				saida.addAll(medir(l, px, pz, raio));
+			}
+			ordenar(saida);
+			return saida;
+		}
 		if (coisa.equals("abrigo_terminal")) {
 			List<PlantaDoAeroporto> aeroportos = new ArrayList<>(r.aeroportos().perto(px - raio, pz - raio, px + raio, pz + raio, 0));
 			aeroportos.sort((a, b) -> Double.compare(distancia(a.predios(), px, pz), distancia(b.predios(), px, pz)));
@@ -373,10 +424,18 @@ final class IrNa4S {
 		l.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
 	}
 
+	/**
+	 * As coisas da cidade que as rodadas de 13/11/2026 não acharam a 16.000 da metrópole das rodadas (o necrotério: a primeira gaveta com o
+	 * saco a 13.568 blocos; a sala de provas a 15.585; as variantes raras do interrogatório e da garagem do quartel): a busca delas vai longe.
+	 */
+	static final java.util.Set<String> RAROS_NO_MUNDO = java.util.Set.of("necroterio", "gaveta_com_saco", "saco_aberto", "sala_de_provas",
+			"armario_arrombado", "cartorio", "espelho_estilhacado", "espelhos_emendados", "epr_caido", "cilindro_rolado", "mangueira_enrolada");
+
 	/** A busca que alarga até achar o INDICE-ésimo (o que o comando e o teste usam). */
 	static List<IrNaCampanha.Achado> nasBuscas(Rodovias r, String coisa, int px, int pz, int indice) {
 		List<IrNaCampanha.Achado> achados = List.of();
-		boolean longe = DO_PRESIDIO.contains(coisa) || coisa.equals("abrigo_terminal");
+		boolean longe = DO_PRESIDIO.contains(coisa) || coisa.equals("abrigo_terminal") || coisa.equals("abrigo_metro") || coisa.equals("abrigo_industria")
+				|| RAROS_NO_MUNDO.contains(coisa);
 		for (int raio : longe ? ALCANCES_LONGE : ALCANCES) {
 			achados = achar(r, coisa, px, pz, raio, indice + 1);
 			if (achados.size() > indice) {

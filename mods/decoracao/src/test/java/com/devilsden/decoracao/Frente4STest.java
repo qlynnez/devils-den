@@ -297,6 +297,11 @@ class Frente4STest {
 		for (Map<Mobilia, Set<Ambiente>> t : List.of(Saude4S.ONDE, Emergencia4S.ONDE)) {
 			t.forEach((mo, onde) -> {
 				for (Ambiente a : onde) {
+					// (o metrô e a indústria não são prédios: o abrigo neles é o oAbrigoNoMetro e o oAbrigoNaIndustria)
+					if (a == Ambiente.PLATAFORMA_DO_METRO || a == Ambiente.MEZANINO_DO_METRO
+							|| mo == Mobilia.ABRIGO_DE_MANGUEIRA && (a == Ambiente.GALPAO || a == Ambiente.USINAGEM)) {
+						continue;
+					}
 					if (mo != Mobilia.CADEIRA_DE_DENTISTA && m.comodosCom().getOrDefault(mo.name() + "@" + a, 0) == 0) {
 						zeros.add(mo.name() + "@" + a);
 					}
@@ -402,5 +407,149 @@ class Frente4STest {
 		System.out.printf(Locale.ROOT, "[medida] a regra do mundo na conta da 4S: %d prédios, %d altos da 4S, %d que avançam na frente%n", predios,
 				altos, avancam);
 		assertTrue(predios > 200 && altos > 0 && avancam > 0, "a amostra da regra do mundo é pequena");
+	}
+
+	// ================================================================================================= a indústria
+
+	/**
+	 * O ABRIGO DE MANGUEIRA NA INDÚSTRIA (a lista: "a indústria pelo pós-passe do galpao_pela_planta"): nas obras da amostra da indústria
+	 * (as do Frente4ATest), os de parede de antes no lugar e na mesma ordem (a prova do limite: a 4S só acrescenta abrigos no fim); cada
+	 * abrigo num GALPAO ou USINAGEM de 12 células ou mais, com a parede de verdade atrás no bloco de cima, fora das células dos outros de
+	 * parede, um por galpão; os móveis do chão iguais (a 4S não mexe neles); a frequência por galpão entre 20 e 60%; na regra de antes, nenhum.
+	 */
+	@Test
+	void oAbrigoNaIndustria() {
+		int[] n = new int[3];
+		Map<Integer, Integer> variantes = new TreeMap<>();
+		Frente4ATest.obras(40, o -> {
+			List<Industria3I.NaParede> antes = RegraDa4S.naRegraDeAntes(() -> InterioresDaIndustria.daParede(o.obra(), o.de(), o.semente(), o.estado()));
+			List<Industria3I.NaParede> hoje = InterioresDaIndustria.daParede(o.obra(), o.de(), o.semente(), o.estado());
+			assertEquals(RegraDa4S.naRegraDeAntes(() -> InterioresDaIndustria.local(o.obra(), o.de(), o.semente(), o.estado())),
+					InterioresDaIndustria.local(o.obra(), o.de(), o.semente(), o.estado()), o.nome() + ": a 4S mexeu nos móveis do chão da indústria");
+			assertTrue(hoje.size() >= antes.size() && hoje.subList(0, antes.size()).equals(antes), o.nome() + ": os de parede de antes saíram do lugar");
+			for (Industria3I.NaParede w : antes) {
+				assertTrue(w.mobilia() != Mobilia.ABRIGO_DE_MANGUEIRA, o.nome() + ": na regra de antes da 4S, um abrigo na indústria");
+			}
+			Volume v = InterioresDaIndustria.volume(o.obra());
+			List<Comodos.Comodo> comodos = Comodos.de(v);
+			Ambiente[] amb = InterioresDaIndustria.ambientes(o.de(), comodos);
+			Set<Long> usadas = new HashSet<>();
+			for (Industria3I.NaParede w : antes) {
+				usadas.add(Industria3I.chave(w.x(), w.y(), w.z()));
+			}
+			Set<Integer> comAbrigo = new HashSet<>();
+			for (Industria3I.NaParede w : hoje.subList(antes.size(), hoje.size())) {
+				assertEquals(Mobilia.ABRIGO_DE_MANGUEIRA, w.mobilia(), o.nome() + ": a 4S pôs outra coisa na parede da indústria");
+				assertTrue(usadas.add(Industria3I.chave(w.x(), w.y(), w.z())), o.nome() + ": o abrigo na célula de outro de parede: " + w);
+				int k = -1;
+				for (int j = 0; j < comodos.size() && k < 0; j++) {
+					Comodos.Comodo c = comodos.get(j);
+					if (c.y == w.y() && c.contem(w.x(), w.z())) {
+						k = j;
+					}
+				}
+				assertTrue(k >= 0 && (amb[k] == Ambiente.GALPAO || amb[k] == Ambiente.USINAGEM) && comodos.get(k).tamanho() >= 12,
+						o.nome() + ": o abrigo fora de um galpão: " + w);
+				assertTrue(comAbrigo.add(k), o.nome() + ": dois abrigos no mesmo galpão");
+				assertTrue(Industria3I.paredeAtras(v, comodos.get(k), w.x(), w.z(), w.rumo()), o.nome() + ": o abrigo sem a parede atrás: " + w);
+				variantes.merge(w.variante(), 1, Integer::sum);
+				n[1]++;
+			}
+			for (int j = 0; j < comodos.size(); j++) {
+				if ((amb[j] == Ambiente.GALPAO || amb[j] == Ambiente.USINAGEM) && comodos.get(j).tamanho() >= 12) {
+					n[0]++;
+				}
+			}
+			n[2]++;
+		});
+		double f = n[1] / (double) Math.max(1, n[0]);
+		System.out.printf(Locale.ROOT, "[medida] o abrigo de mangueira na indústria: %d em %d galpões de %d obras (%.3f por galpão), as variantes %s%n",
+				n[1], n[0], n[2], f, variantes);
+		assertTrue(n[1] > 0, "nenhum abrigo na indústria da amostra");
+		assertTrue(f >= 0.20 && f <= 0.60, "o abrigo por galpão fora de 20 a 60%: " + f);
+	}
+
+	// ================================================================================================= o metrô
+
+	/**
+	 * O ABRIGO DE MANGUEIRA NO METRÔ (a lista: "o metrô pelo metro_na_decoracao"): nos metrôs da amostra do Frente4ATest (as metrópoles do
+	 * Frente3ITest), ao menos um, cada um uma vez por célula, fora das células da 1F, da 3I e da 4A, e só onde o plano do metrô do chunk tem o
+	 * ar no bloco dele e o azulejo atrás (a prova do mundo); na regra de antes da 4S, nenhum.
+	 */
+	@Test
+	void oAbrigoNoMetro() {
+		com.devilsden.ruinas.povoado.Povoados povoados = new com.devilsden.ruinas.povoado.Povoados(91, (x, z) -> false);
+		double[] pesos = {25, 25, 25, 25};
+		int metros = 0;
+		int abrigos = 0;
+		int[] estacoes = new int[2];
+		Map<Integer, Integer> variantes = new TreeMap<>();
+		for (long semente = 1; metros < 20 && semente < 400; semente++) {
+			com.devilsden.ruinas.povoado.Povoados.Povoado m = new com.devilsden.ruinas.povoado.Povoados.Povoado(
+					com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE, 5000, -3000, 470 + (int) (semente * 7 % 50), semente);
+			com.devilsden.ruinas.estrada.Greide g = new com.devilsden.ruinas.estrada.Greide(
+					(x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+			com.devilsden.ruinas.cidade.PlantaDoMetro metro = com.devilsden.ruinas.cidade.PlantaDaMetropole.de(m, povoados, g, List.of(), pesos).metro();
+			if (metro == null) {
+				continue;
+			}
+			metros++;
+			// as estações (o meio de cada uma na linha dela): o abrigo conta para a estação mais perto
+			List<int[]> centros = new ArrayList<>();
+			for (com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao e : metro.estacoes()) {
+				com.devilsden.ruinas.cidade.PlantaDoMetro.Linha li = metro.linhas().get(e.linha());
+				centros.add(new int[] {li.x(e.s(), 0), li.z(e.s(), 0)});
+			}
+			estacoes[0] += centros.size();
+			Set<Integer> comAbrigo = new HashSet<>();
+			Set<String> vistas = new HashSet<>();
+			Set<String> usadas = new HashSet<>();
+			for (int x0 = 5000 - 640; x0 < 5000 + 640; x0 += 256) {
+				for (int z0 = -3000 - 640; z0 < -3000 + 640; z0 += 256) {
+					for (Interiores.Movel o : InterioresDoMetro.doMetro(metro, x0, z0, x0 + 255, z0 + 255)) {
+						usadas.add(o.x() + "," + o.z());
+					}
+					for (Rua4A.NoMetro l : Rua4A.doMetro(metro, x0, z0, x0 + 255, z0 + 255)) {
+						usadas.add(l.x() + "," + l.z());
+					}
+				}
+			}
+			for (int x0 = 5000 - 640; x0 < 5000 + 640; x0 += 256) {
+				for (int z0 = -3000 - 640; z0 < -3000 + 640; z0 += 256) {
+					int fx0 = x0;
+					int fz0 = z0;
+					assertTrue(RegraDa4S.naRegraDeAntes(() -> Emergencia4S.doMetro(metro, fx0, fz0, fx0 + 255, fz0 + 255)).isEmpty(),
+							"na regra de antes da 4S, um abrigo no metrô");
+					Map<Long, com.devilsden.ruinas.estrada.PlanoDoMetro.Plano> planos = new HashMap<>();
+					for (Interiores.Movel a : Emergencia4S.doMetro(metro, x0, z0, x0 + 255, z0 + 255)) {
+						assertEquals(Mobilia.ABRIGO_DE_MANGUEIRA, a.mobilia());
+						assertTrue(vistas.add(a.x() + "," + a.z()), "dois abrigos na mesma célula do metrô: " + a);
+						assertTrue(!usadas.contains(a.x() + "," + a.z()), "o abrigo na célula de outro móvel do metrô: " + a);
+						assertTrue(Emergencia4S.naParedeDoPlano(metro, planos, a.x(), a.y() + 1, a.z(), (a.rumo() + 2) & 3),
+								"o abrigo do metrô sem o ar ou sem o azulejo atrás no plano: " + a);
+						abrigos++;
+						variantes.merge(a.variante(), 1, Integer::sum);
+						int perto = -1;
+						long d2 = Long.MAX_VALUE;
+						for (int k = 0; k < centros.size(); k++) {
+							long dx = a.x() - centros.get(k)[0];
+							long dz = a.z() - centros.get(k)[1];
+							if (dx * dx + dz * dz < d2) {
+								d2 = dx * dx + dz * dz;
+								perto = k;
+							}
+						}
+						comAbrigo.add(perto);
+					}
+				}
+			}
+			estacoes[1] += comAbrigo.size();
+		}
+		double f = estacoes[1] / (double) Math.max(1, estacoes[0]);
+		System.out.printf(Locale.ROOT, "[medida] o abrigo de mangueira no metrô: %d em %d metrôs, em %d de %d estações (%.3f), as variantes %s%n",
+				abrigos, metros, estacoes[1], estacoes[0], f, variantes);
+		assertTrue(metros > 5 && abrigos > 0, "nenhum abrigo no metrô da amostra");
+		// o raro fica raro: a estação com o abrigo entre 20 e 60% delas
+		assertTrue(f >= 0.20 && f <= 0.60, "as estações com o abrigo fora de 20 a 60%: " + f);
 	}
 }

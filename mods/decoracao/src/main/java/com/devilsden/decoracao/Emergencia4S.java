@@ -9,10 +9,17 @@ import java.util.Set;
 import java.util.SplittableRandom;
 
 import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.QuartelEDelegacia;
 import com.devilsden.ruinas.cidade.QuartelEDelegacia.Retangulo;
 import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.estrada.PlanoDoMetro;
+import com.devilsden.ruinas.estrada.Rodovias;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.WorldGenLevel;
 
 /**
  * A EMERGÊNCIA DA FRENTE 4S (a decoração parte 3, a onda 4, 12/11/2026; a lista §3.1 e §3.2; as fichas EM 9, 11, 14, 16, 18, 19, 24, 29 e 34
@@ -43,6 +50,10 @@ public final class Emergencia4S {
 	static final Set<Ambiente> DO_ABRIGO = EnumSet.of(Ambiente.SHOPPING, Ambiente.RECEPCAO, Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.DELEGACIA,
 			Ambiente.GARAGEM_DOS_BOMBEIROS, Ambiente.AGENCIA, Ambiente.MERCADO, Ambiente.ESCOLA, Ambiente.SAGUAO, Ambiente.ESPERA,
 			Ambiente.PRACA_DE_ALIMENTACAO, Ambiente.ADMINISTRACAO);
+	/** O abrigo de mangueira também no metrô (a plataforma, a ilha e o mezanino: o InterioresDoMetro.ambiente de cada chão). */
+	static final Set<Ambiente> DO_ABRIGO_NO_METRO = EnumSet.of(Ambiente.PLATAFORMA_DO_METRO, Ambiente.MEZANINO_DO_METRO);
+	/** E nos galpões da indústria (o naParedeDaIndustria, pelo Industria3I.daParede). */
+	static final Set<Ambiente> DO_ABRIGO_NA_INDUSTRIA = EnumSet.of(Ambiente.GALPAO, Ambiente.USINAGEM);
 
 	/** Os ambientes de cada peça da 4S na emergência (a complementaridade: o Frente4STest reprova a peça fora da lista dela). */
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.ofEntries(
@@ -54,7 +65,13 @@ public final class Emergencia4S {
 			Map.entry(Mobilia.BANDEJA_DA_CELA, EnumSet.of(Ambiente.CELA, Ambiente.DELEGACIA)),
 			Map.entry(Mobilia.SUPORTE_DE_EPR, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
 			Map.entry(Mobilia.MANGUEIRA_ESTENDIDA, EnumSet.of(Ambiente.GARAGEM_DOS_BOMBEIROS)),
-			Map.entry(Mobilia.ABRIGO_DE_MANGUEIRA, EnumSet.copyOf(DO_ABRIGO)));
+			Map.entry(Mobilia.ABRIGO_DE_MANGUEIRA, uniao(uniao(DO_ABRIGO, DO_ABRIGO_NO_METRO), DO_ABRIGO_NA_INDUSTRIA)));
+
+	private static Set<Ambiente> uniao(Set<Ambiente> a, Set<Ambiente> b) {
+		Set<Ambiente> u = EnumSet.copyOf(a);
+		u.addAll(b);
+		return u;
+	}
 
 	// ---------------------------------------------------------------------------------------- as chances (proposta do agente)
 	static final double SALA_DE_PROVAS = 0.65;
@@ -563,5 +580,194 @@ public final class Emergencia4S {
 				return;
 			}
 		}
+	}
+
+	// ================================================================================================= o abrigo de mangueira na indústria
+
+	/** A chance do abrigo de mangueira por galpão da indústria (o GALPAO e a USINAGEM de 12 células ou mais; proposta do agente). */
+	static final double ABRIGO_NA_INDUSTRIA = 0.35;
+
+	/**
+	 * Os ABRIGOS DE MANGUEIRA da indústria numa obra (o quadro local; "a indústria pelo pós-passe do galpao_pela_planta" da lista), chamados
+	 * pelo Industria3I.daParede depois dos da 3I e da 4A: um por galpão (o GALPAO e a USINAGEM de 12 células ou mais) em 35% deles, na
+	 * célula de parede mais perto de uma entrada do galpão (a até 3; senão qualquer uma), com a parede de verdade atrás no bloco de cima, sem
+	 * móvel alto embaixo e fora das células que os outros de parede já usam ('usadas'). Na regra de antes da 4S, nenhum.
+	 */
+	static List<Industria3I.NaParede> naParedeDaIndustria(InterioresDaIndustria.DeQue de, long semente, double estado, Volume v, List<Comodo> comodos,
+			Ambiente[] amb, List<Interiores.Movel> moveis, Set<Long> usadas) {
+		List<Industria3I.NaParede> saida = new ArrayList<>();
+		if (!RegraDa4S.ativa()) {
+			return saida;
+		}
+		Map<Long, Mobilia> embaixo = new java.util.HashMap<>();
+		for (Interiores.Movel m : moveis) {
+			embaixo.put(Industria3I.chave(m.x(), m.y(), m.z()), m.mobilia());
+		}
+		for (int k = 0; k < comodos.size(); k++) {
+			Comodo c = comodos.get(k);
+			if (amb[k] != Ambiente.GALPAO && amb[k] != Ambiente.USINAGEM || c.tamanho() < 12) {
+				continue;
+			}
+			long chaveDoGalpao = (long) c.celulas[0] * 0x9E3779B97F4A7C15L ^ (long) c.y * 0xC2B2AE3D27D4EB4FL;
+			if (Interiores.dado(semente, SAL, chaveDoGalpao ^ 0x4E7E_0101L) >= ABRIGO_NA_INDUSTRIA) {
+				continue;
+			}
+			List<int[]> perto = new ArrayList<>();
+			List<int[]> todas = new ArrayList<>();
+			for (int i : c.celulas) {
+				int x = i % c.largura;
+				int z = i / c.largura;
+				Mobilia m = embaixo.get(Industria3I.chave(x, c.y, z));
+				if (c.paredes[i] == 0 || m != null && m.passaDoBloco() || usadas.contains(Industria3I.chave(x, c.y, z))) {
+					continue;
+				}
+				for (int lado = 0; lado < 4; lado++) {
+					int rumo = (lado + 2) & 3;
+					if ((c.paredes[i] & (1 << lado)) == 0 || !Industria3I.paredeAtras(v, c, x, z, rumo)) {
+						continue;
+					}
+					todas.add(new int[] {x, z, rumo});
+					if (pertoDaEntrada(c, x, z, 3)) {
+						perto.add(new int[] {x, z, rumo});
+					}
+				}
+			}
+			List<int[]> de0 = perto.isEmpty() ? todas : perto;
+			if (de0.isEmpty()) {
+				continue;
+			}
+			double u = Interiores.dado(semente, SAL, chaveDoGalpao ^ 0x4E7E_0102L);
+			int[] l = de0.get((int) Math.min(de0.size() - 1, Math.floor(Interiores.dado(semente, SAL, chaveDoGalpao ^ 0x4E7E_0103L) * de0.size())));
+			if (usadas.add(Industria3I.chave(l[0], c.y, l[1]))) {
+				saida.add(new Industria3I.NaParede(l[0], c.y, l[1], l[2], Mobilia.ABRIGO_DE_MANGUEIRA, varianteDoAbrigoSozinho(u),
+						estado < 0.45 || u < 0.5 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO, 0, 0));
+			}
+		}
+		return saida;
+	}
+
+	/** A variante do abrigo fora do prédio de cômodos (o metrô, a indústria): fechado 30%, quebrado 18%, aberto 14%, sem a porta 10%, meio fora 10%, com o acionador 10%, desbotado 8%. */
+	static int varianteDoAbrigoSozinho(double u) {
+		return u < 0.3 ? 0 : u < 0.48 ? 1 : u < 0.62 ? 2 : u < 0.72 ? 3 : u < 0.82 ? 4 : u < 0.92 ? 5 : 6;
+	}
+
+	private static boolean pertoDaEntrada(Comodo c, int x, int z, int d) {
+		for (int dx = -d; dx <= d; dx++) {
+			for (int dz = -d; dz <= d; dz++) {
+				if (c.contem(x + dx, z + dz) && c.entrada[(z + dz) * c.largura + x + dx]) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	// ================================================================================================= o abrigo de mangueira no metrô
+
+	/** A chance do abrigo de mangueira por parede de azulejo de 3 de alto ou mais da plataforma, da ilha e do mezanino (proposta do agente). */
+	static final double ABRIGO_NO_METRO = 0.015;
+
+	/**
+	 * Os ABRIGOS DE MANGUEIRA do metrô no retângulo (a conta pura, pela base 10; "o metrô pelo metro_na_decoracao" da lista): na frente das
+	 * paredes de azulejo de 3 de alto ou mais da plataforma, da ilha e do mezanino, no bloco de cima do piso (o de parede: o y do Movel é o do
+	 * ar de cima do piso, e o Mobiliar.porNaParede o põe no bloco de cima), uma vez por célula, fora das células que a 1F, a 3I e a 4A já
+	 * usam, e só onde o plano do metrô do chunk tem o ar no bloco dele e o azulejo atrás (a prova do mundo: a lição a conta não é o mundo).
+	 */
+	public static List<Interiores.Movel> doMetro(PlantaDoMetro metro, int x0, int z0, int x1, int z1) {
+		List<Interiores.Movel> saida = new ArrayList<>();
+		if (!RegraDa4S.ativa()) {
+			return saida;
+		}
+		long s = metro.semente();
+		java.util.Set<Long> usadas = new java.util.HashSet<>();
+		for (Interiores.Movel m : InterioresDoMetro.doMetro(metro, x0, z0, x1, z1)) {
+			usadas.add(Metro3I.chave(m.x(), m.z()));
+		}
+		if (RegraDa3I.ativa()) {
+			for (Metro3I.Peca p : Metro3I.doMetro(metro, x0, z0, x1, z1)) {
+				usadas.add(Metro3I.chave(p.x(), p.z()));
+			}
+		}
+		for (Rua4A.NoMetro l : Rua4A.doMetro(metro, x0, z0, x1, z1)) {
+			usadas.add(Metro3I.chave(l.x(), l.z()));
+		}
+		Map<Long, PlanoDoMetro.Plano> planos = new java.util.HashMap<>();
+		for (PlantaDoMetro.ParedeDeAzulejo p : metro.paredesEm(x0, z0, x1, z1)) {
+			boolean serve = p.de() == PlantaDoMetro.Chao.PLATAFORMA || p.de() == PlantaDoMetro.Chao.ILHA || p.de() == PlantaDoMetro.Chao.MEZANINO;
+			if (p.altura() < 3 || !serve || Interiores.dado(s ^ (long) p.x() * 0x9E3779B97F4A7C15L, SAL, p.z() ^ 0x4E7E_0001L) >= ABRIGO_NO_METRO
+					|| !usadas.add(Metro3I.chave(p.x(), p.z()))) {
+				continue;
+			}
+			if (!naParedeDoPlano(metro, planos, p.x(), p.y() + 2, p.z(), p.rumo())) {
+				continue;
+			}
+			double u = Interiores.dado(s ^ (long) p.x() * 0x9E3779B97F4A7C15L, SAL, p.z() ^ 0x4E7E_0002L);
+			int v = varianteDoAbrigoSozinho(u);
+			saida.add(new Interiores.Movel(p.x(), p.y() + 1, p.z(), Mobilia.ABRIGO_DE_MANGUEIRA, (p.rumo() + 2) & 3,
+					u < 0.5 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO, false, v));
+		}
+		return saida;
+	}
+
+	/**
+	 * O de parede cabe em (x, y, z) no PLANO DO METRÔ do chunk (o mesmo que o ObrasDoMetro constrói antes da decoração): o ar no bloco dele e
+	 * o bloco firme atrás (no rumo 'paraAParede'), dentro do plano (as colunas que ele não traz contam como fora).
+	 */
+	static boolean naParedeDoPlano(PlantaDoMetro metro, Map<Long, PlanoDoMetro.Plano> planos, int x, int y, int z, int paraAParede) {
+		int bx = x + Comodos.DX[paraAParede & 3];
+		int bz = z + Comodos.DZ[paraAParede & 3];
+		PlanoDoMetro.Faixa aqui = faixa(metro, planos, x, y, z);
+		PlanoDoMetro.Faixa atras = faixa(metro, planos, bx, y, bz);
+		return aqui != null && atras != null && doAr(aqui.material()) && !doAr(atras.material());
+	}
+
+	private static PlanoDoMetro.Faixa faixa(PlantaDoMetro metro, Map<Long, PlanoDoMetro.Plano> planos, int x, int y, int z) {
+		PlanoDoMetro.Plano plano = planos.computeIfAbsent(LixoNasRuas.chave(x >> 4, z >> 4), k -> PlanoDoMetro.doChunk(metro, x & ~15, z & ~15));
+		PlanoDoMetro.Faixa f = null;
+		for (PlanoDoMetro.Coluna c : plano.colunas()) {
+			if (c.x() == x && c.z() == z) {
+				for (PlanoDoMetro.Faixa fx : c.faixas()) {
+					if (y >= fx.y0() && y <= fx.y1()) {
+						f = fx;
+					}
+				}
+			}
+		}
+		return f;
+	}
+
+	/** O material que o ObrasDoMetro põe como ar (o mesmo do InterioresDoMetro). */
+	private static boolean doAr(PlanoDoMetro.Material m) {
+		return m == PlanoDoMetro.Material.AR || m == PlanoDoMetro.Material.LIMPAR_ACIMA || m == PlanoDoMetro.Material.ATERRO
+				|| m == PlanoDoMetro.Material.COBERTURA;
+	}
+
+	/**
+	 * Os abrigos do metrô no chunk de canto (x0, z0) (chamado pelo InterioresDoMetro.construir, depois do da 4A): o Mobiliar.porNaParede (o ar
+	 * no bloco de cima do piso, nenhum veículo, a parede firme atrás). Diz se pôs algum.
+	 */
+	static boolean construirNoMetro(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		if (!RegraDa4S.ativa()) {
+			return false;
+		}
+		boolean fez = false;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		java.util.Set<Long> veiculos = null;
+		for (PlantaDaMetropole planta : rodovias.metropolesPerto(x0, z0, x0 + 15, z0 + 15, 0)) {
+			PlantaDoMetro metro = planta.metro();
+			if (metro == null) {
+				continue;
+			}
+			for (Interiores.Movel m : doMetro(metro, x0, z0, x0 + 15, z0 + 15)) {
+				if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+					continue;
+				}
+				if (veiculos == null) {
+					veiculos = Mobiliar.veiculos(rodovias, x0, z0);
+				}
+				fez |= Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0);
+			}
+		}
+		return fez;
 	}
 }

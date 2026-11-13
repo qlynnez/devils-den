@@ -1,0 +1,109 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 4 (o conserto da vitrine: a mangueira meio enrolada, os filmes do negatoscópio e a balança; a saúde no mundo: os cômodos novos de 3/4 e as fotos que saíram apertadas ou sem a peça), num mundo NOVO (teste_d3_4s_d), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro de 3/4 com a espera de 25 s na chegada e a visão noturna.
+mundo teste_d3_4s_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine (as janelas refeitas)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4s vitrine
+sincronizar 3000
+esperar 200
+comando dd decoracao4s vitrine ver 8 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mangueira_estendida_3_5
+comando dd decoracao4s vitrine ver 17 0
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_negatoscopio_0_2
+comando dd decoracao4s vitrine ver 17 1
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_negatoscopio_3_5
+comando dd decoracao4s vitrine ver 24 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_balanca_antropometrica_0_2
+# ------------------------------------------------------------------------------------------ o mundo
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir raio_x 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_raio_x_0
+comando dd decoracao4s ir raio_x 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_raio_x_1
+comando dd decoracao4s ir negatoscopio_raio_x 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_negatoscopio_raio_x_0
+comando dd decoracao4s ir lavanderia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavanderia_0
+comando dd decoracao4s ir lavanderia 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavanderia_1
+comando dd decoracao4s ir necroterio 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_necroterio_0
+comando dd decoracao4s ir saco_aberto 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_saco_aberto_0
+comando dd decoracao4s ir gavetinhas_puxadas 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_gavetinhas_puxadas_0
+comando dd decoracao4s ir negatoscopio 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_negatoscopio_0
+comando dd decoracao4s ir filme_no_chao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_filme_no_chao_0
+comando dd decoracao4s ir balanca 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_balanca_0
+comando dd decoracao4s ir balanca_sem_haste 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_balanca_sem_haste_0
+comando dd decoracao4s ir lavabos_emendados 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavabos_emendados_0
+comando dd decoracao4s ir prancha_solta 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_prancha_solta_1
+comando dd decoracao4s ir pressao 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_pressao_1
+comando dd decoracao4s ir geladeira 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_geladeira_0
+comando dd decoracao4s ir expositor_conveniencia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_expositor_conveniencia_0

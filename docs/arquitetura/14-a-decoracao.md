@@ -1018,6 +1018,16 @@ do mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do qu
   perto de uma entrada (22% dos cômodos de 12 ou mais dos públicos e do comércio: o shopping, a recepção e o corredor do hospital, a
   delegacia, a garagem do quartel, a agência, o mercado, a escola, o saguão e a espera do terminal, a praça de alimentação, a administração
   do presídio).
+- **O abrigo de mangueira fora dos prédios de cômodos.** No METRÔ (o "metro_na_decoracao" da lista; `Emergencia4S.doMetro`, a conta pura
+  pela base 10, e `Emergencia4S.construirNoMetro`, chamado pelo `InterioresDoMetro.construir` depois do da 4A): nas paredes de azulejo de 3
+  de alto ou mais da plataforma, da ilha e do mezanino, 1,5% por parede (47% das estações com um ou mais; com 4%, eram 402 abrigos em 20
+  metrôs, quase toda estação), uma vez por célula, fora das células da 1F, da 3I e da 4A, e só onde
+  o plano do metrô do chunk (`PlanoDoMetro.doChunk`, o mesmo que o `ObrasDoMetro` constrói antes) tem o ar no bloco dele e o azulejo atrás
+  (o `Emergencia4S.naParedeDoPlano`: a lição a conta não é o mundo). Na INDÚSTRIA (o "pós-passe do galpao_pela_planta";
+  `Emergencia4S.naParedeDaIndustria`, chamado pelo `Industria3I.daParede` depois dos da 3I e da 4A): um por galpão (o GALPAO e a USINAGEM
+  de 12 células ou mais) em 35% deles, na parede mais perto de uma entrada (a até 3), com a parede de verdade atrás no bloco de cima, sem
+  móvel alto embaixo, fora das células dos outros de parede; os móveis do chão da indústria não andam. A variante dos dois: fechado 30%,
+  quebrado 18%, aberto 14%, sem a porta 10%, meio fora 10%, com o acionador 10%, desbotado 8%.
 - **Nada flutuando** (o `Presos4STest`: os modelos de cada variante, o gasto e o tombado de cada bloco novo e das variantes novas dos de
   hoje encostam no que os segura) e a regra do mundo na conta (o `Frente4STest.aRegraDoMundoNaConta`: o `InterioresTest.conferir` e o bloco
   de cima do alto e a célula da frente do que avança).

@@ -1,0 +1,82 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 5 (o conserto da emergência: os cômodos novos de 3/4; os abrigos de mangueira no metrô e na indústria), num mundo NOVO (teste_d3_4s_e), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro de 3/4 com a espera de 25 s na chegada e a visão noturna.
+mundo teste_d3_4s_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir sala_de_provas 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_provas_0
+comando dd decoracao4s ir armario_arrombado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_armario_arrombado_0
+comando dd decoracao4s ir cartorio 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_cartorio_0
+comando dd decoracao4s ir espelho_estilhacado 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_espelho_estilhacado_0
+comando dd decoracao4s ir espelhos_emendados 0 frente 4 0
+sincronizar 25000
+esperar 416
+foto d4s_espelhos_emendados_0
+comando dd decoracao4s ir costura 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_costura_0
+comando dd decoracao4s ir lavanderia_presidio 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavanderia_presidio_0
+comando dd decoracao4s ir bandeja 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_bandeja_1
+comando dd decoracao4s ir bandeja_virada 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_bandeja_virada_1
+comando dd decoracao4s ir epr_caido 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_epr_caido_0
+comando dd decoracao4s ir cilindro_rolado 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_cilindro_rolado_0
+comando dd decoracao4s ir mangueira_enrolada 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_mangueira_enrolada_0
+comando dd decoracao4s ir abrigo_aberto 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_aberto_0
+comando dd decoracao4s ir abrigo_metro 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_metro_0
+comando dd decoracao4s ir abrigo_metro 1 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_metro_1
+comando dd decoracao4s ir abrigo_industria 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_industria_0
+comando dd decoracao4s ir abrigo_industria 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_industria_1

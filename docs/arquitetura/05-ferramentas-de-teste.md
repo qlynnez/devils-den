@@ -1625,9 +1625,11 @@ A saúde e a emergência por dentro (o pedido e o que a frente fez: [[14-a-decor
   as peças e as variantes que as definem), a farmácia e a conveniência, a delegacia (a sala de provas e o cartório pelo meio do cômodo, o
   espelho, a régua, o tripé, a bandeja e a grade da cela da sala grande), o presídio (a oficina de costura e a lavanderia pelo meio do
   cômodo, a bandeja, a grade e a porta arrombadas), o quartel (o EPR, o cilindro rolado, a mangueira) e o abrigo de mangueira (nos públicos
-  e no comércio; no terminal). As buscas alargam a 2.000, 6.000 e 16.000 (a cidade: o hospital, a farmácia, a conveniência, a delegacia, o
-  quartel, o shopping, o banco, o mercado, a escola) e a 4.000, 16.000 e 32.000 (o presídio e o terminal), a cidade mais perto primeiro,
-  até bastar.
+  e no comércio; no terminal; `abrigo_metro`, nas paredes de azulejo do metrô pelo `Emergencia4S.doMetro`, estação a estação;
+  `abrigo_industria`, nos galpões pelo `Industria3I.daParedeNoMundo`, o distrito mais perto primeiro). As buscas alargam a 2.000, 6.000 e
+  16.000 (a cidade: o hospital, a farmácia, a conveniência, a delegacia, o quartel, o shopping, o banco, o mercado, a escola) e a 4.000,
+  16.000 e 32.000 (o presídio, o terminal, o metrô, a indústria e o necrotério: a primeira gaveta com o saco saiu a 13.568 blocos da
+  origem, e o saco aberto não se achou a 16.000), a cidade mais perto primeiro, até bastar.
 - `/dd decoracao4s contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
 - `/dd decoracao4s vitrine` e `/dd decoracao4s vitrine ver N K`: o tablado (`VitrineDa4S`: uma fileira por bloco novo e pelas variantes
   novas dos de hoje, 34 fileiras; a parede de concreto atrás do encostado e do de parede; o de parede no bloco de cima do piso; o de dois
@@ -1636,7 +1638,10 @@ A saúde e a emergência por dentro (o pedido e o que a frente fez: [[14-a-decor
   pedido exige se acham dentro das buscas; a saída dá o lugar e a distância de cada uma.
 - Os roteiros (escritos pelo `roteiro4s.py` do scratchpad da frente): `d3-4s` (`teste_d3_4s`: a vitrine de perto, 68 fotos, de 3 em 3
   variantes), `d3-4s_b` (`teste_d3_4s_b`: a saúde no mundo, 45 fotos) e `d3-4s_c` (`teste_d3_4s_c`: a emergência no mundo, 38 fotos), cada
-  um no mundo novo dele, com a visão noturna e a espera de 25 s na chegada dentro dos cômodos.
+  um no mundo novo dele, com a visão noturna e a espera de 25 s na chegada dentro dos cômodos. A rodada de conserto `d3-4s_d`
+  (`teste_d3_4s_d`, o `roteiro4s_d.py`): as janelas da vitrine refeitas (a mangueira meio enrolada, os filmes do negatoscópio, a balança) e,
+  no mundo, os cômodos novos de 3/4 (`diagonal 3 1`) em vez do `cima 7 7` (a lição: dentro do prédio, o "cima" esbarra no teto e a foto
+  sai do chão visto de cima, sem os móveis de pé), as fotos que saíram apertadas e os abrigos do metrô e da indústria.
 
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
