@@ -116,6 +116,9 @@ public class DevilsDenDev implements ModInitializer {
 		// a frente 3D da decoração parte 3 (05/11/2026): /dd decoracao3d origem X Z, ir COISA INDICE VISTA DIST ALT, contar RAIO e vitrine (a
 		// decoração de dentro: o comércio, a casa, a obra, a praça e a escola)
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa3D.registrar(dispatcher));
+		// a frente 4A da decoração parte 3 (10/11/2026): /dd decoracao4a origem X Z, ir COISA INDICE VISTA DIST ALT, contar RAIO e vitrine (o
+		// aeroporto por dentro, a base, a indústria por dentro e a lixeira seletiva)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4A.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaCampanha.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosFios.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo

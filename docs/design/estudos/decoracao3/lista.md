@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 06/11/2026
+atualizado: 10/11/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -401,19 +401,19 @@ objeto pequeno e a cena.
 - [x] **B** `ourico` — o ouriço e o dente de concreto · **2B** · [MI 30]
   Onde: os bloqueios militares, a portaria das bases · ocasional. Variações: o ouriço de pé, tombado ou meio enterrado; o dente inteiro ou
   partido com o vergalhão; a fila arrastada para o acostamento. Obstáculo, não arma; nenhum carro em cima (a reserva da Frota).
-- [ ] **C** `caldeirao_basculante` — o caldeirão de 100 litros do rancho · **4A** · [MI 8]
+- [x] **C** `caldeirao_basculante` — o caldeirão de 100 litros do rancho · **4A** · [MI 8]
   Onde: os refeitórios da base, do presídio e da indústria · ocasional. Variações: de pé com a tampa aberta; basculado; sem a tampa; sem o
   volante; o par emendado. Seco.
 - [ ] **C** `maca_de_lona` — a maca de campanha · **4R** · [MI 10]
   Onde: a barraca hospital, a garagem, a enfermaria da base · ocasional. Variações: no chão; nos cavaletes; de pé encostada; dobrada; só a
   armação. Não é a `maca` da parte 2.
-- [ ] **C** `plataforma_de_manutencao` — a escada com o patamar e as rodinhas · **4A** · [MI 20]
+- [x] **C** `plataforma_de_manutencao` — a escada com o patamar e as rodinhas · **4A** · [MI 20]
   Onde: o hangar do caça, a garagem militar, o hangar civil · ocasional. Variações: a amarela; a cinza; sem o guarda-corpo de um lado;
   tombada; encostada na parede ou no motor; um degrau faltando (da plataforma do aeroporto, fundida).
 - [ ] **C** `extintor_sobre_rodas` — a carreta de pó · **4R** · [MI 21]
   Onde: o heliponto, a linha de voo, o hangar, os tanques · ocasional. Variações: de pé; a mangueira caída; tombado de costas; sem uma roda;
   desbotado quase rosa.
-- [ ] **C** `console_de_radar` — o console da tela redonda · **4A** · [MI 26]
+- [x] **C** `console_de_radar` — o console da tela redonda · **4A** · [MI 26]
   Onde: a torre da base, a sala de rádio; a torre civil · ocasional. Variações: inteiro com o capuz; a tela trincada; a tela arrancada (o
   buraco com os fios); o de duas telas; tombado. Apagado.
 - [ ] **C** `cadeira_de_campanha` — a cadeira de lona · **4R** · [MI 28]
@@ -435,7 +435,7 @@ objeto pequeno e a cena.
   Onde: o hangar do caça, a linha de voo · ocasional. Variações: a escada encostada; as capas com as fitas; a capa do canopi; os calços; no
   macaco tripé; sem a turbina (o `motor_no_berco` ao lado); o canopi solto no chão; o tanque no carrinho. O calço e o macaco nascem aqui como
   extras do modelo (a seção 4); o `Pinturas.coerenteMilitar` casa os extras com o trem.
-- [ ] **C** `armario_do_soldado` — o armário oliva com o porta-cadeado · **4A** · [MI 3]
+- [x] **C** `armario_do_soldado` — o armário oliva com o porta-cadeado · **4A** · [MI 3]
   Onde: o alojamento, a sala de rádio, a garagem · comum no alojamento. Variações: o cinza de antes; o oliva fechado; o aberto e o arrombado
   (pelo `estado_aberto`); o tombado. Pede a base 6 (a variante num guardado).
 - [x] **C** `helicoptero_amarrado_e_de_resgate` — o amarrado, o de resgate e o escorado · **4C** · [MI 27]
@@ -642,7 +642,7 @@ objeto pequeno e a cena.
   levantada; o vão (duas placas faltando, a corrente e os roletes à mostra); a mala esquecida em cima; as placas arrancadas no chão em volta;
   a ilha com o número pintado (a ?1 respondida; o `numero_na_parede`, da 1R); a cena rara "a restituição esquecida" (as malas abertas, o carrinho de bagagem
   tombado: 20%, com as malas novas da onda 2). Bloco novo das Ruínas; o `PrediosDoAeroporto` troca a CHAPA do anel por ele.
-- [ ] **C** `esteira_rolante_plana` — a passarela rolante parada · **4A** · [AE 4]
+- [x] **C** `esteira_rolante_plana` — a passarela rolante parada · **4A** · [AE 4]
   Onde: os corredores das alas do internacional · 50% dos internacionais. Variações: a ponta; o meio; o meio sem o vidro de um lado (os
   cacos no piso); o corrimão arrancado; a ponta sem o pente (o fosso desenhado); a mala de bordo esquecida. O arranjo novo da linha contínua.
 
@@ -705,25 +705,25 @@ objeto pequeno e a cena.
 - [x] **B** `carrinho_de_bagagem` — o carrinho de bagagem e a fila encaixada · **2A** · [AE 21]
   Onde: o saguão, a restituição · 60% dos saguões. Variações: vazio; com a mala e a bolsa; com a mochila; a fila de três encaixados (as
   vizinhas emendam a fila de 6 a 12); tombado; sem uma roda.
-- [ ] **C** `maquina_de_embalar_malas` — a plastificação: o prato, o mastro, o filme verde · **4A** · [AE 7]
+- [x] **C** `maquina_de_embalar_malas` — a plastificação: o prato, o mastro, o filme verde · **4A** · [AE 7]
   Onde: o saguão, perto da porta · 35 a 55% dos terminais. Variações: inteira; o filme rasgado; o rolo sumido; a mala embrulhada esquecida
   no prato; tombada; a mala e a caixa embrulhadas soltas pelo saguão.
-- [ ] **C** `guarda_volumes` — a parede de armários de moeda (o guardado do terminal) · **4A** · [AE 17]
+- [x] **C** `guarda_volumes` — a parede de armários de moeda (o guardado do terminal) · **4A** · [AE 17]
   Onde: o saguão · 50% dos terminais. Variações: todas fechadas (o guardado com o loot); metade arrombada; todas arrombadas; as portinhas no
   chão; as 3 cores, uma por terminal.
-- [ ] **C** `torre_de_perfumes` — a gôndola de vidro do free shop · **4A** · [AE 18]
+- [x] **C** `torre_de_perfumes` — a gôndola de vidro do free shop · **4A** · [AE 18]
   Onde: a cara FREE SHOP (o internacional: com ela nasce a cara) · define a cara. Variações: cheia; saqueada; quebrada (as
   `garrafas_quebradas` emprestadas); tombada; a de parede. Os frascos sem rótulo.
-- [ ] **C** `expositor_de_revistas` — a estante em degraus da revistaria · **4A** · [AE 19]
+- [x] **C** `expositor_de_revistas` — a estante em degraus da revistaria · **4A** · [AE 19]
   Onde: a cara REVISTARIA (com ele nasce a cara); a banca de jornal · define a cara. Variações: cheio; revirado (os `livros_caidos`
   emprestados); vazio; tombado com as revistas em leque; o de ilha. As revistas são as do `jornal_dobrado`.
-- [ ] **C** `cabine_de_imigracao` — o cubículo da imigração, sem país · **4A** · [AE 20]
+- [x] **C** `cabine_de_imigracao` — o cubículo da imigração, sem país · **4A** · [AE 20]
   Onde: o internacional (com ela nasce a IMIGRACAO) · define a imigração. Variações: inteira; o vidro estilhaçado (a 2G); a portinhola
   arrancada; os papéis espalhados; revirada.
 - [x] **C** `carrinho_de_bebe` — o carrinho de bebê, sempre vazio · **1F** (+1D) · [AE 26] ⚑
   Onde: a fila, o portão, a restituição; a sala e a praça · raro, no máximo 1 por terminal. Variações: a capota erguida ou baixada; dobrado;
   tombado; sem uma roda; as 3 cores. A ?5 respondida (18/10/2026): no aeroporto e, bem menos, nas ruas; sobe para a onda 1 (a arte e as ruas da 1F, o aeroporto da 1D: o [[plano-onda1]]).
-- [ ] **C** `macaco_de_aviao` — o macaco tripé amarelo · **4A** · [AE 35]
+- [x] **C** `macaco_de_aviao` — o macaco tripé amarelo · **4A** · [AE 35]
   Onde: o hangar · 60% dos hangares. Variações: aberto; erguido; dobrado na parede; tombado; sem uma perna; debaixo da asa (a cena do
   `motor_no_berco`). O desenho nasce no `caca_em_manutencao` (a seção 4).
 
@@ -733,7 +733,7 @@ objeto pequeno e a cena.
   Onde: o check-in, a revista, o portão · a serpentina em 50 a 60%; a cena em 25%. Variações (6 desenhos): a fita azul de hoje, a vermelha,
   a preta, a arrebentada pendurada, sem a fita, só a base; a serpentina inteira ou derrubada (40 a 70% dos postes tombados); a cena rara "a
   fila do último voo" (3 a 8 malas, bolsas e mochilas nas voltas, 1 ou 2 carrinhos de bagagem). O desenho 0 mantém a agência como está.
-- [ ] **C** `caixa_de_papelao` — a caixa despachada (a variante da caixa de hoje) · **4A** · [AE 28]
+- [x] **C** `caixa_de_papelao` — a caixa despachada (a variante da caixa de hoje) · **4A** · [AE 28]
   Onde: a restituição, a fila, os destroços · 25% das caixas do terminal. Variações (6 desenhos): a de hoje; amarrada com a corda azul; com o
   barbante; a fita em cruz e a etiqueta lisa; embrulhada no filme verde; a amarrada rasgada. O desenho 0 mantém o resto do mundo.
 
@@ -749,9 +749,9 @@ objeto pequeno e a cena.
 - [x] **B** `carrinho_de_bordo` — o carrinho de serviço de bordo · **2C** · [AE 38]
   Onde: os destroços dos aviões (1 a 3 por jato destroçado), as quedas no ermo · Variações: de pé fechado; a porta aberta com as prateleiras
   vazias; tombado com as gavetinhas espalhadas; amassado; meio enterrado na areia.
-- [ ] **C** `medidor_de_bagagem` — a gaiola de medir a mala de mão · **4A** · [AE 10]
+- [x] **C** `medidor_de_bagagem` — a gaiola de medir a mala de mão · **4A** · [AE 10]
   Onde: o portão · 40% dos portões. Variações: vazio; com a mala entalada; torto; tombado; as cores.
-- [ ] **C** `mochila` — a mochila escolar e a cargueira ⚑ · **4A** · [AE 24]
+- [x] **C** `mochila` — a mochila escolar e a cargueira ⚑ · **4A** · [AE 24]
   Onde: o terminal, a escola, o quarto, a carga · 15% das malas novas. Variações: de pé; deitada; aberta com as coisas saindo; a cargueira
   de pé ou tombada; as 4 cores. O id reservado da decoração; o Carros a pede pelo id. Segue o desenho da mochila de campanha do
   `equipamento_de_soldado`.
@@ -844,15 +844,15 @@ objeto pequeno e a cena.
 - [ ] **C** `valvula_de_volante` — a válvula de volante, o barrilete · **4R** · [IN 10]
   Onde: a química, a caixa d'água, a casa de bombas · comum na química. Variações: vermelha, amarela ou o ferro nu; sem o volante; o volante
   caído no chão; fechada ou aberta (a haste 4 px mais alta); a de canto; a crosta branca seca no flange. No eixo do tubo.
-- [ ] **C** `reator_de_agitacao` — o reator com o agitador · **4A** · [IN 12]
+- [x] **C** `reator_de_agitacao` — o reator com o agitador · **4A** · [IN 12]
   Onde: o envase · 35%. Variações: inteiro; gasto (a camisa meio arrancada, a lã amarela em manchas); sem o motor; a boca fechada ou aberta;
   com ou sem a escadinha; não tomba. A máquina de processamento da química.
-- [ ] **C** `ensacadeira` — a ensacadeira de bica · **4A** · [IN 14]
+- [x] **C** `ensacadeira` — a ensacadeira de bica · **4A** · [IN 14]
   Onde: o ensacamento · 50%. Variações: com o saco no bico; sem o saco; o saco caído no pé; o pó cinza ou bege; gasta; o funil caído.
-- [ ] **C** `banco_de_baterias` — o banco de baterias · **4A** · [IN 18]
+- [x] **C** `banco_de_baterias` — o banco de baterias · **4A** · [IN 18]
   Onde: a casa de comando, a sala de controle; a mina · 60%. Variações: inteiro; gasto; saqueado (4 a 10 dos 12 elementos levados, nunca o
   mesmo desenho em dois racks seguidos); 1 ou 2 caídos na frente; a fila de 2 a 4.
-- [ ] **C** `banco_de_vestiario` — o banco do vestiário com o cabideiro · **4A** · [IN 25]
+- [x] **C** `banco_de_vestiario` — o banco do vestiário com o cabideiro · **4A** · [IN 25]
   Onde: o vestiário novo (o distrito e a mina; com ele nasce o vestiário) · a sala em 40 a 55%. Variações: com o cabideiro ou só o banco; o
   macacão, a toalha, nada; quebrado; os armários abertos e vazios ou fechados; cinza ou bege.
 
@@ -868,7 +868,7 @@ objeto pequeno e a cena.
 - [x] **B** `epis_largados` — as botinas, o capacete, as luvas, o protetor de ouvido · **3I** · [IN 24]
   Onde: o vestiário; os galpões; a mina ao ar · comum no vestiário, raro ao ar. Variações: as 4 formas e as combinações; o capacete branco,
   amarelo, azul, verde ou vermelho; 2 arranjos; o gasto. O capacete é o dos `capacetes_no_gancho` de hoje; as botinas, do módulo do calçado.
-- [ ] **C** `miudos_dos_silos` — o saco de cimento empedrado e a caneca caída · **4A** · [IN 15]
+- [x] **C** `miudos_dos_silos` — o saco de cimento empedrado e a caneca caída · **4A** · [IN 15]
   Onde: o pé dos silos; o ensacamento · comum nos silos, nunca fora. Variações: o saco com o papel quase todo, meio descascado ou só a pedra;
   1 a 3 sacos; as canecas de 1 a 4 com a ferrugem; 2 arranjos. O saco é o desenho do `material_de_obra`; ao ar, por um contrato de pontos
   das Ruínas.
@@ -993,7 +993,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   canto; a faixa ao longo do muro e do alambrado; atrás do banco do abrigo; no pé da escada do metrô (com a areia que desceu); no térreo
   aberto (entrou pela vitrine); os 4 chãos dos biomas; o alto (10 px) e o baixo (4 px). A colisão em degraus de até 8 px, que não fecha o
   caminho. Pede a base 8; o metrô pela base 10.
-- [ ] **C** `lixeira_de_coleta_seletiva` — a seletiva de 4 cores, a de aro e a de inox · **4A** · [RU 11]
+- [x] **C** `lixeira_de_coleta_seletiva` — a seletiva de 4 cores, a de aro e a de inox · **4A** · [RU 11]
   Onde: a praça, a escola, o shopping, o mercado; o metrô, o abrigo da avenida · ocasional. Variações: a seletiva inteira, com um cesto
   virado ou faltando, tombada; a de aro com o saco inteiro, rasgado ou sem, com o poste torto; a de inox aberta, amassada, caída da parede;
   desbotadas pelo sol. A lixeira dupla do plano da decoração pode ser uma forma dela.

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/lixeira_de_coleta_seletiva_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d34_inox_dentro": "devilsden_decoracao:block/d34_inox_dentro_gasto"
+  }
+}

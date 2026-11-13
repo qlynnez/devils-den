@@ -700,10 +700,11 @@ class InterioresTest {
 	private static void amostraSemA2A(PorPredio f) {
 		// e na regra de antes da 3D (05/11/2026): ela refaz as caras novas da loja e o quarto de criança e troca no lugar as geladeiras do canto
 		// do açougue (as provas dela estão no Frente3DTest)
-		RegraDa2A.naRegraDeAntes(() -> RegraDa3D.naRegraDeAntes(() -> {
+		// e na de antes da 4A (06/11/2026): a mochila no quarto, a lixeira seletiva e o terminal cortado (as provas dela: o Frente4ATest)
+		RegraDa2A.naRegraDeAntes(() -> RegraDa3D.naRegraDeAntes(() -> RegraDa4A.naRegraDeAntes(() -> {
 			amostra(f);
 			return null;
-		}));
+		})));
 	}
 
 	private static void amostra(PorPredio f) {

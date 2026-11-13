@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_filme_verde_gasto",
+    "d34_filme_verde": "devilsden_decoracao:block/d34_filme_verde_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        2.8,
+        0.0,
+        7.4
+      ],
+      "to": [
+        13.2,
+        10.399999999999999,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.8,
+            5.6,
+            13.2,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "south": {
+          "uv": [
+            2.8,
+            5.6,
+            13.2,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            5.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            5.6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "up": {
+          "uv": [
+            2.8,
+            7.4,
+            13.2,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "down": {
+          "uv": [
+            2.8,
+            7.4,
+            13.2,
+            16.0
+          ],
+          "texture": "#d34_filme_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        3.2,
+        7
+      ],
+      "to": [
+        12.6,
+        7.2,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.4,
+            8.8,
+            12.6,
+            12.8
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            8.8,
+            12.6,
+            12.8
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "east": {
+          "uv": [
+            7,
+            8.8,
+            7.4,
+            12.8
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "west": {
+          "uv": [
+            7,
+            8.8,
+            7.4,
+            12.8
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "up": {
+          "uv": [
+            3.4,
+            7,
+            12.6,
+            7.4
+          ],
+          "texture": "#d34_filme_verde"
+        },
+        "down": {
+          "uv": [
+            3.4,
+            7,
+            12.6,
+            7.4
+          ],
+          "texture": "#d34_filme_verde"
+        }
+      }
+    }
+  ]
+}

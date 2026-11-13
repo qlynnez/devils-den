@@ -75,7 +75,24 @@ public final class Interiores {
 		}
 		// a 3D (05/11/2026): os pedaços AO AR no FIM (o quintal, a varanda e a laje da casa; a quadra e o pátio da escola; o coreto; o cofre):
 		// as receitas e os sorteios dos de antes não andam
-		return Interiores3D.comAoAr(p, v, l);
+		l = Interiores3D.comAoAr(p, v, l);
+		// a 4A (06/11/2026): os pedaços das ALAS DE CIMA do terminal (a imigração, o free shop, a revistaria) no FIM, cortados da ala (que
+		// fica no lugar dela, menor); as receitas de sempre leem a lista sem o corte (semCorte): nada delas anda
+		return Aeroporto4A.cortar(p, v, l);
+	}
+
+	/**
+	 * A lista de antes do corte da 4A (as receitas de sempre leem esta: as alas de cima inteiras, sem os pedaços da 4A), ou a mesma lista
+	 * (nada cortado).
+	 */
+	static List<Comodo> semCorte(List<Comodo> comodos) {
+		return Aeroporto4A.semCorte(comodos);
+	}
+
+	/** As receitas de sempre (a 4A: o terminal cortado lê a lista sem o corte, e nada das receitas anda). */
+	private static List<Movel> receitasDeAntes(Predio p, List<Comodo> comodos, Ambiente[] ambientes) {
+		List<Comodo> antes = semCorte(comodos);
+		return antes == comodos ? receitas(p, comodos, ambientes) : receitas(p, antes, ambientes(p, antes));
 	}
 
 	/**
@@ -96,7 +113,7 @@ public final class Interiores {
 			return List.of();
 		}
 		List<Comodo> comodos = comodos(p, v);
-		return receitas(p, comodos, ambientes(p, comodos));
+		return receitasDeAntes(p, comodos, ambientes(p, comodos));
 	}
 
 	/** O prédio mobiliado inteiro (as receitas e o pós-passe da parte 2). */
@@ -107,7 +124,7 @@ public final class Interiores {
 		}
 		List<Comodo> comodos = comodos(p, v);
 		Ambiente[] ambientes = ambientes(p, comodos);
-		return parteDois(p, v, comodos, ambientes, receitas(p, comodos, ambientes));
+		return parteDois(p, v, comodos, ambientes, receitasDeAntes(p, comodos, ambientes));
 	}
 
 	/** As receitas de cada cômodo (o sorteio de sempre: o SAL pela semente do prédio; as caras e os cômodos não o usam). */
@@ -129,7 +146,7 @@ public final class Interiores {
 			Ambiente a = ambientes[k];
 			// a 3D (05/11/2026): os ambientes dela (os pedaços ao ar, a obra, os restos) não têm receita de sempre: são refeitos no pós-passe,
 			// com o sorteio dela (o sorteio das receitas não anda)
-			if (a.da3D()) {
+			if (a.da3D() || a.da4A()) {
 				continue;
 			}
 			Arranjo arr = new Arranjo(c, estado, saqueada && a == Ambiente.VENDINHA, r, frente, a);
@@ -428,6 +445,9 @@ public final class Interiores {
 			case QUARTO_DE_CRIANCA, QUINTAL, VARANDA, LAJE_DA_CASA -> Casa3D.receita(a, amb, n);
 			case OBRA, RESTOS -> Obra3D.receita(a, amb, n);
 			case QUADRA, PATIO_DA_ESCOLA, CORETO -> Praca3D.receita(a, amb, n);
+			// a onda 4 (a frente 4A, 06/11/2026): os pedaços das alas de cima do terminal e o vestiário da indústria (só no refazer da 4A)
+			case IMIGRACAO, FREE_SHOP, REVISTARIA -> Aeroporto4A.receita(a, amb, n);
+			case VESTIARIO -> Industria4A.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1552,7 +1572,9 @@ public final class Interiores {
 					// a onda 2 (a 2A): os cômodos novos dos públicos
 					Ambiente.PLANTAO, Ambiente.INTERROGATORIO, Ambiente.ADMINISTRACAO,
 					// a onda 3 (a 3D): as partituras soltas no piso do coreto
-					Ambiente.CORETO),
+					Ambiente.CORETO,
+					// a onda 4 (a 4A): os formulários no chão da imigração do terminal
+					Ambiente.IMIGRACAO),
 			Mobilia.RELOGIO_DE_PAREDE, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.DIRETORIA, Ambiente.ESCOLA, Ambiente.RECEPCAO, Ambiente.AGENCIA,
 					Ambiente.DELEGACIA, Ambiente.COZINHA, Ambiente.REFEITORIO, Ambiente.SALA,
 					// a parte 3 (a 1D): o relógio parado do saguão e da sala de embarque
@@ -1598,7 +1620,9 @@ public final class Interiores {
 			// a onda 2 (a frente 2A, 31/10/2026): a emergência e o aeroporto por dentro da 2A
 			InterioresDaEmergencia.ONDE, InterioresDoAeroporto.ONDE_DA_2A,
 			// a onda 3 (a frente 3D, 05/11/2026): o comércio, a casa, a obra e a praça da 3D
-			Comercio3D.ONDE, Casa3D.ONDE, Obra3D.ONDE, Praca3D.ONDE);
+			Comercio3D.ONDE, Casa3D.ONDE, Obra3D.ONDE, Praca3D.ONDE,
+			// a onda 4 (a frente 4A, 06/11/2026): o aeroporto, a base, a indústria e a rua da 4A
+			Aeroporto4A.ONDE, Base4A.ONDE, Industria4A.ONDE, Rua4A.ONDE);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1705,6 +1729,9 @@ public final class Interiores {
 		// a onda 3 (a frente 3D, 05/11/2026): as CARAS NOVAS da loja e o QUARTO DE CRIANÇA, promovidos e refeitos do mesmo jeito; e os pedaços
 		// ao ar, a obra e os restos (os ambientes da 3D, sem móvel nas receitas), refeitos com o sorteio da 3D (os outros cômodos não andam)
 		Interiores3D.refazer(p, v, comodos, base, salas);
+		// a onda 4 (a frente 4A, 06/11/2026): os pedaços das alas de cima do terminal (a imigração, o free shop, a revistaria), refeitos com o
+		// sorteio da 4A (os outros cômodos não andam)
+		Interiores4A.refazer(p, v, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -1941,6 +1968,16 @@ public final class Interiores {
 			}
 		}
 		Interiores3D.doPredio(p, comodos, salas);
+		// a onda 4 (a frente 4A, 06/11/2026): o pós-passe dela, DEPOIS de tudo (o da 3D não anda), com o sorteio da 4A em cada cômodo: a máquina
+		// de embalar, o guarda-volumes, a passarela, o medidor, a mochila e a caixa despachada no terminal; o macaco e a plataforma no hangar;
+		// o console na torre; o caldeirão no refeitório do presídio; a lixeira seletiva na praça, na escola e no shopping; a mochila na escola e
+		// no quarto
+		for (int k = 0; k < salas.length; k++) {
+			if (salas[k] != null && salas[k].ambiente != Ambiente.NENHUM) {
+				Interiores4A.parteTres(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
+			}
+		}
+		Interiores4A.doPredio(p, comodos, salas, cena, comodoDaCena);
 	}
 
 

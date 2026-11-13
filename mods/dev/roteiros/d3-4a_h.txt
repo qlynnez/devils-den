@@ -1,0 +1,18 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 8, a lixeira de aro do ponto da avenida depois do conserto (só de lado do banco, na plataforma do ponto: a da frente caía na laje do asfalto e o mundo a recusava), num mundo NOVO (teste_d3_4a_h), a semente 20261003, no código final.
+mundo teste_d3_4a_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir lixeira_abrigo 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d34_lixeira_abrigo_2
+comando dd decoracao4a ir lixeira_abrigo 1 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d34_lixeira_abrigo_3

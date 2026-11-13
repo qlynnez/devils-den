@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/plataforma_de_manutencao_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/borracha_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "d34_amarela": "devilsden_decoracao:block/d34_amarela_gasto",
+    "d34_grade_piso": "devilsden_decoracao:block/d34_grade_piso_gasto"
+  }
+}

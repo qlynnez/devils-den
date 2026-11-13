@@ -1,0 +1,62 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 5, as refeitas da 3 (a indústria e a cidade) COM A VISÃO NOTURNA (a lição da 2A: dentro do galpão e do metrô a rodada 3 saiu escura) e com outra vista onde a câmera caiu na parede ou longe, num mundo NOVO (teste_d3_4a_e), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, a espera de 25 s na chegada.
+mundo teste_d3_4a_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+# ------------------------------------------------------------------------------------------ o macaco debaixo da asa de longe (a asa no quadro)
+comando dd decoracao4a ir macaco_asa 0 diagonal 7 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_1
+comando dd decoracao4a ir macaco_asa 0 lado 6 0
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_2
+# ------------------------------------------------------------------------------------------ a cidade (perto: as buscas rápidas primeiro)
+comando dd decoracao4a ir seletiva_escola 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_escola_0
+comando dd decoracao4a ir mochila_quarto 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_mochila_quarto_0
+comando dd decoracao4a ir lixeira_abrigo 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_lixeira_abrigo_0
+comando dd decoracao4a ir seletiva_mercado 0 diagonal_tras 3 2
+sincronizar 25000
+esperar 416
+foto d34_seletiva_mercado_0
+comando dd decoracao4a ir seletiva_shopping 1 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_shopping_1
+comando dd decoracao4a ir lixeira_metro 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_lixeira_metro_0
+comando dd decoracao4a ir inox_metro 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_inox_metro_0
+# ------------------------------------------------------------------------------------------ a indústria (as buscas longas no fim)
+comando dd decoracao4a ir carrinho_galpao 0 lado 3 1
+sincronizar 25000
+esperar 416
+foto d34_carrinho_galpao_0
+comando dd decoracao4a ir reator 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d34_reator_0
+comando dd decoracao4a ir reator_sem_motor 0 frente 4 2
+sincronizar 25000
+esperar 416
+foto d34_reator_sem_motor_0

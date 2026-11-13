@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/console_de_radar_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_console_gasto",
+    "d34_console": "devilsden_decoracao:block/d34_console_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d34_mesa_do_radar": "devilsden_decoracao:block/d34_mesa_do_radar_gasto",
+    "d34_escuro": "devilsden_decoracao:block/d34_escuro_gasto",
+    "d34_fios": "devilsden_decoracao:block/d34_fios_gasto"
+  }
+}

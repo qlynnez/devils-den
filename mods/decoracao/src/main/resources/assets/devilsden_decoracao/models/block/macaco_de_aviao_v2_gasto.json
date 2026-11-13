@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/macaco_de_aviao_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_macaco_camisa_gasto",
+    "d34_macaco_camisa": "devilsden_decoracao:block/d34_macaco_camisa_gasto",
+    "d34_amarela": "devilsden_decoracao:block/d34_amarela_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

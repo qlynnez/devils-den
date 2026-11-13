@@ -21,3 +21,11 @@ loom {
 		}
 	}
 }
+
+// ⛑ A frente 4A da decoração parte 3 (10/11/2026): o executor dos testes da decoração tinha o padrão do Gradle (512 MB) e caiu sem memória
+// no build inteiro (o OutOfMemoryError no Volume das Ruínas, na 20ª das ~45 classes): a amostra da 4A (os 1.540 prédios do Frente4ATest, o
+// plano dos aviões de 10 aeroportos do macaco debaixo da asa, os planos do metrô) somou ao que as classes de antes deixam vivo. 2560 MB, o
+// molde do Carros (um build inteiro por vez na máquina desde 06/11/2026).
+test {
+	maxHeapSize = '2560m'
+}

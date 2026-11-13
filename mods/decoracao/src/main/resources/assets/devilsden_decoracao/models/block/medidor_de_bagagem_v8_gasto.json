@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/medidor_de_bagagem_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_medidor_amarelo_gasto",
+    "d34_medidor_amarelo": "devilsden_decoracao:block/d34_medidor_amarelo_gasto",
+    "d34_medidor_fundo": "devilsden_decoracao:block/d34_medidor_fundo_gasto"
+  }
+}

@@ -43,6 +43,12 @@ import com.devilsden.ruinas.cidade.Volume;
  * </ul>
  */
 class Frente2ATest {
+
+	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	/** As digitais do main f4360468 (o DigitaisDa2STest: as de antes da 2S e as do hospital e da farmácia com a 2S). */
 	static Map<Tipo, Long> doMain() {
 		Map<Tipo, Long> m = new EnumMap<>(DigitaisDa2STest.DE_ANTES);
@@ -113,6 +119,8 @@ class Frente2ATest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
 				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()))));
@@ -132,6 +140,8 @@ class Frente2ATest {
 
 	@Test
 	void comA2ASoMudamOsLugaresDela() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
 				() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra())));
 		Map<Tipo, Long> main = doMain();
@@ -168,6 +178,8 @@ class Frente2ATest {
 
 	@Test
 	void oLimite() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		// nos cômodos que a 2A não refaz (nem a cena dela, nem os pedaços a céu aberto), todo móvel de antes continua (o lugar, o móvel, o rumo,
 		// o estado e a variante; ou a troca no lugar da 2A), e o que é novo é da lista da 2A; os emprestados de antes ficam
 		int iguais = 0;
@@ -453,6 +465,8 @@ class Frente2ATest {
 
 	@Test
 	void oSaguaoACeuAberto() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
 		// nos internacionais com o alto cortado: na regra de antes, nenhum cômodo tem a fileira (e nenhum balcão); com a 2A, o saguão a céu aberto
 		// ganha o check-in em 80% dos lugares, gasto pelo tempo; os cômodos de antes saem iguais (os pedaços novos vêm no fim)
 		SplittableRandom r = new SplittableRandom(0x2A_CE0L);

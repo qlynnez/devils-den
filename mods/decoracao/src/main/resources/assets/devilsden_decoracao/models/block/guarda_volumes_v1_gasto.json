@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/guarda_volumes_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_gv_corpo_laranja_gasto",
+    "d34_gv_corpo_laranja": "devilsden_decoracao:block/d34_gv_corpo_laranja_gasto",
+    "d34_gv_dentro": "devilsden_decoracao:block/d34_gv_dentro_gasto",
+    "d34_gv_porta_laranja": "devilsden_decoracao:block/d34_gv_porta_laranja_gasto"
+  }
+}
