@@ -50,6 +50,11 @@ def nomes_e_tags():
         f.write("\n")
 
 
+# os blocos que descem para o bloco de baixo de proposito: as partes de cima da porta giratoria e da tabela, a cava do tombador, a linha
+# da pipa
+ABAIXO_DE_PROPOSITO = {"porta_giratoria", "tabela_de_basquete", "tombador_de_caminhao", "pipa_presa"}
+
+
 def conferir():
     erros = []
     for nome in NOMES:
@@ -79,6 +84,10 @@ def conferir():
                         erros.append("%s: o elemento ao contrario: %s %s" % (m, el["from"], el["to"]))
                 if "rotation" in el and el["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
                     erros.append("%s: o giro %s" % (m, el["rotation"]["angle"]))
+                # a licao da pilha tombada (12/11/2026): a peca sem giro inteira abaixo do chao fica enterrada (so os blocos de varias
+                # partes e os pendurados descem para o bloco de baixo de proposito)
+                if "rotation" not in el and el["to"][1] <= 0 and nome not in ABAIXO_DE_PROPOSITO:
+                    erros.append("%s: o elemento inteiro abaixo do chao: %s %s" % (m, el["from"], el["to"]))
                 for lado, f in el["faces"].items():
                     if f["texture"][1:] not in dados["textures"]:
                         erros.append("%s: a face cita #%s, que nao esta nas texturas" % (m, f["texture"][1:]))
