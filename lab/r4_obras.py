@@ -288,10 +288,12 @@ def cones(e):
         # a pilha tombada de lado (a ponta para o norte), deitada em volta da beira de baixo; com um cone caido ao lado
         n = 3 if forma == 3 else 2
         els = deitar_x(mover(_pilha(n), 0, 0, -13), 1)
-        mover(els, 0, 0, 13 + 3)
+        # o deitar leva o z para o y: a pilha deitada fica de -10 a 0 e sobe 10, a beira da base no chao (o conserto de 12/11/2026: a
+        # tombada e a com um caido saiam enterradas na calcada, so uma lasca a vista na foto)
+        mover(els, 0, 10, 13 + 3)
         if forma == 4:
             els = mover(els, -3, 0, 0)
-            els += mover(deitar_x(mover(_cone(), 0, 0, -13), 1), 7, 0, 15)
+            els += mover(deitar_x(mover(_cone(), 0, 0, -13), 1), 7, 10, 15)
         for el in els:
             el["from"][0] = max(-1.0, el["from"][0])
     else:
@@ -359,7 +361,8 @@ def pilarete(e):
     elif forma == 9:
         # o frade rolado: a meia bola deitada de lado, fora da fila
         els = deitar_x(mover(_frade(6), 0, 0, -12), 1)
-        mover(els, 0, 4, 12)
+        # de -8 a 0 depois do deitar: sobe 8, a meia bola no chao (antes, +4: metade enterrada na calcada; 12/11/2026)
+        mover(els, 0, 8, 12)
     else:
         els = _frade(forma)
     return "pilarete_%d" % forma, t, els, t["p"] if forma <= 4 else "concreto_do_frade"
