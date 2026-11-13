@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox",
+    "d33_inox": "devilsden_decoracao:block/d33_inox",
+    "d4s_bandeja": "devilsden_decoracao:block/d4s_bandeja"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        0.0,
+        1.5
+      ],
+      "to": [
+        12.5,
+        0.7,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            15.3,
+            12.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            15.3,
+            12.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            15.3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            15.3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            1.5,
+            12.5,
+            14.5
+          ],
+          "texture": "#d4s_bandeja"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            1.5,
+            12.5,
+            14.5
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        0.7,
+        1.2
+      ],
+      "to": [
+        12.9,
+        1.4,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9,
+            14.6,
+            12.9,
+            15.3
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            3.9,
+            14.6,
+            12.9,
+            15.3
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            1.2,
+            14.6,
+            14.2,
+            15.3
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            1.2,
+            14.6,
+            14.2,
+            15.3
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            3.9,
+            1.2,
+            12.9,
+            14.2
+          ],
+          "texture": "#d4s_bandeja"
+        },
+        "down": {
+          "uv": [
+            3.9,
+            1.2,
+            12.9,
+            14.2
+          ],
+          "texture": "#d33_inox"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.4,
+          0,
+          7.7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

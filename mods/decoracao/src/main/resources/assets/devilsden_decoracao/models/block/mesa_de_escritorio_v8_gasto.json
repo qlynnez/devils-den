@@ -1,0 +1,14 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_escritorio_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "d4s_maquina_escrever": "devilsden_decoracao:block/d4s_maquina_escrever_gasto",
+    "d4s_teclas": "devilsden_decoracao:block/d4s_teclas_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "resma": "devilsden_decoracao:block/resma_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto"
+  }
+}

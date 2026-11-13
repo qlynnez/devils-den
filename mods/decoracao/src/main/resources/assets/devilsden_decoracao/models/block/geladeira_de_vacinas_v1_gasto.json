@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/geladeira_de_vacinas_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_branco_liso_gasto",
+    "d4s_branco_liso": "devilsden_decoracao:block/d4s_branco_liso_gasto",
+    "d4s_dentro_branco": "devilsden_decoracao:block/d4s_dentro_branco_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "d4s_vidro_limpo": "devilsden_decoracao:block/d4s_vidro_limpo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

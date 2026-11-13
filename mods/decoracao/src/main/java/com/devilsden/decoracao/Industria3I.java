@@ -757,6 +757,15 @@ public final class Industria3I {
 			}
 			saida.addAll(Industria4A.naParede(de, semente, estado, v, comodos, amb, moveis, usadas));
 		}
+		// a 4S (13/11/2026): o abrigo de mangueira nos galpões (a lista: "a indústria pelo pós-passe do galpao_pela_planta"), no fim, fora das
+		// paredes de antes; na regra de antes da 4S, nenhum
+		if (RegraDa4S.ativa()) {
+			Set<Long> usadas = new java.util.HashSet<>();
+			for (NaParede w : saida) {
+				usadas.add(chave(w.x(), w.y(), w.z()));
+			}
+			saida.addAll(Emergencia4S.naParedeDaIndustria(de, semente, estado, v, comodos, amb, moveis, usadas));
+		}
 		return saida;
 	}
 

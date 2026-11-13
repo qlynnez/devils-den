@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox",
+    "d33_inox": "devilsden_decoracao:block/d33_inox",
+    "d4s_bandeja": "devilsden_decoracao:block/d4s_bandeja"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        0,
+        10.4
+      ],
+      "to": [
+        12.5,
+        13,
+        11.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            3,
+            12.5,
+            16.0
+          ],
+          "texture": "#d4s_bandeja"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            3,
+            12.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            3,
+            11.1,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            10.4,
+            3,
+            11.1,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            10.4,
+            12.5,
+            11.1
+          ],
+          "texture": "#d33_inox"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            10.4,
+            12.5,
+            11.1
+          ],
+          "texture": "#d33_inox"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          11.1
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    }
+  ]
+}

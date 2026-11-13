@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/regua_de_altura",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_regua_baixo_gasto",
+    "d4s_regua_baixo": "devilsden_decoracao:block/d4s_regua_baixo_gasto",
+    "d4s_regua_alto": "devilsden_decoracao:block/d4s_regua_alto_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto"
+  }
+}

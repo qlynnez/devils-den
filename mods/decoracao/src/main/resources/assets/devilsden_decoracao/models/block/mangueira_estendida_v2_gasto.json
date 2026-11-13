@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/mangueira_estendida_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_mangueira_chao_gasto",
+    "d4s_mangueira_chao": "devilsden_decoracao:block/d4s_mangueira_chao_gasto"
+  }
+}

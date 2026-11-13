@@ -1,0 +1,165 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 3 (o mundo, a emergência: a delegacia, o presídio, o quartel e o abrigo de mangueira), num mundo NOVO (teste_d3_4s_c), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna).
+mundo teste_d3_4s_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir sala_de_provas 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_sala_de_provas_0
+comando dd decoracao4s ir armario_arrombado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_armario_arrombado_0
+comando dd decoracao4s ir cartorio 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_cartorio_0
+comando dd decoracao4s ir maquina_com_folha 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_maquina_com_folha_0
+comando dd decoracao4s ir maquina_coberta 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_maquina_coberta_0
+comando dd decoracao4s ir espelho 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_espelho_0
+comando dd decoracao4s ir espelho_estilhacado 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_espelho_estilhacado_0
+comando dd decoracao4s ir espelhos_emendados 0 frente 4 0
+sincronizar 25000
+esperar 416
+foto d4s_espelhos_emendados_0
+comando dd decoracao4s ir regua 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_regua_0
+comando dd decoracao4s ir regua_faixas 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_regua_faixas_0
+comando dd decoracao4s ir tripe 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_tripe_0
+comando dd decoracao4s ir tripe_caido 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_tripe_caido_0
+comando dd decoracao4s ir bandeja_delegacia 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_bandeja_delegacia_0
+comando dd decoracao4s ir grade_delegacia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_grade_delegacia_0
+comando dd decoracao4s ir costura 0 cima 8 8
+sincronizar 25000
+esperar 416
+foto d4s_costura_0
+comando dd decoracao4s ir cabeca_caida 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_cabeca_caida_0
+comando dd decoracao4s ir maquina_de_pedal 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_maquina_de_pedal_0
+comando dd decoracao4s ir maquina_coberta_costura 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_maquina_coberta_costura_0
+comando dd decoracao4s ir lavanderia_presidio 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_lavanderia_presidio_0
+comando dd decoracao4s ir bandeja 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_bandeja_0
+comando dd decoracao4s ir bandeja_virada 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_bandeja_virada_0
+comando dd decoracao4s ir grade_entortada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_grade_entortada_0
+comando dd decoracao4s ir grade_serrada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_grade_serrada_0
+comando dd decoracao4s ir porta_arrancada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_porta_arrancada_0
+comando dd decoracao4s ir epr 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_epr_0
+comando dd decoracao4s ir epr_caido 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_epr_caido_0
+comando dd decoracao4s ir cilindro_rolado 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_cilindro_rolado_0
+comando dd decoracao4s ir mangueira 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_mangueira_0
+comando dd decoracao4s ir mangueira_curva 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_mangueira_curva_0
+comando dd decoracao4s ir mangueira_ponta 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_mangueira_ponta_0
+comando dd decoracao4s ir mangueira_enrolada 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_mangueira_enrolada_0
+comando dd decoracao4s ir abrigo_quartel 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_quartel_0
+comando dd decoracao4s ir abrigo 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_0
+comando dd decoracao4s ir abrigo_quebrado 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_quebrado_0
+comando dd decoracao4s ir abrigo_aberto 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_aberto_0
+comando dd decoracao4s ir abrigo_meio_fora 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_meio_fora_0
+comando dd decoracao4s ir abrigo_acionador 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_acionador_0
+comando dd decoracao4s ir abrigo_terminal 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_abrigo_terminal_0

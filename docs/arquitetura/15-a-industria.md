@@ -1,7 +1,7 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 12/11/2026
-cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido); desde 10/11/2026, a indústria por dentro da 4A (o Industria4A da decoração: o vestiário e o laboratório, o reator, a ensacadeira, o banco de baterias, o caldeirão, o carrinho de mão, os miúdos, o pé dos silos, o extintor e o relógio de parede)
+atualizado: 13/11/2026
+cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido); desde 10/11/2026, a indústria por dentro da 4A (o Industria4A da decoração: o vestiário e o laboratório, o reator, a ensacadeira, o banco de baterias, o caldeirão, o carrinho de mão, os miúdos, o pé dos silos, o extintor e o relógio de parede); desde 13/11/2026, o abrigo de mangueira nos galpões (o Emergencia4S da decoração, a frente 4S)
 ---
 
 # A indústria (M4A5, a 1ª rodada, 16/10/2026)
@@ -255,6 +255,16 @@ nenhum gancho novo no mundo.
   nas paredes. O limite: 44.875 móveis de antes no lugar, 1.567 nos cômodos refeitos (o vestiário e o laboratório), 180 obras com o turno
   conferidas (a conta com e sem o turno alinhadas); os novos fora dos refeitos: 378 miúdos de verdade, 79 carrinhos de mão, 20 caldeirões,
   94 reatores, 52 ensacadeiras, 87 bancos de baterias e 141 miúdos dos silos. Todos os da 4A pela regra do mundo (172 de 172 aceitos).
+
+### O abrigo de mangueira nos galpões (a decoração parte 3, a onda 4, a frente 4S, 13/11/2026)
+O código fica na decoração (`Emergencia4S.naParedeDaIndustria`, chamado no fim do `Industria3I.daParede`, depois dos de parede da 3I e da
+4A; a chave `RegraDa4S`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4S"): um abrigo de mangueira por galpão (o GALPAO e a
+USINAGEM de 12 células ou mais) em 35% deles, na parede mais perto de uma entrada do galpão (a até 3; senão qualquer uma), com a parede de
+verdade atrás no bloco de cima, sem móvel alto embaixo, fora das células dos outros de parede; vai ao mundo pela lista que a 3I já leva
+(nenhum gancho novo no mundo). Os móveis do chão não andam e os de parede de antes ficam no lugar e na ordem (o
+`Frente4STest.oAbrigoNaIndustria`, a prova do limite). Medido (as 240 obras de 40 distritos da amostra do `Frente4ATest`; 13/11/2026):
+129 abrigos em 330 galpões (39%), as variantes fechado 49, quebrado 21, aberto 9, sem a porta 16, meio fora 6, com o acionador 17,
+desbotado 11.
 
 ## As peças da 4R nos lotes (a decoração parte 3, a frente 4R, 10/11/2026)
 O `industria/Industria4R` (o Desenhos.planta o chama depois da 3O, sem o suporte depois: a plataforma erguida sobe em degraus; o sorteio

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/espelho_falso",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d3a_moldura": "devilsden_decoracao:block/d3a_moldura_gasto",
+    "d4s_espelho_escuro": "devilsden_decoracao:block/d4s_espelho_escuro_gasto"
+  }
+}

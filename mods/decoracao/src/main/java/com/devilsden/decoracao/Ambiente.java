@@ -221,7 +221,26 @@ public enum Ambiente {
 	/** A ODONTOLOGIA do posto (a 4R): a cadeira de dentista (a 4S). */
 	ODONTOLOGIA,
 	/** A FARMÁCIA BÁSICA do posto (a 4R): o balcão, as prateleiras de remédio, o armário (a 4S). */
-	FARMACIA_BASICA;
+	FARMACIA_BASICA,
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4S, 12/11/2026; a lista §3.1 e §3.4)
+	// Os SETORES do hospital que a 2S deixou para a onda 4 (o RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO, com as máquinas deles) e os
+	// CÔMODOS da delegacia e do presídio que a 2A deixou (a SALA_DE_PROVAS e o CARTORIO, com o armário de provas e a máquina de escrever; a
+	// OFICINA_DE_COSTURA, com a máquina de costura; e a LAVANDERIA_DO_PRESIDIO, com a lavadora), promovidos no pós-passe e refeitos com o
+	// sorteio da 4S (Saude4S, Emergencia4S), como os setores da 2S: o Interiores.ambientes não muda; nenhum móvel deles nas receitas de sempre.
+	/** O RAIO-X do hospital (a sala do térreo logo depois da triagem): o aparelho de raio-x, o negatoscópio, o biombo, a cadeira de rodas. */
+	RAIO_X,
+	/** A LAVANDERIA do hospital (uma sala do fundo do térreo): as lavadoras industriais em fila na parede, os cestos, o balcão de dobrar. */
+	LAVANDERIA_HOSPITALAR,
+	/** O NECROTÉRIO do hospital (a sala mais do fundo do térreo): a câmara fria de gavetas na parede, a maca, a lixeira de pedal. */
+	NECROTERIO,
+	/** A SALA DE PROVAS da delegacia de 2 andares (uma das salas de cima): os armários-gaiola com os sacos, os arquivos, as caixas. */
+	SALA_DE_PROVAS,
+	/** O CARTÓRIO da delegacia de 2 andares (uma das salas de cima): as mesas do escrivão com a máquina de escrever, os arquivos, o balcão. */
+	CARTORIO,
+	/** A OFICINA DE COSTURA do presídio (a oficina do 2º pavilhão, numa parte dos presídios): as máquinas de costura em fileira, os cestos. */
+	OFICINA_DE_COSTURA,
+	/** A LAVANDERIA do presídio (o térreo grande do 3º pavilhão): as lavadoras industriais na parede, os cestos, as mesas de dobrar. */
+	LAVANDERIA_DO_PRESIDIO;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
@@ -288,6 +307,12 @@ public enum Ambiente {
 	public boolean da4R() {
 		return this == GARAGEM || this == ESPERA_DO_POSTO || this == SALA_DE_VACINA || this == SALA_DE_CURATIVO || this == ODONTOLOGIA
 				|| this == FARMACIA_BASICA;
+	}
+
+	/** O ambiente é da 4S (os setores e os cômodos promovidos por ela): nenhum móvel nas receitas de sempre. */
+	public boolean da4S() {
+		return this == RAIO_X || this == LAVANDERIA_HOSPITALAR || this == NECROTERIO || this == SALA_DE_PROVAS || this == CARTORIO
+				|| this == OFICINA_DE_COSTURA || this == LAVANDERIA_DO_PRESIDIO;
 	}
 
 	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */

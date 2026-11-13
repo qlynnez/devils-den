@@ -240,6 +240,8 @@ public final class InterioresDoMetro {
 		fez |= Metro3I.construir(level, x0, z0, rodovias);
 		// a onda 4 (a frente 4A, 06/11/2026): as lixeiras do metrô (a de aro, a seletiva, a de inox), depois do da 3I
 		fez |= Rua4A.construirNoMetro(level, x0, z0, rodovias);
+		// a onda 4 (a frente 4S, 13/11/2026): o abrigo de mangueira nas paredes de azulejo, depois do da 4A
+		fez |= Emergencia4S.construirNoMetro(level, x0, z0, rodovias);
 		return fez;
 	}
 }

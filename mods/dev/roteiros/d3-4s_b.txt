@@ -1,0 +1,193 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 2 (o mundo, a saúde: os setores novos do hospital, as peças da saúde, a farmácia e a conveniência), num mundo NOVO (teste_d3_4s_b), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna).
+mundo teste_d3_4s_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir raio_x 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_raio_x_0
+comando dd decoracao4s ir cabecote_pendurado 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_cabecote_pendurado_0
+comando dd decoracao4s ir coluna_tombada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_coluna_tombada_0
+comando dd decoracao4s ir negatoscopio_raio_x 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_negatoscopio_raio_x_0
+comando dd decoracao4s ir lavanderia 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_lavanderia_0
+comando dd decoracao4s ir lavadora_aberta 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavadora_aberta_0
+comando dd decoracao4s ir necroterio 0 cima 7 7
+sincronizar 25000
+esperar 416
+foto d4s_necroterio_0
+comando dd decoracao4s ir gaveta_com_saco 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_gaveta_com_saco_0
+comando dd decoracao4s ir saco_aberto 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_saco_aberto_0
+comando dd decoracao4s ir corrimao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_corrimao_0
+comando dd decoracao4s ir corrimao_solto 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_corrimao_solto_0
+comando dd decoracao4s ir prontuarios 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_prontuarios_0
+comando dd decoracao4s ir prontuarios_caido 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_prontuarios_caido_0
+comando dd decoracao4s ir medicacao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_medicacao_0
+comando dd decoracao4s ir gavetinhas_puxadas 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d4s_gavetinhas_puxadas_0
+comando dd decoracao4s ir dobradas 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_dobradas_0
+comando dd decoracao4s ir leito_de_uti 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_leito_de_uti_0
+comando dd decoracao4s ir grade_baixada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_grade_baixada_0
+comando dd decoracao4s ir bombas 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_bombas_0
+comando dd decoracao4s ir desfibrilador 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_desfibrilador_0
+comando dd decoracao4s ir desfibrilador_caido 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_desfibrilador_caido_0
+comando dd decoracao4s ir respirador 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_respirador_0
+comando dd decoracao4s ir tubos_soltos 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_tubos_soltos_0
+comando dd decoracao4s ir curativo 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_curativo_0
+comando dd decoracao4s ir instrumental 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_instrumental_0
+comando dd decoracao4s ir negatoscopio 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4s_negatoscopio_0
+comando dd decoracao4s ir filme_no_chao 0 diagonal 2 2
+sincronizar 25000
+esperar 416
+foto d4s_filme_no_chao_0
+comando dd decoracao4s ir coleta 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_coleta_0
+comando dd decoracao4s ir prancha_solta 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_prancha_solta_0
+comando dd decoracao4s ir anestesia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_anestesia_0
+comando dd decoracao4s ir fole_murcho 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_fole_murcho_0
+comando dd decoracao4s ir lavabo 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavabo_0
+comando dd decoracao4s ir lavabos_emendados 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_lavabos_emendados_0
+comando dd decoracao4s ir balanca 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_balanca_0
+comando dd decoracao4s ir balanca_sem_haste 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_balanca_sem_haste_0
+comando dd decoracao4s ir lixeira_de_pedal 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_lixeira_de_pedal_0
+comando dd decoracao4s ir lixeira_aberta 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4s_lixeira_aberta_0
+comando dd decoracao4s ir geladeira_interna 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_geladeira_interna_0
+comando dd decoracao4s ir pressao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_pressao_0
+comando dd decoracao4s ir pressao_sem_anel 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_pressao_sem_anel_0
+comando dd decoracao4s ir geladeira 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d4s_geladeira_0
+comando dd decoracao4s ir geladeira_entreaberta 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_geladeira_entreaberta_0
+comando dd decoracao4s ir expositor 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_expositor_0
+comando dd decoracao4s ir expositor_tombado 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d4s_expositor_tombado_0
+comando dd decoracao4s ir expositor_conveniencia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_expositor_conveniencia_0

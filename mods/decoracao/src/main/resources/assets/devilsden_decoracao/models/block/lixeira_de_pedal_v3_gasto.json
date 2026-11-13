@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/lixeira_de_pedal_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "saco": "devilsden_decoracao:block/saco_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

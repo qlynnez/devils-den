@@ -34,6 +34,20 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * as cenas raras, o socorro na marquise e os interiores da base (a roupa de cama, o despencado, o baú, a partida e o paiol).
  */
 class Frente2STest {
+	/**
+	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
+	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(false);
+	}
+
 	/** Os hospitais da amostra (de 3 a 6 andares, como os das vilas e das metrópoles) e o mobiliado de cada um. */
 	record Mobiliado(Predio p, Volume v, List<Comodo> comodos, Interiores.Mobiliado m) {
 	}
