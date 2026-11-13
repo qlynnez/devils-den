@@ -31,12 +31,13 @@ import com.devilsden.ruinas.cidade.Volume;
  * da obra (a ficha: os andares do esqueleto); a garagem é da Casa4D;</li>
  * <li>A BANCADA DE INOX (CO 19): ao lado do fogão de 50% das cozinhas do restaurante; perto do fogão ou atrás do balcão de 30% das
  * lanchonetes; perto do forno de 60% das padarias; no fundo de 50% dos açougues;</li>
- * <li>A COIFA (CO 20): pendurada no teto em cima de 55% dos fogões industriais do restaurante (a base 1: o bloco debaixo do teto, só com o
- * teto a 3 do piso; o rumo do fogão, as costas na parede dele), e caída no chão ao lado do fogão em 15% delas;</li>
+ * <li>A COIFA (CO 20): em cima de 55% dos fogões industriais do restaurante, presa na parede atrás dele no bloco debaixo do teto (a base 2,
+ * a parede no alto: o Sala.naParedeAlta e o Mobiliar.porNaParedeAlta; só com o teto a 3 do piso; o rumo do fogão), e caída no chão ao lado
+ * do fogão em 15% delas;</li>
  * <li>A MOENDA DE CANA (LA 24): uma em 50% das feiras (a ficha), solta;</li>
- * <li>A CHOPEIRA E A CAFETEIRA NO BALCÃO (CO 21, as variantes 4 a 7 do balcão): um balcão liso (a variante 0) troca no lugar em 35% dos
- * bares (a chopeira), 50% das padarias e 25% das lanchonetes (a máquina de café); as outras variantes (a estufa, o baleiro, a recepção)
- * ficam;</li>
+ * <li>A CHOPEIRA E A CAFETEIRA NO BALCÃO (CO 21, as variantes 4 a 7 do balcão): um balcão liso (a variante 0) troca no lugar; a meta é a da ficha
+ * por cômodo (35% dos bares com a chopeira, 50% das padarias e 25% das lanchonetes com a máquina de café), e como nem todo cômodo tem o
+ * liso, a chance vai pelo cômodo que o tem (70%, 90% e 55%); as outras variantes (a estufa, o baleiro, a recepção) ficam;</li>
  * <li>AS ROUPAS NO CHÃO (CO 18): em 35% das lojas de roupa, 15% dos quartos (metade na frente do guarda-roupa aberto: o
  * monte encostado) e 20% das lavanderias.</li>
  * </ul>

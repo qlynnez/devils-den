@@ -39,8 +39,11 @@ final class VitrineDa4D {
 		CHAO, PAREDE, ALTO, TETO, JANELA, COSTAS
 	}
 
-	/** Uma peça: o passo em z, o móvel, a variante e o apoio. */
-	record Peca(int dz, Mobilia mobilia, int variante, Apoio apoio) {
+	/** Uma peça: o passo em z, o móvel, a variante, o apoio e o estado (null: o de sempre da vitrine). */
+	record Peca(int dz, Mobilia mobilia, int variante, Apoio apoio, Mobilia.Estado estado) {
+		Peca(int dz, Mobilia mobilia, int variante, Apoio apoio) {
+			this(dz, mobilia, variante, apoio, null);
+		}
 	}
 
 	/** Uma fileira: o nome, as peças, a distância da câmera. */
@@ -95,6 +98,18 @@ final class VitrineDa4D {
 		l.add(toda(Mobilia.CARRINHO_DE_COMPRAS, 0, 2, 3.5, v -> Apoio.CHAO));
 		l.add(toda(Mobilia.BALCAO, 0, 2, 3.5, v -> Apoio.CHAO));
 		l.add(toda(Mobilia.LATINHA, 5, 2, 2.5, v -> Apoio.CHAO));
+		// os tombados (o expositor de pães caído de frente, a fila de carrinhos tombada ainda encaixada, a coifa caída no chão)
+		List<Peca> tombados = new ArrayList<>();
+		for (int v = 0; v < 3; v++) {
+			tombados.add(new Peca(2 * tombados.size(), Mobilia.EXPOSITOR_DE_PAES, v, Apoio.CHAO, Mobilia.Estado.TOMBADO));
+		}
+		for (int v = 1; v <= 3; v++) {
+			tombados.add(new Peca(2 * tombados.size(), Mobilia.CARRINHO_DE_COMPRAS, v, Apoio.CHAO, Mobilia.Estado.TOMBADO));
+		}
+		for (int v = 0; v < 4; v++) {
+			tombados.add(new Peca(2 * tombados.size(), Mobilia.COIFA, v, Apoio.CHAO, Mobilia.Estado.TOMBADO));
+		}
+		l.add(new Fileira("tombados", tombados, 3.5));
 		return l;
 	}
 
@@ -121,7 +136,7 @@ final class VitrineDa4D {
 			for (Peca pe : fi.pecas()) {
 				BlockPos p = new BlockPos(x0 + 1, o.getY() + 1, o.getZ() + pe.dz());
 				Mobilia m = pe.mobilia();
-				Mobilia.Estado estado = m.semColisao() ? Mobilia.Estado.INTEIRO : Mobilia.Estado.GASTO;
+				Mobilia.Estado estado = pe.estado() != null ? pe.estado() : m.semColisao() ? Mobilia.Estado.INTEIRO : Mobilia.Estado.GASTO;
 				BlockState b = BlocosDaDecoracao.bloco(m).estado(3, estado, pe.variante());
 				switch (pe.apoio()) {
 					case PAREDE -> {
@@ -156,9 +171,9 @@ final class VitrineDa4D {
 					// a cabeceira (no leste), os pés no bloco do oeste
 					level.setBlock(p, b.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.CABECEIRA), 2);
 					level.setBlock(p.west(), b.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
-				} else if (pe.apoio() == Apoio.ALTO || pe.apoio() == Apoio.TETO) {
+				} else if ((pe.apoio() == Apoio.ALTO || pe.apoio() == Apoio.TETO) && estado != Mobilia.Estado.TOMBADO) {
 					level.setBlock(p.above(2), b, 2);
-				} else if (m.naParede() && !m.noChaoNaVariante(pe.variante())) {
+				} else if (m.naParede() && !m.noChaoNaVariante(pe.variante()) && estado != Mobilia.Estado.TOMBADO) {
 					level.setBlock(p.above(), b, 2);
 				} else {
 					level.setBlock(p, b, 2);

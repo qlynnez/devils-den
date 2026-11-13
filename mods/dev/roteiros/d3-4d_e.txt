@@ -1,0 +1,81 @@
+# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, as vilas longe (o mercado, a padaria, a loja de material, a feira, a escola, a praça e a igreja), num mundo NOVO (teste_d3_4d_e), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); o alto (a coifa, o forro pendurado) com a câmera no piso olhando para cima; ao ar, a 4 a 6 blocos.
+mundo teste_d3_4d_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir fila_com_vao 0 diagonal 4 1
+sincronizar 40000
+esperar 416
+foto d4d_fila_com_vao_0
+comando dd decoracao4d ir velario 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_velario_0
+comando dd decoracao4d ir carrinho_sem_roda 0 diagonal 2 1
+sincronizar 40000
+esperar 416
+foto d4d_carrinho_sem_roda_0
+comando dd decoracao4d ir carrinho_amassado 0 diagonal 2 1
+sincronizar 40000
+esperar 416
+foto d4d_carrinho_amassado_0
+comando dd decoracao4d ir assadeiras_cozinha 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_assadeiras_cozinha_0
+comando dd decoracao4d ir latas 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_latas_0
+comando dd decoracao4d ir pingue_pongue_rachada 0 diagonal 5 2
+sincronizar 40000
+esperar 416
+foto d4d_pingue_pongue_rachada_0
+comando dd decoracao4d ir velario_tombado 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_velario_tombado_0
+comando dd decoracao4d ir latas_abertas 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_latas_abertas_0
+comando dd decoracao4d ir latas_tombadas 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_latas_tombadas_0
+comando dd decoracao4d ir lata_amassada 0 diagonal 2 1
+sincronizar 40000
+esperar 416
+foto d4d_lata_amassada_0
+comando dd decoracao4d ir moenda_bagaco 0 diagonal 4 2
+sincronizar 40000
+esperar 416
+foto d4d_moenda_bagaco_0
+comando dd decoracao4d ir confessionario_tombado 0 diagonal 3 1
+sincronizar 40000
+esperar 416
+foto d4d_confessionario_tombado_0
+comando dd decoracao4d ir pneus_minhoca 0 diagonal 5 2
+sincronizar 40000
+esperar 416
+foto d4d_pneus_minhoca_0
+comando dd decoracao4d ir pneu_arrancado 0 diagonal 5 2
+sincronizar 40000
+esperar 416
+foto d4d_pneu_arrancado_0
+comando dd decoracao4d ir confessionario 0 diagonal 4 1
+sincronizar 40000
+esperar 416
+foto d4d_confessionario_0
+comando dd decoracao4d ir fuligem 0 frente 3 0
+sincronizar 40000
+esperar 416
+foto d4d_fuligem_0

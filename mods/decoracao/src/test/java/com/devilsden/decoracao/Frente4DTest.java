@@ -994,6 +994,72 @@ class Frente4DTest {
 		assertTrue(n[2] > 0, "nenhum lixo no térreo aberto");
 	}
 
+	/**
+	 * O AMBULANTE NA SAÍDA DO METRÔ (o corte 6): nos metrôs da amostra do Frente4STest (até 40 metrópoles com metrô), a medida que o pedido
+	 * mandou fazer antes (quantos patamares de cima dos acessos da praça têm mais de 1 fileira); cada carrinho num acesso da praça de 2
+	 * fileiras ou mais, numa fileira do patamar de cima (a da boca primeiro), numa coluna da beira (a 1 ou a 3), no PATAMAR de cima da base 10, fora da laje e longe do patinete
+	 * da 4C, virado para a coluna do meio; ao menos um; a frequência pelos acessos da praça (a ficha: 20%); na regra de antes, nenhum.
+	 */
+	@Test
+	void oAmbulanteNoMetro() {
+		com.devilsden.ruinas.povoado.Povoados povoados = new com.devilsden.ruinas.povoado.Povoados(91, (x, z) -> false);
+		double[] pesos = {25, 25, 25, 25};
+		int metros = 0;
+		int[] n = new int[5];
+		int fileiraDaBoca = 0;
+		Map<Integer, Integer> fileiras = new TreeMap<>();
+		for (long semente = 1; metros < 40 && semente < 800; semente++) {
+			com.devilsden.ruinas.povoado.Povoados.Povoado m = new com.devilsden.ruinas.povoado.Povoados.Povoado(
+					com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE, 5000, -3000, 470 + (int) (semente * 7 % 50), semente);
+			com.devilsden.ruinas.estrada.Greide g = new com.devilsden.ruinas.estrada.Greide(
+					(x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+			com.devilsden.ruinas.cidade.PlantaDoMetro metro = com.devilsden.ruinas.cidade.PlantaDaMetropole.de(m, povoados, g, List.of(), pesos).metro();
+			if (metro == null) {
+				continue;
+			}
+			metros++;
+			for (com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a : metro.acessos()) {
+				if (a.naPraca()) {
+					n[0]++;
+					fileiras.merge(Rua4D.fileirasDeCima(a), 1, Integer::sum);
+					n[1] += Rua4D.fileirasDeCima(a) >= 2 ? 1 : 0;
+				}
+			}
+			List<Rua4D.NoAcesso> l = Rua4D.ambulantes(metro, m.semente(), m.x() - 2000, m.z() - 2000, m.x() + 2000, m.z() + 2000);
+			for (Rua4D.NoAcesso c : l) {
+				boolean achou = false;
+				for (com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a : metro.acessos()) {
+					com.devilsden.ruinas.cidade.PlantaDoMetro.Linha li = metro.linhas().get(a.linha());
+					for (int k = 0; k < Rua4D.fileirasDeCima(a); k++) {
+						int s = a.s0() + a.sentido() * (a.comprimento() - 1 - k);
+						for (int j : new int[] {1, 3}) {
+							if (li.x(s, a.lado() * (a.ladoDe() + j)) == c.x() && li.z(s, a.lado() * (a.ladoDe() + j)) == c.z()) {
+								achou = true;
+								assertTrue(a.naPraca() && Rua4D.fileirasDeCima(a) >= 2, "o ambulante fora de um acesso da praça de 2 fileiras: " + c);
+								com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro ch = Rua4D.patamarDeCima(metro, a, c.x(), c.z());
+								assertTrue(ch != null && ch.y() + 1 == c.y() && !metro.naLaje(ch), "o ambulante fora do patamar de cima: " + c);
+								assertTrue(!Rua4D.doPatinete(metro, m.semente(), a, c.x(), c.z()), "o ambulante no lugar do patinete: " + c);
+								int mx = li.x(s, a.lado() * (a.ladoDe() + 2));
+								int mz = li.z(s, a.lado() * (a.ladoDe() + 2));
+								assertEquals(mx, c.x() + Comodos.DX[c.rumo()], "o ambulante não olha para o meio: " + c);
+								assertEquals(mz, c.z() + Comodos.DZ[c.rumo()], "o ambulante não olha para o meio: " + c);
+								fileiraDaBoca += k == 0 ? 1 : 0;
+							}
+						}
+					}
+				}
+				assertTrue(achou, "o ambulante fora do patamar de cima de um acesso: " + c);
+				n[2]++;
+			}
+			n[3] += RegraDa4D.naRegraDeAntes(() -> Rua4D.ambulantes(metro, m.semente(), m.x() - 2000, m.z() - 2000, m.x() + 2000, m.z() + 2000)).size();
+		}
+		System.out.printf(Locale.ROOT, "[medida] o ambulante na saída do metrô: %d metrôs, %d acessos da praça, %d com o patamar de cima de 2 "
+				+ "fileiras ou mais (%.3f; as fileiras %s), %d ambulantes (%.3f dos acessos da praça; %d na fileira da boca)%n", metros, n[0], n[1],
+				n[1] / (double) Math.max(1, n[0]), fileiras, n[2], n[2] / (double) Math.max(1, n[0]), fileiraDaBoca);
+		assertTrue(n[2] > 0, "nenhum ambulante na saída do metrô");
+		assertEquals(0, n[3], "o ambulante na regra de antes");
+	}
+
 	// ================================================================================================= o bandejão da base e da indústria
 
 	/**

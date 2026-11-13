@@ -63,6 +63,8 @@ final class IrNa4D {
 	static final int[] ALCANCES = {2000, 6000, 16000};
 	static final int[] ALCANCES_LONGE = {4000, 16000, 32000};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
+	/** O que fica no alto (a coifa na parede, o forro pendurado): a câmera anda na altura do piso, dois abaixo, e olha para cima. */
+	private static final java.util.Set<String> ALTOS = java.util.Set.of("coifa", "coifa_torta", "coifa_sem_filtros", "coifa_gordura", "forro_pendurado");
 	/** A origem fixa das buscas (a lição da 2A: a busca não anda com a câmera); null, a posição de quem chama. */
 	static volatile int[] origem;
 
@@ -199,6 +201,7 @@ final class IrNa4D {
 		c(l, "obra_tapume", Set.of(), null);
 		c(l, "sacos_cacamba", Set.of(), null);
 		c(l, "bota_fora", Set.of(), null);
+		c(l, "ambulante_metro", Set.of(), null);
 		// o lixo acumulado no térreo aberto (o corte 5: a conta do Mobiliar, fora do mobiliado)
 		c(l, "lixo_terreo", Set.of(Predio.Tipo.TORRE, Predio.Tipo.SHOPPING), (m, a) -> m.mobilia() == Mobilia.LIXO_ACUMULADO);
 		return l;
@@ -264,7 +267,8 @@ final class IrNa4D {
 		for (Interiores.Movel m : mob.moveis()) {
 			Ambiente am = ambiente(p, comodos, mob, m);
 			if (coisa.serve().test(m, am)) {
-				// o de parede fica no bloco de cima do piso: a câmera olha para ele
+				// o de parede fica no bloco de cima do piso: a câmera olha para ele (o do teto, a coifa no alto da parede e o forro pendurado, já
+				// tem o y do bloco dele no Movel: o Sala.noTeto e o naParedeAlta)
 				int dy = m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante()) ? 1 : 0;
 				l.add(achado(m.x(), m.y() + dy, m.z(), m.rumo(), m.mobilia().id() + " " + m.variante() + " (" + am.name().toLowerCase(Locale.ROOT) + ", "
 						+ onde + ")"));
@@ -279,6 +283,27 @@ final class IrNa4D {
 	static List<IrNaCampanha.Achado> achar(Rodovias r, String nome, int px, int pz, int raio, int bastam) {
 		Coisa coisa = COISAS.get(nome);
 		List<IrNaCampanha.Achado> saida = new ArrayList<>();
+		if (nome.equals("ambulante_metro")) {
+			// o ambulante na saída do metrô da praça (o corte 6: o Rua4D.ambulantes de cada metrópole com metrô, pela conta)
+			for (Povoado no : r.povoados().nosPerto(px, pz, raio / Povoados.CELULA_VILA + 1)) {
+				if (no.tipo() != Povoados.Tipo.METROPOLE || no.distancia(px, pz) > raio + no.raio()) {
+					continue;
+				}
+				com.devilsden.ruinas.cidade.PlantaDoMetro metro = r.plantaDaMetropole(no).metro();
+				if (metro == null) {
+					continue;
+				}
+				List<IrNaCampanha.Achado> l = new ArrayList<>();
+				for (com.devilsden.decoracao.Rua4D.NoAcesso m : com.devilsden.decoracao.Rua4D.ambulantes(metro, no.semente(), no.x() - no.raio() - 40,
+						no.z() - no.raio() - 40, no.x() + no.raio() + 40, no.z() + no.raio() + 40)) {
+					l.add(achado(m.x(), m.y(), m.z(), m.rumo(), "carrinho_ambulante " + m.variante() + " (o patamar de cima do acesso da praça, a metrópole "
+							+ no.x() + ", " + no.z() + ")"));
+				}
+				saida.addAll(medir(l, px, pz, raio));
+			}
+			ordenar(saida);
+			return saida;
+		}
 		if (coisa.serve() == null) {
 			// os miúdos da rua (a obra parada e a caçamba: o Rua4D.miudos de cada cidade, pela conta)
 			String de = nome.equals("obra_vala") ? "vala" : nome.equals("obra_tapume") ? "tapume" : nome.equals("bota_fora") ? "bota_fora" : "cacamba";
@@ -448,12 +473,13 @@ final class IrNa4D {
 		double alvoY = a.ponto()[1] + 0.4;
 		// a câmera não atravessa a parede: anda do alvo para o lado da vista e para antes do primeiro bloco que não é ar; dentro do cômodo (a
 		// parede perto), o mais livre dos oito rumos em volta (a lição da 3D: a câmera dentro, de longe o bastante para ver a peça inteira)
-		double t = livre(level, a.ponto(), para, vista.equals("cima"), distancia, altura, alvoY);
+		double baseY = ALTOS.contains(coisa) ? alvoY - 2 : alvoY;
+		double t = livre(level, a.ponto(), para, vista.equals("cima"), distancia, altura, baseY);
 		if (!vista.equals("cima") && t < distancia - 0.3) {
 			for (int k = 0; k < 8; k++) {
 				double ang = Math.PI / 4 * k;
 				double[] p = {f[0] * Math.cos(ang) + d[0] * Math.sin(ang), f[1] * Math.cos(ang) + d[1] * Math.sin(ang)};
-				double tp = livre(level, a.ponto(), p, false, distancia, altura, alvoY);
+				double tp = livre(level, a.ponto(), p, false, distancia, altura, baseY);
 				if (tp > t + 0.4) {
 					t = tp;
 					para = p;
@@ -462,7 +488,7 @@ final class IrNa4D {
 		}
 		double camX = a.ponto()[0] + para[0] * (vista.equals("cima") ? 0 : t);
 		double camZ = a.ponto()[2] + para[1] * (vista.equals("cima") ? 0 : t);
-		double camY = vista.equals("cima") ? alvoY + t : alvoY + altura * Math.min(1, t / Math.max(1, distancia));
+		double camY = vista.equals("cima") ? baseY + t : baseY + altura * Math.min(1, t / Math.max(1, distancia));
 		double horizontal = Math.hypot(a.ponto()[0] - camX, a.ponto()[2] - camZ);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
 		float yaw = vista.equals("cima") ? a.rumo() : (float) Math.toDegrees(Math.atan2(-(a.ponto()[0] - camX), a.ponto()[2] - camZ));

@@ -35,7 +35,13 @@ import net.minecraft.world.level.WorldGenLevel;
  * <li>O CORTE 5, O LIXO ACUMULADO NO TÉRREO ABERTO (da 3I; a ficha RU 9: o saguão da torre, o corredor do shopping): em 15% das torres e
  * dos shoppings, o lixo que o vento empurrou pela vitrine estilhaçada (o vidro quebrado no Volume, na fachada virada contra o vento da
  * cidade: a base 8) amontoado por dentro, nas células do térreo coladas nela e livres (o alto e o baixo, o chão de pó), de 1 a 4; no
- * Mobiliar.construir, depois da calçada da 4A (a conta: noTerreo).</li>
+ * Mobiliar.construir, depois da calçada da 4A (a conta: noTerreo);</li>
+ * <li>O CORTE 6, O AMBULANTE NA SAÍDA DO METRÔ (da 3D, que deu a base 10 como inexistente; ela é da 1R; a ficha RU 18: 20% dos acessos do
+ * metrô da praça): o CARRINHO_AMBULANTE no patamar de cima do acesso da estação da praça (o naPraca), só no de 2 fileiras ou mais (a escada
+ * comprida; a curta, de 1 fileira, fica sem: o carrinho fecharia a boca), em AMBULANTE_NO_ACESSO deles (o que dá ~20% dos da praça), na
+ * fileira da boca (a última), numa coluna da beira (ao lado da parede; a do meio fica para quem passa), virado para o meio; fora da laje e das
+ * células do patinete da 4C (o Pecas4C2.noAcesso); no InterioresDoMetro.construir, depois do abrigo da 4S (construirNoMetro), com o bloco de
+ * cima livre (o carrinho passa do bloco).</li>
  * </ul>
  * A conta (miudos) é pura e guardada por cidade no contrato da 4R; o mundo (construir, chamado pelo LixoNasRuas.daCidade depois da rua da
  * 3I) só põe o que cai no chunk, onde o Mobiliar.cabe deixa (o ar, a face firme, nenhum veículo). Na regra de antes, nada.
@@ -62,6 +68,14 @@ public final class Rua4D {
 			{Mobilia.CADEIRA_DE_MADEIRA, 0}, {Mobilia.SACOS_DE_LIXO, 0}, {Mobilia.ENTULHO_SOLTO, 0}, {Mobilia.PRIVADA, 0}, {Mobilia.PIA_DE_BANHEIRO, 0},
 			{Mobilia.VASO_DE_PLANTA_SECA, 0}, {Mobilia.TV_DE_TUBO, 0}, {Mobilia.TAPETE_SUJO, 1}, {Mobilia.SACO_DE_LIXO_RASGADO, -1},
 			{Mobilia.SACO_DE_LIXO, 0}, {Mobilia.POLTRONA, 0}, {Mobilia.CAIXA_DE_PAPELAO, 0}, {Mobilia.ENTULHO_SOLTO, 0}};
+
+	/**
+	 * O ambulante por acesso da praça com o patamar de cima de 2 fileiras ou mais: a conta para os 20% da ficha nos acessos da praça (o medido
+	 * no Frente4DTest, 13/11/2026: 42% dos acessos da praça têm o patamar de 2 fileiras ou mais, e 7 em 10 dos sorteados acham a célula; com
+	 * 0,45, eram 13% dos acessos da praça).
+	 */
+	static final double AMBULANTE_NO_ACESSO = 0.70;
+	static final long CHAVE_DO_AMBULANTE = 0x4DA3_B01AL;
 
 	private Rua4D() {
 	}
@@ -363,5 +377,122 @@ public final class Rua4D {
 			}
 		}
 		return null;
+	}
+	// ============================================================================================ o corte 6: o ambulante na saída do metrô
+
+	/** O ambulante da saída do metrô: o y é o do bloco dele (um acima do piso do patamar de cima). */
+	public record NoAcesso(int x, int y, int z, int rumo, Mobilia.Estado estado, int variante) {
+	}
+
+	/** As fileiras do patamar de cima do acesso (a escada curta da praça: 1; a comprida: mais), da última fileira de degrau até a boca. */
+	public static int fileirasDeCima(com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a) {
+		return a.comprimento() - a.degraus()[a.degraus().length - 1] - 1;
+	}
+
+	/**
+	 * Os AMBULANTES da saída do metrô (o corte 6) nos acessos da praça que tocam o retângulo: o sorteio pelo acesso (AMBULANTE_NO_ACESSO, só os
+	 * de 2 fileiras ou mais no patamar de cima), o carrinho na fileira da boca (ou na de trás dela, se a da boca não serve), na coluna 1 ou na 3, virado
+	 * para a coluna do meio; a célula tem de ser o PATAMAR de cima da base 10 (o chão do metrô naquela coluna), fora da laje e longe dos lugares
+	 * do patinete da 4C. 'cidade' é a semente da metrópole (a frota do patinete).
+	 */
+	public static List<NoAcesso> ambulantes(com.devilsden.ruinas.cidade.PlantaDoMetro m, long cidade, int x0, int z0, int x1, int z1) {
+		List<NoAcesso> l = new ArrayList<>();
+		if (!RegraDa4D.ativa()) {
+			return l;
+		}
+		for (com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a : m.acessos()) {
+			if (!a.naPraca() || a.x1() < x0 || a.x0() > x1 || a.z1() < z0 || a.z0() > z1 || fileirasDeCima(a) < 2
+					|| dado(a.semente(), 0, CHAVE_DO_AMBULANTE) >= AMBULANTE_NO_ACESSO) {
+				continue;
+			}
+			com.devilsden.ruinas.cidade.PlantaDoMetro.Linha li = m.linhas().get(a.linha());
+			boolean primeiro = dado(a.semente(), 1, CHAVE_DO_AMBULANTE) < 0.5;
+			boolean pos = false;
+			// da fileira da boca (a última) para trás, até a primeira do patamar de cima
+			for (int volta = 0; volta < 2 * fileirasDeCima(a) && !pos; volta++) {
+				int s = a.s0() + a.sentido() * (a.comprimento() - 1 - volta / 2);
+				int j = (volta % 2 == 0) == primeiro ? 1 : 3;
+				int x = li.x(s, a.lado() * (a.ladoDe() + j));
+				int z = li.z(s, a.lado() * (a.ladoDe() + j));
+				com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro c = patamarDeCima(m, a, x, z);
+				if (c == null || m.naLaje(c) || doPatinete(m, cidade, a, x, z)) {
+					continue;
+				}
+				int dx = Integer.signum(li.x(s, a.lado() * (a.ladoDe() + 2)) - x);
+				int dz = Integer.signum(li.z(s, a.lado() * (a.ladoDe() + 2)) - z);
+				int rumo = 0;
+				for (int k = 0; k < 4; k++) {
+					if (Comodos.DX[k] == dx && Comodos.DZ[k] == dz) {
+						rumo = k;
+					}
+				}
+				java.util.SplittableRandom r = new java.util.SplittableRandom(Povoados.mistura(a.semente() ^ CHAVE_DO_AMBULANTE));
+				int v = Praca3D.varianteDoCarrinho(r);
+				Mobilia.Estado e = r.nextDouble() < 0.7 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+				l.add(new NoAcesso(x, c.y() + 1, z, rumo, e, v));
+				pos = true;
+			}
+		}
+		return l;
+	}
+
+	/** A célula (x, z) é do PATAMAR de cima do acesso (a linha e a estação dele, fora do patamar de baixo)? O chão dela, ou null. */
+	static com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro patamarDeCima(com.devilsden.ruinas.cidade.PlantaDoMetro m,
+			com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a, int x, int z) {
+		int f = (int) Math.floor(a.piso() + 1e-9);
+		int baixo = a.piso() - f >= 0.5 - 1e-9 ? f : f - 1;
+		for (com.devilsden.ruinas.cidade.PlantaDoMetro.ChaoDoMetro c : m.chaoEm(x, z, x, z)) {
+			if (c.chao() == com.devilsden.ruinas.cidade.PlantaDoMetro.Chao.PATAMAR && c.linha() == a.linha() && c.estacao() == a.estacao()
+					&& c.y() != baixo) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	/** A célula (x, z) fica a menos de 1,6 de um lugar do patinete do patamar de cima da 4C (o Pecas4C2.noAcesso, a conta do Carros)? */
+	static boolean doPatinete(com.devilsden.ruinas.cidade.PlantaDoMetro m, long cidade, com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso a, int x, int z) {
+		for (com.devilsden.carros.Pecas4C2.Patamar pt : com.devilsden.carros.Pecas4C2.noAcesso(m, new com.devilsden.carros.Frota.Cidade(cidade, true), a)) {
+			for (com.devilsden.carros.Carro c : pt.peca().lugares()) {
+				if (Math.abs(c.x() - (x + 0.5)) < 1.6 && Math.abs(c.z() - (z + 0.5)) < 1.6) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Os ambulantes do metrô no chunk de canto (x0, z0) (chamado pelo InterioresDoMetro.construir, depois do abrigo da 4S): só onde o mundo tem
+	 * ar no bloco e no de cima (o carrinho passa do bloco), a face firme embaixo e nenhum veículo. Diz se pôs algum.
+	 */
+	static boolean construirNoMetro(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		if (!RegraDa4D.ativa()) {
+			return false;
+		}
+		boolean fez = false;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		Set<Long> veiculos = null;
+		for (PlantaDaMetropole planta : rodovias.metropolesPerto(x0, z0, x0 + 15, z0 + 15, 0)) {
+			com.devilsden.ruinas.cidade.PlantaDoMetro metro = planta.metro();
+			if (metro == null) {
+				continue;
+			}
+			for (NoAcesso m : ambulantes(metro, planta.metropole().semente(), x0, z0, x0 + 15, z0 + 15)) {
+				if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+					continue;
+				}
+				if (veiculos == null) {
+					veiculos = Mobiliar.veiculos(rodovias, x0, z0);
+				}
+				if (!Mobiliar.cabe(level, pos, m.x(), m.y(), m.z(), veiculos) || !level.getBlockState(pos.set(m.x(), m.y() + 1, m.z())).isAir()) {
+					continue;
+				}
+				level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(Mobilia.CARRINHO_AMBULANTE).estado(m.rumo(), m.estado(), m.variante()),
+						2);
+				fez = true;
+			}
+		}
+		return fez;
 	}
 }
