@@ -202,6 +202,47 @@ class Busca4C2Test {
 			}
 			// a seção E (13/11/2026): o patinete encostado no poste ou na lixeira (PatinetesEncostados; na lista do chunk dele, abaixo)
 			case "patinete_encostado" -> assertTrue(c.tipo() == TipoDeCarro.PATINETE && PatinetesEncostados.encostado(c), doQue);
+			// a seção F (13/11/2026): a mala rachada e o estojo de violão (MalasDa4C2: o miúdo trocado nas malas do chunk dele, como o mundo põe)
+			case "mala_rachada", "estojo_de_violao" -> {
+				Miudos2C.Miudo e = a.miudo();
+				assertTrue(coisa.equals("estojo_de_violao") ? e.coisa() == Miudos2C.Coisa.ESTOJO_DE_VIOLAO
+						: e.coisa() == Miudos2C.Coisa.MALA_DE_BORDO_RACHADA || e.coisa() == Miudos2C.Coisa.MALA_GRANDE_RACHADA, doQue);
+				int[] k = chunk(e.x(), e.z());
+				assertTrue(MalasDa4C2Test.trocadasNoChunk(r, k[0], k[1]).contains(e), doQue + ": fora das malas do chunk dele");
+				return;
+			}
+			// a seção I (13/11/2026): o helicóptero de resgate no heliponto (Helipontos4C2) e o carro, o amassado e a bicicleta da garagem da casa
+			// (Garagens4C2); na lista do chunk dele, abaixo
+			case "helicoptero_no_heliponto" -> {
+				assertEquals(TipoDeCarro.HELICOPTERO, c.tipo(), doQue);
+				assertTrue((c.extras() & c.tipo().bit("socorro_cruz")) != 0, doQue + ": sem a cruz");
+			}
+			case "carro_na_garagem", "carro_na_desabada" -> {
+				assertTrue(java.util.Arrays.asList(Garagens4C2.CARROS).contains(c.tipo()), doQue);
+				int teto = Amassado.forma(c.amassado(), Amassado.Zona.TETO);
+				assertEquals(coisa.equals("carro_na_desabada"), teto == Amassado.AFUNDADO || teto == Amassado.TETO_E || teto == Amassado.TETO_D,
+						doQue + ": o teto amassado de cima só na desabada");
+			}
+			case "bicicleta_na_garagem" -> assertTrue(c.tipo() == TipoDeCarro.BICICLETA && c.apoio() == Postura.Apoio.BICICLETARIO, doQue);
+			// a seção J (13/11/2026): a carcaça, a de baixo da pilha e a carroça sem roda do lixão da vila (LixaoDaVila4C2: o mundo decide no chunk
+			// dono, pelo chão dele; o alvo é o primeiro lugar de uma coisa desse chunk)
+			case "lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda" -> {
+				assertEquals(coisa.equals("carroca_sem_roda"), c.tipo() == TipoDeCarro.CARROCA_DE_CATADOR, doQue);
+				assertEquals(2, coisa.equals("carroca_sem_roda") ? 2 : c.rodas(), doQue + ": a carcaça com as rodas");
+				int[] k = chunk(c.x(), c.z());
+				assertTrue(LixaoDaVila4C2.doChunk(r, k[0], k[1]).stream().anyMatch(p -> !p.lugares().isEmpty() && p.lugares().get(0).equals(c)),
+						doQue + ": fora das coisas do lixão do chunk dele");
+				return;
+			}
+			// a seção H (13/11/2026): o carro da fila em cima da fita de pregos (CarroNaFita: as rodas no aro; na lista do chunk dele, abaixo) e o auto
+			// de linha no túnel do metrô (AutoDeLinhaDoMetro: nos trens do chunk dele, como o mundo põe)
+			case "carro_na_fita" -> assertTrue(CarroNaFita.naFita(c) && c.rodas() == 1, doQue);
+			case "auto_de_linha_no_metro" -> {
+				assertEquals(TipoDeCarro.AUTO_DE_LINHA_DO_METRO, c.tipo(), doQue);
+				int[] k = chunk(c.x(), c.z());
+				assertTrue(AutoDeLinhaDoMetro.doChunk(r, k[0], k[1]).stream().anyMatch(v -> v.carro().equals(c)), doQue + ": fora dos trens do chunk dele");
+				return;
+			}
 			default -> throw new IllegalStateException("a coisa sem conferência: " + coisa);
 		}
 		// os veículos da lista do Estacionar: na do chunk do meio dele

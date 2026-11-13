@@ -265,7 +265,8 @@ class TrensTest {
 			}
 			assertEquals(t.semRodas, fundo, 1e-4, t + ": o fundo sem os truques");
 		}
-		assertEquals(7, deTrilho, "os de trilho: a locomotiva, os quatro vagões, o auto de linha e o vagão do metrô");
+		// ⛑ 13/11/2026 (a 2ª parte da 4C, a seção H): mais o auto de linha do metrô (o rodeiro, como o da ferrovia)
+		assertEquals(8, deTrilho, "os de trilho: a locomotiva, os quatro vagões, o auto de linha, o vagão do metrô e o auto de linha do metrô");
 	}
 
 	@Test

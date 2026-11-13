@@ -371,6 +371,19 @@ class Frente4C2Test {
 					}
 					continue;
 				}
+				if (CarroNaFita.saiu(a)) {
+					// a seção H (13/11/2026; CarroNaFita): o carro da fila que passou pela fita de pregos, no lugar dele, com os pneus no aro (a mesma
+					// semente, a mesma pose)
+					trocas.merge("carro_na_fita", 1, Integer::sum);
+					if (h != null && CarroNaFita.naFita(h)) {
+						assertEquals(1, h.rodas(), "o carro da fita sem as rodas no aro");
+						assertEquals(a.cor(), h.cor(), "o carro da fita mudou a pintura");
+						assertEquals(a.x(), h.x(), 1e-9, "o carro da fita saiu do lugar");
+						assertEquals(a.z(), h.z(), 1e-9, "o carro da fita saiu do lugar");
+						deHoje.remove(h);
+					}
+					continue;
+				}
 				assertNotNull(h, "o chunk (" + cx + ", " + cz + "): " + a.tipo() + " sumiu com a 2ª parte");
 				if (a.tipo() == TipoDeCarro.AMBULANCIA && h.tipo() == TipoDeCarro.AMBULANCIA_DE_CAIXA) {
 					assertEquals(a.x(), h.x(), 1e-9, "a de caixa fora do lugar");
@@ -417,7 +430,19 @@ class Frente4C2Test {
 			}
 			// o que sobrou de hoje é só da 2ª parte: a bicicleta infantil da praça, o carro do hidrante (a frente na forma do poste), a viatura
 			// atrás do arrombado
+			// a seção I (13/11/2026; Helipontos4C2, Garagens4C2): o helicóptero na laje do hospital e o carro e a bicicleta da garagem da casa
+			List<Carro> daSecaoI = new ArrayList<>(Helipontos4C2.perto(r, cx, cz, cx + 15, cz + 15));
+			daSecaoI.addAll(Garagens4C2.perto(r, cx, cz, cx + 15, cz + 15));
 			for (Carro c : deHoje) {
+				if (daSecaoI.contains(c)) {
+					novos.merge(c.tipo() == TipoDeCarro.HELICOPTERO ? "heliponto_completo" : "garagem_da_casa", 1, Integer::sum);
+					continue;
+				}
+				// a seção H (13/11/2026; CarroNaFita): o carro novo em cima da fita de pregos
+				if (CarroNaFita.naFita(c)) {
+					novos.merge("carro_na_fita", 1, Integer::sum);
+					continue;
+				}
 				String novo = c.tipo() == TipoDeCarro.MOTO_DA_POLICIA && (c.extras() & TipoDeCarro.MOTO_DA_POLICIA.bit("socorro_cruz")) != 0 ? "moto_de_resgate"
 						: c.tipo() == TipoDeCarro.PECA_PILHA_DE_PATINETES ? "pilha_de_patinetes"
 						// as estações dos compartilhados (Compartilhados4C2, 12/11/2026): a presa e a largada, os patinetes da zona

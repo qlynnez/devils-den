@@ -96,6 +96,21 @@ public final class Articulados {
 	}
 
 	/**
+	 * A conta de quem confere a lista dos chunks dele SEM os articulados (a seção H, o CarroNaFita, 13/11/2026): dentro dela nenhum articulado
+	 * entra nem se calcula, como na conta de um articulado. O articulado confere depois o carro de quem chamou (a lista dele tem o carro), e nunca
+	 * o contrário: a ordem dos chunks não muda nada.
+	 */
+	static <T> T semOsArticulados(java.util.function.Supplier<T> conta) {
+		boolean antes = CALCULANDO.get();
+		CALCULANDO.set(true);
+		try {
+			return conta.get();
+		} finally {
+			CALCULANDO.set(antes);
+		}
+	}
+
+	/**
 	 * O gancho do Estacionar (a 2ª parte da 4C): os ônibus da Frota que viraram articulado saem de 'carros' e entram as caixas cujo meio fica na
 	 * margem do chunk (a do Frota.perto: ALCANCE_DA_RUA), com a pose da sanfona em 'poses'.
 	 */

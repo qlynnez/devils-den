@@ -911,6 +911,22 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"ar"}, new double[] {0}, 0)
 			.perfil(new int[][] {{-78, -65, 45}, {-65, 64, 46}, {64, 65, 45}, {-40, 4, 50, 0}})),
+	// --- A 2ª PARTE DA FRENTE 4C, a seção H (13/11/2026; a lista, a via_do_metro, RU 27; AutoDeLinhaDoMetro): o AUTO DE LINHA DO METRÔ, o veículo de
+	// manutenção parado no túnel onde a 4R o marca (a cabine amarela pequena, a plataforma de carga, os dois rodeiros na bitola: o rodeiro é o
+	// pivô, Trens.eixosDoTruque). MAQUINA de trilho (o chão do modelo é o topo do trilho); no fim do enum, nenhum ordinal de antes anda. O modelo em
+	// lab/veiculos/auto_de_linha_do_metro.py; os acessórios na chance 0 (quem liga é o lugar); os cones na via só de desenho (o "semPerfil") ---
+	AUTO_DE_LINHA_DO_METRO(new Ficha(Categoria.MAQUINA, 96, 34)
+			.abertura(0.0F)
+			.eixos(-30, 30).massa(6.0F)
+			.portas(3)
+			.trilho(96, 30, 5)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.extras(new String[] {"caixas", "carga_bobina", "carga_dormentes", "carga_trilhos", "cone_frente", "cone_frente_caido", "cone_tras", "giroflex",
+				"guindaste"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 7)
+			.perfil(new int[][] {{-48, -47, 11}, {-47, -19, 38}, {-19, 45, 16}, {45, 46, 15}, {46, 48, 11}, {37, 44, 19, 0}, {4, 20, 29, 1}, {-4, 36, 20, 2},
+				{-5, 37, 17, 3}, {-36, -30, 42, 7}, {-18, 32, 33, 8}})),
 	;
 
 	/**

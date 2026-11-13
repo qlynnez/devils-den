@@ -82,10 +82,11 @@ public final class Trens {
 	/**
 	 * Os eixos do truque do tipo (px ao longo, a partir do pivô): os do truque do vagão a ±13 (lab/veiculos/_trem.py,
 	 * EIXOS_VAGAO, também o do metrô), os três da locomotiva a −30, 0 e 30 (lab/veiculos/locomotiva.py); o auto de linha não
-	 * tem truque (o rodeiro é o pivô). O TrensTest confere contra as rodas dos modelos.
+	 * tem truque (o rodeiro é o pivô), nem o do metrô (a 2ª parte da 4C, 13/11/2026). O TrensTest confere contra as rodas dos modelos.
 	 */
 	public static double[] eixosDoTruque(TipoDeCarro tipo) {
-		return tipo == TipoDeCarro.LOCOMOTIVA ? new double[] {-30, 0, 30} : tipo == TipoDeCarro.AUTO_DE_LINHA ? new double[] {0} : new double[] {-13, 13};
+		return tipo == TipoDeCarro.LOCOMOTIVA ? new double[] {-30, 0, 30}
+				: tipo == TipoDeCarro.AUTO_DE_LINHA || tipo == TipoDeCarro.AUTO_DE_LINHA_DO_METRO ? new double[] {0} : new double[] {-13, 13};
 	}
 
 	/** A altura (blocos) do pivô do truque na estação s, apoiado nos eixos: a média do topo do trilho debaixo de cada um. */

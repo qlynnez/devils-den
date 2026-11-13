@@ -263,6 +263,37 @@ final class VitrineDa4C {
 				Z + 0.5, Y, 90)) {
 			l.add(new Item(it.carro(), Mecanismo.REPOUSO, it.cena()));
 		}
+		// a seção F (13/11/2026; MalasDa4C2.VITRINE): a mala de bordo rachada, a grande rachada e o estojo de violão, os 3 jeitos de cada um, cada
+		// um num lugar só de miúdos (o item sem veículo; os miúdos no miudos(), pelo nome do item)
+		for (String nome : com.devilsden.carros.MalasDa4C2.VITRINE) {
+			l.add(new Item(null, Mecanismo.REPOUSO, nome));
+		}
+		// a seção I (13/11/2026): o helicóptero de resgate no H de mentira com as luzes (Helipontos4C2.vitrine: o de rotor inteiro e o amarrado) e,
+		// da garagem da casa, o carro amassado de cima e a bicicleta encostada na parede de mentira (Garagens4C2.vitrine); os blocos de mentira
+		// pelo porDaVitrine de cada um, no montar
+		for (com.devilsden.carros.Helipontos4C2.NaVitrine it : com.devilsden.carros.Helipontos4C2.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y,
+				90)) {
+			l.add(new Item(it.carro(), Mecanismo.REPOUSO, it.cena()));
+		}
+		for (com.devilsden.carros.Garagens4C2.NaVitrine it : com.devilsden.carros.Garagens4C2.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y, 90)) {
+			l.add(new Item(it.carro(), Mecanismo.REPOUSO, it.cena()));
+		}
+		// a seção J (13/11/2026; LixaoDaVila4C2.vitrine): as carcaças do lixão (o hatch despido, o sedã capotado, a picape de lado, a pilha) e a
+		// carroça sem roda tombada no eixo (a cheia e a vazia); a de cima da pilha, a porta, as rodas, pelo porDaVitrine de cada um, no montar
+		for (com.devilsden.carros.LixaoDaVila4C2.NaVitrine it : com.devilsden.carros.LixaoDaVila4C2.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y,
+				90)) {
+			l.add(new Item(it.carro(), it.pose(), it.cena()));
+		}
+		// a seção H (13/11/2026): o carro da fila em cima da fita de pregos, as rodas no aro (CarroNaFita.vitrine: o hatch e a picape dupla; a fita
+		// pelo porDaVitrine, no montar) e o auto de linha do metrô nos três jeitos de carregar (AutoDeLinhaDoMetro.vitrine; os cones no miudos())
+		for (Carro c : com.devilsden.carros.CarroNaFita.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y, 90)) {
+			l.add(new Item(c, Mecanismo.REPOUSO, c.tipo().nome() + " em cima da fita de pregos, as rodas no aro"));
+		}
+		String[] cargas = {"os trilhos, os dormentes, o guindaste e as caixas", "a bobina de cabo e as caixas, a porta aberta", "vazio, sem o giroflex"};
+		List<Carro> autos = com.devilsden.carros.AutoDeLinhaDoMetro.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y, 90);
+		for (int i = 0; i < autos.size(); i++) {
+			l.add(new Item(autos.get(i), Mecanismo.REPOUSO, "auto de linha do metrô: " + cargas[i]));
+		}
 		return l;
 	}
 
@@ -288,7 +319,7 @@ final class VitrineDa4C {
 			Carro c = itens.get(i).carro();
 			if (c != null && c.tipo() == TipoDeCarro.HATCH_SEM_TETO) {
 				tambores(c, l);
-			} else if (c == null) {
+			} else if (c == null && itens.get(i).nome().startsWith("a mesa")) {
 				mesaECadeira(X0 + i * PASSO, l);
 			}
 		}
@@ -302,6 +333,16 @@ final class VitrineDa4C {
 							f, f));
 				}
 			}
+		}
+		// a seção F (13/11/2026): as malas rachadas e o estojo de violão (MalasDa4C2.vitrine) nos lugares só de miúdos deles, pelo nome do item
+		for (int i = 0; i < itens.size(); i++) {
+			if (itens.get(i).carro() == null) {
+				l.addAll(com.devilsden.carros.MalasDa4C2.vitrine(itens.get(i).nome(), X0 + i * PASSO, Y, Z));
+			}
+		}
+		// a seção H (13/11/2026): os dois cones do auto de linha do metrô, um na frente e um atrás dele (AutoDeLinhaDoMetro.conesDaVitrine)
+		for (Item it : itens) {
+			l.addAll(com.devilsden.carros.AutoDeLinhaDoMetro.conesDaVitrine(it.carro()));
 		}
 		return l;
 	}
@@ -376,6 +417,13 @@ final class VitrineDa4C {
 			}
 			// a seção E (13/11/2026): o poste e a lixeira de mentira do patinete encostado, antes dele (nada para os outros itens)
 			com.devilsden.carros.PatinetesEncostados.porDaVitrine(level, it.carro(), pos);
+			// a seção I (13/11/2026): o H pintado e as luzes debaixo do helicóptero, a parede da bicicleta encostada (nada para os outros)
+			com.devilsden.carros.Helipontos4C2.porDaVitrine(level, it.carro(), pos);
+			com.devilsden.carros.Garagens4C2.porDaVitrine(level, it.carro(), pos);
+			// a seção J (13/11/2026): a de cima da pilha (antes da de baixo, como no mundo), a porta e as rodas no chão (nada para os outros)
+			com.devilsden.carros.LixaoDaVila4C2.porDaVitrine(level, it.carro(), pos);
+			// a seção H (13/11/2026): a fita de pregos debaixo das rodas da frente do carro da fita (nada para os outros)
+			com.devilsden.carros.CarroNaFita.porDaVitrine(level, it.carro(), pos);
 			for (int chx = Math.floorDiv(cx - MEIO, 16); chx <= Math.floorDiv(cx + MEIO, 16); chx++) {
 				for (int chz = Math.floorDiv(Z - MEIO, 16); chz <= Math.floorDiv(Z + MEIO, 16); chz++) {
 					Estacionar.colocar(level, it.carro(), it.mecanismo(), chx * 16, chz * 16, pos, null);

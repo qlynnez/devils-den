@@ -50,7 +50,9 @@ public final class Busca4C2 {
 	public static final List<String> COISAS = List.of("ambulancia_de_caixa", "treino_nos_tambores", "bicicleta_na_praca", "carro_no_hidrante",
 			"viatura_atras", "moto_de_transito", "moto_de_resgate", "rede_do_caminhoneiro", "picape_do_saque", "caminhao_na_rampa", "carreta_tombada",
 			"mesa_do_atendimento", "pilha_de_patinetes", "patinete_no_patamar", "porta_do_xadrez", "armario_aberto", "bicicleta_na_doca",
-			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado", "patinete_encostado");
+			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado", "patinete_encostado",
+			"mala_rachada", "estojo_de_violao", "helicoptero_no_heliponto", "carro_na_garagem", "carro_na_desabada", "bicicleta_na_garagem",
+			"lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda", "carro_na_fita", "auto_de_linha_no_metro");
 
 	/** O que vai até o fim da rua (a calçada, o carro na pista) e da rodovia: a rua mais longe do retângulo que isto não tem nada nele. */
 	private static final int FOLGA_DA_RUA = TipoDeCarro.ALCANCE_DA_RUA + 24;
@@ -80,6 +82,12 @@ public final class Busca4C2 {
 			case "picape_do_saque", "caminhao_na_rampa", "carreta_tombada", "mesa_do_atendimento" -> Alcance.DOS_LUGARES;
 			// a 2ª parte da 4C, a seção B (12/11/2026): as minas e as quedas no ermo, longe das cidades
 			case "fora_de_estrada_na_oficina", "carrinho_enterrado" -> Alcance.DOS_LUGARES;
+			// a seção F (13/11/2026): os destroços dos aeroportos e das quedas, as pistas de terra, os bloqueios militares (MalasDa4C2)
+			case "mala_rachada", "estojo_de_violao" -> Alcance.DOS_LUGARES;
+			// a seção I (13/11/2026): o helicóptero na laje do hospital (as garagens das casas ficam nas da cidade)
+			case "helicoptero_no_heliponto" -> Alcance.DOS_QUARTEIS;
+			// a seção J (13/11/2026): o lixão da vila, um sítio raro fora dela (LixaoDaVila4C2)
+			case "lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda" -> Alcance.DOS_LUGARES;
 			default -> Alcance.DA_CIDADE;
 		};
 	}
@@ -136,6 +144,19 @@ public final class Busca4C2 {
 			case "onibus_articulado" -> Articulados.achados(r, x0, z0, x1, z1, l);
 			// a seção E (13/11/2026): o patinete da calçada encostado no poste ou na lixeira (PatinetesEncostados), as metrópoles célula a célula
 			case "patinete_encostado" -> PatinetesEncostados.achar(r, cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
+			// a seção F (13/11/2026): as malas rachadas e o estojo de violão (MalasDa4C2: a mesma troca do passo dos miúdos), pelos sítios
+			case "mala_rachada", "estojo_de_violao" -> MalasDa4C2.achar(r, coisa, x0, z0, x1, z1, l);
+			// a seção H (13/11/2026): o carro da fila em cima da fita de pregos (CarroNaFita) e o auto de linha no túnel do metrô (AutoDeLinhaDoMetro),
+			// as cidades célula a célula
+			case "carro_na_fita" -> CarroNaFita.achar(r, cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
+			case "auto_de_linha_no_metro" -> AutoDeLinhaDoMetro.achar(cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
+			// a seção I (13/11/2026): o helicóptero no heliponto do hospital (Helipontos4C2) e o carro, o amassado e a bicicleta da garagem da casa
+			// (Garagens4C2), as cidades célula a célula
+			case "helicoptero_no_heliponto" -> Helipontos4C2.achar(r, cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
+			case "carro_na_garagem", "carro_na_desabada", "bicicleta_na_garagem" -> Garagens4C2.achar(r, cidades(r, x0, z0, x1, z1), coisa, x0, z0, x1, z1, l);
+			// a seção J (13/11/2026): as carcaças, a pilha e a carroça sem roda do lixão da vila (LixaoDaVila4C2: o primeiro lugar de cada uma), as
+			// vilas célula a célula
+			case "lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda" -> LixaoDaVila4C2.achar(r, coisa, x0, z0, x1, z1, l);
 			default -> nosAeroportos(r, coisa, x0, z0, x1, z1, l);
 		}
 		// um lugar só uma vez (o quartel vizinho que encosta no retângulo do outro, o camburão de duas listas), dentro do quadrado, o mais perto

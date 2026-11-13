@@ -94,6 +94,14 @@ public final class Veiculos4C2 {
 		Compartilhados4C2.esquecer();
 		Articulados.esquecer();
 		PatinetesEncostados.esquecer();
+		// a seção I (13/11/2026): o helicóptero do heliponto e os veículos da garagem
+		Helipontos4C2.esquecer();
+		Garagens4C2.esquecer();
+		// a seção J (13/11/2026): as carcaças e a carroça sem roda do lixão da vila
+		LixaoDaVila4C2.esquecer();
+		// a seção H (13/11/2026): o carro em cima da fita de pregos e o auto de linha do metrô
+		CarroNaFita.esquecer();
+		AutoDeLinhaDoMetro.esquecer();
 	}
 
 	/**
