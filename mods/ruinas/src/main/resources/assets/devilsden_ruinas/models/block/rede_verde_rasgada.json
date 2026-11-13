@@ -38,10 +38,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#rede"
+          "texture": "#rede",
+          "uv": [
+            2,
+            9.0,
+            6,
+            16.0
+          ]
         },
         "south": {
-          "texture": "#rede"
+          "texture": "#rede",
+          "uv": [
+            10,
+            9.0,
+            14,
+            16.0
+          ]
         }
       }
     }

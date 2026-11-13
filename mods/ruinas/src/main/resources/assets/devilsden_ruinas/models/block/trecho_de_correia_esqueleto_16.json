@@ -21,16 +21,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            13,
+            0.0,
+            14,
+            2
+          ]
         },
         "south": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            2,
+            0.0,
+            3,
+            2
+          ]
         },
         "east": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2
+          ]
         },
         "west": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2
+          ]
         },
         "up": {
           "texture": "#aco"
@@ -63,16 +87,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            2,
+            0.0,
+            3,
+            2
+          ]
         },
         "south": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            13,
+            0.0,
+            14,
+            2
+          ]
         },
         "east": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2
+          ]
         },
         "west": {
-          "texture": "#aco"
+          "texture": "#aco",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2
+          ]
         },
         "up": {
           "texture": "#aco"
@@ -105,16 +153,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "south": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "east": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            11,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "west": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            5,
+            1.0
+          ]
         },
         "up": {
           "texture": "#rolete"

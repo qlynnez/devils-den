@@ -93,19 +93,43 @@
    "faces": {
     "north": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0,
+      0.0,
+      16,
+      10.0
+     ]
     },
     "south": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0,
+      0.0,
+      16,
+      10.0
+     ]
     },
     "east": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0.5,
+      0.0,
+      2.5,
+      10.0
+     ]
     },
     "west": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      13.5,
+      0.0,
+      15.5,
+      10.0
+     ]
     },
     "up": {
      "texture": "#chapa",

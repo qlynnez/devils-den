@@ -273,16 +273,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            12,
+            0.0,
+            13,
+            2.0
+          ]
         },
         "south": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            3,
+            0.0,
+            4,
+            2.0
+          ]
         },
         "east": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2.0
+          ]
         },
         "west": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2.0
+          ]
         },
         "up": {
           "texture": "#correia"
@@ -315,16 +339,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            3,
+            0.0,
+            4,
+            2.0
+          ]
         },
         "south": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            12,
+            0.0,
+            13,
+            2.0
+          ]
         },
         "east": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2.0
+          ]
         },
         "west": {
-          "texture": "#correia"
+          "texture": "#correia",
+          "uv": [
+            0,
+            0.0,
+            16,
+            2.0
+          ]
         },
         "up": {
           "texture": "#correia"
@@ -357,16 +405,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#brita"
+          "texture": "#brita",
+          "uv": [
+            5,
+            0.0,
+            11,
+            1.5
+          ]
         },
         "south": {
-          "texture": "#brita"
+          "texture": "#brita",
+          "uv": [
+            5,
+            0.0,
+            11,
+            1.5
+          ]
         },
         "east": {
-          "texture": "#brita"
+          "texture": "#brita",
+          "uv": [
+            2,
+            0.0,
+            14,
+            1.5
+          ]
         },
         "west": {
-          "texture": "#brita"
+          "texture": "#brita",
+          "uv": [
+            2,
+            0.0,
+            14,
+            1.5
+          ]
         },
         "up": {
           "texture": "#brita"

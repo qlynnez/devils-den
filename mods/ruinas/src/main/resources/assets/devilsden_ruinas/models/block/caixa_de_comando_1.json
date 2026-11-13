@@ -90,16 +90,40 @@
      "texture": "#chapa"
     },
     "east": {
-     "texture": "#chapa"
+     "texture": "#chapa",
+     "uv": [
+      11.0,
+      3,
+      16.0,
+      13
+     ]
     },
     "west": {
-     "texture": "#chapa"
+     "texture": "#chapa",
+     "uv": [
+      0.0,
+      3,
+      5,
+      13
+     ]
     },
     "up": {
-     "texture": "#chapa"
+     "texture": "#chapa",
+     "uv": [
+      3.5,
+      0.0,
+      4,
+      5
+     ]
     },
     "down": {
-     "texture": "#chapa"
+     "texture": "#chapa",
+     "uv": [
+      3.5,
+      11.0,
+      4,
+      16.0
+     ]
     }
    }
   }

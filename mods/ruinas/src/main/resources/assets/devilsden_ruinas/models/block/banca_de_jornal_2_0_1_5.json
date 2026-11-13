@@ -56,10 +56,22 @@
    ],
    "faces": {
     "north": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      0.0,
+      1,
+      6,
+      15
+     ]
     },
     "south": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      10.0,
+      1,
+      16.0,
+      15
+     ]
     },
     "east": {
      "texture": "#porta"
@@ -68,10 +80,22 @@
      "texture": "#porta"
     },
     "up": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      10.0,
+      0.5,
+      16.0,
+      1.5
+     ]
     },
     "down": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      10.0,
+      14.5,
+      16.0,
+      15.5
+     ]
     }
    }
   }

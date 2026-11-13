@@ -51,16 +51,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#corda"
+          "texture": "#corda",
+          "uv": [
+            8,
+            3.85,
+            9,
+            16.0
+          ]
         },
         "south": {
-          "texture": "#corda"
+          "texture": "#corda",
+          "uv": [
+            7,
+            3.85,
+            8,
+            16.0
+          ]
         },
         "east": {
-          "texture": "#corda"
+          "texture": "#corda",
+          "uv": [
+            1.9,
+            3.85,
+            14.1,
+            16.0
+          ]
         },
         "west": {
-          "texture": "#corda"
+          "texture": "#corda",
+          "uv": [
+            1.9,
+            3.85,
+            14.1,
+            16.0
+          ]
         },
         "up": {
           "texture": "#corda"

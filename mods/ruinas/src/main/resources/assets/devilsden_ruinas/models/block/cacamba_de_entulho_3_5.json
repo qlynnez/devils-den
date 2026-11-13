@@ -61,19 +61,43 @@
    "faces": {
     "north": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      4.0,
+      0.0,
+      16,
+      2.0
+     ]
     },
     "south": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0,
+      0.0,
+      12.0,
+      2.0
+     ]
     },
     "east": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      12.0,
+      0.0,
+      16,
+      2.0
+     ]
     },
     "west": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0,
+      0.0,
+      4.0,
+      2.0
+     ]
     },
     "up": {
      "texture": "#chapa",
@@ -98,16 +122,40 @@
    ],
    "faces": {
     "north": {
-     "texture": "#dentro"
+     "texture": "#dentro",
+     "uv": [
+      6.0,
+      0.0,
+      16,
+      16.0
+     ]
     },
     "south": {
-     "texture": "#dentro"
+     "texture": "#dentro",
+     "uv": [
+      0,
+      0.0,
+      10.0,
+      16.0
+     ]
     },
     "east": {
-     "texture": "#dentro"
+     "texture": "#dentro",
+     "uv": [
+      12.0,
+      0.0,
+      14.0,
+      16.0
+     ]
     },
     "west": {
-     "texture": "#dentro"
+     "texture": "#dentro",
+     "uv": [
+      2.0,
+      0.0,
+      4.0,
+      16.0
+     ]
     },
     "up": {
      "texture": "#dentro"
@@ -131,19 +179,43 @@
    "faces": {
     "north": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      2.0,
+      0.0,
+      4.0,
+      16.0
+     ]
     },
     "south": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      12.0,
+      0.0,
+      14.0,
+      16.0
+     ]
     },
     "east": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      12.0,
+      0.0,
+      16,
+      16.0
+     ]
     },
     "west": {
      "texture": "#chapa",
-     "tintindex": 0
+     "tintindex": 0,
+     "uv": [
+      0,
+      0.0,
+      4.0,
+      16.0
+     ]
     },
     "up": {
      "texture": "#chapa",

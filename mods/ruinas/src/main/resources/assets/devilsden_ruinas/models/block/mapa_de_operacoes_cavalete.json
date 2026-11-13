@@ -160,10 +160,22 @@
           ]
         },
         "east": {
-          "texture": "#mapa"
+          "texture": "#mapa",
+          "uv": [
+            9,
+            0.0,
+            10,
+            14
+          ]
         },
         "west": {
-          "texture": "#mapa"
+          "texture": "#mapa",
+          "uv": [
+            6,
+            0.0,
+            7,
+            14
+          ]
         },
         "up": {
           "texture": "#mapa"

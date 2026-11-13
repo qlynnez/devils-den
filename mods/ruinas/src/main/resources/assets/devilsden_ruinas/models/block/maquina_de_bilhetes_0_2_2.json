@@ -61,16 +61,40 @@
      "texture": "#corpo"
     },
     "east": {
-     "texture": "#corpo"
+     "texture": "#corpo",
+     "uv": [
+      3.0,
+      0,
+      16.0,
+      16
+     ]
     },
     "west": {
-     "texture": "#corpo"
+     "texture": "#corpo",
+     "uv": [
+      0.0,
+      0,
+      13,
+      16
+     ]
     },
     "up": {
-     "texture": "#corpo"
+     "texture": "#corpo",
+     "uv": [
+      0,
+      0.0,
+      1,
+      13
+     ]
     },
     "down": {
-     "texture": "#corpo"
+     "texture": "#corpo",
+     "uv": [
+      0,
+      3.0,
+      1,
+      16.0
+     ]
     }
    }
   }

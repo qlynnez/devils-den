@@ -19,6 +19,8 @@ import zlib
 import numpy as np
 from PIL import Image
 
+import uv_no_quadro
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources")
 ASSETS = os.path.join(DESTINO, "assets", "devilsden_ruinas")
@@ -45,6 +47,9 @@ NOVOS_TEXTURAS = ["poste_de_madeira", "poste_de_madeira_topo", "energia_lascas",
 
 
 def escrever(pasta, nome, obj):
+    # a autoauditoria final da decoracao parte 3 (13/11/2026): a UV de fora do quadro le o vizinho no atlas (o roxo e preto); o modelo sai
+    # com a UV explicita nas faces de fora e e' recusado se ainda sobrar uma (docs/aprendizados/a-uv-fora-do-quadro-le-o-vizinho.md)
+    uv_no_quadro.no_escritor(nome, obj)
     os.makedirs(pasta, exist_ok=True)
     with open(os.path.join(pasta, nome + ".json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
