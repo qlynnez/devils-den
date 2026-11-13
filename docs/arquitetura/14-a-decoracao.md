@@ -1150,7 +1150,7 @@ mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do que a
   lanchonetes, as caixas de arquivo em 24% dos escritórios, o computador em 23%, o confessionário em 18% das igrejas, o velário em 27%, a
   mesa de pingue-pongue em 27% das praças e 31% das quadras). Abaixo da lista: a persiana em 7% dos escritórios (a cortina rasgada só nasce
   em ~30% deles), o forro pendurado em 4%, a fuligem em 8% das igrejas, o cofre em 6% das vendinhas e 4% dos estoques, o skate em 4% dos
-  quartos. O custo: +2% por prédio (dentro do ruído das voltas).
+  quartos. O custo por prédio: +1% e −14% nas duas voltas do build final (o ruído da medida).
 - **A passada de juiz** (13/11/2026, pelas fotos): o cabide das roupas no chão virou o triângulo dos ombros de 6 por 3 com o gancho, de
   plástico claro e de arame (o T, a barra com o cabo, e depois o triângulo achatado, os dois pretos, liam como uma pistola no chão); o gabinete do computador virou a caixa oca sem a tampa do lado, com a chapa de dentro à mostra e as
   baias e o botão em relevo (o bloco cheio lia como uma caixa bege, e a frente pegava um pedaço liso da textura: a UV de cada face é a da
