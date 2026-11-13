@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro) feita e integrada (`01248b90`, 13/11/2026; as pranchas em `decoracao3-4s/`); a 2ª parte da 4C em andamento desde a retomada do dono (10/11/2026; de novo em 12/11/2026, depois que o PC desligou; [[retomada-de-10-11]]); depois a 4D e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro) feita e integrada (`01248b90`, 13/11/2026; as pranchas em `decoracao3-4s/`); a 2ª parte da 4C (o articulado, os cortes de antes e as 5 linhas da 4R) feita e integrada (`0024c3b3`, 13/11/2026; as pranchas em `decoracao3-4c2/`), depois das retomadas do dono (10/11/2026 e 12/11/2026; [[retomada-de-10-11]]); depois a 4D, a última, e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C, as 20 da 4A, as 29 da 4R e as 30 da 4S (291 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C, as 20 da 4A, as 29 da 4R, as 30 da 4S e o articulado da 2ª parte da 4C (292 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -507,6 +507,45 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   uma pia só, o filme do joelho ainda lê como um H de longe e, na espera do posto, o entulho esconde as cadeiras. Para o dono (todas
   "seguir como está"): a chance de 78% do que define o cômodo (com poucas salas na amostra, de 57 a 92%), a faixa-guia na porta, a
   mangueira na rua, a geladeira de vacinas como loot e o abrigo em 47% das estações.
+- **A onda 4, a frente 4C, a 2ª parte (10 a 13/11/2026, no mesmo ramo `worktree-agent-ac177d8df3ae58e99` e com o mesmo agente da 1ª
+  parte: os WIP 1 a 6, de `258d34a7` a `664723e3`; as junções do main `bb66af6f` (a 4A e a 4R) e `40ff79cd` (a 4S, o main `5d41acfa`);
+  parada quando o PC desligou, de 11/11 ~01:12 a 12/11 ~19:45, e interrompida pela queda da sessão das ~06:00 de 13/11; o merge e as
+  pranchas são do integrador):** o articulado, os cortes das frentes de antes e as 5 linhas que dependem da 4R, atrás da `RegraDa4C2`
+  (ativa só com a `RegraDa4C`; a prova da regra de antes em 9.912 chunks: nada de antes muda além das trocas da 2ª parte). O ÔNIBUS
+  ARTICULADO (as duas caixas e a sanfona; 0,49 por 10 km de rua, em 8,7% dos ônibus aptos: abaixo da regra do raro, porque subir passaria
+  do teto de 0,5 por 10 km), a bicicleta da praça (23% das praças) e a rede do caminhoneiro debaixo do caminhão-baú (0,28 por 10 km). 17
+  dos 20 cortes: a picape do saque no rombo da cerca da indústria (com o rolo de cabo de três voltas), a bicicleta da frota presa na doca
+  da estação (27% das estações), as depenadas, os patinetes da zona e a largada, o caminhão de lixo na rampa do aterro (52% dos aterros),
+  a viatura atrás do carro-forte arrombado (7 de 10), a van do socorro com o armário aberto (1 de 3; a van sem maca não, porque a maca é
+  um cubo fixo do modelo), a porta do xadrez arrancada no chão, o carrinho de bordo meio enterrado (45% dos que caem na areia), a
+  ambulância de caixa na rua (25%), os tambores no carro de treino (36%), a carreta tombada, a mesa e a cadeira do atendimento largado (a
+  mesa em 5 de 11 cenas), as motos de resgate e de trânsito (19% e 24%), a pilha de patinetes, o patinete no patamar de CIMA do acesso do
+  metrô (o de baixo saiu: a 3I põe o lixo lá), o fora de estrada nos cavaletes da oficina da mina (39% das oficinas) e o carro batido no
+  hidrante (246 carros; nenhum na metrópole com a queda); e, na última rodada, o patinete encostado no poste ou na lixeira (29 dos 111
+  que têm a coisa ao lado), a mala rachada (13% das rígidas) e o estojo de violão (9% das bolsas). AS 5 LINHAS DA 4R: o carro da fila em
+  cima da fita de pregos (146 cenas nas 309 fitas, 0,25 por 10 km; todo carro em cima da fita fica com as quatro rodas no aro), o auto de
+  linha parado no túnel do metrô (um tipo novo, o `AUTO_DE_LINHA_DO_METRO`, nas 19 marcas da 4R), o helicóptero de resgate no heliponto
+  (25%), o carro e a bicicleta na garagem da casa (30% e 25%; o carro amassado em 62% das garagens desabadas, acima do teto de 60% do
+  raro: anotado como medido) e as carcaças do lixão da vila (71%, o que define o lixão; a carroça de catador sem roda em 29%). O
+  `Lixao4R.SAL` ficou público nas Ruínas: o Carros tinha uma cópia do número, e o `SaisTest` acusava o sal repetido. O build final
+  (07:50–08:45 de 13/11/2026, a junção com a 4A, a 4R e a 4S): 1.233 casos em 221 classes, nenhuma falha; o executor do Carros a 6.144 MB
+  com o `forkEvery` de 40 (caía sem memória com 3.584 e 4.608). O merge `0024c3b3` não pediu outro build: o ramo tinha o main de agora.
+  As rodadas `d3-4c2_a` a `_i` (109 fotos em 12 pranchas; 58 inválidas fora). A revisão do integrador devolveu a porta do xadrez (de cima
+  não aparecia), o caminhão na rampa (longe), a van com o armário (escura por dentro: ficou assim) e o rolo de cabo (as fotos eram de
+  antes do conserto); sem foto no mundo, a bicicleta da garagem (as garagens achadas eram fechadas e escuras). As pranchas:
+  `docs/design/fotos/decoracao3-4c2/` (12 pranchas, 109 fotos). Saíram três lições novas
+  ([[../../../aprendizados/a-decoracao-que-o-carros-nao-ve]], [[../../../aprendizados/o-marco-de-altura-zero-e-o-piso]] e
+  [[../../../aprendizados/o-acrescimo-vem-depois-de-todos]]: 71) e um caso em
+  [[../../../aprendizados/o-build-inteiro-divide-a-pasta-e-o-executor]]. Ficaram de fora o triciclo do ambulante (falta um contrato entre
+  a decoração e o Carros), a van sem maca, a empilhadeira do dominó e o vagão ao lado do abrigo (da 3I: faltam contas puras nas Ruínas),
+  as variações do articulado e os amassados do fora de estrada (mudariam o tombado de antes). A medida que o integrador pediu: o
+  carro-forte arrombado da 3C nasce em 5 das 37 cenas no pedaço da rodovia que não é construído (13,5%; o mundo os põe), um defeito da 3C
+  para a autoauditoria. Também para a autoauditoria, achados fora da 4C: o terceiro trilho da 4R 2 px acima do trilho de fora em 49 das
+  1.651 peças; o buraco debaixo de 18 carros da fita (o laço central do `Estacionar`, de antes); o para-choque 1,5 a 2 px dentro do chão
+  sem as rodas (o `frenteSemChao` só trata a frente reta); a carroça "descansando" da 3C 0,9 a 2,2 px acima do chão; o texto do `/dd
+  veiculos2c ir mala_rigida`. Para o dono: a cor da doca (o doc da 2R diz que a estação tem a cor dos patinetes da cidade, mas o código
+  usa paletas diferentes; a frota da doca ficou na cor da estação), as bicicletas da doca com a frente erguida a 26° até a trava (74%
+  delas), o articulado em 8,7% e o auto de linha do metrô como tipo novo (e não o da ferrovia).
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:

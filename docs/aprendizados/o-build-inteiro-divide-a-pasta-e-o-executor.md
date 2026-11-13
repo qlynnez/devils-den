@@ -37,6 +37,11 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   - O `--tests` depois do `build`, na mesma linha do Gradle, falha: o filtro pede o `:carros:test` antes.
   - Um teste em dia guarda o XML do build anterior. No build final, as Ruínas não rodaram (as entradas eram iguais às do build da
     junção), e o XML delas é o daquele build.
+- **13/11/2026, a 2ª parte da frente 4C (o Carros a 6.144 MB):**
+  - O executor dos testes do Carros caiu sem memória com 3.584 MB (na 17ª classe) e com 4.608 MB (no 233º teste, o `NaMineradoraTest`: o
+    `OutOfMemoryError` no Roteador das Ruínas).
+  - Com 6.144 MB e o `forkEvery` de 40 (a JVM renova a cada 40 classes), o build final passou: 1.233 casos em 221 classes.
+  - Os testes rodados sozinhos na mesma pasta de build apagaram os XML do Carros do build inteiro: as medidas saem do build inteiro.
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).

@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **68 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **71 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -84,6 +84,9 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-lugar-da-ficha-e-o-denominador]] | a medida de uma linha divide pelo lugar que a ficha nomeia, não por todo cômodo com o mesmo nome no código (o banco de baterias: 48 de 415 era 48 de 80) | ÚTIL | build |
 | [[a-uv-fora-do-quadro-le-o-vizinho]] | a face sem a `uv` de um elemento que passa do bloco pega a UV pela posição, fora de 0 a 16, e o jogo lê o vizinho no atlas (o roxo e preto): a `uv` explícita dentro do quadro, e o gerador recusa o resto | FORTE | jogo |
 | [[a-peca-no-save-e-nada-na-foto]] | a conta põe a peça e a foto não mostra: leia o save antes de mexer no código; sem o bloco, o defeito é a construção; com o bloco, o modelo ou a foto | ÚTIL | jogo |
+| [[a-decoracao-que-o-carros-nao-ve]] | onde a decoração também põe coisa, a peça solta do Carros não a vê e não toma o bloco dela: só a conferência no jogo diz se entrou; prefira os lugares que a decoração não usa | ÚTIL | build |
+| [[o-marco-de-altura-zero-e-o-piso]] | o y do marco de altura 0 de outra frente é o bloco do piso: o chão do veículo é y + 1, e a prova confere isso | ÚTIL | jogo |
+| [[o-acrescimo-vem-depois-de-todos]] | o acréscimo a uma cena de outra frente entra depois de tudo, numa passada própria, e a cena só anota: senão quem lê a cena muda e as peças de antes andam | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -163,6 +166,9 @@ render e a pós).
 | "a raridade saiu muito abaixo da lista" / "em quantos % dos lugares?" / "12% das salas" | [[o-lugar-da-ficha-e-o-denominador]] |
 | "apareceu roxo e preto num pedaço do modelo" / "o elemento passa da borda do bloco" / "a textura saiu de outro bloco" | [[a-uv-fora-do-quadro-le-o-vizinho]] |
 | "a peça não apareceu na foto" / "a busca achou, mas a foto mostra o chão" / "a peça está mesmo no mundo?" | [[a-peca-no-save-e-nada-na-foto]] |
+| "a conta diz que a peça do Carros está lá, a foto não" / "o Carros e a decoração no mesmo lugar" | [[a-decoracao-que-o-carros-nao-ve]] |
+| "o veículo saiu enterrado" / "o y do marco" / "o chão do veículo no lote de outra frente" | [[o-marco-de-altura-zero-e-o-piso]] |
+| "vou pôr mais uma peça numa cena de outra frente" / "as peças da cena de antes andaram" | [[o-acrescimo-vem-depois-de-todos]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]
