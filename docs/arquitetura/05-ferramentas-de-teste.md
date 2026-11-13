@@ -1644,7 +1644,11 @@ o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo
 obstáculos, o pórtico caído, as macas e o extintor dos tanques não se acharam a até 32.000 da origem (no mundo dos testes, sim): as bases
 dependem do chão; essas ficam na vitrine e no Militar4RTest. A `d3-4r_c` (11/11/2026) refez o terceiro trilho com a visão noturna (no túnel, sem ela, a foto sai
 escura) e achou o tombador deitado dentro de um galpão (consertado: só a céu aberto); a `d3-4r_d`, o tombador depois do conserto, de
-cima. As fotos das buscas sem achado ficam fora, em `run/screenshots/descartadas_4r/` da pasta de build.
+cima. As fotos das buscas sem achado ficam fora, em `run/screenshots/descartadas_4r/` da pasta de build. Em 12/11/2026: a `d3-4r_e` (as coisas
+das bases a partir da base aérea do jogo: nenhuma), a `d3-4r_v` (a vitrine de novo: com uma fileira a cada 4, a câmera ficava atrás das
+paredes da fileira de antes; agora a cada 16, o corredor limpo), a `d3-4r_f` (a pilha tombada e o frade rolado, que estavam enterrados no
+modelo; o tapume de cima, que não deu) e a `d3-4r_g` (o sinal de mastro depois do conserto da construção, a pipa no fio). O leitor do save
+(`integrador/ler_save.py SAVE X Z RAIO Y0 Y1 filtro`) separa o bloco que falta do modelo que não aparece.
 
 ## Onde quebra, e como se percebe
 
