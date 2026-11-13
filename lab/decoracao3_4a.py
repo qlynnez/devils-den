@@ -547,20 +547,23 @@ def variantes_da_plataforma(g):
 
 def _console(g, tela="d34_tela_radar", jeito="inteiro"):
     """O CONSOLE DE RADAR (MI 26): o gabinete, a mesa inclinada dos botões, a caixa da tela redonda APAGADA com o capuz (até 18 px); a
-    tela trincada, a arrancada (o buraco escuro com os fios pendurados), o de duas telas."""
+    tela trincada, a arrancada (o buraco escuro com os fios pendurados), o de duas telas. A face da tela leva a textura INTEIRA (a UV dada):
+    pela UV da conta, a caixa de 7 px de altura acima de y 10 mostrava só as linhas 0 a 6 da textura, a metade de cima do círculo (o
+    julgamento de 12/11/2026)."""
     B = g.B
     k = "d34_console"
+    inteira = {"north": [0, 0, 16, 16]}
     c = [B((1, 0, 4), (15, 9, 16), k), B((0.6, 0, 3.6), (15.4, 0.8, 16), "ferro_escuro"),
          B((1, 9, 2), (15, 10, 10), k, {"up": "d34_mesa_do_radar"}), B((1, 9, 10), (15, 10, 16), k)]
     if jeito == "duas":
-        return c + [B((1.5, 10, 10), (7.8, 17, 16), k, {"north": tela}), B((8.2, 10, 10), (14.5, 17, 16), k, {"north": tela}),
+        return c + [B((1.5, 10, 10), (7.8, 17, 16), k, {"north": tela}, uvs=inteira), B((8.2, 10, 10), (14.5, 17, 16), k, {"north": tela}, uvs=inteira),
                     B((7.8, 10, 11), (8.2, 17, 16), k), B((1, 17, 8.5), (15, 18, 16), k)]
     if jeito == "arrancada":
         return c + [B((3, 10, 12), (13, 17, 16), k, {"north": "d34_escuro"}), B((3, 10, 10), (4.5, 17, 12), k), B((11.5, 10, 10), (13, 17, 12), k),
                     B((4.5, 15.5, 10), (11.5, 17, 12), k), B((4.5, 10, 10), (11.5, 11.5, 12), k),
                     B((6, 12, 10.6), (7, 15.5, 11.2), "d34_fios"), B((8.6, 11.5, 10.4), (9.6, 15.5, 11), "d34_fios"),
                     B((2.5, 17, 8), (13.5, 18, 16), k)]
-    return c + [B((3, 10, 10), (13, 17, 16), k, {"north": tela}), B((2.5, 17, 8), (13.5, 18, 16), k)]
+    return c + [B((3, 10, 10), (13, 17, 16), k, {"north": tela}, uvs=inteira), B((2.5, 17, 8), (13.5, 18, 16), k)]
 
 
 def variantes_do_console(g):
