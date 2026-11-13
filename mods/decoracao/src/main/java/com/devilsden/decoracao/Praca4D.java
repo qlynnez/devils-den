@@ -31,7 +31,11 @@ import com.devilsden.ruinas.cidade.Volume;
  * <li>O SKATE LARGADO (RU 39): de 1 a 3 na pista de skate do parque (o contrato da 4R: o piso da pista, nas células de concreto livres) e o
  * skate, os patins ou o capacete em 5% dos quartos;</li>
  * <li>A BALANÇA DECIMAL (LA 10): no escritório da ESTAÇÃO em 60% (a divergência 1: o ESCRITORIO é o nome dela no Ambiente.POR_NOME), e só
- * ela na PLATAFORMA (a cara nova, ao ar) em 30% e no ARMAZÉM do terminal (a cara nova) em 30%.</li>
+ * ela na PLATAFORMA (a cara nova, ao ar) em 30% e no ARMAZÉM do terminal (a cara nova) em 30%;</li>
+ * <li>O CORTE 11, A CABINE DA POLÍCIA (a base_comunitaria da 4R, EM 8; o contrato Obras4R.cabine: as duas células de dentro): o cômodo dela
+ * (o de 2 células da praça e do parque que a parede da cabine fecha) é refeito com a cara nova BASE_COMUNITARIA (não o PLANTAO, que é o
+ * plantão do quartel: a divergência 6) e a receita da cabine: o balcão, ou a central de rádio em 50%, na célula de dentro, e a cadeira na
+ * outra, se ela não é a da porta.</li>
  * </ul>
  */
 public final class Praca4D {
@@ -43,7 +47,9 @@ public final class Praca4D {
 			Map.entry(Mobilia.VELARIO, EnumSet.of(Ambiente.IGREJA)),
 			Map.entry(Mobilia.FULIGEM_NA_PAREDE, EnumSet.of(Ambiente.IGREJA)),
 			Map.entry(Mobilia.SKATE, EnumSet.of(Ambiente.PRACA, Ambiente.QUARTO)),
-			Map.entry(Mobilia.BALANCA_DECIMAL, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.PLATAFORMA_DA_ESTACAO, Ambiente.ARMAZEM)));
+			Map.entry(Mobilia.BALANCA_DECIMAL, EnumSet.of(Ambiente.ESCRITORIO, Ambiente.PLATAFORMA_DA_ESTACAO, Ambiente.ARMAZEM)),
+			// o corte 11: a central de rádio da 2A na cabine da polícia (o balcão e a cadeira são de hoje)
+			Map.entry(Mobilia.CENTRAL_DE_RADIO, EnumSet.of(Ambiente.BASE_COMUNITARIA)));
 
 	// ---------------------------------------------------------------------------------------- as chances (⚑ proposta do agente)
 	static final double MESA_NA_ESCOLA = 0.35;
@@ -58,6 +64,8 @@ public final class Praca4D {
 	static final double BALANCA_NA_ESTACAO = 0.60;
 	static final double BALANCA_NA_PLATAFORMA = 0.30;
 	static final double BALANCA_NO_ARMAZEM = 0.30;
+	/** A central de rádio na cabine da polícia (a ficha EM 8: "a central de rádio do item 12 (50%)"). */
+	static final double CENTRAL_NA_CABINE = 0.50;
 	/** A chave do dado de "uma por prédio" (a mesa de pingue-pongue). */
 	static final long CHAVE_DA_MESA = 0x4DA5_0001L;
 
@@ -78,8 +86,71 @@ public final class Praca4D {
 		}
 	}
 
-	/** O refazer da cabine da polícia (o cômodo de dentro da base comunitária da 4R: o corte 11, num passo de depois). */
+	/**
+	 * O REFAZER DA CABINE DA POLÍCIA (o corte 11): o cômodo de dentro da cabine (as células do Obras4R.cabine, no y dela) refeito com a cara
+	 * BASE_COMUNITARIA e a receita da cabine (receitaDaCabine), o sorteio da 4D e a regra do mundo; o Interiores.ambientes não muda (o cômodo
+	 * segue PRACA para o loot e as receitas de sempre: a de 2 células não põe nada).
+	 */
 	static void cabines(Predio p, Volume v, List<Comodo> comodos, Ambiente[] base, Interiores.Sala[] salas) {
+		if (p.tipo() != Predio.Tipo.PRACA && p.tipo() != Predio.Tipo.PARQUE) {
+			return;
+		}
+		Obras4R.Retangulo4R cab = Obras4R.cabine(p, v);
+		if (cab == null) {
+			return;
+		}
+		for (int k = 0; k < comodos.size(); k++) {
+			Comodo c = comodos.get(k);
+			if (p.piso() + c.y != cab.y() || c.tamanho() < 1) {
+				continue;
+			}
+			boolean dentro = true;
+			for (int i : c.celulas) {
+				int x = p.x0() + i % c.largura;
+				int z = p.z0() + i / c.largura;
+				dentro &= x >= cab.x0() && x <= cab.x1() && z >= cab.z0() && z <= cab.z1();
+			}
+			if (!dentro) {
+				continue;
+			}
+			Interiores.Arranjo a = new Interiores.Arranjo(c, p.estado(), false, Interiores4D.sorteio(p.semente(), c, Interiores4D.CHAVE_DA_RECEITA),
+					p.frente(), Ambiente.BASE_COMUNITARIA);
+			a.mundoX = p.x0();
+			a.mundoZ = p.z0();
+			receitaDaCabine(a, v);
+			Interiores4S.regraDoMundo(v, a);
+			salas[k] = new Interiores.Sala(a, p, salas[k] != null ? salas[k].v : v, Ambiente.BASE_COMUNITARIA);
+			salas[k].semQuadroNoAr();
+		}
+	}
+
+	/**
+	 * A RECEITA DA CABINE (2 células): na de dentro (a que não é a da porta), o balcão ou a central de rádio (50%), encostado (virado para a
+	 * porta); a cadeira na outra, só se ela também não é a da porta (a porta abre). Sem o armário de bombeiro (não é o plantão do quartel).
+	 */
+	static void receitaDaCabine(Interiores.Arranjo a, Volume v) {
+		Comodo c = a.c;
+		int[] dist = a.distancias();
+		int dentro = -1;
+		for (int i : c.celulas) {
+			if (a.livre(i % c.largura, i / c.largura) && !v.em(i % c.largura, c.y, i / c.largura).solida() && (dentro < 0 || dist[i] > dist[dentro])) {
+				dentro = i;
+			}
+		}
+		if (dentro < 0) {
+			return;
+		}
+		int x = dentro % c.largura;
+		int z = dentro / c.largura;
+		int rumo = a.paraAEntrada(x, z);
+		Mobilia m = a.r.nextDouble() < CENTRAL_NA_CABINE ? Mobilia.CENTRAL_DE_RADIO : Mobilia.BALCAO;
+		if (Aeroporto4A.porNaReceita(a, x, z, m, rumo, Interiores4D.gastoOuInteiro(a), m == Mobilia.CENTRAL_DE_RADIO ? a.r.nextInt(3) : 0)) {
+			int fx = x + Comodos.DX[rumo];
+			int fz = z + Comodos.DZ[rumo];
+			if (a.livre(fx, fz) && !c.entrada[fz * c.largura + fx]) {
+				Aeroporto4A.porNaReceita(a, fx, fz, Mobilia.CADEIRA_GIRATORIA, (rumo + 2) & 3, Interiores4D.gastoOuInteiro(a), a.r.nextInt(3));
+			}
+		}
 	}
 
 	/**

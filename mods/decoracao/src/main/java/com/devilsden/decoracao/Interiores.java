@@ -1642,8 +1642,9 @@ public final class Interiores {
 			Aeroporto4A.ONDE, Base4A.ONDE, Industria4A.ONDE, Rua4A.ONDE,
 			// a onda 4 (a frente 4S, 12/11/2026): a saúde e a emergência da 4S
 			Saude4S.ONDE, Emergencia4S.ONDE,
-			// a onda 4 (a frente 4D, 13/11/2026): o comércio, o escritório e o banco, a casa, a praça, a escola, a igreja e a estação da 4D
-			Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE);
+			// a onda 4 (a frente 4D, 13/11/2026): o comércio, o escritório e o banco, a casa, a praça, a escola, a igreja e a estação da 4D; e os
+			// cortes dentro dos prédios (os miúdos de verdade, o torno)
+			Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE, Cortes4D.ONDE);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {

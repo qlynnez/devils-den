@@ -46,6 +46,7 @@ public final class Interiores4D {
 	static final int DO_ESCRITORIO = 2;
 	static final int DA_CASA = 3;
 	static final int DA_PRACA = 4;
+	static final int DOS_CORTES = 5;
 
 	private Interiores4D() {
 	}
@@ -89,6 +90,8 @@ public final class Interiores4D {
 		Escritorio4D.parteTres(p, s, arranjo(p, s, DO_ESCRITORIO), cena);
 		Casa4D.parteTres(p, s, arranjo(p, s, DA_CASA), cena);
 		Praca4D.parteTres(p, s, arranjo(p, s, DA_PRACA), cena);
+		// os cortes das frentes de antes, no fim da cadeia (os miúdos de verdade, a lata de conserva, a porta-pallet desabada, o torno)
+		Cortes4D.parteTres(p, s, arranjo(p, s, DOS_CORTES), cena);
 	}
 
 	/** O do prédio inteiro (depois do pós-passe de todos os cômodos): o cofre arrombado e a mesa de pingue-pongue (um por prédio). */
@@ -167,7 +170,7 @@ public final class Interiores4D {
 	/** A união das tabelas da 4D (o teste e o medidor: cada item novo só nos ambientes dele). */
 	public static Map<Mobilia, Set<Ambiente>> onde() {
 		Map<Mobilia, Set<Ambiente>> u = new EnumMap<>(Mobilia.class);
-		for (Map<Mobilia, Set<Ambiente>> t : List.of(Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE)) {
+		for (Map<Mobilia, Set<Ambiente>> t : List.of(Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE, Cortes4D.ONDE)) {
 			t.forEach((m, o) -> u.computeIfAbsent(m, k -> EnumSet.noneOf(Ambiente.class)).addAll(o));
 		}
 		return u;

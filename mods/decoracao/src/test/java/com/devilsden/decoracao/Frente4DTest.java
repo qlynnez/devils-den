@@ -69,7 +69,7 @@ class Frente4DTest {
 			"TERMINAL", "OFICINA");
 	/** O que a 4D já mudou nas linhas feitas (cresce a cada passo). */
 	static final Set<String> MUDAM_JA = Set.of("LOJA", "MERCADO", "PRESIDIO", "FEIRA", "BASES", "INDUSTRIA_ENTRADA", "TORRE", "BANCO", "CASA",
-			"ESCOLA", "IGREJA", "PRACA", "PARQUE", "ESTACAO", "PLATAFORMA", "ARMAZEM");
+			"ESCOLA", "IGREJA", "PRACA", "PARQUE", "ESTACAO", "PLATAFORMA", "ARMAZEM", "SOBRADO", "EDIFICIO", "OFICINA");
 
 	/** Os blocos novos da 4D. */
 	static final Set<Mobilia> NOVOS = EnumSet.copyOf(Presos4DTest.NOVOS);
@@ -85,13 +85,13 @@ class Frente4DTest {
 			Mobilia.MESA_DE_PINGUE_PONGUE, Mobilia.PNEU_PINTADO, Mobilia.CONFESSIONARIO, Mobilia.VELARIO, Mobilia.FULIGEM_NA_PAREDE,
 			Mobilia.SKATE, Mobilia.BALANCA_DECIMAL);
 	/** Os cômodos que a 4D refaz (a garagem da casa, que nascia vazia). */
-	static final Set<Ambiente> REFEITOS = EnumSet.of(Ambiente.GARAGEM, Ambiente.PLATAFORMA_DA_ESTACAO, Ambiente.ARMAZEM);
+	static final Set<Ambiente> REFEITOS = EnumSet.of(Ambiente.GARAGEM, Ambiente.PLATAFORMA_DA_ESTACAO, Ambiente.ARMAZEM, Ambiente.BASE_COMUNITARIA);
 	/** As caras novas da 4D (o cômodo NENHUM de antes: a plataforma da estação e o armazém do terminal, pelo Ambiente.doNome). */
 	static final Set<Ambiente> CARAS_NOVAS = EnumSet.of(Ambiente.PLATAFORMA_DA_ESTACAO, Ambiente.ARMAZEM);
 	/** O trio do parquinho (uma peça sai onde os pneus pintados entram: a ficha LA 28). */
 	static final Set<Mobilia> TRIO = EnumSet.of(Mobilia.BALANCO, Mobilia.ESCORREGADOR, Mobilia.GANGORRA);
 	/** Os de hoje que a 4D troca no lugar (só a variante: o balcão, o carrinho solto). */
-	static final Set<Mobilia> TROCADOS = EnumSet.of(Mobilia.BALCAO, Mobilia.CARRINHO_DE_COMPRAS);
+	static final Set<Mobilia> TROCADOS = EnumSet.of(Mobilia.BALCAO, Mobilia.CARRINHO_DE_COMPRAS, Mobilia.PRATELEIRA_PORTA_PALLET);
 	/** O que define o lugar (pode passar de 80% dos cômodos dele: a lista). */
 	static final Set<String> DEFINEM = Set.of("EXPOSITOR_DE_PAES@PADARIA", "TRILHO_DE_GANCHOS@ACOUGUE", "LATAS_DE_TINTA@MATERIAL_DE_CONSTRUCAO");
 
@@ -135,10 +135,10 @@ class Frente4DTest {
 	}
 
 	/** Os tipos da amostra e quantos de cada (os lugares da 4D). */
-	static final Object[][] QUANTOS = {{Tipo.LOJA, 1000}, {Tipo.MERCADO, 80}, {Tipo.CONVENIENCIA, 50}, {Tipo.POSTO, 40}, {Tipo.SHOPPING, 40},
+	static final Object[][] QUANTOS = {{Tipo.LOJA, 1000}, {Tipo.MERCADO, 150}, {Tipo.CONVENIENCIA, 50}, {Tipo.POSTO, 40}, {Tipo.SHOPPING, 40},
 			{Tipo.CASA, 150}, {Tipo.SOBRADO, 80}, {Tipo.EDIFICIO, 30}, {Tipo.FEIRA, 100}, {Tipo.ESQUELETO, 50}, {Tipo.PRESIDIO, 40},
 			{Tipo.TORRE, 40}, {Tipo.BANCO, 120}, {Tipo.ESCOLA, 80}, {Tipo.IGREJA, 120}, {Tipo.PRACA, 80}, {Tipo.PARQUE, 60}, {Tipo.ESTACAO, 60},
-			{Tipo.PLATAFORMA, 60}, {Tipo.ARMAZEM, 60}};
+			{Tipo.PLATAFORMA, 60}, {Tipo.ARMAZEM, 60}, {Tipo.OFICINA, 160}};
 
 	/** A chave da peça: o móvel (e, nos de hoje, a marca da variante nova). Null: não é da 4D. */
 	static String daPeca(Interiores.Movel m) {
@@ -150,6 +150,11 @@ class Frente4DTest {
 		return switch (mo) {
 			case CARRINHO_DE_COMPRAS -> v >= 1 && v <= 3 ? "CARRINHO_DE_COMPRAS#fila" : v >= 4 ? "CARRINHO_DE_COMPRAS#solto" : null;
 			case BALCAO -> v == 4 || v == 5 ? "BALCAO#chopeira" : v == 6 || v == 7 ? "BALCAO#cafe" : null;
+			// os cortes (dentro dos prédios da cidade, os miúdos e o torno são só da 4D: a 1F e a 4A os puseram fora, na rua, na base e na indústria)
+			case LATINHA -> v >= 6 ? "LATINHA#conserva" : "LATINHA";
+			case GARRAFA_PET, JORNAL_NO_CHAO, CASCO_DE_GARRAFA, COPO_DESCARTAVEL, EMBALAGEM_DE_COMIDA, OBJETO_PERDIDO, GUARDA_CHUVA, TORNO_MECANICO ->
+					mo.name();
+			case PRATELEIRA_PORTA_PALLET -> v >= 1 && v <= 5 ? "PORTA_PALLET#desabada" : null;
 			default -> null;
 		};
 	}
@@ -274,7 +279,7 @@ class Frente4DTest {
 		Map<Mobilia, Integer> novos = new TreeMap<>();
 		for (Tipo t : List.of(Tipo.LOJA, Tipo.MERCADO, Tipo.CONVENIENCIA, Tipo.SHOPPING, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.FEIRA,
 				Tipo.ESQUELETO, Tipo.PRESIDIO, Tipo.TORRE, Tipo.BANCO, Tipo.ESCOLA, Tipo.IGREJA, Tipo.PRACA, Tipo.PARQUE, Tipo.ESTACAO, Tipo.PLATAFORMA,
-				Tipo.ARMAZEM)) {
+				Tipo.ARMAZEM, Tipo.OFICINA)) {
 			SplittableRandom r = new SplittableRandom(0x4D11_2026L ^ t.ordinal());
 			int n = t == Tipo.SHOPPING || t == Tipo.PRESIDIO ? 12 : t == Tipo.LOJA ? 160 : 40;
 			for (int k = 0; k < n; k++) {
@@ -298,7 +303,9 @@ class Frente4DTest {
 				for (int c = 0; c < hoje.ambientes().size(); c++) {
 					Ambiente a = hoje.ambientes().get(c);
 					if (a != antes.ambientes().get(c)) {
-						assertTrue(antes.ambientes().get(c) == Ambiente.NENHUM && CARAS_NOVAS.contains(a), t + ": a 4D mudou o ambiente de um cômodo: "
+						// (as caras novas do NENHUM; a cabine da polícia, o cômodo de 2 da praça)
+						assertTrue(antes.ambientes().get(c) == Ambiente.NENHUM && CARAS_NOVAS.contains(a)
+								|| antes.ambientes().get(c) == Ambiente.PRACA && a == Ambiente.BASE_COMUNITARIA, t + ": a 4D mudou o ambiente de um cômodo: "
 								+ antes.ambientes().get(c) + " -> " + a);
 					}
 					if (REFEITOS.contains(a)) {
@@ -351,6 +358,7 @@ class Frente4DTest {
 						continue;
 					}
 					boolean dela = NOVOS.contains(m.mobilia()) || m.mobilia() == Mobilia.CARRINHO_DE_COMPRAS && m.variante() >= 1 && m.variante() <= 3
+							|| Cortes4D.ONDE.containsKey(m.mobilia())
 							|| m.mobilia() == Mobilia.PAPEIS_ESPALHADOS && aoLadoDaDesabada(hoje.moveis(), m);
 					assertTrue(dela, t + ": o novo não é da 4D: " + m);
 					novos.merge(m.mobilia(), 1, Integer::sum);
@@ -460,7 +468,10 @@ class Frente4DTest {
 			// o skate: de rodas no chão; de cabeça para baixo; partido; sem as rodas; os patins; o capacete
 			"SKATE#v0", "SKATE#v1", "SKATE#v2", "SKATE#v3", "SKATE#v4", "SKATE#v5",
 			// a balança: com os pesos; sem os pesos; tombada; a coluna partida; o saco de juta
-			"BALANCA_DECIMAL#v0", "BALANCA_DECIMAL#v1", "BALANCA_DECIMAL#v2", "BALANCA_DECIMAL#v3", "BALANCA_DECIMAL#v4"};
+			"BALANCA_DECIMAL#v0", "BALANCA_DECIMAL#v1", "BALANCA_DECIMAL#v2", "BALANCA_DECIMAL#v3", "BALANCA_DECIMAL#v4",
+			// os cortes: a lata de conserva (aberta, deitada, amassada, enferrujada); a porta-pallet desabada (o andar caído da 3I)
+			"LATINHA#conserva#v6", "LATINHA#conserva#v7", "LATINHA#conserva#v8", "LATINHA#conserva#v9", "PORTA_PALLET#desabada#v1",
+			"PORTA_PALLET#desabada#v2", "PORTA_PALLET#desabada#v4"};
 
 	/** Os "onde" das trocas no lugar (a marca e o ambiente). */
 	static final String[] ONDE_DAS_TROCAS = {"CARRINHO_DE_COMPRAS#fila@MERCADO", "CARRINHO_DE_COMPRAS#solto@MERCADO", "BALCAO#chopeira@BAR",
@@ -499,6 +510,14 @@ class Frente4DTest {
 				zeros.add(o);
 			}
 		}
+		// os cortes dentro dos prédios: cada miúdo em cada cômodo dele, o torno na mecânica grande
+		Cortes4D.ONDE.forEach((mo, onde) -> {
+			for (Ambiente a : onde) {
+				if (m.comodosCom().getOrDefault(mo.name() + "@" + a, 0) == 0) {
+					zeros.add(mo.name() + "@" + a);
+				}
+			}
+		});
 		for (String v : DEFINE) {
 			if (m.pecas().getOrDefault(v, 0) == 0) {
 				zeros.add(v);
@@ -802,9 +821,82 @@ class Frente4DTest {
 				conta.merge("guardados conferidos " + t, 1, Integer::sum);
 			}
 		}
+		// a cabine da polícia (o corte 11): o cômodo dela com a cara BASE_COMUNITARIA, o balcão ou a central de rádio
+		for (Tipo t : List.of(Tipo.PRACA, Tipo.PARQUE)) {
+			vistos(t, 160, 9, x -> {
+				com.devilsden.ruinas.cidade.Obras4R.Retangulo4R cab = com.devilsden.ruinas.cidade.Obras4R.cabine(x.p(), x.v());
+				if (cab == null) {
+					return;
+				}
+				conta.merge("cabines", 1, Integer::sum);
+				boolean cara = false;
+				for (int k = 0; k < x.comodos().size(); k++) {
+					cara |= x.ambiente(k) == Ambiente.BASE_COMUNITARIA;
+				}
+				conta.merge(cara ? "cabines com a cara" : "cabines sem a cara", 1, Integer::sum);
+				for (Interiores.Movel m : x.mob().moveis()) {
+					if (m.x() >= cab.x0() && m.x() <= cab.x1() && m.z() >= cab.z0() && m.z() <= cab.z1() && m.y() == cab.y()) {
+						assertEquals(Ambiente.BASE_COMUNITARIA, x.ambiente(x.comodo(m)), "na cabine, fora da cara dela: " + m);
+						conta.merge("na cabine " + m.mobilia(), 1, Integer::sum);
+					}
+				}
+			});
+		}
 		System.out.printf(Locale.ROOT, "[medida] a praça, a igreja e a estação: %s%n", conta);
+		assertTrue(conta.getOrDefault("cabines com a cara", 0) > 0 && conta.getOrDefault("na cabine CENTRAL_DE_RADIO", 0) > 0
+				&& conta.getOrDefault("na cabine BALCAO", 0) > 0, "a cabine da polícia vazia: " + conta);
 		assertTrue(conta.getOrDefault("mesas", 0) > 0 && conta.getOrDefault("fileiras de pneus", 0) > 0 && conta.getOrDefault("skates na pista", 0) > 0
 				&& conta.getOrDefault("confessionários", 0) > 0, "um zero na praça, na igreja ou na pista: " + conta);
+	}
+
+	// ================================================================================================= a obra parada e a caçamba
+
+	/**
+	 * A OBRA PARADA E A CAÇAMBA (a parte da 4D da cena_obra_parada e o corte 9), no mundo de teste da rua (o LixoNasRuasTest: 5 vilas e 2
+	 * metrópoles): os miúdos da vala só nas células livres dela e na calçada pela conta da rua (o topo inteiro: o mundo os põe ali); os do
+	 * tapume dentro do lote vazio (o piso da planta); os sacos da caçamba de entulho na calçada em volta dela, fora das células dela; o
+	 * carrinho de mão e o material de obra; na regra de antes, nenhum.
+	 */
+	@Test
+	void aObraParadaEACacamba() {
+		com.devilsden.ruinas.estrada.Rodovias r = LixoNasRuasTest.mundo();
+		Map<String, Integer> conta = new TreeMap<>();
+		for (com.devilsden.ruinas.povoado.Povoados.Povoado c : LixoNasRuasTest.cidades()) {
+			int x0 = c.x() - c.raio() - 40;
+			int z0 = c.z() - c.raio() - 40;
+			int x1 = c.x() + c.raio() + 40;
+			int z1 = c.z() + c.raio() + 40;
+			assertTrue(RegraDa4D.naRegraDeAntes(() -> Rua4D.miudos(r, c, x0, z0, x1, z1)).isEmpty(), "na regra de antes, um miúdo da obra");
+			Set<String> livres = new HashSet<>();
+			for (com.devilsden.ruinas.estrada.Rua4R.ObraParada o : com.devilsden.ruinas.estrada.Rua4R.obrasParadas(r, c)) {
+				conta.merge("obras " + o.tipo(), 1, Integer::sum);
+				for (int[] cel : o.livres()) {
+					livres.add(o.tipo() + ":" + cel[0] + "," + cel[1]);
+				}
+			}
+			Set<String> lugares = new HashSet<>();
+			for (Rua4D.Miudo m : Rua4D.miudos(r, c, x0, z0, x1, z1)) {
+				assertTrue(lugares.add(m.x() + "," + m.z()), "dois miúdos na mesma célula: " + m);
+				assertTrue(m.mobilia() == Mobilia.CARRINHO_DE_MAO || m.mobilia() == Mobilia.MATERIAL_DE_OBRA, "outra coisa na obra: " + m);
+				conta.merge(m.de() + " " + m.mobilia(), 1, Integer::sum);
+				List<com.devilsden.ruinas.povoado.Povoados.Trecho> vias = r.trechosPerto(m.x() - 2, m.z() - 2, m.x() + 2, m.z() + 2);
+				switch (m.de()) {
+					case "vala" -> {
+						assertTrue(livres.contains("VALA_NA_CALCADA:" + m.x() + "," + m.z()) || livres.contains("VALA_NA_PISTA:" + m.x() + "," + m.z()),
+								"o miúdo da vala fora das células livres dela: " + m);
+						assertTrue(Rua4D.naCalcada(r, vias, m.x(), m.z()) != null, "o miúdo da vala fora da calçada pela conta: " + m);
+					}
+					case "tapume" -> {
+						assertTrue(livres.contains("TAPUME:" + m.x() + "," + m.z()), "o miúdo do tapume fora das células livres dele: " + m);
+						assertTrue(Rua4D.pisoDoLote(r.plantaDaMetropole(c), new int[] {m.x(), m.z()}) == m.y(), "o miúdo do tapume fora do lote: " + m);
+					}
+					default -> assertTrue(Rua4D.naCalcada(r, vias, m.x(), m.z()) != null, "o saco da caçamba fora da calçada: " + m);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a obra parada e a caçamba no mundo da rua: %s%n", conta);
+		assertTrue(conta.keySet().stream().anyMatch(k -> k.startsWith("vala ")) && conta.keySet().stream().anyMatch(k -> k.startsWith("cacamba ")),
+				"nenhum miúdo da vala ou da caçamba: " + conta);
 	}
 
 	// ================================================================================================= o bandejão da base e da indústria
