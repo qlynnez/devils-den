@@ -1,0 +1,22 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 6 (o leito de UTI no código final: a UTI agora sorteia antes se recebe os leitos), num mundo NOVO (teste_d3_4s_f), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro de 3/4 com a espera de 25 s na chegada e a visão noturna.
+mundo teste_d3_4s_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4s origem -2720 -4573
+comando dd decoracao4s ir leito_de_uti 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_leito_de_uti_0
+comando dd decoracao4s ir grade_baixada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4s_grade_baixada_0
