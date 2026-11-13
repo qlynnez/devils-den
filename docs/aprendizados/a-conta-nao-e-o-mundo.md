@@ -1,6 +1,6 @@
 ---
 title: A conta não é o mundo: o que vai ao jogo se prova no que o mundo aceita
-atualizado: 30/10/2026
+atualizado: 12/11/2026
 forca: FORTE
 tema: build
 responde: "a conta diz que tem N, a foto mostra vazio" · "o teste conta os itens do plano" · "o item novo está no mundo?" · "pela conta está certo" · "a peça planejada não nasceu" · "sumiu na meia laje"
@@ -37,6 +37,13 @@ o item seria recusado; na dúvida, lê o save.
   de meio bloco recusava a peça (agora vira laje dupla debaixo dela); a cruz caía na coluna da defensa e era recusada (agora não nasce
   onde a defensa está); e 4 das 19 cruzes da conta e a defensa amassada do contrato caíam dentro das cidades das pontas (o
   `Defensas.naCidadeDaPonta` as tira de lá).
+- **10/11/2026, a frente 4A (a asa, a meia laje e a laje da rua):** quatro peças que a conta punha e o mundo trocava ou recusava. O
+  macaco erguido com a sapata ia no meio do hangar, e o mundo, sem a asa em cima, o trocava pelo comum: quase nenhum ficava. Agora ele é
+  a conta do MUNDO, pelo plano dos aviões (o `Aeroporto4A.debaixoDasAsas`: em 60% dos hangares com o avião, nas células com a asa a 2
+  blocos). A lixeira de inox da estação de meia-laje era recusada: agora cada lixeira do metrô passa pelo plano do chunk (o
+  `InterioresDoMetro.assentaNoPlano`). A do ponto da avenida caía na frente do banco, na laje do asfalto: agora vai na ponta da
+  plataforma, de lado do banco. E a lixeira do mercado da 1ª busca caía no entulho do estrago (no save, a rocha destruída), e o mundo a
+  recusa, como deve.
 
 ## Como usar
 - **Ao medir uma colocação nova:** além de contar no plano, chame a regra de colocação do mundo (o `Mobiliar.cabe`, o

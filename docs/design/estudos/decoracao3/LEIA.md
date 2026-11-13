@@ -1,6 +1,6 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 06/11/2026
+atualizado: 12/11/2026
 cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4R (as Ruínas) e a 4A (a decoração do aeroporto, da base e da indústria por dentro) começaram em 06/11/2026 e estão PAUSADAS a pedido do dono (06/11/2026, ~11:40: salvar e parar até ele pedir; [[pausa-de-06-11]]); depois a 4S, a 4D, a 2ª parte da 4C e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas) e a 2ª parte da 4C em andamento desde a retomada do dono (10/11/2026; de novo em 12/11/2026, depois que o PC desligou; [[retomada-de-10-11]]); depois a 4S, a 4D e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D e as 17 da 1ª parte da 4C (212 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C e as 20 da 4A (232 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -363,6 +363,56 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   [[../../../aprendizados/o-desenho-cru-tem-leitores]]). ⚠ Para o dono: a perfuratriz em 84% das minas (a lista diz 1 por mina; o
   teto é 80%: mantém ou baixa?); as mochilas debaixo da lona fechada quase não aparecem (mantém, ou a lona vem enrolada quando há
   mochilas?); o articulado, a bicicleta da praça e os cortes numa frente futura?
+- **A onda 4, a frente 4A (06, 10 e 12/11/2026, feita no ramo `worktree-agent-aea121fc8887ff852`: os WIP 1 a 14, de `06b61e4b` a
+  `7a4113a7`, com a junção do main `0d12eb5a` em `b94f37e4`; pausada de 06/11 a 10/11 a pedido do dono e de 11/11 ~01:12 a 12/11 ~19:45,
+  quando o PC desligou; o merge e as pranchas são do integrador):** as 20 linhas do aeroporto por dentro, da base, da indústria por
+  dentro e da lixeira seletiva, e 8 dos 14 cortes que o dono mandou para a onda 4. O AEROPORTO (o `Aeroporto4A`): o corte das alas de
+  cima do terminal (`Aeroporto4A.cortar`, `Comodo.antesDoCorte`): a IMIGRAÇÃO ◆ (93% dos internacionais; a cabine em 99% delas), o FREE
+  SHOP ◆ (84 em 400 terminais) e a REVISTARIA ◆ (124 em 400) viram pedaços da ala, e as receitas de sempre leem a ala inteira; a
+  passarela rolante parada (5,6% das esperas, as grandes do internacional), a máquina de embalar malas (30% dos saguões), o
+  guarda-volumes (25% dos saguões, e o baú do saguão e da restituição vira o guarda-volumes fechado em 60%, com o mesmo loot), o medidor
+  de bagagem (40% dos portões; 7,8% das esperas), as caixas despachadas (39% das restituições), a mochila (de 17 a 29% dos cômodos do
+  terminal, 8% das salas de aula, 10% dos quartos, 26% dos quartos de criança), o carrinho de bebê na fila do último voo (12 de 32 filas;
+  o corte da 2A), o macaco de avião amarelo (39% dos hangares; o ERGUIDO DEBAIXO DA ASA é a conta do MUNDO, pelo plano dos aviões: 60%
+  dos hangares com o avião), a plataforma (20% dos hangares) e o console de radar (79 salas de 120 torres). A BASE (o `Base4A`): o
+  caldeirão basculante no rancho (37 nas 120 bases), a plataforma (122) e o macaco (26) nos hangares e garagens, o console (70) e a
+  central de rádio militar (46, o corte da 2A), o armário do soldado e o baú de madeira crua trocados no lugar (3.440; o corte da 2S), os
+  miúdos de verdade (384; o corte da 1F). A INDÚSTRIA (o `Industria4A`, pelas listas da 3I): o VESTIÁRIO ◆ (48 das 80 entradas) e o
+  LABORATÓRIO (16 das 80; o corte da 2S), o reator com agitador (38% da química), a ensacadeira (53% dos silos), o banco de baterias (48
+  das 80 casas de comando, 60%, e 25% das salas de controle da entrada), o caldeirão (28% dos refeitórios), os miúdos dos silos (105 no
+  pé dos silos, ao ar), o carrinho de mão no galpão (79; o corte da 3D), o extintor (446), o relógio (106) e os miúdos de verdade (378;
+  os cortes da 1F). A RUA (o `Rua4A`): a lixeira seletiva na praça (28%), no pátio da escola (22%), no shopping (56%), na calçada de 3
+  dos 37 mercados, no metrô (221 no chão e 26 na parede, cada uma provada no plano do chunk) e de lado do banco em 27 pontos da avenida;
+  a cadeira de fio nas mesas da calçada da 3I (1 de 14 mesas; o corte da 3D). 18 blocos novos e as variantes novas do armário de aço, da
+  caixa de papelão, do baú de pé de cama e do armário de bombeiro (`lab/decoracao3_4a.py`). A chave é a `RegraDa4A`: na regra de antes,
+  as digitais do main de antes saem exatas (os 20 tipos, o terminal `0x4BB180509D4E6259`, o presídio `0xDBD109E6EB459A9A`); com ela,
+  mudam só os lugares dela (a loja, o parque, a praça, o shopping, a escola, a casa, o sobrado, o edifício, o terminal e o presídio; os
+  outros 12 tipos iguais), com a prova do limite (nos prédios, 43.624 móveis de antes no lugar, 1.140 nos pedaços refeitos e 441 novos;
+  nas bases, 33.131 no lugar e 3.440 trocados no lugar; na indústria, 44.875 no lugar, 1.567 nos refeitos e as 180 obras com o turno
+  alinhadas). As regras do mundo das frentes de antes valem na conta da 4A (a rodada do módulo inteiro achou 4 quebras, consertadas: a
+  beira nova do corte, a densidade contada no cômodo de verdade, o carrinho de bebê único, os militares da 2S como ocupados). Nada
+  flutuando: o `Presos4ATest` prova 322 modelos. O build do ramo: 1.164 casos em 201 classes, nenhuma falha (21:25–22:40 de 12/11/2026; o
+  1º, em 11/11, caiu sem memória no executor da decoração, 512 MB: agora 2.560 MB). O ramo já tinha o main e o main não andou: o merge
+  `0a988659` não pediu outro build. As rodadas: `d3-4a` e `_b` a `_j` (116 fotos, 6 pranchas), sem nenhum "Invalid rotation" nem "Failed
+  to load model"; o julgamento devolveu o macaco vermelho (amarelo, o desenho da 2C), o medidor que a busca não achava (nos portões), a
+  base e o macaco debaixo da asa que a busca do jogo não alcançava (até 48.000), as fotos de dentro escuras (a visão noturna), a lixeira
+  do metrô e a do ponto que o mundo recusava (o plano do chunk; a plataforma do ponto) e, por último, o console de radar sem a tela
+  redonda (a moldura clara e a mesa própria) e o leque cinza do expositor tombado (a UV de fora do bloco). A revisão do integrador
+  aprovou as 116 e devolveu à mesma agente as fotos pequenas (os sacos no pé dos silos, a mochila no quarto) e os cortes sem foto no
+  mundo (o carrinho de bebê na fila, o relógio, os miúdos de verdade, a cadeira de fio): a rodada `d3-4a_k`. As pranchas:
+  `docs/design/fotos/decoracao3-4a/`, feitas depois da volta das fotos. Saíram quatro lições novas
+  ([[../../../aprendizados/a-copia-do-arranjo-nao-conta-o-comodo]], [[../../../aprendizados/o-corte-do-comodo-limpa-a-beira]],
+  [[../../../aprendizados/a-foto-de-dentro-pede-a-visao-noturna]] e [[../../../aprendizados/o-lugar-da-ficha-e-o-denominador]]) e casos
+  em cinco ([[../../../aprendizados/a-conta-nao-e-o-mundo]], [[../../../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]],
+  [[../../../aprendizados/o-icone-pequeno-engana]], [[../../../aprendizados/o-build-inteiro-divide-a-pasta-e-o-executor]] e
+  [[../../../aprendizados/um-zero-na-medida-e-defeito]]). Ficaram de fora 6 cortes: o monitor de pedestal e o de parede (da 2A: pedem
+  variantes novas de um bloco da 2A e um lugar novo no saguão), a mina por dentro e o laboratório da mina (a decoração não recebe os
+  prédios da mina: pede um contrato das Ruínas), o varal e a lona do abrigo no metrô (pedem dois apoios, uma base nova), o guarda-chuva a
+  mais na chuva ácida (o bioma da chuva é do Atmosfera, que a decoração não lê) e a sacola enrolada no cano (a decoração não sabe dos
+  canos). As raridades abaixo da lista ficam como medidas (o dono, 01/11/2026: o medido vale): a máquina de embalar (30% dos saguões; a
+  lista, 35 a 55%), o guarda-volumes (25%; a lista, 50%), o macaco (39% dos hangares; a lista, 60%), a passarela, a mochila por cômodo, a
+  cadeira de fio (1 de 14 mesas) e a lixeira no mercado (3 de 37). Para o dono ver nas pranchas: o macaco amarelo, a cabine sem país, o
+  console apagado com a moldura e as caras novas (a imigração, o free shop, a revistaria e o vestiário).
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:

@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 06/11/2026
+atualizado: 12/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **62 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **66 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -78,6 +78,10 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[um-blender-por-quadro-na-medida]] | a medida do render em resolução cheia é um Blender novo por quadro, com a máquina só para isso: na mesma sessão o 2º quadro sai preto, e dois Blenders juntos inflam os tempos até 2,5 vezes | FORTE | video |
 | [[a-busca-larga-ve-so-o-meio]] | a busca larga pelas plantas de perto (o `plantasPerto`, o `trechosPerto`) vê só ~6.000 blocos em volta do meio do retângulo: para buscar longe, peça a planta de cada cidade, célula por célula | FORTE | build |
 | [[o-sal-novo-se-le-no-codigo]] | o sal de uma frente nova se escolhe lendo o código inteiro (o grep dos `0xCA77_`), não a faixa da frente de antes: dois sorteios com o mesmo sal saem presos, e só o `SaisTest` do dev acusa | ÚTIL | build |
+| [[a-copia-do-arranjo-nao-conta-o-comodo]] | o pós-passe que põe móvel num cômodo já mobiliado confere a densidade no cômodo de verdade, pela regra do mundo (o `InterioresTest.conferir`), não na cópia do Arranjo da receita | ÚTIL | jogo |
+| [[o-corte-do-comodo-limpa-a-beira]] | quem corta um cômodo em pedaços (o `Comodos.pedaco`) tira da beira nova os móveis das receitas de sempre, senão eles ficam na entrada da sala nova | ÚTIL | jogo |
+| [[a-foto-de-dentro-pede-a-visao-noturna]] | toda foto de dentro leva a visão noturna no começo do roteiro; debaixo de um teto baixo (a asa do avião), o "ir" para colado na peça: vá pelo `tp` absoluto no espectador | ÚTIL | build |
+| [[o-lugar-da-ficha-e-o-denominador]] | a medida de uma linha divide pelo lugar que a ficha nomeia, não por todo cômodo com o mesmo nome no código (o banco de baterias: 48 de 415 era 48 de 80) | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -151,6 +155,10 @@ render e a pós).
 | "vamos medir o tempo de um quadro de cada plano" / "o quadro de medida saiu preto" / "o tempo saiu alto demais" | [[um-blender-por-quadro-na-medida]] |
 | "a busca do /dd não achou nenhum" / "vou buscar a 24.000 blocos" / "a busca está lenta" | [[a-busca-larga-ve-so-o-meio]] |
 | "qual sal eu uso?" / "o sorteio saiu preso ao de outra frente" / "o SaisTest acusou dois donos" | [[o-sal-novo-se-le-no-codigo]] |
+| "o pós-passe pode pôr mais um?" / "o cômodo saiu denso demais" / "os testes da frente passam, a rodada do módulo não" | [[a-copia-do-arranjo-nao-conta-o-comodo]] |
+| "vou cortar uma sala em pedaços" / "o móvel ficou na entrada da sala nova" | [[o-corte-do-comodo-limpa-a-beira]] |
+| "a foto saiu escura" / "a câmera parou colada na peça, olhando de cima" / "a foto debaixo do avião" | [[a-foto-de-dentro-pede-a-visao-noturna]] |
+| "a raridade saiu muito abaixo da lista" / "em quantos % dos lugares?" / "12% das salas" | [[o-lugar-da-ficha-e-o-denominador]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]
