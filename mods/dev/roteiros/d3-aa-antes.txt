@@ -1,0 +1,110 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a rodada de ANTES dos consertos da parte B, num mundo NOVO (teste_d3_aa_antes), a semente 20261003, no main 1932658c (só o medidor do mod dev mudou): a UV fora do quadro (a caçamba, a defensa e a cruz na vitrine da 3R; a banca aberta, a máquina de bilhetes e o portão de serviço do metrô da 2R; a correia da mina), a carroça descansando da 3C, o para-choque do carro sem rodas, o terceiro trilho da 4R e o carro em cima da fita de pregos da 4C2. A de DEPOIS é a d3-aa-depois, com as mesmas câmeras.
+mundo teste_d3_aa_antes 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ a vitrine da 3R (a caçamba, a defensa, a cruz)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r vitrine
+sincronizar 3000
+esperar 200
+comando dd rua3r vitrine ver 3
+sincronizar 2000
+esperar 100
+foto daa_antes_vitrine_cacamba
+comando dd rua3r vitrine ver 5
+sincronizar 2000
+esperar 100
+foto daa_antes_vitrine_defensa
+comando dd rua3r vitrine ver 6
+sincronizar 2000
+esperar 100
+foto daa_antes_vitrine_cruz
+# ------------------------------------------------------------------------------------------ a 2R: a banca aberta, a máquina, o portão
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 400
+comando dd rua2r ir banca_aberta 0 frente 4 1
+sincronizar 6000
+esperar 500
+foto daa_antes_banca_aberta_frente
+comando dd rua2r ir banca_aberta 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_antes_banca_aberta_diagonal
+comando dd rua2r ir maquina 0 frente 3 1
+sincronizar 6000
+esperar 500
+foto daa_antes_maquina_frente
+comando dd rua2r ir maquina 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_antes_maquina_diagonal
+comando dd rua2r ir portao_de_servico 0 frente 3 1
+sincronizar 6000
+esperar 500
+foto daa_antes_portao_de_servico
+# ------------------------------------------------------------------------------------------ a 3C: a carroça descansando
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carroca_descansando 0 lado 3 0
+sincronizar 6000
+esperar 500
+foto daa_antes_carroca_descansando_lado
+comando dd veiculos3c ir carroca_descansando 0 frente 2 0
+sincronizar 6000
+esperar 300
+foto daa_antes_carroca_descansando_frente
+# ------------------------------------------------------------------------------------------ o para-choque do carro sem rodas (a frente leve e em quina)
+comando dd ir_carro hatch+sem_rodas+frente.1 0 frente 2 0
+sincronizar 6000
+esperar 500
+foto daa_antes_hatch_sem_rodas_frente_leve
+comando dd ir_carro seda+sem_rodas+frente.3 0 frente 2 0
+sincronizar 6000
+esperar 400
+foto daa_antes_seda_sem_rodas_quina
+comando dd ir_carro picape+sem_rodas+frente.4 0 frente 2 0
+sincronizar 6000
+esperar 400
+foto daa_antes_picape_sem_rodas_quina
+# ------------------------------------------------------------------------------------------ a 4C2: o carro em cima da fita de pregos
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos4c ir carro_na_fita 0 lado 4 0
+sincronizar 6000
+esperar 500
+foto daa_antes_carro_na_fita_lado
+comando dd veiculos4c ir carro_na_fita 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_carro_na_fita_frente
+# ------------------------------------------------------------------------------------------ a 4R: o terceiro trilho no túnel
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_antes_terceiro_trilho_lado
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_antes_terceiro_trilho_diagonal
+# ------------------------------------------------------------------------------------------ a 1M: a correia da mina (a mais longe, por último)
+comando dd mineradora ir correia 0 diagonal 5 2
+sincronizar 15000
+esperar 500
+foto daa_antes_correia_diagonal
+comando dd mineradora ir correia 0 frente 4 1
+sincronizar 15000
+esperar 300
+foto daa_antes_correia_lado
+distancia 12
+sair

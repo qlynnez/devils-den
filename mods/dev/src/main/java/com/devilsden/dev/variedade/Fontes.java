@@ -26,7 +26,14 @@ public final class Fontes {
 			new com.devilsden.dev.variedade.fontes.Cidade3(), // "cidade3" (1R): os hidrantes e os orelhões da rua (o metrô e o terminal não se veem da rua; o kit da vila é a família kit_da_vila)
 			new com.devilsden.dev.variedade.fontes.Veiculos3(), // "veiculos3" (1C): a moto da polícia, o patinete, o fora de estrada, o carro partido, o caminhão no aterro
 			new com.devilsden.dev.variedade.fontes.DecoracaoDeFora(), // "decoracao3_fora" (1F, 18/10/2026): os miúdos de verdade, os jornais na porta, o carrinho, as bases, o metrô
-			new com.devilsden.dev.variedade.fontes.Decoracao3Dentro()); // "decoracao3_dentro" (1D, 18/10/2026): o aeroporto, o mercado, as pendências, o berço, as cenas
+			new com.devilsden.dev.variedade.fontes.Decoracao3Dentro(), // "decoracao3_dentro" (1D, 18/10/2026; a autoauditoria final, 13/11/2026: a parte 3 inteira nos prédios)
+			// a autoauditoria final da decoração parte 3 (13/11/2026): as fontes das ondas 2 a 4 que faltavam
+			new com.devilsden.dev.variedade.fontes.Decoracao3Base(), // "decoracao3_base": a base por dentro (1F, 2S, 4A), as cenas da partida e do paiol
+			new com.devilsden.dev.variedade.fontes.Decoracao3Metro(), // "decoracao3_metro": o metrô da 3I, da 4A, da 4S e da 4D, a cena do abrigo
+			new com.devilsden.dev.variedade.fontes.Decoracao3Rua(), // "decoracao3_rua": a rua da 3I e da 4D, a cena do bota-fora grande
+			new com.devilsden.dev.variedade.fontes.Decoracao3Industria(), // "decoracao3_industria": a indústria por dentro (1F, 3I, 4A, 4S), o turno e o dominó
+			new com.devilsden.dev.variedade.fontes.Ruinas3(), // "ruinas3": a 2R, a 3R, a 3O, a 4R e a 2B pelos contratos das Ruínas
+			new com.devilsden.dev.variedade.fontes.Veiculos3Ondas()); // "veiculos3_ondas": o Carros da 2C, da 3C, da 4C e da 4C2
 
 	private Fontes() {
 	}

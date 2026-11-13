@@ -298,6 +298,153 @@ public final class Relatorio {
 		return l;
 	}
 
+	// ====================================================================== a autoauditoria final da decoração parte 3 (13/11/2026)
+	/**
+	 * AS CENAS DA PARTE 3 (a fonte e a família; a lista, as regras firmes: "a cena com λ ≤ 0,5 por caminhada de 10 km, no máximo uma por
+	 * prédio"). O bota-fora da 3I e o da 4D são a mesma cena (a RU 12): contam juntos, à parte.
+	 */
+	static final String[][] CENAS_DA_PARTE_3 = {{"decoracao3_dentro", "teto_caido"}, {"decoracao3_dentro", "ultima_rodada"},
+		{"decoracao3_dentro", "mercado_saqueado"}, {"decoracao3_dentro", "farmacia_saqueada"}, {"decoracao3_dentro", "corredor_lotado"},
+		{"decoracao3_dentro", "fila_do_ultimo_voo"}, {"decoracao3_dentro", "bandeirinhas"}, {"decoracao3_base", "partida_as_pressas"},
+		{"decoracao3_base", "paiol_arrombado"}, {"decoracao3_base", "paiol_lacrado"}, {"decoracao3_base", "paiol_enterrado"},
+		{"decoracao3_metro", "abrigo_no_metro"}, {"decoracao3_industria", "turno_interrompido"}, {"decoracao3_industria", "domino"},
+		{"ruinas3", "barricada"}, {"ruinas3", "interdicao"}, {"ruinas3", "obra_parada"}, {"ruinas3", "queda_de_helicoptero"},
+		{"ruinas3", "bloqueio_rompido"}, {"ruinas3", "industria:saque_do_cobre"}, {"ruinas3", "industria:saque_patio_inteiro"},
+		{"veiculos3_ondas", "resgate"}, {"veiculos3_ondas", "carro_forte_arrombado"}, {"veiculos3_ondas", "carro_na_fita"},
+		{"veiculos3_ondas", "rede_do_caminhoneiro"}, {"veiculos3_ondas", "tipo:onibus_articulado"}, {"veiculos3_ondas", "auto_de_linha"}};
+
+	/**
+	 * O QUE DEFINE O CÔMODO (a lista: "cada item em 20 a 60% dos cômodos do ambiente dele, até 80% só o que define o cômodo"): o bloco e o
+	 * ambiente (o cômodo que só existe por causa dele, ou que ele nomeia). Os outros: até 60%.
+	 */
+	static final Set<String> DEFINEM = Set.of();
+
+	/** O denominador mínimo para conferir o teto de um item (os cômodos do ambiente nas 60 caminhadas): abaixo disso, só o texto. */
+	static final int MIN_COMODOS = 20;
+
+	/** Os itens da parte 3 nos cômodos (decoracao3_dentro): {o item@ambiente, os cômodos com ele, os cômodos do ambiente}, do mais comum. */
+	public static List<Object[]> itensDaParte3(Resumo r) {
+		int n = r.n();
+		List<Object[]> l = new ArrayList<>();
+		String pre = "fonte:decoracao3_dentro:";
+		for (String k : r.chaves(pre)) {
+			String s = k.substring(pre.length());
+			int arroba = s.indexOf('@');
+			if (arroba < 0 || s.contains(":")) {
+				continue;
+			}
+			double total = r.media(pre + "comodo:" + s.substring(arroba + 1)) * n;
+			l.add(new Object[] {s, r.media(k) * n, total});
+		}
+		l.sort((a, b) -> Double.compare(fracao(b), fracao(a)));
+		return l;
+	}
+
+	static double fracao(Object[] o) {
+		return (double) o[2] == 0 ? 0 : (double) o[1] / (double) o[2];
+	}
+
+	/** O maior número de repetidos (n − distintos) no nível 0, numa caminhada, entre as famílias com o prefixo. */
+	static int maiorRepeticaoDas(Resumo r, String prefixo) {
+		int m = 0;
+		for (String f : r.acervo.keySet()) {
+			if (f.startsWith(prefixo)) {
+				m = Math.max(m, r.maiorRepeticao(f, 0));
+			}
+		}
+		return m;
+	}
+
+	/**
+	 * AS CHECAGENS DA PARTE 3 (a autoauditoria final, a lista §6 e §7.1): os tetos dos itens nos cômodos (até 60%, até 80% o que define o
+	 * cômodo; nenhum detalhe obrigatório em todos), o λ de cada cena (até 0,5 por caminhada, com a folga da amostra), a complementaridade (o
+	 * bloco novo fora da lista dele, e duas peças que dizem a mesma coisa no mesmo cômodo: 0) e as repetições (o mesmo arranjo de cômodo, o
+	 * mesmo veículo novo e a mesma cena rara com o mesmo jeito numa caminhada: 0).
+	 */
+	public static List<Checagem> parte3(Resumo r) {
+		List<Checagem> l = new ArrayList<>();
+		int n = r.n();
+		double pior = 0;
+		String qual = "-";
+		double piorDefine = 0;
+		String qualDefine = "-";
+		for (Object[] o : itensDaParte3(r)) {
+			if ((double) o[2] < MIN_COMODOS) {
+				continue;
+			}
+			double f = fracao(o);
+			boolean define = DEFINEM.contains((String) o[0]);
+			if (f > (define ? 0.8 : 0.6)) {
+				l.add(ate("teto", "o item da parte 3 no ambiente dele: " + o[0] + (define ? " (define o cômodo)" : ""), f, define ? 0.8 : 0.6,
+						num((double) o[1]) + " de " + num((double) o[2]) + " cômodos"));
+			}
+			if (define && f > piorDefine) {
+				piorDefine = f;
+				qualDefine = (String) o[0];
+			} else if (!define && f > pior) {
+				pior = f;
+				qual = (String) o[0];
+			}
+		}
+		l.add(ate("teto", "o item da parte 3 mais comum no ambiente dele: " + qual, pior, 0.6, "teto 0,6"));
+		l.add(ate("teto", "o que define o cômodo, o mais comum: " + qualDefine, piorDefine, 0.8, "teto 0,8"));
+		for (String[] c : CENAS_DA_PARTE_3) {
+			l.add(ate("cena", "a cena " + c[1] + " (" + c[0] + "): λ por caminhada", r.media("fonte:" + c[0] + ":" + c[1]), comFolga(0.5, n), "teto 0,5"));
+		}
+		l.add(ate("cena", "o bota-fora (a calçada da 3I e o lote vazio da 4D, a mesma cena): λ por caminhada",
+				r.media("fonte:decoracao3_dentro:bota_fora_da_calcada") + r.media("fonte:decoracao3_rua:bota_fora_grande"), comFolga(0.5, n), "teto 0,5"));
+		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nos prédios (pior caminhada)", r.maximo("fonte:decoracao3_dentro:fora:"), 0, "0"));
+		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nas bases (pior caminhada)", r.maximo("fonte:decoracao3_base:fora:"), 0, "0"));
+		l.add(ate("complem", "duas peças que dizem a mesma coisa no mesmo cômodo (pior caminhada)", r.maximo("fonte:decoracao3_dentro:mesma:"), 0, "0"));
+		l.add(ate("repeticao", "o mesmo arranjo de cômodo com peça da parte 3 (pior caminhada)", maiorRepeticaoDas(r, "fonte:decoracao3_dentro:arranjo:"), 0,
+				"0"));
+		l.add(ate("repeticao", "o mesmo veículo novo das ondas 2 a 4, a ficha idêntica (pior caminhada)", maiorRepeticaoDas(r, "fonte:veiculos3_ondas:tipo:"),
+				0, "0"));
+		int rara = 0;
+		for (String f : new String[] {"barricada", "interdicao", "obra_parada", "queda_de_helicoptero"}) {
+			rara = Math.max(rara, r.maiorRepeticao("fonte:ruinas3:" + f, 0));
+		}
+		l.add(ate("repeticao", "a mesma cena rara das Ruínas com o mesmo jeito (pior caminhada)", rara, 0, "0"));
+		return l;
+	}
+
+	/** O texto da parte 3: os itens nos cômodos com a fração, os das bases e da indústria por obra, os lugares das Ruínas e as cenas. */
+	public static String textoDaParte3(Resumo r) {
+		StringBuilder out = new StringBuilder();
+		int n = r.n();
+		out.append("[parte 3: os itens nos cômodos (decoracao3_dentro): cômodos com o item / cômodos do ambiente = a fração]\n");
+		for (Object[] o : itensDaParte3(r)) {
+			out.append(String.format(Locale.ROOT, "  %-58s %6s / %-6s %5.1f%%%s%n", o[0], num((double) o[1]), num((double) o[2]), 100 * fracao(o),
+					(double) o[2] < MIN_COMODOS ? "  (poucos cômodos)" : ""));
+		}
+		for (String[] fonte : new String[][] {{"decoracao3_base", "amb:"}, {"decoracao3_industria", "obra:"}}) {
+			out.append("[parte 3: ").append(fonte[0]).append(": as obras com o item / as obras]\n");
+			String pre = "fonte:" + fonte[0] + ":";
+			for (String k : r.chaves(pre)) {
+				String s = k.substring(pre.length());
+				int arroba = s.indexOf('@');
+				if (arroba < 0 || s.startsWith("fora:")) {
+					continue;
+				}
+				double total = r.media(pre + fonte[1] + s.substring(arroba + 1)) * n;
+				out.append(String.format(Locale.ROOT, "  %-58s %6s / %-6s %5.1f%%%n", s, num(r.media(k) * n), num(total), total == 0 ? 0 : 100 * r.media(k) * n / total));
+			}
+		}
+		out.append("[parte 3: os lugares das Ruínas (ruinas3): com a coisa / os lugares]\n");
+		for (String[] q : new String[][] {{"decoracao3_dentro", "garagem", "lugar:casa"}, {"ruinas3", "andaime", "lugar:esqueleto"},
+			{"ruinas3", "porta_lacrada", "lugar:delegacia"}, {"ruinas3", "coreto_no_parque", "lugar:parque"}}) {
+			double a = r.media("fonte:" + q[0] + ":" + q[1]) * n;
+			double b = r.media("fonte:" + q[0] + ":" + q[2]) * n;
+			out.append(String.format(Locale.ROOT, "  %-24s %6s / %-6s %5.1f%%%n", q[1], num(a), num(b), b == 0 ? 0 : 100 * a / b));
+		}
+		out.append("[parte 3: as cenas: λ por caminhada, a pior caminhada]\n");
+		for (String[] c : CENAS_DA_PARTE_3) {
+			String k = "fonte:" + c[0] + ":" + c[1];
+			out.append(String.format(Locale.ROOT, "  %-58s %6.3f  max %d%n", k, r.media(k), r.maximo(k)));
+		}
+		return out.toString();
+	}
+
 	/** As correções (a frequência de hoje, ±20%). */
 	public static List<Checagem> correcoes(Resumo r, boolean veiculos) {
 		List<Checagem> l = new ArrayList<>();

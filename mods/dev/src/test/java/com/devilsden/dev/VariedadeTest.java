@@ -121,13 +121,22 @@ class VariedadeTest {
 			// a autoauditoria (a 2A, 17/10/2026): o orçamento de saturação e a complementaridade, pelas fontes
 			checagens.addAll(Relatorio.saturacao(resumo));
 			checagens.addAll(Relatorio.complementaridade(resumo));
+			// a autoauditoria final da decoração parte 3 (13/11/2026): os tetos, as cenas, a complementaridade e as repetições das fontes novas
+			checagens.addAll(Relatorio.parte3(resumo));
 		} else {
 			checagens.add(Relatorio.faixasDaEstrada(resumo, false).get(0));
 			checagens.add(Relatorio.arranjoDoPosto(resumo, 1.2));
 			// a complementaridade de limite 0 não depende da amostra: também no build (sem a catraca do caminhão e a fração dos pares)
 			checagens.addAll(Relatorio.complementaridade(resumo).subList(0, 3));
+			// e a da parte 3 (a autoauditoria final, 13/11/2026): o bloco novo fora do ambiente, nos prédios e nas bases, e a mesma coisa duas vezes
+			for (Checagem c : Relatorio.parte3(resumo)) {
+				if (c.tipo().equals("complem")) {
+					checagens.add(c);
+				}
+			}
 		}
 		System.out.print(Relatorio.texto(resumo));
+		System.out.print(Relatorio.textoDaParte3(resumo));
 		System.out.print(Relatorio.texto(checagens));
 		System.out.printf(Locale.ROOT, "[variedade] a amostra %s: %d caminhadas, %d checagens;%s %.1f s no todo%n", CHEIA ? "cheia" : "pequena", resumo.n(),
 				checagens.size(), custo, (System.nanoTime() - t0) / 1e9);
