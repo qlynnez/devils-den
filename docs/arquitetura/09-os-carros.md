@@ -1718,6 +1718,30 @@ dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da
 altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
 na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
 
+### Na conta (a 2ª parte da frente 4C, 10 a 13/11/2026: Frente4C2Test, Frente4C2PecasTest, Compartilhados4C2Test, OficinaECarrinho4C2Test, ArticuladosTest, Busca4C2Test)
+Nos mundos 11 e 22 do `ComposicoesTest.mundo` (as metrópoles e 60 vilas de cada), cada corte com o mínimo do que o define (um zero é defeito)
+e o teto do raro:
+- a ambulância de caixa na rua em 176 das 701 vans da Frota (25%); o treino nos tambores em 13 de 36 carros de treino (36%); a bicicleta na
+  praça em 27 das 120 praças da vila (23%: de pé 11, apoiada 10, tombada 6); o carro no hidrante em 260 dos 5.395 hidrantes tortos; a viatura
+  atrás em 7 dos 10 carros-fortes arrombados de rodas (6 já tinham); a moto de trânsito em 29 das 119 motos da calçada (24%); a moto de
+  resgate em 28 dos 146 quartéis (19%); a rede do caminhoneiro em 65 dos 2.047 baús da rodovia (0,28 por 10 km); o caminhão na rampa em 66
+  dos 128 aterros (52%); a picape do saque no 1 marco dos 9 distritos (a amostra pequena: o marco é raro na 3O); na cena largada do
+  atendimento de solo (11 cenas, 5 às pressas), a carreta tombada em 4 das 5 às pressas, a mesa em 5 das 11 (45%: saía em todas antes do
+  julgamento; `MESA_NA_LARGADA`) e a cadeira em 2;
+- as peças: a porta do xadrez no chão plano em 48 dos 66 camburões sem a porta (de 645); a pilha de patinetes 399 vezes (de 2 a 4: 93, 190 e
+  116) contra 2.512 patinetes, 0,72 por 10 km de rua da metrópole; o patinete do patamar de cima em 231 lugares dos 383 acessos sorteados
+  (de 1.308), todos de pé (na fileira de 1 bloco só o de pé cabe), e com os carros da rua lá em cima, os mesmos 231; a van do armário em 1
+  das 3 vans do socorro;
+- as estações dos compartilhados (1.744, 11.919 travas inteiras): a bicicleta presa em 471 (27%; 681 bicicletas: 137 retas, 39 a 11,2°, 505
+  com a frente erguida a 26,4° até a trava meio bloco acima da sarjeta), as depenadas 145 (sem o selim 106, sem a roda 26, sem os dois 13),
+  a largada em 390 (22%), os patinetes 1.702 na zona e 304 fora;
+- a oficina da mina: o fora de estrada nos cavaletes em 12 das 31 oficinas (39%), todas com os pneus gigantes encostados; o carrinho de
+  bordo enterrado em 92 dos 206 carrinhos das quedas que caem em areia (45%);
+- o articulado: 270 entre os 4.951 ônibus da Frota da metrópole (3.115 aptos, 617 sorteados), 0,49 por 10 km de rua da metrópole; o maior giro 18,5 graus;
+- a PROVA DO LIMITE (o `aRegraDeAntesSaiExataEA2aParteSoMudaOsDela`, 9.912 chunks de 1 metrópole e 12 vilas do mundo 11): 5.106 veículos
+  iguais; os novos só os da 2ª parte (as bicicletas da frota, a da praça, o carro do hidrante, a moto de resgate, o articulado, os
+  patinetes da zona, as pilhas) e as trocas só as dela (a moto de trânsito, o ônibus pelo articulado).
+
 ### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _f, os mundos teste_d3_4c2_a a _f, a semente 20261003, 10 e 12/11/2026)
 A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
 JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;

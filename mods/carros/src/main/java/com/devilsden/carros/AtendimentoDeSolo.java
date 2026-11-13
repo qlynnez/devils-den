@@ -44,6 +44,9 @@ public final class AtendimentoDeSolo {
 	static final double GERADOR = 0.25;
 	static final double REBOCADOR = 0.25;
 	static final double ESTEIRA = 0.35;
+	/** A 2ª parte da 4C: a mesa da equipe na cena largada e a cadeira com ela. */
+	static final double MESA_NA_LARGADA = 0.6;
+	static final double CADEIRA_COM_A_MESA = 0.8;
 	static final double CENA = 0.25;
 	static final double ENGATADO = 0.6;
 	static final double ABERTO = 0.8;
@@ -394,11 +397,17 @@ public final class AtendimentoDeSolo {
 				}
 			}
 		}
-		double[] mesa = ref.em(m[5] - 1, -(m[4] - 3));
-		int rumo = q.nextInt(4);
-		pt.miudo(mesa[0], mesa[1], Miudos2C.Coisa.MESA_DOBRAVEL, lg.apressas() && q.nextInt(4) == 0 ? 2 : 0, 0, rumo);
-		double[] cadeira = ref.em(m[5] - 1, -(m[4] - 4.5));
-		pt.miudo(cadeira[0], cadeira[1], Miudos2C.Coisa.CADEIRA_DE_PLASTICO, q.nextInt(3) == 0 ? 1 : 0, q.nextInt(3) == 0 ? 1 : 0, (rumo + 2) % 4);
+		// ⛑ 13/11/2026 (o julgamento: a mesa saía em 11 de 11 cenas, o detalhe de todas): a mesa em MESA_NA_LARGADA das cenas, a cadeira em
+		// CADEIRA_COM_A_MESA das com a mesa
+		if (q.nextDouble() < MESA_NA_LARGADA) {
+			double[] mesa = ref.em(m[5] - 1, -(m[4] - 3));
+			int rumo = q.nextInt(4);
+			pt.miudo(mesa[0], mesa[1], Miudos2C.Coisa.MESA_DOBRAVEL, lg.apressas() && q.nextInt(4) == 0 ? 2 : 0, 0, rumo);
+			if (q.nextDouble() < CADEIRA_COM_A_MESA) {
+				double[] cadeira = ref.em(m[5] - 1, -(m[4] - 4.5));
+				pt.miudo(cadeira[0], cadeira[1], Miudos2C.Coisa.CADEIRA_DE_PLASTICO, q.nextInt(3) == 0 ? 1 : 0, q.nextInt(3) == 0 ? 1 : 0, (rumo + 2) % 4);
+			}
+		}
 		return new Patio(List.copyOf(pt.veiculos), List.copyOf(pt.miudos), base.posicaoDaCena(), null);
 	}
 

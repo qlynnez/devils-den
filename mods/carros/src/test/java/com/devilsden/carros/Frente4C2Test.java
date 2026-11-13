@@ -304,6 +304,8 @@ class Frente4C2Test {
 			assertTrue(n.getOrDefault(c, 0) > 0, "nenhum " + c);
 		}
 		// o raro fica raro: até 60% dos lugares (o carro de treino, o hidrante torto, a praça, a van da rua)
+		// ⛑ 13/11/2026: a mesa da equipe não é o detalhe de todas as cenas largadas (saía em 11 de 11)
+		assertTrue(n.get("mesa_do_atendimento") <= 0.8 * n.get("cenas_do_atendimento"), "a mesa em mais de 80% das cenas largadas: " + n);
 		assertTrue(n.get("ambulancia_de_caixa_na_rua") <= 0.6 * n.get("ambulancias_da_frota"), "a de caixa em mais de 60% das vans da rua");
 		assertTrue(n.get("treino_nos_tambores") <= 0.6 * n.get("treinos"), "os tambores em mais de 60% dos treinos");
 		assertTrue(n.get("bicicleta_na_praca") <= 0.6 * n.get("pracas_da_vila"), "a bicicleta em mais de 60% das praças");
