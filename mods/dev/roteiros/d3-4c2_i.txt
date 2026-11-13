@@ -1,0 +1,82 @@
+# a 2ª parte da frente 4C, a rodada _i (13/11/2026): as refeitas da _h que caíram dentro da parede ou no escuro (a garagem por dentro, a
+# desabada de cima, a bicicleta noutra garagem, o auto de linha ao longo do túnel), com a visão noturna
+mundo teste_d3_4c2_i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2445 -4840 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 1800 0 true
+comando dd veiculos4c perto carro_na_garagem 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carro_na_garagem 0 frente 2 1
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_garagem
+comando dd veiculos4c perto carro_na_garagem 0 frente 3 2
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_garagem_alto
+comando dd veiculos4c perto carro_na_garagem 1 frente 2 1
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_garagem_1
+comando dd ir -2805 -4971 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carro_na_desabada 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carro_na_desabada 0 cima 0 9
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_desabada_cima
+comando dd veiculos4c perto carro_na_desabada 0 diagonal 3 6
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_desabada_diagonal
+comando dd veiculos4c perto carro_na_desabada 1 cima 0 9
+sincronizar 3000
+esperar 150
+foto d4c2i_carro_na_desabada_1_cima
+comando dd ir -2921 -4370 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto bicicleta_na_garagem 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_na_garagem 1 frente 2 1
+sincronizar 3000
+esperar 150
+foto d4c2i_bicicleta_na_garagem_1
+comando dd veiculos4c perto bicicleta_na_garagem 2 frente 2 1
+sincronizar 3000
+esperar 150
+foto d4c2i_bicicleta_na_garagem_2
+comando dd veiculos4c perto bicicleta_na_garagem 3 frente 2 1
+sincronizar 3000
+esperar 150
+foto d4c2i_bicicleta_na_garagem_3
+comando dd ir 4194 -21128 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto auto_de_linha_no_metro 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto auto_de_linha_no_metro 0 frente 6 1
+sincronizar 3000
+esperar 150
+foto d4c2i_auto_de_linha_no_metro_frente
+comando dd veiculos4c perto auto_de_linha_no_metro 0 tras 6 1
+sincronizar 3000
+esperar 150
+foto d4c2i_auto_de_linha_no_metro_tras
+comando dd veiculos4c perto auto_de_linha_no_metro 0 frente 4 0
+sincronizar 3000
+esperar 150
+foto d4c2i_auto_de_linha_no_metro_perto

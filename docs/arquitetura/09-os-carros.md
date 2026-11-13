@@ -1784,7 +1784,7 @@ e o teto do raro:
   iguais; os novos só os da 2ª parte (as bicicletas da frota, a da praça, o carro do hidrante, a moto de resgate, o articulado, os
   patinetes da zona, as pilhas) e as trocas só as dela (a moto de trânsito, o ônibus pelo articulado).
 
-### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _f, os mundos teste_d3_4c2_a a _f, a semente 20261003, 10 e 12/11/2026)
+### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _i, os mundos teste_d3_4c2_a a _i, a semente 20261003, 10 a 13/11/2026)
 A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
 JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;
 certas: a moto de trânsito, a pilha de patinetes, a ambulância de caixa na rua, o carro no hidrante, a bicicleta na praça, a moto de resgate,
@@ -1803,6 +1803,13 @@ fora de estrada (48.000 blocos) esgotou o tempo. A `_e` (22:27 a 22:31): o fora 
 oficina), e o patamar de BAIXO de novo sem o patinete (o lixo acumulado da 3I no pé da escada: em 6 pontos, nenhum; a conta, com os carros
 da rua lá em cima, punha 292 de 292: não era a sombra deles). O de baixo SAIU (só o de cima). A `_f` (22:32 a 22:37): o fora de estrada por
 dentro da oficina, sem os pneus de trás, nos cavaletes; o patinete no patamar de CIMA visto em dois acessos.
+Depois da junção com a 4A, a 4R e a 4S e do build final (13/11/2026): a `_g` (08:46 a 09:04: a vitrine do 62 ao 81, as refeitas do rolo
+de cabo, do caminhão na rampa mais perto e da picape do saque, e o `onde` das 12 coisas novas, todas achadas no jogo), a `_h` (09:06 a
+09:20: no mundo, o carro em cima da fita, a porta do xadrez de lado e de perto, o helicóptero no heliponto, o patinete encostado no poste,
+as carcaças, a pilha e a carroça sem roda no lixão, a mala rachada e o estojo na queda, a van do armário pela porta de trás) e a `_i`
+(09:21 a 09:27, com a visão noturna: o auto de linha no túnel, o carro dentro da garagem, a desabada de cima). Sem foto do mundo: a
+bicicleta da garagem (as garagens achadas eram fechadas e escuras; a foto é a da vitrine). As legendas no `legendas_4c2.json` (12
+pranchas, 109 fotos; as inválidas em `run/screenshots/invalidas_4c/`).
 
 ### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
 As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,
