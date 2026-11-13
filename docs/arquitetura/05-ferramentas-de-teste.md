@@ -800,6 +800,10 @@ PEQUENA roda no build (10 caminhadas por mundo, sem o censo): os limites duros d
 com a folga da amostra (até 1,2). A CHEIA, à mão (`gradlew.bat :dev:test --tests "com.devilsden.dev.VariedadeTest" -Dvariedade=cheia`: as 60
 caminhadas e os 578 círculos da sonda), confere tudo, com o arranjo do posto até 0,8. Nenhuma checagem é de tempo (o custo só é impresso).
 O mesmo teste prova o posto da 2P ([[08-cidades-e-estradas]], "Os arranjos do posto"): na regra de antes, as 4 caras e o desenho de antes.
+Desde 13/11/2026 (a frente 4S), o executor dos testes do dev tem 2 GB: com a 19ª classe de busca (o `Decoracao4SNasBuscasTest`), o de 1,5
+GB caiu sem memória no `VitrineDosAvioesTest` (o `Roteador`, na última leva do executor; no build inteiro de 13/11/2026, 03:33), e as 6
+classes depois dele ficaram sem XML; com 2 GB, as 24 classes passam (72 casos, 14 min). Quem segura memória entre as classes (as classes
+rodam no mesmo executor; o `Mobiliar` guarda até 1.500 prédios mobiliados, estáticos) fica para investigar, como no Carros.
 **O que ele não vê** (ER §5): a luz, a textura e o modelo; o que o chunk recusa no mundo; o save reaberto. A palavra final é a foto.
 
 ### Os comandos das estradas (desde o M3a)
