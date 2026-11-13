@@ -31,6 +31,7 @@ class InterioresDoAeroportoTest {
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	/** Um terminal (o regional ou o internacional), virado para um lado qualquer. */
 	static Predio terminal(SplittableRandom r) {
@@ -315,6 +316,7 @@ class InterioresDoAeroportoTest {
 	void aParte3DaCidadeSoMudaOSaguaoEOMioloDoAnel() {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 		java.util.function.Supplier<java.util.List<Object>> conta = () -> {
 			java.util.List<String> outros = new java.util.ArrayList<>();
 			long h = 0x1D_AE20_0000L;

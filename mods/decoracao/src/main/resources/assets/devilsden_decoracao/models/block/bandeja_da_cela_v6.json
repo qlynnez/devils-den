@@ -1,0 +1,216 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox",
+    "d33_inox": "devilsden_decoracao:block/d33_inox",
+    "d4s_bandeja": "devilsden_decoracao:block/d4s_bandeja",
+    "sacola": "devilsden_decoracao:block/sacola",
+    "d4s_uniforme": "devilsden_decoracao:block/d4s_uniforme"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.0,
+        1.5
+      ],
+      "to": [
+        10,
+        0.7,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15.3,
+            10,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "south": {
+          "uv": [
+            1,
+            15.3,
+            10,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            15.3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            15.3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d33_inox"
+        },
+        "up": {
+          "uv": [
+            1,
+            1.5,
+            10,
+            14.5
+          ],
+          "texture": "#d4s_bandeja"
+        },
+        "down": {
+          "uv": [
+            1,
+            1.5,
+            10,
+            14.5
+          ],
+          "texture": "#d33_inox"
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        0,
+        4
+      ],
+      "to": [
+        15.5,
+        4.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            11.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            11.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "east": {
+          "uv": [
+            4,
+            11.5,
+            10,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "west": {
+          "uv": [
+            4,
+            11.5,
+            10,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            4,
+            15.5,
+            10
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            4,
+            15.5,
+            10
+          ],
+          "texture": "#sacola"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        4.5,
+        4.5
+      ],
+      "to": [
+        15,
+        5.4,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            10.6,
+            15,
+            11.5
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "south": {
+          "uv": [
+            11,
+            10.6,
+            15,
+            11.5
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            10.6,
+            9.5,
+            11.5
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            10.6,
+            9.5,
+            11.5
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "up": {
+          "uv": [
+            11,
+            4.5,
+            15,
+            9.5
+          ],
+          "texture": "#d4s_uniforme"
+        },
+        "down": {
+          "uv": [
+            11,
+            4.5,
+            15,
+            9.5
+          ],
+          "texture": "#d4s_uniforme"
+        }
+      }
+    }
+  ]
+}

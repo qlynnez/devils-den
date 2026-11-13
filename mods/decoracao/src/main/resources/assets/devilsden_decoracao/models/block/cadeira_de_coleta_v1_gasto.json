@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_coleta_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_vinil_petroleo_gasto",
+    "d4s_vinil_petroleo": "devilsden_decoracao:block/d4s_vinil_petroleo_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

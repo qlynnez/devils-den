@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/porta_prontuarios_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto"
+  }
+}

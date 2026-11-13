@@ -31,6 +31,20 @@ import com.devilsden.ruinas.cidade.Volume;
  * densidade dentro da faixa; o mesmo resultado duas vezes; e cada ambiente da leva com os móveis dele.
  */
 class InterioresTest {
+	/**
+	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
+	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(false);
+	}
+
 	static final Tipo[] TIPOS = {Tipo.MERCADO, Tipo.FARMACIA, Tipo.LOJA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.HOSPITAL, Tipo.TORRE, Tipo.PARQUE,
 			Tipo.PRACA, Tipo.SHOPPING, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.DELEGACIA, Tipo.BOMBEIROS,
 			// o comércio das cidades (16/10/2026)

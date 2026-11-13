@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_dentista_pes",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_vinil_verde_agua_gasto",
+    "d4s_vinil_verde_agua": "devilsden_decoracao:block/d4s_vinil_verde_agua_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

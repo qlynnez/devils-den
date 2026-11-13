@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/carro_de_medicacao_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_bege_hospital_gasto",
+    "d4s_bege_hospital": "devilsden_decoracao:block/d4s_bege_hospital_gasto",
+    "d4s_gavetinhas_vazias": "devilsden_decoracao:block/d4s_gavetinhas_vazias_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

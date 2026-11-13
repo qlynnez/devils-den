@@ -48,6 +48,20 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * </ul>
  */
 class Frente4ATest {
+	/**
+	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
+	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(false);
+	}
+
 	/** As digitais do main 105118e9 (com a 3D): a régua da regra de antes da 4A. */
 	static final Map<Tipo, Long> DO_MAIN = Map.ofEntries(Map.entry(Tipo.MERCADO, 0x8B30C2D4F96A52AEL), Map.entry(Tipo.FARMACIA, 0x0490CD40E4C9093FL),
 			Map.entry(Tipo.LOJA, 0xE15CA3059E04328EL), Map.entry(Tipo.CONVENIENCIA, 0xD41193643985B557L), Map.entry(Tipo.POSTO, 0x3D6CD3B5B7E1810EL),

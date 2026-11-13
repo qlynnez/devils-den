@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_pressao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4s_vinil_vinho_gasto",
+    "d4s_vinil_vinho": "devilsden_decoracao:block/d4s_vinil_vinho_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "d4s_gaveta_dentro": "devilsden_decoracao:block/d4s_gaveta_dentro_gasto"
+  }
+}

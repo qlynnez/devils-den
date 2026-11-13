@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/negatoscopio_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "d4s_negatoscopio": "devilsden_decoracao:block/d4s_negatoscopio_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d4s_rx_torax": "devilsden_decoracao:block/d4s_rx_torax_gasto"
+  }
+}

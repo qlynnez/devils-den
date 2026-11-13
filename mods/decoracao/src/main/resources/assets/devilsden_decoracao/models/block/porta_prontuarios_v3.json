@@ -1,0 +1,257 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_bege",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege",
+    "d4s_pastas_chao": "devilsden_decoracao:block/d4s_pastas_chao",
+    "d4s_pasta_azul": "devilsden_decoracao:block/d4s_pasta_azul",
+    "d4s_pasta_amarela": "devilsden_decoracao:block/d4s_pasta_amarela"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#plastico_bege"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#plastico_bege"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#plastico_bege"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#plastico_bege"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plastico_bege"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plastico_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.15,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4s_pastas_chao"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        3
+      ],
+      "to": [
+        5,
+        1.6,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.4,
+            5,
+            15
+          ],
+          "texture": "#d4s_pasta_azul"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.4,
+            5,
+            15
+          ],
+          "texture": "#d4s_pasta_azul"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.4,
+            8,
+            15
+          ],
+          "texture": "#d4s_pasta_azul"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.4,
+            8,
+            15
+          ],
+          "texture": "#d4s_pasta_azul"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            5,
+            8
+          ],
+          "texture": "#d4s_pasta_azul"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            5,
+            8
+          ],
+          "texture": "#d4s_pasta_azul"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3,
+          0,
+          5.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        10
+      ],
+      "to": [
+        14,
+        0.6,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            15.4,
+            14,
+            16.0
+          ],
+          "texture": "#d4s_pasta_amarela"
+        },
+        "south": {
+          "uv": [
+            10,
+            15.4,
+            14,
+            16.0
+          ],
+          "texture": "#d4s_pasta_amarela"
+        },
+        "east": {
+          "uv": [
+            10,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4s_pasta_amarela"
+        },
+        "west": {
+          "uv": [
+            10,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4s_pasta_amarela"
+        },
+        "up": {
+          "uv": [
+            10,
+            10,
+            14,
+            15
+          ],
+          "texture": "#d4s_pasta_amarela"
+        },
+        "down": {
+          "uv": [
+            10,
+            10,
+            14,
+            15
+          ],
+          "texture": "#d4s_pasta_amarela"
+        }
+      }
+    }
+  ]
+}

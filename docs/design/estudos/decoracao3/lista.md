@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 10/11/2026
+atualizado: 13/11/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -210,16 +210,16 @@ objeto pequeno e a cena.
   Onde: a cela (da delegacia e do presídio); as marcas de altura na casa (da `riscos_na_parede` das lacunas, fundida) · ocasional.
   Variações: poucos; a parede cheia; com o desenho riscado (o sol, a casinha); a contagem riscada (o X); a giz, a carvão; apagados pela
   metade. Na parede, sem colisão; risco não é letra.
-- [ ] **C** `armario_de_provas` — o armário-gaiola de tela com os sacos de provas · **4S** · [EM 9]
+- [x] **C** `armario_de_provas` — o armário-gaiola de tela com os sacos de provas · **4S** · [EM 9]
   Onde: a delegacia (a SALA_DE_PROVAS) · ocasional. Variações: cheio e fechado; arrombado (a tela rasgada, os sacos no chão em volta);
   vazio; tombado de frente (só na sala saqueada). Pode ser o guardado da delegacia. As armas apreendidas podem aparecer nos sacos (o dono, 18/10/2026).
-- [ ] **C** `espelho_falso` — o vidro espelhado escuro do interrogatório · **4S** · [EM 11]
+- [x] **C** `espelho_falso` — o vidro espelhado escuro do interrogatório · **4S** · [EM 11]
   Onde: a delegacia (o INTERROGATORIO) · ocasional. Variações: inteiro; trincado (a rachadura da vidraça da 2G); estilhaçado; a moldura
   torta, pendurada por uma ponta; de 1 a 3 blocos emendados (a lógica da longarina).
-- [ ] **C** `canto_da_identificacao` — a régua de altura e a câmera no tripé · **4S** · [EM 16]
+- [x] **C** `canto_da_identificacao` — a régua de altura e a câmera no tripé · **4S** · [EM 16]
   Onde: a delegacia · ocasional. Variações: só a régua (com os números da altura); a régua com a câmera de frente; o tripé tombado; o tripé sem a câmera;
   a régua descascada.
-- [ ] **C** `maquina_de_costura` — a industrial e a de pedal · **4S** · [LA 34]
+- [x] **C** `maquina_de_costura` — a industrial e a de pedal · **4S** · [LA 34]
   Onde: a oficina do presídio (comum nela), a loja de roupa, a casa. Variações: a industrial e a de pedal (2 desenhos); a cabeça caída no
   chão; tombada; os retalhos de pano no chão; coberta com um pano. Com ela nasce a oficina de costura dos `comodos_do_presidio`.
 - [x] **C** `fita_de_pregos` — o tapete de pregos na faixa · **4R** (+4C) · [EM 4]
@@ -240,16 +240,16 @@ objeto pequeno e a cena.
   Onde: os bloqueios, o quartel, o pátio, o porta-malas · ocasional. Variações: a pilha de 2 a 4, tombada, com um cone caído ao lado; o
   cavalete com o pisca inteiro, quebrado ou sem; o cavalete partido; o cone esmagado (no bloqueio da viatura batida). A decoração empresta a
   pilha na garagem.
-- [ ] **C** `grade_arrombada` — as barras entortadas, a serrada, a porta arrancada · **4S** · [EM 19]
+- [x] **C** `grade_arrombada` — as barras entortadas, a serrada, a porta arrancada · **4S** · [EM 19]
   Onde: as celas de grade · ocasional. Variações: as barras entortadas; a serrada; a porta arrancada no chão; a ferrugem forte nos pontos da
   força. O estado novo na `grade_de_cela` e na `porta_de_cela`.
-- [ ] **C** `maquina_de_escrever` — a máquina do escrivão (a variante da mesa) · **4S** · [EM 14]
+- [x] **C** `maquina_de_escrever` — a máquina do escrivão (a variante da mesa) · **4S** · [EM 14]
   Onde: a delegacia (o CARTORIO) · ocasional. Variações: com a folha no rolo; sem a folha; coberta pela capa encardida; com ou sem a pilha de
   folhas. O 8º desenho da `mesa_de_escritorio` (pede a base 6).
 
 #### Objeto pequeno
 
-- [ ] **C** `bandeja_da_cela` — a bandeja de inox e a caneca · **4S** · [EM 18]
+- [x] **C** `bandeja_da_cela` — a bandeja de inox e a caneca · **4S** · [EM 18]
   Onde: a cela · ocasional. Variações: de pé encostada no beliche; virada; só a caneca caída; 2 ou 3 empilhadas; a sacola de roupas dobradas
   ao lado (15%). A bandeja é o mesmo desenho das do `carrinho_de_assadeiras`.
 
@@ -298,7 +298,7 @@ objeto pequeno e a cena.
 - [x] **B** `poste_de_descida` — o cano de latão, o furo na laje e o tapete · **2R** · [EM 28] ◆
   Onde: o quartel · ocasional. Variações: inteiro; arrancado (o cano deitado no chão da garagem e o furo aberto em cima: o jogador pode
   cair); o furo tapado com as tábuas mortas; só o tapete (a decoração); o guarda-corpo torto. O desenho dos bombeiros abre o vão na laje.
-- [ ] **C** `suporte_de_epr` — os cilindros e as máscaras de respiração · **4S** · [EM 24]
+- [x] **C** `suporte_de_epr` — os cilindros e as máscaras de respiração · **4S** · [EM 24]
   Onde: o quartel · ocasional. Variações: cheio (3); com 1 ou 2 lugares vazios; um conjunto caído na frente; o visor trincado; o cilindro
   solto rolado no chão (20%).
 - [x] **C** `escada_prolongavel` — a escada de bombeiro no suporte, encostada ou caída · **4R** · [EM 27]
@@ -307,7 +307,7 @@ objeto pequeno e a cena.
 - [x] **C** `mangueiras_e_corda_da_torre` — o que pende da torre de treino · **4R** · [EM 31]
   Onde: a torre de treino · comum nela. Variações: 1 a 3 mangueiras; uma caída amontoada no pé; a corda inteira, partida ou enrolada no
   chão; duas cordas; nada (30%). A arte da mangueira é a da `mangueira_enrolada` de hoje.
-- [ ] **C** `abrigo_de_mangueira` — a caixa de incêndio de parede · **4S** · [EM 34]
+- [x] **C** `abrigo_de_mangueira` — a caixa de incêndio de parede · **4S** · [EM 34]
   Onde: os prédios comerciais e públicos; o metrô (pelo `metro_na_decoracao`); a indústria (pelo pós-passe do `galpao_pela_planta`) ·
   ocasional. Variações: fechado; o vidro quebrado; aberto e vazio; a porta arrancada no chão; a mangueira meio para fora; com o acionador;
   desbotado. Seco. Na parede (o CIMA).
@@ -326,7 +326,7 @@ objeto pequeno e a cena.
 - [x] **C** `persianas_abertas` — os compartimentos abertos do caminhão de bombeiro · **4C** · [EM 37]
   Onde: o caminhão de bombeiro · ocasional. Variações: 1 aberta; 2 a 4 de um lado; todas; cheio; vazio; o que caiu no chão do lado (o rolo,
   o cilindro, o cone); a persiana arrancada no chão. Conferir o espaço na textura de 512.
-- [ ] **C** `mangueira_estendida` — a mangueira desenrolada no chão · **4S** · [EM 29]
+- [x] **C** `mangueira_estendida` — a mangueira desenrolada no chão · **4S** · [EM 29]
   Onde: o quartel (junto do caminhão de persiana aberta), a rua · ocasional a rara. Variações: a reta, a curva, o S; a ponta com o esguicho;
   o engate de duas; meio enrolada; achatada e rasgada; suja de terra (na rua). A camada nova com as formas pelo vizinho. Seca.
 
@@ -542,56 +542,56 @@ objeto pequeno e a cena.
 - [x] **B** `mesa_cirurgica_e_foco` — a mesa cirúrgica e o foco pendurado no teto · **2S** · [SA 26]
   Onde: o centro cirúrgico · rara. Variações: os braços abertos ou recolhidos; o colchonete rasgado; o foco de 1 ou de 2 cúpulas; o foco
   pendurado torto; o foco caído no chão. Pede a base 1. A mesa no meio do cômodo (como a sinuca).
-- [ ] **C** `cadeira_de_pressao` — a cadeira do aparelho automático de pressão · **4S** · [SA 1]
+- [x] **C** `cadeira_de_pressao` — a cadeira do aparelho automático de pressão · **4S** · [SA 1]
   Onde: a farmácia, a espera do posto · ocasional. Variações: a azul-petróleo e a vinho; gasta; tombada; sem o anel (só o furo do túnel).
-- [ ] **C** `geladeira_de_vacinas` — a geladeira médica de vidro com os frascos vazios · **4S** · [SA 2]
+- [x] **C** `geladeira_de_vacinas` — a geladeira médica de vidro com os frascos vazios · **4S** · [SA 2]
   Onde: a farmácia, a sala de vacina, a farmácia interna, o laboratório · ocasional. Variações: inteira; gasta, entreaberta e vazia;
   tombada; guardada (na farmácia, o baú vira ela ou o armário de remédios). Vazia e seca.
-- [ ] **C** `expositor_giratorio` — o "pinheirinho" dos óculos e dos pentes · **4S** · [SA 5]
+- [x] **C** `expositor_giratorio` — o "pinheirinho" dos óculos e dos pentes · **4S** · [SA 5]
   Onde: a farmácia, a conveniência · ocasional. Variações: com os óculos; com os pentes e as escovas; meio vazio; tombado com os óculos no
   chão. Parado.
-- [ ] **C** `corrimao_de_parede` — o corrimão com o bate-maca · **4S** · [SA 9]
+- [x] **C** `corrimao_de_parede` — o corrimão com o bate-maca · **4S** · [SA 9]
   Onde: o corredor do hospital e do posto · comum no corredor. Variações: o cromado com a faixa bege; o bege com a faixa azul; rachado; a
   ponta solta caída; só os suportes. As vizinhas emendam; sem colisão.
-- [ ] **C** `porta_prontuarios` — o escaninho das pastas de cor · **4S** · [SA 11]
+- [x] **C** `porta_prontuarios` — o escaninho das pastas de cor · **4S** · [SA 11]
   Onde: o posto de enfermagem, a recepção, a UTI · ocasional. Variações: cheio; meio vazio; vazio, só a grade; caído no chão com as pastas.
   Na parede (o CIMA).
-- [ ] **C** `carro_de_medicacao` — o carrinho de gavetinhas coloridas · **4S** · [SA 12]
+- [x] **C** `carro_de_medicacao` — o carrinho de gavetinhas coloridas · **4S** · [SA 12]
   Onde: o corredor, a farmácia interna, a UTI · ocasional. Variações: fechado; com as gavetinhas puxadas; vazio, sem as gavetinhas; tombado.
-- [ ] **C** `respirador` — o ventilador mecânico com os tubos em laço · **4S** · [SA 17]
+- [x] **C** `respirador` — o ventilador mecânico com os tubos em laço · **4S** · [SA 17]
   Onde: a UTI, a emergência · ocasional. Variações: inteiro; os tubos soltos no chão; sem o braço; tombado. Apagado.
-- [ ] **C** `carrinho_de_curativo` — o carrinho de inox de 2 bandejas · **4S** · [SA 20]
+- [x] **C** `carrinho_de_curativo` — o carrinho de inox de 2 bandejas · **4S** · [SA 20]
   Onde: o curativo, a emergência, o consultório, o centro cirúrgico · ocasional. Variações: o de curativo (os potes e a cuba) e o de
   instrumental (as caixas de inox furadas: o do centro cirúrgico); vazio; tombado.
-- [ ] **C** `negatoscopio` — a caixa de luz apagada com a radiografia · **4S** · [SA 21] ?4
+- [x] **C** `negatoscopio` — a caixa de luz apagada com a radiografia · **4S** · [SA 21] ?4
   Onde: o consultório, o raio-x · ocasional. Variações: vazio; com o filme (o tórax, a mão, o joelho, com os ossos: a ?4 respondida em 18/10/2026); rachado; o filme caído no chão.
-- [ ] **C** `aparelho_de_raio_x` — a mesa de raio-x e a coluna do tubo · **4S** · [SA 22]
+- [x] **C** `aparelho_de_raio_x` — a mesa de raio-x e a coluna do tubo · **4S** · [SA 22]
   Onde: a sala de raio-x (com ele nasce o setor RAIO_X) · rara. Variações: completo; o cabeçote pendurado; a coluna tombada sobre a mesa;
   só a mesa, a coluna arrancada e os parafusos no chão.
-- [ ] **C** `cadeira_de_coleta` — a poltrona com a prancha do braço · **4S** · [SA 25]
+- [x] **C** `cadeira_de_coleta` — a poltrona com a prancha do braço · **4S** · [SA 25]
   Onde: a coleta, a sala de vacina, a triagem · ocasional. Variações: com uma prancha; com as duas; gasta; tombada; a prancha solta.
-- [ ] **C** `carro_de_anestesia` — a estação de anestesia com o fole · **4S** · [SA 27]
+- [x] **C** `carro_de_anestesia` — a estação de anestesia com o fole · **4S** · [SA 27]
   Onde: o centro cirúrgico · rara. Variações: inteiro; o fole murcho; sem o monitor; tombado.
-- [ ] **C** `lavabo_cirurgico` — a cuba longa de inox com as torneiras altas · **4S** · [SA 28]
+- [x] **C** `lavabo_cirurgico` — a cuba longa de inox com as torneiras altas · **4S** · [SA 28]
   Onde: a porta do centro cirúrgico, a UTI · rara. Variações: a cuba sozinha; 2 ou 3 emendadas; a torneira arrancada; amassada. Seca.
-- [ ] **C** `lavadora_industrial` — a lavadora de escotilha · **4S** · [SA 29]
+- [x] **C** `lavadora_industrial` — a lavadora de escotilha · **4S** · [SA 29]
   Onde: a lavanderia do hospital (com ela nasce o setor), a do presídio · rara. Variações: fechada; a porta aberta; o vidro estilhaçado; a
   porta caída no chão. Seca.
-- [ ] **C** `camara_fria_de_gavetas` — as gavetas de inox do necrotério · **4S** · [SA 30] ?3
+- [x] **C** `camara_fria_de_gavetas` — as gavetas de inox do necrotério · **4S** · [SA 30] ?3
   Onde: o necrotério · rara. Variações: fechada; uma aberta com a bandeja vazia; as duas abertas; uma porta caída; a bandeja com o lençol
   dobrado. Os esqueletos em sacos pretos abertos e fechados; as gavetas abertas vazias ou fechadas (a ?3 respondida em 18/10/2026).
-- [ ] **C** `balanca_antropometrica` — a balança alta de cursores · **4S** · [SA 34]
+- [x] **C** `balanca_antropometrica` — a balança alta de cursores · **4S** · [SA 34]
   Onde: o consultório do posto, a triagem · ocasional. Variações: inteira; sem a haste de altura; os cursores caídos; tombada.
-- [ ] **C** `cadeira_de_dentista` — o equipo do dentista · **4S** · [SA 35]
+- [x] **C** `cadeira_de_dentista` — o equipo do dentista · **4S** · [SA 35]
   Onde: a odontologia do posto · rara. Variações: verde-água; azul; o refletor pendurado; sem o refletor; o vinil rasgado. Se o duplo com o
   alto não couber, o refletor vira variante.
 
 #### Variante ou estado novo
 
-- [ ] **C** `cadeira_de_rodas_dobrada` — a cadeira de rodas fechada, em fila na parede · **4S** · [SA 10]
+- [x] **C** `cadeira_de_rodas_dobrada` — a cadeira de rodas fechada, em fila na parede · **4S** · [SA 10]
   Onde: o hall do corredor, a recepção, o posto · ocasional. Variações: dobrada e sozinha; a fila de 2 a 4; dobrada e caída de lado. A
   variante da `cadeira_de_rodas` de hoje.
-- [ ] **C** `leito_de_uti` — a cama erguida, as bombas e o desfibrilador · **4S** · [SA 16]
+- [x] **C** `leito_de_uti` — a cama erguida, as bombas e o desfibrilador · **4S** · [SA 16]
   Onde: a UTI, a emergência · comum na UTI. Variações: a cama erguida com as grades ou com uma baixada; o soro com 2 ou 3 bombas; o carrinho
   com o desfibrilador; o desfibrilador caído. As variantes da `cama_hospitalar`, do `suporte_de_soro` e do `carrinho_de_emergencia`; a da
   cama pede a base 6.
@@ -604,7 +604,7 @@ objeto pequeno e a cena.
 - [x] **B** `faixa_guia_no_piso` — as faixas de cor no chão dos corredores · **2S** · [SA 8]
   Onde: o corredor do hospital e do posto · ocasional. Variações: a reta; a curva; o T; a ponta com a seta; a descascada; 1 a 3 faixas, cada
   cor para um setor. Sem palavra; a camada de 1 px.
-- [ ] **C** `lixeira_de_pedal` — a lixeira branca de pedal · **4S** · [SA 31]
+- [x] **C** `lixeira_de_pedal` — a lixeira branca de pedal · **4S** · [SA 31]
   Onde: todos os lugares de saúde · comum. Variações: branca; de inox; branca de tampa vermelha; aberta com o saco; tombada.
 
 #### Cena

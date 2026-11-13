@@ -1,0 +1,389 @@
+# A FRENTE 4S (13/11/2026): a rodada de fotos 1 (a vitrine de perto: cada bloco novo e cada variante, de 3 em 3), num mundo NOVO (teste_d3_4s), a semente 20261003, no código final. A câmera de 3/4 do oeste, um bloco ao norte da janela, a 2,4 a 4 blocos da linha das peças (o "vitrine ver N K" e o tp relativo).
+mundo teste_d3_4s 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4s vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 0: armario_de_provas (4)
+comando dd decoracao4s vitrine ver 0 0
+comando tp @s ~2.20 ~-1.39 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_armario_de_provas_0_2
+comando dd decoracao4s vitrine ver 0 1
+comando tp @s ~2.20 ~-1.39 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_armario_de_provas_3_3
+# ------------------------------------------------------------------------------------------ a fileira 1: espelho_falso (13)
+comando dd decoracao4s vitrine ver 1 0
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_espelho_falso_0_2
+comando dd decoracao4s vitrine ver 1 1
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_espelho_falso_3_5
+comando dd decoracao4s vitrine ver 1 2
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_espelho_falso_6_8
+comando dd decoracao4s vitrine ver 1 3
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_espelho_falso_9_11
+comando dd decoracao4s vitrine ver 1 4
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_espelho_falso_12_12
+# ------------------------------------------------------------------------------------------ a fileira 2: regua_de_altura (2)
+comando dd decoracao4s vitrine ver 2 0
+comando tp @s ~2.20 ~-1.39 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_regua_de_altura_0_1
+# ------------------------------------------------------------------------------------------ a fileira 3: tripe_de_camera (3)
+comando dd decoracao4s vitrine ver 3 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_tripe_de_camera_0_2
+# ------------------------------------------------------------------------------------------ a fileira 4: maquina_de_costura (7)
+comando dd decoracao4s vitrine ver 4 0
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_maquina_de_costura_0_2
+comando dd decoracao4s vitrine ver 4 1
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_maquina_de_costura_3_5
+comando dd decoracao4s vitrine ver 4 2
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_maquina_de_costura_6_6
+# ------------------------------------------------------------------------------------------ a fileira 5: bandeja_da_cela (7)
+comando dd decoracao4s vitrine ver 5 0
+comando tp @s ~0.00 ~-0.40 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_bandeja_da_cela_0_2
+comando dd decoracao4s vitrine ver 5 1
+comando tp @s ~0.00 ~-0.40 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_bandeja_da_cela_3_5
+comando dd decoracao4s vitrine ver 5 2
+comando tp @s ~0.00 ~-0.40 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_bandeja_da_cela_6_6
+# ------------------------------------------------------------------------------------------ a fileira 6: suporte_de_epr (7)
+comando dd decoracao4s vitrine ver 6 0
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_suporte_de_epr_0_2
+comando dd decoracao4s vitrine ver 6 1
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_suporte_de_epr_3_5
+comando dd decoracao4s vitrine ver 6 2
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_suporte_de_epr_6_6
+# ------------------------------------------------------------------------------------------ a fileira 7: abrigo_de_mangueira (7)
+comando dd decoracao4s vitrine ver 7 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_abrigo_de_mangueira_0_2
+comando dd decoracao4s vitrine ver 7 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_abrigo_de_mangueira_3_5
+comando dd decoracao4s vitrine ver 7 2
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_abrigo_de_mangueira_6_6
+# ------------------------------------------------------------------------------------------ a fileira 8: mangueira_estendida (10)
+comando dd decoracao4s vitrine ver 8 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mangueira_estendida_0_2
+comando dd decoracao4s vitrine ver 8 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mangueira_estendida_3_5
+comando dd decoracao4s vitrine ver 8 2
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mangueira_estendida_6_8
+comando dd decoracao4s vitrine ver 8 3
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mangueira_estendida_9_9
+# ------------------------------------------------------------------------------------------ a fileira 9: cadeira_de_pressao (4)
+comando dd decoracao4s vitrine ver 9 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_pressao_0_2
+comando dd decoracao4s vitrine ver 9 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_pressao_3_3
+# ------------------------------------------------------------------------------------------ a fileira 10: geladeira_de_vacinas (2)
+comando dd decoracao4s vitrine ver 10 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_geladeira_de_vacinas_0_1
+# ------------------------------------------------------------------------------------------ a fileira 11: expositor_giratorio (5)
+comando dd decoracao4s vitrine ver 11 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_expositor_giratorio_0_2
+comando dd decoracao4s vitrine ver 11 1
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_expositor_giratorio_3_4
+# ------------------------------------------------------------------------------------------ a fileira 12: corrimao_de_parede (11)
+comando dd decoracao4s vitrine ver 12 0
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_corrimao_de_parede_0_2
+comando dd decoracao4s vitrine ver 12 1
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_corrimao_de_parede_3_5
+comando dd decoracao4s vitrine ver 12 2
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_corrimao_de_parede_6_8
+comando dd decoracao4s vitrine ver 12 3
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_corrimao_de_parede_9_10
+# ------------------------------------------------------------------------------------------ a fileira 13: porta_prontuarios (4)
+comando dd decoracao4s vitrine ver 13 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_porta_prontuarios_0_2
+comando dd decoracao4s vitrine ver 13 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_porta_prontuarios_3_3
+# ------------------------------------------------------------------------------------------ a fileira 14: carro_de_medicacao (3)
+comando dd decoracao4s vitrine ver 14 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_carro_de_medicacao_0_2
+# ------------------------------------------------------------------------------------------ a fileira 15: respirador (3)
+comando dd decoracao4s vitrine ver 15 0
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_respirador_0_2
+# ------------------------------------------------------------------------------------------ a fileira 16: carrinho_de_curativo (3)
+comando dd decoracao4s vitrine ver 16 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_carrinho_de_curativo_0_2
+# ------------------------------------------------------------------------------------------ a fileira 17: negatoscopio (6)
+comando dd decoracao4s vitrine ver 17 0
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_negatoscopio_0_2
+comando dd decoracao4s vitrine ver 17 1
+comando tp @s ~0.20 ~-0.49 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_negatoscopio_3_5
+# ------------------------------------------------------------------------------------------ a fileira 18: aparelho_de_raio_x (4)
+comando dd decoracao4s vitrine ver 18 0
+comando tp @s ~2.70 ~-1.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_aparelho_de_raio_x_0_2
+comando dd decoracao4s vitrine ver 18 1
+comando tp @s ~2.70 ~-1.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_aparelho_de_raio_x_3_3
+# ------------------------------------------------------------------------------------------ a fileira 19: cadeira_de_coleta (3)
+comando dd decoracao4s vitrine ver 19 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_coleta_0_2
+# ------------------------------------------------------------------------------------------ a fileira 20: carro_de_anestesia (3)
+comando dd decoracao4s vitrine ver 20 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_carro_de_anestesia_0_2
+# ------------------------------------------------------------------------------------------ a fileira 21: lavabo_cirurgico (6)
+comando dd decoracao4s vitrine ver 21 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lavabo_cirurgico_0_2
+comando dd decoracao4s vitrine ver 21 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lavabo_cirurgico_3_5
+# ------------------------------------------------------------------------------------------ a fileira 22: lavadora_industrial (4)
+comando dd decoracao4s vitrine ver 22 0
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lavadora_industrial_0_2
+comando dd decoracao4s vitrine ver 22 1
+comando tp @s ~1.20 ~-0.94 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lavadora_industrial_3_3
+# ------------------------------------------------------------------------------------------ a fileira 23: camara_fria_de_gavetas (7)
+comando dd decoracao4s vitrine ver 23 0
+comando tp @s ~3.20 ~-1.84 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_camara_fria_de_gavetas_0_2
+comando dd decoracao4s vitrine ver 23 1
+comando tp @s ~3.20 ~-1.84 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_camara_fria_de_gavetas_3_5
+comando dd decoracao4s vitrine ver 23 2
+comando tp @s ~3.20 ~-1.84 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_camara_fria_de_gavetas_6_6
+# ------------------------------------------------------------------------------------------ a fileira 24: balanca_antropometrica (3)
+comando dd decoracao4s vitrine ver 24 0
+comando tp @s ~1.70 ~-1.17 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_balanca_antropometrica_0_2
+# ------------------------------------------------------------------------------------------ a fileira 25: cadeira_de_dentista (6)
+comando dd decoracao4s vitrine ver 25 0
+comando tp @s ~2.70 ~-1.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_dentista_0_2
+comando dd decoracao4s vitrine ver 25 1
+comando tp @s ~2.70 ~-1.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_dentista_3_5
+# ------------------------------------------------------------------------------------------ a fileira 26: lixeira_de_pedal (5)
+comando dd decoracao4s vitrine ver 26 0
+comando tp @s ~0.00 ~-0.40 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lixeira_de_pedal_0_2
+comando dd decoracao4s vitrine ver 26 1
+comando tp @s ~0.00 ~-0.40 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_lixeira_de_pedal_3_4
+# ------------------------------------------------------------------------------------------ a fileira 27: grade_de_cela (4)
+comando dd decoracao4s vitrine ver 27 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_grade_de_cela_0_2
+comando dd decoracao4s vitrine ver 27 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_grade_de_cela_3_3
+# ------------------------------------------------------------------------------------------ a fileira 28: porta_de_cela (4)
+comando dd decoracao4s vitrine ver 28 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_porta_de_cela_0_2
+comando dd decoracao4s vitrine ver 28 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_porta_de_cela_3_3
+# ------------------------------------------------------------------------------------------ a fileira 29: mesa_de_escritorio (5)
+comando dd decoracao4s vitrine ver 29 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mesa_de_escritorio_0_2
+comando dd decoracao4s vitrine ver 29 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_mesa_de_escritorio_3_4
+# ------------------------------------------------------------------------------------------ a fileira 30: cadeira_de_rodas (4)
+comando dd decoracao4s vitrine ver 30 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_rodas_0_2
+comando dd decoracao4s vitrine ver 30 1
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cadeira_de_rodas_3_3
+# ------------------------------------------------------------------------------------------ a fileira 31: cama_hospitalar (3)
+comando dd decoracao4s vitrine ver 31 0
+comando tp @s ~2.20 ~-1.39 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_cama_hospitalar_0_2
+# ------------------------------------------------------------------------------------------ a fileira 32: suporte_de_soro (3)
+comando dd decoracao4s vitrine ver 32 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_suporte_de_soro_0_2
+# ------------------------------------------------------------------------------------------ a fileira 33: carrinho_de_emergencia (3)
+comando dd decoracao4s vitrine ver 33 0
+comando tp @s ~0.70 ~-0.72 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4s_vitrine_carrinho_de_emergencia_0_2

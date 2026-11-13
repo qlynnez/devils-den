@@ -48,6 +48,7 @@ class Frente3DTest {
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
+		RegraDa4S.naLinhaDoTeste(false);
 	}
 	/** As digitais do main 2abd32d7 (o worktree temporário do main, a mesma conta do DigitaisDa2STest), por tipo. */
 	static final Map<Tipo, Long> DO_MAIN = Map.ofEntries(Map.entry(Tipo.MERCADO, 0x727546A7D1AC8730L), Map.entry(Tipo.FARMACIA, 0x47518A955C7A941AL),
@@ -147,6 +148,7 @@ class Frente3DTest {
 	void naRegraDeAntesAsDigitaisDoMain() {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
+		RegraDa4S.naLinhaDoTeste(true);
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
@@ -201,6 +203,9 @@ class Frente3DTest {
 	 */
 	@Test
 	void oLimiteNosComodosQueA3DNaoRefaz() {
+		// a 4S (13/11/2026) põe peças no pós-passe dos cômodos que a 3D não refaz (a cadeira de pressão da farmácia, o corrimão, o abrigo):
+		// esta prova é na regra de antes dela (a da 4S é o Frente4STest)
+		RegraDa4S.naLinhaDoTeste(true);
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int conferidos = 0;

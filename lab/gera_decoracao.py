@@ -1503,7 +1503,10 @@ import decoracao3_3i  # noqa: E402
 import decoracao3_3d  # noqa: E402
 # a onda 4 (a frente 4A, 06 e 10/11/2026): o aeroporto por dentro, a base, a indústria por dentro e a lixeira seletiva (o lab/decoracao3_4a.py), no fim
 import decoracao3_4a  # noqa: E402
-FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude, decoracao3_2a, decoracao3_3i, decoracao3_3d, decoracao3_4a)
+# a onda 4 (a frente 4S, 12/11/2026): a saúde e a emergência por dentro (o lab/decoracao3_4s.py), no fim
+import decoracao3_4s  # noqa: E402
+FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude, decoracao3_2a, decoracao3_3i, decoracao3_3d, decoracao3_4a,
+                       decoracao3_4s)
 for _familia in FAMILIAS_DA_PARTE_3:
     MOVEIS.update(_familia.moveis(sys.modules[__name__]))
     VARIANTES.update(_familia.variantes(sys.modules[__name__]))

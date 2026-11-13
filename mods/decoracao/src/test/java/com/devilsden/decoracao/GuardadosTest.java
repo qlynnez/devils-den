@@ -27,6 +27,20 @@ import net.minecraft.nbt.CompoundTag;
  * loot passam do baú para o móvel como o jogo grava (LootTable e LootTableSeed).
  */
 class GuardadosTest {
+	/**
+	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
+	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4S() {
+		RegraDa4S.naLinhaDoTeste(false);
+	}
+
 	@Test
 	void todoBauViraUmMovelGuardado() {
 		SplittableRandom r = new SplittableRandom(1016);

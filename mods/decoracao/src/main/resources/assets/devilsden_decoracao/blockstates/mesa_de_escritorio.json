@@ -22,16 +22,16 @@
       "model": "devilsden_decoracao:block/mesa_de_escritorio_v6"
     },
     "estado=inteiro,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7"
     },
     "estado=inteiro,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8"
     },
     "estado=inteiro,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9"
     },
     "estado=inteiro,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10"
     },
     "estado=inteiro,facing=north,variante=11": {
       "model": "devilsden_decoracao:block/mesa_de_escritorio"
@@ -77,19 +77,19 @@
       "y": 90
     },
     "estado=inteiro,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 90
     },
     "estado=inteiro,facing=east,variante=11": {
@@ -141,19 +141,19 @@
       "y": 180
     },
     "estado=inteiro,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 180
     },
     "estado=inteiro,facing=south,variante=11": {
@@ -205,19 +205,19 @@
       "y": 270
     },
     "estado=inteiro,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 270
     },
     "estado=inteiro,facing=west,variante=11": {
@@ -262,16 +262,16 @@
       "model": "devilsden_decoracao:block/mesa_de_escritorio_v6_gasto"
     },
     "estado=gasto,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto"
     },
     "estado=gasto,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto"
     },
     "estado=gasto,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto"
     },
     "estado=gasto,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto"
     },
     "estado=gasto,facing=north,variante=11": {
       "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
@@ -317,19 +317,19 @@
       "y": 90
     },
     "estado=gasto,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 90
     },
     "estado=gasto,facing=east,variante=11": {
@@ -381,19 +381,19 @@
       "y": 180
     },
     "estado=gasto,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 180
     },
     "estado=gasto,facing=south,variante=11": {
@@ -445,19 +445,19 @@
       "y": 270
     },
     "estado=gasto,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 270
     },
     "estado=gasto,facing=west,variante=11": {
@@ -502,16 +502,16 @@
       "model": "devilsden_decoracao:block/mesa_de_escritorio_v6_gasto"
     },
     "estado=tombado,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto"
     },
     "estado=tombado,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto"
     },
     "estado=tombado,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto"
     },
     "estado=tombado,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto"
     },
     "estado=tombado,facing=north,variante=11": {
       "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
@@ -557,19 +557,19 @@
       "y": 90
     },
     "estado=tombado,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 90
     },
     "estado=tombado,facing=east,variante=11": {
@@ -621,19 +621,19 @@
       "y": 180
     },
     "estado=tombado,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 180
     },
     "estado=tombado,facing=south,variante=11": {
@@ -685,19 +685,19 @@
       "y": 270
     },
     "estado=tombado,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 270
     },
     "estado=tombado,facing=west,variante=11": {
@@ -742,16 +742,16 @@
       "model": "devilsden_decoracao:block/mesa_de_escritorio_v6"
     },
     "estado=aberto,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7"
     },
     "estado=aberto,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8"
     },
     "estado=aberto,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9"
     },
     "estado=aberto,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10"
     },
     "estado=aberto,facing=north,variante=11": {
       "model": "devilsden_decoracao:block/mesa_de_escritorio"
@@ -797,19 +797,19 @@
       "y": 90
     },
     "estado=aberto,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 90
     },
     "estado=aberto,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 90
     },
     "estado=aberto,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 90
     },
     "estado=aberto,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 90
     },
     "estado=aberto,facing=east,variante=11": {
@@ -861,19 +861,19 @@
       "y": 180
     },
     "estado=aberto,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 180
     },
     "estado=aberto,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 180
     },
     "estado=aberto,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 180
     },
     "estado=aberto,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 180
     },
     "estado=aberto,facing=south,variante=11": {
@@ -925,19 +925,19 @@
       "y": 270
     },
     "estado=aberto,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7",
       "y": 270
     },
     "estado=aberto,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8",
       "y": 270
     },
     "estado=aberto,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9",
       "y": 270
     },
     "estado=aberto,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10",
       "y": 270
     },
     "estado=aberto,facing=west,variante=11": {
@@ -982,16 +982,16 @@
       "model": "devilsden_decoracao:block/mesa_de_escritorio_v6_gasto"
     },
     "estado=quebrado,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto"
     },
     "estado=quebrado,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto"
     },
     "estado=quebrado,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto"
     },
     "estado=quebrado,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto"
     },
     "estado=quebrado,facing=north,variante=11": {
       "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto"
@@ -1037,19 +1037,19 @@
       "y": 90
     },
     "estado=quebrado,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 90
     },
     "estado=quebrado,facing=east,variante=11": {
@@ -1101,19 +1101,19 @@
       "y": 180
     },
     "estado=quebrado,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 180
     },
     "estado=quebrado,facing=south,variante=11": {
@@ -1165,19 +1165,19 @@
       "y": 270
     },
     "estado=quebrado,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v7_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v8_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v9_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/mesa_de_escritorio_gasto",
+      "model": "devilsden_decoracao:block/mesa_de_escritorio_v10_gasto",
       "y": 270
     },
     "estado=quebrado,facing=west,variante=11": {

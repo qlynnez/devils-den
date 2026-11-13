@@ -1,6 +1,6 @@
 ---
 title: O desenho de 12 pixels engana; confira na prévia se ele lê como o objeto
-atualizado: 12/11/2026
+atualizado: 13/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não se entende no jogo" · "a textura parece outra coisa"
@@ -40,6 +40,13 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
   a face da tela, de 7 px de altura, mostrava só um arco, porque a UV que o gerador calculava saía do bloco e cortava a textura na
   metade de cima. O conserto: a moldura redonda clara, a textura inteira na tela e uma mesa própria. O leque do expositor tombado saía
   cinza pelo mesmo defeito de UV, e os cacos da torre de perfumes tombada também; refeitos nas rodadas `d3-4a_i` e `_j`.
+- **13/11/2026, a frente 4S (quatro leituras erradas):**
+  - o rolo da mangueira, com a textura emprestada do rolo vermelho, virou um tapete de pontos;
+  - as costelas de 2 em 2 linhas no filme de raio-x viraram uma escada;
+  - a mão e o joelho sem a carne em volta liam como letras;
+  - a balança com o travessão no meio da coluna virou uma cruz.
+  Refeitos com a espiral da lona, a carne em volta dos ossos e o travessão para um lado só. O joelho ainda lê como um H de longe: a revisão
+  do integrador anotou para o dono.
 
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),

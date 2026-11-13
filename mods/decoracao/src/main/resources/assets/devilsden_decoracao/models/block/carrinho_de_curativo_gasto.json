@@ -1,0 +1,14 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_curativo",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "d34_inox_dentro": "devilsden_decoracao:block/d34_inox_dentro_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto",
+    "papelao": "devilsden_decoracao:block/papelao_gasto"
+  }
+}

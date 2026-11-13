@@ -15,9 +15,9 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro), pronta no ramo desde 13/11/2026 e juntando o main para mobiliar o posto, e a 2ª parte da 4C, em andamento desde a retomada do dono (10/11/2026; de novo em 12/11/2026, depois que o PC desligou; [[retomada-de-10-11]]); depois a 4D e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro) feita e integrada (`01248b90`, 13/11/2026; as pranchas em `decoracao3-4s/`); a 2ª parte da 4C em andamento desde a retomada do dono (10/11/2026; de novo em 12/11/2026, depois que o PC desligou; [[retomada-de-10-11]]); depois a 4D e a autoauditoria. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
-registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C, as 20 da 4A e as 29 da 4R (261 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
+registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C, as 20 da 4A, as 29 da 4R e as 30 da 4S (291 ao todo; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
 - **A integração da onda 1** (o ramo `d3/integracao-onda1`, que sai da reserva; o merge no `main` é do integrador, depois que a sessão de
   vídeo commitar os arquivos dela): os merges na ordem da lista §7.1, compilando depois de cada um: a 1M (a mineradora e o minério de ferro
@@ -469,6 +469,44 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   no muro ou na casa térrea da cruz (a metrópole com a queda fica sem posto), o consultório do posto é o da 2S, a cabine tombada fica de
   fora, o parque segue sem quadra. Para o dono ver nas pranchas: o posto de saúde com o letreiro e a cruz, a porta giratória, a garagem e
   a desabada, a vala e o lixão.
+- **A onda 4, a frente 4S (12 e 13/11/2026, feita no ramo `worktree-agent-a0e230bbeed24baa4`, do main `a5e4e3a6`: os WIP 1 a 6, de
+  `4f9213b3` a `7269f003`; as junções do main `d653734d` (o `f49e4e07`), `86a3ce6e` (a 4R, o `2478ac8c`) e `ef783322` (o `bb66af6f`); o
+  merge e as pranchas são do integrador):** a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro. As
+  30 linhas da §3.1, da §3.2 e da §3.4 (27 blocos novos e as variantes novas da grade e da porta da cela, da mesa com a máquina de
+  escrever, da cadeira de rodas dobrada, do leito de UTI, do soro com as bombas e do carrinho com o desfibrilador), medidas na amostra de
+  1.290 prédios: o armário de provas (a SALA_DE_PROVAS em 65% das delegacias de 2 andares, o armário em 87% delas), o espelho falso (59%
+  dos interrogatórios), o canto da identificação (35% das delegacias), a máquina de costura (a OFICINA_DE_COSTURA em 45% das oficinas), a
+  grade e a porta da cela arrombadas trocadas no lugar, a máquina de escrever (o CARTORIO em 60%), a bandeja da cela (29%), o suporte de
+  EPR (24% das garagens do quartel), o abrigo de mangueira (de 12 a 32% dos públicos e do comércio, 47% das estações do metrô, 39% dos
+  galpões da indústria), a mangueira estendida (37% das garagens) e as 20 linhas da saúde (o aparelho de raio-x em 75% das salas, a
+  lavadora em 71% das lavanderias, a câmara fria em 62% dos necrotérios, o leito de UTI em 78% das UTIs, o corrimão em 60% dos
+  corredores). Os cortes da 2S e da 2A viraram cômodos: o RAIO_X, a LAVANDERIA_HOSPITALAR e o NECROTERIO no hospital, a SALA_DE_PROVAS e
+  o CARTORIO na delegacia de 2 andares, a OFICINA_DE_COSTURA e a LAVANDERIA_DO_PRESIDIO no presídio. Depois que a 4R entrou, o POSTO DE
+  SAÚDE POR DENTRO (o `Saude4S.posto`): as salas que a 4R desenha vazias, refeitas com o sorteio da 4S (a espera com a recepção de hoje,
+  o porta-prontuários e a TV; a sala de vacina com a geladeira; a de curativo com o carrinho, a maca e o soro; a odontologia com a
+  cadeira de dentista e as 6 variantes dela; a farmácia básica com as prateleiras; a lixeira de pedal em todas; em 160 postos, a peça que
+  define está em 62 a 75% das salas, e 1.406 móveis de antes ficam no lugar), e o consultório com a receita da 2S (a decisão da 4S,
+  aceita pelo integrador). A chave é a `RegraDa4S`: na regra de antes, as digitais do main saem exatas (os 20 tipos, o terminal
+  `0xAA68689FFE563B60L`, o presídio `0xA2167B67C016EB61L`); com ela, mudam só os lugares dela, com a prova do limite (33.279 móveis de
+  antes no lugar e 142 trocados no lugar). As provas das frentes de antes ganharam a regra de antes da 4S junto com o embrulho da 4R (a
+  regra de antes desliga as duas), e as provas de digitais da 4S rodam também na regra de antes da 4R. Nada flutuando: o `Presos4STest`
+  prova 393 modelos. A passada de juiz refez a mangueira meio enrolada (o rolo vermelho de outra textura virou a espiral da lona), as
+  radiografias (as costelas que liam como escada, a mão e o joelho como letras: agora com a carne em volta), a balança que fazia uma
+  cruz, as fotos de cima que saíam como o chão visto do teto (agora de 3/4), o leito de UTI em 84% (agora a UTI sorteia antes: 78%) e o
+  abrigo em quase toda estação (agora por estação: 47%). O build final do ramo (`ef783322`, com o main `bb66af6f`, das 05:59 às 07:07 de
+  13/11/2026; ele sobreviveu à queda da sessão das ~06:00): 1.195 casos em 210 classes, nenhuma falha (o `oCusto` passou sob a carga); o
+  executor do dev em 2.560 MB. O merge `01248b90` não pediu outro build. As rodadas: `d3-4s` (a vitrine) e `_b` a `_g`, com 148 fotos e,
+  depois do posto, 18 novas: as salas do posto, a cadeira de dentista no mundo, o abrigo com o acionador inteiro e a lavanderia do
+  presídio de perto, as duas que a revisão do integrador tinha pedido de novo. As pranchas: `docs/design/fotos/decoracao3-4s/` (20
+  pranchas, 164 fotos; a foto repetida da cadeira com o refletor saiu). Nenhuma lição nova (seguem 68) e casos em quatro
+  ([[../../../aprendizados/a-foto-de-dentro-pede-a-visao-noturna]], [[../../../aprendizados/o-lugar-da-ficha-e-o-denominador]],
+  [[../../../aprendizados/o-icone-pequeno-engana]] e [[../../../aprendizados/a-busca-larga-ve-so-o-meio]]). Ficaram de fora a curva e o T
+  da faixa-guia (a curva entra na porta, que a 2S deixa sem faixa de propósito), a mangueira "na rua" (a decoração não decora a rua) e a
+  geladeira de vacinas como o guardado da farmácia (mudaria o loot); sem foto no mundo, só na vitrine: o saco aberto com o esqueleto, o
+  conjunto de EPR caído e a prancha solta. Os pontos fracos: a bandeja de pé lê como uma placa cinza, a foto dos lavabos emendados mostra
+  uma pia só, o filme do joelho ainda lê como um H de longe e, na espera do posto, o entulho esconde as cadeiras. Para o dono (todas
+  "seguir como está"): a chance de 78% do que define o cômodo (com poucas salas na amostra, de 57 a 92%), a faixa-guia na porta, a
+  mangueira na rua, a geladeira de vacinas como loot e o abrigo em 47% das estações.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:
