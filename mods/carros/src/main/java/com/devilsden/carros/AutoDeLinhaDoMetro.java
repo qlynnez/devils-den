@@ -434,11 +434,16 @@ public final class AutoDeLinhaDoMetro {
 	static List<double[]> caixasDoTerceiro(int[] t) {
 		List<double[]> l = new ArrayList<>();
 		int giro = t[6] & 3;
+		// a autoauditoria final (13/11/2026, o item B.5): o desenho sobe o nível da peça (t[9], o BlocosDa4R.NIVEL_16), com o lastro embaixo
+		int nivel = t.length > 9 ? t[9] : 0;
+		if (nivel > 0) {
+			l.add(new double[] {t[0], t[1], t[2], t[0] + 1, t[1] + nivel / 16.0, t[2] + 1});
+		}
 		for (double[] k : pecasDoTerceiro(t[3])) {
 			double[] a = noBloco(k[0], k[2], giro);
 			double[] b = noBloco(k[3], k[5], giro);
-			l.add(new double[] {t[0] + Math.min(a[0], b[0]) / 16, t[1] + k[1] / 16, t[2] + Math.min(a[1], b[1]) / 16, t[0] + Math.max(a[0], b[0]) / 16,
-				t[1] + k[4] / 16, t[2] + Math.max(a[1], b[1]) / 16});
+			l.add(new double[] {t[0] + Math.min(a[0], b[0]) / 16, t[1] + (k[1] + nivel) / 16, t[2] + Math.min(a[1], b[1]) / 16, t[0] + Math.max(a[0], b[0]) / 16,
+				t[1] + (k[4] + nivel) / 16, t[2] + Math.max(a[1], b[1]) / 16});
 		}
 		return l;
 	}

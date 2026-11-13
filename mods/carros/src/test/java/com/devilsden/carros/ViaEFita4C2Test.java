@@ -401,7 +401,8 @@ class ViaEFita4C2Test {
 								ladoMin = Math.min(ladoMin, d0);
 								ladoMax = Math.max(ladoMax, d1);
 							}
-							double topo = p[1] + (p[3] == 0 ? 7 : p[3] == 3 ? 3 : 5) / 16.0;
+							// desde a autoauditoria final (13/11/2026, o item B.5): o desenho sobe o nível da peça (p[9])
+							double topo = p[1] + (p[3] == 0 ? 7 : p[3] == 3 ? 3 : 5) / 16.0 + p[9] / 16.0;
 							long acima = Math.round((topo - trilho) * 16);
 							n.merge("topo acima do boleto " + acima + " px", 1, Integer::sum);
 						}

@@ -82,7 +82,10 @@ public final class Metro4R {
 	/**
 	 * Os lugares do terceiro trilho do plano do chunk, pela conta (os testes e o mundo): a coluna de fora de cada trilho (no mesmo chunk), em
 	 * cima do lastro da beira (a camada inclinada dela fica no lugar do terceiro trilho; em cima do lastro cheio, o bloco de cima), a até 2 abaixo
-	 * do trilho: {x, y, z, forma, s, linha, rumo para fora, lado, sinal}.
+	 * do trilho: {x, y, z, forma, s, linha, rumo para fora, lado, sinal, nivel}. O NÍVEL (a autoauditoria final da decoração parte 3,
+	 * 13/11/2026, o item B.5): o desenho sobe até o trilho da via ao lado (o lastro dela fica de 2 a 17 px no bloco, pelo greide; o
+	 * desenho de antes só batia com o nível 2, e na maioria das linhas, no nível 16, o terceiro trilho ficava afundado 12 a 14 px na beira):
+	 * o nível do lastro da via no meio do bloco (o da altura mais a meia rampa) menos 2, de 0 a 15.
 	 */
 	public static List<int[]> terceirosDoPlano(PlantaDoMetro m, Plano plano) {
 		List<int[]> l = new java.util.ArrayList<>();
@@ -119,11 +122,18 @@ public final class Metro4R {
 				boolean livre = (noTrilho == PlanoDoMetro.Material.AR || noTrilho == PlanoDoMetro.Material.LASTRO_INCLINADO)
 						&& (embaixo == PlanoDoMetro.Material.LASTRO || embaixo == PlanoDoMetro.Material.LASTRO_INCLINADO);
 				if (livre) {
-					l.add(new int[] {x, yt, z, forma(m, li, s), s, li.numero(), paraFora(li, sinal), lado + sinal, sinal});
+					l.add(new int[] {x, yt, z, forma(m, li, s), s, li.numero(), paraFora(li, sinal), lado + sinal, sinal, nivel(f.v())});
 				}
 			}
 		}
 		return l;
+	}
+
+	/** O nível do terceiro trilho (px; o BlocosDa4R.NIVEL_16) pela variante do TRILHO da via ao lado: o lastro no meio do bloco, menos 2. */
+	static int nivel(int variante) {
+		int altura = PlanoDoMetro.alturaDoTrilho(variante);
+		double meio = GeometriaDoTrilho.nivelDaAltura(false, altura) + GeometriaDoTrilho.rampaDaAltura(false, altura) / 2.0;
+		return Math.max(0, Math.min(15, (int) Math.round(meio) - 2));
 	}
 
 	/** O material que fica em y na coluna do plano (a última faixa que passa por ele), ou null. */
@@ -155,7 +165,7 @@ public final class Metro4R {
 				continue;
 			}
 			level.setBlock(pos.set(x, y, z), BlocosDa4R.TERCEIRO_TRILHO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Rua3R.frente(t[6]))
-					.setValue(BlocosDa4R.FORMA_5, t[3]), 2);
+					.setValue(BlocosDa4R.FORMA_5, t[3]).setValue(BlocosDa4R.NIVEL_16, t[9]), 2);
 			fez = true;
 			Linha l = null;
 			for (Linha li : m.linhas()) {

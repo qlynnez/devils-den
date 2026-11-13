@@ -107,23 +107,34 @@ def miudos(e):
 # ================================================================================================= o terceiro trilho
 def terceiro(e):
     forma = e["forma"]
+    # a autoauditoria final (13/11/2026, o item B.5): o NIVEL (0 a 15 px) sobe o desenho ate o trilho da via ao lado (o lastro da via fica
+    # de 2 a 17 px no bloco dele, pelo greide; o desenho de antes, o nivel 0, so batia com o nivel 2, e no nivel 16 da maioria das linhas o
+    # terceiro trilho ficava afundado 12 a 14 px na beira); o lastro enche a coluna ate o pe dos isoladores
+    nivel = e.get("nivel", 0)
     t = {"r": "trilho_de_energia", "i": "isolador", "t": "tabua_de_protecao", "g": "ferro_escuro"}
     # ao longo de x, colado na beira do sul do bloco (o trilho da linha fica no sul: a facing aponta para longe dele)
     isoladores = [B((x, 0, 11), (x + 2, 3, 14), "i") for x in (1, 7, 13)]
     if forma == 3:
         # arrancado: so os isoladores nus (levaram o aco)
-        return "terceiro_trilho_3", t, isoladores, "isolador"
-    trilho = [B((0, 3, 11.5), (16, 5, 13.5), "r")]
-    if forma == 4:
-        rodar(trilho, "y", 22.5, (8, 4, 12.5))
-    els = isoladores + trilho
-    if forma == 0:
-        # a tabua de protecao por cima do trilho, nos suportes
-        els += [B((0, 6, 10), (16, 7, 15), "t"), B((3, 5, 14), (4, 6, 15), "g"), B((12, 5, 14), (13, 6, 15), "g")]
-    elif forma == 2:
-        # a tabua caida no lastro, do lado do trilho
-        els.append(B((1, 0, 3), (15, 1, 8), "t", rot=R("y", 22.5, (8, 0, 5.5))))
-    return "terceiro_trilho_%d" % forma, t, els, "trilho_de_energia"
+        els, nome, particula = isoladores, "terceiro_trilho_3", "isolador"
+    else:
+        trilho = [B((0, 3, 11.5), (16, 5, 13.5), "r")]
+        if forma == 4:
+            rodar(trilho, "y", 22.5, (8, 4, 12.5))
+        els = isoladores + trilho
+        if forma == 0:
+            # a tabua de protecao por cima do trilho, nos suportes
+            els += [B((0, 6, 10), (16, 7, 15), "t"), B((3, 5, 14), (4, 6, 15), "g"), B((12, 5, 14), (13, 6, 15), "g")]
+        elif forma == 2:
+            # a tabua caida no lastro, do lado do trilho
+            els.append(B((1, 0, 3), (15, 1, 8), "t", rot=R("y", 22.5, (8, 0, 5.5))))
+        nome, particula = "terceiro_trilho_%d" % forma, "trilho_de_energia"
+    if nivel:
+        els = mover(els, 0, nivel, 0)
+        t = dict(t, l="devilsden_ruinas:block/lastro")
+        els = [B((0, 0, 0), (16, nivel, 16), "l", lados="nsewu")] + els
+        nome = "%s_n%d" % (nome, nivel)
+    return nome, t, els, particula
 
 
 # ================================================================================================= a cabeca do sinal (um desenho so)
@@ -212,7 +223,7 @@ def mastro(e):
 
 def modelos():
     bloco("miudos_do_patio", {"forma": range(6), "espelho": (False, True)}, miudos)
-    bloco("terceiro_trilho", {"forma": range(5)}, terceiro)
+    bloco("terceiro_trilho", {"forma": range(5), "nivel": range(16)}, terceiro)
     bloco("sinal_do_tunel", {"forma": range(4), "tres": (False, True)}, sinal_do_tunel)
     bloco("cabeca_do_sinal", {"forma": range(6)}, cabeca)
     bloco("mastro_do_sinal", {"forma": range(5)}, mastro)

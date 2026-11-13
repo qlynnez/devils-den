@@ -41,6 +41,8 @@ public final class BlocosDa4R {
 	public static final IntegerProperty FORMA_3 = IntegerProperty.create("forma", 0, 2);
 	public static final IntegerProperty FORMA_4 = IntegerProperty.create("forma", 0, 3);
 	public static final IntegerProperty FORMA_5 = IntegerProperty.create("forma", 0, 4);
+	/** O nível do terceiro trilho (px acima do pé do bloco: o do trilho da via ao lado menos 2; a autoauditoria final, 13/11/2026, o item B.5). */
+	public static final IntegerProperty NIVEL_16 = IntegerProperty.create("nivel", 0, 15);
 	public static final IntegerProperty FORMA_6 = IntegerProperty.create("forma", 0, 5);
 	public static final IntegerProperty FORMA_8 = IntegerProperty.create("forma", 0, 7);
 	public static final IntegerProperty FORMA_9 = IntegerProperty.create("forma", 0, 8);
@@ -270,7 +272,7 @@ public final class BlocosDa4R {
 	public static final Block MIUDOS_DO_PATIO = registrar("miudos_do_patio", PecaDaRua3.de(pano(MapColor.COLOR_ORANGE).noCollission(),
 			e -> CHAO_FINO, FORMA_6, ESPELHO));
 	public static final Block TERCEIRO_TRILHO = registrar("terceiro_trilho", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F)
-			.noCollission(), e -> Block.box(0, 0, 0, 16, 5, 16), FORMA_5));
+			.noCollission(), e -> Block.box(0, 0, 0, 16, Math.min(16, 5 + e.getValue(NIVEL_16)), 16), FORMA_5, NIVEL_16));
 	public static final Block SINAL_DO_TUNEL = registrar("sinal_do_tunel", PecaDaRua3.de(metal(MapColor.COLOR_BLACK).strength(2.0F, 6.0F),
 			e -> e.getValue(FORMA_4) == SINAL_CAIDO ? Block.box(3, 0, 3, 13, 4, 13) : Block.box(5, 2, 10, 11, 14, 16), FORMA_4, TRES));
 	public static final Block CABECA_DO_SINAL = registrar("cabeca_do_sinal", PecaDaRua3.de(metal(MapColor.COLOR_BLACK).strength(2.0F, 6.0F),

@@ -480,6 +480,17 @@ parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou
 arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
 3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
 
+**O nível do terceiro trilho (a autoauditoria final da decoração parte 3, 13/11/2026, o item B.5).** O desenho do terceiro trilho era um só
+(os isoladores de 0 a 3 px, o trilho de 3 a 5, a tábua de 6 a 7) e batia com o lastro da via no nível 2; o lastro da via fica de 2 a 17 px no
+bloco do TRILHO, pelo greide (o `GeometriaDoTrilho.nivelDaAltura`), e está no nível 16 em 1.012 das 1.651 peças da amostra (os mundos 11 e 22,
+6 metrôs por mundo, os chunks do meio das linhas): o terceiro trilho ficava afundado na beira, de 12 a 14 px abaixo do trilho da via (o pedido
+da autoauditoria dizia "2 px acima em 49 peças"; a medida achou 11 peças 2 px acima e quase todo o resto abaixo). Agora o bloco tem o NÍVEL
+(`BlocosDa4R.NIVEL_16`, de 0 a 15 px: o lastro da via no meio do bloco, o da altura mais a meia rampa, menos 2; o `Metro4R.nivel`), o desenho
+sobe esse tanto e o lastro (a textura do LASTRO) enche a coluna até o pé dos isoladores (o `lab/r4_transporte.py`: 80 modelos, 320 estados). O
+lugar, a forma e o rumo de cada peça não mudam. Medido depois (o `AutoauditoriaCarrosTest` do Carros e o `ViaEFita4C2Test`): o trilho no topo
+do da via, a tábua 2 px acima, o arrancado 2 px abaixo, em 1.560 das 1.651; 82 a 1 px e 9 a 2 px (o terceiro trilho é reto, e a via sobe até
+2 px dentro do bloco). O `AutoDeLinhaDoMetro.caixasDoTerceiro` (o Carros) lê o nível.
+
 O Carros lê o contrato (a 2ª parte da 4C, 13/11/2026; [[09-os-carros]], "A decoração parte 3, a frente 4C, a 2ª parte"): o
 `AUTO_DE_LINHA_DO_METRO` (o `AutoDeLinhaDoMetro`) parado na marca, com as rodas de trem no topo dos trilhos, longe do terceiro trilho e dos
 vagões, e os cones (os da via no modelo, os da passarela em bloco); medido nas 19 marcas dos 90 metrôs dos mundos 11 e 22. E o PATINETE no
