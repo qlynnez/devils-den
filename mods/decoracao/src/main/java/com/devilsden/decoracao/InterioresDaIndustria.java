@@ -189,8 +189,10 @@ public final class InterioresDaIndustria {
 		}
 		// a 4A (06/11/2026): o vestiário e o laboratório refeitos (os outros cômodos não andam) e o contexto do pós-passe; na regra de antes, null
 		Industria4A.Contexto ctx = Industria4A.contexto(o, de, semente, comodos, ambientes);
-		return Industria3I.posPasse(de, semente, estado, v, comodos, ambientes, Industria4A.refazer(ctx, ambientes, comodos, antes, semente, estado), turno,
-				ctx);
+		List<Interiores.Movel> depois = Industria3I.posPasse(de, semente, estado, v, comodos, ambientes,
+				Industria4A.refazer(ctx, ambientes, comodos, antes, semente, estado), turno, ctx);
+		// a onda 4 (a frente 4D, 13/11/2026): o carrinho do bandejão no refeitório da entrada, no fim da lista (a entrada não tem turno)
+		return de == DeQue.ENTRADA ? Interiores4D.naIndustria(semente, estado, v, comodos, ctx != null ? ctx.ambientes() : ambientes, depois) : depois;
 	}
 
 	/** Os DE PAREDE da 3I numa obra (o relógio de ponto, as placas de segurança), no quadro local; na regra de antes, nenhum. */

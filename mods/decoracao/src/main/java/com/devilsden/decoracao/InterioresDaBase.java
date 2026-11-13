@@ -301,6 +301,17 @@ public final class InterioresDaBase {
 					}
 					Base4A.noComodo(new Interiores.Arranjo(arr, Base4A.sorteio(semente, indice, c)), vol, a, comParede);
 				}
+				// a onda 4 (a frente 4D, 13/11/2026): o carrinho do bandejão no refeitório, com o sorteio da 4D (os de antes não andam)
+				if (RegraDa4D.ativa() && a == Ambiente.REFEITORIO) {
+					java.util.Set<Integer> comParede = new HashSet<>();
+					for (Interiores.Movel m : deParede) {
+						comParede.add(m.z() * c.largura + m.x());
+					}
+					for (int[] e : deles) {
+						comParede.add(e[1] * c.largura + e[0]);
+					}
+					Interiores4D.naBase(arr, vol, a, comParede, semente, indice);
+				}
 				int antes = moveis.size();
 				double su = 0;
 				double sv = 0;

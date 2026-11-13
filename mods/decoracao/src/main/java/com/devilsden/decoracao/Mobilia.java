@@ -252,7 +252,9 @@ public enum Mobilia {
 	 * (Interiores.Sala.naParedeAlta; no mundo, o Mobiliar.porNaParedeAlta). Sem colisão. O TOMBADO é o caído no chão, como o do teto.
 	 */
 	public boolean naParedeNaVariante(int variante) {
-		return this == PAINEL_DE_PALHETAS && variante <= 4 || this == PLACA_DE_PICTOGRAMA && variante >= 14;
+		// a 4D (13/11/2026): a coifa em cima do fogão industrial, no bloco debaixo do teto, presa na parede atrás do fogão (o duto encosta no
+		// teto: o telhado do restaurante não é firme para pendurar, a parede é)
+		return this == PAINEL_DE_PALHETAS && variante <= 4 || this == PLACA_DE_PICTOGRAMA && variante >= 14 || this == COIFA;
 	}
 
 	/**
