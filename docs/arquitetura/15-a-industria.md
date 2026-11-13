@@ -1,6 +1,6 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 10/11/2026
+atualizado: 12/11/2026
 cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido)
 ---
 
@@ -230,14 +230,15 @@ posto de solda, a esteira de roletes, o relógio de ponto, a porta-pallet desaba
 O `industria/Industria4R` (o Desenhos.planta o chama depois da 3O, sem o suporte depois: a plataforma erguida sobe em degraus; o sorteio
 próprio, o SAL e os canais 2670 a 2689; nada na regra de antes). O TOMBADOR DE CAMINHÃO (◆) em 45% dos lotes de silos de GRÃOS (o de cimento
 nunca): ao lado da moega (a conta do Desenhos.silos dá o lugar dela; os lugares em volta, do mais perto para o mais longe, nos dois
-sentidos), a plataforma de chapa xadrez de 4 × 16, o fosso de 2 na ponta do pivô (a grelha ou, na erguida e na torta, o fosso aberto em
+sentidos), A CÉU ABERTO (a coluna inteira vazia até o alto da obra: desde 11/11/2026, quando a foto achou a deitada dentro do galpão do
+lote, entre as estantes da 3I), a plataforma de chapa xadrez de 4 × 16, o fosso de 2 na ponta do pivô (a grelha ou, na erguida e na torta, o fosso aberto em
 30%) e a mureta listrada do lado; DEITADO (55%: a placa no nível do chão), ERGUIDO (35%: a 22,5 graus para sempre, os dois cilindros
 esticados; sem o alto livre, a deitada) ou TORTO (10%: a placa torcida, um cilindro). O CONTRATO `Industria4R.tombador(lote)` (o marco
 "tombador_*" no pivô: o canto, o sentido, o estado, os graus; a 4C põe o caminhão em cima da erguida). O BARRILETE DE VÁLVULAS ao pé de 50%
 dos tanques da química (achados pela escada de mão e a parede de chapa): de 3 a 5 válvulas no cano ao longo de v, as pontas em tubo ou a de
 canto; fechada, aberta, sem o volante (o volante caído no chão do lado), a crosta branca; a cor pelo lote. Os FARDOS de 25% dos armazéns,
-junto do portão (longe da empilhadeira). Medido (o Industria4RTest, 10/11/2026): o tombador em 71 dos 178 lotes de grãos (40%: deitado 45,
-erguido 22, torto 4; o fosso com a grelha 16, aberto 10; sem lugar 7), 263 barriletes na química, os fardos em 23 armazéns; e o limite: com
+junto do portão (longe da empilhadeira). Medido (o Industria4RTest, 12/11/2026, a céu aberto): o tombador em 64 dos 178 lotes de grãos (36%:
+deitado 38, erguido 22, torto 4; o fosso com a grelha 16, aberto 10; sem lugar 14: as 7 deitadas de dentro do galpão ficaram sem lugar), 263 barriletes na química, os fardos em 23 armazéns; e o limite: com
 a 4R, só mudam o retângulo do tombador e as células dos materiais da 4R (e o tubo das pontas do barrilete); os veículos do lote, iguais.
 
 ## O que ficou fraco (para a revisão do dono)
