@@ -1,0 +1,100 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "devilsden_ruinas:block/r4_cabine",
+  "f": "devilsden_ruinas:block/r4_faixa_da_farda",
+  "p": "devilsden_ruinas:block/r4_porta_da_cabine",
+  "v": "devilsden_ruinas:block/r4_vidro_trincado",
+  "g": "devilsden_ruinas:block/r4_ferro_escuro",
+  "e": "devilsden_ruinas:block/r4_estrela_da_cabine",
+  "t": "devilsden_ruinas:block/r4_teto_da_cabine",
+  "particle": "devilsden_ruinas:block/r4_cabine"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    },
+    "down": {
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    1.0,
+    -0.6
+   ],
+   "to": [
+    15.0,
+    15.0,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#e"
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      15.4,
+      1.0,
+      16.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      0.0,
+      1.0,
+      0.6,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      1.0,
+      0.0,
+      15.0,
+      0.6
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      1.0,
+      15.4,
+      15.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

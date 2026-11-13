@@ -1,0 +1,22 @@
+# A FRENTE 4R, a 4ª parte da rodada (11/11/2026): o tombador depois do conserto (só a céu aberto; a d3-4r_c o achou dentro do galpão
+# do lote dos silos). O mundo NOVO teste_d3_4r_d (a mesma semente). A busca das indústrias a até 32.000 leva minutos: a 1ª é a demorada.
+mundo teste_d3_4r_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir tombador_deitado 0 cima 14 14
+sincronizar 12000
+esperar 500
+foto d4r_tombador_deitado
+comando dd decoracao4r ir tombador_erguido 0 diagonal 10 6
+sincronizar 12000
+esperar 500
+foto d4r_tombador_erguido
+comando dd decoracao4r ir tombador_torto 0 diagonal 10 6
+sincronizar 12000
+esperar 500
+foto d4r_tombador_torto

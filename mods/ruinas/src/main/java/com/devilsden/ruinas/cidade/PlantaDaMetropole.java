@@ -75,6 +75,8 @@ public final class PlantaDaMetropole implements Planta {
 	private final Povoado metropole;
 	private final List<Trecho> ruas = new ArrayList<>();
 	private final List<Predio> predios = new ArrayList<>();
+	/** Os LOTES VAZIOS (a 4R, 06/11/2026: o terreno baldio): o lote que coube e ficou sem prédio, na ordem dos lotes; só a anotação. */
+	private final List<PostosDeSaude.LoteVazio> vazios = new ArrayList<>();
 	private final List<Explosao> explosoes = new ArrayList<>();
 	/** O lado do quarteirão e quantas linhas de rua há de cada lado da linha do centro. */
 	private int q;
@@ -130,6 +132,24 @@ public final class PlantaDaMetropole implements Planta {
 	@Override
 	public List<Explosao> explosoes() {
 		return Collections.unmodifiableList(this.explosoes);
+	}
+
+	/**
+	 * Os LOTES VAZIOS da metrópole (o CONTRATO da 4R, 06/11/2026: o terreno baldio, para a obra parada e para a decoração): o lote que coube
+	 * e ficou sem prédio, menos o que o posto de saúde tomou.
+	 */
+	public List<PostosDeSaude.LoteVazio> lotesVazios() {
+		List<PostosDeSaude.LoteVazio> l = new ArrayList<>();
+		for (PostosDeSaude.LoteVazio q : this.vazios) {
+			boolean livre = true;
+			for (Predio p : this.predios) {
+				livre &= !p.encosta(q.x0(), q.z0(), q.x1(), q.z1(), 0);
+			}
+			if (livre) {
+				l.add(q);
+			}
+		}
+		return l;
 	}
 
 	/**
@@ -308,6 +328,11 @@ public final class PlantaDaMetropole implements Planta {
 		// depois da queda (o plano dela não muda) e longe dela (o lote que ela toca fica como estava). Sem o comércio, nada aqui muda
 		if (comComercio) {
 			ComercioDaCidade.naMetropole(planta.predios, metro, povoados, planta.queda());
+		}
+		// 8. os postos de saúde (a 4R, 06/11/2026): de 2 a 4 nos lotes vazios longe do centro, no fim da lista dos prédios (os de antes ficam);
+		// na metrópole com a queda de avião, nenhum (o plano dela leu os lotes de antes); sem a 4R, os lotes ficam vazios
+		if (planta.queda() == null) {
+			planta.predios.addAll(PostosDeSaude.naMetropole(metro, planta.lotesVazios()));
 		}
 		return planta;
 	}
@@ -767,6 +792,10 @@ public final class PlantaDaMetropole implements Planta {
 							rua.via() == Via.AVENIDA);
 					if (p != null) {
 						this.predios.add(p);
+					} else {
+						// o lote vazio (a 4R: só a anotação)
+						this.vazios.add(new PostosDeSaude.LoteVazio(r[0], r[1], r[2], r[3], (int) Math.floor(h) + 1, fachada, rua.semente() ^ chave,
+								rua.via() == Via.AVENIDA, Math.hypot(centro[0] - this.metropole.x(), centro[1] - this.metropole.z()) / this.metropole.raio()));
 					}
 				}
 				t += frente + 1 + (int) (povoados.dado(rua.semente(), chave, 713) * 2);

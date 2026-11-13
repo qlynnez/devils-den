@@ -448,6 +448,18 @@ contava e o mundo a recusava (a rodada `d3-4a_e`: a de inox mais perto da metró
 `Frente4ATest`, 20 metrôs; 10/11/2026), só as que assentam: 221 no chão (186 no mezanino, 35 na plataforma) e 26 na parede
 (antes da prova, a conta dava 81 na plataforma e 72 na parede).
 
+## A via do metrô (a decoração parte 3, a frente 4R, 10/11/2026)
+O `estrada/Metro4R`, chamado pelo `ObrasDoMetro.construir` com o MESMO plano do chunk (nada se conta duas vezes; o plano do metrô não muda:
+as digitais dele ficam). O TERCEIRO TRILHO na coluna de fora de cada trilho (o lado longe do meio da linha), na altura do trilho, em cima
+do lastro da beira (a faixa que vale em cada y é a última do plano que passa por ele: a casca vem antes do ar e do lastro), no lugar do ar ou
+da camada inclinada: o estado por trecho de 16 (inteiro com a tábua 50%, sem a tábua 20%, a tábua caída no lastro 12%, torto 5%, arrancado
+13%) e ARRANCADO nos trechos arrancados do metrô. A frente aponta para longe do trilho (o desenho cola na beira do sul). O SINAL DO TÚNEL
+na parede de fora, na altura dos olhos (y + 2), na saída de cada estação (a 3 da caixa) e a cada 160 da linha: inteiro 55%, com uma lente
+quebrada, torto pendurado, caído no chão ao pé da parede; de 3 lentes em 60%. O CONTRATO `Metro4R.autoDeLinha(metro)` (a 4C: o AUTO_DE_LINHA
+parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou mais das estações e das pontas, fora dos desabamentos e dos
+arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
+3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
+
 ## Medido
 
 ### A 2R no metrô (o MetroDa2RTest, 30/10/2026, na conta; as fotos no doc 05)

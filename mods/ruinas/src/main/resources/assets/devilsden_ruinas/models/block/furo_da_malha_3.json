@@ -1,0 +1,116 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "devilsden_ruinas:block/r4_furo_com_po",
+  "t": "devilsden_ruinas:block/r4_tampinha",
+  "h": "devilsden_ruinas:block/r4_haste",
+  "particle": "devilsden_ruinas:block/r4_furo_com_po"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    16.0,
+    1.0,
+    6.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#h"
+    },
+    "south": {
+     "texture": "#h"
+    },
+    "east": {
+     "texture": "#h"
+    },
+    "west": {
+     "texture": "#h"
+    },
+    "up": {
+     "texture": "#h"
+    },
+    "down": {
+     "texture": "#h"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    0.0,
+    9.0
+   ],
+   "to": [
+    15.0,
+    1.0,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#h"
+    },
+    "south": {
+     "texture": "#h"
+    },
+    "east": {
+     "texture": "#h"
+    },
+    "west": {
+     "texture": "#h"
+    },
+    "up": {
+     "texture": "#h"
+    },
+    "down": {
+     "texture": "#h"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     0.0,
+     9.5
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.0,
+    12.0
+   ],
+   "to": [
+    14.0,
+    1.0,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#h"
+    },
+    "south": {
+     "texture": "#h"
+    },
+    "east": {
+     "texture": "#h"
+    },
+    "west": {
+     "texture": "#h"
+    },
+    "up": {
+     "texture": "#h"
+    },
+    "down": {
+     "texture": "#h"
+    }
+   }
+  }
+ ]
+}

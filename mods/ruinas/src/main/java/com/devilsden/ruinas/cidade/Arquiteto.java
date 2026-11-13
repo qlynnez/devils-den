@@ -124,6 +124,10 @@ public final class Arquiteto {
 		// dele) e o lambe-lambe nas faces cegas (os colados). O desenho cru e o sorteio do estrago ficam os de antes: só as células da 3R mudam
 		// (no prédio que a queda de avião pegou, nada da 3R: o núcleo e o corte ficam os da queda)
 		v = queda != null ? v : Obras3R.depoisDoEstrago(v, p);
+		// a 4R (06/11/2026): a garagem da casa, a porta giratória, a gaiola, a teresa, a torre de treino, o heliponto, a tabela, a cabine e a
+		// pista de skate, com o sal próprio, depois de todo o estrago e das obras da 3R e antes da varanda larga da 3D (a rampa da garagem não a
+		// recebe); só as células da 4R mudam; no prédio da queda, nada
+		v = queda != null ? v : Obras4R.depoisDoEstrago(v, p);
 		// a 3D (05/11/2026): a varanda larga da casa, o único gancho da frente 3D nas Ruínas (o sal próprio, depois de tudo: só as células
 		// dela mudam; na regra de antes da 3D e no prédio da queda, nada)
 		v = queda != null ? v : Varandas3D.depoisDoEstrago(v, p);
@@ -177,6 +181,8 @@ public final class Arquiteto {
 			case PRESIDIO -> PrediosDoPresidio.desenhar(w, d, p.andares(), p.estado(), p.semente(), r);
 			case BANCO, OFICINA, FEIRA -> PrediosDoComercio.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 			case BORRACHARIA -> Borracharias.desenhar(w, d, p.estilo(), p.estado(), p.semente());
+			// o posto de saúde (a 4R, 06/11/2026)
+			case POSTO_DE_SAUDE -> PostosDeSaude.desenhar(w, d, p.estado(), p.semente(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 	}
@@ -2463,6 +2469,8 @@ public final class Arquiteto {
 			case HANGAR -> "galpao";
 			// a borracharia de beira de estrada (a 3R, 31/10/2026): a oficina pequena
 			case BORRACHARIA -> "galpao";
+			// o posto de saúde (a 4R, 06/11/2026): a farmácia
+			case POSTO_DE_SAUDE -> "farmacia";
 			case TORRE_DE_CONTROLE -> "escritorio";
 			// a ferrovia (M4A1b)
 			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
@@ -2501,6 +2509,7 @@ public final class Arquiteto {
 			case TERMINAL -> 4 + (int) (u * 9);
 			case HANGAR -> 2 + (int) (u * 5);
 			case BORRACHARIA -> u < 0.5 ? 1 : 0;
+			case POSTO_DE_SAUDE -> 1 + (int) (u * 3);
 			case TORRE_DE_CONTROLE -> 1 + (int) (u * 3);
 			case ARMAZEM -> 3 + (int) (u * 5);
 			case PATIO_DE_CARGA -> u < 0.3 ? 1 : 0;

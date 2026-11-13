@@ -1,0 +1,89 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "devilsden_ruinas:block/r4_colete",
+  "l": "devilsden_ruinas:block/r4_abafador_laranja",
+  "a": "devilsden_ruinas:block/r4_abafador_amarelo",
+  "k": "devilsden_ruinas:block/r4_plastico_preto",
+  "b": "devilsden_ruinas:block/r4_bastao",
+  "e": "devilsden_ruinas:block/r4_etiqueta",
+  "v": "devilsden_ruinas:block/r4_luva",
+  "n": "devilsden_ruinas:block/r4_cinta_de_carga",
+  "particle": "devilsden_ruinas:block/r4_colete"
+ },
+ "elements": [
+  {
+   "from": [
+    6.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    7.2,
+    1.2,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    8.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    9.2,
+    1.2,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.6,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,480 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "trilho": "devilsden_ruinas:block/r4_aluminio",
+  "degrau": "devilsden_ruinas:block/r4_aluminio",
+  "ponta": "devilsden_ruinas:block/r4_ponta_vermelha",
+  "g": "devilsden_ruinas:block/r4_ferro_escuro",
+  "particle": "devilsden_ruinas:block/r4_aluminio"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    32.0,
+    1.5,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      14.5,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      14.5,
+      16.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#trilho"
+    },
+    "west": {
+     "texture": "#trilho"
+    },
+    "up": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      4.0,
+      16.0,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      10.5,
+      16.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    0.0,
+    10.5
+   ],
+   "to": [
+    32.0,
+    1.5,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      14.5,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      14.5,
+      16.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#trilho"
+    },
+    "west": {
+     "texture": "#trilho"
+    },
+    "up": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      10.5,
+      16.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "#trilho",
+     "uv": [
+      0.0,
+      4.0,
+      16.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    3.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau"
+    },
+    "south": {
+     "texture": "#degrau"
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau"
+    },
+    "down": {
+     "texture": "#degrau"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    7.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau"
+    },
+    "south": {
+     "texture": "#degrau"
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau"
+    },
+    "down": {
+     "texture": "#degrau"
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    11.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau"
+    },
+    "south": {
+     "texture": "#degrau"
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau"
+    },
+    "down": {
+     "texture": "#degrau"
+    }
+   }
+  },
+  {
+   "from": [
+    18.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    19.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau",
+     "uv": [
+      0.0,
+      14.75,
+      1.0,
+      15.75
+     ]
+    },
+    "south": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      14.75,
+      16.0,
+      15.75
+     ]
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     16.0,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    22.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    23.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau",
+     "uv": [
+      0.0,
+      14.75,
+      1.0,
+      15.75
+     ]
+    },
+    "south": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      14.75,
+      16.0,
+      15.75
+     ]
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     16.0,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    26.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    27.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau",
+     "uv": [
+      0.0,
+      14.75,
+      1.0,
+      15.75
+     ]
+    },
+    "south": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      14.75,
+      16.0,
+      15.75
+     ]
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     16.0,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    30.0,
+    0.25,
+    5.5
+   ],
+   "to": [
+    31.0,
+    1.25,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#degrau",
+     "uv": [
+      0.0,
+      14.75,
+      1.0,
+      15.75
+     ]
+    },
+    "south": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      14.75,
+      16.0,
+      15.75
+     ]
+    },
+    "east": {
+     "texture": "#degrau"
+    },
+    "west": {
+     "texture": "#degrau"
+    },
+    "up": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "#degrau",
+     "uv": [
+      15.0,
+      5.5,
+      16.0,
+      10.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     16.0,
+     0.0,
+     8.0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

@@ -134,6 +134,8 @@ class Frente4ATest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa4A.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		long terminal = RegraDa4A.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.TERMINAL, 24, 1)));
 		long presidio = RegraDa4A.naRegraDeAntes(() -> Frente2ATest.digital(Frente2ATest.amostra(Tipo.PRESIDIO, 24, 2)));
@@ -143,10 +145,14 @@ class Frente4ATest {
 		}
 		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 4A");
 		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 4A");
+			return null;
+		});
 	}
 
 	@Test
 	void comA4ASoMudamOsLugaresDela() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra());
 		List<Tipo> mudaram = new ArrayList<>();
 		Map<Tipo, List<Predio>> amostra = DigitaisDa2STest.amostra();
@@ -174,6 +180,8 @@ class Frente4ATest {
 			assertTrue(mudaram.contains(t), "a 4A não mudou " + t);
 		}
 		assertEquals(esqueletoAntes, esqueleto, "a 4A mudou o esqueleto");
+			return null;
+		});
 	}
 
 	/**

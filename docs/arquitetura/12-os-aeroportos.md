@@ -703,7 +703,13 @@ teste_m4s; desde a regra dos assentos das quedas, 09/10/2026, refeito no teste_m
 desde a junção das quantidades do dono com os retoques das quedas, 10/10/2026, no teste_m4v:
 a contagem das pistas continua nele, e as fotos das pistas ficam no m4a2g-pistas.txt).
 
-### Medido (na conta, 09/10/2026: o PistasTest e o PlantaDaPistaTest; o chão cru é o RelevoDeMentira, calibrado pelo jogo)
+### Os miúdos do pátio (a decoração parte 3, a frente 4R, 10/11/2026)
+O `ChaoDoAeroporto.miudosDoPatio(p, x0, z0, x1, z1)` (a conta pura) e a `mobiliar` (no chão firme e livre): de 1 a 3 em volta de 30% dos
+tambores das posições (a 2 a 4 blocos), só no chão de placa ou de asfalto sem tinta (longe das faixas da pista e da taxiway): o colete, o
+abafador, os bastões, as etiquetas, a luva e a cinta, o monte misturado; os 2 arranjos espelhados. Medido (o Frente4RTest, 48 aeroportos):
+45 miúdos (o colete 3, o abafador 14, os bastões 6, as etiquetas 12, a luva e a cinta 6, o monte 4).
+
+## Medido (na conta, 09/10/2026: o PistasTest e o PlantaDaPistaTest; o chão cru é o RelevoDeMentira, calibrado pelo jogo)
 | o quê | medida |
 |---|---|
 | quem tem (6 mundos de 98 × 98 km, só a chance) | 1.328 de 8.652 vilas (15,3%; a chance 16%), 194 de 587 metrópoles sem o raio do aeroporto (33,0%; 30%); 152 metrópoles com o raio ficam de fora |

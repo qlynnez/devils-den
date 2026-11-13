@@ -1,0 +1,320 @@
+# A FRENTE 4R (10/11/2026, a decoração parte 3, a onda 4: as Ruínas: os prédios, a rua, a rodovia, as bases, a indústria, a mina, o aeroporto
+# e o metrô): a rodada de fotos, num mundo NOVO (teste_d3_4r), a semente 20261003. A vitrine no ar (uma fileira por bloco da 4R, os estados
+# com a frente para o oeste); depois cada coisa pela busca do jogo a partir da ORIGEM FIXA na metrópole das rodadas (-2720, -4573; o /dd
+# decoracao4r origem), a mesma do Frente4RNasBuscasTest; a câmera de 3/4 a 4 a 6 blocos das estruturas e a 2 a 3 dos miúdos, o objeto
+# inteiro no quadro. Na chegada a um lugar novo, a espera de 25 s (os chunks por desenhar: a lição da 2A). As nuvens: o run/options.txt com
+# renderClouds:"false".
+mundo teste_d3_4r 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r vitrine
+sincronizar 2000
+esperar 120
+comando dd decoracao4r vitrine ver 0
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_teresa
+comando dd decoracao4r vitrine ver 1
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_escada
+comando dd decoracao4r vitrine ver 4
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_porta_giratoria
+comando dd decoracao4r vitrine ver 6
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_gaiola
+comando dd decoracao4r vitrine ver 7
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_tabela
+comando dd decoracao4r vitrine ver 8
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cabine
+comando dd decoracao4r vitrine ver 10
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_rampa_de_skate
+comando dd decoracao4r vitrine ver 12
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_fita_de_pregos
+comando dd decoracao4r vitrine ver 13
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cones
+comando dd decoracao4r vitrine ver 14
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cavalete_pisca
+comando dd decoracao4r vitrine ver 15
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_pilarete
+comando dd decoracao4r vitrine ver 16
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_manilha
+comando dd decoracao4r vitrine ver 17
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_pipa
+comando dd decoracao4r vitrine ver 18
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_obstaculo
+comando dd decoracao4r vitrine ver 19
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_maca
+comando dd decoracao4r vitrine ver 20
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cadeira
+comando dd decoracao4r vitrine ver 21
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_extintor
+comando dd decoracao4r vitrine ver 22
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_tombador
+comando dd decoracao4r vitrine ver 23
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_valvula
+comando dd decoracao4r vitrine ver 24
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cacamba
+comando dd decoracao4r vitrine ver 26
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_furo
+comando dd decoracao4r vitrine ver 27
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_fardo
+comando dd decoracao4r vitrine ver 28
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_miudos
+comando dd decoracao4r vitrine ver 29
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_terceiro_trilho
+comando dd decoracao4r vitrine ver 30
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_sinal_do_tunel
+comando dd decoracao4r vitrine ver 31
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cabeca_do_sinal
+comando dd decoracao4r origem -2720 -4573
+# ------------------------------------------------------------------------------------------ os prédios
+comando dd decoracao4r ir garagem 0 frente 7 3
+sincronizar 6000
+esperar 500
+foto d4r_garagem
+comando dd decoracao4r ir garagem_desabada 0 frente 7 4
+sincronizar 6000
+esperar 500
+foto d4r_garagem_desabada
+comando dd decoracao4r ir posto 0 frente 9 4
+sincronizar 6000
+esperar 500
+foto d4r_posto
+comando dd decoracao4r ir giratoria 0 frente 5 2
+sincronizar 6000
+esperar 500
+foto d4r_giratoria
+comando dd decoracao4r ir giratoria_estilhacada 0 frente 5 2
+sincronizar 6000
+esperar 500
+foto d4r_giratoria_estilhacada
+comando dd decoracao4r ir gaiola 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_gaiola
+comando dd decoracao4r ir teresa 0 diagonal 7 3
+sincronizar 6000
+esperar 500
+foto d4r_teresa
+comando dd decoracao4r ir torre 0 diagonal 8 4
+sincronizar 6000
+esperar 500
+foto d4r_torre
+comando dd decoracao4r ir heliponto 0 diagonal 10 8
+sincronizar 6000
+esperar 500
+foto d4r_heliponto
+comando dd decoracao4r ir tabela 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_tabela
+comando dd decoracao4r ir tabela_partida 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_tabela_partida
+comando dd decoracao4r ir cabine 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_cabine
+comando dd decoracao4r ir skate 0 diagonal 7 4
+sincronizar 6000
+esperar 500
+foto d4r_skate
+comando dd decoracao4r ir frades_praca 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_frades_praca
+comando dd decoracao4r ir pipa_arvore 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_pipa_arvore
+# ------------------------------------------------------------------------------------------ a rua e a beira da rodovia
+comando dd decoracao4r ir fita_de_pregos 0 diagonal 5 3
+sincronizar 6000
+esperar 500
+foto d4r_fita_de_pregos
+comando dd decoracao4r ir fita_partida 0 diagonal 5 3
+sincronizar 6000
+esperar 500
+foto d4r_fita_partida
+comando dd decoracao4r ir pilha 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_pilha
+comando dd decoracao4r ir pisca 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_pisca
+comando dd decoracao4r ir cavalete_partido 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_cavalete_partido
+comando dd decoracao4r ir cone_esmagado 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_cone_esmagado
+comando dd decoracao4r ir pilarete 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_pilarete
+comando dd decoracao4r ir pilarete_arrancado 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_pilarete_arrancado
+comando dd decoracao4r ir frade_esquina 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_frade_esquina
+comando dd decoracao4r ir vala_pista 0 diagonal 6 4
+sincronizar 6000
+esperar 500
+foto d4r_vala_pista
+comando dd decoracao4r ir vala_calcada 0 diagonal 6 4
+sincronizar 6000
+esperar 500
+foto d4r_vala_calcada
+comando dd decoracao4r ir tapume_lote 0 frente 7 3
+sincronizar 6000
+esperar 500
+foto d4r_tapume_lote
+comando dd decoracao4r ir pipa_poste 0 diagonal 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_poste
+comando dd decoracao4r ir tenis_poste 0 diagonal 4 1
+sincronizar 6000
+esperar 500
+foto d4r_tenis_poste
+comando dd decoracao4r ir pipa_no_fio 0 lado 6 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_no_fio
+comando dd decoracao4r ir sinal_de_mastro 0 diagonal 7 4
+sincronizar 6000
+esperar 500
+foto d4r_sinal_de_mastro
+comando dd decoracao4r ir sinal_caido 0 diagonal 5 3
+sincronizar 6000
+esperar 500
+foto d4r_sinal_caido
+comando dd decoracao4r ir lixao 0 diagonal 14 8
+sincronizar 6000
+esperar 500
+foto d4r_lixao
+comando dd decoracao4r ir lixao_queimado 0 diagonal 14 8
+sincronizar 6000
+esperar 500
+foto d4r_lixao_queimado
+# ------------------------------------------------------------------------------------------ as bases, a indústria, a mina, o aeroporto, o metrô
+comando dd decoracao4r ir pista_de_obstaculos 0 diagonal 12 6
+sincronizar 6000
+esperar 500
+foto d4r_pista_de_obstaculos
+comando dd decoracao4r ir portico_caido 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_portico_caido
+comando dd decoracao4r ir macas 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_macas
+comando dd decoracao4r ir extintor_no_heliponto 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_extintor_no_heliponto
+comando dd decoracao4r ir extintor_nos_tanques 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_extintor_nos_tanques
+comando dd decoracao4r ir tombador_deitado 0 diagonal 9 5
+sincronizar 6000
+esperar 500
+foto d4r_tombador_deitado
+comando dd decoracao4r ir tombador_erguido 0 diagonal 10 5
+sincronizar 6000
+esperar 500
+foto d4r_tombador_erguido
+comando dd decoracao4r ir barrilete 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_barrilete
+comando dd decoracao4r ir fardos 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_fardos
+comando dd decoracao4r ir cacamba 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_cacamba
+comando dd decoracao4r ir malha 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_malha
+comando dd decoracao4r ir miudos_patio 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_miudos_patio
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 500
+foto d4r_terceiro_trilho
+comando dd decoracao4r ir auto_de_linha 0 diagonal 5 1
+sincronizar 6000
+esperar 500
+foto d4r_auto_de_linha

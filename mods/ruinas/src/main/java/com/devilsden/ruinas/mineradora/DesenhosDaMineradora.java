@@ -319,9 +319,45 @@ public final class DesenhosDaMineradora {
 		int moitao = espelhada ? o.lu - 1 - 5 : 5;
 		o.por(moitao, alto - 1, 10, Material.CORRENTE, 1);
 		o.por(moitao, alto - 2, 10, Material.CORRENTE, 1);
+		// a frente 4R (a decoração parte 3, a onda 4, 10/11/2026): a caçamba de escavadeira solta e os dentes, antes do telhado (o sorteio
+		// próprio; nada na regra de antes)
+		cacambaNaOficina(o, semente, espelhada);
 		// o telhado de chapa com os buracos (a oficina mais estragada fica quase sem ele)
 		teto(o, alto + 1, estado, Material.CHAPA, 1.1);
 		o.suporte();
 		return o.compactar();
+	}
+
+	/** A caçamba na oficina (⚑ a ficha: 70% das minas; aqui, as que têm a oficina) e os dentes soltos na porta (50% delas). */
+	public static final double CACAMBA_NA_OFICINA = 0.70, DENTES_NA_PORTA = 0.50;
+
+	/**
+	 * A CAÇAMBA DE ESCAVADEIRA SOLTA no chão da oficina (a 4R, IN 33: 2 × 2, num canto do fundo, longe do portão): de boca para cima, para
+	 * baixo ou de lado; com os 5 dentes, com alguns, sem nenhum. E os DENTES SOLTOS junto do portão, por dentro (no monte, na caixa,
+	 * espalhados). O sorteio próprio pela semente da oficina; nada na regra de antes.
+	 */
+	static void cacambaNaOficina(Obra o, long semente, boolean espelhada) {
+		if (!com.devilsden.ruinas.cidade.RegraDa4R.ativa()) {
+			return;
+		}
+		java.util.SplittableRandom r = new java.util.SplittableRandom(com.devilsden.ruinas.povoado.Povoados.mistura(semente ^ 0x0B3A_4E00_0004_2695L));
+		if (r.nextDouble() < CACAMBA_NA_OFICINA) {
+			double x = r.nextDouble();
+			int forma = x < 0.50 ? com.devilsden.ruinas.BlocosDa4R.CACAMBA_BOCA_PARA_CIMA : x < 0.85 ? com.devilsden.ruinas.BlocosDa4R.CACAMBA_BOCA_PARA_BAIXO
+					: com.devilsden.ruinas.BlocosDa4R.CACAMBA_DE_LADO;
+			double d = r.nextDouble();
+			Material m = d < 0.5 ? Material.CACAMBA : d < 0.8 ? Material.CACAMBA_GASTA : Material.CACAMBA_SEM_DENTES;
+			// no fundo, do lado do portão fechado (u 2 e 3 longe dele), num dos dois cantos do comprido
+			int ua = espelhada ? o.lu - 4 : 2;
+			int va = r.nextBoolean() ? 2 : o.lv - 4;
+			for (int parte = 0; parte < 4; parte++) {
+				o.por(ua + parte % 2, 1, va + parte / 2, m, 0, parte | forma << 2);
+			}
+		}
+		if (r.nextDouble() < DENTES_NA_PORTA) {
+			int u = espelhada ? 1 : o.lu - 2;
+			int v = r.nextBoolean() ? 6 : 13;
+			o.por(u, 1, v, Material.DENTES, r.nextInt(4), r.nextInt(3));
+		}
 	}
 }

@@ -100,7 +100,13 @@ public enum Material {
 	CADEIRA(Jeito.VIRADO, false), PLACA(Jeito.VIRADO, false), PLACA_2(Jeito.VIRADO, false), PLACA_NO_ALAMBRADO(Jeito.VIRADO, false),
 	PLACA_NO_ALAMBRADO_2(Jeito.VIRADO, false), PLACA_CAIDA(Jeito.VIRADO, false), TAMPA_DA_CANALETA(Jeito.VIRADO, false), TOCO_DE_CABO(Jeito.VIRADO, false),
 	SECCIONADORA(Jeito.VIRADO, false), PENEIRA(Jeito.VIRADO, false), PENEIRA_2(Jeito.VIRADO, false), PNEU_GIGANTE(Jeito.VIRADO, false),
-	PNEU_GIGANTE_2(Jeito.VIRADO, false);
+	PNEU_GIGANTE_2(Jeito.VIRADO, false),
+	// ---- a divisa da decoração parte 3, a onda 4 (10/11/2026): as entradas novas da frente 4R (os blocos do BlocosDa4R; o extra de 4 bits
+	// de cada uma no ObrasDaIndustria.estado); nenhuma outra frente mexe neste bloco ----
+	OBSTACULO(Jeito.VIRADO, false), MACA(Jeito.VIRADO, false), CADEIRA_DE_CAMPANHA(Jeito.VIRADO, false), EXTINTOR(Jeito.VIRADO, false),
+	TOMBADOR(Jeito.VIRADO, false), TOMBADOR_INCLINADO(Jeito.VIRADO, false), VALVULA(Jeito.VIRADO, false), CACAMBA(Jeito.VIRADO, false),
+	CACAMBA_GASTA(Jeito.VIRADO, false), CACAMBA_SEM_DENTES(Jeito.VIRADO, false), DENTES(Jeito.VIRADO, false), FURO(Jeito.VIRADO, false),
+	FARDO_PRENSADO(Jeito.VIRADO, false), FARDO_ESTRAGADO(Jeito.VIRADO, false);
 
 	/** O extra da 3O: a forma (0 a 7) e o bit baixo da variante. */
 	public static int extra3O(int forma, int variante) {

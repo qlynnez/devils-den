@@ -191,6 +191,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// a rua da 3R (a decoração parte 3, a frente 3R, 31/10/2026): a fita, a interdição, o ponto de táxi, o cartaz no poste, a cruz e a
 		// barricada, depois da coleta e das peças dos bloqueios (as fitas leem os cones no mundo); nada na regra de antes
 		fez = Rua3R.construir(level, x0, z0, rodovias) || fez;
+		// a rua da 4R (a decoração parte 3, a onda 4, a frente 4R, 10/11/2026): a fita de pregos, os estados do cone e do cavalete, o pilarete,
+		// a obra parada e a pipa no poste, depois da 3R (o cavalete trocado no mundo não é ponta de fita dela); nada na regra de antes
+		fez = Rua4R.construir(level, x0, z0, rodovias) || fez;
 		// as peças dos bloqueios militares (16/10/2026: as entradas das metrópoles e os acessos das bases), no chão firme da coluna, com a
 		// rodovia pronta; os veículos deles são do mod Carros (NaBase)
 		fez = com.devilsden.ruinas.militar.ObrasDaBase.pecas(level, x0, z0, bases) || fez;

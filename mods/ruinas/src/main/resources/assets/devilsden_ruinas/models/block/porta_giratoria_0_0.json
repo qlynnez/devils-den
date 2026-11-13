@@ -1,0 +1,217 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "v": "devilsden_ruinas:block/r4_vidro_fume",
+  "inox": "devilsden_ruinas:block/r4_inox",
+  "particle": "devilsden_ruinas:block/r4_inox"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    16,
+    1.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    16,
+    1.0,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    1.0,
+    11.0
+   ],
+   "to": [
+    1.6,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "texture": "#v"
+    },
+    "west": {
+     "texture": "#v"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    1.0,
+    10.5
+   ],
+   "to": [
+    2.0,
+    16,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    15.0,
+    1.0,
+    15.0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox"
+    },
+    "south": {
+     "texture": "#inox"
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox"
+    },
+    "down": {
+     "texture": "#inox"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.0,
+    9.9
+   ],
+   "to": [
+    18.0,
+    2.0,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      14.0,
+      15.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      14.0,
+      16.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "#inox"
+    },
+    "west": {
+     "texture": "#inox"
+    },
+    "up": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      9.9,
+      16.0,
+      11.1
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      1.0,
+      4.9,
+      16.0,
+      6.1
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     16.0,
+     10.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  }
+ ]
+}

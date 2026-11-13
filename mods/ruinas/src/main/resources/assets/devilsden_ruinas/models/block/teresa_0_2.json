@@ -1,0 +1,76 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "devilsden_ruinas:block/r4_teresa_colchao",
+  "n": "devilsden_ruinas:block/r4_teresa_no",
+  "c": "devilsden_ruinas:block/r4_teresa_colchao",
+  "a": "devilsden_ruinas:block/r4_concertina_ponta",
+  "particle": "devilsden_ruinas:block/r4_teresa_colchao"
+ },
+ "elements": [
+  {
+   "from": [
+    5.0,
+    11.0,
+    13.6
+   ],
+   "to": [
+    11.0,
+    15.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#n"
+    },
+    "south": {
+     "texture": "#n"
+    },
+    "east": {
+     "texture": "#n"
+    },
+    "west": {
+     "texture": "#n"
+    },
+    "up": {
+     "texture": "#n"
+    },
+    "down": {
+     "texture": "#n"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    0.0,
+    14.6
+   ],
+   "to": [
+    9.5,
+    11.0,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p"
+    },
+    "south": {
+     "texture": "#p"
+    },
+    "east": {
+     "texture": "#p"
+    },
+    "west": {
+     "texture": "#p"
+    },
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  }
+ ]
+}

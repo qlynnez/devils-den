@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cx": "devilsden_ruinas:block/r4_caixa_do_sinal",
+  "lr": "devilsden_ruinas:block/r4_lente_do_sinal_vermelha",
+  "la": "devilsden_ruinas:block/r4_lente_do_sinal_amarela",
+  "lv": "devilsden_ruinas:block/r4_lente_do_sinal_verde",
+  "lq": "devilsden_ruinas:block/r4_lente_quebrada",
+  "g": "devilsden_ruinas:block/r4_ferro_escuro",
+  "p": "devilsden_ruinas:block/r4_placa_numero_0",
+  "particle": "devilsden_ruinas:block/r4_caixa_do_sinal"
+ },
+ "elements": [
+  {
+   "from": [
+    5.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    11.0,
+    3.0,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cx"
+    },
+    "south": {
+     "texture": "#cx"
+    },
+    "east": {
+     "texture": "#cx"
+    },
+    "west": {
+     "texture": "#cx"
+    },
+    "up": {
+     "texture": "#cx"
+    },
+    "down": {
+     "texture": "#cx"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    3.0,
+    4.0
+   ],
+   "to": [
+    9.5,
+    3.3,
+    7.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#la"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    3.0,
+    7.5
+   ],
+   "to": [
+    9.5,
+    3.3,
+    10.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lr"
+    }
+   }
+  }
+ ]
+}

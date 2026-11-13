@@ -53,6 +53,11 @@ public final class PlantaDaVila implements Planta {
 	private final List<Explosao> explosoes = new ArrayList<>();
 	/** Os quarteirões que sobraram livres dos estabelecimentos grandes, do mais perto do centro para fora (a feira escolhe entre eles). */
 	private final List<ComercioDaCidade.Quarteirao> sobras = new ArrayList<>();
+	/**
+	 * Os LOTES VAZIOS (a decoração parte 3, a onda 4, a frente 4R, 06/11/2026: o terreno baldio): o lote que coube e ficou sem prédio, na
+	 * ordem dos lotes. Nada muda por eles: é só a anotação (o contrato lotesVazios() e o posto de saúde, que toma um).
+	 */
+	private final List<PostosDeSaude.LoteVazio> vazios = new ArrayList<>();
 
 	private PlantaDaVila(Povoado vila) {
 		this.vila = vila;
@@ -86,6 +91,24 @@ public final class PlantaDaVila implements Planta {
 	@Override
 	public List<Explosao> explosoes() {
 		return Collections.unmodifiableList(this.explosoes);
+	}
+
+	/**
+	 * Os LOTES VAZIOS da vila (o CONTRATO da 4R, 06/11/2026: o terreno baldio, para a obra parada e para a decoração): o lote que coube e
+	 * ficou sem prédio, menos o que o comércio (a feira) ou o posto de saúde tomou. Fora da 4R, a mesma conta (nada nasce por ela).
+	 */
+	public List<PostosDeSaude.LoteVazio> lotesVazios() {
+		List<PostosDeSaude.LoteVazio> l = new ArrayList<>();
+		for (PostosDeSaude.LoteVazio q : this.vazios) {
+			boolean livre = true;
+			for (Predio p : this.predios) {
+				livre &= !p.encosta(q.x0(), q.z0(), q.x1(), q.z1(), 0);
+			}
+			if (livre) {
+				l.add(q);
+			}
+		}
+		return l;
 	}
 
 	/**
@@ -204,6 +227,10 @@ public final class PlantaDaVila implements Planta {
 				}
 			}
 		}
+
+		// 4d. o posto de saúde (a 4R, 06/11/2026): na vila sem hospital, num lote vazio da cruz das ruas principais (no fim da lista dos
+		// prédios: os de antes ficam nos mesmos lugares); sem a 4R, o lote fica vazio
+		PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
 
 		// 5. as explosões
 		int quantas = 2 + raio / 40;
@@ -584,6 +611,11 @@ public final class PlantaDaVila implements Planta {
 					Predio p = this.predio(povoados, rua.semente() ^ chave, r, (int) Math.floor(h) + 1, fachada, estadoDaVila, pesos, principal);
 					if (p != null) {
 						this.predios.add(p);
+					} else {
+						// o lote vazio (a 4R: só a anotação)
+						double distancia = Math.hypot((r[0] + r[2]) / 2.0 - this.vila.x(), (r[1] + r[3]) / 2.0 - this.vila.z()) / this.vila.raio();
+						this.vazios.add(new PostosDeSaude.LoteVazio(r[0], r[1], r[2], r[3], (int) Math.floor(h) + 1, fachada, rua.semente() ^ chave, principal,
+								distancia));
 					}
 				}
 				t += frente + 1 + (int) (povoados.dado(rua.semente(), chave, 303) * 2);

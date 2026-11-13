@@ -513,7 +513,10 @@ class PlantaDaMineradoraTest {
 
 	@Test
 	void aDigitalDasMinas() {
-		long[] hoje = digitalDasMinas(false);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
+		// as plantas guardadas do mundo dos testes foram feitas com a 4R (as outras classes): na regra de antes dela, as refeitas
+		long[] hoje = digitalDasMinas(true);
 		long[] antes = RegraDoArranjo.naRegraDeAntes(() -> com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true)));
 		long[] semA3O = com.devilsden.ruinas.industria.RegraDa3O.naRegraDeAntes(() -> digitalDasMinas(true));
 		System.out.printf(Locale.ROOT, "[medida] a digital das minas do mundo 11: 0x%X em %d minas e %d colunas; na regra de antes do arranjo, 0x%X; na da 3O,"
@@ -521,6 +524,8 @@ class PlantaDaMineradoraTest {
 		assertEquals(DIGITAL_DAS_MINAS_DE_ANTES, antes[0], "na regra de antes, a mina não é a de 18/10/2026");
 		assertEquals(DIGITAL_DAS_MINAS_SEM_A_3O, semA3O[0], "na regra de antes da 3O, a mina não é a de 30/10/2026");
 		assertEquals(DIGITAL_DAS_MINAS, hoje[0], "a planta da mina mudou");
+			return null;
+		});
 	}
 
 	/**

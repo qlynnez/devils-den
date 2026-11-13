@@ -24,6 +24,9 @@ loom {
 // BeiraDaViaTest. Com 512 MB o executor caía sem memória no TerraplenagemDoTerminalTest (no main, 374 testes de 53 classes) e, com a
 // caixa do roteiro da parte e no QuedaNaMetropoleTest, já no BeiraDaViaTest (165 testes de 23 classes): as falhas das classes de depois
 // ficavam escondidas. Com 1.536 MB (~2,3 vezes o medido) as 59 classes rodam (431 testes, 27 min com o build).
+// ⛑ A frente 4R da decoração parte 3 (10/11/2026): com os testes da 4R (o mundo de amostra das 145 cidades, os aeroportos e os metrôs, os
+// lotes, as bases e as oficinas), o executor de 1.536 MB caiu sem memória no fim da suíte (664 testes completos, o resto sem rodar). 2.560 MB,
+// como o do Carros antes da 4C (um build inteiro por vez na máquina).
 test {
-	maxHeapSize = '1536m'
+	maxHeapSize = '2560m'
 }

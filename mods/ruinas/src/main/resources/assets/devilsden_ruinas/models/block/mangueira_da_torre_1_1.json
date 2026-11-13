@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "m": "devilsden_ruinas:block/r4_mangueira",
+  "l": "devilsden_ruinas:block/r4_latao",
+  "g": "devilsden_ruinas:block/r4_ferro_escuro",
+  "particle": "devilsden_ruinas:block/r4_mangueira"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    7.0,
+    16.0,
+    5.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "variants": {
+  "desbotada=false,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_0"
+  },
+  "desbotada=false,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_0",
+   "y": 90
+  },
+  "desbotada=false,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_0",
+   "y": 180
+  },
+  "desbotada=false,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_0",
+   "y": 270
+  },
+  "desbotada=false,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_0"
+  },
+  "desbotada=false,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_0",
+   "y": 90
+  },
+  "desbotada=false,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_0",
+   "y": 180
+  },
+  "desbotada=false,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_0",
+   "y": 270
+  },
+  "desbotada=false,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_0"
+  },
+  "desbotada=false,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_0",
+   "y": 90
+  },
+  "desbotada=false,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_0",
+   "y": 180
+  },
+  "desbotada=false,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_0",
+   "y": 270
+  },
+  "desbotada=false,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_0"
+  },
+  "desbotada=false,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_0",
+   "y": 90
+  },
+  "desbotada=false,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_0",
+   "y": 180
+  },
+  "desbotada=false,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_0",
+   "y": 270
+  },
+  "desbotada=false,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_0"
+  },
+  "desbotada=false,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_0",
+   "y": 90
+  },
+  "desbotada=false,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_0",
+   "y": 180
+  },
+  "desbotada=false,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_0",
+   "y": 270
+  },
+  "desbotada=true,facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_1"
+  },
+  "desbotada=true,facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_1",
+   "y": 90
+  },
+  "desbotada=true,facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_1",
+   "y": 180
+  },
+  "desbotada=true,facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_0_1",
+   "y": 270
+  },
+  "desbotada=true,facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_1"
+  },
+  "desbotada=true,facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_1",
+   "y": 90
+  },
+  "desbotada=true,facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_1",
+   "y": 180
+  },
+  "desbotada=true,facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_1_1",
+   "y": 270
+  },
+  "desbotada=true,facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_1"
+  },
+  "desbotada=true,facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_1",
+   "y": 90
+  },
+  "desbotada=true,facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_1",
+   "y": 180
+  },
+  "desbotada=true,facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_2_1",
+   "y": 270
+  },
+  "desbotada=true,facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_1"
+  },
+  "desbotada=true,facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_1",
+   "y": 90
+  },
+  "desbotada=true,facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_1",
+   "y": 180
+  },
+  "desbotada=true,facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_3_1",
+   "y": 270
+  },
+  "desbotada=true,facing=north,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_1"
+  },
+  "desbotada=true,facing=east,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_1",
+   "y": 90
+  },
+  "desbotada=true,facing=south,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_1",
+   "y": 180
+  },
+  "desbotada=true,facing=west,forma=4": {
+   "model": "devilsden_ruinas:block/fita_de_pregos_4_1",
+   "y": 270
+  }
+ }
+}

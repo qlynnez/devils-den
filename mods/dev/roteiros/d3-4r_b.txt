@@ -1,0 +1,127 @@
+# A FRENTE 4R, a 2ª parte da rodada (10/11/2026): a 1ª (d3-4r) esgotou os 20 minutos do roteiro na busca do sinal caído (dois minutos
+# a até 32.000, e nenhum: o comando que não acha não para o roteiro, mas a foto seguinte sai do lugar de antes); aqui o que ficou depois
+# dele, no mundo NOVO teste_d3_4r_b (a mesma semente), as fotos refeitas e o sinal caído por último. A origem fixa e a câmera, as da 1ª.
+mundo teste_d3_4r_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir lixao 0 diagonal 14 8
+sincronizar 6000
+esperar 500
+foto d4r_lixao
+comando dd decoracao4r ir lixao_queimado 0 diagonal 14 8
+sincronizar 6000
+esperar 500
+foto d4r_lixao_queimado
+# ------------------------------------------------------------------------------------------ as bases, a indústria, a mina, o aeroporto, o metrô
+comando dd decoracao4r ir pista_de_obstaculos 0 diagonal 12 6
+sincronizar 6000
+esperar 500
+foto d4r_pista_de_obstaculos
+comando dd decoracao4r ir portico_caido 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_portico_caido
+comando dd decoracao4r ir macas 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_macas
+comando dd decoracao4r ir extintor_no_heliponto 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_extintor_no_heliponto
+comando dd decoracao4r ir extintor_nos_tanques 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_extintor_nos_tanques
+comando dd decoracao4r ir tombador_deitado 0 diagonal 9 5
+sincronizar 6000
+esperar 500
+foto d4r_tombador_deitado
+comando dd decoracao4r ir tombador_erguido 0 diagonal 10 5
+sincronizar 6000
+esperar 500
+foto d4r_tombador_erguido
+comando dd decoracao4r ir barrilete 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_barrilete
+comando dd decoracao4r ir fardos 0 diagonal 4 2
+sincronizar 6000
+esperar 500
+foto d4r_fardos
+comando dd decoracao4r ir cacamba 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_cacamba
+comando dd decoracao4r ir malha 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_malha
+comando dd decoracao4r ir miudos_patio 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_miudos_patio
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 500
+foto d4r_terceiro_trilho
+comando dd decoracao4r ir auto_de_linha 0 diagonal 5 1
+sincronizar 6000
+esperar 500
+foto d4r_auto_de_linha
+# ------------------------------------------------------------------------------------------ as refeitas (10/11/2026, 23:50)
+# a UV dos modelos que passam do bloco ficou dentro do quadro (o roxo e preto nas folhas da porta giratoria, na gaiola, na tabela, na
+# cabine, nos cones); a garagem e o posto por fora, a teresa pelo lado dela; a corda da torre (nova) antes do sinal caido
+comando dd decoracao4r ir garagem 0 frente 6 2
+sincronizar 6000
+esperar 500
+foto d4r_garagem
+comando dd decoracao4r ir garagem_desabada 0 frente 6 4
+sincronizar 6000
+esperar 500
+foto d4r_garagem_desabada
+comando dd decoracao4r ir posto 0 frente 9 4
+sincronizar 6000
+esperar 500
+foto d4r_posto
+comando dd decoracao4r ir giratoria 0 frente 5 2
+sincronizar 6000
+esperar 500
+foto d4r_giratoria
+comando dd decoracao4r ir giratoria_estilhacada 0 frente 5 2
+sincronizar 6000
+esperar 500
+foto d4r_giratoria_estilhacada
+comando dd decoracao4r ir gaiola 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_gaiola
+comando dd decoracao4r ir teresa 0 frente 8 4
+sincronizar 6000
+esperar 500
+foto d4r_teresa
+comando dd decoracao4r ir tabela 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_tabela
+comando dd decoracao4r ir cabine 0 diagonal 6 3
+sincronizar 6000
+esperar 500
+foto d4r_cabine
+comando dd decoracao4r ir pilha 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_pilha
+comando dd decoracao4r ir corda_da_torre 0 frente 9 3
+sincronizar 6000
+esperar 500
+foto d4r_corda_da_torre
+comando dd decoracao4r ir sinal_caido 0 diagonal 5 3
+sincronizar 6000
+esperar 500
+foto d4r_sinal_caido
