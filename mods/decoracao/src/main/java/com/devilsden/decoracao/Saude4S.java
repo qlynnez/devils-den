@@ -86,6 +86,8 @@ public final class Saude4S {
 	static final double LAVANDERIA_NO_HOSPITAL = 0.5;
 	/** O que define o lugar (até 80%: o aparelho no raio-x, as lavadoras na lavanderia, a câmara fria no necrotério). */
 	static final double DEFINE = 0.78;
+	/** A maca de exame na sala de curativo (o que não define a sala: até 60%; a autoauditoria final, 13/11/2026: era 0,75). */
+	static final double MACA_NO_CURATIVO = 0.55;
 	/** O sorteio das receitas das salas do posto (a chave do cômodo; a 4S refaz as salas que a 4R desenha vazias). */
 	static final long CHAVE_DO_POSTO = 0x4503L;
 	static final double PRONTUARIOS_NA_ESPERA = 0.3;
@@ -312,7 +314,9 @@ public final class Saude4S {
 	 * armário de remédios.
 	 */
 	private static void curativo(Interiores.Arranjo a, int n) {
-		if (a.r.nextDouble() < 0.75) {
+		// a autoauditoria final (13/11/2026): a maca em MACA_NO_CURATIVO (era 0,75: 78% das salas na amostra cheia; o que não define o
+		// cômodo vai até 60%: quem o define é o carrinho); o mesmo dado
+		if (a.r.nextDouble() < (RegraDaAutoauditoria.ativa() ? MACA_NO_CURATIVO : 0.75)) {
 			a.corrida(Mobilia.MACA_DE_EXAME, 1);
 		}
 		if (a.r.nextDouble() < DEFINE && a.corrida(Mobilia.CARRINHO_DE_CURATIVO, 1) != null) {

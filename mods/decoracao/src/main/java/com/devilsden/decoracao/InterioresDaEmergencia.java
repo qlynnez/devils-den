@@ -86,6 +86,15 @@ public final class InterioresDaEmergencia {
 	private InterioresDaEmergencia() {
 	}
 
+	/** A mesa chumbada no interrogatório (o que define a sala: até 80%; a autoauditoria final, 13/11/2026) e a chave do dado dela. */
+	static final double MESA_NO_INTERROGATORIO = 0.78;
+	static final long CHAVE_DA_MESA = 0x2A03L;
+
+	/** Um dado do cômodo à parte do sorteio dele (o lugar do prédio e a chave do cômodo). */
+	static double dadoDoComodo(Interiores.Arranjo a, long chave) {
+		return Interiores.dado(Povoados.mistura(((long) a.mundoX << 32) ^ (a.mundoZ & 0xFFFFFFFFL)), SAL, chave ^ Interiores.chaveDoComodo(a.c));
+	}
+
 	/** O sorteio da 2A num cômodo (a chave diz qual: a receita, o pós-passe). */
 	static SplittableRandom sorteio(long semente, Comodo c, long chave) {
 		return new SplittableRandom(Povoados.mistura(semente ^ SAL ^ chave * 0x2545_F491_4F6C_DD1DL ^ Interiores.chaveDoComodo(c) * 0x9E3779B97F4A7C15L));
@@ -507,7 +516,14 @@ public final class InterioresDaEmergencia {
 			return;
 		}
 		Mobilia cadeira = a.r.nextDouble() < 0.6 ? Mobilia.CADEIRA_DE_MADEIRA : Mobilia.CADEIRA_FIXA;
-		if (mesaNoMeio(a, Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
+		// a autoauditoria final (13/11/2026): a mesa chumbada (o que define o interrogatório) em MESA_NO_INTERROGATORIO das salas, pelo dado do
+		// cômodo à parte (estava em todas: 17 de 17 na amostra cheia; o teto de 80% do que define); a sala sem ela fica com as cadeiras soltas
+		if (RegraDaAutoauditoria.ativa() && dadoDoComodo(a, CHAVE_DA_MESA) >= MESA_NO_INTERROGATORIO) {
+			a.solto(cadeira);
+			if (a.r.nextDouble() < 0.5) {
+				a.solto(cadeira);
+			}
+		} else if (mesaNoMeio(a, Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
 			for (int i : a.c.celulas) {
 				if (a.ocupa[i] != Mobilia.MESA_DE_INTERROGATORIO) {
 					continue;

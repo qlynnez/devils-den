@@ -60,8 +60,21 @@ public final class Rua4D {
 	/** O lixo acumulado no térreo aberto (por torre e por shopping com a vitrine estilhaçada do lado do vento). */
 	static final double LIXO_NO_TERREO = 0.15;
 	static final long CHAVE_DO_TERREO = 0x4D7E_44E0L;
-	/** O bota-fora grande por lote vazio (a cena rara: o λ medido no Frente4DTest, com o da calçada da 3I). */
-	static final double BOTA_FORA_NO_LOTE = 0.01;
+	/**
+	 * Os ambientes do lixo acumulado no TÉRREO ABERTO (o corte 5, o noTerreo: o térreo da torre é o escritório; a complementaridade do
+	 * Interiores.ONDE_DA_PARTE_3). Só a tabela: nenhum sorteio a lê (a autoauditoria final, 13/11/2026: o medidor achava o lixo do térreo
+	 * "fora" porque a 4D não tinha a linha).
+	 */
+	public static final java.util.Map<Mobilia, Set<com.devilsden.decoracao.Ambiente>> ONDE_NO_TERREO = java.util.Map.of(Mobilia.LIXO_ACUMULADO,
+			java.util.EnumSet.of(com.devilsden.decoracao.Ambiente.ESCRITORIO, com.devilsden.decoracao.Ambiente.SHOPPING));
+
+	/**
+	 * O bota-fora grande por lote vazio (a cena rara: o λ medido no Frente4DTest, com o da calçada da 3I). A autoauditoria final (13/11/2026,
+	 * o item B.11): com o da calçada da 3I, a mesma cena, 0,70 por caminhada na amostra cheia do medidor (0,42 do lote e 0,28 da calçada; o
+	 * teto da cena é 0,5): o lote vai de 0,01 a 0,004, o mesmo dado (o lote que fica com o bota-fora não muda).
+	 */
+	static final double BOTA_FORA_NO_LOTE = 0.004;
+	static final double BOTA_FORA_NO_LOTE_DE_ANTES = 0.01;
 	static final long CHAVE_DO_BOTA_FORA = 0x4DB0_7AF0L;
 	/** As coisas do bota-fora (a mudança, a reforma, a limpeza de casa: as do Rua3I.botaFora) e a variante de cada uma. */
 	private static final Object[][] DO_BOTA_FORA = {{Mobilia.COLCHAO_NO_CHAO, 0}, {Mobilia.CAIXA_DE_PAPELAO, 0}, {Mobilia.SOFA, 0},
@@ -244,7 +257,7 @@ public final class Rua4D {
 		List<Rua4R.ObraParada> obras = null;
 		for (PostosDeSaude.LoteVazio lote : lotesVazios(r, c)) {
 			if (lote.x1() < x0 || lote.x0() > x1 || lote.z1() < z0 || lote.z0() > z1 || lote.x1() - lote.x0() < 4 || lote.z1() - lote.z0() < 4
-					|| dado(lote.semente(), 0, CHAVE_DO_BOTA_FORA) >= BOTA_FORA_NO_LOTE) {
+					|| dado(lote.semente(), 0, CHAVE_DO_BOTA_FORA) >= (RegraDaAutoauditoria.ativa() ? BOTA_FORA_NO_LOTE : BOTA_FORA_NO_LOTE_DE_ANTES)) {
 				continue;
 			}
 			if (obras == null) {

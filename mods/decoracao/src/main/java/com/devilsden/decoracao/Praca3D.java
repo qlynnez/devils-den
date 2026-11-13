@@ -37,6 +37,8 @@ public final class Praca3D {
 	static final Map<Mobilia, Set<Ambiente>> ONDE = Map.ofEntries(
 			Map.entry(Mobilia.BANDEIRINHAS, EnumSet.of(Ambiente.QUADRA)),
 			Map.entry(Mobilia.LENHA_EMPILHADA, EnumSet.of(Ambiente.QUADRA)),
+			// a barraca de caixote das bandeirinhas com o guarda-sol fechado ao lado (a cena; a autoauditoria final, 13/11/2026, a tabela que faltava)
+			Map.entry(Mobilia.GUARDA_SOL, EnumSet.of(Ambiente.QUADRA)),
 			Map.entry(Mobilia.CARRINHO_AMBULANTE, EnumSet.of(Ambiente.PRACA)),
 			Map.entry(Mobilia.ESTANTE_DE_PARTITURA, EnumSet.of(Ambiente.CORETO)),
 			// a bola da casa também na quadra e no pátio
@@ -55,8 +57,11 @@ public final class Praca3D {
 	/** O carrinho ambulante na praça (de 30 células ou mais) e na calçada da frente da escola. */
 	static final double AMBULANTE_NA_PRACA = 0.20;
 	static final double AMBULANTE_NA_ESCOLA = 0.25;
-	/** As estantes do coreto (o piso da plataforma). */
-	static final double ESTANTES_NO_CORETO = 0.65;
+	/**
+	 * As estantes do coreto (o piso da plataforma). A autoauditoria final (13/11/2026): era 0,65 (69% dos coretos na amostra cheia); quem
+	 * define o coreto é a obra dele, a estante é um detalhe: até 60%.
+	 */
+	static final double ESTANTES_NO_CORETO = 0.55;
 	/** As bandeirinhas: por quadra de 30 células ou mais (a cena raríssima; λ medido no Frente3DTest). */
 	static final double BANDEIRINHAS = 0.04;
 	static final long CHAVE_DA_ESCOLA = 0x3DE5_0001L;
@@ -201,7 +206,7 @@ public final class Praca3D {
 		}
 		mx /= a.c.celulas.length;
 		mz /= a.c.celulas.length;
-		if (r.nextDouble() < ESTANTES_NO_CORETO) {
+		if (r.nextDouble() < (RegraDaAutoauditoria.ativa() ? ESTANTES_NO_CORETO : 0.65)) {
 			for (int k = 2 + r.nextInt(4); k > 0; k--) {
 				for (int t = 0; t < 8; t++) {
 					int i = a.c.celulas[r.nextInt(a.c.celulas.length)];

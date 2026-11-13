@@ -65,6 +65,8 @@ public final class Industria4A {
 	// ---------------------------------------------------------------------------------------- as chances (⚑ proposta do agente)
 	/** O vestiário por entrada de distrito (a ficha IN 25: "a sala em 40 a 55%"). */
 	static final double VESTIARIO = 0.55;
+	/** Os bancos no vestiário (com os armários, o que define a sala: até 80%; a autoauditoria final, 13/11/2026: estavam em todos). */
+	static final double BANCOS_NO_VESTIARIO = 0.78;
 	/** O laboratório por entrada (o corte da 2S). */
 	static final double LABORATORIO = 0.25;
 	/** O reator no galpão do envase (a ficha IN 12). */
@@ -208,7 +210,20 @@ public final class Industria4A {
 			Ambiente a = ctx.ambientes()[k];
 			Interiores.Arranjo arr = new Interiores.Arranjo(c, estado, false, sorteio(semente, c, 0x4A10L), Predio.Frente.NORTE, a);
 			arr.semDuplo = true;
+			// o lugar da obra no dado do cômodo (a autoauditoria final, 13/11/2026: as bancadas do laboratório sorteiam pelo dado do cômodo à parte,
+			// que lê o canto; sem ele, toda entrada do mesmo desenho decidia igual); a obra não tem duplo, e o canto só entra nesse dado
+			arr.mundoX = (int) semente;
+			arr.mundoZ = (int) (semente >>> 32);
 			Interiores.mobiliar(arr, a);
+			// a autoauditoria final (13/11/2026): os bancos do vestiário (com os armários, o que define a sala: até 80%) em BANCOS_NO_VESTIARIO;
+			// estavam em todos (53 de 53 no censo). O vestiário sem eles só perde os bancos: o resto do sorteio dele não anda
+			if (a == Ambiente.VESTIARIO && RegraDaAutoauditoria.ativa() && dado(semente, 0x7E57_0005L ^ ((long) c.y << 32 ^ c.celulas[0])) >= BANCOS_NO_VESTIARIO) {
+				for (int i : c.celulas) {
+					if (arr.ocupa[i] == Mobilia.BANCO_DE_VESTIARIO) {
+						arr.ocupa[i] = null;
+					}
+				}
+			}
 			for (int i : c.celulas) {
 				if (arr.ocupa[i] != null) {
 					saida.add(new Interiores.Movel(i % c.largura, c.y, i / c.largura, arr.ocupa[i], arr.rumo[i], arr.estado[i], arr.pes[i], arr.variante[i]));

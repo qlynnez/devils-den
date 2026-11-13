@@ -48,6 +48,23 @@ public final class InterioresDaSaude {
 	static final long CHAVE_DA_RECEITA = 0x2501L;
 	static final long CHAVE_DO_POS_PASSE = 0x2502L;
 	static final long CHAVE_DA_CENA = 0x2503L;
+	/**
+	 * O QUE DEFINE O CÔMODO em DEFINE dos cômodos (a autoauditoria final da decoração parte 3, 13/11/2026: a regra do raro, "até 80% só o que
+	 * define o cômodo"; o molde da 4S, Saude4S.DEFINE): a mesa cirúrgica estava em todo centro cirúrgico (33 de 33 na amostra cheia do
+	 * medidor), as bancadas em todo laboratório (14 de 14) e a maca de exame em 92,5% dos consultórios. A mesa e as bancadas sorteiam por um
+	 * dado do cômodo à parte do sorteio dele (CHAVE_DO_TETO, CHAVE_DA_BANCADA): o resto do sorteio de quem fica com elas não anda.
+	 */
+	static final double DEFINE = 0.78;
+	/** A régua de gases na UTI (o que não define o cômodo, até 60%: estava em 82%, a chance era por leito): a UTI sorteia antes, à parte. */
+	static final double REGUA_NA_UTI = 0.55;
+	static final long CHAVE_DO_TETO = 0x2504L;
+	static final long CHAVE_DA_REGUA = 0x2505L;
+	static final long CHAVE_DA_BANCADA = 0x2506L;
+
+	/** Um dado do cômodo à parte do sorteio dele (o lugar do prédio e a chave do cômodo). */
+	static double dadoDoComodo(Interiores.Arranjo a, long chave) {
+		return Interiores.dado(Povoados.mistura(((long) a.mundoX << 32) ^ (a.mundoZ & 0xFFFFFFFFL)), SAL, chave ^ Interiores.chaveDoComodo(a.c));
+	}
 
 	/** Os setores (os ambientes que a regra promove). */
 	public static final Set<Ambiente> SETORES = EnumSet.of(Ambiente.CORREDOR_DO_HOSPITAL, Ambiente.TRIAGEM, Ambiente.CONSULTORIO,
@@ -310,7 +327,8 @@ public final class InterioresDaSaude {
 
 	/** O CONSULTÓRIO: a maca de exame (o que o define) com a escadinha, a mesa do médico com a giratória, a cadeira do paciente. */
 	private static void consultorio(Interiores.Arranjo a, int n) {
-		if (a.r.nextDouble() < 0.9) {
+		// a autoauditoria final (13/11/2026): a maca em DEFINE (era 0,9: 92,5% dos consultórios); o mesmo dado
+		if (a.r.nextDouble() < (RegraDaAutoauditoria.ativa() ? DEFINE : 0.9)) {
 			macaDeExame(a, 0.6);
 		}
 		if (a.corridaComCadeiras(Mobilia.MESA_DE_ESCRITORIO, 1, Mobilia.CADEIRA_GIRATORIA, 0.9) > 0 && a.r.nextDouble() < 0.7) {
@@ -356,9 +374,18 @@ public final class InterioresDaSaude {
 
 	/** O LABORATÓRIO: a corrida de bancadas numa ou em duas paredes (o que o define), a capela, as giratórias, o armário, os cacos. */
 	private static void laboratorio(Interiores.Arranjo a, int n) {
-		bancadas(a, 2 + a.r.nextInt(3));
+		// a autoauditoria final (13/11/2026): as bancadas (o que define o laboratório) em DEFINE dos laboratórios, pelo dado do cômodo à parte
+		// (estavam em todos: 14 de 14 na amostra cheia); os sorteios de sempre andam igual (o do laboratório com as bancadas não muda)
+		boolean comBancadas = !RegraDaAutoauditoria.ativa() || dadoDoComodo(a, CHAVE_DA_BANCADA) < DEFINE;
+		int quantas = 2 + a.r.nextInt(3);
+		if (comBancadas) {
+			bancadas(a, quantas);
+		}
 		if (n >= 15 && a.r.nextDouble() < 0.5) {
-			bancadas(a, 2 + a.r.nextInt(2));
+			int mais = 2 + a.r.nextInt(2);
+			if (comBancadas) {
+				bancadas(a, mais);
+			}
 		}
 		if (a.r.nextDouble() < 0.6) {
 			int[] e = a.corrida(Mobilia.CAPELA_DE_EXAUSTAO, 1);
@@ -412,7 +439,8 @@ public final class InterioresDaSaude {
 
 	/** O CENTRO CIRÚRGICO: a mesa cirúrgica no meio (o foco vem no pós-passe, no teto em cima dela), o carrinho, o monitor, o soro, o cilindro. */
 	private static void centroCirurgico(Interiores.Arranjo a, int n) {
-		if (!a.duploSolto(Mobilia.MESA_CIRURGICA)) {
+		// a autoauditoria final (13/11/2026): a mesa em DEFINE dos centros cirúrgicos (era em todos), pelo dado do cômodo à parte
+		if ((!RegraDaAutoauditoria.ativa() || dadoDoComodo(a, CHAVE_DO_TETO) < DEFINE) && !a.duploSolto(Mobilia.MESA_CIRURGICA)) {
 			a.duploNaParede(Mobilia.MESA_CIRURGICA);
 		}
 		a.corrida(Mobilia.CARRINHO_DE_EMERGENCIA, 1);
@@ -491,6 +519,11 @@ public final class InterioresDaSaude {
 			default -> 0;
 		};
 		if (chance == 0) {
+			return;
+		}
+		// a autoauditoria final (13/11/2026): a UTI sorteia antes, à parte, se tem a régua (a chance por leito dava a régua em 82% das UTIs: o
+		// que não define o cômodo vai até 60%); a que tem segue a de sempre, leito a leito
+		if (s.ambiente == Ambiente.UTI && RegraDaAutoauditoria.ativa() && dadoDoComodo(s.a, CHAVE_DA_REGUA) >= REGUA_NA_UTI) {
 			return;
 		}
 		boolean alguma = false;

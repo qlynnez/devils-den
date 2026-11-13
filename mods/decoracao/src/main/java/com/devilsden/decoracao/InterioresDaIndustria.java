@@ -228,6 +228,28 @@ public final class InterioresDaIndustria {
 		return saida;
 	}
 
+	/** A obra por dentro no quadro local: os cômodos, o ambiente final de cada um (com o da 4A), os móveis e os de parede. */
+	public record PorDentro(List<Comodo> comodos, Ambiente[] ambientes, List<Interiores.Movel> moveis, List<Industria3I.NaParede> daParede) {
+	}
+
+	/**
+	 * A OBRA POR DENTRO, CÔMODO A CÔMODO (o medidor; a autoauditoria final da decoração parte 3, 13/11/2026: o censo conta a fração de cada
+	 * item pelos cômodos do ambiente dele, e a obra não publicava os cômodos): as mesmas contas do noMundo e do daParedeNoMundo, no quadro local.
+	 */
+	public static PorDentro porDentro(Colocada c, DeQue de, double estado, boolean turno) {
+		long semente = Povoados.mistura(((long) c.x0() << 32) ^ (c.z0() & 0xFFFFFFFFL) ^ (long) c.y0() * 0x9E3779B97F4A7C15L);
+		Obra.Pronta o = c.obra();
+		List<Comodo> comodos = Comodos.de(volume(o));
+		Ambiente[] ambientes = ambientes(de, comodos);
+		if (RegraDa3I.ativa()) {
+			Industria4A.Contexto ctx = Industria4A.contexto(o, de, semente, comodos, ambientes);
+			if (ctx != null) {
+				ambientes = ctx.ambientes();
+			}
+		}
+		return new PorDentro(comodos, ambientes, local(o, de, semente, estado, turno), daParede(o, de, semente, estado));
+	}
+
 	/** Os móveis da obra colocada, no quadro do MUNDO (o y do chão da colocada mais o y local; o rumo girado pela frente dela). */
 	public static List<Interiores.Movel> noMundo(Colocada c, DeQue de, double estado) {
 		return noMundo(c, de, estado, false);

@@ -43,6 +43,20 @@ import com.devilsden.ruinas.cidade.Volume;
  * </ul>
  */
 class Frente3DTest {
+	/**
+	 * As provas desta classe rodam na regra de antes da autoauditoria final da decoração parte 3 (13/11/2026: os tetos do hospital, do
+	 * interrogatório, da sala de curativo, do coreto e da área de serviço e a cadeira do chefe; a prova dela é o AutoauditoriaDecoracaoTest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(false);
+	}
+
 
 	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
 	@org.junit.jupiter.api.AfterEach
