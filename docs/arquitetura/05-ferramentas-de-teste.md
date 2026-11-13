@@ -1648,7 +1648,10 @@ cima. As fotos das buscas sem achado ficam fora, em `run/screenshots/descartadas
 das bases a partir da base aérea do jogo: nenhuma), a `d3-4r_v` (a vitrine de novo: com uma fileira a cada 4, a câmera ficava atrás das
 paredes da fileira de antes; agora a cada 16, o corredor limpo), a `d3-4r_f` (a pilha tombada e o frade rolado, que estavam enterrados no
 modelo; o tapume de cima, que não deu) e a `d3-4r_g` (o sinal de mastro depois do conserto da construção, a pipa no fio). O leitor do save
-(`integrador/ler_save.py SAVE X Z RAIO Y0 Y1 filtro`) separa o bloco que falta do modelo que não aparece.
+(`integrador/ler_save.py SAVE X Z RAIO Y0 Y1 filtro`) separa o bloco que falta do modelo que não aparece. Em 13/11/2026, a `d3-4r_h` (o pedido do
+integrador): a vitrine de PERTO pelo `tp` no modo espectador, a 3 blocos de cada grupo de 3 variantes e na altura dos olhos (124 fotos
+`d4r_vitrine_<peça>_<i>_<j>`, o canto da vitrine em -1200, 67, -4654, a mesma conta em cada rodada), a pipa da árvore pelos 4 lados (só a do
+outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira apaga as paredes da fileira de antes onde os z coincidem.
 
 ## Onde quebra, e como se percebe
 
