@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/moenda_de_cana_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_ferro_verde_gasto",
+    "d4d_ferro_verde": "devilsden_decoracao:block/d4d_ferro_verde_gasto",
+    "d4d_rolo": "devilsden_decoracao:block/d4d_rolo_gasto",
+    "d4d_bagaco": "devilsden_decoracao:block/d4d_bagaco_gasto"
+  }
+}

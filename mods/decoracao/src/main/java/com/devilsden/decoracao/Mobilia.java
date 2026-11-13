@@ -160,7 +160,18 @@ public enum Mobilia {
 	PORTA_PRONTUARIOS(false, 1), CARRO_DE_MEDICACAO(true, 15), RESPIRADOR(true, 22), CARRINHO_DE_CURATIVO(true, 14), NEGATOSCOPIO(false, 1),
 	APARELHO_DE_RAIO_X(false, 30), CADEIRA_DE_COLETA(true, 16), CARRO_DE_ANESTESIA(true, 26), LAVABO_CIRURGICO(false, 14),
 	LAVADORA_INDUSTRIAL(false, 22), CAMARA_FRIA_DE_GAVETAS(false, 30), BALANCA_ANTROPOMETRICA(true, 30), CADEIRA_DE_DENTISTA(false, 28),
-	LIXEIRA_DE_PEDAL(true, 11);
+	LIXEIRA_DE_PEDAL(true, 11),
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4D, 13/11/2026; a lista §3.12 a §3.17)
+	// ---- o bloco da 4D (o comércio, o escritório, a casa, a praça, a igreja e a estação por dentro; os desenhos no lab/decoracao3_4d.py): o
+	// trilho de ganchos do açougue, o expositor de pães, o carrinho de assadeiras, as latas de tinta, a bancada de inox, a coifa, a garapeira,
+	// as roupas no chão; a persiana, as caixas de arquivo, o cofre arrombado, o forro caído e o pendurado, o computador no chão; a gaveta e os
+	// cacos de louça; a mesa de pingue-pongue, o confessionário, o velário e a fuligem dele, o pneu pintado do parquinho, a balança decimal e
+	// o skate largado ----
+	TRILHO_DE_GANCHOS(false, 1), EXPOSITOR_DE_PAES(true, 16), CARRINHO_DE_ASSADEIRAS(false, 26), LATAS_DE_TINTA(false, 14),
+	BANCADA_DE_INOX(false, 16), COIFA(true, 1), MOENDA_DE_CANA(false, 20), ROUPAS_NO_CHAO(false, 2), PERSIANA(false, 1),
+	CAIXAS_DE_ARQUIVO(false, 12), COFRE_ARROMBADO(false, 14), FORRO_CAIDO(false, 1), FORRO_PENDURADO(false, 1), COMPUTADOR_NO_CHAO(false, 9),
+	GAVETA_NO_CHAO(false, 3), CACOS_DE_LOUCA(false, 2), MESA_DE_PINGUE_PONGUE(false, 13), CONFESSIONARIO(false, 28), VELARIO(false, 16),
+	FULIGEM_NA_PAREDE(false, 1), PNEU_PINTADO(false, 8), BALANCA_DECIMAL(false, 22), SKATE(false, 3);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -180,7 +191,7 @@ public enum Mobilia {
 	/** Dois blocos (a cabeceira na parede e os pés à frente: as camas, a escada rolante, a sinuca)? */
 	public boolean duplo() {
 		return this == CAMA_HOSPITALAR || this == ESCADA_ROLANTE || this == MESA_DE_SINUCA || this == CAMA_DE_CASAL || this == CAMA_DE_SOLTEIRO
-				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this) || DUPLOS_4S.contains(this);
+				|| DUPLOS_2S.contains(this) || DUPLOS_2A.contains(this) || DUPLOS_4S.contains(this) || DUPLOS_4D.contains(this);
 		// a 4A não tem de dois blocos (o tombado comprido da plataforma, do macaco, da torre e do expositor é a variante que avança meio
 		// bloco na célula da frente, livre na conta)
 	}
@@ -199,7 +210,7 @@ public enum Mobilia {
 	public boolean semColisao() {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA || this.miudo() || this.naParede() || SEM_COLISAO_1D.contains(this)
 				|| SEM_COLISAO_1F.contains(this) || SEM_COLISAO_2S.contains(this) || SEM_COLISAO_2A.contains(this) || SEM_COLISAO_3I.contains(this)
-				|| SEM_COLISAO_3D.contains(this) || SEM_COLISAO_4A.contains(this) || SEM_COLISAO_4S.contains(this);
+				|| SEM_COLISAO_3D.contains(this) || SEM_COLISAO_4A.contains(this) || SEM_COLISAO_4S.contains(this) || SEM_COLISAO_4D.contains(this);
 	}
 
 	/**
@@ -210,7 +221,7 @@ public enum Mobilia {
 	public boolean naParede() {
 		return this == RELOGIO_DE_PAREDE || this == EXTINTOR || this == ESPELHO_DE_BANHEIRO || NA_PAREDE_1D.contains(this)
 				|| NA_PAREDE_1F.contains(this) || NA_PAREDE_2S.contains(this) || NA_PAREDE_2A.contains(this) || NA_PAREDE_3I.contains(this)
-				|| NA_PAREDE_3D.contains(this) || NA_PAREDE_4S.contains(this);
+				|| NA_PAREDE_3D.contains(this) || NA_PAREDE_4S.contains(this) || NA_PAREDE_4D.contains(this);
 	}
 
 	/**
@@ -219,7 +230,9 @@ public enum Mobilia {
 	 */
 	public boolean noChaoNaVariante(int variante) {
 		// a 4S (12/11/2026): o porta-prontuários caído no chão com as pastas (a 3) e o filme do negatoscópio caído (a 5)
-		return this == ARMARIO_AEREO && variante == 6 || this == PORTA_PRONTUARIOS && variante == 3 || this == NEGATOSCOPIO && variante == 5;
+		return this == ARMARIO_AEREO && variante == 6 || this == PORTA_PRONTUARIOS && variante == 3 || this == NEGATOSCOPIO && variante == 5
+				// a 4D (13/11/2026): os ganchos do trilho caídos no chão (a 5)
+				|| this == TRILHO_DE_GANCHOS && variante == 5;
 	}
 
 	/**
@@ -229,7 +242,7 @@ public enum Mobilia {
 	 * pendurado é o caído no chão: vai no chão, como os outros.
 	 */
 	public boolean noTeto() {
-		return NO_TETO_2S.contains(this) || NO_TETO_2A.contains(this);
+		return NO_TETO_2S.contains(this) || NO_TETO_2A.contains(this) || NO_TETO_4D.contains(this);
 	}
 
 	/**
@@ -282,6 +295,18 @@ public enum Mobilia {
 			case EXPOSITOR_GIRATORIO -> variante == 4 ? 10 : this.altura;
 			case CADEIRA_DE_RODAS -> variante == 3 ? 6 : variante >= 1 ? 16 : this.altura;
 			case BALANCA_ANTROPOMETRICA -> variante == 1 ? 22 : this.altura;
+			// a 4D (13/11/2026): o carrinho de assadeiras tombado (o leque no chão); as latas lado a lado, a aberta, a tombada e a amassada; a
+			// garapeira tombada; as caixas de arquivo desabadas; o cofre virado de costas; o velário tombado e as velas no chão; a balança
+			// tombada e a de coluna partida; o pneu arrancado, deitado; o carrinho de compras amassado
+			case CARRINHO_DE_ASSADEIRAS -> variante == 3 || variante == 7 ? 6 : this.altura;
+			case LATAS_DE_TINTA -> variante == 2 ? 7 : variante == 3 || variante == 4 ? 9 : variante == 5 || variante == 6 ? 6 : variante == 7 ? 5 : this.altura;
+			case MOENDA_DE_CANA -> variante == 2 ? 9 : this.altura;
+			case CAIXAS_DE_ARQUIVO -> variante == 3 ? 6 : this.altura;
+			case COFRE_ARROMBADO -> variante == 2 ? 10 : this.altura;
+			case VELARIO -> variante == 2 ? 8 : variante == 3 ? 3 : this.altura;
+			case BALANCA_DECIMAL -> variante == 2 ? 7 : variante == 3 ? 12 : this.altura;
+			case PNEU_PINTADO -> variante >= 12 ? 4 : this.altura;
+			case CARRINHO_DE_COMPRAS -> variante == 6 ? 13 : this.altura;
 			default -> this.altura;
 		};
 	}
@@ -313,7 +338,7 @@ public enum Mobilia {
 		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA
 				|| PEDEM_O_DE_CIMA_1D.contains(this) || PEDEM_O_DE_CIMA_1F.contains(this) || PEDEM_O_DE_CIMA_2S.contains(this)
 				|| PEDEM_O_DE_CIMA_2A.contains(this) || PEDEM_O_DE_CIMA_3I.contains(this) || PEDEM_O_DE_CIMA_3D.contains(this)
-				|| PEDEM_O_DE_CIMA_4A.contains(this) || PEDEM_O_DE_CIMA_4S.contains(this);
+				|| PEDEM_O_DE_CIMA_4A.contains(this) || PEDEM_O_DE_CIMA_4S.contains(this) || PEDEM_O_DE_CIMA_4D.contains(this);
 	}
 
 	/**
@@ -331,7 +356,7 @@ public enum Mobilia {
 		return this.precisaDoDeCima() || this.duplo() || PASSAM_DO_BLOCO.contains(this) || PASSAM_DO_BLOCO_1D.contains(this)
 				|| PASSAM_DO_BLOCO_1F.contains(this) || PASSAM_DO_BLOCO_2S.contains(this) || PASSAM_DO_BLOCO_2A.contains(this)
 				|| PASSAM_DO_BLOCO_3I.contains(this) || PASSAM_DO_BLOCO_3D.contains(this) || PASSAM_DO_BLOCO_4A.contains(this)
-				|| PASSAM_DO_BLOCO_4S.contains(this);
+				|| PASSAM_DO_BLOCO_4S.contains(this) || PASSAM_DO_BLOCO_4D.contains(this);
 	}
 
 	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
@@ -356,7 +381,8 @@ public enum Mobilia {
 	/** Tem o inventário (abre como baú)? */
 	public boolean guardado() {
 		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
-				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this) || GUARDADOS_4S.contains(this);
+				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this) || GUARDADOS_4S.contains(this)
+				|| GUARDADOS_4D.contains(this);
 		// a 3I não tem guardado novo
 	}
 
@@ -382,7 +408,7 @@ public enum Mobilia {
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
 				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this) || DE_MADEIRA_4A.contains(this)
-				|| DE_MADEIRA_4S.contains(this);
+				|| DE_MADEIRA_4S.contains(this) || DE_MADEIRA_4D.contains(this);
 	}
 
 	/**
@@ -398,7 +424,9 @@ public enum Mobilia {
 			// a folha e a pilha)
 			case MESA_DE_ESCRITORIO -> 11;
 			case CADEIRA_GIRATORIA -> 3;
-			case BALCAO -> 4;
+			// a 4D (13/11/2026): o 5º ao 8º desenho, a chopeira (inteira e sem uma torneira) e a máquina de café (com as xícaras e sem, o porta-filtro
+			// solto): as variantes 4 a 7 (a ficha CO 21 pedia a 4 e a 5, de quando o teto era 5; desde a base 6 da 2A, o teto é 15)
+			case BALCAO -> 8;
 			case MESA_DE_BAR -> 2;
 			// a 3I (05/11/2026): o colchão no chão da 1D ganha o em pé (a 2); a porta-pallet e o tapete, pela ficha da 3I
 			case COLCHAO_NO_CHAO -> 3;
@@ -406,8 +434,10 @@ public enum Mobilia {
 			// a 4A (06/11/2026): a ficha dela (os novos e as variantes novas do armário de aço, da caixa de papelão, do baú de pé de cama e do
 			// monitor de voo) vem antes das outras (os de hoje que ela muda têm a linha só nela)
 			// a 4S (12/11/2026): a ficha dela vem antes de todas (os de hoje que ela muda têm a linha só nela)
-			default -> VARIANTES_4S.getOrDefault(this, VARIANTES_4A.getOrDefault(this, VARIANTES_1D.getOrDefault(this, VARIANTES_1F.getOrDefault(this,
-					VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this, VARIANTES_3I.getOrDefault(this, VARIANTES_3D.getOrDefault(this, 1))))))));
+			// a 4D (13/11/2026): a ficha dela vem antes de todas (os de hoje que ela muda têm a linha só nela: o carrinho de compras, a latinha)
+			default -> VARIANTES_4D.getOrDefault(this, VARIANTES_4S.getOrDefault(this, VARIANTES_4A.getOrDefault(this, VARIANTES_1D.getOrDefault(this,
+					VARIANTES_1F.getOrDefault(this, VARIANTES_2S.getOrDefault(this, VARIANTES_2A.getOrDefault(this, VARIANTES_3I.getOrDefault(this,
+					VARIANTES_3D.getOrDefault(this, 1)))))))));
 		};
 	}
 
@@ -747,13 +777,72 @@ public enum Mobilia {
 			Map.entry(CADEIRA_DE_DENTISTA, 6), Map.entry(LIXEIRA_DE_PEDAL, 5), Map.entry(GRADE_DE_CELA, 4), Map.entry(PORTA_DE_CELA, 4),
 			Map.entry(CADEIRA_DE_RODAS, 4), Map.entry(CAMA_HOSPITALAR, 3), Map.entry(SUPORTE_DE_SORO, 3), Map.entry(CARRINHO_DE_EMERGENCIA, 3));
 
+	// ---- a ficha da 4D (a onda 4, 13/11/2026; só a 4D mexe nestas linhas; os desenhos no lab/decoracao3_4d.py) ----
+	// sem colisão: as camadas do chão (as roupas, o forro caído, o computador esvaziado, a gaveta, os cacos de louça, o skate), a persiana
+	// (na janela, como a cortina), os pendurados (a coifa e a placa do forro, no TETO: a base 1) e os de parede (o trilho de ganchos e a
+	// fuligem do velário: o CIMA); a persiana sobe ao bloco de cima (como a cortina); o cofre é o guardado (o fechado é o raríssimo, para o
+	// loot overhaul: o inventário dele nasce vazio); a mesa de pingue-pongue e o confessionário são de dois blocos; a madeira, o vime, o
+	// papelão, o pano e o shape do skate pedem o machado
+	private static final Set<Mobilia> SEM_COLISAO_4D = Set.of(COIFA, ROUPAS_NO_CHAO, PERSIANA, FORRO_CAIDO, FORRO_PENDURADO, COMPUTADOR_NO_CHAO,
+			GAVETA_NO_CHAO, CACOS_DE_LOUCA, SKATE);
+	private static final Set<Mobilia> NA_PAREDE_4D = Set.of(TRILHO_DE_GANCHOS, FULIGEM_NA_PAREDE);
+	private static final Set<Mobilia> NO_TETO_4D = Set.of(COIFA, FORRO_PENDURADO);
+	private static final Set<Mobilia> PEDEM_O_DE_CIMA_4D = Set.of(PERSIANA);
+	private static final Set<Mobilia> PASSAM_DO_BLOCO_4D = Set.of();
+	private static final Set<Mobilia> GUARDADOS_4D = Set.of(COFRE_ARROMBADO);
+	private static final Set<Mobilia> DE_MADEIRA_4D = Set.of(EXPOSITOR_DE_PAES, ROUPAS_NO_CHAO, CAIXAS_DE_ARQUIVO, GAVETA_NO_CHAO, CONFESSIONARIO, SKATE);
+	private static final Set<Mobilia> DUPLOS_4D = Set.of(MESA_DE_PINGUE_PONGUE, CONFESSIONARIO);
+	/**
+	 * As variantes da 4D (a 0 é o desenho do moveis do lab; a do carrinho de compras e a da latinha são as de hoje; o balcão tem a linha dele no
+	 * variantes): o trilho de ganchos 7 (0 a barra com três ganchos; 1 com cinco; 2 faltando ganchos, os furos; 3 solta de uma ponta, os ganchos
+	 * escorregados; 4 a ferrugem escorrida na parede; 5 os ganchos caídos no CHÃO; 6 a barra vazia), o expositor 3 (0 os três cestos; 1 um
+	 * faltando; 2 o cesto caído de boca para baixo na frente), o carrinho de assadeiras 8 (0 cheio; 1 pela metade; 2 vazio, só os trilhos; 3
+	 * tombado com as assadeiras em leque; 4 adernado sem uma roda; 5 cheio de bandejas; 6 as bandejas pela metade; 7 tombado com as bandejas),
+	 * as latas de tinta 8 (0 e 1 a pilha de 2 fechadas, o escorrido azul e o vermelho; 2 três lado a lado; 3 e 4 a aberta com a crosta e o
+	 * pincel, a cinza e a amarela; 5 e 6 tombada com a mancha seca, a azul e a verde; 7 a vazia amassada), a bancada de inox 5 (0 com as
+	 * panelas; 1 vazia; 2 com a tábua e o escorredor; 3 a prateleira de baixo caída torta; 4 uma panela tombada no chão), a coifa 4 (0 inteira;
+	 * 1 torta, um lado despencado; 2 sem os filtros; 3 a gordura escorrida), a garapeira 7 (0 a verde com o feixe; 1 a vermelha sem o motor;
+	 * 2 tombada, o volante solto; 3 a manual vermelha; 4 a verde com o bagaço espalhado; 5 a vermelha com o feixe; 6 a manual verde com o
+	 * bagaço), as roupas 6 (0 só os cabides; 1 o monte com os cabides; 2 uma blusa aberta; 3 o monte de cores frias; 4 o monte alto encostado;
+	 * 5 os cabides e uma blusa), a persiana 6 (0 bege baixada; 1 branca a meia altura; 2 cinza torta; 3 bege caída de uma ponta; 4 branca
+	 * baixada; 5 cinza a meia altura), as caixas de arquivo 5 (0 a pilha azul; 1 a amarela; 2 a de papelão pardo mofado; 3 a desabada; 4 a
+	 * azul e a amarela), o cofre 5 (0 a porta aberta e vazio; 1 a porta arrancada no chão; 2 virado de costas; 3 o dial arrancado; 4 fechado e
+	 * intacto), o forro caído 5 (0 uma placa; 1 duas sobrepostas; 2 os pedaços com o pó; 3 com o perfil torto; 4 a placa e os pedaços), o
+	 * forro pendurado 3 (0 por um canto; 1 pelo perfil torto; 2 meio solto), o computador 6 (0 o gabinete de pé aberto; 1 deitado com o
+	 * monitor de bruços; 2 o monitor de tela estourada para cima; 3 o teclado e o estabilizador; 4 o gabinete deitado e o teclado; 5 o monitor
+	 * de bruços e o estabilizador), a gaveta 5 (0 de boca para baixo; 1 de lado com a roupa; 2 duas empilhadas tortas; 3 a de aço do arquivo
+	 * com as pastas; 4 de boca para baixo, a clara), os cacos de louça 6 (0 o prato em leque, o friso azul; 1 a xícara e os cacos; 2 o copo
+	 * americano e os cacos; 3 a pilha de pratos escorregada; 4 o prato em leque, o friso verde; 5 a xícara deitada e os cacos), a mesa de
+	 * pingue-pongue 5 (0 inteira; 1 sem a rede; 2 rachada, uma metade caída; 3 sem tinta; 4 com os miúdos do lixo), o confessionário 7 (0 a
+	 * cortina roxa; 1 a vinho desbotada; 2 a cortina rasgada; 3 a porta arrancada; 4 sem o genuflexório; 5 a madeira rachada; 6 tombado de
+	 * costas), o velário 4 (0 cheio de tocos; 1 vazio; 2 tombado com os copinhos quebrados; 3 as velas derretidas no chão), a fuligem 3 (0 a
+	 * mancha alta; 1 a larga; 2 com os pingos de cera), o pneu pintado 16 (0 a 5 de pé, o amarelo, o vermelho, o azul, o verde, o branco e o
+	 * laranja; 6 a 11 os mesmos girados 45 graus; 12 a 15 arrancados e deitados ao lado, o amarelo, o azul, o vermelho e o verde), a balança 6
+	 * (0 com os pesos, a verde; 1 sem os pesos, a preta; 2 tombada; 3 a coluna partida com o travessão no chão; 4 com o saco de juta; 5 com
+	 * os pesos, a preta), o skate 8 (0 de rodas no chão; 1 de cabeça para baixo; 2 partido; 3 sem as rodas; 4 os patins; 5 o capacete; 6 de
+	 * rodas no chão, o amarelo; 7 de cabeça para baixo, o preto); e as de hoje: o carrinho de compras 7 (0 o de hoje; 1 a fila de três
+	 * encaixados; 2 a fila de dois; 3 a fila torta; 4 com as compras; 5 sem uma roda; 6 amassado) e a latinha 10 (0 a 5 as de hoje; 6 a de
+	 * conserva aberta com a tampa levantada; 7 deitada; 8 amassada; 9 enferrujada, sem o rótulo).
+	 */
+	private static final Map<Mobilia, Integer> VARIANTES_4D = Map.ofEntries(Map.entry(TRILHO_DE_GANCHOS, 7), Map.entry(EXPOSITOR_DE_PAES, 3),
+			Map.entry(CARRINHO_DE_ASSADEIRAS, 8), Map.entry(LATAS_DE_TINTA, 8), Map.entry(BANCADA_DE_INOX, 5), Map.entry(COIFA, 4),
+			Map.entry(MOENDA_DE_CANA, 7), Map.entry(ROUPAS_NO_CHAO, 6), Map.entry(PERSIANA, 6), Map.entry(CAIXAS_DE_ARQUIVO, 5),
+			Map.entry(COFRE_ARROMBADO, 5), Map.entry(FORRO_CAIDO, 5), Map.entry(FORRO_PENDURADO, 3), Map.entry(COMPUTADOR_NO_CHAO, 6),
+			Map.entry(GAVETA_NO_CHAO, 5), Map.entry(CACOS_DE_LOUCA, 6), Map.entry(MESA_DE_PINGUE_PONGUE, 5), Map.entry(CONFESSIONARIO, 7),
+			Map.entry(VELARIO, 4), Map.entry(FULIGEM_NA_PAREDE, 3), Map.entry(PNEU_PINTADO, 16), Map.entry(BALANCA_DECIMAL, 6), Map.entry(SKATE, 8),
+			Map.entry(CARRINHO_DE_COMPRAS, 7), Map.entry(LATINHA, 10));
+
 	/** O de chão que avança meio bloco na célula da FRENTE (a 4A: o tombado comprido): a célula da frente tem de estar livre e fica reservada. */
 	public boolean avancaNaFrente(int variante) {
 		return this == PLATAFORMA_DE_MANUTENCAO && variante == 4 || this == TORRE_DE_PERFUMES && variante == 5
 				|| this == EXPOSITOR_DE_REVISTAS && variante == 5 || this == MACACO_DE_AVIAO && variante == 4
 				|| this == MAQUINA_DE_EMBALAR_MALAS && variante == 4
 				// a 4S (12/11/2026): a câmara fria com a gaveta aberta (a bandeja puxada para a frente)
-				|| this == CAMARA_FRIA_DE_GAVETAS && variante != 0 && variante != 4;
+				|| this == CAMARA_FRIA_DE_GAVETAS && variante != 0 && variante != 4
+				// a 4D (13/11/2026): o carrinho de assadeiras tombado (as assadeiras e as bandejas em leque) e o adernado sem uma roda; o cofre de porta
+				// aberta e o de porta arrancada no chão da frente
+				|| this == CARRINHO_DE_ASSADEIRAS && (variante == 3 || variante == 4 || variante == 7)
+				|| this == COFRE_ARROMBADO && (variante == 0 || variante == 1);
 	}
 
 	/**

@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/velario",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_ferro_preto_gasto",
+    "d4d_ferro_preto": "devilsden_decoracao:block/d4d_ferro_preto_gasto",
+    "d4d_copinho_vermelho": "devilsden_decoracao:block/d4d_copinho_vermelho_gasto",
+    "d4d_toco": "devilsden_decoracao:block/d4d_toco_gasto",
+    "d4d_copinho_claro": "devilsden_decoracao:block/d4d_copinho_claro_gasto",
+    "d4d_cera": "devilsden_decoracao:block/d4d_cera_gasto"
+  }
+}

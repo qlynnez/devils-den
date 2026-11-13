@@ -1,0 +1,369 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado",
+    "cromado": "devilsden_decoracao:block/cromado",
+    "d4d_shape_amarelo": "devilsden_decoracao:block/d4d_shape_amarelo",
+    "d4d_lixa": "devilsden_decoracao:block/d4d_lixa"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        0,
+        4
+      ],
+      "to": [
+        10.5,
+        0.6,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            15.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            15.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.4,
+            5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.4,
+            5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            5
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            5
+          ],
+          "texture": "#cromado"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0,
+        11
+      ],
+      "to": [
+        10.5,
+        0.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            15.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            15.4,
+            10.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            11,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            11,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            12
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            12
+          ],
+          "texture": "#cromado"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        3.5
+      ],
+      "to": [
+        10,
+        1.2,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "south": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            14.8,
+            12.5,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            14.8,
+            12.5,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            10,
+            12.5
+          ],
+          "texture": "#d4d_lixa"
+        },
+        "down": {
+          "uv": [
+            6,
+            3.5,
+            10,
+            12.5
+          ],
+          "texture": "#d4d_shape_amarelo"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        2
+      ],
+      "to": [
+        10,
+        1.2,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "south": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "east": {
+          "uv": [
+            2,
+            14.8,
+            3.6,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "west": {
+          "uv": [
+            2,
+            14.8,
+            3.6,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "up": {
+          "uv": [
+            6,
+            2,
+            10,
+            3.6
+          ],
+          "texture": "#d4d_lixa"
+        },
+        "down": {
+          "uv": [
+            6,
+            2,
+            10,
+            3.6
+          ],
+          "texture": "#d4d_shape_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.8999999999999999,
+          3.6
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        12.4
+      ],
+      "to": [
+        10,
+        1.2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "south": {
+          "uv": [
+            6,
+            14.8,
+            10,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "east": {
+          "uv": [
+            12.4,
+            14.8,
+            14,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "west": {
+          "uv": [
+            12.4,
+            14.8,
+            14,
+            15.4
+          ],
+          "texture": "#d4d_shape_amarelo"
+        },
+        "up": {
+          "uv": [
+            6,
+            12.4,
+            10,
+            14
+          ],
+          "texture": "#d4d_lixa"
+        },
+        "down": {
+          "uv": [
+            6,
+            12.4,
+            10,
+            14
+          ],
+          "texture": "#d4d_shape_amarelo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.8999999999999999,
+          12.4
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/persiana_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_trilho_gasto",
+    "d4d_trilho": "devilsden_decoracao:block/d4d_trilho_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "d4d_laminas_branca": "devilsden_decoracao:block/d4d_laminas_branca_gasto",
+    "d4d_laminas_bolo": "devilsden_decoracao:block/d4d_laminas_bolo_gasto"
+  }
+}

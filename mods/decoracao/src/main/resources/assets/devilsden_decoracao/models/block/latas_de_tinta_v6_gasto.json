@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/latas_de_tinta_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_lata_verde_gasto",
+    "d4d_lata_verde": "devilsden_decoracao:block/d4d_lata_verde_gasto",
+    "d4d_crosta_verde": "devilsden_decoracao:block/d4d_crosta_verde_gasto",
+    "d4d_lata_tampa": "devilsden_decoracao:block/d4d_lata_tampa_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d4d_mancha_verde": "devilsden_decoracao:block/d4d_mancha_verde_gasto"
+  }
+}

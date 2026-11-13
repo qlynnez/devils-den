@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/expositor_de_paes_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "d4d_acrilico": "devilsden_decoracao:block/d4d_acrilico_gasto",
+    "vime": "devilsden_decoracao:block/vime_gasto",
+    "d4d_cesto_dentro": "devilsden_decoracao:block/d4d_cesto_dentro_gasto"
+  }
+}

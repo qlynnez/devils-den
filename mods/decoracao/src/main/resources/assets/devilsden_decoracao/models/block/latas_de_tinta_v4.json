@@ -1,0 +1,381 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_lata_amarela",
+    "d4d_lata_amarela": "devilsden_decoracao:block/d4d_lata_amarela",
+    "d4d_crosta_amarela": "devilsden_decoracao:block/d4d_crosta_amarela",
+    "lata": "devilsden_decoracao:block/lata",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara",
+    "d4d_cerdas": "devilsden_decoracao:block/d4d_cerdas",
+    "d4d_lata_tampa": "devilsden_decoracao:block/d4d_lata_tampa"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            9,
+            11,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "south": {
+          "uv": [
+            5,
+            9,
+            11,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "east": {
+          "uv": [
+            6,
+            9,
+            10,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "west": {
+          "uv": [
+            6,
+            9,
+            10,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            9,
+            11
+          ],
+          "texture": "#d4d_crosta_amarela"
+        },
+        "down": {
+          "uv": [
+            3,
+            7,
+            9,
+            11
+          ],
+          "texture": "#lata"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        8,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            9,
+            10,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "south": {
+          "uv": [
+            6,
+            9,
+            10,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "east": {
+          "uv": [
+            5,
+            9,
+            11,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "west": {
+          "uv": [
+            5,
+            9,
+            11,
+            16
+          ],
+          "texture": "#d4d_lata_amarela"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "texture": "#d4d_crosta_amarela"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "texture": "#lata"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        3.5,
+        8.5
+      ],
+      "to": [
+        6.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            4,
+            6.5,
+            12.5
+          ],
+          "texture": "#madeira_clara"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            4,
+            6.5,
+            12.5
+          ],
+          "texture": "#madeira_clara"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            4,
+            9.5,
+            12.5
+          ],
+          "texture": "#madeira_clara"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            4,
+            9.5,
+            12.5
+          ],
+          "texture": "#madeira_clara"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            8.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#madeira_clara"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            8.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#madeira_clara"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6,
+          6.5,
+          9
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5,
+        5.5,
+        8.2
+      ],
+      "to": [
+        7,
+        7.4,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8.6,
+            7,
+            10.5
+          ],
+          "texture": "#d4d_cerdas"
+        },
+        "south": {
+          "uv": [
+            5,
+            8.6,
+            7,
+            10.5
+          ],
+          "texture": "#d4d_cerdas"
+        },
+        "east": {
+          "uv": [
+            8.2,
+            8.6,
+            9.8,
+            10.5
+          ],
+          "texture": "#d4d_cerdas"
+        },
+        "west": {
+          "uv": [
+            8.2,
+            8.6,
+            9.8,
+            10.5
+          ],
+          "texture": "#d4d_cerdas"
+        },
+        "up": {
+          "uv": [
+            5,
+            8.2,
+            7,
+            9.8
+          ],
+          "texture": "#d4d_cerdas"
+        },
+        "down": {
+          "uv": [
+            5,
+            8.2,
+            7,
+            9.8
+          ],
+          "texture": "#d4d_cerdas"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6,
+          6.5,
+          9
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10.5,
+        0,
+        9
+      ],
+      "to": [
+        15.5,
+        0.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            15.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#d4d_lata_tampa"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            15.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#d4d_lata_tampa"
+        },
+        "east": {
+          "uv": [
+            9,
+            15.5,
+            14,
+            16.0
+          ],
+          "texture": "#d4d_lata_tampa"
+        },
+        "west": {
+          "uv": [
+            9,
+            15.5,
+            14,
+            16.0
+          ],
+          "texture": "#d4d_lata_tampa"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            9,
+            15.5,
+            14
+          ],
+          "texture": "#d4d_lata_tampa"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            9,
+            15.5,
+            14
+          ],
+          "texture": "#d4d_lata_tampa"
+        }
+      },
+      "rotation": {
+        "origin": [
+          13,
+          0,
+          11.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

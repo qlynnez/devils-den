@@ -1,0 +1,164 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_lata",
+    "d3d_lata": "devilsden_decoracao:block/d3d_lata",
+    "lata": "devilsden_decoracao:block/lata"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        2.2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13.8,
+            11,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "south": {
+          "uv": [
+            5,
+            13.8,
+            11,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "east": {
+          "uv": [
+            6,
+            13.8,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "west": {
+          "uv": [
+            6,
+            13.8,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_lata"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#lata"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ],
+          "texture": "#d3d_lata"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        2.2,
+        7
+      ],
+      "to": [
+        10,
+        2.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13.4,
+            10,
+            13.8
+          ],
+          "texture": "#lata"
+        },
+        "south": {
+          "uv": [
+            6,
+            13.4,
+            10,
+            13.8
+          ],
+          "texture": "#lata"
+        },
+        "east": {
+          "uv": [
+            7,
+            13.4,
+            9,
+            13.8
+          ],
+          "texture": "#lata"
+        },
+        "west": {
+          "uv": [
+            7,
+            13.4,
+            9,
+            13.8
+          ],
+          "texture": "#lata"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ],
+          "texture": "#lata"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ],
+          "texture": "#lata"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

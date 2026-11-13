@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/cofre_arrombado_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "d4d_cofre_verde": "devilsden_decoracao:block/d4d_cofre_verde_gasto",
+    "d4d_cofre_porta_verde": "devilsden_decoracao:block/d4d_cofre_porta_verde_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

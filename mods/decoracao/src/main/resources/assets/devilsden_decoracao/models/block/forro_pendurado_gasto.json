@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/forro_pendurado",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "d4d_forro": "devilsden_decoracao:block/d4d_forro_gasto"
+  }
+}

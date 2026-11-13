@@ -1,0 +1,155 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco",
+    "aco_branco": "devilsden_decoracao:block/aco_branco",
+    "d4d_forro": "devilsden_decoracao:block/d4d_forro"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1
+          ],
+          "texture": "#aco_branco"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1
+          ],
+          "texture": "#aco_branco"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1
+          ],
+          "texture": "#aco_branco"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1
+          ],
+          "texture": "#aco_branco"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.5,
+            16.0,
+            8.5
+          ],
+          "texture": "#aco_branco"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7.5,
+            16.0,
+            8.5
+          ],
+          "texture": "#aco_branco"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3.9,
+        8
+      ],
+      "to": [
+        13,
+        13.9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            2.1,
+            13,
+            12.1
+          ],
+          "texture": "#d4d_forro"
+        },
+        "south": {
+          "uv": [
+            3,
+            2.1,
+            13,
+            12.1
+          ],
+          "texture": "#d4d_forro"
+        },
+        "east": {
+          "uv": [
+            8,
+            2.1,
+            8.5,
+            12.1
+          ],
+          "texture": "#d4d_forro"
+        },
+        "west": {
+          "uv": [
+            8,
+            2.1,
+            8.5,
+            12.1
+          ],
+          "texture": "#d4d_forro"
+        },
+        "up": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.5
+          ],
+          "texture": "#d4d_forro"
+        },
+        "down": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.5
+          ],
+          "texture": "#d4d_forro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8.9,
+          8.25
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    }
+  ]
+}

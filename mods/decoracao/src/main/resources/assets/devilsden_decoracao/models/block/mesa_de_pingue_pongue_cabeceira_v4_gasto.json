@@ -1,0 +1,13 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_pingue_pongue_cabeceira_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/concreto_gasto",
+    "concreto": "devilsden_decoracao:block/concreto_gasto",
+    "d4d_tampo_verde": "devilsden_decoracao:block/d4d_tampo_verde_gasto",
+    "d4d_rede": "devilsden_decoracao:block/d4d_rede_gasto",
+    "lata_vermelha": "devilsden_decoracao:block/lata_vermelha_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto",
+    "jornal": "devilsden_decoracao:block/jornal_gasto",
+    "pet": "devilsden_decoracao:block/pet_gasto"
+  }
+}

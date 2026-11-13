@@ -42,6 +42,20 @@ import com.devilsden.ruinas.cidade.Volume;
  * O cadeira de dentista fica fora dos mínimos até o posto de saúde da 4R entrar (a odontologia é dele).
  */
 class Frente4STest {
+	/**
+	 * As provas desta classe são as da 4S, na regra de antes da 4D (13/11/2026: a 4D mexe no comércio, no escritório, no banco, na casa, na
+	 * praça, na escola, na igreja, na estação e nos refeitórios; a prova dela é o Frente4DTest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4D() {
+		RegraDa4D.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4D() {
+		RegraDa4D.naLinhaDoTeste(false);
+	}
+
 	/** As digitais do main a5e4e3a6 (com a 4A): a régua da regra de antes da 4S. */
 	static final Map<Tipo, Long> DO_MAIN = doMain();
 	static final long TERMINAL_DO_MAIN = 0xAA68689FFE563B60L;

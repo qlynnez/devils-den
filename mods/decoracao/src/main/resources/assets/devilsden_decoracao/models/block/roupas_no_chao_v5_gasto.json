@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/roupas_no_chao_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_blusa_vermelha_gasto",
+    "d4d_blusa_vermelha": "devilsden_decoracao:block/d4d_blusa_vermelha_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

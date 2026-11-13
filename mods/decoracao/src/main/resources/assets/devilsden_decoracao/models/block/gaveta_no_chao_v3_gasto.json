@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/gaveta_no_chao_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege_gasto",
+    "aco_bege": "devilsden_decoracao:block/aco_bege_gasto",
+    "d4d_gaveta_pastas": "devilsden_decoracao:block/d4d_gaveta_pastas_gasto"
+  }
+}

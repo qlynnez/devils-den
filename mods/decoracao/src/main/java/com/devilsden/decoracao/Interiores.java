@@ -62,7 +62,8 @@ public final class Interiores {
 		Ambiente base = Ambiente.doTipo(p.tipo());
 		List<Comodo> l;
 		// a 3D (05/11/2026): os RESTOS do muro são ao ar, como a praça e a feira
-		if (base == Ambiente.PRACA || base == Ambiente.FEIRA || base == Ambiente.RESTOS) {
+		// a 4D (13/11/2026): a PLATAFORMA da estação também (a cara nova dela, pelo Ambiente.doNome)
+		if (base == Ambiente.PRACA || base == Ambiente.FEIRA || base == Ambiente.RESTOS || base == Ambiente.PLATAFORMA_DA_ESTACAO) {
 			l = Comodos.aoAr(v);
 		} else if (base == Ambiente.SAGUAO) {
 			// a parte 3 (a 1D, 18/10/2026): o térreo do terminal partido em saguão, revista e restituição; o hangar com o teto procurado mais alto
@@ -148,7 +149,9 @@ public final class Interiores {
 			Ambiente a = ambientes[k];
 			// a 3D (05/11/2026): os ambientes dela (os pedaços ao ar, a obra, os restos) não têm receita de sempre: são refeitos no pós-passe,
 			// com o sorteio dela (o sorteio das receitas não anda)
-			if (a.da3D() || a.da4A()) {
+			// a 4D (13/11/2026): os dela (a cabine, a plataforma, o armazém) e a GARAGEM da 4R (que nascia vazia: a receita dela é da 4D, no
+			// refazer dela, com o sorteio dela; aqui, nada, como antes)
+			if (a.da3D() || a.da4A() || a.da4D() || a == Ambiente.GARAGEM) {
 				continue;
 			}
 			Arranjo arr = new Arranjo(c, estado, saqueada && a == Ambiente.VENDINHA, r, frente, a);
@@ -458,6 +461,10 @@ public final class Interiores {
 			// a onda 4 (a frente 4S, 12/11/2026): os setores e os cômodos promovidos da 4S (só no refazer da 4S)
 			case RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO -> Saude4S.receita(a, amb, n);
 			case SALA_DE_PROVAS, CARTORIO, OFICINA_DE_COSTURA, LAVANDERIA_DO_PRESIDIO -> Emergencia4S.receita(a, amb, n);
+			// a onda 4 (a frente 4D, 13/11/2026): a garagem da casa (a cara da 4R), a cabine da polícia, a plataforma e o armazém (só no refazer
+			// da 4D: as receitas de sempre os pulam)
+			case GARAGEM -> Casa4D.receita(a, amb, n);
+			case BASE_COMUNITARIA, PLATAFORMA_DA_ESTACAO, ARMAZEM -> Praca4D.receita(a, amb, n);
 			case NENHUM -> {
 			}
 		}
@@ -1634,7 +1641,9 @@ public final class Interiores {
 			// a onda 4 (a frente 4A, 06/11/2026): o aeroporto, a base, a indústria e a rua da 4A
 			Aeroporto4A.ONDE, Base4A.ONDE, Industria4A.ONDE, Rua4A.ONDE,
 			// a onda 4 (a frente 4S, 12/11/2026): a saúde e a emergência da 4S
-			Saude4S.ONDE, Emergencia4S.ONDE);
+			Saude4S.ONDE, Emergencia4S.ONDE,
+			// a onda 4 (a frente 4D, 13/11/2026): o comércio, o escritório e o banco, a casa, a praça, a escola, a igreja e a estação da 4D
+			Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1748,6 +1757,9 @@ public final class Interiores {
 		// delegacia e do presídio que a 2A deixou (a sala de provas, o cartório, a oficina de costura, a lavanderia), refeitos com o sorteio da
 		// 4S (os outros cômodos não andam)
 		Interiores4S.refazer(p, v, comodos, base, salas);
+		// a onda 4 (a frente 4D, 13/11/2026): a garagem da casa (a tralha, fora da faixa do carro), a cabine da polícia, a plataforma e o armazém,
+		// refeitos com o sorteio da 4D (os outros cômodos não andam)
+		Interiores4D.refazer(p, v, comodos, base, salas);
 		// a cadeira do CHEFE em cada andar de escritório (CHEFE dos andares): a sala de uma mesa só vira a DIRETORIA; sem ela, a sala pequena
 		// sem mesa ganha a mesa do chefe (também DIRETORIA); sem nenhuma, no salão: a ilha do chefe longe da porta, ou a cadeira de diretor na
 		// mesa (ou na baia) mais longe da porta
@@ -2002,6 +2014,14 @@ public final class Interiores {
 			}
 		}
 		Interiores4S.doPredio(p, comodos, salas);
+		// a onda 4 (a frente 4D, 13/11/2026): o pós-passe dela, DEPOIS de tudo (o da 4S não anda), com o sorteio da 4D em cada cômodo: o comércio,
+		// o escritório e o banco, a casa, a praça, a escola, a igreja e a estação; e o cofre arrombado (um por prédio)
+		for (int k = 0; k < salas.length; k++) {
+			if (salas[k] != null && salas[k].ambiente != Ambiente.NENHUM) {
+				Interiores4D.parteTres(p, salas[k], k == comodoDaCena && cena != Cena.SALA_SAQUEADA ? cena : null);
+			}
+		}
+		Interiores4D.doPredio(p, comodos, salas);
 	}
 
 

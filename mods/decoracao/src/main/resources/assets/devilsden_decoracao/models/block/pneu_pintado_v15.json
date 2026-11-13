@@ -1,0 +1,589 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_pneu_verde",
+    "d4d_pneu_verde": "devilsden_decoracao:block/d4d_pneu_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        1.5
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        3.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        12.1
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        0.0,
+        5.3076118445748826
+      ],
+      "to": [
+        3.9,
+        4.0,
+        10.692388155425117
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            5.308,
+            3.9,
+            10.692
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            5.308,
+            3.9,
+            10.692
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        12.1,
+        0.0,
+        5.3076118445748826
+      ],
+      "to": [
+        14.5,
+        4.0,
+        10.692388155425117
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            12.1,
+            5.308,
+            14.5,
+            10.692
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            12.1,
+            5.308,
+            14.5,
+            10.692
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        1.5
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        3.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        12.1
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        1.5
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        3.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            12.0,
+            3.9,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            1.5,
+            10.692,
+            3.9
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.0,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        5.3076118445748826,
+        0.0,
+        12.1
+      ],
+      "to": [
+        10.692388155425117,
+        4.0,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "south": {
+          "uv": [
+            5.308,
+            12.0,
+            10.692,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "east": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "west": {
+          "uv": [
+            12.1,
+            12.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "up": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        },
+        "down": {
+          "uv": [
+            5.308,
+            12.1,
+            10.692,
+            14.5
+          ],
+          "texture": "#d4d_pneu_verde"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.0,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/forro_caido_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_forro_gasto",
+    "d4d_forro": "devilsden_decoracao:block/d4d_forro_gasto",
+    "d4d_po": "devilsden_decoracao:block/d4d_po_gasto"
+  }
+}

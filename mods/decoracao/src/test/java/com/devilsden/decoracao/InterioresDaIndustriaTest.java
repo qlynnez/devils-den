@@ -30,6 +30,7 @@ class InterioresDaIndustriaTest {
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 	@Test
 	void aEntradaEOsLotesMobiliados() {
@@ -275,6 +276,7 @@ class InterioresDaIndustriaTest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		java.util.Map<String, Integer> n0 = new java.util.TreeMap<>();

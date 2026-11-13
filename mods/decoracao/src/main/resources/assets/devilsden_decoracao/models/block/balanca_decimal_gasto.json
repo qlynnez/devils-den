@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/balanca_decimal",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_ferro_verde_gasto",
+    "d4d_ferro_verde": "devilsden_decoracao:block/d4d_ferro_verde_gasto",
+    "d4d_chapa_xadrez": "devilsden_decoracao:block/d4d_chapa_xadrez_gasto",
+    "d4d_latao": "devilsden_decoracao:block/d4d_latao_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d4d_peso": "devilsden_decoracao:block/d4d_peso_gasto"
+  }
+}

@@ -190,6 +190,11 @@ public final class Guardados {
 			case RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO -> u < 0.3 ? Mobilia.CARRINHO_DE_EMERGENCIA : Mobilia.ARMARIO_DE_REMEDIOS;
 			case SALA_DE_PROVAS, CARTORIO -> u < 0.5 ? Mobilia.ARMARIO_DE_ARMAS : Mobilia.ARQUIVO_DE_ACO;
 			case OFICINA_DE_COSTURA, LAVANDERIA_DO_PRESIDIO -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			// a onda 4 (a 4D, 13/11/2026): a cabine da polícia guarda como a praça dela (o guardado lê o ambiente de base, e a cabine só nasce no
+			// pós-passe: por completude); a plataforma da estação e o armazém do terminal, como antes da cara deles (o tipo sem ambiente: a
+			// bancada em 60%, o armário; o barril, o tambor): nenhum guardado muda (a prova no Frente4DTest)
+			case BASE_COMUNITARIA -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			case PLATAFORMA_DA_ESTACAO, ARMAZEM -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;
 			case NENHUM -> switch (tipo) {
 				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
 				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;

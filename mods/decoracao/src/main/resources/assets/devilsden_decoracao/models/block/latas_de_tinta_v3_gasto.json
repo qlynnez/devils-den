@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/latas_de_tinta_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_lata_cinza_gasto",
+    "d4d_lata_cinza": "devilsden_decoracao:block/d4d_lata_cinza_gasto",
+    "d4d_crosta_cinza": "devilsden_decoracao:block/d4d_crosta_cinza_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "d4d_cerdas": "devilsden_decoracao:block/d4d_cerdas_gasto",
+    "d4d_lata_tampa": "devilsden_decoracao:block/d4d_lata_tampa_gasto"
+  }
+}

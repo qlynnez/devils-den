@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/cacos_de_louca_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/louca_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "d4d_xicara_dentro": "devilsden_decoracao:block/d4d_xicara_dentro_gasto",
+    "d4d_louca_azul": "devilsden_decoracao:block/d4d_louca_azul_gasto"
+  }
+}

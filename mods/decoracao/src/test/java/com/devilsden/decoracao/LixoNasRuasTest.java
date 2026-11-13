@@ -401,8 +401,10 @@ class LixoNasRuasTest {
 			}
 			System.out.println("[LixoNasRuasTest] as variantes de " + m + ": " + java.util.Arrays.toString(conta));
 			for (int v = 0; v < conta.length; v++) {
-				assertTrue(m == Mobilia.JORNAL_ENROLADO && v == LixoNasRuas.VARIANTE_DA_PORTA ? conta[v] == 0 : conta[v] > 0.03 * n, m + " a variante " + v + ": "
-						+ conta[v]);
+				// a 4D (13/11/2026): a lata de conserva (as variantes 6 a 9 da latinha) é só de dentro (a cozinha, o bar, a lanchonete): nunca na rua
+				boolean deDentro = m == Mobilia.LATINHA && v >= 6;
+				assertTrue(m == Mobilia.JORNAL_ENROLADO && v == LixoNasRuas.VARIANTE_DA_PORTA || deDentro ? conta[v] == 0 : conta[v] > 0.03 * n, m
+						+ " a variante " + v + ": " + conta[v]);
 			}
 		}
 		assertEquals(0, LixoNasRuas.variante(Mobilia.SACO_DE_LIXO, 3, 4), "o que não tem variante fica na 0");

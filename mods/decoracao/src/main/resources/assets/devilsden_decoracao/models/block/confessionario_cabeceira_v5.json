@@ -1,0 +1,364 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_madeira_rachada",
+    "d4d_madeira_rachada": "devilsden_decoracao:block/d4d_madeira_rachada",
+    "d4d_cortina_vinho": "devilsden_decoracao:block/d4d_cortina_vinho"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "south": {
+          "uv": [
+            4,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        16,
+        0.5
+      ],
+      "to": [
+        16,
+        26,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            6,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        26,
+        0
+      ],
+      "to": [
+        16,
+        28,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            6
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            6
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            6
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            6
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "up": {
+          "uv": [
+            3,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "down": {
+          "uv": [
+            3,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        0,
+        1.5
+      ],
+      "to": [
+        4,
+        13,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            3,
+            4,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            3,
+            4,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            3,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            1.5,
+            4,
+            14.5
+          ],
+          "texture": "#d4d_madeira_rachada"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            1.5,
+            4,
+            14.5
+          ],
+          "texture": "#d4d_madeira_rachada"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        13,
+        1.5
+      ],
+      "to": [
+        4.0,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.4,
+            0.0,
+            4.0,
+            3
+          ],
+          "texture": "#d4d_cortina_vinho"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            0.0,
+            4.0,
+            3
+          ],
+          "texture": "#d4d_cortina_vinho"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            3
+          ],
+          "texture": "#d4d_cortina_vinho"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        16,
+        1.5
+      ],
+      "to": [
+        4.0,
+        24.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.4,
+            7.5,
+            4.0,
+            16.0
+          ],
+          "texture": "#d4d_cortina_vinho"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            7.5,
+            4.0,
+            16.0
+          ],
+          "texture": "#d4d_cortina_vinho"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            14.5,
+            16.0
+          ],
+          "texture": "#d4d_cortina_vinho"
+        }
+      }
+    }
+  ]
+}

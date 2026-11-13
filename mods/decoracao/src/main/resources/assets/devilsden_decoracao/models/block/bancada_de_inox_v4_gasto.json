@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/bancada_de_inox_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d4d_aluminio": "devilsden_decoracao:block/d4d_aluminio_gasto",
+    "d4d_panela_dentro": "devilsden_decoracao:block/d4d_panela_dentro_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

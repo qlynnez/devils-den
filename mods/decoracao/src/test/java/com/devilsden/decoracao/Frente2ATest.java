@@ -49,6 +49,7 @@ class Frente2ATest {
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 	/** As digitais do main f4360468 (o DigitaisDa2STest: as de antes da 2S e as do hospital e da farmácia com a 2S). */
 	static Map<Tipo, Long> doMain() {
@@ -123,6 +124,7 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
@@ -149,6 +151,7 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
 		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
@@ -192,6 +195,7 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 		// nos cômodos que a 2A não refaz (nem a cena dela, nem os pedaços a céu aberto), todo móvel de antes continua (o lugar, o móvel, o rumo,
 		// o estado e a variante; ou a troca no lugar da 2A), e o que é novo é da lista da 2A; os emprestados de antes ficam
 		int iguais = 0;
@@ -480,6 +484,7 @@ class Frente2ATest {
 		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 		// nos internacionais com o alto cortado: na regra de antes, nenhum cômodo tem a fileira (e nenhum balcão); com a 2A, o saguão a céu aberto
 		// ganha o check-in em 80% dos lugares, gasto pelo tempo; os cômodos de antes saem iguais (os pedaços novos vêm no fim)
 		SplittableRandom r = new SplittableRandom(0x2A_CE0L);

@@ -30,12 +30,14 @@ class DigitalDosInterioresDaBaseTest {
 	void naRegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(true);
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 	}
 
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4A() {
 		RegraDa4A.naLinhaDoTeste(false);
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 	static final long DE_ANTES = 0x455A4F7BADE81B8BL;
 

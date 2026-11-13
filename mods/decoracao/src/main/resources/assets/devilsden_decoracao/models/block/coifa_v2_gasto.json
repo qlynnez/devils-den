@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/coifa_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_coifa_gasto",
+    "d4d_coifa": "devilsden_decoracao:block/d4d_coifa_gasto",
+    "d4d_coifa_sem_filtro": "devilsden_decoracao:block/d4d_coifa_sem_filtro_gasto"
+  }
+}

@@ -41,11 +41,13 @@ class Frente2STest {
 	@org.junit.jupiter.api.BeforeEach
 	void naRegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 	}
 
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 
 	/** Os hospitais da amostra (de 3 a 6 andares, como os das vilas e das metrópoles) e o mobiliado de cada um. */
