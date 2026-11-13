@@ -91,12 +91,13 @@ public final class Interiores4D {
 		Praca4D.parteTres(p, s, arranjo(p, s, DA_PRACA), cena);
 	}
 
-	/** O do prédio inteiro (depois do pós-passe de todos os cômodos): o cofre arrombado (um por prédio). */
+	/** O do prédio inteiro (depois do pós-passe de todos os cômodos): o cofre arrombado e a mesa de pingue-pongue (um por prédio). */
 	static void doPredio(Predio p, List<Comodo> comodos, Interiores.Sala[] salas) {
 		if (!RegraDa4D.ativa()) {
 			return;
 		}
 		Escritorio4D.doPredio(p, comodos, salas);
+		Praca4D.doPredio(p, comodos, salas);
 	}
 
 	/**

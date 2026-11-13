@@ -200,7 +200,7 @@ public enum Mobilia {
 	public boolean passavel() {
 		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS
 				|| this == PORTA_DE_CELA || this == PAPEIS_ESPALHADOS || this == LIVROS_CAIDOS || this.naLaje() || this.semColisao()
-				|| PASSAVEIS_2A.contains(this);
+				|| PASSAVEIS_2A.contains(this) || PASSAVEIS_4D.contains(this);
 	}
 
 	/**
@@ -545,6 +545,8 @@ public enum Mobilia {
 	private static final Set<Mobilia> NA_PAREDE_2A = Set.of(QUADRO_DE_INVESTIGACAO, RISCOS_NA_PAREDE);
 	private static final Set<Mobilia> NO_TETO_2A = Set.of(PAINEL_DE_PALHETAS, MONITOR_DE_VOO, PLACA_DE_PICTOGRAMA);
 	private static final Set<Mobilia> PASSAVEIS_2A = Set.of(PORTICO_DETECTOR);
+	/** A 4D (13/11/2026): o pneu pintado meio enterrado (8 px à mostra: o jogador passa por cima, como a cesta; com a colisão baixa). */
+	private static final Set<Mobilia> PASSAVEIS_4D = Set.of(PNEU_PINTADO);
 	private static final Set<Mobilia> PEDEM_O_DE_CIMA_2A = Set.of();
 	private static final Set<Mobilia> PASSAM_DO_BLOCO_2A = Set.of(ESTEIRA_DE_BAGAGEM, CARRINHO_DE_BAGAGEM);
 	private static final Set<Mobilia> GUARDADOS_2A = Set.of();
