@@ -1,0 +1,495 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_vidro_americano",
+    "d3i_vidro_americano": "devilsden_decoracao:block/d3i_vidro_americano",
+    "d3i_copo_dentro": "devilsden_decoracao:block/d3i_copo_dentro"
+  },
+  "elements": [
+    {
+      "from": [
+        8.75,
+        0,
+        8.75
+      ],
+      "to": [
+        11.25,
+        3.5,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.75,
+            12.5,
+            11.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            8.75,
+            12.5,
+            11.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            8.75,
+            12.5,
+            11.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            8.75,
+            12.5,
+            11.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "down": {
+          "uv": [
+            8.75,
+            8.75,
+            11.25,
+            11.25
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      }
+    },
+    {
+      "from": [
+        8.6,
+        3.1,
+        8.6
+      ],
+      "to": [
+        11.4,
+        3.6,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.6,
+            12.4,
+            11.4,
+            12.9
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            8.6,
+            12.4,
+            11.4,
+            12.9
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            8.6,
+            12.4,
+            11.4,
+            12.9
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            8.6,
+            12.4,
+            11.4,
+            12.9
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      }
+    },
+    {
+      "from": [
+        3.75,
+        0,
+        3.75
+      ],
+      "to": [
+        6.25,
+        1,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.75,
+            15,
+            6.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            15,
+            6.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            3.75,
+            15,
+            6.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            3.75,
+            15,
+            6.25,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d3i_copo_dentro"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            3.75,
+            6.25,
+            6.25
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        1.2000000000000002,
+        0.3,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            15.7,
+            1.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.7,
+            1.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            2,
+            15.7,
+            4,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            2,
+            15.7,
+            4,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            2,
+            1.2,
+            4
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            2,
+            1.2,
+            4
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0.6000000000000001,
+          0,
+          3
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        1
+      ],
+      "to": [
+        8.2,
+        0.3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            15.7,
+            8.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            7,
+            15.7,
+            8.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            1,
+            15.7,
+            3,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            1,
+            15.7,
+            3,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            7,
+            1,
+            8.2,
+            3
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "down": {
+          "uv": [
+            7,
+            1,
+            8.2,
+            3
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.6,
+          0,
+          2
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        8
+      ],
+      "to": [
+        3.2,
+        0.3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15.7,
+            3.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            2,
+            15.7,
+            3.2,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            8,
+            15.7,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            8,
+            15.7,
+            10,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            3.2,
+            10
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "down": {
+          "uv": [
+            2,
+            8,
+            3.2,
+            10
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.5999999999999996,
+          0,
+          9
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        8.5,
+        0,
+        7
+      ],
+      "to": [
+        9.7,
+        0.3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            15.7,
+            9.7,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            15.7,
+            9.7,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "east": {
+          "uv": [
+            7,
+            15.7,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "west": {
+          "uv": [
+            7,
+            15.7,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            7,
+            9.7,
+            9
+          ],
+          "texture": "#d3i_vidro_americano"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            7,
+            9.7,
+            9
+          ],
+          "texture": "#d3i_vidro_americano"
+        }
+      }
+    }
+  ]
+}

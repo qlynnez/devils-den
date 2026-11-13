@@ -1,0 +1,80 @@
+# A FRENTE 4D (13/11/2026): a rodada de conserto 3, num mundo NOVO (teste_d3_4d_i), a semente 20261003, no código final: o cabide refeito de novo (o triângulo de 6 por 3 com o gancho, de plástico claro e de arame: o de antes, preto e achatado, lia como pistola) na vitrine e nas roupas do mundo, e as fotos que a _h deixou.
+mundo teste_d3_4d_i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4d vitrine
+sincronizar 3000
+esperar 200
+comando dd decoracao4d vitrine ver 7 0
+comando tp @s ~0.40 ~-0.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_roupas_no_chao_0_2_i
+comando dd decoracao4d vitrine ver 7 1
+comando tp @s ~0.40 ~-0.62 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_roupas_no_chao_3_5_i
+comando dd decoracao4d vitrine ver 7 0
+comando tp @s ~1.00 ~-0.85 ~-2.00 -85 40
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_roupas_no_chao_0_perto_i
+comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir roupas_quarto 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_quarto_0_i
+comando dd decoracao4d ir roupas_guarda_roupa 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_guarda_roupa_0_i
+comando dd decoracao4d ir roupas_lavanderia 1 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_lavanderia_0_i
+comando dd decoracao4d ir roupas_loja 1 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_loja_0_i
+comando dd decoracao4d ir roupas_loja 2 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_loja_1_i
+comando dd decoracao4d ir cafeteira 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_0_i
+comando dd decoracao4d ir cafeteira 1 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_1_i
+comando dd decoracao4d ir velario_tombado 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_velario_tombado_0_i
+comando dd decoracao4d ir expositor_tombado 0 frente 3 0
+sincronizar 25000
+esperar 416
+foto d4d_expositor_tombado_0_i
+comando dd decoracao4d ir coifa_caida 1 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_caida_0_i
+comando tp @s -2838.5 66.0 -4593.5 -90 10
+sincronizar 25000
+esperar 300
+foto d4d_cabine_porta_i
+comando tp @s -2832.4 66.1 -4593.5 90 18
+sincronizar 25000
+esperar 300
+foto d4d_cabine_dentro_i

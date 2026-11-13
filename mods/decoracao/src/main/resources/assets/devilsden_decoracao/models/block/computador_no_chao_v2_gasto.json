@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/computador_no_chao_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_preto_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d4d_tela_estourada": "devilsden_decoracao:block/d4d_tela_estourada_gasto"
+  }
+}

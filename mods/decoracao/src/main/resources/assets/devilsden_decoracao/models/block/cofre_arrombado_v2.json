@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_cofre_verde",
+    "d4d_cofre_verde": "devilsden_decoracao:block/d4d_cofre_verde",
+    "d4d_cofre_porta_verde": "devilsden_decoracao:block/d4d_cofre_porta_verde"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            16.0
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            16.0
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            13,
+            15
+          ],
+          "texture": "#d4d_cofre_porta_verde"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            13,
+            15
+          ],
+          "texture": "#d4d_cofre_verde"
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        10,
+        2.2
+      ],
+      "to": [
+        12.8,
+        10.6,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.2,
+            5.4,
+            12.8,
+            6
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "south": {
+          "uv": [
+            3.2,
+            5.4,
+            12.8,
+            6
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "east": {
+          "uv": [
+            2.2,
+            5.4,
+            14.8,
+            6
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "west": {
+          "uv": [
+            2.2,
+            5.4,
+            14.8,
+            6
+          ],
+          "texture": "#d4d_cofre_verde"
+        },
+        "up": {
+          "uv": [
+            3.2,
+            2.2,
+            12.8,
+            14.8
+          ],
+          "texture": "#d4d_cofre_porta_verde"
+        },
+        "down": {
+          "uv": [
+            3.2,
+            2.2,
+            12.8,
+            14.8
+          ],
+          "texture": "#d4d_cofre_verde"
+        }
+      }
+    }
+  ]
+}

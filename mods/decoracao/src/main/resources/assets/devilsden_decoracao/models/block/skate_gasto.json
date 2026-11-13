@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/skate",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d4d_rodinha": "devilsden_decoracao:block/d4d_rodinha_gasto",
+    "d4d_shape_azul": "devilsden_decoracao:block/d4d_shape_azul_gasto",
+    "d4d_lixa": "devilsden_decoracao:block/d4d_lixa_gasto"
+  }
+}

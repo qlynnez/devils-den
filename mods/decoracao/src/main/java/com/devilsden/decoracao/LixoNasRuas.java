@@ -642,13 +642,17 @@ public final class LixoNasRuas {
 	// calçada. Os números são proposta do agente; as medidas, no LixoNasRuasTest.
 
 	/**
-	 * Os cômodos dos miúdos de verdade da 1F dentro dos prédios (a latinha no bar, na lanchonete e na cozinha; a PET; o jornal e as revistas
-	 * na sala): NENHUM nesta onda. O InterioresTest (da 1D) só deixa o pós-passe pôr no chão os novos da lista dele (o NOVOS_DO_CHAO); a costura
-	 * acrescenta lá a latinha, a PET, o jornal e as revistas e liga o nosComodos. Os miúdos de dentro da 1F estão nas bases e no metrô.
+	 * Os cômodos dos miúdos de verdade da 1F dentro dos prédios: VAZIO, de propósito. A costura foi para a 4D (o corte 1, 13/11/2026): os miúdos
+	 * de verdade nos cômodos da cidade estão no Cortes4D (o ONDE dele, na união da parte 3), no fim do pós-passe da 4D (Interiores4D.parteTres);
+	 * o gancho daqui rodaria no Sala.completar, antes dos pós-passes das frentes de antes, e tomaria as células delas (a prova do limite cairia).
+	 * Os miúdos de dentro da 1F estão nas bases e no metrô.
 	 */
 	static final java.util.Map<Mobilia, java.util.Set<Ambiente>> ONDE_DENTRO = java.util.Map.of();
 
-	/** Os miúdos de verdade num cômodo do pós-passe (chamado no fim do Interiores.Sala.completar, com o sorteio próprio): nada nesta onda. */
+	/**
+	 * Os miúdos de verdade num cômodo do pós-passe (chamado no fim do Interiores.Sala.completar, com o sorteio próprio): NADA, de propósito (a
+	 * costura foi para o Cortes4D, no fim do pós-passe da 4D: ver o ONDE_DENTRO).
+	 */
 	static void nosComodos(Interiores.Sala s) {
 	}
 
@@ -835,8 +839,10 @@ public final class LixoNasRuas {
 			temRua |= t.rua();
 		}
 		if (!temRua) {
-			// a 3I: os ganchos longe da rua (o miolo do parque, o presídio fora da cidade); nada na regra de antes
-			return Rua3I.semRua(level, x0, z0, rodovias);
+			// a 3I: os ganchos longe da rua (o miolo do parque, o presídio fora da cidade); nada na regra de antes. A 4D (13/11/2026): os miúdos
+			// da obra parada no lote atrás do tapume (o chunk do lote pode não ter rua)
+			boolean semRua = Rua3I.semRua(level, x0, z0, rodovias);
+			return Rua4D.construir(level, x0, z0, rodovias) | semRua;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
@@ -881,6 +887,9 @@ public final class LixoNasRuas {
 		// a onda 3 (a frente 3I, 05/11/2026): a rua da 3I (o saco rasgado no lugar dos sacos, a calçada da frente, o enganchado, o vento, os
 		// abrigos, os postes, a barricada e a banca); na regra de antes, nada
 		fez |= Rua3I.construir(level, x0, z0, rodovias, montes);
+		// a onda 4 (a frente 4D, 13/11/2026): os miúdos da obra parada (a vala, o tapume) e os sacos junto da caçamba de entulho; na regra de
+		// antes, nada
+		fez |= Rua4D.construir(level, x0, z0, rodovias);
 		return fez;
 	}
 }

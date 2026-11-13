@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/gaveta_no_chao",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "d4d_fundo_de_gaveta": "devilsden_decoracao:block/d4d_fundo_de_gaveta_gasto"
+  }
+}

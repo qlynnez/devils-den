@@ -1,0 +1,137 @@
+# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, o escritório, o banco e a casa da metrópole (a torre, a diretoria, a vendinha, o quarto, a cozinha) e os cortes de dentro, num mundo NOVO (teste_d3_4d_c), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); o alto (a coifa, o forro pendurado) com a câmera no piso olhando para cima; ao ar, a 4 a 6 blocos.
+mundo teste_d3_4d_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir persiana 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_persiana_0
+comando dd decoracao4d ir persiana_meia 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_persiana_meia_0
+comando dd decoracao4d ir persiana_torta 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_persiana_torta_0
+comando dd decoracao4d ir persiana_caida 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_persiana_caida_0
+comando dd decoracao4d ir caixas_de_arquivo 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_caixas_de_arquivo_0
+comando dd decoracao4d ir caixas_desabadas 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_caixas_desabadas_0
+comando dd decoracao4d ir cofre 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cofre_0
+comando dd decoracao4d ir cofre_porta_arrancada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cofre_porta_arrancada_0
+comando dd decoracao4d ir cofre_virado 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cofre_virado_0
+comando dd decoracao4d ir cofre_sem_dial 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cofre_sem_dial_0
+comando dd decoracao4d ir cofre_fechado 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cofre_fechado_0
+comando dd decoracao4d ir forro 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_forro_0
+comando dd decoracao4d ir forro_pendurado 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_forro_pendurado_0
+comando dd decoracao4d ir computador 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_computador_0
+comando dd decoracao4d ir computador_tela_estourada 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_computador_tela_estourada_0
+comando dd decoracao4d ir computador_teclado 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_computador_teclado_0
+comando dd decoracao4d ir computador_eletronicos 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_computador_eletronicos_0
+comando dd decoracao4d ir gaveta 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_gaveta_0
+comando dd decoracao4d ir gaveta_cozinha 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_gaveta_cozinha_0
+comando dd decoracao4d ir gaveta_de_aco 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_gaveta_de_aco_0
+comando dd decoracao4d ir cacos 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_cacos_0
+comando dd decoracao4d ir cacos_bar 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_cacos_bar_0
+comando dd decoracao4d ir miudos_bar 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_miudos_bar_0
+comando dd decoracao4d ir miudos_sala 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_miudos_sala_0
+comando dd decoracao4d ir copo_escritorio 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_copo_escritorio_0
+comando dd decoracao4d ir miudos_escola 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_miudos_escola_0
+comando dd decoracao4d ir conserva 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_conserva_0
+comando dd decoracao4d ir porta_pallet_desabada 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d4d_porta_pallet_desabada_0
+comando dd decoracao4d ir torno_mecanica 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_torno_mecanica_0
+comando dd decoracao4d ir skate_quarto 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_skate_quarto_0
+comando dd decoracao4d ir lixo_terreo 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_lixo_terreo_0

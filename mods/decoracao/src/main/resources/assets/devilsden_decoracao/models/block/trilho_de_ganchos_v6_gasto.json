@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/trilho_de_ganchos_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto"
+  }
+}

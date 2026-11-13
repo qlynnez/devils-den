@@ -1691,6 +1691,42 @@ A saúde e a emergência por dentro (o pedido e o que a frente fez: [[14-a-decor
   noturna), a cadeira de dentista no mundo, o abrigo com o acionador de mais longe (`frente 4 0`: o de 3 saiu cortado na beira de cima) e a
   lavadora do presídio de perto (a lavanderia pelo meio deixava as lavadoras longe, atrás do entulho).
 
+### A frente 4D da decoração parte 3 (13/11/2026): o /dd decoracao4d, a vitrine e os roteiros d3-4d
+O comércio, o escritório, a casa, a praça, a igreja e a estação por dentro, e os cortes (o pedido e o que a frente fez: [[14-a-decoracao]],
+"A parte 3, a frente 4D"). O comando do dev (`IrNa4D`, registrado no `DevilsDenDev`), no molde do da 4S:
+- `/dd decoracao4d origem X Z`, `/dd decoracao4d ir COISA INDICE VISTA DIST ALT` e `/dd decoracao4d contar RAIO`, como os da 4S. As COISAS
+  (107): cada linha e cada variante que vale mostrar (`fila_de_carrinhos`, `trilho_solto`, `expositor_tombado`, `assadeiras_leque`,
+  `coifa_gordura`, `moenda_bagaco`, `chopeira`, `persiana_caida`, `cofre_fechado`, `forro_pendurado`, `computador_tela_estourada`,
+  `gaveta_de_aco`, `cacos_bar`, `pingue_pongue_escola`, `pneus_minhoca`, `confessionario_tombado`, `velas_no_chao`, `balanca_plataforma`...),
+  os cômodos refeitos (`garagem_latas` a `garagem_mancha`, `cabine`), os cortes (`miudos_bar`, `conserva`, `porta_pallet_desabada`,
+  `torno_mecanica`, `bandejao_presidio`, `lixo_terreo`) e a rua pela conta (`obra_vala`, `obra_tapume`, `sacos_cacamba`, `bota_fora` pelo
+  `Rua4D.miudos`; `ambulante_metro` pelo `Rua4D.ambulantes`). O que fica no alto (a coifa na parede, o forro pendurado) mira dois acima do
+  piso, e a câmera anda na altura do piso e olha para cima (com a câmera no alto, a cabeça batia no teto e a foto saía de 1 bloco); desde a
+  passada de juiz (13/11/2026), toda câmera anda no piso debaixo do alvo (o de parede fica acima dele) e passa pelos móveis da decoração (o
+  `BlocoMovel`), parando no resto (a parede, o teto, o telhado de escada e de laje, o vidro), e não fica dentro de um móvel (recua para o
+  alvo até o ar): com o ALT 1 e a parada em todo bloco, a cabeça batia no teto do cômodo de 3 de alto e, nos cômodos apertados, a gôndola e
+  o balcão deixavam a câmera colada no alvo (as fotos pretas e as de parede da `d3-4d_b` e da `d3-4d_c`); parando só no bloco cheio, ela
+  entrou no telhado da igreja; parando dentro do banco da igreja, a foto só mostrou o lado de dentro dele. As buscas
+  alargam a 2.000, 6.000 e 16.000 (a cidade) e a 4.000, 16.000 e 32.000 (a rua, o presídio, a estação, o terminal e as raras: a balança da
+  estação saiu a 28.525 blocos da origem no teste).
+- `/dd decoracao4d vitrine` e `/dd decoracao4d vitrine ver N K`: o tablado (`VitrineDa4D`: uma fileira por bloco novo, as variantes novas
+  dos de hoje e a dos tombados, 27 fileiras; a parede de concreto atrás do encostado e do de parede, a janela da persiana, o fogão debaixo da
+  coifa, o teto do forro pendurado, as costas do confessionário) e a câmera do oeste na janela K (3 peças) da fileira N.
+- O teste `Decoracao4DNasBuscasTest` (dev): no mundo da semente 20261003, a partir da metrópole das rodadas (-2720, -4573), as coisas que o
+  pedido exige se acham dentro das buscas; a saída dá o lugar e a distância de cada uma.
+- Os roteiros (escritos pelo `gera_vitrine.py` e pelo `gera_mundo.py` do scratchpad da frente), cada um no mundo novo dele, com a visão
+  noturna e a espera de 25 s na chegada: `d3-4d` (`teste_d3_4d`: a vitrine de perto, 65 fotos, de 3 em 3 variantes, a câmera a 2,4 a 3,9
+  blocos conforme o tamanho da peça), `d3-4d_b` (`teste_d3_4d_b`: o comércio da metrópole, 28), `d3-4d_c` (o escritório, o banco, a casa e
+  os cortes de dentro, 31), `d3-4d_d` (a garagem e a cabine de dois lados com a câmera baixa, a praça, a obra, o bota-fora e a metrópole do
+  terminal, 25), `d3-4d_e` (as vilas longe, 17) e `d3-4d_f` (os mais longe: a estação da vila, o presídio, as moendas e o ambulante do metrô, 11);
+  a `_b` e a `_c` rodaram com a câmera de antes (o ALT 1); da `_d` em diante, o ALT 0 e o modo espectador. As de conserto (o `gera_g.py`):
+  `d3-4d_g` (`teste_d3_4d_g`: a vitrine das peças refeitas e do confessionário de frente, o cofre da porta forçada, e 15 do mundo de novo,
+  26) e `d3-4d_h` (`teste_d3_4d_h`: o resto do mundo de novo e a cabine da polícia pelo `tp` absoluto, da porta e na diagonal, o lugar lido
+  no save da `_d`, 23) e `d3-4d_i` (`teste_d3_4d_i`: o cabide refeito de novo na vitrine e nas roupas do mundo, a máquina de café, o
+  velário tombado, o expositor tombado, a coifa caída e a cabine pela porta, a oeste, e de dentro da parede do leste, no espectador; a da
+  `_h` tinha mirado a parede do leste, sem a porta, 15). A vitrine do confessionário põe o rumo 0 (a frente para o oeste, a câmera; no rumo
+  3 a foto só via as costas).
+
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
 trás aberta e os malotes) e o 18 (o arrombado capotado): agora 19 itens, do 0 ao 18; a DA 3O põe o POSTE DE MADEIRA atrás dos transformadores

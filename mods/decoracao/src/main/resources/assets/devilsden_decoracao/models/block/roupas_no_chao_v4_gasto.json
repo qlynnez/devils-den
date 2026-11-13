@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/roupas_no_chao_v4",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_roupa_quente_gasto",
+    "d4d_roupa_quente": "devilsden_decoracao:block/d4d_roupa_quente_gasto",
+    "d4d_roupa_fria": "devilsden_decoracao:block/d4d_roupa_fria_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

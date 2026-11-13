@@ -1,0 +1,114 @@
+# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, a garagem e a cabine (de dois lados, a câmera baixa), a praça, a obra e o bota-fora perto, e a metrópole do terminal, num mundo NOVO (teste_d3_4d_d), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, na altura dos olhos de quem está no piso (o ALT 0: a câmera anda no piso debaixo do alvo e passa pelos móveis), no modo espectador, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); ao ar, a 4 a 6 blocos.
+mundo teste_d3_4d_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir garagem_latas 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_latas_0
+comando dd decoracao4d ir garagem_latas 0 outro_lado 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_latas_1
+comando dd decoracao4d ir garagem_caixas 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_caixas_0
+comando dd decoracao4d ir garagem_caixas 0 outro_lado 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_caixas_1
+comando dd decoracao4d ir garagem_carrinho_de_mao 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_carrinho_de_mao_0
+comando dd decoracao4d ir garagem_carrinho_de_mao 0 outro_lado 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_carrinho_de_mao_1
+comando dd decoracao4d ir garagem_material 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_material_0
+comando dd decoracao4d ir garagem_mancha 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_garagem_mancha_0
+comando dd decoracao4d ir cabine 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cabine_0
+comando dd decoracao4d ir cabine 0 outro_lado 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cabine_1
+comando dd decoracao4d ir pingue_pongue 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d4d_pingue_pongue_0
+comando dd decoracao4d ir skate_pista 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_skate_pista_0
+comando dd decoracao4d ir confessionario_rasgado 0 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d4d_confessionario_rasgado_0
+comando dd decoracao4d ir obra_vala 0 diagonal 4 2
+sincronizar 25000
+esperar 416
+foto d4d_obra_vala_0
+comando dd decoracao4d ir sacos_cacamba 0 diagonal 4 2
+sincronizar 25000
+esperar 416
+foto d4d_sacos_cacamba_0
+comando dd decoracao4d ir bota_fora 0 diagonal 6 3
+sincronizar 25000
+esperar 416
+foto d4d_bota_fora_0
+comando dd decoracao4d ir moenda_manual 0 diagonal 4 2
+sincronizar 25000
+esperar 416
+foto d4d_moenda_manual_0
+comando dd decoracao4d ir pneus 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d4d_pneus_0
+comando dd decoracao4d ir velas_no_chao 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_velas_no_chao_0
+comando dd decoracao4d ir pingue_pongue_escola 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d4d_pingue_pongue_escola_0
+comando dd decoracao4d ir assadeiras_adernado 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_assadeiras_adernado_0
+comando dd decoracao4d ir bancada_prateleira_caida 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_bancada_prateleira_caida_0
+comando dd decoracao4d ir coifa_caida 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_caida_0
+comando dd decoracao4d ir obra_tapume 0 diagonal 4 2
+sincronizar 25000
+esperar 416
+foto d4d_obra_tapume_0
+comando dd decoracao4d ir balanca_armazem 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_balanca_armazem_0

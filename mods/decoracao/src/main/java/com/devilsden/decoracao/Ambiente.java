@@ -240,7 +240,19 @@ public enum Ambiente {
 	/** A OFICINA DE COSTURA do presídio (a oficina do 2º pavilhão, numa parte dos presídios): as máquinas de costura em fileira, os cestos. */
 	OFICINA_DE_COSTURA,
 	/** A LAVANDERIA do presídio (o térreo grande do 3º pavilhão): as lavadoras industriais na parede, os cestos, as mesas de dobrar. */
-	LAVANDERIA_DO_PRESIDIO;
+	LAVANDERIA_DO_PRESIDIO,
+	// ================================================================ a decoração parte 3, onda 4 (a frente 4D, 13/11/2026; a lista §3.1, §3.17 e o corte 11)
+	// A CABINE DA POLÍCIA da praça e do parque (a base comunitária da 4R: o cômodo de dentro dela, Obras4R.cabine), refeita com a receita
+	// dela e o sorteio da 4D (Praca4D.cabines): o Interiores.ambientes não muda (o cômodo de 2 células segue a PRACA na base). A PLATAFORMA
+	// da estação e o ARMAZÉM do terminal (os tipos das Ruínas que eram NENHUM): as caras novas da 4D pelo Ambiente.doNome (a balança
+	// decimal, a divergência 1 do pedido: "as linhas novas da PLATAFORMA (ao ar) e do ARMAZEM"); nenhum móvel deles nas receitas de sempre,
+	// todos refeitos com o sorteio da 4D; o guardado deles, o de antes (o do tipo sem ambiente).
+	/** A CABINE DA POLÍCIA (a base comunitária da praça e do parque): o balcão, a cadeira, a central de rádio. */
+	BASE_COMUNITARIA,
+	/** A PLATAFORMA da estação (ao ar, debaixo do abrigo): a balança decimal de pesar carga. */
+	PLATAFORMA_DA_ESTACAO,
+	/** O ARMAZÉM do terminal de carga (o galpão da ferrovia): a balança decimal junto da porta do cais. */
+	ARMAZEM;
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
@@ -283,6 +295,11 @@ public enum Ambiente {
 		if (a == NENHUM && ("ESQUELETO".equals(nome) || "MURO".equals(nome)) && RegraDa3D.ativa()) {
 			return "ESQUELETO".equals(nome) ? OBRA : RESTOS;
 		}
+		// a 4D (13/11/2026; a divergência 1): a PLATAFORMA da estação (ao ar) e o ARMAZEM do terminal deixam de ser NENHUM (a balança decimal); na
+		// regra de antes da 4D e no mundo sem a parte 3, os de antes
+		if (a == NENHUM && ("PLATAFORMA".equals(nome) || "ARMAZEM".equals(nome)) && RegraDa4D.ativa()) {
+			return "PLATAFORMA".equals(nome) ? PLATAFORMA_DA_ESTACAO : ARMAZEM;
+		}
 		return a;
 	}
 
@@ -313,6 +330,14 @@ public enum Ambiente {
 	public boolean da4S() {
 		return this == RAIO_X || this == LAVANDERIA_HOSPITALAR || this == NECROTERIO || this == SALA_DE_PROVAS || this == CARTORIO
 				|| this == OFICINA_DE_COSTURA || this == LAVANDERIA_DO_PRESIDIO;
+	}
+
+	/**
+	 * O ambiente é da 4D (a cabine da polícia, a plataforma da estação, o armazém do terminal): nenhum móvel nas receitas de sempre (refeitos
+	 * com o sorteio da 4D).
+	 */
+	public boolean da4D() {
+		return this == BASE_COMUNITARIA || this == PLATAFORMA_DA_ESTACAO || this == ARMAZEM;
 	}
 
 	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */

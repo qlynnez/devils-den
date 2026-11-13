@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/pneu_pintado_v9",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_pneu_verde_gasto",
+    "d4d_pneu_verde": "devilsden_decoracao:block/d4d_pneu_verde_gasto"
+  }
+}

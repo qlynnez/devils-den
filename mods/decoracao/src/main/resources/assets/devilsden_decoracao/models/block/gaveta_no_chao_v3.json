@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege",
+    "aco_bege": "devilsden_decoracao:block/aco_bege",
+    "d4d_gaveta_pastas": "devilsden_decoracao:block/d4d_gaveta_pastas"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            12.5,
+            12,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "south": {
+          "uv": [
+            3,
+            12.5,
+            12,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "east": {
+          "uv": [
+            3,
+            12.5,
+            14,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "west": {
+          "uv": [
+            3,
+            12.5,
+            14,
+            16.0
+          ],
+          "texture": "#aco_bege"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            12,
+            14
+          ],
+          "texture": "#d4d_gaveta_pastas"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            12,
+            14
+          ],
+          "texture": "#aco_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          8.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

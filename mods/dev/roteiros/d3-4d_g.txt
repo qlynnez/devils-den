@@ -1,0 +1,132 @@
+# A FRENTE 4D (13/11/2026): a rodada de conserto (a passada de juiz), num mundo NOVO (teste_d3_4d_g), a semente 20261003, no código final: a vitrine de perto das peças refeitas (o cabide das roupas, o gabinete aberto, a máquina de café com os porta-filtros, os pesos da balança) e do confessionário de frente, o cofre da porta forçada; e no mundo as fotos refeitas com a câmera nova (o ALT 0: no piso debaixo do alvo, passando pelos móveis; o modo espectador).
+mundo teste_d3_4d_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4d vitrine
+sincronizar 3000
+esperar 200
+comando dd decoracao4d vitrine ver 7 0
+comando tp @s ~0.40 ~-0.58 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_roupas_no_chao_0_2_g
+comando dd decoracao4d vitrine ver 7 1
+comando tp @s ~0.40 ~-0.58 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_roupas_no_chao_3_5_g
+comando dd decoracao4d vitrine ver 10 0
+comando tp @s ~0.60 ~-0.68 ~-4.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_cofre_arrombado_0_2_v0_g
+comando dd decoracao4d vitrine ver 13 0
+comando tp @s ~0.40 ~-0.58 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_computador_no_chao_0_2_g
+comando dd decoracao4d vitrine ver 13 1
+comando tp @s ~0.40 ~-0.58 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_computador_no_chao_3_5_g
+comando dd decoracao4d vitrine ver 17 0
+comando tp @s ~1.60 ~-1.13 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_confessionario_0_2_g
+comando dd decoracao4d vitrine ver 17 1
+comando tp @s ~1.60 ~-1.13 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_confessionario_3_5_g
+comando dd decoracao4d vitrine ver 17 2
+comando tp @s ~1.60 ~-1.13 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_confessionario_6_6_g
+comando dd decoracao4d vitrine ver 21 0
+comando tp @s ~0.60 ~-0.68 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_balanca_decimal_0_2_g
+comando dd decoracao4d vitrine ver 21 1
+comando tp @s ~0.60 ~-0.68 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_balanca_decimal_3_5_g
+comando dd decoracao4d vitrine ver 24 2
+comando tp @s ~0.50 ~-0.63 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d4d_vitrine_balcao_6_7_g
+comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir fila_torta 1 diagonal 4 0
+sincronizar 25000
+esperar 416
+foto d4d_fila_torta_0_g
+comando dd decoracao4d ir fila_tombada 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_fila_tombada_0_g
+comando dd decoracao4d ir trilho 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_0_g
+comando dd decoracao4d ir trilho_faltando 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_faltando_0_g
+comando dd decoracao4d ir trilho_solto 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_solto_0_g
+comando dd decoracao4d ir expositor_faltando 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_expositor_faltando_0_g
+comando dd decoracao4d ir bancada 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_bancada_0_g
+comando dd decoracao4d ir bancada_panela_no_chao 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_bancada_panela_no_chao_0_g
+comando dd decoracao4d ir chopeira_sem_torneira 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_chopeira_sem_torneira_0_g
+comando dd decoracao4d ir cafeteira 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_0_g
+comando dd decoracao4d ir cafeteira_sem_xicaras 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_sem_xicaras_0_g
+comando dd decoracao4d ir roupas_loja 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_loja_0_g
+comando dd decoracao4d ir roupas_quarto 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_quarto_0_g
+comando dd decoracao4d ir roupas_guarda_roupa 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_guarda_roupa_0_g
+comando dd decoracao4d ir roupas_lavanderia 0 diagonal 2 0
+sincronizar 25000
+esperar 416
+foto d4d_roupas_lavanderia_0_g

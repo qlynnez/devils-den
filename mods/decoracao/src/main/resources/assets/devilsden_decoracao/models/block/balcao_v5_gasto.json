@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

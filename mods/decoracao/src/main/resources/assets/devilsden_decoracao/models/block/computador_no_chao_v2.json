@@ -1,0 +1,164 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_preto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto",
+    "d4d_tela_estourada": "devilsden_decoracao:block/d4d_tela_estourada"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        11,
+        1.6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14.4,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            3,
+            14.4,
+            11,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            4,
+            14.4,
+            10,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            4,
+            14.4,
+            10,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            11,
+            10
+          ],
+          "texture": "#d4d_tela_estourada"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            11,
+            10
+          ],
+          "texture": "#plastico_preto"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          0,
+          7
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        10
+      ],
+      "to": [
+        15,
+        0.3,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            15.7,
+            15,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            10,
+            15.7,
+            15,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            10,
+            15.7,
+            10.4,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            10,
+            15.7,
+            10.4,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            10,
+            10,
+            15,
+            10.4
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            10,
+            10,
+            15,
+            10.4
+          ],
+          "texture": "#plastico_preto"
+        }
+      },
+      "rotation": {
+        "origin": [
+          12.5,
+          0,
+          10.2
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/skate_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_capacete_gasto",
+    "d4d_capacete": "devilsden_decoracao:block/d4d_capacete_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

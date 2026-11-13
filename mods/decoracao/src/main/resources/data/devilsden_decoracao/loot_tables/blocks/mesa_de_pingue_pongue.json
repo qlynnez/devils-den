@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "devilsden_decoracao:mesa_de_pingue_pongue"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "devilsden_decoracao:mesa_de_pingue_pongue",
+          "properties": {
+            "parte": "cabeceira"
+          }
+        }
+      ]
+    }
+  ]
+}

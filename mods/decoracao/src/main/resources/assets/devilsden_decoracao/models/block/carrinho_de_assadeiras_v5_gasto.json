@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_assadeiras_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_aluminio_gasto",
+    "d4d_aluminio": "devilsden_decoracao:block/d4d_aluminio_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d4s_bandeja": "devilsden_decoracao:block/d4s_bandeja_gasto"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
-atualizado: 30/10/2026
+atualizado: 13/11/2026
 cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
 ---
 
@@ -121,6 +121,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/gera_policia.py` | gera os blocos da polícia e do presídio (M4A3, 16/10/2026, o mod Ruínas): as texturas 16 x 16 por código, os modelos, os blockstates, os itens, o loot, os nomes e as tags da CONCERTINA, do HOLOFOTE, do CONE, do CAVALETE e da BARREIRA de concreto; no fim, confere os estados, os modelos e as texturas | ao mexer nesses blocos ([[08-cidades-e-estradas]]); a prévia é o `lab/previa_blocos.py bloqueio` |
 | `lab/gera_militar.py` | gera os blocos das bases militares e dos bloqueios das rodovias (o mod Ruínas): a textura 16 x 16 por código, o modelo, o blockstate, o item, o loot, os nomes e a tag da ferramenta dos SACOS DE AREIA (16/10/2026) e, desde 16/10/2026, os do ACAMPAMENTO dos soldados (a lona verde e a areia, a rampa, a rasgada e a parede; a vara; o catre; a mesa dobrável; os galões; a caixa militar; o varal; o lixo); no fim, confere os estados, os modelos, as texturas e o loot | ao mexer nesses blocos ([[16-as-bases-militares]]) |
 | `lab/gera_comercio.py` | gera os blocos do comércio das cidades (16/10/2026, o mod Ruínas, a ressalva 5 do dono): as texturas 16 x 16 por código, os modelos (com a UV escrita), os blockstates, os itens, o loot, os nomes e as tags do CAIXA ELETRÔNICO (as duas metades, aberto ou arrancado), da PORTA DO COFRE (o disco de 2 x 2 em quatro partes), das GAVETAS DO COFRE, da COLUNA DO ELEVADOR (baixo, meio, cima), da PORTA DE AÇO AMASSADA (o painel), da BANCA DA FEIRA (seis formas) e da LONA DA FEIRA (o bloco `lona_da_feira`, cinco cores; inteira, rasgada, caída: não é a lona verde e a areia dos soldados, do `lab/gera_militar.py`); no fim, confere os estados, os modelos, as caixas, as UV e as texturas | ao mexer nesses blocos ([[08-cidades-e-estradas]], "O comércio"); a prévia é o `lab/previa_blocos.py comercio` |
+| `lab/decoracao3_4d.py` | gera os 23 blocos da frente 4D da decoração parte 3 (13/11/2026, o mod decoração; registrado no `lab/gera_decoracao.py` e no `lab/gera_texturas_decoracao.py`): as texturas 16 x 16 por código, os modelos de cada variante (o gasto e o tombado), as variantes novas do carrinho de compras, do balcão e da latinha; o elemento que passa do bloco é partido na beira (a UV fora do quadro) | ao mexer num bloco da 4D ([[14-a-decoracao]]) |
 | `lab/gera_sons.py` | gera os sons por código (ruído filtrado: vento, rajadas, tremor) e converte para OGG com o ffmpeg | ao criar ou mudar som ([[07-a-atmosfera]]) |
 | `lab/analisa_biomas.py` | mede o tamanho dos biomas como o jogador sente: a cada quantos blocos e segundos o bioma muda andando reto, e quantas manchas se veem da torre | ao mexer no tamanho dos biomas ([[06-o-chao-do-mundo]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |

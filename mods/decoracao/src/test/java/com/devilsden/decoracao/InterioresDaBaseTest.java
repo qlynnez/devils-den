@@ -130,6 +130,10 @@ class InterioresDaBaseTest {
 						Set<Ambiente> da4A = RegraDa4A.ativa() ? Base4A.ONDE.get(x) : null;
 						assertTrue(onde == null || onde.contains(c.ambiente()) || da4A != null && da4A.contains(c.ambiente()),
 								x + " fora dos ambientes dele: " + c.ambiente());
+						// a 4D (13/11/2026): o bloco novo dela só nos ambientes dela (o carrinho do bandejão no refeitório)
+						Set<Ambiente> da4D = Presos4DTest.NOVOS.contains(x) ? Interiores4D.onde().get(x) : null;
+						assertTrue(!Presos4DTest.NOVOS.contains(x) || RegraDa4D.ativa() && da4D != null && da4D.contains(c.ambiente()),
+								x + " (da 4D) fora dos ambientes dele: " + c.ambiente());
 					}
 					if (c.ambiente() == Ambiente.PAIOL && tem.contains(Mobilia.ARMARIO_DE_ARMAS)) {
 						paiois++;

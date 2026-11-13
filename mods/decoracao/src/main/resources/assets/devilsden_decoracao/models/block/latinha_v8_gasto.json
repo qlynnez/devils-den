@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/latinha_v8",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_lata_gasto",
+    "d3d_lata": "devilsden_decoracao:block/d3d_lata_gasto",
+    "lata": "devilsden_decoracao:block/lata_gasto"
+  }
+}

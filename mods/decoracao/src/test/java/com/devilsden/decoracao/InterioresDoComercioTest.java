@@ -31,11 +31,13 @@ class InterioresDoComercioTest {
 	@org.junit.jupiter.api.BeforeEach
 	void naRegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 	}
 
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 
 	@Test

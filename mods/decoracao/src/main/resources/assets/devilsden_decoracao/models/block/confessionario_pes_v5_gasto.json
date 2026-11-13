@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/confessionario_pes_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_madeira_rachada_gasto",
+    "d4d_madeira_rachada": "devilsden_decoracao:block/d4d_madeira_rachada_gasto",
+    "d4d_trelica": "devilsden_decoracao:block/d4d_trelica_gasto",
+    "d4d_almofada_vinho": "devilsden_decoracao:block/d4d_almofada_vinho_gasto"
+  }
+}

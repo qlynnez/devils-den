@@ -1505,8 +1505,10 @@ import decoracao3_3d  # noqa: E402
 import decoracao3_4a  # noqa: E402
 # a onda 4 (a frente 4S, 12/11/2026): a saúde e a emergência por dentro (o lab/decoracao3_4s.py), no fim
 import decoracao3_4s  # noqa: E402
+# a onda 4 (a frente 4D, 13/11/2026): o comércio, o escritório, a casa, a praça, a igreja e a estação por dentro (o lab/decoracao3_4d.py), no fim
+import decoracao3_4d  # noqa: E402
 FAMILIAS_DA_PARTE_3 = (decoracao3_dentro, decoracao3_fora, decoracao3_saude, decoracao3_2a, decoracao3_3i, decoracao3_3d, decoracao3_4a,
-                       decoracao3_4s)
+                       decoracao3_4s, decoracao3_4d)
 for _familia in FAMILIAS_DA_PARTE_3:
     MOVEIS.update(_familia.moveis(sys.modules[__name__]))
     VARIANTES.update(_familia.variantes(sys.modules[__name__]))

@@ -55,11 +55,13 @@ class Frente4ATest {
 	@org.junit.jupiter.api.BeforeEach
 	void naRegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(true);
+		RegraDa4D.naLinhaDoTeste(true);
 	}
 
 	@org.junit.jupiter.api.AfterEach
 	void semARegraDeAntesDa4S() {
 		RegraDa4S.naLinhaDoTeste(false);
+		RegraDa4D.naLinhaDoTeste(false);
 	}
 
 	/** As digitais do main 105118e9 (com a 3D): a régua da regra de antes da 4A. */

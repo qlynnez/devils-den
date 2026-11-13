@@ -458,6 +458,16 @@ do mezanino, em 1,5% delas, uma vez por célula, fora das células da 1F, da 3I 
 13/11/2026): 145 abrigos, em 101 das 215 estações (47%; o teste pede de 20 a 60%: com 4% por parede eram 402, quase toda estação), as
 variantes fechado 46, quebrado 23, aberto 15, sem a porta 16, meio fora 20, com o acionador 11, desbotado 14.
 
+### O ambulante na saída do metrô (a decoração parte 3, a frente 4D, 13/11/2026)
+O código fica na decoração (`Rua4D.ambulantes` e `construirNoMetro`, chamado pelo `InterioresDoMetro.construir` depois do da 4S; a chave
+`RegraDa4D`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4D"), pela base 10 (a `chaoEm` e o `Chao.PATAMAR`): o carrinho ambulante
+(o corte 6, a ficha RU 18) no patamar de cima do acesso da estação da praça, só no de 2 fileiras ou mais (a escada curta, de 1 fileira, a
+da praça de antes, fica sem: o carrinho de uma célula fecharia a boca), na fileira da boca (a última), na coluna 1 ou na 3 (ao lado da
+parede; a do meio fica para quem passa), virado para o meio; fora da laje, longe dos lugares do patinete da 4C (o `Pecas4C2.noAcesso`) e
+com o bloco de cima livre no mundo (o carrinho passa do bloco). Medido (o `Frente4DTest.oAmbulanteNoMetro`, 40 metrôs; 13/11/2026): 86
+acessos da praça, 36 com o patamar de cima de 2 fileiras ou mais (42%; os outros 50, de 1), e 16 ambulantes (19% dos acessos da praça; a
+ficha pede 20%), nenhum na fileira da boca (na amostra, a coluna da beira dela nunca serviu), todos nas de trás dela.
+
 ## A via do metrô (a decoração parte 3, a frente 4R, 10/11/2026)
 O `estrada/Metro4R`, chamado pelo `ObrasDoMetro.construir` com o MESMO plano do chunk (nada se conta duas vezes; o plano do metrô não muda:
 as digitais dele ficam). O TERCEIRO TRILHO na coluna de fora de cada trilho (o lado longe do meio da linha), na altura do trilho, em cima

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_fuligem_cera",
+    "d4d_fuligem_cera": "devilsden_decoracao:block/d4d_fuligem_cera"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        15.9
+      ],
+      "to": [
+        14,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            16.0
+          ],
+          "texture": "#d4d_fuligem_cera"
+        }
+      }
+    }
+  ]
+}

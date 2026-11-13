@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/confessionario_cabeceira_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_madeira_verniz_gasto",
+    "d4d_madeira_verniz": "devilsden_decoracao:block/d4d_madeira_verniz_gasto",
+    "d4d_confessionario_dentro": "devilsden_decoracao:block/d4d_confessionario_dentro_gasto",
+    "d4d_cortina_rasgada": "devilsden_decoracao:block/d4d_cortina_rasgada_gasto"
+  }
+}

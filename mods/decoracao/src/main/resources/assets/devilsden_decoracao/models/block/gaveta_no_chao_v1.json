@@ -1,0 +1,156 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media",
+    "madeira_media": "devilsden_decoracao:block/madeira_media",
+    "d4d_gaveta_dentro": "devilsden_decoracao:block/d4d_gaveta_dentro",
+    "d4d_roupa_fria": "devilsden_decoracao:block/d4d_roupa_fria"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        3
+      ],
+      "to": [
+        6.5,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            6.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            6.5,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            13,
+            16.0
+          ],
+          "texture": "#d4d_gaveta_dentro"
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            13,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            6.5,
+            13
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            6.5,
+            13
+          ],
+          "texture": "#madeira_media"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            14.4,
+            12,
+            16.0
+          ],
+          "texture": "#d4d_roupa_fria"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            14.4,
+            12,
+            16.0
+          ],
+          "texture": "#d4d_roupa_fria"
+        },
+        "east": {
+          "uv": [
+            4,
+            14.4,
+            12,
+            16.0
+          ],
+          "texture": "#d4d_roupa_fria"
+        },
+        "west": {
+          "uv": [
+            4,
+            14.4,
+            12,
+            16.0
+          ],
+          "texture": "#d4d_roupa_fria"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            4,
+            12,
+            12
+          ],
+          "texture": "#d4d_roupa_fria"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            4,
+            12,
+            12
+          ],
+          "texture": "#d4d_roupa_fria"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

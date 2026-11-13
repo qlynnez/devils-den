@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/velario_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_cera_gasto",
+    "d4d_cera": "devilsden_decoracao:block/d4d_cera_gasto",
+    "d4d_toco": "devilsden_decoracao:block/d4d_toco_gasto"
+  }
+}

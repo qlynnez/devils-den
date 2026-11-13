@@ -1,0 +1,15 @@
+{
+  "parent": "devilsden_decoracao:block/balcao_v6",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "d4d_cafeteira": "devilsden_decoracao:block/d4d_cafeteira_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "d4d_xicara_dentro": "devilsden_decoracao:block/d4d_xicara_dentro_gasto"
+  }
+}

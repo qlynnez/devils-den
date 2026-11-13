@@ -1098,8 +1098,9 @@ import decoracao3_3i  # noqa: E402 (a onda 3, a frente 3I, 05/11/2026)
 import decoracao3_3d  # noqa: E402 (a onda 3, a frente 3D, 05/11/2026)
 import decoracao3_4a  # noqa: E402 (a onda 4, a frente 4A, 06 e 10/11/2026)
 import decoracao3_4s  # noqa: E402 (a onda 4, a frente 4S, 12/11/2026)
+import decoracao3_4d  # noqa: E402 (a onda 4, a frente 4D, 13/11/2026)
 for _familia in (decoracao3_dentro, decoracao3_fora, decoracao3_saude, decoracao3_2a, decoracao3_3i, decoracao3_3d, decoracao3_4a,
-                 decoracao3_4s):
+                 decoracao3_4s, decoracao3_4d):
     MATERIAIS.update(_familia.materiais(sys.modules[__name__]))
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)

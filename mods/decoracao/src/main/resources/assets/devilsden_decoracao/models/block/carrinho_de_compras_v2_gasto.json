@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_compras_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/grade_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

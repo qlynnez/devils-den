@@ -242,6 +242,8 @@ public final class InterioresDoMetro {
 		fez |= Rua4A.construirNoMetro(level, x0, z0, rodovias);
 		// a onda 4 (a frente 4S, 13/11/2026): o abrigo de mangueira nas paredes de azulejo, depois do da 4A
 		fez |= Emergencia4S.construirNoMetro(level, x0, z0, rodovias);
+		// a onda 4 (a frente 4D, 13/11/2026): o ambulante na saída do metrô da praça (o corte 6), depois do da 4S
+		fez |= Rua4D.construirNoMetro(level, x0, z0, rodovias);
 		return fez;
 	}
 }

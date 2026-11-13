@@ -1,0 +1,125 @@
+# A FRENTE 4D (13/11/2026): a rodada de fotos do mundo, o comércio da metrópole (o mercado, o açougue, a padaria, a vendinha, a obra, o restaurante, o bar, a lanchonete e as roupas), num mundo NOVO (teste_d3_4d_b), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, de 3/4, a 2 a 4 blocos, com a espera de 25 s na chegada (a lição da 2A) e a visão noturna (a lição a-foto-de-dentro-pede-a-visao-noturna); o alto (a coifa, o forro pendurado) com a câmera no piso olhando para cima; ao ar, a 4 a 6 blocos.
+mundo teste_d3_4d_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4d origem -2720 -4573
+comando dd decoracao4d ir fila_de_carrinhos 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d4d_fila_de_carrinhos_0
+comando dd decoracao4d ir fila_torta 1 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d4d_fila_torta_0
+comando dd decoracao4d ir fila_tombada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_fila_tombada_0
+comando dd decoracao4d ir carrinho_com_compras 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_carrinho_com_compras_0
+comando dd decoracao4d ir trilho 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_0
+comando dd decoracao4d ir trilho_faltando 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_faltando_0
+comando dd decoracao4d ir trilho_solto 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_solto_0
+comando dd decoracao4d ir trilho_ferrugem 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_trilho_ferrugem_0
+comando dd decoracao4d ir expositor 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_expositor_0
+comando dd decoracao4d ir expositor_faltando 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_expositor_faltando_0
+comando dd decoracao4d ir expositor_cesto_caido 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_expositor_cesto_caido_0
+comando dd decoracao4d ir expositor_vendinha 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_expositor_vendinha_0
+comando dd decoracao4d ir assadeiras 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_assadeiras_0
+comando dd decoracao4d ir latas_obra 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_latas_obra_0
+comando dd decoracao4d ir bancada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_bancada_0
+comando dd decoracao4d ir bancada_panela_no_chao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_bancada_panela_no_chao_0
+comando dd decoracao4d ir coifa 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_0
+comando dd decoracao4d ir coifa_torta 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_torta_0
+comando dd decoracao4d ir coifa_sem_filtros 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_sem_filtros_0
+comando dd decoracao4d ir coifa_gordura 0 diagonal 3 0
+sincronizar 25000
+esperar 416
+foto d4d_coifa_gordura_0
+comando dd decoracao4d ir chopeira 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_chopeira_0
+comando dd decoracao4d ir chopeira_sem_torneira 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_chopeira_sem_torneira_0
+comando dd decoracao4d ir cafeteira 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_0
+comando dd decoracao4d ir cafeteira_sem_xicaras 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d4d_cafeteira_sem_xicaras_0
+comando dd decoracao4d ir roupas_loja 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_roupas_loja_0
+comando dd decoracao4d ir roupas_quarto 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_roupas_quarto_0
+comando dd decoracao4d ir roupas_guarda_roupa 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_roupas_guarda_roupa_0
+comando dd decoracao4d ir roupas_lavanderia 0 diagonal 2 1
+sincronizar 25000
+esperar 416
+foto d4d_roupas_lavanderia_0

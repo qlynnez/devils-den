@@ -1,0 +1,697 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_gabinete_bege",
+    "d4d_gabinete_bege": "devilsden_decoracao:block/d4d_gabinete_bege",
+    "d4d_gabinete_dentro": "devilsden_decoracao:block/d4d_gabinete_dentro",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto",
+    "cromado": "devilsden_decoracao:block/cromado",
+    "d4d_teclado": "devilsden_decoracao:block/d4d_teclado"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        0.6,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "south": {
+          "uv": [
+            6,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "east": {
+          "uv": [
+            6,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "west": {
+          "uv": [
+            6,
+            15.4,
+            15,
+            16.0
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#d4d_gabinete_dentro"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            15,
+            15
+          ],
+          "texture": "#d4d_gabinete_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        6
+      ],
+      "to": [
+        15,
+        4,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "south": {
+          "uv": [
+            6,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "east": {
+          "uv": [
+            6,
+            12,
+            6.6,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "west": {
+          "uv": [
+            6,
+            12,
+            6.6,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            15,
+            6.6
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            15,
+            6.6
+          ],
+          "texture": "#d4d_gabinete_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        14.4
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "south": {
+          "uv": [
+            6,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "east": {
+          "uv": [
+            14.4,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "west": {
+          "uv": [
+            14.4,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "up": {
+          "uv": [
+            6,
+            14.4,
+            15,
+            15
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "down": {
+          "uv": [
+            6,
+            14.4,
+            15,
+            15
+          ],
+          "texture": "#d4d_gabinete_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        6.6
+      ],
+      "to": [
+        6.6,
+        4,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12,
+            6.6,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "south": {
+          "uv": [
+            6,
+            12,
+            6.6,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            12,
+            14.4,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            12,
+            14.4,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "up": {
+          "uv": [
+            6,
+            6.6,
+            6.6,
+            14.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "down": {
+          "uv": [
+            6,
+            6.6,
+            6.6,
+            14.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        14.4,
+        0.6,
+        6.6
+      ],
+      "to": [
+        15,
+        4,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.4,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "south": {
+          "uv": [
+            14.4,
+            12,
+            15,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            12,
+            14.4,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            12,
+            14.4,
+            15.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "up": {
+          "uv": [
+            14.4,
+            6.6,
+            15,
+            14.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        },
+        "down": {
+          "uv": [
+            14.4,
+            6.6,
+            15,
+            14.4
+          ],
+          "texture": "#d4d_gabinete_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7,
+        1.2,
+        5.8
+      ],
+      "to": [
+        10,
+        2.2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            13.8,
+            10,
+            14.8
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            7,
+            13.8,
+            10,
+            14.8
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            13.8,
+            6,
+            14.8
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            13.8,
+            6,
+            14.8
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            7,
+            5.8,
+            10,
+            6
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            7,
+            5.8,
+            10,
+            6
+          ],
+          "texture": "#plastico_preto"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        7,
+        2.6,
+        5.8
+      ],
+      "to": [
+        10,
+        3.4,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            12.6,
+            10,
+            13.4
+          ],
+          "texture": "#plastico_preto"
+        },
+        "south": {
+          "uv": [
+            7,
+            12.6,
+            10,
+            13.4
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            12.6,
+            6,
+            13.4
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            12.6,
+            6,
+            13.4
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            7,
+            5.8,
+            10,
+            6
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            7,
+            5.8,
+            10,
+            6
+          ],
+          "texture": "#plastico_preto"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        12.5,
+        1.6,
+        5.8
+      ],
+      "to": [
+        13.5,
+        2.6,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            13.4,
+            13.5,
+            14.4
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            13.4,
+            13.5,
+            14.4
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            13.4,
+            6,
+            14.4
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            13.4,
+            6,
+            14.4
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            5.8,
+            13.5,
+            6
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            5.8,
+            13.5,
+            6
+          ],
+          "texture": "#cromado"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.5,
+          0,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        9,
+        0.6,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15.4,
+            9,
+            16.0
+          ],
+          "texture": "#d4d_teclado"
+        },
+        "south": {
+          "uv": [
+            1,
+            15.4,
+            9,
+            16.0
+          ],
+          "texture": "#d4d_teclado"
+        },
+        "east": {
+          "uv": [
+            1,
+            15.4,
+            4,
+            16.0
+          ],
+          "texture": "#d4d_teclado"
+        },
+        "west": {
+          "uv": [
+            1,
+            15.4,
+            4,
+            16.0
+          ],
+          "texture": "#d4d_teclado"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            9,
+            4
+          ],
+          "texture": "#d4d_teclado"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            9,
+            4
+          ],
+          "texture": "#d4d_teclado"
+        }
+      }
+    }
+  ]
+}

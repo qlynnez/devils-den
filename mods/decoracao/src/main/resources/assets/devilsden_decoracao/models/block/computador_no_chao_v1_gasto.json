@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/computador_no_chao_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_gabinete_bege_gasto",
+    "d4d_gabinete_bege": "devilsden_decoracao:block/d4d_gabinete_bege_gasto",
+    "d4d_gabinete_dentro": "devilsden_decoracao:block/d4d_gabinete_dentro_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "d4d_monitor_costas": "devilsden_decoracao:block/d4d_monitor_costas_gasto"
+  }
+}

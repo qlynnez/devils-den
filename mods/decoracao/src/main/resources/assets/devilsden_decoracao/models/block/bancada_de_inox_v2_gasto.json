@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/bancada_de_inox_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_inox_gasto",
+    "d33_inox": "devilsden_decoracao:block/d33_inox_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "grade": "devilsden_decoracao:block/grade_gasto"
+  }
+}

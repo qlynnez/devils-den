@@ -1232,33 +1232,33 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: a padaria, o canto da padaria do mercado · 85% das padarias. Variações: as portas fechadas; uma aberta (a pedra vazia, uma
   assadeira dentro); a porta caída na frente; o gasto (o visor trincado, a fuligem velha na boca); o forno pequeno de uma porta (a padaria de
   vila). Nada aceso.
-- [ ] **C** `carrinhos_encaixados` — a fila de carrinhos encaixados e o carrinho com as compras · **4D** · [CO 5]
+- [x] **C** `carrinhos_encaixados` — a fila de carrinhos encaixados e o carrinho com as compras · **4D** · [CO 5]
   Onde: a entrada do mercado · uma fila em 45% dos salões. Variações: a fila de 3; a de 2 com o vão; a fila torta; tombada, ainda encaixada;
   o gasto; o solto com as compras, sem uma roda ou amassado. O carrinho solto vira bloco com variante.
-- [ ] **C** `trilho_de_ganchos` — a barra de inox com os ganchos vazios · **4D** · [CO 9]
+- [x] **C** `trilho_de_ganchos` — a barra de inox com os ganchos vazios · **4D** · [CO 9]
   Onde: a parede do açougue · 70% dos açougues. Variações: todos os ganchos; faltando ganchos; a barra solta de uma ponta, os ganchos
   escorregados; a ferrugem escorrida na parede; os ganchos caídos no chão. Vazio, sem carne.
-- [ ] **C** `expositor_de_paes` — a estante com os cestos de vime inclinados, vazios · **4D** · [CO 11]
+- [x] **C** `expositor_de_paes` — a estante com os cestos de vime inclinados, vazios · **4D** · [CO 11]
   Onde: a padaria; a vendinha e a lanchonete (10 a 15%) · toda padaria. Variações: os três cestos vazios; um faltando; o cesto caído de boca
   para baixo; tombado; o gasto (o vime desfiado).
-- [ ] **C** `carrinho_de_assadeiras` — a estante de rodinhas com as assadeiras e as bandejas · **4D** · [CO 12]
+- [x] **C** `carrinho_de_assadeiras` — a estante de rodinhas com as assadeiras e as bandejas · **4D** · [CO 12]
   Onde: a padaria, a cozinha do restaurante; os refeitórios da base, do presídio e da indústria (as bandejas do bandejão, do
   `carrinho_porta_bandejas`, fundido) · 60% das padarias. Variações: cheio; metade; vazio, só os trilhos; tombado com as assadeiras em leque;
   adernado sem uma roda; o gasto.
-- [ ] **C** `latas_de_tinta` — as latas de 18 litros com o escorrido seco e o pincel duro · **4D** · [CO 15]
+- [x] **C** `latas_de_tinta` — as latas de 18 litros com o escorrido seco e o pincel duro · **4D** · [CO 15]
   Onde: o material de construção, a garagem, a obra · 80% das lojas de material. Variações: a pilha de 2 fechadas; três de cores diferentes;
   a aberta com a crosta e o pincel; tombada com a mancha de tinta seca no chão (a crosta chata, nada líquido); a vazia amassada.
-- [ ] **C** `bancada_de_inox` — a mesa de cozinha profissional com as panelas embaixo · **4D** · [CO 19]
+- [x] **C** `bancada_de_inox` — a mesa de cozinha profissional com as panelas embaixo · **4D** · [CO 19]
   Onde: o restaurante, a lanchonete, a padaria, o açougue · 50% das cozinhas de restaurante. Variações: com as panelas; vazia; com a tábua
   de corte e o escorredor; a prateleira de baixo caída torta; o gasto, uma panela no chão.
-- [ ] **C** `coifa` — a coifa de inox com a fuligem velha · **4D** · [CO 20]
+- [x] **C** `coifa` — a coifa de inox com a fuligem velha · **4D** · [CO 20]
   Onde: em cima do fogão industrial · 55% dos fogões do restaurante. Variações: inteira; torta, um lado despencado; caída no chão ao lado do
   fogão; sem os filtros; a gordura escorrida.
 - [x] **C** `gaiola_de_botijoes` — o depósito de gás da porta · **4R** · [LA 15]
   Onde: o posto, a vendinha, o mercado · ocasional. Variações: cheia; pela metade; vazia com a porta arrancada (o gás foi o primeiro a
   sumir); aberta com os botijões tombados; tombada de frente; só a gaiola amassada. A peça no fim do desenho do posto e da loja (a prova do
   limite do hash; ou a base 3); o botijão emprestado.
-- [ ] **C** `moenda_de_cana` — a garapeira · **4D** · [LA 24]
+- [x] **C** `moenda_de_cana` — a garapeira · **4D** · [LA 24]
   Onde: a feira · ocasional. Variações: com o feixe encostado; sem o motor (levaram); tombada, o volante solto; a manual; o bagaço espalhado
   em volta. Seca.
 
@@ -1278,7 +1278,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: os balcões com caixa, o caixa de mercado · 20 a 35% dos caixas; 70 a 80% no saque. Variações: a gaveta puxada e vazia; a gaveta
   caída no chão; a registradora arrancada (só o pé e o fio); com as notas em volta (as `cedulas_espalhadas`, onda 3); o caixa de mercado de
   gaveta pendurada e esteira cortada. O `balcao_com_caixa` e a `caixa_de_mercado` ganham variante.
-- [ ] **C** `balcao_chopeira_e_cafeteira` — a chopeira e a máquina de café no balcão · **4D** · [CO 21]
+- [x] **C** `balcao_chopeira_e_cafeteira` — a chopeira e a máquina de café no balcão · **4D** · [CO 21]
   Onde: o bar, a padaria, a lanchonete · 35% dos bares; 50% das padarias. Variações: a chopeira inteira ou com uma torneira arrancada; a
   máquina com ou sem as xícaras, o porta-filtro solto; o gasto (o cromado manchado). Os desenhos 4 e 5 do `balcao`.
 
@@ -1294,7 +1294,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **B** `manequim_desmontado` — o tronco, a cabeça lisa e o braço no chão · **3D** · [CO 17]
   Onde: a loja de roupa, o shopping · 25 a 35% das lojas de roupa. Variações: o tronco e a cabeça; o braço longe; só o pé com a haste; o
   tronco caído na vitrine; a blusa vermelha, azul ou branca encardida. Nada com rosto.
-- [ ] **C** `roupas_no_chao` — as roupas e os cabides largados · **4D** · [CO 18]
+- [x] **C** `roupas_no_chao` — as roupas e os cabides largados · **4D** · [CO 18]
   Onde: a loja de roupa, o quarto, a lavanderia · 30 a 40% das lojas de roupa. Variações: só os cabides (a loja varrida); o monte com os
   cabides; uma blusa aberta; o monte no guarda-roupa aberto (o `estado_aberto`); o gasto.
 
@@ -1321,13 +1321,13 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Bloco novo
 
-- [ ] **C** `persiana` — a persiana de alumínio · **4D** · [CO 24]
+- [x] **C** `persiana` — a persiana de alumínio · **4D** · [CO 24]
   Onde: as janelas do escritório e do banco · troca 45% das cortinas deles. Variações: baixada; a meia altura; torta (uma cordinha partida);
   caída (o trilho solto de uma ponta); o gasto.
-- [ ] **C** `caixas_de_arquivo` — a pilha do arquivo morto · **4D** · [CO 27]
+- [x] **C** `caixas_de_arquivo` — a pilha do arquivo morto · **4D** · [CO 27]
   Onde: o escritório, o banco · 25 a 35% das salas. Variações: a pilha arrumada azul ou amarela; a desabada (uma aberta com as pastas e as
   folhas saindo); a de papelão pardo mofado; o gasto.
-- [ ] **C** `cofre_arrombado` — o cofre pequeno de porta forçada · **4D** · [CO 28]
+- [x] **C** `cofre_arrombado` — o cofre pequeno de porta forçada · **4D** · [CO 28]
   Onde: a diretoria, a agência, a vendinha, o estoque · raro, um por prédio. Variações: a porta aberta e vazio; a porta arrancada no chão;
   virado de costas; fechado e intacto (raríssimo: um guardado, para o loot overhaul); o gasto (o dial arrancado).
 - [x] **C** `porta_giratoria` — a porta giratória do banco com o porta-objetos · **4R** · [LA 21] ◆
@@ -1341,10 +1341,10 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: o cofre, os caixas, o caixa eletrônico; a `caixa_registradora_arrombada` · ocasional. Variações: poucas; muitas, cobrindo o chão do
   cofre; os maços empilhados; com a papelada. As notas com os números do valor, sem palavra. O cofre como lugar da camada (a exceção no `Interiores`); o pé
   do caixa eletrônico pela calçada.
-- [ ] **C** `forro_caido` — as placas do forro rebaixado no chão · **4D** · [CO 25]
+- [x] **C** `forro_caido` — as placas do forro rebaixado no chão · **4D** · [CO 25]
   Onde: o escritório, o banco, o shopping · 25 a 40% no prédio destruído. Variações: uma placa; duas sobrepostas; os pedaços com o pó
   branco; com o perfil torto por cima; o gasto. A placa pendurada pede a base 1.
-- [ ] **C** `computador_no_chao` — o gabinete aberto e esvaziado, o monitor de bruços · **4D** · [CO 26]
+- [x] **C** `computador_no_chao` — o gabinete aberto e esvaziado, o monitor de bruços · **4D** · [CO 26]
   Onde: o escritório, o banco, os eletrônicos · 20 a 35% das salas. Variações: o gabinete de pé aberto; deitado com o monitor de bruços; a
   tela estourada para cima; só o teclado e o estabilizador; 2 arranjos. A sala saqueada usa em 60%.
 
@@ -1362,7 +1362,8 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **C** `garagem_da_casa` — a garagem embutida com a porta de aço · **4R** (+4D, +4C) · [CO 40] ◆
   Onde: as casas de corpo largo · 20% delas. Variações: fechada, a porta baixada; meio aberta; sem a porta; virada depósito (as caixas e a
   tralha, sem carro); desabada (o teto caído, o carro amassado debaixo). O desenho da casa nas Ruínas; a cara nova GARAGEM no `Ambiente`; o
-  carro e a bicicleta pelo Carros.
+  carro e a bicicleta pelo Carros. A parte da 4D (13/11/2026): a tralha da garagem sem o carro (a depósito com 2 a 5 coisas: as latas, as
+  caixas, o carrinho de mão e os sacos de cimento, a prateleira, o pneu, o papelão) e a mancha de óleo na faixa vazia (o `Casa4D`).
 
 #### Bloco novo
 
@@ -1401,10 +1402,10 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **B** `brinquedos_no_chao` — a bola, os blocos, o carrinho, o xilofone; o tapete de EVA · **3D** · [CO 35] (nota 3, sobe a B: idem)
   Onde: o quarto de criança, a sala, o quintal · 70% dos quartos de criança. Variações: a bola sozinha; os blocos espalhados; o carrinho de
   lado e o xilofone; o tapete de EVA inteiro ou faltando uma peça, a peça solta. Nada com rosto.
-- [ ] **C** `gaveta_no_chao` — a gaveta arrancada, de boca para baixo · **4D** · [CO 32]
+- [x] **C** `gaveta_no_chao` — a gaveta arrancada, de boca para baixo · **4D** · [CO 32]
   Onde: o quarto, a sala, a cozinha, o escritório · 15 a 25% dos quartos. Variações: de boca para baixo; de lado com a roupa saindo; duas
   empilhadas tortas; a de aço do arquivo com as pastas; a da registradora, vazia. Sai na frente do móvel aberto.
-- [ ] **C** `cacos_de_louca` — os cacos do prato de friso, a xícara, o copo americano · **4D** · [CO 22]
+- [x] **C** `cacos_de_louca` — os cacos do prato de friso, a xícara, o copo americano · **4D** · [CO 22]
   Onde: a cozinha, o restaurante, o bar · 15 a 25%. Variações: o prato quebrado em leque; a xícara inteira e os cacos; o copo americano e os
   cacos (o desenho do `copo_descartavel`); a pilha de 3 pratos escorregada; 2 arranjos.
 
@@ -1455,7 +1456,8 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **C** `cena_obra_parada` — a vala com as manilhas e o tapume · **4R** (+4D) · [RU 36]
   Onde: as ruas, os esqueletos, os lotes vazios · rara (a vala). Variações: a vala na calçada com as manilhas; a vala na pista com os cones e
   os cavaletes; o tapume em volta de um lote vazio; as manilhas inteiras e rachadas; a caçamba de entulho na frente. A vala rasa, longe do
-  metrô; o tapume e a manilha são blocos novos.
+  metrô; o tapume e a manilha são blocos novos. A parte da 4D (13/11/2026): o carrinho de mão e o material de obra nas células livres
+  da vala e do tapume, e os sacos de cimento junto da caçamba (o `Rua4D`).
 
 ### 3.16 A praça, a escola e a igreja (9: A 0, B 3, C 6)
 
@@ -1474,21 +1476,22 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **C** `pista_de_skate` — a pista do parque e o skate largado · **4R** (+4D) · [RU 39]
   Onde: o parque da metrópole; o skate solto (também no quarto) · ocasional. Variações: a pista inteira e rachada; o coping enferrujado; a
   rampa quebrada; o corrimão torto ou arrancado; a areia no pé das curvas; o skate de rodas no chão, de cabeça para baixo, partido, sem as
-  rodas; os patins; o capacete.
+  rodas; os patins; o capacete. A parte da 4D (13/11/2026): o skate, os patins e o capacete largados na pista do parque e em 5% dos
+  quartos (o `Praca4D`).
 
 #### Bloco novo
 
-- [ ] **C** `mesa_de_pingue_pongue` — a mesa de concreto · **4D** · [LA 26]
+- [x] **C** `mesa_de_pingue_pongue` — a mesa de concreto · **4D** · [LA 26]
   Onde: o pátio da escola, a praça, o parque · ocasional. Variações: inteira; sem a rede; rachada ao meio, uma metade caída; sem tinta; com
   os miúdos do lixo em cima. De 2 blocos (o molde da sinuca); pede a base 5.
 - [x] **C** `tabela_de_basquete` — a tabela com o aro sem rede · **4R** · [LA 27] ◆
   Onde: as quadras da escola, do presídio e do parque · comum nas quadras. Variações: sem a rede; o aro torto; a tabela partida, só o aro; o
   poste torto; caída na quadra; a do presídio, de chapa furada com a rede de corrente. A peça no fim do desenho da quadra, com o sorteio
   próprio e a prova do limite.
-- [ ] **C** `confessionario` — o confessionário · **4D** · [LA 31]
+- [x] **C** `confessionario` — o confessionário · **4D** · [LA 31]
   Onde: a nave · ocasional. Variações: com a cortina roxa ou vinho desbotada; a cortina rasgada; a porta arrancada; tombado de costas; sem o
   genuflexório; a madeira rachada. Sem símbolo.
-- [ ] **C** `velario` — a estante de velas apagada · **4D** · [LA 32]
+- [x] **C** `velario` — a estante de velas apagada · **4D** · [LA 32]
   Onde: a nave · comum na igreja. Variações: cheio de tocos; vazio; tombado, os copinhos quebrados no chão; a fuligem na parede; as velas
   derretidas direto no chão de um canto. Nada aceso.
 
@@ -1498,7 +1501,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: a praça, o parque, a escola · comum dentro do parquinho. Variações: o balanço por uma corrente, no chão, sem as correntes, de trave
   torta; o pórtico tombado (das lacunas, fundido); o escorregador de rampa solta, furado, sem escada, tombado; a gangorra partida, sem
   assento, fora do eixo; o trio de 1, 2 ou 3 peças em disposições sorteadas. O estado quebrado com as formas pela posição.
-- [ ] **C** `pneus_pintados_enterrados` — o parquinho de pneu · **4D** · [LA 28]
+- [x] **C** `pneus_pintados_enterrados` — o parquinho de pneu · **4D** · [LA 28]
   Onde: o pátio da escola, a praça · ocasional. Variações: a fileira reta; o arco; a minhoca; um que falta; um arrancado ao lado; as cores
   quase brancas. O pneu comum descido meio bloco, com a tinta em 6 cores (nenhum quarto desenho de pneu); pede a base 5.
 
@@ -1535,7 +1538,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [x] **B** `cruz_de_beira_de_estrada` — a cruz com as flores e a capelinha · **3R** · [LA 19]
   Onde: o acostamento · rara. Variações: uma cruz; duas ou três; caída, as flores espalhadas; sem tinta; a capelinha inteira; sem o vidro, a
   cera escorrida. Sem nome nem data. A peça do acostamento na `Sinalizacao`; lê a posição dos batidos (o `NoPoste`, só lido).
-- [ ] **C** `balanca_decimal` — a balança de ferro de pesar carga · **4D** · [LA 10]
+- [x] **C** `balanca_decimal` — a balança de ferro de pesar carga · **4D** · [LA 10]
   Onde: a estação, a plataforma, o armazém · ocasional. Variações: com os pesos; sem os pesos (2 a 4 no chão); tombada de costas; a coluna
   partida, o travessão no chão; com um saco de juta em cima. Na lista da estação (a ESPERA, reservada) e nas linhas novas da PLATAFORMA (ao
   ar) e do ARMAZEM.

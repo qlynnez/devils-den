@@ -1,7 +1,7 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva, a parte 2 e a parte 3): os móveis dos interiores das cidades, do aeroporto, das bases, do metrô e da indústria, os guardados, o lixo das calçadas, os complementos e os estados aberto e quebrado
 atualizado: 13/11/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b; desde 31/10/2026 (a frente 2A), o InterioresDaEmergencia (os cômodos da delegacia, do quartel e do presídio e as peças deles), o aeroporto da 2A no InterioresDoAeroporto (o saguão a céu aberto, a revista e a espera refeitas, o pós-passe e o painel), o Comodos.aCeuAberto, a base 2 (a parede no alto: Mobilia.naParedeNaVariante, a Sala.naParedeAlta, o Mobiliar.porNaParedeAlta), a base 6 (a variante maior: o MAXIMO 15, o bloco/BlocoMovelDuploComVariante e o bloco/BlocoGuardadoComVariante), a RegraDa2A, os 16 blocos novos e as variantes do organizador de fila e da mesa (lab/decoracao3_2a.py; a bota de bombeiro no lab/calcado.py), o teste Frente2ATest, o /dd publicos2a (IrNosPublicos2A) e o roteiro d3-2a; desde 05/11/2026 (a frente 3I), o Industria3I, o Rua3I (as bases 3, 4 e 8 e a beira do lote), o Metro3I, a RegraDa3I, os 15 blocos novos e as variantes novas da porta-pallet, do colchão e do tapete (lab/decoracao3_3i.py; a botina, o tênis e o sapato no lab/calcado.py), os testes Frente3ITest e Presos3ITest, o /dd decoracao3i (IrNa3I, VitrineDa3I) e os roteiros d3-3i, d3-3i_b, d3-3i_c e d3-3i_d; desde 05/11/2026 (a frente 3D), o Interiores3D (os ganchos), o Comercio3D, a Casa3D, a Obra3D e a Praca3D, a RegraDa3D, o Comodos.pedacosAoAr, os 18 blocos novos e as variantes novas da cama de solteiro, do balanço, do escorregador e da gangorra (lab/decoracao3_3d.py), os testes Frente3DTest e Presos3DTest, o /dd decoracao3d (IrNa3D, VitrineDa3D, o Decoracao3DNasBuscasTest) e o roteiro d3-3d; desde 10/11/2026 (a frente 4A), o Interiores4A (os ganchos), o Aeroporto4A, o Base4A, o Industria4A e o Rua4A, a RegraDa4A, os ambientes IMIGRACAO, FREE_SHOP, REVISTARIA e VESTIARIO, o Comodo.antesDoCorte, os 18 blocos novos e as variantes novas do armário de aço, da caixa de papelão, do baú de pé de cama e do armário de bombeiro (lab/decoracao3_4a.py), os testes Frente4ATest e Presos4ATest, o /dd decoracao4a (IrNa4A, VitrineDa4A, o Decoracao4ANasBuscasTest) e os roteiros d3-4a a d3-4a_l; desde 13/11/2026 (a frente 4S), o Interiores4S (os ganchos), o Saude4S e o Emergencia4S, a RegraDa4S, os ambientes RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO, SALA_DE_PROVAS, CARTORIO, OFICINA_DE_COSTURA e LAVANDERIA_DO_PRESIDIO, os 27 blocos novos e as variantes novas da grade e da porta da cela, da mesa de escritório, da cadeira de rodas, da cama hospitalar, do suporte de soro e do carrinho de emergência (lab/decoracao3_4s.py), os testes Frente4STest e Presos4STest, o /dd decoracao4s (IrNa4S, VitrineDa4S, o Decoracao4SNasBuscasTest) e os roteiros d3-4s a d3-4s_g
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores com o pós-passe da parte 2, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoMovelComVariante, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, InterioresDoComercioTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4 e variacao-decoracao2; desde a parte 3 (a frente 1D, 18/10/2026), o InterioresDoAeroporto, o InterioresDoComercio, o InterioresDaCasa, o pós-passe da parte 3 no Interiores, os estados ABERTO e QUEBRADO, o InterioresDoAeroportoTest, o lab/decoracao3_dentro.py, a fonte decoracao3_dentro do medidor e o roteiro d3-dentro; desde a parte 3 (a frente 1F, 18/10/2026), o InterioresDaBase, o InterioresDoMetro, a usinagem no InterioresDaIndustria, os miúdos de verdade e os jornais na porta no LixoNasRuas, o InterioresDaBaseTest e o InterioresDoMetroTest, o lab/decoracao3_fora.py, o IrNaDecoracaoDeFora, a fonte decoracao3_fora do medidor e o roteiro d3-fora; desde 30/10/2026, o que a frente 2C (o mod Carros) deixa para a decoração (os miúdos novos, as manchas SOCORRO e REVISTA, o contrato das baias); desde 31/10/2026 (a frente 2S), o InterioresDaSaude (os setores do hospital, as receitas, o pós-passe, a faixa-guia, as cenas e o socorro), a base 1 do TETO (a Sala.noTeto, o Mobiliar.porNoTeto, o Mobilia.noTeto e doTrilho), a RegraDa2S, o Saude2S (as buscas), os 11 blocos novos e as variantes do beliche (lab/decoracao3_saude.py), o alojamento e o paiol da 2S no InterioresDaBase, os testes Frente2STest e DigitaisDa2STest, o /dd saude2s (IrNaSaude2S) e os roteiros d3-2s e d3-2s-b; desde 31/10/2026 (a frente 2A), o InterioresDaEmergencia (os cômodos da delegacia, do quartel e do presídio e as peças deles), o aeroporto da 2A no InterioresDoAeroporto (o saguão a céu aberto, a revista e a espera refeitas, o pós-passe e o painel), o Comodos.aCeuAberto, a base 2 (a parede no alto: Mobilia.naParedeNaVariante, a Sala.naParedeAlta, o Mobiliar.porNaParedeAlta), a base 6 (a variante maior: o MAXIMO 15, o bloco/BlocoMovelDuploComVariante e o bloco/BlocoGuardadoComVariante), a RegraDa2A, os 16 blocos novos e as variantes do organizador de fila e da mesa (lab/decoracao3_2a.py; a bota de bombeiro no lab/calcado.py), o teste Frente2ATest, o /dd publicos2a (IrNosPublicos2A) e o roteiro d3-2a; desde 05/11/2026 (a frente 3I), o Industria3I, o Rua3I (as bases 3, 4 e 8 e a beira do lote), o Metro3I, a RegraDa3I, os 15 blocos novos e as variantes novas da porta-pallet, do colchão e do tapete (lab/decoracao3_3i.py; a botina, o tênis e o sapato no lab/calcado.py), os testes Frente3ITest e Presos3ITest, o /dd decoracao3i (IrNa3I, VitrineDa3I) e os roteiros d3-3i, d3-3i_b, d3-3i_c e d3-3i_d; desde 05/11/2026 (a frente 3D), o Interiores3D (os ganchos), o Comercio3D, a Casa3D, a Obra3D e a Praca3D, a RegraDa3D, o Comodos.pedacosAoAr, os 18 blocos novos e as variantes novas da cama de solteiro, do balanço, do escorregador e da gangorra (lab/decoracao3_3d.py), os testes Frente3DTest e Presos3DTest, o /dd decoracao3d (IrNa3D, VitrineDa3D, o Decoracao3DNasBuscasTest) e o roteiro d3-3d; desde 10/11/2026 (a frente 4A), o Interiores4A (os ganchos), o Aeroporto4A, o Base4A, o Industria4A e o Rua4A, a RegraDa4A, os ambientes IMIGRACAO, FREE_SHOP, REVISTARIA e VESTIARIO, o Comodo.antesDoCorte, os 18 blocos novos e as variantes novas do armário de aço, da caixa de papelão, do baú de pé de cama e do armário de bombeiro (lab/decoracao3_4a.py), os testes Frente4ATest e Presos4ATest, o /dd decoracao4a (IrNa4A, VitrineDa4A, o Decoracao4ANasBuscasTest) e os roteiros d3-4a a d3-4a_l; desde 13/11/2026 (a frente 4S), o Interiores4S (os ganchos), o Saude4S e o Emergencia4S, a RegraDa4S, os ambientes RAIO_X, LAVANDERIA_HOSPITALAR, NECROTERIO, SALA_DE_PROVAS, CARTORIO, OFICINA_DE_COSTURA e LAVANDERIA_DO_PRESIDIO, os 27 blocos novos e as variantes novas da grade e da porta da cela, da mesa de escritório, da cadeira de rodas, da cama hospitalar, do suporte de soro e do carrinho de emergência (lab/decoracao3_4s.py), os testes Frente4STest e Presos4STest, o /dd decoracao4s (IrNa4S, VitrineDa4S, o Decoracao4SNasBuscasTest) e os roteiros d3-4s a d3-4s_g; desde 13/11/2026 (a frente 4D), o Interiores4D (os ganchos), o Comercio4D, o Escritorio4D, a Casa4D, a Praca4D, os Cortes4D e a Rua4D, a RegraDa4D, as caras BASE_COMUNITARIA, PLATAFORMA_DA_ESTACAO e ARMAZEM refeitas, os 23 blocos novos e as variantes novas do carrinho de compras, do balcão e da latinha (lab/decoracao3_4d.py), os testes Frente4DTest e Presos4DTest, o /dd decoracao4d (IrNa4D, VitrineDa4D, o Decoracao4DNasBuscasTest) e os roteiros d3-4d a d3-4d_f
 ---
 
 # A decoração (mod devilsden_decoracao, da 1ª à 4ª leva e a parte 2)
@@ -1046,6 +1046,122 @@ do mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do qu
   de cima do alto e a célula da frente do que avança).
 - **As provas das frentes de antes** rodam na regra de antes da 4S (`RegraDa4S.naLinhaDoTeste`, ao lado da da 4A, e o `@BeforeEach` no
   `InterioresTest`, no `Frente2STest`, no `Frente4ATest`, no `GuardadosTest` e no `InterioresDoComercioTest`).
+
+### A parte 3, a frente 4D: o comércio, o escritório, a casa, a praça, a igreja e a estação por dentro (a onda 4, 13/11/2026)
+O pedido do dono é o da decoração parte 3 (a lista em `docs/design/estudos/decoracao3/lista.md`, §3.12, §3.13, §3.14, §3.16 e §3.17, as
+22 linhas da 4D; as fichas CO 5, 9, 11, 12, 15, 18 a 22, 24 a 28 e 32, LA 10, 24, 26, 28, 31 e 32), a parte da 4D das três linhas
+divididas com a 4R (a `garagem_da_casa`, a `cena_obra_parada` e a `pista_de_skate`) e os cortes das frentes de antes que o dono mandou
+para a onda 4 (01/11/2026: "deixe tudo para a onda 4"). Tudo daqui é **proposta do agente**; a palavra final é a foto no jogo. A chave é a
+`RegraDa4D` (decoração; `ativa()` só fora da regra de antes da 4D e da parte 3): na regra de antes e no mundo sem a parte 3, nada da 4D
+nasce, e as digitais do main de antes (`4064f4c2`, com a 4A, a 4R, a 4S e a 4C) saem exatas (o `Frente4DTest`). O jeito é o das frentes de
+dentro: as receitas de sempre não andam; tudo o que é da 4D sai no refazer e no pós-passe, com o sorteio dela (o `Interiores4D.SAL`, um
+dado por família e por cômodo: o comércio, o escritório, a casa, a praça e os cortes), pelos ganchos do `Interiores4D` (o `refazer` no
+`Interiores.parteDois`, depois do da 4S: a garagem da casa, a cabine da polícia, a plataforma e o armazém; o `parteTres` e o `doPredio` no
+`Interiores.parteTres`, depois dos da 4S). O pôr é o da 4A (`Interiores4D.por` sobre o `Aeroporto4A.por`: a célula livre, a densidade do
+mundo, o caminho, o bloco de cima livre no Volume e a célula da frente do que avança nela).
+- **Os blocos novos** (23, o bloco da 4D no fim da `Mobilia`, com a ficha própria: `SEM_COLISAO_4D`, `NA_PAREDE_4D`, `PASSAVEIS_4D`,
+  `VARIANTES_4D` e as outras da família; a arte em `lab/decoracao3_4d.py`, o prefixo `d4d_`, 16 × 16 por código, registrado nos dois
+  geradores): do COMÉRCIO, o `trilho_de_ganchos` (7, no bloco de cima do piso: a barra de inox presa na parede com os ganchos em S vazios; 5
+  ganchos, faltando, solta de uma ponta, a ferrugem escorrida, a barra vazia e os ganchos caídos no chão, a variante do chão), o
+  `expositor_de_paes` (3: a estante de madeira com os três cestos de vime inclinados, vazios; faltando um cesto, o cesto caído; o tombado), o `carrinho_de_assadeiras` (8: a estante alta de rodinhas com as assadeiras; pela metade, vazio, tombado com as assadeiras em
+  leque no chão, adernado sem uma roda, cheio de bandejas do bandejão, as bandejas pela metade, tombado com as bandejas), as
+  `latas_de_tinta` (8: as latas de 18 litros com a faixa de cor, o escorrido seco e a alça; a pilha, três de cores, a aberta com a crosta e
+  o pincel duro, as tombadas, a vazia amassada), a `bancada_de_inox` (5: o tampo com o espelho, a prateleira de baixo com as panelas; vazia,
+  a tábua e o escorredor, a prateleira caída, a panela no chão), a `coifa` (4, a base 2: na parede, no bloco debaixo do teto, em cima do
+  fogão industrial; torta, sem os filtros, a gordura escorrida; o tombado, caída no chão de lado), a `moenda_de_cana` (7, a garapeira: o
+  cavalete de ferro com os três rolos e o volante; a vermelha e a verde, sem o motor, tombada com o volante solto, a manual, com o bagaço,
+  com o feixe de cana) e as `roupas_no_chao` (6: os montes de roupa com os cabides; o monte encostado na frente do guarda-roupa); do
+  ESCRITÓRIO E DO BANCO, a `persiana` (6, sem colisão, no lugar da cortina: as lâminas de alumínio branca, cinza e bege; baixada, a meia
+  altura, torta, caída), as `caixas_de_arquivo` (5: a pilha azul, a amarela, a parda mofada, a desabada com os papéis, a mista), o
+  `cofre_arrombado` (5, o guardado: a porta forçada aberta com o lado de dentro; a porta arrancada no chão, virado de costas, o dial
+  arrancado, o fechado e intacto, para o loot overhaul), o `forro_caido` (5: as placas de fibra no chão com o pó; duas, os pedaços, com o
+  perfil de alumínio) e o `forro_pendurado` (3, a base 1: a placa pendurada do teto por uma ponta; com o perfil, pelo meio), o `computador_no_chao` (6: o gabinete
+  aberto e esvaziado, o monitor de bruços, a tela estourada, o teclado e o estabilizador); da CASA, a `gaveta_no_chao` (5: de boca para
+  baixo, de lado com a roupa, duas empilhadas, a de aço com as pastas, a clara) e os `cacos_de_louca` (6: o prato de friso, a xícara, o copo
+  americano, a pilha, o leque verde); da PRAÇA, DA ESCOLA E DA IGREJA, a `mesa_de_pingue_pongue` (5, de dois blocos: a de concreto com a
+  rede de ferro; sem a rede, rachada, sem a tinta, com o lixo em cima), o `confessionario` (7, de dois blocos e alto: a cabine de madeira
+  com a cortina e a treliça; a cortina vinho, a rasgada, sem a porta, sem o genuflexório, rachado, o tombado de costas), o `velario` (4: a estante de ferro das velas
+  apagadas com a cera escorrida; vazio, tombado, as velas no chão), a `fuligem_na_parede` (3, sem colisão, na parede: a mancha alta, a
+  larga, a cera), o `pneu_pintado` (16, passável: o pneu meio enterrado de pé de cada cor, os deslocados da minhoca e os deitados) e o
+  `skate` (8: de rodas no chão, de cabeça para baixo, partido, sem as rodas, os patins, o capacete); da ESTAÇÃO, a `balanca_decimal` (6: a
+  de ferro de pesar carga, a plataforma, a coluna e o travessão com os pesos; sem os pesos, tombada, a coluna partida, com o saco). As
+  variantes novas nos de hoje: o `carrinho_de_compras` (a fila encaixada de três, a de dois, a torta, com as compras, sem uma roda,
+  amassado), o `balcao` (a 4 a 7: a chopeira de torneiras e a sem as torneiras, a máquina de café com as xícaras e a sem elas) e a
+  `latinha` (a 6 a 9: a lata de conserva aberta, deitada, amassada, enferrujada; a arte da lata dos produtos no chão da 1D).
+- **O comércio** (`Comercio4D`): no MERCADO, a fila de carrinhos encaixados na parede junto da entrada do salão (45%; a segunda nos de 200
+  ou mais, metade; tombada ainda encaixada em 12%) e o carrinho solto das receitas trocado no lugar (com as compras, sem uma roda, amassado),
+  nunca no saqueado da 1D nem na vendinha; no AÇOUGUE, o trilho de ganchos na parede do fundo (70%; o segundo em 35% dos de 30 ou mais); na
+  PADARIA, o expositor atrás do balcão (78%: o que a define, até o teto de 80%) e, em 12%, na vendinha e na lanchonete; o carrinho de
+  assadeiras perto do forno da padaria (60%), do fogão da cozinha do restaurante (15%) e, com as bandejas, no refeitório do presídio (35%);
+  as latas de tinta na loja de material (75%) e nos andares da obra (15%); a bancada de inox na cozinha do restaurante (50%), na lanchonete
+  (30%), na padaria (60%) e no açougue (50%); a coifa em cima de 55% dos fogões industriais do restaurante (a base 2, só com o teto a 3 do
+  piso; caída ao lado do fogão em 15% delas); a garapeira em 50% das feiras; a chopeira e a máquina de café trocadas no lugar de um balcão
+  liso (a variante 0: a meta da ficha por cômodo, 35% dos bares, 50% das padarias e 25% das lanchonetes, pela chance no cômodo que tem o
+  liso: 70%, 90% e 55%); as roupas no chão em 35% das lojas de roupa, 15% dos quartos (metade na frente do guarda-roupa aberto) e 20% das
+  lavanderias.
+- **O escritório e o banco** (`Escritorio4D`): a persiana troca 45% das cortinas rasgadas do escritório, da diretoria e da agência no lugar
+  (a cortina só nasce nos enfeites; os CAIXAS ficam de fora: 106 de 106 sem vidro na amostra); as caixas de arquivo perto do arquivo de aço
+  (30% das salas do escritório, 15% das diretorias, 25% das agências e dos caixas; a desabada com os papéis em 60%); o cofre arrombado, um
+  por prédio (o `doPredio`), na diretoria (15%), na agência (20%), na vendinha (8%) e no estoque (10%), o fechado em 1 de 10; o forro caído
+  em 35% dos cômodos do prédio destruído (o estado abaixo de 0,5) e 10% do inteiro, com a placa pendurada perto em 40% deles; o computador no
+  chão ao lado de uma mesa (28% do escritório e da diretoria, 20% da agência e dos caixas, 30% dos eletrônicos; 60% na sala saqueada).
+- **A casa** (`Casa4D`): a gaveta no chão na frente do móvel aberto de gavetas (o estado aberto da 1D) em 55% dos quartos e 60% dos
+  escritórios que o têm, e a solta em 10% das cozinhas e das salas; os cacos de louça perto da pia, do armário, do balcão ou da mesa em 20%
+  das cozinhas, dos restaurantes e dos bares. A GARAGEM DA CASA (a parte da 4D da `garagem_da_casa`, com o corte 8): a cara da 4R nascia
+  vazia; o refazer da 4D a mobília com o sorteio dela (as receitas de sempre pulam a GARAGEM). O carro da 4C enche a garagem de 3 de largo,
+  então a tralha só nasce SEM o carro (o `Garagens4C2.sorteouCarro`, a conta pura do Carros), fora da faixa do carro (a coluna do meio) e
+  fora da parede da bicicleta (o `Garagens4C2.paredeDaBicicleta`, público desde a 4D); a garagem depósito, de 2 a 5 coisas; as outras sem
+  o carro, de 1 a 3 nas paredes; a desabada, nada em metade, senão 1 ou 2. A tralha: as latas de tinta, as caixas de arquivo, o carrinho de
+  mão e os sacos de cimento da 3D (o corte 8), a prateleira de parede, o pneu e as caixas de papelão; a mancha de óleo da 2A (sem os
+  calços) na faixa vazia em 40% delas.
+- **A praça, a escola, a igreja e a estação** (`Praca4D`): a mesa de pingue-pongue, uma por prédio, na QUADRA da escola junto do alambrado
+  (35%), na praça (25%) e no parque (50%); os pneus pintados enterrados (a fileira de 3 a 7, a reta e a minhoca, um que falta, um arrancado)
+  na beira da quadra da escola (30%) e na praça e no parque (15%), com uma peça do trio do parquinho a menos onde ele está; o confessionário
+  na nave de 25 células ou mais em 40% das igrejas, ao comprido de uma parede lateral; o velário em 55% das naves, perto da porta ou no
+  fundo, com a fuligem na parede em cima dele em 40%, e as velas no chão; o skate na pista do parque (a parte da 4D da `pista_de_skate`: de 1
+  a 3 nas células de concreto livres do piso da pista, o contrato da 4R) e em 5% dos quartos; a balança decimal no escritório da ESTAÇÃO
+  (60%), na PLATAFORMA (30%, a cara nova ao ar) e no ARMAZÉM do terminal (30%, a cara nova). O CORTE 11, A CABINE DA POLÍCIA (a
+  `base_comunitaria` da 4R, EM 8): o cômodo de 2 células que a parede da cabine fecha (o contrato `Obras4R.cabine`) é refeito com a cara
+  nova BASE_COMUNITARIA (não o PLANTAO, o do quartel) e a receita da cabine: o balcão, ou a central de rádio em 50%, e a cadeira.
+- **Os cortes dentro dos prédios** (`Cortes4D`, no fim do pós-passe da 4D): o CORTE 1, os miúdos de verdade nos cômodos da cidade (25%, o
+  molde do `Base4A`: a latinha, a PET, o jornal, o casco, o copo descartável, a embalagem, os objetos perdidos e o guarda-chuva, cada um
+  nos ambientes da ficha; o gancho reservado da 1F, o `LixoNasRuas.nosComodos`, fica vazio); o CORTE 2, a lata de conserva (a latinha 6 a
+  9) na cozinha (20%), no bar e na lanchonete (10%); o CORTE 3, a porta-pallet desabada no estoque do mercado (o andar caído da 3I, 16%,
+  nunca duas vizinhas, a célula da frente reservada); o CORTE 4, o torno na mecânica de 40 células ou mais (15%, com as duas células da
+  frente livres). A BASE E A INDÚSTRIA: o carrinho de assadeiras com as bandejas no refeitório da base e da entrada da indústria (o
+  `Interiores4D.naBase`, chamado pelo `InterioresDaBase` depois da 4A, e o `Interiores4D.naIndustria`, pelo `InterioresDaIndustria`).
+- **A rua** (`Rua4D`): a OBRA PARADA (a parte da 4D da `cena_obra_parada`, com o corte 9): de 1 a 3 miúdos da 3D nas células livres da obra
+  da 4R (o contrato `Rua4R.obrasParadas`: na vala, a calçada; no tapume, a 2ª fileira do lote), o carrinho de mão (40%) e o material de obra,
+  e os sacos de cimento junto de 40% das caçambas de entulho da 3R; o CORTE 10, o BOTA-FORA GRANDE em 1% dos lotes vazios da vila e da
+  metrópole (fora do posto e do tapume): de 8 a 15 coisas e de 2 a 4 pneus; o CORTE 5, o LIXO ACUMULADO NO TÉRREO ABERTO (em 15% das torres e
+  dos shoppings, de 1 a 4 montes nas células do térreo coladas na vitrine estilhaçada do lado do vento, no `Mobiliar.construir` depois da
+  calçada da 4A); o CORTE 6, o AMBULANTE NA SAÍDA DO METRÔ (a base 10 da 1R: a `PlantaDoMetro.chaoEm` e o `Chao.PATAMAR`): o carrinho
+  ambulante no patamar de cima do acesso da estação da praça, só no de 2 fileiras ou mais (a escada curta, de 1 fileira, fica sem), na
+  fileira da boca (ou na de trás dela), numa coluna da beira, virado para o meio, fora da laje e longe do patinete da 4C (o
+  `Pecas4C2.noAcesso`), com o bloco de cima livre; no `InterioresDoMetro.construir`, depois do da 4S (medido: 19% dos acessos da praça). A conta da rua é pura e guardada por cidade; o mundo (o
+  `LixoNasRuas.daCidade`, depois da rua da 3I) só põe o que cai no chunk, onde o `Mobiliar.cabe` deixa.
+- **O que ficou de fora** (com o porquê no relatório da frente): o corte 7, a cena da rua das bandeirinhas (os cordões de poste a poste
+  atravessando a rua da vila: as ruas da vila não andam no eixo, e o pedaço do cordão das bandeirinhas só corre em x ou em z; o cordão na
+  diagonal pede um desenho novo, e a prova de nada no ar por cima da pista, outra conta) e os extras 12 e 13.
+- **Medido** (o `Frente4DTest`, 13/11/2026; a amostra de 2.570 prédios, a frequência pelo cômodo da ficha, a lição
+  `o-lugar-da-ficha-e-o-denominador`): o que define o lugar fica perto do teto de 80% (o expositor em 72% das padarias, o trilho em 74% dos
+  açougues, as latas em 74% das lojas de material, a garapeira em 47% das feiras); o resto, entre 4% e 48% (a fila de carrinhos em 44% dos
+  mercados, a coifa em 38% das cozinhas do restaurante, a chopeira em 32% dos bares, a máquina de café em 28% das padarias e das
+  lanchonetes, as caixas de arquivo em 24% dos escritórios, o computador em 23%, o confessionário em 18% das igrejas, o velário em 27%, a
+  mesa de pingue-pongue em 27% das praças e 31% das quadras). Abaixo da lista: a persiana em 7% dos escritórios (a cortina rasgada só nasce
+  em ~30% deles), o forro pendurado em 4%, a fuligem em 8% das igrejas, o cofre em 6% das vendinhas e 4% dos estoques, o skate em 4% dos
+  quartos. O custo por prédio: +1% e −14% nas duas voltas do build final (o ruído da medida).
+- **A passada de juiz** (13/11/2026, pelas fotos): o cabide das roupas no chão virou o triângulo dos ombros de 6 por 3 com o gancho, de
+  plástico claro e de arame (o T, a barra com o cabo, e depois o triângulo achatado, os dois pretos, liam como uma pistola no chão); o gabinete do computador virou a caixa oca sem a tampa do lado, com a chapa de dentro à mostra e as
+  baias e o botão em relevo (o bloco cheio lia como uma caixa bege, e a frente pegava um pedaço liso da textura: a UV de cada face é a da
+  posição do elemento); a máquina de café ganhou os porta-filtros com os cabos pretos e a bandeja de grelha (a caixa de inox sozinha lia
+  como um micro-ondas); a balança decimal, o gancho curto e os pesos empilhados logo embaixo da ponta do travessão (a haste comprida com o
+  peso lá embaixo lia como uma forca, o mesmo risco da balança da 4S).
+- **Nada flutuando** (o `Presos4DTest`: os modelos de cada variante, o gasto e o tombado de cada bloco novo e das variantes novas dos de
+  hoje encostam no que os segura) e a regra do mundo na conta (o `Frente4DTest.aRegraDoMundoNaConta`: o `InterioresTest.conferir`, o bloco
+  de cima do alto e a célula da frente do que avança).
+- **As provas das frentes de antes** rodam na regra de antes da 4D (`RegraDa4D.naLinhaDoTeste`, ao lado das da 4A e da 4S, e o
+  `@BeforeEach` nos testes da decoração que leem as receitas).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

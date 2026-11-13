@@ -164,8 +164,11 @@ public final class Garagens4C2 {
 		return antes != null ? antes : novos;
 	}
 
-	/** O primeiro dado do carro (o da casa, pelo SAL_DO_CARRO): a chance pelo estado (a depósito, nenhum). */
-	static boolean sorteouCarro(long semente, Obras4R.EstadoDaGaragem e) {
+	/**
+	 * O primeiro dado do carro (o da casa, pelo SAL_DO_CARRO): a chance pelo estado (a depósito, nenhum). Público para a 4D (13/11/2026: a
+	 * tralha da garagem só nasce sem o carro; a conta pura, sem o desenho: o carro pode ainda não caber).
+	 */
+	public static boolean sorteouCarro(long semente, Obras4R.EstadoDaGaragem e) {
 		double chance = switch (e) {
 			case DESABADA -> CARRO_NA_DESABADA;
 			case DEPOSITO -> 0;
@@ -174,17 +177,35 @@ public final class Garagens4C2 {
 		return new SplittableRandom(Povoados.mistura(semente ^ SAL_DO_CARRO)).nextDouble() < chance;
 	}
 
-	/** O primeiro dado da bicicleta (pelo SAL_DA_BICICLETA): nunca na desabada (o entulho no chão). */
-	static boolean sorteouBicicleta(long semente, Obras4R.EstadoDaGaragem e) {
+	/** O primeiro dado da bicicleta (pelo SAL_DA_BICICLETA): nunca na desabada (o entulho no chão). Público para a 4D. */
+	public static boolean sorteouBicicleta(long semente, Obras4R.EstadoDaGaragem e) {
 		return e != Obras4R.EstadoDaGaragem.DESABADA && new SplittableRandom(Povoados.mistura(semente ^ SAL_DA_BICICLETA)).nextDouble() < BICICLETA_NA_GARAGEM;
+	}
+
+	/**
+	 * A PAREDE DA BICICLETA (o CONTRATO para a 4D, 13/11/2026: a tralha da garagem fica fora dela): -1 ou 1, uma parede do lado (no sentido do
+	 * lado do Comodo: a frente, para a porta, girada 90 graus); 0, a do fundo; Integer.MIN_VALUE, sem a bicicleta. Os mesmos dados do naGaragem
+	 * (o primeiro é o do sorteouBicicleta; o 2º e o 3º, a parede), sem o desenho; 'possivel' é o Obras4R.Garagem.comCarroPossivel.
+	 */
+	public static int paredeDaBicicleta(long semente, Obras4R.EstadoDaGaragem e, boolean possivel) {
+		if (!sorteouBicicleta(semente, e)) {
+			return Integer.MIN_VALUE;
+		}
+		SplittableRandom qb = new SplittableRandom(Povoados.mistura(semente ^ SAL_DA_BICICLETA));
+		qb.nextDouble();
+		double uParede = qb.nextDouble();
+		boolean ladoMais = qb.nextBoolean();
+		boolean comCarro = sorteouCarro(semente, e) && possivel;
+		return comCarro || uParede >= NO_FUNDO ? (ladoMais ? 1 : -1) : 0;
 	}
 
 	// ============================================================================================== a conta
 	/**
 	 * Os veículos da garagem da casa 'p' de desenho 'v' (a conta pura): o contrato da 4R (sem a garagem, nada), o carro (o tipo que cabe, o
-	 * lugar, o estado) e a bicicleta (a parede, o lugar, a inclinação), cada um com todos os dados tirados antes de conferir o lugar.
+	 * lugar, o estado) e a bicicleta (a parede, o lugar, a inclinação), cada um com todos os dados tirados antes de conferir o lugar. Público
+	 * para a prova da 4D (a tralha da garagem fora das células dos veículos).
 	 */
-	static List<Item> naGaragem(Predio p, Volume v, Frota.Cidade cidade) {
+	public static List<Item> naGaragem(Predio p, Volume v, Frota.Cidade cidade) {
 		Obras4R.Garagem g = Obras4R.garagem(p, v);
 		if (g == null) {
 			return List.of();
