@@ -4,11 +4,11 @@ import java.util.function.Supplier;
 
 /**
  * A REGRA DE ANTES da autoauditoria final da decoração parte 3 (13/11/2026; o molde é a RegraDa4D), só para as provas das digitais: dentro
- * do naRegraDeAntes, a decoração sai como no main de antes dela (1932658c, a parte 3 inteira): a cadeira do chefe também fora do
- * escritório (a sala de provas da 2A), o forro caído da 4D junto do teto caído da 1D, a maca de exame em 90% dos consultórios, a mesa
- * cirúrgica em todo centro cirúrgico, a régua de gases leito a leito em toda UTI, as bancadas em todo laboratório, a mesa chumbada em todo
- * interrogatório, a maca em 75% das salas de curativo, as estantes em 65% dos coretos e o tanque em 85% das áreas de serviço. No jogo,
- * nunca.
+ * do naRegraDeAntes, a decoração sai como no main de antes dela (1932658c, a parte 3 inteira): a mesa do delegado e a cadeira do chefe
+ * também no cômodo que outra frente refez (o cartório e a sala de provas da 4S), o forro caído da 4D junto do teto caído da 1D, a maca de
+ * exame em 90% dos consultórios, a mesa cirúrgica em todo centro cirúrgico, a régua de gases leito a leito em toda UTI, as bancadas em todo
+ * laboratório, a mesa chumbada em todo interrogatório, a maca em 75% das salas de curativo, as estantes em 65% dos coretos, o tanque em
+ * 85% das áreas de serviço, os bancos em todo vestiário da indústria e o bota-fora grande em 1% dos lotes vazios. No jogo, nunca.
  */
 public final class RegraDaAutoauditoria {
 	private static final ThreadLocal<Boolean> ANTES = ThreadLocal.withInitial(() -> false);
