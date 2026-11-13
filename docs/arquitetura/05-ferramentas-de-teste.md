@@ -1551,11 +1551,17 @@ funções que o mundo chama, as cidades célula a célula; ela vem antes da da 1
 `carro_no_hidrante`, `ambulancia_de_caixa`, `pilha_de_patinetes`, `caminhao_na_rampa`, `moto_de_resgate`, `bicicleta_na_praca`,
 `rede_do_caminhoneiro`, `moto_de_transito`, `patinete_no_patamar`, `porta_do_xadrez`, `picape_do_saque`, `treino_nos_tambores`,
 `viatura_atras`, `armario_aberto`, `mesa_do_atendimento` e `carreta_tombada`; na retomada (12/11/2026), `bicicleta_na_doca`,
-`patinete_na_zona`, `bicicleta_largada`, `fora_de_estrada_na_oficina`, `carrinho_enterrado` e `onibus_articulado`. A VITRINE (`VitrineDa4C`) ganhou os itens 39 a 51 no fim da
+`patinete_na_zona`, `bicicleta_largada`, `fora_de_estrada_na_oficina`, `carrinho_enterrado` e `onibus_articulado`; depois,
+`patinete_encostado`, `mala_rachada`, `estojo_de_violao`, `carro_na_fita`, `auto_de_linha_no_metro`, `helicoptero_no_heliponto`,
+`carro_na_garagem`, `carro_na_desabada`, `bicicleta_na_garagem`, `lixao_da_vila`, `carcacas_empilhadas` e `carroca_sem_roda`. A VITRINE (`VitrineDa4C`) ganhou os itens 39 a 51 no fim da
 fila (a moto de resgate e a de trânsito, o baú com a rede, a picape do saque, a van com o armário, a ambulância de caixa, a porta do xadrez, as
 pilhas de 2, 3 e 4 patinetes, a carreta tombada, o treino nos tambores, a mesa e a cadeira de pé e tombadas); o 51 é um lugar só de miúdos.
 Na retomada, os itens 52 a 58 (a bicicleta da frota presa, as três depenadas, o patinete da zona de pé e deitado, a largada), 59 e 60 (as
-duas caixas do articulado, a de trás com a sanfona girada) e 61 (o fora de estrada nos cavaletes com os 3 carrinhos enterrados na frente).
+duas caixas do articulado, a de trás com a sanfona girada) e 61 (o fora de estrada nos cavaletes com os 3 carrinhos enterrados na frente);
+depois, do 62 em diante, o patinete encostado no poste e na lixeira de mentira, as malas rachadas e o estojo (lugares só de miúdos), o
+helicóptero no H de mentira, o carro amassado e a bicicleta na parede de mentira, as carcaças e a carroça sem roda do lixão, o carro em
+cima da fita e o auto de linha nos três jeitos (o `ver K` diz o nome de cada um no log). Os testes novos: `PatinetesEncostadosTest`,
+`MalasDa4C2Test`, `ViaEFita4C2Test`, `HelipontoEGaragem4C2Test` e `LixaoDaVila4C2Test`.
 
 Os roteiros: `d3-4c2_a` (a vitrine, 17 fotos, e uma passada do `onde` de cada coisa, das mais baratas às mais caras) e `d3-4c2_b` (as fotos
 do mundo nos pontos que o `onde` achou no JOGO, escritas do log da `_a` pelo `gera_roteiro_4c2.py` do agente, e as refeitas da vitrine). A
