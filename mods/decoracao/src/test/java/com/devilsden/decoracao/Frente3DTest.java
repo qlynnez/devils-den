@@ -201,6 +201,8 @@ class Frente3DTest {
 	 */
 	@Test
 	void oLimiteNosComodosQueA3DNaoRefaz() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int conferidos = 0;
 		int novos = 0;
 		Map<Mobilia, Integer> trocas = new TreeMap<>();
@@ -255,6 +257,8 @@ class Frente3DTest {
 		System.out.printf(Locale.ROOT, "[medida] o limite da 3D: %d móveis de antes no lugar nos cômodos que ela não refaz, %d novos dela neles, as trocas %s%n",
 				conferidos, novos, trocas);
 		assertTrue(conferidos > 10000 && novos > 0, "a amostra do limite é pequena");
+			return null;
+		});
 	}
 
 	// ================================================================================================= as frequências e os mínimos
