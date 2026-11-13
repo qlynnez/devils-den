@@ -360,6 +360,15 @@ class Frente4C2Test {
 					trocas.merge("pilha_do_treino", 1, Integer::sum);
 					continue;
 				}
+				if (a.tipo() == TipoDeCarro.ONIBUS && Articulados.virou(a)) {
+					// o ônibus que virou o articulado (12/11/2026; Articulados): a caixa da frente tem a semente dele; as duas caixas podem estar
+					// na lista de outro chunk (o meio de cada uma anda até 9 blocos), e entram lá como novas
+					trocas.merge("onibus_articulado", 1, Integer::sum);
+					if (h != null && h.tipo() == TipoDeCarro.ONIBUS_ARTICULADO) {
+						deHoje.remove(h);
+					}
+					continue;
+				}
 				assertNotNull(h, "o chunk (" + cx + ", " + cz + "): " + a.tipo() + " sumiu com a 2ª parte");
 				if (a.tipo() == TipoDeCarro.AMBULANCIA && h.tipo() == TipoDeCarro.AMBULANCIA_DE_CAIXA) {
 					assertEquals(a.x(), h.x(), 1e-9, "a de caixa fora do lugar");
@@ -385,6 +394,12 @@ class Frente4C2Test {
 					assertEquals(a.z(), h.z(), 1e-9, "o treino saiu do lugar");
 					assertEquals(Veiculos4C2.ALTURA_DO_TAMBOR - 0.5, h.chao() - a.chao(), 1e-9, "o treino fora da altura do tambor");
 					trocas.merge("treino", 1, Integer::sum);
+				} else if (a.tipo() == TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA && h.tipo() == a.tipo()) {
+					// a seção B (12/11/2026; OficinaDaMina4C2): o caminhão da oficina da mina nos cavaletes, no lugar, só com o acessório novo
+					assertEquals(a.extras() | TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA.bit("tras_nos_cavaletes"), h.extras(), "o da oficina mudou além dos cavaletes");
+					assertEquals(a.x(), h.x(), 1e-9, "o da oficina saiu do lugar");
+					assertEquals(a.z(), h.z(), 1e-9, "o da oficina saiu do lugar");
+					trocas.merge("fora_de_estrada_na_oficina", 1, Integer::sum);
 				} else {
 					fail("o chunk (" + cx + ", " + cz + "): " + a.tipo() + " virou " + h.tipo());
 					continue;
@@ -396,7 +411,12 @@ class Frente4C2Test {
 			for (Carro c : deHoje) {
 				String novo = c.tipo() == TipoDeCarro.MOTO_DA_POLICIA && (c.extras() & TipoDeCarro.MOTO_DA_POLICIA.bit("socorro_cruz")) != 0 ? "moto_de_resgate"
 						: c.tipo() == TipoDeCarro.PECA_PILHA_DE_PATINETES ? "pilha_de_patinetes"
+						// as estações dos compartilhados (Compartilhados4C2, 12/11/2026): a presa e a largada, os patinetes da zona
+						: c.tipo() == TipoDeCarro.BICICLETA || c.tipo() == TipoDeCarro.BICICLETA_DEPENADA ? "bicicleta_da_frota"
+						: c.tipo() == TipoDeCarro.PATINETE ? "patinete_da_zona"
 						: c.tipo() == TipoDeCarro.BICICLETA_INFANTIL ? "bicicleta_na_praca"
+						// o ônibus articulado (Articulados, 12/11/2026): as caixas cujo ônibus está na lista de outro chunk
+						: c.tipo() == TipoDeCarro.ONIBUS_ARTICULADO || c.tipo() == TipoDeCarro.ONIBUS_ARTICULADO_TRAS ? "onibus_articulado"
 						: NoPoste.batidoNoPoste(c) ? "carro_no_hidrante"
 						: c.tipo() == TipoDeCarro.POLICIA ? "viatura_atras" : null;
 				assertNotNull(novo, "o chunk (" + cx + ", " + cz + "): " + c.tipo() + " entrou sem ser da 2ª parte");

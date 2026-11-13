@@ -89,7 +89,10 @@ public final class Veiculos4C2 {
 		DAS_PRACAS.clear();
 		DOS_QUARTEIS.clear();
 		DAS_RAMPAS.clear();
+		OficinaDaMina4C2.esquecer();
 		Pecas4C2.esquecer();
+		Compartilhados4C2.esquecer();
+		Articulados.esquecer();
 	}
 
 	/**

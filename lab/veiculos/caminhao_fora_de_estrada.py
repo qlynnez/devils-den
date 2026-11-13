@@ -20,6 +20,11 @@ presa atrás (o pivô no rabo dela): a caçamba BASCULADA (Mecanismo.Base9.bascu
 "extra_frota_*__b9", filho dela (o jogo liga com o acessório: o do para-choque fica no "extra_frota_*"); o pneu da frente esquerda no
 "falta_0" (o caminhão SEM UM PNEU, com o eixo no CALÇO: o acessório "pneu_calco", o novo, depois dos de antes; o pneu gigante da 3O no chão
 ao lado é do NaMineradora3C).
+
+A 2ª PARTE DA 4C (12/11/2026; o corte da 1C: "na oficina sem os pneus de trás, nos cavaletes"): os quatro pneus de trás no "falta_1" e o
+acessório "tras_nos_cavaletes" (os dois cavaletes debaixo do eixo de trás e os cubos das rodas à mostra; o nome depois de "pneu_calco": o
+bit 22, abaixo do 24 dos aviões); o caminhão da oficina e os pneus gigantes de pé encostados na parede são do OficinaDaMina4C2. Não amassa
+(o corte da 1C fica: as formas do lab/amassados.py nascem das peças dos carros e da frente reta, e a caçamba do fora de estrada é da base 9).
 """
 import os
 import sys
@@ -51,7 +56,7 @@ META = {
     "massa": 40.0,
     "amassa": False,
     "fundoSemRodas": 10,
-    "extras": dict({"carga": 0.0, "pneu_calco": 0.0}, **{f"frota_{p}{d}": 0.0 for p in "du" for d in range(10)}),
+    "extras": dict({"carga": 0.0, "pneu_calco": 0.0, "tras_nos_cavaletes": 0.0}, **{f"frota_{p}{d}": 0.0 for p in "du" for d in range(10)}),
 }
 
 
@@ -160,6 +165,32 @@ def modelo():
     m.cubo("calco_baixo", (xc - 4.5, 0.1, EIXOS[0] - 6.5), (xc + 4.5, 6, EIXOS[0] + 6.5), "madeira_de_pallet", faces={"b": "nada"}, grupo="extra_pneu_calco")
     m.cubo("calco_meio", (xc - 3.5, 6, EIXOS[0] - 5.5), (xc + 3.5, 11, EIXOS[0] + 5.5), "madeira_de_pallet", grupo="extra_pneu_calco")
     m.cubo("calco_cima", (xc - 2.5, 11, EIXOS[0] - 3.5), (xc + 2.5, 14, EIXOS[0] + 3.5), "madeira_de_pallet", grupo="extra_pneu_calco")
+    # a 2ª parte da 4C (12/11/2026; a lista: "na oficina sem os pneus de trás, nos cavaletes"): os quatro pneus de trás (a dupla de cada lado)
+    # e as caixas de roda deles no "falta_1" (o caminhão da oficina da mina, OficinaDaMina4C2, os esconde) e, no acessório "tras_nos_cavaletes" (o novo, depois dos de
+    # antes na ordem alfabética: os bits de antes não andam), os dois CAVALETES debaixo do eixo de trás, onde ficava o pneu de dentro (a base
+    # larga, as pernas, a coluna de aço e a sela, que entra 1 px no eixo: nenhuma face no plano da de baixo dele), e o CUBO DA RODA à mostra na
+    # ponta do eixo (o flange que segurava a dupla). Os cubos novos vão depois de todos (os de antes, na mesma ordem: a pintura igual); nenhuma
+    # face no plano das do pneu de dentro (11,5 e 21,5), do de fora (22 e 32), do aro (15,5 e 18,5) nem das longarinas (o TrensTest confere)
+    m.grupo("falta_1", (0, 0, 0), pai="rodas")
+    for c in m.cubos:
+        # (as caixas de roda de trás saem junto: sem o pneu em volta, a chapa preta delas ficava à mostra, uma placa até 3 px do chão)
+        if c["nome"] in ("roda_10e", "roda_11e", "roda_10d", "roda_11d", "caixa_de_roda_1e", "caixa_de_roda_1d"):
+            c["grupo"] = "falta_1"
+    m.grupo("extra_tras_nos_cavaletes", (0, 0, 0))
+    zt = EIXOS[1]
+    cavalete = "cor:B4472C"   # o vermelho-alaranjado gasto do cavalete de oficina (a tinta com o desbote, a sujeira e a ferrugem da pintura)
+    for ld, sx in (("e", -1), ("d", 1)):
+        xm = sx * 16.75
+        m.cubo(f"cavalete_base_{ld}", (xm - 4.5, 0.1, zt - 4.75), (xm + 4.5, 2, zt + 4.75), cavalete, faces={"b": "nada"},
+               grupo="extra_tras_nos_cavaletes")
+        m.cubo(f"cavalete_pernas_{ld}", (xm - 3.25, 2, zt - 3.25), (xm + 3.25, 6, zt + 3.25), cavalete, faces={"b": "nada"},
+               grupo="extra_tras_nos_cavaletes")
+        m.cubo(f"cavalete_coluna_{ld}", (xm - 1.5, 6, zt - 1.5), (xm + 1.5, 11.5, zt + 1.5), "aco", faces={"b": "nada"},
+               grupo="extra_tras_nos_cavaletes")
+        m.cubo(f"cavalete_sela_{ld}", (xm - 2.75, 11.5, zt - 2.75), (xm + 2.75, 14, zt + 2.75), cavalete, faces={"b": "nada"},
+               grupo="extra_tras_nos_cavaletes")
+        xa, xb = sorted((sx * 21.7, sx * 24.3))
+        m.cubo(f"cubo_da_roda_{ld}", (xa, 9, zt - 5), (xb, 21, zt + 5), "aco_escuro", grupo="extra_tras_nos_cavaletes")
     gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas")
     return m
 

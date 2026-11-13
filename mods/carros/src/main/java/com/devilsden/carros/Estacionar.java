@@ -205,8 +205,14 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			// treino, a bicicleta infantil na praça, o carro no hidrante torto: Veiculos4C2); passam pelos filtros, como os outros
 			if (RegraDa4C2.ativa()) {
 				Veiculos4C2.noChunk(rodovias, x0, z0, carros, poses, miudos3C);
+				// o fora de estrada na oficina da mina (12/11/2026; OficinaDaMina4C2): sem os pneus de trás, nos cavaletes (a troca no lugar)
+				OficinaDaMina4C2.noChunk(rodovias, x0, z0, carros, poses);
 				// as peças da 2ª parte (Pecas4C2): a van do socorro com o armário aberto (no lugar) e a pilha de patinetes na calçada
 				Pecas4C2.noChunk(rodovias, x0, z0, carros);
+				// as estações dos compartilhados (12/11/2026; Compartilhados4C2): a bicicleta da frota na garra da doca, os patinetes da zona, a largada
+				Compartilhados4C2.noChunk(rodovias, x0, z0, carros, poses);
+				// o ônibus articulado (12/11/2026; Articulados): as duas caixas no lugar do ônibus da rua da metrópole, a sanfona na pose da de trás
+				Articulados.noChunk(rodovias, x0, z0, carros, poses);
 			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
@@ -439,6 +445,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		fez |= carga(level, carga, pos);
 		fez |= porMiudos2C(level, miudos2C, pos);
 		fez |= porPneus(level, deAntes.pneus(), pos);
+		// a 2ª parte da 4C (12/11/2026): os pneus gigantes de pé encostados na parede da oficina da mina (OficinaDaMina4C2)
+		fez |= OficinaDaMina4C2.porPneus(level, rodovias, x0, z0, pos);
 		fez |= porMiudos2C(level, deAntes.miudos3C(), pos);
 		fez |= quedas.montes(level, pos);
 		fez |= metropole.montes(level, pos);
@@ -481,6 +489,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			BlocoMiudo b = m.chapa() ? BlocosCarros.CHAPA_RETORCIDA : BlocosCarros.MALA;
 			// a frente 2C (30/10/2026): metade das malas vira uma das novas e uma parte das chapas vira o carrinho de bordo, na mesma célula
 			Miudos2C.Miudo novo = Destrocos2C.trocar(m);
+			// a 2ª parte da 4C (12/11/2026): o carrinho de bordo em chão de areia, às vezes meio enterrado (CarrinhoEnterrado)
+			novo = CarrinhoEnterrado.naAreia(novo, baixo);
 			level.setBlock(pos.set(m.x(), m.y(), m.z()), novo != null ? Miudos2C.estado(novo) : b.estado(m.forma(), m.cor(), m.rumo()), 2);
 			fez = true;
 		}

@@ -49,7 +49,8 @@ public final class Busca4C2 {
 	/** As coisas que a câmera procura (o /dd veiculos4c ir COISA ...): nenhuma tem o nome de uma do Veiculos4C.COISAS. */
 	public static final List<String> COISAS = List.of("ambulancia_de_caixa", "treino_nos_tambores", "bicicleta_na_praca", "carro_no_hidrante",
 			"viatura_atras", "moto_de_transito", "moto_de_resgate", "rede_do_caminhoneiro", "picape_do_saque", "caminhao_na_rampa", "carreta_tombada",
-			"mesa_do_atendimento", "pilha_de_patinetes", "patinete_no_patamar", "porta_do_xadrez", "armario_aberto");
+			"mesa_do_atendimento", "pilha_de_patinetes", "patinete_no_patamar", "porta_do_xadrez", "armario_aberto", "bicicleta_na_doca",
+			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado");
 
 	/** O que vai até o fim da rua (a calçada, o carro na pista) e da rodovia: a rua mais longe do retângulo que isto não tem nada nele. */
 	private static final int FOLGA_DA_RUA = TipoDeCarro.ALCANCE_DA_RUA + 24;
@@ -77,6 +78,8 @@ public final class Busca4C2 {
 		return switch (coisa) {
 			case "treino_nos_tambores", "moto_de_resgate", "porta_do_xadrez", "armario_aberto", "viatura_atras", "rede_do_caminhoneiro" -> Alcance.DOS_QUARTEIS;
 			case "picape_do_saque", "caminhao_na_rampa", "carreta_tombada", "mesa_do_atendimento" -> Alcance.DOS_LUGARES;
+			// a 2ª parte da 4C, a seção B (12/11/2026): as minas e as quedas no ermo, longe das cidades
+			case "fora_de_estrada_na_oficina", "carrinho_enterrado" -> Alcance.DOS_LUGARES;
 			default -> Alcance.DA_CIDADE;
 		};
 	}
@@ -127,6 +130,10 @@ public final class Busca4C2 {
 			case "patinete_no_patamar" -> nosPatamares(r, x0, z0, x1, z1, l);
 			case "picape_do_saque" -> nasIndustrias(industrias, x0, z0, x1, z1, l);
 			case "caminhao_na_rampa" -> nosAterros(r, x0, z0, x1, z1, l);
+			case "fora_de_estrada_na_oficina" -> OficinaDaMina4C2.caminhoesPerto(r, x0, z0, x1, z1).forEach(c -> l.add(achado(c, "nos_cavaletes")));
+			case "carrinho_enterrado" -> carrinhosEnterrados(r, x0, z0, x1, z1, l);
+			case "bicicleta_na_doca", "patinete_na_zona", "bicicleta_largada" -> Compartilhados4C2.achar(r, cidades(r, x0, z0, x1, z1), coisa, x0, z0, x1, z1, l);
+			case "onibus_articulado" -> Articulados.achados(r, x0, z0, x1, z1, l);
 			default -> nosAeroportos(r, coisa, x0, z0, x1, z1, l);
 		}
 		// um lugar só uma vez (o quartel vizinho que encosta no retângulo do outro, o camburão de duas listas), dentro do quadrado, o mais perto
@@ -483,6 +490,19 @@ public final class Busca4C2 {
 					l.add(achado(c, "do_saque"));
 				}
 			}
+		}
+	}
+
+	/**
+	 * O carrinho de bordo meio enterrado (a seção B, 12/11/2026; CarrinhoEnterrado): os carrinhos dos destroços das quedas que a areia engole
+	 * (o sorteio da conta); se o chão dele é de areia, é o mundo que diz (a foto confere). O alvo é a célula do carrinho.
+	 */
+	private static void carrinhosEnterrados(Rodovias r, int x0, int z0, int x1, int z1, List<Achado> l) {
+		for (Miudos2C.Miudo[] par : CarrinhoEnterrado.dasQuedasPerto(r, x0, z0, x1, z1)) {
+			Miudos2C.Miudo e = par[1];
+			String cena = e.forma() == 0 ? "de_pe" : e.forma() == 1 ? "inclinado" : "tombado";
+			l.add(new Achado(new Veiculos4C.Alvo(e.x() + 0.5, e.y(), e.z() + 0.5, 0, String.format(Locale.ROOT, "carrinho_de_bordo_enterrado (%s) em (%d, %d, %d)",
+					cena, e.x(), e.y(), e.z())), null, e, null));
 		}
 	}
 

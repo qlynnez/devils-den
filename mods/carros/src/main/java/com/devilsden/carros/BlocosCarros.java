@@ -81,6 +81,14 @@ public final class BlocosCarros {
 			new BlocoMiudo(macio(), Block.box(3, 0, 3, 14.5, 2.5, 13), Block.box(6.5, 0, 3, 9.5, 10, 14.5), Block.box(2, 0, 3, 15.5, 2.5, 15)));
 	public static final BlocoMiudo CILINDRO_DE_AR = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("cilindro_de_ar"),
 			new BlocoMiudo(metal(), Block.box(3, 0, 6, 15, 3.5, 9.5), Block.box(6, 0, 6, 9.5, 13, 9.5), Block.box(3, 0, 6, 15, 3.5, 14.5)));
+	/**
+	 * O MIÚDO DA 2ª PARTE DA 4C (12/11/2026; lab/gera_miudos_4c2.py; CarrinhoEnterrado): o CARRINHO DE BORDO MEIO ENTERRADO NA AREIA (a lista §3.5,
+	 * AE 38), na célula de cima da areia, o modelo afundado no bloco de baixo (o pedaço enterrado fica dentro da areia) e o montinho da areia
+	 * empurrada em volta. A forma: 0 de pé, 1 inclinado, 2 tombado; a cor: as 4 do carrinho de hoje (a FACING). O formato é só o que fica acima
+	 * da areia. Sem item, como a mala.
+	 */
+	public static final BlocoMiudo CARRINHO_ENTERRADO = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("carrinho_de_bordo_enterrado"),
+			new BlocoMiudo(metal(), Block.box(4.5, 0, 1, 11.5, 8.5, 15), Block.box(2, 0, 1, 12, 9.75, 15), Block.box(0.5, 0, 1, 15.5, 3, 15)));
 
 	private BlocosCarros() {
 	}

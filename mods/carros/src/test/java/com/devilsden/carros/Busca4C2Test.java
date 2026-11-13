@@ -170,6 +170,36 @@ class Busca4C2Test {
 				assertTrue((c.extras() & TipoDeCarro.AMBULANCIA.bit("van_armario_aberto")) != 0, doQue + ": sem o armário aberto");
 				assertEquals(2, c.portaAberta(), doQue + ": sem a porta de trás aberta");
 			}
+			// as estações dos compartilhados (Compartilhados4C2, 12/11/2026)
+			case "bicicleta_na_doca" -> assertTrue(c.tipo() == TipoDeCarro.BICICLETA || c.tipo() == TipoDeCarro.BICICLETA_DEPENADA, doQue);
+			case "patinete_na_zona" -> assertEquals(TipoDeCarro.PATINETE, c.tipo(), doQue);
+			case "bicicleta_largada" -> {
+				assertEquals(TipoDeCarro.BICICLETA, c.tipo(), doQue);
+				assertTrue(Math.abs(c.rolagem()) > 80, doQue + ": de pé");
+			}
+			// o ônibus articulado (Articulados, 12/11/2026): a caixa da frente, na lista do chunk do meio dela (abaixo)
+			case "onibus_articulado" -> assertEquals(TipoDeCarro.ONIBUS_ARTICULADO, c.tipo(), doQue);
+			// a seção B (12/11/2026): o fora de estrada nos cavaletes da oficina da mina (OficinaDaMina4C2; na lista do chunk dele, abaixo) e o
+			// carrinho de bordo meio enterrado (CarrinhoEnterrado: o carrinho da chapa dos destroços da queda, nos miúdos do chunk dele)
+			case "fora_de_estrada_na_oficina" -> {
+				assertEquals(TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA, c.tipo(), doQue);
+				assertTrue((c.extras() & c.tipo().bit("tras_nos_cavaletes")) != 0, doQue + ": sem os cavaletes");
+				Mecanismo pose = doChunk(r, c.x(), c.z()).pose(c);
+				assertTrue(pose.base9().falta(1), doQue + ": com os pneus de trás");
+			}
+			case "carrinho_enterrado" -> {
+				Miudos2C.Miudo e = a.miudo();
+				assertEquals(Miudos2C.Coisa.CARRINHO_ENTERRADO, e.coisa(), doQue);
+				int[] k = chunk(e.x(), e.z());
+				boolean noChunk = false;
+				for (Avioes.Miudo m : Quedas.perto(r, k[0], k[1], k[0] + 15, k[1] + 15).avioes().miudos()) {
+					if (m.x() == e.x() && m.y() == e.y() && m.z() == e.z()) {
+						noChunk |= e.equals(CarrinhoEnterrado.enterrado(Destrocos2C.trocar(m)));
+					}
+				}
+				assertTrue(noChunk, doQue + ": fora dos miúdos das quedas do chunk dele");
+				return;
+			}
 			default -> throw new IllegalStateException("a coisa sem conferência: " + coisa);
 		}
 		// os veículos da lista do Estacionar: na do chunk do meio dele

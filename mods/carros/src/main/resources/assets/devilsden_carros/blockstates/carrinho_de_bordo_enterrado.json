@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_aluminio"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_aluminio",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_aluminio",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_aluminio",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_amassado"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_amassado",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_amassado",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_amassado",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_cinza"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_cinza",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_cinza",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_cinza",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_areia"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_areia",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_areia",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe_areia",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_aluminio"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_aluminio",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_aluminio",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_aluminio",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_amassado"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_amassado",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_amassado",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_amassado",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_cinza"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_cinza",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_cinza",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_cinza",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_areia"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_areia",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_areia",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_inclinado_areia",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_aluminio"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_aluminio",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_aluminio",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_aluminio",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_amassado"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_amassado",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_amassado",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_amassado",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_cinza"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_cinza",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_cinza",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_cinza",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_areia"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_areia",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_areia",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/carrinho_de_bordo_enterrado_tombado_areia",
+      "y": 270
+    }
+  }
+}

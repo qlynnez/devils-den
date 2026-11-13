@@ -33,7 +33,9 @@ public final class Miudos2C {
 		 * guarda o miúdo pelo ordinal (Mobiliar), e os de antes não andam. */
 		TAMBOR,
 		/** A 2ª parte da 4C (10/11/2026): a MESA DOBRÁVEL e a CADEIRA DE PLÁSTICO das Ruínas (os blocos delas), no atendimento de solo largado. */
-		MESA_DOBRAVEL, CADEIRA_DE_PLASTICO
+		MESA_DOBRAVEL, CADEIRA_DE_PLASTICO,
+		/** A 2ª parte da 4C (12/11/2026): o CARRINHO DE BORDO MEIO ENTERRADO na areia dos destroços (CarrinhoEnterrado; o bloco do BlocosCarros). */
+		CARRINHO_ENTERRADO
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -89,6 +91,7 @@ public final class Miudos2C {
 			case CALCO_DE_RODA -> BlocosCarros.CALCO_DE_RODA;
 			case ROLO_DE_MANGUEIRA -> BlocosCarros.ROLO_DE_MANGUEIRA;
 			case CILINDRO_DE_AR -> BlocosCarros.CILINDRO_DE_AR;
+			case CARRINHO_ENTERRADO -> BlocosCarros.CARRINHO_ENTERRADO;
 			case CONE, TAMBOR, MESA_DOBRAVEL, CADEIRA_DE_PLASTICO -> null;
 		};
 		if (m.coisa() == Coisa.TAMBOR) {

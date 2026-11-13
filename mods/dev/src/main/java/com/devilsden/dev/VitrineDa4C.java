@@ -242,6 +242,21 @@ final class VitrineDa4C {
 				0, 0, 31L * l.size() + 4007), Mecanismo.REPOUSO, "carro de treino nos 4 tambores (o teto cortado, sem as rodas)"));
 		// a mesa e a cadeira do atendimento de solo largado: só os miúdos (o item sem veículo)
 		l.add(new Item(null, Mecanismo.REPOUSO, "a mesa dobrável e a cadeira de plástico, de pé e tombadas"));
+		// as estações dos compartilhados (12/11/2026; Compartilhados4C2.vitrine): a presa, as três depenadas (a de sem a roda de trás na arfagem
+		// da conta), o patinete de pé e o deitado e a largada, nas 4 cores da frota da 2R
+		for (com.devilsden.carros.Compartilhados4C2.Item it : com.devilsden.carros.Compartilhados4C2.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y, 90)) {
+			l.add(new Item(it.carro(), it.pose() != null ? it.pose() : Mecanismo.REPOUSO, it.cena()));
+		}
+		// o ônibus articulado (12/11/2026; Articulados.vitrine): a caixa da frente e a de trás com a sanfona girada, cada uma no seu lugar
+		for (com.devilsden.carros.Articulados.NaVitrine it : com.devilsden.carros.Articulados.vitrine(X0 + l.size() * PASSO + 0.5, PASSO, Z + 0.5, Y, 90)) {
+			l.add(new Item(it.carro(), it.pose(), it.cena()));
+		}
+		// a seção B (12/11/2026): o fora de estrada da oficina da mina sem os pneus de trás, nos cavaletes (OficinaDaMina4C2: o acessório
+		// tras_nos_cavaletes e a base 9 sem o falta_1) e, na frente dele, os 3 carrinhos de bordo meio enterrados na areia (os miúdos, abaixo)
+		TipoDeCarro fe = TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA;
+		l.add(new Item(carro(fe, l.size(), 0xC8A23A, 0xC8A23A, bits(fe, "tras_nos_cavaletes", "frota_d4", "frota_u7"), -1, 0),
+				Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, 1 << 1)),
+				"fora de estrada na oficina: sem os pneus de trás, nos cavaletes; os carrinhos de bordo meio enterrados na frente"));
 		return l;
 	}
 
@@ -269,6 +284,17 @@ final class VitrineDa4C {
 				tambores(c, l);
 			} else if (c == null) {
 				mesaECadeira(X0 + i * PASSO, l);
+			}
+		}
+		// a seção B (12/11/2026): os carrinhos de bordo meio enterrados (CarrinhoEnterrado: de pé, inclinado e tombado, as cores 0 a 2) na frente
+		// do fora de estrada da oficina, do lado da câmera da vista "diagonal" (o +z), cada um na areia queimada (o montar a põe embaixo)
+		for (int i = 0; i < itens.size(); i++) {
+			Carro c = itens.get(i).carro();
+			if (c != null && c.tipo() == TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA) {
+				for (int f = 0; f < 3; f++) {
+					l.add(new com.devilsden.carros.Miudos2C.Miudo(X0 + i * PASSO - 3 + 3 * f, Y, Z + 5, com.devilsden.carros.Miudos2C.Coisa.CARRINHO_ENTERRADO, f,
+							f, f));
+				}
 			}
 		}
 		return l;
@@ -333,6 +359,10 @@ final class VitrineDa4C {
 			for (com.devilsden.carros.Miudos2C.Miudo m : miudos) {
 				if (Math.abs(m.x() - cx) <= MEIO) {
 					level.setBlock(pos.set(m.x(), m.y(), m.z()), com.devilsden.carros.Miudos2C.estado(m), 2);
+					// o carrinho meio enterrado (a seção B, 12/11/2026) afunda na areia queimada de baixo, não na pedra do chão da vitrine
+					if (m.coisa() == com.devilsden.carros.Miudos2C.Coisa.CARRINHO_ENTERRADO) {
+						level.setBlock(pos.set(m.x(), m.y() - 1, m.z()), com.devilsden.terra.BlocosTerra.AREIA_QUEIMADA.defaultBlockState(), 2);
+					}
 				}
 			}
 			if (it.carro() == null) {

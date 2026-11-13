@@ -124,7 +124,8 @@ class MilitaresTest {
 	 * Os tipos da 2ª PARTE DA FRENTE 4C (a onda 4, 10/11/2026; Pecas4C2): no fim do enum, depois dos da 4C, a porta arrancada do xadrez e a pilha
 	 * de patinetes, PECA (fora da rua: a Mistura nunca os dá). Fora da impressão digital, como os da 4C.
 	 */
-	static final List<TipoDeCarro> DA_4C2_NO_FIM = List.of(TipoDeCarro.PECA_PORTA_DO_XADREZ, TipoDeCarro.PECA_PILHA_DE_PATINETES);
+	static final List<TipoDeCarro> DA_4C2_NO_FIM = List.of(TipoDeCarro.PECA_PORTA_DO_XADREZ, TipoDeCarro.PECA_PILHA_DE_PATINETES,
+			TipoDeCarro.ONIBUS_ARTICULADO, TipoDeCarro.ONIBUS_ARTICULADO_TRAS);
 
 	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3, os da 2C, os da 3C, os da 4C e os da 2ª parte da 4C. */
 	static List<TipoDeCarro> depoisDoCaca() {
