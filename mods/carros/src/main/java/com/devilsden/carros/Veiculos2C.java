@@ -252,8 +252,13 @@ public final class Veiculos2C {
 					default -> n.coisa() != Miudos2C.Coisa.CARRINHO_DE_BORDO;
 				};
 				if (quer) {
-					l.add(new Alvo(n.x() + 0.5, n.y(), n.z() + 0.5, 0, String.format(Locale.ROOT, "%s nos destroços em (%d, %d, %d)", n.coisa(), n.x(), n.y(),
-							n.z())));
+					// ⛑ 13/11/2026 (a autoauditoria final, o item B.7): o texto diz a mala como o mundo a põe, depois da troca da 2ª parte da 4C
+					// (MalasDa4C2.trocar: a rachada, a estourada, o estojo de violão); antes, "MALA_DE_BORDO" para a mala que podia estar rachada
+					Miudos2C.Miudo f = MalasDa4C2.trocar(n);
+					String forma = f.coisa() == n.coisa() ? "" : f.coisa() == Miudos2C.Coisa.ESTOJO_DE_VIOLAO ? " (a troca: o estojo de violão)"
+							: f.forma() == 2 && n.coisa() != Miudos2C.Coisa.BOLSA_DE_VIAGEM ? " (a troca: estourada)" : " (a troca: rachada)";
+					l.add(new Alvo(n.x() + 0.5, n.y(), n.z() + 0.5, 0, String.format(Locale.ROOT, "%s%s nos destroços em (%d, %d, %d)", f.coisa(), forma, n.x(),
+							n.y(), n.z())));
 				}
 			}
 		}

@@ -141,8 +141,39 @@ public final class CarrosFortes {
 		return tipo && c.fila() == 0 && c.deRodas() && new SplittableRandom(Povoados.mistura(c.semente() ^ SAL_DA_ESTRADA)).nextDouble() < ARROMBADO;
 	}
 
-	/** As cenas do arrombado da rodovia 't' (zero, uma, raramente duas), sorteadas uma vez e guardadas. */
+	/**
+	 * As cenas do arrombado da rodovia 't' (zero, uma, raramente duas), sorteadas uma vez e guardadas: as do plano (doPlano) cujo carro-forte
+	 * fica no pedaço de pé da rodovia (dePe).
+	 */
 	public static List<Cena> daRodovia(Rodovias rodovias, Trecho t) {
+		List<Cena> l = new ArrayList<>();
+		for (Cena c : doPlano(rodovias, t)) {
+			if (dePe(rodovias, t, c.carroForte())) {
+				l.add(c);
+			}
+		}
+		return l;
+	}
+
+	/**
+	 * O carro-forte no pedaço de pé da rodovia (a autoauditoria final da decoração parte 3, 13/11/2026, o item B.2): a rodovia que chega numa
+	 * metrópole termina na primeira rua dela (Rodovias.faixaConstruida), e a Frota não põe carro no pedaço de fora; o arrombado nascia ali, no
+	 * lote ou na calçada da beira da metrópole, em 5 de 37 cenas (13,5%; a medida da 2ª parte da 4C). Pelo chunk do meio do carro-forte, a mesma
+	 * conta do Frota.perto, do Resgates.perto e do Busca4C2.
+	 */
+	static boolean dePe(Rodovias rodovias, Trecho t, Carro c) {
+		int x0 = Math.floorDiv((int) Math.floor(c.x()), 16) * 16;
+		int z0 = Math.floorDiv((int) Math.floor(c.z()), 16) * 16;
+		double[] faixa = rodovias.faixaConstruida(t, x0, z0, x0 + 15, z0 + 15);
+		if (faixa == null) {
+			return true;
+		}
+		Povoados.Posicao pos = Povoados.posicao(t, c.x(), c.z());
+		return pos == null || pos.estacao() >= faixa[0] && pos.estacao() <= faixa[1];
+	}
+
+	/** As cenas do PLANO da rodovia, antes do corte do pedaço de pé (o de antes da B.2: o teste prova que só as de fora saem). */
+	static List<Cena> doPlano(Rodovias rodovias, Trecho t) {
 		if (!RegraDa3C.ativa() || t.rua() || t.ferrovia()) {
 			return List.of();
 		}

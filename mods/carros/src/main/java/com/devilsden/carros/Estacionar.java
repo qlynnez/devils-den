@@ -397,11 +397,20 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Carro c : carros) {
+			// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.6): a célula do meio em cima da FITA DE PREGOS da 4R apagava a
+			// célula da fita e deixava um buraco debaixo do carro (18 carros da fila nos mundos 11 e 22, o ViaEFita4C2Test); agora o bloco do
+			// meio sobe para a primeira célula de cima da coluna do meio (acimaDaFita: o jeito da peça baixa da 2C) e a fita fica. Só esse caso
+			// muda: sem a fita na célula do meio, o de antes
+			Pegada.Celula acima = null;
+			if (c.mestreX() >= x0 && c.mestreX() <= x0 + 15 && c.mestreZ() >= z0 && c.mestreZ() <= z0 + 15
+					&& level.getBlockState(pos.set(c.mestreX(), c.mestreY(), c.mestreZ())).is(com.devilsden.ruinas.BlocosDa4R.FITA_DE_PREGOS)) {
+				acima = acimaDaFita(c);
+			}
 			for (Pegada.Celula cel : Pegada.celulas(c)) {
 				if (cel.x() < x0 || cel.x() > x0 + 15 || cel.z() < z0 || cel.z() > z0 + 15) {
 					continue;
 				}
-				boolean mestre = cel.x() == c.mestreX() && cel.y() == c.mestreY() && cel.z() == c.mestreZ();
+				boolean mestre = acima != null ? cel.equals(acima) : cel.x() == c.mestreX() && cel.y() == c.mestreY() && cel.z() == c.mestreZ();
 				pos.set(cel.x(), cel.y(), cel.z());
 				if (!mestre && !livre(level.getBlockState(pos))) {
 					continue;
@@ -414,6 +423,14 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				level.setBlock(pos, estado, 2);
 				if (mestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
 					// a pose da base 9 (a frente 3C): a da máquina da mina, a do caminhão basculado; o repouso nos outros
+					be.guardar(c, deAntes.pose(c));
+				}
+				fez = true;
+			}
+			// a B.6: a célula de cima da fita que não é do carro (o carro baixo) entra aqui, como a peça baixa da 2C (só no ar: o livre)
+			if (acima != null && !Pegada.celulas(c).contains(acima) && livre(level.getBlockState(pos.set(acima.x(), acima.y(), acima.z())))) {
+				level.setBlock(pos, BlocosCarros.CARRO.defaultBlockState().setValue(ParteDoCarro.ALTURA, acima.altura()), 2);
+				if (level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
 					be.guardar(c, deAntes.pose(c));
 				}
 				fez = true;
@@ -639,6 +656,22 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			return new Pegada.Celula(c.mestreX(), c.mestreY(), c.mestreZ(), 1);
 		}
 		return null;
+	}
+
+	/**
+	 * A célula do bloco do meio do carro cuja célula do meio está em cima da FITA DE PREGOS (a autoauditoria final, B.6): a primeira célula da
+	 * coluna do meio acima dela (Pegada.celulas), ou null (o carro sem célula de cima: fica a de antes).
+	 */
+	static Pegada.Celula acimaDaFita(Carro c) {
+		Pegada.Celula melhor = null;
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (cel.x() == c.mestreX() && cel.z() == c.mestreZ() && cel.y() > c.mestreY() && (melhor == null || cel.y() < melhor.y())) {
+				melhor = cel;
+			}
+		}
+		// o carro baixo (o hatch no aro: a célula de cima tem menos da metade dele) não tem célula acima na coluna do meio: a do ar de cima, com a
+		// altura 1 (o jeito da peça baixa da 2C, o celulaDoMeio)
+		return melhor != null ? melhor : new Pegada.Celula(c.mestreX(), c.mestreY() + 1, c.mestreZ(), 1);
 	}
 
 	/** Os desvios de altura que o miúdo da 2C tenta, do y da conta para fora. */
