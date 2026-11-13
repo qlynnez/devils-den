@@ -331,9 +331,10 @@ public final class Pecas4C2 {
 				continue;
 			}
 			if (c.y() == baixo) {
-				if (!a.entulhado()) {
-					deBaixo.add(new double[] {c.x() + 0.5, c.z() + 0.5});
-				}
+				// ⛑ 12/11/2026 (as rodadas d3-4c2_b a _e): o PATAMAR DE BAIXO fica de fora. No jogo, nenhum patinete em 6 pontos do pé da
+				// escada, onde a 3I põe o lixo acumulado (a decoração, que o Carros não vê; a peça solta não toma o bloco dela); a conta, sem a
+				// decoração, punha. Só o de cima, na boca
+				continue;
 			} else {
 				deCima.add(new double[] {c.x() + 0.5, c.z() + 0.5});
 			}

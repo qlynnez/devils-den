@@ -1395,8 +1395,9 @@ depois do `Veiculos4C.noChunk`; as peças soltas do `Pecas4C2.pecasSoltas` no `c
   `socorro_cruz` e os alforjes.
 - **A pilha de patinetes** (o corte da 1C; a RU 14): a PECA_PILHA_DE_PATINETES (2 a 4 da frota da cidade, sem as baterias) na calçada da
   metrópole, onde saem os patinetes, rara (`Pecas4C2.PILHAS_POR_BLOCO`), sem encostar nos veículos da calçada.
-- **O patinete no patamar do metrô** (o corte da 1C; a RU 14: "1 a 4 em 30% dos acessos"): o PATINETE de hoje nos patamares do acesso (o de
-  cima, na boca, e o de baixo, no pé da escada), pelo caminho das peças soltas.
+- **O patinete no patamar do metrô** (o corte da 1C; a RU 14: "1 a 4 em 30% dos acessos"): o PATINETE de hoje no patamar de CIMA do acesso (a
+  boca), pelo caminho das peças soltas; o de baixo, no pé da escada, saiu depois das rodadas (nenhum em 6 pontos do jogo: ali a 3I põe o
+  lixo acumulado, que o Carros não vê).
 - **O carro no hidrante** (o corte da 1C; o contrato `Sinalizacao.hidrantesPerto`): em 15% dos hidrantes tortos (`NO_HIDRANTE`; 25% dava 0,71
   por 10 km de rua, acima do teto da cena), a conta do batido no poste (o `NoPoste`, com o poste de mentira no lugar do hidrante e o sal
   dele): a frente amassada na forma do poste, de 45 a 70 graus da rua.
