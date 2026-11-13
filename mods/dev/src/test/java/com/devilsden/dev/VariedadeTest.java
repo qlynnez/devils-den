@@ -21,6 +21,7 @@ import com.devilsden.carros.Vagas;
 import com.devilsden.dev.variedade.Assinaturas;
 import com.devilsden.dev.variedade.Caminhadas;
 import com.devilsden.dev.variedade.Caminhadas.Caminho;
+import com.devilsden.dev.variedade.CensoDaParte3;
 import com.devilsden.dev.variedade.Fontes;
 import com.devilsden.dev.variedade.Medicao;
 import com.devilsden.dev.variedade.Relatorio;
@@ -93,6 +94,7 @@ class VariedadeTest {
 		Medicao.Resumo resumo = new Medicao.Resumo();
 		Map<String, List<Integer>> circulos = new TreeMap<>();
 		int nCirculos = 0;
+		CensoDaParte3 censoDaParte3 = new CensoDaParte3();
 		StringBuilder custo = new StringBuilder();
 		for (long sal : SAIS) {
 			Rodovias r = mundo(sal);
@@ -108,6 +110,10 @@ class VariedadeTest {
 				Medicao.contar(circulos, nCirculos, Medicao.pontos(r, ind, 0, 0, LADO, LADO), centros, RAIO_DO_CIRCULO);
 				nCirculos += centros.size();
 				custo.append(String.format(Locale.ROOT, " %.1f s no censo;", (System.nanoTime() - t2) / 1e9));
+				// a autoauditoria final da decoração parte 3 (13/11/2026): os lugares raros por dentro, no mundo inteiro (a caminhada não os vê de perto)
+				long t3 = System.nanoTime();
+				censoDaParte3.mundo(r, ind, 0, 0, LADO, LADO);
+				custo.append(String.format(Locale.ROOT, " %.1f s no censo da parte 3;", (System.nanoTime() - t3) / 1e9));
 			}
 		}
 		List<Checagem> checagens = new ArrayList<>(Relatorio.duros(resumo, true));
@@ -123,6 +129,8 @@ class VariedadeTest {
 			checagens.addAll(Relatorio.complementaridade(resumo));
 			// a autoauditoria final da decoração parte 3 (13/11/2026): os tetos, as cenas, a complementaridade e as repetições das fontes novas
 			checagens.addAll(Relatorio.parte3(resumo));
+			checagens.addAll(Relatorio.censoDaParte3(censoDaParte3));
+			System.out.print(Relatorio.textoDoCenso(censoDaParte3));
 		} else {
 			checagens.add(Relatorio.faixasDaEstrada(resumo, false).get(0));
 			checagens.add(Relatorio.arranjoDoPosto(resumo, 1.2));

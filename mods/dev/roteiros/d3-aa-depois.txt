@@ -1,4 +1,4 @@
-# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a rodada de DEPOIS dos consertos da parte B, num mundo NOVO (teste_d3_aa_depois), a semente 20261003, com as câmeras das rodadas de antes (a d3-aa-antes e a d3-aa-antes_b): a UV dentro do quadro (a caçamba, a defensa e a cruz da vitrine da 3R, de longe e de perto; a banca aberta, a máquina de bilhetes e o portão de serviço da 2R; a correia da mina), a carroça descansando com a pega no chão, o terceiro trilho no nível da via, o carro em cima da fita de pregos (a fita inteira debaixo dele) e os três carros sem rodas da antes_b no mesmo lugar (a forma da frente trocada: a leve vira a nada, a quina vira a parede).
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a rodada de DEPOIS dos consertos da parte B, num mundo NOVO (teste_d3_aa_depois), a semente 20261003, com as câmeras das rodadas de antes (a d3-aa-antes e a d3-aa-antes_b): a UV dentro do quadro (a caçamba, a defensa e a cruz da vitrine da 3R, de longe e de perto; a banca aberta da 2R (a máquina de bilhetes e o portão de serviço saíram: as câmeras da antes caíram no escuro e dentro da parede); a correia da mina), a carroça descansando com a pega no chão, o terceiro trilho no nível da via, o carro em cima da fita de pregos (a fita inteira debaixo dele) e os três carros sem rodas da antes_b no mesmo lugar (a forma da frente trocada: a leve vira a nada, a quina vira a parede). E os cômodos dos tetos da d3-aa-antes_c (o interrogatório, o laboratório, o centro cirúrgico, a UTI, o consultório, a sala de curativo, o coreto e a área de serviço: os N mais perto), com os consertos dos tetos.
 mundo teste_d3_aa_depois 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -42,7 +42,7 @@ comando tp @s ^ ^-1 ^5
 sincronizar 2000
 esperar 80
 foto daa_depois_b_vitrine_cruz_perto
-# ------------------------------------------------------------------------------------------ a 2R: a banca aberta, a máquina, o portão
+# ------------------------------------------------------------------------------------------ a 2R: a banca aberta
 comando dd ir -2720 -4573 20 0 30
 sincronizar 6000
 esperar 400
@@ -66,18 +66,6 @@ comando dd rua2r ir banca_aberta 0 frente 3 0
 sincronizar 6000
 esperar 300
 foto daa_depois_b_banca_aberta_frente_baixa
-comando dd rua2r ir maquina 0 frente 3 1
-sincronizar 6000
-esperar 500
-foto daa_depois_maquina_frente
-comando dd rua2r ir maquina 0 diagonal 3 1
-sincronizar 6000
-esperar 300
-foto daa_depois_maquina_diagonal
-comando dd rua2r ir portao_de_servico 0 frente 3 1
-sincronizar 6000
-esperar 500
-foto daa_depois_portao_de_servico
 # ------------------------------------------------------------------------------------------ a 3C: a carroça descansando
 comando dd ir -2720 -4573 20 0 30
 sincronizar 6000
@@ -138,5 +126,115 @@ comando dd mineradora ir correia 0 frente 4 1
 sincronizar 15000
 esperar 300
 foto daa_depois_correia_lado
+# ------------------------------------------------------------------------------------------ os cômodos dos tetos (a autoauditoria: a mesma conta, o cômodo N mais perto)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir interrogatorio 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_0
+comando dd decoracao ir interrogatorio 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_1
+comando dd decoracao ir interrogatorio 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_2
+comando dd decoracao ir interrogatorio 3
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_3
+comando dd decoracao ir interrogatorio 4
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_4
+comando dd decoracao ir laboratorio 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_laboratorio_0
+comando dd decoracao ir laboratorio 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_laboratorio_1
+comando dd decoracao ir laboratorio 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_laboratorio_2
+comando dd decoracao ir laboratorio 3
+sincronizar 6000
+esperar 150
+foto daa_depois_c_laboratorio_3
+comando dd decoracao ir centro_cirurgico 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_0
+comando dd decoracao ir centro_cirurgico 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_1
+comando dd decoracao ir centro_cirurgico 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_2
+comando dd decoracao ir uti 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_uti_0
+comando dd decoracao ir uti 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_uti_1
+comando dd decoracao ir consultorio 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_0
+comando dd decoracao ir consultorio 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_1
+comando dd decoracao ir consultorio 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_2
+comando dd decoracao ir sala_de_curativo 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_0
+comando dd decoracao ir sala_de_curativo 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_1
+comando dd decoracao ir sala_de_curativo 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_2
+comando dd decoracao ir coreto 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_coreto_0
+comando dd decoracao ir coreto 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_coreto_1
+comando dd decoracao ir coreto 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_coreto_2
+comando dd decoracao ir area_de_servico 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_area_de_servico_0
+comando dd decoracao ir area_de_servico 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_area_de_servico_1
+comando dd decoracao ir area_de_servico 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_area_de_servico_2
 distancia 12
 sair

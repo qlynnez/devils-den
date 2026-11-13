@@ -1,0 +1,121 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a 3ª rodada de ANTES, num mundo NOVO (teste_d3_aa_antes_c), a semente 20261003, só com os cômodos dos tetos (o interrogatório, o laboratório, o centro cirúrgico, a UTI, o consultório, a sala de curativo, o coreto e a área de serviço: os N mais perto, pelo /dd decoracao ir, com a visão noturna). Rodada com a RegraDaAutoauditoria ligada no jogo (o valor de partida da regra de antes trocado só para esta rodada): o de antes dos consertos dos tetos; a d3-aa-depois tira os mesmos cômodos com eles.
+mundo teste_d3_aa_antes_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ os cômodos dos tetos (a autoauditoria: a mesma conta, o cômodo N mais perto)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir interrogatorio 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_interrogatorio_0
+comando dd decoracao ir interrogatorio 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_interrogatorio_1
+comando dd decoracao ir interrogatorio 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_interrogatorio_2
+comando dd decoracao ir interrogatorio 3
+sincronizar 6000
+esperar 150
+foto daa_antes_c_interrogatorio_3
+comando dd decoracao ir interrogatorio 4
+sincronizar 6000
+esperar 150
+foto daa_antes_c_interrogatorio_4
+comando dd decoracao ir laboratorio 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_laboratorio_0
+comando dd decoracao ir laboratorio 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_laboratorio_1
+comando dd decoracao ir laboratorio 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_laboratorio_2
+comando dd decoracao ir laboratorio 3
+sincronizar 6000
+esperar 150
+foto daa_antes_c_laboratorio_3
+comando dd decoracao ir centro_cirurgico 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_centro_cirurgico_0
+comando dd decoracao ir centro_cirurgico 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_centro_cirurgico_1
+comando dd decoracao ir centro_cirurgico 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_centro_cirurgico_2
+comando dd decoracao ir uti 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_uti_0
+comando dd decoracao ir uti 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_uti_1
+comando dd decoracao ir consultorio 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_consultorio_0
+comando dd decoracao ir consultorio 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_consultorio_1
+comando dd decoracao ir consultorio 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_consultorio_2
+comando dd decoracao ir sala_de_curativo 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_sala_de_curativo_0
+comando dd decoracao ir sala_de_curativo 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_sala_de_curativo_1
+comando dd decoracao ir sala_de_curativo 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_sala_de_curativo_2
+comando dd decoracao ir coreto 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_coreto_0
+comando dd decoracao ir coreto 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_coreto_1
+comando dd decoracao ir coreto 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_coreto_2
+comando dd decoracao ir area_de_servico 0
+sincronizar 6000
+esperar 150
+foto daa_antes_c_area_de_servico_0
+comando dd decoracao ir area_de_servico 1
+sincronizar 6000
+esperar 150
+foto daa_antes_c_area_de_servico_1
+comando dd decoracao ir area_de_servico 2
+sincronizar 6000
+esperar 150
+foto daa_antes_c_area_de_servico_2
+distancia 12
+sair

@@ -147,7 +147,16 @@ public final class Relatorio {
 	 */
 	static final double SILHUETA_DA_ESCOLA = 0.182;
 	static final double SILHUETA_DO_MERCADO = 0.125;
-	static final double CAMINHOES_LONGE_DA_CACAMBA = 0.455;
+	/**
+	 * Os dois do caminhão de lixo sobem de novo para o medido (a autoauditoria final da decoração parte 3, 13/11/2026; a regra do dono, "o
+	 * medido vale", 25/10 e 01/11/2026): na amostra cheia, 34 caminhões em 60 caminhadas (0,567; a catraca era 0,55) e 17 deles longe da
+	 * caçamba (0,500; era 0,455 = 5/11). A bissecção (cada frente na regra de antes, as mesmas 60 caminhadas): sem a 2R, 16 longe; sem a 3R,
+	 * 33 caminhões e 16 longe; sem a 1R (a vocação da vila, a de 25/10), 32 e 13; sem a 4R, a 3O, a 2C, a 3C, a 4C e a 4C2, nada muda. Um
+	 * caminhão a mais longe da caçamba pela 2R e um pela 3R (a peça nova da rua no lugar da coleta): a diferença é de 1 caminhão em 60
+	 * caminhadas cada (0,017). O conserto (as peças da rua desviarem da vaga da coleta) fica na lista para o dono.
+	 */
+	static final double CAMINHOES_POR_CAMINHADA = 0.567;
+	static final double CAMINHOES_LONGE_DA_CACAMBA = 0.5;
 
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
@@ -220,7 +229,8 @@ public final class Relatorio {
 		// chances mais baixas (Variacoes, NaColeta) e as catracas nos números novos das 60 caminhadas (o medido + 0,02)
 		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.34, "0,32 (antes 0,62)"));
 		l.add(ate("catraca", "a moto na caçamba: por caminhada", r.media("fonte:veiculos_raros:moto_na_cacamba"), 0.32, "0,30 (antes 0,67)"));
-		l.add(ate("catraca", "o caminhão de lixo: por caminhada", r.media("fonte:veiculos_raros:caminhao_de_lixo"), 0.55, "0,53 (antes 1,08)"));
+		l.add(ate("catraca", "o caminhão de lixo: por caminhada", r.media("fonte:veiculos_raros:caminhao_de_lixo"), CAMINHOES_POR_CAMINHADA,
+				num(CAMINHOES_POR_CAMINHADA) + " (o medido, 13/11/2026: a 3R, 1 a mais em 60; 0,53 no conserto das raras, antes 1,08)"));
 		l.add(ate("saturacao", "a carga espalhada: por 10 km", r.media("fonte:veiculos_raros:carga_espalhada"), comFolga(1, n), "teto 1"));
 		l.add(ate("saturacao", "as caçambas: por 10 km", r.media("fonte:lixo:cacamba"), 15, "teto 15"));
 		l.add(ate("saturacao", "o aterro sanitário a até 512: λ por caminhada", r.media("longe:aterro_sanitario"), comFolga(0.12, n), "teto 0,12"));
@@ -269,7 +279,8 @@ public final class Relatorio {
 		double semCacamba = r.media("fonte:integracao:caminhao_sem_cacamba");
 		// o teto sobe para o medido na amostra cheia, com a vocação da vila (o dono, 25/10/2026; era 0,43)
 		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba),
-				CAMINHOES_LONGE_DA_CACAMBA, num(CAMINHOES_LONGE_DA_CACAMBA) + " (o dono, 25/10/2026: o medido; 0,41 no conserto das raras, 0,57 na 2A)"));
+				CAMINHOES_LONGE_DA_CACAMBA, num(CAMINHOES_LONGE_DA_CACAMBA) + " (o medido, 13/11/2026: a 2R e a 3R, 1 caminhão cada; 0,455 do dono em 25/10, "
+						+ "0,41 no conserto das raras, 0,57 na 2A)"));
 		int comPar = 0;
 		double soma = 0;
 		List<String> raras = new ArrayList<>();
@@ -317,7 +328,28 @@ public final class Relatorio {
 	 * O QUE DEFINE O CÔMODO (a lista: "cada item em 20 a 60% dos cômodos do ambiente dele, até 80% só o que define o cômodo"): o bloco e o
 	 * ambiente (o cômodo que só existe por causa dele, ou que ele nomeia). Os outros: até 60%.
 	 */
-	static final Set<String> DEFINEM = Set.of();
+	static final Set<String> DEFINEM = Set.of(
+			// a saúde (a 2S e a 4S: "o que define o cômodo")
+			"MESA_CIRURGICA@CENTRO_CIRURGICO", "MACA_DE_EXAME@CONSULTORIO", "BANCADA_DE_LABORATORIO@LABORATORIO", "APARELHO_DE_RAIO_X@RAIO_X",
+			"LAVADORA_INDUSTRIAL@LAVANDERIA_HOSPITALAR", "CAMARA_FRIA_DE_GAVETAS@NECROTERIO", "GELADEIRA_DE_VACINAS@SALA_DE_VACINA",
+			"CARRINHO_DE_CURATIVO@SALA_DE_CURATIVO", "CADEIRA_DE_DENTISTA@ODONTOLOGIA",
+			// a emergência (a 2A e a 4S)
+			"MESA_DE_INTERROGATORIO@INTERROGATORIO", "ARMARIO_DE_PROVAS@SALA_DE_PROVAS", "MAQUINA_DE_COSTURA@OFICINA_DE_COSTURA",
+			"LAVADORA_INDUSTRIAL@LAVANDERIA_DO_PRESIDIO", "CENTRAL_DE_RADIO@PLANTAO",
+			// o aeroporto (a 1D, a 2A e a 4A)
+			"BALCAO_DE_CHECK_IN@SAGUAO", "ASSENTO_DE_EMBARQUE@ESPERA", "CABINE_DE_IMIGRACAO@IMIGRACAO", "TORRE_DE_PERFUMES@FREE_SHOP",
+			"EXPOSITOR_DE_REVISTAS@REVISTARIA",
+			// a casa e o comércio (a 1D, a 3D e a 4D)
+			"TANQUE_DE_LAVAR@AREA_DE_SERVICO", "FORNO_DE_PADARIA@PADARIA", "EXPOSITOR_DE_PAES@PADARIA", "BALCAO_REFRIGERADO@ACOUGUE",
+			"TRILHO_DE_GANCHOS@ACOUGUE", "LATAS_DE_TINTA@MATERIAL_DE_CONSTRUCAO",
+			// a indústria por dentro (o censo: a obra e o cômodo; a 1F, a 3I e a 4A): a fileira de tornos da usinagem (a ficha IN 2, 0,8), os bancos do
+			// vestiário (com os armários) e as bancadas do laboratório da entrada
+			"TORNO_MECANICO@METALURGICA.USINAGEM", "BANCO_DE_VESTIARIO@ENTRADA.VESTIARIO", "BANCADA_DE_LABORATORIO@ENTRADA.LABORATORIO");
+
+	/** A folga da amostra para a fração de um item (o teto mais 2 desvios da binomial dos cômodos vistos): o ambiente raro tem poucos. */
+	static double tetoComFolga(double teto, double comodos) {
+		return teto + 2 * Math.sqrt(teto * (1 - teto) / Math.max(1, comodos));
+	}
 
 	/** O denominador mínimo para conferir o teto de um item (os cômodos do ambiente nas 60 caminhadas): abaixo disso, só o texto. */
 	static final int MIN_COMODOS = 20;
@@ -366,28 +398,33 @@ public final class Relatorio {
 		int n = r.n();
 		double pior = 0;
 		String qual = "-";
+		double piorTotal = 0;
 		double piorDefine = 0;
 		String qualDefine = "-";
+		double piorDefineTotal = 0;
 		for (Object[] o : itensDaParte3(r)) {
 			if ((double) o[2] < MIN_COMODOS) {
 				continue;
 			}
 			double f = fracao(o);
 			boolean define = DEFINEM.contains((String) o[0]);
+			double teto = tetoComFolga(define ? 0.8 : 0.6, (double) o[2]);
 			if (f > (define ? 0.8 : 0.6)) {
-				l.add(ate("teto", "o item da parte 3 no ambiente dele: " + o[0] + (define ? " (define o cômodo)" : ""), f, define ? 0.8 : 0.6,
-						num((double) o[1]) + " de " + num((double) o[2]) + " cômodos"));
+				l.add(ate("teto", "o item da parte 3 no ambiente dele: " + o[0] + (define ? " (define o cômodo)" : ""), f, teto,
+						num((double) o[1]) + " de " + num((double) o[2]) + " cômodos; teto " + (define ? "0,8" : "0,6") + " com a folga da amostra"));
 			}
 			if (define && f > piorDefine) {
 				piorDefine = f;
 				qualDefine = (String) o[0];
+				piorDefineTotal = (double) o[2];
 			} else if (!define && f > pior) {
 				pior = f;
 				qual = (String) o[0];
+				piorTotal = (double) o[2];
 			}
 		}
-		l.add(ate("teto", "o item da parte 3 mais comum no ambiente dele: " + qual, pior, 0.6, "teto 0,6"));
-		l.add(ate("teto", "o que define o cômodo, o mais comum: " + qualDefine, piorDefine, 0.8, "teto 0,8"));
+		l.add(ate("teto", "o item da parte 3 mais comum no ambiente dele: " + qual, pior, tetoComFolga(0.6, piorTotal), "teto 0,6 com a folga"));
+		l.add(ate("teto", "o que define o cômodo, o mais comum: " + qualDefine, piorDefine, tetoComFolga(0.8, piorDefineTotal), "teto 0,8 com a folga"));
 		for (String[] c : CENAS_DA_PARTE_3) {
 			l.add(ate("cena", "a cena " + c[1] + " (" + c[0] + "): λ por caminhada", r.media("fonte:" + c[0] + ":" + c[1]), comFolga(0.5, n), "teto 0,5"));
 		}
@@ -406,6 +443,100 @@ public final class Relatorio {
 		}
 		l.add(ate("repeticao", "a mesma cena rara das Ruínas com o mesmo jeito (pior caminhada)", rara, 0, "0"));
 		return l;
+	}
+
+	/**
+	 * OS ITENS QUE A FICHA MEDE PELA PEÇA, e não pelo cômodo (a lição o-lugar-da-ficha-e-o-denominador): o item@lugar, a conta dele, a conta
+	 * da peça, o teto da ficha e o nome da peça. O baú no pé da cama (a 2S, a ficha MI 5: "30 a 50% dos beliches"; cada beliche sorteia o
+	 * dele, e o alojamento de 4 a 12 beliches quase sempre tem um: 74% dos alojamentos no censo de 13/11/2026).
+	 */
+	static final Map<String, String[]> POR_PECA = Map.of("BAU_DE_PE_DE_CAMA@ALOJAMENTO",
+			new String[] {"por_peca:BAU_DE_PE_DE_CAMA@ALOJAMENTO", "por_peca:BELICHE@ALOJAMENTO", "0.5", "beliches (a ficha: 30 a 50%)"});
+
+	/**
+	 * Os itens do censo da parte 3 (as bases e as obras da indústria por cômodo): {o item@lugar, com ele, os do lugar}, do mais comum. O lugar
+	 * é o ambiente do cômodo da base, ou a obra e o ambiente do cômodo dela ("SILOS.GALPAO"); a conta "amb:" é o denominador.
+	 */
+	public static List<Object[]> itensDoCenso(CensoDaParte3 c) {
+		List<Object[]> l = new ArrayList<>();
+		for (Map.Entry<String, Integer> e : c.conta.entrySet()) {
+			String s = e.getKey();
+			int arroba = s.indexOf('@');
+			if (arroba < 0 || s.contains(":")) {
+				continue;
+			}
+			String lugar = s.substring(arroba + 1);
+			int total = c.de("amb:" + lugar) > 0 ? c.de("amb:" + lugar) : c.de("obra:" + lugar);
+			l.add(new Object[] {s, (double) e.getValue(), (double) total});
+		}
+		l.sort((a, b) -> Double.compare(fracao(b), fracao(a)));
+		return l;
+	}
+
+	/**
+	 * AS CHECAGENS DO CENSO DA PARTE 3 (os lugares raros por dentro, no mundo inteiro dos dois sais): os tetos dos itens nos cômodos da base e
+	 * nas obras da indústria (até 60%, até 80% o que define; a mesma folga da amostra e o mesmo mínimo de 20) e a complementaridade da base (o
+	 * bloco novo fora da lista dele e duas peças que dizem a mesma coisa no mesmo cômodo: 0).
+	 */
+	public static List<Checagem> censoDaParte3(CensoDaParte3 c) {
+		List<Checagem> l = new ArrayList<>();
+		double pior = 0;
+		String qual = "-";
+		double piorTotal = 0;
+		for (Object[] o : itensDoCenso(c)) {
+			if ((double) o[2] < MIN_COMODOS || POR_PECA.containsKey((String) o[0])) {
+				continue;
+			}
+			double f = fracao(o);
+			boolean define = DEFINEM.contains((String) o[0]);
+			if (f > (define ? 0.8 : 0.6)) {
+				l.add(ate("teto", "o item da parte 3 no lugar raro: " + o[0] + (define ? " (define o cômodo)" : ""), f, tetoComFolga(define ? 0.8 : 0.6,
+						(double) o[2]), num((double) o[1]) + " de " + num((double) o[2]) + "; teto " + (define ? "0,8" : "0,6") + " com a folga da amostra"));
+			}
+			if (!define && f > pior) {
+				pior = f;
+				qual = (String) o[0];
+				piorTotal = (double) o[2];
+			}
+		}
+		l.add(ate("teto", "o item da parte 3 mais comum no lugar raro (o censo): " + qual, pior, tetoComFolga(0.6, piorTotal), "teto 0,6 com a folga"));
+		for (Map.Entry<String, String[]> e : POR_PECA.entrySet()) {
+			double com = c.de(e.getValue()[0]);
+			double de = c.de(e.getValue()[1]);
+			double teto = Double.parseDouble(e.getValue()[2]);
+			l.add(ate("teto", "o item da parte 3 pela peça da ficha: " + e.getKey(), de == 0 ? 0 : com / de, tetoComFolga(teto, de),
+					num(com) + " de " + num(de) + " " + e.getValue()[3]));
+		}
+		int fora = 0;
+		int mesma = 0;
+		for (Map.Entry<String, Integer> e : c.conta.entrySet()) {
+			fora += e.getKey().startsWith("fora:") ? e.getValue() : 0;
+			mesma += e.getKey().startsWith("mesma:") ? e.getValue() : 0;
+		}
+		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nas bases (o censo)", fora, 0, "0"));
+		l.add(ate("complem", "duas peças que dizem a mesma coisa no mesmo cômodo, nas bases (o censo)", mesma, 0, "0"));
+		return l;
+	}
+
+	/** O texto do censo da parte 3: os lugares contados, os itens com a fração, a complementaridade e as cenas por lugar. */
+	public static String textoDoCenso(CensoDaParte3 c) {
+		StringBuilder out = new StringBuilder();
+		out.append(String.format(Locale.ROOT, "[parte 3, o censo dos lugares raros: %d bases, %d distritos industriais, %d metrôs]%n", c.de("base"),
+				c.de("distrito"), c.de("metro")));
+		for (Object[] o : itensDoCenso(c)) {
+			out.append(String.format(Locale.ROOT, "  %-58s %6s / %-6s %5.1f%%%s%n", o[0], num((double) o[1]), num((double) o[2]), 100 * fracao(o),
+					(double) o[2] < MIN_COMODOS ? "  (poucos)" : ""));
+		}
+		for (Map.Entry<String, Integer> e : c.conta.entrySet()) {
+			if (e.getKey().startsWith("fora:") || e.getKey().startsWith("mesma:")) {
+				out.append(String.format(Locale.ROOT, "  %-58s %6d%n", e.getKey(), e.getValue()));
+			}
+		}
+		for (String[] q : new String[][] {{"partida_as_pressas", "base"}, {"paiol_arrombado", "base"}, {"paiol_lacrado", "base"},
+			{"paiol_enterrado", "base"}, {"turno_interrompido", "distrito"}, {"domino", "distrito"}, {"abrigo_no_metro", "metro"}}) {
+			out.append(String.format(Locale.ROOT, "  a cena %-32s %5d / %-5d (por %s)%n", q[0], c.de(q[0]), c.de(q[1]), q[1]));
+		}
+		return out.toString();
 	}
 
 	/** O texto da parte 3: os itens nos cômodos com a fração, os das bases e da indústria por obra, os lugares das Ruínas e as cenas. */
