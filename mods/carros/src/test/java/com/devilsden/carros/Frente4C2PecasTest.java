@@ -330,7 +330,10 @@ class Frente4C2PecasTest {
 		System.out.printf(Locale.ROOT, "[medida] o patinete nos patamares do metrô: %s%n", n);
 		assertTrue(n.getOrDefault("no_patamar", 0) > 0, "nenhum patinete no patamar: " + n);
 		assertTrue(n.getOrDefault("no_patamar_com_a_rua", 0) >= 0.8 * n.get("no_patamar"), "os carros da rua lá em cima tiram o patinete do subsolo: " + n);
-		assertTrue(n.getOrDefault("de_pe", 0) > 0 && n.getOrDefault("deitado", 0) > 0, "o de pé ou o deitado sem medida: " + n);
+		// só o patamar de CIMA (o de baixo saiu, 12/11/2026): na fileira de 1 bloco da boca só o de pé no descanso cabe (o deitado era do de
+		// baixo, o quadrado de 3 x 3)
+		assertTrue(n.getOrDefault("de_pe", 0) > 0, "o de pé sem medida: " + n);
+		assertEquals(0, n.getOrDefault("no_de_baixo", 0), "o patinete no patamar de baixo, que saiu: " + n);
 		assertTrue(n.get("acessos_com_patinete") <= 0.6 * n.get("acessos"), "o patinete em mais de 60% dos acessos");
 	}
 

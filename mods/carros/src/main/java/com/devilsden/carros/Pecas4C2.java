@@ -30,8 +30,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * calçada da própria rua, a laje, o mobiliário, a esquina, o poste, o monte), rara: PILHAS_POR_BLOCO de cada lado, sem encostar nos veículos da
  * calçada de antes (a Frota, a parte 3, a 3C, a 4C, as motos da polícia, o mototáxi, a moto de resgate, o carro do hidrante).</li>
  * <li>O PATINETE NO PATAMAR DO METRÔ (o corte da 1C; a RU 14: "mais 1 a 4 em 30% dos acessos do metrô"): o PATINETE de hoje (o molde do
- * NaCalcada.patinete: de pé no descanso ou deitado, a frota da cidade) nos patamares do acesso (o chão Chao.PATAMAR da base 10: o de cima, na
- * boca, e o de baixo, no pé da escada; o de baixo não no acesso entulhado), pelo caminho das peças soltas: o mundo dá o chão e as células
+ * NaCalcada.patinete: de pé no descanso ou deitado, a frota da cidade) no patamar de CIMA do acesso (o chão Chao.PATAMAR da base 10, na boca; o
+ * de baixo, no pé da escada, saiu em 12/11/2026: no jogo, o lixo acumulado da 3I mora lá), pelo caminho das peças soltas: o mundo dá o chão e as células
  * livres, e o patinete não encosta em nada (a parede, o degrau, o portão, a cobertura caída, o outro patinete).</li>
  * <li>A VAN COM O ARMÁRIO ABERTO (o corte da 2C; a SA 37: "o armário de dentro está aberto"): a van do socorro interrompido do hospital (o
  * NoHospital: a porta de trás aberta) ganha o acessório van_armario_aberto em ARMARIO_ABERTO delas, pela semente da van: a troca no lugar, o resto
