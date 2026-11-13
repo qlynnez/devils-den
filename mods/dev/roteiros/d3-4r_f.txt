@@ -1,0 +1,45 @@
+# A FRENTE 4R, a última parte da rodada (12/11/2026): os modelos deitados consertados (a pilha de cones tombada e a com um caído, o
+# frade rolado: na vitrine e no mundo) e as vistas novas do tapume (de cima), do enfeite no fio e do sinal de mastro (de mais perto).
+# O mundo NOVO teste_d3_4r_f (a mesma semente).
+mundo teste_d3_4r_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r vitrine
+sincronizar 12000
+esperar 400
+comando dd decoracao4r vitrine ver 13
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cones
+comando dd decoracao4r vitrine ver 15
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_pilarete
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir pilha 0 diagonal 3 2
+sincronizar 6000
+esperar 500
+foto d4r_pilha
+comando dd decoracao4r ir frades_praca 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_frades_praca
+comando dd decoracao4r ir tapume_lote 0 cima 16 16
+sincronizar 6000
+esperar 500
+foto d4r_tapume_lote
+comando dd decoracao4r ir sinal_de_mastro 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto d4r_sinal_de_mastro
+comando dd decoracao4r ir pipa_no_fio 0 diagonal 4 1
+sincronizar 6000
+esperar 500
+foto d4r_pipa_no_fio
