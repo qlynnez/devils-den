@@ -858,15 +858,26 @@ banca aberta, a máquina de bilhetes e o portão de serviço da 2R, a carroça d
 main de antes dos consertos; as três buscas do carro sem rodas pela forma, `dd ir_carro TIPO+sem_rodas+frente.N`, não acharam perto),
 `d3-aa-antes_b` (`teste_d3_aa_antes_b`: a vitrine de perto, pelo `tp @s ^ ^-1 ^5` a partir do "ver", a banca pelos lados e o carro sem rodas
 sem o tipo, `dd ir_carro sem_rodas+frente.N`: o sedã da leve, o hatch da quina e a picape da leve "b" achados; a quina direita não) e
-`d3-aa-depois` (`teste_d3_aa_depois`: as mesmas câmeras; os três carros sem rodas pelo lugar, `dd ir X Z 1 YAW 12`, porque a forma deles mudou
-e a busca pela forma não os acha mais).
+`d3-aa-antes_c` (`teste_d3_aa_antes_c`: os cômodos dos tetos, pelo `/dd decoracao ir AMBIENTE N`, com a `RegraDaAutoauditoria` ligada no
+jogo só para a rodada, o valor de partida dela trocado e desfeito depois; o laboratório e o coreto não acharam nenhum a até 8.000 blocos, e
+o interrogatório só 2: 14 das 26 fotos ficaram no lugar da anterior, fora das pranchas) e `d3-aa-depois` (`teste_d3_aa_depois`: as mesmas
+câmeras e os cômodos que a `_c` achou; os três carros sem rodas pelo lugar, `dd ir X Z 1 YAW 12`, porque a forma deles mudou e a busca pela
+forma não os acha mais; a máquina de bilhetes e o portão de serviço saíram: na `d3-aa-antes`, a câmera caiu no escuro e dentro da parede). O
+log de cada `/dd decoracao ir` diz os móveis do cômodo: o par de antes e depois do mesmo cômodo se confere por ele.
 
 **A memória dos testes.** O executor dos testes do Carros precisou de 6.144 MB e do `forkEvery` de 40 (a 2ª parte da 4C). A causa: o Carros
 guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das frentes, os planos dos aviões, das quedas
 e das pistas de terra), que seguram as plantas e os volumes do mundo da classe que os encheu; o `DevilsDenCarros.esquecerOMundo` solta a
 maioria, muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas de terra ninguém soltava. A `EsquecerDepoisDaClasse`
 (dos testes do Carros, registrada sozinha pelo `junit-platform.properties`) solta tudo depois de cada classe. A memória e o `forkEvery` ficam
-como estavam ([[09-os-carros]], "A autoauditoria final").
+como estavam ([[09-os-carros]], "A autoauditoria final"): o histograma do build inteiro de 13/11/2026 (o `histograma_executor.sh` da pasta
+de build da autoauditoria: o `GC.class_histogram` de cada executor a cada 150 s, depois de um GC completo) mostrou que, mesmo com a
+extensão, o vivo do executor do Carros cresce ~150 MB por minuto dentro de um fork (de 0,6 a 3,9 GB em 23 min; o fork seguinte, de 0 a 2,1
+GB em 13 min), e o que cresce é o mundo das Ruínas: 7 milhões de `double[]` (1,3 GB), 5,5 milhões de `Sinalizacao$Bloco`, 4,2 milhões de
+`Sinalizacao$Pintura`, 2,7 milhões de `Predio`, 1,8 milhão de `Trecho` e 1,2 milhão de `Povoado`, e os nós do JSON dos modelos. Os mundos de
+cada classe ficam presos por outros guardados estáticos (há 16 mapas estáticos que não são fracos no Carros e nas Ruínas, fora os que a
+extensão solta). Achar o dono pede um heap dump do executor perto do fim do fork e a análise das raízes (o caminho até o mapa): fica
+para depois; o `forkEvery` de 40 é o que segura o teto.
 
 ### Os comandos das estradas (desde o M3a)
 Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar sem gerar terreno.

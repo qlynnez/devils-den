@@ -436,7 +436,7 @@ public final class Amassado {
 		// TipoDeCarro.fundo), e nos tipos de PARA_CHOQUE_QUE_BAIXA a leve (e a "b") baixa o para-choque 2 px e as quinas 1,5 px: entravam no
 		// chão (na frente e na traseira; o .bbmodel, o AutoauditoriaCarrosTest). Ali a leve vira a nada e a quina vira a parede (o grau
 		// pesado fica); o de pneus, o de aros e o virado ficam como estavam
-		if (c.deRodas() && c.rodas() == 2 && PARA_CHOQUE_QUE_BAIXA.contains(c.tipo())) {
+		if (RegraDaAutoauditoria.ativa() && c.deRodas() && c.rodas() == 2 && PARA_CHOQUE_QUE_BAIXA.contains(c.tipo())) {
 			a = pontaSemChao(a, Zona.FRENTE);
 			a = pontaSemChao(a, Zona.TRASEIRA);
 		}

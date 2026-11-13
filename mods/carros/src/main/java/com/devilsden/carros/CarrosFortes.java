@@ -148,7 +148,7 @@ public final class CarrosFortes {
 	public static List<Cena> daRodovia(Rodovias rodovias, Trecho t) {
 		List<Cena> l = new ArrayList<>();
 		for (Cena c : doPlano(rodovias, t)) {
-			if (dePe(rodovias, t, c.carroForte())) {
+			if (!RegraDaAutoauditoria.ativa() || dePe(rodovias, t, c.carroForte())) {
 				l.add(c);
 			}
 		}

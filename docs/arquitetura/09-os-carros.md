@@ -2075,7 +2075,13 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   encheu; o `DevilsDenCarros.esquecerOMundo` solta a maioria, e muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas
   de terra (`Avioes`, `Quedas`, `NasPistasDeTerra`) ninguém soltava. A `EsquecerDepoisDaClasse` (uma extensão do JUnit registrada sozinha:
   o `junit-platform.properties` e o `META-INF/services` dos testes) solta tudo depois de cada classe. A memória do executor (6.144 MB) e o
-  `forkEvery` de 40 ficam como estavam ([[05-ferramentas-de-teste]], "A memória dos testes").
+  `forkEvery` de 40 ficam como estavam: o histograma do build inteiro mostrou que o que cresce é o mundo das Ruínas preso por outros
+  guardados ([[05-ferramentas-de-teste]], "A memória dos testes").
+- **A regra de antes (`RegraDaAutoauditoria` do Carros).** O B.2, o B.3, o B.4 e o B.6 ficam atrás dela, no molde das regras das frentes:
+  as provas de antes do Carros (as digitais dos militares, as frotas sem a queda, as rodovias de antes, as variações) rodam nela, pela
+  `NaRegraDeAntesDaAutoauditoria` (uma extensão do JUnit registrada sozinha, do `BeforeAll` ao `AfterAll` de cada classe); o
+  `AutoauditoriaCarrosTest`, a prova dos consertos, roda com eles. O 1º build inteiro, sem a regra, reprovou 10 casos dessas quatro
+  classes: o sem rodas da fila civil dos bloqueios e das frotas mudou de forma (o B.4).
 
 ## Onde quebra, e como se percebe
 

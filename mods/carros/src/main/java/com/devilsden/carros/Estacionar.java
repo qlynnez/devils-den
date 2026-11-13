@@ -402,7 +402,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			// meio sobe para a primeira célula de cima da coluna do meio (acimaDaFita: o jeito da peça baixa da 2C) e a fita fica. Só esse caso
 			// muda: sem a fita na célula do meio, o de antes
 			Pegada.Celula acima = null;
-			if (c.mestreX() >= x0 && c.mestreX() <= x0 + 15 && c.mestreZ() >= z0 && c.mestreZ() <= z0 + 15
+			if (RegraDaAutoauditoria.ativa() && c.mestreX() >= x0 && c.mestreX() <= x0 + 15 && c.mestreZ() >= z0 && c.mestreZ() <= z0 + 15
 					&& level.getBlockState(pos.set(c.mestreX(), c.mestreY(), c.mestreZ())).is(com.devilsden.ruinas.BlocosDa4R.FITA_DE_PREGOS)) {
 				acima = acimaDaFita(c);
 			}

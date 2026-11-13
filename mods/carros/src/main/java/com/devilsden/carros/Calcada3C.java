@@ -201,7 +201,8 @@ public final class Calcada3C {
 		// ar (o .bbmodel na conta do jogo, o AutoauditoriaCarrosTest); a pega encosta no chão com as duas rodas em JUNTA_DESCANSANDO. O dado de
 		// antes segue tirado (a cor e a madeira, depois, não andam)
 		float junta = cena.equals("descansando") ? -13 - q.nextInt(4) : 0;
-		Mecanismo.Base9 b9 = new Mecanismo.Base9(0, junta == 0 ? 0 : JUNTA_DESCANSANDO, 0, 0, 0, 0, 0, cena.equals("sem_roda") ? 1 : 0);
+		Mecanismo.Base9 b9 = new Mecanismo.Base9(0, junta == 0 ? 0 : RegraDaAutoauditoria.ativa() ? JUNTA_DESCANSANDO : junta, 0, 0, 0, 0, 0,
+				cena.equals("sem_roda") ? 1 : 0);
 		Carro carro = new Carro(t, 0, 0, 0, 0, 0, rolagem, Postura.Apoio.CHAO, Veiculos3C.tom(CORES_DA_CARROCA[q.nextInt(3)], q), Veiculos3C.tom(MADEIRA, q),
 				Math.max(1, so.ferrugem()), 2, 0, -1,
 				-1, 0, extras, 0, so.semente());
