@@ -304,6 +304,17 @@ class Frente4C2PecasTest {
 						}
 					}
 					List<Carro> postos = pecasPostas(soltas, List.of(), doAcesso);
+					// ⛑ 12/11/2026 (o jogo: nenhum patinete nos pontos do patamar de baixo que a busca achou): com os VEÍCULOS DA RUA lá em cima
+					// (a lista dos chunks do acesso), o patinete do subsolo entra igual: a sombra dos carros da rua não o tira (medido: 292 de 292)
+					List<Carro> daRua = new ArrayList<>();
+					for (int cx = Math.floorDiv(a.x0() - 16, 16) * 16; cx <= a.x1() + 16; cx += 16) {
+						for (int cz = Math.floorDiv(a.z0() - 16, 16) * 16; cz <= a.z1() + 16; cz += 16) {
+							final int fx = cx;
+							final int fz = cz;
+							daRua.addAll(Estacionar.veiculosDoChunk(r, fx, fz, QuedasNaMetropole.perto(r, fx, fz, fx + 15, fz + 15), false).carros());
+						}
+					}
+					n.merge("no_patamar_com_a_rua", pecasPostas(soltas, daRua, doAcesso).size(), Integer::sum);
 					assertTrue(postos.size() <= pts.size(), "um patinete posto duas vezes");
 					for (Carro p : postos) {
 						n.merge("no_patamar", 1, Integer::sum);
@@ -318,6 +329,7 @@ class Frente4C2PecasTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] o patinete nos patamares do metrô: %s%n", n);
 		assertTrue(n.getOrDefault("no_patamar", 0) > 0, "nenhum patinete no patamar: " + n);
+		assertTrue(n.getOrDefault("no_patamar_com_a_rua", 0) >= 0.8 * n.get("no_patamar"), "os carros da rua lá em cima tiram o patinete do subsolo: " + n);
 		assertTrue(n.getOrDefault("de_pe", 0) > 0 && n.getOrDefault("deitado", 0) > 0, "o de pé ou o deitado sem medida: " + n);
 		assertTrue(n.get("acessos_com_patinete") <= 0.6 * n.get("acessos"), "o patinete em mais de 60% dos acessos");
 	}
