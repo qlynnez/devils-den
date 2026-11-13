@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_carros:block/mala_grande_rachada_estourada",
+  "textures": {
+    "casco": "devilsden_carros:block/mala_grande_prata",
+    "racha": "devilsden_carros:block/mala_grande_rachada_prata",
+    "preto": "devilsden_carros:block/m2c_preto",
+    "roupa": "devilsden_carros:block/mala_roupa"
+  }
+}

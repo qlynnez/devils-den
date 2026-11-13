@@ -50,7 +50,7 @@ public final class Busca4C2 {
 	public static final List<String> COISAS = List.of("ambulancia_de_caixa", "treino_nos_tambores", "bicicleta_na_praca", "carro_no_hidrante",
 			"viatura_atras", "moto_de_transito", "moto_de_resgate", "rede_do_caminhoneiro", "picape_do_saque", "caminhao_na_rampa", "carreta_tombada",
 			"mesa_do_atendimento", "pilha_de_patinetes", "patinete_no_patamar", "porta_do_xadrez", "armario_aberto", "bicicleta_na_doca",
-			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado");
+			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado", "patinete_encostado");
 
 	/** O que vai até o fim da rua (a calçada, o carro na pista) e da rodovia: a rua mais longe do retângulo que isto não tem nada nele. */
 	private static final int FOLGA_DA_RUA = TipoDeCarro.ALCANCE_DA_RUA + 24;
@@ -134,6 +134,8 @@ public final class Busca4C2 {
 			case "carrinho_enterrado" -> carrinhosEnterrados(r, x0, z0, x1, z1, l);
 			case "bicicleta_na_doca", "patinete_na_zona", "bicicleta_largada" -> Compartilhados4C2.achar(r, cidades(r, x0, z0, x1, z1), coisa, x0, z0, x1, z1, l);
 			case "onibus_articulado" -> Articulados.achados(r, x0, z0, x1, z1, l);
+			// a seção E (13/11/2026): o patinete da calçada encostado no poste ou na lixeira (PatinetesEncostados), as metrópoles célula a célula
+			case "patinete_encostado" -> PatinetesEncostados.achar(r, cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
 			default -> nosAeroportos(r, coisa, x0, z0, x1, z1, l);
 		}
 		// um lugar só uma vez (o quartel vizinho que encosta no retângulo do outro, o camburão de duas listas), dentro do quadrado, o mais perto

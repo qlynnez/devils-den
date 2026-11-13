@@ -402,6 +402,13 @@ class Frente4C2Test {
 					assertEquals(a.x(), h.x(), 1e-9, "o da oficina saiu do lugar");
 					assertEquals(a.z(), h.z(), 1e-9, "o da oficina saiu do lugar");
 					trocas.merge("fora_de_estrada_na_oficina", 1, Integer::sum);
+				} else if (a.tipo() == TipoDeCarro.PATINETE && h.tipo() == TipoDeCarro.PATINETE && PatinetesEncostados.encostado(h)) {
+					// a seção E (13/11/2026; PatinetesEncostados): o patinete da calçada encostado no poste ou na lixeira, no lugar dele (a mesma
+					// semente, a pintura e a bateria; a até o ALCANCE e um bloco e meio dele)
+					assertEquals(a.cor(), h.cor(), "o encostado mudou a pintura");
+					assertEquals(a.extras(), h.extras(), "o encostado mudou a bateria");
+					assertTrue(Math.hypot(a.x() - h.x(), a.z() - h.z()) <= PatinetesEncostados.ALCANCE + 1.5, "o encostado longe do lugar dele");
+					trocas.merge("patinete_encostado", 1, Integer::sum);
 				} else {
 					fail("o chunk (" + cx + ", " + cz + "): " + a.tipo() + " virou " + h.tipo());
 					continue;

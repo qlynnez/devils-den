@@ -230,6 +230,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			carros.removeIf(c -> encostaNaColeta(c, daColeta));
 			paleteiras.removeIf(p -> encostaNaColeta(p.carro(), daColeta));
 		}
+		// a 2ª parte da 4C, a seção E (13/11/2026; PatinetesEncostados): o patinete da calçada encostado no poste ou na lixeira, no lugar dele;
+		// depois dos dois filtros: a pegada do encostado na lixeira tem a coluna dela (o guidão no cesto), e a conta dele confere os outros pontos
+		if (RegraDa4C2.ativa()) {
+			PatinetesEncostados.noChunk(rodovias, x0, z0, carros);
+		}
 		List<Carro> comVariacao = new ArrayList<>();
 		for (Carro c : carros) {
 			if (c.tipo() == TipoDeCarro.CAMINHAO_DE_LIXO || doDecorador.contains(c) && Variacoes.escolha(c) != null) {

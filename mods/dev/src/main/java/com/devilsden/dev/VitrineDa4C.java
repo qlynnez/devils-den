@@ -257,6 +257,12 @@ final class VitrineDa4C {
 		l.add(new Item(carro(fe, l.size(), 0xC8A23A, 0xC8A23A, bits(fe, "tras_nos_cavaletes", "frota_d4", "frota_u7"), -1, 0),
 				Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, 1 << 1)),
 				"fora de estrada na oficina: sem os pneus de trás, nos cavaletes; os carrinhos de bordo meio enterrados na frente"));
+		// a seção E (13/11/2026; PatinetesEncostados.vitrine): o patinete encostado num poste de mentira (o cano de 3 blocos) e numa lixeira de
+		// grade (os blocos de mentira, pelo porDaVitrine no montar), inclinado para a coisa, a manopla nela
+		for (com.devilsden.carros.PatinetesEncostados.NaVitrine it : com.devilsden.carros.PatinetesEncostados.vitrine(X0 + l.size() * PASSO + 0.5, PASSO,
+				Z + 0.5, Y, 90)) {
+			l.add(new Item(it.carro(), Mecanismo.REPOUSO, it.cena()));
+		}
 		return l;
 	}
 
@@ -368,6 +374,8 @@ final class VitrineDa4C {
 			if (it.carro() == null) {
 				continue;
 			}
+			// a seção E (13/11/2026): o poste e a lixeira de mentira do patinete encostado, antes dele (nada para os outros itens)
+			com.devilsden.carros.PatinetesEncostados.porDaVitrine(level, it.carro(), pos);
 			for (int chx = Math.floorDiv(cx - MEIO, 16); chx <= Math.floorDiv(cx + MEIO, 16); chx++) {
 				for (int chz = Math.floorDiv(Z - MEIO, 16); chz <= Math.floorDiv(Z + MEIO, 16); chz++) {
 					Estacionar.colocar(level, it.carro(), it.mecanismo(), chx * 16, chz * 16, pos, null);

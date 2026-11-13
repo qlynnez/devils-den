@@ -93,6 +93,7 @@ public final class Veiculos4C2 {
 		Pecas4C2.esquecer();
 		Compartilhados4C2.esquecer();
 		Articulados.esquecer();
+		PatinetesEncostados.esquecer();
 	}
 
 	/**

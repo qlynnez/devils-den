@@ -35,7 +35,13 @@ public final class Miudos2C {
 		/** A 2ª parte da 4C (10/11/2026): a MESA DOBRÁVEL e a CADEIRA DE PLÁSTICO das Ruínas (os blocos delas), no atendimento de solo largado. */
 		MESA_DOBRAVEL, CADEIRA_DE_PLASTICO,
 		/** A 2ª parte da 4C (12/11/2026): o CARRINHO DE BORDO MEIO ENTERRADO na areia dos destroços (CarrinhoEnterrado; o bloco do BlocosCarros). */
-		CARRINHO_ENTERRADO
+		CARRINHO_ENTERRADO,
+		/**
+		 * A 2ª parte da 4C, a seção F (13/11/2026; MalasDa4C2, lab/gera_miudos_4c2.py): a MALA RÍGIDA RACHADA (a de bordo e a grande: as cores e
+		 * as medidas da de hoje; de pé, deitada, estourada) e o ESTOJO DE VIOLÃO (fechado, aberto vazio, aberto com o violão), trocas no lugar das
+		 * malas novas da 2C. No fim: a decoração guarda o miúdo pelo ordinal (Mobiliar), e os de antes não andam.
+		 */
+		MALA_DE_BORDO_RACHADA, MALA_GRANDE_RACHADA, ESTOJO_DE_VIOLAO
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -92,6 +98,9 @@ public final class Miudos2C {
 			case ROLO_DE_MANGUEIRA -> BlocosCarros.ROLO_DE_MANGUEIRA;
 			case CILINDRO_DE_AR -> BlocosCarros.CILINDRO_DE_AR;
 			case CARRINHO_ENTERRADO -> BlocosCarros.CARRINHO_ENTERRADO;
+			case MALA_DE_BORDO_RACHADA -> BlocosCarros.MALA_DE_BORDO_RACHADA;
+			case MALA_GRANDE_RACHADA -> BlocosCarros.MALA_GRANDE_RACHADA;
+			case ESTOJO_DE_VIOLAO -> BlocosCarros.ESTOJO_DE_VIOLAO;
 			case CONE, TAMBOR, MESA_DOBRAVEL, CADEIRA_DE_PLASTICO -> null;
 		};
 		if (m.coisa() == Coisa.TAMBOR) {

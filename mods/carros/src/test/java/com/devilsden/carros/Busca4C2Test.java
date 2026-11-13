@@ -200,6 +200,8 @@ class Busca4C2Test {
 				assertTrue(noChunk, doQue + ": fora dos miúdos das quedas do chunk dele");
 				return;
 			}
+			// a seção E (13/11/2026): o patinete encostado no poste ou na lixeira (PatinetesEncostados; na lista do chunk dele, abaixo)
+			case "patinete_encostado" -> assertTrue(c.tipo() == TipoDeCarro.PATINETE && PatinetesEncostados.encostado(c), doQue);
 			default -> throw new IllegalStateException("a coisa sem conferência: " + coisa);
 		}
 		// os veículos da lista do Estacionar: na do chunk do meio dele

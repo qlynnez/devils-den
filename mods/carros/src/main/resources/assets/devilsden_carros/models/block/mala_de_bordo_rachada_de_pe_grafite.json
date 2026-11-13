@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_carros:block/mala_de_bordo_rachada_de_pe",
+  "textures": {
+    "casco": "devilsden_carros:block/mala_de_bordo_grafite",
+    "racha": "devilsden_carros:block/mala_de_bordo_rachada_grafite",
+    "preto": "devilsden_carros:block/m2c_preto",
+    "roupa": "devilsden_carros:block/mala_roupa"
+  }
+}
