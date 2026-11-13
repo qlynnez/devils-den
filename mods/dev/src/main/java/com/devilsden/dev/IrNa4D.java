@@ -198,6 +198,9 @@ final class IrNa4D {
 		c(l, "obra_vala", Set.of(), null);
 		c(l, "obra_tapume", Set.of(), null);
 		c(l, "sacos_cacamba", Set.of(), null);
+		c(l, "bota_fora", Set.of(), null);
+		// o lixo acumulado no térreo aberto (o corte 5: a conta do Mobiliar, fora do mobiliado)
+		c(l, "lixo_terreo", Set.of(Predio.Tipo.TORRE, Predio.Tipo.SHOPPING), (m, a) -> m.mobilia() == Mobilia.LIXO_ACUMULADO);
 		return l;
 	}
 
@@ -250,6 +253,12 @@ final class IrNa4D {
 	static List<IrNaCampanha.Achado> noPredio(Rodovias r, Planta planta, Predio p, Coisa coisa, String onde) {
 		List<IrNaCampanha.Achado> l = new ArrayList<>();
 		Interiores.Mobiliado mob = Mobiliar.mobiliadoDoPredio(r, planta, p);
+		if (coisa == COISAS.get("lixo_terreo")) {
+			for (Interiores.Movel m : com.devilsden.decoracao.Rua4D.noTerreo(r, planta, p, mob)) {
+				l.add(achado(m.x(), m.y(), m.z(), m.rumo(), "lixo_acumulado " + m.variante() + " (o térreo, " + onde + ")"));
+			}
+			return l;
+		}
 		Volume v = r.volume(p, planta.explosoes());
 		List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
 		for (Interiores.Movel m : mob.moveis()) {
@@ -272,7 +281,7 @@ final class IrNa4D {
 		List<IrNaCampanha.Achado> saida = new ArrayList<>();
 		if (coisa.serve() == null) {
 			// os miúdos da rua (a obra parada e a caçamba: o Rua4D.miudos de cada cidade, pela conta)
-			String de = nome.equals("obra_vala") ? "vala" : nome.equals("obra_tapume") ? "tapume" : "cacamba";
+			String de = nome.equals("obra_vala") ? "vala" : nome.equals("obra_tapume") ? "tapume" : nome.equals("bota_fora") ? "bota_fora" : "cacamba";
 			for (Povoado no : r.povoados().nosPerto(px, pz, raio / Povoados.CELULA_VILA + 1)) {
 				if ((no.tipo() != Povoados.Tipo.METROPOLE && no.tipo() != Povoados.Tipo.VILA) || no.distancia(px, pz) > raio + no.raio()) {
 					continue;

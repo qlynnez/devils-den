@@ -27,7 +27,15 @@ import net.minecraft.world.level.WorldGenLevel;
  * obra: o CARRINHO DE MÃO (40%: de pé, com o entulho, a massa, o saco, sem a roda) e o MATERIAL DE OBRA (os sacos de cimento empedrados, o
  * tijolo, o bloco, as telhas, a pilha desmoronada); e junto da CAÇAMBA DE ENTULHO da 3R (a LA 3: "na calçada da casa em reforma, junto da
  * caçamba"), os sacos de cimento em 40% delas, 1 ou 2 na calçada em volta. O y: na vala e na caçamba, o topo da calçada pela conta da rua
- * (Mobiliar.topo, sem ler o mundo); no tapume, o piso do lote vazio, conferido no mundo (o chão firme embaixo, o ar no bloco).</li>
+ * (Mobiliar.topo, sem ler o mundo); no tapume, o piso do lote vazio, conferido no mundo (o chão firme embaixo, o ar no bloco);</li>
+ * <li>O CORTE 10, O BOTA-FORA GRANDE DO TERRENO BALDIO (a cena_bota_fora, RU 12, da 3I: a mesma cena do Rua3I.botaFora da calçada, o λ
+ * conta junto): em BOTA_FORA_NO_LOTE dos lotes vazios da vila e da metrópole (os da 4R: o lotesVazios das plantas), fora dos que viraram
+ * posto de saúde e dos que têm o tapume, de 8 a 15 coisas espalhadas no lote (a mudança, a reforma, a limpeza de casa) e de 2 a 4 pneus; o
+ * y é o piso do lote, conferido no mundo;</li>
+ * <li>O CORTE 5, O LIXO ACUMULADO NO TÉRREO ABERTO (da 3I; a ficha RU 9: o saguão da torre, o corredor do shopping): em 15% das torres e
+ * dos shoppings, o lixo que o vento empurrou pela vitrine estilhaçada (o vidro quebrado no Volume, na fachada virada contra o vento da
+ * cidade: a base 8) amontoado por dentro, nas células do térreo coladas nela e livres (o alto e o baixo, o chão de pó), de 1 a 4; no
+ * Mobiliar.construir, depois da calçada da 4A (a conta: noTerreo).</li>
  * </ul>
  * A conta (miudos) é pura e guardada por cidade no contrato da 4R; o mundo (construir, chamado pelo LixoNasRuas.daCidade depois da rua da
  * 3I) só põe o que cai no chunk, onde o Mobiliar.cabe deixa (o ar, a face firme, nenhum veículo). Na regra de antes, nada.
@@ -43,6 +51,17 @@ public final class Rua4D {
 	static final double CARRINHO_NA_OBRA = 0.40;
 	/** Os sacos junto da caçamba de entulho (por caçamba). */
 	static final double SACOS_NA_CACAMBA = 0.40;
+	/** O lixo acumulado no térreo aberto (por torre e por shopping com a vitrine estilhaçada do lado do vento). */
+	static final double LIXO_NO_TERREO = 0.15;
+	static final long CHAVE_DO_TERREO = 0x4D7E_44E0L;
+	/** O bota-fora grande por lote vazio (a cena rara: o λ medido no Frente4DTest, com o da calçada da 3I). */
+	static final double BOTA_FORA_NO_LOTE = 0.01;
+	static final long CHAVE_DO_BOTA_FORA = 0x4DB0_7AF0L;
+	/** As coisas do bota-fora (a mudança, a reforma, a limpeza de casa: as do Rua3I.botaFora) e a variante de cada uma. */
+	private static final Object[][] DO_BOTA_FORA = {{Mobilia.COLCHAO_NO_CHAO, 0}, {Mobilia.CAIXA_DE_PAPELAO, 0}, {Mobilia.SOFA, 0},
+			{Mobilia.CADEIRA_DE_MADEIRA, 0}, {Mobilia.SACOS_DE_LIXO, 0}, {Mobilia.ENTULHO_SOLTO, 0}, {Mobilia.PRIVADA, 0}, {Mobilia.PIA_DE_BANHEIRO, 0},
+			{Mobilia.VASO_DE_PLANTA_SECA, 0}, {Mobilia.TV_DE_TUBO, 0}, {Mobilia.TAPETE_SUJO, 1}, {Mobilia.SACO_DE_LIXO_RASGADO, -1},
+			{Mobilia.SACO_DE_LIXO, 0}, {Mobilia.POLTRONA, 0}, {Mobilia.CAIXA_DE_PAPELAO, 0}, {Mobilia.ENTULHO_SOLTO, 0}};
 
 	private Rua4D() {
 	}
@@ -106,6 +125,8 @@ public final class Rua4D {
 				l.add(new Miudo(cel[0], cel[1], m, rumo, e, v, tapume ? piso : Integer.MIN_VALUE + 1, tapume ? "tapume" : "vala"));
 			}
 		}
+		// o bota-fora grande no lote vazio (o corte 10)
+		l.addAll(botaFora(r, c, x0, z0, x1, z1));
 		// junto da caçamba de entulho (a 3R): os sacos de cimento na calçada em volta
 		for (PontosDeColeta.Ponto p : PontosDeColeta.perto(r, x0 - 4, z0 - 4, x1 + 4, z1 + 4)) {
 			if (p.tipo() != PontosDeColeta.Tipo.ENTULHO || dado(p.x(), p.z(), CHAVE_DA_CACAMBA) >= SACOS_NA_CACAMBA) {
@@ -137,6 +158,130 @@ public final class Rua4D {
 			}
 		}
 		return l;
+	}
+
+	/**
+	 * O LIXO ACUMULADO NO TÉRREO ABERTO (o corte 5) do prédio (a torre, o shopping): no térreo (os cômodos do y 1), as células coladas num
+	 * vidro quebrado da fachada virada contra o vento (o lado de onde ele vem), livres de móvel; de 1 a 4, o alto e o baixo, o chão de pó (a
+	 * variante 4 + a forma). O vento é o da cidade da coluna (Rua3I.ventoEm); fora da cidade, nada.
+	 */
+	public static List<Interiores.Movel> noTerreo(Rodovias r, com.devilsden.ruinas.cidade.Planta planta, com.devilsden.ruinas.cidade.Predio p,
+			Interiores.Mobiliado mob) {
+		List<Interiores.Movel> l = new ArrayList<>();
+		if (!RegraDa4D.ativa() || p.tipo() != com.devilsden.ruinas.cidade.Predio.Tipo.TORRE && p.tipo() != com.devilsden.ruinas.cidade.Predio.Tipo.SHOPPING
+				|| Interiores.dado(p.semente(), Interiores4D.SAL, CHAVE_DO_TERREO) >= LIXO_NO_TERREO) {
+			return l;
+		}
+		int vento = Rua3I.ventoEm(r, (p.x0() + p.x1()) / 2, (p.z0() + p.z1()) / 2);
+		if (vento < 0) {
+			return l;
+		}
+		return noTerreo(p, r.volume(p, planta.explosoes()), mob, vento);
+	}
+
+	/** A conta do lixo no térreo com o Volume e o vento dados (o teste a lê sem o Rodovias). */
+	static List<Interiores.Movel> noTerreo(com.devilsden.ruinas.cidade.Predio p, com.devilsden.ruinas.cidade.Volume v, Interiores.Mobiliado mob, int vento) {
+		List<Interiores.Movel> l = new ArrayList<>();
+		// o lado da fachada de onde o vento vem (a normal para fora oposta ao rumo dele)
+		int lado = (vento + 2) & 3;
+		Set<Long> ocupadas = new HashSet<>();
+		for (Interiores.Movel m : mob.moveis()) {
+			ocupadas.add(chave(m.x(), m.z()) ^ (long) m.y() << 52);
+		}
+		List<int[]> boas = new ArrayList<>();
+		for (Comodos.Comodo c : Interiores.comodos(p, v)) {
+			if (c.y != 1) {
+				continue;
+			}
+			for (int i : c.celulas) {
+				int x = i % c.largura;
+				int z = i / c.largura;
+				com.devilsden.ruinas.cidade.Peca f = v.em(x + Comodos.DX[lado], c.y, z + Comodos.DZ[lado]);
+				boolean quebrado = f == com.devilsden.ruinas.cidade.Peca.VIDRO_QUEBRADO_X || f == com.devilsden.ruinas.cidade.Peca.VIDRO_QUEBRADO_Z;
+				if (quebrado && !c.reservada[i] && !c.entrada[i] && v.em(x, c.y, z) == com.devilsden.ruinas.cidade.Peca.AR
+						&& !ocupadas.contains(chave(p.x0() + x, p.z0() + z) ^ (long) (p.piso() + c.y) << 52)) {
+					boas.add(new int[] {x, c.y, z});
+				}
+			}
+		}
+		int n = Math.min(boas.size(), 1 + (int) (Interiores.dado(p.semente(), Interiores4D.SAL, CHAVE_DO_TERREO + 1) * 4));
+		for (int k = 0; k < n; k++) {
+			int[] cel = boas.remove((int) (Interiores.dado(p.semente(), Interiores4D.SAL, CHAVE_DO_TERREO + 2 + k) * boas.size()));
+			int forma = Interiores.dado(p.semente(), Interiores4D.SAL, CHAVE_DO_TERREO + 10 + k) < 0.45 ? 0 : 1;
+			// encostado no vidro: as costas para ele (o lixo amontoado contra a vitrine), o chão de pó (a variante 4 + a forma)
+			l.add(new Interiores.Movel(p.x0() + cel[0], p.piso() + cel[1], p.z0() + cel[2], Mobilia.LIXO_ACUMULADO, (lado + 2) & 3,
+					Mobilia.Estado.INTEIRO, false, 4 + forma));
+		}
+		return l;
+	}
+
+	/** Os lotes vazios da cidade (os da 4R: a vila e a metrópole). */
+	static List<PostosDeSaude.LoteVazio> lotesVazios(Rodovias r, Povoado c) {
+		return c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c).lotesVazios() : r.planta(c).lotesVazios();
+	}
+
+	/**
+	 * O BOTA-FORA GRANDE (o corte 10) nos lotes vazios da cidade que tocam o retângulo: o lote sorteado (BOTA_FORA_NO_LOTE), fora do posto de
+	 * saúde (um prédio da planta no lote) e do tapume (uma obra da 4R no lote); de 8 a 15 coisas e de 2 a 4 pneus, cada uma numa célula de
+	 * dentro do lote (fora da beira), sem repetir.
+	 */
+	static List<Miudo> botaFora(Rodovias r, Povoado c, int x0, int z0, int x1, int z1) {
+		List<Miudo> l = new ArrayList<>();
+		List<Rua4R.ObraParada> obras = null;
+		for (PostosDeSaude.LoteVazio lote : lotesVazios(r, c)) {
+			if (lote.x1() < x0 || lote.x0() > x1 || lote.z1() < z0 || lote.z0() > z1 || lote.x1() - lote.x0() < 4 || lote.z1() - lote.z0() < 4
+					|| dado(lote.semente(), 0, CHAVE_DO_BOTA_FORA) >= BOTA_FORA_NO_LOTE) {
+				continue;
+			}
+			if (obras == null) {
+				obras = Rua4R.obrasParadas(r, c);
+			}
+			if (ocupado(r, c, lote, obras)) {
+				continue;
+			}
+			int coisas = 8 + (int) (dado(lote.semente(), 1, CHAVE_DO_BOTA_FORA) * 8);
+			int pneus = 2 + (int) (dado(lote.semente(), 2, CHAVE_DO_BOTA_FORA) * 3);
+			List<int[]> celulas = new ArrayList<>();
+			for (int x = lote.x0() + 1; x < lote.x1(); x++) {
+				for (int z = lote.z0() + 1; z < lote.z1(); z++) {
+					celulas.add(new int[] {x, z});
+				}
+			}
+			for (int k = 0; k < coisas + pneus && !celulas.isEmpty(); k++) {
+				int[] cel = celulas.remove((int) (dado(lote.semente(), 10 + k, CHAVE_DO_BOTA_FORA) * celulas.size()));
+				double u = dado(cel[0], cel[1], CHAVE_DO_BOTA_FORA + 1);
+				Mobilia m;
+				int v;
+				if (k >= coisas) {
+					m = Mobilia.PNEU_SOLTO;
+					v = 0;
+				} else {
+					Object[] q = DO_BOTA_FORA[(int) (u * DO_BOTA_FORA.length)];
+					m = (Mobilia) q[0];
+					v = (Integer) q[1] < 0 ? (int) (dado(cel[1], cel[0], CHAVE_DO_BOTA_FORA + 2) * 12) : (Integer) q[1];
+				}
+				double e = dado(cel[0], cel[1], CHAVE_DO_BOTA_FORA + 3);
+				Mobilia.Estado est = m.tomba && e < 0.3 ? Mobilia.Estado.TOMBADO : m.quebra() && e < 0.45 ? Mobilia.Estado.QUEBRADO : Mobilia.Estado.GASTO;
+				l.add(new Miudo(cel[0], cel[1], m, (int) (dado(cel[0], cel[1], CHAVE_DO_BOTA_FORA + 4) * 4), est, v, lote.piso(), "bota_fora"));
+			}
+		}
+		return l;
+	}
+
+	/** O lote vazio virou posto de saúde (um prédio da planta nele) ou tem o tapume (uma obra da 4R nele)? */
+	static boolean ocupado(Rodovias r, Povoado c, PostosDeSaude.LoteVazio lote, List<Rua4R.ObraParada> obras) {
+		for (Rua4R.ObraParada o : obras) {
+			if (o.tipo() == Rua4R.TipoDaObra.TAPUME && o.x1() >= lote.x0() && o.x0() <= lote.x1() && o.z1() >= lote.z0() && o.z0() <= lote.z1()) {
+				return true;
+			}
+		}
+		com.devilsden.ruinas.cidade.Planta planta = c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c) : r.planta(c);
+		for (com.devilsden.ruinas.cidade.Predio p : planta.predios()) {
+			if (p.x1() >= lote.x0() && p.x0() <= lote.x1() && p.z1() >= lote.z0() && p.z0() <= lote.z1()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** O piso do lote vazio que contém a célula (o y do primeiro ar, pela planta da metrópole), ou Integer.MIN_VALUE. */

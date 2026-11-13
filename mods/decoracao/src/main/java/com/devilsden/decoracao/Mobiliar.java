@@ -192,6 +192,13 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 						}
 					}
+					// a onda 4 (a frente 4D, 13/11/2026): o lixo acumulado no térreo aberto da torre e do shopping (o corte 5: a vitrine estilhaçada do
+					// lado do vento), nas células livres coladas nela
+					for (Interiores.Movel m : Rua4D.noTerreo(rodovias, planta, p, mobiliado)) {
+						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+						}
+					}
 					// a 4A (10/11/2026): o macaco erguido debaixo da asa do avião do hangar (a conta do mundo: o plano dos aviões dos Carros)
 					if (planta instanceof com.devilsden.ruinas.cidade.PlantaDoAeroporto aeroporto && p.tipo() == Predio.Tipo.HANGAR) {
 						for (Interiores.Movel m : Aeroporto4A.debaixoDasAsas(rodovias, aeroporto, p)) {

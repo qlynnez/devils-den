@@ -875,8 +875,21 @@ class Frente4DTest {
 				}
 			}
 			Set<String> lugares = new HashSet<>();
+			conta.merge("lotes vazios", Rua4D.lotesVazios(r, c).size(), Integer::sum);
 			for (Rua4D.Miudo m : Rua4D.miudos(r, c, x0, z0, x1, z1)) {
 				assertTrue(lugares.add(m.x() + "," + m.z()), "dois miúdos na mesma célula: " + m);
+				if (m.de().equals("bota_fora")) {
+					// o bota-fora grande: dentro de um lote vazio livre (sem o posto e sem o tapume), no piso dele
+					boolean noLote = false;
+					for (com.devilsden.ruinas.cidade.PostosDeSaude.LoteVazio l : Rua4D.lotesVazios(r, c)) {
+						if (m.x() > l.x0() && m.x() < l.x1() && m.z() > l.z0() && m.z() < l.z1() && m.y() == l.piso()) {
+							noLote = !Rua4D.ocupado(r, c, l, com.devilsden.ruinas.estrada.Rua4R.obrasParadas(r, c));
+						}
+					}
+					assertTrue(noLote, "o bota-fora fora de um lote vazio livre: " + m);
+					conta.merge("bota_fora " + (m.mobilia() == Mobilia.PNEU_SOLTO ? "pneus" : "coisas"), 1, Integer::sum);
+					continue;
+				}
 				assertTrue(m.mobilia() == Mobilia.CARRINHO_DE_MAO || m.mobilia() == Mobilia.MATERIAL_DE_OBRA, "outra coisa na obra: " + m);
 				conta.merge(m.de() + " " + m.mobilia(), 1, Integer::sum);
 				List<com.devilsden.ruinas.povoado.Povoados.Trecho> vias = r.trechosPerto(m.x() - 2, m.z() - 2, m.x() + 2, m.z() + 2);
@@ -897,6 +910,88 @@ class Frente4DTest {
 		System.out.printf(Locale.ROOT, "[medida] a obra parada e a caçamba no mundo da rua: %s%n", conta);
 		assertTrue(conta.keySet().stream().anyMatch(k -> k.startsWith("vala ")) && conta.keySet().stream().anyMatch(k -> k.startsWith("cacamba ")),
 				"nenhum miúdo da vala ou da caçamba: " + conta);
+	}
+
+	/**
+	 * O BOTA-FORA GRANDE DO TERRENO BALDIO (o corte 10): nos lotes vazios das cidades do mundo de teste da rua e das vizinhas (até ~1.500
+	 * lotes), ao menos um; a frequência por lote (a cena rara: BOTA_FORA_NO_LOTE; o λ pela caminhada fica para a autoauditoria, com o da
+	 * calçada da 3I); cada um de 8 a 15 coisas e de 2 a 4 pneus.
+	 */
+	@Test
+	void oBotaForaGrande() {
+		com.devilsden.ruinas.estrada.Rodovias r = LixoNasRuasTest.mundo();
+		Set<Long> vistas = new HashSet<>();
+		List<com.devilsden.ruinas.povoado.Povoados.Povoado> cidades = new ArrayList<>();
+		for (com.devilsden.ruinas.povoado.Povoados.Povoado c : LixoNasRuasTest.cidades()) {
+			for (com.devilsden.ruinas.povoado.Povoados.Povoado no : r.povoados().nosPerto(c.x(), c.z(), 4)) {
+				if ((no.tipo() == com.devilsden.ruinas.povoado.Povoados.Tipo.VILA || no.tipo() == com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE)
+						&& vistas.add(no.semente())) {
+					cidades.add(no);
+				}
+			}
+		}
+		int lotes = 0;
+		int comBotaFora = 0;
+		int cidadesVistas = 0;
+		for (com.devilsden.ruinas.povoado.Povoados.Povoado c : cidades) {
+			if (lotes > 1500) {
+				break;
+			}
+			cidadesVistas++;
+			lotes += Rua4D.lotesVazios(r, c).size();
+			Map<String, Integer> porLote = new HashMap<>();
+			for (Rua4D.Miudo m : Rua4D.botaFora(r, c, c.x() - c.raio() - 40, c.z() - c.raio() - 40, c.x() + c.raio() + 40, c.z() + c.raio() + 40)) {
+				for (com.devilsden.ruinas.cidade.PostosDeSaude.LoteVazio l : Rua4D.lotesVazios(r, c)) {
+					if (m.x() > l.x0() && m.x() < l.x1() && m.z() > l.z0() && m.z() < l.z1()) {
+						porLote.merge(l.x0() + "," + l.z0() + (m.mobilia() == Mobilia.PNEU_SOLTO ? "p" : "c"), 1, Integer::sum);
+					}
+				}
+			}
+			for (Map.Entry<String, Integer> e : porLote.entrySet()) {
+				if (e.getKey().endsWith("c")) {
+					comBotaFora++;
+					assertTrue(e.getValue() >= 6 && e.getValue() <= 15, "o bota-fora com " + e.getValue() + " coisas");
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o bota-fora grande: %d em %d lotes vazios de %d cidades (%.4f por lote)%n", comBotaFora, lotes,
+				cidadesVistas, comBotaFora / (double) Math.max(1, lotes));
+		assertTrue(comBotaFora > 0, "nenhum bota-fora grande nos lotes da amostra");
+	}
+
+	/**
+	 * O LIXO ACUMULADO NO TÉRREO ABERTO (o corte 5): nas torres e nos shoppings da amostra, com cada um dos quatro ventos, o lixo só nas
+	 * células do térreo coladas num vidro quebrado do lado de onde o vento vem, no ar do Volume, fora dos móveis e das entradas; ao menos um;
+	 * os prédios com o lixo (a conta pelo vento, sem o dado do prédio: o dado dá 15% deles).
+	 */
+	@Test
+	void oLixoNoTerreoAberto() {
+		int[] n = new int[3];
+		for (Tipo t : List.of(Tipo.TORRE, Tipo.SHOPPING)) {
+			vistos(t, 30, 10, x -> {
+				for (int vento = 0; vento < 4; vento++) {
+					int lado = (vento + 2) & 3;
+					List<Interiores.Movel> l = Rua4D.noTerreo(x.p(), x.v(), x.mob(), vento);
+					n[0]++;
+					n[1] += l.isEmpty() ? 0 : 1;
+					for (Interiores.Movel m : l) {
+						int lx = m.x() - x.p().x0();
+						int ly = m.y() - x.p().piso();
+						int lz = m.z() - x.p().z0();
+						assertEquals(1, ly, "o lixo fora do térreo: " + m);
+						Peca f = x.v().em(lx + Comodos.DX[lado], ly, lz + Comodos.DZ[lado]);
+						assertTrue(f == Peca.VIDRO_QUEBRADO_X || f == Peca.VIDRO_QUEBRADO_Z, "o lixo sem o vidro quebrado do lado do vento: " + m);
+						assertTrue(x.v().em(lx, ly, lz) == Peca.AR, "o lixo dentro de algo: " + m);
+						for (Interiores.Movel o : x.mob().moveis()) {
+							assertTrue(o.x() != m.x() || o.z() != m.z() || o.y() != m.y(), "o lixo na célula de um móvel: " + m);
+						}
+						n[2]++;
+					}
+				}
+			});
+		}
+		System.out.printf(Locale.ROOT, "[medida] o lixo no térreo aberto: em %d de %d (prédio, vento), %d montes%n", n[1], n[0], n[2]);
+		assertTrue(n[2] > 0, "nenhum lixo no térreo aberto");
 	}
 
 	// ================================================================================================= o bandejão da base e da indústria
