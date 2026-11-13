@@ -448,6 +448,11 @@ mudam, a não ser a carreta trocada no lugar; o sal `0xCA77_0087`; proposta do a
 contêiner (29%: 19 com o contêiner fechado, 13 aberto, 4 com o pallet, o resto vazia), 24 CCIs na frente do quartel e 12 perto do avião
 destruído, 53 calços nas rodas do nariz e 11 caixas de isopor; nenhum veículo novo encosta num de hoje do pátio, todos com a coluna do meio.
 
+Por último, a 2ª parte da 4C (10/11/2026, a `RegraDa4C2`; [[09-os-carros]], "A decoração parte 3, a frente 4C, a 2ª parte"): na CENA
+LARGADA do `AtendimentoDeSolo` (a cena só anota a `Largada`: o avião, às pressas, uma semente), DEPOIS de todos os de cima
+(`AtendimentoDeSolo.extrasDa4C2`: nenhum deles anda nem some; nada em cima de um miúdo de antes), a CARRETA DE CONTÊINER vazia tombada perto
+da porta do porão na largada às pressas, e a MESA DOBRÁVEL com a CADEIRA DE PLÁSTICO da equipe perto da asa esquerda (às vezes tombadas).
+
 ### O aeroporto por dentro da 4A (a decoração parte 3, a onda 4, 10/11/2026; o `Aeroporto4A`, na decoração)
 O terminal, o hangar e a torre por dentro (a chave `RegraDa4A`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4A"):
 - **O corte das alas de cima do terminal** (o terminal não tinha loja: o piso de cima é a espera e a praça de alimentação): a IMIGRAÇÃO (a

@@ -120,13 +120,21 @@ class MilitaresTest {
 			TipoDeCarro.CARRETA_DE_CONTEINER, TipoDeCarro.CCI_DO_AEROPORTO, TipoDeCarro.CAMINHAO_TANQUE_MILITAR, TipoDeCarro.CAMINHAO_COM_SHELTER,
 			TipoDeCarro.PECA_SHELTER, TipoDeCarro.REBOQUE_MILITAR, TipoDeCarro.PECA_PA_DO_ROTOR, TipoDeCarro.PERFURATRIZ, TipoDeCarro.BICICLETA_INFANTIL);
 
-	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3, os da 2C, os da 3C e os da 4C. */
+	/**
+	 * Os tipos da 2ª PARTE DA FRENTE 4C (a onda 4, 10/11/2026; Pecas4C2): no fim do enum, depois dos da 4C, a porta arrancada do xadrez e a pilha
+	 * de patinetes, PECA (fora da rua: a Mistura nunca os dá). Fora da impressão digital, como os da 4C.
+	 */
+	static final List<TipoDeCarro> DA_4C2_NO_FIM = List.of(TipoDeCarro.PECA_PORTA_DO_XADREZ, TipoDeCarro.PECA_PILHA_DE_PATINETES,
+			TipoDeCarro.ONIBUS_ARTICULADO, TipoDeCarro.ONIBUS_ARTICULADO_TRAS, TipoDeCarro.AUTO_DE_LINHA_DO_METRO);
+
+	/** O que vem depois do CACA: os da variação e, depois deles, os da parte 3, os da 2C, os da 3C, os da 4C e os da 2ª parte da 4C. */
 	static List<TipoDeCarro> depoisDoCaca() {
 		List<TipoDeCarro> l = new ArrayList<>(DA_VARIACAO_NO_FIM);
 		l.addAll(DA_PARTE_3_NO_FIM);
 		l.addAll(DA_2C_NO_FIM);
 		l.addAll(DA_3C_NO_FIM);
 		l.addAll(DA_4C_NO_FIM);
+		l.addAll(DA_4C2_NO_FIM);
 		return l;
 	}
 
@@ -140,7 +148,7 @@ class MilitaresTest {
 			// ⛑ 18/10/2026 (a decoração parte 3): os da parte 3 também (DA_PARTE_3_NO_FIM e as metades do carro partido, PECAS_DA_PARTE_3)
 			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t) || DA_PARTE_3_NO_FIM.contains(t)
 					|| PECAS_DA_PARTE_3.contains(t) || DA_2C_NO_FIM.contains(t) || PECAS_DA_2C.contains(t) || DA_3C_NO_FIM.contains(t)
-					|| DA_4C_NO_FIM.contains(t)) {
+					|| DA_4C_NO_FIM.contains(t) || DA_4C2_NO_FIM.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();

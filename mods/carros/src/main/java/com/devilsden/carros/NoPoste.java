@@ -266,7 +266,14 @@ public final class NoPoste {
 	 * ali não cabe, outros perto dele (de 5 em 5 graus para cada lado, de MENOR a MAIOR), no sentido sorteado e no outro.
 	 */
 	private static Carro noPoste(Trecho t, Greide greide, Desgaste desgaste, Frota.Cidade cidade, List<double[]> reservas, PostesDeLuz.Poste p) {
-		long sal = p.feitio() == PostesDeLuz.Feitio.MADEIRA ? SAL_DA_MADEIRA : 0xCA77_000AL;
+		return noPoste(t, greide, desgaste, cidade, reservas, p, p.feitio() == PostesDeLuz.Feitio.MADEIRA ? SAL_DA_MADEIRA : 0xCA77_000AL);
+	}
+
+	/**
+	 * A mesma conta com o sal dado (a 2ª parte da 4C, 10/11/2026: o carro no HIDRANTE torto, Veiculos4C2, pelo poste de mentira no lugar do
+	 * hidrante e o sal dele; os postes de antes, com os sais de antes, saem os mesmos).
+	 */
+	static Carro noPoste(Trecho t, Greide greide, Desgaste desgaste, Frota.Cidade cidade, List<double[]> reservas, PostesDeLuz.Poste p, long sal) {
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ sal ^ Povoados.mistura(p.k())));
 		Mistura.Lugar lugar = lugar(t, cidade);
 		TipoDeCarro tipo = tipo(lugar, r.nextDouble());

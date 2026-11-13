@@ -1,0 +1,67 @@
+# a 2ª parte da frente 4C: as refeitas do mundo (10/11/2026, depois da rodada b): a picape do saque em cima do piso (o conserto), o
+# caminhão na rampa de cima (a vista de lado caía dentro do maciço), o patinete no patamar com a visão noturna (o acesso é escuro) e a
+# porta do xadrez de cima
+mundo teste_d3_4c2_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -6706 32511 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto picape_do_saque 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto picape_do_saque 0 diagonal_tras 6 3
+sincronizar 3000
+esperar 120
+foto d4c2_picape_do_saque
+comando dd veiculos4c perto picape_do_saque 0 diagonal 7 4
+sincronizar 3000
+esperar 120
+foto d4c2_picape_do_saque_frente
+comando dd ir -2519 -8965 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto caminhao_na_rampa 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto caminhao_na_rampa 0 diagonal 14 10
+sincronizar 3000
+esperar 120
+foto d4c2_caminhao_na_rampa
+comando dd veiculos4c perto caminhao_na_rampa 0 cima 0 22
+sincronizar 3000
+esperar 120
+foto d4c2_caminhao_na_rampa_cima
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto patinete_no_patamar 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c perto patinete_no_patamar 0 frente 3 1
+sincronizar 3000
+esperar 120
+foto d4c2_patinete_no_patamar
+comando dd veiculos4c perto patinete_no_patamar 0 lado 3 1
+sincronizar 3000
+esperar 120
+foto d4c2_patinete_no_patamar_lado
+comando dd ir -2718 -4783 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto porta_do_xadrez 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto porta_do_xadrez 0 cima 0 9
+sincronizar 3000
+esperar 120
+foto d4c2_porta_do_xadrez_cima
+comando dd veiculos4c perto porta_do_xadrez 0 diagonal 6 5
+sincronizar 3000
+esperar 120
+foto d4c2_porta_do_xadrez_alto

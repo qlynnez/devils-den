@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_preto"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_preto",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_preto",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_preto",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_marinho"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_vinho"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_vinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_vinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_vinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_caqui"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_caqui",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_caqui",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/estojo_de_violao_fechado_caqui",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_preto"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_preto",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_preto",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_preto",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_marinho"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_vinho"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_vinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_vinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_vinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_caqui"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_caqui",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_caqui",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/estojo_de_violao_aberto_caqui",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_preto"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_preto",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_preto",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_preto",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_marinho"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_marinho",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_marinho",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_marinho",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_vinho"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_vinho",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_vinho",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_vinho",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_caqui"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_caqui",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_caqui",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/estojo_de_violao_com_violao_caqui",
+      "y": 270
+    }
+  }
+}

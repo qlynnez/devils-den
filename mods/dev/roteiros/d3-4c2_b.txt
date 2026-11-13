@@ -1,0 +1,227 @@
+# A 2ª PARTE DA FRENTE 4C (10/11/2026), a rodada b: as FOTOS DO MUNDO nos pontos que o JOGO achou na passada do onde da rodada a (o log
+# saida_d3-4c2_a.log), num mundo NOVO (teste_d3_4c2_b), a semente 20261003. Cada coisa: a câmera vai ao ponto (o /dd ir), primeiro alta em cima
+# (os chunks se desenham), depois o /dd veiculos4c perto (só as duas primeiras buscas, a partir do ponto) na vista da foto. Os saltos longos
+# esperam o chunk ganhar desenho.
+mundo teste_d3_4c2_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+# as refeitas da vitrine (10/11/2026, a 1ª olhada da rodada a): os decalques da moto de resgate de lado, o armário da van por dentro
+# (de trás e da esquerda), o rolo de cabo novo (em octógono) e a porta do xadrez de perto
+comando dd ir -1100 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 39 lado 2 1
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_moto_de_resgate_lado
+comando dd veiculos4c vitrine ver 39 outro_lado 2 1
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_moto_de_resgate_outro_lado_perto
+comando dd veiculos4c vitrine ver 43 diagonal_tras 3 1
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_van_armario_aberto_diagonal
+comando dd veiculos4c vitrine ver 42 diagonal 3 3
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_picape_do_saque_rolo
+comando dd veiculos4c vitrine ver 42 cima 0 6
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_picape_do_saque_rolo_cima
+comando dd veiculos4c vitrine ver 45 diagonal 2 2
+sincronizar 2000
+esperar 120
+foto d4c2_vitrine_porta_do_xadrez_perto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 300
+# ------------------------------------------------------------------------------------------ a cidade: a rua e a calçada
+# moto_de_transito: em (2258, 8457), a 13949 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 177.2 s)
+comando dd ir 2258 8457 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto moto_de_transito 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto moto_de_transito 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c2_moto_de_transito
+# pilha_de_patinetes: em (-2875, -4472), a 185 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -2875 -4472 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto pilha_de_patinetes 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto pilha_de_patinetes 0 diagonal 3 2
+sincronizar 3000
+esperar 120
+foto d4c2_pilha_de_patinetes
+# ambulancia_de_caixa: em (-2545, -4864), a 340 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.1 s)
+comando dd ir -2545 -4864 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto ambulancia_de_caixa 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto ambulancia_de_caixa 0 diagonal_tras 8 3
+sincronizar 3000
+esperar 120
+foto d4c2_ambulancia_de_caixa
+# carro_no_hidrante: em (-2283, -4765), a 477 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -2283 -4765 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carro_no_hidrante 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto carro_no_hidrante 0 frente 5 2
+sincronizar 3000
+esperar 120
+foto d4c2_carro_no_hidrante
+# bicicleta_na_praca: em (1156, -1687), a 4833 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 6.9 s)
+comando dd ir 1156 -1687 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto bicicleta_na_praca 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto bicicleta_na_praca 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c2_bicicleta_na_praca
+# ------------------------------------------------------------------------------------------ os quartéis, as delegacias e os hospitais
+# moto_de_resgate: em (-2354, -4328), a 440 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -2354 -4328 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto moto_de_resgate 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto moto_de_resgate 0 diagonal 3 1
+sincronizar 3000
+esperar 120
+foto d4c2_moto_de_resgate
+# treino_nos_tambores: em (-11352, -9332), a 9857 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -11352 -9332 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto treino_nos_tambores 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto treino_nos_tambores 0 lado 5 2
+sincronizar 3000
+esperar 120
+foto d4c2_treino_nos_tambores
+# armario_aberto: em (-5359, -2391), a 3425 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -5359 -2391 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto armario_aberto 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto armario_aberto 0 tras 6 1
+sincronizar 3000
+esperar 120
+foto d4c2_armario_aberto
+# porta_do_xadrez: em (-2718, -4783), a 210 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -2718 -4783 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto porta_do_xadrez 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto porta_do_xadrez 0 diagonal 4 3
+sincronizar 3000
+esperar 120
+foto d4c2_porta_do_xadrez
+# ------------------------------------------------------------------------------------------ o metrô (o patamar fica no acesso, embaixo da rua)
+# patinete_no_patamar: em (-2730, -4559), a 17 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto patinete_no_patamar 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto patinete_no_patamar 0 frente 2 1
+sincronizar 3000
+esperar 120
+foto d4c2_patinete_no_patamar
+# ------------------------------------------------------------------------------------------ as rodovias
+# rede_do_caminhoneiro: em (4873, -4235), a 7601 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 49.4 s)
+comando dd ir 4873 -4235 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto rede_do_caminhoneiro 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto rede_do_caminhoneiro 0 lado 7 1
+sincronizar 3000
+esperar 120
+foto d4c2_rede_do_caminhoneiro
+# viatura_atras: em (6524, -8447), a 10024 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 5.1 s)
+comando dd ir 6524 -8447 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto viatura_atras 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto viatura_atras 0 diagonal 10 4
+sincronizar 3000
+esperar 120
+foto d4c2_viatura_atras
+# ------------------------------------------------------------------------------------------ o aterro, o aeroporto e o distrito
+# caminhao_na_rampa: em (-2519, -8965), a 4397 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 30.7 s)
+comando dd ir -2519 -8965 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto caminhao_na_rampa 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto caminhao_na_rampa 0 lado 10 3
+sincronizar 3000
+esperar 120
+foto d4c2_caminhao_na_rampa
+# carreta_tombada: em (-22707, -28538), a 31206 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 0.0 s)
+comando dd ir -22707 -28538 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carreta_tombada 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto carreta_tombada 0 diagonal 6 3
+sincronizar 3000
+esperar 120
+foto d4c2_carreta_tombada
+# mesa_do_atendimento: em (3322, -20408), a 16948 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 4.4 s)
+comando dd ir 3322 -20408 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto mesa_do_atendimento 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto mesa_do_atendimento 0 diagonal 4 2
+sincronizar 3000
+esperar 120
+foto d4c2_mesa_do_atendimento
+# picape_do_saque: em (-6706, 32511), a 37298 blocos da metrópole das rodadas (o ponto que o jogo achou na rodada a, em 289.0 s)
+comando dd ir -6706 32511 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto picape_do_saque 0 cima 0 40
+sincronizar 6000
+esperar 200
+comando dd veiculos4c perto picape_do_saque 0 diagonal_tras 6 3
+sincronizar 3000
+esperar 120
+foto d4c2_picape_do_saque

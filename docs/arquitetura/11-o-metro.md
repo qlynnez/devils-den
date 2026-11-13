@@ -470,6 +470,11 @@ parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou
 arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
 3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
 
+O Carros lê o contrato (a 2ª parte da 4C, 13/11/2026; [[09-os-carros]], "A decoração parte 3, a frente 4C, a 2ª parte"): o
+`AUTO_DE_LINHA_DO_METRO` (o `AutoDeLinhaDoMetro`) parado na marca, com as rodas de trem no topo dos trilhos, longe do terceiro trilho e dos
+vagões, e os cones (os da via no modelo, os da passarela em bloco); medido nas 19 marcas dos 90 metrôs dos mundos 11 e 22. E o PATINETE no
+patamar de CIMA dos acessos (o `Pecas4C2`; o de baixo saiu: no jogo, a 3I põe o lixo acumulado no pé da escada).
+
 ## Medido
 
 ### A 2R no metrô (o MetroDa2RTest, 30/10/2026, na conta; as fotos no doc 05)

@@ -28,7 +28,20 @@ public final class Miudos2C {
 		/** Os da frente 3C (31/10/2026; lab/gera_miudos_3c.py): as cédulas (a nota de dinheiro), o malote, o luminoso de táxi caído, a peça de bicicleta. */
 		CEDULAS, MALOTE, LUMINOSO_DE_TAXI, PECA_DE_BICICLETA,
 		/** Os da frente 4C (05/11/2026; lab/gera_miudos_4c.py): a caixa de isopor, o calço de roda, o rolo de mangueira, o cilindro de ar. */
-		CAIXA_DE_ISOPOR, CALCO_DE_RODA, ROLO_DE_MANGUEIRA, CILINDRO_DE_AR
+		CAIXA_DE_ISOPOR, CALCO_DE_RODA, ROLO_DE_MANGUEIRA, CILINDRO_DE_AR,
+		/** A 2ª parte da 4C (10/11/2026): o TAMBOR das Ruínas (o bloco delas, sem forma nem cor), debaixo do carro de treino. No fim: a decoração
+		 * guarda o miúdo pelo ordinal (Mobiliar), e os de antes não andam. */
+		TAMBOR,
+		/** A 2ª parte da 4C (10/11/2026): a MESA DOBRÁVEL e a CADEIRA DE PLÁSTICO das Ruínas (os blocos delas), no atendimento de solo largado. */
+		MESA_DOBRAVEL, CADEIRA_DE_PLASTICO,
+		/** A 2ª parte da 4C (12/11/2026): o CARRINHO DE BORDO MEIO ENTERRADO na areia dos destroços (CarrinhoEnterrado; o bloco do BlocosCarros). */
+		CARRINHO_ENTERRADO,
+		/**
+		 * A 2ª parte da 4C, a seção F (13/11/2026; MalasDa4C2, lab/gera_miudos_4c2.py): a MALA RÍGIDA RACHADA (a de bordo e a grande: as cores e
+		 * as medidas da de hoje; de pé, deitada, estourada) e o ESTOJO DE VIOLÃO (fechado, aberto vazio, aberto com o violão), trocas no lugar das
+		 * malas novas da 2C. No fim: a decoração guarda o miúdo pelo ordinal (Mobiliar), e os de antes não andam.
+		 */
+		MALA_DE_BORDO_RACHADA, MALA_GRANDE_RACHADA, ESTOJO_DE_VIOLAO
 	}
 
 	/** Um miúdo numa célula (a célula de cima do chão): a coisa, a forma (0 a 2), a cor (0 a 3) e o rumo (0 norte a 3 oeste). */
@@ -84,8 +97,32 @@ public final class Miudos2C {
 			case CALCO_DE_RODA -> BlocosCarros.CALCO_DE_RODA;
 			case ROLO_DE_MANGUEIRA -> BlocosCarros.ROLO_DE_MANGUEIRA;
 			case CILINDRO_DE_AR -> BlocosCarros.CILINDRO_DE_AR;
-			case CONE -> null;
+			case CARRINHO_ENTERRADO -> BlocosCarros.CARRINHO_ENTERRADO;
+			case MALA_DE_BORDO_RACHADA -> BlocosCarros.MALA_DE_BORDO_RACHADA;
+			case MALA_GRANDE_RACHADA -> BlocosCarros.MALA_GRANDE_RACHADA;
+			case ESTOJO_DE_VIOLAO -> BlocosCarros.ESTOJO_DE_VIOLAO;
+			case CONE, TAMBOR, MESA_DOBRAVEL, CADEIRA_DE_PLASTICO -> null;
 		};
+		if (m.coisa() == Coisa.TAMBOR) {
+			return com.devilsden.ruinas.BlocosRuinas.TAMBOR.defaultBlockState();
+		}
+		if (m.coisa() == Coisa.MESA_DOBRAVEL || m.coisa() == Coisa.CADEIRA_DE_PLASTICO) {
+			// os blocos das Ruínas pela FACING (o rumo, como no BlocoMiudo) e a FORMA (a mesa: 0 de pé, 2 tombada de lado; a cadeira: 0 de pé, 1
+			// tombada de costas); a VARIANTE da cadeira é a cor (0 a branca encardida, 1 a verde)
+			net.minecraft.core.Direction d = switch (m.rumo() & 3) {
+				case 1 -> net.minecraft.core.Direction.EAST;
+				case 2 -> net.minecraft.core.Direction.SOUTH;
+				case 3 -> net.minecraft.core.Direction.WEST;
+				default -> net.minecraft.core.Direction.NORTH;
+			};
+			if (m.coisa() == Coisa.MESA_DOBRAVEL) {
+				return com.devilsden.ruinas.BlocosMilitares.MESA_DOBRAVEL.defaultBlockState().setValue(com.devilsden.ruinas.bloco.Letreiro.FACING, d)
+						.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, m.forma() == 2 ? 2 : 0);
+			}
+			return com.devilsden.ruinas.BlocosDaIndustria.CADEIRA_DE_PLASTICO.defaultBlockState().setValue(com.devilsden.ruinas.bloco.Letreiro.FACING, d)
+					.setValue(com.devilsden.ruinas.bloco.PecaComForma.FORMA, m.forma() == 1 ? 1 : 0)
+					.setValue(com.devilsden.ruinas.bloco.PecaComVariante.VARIANTE, m.cor() & 1);
+		}
 		return b == null ? BlocosDaPolicia.CONE.defaultBlockState() : b.estado(m.forma(), m.cor(), m.rumo());
 	}
 }

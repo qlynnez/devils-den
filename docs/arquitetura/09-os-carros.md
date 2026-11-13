@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 06/11/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo (a base 9 da frente 3C, a extensão e as 8 faltas da 4C), RegraDa4C, Veiculos4C, Viaturas4C, Bombeiros4C, NaBase4C, Aeroporto4C, NaMineradora4C, Calcada4C, RegraDa3C, Veiculos3C, NaMineradora3C, Calcada3C, Taxis, CarrosFortes, VagoesDoMetro3C, Acrescimos3C, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta; desde 18/10/2026, a DECORAÇÃO PARTE 3 (a frente 1C): a MOTO DA POLÍCIA (MOTO_DA_POLICIA, MotosDaPolicia, Pinturas.motoDaPolicia), o PATINETE (PATINETE, NaCalcada.daParte3, Pinturas.patinete), o CAMINHÃO FORA DE ESTRADA da mina com o número da frota (CAMINHAO_FORA_DE_ESTRADA, NaMineradora, Pinturas.foraDeEstrada), o CARRO PARTIDO AO MEIO (PECA_METADE_DIANTEIRA e PECA_METADE_TRASEIRA, CarroPartido, lab/veiculos/_metade.py), o CAMINHÃO DE LIXO NO ATERRO (NoAterroSanitario) e a carga da gôndola com o minério de ferro empobrecido (os materiais minerio_empobrecido e rachao do gera_carros); lab/veiculos/moto_da_policia.py, patinete.py, caminhao_fora_de_estrada.py e peca_metade_*.py; os testes MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest e CarroPartidoTest; o /dd veiculos do devilsden_dev (IrNosVeiculos), o roteiro d3-veiculos.txt, a fonte veiculos3 do medidor (Veiculos3) e o caminhao_no_aterro da fonte integracao (Integracao); desde 30/10/2026 (a decoração parte 3, a frente 2B), o carro batido do bloqueio rompido e o helicóptero da queda no ermo (NaBase.daQueda) e o teste DigitalDosMilitaresTest; desde 30/10/2026 (a frente 2C), os veículos dos públicos e o atendimento de solo (RegraDa2C, Camburoes, NoPatioDaDelegacia, NoQuartel, Resgates, NoHospital, AtendimentoDeSolo, Destrocos2C, NaBase2C, Miudos2C, Veiculos2C; os 11 modelos novos, o xadrez da picape dupla e o caça em manutenção; os miúdos do lab/gera_miudos_2c.py), o teste Frente2CTest, o /dd veiculos2c (IrNosVeiculos2C), o Veiculos2CNasBuscasTest e o roteiro d3-2c.txt; desde 05/11/2026, o conserto das respostas do dono (o de dentro e os suportes do carro-forte, o material cofre e o decalque rasgo do gera_carros, o Frente3CTest.nenhumDecalqueNoArNoCarroForte; o caminhão na baia do NoQuartel e o Frente2CTest.aRespostaDoDonoSoMudaAsBaias; o roteiro d3-respostas.txt)
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo (a base 9 da frente 3C, a extensão e as 8 faltas da 4C), RegraDa4C2, Veiculos4C2, Pecas4C2, Busca4C2, Compartilhados4C2, OficinaDaMina4C2, CarrinhoEnterrado, Articulados, PatinetesEncostados, MalasDa4C2, CarroNaFita, AutoDeLinhaDoMetro, Helipontos4C2, Garagens4C2, LixaoDaVila4C2, RegraDa4C, Veiculos4C, Viaturas4C, Bombeiros4C, NaBase4C, Aeroporto4C, NaMineradora4C, Calcada4C, RegraDa3C, Veiculos3C, NaMineradora3C, Calcada3C, Taxis, CarrosFortes, VagoesDoMetro3C, Acrescimos3C, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest); desde 17/10/2026, a ATUALIZAÇÃO DE VARIAÇÃO (a frente 1V): as peças reconhecíveis e as novas (PECA_FRENTE_DE_CARRO, PECA_MOTOR, PECA_RADIADOR, PECA_ENGRENAGENS; a arte comum do pneu; NaOficina.pecasNovas), a roda de avião deitada (CenasDosAvioes.pedido), as VARIAÇÕES RARAS (Variacoes; os acessórios da carga no teto, na caçamba e o baú de entrega, TipoDeCarro.ACESSORIOS_DA_VARIACAO e daVariacao; lab/veiculos/_carga_no_carro.py), a CARGA (Carga, o contrato com a decoração), o CAMINHÃO DE LIXO (CAMINHAO_DE_LIXO, NaColeta, Pinturas.daColeta; lab/veiculos/caminhao_de_lixo.py), o FILTRO DA COLETA e a carga no Estacionar (DeAntes.comVariacao); os testes VariacoesTest e NaColetaTest; o /dd pecas ir variacao e coleta; desde 18/10/2026, a DECORAÇÃO PARTE 3 (a frente 1C): a MOTO DA POLÍCIA (MOTO_DA_POLICIA, MotosDaPolicia, Pinturas.motoDaPolicia), o PATINETE (PATINETE, NaCalcada.daParte3, Pinturas.patinete), o CAMINHÃO FORA DE ESTRADA da mina com o número da frota (CAMINHAO_FORA_DE_ESTRADA, NaMineradora, Pinturas.foraDeEstrada), o CARRO PARTIDO AO MEIO (PECA_METADE_DIANTEIRA e PECA_METADE_TRASEIRA, CarroPartido, lab/veiculos/_metade.py), o CAMINHÃO DE LIXO NO ATERRO (NoAterroSanitario) e a carga da gôndola com o minério de ferro empobrecido (os materiais minerio_empobrecido e rachao do gera_carros); lab/veiculos/moto_da_policia.py, patinete.py, caminhao_fora_de_estrada.py e peca_metade_*.py; os testes MotoDaPoliciaTest, PatineteTest, NaMineradoraTest, NoAterroSanitarioTest e CarroPartidoTest; o /dd veiculos do devilsden_dev (IrNosVeiculos), o roteiro d3-veiculos.txt, a fonte veiculos3 do medidor (Veiculos3) e o caminhao_no_aterro da fonte integracao (Integracao); desde 30/10/2026 (a decoração parte 3, a frente 2B), o carro batido do bloqueio rompido e o helicóptero da queda no ermo (NaBase.daQueda) e o teste DigitalDosMilitaresTest; desde 30/10/2026 (a frente 2C), os veículos dos públicos e o atendimento de solo (RegraDa2C, Camburoes, NoPatioDaDelegacia, NoQuartel, Resgates, NoHospital, AtendimentoDeSolo, Destrocos2C, NaBase2C, Miudos2C, Veiculos2C; os 11 modelos novos, o xadrez da picape dupla e o caça em manutenção; os miúdos do lab/gera_miudos_2c.py), o teste Frente2CTest, o /dd veiculos2c (IrNosVeiculos2C), o Veiculos2CNasBuscasTest e o roteiro d3-2c.txt; desde 05/11/2026, o conserto das respostas do dono (o de dentro e os suportes do carro-forte, o material cofre e o decalque rasgo do gera_carros, o Frente3CTest.nenhumDecalqueNoArNoCarroForte; o caminhão na baia do NoQuartel e o Frente2CTest.aRespostaDoDonoSoMudaAsBaias; o roteiro d3-respostas.txt)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -1363,6 +1363,120 @@ DE AR (o que cai da persiana aberta).
 A câmera: `/dd veiculos4c ir COISA INDICE VISTA DIST ALT`, `/dd veiculos4c contar RAIO` e a vitrine `/dd veiculos4c vitrine`
 ([[05-ferramentas-de-teste]]).
 
+### A decoração parte 3, a frente 4C, a 2ª parte: os cortes das frentes de antes (10/11/2026)
+O dono mandou para a onda 4 os cortes do Carros das frentes de antes (01/11/2026: "Deixe tudo para a onda 4"); a 2ª parte da 4C os fez um a
+um, sob a chave `RegraDa4C2` (o molde da `RegraDa4C`: `ativa()` só com a 4C ativa e fora do `naRegraDeAntes`; as provas das frentes de antes
+leem a regra de antes dela). Cada um num sorteio à parte, pela semente do lugar (os de antes não andam nem somem; a prova é o
+`Frente4C2Test.aRegraDeAntesSaiExataEA2aParteSoMudaOsDela`), nos ganchos do `Estacionar` (o `Veiculos4C2.noChunk` e o `Pecas4C2.noChunk`
+depois do `Veiculos4C.noChunk`; as peças soltas do `Pecas4C2.pecasSoltas` no `construir`; os do pátio do aeroporto depois do
+`Aeroporto4C`). Tudo é PROPOSTA do agente (as chances, os lugares); a palavra final é a foto no jogo (os roteiros `d3-4c2_a` e `_b`):
+- **A ambulância de caixa na rua** (o corte da 2C; a SA 40): a van AMBULANCIA da Frota da rua e da rodovia vira a AMBULANCIA_DE_CAIXA no
+  lugar, pela semente dela, em 30% (`CAIXA_NA_RUA`), só se a de caixa (mais comprida) cabe sem encostar em ninguém do trecho nem no mobiliário.
+- **A van com o armário aberto** (o corte da 2C; a SA 37): a van do socorro interrompido do hospital (a porta de trás aberta) ganha o
+  acessório `van_armario_aberto` em 40% (`Pecas4C2.ARMARIO_ABERTO`). A "van sem maca" ficou de fora: a maca é cubo fixo do modelo da
+  ambulância (tirá-la mudaria todas as vans).
+- **Os tambores debaixo do carro de treino** (o corte da 2C): em 45% dos carros de treino do quartel (`TREINO_NOS_TAMBORES`), as 4 pilhas de
+  pneus saem, entram 4 TAMBOR das Ruínas (o miúdo `Miudos2C.Coisa.TAMBOR`, 15 px) e o carro sobe para cima deles (`ALTURA_DO_TAMBOR`).
+- **A porta do xadrez arrancada no chão** (o corte da 2C; a EM 2): o camburão com a porta de trás arrancada deixa a folha
+  (PECA_PORTA_DO_XADREZ) deitada a 1 a 3 blocos atrás dele, pelo caminho das peças soltas (o `JuntoDosCarros`: o mundo escolhe o lugar).
+- **A carreta, a mesa e a cadeira do atendimento de solo** (o corte da 2C; a AE 39): na cena largada (a cena do `AtendimentoDeSolo` só ANOTA a
+  `Largada`: o referencial do avião, às pressas, uma semente), DEPOIS de todos (`AtendimentoDeSolo.extrasDa4C2`: o pátio da 2C, os da 4C da
+  1ª parte, os aviões e os miúdos deles não mudam; nada em cima de um miúdo de antes): a CARRETA_DE_CONTEINER vazia tombada perto da porta do
+  porão na largada às pressas, e a MESA_DOBRAVEL (de pé; tombada de lado em 1 de 4 das às pressas) com a CADEIRA_DE_PLASTICO virada para ela
+  (tombada de costas em 1 de 3; branca ou verde) perto da asa esquerda. Os dois são miúdos novos do `Miudos2C` (os blocos das Ruínas, pela
+  FACING e a FORMA deles; no FIM da enum: a decoração guarda o miúdo pelo ordinal).
+- **O caminhão de lixo na rampa do aterro** (o corte da 1C e da 3C, que pedia a base 9): em 50% dos aterros (`NA_RAMPA`), o caminhão da
+  PLATAFORMA (a mesma semente, a mesma pintura, a tampa fechada) vai para o lugar RAMPA que o aterro publica, assentado nas rodas pelo chão
+  da rampa (`Frota.apoiarNasRodas`: o corpo inteiro inclinado). Ele MUDA de lugar em vez de somar um terceiro: a catraca do medidor (o
+  caminhão de lixo, 0,55 por caminhada, medido 0,53) não deixa outro.
+- **A moto da polícia de trânsito e a de resgate** (o corte da 1C): 25% das motos da polícia da calçada (`TRANSITO`) na pintura de trânsito
+  (o branco e o limão, a mesma moto no lugar); e, em 20% dos quartéis (`RESGATE_NO_QUARTEL`), a moto de resgate na calçada da frente (o
+  `MotosDaPolicia.naCalcada`), na cor dos bombeiros da cidade com o branco (`BRANCO_DO_RESGATE`), os decalques `socorro_chama` e
+  `socorro_cruz` e os alforjes.
+- **A pilha de patinetes** (o corte da 1C; a RU 14): a PECA_PILHA_DE_PATINETES (2 a 4 da frota da cidade, sem as baterias) na calçada da
+  metrópole, onde saem os patinetes, rara (`Pecas4C2.PILHAS_POR_BLOCO`), sem encostar nos veículos da calçada.
+- **O patinete no patamar do metrô** (o corte da 1C; a RU 14: "1 a 4 em 30% dos acessos"): o PATINETE de hoje no patamar de CIMA do acesso (a
+  boca), pelo caminho das peças soltas; o de baixo, no pé da escada, saiu depois das rodadas (nenhum em 6 pontos do jogo: ali a 3I põe o
+  lixo acumulado, que o Carros não vê).
+- **O carro no hidrante** (o corte da 1C; o contrato `Sinalizacao.hidrantesPerto`): em 15% dos hidrantes tortos (`NO_HIDRANTE`; 25% dava 0,71
+  por 10 km de rua, acima do teto da cena), a conta do batido no poste (o `NoPoste`, com o poste de mentira no lugar do hidrante e o sal
+  dele): a frente amassada na forma do poste, de 45 a 70 graus da rua; nenhum na metrópole com a queda de avião (a queda mexe
+  no mobiliário dela: o `QuedasNaMetropoleTest` do build inteiro achou 8 batidos num poste que não nasce).
+- **A picape do saque do cobre** (o corte da 3C; a §3.7 da 3O): a PICAPE com o ROLO DE CABO na caçamba (`cacamba_rolo`, chance 0) no marco
+  `picape_do_saque` que a 3O publica (o rombo da cerca), a porta do motorista aberta em 40%.
+- **A viatura atrás do carro-forte arrombado** (o corte da 3C; "0 em 2" na amostra dela): a amostra larga deu 6 de 10 cenas não capotadas
+  já com a viatura; a 2ª parte tenta de novo a 7,5 a 11 blocos atrás (`CarrosFortes.VIATURA_ATRAS`, 40%), sem encostar em ninguém.
+- **A rede do caminhoneiro** (o corte da 3D): em 6% dos baús sozinhos e de rodas da rodovia (`REDE`), a rede armada debaixo da carroceria
+  (o acessório `rede_de_dormir` do CAMINHAO_BAU, chance 0: o pano listrado e as cordas presas no chassi).
+- **A bicicleta infantil na praça da vila** (o corte da 1ª parte; a RU 16: "20% das praças"): no lote PRACA da vila, num chão livre do
+  desenho (o `Vagas.cabe`, com o coreto e os bancos), longe das motos do mototáxi.
+
+Os acessórios novos (`TipoDeCarro.ACESSORIOS_DA_4C2`: `socorro_chama`, `socorro_cruz`, `cacamba_rolo`, `rede_de_dormir`, `van_armario_aberto`)
+ficam fora do sorteio da pintura e DEPOIS dos de antes na ordem alfabética do tipo (os bits de antes não andam); o nome não pode repetir o de
+outro tipo (o `rede` do BLINDADO, a rede de camuflagem, derrubou o 1º nome). Os tipos novos (PECA_PORTA_DO_XADREZ, PECA_PILHA_DE_PATINETES)
+no fim do enum. A busca no jogo é o `Busca4C2` (as mesmas funções do mundo, as cidades célula a célula), pelo `/dd veiculos4c ir|perto|onde
+COISA` ([[05-ferramentas-de-teste]]).
+
+Na retomada (12/11/2026), mais quatro, cada um numa classe própria e no mesmo jeito (a RegraDa4C2, o sorteio à parte, a prova):
+- **A bicicleta da frota na doca e os patinetes da zona** (o corte da 3C; a RU 15; `Compartilhados4C2`, o 1º leitor do contrato
+  `Sinalizacao.estacoes(trecho)` da 2R): a BICICLETA com a cesta, na cor da frota da estação (a da faixa da trava e do totem), presa pela
+  roda da frente na GARRA das travas inteiras (a garra fica do lado da rua do poste: a bicicleta na sarjeta, de frente para a calçada,
+  perpendicular ao meio-fio); só onde o chão deixa (no mesmo nível, reta; com a trava meio bloco acima, a frente erguida; com a sapata de um
+  bloco, a trava fica vazia); a DEPENADA (o tipo BICICLETA_DEPENADA: sem o selim, sem a roda de trás, sem os dois); os PATINETES da zona
+  (de pé no descanso ou deitados, dentro dela e a 1 a 3 blocos das pontas) e a LARGADA (deitada na calçada, a 4 a 10 blocos da estação).
+- **O fora de estrada na oficina da mina** (o corte da 1C; `OficinaDaMina4C2`): no lugar `NA_OFICINA` que a mina grande publica, em 55%,
+  o caminhão de lá (a mesma semente, a pintura, o número, o chão) SEM OS PNEUS DE TRÁS (a falta_1 da base 9: a dupla de trás e as caixas de
+  roda) e NOS CAVALETES (o acessório `tras_nos_cavaletes`: dois cavaletes sob o eixo, o cubo à mostra), com 1 ou 2 PNEU_GIGANTE da 3O de pé
+  contra a parede de dentro. Os amassados ficam de fora: o tipo não amassa desde a 1C (ligar mudaria o tombado de antes).
+- **O carrinho de bordo meio enterrado** (o corte da 2C; `CarrinhoEnterrado`): o carrinho dos destroços (`Destrocos2C`) que cai em AREIA
+  (o bloco de baixo, lido na hora de pôr: a tag `minecraft:sand`, a areia queimada) vira, em 50%, o bloco novo
+  `carrinho_de_bordo_enterrado` na mesma célula (de pé afundado, inclinado e afundado, ou tombado com a gavetinha e os copinhos; o montinho
+  de areia queimada em volta; nada passa da célula). A conta não sabe o bioma: a frequência no mundo é a das fotos.
+- **O ônibus articulado** (o pedido da 4C desde a 1ª parte; a RU 19; `Articulados`): DOIS TIPOS ligados como os vagões
+  (`ONIBUS_ARTICULADO`, a caixa da frente, e `ONIBUS_ARTICULADO_TRAS`, a de trás com a SANFONA de borracha preta canelada no grupo `casa`
+  da base 9, girada no meio do ângulo entre as caixas), cada caixa com a colisão no próprio rumo; quatro portas de duas folhas. No lugar de
+  20% dos ônibus aptos da Frota das ruas e avenidas da metrópole (de rodas, fora da fila, alinhados, não escolares), só onde cabe (as duas
+  caixas nas rodas, o pivô junto, na pista, sem encostar em ninguém dos chunks que ocupa, longe de outro articulado): reto ou dobrado (a
+  ponta de trás para o meio da rua, 6 a 20 graus na avenida, 4 a 10 na rua). Cabe em ~9% dos aptos: 0,49 por 10 km de rua de metrópole.
+
+Depois, mais dois cortes (13/11/2026):
+- **O patinete encostado** (o corte da 1C; a RU 14; `PatinetesEncostados`): parte dos patinetes da calçada da metrópole que ficam junto do
+  POSTE de luz ou da LIXEIRA da frente da casa vira, no lugar (a mesma semente), o patinete de pé sem o descanso, inclinado de lado de 6 a 10
+  graus até a manopla encostar na coisa (o molde do `Bicicletarios`). O arco do bicicletário (só nas vilas, sem patinete) e a parede do
+  prédio (o lote começa a 1 bloco da calçada) ficam de fora; nenhum na metrópole da queda de avião.
+- **A mala rachada e o estojo de violão** (o corte da 2C; a AE 22 e 23; `MalasDa4C2`): as Coisas novas no FIM da enum do `Miudos2C`
+  (`MALA_DE_BORDO_RACHADA`, `MALA_GRANDE_RACHADA`, `ESTOJO_DE_VIOLAO`; os blocos do `lab/gera_miudos_4c2.py`: a rachada de pé, deitada ou
+  estourada; o estojo fechado, aberto vazio ou com o violão), por uma troca à parte das malas novas da 2C onde o Carros as põe (os destroços
+  dos aviões e das quedas, a carga, a cena do atendimento, os pertences dos bloqueios): a rígida vira a rachada da mesma cor e jeito em 15%,
+  a bolsa vira o estojo em 10%. O sorteio das malas de hoje não anda; o terminal da decoração (que empresta pelo `Miudos2C.mala`) não troca.
+
+E as 5 linhas que dependiam da 4R (13/11/2026, depois da junção com o main da 4A, da 4R e da 4S; os contratos dela, a `RegraDa4R`: na regra
+de antes da 4R o contrato vem vazio e a coisa some junto):
+- **A fita de pregos** [EM 4] (`CarroNaFita`, pelo `Rua4R.fitasDePregos` e o `NoBloqueio`): todo carro da fila do bloqueio que passou as
+  rodas da frente pela fita fica no lugar dele com os PNEUS NO ARO (o jeito de hoje põe as quatro rodas no aro: só a frente pediria mexer no
+  desenho de todos os carros); e, nas fitas sem a fila do lado, em 35%, um carro novo com o eixo da frente no meio da fita.
+- **A via do metrô** [RU 27] (`AutoDeLinhaDoMetro`, o tipo novo `AUTO_DE_LINHA_DO_METRO` no fim do enum, pelo `Metro4R.autoDeLinha`): o
+  veículo de manutenção da via (a cabine amarela, a plataforma de carga com os trilhos e os dormentes, a bobina de cabo ou vazia, o guindaste
+  dobrado, o giroflex), parado no túnel com as rodas de trem no topo dos trilhos, longe do terceiro trilho e dos vagões; os cones da via são
+  parte do modelo (o bloco de cone não para no lastro) e os da passarela são blocos.
+- **O heliponto completo** [SA 38] (`Helipontos4C2`, pelo `Obras4R.heliponto`): o HELICOPTERO de resgate (a cruz, as macas, o guincho em
+  metade, o branco liso) pousado com os esquis no H da laje do hospital, de frente para o vento da biruta quando cabe; o rotor inteiro,
+  amarrado (as cordas nas argolas da laje) ou torto; nada passa da beira nem atravessa a mureta, a biruta ou as luzes.
+- **A garagem da casa** [CO 40] (`Garagens4C2`, pelo `Obras4R.garagem` e `garagemNoVolume`): o carro de passeio da frota da cidade que cabe
+  no cômodo, de frente para o portão ou de ré, e a bicicleta encostada na parede (6 a 10 graus); na garagem DESABADA, o carro amassado de
+  cima (o teto afundado ou torto, os vidros trincados), tomando as células do entulho em que fica. Contrato para a 4D: o `Garagens4C2.daCasa`
+  com o `Pegada.celulas` dá as células que a tralha da garagem não pode tomar.
+- **O lixão da vila** [LA 14] e a **carroça sem roda** (o corte da 3C) (`LixaoDaVila4C2`, pelo `Lixao4R.lixao`): de 1 a 3 CARCAÇAS (o
+  hatch, o sedã e a picape sem rodas, sem porta, sem vidro, a ferrugem 3, desbotadas; de rodas, capotada ou de lado; uma em cima da outra só
+  apoiada nas duas beiras do teto afundado) e as peças soltas em volta; e a carroça de catador TOMBADA NO EIXO sem uma roda (a roda caída ao
+  lado ou sumida), a pose tirada do `.bbmodel` (os três apoios no chão). Cada coisa tem o chunk dono e só entra lendo o chão do mundo (o
+  terreno do lixão é o natural: as crateras, as árvores mortas, os espinhos de rocha), como as peças soltas.
+
+Ficaram de fora (o relatório da 2ª parte diz o porquê de cada um): o triciclo de carga do comércio ambulante (falta o contrato entre a
+decoração e o Carros), a van sem maca (a maca é cubo fixo do modelo), a empilhadeira do dominó e o vagão ao lado do abrigo (os dois da 3I:
+falta uma conta pura nas Ruínas que os dois leiam); do articulado, o canivete, a sanfona rasgada, a caixa desengatada e o tombado; os
+amassados do fora de estrada (o tipo não amassa desde a 1C).
+
 ## Medido
 
 ### Na conta (CarrosTest, 16 testes, 06/10/2026)
@@ -1638,6 +1752,64 @@ mesa giratória em cruz; os cantos do shelter 0,5 px para fora da caixa; o passa
 dos arcos das rodas, onde ficava no ar); a bicicleta infantil herda as do aro da bicicleta de hoje (o `CORTADOS`). O `CarrosTest` mede a
 altura do que não é só desenho: a tampa aberta do tanque militar é o cubo de pé (sem giro); o mastro em pé da torre de luz do reboque mora
 na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`); as hastes da perfuratriz sobem com a torre (sem perfil).
+
+### Na conta (a 2ª parte da frente 4C, 10 a 13/11/2026: Frente4C2Test, Frente4C2PecasTest, Compartilhados4C2Test, OficinaECarrinho4C2Test, ArticuladosTest, Busca4C2Test)
+Nos mundos 11 e 22 do `ComposicoesTest.mundo` (as metrópoles e 60 vilas de cada), cada corte com o mínimo do que o define (um zero é defeito)
+e o teto do raro:
+- a ambulância de caixa na rua em 176 das 701 vans da Frota (25%); o treino nos tambores em 13 de 36 carros de treino (36%); a bicicleta na
+  praça em 27 das 120 praças da vila (23%: de pé 11, apoiada 10, tombada 6); o carro no hidrante em 246 dos 5.395 hidrantes tortos (nenhum na metrópole com a queda de avião); a viatura
+  atrás em 7 dos 10 carros-fortes arrombados de rodas (6 já tinham); a moto de trânsito em 29 das 119 motos da calçada (24%); a moto de
+  resgate em 28 dos 146 quartéis (19%); a rede do caminhoneiro em 65 dos 2.047 baús da rodovia (0,28 por 10 km); o caminhão na rampa em 66
+  dos 128 aterros (52%); a picape do saque no 1 marco dos 9 distritos (a amostra pequena: o marco é raro na 3O); na cena largada do
+  atendimento de solo (11 cenas, 5 às pressas), a carreta tombada em 4 das 5 às pressas, a mesa em 5 das 11 (45%: saía em todas antes do
+  julgamento; `MESA_NA_LARGADA`) e a cadeira em 2;
+- as peças: a porta do xadrez no chão plano em 48 dos 66 camburões sem a porta (de 645); a pilha de patinetes 399 vezes (de 2 a 4: 93, 190 e
+  116) contra 2.512 patinetes, 0,72 por 10 km de rua da metrópole; o patinete do patamar de cima em 231 lugares dos 383 acessos sorteados
+  (de 1.308), todos de pé (na fileira de 1 bloco só o de pé cabe), e com os carros da rua lá em cima, os mesmos 231; a van do armário em 1
+  das 3 vans do socorro;
+- as estações dos compartilhados (1.744, 11.919 travas inteiras): a bicicleta presa em 471 (27%; 681 bicicletas: 137 retas, 39 a 11,2°, 505
+  com a frente erguida a 26,4° até a trava meio bloco acima da sarjeta), as depenadas 145 (sem o selim 106, sem a roda 26, sem os dois 13),
+  a largada em 390 (22%), os patinetes 1.702 na zona e 304 fora;
+- a oficina da mina: o fora de estrada nos cavaletes em 12 das 31 oficinas (39%), todas com os pneus gigantes encostados; o carrinho de
+  bordo enterrado em 92 dos 206 carrinhos das quedas que caem em areia (45%);
+- o articulado: 270 entre os 4.951 ônibus da Frota da metrópole (3.115 aptos, 617 sorteados), 0,49 por 10 km de rua da metrópole; o maior giro 18,5 graus;
+- o patinete encostado: 29 (27 no poste, 2 na lixeira) dos 111 que têm a coisa ao lado, de 2.512 patinetes, inclinados de 6 a 9 graus; a
+  mala rachada em 99 das 749 rígidas (13%; 63 das 163 cenas com rígida) e o estojo de violão em 39 das 445 bolsas (9%; 33 das 135 cenas);
+- a fita de pregos: 146 cenas nas 309 fitas (47%: 59 com a fita debaixo do carro, 23 com ela já atrás, 64 carros novos), 0,25 por 10 km de
+  rua; o auto de linha nas 19 marcas da 4R dos 90 metrôs (as rodas no topo do trilho, até 4,9 graus de rampa); o helicóptero em 16 dos 65
+  helipontos (25%: o rotor inteiro 12, amarrado 2, torto 2); o carro na garagem em 46 das 154 fechadas, meio abertas ou sem porta (30%) e o
+  amassado em 23 das 37 desabadas (62%); a bicicleta em 47 das 191 (25%); as carcaças em 71% dos 119 lixões (85 com 1 a 3; 15 pilhas) e a
+  carroça sem roda em 29% (na conta: no jogo o chão do lixão recusa parte);
+- a PROVA DO LIMITE (o `aRegraDeAntesSaiExataEA2aParteSoMudaOsDela`, 9.912 chunks de 1 metrópole e 12 vilas do mundo 11): 5.106 veículos
+  iguais; os novos só os da 2ª parte (as bicicletas da frota, a da praça, o carro do hidrante, a moto de resgate, o articulado, os
+  patinetes da zona, as pilhas) e as trocas só as dela (a moto de trânsito, o ônibus pelo articulado).
+
+### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _i, os mundos teste_d3_4c2_a a _i, a semente 20261003, 10 a 13/11/2026)
+A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
+JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;
+certas: a moto de trânsito, a pilha de patinetes, a ambulância de caixa na rua, o carro no hidrante, a bicicleta na praça, a moto de resgate,
+o treino nos tambores, a van do armário (o armário mal se vê de trás), a rede do caminhoneiro, a viatura atrás do carro-forte, a carreta
+tombada e a mesa com a cadeira no aeroporto. ERRADAS e consertadas: a PICAPE DO SAQUE enterrada até o teto (o marco de altura 0 é o PISO do
+sítio: o chão do carro é o de cima dele, `NaIndustria.picapeDoSaque`) e o ROLO DE CABO que lia como moldura (agora três voltas em octógono);
+a foto do caminhão na rampa preta (a câmera de lado dentro do maciço). A `_c` (00:38 a 00:46 de 11/11): a picape em cima do piso, o caminhão
+na rampa de cima e na diagonal. NÃO CONFIRMADOS no jogo: a PORTA DO XADREZ e o PATINETE DO PATAMAR não apareceram no ponto que a busca achou
+(a busca dá o candidato da peça solta; o mundo só a põe onde o chão e as células deixam, o `JuntoDosCarros` com o `ChaoDoMundo`: atrás do
+camburão havia o cavalete; no patamar, um bloco de entulho). As fotos `d4c2_*` em `run/screenshots/`; as inválidas em
+`run/screenshots/invalidas_4c/`; as legendas em `legendas_4c2.json` da pasta de build.
+Na retomada (12/11/2026): a `_d` (21:34 a 22:11): a vitrine dos itens 52 a 61 e, no mundo, o articulado reto no ponto da metrópole, a
+bicicleta da frota presa na garra (a frente erguida até o meio-fio), o patinete da zona, a largada e o carrinho meio enterrado na areia da
+queda; a PORTA DO XADREZ CONFIRMADA (no 3º candidato: deitada atrás do camburão, a grade à mostra; nos outros, o lugar ocupado); a busca do
+fora de estrada (48.000 blocos) esgotou o tempo. A `_e` (22:27 a 22:31): o fora de estrada no ponto da `_d`, mas de fora (só as paredes da
+oficina), e o patamar de BAIXO de novo sem o patinete (o lixo acumulado da 3I no pé da escada: em 6 pontos, nenhum; a conta, com os carros
+da rua lá em cima, punha 292 de 292: não era a sombra deles). O de baixo SAIU (só o de cima). A `_f` (22:32 a 22:37): o fora de estrada por
+dentro da oficina, sem os pneus de trás, nos cavaletes; o patinete no patamar de CIMA visto em dois acessos.
+Depois da junção com a 4A, a 4R e a 4S e do build final (13/11/2026): a `_g` (08:46 a 09:04: a vitrine do 62 ao 81, as refeitas do rolo
+de cabo, do caminhão na rampa mais perto e da picape do saque, e o `onde` das 12 coisas novas, todas achadas no jogo), a `_h` (09:06 a
+09:20: no mundo, o carro em cima da fita, a porta do xadrez de lado e de perto, o helicóptero no heliponto, o patinete encostado no poste,
+as carcaças, a pilha e a carroça sem roda no lixão, a mala rachada e o estojo na queda, a van do armário pela porta de trás) e a `_i`
+(09:21 a 09:27, com a visão noturna: o auto de linha no túnel, o carro dentro da garagem, a desabada de cima). Sem foto do mundo: a
+bicicleta da garagem (as garagens achadas eram fechadas e escuras; a foto é a da vitrine). As legendas no `legendas_4c2.json` (12
+pranchas, 109 fotos; as inválidas em `run/screenshots/invalidas_4c/`).
 
 ### No jogo (a frente 4C: os roteiros d3-4c a d3-4c_g, os mundos teste_d3_4c a _g, a semente 20261003, 06/11/2026)
 As fotos (`d4c_*`; os lugares, as passadas e as rodadas em [[05-ferramentas-de-teste]], "A frente 4C"): na VITRINE, a viatura com a antena,

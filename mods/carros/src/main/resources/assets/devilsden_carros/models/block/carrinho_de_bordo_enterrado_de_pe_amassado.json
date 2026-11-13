@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_carros:block/carrinho_de_bordo_enterrado_de_pe",
+  "textures": {
+    "carrinho": "devilsden_carros:block/carrinho_de_bordo_amassado",
+    "copinhos": "devilsden_carros:block/m2c_copinhos",
+    "areia": "devilsden_terra:block/areia_queimada"
+  }
+}

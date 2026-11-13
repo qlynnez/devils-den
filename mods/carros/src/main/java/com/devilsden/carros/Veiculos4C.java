@@ -379,5 +379,6 @@ public final class Veiculos4C {
 		Aeroporto4C.esquecer();
 		NaMineradora4C.esquecer();
 		Calcada4C.esquecer();
+		Veiculos4C2.esquecer();
 	}
 }

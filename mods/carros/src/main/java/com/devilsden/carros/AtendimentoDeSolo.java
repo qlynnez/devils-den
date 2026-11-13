@@ -1,6 +1,7 @@
 package com.devilsden.carros;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,9 +39,14 @@ import com.devilsden.ruinas.povoado.Povoados;
  */
 public final class AtendimentoDeSolo {
 	public static final long SAL = 0xCA77_0066L;
+	/** O sal do que a 2ª parte da 4C pôs na cena largada (a carreta, a mesa, a cadeira: extrasDa4C2). */
+	static final long SAL_DA_4C2 = 0xCA77_005AL;
 	static final double GERADOR = 0.25;
 	static final double REBOCADOR = 0.25;
 	static final double ESTEIRA = 0.35;
+	/** A 2ª parte da 4C: a mesa da equipe na cena largada e a cadeira com ela. */
+	static final double MESA_NA_LARGADA = 0.6;
+	static final double CADEIRA_COM_A_MESA = 0.8;
 	static final double CENA = 0.25;
 	static final double ENGATADO = 0.6;
 	static final double ABERTO = 0.8;
@@ -57,16 +63,23 @@ public final class AtendimentoDeSolo {
 			"jato_largo", new double[] {7.0, 12.0, 3.0, 2.6, 28.0, 20.0, 9.5});
 
 	/** O que a 2C pôs no pátio de um aeroporto: os veículos (com o Mecanismo: a esteira na lança), os miúdos (os cones, as malas) e a cena. */
-	public record Patio(List<NoAeroporto.NoPatio> veiculos, List<Miudos2C.Miudo> miudos, int posicaoDaCena) {
+	public record Patio(List<NoAeroporto.NoPatio> veiculos, List<Miudos2C.Miudo> miudos, int posicaoDaCena, Largada largada) {
 	}
 
+	/** A cena largada como a 2C a pôs (a 2ª parte da 4C lê, extrasDa4C2): o referencial do avião, às pressas, a semente do sorteio dela. */
+	record Largada(Referencia ref, boolean apressas, long semente) {
+	}
+
+	private static final Patio VAZIO = new Patio(List.of(), List.of(), -1, null);
 	private static final Map<Long, Patio> GUARDADOS = new ConcurrentHashMap<>();
+	private static final Map<Long, Patio> DA_4C2 = new ConcurrentHashMap<>();
 
 	private AtendimentoDeSolo() {
 	}
 
 	static void esquecer() {
 		GUARDADOS.clear();
+		DA_4C2.clear();
 	}
 
 	/** Os veículos da 2C dos pátios perto (o meio no retângulo alargado do ALCANCE). */
@@ -129,6 +142,11 @@ public final class AtendimentoDeSolo {
 		final List<NoAeroporto.NoPatio> veiculos = new ArrayList<>();
 		final List<Miudos2C.Miudo> miudos = new ArrayList<>();
 		int grupo = 1000;
+		/** A cena largada (o cena a anota). */
+		Largada largada;
+		/** Só na 2ª parte da 4C (extrasDa4C2): as colunas dos miúdos que já estão no pátio (nenhum veículo em cima, nenhum miúdo na mesma). */
+		final Set<Long> miudosOcupados = new HashSet<>();
+		boolean contarMiudos;
 
 		Patio2(PlantaDoAeroporto p, Avioes.Plano avioes) {
 			this.p = p;
@@ -154,7 +172,8 @@ public final class AtendimentoDeSolo {
 				return false;
 			}
 			for (Pegada.Celula cel : Pegada.celulas(c)) {
-				if (this.celulasDosAvioes.contains(Montagem.chave(cel.x(), cel.y(), cel.z()))) {
+				if (this.celulasDosAvioes.contains(Montagem.chave(cel.x(), cel.y(), cel.z()))
+						|| this.contarMiudos && this.miudosOcupados.contains(coluna(cel.x(), cel.z()))) {
 					return false;
 				}
 			}
@@ -167,7 +186,7 @@ public final class AtendimentoDeSolo {
 		void miudo(double x, double z, Miudos2C.Coisa coisa, int forma, int cor, int rumo) {
 			int bx = (int) Math.floor(x);
 			int bz = (int) Math.floor(z);
-			if (!this.p.patio(bx, bz) || !this.p.chaoLivre(bx, bz)) {
+			if (!this.p.patio(bx, bz) || !this.p.chaoLivre(bx, bz) || this.contarMiudos && this.miudosOcupados.contains(coluna(bx, bz))) {
 				return;
 			}
 			Caixa k = new Caixa(bx + 0.5, bz + 0.5, 1, 0, 0.5, 0.5);
@@ -183,7 +202,15 @@ public final class AtendimentoDeSolo {
 				}
 			}
 			this.miudos.add(new Miudos2C.Miudo(bx, y, bz, coisa, forma, cor, rumo));
+			if (this.contarMiudos) {
+				this.miudosOcupados.add(coluna(bx, bz));
+			}
 		}
+	}
+
+	/** A chave da coluna (x, z). */
+	static long coluna(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
 	static Patio calcular(PlantaDoAeroporto p) {
@@ -269,7 +296,119 @@ public final class AtendimentoDeSolo {
 				pt.por(c, Mecanismo.REPOUSO, NoAeroporto.Cena.SOLTO, -1);
 			}
 		}
-		return new Patio(List.copyOf(pt.veiculos), List.copyOf(pt.miudos), cena);
+		return new Patio(List.copyOf(pt.veiculos), List.copyOf(pt.miudos), cena, pt.largada);
+	}
+
+	// ============================================================================================== a 2ª parte da 4C na cena largada
+	/** Os veículos da 2ª parte da 4C na cena largada dos pátios perto (o meio no retângulo alargado do ALCANCE). */
+	static List<NoAeroporto.NoPatio> perto4C2(Rodovias r, int x0, int z0, int x1, int z1) {
+		List<NoAeroporto.NoPatio> saida = new ArrayList<>();
+		if (!RegraDa4C2.ativa()) {
+			return saida;
+		}
+		int a = TipoDeCarro.ALCANCE;
+		for (PlantaDoAeroporto p : r.aeroportos().perto(x0 - a, z0 - a, x1 + a, z1 + a, 0)) {
+			for (NoAeroporto.NoPatio v : extrasDa4C2(p, r).veiculos()) {
+				Carro c = v.carro();
+				if (c.x() >= x0 - a && c.x() <= x1 + a + 1 && c.z() >= z0 - a && c.z() <= z1 + a + 1) {
+					saida.add(v);
+				}
+			}
+		}
+		return saida;
+	}
+
+	/** Os miúdos da 2ª parte da 4C na cena largada dos pátios perto que caem no chunk. */
+	static List<Miudos2C.Miudo> miudosPerto4C2(Rodovias r, int x0, int z0, int x1, int z1) {
+		List<Miudos2C.Miudo> saida = new ArrayList<>();
+		if (!RegraDa4C2.ativa()) {
+			return saida;
+		}
+		int a = 40;
+		for (PlantaDoAeroporto p : r.aeroportos().perto(x0 - a, z0 - a, x1 + a, z1 + a, 0)) {
+			for (Miudos2C.Miudo m : extrasDa4C2(p, r).miudos()) {
+				if (m.x() >= x0 && m.x() <= x1 && m.z() >= z0 && m.z() <= z1) {
+					saida.add(m);
+				}
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * O que a 2ª parte da 4C (10/11/2026; a RegraDa4C2; a ficha AE 39 e a lista §3.5: "a mesa, a cadeira, a carreta e o calço") pôs na cena
+	 * largada do aeroporto, DEPOIS de todos os de antes (o pátio da 2C, os da 4C da 1ª parte, os aviões com os destroços e os miúdos deles: nenhum
+	 * deles anda nem some), num sorteio à parte (a semente que a cena anotou): a CARRETA DE CONTÊINER vazia tombada perto da porta do porão na
+	 * largada às pressas; a MESA DOBRÁVEL da equipe perto da asa esquerda (de pé; tombada de lado em 1 de 4 das às pressas) e a CADEIRA DE
+	 * PLÁSTICO virada para ela (tombada de costas em 1 de 3; branca ou verde). Só onde o pátio está livre. Fora da 2ª parte, nada. Guardado
+	 * pelo aeroporto.
+	 */
+	static Patio extrasDa4C2(PlantaDoAeroporto p, Rodovias r) {
+		if (!RegraDa4C2.ativa()) {
+			return VAZIO;
+		}
+		long chave = p.sitio().semente();
+		Patio g = DA_4C2.get(chave);
+		if (g != null) {
+			return g;
+		}
+		if (DA_4C2.size() > 256) {
+			DA_4C2.clear();
+		}
+		Patio novo = calcular4C2(p, r);
+		Patio antes = DA_4C2.putIfAbsent(chave, novo);
+		return antes != null ? antes : novo;
+	}
+
+	private static Patio calcular4C2(PlantaDoAeroporto p, Rodovias r) {
+		Patio base = doAeroporto(p);
+		Largada lg = base.largada();
+		if (lg == null) {
+			return VAZIO;
+		}
+		Avioes.Plano plano = Avioes.doAeroporto(p, r);
+		Patio2 pt = new Patio2(p, plano);
+		pt.contarMiudos = true;
+		Aeroporto4C.DoAeroporto d4 = Aeroporto4C.doAeroporto(p, r);
+		for (List<NoAeroporto.NoPatio> l : List.of(base.veiculos(), d4.veiculos())) {
+			for (NoAeroporto.NoPatio v : l) {
+				pt.caixas.add(NoAeroporto.caixa(v.carro(), v.mecanismo()));
+			}
+		}
+		for (List<Miudos2C.Miudo> l : List.of(base.miudos(), d4.miudos())) {
+			for (Miudos2C.Miudo m : l) {
+				pt.miudosOcupados.add(coluna(m.x(), m.z()));
+			}
+		}
+		for (Avioes.Miudo m : plano.miudos()) {
+			pt.miudosOcupados.add(coluna(m.x(), m.z()));
+		}
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(lg.semente() ^ SAL_DA_4C2));
+		Referencia ref = lg.ref();
+		double[] m = ref.medidas();
+		if (lg.apressas()) {
+			for (double[] d : new double[][] {{3, 3}, {4.5, 3.5}, {2, 5}, {5, 5}}) {
+				double[] w = ref.em(m[1] + d[0], m[2] + d[1]);
+				float rumo = (float) (q.nextDouble() * 360);
+				Carro c = new Carro(TipoDeCarro.CARRETA_DE_CONTEINER, w[0], w[1], pt.chao, rumo, 0, q.nextBoolean() ? 90 : -90, Postura.Apoio.CHAO,
+						0xC8A23A, -1, 2, 0, 0, -1, -1, 0, 0, 0, q.nextLong());
+				if (pt.por(c, Mecanismo.REPOUSO, NoAeroporto.Cena.SOLTO, -1)) {
+					break;
+				}
+			}
+		}
+		// ⛑ 13/11/2026 (o julgamento: a mesa saía em 11 de 11 cenas, o detalhe de todas): a mesa em MESA_NA_LARGADA das cenas, a cadeira em
+		// CADEIRA_COM_A_MESA das com a mesa
+		if (q.nextDouble() < MESA_NA_LARGADA) {
+			double[] mesa = ref.em(m[5] - 1, -(m[4] - 3));
+			int rumo = q.nextInt(4);
+			pt.miudo(mesa[0], mesa[1], Miudos2C.Coisa.MESA_DOBRAVEL, lg.apressas() && q.nextInt(4) == 0 ? 2 : 0, 0, rumo);
+			if (q.nextDouble() < CADEIRA_COM_A_MESA) {
+				double[] cadeira = ref.em(m[5] - 1, -(m[4] - 4.5));
+				pt.miudo(cadeira[0], cadeira[1], Miudos2C.Coisa.CADEIRA_DE_PLASTICO, q.nextInt(3) == 0 ? 1 : 0, q.nextInt(3) == 0 ? 1 : 0, (rumo + 2) % 4);
+			}
+		}
+		return new Patio(List.copyOf(pt.veiculos), List.copyOf(pt.miudos), base.posicaoDaCena(), null);
 	}
 
 	/**
@@ -413,5 +552,8 @@ public final class AtendimentoDeSolo {
 			int forma = saqueada ? (mala.coisa() == Miudos2C.Coisa.MALA_DE_BORDO ? 2 : 2) : mala.forma();
 			pt.miudo(w[0], w[1], mala.coisa(), forma, mala.cor(), mala.rumo());
 		}
+		// a 2ª parte da 4C (10/11/2026): a cena anota a largada (o referencial, às pressas, uma semente do fim do sorteio dela: os de antes não
+		// andam); o que ela põe vem depois de todos (extrasDa4C2)
+		pt.largada = new Largada(ref, apressas, q.nextLong());
 	}
 }

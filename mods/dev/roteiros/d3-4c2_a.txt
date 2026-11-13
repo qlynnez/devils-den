@@ -1,0 +1,142 @@
+# A 2ª PARTE DA FRENTE 4C (10/11/2026, a decoração parte 3, a onda 4, o Carros: os cortes das frentes de antes), a rodada a, num mundo NOVO
+# (teste_d3_4c2_a), a semente 20261003. Primeiro a VITRINE (o /dd veiculos4c vitrine, do item 39 em diante: a moto de resgate e a de trânsito,
+# o baú com a rede de dormir, a picape do saque, a van com o armário aberto, a ambulância de caixa, a porta do xadrez, as pilhas de patinetes, a
+# carreta tombada, o carro de treino nos tambores, a mesa e a cadeira), de perto; depois a PASSADA DO ONDE de cada coisa da Busca4C2 a partir
+# da metrópole das rodadas (-2720, -4573): o /dd veiculos4c onde só registra o ponto que o JOGO acha (a câmera não sai do lugar); as fotos do
+# mundo vão a esses pontos na rodada b (o gera_roteiro_4c2.py b lê o log desta). As buscas mais caras por último (o executor fecha em 20
+# minutos: a que não terminar fica sem ponto, e a foto dela é a da vitrine). As nuvens: o run/options.txt com renderClouds:"false".
+mundo teste_d3_4c2_a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -1100 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a vitrine (do item 39 em diante)
+comando dd veiculos4c vitrine ver 39 diagonal 3 1
+sincronizar 2000
+esperar 200
+foto d4c2_vitrine_moto_de_resgate
+comando dd veiculos4c vitrine ver 39 outro_lado 3 1
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_moto_de_resgate_outro_lado
+comando dd veiculos4c vitrine ver 40 diagonal 3 1
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_moto_de_transito
+comando dd veiculos4c vitrine ver 41 lado 7 0
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_bau_rede_de_dormir
+comando dd veiculos4c vitrine ver 41 diagonal_tras 10 3
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_bau_rede_de_dormir_inteiro
+comando dd veiculos4c vitrine ver 42 diagonal_tras 5 3
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_picape_do_saque
+comando dd veiculos4c vitrine ver 43 tras 6 1
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_van_armario_aberto
+comando dd veiculos4c vitrine ver 44 diagonal_tras 8 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_ambulancia_de_caixa
+comando dd veiculos4c vitrine ver 44 tras 7 1
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_ambulancia_de_caixa_tras
+comando dd veiculos4c vitrine ver 45 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_porta_do_xadrez
+comando dd veiculos4c vitrine ver 46 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_pilha_de_2_patinetes
+comando dd veiculos4c vitrine ver 47 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_pilha_de_3_patinetes
+comando dd veiculos4c vitrine ver 48 diagonal 3 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_pilha_de_4_patinetes
+comando dd veiculos4c vitrine ver 49 diagonal 5 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_carreta_tombada
+comando dd veiculos4c vitrine ver 50 lado 5 1
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_treino_nos_tambores
+comando dd veiculos4c vitrine ver 50 diagonal 6 2
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_treino_nos_tambores_diagonal
+comando dd veiculos4c vitrine ver 51 diagonal 6 3
+sincronizar 2000
+esperar 80
+foto d4c2_vitrine_mesa_e_cadeira
+# ------------------------------------------------------------------------------------------ a passada do onde (só registra o ponto)
+distancia 6
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 200
+comando dd veiculos4c onde carro_no_hidrante
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde ambulancia_de_caixa
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde pilha_de_patinetes
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde caminhao_na_rampa
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde moto_de_resgate
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde bicicleta_na_praca
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde rede_do_caminhoneiro
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde moto_de_transito
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde patinete_no_patamar
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde porta_do_xadrez
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde picape_do_saque
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde treino_nos_tambores
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde viatura_atras
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde armario_aberto
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde mesa_do_atendimento
+sincronizar 6000
+esperar 20
+comando dd veiculos4c onde carreta_tombada
+sincronizar 6000
+esperar 20

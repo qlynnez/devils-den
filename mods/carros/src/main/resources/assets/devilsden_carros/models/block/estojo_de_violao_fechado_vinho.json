@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_carros:block/estojo_de_violao_fechado",
+  "textures": {
+    "estojo": "devilsden_carros:block/estojo_de_violao_vinho",
+    "bolso": "devilsden_carros:block/estojo_de_violao_vinho_bolso",
+    "ziper": "devilsden_carros:block/m4c2_ziper",
+    "forro": "devilsden_carros:block/m4c2_forro_cinza",
+    "preto": "devilsden_carros:block/m2c_preto",
+    "violao": "devilsden_carros:block/m4c2_violao",
+    "violao_lado": "devilsden_carros:block/m4c2_violao_lado"
+  }
+}

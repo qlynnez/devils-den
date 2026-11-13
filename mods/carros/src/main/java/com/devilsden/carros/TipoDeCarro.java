@@ -54,8 +54,8 @@ public enum TipoDeCarro {
 	PICAPE(new Ficha(Categoria.CARRO, 74, 30)
 			.abertura(-1.5F)
 			.eixos(-24, 23).massa(1.6F)
-			.extras(new String[] {"cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada"}, new double[] {0, 0, 0})
-			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}, {18, 20, 31, 0}, {8, 39, 31, 1}, {8, 39, 25, 2}})),
+			.extras(new String[] {"cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada", "cacamba_rolo"}, new double[] {0, 0, 0, 0})
+			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}, {18, 20, 31, 0}, {8, 39, 31, 1}, {8, 39, 25, 2}, {14, 28, 19, 3}})),
 	VAN(new Ficha(Categoria.CARRO, 68, 30)
 			.abertura(1.4F)
 			.eixos(-21, 21).massa(1.8F)
@@ -75,7 +75,7 @@ public enum TipoDeCarro {
 			.extras(new String[] {"giroflex", "impulsor", "viatura_antena", "viatura_antena_partida", "viatura_antena_torta", "viatura_colete_capo", "viatura_colete_teto", "viatura_farol_frente", "viatura_farol_lado", "viatura_giroflex_pendurado", "viatura_giroflex_torto", "viatura_microfone"}, new double[] {0.85, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 2, 3, 4, 6, 10)
 			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}, {14, 15, 37, 2}, {14, 15, 29, 3}, {14, 20, 37, 4}, {-26, -18, 14, 5}, {2, 10, 24, 6}, {7, 11, 24, 9}, {-2, 2, 25, 10}})),
 	AMBULANCIA(new Ficha(Categoria.SERVICO, 88, 32).abertura(-1.7F, true).eixos(-30, 30).massa(3.2F)
-			.extras(new String[] {"ar", "giroflex"}, new double[] {0.45, 0.8}, 0, 1)
+			.extras(new String[] {"ar", "giroflex", "van_armario_aberto"}, new double[] {0.45, 0.8, 0}, 0, 1)
 			.perfil(new int[][] {{-44, -38, 16}, {-38, 44, 40}, {4, 18, 42, 0}, {-37, 43, 42, 1}})),
 	ONIBUS(new Ficha(Categoria.ONIBUS, 176, 40).abertura(1.3F).eixos(-50, 46).massa(11.0F).portasADireita().portasDobraveis().afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 6}, {6, 8}, {3, 6}, {3, 6}, {0, 0}, {1, 6}, {9, 11}})
@@ -85,7 +85,7 @@ public enum TipoDeCarro {
 	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {10, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35})
+			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol", "rede_de_dormir"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35, 0})
 			.perfil(new int[][] {{-76, -48, 46}, {-48, 76, 58}, {-70, -50, 57, 1}})),
 	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40)
 			.abertura(1.4F)
@@ -618,7 +618,7 @@ public enum TipoDeCarro {
 			.portas(0)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"alforje_d", "alforje_e", "antena", "bauleto", "cavalete", "giroflex", "para_brisa", "sirene"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0}, 6)
+			.extras(new String[] {"alforje_d", "alforje_e", "antena", "bauleto", "cavalete", "giroflex", "para_brisa", "sirene", "socorro_chama", "socorro_cruz"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 6)
 			.secao(new double[][] {{-7, 18}, {-6.2, 1.7}, {-5.5, 1.1}, {-1, 0}, {1, 0}, {5, 6}, {7, 18}, {7, 19}, {6, 21}, {-6, 21}, {-7, 19}})
 			.perfil(new int[][] {{-17, 17, 21}, {15, 16, 27, 2}, {-8, -5, 24, 6}})),
 	PATINETE(new Ficha(Categoria.MAQUINA, 20, 9)
@@ -638,7 +638,7 @@ public enum TipoDeCarro {
 			.semRodas(10)
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9", "pneu_calco"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
+			.extras(new String[] {"carga", "frota_d0", "frota_d1", "frota_d2", "frota_d3", "frota_d4", "frota_d5", "frota_d6", "frota_d7", "frota_d8", "frota_d9", "frota_u0", "frota_u1", "frota_u2", "frota_u3", "frota_u4", "frota_u5", "frota_u6", "frota_u7", "frota_u8", "frota_u9", "pneu_calco", "tras_nos_cavaletes"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0})
 			.perfil(new int[][] {{-70, -38, 62}, {-38, 66, 58}, {66, 70, 36}})),
 	// --- A DECORAÇÃO PARTE 3, A ONDA 2, A FRENTE 2C (30/10/2026), MAQUINA (fora da rua: a Mistura nunca os sorteia), no fim do enum, depois
 	// do CAMINHAO_FORA_DE_ESTRADA: nenhum ordinal de antes anda. A AMBULÂNCIA DE CAIXA (a UTI móvel de módulo quadrado), o GERADOR DE SOLO,
@@ -868,6 +868,65 @@ public enum TipoDeCarro {
 			.extras(new String[] {"cestinha", "rodinha_d", "rodinha_e"}, new double[] {0, 0, 0})
 			.secao(new double[][] {{-5.5, 10.5}, {-5, 1.5}, {-4, 0}, {4, 0}, {5, 1.5}, {5.5, 10.5}, {5.5, 14}, {-5.5, 14}})
 			.perfil(new int[][] {{-10, -7, 7}, {-7, -6, 8}, {-6, -5, 10}, {-5, -4, 13}, {-4, -2, 14}, {-2, -1, 3}, {-1, 0, 5}, {0, 1, 11}, {1, 3, 14}, {3, 5, 12}, {5, 7, 10}, {7, 9, 8}, {9, 10, 7}})),
+	// --- A 2ª PARTE DA FRENTE 4C (a decoração parte 3, a onda 4, 10/11/2026; a RegraDa4C2; Pecas4C2): a PORTA ARRANCADA DO XADREZ do camburão
+	// (a peça solta atrás dele) e a PILHA DE PATINETES (2 a 4 de aluguel deitados, um corpo só; o 3º e o 4º nos acessórios). PECA: fora da
+	// Mistura; no fim do enum, nenhum ordinal de antes anda. Os modelos em lab/veiculos/peca_porta_do_xadrez.py e peca_pilha_de_patinetes.py ---
+	PECA_PORTA_DO_XADREZ(new Ficha(Categoria.PECA, 8, 28)
+			.abertura(0.0F)
+			.eixos(-2, 2).massa(0.15F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-4, 4, 2}})),
+	PECA_PILHA_DE_PATINETES(new Ficha(Categoria.PECA, 24, 21)
+			.abertura(0.0F)
+			.eixos(-8, 8).massa(0.04F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"patinete_3", "patinete_4"}, new double[] {0, 0}, 1)
+			.perfil(new int[][] {{-12, 12, 8}, {-7, 13, 12, 0}, {-10, 10, 16, 1}})),
+	// --- A 2ª PARTE DA FRENTE 4C, o ÔNIBUS ARTICULADO (12/11/2026; a lista, RU 19; Articulados): DOIS TIPOS LIGADOS como os vagões, a CAIXA DA
+	// FRENTE (com o motorista) e a CAIXA DE TRÁS (com a SANFONA no grupo "casa" da base 9, girada de -giro/2 em volta do pivô), cada uma com a
+	// colisão dela no rumo dela. MAQUINA: fora da Mistura e do ALCANCE_DA_RUA (as duas cabem no da rua); no fim do enum, nenhum ordinal de antes
+	// anda. Os modelos em lab/veiculos/onibus_articulado.py, onibus_articulado_tras.py e _articulado.py (as medidas e a junta) ---
+	ONIBUS_ARTICULADO(new Ficha(Categoria.MAQUINA, 150, 40)
+			.abertura(0.0F)
+			.eixos(-37, 55).massa(9.0F)
+			.portas(3)
+			.portasADireita()
+			.portasDobraveis()
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"ar", "espelho_d", "espelho_e"}, new double[] {0, 0, 0}, 0)
+			.perfil(new int[][] {{-75, -74, 10}, {-74, 75, 46}, {-30, 14, 50, 0}})),
+	ONIBUS_ARTICULADO_TRAS(new Ficha(Categoria.MAQUINA, 143, 40)
+			.abertura(1.3F)
+			.eixos(-69, 13).massa(7.0F)
+			.portasADireita()
+			.portasDobraveis()
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"ar"}, new double[] {0}, 0)
+			.perfil(new int[][] {{-78, -65, 45}, {-65, 64, 46}, {64, 65, 45}, {-40, 4, 50, 0}})),
+	// --- A 2ª PARTE DA FRENTE 4C, a seção H (13/11/2026; a lista, a via_do_metro, RU 27; AutoDeLinhaDoMetro): o AUTO DE LINHA DO METRÔ, o veículo de
+	// manutenção parado no túnel onde a 4R o marca (a cabine amarela pequena, a plataforma de carga, os dois rodeiros na bitola: o rodeiro é o
+	// pivô, Trens.eixosDoTruque). MAQUINA de trilho (o chão do modelo é o topo do trilho); no fim do enum, nenhum ordinal de antes anda. O modelo em
+	// lab/veiculos/auto_de_linha_do_metro.py; os acessórios na chance 0 (quem liga é o lugar); os cones na via só de desenho (o "semPerfil") ---
+	AUTO_DE_LINHA_DO_METRO(new Ficha(Categoria.MAQUINA, 96, 34)
+			.abertura(0.0F)
+			.eixos(-30, 30).massa(6.0F)
+			.portas(3)
+			.trilho(96, 30, 5)
+			.semRodas(5)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.extras(new String[] {"caixas", "carga_bobina", "carga_dormentes", "carga_trilhos", "cone_frente", "cone_frente_caido", "cone_tras", "giroflex",
+				"guindaste"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 7)
+			.perfil(new int[][] {{-48, -47, 11}, {-47, -19, 38}, {-19, 45, 16}, {45, 46, 15}, {46, 48, 11}, {37, 44, 19, 0}, {4, 20, 29, 1}, {-4, 36, 20, 2},
+				{-5, 37, 17, 3}, {-36, -30, 42, 7}, {-18, 32, 33, 8}})),
 	;
 
 	/**
@@ -1168,10 +1227,18 @@ public enum TipoDeCarro {
 			"travas_escora", "travas_rotor", "tropa_bancos", "sapa_ferramentas", "transmissao_antena", "tropa_carga_caida", "tropa_lona_enrolada",
 			"tropa_mochilas", "tropa_escotilha", "tropa_interior");
 
+	/**
+	 * Os acessórios da 2ª parte da 4C (10/11/2026; a chance 0, quem liga é o lugar: Veiculos4C2): a chama da moto de resgate; e o armário de dentro
+	 * aberto da van do socorro do hospital (Pecas4C2: o bit 2 da AMBULANCIA, depois do "ar" e do "giroflex"); desde 12/11/2026, os cavaletes do fora
+	 * de estrada na oficina da mina (OficinaDaMina4C2: o bit 22, depois do "pneu_calco").
+	 */
+	public static final java.util.Set<String> ACESSORIOS_DA_4C2 = java.util.Set.of("socorro_chama", "cacamba_rolo", "rede_de_dormir",
+			"van_armario_aberto", "tras_nos_cavaletes");
+
 	/** O i-ésimo acessório fica fora do sorteio da pintura (o da atualização de variação e o das frentes 2C, 3C e 4C: a chance 0, o lugar liga)? */
 	public boolean semSorteio(int i) {
 		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]) || ACESSORIOS_DA_2C.contains(this.extras[i]) || ACESSORIOS_DA_3C.contains(this.extras[i])
-				|| ACESSORIOS_DA_4C.contains(this.extras[i]);
+				|| ACESSORIOS_DA_4C.contains(this.extras[i]) || ACESSORIOS_DA_4C2.contains(this.extras[i]);
 	}
 
 	// ------------------------------------------------------------------------------------- as portas

@@ -1,0 +1,210 @@
+# a 2ª parte da frente 4C, a rodada final _h (13/11/2026): as fotos do mundo das coisas novas nos pontos que a passada do onde da _g achou
+# no jogo, a porta do xadrez de lado e de perto no ponto confirmado da _d e a van do armário de novo pela porta de trás
+mundo teste_d3_4c2_h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -2995 -4907 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carro_na_fita 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carro_na_fita 0 diagonal 5 2
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_fita
+comando dd veiculos4c perto carro_na_fita 0 lado 4 1
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_fita_lado
+comando dd ir -2445 -4840 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carro_na_garagem 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carro_na_garagem 0 frente 4 1
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_garagem
+comando dd veiculos4c perto carro_na_garagem 0 tras 4 1
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_garagem_tras
+comando dd ir -2805 -4971 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carro_na_desabada 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carro_na_desabada 0 diagonal 5 4
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_desabada
+comando dd veiculos4c perto carro_na_desabada 0 cima 0 6
+sincronizar 3000
+esperar 150
+foto d4c2h_carro_na_desabada_cima
+comando dd ir -2921 -4370 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto bicicleta_na_garagem 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_na_garagem 0 lado 2 1
+sincronizar 3000
+esperar 150
+foto d4c2h_bicicleta_na_garagem
+comando dd veiculos4c perto bicicleta_na_garagem 0 cima 0 3
+sincronizar 3000
+esperar 150
+foto d4c2h_bicicleta_na_garagem_cima
+comando dd ir -5233 -11379 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto porta_do_xadrez 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto porta_do_xadrez 0 lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2h_porta_do_xadrez_lado
+comando dd veiculos4c perto porta_do_xadrez 0 outro_lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2h_porta_do_xadrez_outro_lado
+comando dd veiculos4c perto porta_do_xadrez 0 diagonal 4 2
+sincronizar 3000
+esperar 150
+foto d4c2h_porta_do_xadrez_diagonal
+comando dd ir -5360 -2391 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto armario_aberto 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto armario_aberto 0 tras 3 0
+sincronizar 3000
+esperar 150
+foto d4c2h_armario_aberto_porta
+comando dd veiculos4c perto armario_aberto 0 diagonal_tras 3 1
+sincronizar 3000
+esperar 150
+foto d4c2h_armario_aberto_diagonal
+comando dd ir -6538 -7504 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto helicoptero_no_heliponto 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto helicoptero_no_heliponto 0 diagonal 12 6
+sincronizar 3000
+esperar 150
+foto d4c2h_helicoptero_no_heliponto
+comando dd veiculos4c perto helicoptero_no_heliponto 0 lado 10 3
+sincronizar 3000
+esperar 150
+foto d4c2h_helicoptero_no_heliponto_lado
+comando dd ir -7768 -13974 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto lixao_da_vila 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto lixao_da_vila 0 diagonal 8 5
+sincronizar 3000
+esperar 150
+foto d4c2h_lixao_da_vila
+comando dd veiculos4c perto lixao_da_vila 0 lado 6 2
+sincronizar 3000
+esperar 150
+foto d4c2h_lixao_da_vila_lado
+comando dd ir -7784 -13961 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carroca_sem_roda 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carroca_sem_roda 0 diagonal 4 2
+sincronizar 3000
+esperar 150
+foto d4c2h_carroca_sem_roda
+comando dd veiculos4c perto carroca_sem_roda 0 lado 4 1
+sincronizar 3000
+esperar 150
+foto d4c2h_carroca_sem_roda_lado
+comando dd ir -12931 -4681 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto mala_rachada 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto mala_rachada 0 diagonal 3 2
+sincronizar 3000
+esperar 150
+foto d4c2h_mala_rachada
+comando dd veiculos4c perto mala_rachada 0 cima 0 4
+sincronizar 3000
+esperar 150
+foto d4c2h_mala_rachada_cima
+comando dd ir -15829 -6972 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto patinete_encostado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_encostado 0 diagonal 3 1
+sincronizar 3000
+esperar 150
+foto d4c2h_patinete_encostado
+comando dd veiculos4c perto patinete_encostado 0 lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2h_patinete_encostado_lado
+comando dd ir 4194 -21128 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c perto auto_de_linha_no_metro 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto auto_de_linha_no_metro 0 lado 5 1
+sincronizar 3000
+esperar 150
+foto d4c2h_auto_de_linha_no_metro
+comando dd veiculos4c perto auto_de_linha_no_metro 0 diagonal 6 2
+sincronizar 3000
+esperar 150
+foto d4c2h_auto_de_linha_no_metro_diagonal
+comando dd ir 9589 -21502 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto carcacas_empilhadas 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carcacas_empilhadas 0 diagonal 7 4
+sincronizar 3000
+esperar 150
+foto d4c2h_carcacas_empilhadas
+comando dd veiculos4c perto carcacas_empilhadas 0 lado 6 2
+sincronizar 3000
+esperar 150
+foto d4c2h_carcacas_empilhadas_lado
+comando dd ir -26196 18871 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto estojo_de_violao 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto estojo_de_violao 0 diagonal 3 2
+sincronizar 3000
+esperar 150
+foto d4c2h_estojo_de_violao
+comando dd veiculos4c perto estojo_de_violao 0 cima 0 4
+sincronizar 3000
+esperar 150
+foto d4c2h_estojo_de_violao_cima

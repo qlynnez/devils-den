@@ -62,6 +62,18 @@ public final class NoBloqueio {
 		return GUARDADOS.computeIfAbsent(chave, k -> sortear(b, rodovias.greide(), rodovias.desgaste(), Frota.cidade(rodovias, b.t())));
 	}
 
+	/**
+	 * A SEMENTE do Carro que o veículo v do plano vira (a mesma conta do sortear: o tipo da fila e o Frota.sorteio), sem pô-lo no lugar. A 2ª
+	 * parte da 4C (CarroNaFita, 13/11/2026) acha por ela o carro da fila de cada bloqueio; nenhum sorteio de antes muda (o dado é refeito à parte).
+	 */
+	static long sementeDe(Veiculo v) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(v.semente() ^ 0xCA77_0020L));
+		if (v.papel() == Papel.FILA) {
+			r.nextInt(DA_FILA.length);
+		}
+		return Frota.sorteio(r, 0, false).semente();
+	}
+
 	/** Os carros do bloqueio (a conta pura: o teste chama esta). */
 	static List<Carro> sortear(Bloqueio b, Greide greide, Desgaste desgaste, Frota.Cidade cidade) {
 		List<Carro> carros = new ArrayList<>();

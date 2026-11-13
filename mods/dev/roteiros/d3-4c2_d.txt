@@ -1,0 +1,207 @@
+# a 2ª parte da frente 4C, a rodada _d (12/11/2026): a vitrine e o mundo dos cortes da retomada (a bicicleta da frota na doca, os
+# patinetes da zona, a largada; o fora de estrada na oficina e o carrinho de bordo meio enterrado; o ônibus articulado) e as conferências
+# da porta do xadrez e do patinete do patamar em outros candidatos (a _b e a _c não os acharam no ponto da busca)
+mundo teste_d3_4c2_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir -1100 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 52 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_bicicleta_na_doca
+comando dd veiculos4c vitrine ver 53 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_bicicleta_depenada_sem_selim
+comando dd veiculos4c vitrine ver 54 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_bicicleta_depenada_sem_roda
+comando dd veiculos4c vitrine ver 55 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_bicicleta_depenada_sem_os_dois
+comando dd veiculos4c vitrine ver 56 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_patinete_da_zona_de_pe
+comando dd veiculos4c vitrine ver 57 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_patinete_da_zona_deitado
+comando dd veiculos4c vitrine ver 58 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_bicicleta_largada
+comando dd veiculos4c vitrine ver 59 diagonal 8 3
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_articulado_frente
+comando dd veiculos4c vitrine ver 60 diagonal 8 3
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_articulado_tras
+comando dd veiculos4c vitrine ver 60 frente 5 2
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_articulado_sanfona
+comando dd veiculos4c vitrine ver 61 lado 16 4
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_fora_de_estrada_cavaletes
+comando dd veiculos4c vitrine ver 61 diagonal_tras 14 5
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_fora_de_estrada_cavaletes_tras
+comando dd veiculos4c vitrine ver 61 frente 7 3
+sincronizar 2000
+esperar 120
+foto d4c2d_vitrine_carrinhos_enterrados
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir onibus_articulado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto onibus_articulado 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto d4c2d_onibus_articulado
+comando dd veiculos4c perto onibus_articulado 0 lado 12 3
+sincronizar 3000
+esperar 150
+foto d4c2d_onibus_articulado_lado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir bicicleta_na_doca 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_na_doca 0 diagonal 4 2
+sincronizar 3000
+esperar 150
+foto d4c2d_bicicleta_na_doca
+comando dd veiculos4c perto bicicleta_na_doca 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto d4c2d_bicicleta_na_doca_lado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir patinete_na_zona 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_na_zona 0 diagonal 5 3
+sincronizar 3000
+esperar 150
+foto d4c2d_patinete_na_zona
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir bicicleta_largada 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto bicicleta_largada 0 diagonal 4 2
+sincronizar 3000
+esperar 150
+foto d4c2d_bicicleta_largada
+comando dd ir -2718 -4783 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir porta_do_xadrez 1 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto porta_do_xadrez 1 cima 0 9
+sincronizar 3000
+esperar 150
+foto d4c2d_porta_do_xadrez_1
+comando dd ir -2718 -4783 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir porta_do_xadrez 2 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto porta_do_xadrez 2 cima 0 9
+sincronizar 3000
+esperar 150
+foto d4c2d_porta_do_xadrez_2
+comando dd ir -2718 -4783 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir porta_do_xadrez 3 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto porta_do_xadrez 3 cima 0 9
+sincronizar 3000
+esperar 150
+foto d4c2d_porta_do_xadrez_3
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c ir patinete_no_patamar 1 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_no_patamar 1 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2d_patinete_no_patamar_1
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c ir patinete_no_patamar 2 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_no_patamar 2 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2d_patinete_no_patamar_2
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c ir patinete_no_patamar 3 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_no_patamar 3 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2d_patinete_no_patamar_3
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir carrinho_enterrado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto carrinho_enterrado 0 diagonal 5 3
+sincronizar 3000
+esperar 150
+foto d4c2d_carrinho_enterrado
+comando dd veiculos4c perto carrinho_enterrado 0 lado 4 2
+sincronizar 3000
+esperar 150
+foto d4c2d_carrinho_enterrado_lado
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir fora_de_estrada_na_oficina 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 diagonal_tras 16 6
+sincronizar 3000
+esperar 150
+foto d4c2d_fora_de_estrada_na_oficina
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 lado 14 4
+sincronizar 3000
+esperar 150
+foto d4c2d_fora_de_estrada_na_oficina_lado

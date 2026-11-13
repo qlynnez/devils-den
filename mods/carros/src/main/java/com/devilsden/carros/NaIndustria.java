@@ -38,8 +38,45 @@ public final class NaIndustria implements Estrada.DepoisDasRuinas {
 					saida.add(c);
 				}
 			}
+			// a 2ª parte da 4C (10/11/2026; a RegraDa4C2; o corte da 3C): a PICAPE DO SAQUE do cobre no marco que a 3O publica (o rombo da cerca)
+			if (RegraDa4C2.ativa()) {
+				for (PlantaDaIndustria.Marco m : p.marcos()) {
+					if (!m.nome().equals("picape_do_saque") || m.x() < x0 - folga || m.x() > x1 + folga || m.z() < z0 - folga || m.z() > z1 + folga) {
+						continue;
+					}
+					Carro c = picapeDoSaque(m);
+					if (c != null) {
+						saida.add(c);
+					}
+				}
+			}
 		}
 		return saida;
+	}
+
+	/** O sal da picape do saque (a 2ª parte da 4C). */
+	static final long SAL_DO_SAQUE = 0xCA77_008EL;
+
+	/**
+	 * A PICAPE DO SAQUE (a 2ª parte da 4C, 10/11/2026; a lista §3.7 da 3O: "a picape dos ladrões com o cabo enrolado na caçamba"): a picape da
+	 * rua no marco (o meio, em cima do piso do sítio, o rumo para a rua do lote), na cor de um carro qualquer, com o ROLO DE CABO na caçamba e, em 40%,
+	 * a porta do motorista aberta (a fuga). O meio desliza até achar a coluna livre (NoAeroporto.DESLIZES); null se não acha.
+	 */
+	static Carro picapeDoSaque(PlantaDaIndustria.Marco m) {
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(SAL_DO_SAQUE ^ Double.doubleToLongBits(m.x()) * 31 ^ Double.doubleToLongBits(m.z())));
+		Frota.Sorteio so = Frota.sorteio(q, 0, false);
+		TipoDeCarro t = TipoDeCarro.PICAPE;
+		int aberta = q.nextDouble() < 0.4 ? 0 : -1;
+		for (double[] d : NoAeroporto.DESLIZES) {
+			// ⛑ 10/11/2026 (a 1ª foto no jogo: a picape enterrada até o teto): o y do marco de altura 0 é o do PISO do sítio (a obra da 3O conta a
+			// altura 1 como o primeiro bloco de ar); o chão do carro é o de cima dele
+			Carro c = new Carro(t, m.x() + d[0], m.z() + d[1], m.y() + 1, m.rumo(), 0, 0, Postura.Apoio.CHAO, so.cor(), so.cor2(), so.ferrugem(), so.vidro(), 0,
+					aberta, -1, 0, t.bit("cacamba_rolo"), 0, so.semente());
+			if (Pegada.temMeio(c)) {
+				return c;
+			}
+		}
+		return null;
 	}
 
 	/** O veículo pedido, montado (null se o tipo não existe ou não achou a coluna do meio). */

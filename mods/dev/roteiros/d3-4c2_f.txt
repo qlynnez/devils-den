@@ -1,0 +1,62 @@
+# a 2ª parte da frente 4C, a rodada _f (12/11/2026): o patinete no patamar de CIMA (o de baixo saiu) e o fora de estrada por dentro da
+# oficina (as vistas de fora da _e só mostravam as paredes do galpão)
+mundo teste_d3_4c2_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir 14434 28236 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 tras 6 2
+sincronizar 3000
+esperar 150
+foto d4c2f_fora_de_estrada_cavaletes_tras
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto d4c2f_fora_de_estrada_cavaletes_lado
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 outro_lado 5 2
+sincronizar 3000
+esperar 150
+foto d4c2f_fora_de_estrada_cavaletes_outro_lado
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 diagonal_tras 6 3
+sincronizar 3000
+esperar 150
+foto d4c2f_fora_de_estrada_cavaletes_diagonal
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c ir patinete_no_patamar 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_no_patamar 0 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_0
+comando dd veiculos4c perto patinete_no_patamar 0 lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_0_lado
+comando dd veiculos4c perto patinete_no_patamar 1 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_1
+comando dd veiculos4c perto patinete_no_patamar 1 lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_1_lado
+comando dd veiculos4c perto patinete_no_patamar 2 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_2
+comando dd veiculos4c perto patinete_no_patamar 2 lado 3 1
+sincronizar 3000
+esperar 150
+foto d4c2f_patinete_no_patamar_2_lado

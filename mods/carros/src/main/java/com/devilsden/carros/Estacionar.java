@@ -201,6 +201,24 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			if (RegraDa4C.ativa()) {
 				Veiculos4C.noChunk(rodovias, x0, z0, carros, poses, miudos3C);
 			}
+			// a 2ª parte da 4C (10/11/2026; a RegraDa4C2): os cortes das frentes de antes (a ambulância de caixa na rua, os tambores do carro de
+			// treino, a bicicleta infantil na praça, o carro no hidrante torto: Veiculos4C2); passam pelos filtros, como os outros
+			if (RegraDa4C2.ativa()) {
+				Veiculos4C2.noChunk(rodovias, x0, z0, carros, poses, miudos3C);
+				// o fora de estrada na oficina da mina (12/11/2026; OficinaDaMina4C2): sem os pneus de trás, nos cavaletes (a troca no lugar)
+				OficinaDaMina4C2.noChunk(rodovias, x0, z0, carros, poses);
+				// as peças da 2ª parte (Pecas4C2): a van do socorro com o armário aberto (no lugar) e a pilha de patinetes na calçada
+				Pecas4C2.noChunk(rodovias, x0, z0, carros);
+				// as estações dos compartilhados (12/11/2026; Compartilhados4C2): a bicicleta da frota na garra da doca, os patinetes da zona, a largada
+				Compartilhados4C2.noChunk(rodovias, x0, z0, carros, poses);
+				// o ônibus articulado (12/11/2026; Articulados): as duas caixas no lugar do ônibus da rua da metrópole, a sanfona na pose da de trás
+				Articulados.noChunk(rodovias, x0, z0, carros, poses);
+				// a seção I (13/11/2026; os contratos da 4R): o helicóptero de resgate no heliponto do hospital e o carro e a bicicleta na garagem da casa
+				Helipontos4C2.noChunk(rodovias, x0, z0, carros);
+				Garagens4C2.noChunk(rodovias, x0, z0, carros);
+				// a seção H (13/11/2026; o contrato Rua4R.fitasDePregos): o carro da fila parado em cima da fita de pregos, as rodas no aro (CarroNaFita)
+				CarroNaFita.noChunk(rodovias, x0, z0, carros);
+			}
 		}
 		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
 		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
@@ -216,6 +234,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		if (!daColeta.isEmpty()) {
 			carros.removeIf(c -> encostaNaColeta(c, daColeta));
 			paleteiras.removeIf(p -> encostaNaColeta(p.carro(), daColeta));
+		}
+		// a 2ª parte da 4C, a seção E (13/11/2026; PatinetesEncostados): o patinete da calçada encostado no poste ou na lixeira, no lugar dele;
+		// depois dos dois filtros: a pegada do encostado na lixeira tem a coluna dela (o guidão no cesto), e a conta dele confere os outros pontos
+		if (RegraDa4C2.ativa()) {
+			PatinetesEncostados.noChunk(rodovias, x0, z0, carros);
 		}
 		List<Carro> comVariacao = new ArrayList<>();
 		for (Carro c : carros) {
@@ -287,6 +310,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<Paleteiras.Paleteira> paleteiras = deAntes.paleteiras();
 		// os trens e as máquinas (M4A1b): depois dos carros, com o bloco do meio fora do trilho e do cais (Composicoes)
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// a 2ª parte da 4C, a seção H (13/11/2026; AutoDeLinhaDoMetro): o auto de linha parado no túnel do metrô onde a 4R o marca, posto como os trens
+		if (RegraDa4C2.ativa()) {
+			daFerrovia = new ArrayList<>(daFerrovia);
+			daFerrovia.addAll(AutoDeLinhaDoMetro.doChunk(rodovias, x0, z0));
+		}
 		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// a frente 3C (31/10/2026): o vagão por dentro (os acessórios novos, num sorteio à parte de cada vagão)
@@ -310,11 +338,21 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		if (RegraDa4C.ativa()) {
 			doAeroporto = new ArrayList<>(Aeroporto4C.noPatio(rodovias, doAeroporto, x0, z0));
 		}
+		// a 2ª parte da 4C (10/11/2026): a carreta tombada da cena largada, depois de todos (AtendimentoDeSolo.extrasDa4C2)
+		if (RegraDa4C2.ativa()) {
+			doAeroporto.addAll(AtendimentoDeSolo.perto4C2(rodovias, x0, z0, x0 + 15, z0 + 15));
+		}
 		List<Carro> dosHangares = Destrocos2C.hangaresPerto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		List<Miudos2C.Miudo> miudos2C = miudos2C(rodovias, x0, z0);
 		// a frente 4C: os calços na roda do nariz e as caixas de isopor do pátio
 		if (RegraDa4C.ativa()) {
 			miudos2C.addAll(Aeroporto4C.miudosPerto(rodovias, x0, z0));
+		}
+		// a 2ª parte da 4C: a mesa e a cadeira da cena largada
+		if (RegraDa4C2.ativa()) {
+			miudos2C.addAll(AtendimentoDeSolo.miudosPerto4C2(rodovias, x0, z0, x0 + 15, z0 + 15));
+			// a seção H (13/11/2026): os cones em volta do auto de linha do metrô, na passarela do túnel (AutoDeLinhaDoMetro)
+			miudos2C.addAll(AutoDeLinhaDoMetro.conesDoChunk(rodovias, x0, z0));
 		}
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
@@ -324,6 +362,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// a frente 3C (31/10/2026): a porta arrancada do carro-forte da rodovia, deitada atrás dele (o mundo escolhe o lugar que serve)
 		if (RegraDa3C.ativa()) {
 			pecasSoltas.addAll(Veiculos3C.pecasSoltas(rodovias, x0, z0));
+		}
+		// a 2ª parte da 4C (10/11/2026; Pecas4C2): a porta arrancada do xadrez atrás do camburão e os patinetes nos patamares do metrô
+		if (RegraDa4C2.ativa()) {
+			pecasSoltas.addAll(Pecas4C2.pecasSoltas(rodovias, x0, z0, carros));
 		}
 		// o que caiu dos virados com a bicicleta em cima ou a moto na caçamba (a atualização de variação, 17/10/2026): a bicicleta e a moto
 		// deitadas do lado, postas como as peças
@@ -343,9 +385,13 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			// num chunk só nunca a põe duas vezes (o noChunk para no primeiro lugar de outro chunk)
 			pecasSoltas.removeIf(p -> p.lugares().stream().anyMatch(metropole::engole));
 		}
+		// a 2ª parte da 4C, a seção J (13/11/2026; LixaoDaVila4C2): as carcaças e a carroça sem roda do lixão da vila cujo chunk dono é este (o lixão
+		// fica longe das ruas: o chunk dele quase nunca tem outro veículo, e o "nada a pôr" o pularia)
+		List<LixaoDaVila4C2.Plano> doLixao = RegraDa4C2.ativa() ? LixaoDaVila4C2.doChunk(rodovias, x0, z0) : List.of();
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
 				&& dosHangares.isEmpty() && miudos2C.isEmpty()
-				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty() && carga.isEmpty()) {
+				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty() && carga.isEmpty()
+				&& doLixao.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -414,12 +460,19 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		for (Carro p : JuntoDosCarros.noChunk(pecasSoltas, carros, x0, z0, new ChaoDoMundo(level, x0, z0))) {
 			fez |= colocar(level, p, Mecanismo.REPOUSO, x0, z0, pos);
 		}
+		// a 2ª parte da 4C, a seção J (13/11/2026; LixaoDaVila4C2): as carcaças, a de cima da pilha e a carroça sem roda do lixão no chão do mundo
+		// (o primeiro lugar que serve; a de cima antes da de baixo) e as peças soltas delas, depois das de antes
+		for (LixaoDaVila4C2.Posto p : LixaoDaVila4C2.noChunk(doLixao, carros, x0, z0, new ChaoDoMundo(level, x0, z0))) {
+			fez |= colocar(level, p.carro(), p.mecanismo(), x0, z0, pos);
+		}
 		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
 		fez |= queimar(level, avioes.queimar(), pos);
 		fez |= miudos(level, avioes.miudos(), pos);
 		fez |= carga(level, carga, pos);
 		fez |= porMiudos2C(level, miudos2C, pos);
 		fez |= porPneus(level, deAntes.pneus(), pos);
+		// a 2ª parte da 4C (12/11/2026): os pneus gigantes de pé encostados na parede da oficina da mina (OficinaDaMina4C2)
+		fez |= OficinaDaMina4C2.porPneus(level, rodovias, x0, z0, pos);
 		fez |= porMiudos2C(level, deAntes.miudos3C(), pos);
 		fez |= quedas.montes(level, pos);
 		fez |= metropole.montes(level, pos);
@@ -462,6 +515,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			BlocoMiudo b = m.chapa() ? BlocosCarros.CHAPA_RETORCIDA : BlocosCarros.MALA;
 			// a frente 2C (30/10/2026): metade das malas vira uma das novas e uma parte das chapas vira o carrinho de bordo, na mesma célula
 			Miudos2C.Miudo novo = Destrocos2C.trocar(m);
+			// a 2ª parte da 4C (12/11/2026): o carrinho de bordo em chão de areia, às vezes meio enterrado (CarrinhoEnterrado)
+			novo = CarrinhoEnterrado.naAreia(novo, baixo);
+			// a 2ª parte da 4C, a seção F (13/11/2026): a rígida nova às vezes rachada, a bolsa às vezes um estojo de violão (MalasDa4C2)
+			novo = MalasDa4C2.trocar(novo);
 			level.setBlock(pos.set(m.x(), m.y(), m.z()), novo != null ? Miudos2C.estado(novo) : b.estado(m.forma(), m.cor(), m.rumo()), 2);
 			fez = true;
 		}
@@ -484,7 +541,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
 				continue;
 			}
-			Miudos2C.Miudo nova = Destrocos2C.trocar(p);
+			// a 2ª parte da 4C, a seção F (13/11/2026): a nova da 2C, às vezes rachada ou um estojo de violão (MalasDa4C2)
+			Miudos2C.Miudo nova = MalasDa4C2.trocar(Destrocos2C.trocar(p));
 			BlockState estado = nova != null ? Miudos2C.estado(nova) : switch (p.bloco()) {
 				case MALA -> BlocosCarros.MALA.estado(p.forma(), p.cor(), p.rumo());
 				case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
@@ -553,7 +611,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
 					continue;
 				}
-				level.setBlock(pos.set(m.x(), y, m.z()), Miudos2C.estado(m), 2);
+				// a 2ª parte da 4C, a seção F (13/11/2026): as malas do atendimento de solo e dos pertences do bloqueio, às vezes rachadas ou um
+				// estojo de violão (MalasDa4C2: os outros miúdos não trocam)
+				level.setBlock(pos.set(m.x(), y, m.z()), Miudos2C.estado(MalasDa4C2.trocar(m)), 2);
 				fez = true;
 				break;
 			}

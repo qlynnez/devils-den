@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cor=0,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_preta"
+    },
+    "cor=0,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_prata"
+    },
+    "cor=1,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_prata",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_prata",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_prata",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_embrulhada"
+    },
+    "cor=2,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_embrulhada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_embrulhada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_embrulhada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_rosa"
+    },
+    "cor=3,facing=east,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_rosa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_rosa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=0": {
+      "model": "devilsden_carros:block/mala_grande_rachada_de_pe_rosa",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_preta"
+    },
+    "cor=0,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_prata"
+    },
+    "cor=1,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_prata",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_prata",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_prata",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_embrulhada"
+    },
+    "cor=2,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_embrulhada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_embrulhada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_embrulhada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_rosa"
+    },
+    "cor=3,facing=east,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_rosa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_rosa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=1": {
+      "model": "devilsden_carros:block/mala_grande_rachada_deitada_rosa",
+      "y": 270
+    },
+    "cor=0,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_preta"
+    },
+    "cor=0,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_preta",
+      "y": 90
+    },
+    "cor=0,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_preta",
+      "y": 180
+    },
+    "cor=0,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_preta",
+      "y": 270
+    },
+    "cor=1,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_prata"
+    },
+    "cor=1,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_prata",
+      "y": 90
+    },
+    "cor=1,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_prata",
+      "y": 180
+    },
+    "cor=1,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_prata",
+      "y": 270
+    },
+    "cor=2,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_embrulhada"
+    },
+    "cor=2,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_embrulhada",
+      "y": 90
+    },
+    "cor=2,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_embrulhada",
+      "y": 180
+    },
+    "cor=2,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_embrulhada",
+      "y": 270
+    },
+    "cor=3,facing=north,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_rosa"
+    },
+    "cor=3,facing=east,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_rosa",
+      "y": 90
+    },
+    "cor=3,facing=south,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_rosa",
+      "y": 180
+    },
+    "cor=3,facing=west,forma=2": {
+      "model": "devilsden_carros:block/mala_grande_rachada_estourada_rosa",
+      "y": 270
+    }
+  }
+}

@@ -81,6 +81,30 @@ public final class BlocosCarros {
 			new BlocoMiudo(macio(), Block.box(3, 0, 3, 14.5, 2.5, 13), Block.box(6.5, 0, 3, 9.5, 10, 14.5), Block.box(2, 0, 3, 15.5, 2.5, 15)));
 	public static final BlocoMiudo CILINDRO_DE_AR = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("cilindro_de_ar"),
 			new BlocoMiudo(metal(), Block.box(3, 0, 6, 15, 3.5, 9.5), Block.box(6, 0, 6, 9.5, 13, 9.5), Block.box(3, 0, 6, 15, 3.5, 14.5)));
+	/**
+	 * O MIÚDO DA 2ª PARTE DA 4C (12/11/2026; lab/gera_miudos_4c2.py; CarrinhoEnterrado): o CARRINHO DE BORDO MEIO ENTERRADO NA AREIA (a lista §3.5,
+	 * AE 38), na célula de cima da areia, o modelo afundado no bloco de baixo (o pedaço enterrado fica dentro da areia) e o montinho da areia
+	 * empurrada em volta. A forma: 0 de pé, 1 inclinado, 2 tombado; a cor: as 4 do carrinho de hoje (a FACING). O formato é só o que fica acima
+	 * da areia. Sem item, como a mala.
+	 */
+	public static final BlocoMiudo CARRINHO_ENTERRADO = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("carrinho_de_bordo_enterrado"),
+			new BlocoMiudo(metal(), Block.box(4.5, 0, 1, 11.5, 8.5, 15), Block.box(2, 0, 1, 12, 9.75, 15), Block.box(0.5, 0, 1, 15.5, 3, 15)));
+	/**
+	 * OS MIÚDOS DA SEÇÃO F DA 2ª PARTE DA 4C (13/11/2026; lab/gera_miudos_4c2.py; MalasDa4C2): a MALA RÍGIDA RACHADA (a lista §3.5, AE 22), a de
+	 * bordo e a grande, nas medidas e nas cores da de hoje (a casca com a racha em zigue-zague e a roupa na fenda; a forma 0 de pé, 1 deitada, 2
+	 * estourada, com a roupa escorrendo e a lasca do lado), e o ESTOJO DE VIOLÃO (AE 23: o corpo em oito com o braço comprido, o zíper, a alça;
+	 * a forma 0 fechado, 1 aberto vazio, 2 aberto com o violão; a cor: o preto, o marinho, o vinho e o cáqui). De pano e de plástico, saem com
+	 * a mão; sem item, como a mala.
+	 */
+	public static final BlocoMiudo MALA_DE_BORDO_RACHADA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("mala_de_bordo_rachada"),
+			new BlocoMiudo(macio(), Block.box(4.25, 0, 5.5, 11.75, 12.3, 10.5), Block.box(4.25, 0, 1.75, 11.75, 5.3, 14.15),
+					Block.box(4.25, 0, 1.75, 11.75, 5.3, 14.15)));
+	public static final BlocoMiudo MALA_GRANDE_RACHADA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("mala_grande_rachada"),
+			new BlocoMiudo(macio(), Block.box(3.25, 0, 5, 12.75, 15.3, 11), Block.box(3.25, 0, 0.5, 12.75, 6.3, 15.4),
+					Block.box(3.25, 0, 0.5, 12.75, 6.3, 15.4)));
+	public static final BlocoMiudo ESTOJO_DE_VIOLAO = Registry.register(BuiltInRegistries.BLOCK, DevilsDenCarros.id("estojo_de_violao"),
+			new BlocoMiudo(macio(), Block.box(4.75, 0, 0.4, 11.25, 2.6, 15.6), Block.box(2.25, 0, 0.4, 15.75, 1.6, 15.6),
+					Block.box(2.25, 0, 0.4, 15.75, 1.6, 15.6)));
 
 	private BlocosCarros() {
 	}

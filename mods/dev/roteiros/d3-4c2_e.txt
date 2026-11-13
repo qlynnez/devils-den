@@ -1,0 +1,58 @@
+# a 2ª parte da frente 4C, a rodada _e (12/11/2026): o fora de estrada na oficina no ponto que a _d achou (a busca larga esgotou o tempo) e o
+# patinete do patamar depois da regra do andar (a peça doAndar: os carros da rua lá em cima não encostam mais nele)
+mundo teste_d3_4c2_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 10
+comando dd ir 14434 28236 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 diagonal_tras 16 6
+sincronizar 3000
+esperar 150
+foto d4c2e_fora_de_estrada_na_oficina
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 lado 14 4
+sincronizar 3000
+esperar 150
+foto d4c2e_fora_de_estrada_na_oficina_lado
+comando dd veiculos4c perto fora_de_estrada_na_oficina 0 tras 10 3
+sincronizar 3000
+esperar 150
+foto d4c2e_fora_de_estrada_na_oficina_tras
+comando dd ir -2730 -4559 90 0 90
+sincronizar 3000
+esperar 400
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c perto patinete_no_patamar 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto patinete_no_patamar 0 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_0
+comando dd veiculos4c perto patinete_no_patamar 0 tras 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_0_tras
+comando dd veiculos4c perto patinete_no_patamar 1 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_1
+comando dd veiculos4c perto patinete_no_patamar 1 tras 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_1_tras
+comando dd veiculos4c perto patinete_no_patamar 2 frente 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_2
+comando dd veiculos4c perto patinete_no_patamar 2 tras 3 1
+sincronizar 3000
+esperar 150
+foto d4c2e_patinete_no_patamar_2_tras

@@ -51,7 +51,7 @@ META = {
     "amassa": False,
     "fundoSemRodas": 3,
     "extras": {"alforje_d": 0.0, "alforje_e": 0.0, "antena": 0.0, "bauleto": 0.0, "cavalete": 0.0, "giroflex": 0.0, "para_brisa": 0.0,
-               "sirene": 0.0},
+               "sirene": 0.0, "socorro_chama": 0.0, "socorro_cruz": 0.0},
     # o corte de lado a lado, medido com _duas_rodas.medir (rodar este arquivo sozinho imprime)
     # o para-brisa fica no grupo girado do garfo (a conta do tipos_java não gira): o trecho dele, medido com a rotação
     "perfilExtras": {"para_brisa": [-8, -5, 24]},
@@ -155,6 +155,15 @@ def modelo():
         m.grupo(f"extra_alforje_{ld}", (0, 0, 0))
         m.cubo(f"alforje_{ld}", (x, 9, 7), (x + 3, 14, 14), "pintura2", faces={"n": tampa, "s": tampa, "l": tampa, "o": tampa, "b": "chassi"},
                grupo=f"extra_alforje_{ld}")
+    # a 2ª parte da 4C (10/11/2026; o corte da 1C, a ficha EM 1: a PINTURA DE RESGATE, a moto vermelha dos bombeiros com os alforjes brancos):
+    # a CHAMA nos dois lados do tanque e a CRUZ vermelha no quadrado branco do lado de fora de cada alforje; o decalque 0,3 px por fora da
+    # chapa (nada no mesmo plano), nos nomes depois dos de antes (os bits de antes não andam)
+    m.grupo("extra_socorro_chama", (0, 0, 0))
+    for ld, x, face in (("e", -3.3, "o"), ("d", 3.3, "l")):
+        m.cubo(f"socorro_chama_{ld}", (x, 12.3, -6.5), (x, 14.7, -0.5), "nada", faces={face: "chama"}, grupo="extra_socorro_chama")
+    m.grupo("extra_socorro_cruz", (0, 0, 0))
+    for ld, x, face in (("e", -6.3, "o"), ("d", 6.3, "l")):
+        m.cubo(f"socorro_cruz_{ld}", (x, 9.5, 8.5), (x, 13.5, 12.5), "nada", faces={face: "cor:D8D6CE+cruz:A8302A:12"}, grupo="extra_socorro_cruz")
     m.grupo("extra_bauleto", (0, 0, 0))
     m.cubo("bauleto_bagageiro", (-2, 15, 11), (2, 16, 16), "aco_escuro", grupo="extra_bauleto")
     m.cubo("bauleto", (-3, 16, 11), (3, 20, 16), faces={"b": "chassi", "n": "pintura+faixa:2A2826:1:2"}, grupo="extra_bauleto")

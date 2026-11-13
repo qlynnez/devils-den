@@ -1128,7 +1128,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
 - [x] **C** `bicicleta_infantil` — a bicicleta aro 16 com as rodinhas · **4C** · [RU 16]
   Onde: as calçadas da vila, as praças, a frente da escola · rara. Variações: de pé nas rodinhas (a única bicicleta que fica de pé
   sozinha); apoiada numa rodinha; tombada sem uma rodinha; encostada no muro; com e sem a cestinha; as 5 cores.
-- [ ] **C** `onibus_articulado` — o ônibus de sanfona e o canivete atravessado na avenida · **4C** · [RU 19]
+- [x] **C** `onibus_articulado` — o ônibus de sanfona e o canivete atravessado na avenida · **4C** · [RU 19]
   Onde: as linhas de ônibus das avenidas da metrópole · rara. Variações: reto, encostado no ponto, as portas abertas; o canivete (as caixas a
   20 a 60 graus, a avenida fechada); a sanfona rasgada; a caixa de trás desengatada; tombado (só a de trás); as cores da cidade. Dois tipos
   ligados como os vagões (o engate adaptado à rua).

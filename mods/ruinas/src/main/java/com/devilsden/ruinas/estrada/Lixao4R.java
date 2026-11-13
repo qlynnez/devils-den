@@ -36,7 +36,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * sítios do mundo (as indústrias, as bases e os bloqueios militares, os presídios, os aterros, as subestações, os aeroportos, as minas).
  */
 public final class Lixao4R {
-	static final long SAL = 0x0B3A_4E00_0004_2630L;
+	/** O sal do lixão (público desde 13/11/2026: o LixaoDaVila4C2 do Carros repete a conta do monte pela API pública e lê este sal, sem cópia). */
+	public static final long SAL = 0x0B3A_4E00_0004_2630L;
 	/** As chances (⚑ a ficha: ~10% das vilas; o grande; o queimado) e a distância mínima de um aterro. */
 	public static final double LIXAO_NA_VILA = 0.10, GRANDE = 0.35, QUEIMADO = 0.40;
 	public static final int LONGE_DO_ATERRO = 2000;
