@@ -113,6 +113,8 @@ class DigitaisMilitaresTest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisSaoAsDeAntes() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		long[] d = Campanha.naRegraDeAntes(DigitaisMilitaresTest::digitais);
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes: os desenhos 0x%016XL, os acampamentos 0x%016XL, os sacos 0x%016XL, os bloqueios 0x%016XL%n", d[0],
 				d[1], d[2], d[3]);
@@ -120,10 +122,14 @@ class DigitaisMilitaresTest {
 		assertEquals(ACAMPAMENTOS_DE_ANTES, d[1], "os acampamentos na regra de antes");
 		assertEquals(SACOS_DE_ANTES, d[2], "os sacos na regra de antes");
 		assertEquals(BloqueiosMilitaresTest.DIGITAL_DOS_BLOQUEIOS_DE_ANTES, d[3], "os bloqueios na regra de antes");
+			return null;
+		});
 	}
 
 	@Test
 	void asDigitaisComAFrente() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		long[] d = digitais();
 		System.out.printf(Locale.ROOT, "[medida] com a frente 2B: os desenhos 0x%016XL, os acampamentos 0x%016XL, os sacos 0x%016XL, os bloqueios 0x%016XL%n", d[0],
 				d[1], d[2], d[3]);
@@ -131,6 +137,8 @@ class DigitaisMilitaresTest {
 		assertEquals(ACAMPAMENTOS_2B, d[1], "os acampamentos");
 		assertEquals(SACOS_2B, d[2], "os sacos");
 		assertEquals(BloqueiosMilitaresTest.DIGITAL_DOS_BLOQUEIOS, d[3], "os bloqueios");
+			return null;
+		});
 	}
 
 	/** As partes onde a frente pode mudar uma célula do desenho (a fileira da portaria e os sacos da chicana vão à parte). */
@@ -138,6 +146,8 @@ class DigitaisMilitaresTest {
 
 	@Test
 	void noDesenhoSoMudaOQueEDaFrente() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int mudadas = 0;
 		int desenhos = 0;
 		for (Porte p : Porte.values()) {
@@ -178,6 +188,8 @@ class DigitaisMilitaresTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] %d desenhos: %d colunas mudadas, todas nas partes da frente%n", desenhos, mudadas);
 		assertTrue(mudadas > 0);
+			return null;
+		});
 	}
 
 	/** O bloqueio sem as peças da frente 2B e com os sacos na forma de antes. */

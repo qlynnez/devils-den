@@ -43,6 +43,12 @@ import com.devilsden.ruinas.cidade.Volume;
  * </ul>
  */
 class Frente3DTest {
+
+	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	/** As digitais do main 2abd32d7 (o worktree temporário do main, a mesma conta do DigitaisDa2STest), por tipo. */
 	static final Map<Tipo, Long> DO_MAIN = Map.ofEntries(Map.entry(Tipo.MERCADO, 0x727546A7D1AC8730L), Map.entry(Tipo.FARMACIA, 0x47518A955C7A941AL),
 			Map.entry(Tipo.LOJA, 0x65AB5789B2F113FAL), Map.entry(Tipo.CONVENIENCIA, 0x494F51DC23470A65L), Map.entry(Tipo.POSTO, 0x464029978051ECD6L),
@@ -139,6 +145,10 @@ class Frente3DTest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisDoMain() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> DigitaisDa2STest.digitaisDosPredios(DigitaisDa2STest.amostra()));
 		StringBuilder s = new StringBuilder();
 		for (Tipo t : InterioresTest.TIPOS) {
@@ -157,6 +167,8 @@ class Frente3DTest {
 		assertEquals(MURO_DO_MAIN, muro, "o muro na regra de antes da 3D");
 		assertEquals(TERMINAL_DO_MAIN, terminal, "o terminal na regra de antes da 3D");
 		assertEquals(PRESIDIO_DO_MAIN, presidio, "o presídio na regra de antes da 3D");
+			return null;
+		});
 	}
 
 	@Test
@@ -189,6 +201,8 @@ class Frente3DTest {
 	 */
 	@Test
 	void oLimiteNosComodosQueA3DNaoRefaz() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int conferidos = 0;
 		int novos = 0;
 		Map<Mobilia, Integer> trocas = new TreeMap<>();
@@ -243,6 +257,8 @@ class Frente3DTest {
 		System.out.printf(Locale.ROOT, "[medida] o limite da 3D: %d móveis de antes no lugar nos cômodos que ela não refaz, %d novos dela neles, as trocas %s%n",
 				conferidos, novos, trocas);
 		assertTrue(conferidos > 10000 && novos > 0, "a amostra do limite é pequena");
+			return null;
+		});
 	}
 
 	// ================================================================================================= as frequências e os mínimos

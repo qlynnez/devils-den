@@ -1,6 +1,6 @@
 ---
 title: O chão de mentira dos testes se calibra pelo jogo, senão a medida mede o chão e não a regra
-atualizado: 06/11/2026
+atualizado: 12/11/2026
 forca: FORTE
 tema: jogo
 responde: "no teste dava certo e no jogo não" · "quantos cabem no chão?" · "o lote cabe no terreno?" · "vamos medir a regra num mundo de mentira" · "quantas quedas de avião acham lugar?" · "a base que o teste achou não está no jogo" · "para onde o roteiro manda a câmera?" · "a busca do /dd travou o jogo"
@@ -77,6 +77,10 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
   do `/dd veiculos4c onde` (só o registro) achou a picape a 11.206 (no teste, 4.676), o jipe carregado a 13.858 e o helicóptero
   amarrado a 25.712 (no teste, ~4.400; a busca levou 877 s). A base perto e a cidade longe batem nos dois: o blindado e o shelter a
   ~700, o auto-tanque a 9.863.
+- **10/11/2026, a frente 4A (a base do jogo não é a do teste):** a base que o teste achava a ~4.400 blocos, com a torre, o console e a
+  central de rádio, não existe no jogo. No jogo, o console da sala de rádio saiu a 44.431 e a central a 47.056, e a torre da base,
+  nenhuma a até 48.000: a foto dela é a da vitrine. O aeroporto caiu onde o teste diz (o medidor a 28.310, o macaco a 13.049); a
+  indústria nem sempre (o reator a 11.677 no jogo e a 14.893 no teste: o distrito mais perto é outro).
 
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no

@@ -24,6 +24,12 @@ import com.devilsden.ruinas.cidade.Predio.Frente;
  * galpões dos lotes com os móveis deles; o mesmo resultado duas vezes; a colocada girada leva cada móvel para a coluna certa do mundo.
  */
 class InterioresDaIndustriaTest {
+
+	/** A regra de antes da 4A sai da linha do teste no fim de cada um (as provas desta classe que a ligam são as das frentes de antes). */
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	@Test
 	void aEntradaEOsLotesMobiliados() {
 		SplittableRandom r = new SplittableRandom(1016);
@@ -153,6 +159,8 @@ class InterioresDaIndustriaTest {
 
 	@Test
 	void aProvaDoLimiteDoGalpaoPelaPlanta() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
 		// desde a 3I (05/11/2026): a prova da 1F é a de antes da 3I (o pós-passe dela tem a prova própria: aProvaDoLimiteDa3I)
 		java.util.Map<String, Long> h = RegraDa3I.naRegraDeAntes(() -> digitais(n));
@@ -167,6 +175,8 @@ class InterioresDaIndustriaTest {
 				assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " mudou (só a metalúrgica muda)");
 			}
 		}
+			return null;
+		});
 	}
 
 	/**
@@ -261,6 +271,10 @@ class InterioresDaIndustriaTest {
 	 */
 	@Test
 	void aProvaDoLimiteDa3I() {
+		// a 4A (06/11/2026) muda o terminal, as bases e a indústria: esta prova é na regra de antes dela (a da 4A é o Frente4ATest)
+		RegraDa4A.naLinhaDoTeste(true);
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		java.util.Map<String, Integer> n0 = new java.util.TreeMap<>();
 		java.util.Map<String, Long> antes = RegraDa3I.naRegraDeAntes(() -> digitais(n0));
 		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DE_ANTES.entrySet()) {
@@ -320,6 +334,8 @@ class InterioresDaIndustriaTest {
 		for (java.util.Map.Entry<String, Long> e : DIGITAIS_DA_3I.entrySet()) {
 			assertEquals(e.getValue(), h.get(e.getKey()), e.getKey() + " com a 3I");
 		}
+			return null;
+		});
 	}
 
 	/** A variante do torno em toda a faixa do dado (as 6, nas partes da conta), e o lote destruído puxando para o gasto e o desmontado. */

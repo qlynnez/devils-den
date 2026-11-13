@@ -1,6 +1,6 @@
 ---
 title: No roteiro, "comando" só envia; o que demora pede "sincronizar"
-atualizado: 06/11/2026
+atualizado: 13/11/2026
 forca: ÚTIL
 tema: build
 responde: "a foto saiu antes de a câmera chegar" · "a foto saiu igual à anterior" · "o roteiro não esperou o comando" · "a foto saiu só no céu"
@@ -29,6 +29,9 @@ O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
 - **06/11/2026, a frente 3D (o limite do roteiro):** o limite de 20 min do roteiro (`Roteiro.TEMPO_MAXIMO_MS`) parou a 1ª rodada da
   3D em 91 de 124 fotos; o mundo de dentro (25 s por foto) cabe em ~45 fotos por roteiro: divida antes (a vitrine num, o mundo em
   dois).
+- **10/11/2026, a frente 4R (a busca que não acha):** na 1ª rodada e na `d3-4r_b`, a busca do sinal caído (nenhum a até 32.000)
+  não parou o roteiro: o comando que não acha não para nada. Quem parou foi o limite de 20 minutos, e a rodada acabou em TEMPO ESGOTADO.
+  A foto seguinte a uma busca sem achado saiu do lugar da busca de antes: as 7 fotos falsas foram para `descartadas_4r/`.
 
 ## Como usar
 - `comando dd ir_fluido ...` → `sincronizar 12000` → `esperar 140` → `foto ...`

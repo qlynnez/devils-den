@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_bombeiro_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_aco_vest_cinza_gasto",
+    "d34_aco_vest_cinza": "devilsden_decoracao:block/d34_aco_vest_cinza_gasto",
+    "d34_armario_dentro": "devilsden_decoracao:block/d34_armario_dentro_gasto",
+    "d34_vene_cinza": "devilsden_decoracao:block/d34_vene_cinza_gasto"
+  }
+}

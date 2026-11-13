@@ -1,0 +1,365 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 1 (a vitrine de perto e o aeroporto: o terminal), num mundo NOVO (teste_d3_4a), a semente 20261003, no código final. A vitrine de perto (o "vitrine ver N K" e o tp relativo: a câmera de 3/4 do oeste, um bloco ao norte da janela, a 2,2 a 4,6 blocos da
+# linha das peças) e, dentro dos cômodos do terminal, a câmera dentro com a espera de 25 s na chegada (a lição da 2A).
+mundo teste_d3_4a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4a vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 0: caldeirao_basculante (5)
+comando dd decoracao4a vitrine ver 0 0
+comando tp @s ~1.30 ~-1.72 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_caldeirao_basculante_0_2
+comando dd decoracao4a vitrine ver 0 1
+comando tp @s ~1.30 ~-1.72 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_caldeirao_basculante_3_4
+# ------------------------------------------------------------------------------------------ a fileira 1: plataforma_de_manutencao (6)
+comando dd decoracao4a vitrine ver 1 0
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_plataforma_de_manutencao_0_2
+comando dd decoracao4a vitrine ver 1 1
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_plataforma_de_manutencao_3_5
+# ------------------------------------------------------------------------------------------ a fileira 2: console_de_radar (4)
+comando dd decoracao4a vitrine ver 2 0
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_0_2
+comando dd decoracao4a vitrine ver 2 1
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_3_3
+# ------------------------------------------------------------------------------------------ a fileira 3: esteira_rolante_plana (6)
+comando dd decoracao4a vitrine ver 3 0
+comando tp @s ~1.10 ~-1.72 ~-1.00 -74 25
+sincronizar 2000
+esperar 60
+foto d34_vitrine_esteira_rolante_plana_0_2
+comando dd decoracao4a vitrine ver 3 1
+comando tp @s ~1.10 ~-1.72 ~-1.00 -74 25
+sincronizar 2000
+esperar 60
+foto d34_vitrine_esteira_rolante_plana_3_5
+# ------------------------------------------------------------------------------------------ a fileira 4: maquina_de_embalar_malas (5)
+comando dd decoracao4a vitrine ver 4 0
+comando tp @s ~1.80 ~-2.40 ~-1.00 -74 21
+sincronizar 2000
+esperar 60
+foto d34_vitrine_maquina_de_embalar_malas_0_2
+comando dd decoracao4a vitrine ver 4 1
+comando tp @s ~1.80 ~-2.40 ~-1.00 -74 21
+sincronizar 2000
+esperar 60
+foto d34_vitrine_maquina_de_embalar_malas_3_4
+# ------------------------------------------------------------------------------------------ a fileira 5: guarda_volumes (12)
+comando dd decoracao4a vitrine ver 5 0
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_guarda_volumes_0_2
+comando dd decoracao4a vitrine ver 5 1
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_guarda_volumes_3_5
+comando dd decoracao4a vitrine ver 5 2
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_guarda_volumes_6_8
+comando dd decoracao4a vitrine ver 5 3
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_guarda_volumes_9_11
+# ------------------------------------------------------------------------------------------ a fileira 6: torre_de_perfumes (6)
+comando dd decoracao4a vitrine ver 6 0
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_torre_de_perfumes_0_2
+comando dd decoracao4a vitrine ver 6 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_torre_de_perfumes_3_5
+# ------------------------------------------------------------------------------------------ a fileira 7: expositor_de_revistas (6)
+comando dd decoracao4a vitrine ver 7 0
+comando tp @s ~1.50 ~-2.18 ~-1.00 -74 22
+sincronizar 2000
+esperar 60
+foto d34_vitrine_expositor_de_revistas_0_2
+comando dd decoracao4a vitrine ver 7 1
+comando tp @s ~1.50 ~-2.18 ~-1.00 -74 22
+sincronizar 2000
+esperar 60
+foto d34_vitrine_expositor_de_revistas_3_5
+# ------------------------------------------------------------------------------------------ a fileira 8: cabine_de_imigracao (5)
+comando dd decoracao4a vitrine ver 8 0
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_cabine_de_imigracao_0_2
+comando dd decoracao4a vitrine ver 8 1
+comando tp @s ~2.40 ~-2.85 ~-1.00 -74 19
+sincronizar 2000
+esperar 60
+foto d34_vitrine_cabine_de_imigracao_3_4
+# ------------------------------------------------------------------------------------------ a fileira 9: macaco_de_aviao (6)
+comando dd decoracao4a vitrine ver 9 0
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_macaco_de_aviao_0_2
+comando dd decoracao4a vitrine ver 9 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_macaco_de_aviao_3_5
+# ------------------------------------------------------------------------------------------ a fileira 10: medidor_de_bagagem (12)
+comando dd decoracao4a vitrine ver 10 0
+comando tp @s ~0.90 ~-1.27 ~-1.00 -74 32
+sincronizar 2000
+esperar 60
+foto d34_vitrine_medidor_de_bagagem_0_2
+comando dd decoracao4a vitrine ver 10 1
+comando tp @s ~0.90 ~-1.27 ~-1.00 -74 32
+sincronizar 2000
+esperar 60
+foto d34_vitrine_medidor_de_bagagem_3_5
+comando dd decoracao4a vitrine ver 10 2
+comando tp @s ~0.90 ~-1.27 ~-1.00 -74 32
+sincronizar 2000
+esperar 60
+foto d34_vitrine_medidor_de_bagagem_6_8
+comando dd decoracao4a vitrine ver 10 3
+comando tp @s ~0.90 ~-1.27 ~-1.00 -74 32
+sincronizar 2000
+esperar 60
+foto d34_vitrine_medidor_de_bagagem_9_11
+# ------------------------------------------------------------------------------------------ a fileira 11: mochila (12)
+comando dd decoracao4a vitrine ver 11 0
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_mochila_0_2
+comando dd decoracao4a vitrine ver 11 1
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_mochila_3_5
+comando dd decoracao4a vitrine ver 11 2
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_mochila_6_8
+comando dd decoracao4a vitrine ver 11 3
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_mochila_9_11
+# ------------------------------------------------------------------------------------------ a fileira 12: reator_de_agitacao (5)
+comando dd decoracao4a vitrine ver 12 0
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_reator_de_agitacao_0_2
+comando dd decoracao4a vitrine ver 12 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_reator_de_agitacao_3_4
+# ------------------------------------------------------------------------------------------ a fileira 13: ensacadeira (6)
+comando dd decoracao4a vitrine ver 13 0
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_ensacadeira_0_2
+comando dd decoracao4a vitrine ver 13 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_ensacadeira_3_5
+# ------------------------------------------------------------------------------------------ a fileira 14: banco_de_baterias (6)
+comando dd decoracao4a vitrine ver 14 0
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_banco_de_baterias_0_2
+comando dd decoracao4a vitrine ver 14 1
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_banco_de_baterias_3_5
+# ------------------------------------------------------------------------------------------ a fileira 15: banco_de_vestiario (7)
+comando dd decoracao4a vitrine ver 15 0
+comando tp @s ~1.40 ~-1.95 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d34_vitrine_banco_de_vestiario_0_2
+comando dd decoracao4a vitrine ver 15 1
+comando tp @s ~1.40 ~-1.95 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d34_vitrine_banco_de_vestiario_3_5
+comando dd decoracao4a vitrine ver 15 2
+comando tp @s ~1.40 ~-1.95 ~-1.00 -74 24
+sincronizar 2000
+esperar 60
+foto d34_vitrine_banco_de_vestiario_6_6
+# ------------------------------------------------------------------------------------------ a fileira 16: miudos_dos_silos (8)
+comando dd decoracao4a vitrine ver 16 0
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_miudos_dos_silos_0_2
+comando dd decoracao4a vitrine ver 16 1
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_miudos_dos_silos_3_5
+comando dd decoracao4a vitrine ver 16 2
+comando tp @s ~0.30 ~-0.82 ~-1.00 -74 36
+sincronizar 2000
+esperar 60
+foto d34_vitrine_miudos_dos_silos_6_7
+# ------------------------------------------------------------------------------------------ a fileira 17: lixeira_de_coleta_seletiva (11)
+comando dd decoracao4a vitrine ver 17 0
+comando tp @s ~0.70 ~-1.27 ~-1.00 -74 30
+sincronizar 2000
+esperar 60
+foto d34_vitrine_lixeira_de_coleta_seletiva_0_2
+comando dd decoracao4a vitrine ver 17 1
+comando tp @s ~0.70 ~-1.27 ~-1.00 -74 30
+sincronizar 2000
+esperar 60
+foto d34_vitrine_lixeira_de_coleta_seletiva_3_5
+comando dd decoracao4a vitrine ver 17 2
+comando tp @s ~0.70 ~-1.27 ~-1.00 -74 30
+sincronizar 2000
+esperar 60
+foto d34_vitrine_lixeira_de_coleta_seletiva_6_8
+comando dd decoracao4a vitrine ver 17 3
+comando tp @s ~0.70 ~-1.27 ~-1.00 -74 30
+sincronizar 2000
+esperar 60
+foto d34_vitrine_lixeira_de_coleta_seletiva_9_10
+# ------------------------------------------------------------------------------------------ a fileira 18: armario_de_aco (4)
+comando dd decoracao4a vitrine ver 18 0
+comando tp @s ~1.20 ~-1.95 ~-1.00 -74 23
+sincronizar 2000
+esperar 60
+foto d34_vitrine_armario_de_aco_0_2
+comando dd decoracao4a vitrine ver 18 1
+comando tp @s ~1.20 ~-1.95 ~-1.00 -74 23
+sincronizar 2000
+esperar 60
+foto d34_vitrine_armario_de_aco_3_3
+# ------------------------------------------------------------------------------------------ a fileira 19: caixa_de_papelao (6)
+comando dd decoracao4a vitrine ver 19 0
+comando tp @s ~0.60 ~-1.05 ~-1.00 -74 34
+sincronizar 2000
+esperar 60
+foto d34_vitrine_caixa_de_papelao_0_2
+comando dd decoracao4a vitrine ver 19 1
+comando tp @s ~0.60 ~-1.05 ~-1.00 -74 34
+sincronizar 2000
+esperar 60
+foto d34_vitrine_caixa_de_papelao_3_5
+# ------------------------------------------------------------------------------------------ a fileira 20: bau_de_pe_de_cama (2)
+comando dd decoracao4a vitrine ver 20 0
+comando tp @s ~0.60 ~-1.05 ~-1.00 -74 34
+sincronizar 2000
+esperar 60
+foto d34_vitrine_bau_de_pe_de_cama_0_1
+# ------------------------------------------------------------------------------------------ a fileira 21: armario_de_bombeiro (5)
+comando dd decoracao4a vitrine ver 21 0
+comando tp @s ~1.20 ~-1.95 ~-1.00 -74 23
+sincronizar 2000
+esperar 60
+foto d34_vitrine_armario_de_bombeiro_0_2
+comando dd decoracao4a vitrine ver 21 1
+comando tp @s ~1.20 ~-1.95 ~-1.00 -74 23
+sincronizar 2000
+esperar 60
+foto d34_vitrine_armario_de_bombeiro_3_4
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir imigracao 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_imigracao_0
+comando dd decoracao4a ir cabine_estilhacada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_cabine_estilhacada_0
+comando dd decoracao4a ir free_shop 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_free_shop_0
+comando dd decoracao4a ir torre_saqueada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_torre_saqueada_0
+comando dd decoracao4a ir revistaria 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_revistaria_0
+comando dd decoracao4a ir expositor_revirado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_expositor_revirado_0
+comando dd decoracao4a ir passarela 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d34_passarela_0
+comando dd decoracao4a ir passarela_sem_vidro 0 lado 3 1
+sincronizar 25000
+esperar 416
+foto d34_passarela_sem_vidro_0
+comando dd decoracao4a ir maquina_de_embalar 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_maquina_de_embalar_0
+comando dd decoracao4a ir mala_embrulhada 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_mala_embrulhada_0
+comando dd decoracao4a ir guarda_volumes 0 frente 4 1
+sincronizar 25000
+esperar 416
+foto d34_guarda_volumes_0
+comando dd decoracao4a ir guarda_volumes_arrombado 0 frente 4 1
+sincronizar 25000
+esperar 416
+foto d34_guarda_volumes_arrombado_0
+comando dd decoracao4a ir guarda_volumes_do_loot 0 frente 4 1
+sincronizar 25000
+esperar 416
+foto d34_guarda_volumes_do_loot_0
+comando dd decoracao4a ir medidor 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_medidor_0
+comando dd decoracao4a ir mala_entalada 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_mala_entalada_0

@@ -21,6 +21,20 @@ import com.devilsden.ruinas.militar.Campanha;
  * vêm no fim da lista: o índice e o sorteio das de antes não mudam), e o que é novo é só a sala de rádio da casinha.
  */
 class DigitalDosInterioresDaBaseTest {
+
+	/**
+	 * As provas desta classe são as da frente dela, na regra de antes da 4A (06/11/2026: a 4A muda o terminal, as bases e a indústria; a prova
+	 * dela é o Frente4ATest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	static final long DE_ANTES = 0x455A4F7BADE81B8BL;
 
 	static long fnv(String s) {

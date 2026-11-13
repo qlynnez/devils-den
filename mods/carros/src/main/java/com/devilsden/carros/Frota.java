@@ -92,6 +92,8 @@ public final class Frota {
 			// os bloqueios policiais da rua (M4A3): as reservas deles somadas às do mobiliário; o carro sorteado ali é descartado (o sorteio
 			// não muda)
 			List<double[]> dosBloqueios = new ArrayList<>(rodovias.reservasDosBloqueios(t));
+			// a obra parada da 4R (a vala na pista e na calçada, 10/11/2026): o carro e a moto que cairiam nela são descartados; vazio na regra de antes
+			dosBloqueios.addAll(com.devilsden.ruinas.estrada.Rua4R.reservas(rodovias, t));
 			// os bloqueios militares das entradas das metrópoles (16/10/2026): na rodovia, as reservas deles do mesmo jeito
 			if (!t.rua() && !t.ferrovia()) {
 				dosBloqueios.addAll(com.devilsden.ruinas.militar.BasesDoMundo.de(rodovias).reservas(t));

@@ -254,6 +254,10 @@ public final class Acampamento {
 		}
 		// a frente 2B (30/10/2026): a cena do desmontado, a barraca arriada, os miúdos, as caixas, o gerador e o ninho (o sorteio próprio,
 		// depois de tudo: o de antes não muda; nada na regra de antes)
-		return Campanha.noAcampamento(o, new Campanha.NoAcampamento(u0, v0, lu, lv, List.copyOf(ninhos), List.copyOf(feitas), um, vm, cor, falta, naBase));
+		Campanha.Feito feito = Campanha.noAcampamento(o, new Campanha.NoAcampamento(u0, v0, lu, lv, List.copyOf(ninhos), List.copyOf(feitas), um, vm, cor,
+				falta, naBase));
+		// a frente 4R (10/11/2026): a cadeira de campanha na mesa e no ninho, depois da 2B (o sorteio próprio; nada na regra de antes)
+		Militar4R.noAcampamento(o, u0, v0, lu, lv, ninhos, um, vm, cor);
+		return feito;
 	}
 }

@@ -1,0 +1,107 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "y": "devilsden_ruinas:block/r4_cacamba_amarela",
+  "a": "devilsden_ruinas:block/r4_aco_gasto",
+  "f": "devilsden_ruinas:block/r4_ferro_escuro",
+  "particle": "devilsden_ruinas:block/r4_cacamba_amarela"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8.0,
+    6.0
+   ],
+   "to": [
+    14.0,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#y"
+    },
+    "south": {
+     "texture": "#y"
+    },
+    "east": {
+     "texture": "#y"
+    },
+    "west": {
+     "texture": "#y"
+    },
+    "up": {
+     "texture": "#y"
+    },
+    "down": {
+     "texture": "#y"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    14.0,
+    2.0,
+    7.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    15.0,
+    10.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#y"
+    },
+    "south": {
+     "texture": "#y"
+    },
+    "east": {
+     "texture": "#y"
+    },
+    "west": {
+     "texture": "#y"
+    },
+    "up": {
+     "texture": "#y"
+    },
+    "down": {
+     "texture": "#y"
+    }
+   }
+  }
+ ]
+}

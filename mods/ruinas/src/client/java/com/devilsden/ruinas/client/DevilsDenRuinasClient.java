@@ -68,5 +68,15 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 				(estado, mundo, pos, tinto) -> tinto == 0 ? com.devilsden.ruinas.BlocosDaRua3R.cor(estado) : 0xFFFFFF,
 				com.devilsden.ruinas.BlocosDaRua3R.CACAMBA_DE_ENTULHO, com.devilsden.ruinas.BlocosDaRua3R.ANDAIME,
 				com.devilsden.ruinas.BlocosDaRua3R.ANDAIME_CAIDO, com.devilsden.ruinas.BlocosDaRua3R.COLUNA_DO_CORETO);
+		// a decoração parte 3, a onda 4, a frente 4R (06/11/2026): os recortes; as cores da gaiola, da corda, da faixa da farda da cabine e do
+		// volante da válvula são o tinto pela propriedade "cor" (um modelo por forma)
+		for (net.minecraft.world.level.block.Block b : com.devilsden.ruinas.BlocosDa4R.todos()) {
+			// o vidro fumê da porta giratória é translúcido (as folhas aparecem por dentro do tambor)
+			BlockRenderLayerMap.INSTANCE.putBlock(b, b == com.devilsden.ruinas.BlocosDa4R.PORTA_GIRATORIA ? RenderType.translucent() : RenderType.cutout());
+		}
+		net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(
+				(estado, mundo, pos, tinto) -> tinto == 0 ? com.devilsden.ruinas.BlocosDa4R.cor(estado) : 0xFFFFFF,
+				com.devilsden.ruinas.BlocosDa4R.GAIOLA_DE_BOTIJOES, com.devilsden.ruinas.BlocosDa4R.CORDA_DE_RAPEL,
+				com.devilsden.ruinas.BlocosDa4R.PAREDE_DA_CABINE, com.devilsden.ruinas.BlocosDa4R.VALVULA_DE_VOLANTE);
 	}
 }

@@ -285,6 +285,11 @@ public final class DesenhosDaBase {
 		if (!Campanha.deAntes()) {
 			frente2B(p, porte, semente);
 		}
+		// a FRENTE 4R da decoração parte 3 (10/11/2026; depois de tudo, o sorteio próprio; nada na regra de antes): a pista de obstáculos, as
+		// macas, os extintores e a cadeira da barraca de comando
+		if (com.devilsden.ruinas.cidade.RegraDa4R.ativa()) {
+			frente4R(p, porte);
+		}
 		int tiradas = o.suporte();
 		String descricao = String.format(Locale.ROOT, "%s: %s; %d torre(s)%s%s; estado %.2f (%d soltas tiradas)", porte.name().toLowerCase(Locale.ROOT),
 				String.join(", ", p.texto), torres, caidas > 0 ? ", " + caidas + " caída(s)" : "", bombardeado ? ", um prédio bombardeado" : "",
@@ -1052,6 +1057,66 @@ public final class DesenhosDaBase {
 	 * que muda nas CASAMATAS (a rede, os sacos, os miúdos: Campanha.ninho) e nos sacos das GUARITAS e da chicana, os OURIÇOS na frente da
 	 * portaria e a REDE sobre uma vaga vazia do pátio.
 	 */
+	/**
+	 * A FRENTE 4R (Militar4R): a PISTA DE OBSTÁCULOS (60% dos batalhões, 40% das bases aéreas; o retângulo livre de 28 × 9, 22 × 9 ou 18 × 8,
+	 * longe das partes), as MACAS na barraca grande hospital, os EXTINTORES na beira dos helipontos e dos tanques, a CADEIRA na mesa da
+	 * barraca de comando. As partes e os marcos novos para os testes e o dev.
+	 */
+	private static void frente4R(Prancheta p, Porte porte) {
+		Obra o = p.o;
+		SplittableRandom q = Militar4R.sorteio(o, 0, 0, Militar4R.C_BASE);
+		double chance = porte == Porte.BATALHAO ? Militar4R.PISTA_NO_BATALHAO : porte == Porte.BASE_AEREA ? Militar4R.PISTA_NA_BASE_AEREA : 0;
+		if (q.nextDouble() < chance) {
+			for (int[] wd : new int[][] {{28, 9}, {22, 9}, {18, 8}}) {
+				int[] at = p.achar(wd[0], wd[1], 1, q);
+				if (at == null) {
+					continue;
+				}
+				List<String> postos = Militar4R.pistaDeObstaculos(o, at[0], at[1], wd[0], wd[1], q);
+				p.parte("pista_de_obstaculos", at[0], at[1], wd[0], wd[1]);
+				p.marcos.add(new Marco("pista_de_obstaculos", at[0] + wd[0] / 2.0, at[1] + wd[1] / 2.0, 2));
+				if (postos.contains("pórtico caído")) {
+					p.marcos.add(new Marco("portico_caido", at[0] + wd[0] / 2.0, at[1] + wd[1] / 2.0, 2));
+				}
+				p.texto.add("a pista de obstáculos (" + String.join(", ", postos) + ")");
+				break;
+			}
+		}
+		for (Parte parte : List.copyOf(p.partes)) {
+			switch (parte.nome()) {
+				case "barraca_grande" -> {
+					int macas = Militar4R.macasNaBarraca(o, parte.u0() + 1, parte.v0() + 2, parte.v1() - parte.v0() + 1 - 3, q);
+					if (macas > 0) {
+						p.marcos.add(new Marco("macas", parte.u0() + 4, (parte.v0() + parte.v1()) / 2.0, 1));
+						p.texto.add(macas + " maca(s) na barraca hospital");
+					}
+					// a barraca de comando: a cadeira na frente das mesas emendadas (a coluna 2, de frente para a 3)
+					int u0 = parte.u0() + 1;
+					int v0 = parte.v0() + 2;
+					if (o.em(u0 + 3, 1, v0 + 2) == Material.MESA_DOBRAVEL && o.em(u0 + 2, 3, v0 + 3) == Material.VARA) {
+						for (int b : new int[] {2, 4}) {
+							if (o.em(u0 + 2, 1, v0 + b) == Material.NADA && q.nextDouble() < 0.6) {
+								o.por(u0 + 2, 1, v0 + b, Material.CADEIRA_DE_CAMPANHA, 1, Militar4R.cadeira(q, q.nextInt(2)));
+							}
+						}
+					}
+				}
+				case "heliponto" -> {
+					if (q.nextDouble() < Militar4R.EXTINTOR_NO_HELIPONTO && Militar4R.extintor(o, parte.u0() + 1, parte.v0() + 1, parte.u1() - 1, parte.v1() - 1, q)) {
+						p.marcos.add(new Marco("extintor_no_heliponto", parte.u0() + 1, parte.v0() + 1, 1));
+					}
+				}
+				case "tanques" -> {
+					if (q.nextDouble() < Militar4R.EXTINTOR_NOS_TANQUES && Militar4R.extintor(o, parte.u0() - 1, parte.v0() - 1, parte.u1() + 1, parte.v1() + 1, q, true)) {
+						p.marcos.add(new Marco("extintor_nos_tanques", parte.u0(), parte.v0(), 1));
+					}
+				}
+				default -> {
+				}
+			}
+		}
+	}
+
 	private static void frente2B(Prancheta p, Porte porte, long semente) {
 		Obra o = p.o;
 		SplittableRandom q = Campanha.sorteio(o, 0, 0, Campanha.C_BASE);

@@ -269,7 +269,9 @@ class BloqueiosMilitaresTest {
 		// nó dos fios do cabo dele
 		java.util.Set<Material> doAcampamento = java.util.EnumSet.of(Material.LONA, Material.VARA, Material.CATRE, Material.MESA_DOBRAVEL,
 				Material.GALOES, Material.CAIXA_MILITAR, Material.VARAL, Material.LIXO_DE_ACAMPAMENTO, Material.SACOS_DE_AREIA, Material.REDE,
-				Material.COTURNOS, Material.EQUIPAMENTO, Material.RADIO_DE_CAMPANHA, Material.CUNHETES, Material.GERADOR, Material.NO_DOS_FIOS);
+				Material.COTURNOS, Material.EQUIPAMENTO, Material.RADIO_DE_CAMPANHA, Material.CUNHETES, Material.GERADOR, Material.NO_DOS_FIOS,
+				// a frente 4R (10/11/2026): a cadeira de campanha na mesa e no ninho
+				Material.CADEIRA_DE_CAMPANHA);
 		assertTrue(doAcampamento.containsAll(vistos), "o acampamento com outro material: " + vistos);
 		assertTrue(vistos.contains(Material.LONA) && vistos.contains(Material.SACOS_DE_AREIA), "sem a barraca ou sem o ninho: " + vistos);
 		int[] r = a.retangulo();

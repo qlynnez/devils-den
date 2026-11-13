@@ -1,0 +1,110 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 3 (a indústria e a cidade: a lixeira seletiva, a mochila, o metrô), num mundo NOVO (teste_d3_4a), a semente 20261003, no código final. Dentro dos cômodos, a câmera dentro, a espera de 25 s na chegada.
+mundo teste_d3_4a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir reator 0 diagonal 5 2
+sincronizar 25000
+esperar 416
+foto d34_reator_0
+comando dd decoracao4a ir reator_sem_motor 0 diagonal 4 2
+sincronizar 25000
+esperar 416
+foto d34_reator_sem_motor_0
+comando dd decoracao4a ir ensacadeira 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_ensacadeira_0
+comando dd decoracao4a ir saco_caido 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_saco_caido_0
+comando dd decoracao4a ir silos 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d34_silos_0
+comando dd decoracao4a ir baterias 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_baterias_0
+comando dd decoracao4a ir baterias_saqueado 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_baterias_saqueado_0
+comando dd decoracao4a ir vestiario 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_vestiario_0
+comando dd decoracao4a ir armarios_abertos 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_armarios_abertos_0
+comando dd decoracao4a ir laboratorio 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_laboratorio_0
+comando dd decoracao4a ir caldeirao_industria 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_caldeirao_industria_0
+comando dd decoracao4a ir extintor_industria 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_extintor_industria_0
+comando dd decoracao4a ir carrinho_galpao 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_carrinho_galpao_0
+comando dd decoracao4a ir seletiva_praca 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_praca_0
+comando dd decoracao4a ir seletiva_escola 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_escola_0
+comando dd decoracao4a ir seletiva_shopping 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_shopping_0
+comando dd decoracao4a ir inox_shopping 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_inox_shopping_0
+comando dd decoracao4a ir seletiva_tombada 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_tombada_0
+comando dd decoracao4a ir seletiva_mercado 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_seletiva_mercado_0
+comando dd decoracao4a ir mochila_escola 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d34_mochila_escola_0
+comando dd decoracao4a ir mochila_quarto 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_mochila_quarto_0
+comando dd decoracao4a ir mochila_aberta 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_mochila_aberta_0
+comando dd decoracao4a ir lixeira_metro 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_lixeira_metro_0
+comando dd decoracao4a ir inox_metro 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_inox_metro_0
+comando dd decoracao4a ir lixeira_abrigo 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_lixeira_abrigo_0

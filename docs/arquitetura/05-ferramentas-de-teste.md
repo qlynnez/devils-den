@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 06/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g
+atualizado: 12/11/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l
 ---
 
 # Ferramentas de teste
@@ -1560,6 +1560,88 @@ do mundo nos pontos que o `onde` achou no JOGO, escritas do log da `_a` pelo `ge
 Os testes: o `Frente4C2Test` (as medidas no mundo e a prova da regra de antes), o `Frente4C2PecasTest` (as peças) e o `Busca4C2Test` (cada
 coisa achada a até 24.000 blocos de uma metrópole do mundo 11, e o alvo na lista do chunk dele; 45 s).
 
+### A frente 4A da decoração parte 3 (10/11/2026): o /dd decoracao4a, a vitrine e os roteiros d3-4a
+O aeroporto por dentro, a base, a indústria por dentro e a lixeira seletiva da 4A ([[14-a-decoracao]], [[12-os-aeroportos]],
+[[16-as-bases-militares]], [[15-a-industria]], [[11-o-metro]]). Os comandos (o `IrNa4A` e a `VitrineDa4A`; proposta do agente):
+- `/dd decoracao4a origem X Z`: a ORIGEM FIXA das buscas do "ir" (sem ela, a posição do jogador; a lição da 2A: a busca não anda com a
+  câmera).
+- `/dd decoracao4a ir COISA INDICE VISTA DIST ALT`: a INDICE-ésima coisa mais perto da origem; a câmera a DIST dela na VISTA (`lado`,
+  `outro_lado`, `frente`, `tras`, `diagonal`, `diagonal_tras`, `cima`), ALT acima. As buscas alargam a 4.000, 16.000 e 32.000 blocos (o
+  aeroporto, o presídio e a indústria; a base e o macaco debaixo da asa também a 48.000: as bases são poucas, e no jogo elas não caem onde o
+  teste diz) e a 2.000, 6.000 e 16.000 (a cidade, o metrô e o abrigo da avenida); o lugar mais perto primeiro, até bastar. A busca é a
+  conta (o `Interiores.mobiliado` do prédio, o `InterioresDaBase.daBase`, o `InterioresDaIndustria.local`, o `Rua4A.doMetro`, o
+  `Rua3I.abrigo` e, para o `macaco_asa`, o `Aeroporto4A.debaixoDasAsas`, pelo plano dos aviões), a mesma que o `Mobiliar` põe; o mundo
+  ainda confere a célula (o ar, o chão, o veículo, a parede atrás) e pode recusar.
+- `/dd decoracao4a contar RAIO`: quantas de cada coisa a até RAIO, com a mais perto, no chat e no log.
+- `/dd decoracao4a vitrine` e `/dd decoracao4a vitrine ver N K`: o tablado (`VitrineDa4A`: uma fileira por bloco novo e pelas variantes
+  novas dos de hoje, 22 fileiras; uma janela a cada 3 variantes), a câmera na janela K da fileira N.
+
+As COISAS (`IrNa4A.todas()`, 62): o AEROPORTO (`imigracao`, `cabine_estilhacada`, `free_shop`, `torre_saqueada`, `revistaria`,
+`expositor_revirado`, `passarela`, `passarela_sem_vidro`, `maquina_de_embalar`, `mala_embrulhada`, `guarda_volumes`,
+`guarda_volumes_arrombado`, `guarda_volumes_do_loot`, `medidor`, `mala_entalada`, `caixa_despachada`, `caixa_no_filme`,
+`mochila_terminal`, `macaco`, `macaco_asa`, `plataforma_hangar`, `plataforma_tombada`, `console_torre`, `tela_arrancada`), o PRESÍDIO
+(`caldeirao_presidio`), a BASE (`caldeirao_base`, `caldeirao_basculado`, `plataforma_base`, `console_base`, `central_militar`,
+`armario_do_soldado`, `armario_arrombado`, `bau_madeira_crua`, `macaco_base`, `rancho`, `alojamento`, `torre_da_base`), a INDÚSTRIA
+(`reator`, `reator_sem_motor`, `ensacadeira`, `saco_caido`, `silos`, `baterias`, `baterias_saqueado`, `vestiario`, `armarios_abertos`,
+`laboratorio`, `caldeirao_industria`, `extintor_industria`, `carrinho_galpao`), a CIDADE (`seletiva_praca`, `seletiva_escola`,
+`seletiva_shopping`, `inox_shopping`, `seletiva_tombada`, `seletiva_mercado`, `mochila_escola`, `mochila_quarto`, `mochila_aberta`), o
+METRÔ (`lixeira_metro`, `inox_metro`) e a RUA (`lixeira_abrigo`).
+
+Medido no `Decoracao4ANasBuscasTest` (10/11/2026; a semente 20261003, a partir da metrópole das rodadas, -2720, -4573, no mundo do
+`VariedadeTest`, o chão de relevo dos testes): a lixeira do abrigo a 57 blocos, a seletiva do shopping a 68, a mochila do quarto a 77 e a
+da escola a 85, a de inox do metrô a 138 e a do chão a 177, a mochila aberta a 275, o armário do soldado e o alojamento a ~670, a lixeira
+do mercado a 1.352, a de inox do shopping a 1.896, a seletiva da escola a 3.139 e a da praça a 3.853, a entrada do distrito da indústria
+(o vestiário, os armários, o extintor, as baterias, o carrinho de mão) a ~4.340, a base com o hangar do caça, o rancho, a torre, o console
+e a central a ~4.400, a seletiva tombada a 7.191, o baú de madeira crua a 10.472, o terminal com a imigração, a máquina, o guarda-volumes
+e as caixas a ~12.900 a 13.000 (o macaco a 13.049), o reator a 14.893 e os silos a 14.949, a ensacadeira a 16.495, o caldeirão da base a
+16.723, o free shop a 16.996, o laboratório e o caldeirão da indústria a ~23.750, o console da torre a 24.807, a revistaria a 25.874, o
+caldeirão do presídio a 25.910, a passarela a 28.215, o medidor a 28.310, a mala embrulhada a 30.707. Nenhum na busca: a mala entalada e
+o saco caído (raros: a foto deles é a da vitrine) e o macaco debaixo da asa (a 35% na 1ª conta; com os 60%, no jogo, a 13.076).
+
+⚑ NO JOGO, A BASE NÃO É A DO TESTE (a do teste a ~4.400, com a torre, o console e a central, não existe no jogo): no jogo, o console da
+sala de rádio a 44.431 e a central a 47.056, o caldeirão e a plataforma da base a ~16.600 (o mesmo do teste: 16.723), o macaco do hangar
+do caça a 25.673; a torre da base, nenhuma a até 48.000 (a foto do console da torre é a da sala de rádio e a da vitrine). O aeroporto cai onde o
+teste diz (o medidor a 28.310, o macaco a 13.049); a indústria nem sempre (o reator a 11.677 no jogo e a 14.893 no teste: o distrito mais
+perto é outro).
+
+⚑ AS FOTOS DE DENTRO PEDEM A VISÃO NOTURNA (`comando effect give @s minecraft:night_vision 999999 0 true`, a lição da 2A): o hangar, o
+galpão, o refeitório sem janela e o metrô saíram escuros na rodada sem ela. ⚑ O "ir" NÃO SERVE DEBAIXO DO AVIÃO: a asa fica a 2 blocos do
+chão, na altura dos olhos, e a câmera do "ir" para colada no macaco, olhando de cima (a busca do caminho livre bate na asa); a foto foi
+pelo `tp` absoluto no modo espectador, a 8 blocos do ponto que a busca do jogo achou, com os olhos abaixo da asa.
+
+As rodadas da frente (10/11/2026, cada uma num mundo novo da semente 20261003; o executor fecha o jogo em 20 minutos; os roteiros gerados
+pelo `gera_roteiro_4a.py` do scratchpad da frente, as refeitas à mão): `d3-4a` (`teste_d3_4a`, das 20:44 às 20:56: a vitrine inteira, 53
+fotos, e o terminal, 15; o medidor e a mala entalada sem foto: a busca não achou nenhum), `d3-4a_b` (das 20:56 às 21:08: o terminal, o
+hangar, a torre, o presídio e a base, 22; o console, a central e a torre da base sem foto, nenhum a até 32.000; o macaco vermelho),
+`d3-4a_c` (das 21:08 às 21:22: a indústria e a cidade, 25; o saco caído sem foto; escuras: o reator, o metrô; a câmera na parede: o reator
+sem o motor), `d3-4a_d` (`teste_d3_4a_d`, das 21:30 às 21:43, as refeitas: o macaco amarelo na vitrine e no mundo, o medidor nos portões,
+o guarda-volumes arrombado de perto, o do loot e o caldeirão do presídio com a visão noturna, o console e a central da base a até 48.000;
+a torre da base e a mala entalada sem foto), `d3-4a_e` (`teste_d3_4a_e`, das 21:43 às 21:50: a indústria e a cidade de novo, com a visão
+noturna e outra vista; o reator sem o motor de novo na parede, a lixeira do mercado e a de inox do metrô não aparecem no ponto da conta,
+a do abrigo não se lê) e `d3-4a_f` (`teste_d3_4a_f`, das 21:51 às 21:53: o macaco debaixo do avião pelo tp, de leste, oeste e norte; o
+sul caiu dentro do avião) e `d3-4a_g` (`teste_d3_4a_g`, das 22:06 às 22:10: a de inox do metrô depois da prova no plano do chunk, caída
+ao pé da parede, e o reator sem o motor visto de cima; a de aro do ponto da avenida e a lixeira do mercado de novo sem foto: no save, a
+célula da do mercado tem a rocha destruída do estrago, e o mundo a recusa, certo; a do ponto caía na frente do banco, na laje do asfalto)
+e `d3-4a_h` (`teste_d3_4a_h`, das 22:27 às 22:30: a de aro do ponto depois do conserto, de lado do banco na plataforma, em dois pontos);
+em 12/11/2026, as refeitas do julgamento final: `d3-4a_i` (`teste_d3_4a_i`, das 21:01 às 21:10: o console de radar com a moldura redonda
+e a mesa própria, na vitrine, na torre civil e na sala de rádio da base, e o expositor e a torre de perfumes tombados com a UV de cima no
+leque e nos cacos, na vitrine e no free shop; a tela do console saiu um arco: a face da tela, de 7 px de altura, mostrava pela UV da
+conta só a metade de cima da textura) e `d3-4a_j` (`teste_d3_4a_j`, das 21:18 às 21:25: o console com a textura inteira na face da tela,
+a tela redonda inteira, na vitrine, na torre civil e na base). Uma rodada de fotos de outra frente pode começar com o build inteiro
+rodando (a trava `cliente-modpack` só segura o começo do build: a 4R começou a dela às 21:11 de 12/11, um minuto depois de o build da 4A
+começar). Depois da revisão das 116 fotos pelo integrador (12/11/2026, ~23:00: a peça pequena tem de ocupar boa parte do quadro, na
+altura dos olhos, e os cortes que entraram sem foto), sem mexer no código: `d3-4a_k` (`teste_d3_4a_k`, das 23:05 às 23:13) e `d3-4a_l`
+(`teste_d3_4a_l`, das 23:22 às 23:35). ⚑ OS PONTOS DO TP SE LEEM NO SAVE: o mundo de teste é o mesmo em toda rodada (a semente e o
+código), então o bloco de cada peça (a latinha, o relógio, a cadeira de fio colada na mesa da 3I, os sacos dos silos) se acha nos saves
+das rodadas de antes (o `le_regiao.py`; para um save inteiro, o leitor que só abre as seções com o nome na paleta) e a câmera vai pelo tp
+no espectador. ⚑ A PEÇA PEQUENA PEDE OS OLHOS A ~1 BLOCO DO CHÃO: com os olhos a 1,6, a 2 ou 3 blocos, a latinha e os sacos ficavam
+pontinhos (a `_k`); com os pés 0,6 abaixo do piso e a câmera a 1 a 2 blocos, ocupam o quadro (a `_l`). O carrinho de bebê na fila do
+último voo não saiu: a busca da 2A só acha uma fila a até 32.000 (o terminal em -22651, -28544), e a fila não tem o carrinho da 4A; na
+conta, todas as filas a até 48.000 estão em terminais que já têm o carrinho da 1D (a 4A só põe o dela, colado num poste da serpentina,
+no terminal sem nenhum), e o primeiro da 4A fica a 52.607 blocos (14255, 45220). As fotos `d34_*` em `run/screenshots/` da pasta de build da
+frente; as legendas em `legendas_4a.json` (121 fotos em 6 pranchas). O
+`le_regiao.py` do integrador lê o bloco do save no ponto da conta: é o jeito de saber por que o mundo recusou.
+
 ### O conserto das respostas do dono (05/11/2026): as vitrines e os roteiros d3-respostas
 As vitrines ganharam o que as respostas pediam ver: a DA 3C, no fim (os de antes não andam), o item 17 (o carro-forte do banco com a porta de
 trás aberta e os malotes) e o 18 (o arrombado capotado): agora 19 itens, do 0 ao 18; a DA 3O põe o POSTE DE MADEIRA atrás dos transformadores
@@ -1572,6 +1654,32 @@ seccionadora na frente; o painel de lado, a menos de 1 bloco; o caminhão na dia
 a até 32.000, como na 2A; o "transformador", que acha o saqueado: o inteiro é o `transformador_no_poste`) e `d3-respostas_b`
 (`teste_d3_respostas_b`, das 11:52 às 11:59: o que faltou). As fotos `dresp_*` e `dresp_b_*`; as inválidas em
 `run/screenshots/invalidas_respostas/`.
+
+### A frente 4R (10/11/2026): o /dd decoracao4r e o roteiro d3-4r
+O `/dd decoracao4r` (IrNa4R): `origem X Z`, `ir COISA INDICE VISTA DIST ALT`, `contar RAIO`, `vitrine` e `vitrine ver N` (a VitrineDa4R:
+uma fileira por bloco da 4R, os estados com a frente para o oeste, a parede de concreto atrás). As COISAS: os prédios (a garagem e a
+desabada, o posto, a porta giratória e a estilhaçada, a gaiola, a teresa, a torre e a corda da torre, o heliponto, a tabela e a partida, a
+cabine, o skate, os frades e a pipa da praça; a garagem e o posto se veem por fora, o ponto a 1,5 da porta e da fachada; a teresa e a corda,
+pelo lado da parede de onde pendem), a rua e a rodovia (a fita de pregos e a partida, a pilha, o pisca, o cavalete partido, o cone esmagado, o
+pilarete e o arrancado, o frade da esquina, a vala na pista e na calçada, o tapume do lote, a pipa e o tênis no poste, o sinal de mastro e o
+caído, o lixão e o queimado, a pipa no fio) e as obras do mundo (a pista de obstáculos e o pórtico caído, as macas, os extintores, os
+tombadores, o barrilete, os fardos, a caçamba, a malha, os miúdos do pátio, o terceiro trilho, o auto de linha). As buscas alargam a 2.000,
+6.000, 16.000 e 32.000 (o fio e o terceiro trilho, até 6.000). O Frente4RNasBuscasTest mede cada uma a partir de (-2720, -4573), a semente
+20261003. O roteiro `mods/dev/roteiros/d3-4r.txt` (o mundo teste_d3_4r): 26 fotos da vitrine e 48 das coisas. A 1ª rodada (10/11/2026)
+esgotou os 20 minutos do roteiro na busca do sinal caído (dois minutos até 32.000, e nenhum: "TEMPO ESGOTADO"); o comando que não acha
+nada não para o roteiro, mas a foto seguinte sai do lugar de antes (apague-a). O que faltava foi no `d3-4r_b` (o mundo teste_d3_4r_b), com
+o sinal caído por último e as 11 fotos refeitas (a porta giratória sem o roxo da UV, a garagem e o posto por fora). No jogo, a pista de
+obstáculos, o pórtico caído, as macas e o extintor dos tanques não se acharam a até 32.000 da origem (no mundo dos testes, sim): as bases
+dependem do chão; essas ficam na vitrine e no Militar4RTest. A `d3-4r_c` (11/11/2026) refez o terceiro trilho com a visão noturna (no túnel, sem ela, a foto sai
+escura) e achou o tombador deitado dentro de um galpão (consertado: só a céu aberto); a `d3-4r_d`, o tombador depois do conserto, de
+cima. As fotos das buscas sem achado ficam fora, em `run/screenshots/descartadas_4r/` da pasta de build. Em 12/11/2026: a `d3-4r_e` (as coisas
+das bases a partir da base aérea do jogo: nenhuma), a `d3-4r_v` (a vitrine de novo: com uma fileira a cada 4, a câmera ficava atrás das
+paredes da fileira de antes; agora a cada 16, o corredor limpo), a `d3-4r_f` (a pilha tombada e o frade rolado, que estavam enterrados no
+modelo; o tapume de cima, que não deu) e a `d3-4r_g` (o sinal de mastro depois do conserto da construção, a pipa no fio). O leitor do save
+(`integrador/ler_save.py SAVE X Z RAIO Y0 Y1 filtro`) separa o bloco que falta do modelo que não aparece. Em 13/11/2026, a `d3-4r_h` (o pedido do
+integrador): a vitrine de PERTO pelo `tp` no modo espectador, a 3 blocos de cada grupo de 3 variantes e na altura dos olhos (124 fotos
+`d4r_vitrine_<peça>_<i>_<j>`, o canto da vitrine em -1200, 67, -4654, a mesma conta em cada rodada), a pipa da árvore pelos 4 lados (só a do
+outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira apaga as paredes da fileira de antes onde os z coincidem.
 
 ## Onde quebra, e como se percebe
 

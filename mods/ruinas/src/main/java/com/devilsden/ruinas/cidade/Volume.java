@@ -49,6 +49,30 @@ public final class Volume {
 
 	public void marcar(int x, int y, int z, int rumo, int tipo, int valor) {
 		this.marcas.add(new Marca(x, y, z, rumo & 3, tipo, valor));
+		this.indice = null;
+	}
+
+	/**
+	 * A marca da 4R (a decoração parte 3, a onda 4, 06/11/2026): o código da peça da 4R na célula (a forma, a parte, o estado, a cor: o
+	 * Obras4R), que a Construcao lê para escolher o bloco. Nenhuma célula muda por ela.
+	 */
+	public static final int MARCA_4R = 40;
+	private java.util.Map<Long, Marca> indice;
+
+	/** A marca do tipo na célula, ou null (o índice é feito na primeira pergunta e refeito depois de uma marca nova). */
+	public Marca marcaEm(int x, int y, int z, int tipo) {
+		if (this.indice == null) {
+			java.util.Map<Long, Marca> m = new java.util.HashMap<>();
+			for (Marca k : this.marcas) {
+				m.put(chave(k.x(), k.y(), k.z(), k.tipo()), k);
+			}
+			this.indice = m;
+		}
+		return this.indice.get(chave(x, y, z, tipo));
+	}
+
+	private static long chave(int x, int y, int z, int tipo) {
+		return ((long) (x & 0xFFFF) << 40) ^ ((long) (y & 0xFFF) << 28) ^ ((long) (z & 0xFFFF) << 12) ^ (tipo & 0xFFF);
 	}
 
 	public java.util.List<Marca> marcas() {

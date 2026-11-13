@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,forma=0": {
+   "model": "devilsden_ruinas:block/giroflex_0"
+  },
+  "facing=east,forma=0": {
+   "model": "devilsden_ruinas:block/giroflex_0",
+   "y": 90
+  },
+  "facing=south,forma=0": {
+   "model": "devilsden_ruinas:block/giroflex_0",
+   "y": 180
+  },
+  "facing=west,forma=0": {
+   "model": "devilsden_ruinas:block/giroflex_0",
+   "y": 270
+  },
+  "facing=north,forma=1": {
+   "model": "devilsden_ruinas:block/giroflex_1"
+  },
+  "facing=east,forma=1": {
+   "model": "devilsden_ruinas:block/giroflex_1",
+   "y": 90
+  },
+  "facing=south,forma=1": {
+   "model": "devilsden_ruinas:block/giroflex_1",
+   "y": 180
+  },
+  "facing=west,forma=1": {
+   "model": "devilsden_ruinas:block/giroflex_1",
+   "y": 270
+  },
+  "facing=north,forma=2": {
+   "model": "devilsden_ruinas:block/giroflex_2"
+  },
+  "facing=east,forma=2": {
+   "model": "devilsden_ruinas:block/giroflex_2",
+   "y": 90
+  },
+  "facing=south,forma=2": {
+   "model": "devilsden_ruinas:block/giroflex_2",
+   "y": 180
+  },
+  "facing=west,forma=2": {
+   "model": "devilsden_ruinas:block/giroflex_2",
+   "y": 270
+  },
+  "facing=north,forma=3": {
+   "model": "devilsden_ruinas:block/giroflex_3"
+  },
+  "facing=east,forma=3": {
+   "model": "devilsden_ruinas:block/giroflex_3",
+   "y": 90
+  },
+  "facing=south,forma=3": {
+   "model": "devilsden_ruinas:block/giroflex_3",
+   "y": 180
+  },
+  "facing=west,forma=3": {
+   "model": "devilsden_ruinas:block/giroflex_3",
+   "y": 270
+  }
+ }
+}

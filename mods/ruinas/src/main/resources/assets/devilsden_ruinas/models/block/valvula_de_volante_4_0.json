@@ -1,0 +1,240 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "devilsden_ruinas:block/r4_ferro_fundido",
+  "f": "devilsden_ruinas:block/r4_ferro_fundido",
+  "w": "devilsden_ruinas:block/r4_volante",
+  "p": "devilsden_ruinas:block/r4_tubo_de_treino",
+  "particle": "devilsden_ruinas:block/r4_volante"
+ },
+ "elements": [
+  {
+   "from": [
+    4.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    12.0,
+    1.0,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    11.0
+   ],
+   "to": [
+    12.0,
+    1.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    5.0,
+    1.0,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    12.0,
+    1.0,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    0.0,
+    5.0
+   ],
+   "to": [
+    8.5,
+    0.8,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    0.0,
+    7.5
+   ],
+   "to": [
+    11.0,
+    0.8,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#w",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#w",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

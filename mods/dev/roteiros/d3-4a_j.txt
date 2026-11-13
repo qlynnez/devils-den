@@ -1,0 +1,46 @@
+# A FRENTE 4A (12/11/2026): a rodada de fotos 10, o console de radar com a tela redonda INTEIRA (a face da tela com a textura inteira: pela UV da conta, a caixa da tela mostrava só a metade de cima do círculo, um arco), num mundo NOVO (teste_d3_4a_j), a semente 20261003, no código final: a vitrine e o mundo (a torre civil e a sala de rádio da base).
+mundo teste_d3_4a_j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4a vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 2: console_de_radar (4)
+comando dd decoracao4a vitrine ver 2 0
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_0_2
+comando dd decoracao4a vitrine ver 2 0
+comando tp @s ~0.80 ~-1.80 ~-1.00 -74 18
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_0_2_b
+comando dd decoracao4a vitrine ver 2 1
+comando tp @s ~0.80 ~-1.50 ~-1.00 -74 27
+sincronizar 2000
+esperar 60
+foto d34_vitrine_console_de_radar_3_3
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir console_torre 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_torre_0
+comando dd decoracao4a ir console_torre 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_console_torre_1
+comando dd decoracao4a ir console_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_base_0

@@ -1,6 +1,6 @@
 ---
 title: O desenho de 12 pixels engana; confira na prévia se ele lê como o objeto
-atualizado: 06/11/2026
+atualizado: 12/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não se entende no jogo" · "a textura parece outra coisa"
@@ -35,6 +35,11 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
   inteiro (a textura do vidro quebrado da 2S é quase opaca: o estourado se lê pelo vidro que FALTA, os cacos presos no caixilho); os
   blocos de concreto, duas latas (a UV cortada repartia os furos entre os blocos). O que define o objeto (o visor, a curva, o furo, a
   falta) entra no modelo antes da foto.
+- **12/11/2026, a frente 4A (o painel deitado e a UV fora do bloco):** no julgamento final, o console de radar voltou por três coisas:
+  a tela redonda, escura no gabinete escuro, não se lia; a mesa com os dois mostradores brancos do painel de hoje tinha cara de fogão; e
+  a face da tela, de 7 px de altura, mostrava só um arco, porque a UV que o gerador calculava saía do bloco e cortava a textura na
+  metade de cima. O conserto: a moldura redonda clara, a textura inteira na tela e uma mesa própria. O leque do expositor tombado saía
+  cinza pelo mesmo defeito de UV, e os cacos da torre de perfumes tombada também; refeitos nas rodadas `d3-4a_i` e `_j`.
 
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),

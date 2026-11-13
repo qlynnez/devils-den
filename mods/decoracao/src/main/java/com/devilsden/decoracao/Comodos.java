@@ -74,6 +74,12 @@ public final class Comodos {
 		 * no corte dos andares (Comodos.aCeuAberto): as células sem teto (o teto 0), os móveis gastos pelo tempo. False no cômodo de sempre.
 		 */
 		public boolean aCeuAberto;
+		/**
+		 * A ALA DE ANTES DO CORTE (a frente 4A da decoração parte 3, 06/11/2026: Aeroporto4A.cortar): a ala de cima do terminal de que saíram
+		 * a imigração, o free shop e a revistaria; as receitas de sempre leem esta, inteira (Interiores.semCorte), e nada delas anda. Null no
+		 * cômodo de sempre.
+		 */
+		public Comodo antesDoCorte;
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
 			this.y = y;

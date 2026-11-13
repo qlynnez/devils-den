@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mochila_v3",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_mochila_verde_gasto",
+    "d34_mochila_verde": "devilsden_decoracao:block/d34_mochila_verde_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

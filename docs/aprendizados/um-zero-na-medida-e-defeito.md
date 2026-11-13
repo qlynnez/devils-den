@@ -1,6 +1,6 @@
 ---
 title: Um zero na medida é defeito: todo item novo tem um teste que exige ao menos um no mundo de amostra
-atualizado: 06/11/2026
+atualizado: 13/11/2026
 forca: FORTE
 tema: build
 responde: "os testes passaram, mas não aparece nenhum" · "a medida deu 0" · "o teste de não encostar passou" · "todos verdes e a foto vazia" · "é só raro" · "a variante saiu sem a marca dela"
@@ -31,6 +31,12 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
   pedia o TELHADO no alto, e o sobrado tem a LAJE no último andar (a sonda do Volume no y do topo dos prédios da amostra); sem o zero,
   a laje nunca teria nascido. E "o armário aéreo na área de serviço: 0 de 2 lugares": a área de serviço quase só nasce nos
   apartamentos do edifício; o mínimo pede a amostra com o lugar (mais 400 edifícios só para ele), não a troca da chance.
+- **10/11/2026, a frente 4A (dois zeros no jogo):** na 1ª rodada, a busca do jogo não achou nenhum medidor de bagagem: ele saiu no
+  mundo só depois de ir para os portões (40% deles). E o macaco erguido debaixo da asa deu zero no mundo com a conta dizendo que ele
+  estava lá: ia no meio do hangar, e o mundo, sem a asa em cima, o trocava pelo comum. Virou a conta do mundo, pelo plano dos aviões
+  ([[a-conta-nao-e-o-mundo]]).
+- **10 a 12/11/2026, a frente 4R (dois zeros e um raro):** o terceiro trilho e o extintor dos tanques mediram zero e eram defeito.
+  As macas, zero na primeira amostra, eram só raras: 9 barracas.
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de

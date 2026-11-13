@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "corpo": "devilsden_ruinas:block/cone_corpo",
+  "faixa": "devilsden_ruinas:block/cone_faixa",
+  "base": "devilsden_ruinas:block/cone_base",
+  "particle": "devilsden_ruinas:block/cone_corpo"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    1.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#base"
+    },
+    "south": {
+     "texture": "#base"
+    },
+    "east": {
+     "texture": "#base"
+    },
+    "west": {
+     "texture": "#base"
+    },
+    "up": {
+     "texture": "#base"
+    },
+    "down": {
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.0,
+    3.0
+   ],
+   "to": [
+    13.0,
+    2.5,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#corpo"
+    },
+    "south": {
+     "texture": "#corpo"
+    },
+    "east": {
+     "texture": "#corpo"
+    },
+    "west": {
+     "texture": "#corpo"
+    },
+    "up": {
+     "texture": "#corpo"
+    },
+    "down": {
+     "texture": "#corpo"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    2.5,
+    4.0
+   ],
+   "to": [
+    12.0,
+    3.0,
+    11.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#faixa"
+    }
+   }
+  }
+ ]
+}

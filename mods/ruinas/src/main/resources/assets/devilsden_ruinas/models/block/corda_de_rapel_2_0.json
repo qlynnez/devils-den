@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "devilsden_ruinas:block/r4_corda",
+  "m": "devilsden_ruinas:block/r4_mosquetao",
+  "particle": "devilsden_ruinas:block/r4_corda"
+ },
+ "elements": [
+  {
+   "from": [
+    7.0,
+    1.5,
+    13.8
+   ],
+   "to": [
+    9.0,
+    16.0,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#c",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    0.0,
+    9.0
+   ],
+   "to": [
+    11.0,
+    1.5,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#c",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#c",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

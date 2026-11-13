@@ -1,0 +1,56 @@
+# A FRENTE 4A (12/11/2026): a rodada de fotos 12, as refeitas da d3-4a_k mais perto e mais baixo, num mundo NOVO (teste_d3_4a_l), a semente 20261003, no código final (o main), sem mexer no código. Na d3-4a_k, as peças pequenas (os sacos e as canecas dos silos, a latinha da base e a da indústria, o carrinho de mão, a mochila) saíram pequenas no quadro: aqui a câmera vai a 1 a 2 blocos, com os olhos a ~1 bloco do chão (o espectador com os pés abaixo do piso). E três sondas das filas do último voo além de 32.000 (a busca da 2A só alcança uma, sem o carrinho da 4A): o tp alto sobre os terminais com a fila e o carrinho na conta do teste, para o save mostrar se o carrinho está colado na serpentina no jogo.
+mundo teste_d3_4a_l 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+comando gamemode spectator
+# a mochila no quarto do edifício (em -2688, 93, -4504)
+comando tp @s -2686.4 92.4 -4504.0 66 27
+sincronizar 25000
+esperar 416
+foto d34_mochila_quarto_0
+comando tp @s -2686.0 92.4 -4504.6 54 18
+sincronizar 6000
+esperar 200
+foto d34_mochila_quarto_1
+# o carrinho de mão no galpão do armazém (em -2845, 63, -8704)
+comando tp @s -2842.7 62.4 -8703.5 90 21
+sincronizar 25000
+esperar 416
+foto d34_carrinho_galpao_0
+# os sacos e as canecas no pé dos silos (dois em -10032, 64, 4374 e 4375; um em -10038, 64, 4368)
+comando tp @s -10033.3 63.4 4375.0 -90 23
+sincronizar 25000
+esperar 600
+foto d34_silos_0
+comando tp @s -10039.6 63.4 4369.1 -106 19
+sincronizar 6000
+esperar 200
+foto d34_silos_1
+# a latinha no térreo do escritório da entrada do mesmo distrito (em -10065, 64, 4528)
+comando tp @s -10064.5 63.1 4527.5 0 31
+sincronizar 6000
+esperar 300
+foto d34_miudo_industria_0
+# a latinha na sala de rádio da base, ao pé do console (em 33386, 71, 21320)
+comando tp @s 33387.5 70.1 21321.0 117 29
+sincronizar 25000
+esperar 600
+foto d34_miudo_base_0
+# as sondas das filas do último voo (os terminais da conta do teste com a fila e um carrinho; só para o save)
+comando tp @s 22764.5 110 -38025.5 0 90
+sincronizar 25000
+esperar 300
+foto d34_sonda_fila_1
+comando tp @s 4901.5 110 -48351.5 0 90
+sincronizar 25000
+esperar 300
+foto d34_sonda_fila_2
+comando tp @s 15309.5 110 39936.5 0 90
+sincronizar 25000
+esperar 300
+foto d34_sonda_fila_3

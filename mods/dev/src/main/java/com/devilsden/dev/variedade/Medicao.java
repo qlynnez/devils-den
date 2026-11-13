@@ -138,6 +138,7 @@ public final class Medicao {
 		Map<String, BloqueiosMilitares.Bloqueio> militares = new TreeMap<>();
 		Map<Planta, Boolean> plantasLonge = new IdentityHashMap<>();
 		Map<Long, PlantaDoAterroSanitario> aterros = new TreeMap<>();
+		Map<Long, com.devilsden.ruinas.estrada.Lixao4R.Lixao> lixoes = new TreeMap<>();
 		for (long k : vista.ladrilhosLonge) {
 			int x0 = (int) (k >> 32) * 256;
 			int z0 = (int) k * 256;
@@ -176,6 +177,18 @@ public final class Medicao {
 			}
 			for (PlantaDoAterroSanitario a : AterrosSanitariosDoMundo.de(r).perto(x0, z0, x1, z1, 0)) {
 				aterros.put(a.sitio().semente(), a);
+			}
+			// o lixão da vila (a 4R, 10/11/2026: as raras de longe), pelo retângulo da mancha
+			for (com.devilsden.ruinas.estrada.Lixao4R.Lixao l : com.devilsden.ruinas.estrada.Lixao4R.perto(r, x0, z0, x1, z1, 0)) {
+				lixoes.put(l.vila().semente(), l);
+			}
+		}
+		for (com.devilsden.ruinas.estrada.Lixao4R.Lixao l : lixoes.values()) {
+			if (vista.ve(l.x0(), l.z0(), l.x1(), l.z1())) {
+				visto.contar("rara:lixao", 1);
+			}
+			if (vista.veDeLonge(l.x0(), l.z0(), l.x1(), l.z1())) {
+				visto.contar("longe:lixao", 1);
 			}
 		}
 		// o aterro sanitário regional (a 2A, 17/10/2026: "o aterro raro como o presídio"), pela cerca do sítio; a forma na família "aterro"

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/miudos_dos_silos",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_saco_de_cimento_gasto",
+    "d33_saco_de_cimento": "devilsden_decoracao:block/d33_saco_de_cimento_gasto"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
-atualizado: 06/11/2026
+atualizado: 13/11/2026
 forca: ÚTIL
 tema: build
 responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos"
@@ -30,6 +30,13 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   `TrensTest`, o `VagoesDoMetroTest` e o `VariacoesTest`): os 12 tipos novos (os desenhos que o `DesenhoDoModelo` guarda até o fim da
   suíte) e as contas da 4C no `Estacionar` somaram ao que as classes de antes deixam vivo. Foi a 3.584 MB; o que segura memória entre
   as classes segue para investigar.
+- **11/11/2026, a frente 4A (o executor da decoração):** o 1º build inteiro da 4A caiu sem memória no executor dos testes da
+  decoração, ainda nos 512 MB do Gradle. Foi a 2.560 MB, e o build de 12/11/2026 passou: 1.164 casos em 201 classes, nenhuma falha.
+- **10 a 13/11/2026, a frente 4R (o executor, o `--tests` e o XML em dia):**
+  - O executor dos testes das Ruínas e o do dev foram a 2.560 MB, porque caíam sem memória no fim do build inteiro.
+  - O `--tests` depois do `build`, na mesma linha do Gradle, falha: o filtro pede o `:carros:test` antes.
+  - Um teste em dia guarda o XML do build anterior. No build final, as Ruínas não rodaram (as entradas eram iguais às do build da
+    junção), e o XML delas é o daquele build.
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).

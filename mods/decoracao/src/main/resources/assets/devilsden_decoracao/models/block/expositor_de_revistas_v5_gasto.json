@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/expositor_de_revistas_v5",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_expositor_gasto",
+    "d34_expositor": "devilsden_decoracao:block/d34_expositor_gasto",
+    "d34_revistas": "devilsden_decoracao:block/d34_revistas_gasto"
+  }
+}

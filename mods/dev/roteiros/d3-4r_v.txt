@@ -1,0 +1,121 @@
+# A FRENTE 4R, a vitrine de novo (12/11/2026): a VitrineDa4R com uma fileira a cada 16 em x e o corredor da câmera limpo (a da d3-4r
+# mostrava os pilares da fileira de antes). O mundo NOVO teste_d3_4r_v (a mesma semente).
+mundo teste_d3_4r_v 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r vitrine
+sincronizar 12000
+esperar 400
+comando dd decoracao4r vitrine ver 0
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_teresa
+comando dd decoracao4r vitrine ver 1
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_escada
+comando dd decoracao4r vitrine ver 4
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_porta_giratoria
+comando dd decoracao4r vitrine ver 6
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_gaiola
+comando dd decoracao4r vitrine ver 7
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_tabela
+comando dd decoracao4r vitrine ver 8
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cabine
+comando dd decoracao4r vitrine ver 10
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_rampa_de_skate
+comando dd decoracao4r vitrine ver 12
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_fita_de_pregos
+comando dd decoracao4r vitrine ver 13
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cones
+comando dd decoracao4r vitrine ver 14
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cavalete_pisca
+comando dd decoracao4r vitrine ver 15
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_pilarete
+comando dd decoracao4r vitrine ver 16
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_manilha
+comando dd decoracao4r vitrine ver 17
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_pipa
+comando dd decoracao4r vitrine ver 18
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_obstaculo
+comando dd decoracao4r vitrine ver 19
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_maca
+comando dd decoracao4r vitrine ver 20
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cadeira
+comando dd decoracao4r vitrine ver 21
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_extintor
+comando dd decoracao4r vitrine ver 22
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_tombador
+comando dd decoracao4r vitrine ver 23
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_valvula
+comando dd decoracao4r vitrine ver 24
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cacamba
+comando dd decoracao4r vitrine ver 26
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_furo
+comando dd decoracao4r vitrine ver 27
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_fardo
+comando dd decoracao4r vitrine ver 28
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_miudos
+comando dd decoracao4r vitrine ver 29
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_terceiro_trilho
+comando dd decoracao4r vitrine ver 30
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_sinal_do_tunel
+comando dd decoracao4r vitrine ver 31
+sincronizar 2000
+esperar 60
+foto d4r_vitrine_cabeca_do_sinal
+comando dd decoracao4r origem -2720 -4573

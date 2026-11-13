@@ -1,6 +1,6 @@
 # A lista da decoração parte 3 (o que entra no jogo)
 
-atualizado: 06/11/2026
+atualizado: 10/11/2026
 cobre: a lista executável da decoração parte 3 (o pedido do dono de 17/10/2026): as 10 pendências da atualização de variação que o dono aprovou; os 289 itens aceitos no [[julgamento-1]] (279 decorações e 10 capacidades), agrupados por área e, dentro dela, por tipo de trabalho, cada um com o id, o nome, a frente que faz, a ficha, o onde, a raridade, as variações e a prioridade; as 11 bases (as capacidades sem id que os itens pedem); os desenhos compartilhados; as perguntas ao dono com o padrão; a estimativa do custo; e a execução em 4 ondas com o mapa de quem é dono de que arquivo. Só leitura e este arquivo: nada foi rodado (a máquina do dono estava renderizando um vídeo). Em 18/10/2026: as respostas do dono às 13 perguntas (a seção 5), os acréscimos delas (a seção 1.1) e os itens sem as restrições que o agente tinha inventado ([[sem-restricoes-inventadas]]); o plano da onda 1 em [[plano-onda1]]
 
 **O pedido do dono** (17/10/2026, [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3"): a lista de tudo o que
@@ -176,7 +176,7 @@ objeto pequeno e a cena.
 
 #### Estrutura nova
 
-- [ ] **C** `base_comunitaria` — a cabine da polícia na praça · **4R** · [EM 8]
+- [x] **C** `base_comunitaria` — a cabine da polícia na praça · **4R** · [EM 8]
   Onde: a praça, o parque, a avenida · rara. Variações: a cabine de chapa (60%) ou a de contêiner pintado com a farda (40%); a porta fechada,
   aberta ou arrancada; o giroflex inteiro, sem a lente ou caído; as grades arrombadas; tombada, arrancada da base (5%). A peça no desenho da
   PRACA e do PARQUE; a decoração reconhece o cômodo coberto (o PLANTAO).
@@ -222,7 +222,7 @@ objeto pequeno e a cena.
 - [ ] **C** `maquina_de_costura` — a industrial e a de pedal · **4S** · [LA 34]
   Onde: a oficina do presídio (comum nela), a loja de roupa, a casa. Variações: a industrial e a de pedal (2 desenhos); a cabeça caída no
   chão; tombada; os retalhos de pano no chão; coberta com um pano. Com ela nasce a oficina de costura dos `comodos_do_presidio`.
-- [ ] **C** `fita_de_pregos` — o tapete de pregos na faixa · **4R** (+4C) · [EM 4]
+- [x] **C** `fita_de_pregos` — o tapete de pregos na faixa · **4R** (+4C) · [EM 4]
   Onde: os bloqueios policiais · ocasional. Variações: esticada atravessando a faixa; meio recolhida; arrastada torta; partida; desbotada;
   o carro da fila parado em cima com os pneus da frente no aro (o `NoBloqueio`, sem mudar o sorteio de antes).
 
@@ -236,7 +236,7 @@ objeto pequeno e a cena.
 - [x] **C** `acessorios_da_viatura` — a antena, o farol de busca, o giroflex arrancado, o microfone, o colete · **4C** · [EM 3]
   Onde: as viaturas · comum a rara. Variações: a antena reta, torta ou partida; o farol para a frente ou de lado; o giroflex torto, pendurado
   ou no chão (a peça solta); o microfone só com a porta aberta; o colete no capô, no teto ou no chão. Conferir se a textura de 256 cabe.
-- [ ] **C** `estados_do_cone_e_do_cavalete` — os cones empilhados, o pisca, o partido, o esmagado · **4R** · [EM 6]
+- [x] **C** `estados_do_cone_e_do_cavalete` — os cones empilhados, o pisca, o partido, o esmagado · **4R** · [EM 6]
   Onde: os bloqueios, o quartel, o pátio, o porta-malas · ocasional. Variações: a pilha de 2 a 4, tombada, com um cone caído ao lado; o
   cavalete com o pisca inteiro, quebrado ou sem; o cavalete partido; o cone esmagado (no bloqueio da viatura batida). A decoração empresta a
   pilha na garagem.
@@ -259,7 +259,7 @@ objeto pequeno e a cena.
   Onde: o pátio de trás da delegacia (pede a base 11) · ocasional. Variações: só motos (o cemitério de motos); motos e carros; o monte em 2
   alturas com as rodas para o alto; a fileira certinha; meio vazio (3 motos e a mancha de óleo); a viatura velha sem rodas (10%). Um lugar
   novo no Carros, no molde do `NoPresidio`; a moto sem roda vale só aqui.
-- [ ] **C** `teresa` — os lençóis amarrados da fuga · **4R** · [EM 22]
+- [x] **C** `teresa` — os lençóis amarrados da fuga · **4R** · [EM 22]
   Onde: o muro da delegacia, a muralha e a cela do presídio · raríssima. Variações: até o chão; curta (não chegou); partida, o resto
   amontoado no pé do muro; na janela da cela; duas lado a lado; o colchão dobrado sobre a concertina (da `corda_de_lencois`, fundida). O bloco
   de pendurar, sem colisão, no fim do desenho da delegacia e do presídio.
@@ -301,10 +301,10 @@ objeto pequeno e a cena.
 - [ ] **C** `suporte_de_epr` — os cilindros e as máscaras de respiração · **4S** · [EM 24]
   Onde: o quartel · ocasional. Variações: cheio (3); com 1 ou 2 lugares vazios; um conjunto caído na frente; o visor trincado; o cilindro
   solto rolado no chão (20%).
-- [ ] **C** `escada_prolongavel` — a escada de bombeiro no suporte, encostada ou caída · **4R** · [EM 27]
+- [x] **C** `escada_prolongavel` — a escada de bombeiro no suporte, encostada ou caída · **4R** · [EM 27]
   Onde: a torre de treino; a garagem (emprestada) · ocasional. Variações: 1 ou 2 no suporte; a de alumínio ou a de madeira; caída; um degrau
   quebrado; dobrada. Bloco das Ruínas (a torre é ao ar).
-- [ ] **C** `mangueiras_e_corda_da_torre` — o que pende da torre de treino · **4R** · [EM 31]
+- [x] **C** `mangueiras_e_corda_da_torre` — o que pende da torre de treino · **4R** · [EM 31]
   Onde: a torre de treino · comum nela. Variações: 1 a 3 mangueiras; uma caída amontoada no pé; a corda inteira, partida ou enrolada no
   chão; duas cordas; nada (30%). A arte da mangueira é a da `mangueira_enrolada` de hoje.
 - [ ] **C** `abrigo_de_mangueira` — a caixa de incêndio de parede · **4S** · [EM 34]
@@ -362,7 +362,7 @@ objeto pequeno e a cena.
   Onde: a base (o radar na base aérea) · comum na base. Variações: o mastro inteiro com os estais (base 7); partido, a metade de cima no
   chão; caído; a parabólica inteira ou rachada; o radar no pedestal ou tombado. O `Material` de hoje; as partes novas no fim do
   `DesenhosDaBase`; a casinha da sala de rádio.
-- [ ] **C** `pista_de_obstaculos` — a pista de obstáculos · **4R** · [MI 35] ◆
+- [x] **C** `pista_de_obstaculos` — a pista de obstáculos · **4R** · [MI 35] ◆
   Onde: o batalhão, a base aérea (o pátio que o doc 16 diz vazio demais) · ocasional. Variações: o muro de tábuas; o pórtico com as
   correntes; as barras; a trave; o arame baixo; o pórtico caído. Nenhum boneco nem alvo.
 
@@ -401,22 +401,22 @@ objeto pequeno e a cena.
 - [x] **B** `ourico` — o ouriço e o dente de concreto · **2B** · [MI 30]
   Onde: os bloqueios militares, a portaria das bases · ocasional. Variações: o ouriço de pé, tombado ou meio enterrado; o dente inteiro ou
   partido com o vergalhão; a fila arrastada para o acostamento. Obstáculo, não arma; nenhum carro em cima (a reserva da Frota).
-- [ ] **C** `caldeirao_basculante` — o caldeirão de 100 litros do rancho · **4A** · [MI 8]
+- [x] **C** `caldeirao_basculante` — o caldeirão de 100 litros do rancho · **4A** · [MI 8]
   Onde: os refeitórios da base, do presídio e da indústria · ocasional. Variações: de pé com a tampa aberta; basculado; sem a tampa; sem o
   volante; o par emendado. Seco.
-- [ ] **C** `maca_de_lona` — a maca de campanha · **4R** · [MI 10]
+- [x] **C** `maca_de_lona` — a maca de campanha · **4R** · [MI 10]
   Onde: a barraca hospital, a garagem, a enfermaria da base · ocasional. Variações: no chão; nos cavaletes; de pé encostada; dobrada; só a
   armação. Não é a `maca` da parte 2.
-- [ ] **C** `plataforma_de_manutencao` — a escada com o patamar e as rodinhas · **4A** · [MI 20]
+- [x] **C** `plataforma_de_manutencao` — a escada com o patamar e as rodinhas · **4A** · [MI 20]
   Onde: o hangar do caça, a garagem militar, o hangar civil · ocasional. Variações: a amarela; a cinza; sem o guarda-corpo de um lado;
   tombada; encostada na parede ou no motor; um degrau faltando (da plataforma do aeroporto, fundida).
-- [ ] **C** `extintor_sobre_rodas` — a carreta de pó · **4R** · [MI 21]
+- [x] **C** `extintor_sobre_rodas` — a carreta de pó · **4R** · [MI 21]
   Onde: o heliponto, a linha de voo, o hangar, os tanques · ocasional. Variações: de pé; a mangueira caída; tombado de costas; sem uma roda;
   desbotado quase rosa.
-- [ ] **C** `console_de_radar` — o console da tela redonda · **4A** · [MI 26]
+- [x] **C** `console_de_radar` — o console da tela redonda · **4A** · [MI 26]
   Onde: a torre da base, a sala de rádio; a torre civil · ocasional. Variações: inteiro com o capuz; a tela trincada; a tela arrancada (o
   buraco com os fios); o de duas telas; tombado. Apagado.
-- [ ] **C** `cadeira_de_campanha` — a cadeira de lona · **4R** · [MI 28]
+- [x] **C** `cadeira_de_campanha` — a cadeira de lona · **4R** · [MI 28]
   Onde: o acampamento, o ninho, a guarita · ocasional. Variações: aberta na frente da mesa; tombada de costas; dobrada encostada ou deitada;
   sem a lona; a areia.
 
@@ -435,7 +435,7 @@ objeto pequeno e a cena.
   Onde: o hangar do caça, a linha de voo · ocasional. Variações: a escada encostada; as capas com as fitas; a capa do canopi; os calços; no
   macaco tripé; sem a turbina (o `motor_no_berco` ao lado); o canopi solto no chão; o tanque no carrinho. O calço e o macaco nascem aqui como
   extras do modelo (a seção 4); o `Pinturas.coerenteMilitar` casa os extras com o trem.
-- [ ] **C** `armario_do_soldado` — o armário oliva com o porta-cadeado · **4A** · [MI 3]
+- [x] **C** `armario_do_soldado` — o armário oliva com o porta-cadeado · **4A** · [MI 3]
   Onde: o alojamento, a sala de rádio, a garagem · comum no alojamento. Variações: o cinza de antes; o oliva fechado; o aberto e o arrombado
   (pelo `estado_aberto`); o tombado. Pede a base 6 (a variante num guardado).
 - [x] **C** `helicoptero_amarrado_e_de_resgate` — o amarrado, o de resgate e o escorado · **4C** · [MI 27]
@@ -503,12 +503,12 @@ objeto pequeno e a cena.
 
 #### Estrutura nova
 
-- [ ] **C** `posto_de_saude` — o posto de saúde, o tipo de prédio novo · **4R** (+4S) · [SA 33]
+- [x] **C** `posto_de_saude` — o posto de saúde, o tipo de prédio novo · **4R** (+4S) · [SA 33]
   Onde: as vilas sem hospital, as metrópoles · ocasional. Variações: inteiro; meio desabado; com o muro e o portão; com a van na frente; sem
   a odontologia; sem a farmácia básica. O `Predio.Tipo` novo e a linha no `Ambiente.POR_NOME` no mesmo commit (a reserva da onda 4); os
   ambientes ESPERA_DO_POSTO, CONSULTORIO, SALA_DE_VACINA, SALA_DE_CURATIVO, ODONTOLOGIA e FARMACIA_BASICA; o letreiro sem palavra; a van
   pelo `NaFrente`.
-- [ ] **C** `heliponto_completo` — a biruta, as luzes e o helicóptero de resgate · **4R** (+4C) · [SA 38]
+- [x] **C** `heliponto_completo` — a biruta, as luzes e o helicóptero de resgate · **4R** (+4C) · [SA 38]
   Onde: a laje do hospital · ocasional; raríssimo o helicóptero. Variações: só a biruta; a biruta e as luzes; com a tela; a biruta caída; o
   helicóptero pousado (a pintura de resgate do `helicoptero_amarrado_e_de_resgate`); tombado com o rotor partido. Os blocos do aeroporto no
   desenho do hospital; o helicóptero por um lugar novo do Carros (a laje).
@@ -642,7 +642,7 @@ objeto pequeno e a cena.
   levantada; o vão (duas placas faltando, a corrente e os roletes à mostra); a mala esquecida em cima; as placas arrancadas no chão em volta;
   a ilha com o número pintado (a ?1 respondida; o `numero_na_parede`, da 1R); a cena rara "a restituição esquecida" (as malas abertas, o carrinho de bagagem
   tombado: 20%, com as malas novas da onda 2). Bloco novo das Ruínas; o `PrediosDoAeroporto` troca a CHAPA do anel por ele.
-- [ ] **C** `esteira_rolante_plana` — a passarela rolante parada · **4A** · [AE 4]
+- [x] **C** `esteira_rolante_plana` — a passarela rolante parada · **4A** · [AE 4]
   Onde: os corredores das alas do internacional · 50% dos internacionais. Variações: a ponta; o meio; o meio sem o vidro de um lado (os
   cacos no piso); o corrimão arrancado; a ponta sem o pente (o fosso desenhado); a mala de bordo esquecida. O arranjo novo da linha contínua.
 
@@ -705,25 +705,25 @@ objeto pequeno e a cena.
 - [x] **B** `carrinho_de_bagagem` — o carrinho de bagagem e a fila encaixada · **2A** · [AE 21]
   Onde: o saguão, a restituição · 60% dos saguões. Variações: vazio; com a mala e a bolsa; com a mochila; a fila de três encaixados (as
   vizinhas emendam a fila de 6 a 12); tombado; sem uma roda.
-- [ ] **C** `maquina_de_embalar_malas` — a plastificação: o prato, o mastro, o filme verde · **4A** · [AE 7]
+- [x] **C** `maquina_de_embalar_malas` — a plastificação: o prato, o mastro, o filme verde · **4A** · [AE 7]
   Onde: o saguão, perto da porta · 35 a 55% dos terminais. Variações: inteira; o filme rasgado; o rolo sumido; a mala embrulhada esquecida
   no prato; tombada; a mala e a caixa embrulhadas soltas pelo saguão.
-- [ ] **C** `guarda_volumes` — a parede de armários de moeda (o guardado do terminal) · **4A** · [AE 17]
+- [x] **C** `guarda_volumes` — a parede de armários de moeda (o guardado do terminal) · **4A** · [AE 17]
   Onde: o saguão · 50% dos terminais. Variações: todas fechadas (o guardado com o loot); metade arrombada; todas arrombadas; as portinhas no
   chão; as 3 cores, uma por terminal.
-- [ ] **C** `torre_de_perfumes` — a gôndola de vidro do free shop · **4A** · [AE 18]
+- [x] **C** `torre_de_perfumes` — a gôndola de vidro do free shop · **4A** · [AE 18]
   Onde: a cara FREE SHOP (o internacional: com ela nasce a cara) · define a cara. Variações: cheia; saqueada; quebrada (as
   `garrafas_quebradas` emprestadas); tombada; a de parede. Os frascos sem rótulo.
-- [ ] **C** `expositor_de_revistas` — a estante em degraus da revistaria · **4A** · [AE 19]
+- [x] **C** `expositor_de_revistas` — a estante em degraus da revistaria · **4A** · [AE 19]
   Onde: a cara REVISTARIA (com ele nasce a cara); a banca de jornal · define a cara. Variações: cheio; revirado (os `livros_caidos`
   emprestados); vazio; tombado com as revistas em leque; o de ilha. As revistas são as do `jornal_dobrado`.
-- [ ] **C** `cabine_de_imigracao` — o cubículo da imigração, sem país · **4A** · [AE 20]
+- [x] **C** `cabine_de_imigracao` — o cubículo da imigração, sem país · **4A** · [AE 20]
   Onde: o internacional (com ela nasce a IMIGRACAO) · define a imigração. Variações: inteira; o vidro estilhaçado (a 2G); a portinhola
   arrancada; os papéis espalhados; revirada.
 - [x] **C** `carrinho_de_bebe` — o carrinho de bebê, sempre vazio · **1F** (+1D) · [AE 26] ⚑
   Onde: a fila, o portão, a restituição; a sala e a praça · raro, no máximo 1 por terminal. Variações: a capota erguida ou baixada; dobrado;
   tombado; sem uma roda; as 3 cores. A ?5 respondida (18/10/2026): no aeroporto e, bem menos, nas ruas; sobe para a onda 1 (a arte e as ruas da 1F, o aeroporto da 1D: o [[plano-onda1]]).
-- [ ] **C** `macaco_de_aviao` — o macaco tripé amarelo · **4A** · [AE 35]
+- [x] **C** `macaco_de_aviao` — o macaco tripé amarelo · **4A** · [AE 35]
   Onde: o hangar · 60% dos hangares. Variações: aberto; erguido; dobrado na parede; tombado; sem uma perna; debaixo da asa (a cena do
   `motor_no_berco`). O desenho nasce no `caca_em_manutencao` (a seção 4).
 
@@ -733,7 +733,7 @@ objeto pequeno e a cena.
   Onde: o check-in, a revista, o portão · a serpentina em 50 a 60%; a cena em 25%. Variações (6 desenhos): a fita azul de hoje, a vermelha,
   a preta, a arrebentada pendurada, sem a fita, só a base; a serpentina inteira ou derrubada (40 a 70% dos postes tombados); a cena rara "a
   fila do último voo" (3 a 8 malas, bolsas e mochilas nas voltas, 1 ou 2 carrinhos de bagagem). O desenho 0 mantém a agência como está.
-- [ ] **C** `caixa_de_papelao` — a caixa despachada (a variante da caixa de hoje) · **4A** · [AE 28]
+- [x] **C** `caixa_de_papelao` — a caixa despachada (a variante da caixa de hoje) · **4A** · [AE 28]
   Onde: a restituição, a fila, os destroços · 25% das caixas do terminal. Variações (6 desenhos): a de hoje; amarrada com a corda azul; com o
   barbante; a fita em cruz e a etiqueta lisa; embrulhada no filme verde; a amarrada rasgada. O desenho 0 mantém o resto do mundo.
 
@@ -749,9 +749,9 @@ objeto pequeno e a cena.
 - [x] **B** `carrinho_de_bordo` — o carrinho de serviço de bordo · **2C** · [AE 38]
   Onde: os destroços dos aviões (1 a 3 por jato destroçado), as quedas no ermo · Variações: de pé fechado; a porta aberta com as prateleiras
   vazias; tombado com as gavetinhas espalhadas; amassado; meio enterrado na areia.
-- [ ] **C** `medidor_de_bagagem` — a gaiola de medir a mala de mão · **4A** · [AE 10]
+- [x] **C** `medidor_de_bagagem` — a gaiola de medir a mala de mão · **4A** · [AE 10]
   Onde: o portão · 40% dos portões. Variações: vazio; com a mala entalada; torto; tombado; as cores.
-- [ ] **C** `mochila` — a mochila escolar e a cargueira ⚑ · **4A** · [AE 24]
+- [x] **C** `mochila` — a mochila escolar e a cargueira ⚑ · **4A** · [AE 24]
   Onde: o terminal, a escola, o quarto, a carga · 15% das malas novas. Variações: de pé; deitada; aberta com as coisas saindo; a cargueira
   de pé ou tombada; as 4 cores. O id reservado da decoração; o Carros a pede pelo id. Segue o desenho da mochila de campanha do
   `equipamento_de_soldado`.
@@ -761,7 +761,7 @@ objeto pequeno e a cena.
 - [x] **C** `calco_de_roda` — o par de calços com a corda · **4C** · [AE 29]
   Onde: a roda do nariz dos aviões parados · 40% das rodas do nariz. Variações: amarrado e solto; o par na roda; um só; de madeira, amarelo
   ou de borracha. O desenho nasce no `caca_em_manutencao`.
-- [ ] **C** `miudos_do_patio` — o colete, o abafador, os bastões, as etiquetas · **4R** · [AE 30]
+- [x] **C** `miudos_do_patio` — o colete, o abafador, os bastões, as etiquetas · **4R** · [AE 30]
   Onde: o pátio · 30% das posições. Variações: cada um; a luva e a cinta; o monte misturado; 2 arranjos. Bloco das Ruínas sem colisão (o
   `ChaoDoAeroporto.mobiliar`). O abafador é o mesmo dos `epis_largados`.
 
@@ -786,7 +786,7 @@ objeto pequeno e a cena.
 
 #### Estrutura nova
 
-- [ ] **C** `tombador_de_caminhao` — o tombador parado no alto · **4R** · [IN 16] ◆
+- [x] **C** `tombador_de_caminhao` — o tombador parado no alto · **4R** · [IN 16] ◆
   Onde: o lote dos silos de grãos · ocasional; com o caminhão, raro. Variações: deitado (55%); parado no alto (35%); caído torto (10%); com o
   caminhão em cima (15% dos erguidos: pede a base 9, o corpo inteiro inclinado; sem ela, sem o caminhão); a grelha inteira ou arrancada. O
   desenho dos silos.
@@ -841,18 +841,18 @@ objeto pequeno e a cena.
   Onde: a rede de madeira perto das vilas · ocasional. Variações: no poste, inteiro; estourado (a tampa aberta, a fuligem escorrida, uma
   bucha partida: o queimado estático, nada aceso); caído amassado; caído e saqueado (as bobinas de cobre arrancadas); pendurado no poste
   inclinado. O sorteio próprio por poste (o `RedeDaRodovia`, os canais novos); as quedas curtas da base 7. Um corte da 1E.
-- [ ] **C** `valvula_de_volante` — a válvula de volante, o barrilete · **4R** · [IN 10]
+- [x] **C** `valvula_de_volante` — a válvula de volante, o barrilete · **4R** · [IN 10]
   Onde: a química, a caixa d'água, a casa de bombas · comum na química. Variações: vermelha, amarela ou o ferro nu; sem o volante; o volante
   caído no chão; fechada ou aberta (a haste 4 px mais alta); a de canto; a crosta branca seca no flange. No eixo do tubo.
-- [ ] **C** `reator_de_agitacao` — o reator com o agitador · **4A** · [IN 12]
+- [x] **C** `reator_de_agitacao` — o reator com o agitador · **4A** · [IN 12]
   Onde: o envase · 35%. Variações: inteiro; gasto (a camisa meio arrancada, a lã amarela em manchas); sem o motor; a boca fechada ou aberta;
   com ou sem a escadinha; não tomba. A máquina de processamento da química.
-- [ ] **C** `ensacadeira` — a ensacadeira de bica · **4A** · [IN 14]
+- [x] **C** `ensacadeira` — a ensacadeira de bica · **4A** · [IN 14]
   Onde: o ensacamento · 50%. Variações: com o saco no bico; sem o saco; o saco caído no pé; o pó cinza ou bege; gasta; o funil caído.
-- [ ] **C** `banco_de_baterias` — o banco de baterias · **4A** · [IN 18]
+- [x] **C** `banco_de_baterias` — o banco de baterias · **4A** · [IN 18]
   Onde: a casa de comando, a sala de controle; a mina · 60%. Variações: inteiro; gasto; saqueado (4 a 10 dos 12 elementos levados, nunca o
   mesmo desenho em dois racks seguidos); 1 ou 2 caídos na frente; a fila de 2 a 4.
-- [ ] **C** `banco_de_vestiario` — o banco do vestiário com o cabideiro · **4A** · [IN 25]
+- [x] **C** `banco_de_vestiario` — o banco do vestiário com o cabideiro · **4A** · [IN 25]
   Onde: o vestiário novo (o distrito e a mina; com ele nasce o vestiário) · a sala em 40 a 55%. Variações: com o cabideiro ou só o banco; o
   macacão, a toalha, nada; quebrado; os armários abertos e vazios ou fechados; cinza ou bege.
 
@@ -868,7 +868,7 @@ objeto pequeno e a cena.
 - [x] **B** `epis_largados` — as botinas, o capacete, as luvas, o protetor de ouvido · **3I** · [IN 24]
   Onde: o vestiário; os galpões; a mina ao ar · comum no vestiário, raro ao ar. Variações: as 4 formas e as combinações; o capacete branco,
   amarelo, azul, verde ou vermelho; 2 arranjos; o gasto. O capacete é o dos `capacetes_no_gancho` de hoje; as botinas, do módulo do calçado.
-- [ ] **C** `miudos_dos_silos` — o saco de cimento empedrado e a caneca caída · **4A** · [IN 15]
+- [x] **C** `miudos_dos_silos` — o saco de cimento empedrado e a caneca caída · **4A** · [IN 15]
   Onde: o pé dos silos; o ensacamento · comum nos silos, nunca fora. Variações: o saco com o papel quase todo, meio descascado ou só a pedra;
   1 a 3 sacos; as canecas de 1 a 4 com a ferrugem; 2 arranjos. O saco é o desenho do `material_de_obra`; ao ar, por um contrato de pontos
   das Ruínas.
@@ -944,7 +944,7 @@ objeto pequeno e a cena.
   Onde: a oficina e as estradas da mina · 2 a 5 por mina. Variações: de pé; deitado; o meio pneu enterrado de marco (só nas estradas); com o
   aro ou só a borracha; gasto, cortado; 2 deitados empilhados (raro). A arte comum do pneu em escala, sem um quarto desenho; o bloco de 4
   partes.
-- [ ] **C** `cacamba_solta_e_dentes` — a caçamba de escavadeira solta e os dentes · **4R** · [IN 33]
+- [x] **C** `cacamba_solta_e_dentes` — a caçamba de escavadeira solta e os dentes · **4R** · [IN 33]
   Onde: a oficina e a cava · 70% das minas. Variações: de boca para cima, para baixo ou de lado; com os 5 dentes, com 2 a 4 ou sem; a da pá
   carregadeira (mais larga, a lâmina reta); os dentes no monte, na caixa ou espalhados.
 
@@ -956,7 +956,7 @@ objeto pequeno e a cena.
 
 #### Cena
 
-- [ ] **C** `malha_de_furos` — a malha de furos que nunca foi detonada · **4R** · [IN 35]
+- [x] **C** `malha_de_furos` — a malha de furos que nunca foi detonada · **4R** · [IN 35]
   Onde: o topo de uma bancada · rara (25% das minas). Variações: a malha completa sem a perfuratriz, ou pela metade com ela no meio da linha;
   o número de linhas e de colunas; os montinhos inteiros ou levados pelo vento. Sem explosivo.
 
@@ -993,7 +993,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   canto; a faixa ao longo do muro e do alambrado; atrás do banco do abrigo; no pé da escada do metrô (com a areia que desceu); no térreo
   aberto (entrou pela vitrine); os 4 chãos dos biomas; o alto (10 px) e o baixo (4 px). A colisão em degraus de até 8 px, que não fecha o
   caminho. Pede a base 8; o metrô pela base 10.
-- [ ] **C** `lixeira_de_coleta_seletiva` — a seletiva de 4 cores, a de aro e a de inox · **4A** · [RU 11]
+- [x] **C** `lixeira_de_coleta_seletiva` — a seletiva de 4 cores, a de aro e a de inox · **4A** · [RU 11]
   Onde: a praça, a escola, o shopping, o mercado; o metrô, o abrigo da avenida · ocasional. Variações: a seletiva inteira, com um cesto
   virado ou faltando, tombada; a de aro com o saco inteiro, rasgado ou sem, com o poste torto; a de inox aberta, amassada, caída da parede;
   desbotadas pelo sol. A lixeira dupla do plano da decoração pode ser uma forma dela.
@@ -1042,7 +1042,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   Onde: a calçada, a faixa de pedestre, o ponto, o metrô; a sala, o quarto · rara. Variações: o guarda-chuva fechado, aberto de boca para
   cima, virado pelo vento ou só a armação; o chinelo sozinho ou o par separado; o tênis de lado ou de sola para cima; o sapato social; o boné;
   as cores; mais guarda-chuva nas cidades da chuva ácida. O calçado do módulo do calçado (a seção 4); conta na cota como 1 coisa.
-- [ ] **C** `preso_no_fio` — a pipa e o tênis no fio · **4R** · [LA 39]
+- [x] **C** `preso_no_fio` — a pipa e o tênis no fio · **4R** · [LA 39]
   Onde: os fios perto das vilas, os postes, as árvores mortas · rara. Variações: a pipa inteira; só a armação; a pipa na árvore morta; o
   tênis pendurado pelos cadarços; a sacola; a linha da pipa até o chão. O enfeite no vão (a base 7); o bloco pequeno sem colisão para o poste
   e a árvore.
@@ -1095,7 +1095,7 @@ que seja um objeto distinguível", e os jornais jogados nas ruas.
   gás; os carrinhos fechados, abertos ou revirados; tombado de frente; sem as rodas, num tijolo; o vidro quebrado; o guarda-sol fechado,
   rasgado ou caído; a ferrugem e o desbotado. Os carrinhos de 2 blocos na receita da praça; o triciclo no Carros; o botijão de hoje; o
   guarda-sol das `mesas_na_calcada` e a caixa de isopor (a seção 4).
-- [ ] **C** `pilarete` — o pilarete de aço e o frade de concreto · **4R** · [RU 32]
+- [x] **C** `pilarete` — o pilarete de aço e o frade de concreto · **4R** · [RU 32]
   Onde: as esquinas, a frente dos prédios grandes, os acessos do metrô, as praças · ocasional. Variações: inteiro; torto (batido); arrancado
   (a chapa com os 4 tocos); caído; o frade rachado ou rolado para fora da fila; a fila com e sem a corrente; as listras e o cinza. O carro
   batido nele pelo Carros; os carros desviam pelas reservas.
@@ -1197,7 +1197,7 @@ O dono: "posters nas paredes, coisas do gênero".
   inteiros, rasgados ou sem; as alças penduradas e caídas; os preferenciais nas 2 cores; o lixo pouco ou muito; o tranco (tudo jogado para a
   frente no vagão contra o desabamento); a mancha na plataforma; os esquecidos; a cabine revirada. Os acessórios novos do `VAGAO_DO_METRO`
   (a textura, hoje 512 × 320, pode pedir mais folha); a arte do `mapa_do_metro` e do `painel_de_anuncio`.
-- [ ] **C** `via_do_metro` — o terceiro trilho, o sinal do túnel, os números, a manutenção parada · **4R** (+4C) · [RU 27] ?1
+- [x] **C** `via_do_metro` — o terceiro trilho, o sinal do túnel, os números, a manutenção parada · **4R** (+4C) · [RU 27] ?1
   Onde: a via e os túneis do metrô · comum (o trilho) a raríssima. Variações: o terceiro trilho inteiro, sem a tábua, a tábua no lastro,
   arrancado (os isoladores nus) ou torto no desabamento; o sinal inteiro, com uma lente quebrada, torto ou caído (a cabeça do
   `sinal_de_mastro`); os números do túnel e da plataforma (pintados pela 1R na onda 1: a ?1 respondida); o auto de linha parado no túnel com os cones. Um bit novo na
@@ -1254,7 +1254,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [ ] **C** `coifa` — a coifa de inox com a fuligem velha · **4D** · [CO 20]
   Onde: em cima do fogão industrial · 55% dos fogões do restaurante. Variações: inteira; torta, um lado despencado; caída no chão ao lado do
   fogão; sem os filtros; a gordura escorrida.
-- [ ] **C** `gaiola_de_botijoes` — o depósito de gás da porta · **4R** · [LA 15]
+- [x] **C** `gaiola_de_botijoes` — o depósito de gás da porta · **4R** · [LA 15]
   Onde: o posto, a vendinha, o mercado · ocasional. Variações: cheia; pela metade; vazia com a porta arrancada (o gás foi o primeiro a
   sumir); aberta com os botijões tombados; tombada de frente; só a gaiola amassada. A peça no fim do desenho do posto e da loja (a prova do
   limite do hash; ou a base 3); o botijão emprestado.
@@ -1330,7 +1330,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [ ] **C** `cofre_arrombado` — o cofre pequeno de porta forçada · **4D** · [CO 28]
   Onde: a diretoria, a agência, a vendinha, o estoque · raro, um por prédio. Variações: a porta aberta e vazio; a porta arrancada no chão;
   virado de costas; fechado e intacto (raríssimo: um guardado, para o loot overhaul); o gasto (o dial arrancado).
-- [ ] **C** `porta_giratoria` — a porta giratória do banco com o porta-objetos · **4R** · [LA 21] ◆
+- [x] **C** `porta_giratoria` — a porta giratória do banco com o porta-objetos · **4R** · [LA 21] ◆
   Onde: a entrada do banco · comum no banco. Variações: inteira e travada; o vidro trincado ou estilhaçado (os estágios da 2G); só o
   cilindro; caída para dentro; arrombada; o porta-objetos aberto. A peça no fim do desenho do banco (`PrediosDoComercio`), com o sorteio
   próprio; o multibloco no molde da porta do cofre.
@@ -1359,7 +1359,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Estrutura nova
 
-- [ ] **C** `garagem_da_casa` — a garagem embutida com a porta de aço · **4R** (+4D, +4C) · [CO 40] ◆
+- [x] **C** `garagem_da_casa` — a garagem embutida com a porta de aço · **4R** (+4D, +4C) · [CO 40] ◆
   Onde: as casas de corpo largo · 20% delas. Variações: fechada, a porta baixada; meio aberta; sem a porta; virada depósito (as caixas e a
   tralha, sem carro); desabada (o teto caído, o carro amassado debaixo). O desenho da casa nas Ruínas; a cara nova GARAGEM no `Ambiente`; o
   carro e a bicicleta pelo Carros.
@@ -1452,7 +1452,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 
 #### Cena
 
-- [ ] **C** `cena_obra_parada` — a vala com as manilhas e o tapume · **4R** (+4D) · [RU 36]
+- [x] **C** `cena_obra_parada` — a vala com as manilhas e o tapume · **4R** (+4D) · [RU 36]
   Onde: as ruas, os esqueletos, os lotes vazios · rara (a vala). Variações: a vala na calçada com as manilhas; a vala na pista com os cones e
   os cavaletes; o tapume em volta de um lote vazio; as manilhas inteiras e rachadas; a caçamba de entulho na frente. A vala rasa, longe do
   metrô; o tapume e a manilha são blocos novos.
@@ -1471,7 +1471,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: o centro da praça da vila, o parque · ocasional. Variações: inteiro (a telha com falhas); sem o telhado (o telhado caído dentro); o
   telhado meio desabado; faltando 2 ou 3 colunas; a grade arrancada; a escada quebrada; as estantes de pé e tombadas; o de telha e o de chapa.
   O `Arquiteto.praca` e o desenho do PARQUE; a vocação da vila (o kit, onda 1).
-- [ ] **C** `pista_de_skate` — a pista do parque e o skate largado · **4R** (+4D) · [RU 39]
+- [x] **C** `pista_de_skate` — a pista do parque e o skate largado · **4R** (+4D) · [RU 39]
   Onde: o parque da metrópole; o skate solto (também no quarto) · ocasional. Variações: a pista inteira e rachada; o coping enferrujado; a
   rampa quebrada; o corrimão torto ou arrancado; a areia no pé das curvas; o skate de rodas no chão, de cabeça para baixo, partido, sem as
   rodas; os patins; o capacete.
@@ -1481,7 +1481,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
 - [ ] **C** `mesa_de_pingue_pongue` — a mesa de concreto · **4D** · [LA 26]
   Onde: o pátio da escola, a praça, o parque · ocasional. Variações: inteira; sem a rede; rachada ao meio, uma metade caída; sem tinta; com
   os miúdos do lixo em cima. De 2 blocos (o molde da sinuca); pede a base 5.
-- [ ] **C** `tabela_de_basquete` — a tabela com o aro sem rede · **4R** · [LA 27] ◆
+- [x] **C** `tabela_de_basquete` — a tabela com o aro sem rede · **4R** · [LA 27] ◆
   Onde: as quadras da escola, do presídio e do parque · comum nas quadras. Variações: sem a rede; o aro torto; a tabela partida, só o aro; o
   poste torto; caída na quadra; a do presídio, de chapa furada com a rede de corrente. A peça no fim do desenho da quadra, com o sorteio
   próprio e a prova do limite.
@@ -1521,7 +1521,7 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: a beira das rodovias entre as cidades · comum (a porteira ocasional). Variações: inteira; caída (os mourões deitados, o arame no
   chão); arrebentada; só os mourões; a porteira aberta, fechada, caída ou só os batentes; com o estrado dos latões. Uma obra linear nova no
   molde da `RedeDaRodovia`; os mourões fogem dos postes, das placas, dos postos e das passagens; a porteira no molde da cancela.
-- [ ] **C** `lixao_da_vila` — o vazadouro a céu aberto · **4R** (+4C) · [LA 14]
+- [x] **C** `lixao_da_vila` — o vazadouro a céu aberto · **4R** (+4C) · [LA 14]
   Onde: a franja de ~10% das vilas · rara. Variações: o pequeno; o grande com o barraco e os fardos; o queimado (o queimado estático em 40%
   do chão); o meio coberto pela terra do bioma; o da beira da rodovia. Um sítio novo no molde do aterro, mais simples (sem terraplenagem); o
   foco grande reusado; a carcaça do Carros. Entra no medidor (as raras de longe).
@@ -1539,11 +1539,11 @@ O dono: as prateleiras de supermercado quebradas, "com algum andar caído da pra
   Onde: a estação, a plataforma, o armazém · ocasional. Variações: com os pesos; sem os pesos (2 a 4 no chão); tombada de costas; a coluna
   partida, o travessão no chão; com um saco de juta em cima. Na lista da estação (a ESPERA, reservada) e nas linhas novas da PLATAFORMA (ao
   ar) e do ARMAZEM.
-- [ ] **C** `sinal_de_mastro` — o sinal da via: o mastro de luzes e o semáforo de braço · **4R** · [LA 11]
+- [x] **C** `sinal_de_mastro` — o sinal da via: o mastro de luzes e o semáforo de braço · **4R** · [LA 11]
   Onde: a chegada das estações, a garganta do pátio · ocasional. Variações: o de 3 lentes; o de 2; o de braço (na horizontal ou a 45°); as
   lentes quebradas; torto; caído no lastro, a cabeça partida. A cabeça é a mesma do sinal do túnel (`via_do_metro`). Escrito pelo
   `ObrasDoTrilho` depois do trilho, como a cancela.
-- [ ] **C** `fardo_de_reciclavel` — o fardo prensado · **4R** · [LA 12]
+- [x] **C** `fardo_de_reciclavel` — o fardo prensado · **4R** · [LA 12]
   Onde: o aterro, o lixão, o armazém · comum no aterro. Variações: as quatro matérias (o papelão, a PET, a lata, o filme); a sucata de carro
   nas cores reais (do `fardo_de_sucata`, fundido: o pátio de sucata da indústria, a oficina da mina); empilhado 2 ou 3; desmanchado; tombado;
   queimado (só no lixão). O `Material.FARDO` passa a apontar para ele (hoje é o entulho). Um corte da 1L.

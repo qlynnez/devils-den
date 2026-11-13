@@ -279,6 +279,11 @@ public final class Construcao {
 				// a 3R (31/10/2026): o andaime, o tapume, o coreto e o pneu-placa, o estado pela posição e pela semente do prédio
 				estado = Obras3R.estado(v, lx, ly, lz, peca, v.rumo(lx, ly, lz), p, x, piso + ly, z);
 			}
+			if (Obras4R.minha(peca)) {
+				// a 4R (06/11/2026): a teresa, a escada e a corda da torre, a porta giratória, a gaiola, a tabela, a cabine, a rampa, o letreiro do posto e o
+				// heliponto; a forma, a parte e o estado pela marca da célula
+				estado = Obras4R.estado(v, lx, ly, lz, peca, v.rumo(lx, ly, lz));
+			}
 			if (peca == Peca.CALCADA && p.tipo() == Predio.Tipo.PRACA) {
 				// a praça da vila de pedra portuguesa (a calçada de cada lote, a 2R: 30% das vilas; o desenho da praça não muda)
 				int pedra = com.devilsden.ruinas.estrada.CalcadaDosLotes.pedraDaPraca(p.semente());

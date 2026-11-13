@@ -69,6 +69,10 @@ public class DevilsDenRuinas implements ModInitializer {
 		// gigante (no BlocosDaMineradora) e a cerca da rodovia (o mourão, a porteira, o latão de leite)
 		BlocosDaIndustria.iniciar();
 		BlocosDaCerca.iniciar();
+		// a decoração parte 3, a onda 4, a frente 4R (06/11/2026): a teresa, a escada e as mangueiras da torre, a porta giratória, a gaiola, a
+		// tabela, a cabine da polícia, a pista de skate, o letreiro do posto de saúde, a fita de pregos, os cones, o pilarete, a manilha, a pipa;
+		// a pista de obstáculos, a maca, a cadeira, o extintor, o tombador, a válvula, a caçamba solta, a malha, o fardo; o pátio, o metrô e o sinal
+		BlocosDa4R.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

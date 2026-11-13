@@ -75,7 +75,14 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * chapa ou de tijolo à vista com a frente aberta, o pátio de terra com as pilhas de pneus e o pneu-placa branco no poste da beira da
 		 * pista. Conta como estabelecimento; a decoração a mobília como a OFICINA do posto. ⚑ No fim do enum.
 		 */
-		BORRACHARIA;
+		BORRACHARIA,
+		/**
+		 * O POSTO DE SAÚDE (a decoração parte 3, a onda 4, a frente 4R, 06/11/2026; PostosDeSaude): a unidade básica de 1 andar, de reboco
+		 * branco com a faixa azul ou verde, o letreiro com a casinha da cruz e o "UBS", a espera e as salas (os consultórios, a vacina, o
+		 * curativo, a odontologia, a farmácia básica). Nos lotes vazios das vilas sem hospital e da metrópole. Conta como estabelecimento; a
+		 * decoração (a ESPERA_DO_POSTO e as salas) o mobília pela cara de cada sala. ⚑ No fim do enum.
+		 */
+		POSTO_DE_SAUDE;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

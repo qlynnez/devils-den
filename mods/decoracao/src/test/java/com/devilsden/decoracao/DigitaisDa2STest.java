@@ -31,6 +31,20 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * não são setor nem têm a cena da 2S, todo móvel de antes continua no lugar (o que é novo é da 2S); nas bases, só o alojamento e o paiol.
  */
 class DigitaisDa2STest {
+
+	/**
+	 * As provas desta classe são as da frente dela, na regra de antes da 4A (06/11/2026: a 4A muda o terminal, as bases e a indústria; a prova
+	 * dela é o Frente4ATest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDa4A() {
+		RegraDa4A.naLinhaDoTeste(false);
+	}
 	/** As digitais de antes da 2S, por tipo (o main f2bf2cf2). */
 	static final Map<Tipo, Long> DE_ANTES = Map.ofEntries(Map.entry(Tipo.CASA, 0xC00B563EB07A046BL), Map.entry(Tipo.SOBRADO, 0x33A8963F275B2700L),
 			Map.entry(Tipo.PRACA, 0xB7080FA5C8088368L), Map.entry(Tipo.TORRE, 0x2CB3D70F696D7FFAL), Map.entry(Tipo.EDIFICIO, 0x5123AB879C7ECA6FL),
@@ -106,6 +120,8 @@ class DigitaisDa2STest {
 
 	@Test
 	void naRegraDeAntesAsDigitaisSaoAsDeAntes() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a regra de antes da 2S é também a de antes da 2A
 		// (e a da 3D, 05/11/2026: ela muda a casa, a loja, a escola, a praça, o banco e o mercado; o Frente3DTest)
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2S.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(
@@ -116,10 +132,14 @@ class DigitaisDa2STest {
 		long bases = RegraDa3D.naRegraDeAntes(() -> RegraDa2S.naRegraDeAntes(DigitaisDa2STest::digitalDasBases));
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes da 2S: os 20 tipos e as bases (0x%016XL) iguais aos de antes%n", bases);
 		assertEquals(BASES_DE_ANTES, bases, "as bases na regra de antes da 2S");
+			return null;
+		});
 	}
 
 	@Test
 	void comA2SSoMudamOHospitalEAFarmacia() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		// a 2A (31/10/2026) muda a delegacia, o quartel e o sobrado: a prova da 2S é na regra de antes da 2A (a da 2A é o Frente2ATest)
 		// (e na regra de antes da 3D, 05/11/2026: a prova da 3D é o Frente3DTest)
 		Map<Tipo, Long> d = RegraDa3D.naRegraDeAntes(() -> RegraDa2A.naRegraDeAntes(() -> com.devilsden.ruinas.cidade.RegraDa3R.naRegraDeAntes(
@@ -136,6 +156,8 @@ class DigitaisDa2STest {
 		long bases = digitalDasBases();
 		System.out.printf(Locale.ROOT, "[medida] com a 2S: as bases 0x%016XL; mudaram só %s%n", bases, mudaram);
 		assertTrue(bases != BASES_DE_ANTES, "a 2S não mudou as bases");
+			return null;
+		});
 	}
 
 	/** A chave de um móvel no mundo (o lugar e o móvel: o de parede divide a célula com o do chão). */

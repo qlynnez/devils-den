@@ -96,6 +96,8 @@ class PlantaDaIndustriaTest {
 	 */
 	@Test
 	void aSubestacaoDaPlantaSoMudaOCanto() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Map<String, Integer> formas = new TreeMap<>();
 		int lotes = 0;
 		int sem = 0;
@@ -156,6 +158,8 @@ class PlantaDaIndustriaTest {
 		assertEquals(3, formas.size(), "as 3 formas");
 		assertTrue(maisComum <= 0.5 * (lotes - sem), "a forma mais comum passou de 50%: " + formas);
 		assertTrue(lotes - sem >= 0.95 * lotes, "lotes sem a subestação: " + sem + " de " + lotes);
+			return null;
+		});
 	}
 
 	@Test

@@ -1,0 +1,26 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 7, as últimas refeitas, num mundo NOVO (teste_d3_4a_g), a semente 20261003, no código final: a lixeira de inox do metrô depois da prova no plano do chunk (a da conta de antes não assentava), a de aro do ponto da avenida, a do mercado e o reator sem o motor de cima (a câmera de lado caía na parede), com a visão noturna.
+mundo teste_d3_4a_g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir inox_metro 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_inox_metro_1
+comando dd decoracao4a ir lixeira_abrigo 0 diagonal 3 2
+sincronizar 25000
+esperar 416
+foto d34_lixeira_abrigo_1
+comando dd decoracao4a ir seletiva_mercado 0 cima 4 0
+sincronizar 25000
+esperar 416
+foto d34_seletiva_mercado_1
+comando dd decoracao4a ir reator_sem_motor 0 cima 5 0
+sincronizar 25000
+esperar 416
+foto d34_reator_sem_motor_1

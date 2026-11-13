@@ -547,6 +547,7 @@ public final class NaCalcada {
 		Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 		List<double[]> reservas = new ArrayList<>(sinal != null ? sinal.reservas(t) : List.of());
 		reservas.addAll(rodovias.reservasDosBloqueios(t));
+		reservas.addAll(com.devilsden.ruinas.estrada.Rua4R.reservas(rodovias, t));
 		List<PostesDeLuz.Poste> postes = PostesDeLuz.doTrecho(t, rodovias.desgaste());
 		List<Trecho> vizinhas = b.vizinhas(t);
 		Frota.Sorteio so = new Frota.Sorteio(molde.cor(), molde.cor2(), molde.ferrugem(), molde.vidro(), molde.rodas(), molde.portaAberta(),
@@ -582,6 +583,7 @@ public final class NaCalcada {
 		Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 		List<double[]> reservas = new ArrayList<>(sinal != null ? sinal.reservas(t) : List.of());
 		reservas.addAll(rodovias.reservasDosBloqueios(t));
+		reservas.addAll(com.devilsden.ruinas.estrada.Rua4R.reservas(rodovias, t));
 		List<Trecho> vizinhas = b.vizinhas(t);
 		Frota.Sorteio so = new Frota.Sorteio(molde.cor(), molde.cor2(), molde.ferrugem(), molde.vidro(), molde.rodas(), molde.portaAberta(),
 				molde.portaFaltando(), molde.extras(), false, 0, molde.semente());

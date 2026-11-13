@@ -1,0 +1,484 @@
+{
+ "variants": {
+  "duas=false,facing=north,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_0"
+  },
+  "duas=false,facing=east,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_0"
+  },
+  "duas=false,facing=east,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_0"
+  },
+  "duas=false,facing=east,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_0"
+  },
+  "duas=false,facing=east,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_0"
+  },
+  "duas=false,facing=east,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_0"
+  },
+  "duas=false,facing=east,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_0"
+  },
+  "duas=false,facing=east,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_0"
+  },
+  "duas=false,facing=east,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_0"
+  },
+  "duas=false,facing=east,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_0"
+  },
+  "duas=false,facing=east,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_0"
+  },
+  "duas=false,facing=east,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_0"
+  },
+  "duas=false,facing=east,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_0"
+  },
+  "duas=false,facing=east,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_0"
+  },
+  "duas=false,facing=east,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_0"
+  },
+  "duas=false,facing=east,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_0",
+   "y": 270
+  },
+  "duas=false,facing=north,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_0"
+  },
+  "duas=false,facing=east,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_0",
+   "y": 90
+  },
+  "duas=false,facing=south,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_0",
+   "y": 180
+  },
+  "duas=false,facing=west,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_0",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_1"
+  },
+  "duas=true,facing=east,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=0,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_1"
+  },
+  "duas=true,facing=east,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=0,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_0_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_1"
+  },
+  "duas=true,facing=east,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=0,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_1"
+  },
+  "duas=true,facing=east,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=0,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_0_1_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_1"
+  },
+  "duas=true,facing=east,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=1,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_1"
+  },
+  "duas=true,facing=east,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=1,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_0_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_1"
+  },
+  "duas=true,facing=east,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=1,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_1"
+  },
+  "duas=true,facing=east,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=1,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_1_1_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_1"
+  },
+  "duas=true,facing=east,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=2,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_1"
+  },
+  "duas=true,facing=east,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=2,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_0_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_1"
+  },
+  "duas=true,facing=east,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=2,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_1"
+  },
+  "duas=true,facing=east,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=2,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_2_1_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_1"
+  },
+  "duas=true,facing=east,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=3,material=0,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_1"
+  },
+  "duas=true,facing=east,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=3,material=0,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_0_1_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_1"
+  },
+  "duas=true,facing=east,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=3,material=1,quebrada=false": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_0_1",
+   "y": 270
+  },
+  "duas=true,facing=north,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_1"
+  },
+  "duas=true,facing=east,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_1",
+   "y": 90
+  },
+  "duas=true,facing=south,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_1",
+   "y": 180
+  },
+  "duas=true,facing=west,forma=3,material=1,quebrada=true": {
+   "model": "devilsden_ruinas:block/escada_prolongavel_3_1_1_1",
+   "y": 270
+  }
+ }
+}

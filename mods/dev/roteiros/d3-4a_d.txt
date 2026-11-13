@@ -1,0 +1,75 @@
+# A FRENTE 4A (10/11/2026): a rodada de fotos 4, as refeitas no código final, num mundo NOVO (teste_d3_4a_d), a semente 20261003: o MACACO DE AVIÃO amarelo (o desenho do macaco tripé da 2C: a camisa do cilindro amarela, não mais vermelha), na vitrine e no mundo, e o MEDIDOR DE BAGAGEM em 40% dos portões (na 1ª rodada, a busca do jogo não achou nenhum: ele só ia ao lado do balcão do portão); o guarda-volumes arrombado de perto; e o console, a central militar e a torre da base (a busca da base até 48.000: a rodada 2 não os achou a até 32.000). Dentro dos cômodos, a câmera dentro, a espera de 25 s na chegada.
+mundo teste_d3_4a_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------ a vitrine no ar (perto da metrópole)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4a vitrine
+sincronizar 3000
+esperar 200
+# ------------------------------------------------------------------------------------------ a fileira 9: macaco_de_aviao (6)
+comando dd decoracao4a vitrine ver 9 0
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_macaco_de_aviao_0_2
+comando dd decoracao4a vitrine ver 9 1
+comando tp @s ~1.60 ~-2.40 ~-1.00 -74 20
+sincronizar 2000
+esperar 60
+foto d34_vitrine_macaco_de_aviao_3_5
+# ------------------------------------------------------------------------------------------ o mundo: a partir da metrópole das rodadas
+# a visão noturna (a lição da 2A: dentro do hangar, do galpão e do refeitório sem janela, a foto saía escura)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao4a origem -2720 -4573
+comando dd decoracao4a ir medidor 0 diagonal 3 1
+sincronizar 25000
+esperar 416
+foto d34_medidor_0
+comando dd decoracao4a ir mala_entalada 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_mala_entalada_0
+comando dd decoracao4a ir macaco 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_0
+comando dd decoracao4a ir macaco_asa 0 lado 4 0
+sincronizar 25000
+esperar 416
+foto d34_macaco_asa_0
+comando dd decoracao4a ir macaco_base 0 diagonal 4 1
+sincronizar 25000
+esperar 416
+foto d34_macaco_base_0
+comando dd decoracao4a ir guarda_volumes_arrombado 0 frente 2 1
+sincronizar 25000
+esperar 416
+foto d34_guarda_volumes_arrombado_1
+comando dd decoracao4a ir guarda_volumes_do_loot 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_guarda_volumes_do_loot_0
+comando dd decoracao4a ir caldeirao_presidio 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_caldeirao_presidio_0
+# ------------------------------------------------------------------------------------------ a base: a busca até 48.000 (a rodada 2 não achou a até 32.000)
+comando dd decoracao4a ir torre_da_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_torre_da_base_0
+comando dd decoracao4a ir console_base 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_console_base_0
+comando dd decoracao4a ir central_militar 0 frente 3 1
+sincronizar 25000
+esperar 416
+foto d34_central_militar_0

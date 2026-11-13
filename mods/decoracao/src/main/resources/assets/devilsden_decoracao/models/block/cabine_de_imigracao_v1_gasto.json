@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/cabine_de_imigracao_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d34_cabine_gasto",
+    "d34_cabine": "devilsden_decoracao:block/d34_cabine_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "cacos_de_janela": "devilsden_decoracao:block/cacos_de_janela_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "cacos": "devilsden_decoracao:block/cacos_gasto"
+  }
+}

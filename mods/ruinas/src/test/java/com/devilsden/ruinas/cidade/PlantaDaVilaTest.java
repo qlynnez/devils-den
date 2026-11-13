@@ -67,6 +67,8 @@ class PlantaDaVilaTest {
 
 	@Test
 	void temEstabelecimentosGrandesELojasDeRua() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		int grandes = 0;
 		int lojas = 0;
 		int vilas = 0;
@@ -93,6 +95,8 @@ class PlantaDaVilaTest {
 		System.out.printf("[medida] %d vilas: %d estabelecimentos grandes e %d lojas de rua%n", vilas, grandes, lojas);
 		assertTrue(grandes >= vilas, "estabelecimentos grandes: " + grandes);
 		assertTrue(lojas >= 2 * vilas, "lojas de rua: " + lojas);
+			return null;
+		});
 	}
 
 	@Test

@@ -1,0 +1,108 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "devilsden_ruinas:block/r4_aluminio_fosco",
+  "l": "devilsden_ruinas:block/r4_lona_oliva",
+  "r": "devilsden_ruinas:block/r4_lona_rasgada",
+  "u": "devilsden_ruinas:block/r4_tubo_de_treino",
+  "particle": "devilsden_ruinas:block/r4_lona_oliva"
+ },
+ "elements": [
+  {
+   "from": [
+    3.5,
+    0.0,
+    14.0
+   ],
+   "to": [
+    4.7,
+    16.0,
+    15.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  },
+  {
+   "from": [
+    11.3,
+    0.0,
+    14.0
+   ],
+   "to": [
+    12.5,
+    16.0,
+    15.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  },
+  {
+   "from": [
+    4.7,
+    1.0,
+    14.3
+   ],
+   "to": [
+    11.3,
+    15.0,
+    14.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#l"
+    },
+    "south": {
+     "texture": "#l"
+    },
+    "east": {
+     "texture": "#l"
+    },
+    "west": {
+     "texture": "#l"
+    },
+    "up": {
+     "texture": "#l"
+    },
+    "down": {
+     "texture": "#l"
+    }
+   }
+  }
+ ]
+}

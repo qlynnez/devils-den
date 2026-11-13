@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 05/11/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest; desde 05/11/2026, o abrigo no metrô e o lixo da 3I (o Metro3I da decoração)
+atualizado: 10/11/2026
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest; desde 05/11/2026, o abrigo no metrô e o lixo da 3I (o Metro3I da decoração); desde 10/11/2026, a lixeira seletiva, a de aro e a de inox no metrô (o Rua4A da decoração, a frente 4A)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -436,6 +436,29 @@ decoração (`Metro3I`, chamado pelo `InterioresDoMetro.construir` depois do met
 - **Medido** (o `Frente3ITest.oMetroDa3I`, 80 metrôs; 05/11/2026): o abrigo em 12 de 80 (15%; 65 com a estação de bloco inteiro, 81%; o
   sorteio entre eles 0,25), cada peça numa célula de chão inteiro da base 10, um bloco acima do piso, numa estação só; o pé da escada em
   223 de 1.052 acessos abertos (21%).
+
+### A lixeira seletiva no metrô (a decoração parte 3, a frente 4A, 10/11/2026)
+O código fica na decoração (`Rua4A.doMetro` e `construirNoMetro`, chamado pelo `InterioresDoMetro.construir` depois do metrô da 3I; a chave
+`RegraDa4A`; ⚑ proposta do agente; [[14-a-decoracao]], "a frente 4A"), pela base 10: a de aro (70%) e a seletiva de 4 cores no chão de
+bloco inteiro da plataforma, da ilha e do mezanino que a 1F e a 3I deixaram vazio (0,4% das células), e a de inox na frente das paredes de
+azulejo da plataforma e do mezanino (0,8% delas), de costas para a parede (no mundo, a face firme atrás dentro do chunk). Cada uma passa
+pelo PLANO DO CHUNK (`InterioresDoMetro.assentaNoPlano`, a prova do conserto do metrô: o ar no bloco dela e o chão firme embaixo): a 1ª
+versão não conferia o chão da de inox, e a parede de azulejo da estação de meia-laje tem o chão de meio bloco na frente; a conta a
+contava e o mundo a recusava (a rodada `d3-4a_e`: a de inox mais perto da metrópole das rodadas não estava no ponto da conta). Medido (o
+`Frente4ATest`, 20 metrôs; 10/11/2026), só as que assentam: 221 no chão (186 no mezanino, 35 na plataforma) e 26 na parede
+(antes da prova, a conta dava 81 na plataforma e 72 na parede).
+
+## A via do metrô (a decoração parte 3, a frente 4R, 10/11/2026)
+O `estrada/Metro4R`, chamado pelo `ObrasDoMetro.construir` com o MESMO plano do chunk (nada se conta duas vezes; o plano do metrô não muda:
+as digitais dele ficam). O TERCEIRO TRILHO na coluna de fora de cada trilho (o lado longe do meio da linha), na altura do trilho, em cima
+do lastro da beira (a faixa que vale em cada y é a última do plano que passa por ele: a casca vem antes do ar e do lastro), no lugar do ar ou
+da camada inclinada: o estado por trecho de 16 (inteiro com a tábua 50%, sem a tábua 20%, a tábua caída no lastro 12%, torto 5%, arrancado
+13%) e ARRANCADO nos trechos arrancados do metrô. A frente aponta para longe do trilho (o desenho cola na beira do sul). O SINAL DO TÚNEL
+na parede de fora, na altura dos olhos (y + 2), na saída de cada estação (a 3 da caixa) e a cada 160 da linha: inteiro 55%, com uma lente
+quebrada, torto pendurado, caído no chão ao pé da parede; de 3 lentes em 60%. O CONTRATO `Metro4R.autoDeLinha(metro)` (a 4C: o AUTO_DE_LINHA
+parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou mais das estações e das pontas, fora dos desabamentos e dos
+arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
+3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
 
 ## Medido
 

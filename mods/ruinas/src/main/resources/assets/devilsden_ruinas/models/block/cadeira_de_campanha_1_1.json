@@ -1,0 +1,202 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "u": "devilsden_ruinas:block/r4_aluminio_fosco",
+  "l": "devilsden_ruinas:block/r4_lona_areia",
+  "particle": "devilsden_ruinas:block/r4_lona_areia"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    14.0,
+    1.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#l"
+    },
+    "south": {
+     "texture": "#l"
+    },
+    "east": {
+     "texture": "#l"
+    },
+    "west": {
+     "texture": "#l"
+    },
+    "up": {
+     "texture": "#l"
+    },
+    "down": {
+     "texture": "#l"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    1.0,
+    2.0
+   ],
+   "to": [
+    3.0,
+    9.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    1.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    9.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    1.0,
+    9.0
+   ],
+   "to": [
+    3.0,
+    7.0,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    1.0,
+    9.0
+   ],
+   "to": [
+    14.0,
+    7.0,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    8.0,
+    2.5
+   ],
+   "to": [
+    14.0,
+    9.0,
+    3.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#u"
+    },
+    "south": {
+     "texture": "#u"
+    },
+    "east": {
+     "texture": "#u"
+    },
+    "west": {
+     "texture": "#u"
+    },
+    "up": {
+     "texture": "#u"
+    },
+    "down": {
+     "texture": "#u"
+    }
+   }
+  }
+ ]
+}

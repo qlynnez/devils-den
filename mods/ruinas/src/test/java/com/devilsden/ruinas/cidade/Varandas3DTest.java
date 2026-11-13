@@ -56,9 +56,13 @@ class Varandas3DTest {
 
 	@Test
 	void naRegraDeAntesAsCasasDoMain() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		long h = Varandas3D.naRegraDeAntes(Varandas3DTest::digitalDasCasas);
 		System.out.printf(Locale.ROOT, "[medida] na regra de antes da varanda larga: as casas 0x%016XL; com ela 0x%016XL%n", h, digitalDasCasas());
 		assertEquals(CASAS_DO_MAIN, h, "as casas na regra de antes da varanda larga");
+			return null;
+		});
 	}
 
 	private static boolean vazia(Peca e) {

@@ -1403,6 +1403,8 @@ class CorteDaQuedaTest {
 	// =========================================================================================== 5. sem corte, o de hoje
 	@Test
 	void semCorteODeHoje() {
+		// a frente 4R (10/11/2026) muda a casa, o posto, a rua, as bases, a indústria, a mina e o metrô: esta prova é na regra de antes dela
+		com.devilsden.ruinas.cidade.RegraDa4R.naRegraDeAntes(() -> {
 		Rodovias r = HashDeAntes.mundo();
 		List<Povoado> cidades = HashDeAntes.cidades(r);
 		// o mundo do hash é o sem a parte 3, e sem a 2R também (o Rodovias.volume dele já a desliga); o projetar direto, na regra de antes. A
@@ -1449,6 +1451,8 @@ class CorteDaQuedaTest {
 				+ "prova, com o sorteio próprio desligado, %s; com a chave, a queda em %d dos 300%n", mudou ? "mudam" : "NÃO mudam", pegos);
 		assertTrue(mudou, "o sorteio a mais não mudou os desenhos: o teste não prova nada");
 		assertTrue(pegos > 0, "com a chave, o Rodovias não achou a queda em nenhum dos desenhos");
+			return null;
+		});
 	}
 
 	// ============================================================================================== 6. o núcleo vazio
