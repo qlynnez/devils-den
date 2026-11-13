@@ -1400,7 +1400,8 @@ depois do `Veiculos4C.noChunk`; as peças soltas do `Pecas4C2.pecasSoltas` no `c
   lixo acumulado, que o Carros não vê).
 - **O carro no hidrante** (o corte da 1C; o contrato `Sinalizacao.hidrantesPerto`): em 15% dos hidrantes tortos (`NO_HIDRANTE`; 25% dava 0,71
   por 10 km de rua, acima do teto da cena), a conta do batido no poste (o `NoPoste`, com o poste de mentira no lugar do hidrante e o sal
-  dele): a frente amassada na forma do poste, de 45 a 70 graus da rua.
+  dele): a frente amassada na forma do poste, de 45 a 70 graus da rua; nenhum na metrópole com a queda de avião (a queda mexe
+  no mobiliário dela: o `QuedasNaMetropoleTest` do build inteiro achou 8 batidos num poste que não nasce).
 - **A picape do saque do cobre** (o corte da 3C; a §3.7 da 3O): a PICAPE com o ROLO DE CABO na caçamba (`cacamba_rolo`, chance 0) no marco
   `picape_do_saque` que a 3O publica (o rombo da cerca), a porta do motorista aberta em 40%.
 - **A viatura atrás do carro-forte arrombado** (o corte da 3C; "0 em 2" na amostra dela): a amostra larga deu 6 de 10 cenas não capotadas
@@ -1722,7 +1723,7 @@ na "casa" (o perfil do acessório, o da caixa do gerador, no META `perfilExtras`
 Nos mundos 11 e 22 do `ComposicoesTest.mundo` (as metrópoles e 60 vilas de cada), cada corte com o mínimo do que o define (um zero é defeito)
 e o teto do raro:
 - a ambulância de caixa na rua em 176 das 701 vans da Frota (25%); o treino nos tambores em 13 de 36 carros de treino (36%); a bicicleta na
-  praça em 27 das 120 praças da vila (23%: de pé 11, apoiada 10, tombada 6); o carro no hidrante em 260 dos 5.395 hidrantes tortos; a viatura
+  praça em 27 das 120 praças da vila (23%: de pé 11, apoiada 10, tombada 6); o carro no hidrante em 246 dos 5.395 hidrantes tortos (nenhum na metrópole com a queda de avião); a viatura
   atrás em 7 dos 10 carros-fortes arrombados de rodas (6 já tinham); a moto de trânsito em 29 das 119 motos da calçada (24%); a moto de
   resgate em 28 dos 146 quartéis (19%); a rede do caminhoneiro em 65 dos 2.047 baús da rodovia (0,28 por 10 km); o caminhão na rampa em 66
   dos 128 aterros (52%); a picape do saque no 1 marco dos 9 distritos (a amostra pequena: o marco é raro na 3O); na cena largada do

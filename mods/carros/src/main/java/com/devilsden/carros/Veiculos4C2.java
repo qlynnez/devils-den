@@ -510,6 +510,14 @@ public final class Veiculos4C2 {
 
 	/** O carro batido no hidrante 'h' (NO_HIDRANTE dos tortos), ou null: o sorteio, sem rua, ou não cabe. */
 	static Carro noHidrante(Rodovias rodovias, Sinalizacao.Hidrante h) {
+		// ⛑ 13/11/2026 (o QuedasNaMetropoleTest do build inteiro: 8 batidos num poste que a queda deixa sem nascer; com só a extensão da queda,
+		// ainda 1 na beira dela): nada no hidrante da metrópole com a queda de avião (1 em 20: a queda mexe no mobiliário dela, e o batido
+		// precisa do que bateu de pé)
+		for (com.devilsden.ruinas.cidade.Planta pl : Veiculos4C.plantasDasCidades(rodovias, h.x(), h.z(), h.x(), h.z())) {
+			if (pl instanceof com.devilsden.ruinas.cidade.PlantaDaMetropole m && m.queda() != null) {
+				return null;
+			}
+		}
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(SAL_DO_HIDRANTE ^ (((long) h.x() << 32) ^ (h.z() & 0xFFFFFFFFL))));
 		if (q.nextDouble() >= NO_HIDRANTE) {
 			return null;
