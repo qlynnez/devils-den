@@ -1,7 +1,7 @@
 # A rota nova: a porta da pasta (14/11/2026)
 
 atualizado: 14/11/2026
-cobre: a porta de `docs/design/estudos/rota-nova/`: o pedido do dono de 14/11/2026 (as megalópoles, as estruturas fora das cidades, as águas secas), o estado, o plano executável e os 18 relatórios da frota que o montou
+cobre: a porta de `docs/design/estudos/rota-nova/`: o pedido do dono de 14/11/2026 (as megalópoles, as estruturas fora das cidades, as águas secas), o estado, o plano executável, a engenharia da semana dupla (19 a 26/11/2026) e os 18 relatórios da frota que o montou
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "A rota nova: as megalópoles, as estruturas fora das cidades e as águas
 secas (pedido do dono, 14/11/2026)". As palavras dele valem mais que qualquer resumo desta pasta. **Tudo nesta pasta é proposta do
@@ -35,10 +35,16 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 - **O começo:** "vamos começar quando tivermos mais cota". A semanal fechou o dia em 74%. Pelo teto de 75%
   ([[cota-semanal-ate-75]]), a R0 e a F0 começam na renovação, em 19/11/2026 às 17:00 de Brasília.
 
+- **A semana dupla (o dono, 14/11/2026, ~12:00):** ele tem um reinício gratuito da semanal e quer gastar a cota inteira duas vezes,
+  de 19/11 às 17:00 a 26/11 às 17:00. Pediu a engenharia, não o conteúdo. A proposta (a fábrica: o pacote com o tronco e as folhas,
+  o trem da integração, a estação de fotos, as travas das famílias, o relógio da cota) e as 6 decisões dele estão em
+  [[semana-dupla]].
+
 ## Os arquivos
 
 | arquivo | o que é |
 |---|---|
+| [[semana-dupla]] | a engenharia da semana dupla (19 a 26/11/2026): o que se mediu, a fábrica para gastar duas cotas inteiras, a preparação, o calendário e as decisões do dono (proposta, 14/11/2026) |
 | [[plano]] | o plano executável, em 9 seções: (0) em uma página; (1) as leituras e as divergências; (2) a ordem e o calendário; (3) as frentes, cada uma pronta para virar o pedido de um agente; (4) a rastreabilidade de cada item do pedido; (5) os riscos; (6) o que fica para depois; (7) as perguntas ao dono; (8) o que a crítica mudou |
 | [[levantamento-povoados-e-escala]] | as grades dos povoados, os portes e a escala da megalópole; a geração, o custo por chunk, a altura do mundo, as digitais |
 | [[levantamento-ruas-e-rodovias]] | as vias de hoje (as larguras, a pintura, a rotatória), as rodovias e quem lê as vias; a hierarquia de faixas e o overhaul |

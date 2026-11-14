@@ -90,10 +90,13 @@ dono levaram a semanal a 87% [memória cota-semanal-ate-75]. O plano conta 65; a
 
 A ~75 por semana (o teto sem as outras sessões), o fim cai entre 13/02 e 14/04/2027. Cada frente usa a máquina por ~10 a 20 h: na onda 4
 foram de 2 a 6 builds inteiros por frente (~1 em 3 morreu) e de 7 a 10 rodadas de fotos [memória estimar-custo-antes, 12 e 13/11/2026];
-o build inteiro de 14/11/2026 levou ~2 h 16 min (LEIA:641-643). O limite que trava primeiro é a cota; a máquina fica ocupada de ~7 a 11 h
+o build inteiro de 14/11/2026 levou de 65 a 76 min, e o Carros refeito pelo teste de tempo, mais 60 min (LEIA:640-642; o
+"~2 h 16 min" de antes somava os dois, corrigido em 14/11/2026). O limite que trava primeiro é a cota; a máquina fica ocupada de ~7 a 11 h
 por dia.
 
-**O que começa primeiro.**
+**O que começa primeiro.** ⚑ 14/11/2026, ~12:00: o dono anunciou a semana dupla (de 19/11 às 17:00 a 26/11 às 17:00, duas cotas
+inteiras, com o reinício gratuito dele). O jeito de rodar a obra nela (o pacote, o trem, a estação de fotos, as travas) e as
+decisões dele estão em [[semana-dupla]]; a lista abaixo é a de antes.
 1. **A R0, a reserva do fecho** (o integrador, 1 a 2 pontos): o main limpo (o texto da rota nova commitado; a porta da CurseForge combinada
    com a sessão dela), os relatórios e este plano em `docs/design/estudos/rota-nova/` (o scratchpad some num reinício; o PC desligou em
    11/11/2026), e os nomes do fecho (seção 3.1).
@@ -362,7 +365,7 @@ aprovou e mandou replicar ([[decoracao-aprovada-replicar]]).
    no main, os docs, as pranchas e a memória.
 2. **O ramo.** O worktree sai do main limpo do dia (o hash vai no pedido). Só os arquivos das famílias da frente (2.3), todas ditas no
    pedido. Os WIP ficam no ramo; nenhum commit no main. Nos geradores do lab, a regra do merge da 2.3.
-3. **O build.** Durante a frente, só os mods tocados (o build inteiro de 14/11/2026 já levou ~2 h 16 min, LEIA:641-643); o inteiro no
+3. **O build.** Durante a frente, só os mods tocados (o build inteiro de 14/11/2026 levou de 65 a 76 min, mais 60 min do Carros refeito pelo teste de tempo, LEIA:640-642); o inteiro no
    fim, pela vaga, um por vez. O teste de tempo que cair com a máquina carregada roda sozinho (o `QuedasNaMetropoleTest.oCusto` deu
    312,5 ms sob a carga, contra a trava de 300, e 250,0 ms sozinho). Nenhum teste novo afirma tempo: o custo se imprime nos testes e se
    mede no jogo, com a máquina sozinha (regra 15).
