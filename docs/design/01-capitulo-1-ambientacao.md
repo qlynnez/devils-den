@@ -727,6 +727,134 @@ mostrou o que falta da grande atualização com o custo (o conserto das 5 fotos 
    estrago dos andares), e sem teto o jogo não o mobiliava (nenhum balcão de check-in). O dono: "Sim, mobilia o saguão a céu aberto na
    onda 2."
 
+## A rota nova: as megalópoles, as estruturas fora das cidades e as águas secas (pedido do dono, 14/11/2026)
+
+O dono, em 14/11/2026 ~08:10, depois de ver o fechamento da decoração parte 3. Ditado por voz e organizado por ele em tópicos; o
+texto abaixo é o dele, sem cortes nem acréscimos (só a forma das listas mudou). O plano antigo guardado está na memória
+([[plano-antigo-em-espera]]).
+
+### Resumo da decisão
+A onda de decorações está aprovada, com muito mais variações do que o esperado e a lógica de criação elogiada. Ela deve ser replicada
+em conteúdos futuros do modpack. Falta aplicar as ressalvas abaixo, depois partir para o objetivo principal, que é adicionar
+megalópoles, novas estruturas e a expansão de oceanos e portos.
+### 1. Itens pendentes do ciclo anterior
+- Cortes que ficaram de fora: implementar todos. O usuário não vê prejuízo e não entendeu o motivo de terem sido cortados.
+- Divergências levantadas: manter como estão.
+- Próximo capítulo do plano antigo: haverá um desvio de rota. Os pontos do planejamento anterior não foram descartados e voltarão
+  depois. Salvar na memória os próximos passos do plano antigo para revisão futura.
+### 2. Ressalvas sobre as decorações
+**Tênis pendurado no poste da vila**
+- Parece flutuar, sem nada que o prenda ao poste. Adicionar duas linhas finas, iguais às da fiação elétrica, funcionando como cadarços.
+- O design atual lembra um balão pendurado. Refazer para parecer um tênis de verdade.
+- O tamanho está grotesco, quase do tamanho da lâmpada do poste. Reduzir para uma escala coerente.
+
+**Itens de papel e variação de deterioração**
+- Papéis, livros, cadernos escolares, apostilas, envelopes, jornais e revistas aparecem sempre inteiros, o que destoa do ambiente de
+  objetos enferrujados, amassados e com vidro quebrado.
+- Contexto da história: passaram-se cerca de 200 anos. É improvável que papel ou papelão sobrevivesse em bom estado.
+- Adicionar variações de deterioração: rasgado, triturado, amarelado pelo tempo, marrom de umidade.
+- Aplicar o mesmo princípio às caixas de papelão e a qualquer tipo de caixa.
+- Atenção: o objetivo é variação, não deteriorar tudo. Alguns itens continuam inteiros, para o jogador não ver sempre o mesmo padrão.
+
+**Relógios de parede**
+- Todos aparecem perfeitos. Adicionar variações com pequenas rachaduras ou quebras.
+### 3. Objetivo principal: Megalópoles
+**Frequência e escala**
+- Uma megalópole aparece (ou tem chance de aparecer) a cada 100 km² do mapa, como na divisão em áreas quadradas das primeiras fotos do
+  projeto.
+- Tamanho: no mínimo 5 vezes o de uma cidade grande normal.
+
+**Ruas e faixas (hierarquia de cidades)**
+- Megalópoles: avenida principal com 5 faixas. Esse valor substitui as 3 faixas ditas antes.
+- Cidades grandes: avenidas principais com 3 faixas. O centro tem um monumento central, com uma avenida na diagonal e outra na
+  vertical, cruzando norte-sul e leste-oeste. Ruas que saem das avenidas têm 2 faixas.
+- Cidades menores: novas variações com 2 faixas.
+- Vilas: 1 faixa de ida e 1 de volta.
+- Conflito a resolver: para as ruas secundárias da megalópole, o usuário disse primeiro "só 1 faixa" e depois "2 faixas" para cidades
+  grandes. Adotar 2 como padrão e confirmar.
+- Tinta branca e amarela na sinalização das faixas das ruas e avenidas.
+- Rodovias: fazer um "overhaul" delas e fazer com que se pareçam mais com rodovias, e isso quer dizer que é preciso aumentar o número
+  de faixas (ao invés de ser uma "mão que vai e outra que vem", fazer com sejam diversas faixas. Além disso, adicionar pontos de ônibus
+  nas rodovias e criar a variação do ônibus intermunicipal e de excursão.
+
+**Estruturas e escala**
+- Arranha-céus no centro, altíssimos, com variações quebradas ao meio para reforçar a destruição.
+- Cassinos em prédios também gigantescos.
+- Estruturas exclusivas de megalópole: museus, teatros, obras de arte, o tipo de coisa que existe no centro de São Paulo e não em
+  cidades menores.
+- Escritórios: torres e prédios lotados de papéis, arquivos, computadores, monitores e bebedouros.
+- Hipermercados muito grandes, inspirados em redes brasileiras de supermercado (os nomes ditos, "Sonda", "Iga" e "Pague Menos", são só
+  referência de porte, não de marca).
+- Shopping com no mínimo 4 andares, terraço e estacionamento.
+- Hospital de grande porte, inspirado no Vera Cruz.
+- Aeroporto grotescamente maior que os das cidades menores. Referência: Viracopos (cerca de 31 gates) contra Uberlândia (4 gates).
+- Transporte público: ônibus de 3 partes (o articulado atual tem 2).
+- Trânsito inspirado em São Paulo: engarrafamentos gigantes cortando a avenida de ponta a ponta, acidentes e carros batidos. Muito mais
+  motos de entregador, com a caçamba.
+- Paisagismo urbano: estátuas, monumentos, grafites e pichações, viaturas de polícia fixas em pontos da cidade.
+- Sinalização e estacionamentos: placas de "proibido estacionar" ou "parada rápida" em frente a hospitais, supermercados e comércios,
+  com áreas de estacionamento permitido. Incluir estacionamentos pagos (terreno de cascalho com guarita), se o jogo comportar.
+- Contraste social: bairros de elite, com condomínios fechados de várias torres e de mansões, no lado oposto de bairros periféricos
+  humildes e favelas. A referência é a segregação social real em São Paulo, onde alguém usa táxi aéreo para chegar ao trabalho enquanto
+  há uma favela a poucos quilômetros.
+- Cemitério na região mais periférica da megalópole, gigantesco, com vendedores ambulantes, barracas e floriculturas na frente e um
+  grande estacionamento.
+
+**Decorações**
+- Reutilizar 100% das decorações já criadas. O desafio principal é decidir onde posicionar tudo, não criar do zero. Criar novas
+  decorações só se for necessário para a megalópole funcionar.
+
+**Execução sugerida**
+- Fazer o deploy de uma frota de subagentes para trazer o conteúdo sobre o que adicionar à megalópole.
+### 4. Novas estruturas fora da megalópole
+**Parque de diversões**
+- Um a cada 100 km (provavelmente 100 km² como na megalópole; confirmar). Cerca de 1 km² de extensão.
+- Inspirado no Hopi Hari (nostalgia, sem a marca): elevador, chapéu mexicano, montanhas-russas (incluindo a de madeira e a no escuro) e
+  áreas temáticas de Egito, Velho Oeste, shows e "hora do horror".
+- Deve estar todo destruído, como em Devils Den.
+- Incluir estacionamento gigantesco e rodovia de acesso.
+
+**Parque aquático**
+- Menor, com cerca de 300 blocos quadrados. Sem água, que não existe mais em Devils Den.
+
+**Cemitérios**
+- Presentes em 15% das cidades, na região mais periférica, quase fora da cidade, com tamanho considerável.
+- Vilas: cemitério pequeno e simples, às vezes perto da igrejinha.
+- Cidades grandes e megalópoles: periferia, sendo o da megalópole infinitamente maior (ver item 3).
+
+Nota sobre decoração: cemitérios e parques de diversões terão decorações exclusivas, que não se reaproveitam em outros lugares (por
+exemplo, o chapéu mexicano não cabe em uma cidade).
+
+**Usina nuclear**
+- Planta de processamento de urânio para gerar energia, bem afastada de qualquer cidade, no meio do nada.
+- Decorações específicas: reatores, estacionamento e outros.
+- Variações: chaminés de resfriamento quebradas e caídas. Futuramente, uma variação em que o reator explodiu.
+
+**Energia eólica**
+- Fazendas de turbinas de vento com turbinas girando, e variações quebradas.
+
+**Hidrelétricas**
+- A água secou, mas a estrutura existe.
+### 5. Expansão: rios, lagos, mares e oceanos secos
+Adicionar à geração de mapa rios, riachos, lagos, mares e oceanos secos. Onde havia oceano fica o fundo do oceano. Isso abre novas
+estruturas:
+- Barcos, navios, jet skis, lanchas e navios cargueiros
+- Containers e caminhões carregados de containers
+- Cidades portuárias, o porto e o guindaste metálico que movimenta containers
+- Mercados de peixe
+- Diversas decorações que antes eram impensáveis
+### 6. Próxima fase (depois de todos os pedidos haverem sido concluídos)
+Foco 100% no jogador: movimentação da câmera e do personagem, gráficos e shaders, jogabilidade e interface.
+### 7. Instrução final
+1. Salvar na memória os próximos passos do plano antigo, para revisão futura.
+2. Consumir todo o conteúdo acima e criar um novo plano executável imediatamente para adicionar tudo ao jogo.
+
+**Observações sobre a transcrição**
+- "Hop Harry" / "Hoppy Harry" = Hopi Hari. "Vira Copus" = Viracopos. "Hospital Vera Cruz" = Hospital Vera Cruz (Campinas).
+- O trecho "o escritório vai ter a torto e a rodo" ficou ambíguo e vale confirmar o que significa.
+
+O plano que o agente montou com a frota de 23 subagentes (proposta, esperando o dono): `docs/design/estudos/rota-nova/LEIA.md`.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

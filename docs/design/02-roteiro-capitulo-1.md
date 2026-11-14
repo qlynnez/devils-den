@@ -545,6 +545,25 @@ Situação (14/11/2026): **a parte 3 INTEIRA no main, para o dono revisar**: as 
 com um agente do começo ao fim) e a autoauditoria final (o medidor cheio, os tetos, a complementaridade e os consertos; o merge
 `712d2afc`). As pranchas estão em `docs/design/fotos/decoracao3-*`, e o que ficou para o dono decidir, no fim do LEIA da decoração 3 ("A
 autoauditoria final").
+Situação (14/11/2026, ~08:10): **o dono APROVOU a parte 3** ("muito mais variações do que o esperado", a lógica de criação a
+replicar), com 3 ressalvas (o tênis do poste da vila, o papel e as caixas sempre inteiros, os relógios perfeitos), e mandou
+implementar TODOS os cortes e manter as divergências como estão: tudo isso é o fecho da rota nova, logo abaixo.
+
+### A rota nova (o dono, 14/11/2026; [[01-capitulo-1-ambientacao]], "A rota nova: as megalópoles, as estruturas fora das cidades e as águas secas")
+O pedido do dono:
+- primeiro, as 3 ressalvas da decoração e todos os cortes;
+- depois, as megalópoles, as estruturas fora das cidades (os parques, os cemitérios, a usina nuclear, a eólica, as hidrelétricas)
+  e as águas secas com os portos;
+- por fim, a fase do jogador.
+O plano antigo (o M4b, o M4c, o overhaul do loot, as animações por último e os M5 a M7) não foi descartado: espera em
+[[plano-antigo-em-espera]].
+A porta, o plano e os 18 relatórios da frota que o montou estão em `docs/design/estudos/rota-nova/LEIA.md` e `plano.md`; tudo além
+do pedido é proposta do agente. Também são proposta os nomes das etapas: o fecho da decoração, a base técnica, o M8 das megalópoles, o
+M9 das estruturas fora das cidades e o M10 das águas secas. Os M5 a M7 seguem reservados ao plano antigo.
+Situação (14/11/2026): **o plano está feito e espera o dono** (o sim, a versão e as perguntas, cada uma com o padrão).
+- São 82 frentes em 5 etapas, de ~870 a 1.520 pontos da semanal com tudo: de ~13 a 23 semanas a ~65 pontos por semana. A versão
+  mínima custa de ~730 a 1.270.
+- A primeira frente só começa na renovação de 19/11/2026, pelo teto de 75% (a semanal fechou o dia em 74%).
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros
