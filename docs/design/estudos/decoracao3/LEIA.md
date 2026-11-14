@@ -1,6 +1,6 @@
 # A decoração parte 3: a porta da pasta (17/10/2026)
 
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 cobre: a porta de `docs/design/estudos/decoracao3/`: o pedido do dono, o estado (a onda 1 feita e integrada em 18/10/2026: os merges, a costura, as digitais, o build, o que ficou para depois e as fotos que faltam), a ordem de leitura, o que é cada arquivo e os números; com o link para cada documento da pasta
 
 O pedido do dono está em [[../../01-capitulo-1-ambientacao]], "Os cortes da variação e a decoração parte 3 (pedido do dono, 17/10/2026)".
@@ -15,7 +15,7 @@ em `f3cf1083`, que envelhece).
 (`e445d00c`, 30/10/2026) e fotografado num mundo novo (as pranchas em `docs/design/fotos/decoracao3-conserto/`). A onda 2 começou
 em 30/10/2026: uma frente por vez (2B → 2R → 2C → 2S → 2A), cada uma com um agente só do começo ao fim, e a cota semanal
 conferida antes de cada frente (a regra do dono, [[cota-semanal-ate-75]]); a 2B, a 2R, a 2C, a 2S e a 2A feitas e integradas (`70d63fb8`, `415293a0` e `acbad7d1`, 30/10/2026, e `6f47274e` e `39b386fd`, 31/10/2026; as
-pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro) feita e integrada (`01248b90`, 13/11/2026; as pranchas em `decoracao3-4s/`); a 2ª parte da 4C (o articulado, os cortes de antes e as 5 linhas da 4R) feita e integrada (`0024c3b3`, 13/11/2026; as pranchas em `decoracao3-4c2/`), depois das retomadas do dono (10/11/2026 e 12/11/2026; [[retomada-de-10-11]]); a 4D (o comércio, o escritório, a casa, a praça, a igreja e a estação por dentro) feita e integrada (`0b0ca606`, 13/11/2026; as pranchas em `decoracao3-4d/`): a onda 4 fechada, e com ela a lista inteira (as 314 linhas); falta a autoauditoria final. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
+pranchas em `docs/design/fotos/decoracao3-2b/`, `decoracao3-2r/`, `decoracao3-2c/`, `decoracao3-2s/` e `decoracao3-2a/`): a onda 2 fechada. A onda 3 roda do mesmo jeito, uma frente por vez (3O → 3R → 3C → 3I → 3D); a 3O, a 3R e a 3C feitas e integradas (`c6051037`, `9cfba486` e `d745c307`, 31/10/2026; as pranchas em `decoracao3-3o/`, `decoracao3-3r/` e `decoracao3-3c/`); o conserto das respostas do dono de 01/11/2026 feito e integrado (`6e566215`, 05/11/2026; as pranchas em `decoracao3-respostas/`); a 3I feita e integrada (`f393c491`, 05/11/2026; as pranchas em `decoracao3-3i/`); a 3D feita e integrada (`105118e9`, 06/11/2026; as pranchas em `decoracao3-3d/`): a onda 3 fechada. A onda 4, a última, roda em duas linhas paralelas (o dono, 05/11/2026: a prioridade é concluir a fase de decorações): a 1ª parte da 4C (o Carros) feita e integrada (`6831480a`, 06/11/2026, depois do build inteiro da junção com a 3D; as pranchas em `decoracao3-4c/`); a 4A (a decoração do aeroporto, da base e da indústria por dentro) feita e integrada (`0a988659`, 12/11/2026; as pranchas em `decoracao3-4a/`); a 4R (as Ruínas: os prédios, a rua e as obras do mundo da onda 4, e o posto de saúde novo) feita e integrada (`2478ac8c`, 13/11/2026; as pranchas em `decoracao3-4r/`); a 4S (a saúde, a polícia, os bombeiros e o presídio por dentro, e o posto de saúde por dentro) feita e integrada (`01248b90`, 13/11/2026; as pranchas em `decoracao3-4s/`); a 2ª parte da 4C (o articulado, os cortes de antes e as 5 linhas da 4R) feita e integrada (`0024c3b3`, 13/11/2026; as pranchas em `decoracao3-4c2/`), depois das retomadas do dono (10/11/2026 e 12/11/2026; [[retomada-de-10-11]]); a 4D (o comércio, o escritório, a casa, a praça, a igreja e a estação por dentro) feita e integrada (`0b0ca606`, 13/11/2026; as pranchas em `decoracao3-4d/`): a onda 4 fechada, e com ela a lista inteira (as 314 linhas); a autoauditoria final feita e integrada (`712d2afc`, 14/11/2026; as pranchas em `decoracao3-autoauditoria/`): a DECORAÇÃO PARTE 3 FECHADA, para o dono revisar pelas pranchas. Desde 06/11/2026, um build inteiro por vez na máquina ([[vaga-um-build-por-vez]]).** O dono respondeu às 13 perguntas e tirou as restrições
 que o agente tinha inventado ([[sem-restricoes-inventadas]]): a lista as tem na seção 5, com os acréscimos na 1.1. A fase 0 enxuta (o
 registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da onda estão riscadas na [[lista]], e as 16 da 2B, as 11 da 2R, as 17 da 2C, as 16 da 2S, as 19 da 2A, as 11 da 3O, as 9 da 3R, as 8 da 3C, as 20 da 3I, as 21 da 3D, as 17 da 1ª parte da 4C, as 20 da 4A, as 29 da 4R, as 30 da 4S, o articulado da 2ª parte da 4C e as 22 da 4D (314 ao todo: a lista inteira; e o saguão a céu aberto, o acréscimo de 25/10/2026).
 
@@ -584,6 +584,62 @@ registro, os contratos e as 5 frentes) é o [[plano-onda1]]; as 47 linhas da ond
   CAMINHONEIRO, que hoje sai como vendinha; a 4C a pôs debaixo do caminhão-baú, em 6%), a cabine (a lista diz PLANTAO, que no código é o
   plantão do quartel; ficou a cara BASE_COMUNITARIA), a balança só no ESCRITORIO da estação (a ficha LA 10 pede também o depósito do
   mercado e a feira) e o que só a ficha pedia (os cantos do mercado, a gaveta da registradora, o skate na calçada).
+- **A autoauditoria final da decoração parte 3 (13 e 14/11/2026, feita no ramo `worktree-agent-a83742982c4150738`, do main `1932658c`,
+  com a lista inteira: os commits de `ed533dde` a `cf124fc9` e, depois da volta do integrador, de `6c06a98e` a `270c07fd`; o merge, a
+  revisão independente, as pranchas e a memória são do integrador):** o medidor cheio, os 11 consertos que as frentes mandaram e a lista
+  para o dono. O MEDIDOR: a `decoracao3_dentro` cobre a parte 3 inteira em todo prédio que o mundo mobília, e seis fontes novas
+  (`decoracao3_base`, `_metro`, `_rua`, `_industria`, `ruinas3`, `veiculos3_ondas`); como a base, a indústria e o metrô ficam longe das
+  rodovias (nenhum a até 64 blocos nas 60 caminhadas), o `CensoDaParte3` os conta no mundo inteiro dos dois sais (35 bases, 82 distritos,
+  90 metrôs), cômodo a cômodo. O `Relatorio.parte3` e o `censoDaParte3` conferem os tetos da §7.1 (até 60%; até 80% o que define o
+  cômodo, a lista `DEFINEM`; a folga da amostra, nos ambientes com 20 cômodos ou mais), o λ das cenas (0,5 com a folga de 3 desvios,
+  0,774 nas 60 caminhadas, e o bota-fora na catraca do medido, 0,40), a complementaridade e as repetições. A medida final, com os
+  consertos ligados no dev: 124 checagens, todas passam (a ficha idêntica 0; o gêmeo 0,122; o bota-fora 0,383; a obra parada, 20
+  distintas de 26, repetição 0). OS TETOS, atrás da `RegraDaAutoauditoria` (a prova no `AutoauditoriaDecoracaoTest`: em 3.080 prédios e
+  27.355 cômodos só mudam os cômodos dos tetos e os da mesa do delegado; na indústria, só o vestiário e o laboratório da entrada): a maca
+  em 79% dos consultórios (era 89%), a mesa cirúrgica em 70% dos centros cirúrgicos (98%), a régua de gases em 42% das UTIs (79%), as
+  bancadas em 80% dos laboratórios (todos), a mesa chumbada em 79% dos interrogatórios (todos; sem ela, as cadeiras soltas), a maca em
+  57% das salas de curativo (79%), as estantes em 59% dos coretos (67%), o tanque em 0,78 das áreas de serviço (0,85), o EPI de prontidão
+  em 58% das garagens dos bombeiros (76%: o cabideiro e os kits eram dois sorteios do mesmo bloco), os bancos em 76% dos vestiários da
+  indústria (todos) e o bota-fora grande da 4D de 0,01 a 0,004 por lote (com o da calçada da 3I, a mesma cena, dava 0,70 por caminhada;
+  agora 0,38). A COMPLEMENTARIDADE: a mesa do delegado só no cômodo que ainda é da delegacia, a cadeira do chefe só no que ainda é
+  escritório, o forro caído fora do cômodo do teto caído. As catracas do caminhão de lixo subiram ao medido (0,567 por caminhada, 0,500
+  longe da caçamba; a bisseção achou a 2R e a 3R, um caminhão cada). OS 11 DA PARTE B: a UV dentro do quadro (B.1: os 106 modelos com
+  mais de 1 px fora e os 240 com algum pedaço fora foram a 0; só a `uv` de 2.046 faces mudou, e os geradores das Ruínas recusam a de
+  fora), o carro-forte arrombado só no pedaço de pé da rodovia (B.2: 3 das 19 cenas saem; nenhuma das 16 que ficam num lote), a pega da
+  carroça descansando no chão (B.3: a junta a -18,14°, também a da reserva, 99 das 811 do mundo de teste, e a da vitrine), o para-choque
+  do sem rodas (B.4: a leve vira a nada e a quina a parede nos 7 tipos, também no apreendido do pátio da delegacia e no batido na
+  defensa; pelo mundo, nenhum desenho abaixo do fundo), o terceiro trilho no nível da via e do lado de FORA do trilho dela (B.5: estava
+  afundado 12 a 14 px em 1.012 das 1.651 peças; no nível, a tábua subia para cima do trilho de fora e travava o auto de linha em 5 das 19
+  marcas; do lado de fora, a 13 px do eixo, os 19 ficam na marca, todos no deslize 0; atrás das regras de antes das Ruínas e do Carros),
+  a fita inteira debaixo do carro (B.6: a conta pura `Estacionar.celulasDoCarro`; o carro baixo com a célula de cima ocupada fica com o
+  bloco do meio de antes, nenhum sem o desenho), o texto da mala rígida (B.7), a memória dos testes do Carros (B.8: a
+  `EsquecerDepoisDaClasse` solta os mapas estáticos, mas o vazamento principal são os objetos do mundo das Ruínas; os 6.144 MB e o
+  `forkEvery` ficam, e achar quem segura pede um heap dump), a tabela do lab (B.9), o quadrado lilás das fotos da 4D (B.10: a cinza
+  `WHITE_ASH` do Atmosfera, nenhuma textura falta) e o λ do bota-fora (B.11). AS DIGITAIS: nenhuma constante de antes mudou; as provas de
+  antes rodam na regra de antes da autoauditoria (a decoração pelo `@BeforeEach`; o Carros por uma extensão que agora só vale no pacote
+  dele). A REVISÃO INDEPENDENTE do integrador (só leitura, um cético por achado) confirmou 9 problemas na 1ª versão (`cf124fc9`), e todos
+  voltaram à mesma agente: o mais grave, a extensão da regra de antes do Carros vazava pelo classpath para os testes do dev, e o medidor
+  media o Carros sem os consertos com o build verde; os outros: a B.6 que deixava o carro baixo sem o bloco do meio, o mínimo do
+  bota-fora fora da taxa do jogo, a B.5 sem regra de antes e com o auto de linha fora de 5 marcas, a B.3 e a B.4 sem os caminhos de
+  reserva, o EPI em 93%, a folga do λ sem catraca e a assinatura da obra parada afinada sem declarar. A reverificação (só leitura)
+  conferiu os 9 consertos e achou miudezas para uma última passada da mesma agente: uma exceção do `AutoauditoriaDecoracaoTest` mais
+  larga que a declarada, travas de sensibilidade que faltam, quatro textos dos docs 05, 09 e 11 que não batem com o código ou com os
+  logs, e quatro detalhes visuais no terceiro trilho (o meio do bloco na rampa de descida 2 px baixo, os isoladores que piscam com os
+  dormentes, a tábua caída escondida no lastro, a tábua encostada no truque do vagão). O build final pela vaga (00:03–01:08 de
+  14/11/2026): 1.266 casos em 226 classes, nenhuma falha (o 1º, da 1ª versão, deu 10 falhas no Carros, consertadas). O ramo tinha o main
+  de agora: o merge `712d2afc` não pediu outro build. As rodadas `d3-aa-antes` a `_f` e `d3-aa-depois` e `_b`; as pranchas:
+  `docs/design/fotos/decoracao3-autoauditoria/` (13 pranchas, 86 fotos, de antes e depois). Saíram três lições novas
+  ([[../../../aprendizados/a-caminhada-nao-ve-o-lugar-raro]], [[../../../aprendizados/o-recurso-de-teste-vaza-pelo-classpath]] e
+  [[../../../aprendizados/o-sorteio-do-predio-e-um-so]]: 74) e casos em quatro
+  ([[../../../aprendizados/o-lugar-da-ficha-e-o-denominador]], [[../../../aprendizados/a-uv-fora-do-quadro-le-o-vizinho]],
+  [[../../../aprendizados/um-zero-na-medida-e-defeito]] e [[../../../aprendizados/a-peca-no-save-e-nada-na-foto]]). PARA O DONO, sem
+  consertar (a lista inteira, com o custo de cada um, na memória `autoauditoria-final-feita`): os cortes que pedem contratos entre os
+  mods (o triciclo do ambulante, a empilhadeira do dominó, o vagão ao lado do abrigo, a van sem maca, a mina por dentro e o laboratório
+  da mina), as variações do articulado e os amassados do fora de estrada, o varal e a lona do abrigo no metrô, o guarda-chuva na chuva
+  ácida e a sacola no cano, o monitor de pedestal e o de parede, os 5 cortes da 4R, as bandeirinhas da 4D, a faixa-guia, a mangueira na
+  rua e a geladeira como loot; as divergências (a cor da doca, a rede do caminhoneiro, a cabine, o EPI pela ficha ou pela lista, os pares
+  do `MESMA_COISA`, o mundo da conta do dev contra o do jogo); o teto das cenas (0,5 estrito ou com a folga) e as catracas do caminhão de
+  lixo.
 - **As fotos (do integrador, uma rodada por vez, com a máquina livre):** desde 25/10/2026, o `d3-conserto` (`teste_d3_conserto`: o metrô,
   o aeroporto por dentro, a esteira, o carro partido, a mina grande e as quatro minas de arranjos diferentes, de cima) refaz as 5 que
   falharam; os 5 roteiros da onda, cada um no seu mundo novo, a semente 20261003:

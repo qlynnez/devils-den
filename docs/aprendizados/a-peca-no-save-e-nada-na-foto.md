@@ -1,6 +1,6 @@
 ---
 title: A conta põe a peça e a foto não mostra: leia o save antes de mexer no código
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "a peça não apareceu na foto" · "a busca achou, mas a foto mostra o chão" · "a peça está mesmo no mundo?" · "o ler_save.py"
@@ -19,6 +19,10 @@ responde: "a peça não apareceu na foto" · "a busca achou, mas a foto mostra o
 - **12/11/2026, a frente 4R (o bloco que não existia):** o sinal de mastro de aviso não saía em foto nenhuma, e o save não tinha o
   bloco: a construção não chegava lá. O conserto foi a construção, até o raio + 1000, e o save da rodada `d3-4r_g` provou o mastro e a
   cabeça no lugar.
+- **13/11/2026, a autoauditoria final (a legenda trocada no lugar da medida):** a foto do terceiro trilho da 4R não mostrava a tábua
+  amarela, e a legenda foi corrigida em vez de a peça ser medida. A medida achou 1.012 das 1.651 peças afundadas 12 a 14 px no lastro (e
+  não "2 px acima em 49", como dizia o relatório de uma frente). No nível certo, a tábua subiu para cima do trilho de fora da via e travou
+  o auto de linha em 5 das 19 marcas; na volta, o terceiro trilho foi para o lado de fora do trilho da via, e os 19 ficaram na marca.
 
 ## Como usar
 - Rode o `ler_save.py` (a pasta do integrador, `C:/Users/pedro/.devilsden-build/integrador/`) no save da rodada, na posição que o log da

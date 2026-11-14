@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 18/10/2026
+atualizado: 14/11/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -540,6 +540,11 @@ saqueado, os estados aberto e quebrado, o buffet, a maca, a TV no suporte, o col
 última rodada, o berço; [[../arquitetura/14-a-decoracao]]). O build inteiro passou (os 7 mods, 1.011 casos); cada digital que uma frente mudou de propósito tem a prova do limite, e a única que duas frentes mudaram (o aeroporto por dentro) foi tirada de novo com as duas provas. Vistos só nas prévias e nos testes; **faltam as fotos da onda 1**
 (os roteiros `d3-mineradora`, `d3-cidade`, `d3-veiculos`, `d3-fora` e `d3-dentro`, cada um no seu mundo novo `teste_d3_*`) e as pranchas;
 o kit da vila na amostra cheia (0,467 por caminhada, a meta ≤ 0,4) espera o dono. As ondas 2 a 4 esperam a aprovação do custo.
+
+Situação (14/11/2026): **a parte 3 INTEIRA no main, para o dono revisar**: as 314 linhas da lista nas ondas 1 a 4 (20 frentes, cada uma
+com um agente do começo ao fim) e a autoauditoria final (o medidor cheio, os tetos, a complementaridade e os consertos; o merge
+`712d2afc`). As pranchas estão em `docs/design/fotos/decoracao3-*`, e o que ficou para o dono decidir, no fim do LEIA da decoração 3 ("A
+autoauditoria final").
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

@@ -1,6 +1,6 @@
 ---
 title: A face sem a UV explícita de um elemento que passa do bloco lê o vizinho no atlas
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 forca: FORTE
 tema: jogo
 responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu cortada ou de outro bloco" · "o elemento passa da borda do bloco" · "o gerador do modelo"
@@ -24,6 +24,10 @@ responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu corta
 - **13/11/2026, a frente 4D (o elemento DENTRO do bloco também):** a textura de frente desenhada para o quadro inteiro mostrou só o
   pedaço que corresponde à posição do elemento: a face pequena recorta a textura, e o desenho sai cortado. É o mesmo defeito que a 4A
   achou na tela do console ([[o-icone-pequeno-engana]]). A saída é a mesma: a `uv` explícita (ou `uvs`) na face, ou as peças em relevo.
+- **13/11/2026, a autoauditoria final (os modelos das outras frentes):** os 106 modelos com a UV fora do quadro por mais de 1 px (a
+  banca de jornal 36, a caçamba de entulho 30, a correia ~21, a defensa metálica 8, a máquina de bilhetes 4) e os 240 com algum pedaço fora
+  foram a 0. Só a `uv` de 2.046 faces mudou, e os geradores das Ruínas agora recusam a UV de fora (o `lab/uv_no_quadro.py`; 11 geradores de
+  outros mods ainda sem a recusa, anotados no doc 05). As fotos de antes e depois mostram a banca e a caçamba sem as manchas do vizinho.
 
 ## Como usar
 - No gerador, dê a `uv` explícita a toda face de elemento que passa do bloco e confira antes de escrever: a UV fica dentro de 0 a 16.

@@ -1,6 +1,6 @@
 ---
 title: O denominador de uma medida é o lugar que a ficha da linha nomeia, não todo cômodo com o mesmo nome no código
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 forca: ÚTIL
 tema: build
 responde: "em quantos % dos lugares ele saiu?" · "a raridade saiu muito abaixo da lista" · "12% das salas" · "o que conta como a sala de controle?"
@@ -21,6 +21,12 @@ responde: "em quantos % dos lugares ele saiu?" · "a raridade saiu muito abaixo 
     no cômodo, antes: 78%.
   - O abrigo de mangueira no metrô, a 4% por parede, saiu em quase toda estação (402 em 20 metrôs). O lugar dele é a estação: a 1,5% por
     parede, 47% das estações.
+- **13/11/2026, a autoauditoria final (o prédio, o móvel e o cômodo):**
+  - O medidor cheio contava o cômodo pelo móvel, e o item que mobília sozinho o cômodo saía em todos: o denominador passou a ser todo
+    cômodo de 6 células ou mais com o ambiente.
+  - A indústria contada por obra dava a esteira em 81% dos armazéns (cada galpão sorteia o dele); por cômodo, 51%.
+  - O EPI de prontidão: dois sorteios do mesmo bloco no mesmo cômodo (o cabideiro, 60%, e os kits, 40%) davam o bloco em até 76% das
+    garagens. A chance é do item, a medida é do cômodo: um dado do cômodo em 0,78 o levou a 58%.
 
 ## Como usar
 - Escreva o denominador junto do número ("48 de 80 casas de comando") e confira numa amostra que ele é o lugar da ficha. Se o código dá o

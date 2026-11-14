@@ -1,6 +1,6 @@
 ---
 title: Um zero na medida é defeito: todo item novo tem um teste que exige ao menos um no mundo de amostra
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 forca: FORTE
 tema: build
 responde: "os testes passaram, mas não aparece nenhum" · "a medida deu 0" · "o teste de não encostar passou" · "todos verdes e a foto vazia" · "é só raro" · "a variante saiu sem a marca dela"
@@ -37,6 +37,8 @@ recusa tudo passa verde. Na medida da entrega, um zero não é "raro": é um def
   ([[a-conta-nao-e-o-mundo]]).
 - **10 a 12/11/2026, a frente 4R (dois zeros e um raro):** o terceiro trilho e o extintor dos tanques mediram zero e eram defeito.
   As macas, zero na primeira amostra, eram só raras: 9 barracas.
+- **13/11/2026, a autoauditoria final (a fonte vazia):** as fontes da base e da indústria do medidor saíram vazias e as cenas delas
+  mediram 0: a caminhada não chega a esses lugares ([[a-caminhada-nao-ve-o-lugar-raro]]).
 
 ## Como usar
 - Para cada linha nova da frente, ponha um mínimo no teste (">0 no mundo de amostra", ou a faixa da ficha) ao lado dos testes de
