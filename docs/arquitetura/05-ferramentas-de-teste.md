@@ -863,7 +863,13 @@ consertos do Carros ligados: a 6 já dava o carro-forte arrombado em 3 caminhada
 bota-fora em 0,383, os mesmos números da cheia nova. A medida cheia de novo, com as três regras conferidas no dev (o `VariedadeTest` confere
 antes de cada medida), ~8 min: 124 checagens, todas passam (a 124ª é a catraca do bota-fora); a ficha idêntica 0, o gêmeo 0,122 (o 0,126
 é o "hoje" antigo da catraca de 0,13, não uma medida de antes), o carro-forte arrombado 0,05. O build inteiro pela vaga (14/11/2026, de 00:03
-a 01:08): 226 classes, 1.266 casos, 0 falhas. O que mudou no medidor:
+a 01:08): 226 classes, 1.266 casos, 0 falhas. Na última passada (a reverificação, 14/11/2026), o mundo mudou (o desenho e o nível do
+terceiro trilho, as caixas do auto de linha): a medida cheia de novo (de 02:42 a 02:53) deu as mesmas 124 checagens, linha a linha. O build
+inteiro pela vaga (de 03:05 a 04:21): 228 classes, 1.269 casos e 1 falha de tempo, o `QuedasNaMetropoleTest.oCusto` (312,5 ms de CPU na
+mediana sob a carga do build, contra a trava de 300: o mesmo valor do build da 4R e do das respostas), que passa sozinho com a máquina livre
+(250,0 ms; a regra da lista §7.1). O teste sozinho limpa a pasta de resultados do Carros (o Gradle apaga os XML das outras classes), e o
+Carros rodou de novo pela vaga, os outros módulos em dia (de 04:29 a 05:29): 59 classes, 335 casos, 0 falhas (o `oCusto` em 250,0 ms); no
+total, 228 classes, 1.269 casos, 0 falhas. O que mudou no medidor:
 - **O λ das cenas** é conferido até 0,5 por caminhada com a folga da amostra de 3 desvios (o `comFolga`: 0,774 nas 60 caminhadas), e o
   bota-fora de 0,70 do B.11 passava nela: a catraca nova no medido + 0,02, no molde das raras (o `Relatorio.BOTA_FORA_POR_CAMINHADA`, 0,40;
   o medido, 0,383).
