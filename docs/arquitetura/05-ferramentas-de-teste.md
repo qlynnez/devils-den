@@ -863,7 +863,10 @@ jogo só para a rodada, o valor de partida dela trocado e desfeito depois; o lab
 o interrogatório só 2: 14 das 26 fotos ficaram no lugar da anterior, fora das pranchas) e `d3-aa-depois` (`teste_d3_aa_depois`: as mesmas
 câmeras e os cômodos que a `_c` achou; os três carros sem rodas pelo lugar, `dd ir X Z 1 YAW 12`, porque a forma deles mudou e a busca pela
 forma não os acha mais; a máquina de bilhetes e o portão de serviço saíram: na `d3-aa-antes`, a câmera caiu no escuro e dentro da parede). O
-log de cada `/dd decoracao ir` diz os móveis do cômodo: o par de antes e depois do mesmo cômodo se confere por ele.
+log de cada `/dd decoracao ir` diz os móveis do cômodo: o par de antes e depois do mesmo cômodo se confere por ele. Na de depois (21:14 a 21:27,
+todas as buscas acharam): os dois interrogatórios sem a mesa (as cadeiras soltas), um consultório e uma sala de curativo sem a maca, uma
+UTI sem a régua; os 3 centros cirúrgicos e as áreas de serviço ficaram com a peça; a correia e a caçamba sem o pedaço roxo e o do vizinho do
+atlas, o terceiro trilho com a tábua amarela à vista. As legendas: `legendas_aa.json` da pasta de build (7 pranchas, 59 fotos).
 
 **A memória dos testes.** O executor dos testes do Carros precisou de 6.144 MB e do `forkEvery` de 40 (a 2ª parte da 4C). A causa: o Carros
 guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das frentes, os planos dos aviões, das quedas
