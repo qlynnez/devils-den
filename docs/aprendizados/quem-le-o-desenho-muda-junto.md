@@ -1,6 +1,6 @@
 ---
 title: Quem lê o desenho muda junto com ele (a digital do vizinho também anda)
-atualizado: 13/11/2026
+atualizado: 14/11/2026
 forca: FORTE
 tema: build
 responde: "mudei só o desenho do prédio, por que a digital do outro mod mudou?" · "o plano diz que a digital fica igual" · "quais digitais um desenho novo muda?" · "como provar que só o desenho mudou?"
@@ -31,6 +31,10 @@ carros). Os outros leitores do desenho do posto (as pilhas de pneus, `JuntoDosCa
   - As reservas baratas (o retângulo de cada uma das 8 tentativas, só pela rua) a trouxeram a 312,5 ms sob a carga do build, e a 265,6 e
     203,1 sozinha.
   - O teste confere que cada vala cabe numa reserva.
+- **14/11/2026, a autoauditoria final (o terceiro trilho e o auto de linha):** o desenho do terceiro trilho é lido pelo Carros (as
+  caixas do `AutoDeLinhaDoMetro`). O nível certo pôs a tábua por cima do trilho de fora da via, e o auto de linha saiu de 5 das 19 marcas;
+  do lado de fora da via, ele voltou, e o nível certo na rampa ainda o fez andar uma marca, pelo envelope do cubo inclinado
+  ([[o-envelope-do-cubo-inclinado-e-maior-que-o-cubo]]).
 
 ## Como usar
 - No plano de uma mudança de desenho, a tabela das digitais pergunta, para cada tipo mexido: quem lê o desenho dele? (o Carros: vagas,

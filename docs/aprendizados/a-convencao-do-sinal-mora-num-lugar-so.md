@@ -1,6 +1,6 @@
 ---
 title: A convenção do sinal mora num lugar só; a fórmula de fora é convertida para ela e conferida nos cantos
-atualizado: 06/10/2026
+atualizado: 14/11/2026
 forca: FORTE
 tema: jogo
 responde: "a fórmula do desenho diz +, o código diz -" · "o carro ficou com uma roda no ar" · "o teste passa e a foto mostra o carro torto" · "vamos inclinar (girar) mais uma coisa"
@@ -25,6 +25,10 @@ responde: "a fórmula do desenho diz +, o código diz -" · "o carro ficou com u
 - **Depois:** com o sinal convertido (atan(+sobe·sen giro)), os cantos ficam a 0,0 do plano. O teste
   novo (CarrosTest.oBatidoNaSubidaApoiaAsQuatroRodas) mede os quatro cantos dos batidos de lado para a
   subida (|sen rumo| > 0,5) e exige que caibam em 0,05 bloco.
+- **14/11/2026, a última passada da autoauditoria final:** o dono da via do metrô grava o nível da borda MAIS BAIXA do bloco (o
+  `GeometriaDoTrilho.dono`: a rampa soma só do lado que sobe), e o `Metro4R.nivel` somava a meia rampa com o sinal. Na rampa de descida,
+  o terceiro trilho ficava 2 px baixo no meio do bloco, e o teste aceitava 2 px com um porquê errado. O conserto: o módulo da rampa; o
+  teste trava no arredondamento (0,5 px; 1.400 das 1.651 peças exatas).
 
 ## Como usar
 - Ao escrever uma pose nova (a moto no descanso, o veículo no barranco, um braço que gira), parta da

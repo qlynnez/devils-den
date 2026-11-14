@@ -17,6 +17,10 @@ responde: "o conserto mudou um cômodo que não devia" · "a prova do limite de 
   sorteio dos consultórios de depois, e 10 deles mudaram mesmo ficando com a maca. A prova aceita só esse caso, declarado. Os outros tetos
   (a mesa cirúrgica, as bancadas, a régua, o EPI) usam o dado do cômodo e não andam nada. Isolar de vez pediria um sorteio por cômodo nas
   receitas de sempre, o que mudaria todas as digitais de antes (~1 a 2 M): ficou como está.
+- **14/11/2026, a última passada (a prova estreita):** a exceção da prova do limite confere três coisas: o cômodo é da receita de
+  sempre, a receita de base dele mudou, e um cômodo de base anterior do mesmo ambiente está sem a peça hoje. Não basta conferir o 1º
+  cômodo mudado: o consultório de 1 célula também tira números (a maca corrida tenta e não põe), e o sorteio anda sem nenhum cômodo
+  visível mudado antes. A contagem é afirmada: 11 consultórios dos postos (10 com a maca, 1 sem ela antes e depois).
 
 ## Como usar
 - Num conserto por cômodo, prefira o `dadoDoComodo` com uma chave nova: a regra de antes sai exata e os cômodos vizinhos não andam.

@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **74 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **75 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -90,6 +90,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-caminhada-nao-ve-o-lugar-raro]] | a caminhada do medidor só vê o que fica a até 64 blocos da estrada: o lugar raro e longe (a base, a indústria, o metrô) sai com a fonte vazia e a cena em 0; ele se conta num censo do mundo inteiro, cômodo a cômodo | FORTE | build |
 | [[o-recurso-de-teste-vaza-pelo-classpath]] | a saída de teste de um módulo no classpath de outro leva os recursos (o `junit-platform.properties`, o `META-INF/services`): a extensão registrada sozinha roda lá também; ela olha o pacote, e quem mede confere as regras antes de medir | FORTE | build |
 | [[o-sorteio-do-predio-e-um-so]] | as receitas de sempre tiram de um sorteio só por prédio: o conserto que tira uma peça anda os cômodos de depois; use o dado do cômodo, ou a prova do limite aceita só os de depois no mesmo ambiente | ÚTIL | jogo |
+| [[o-envelope-do-cubo-inclinado-e-maior-que-o-cubo]] | o envelope do mundo de um cubo comprido e inclinado cresce o comprimento × o seno e acha o que não encosta: confira a colisão em pedaços curtos ou no espaço do cubo | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -175,6 +176,7 @@ render e a pós).
 | "a fonte do medidor deu zero" / "a cena da base ou da indústria mediu 0 por caminhada" / "o medidor cobre o lugar raro?" | [[a-caminhada-nao-ve-o-lugar-raro]] |
 | "uma extensão do JUnit registrada sozinha" / "o medidor mede o que não está no jogo" / "o build verde não disse nada" | [[o-recurso-de-teste-vaza-pelo-classpath]] |
 | "o conserto mudou um cômodo que não devia" / "por que o consultório de depois mudou?" | [[o-sorteio-do-predio-e-um-so]] |
+| "a conferência de colisão acha o que não encosta" / "o painel inclinado bate no que passa por cima" | [[o-envelope-do-cubo-inclinado-e-maior-que-o-cubo]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

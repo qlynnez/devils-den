@@ -1,6 +1,6 @@
 ---
 title: Duas faces pintadas de peças diferentes no mesmo plano piscam no jogo, e a prévia não mostra
-atualizado: 06/11/2026
+atualizado: 14/11/2026
 forca: FORTE
 tema: jogo
 responde: "a peça pisca (fica pontilhada) quando a câmera anda" · "na prévia está certo, no jogo não" · "vou encostar esta peça na parede (no piso, no plano)" · "a tranca (o degrau, o friso) some ou fica manchado"
@@ -42,6 +42,9 @@ gerador (as faces pintadas, a geometria normal e os acessórios):
   desenho emprestado de um tipo da rua (a cabine do `_caminhao.py`, a picape dupla, a bicicleta) traz as brigas dele, que o teste não
   confere nos da rua: no tipo novo, ou se acerta a cópia (o miolo da cabine 0,5 px para dentro, o aro 0,3 px para dentro do pneu, a
   lataria cortada em volta da roda), ou se declara a herança (o `CORTADOS`).
+- **14/11/2026, a última passada da autoauditoria final:** os isoladores do terceiro trilho entravam 1 px nas pontas dos dormentes da
+  via com o topo no mesmo plano e piscavam; agora ficam 0,5 px acima. Numa foto parada, o piscar não aparece: a prova é a conta do
+  desenho.
 
 ## Como usar
 - Ao desenhar uma peça encostada num plano (o friso, a tranca, o degrau, o que fica em cima de um piso),
