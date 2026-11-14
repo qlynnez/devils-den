@@ -85,7 +85,11 @@ public final class Metro4R {
 	 * do trilho: {x, y, z, forma, s, linha, rumo para fora, lado, sinal, nivel}. O NÍVEL (a autoauditoria final da decoração parte 3,
 	 * 13/11/2026, o item B.5): o desenho sobe até o trilho da via ao lado (o lastro dela fica de 2 a 17 px no bloco, pelo greide; o
 	 * desenho de antes só batia com o nível 2, e na maioria das linhas, no nível 16, o terceiro trilho ficava afundado 12 a 14 px na beira):
-	 * o nível do lastro da via no meio do bloco (o da altura mais a meia rampa) menos 2, de 0 a 15.
+	 * o nível do lastro da via no meio do bloco (o da altura mais a meia rampa) menos 2, de 0 a 15. Na RegraDaAutoauditoria de antes, o 0.
+	 * O LUGAR na coluna (a volta do integrador, 13/11/2026): o trilho de fora da via (o do bloco dono, de bitola larga) corre de 11 a 13 px
+	 * do eixo dela, na coluna da beira, onde o desenho de antes punha o terceiro trilho (de 11 a 14 px no desenho, o lado da via); com o
+	 * nível do B.5, ele subia para cima do trilho de fora (a tábua por cima dele, as rodas do auto de linha nele). O desenho novo (o
+	 * lab/r4_transporte.py, terceiro) põe as peças do lado de fora dele, de 5 a 10 px no desenho.
 	 */
 	public static List<int[]> terceirosDoPlano(PlantaDoMetro m, Plano plano) {
 		List<int[]> l = new java.util.ArrayList<>();
@@ -122,7 +126,9 @@ public final class Metro4R {
 				boolean livre = (noTrilho == PlanoDoMetro.Material.AR || noTrilho == PlanoDoMetro.Material.LASTRO_INCLINADO)
 						&& (embaixo == PlanoDoMetro.Material.LASTRO || embaixo == PlanoDoMetro.Material.LASTRO_INCLINADO);
 				if (livre) {
-					l.add(new int[] {x, yt, z, forma(m, li, s), s, li.numero(), paraFora(li, sinal), lado + sinal, sinal, nivel(f.v())});
+					// o nível só com a autoauditoria (o B.5); na regra de antes dela, o 0 (o desenho de antes)
+					l.add(new int[] {x, yt, z, forma(m, li, s), s, li.numero(), paraFora(li, sinal), lado + sinal, sinal,
+							com.devilsden.ruinas.RegraDaAutoauditoria.ativa() ? nivel(f.v()) : 0});
 				}
 			}
 		}

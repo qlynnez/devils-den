@@ -112,22 +112,28 @@ def terceiro(e):
     # terceiro trilho ficava afundado 12 a 14 px na beira); o lastro enche a coluna ate o pe dos isoladores
     nivel = e.get("nivel", 0)
     t = {"r": "trilho_de_energia", "i": "isolador", "t": "tabua_de_protecao", "g": "ferro_escuro"}
-    # ao longo de x, colado na beira do sul do bloco (o trilho da linha fica no sul: a facing aponta para longe dele)
-    isoladores = [B((x, 0, 11), (x + 2, 3, 14), "i") for x in (1, 7, 13)]
+    # ao longo de x; o trilho da linha fica no sul (a facing aponta para longe dele). A volta do integrador (13/11/2026): o trilho de fora da
+    # via (o do bloco dono, de bitola larga) corre de 11 a 13 px no sul desta coluna, onde o desenho de antes punha o terceiro trilho (de 11
+    # a 14): com o nivel do B.5, ele subia para cima do trilho de fora. Agora as pecas ficam do lado de fora dele, de 5 a 10 px (nada passa
+    # de 11: as rodas do auto de linha correm de 11 a 13); os suportes da tabua em cima dos isoladores de fora
+    isoladores = [B((x, 0, 6.5), (x + 2, 3, 9.5), "i") for x in (1, 7, 13)]
     if forma == 3:
         # arrancado: so os isoladores nus (levaram o aco)
         els, nome, particula = isoladores, "terceiro_trilho_3", "isolador"
     else:
-        trilho = [B((0, 3, 11.5), (16, 5, 13.5), "r")]
         if forma == 4:
-            rodar(trilho, "y", 22.5, (8, 4, 12.5))
+            # o torto: girado em volta de um ponto 1 px mais para fora (a ponta girada vai ate 11, encostada no trilho de fora)
+            trilho = [B((0, 3, 6), (16, 5, 8), "r")]
+            rodar(trilho, "y", 22.5, (8, 4, 7))
+        else:
+            trilho = [B((0, 3, 7), (16, 5, 9), "r")]
         els = isoladores + trilho
         if forma == 0:
-            # a tabua de protecao por cima do trilho, nos suportes
-            els += [B((0, 6, 10), (16, 7, 15), "t"), B((3, 5, 14), (4, 6, 15), "g"), B((12, 5, 14), (13, 6, 15), "g")]
+            # a tabua de protecao por cima do trilho, nos suportes (em cima dos isoladores de fora, do lado de fora do trilho)
+            els += [B((0, 6, 5), (16, 7, 10), "t"), B((1.5, 3, 6.5), (2.5, 6, 7), "g"), B((13.5, 3, 6.5), (14.5, 6, 7), "g")]
         elif forma == 2:
-            # a tabua caida no lastro, do lado do trilho
-            els.append(B((1, 0, 3), (15, 1, 8), "t", rot=R("y", 22.5, (8, 0, 5.5))))
+            # a tabua caida no lastro, do lado de fora (longe do trilho da via)
+            els.append(B((4, 0, 1.5), (12, 1, 3.5), "t", rot=R("y", 22.5, (8, 0, 2.5))))
         nome, particula = "terceiro_trilho_%d" % forma, "trilho_de_energia"
     if nivel:
         els = mover(els, 0, nivel, 0)

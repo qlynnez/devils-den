@@ -151,10 +151,10 @@ public final class NoPatioDaDelegacia {
 		// os grandes primeiro (os carros, a viatura, o camburão, o do teto cortado), nos lugares do meio; as motos ao longo dos muros
 		for (int k = 0; k < carros; k++) {
 			TipoDeCarro t = q.nextBoolean() ? TipoDeCarro.HATCH : TipoDeCarro.SEDA;
-			lugares.porGrande(carroApreendido(t, q, cidade, p.semente()), postos);
+			lugares.porGrande(semRodasNoChao(carroApreendido(t, q, cidade, p.semente())), postos);
 		}
 		if (viaturaVelha) {
-			lugares.porGrande(carroApreendido(TipoDeCarro.POLICIA, q, cidade, p.semente()), postos);
+			lugares.porGrande(semRodasNoChao(carroApreendido(TipoDeCarro.POLICIA, q, cidade, p.semente())), postos);
 		}
 		if (camburao) {
 			Carro v0 = carroApreendido(TipoDeCarro.POLICIA, q, cidade, p.semente());
@@ -189,6 +189,16 @@ public final class NoPatioDaDelegacia {
 		int vidro = a.nextDouble() < 0.5 ? 2 : 1;
 		return new Carro(t, 0, 0, 0, 0, 0, 0, Postura.Apoio.CHAO, s.cor(), s.cor2(), 3, vidro, 2, -1, faltando, amassado, s.extras() & ~t.bit("giroflex"),
 				0, s.semente());
+	}
+
+	/**
+	 * O apreendido sem rodas no pátio com a ponta fora do chão. ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.4, a volta do
+	 * integrador): o amassado do apreendido não passava pelo Amassado.coerente, e a leve e as quinas do para-choque entravam no chão; agora passam
+	 * pelo Amassado.frenteSemChao (sem sorteio: o resto do pátio fica igual). Na regra de antes da autoauditoria, como era. O camburão (de rodas) não
+	 * passa por aqui.
+	 */
+	private static Carro semRodasNoChao(Carro c) {
+		return RegraDaAutoauditoria.ativa() ? c.comAmassado(Amassado.frenteSemChao(c, c.amassado())) : c;
 	}
 
 	/** Uma moto apreendida: a pintura e o baú do sorteio de sempre; no descanso ou deitada; sem roda em SEM_RODA (a do pátio só). */

@@ -87,7 +87,26 @@ public final class Calcada3C {
 		return l;
 	}
 
+	/**
+	 * As carroças da rua 't' que ficaram DESCANSANDO NA RESERVA (a tombada e a sem roda que não cabem no lugar da de pé; descansandoNaReserva):
+	 * a mesma conta do sortear, sem guardar (a busca do /dd veiculos3c, carroca_na_reserva, e as provas; a autoauditoria final, a volta do
+	 * integrador, 13/11/2026). Os mesmos itens que o daRua dá.
+	 */
+	public static List<Item> naReserva(Rodovias rodovias, Trecho t) {
+		if (!t.rua() || !RegraDa3C.ativa()) {
+			return List.of();
+		}
+		List<Item> reserva = new ArrayList<>();
+		sortear(rodovias, t, reserva);
+		return reserva;
+	}
+
 	private static List<Item> sortear(Rodovias rodovias, Trecho t) {
+		return sortear(rodovias, t, null);
+	}
+
+	/** O sorteio da rua; 'reserva' (as provas e a busca; null no mundo) recebe as carroças que ficaram descansando na reserva. */
+	private static List<Item> sortear(Rodovias rodovias, Trecho t, List<Item> reserva) {
 		NaCalcada.Bairro b = NaCalcada.bairro(rodovias, t);
 		if (b == null) {
 			return List.of();
@@ -132,19 +151,25 @@ public final class Calcada3C {
 			if (c == null) {
 				continue;
 			}
+			boolean naReserva = false;
 			if (m0.rolagem() != 0) {
 				Carro naCena = NaCalcada.naCalcadaDaParte3(rodovias, t, b, l[0], (int) l[1], sentido, giro, meio, m0, outros);
 				if (naCena != null) {
 					c = naCena;
 				} else {
 					cena = "descansando";
-					mecanismo = Mecanismo.daBase9(new Mecanismo.Base9(0, -14, 0, 0, 0, 0, 0, 0));
+					mecanismo = descansandoNaReserva();
+					naReserva = true;
 				}
 			}
 			outros.add(c);
 			Carga.Mancha mancha = cena.equals("tombada") ? new Carga.Mancha(c.x(), c.z(), 1.8 + 0.8 * q.nextDouble(), Carga.Tipo.LIXO, q.nextLong(),
 					List.of()) : null;
-			itens.add(new Item(c, mecanismo, cena, mancha, List.of()));
+			Item item = new Item(c, mecanismo, cena, mancha, List.of());
+			itens.add(item);
+			if (naReserva && reserva != null) {
+				reserva.add(item);
+			}
 		}
 		// a bicicleta no poste
 		SplittableRandom rb = new SplittableRandom(Povoados.mistura(t.semente() ^ SAL_DA_BICICLETA));
@@ -179,7 +204,16 @@ public final class Calcada3C {
 	 * A junta da caixa da carroça DESCANSANDO (graus; a frente desce até a pega encostar no chão, com as duas rodas no chão): a conta do .bbmodel
 	 * no espaço do jogo (o AutoauditoriaCarrosTest acha -18,148 e confere a pega a até 0,05 px do chão; a autoauditoria final, 13/11/2026).
 	 */
-	static final float JUNTA_DESCANSANDO = -18.14F;
+	public static final float JUNTA_DESCANSANDO = -18.14F;
+
+	/**
+	 * A pose da carroça que fica DESCANSANDO NA RESERVA (a tombada e a sem roda que não cabem no lugar da de pé: de pé, com as duas rodas).
+	 * ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.3, a volta do integrador): a junta era -14, com a pega 1,8 px no ar;
+	 * agora a JUNTA_DESCANSANDO, a pega no chão (nada se sorteia aqui: nada mais anda). Na regra de antes da autoauditoria, a de -14.
+	 */
+	static Mecanismo descansandoNaReserva() {
+		return Mecanismo.daBase9(new Mecanismo.Base9(0, RegraDaAutoauditoria.ativa() ? JUNTA_DESCANSANDO : -14, 0, 0, 0, 0, 0, 0));
+	}
 
 	/** A carroça (o molde: o lugar é da calçada): {o Carro, o Mecanismo, a cena}. */
 	static Object[] carroca(SplittableRandom q) {
