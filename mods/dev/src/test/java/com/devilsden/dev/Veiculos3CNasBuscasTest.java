@@ -122,5 +122,9 @@ class Veiculos3CNasBuscasTest {
 		com.devilsden.carros.ParaOsTestesDoDev.esquecerOMundo();
 		System.out.println("[medida] B.4 o batido na defensa a até " + raio + " da metrópole das rodadas: " + n);
 		assertTrue(n.getOrDefault("sem rodas no chunk dele", 0) > 0, "nenhum batido sem rodas no mundo: " + n);
+		// as travas (a reverificação do integrador, 14/11/2026): todo batido sem rodas na lista do chunk dele (o mundo o põe), e a amostra com o
+		// defeito na regra de antes (a prova não passa sem provar)
+		assertEquals(0, n.getOrDefault("sem rodas fora da lista do chunk", 0), "um batido sem rodas fora da lista do chunk dele: " + n);
+		assertTrue(n.getOrDefault("antes: o desenho abaixo do fundo", 0) > 0, "nenhum batido com o desenho abaixo do fundo na regra de antes: " + n);
 	}
 }

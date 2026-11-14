@@ -194,8 +194,10 @@ public final class NoPatioDaDelegacia {
 	/**
 	 * O apreendido sem rodas no pátio com a ponta fora do chão. ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.4, a volta do
 	 * integrador): o amassado do apreendido não passava pelo Amassado.coerente, e a leve e as quinas do para-choque entravam no chão; agora passam
-	 * pelo Amassado.frenteSemChao (sem sorteio: o resto do pátio fica igual). Na regra de antes da autoauditoria, como era. O camburão (de rodas) não
-	 * passa por aqui.
+	 * pelo Amassado.frenteSemChao, sem sorteio. Isso não garante o resto do pátio igual (a reverificação, 14/11/2026): a leve que vira a nada
+	 * alonga a caixa em 1 px, e o Lugares.tentar pode recusar um posto que antes aceitava e andar os de depois; medido nos 50 pátios da amostra
+	 * dos mundos 11 e 22, nenhum andou (o AutoauditoriaCarrosTest.oPatioDeApreensaoNoMesmoLugar). Na regra de antes da autoauditoria, como era.
+	 * O camburão (de rodas) não passa por aqui.
 	 */
 	private static Carro semRodasNoChao(Carro c) {
 		return RegraDaAutoauditoria.ativa() ? c.comAmassado(Amassado.frenteSemChao(c, c.amassado())) : c;

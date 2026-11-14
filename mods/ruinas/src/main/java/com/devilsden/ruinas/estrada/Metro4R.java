@@ -135,10 +135,15 @@ public final class Metro4R {
 		return l;
 	}
 
-	/** O nível do terceiro trilho (px; o BlocosDa4R.NIVEL_16) pela variante do TRILHO da via ao lado: o lastro no meio do bloco, menos 2. */
+	/**
+	 * O nível do terceiro trilho (px; o BlocosDa4R.NIVEL_16) pela variante do TRILHO da via ao lado: o lastro no meio do bloco, menos 2. O dono
+	 * grava o nível da borda MAIS BAIXA (o GeometriaDoTrilho.dono: a entrada e a saída são o nível mais a rampa quando ela é positiva de cada
+	 * lado), e o meio é o nível mais a metade da rampa sem o sinal. ⛑ A reverificação do integrador (14/11/2026): com a rampa com o sinal, na
+	 * rampa de descida (-2) o terceiro trilho ficava 2 px baixo no meio do bloco.
+	 */
 	static int nivel(int variante) {
 		int altura = PlanoDoMetro.alturaDoTrilho(variante);
-		double meio = GeometriaDoTrilho.nivelDaAltura(false, altura) + GeometriaDoTrilho.rampaDaAltura(false, altura) / 2.0;
+		double meio = GeometriaDoTrilho.nivelDaAltura(false, altura) + Math.abs(GeometriaDoTrilho.rampaDaAltura(false, altura)) / 2.0;
 		return Math.max(0, Math.min(15, (int) Math.round(meio) - 2));
 	}
 

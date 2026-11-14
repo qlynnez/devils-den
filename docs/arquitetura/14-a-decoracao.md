@@ -1184,9 +1184,10 @@ cômodo, nenhum detalhe obrigatório em todos) e o que a complementaridade não 
   o bloco: ~59%; a que não tem pula os dois sorteios, e o resto dela anda); e a cena do bota-fora grande da 4D (o `Rua4D.BOTA_FORA_NO_LOTE`,
   de 0,01 a 0,004 por lote vazio: com o da calçada da 3I, a mesma cena, 0,70 por caminhada; o teto da cena é 0,5, que o medidor confere com a
   folga da amostra, 0,774 nas 60 caminhadas, e na catraca do medido). O dado é o mesmo de antes, ou um dado do cômodo à parte: o cômodo que
-  fica com a peça não muda (menos quando o sorteio do prédio andou: as receitas de sempre tiram de um sorteio só, cômodo a cômodo na ordem,
-  e o consultório que perde a maca anda o dos cômodos de depois; no posto de saúde, que a 4S refaz sala a sala com o sorteio dela, só os
-  consultórios ficam no sorteio de sempre, e 10 deles mudaram ficando com a maca). O dado do
+  fica com a peça não muda, nem o do mesmo dado que não a tinha antes (menos quando o sorteio do prédio andou: as receitas de sempre tiram
+  de um sorteio só, cômodo a cômodo na ordem, e o consultório que perde a maca tira menos números, até o de 1 célula, em que a corrida tenta e
+  não põe; os de depois andam. No posto de saúde, que a 4S refaz sala a sala com o sorteio dela, só os consultórios ficam no sorteio de
+  sempre: 10 mudaram ficando com a maca e 1 sem ela antes e depois). O dado do
   cômodo lê o canto do prédio (o `Arranjo.mundoX`); na indústria, que não tem canto, o `Industria4A.refazer` põe nele a semente da obra
   (a obra não tem duplo: o canto só entra nesse dado), senão toda entrada do mesmo desenho decidia igual.
 - **A complementaridade**: a mesa do delegado (a parte 2, a do chefe da delegacia e do banco) só no cômodo que ainda é da delegacia ou do
@@ -1199,10 +1200,12 @@ cômodo, nenhum detalhe obrigatório em todos) e o que a complementaridade não 
 - **A prova** (o `AutoauditoriaDecoracaoTest`): na regra de antes, o de antes exato; com os consertos, cômodo a cômodo em 3.080 prédios (a
   amostra das digitais da 2S, mais delegacias de 2 andares, terminais, presídios, praças, parques, casas, sobrados, hospitais, 200 postos
   de saúde e 80 quartéis dos bombeiros: 27.355 cômodos), 30.149 iguais (205.765 móveis no lugar); mudaram só os cômodos dos tetos (111
-  consultórios, 10 deles pelo sorteio do prédio, 75 UTIs, 25 centros cirúrgicos, 24 garagens dos bombeiros, 22 salas de curativo, 12
+  consultórios, 11 deles pelo sorteio do prédio, 75 UTIs, 25 centros cirúrgicos, 24 garagens dos bombeiros, 22 salas de curativo, 12
   laboratórios, 8 interrogatórios, 2 coretos e 1 área de serviço) e os da mesa do delegado (3 cartórios da 4S perderam a cadeira de diretor,
-  3 salas da delegacia a ganharam); o cômodo dos tetos que ficou com a peça (tantas quantas antes) sai igual, menos depois de um cômodo dos
-  tetos no sorteio do prédio (a volta do integrador). As frações (antes e depois, nos cômodos de 6 células ou mais da amostra): a maca em 89%
+  3 salas da delegacia a ganharam). O cômodo dos tetos que ficou com a peça (tantas quantas antes) sai igual, e o do mesmo dado sem a peça
+  antes e depois também; a única exceção, estreita (a reverificação do integrador, 14/11/2026): o cômodo da receita de sempre (o ambiente de
+  hoje é o de base), com a receita de base mudada (o `Interiores.deAntes`), depois de um cômodo de base do mesmo ambiente sem a peça hoje.
+  Ela pega os 11 consultórios dos postos de saúde (10 com a maca, 1 sem ela), e o teste afirma a contagem. As frações (antes e depois, nos cômodos de 6 células ou mais da amostra): a maca em 89%
   e 79% dos consultórios, a mesa cirúrgica em 98% e 70%, a régua em 79% e 42% das UTIs, as bancadas em 100% e 80% dos laboratórios, a mesa
   chumbada em 100% e 79% dos interrogatórios, a maca em 79% e 57% das salas de curativo, as estantes em 67% e 59% dos coretos, o tanque em 4
   e 3 das 5 áreas de serviço, o EPI de prontidão em 76% e 58% das 120 garagens. A complementaridade: 361 cadeiras de diretor, todas nos
