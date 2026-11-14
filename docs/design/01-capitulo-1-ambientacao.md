@@ -855,6 +855,69 @@ Foco 100% no jogador: movimentação da câmera e do personagem, gráficos e sha
 
 O plano que o agente montou com a frota de 23 subagentes (proposta, esperando o dono): `docs/design/estudos/rota-nova/LEIA.md`.
 
+### As respostas do dono e os detalhes que ficaram de fora (14/11/2026, ~11:30)
+
+O dono respondeu ao resumo do plano. A numeração é a do resumo que o agente mandou:
+- 1, a versão;
+- 2, o "5 vezes";
+- 3, a frequência da megalópole;
+- 4, o centro da cidade grande;
+- 5, as turbinas;
+- 6, os padrões do fecho;
+- 7, as fotos;
+- 8, a leitura dos escritórios;
+- 9, o começo.
+
+1. Completo
+2. Área
+3. Sim, mantenha
+4. Isso, horizontal, sem diagonal
+5. Nenhuma turbina deve estar girando
+6. Exatamente.
+7. Ok
+8. Entendeu corretamente sobre os escritórios, já que estava me referindo exclusivamente à prédios comerciais
+9. Entendido, vamos começar quando tivermos mais cota
+
+No mesmo recado, ditado por voz (o texto é o dele, sem cortes; só a forma da lista mudou):
+
+Perfeito. Com isso fora do caminho, já que nós não temos cota suficiente para já começar os trabalhos, eu gostaria de adicionar mais
+alguns detalhes que acabaram ficando de fora:
+- A gente ter escadarias personalizadas do nosso próprio mod. Então, escadas de metal, os andares que você já adicionou, que já
+  existem. Enfim, variar um pouco as escadas que existem no interior dos prédios seria interessante.
+- Agora, nas megalópoles que a gente vai criar, seria interessante nós termos passarelas, as passarelas suspensas que atravessam de um
+  lado para o outro da rodovia, da melhor avenida. Seria legal a gente ver alguma coisa desse gênero. Ou mesmo na rodovia, a gente tem
+  uma passarela que leva de um lado para o outro, com um ponto de ônibus perto, algo do gênero.
+- Andando ainda falando sobre o interior dos prédios, que eu falei das escadas, de nós termos escadas personalizadas, a gente também
+  adiciona portas. Então, variação de portas dentro do nosso mod. Eu sei que já tem uma porta personalizada. Aquela pode ser
+  considerada uma porta, que é a porta do cofre dentro do banco, e aquela porta rotatória de vidro também existe em alguns
+  estabelecimentos. Mas eu queria que a gente adicionasse portas personalizadas também para entrar nos apartamentos, as variações:
+  portas quebradas, rachadas, estouradas, derrubadas, arrrombadas e por aí vai.
+- Nesse sentido, de dentro do prédio, seria legal a gente adicionar alguns prédios com elevador e detalhar o elevador de um modo em que
+  tenha o pulso dele. Realmente simular como se fosse um elevador de verdade, com as cordas de aço, ou, às vezes, uma variação em que o
+  elevador caiu e está todo estourado no térreo.
+- Eu acho que já é desnecessário precisar explicar que ele não vai estar funcionando porque não tem energia elétrica. Mas seria legal
+  adicionar na estrutura dos prédios, refazer a geração dos prédios para que agora eles tenham elevadores, não todos, mas alguns, e
+  criar toda uma lógica para que a gente entenda quais prédios vão ter elevadores e quais não.
+- Seria até interessante adicionar essa variação: prédios menores e mais antigos nas vilas, por exemplo, vão ter só uma escadaria de
+  madeira. Às vezes é um sobrado ou um prédio com só dois andares, aí não precisaria de elevador.
+- Agora, as grandes torres nas metrópoles, nas megalópolis, os grandes prédios com muitos andares, principalmente os condomínios
+  residenciais de apartamentos: todos eles vão ter o elevador. Seria interessante que o jogador conseguisse adentrar dentro desse
+  elevador.
+- Aproveitando também, já que a gente está falando de entrar dentro desses lugares que são customizados do mod, a gente também permitir
+  que o jogador entrasse, por exemplo, dentro do metrô. O metrô tem todo o interior dele feito, mas o jogador não consegue entrar.
+  Seria interessante que ele conseguisse.
+- Seria interessante que ele conseguisse entrar dentro do ônibus, por exemplo, quando a porta estivesse aberta.
+- Do mesmo jeito, seria legal que ele conseguisse subir nas caçambas dos caminhões que tenham caçamba aberta, das vans e das pick-ups
+  que têm uma caçamba ali, para não dar a impressão de que o jogador está flutuando. Seria interessante adicionar essa lógica de
+  profundidade do modelo.
+- O carro-forte também.
+- Enfim, você entendeu o que eu quis dizer? A gente é realmente pegar os modelos de veículos e métodos de transporte que nós temos que
+  tenham interior feito e permitir que o jogador adentre dentro dele. Já que a gente vai trabalhar com essa questão do elevador
+  customizado, seria interessante ver isso dentro do mod.
+
+Observação do agente: "o pulso dele" deve ser "o poço dele", o poço do elevador (ditado por voz). Os acréscimos entraram no plano:
+`docs/design/estudos/rota-nova/plano.md`, a seção 3.7, com o custo e as perguntas novas (P33 a P37).
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

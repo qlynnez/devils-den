@@ -9,21 +9,29 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 
 ## O estado (14/11/2026)
 
-**O plano está feito e espera o dono. Nada começou no código.**
-- **As etapas:** 82 frentes em 5 etapas, cada frente com um subagente do começo ao fim:
+**O plano está feito e respondido. Nada começou no código.**
+- **As etapas:** 89 frentes em 5 etapas, cada frente com um subagente do começo ao fim:
   - o fecho da decoração: as 3 ressalvas e os cortes;
-  - a base técnica;
-  - o M8, as megalópoles;
+  - a base técnica, com os veículos por dentro;
+  - o M8, as megalópoles, com os prédios por dentro (as portas, as escadas, o elevador) e as passarelas;
   - o M9, as estruturas fora das cidades;
   - o M10, as águas secas e os portos.
-- **O custo previsto, com tudo:** de ~870 a 1.520 pontos da semanal, ou de ~13 a 23 semanas a ~65 pontos por semana. A versão mínima
-  custa de ~730 a 1.270. É a régua das frentes da decoração 3; a primeira frente mede de novo, e o calendário se refaz.
-- **O que o dono decide:**
-  - a versão;
-  - as perguntas da seção 7 do [[plano]]. Cada uma tem um padrão, que vale até a resposta.
-  O custo de cada etapa vai a ele antes de ela começar.
-- **A cota:** a semanal fechou a frota em 74%. Pelo teto de 75% ([[cota-semanal-ate-75]]), a primeira frente só começa na renovação, em
-  19/11/2026 às 17:00 de Brasília, salvo palavra do dono.
+- **O custo previsto, com tudo:** de ~950 a 1.660 pontos da semanal, ou de ~14,5 a 25,5 semanas a ~65 pontos por semana. É a régua
+  das frentes da decoração 3; a primeira frente mede de novo, e o calendário se refaz.
+- **O dono respondeu (14/11/2026, ~11:30):**
+  - a versão completa;
+  - o "5 vezes" na área;
+  - uma megalópole por célula de 100 km²;
+  - o centro da cidade grande na horizontal, sem diagonal;
+  - nenhuma turbina girando;
+  - os padrões do fecho;
+  - as fotos só em prancha no Git;
+  - os escritórios lotados só nos prédios comerciais.
+
+  No mesmo recado, ele acrescentou as portas, as escadas, o elevador, os veículos por dentro e as passarelas: é a seção 3.7 do
+  [[plano]], com as perguntas P33 a P37. As outras perguntas seguem abertas, cada uma com o padrão.
+- **O começo:** "vamos começar quando tivermos mais cota". A semanal fechou o dia em 74%. Pelo teto de 75%
+  ([[cota-semanal-ate-75]]), a R0 e a F0 começam na renovação, em 19/11/2026 às 17:00 de Brasília.
 
 ## Os arquivos
 

@@ -564,6 +564,19 @@ Situação (14/11/2026): **o plano está feito e espera o dono** (o sim, a vers�
 - São 82 frentes em 5 etapas, de ~870 a 1.520 pontos da semanal com tudo: de ~13 a 23 semanas a ~65 pontos por semana. A versão
   mínima custa de ~730 a 1.270.
 - A primeira frente só começa na renovação de 19/11/2026, pelo teto de 75% (a semanal fechou o dia em 74%).
+Situação (14/11/2026, ~11:30): **o dono respondeu e acrescentou** ([[01-capitulo-1-ambientacao]], "As respostas do dono e os detalhes
+que ficaram de fora").
+- As respostas:
+  - a versão completa;
+  - o "5 vezes" na área;
+  - uma megalópole por célula de 100 km²;
+  - o centro da cidade grande na horizontal;
+  - nenhuma turbina girando;
+  - os padrões do fecho;
+  - as fotos só em prancha.
+- Os acréscimos: as portas, as escadas e o elevador dos prédios, os veículos por dentro e as passarelas. São 7 frentes, de ~77 a 141
+  pontos; o plano inteiro fica em ~950 a 1.660 pontos, de ~14,5 a 25,5 semanas.
+- O começo é na renovação de 19/11/2026, às 17:00 ("vamos começar quando tivermos mais cota").
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

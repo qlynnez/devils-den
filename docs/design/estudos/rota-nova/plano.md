@@ -21,6 +21,14 @@ dependia dele. A seção 8 diz o que a crítica mudou e o que foi rejeitado.
   (19 linhas) ~27 M eq; a 3I (20) ~50; a 3D (21) ~67; a 4C, 1ª parte (17 linhas de veículos) ~93; a 4A (20 linhas e 8 cortes) ~80; a 4R
   (29) ~86; a 4S (30) ~53; a 4D (22 e 10 cortes) ~56; a autoauditoria ~77 + ~5 da revisão. Cada frente traz o **alvo** e o **teto**.
 
+**⚑ As respostas do dono (14/11/2026, ~11:30).**
+- O dono escolheu a versão completa e respondeu à 1ª rodada (a seção 7.0): o "5 vezes" na área; uma megalópole por célula de
+  100 km²; o centro da cidade grande com a horizontal (a cruz de hoje, sem diagonal); NENHUMA turbina girando; os padrões do fecho;
+  as fotos só em prancha no Git; os escritórios lotados só nos prédios comerciais.
+- O começo fica para a renovação da cota, em 19/11/2026 às 17:00.
+- No mesmo dia ele acrescentou as portas, as escadas, o elevador, os veículos por dentro e as passarelas: é a seção 3.7, com o
+  custo e as perguntas P33 a P37.
+
 ---
 
 ## 0. Em uma página
@@ -36,6 +44,8 @@ frente é um subagente do começo ao fim, do jeito que o dono aprovou na decora�
 | **M9 — As estruturas fora das cidades** | R9; 9.1 a 9.10 (12) | a base dos sítios (os lagos fora, o acesso, a chave) e a derivação da energia; os cemitérios; a usina; a eólica; o parque de diversões; o parque aquático; os por dentro; a autoauditoria | 116 a 178 | 143 a 251 | 2,2 a 3,9 |
 | **M10 — As águas secas e os portos** | R10; 10.1 a 10.10 (13) | o relevo (e como ele fica só no mundo novo); os planejadores; o porto e o portêiner; os contêineres; os barcos; os navios; o mercado de peixe e o fundo seco; a hidrelétrica; a autoauditoria | 113 a 175 | 140 a 246 | 2,1 a 3,8 |
 | **total** | **82** | | **711 a 1.084** (3,6 a 5,4 mil M eq) | **~870 a 1.520** | **~13 a 23** |
+| **os acréscimos de 14/11/2026** (3.7) | VD1, VD2, PD1 a PD4, 8.8b (7) | os veículos por dentro; as portas, as escadas e o elevador dos prédios; as passarelas | 64 a 102 | ~77 a 141 | ~1,2 a 2,2 |
+| **total com os acréscimos** | **89** | | **775 a 1.186** | **~950 a 1.660** | **~14,5 a 25,5** |
 
 - **A conta da coluna "com a folga":** os agentes × 1,10 a 1,15 (a folga para as ressalvas do dono depois das pranchas e para os achados
   da F0: na decoração 3 elas custaram de 12 a 19% das ondas) × 1,10 a 1,20 (o integrador), mais a reserva e a lista de cada etapa (R0 1 a
@@ -43,6 +53,8 @@ frente é um subagente do começo ao fim, do jeito que o dono aprovou na decora�
   (`C:/Users/pedro/.devilsden-build/backup-git/trabalho-2026-11-14/rota/`).
 - **Fora da conta:** o risco ◇ (as frentes de estrutura nova somam 1.485 a 2.260 M eq; +25 a 50% delas são de +~75 a +~225 pontos) e as
   frentes opcionais (3.6), cada uma só com o sim do dono. Os M5 a M7 continuam reservados ao plano antigo ([[plano-antigo-em-espera]]).
+- **Com os acréscimos (3.7), o fim anda de ~1 a 2 semanas:** de ~05/03 a ~21/05/2027, com a 1ª frente em 19/11/2026. A
+  tabela do calendário (2.4) é a de antes dos acréscimos.
 
 **As duas versões (⚑ P27).** A regra estimar-custo-antes manda oferecer a versão mais barata quando o custo é grande.
 
@@ -137,7 +149,7 @@ Um conflito entre o pedido e uma regra do dono não se resolve sozinho: a tabela
 | 28 | **O parque aquático, "~300 blocos quadrados"** | 300 × 300 ou 300 m²? | 300 × 300 blocos (9 ha). A frequência não foi dita: PROPOSTA em ~20% das cidades grandes e das megalópoles | 300 m² seria 17 × 17, menor que uma casa; o Wet'n Wild real tem de 116 mil a 160 mil m² [lev-sitios §2.2] | ⚑ P17 |
 | 29 | **Os cemitérios "em 15% das cidades"** | na vila: "às vezes perto da igrejinha"; a igreja da vila fica no quarteirão mais perto do centro (PlantaDaVila.java:366-401) | 15% das vilas e 15% das cidades grandes (e das vilas grandes da linha 11); 100% das megalópoles (o item 3 pede o dela). Na vila: em ~1/4, o quarteirão vizinho ao da igreja (muda a planta da vila só no mundo novo); nos outros, na beira de uma via que sai da vila, com uma capelinha | "às vezes" pede as duas; "igrejinha" pode ser a igreja da vila ou a capelinha do cemitério | ⚑ P20 |
 | 30 | **A usina "bem afastada de qualquer cidade, no meio do nada"** | a 2 km de toda vila não cabe em lugar nenhum do mapa de hoje [lev-sitios §2.4]; o maior vazio mede 1.466 blocos (doc 08:1878); a megalópole cria vazio tirando vilas [lev-povoados §5.6] | **no meio do nada de verdade**: a usina numa camada do `Povoados` do mundo novo que reserva o lugar dela e tira as vilas num raio de 2 a 3 km, como a megalópole faz (8.1b; +5 a 10 M eq), ~1 a cada 500 km² (PROPOSTA). A alternativa, mais barata: a ~1 km das vilas e a ~3 km das cidades grandes, no nível 9 (9.3). O urânio só como decoração (os tambores, os cascos, o símbolo), nenhum minério no chão | é o texto do dono. A regra sem-minerios fica. A lore apoia a usina ("o reator nuclear", lore/01-resumo-do-dono.md:20-21). O inventário de 17/10/2026 a dava "fora pela lore e pela regra do minério" (inventario.md:760): vale o pedido de 14/11 | ⚑ P19 |
-| 31 | **"Turbinas girando" × "as animações por último"** | o pedido de 14/11/2026 contra a regra do dono de 08/10/2026 ("muito mais trabalhosas, consomem mais tempo e exigem mais recursos") | o rotor feito desde o começo como bloco com renderizador (o molde da `CancelaRenderer` e do `FiosBlockEntity`), PARADO num ângulo sorteado pela semente; ligar o giro é uma linha, só quando o dono disser | só o dono abre exceção à regra dele. O giro custa ~10 a 20% de uma frente e quase nada de CPU [lev-sitios §5.3] | ⚑ P18 |
+| 31 | **"Turbinas girando" × "as animações por último"** | o pedido de 14/11/2026 contra a regra do dono de 08/10/2026 ("muito mais trabalhosas, consomem mais tempo e exigem mais recursos") | o rotor feito desde o começo como bloco com renderizador (o molde da `CancelaRenderer` e do `FiosBlockEntity`), PARADO num ângulo sorteado pela semente; ligar o giro é uma linha, só quando o dono disser | só o dono abre exceção à regra dele. O giro custa ~10 a 20% de uma frente e quase nada de CPU [lev-sitios §5.3] | ⚑ P18, respondida em 14/11/2026: "Nenhuma turbina deve estar girando" (o rotor parado, sem renderizador; a 9.5) |
 | 32 | **As frequências da eólica e da hidrelétrica** | não ditas | PROPOSTA: a eólica ~1 a cada 200 a 300 km², em aglomerado de 8 a 25 aerogeradores; a hidrelétrica onde o rio seco tiver garganta, ~1 a cada 300 a 500 km² | [pesq-energia §2, §3; lev-sitios §2.5] | ⚑ P19 |
 | 33 | **As atrações do parque** | o dono nomeou: "elevador, chapéu mexicano, montanhas-russas (incluindo a de madeira e a no escuro) e áreas temáticas de Egito, Velho Oeste, shows e 'hora do horror'". No parque real, a hora do horror é um evento de outubro e novembro [pesq-parques §1.1] | todas as atrações nomeadas existem em todo parque, variando o estado, a planta, o tamanho e o lugar (como os cassinos, linha 19); a hora do horror vira área permanente; o chapéu mexicano é o brinquedo em forma de sombrero (o "Hat"). As raridades da pesquisa (a no escuro em ~50%, o Egito em ~90%...) ficam como a alternativa | o dono listou o que o parque tem; o parque é raro (1 por 100 km²), e o jogador quase nunca vê dois | ⚑ P16 |
 | 34 | **Os mares e oceanos secos** | o Leito Seco (41,6% do mapa) já é o antigo fundo do mar, raso, ~13 blocos abaixo da planície [lev-terreno §1.3] | aprofundar o Leito e nomear a parte funda (o bioma novo Fundo do Oceano, dentro dos 40% do Leito, para não mexer na proporção do dono 40/20/20/15/5); o fundo de 30 a 45 blocos abaixo da costa; os rios pela estranheza do jogo, com uma máscara, e a garganta (o rio mais fundo onde o chão em volta é alto, para a hidrelétrica [lev-terreno §4.3]); as lagoas por geometria, no molde do vulcão. Água nenhuma: o nível do mar em −64, o fluido padrão de ar e nenhum aquífero (gera_terra.py:205-209) | a pesquisa propôs de 70 a 80 blocos a partir de um nível do mar em Y 63 que não existe aqui, e o fundo mais fundo corta mais cavernas e lagos de lava do jogo [lev-terreno §2.1] | ⚑ P21 |
@@ -262,6 +274,11 @@ M10            R10 · 10.1 o relevo ── 10.2 planejadores 1 ── 10.3 plane
                10.5 contêineres ‖ 10.6a o assento dos barcos ── 10.6b os barcos ── 10.7a o casco e os navios médios
                    ── 10.7b o navio grande ── 10.8 peixe e fundo seco ── 10.9 hidrelétrica ── 10.10 autoauditoria
 ```
+
+**Os acréscimos de 14/11/2026 (3.7):**
+- a VD1 e a VD2, na faixa do Carros, na etapa da base (depois da B2b);
+- a PD1 a PD4, entre a 8.1b e a 8.4a, antes das torres da 8.10a;
+- a 8.8b, depois da 8.8.
 
 ### 2.3 O paralelo e os builds
 
@@ -1735,16 +1752,16 @@ A antiga 9.4 (a usina por dentro) foi fundida na 9.8b, que faz todos os por dent
     com o espaçamento a ~50% do real [pesq-energia §2].
   - **A torre** em cone de 80 a 110 (PROPOSTA: 2/3 da escala real, porque o aerogerador a 1:1 chega a y ~300 [lev-sitios §5.2]), a
     nacele e o cubo.
-  - **O rotor:** um bloco com renderizador (o molde da `CancelaRenderer` e do `FiosBlockEntity`, com a `GuardaDoQuadro`), PARADO num
-    ângulo sorteado (⚑ P18).
+  - **O rotor:** PARADO, num ângulo sorteado por aerogerador, como modelo estático, sem renderizador. O dono, em 14/11/2026: "Nenhuma
+    turbina deve estar girando" (o P18 respondido).
   - **As 7 quebradas:** a pá partida, a pá no chão, as duas faltando, a torre dobrada, a nacele caída, a torre caída em segmentos e só a
     fundação. Tudo apoiado; a queda tem um rumo comum por parque (o vento).
   - **O resto:** as estradas de cascalho (o molde da trilha da pista de terra, 12:635), a coletora e a derivação.
-- **Toca:** Ro (o sítio, as obras, a energia) e o client das Ruínas (o renderizador do rotor).
+- **Toca:** Ro (o sítio, as obras, a energia).
 - **Provas:** o rotor não colide (como os cabos); a distância do desenho (256 a 384) e o FPS com a máquina sozinha; nada flutuando (a pá
   no chão, a nacele caída); a chave.
-- **Custo:** alvo 65 M eq, teto 80 (10 a 16 pontos), ~7 a 11 h, 2 a 3 builds e 2 rodadas.
-- **Pronto quando:** o parque está no mundo novo, com as quebradas; ligar o giro é uma linha; o doc 18 está escrito.
+- **Custo:** alvo 60 M eq, teto 75 (9 a 15 pontos; sem o renderizador do rotor), ~7 a 11 h, 2 a 3 builds e 2 rodadas.
+- **Pronto quando:** o parque está no mundo novo, com as quebradas, e nenhuma turbina gira; o doc 18 está escrito.
 
 #### 9.6 — O parque de diversões: o sítio, o estacionamento e o acesso ◇
 - **Pedido:** 4.1, 4.2, 4.4 e 4.5.
@@ -2033,6 +2050,244 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
 | **10.11 O resto das águas** | os riachos finos por carver, o leito pintado, a represa cavada (por carver: pela densidade cria um ciclo), as ilhas e a tempestade de sal [lev-terreno §5.1] | 10.1 | 25 a 50 M eq (5 a 10) |
 | **A área rural** | o pedido do dono de 18/10/2026: o trator, as fazendas com a plantação morta na floresta morta (rara dentro de um bioma raro), os armazéns de grãos, as casas simples, as casas de ferramentas, os depósitos e a decoração; "fica para uma leva futura" (01-capitulo-1-ambientacao.md:706-709) e estava no "o que falta" de 25/10/2026 (:716-718). PROPOSTA: no M9, como estrutura fora das cidades, reaproveitando a base da 9.1 | ⚑ P31 | ~2 a 3 frentes, ~125 a 225 M eq (25 a 45) |
 
+### 3.7 Os acréscimos do dono (14/11/2026, ~11:30): as portas, as escadas, o elevador, os veículos por dentro e as passarelas
+
+O pedido está em `docs/design/01-capitulo-1-ambientacao.md`, "As respostas do dono e os detalhes que ficaram de fora"; aqui os itens vão
+de 8.1 a 8.12 (a seção 4).
+
+**Esta seção é do integrador, sem frota.** A semanal estava em 74%, no teto.
+- Os lugares no código vêm dos levantamentos desta pasta e de uma conferência rápida no main de 14/11/2026.
+- O custo é estimado pela régua da seção 0, com a mesma incerteza das ◇.
+- Cada frente começa conferindo o código, e o custo dela vai ao dono antes.
+
+**O que existe hoje** (conferido em 14/11/2026):
+- **As escadas:**
+  - só as peças `ESCADA_*` do `Volume` (`cidade/Peca.java`), sem variação por tipo de prédio [lev-predios §1.2];
+  - o sobrado tem a escada em zigue-zague (doc 08:282).
+- **As portas:**
+  - as Ruínas não usam a porta do jogo: nenhum `*_DOOR` no código, só o alçapão de ferro da grade de piso
+    (`ObrasDaIndustria.java:228`);
+  - as portas próprias que existem são a do cofre do banco, a giratória (4R) e a de aço da loja de rua (fechada, meio aberta ou
+    arrombada, doc 08:329);
+  - a casa tem a porta na fachada como vão (doc 08:219).
+- **O elevador:**
+  - a TORRE já tem "o núcleo com a escada e o poço do elevador vazio" (`PrediosDaMetropole.java:35-179`) [lev-predios §1.3];
+  - o Arquiteto deixa o vão da escada e do poço aberto nas lajes (`Arquiteto.java:1916-1931`);
+  - o `Peca.ELEVADOR` de hoje é a coluna do elevador de carro da oficina (`ComercioNaConstrucao.java:54-55`), não o de prédio.
+- **Os veículos:**
+  - a colisão é de células cheias, pela `Pegada`: o perfil é cortado coluna a coluna, com a altura em oitavos (doc 09:650-662);
+  - por isso, dentro do ônibus, do vagão ou da caçamba a célula é maciça, e o jogador fica em cima dela, com cara de flutuar;
+  - o helicóptero e o caça já usam a colisão por CAIXAS explícitas (`TipoDeCarro.deCaixas`, doc 09:797), que é o molde da colisão oca.
+
+**As frentes** (os nomes são PROPOSTA):
+
+#### PD1 — As portas (Ruínas e decoração)
+- **Pedido:** 8.3, as portas personalizadas para entrar nos apartamentos e as variações: quebradas, rachadas, estouradas, derrubadas e
+  arrombadas.
+- **Entra:**
+  - **As famílias** (PROPOSTA): um bloco de porta do mod em várias famílias: a de madeira, do apartamento e da casa; a de vidro e
+    alumínio, do escritório e da loja; a corta-fogo de metal, da escada e do serviço; a de grade.
+  - **Os estados** de cada família:
+    - inteira, fechada ou entreaberta;
+    - rachada;
+    - quebrada: o painel furado ou faltando;
+    - estourada: a folha em pedaços e o batente lascado;
+    - derrubada: a folha no chão do cômodo, sem flutuar;
+    - arrombada: aberta, com a fechadura arrancada.
+  - **Abrir e passar:** a porta inteira abre com o botão direito, como a do jogo, trocando o estado sem animação (⚑ P33). As outras
+    deixam passar.
+  - **Onde:** os vãos de porta dos prédios (a entrada do apartamento, a da sala, a da escada) ganham a porta. A mistura dos estados vem
+    do prédio: quanto mais destruído, mais porta estourada e derrubada.
+  - **As de antes ficam:** o cofre, a giratória e a de aço.
+- **Toca:**
+  - Rc-c: o `Construcao`, o `Arquiteto`, as peças;
+  - D: a porta do cômodo; os móveis desviam da folha derrubada;
+  - L: os modelos.
+- **Provas:**
+  - a chave da rota nova: a porta só existe no mundo novo, e nos testes vale a regra de antes;
+  - a porta derrubada está apoiada;
+  - nenhum vão de passagem fica fechado sem a porta abrir;
+  - o medidor dos estados.
+- **Custo:** alvo 60 M eq, teto 80 (10 a 16 pontos).
+
+#### PD2 — As escadas (Ruínas)
+- **Pedido:**
+  - 8.1: "escadarias personalizadas do nosso próprio mod", "escadas de metal", "variar um pouco as escadas que existem no interior dos
+    prédios";
+  - 8.6: os prédios menores e mais antigos das vilas só com a escada de madeira.
+- **Entra:**
+  - **Os tipos** (PROPOSTA), pelo tipo e pela idade do prédio:
+    - a de madeira: as vilas, a casa e o sobrado antigos; às vezes com o degrau faltando ou quebrado;
+    - a de concreto com o corrimão de metal: os prédios da cidade;
+    - a de metal: a de serviço, a do poço do elevador e a escada de incêndio por fora, em alguns prédios;
+    - a caracol, rara: a loja de dois andares, a cobertura;
+    - a marinheiro: o telhado, o poço, a caixa d'água.
+  - **Os estragos:**
+    - o degrau faltando;
+    - o corrimão torto ou caído;
+    - o lance desabado, com o entulho embaixo e nada no ar (a lição o-que-ficou-solto-desaba).
+  - A escada rolante do shopping fica.
+- **Toca:**
+  - Rc-c: as `ESCADA_*` e o `Construcao`;
+  - L: os modelos;
+  - D: a decoração lê a escada para desviar.
+- **Provas:**
+  - a chave (só no mundo novo);
+  - o caminho aberto até o último andar: o jogador sobe;
+  - o lance desabado apoiado;
+  - o medidor.
+- **Custo:** alvo 60 M eq, teto 80 (10 a 16 pontos).
+
+#### PD3 — O elevador: quem tem, o núcleo e o poço (Ruínas)
+- **Pedido:**
+  - 8.4: o elevador detalhado, com o poço ("o pulso dele", no ditado), "as cordas de aço" e "uma variação em que o elevador caiu e está
+    todo estourado no térreo";
+  - 8.5: "não todos, mas alguns, e criar toda uma lógica para que a gente entenda quais prédios vão ter elevadores e quais não";
+  - 8.6: o sobrado e o prédio de dois andares sem elevador;
+  - 8.7: as grandes torres e os condomínios residenciais, "todos eles vão ter o elevador".
+- **A lógica** é a do dono; os números são PROPOSTA (⚑ P34):
+  - na vila e nos prédios de 1 e 2 andares, como o sobrado, só a escada (de madeira nos antigos);
+  - de 3 e 4 andares, o elevador por chance (~30%);
+  - de 5 andares para cima, sempre;
+  - as torres, os edifícios residenciais (os condomínios), o hospital, o shopping e as torres de escritório, sempre;
+  - as torres altas têm mais de um poço (PROPOSTA: de 2 a 4 a partir de 30 andares);
+  - nenhum funciona: não há energia.
+- **O poço:**
+  - o poço vazio da torre de hoje vira o poço de verdade;
+  - os prédios que não o tinham ganham o núcleo, com a escada e o poço lado a lado;
+  - dentro do poço: os trilhos-guia, as cordas de aço da altura toda (presas na casa de máquinas, que fica na laje), o contrapeso parado e
+    o fosso no fundo;
+  - em cada andar, a porta de pavimento: fechada, entreaberta, forçada ou faltando, com o vão aberto para o poço e o perigo de queda.
+- **Toca:**
+  - Rc-c: o núcleo, o `Arquiteto`, as lajes e o Balanço;
+  - D: os cômodos desviam do núcleo.
+- **Provas:**
+  - a chave;
+  - o núcleo em cada prédio que tem elevador;
+  - o poço aberto da casa de máquinas até o fosso;
+  - as cordas inteiras e presas, nada solto;
+  - a prova do limite: só os prédios mudam;
+  - o medidor de quem tem.
+- **Custo:** alvo 75 M eq, teto 90 (13 a 18 pontos). A parte 2 declarada: os poços múltiplos das torres altas.
+
+#### PD4 — O elevador: a cabine, o caído e entrar nele (Ruínas, decoração)
+- **Pedido:** 8.4 e 8.7 ("Seria interessante que o jogador conseguisse adentrar dentro desse elevador").
+- **Entra:**
+  - **A cabine:**
+    - feita de blocos, oca: o piso, as paredes de aço escovado, o espelho rachado, o corrimão, o painel de botões e o teto com o alçapão
+      de emergência aberto;
+    - parada num andar sorteado, com as portas fechadas, entreabertas ou forçadas;
+    - o jogador entra por elas;
+    - às vezes, no shopping, a cabine é panorâmica, de vidro.
+  - **O caído** (PROPOSTA: ~1 em cada 4 poços, ⚑ P35): a cabine estourada no fosso do térreo, amassada, com as cordas frouxas enroladas em
+    cima e o entulho, tudo apoiado.
+- **Toca:**
+  - Rc-c;
+  - L: os modelos da cabine;
+  - D: a cabine conta como um cômodo pequeno, sem mobília além da dela.
+- **Provas:**
+  - a cabine é oca e alcançável: o jogador tem caminho até ela;
+  - o caído está apoiado;
+  - nada flutua;
+  - a chave.
+- **Custo:** alvo 55 M eq, teto 70 (9 a 14 pontos).
+
+#### VD1 — Os veículos por dentro: a colisão oca (Carros)
+- **Pedido:**
+  - 8.8 a 8.11: entrar no metrô; entrar no ônibus "quando a porta estivesse aberta"; subir nas caçambas abertas dos caminhões, das vans e
+    das picapes "para não dar a impressão de que o jogador está flutuando"; "O carro-forte também";
+  - 8.12: "pegar os modelos de veículos e métodos de transporte que nós temos que tenham interior feito e permitir que o jogador adentre
+    dentro dele".
+- **Entra:**
+  - **A colisão oca:** a colisão por caixas explícitas e OCAS nos tipos com o interior desenhado, no molde do `TipoDeCarro.deCaixas` do
+    helicóptero e do caça.
+    - São o piso, as paredes, o teto e o vão da porta aberta, girados na pose e cortados por bloco nos pedaços invisíveis
+      (`ParteDoCarro`).
+    - Na caçamba aberta (a picape, o caminhão, a van de carga), o piso da caçamba fica na altura do desenho, e o jogador pisa NELE, não em
+      cima da célula.
+  - **O que não muda:** a `Pegada`, que acha as células. Muda só a forma da colisão de cada célula.
+  - **Os mundos velhos ganham junto:** a forma do bloco é lida ao vivo.
+  - **A conferir no começo:** se alguma conta da geração lê a forma da colisão dos pedaços. Se nenhuma ler, nenhuma digital muda; se ler,
+    vale a regra de antes.
+- **Toca:**
+  - C: a `Pegada`, a `ParteDoCarro` e o `TipoDeCarro`;
+  - L: o `lab/tipos_java.py`, a saída das caixas.
+- **Provas:**
+  - a colisão bate com o desenho: nenhuma célula maciça onde o modelo é oco por dentro, e nenhum buraco onde ele tem parede; a
+    conferência é por voxel, como nos `Presos*Test`;
+  - o jogador, com 2 de altura, cabe onde o desenho deixa;
+  - o tempo da colisão com muitos veículos.
+- **Custo:** alvo 60 M eq, teto 80 (10 a 16 pontos).
+
+#### VD2 — Os veículos por dentro: as famílias (Carros)
+- **Entra:** a lista dos tipos com o interior desenhado, conferida tipo a tipo (PROPOSTA, ⚑ P36):
+  - o vagão do metrô, pelas portas abertas;
+  - os ônibus, pela porta aberta: o urbano, o articulado, o de 3 partes (da F6) e o rodoviário (da 8.8);
+  - as vans de caixa: a ambulância, o camburão, a de carga;
+  - as caçambas abertas: a picape, o caminhão, o basculante;
+  - o carro-forte, pela traseira arrombada;
+  - os vagões de passageiros e a cabine dos aviões grandes, se o desenho tiver o interior.
+
+  A porta fechada não deixa entrar.
+- **Toca:** C e L.
+- **Provas:**
+  - as fotos de dentro: o jogador dentro do ônibus, de pé na caçamba, dentro do vagão;
+  - a prova da VD1 em cada família.
+- **Custo:** alvo 50 M eq, teto 70 (8 a 14 pontos).
+
+#### 8.8b — As passarelas (Ruínas)
+- **Pedido:** 8.2: "as passarelas suspensas que atravessam de um lado para o outro da rodovia, da melhor avenida"; e, na rodovia, "uma
+  passarela que leva de um lado para o outro, com um ponto de ônibus perto".
+- **Entra:**
+  - **Onde:**
+    - sobre a rodovia larga, junto do ponto de ônibus da 8.8, com a baia dos dois lados;
+    - sobre as avenidas de 5 faixas da megalópole;
+    - a frequência é PROPOSTA (⚑ P37): uma a cada 500 a 800 blocos de avenida; na rodovia, perto das cidades e dos pontos.
+  - **O desenho:**
+    - a rampa ou a escada nas duas pontas;
+    - o tabuleiro de concreto ou a treliça de metal;
+    - o guarda-corpo com a tela e, às vezes, a cobertura;
+    - os pilares no canteiro.
+  - **O estrago:** o vão caído na pista (com o entulho, nada no ar), o guarda-corpo arrancado, a escada desabada e a pichação.
+- **Toca:**
+  - Rc-e: o `Sinalizacao` e a baia;
+  - Rc-c: a avenida da megalópole.
+- **Provas:**
+  - o vão livre sobre a pista: os veículos passam embaixo, e a Frota não põe carro dentro do pilar;
+  - nada no ar;
+  - a chave.
+- **Custo:** alvo 45 M eq, teto 60 (8 a 12 pontos).
+
+**A ordem** (o desenho da 2.2):
+- **A VD1 e a VD2** ficam na etapa da base, na faixa do Carros, depois da B2b. Não dependem da megalópole e melhoram o mundo de hoje.
+- **A PD1 a PD4** ficam entre a 8.1b e a 8.4a, na família Rc-c.
+  - Precisam da chave (8.1a): mudam os prédios que já existem, mas só no mundo novo.
+  - Vêm antes das torres da megalópole (8.10a), que nascem com o núcleo e o elevador.
+  - A ordem entre elas: a PD1 e a PD2 lado a lado, depois a PD3, depois a PD4.
+- **A 8.8b** vem depois da 8.8, que faz os pontos de ônibus.
+
+**O custo dos acréscimos:**
+- os agentes: de 64 a 102 pontos;
+- com a folga e o integrador: ~77 a 141 pontos, de ~1,2 a 2,2 semanas a ~65 por semana;
+- o plano inteiro passa a ~950 a 1.660 pontos, de ~14,5 a 25,5 semanas.
+
+**As perguntas novas** (com o padrão):
+- **P33.** A porta inteira abre com o botão direito, como a do jogo, trocando o estado sem animação? As quebradas, as estouradas e as
+  derrubadas deixam passar? *Padrão: sim e sim.*
+- **P34.** Quem tem elevador:
+  - na vila e nos prédios de 1 ou 2 andares, só a escada;
+  - de 3 e 4 andares, por chance (~30%);
+  - de 5 para cima, sempre;
+  - as torres e os condomínios, sempre, com de 2 a 4 poços nas de 30 andares ou mais.
+
+  *Padrão: sim.*
+- **P35.** A cabine caída e estourada no fosso em ~1 de cada 4 poços? E a porta de pavimento aberta para o poço vazio em alguns andares,
+  com o perigo de queda? *Padrão: sim e sim.*
+- **P36.** Entram por dentro todos os veículos com o interior desenhado? São o vagão do metrô, os ônibus pela porta aberta, as vans de
+  caixa, as caçambas abertas e o carro-forte arrombado; os vagões de passageiros e os aviões, se tiverem o interior. *Padrão: sim.*
+- **P37.** As passarelas sobre as rodovias, perto dos pontos de ônibus, e sobre as avenidas de 5 faixas da megalópole, algumas caídas?
+  *Padrão: sim.*
+
 ---
 
 ## 4. A rastreabilidade
@@ -2096,7 +2351,7 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
 | 4.12 Os reatores, o estacionamento e o resto | 9.3, 9.8b | |
 | 4.13 As chaminés de resfriamento quebradas e caídas | 9.3 | |
 | 4.14 O reator explodido (no futuro) | fica para depois (seção 6) | depende do que a radiação faz (o M5) |
-| 4.15 A eólica, com as turbinas girando e as quebradas | 9.5 | o giro: ⚑ P18 |
+| 4.15 A eólica, com as turbinas girando e as quebradas | 9.5 | o dono, 14/11/2026: "Nenhuma turbina deve estar girando" (o rotor parado) |
 | 4.16 As hidrelétricas secas | 10.1 (a garganta), 10.9 | |
 | 5.1 Os rios, riachos, lagos, mares e oceanos secos | B4, 8.1b, 10.1, 10.2, 10.3 | ⚑ P21, P32 |
 | 5.2 Onde havia oceano fica o fundo do oceano | 10.1 | |
@@ -2108,6 +2363,18 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
 | 6.1 A próxima fase: o jogador | fica para depois (seção 6) | ⚑ P24 |
 | 7.1 Salvar o plano antigo na memória | feito pelo integrador; a área rural acrescentada na R0 | |
 | 7.2 Criar o plano executável | este documento | |
+| 8.1 As escadas personalizadas do mod (as de metal), variadas por dentro dos prédios | PD2 | o acréscimo de 14/11/2026 (3.7) |
+| 8.2 As passarelas sobre a rodovia e a avenida, com o ponto de ônibus perto | 8.8b | ⚑ P37 |
+| 8.3 As portas personalizadas dos apartamentos: quebradas, rachadas, estouradas, derrubadas, arrombadas | PD1 | ⚑ P33 |
+| 8.4 O elevador detalhado: o poço, as cordas de aço, o caído estourado no térreo; sem funcionar (sem energia) | PD3, PD4 | ⚑ P35 |
+| 8.5 A lógica de quais prédios têm elevador (não todos) | PD3 | ⚑ P34 |
+| 8.6 Os prédios menores e mais antigos das vilas só com a escada de madeira; o sobrado e o de 2 andares sem elevador | PD2, PD3 | |
+| 8.7 As grandes torres e os condomínios residenciais, todos com elevador; o jogador entra nele | PD3, PD4 | |
+| 8.8 Entrar no metrô | VD1, VD2 | |
+| 8.9 Entrar no ônibus com a porta aberta | VD1, VD2 | |
+| 8.10 Subir nas caçambas abertas dos caminhões, das vans e das picapes, sem parecer flutuar | VD1, VD2 | |
+| 8.11 O carro-forte também | VD2 | |
+| 8.12 Todos os veículos com o interior feito: o jogador entra | VD2 | ⚑ P36 |
 | A transcrição: "Hop Harry" = Hopi Hari, "Vira Copus" = Viracopos, o Vera Cruz | só referência de porte, nenhum nome no jogo | 3.0, regra 6 |
 | "O escritório vai ter a torto e a rodo" | a linha 17 da tabela 1.1; 8.16 | ⚑ P12 |
 
@@ -2224,7 +2491,7 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
    - **a área rural** (o dono, 18/10/2026): o trator, as fazendas com a plantação morta na floresta morta, os armazéns de grãos, as casas
      simples, as casas de ferramentas, os depósitos e a decoração; "fica para uma leva futura" (01-capitulo-1-ambientacao.md:706-709), e
      estava no "o que falta" de 25/10/2026 (:716-718). PROPOSTA: entrar no M9 (⚑ P31; a tabela 3.6);
-   - **as animações, por último:** o porta-malas, as portas, o giro das turbinas (se o dono não abrir a exceção), os guindastes, o
+   - **as animações, por último:** o porta-malas, as portas, os guindastes, o
      giroflex, as esteiras e as cancelas;
    - **o M5 — radiação e crateras**, **o M6 — estações e temperatura** e **o M7 — flora mutante.** O dono nunca disse a posição do M4c nem
      dos M5 a M7: perguntar quando chegarem.
@@ -2245,6 +2512,31 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
 ## 7. As perguntas ao dono
 
 Cada pergunta tem o padrão adotado, que vale se ele não responder. Estão na ordem em que travam o trabalho.
+
+**7.0 As respostas do dono (14/11/2026, ~11:30)**, fiéis (`01-capitulo-1-ambientacao.md`, "As respostas do dono e os detalhes
+que ficaram de fora"):
+- **P27:** "Completo". Vale a versão completa, com o custo de cada etapa reapresentado antes dela.
+- **P6:** "Área". O "5 vezes" é na área, contra a maior cidade grande (o raio de 1.170 a 1.400).
+- **P7:** "Sim, mantenha". Uma megalópole em toda célula de 100 km² onde couber; os subitens ficam no padrão.
+- **P8:** "Isso, horizontal, sem diagonal". O centro da cidade grande é a cruz de hoje, com o monumento; a diagonal (a 8.24) não
+  entra.
+- **P18:** "Nenhuma turbina deve estar girando". O rotor fica parado, sem renderizador (a 9.5).
+- **P1, P2, P3, P4 e P25:** "Exatamente". Valem os padrões do fecho:
+  - os cadarços cinza de 1 px;
+  - o caderno, a apostila e o envelope desenhados;
+  - o papel inteiro em ~10 a 25%;
+  - a caixa murcha e as caixas de metal fora;
+  - as rachaduras também nos outros relógios;
+  - o degrau de verdade, na 8.20c.
+- **P28:** "Ok". Daqui em diante, só as pranchas comprimidas vão para o Git.
+- **P12, a parte dos escritórios:** "Entendeu corretamente sobre os escritórios, já que estava me referindo exclusivamente à prédios
+  comerciais". Os escritórios lotados ficam nos prédios comerciais (as torres e os prédios de escritório), não nos residenciais.
+- **O começo:** "vamos começar quando tivermos mais cota". A R0 e a F0 começam na renovação de 19/11/2026, às 17:00.
+
+Seguem abertas, com o padrão:
+- P5, P9 a P11, P13 a P17, P19 a P24, P26 e P29 a P32;
+- a parte das torres na P12;
+- as novas P33 a P37 (3.7).
 
 **Com o sim ao plano (antes da R0 e da B1)**
 - **P27.** A versão: a completa (~870 a 1.520 pontos, ~13 a 23 semanas a ~65 por semana; o fim entre ~25/02 e ~06/05/2027) ou a mínima
