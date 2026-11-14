@@ -1,0 +1,54 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3, A REVERIFICAÇÃO DO INTEGRADOR (14/11/2026): a 3ª rodada de DEPOIS, num mundo NOVO (teste_d3_aa_depois_c), a semente 20261003: o terceiro trilho de perto com os retoques do desenho (os isoladores 0,5 px acima dos dormentes da via, a tábua deitada no trilho, a tábua caída fora da laje do lastro) e o nível certo na rampa (a meia rampa sem o sinal): a peça de sempre (a forma 1) de perto, a da tábua caída (a forma 2) e a da via na rampa (a busca nova do /dd decoracao4r: terceiro_trilho_tabua_caida e terceiro_trilho_na_rampa). O antes de perto são as da d3-aa-depois_b (a mesma câmera de lado) e as da d3-aa-antes (o main).
+mundo teste_d3_aa_depois_c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd decoracao4r origem -2720 -4573
+# ------------------------------------------------------------------------------------------ a peça de sempre (a forma 1), de perto: os isoladores nos dormentes
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_depois_c_terceiro_trilho_lado
+comando dd decoracao4r ir terceiro_trilho 0 lado 1 0
+sincronizar 6000
+esperar 300
+foto daa_depois_c_terceiro_trilho_perto
+comando dd decoracao4r ir terceiro_trilho 0 cima 0 3
+sincronizar 6000
+esperar 300
+foto daa_depois_c_terceiro_trilho_de_cima
+# ------------------------------------------------------------------------------------------ a tábua caída (a forma 2)
+comando dd decoracao4r ir terceiro_trilho_tabua_caida 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_depois_c_tabua_caida_lado
+comando dd decoracao4r ir terceiro_trilho_tabua_caida 0 diagonal 2 1
+sincronizar 6000
+esperar 300
+foto daa_depois_c_tabua_caida_diagonal
+comando dd decoracao4r ir terceiro_trilho_tabua_caida 0 cima 0 3
+sincronizar 6000
+esperar 300
+foto daa_depois_c_tabua_caida_de_cima
+# ------------------------------------------------------------------------------------------ a via na rampa (a forma 0, a tábua deitada no trilho)
+comando dd decoracao4r ir terceiro_trilho_na_rampa 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_depois_c_na_rampa_lado
+comando dd decoracao4r ir terceiro_trilho_na_rampa 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_c_na_rampa_diagonal
+comando dd decoracao4r ir terceiro_trilho_na_rampa 0 lado 1 0
+sincronizar 6000
+esperar 300
+foto daa_depois_c_na_rampa_perto
+distancia 12
+sair

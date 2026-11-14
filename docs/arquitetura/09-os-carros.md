@@ -2076,12 +2076,16 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   integrador (13/11/2026): o `frenteSemChao` só rodava dentro do `Amassado.coerente`, e dois caminhos passavam por fora: o carro APREENDIDO
   do pátio da delegacia (o hatch, o sedã e a viatura velha, sempre sem rodas: o amassado do sorteio direto) e o carro BATIDO NA DEFENSA (a
   frente em parede ou em quina, posta depois do coerente). Agora os dois passam por ele (o `NoPatioDaDelegacia.semRodasNoChao` e o
-  `Acrescimos3C.sortearRodovia`, sem sorteio: o resto do pátio e da rodovia não anda; o camburão do pátio, de rodas, não). A prova pelo
-  mundo, pelo `Estacionar.veiculosDoChunk`: nos mundos 11 e 22, os chunks dos pátios das cidades da amostra e uma grade de 128 em 128 das
-  metrópoles (14.007 chunks: 83 sem rodas dos pátios e 976 dos outros lugares), nenhum desenho abaixo do fundo (na regra de antes, 2
-  apreendidos e 104 dos outros); o batido na defensa só sai no mundo de relevo (o chão de mentira dos testes não tem defensa): na semente
+  `Acrescimos3C.sortearRodovia`, sem sorteio; o camburão do pátio, de rodas, não). Sem sorteio não garante o pátio igual: a leve que vira
+  a nada alonga a caixa do apreendido em 1 px, e o `Lugares.tentar` pode recusar um posto que antes aceitava e andar os de depois (a
+  reverificação do integrador, 14/11/2026). Medido nos 50 pátios das cidades da amostra dos mundos 11 e 22: 49 iguais, 1 só com o amassado
+  do apreendido mudado, nenhum andou (o `AutoauditoriaCarrosTest.oPatioDeApreensaoNoMesmoLugar` trava o 0). A prova pelo mundo, pelo
+  `Estacionar.veiculosDoChunk`: nos mundos 11 e 22, os chunks dos pátios das cidades da amostra e uma grade de 128 em 128 das metrópoles
+  (14.007 chunks: 83 sem rodas dos pátios e 976 dos outros lugares), nenhum desenho abaixo do fundo, também nos de duas rodas sem rodas
+  (nenhum na amostra; a exceção deles saiu na reverificação) (na regra de antes, 2 apreendidos e 104 dos outros); o batido na defensa só sai no mundo de relevo (o chão de mentira dos testes não tem defensa): na semente
   20261003, a até 16.000 da metrópole das rodadas, 58 batidos, 7 sem rodas, todos na lista do chunk deles e nenhum abaixo do fundo (na
-  regra de antes, 4 dos 7; o `Veiculos3CNasBuscasTest` do dev). A busca `/dd veiculos3c ir carro_na_defensa_sem_rodas` acha os do jogo,
+  regra de antes, 4 dos 7; o `Veiculos3CNasBuscasTest` do dev, que trava os dois: nenhum fora da lista do chunk, e o defeito na regra de
+  antes). A busca `/dd veiculos3c ir carro_na_defensa_sem_rodas` acha os do jogo,
   com a forma da frente no texto: o mundo da conta do dev (o `VariedadeTest.mundo`) não bate com o do jogo aqui (o sedã batido que a conta
   põe perto de 6159, -9594 não está no jogo, e o pátio do hatch apreendido fica noutra altura; as fotos de 13/11/2026).
 - **A célula do meio em cima da fita de pregos (B.6).** No `construir`, quando a célula do meio do carro está na `FITA_DE_PREGOS` da 4R, o
@@ -2092,7 +2096,10 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   o bloco do meio ou uma parte; o `construir` usa ela), e o carro baixo com a célula de cima ocupada volta ao de antes (o bloco do meio na
   célula da fita): nenhum carro fica sem o bloco do meio (o desenho). A prova, nos 18 (11 altos e 7 baixos): com a célula de cima livre, a
   fita fica e o bloco do meio é um só, em cima; com ela ocupada, os 7 baixos no de antes e os altos em cima (a célula é deles); na regra de
-  antes, na célula da fita. O `ViaEFita4C2Test` afirma os 18.
+  antes, na célula da fita. O `ViaEFita4C2Test` afirma os 18. Desde a reverificação (14/11/2026), a prova trava os dois ramos (o alto e o
+  baixo, e o baixo com a de cima ocupada), a célula de cima é a primeira acima do meio (`mestreY + 1`), e a trava de antes do trilho é
+  exercida: com o trilho na célula de cima, o alto fica sem o bloco do meio e o baixo volta à célula da fita; na regra de antes, com o
+  trilho na célula da fita, nenhum.
 - **O texto do `/dd veiculos2c ir mala_rigida` (B.7)** diz a mala como o mundo a põe, depois da troca da 2ª parte da 4C (`MalasDa4C2.trocar`:
   a rachada, a estourada, o estojo de violão). A prova (a volta do integrador): em cada mala nova dos destroços dos aeroportos dos mundos 11 e
   22, o texto da busca diz a coisa que o `Estacionar.miudos` põe no mesmo lugar, e "a troca" só quando a 2ª parte da 4C trocou.
@@ -2102,8 +2109,12 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   O desenho novo vai do lado de fora do trilho (o `AutoDeLinhaDoMetro.pecasDoTerceiroNaBeira`, as mesmas caixas do modelo: a peça mais
   perto a 13,0 px do eixo; antes, a 7,5), e o auto de linha fica nas 19 marcas, TODAS no deslize 0 (no main, 3 andavam 6 fileiras por causa
   do terceiro trilho de antes): 19 cones na passarela (eram 22: os 3 que voltaram à marca têm menos lugar firme em volta) e 38 na via (os
-  mesmos). O B.5 fica atrás da `RegraDaAutoauditoria` das Ruínas (o nível 0) e da do Carros (as caixas de antes); na regra das duas, a lista
-  do main sai igual, auto por auto (o `AutoauditoriaCarrosTest`, a `AUTOS_DO_MAIN`).
+  mesmos). O B.5 fica atrás da `RegraDaAutoauditoria` das Ruínas (o nível 0) e da do Carros (as caixas e o nível de antes: desde a
+  reverificação de 14/11/2026, o `pecasDoTerceiro` e o `caixasDoTerceiro` leem as duas, e o Carros sai como no main na regra dele); na regra
+  das duas, a lista do main sai igual, auto por auto (o `AutoauditoriaCarrosTest`, a `AUTOS_DO_MAIN`). ⛑ A reverificação: o nível na rampa
+  de descida ficava 2 px baixo (agora o `Metro4R.nivel` soma a meia rampa sem o sinal), e o desenho ganhou os retoques ([[11-o-metro]]); com o nível
+  certo, o envelope do painel comprido do auto de linha inclinado (a 1ª marca, a 4,9 graus) pegava o isolador, e o `cubosNoMundo` passou a
+  pôr o cubo em pedaços de até 4 px (`PEDACO`; na regra de antes do Carros, o envelope inteiro): os 19 seguem na marca, com os mesmos cones.
 - **A memória dos testes (B.8).** O Carros guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das
   frentes, os planos dos aviões, das quedas e das pistas de terra), que seguram as plantas e os volumes do mundo da classe de teste que os
   encheu; o `DevilsDenCarros.esquecerOMundo` solta a maioria, e muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas

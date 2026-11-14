@@ -856,11 +856,14 @@ do teto de 0,5: o do lote foi de 0,01 a 0,004 por lote (o mesmo dado; na medida 
 em 1.518 lotes vazios, 134 peças antes e 80 hoje, cada uma de antes: o `AutoauditoriaDecoracaoTest`).
 
 **A volta do integrador** (13/11/2026, ~22:25). A revisão independente achou que a extensão da regra de antes do Carros vazava para os
-testes do dev (a medida cheia de antes media o Carros sem os consertos B.2, B.3, B.4 e B.6) e devolveu oito itens médios; a medida cheia de
-novo, com as três regras ligadas no dev (o `VariedadeTest` confere antes de cada medida), ~8 min: 124 checagens, todas passam (a 124ª é a
-catraca do bota-fora). O limite duro dos veículos de ficha idêntica: 0, com o B.4; o gêmeo em 0,122 dos vistos (era 0,126; a catraca 0,13);
-o carro-forte arrombado em 3 caminhadas de 60 (0,05: a B.2 ligada). O build inteiro pela vaga (14/11/2026, de 00:03 a 01:08): 226
-classes, 1.266 casos, 0 falhas. O que mudou no medidor:
+testes do dev e devolveu oito itens médios. ⛑ A reverificação (14/11/2026): o vazamento pegou só os `:dev:test` dos builds depois do commit
+`27d2817b` (20:28 de 13/11), que criou a extensão: a amostra pequena do `VariedadeTest`, as buscas e as vitrines. As medidas cheias de antes
+(a 2 a 6, de 17:59 a 19:13, os `variedade_medida*.xml` da pasta `logs` do build da autoauditoria) são de antes dele e rodaram com os
+consertos do Carros ligados: a 6 já dava o carro-forte arrombado em 3 caminhadas de 60, o gêmeo em 0,122, a ficha idêntica em 0 e o
+bota-fora em 0,383, os mesmos números da cheia nova. A medida cheia de novo, com as três regras conferidas no dev (o `VariedadeTest` confere
+antes de cada medida), ~8 min: 124 checagens, todas passam (a 124ª é a catraca do bota-fora); a ficha idêntica 0, o gêmeo 0,122 (o 0,126
+é o "hoje" antigo da catraca de 0,13, não uma medida de antes), o carro-forte arrombado 0,05. O build inteiro pela vaga (14/11/2026, de 00:03
+a 01:08): 226 classes, 1.266 casos, 0 falhas. O que mudou no medidor:
 - **O λ das cenas** é conferido até 0,5 por caminhada com a folga da amostra de 3 desvios (o `comFolga`: 0,774 nas 60 caminhadas), e o
   bota-fora de 0,70 do B.11 passava nela: a catraca nova no medido + 0,02, no molde das raras (o `Relatorio.BOTA_FORA_POR_CAMINHADA`, 0,40;
   o medido, 0,383).
@@ -868,10 +871,13 @@ classes, 1.266 casos, 0 falhas. O que mudou no medidor:
   distintas pelo tipo e pelo tamanho: um par na mesma caminhada), e a assinatura tinha passado a levar as peças no lugar delas (26 de 26
   distintas: quase não furava), sem registro aqui. Agora é o jeito que o gerador sorteia, grosso como o da barricada e o da interdição: o
   tipo, o tamanho, o fundo e o lado da vala e o rumo (o `Ruinas3`): 20 distintas de 26, a repetição 0.
-- **O EPI de prontidão**: as caminhadas veem 15 garagens (a mesma garagem em várias caminhadas) e contam 14 com o bloco, como antes; nos
-  quartéis do mundo inteiro do medidor (os dois sais, 212 garagens), o bloco em 126 (59%; na regra de antes, 155: 73%). O item de ambiente
-  com menos de 20 cômodos na amostra não vira checagem (o `MIN_COMODOS`); os 9 dos consertos têm a prova à parte (a lista `TETOS` do
-  `AutoauditoriaDecoracaoTest`).
+- **O EPI de prontidão**: as caminhadas veem a garagem 15 vezes, 14 garagens distintas (a assinatura é o prédio e o cômodo), e o bloco em
+  13 delas: os mesmos números da 1ª medida e das medidas 2 a 6, de antes do conserto, que estava ligado nesta (o `AutoauditoriaDecoracaoTest`
+  já media 58% na amostra dele). Com o conserto, a chance de nenhuma das 13 perder o bloco é de ~4% (0,78 elevado a 13): é a sorte da amostra
+  pequena, e ela não mostra o conserto (a reverificação, 14/11/2026: a explicação de antes, "a mesma garagem em várias caminhadas", estava
+  errada). A prova é o `EpiDasGaragensDoMedidorTest` do dev: nos quartéis do quadrado das caminhadas dos dois mundos do medidor (212
+  garagens), o bloco em 126 (59%; na regra de antes, 155: 73%). O item de ambiente com menos de 20 cômodos na amostra não vira checagem (o
+  `MIN_COMODOS`); os 9 dos consertos têm a prova à parte (a lista `TETOS` do `AutoauditoriaDecoracaoTest`).
 - **Também mudou, e fica declarado agora**: o caminhão do aterro reconhecido pela semente e não pelo objeto, na `Integracao` e na
   `Veiculos3` (o caminhão da rampa da 2ª parte da 4C é outro Carro com a mesma semente: o oráculo do limite dos caminhões de lixo fora da rua
   de cidade e o da catraca dos longe da caçamba); dois pares tirados do `MESMA_COISA` depois que a 1ª medida os achou no mesmo cômodo (o
@@ -908,8 +914,12 @@ noutra altura, o tp de y fixo caiu no ar; o sedã da conta não está no jogo, e
 `dd ir` (a altura pelo chão do jogo) e os batidos pela busca nova `carro_na_defensa_sem_rodas` (os 4 mais perto, todos com a quina na
 frente). A `d3-aa-depois_b` (`teste_d3_aa_depois_b`): as mesmas câmeras (os 4 sedãs com a parede), o terceiro trilho com as câmeras da
 `d3-aa-antes` (do lado de fora do trilho da via) e o auto de linha com as da `d3-4c2_i` (o mesmo, em 4193,5; -21127,5; o antes são as fotos
-`d4c2i_*`; a vista de lado caiu dentro da parede, fora da prancha). As legendas: `legendas_aa.json` da pasta de build (10 pranchas, 91
-fotos).
+`d4c2i_*`; a vista de lado caiu dentro da parede, fora da prancha). Na reverificação do integrador (14/11/2026, de 02:56 a 03:00), a
+`d3-aa-depois_c` (`teste_d3_aa_depois_c`): o terceiro trilho de perto com os retoques do desenho, pela câmera de lado da `_b` e mais perto
+e de cima (a forma 1), a tábua caída (a forma 2, pela busca nova `terceiro_trilho_tabua_caida` do `/dd decoracao4r`: o nível 14, a 272
+blocos da origem) e a via na rampa (a forma 0, pela `terceiro_trilho_na_rampa`: o nível 6, a rampa 1, a 240 blocos). As tábuas caídas
+ficam à vista ao lado do trilho, uma por bloco, e a tábua deitada no trilho sobe com a via; o piscar dos isoladores não aparece numa foto
+parada (a prova é a conta do desenho). As legendas: `legendas_aa.json` da pasta de build (11 pranchas, 101 fotos).
 
 **A memória dos testes.** O executor dos testes do Carros precisou de 6.144 MB e do `forkEvery` de 40 (a 2ª parte da 4C). A causa: o Carros
 guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das frentes, os planos dos aviões, das quedas
