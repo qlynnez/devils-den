@@ -859,7 +859,8 @@ em 1.518 lotes vazios, 134 peças antes e 80 hoje, cada uma de antes: o `Autoaud
 testes do dev (a medida cheia de antes media o Carros sem os consertos B.2, B.3, B.4 e B.6) e devolveu oito itens médios; a medida cheia de
 novo, com as três regras ligadas no dev (o `VariedadeTest` confere antes de cada medida), ~8 min: 124 checagens, todas passam (a 124ª é a
 catraca do bota-fora). O limite duro dos veículos de ficha idêntica: 0, com o B.4; o gêmeo em 0,122 dos vistos (era 0,126; a catraca 0,13);
-o carro-forte arrombado em 3 caminhadas de 60 (0,05: a B.2 ligada). O que mudou no medidor:
+o carro-forte arrombado em 3 caminhadas de 60 (0,05: a B.2 ligada). O build inteiro pela vaga (14/11/2026, de 00:03 a 01:08): 226
+classes, 1.266 casos, 0 falhas. O que mudou no medidor:
 - **O λ das cenas** é conferido até 0,5 por caminhada com a folga da amostra de 3 desvios (o `comFolga`: 0,774 nas 60 caminhadas), e o
   bota-fora de 0,70 do B.11 passava nela: a catraca nova no medido + 0,02, no molde das raras (o `Relatorio.BOTA_FORA_POR_CAMINHADA`, 0,40;
   o medido, 0,383).
@@ -880,7 +881,10 @@ o carro-forte arrombado em 3 caminhadas de 60 (0,05: a B.2 ligada). O que mudou 
   `cena_atendimento_parado` da 2C não tem fonte; o `LIXO_ACUMULADO` vale no ONDE para todo andar do escritório e do shopping (o gerador só
   põe no térreo); o censo não confere a complementaridade da indústria nem conta os militares da base (o `Mobiliada.militares`); e as provas
   de antes da decoração rodam com os consertos do Carros ligados (a decoração lê os veículos do Carros pelo `Estacionar.veiculosDoChunk`: o
-  mundo delas não é estritamente o do main onde ela evita as células de veículo; as digitais não mudaram).
+  mundo delas não é estritamente o do main onde ela evita as células de veículo; as digitais não mudaram). E dois avisos: a recusa da UV
+  fora do quadro (o `lab/uv_no_quadro.py`, o B.1) só existe nos escritores do `gera_rua` (e da 2R, da 3R e da 4R), do `gera_mineradora`, do
+  `gera_militar` e do `gera_energia`, e os outros 11 geradores com escritor próprio não conferem (hoje nenhum modelo fica fora); e o gancho
+  das regras de antes da autoauditoria (o `naLinhaDoTeste` público, no código do mod) só os testes chamam: no jogo, nada.
 
 **As rodadas** (cada uma num mundo novo, a semente 20261003, com a visão noturna): `d3-aa-antes` (`teste_d3_aa_antes`: a vitrine da 3R, a
 banca aberta, a máquina de bilhetes e o portão de serviço da 2R, a carroça descansando, o carro na fita, o terceiro trilho e a correia, no
