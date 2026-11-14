@@ -68,7 +68,7 @@ final class IrNa4R {
 	/** As das obras do mundo (as bases, a indústria, a mina, o aeroporto, o metrô). */
 	static final List<String> DAS_OBRAS = List.of("pista_de_obstaculos", "portico_caido", "macas", "extintor_no_heliponto", "extintor_nos_tanques",
 			"tombador_deitado", "tombador_erguido", "tombador_torto", "barrilete", "fardos", "cacamba", "malha", "miudos_patio", "terceiro_trilho",
-			"auto_de_linha");
+			"auto_de_linha", "terceiro_trilho_tabua_caida", "terceiro_trilho_na_rampa");
 	static final List<String> COISAS = juntar();
 	static final int[] ALCANCES = {2000, 6000, 16000, 32000};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
@@ -358,10 +358,20 @@ final class IrNa4R {
 					}
 				}
 			}
-			case "terceiro_trilho", "auto_de_linha" -> {
+			case "terceiro_trilho", "auto_de_linha", "terceiro_trilho_tabua_caida", "terceiro_trilho_na_rampa" -> {
 				for (var planta : r.metropolesPerto(x0, z0, x1, z1, 0)) {
 					PlantaDoMetro metro = planta.metro();
 					if (metro == null) {
+						continue;
+					}
+					if (coisa.equals("terceiro_trilho_tabua_caida") || coisa.equals("terceiro_trilho_na_rampa")) {
+						// a autoauditoria final (a reverificação do integrador, 14/11/2026): a peça com a tábua caída, ou a do trilho da via na rampa
+						// (as fotos de perto do desenho novo)
+						int[] t = terceiroDe(metro, coisa.equals("terceiro_trilho_tabua_caida"));
+						if (t != null) {
+							l.add(achado(t[0] + 0.5, t[1], t[2] + 0.5, IrNaRua3R.yawDoRumo(t[6]), "o terceiro trilho (forma " + t[3] + ", o nível " + t[9] + ", a rampa "
+									+ t[10] + ", a linha " + t[5] + ")"));
+						}
 						continue;
 					}
 					if (coisa.equals("auto_de_linha")) {
@@ -388,6 +398,48 @@ final class IrNa4R {
 			}
 		}
 		return l;
+	}
+
+	/**
+	 * O primeiro terceiro trilho de cada linha do metrô (andando de 16 em 16 a partir de 40 da ponta) com a tábua caída, ou com o trilho da via
+	 * na rampa: {o da conta (Metro4R.terceirosDoPlano)..., a rampa}; null se nenhum.
+	 */
+	private static int[] terceiroDe(PlantaDoMetro metro, boolean tabuaCaida) {
+		for (PlantaDoMetro.Linha li : metro.linhas()) {
+			for (int s = li.de() + 40; s <= li.ate() - 40; s += 16) {
+				PlanoDoMetro.Plano plano = PlanoDoMetro.doChunk(metro, li.x(s, 0) & ~15, li.z(s, 0) & ~15);
+				for (int[] t : Metro4R.terceirosDoPlano(metro, plano)) {
+					if (t[5] != li.numero()) {
+						continue;
+					}
+					int rampa = rampaAoLado(li, plano, t);
+					if (tabuaCaida ? t[3] == BlocosDa4R.TERCEIRO_TABUA_NO_LASTRO : rampa != 0 && t[3] == BlocosDa4R.TERCEIRO_INTEIRO) {
+						int[] c = java.util.Arrays.copyOf(t, t.length + 1);
+						c[t.length] = rampa;
+						return c;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/** A rampa (px) do trilho da via ao lado do terceiro trilho t, pelo plano do chunk (0 se não acha). */
+	private static int rampaAoLado(PlantaDoMetro.Linha li, PlanoDoMetro.Plano plano, int[] t) {
+		int via = t[7] - t[8];
+		int tx = li.x(t[4], via);
+		int tz = li.z(t[4], via);
+		for (PlanoDoMetro.Coluna c : plano.colunas()) {
+			if (c.x() != tx || c.z() != tz) {
+				continue;
+			}
+			for (PlanoDoMetro.Faixa f : c.faixas()) {
+				if (f.material() == PlanoDoMetro.Material.TRILHO && f.y0() == t[1]) {
+					return com.devilsden.ruinas.estrada.GeometriaDoTrilho.rampaDaAltura(false, PlanoDoMetro.alturaDoTrilho(f.v()));
+				}
+			}
+		}
+		return 0;
 	}
 
 	// ============================================================================================ a busca

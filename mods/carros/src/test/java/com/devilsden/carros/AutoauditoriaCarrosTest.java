@@ -335,7 +335,6 @@ class AutoauditoriaCarrosTest {
 						}
 						String de = doPatio.contains(onde) ? "pátio" : "outros";
 						double desce = c.tipo().fundo(2) - LixaoDaVila4C2Test.maisBaixoDesenhado(c);
-						boolean duas = c.tipo().categoria.duasRodas();
 						if (deAntes) {
 							if (desce > 0.05) {
 								antes.merge(de + "/" + c.tipo().nome(), 1, Integer::sum);
@@ -346,24 +345,74 @@ class AutoauditoriaCarrosTest {
 						n.merge("sem rodas/" + c.tipo().nome(), 1, Integer::sum);
 						if (desce > 0.05) {
 							n.merge("desce/" + de + "/" + c.tipo().nome(), 1, Integer::sum);
-							if (!duas) {
-								fora.append(String.format(Locale.ROOT, " %s %s (%.1f, %.1f) desce %.2f px, amassado %x;", de, c.tipo().nome(), c.x(), c.z(), desce,
-										c.amassado()));
-							}
+							// todo veículo sem rodas, também o de duas rodas (a reverificação do integrador: a exceção não era declarada; na amostra, nenhum)
+							fora.append(String.format(Locale.ROOT, " %s %s (%.1f, %.1f) desce %.2f px, amassado %x;", de, c.tipo().nome(), c.x(), c.z(), desce,
+									c.amassado()));
 						}
-						if (!duas) {
-							pior = Math.max(pior, desce);
-						}
+						pior = Math.max(pior, desce);
 					}
 				}
 			}
 		}
 		DevilsDenCarros.esquecerOMundo();
-		System.out.printf(Locale.ROOT, "[medida] B.4 pelo mundo: %s; o pior dos de quatro rodas desce %.2f px; antes do conserto, os que desciam: %s%n", n,
+		System.out.printf(Locale.ROOT, "[medida] B.4 pelo mundo: %s; o pior desce %.2f px; antes do conserto, os que desciam: %s%n", n,
 				pior, antes);
 		assertEquals(0, fora.length(), "o sem rodas do mundo com o desenho abaixo do fundo:" + fora);
 		assertTrue(n.getOrDefault("sem rodas/pátio", 0) > 0, "a amostra sem o apreendido: " + n);
 		assertTrue(antes.keySet().stream().anyMatch(k -> k.startsWith("pátio/")), "na regra de antes, nenhum apreendido com o desenho abaixo do fundo: " + antes);
+	}
+
+	/**
+	 * A MEDIDA DO LIMITE DO B.4 NO PÁTIO (a reverificação do integrador, 14/11/2026: a leve que vira a nada alonga a caixa do apreendido em 1 px,
+	 * e o Lugares.tentar pode recusar um posto que antes aceitava e andar os de depois): em cada pátio de apreensão das cidades da amostra (os
+	 * mundos 11 e 22), o de hoje contra o da regra de antes (o NoPatioDaDelegacia.sortear, sem guardar): os veículos, o lugar e o rumo de cada um.
+	 */
+	@Test
+	void oPatioDeApreensaoNoMesmoLugar() {
+		int patios = 0;
+		int iguais = 0;
+		int soOAmassado = 0;
+		StringBuilder andaram = new StringBuilder();
+		for (long sal : new long[] {11, 22}) {
+			com.devilsden.ruinas.estrada.Rodovias r = ComposicoesTest.mundo(sal);
+			for (com.devilsden.ruinas.povoado.Povoados.Povoado cidade : Frente4C2Test.cidades(r)) {
+				boolean metropole = cidade.tipo() == com.devilsden.ruinas.povoado.Povoados.Tipo.METROPOLE;
+				com.devilsden.ruinas.cidade.Planta planta = metropole ? r.plantaDaMetropole(cidade) : r.planta(cidade);
+				for (com.devilsden.ruinas.cidade.Predio p : planta.predios()) {
+					if (p.tipo() != com.devilsden.ruinas.cidade.Predio.Tipo.DELEGACIA) {
+						continue;
+					}
+					java.util.function.Supplier<com.devilsden.ruinas.cidade.Volume> desenho = () -> r.volume(p, planta.explosoes());
+					Frota.Cidade fc = NoPatioDaDelegacia.cidadeDa(planta, p.semente());
+					NoPatioDaDelegacia.Patio hoje = NoPatioDaDelegacia.sortear(p, desenho, fc);
+					NoPatioDaDelegacia.Patio antes = RegraDaAutoauditoria.naRegraDeAntes(() -> NoPatioDaDelegacia.sortear(p, desenho, fc));
+					if (hoje.arranjo() == null && antes.arranjo() == null) {
+						continue;
+					}
+					patios++;
+					if (hoje.equals(antes)) {
+						iguais++;
+						continue;
+					}
+					boolean mesmoLugar = hoje.veiculos().size() == antes.veiculos().size();
+					for (int i = 0; mesmoLugar && i < hoje.veiculos().size(); i++) {
+						Carro a = antes.veiculos().get(i);
+						Carro h = hoje.veiculos().get(i);
+						mesmoLugar = a.tipo() == h.tipo() && a.semente() == h.semente() && a.x() == h.x() && a.z() == h.z() && a.chao() == h.chao()
+								&& a.rumo() == h.rumo() && (a.amassado() == h.amassado() || h.rodas() == 2);
+					}
+					if (mesmoLugar) {
+						soOAmassado++;
+					} else {
+						andaram.append(String.format(Locale.ROOT, " (%d, %d) %d -> %d veículos;", p.x0(), p.z0(), antes.veiculos().size(), hoje.veiculos().size()));
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] B.4 os pátios de apreensão: %d pátios, %d iguais, %d só com o amassado do apreendido mudado, os que andaram:%s%n", patios,
+				iguais, soOAmassado, andaram.length() == 0 ? " nenhum" : andaram);
+		assertTrue(soOAmassado > 0, "a amostra sem o pátio do apreendido consertado");
+		assertEquals(0, andaram.length(), "o conserto do apreendido andou o pátio:" + andaram);
 	}
 
 	// ======================================================================================= B.5: o terceiro trilho da 4R
@@ -371,7 +420,7 @@ class AutoauditoriaCarrosTest {
 	@Test
 	void oTerceiroTrilhoContraOTrilhoDeFora() {
 		Map<String, Integer> n = new java.util.TreeMap<>();
-		long pior = 0;
+		double pior = 0;
 		double pertoAntes = Double.MAX_VALUE;
 		double pertoAgora = Double.MAX_VALUE;
 		for (long sal : new long[] {11, 22}) {
@@ -393,14 +442,17 @@ class AutoauditoriaCarrosTest {
 								continue;
 							}
 							double trilho = VagoesDoMetro.trilho(l, p[4] + 0.5);
+							// o topo do desenho de antes (a tábua 7, o arrancado 3, o trilho 5) e o do novo (a reverificação, 14/11/2026: a tábua deitada no
+							// trilho, 6; os isoladores do arrancado até 3,5; o trilho 5), e o que o desenho novo quer do topo do trilho da via: o trilho dele
+							// no mesmo topo, a tábua 1 px acima, o arrancado 1,5 px abaixo
 							double desenho = (p[3] == 0 ? 7 : p[3] == 3 ? 3 : 5) / 16.0;
+							double novo = (p[3] == 0 ? 6 : p[3] == 3 ? 3.5 : 5) / 16.0;
+							double esperado = p[3] == 0 ? 1 : p[3] == 3 ? -1.5 : 0;
 							long antes = Math.round((p[1] + desenho - trilho) * 16);
-							long acima = Math.round((p[1] + desenho + p[9] / 16.0 - trilho) * 16);
-							// o desenho do terceiro trilho: o trilho dele no topo do da via (0), a tábua 2 px acima, o arrancado 2 px abaixo (os isoladores)
-							long esperado = p[3] == 0 ? 2 : p[3] == 3 ? -2 : 0;
+							double fora = (p[1] + novo + p[9] / 16.0 - trilho) * 16 - esperado;
 							n.merge("antes: forma " + p[3] + ", acima " + antes + " px", 1, Integer::sum);
-							n.merge("depois: forma " + p[3] + ", fora do desenho " + (acima - esperado) + " px", 1, Integer::sum);
-							pior = Math.max(pior, Math.abs(acima - esperado));
+							n.merge(String.format(Locale.ROOT, "depois: fora do desenho %.1f px", fora), 1, Integer::sum);
+							pior = Math.max(pior, Math.abs(fora));
 							int via = p[7] - p[8];
 							// o lado de cada peça a partir do eixo da via (px; o jeito do ViaEFita4C2Test), no desenho de antes e no novo; o lastro do nível
 							// (o bloco inteiro) fica de fora
@@ -443,9 +495,11 @@ class AutoauditoriaCarrosTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] B.5 o terceiro trilho contra o trilho de fora: %s; o pior fora do desenho depois: %d px%n", n, pior);
-		// o terceiro trilho é reto, e o trilho da via sobe até 2 px dentro do bloco (a rampa do greide): até 2 px fora do desenho (antes, até 16)
-		assertTrue(pior <= 2, "o terceiro trilho fora do trilho da via: " + pior + " px");
+		System.out.printf(Locale.ROOT, "[medida] B.5 o terceiro trilho contra o trilho de fora: %s; o pior fora do desenho depois: %.2f px%n", n, pior);
+		// a medida é no meio do bloco, onde a rampa da via não soma nada: o que sobra é o arredondamento do nível ao px (a rampa ímpar, 0,5 px).
+		// A reverificação do integrador (14/11/2026): o nível somava a rampa com o sinal (o dono grava a borda mais baixa), e na rampa de descida
+		// o terceiro trilho ficava 2 px baixo (era o "até 2 px" de antes; antes do B.5, até 16)
+		assertTrue(pior <= 0.5 + 1e-9, "o terceiro trilho fora do trilho da via: " + pior + " px");
 		// O LUGAR NA COLUNA (a volta do integrador): o trilho de fora da via corre de 11 a 13 px no lado da via da coluna da beira; o desenho de
 		// antes punha as peças de 11 a 15 (em cima dele, com o nível do B.5), o novo de 0 a 11 (o torto encosta em 11)
 		double antesAte = 0;
@@ -572,7 +626,8 @@ class AutoauditoriaCarrosTest {
 	 * célula do meio numa célula dela (os mundos 11 e 22: os 18 da medida da 2ª parte da 4C): (1) com a célula de cima livre, a célula da fita fica
 	 * fora do mapa (a fita fica) e o bloco do meio, um só, vai na célula de cima da coluna do meio; (2) com a célula de cima ocupada, o carro baixo
 	 * (a célula de cima não é dele) volta ao de antes, o bloco do meio na célula da fita, e o alto fica com a de cima (é dele); (3) na regra de
-	 * antes, o bloco do meio na célula da fita. Em nenhum caso o carro fica sem o bloco do meio, nem com dois.
+	 * antes, o bloco do meio na célula da fita; (4) a trava de antes, a célula do bloco do meio em cima do trilho fica de fora. Fora do trilho, em
+	 * nenhum caso o carro fica sem o bloco do meio, nem com dois.
 	 */
 	@Test
 	void aCelulaDoMeioAcimaDaFita() {
@@ -599,7 +654,8 @@ class AutoauditoriaCarrosTest {
 						int x0 = Math.floorDiv(e.mestreX(), 16) * 16;
 						int z0 = Math.floorDiv(e.mestreZ(), 16) * 16;
 						Pegada.Celula acima = Estacionar.acimaDaFita(e);
-						assertTrue(acima.x() == e.mestreX() && acima.z() == e.mestreZ() && acima.y() > e.mestreY(), "a célula de cima fora da coluna do meio: " + e);
+						// a primeira célula acima, na coluna do meio (a coluna da Pegada é contínua; o baixo, a do ar logo acima)
+						assertTrue(acima.x() == e.mestreX() && acima.z() == e.mestreZ() && acima.y() == e.mestreY() + 1, "a célula de cima fora da coluna do meio: " + e);
 						boolean baixo = true;
 						for (Pegada.Celula c : Pegada.celulas(e)) {
 							baixo &= !(c.x() == acima.x() && c.y() == acima.y() && c.z() == acima.z());
@@ -629,6 +685,22 @@ class AutoauditoriaCarrosTest {
 						assertEquals(1, mestres(m3).size(), "o bloco do meio (3): " + m3);
 						Pegada.Celula a3 = mestres(m3).get(0);
 						assertTrue(a3.x() == e.mestreX() && a3.y() == e.mestreY() && a3.z() == e.mestreZ(), "a regra de antes fora da célula da fita (3): " + m3);
+						// (4) a trava de antes (M4A1a: o bloco do meio não entra em cima da via; o NoTrilho já tira esse carro da Frota), com o mundo
+						// coerente (o bloco da via não é livre): o trilho na célula de cima; o alto (a célula é dele) fica sem o bloco do meio, o baixo
+						// (a de cima não é livre) volta ao de antes, na célula da fita; e, na regra de antes, o trilho na célula da fita: nenhum
+						Map<Pegada.Celula, Boolean> m4 = Estacionar.celulasDoCarro(e, x0, z0, fita.negate().and(ehAcima.negate()), ehAcima, fita);
+						if (baixo) {
+							assertEquals(1, mestres(m4).size(), "o baixo com o trilho em cima sem o de antes (4): " + m4);
+							Pegada.Celula m4a = mestres(m4).get(0);
+							assertTrue(m4a.x() == e.mestreX() && m4a.y() == e.mestreY() && m4a.z() == e.mestreZ(), "o baixo com o trilho em cima fora da fita (4): " + m4);
+						} else {
+							assertEquals(0, mestres(m4).size(), "o alto com o bloco do meio em cima do trilho (4): " + m4);
+						}
+						java.util.function.Predicate<Pegada.Celula> naFita = k -> k.x() == e.mestreX() && k.y() == e.mestreY() && k.z() == e.mestreZ();
+						Map<Pegada.Celula, Boolean> m5 = RegraDaAutoauditoria.naRegraDeAntes(
+								() -> Estacionar.celulasDoCarro(e, x0, z0, fita.negate().and(naFita.negate()), naFita, fita));
+						assertEquals(0, mestres(m5).size(), "o bloco do meio de antes em cima do trilho (4): " + m5);
+						n.merge("a trava do trilho", 1, Integer::sum);
 					}
 				}
 			}
@@ -636,6 +708,9 @@ class AutoauditoriaCarrosTest {
 		System.out.printf(Locale.ROOT, "[medida] B.6 os carros da fita com a célula do meio numa célula dela: %s%n", n);
 		// a medida da 2ª parte da 4C (o ViaEFita4C2Test, fila_com_o_meio_numa_celula_da_fita_de_antes)
 		assertEquals(18, n.getOrDefault("na fita", 0), "os carros com o meio na fita: " + n);
+		// as travas (a reverificação do integrador, 14/11/2026): o ramo do alto e o do baixo na amostra, e o baixo com a de cima ocupada
+		assertTrue(n.getOrDefault("na fita, o alto", 0) > 0 && n.getOrDefault("na fita, o baixo", 0) > 0
+				&& n.getOrDefault("o baixo com a de cima ocupada: o de antes", 0) > 0, "a amostra sem o alto ou sem o baixo: " + n);
 	}
 
 	// ======================================================================================= B.7: o texto da busca da mala

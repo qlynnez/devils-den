@@ -387,7 +387,9 @@ public final class AutoDeLinhaDoMetro {
 	 * torto, a tábua caída) pelo envelope delas.
 	 */
 	static double[][] pecasDoTerceiro(int forma) {
-		if (com.devilsden.ruinas.RegraDaAutoauditoria.ativa()) {
+		// o B.5 nas caixas: com as duas regras da autoauditoria (a das Ruínas, que põe o nível e o desenho no mundo, e a do Carros: na regra de
+		// antes do Carros, o auto de linha sai como no main; a reverificação do integrador, 14/11/2026)
+		if (com.devilsden.ruinas.RegraDaAutoauditoria.ativa() && RegraDaAutoauditoria.ativa()) {
 			return pecasDoTerceiroNaBeira(forma);
 		}
 		List<double[]> l = new ArrayList<>();
@@ -420,8 +422,10 @@ public final class AutoDeLinhaDoMetro {
 	 */
 	static double[][] pecasDoTerceiroNaBeira(int forma) {
 		List<double[]> l = new ArrayList<>();
+		// a reverificação do integrador (14/11/2026): os isoladores até 3,5 (o topo fora do plano dos dormentes da via), a tábua deitada no
+		// trilho (de 5 a 6, longe da corda do truque dos vagões) e a tábua caída de 1 a 3 (fora da laje do lastro da via)
 		for (int x : new int[] {1, 7, 13}) {
-			l.add(new double[] {x, 0, 6.5, x + 2, 3, 9.5});
+			l.add(new double[] {x, 0, 6.5, x + 2, 3.5, 9.5});
 		}
 		if (forma == 4) {
 			l.add(girado(new double[] {0, 3, 6, 16, 5, 8}, 8, 7));
@@ -429,11 +433,11 @@ public final class AutoDeLinhaDoMetro {
 			l.add(new double[] {0, 3, 7, 16, 5, 9});
 		}
 		if (forma == 0) {
-			l.add(new double[] {0, 6, 5, 16, 7, 10});
-			l.add(new double[] {1.5, 3, 6.5, 2.5, 6, 7});
-			l.add(new double[] {13.5, 3, 6.5, 14.5, 6, 7});
+			l.add(new double[] {0, 5, 5, 16, 6, 10});
+			l.add(new double[] {1.5, 3.5, 6.5, 2.5, 5, 7});
+			l.add(new double[] {13.5, 3.5, 6.5, 14.5, 5, 7});
 		} else if (forma == 2) {
-			l.add(girado(new double[] {4, 0, 1.5, 12, 1, 3.5}, 8, 2.5));
+			l.add(girado(new double[] {4, 1, 1.5, 12, 3, 3.5}, 8, 2.5));
 		}
 		return l.toArray(new double[0][]);
 	}
@@ -465,7 +469,7 @@ public final class AutoDeLinhaDoMetro {
 		List<double[]> l = new ArrayList<>();
 		int giro = t[6] & 3;
 		// a autoauditoria final (13/11/2026, o item B.5): o desenho sobe o nível da peça (t[9], o BlocosDa4R.NIVEL_16), com o lastro embaixo
-		int nivel = t.length > 9 ? t[9] : 0;
+		int nivel = t.length > 9 && RegraDaAutoauditoria.ativa() ? t[9] : 0;
 		if (nivel > 0) {
 			l.add(new double[] {t[0], t[1], t[2], t[0] + 1, t[1] + nivel / 16.0, t[2] + 1});
 		}
@@ -529,23 +533,48 @@ public final class AutoDeLinhaDoMetro {
 		return l;
 	}
 
-	/** O envelope no mundo de cada cubo que o jogo desenha no veículo (os oito cantos postos na pose): {x0, y0, z0, x1, y1, z1}. */
+	/** O comprimento (px no modelo) dos pedaços do cubo comprido na conta do terceiro trilho (cubosNoMundo, com os consertos da autoauditoria). */
+	static final double PEDACO = 4;
+
+	/**
+	 * O envelope no mundo de cada cubo que o jogo desenha no veículo (os oito cantos postos na pose): {x0, y0, z0, x1, y1, z1}. ⛑ A reverificação
+	 * do integrador (14/11/2026): o envelope de um cubo comprido do veículo inclinado sobe e desce o comprimento inteiro dele (o painel do lado
+	 * do auto de linha, de 6 blocos, na rampa de 4,9 graus: 8 px), e a conta achava o isolador do terceiro trilho dentro dele com o painel 6 px
+	 * acima; com os consertos (a RegraDaAutoauditoria do Carros), o cubo vai em pedaços de até PEDACO px ao longo do lado mais comprido, o
+	 * envelope de cada um. Na regra de antes, o envelope inteiro (o do main).
+	 */
 	static List<double[]> cubosNoMundo(Carro c) {
 		List<double[]> l = new ArrayList<>();
+		boolean emPedacos = RegraDaAutoauditoria.ativa();
 		try {
 			for (DesenhoDoModelo.Cubo k : DesenhoDoModelo.cubos(c.tipo())) {
 				if (!DesenhoDoModelo.desenhado(k, c)) {
 					continue;
 				}
-				double[] e = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
-				for (double[] p : k.cantos()) {
-					double[] w = DesenhoDoModelo.noMundo(c, p);
-					for (int i = 0; i < 3; i++) {
-						e[i] = Math.min(e[i], w[i]);
-						e[i + 3] = Math.max(e[i + 3], w[i]);
+				float[] de = k.de();
+				float[] ate = k.ate();
+				int eixo = 0;
+				for (int i = 1; i < 3; i++) {
+					if (Math.abs(ate[i] - de[i]) > Math.abs(ate[eixo] - de[eixo])) {
+						eixo = i;
 					}
 				}
-				l.add(e);
+				int partes = emPedacos ? Math.max(1, (int) Math.ceil(Math.abs(ate[eixo] - de[eixo]) / PEDACO - 1e-9)) : 1;
+				for (int j = 0; j < partes; j++) {
+					double a0 = de[eixo] + (ate[eixo] - de[eixo]) * j / (double) partes;
+					double a1 = de[eixo] + (ate[eixo] - de[eixo]) * (j + 1) / (double) partes;
+					double[] e = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+					for (int i = 0; i < 8; i++) {
+						double[] q = {(i & 1) == 0 ? de[0] : ate[0], (i & 2) == 0 ? de[1] : ate[1], (i & 4) == 0 ? de[2] : ate[2]};
+						q[eixo] = ((i >> eixo) & 1) == 0 ? a0 : a1;
+						double[] w = DesenhoDoModelo.noMundo(c, k.conta(q[0], q[1], q[2]));
+						for (int t = 0; t < 3; t++) {
+							e[t] = Math.min(e[t], w[t]);
+							e[t + 3] = Math.max(e[t + 3], w[t]);
+						}
+					}
+					l.add(e);
+				}
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
