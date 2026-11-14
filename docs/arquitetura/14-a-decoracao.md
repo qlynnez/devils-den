@@ -1178,9 +1178,15 @@ cômodo, nenhum detalhe obrigatório em todos) e o que a complementaridade não 
   define a sala é o carrinho), as estantes em 69% dos coretos (o `Praca3D.ESTANTES_NO_CORETO`, de 0,65 para 0,55: quem define o coreto é a
   obra dele), o tanque da área de serviço (o `InterioresDaCasa.TANQUE_NA_AREA`, de 0,85 para 0,78) e os bancos do vestiário da indústria
   (em todo vestiário no censo, 53 de 53: o `Industria4A.BANCOS_NO_VESTIARIO` de 0,78, por um dado da obra, depois da receita; o vestiário
-  sem eles só perde os bancos); e a cena do bota-fora grande da 4D (o `Rua4D.BOTA_FORA_NO_LOTE`, de 0,01 a 0,004 por lote vazio: com o da
-  calçada da 3I, a mesma cena, 0,70 por caminhada; o teto da cena é 0,5). O dado é o mesmo de antes, ou um dado do cômodo à parte: o
-  cômodo que fica com a peça não muda. O dado do
+  sem eles só perde os bancos); o EPI de prontidão na garagem dos bombeiros (a volta do integrador, 13/11/2026: o cabideiro, 60%, e a fila
+  de kits, 40%, põem o mesmo bloco por dois sorteios à parte, e o bloco saía, pelo desenho, em até 76% das garagens com baia, 14 de 15 na
+  amostra cheia; o `InterioresDaEmergencia.EPI_NA_GARAGEM` de 0,78, por um dado do cômodo à parte, a `CHAVE_DO_EPI`, decide se a garagem tem
+  o bloco: ~59%; a que não tem pula os dois sorteios, e o resto dela anda); e a cena do bota-fora grande da 4D (o `Rua4D.BOTA_FORA_NO_LOTE`,
+  de 0,01 a 0,004 por lote vazio: com o da calçada da 3I, a mesma cena, 0,70 por caminhada; o teto da cena é 0,5, que o medidor confere com a
+  folga da amostra, 0,774 nas 60 caminhadas, e na catraca do medido). O dado é o mesmo de antes, ou um dado do cômodo à parte: o cômodo que
+  fica com a peça não muda (menos quando o sorteio do prédio andou: as receitas de sempre tiram de um sorteio só, cômodo a cômodo na ordem,
+  e o consultório que perde a maca anda o dos cômodos de depois; no posto de saúde, que a 4S refaz sala a sala com o sorteio dela, só os
+  consultórios ficam no sorteio de sempre, e 10 deles mudaram ficando com a maca). O dado do
   cômodo lê o canto do prédio (o `Arranjo.mundoX`); na indústria, que não tem canto, o `Industria4A.refazer` põe nele a semente da obra
   (a obra não tem duplo: o canto só entra nesse dado), senão toda entrada do mesmo desenho decidia igual.
 - **A complementaridade**: a mesa do delegado (a parte 2, a do chefe da delegacia e do banco) só no cômodo que ainda é da delegacia ou do
@@ -1190,21 +1196,24 @@ cômodo, nenhum detalhe obrigatório em todos) e o que a complementaridade não 
   medidor e os testes leem: o guarda-sol na QUADRA (o `Praca3D.ONDE`: a 3D o põe nas mesas da quadra) e o lixo acumulado no térreo aberto da
   torre e do shopping (o `Rua4D.ONDE_NO_TERREO`, o corte 5 da 4D, no `Interiores.ONDE_DA_PARTE_3`; o `Cortes4D.ONDE` não, porque ele decide
   onde o corte põe os miúdos).
-- **A prova** (o `AutoauditoriaDecoracaoTest`): na regra de antes, o de antes exato; com os consertos, cômodo a cômodo em 3.000 prédios (a
-  amostra das digitais da 2S, mais delegacias de 2 andares, terminais, presídios, praças, parques, casas, sobrados, hospitais e 200 postos
-  de saúde: 26.920 cômodos), 29.658 iguais (201.939 móveis no lugar); mudaram só os cômodos dos tetos (111 consultórios, 75 UTIs, 25
-  centros cirúrgicos, 22 salas de curativo, 12 laboratórios, 8 interrogatórios, 2 coretos e 1 área de serviço) e os da mesa do delegado (3
-  cartórios da 4S perderam a cadeira de diretor, 3 salas da delegacia a ganharam). As frações (antes e depois, nos cômodos de 6 células ou
-  mais da amostra): a maca em 89% e 79% dos consultórios, a mesa cirúrgica em 98% e 70%, a régua em 79% e 42% das UTIs, as bancadas em
-  100% e 80% dos laboratórios, a mesa chumbada em 100% e 79% dos interrogatórios, a maca em 79% e 57% das salas de curativo, as estantes em
-  67% e 59% dos coretos, o tanque em 4 e 3 das 5 áreas de serviço. A complementaridade: 361 cadeiras de diretor, todas nos ambientes
-  delas; 7 cômodos do teto caído, nenhum com o forro. Na indústria (720 obras da amostra do `Frente4ATest`), 25 mudaram, só no vestiário
-  (17 dos 72 sem os bancos agora; o resto da receita no lugar) e no laboratório da entrada (8 dos 22 sem as bancadas). O bota-fora grande
-  da 4D (de 0,01 a 0,004 por lote vazio, o mesmo dado: com o da calçada da 3I, a mesma cena, dava 0,70 por caminhada, e o teto é 0,5): em
-  1.518 lotes vazios, 134 peças antes e 80 hoje, cada uma de antes; na medida final, 0,38 por caminhada. E a regra do mundo (o
+- **A prova** (o `AutoauditoriaDecoracaoTest`): na regra de antes, o de antes exato; com os consertos, cômodo a cômodo em 3.080 prédios (a
+  amostra das digitais da 2S, mais delegacias de 2 andares, terminais, presídios, praças, parques, casas, sobrados, hospitais, 200 postos
+  de saúde e 80 quartéis dos bombeiros: 27.355 cômodos), 30.149 iguais (205.765 móveis no lugar); mudaram só os cômodos dos tetos (111
+  consultórios, 10 deles pelo sorteio do prédio, 75 UTIs, 25 centros cirúrgicos, 24 garagens dos bombeiros, 22 salas de curativo, 12
+  laboratórios, 8 interrogatórios, 2 coretos e 1 área de serviço) e os da mesa do delegado (3 cartórios da 4S perderam a cadeira de diretor,
+  3 salas da delegacia a ganharam); o cômodo dos tetos que ficou com a peça (tantas quantas antes) sai igual, menos depois de um cômodo dos
+  tetos no sorteio do prédio (a volta do integrador). As frações (antes e depois, nos cômodos de 6 células ou mais da amostra): a maca em 89%
+  e 79% dos consultórios, a mesa cirúrgica em 98% e 70%, a régua em 79% e 42% das UTIs, as bancadas em 100% e 80% dos laboratórios, a mesa
+  chumbada em 100% e 79% dos interrogatórios, a maca em 79% e 57% das salas de curativo, as estantes em 67% e 59% dos coretos, o tanque em 4
+  e 3 das 5 áreas de serviço, o EPI de prontidão em 76% e 58% das 120 garagens. A complementaridade: 361 cadeiras de diretor, todas nos
+  ambientes delas; 7 cômodos do teto caído, nenhum com o forro (a prova afirma que viu os dois). Na indústria (720 obras da amostra do
+  `Frente4ATest`), 25 mudaram, só no vestiário (17 dos 72 sem os bancos agora; o resto da receita no lugar, e nada de peça nova que não seja
+  um miúdo do pós-passe) e no laboratório da entrada (8 dos 22 sem as bancadas; o que ficou com elas, igual). O bota-fora grande da 4D (de
+  0,01 a 0,004 por lote vazio, o mesmo dado: com o da calçada da 3I, a mesma cena, dava 0,70 por caminhada, e o teto é 0,5): em 1.518 lotes
+  vazios, 134 peças antes e 80 hoje, cada uma de antes, em 6 lotes (de 6 a 15 coisas cada: o mínimo na taxa do jogo, que o
+  `Frente4DTest.oBotaForaGrande`, na regra de antes, confere a 0,01); na medida final, 0,38 por caminhada. E a regra do mundo (o
   `InterioresTest.conferir`) no prédio que mudou.
-- **Ficou como estava, com o porquê** (a chance no teto, e o medido acima dela é o ruído da amostra pequena, dentro da folga): o EPI de
-  prontidão na garagem dos bombeiros (14 de 15: o bloco é duas coisas, o cabideiro em 60% e a fila de kits em 40% com baia), a lixeira de
+- **Ficou como estava, com o porquê** (a chance no teto, e o medido acima dela é o ruído da amostra pequena, dentro da folga): a lixeira de
   pedal na odontologia (8 de 9; a chance é 0,45), a régua de gases no centro cirúrgico (67%; a chance é 0,6), o expositor de pães (85%; a
   chance é 0,78) e o forno (78%) na padaria, o balcão refrigerado no açougue (81%; o dono, 10/11/2026: "seguir como está"), a plataforma
   no hangar do caça (76%, 25 de 33; a chance é 0,6) e o baú no pé da cama (74% dos alojamentos: a ficha MI 5 mede pelo beliche, 29% deles).
@@ -1280,7 +1289,9 @@ provas da decoração de antes leem a regra de antes da 4R.
 - **A fileira do check-in sumiu:** a BASE virou ar (a 1R) e o contrato não está ligado (o `InterioresDoAeroporto.fileiraDoContrato`
   vazio: a fileira volta a procurar a BASE e não acha). O `InterioresDoAeroportoTest` reprova (o check-in em menos de 80% dos lugares).
 - **Um item da parte 3 acima do teto da lista** (a autoauditoria final, 13/11/2026): o medidor cheio reprova (o `Relatorio.parte3` nas
-  caminhadas e o `Relatorio.censoDaParte3` nas bases e na indústria); a lista `DEFINEM` diz o que define o cômodo (até 80%), e o
+  caminhadas e o `Relatorio.censoDaParte3` nas bases e na indústria) o item de um ambiente com 20 cômodos ou mais na amostra (o
+  `MIN_COMODOS`: o de ambiente raro passa por ele sem aviso; os 9 dos consertos têm a prova à parte, a lista `TETOS` do
+  `AutoauditoriaDecoracaoTest`, com o "nem em todos"); a lista `DEFINEM` diz o que define o cômodo (até 80%), e o
   `POR_PECA` o item que a ficha mede pela peça. A chance é da peça, a medida é do cômodo: a peça que sorteia uma vez por leito, por
   beliche ou por galpão sai em quase todo cômodo ([[../aprendizados/o-lugar-da-ficha-e-o-denominador]]).
 - **A parte 3 mudou um cômodo de antes:** a `DIGITAL_DAS_RECEITAS` do `InterioresTest` reprova (as receitas); o limite do pós-passe

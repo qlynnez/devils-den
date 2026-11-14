@@ -821,10 +821,12 @@ barricada, o ponto de táxi, a fita de pregos, a obra parada, os sinais de mastr
 do distrito e da mina, o bloqueio rompido, a queda do helicóptero) e a `veiculos3_ondas` (cada tipo novo do Carros com a ficha idêntica e as
 cenas: o resgate, o carro-forte, a carroça, as bicicletas, o carro na fita, a rede do caminhoneiro, o articulado, o auto de linha). O
 `PorChunk` guarda a conta grande (a cidade, a rodovia) indexada por chunk. O `Relatorio.parte3` confere os tetos (até 60% dos cômodos do
-ambiente; até 80% o que define o cômodo, a lista `DEFINEM`; com a folga da amostra de 2 desvios, nos ambientes com 20 cômodos ou mais), o λ
-de cada cena (até 0,5 por caminhada; o bota-fora da 3I e o da 4D juntos), a complementaridade (o fora e a mesma coisa: 0) e as repetições (o
-mesmo arranjo de cômodo, o mesmo veículo novo e a mesma cena rara com o mesmo jeito: 0); o `textoDaParte3` imprime as frações. A pequena do
-build confere a complementaridade de limite 0.
+ambiente; até 80% o que define o cômodo, a lista `DEFINEM`; com a folga da amostra de 2 desvios, nos ambientes com 20 cômodos ou mais: o
+item de um ambiente com menos cômodos na amostra não vira checagem, e os dos consertos têm a prova à parte, a lista `TETOS` do
+`AutoauditoriaDecoracaoTest`), o λ de cada cena (até 0,5 por caminhada com a folga da amostra de 3 desvios, o `comFolga`: 0,774 nas 60
+caminhadas; o bota-fora da 3I e o da 4D juntos, também na catraca do medido, o `Relatorio.BOTA_FORA_POR_CAMINHADA`), a complementaridade (o
+fora e a mesma coisa: 0) e as repetições (o mesmo arranjo de cômodo, o mesmo veículo novo e a mesma cena rara com o mesmo jeito: 0); o
+`textoDaParte3` imprime as frações. A pequena do build confere a complementaridade de limite 0.
 
 **O censo da parte 3** (o `CensoDaParte3`, na amostra cheia). A fonte conta o que fica a até 64 blocos do caminho, e a base, o distrito
 industrial e o metrô são raros e grandes: nas 60 caminhadas, nenhuma base e nenhuma obra da indústria tinham o meio a até 64 do caminho (a
@@ -853,6 +855,33 @@ bota-fora (o item B.11): o da calçada da 3I em 0,28 por caminhada e o grande do
 do teto de 0,5: o do lote foi de 0,01 a 0,004 por lote (o mesmo dado; na medida final, 0,10 do lote e 0,28 da calçada, 0,38 por caminhada;
 em 1.518 lotes vazios, 134 peças antes e 80 hoje, cada uma de antes: o `AutoauditoriaDecoracaoTest`).
 
+**A volta do integrador** (13/11/2026, ~22:25). A revisão independente achou que a extensão da regra de antes do Carros vazava para os
+testes do dev (a medida cheia de antes media o Carros sem os consertos B.2, B.3, B.4 e B.6) e devolveu oito itens médios; a medida cheia de
+novo, com as três regras ligadas no dev (o `VariedadeTest` confere antes de cada medida), ~8 min: 124 checagens, todas passam (a 124ª é a
+catraca do bota-fora). O limite duro dos veículos de ficha idêntica: 0, com o B.4; o gêmeo em 0,122 dos vistos (era 0,126; a catraca 0,13);
+o carro-forte arrombado em 3 caminhadas de 60 (0,05: a B.2 ligada). O que mudou no medidor:
+- **O λ das cenas** é conferido até 0,5 por caminhada com a folga da amostra de 3 desvios (o `comFolga`: 0,774 nas 60 caminhadas), e o
+  bota-fora de 0,70 do B.11 passava nela: a catraca nova no medido + 0,02, no molde das raras (o `Relatorio.BOTA_FORA_POR_CAMINHADA`, 0,40;
+  o medido, 0,383).
+- **A obra parada**: na 1ª medida, 1 caminhada de 60 furou a repetição "a mesma cena rara com o mesmo jeito" (26 obras, 13 assinaturas
+  distintas pelo tipo e pelo tamanho: um par na mesma caminhada), e a assinatura tinha passado a levar as peças no lugar delas (26 de 26
+  distintas: quase não furava), sem registro aqui. Agora é o jeito que o gerador sorteia, grosso como o da barricada e o da interdição: o
+  tipo, o tamanho, o fundo e o lado da vala e o rumo (o `Ruinas3`): 20 distintas de 26, a repetição 0.
+- **O EPI de prontidão**: as caminhadas veem 15 garagens (a mesma garagem em várias caminhadas) e contam 14 com o bloco, como antes; nos
+  quartéis do mundo inteiro do medidor (os dois sais, 212 garagens), o bloco em 126 (59%; na regra de antes, 155: 73%). O item de ambiente
+  com menos de 20 cômodos na amostra não vira checagem (o `MIN_COMODOS`); os 9 dos consertos têm a prova à parte (a lista `TETOS` do
+  `AutoauditoriaDecoracaoTest`).
+- **Também mudou, e fica declarado agora**: o caminhão do aterro reconhecido pela semente e não pelo objeto, na `Integracao` e na
+  `Veiculos3` (o caminhão da rampa da 2ª parte da 4C é outro Carro com a mesma semente: o oráculo do limite dos caminhões de lixo fora da rua
+  de cidade e o da catraca dos longe da caçamba); dois pares tirados do `MESMA_COISA` depois que a 1ª medida os achou no mesmo cômodo (o
+  arquivo revirado com as caixas de arquivo, as cédulas com o cofre arrombado: "contam o mesmo saque"; a decisão é do dono). E o que a
+  checagem não vê: a complementaridade "nas bases" das caminhadas lê a `decoracao3_base`, vazia (nenhuma base a até 64 do caminho; a das
+  bases é a do censo e, no build, o `InterioresDaBaseTest`), e as 6 cenas de base e de indústria dão ~0 por construção; a
+  `cena_atendimento_parado` da 2C não tem fonte; o `LIXO_ACUMULADO` vale no ONDE para todo andar do escritório e do shopping (o gerador só
+  põe no térreo); o censo não confere a complementaridade da indústria nem conta os militares da base (o `Mobiliada.militares`); e as provas
+  de antes da decoração rodam com os consertos do Carros ligados (a decoração lê os veículos do Carros pelo `Estacionar.veiculosDoChunk`: o
+  mundo delas não é estritamente o do main onde ela evita as células de veículo; as digitais não mudaram).
+
 **As rodadas** (cada uma num mundo novo, a semente 20261003, com a visão noturna): `d3-aa-antes` (`teste_d3_aa_antes`: a vitrine da 3R, a
 banca aberta, a máquina de bilhetes e o portão de serviço da 2R, a carroça descansando, o carro na fita, o terceiro trilho e a correia, no
 main de antes dos consertos; as três buscas do carro sem rodas pela forma, `dd ir_carro TIPO+sem_rodas+frente.N`, não acharam perto),
@@ -866,13 +895,27 @@ forma não os acha mais; a máquina de bilhetes e o portão de serviço saíram:
 log de cada `/dd decoracao ir` diz os móveis do cômodo: o par de antes e depois do mesmo cômodo se confere por ele. Na de depois (21:14 a 21:27,
 todas as buscas acharam): os dois interrogatórios sem a mesa (as cadeiras soltas), um consultório e uma sala de curativo sem a maca, uma
 UTI sem a régua; os 3 centros cirúrgicos e as áreas de serviço ficaram com a peça; a correia e a caçamba sem o pedaço roxo e o do vizinho do
-atlas, o terceiro trilho com a tábua amarela à vista. As legendas: `legendas_aa.json` da pasta de build (7 pranchas, 59 fotos).
+atlas, o terceiro trilho com a tábua amarela à vista. Na volta do integrador (13 e 14/11/2026, de 23:31 a 00:02): `d3-aa-antes_d`, `_e`
+e `_f` (`teste_d3_aa_antes_d` a `_f`, com a regra de antes do Carros ligada no jogo, o valor de partida trocado só para a rodada e
+desfeito depois): a carroça descansando da vitrine da 3C na junta de -14 (a pose da reserva: no mundo da semente, nenhuma tombada, sem
+roda ou da reserva a até 24.000 da metrópole das rodadas), o hatch apreendido do pátio da delegacia e os batidos na defensa sem rodas. A
+`_d` e a `_e` acharam o hatch e o sedã pela conta do mundo do dev (o `VariedadeTest.mundo`), que não bate com o do jogo ali (o pátio
+noutra altura, o tp de y fixo caiu no ar; o sedã da conta não está no jogo, e a busca de todos os batidos achou outro, a 3.100 blocos): a `_f` refez o hatch pelo
+`dd ir` (a altura pelo chão do jogo) e os batidos pela busca nova `carro_na_defensa_sem_rodas` (os 4 mais perto, todos com a quina na
+frente). A `d3-aa-depois_b` (`teste_d3_aa_depois_b`): as mesmas câmeras (os 4 sedãs com a parede), o terceiro trilho com as câmeras da
+`d3-aa-antes` (do lado de fora do trilho da via) e o auto de linha com as da `d3-4c2_i` (o mesmo, em 4193,5; -21127,5; o antes são as fotos
+`d4c2i_*`; a vista de lado caiu dentro da parede, fora da prancha). As legendas: `legendas_aa.json` da pasta de build (10 pranchas, 91
+fotos).
 
 **A memória dos testes.** O executor dos testes do Carros precisou de 6.144 MB e do `forkEvery` de 40 (a 2ª parte da 4C). A causa: o Carros
 guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das frentes, os planos dos aviões, das quedas
 e das pistas de terra), que seguram as plantas e os volumes do mundo da classe que os encheu; o `DevilsDenCarros.esquecerOMundo` solta a
 maioria, muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas de terra ninguém soltava. A `EsquecerDepoisDaClasse`
-(dos testes do Carros, registrada sozinha pelo `junit-platform.properties`) solta tudo depois de cada classe. A memória e o `forkEvery` ficam
+(dos testes do Carros, registrada sozinha pelo `junit-platform.properties` e pelo `META-INF/services`, com a `NaRegraDeAntesDaAutoauditoria`)
+solta tudo depois de cada classe. ⛑ Os recursos de teste do Carros vão também para o classpath de teste do dev (o `dev/build.gradle` põe a
+saída de teste do Carros nele): as duas extensões correm nas classes do dev. A da regra de antes só põe na regra as classes do pacote
+`com.devilsden.carros` (a volta do integrador, 13/11/2026: antes, o medidor e as buscas do dev mediam o Carros sem os consertos), e o
+`VariedadeTest` confere as três regras antes de cada medida. A memória e o `forkEvery` ficam
 como estavam ([[09-os-carros]], "A autoauditoria final"): o histograma do build inteiro de 13/11/2026 (o `histograma_executor.sh` da pasta
 de build da autoauditoria: o `GC.class_histogram` de cada executor a cada 150 s, depois de um GC completo) mostrou que, mesmo com a
 extensão, o vivo do executor do Carros cresce ~150 MB por minuto dentro de um fork (de 0,6 a 3,9 GB em 23 min; o fork seguinte, de 0 a 2,1

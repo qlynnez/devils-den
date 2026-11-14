@@ -1,0 +1,68 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3, A VOLTA DO INTEGRADOR (13/11/2026): a 6ª rodada de ANTES (teste_d3_aa_antes_f, a semente 20261003), com a RegraDaAutoauditoria do Carros ligada no jogo (o valor de partida trocado só para esta rodada e desfeito depois). A _e mostrou que o mundo da conta dos testes do dev (o relevo de mentira) não bate com o do jogo na altura do pátio nem nas defensas: o hatch apreendido agora pelo "dd ir" (a altura pelo chão do jogo) e o batido na defensa sem rodas pela busca nova do /dd veiculos3c (carro_na_defensa_sem_rodas: os 4 mais perto da metrópole das rodadas, com a forma da frente no log). A de DEPOIS é a d3-aa-depois_b, com as mesmas câmeras.
+mundo teste_d3_aa_antes_f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ o hatch apreendido no pátio da delegacia (perto de -10378, 1038; a frente para o oeste)
+comando dd ir -10378 1038 7 0 90
+sincronizar 15000
+esperar 600
+comando dd ir -10383 1038 0 -90 30
+sincronizar 6000
+esperar 300
+foto daa_antes_f_apreendido_frente
+comando dd ir -10381 1038 0 -90 38
+sincronizar 6000
+esperar 300
+foto daa_antes_f_apreendido_frente_perto
+# ------------------------------------------------------------------------------------------ o batido na defensa sem rodas: os 4 mais perto da metrópole das rodadas
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_antes_f_defensa_0_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_f_defensa_0_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 1 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_antes_f_defensa_1_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_f_defensa_1_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 2 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_antes_f_defensa_2_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_f_defensa_2_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 3 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_antes_f_defensa_3_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_f_defensa_3_frente
+distancia 12
+sair

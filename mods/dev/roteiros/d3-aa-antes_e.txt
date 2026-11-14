@@ -1,0 +1,39 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3, A VOLTA DO INTEGRADOR (13/11/2026): a 5ª rodada de ANTES (teste_d3_aa_antes_e, a semente 20261003), com a RegraDaAutoauditoria do Carros ligada no jogo (o valor de partida trocado só para esta rodada e desfeito depois): as câmeras refeitas da d3-aa-antes_d, que não pegaram a frente do hatch apreendido (de perto demais) nem o sedã batido na defensa (o "dd ir" pela conta caiu longe dele): o hatch pela frente no nível do para-choque (o tp na frente dele, a 3 e a 5 blocos) e o sedã pela busca do /dd veiculos3c (carro_na_defensa, o mais perto do lugar). A de DEPOIS é a d3-aa-depois_b, com as mesmas câmeras.
+mundo teste_d3_aa_antes_e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ o hatch apreendido no pátio da delegacia (-10378,2; 79; 1038,0; a frente para o oeste)
+comando dd ir -10378 1038 7 0 90
+sincronizar 15000
+esperar 600
+comando tp @s -10381.19 79.5 1038.0 -90 28
+sincronizar 6000
+esperar 300
+foto daa_antes_e_apreendido_frente
+comando tp @s -10383.19 80.5 1038.0 -90 28
+sincronizar 6000
+esperar 300
+foto daa_antes_e_apreendido_frente_longe
+# ------------------------------------------------------------------------------------------ o sedã batido na defensa, sem rodas (perto de 6159, -9594): pela busca
+comando dd ir 6159 -9594 40 0 90
+sincronizar 15000
+esperar 600
+comando dd veiculos3c ir carro_na_defensa 0 cima 0 8
+sincronizar 6000
+esperar 400
+foto daa_antes_e_defensa_de_cima
+comando dd veiculos3c ir carro_na_defensa 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_e_defensa_frente
+comando dd veiculos3c ir carro_na_defensa 0 diagonal 4 1
+sincronizar 6000
+esperar 300
+foto daa_antes_e_defensa_diagonal
+distancia 12
+sair

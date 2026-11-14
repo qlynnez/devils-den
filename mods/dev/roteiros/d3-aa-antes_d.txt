@@ -1,0 +1,52 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3, A VOLTA DO INTEGRADOR (13/11/2026): a 4ª rodada de ANTES, num mundo NOVO (teste_d3_aa_antes_d), a semente 20261003, rodada com a RegraDaAutoauditoria do Carros ligada no jogo (o valor de partida da regra de antes trocado só para esta rodada e desfeito depois): a carroça descansando da vitrine da 3C na junta de -14 (a mesma pose da que fica descansando na reserva: a tombada e a sem roda não saem a até 24.000 da metrópole das rodadas, e a da reserva também não), o hatch apreendido do pátio da delegacia que o B.4 muda (a frente leve, a ~9.500 blocos) e o sedã batido na defensa sem rodas (a frente em quina, a ~10.200). A de DEPOIS é a d3-aa-depois_b, com as mesmas câmeras.
+mundo teste_d3_aa_antes_d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ a vitrine da 3C: a carroça descansando nos varais (o item 11)
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 11 lado 3 0
+sincronizar 2000
+esperar 100
+foto daa_antes_d_vitrine_carroca_lado
+comando dd veiculos3c vitrine ver 11 diagonal 4 1
+sincronizar 2000
+esperar 100
+foto daa_antes_d_vitrine_carroca_diagonal
+# ------------------------------------------------------------------------------------------ o hatch apreendido no pátio da delegacia (-10378,2; 79; 1038,0)
+comando dd ir -10378 1038 7 0 90
+sincronizar 15000
+esperar 600
+foto daa_antes_d_apreendido_de_cima
+comando dd ir -10382 1037 0 -75 17
+sincronizar 6000
+esperar 300
+foto daa_antes_d_apreendido_frente
+comando dd ir -10381 1038 0 -90 23
+sincronizar 6000
+esperar 300
+foto daa_antes_d_apreendido_frente_perto
+# ------------------------------------------------------------------------------------------ o sedã batido na defensa, sem rodas (6158,9; 30,2; -9593,7)
+comando dd ir 6159 -9594 7 0 90
+sincronizar 15000
+esperar 600
+foto daa_antes_d_defensa_de_cima
+comando dd ir 6163 -9596 1 61 18
+sincronizar 6000
+esperar 300
+foto daa_antes_d_defensa_frente
+comando dd ir 6161 -9595 0 59 24
+sincronizar 6000
+esperar 300
+foto daa_antes_d_defensa_frente_perto
+distancia 12
+sair
