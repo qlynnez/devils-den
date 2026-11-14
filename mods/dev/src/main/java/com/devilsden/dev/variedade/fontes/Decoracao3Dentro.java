@@ -43,7 +43,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <li>"arranjo:AMBIENTE": o arranjo inteiro do cômodo com bloco novo e 4 móveis ou mais (a assinatura: cada móvel com o lugar no cômodo, o
  * rumo e a variante): o mesmo arranjo duas vezes na caminhada é a repetição;</li>
  * <li>as cenas, uma por prédio que a tem (o nome do Interiores.Cena em minúsculas; a sala saqueada fica na decoracao2) e o bota-fora da
- * calçada da 3I ("bota_fora_da_calcada", o Rua3I das casas e dos sobrados): o λ por caminhada, até 0,5;</li>
+ * calçada da 3I ("bota_fora_da_calcada", o Rua3I das casas e dos sobrados): o λ por caminhada, até 0,5 com a folga da amostra (o
+ * Relatorio.comFolga: 0,774 nas 60 caminhadas; o bota-fora também na catraca do medido);</li>
  * <li>"calcada:MOBILIA": o bloco novo fora dos cômodos (a calçada da frente), sem denominador.</li>
  * </ul>
  * O lugar de cada coisa do cômodo: a primeira célula dele (com o andar no centésimo: dois cômodos nunca se confundem).

@@ -387,11 +387,15 @@ public final class Relatorio {
 		return m;
 	}
 
+	/** A catraca do bota-fora (a calçada da 3I e o lote vazio da 4D) por caminhada: o medido + 0,02 (a autoauditoria final, a volta do integrador). */
+	static final double BOTA_FORA_POR_CAMINHADA = 0.40;
+
 	/**
 	 * AS CHECAGENS DA PARTE 3 (a autoauditoria final, a lista §6 e §7.1): os tetos dos itens nos cômodos (até 60%, até 80% o que define o
-	 * cômodo; nenhum detalhe obrigatório em todos), o λ de cada cena (até 0,5 por caminhada, com a folga da amostra), a complementaridade (o
-	 * bloco novo fora da lista dele, e duas peças que dizem a mesma coisa no mesmo cômodo: 0) e as repetições (o mesmo arranjo de cômodo, o
-	 * mesmo veículo novo e a mesma cena rara com o mesmo jeito numa caminhada: 0).
+	 * cômodo; nenhum detalhe obrigatório em todos), o λ de cada cena (até 0,5 por caminhada com a folga da amostra de 3 desvios: comFolga, 0,774
+	 * nas 60 caminhadas; o bota-fora, que passou de 0,5, também na catraca do medido), a complementaridade (o bloco novo fora da lista dele, e
+	 * duas peças que dizem a mesma coisa no mesmo cômodo: 0) e as repetições (o mesmo arranjo de cômodo, o mesmo veículo novo e a mesma cena rara
+	 * com o mesmo jeito numa caminhada: 0).
 	 */
 	public static List<Checagem> parte3(Resumo r) {
 		List<Checagem> l = new ArrayList<>();
@@ -428,8 +432,12 @@ public final class Relatorio {
 		for (String[] c : CENAS_DA_PARTE_3) {
 			l.add(ate("cena", "a cena " + c[1] + " (" + c[0] + "): λ por caminhada", r.media("fonte:" + c[0] + ":" + c[1]), comFolga(0.5, n), "teto 0,5"));
 		}
-		l.add(ate("cena", "o bota-fora (a calçada da 3I e o lote vazio da 4D, a mesma cena): λ por caminhada",
-				r.media("fonte:decoracao3_dentro:bota_fora_da_calcada") + r.media("fonte:decoracao3_rua:bota_fora_grande"), comFolga(0.5, n), "teto 0,5"));
+		double botaFora = r.media("fonte:decoracao3_dentro:bota_fora_da_calcada") + r.media("fonte:decoracao3_rua:bota_fora_grande");
+		l.add(ate("cena", "o bota-fora (a calçada da 3I e o lote vazio da 4D, a mesma cena): λ por caminhada", botaFora, comFolga(0.5, n), "teto 0,5"));
+		// a volta do integrador (13/11/2026): a folga da amostra (0,774 nas 60 caminhadas) aprovaria o bota-fora de 0,70 que o B.11 consertou; a
+		// catraca no medido + 0,02, no molde das raras (quem melhora aperta o número no mesmo commit)
+		l.add(ate("catraca", "o bota-fora (a calçada da 3I e o lote vazio da 4D): por caminhada", botaFora, BOTA_FORA_POR_CAMINHADA,
+				"0,38 (o medido, 13/11/2026; 0,70 antes do B.11)"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nos prédios (pior caminhada)", r.maximo("fonte:decoracao3_dentro:fora:"), 0, "0"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nas bases (pior caminhada)", r.maximo("fonte:decoracao3_base:fora:"), 0, "0"));
 		l.add(ate("complem", "duas peças que dizem a mesma coisa no mesmo cômodo (pior caminhada)", r.maximo("fonte:decoracao3_dentro:mesma:"), 0, "0"));

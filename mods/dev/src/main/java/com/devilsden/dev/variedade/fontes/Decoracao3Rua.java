@@ -22,7 +22,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * móveis da barricada, os jornais da banca aberta, a lixeira de aro do ponto da avenida da 4A);</li>
  * <li>"rua4d:DE:MOBILIA": os miúdos da 4D (Rua4D.miudos, uma conta por cidade: a vala, o tapume, a caçamba de entulho e o bota-fora grande);</li>
  * <li>"bota_fora_grande": a cena do corte 10 da 4D, uma por lote vazio que a tem (o lugar: o meio do lote). Com o "bota_fora_da_calcada" da
- * decoracao3_dentro (a 3I), é a mesma cena (a RU 12): o λ conta junto, até 0,5 por caminhada.</li>
+ * decoracao3_dentro (a 3I), é a mesma cena (a RU 12): o λ conta junto, até 0,5 por caminhada com a folga da amostra (o Relatorio.comFolga:
+ * 0,774 nas 60 caminhadas) e na catraca do medido (o Relatorio.BOTA_FORA_POR_CAMINHADA).</li>
  * </ul>
  */
 public final class Decoracao3Rua implements Fonte {

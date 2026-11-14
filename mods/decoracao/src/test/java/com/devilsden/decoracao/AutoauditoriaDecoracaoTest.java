@@ -30,15 +30,16 @@ import com.devilsden.ruinas.cidade.Volume;
  * <li>OS TETOS (a lista §7.1: cada item em 20 a 60% dos cômodos dele, até 80% o que define o cômodo, nenhum detalhe obrigatório em todos):
  * a maca de exame em 78% dos consultórios (era 90%), a mesa cirúrgica em 78% dos centros cirúrgicos (era em todos), a régua de gases em
  * 55% das UTIs (a chance era por leito: 82%), as bancadas em 78% dos laboratórios (em todos), a mesa chumbada em 78% dos interrogatórios
- * (em todos: a sala sem ela fica com as cadeiras soltas), a maca em 55% das salas de curativo (75%), as estantes em 55% dos coretos (65%)
- * e o tanque em 78% das áreas de serviço (85%);</li>
+ * (em todos: a sala sem ela fica com as cadeiras soltas), a maca em 55% das salas de curativo (75%), as estantes em 55% dos coretos (65%),
+ * o tanque em 78% das áreas de serviço (85%) e o EPI de prontidão em ~59% das garagens dos bombeiros (o dado do cômodo em 78% sobre os dois
+ * sorteios do cabideiro e dos kits, que davam até 76%; a volta do integrador);</li>
  * <li>A COMPLEMENTARIDADE: a cadeira do chefe só no cômodo que ainda é escritório (a sala de provas da 2A, refeita antes, ganhava a cadeira de
  * diretor e às vezes virava a DIRETORIA) e o forro caído da 4D fora do cômodo do teto caído da 1D (o mesmo teto contado duas vezes).</li>
  * </ul>
  * A PROVA DO LIMITE: na regra de antes, o de antes exato (as provas das frentes de antes rodam nela); com os consertos, cômodo a cômodo, o
- * que muda é só: o cômodo de um dos 8 ambientes dos tetos; o cômodo do teto caído com o forro (só o forro sai); e, no prédio com o cômodo do
- * escritório refeito por outra frente, os cômodos da cadeira do chefe. Todo o resto, móvel a móvel, igual. E a regra do mundo
- * (o InterioresTest.conferir) no que mudou.
+ * que muda é só: o cômodo de um dos 9 ambientes dos tetos que ficou sem a peça (o que ficou com ela sai igual: o mesmo dado de antes, ou o
+ * dado do cômodo à parte); o cômodo do teto caído com o forro (só o forro sai); e, no prédio com o cômodo do escritório refeito por outra
+ * frente, os cômodos da cadeira do chefe. Todo o resto, móvel a móvel, igual. E a regra do mundo (o InterioresTest.conferir) no que mudou.
  */
 class AutoauditoriaDecoracaoTest {
 	@BeforeEach
@@ -53,18 +54,32 @@ class AutoauditoriaDecoracaoTest {
 
 	/** Os ambientes dos tetos (o cômodo deles pode mudar inteiro: o sorteio de quem perde a peça anda). */
 	static final Set<Ambiente> DOS_TETOS = EnumSet.of(Ambiente.CONSULTORIO, Ambiente.CENTRO_CIRURGICO, Ambiente.UTI, Ambiente.LABORATORIO,
-			Ambiente.INTERROGATORIO, Ambiente.SALA_DE_CURATIVO, Ambiente.CORETO, Ambiente.AREA_DE_SERVICO);
+			Ambiente.INTERROGATORIO, Ambiente.SALA_DE_CURATIVO, Ambiente.CORETO, Ambiente.AREA_DE_SERVICO, Ambiente.GARAGEM_DOS_BOMBEIROS);
 
 	/** O item de cada teto (o ambiente e a peça) e o teto da regra. */
 	static final Object[][] TETOS = {{Ambiente.CONSULTORIO, Mobilia.MACA_DE_EXAME, 0.8}, {Ambiente.CENTRO_CIRURGICO, Mobilia.MESA_CIRURGICA, 0.8},
 		{Ambiente.UTI, Mobilia.REGUA_DE_GASES, 0.6}, {Ambiente.LABORATORIO, Mobilia.BANCADA_DE_LABORATORIO, 0.8},
 		{Ambiente.INTERROGATORIO, Mobilia.MESA_DE_INTERROGATORIO, 0.8}, {Ambiente.SALA_DE_CURATIVO, Mobilia.MACA_DE_EXAME, 0.6},
-		{Ambiente.CORETO, Mobilia.ESTANTE_DE_PARTITURA, 0.6}, {Ambiente.AREA_DE_SERVICO, Mobilia.TANQUE_DE_LAVAR, 0.8}};
+		{Ambiente.CORETO, Mobilia.ESTANTE_DE_PARTITURA, 0.6}, {Ambiente.AREA_DE_SERVICO, Mobilia.TANQUE_DE_LAVAR, 0.8},
+		{Ambiente.GARAGEM_DOS_BOMBEIROS, Mobilia.EPI_DE_PRONTIDAO, 0.6}};
+
+	/** A peça do teto do ambiente (null: não é dos tetos). */
+	static Mobilia pecaDoTeto(Ambiente a) {
+		for (Object[] t : TETOS) {
+			if (t[0] == a) {
+				return (Mobilia) t[1];
+			}
+		}
+		return null;
+	}
 
 	/** Os miúdos que o pós-passe da 3I e da 4A põe na célula livre (o vestiário sem os bancos os recebe noutro lugar). */
 	static final Set<String> MIUDOS = Set.of("LATINHA", "GARRAFA_PET", "JORNAL_NO_CHAO", "JORNAL_ENROLADO", "REVISTAS", "PAPELADA", "EPIS_LARGADOS");
 
-	/** A amostra: a das digitais da 2S (os 20 tipos), mais as delegacias de 2 andares da 2A, as praças, as casas e os postos de saúde. */
+	/**
+	 * A amostra: a das digitais da 2S (os 20 tipos), mais as delegacias de 2 andares da 2A, as praças, as casas, os postos de saúde e os
+	 * quartéis dos bombeiros (as garagens do EPI de prontidão: 20 ou mais).
+	 */
 	static List<Predio> amostra() {
 		List<Predio> l = new ArrayList<>();
 		for (List<Predio> t : DigitaisDa2STest.amostra().values()) {
@@ -79,6 +94,7 @@ class AutoauditoriaDecoracaoTest {
 		l.addAll(Frente2ATest.amostra(Tipo.CASA, 600, 14));
 		l.addAll(Frente2ATest.amostra(Tipo.HOSPITAL, 60, 11));
 		l.addAll(Frente4STest.postos(200));
+		l.addAll(Frente2ATest.amostra(Tipo.BOMBEIROS, 80, 15));
 		return l;
 	}
 
@@ -134,6 +150,15 @@ class AutoauditoriaDecoracaoTest {
 		return -1;
 	}
 
+	/** Quantas peças do móvel a lista tem. */
+	static int conta(List<String> l, Mobilia m) {
+		int n = 0;
+		for (String s : l == null ? List.<String>of() : l) {
+			n += s.contains("mobilia=" + m.name() + ",") ? 1 : 0;
+		}
+		return n;
+	}
+
 	static boolean tem(List<String> l, Mobilia m) {
 		if (l == null) {
 			return false;
@@ -173,7 +198,14 @@ class AutoauditoriaDecoracaoTest {
 					doChefe = true;
 				}
 			}
+			// o sorteio do prédio andou: um cômodo de antes (na ordem das receitas de sempre) é de um ambiente dos tetos (o ambiente de base: o
+			// posto de saúde refaz depois, com o sorteio da 4S, salas que nas receitas de sempre eram consultórios) ou perdeu a peça do teto
+			Ambiente[] base = Interiores.ambientes(p, cs);
+			boolean andou = false;
 			for (int k = -1; k < cs.size(); k++) {
+				if (k > 0 && k - 1 < base.length && DOS_TETOS.contains(base[k - 1])) {
+					andou = true;
+				}
 				List<String> a = da.getOrDefault(k, List.of());
 				List<String> n = dn.getOrDefault(k, List.of());
 				Ambiente amb = k >= 0 && k < novo.ambientes().size() ? novo.ambientes().get(k) : Ambiente.NENHUM;
@@ -198,8 +230,24 @@ class AutoauditoriaDecoracaoTest {
 					continue;
 				}
 				String porque;
-				if (DOS_TETOS.contains(amb) && amb == ambAntes) {
+				if (DOS_TETOS.contains(amb) && amb == ambAntes && conta(n, pecaDoTeto(amb)) > 0 && conta(n, pecaDoTeto(amb)) >= conta(a, pecaDoTeto(amb))) {
+					// o cômodo do teto que ficou com a peça (tantas quantas antes) sai igual: o mesmo dado de antes, ou o dado do cômodo à parte, que não
+					// anda o sorteio dele. Menos quando o sorteio do PRÉDIO andou: as receitas de sempre tiram de um sorteio só, cômodo a cômodo na
+					// ordem (o Interiores.mobiliarComodos), e o cômodo de antes que perdeu a peça anda o dos de depois (os consultórios do posto de
+					// saúde, que a 4S não refaz)
+					if (!andou) {
+						List<String> saiu = new ArrayList<>(a);
+						saiu.removeAll(n);
+						List<String> entrou = new ArrayList<>(n);
+						entrou.removeAll(a);
+						fora.add(p.tipo() + " " + p.semente() + " cômodo " + k + " (" + amb + "): ficou com a peça do teto e mudou; saiu " + saiu.subList(0,
+								Math.min(4, saiu.size())) + "; entrou " + entrou.subList(0, Math.min(4, entrou.size())));
+						continue;
+					}
+					porque = "teto, o sorteio do prédio andou:" + amb;
+				} else if (DOS_TETOS.contains(amb) && amb == ambAntes) {
 					porque = "teto:" + amb;
+					andou = true;
 				} else if (k >= 0 && k == novo.comodoDaCena() && novo.cena() == Interiores.Cena.TETO_CAIDO && tem(a, Mobilia.FORRO_CAIDO)
 						&& !tem(n, Mobilia.FORRO_CAIDO) && amb == ambAntes) {
 					// só o forro sai: o resto do cômodo, igual
@@ -256,7 +304,8 @@ class AutoauditoriaDecoracaoTest {
 		for (Object[] t : TETOS) {
 			int[] c = comItem.getOrDefault((Ambiente) t[0], new int[3]);
 			// a área de serviço é rara (a casa de 2 quartos com o quarto pequeno a até 3 da cozinha, em AREA_DE_SERVICO delas): 5 em 3.000 prédios
-			assertTrue(c[0] >= (t[0] == Ambiente.AREA_DE_SERVICO ? 3 : 10), t[0] + ": poucos cômodos na amostra (" + c[0] + ")");
+			assertTrue(c[0] >= (t[0] == Ambiente.AREA_DE_SERVICO ? 3 : t[0] == Ambiente.GARAGEM_DOS_BOMBEIROS ? 20 : 10), t[0] + ": poucos cômodos na amostra ("
+					+ c[0] + ")");
 			double f = (double) c[2] / c[0];
 			double teto = (double) t[2];
 			assertTrue(f <= teto + 2 * Math.sqrt(teto * (1 - teto) / c[0]), t[1] + "@" + t[0] + ": " + f + " acima do teto " + teto);
@@ -303,15 +352,22 @@ class AutoauditoriaDecoracaoTest {
 				}
 				if (am == Ambiente.VESTIARIO) {
 					// os bancos saem; o resto da receita fica (os armários, o box, a lixeira, os EPIs); só os miúdos do pós-passe da 3I e da 4A, que
-					// procuram a célula livre, podem mudar de lugar (a célula do banco ficou livre)
+					// procuram a célula livre, podem mudar de lugar (a célula do banco ficou livre): nada de peça nova que não seja um deles
 					List<String> daReceita = new ArrayList<>(a.getOrDefault(k, List.of()));
 					daReceita.removeIf(s -> s.contains("mobilia=BANCO_DE_VESTIARIO,") || MIUDOS.stream().anyMatch(m -> s.contains("mobilia=" + m + ",")));
 					assertTrue(h.getOrDefault(k, List.of()).containsAll(daReceita), o.nome() + " " + o.semente() + ": no vestiário, só os bancos saem");
+					List<String> novas = new ArrayList<>(h.getOrDefault(k, List.of()));
+					novas.removeAll(a.getOrDefault(k, List.of()));
+					assertTrue(novas.stream().allMatch(s -> MIUDOS.stream().anyMatch(m -> s.contains("mobilia=" + m + ","))), o.nome() + " " + o.semente()
+							+ ": no vestiário, uma peça nova que não é miúdo: " + novas);
 					assertTrue(!tem(h.get(k), Mobilia.BANCO_DE_VESTIARIO) || java.util.Objects.equals(
 							a.get(k).stream().filter(s -> s.contains("mobilia=BANCO_DE_VESTIARIO,")).toList(),
 							h.get(k).stream().filter(s -> s.contains("mobilia=BANCO_DE_VESTIARIO,")).toList()), o.nome() + ": os bancos que ficam são os de antes");
 				} else if (am != Ambiente.LABORATORIO) {
 					fora.add(o.nome() + " " + o.semente() + " cômodo " + k + " (" + am + ")");
+				} else if (tem(h.get(k), Mobilia.BANCADA_DE_LABORATORIO)) {
+					// o laboratório que ficou com as bancadas sai igual (o dado do cômodo à parte não anda o sorteio dele)
+					fora.add(o.nome() + " " + o.semente() + " cômodo " + k + " (o laboratório com as bancadas mudou)");
 				}
 			}
 			if (!java.util.Objects.equals(a.get(-1), h.get(-1))) {
@@ -323,12 +379,15 @@ class AutoauditoriaDecoracaoTest {
 				+ "%d sem as bancadas agora%n", n[0], n[5], n[1], n[2], n[1] == 0 ? 0 : 100.0 * n[2] / n[1], n[3], n[4]);
 		assertTrue(fora.isEmpty(), "mudou fora do vestiário e do laboratório: " + fora.subList(0, Math.min(10, fora.size())));
 		assertTrue(n[1] >= 20 && n[2] > 0 && n[2] < n[1], "a amostra dos vestiários: " + n[1] + ", sem os bancos " + n[2]);
+		assertTrue(n[3] > 0 && n[4] < n[3], "a amostra dos laboratórios: " + n[3] + ", sem as bancadas " + n[4]);
 	}
 
 	/**
-	 * O BOTA-FORA GRANDE DA 4D (o item B.11: com o da calçada da 3I, a mesma cena, 0,70 por caminhada na amostra cheia; o teto é 0,5): o lote
-	 * vai de 0,01 a 0,004 pelo mesmo dado. O LIMITE: no mundo de teste da rua (o LixoNasRuasTest), cada peça de hoje é uma de antes, e o lote
-	 * que ficou com o bota-fora tem as mesmas peças.
+	 * O BOTA-FORA GRANDE DA 4D (o item B.11: com o da calçada da 3I, a mesma cena, 0,70 por caminhada na amostra cheia; o teto das cenas é 0,5
+	 * por caminhada, que o medidor confere com a folga da amostra, 0,774 nas 60 caminhadas, e com a catraca do medido): o lote vai de 0,01 a
+	 * 0,004 pelo mesmo dado. O LIMITE: no mundo de teste da rua (o LixoNasRuasTest), cada peça de hoje é uma de antes, e o lote que ficou com
+	 * o bota-fora tem as mesmas peças. O MÍNIMO NA TAXA DO JOGO (a volta do integrador: o do Frente4DTest roda na regra de antes, a 0,01): ao
+	 * menos um lote com o bota-fora, de 6 a 15 coisas cada.
 	 */
 	@Test
 	void oBotaForaGrandeSoSaiDosLotes() {
@@ -347,6 +406,7 @@ class AutoauditoriaDecoracaoTest {
 		int antes = 0;
 		int hoje = 0;
 		int lotes = 0;
+		int comBotaFora = 0;
 		for (com.devilsden.ruinas.povoado.Povoados.Povoado c : cidades) {
 			if (lotes > 1500) {
 				break;
@@ -361,9 +421,23 @@ class AutoauditoriaDecoracaoTest {
 			assertTrue(a.containsAll(h), "o bota-fora de hoje com uma peça que não era de antes");
 			antes += a.size();
 			hoje += h.size();
+			Map<String, Integer> porLote = new HashMap<>();
+			for (Rua4D.Miudo m : h) {
+				for (com.devilsden.ruinas.cidade.PostosDeSaude.LoteVazio l : Rua4D.lotesVazios(r, c)) {
+					if (m.x() > l.x0() && m.x() < l.x1() && m.z() > l.z0() && m.z() < l.z1() && m.mobilia() != Mobilia.PNEU_SOLTO) {
+						porLote.merge(l.x0() + "," + l.z0(), 1, Integer::sum);
+					}
+				}
+			}
+			for (int coisas : porLote.values()) {
+				comBotaFora++;
+				assertTrue(coisas >= 6 && coisas <= 15, "o bota-fora de hoje com " + coisas + " coisas");
+			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] o bota-fora grande em %d lotes vazios: %d peças antes, %d hoje (cada uma de antes)%n", lotes, antes, hoje);
+		System.out.printf(Locale.ROOT, "[medida] o bota-fora grande em %d lotes vazios: %d peças antes, %d hoje (cada uma de antes), em %d lotes hoje%n", lotes,
+				antes, hoje, comBotaFora);
 		assertTrue(antes > 0 && hoje < antes, "a amostra sem o bota-fora de antes, ou nada saiu: " + antes + " e " + hoje);
+		assertTrue(hoje > 0 && comBotaFora > 0, "nenhum bota-fora grande na taxa do jogo: " + hoje + " peças, " + comBotaFora + " lotes");
 	}
 
 	/** A cadeira de diretor nunca fora do escritório e da diretoria, e o forro caído nunca no cômodo do teto caído (com os consertos). */
@@ -391,5 +465,6 @@ class AutoauditoriaDecoracaoTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a complementaridade dos consertos: %d cadeiras de diretor, todas no escritório ou na diretoria; %d cômodos do "
 				+ "teto caído, nenhum com o forro%n", cadeiras, tetosCaidos);
+		assertTrue(cadeiras > 0 && tetosCaidos > 0, "a amostra sem a cadeira de diretor ou sem o teto caído: " + cadeiras + " e " + tetosCaidos);
 	}
 }

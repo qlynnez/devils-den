@@ -8,7 +8,8 @@ import java.util.function.Supplier;
  * também no cômodo que outra frente refez (o cartório e a sala de provas da 4S), o forro caído da 4D junto do teto caído da 1D, a maca de
  * exame em 90% dos consultórios, a mesa cirúrgica em todo centro cirúrgico, a régua de gases leito a leito em toda UTI, as bancadas em todo
  * laboratório, a mesa chumbada em todo interrogatório, a maca em 75% das salas de curativo, as estantes em 65% dos coretos, o tanque em
- * 85% das áreas de serviço, os bancos em todo vestiário da indústria e o bota-fora grande em 1% dos lotes vazios. No jogo, nunca.
+ * 85% das áreas de serviço, os bancos em todo vestiário da indústria, o bota-fora grande em 1% dos lotes vazios e o EPI de prontidão pelos
+ * dois sorteios da garagem dos bombeiros (o cabideiro e os kits: até 76% das garagens com baia; a volta do integrador). No jogo, nunca.
  */
 public final class RegraDaAutoauditoria {
 	private static final ThreadLocal<Boolean> ANTES = ThreadLocal.withInitial(() -> false);

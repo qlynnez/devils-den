@@ -88,6 +88,19 @@ class VariedadeTest {
 		return Caminhadas.caminhadas(r.povoados(), inicios, quantas, Caminhadas.CAMINHO, sal);
 	}
 
+	/**
+	 * A TRAVA (a volta do integrador da autoauditoria final, 13/11/2026): o medidor mede o mundo do jogo, com os consertos da autoauditoria
+	 * ligados. Os recursos de teste do Carros entram neste classpath (o dev/build.gradle), com a extensão que põe as provas de antes do Carros
+	 * na regra de antes dele e na das Ruínas; ela vale só para as classes do pacote do Carros. Se um dia valer aqui, o medidor mediria um
+	 * Carros que não existe no jogo: esta trava reprova.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void osConsertosLigados() {
+		assertTrue(com.devilsden.carros.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes do Carros (os consertos B.2, B.3, B.4 e B.6 desligados)");
+		assertTrue(com.devilsden.ruinas.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes das Ruínas (o B.5 desligado)");
+		assertTrue(com.devilsden.decoracao.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes da decoração");
+	}
+
 	@Test
 	void aRepeticaoEm10Km() {
 		long t0 = System.nanoTime();
@@ -136,7 +149,9 @@ class VariedadeTest {
 			checagens.add(Relatorio.arranjoDoPosto(resumo, 1.2));
 			// a complementaridade de limite 0 não depende da amostra: também no build (sem a catraca do caminhão e a fração dos pares)
 			checagens.addAll(Relatorio.complementaridade(resumo).subList(0, 3));
-			// e a da parte 3 (a autoauditoria final, 13/11/2026): o bloco novo fora do ambiente, nos prédios e nas bases, e a mesma coisa duas vezes
+			// e a da parte 3 (a autoauditoria final, 13/11/2026): o bloco novo fora do ambiente nos prédios e a mesma coisa duas vezes (a das bases
+			// lê a decoracao3_base, que sai vazia nas caminhadas: nenhuma base fica a até 64 do caminho; a das bases é a do censo, na amostra
+			// cheia, e o InterioresDaBaseTest no build)
 			for (Checagem c : Relatorio.parte3(resumo)) {
 				if (c.tipo().equals("complem")) {
 					checagens.add(c);

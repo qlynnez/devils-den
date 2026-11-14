@@ -71,7 +71,8 @@ public final class Rua4D {
 	/**
 	 * O bota-fora grande por lote vazio (a cena rara: o λ medido no Frente4DTest, com o da calçada da 3I). A autoauditoria final (13/11/2026,
 	 * o item B.11): com o da calçada da 3I, a mesma cena, 0,70 por caminhada na amostra cheia do medidor (0,42 do lote e 0,28 da calçada; o
-	 * teto da cena é 0,5): o lote vai de 0,01 a 0,004, o mesmo dado (o lote que fica com o bota-fora não muda).
+	 * teto da cena é 0,5, que o medidor confere com a folga da amostra, 0,774 nas 60 caminhadas: o 0,70 passava nela, e a catraca do medido
+	 * veio na volta do integrador): o lote vai de 0,01 a 0,004, o mesmo dado (o lote que fica com o bota-fora não muda).
 	 */
 	static final double BOTA_FORA_NO_LOTE = 0.004;
 	static final double BOTA_FORA_NO_LOTE_DE_ANTES = 0.01;

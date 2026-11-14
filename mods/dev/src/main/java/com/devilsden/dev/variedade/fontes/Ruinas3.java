@@ -145,18 +145,14 @@ public final class Ruinas3 implements Fonte {
 			l.add(coisa("fita_de_pregos", cel[0] + 0.5, cel[1] + 0.5, "fita_de_pregos_" + f.jeito(), f.rumo()));
 		}
 		for (Rua4R.ObraParada o : c4.obras()) {
-			// a assinatura da obra parada: o tipo, o tamanho e o rumo, e as peças dela (a manilha, o monte, os cones, o tapume) no lugar delas (a 1ª
-			// medida cheia achou um par igual só pelo tipo e o tamanho: o arranjo inteiro é o que o jogador vê)
-			List<String> pecas = new ArrayList<>();
-			for (Rua4R.Peca p : c4.pecas()) {
-				if (p.x() >= o.x0() - 1 && p.x() <= o.x1() + 1 && p.z() >= o.z0() - 1 && p.z() <= o.z1() + 1) {
-					pecas.add(p.coisa() + "@" + (p.x() - o.x0()) + "," + (p.z() - o.z0()) + "," + p.estado() + "," + p.rumo());
-				}
-			}
-			java.util.Collections.sort(pecas);
-			String jeito = o.tipo().name().toLowerCase(Locale.ROOT) + "_" + (o.x1() - o.x0() + 1) + "x" + (o.z1() - o.z0() + 1);
+			// a assinatura da obra parada: o jeito que o gerador sorteia (o tipo, o tamanho, o fundo e o lado da vala) e o rumo, grosso como o da
+			// barricada e o da interdição. ⛑ A volta do integrador (13/11/2026): depois do par igual pelo tipo e pelo tamanho da 1ª medida cheia,
+			// a assinatura tinha passado a levar as peças no lugar delas, e a checagem quase não furava mais (26 de 26 distintas); o par está no
+			// doc 05
+			String jeito = o.tipo().name().toLowerCase(Locale.ROOT) + "_" + (o.x1() - o.x0() + 1) + "x" + (o.z1() - o.z0() + 1) + "_fundo" + o.fundo()
+					+ "_lado" + o.lado();
 			l.add(new Coisa("obra_parada", (o.x0() + o.x1()) / 2.0 + 0.5, (o.z0() + o.z1()) / 2.0 + 0.5, jeito,
-					Povoados.mistura((jeito + pecas).hashCode() * 31L + o.rumo())));
+					Povoados.mistura(jeito.hashCode() * 31L + o.rumo())));
 		}
 		if (c.tipo() == Povoados.Tipo.VILA) {
 			for (Rua4R.Sinal sn : Rua4R.sinaisDaEstacao(r, c)) {
