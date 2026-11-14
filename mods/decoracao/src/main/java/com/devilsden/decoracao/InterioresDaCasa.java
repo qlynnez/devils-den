@@ -43,6 +43,8 @@ public final class InterioresDaCasa {
 	static final double BERCO = 0.3;
 	/** A chance do colchão largado no chão (raro, na faixa de todos: 20 a 60% dos cômodos dele). */
 	static final double COLCHAO = 0.24;
+	/** O tanque de lavar na área de serviço (o que define o cômodo: até 80%; a autoauditoria final, 13/11/2026: era 0,85). */
+	static final double TANQUE_NA_AREA = 0.78;
 
 	private InterioresDaCasa() {
 	}
@@ -55,7 +57,9 @@ public final class InterioresDaCasa {
 		if (amb != Ambiente.AREA_DE_SERVICO) {
 			return;
 		}
-		int[] tanque = a.r.nextDouble() < 0.85 ? a.corrida(Mobilia.TANQUE_DE_LAVAR, 1) : null;
+		// a autoauditoria final (13/11/2026): o tanque (o que define a área de serviço) em TANQUE_NA_AREA (era 0,85: o teto de 80% do que
+		// define); o mesmo dado
+		int[] tanque = a.r.nextDouble() < (RegraDaAutoauditoria.ativa() ? TANQUE_NA_AREA : 0.85) ? a.corrida(Mobilia.TANQUE_DE_LAVAR, 1) : null;
 		if (a.r.nextDouble() < 0.65 && (tanque == null || !a.aoLado(tanque, Mobilia.MAQUINA_DE_LAVAR))) {
 			a.corrida(Mobilia.MAQUINA_DE_LAVAR, 1);
 		}

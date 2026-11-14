@@ -480,9 +480,32 @@ parado no túnel): em 15% das metrópoles com metrô, a fileira sorteada a 40 ou
 arrancados, onde o plano tem o trilho. Medido (o Frente4RTest, 9 metrôs): o terceiro trilho em ~19.700 colunas (inteiro 9.083, sem a tábua
 3.908, a tábua no lastro 2.032, arrancado 3.465, torto 1.174); o auto de linha em 2. Os números pintados ficaram de fora (o relatório).
 
+**O nível do terceiro trilho (a autoauditoria final da decoração parte 3, 13/11/2026, o item B.5).** O desenho do terceiro trilho era um só
+(os isoladores de 0 a 3 px, o trilho de 3 a 5, a tábua de 6 a 7) e batia com o lastro da via no nível 2; o lastro da via fica de 2 a 17 px no
+bloco do TRILHO, pelo greide (o `GeometriaDoTrilho.nivelDaAltura`), e está no nível 16 em 1.012 das 1.651 peças da amostra (os mundos 11 e 22,
+6 metrôs por mundo, os chunks do meio das linhas): o terceiro trilho ficava afundado na beira, de 12 a 14 px abaixo do trilho da via (o pedido
+da autoauditoria dizia "2 px acima em 49 peças"; a medida achou 11 peças 2 px acima e quase todo o resto abaixo). Agora o bloco tem o NÍVEL
+(`BlocosDa4R.NIVEL_16`, de 0 a 15 px: o lastro da via no meio do bloco, o da altura mais a meia rampa, menos 2; o `Metro4R.nivel`), o desenho
+sobe esse tanto e o lastro (a textura do LASTRO) enche a coluna até o pé dos isoladores (o `lab/r4_transporte.py`: 80 modelos, 320 estados). O
+lugar, a forma e o rumo de cada peça não mudam. Medido depois (o `AutoauditoriaCarrosTest` do Carros e o `ViaEFita4C2Test`): o trilho no topo
+do da via, a tábua 2 px acima, o arrancado 2 px abaixo, em 1.560 das 1.651; 82 a 1 px e 9 a 2 px (o terceiro trilho é reto, e a via sobe até
+2 px dentro do bloco). O `AutoDeLinhaDoMetro.caixasDoTerceiro` (o Carros) lê o nível.
+
+**O lugar do terceiro trilho na coluna (a volta do integrador, 13/11/2026).** O trilho de fora da via (o da bitola larga, que o bloco do
+TRILHO desenha na coluna da beira) corre de 11 a 13 px do eixo dela, e o desenho de antes punha o terceiro trilho no mesmo lugar (de 11 a 14
+px no desenho, o lado da via; o torto e a tábua caída, girados, iam até 16,5, já dentro da via: a peça mais perto a 7,5 px do eixo). Com o
+nível do B.5, ele subia para cima do trilho de fora (a tábua por cima dele, nas fotos) e as rodas do auto de linha batiam nele (8 dos 19
+autos de linha perdiam a marca). O desenho novo (o `lab/r4_transporte.py`, `terceiro`: 80 modelos refeitos) põe as peças do lado de fora do
+trilho de fora, de 0 a 11 px no desenho: os isoladores de 6,5 a 9,5, o trilho de 7 a 9 (o torto girado em volta de 7, encostado em 11), a
+tábua de 5 a 10 com os suportes nos isoladores, a tábua caída de 1,5 a 3,5. No mundo, a peça mais perto do eixo da via fica a 13,0 px (o
+`AutoauditoriaCarrosTest`). O nível (o B.5) e o lugar novo ficam atrás da `RegraDaAutoauditoria` das RUÍNAS (o nível 0 na regra de antes) e
+da do Carros (as caixas de antes do `AutoDeLinhaDoMetro.pecasDoTerceiro`); os modelos são um só (o desenho de antes não volta pela regra:
+ela é só da conta).
+
 O Carros lê o contrato (a 2ª parte da 4C, 13/11/2026; [[09-os-carros]], "A decoração parte 3, a frente 4C, a 2ª parte"): o
 `AUTO_DE_LINHA_DO_METRO` (o `AutoDeLinhaDoMetro`) parado na marca, com as rodas de trem no topo dos trilhos, longe do terceiro trilho e dos
-vagões, e os cones (os da via no modelo, os da passarela em bloco); medido nas 19 marcas dos 90 metrôs dos mundos 11 e 22. E o PATINETE no
+vagões, e os cones (os da via no modelo, os da passarela em bloco); medido nas 19 marcas dos 90 metrôs dos mundos 11 e 22 (16 na marca, 3
+andando 6 fileiras; com o terceiro trilho novo da autoauditoria final, os 19 na marca e 19 cones: antes, 22). E o PATINETE no
 patamar de CIMA dos acessos (o `Pecas4C2`; o de baixo saiu: no jogo, a 3I põe o lixo acumulado no pé da escada).
 
 ## Medido

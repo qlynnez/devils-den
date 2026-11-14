@@ -143,7 +143,14 @@ public final class Acrescimos3C {
 			if (c == null) {
 				continue;
 			}
-			c = c.comAmassado(Amassado.com(c.amassado(), Amassado.Zona.FRENTE, 2 + q.nextInt(2)));
+			int batido = Amassado.com(c.amassado(), Amassado.Zona.FRENTE, 2 + q.nextInt(2));
+			// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.4, a volta do integrador): a frente batida passa por fora do
+			// Amassado.coerente; no sem rodas, a quina baixava o para-choque para dentro do chão. Agora pelo Amassado.frenteSemChao (sem sorteio);
+			// na regra de antes da autoauditoria, como era
+			if (RegraDaAutoauditoria.ativa()) {
+				batido = Amassado.frenteSemChao(c, batido);
+			}
+			c = c.comAmassado(batido);
 			outros.add(c);
 			l.add(c);
 		}

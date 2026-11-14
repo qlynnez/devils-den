@@ -21,6 +21,7 @@ import com.devilsden.carros.Vagas;
 import com.devilsden.dev.variedade.Assinaturas;
 import com.devilsden.dev.variedade.Caminhadas;
 import com.devilsden.dev.variedade.Caminhadas.Caminho;
+import com.devilsden.dev.variedade.CensoDaParte3;
 import com.devilsden.dev.variedade.Fontes;
 import com.devilsden.dev.variedade.Medicao;
 import com.devilsden.dev.variedade.Relatorio;
@@ -87,12 +88,26 @@ class VariedadeTest {
 		return Caminhadas.caminhadas(r.povoados(), inicios, quantas, Caminhadas.CAMINHO, sal);
 	}
 
+	/**
+	 * A TRAVA (a volta do integrador da autoauditoria final, 13/11/2026): o medidor mede o mundo do jogo, com os consertos da autoauditoria
+	 * ligados. Os recursos de teste do Carros entram neste classpath (o dev/build.gradle), com a extensão que põe as provas de antes do Carros
+	 * na regra de antes dele e na das Ruínas; ela vale só para as classes do pacote do Carros. Se um dia valer aqui, o medidor mediria um
+	 * Carros que não existe no jogo: esta trava reprova.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void osConsertosLigados() {
+		assertTrue(com.devilsden.carros.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes do Carros (os consertos B.2, B.3, B.4 e B.6 desligados)");
+		assertTrue(com.devilsden.ruinas.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes das Ruínas (o B.5 desligado)");
+		assertTrue(com.devilsden.decoracao.RegraDaAutoauditoria.ativa(), "o medidor na regra de antes da decoração");
+	}
+
 	@Test
 	void aRepeticaoEm10Km() {
 		long t0 = System.nanoTime();
 		Medicao.Resumo resumo = new Medicao.Resumo();
 		Map<String, List<Integer>> circulos = new TreeMap<>();
 		int nCirculos = 0;
+		CensoDaParte3 censoDaParte3 = new CensoDaParte3();
 		StringBuilder custo = new StringBuilder();
 		for (long sal : SAIS) {
 			Rodovias r = mundo(sal);
@@ -108,6 +123,10 @@ class VariedadeTest {
 				Medicao.contar(circulos, nCirculos, Medicao.pontos(r, ind, 0, 0, LADO, LADO), centros, RAIO_DO_CIRCULO);
 				nCirculos += centros.size();
 				custo.append(String.format(Locale.ROOT, " %.1f s no censo;", (System.nanoTime() - t2) / 1e9));
+				// a autoauditoria final da decoração parte 3 (13/11/2026): os lugares raros por dentro, no mundo inteiro (a caminhada não os vê de perto)
+				long t3 = System.nanoTime();
+				censoDaParte3.mundo(r, ind, 0, 0, LADO, LADO);
+				custo.append(String.format(Locale.ROOT, " %.1f s no censo da parte 3;", (System.nanoTime() - t3) / 1e9));
 			}
 		}
 		List<Checagem> checagens = new ArrayList<>(Relatorio.duros(resumo, true));
@@ -121,13 +140,26 @@ class VariedadeTest {
 			// a autoauditoria (a 2A, 17/10/2026): o orçamento de saturação e a complementaridade, pelas fontes
 			checagens.addAll(Relatorio.saturacao(resumo));
 			checagens.addAll(Relatorio.complementaridade(resumo));
+			// a autoauditoria final da decoração parte 3 (13/11/2026): os tetos, as cenas, a complementaridade e as repetições das fontes novas
+			checagens.addAll(Relatorio.parte3(resumo));
+			checagens.addAll(Relatorio.censoDaParte3(censoDaParte3));
+			System.out.print(Relatorio.textoDoCenso(censoDaParte3));
 		} else {
 			checagens.add(Relatorio.faixasDaEstrada(resumo, false).get(0));
 			checagens.add(Relatorio.arranjoDoPosto(resumo, 1.2));
 			// a complementaridade de limite 0 não depende da amostra: também no build (sem a catraca do caminhão e a fração dos pares)
 			checagens.addAll(Relatorio.complementaridade(resumo).subList(0, 3));
+			// e a da parte 3 (a autoauditoria final, 13/11/2026): o bloco novo fora do ambiente nos prédios e a mesma coisa duas vezes (a das bases
+			// lê a decoracao3_base, que sai vazia nas caminhadas: nenhuma base fica a até 64 do caminho; a das bases é a do censo, na amostra
+			// cheia, e o InterioresDaBaseTest no build)
+			for (Checagem c : Relatorio.parte3(resumo)) {
+				if (c.tipo().equals("complem")) {
+					checagens.add(c);
+				}
+			}
 		}
 		System.out.print(Relatorio.texto(resumo));
+		System.out.print(Relatorio.textoDaParte3(resumo));
 		System.out.print(Relatorio.texto(checagens));
 		System.out.printf(Locale.ROOT, "[variedade] a amostra %s: %d caminhadas, %d checagens;%s %.1f s no todo%n", CHEIA ? "cheia" : "pequena", resumo.n(),
 				checagens.size(), custo, (System.nanoTime() - t0) / 1e9);

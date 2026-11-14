@@ -1,0 +1,196 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a rodada de DEPOIS dos consertos da parte B, num mundo NOVO (teste_d3_aa_depois), a semente 20261003, com as câmeras das rodadas de antes (a d3-aa-antes e a d3-aa-antes_b): a UV dentro do quadro (a caçamba, a defensa e a cruz da vitrine da 3R, de longe e de perto; a banca aberta da 2R (a máquina de bilhetes e o portão de serviço saíram: as câmeras da antes caíram no escuro e dentro da parede); a correia da mina), a carroça descansando com a pega no chão, o terceiro trilho no nível da via, o carro em cima da fita de pregos (a fita inteira debaixo dele) e os três carros sem rodas da antes_b no mesmo lugar (a forma da frente trocada: a leve vira a nada, a quina vira a parede). E os cômodos dos tetos que a d3-aa-antes_c achou (o interrogatório 0 e 1, o centro cirúrgico 0 a 2, a UTI 0 e 1, o consultório 0 a 2, a sala de curativo 0 a 2 e a área de serviço 0 e 1: o laboratório e o coreto não acharam nenhum a até 8.000 blocos), com os consertos dos tetos.
+mundo teste_d3_aa_depois 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ a vitrine da 3R (a caçamba, a defensa, a cruz)
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r vitrine
+sincronizar 3000
+esperar 200
+comando dd rua3r vitrine ver 3
+sincronizar 2000
+esperar 100
+foto daa_depois_vitrine_cacamba
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_depois_b_vitrine_cacamba_perto
+comando tp @s ^-2 ^ ^1
+sincronizar 2000
+esperar 60
+foto daa_depois_b_vitrine_cacamba_perto_2
+comando dd rua3r vitrine ver 5
+sincronizar 2000
+esperar 100
+foto daa_depois_vitrine_defensa
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_depois_b_vitrine_defensa_perto
+comando dd rua3r vitrine ver 6
+sincronizar 2000
+esperar 100
+foto daa_depois_vitrine_cruz
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_depois_b_vitrine_cruz_perto
+# ------------------------------------------------------------------------------------------ a 2R: a banca aberta
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 400
+comando dd rua2r ir banca_aberta 0 frente 4 1
+sincronizar 6000
+esperar 500
+foto daa_depois_banca_aberta_frente
+comando dd rua2r ir banca_aberta 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_banca_aberta_diagonal
+comando dd rua2r ir banca_aberta 0 lado 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_b_banca_aberta_lado
+comando dd rua2r ir banca_aberta 0 outro_lado 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_b_banca_aberta_outro_lado
+comando dd rua2r ir banca_aberta 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_b_banca_aberta_frente_baixa
+# ------------------------------------------------------------------------------------------ a 3C: a carroça descansando
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carroca_descansando 0 lado 3 0
+sincronizar 6000
+esperar 500
+foto daa_depois_carroca_descansando_lado
+comando dd veiculos3c ir carroca_descansando 0 frente 2 0
+sincronizar 6000
+esperar 300
+foto daa_depois_carroca_descansando_frente
+# ------------------------------------------------------------------------------------------ os carros sem rodas da antes_b, pelo lugar (a câmera na frente deles, olhando para eles)
+comando dd ir -4406 640 1 40 12
+sincronizar 6000
+esperar 500
+foto daa_depois_b_sem_rodas_frente_leve
+comando dd ir -1191 -3522 1 -7 12
+sincronizar 6000
+esperar 500
+foto daa_depois_b_sem_rodas_quina_e
+comando dd ir -998 -2991 1 159 12
+sincronizar 6000
+esperar 500
+foto daa_depois_b_sem_rodas_leve_b
+# ------------------------------------------------------------------------------------------ a 4C2: o carro em cima da fita de pregos
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos4c ir carro_na_fita 0 lado 4 0
+sincronizar 6000
+esperar 500
+foto daa_depois_carro_na_fita_lado
+comando dd veiculos4c ir carro_na_fita 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_carro_na_fita_frente
+# ------------------------------------------------------------------------------------------ a 4R: o terceiro trilho no túnel
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_depois_terceiro_trilho_lado
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_terceiro_trilho_diagonal
+comando dd decoracao4r ir terceiro_trilho 0 outro_lado 2 1
+sincronizar 6000
+esperar 300
+foto daa_depois_terceiro_trilho_outro_lado
+# ------------------------------------------------------------------------------------------ a 1M: a correia da mina (a mais longe, por último)
+comando dd mineradora ir correia 0 diagonal 5 2
+sincronizar 15000
+esperar 500
+foto daa_depois_correia_diagonal
+comando dd mineradora ir correia 0 frente 4 1
+sincronizar 15000
+esperar 300
+foto daa_depois_correia_lado
+# ------------------------------------------------------------------------------------------ os cômodos dos tetos (a autoauditoria: a mesma conta, o cômodo N mais perto)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 6000
+esperar 400
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd decoracao ir interrogatorio 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_0
+comando dd decoracao ir interrogatorio 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_interrogatorio_1
+comando dd decoracao ir centro_cirurgico 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_0
+comando dd decoracao ir centro_cirurgico 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_1
+comando dd decoracao ir centro_cirurgico 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_centro_cirurgico_2
+comando dd decoracao ir uti 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_uti_0
+comando dd decoracao ir uti 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_uti_1
+comando dd decoracao ir consultorio 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_0
+comando dd decoracao ir consultorio 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_1
+comando dd decoracao ir consultorio 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_consultorio_2
+comando dd decoracao ir sala_de_curativo 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_0
+comando dd decoracao ir sala_de_curativo 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_1
+comando dd decoracao ir sala_de_curativo 2
+sincronizar 6000
+esperar 150
+foto daa_depois_c_sala_de_curativo_2
+comando dd decoracao ir area_de_servico 0
+sincronizar 6000
+esperar 150
+foto daa_depois_c_area_de_servico_0
+comando dd decoracao ir area_de_servico 1
+sincronizar 6000
+esperar 150
+foto daa_depois_c_area_de_servico_1
+distancia 12
+sair

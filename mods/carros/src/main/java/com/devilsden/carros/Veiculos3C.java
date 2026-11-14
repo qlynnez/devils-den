@@ -172,7 +172,7 @@ public final class Veiculos3C {
 			"fora_de_estrada_basculado", "fora_de_estrada_sem_pneu", "carroca", "carroca_descansando", "carroca_nivelada", "carroca_tombada",
 			"carroca_sem_roda", "bicicleta_presa", "bicicleta_depenada", "bicicleta_encostada", "bicicleta_no_bicicletario", "bicicleta_de_entrega",
 			"bicicleta_empenada", "taxi", "taxi_no_ponto", "mototaxi", "carro_forte_no_banco", "carro_forte_arrombado", "vagao", "carro_da_barricada",
-			"picape_da_interdicao", "carro_na_defensa");
+			"picape_da_interdicao", "carro_na_defensa", "carroca_na_reserva", "carro_na_defensa_sem_rodas");
 
 	/** Um alvo da câmera: o meio, o chão, o rumo (o do jogo) e o que é. */
 	public record Alvo(double x, double y, double z, float rumo, String texto) {
@@ -209,6 +209,18 @@ public final class Veiculos3C {
 					if (coisa.equals("fora_de_estrada_basculado") && e.getValue().base9().basculada() > 0
 							|| coisa.equals("fora_de_estrada_sem_pneu") && e.getValue().base9().falta(0)) {
 						l.add(alvo(c, coisa));
+					}
+				}
+			}
+		} else if (coisa.equals("carroca_na_reserva")) {
+			// a autoauditoria final (a volta do integrador, 13/11/2026): a carroça que ficou descansando na reserva (a tombada e a sem roda que não
+			// cabem no lugar da de pé), pela mesma conta da calçada
+			int a = TipoDeCarro.ALCANCE_DA_RUA + 2;
+			for (com.devilsden.ruinas.povoado.Povoados.Trecho t : r.trechosPerto(x0 - a, z0 - a, x1 + a, z1 + a)) {
+				for (Calcada3C.Item it : Calcada3C.naReserva(r, t)) {
+					Carro c = it.carro();
+					if (c.x() >= x0 - a && c.x() <= x1 + 1 + a && c.z() >= z0 - a && c.z() <= z1 + 1 + a) {
+						l.add(alvo(c, "descansando na reserva"));
 					}
 				}
 			}
@@ -264,13 +276,19 @@ public final class Veiculos3C {
 			for (CarrosFortes.Cena c : CarrosFortes.perto(r, x0, z0, x1, z1)) {
 				l.add(alvo(c.carroForte(), c.viatura() != null ? "com a viatura" : "sozinho"));
 			}
-		} else if (coisa.equals("carro_da_barricada") || coisa.equals("picape_da_interdicao") || coisa.equals("carro_na_defensa")) {
+		} else if (coisa.equals("carro_da_barricada") || coisa.equals("picape_da_interdicao") || coisa.equals("carro_na_defensa")
+				|| coisa.equals("carro_na_defensa_sem_rodas")) {
 			for (Carro c : Acrescimos3C.perto(r, x0, z0, x1, z1)) {
 				boolean picape = c.tipo() == TipoDeCarro.PICAPE_DUPLA && c.cor() == 0xB0302A;
 				boolean barricada = !c.deRodas();
 				String q = picape ? "picape_da_interdicao" : barricada ? "carro_da_barricada" : "carro_na_defensa";
 				if (coisa.equals(q)) {
 					l.add(alvo(c, q));
+				}
+				// a autoauditoria final (a volta do integrador, 13/11/2026): o batido na defensa sem rodas, com a forma da frente (o B.4: a quina vira
+				// a parede no sem rodas; as fotos de antes e de depois)
+				if (coisa.equals("carro_na_defensa_sem_rodas") && q.equals("carro_na_defensa") && c.rodas() == 2) {
+					l.add(alvo(c, "na defensa, sem rodas, a frente " + Amassado.forma(c.amassado(), Amassado.Zona.FRENTE)));
 				}
 			}
 		} else if (coisa.equals("vagao")) {

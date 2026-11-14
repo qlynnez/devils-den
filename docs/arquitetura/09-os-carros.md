@@ -1777,7 +1777,8 @@ e o teto do raro:
 - o patinete encostado: 29 (27 no poste, 2 na lixeira) dos 111 que têm a coisa ao lado, de 2.512 patinetes, inclinados de 6 a 9 graus; a
   mala rachada em 99 das 749 rígidas (13%; 63 das 163 cenas com rígida) e o estojo de violão em 39 das 445 bolsas (9%; 33 das 135 cenas);
 - a fita de pregos: 146 cenas nas 309 fitas (47%: 59 com a fita debaixo do carro, 23 com ela já atrás, 64 carros novos), 0,25 por 10 km de
-  rua; o auto de linha nas 19 marcas da 4R dos 90 metrôs (as rodas no topo do trilho, até 4,9 graus de rampa); o helicóptero em 16 dos 65
+  rua; o auto de linha nas 19 marcas da 4R dos 90 metrôs (as rodas no topo do trilho, até 4,9 graus de rampa; 3 andando 6 fileiras: com o
+  terceiro trilho novo da autoauditoria final, os 19 na marca); o helicóptero em 16 dos 65
   helipontos (25%: o rotor inteiro 12, amarrado 2, torto 2); o carro na garagem em 46 das 154 fechadas, meio abertas ou sem porta (30%) e o
   amassado em 23 das 37 desabadas (62%); a bicicleta em 47 das 191 (25%); as carcaças em 71% dos 119 lixões (85 com 1 a 3; 15 pilhas) e a
   carroça sem roda em 29% (na conta: no jogo o chão do lixão recusa parte);
@@ -2044,6 +2045,82 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   42 veículos ficariam na via: 35 ficaram (de rodas no asfalto, com a célula do meio acima do trilho embutido) e 7
   saíram (virados, enterrados, de barranco ou baixos demais). Nenhum batido num poste que não nasce; as reservas da
   cancela entram nas da rodovia (mais de 400).
+
+
+### A autoauditoria final da decoração parte 3 (13/11/2026): os consertos do Carros
+
+Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e a prova no `AutoauditoriaCarrosTest`:
+- **O carro-forte arrombado só no pedaço de pé (B.2).** O `CarrosFortes.daRodovia` passa as cenas do plano (`doPlano`) pelo pedaço de pé da
+  rodovia (`dePe`: a `Rodovias.faixaConstruida` pelo chunk do meio do carro-forte, a mesma conta do `Frota.perto`, do `Resgates.perto` e do
+  `Busca4C2`). Antes, a cena nascia no pedaço da rodovia que entra na metrópole e não é construído (no lote, na calçada da beira) em 5 das
+  37 cenas dos mundos 33, 88, 121 e 132 (13,5%; a medida da 2ª parte da 4C). A prova, nos mundos 33 e 88: 19 cenas no plano, saem as 3 de
+  fora, e as 16 de pé são os mesmos objetos. A conta independente (a volta do integrador: o esperado usava o mesmo `dePe`): nenhum
+  carro-forte que fica cai no lote de um prédio (2 das 3 que saem caíam); e o resto da cena, que o corte não olha, fica no pedaço de pé (a
+  viatura de 0 das 2 e a porta arrancada de 0 das 16 fora dele: medido, sem trava).
+- **A carroça descansando com a pega no chão (B.3).** A junta da caixa vai a `Calcada3C.JUNTA_DESCANSANDO` (-18,14°: a conta do .bbmodel no
+  espaço do jogo acha -18,148, com as duas rodas no chão); antes, de -13 a -16°, a pega ficava de 0,9 a 2,2 px no ar. O dado de antes segue
+  tirado (a cor, a madeira e a carga do molde não andam). Nas 221 descansando de 400 moldes, a pega a até 0,004 px do chão. ⛑ A volta do
+  integrador (13/11/2026): a tombada e a sem roda que não cabem no lugar da de pé ficam DESCANSANDO NA RESERVA, e ali a junta era -14 fixa
+  (a pega 1,8 px no ar); agora o `Calcada3C.descansandoNaReserva` (a mesma junta; na regra de antes, a de -14), e a vitrine da 3C (o
+  `VitrineDa3C`) também. O `Calcada3C.naReserva` acha as da reserva pela mesma conta (as provas e a busca `/dd veiculos3c ir
+  carroca_na_reserva`). A prova pelo mundo (as ruas das metrópoles e das 60 primeiras vilas dos mundos 11 e 22): 811 descansando, 99 delas
+  da reserva (12%), todas na junta, a pega a até 0,004 px do chão; na regra de antes, as 99 em -14 (a pega 1,79 px no ar). No mundo da
+  semente 20261003, nenhuma tombada, sem roda ou da reserva a até 24.000 da metrópole das rodadas (a busca): a foto é a da vitrine, a mesma
+  pose (de pé, as duas rodas, a junta).
+- **O sem rodas sem o para-choque no chão (B.4).** O `Amassado.frenteSemChao`, no sem rodas de rodas para baixo dos tipos de
+  `PARA_CHOQUE_QUE_BAIXA` (o hatch, o sedã, a picape, a van, a picape dupla, a viatura e a ambulância), troca a leve (e a "b") pela nada e as
+  quinas pela parede, na frente e na traseira: a leve baixava o para-choque 2 px e as quinas 1,5 px abaixo do fundo do sem rodas, onde o
+  carro assenta (o desenho na conta do `LixaoDaVila4C2Test.maisBaixoDesenhado`; o pedido falava do hatch, do sedã e da picape, e da
+  frente: a medida achou os 7 tipos e as duas pontas). Depois, nenhum desenho abaixo do fundo; a prova do limite: 56 combinações trocadas
+  (o tipo, a ponta e a forma), 50.728 iguais (os outros tipos, as rodas, os aros, o virado, as outras formas e zonas). ⛑ A volta do
+  integrador (13/11/2026): o `frenteSemChao` só rodava dentro do `Amassado.coerente`, e dois caminhos passavam por fora: o carro APREENDIDO
+  do pátio da delegacia (o hatch, o sedã e a viatura velha, sempre sem rodas: o amassado do sorteio direto) e o carro BATIDO NA DEFENSA (a
+  frente em parede ou em quina, posta depois do coerente). Agora os dois passam por ele (o `NoPatioDaDelegacia.semRodasNoChao` e o
+  `Acrescimos3C.sortearRodovia`, sem sorteio: o resto do pátio e da rodovia não anda; o camburão do pátio, de rodas, não). A prova pelo
+  mundo, pelo `Estacionar.veiculosDoChunk`: nos mundos 11 e 22, os chunks dos pátios das cidades da amostra e uma grade de 128 em 128 das
+  metrópoles (14.007 chunks: 83 sem rodas dos pátios e 976 dos outros lugares), nenhum desenho abaixo do fundo (na regra de antes, 2
+  apreendidos e 104 dos outros); o batido na defensa só sai no mundo de relevo (o chão de mentira dos testes não tem defensa): na semente
+  20261003, a até 16.000 da metrópole das rodadas, 58 batidos, 7 sem rodas, todos na lista do chunk deles e nenhum abaixo do fundo (na
+  regra de antes, 4 dos 7; o `Veiculos3CNasBuscasTest` do dev). A busca `/dd veiculos3c ir carro_na_defensa_sem_rodas` acha os do jogo,
+  com a forma da frente no texto: o mundo da conta do dev (o `VariedadeTest.mundo`) não bate com o do jogo aqui (o sedã batido que a conta
+  põe perto de 6159, -9594 não está no jogo, e o pátio do hatch apreendido fica noutra altura; as fotos de 13/11/2026).
+- **A célula do meio em cima da fita de pregos (B.6).** No `construir`, quando a célula do meio do carro está na `FITA_DE_PREGOS` da 4R, o
+  bloco do meio sobe para a célula de cima da coluna do meio (`Estacionar.acimaDaFita`; o carro baixo, sem célula de cima, a do ar com a
+  altura 1, o jeito da peça baixa da 2C), e a fita fica inteira debaixo dele; antes, o bloco do meio apagava a célula da fita (os 18 carros
+  da fila com o meio numa célula dela, o `ViaEFita4C2Test`; o defeito era de antes da 4C: o laço central põe o bloco do meio sempre).
+  ⛑ A volta do integrador (13/11/2026): a decisão do laço saiu para a conta pura `Estacionar.celulasDoCarro` (cada célula do carro no chunk:
+  o bloco do meio ou uma parte; o `construir` usa ela), e o carro baixo com a célula de cima ocupada volta ao de antes (o bloco do meio na
+  célula da fita): nenhum carro fica sem o bloco do meio (o desenho). A prova, nos 18 (11 altos e 7 baixos): com a célula de cima livre, a
+  fita fica e o bloco do meio é um só, em cima; com ela ocupada, os 7 baixos no de antes e os altos em cima (a célula é deles); na regra de
+  antes, na célula da fita. O `ViaEFita4C2Test` afirma os 18.
+- **O texto do `/dd veiculos2c ir mala_rigida` (B.7)** diz a mala como o mundo a põe, depois da troca da 2ª parte da 4C (`MalasDa4C2.trocar`:
+  a rachada, a estourada, o estojo de violão). A prova (a volta do integrador): em cada mala nova dos destroços dos aeroportos dos mundos 11 e
+  22, o texto da busca diz a coisa que o `Estacionar.miudos` põe no mesmo lugar, e "a troca" só quando a 2ª parte da 4C trocou.
+- **O terceiro trilho (B.5)** sobe o nível do bloco nas caixas do `AutoDeLinhaDoMetro.caixasDoTerceiro` ([[11-o-metro]]). ⛑ A volta do
+  integrador (13/11/2026): o desenho de antes punha o terceiro trilho no lugar do trilho de fora da via (de 11 a 13 px do eixo), e com o
+  nível ele subia para cima do trilho e segurava as rodas do auto de linha (14 das 19 marcas, 92 recusas, os cones da passarela de 22 a 8).
+  O desenho novo vai do lado de fora do trilho (o `AutoDeLinhaDoMetro.pecasDoTerceiroNaBeira`, as mesmas caixas do modelo: a peça mais
+  perto a 13,0 px do eixo; antes, a 7,5), e o auto de linha fica nas 19 marcas, TODAS no deslize 0 (no main, 3 andavam 6 fileiras por causa
+  do terceiro trilho de antes): 19 cones na passarela (eram 22: os 3 que voltaram à marca têm menos lugar firme em volta) e 38 na via (os
+  mesmos). O B.5 fica atrás da `RegraDaAutoauditoria` das Ruínas (o nível 0) e da do Carros (as caixas de antes); na regra das duas, a lista
+  do main sai igual, auto por auto (o `AutoauditoriaCarrosTest`, a `AUTOS_DO_MAIN`).
+- **A memória dos testes (B.8).** O Carros guarda contas de mundo em mapas estáticos pela semente (a frota da cidade, o bairro, as cenas das
+  frentes, os planos dos aviões, das quedas e das pistas de terra), que seguram as plantas e os volumes do mundo da classe de teste que os
+  encheu; o `DevilsDenCarros.esquecerOMundo` solta a maioria, e muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas
+  de terra (`Avioes`, `Quedas`, `NasPistasDeTerra`) ninguém soltava. A `EsquecerDepoisDaClasse` (uma extensão do JUnit registrada sozinha:
+  o `junit-platform.properties` e o `META-INF/services` dos testes) solta tudo depois de cada classe. A memória do executor (6.144 MB) e o
+  `forkEvery` de 40 ficam como estavam: o histograma do build inteiro mostrou que o que cresce é o mundo das Ruínas preso por outros
+  guardados ([[05-ferramentas-de-teste]], "A memória dos testes").
+- **A regra de antes (`RegraDaAutoauditoria` do Carros).** O B.2, o B.3, o B.4 e o B.6 ficam atrás dela, no molde das regras das frentes,
+  e o B.5 atrás dela e da `RegraDaAutoauditoria` das Ruínas: as provas de antes do Carros (as digitais dos militares, as frotas sem a queda,
+  as rodovias de antes, as variações, o auto de linha e a fita) rodam nas duas, pela `NaRegraDeAntesDaAutoauditoria` (uma extensão do JUnit
+  registrada sozinha, do `BeforeAll` ao `AfterAll` de cada classe); o `AutoauditoriaCarrosTest`, a prova dos consertos, roda com eles (e
+  começa e termina com as contas guardadas esquecidas). O 1º build inteiro, sem a regra, reprovou 10 casos dessas quatro classes: o sem
+  rodas da fila civil dos bloqueios e das frotas mudou de forma (o B.4). ⛑ A volta do integrador (13/11/2026): os recursos de teste do Carros
+  (o `junit-platform.properties` e o `META-INF/services`) vão também para o classpath de teste do dev (o `dev/build.gradle` põe a saída de
+  teste do Carros nele), e a extensão punha o medidor e as buscas do dev na regra de antes do Carros (o B.4 cego no limite duro dos
+  veículos de ficha idêntica). Agora ela só vale nas classes do pacote `com.devilsden.carros`, e o `VariedadeTest` confere, antes de cada
+  medida, que as três regras (o Carros, as Ruínas e a decoração) estão com os consertos.
 
 ## Onde quebra, e como se percebe
 

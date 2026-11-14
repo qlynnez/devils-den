@@ -44,7 +44,8 @@ public final class Integracao implements Fonte {
 					if (doAterro == null) {
 						doAterro = NoAterroSanitario.perto(r, cx << 4, cz << 4, (cx << 4) + 15, (cz << 4) + 15);
 					}
-					if (doAterro.contains(c)) {
+					// pela semente (a autoauditoria final, 13/11/2026): o caminhão da rampa da 4C2 é outro Carro com a mesma semente do NoAterroSanitario
+					if (doAterro.stream().anyMatch(a -> a.semente() == c.semente())) {
 						l.add(new Coisa("caminhao_no_aterro", c.x(), c.z(), "caminhao_no_aterro", c.semente()));
 						continue;
 					}

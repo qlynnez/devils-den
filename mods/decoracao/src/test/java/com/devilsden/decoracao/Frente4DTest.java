@@ -41,6 +41,20 @@ import com.devilsden.ruinas.cidade.Volume;
  * </ul>
  */
 class Frente4DTest {
+	/**
+	 * As provas desta classe rodam na regra de antes da autoauditoria final da decoração parte 3 (13/11/2026: os tetos do hospital, do
+	 * interrogatório, da sala de curativo, do coreto e da área de serviço e a cadeira do chefe; a prova dela é o AutoauditoriaDecoracaoTest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(false);
+	}
+
 	/** As digitais do main 4064f4c2 (a régua da regra de antes da 4D; medidas no WIP 1 da 4D, 13/11/2026). */
 	static final Map<String, Long> DO_MAIN = Map.ofEntries(Map.entry("ARMAZEM", 0x6FF277AD9C27DF21L), Map.entry("BANCO", 0x3091633070428AE9L),
 			Map.entry("BASES", 0x544CE2555D5215CAL), Map.entry("BOMBEIROS", 0xEB976B88F92A87B9L), Map.entry("CASA", 0x88793DB0BCE2AB8DL),

@@ -43,6 +43,20 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class Frente4STest {
 	/**
+	 * As provas desta classe rodam na regra de antes da autoauditoria final da decoração parte 3 (13/11/2026: os tetos do hospital, do
+	 * interrogatório, da sala de curativo, do coreto e da área de serviço e a cadeira do chefe; a prova dela é o AutoauditoriaDecoracaoTest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * As provas desta classe são as da 4S, na regra de antes da 4D (13/11/2026: a 4D mexe no comércio, no escritório, no banco, na casa, na
 	 * praça, na escola, na igreja, na estação e nos refeitórios; a prova dela é o Frente4DTest).
 	 */

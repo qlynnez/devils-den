@@ -397,19 +397,16 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Carro c : carros) {
-			for (Pegada.Celula cel : Pegada.celulas(c)) {
-				if (cel.x() < x0 || cel.x() > x0 + 15 || cel.z() < z0 || cel.z() > z0 + 15) {
-					continue;
-				}
-				boolean mestre = cel.x() == c.mestreX() && cel.y() == c.mestreY() && cel.z() == c.mestreZ();
+			// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.6; a volta do integrador): o que entra em cada célula sai da conta
+			// pura do celulasDoCarro (o bloco do meio, as partes, a fita debaixo do carro), pelo que o mundo tem em cada célula
+			WorldGenLevel mundo = level;
+			for (Map.Entry<Pegada.Celula, Boolean> e : celulasDoCarro(c, x0, z0,
+					k -> livre(mundo.getBlockState(new BlockPos(k.x(), k.y(), k.z()))),
+					k -> doTrilho(mundo.getBlockState(new BlockPos(k.x(), k.y(), k.z()))),
+					k -> mundo.getBlockState(new BlockPos(k.x(), k.y(), k.z())).is(com.devilsden.ruinas.BlocosDa4R.FITA_DE_PREGOS)).entrySet()) {
+				Pegada.Celula cel = e.getKey();
+				boolean mestre = e.getValue();
 				pos.set(cel.x(), cel.y(), cel.z());
-				if (!mestre && !livre(level.getBlockState(pos))) {
-					continue;
-				}
-				// a célula do meio entra sempre, menos em cima da via (M4A1a): o NoTrilho já tira esse carro da Frota; isto é a trava
-				if (mestre && doTrilho(level.getBlockState(pos))) {
-					continue;
-				}
 				BlockState estado = (mestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
 				level.setBlock(pos, estado, 2);
 				if (mestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
@@ -639,6 +636,65 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			return new Pegada.Celula(c.mestreX(), c.mestreY(), c.mestreZ(), 1);
 		}
 		return null;
+	}
+
+	/**
+	 * O QUE ENTRA EM CADA CÉLULA DO CARRO c no chunk (x0, z0): a célula e se ela leva o bloco do meio (o CARRO, com o desenho) ou uma parte
+	 * (a PARTE), na ordem em que o construir põe; a célula que não está no mapa fica como está. A conta do laço do construir, pura (a
+	 * autoauditoria final, B.6, a volta do integrador): 'livre', 'trilho' e 'fita' dizem o que o mundo tem em cada célula. A regra de antes:
+	 * as partes só no livre; o bloco do meio sempre, menos em cima da via. O B.6: com a célula do meio em cima da FITA DE PREGOS, o bloco do
+	 * meio sobe para a primeira célula de cima da coluna do meio (acimaDaFita) e a fita fica; no carro baixo (a célula de cima é a do ar, que
+	 * não é dele), só se ela estiver livre: senão, o de antes (o bloco do meio na célula da fita). Nenhum carro fica sem o bloco do meio.
+	 */
+	static Map<Pegada.Celula, Boolean> celulasDoCarro(Carro c, int x0, int z0, java.util.function.Predicate<Pegada.Celula> livre,
+			java.util.function.Predicate<Pegada.Celula> trilho, java.util.function.Predicate<Pegada.Celula> fita) {
+		Map<Pegada.Celula, Boolean> saida = new java.util.LinkedHashMap<>();
+		List<Pegada.Celula> celulas = Pegada.celulas(c);
+		Pegada.Celula doMeio = new Pegada.Celula(c.mestreX(), c.mestreY(), c.mestreZ(), 0);
+		Pegada.Celula acima = null;
+		if (RegraDaAutoauditoria.ativa() && c.mestreX() >= x0 && c.mestreX() <= x0 + 15 && c.mestreZ() >= z0 && c.mestreZ() <= z0 + 15 && fita.test(doMeio)) {
+			acima = acimaDaFita(c);
+			// o carro baixo com a célula de cima ocupada: o de antes (nunca sem o bloco do meio)
+			if (!celulas.contains(acima) && !livre.test(acima)) {
+				acima = null;
+			}
+		}
+		for (Pegada.Celula cel : celulas) {
+			if (cel.x() < x0 || cel.x() > x0 + 15 || cel.z() < z0 || cel.z() > z0 + 15) {
+				continue;
+			}
+			boolean mestre = acima != null ? cel.equals(acima) : cel.x() == c.mestreX() && cel.y() == c.mestreY() && cel.z() == c.mestreZ();
+			if (!mestre && !livre.test(cel)) {
+				continue;
+			}
+			// a célula do meio entra sempre, menos em cima da via (M4A1a): o NoTrilho já tira esse carro da Frota; isto é a trava
+			if (mestre && trilho.test(cel)) {
+				continue;
+			}
+			saida.put(cel, mestre);
+		}
+		// a B.6: a célula de cima da fita que não é do carro (o carro baixo, a do ar livre) entra depois, como a peça baixa da 2C
+		if (acima != null && !celulas.contains(acima)) {
+			saida.put(acima, true);
+		}
+		return saida;
+	}
+
+	/**
+	 * A célula do bloco do meio do carro cuja célula do meio está em cima da FITA DE PREGOS (a autoauditoria final, B.6): a primeira célula da
+	 * coluna do meio acima dela (Pegada.celulas); no carro sem célula de cima (o baixo), a do ar de cima, com a altura 1 (nunca null: quem decide
+	 * se ela entra é o celulasDoCarro, que volta ao de antes quando ela não está livre).
+	 */
+	static Pegada.Celula acimaDaFita(Carro c) {
+		Pegada.Celula melhor = null;
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (cel.x() == c.mestreX() && cel.z() == c.mestreZ() && cel.y() > c.mestreY() && (melhor == null || cel.y() < melhor.y())) {
+				melhor = cel;
+			}
+		}
+		// o carro baixo (o hatch no aro: a célula de cima tem menos da metade dele) não tem célula acima na coluna do meio: a do ar de cima, com a
+		// altura 1 (o jeito da peça baixa da 2C, o celulaDoMeio)
+		return melhor != null ? melhor : new Pegada.Celula(c.mestreX(), c.mestreY() + 1, c.mestreZ(), 1);
 	}
 
 	/** Os desvios de altura que o miúdo da 2C tenta, do y da conta para fora. */

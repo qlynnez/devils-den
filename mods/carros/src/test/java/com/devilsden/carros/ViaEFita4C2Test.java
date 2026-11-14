@@ -185,6 +185,9 @@ class ViaEFita4C2Test {
 		assertTrue(n.get("carro_na_fita/novo") <= 0.6 * (n.get("fitas") - n.getOrDefault("fitas_com_a_fila_do_lado", 0)), "o novo em mais de 60%: " + n);
 		assertTrue(n.get("fitas_com_a_cena") <= 0.6 * n.get("fitas"), "a cena em mais de 60% das fitas: " + n);
 		assertTrue(porDezKm <= 0.5, "a cena passa de 0,5 por 10 km de rua: " + porDezKm);
+		// a autoauditoria final (B.6, a volta do integrador, 13/11/2026): os carros da fila com o bloco do meio numa célula da fita, os que o
+		// conserto sobe para a célula de cima (o AutoauditoriaCarrosTest.aCelulaDoMeioAcimaDaFita conta os mesmos)
+		assertEquals(18, n.getOrDefault("fila_com_o_meio_numa_celula_da_fita_de_antes", 0), "os carros da fila com o meio na fita: " + n);
 	}
 
 	// ============================================================================================ o auto de linha no túnel
@@ -401,7 +404,8 @@ class ViaEFita4C2Test {
 								ladoMin = Math.min(ladoMin, d0);
 								ladoMax = Math.max(ladoMax, d1);
 							}
-							double topo = p[1] + (p[3] == 0 ? 7 : p[3] == 3 ? 3 : 5) / 16.0;
+							// desde a autoauditoria final (13/11/2026, o item B.5): o desenho sobe o nível da peça (p[9])
+							double topo = p[1] + (p[3] == 0 ? 7 : p[3] == 3 ? 3 : 5) / 16.0 + p[9] / 16.0;
 							long acima = Math.round((topo - trilho) * 16);
 							n.merge("topo acima do boleto " + acima + " px", 1, Integer::sum);
 						}

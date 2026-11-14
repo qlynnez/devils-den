@@ -83,7 +83,10 @@ final class VitrineDa3C {
 				Mecanismo.daBase9(new Mecanismo.Base9(0, 0, 0, 0, 0, 0, 0, 1)), "fora de estrada sem o pneu (o calço)"));
 		TipoDeCarro c = TipoDeCarro.CARROCA_DE_CATADOR;
 		l.add(new Item(carro(c, l.size(), 0, 0, Postura.Apoio.CHAO, 0x3A6C9C, 0x8A6A44, c.bit("bag") | c.bit("papelao") | c.bit("latinhas")),
-				Mecanismo.daBase9(new Mecanismo.Base9(0, -14, 0, 0, 0, 0, 0, 0)), "carroça descansando nos varais"));
+				// a autoauditoria final (B.3, a volta do integrador, 13/11/2026): a junta da descansando do mundo (era -14, a pega 1,8 px no ar: a mesma
+				// pose da carroça que fica descansando na reserva); na regra de antes do Carros, a de -14 (a rodada de antes das fotos)
+				Mecanismo.daBase9(new Mecanismo.Base9(0, com.devilsden.carros.RegraDaAutoauditoria.ativa() ? com.devilsden.carros.Calcada3C.JUNTA_DESCANSANDO : -14, 0, 0, 0,
+						0, 0, 0)), "carroça descansando nos varais"));
 		l.add(new Item(carro(c, l.size(), 90, 0, Postura.Apoio.CHAO, 0x4E7A44, 0x8A6A44, c.bit("bag") | c.bit("cadeira")), Mecanismo.REPOUSO,
 				"carroça tombada"));
 		TipoDeCarro forte = TipoDeCarro.CARRO_FORTE;

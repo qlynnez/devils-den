@@ -86,6 +86,21 @@ public final class InterioresDaEmergencia {
 	private InterioresDaEmergencia() {
 	}
 
+	/** A mesa chumbada no interrogatório (o que define a sala: até 80%; a autoauditoria final, 13/11/2026) e a chave do dado dela. */
+	static final double MESA_NO_INTERROGATORIO = 0.78;
+	static final long CHAVE_DA_MESA = 0x2A03L;
+	/**
+	 * O EPI DE PRONTIDÃO na garagem dos bombeiros (o cabideiro e a fila de kits: o mesmo bloco, um item só, "ocasional" na lista; o teto de
+	 * 60%) e a chave do dado dele (a autoauditoria final, a volta do integrador, 13/11/2026).
+	 */
+	static final double EPI_NA_GARAGEM = 0.78;
+	static final long CHAVE_DO_EPI = 0x2A04L;
+
+	/** Um dado do cômodo à parte do sorteio dele (o lugar do prédio e a chave do cômodo). */
+	static double dadoDoComodo(Interiores.Arranjo a, long chave) {
+		return Interiores.dado(Povoados.mistura(((long) a.mundoX << 32) ^ (a.mundoZ & 0xFFFFFFFFL)), SAL, chave ^ Interiores.chaveDoComodo(a.c));
+	}
+
 	/** O sorteio da 2A num cômodo (a chave diz qual: a receita, o pós-passe). */
 	static SplittableRandom sorteio(long semente, Comodo c, long chave) {
 		return new SplittableRandom(Povoados.mistura(semente ^ SAL ^ chave * 0x2545_F491_4F6C_DD1DL ^ Interiores.chaveDoComodo(c) * 0x9E3779B97F4A7C15L));
@@ -297,8 +312,9 @@ public final class InterioresDaEmergencia {
 	}
 
 	/**
-	 * A GARAGEM DOS BOMBEIROS: as baias livres (reservadas: o caminhão, a mancha e os calços); do lado da baia, nunca dentro, o CABIDEIRO de
-	 * prontidão (60%) e a fila de 2 a 4 KITS de saída rápida (40%); o vestiário na parede (os armários vermelhos, os capacetes no gancho), a
+	 * A GARAGEM DOS BOMBEIROS: as baias livres (reservadas: o caminhão, a mancha e os calços); do lado da baia, nunca dentro, o EPI de prontidão
+	 * (em EPI_NA_GARAGEM das garagens, pelo dado do cômodo: o CABIDEIRO de prontidão, 60%, e a fila de 2 a 4 KITS de saída rápida, 40%); o
+	 * vestiário na parede (os armários vermelhos, os capacetes no gancho), a
 	 * ROUPA de produtos perigosos (30%), as mangueiras enroladas, a maca (38%), a bancada, o banco, a papelada.
 	 */
 	static void garagem(Interiores.Arranjo a, int n, boolean[] baia) {
@@ -306,12 +322,17 @@ public final class InterioresDaEmergencia {
 			a.corrida(Mobilia.ARMARIO_DE_BOMBEIRO, 2);
 			return;
 		}
-		if (a.r.nextDouble() < CABIDEIRO) {
+		// a autoauditoria final (a volta do integrador, 13/11/2026): o cabideiro (60%) e a fila de kits (40%) põem o mesmo bloco, o EPI de
+		// prontidão, por dois sorteios à parte: ele saía em até 1 - 0,4 x 0,6 = 76% das garagens com baia (14 de 15 na amostra cheia), acima do
+		// teto de 60%. O dado do cômodo à parte decide se a garagem tem o bloco (EPI_NA_GARAGEM: 0,78 x 0,76 = 0,59); a que não tem pula os
+		// dois sorteios (o resto da garagem anda), a que tem segue com os de hoje
+		boolean epi = !RegraDaAutoauditoria.ativa() || dadoDoComodo(a, CHAVE_DO_EPI) < EPI_NA_GARAGEM;
+		if (epi && a.r.nextDouble() < CABIDEIRO) {
 			for (int k = a.r.nextDouble() < 0.35 ? 2 : 1; k > 0; k--) {
 				cabideiro(a, baia);
 			}
 		}
-		if (baia != null && a.r.nextDouble() < KITS) {
+		if (epi && baia != null && a.r.nextDouble() < KITS) {
 			kits(a, baia, 2 + a.r.nextInt(3));
 		}
 		a.corrida(Mobilia.ARMARIO_DE_BOMBEIRO, 3 + a.r.nextInt(4));
@@ -507,7 +528,14 @@ public final class InterioresDaEmergencia {
 			return;
 		}
 		Mobilia cadeira = a.r.nextDouble() < 0.6 ? Mobilia.CADEIRA_DE_MADEIRA : Mobilia.CADEIRA_FIXA;
-		if (mesaNoMeio(a, Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
+		// a autoauditoria final (13/11/2026): a mesa chumbada (o que define o interrogatório) em MESA_NO_INTERROGATORIO das salas, pelo dado do
+		// cômodo à parte (estava em todas: 17 de 17 na amostra cheia; o teto de 80% do que define); a sala sem ela fica com as cadeiras soltas
+		if (RegraDaAutoauditoria.ativa() && dadoDoComodo(a, CHAVE_DA_MESA) >= MESA_NO_INTERROGATORIO) {
+			a.solto(cadeira);
+			if (a.r.nextDouble() < 0.5) {
+				a.solto(cadeira);
+			}
+		} else if (mesaNoMeio(a, Mobilia.MESA_DE_INTERROGATORIO, cadeira)) {
 			for (int i : a.c.celulas) {
 				if (a.ocupa[i] != Mobilia.MESA_DE_INTERROGATORIO) {
 					continue;

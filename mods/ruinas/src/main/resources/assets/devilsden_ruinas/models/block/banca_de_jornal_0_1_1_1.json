@@ -62,16 +62,40 @@
      "texture": "#faixa"
     },
     "east": {
-     "texture": "#faixa"
+     "texture": "#faixa",
+     "uv": [
+      15.5,
+      3,
+      16.0,
+      6
+     ]
     },
     "west": {
-     "texture": "#faixa"
+     "texture": "#faixa",
+     "uv": [
+      0.0,
+      3,
+      0.5,
+      6
+     ]
     },
     "up": {
-     "texture": "#faixa"
+     "texture": "#faixa",
+     "uv": [
+      0,
+      0.0,
+      16,
+      0.5
+     ]
     },
     "down": {
-     "texture": "#faixa"
+     "texture": "#faixa",
+     "uv": [
+      0,
+      15.5,
+      16,
+      16.0
+     ]
     }
    }
   },
@@ -94,16 +118,40 @@
      "texture": "#porta"
     },
     "east": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      9.0,
+      3,
+      16.0,
+      4
+     ]
     },
     "west": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      0.0,
+      3,
+      7,
+      4
+     ]
     },
     "up": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      0,
+      0.0,
+      16,
+      7
+     ]
     },
     "down": {
-     "texture": "#porta"
+     "texture": "#porta",
+     "uv": [
+      0,
+      9.0,
+      16,
+      16.0
+     ]
     }
    },
    "rotation": {
@@ -129,22 +177,58 @@
    ],
    "faces": {
     "north": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "south": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "east": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "west": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "up": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
     },
     "down": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
     }
    }
   }

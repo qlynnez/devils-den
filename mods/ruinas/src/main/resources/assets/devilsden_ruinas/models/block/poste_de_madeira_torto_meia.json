@@ -147,16 +147,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#lascas"
+          "texture": "#lascas",
+          "uv": [
+            4.5,
+            13.5,
+            11.5,
+            16.0
+          ]
         },
         "south": {
-          "texture": "#lascas"
+          "texture": "#lascas",
+          "uv": [
+            4.5,
+            13.5,
+            11.5,
+            16.0
+          ]
         },
         "east": {
-          "texture": "#lascas"
+          "texture": "#lascas",
+          "uv": [
+            4.5,
+            13.5,
+            11.5,
+            16.0
+          ]
         },
         "west": {
-          "texture": "#lascas"
+          "texture": "#lascas",
+          "uv": [
+            4.5,
+            13.5,
+            11.5,
+            16.0
+          ]
         },
         "up": {
           "texture": "#lascas"

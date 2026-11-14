@@ -54,7 +54,7 @@ final class IrNosVeiculos3C {
 			return DA_MINA;
 		}
 		return coisa.equals("carro_forte_arrombado") || coisa.equals("carro_da_barricada") || coisa.equals("picape_da_interdicao")
-				|| coisa.equals("carroca_sem_roda") || coisa.equals("carroca_tombada") || coisa.equals("bicicleta_no_bicicletario") ? DA_RODOVIA
+				|| coisa.equals("carroca_sem_roda") || coisa.equals("carroca_tombada") || coisa.equals("carroca_na_reserva") || coisa.equals("carro_na_defensa_sem_rodas") || coisa.equals("bicicleta_no_bicicletario") ? DA_RODOVIA
 						: DA_CIDADE;
 	}
 

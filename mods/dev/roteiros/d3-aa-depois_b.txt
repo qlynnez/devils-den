@@ -1,0 +1,125 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3, A VOLTA DO INTEGRADOR (13/11/2026): a 2ª rodada de DEPOIS, num mundo NOVO (teste_d3_aa_depois_b), a semente 20261003, com os consertos novos: as câmeras da d3-aa-antes_d (a carroça descansando da vitrine da 3C na junta do mundo, a pose da que fica descansando na reserva; o pátio do hatch apreendido de cima) e da d3-aa-antes_f (o hatch apreendido pela frente, sem a leve; os 4 batidos na defensa sem rodas mais perto da metrópole das rodadas, pela busca carro_na_defensa_sem_rodas: a quina vira a parede), o auto de linha no túnel com as câmeras da d3-4c2_i (o antes são as fotos d4c2i_auto_de_linha_no_metro_*) e o terceiro trilho com as câmeras da d3-aa-antes e da d3-aa-depois (do lado de fora do trilho da via, no nível dele).
+mundo teste_d3_aa_depois_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ a vitrine da 3C: a carroça descansando nos varais (o item 11)
+comando dd ir -2120 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos3c vitrine
+sincronizar 2000
+esperar 160
+comando dd veiculos3c vitrine ver 11 lado 3 0
+sincronizar 2000
+esperar 100
+foto daa_depois_b_vitrine_carroca_lado
+comando dd veiculos3c vitrine ver 11 diagonal 4 1
+sincronizar 2000
+esperar 100
+foto daa_depois_b_vitrine_carroca_diagonal
+# ------------------------------------------------------------------------------------------ a 4R: o terceiro trilho no túnel (as câmeras das rodadas de antes)
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 500
+foto daa_depois_b_terceiro_trilho_lado
+comando dd decoracao4r ir terceiro_trilho 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto daa_depois_b_terceiro_trilho_diagonal
+comando dd decoracao4r ir terceiro_trilho 0 outro_lado 2 1
+sincronizar 6000
+esperar 300
+foto daa_depois_b_terceiro_trilho_outro_lado
+# ------------------------------------------------------------------------------------------ o hatch apreendido no pátio da delegacia (perto de -10378, 1038; a frente para o oeste)
+comando dd ir -10378 1038 7 0 90
+sincronizar 15000
+esperar 600
+foto daa_depois_b_apreendido_de_cima
+comando dd ir -10383 1038 0 -90 30
+sincronizar 6000
+esperar 300
+foto daa_depois_b_apreendido_frente
+comando dd ir -10381 1038 0 -90 38
+sincronizar 6000
+esperar 300
+foto daa_depois_b_apreendido_frente_perto
+# ------------------------------------------------------------------------------------------ o batido na defensa sem rodas: os 4 mais perto da metrópole das rodadas
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_depois_b_defensa_0_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_b_defensa_0_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 1 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_depois_b_defensa_1_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_b_defensa_1_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 2 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_depois_b_defensa_2_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_b_defensa_2_frente
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 300
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 3 cima 0 8
+sincronizar 15000
+esperar 600
+foto daa_depois_b_defensa_3_de_cima
+comando dd veiculos3c ir carro_na_defensa_sem_rodas 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_depois_b_defensa_3_frente
+# ------------------------------------------------------------------------------------------ o auto de linha no túnel (as câmeras da d3-4c2_i)
+comando dd ir 4194 -21128 90 0 90
+sincronizar 15000
+esperar 600
+comando effect give @p minecraft:night_vision 900 0 true
+comando dd veiculos4c perto auto_de_linha_no_metro 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto auto_de_linha_no_metro 0 frente 6 1
+sincronizar 3000
+esperar 150
+foto daa_depois_b_auto_de_linha_frente
+comando dd veiculos4c perto auto_de_linha_no_metro 0 tras 6 1
+sincronizar 3000
+esperar 150
+foto daa_depois_b_auto_de_linha_tras
+comando dd veiculos4c perto auto_de_linha_no_metro 0 frente 4 0
+sincronizar 3000
+esperar 150
+foto daa_depois_b_auto_de_linha_perto
+comando dd veiculos4c perto auto_de_linha_no_metro 0 lado 5 1
+sincronizar 3000
+esperar 150
+foto daa_depois_b_auto_de_linha_lado
+distancia 12
+sair

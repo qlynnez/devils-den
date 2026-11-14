@@ -105,16 +105,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "south": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "east": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            11,
+            0.0,
+            13,
+            1.0
+          ]
         },
         "west": {
-          "texture": "#rolete"
+          "texture": "#rolete",
+          "uv": [
+            3,
+            0.0,
+            5,
+            1.0
+          ]
         },
         "up": {
           "texture": "#rolete"

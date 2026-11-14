@@ -1,0 +1,138 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "r": "devilsden_ruinas:block/r4_trilho_de_energia",
+  "i": "devilsden_ruinas:block/r4_isolador",
+  "t": "devilsden_ruinas:block/r4_tabua_de_protecao",
+  "g": "devilsden_ruinas:block/r4_ferro_escuro",
+  "l": "devilsden_ruinas:block/lastro",
+  "particle": "devilsden_ruinas:block/r4_isolador"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    8.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#l"
+    },
+    "south": {
+     "texture": "#l"
+    },
+    "east": {
+     "texture": "#l"
+    },
+    "west": {
+     "texture": "#l"
+    },
+    "up": {
+     "texture": "#l"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    8.0,
+    6.5
+   ],
+   "to": [
+    3.0,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#i"
+    },
+    "south": {
+     "texture": "#i"
+    },
+    "east": {
+     "texture": "#i"
+    },
+    "west": {
+     "texture": "#i"
+    },
+    "up": {
+     "texture": "#i"
+    },
+    "down": {
+     "texture": "#i"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    8.0,
+    6.5
+   ],
+   "to": [
+    9.0,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#i"
+    },
+    "south": {
+     "texture": "#i"
+    },
+    "east": {
+     "texture": "#i"
+    },
+    "west": {
+     "texture": "#i"
+    },
+    "up": {
+     "texture": "#i"
+    },
+    "down": {
+     "texture": "#i"
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    8.0,
+    6.5
+   ],
+   "to": [
+    15.0,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#i"
+    },
+    "south": {
+     "texture": "#i"
+    },
+    "east": {
+     "texture": "#i"
+    },
+    "west": {
+     "texture": "#i"
+    },
+    "up": {
+     "texture": "#i"
+    },
+    "down": {
+     "texture": "#i"
+    }
+   }
+  }
+ ]
+}

@@ -49,6 +49,20 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  */
 class Frente4ATest {
 	/**
+	 * As provas desta classe rodam na regra de antes da autoauditoria final da decoração parte 3 (13/11/2026: os tetos do hospital, do
+	 * interrogatório, da sala de curativo, do coreto e da área de serviço e a cadeira do chefe; a prova dela é o AutoauditoriaDecoracaoTest).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaAutoauditoria() {
+		RegraDaAutoauditoria.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
 	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
 	 */

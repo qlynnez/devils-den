@@ -47,7 +47,7 @@ public final class Veiculos3 implements Fonte {
 							if (doAterro == null) {
 								doAterro = NoAterroSanitario.perto(r, cx << 4, cz << 4, (cx << 4) + 15, (cz << 4) + 15);
 							}
-							yield doAterro.contains(c) ? "caminhao_no_aterro" : null;
+							yield doAterro.stream().anyMatch(a -> a.semente() == c.semente()) ? "caminhao_no_aterro" : null; // pela semente: o da rampa da 4C2 é outro Carro com a mesma (13/11/2026)
 						}
 						default -> null;
 					};

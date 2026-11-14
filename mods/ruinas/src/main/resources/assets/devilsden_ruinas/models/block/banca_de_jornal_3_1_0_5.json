@@ -88,22 +88,58 @@
    ],
    "faces": {
     "north": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "south": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "east": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "west": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      1,
+      16.0,
+      3
+     ]
     },
     "up": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
     },
     "down": {
-     "texture": "#teto"
+     "texture": "#teto",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
     }
    }
   }

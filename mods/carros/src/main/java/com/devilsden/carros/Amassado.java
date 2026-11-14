@@ -429,6 +429,30 @@ public final class Amassado {
 	public static int frenteSemChao(Carro c, int a) {
 		int f = forma(a, Zona.FRENTE);
 		boolean solta = f != NADA && f != POSTE;
-		return c.tipo().frenteReta && solta && (!c.deRodas() || c.rodas() == 2) ? com(a, Zona.FRENTE, POSTE) : a;
+		if (c.tipo().frenteReta && solta && (!c.deRodas() || c.rodas() == 2)) {
+			return com(a, Zona.FRENTE, POSTE);
+		}
+		// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3, o item B.4): o sem rodas de rodas para baixo assenta no fundo dele (o
+		// TipoDeCarro.fundo), e nos tipos de PARA_CHOQUE_QUE_BAIXA a leve (e a "b") baixa o para-choque 2 px e as quinas 1,5 px: entravam no
+		// chão (na frente e na traseira; o .bbmodel, o AutoauditoriaCarrosTest). Ali a leve vira a nada e a quina vira a parede (o grau
+		// pesado fica); o de pneus, o de aros e o virado ficam como estavam
+		if (RegraDaAutoauditoria.ativa() && c.deRodas() && c.rodas() == 2 && PARA_CHOQUE_QUE_BAIXA.contains(c.tipo())) {
+			a = pontaSemChao(a, Zona.FRENTE);
+			a = pontaSemChao(a, Zona.TRASEIRA);
+		}
+		return a;
+	}
+
+	/** Os tipos em que a leve e as quinas baixam o para-choque abaixo do fundo do sem rodas (a medida do .bbmodel, 13/11/2026). */
+	static final java.util.Set<TipoDeCarro> PARA_CHOQUE_QUE_BAIXA = java.util.EnumSet.of(TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.PICAPE,
+			TipoDeCarro.VAN, TipoDeCarro.PICAPE_DUPLA, TipoDeCarro.POLICIA, TipoDeCarro.AMBULANCIA);
+
+	/** A ponta do sem rodas sem a forma que baixa o para-choque: a leve (e a "b") vira a nada, a quina vira a parede. */
+	private static int pontaSemChao(int a, Zona z) {
+		int f = forma(a, z);
+		if (f == LEVE || f == LEVE_B[z.ordinal()]) {
+			return com(a, z, NADA);
+		}
+		return f == QUINA_E || f == QUINA_D ? com(a, z, PAREDE) : a;
 	}
 }

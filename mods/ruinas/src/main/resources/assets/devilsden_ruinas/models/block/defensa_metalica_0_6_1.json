@@ -20,16 +20,40 @@
    ],
    "faces": {
     "north": {
-     "texture": "#lamina"
+     "texture": "#lamina",
+     "uv": [
+      0.0,
+      11.0,
+      16.0,
+      16.0
+     ]
     },
     "south": {
-     "texture": "#lamina"
+     "texture": "#lamina",
+     "uv": [
+      0.0,
+      11.0,
+      16.0,
+      16.0
+     ]
     },
     "east": {
-     "texture": "#lamina"
+     "texture": "#lamina",
+     "uv": [
+      1.0,
+      11.0,
+      3.0,
+      16.0
+     ]
     },
     "west": {
-     "texture": "#lamina"
+     "texture": "#lamina",
+     "uv": [
+      13.0,
+      11.0,
+      15.0,
+      16.0
+     ]
     },
     "up": {
      "texture": "#lamina"

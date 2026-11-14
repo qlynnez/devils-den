@@ -1644,7 +1644,9 @@ public final class Interiores {
 			Saude4S.ONDE, Emergencia4S.ONDE,
 			// a onda 4 (a frente 4D, 13/11/2026): o comércio, o escritório e o banco, a casa, a praça, a escola, a igreja e a estação da 4D; e os
 			// cortes dentro dos prédios (os miúdos de verdade, o torno)
-			Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE, Cortes4D.ONDE);
+			Comercio4D.ONDE, Escritorio4D.ONDE, Casa4D.ONDE, Praca4D.ONDE, Cortes4D.ONDE,
+			// a autoauditoria final (13/11/2026): o lixo acumulado no térreo aberto da torre e do shopping (o corte 5 da 4D, o Rua4D.noTerreo)
+			Rua4D.ONDE_NO_TERREO);
 
 	@SafeVarargs
 	private static Map<Mobilia, Set<Ambiente>> uniao(Map<Mobilia, Set<Ambiente>>... tabelas) {
@@ -1766,7 +1768,10 @@ public final class Interiores {
 		// mesa (ou na baia) mais longe da porta
 		Map<Integer, List<Integer>> andares = new java.util.TreeMap<>();
 		for (int k = 0; k < n; k++) {
-			if (base[k] == Ambiente.ESCRITORIO && comodos.get(k).tamanho() >= 6) {
+			// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3): só o cômodo que ainda é escritório (a frente que o promoveu antes, a sala de
+			// provas e o cartório da 4S, já o refez: a cadeira de diretor no salão caía nele, fora da lista dela; a 1ª medida cheia achou uma)
+			if (base[k] == Ambiente.ESCRITORIO && (salas[k].ambiente == Ambiente.ESCRITORIO || !RegraDaAutoauditoria.ativa())
+					&& comodos.get(k).tamanho() >= 6) {
 				andares.computeIfAbsent(comodos.get(k).y, y -> new ArrayList<>()).add(k);
 			}
 		}
@@ -1805,6 +1810,12 @@ public final class Interiores {
 			int celula = -1;
 			for (int k = 0; k < n; k++) {
 				if (base[k] != Ambiente.DELEGACIA && base[k] != Ambiente.AGENCIA) {
+					continue;
+				}
+				// ⛑ 13/11/2026 (a autoauditoria final da decoração parte 3): só o cômodo que ainda é o da delegacia ou do banco (a sala de
+				// provas e o cartório da 4S, refeitos antes de uma sala da delegacia, ganhavam a mesa do delegado com a cadeira de diretor, fora da
+				// lista dela: a medida cheia achou uma em 60 caminhadas)
+				if (RegraDaAutoauditoria.ativa() && salas[k].ambiente != base[k]) {
 					continue;
 				}
 				Comodo c = comodos.get(k);

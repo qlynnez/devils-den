@@ -1,0 +1,76 @@
+# A AUTOAUDITORIA FINAL DA DECORAÇÃO PARTE 3 (13/11/2026): a 2ª rodada de ANTES, num mundo NOVO (teste_d3_aa_antes_b), a semente 20261003: de PERTO o que a 1ª mostrou de longe (a caçamba, a defensa e a cruz da vitrine da 3R, pelo tp para a frente a partir do "ver"; a banca aberta pelo lado da porta) e o carro sem rodas com a frente leve ou em quina (a busca sem o tipo). Os modelos ainda são os de antes da UV (a B.1) e a carroça e o para-choque, os de antes (a B.3 e a B.4).
+mundo teste_d3_aa_antes_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando effect give @s minecraft:night_vision 999999 0 true
+# ------------------------------------------------------------------------------------------ a vitrine da 3R de perto
+comando dd ir -1200 -4660 14 0 0
+sincronizar 6000
+esperar 300
+comando dd rua3r vitrine
+sincronizar 3000
+esperar 200
+comando dd rua3r vitrine ver 3
+sincronizar 2000
+esperar 60
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_antes_b_vitrine_cacamba_perto
+comando tp @s ^-2 ^ ^1
+sincronizar 2000
+esperar 60
+foto daa_antes_b_vitrine_cacamba_perto_2
+comando dd rua3r vitrine ver 5
+sincronizar 2000
+esperar 60
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_antes_b_vitrine_defensa_perto
+comando dd rua3r vitrine ver 6
+sincronizar 2000
+esperar 60
+comando tp @s ^ ^-1 ^5
+sincronizar 2000
+esperar 80
+foto daa_antes_b_vitrine_cruz_perto
+# ------------------------------------------------------------------------------------------ a banca aberta pelos lados (a porta aberta)
+comando dd ir -2720 -4573 20 0 30
+sincronizar 6000
+esperar 400
+comando dd rua2r ir banca_aberta 0 lado 3 1
+sincronizar 6000
+esperar 500
+foto daa_antes_b_banca_aberta_lado
+comando dd rua2r ir banca_aberta 0 outro_lado 3 1
+sincronizar 6000
+esperar 300
+foto daa_antes_b_banca_aberta_outro_lado
+comando dd rua2r ir banca_aberta 0 frente 3 0
+sincronizar 6000
+esperar 300
+foto daa_antes_b_banca_aberta_frente_baixa
+# ------------------------------------------------------------------------------------------ o carro sem rodas com a frente leve ou em quina
+comando dd ir_carro sem_rodas+frente.1 0 frente 2 0
+sincronizar 6000
+esperar 500
+foto daa_antes_b_sem_rodas_frente_leve
+comando dd ir_carro sem_rodas+frente.3 0 frente 2 0
+sincronizar 6000
+esperar 400
+foto daa_antes_b_sem_rodas_quina_e
+comando dd ir_carro sem_rodas+frente.4 0 frente 2 0
+sincronizar 6000
+esperar 400
+foto daa_antes_b_sem_rodas_quina_d
+comando dd ir_carro sem_rodas+frente.6 0 frente 2 0
+sincronizar 6000
+esperar 400
+foto daa_antes_b_sem_rodas_leve_b
+distancia 12
+sair

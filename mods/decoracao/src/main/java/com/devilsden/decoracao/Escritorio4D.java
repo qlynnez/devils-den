@@ -93,7 +93,10 @@ public final class Escritorio4D {
 			}
 		}
 		double forro = q.estadoDoPredio < DESTRUIDO ? FORRO_NO_DESTRUIDO : FORRO_NO_INTEIRO;
-		if ((escritorio || am == Ambiente.SHOPPING) && n >= 6 && r.nextDouble() < forro) {
+		// ⛑ 13/11/2026 (a autoauditoria final, a complementaridade): no cômodo da cena do TETO CAÍDO da 1D, o forro caído contava o mesmo teto
+		// caído duas vezes (a 1ª medida cheia achou 2 em 60 caminhadas): ali não; o dado segue tirado (o resto do sorteio do cômodo não anda)
+		if ((escritorio || am == Ambiente.SHOPPING) && n >= 6 && r.nextDouble() < forro
+				&& (cena != Interiores.Cena.TETO_CAIDO || !RegraDaAutoauditoria.ativa())) {
 			forro(s, q);
 		}
 		double computador = s.saqueada ? COMPUTADOR_NA_SAQUEADA : am == Ambiente.ELETRONICOS ? COMPUTADOR_NOS_ELETRONICOS

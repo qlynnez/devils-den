@@ -387,6 +387,9 @@ public final class AutoDeLinhaDoMetro {
 	 * torto, a tábua caída) pelo envelope delas.
 	 */
 	static double[][] pecasDoTerceiro(int forma) {
+		if (com.devilsden.ruinas.RegraDaAutoauditoria.ativa()) {
+			return pecasDoTerceiroNaBeira(forma);
+		}
 		List<double[]> l = new ArrayList<>();
 		for (int x : new int[] {1, 7, 13}) {
 			l.add(new double[] {x, 0, 11, x + 2, 3, 14});
@@ -404,6 +407,33 @@ public final class AutoDeLinhaDoMetro {
 		} else if (forma == 2) {
 			// a tábua caída no lastro, girada 22,5 graus em volta de (8, 5,5)
 			l.add(girado(new double[] {1, 0, 3, 15, 1, 8}, 8, 5.5));
+		}
+		return l.toArray(new double[0][]);
+	}
+
+	/**
+	 * As caixas das peças do terceiro trilho no desenho NOVO (a autoauditoria final, a volta do integrador, 13/11/2026; o lab/r4_transporte.py,
+	 * terceiro): do lado de fora do trilho de fora da via, de 5 a 10 px (o trilho de fora corre de 11 a 13 px, no lado da via da coluna da
+	 * beira; o desenho de antes punha o terceiro trilho de 11 a 14, em cima dele quando o B.5 subiu o nível): os isoladores de 6,5 a 9,5, o
+	 * trilho de 7 a 9 (o torto, de 6 a 8, girado em volta de z 7), a tábua de 5 a 10 com os suportes nos isoladores de fora, a tábua caída de
+	 * 1,5 a 3,5 girada em volta de z 2,5.
+	 */
+	static double[][] pecasDoTerceiroNaBeira(int forma) {
+		List<double[]> l = new ArrayList<>();
+		for (int x : new int[] {1, 7, 13}) {
+			l.add(new double[] {x, 0, 6.5, x + 2, 3, 9.5});
+		}
+		if (forma == 4) {
+			l.add(girado(new double[] {0, 3, 6, 16, 5, 8}, 8, 7));
+		} else if (forma != 3) {
+			l.add(new double[] {0, 3, 7, 16, 5, 9});
+		}
+		if (forma == 0) {
+			l.add(new double[] {0, 6, 5, 16, 7, 10});
+			l.add(new double[] {1.5, 3, 6.5, 2.5, 6, 7});
+			l.add(new double[] {13.5, 3, 6.5, 14.5, 6, 7});
+		} else if (forma == 2) {
+			l.add(girado(new double[] {4, 0, 1.5, 12, 1, 3.5}, 8, 2.5));
 		}
 		return l.toArray(new double[0][]);
 	}
@@ -434,11 +464,16 @@ public final class AutoDeLinhaDoMetro {
 	static List<double[]> caixasDoTerceiro(int[] t) {
 		List<double[]> l = new ArrayList<>();
 		int giro = t[6] & 3;
+		// a autoauditoria final (13/11/2026, o item B.5): o desenho sobe o nível da peça (t[9], o BlocosDa4R.NIVEL_16), com o lastro embaixo
+		int nivel = t.length > 9 ? t[9] : 0;
+		if (nivel > 0) {
+			l.add(new double[] {t[0], t[1], t[2], t[0] + 1, t[1] + nivel / 16.0, t[2] + 1});
+		}
 		for (double[] k : pecasDoTerceiro(t[3])) {
 			double[] a = noBloco(k[0], k[2], giro);
 			double[] b = noBloco(k[3], k[5], giro);
-			l.add(new double[] {t[0] + Math.min(a[0], b[0]) / 16, t[1] + k[1] / 16, t[2] + Math.min(a[1], b[1]) / 16, t[0] + Math.max(a[0], b[0]) / 16,
-				t[1] + k[4] / 16, t[2] + Math.max(a[1], b[1]) / 16});
+			l.add(new double[] {t[0] + Math.min(a[0], b[0]) / 16, t[1] + (k[1] + nivel) / 16, t[2] + Math.min(a[1], b[1]) / 16, t[0] + Math.max(a[0], b[0]) / 16,
+				t[1] + (k[4] + nivel) / 16, t[2] + Math.max(a[1], b[1]) / 16});
 		}
 		return l;
 	}
