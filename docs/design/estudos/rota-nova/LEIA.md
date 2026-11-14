@@ -10,13 +10,13 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 ## O estado (14/11/2026)
 
 **O plano está feito e respondido. Nada começou no código.**
-- **As etapas:** 89 frentes em 5 etapas, cada frente com um subagente do começo ao fim:
+- **As etapas:** 94 frentes em 5 etapas, cada frente com um subagente do começo ao fim:
   - o fecho da decoração: as 3 ressalvas e os cortes;
   - a base técnica, com os veículos por dentro;
   - o M8, as megalópoles, com os prédios por dentro (as portas, as escadas, o elevador) e as passarelas;
-  - o M9, as estruturas fora das cidades;
+  - o M9, as estruturas fora das cidades, com a área rural (as fazendas);
   - o M10, as águas secas e os portos.
-- **O custo previsto, com tudo:** de ~950 a 1.660 pontos da semanal, ou de ~14,5 a 25,5 semanas a ~65 pontos por semana. É a régua
+- **O custo previsto, com tudo:** de ~1.000 a 1.775 pontos da semanal, ou de ~15,5 a 27,5 semanas a ~65 pontos por semana. É a régua
   das frentes da decoração 3; a primeira frente mede de novo, e o calendário se refaz.
 - **O dono respondeu (14/11/2026, ~11:30):**
   - a versão completa;
@@ -30,6 +30,8 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 
   No mesmo recado, ele acrescentou as portas, as escadas, o elevador, os veículos por dentro e as passarelas: é a seção 3.7 do
   [[plano]], com as perguntas P33 a P37. As outras perguntas seguem abertas, cada uma com o padrão.
+- **A área rural:** ainda em 14/11/2026, o dono a trouxe para a rota (o P31). É a seção 3.8 do [[plano]], no M9, e o estudo dela (a
+  AR0) roda na renovação, junto da F0.
 - **O começo:** "vamos começar quando tivermos mais cota". A semanal fechou o dia em 74%. Pelo teto de 75%
   ([[cota-semanal-ate-75]]), a R0 e a F0 começam na renovação, em 19/11/2026 às 17:00 de Brasília.
 

@@ -28,6 +28,7 @@ dependia dele. A seção 8 diz o que a crítica mudou e o que foi rejeitado.
 - O começo fica para a renovação da cota, em 19/11/2026 às 17:00.
 - No mesmo dia ele acrescentou as portas, as escadas, o elevador, os veículos por dentro e as passarelas: é a seção 3.7, com o
   custo e as perguntas P33 a P37.
+- Ainda em 14/11/2026, ele trouxe a área rural para a rota (o P31): é a seção 3.8.
 
 ---
 
@@ -46,6 +47,8 @@ frente é um subagente do começo ao fim, do jeito que o dono aprovou na decora�
 | **total** | **82** | | **711 a 1.084** (3,6 a 5,4 mil M eq) | **~870 a 1.520** | **~13 a 23** |
 | **os acréscimos de 14/11/2026** (3.7) | VD1, VD2, PD1 a PD4, 8.8b (7) | os veículos por dentro; as portas, as escadas e o elevador dos prédios; as passarelas | 64 a 102 | ~77 a 141 | ~1,2 a 2,2 |
 | **total com os acréscimos** | **89** | | **775 a 1.186** | **~950 a 1.660** | **~14,5 a 25,5** |
+| **a área rural** (3.8) | AR0 a AR4 (5) | o estudo; o sítio e as plantações; a sede e as construções; os veículos rurais; por dentro | 40 a 90 (provisório) | ~50 a 115 | ~0,8 a 1,8 |
+| **total com a área rural** | **94** | | **815 a 1.276** | **~1.000 a 1.775** | **~15,5 a 27,5** |
 
 - **A conta da coluna "com a folga":** os agentes × 1,10 a 1,15 (a folga para as ressalvas do dono depois das pranchas e para os achados
   da F0: na decoração 3 elas custaram de 12 a 19% das ondas) × 1,10 a 1,20 (o integrador), mais a reserva e a lista de cada etapa (R0 1 a
@@ -155,7 +158,7 @@ Um conflito entre o pedido e uma regra do dono não se resolve sozinho: a tabela
 | 34 | **Os mares e oceanos secos** | o Leito Seco (41,6% do mapa) já é o antigo fundo do mar, raso, ~13 blocos abaixo da planície [lev-terreno §1.3] | aprofundar o Leito e nomear a parte funda (o bioma novo Fundo do Oceano, dentro dos 40% do Leito, para não mexer na proporção do dono 40/20/20/15/5); o fundo de 30 a 45 blocos abaixo da costa; os rios pela estranheza do jogo, com uma máscara, e a garganta (o rio mais fundo onde o chão em volta é alto, para a hidrelétrica [lev-terreno §4.3]); as lagoas por geometria, no molde do vulcão. Água nenhuma: o nível do mar em −64, o fluido padrão de ar e nenhum aquífero (gera_terra.py:205-209) | a pesquisa propôs de 70 a 80 blocos a partir de um nível do mar em Y 63 que não existe aqui, e o fundo mais fundo corta mais cavernas e lagos de lava do jogo [lev-terreno §2.1] | ⚑ P21 |
 | 35 | **Os navios** | a seção de avião limita a peça a ~20 m de diâmetro; o Panamax tem 294 × 32 m [lev-veiculos §3.8] | os pequenos (até ~19 m) como veículos do Carros; os médios e os grandes como estruturas de blocos das Ruínas, em 3 classes; o de 400 m é lendário | o molde dos aviões não serve ao navio grande | ⚑ P23 |
 | 36 | **O contêiner em duas escalas** | o veículo tem 2,44 m de largura; a pilha de blocos, 2 × 2 (doc 10:1548); a pesquisa propõe 3 | ficam as duas escalas de hoje; a de 3 de largura só se a foto do porto mostrar o descompasso | é o menor trabalho | ⚑ P23 |
-| 37 | **A volta do plano antigo e a fase do jogador** | a fase do jogador vem "depois de todos os pedidos haverem sido concluídos"; o plano antigo "voltará depois" | depois do M10, perguntar. Se o dono não disser: a fase do jogador primeiro (é a "próxima fase" do pedido), depois o plano antigo (o M4b, o M4c, o overhaul do loot, a área rural, os M5 a M7) e as animações por último (a regra de 08/10/2026) | o pedido não diz a ordem entre os dois | ⚑ P24 |
+| 37 | **A volta do plano antigo e a fase do jogador** | a fase do jogador vem "depois de todos os pedidos haverem sido concluídos"; o plano antigo "voltará depois" | depois do M10, perguntar. Se o dono não disser: a fase do jogador primeiro (é a "próxima fase" do pedido), depois o plano antigo (o M4b, o M4c, o overhaul do loot, os M5 a M7) e as animações por último (a regra de 08/10/2026) | o pedido não diz a ordem entre os dois | ⚑ P24 |
 | 38 | **Os 6 cortes com o "seguir como está" de 10/11/2026** | a curva e o T da faixa-guia, a mangueira na rua, a geladeira guardada, a cabine tombada, o parque sem quadra, o letreiro dos carrinhos | entram todos | a palavra de 14/11 ("implementar todos") é a mais nova [lev-cortes §9] | — |
 | 39 | **As divergências da decoração 3** | — | ficam como estão: a cor da doca, a rede do caminhoneiro, a cabine BASE_COMUNITARIA, o EPI em 60%, os pares do `MESMA_COISA`, o mundo da conta do dev; e, pela leitura, o teto das cenas com a folga, as catracas do caminhão de lixo, a balança e o que só a ficha pedia. A F0 confere que nenhuma frente as refaz | é o pedido [lev-cortes §5] | — |
 | 40 | **Caderno, apostila e envelope** | não existem como peça (só o caderno da mochila aberta da 4A) [lev-ressalvas §2.2] | PROPOSTA: desenhos nas listas dos móveis de contexto (a carteira, a mesa do professor, a mesa de escritório, o balcão da recepção), sem bloco novo | o dono fala deles como se existissem | ⚑ P2 |
@@ -2048,7 +2051,7 @@ digitais de hoje [lev-terreno §3.4]. O mapa do mundo novo já nasceu sem povoad
 | **8.24 As diagonais** | as avenidas diagonais da praça até o 1º anel ou até a borda, onde o dono escolher na P8: na cidade grande (a leitura 2, logo depois da 8.20b) e/ou na megalópole (a leitura 3, depois da 8.4a); a rotatória de 8 bocas; os triângulos viram praça seca, parque ou estacionamento; nenhum prédio de frente para a diagonal [lev-ruas §2.3] | ⚑ P8 | na cidade grande, 40 a 60 M eq (6 a 12); na megalópole, 75 a 95 M eq (15 a 19), em duas partes |
 | **8.25 As outras propostas da frota** | uma frente cada, com o motivo de estarem fora do padrão: as marginais com o rio canalizado seco (dependem dos rios do M10 e do canal que a 8.4a deixa); o elevado de 300 a 600 blocos (uma ponte sobre a cidade: o apoio e o custo); a ponte estaiada (depende do M10); o bairro oriental (o portal e as lanternas nos fios); o estádio (a maior superquadra, 150 × 200: a pesq-comercio o marca essencial, a pesq-o-que-mais "bom de ter", e o dono não o nomeou); o parque urbano com o lago seco e a marquise; os outdoors (a lei real os tirou em 2007: escolha do dono); o prédio em S; o pórtico, o pedágio, a pesagem, a passarela e o retorno da rodovia [pesq-o-que-mais; pesq-vias §4] | ⚑ P15 | ~40 a 90 M eq cada (8 a 18) |
 | **10.11 O resto das águas** | os riachos finos por carver, o leito pintado, a represa cavada (por carver: pela densidade cria um ciclo), as ilhas e a tempestade de sal [lev-terreno §5.1] | 10.1 | 25 a 50 M eq (5 a 10) |
-| **A área rural** | o pedido do dono de 18/10/2026: o trator, as fazendas com a plantação morta na floresta morta (rara dentro de um bioma raro), os armazéns de grãos, as casas simples, as casas de ferramentas, os depósitos e a decoração; "fica para uma leva futura" (01-capitulo-1-ambientacao.md:706-709) e estava no "o que falta" de 25/10/2026 (:716-718). PROPOSTA: no M9, como estrutura fora das cidades, reaproveitando a base da 9.1 | ⚑ P31 | ~2 a 3 frentes, ~125 a 225 M eq (25 a 45) |
+| **A área rural** | ENTROU na rota em 14/11/2026 (o P31 respondido): a seção 3.8 | — | — |
 
 ### 3.7 Os acréscimos do dono (14/11/2026, ~11:30): as portas, as escadas, o elevador, os veículos por dentro e as passarelas
 
@@ -2288,6 +2291,62 @@ de 8.1 a 8.12 (a seção 4).
 - **P37.** As passarelas sobre as rodovias, perto dos pontos de ônibus, e sobre as avenidas de 5 faixas da megalópole, algumas caídas?
   *Padrão: sim.*
 
+### 3.8 A área rural (o pedido de 18/10/2026; entrou na rota em 14/11/2026)
+
+**O pedido.**
+- 18/10/2026 (`01-capitulo-1-ambientacao.md`, "Sem restrições inventadas, as 13 respostas e a área rural"):
+  - "criar um trator, pois implica que podemos adicionar uma área rural ao jogo, com fazendas, plantações, armazéns de grãos e casas
+    simples. A plantação estará morta, mas seria legal inserir fazendas no bioma de floresta morta, que já é rara (cerca de 15 % de
+    chance de aparecer). Assim, a ocorrência de fazendas seria ainda mais rara";
+  - "com todo o equipamento rural: coleta de grãos, casas de ferramentas, depósitos e decoração relacionada".
+- 14/11/2026 (o P31 respondido): "As fazendas, os silos e que deveria tomar parte nas florestas mortas, com as grandes plantações,
+  tratores, carroças, enfim, veículos rurais, colheitadeiras, por aí vai"; "eu também gostaria de adicionar essa questão das fazendas
+  dentro do jogo".
+
+**O que já existe e se reaproveita** (pelos docs de 14/11/2026):
+- a Floresta Morta, 14,3% do mapa (doc 06:72);
+- os silos de grãos com o elevador e a esteira, nos distritos industriais (doc 15): o molde do silo da fazenda e do armazém;
+- a carroça de catador (a 3C, doc 09:1170): o molde da carroça da fazenda;
+- a cerca e a porteira da rodovia (a 3O, doc 08);
+- a feira das vilas (doc 08).
+
+O trator do aeroporto (o de bagagem, doc 09:575) não serve de trator de fazenda.
+
+**O que falta** (PROPOSTA; a lista sai do estudo):
+- **O sítio:** as fazendas só na Floresta Morta, "ainda mais raras", pelo molde dos sítios da 9.1; a frequência se mede.
+- **A sede e a colônia:** a sede da fazenda com o terreiro, e a colônia com as casas simples.
+- **As construções:** o galpão de máquinas, a casa de ferramentas, o depósito, a tulha, o armazém de grãos, os silos metálicos e o
+  secador.
+- **O resto do terreno:** o curral vazio (nenhum animal), o bebedouro e a caixa d'água secos, a cerca de arame e a porteira.
+- **As plantações mortas:** as grandes lavouras em fileiras (a soja, o milho, a cana, o café), secas, com o pivô de irrigação parado e o
+  açude seco.
+- **Os veículos rurais:** o trator, a colheitadeira, a plantadeira, o pulverizador, a carreta agrícola, o caminhão graneleiro e a carroça;
+  parados, tombados ou desmontados, alguns atolados na lavoura.
+- **Por dentro:** a sede, a casa de ferramentas, o depósito e o galpão.
+
+**As frentes** (PROPOSTA; o estudo pode mudar):
+- **AR0 — o estudo da área rural:**
+  - uma frota pequena, só de leitura: os leitores do código (a Floresta Morta, os sítios, os silos, a carroça) e os pesquisadores no
+    Sonnet (as fazendas e as máquinas do Brasil);
+  - depois, a lista no formato da `lista.md` e a crítica;
+  - de 2 a 4 pontos.
+- **AR1 — o sítio e as plantações** (Ruínas).
+- **AR2 — a sede, a colônia e as construções** (Ruínas).
+- **AR3 — os veículos rurais** (Carros).
+- **AR4 — a fazenda por dentro** (decoração).
+
+A autoauditoria da área rural entra na 9.10.
+
+**A ordem:** no M9, depois da 9.1, a base dos sítios. A AR0 roda antes, quando a cota deixar (PROPOSTA: junto da F0, na renovação).
+
+**O custo provisório:**
+- os agentes: de 40 a 90 pontos, com a AR1 a AR4 de ~8 a 22 cada (o escopo cresceu em 14/11/2026, com as colheitadeiras e as grandes
+  plantações);
+- com a folga e o integrador: ~50 a 115 pontos, de ~0,8 a 1,8 semana a ~65 por semana;
+- o custo firme sai da AR0.
+
+**O plano inteiro com a área rural:** 94 frentes, de ~1.000 a 1.775 pontos, de ~15,5 a 27,5 semanas.
+
 ---
 
 ## 4. A rastreabilidade
@@ -2375,6 +2434,7 @@ de 8.1 a 8.12 (a seção 4).
 | 8.10 Subir nas caçambas abertas dos caminhões, das vans e das picapes, sem parecer flutuar | VD1, VD2 | |
 | 8.11 O carro-forte também | VD2 | |
 | 8.12 Todos os veículos com o interior feito: o jogador entra | VD2 | ⚑ P36 |
+| 8.13 A área rural: as fazendas e os silos nas florestas mortas, as grandes plantações, os tratores, as carroças, os veículos rurais, as colheitadeiras; e, de 18/10/2026, os armazéns de grãos, as casas simples, as casas de ferramentas, os depósitos e a decoração | AR0 a AR4 | o P31 respondido (14/11/2026); a seção 3.8 |
 | A transcrição: "Hop Harry" = Hopi Hari, "Vira Copus" = Viracopos, o Vera Cruz | só referência de porte, nenhum nome no jogo | 3.0, regra 6 |
 | "O escritório vai ter a torto e a rodo" | a linha 17 da tabela 1.1; 8.16 | ⚑ P12 |
 
@@ -2488,14 +2548,12 @@ de 8.1 a 8.12 (a seção 4).
      para o fim;
    - **o M4c — a sucata:** minerar o carro solta a sucata de metal, o primeiro item próprio do modpack;
    - **o overhaul do loot:** nenhum baú do jogo, o loot nos móveis e os itens exclusivos ([[loot-overhaul-futuro]]);
-   - **a área rural** (o dono, 18/10/2026): o trator, as fazendas com a plantação morta na floresta morta, os armazéns de grãos, as casas
-     simples, as casas de ferramentas, os depósitos e a decoração; "fica para uma leva futura" (01-capitulo-1-ambientacao.md:706-709), e
-     estava no "o que falta" de 25/10/2026 (:716-718). PROPOSTA: entrar no M9 (⚑ P31; a tabela 3.6);
+   - **a área rural** ENTROU na rota em 14/11/2026 (o P31 respondido): é a seção 3.8, no M9;
    - **as animações, por último:** o porta-malas, as portas, os guindastes, o
      giroflex, as esteiras e as cancelas;
    - **o M5 — radiação e crateras**, **o M6 — estações e temperatura** e **o M7 — flora mutante.** O dono nunca disse a posição do M4c nem
      dos M5 a M7: perguntar quando chegarem.
-   - **Ao integrador:** a memória `plano-antigo-em-espera` não tem a área rural; a R0 a acrescenta, com a linha do `MEMORY.md`.
+   - **Ao integrador:** feito em 14/11/2026 (a área rural foi para a memória `plano-antigo-em-espera` e, depois, para a rota).
 2. **O que o dono deixou para capítulos próprios:** a cidade de Devils Den, "a última de pé e habitada", que "fica para um capítulo
    próprio" (01-capitulo-1-ambientacao.md:234), e os veículos funcionais, "no futuro" (:67).
 3. **O reator explodido** (o 4.14): depende do que a radiação faz no jogo (o M5). A pesquisa deixou o desenho pronto: a cúpula arrancada,
@@ -2532,9 +2590,14 @@ que ficaram de fora"):
 - **P12, a parte dos escritórios:** "Entendeu corretamente sobre os escritórios, já que estava me referindo exclusivamente à prédios
   comerciais". Os escritórios lotados ficam nos prédios comerciais (as torres e os prédios de escritório), não nos residenciais.
 - **O começo:** "vamos começar quando tivermos mais cota". A R0 e a F0 começam na renovação de 19/11/2026, às 17:00.
+- **P31 (a área rural), em 14/11/2026 ~11:44:** "Exato, podemos seguir dessa maneira. Além disso, se eu não me engano, em algum momento
+  eu falei sobre as áreas rurais, certo? As fazendas, os silos e que deveria tomar parte nas florestas mortas, com as grandes
+  plantações, tratores, carroças, enfim, veículos rurais, colheitadeiras, por aí vai. Isso já está incluso no plano ou foi algo que a
+  gente só desconversou e acabou se esquecendo? Porque eu também gostaria de adicionar essa questão das fazendas dentro do jogo." A
+  área rural entra na rota, no M9 (a seção 3.8); o estudo dela (a AR0) roda na renovação, junto da F0.
 
 Seguem abertas, com o padrão:
-- P5, P9 a P11, P13 a P17, P19 a P24, P26 e P29 a P32;
+- P5, P9 a P11, P13 a P17, P19 a P24, P26, P29, P30 e P32;
 - a parte das torres na P12;
 - as novas P33 a P37 (3.7).
 
@@ -2611,7 +2674,7 @@ Seguem abertas, com o padrão:
 - **P20.** O cemitério gigante com 420 a 600 blocos de lado (o real teria ~885)? Na vila, "perto da igrejinha" em ~1/4 dos casos, e nos
   outros na beira da estrada com a capelinha? *Padrão: sim e sim.*
 - **P31.** A área rural (o pedido de 18/10/2026: o trator, as fazendas, os armazéns de grãos) entra no M9, junto das estruturas fora das
-  cidades (+25 a 45 pontos)? *Padrão: não agora; fica no plano antigo.*
+  cidades (+25 a 45 pontos)? *Padrão: não agora; fica no plano antigo.* **Respondida em 14/11/2026: entra na rota, no M9 (a seção 3.8).**
 
 **Antes do M10**
 - **P21 (o fundo).** O fundo do oceano: um bioma novo dentro dos 40% do Leito Seco, com a chuva ácida, a 30 a 45 blocos abaixo da costa?
@@ -2623,7 +2686,7 @@ Seguem abertas, com o padrão:
   novo obrigatório" na versão da CurseForge? *Padrão: só no mundo novo.*
 
 **Depois da rota**
-- **P24.** Depois do M10: a fase do jogador primeiro, depois o plano antigo (o M4b, o M4c, o overhaul do loot, a área rural, os M5 a M7) e
+- **P24.** Depois do M10: a fase do jogador primeiro, depois o plano antigo (o M4b, o M4c, o overhaul do loot, os M5 a M7) e
   as animações por último? *Padrão: sim.*
 
 **As divergências (D1 a D6 da 1.2):** para cada uma, o dono diz qual versão vale; nada se corrige antes, e nenhuma frente depende da

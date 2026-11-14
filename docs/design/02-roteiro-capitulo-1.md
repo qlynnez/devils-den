@@ -577,6 +577,9 @@ que ficaram de fora").
 - Os acréscimos: as portas, as escadas e o elevador dos prédios, os veículos por dentro e as passarelas. São 7 frentes, de ~77 a 141
   pontos; o plano inteiro fica em ~950 a 1.660 pontos, de ~14,5 a 25,5 semanas.
 - O começo é na renovação de 19/11/2026, às 17:00 ("vamos começar quando tivermos mais cota").
+Situação (14/11/2026, ~11:44): **a área rural entrou na rota** (o pedido de 18/10/2026 e o de 14/11/2026: as fazendas e os silos na
+Floresta Morta, as grandes plantações, os tratores, as carroças, as colheitadeiras). Ela está no plano, na seção 3.8, no M9, e o estudo
+dela roda na renovação. O plano inteiro fica com 94 frentes, de ~1.000 a 1.775 pontos.
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

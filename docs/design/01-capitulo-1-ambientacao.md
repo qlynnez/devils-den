@@ -918,6 +918,15 @@ alguns detalhes que acabaram ficando de fora:
 Observação do agente: "o pulso dele" deve ser "o poço dele", o poço do elevador (ditado por voz). Os acréscimos entraram no plano:
 `docs/design/estudos/rota-nova/plano.md`, a seção 3.7, com o custo e as perguntas novas (P33 a P37).
 
+**A área rural de volta (o dono, 14/11/2026, ~11:44):** "Exato, podemos seguir dessa maneira. Além disso, se eu não me engano, em algum
+momento eu falei sobre as áreas rurais, certo? As fazendas, os silos e que deveria tomar parte nas florestas mortas, com as grandes
+plantações, tratores, carroças, enfim, veículos rurais, colheitadeiras, por aí vai. Isso já está incluso no plano ou foi algo que a
+gente só desconversou e acabou se esquecendo? Porque eu também gostaria de adicionar essa questão das fazendas dentro do jogo."
+
+O pedido de 18/10/2026 estava guardado: a seção "Sem restrições inventadas, as 13 respostas e a área rural", logo acima, e a memória do
+plano antigo. O plano novo o deixava como opcional (o P31, com o padrão "não agora"). Com a palavra do dono, a área rural entra na
+rota, no M9: `docs/design/estudos/rota-nova/plano.md`, a seção 3.8.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
