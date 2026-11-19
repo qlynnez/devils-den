@@ -583,6 +583,8 @@ dela roda na renovação. O plano inteiro fica com 94 frentes, de ~1.000 a 1.775
 Situação (14/11/2026, ~12:00): **a semana dupla.** O dono tem um reinício gratuito da semanal: de 19/11 às 17:00 a 26/11 às 17:00, a
 meta é gastar a cota inteira duas vezes. A proposta da engenharia (a fábrica, o calendário e as 6 decisões dele) está em
 `docs/design/estudos/rota-nova/semana-dupla.md`. O conteúdo e a ordem seguem o plano; o padrão da semana é o fecho e a base.
+Situação (19/11/2026): **em espera.** O dono passou para a Alpha jogável ([[03-alpha-jogavel]]); a rota inteira, o plano antigo e a
+semana dupla estão compactados em [[ambientacao-guardada-para-depois]], para voltar depois.
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

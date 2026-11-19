@@ -9,6 +9,9 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 
 ## O estado (14/11/2026)
 
+⚑ **19/11/2026: EM ESPERA.** O dono passou para a Alpha jogável (`docs/design/03-alpha-jogavel.md`). Nada desta pasta roda até a
+Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada-para-depois]]), para voltar depois.
+
 **O plano está feito e respondido. Nada começou no código.**
 - **As etapas:** 94 frentes em 5 etapas, cada frente com um subagente do começo ao fim:
   - o fecho da decoração: as 3 ressalvas e os cortes;
