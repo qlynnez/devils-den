@@ -71,7 +71,8 @@ public record Acao(String nome, float duracao, boolean laco, float lacoDe, float
 	/**
 	 * A ação ESPELHADA (a esquerda pela direita): os ossos e os alvos de um lado trocam de nome com os do outro ({@link #outroLado}); a
 	 * rotação (x, y, z) vira (x, −y, −z) e a posição (x, y, z) vira (−x, y, z) (o espelho em X: M·R·M com M = diag(−1, 1, 1) troca o sinal
-	 * do giro em volta de Y e de Z). As pernas ficam como estão ({@link #perna}).
+	 * do giro em volta de Y e de Z). As pernas ficam como estão ({@link #perna}). Na ação assada (com os alvos), as cadeias espelhadas vão
+	 * pelo IK dos alvos espelhados ({@link #ikDosAlvos} na cópia).
 	 */
 	public Acao espelhada() {
 		Map<String, Canais> ossos = new LinkedHashMap<>();
@@ -87,8 +88,24 @@ public record Acao(String nome, float duracao, boolean laco, float lacoDe, float
 		for (Map.Entry<String, float[][]> e : this.alvos.entrySet()) {
 			alvos.put(perna(e.getKey()) ? e.getKey() : outroLado(e.getKey()), perna(e.getKey()) ? e.getValue() : espelhar(e.getValue(), -1.0F, 1.0F, 1.0F));
 		}
+		boolean ik = this.ikDosAlvos;
+		if (!this.ikDosAlvos && !alvos.isEmpty()) {
+			// a rotação assada de um braço no outro (o zigue-zague de repouso dos dois lados não é o espelho exato) vira a dobra: a cadeia
+			// espelhada sai do JSON e vai pelo IK do jogo até o alvo espelhado
+			ossos.keySet().removeIf(o -> alvos.keySet().stream().anyMatch(enc -> daCadeia(o, enc)));
+			ik = true;
+		}
 		return new Acao(this.nome + "#espelho", this.duracao, this.laco, this.lacoDe, this.lacoAte, this.gatilhos, this.entra, this.sai,
-				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos, this.ikDosAlvos);
+				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos, ik);
+	}
+
+	/** O osso é da cadeia do encaixe ({@code a_e}: {@code braco_a_e_<n>} e {@code mao_a_e}; {@code pe_e}: a coxa, a canela e o pé). */
+	public static boolean daCadeia(String osso, String encaixe) {
+		if (encaixe.startsWith("pe_")) {
+			String l = encaixe.substring(3);
+			return osso.equals("coxa_" + l) || osso.equals("canela_" + l) || osso.equals("pe_" + l);
+		}
+		return osso.equals("mao_" + encaixe) || osso.startsWith("braco_" + encaixe + "_");
 	}
 
 	/**

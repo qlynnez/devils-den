@@ -69,8 +69,11 @@ class AcoesDaCriaturaTest {
 			}
 			if (a.espelhavel()) {
 				Acao e = a.espelhada();
-				assertEquals(a.ossos().size(), e.ossos().size(), a.nome() + ": o espelho perdeu osso");
+				for (String o : e.ossos().keySet()) {
+					assertTrue(a.ossos().containsKey(Acao.outroLado(o)) || a.ossos().containsKey(o), a.nome() + ": o espelho inventou " + o);
+				}
 				assertEquals(a.alvos().keySet().size(), e.alvos().keySet().size());
+				assertEquals(!a.alvos().isEmpty(), e.ikDosAlvos(), a.nome() + ": o espelho com os alvos vai pelo IK deles");
 			}
 			int chaves = 0;
 			for (Acao.Canais c : a.ossos().values()) {
@@ -229,8 +232,12 @@ class AcoesDaCriaturaTest {
 			assertEquals(-r[i][2], re[i][2], 1e-6);
 			assertEquals(-r[i][3], re[i][3], 1e-6);
 		}
-		assertTrue(e.ossos().containsKey("braco_a_d_1") && bote.ossos().containsKey("braco_a_e_1"));
-		assertTrue(e.ossos().get("coxa_e") == bote.ossos().get("coxa_e"), "as pernas não espelham");
+		assertTrue(bote.ossos().containsKey("braco_a_e_1") && !e.ossos().containsKey("braco_a_d_1") && e.ikDosAlvos(),
+				"o braço espelhado vai pelo IK do alvo espelhado");
+		assertTrue(e.alvos().get("pe_e") == bote.alvos().get("pe_e"), "as pernas não espelham");
+		float[][] ae = bote.alvos().get("a_e");
+		float[][] ad = e.alvos().get("a_d");
+		assertEquals(-ae[0][1], ad[0][1], 1e-6);
 	}
 
 	@Test
