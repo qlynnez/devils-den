@@ -49,13 +49,6 @@ public final class MetaDaInvestida extends Goal {
 	 * mesmo jeito) a até 5 blocos, e nenhum recobrar parado depois do bote. O aviso parado e o recobrar, só contra quem não foge.
 	 */
 	public static final double BOTE_EM_QUEM_FOGE = 5.0;
-	/**
-	 * Quem foge e é alcançado (o bote ou o golpe encostou): ela SOLTA a presa ferida por 1 a 2 s e volta à caça (o pico e o bastidor). Sem
-	 * isso, contra o corredor cansado (a fome em 6: anda a 4,3 blocos/s) os golpes vinham em série, a cada 1 a 1,5 s, e o corredor morria em
-	 * 36% das caçadas (a meta, 10 a 25%; a arena da V5-p2, 20/11/2026).
-	 */
-	public static final int SOLTAR_MIN = 20;
-	public static final int SOLTAR_MAX = 40;
 	public static final int AVISO_MIN = 12;
 	public static final int AVISO_MAX = 20;
 	public static final int BOTE_MIN = 20;
@@ -191,10 +184,7 @@ public final class MetaDaInvestida extends Goal {
 				if (dist <= ALCANCE_DO_GOLPE) {
 					this.golpear(alvo, t, r, true);
 					this.botesSeguidos++;
-					if (caca.alvoFoge()) {
-						// quem foge e foi alcançado: ela solta a presa ferida
-						this.soltar(caca, r);
-					} else if (caca.jeito() == JeitoDaCaca.CORREDORA && this.botesSeguidos < 2) {
+					if (caca.jeito() == JeitoDaCaca.CORREDORA && this.botesSeguidos < 2) {
 						// a corredora: o 2º bote logo em seguida, com um aviso curto
 						caca.setEmBote(false);
 						this.avisoAndando = caca.alvoFoge();
@@ -268,12 +258,9 @@ public final class MetaDaInvestida extends Goal {
 		if (dist <= ALCANCE_DO_GOLPE) {
 			if (!foge) {
 				this.c.caca().pararANavegacao();
-				this.golpear(alvo, t, r, false);
-				return;
 			}
-			if (this.golpear(alvo, t, r, false)) {
-				// quem foge e foi alcançado: ela solta a presa ferida
-				this.soltar(caca, r);
+			this.golpear(alvo, t, r, false);
+			if (!foge) {
 				return;
 			}
 		}
@@ -386,25 +373,13 @@ public final class MetaDaInvestida extends Goal {
 		}
 	}
 
-	/**
-	 * O golpe, se o intervalo deixa (o do bote não espera). Devolve se o golpe saiu (o encostar: com o escudo, a armadura ou o golpe virtual da
-	 * medida, o dano pode não entrar, mas ela alcançou).
-	 */
-	private boolean golpear(LivingEntity alvo, long t, RandomSource r, boolean doBote) {
+	/** O golpe, se o intervalo deixa (o do bote não espera). */
+	private void golpear(LivingEntity alvo, long t, RandomSource r, boolean doBote) {
 		if (!doBote && t < this.proximoGolpe) {
-			return false;
+			return;
 		}
 		this.c.swing(InteractionHand.MAIN_HAND);
 		this.c.doHurtTarget(alvo);
 		this.proximoGolpe = t + GOLPE_MIN + r.nextInt(GOLPE_MAX - GOLPE_MIN + 1);
-		return true;
-	}
-
-	/** Solta a presa ferida que foge: parada de 1 a 2 s (o recobrar mais longo), e depois a caça de novo. */
-	private void soltar(Caca caca, RandomSource r) {
-		caca.setEmBote(false);
-		this.botesSeguidos = 0;
-		this.c.caca().pararANavegacao();
-		this.mudar(Passo.RECOBRAR, SOLTAR_MIN + r.nextInt(SOLTAR_MAX - SOLTAR_MIN + 1));
 	}
 }
