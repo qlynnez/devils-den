@@ -237,13 +237,16 @@ public class GameTestsV0 implements FabricGameTest {
 	public void oViu(GameTestHelper ajudante) {
 		ServerPlayer jogador = jogadorEmSobrevivencia(ajudante);
 		BlockPos p = ajudante.absolutePos(new BlockPos(1, 1, 1));
-		// olhando para o sul (+z), a criatura 6 blocos ao sul
+		// olhando para o sul (+z), a criatura 6 blocos ao sul; o olhar do jogador é o da CABEÇA (o getViewVector usa o yHeadRot)
 		jogador.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
+		jogador.setYHeadRot(0.0F);
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(1, 1, 7), 41L);
 		ajudante.assertTrue(Visao.viu(jogador, c), "de frente e sem nada no meio, não viu");
 		jogador.setYRot(180.0F);
+		jogador.setYHeadRot(180.0F);
 		ajudante.assertFalse(Visao.viu(jogador, c), "de costas, viu");
 		jogador.setYRot(0.0F);
+		jogador.setYHeadRot(0.0F);
 		for (int x = 0; x <= 2; x++) {
 			for (int y = 0; y <= 4; y++) {
 				ajudante.setBlock(new BlockPos(x, y, 4), Blocks.STONE);
