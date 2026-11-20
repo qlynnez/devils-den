@@ -15,7 +15,7 @@ cobre: a 1ª tarefa da frente V6 (os sons da criatura da Alpha jogável): cada e
   o arquivo, e nunca o do Warden nem o do sculk.
 - **A música "GHOSTEMANE - BONESAW" nunca entra:** o script recusa a fonte pelo nome e pela duração (> 10 s); o teste confere que nenhum
   arquivo e nenhuma linha de crédito a citam.
-- **O formato:** OGG Vorbis MONO, 44,1 kHz, q4 (o molde do `lab/gera_sons.py`); de 0,5 a 2,0 s a voz, de 0,10 a 0,45 s o passo e o roer; as
+- **O formato:** OGG Vorbis MONO, 44,1 kHz, q4 (o molde do `lab/gera_sons.py`); de 0,5 a 2,0 s a voz, de 0,10 a 0,50 s o passo e o roer; as
   "camadas longas" (o chamado e o presságio, só a camada longe) até 4,0 s.
 - **Tudo é decidido no CLIENTE, por quem ouve** (PROPOSTA): o servidor só manda o estado (a semente, a fase, os eventos 100 a 105); o cliente
   de cada jogador escolhe a camada pela distância DELE, a silenciosa, o tom e o pedaço. Os sons do servidor ficam só para os ganchos de fora
@@ -31,8 +31,8 @@ cobre: a 1ª tarefa da frente V6 (os sons da criatura da Alpha jogável): cada e
 | a camada | a distância de quem ouve | o arquivo | a atenuação (`attenuation_distance`) |
 |---|---|---|---|
 | perto | < 16 blocos | o pedaço inteiro (só o passa-alta de 60 Hz) | 24 |
-| médio | 16 a 32 | o pedaço com o passa-baixa de 3,5 kHz | 48 |
-| longe | 32 a 96, o alcance fixo (o evento com o `createFixedRangeEvent(96)`) | o passa-baixa de 900 Hz (o ar come o agudo) | 96 |
+| médio | 16 a 32 | o pedaço com o passa-baixa de 4 kHz, −1,5 dB | 48 |
+| longe | 32 a 96, o alcance fixo (o evento com o `createFixedRangeEvent(96)`) | o passa-baixa de 1,2 kHz (o ar come o agudo), −3 dB | 96 |
 
 O volume de cada toque segue UMA curva pela distância (−5 dB a cada distância dobrada a partir de 4 blocos), descontada a atenuação linear do
 OpenAL da camada (`Channel.linearAttenuation`, `SoundEngine.java:338`): o nível não pula na troca de camada (16 e 32 blocos). Além de 96
@@ -42,7 +42,7 @@ blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 
 | id | o som | quando | as camadas | os pedaços (a fonte) | a chance e a variação | o que o teste confere (o mínimo e o teto) |
 |---|---|---|---|---|---|---|
-| V6-01 | a voz parada, a da caça e a da procura (a faixa da voz) | o relógio do cliente: na ESPREITA de 160 a 300 tiques, na PROCURA de 90 a 180, na CACA de 50 a 110, ÷ o ritmo (0,7 a 1,3), × o temperamento (a barulhenta 0,6, a paciente 1,3, a que espreita 1,2) | 3 | por faixa: os ESTALOS, a RESPIRAÇÃO, o GEMIDO, a ÁSPERA (as 4 tomadas, cortadas) | a faixa é do genoma (27/26/25/22%); o subconjunto dela = 60% dos pedaços da faixa (o mínimo 2), pela semente | o tom de 0,75 a 1,25; cada faixa ≥ 4 pedaços; o subconjunto de 2 ao todo; nenhum pedaço em > 75% das criaturas da faixa; o intervalo de 38 a 430 tiques |
+| V6-01 | a voz parada, a da caça e a da procura (a faixa da voz) | o relógio do cliente: na ESPREITA de 160 a 300 tiques, na PROCURA de 90 a 180, na CACA de 50 a 110, ÷ o ritmo (0,7 a 1,3), × o temperamento (a barulhenta 0,6, a paciente 1,3, a que espreita 1,2) | 3 | por faixa: os ESTALOS, a RESPIRAÇÃO, o GEMIDO, a ÁSPERA (as 4 tomadas, cortadas) | a faixa é do genoma (27/26/25/22%); o subconjunto dela = 60% dos pedaços da faixa (o mínimo 2), pela semente | o tom de 0,75 a 1,25 (±3% a cada vez); cada faixa ≥ 4 pedaços; o subconjunto de 2 ao todo; nenhum pedaço em > 75% das criaturas da faixa; o intervalo de 23 a 557 tiques |
 | V6-02 | o alarme ("achou você") da FAMÍLIA | o aviso do bote (o evento 102, o giro: 0,6 a 1,0 s antes do bote) | 3 | os 2 cortes do rosnado que sobe (a tomada 1) | em 70% das criaturas (o gene `timbreDaFamilia` da V2; a Q27) | a fatia de 60 a 80% em 10.000 genomas |
 | V6-03 | o alarme SÓ DELA | o mesmo evento, nas outras | 3 | 16 receitas (o pedaço, a volta ao contrário, o tom) das tomadas | 30%; a receita é o gene `alarme` (0 a 15) | as 16 receitas distintas; a do gene sempre a mesma |
 | V6-04 | o bote | o evento 100 | perto, médio | o ataque do grito e o estouro da tomada 1 (0,5 a 0,8 s) | o pedaço pela semente e pela vez | ≥ 3 pedaços |
@@ -55,7 +55,7 @@ blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 | V6-11 | o queimar | a ferida pelo fogo (no lugar da V6-09) e a fase FUGINDO | perto, médio | o grito no tom baixo + o chiado do fogo do JOGO por referência (`entity.generic.burn`, o tom 0,7) | idem | o evento do jogo não é do Warden nem do sculk |
 | V6-12 | o sair da terra | a fase EMERGINDO começa | perto, médio, longe | o gemido baixo + a terra do JOGO por referência (`block.rooted_dirt.break`, `block.gravel.break`, o tom 0,5 a 0,7) | idem | idem |
 | V6-13 | o enterrar | a fase ENTERRANDO (e a SUMIDA) começa | perto, médio | o gemido que cai + a terra do jogo por referência | idem | idem |
-| V6-14 | os passos | a cada 0,8 a 1,5 bloco andado no chão (o andar do genoma) | perto | o passo do MATERIAL do chão (o `SoundType` do bloco debaixo; o da S0 quando ela entrar), no tom × 0,75, + a camada molhada nossa (o `passo` do genoma: MOLHADO, SECO, ESTALADO) | o tipo é do genoma (40/30/30%) | ≥ 3 pedaços por tipo; de 0,10 a 0,45 s; o passo do metal e o da madeira tocam (a rodada) |
+| V6-14 | os passos | a cada 0,8 a 1,5 bloco andado no chão (o andar do genoma) | perto | o passo do MATERIAL do chão (o `SoundType` do bloco debaixo; o da S0 quando ela entrar), no tom × 0,75, + a camada molhada nossa (o `passo` do genoma: MOLHADO, SECO, ESTALADO) | o tipo é do genoma (40/30/30%) | ≥ 3 pedaços por tipo; de 0,10 a 0,50 s; o passo do metal e o da madeira tocam (a rodada) |
 | V6-15 | o roer (o abrigo da V4, pacote 2) | o roer, 1 a cada segundo | perto | os estalos molhados | idem | ≥ 3 pedaços |
 | V6-16 | o arranhar (idem) | o arranhar na parede | perto | o raspar do golpe no aço e o chiado da tomada 3 | idem | ≥ 2 pedaços |
 | V6-17 | o chamado do crepúsculo (a V5) | o diretor, ~60 s antes das 13.000, só para o jogador | longe (a atenuação 16: o diretor manda o volume 3,5, o alcance 56) | as camadas longas: as tomadas 1, 2 e 4 inteiras com o passa-baixa | idem | ≤ 4,0 s |
@@ -67,8 +67,8 @@ blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 
 ## 4. A paleta
 
-Hoje, das 4 tomadas, do grito e do golpe (o que o zip tem da criatura): **~45 cortes**, com a volta ao contrário em alguns e o tom do
-`sounds.json` (0,85 a 1,15) por cima do tom da criatura. A meta do pedido, **40 a 80 pedaços**, vem com as tomadas novas do prompt da V6
+Hoje, das 4 tomadas, do grito e do golpe (o que o zip tem da criatura): **77 cortes em 159 .ogg** (as camadas), com a volta ao contrário
+nos 16 alarmes só dela e o tom do `sounds.json` (0,68 a 1,12) por cima do tom da criatura. A meta do pedido, **40 a 80 pedaços**, vem com as tomadas novas do prompt da V6
 (o estalo molhado, o arranhar, o respirar perto, o "achou você", o atordoado, o levantar, o roer, o chamado longe): o dono gera, o script
 corta, nenhuma linha de Java muda.
 
