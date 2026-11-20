@@ -331,7 +331,7 @@ def imprimir_tabela(saida):
     print(f"  RESULTADO: {'PASSA' if saida['passa'] else 'NÃO PASSA'}")
 
 
-def figura(curvas, pasta):
+def figura(curvas, pasta, titulo="O vento que não se repete: 10 min do vento de hoje (em laço) contra o vento novo (fora), a S2 da Alpha"):
     """A autocorrelação da textura: o vento de hoje contra o novo (fora), com os períodos marcados. Fora do Git."""
     import matplotlib
     matplotlib.use("Agg")
@@ -349,7 +349,7 @@ def figura(curvas, pasta):
         eixo.set_ylabel(f"autocorrelação ({nome})")
         eixo.legend(loc="upper right", fontsize=8)
     eixos[1].set_xlabel("atraso (s); as linhas: 12, 31, 37 e 43 s")
-    fig.suptitle("O vento que não se repete: 10 min do vento de hoje (em laço) contra o vento novo (fora), a S2 da Alpha")
+    fig.suptitle(titulo)
     fig.tight_layout()
     caminho = os.path.join(pasta, "autocorrelacao.png")
     fig.savefig(caminho, dpi=110)
@@ -396,7 +396,8 @@ def main(argv=None):
         print(f"  RESULTADO: {'PASSA' if r['passa'] else 'NÃO PASSA'} (o limiar {LIMIAR}, pela textura)")
         if a.figura != "nao":
             pasta = os.path.join(a.figura, "jogo")      # a figura da conta (o pacote 1) fica onde está
-            print(f"  a figura: {figura({'a gravação do jogo': m}, pasta)}")
+            titulo = "A gravação do jogo ({}, de {:.0f} s, {} s medidos): a S2 da Alpha".format(os.path.basename(a.wav), a.de, r["segundos"])
+            print(f"  a figura: {figura({'a gravação do jogo': m}, pasta, titulo)}")
             with open(os.path.join(pasta, "prova_wav.json"), "w", encoding="utf-8") as fh:
                 json.dump(r, fh, ensure_ascii=False, indent=1)
         return 0 if r["passa"] else 1
