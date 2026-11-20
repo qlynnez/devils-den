@@ -30,7 +30,8 @@ import net.minecraft.world.phys.AABB;
  * GameTest não é o do Devils Den: o diretor do mundo não roda nele sozinho, e cada teste o move tique a tique pelo {@code TesteDoDiretor}.
  * Cada teste que junta criatura e jogador vai num LOTE PRÓPRIO (o integrador, 20/11/2026 ~02:35: com as metas da V4, a criatura de um teste
  * caçaria o jogador de outro), e o relógio e a dificuldade do mundo também pedem o lote próprio. E todo teste com a criatura viva por mais
- * de alguns tiques começa DE NOITE (o integrador, ~03:35: o sol da V4 a enterra de dia em qualquer mundo, com o céu à vista).
+ * de alguns tiques começa DE NOITE (o integrador, ~03:35: o sol da V4 a enterra de dia em qualquer mundo, com o céu à vista) e devolve o
+ * relógio do começo ao terminar (os lotes das outras frentes contam com o dia do mundo de teste).
  * <p>
  * Os do pedido (4.14): o Pacífico enterra e a sequência não avança; o título nas bordas; a conquista "Ela voltou". E mais: a graça (o pego
  * enterra as dele e a noite seguinte vem um degrau abaixo), o kit uma vez só, o que cai de noite dura até o dia, os comandos e as conquistas
@@ -71,6 +72,7 @@ public class GameTestsV5 implements FabricGameTest {
 		ServerLevel level = ajudante.getLevel();
 		MinecraftServer servidor = level.getServer();
 		Difficulty antes = level.getDifficulty();
+		long relogioAntes = level.getDayTime();
 		long dia = diaNovo(level);
 		relogio(level, dia + 18_000L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
@@ -95,6 +97,7 @@ public class GameTestsV5 implements FabricGameTest {
 			String t = TesteDoDiretor.ultimoTitulo(level, j.getUUID());
 			ajudante.assertTrue(t == null || !t.startsWith("fim"), "o título da noite sobrevivida saiu com o Pacífico: " + t);
 			sair(ajudante, j);
+			relogio(level, relogioAntes);
 			ajudante.succeed();
 		});
 	}
@@ -103,6 +106,7 @@ public class GameTestsV5 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_titulo", timeoutTicks = 200)
 	public void oTituloNasBordas(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
 		long dia = diaNovo(level);
 		relogio(level, dia + 12_990L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
@@ -125,6 +129,7 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(ej.sequencia == 1 && ej.recorde == 1, "a sequência e o recorde: " + ej.sequencia + ", " + ej.recorde);
 			ajudante.assertTrue(ej.degrau == 2, "o degrau depois da noite contada: " + ej.degrau);
 			sair(ajudante, j);
+			relogio(level, relogioAntes);
 			ajudante.succeed();
 		});
 	}
@@ -136,6 +141,7 @@ public class GameTestsV5 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ela_voltou", timeoutTicks = 400)
 	public void aConquistaElaVoltou(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
 		relogio(level, diaNovo(level) + 18_000L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 6), 0xA1FA_0510L);
@@ -150,6 +156,8 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(c.fase() != Fase.ATORDOADA && c.isAlive(), "ainda atordoada");
 			ajudante.assertTrue(j.getAdvancements().getOrStartProgress(conquista).isDone(), "ela levantou e a conquista não veio");
 			sair(ajudante, j);
+			c.discard();
+			relogio(level, relogioAntes);
 		});
 	}
 
@@ -159,6 +167,7 @@ public class GameTestsV5 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_graca", timeoutTicks = 200)
 	public void aGracaEnterraEDesceUmDegrau(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
 		long dia = diaNovo(level);
 		relogio(level, dia + 17_000L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
@@ -183,6 +192,7 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(ej.sequencia == 0, "a sequência andou com o pego: " + ej.sequencia);
 			ajudante.assertTrue(ej.degrau == 4, "a noite seguinte não veio um degrau abaixo: " + ej.degrau);
 			sair(ajudante, j);
+			relogio(level, relogioAntes);
 			ajudante.succeed();
 		});
 	}

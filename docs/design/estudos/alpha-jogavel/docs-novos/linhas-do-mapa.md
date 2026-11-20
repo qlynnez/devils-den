@@ -26,3 +26,12 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
 | [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
 ```
+
+## A V5, o pacote 1 (20/11/2026)
+
+```
+- "como o diretor faz a noite (a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, os vultos e os sinais, o
+  Medo, a graça) e como a noite aparece ao jogador (os títulos, as conquistas, o kit, o que cai de noite, o CSV do /dd criatura registrar)?"
+  → [[21-as-criaturas]] (a seção 6).
+| [[21-as-criaturas]] | (a mesma linha, com o diretor) as criaturas da noite: a V5, o pacote 1 (a mente pura e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, a encenação do vulto e da revelação, os sinais do mundo, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o que cai de noite, o registro e os comandos do diretor) |
+```
