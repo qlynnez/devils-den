@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "capacete_v1",
+ "model_identifier": "capacete_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "copa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.0661,
+    0.0,
+    -2.0661
+   ],
+   "to": [
+    2.0661,
+    1.3223,
+    2.0661
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.1322,
+      92.1322,
+      8.2644,
+      93.4545
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.1322,
+      4.1322,
+      93.4545
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      12.3966,
+      92.1322,
+      16.5288,
+      93.4545
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      8.2644,
+      92.1322,
+      12.3966,
+      93.4545
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      8.2644,
+      92.1322,
+      4.1322,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      12.3966,
+      88,
+      8.2644,
+      92.1322
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7aa2d4bc-129c-56d3-9617-9d7cda7eb34d"
+  },
+  {
+   "name": "meio",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.0992,
+    1.2397,
+    -1.7355
+   ],
+   "to": [
+    1.7934,
+    2.314,
+    1.7355
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    22,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      25.4711,
+      91.4711,
+      28.3637,
+      92.5455
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      22,
+      91.4711,
+      25.4711,
+      92.5455
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      31.8348,
+      91.4711,
+      34.7274,
+      92.5455
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      28.3637,
+      91.4711,
+      31.8348,
+      92.5455
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      28.3637,
+      91.4711,
+      25.4711,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      31.2563,
+      88,
+      28.3637,
+      91.4711
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "6c5e2d77-67f8-5de6-86eb-36974eecb633"
+  },
+  {
+   "name": "topo",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.2893,
+    2.2314,
+    -1.18
+   ],
+   "to": [
+    1.4463,
+    2.8926,
+    1.1341
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    39,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      41.314,
+      90.314,
+      43.0495,
+      90.97519999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      39,
+      90.314,
+      41.314,
+      90.97519999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      45.3635,
+      90.314,
+      47.099000000000004,
+      90.97519999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      43.0495,
+      90.314,
+      45.3635,
+      90.97519999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      43.0495,
+      90.314,
+      41.314,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      44.785,
+      88,
+      43.0495,
+      90.314
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "bf4bb529-2804-5265-980f-cee8f2c558d3"
+  },
+  {
+   "name": "aba",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.314,
+    0.1653,
+    -2.9339
+   ],
+   "to": [
+    2.314,
+    0.4959,
+    -1.8595
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    50,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      51.0744,
+      89.0744,
+      55.7025,
+      89.405
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      50,
+      89.0744,
+      51.0744,
+      89.405
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      56.7769,
+      89.0744,
+      61.405,
+      89.405
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      55.7025,
+      89.0744,
+      56.7769,
+      89.405
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      55.7025,
+      89.0744,
+      51.0744,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      60.3306,
+      88,
+      55.7025,
+      89.0744
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "337e8fcf-f480-59fc-bdef-80b5f350eae9"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "capacete_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "630079cd-a981-516a-a297-7ba2f7de3d03",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "7aa2d4bc-129c-56d3-9617-9d7cda7eb34d",
+    "6c5e2d77-67f8-5de6-86eb-36974eecb633",
+    "bf4bb529-2804-5265-980f-cee8f2c558d3",
+    "337e8fcf-f480-59fc-bdef-80b5f350eae9"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "capacete_v1",
+  "familia": "vestigios",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 5.0,
+  "nota": "o capacete amassado de lado"
+ }
+}

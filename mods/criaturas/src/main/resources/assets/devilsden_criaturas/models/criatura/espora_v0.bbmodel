@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "espora_v0",
+ "model_identifier": "espora_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "base",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.3333,
+    0.0,
+    -0.3333
+   ],
+   "to": [
+    0.3333,
+    1.0476,
+    0.3333
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.6667,
+      88.6667,
+      1.3334,
+      89.71430000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      88.6667,
+      0.6667,
+      89.71430000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      2.0000999999999998,
+      88.6667,
+      2.6668,
+      89.71430000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      1.3334,
+      88.6667,
+      2.0000999999999998,
+      89.71430000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      1.3334,
+      88.6667,
+      0.6667,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      2.0000999999999998,
+      88,
+      1.3334,
+      88.6667
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7f974e3e-61ce-5621-9b99-824204043603"
+  },
+  {
+   "name": "ponta",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.1905,
+    0.9524,
+    -0.1905
+   ],
+   "to": [
+    0.1905,
+    2.0,
+    0.1905
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    4,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.381,
+      88.381,
+      4.7620000000000005,
+      89.4286
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      4,
+      88.381,
+      4.381,
+      89.4286
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      5.143000000000001,
+      88.381,
+      5.524000000000001,
+      89.4286
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      4.7620000000000005,
+      88.381,
+      5.143000000000001,
+      89.4286
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      4.7620000000000005,
+      88.381,
+      4.381,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      5.143000000000001,
+      88,
+      4.7620000000000005,
+      88.381
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "34459b68-dffe-5570-a7f7-6cde9d5b825c"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "espora_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "b0de19e0-7dbf-5b1e-8717-387940eade6e",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "7f974e3e-61ce-5621-9b99-824204043603",
+    "34459b68-dffe-5570-a7f7-6cde9d5b825c"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "espora_v0",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.0,
+  "nota": "a reta"
+ }
+}

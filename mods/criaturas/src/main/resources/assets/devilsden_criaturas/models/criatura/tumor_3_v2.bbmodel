@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "tumor_3_v2",
+ "model_identifier": "tumor_3_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "caroco_0",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7161,
+    0.6858,
+    -0.9459
+   ],
+   "to": [
+    1.6609,
+    3.0629,
+    1.4312
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.3771,
+      90.3771,
+      4.7542,
+      92.7542
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      90.3771,
+      2.3771,
+      92.7542
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      7.1312999999999995,
+      90.3771,
+      9.5084,
+      92.7542
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      4.7542,
+      90.3771,
+      7.1312999999999995,
+      92.7542
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      4.7542,
+      90.3771,
+      2.3771,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      7.1312999999999995,
+      88,
+      4.7542,
+      90.3771
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "6c3541d6-77b9-5d7d-adf3-119683438e37"
+  },
+  {
+   "name": "caroco_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.1056,
+    0.5761,
+    -0.7667
+   ],
+   "to": [
+    0.5791,
+    3.2608,
+    1.9181
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    13,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      15.6847,
+      90.6847,
+      18.3694,
+      93.36940000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      13,
+      90.6847,
+      15.6847,
+      93.36940000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      21.0541,
+      90.6847,
+      23.738799999999998,
+      93.36940000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      18.3694,
+      90.6847,
+      21.0541,
+      93.36940000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      18.3694,
+      90.6847,
+      15.6847,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      21.0541,
+      88,
+      18.3694,
+      90.6847
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "2bc0805c-a399-58ae-b90b-23d078b82a2b"
+  },
+  {
+   "name": "caroco_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.323,
+    1.6094,
+    -3.0718
+   ],
+   "to": [
+    1.1556,
+    4.088,
+    -0.5932
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    27,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      29.4786,
+      90.4786,
+      31.9572,
+      92.9572
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      27,
+      90.4786,
+      29.4786,
+      92.9572
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      34.4358,
+      90.4786,
+      36.9144,
+      92.9572
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      31.9572,
+      90.4786,
+      34.4358,
+      92.9572
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      31.9572,
+      90.4786,
+      29.4786,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      34.4358,
+      88,
+      31.9572,
+      90.4786
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "2700ee51-2d2f-57c5-9959-978e8858f36b"
+  },
+  {
+   "name": "caroco_3",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.0142,
+    0.7419,
+    1.2435
+   ],
+   "to": [
+    1.6705,
+    2.4266,
+    2.9282
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    40,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      41.6847,
+      89.6847,
+      43.3694,
+      91.36940000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      40,
+      89.6847,
+      41.6847,
+      91.36940000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      45.0541,
+      89.6847,
+      46.7388,
+      91.36940000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      43.3694,
+      89.6847,
+      45.0541,
+      91.36940000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      43.3694,
+      89.6847,
+      41.6847,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      45.0541,
+      88,
+      43.3694,
+      89.6847
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "92f90b17-4d05-57fd-93e1-92f7c734350f"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "tumor_3_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "61169390-6874-525f-b7c0-e1f85e913f93",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "6c3541d6-77b9-5d7d-adf3-119683438e37",
+    "2bc0805c-a399-58ae-b90b-23d078b82a2b",
+    "2700ee51-2d2f-57c5-9959-978e8858f36b",
+    "92f90b17-4d05-57fd-93e1-92f7c734350f"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "tumor_3_v2",
+  "familia": "tumores",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "as uvas, a variante 2"
+ }
+}

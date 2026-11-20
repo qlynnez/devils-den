@@ -1,0 +1,342 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "cabeca_atrofiada_v0",
+ "model_identifier": "cabeca_atrofiada_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "cranio",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.5268,
+    0.2411,
+    -1.6071
+   ],
+   "to": [
+    1.5268,
+    2.9732,
+    1.6071
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.2143,
+      91.2143,
+      6.2679,
+      93.9464
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      91.2143,
+      3.2143,
+      93.9464
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      9.4822,
+      91.2143,
+      12.5358,
+      93.9464
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.2679,
+      91.2143,
+      9.4822,
+      93.9464
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.2679,
+      91.2143,
+      3.2143,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      9.3215,
+      88,
+      6.2679,
+      91.2143
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "2fe6793d-56d8-5d21-bdc2-07986cf40b91"
+  },
+  {
+   "name": "testa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.6071,
+    2.0893,
+    -1.8482
+   ],
+   "to": [
+    1.6071,
+    2.7321,
+    -0.8839
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    17,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      17.9643,
+      88.9643,
+      21.178600000000003,
+      89.60719999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      17,
+      88.9643,
+      17.9643,
+      89.60719999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      22.1429,
+      88.9643,
+      25.3572,
+      89.60719999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      21.178600000000003,
+      88.9643,
+      22.1429,
+      89.60719999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      21.178600000000003,
+      88.9643,
+      17.9643,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      24.3929,
+      88,
+      21.178600000000003,
+      88.9643
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "c5bf169c-f14e-5ab4-acb8-e6adbb4a6405"
+  },
+  {
+   "name": "queixo",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.0446,
+    0.3214,
+    -2.8929
+   ],
+   "to": [
+    1.0446,
+    0.9643,
+    -0.9643
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.6429,
+    -1.2857
+   ],
+   "uv_offset": [
+    28,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      29.9286,
+      89.9286,
+      32.0179,
+      90.5715
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      28,
+      89.9286,
+      29.9286,
+      90.5715
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      33.9465,
+      89.9286,
+      36.0358,
+      90.5715
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0179,
+      89.9286,
+      33.9465,
+      90.5715
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0179,
+      89.9286,
+      29.9286,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      34.1072,
+      88,
+      32.0179,
+      89.9286
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "0b51e157-0d50-5df8-883e-cee8866f140b"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "cabeca_atrofiada_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "03ed9fd1-ff7a-5d25-b9f5-eedc33a8a15a",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "2fe6793d-56d8-5d21-bdc2-07986cf40b91",
+    "c5bf169c-f14e-5ab4-acb8-e6adbb4a6405",
+    {
+     "name": "queixo",
+     "origin": [
+      0.0,
+      0.6429,
+      -1.2857
+     ],
+     "color": 0,
+     "uuid": "b6301b27-436c-55a7-930e-685ac891948e",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": [
+      "0b51e157-0d50-5df8-883e-cee8866f140b"
+     ],
+     "rotation": [
+      -31.6729,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "cabeca_atrofiada_v0",
+  "familia": "cabecas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 4.5,
+  "nota": "o crânio com a mandíbula caída"
+ }
+}

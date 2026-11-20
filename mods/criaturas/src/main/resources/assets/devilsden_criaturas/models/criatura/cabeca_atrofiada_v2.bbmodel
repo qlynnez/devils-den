@@ -1,0 +1,495 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "cabeca_atrofiada_v2",
+ "model_identifier": "cabeca_atrofiada_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "cranio",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.3776,
+    0.0,
+    -1.0102
+   ],
+   "to": [
+    1.3776,
+    2.5714,
+    1.7449
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.7551,
+      90.7551,
+      5.5102,
+      93.3265
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      90.7551,
+      2.7551,
+      93.3265
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      8.2653,
+      90.7551,
+      11.0204,
+      93.3265
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      5.5102,
+      90.7551,
+      8.2653,
+      93.3265
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      5.5102,
+      90.7551,
+      2.7551,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      8.2653,
+      88,
+      5.5102,
+      90.7551
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "31381597-3529-5615-a4dc-4e1897a165f1"
+  },
+  {
+   "name": "focinho",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.8776,
+    0.551,
+    -2.7551
+   ],
+   "to": [
+    0.9592,
+    2.0204,
+    -0.7347
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    15,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      17.0204,
+      90.0204,
+      18.8571,
+      91.48979999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      15,
+      90.0204,
+      17.0204,
+      91.48979999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      20.8775,
+      90.0204,
+      22.7142,
+      91.48979999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      18.8571,
+      90.0204,
+      20.8775,
+      91.48979999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      18.8571,
+      90.0204,
+      17.0204,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      20.6938,
+      88,
+      18.8571,
+      90.0204
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "c1597c77-d590-5e77-b2f2-df16799deb2f"
+  },
+  {
+   "name": "fino_dente_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7347,
+    0.0918,
+    -2.6633
+   ],
+   "to": [
+    -0.3673,
+    0.6429,
+    -2.2959
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    26,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      26.3673,
+      88.3673,
+      26.7346,
+      88.9183
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      26,
+      88.3673,
+      26.3673,
+      88.9183
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      27.1019,
+      88.3673,
+      27.4692,
+      88.9183
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      26.7346,
+      88.3673,
+      27.1019,
+      88.9183
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      26.7346,
+      88.3673,
+      26.3673,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      27.1019,
+      88,
+      26.7346,
+      88.3673
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "16bce7bd-cac6-53c4-aeeb-9221c01d7abe"
+  },
+  {
+   "name": "fino_dente_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.0918,
+    0.0,
+    -2.7551
+   ],
+   "to": [
+    0.2755,
+    0.6429,
+    -2.3878
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    28,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      28.3673,
+      88.3673,
+      28.7346,
+      89.0102
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      28,
+      88.3673,
+      28.3673,
+      89.0102
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      29.1019,
+      88.3673,
+      29.4692,
+      89.0102
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      28.7346,
+      88.3673,
+      29.1019,
+      89.0102
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      28.7346,
+      88.3673,
+      28.3673,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      29.1019,
+      88,
+      28.7346,
+      88.3673
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "dc6d2c54-7daf-5aa4-a7de-b2f73255f655"
+  },
+  {
+   "name": "fino_dente_3",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.4592,
+    0.0918,
+    -2.5714
+   ],
+   "to": [
+    0.8265,
+    0.551,
+    -2.2041
+   ],
+   "autouv": 0,
+   "color": 4,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    30,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      30.3673,
+      88.3673,
+      30.7346,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      30,
+      88.3673,
+      30.3673,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      31.1019,
+      88.3673,
+      31.4692,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      30.7346,
+      88.3673,
+      31.1019,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      30.7346,
+      88.3673,
+      30.3673,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      31.1019,
+      88,
+      30.7346,
+      88.3673
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "706bef27-226d-5e49-900d-8234ccb5a65d"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "cabeca_atrofiada_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "b0ddec17-e53b-5a4f-b386-7562c5499f83",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "31381597-3529-5615-a4dc-4e1897a165f1",
+    "c1597c77-d590-5e77-b2f2-df16799deb2f",
+    "16bce7bd-cac6-53c4-aeeb-9221c01d7abe",
+    "dc6d2c54-7daf-5aa4-a7de-b2f73255f655",
+    "706bef27-226d-5e49-900d-8234ccb5a65d"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "cabeca_atrofiada_v2",
+  "familia": "cabecas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 4.5,
+  "nota": "a de focinho com os dentes"
+ }
+}

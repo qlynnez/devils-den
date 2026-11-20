@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "vertebra_v2",
+ "model_identifier": "vertebra_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "ponte",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.25,
+    0.0,
+    -0.8
+   ],
+   "to": [
+    1.25,
+    0.8,
+    0.8
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.6,
+      89.6,
+      4.1,
+      90.39999999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.6,
+      1.6,
+      90.39999999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      5.7,
+      89.6,
+      8.2,
+      90.39999999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      4.1,
+      89.6,
+      5.7,
+      90.39999999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      4.1,
+      89.6,
+      1.6,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      6.6,
+      88,
+      4.1,
+      89.6
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "62bff266-4a8f-5a6e-9f0c-cc2aa02963fc"
+  },
+  {
+   "name": "nodulo_e",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.25,
+    0.4,
+    -0.65
+   ],
+   "to": [
+    -0.15,
+    2.4674,
+    0.65
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    11,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.3,
+      89.3,
+      13.4,
+      91.3674
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      11,
+      89.3,
+      12.3,
+      91.3674
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      14.7,
+      89.3,
+      15.8,
+      91.3674
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      13.4,
+      89.3,
+      14.7,
+      91.3674
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      13.4,
+      89.3,
+      12.3,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      14.5,
+      88,
+      13.4,
+      89.3
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "fffd463d-d637-5295-a180-65fbfd0568db"
+  },
+  {
+   "name": "nodulo_d",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.2,
+    0.4,
+    -0.4
+   ],
+   "to": [
+    1.2,
+    2.1062,
+    0.8
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    18,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      19.2,
+      89.2,
+      20.2,
+      90.9062
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18,
+      89.2,
+      19.2,
+      90.9062
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      21.4,
+      89.2,
+      22.4,
+      90.9062
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      20.2,
+      89.2,
+      21.4,
+      90.9062
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      20.2,
+      89.2,
+      19.2,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      21.2,
+      88,
+      20.2,
+      89.2
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "f1769255-9196-5a9d-b3b3-7f2d19a1a940"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "vertebra_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "a05fc8e8-c389-52f7-b76a-8d055a642ae6",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "62bff266-4a8f-5a6e-9f0c-cc2aa02963fc",
+    "fffd463d-d637-5295-a180-65fbfd0568db",
+    "f1769255-9196-5a9d-b3b3-7f2d19a1a940"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "vertebra_v2",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.5,
+  "nota": "a partida em dois"
+ }
+}

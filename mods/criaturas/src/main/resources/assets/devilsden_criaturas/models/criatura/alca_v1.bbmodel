@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "alca_v1",
+ "model_identifier": "alca_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "tira_e",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.2435,
+    0.0,
+    -2.9217
+   ],
+   "to": [
+    -0.6783,
+    0.5217,
+    2.9217
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.8435,
+      93.8435,
+      7.4087,
+      94.3652
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      93.8435,
+      5.8435,
+      94.3652
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      13.252199999999998,
+      93.8435,
+      14.8174,
+      94.3652
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      7.4087,
+      93.8435,
+      13.252199999999998,
+      94.3652
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      7.4087,
+      93.8435,
+      5.8435,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      8.9739,
+      88,
+      7.4087,
+      93.8435
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "8426ef22-153a-576a-a9bd-8bfde7f40beb"
+  },
+  {
+   "name": "travessa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.1913,
+    0.0522,
+    -3.0783
+   ],
+   "to": [
+    2.1913,
+    0.6783,
+    -2.1391
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    20,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      20.9391,
+      88.9391,
+      25.3217,
+      89.56519999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      20,
+      88.9391,
+      20.9391,
+      89.56519999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      26.2608,
+      88.9391,
+      30.6434,
+      89.56519999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      25.3217,
+      88.9391,
+      26.2608,
+      89.56519999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      25.3217,
+      88.9391,
+      20.9391,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      29.7043,
+      88,
+      25.3217,
+      88.9391
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "6eed82d8-2e3f-502b-aa61-5e1e2437cbe8"
+  },
+  {
+   "name": "tira_d",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.9391,
+    0.4174,
+    -0.8361
+   ],
+   "to": [
+    2.4,
+    0.9391,
+    2.7117
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    34,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      37.5478,
+      91.5478,
+      39.008700000000005,
+      92.06949999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      34,
+      91.5478,
+      37.5478,
+      92.06949999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      42.5565,
+      91.5478,
+      44.017399999999995,
+      92.06949999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      39.008700000000005,
+      91.5478,
+      42.5565,
+      92.06949999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      39.008700000000005,
+      91.5478,
+      37.5478,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      40.4696,
+      88,
+      39.008700000000005,
+      91.5478
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d466f030-3d9a-5677-a3fa-d920473a6c89"
+  },
+  {
+   "name": "fivela",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.2957,
+    0.2087,
+    0.0
+   ],
+   "to": [
+    -0.6261,
+    1.1478,
+    1.2522
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    48,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      49.2522,
+      89.2522,
+      50.921800000000005,
+      90.1913
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      48,
+      89.2522,
+      49.2522,
+      90.1913
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      52.174,
+      89.2522,
+      53.843599999999995,
+      90.1913
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      50.921800000000005,
+      89.2522,
+      52.174,
+      90.1913
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      50.921800000000005,
+      89.2522,
+      49.2522,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      52.5914,
+      88,
+      50.921800000000005,
+      89.2522
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "69e95c03-c57a-5a64-a332-0a89dc8f6676"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "alca_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "7a867078-7e0c-53f4-859c-987dd638b6ad",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "8426ef22-153a-576a-a9bd-8bfde7f40beb",
+    "6eed82d8-2e3f-502b-aa61-5e1e2437cbe8",
+    "d466f030-3d9a-5677-a3fa-d920473a6c89",
+    "69e95c03-c57a-5a64-a332-0a89dc8f6676"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "alca_v1",
+  "familia": "vestigios",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "a alça arrebentada"
+ }
+}

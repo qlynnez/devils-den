@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "massa_arrastada_v0",
+ "model_identifier": "massa_arrastada_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "gomo_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -4.2306,
+    0.0,
+    -3.05
+   ],
+   "to": [
+    4.2306,
+    4.329,
+    4.2306
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2806,
+      95.28059999999999,
+      15.7419,
+      99.60959999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      95.28059999999999,
+      7.2806,
+      99.60959999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      23.0225,
+      95.28059999999999,
+      31.4838,
+      99.60959999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      15.7419,
+      95.28059999999999,
+      23.0225,
+      99.60959999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      15.7419,
+      95.28059999999999,
+      7.2806,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      24.2032,
+      88,
+      15.7419,
+      95.28059999999999
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "dd30f47f-5513-57d5-b1c4-aabb9a208e09"
+  },
+  {
+   "name": "gomo_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.8601,
+    4.1323,
+    -1.3774
+   ],
+   "to": [
+    4.027,
+    7.6742,
+    4.1323
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    41,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      46.5097,
+      93.5097,
+      53.3968,
+      97.0516
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      41,
+      93.5097,
+      46.5097,
+      97.0516
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      58.906499999999994,
+      93.5097,
+      65.7936,
+      97.0516
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      53.3968,
+      93.5097,
+      58.906499999999994,
+      97.0516
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      53.3968,
+      93.5097,
+      46.5097,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      60.2839,
+      88,
+      53.3968,
+      93.5097
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "65f582d2-e1c6-5442-a9bd-0d2c442ab950"
+  },
+  {
+   "name": "gomo_3",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.2935,
+    7.4774,
+    -0.0984
+   ],
+   "to": [
+    2.6259,
+    10.429,
+    4.0339
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    74,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      78.1323,
+      92.1323,
+      83.0517,
+      95.0839
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      74,
+      92.1323,
+      78.1323,
+      95.0839
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      87.184,
+      92.1323,
+      92.10340000000001,
+      95.0839
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      83.0517,
+      92.1323,
+      87.184,
+      95.0839
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      83.0517,
+      92.1323,
+      78.1323,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      87.9711,
+      88,
+      83.0517,
+      92.1323
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "77009622-9d07-527b-bc2e-24f0a03efe9d"
+  },
+  {
+   "name": "gomo_4",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.3255,
+    10.2323,
+    0.8855
+   ],
+   "to": [
+    0.8229,
+    12.2,
+    3.8371
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    98,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      100.9516,
+      90.9516,
+      104.1,
+      92.91929999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      98,
+      90.9516,
+      100.9516,
+      92.91929999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      107.0516,
+      90.9516,
+      110.2,
+      92.91929999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      104.1,
+      90.9516,
+      107.0516,
+      92.91929999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      104.1,
+      90.9516,
+      100.9516,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      107.2484,
+      88,
+      104.1,
+      90.9516
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "80b9e567-e169-5d81-8126-02525fcbca4d"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "massa_arrastada_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "5b657a86-f823-53ec-b033-2969fba79108",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "dd30f47f-5513-57d5-b1c4-aabb9a208e09",
+    "65f582d2-e1c6-5442-a9bd-0d2c442ab950",
+    "77009622-9d07-527b-bc2e-24f0a03efe9d",
+    "80b9e567-e169-5d81-8126-02525fcbca4d"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "massa_arrastada_v0",
+  "familia": "massas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 12.2,
+  "nota": "a cauda de gomos"
+ }
+}

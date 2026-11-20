@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "espinho_v2",
+ "model_identifier": "espinho_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "base",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7149,
+    0.0,
+    -0.7149
+   ],
+   "to": [
+    0.7149,
+    1.8383,
+    0.7149
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.4298,
+      89.4298,
+      2.8596,
+      91.2681
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.4298,
+      1.4298,
+      91.2681
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      4.2894,
+      89.4298,
+      5.7192,
+      91.2681
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.8596,
+      89.4298,
+      4.2894,
+      91.2681
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.8596,
+      89.4298,
+      1.4298,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      4.2894,
+      88,
+      2.8596,
+      89.4298
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d546842e-251f-5ca7-a4e4-d58e461eb7e7"
+  },
+  {
+   "name": "meio",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.3648,
+    1.7362,
+    -0.5106
+   ],
+   "to": [
+    0.6565,
+    3.3702,
+    0.5106
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    8,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.0213,
+      89.0213,
+      10.0426,
+      90.6553
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      8,
+      89.0213,
+      9.0213,
+      90.6553
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      11.0639,
+      89.0213,
+      12.0852,
+      90.6553
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      10.0426,
+      89.0213,
+      11.0639,
+      90.6553
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      10.0426,
+      89.0213,
+      9.0213,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      11.0639,
+      88,
+      10.0426,
+      89.0213
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "23926d69-882c-598c-9990-66500d62d61f"
+  },
+  {
+   "name": "ponta",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.2812,
+    3.2681,
+    -0.2043
+   ],
+   "to": [
+    0.3316,
+    4.8,
+    0.4085
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    14,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.6128,
+      88.6128,
+      15.2256,
+      90.14469999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      14,
+      88.6128,
+      14.6128,
+      90.14469999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      15.8384,
+      88.6128,
+      16.4512,
+      90.14469999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      15.2256,
+      88.6128,
+      15.8384,
+      90.14469999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      15.2256,
+      88.6128,
+      14.6128,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      15.8384,
+      88,
+      15.2256,
+      88.6128
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "e1701a42-3e56-5a22-9d75-6a5ee415a615"
+  },
+  {
+   "name": "fino_farpa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.5106,
+    2.2468,
+    -0.2553
+   ],
+   "to": [
+    1.0213,
+    3.2681,
+    0.2553
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    18,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      18.5106,
+      88.5106,
+      19.0212,
+      89.5319
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18,
+      88.5106,
+      18.5106,
+      89.5319
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      19.5318,
+      88.5106,
+      20.0424,
+      89.5319
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      19.0212,
+      88.5106,
+      19.5318,
+      89.5319
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      19.0212,
+      88.5106,
+      18.5106,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      19.5318,
+      88,
+      19.0212,
+      88.5106
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "aa9d6673-3954-5fe7-a44b-672c5eebcdd0"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "espinho_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "9ce9c467-1f22-5558-8d4e-a6b831f034d4",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "d546842e-251f-5ca7-a4e4-d58e461eb7e7",
+    "23926d69-882c-598c-9990-66500d62d61f",
+    "e1701a42-3e56-5a22-9d75-6a5ee415a615",
+    "aa9d6673-3954-5fe7-a44b-672c5eebcdd0"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "espinho_v2",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 4.8,
+  "nota": "o farpado"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "tumor_0_v2",
+ "model_identifier": "tumor_0_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "massa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.3394,
+    0.0,
+    -2.1962
+   ],
+   "to": [
+    2.3394,
+    3.6858,
+    2.1962
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.3923,
+      92.3923,
+      9.071,
+      96.0781
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.3923,
+      4.3923,
+      96.0781
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      13.4633,
+      92.3923,
+      18.142,
+      96.0781
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.071,
+      92.3923,
+      13.4633,
+      96.0781
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.071,
+      92.3923,
+      4.3923,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      13.7497,
+      88,
+      9.071,
+      92.3923
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "958bcc21-957e-5b07-a6f2-b19271d3c25e"
+  },
+  {
+   "name": "bolha_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.6078,
+    2.4073,
+    -1.7122
+   ],
+   "to": [
+    0.0184,
+    4.9154,
+    0.6951
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    24,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      26.4073,
+      90.4073,
+      29.0335,
+      92.9153
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      24,
+      90.4073,
+      26.4073,
+      92.9153
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      31.4408,
+      90.4073,
+      34.067,
+      92.9153
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      29.0335,
+      90.4073,
+      31.4408,
+      92.9153
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      29.0335,
+      90.4073,
+      26.4073,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      31.6597,
+      88,
+      29.0335,
+      90.4073
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7a7e7e08-ab47-54ed-93e4-8e83c6132f12"
+  },
+  {
+   "name": "bolha_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    1.6414,
+    0.5471,
+    -1.413
+   ],
+   "to": [
+    3.3922,
+    2.9059,
+    0.3378
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    38,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      39.7508,
+      89.7508,
+      41.501599999999996,
+      92.1096
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      38,
+      89.7508,
+      39.7508,
+      92.1096
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      43.252399999999994,
+      89.7508,
+      45.00319999999999,
+      92.1096
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      41.501599999999996,
+      89.7508,
+      43.252399999999994,
+      92.1096
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      41.501599999999996,
+      89.7508,
+      39.7508,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      43.252399999999994,
+      88,
+      41.501599999999996,
+      89.7508
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d5e2f6b6-449c-5331-a937-6090413cd71b"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "tumor_0_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "7c4276b6-27b4-5f8a-a57a-a931b7de02d1",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "958bcc21-957e-5b07-a6f2-b19271d3c25e",
+    "7a7e7e08-ab47-54ed-93e4-8e83c6132f12",
+    "d5e2f6b6-449c-5331-a937-6090413cd71b"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "tumor_0_v2",
+  "familia": "tumores",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "o cacho, a variante 2"
+ }
+}

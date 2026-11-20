@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "toco_v0",
+ "model_identifier": "toco_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "toco",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.3721,
+    0.0,
+    -2.3721
+   ],
+   "to": [
+    2.3721,
+    3.6279,
+    2.3721
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.7442,
+      92.7442,
+      9.4884,
+      96.3721
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.7442,
+      4.7442,
+      96.3721
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      14.232600000000001,
+      92.7442,
+      18.9768,
+      96.3721
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.4884,
+      92.7442,
+      14.232600000000001,
+      96.3721
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.4884,
+      92.7442,
+      4.7442,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      14.232600000000001,
+      88,
+      9.4884,
+      92.7442
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "ce7b46e2-eb4a-58dd-917d-9261bff5941f"
+  },
+  {
+   "name": "lasca_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.093,
+    3.4884,
+    -0.2791
+   ],
+   "to": [
+    -0.1395,
+    5.2467,
+    1.9535
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    25,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      27.2326,
+      90.2326,
+      29.186100000000003,
+      91.99090000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      25,
+      90.2326,
+      27.2326,
+      91.99090000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      31.4187,
+      90.2326,
+      33.3722,
+      91.99090000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      29.186100000000003,
+      90.2326,
+      31.4187,
+      91.99090000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      29.186100000000003,
+      90.2326,
+      27.2326,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      31.1396,
+      88,
+      29.186100000000003,
+      90.2326
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "c770b8fd-030d-5e6a-839e-ee45b7e93118"
+  },
+  {
+   "name": "lasca_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.5581,
+    3.4884,
+    -1.6744
+   ],
+   "to": [
+    1.9535,
+    5.9457,
+    -0.2791
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    36,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      37.3953,
+      89.3953,
+      38.7906,
+      91.85260000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      36,
+      89.3953,
+      37.3953,
+      91.85260000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      40.1859,
+      89.3953,
+      41.581199999999995,
+      91.85260000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      38.7906,
+      89.3953,
+      40.1859,
+      91.85260000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      38.7906,
+      89.3953,
+      37.3953,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      40.1859,
+      88,
+      38.7906,
+      89.3953
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "ba39414d-c8a8-5565-b5c7-b8465b45c7e3"
+  },
+  {
+   "name": "osso",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.1395,
+    3.4884,
+    -0.1395
+   ],
+   "to": [
+    0.6977,
+    6.0,
+    0.6977
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    44,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      44.8372,
+      88.8372,
+      45.674400000000006,
+      91.3488
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      44,
+      88.8372,
+      44.8372,
+      91.3488
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      46.5116,
+      88.8372,
+      47.3488,
+      91.3488
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      45.674400000000006,
+      88.8372,
+      46.5116,
+      91.3488
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      45.674400000000006,
+      88.8372,
+      44.8372,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      46.5116,
+      88,
+      45.674400000000006,
+      88.8372
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "9791c27c-cff9-5c5d-aa36-3daf19a1f71a"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "toco_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "82bb9039-5cc8-5cd6-b4c6-04a8466b4145",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "ce7b46e2-eb4a-58dd-917d-9261bff5941f",
+    "c770b8fd-030d-5e6a-839e-ee45b7e93118",
+    "ba39414d-c8a8-5565-b5c7-b8465b45c7e3",
+    "9791c27c-cff9-5c5d-aa36-3daf19a1f71a"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "toco_v0",
+  "familia": "tocos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "o rasgado, com a ponta do osso"
+ }
+}

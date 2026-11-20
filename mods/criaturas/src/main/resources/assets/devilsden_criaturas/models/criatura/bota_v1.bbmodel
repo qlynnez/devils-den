@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "bota_v1",
+ "model_identifier": "bota_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "pe",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.1765,
+    2.1569,
+    -2.7451
+   ],
+   "to": [
+    1.1765,
+    3.9216,
+    1.7647
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.5098,
+      92.5098,
+      6.8627,
+      94.2745
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.5098,
+      4.5098,
+      94.2745
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      11.3725,
+      92.5098,
+      13.7254,
+      94.2745
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.8627,
+      92.5098,
+      11.3725,
+      94.2745
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.8627,
+      92.5098,
+      4.5098,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      9.2156,
+      88,
+      6.8627,
+      92.5098
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "5d8b833b-fb48-549b-92af-3af90c08e970"
+  },
+  {
+   "name": "cano",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.1765,
+    0.0,
+    -0.5882
+   ],
+   "to": [
+    1.1765,
+    2.3529,
+    1.7647
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    18,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      20.352899999999998,
+      90.3529,
+      22.705799999999996,
+      92.70580000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18,
+      90.3529,
+      20.352899999999998,
+      92.70580000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      25.0587,
+      90.3529,
+      27.4116,
+      92.70580000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      22.705799999999996,
+      90.3529,
+      25.0587,
+      92.70580000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      22.705799999999996,
+      90.3529,
+      20.352899999999998,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      25.058699999999998,
+      88,
+      22.705799999999996,
+      90.3529
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "879cf694-ea2b-5526-8d88-ace2942f54a9"
+  },
+  {
+   "name": "sola",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.2745,
+    3.9216,
+    -2.9412
+   ],
+   "to": [
+    1.2745,
+    4.6078,
+    1.9608
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    31,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      35.902,
+      92.902,
+      38.451,
+      93.5883
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      31,
+      92.902,
+      35.902,
+      93.5883
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      43.353,
+      92.902,
+      45.902,
+      93.5883
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      38.451,
+      92.902,
+      43.353,
+      93.5883
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      38.451,
+      92.902,
+      35.902,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      41.0,
+      88,
+      38.451,
+      92.902
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7db79c5b-6d0a-5763-95b5-8c296fa3df64"
+  },
+  {
+   "name": "bico",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.659,
+    2.451,
+    -3.0392
+   ],
+   "to": [
+    1.1057,
+    3.8235,
+    -2.0588
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    51,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      51.9804,
+      88.9804,
+      53.7451,
+      90.3529
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      51,
+      88.9804,
+      51.9804,
+      90.3529
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      54.7255,
+      88.9804,
+      56.4902,
+      90.3529
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      53.7451,
+      88.9804,
+      54.7255,
+      90.3529
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      53.7451,
+      88.9804,
+      51.9804,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      55.509800000000006,
+      88,
+      53.7451,
+      88.9804
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "52529459-e0a1-5bc7-ae2d-473c3dd3510e"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "bota_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "e3a41d4c-d1df-5e46-b98f-04c3e40e455d",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "5d8b833b-fb48-549b-92af-3af90c08e970",
+    "879cf694-ea2b-5526-8d88-ace2942f54a9",
+    "7db79c5b-6d0a-5763-95b5-8c296fa3df64",
+    "52529459-e0a1-5bc7-ae2d-473c3dd3510e"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "bota_v1",
+  "familia": "vestigios",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 5.0,
+  "nota": "a bota tombada, o bico torto"
+ }
+}

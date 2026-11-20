@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "placa_1_v1",
+ "model_identifier": "placa_1_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "lasca_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.2909,
+    0.0,
+    -1.4579
+   ],
+   "to": [
+    1.4579,
+    0.5207,
+    1.4579
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.9157,
+      90.9157,
+      6.6645,
+      91.4364
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      90.9157,
+      2.9157,
+      91.4364
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      9.580200000000001,
+      90.9157,
+      13.329,
+      91.4364
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.6645,
+      90.9157,
+      9.580200000000001,
+      91.4364
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.6645,
+      90.9157,
+      2.9157,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      10.4133,
+      88,
+      6.6645,
+      90.9157
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "63f690fa-edcc-5ebf-886a-d502811a321e"
+  },
+  {
+   "name": "lasca_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.4149,
+    0.3645,
+    -0.6248
+   ],
+   "to": [
+    2.7091,
+    1.0934,
+    2.0826
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    18,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      20.7074,
+      90.7074,
+      23.8314,
+      91.4363
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18,
+      90.7074,
+      20.7074,
+      91.4363
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      26.5388,
+      90.7074,
+      29.6628,
+      91.4363
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      23.8314,
+      90.7074,
+      26.5388,
+      91.4363
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      23.8314,
+      90.7074,
+      20.7074,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      26.9554,
+      88,
+      23.8314,
+      90.7074
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "dc136bf8-6be7-552b-bae4-1dec9c4075d8"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "placa_1_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "6d8ab7c9-110b-5842-816a-6457918811d2",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "63f690fa-edcc-5ebf-886a-d502811a321e",
+    "dc136bf8-6be7-552b-bae4-1dec9c4075d8"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "placa_1_v1",
+  "familia": "crosta",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 5.0,
+  "nota": "as lascas sobrepostas, a variante 1"
+ }
+}

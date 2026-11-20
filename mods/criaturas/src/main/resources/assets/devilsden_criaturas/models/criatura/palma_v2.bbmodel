@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "palma_v2",
+ "model_identifier": "palma_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "palma",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7,
+    -2.6,
+    -0.5
+   ],
+   "to": [
+    0.7,
+    0.0,
+    0.5
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      89.0,
+      2.4,
+      91.6
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.0,
+      1.0,
+      91.6
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      3.4,
+      89.0,
+      4.8,
+      91.6
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.4,
+      89.0,
+      3.4,
+      91.6
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.4,
+      89.0,
+      1.0,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      3.8,
+      88,
+      2.4,
+      89.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "05662269-d41c-5c63-895e-9888df34d9e9"
+  },
+  {
+   "name": "osso",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.25,
+    -1.6,
+    0.45
+   ],
+   "to": [
+    0.25,
+    -0.4,
+    0.95
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    7,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.5,
+      88.5,
+      8.0,
+      89.7
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      7,
+      88.5,
+      7.5,
+      89.7
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      8.5,
+      88.5,
+      9.0,
+      89.7
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      8.0,
+      88.5,
+      8.5,
+      89.7
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      8.0,
+      88.5,
+      7.5,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      8.5,
+      88,
+      8.0,
+      88.5
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "ffd70b46-1385-5a0b-85c8-d17b6ff520b0"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "palma_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "366e557d-c20f-5ebd-b965-67969efff243",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "05662269-d41c-5c63-895e-9888df34d9e9",
+    "ffd70b46-1385-5a0b-85c8-d17b6ff520b0"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "palma_v2",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.6,
+  "nota": "a ossuda"
+ }
+}

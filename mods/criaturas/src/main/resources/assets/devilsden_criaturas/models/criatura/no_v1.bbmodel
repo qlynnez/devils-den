@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "no_v1",
+ "model_identifier": "no_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "no_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.0,
+    -0.2222,
+    -0.7222
+   ],
+   "to": [
+    0.5556,
+    0.7778,
+    0.7222
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.4444,
+      89.4444,
+      3.0,
+      90.4444
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.4444,
+      1.4444,
+      90.4444
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      4.4444,
+      89.4444,
+      6.0,
+      90.4444
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      3.0,
+      89.4444,
+      4.4444,
+      90.4444
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      3.0,
+      89.4444,
+      1.4444,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      4.5556,
+      88,
+      3.0,
+      89.4444
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "97a3db25-9889-51c4-bba7-baf02f6f48ab"
+  },
+  {
+   "name": "no_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.4444,
+    -1.0556,
+    -0.7266
+   ],
+   "to": [
+    1.0,
+    -0.1667,
+    0.829
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    8,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.5556,
+      89.5556,
+      11.0,
+      90.4445
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      8,
+      89.5556,
+      9.5556,
+      90.4445
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      12.5556,
+      89.5556,
+      14.0,
+      90.4445
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      11.0,
+      89.5556,
+      12.5556,
+      90.4445
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      11.0,
+      89.5556,
+      9.5556,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      12.4444,
+      88,
+      11.0,
+      89.5556
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "52469e93-627d-5918-b69a-0136a6f237f5"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "no_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "2f9486b7-2c8e-54b7-9248-d19da011603e",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "97a3db25-9889-51c4-bba7-baf02f6f48ab",
+    "52469e93-627d-5918-b69a-0136a6f237f5"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "no_v1",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.0,
+  "nota": "o nó duplo"
+ }
+}
