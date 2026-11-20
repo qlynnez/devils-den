@@ -1,0 +1,572 @@
+package com.devilsden.criaturas.goals.caca;
+
+import java.util.UUID;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
+import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
+import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.genoma.Marcas;
+import com.devilsden.criaturas.noite.JanelaDaNoite;
+import com.devilsden.criaturas.percepcao.Percepcao;
+import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
+import com.devilsden.terra.DevilsDenTerra;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A CAÇA DE UMA CRIATURA: o que ela percebe, lembra e decide (a V4, pacote 1, a família V-e; o plano da Alpha, 2.1 "A noite como jogo" e
+ * "O atordoamento no lugar da morte, e a volta mudada"; a {@code lista-v4p1.md}). Um por criatura, só no servidor, criado na 1ª vez que se
+ * pede ({@code CriaturaDoVirus.caca()}: as metas nascem dentro do construtor do {@code Mob}, antes dos campos).
+ * <ul>
+ * <li><b>A percepção</b> (a cada 4 tiques): ela vê o jogador pela luz nele ({@link Percepcao}); na CACA, vendo, segue o jogador; sem ver,
+ * vai ao último ponto conhecido; sem perceber por {@link NumerosDaCaca#memoria} tiques E a ≥ {@link NumerosDaCaca#distanciaDePerder}
+ * blocos, o perde (a PROCURA). A caçada não para: só o atordoado, o amanhecer (o diretor) ou o sol.</li>
+ * <li><b>A pista</b>: o que ela ouviu ({@link #ouviu}) e a região que o diretor apontou ({@link #darPista}); a busca vai até lá.</li>
+ * <li><b>A presença</b>: o tempo à vista dele a menos de 12 blocos, sem recuar, até o {@link NumerosDaCaca#presenca}: então o bote pelo
+ * flanco, mesmo no facho. Não há "recolher" por presença.</li>
+ * <li><b>Os degraus do atordoado</b> ({@link #degrauDe}): o fogo; o dano grande (≥ 40 em ≤ 100 tiques, ou explosão); o acumulado. A
+ * IMUNIDADE de 8 a 15 s pela mesma classe (o DANO ou o FOGO) desde a volta, com o golpe "sem efeito" ({@link #imune}).</li>
+ * <li><b>A volta mudada</b> ({@link #registrarVolta}): a história na VOLTA da V0 (as voltas, os acumulados, os grandes, os fogos, a última
+ * causa) e a marca QUEIMADA; o desenho é da V2. Na volta ela retoma o último alvo ({@link #aoVoltar}).</li>
+ * <li><b>O sol</b> (só no mundo Devils Den): fora da faixa da noite e com o céu à vista, grita e se enterra.</li>
+ * </ul>
+ */
+public final class Caca {
+	/** A classe da causa para a imunidade. */
+	public enum Classe {
+		/** a espada, a flecha, a explosão: o acumulado e o grande */
+		DANO,
+		/** o fogo e o calor */
+		FOGO
+	}
+
+	/** O dano grande: este dano, ou mais, em {@link #JANELA_DO_DANO} tiques (a barra inteira em 5 s). */
+	public static final float DANO_GRANDE = 40.0F;
+	public static final int JANELA_DO_DANO = 100;
+	/** O dano grande: a queda antes de se enterrar e o tempo todo fora (15 a 30 s). */
+	public static final int GRANDE_QUEDA_MIN = 40;
+	public static final int GRANDE_QUEDA_MAX = 60;
+	public static final int GRANDE_TOTAL_MIN = 300;
+	public static final int GRANDE_TOTAL_MAX = 600;
+	/** O fogo: a fuga (1,5 a 3 s) e o tempo sumida (45 a 120 s, × 0,75 a cada vez na mesma noite, mínimo 20 s). */
+	public static final int FUGA_MIN = 30;
+	public static final int FUGA_MAX = 60;
+	public static final int FOGO_MIN = 900;
+	public static final int FOGO_MAX = 2400;
+	public static final double FOGO_REPETE = 0.75;
+	public static final int FOGO_PISO = 400;
+	/** A imunidade pela mesma classe, desde a volta: de 8 a 15 s. */
+	public static final int IMUNE_MIN = 160;
+	public static final int IMUNE_MAX = 300;
+	/** O evento do "sem efeito": no máximo 1 a cada 10 tiques. */
+	public static final int SEM_EFEITO_A_CADA = 10;
+	/** A percepção roda a cada 4 tiques. */
+	public static final int PERCEBE_A_CADA = 4;
+	/** A presença conta a menos de 12 blocos. */
+	public static final double PRESENCA_PERTO = 12.0;
+	/** Na ESPREITA (rondando para o diretor), ela só caça quem ela percebe a até 6 blocos. */
+	public static final double ESPREITA_CACA_A = 6.0;
+	/** Na volta, ela retoma o último alvo a até 64 blocos. */
+	public static final double RETOMA_ATE = 64.0;
+	/** A barulhenta: o grito ao achar o alvo a mais de 16 blocos e a cada 15 a 25 s caçando. */
+	public static final double GRITO_DE_LONGE = 16.0;
+	public static final int GRITO_MIN = 300;
+	public static final int GRITO_MAX = 500;
+	/** A paciente: perdido o jogador, espera parada de 5 a 10 s antes de procurar. */
+	public static final int ESPERA_MIN = 100;
+	public static final int ESPERA_MAX = 200;
+	/** As chaves da história na VOLTA (a V2 lê; o formato e a versão são dela). */
+	public static final String VOLTA_ACUMULADOS = "acumulados";
+	public static final String VOLTA_GRANDES = "grandes";
+	public static final String VOLTA_FOGOS = "fogos";
+	public static final String VOLTA_CAUSA = "causa";
+
+	private final CriaturaDoVirus c;
+	@Nullable
+	private NumerosDaCaca numeros;
+	private long sementeDosNumeros;
+
+	// a percepção e a memória
+	private boolean alvoVisto;
+	private long ultimoVisto = Long.MIN_VALUE / 2;
+	@Nullable
+	private Vec3 ultimaPosicao;
+	@Nullable
+	private UUID ultimoAlvo;
+	// a pista (o som, o diretor)
+	@Nullable
+	private Vec3 pista;
+	private long tiqueDaPista = Long.MIN_VALUE / 2;
+	private boolean pistaNova;
+	// a presença
+	private int presenca;
+	// o recuo do facho e o bote (a meta da investida escreve)
+	private long recuoAte = -1;
+	private long recuoLivreEm = -1;
+	private boolean emBote;
+	private long ultimoAviso = -1;
+	private long ultimoBote = -1;
+	// a imunidade e o dano recente
+	private long imuneDanoAte = -1;
+	private long imuneFogoAte = -1;
+	private long ultimoSemEfeito = Long.MIN_VALUE / 2;
+	private final long[] tiquesDoDano = new long[16];
+	private final float[] quantosDoDano = new float[16];
+	private int proximoDano;
+	// a barulhenta e a paciente
+	private long proximoGrito = -1;
+	private long esperaAte = -1;
+	// o tique do mundo de agora (o relógio da caça)
+	private long agora;
+
+	public Caca(CriaturaDoVirus criatura) {
+		this.c = criatura;
+	}
+
+	// ---------------------------------------------------------------- os números
+
+	/** Os números desta criatura (refeitos se a semente mudou). */
+	public NumerosDaCaca numeros() {
+		Genoma g = this.c.genoma();
+		if (this.numeros == null || this.sementeDosNumeros != g.semente()) {
+			this.numeros = NumerosDaCaca.de(g);
+			this.sementeDosNumeros = g.semente();
+		}
+		return this.numeros;
+	}
+
+	public JeitoDaCaca jeito() {
+		return this.numeros().jeito();
+	}
+
+	/** O modificador da navegação para a velocidade dada em blocos/s, com o atributo de agora. */
+	public double modificador(double blocosPorSegundo) {
+		return NumerosDaCaca.modificador(blocosPorSegundo, this.c.getAttributeValue(Attributes.MOVEMENT_SPEED));
+	}
+
+	/** O modificador da caça, freado na luz de bloco ≥ 8 nos pés dela. */
+	public double modificadorDaCaca() {
+		boolean claro = this.c.level().getBrightness(LightLayer.BLOCK, this.c.blockPosition()) >= Percepcao.CLARO_DESDE;
+		return this.modificador(this.numeros().cacaNaLuz(claro));
+	}
+
+	// ---------------------------------------------------------------- o tique
+
+	/** Um tique do servidor (o {@code CriaturaDoVirus.tick}, antes da máquina): a percepção, a perda, a presença, o grito, o sol. */
+	public void tique() {
+		this.agora = this.c.level().getGameTime();
+		if (this.recuoAte >= 0 && this.agora >= this.recuoAte) {
+			this.recuoAte = -1;
+			this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.RECUANDO, false));
+		}
+		Fase f = this.c.fase();
+		if (this.agora % 20 == 0 && f != Fase.ENTERRANDO && f != Fase.SUMIDA && f != Fase.EMERGINDO && this.soNoCeuDeDia()) {
+			// o sol: grita e se enterra (sai do mundo)
+			this.c.emitir(EventosDaCriatura.GRITO);
+			this.c.ordenar(Ordem.ENTERRAR);
+			return;
+		}
+		if (!f.andando()) {
+			this.presenca = 0;
+			this.emBote = false;
+			return;
+		}
+		if ((this.agora + this.c.getId()) % PERCEBE_A_CADA == 0) {
+			this.perceber(f);
+		}
+		if (f == Fase.CACA && this.jeito() == JeitoDaCaca.BARULHENTA && this.c.getTarget() != null && this.agora >= this.proximoGrito) {
+			this.gritar();
+		}
+	}
+
+	private void perceber(Fase f) {
+		RandomSource r = this.c.getRandom();
+		LivingEntity alvo = this.c.getTarget();
+		if (alvo != null && (!alvo.isAlive() || alvo.level() != this.c.level() || (alvo instanceof Player p && !Percepcao.alvoValido(p)))) {
+			this.c.setTarget(null);
+			alvo = null;
+		}
+		boolean ve = alvo instanceof Player p && Percepcao.ve(this.c, p);
+		if (!ve) {
+			Player outro = this.acharQuemVe(f == Fase.ESPREITA ? ESPREITA_CACA_A : Double.MAX_VALUE);
+			if (outro != null && outro != alvo) {
+				boolean longe = outro.distanceTo(this.c) > GRITO_DE_LONGE;
+				this.c.setTarget(outro);
+				alvo = outro;
+				ve = true;
+				if (longe && this.jeito() == JeitoDaCaca.BARULHENTA) {
+					this.gritar();
+				}
+			}
+		}
+		this.alvoVisto = ve;
+		if (ve) {
+			this.ultimoVisto = this.agora;
+			this.ultimaPosicao = alvo.position();
+			this.ultimoAlvo = alvo.getUUID();
+			this.esperaAte = -1;
+			if (f == Fase.ESPREITA && alvo.distanceTo(this.c) > ESPREITA_CACA_A) {
+				// rondando para o diretor: vê e vigia, mas só caça quem chega a 6 blocos
+				return;
+			}
+			if (f != Fase.CACA) {
+				this.c.ordenar(Ordem.CACAR);
+			}
+			this.contarPresenca(alvo);
+			return;
+		}
+		if (this.presenca > 0) {
+			this.presenca = Math.max(0, this.presenca - 1);
+		}
+		if (f == Fase.CACA && alvo != null) {
+			// sem perceber: perde depois da memória, se está longe; a pista nova vira o último ponto
+			if (this.pistaNova && this.pista != null) {
+				this.ultimaPosicao = this.pista;
+			}
+			NumerosDaCaca n = this.numeros();
+			if (this.agora - this.ultimoVisto >= n.memoria() && alvo.distanceTo(this.c) >= n.distanciaDePerder()) {
+				if (this.pista == null || this.tiqueDaPista < this.ultimoVisto) {
+					this.pista = this.ultimaPosicao;
+					this.tiqueDaPista = this.agora;
+				}
+				this.pistaNova = true;
+				if (this.jeito() == JeitoDaCaca.PACIENTE) {
+					this.esperaAte = this.agora + ESPERA_MIN + r.nextInt(ESPERA_MAX - ESPERA_MIN + 1);
+				}
+				this.c.ordenar(Ordem.PROCURAR);
+			}
+		}
+	}
+
+	/** O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. */
+	@Nullable
+	private Player acharQuemVe(double ate) {
+		Player melhor = null;
+		double melhorD = ate * ate;
+		for (Player p : this.c.level().players()) {
+			double d = p.distanceToSqr(this.c);
+			if (d < melhorD && d <= Percepcao.CLARO_MAX * Percepcao.CLARO_MAX && Percepcao.ve(this.c, p)) {
+				melhor = p;
+				melhorD = d;
+			}
+		}
+		return melhor;
+	}
+
+	/** A presença: à vista dele a menos de 12 blocos, sem recuar. */
+	private void contarPresenca(LivingEntity alvo) {
+		if (alvo instanceof ServerPlayer sp && !this.recuando() && alvo.distanceTo(this.c) < PRESENCA_PERTO && Visao.viu(sp, this.c)) {
+			this.presenca += PERCEBE_A_CADA;
+		} else if (this.presenca > 0) {
+			this.presenca = Math.max(0, this.presenca - 1);
+		}
+	}
+
+	private void gritar() {
+		this.c.emitir(EventosDaCriatura.GRITO);
+		this.proximoGrito = this.agora + GRITO_MIN + this.c.getRandom().nextInt(GRITO_MAX - GRITO_MIN + 1);
+	}
+
+	/** O sol: só no mundo Devils Den, fora da faixa da noite do relógio e com o céu à vista dos olhos. */
+	private boolean soNoCeuDeDia() {
+		return this.c.level() instanceof ServerLevel s && DevilsDenTerra.ehMundoDevilsDen(s) && !JanelaDaNoite.podeHaver(s.getDayTime())
+				&& s.canSeeSky(BlockPos.containing(this.c.getEyePosition()));
+	}
+
+	// ---------------------------------------------------------------- a escuta e a pista do diretor
+
+	/**
+	 * Ela ouviu um barulho em {@code pos} (o {@code OuvidoDaCriatura}): a pista. Sem o alvo à vista, o ponto vira o último conhecido; quem
+	 * espreitava vai procurar. {@code quem}: o jogador que fez o barulho, se é de jogador (ela não sabe quem: só o ponto).
+	 */
+	public void ouviu(Vec3 pos, RaiosDaEscuta.Tipo tipo, @Nullable Player quem, double raio, double distancia) {
+		Fase f = this.c.fase();
+		if (!f.andando() || (f == Fase.CACA && this.alvoVisto)) {
+			return;
+		}
+		this.pista = pos;
+		this.tiqueDaPista = this.c.level().getGameTime();
+		this.pistaNova = true;
+		if (f == Fase.CACA) {
+			this.ultimaPosicao = pos;
+		} else if (f == Fase.ESPREITA) {
+			this.c.ordenar(Ordem.PROCURAR);
+		}
+	}
+
+	/** A pista da região que o diretor apontou (a V5): o ponto ao acaso a 12 a 24 blocos do jogador, nunca o bloco dele. */
+	public void darPista(BlockPos regiao) {
+		this.pista = Vec3.atBottomCenterOf(regiao);
+		this.tiqueDaPista = this.c.level().getGameTime();
+		this.pistaNova = true;
+		if (this.c.fase() == Fase.CACA && !this.alvoVisto) {
+			this.ultimaPosicao = this.pista;
+		}
+	}
+
+	/** A pista de agora (o som, o diretor, o último visto), ou null. */
+	@Nullable
+	public Vec3 pista() {
+		return this.pista != null ? this.pista : this.ultimaPosicao;
+	}
+
+	/** Há pista nova desde a última vez que a busca a pegou? (e a marca como pega) */
+	public boolean pegarPistaNova() {
+		boolean nova = this.pistaNova;
+		this.pistaNova = false;
+		return nova;
+	}
+
+	// ---------------------------------------------------------------- o que as metas leem
+
+	public boolean alvoVisto() {
+		return this.alvoVisto;
+	}
+
+	@Nullable
+	public Vec3 ultimaPosicao() {
+		return this.ultimaPosicao;
+	}
+
+	/** A presença estourou: o bote pelo flanco, mesmo no facho. */
+	public boolean presencaEstourou() {
+		return this.presenca >= this.numeros().presenca();
+	}
+
+	public int presenca() {
+		return this.presenca;
+	}
+
+	/** Zera a presença (o bote, o atordoado). */
+	public void zerarPresenca() {
+		this.presenca = 0;
+	}
+
+	/** A paciente está esperando parada antes de procurar? */
+	public boolean esperando() {
+		return this.esperaAte >= 0 && this.c.level().getGameTime() < this.esperaAte;
+	}
+
+	public boolean recuando() {
+		return this.recuoAte >= 0;
+	}
+
+	/** Pode recuar do facho agora (o intervalo entre um recuo e outro acabou)? */
+	public boolean podeRecuar() {
+		return this.c.level().getGameTime() >= this.recuoLivreEm;
+	}
+
+	/** O recuo do facho: {@code tiques} recuando (a marca RECUANDO, o evento 104), e o intervalo até o próximo. */
+	public void recuar(int tiques, int intervalo) {
+		long t = this.c.level().getGameTime();
+		this.recuoAte = t + tiques;
+		this.recuoLivreEm = t + tiques + intervalo;
+		this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.RECUANDO, true));
+		this.c.emitir(EventosDaCriatura.RECUO);
+	}
+
+	/** O tique do último aviso e do último bote (−1: nenhum): o {@code /dd} e os GameTests conferem o aviso antes do bote. */
+	public long ultimoAviso() {
+		return this.ultimoAviso;
+	}
+
+	public long ultimoBote() {
+		return this.ultimoBote;
+	}
+
+	/** A investida avisa (o giro, 12 a 20 tiques antes do bote). */
+	public void marcarAviso() {
+		this.ultimoAviso = this.c.level().getGameTime();
+	}
+
+	/** No bote (o {@code canDisableShield}: o golpe do bote desarma o escudo). */
+	public boolean emBote() {
+		return this.emBote;
+	}
+
+	public void setEmBote(boolean emBote) {
+		if (emBote && !this.emBote) {
+			this.ultimoBote = this.c.level().getGameTime();
+		}
+		this.emBote = emBote;
+	}
+
+	// ---------------------------------------------------------------- o dano, os degraus e a imunidade
+
+	/** A classe da causa para a imunidade: o fogo e o calor, ou o resto. */
+	public static Classe classe(DamageSource fonte) {
+		return fonte.is(DamageTypeTags.IS_FIRE) ? Classe.FOGO : Classe.DANO;
+	}
+
+	/** Imune agora a esta classe (desde a volta, de 8 a 15 s)? */
+	public boolean imune(Classe classe) {
+		long t = this.c.level().getGameTime();
+		return classe == Classe.FOGO ? t < this.imuneFogoAte : t < this.imuneDanoAte;
+	}
+
+	/** O golpe "sem efeito": o evento 105 (o baque surdo da V6), no máximo 1 a cada 10 tiques. */
+	public void semEfeito() {
+		long t = this.c.level().getGameTime();
+		if (t - this.ultimoSemEfeito >= SEM_EFEITO_A_CADA) {
+			this.ultimoSemEfeito = t;
+			this.c.emitir(EventosDaCriatura.SEM_EFEITO);
+		}
+	}
+
+	/** Guarda o dano que entrou (a janela do dano grande). */
+	public void registrarDano(float quanto) {
+		this.tiquesDoDano[this.proximoDano] = this.c.level().getGameTime();
+		this.quantosDoDano[this.proximoDano] = quanto;
+		this.proximoDano = (this.proximoDano + 1) % this.tiquesDoDano.length;
+	}
+
+	/** O dano dos últimos {@link #JANELA_DO_DANO} tiques. */
+	public float danoNaJanela() {
+		long t = this.c.level().getGameTime();
+		float soma = 0.0F;
+		for (int i = 0; i < this.tiquesDoDano.length; i++) {
+			if (this.quantosDoDano[i] > 0.0F && t - this.tiquesDoDano[i] <= JANELA_DO_DANO) {
+				soma += this.quantosDoDano[i];
+			}
+		}
+		return soma;
+	}
+
+	/** O degrau da causa: o fogo (qualquer dano de fogo ou calor), o grande (explosão, ou ≥ 40 na janela) ou o acumulado. */
+	public MaquinaDaCriatura.Degrau degrauDe(@Nullable DamageSource fonte) {
+		if (fonte != null && fonte.is(DamageTypeTags.IS_FIRE)) {
+			return MaquinaDaCriatura.Degrau.FOGO;
+		}
+		if ((fonte != null && fonte.is(DamageTypeTags.IS_EXPLOSION)) || this.danoNaJanela() >= DANO_GRANDE) {
+			return MaquinaDaCriatura.Degrau.GRANDE;
+		}
+		return MaquinaDaCriatura.Degrau.ACUMULADO;
+	}
+
+	/** O tempo sumida do fogo: de 45 a 120 s × 0,75 elevado às vezes anteriores na mesma noite, mínimo 20 s (conta pura). */
+	public static int tiquesDoFogo(int base, int fogosAntes) {
+		return Math.max(FOGO_PISO, (int) Math.round(base * Math.pow(FOGO_REPETE, Math.max(0, fogosAntes))));
+	}
+
+	/** O tempo sumida do dano grande, para o total (da queda à volta) ficar no sorteado de 300 a 600 tiques. */
+	public static int tiquesSumidaDoGrande(int total, int queda) {
+		return Math.max(20, total - queda - MaquinaDaCriatura.TIQUES_ENTERRANDO - MaquinaDaCriatura.TIQUES_EMERGINDO);
+	}
+
+	/** Quantos atordoados pelo fogo ela já teve nesta noite (a VOLTA). */
+	public int fogosNaNoite() {
+		return this.c.volta().getInt(VOLTA_FOGOS);
+	}
+
+	/** O atordoado começou: a presença, o recuo e o bote zeram. */
+	public void aoAtordoar() {
+		this.presenca = 0;
+		this.emBote = false;
+		if (this.recuoAte >= 0) {
+			this.recuoAte = -1;
+			this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.RECUANDO, false));
+		}
+		LivingEntity alvo = this.c.getTarget();
+		if (alvo != null) {
+			this.ultimoAlvo = alvo.getUUID();
+			if (this.ultimaPosicao == null) {
+				this.ultimaPosicao = alvo.position();
+			}
+		}
+	}
+
+	/**
+	 * A VOLTA MUDADA: escreve a história do atordoado na VOLTA (as voltas da V0, e desta frente os acumulados, os grandes, os fogos e a causa
+	 * da última) e liga a QUEIMADA no fogo. A V2 desenha a crosta, o toco que vira broto e o broto que cresce por estas chaves.
+	 */
+	public void registrarVolta(MaquinaDaCriatura.Degrau degrau) {
+		if (degrau == MaquinaDaCriatura.Degrau.NENHUM) {
+			return;
+		}
+		CompoundTag volta = Marcas.maisUmaVolta(this.c.volta());
+		String chave = switch (degrau) {
+			case FOGO -> VOLTA_FOGOS;
+			case GRANDE -> VOLTA_GRANDES;
+			default -> VOLTA_ACUMULADOS;
+		};
+		volta.putInt(chave, volta.getInt(chave) + 1);
+		volta.putString(VOLTA_CAUSA, chave);
+		this.c.setVolta(volta);
+		if (degrau == MaquinaDaCriatura.Degrau.FOGO) {
+			this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.QUEIMADA, true));
+		}
+	}
+
+	/**
+	 * Ela voltou a andar depois de um atordoado ou de um enterrar: a imunidade pela classe do degrau (de 8 a 15 s) e o alvo de volta (o
+	 * último, se vivo e a até 64 blocos: a CACA; senão a PROCURA no último ponto).
+	 */
+	public void aoVoltar(MaquinaDaCriatura.Degrau degrau) {
+		RandomSource r = this.c.getRandom();
+		long t = this.c.level().getGameTime();
+		int imune = IMUNE_MIN + r.nextInt(IMUNE_MAX - IMUNE_MIN + 1);
+		if (degrau == MaquinaDaCriatura.Degrau.FOGO) {
+			this.imuneFogoAte = t + imune;
+		} else if (degrau == MaquinaDaCriatura.Degrau.ACUMULADO || degrau == MaquinaDaCriatura.Degrau.GRANDE) {
+			this.imuneDanoAte = t + imune;
+		}
+		LivingEntity alvo = this.c.getTarget();
+		if ((alvo == null || !alvo.isAlive()) && this.ultimoAlvo != null) {
+			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
+			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+				this.c.setTarget(p);
+				alvo = p;
+			}
+		}
+		if (alvo != null && alvo.isAlive()) {
+			// ela retoma a caçada de onde ele está agora (a volta é a caça de novo; o "logo em seguida, ela volta a te perseguir")
+			this.ultimaPosicao = alvo.position();
+			this.ultimoVisto = t;
+			this.c.ordenar(Ordem.CACAR);
+		} else if (this.ultimaPosicao != null) {
+			this.pista = this.ultimaPosicao;
+			this.tiqueDaPista = t;
+			this.pistaNova = true;
+			this.c.ordenar(Ordem.PROCURAR);
+		}
+	}
+
+	/** O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. */
+	@Nullable
+	public LivingEntity alvoParaAVolta() {
+		LivingEntity alvo = this.c.getTarget();
+		if (alvo != null && alvo.isAlive() && alvo.level() == this.c.level()) {
+			return alvo;
+		}
+		if (this.ultimoAlvo != null) {
+			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
+			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	/** O tempo que falta de imunidade da classe (0: nenhuma). Para o {@code /dd} e os testes. */
+	public int imuneAinda(Classe classe) {
+		long t = this.c.level().getGameTime();
+		return (int) Math.max(0, (classe == Classe.FOGO ? this.imuneFogoAte : this.imuneDanoAte) - t);
+	}
+}

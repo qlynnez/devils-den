@@ -3,7 +3,8 @@
 	"package": "com.devilsden.criaturas.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"RastreioDaCriaturaMixin"
+		"RastreioDaCriaturaMixin",
+		"OuvidoDoMundoMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
