@@ -374,32 +374,51 @@ public final class AnimadorDaCriatura {
 	/**
 	 * O IK das ações pelos {@code "alvos"} (o punho onde o assado o punha): em TODAS as cadeias na ação {@code "ik": "alvos"} (o JSON não
 	 * traz a rotação delas); nas outras, só nas cadeias que NÃO são as do trailer (a V2 monta outra cadeia com os mesmos nomes e outra
-	 * geometria: a rotação assada da cadeia do trailer não leva o punho ao lugar), e a do trailer fica com a rotação do Blender, exata.
+	 * geometria: a rotação assada da cadeia do trailer não leva o punho ao lugar), e a do trailer fica com a rotação do Blender, exata. O
+	 * encaixe novo da V2 (sem trilha própria) segue a do encaixe do trailer mais perto ({@link #TRILHA_DO_ENCAIXE}).
 	 */
 	private static void alvosDaAcao(Estrutura e, Estado s, Tocando t, float agora, CriaturaDoVirus c, double[] rRaiz, double[] pRaiz, double peso) {
 		Acao a = t.pronta().acao(t.espelho());
-		if (a.alvos().isEmpty() || !a.ikDosAlvos() && s.doTrailer.isEmpty()) {
+		if (a.alvos().isEmpty()) {
 			return;
 		}
 		float tempo = a.tempo((agora - t.inicio()) / 20.0F * t.escala(), segura(a, c));
 		float[] v = new float[3];
-		for (java.util.Map.Entry<String, float[][]> k : a.alvos().entrySet()) {
+		double[] rt = Esqueleto.transposta(rRaiz);
+		for (Map.Entry<String, int[]> k : e.cadeias.entrySet()) {
 			String enc = k.getKey();
-			if (!a.ikDosAlvos() && s.doTrailer.getOrDefault(enc, true)) {
-				continue;
-			}
-			int[] cad = e.cadeias.get(enc);
+			int[] cad = k.getValue();
 			Integer punho = e.punhos.get(enc);
-			if (cad == null || punho == null || !e.partes[cad[0]].visible) {
+			boolean doTrailer = s.doTrailer.getOrDefault(enc, true);
+			if (punho == null || !e.partes[cad[0]].visible || !a.ikDosAlvos() && doTrailer) {
 				continue;
 			}
-			com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(k.getValue(), tempo, v);
-			double[] casa = Passada.casa(enc, true);
-			e.esq.ik(cad, punho, noMundo(rRaiz, pRaiz, v[0], v[1], v[2]), Esqueleto.aplicar(rRaiz, Passada.polo(enc, casa != null ? casa : new double[] {v[0], v[1], v[2]})), peso);
+			// a trilha do encaixe; o encaixe novo da V2 segue a do encaixe do trailer mais perto, deslocada pela diferença entre os ombros
+			String trilha = a.alvos().containsKey(enc) ? enc : TRILHA_DO_ENCAIXE.get(enc);
+			float[][] chaves = trilha == null ? null : a.alvos().get(trilha);
+			if (chaves == null) {
+				continue;
+			}
+			com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(chaves, tempo, v);
+			double[] alvo = noMundo(rRaiz, pRaiz, v[0], v[1], v[2]);
+			if (!trilha.equals(enc)) {
+				int[] dela = e.cadeias.get(trilha);
+				if (dela == null) {
+					continue;
+				}
+				double[] d = Esqueleto.menos(e.esq.pivo(cad[0]), e.esq.pivo(dela[0]));
+				alvo = new double[] {alvo[0] + d[0], alvo[1] + d[1], alvo[2] + d[2]};
+			}
+			double[] local = Esqueleto.aplicar(rt, Esqueleto.menos(alvo, pRaiz));
+			e.esq.ik(cad, punho, alvo, Esqueleto.aplicar(rRaiz, Passada.polo(enc, local)), peso);
 			e.mexida[cad[0]] = true;
 			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
 		}
 	}
+
+	/** A trilha que o encaixe novo da V2 segue nas ações (o encaixe do trailer mais perto: as costas e o peito pelo ombro, o quadril pelo pé). */
+	static final Map<String, String> TRILHA_DO_ENCAIXE = Map.of("d_e", "a_e", "d_d", "a_d", "e_e", "pe_e", "e_d", "pe_d", "f", "a_e", "g", "a_d",
+			"c_e", "b_e", "c_d", "b_d");
 
 	/** O comprimento da cadeia (px): a parte de cima e a de baixo do IK, cada uma do pivô ao pivô (rígidas: não dependem da pose). */
 	static double comprimento(Esqueleto q, int[] cad, int punho) {
