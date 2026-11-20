@@ -74,6 +74,8 @@ public final class SonsDosMateriais {
 	public static final SoundType VIDRO = new SoundType(0.4F, 1.0F, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_PLACE,
 			SoundEvents.GLASS_HIT, SoundEvents.GLASS_FALL);
 
+	/** Os materiais, na ordem do enum (o values() copia o array a cada chamada). */
+	private static final Material[] MATERIAIS = Material.values();
 	/** As tags {@code devilsden_nucleo:som/<material>} (o nome do material em minúsculas), na ordem do enum. */
 	private static final TagKey<Block>[] TAGS = criarTags();
 
@@ -82,9 +84,8 @@ public final class SonsDosMateriais {
 
 	@SuppressWarnings("unchecked")
 	private static TagKey<Block>[] criarTags() {
-		Material[] ms = Material.values();
-		TagKey<Block>[] tags = new TagKey[ms.length];
-		for (Material m : ms) {
+		TagKey<Block>[] tags = new TagKey[MATERIAIS.length];
+		for (Material m : MATERIAIS) {
 			tags[m.ordinal()] = TagKey.create(Registries.BLOCK, DevilsDenNucleo.id("som/" + m.name().toLowerCase(Locale.ROOT)));
 		}
 		return tags;
@@ -185,7 +186,7 @@ public final class SonsDosMateriais {
 	public static Material material(BlockState estado) {
 		SoundType som = estado.getSoundType();
 		Material daTag = null;
-		for (Material m : Material.values()) {
+		for (Material m : MATERIAIS) {
 			if (estado.is(TAGS[m.ordinal()])) {
 				if (tipo(m) == som) {
 					return m;
@@ -198,7 +199,7 @@ public final class SonsDosMateriais {
 		if (daTag != null) {
 			return daTag;
 		}
-		for (Material m : Material.values()) {
+		for (Material m : MATERIAIS) {
 			if (tipo(m) == som) {
 				return m;
 			}
