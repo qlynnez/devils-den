@@ -201,10 +201,61 @@ def fotos(pasta, saida):
     return 0
 
 
+def pecas_prancha(saida):
+    """A prancha das PEÇAS das famílias (o lab, antes do jogo): cada uma em 3/4, as faces sombreadas, no tamanho do desenho."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from criaturas import corpo as CP
+    from criaturas import partes_base as PB
+    pecas = PB.todas()
+    col, cel = 9, 150
+    img = Image.new("RGB", (col * cel, ((len(pecas) + col - 1) // col) * cel + 40), FUNDO)
+    d = ImageDraw.Draw(img)
+    f = _fonte(11)
+    d.text((10, 8), f"V2-p2: as {len(pecas)} peças das 10 famílias (em 3/4; a escala de cada uma enche o quadro)", fill=TEXTO, font=_fonte(18))
+    ry, rx = math.radians(35), math.radians(-25)
+    R = np.array([[math.cos(ry), 0, math.sin(ry)], [0, 1, 0], [-math.sin(ry), 0, math.cos(ry)]])
+    R = np.array([[1, 0, 0], [0, math.cos(rx), -math.sin(rx)], [0, math.sin(rx), math.cos(rx)]]) @ R
+    luz = np.array([0.4, -0.8, -0.45])
+    luz = luz / np.linalg.norm(luz)
+    faces = ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5))
+    for i, p in enumerate(pecas):
+        raiz = CP.montar(PB.bbmodel(p))
+        caixas = [c for _n, _b, c in CP.cantos_no_modelo(raiz)]
+        pts = np.concatenate(caixas) @ R.T
+        mn, mx = pts.min(axis=0), pts.max(axis=0)
+        k = (cel - 40) / max(1e-6, max(mx[0] - mn[0], mx[1] - mn[1]))
+        cx, cy = (i % col) * cel + cel / 2, (i // col) * cel + 40 + (cel - 20) / 2
+        poligonos = []
+        for c in caixas:
+            q = c @ R.T
+            centro = q.mean(axis=0)
+            for fc in faces:
+                v = q[list(fc)]
+                n = np.cross(v[1] - v[0], v[2] - v[0])
+                if np.linalg.norm(n) < 1e-9:
+                    continue
+                n = n / np.linalg.norm(n)
+                if np.dot(n, v.mean(axis=0) - centro) < 0:
+                    n = -n
+                if n[2] > 0:                          # a câmera olha para +z: a face que aponta para ela tem o n z negativo
+                    continue
+                tom = int(60 + 120 * max(0.0, float(np.dot(n, -luz))))
+                poligonos.append((float(v[:, 2].mean()), [(cx + (a - (mn[0] + mx[0]) / 2) * k, cy + (b - (mn[1] + mx[1]) / 2) * k) for a, b in v[:, :2]], tom))
+        for _z, pol, tom in sorted(poligonos, key=lambda t: -t[0]):
+            d.polygon(pol, fill=(tom, tom - 8, tom - 12), outline=(20, 20, 20))
+        d.text(((i % col) * cel + 6, (i // col) * cel + 40 + cel - 18), p.nome, fill=TEXTO, font=f)
+    arq = os.path.join(saida, "prancha_v2p2_pecas.png")
+    img.save(arq)
+    print("a prancha das peças:", arq)
+    return 0
+
+
 def main(argv):
-    if not argv or argv[0].startswith("--") and argv[0] != "--fotos":
+    if not argv or argv[0].startswith("--") and argv[0] not in ("--fotos", "--pecas"):
         print(__doc__)
         return 2
+    if argv[0] == "--pecas":
+        return pecas_prancha(argv[argv.index("--saida") + 1] if "--saida" in argv else SAIDA)
     if argv[0] == "--fotos":
         return fotos(argv[1], argv[argv.index("--saida") + 1] if "--saida" in argv else SAIDA)
     pasta = argv[0]
@@ -250,6 +301,7 @@ def main(argv):
     print(f"as silhuetas de longe (o nível 2, de lado, {n} criaturas, {len(pares)} pares): a IoU mediana {np.median(vals):.3f}, o p95 "
           f"{np.percentile(vals, 95):.3f}, a maior {vals.max():.3f}; os pares acima de 0,8: {acima} ({100.0 * acima / len(pares):.2f}%)")
     print(f"a altura (m): {min(alturas):.2f} a {max(alturas):.2f}; a largura de frente (m): {min(larguras):.2f} a {max(larguras):.2f}")
+    print("os 12 pares mais parecidos (os índices da prancha e a IoU):", ", ".join(f"{a}-{b} ({v:.2f})" for v, a, b in pares[:12]))
     # 3. os 12 pares mais parecidos
     pw, ph = 2 * 300, 150
     img2 = Image.new("RGB", (2 * pw, 6 * ph + 40), FUNDO)

@@ -595,9 +595,10 @@ public final class MontagemDoFenotipo {
 				double dobra;
 				switch (jeito) {
 					case ERGUIDO -> {
-						elev = Math.toRadians(s.entre(35, 75));
+						// erguido e curvado por cima, como uma garra (a curva de uma junta a outra, no máximo 150° no braço inteiro)
+						elev = Math.toRadians(s.entre(30, 65));
 						dir = fora;
-						dobra = s.entre(15, 35);
+						dobra = -Math.min(s.entre(20, 38), 150.0F / Math.max(1, n - 1));
 					}
 					case PARA_FRENTE -> {
 						elev = Math.toRadians(s.entre(-5, 22));
@@ -625,7 +626,7 @@ public final class MontagemDoFenotipo {
 					}
 					double a = Math.toRadians(jeito == Jeito.ENCOLHIDO ? (k == 0 ? dobra : -dobra * 0.6) * sinal : dobra * sinal);
 					d = unit(girar(d, eixo, a));
-					if (jeito == Jeito.ERGUIDO || jeito == Jeito.ENCOLHIDO) {
+					if (jeito == Jeito.ENCOLHIDO) {
 						sinal = -sinal;
 					}
 				}
