@@ -395,8 +395,11 @@ class LootNosMoveisTest {
 						Integer::sum);
 			}
 			Map<Papel, Integer> c = conta.get(m);
-			double outro = c.getOrDefault(LootNosMoveis.ACHADOS.get(m).papel(), 0) / 20_000.0;
-			assertTrue(Math.abs(outro - LootNosMoveis.ACHADOS.get(m).chance()) < 0.015, m + ": o achado longe da conta: " + c);
+			for (LootNosMoveis.Achado a : LootNosMoveis.ACHADOS.get(m)) {
+				assertNotEquals(LootNosMoveis.doGuarda(GuardaDaMobilia.papel(m)), a.papel(), m + ": o achado é o papel dele");
+				double outro = c.getOrDefault(a.papel(), 0) / 20_000.0;
+				assertTrue(Math.abs(outro - a.chance()) < 0.015, m + ": o achado " + a + " longe da conta: " + c);
+			}
 			assertTrue(c.getOrDefault(LootNosMoveis.doGuarda(GuardaDaMobilia.papel(m)), 0) > 10_000, m + ": o papel dele não é o principal: " + c);
 		}
 		// o móvel sem a linha guarda só o papel dele

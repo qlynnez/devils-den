@@ -369,12 +369,14 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/** O rumo do móvel (0 norte, 1 leste, 2 sul, 3 oeste) que olha para 'frente'; para cima e para baixo, o norte. */
 	static int rumoDaRede(Direction frente) {
-		for (int r = 0; r < 4; r++) {
-			if (BlocoMovel.direcao(r) == frente) {
-				return r;
-			}
-		}
-		return 0;
+		// o inverso do BlocoMovel.direcao, sem tocar no BlocoMovel: a classe do bloco inicia o registro do jogo ("Not bootstrapped" no teste
+		// sem o jogo; a ressalva do integrador de 20/11/2026)
+		return switch (frente) {
+			case EAST -> 1;
+			case SOUTH -> 2;
+			case WEST -> 3;
+			default -> 0;
+		};
 	}
 
 	/**

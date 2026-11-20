@@ -1,5 +1,6 @@
 package com.devilsden.decoracao;
 
+import java.util.List;
 import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
@@ -83,24 +84,28 @@ public final class LootNosMoveis {
 	 * O ACHADO DE OUTRO PAPEL de cada móvel (PROPOSTA, aceita pelo integrador em 20/11/2026): a variedade dentro do papel, e os 25 papel × nível
 	 * com móvel (sem ele, a ARMA de T0 a T2 e o REMÉDIO de T0 e de T4 ficariam sem nenhum). O móvel sem a linha guarda só o papel dele.
 	 */
-	static final Map<Mobilia, Achado> ACHADOS = Map.of(
+	static final Map<Mobilia, List<Achado>> ACHADOS = Map.ofEntries(
 			// a caixinha de remédios no armário da cozinha
-			Mobilia.ARMARIO_DE_COZINHA, new Achado(Papel.REMEDIO, 0.15),
+			Map.entry(Mobilia.ARMARIO_DE_COZINHA, List.of(new Achado(Papel.REMEDIO, 0.15))),
 			// o facão no alto do guarda-roupa
-			Mobilia.GUARDA_ROUPA, new Achado(Papel.ARMA, 0.08),
-			// o armário do segurança
-			Mobilia.ARMARIO_DE_ACO, new Achado(Papel.ARMA, 0.06),
-			// o facão de mato do resgate
-			Mobilia.ARMARIO_DE_BOMBEIRO, new Achado(Papel.ARMA, 0.15),
+			Map.entry(Mobilia.GUARDA_ROUPA, List.of(new Achado(Papel.ARMA, 0.08))),
+			// o armário do segurança; o kit de primeiros socorros (a ressalva de 20/11/2026: o REMÉDIO de T3 sem nenhum móvel)
+			Map.entry(Mobilia.ARMARIO_DE_ACO, List.of(new Achado(Papel.ARMA, 0.06), new Achado(Papel.REMEDIO, 0.06))),
+			// o facão de mato do resgate; a marmita do plantão (a ressalva: a COMIDA de T2 sem nenhum móvel)
+			Map.entry(Mobilia.ARMARIO_DE_BOMBEIRO, List.of(new Achado(Papel.ARMA, 0.12), new Achado(Papel.COMIDA, 0.10))),
 			// o kit de primeiros socorros do soldado
-			Mobilia.BAU_DE_PE_DE_CAMA, new Achado(Papel.REMEDIO, 0.15),
+			Map.entry(Mobilia.BAU_DE_PE_DE_CAMA, List.of(new Achado(Papel.REMEDIO, 0.15))),
 			// a gaveta dos remédios
-			Mobilia.GAVETEIRO, new Achado(Papel.REMEDIO, 0.15),
-			Mobilia.CRIADO_MUDO, new Achado(Papel.REMEDIO, 0.20),
+			Map.entry(Mobilia.GAVETEIRO, List.of(new Achado(Papel.REMEDIO, 0.15))),
+			Map.entry(Mobilia.CRIADO_MUDO, List.of(new Achado(Papel.REMEDIO, 0.20))),
+			// o lanche esquecido na gaveta do arquivo
+			Map.entry(Mobilia.ARQUIVO_DE_ACO, List.of(new Achado(Papel.COMIDA, 0.08))),
+			// a marmita guardada na geladeira das vacinas
+			Map.entry(Mobilia.GELADEIRA_DE_VACINAS, List.of(new Achado(Papel.COMIDA, 0.10))),
 			// o facão na bancada
-			Mobilia.BANCADA_DE_FERRAMENTAS, new Achado(Papel.ARMA, 0.10),
+			Map.entry(Mobilia.BANCADA_DE_FERRAMENTAS, List.of(new Achado(Papel.ARMA, 0.10))),
 			// o tambor de mantimentos
-			Mobilia.TAMBOR, new Achado(Papel.COMIDA, 0.15));
+			Map.entry(Mobilia.TAMBOR, List.of(new Achado(Papel.COMIDA, 0.15))));
 
 	/**
 	 * O lugar onde o móvel nasce: o NÍVEL (T0 a casa ... T4 a base), a CHANCE do fechado e, no paiol, o PAPEL de todos os guardados dele
@@ -189,9 +194,17 @@ public final class LootNosMoveis {
 	 * outro do ACHADOS.
 	 */
 	public static Papel papel(Mobilia m, long h) {
-		Achado a = ACHADOS.get(m);
-		if (a != null && dado(h ^ SAL_DO_ACHADO_DO_MOVEL) < a.chance()) {
-			return a.papel();
+		List<Achado> achados = ACHADOS.get(m);
+		if (achados != null) {
+			// um dado só para os achados do móvel: cada um na sua faixa, em seguida (as chances somam menos de 1)
+			double u = dado(h ^ SAL_DO_ACHADO_DO_MOVEL);
+			double ate = 0;
+			for (Achado a : achados) {
+				ate += a.chance();
+				if (u < ate) {
+					return a.papel();
+				}
+			}
 		}
 		return doGuarda(GuardaDaMobilia.papel(m));
 	}
