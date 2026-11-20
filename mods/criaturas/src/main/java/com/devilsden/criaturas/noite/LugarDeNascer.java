@@ -100,7 +100,7 @@ public final class LugarDeNascer {
 			}
 		}
 		boolean mole = chaoMole(level, p);
-		boolean ceu = ceuAtras(level, jogador.getEyePosition(), cabeca);
+		boolean ceu = ceuAtras(level, jogador, cabeca);
 		boolean fogo = fogoPerto(level, p);
 		int luz = level.getBrightness(LightLayer.BLOCK, p);
 		boolean borda = luz >= 1 && luz <= 6;
@@ -178,8 +178,12 @@ public final class LugarDeNascer {
 		return level.getBlockState(pes.below()).is(BlockTags.MINEABLE_WITH_SHOVEL);
 	}
 
-	/** O céu atrás: ela na altura do olho ou acima, e nada na linha do olho por 32 blocos atrás dela. */
-	static boolean ceuAtras(ServerLevel level, Vec3 olho, Vec3 cabeca) {
+	/**
+	 * O céu atrás: ela na altura do olho ou acima, e nada na linha do olho por 32 blocos atrás dela. ⚑ O {@code ClipContext} do 1.20.1 pede a
+	 * entidade (o contexto de colisão chama o {@code isDescending} dela): a nula derrubou o servidor na rodada 1 da V5 (20/11/2026).
+	 */
+	static boolean ceuAtras(ServerLevel level, ServerPlayer jogador, Vec3 cabeca) {
+		Vec3 olho = jogador.getEyePosition();
 		if (cabeca.y < olho.y - 1.0) {
 			return false;
 		}
@@ -189,7 +193,7 @@ public final class LugarDeNascer {
 		if (!level.isPositionEntityTicking(BlockPos.containing(ate))) {
 			return false;
 		}
-		return level.clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS;
+		return level.clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType() == HitResult.Type.MISS;
 	}
 
 	/** Um fogo aceso a ≤ 4 blocos (a fogueira, o fogo do chão): ela se lê na luz dele. */

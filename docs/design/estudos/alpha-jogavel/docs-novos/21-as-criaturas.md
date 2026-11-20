@@ -661,7 +661,21 @@ acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já c
 
 ### 6.10 O que o medido mostrou
 
-(a preencher pela rodada)
+**Sem o jogo (a vaga leve, 20/11/2026 04:25): 18 de 18** (`MilNoitesTest` 6, `EscaladaEMemoriaTest` 6, `MenteDaNoiteTest` 6).
+
+| a prova | o medido |
+|---|---|
+| as 1.000 noites por degrau (N1 a N9, no Normal, o mundo de brinquedo) | os sinais de 4 a 8 e os vultos de 1 a 3 em 100% das noites; a 1ª pista na faixa (N1-N2: 60 a 150 s; N3+: 30 a 90 s) em 100%; nenhum par de alarmes falsos a < 120 s; nenhum pedido de nascer fora de [12.600, 22.500]; nenhuma caçadora enterrada antes das 23.000 fora da graça; a revelação e o ensino em 100% das N1 e em 0% das outras; a caçada da N3+ em 100%; a espreitadora em 100% das N5+ e em 0% antes |
+| a N2 (a caçada em ~70%) | dentro de 650 a 750 em 1.000; no Fácil (× 0,7), dentro de 440 a 540 |
+| o Pacífico | 0 pedidos em 1.000 noites |
+| a noite pesada | 2 caçadoras na N4 e 3 na N8, com o presságio; nenhuma antes da N4; em 1.000 noites seguidas de 20 jogadores, a fração entre 1/9 e 1/5, nunca duas seguidas |
+| a graça | depois de pego, só os alarmes falsos, o chamado e o Medo zerado |
+| o salto do relógio (de 14.000 para 20.000) | no segundo do salto, no máximo 2 sinais (o do segundo e o aviso da caçada atrasada); nada fora da janela |
+| a memória pela escolha da V2 | 1.000 noites sem nenhuma assinatura repetida para o mesmo jogador |
+| as regras da mente | a intensidade (os limites 0 e 100, o +10 a cada 10 s); a pista depois de 8 a 20 s, a 12 + 12 × intensidade/100; o Medo só na subida; a Escuridão nunca sem a caçadora perto; a contida da N8 e a soltura; as bordas do título; o mesmo plano para a mesma semente |
+| ⚑ o achado da medida | numa N2 sem caçada, os alarmes falsos sorteados ao acaso ocupavam a janela e o 4º sinal não cabia (o espaço de 120 s): o mínimo de 4 passou a entrar encaixado da esquerda, e só os de sobra ao acaso |
+
+(a rodada no jogo: a preencher)
 
 ### 6.11 O que ainda não está aqui
 
