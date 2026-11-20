@@ -166,9 +166,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
   chave é o de baixo).
-- **O bloco posto pelo jogador nasce marcado:** o clique com o item de um bloco que guarda marca o lugar da colocação (o mesmo
-  `BlockPlaceContext` do `BlockItem.place`) com o `Vasculhar` a chance 0. Sem isso, quebrar a caixa aberta e pô-la de novo (o item põe a
-  forma 0, a fechada) daria o loot outra vez.
+- **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
+  (quebrar a caixa aberta e pô-la de novo, que o item põe na forma 0, a fechada, daria o loot outra vez) e o integrador o pôs no tronco
+  para todos os mods; o `GameTestsL3` prova o central nos blocos das Ruínas.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
 - **A tag** `devilsden_ruinas:vasculhaveis` das Ruínas tem os 13 que guardam (o censo da L0 conta os blocos dela em toda forma: o contêiner
   inteiro, com o lado; a conta por lugar é o `/dd loot ruinas contar`).

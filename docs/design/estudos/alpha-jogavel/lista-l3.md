@@ -19,9 +19,10 @@ cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidato
   75%, entulho 92%, roupa 41%, carga 0%). **O medido vale** (o `/dd loot ruinas contar` e a rodada).
 - **O mesmo achado no mesmo lugar:** a semente é a do mundo e da posição (a da L0). No bloco de vários (a porta do contêiner, a banca de
   jornal, a caçamba de entulho, o guichê), o sorteio é no bloco-chave do grupo: clicar em qualquer pedaço dá o mesmo achado, uma vez.
-- **Contra o abuso:** o lugar onde o JOGADOR põe um bloco vasculhável nasce marcado como já revirado (o clique com o item na mão marca o
-  lugar da colocação antes de o jogo pôr o bloco). Sem isso, quebrar a caixa aberta e pô-la de novo (o item põe a forma 0, a fechada)
-  daria o loot outra vez. Só o que a geração pôs guarda.
+- **Contra o abuso:** o lugar onde o JOGADOR põe um bloco vasculhável nasce marcado como já revirado. Sem isso, quebrar a caixa aberta e
+  pô-la de novo (o item põe a forma 0, a fechada) daria o loot outra vez. A marca é a central do `Vasculhar` (a L0, desde o `86a3e79f`: o
+  gancho de colocação para a tag inteira dos vasculháveis, de todos os mods; a ressalva da L3 de 20/11/2026, a decisão (b) do integrador).
+  Só o que a geração pôs guarda.
 - **Não vasculha:** o espectador; quem agacha com item na mão (como o jogo faz com o `use`); a mão de trás.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco (o material dele) no lugar vasculhado. O contrato é da S0.
 - **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estão desenhadas).

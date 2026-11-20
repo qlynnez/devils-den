@@ -201,7 +201,11 @@ public class GameTestsL3 implements FabricGameTest {
 		t.succeed();
 	}
 
-	/** O bloco que o jogador põe nasce marcado: a caixa fechada posta à mão não solta (o abuso de quebrar a aberta e pôr de novo). */
+	/**
+	 * O bloco que o jogador põe nasce marcado: a caixa fechada posta à mão não solta (o abuso de quebrar a aberta e pôr de novo). A marca é a
+	 * central do Vasculhar (o gancho de colocação da L0 para a tag vasculhaveis): este teste a prova nos blocos das Ruínas, pelo evento
+	 * inteiro do UseBlockCallback (o gancho da L0 e o clique da L3).
+	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oBlocoPostoPeloJogadorNasceMarcado(GameTestHelper t) {
 		chao(t);

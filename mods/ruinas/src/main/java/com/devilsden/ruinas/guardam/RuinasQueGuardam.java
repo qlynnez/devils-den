@@ -24,9 +24,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,9 +43,10 @@ import net.minecraft.world.phys.BlockHitResult;
  * da S0). O callback roda antes do {@code use} do bloco e antes da conferência do espectador (o javadoc dele): aqui se confere o espectador,
  * a mão de trás e o agachado com item (como o {@code ServerPlayerGameMode.useItemOn} faz com o {@code use}).
  * <p>
- * CONTRA O ABUSO: o lugar onde o jogador põe um bloco que guarda nasce marcado (o mesmo clique, com o item na mão, marca o lugar da
- * colocação antes de o jogo pôr o bloco): o item põe a forma 0, que é a fechada da caixa militar, e quebrar a aberta e pô-la de novo daria o
- * loot outra vez. Só o que a geração pôs guarda.
+ * CONTRA O ABUSO: o lugar onde o jogador põe um bloco que guarda nasce marcado pela marca central do Vasculhar (o gancho de colocação da
+ * L0 para a tag devilsden_ruinas:vasculhaveis, desde o 86a3e79f; a ressalva da L3 de 20/11/2026): o item põe a forma 0, que é a fechada da
+ * caixa militar, e quebrar a aberta e pô-la de novo daria o loot outra vez. O Vasculhar confere a marca do anexo antes de tudo, também nos
+ * blocos que se vasculham pela forma. Só o que a geração pôs guarda.
  */
 public final class RuinasQueGuardam {
 	/** O que o clique deu. */
@@ -127,7 +125,6 @@ public final class RuinasQueGuardam {
 				return InteractionResult.CONSUME;
 			}
 		}
-		marcarOQueOJogadorPoe(jogador, level, mao, acerto);
 		return InteractionResult.PASS;
 	}
 
@@ -213,31 +210,6 @@ public final class RuinasQueGuardam {
 	static void tocarSom(ServerLevel level, BlockPos pos, BlockState estado) {
 		SoundType som = estado.getSoundType();
 		level.playSound(null, pos, som.getHitSound(), SoundSource.BLOCKS, 0.6F, som.getPitch() * 0.8F);
-	}
-
-	/**
-	 * Marca o lugar onde o jogador vai pôr um bloco que guarda (o item na mão é o de um deles): o bloco posto à mão nunca guarda. A marca é a
-	 * do Vasculhar com a chance 0 (marca sem sortear). O lugar sai do mesmo BlockPlaceContext que o BlockItem.place usa; se o jogo não puser
-	 * (o use de outro bloco, o lugar ocupado), a marca fica num lugar vazio, sem efeito.
-	 */
-	private static void marcarOQueOJogadorPoe(Player jogador, Level level, InteractionHand mao, BlockHitResult acerto) {
-		if (!(level instanceof ServerLevel servidor)) {
-			return;
-		}
-		ItemStack item = jogador.getItemInHand(mao);
-		if (!(item.getItem() instanceof BlockItem bi) || !Indice.POR_BLOCO.containsKey(bi.getBlock())) {
-			return;
-		}
-		BlockPlaceContext contexto = bi.updatePlacementContext(new BlockPlaceContext(jogador, mao, item, acerto));
-		if (contexto == null || !contexto.canPlace()) {
-			return;
-		}
-		BlockPos onde = contexto.getClickedPos();
-		if (servidor.isOutsideBuildHeight(onde)) {
-			return;
-		}
-		Candidato c = Indice.POR_BLOCO.get(bi.getBlock());
-		Vasculhar.vasculhar(servidor, onde, null, null, c.formas().get(0).tabela(), 0.0, null);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------ os grupos
