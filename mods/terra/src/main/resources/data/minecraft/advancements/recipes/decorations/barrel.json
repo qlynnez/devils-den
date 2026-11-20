@@ -1,0 +1,12 @@
+{
+  "_devilsden": "a Alpha (19/11/2026): nenhum baú do jogo; a condição é sempre falsa e a Fabric API tira o arquivo do jogo (a lista: docs/design/estudos/alpha-jogavel/lista-l0.md)",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:any_mod_loaded",
+        "values": ["minecraft"]
+      }
+    }
+  ]
+}
