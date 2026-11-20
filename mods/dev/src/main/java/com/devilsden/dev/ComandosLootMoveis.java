@@ -59,6 +59,8 @@ import net.minecraft.world.phys.Vec3;
  * olhando para ele, e guarda o lugar (o "último achado");</li>
  * <li>{@code usar}: o clique com o botão direito do jogador no último achado (o vasculhar, a cama), com o antes e o depois no chat e no log:
  * o estado, os itens soltos, a marca do anexo, o renascer;</li>
+ * <li>{@code amostra MOVEL VEZES}: o clique do jogador nos VEZES lugares mais perto do vasculhável que guardam e não foram revirados:
+ * quantos soltaram algo e o quê (a medida da chance no jogo);</li>
  * <li>{@code onde}: o lugar do jogador e o renascer gravado (a prova da cama, depois do {@code kill} com o doImmediateRespawn);</li>
  * <li>{@code contar RAIO NOME}: o censo dos móveis que guardam nos chunks carregados: por móvel, quantos, quantos vazios pelo desenho e,
  * nos guardados, quantos com a tabela; os blocos com ficha por chunk (a mediana, o p99, o máximo, os acima de 128); um vasculhável ou um
@@ -84,6 +86,8 @@ final class ComandosLootMoveis {
 				.then(Commands.literal("perto").then(Commands.argument("movel", StringArgumentType.word())
 						.then(Commands.argument("raio", IntegerArgumentType.integer(1, 512)).executes(ComandosLootMoveis::perto))))
 				.then(Commands.literal("usar").executes(ComandosLootMoveis::usar))
+				.then(Commands.literal("amostra").then(Commands.argument("movel", StringArgumentType.word())
+						.then(Commands.argument("vezes", IntegerArgumentType.integer(1, 500)).executes(ComandosLootMoveis::amostra))))
 				.then(Commands.literal("onde").executes(ComandosLootMoveis::onde))
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(1, 512))
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootMoveis::contar)))))));
@@ -211,6 +215,56 @@ final class ComandosLootMoveis {
 				Vasculhar.jaVasculhado(level, lugar) ? "sim" : "não", jogador.getRespawnPosition() == null ? "nenhum"
 						: jogador.getRespawnPosition().toShortString(), jogador.isRespawnForced() ? " (forçado)" : ""));
 		return 1;
+	}
+
+	/**
+	 * A AMOSTRA do vasculhar no mundo: o clique do jogador nos VEZES lugares mais perto do móvel (nos chunks carregados, até 192 blocos) que
+	 * guardam e ainda não foram revirados; quantos soltaram algo e o quê (os itens soltos somem depois de contados). A medida da chance no
+	 * jogo (a Q37 × o vazio da tabela).
+	 */
+	private static int amostra(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Mobilia m = movel(StringArgumentType.getString(ctx, "movel"));
+		if (m == null || GuardaDaMobilia.jeito(m) != GuardaDaMobilia.Jeito.VASCULHAR) {
+			return falha(ctx, "não é um vasculhável: " + StringArgumentType.getString(ctx, "movel"));
+		}
+		int vezes = IntegerArgumentType.getInteger(ctx, "vezes");
+		ServerLevel level = jogador.serverLevel();
+		BlockPos centro = jogador.blockPosition();
+		List<BlockPos> lugares = new ArrayList<>();
+		for (LevelChunk chunk : carregados(level, centro, 192)) {
+			for (BlockPos p : doMovel(chunk, m)) {
+				BlockState e = level.getBlockState(p);
+				boolean duplo = e.hasProperty(BlocoMovelDuplo.PARTE);
+				if (duplo && e.getValue(BlocoMovelDuplo.PARTE) != BlocoMovelDuplo.Parte.CABECEIRA || UsoDaMobilia.vazioPeloDesenho(m, e)
+						|| Vasculhar.jaVasculhado(level, p)) {
+					continue;
+				}
+				lugares.add(p);
+			}
+		}
+		lugares.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(centro)));
+		int revirados = 0, comAlgo = 0;
+		Map<String, Integer> itens = new java.util.TreeMap<>();
+		for (BlockPos p : lugares.subList(0, Math.min(vezes, lugares.size()))) {
+			AABB caixa = new AABB(p).inflate(2);
+			java.util.Set<ItemEntity> antes = new java.util.HashSet<>(level.getEntitiesOfClass(ItemEntity.class, caixa));
+			level.getBlockState(p).use(level, jogador, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(p), Direction.UP, p, false));
+			revirados++;
+			boolean achou = false;
+			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, caixa)) {
+				if (!antes.contains(item)) {
+					achou = true;
+					itens.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).getPath(),
+							item.getItem().getCount(), Integer::sum);
+					item.discard();
+				}
+			}
+			comAlgo += achou ? 1 : 0;
+		}
+		dizer(ctx, String.format(Locale.ROOT, "[dd] loot moveis amostra %s: %d revirados (de %d que guardam e não foram revirados), %d com algo"
+				+ " (%.0f%%); os itens: %s", m.id(), revirados, lugares.size(), comAlgo, revirados == 0 ? 0.0 : 100.0 * comAlgo / revirados, itens));
+		return revirados;
 	}
 
 	private static int onde(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

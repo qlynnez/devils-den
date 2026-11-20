@@ -218,3 +218,15 @@ chão firme embaixo; nos de dois blocos, em volta das duas metades). A mensagem 
   das tabelas seguram; a medida no jogo diz. A troca do tamanho num mundo de antes (acima).
 - **As perguntas do dono** que tocam aqui seguem o padrão do plano: Q22 (as camas marcam: sim, e a rede como PROPOSTA), Q36 (quem
   abre a tela e quem se vasculha: esta lista), Q37 (a chance: 25%).
+
+## 6. O medido (20/11/2026, as rodadas `alpha-l1p2` e `alpha-l1p2-b`; a semente 20261003)
+
+- **As telas:** 5 (o criado-mudo, o funil), 9 (o gaveteiro, o armário de remédios, o de cozinha: o ejetor), 18 (a geladeira, o
+  guarda-roupa, o armário de armas, a estante nova), 27 (o guarda-volumes do terminal); os 5 papéis com o loot do pacote 1 dentro.
+- **O vasculhar** (40 lugares de cada, o `/dd loot moveis amostra`): a gôndola 28%, o fogão 20%, a mesa de baia 18%, a arara 28%, a
+  prateleira de remédios 13%, o saco de lixo 8% (a conta: de ~6 a ~24%). A marca no anexo sobreviveu ao chunk descarregar e voltar.
+- **A cama:** marcou o renascer ao lado; o jogador renasceu ali.
+- **O contar** (729 chunks no centro da metrópole): 18 tipos de guardado (3.194), 52 de vasculhável (8.551), as 7 camas (636); as fichas
+  por chunk: a mediana 3, o p99 25, o máximo 29. Nenhum zero de desenho: os 4 "só nas formas vazias" tinham 1 na amostra (o carro de
+  limpeza, o forno, a lavadora) ou são o raro de 1 em 10 (o cofre fechado).
+

@@ -1368,8 +1368,17 @@ que o `Interiores` põe é do pacote 1 (o `Mobiliar` e os `Interiores*`); aqui, 
   mochila, da gôndola, da gôndola tombada e da esteira de dois blocos; a cama que marca e o renascer ali, pelo `PlayerList.respawn`).
 - **No jogo** (o `ComandosLootMoveis` do devilsden_dev): `/dd loot moveis perto MOVEL RAIO` (o mais perto que guarda, nos chunks
   carregados: o jogador na frente dele), `abrir` e `abrir X Y Z` (a tela, para a foto), `usar` (o clique do jogador, com o antes e o
-  depois), `onde` (o renascer gravado) e `contar RAIO NOME` (por móvel: quantos, os vazios pelo desenho, os guardados com a tabela; as
-  fichas por chunk); o roteiro `mods/dev/roteiros/alpha-l1p2.txt` (o mundo `teste_alpha_l1p2`, a semente 20261003).
+  depois), `onde` (o renascer gravado), `contar RAIO NOME` (por móvel: quantos, os vazios pelo desenho, os guardados com a tabela; as
+  fichas por chunk) e `amostra MOVEL VEZES` (o clique em VEZES lugares que guardam: quantos soltam e o quê); os roteiros
+  `mods/dev/roteiros/alpha-l1p2.txt` e `alpha-l1p2-b.txt` (os mundos `teste_alpha_l1p2` e `teste_alpha_l1p2_b`, a semente 20261003).
+- **O medido** (20/11/2026, as rodadas `alpha-l1p2` e `alpha-l1p2-b`, os mundos novos da semente 20261003, "criando o mundo" no log): a
+  tela de cada tamanho no jogo (o criado-mudo no funil, o gaveteiro, o armário de remédios e o de cozinha no ejetor, a geladeira, o
+  guarda-roupa, o armário de armas e a estante nova no baú de 2 fileiras, o guarda-volumes do terminal no de 3), com o loot do pacote 1
+  dentro de cada papel; o vasculhar de 40 lugares de cada papel (a gôndola 28%, o fogão 20%, a mesa de baia 18%, a arara 28% com as botas,
+  o capacete e as calças de couro, a prateleira de remédios 13% com o mel, o saco de lixo 8%: a conta, 25% × o vazio da tabela, de 6 a
+  24%); a prateleira marcada no anexo seguiu marcada depois de o chunk descarregar e voltar; a cama de solteiro marcou o renascer no bloco
+  ao lado, e o jogador renasceu ali (o kill com o doImmediateRespawn). O contar no centro da metrópole (729 chunks): 3.194 guardados de
+  18 tipos, 8.551 vasculháveis de 52 tipos, 636 camas; as fichas por chunk: a mediana 3, o p99 25, o máximo 29 (nenhum acima de 128).
 
 ## Onde quebra, e como se percebe
 - **O cubo roxo no jogo:** um móvel no enum sem os JSON (rodar `python lab/gera_decoracao.py`); o BlocosDaDecoracaoTest reprova antes.

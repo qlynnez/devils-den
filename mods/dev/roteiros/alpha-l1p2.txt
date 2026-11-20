@@ -69,7 +69,15 @@ distancia 12
 sincronizar 2000
 comando dd loot moveis usar
 esperar 20
-# 3. a cama: marca o renascer no bloco livre ao lado; o kill (o doImmediateRespawn) e o renascer ali
+# 3. a medida: os móveis que guardam nos chunks carregados (o zero, as fichas por chunk) e o censo da L0 (os baús do jogo)
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+comando dd loot moveis contar 192 l1p2_metropole
+sincronizar 2000
+comando dd loot censo 128 l1p2_censo
+aguardar_arquivo saida/l1p2_censo/PRONTO 6000
+# 4. a cama (por último: o kill) marca o renascer no bloco livre ao lado; o kill (o doImmediateRespawn) e o renascer ali
 comando dd loot moveis perto cama_de_solteiro 192
 sincronizar 400
 comando dd loot moveis usar
@@ -80,12 +88,4 @@ esperar 120
 comando dd loot moveis onde
 esperar 20
 foto l1p2_cama_renasceu
-# 4. a medida: os móveis que guardam nos chunks carregados (o zero, as fichas por chunk) e o censo da L0 (os baús do jogo)
-comando dd metropole ir rotatoria 0 cima 0 6
-sincronizar 8000
-esperar 300
-comando dd loot moveis contar 192 l1p2_metropole
-sincronizar 2000
-comando dd loot censo 128 l1p2_censo
-aguardar_arquivo saida/l1p2_censo/PRONTO 6000
 sair
