@@ -4,18 +4,32 @@
 *** REGRAS (as mesmas das texturas, memoria arte-texturas-e-modelos) ***
 
 - Som NOSSO, do zero: ruido sintetizado e filtrado, nenhum trecho de audio de terceiros.
-- Semente fixa: rodar de novo da' o mesmo som (o Git so' muda quando o som muda).
-- O jogo pede OGG Vorbis MONO (som posicional). O numpy e o scipy fazem o WAV; o ffmpeg (ja'
-  instalado na maquina, pelo winget) converte.
+- O codigo serve ao RUIDO (o vento, a rajada, o estalo): o som com voz (o rangido, a criatura, a respiracao) nao sai daqui
+  (a licao o-som-organico-nao-sai-do-codigo). Nenhuma agua.
+- Semente fixa: rodar de novo da' o mesmo som (o Git so' muda quando o som muda). Os 6 de hoje saem iguais byte a byte.
+- O jogo pede OGG Vorbis; o que tem posicao e' MONO. O numpy e o scipy fazem o WAV; o ffmpeg (ja' instalado na maquina, pelo
+  winget) converte.
 - O dono aprova ouvindo DENTRO do jogo.
 
-    python lab/gera_sons.py
+    python lab/gera_sons.py            todos: os 6 de hoje e o vento novo
+    python lab/gera_sons.py hoje       so' os 6 de hoje
+    python lab/gera_sons.py vento      so' o vento novo (os OGG, o manifesto e as linhas dele no sounds.json)
+    python lab/gera_sons.py prova      a prova dos 10 min (a autocorrelacao), sobre os OGG gerados (lab/vento/prova.py)
+    python -m pytest lab/vento -q -p no:cacheprovider      os testes
 
-Os sons (mod devilsden_atmosfera, assets/devilsden_atmosfera/sounds/):
+Os sons de hoje (mod devilsden_atmosfera, assets/devilsden_atmosfera/sounds/):
   vento.ogg        12 s, o fundo dos biomas; emenda sem pulo (o jogo repete sem parar)
   rajada_1..3.ogg  ~3 s, as rajadas das tempestades de areia e de poeira
   tremor_1..2.ogg  ~3 s, o ronco do terremoto e da grande erupcao
+
+O vento que nao se repete (a S2 da Alpha jogavel, o pacote 1, 20/11/2026; a sintese em lab/vento/sintese.py), em sounds/vento/:
+  cama_01..24      a cama, estereo, 20 a 40 s (primos em tiques), as pontas suaves de 4 s     ambient.vento.cama.NN
+  dentro_01..24    a gemea de dentro de cada segmento (o passa-baixa, as mesmas lufadas)       ambient.vento.dentro.NN
+  assobio_31/37/43 os lacos do assobio, mono, circulares                                      ambient.vento.assobio.P
+  rajada_01..36    as rajadas, mono, para tocar com posicao                                    vento.rajada.NN e vento.rajada
+  manifesto.json   a costura com o motor do cliente (o pacote 2): as duracoes, os alvos, as regras
 """
+import json
 import os
 import shutil
 import subprocess
@@ -126,8 +140,8 @@ def ffmpeg():
     return caminho
 
 
-if __name__ == "__main__":
-    exe = ffmpeg()
+def gera_hoje(exe):
+    """Os 6 sons de hoje (iguais byte a byte ao que esta' no Git: conferido em 20/11/2026)."""
     os.makedirs(SAIDA, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for nome, gerar in SONS:
@@ -137,3 +151,96 @@ if __name__ == "__main__":
             subprocess.run([exe, "-y", "-loglevel", "error", "-i", onda, "-ac", "1", "-c:a", "libvorbis", "-q:a", "4",
                             "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", destino], check=True)
             print(f"  {destino} ({os.path.getsize(destino) // 1024} KB)")
+
+
+# ------------------------------------------------------------------------------------- o vento que nao se repete (a S2)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vento import sintese as VS  # noqa: E402
+
+PASTA_VENTO = os.path.join(SAIDA, "vento")
+MANIFESTO = os.path.join(PASTA_VENTO, "manifesto.json")
+SOUNDS_JSON = os.path.join(os.path.dirname(SAIDA), "sounds.json")
+
+
+def json_por_linha(m):
+    """O JSON com as listas de objetos um por linha (o manifesto fica legivel e o diff mostra so' o arquivo que mudou)."""
+    linhas, chaves = ["{"], list(m)
+    for i, k in enumerate(chaves):
+        fim = "," if i < len(chaves) - 1 else ""
+        v = m[k]
+        if isinstance(v, list) and v and isinstance(v[0], dict):
+            linhas.append(f'  "{k}": [')
+            linhas += ["    " + json.dumps(it, ensure_ascii=False) + ("," if j < len(v) - 1 else "") for j, it in enumerate(v)]
+            linhas.append("  ]" + fim)
+        else:
+            linhas.append(f'  "{k}": ' + json.dumps(v, ensure_ascii=False) + fim)
+    return "\n".join(linhas + ["}"]) + "\n"
+
+
+def escrever_se_mudou(caminho, texto):
+    antes = open(caminho, encoding="utf-8").read() if os.path.exists(caminho) else None
+    if antes != texto:
+        with open(caminho, "w", encoding="utf-8") as fh:
+            fh.write(texto)
+    return antes != texto
+
+
+def atualiza_sounds_json(p):
+    """Reescreve no sounds.json so' os eventos da S2 (os de hoje ficam como estao, na mesma ordem e no mesmo formato)."""
+    with open(SOUNDS_JSON, encoding="utf-8") as fh:
+        atual = json.load(fh)
+    novo = {k: v for k, v in atual.items() if not VS.e_da_s2(k)}
+    novo.update(VS.eventos(p))
+    return escrever_se_mudou(SOUNDS_JSON, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
+
+
+def gera_vento(exe):
+    """As 4 camadas do vento novo: sintetiza (44,1 kHz), mede, reamostra para a taxa do arquivo, codifica; depois o manifesto e
+    as linhas do sounds.json. Apaga o OGG da pasta vento/ que saiu do plano."""
+    p = VS.plano()
+    os.makedirs(PASTA_VENTO, exist_ok=True)
+    medidas, feitos = {}, set()
+    with tempfile.TemporaryDirectory() as tmp:
+        for fam in ("cama", "dentro", "assobio", "rajada"):
+            taxa, canais, q = VS.ARQUIVO[fam]
+            for item in p[fam]:
+                x, corpo = VS.GERADORES[fam](item)
+                y = VS.reamostrar(x, taxa)
+                onda = os.path.join(tmp, item["id"] + ".wav")
+                wavfile.write(onda, taxa, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
+                destino = os.path.join(PASTA_VENTO, item["id"] + ".ogg")
+                subprocess.run([exe, "-y", "-loglevel", "error", "-i", onda, "-ac", str(canais), "-c:a", "libvorbis",
+                                "-q:a", str(q), "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", destino],
+                               check=True)
+                feitos.add(item["id"] + ".ogg")
+                medidas[item["id"]] = {"tiques": len(x) // VS.TIQUE, "segundos": round(len(x) / VS.TAXA, 4),
+                                       "amostras": len(y), "taxa": taxa, "canais": canais,
+                                       "lufs": round(VS.loudness(x[corpo]), 2), "pico_dbfs": round(VS.pico_db(x), 2),
+                                       "bytes": os.path.getsize(destino)}
+                m = medidas[item["id"]]
+                print(f"  vento/{item['id']}.ogg  {m['segundos']:6.2f} s  {m['lufs']:6.2f} LUFS  pico {m['pico_dbfs']:6.2f}"
+                      f"  {m['bytes'] // 1024} KB")
+    for velho in sorted(set(f for f in os.listdir(PASTA_VENTO) if f.endswith(".ogg")) - feitos):
+        os.remove(os.path.join(PASTA_VENTO, velho))
+        print(f"  apagado (saiu do plano): vento/{velho}")
+    man = VS.manifesto(p, medidas)
+    escrever_se_mudou(MANIFESTO, json_por_linha(man))
+    mudou = atualiza_sounds_json(p)
+    print(f"  {MANIFESTO}")
+    print(f"  {SOUNDS_JSON} ({'mudou' if mudou else 'igual'}; {len(VS.eventos(p))} eventos da S2)")
+    print(f"  o vento novo: {len(medidas)} arquivos, {man['bytes_total'] / 1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    pedido = sys.argv[1] if len(sys.argv) > 1 else "todos"
+    if pedido not in ("todos", "hoje", "vento", "prova"):
+        print(__doc__)
+        sys.exit(2)
+    if pedido == "prova":
+        from vento import prova
+        sys.exit(prova.main(sys.argv[2:]))
+    exe = ffmpeg()
+    if pedido in ("todos", "hoje"):
+        gera_hoje(exe)
+    if pedido in ("todos", "vento"):
+        gera_vento(exe)

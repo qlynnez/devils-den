@@ -32,3 +32,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 - "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
 ```
+
+## A S2, o pacote 1: o gerador do vento (20/11/2026)
+
+```
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e o que o motor do cliente toca?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+```

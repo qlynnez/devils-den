@@ -21,5 +21,883 @@
       "devilsden_atmosfera:tremor_1",
       "devilsden_atmosfera:tremor_2"
     ]
+  },
+  "ambient.vento.cama.01": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_01",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.02": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_02",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.03": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_03",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.04": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_04",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.05": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_05",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.06": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_06",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.07": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_07",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.08": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_08",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.09": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_09",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.10": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_10",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.11": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_11",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.12": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_12",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.13": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_13",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.14": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_14",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.15": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_15",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.16": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_16",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.17": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_17",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.18": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_18",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.19": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_19",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.20": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_20",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.21": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_21",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.22": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_22",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.23": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_23",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.cama.24": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/cama_24",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.01": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_01",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.02": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_02",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.03": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_03",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.04": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_04",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.05": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_05",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.06": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_06",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.07": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_07",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.08": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_08",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.09": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_09",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.10": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_10",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.11": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_11",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.12": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_12",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.13": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_13",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.14": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_14",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.15": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_15",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.16": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_16",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.17": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_17",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.18": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_18",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.19": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_19",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.20": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_20",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.21": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_21",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.22": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_22",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.23": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_23",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.dentro.24": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/dentro_24",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.vento.assobio.31": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/assobio_31"
+      }
+    ]
+  },
+  "ambient.vento.assobio.37": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/assobio_37"
+      }
+    ]
+  },
+  "ambient.vento.assobio.43": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/assobio_43"
+      }
+    ]
+  },
+  "vento.rajada.01": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_01",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.02": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_02",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.03": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_03",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.04": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_04",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.05": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_05",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.06": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_06",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.07": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_07",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.08": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_08",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.09": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_09",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.10": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_10",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.11": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_11",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.12": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_12",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.13": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_13",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.14": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_14",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.15": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_15",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.16": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_16",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.17": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_17",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.18": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_18",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.19": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_19",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.20": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_20",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.21": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_21",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.22": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_22",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.23": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_23",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.24": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_24",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.25": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_25",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.26": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_26",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.27": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_27",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.28": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_28",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.29": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_29",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.30": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_30",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.31": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_31",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.32": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_32",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.33": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_33",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.34": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_34",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.35": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_35",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada.36": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_36",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vento.rajada": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento/rajada_01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_05",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_06",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_07",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_08",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_09",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_10",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_11",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_12",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_13",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_14",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_15",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_16",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_17",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_18",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_19",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_20",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_21",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_22",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_23",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_24",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_25",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_26",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_27",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_28",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_29",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_30",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_31",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_32",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_33",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_34",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_35",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_atmosfera:vento/rajada_36",
+        "attenuation_distance": 48
+      }
+    ]
   }
 }
