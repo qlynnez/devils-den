@@ -143,8 +143,9 @@ escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina
 - **Os testes sem o jogo:** `gradlew.bat :criaturas:test` (a janela com os saltos do relógio, o genoma, a semente que volta igual, a
   máquina, os ossos contra o `.bbmodel`, o desenho a 96, o cone, os eventos).
 - **O GameTest:** `gradlew.bat :dev:runGametest` (o trem, depois do build); os 10 da `GameTestsV0` (os 4 do pedido: atordoa e volta, o
-  `/kill` remove, a cama, o barco; e o tipo sem disco e os atributos, as imunidades, o não some longe, o "viu", os comandos, o Pacífico num
-  lote só dele).
+  `/kill` remove, a cama, o barco; e o tipo sem disco e os atributos, as imunidades, o não some longe, o "viu", os comandos; o Pacífico, o
+  "viu" e o não some longe num lote só de cada um: com as metas da caça da V4, a criatura de um teste caça o jogador em sobrevivência de
+  outro).
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v0` (o roteiro `alpha-v0`: o meio-dia e a meia-noite, o salto de 2.000 blocos,
   o `/time set day`, a regra, o Pacífico, a vitrine a 40, 64 e 94 blocos com a "Distância das entidades" em 50%) e depois
   `python lab/entidades_no_save.py <save> devilsden_criaturas` (sai com 1 se alguma criatura foi gravada).

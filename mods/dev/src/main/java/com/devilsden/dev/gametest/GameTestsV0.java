@@ -218,8 +218,11 @@ public class GameTestsV0 implements FabricGameTest {
 		ajudante.succeed();
 	}
 
-	/** Não some longe: o checkDespawn com o único jogador a 200 blocos não a tira. */
-	@GameTest(template = EMPTY_STRUCTURE)
+	/**
+	 * Não some longe: o checkDespawn com o único jogador a 200 blocos não a tira. Num lote só dele (o integrador, 20/11/2026): com as metas da
+	 * caça da V4, a criatura de um teste caça o jogador em sobrevivência de outro.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v0_longe")
 	public void naoSomeLonge(GameTestHelper ajudante) {
 		ServerPlayer jogador = jogadorEmSobrevivencia(ajudante);
 		BlockPos p = ajudante.absolutePos(new BlockPos(2, 1, 2));
@@ -232,8 +235,8 @@ public class GameTestsV0 implements FabricGameTest {
 		ajudante.succeed();
 	}
 
-	/** O "viu": de frente a 10 blocos, sim; de costas, não; com a parede no meio, não. */
-	@GameTest(template = EMPTY_STRUCTURE)
+	/** O "viu": de frente a 6 blocos, sim; de costas, não; com a parede no meio, não. Num lote só dele (o mesmo porquê do naoSomeLonge). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v0_viu")
 	public void oViu(GameTestHelper ajudante) {
 		ServerPlayer jogador = jogadorEmSobrevivencia(ajudante);
 		BlockPos p = ajudante.absolutePos(new BlockPos(1, 1, 1));
