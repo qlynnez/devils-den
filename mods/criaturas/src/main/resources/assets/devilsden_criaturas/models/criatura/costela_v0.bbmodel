@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "costela_v0",
+ "model_identifier": "costela_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "arco",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.6013,
+    0.0,
+    -0.6013
+   ],
+   "to": [
+    0.6013,
+    2.595,
+    0.6013
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.2025,
+      89.2025,
+      2.405,
+      91.7975
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.2025,
+      1.2025,
+      91.7975
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      3.6075,
+      89.2025,
+      4.81,
+      91.7975
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.405,
+      89.2025,
+      3.6075,
+      91.7975
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.405,
+      89.2025,
+      1.2025,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      3.6075,
+      88,
+      2.405,
+      89.2025
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "a39e047f-7a94-54ec-854e-9a0b50ee96e7"
+  },
+  {
+   "name": "ponta",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.5011,
+    2.595,
+    -0.5011
+   ],
+   "to": [
+    0.5011,
+    5.0,
+    0.5011
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    2.595,
+    0.0
+   ],
+   "uv_offset": [
+    7,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0021,
+      89.0021,
+      9.0042,
+      91.4071
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      7,
+      89.0021,
+      8.0021,
+      91.4071
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10.006300000000001,
+      89.0021,
+      11.008400000000002,
+      91.4071
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.0042,
+      89.0021,
+      10.006300000000001,
+      91.4071
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.0042,
+      89.0021,
+      8.0021,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      10.0063,
+      88,
+      9.0042,
+      89.0021
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "30c71dc3-dd59-51a7-b129-bf48625d7eb7"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "costela_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "5ad545c9-5485-5c6e-8d36-4b0cad50c07f",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "a39e047f-7a94-54ec-854e-9a0b50ee96e7",
+    {
+     "name": "ponta",
+     "origin": [
+      0.0,
+      2.595,
+      0.0
+     ],
+     "color": 0,
+     "uuid": "655fa329-af01-5e27-8a55-a1f48cfd6be7",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": [
+      "30c71dc3-dd59-51a7-b129-bf48625d7eb7"
+     ],
+     "rotation": [
+      38.6885,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "costela_v0",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 5.0,
+  "nota": "a curva para a frente"
+ }
+}

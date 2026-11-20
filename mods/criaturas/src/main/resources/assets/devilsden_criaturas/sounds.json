@@ -1,0 +1,1122 @@
+{
+  "criatura.voz.estalos.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.estalos",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/e01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e05",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e06",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e07",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e08",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.voz.estalos.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.estalos",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/e01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e05",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e06",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e07",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e08",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.voz.estalos.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.estalos",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/e01",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e02",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e03",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e04",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e05",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e06",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e07",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/e08",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "criatura.voz.respiracao.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.respiracao",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/r01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r05",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r06",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.voz.respiracao.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.respiracao",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/r01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r05",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r06",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.voz.respiracao.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.respiracao",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/r01",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/r02",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/r03",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/r04",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/r05",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/r06",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "criatura.voz.gemido.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.gemido",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/g01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g05",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.voz.gemido.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.gemido",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/g01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g05",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.voz.gemido.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.gemido",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/g01",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g02",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g03",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g04",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g05",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "criatura.voz.aspera.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.aspera",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/a01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a05",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a06",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a07",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.voz.aspera.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.aspera",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/a01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a05",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a06",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a07",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.voz.aspera.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.voz.aspera",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/a01",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a02",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a03",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a04",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a05",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a06",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a07",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "criatura.alarme.familia.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.alarme.familia",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/x01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x01",
+        "attenuation_distance": 24,
+        "pitch": 0.94
+      }
+    ]
+  },
+  "criatura.alarme.familia.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.alarme.familia",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/x01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x01",
+        "attenuation_distance": 48,
+        "pitch": 0.94
+      }
+    ]
+  },
+  "criatura.alarme.proprio.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.alarme.proprio",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/i00",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i05",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i06",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i07",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i08",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i09",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i10",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i11",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i12",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i13",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i14",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/i15",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.alarme.proprio.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.alarme.proprio",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/i00",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i05",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i06",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i07",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i08",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i09",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i10",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i11",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i12",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i13",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i14",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/i15",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.bote.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.bote",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/b01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/b02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/b03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/b01",
+        "attenuation_distance": 24,
+        "pitch": 1.12
+      }
+    ]
+  },
+  "criatura.bote.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.bote",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/b01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/b02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/b03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/b01",
+        "attenuation_distance": 48,
+        "pitch": 1.12
+      }
+    ]
+  },
+  "criatura.grito.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.grito",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/x02",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x03",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x05",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.grito.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.grito",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/x02",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x03",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x05",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "criatura.grito.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.grito",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/x02",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/x03",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/x04",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/x05",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "criatura.levantar.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.levantar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/v01",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g02",
+        "attenuation_distance": 24,
+        "pitch": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r04",
+        "attenuation_distance": 24,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "criatura.levantar.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.levantar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/v01",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g02",
+        "attenuation_distance": 48,
+        "pitch": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r04",
+        "attenuation_distance": 48,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "criatura.recuo.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.recuo",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/x06",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/r01",
+        "attenuation_distance": 24,
+        "pitch": 1.1
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/a06",
+        "attenuation_distance": 24,
+        "pitch": 1.08
+      }
+    ]
+  },
+  "criatura.recuo.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.recuo",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/x06",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/r01",
+        "attenuation_distance": 48,
+        "pitch": 1.1
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/a06",
+        "attenuation_distance": 48,
+        "pitch": 1.08
+      }
+    ]
+  },
+  "criatura.sem_efeito.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.sem_efeito",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/t1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/t2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/t1",
+        "attenuation_distance": 24,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "criatura.ferida.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.ferida",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/b01",
+        "attenuation_distance": 24,
+        "pitch": 1.06
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/b02",
+        "attenuation_distance": 24,
+        "pitch": 1.1
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e04",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x05",
+        "attenuation_distance": 24,
+        "pitch": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/e05",
+        "attenuation_distance": 24,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "criatura.ferida.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.ferida",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/b01",
+        "attenuation_distance": 48,
+        "pitch": 1.06
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/b02",
+        "attenuation_distance": 48,
+        "pitch": 1.1
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e04",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x05",
+        "attenuation_distance": 48,
+        "pitch": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/e05",
+        "attenuation_distance": 48,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "criatura.atordoado.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.atordoado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/g04",
+        "attenuation_distance": 24,
+        "pitch": 0.85
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g03",
+        "attenuation_distance": 24,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "criatura.atordoado.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.atordoado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/g04",
+        "attenuation_distance": 48,
+        "pitch": 0.85
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g03",
+        "attenuation_distance": 48,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "criatura.queimar.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.queimar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/x02",
+        "attenuation_distance": 24,
+        "pitch": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/x05",
+        "attenuation_distance": 24,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "criatura.queimar.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.queimar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/x02",
+        "attenuation_distance": 48,
+        "pitch": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/x05",
+        "attenuation_distance": 48,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "criatura.terra.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.terra",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/g01",
+        "attenuation_distance": 24,
+        "pitch": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g05",
+        "attenuation_distance": 24,
+        "pitch": 0.78
+      }
+    ]
+  },
+  "criatura.terra.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.terra",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/g01",
+        "attenuation_distance": 48,
+        "pitch": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g05",
+        "attenuation_distance": 48,
+        "pitch": 0.78
+      }
+    ]
+  },
+  "criatura.terra.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.terra",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/g01",
+        "attenuation_distance": 96,
+        "pitch": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g05",
+        "attenuation_distance": 96,
+        "pitch": 0.78
+      }
+    ]
+  },
+  "criatura.enterrar.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.enterrar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/g04",
+        "attenuation_distance": 24,
+        "pitch": 0.75
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/g03",
+        "attenuation_distance": 24,
+        "pitch": 0.72
+      }
+    ]
+  },
+  "criatura.enterrar.medio": {
+    "subtitle": "subtitles.devilsden_criaturas.enterrar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/medio/g04",
+        "attenuation_distance": 48,
+        "pitch": 0.75
+      },
+      {
+        "name": "devilsden_criaturas:criatura/medio/g03",
+        "attenuation_distance": 48,
+        "pitch": 0.72
+      }
+    ]
+  },
+  "criatura.passo.molhado.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.passo.molhado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/m1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/m2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/m3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/m4",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/m5",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.passo.seco.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.passo.seco",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/s1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/s2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/s3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/s4",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.passo.estalado.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.passo.estalado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/k1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/k2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/k3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/k4",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.roer.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.roer",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/o1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/o2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/o3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/o4",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.arranhar.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.arranhar",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/z1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/z2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/z3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.diretor.chamado.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.diretor.chamado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/l1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/l2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/l3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "criatura.diretor.longe.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.diretor.longe",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/g01",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g02",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/g04",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a01",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a03",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a05",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "criatura.diretor.aviso.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.diretor.aviso",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/x02",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/x03",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/a07",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "criatura.diretor.pressagio.longe": {
+    "subtitle": "subtitles.devilsden_criaturas.diretor.pressagio",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/longe/l1",
+        "attenuation_distance": 16,
+        "pitch": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/l2",
+        "attenuation_distance": 16,
+        "pitch": 0.72
+      },
+      {
+        "name": "devilsden_criaturas:criatura/longe/l3",
+        "attenuation_distance": 16,
+        "pitch": 0.68
+      }
+    ]
+  }
+}

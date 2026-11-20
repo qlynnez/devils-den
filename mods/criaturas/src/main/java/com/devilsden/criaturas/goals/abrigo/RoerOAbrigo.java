@@ -3,9 +3,11 @@ package com.devilsden.criaturas.goals.abrigo;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 
 import net.minecraft.core.BlockPos;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -86,7 +89,11 @@ public class RoerOAbrigo extends Goal {
 		}
 		this.proximoPlano = agora + 20;
 		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
-		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE || FugirDoCalor.calorAqui(this.c) != null) {
+		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE) {
+			return false;
+		}
+		if (FugirDoCalor.calorAqui(this.c) != null) {
+			this.diagnostico(agora, alvo, "no raio de uma fogueira acesa");
 			return false;
 		}
 		if (MetasDoAbrigo.alcanca(this.c, alvo)) {
@@ -95,9 +102,15 @@ public class RoerOAbrigo extends Goal {
 		this.plano = PlanoDaBrecha.planejar(this.c, alvo, this.estado);
 		if (this.plano == null) {
 			this.estado.semPlanoEm = agora;
+			this.diagnostico(agora, alvo, this.estado.motivo);
 			return false;
 		}
 		this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
+		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] plano: ficar em %s, %d células (a 1ª %s %s), chega %b; a criatura %x",
+				this.plano.ondeFicar().toShortString(), this.plano.celulas().size(), this.plano.celulas().get(0).toShortString(),
+				TempoDeRoer.tipo((net.minecraft.server.level.ServerLevel) this.c.level(), this.plano.celulas().get(0),
+						this.c.level().getBlockState(this.plano.celulas().get(0))),
+				this.plano.chega(), this.c.getSemente()));
 		return true;
 	}
 
@@ -113,6 +126,7 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public void start() {
+		this.estado.roendo = true;
 		this.indice = 0;
 		this.celula = null;
 		this.semChegar = 0;
@@ -125,6 +139,7 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public void stop() {
+		this.estado.roendo = false;
 		this.limparRachadura();
 		this.plano = null;
 		this.celula = null;
@@ -159,6 +174,9 @@ public class RoerOAbrigo extends Goal {
 			this.semChegar++;
 			if (this.semChegar % 20 == 1) {
 				this.andarAte(this.plano.ondeFicar());
+			} else if (this.c.getNavigation().isDone()) {
+				BlockPos onde = this.plano.ondeFicar();
+				this.c.getMoveControl().setWantedPosition(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
 			}
 			if (this.semChegar > 200) {
 				// não chegou em 10 s: um plano novo depois
@@ -180,6 +198,15 @@ public class RoerOAbrigo extends Goal {
 			this.forcarAPorta(level, cel, s);
 		} else {
 			this.roer(level, cel, s, tipo, alvo);
+		}
+	}
+
+	/** O diagnóstico de por que ela não rói (no log, a cada 10 s no máximo por criatura). */
+	private void diagnostico(long agora, LivingEntity alvo, String motivo) {
+		if (agora - this.estado.ultimoMotivoNoLog >= 200) {
+			this.estado.ultimoMotivoNoLog = agora;
+			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s, a %.1f blocos do alvo, a noite %d",
+					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), this.c.distanceTo(alvo), PonteDaEntidade.noite(this.c)));
 		}
 	}
 
@@ -390,8 +417,16 @@ public class RoerOAbrigo extends Goal {
 		return fx <= 0.9 && fz <= 0.9 && dy >= -1.5 && dy <= this.c.getBbHeight() + 1.0;
 	}
 
+	/**
+	 * Vai até o lugar de roer. O alcance 0: o {@code moveTo(x, y, z, velocidade)} do jogo usa o alcance 1 ({@code PathNavigation.java:163-164}),
+	 * e a 1 bloco do lugar o caminho já "chega" no próprio nó dela: ela ficava parada a um passo da parede (a falha da fogueira no 8º expresso,
+	 * 20/11/2026). Se o caminho acabou e ela ainda não está ao lado, o último passo vai direto pelo controle do corpo.
+	 */
 	private void andarAte(BlockPos onde) {
-		this.c.getNavigation().moveTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
+		Path caminho = this.c.getNavigation().createPath(onde, 0);
+		if (caminho == null || !this.c.getNavigation().moveTo(caminho, 1.0)) {
+			this.c.getMoveControl().setWantedPosition(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
+		}
 	}
 
 	private void limparRachadura() {

@@ -25,12 +25,41 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 - "como a criatura da noite nunca é a mesma duas vezes (o genoma, a assinatura grossa, a memória do jogador, os temperamentos, o crescer
   pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
 | [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
+```
 
 ## A L0, o tronco do loot (19/11/2026)
 
 ```
 - "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
+```
+
+## A S2, o pacote 1: o gerador do vento (20/11/2026)
+
+```
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e o que o motor do cliente toca?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+```
+
+## A S2, o pacote 2: o motor do vento no cliente e o humor das ruínas (20/11/2026)
+
+A linha da porta é a do pacote 1 com a descrição trocada; o pacote 2 acrescenta duas perguntas:
+
+```
+- "como o motor do cliente toca o vento (a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a pausa), o
+  que a altura, a tempestade e a noite mudam, e como o vento cai pelo Medo, morre no presságio e abre espaço no chamado?" → [[23-o-som]]
+  (as seções 1.8 a 1.10, 1.14).
+- "a música do jogo toca à noite? o que o escuro das ruínas e das cavernas tocam no lugar do ambient.cave?" → [[23-o-som]] (as seções
+  1.10 e 1.11).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2: o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s, as 36 rajadas, o manifesto, a prova dos 10 min pela autocorrelação) e o pacote 2 (o MOTOR no cliente da Atmosfera: o `MotorDoVento` e as classes puras do pacote `vento`, o relógio que para na pausa, a exposição com as paredes, a altura, a tempestade, a noite; a queda pelo Medo, o presságio e o chamado, o contrato com a V5 e a V6; a música do jogo fora à noite, a Q28; o comando de cliente `ddc som`; o humor das ruínas no `mood_sound` dos 5 biomas, `lab/vento/ruina.py`; as provas e o não feito); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+
+## A V6, os sons da criatura (20/11/2026)
+
+```
+- "como a criatura soa (a voz pelo genoma, as 3 camadas pela distância, a silenciosa, os passos com o material do chão), de onde vêm os
+  sons e como se troca um som (o portão da licença, a Q15)?" → [[23-o-som]] (a seção da V6).
+| [[23-o-som]] | o som da Alpha jogável: nesta versão, os sons da criatura (a V6, 20/11/2026: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma; os passos com o material do chão; as tomadas do ElevenLabs cortadas pelo `lab/sons_da_criatura.py` a partir da lista `lab/criaturas/sons_da_criatura.json`, 159 .ogg com os créditos) e o portão da licença (o `--portao`: o zip publicado só com o sim do dono; a reserva CC0 e a dos sons do jogo por referência) |
 ```
 
 ## A L3, as Ruínas guardam (20/11/2026)
@@ -42,6 +71,14 @@ A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o
 (no fim da descrição do [[22-o-loot]]:) ; as Ruínas guardam (a L3, 20/11/2026): os 23 candidatos guarda ou não e por quê, o clique pelo
 `UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o
 `/dd loot ruinas`
+## A V5, o pacote 1 (20/11/2026)
+
+```
+- "como o diretor faz a noite (a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, os vultos e os sinais, o
+  Medo, a graça) e como a noite aparece ao jogador (os títulos, as conquistas, o kit, o que cai de noite, o CSV do /dd criatura registrar)?"
+  → [[21-as-criaturas]] (a seção 6).
+| [[21-as-criaturas]] | (a mesma linha, com o diretor) as criaturas da noite: a V5, o pacote 1 (a mente pura e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, a encenação do vulto e da revelação, os sinais do mundo, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o que cai de noite, o registro e os comandos do diretor) |
+
 ```
 
 ## A V4, o pacote 2: o abrigo (20/11/2026)
@@ -93,4 +130,5 @@ A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a 
   Medo, a graça) e como a noite aparece ao jogador (os títulos, as conquistas, o kit, o que cai de noite, o CSV do /dd criatura registrar)?"
   → [[21-as-criaturas]] (a seção 6).
 | [[21-as-criaturas]] | (a mesma linha, com o diretor) as criaturas da noite: a V5, o pacote 1 (a mente pura e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, a encenação do vulto e da revelação, os sinais do mundo, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o que cai de noite, o registro e os comandos do diretor) |
+
 ```

@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "no_v1",
+ "model_identifier": "no_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "detalhe_no",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.6416,
+    -1.0,
+    -0.6416
+   ],
+   "to": [
+    0.6416,
+    1.0,
+    0.6416
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.2833,
+      89.2833,
+      2.5666,
+      91.2833
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.2833,
+      1.2833,
+      91.2833
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      3.8499000000000003,
+      89.2833,
+      5.1332,
+      91.2833
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.5666,
+      89.2833,
+      3.8499000000000003,
+      91.2833
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.5666,
+      89.2833,
+      1.2833,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      3.8499000000000003,
+      88,
+      2.5666,
+      89.2833
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "66ef76c2-967b-5341-a481-f56087a3ac16"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "no_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "2f9486b7-2c8e-54b7-9248-d19da011603e",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "66ef76c2-967b-5341-a481-f56087a3ac16"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "no_v1",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.0,
+  "nota": "o nó duplo"
+ }
+}

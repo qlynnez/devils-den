@@ -1,0 +1,58 @@
+---
+title: CurseForge — a porta de entrada
+atualizado: 20/11/2026
+cobre: a publicação do Devils Den na CurseForge: o projeto de mod (o jar único com os nossos módulos) e o modpack; o pacote, o texto das páginas, o estado de cada envio, o que o dono clica e como lançar uma versão nova
+---
+
+# CurseForge
+
+Comece aqui quando a pergunta for "o modpack está na CurseForge?", "onde está o arquivo?", "o que está escrito na página?", "o
+que eu clico para enviar?" ou "como lanço a versão nova?".
+
+> ⚑ **O pedido do dono (30/10/2026).** Nada novo é criado: pegar o que já existe e jogar para dentro
+> da CurseForge. A página fala só do lançamento, chama para a ação, anima, diz que é um modpack
+> **brasileiro** e que há **mais de 1 ano** de desenvolvimento pela frente. As legendas dos trailers
+> do Instagram são o diário de desenvolvimento, ou seja, as versões do pack. Futuramente, talvez, um
+> Discord. Origem: [[curseforge-modpack]].
+>
+> ⚑ **A Alpha jogável (20/11/2026, ~14:30): "preparar o projeto do mod".** Os nossos mods viram **um projeto de mod só** na
+> CurseForge (a Q3), enviado com os módulos de hoje para a moderação correr junto. **O agente prepara; o dono envia quando der o
+> sim, na hora.** Nada se envia sem ele ([[pedido-alpha-jogavel]]).
+
+## O estado (20/11/2026)
+
+| item | estado |
+|---|---|
+| o projeto de mod "Devils Den Core" | **pronto, não enviado**: o jar de envio, a página em inglês e português, o formulário campo a campo ([[03-o-projeto-de-mod]]) e os passos do dono ([[04-lista-do-dono]], parte 2). A Q15 respondida em 20/11/2026, ~15:30 ("ElevenLabs com crédito"). **Falta só o sim do dono, na hora** |
+| o jar único `devilsden-0.1.0+1.20.1.jar` | montado (66.040.058 bytes, os 8 módulos, do main `afc70385` = o build verde do trem `5c5cb7b0`; sha256 `b98fbe95…`, MD5 `1325e741…`) em `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de `teste\` é o mesmo arquivo ([[01-o-pacote]]) |
+| os zips de teste (a fumaça) | montados na mesma pasta: o completo (o Fabric API 8784061, o Sodium, o Iris, o Sound Physics, o YOSBR e o jar) e o mínimo. **A importação no app espera o dono** (a Q4: [[04-lista-do-dono]], parte 1) |
+| o servidor de fumaça (o jar fora do dev) | **PASSOU** em 20/11/2026, 17:23, pela fila da máquina sozinha: num servidor dedicado de produção, o jar único carregou os 7 módulos de servidor sem erro (a rodada A, parada no aviso do EULA, que fica sem aceite), e os 71 GameTests do dev passaram com ele (a rodada B: 0 falhas). O jar de envio é o mesmo arquivo ([[01-o-pacote]]) |
+| o projeto do modpack | **criado** em 30/10/2026: ID 1774805, `https://www.curseforge.com/minecraft/modpacks/devils-den` (a conta do dono é `tiny_pasteur2391444`, o nome padrão da CurseForge); a página dá 404 de fora (19/11/2026) |
+| o arquivo "Devils Den Alpha 1.0" | enviado em 30/10/2026 (Alpha, Fabric, 1.20.1, 35,6 MB); **o estado não foi confirmado** (a Q2 sem resposta em 20/11/2026: vale como não publicado). Levava o Fabric API errado e os mods em `overrides/mods`, que a moderação recusa. Se vier recusado, o caminho é o ticket, nunca apagar e reenviar |
+| os zips 1.0.1 e 1.0.2 (01 e 05/11/2026) | **não subir**: o mesmo Fabric API errado (o 9295874, da 26.3) e os mods em `overrides/mods` |
+| o pack da Alpha (1.1.0-alpha, Release) | a P1: depois da aprovação do mod, montado no app e exportado; o texto novo da página está pronto ([[02-pagina-e-texto]]) |
+| a logo (800 x 800) e o avatar (400 x 400) | prontos, na pasta `curseforge` (`logo-devils-den-800.png` e `logo-400.png`) |
+
+⚠ **Pegadinhas do formulário da CurseForge (aprendidas em 30/10/2026)**: o navegador do app não anexa arquivo, o dono escolhe no
+seletor (a logo se perde a cada recarga da página); `tinymce.activeEditor` na página de criar é o editor da LICENÇA, e a descrição é
+o iframe `1ff4da577b03fd8` mais a textarea `field-description`; ao escolher o arquivo a página se redesenha e o modloader e a versão
+do jogo (Fabric, 1.20.1) têm de ser marcados depois.
+
+## Regras
+
+- **O pack só leva o que está na CurseForge**: os nossos mods entram pelo projeto de mod, pelo manifest; nunca em
+  `overrides/mods` (a moderação recusa). O manifest do pack publicado sai do export do app, nunca à mão.
+- **Duas filas por versão**: o mod primeiro (esperar a aprovação), depois o pack.
+- **Só o arquivo Release aparece no app para todos** (o artigo 9000197241): o pack e o mod sobem como Release; o nome diz "Alpha".
+- **A página tem o inglês primeiro**, o português embaixo; o nome em inglês e único.
+- **As recompensas (Rewards) da CurseForge ficam DESLIGADAS** no projeto de mod e no do pack: os sons da criatura são do plano
+  gratuito do ElevenLabs, que só permite o uso não comercial, e as recompensas podem contar como uso comercial (a Q15,
+  20/11/2026). Ligar é um aceite de termos que só o dono faz. O crédito "elevenlabs.io" vai na página, no changelog e no
+  `creditos.txt`.
+- **Licença**: All Rights Reserved, igual à dos mods (`fabric.mod.json`).
+- **Nada da Mojang**: a logo é a nossa; a página leva o aviso de que não é produto oficial ([[../video/02-nomes-e-legendas]]).
+- **Versões do pack** = os lançamentos de [[../video/02-nomes-e-legendas]]: Alpha 1.0 (`1.0.0-alpha`), a Alpha 1.1 (a jogável,
+  `1.1.0-alpha`), depois Urban Explorer 1, 2 e 3, e Fear The Reaper. As notas de cada versão saem das legendas dos trailers. A
+  noite perigosa, que era do Fear The Reaper, entrou na Alpha (19/11/2026): o nome dessa fase é do dono.
+
+Vizinhos: [[01-o-pacote]] · [[02-pagina-e-texto]] · [[03-o-projeto-de-mod]] · [[04-lista-do-dono]] · [[../modpack/00-catalogo]] · [[../video/00-videos]]   Origem: [[curseforge-modpack]]

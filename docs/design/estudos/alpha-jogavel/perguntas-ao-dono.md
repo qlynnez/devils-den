@@ -6,6 +6,8 @@ cobre: todas as perguntas abertas da Alpha jogável (a mensagem 1, Q1 a Q9, e a 
 Nada trava esperando a resposta: toda pergunta tem o padrão, e as frentes seguem com ele. Onde a obra já foi feita com o padrão, trocar custa
 pouco (cada padrão está numa linha do código). O plano completo de cada pergunta está no `plano.md`, seção 5.
 
+**Respondidas pelo dono em 20/11/2026 (~14:30 a ~15:30):** o disco ("pode apagar a lista": feito, de ~19 para 81 GB livres), a Q1 (os downloads: feitos), a Q3 (o projeto de mod: em preparo, o envio é do dono), a Q8 ("Pode": a porta commitada em `afc70385`) e a Q15 (os sons do ElevenLabs com o crédito).
+
 ## Urgentes (mexem no calendário ou no disco)
 
 | | a pergunta | o padrão |
@@ -33,7 +35,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 | Q26, Q27 | Os 5 temperamentos (a silenciosa, rara, nunca nas 2 primeiras noites); o grito da família em 60 a 80% | sim | feito: a silenciosa em 7,9%; o grito em 70,2% |
 | Q30, Q31, Q32 | Os corpos: o do trailer, a aranha e a arrastada já, as cabeças raras já; a erguida, a emendada, a pilha e andar no teto depois (a emboscada no teto entra); os restos do hospedeiro, raros | assim | em obra (o corpo e a variedade) |
 | Q13 | Os vulcões como abrigo contra o vírus: depois (a lore os guardou "para outro momento") | depois | — |
-| Q15 | Os sons do ElevenLabs no pack publicado, com o crédito "elevenlabs.io"? E o senhor gera mais tomadas? | no jogo de teste sim; no publicado só com o sim | não começou |
+| Q15 ✔ (20/11 ~15:30: "ElevenLabs com crédito"; as recompensas da CurseForge desligadas) | Os sons do ElevenLabs no pack publicado, com o crédito "elevenlabs.io"? E o senhor gera mais tomadas? | no jogo de teste sim; no publicado só com o sim | não começou |
 | Q23 | O senhor joga um mundo novo por 3 noites (~1 h) por volta de 21-22/11, com 3 notas por noite, por voz | sim | quando o anel 1 estiver no main |
 | Q28 | A música do Minecraft sai à noite | sai | não começou |
 | **nova** | O fogo que o JOGADOR acende pode queimar as vilas de madeira que o mundo gerou (a madeira morta, de 200 anos)? Hoje o fogo do jogo queima madeira; a regra "nada gerado aceso" é do mundo, não do jogador | pode (é o jogo) | o abrigo (a V4) anotou a dúvida |
@@ -51,6 +53,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 
 | | a pergunta | o padrão |
 |---|---|---|
+| **nova (o vento, 20/11)** | O vento novo (a S2) não se repete (a prova de 10 min no jogo passou), mas soa bem mais CLARO que o de hoje (o centro do som de 203 Hz para 2.107 Hz). O senhor ouve o antes e o depois? O kit está em `C:/Users/pedro/.devilsden-build/kit-escuta/s2p2-vento/` (`OUVIR.txt`) | fica o novo; se o senhor achar claro demais, escurece-se o gerador |
 | Q38 | O eco do Sound Physics Remastered: "sutil", "padrão" ou "catedral", depois de ouvir? | "padrão" |
 | Q39, Q40, Q41 | O material de cada móvel pela conta (o senhor vê só as dúvidas); pisar na papelada e nos cacos faz barulho; o vento cai quando ela chega (em ~80%); o AmbientSounds fora; o áudio direcional ligado e "use fones" na 1ª abertura | sim a todas |
 | Q39 (as 5 dúvidas da S0, 20/11) | (1) as camas, o beliche, as macas e a mesa cirúrgica soam a armação (madeira ou metal) ou o colchão (pano)? (2) a mesa de escritório e a de baia soam o tampo de madeira, não o pé de aço? (3) o couro (o sofá, a poltrona, as cadeiras estofadas, a mala, os coturnos) soa pano, já que o jogo não tem som de couro? (4) a TV de tubo soa o plástico da carcaça? (5) a telha dos telhados e o azulejo do metrô soam cerâmica, não pedra como hoje (muda o som de todos os telhados)? | a armação; madeira; pano; plástico; cerâmica |

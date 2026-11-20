@@ -55,6 +55,9 @@ public final class PlanoDaBrecha {
 		long t0 = System.nanoTime();
 		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
 		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
+		estado.motivo = caminho == null ? "o caminho da brecha nulo" : String.format(java.util.Locale.ROOT,
+				"o caminho da brecha sem passagem (%d nós, chega %b, o fim em %s, %d visitados)", caminho.getNodeCount(), caminho.canReach(),
+				caminho.getEndNode() == null ? "-" : caminho.getEndNode().asBlockPos().toShortString(), avaliador.visitados());
 		if (caminho != null) {
 			int largura = Mth.floor(c.getBbWidth() + 1.0F);
 			int altura = Mth.floor(c.getBbHeight() + 1.0F);
@@ -65,11 +68,12 @@ public final class PlanoDaBrecha {
 				}
 				List<BlockPos> celulas = celulas(level, n, largura, altura);
 				if (!celulas.isEmpty()) {
+					estado.motivo = "";
 					return new Plano(caminho.getNode(i - 1).asBlockPos(), celulas, caminho.canReach(), alvoPos);
 				}
 			}
 		}
-		return planoDoTampao(level, c, alvo);
+		return planoDoTampao(level, c, alvo, estado);
 	}
 
 	/**
@@ -77,7 +81,7 @@ public final class PlanoDaBrecha {
 	 * abrir: o tampão. Ela rói de cima dele. O caminho não acha o tampão porque sobe nele como num degrau (o tampão é chão para ela).
 	 */
 	@Nullable
-	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo) {
+	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo, EstadoDoAbrigo estado) {
 		BlockPos t = alvo.blockPosition();
 		double dx = c.getX() - alvo.getX();
 		double dz = c.getZ() - alvo.getZ();
@@ -93,6 +97,7 @@ public final class PlanoDaBrecha {
 			if (TempoDeRoer.tipo(level, p, s) == null) {
 				return null;
 			}
+			estado.motivo = "";
 			return new Plano(p.above(), List.of(p), false, t);
 		}
 		return null;

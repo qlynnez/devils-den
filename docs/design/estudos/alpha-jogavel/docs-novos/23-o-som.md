@@ -1,7 +1,7 @@
 ---
-title: O som da Alpha — o material de cada bloco (a S0) e o vento que não se repete (a S2); o eco (a S1) depois
+title: O som da Alpha — o material de cada bloco (a S0) e o vento que não se repete (a S2), os sons da criatura (a V6); o eco (a S1) depois
 atualizado: 20/11/2026
-cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min
+cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo)
 ---
 
 # O som da Alpha (a frente S0, 20/11/2026)
@@ -196,6 +196,18 @@ SoundType e o fator do jogo (o passo 0,15 do volume; o quebrar (v + 1) / 2), a m
 - O abrir e o fechar (no volume 0,5 e no tom 0,95 da L1 e da L2) vão de -40 dBA (o livro na estante, a bolsa) a -17 dBA (o baú da madeira
   velha); o barril de antes media -19 dBA. O pano e o papel abrem baixinho, como na vida (`python lab/som_dos_materiais.py --abrir`).
 - **É a medida da fonte, não a do jogo:** a rodada de som (os passos gravados pelo `andar` da E1, o WAV) e o ouvido do dono decidem.
+
+### A rodada no jogo (o roteiro `alpha-s0`, 20/11/2026)
+
+O jogo rodando, num mundo novo (`teste_alpha_s0`, a semente 20261003; das 11:04 às 11:06), com o código do ramo `alpha-s0p2`: o bloco de
+prova no ar (o `setblock`) e o `execute if block ... run say`, que só fala se o bloco está na tag.
+- As 40 falas "S0 tag" esperadas saíram: as 37 amostras das 15 tags `devilsden_nucleo:som/*` (os três mods: a decoração, as Ruínas e o
+  Carros) e as 3 camadas da tag do passo (a papelada, os cacos de vidro, a manta de PEAD).
+- Nenhuma fala "S0 ERRO": o asfalto e o sofá ficam fora da tag do passo.
+- Nenhum "Couldn't load tag" no log; nenhum erro nem exceção (os 4 avisos são do jogo e do ambiente de teste: o som do chifre de cabra,
+  o sampler do shader, o caminho de recursos do dev).
+- O jogo abriu e fechou com o `exit=0`: o `SomDoEstado` e o `comSom` passaram no início dos mods.
+- **O que a rodada não prova:** o som em si (ninguém ouviu nada; o WAV da E1 e o ouvido do dono).
 
 ### Os contratos
 
@@ -413,4 +425,462 @@ síntese repetindo igual; e a prova dos 10 min. 16 casos, todos passam (20/11/20
 - **A trava de coerência:** a loudness do arquivo é a do lab; o nível no jogo depende do OpenAL (o mono no centro e o estéreo direto).
   O número medido na gravação do jogo (a E1) vale sobre o daqui.
 
+### 1.8 O motor no cliente (o pacote 2, 20/11/2026)
+
+O `MotorDoVento` toca o vento do pacote 1 no jogo. Ele roda no fim de cada tique do cliente (`ClientTickEvents.END_CLIENT_TICK`), depois
+do `Ceu`, e lê o `manifesto.json` a cada carga dos recursos (o `CatalogoNoCliente`; sem ele, o vento fica mudo e o log avisa). A lógica
+pura mora no `src/main` da Atmosfera (o pacote `com.devilsden.atmosfera.vento`, que o JUnit alcança); o que toca o jogo mora no
+`src/client` (`com.devilsden.atmosfera.client.vento` e o `MusicaDaNoiteMixin`). Os números são **PROPOSTA** até a gravação no jogo.
+
+| peça | onde | o que faz |
+|---|---|---|
+| o relógio | `RelogioDoVento` | o tempo REAL em tiques de 50 ms, somado só com o jogo rodando: com o `Minecraft.isPaused()`, devolve 0 e o motor não faz nada (nenhum `play`). O tempo real, e não o tique, porque o áudio anda no tempo real: o cliente que engasga perde tiques (o `runTick` roda no máximo 10 por quadro), e o próximo segmento entraria tarde, com buraco |
+| a cama e a gêmea | `CamaDoVento` | o sorteio pela paleta do bioma × o peso da força, sem os 4 últimos e sem repetir o par; a CABEÇA de cada segmento anda o tom por tique, e o próximo entra quando faltam 80 tiques DO ARQUIVO (a noite e o tom do par mudam a duração, e o cruzamento acompanha); o tom do par de 0,95 a 1,05; a gêmea começa no mesmo tique, com o mesmo tom |
+| a exposição | `Exposicao` e os raios no motor | ao ar livre se nada acima dos olhos barra o movimento (o mapa de alturas `MOTION_BLOCKING`: o teto e o vidro contam; o `canSeeSky` do jogo é pela luz, que passa pelo vidro); debaixo de teto, 32 raios na altura dos olhos até 24 blocos, e a direção é ABERTA quando o 1º ponto com céu se alcança sem bater em nada (o `clip` pela colisão: a parede, o vidro e a porta fechada barram; a porta aberta não). `e` = 0,6 × √(as abertas × 2/32, até 1) / (1 + (d − 1)/2); o nível geral `a` = 1 − 0,6 × (d − 1)/23; fechado, `a` = 0,5 sob até 3 blocos de teto, caindo a 0 com 16; a cama × √e, a gêmea × √(1 − e); suavizados em ~1 s |
+| o volume da cama | `ClimaDoVento` | V = 0,5 × (1 + a altura + 0,8 × a tempestade, até 1): de 0,5 (o nível do vento de hoje) a 1,0 (+6 dB, a folga do arquivo). A altura: de 8 a 40 blocos acima do chão em volta (o menor de 8 pontos a 16 blocos: a rua entre os prédios, o pé do morro) |
+| o assobio | `RuidoSuave` e o motor | os 3 laços juntos, estáticos; cada um com 2 ruídos suaves (o tom, de período 8 a 20 s; o volume, de 8 a 15 s), sementes da sessão: o tom de 0,8 a 1,3 e o volume de 0 a 0,4, × `a` × a presença × a queda |
+| as rajadas | `Rajadas` e o motor | Poisson (o intervalo exponencial): calmo 1,5, médio 3, agitado 5 por minuto (a força do segmento que toca), +50% no alto, +15 por minuto × a tempestade; nenhuma das 12 últimas; a com areia pesa 3 na tempestade de areia, 1,5 no deserto, 0,6 no resto; o tom de 0,85 a 1,15; o volume de 0,4 a 1,0 (+30% na tempestade, até 1); com posição (`LINEAR`, o `attenuation_distance` 48): ao ar livre, a 8 a 20 blocos contra o vento (o oeste, ± 75°) em 80% e em volta em 20%, 0 a 4 blocos acima dos olhos; na tempestade, a 3 a 10; dentro (e < 0,5), na abertura mais perto, 2 a 6 blocos para fora, × (0,5 + 0,5 e) |
+| a noite | `HoraDoVento` | a noite de 0 a 1 (sobe de 12.000 a 13.000, desce de 23.000 a 24.000, a curva suave); o tom da noite de 0,85 a 0,9, um por noite (o hash do número do dia); a cama e a gêmea × o tom de fora; nenhum arquivo de noite |
+| a queda | `QuedaDoVento` | o Medo, o presságio e o chamado (a 1.9) |
+| a música | `MusicaDaNoite` e o `MusicaDaNoiteMixin` | a 1.10 |
+| o comando | `ComandoDoVento` | `ddc som` (o estado), `ddc som registro [liga\|desliga]` (as linhas `[vento]` no log), `ddc som teste medo <nível> [segundos]` (um Medo DE TESTE só do motor; o `MedoNoCliente` não muda) |
+
+- **A presença:** fora da tag `vento` (o vulcânico mantém o som dele) o vento sai em 3 s; 5 s de silêncio (fora do vento, no fundo, no
+  presságio) desligam tudo e soltam os canais; a volta começa um segmento novo, com a entrada de 4 s do próprio arquivo. A memória do
+  sorteio fica: a volta também não repete.
+- **A vigia:** a cada segundo, o segmento que devia tocar e não toca (o F3+T recarrega os sons e para todos; o canal que faltou) é
+  trocado por um novo; o laço do assobio que sumiu volta. O canal que falta conta no `ddc som` e avisa no log ("[vento] sem canal"), no
+  máximo uma vez por minuto.
+- **Sai:** o `setAmbientSound(VENTO)` do `BiomasAtmosfera` (o laço de 12 s) e as rajadas da tempestade do `Ceu` (os 3 arquivos na
+  posição do jogador, a cada ~3 s): a tempestade agora é do motor. O tremor fica no `Ceu`. O `ambiente.vento` e o `tempestade.rajada`
+  seguem registrados, sem uso no código (o "antes" do kit de escuta).
+- **A categoria:** tudo no Ambiente (`AMBIENT`), como o vento de hoje; com o Ambiente ou o geral em 0, o motor desliga.
+
+### 1.9 A queda do vento: o Medo, o presságio e o chamado (o contrato com a V5 e a V6)
+
+O motor só LÊ o `MedoNoCliente.nivel()` (o contrato da R-A1); quem escreve é o diretor da noite (a V5), pelo pacote do núcleo. A queda
+vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
+
+| o que chega | o nível | o que o vento faz |
+|---|---|---|
+| nada | 0 | 0 dB |
+| a caçada perto (a < 32 blocos) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0) |
+| a queda sem caçada (o alarme falso, ≤ 1 a cada 3 min) | 0,7 por 4 a 8 s | ~8 a 10 dB, e volta com a queda do Medo |
+| o aviso da caçada (em ~80% delas; a silenciosa vem sem) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
+| o presságio da noite pesada | 0,9 por 30 s às 12.000 | o vento MORRE de todo (o ganho 0) em 3 a 5 s, e nenhuma rajada |
+| o chamado do crepúsculo (o som da V6, às 11.800) | nada (pelo relógio) | a calmaria do entardecer: 4 a 8 dB de 11.740 a 11.800, 6 a 10 s, a volta em 5 s |
+
+- **O alvo pelo Medo:** 0 abaixo de 0,15; de 0 a 6 dB de 0,15 a 0,4 (a cauda); de 6 a 12 dB de 0,4 a 0,85, vezes o fator do evento (0,8 a
+  1,0) e preso de 6 a 12. **O evento** é a subida de ≥ 0,05: ele sorteia o fator e o ataque (2 a 4 s). **A volta** é de no máximo 1,5
+  dB/s (6 dB/s abaixo de −20 dB) e segue a queda do próprio Medo (a meia-vida de 5 s): ~10 a 15 s até o vento cheio.
+- **O presságio** é o Medo ≥ 0,88 no crepúsculo (o relógio de 11.500 a 12.900): nenhuma caçada nasce antes das 13.000
+  (`JanelaDaNoite.CACADAS_INICIO`), e o aviso é 0,85. À noite, o mesmo nível é a caçada perto e intensa: no máximo 12 dB.
+- **O chamado** sai pelo relógio porque o diretor não manda o Medo nele: a profundidade e a duração mudam por dia (nada com cara de
+  padrão). Na noite pesada, o chamado (11.800) e o presságio (12.000) se emendam: a calmaria vira a morte do vento.
+- **O contrato:** as horas e os níveis vêm do `ParametrosDaNoite` da V5 (o ramo `alpha-v5p1`, 20/11/2026: `CHAMADO` 11.800,
+  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade). Se a V5
+  mudar uma hora ou um nível, as constantes da `QuedaDoVento` mudam junto (a Atmosfera não depende das Criaturas). O som do chamado é da
+  V6; o motor só abre espaço.
+
+### 1.10 A música do jogo à noite sai (a Q28)
+
+O `MusicaDaNoiteMixin` troca o que o `Minecraft.getSituationalMusic` devolve (o `MusicManager` lê a cada tique) por uma `Music` vazia
+(`SoundEvents.EMPTY`, que o jogo reconhece e não toca), só no mundo de cima e só no lugar da música do jogo (a do bioma, a de sempre, a do
+criativo; o menu, os créditos, o fim e a de baixo d'água ficam):
+
+| o relógio do dia | a música |
+|---|---|
+| de 0 a 9.999 e de 23.460 a 23.999 | a do jogo, como sempre |
+| de 10.000 a 11.999 (o fim da tarde) | nenhuma nova começa; a que toca termina sozinha (o `replaceCurrentMusic` falso) |
+| de 12.000 a 23.459 (do pôr do sol ao fim da noite das criaturas) | a vazia, que corta a que ainda toca (o `replaceCurrentMusic` verdadeiro) e não deixa nenhuma começar |
+
+O fim da tarde sem música nova faz quase nenhuma chegar viva ao pôr do sol (o corte é seco: o jogo não tem o fade da música). Os
+intervalos (12.000 a 24.000 tiques) são os da música do jogo: a 1ª música do dia vem no tempo de sempre.
+
+### 1.11 O humor das ruínas (o pacote 2, a parte 2 declarada; o anel 3)
+
+O pedido S2 (a seção 4, o item 5): "o `setMoodSound` com os estalos da estrutura, o entulho caindo longe, o vento pela fresta; por
+código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou (20/11/2026).
+
+- **Os sons** (`python lab/gera_sons.py ruina`, a síntese em `lab/vento/ruina.py`): 24 arquivos em `sounds/ruina/`, mono, 22.050 Hz,
+  Vorbis q4, uma semente por arquivo (9701 a 9724), 0,35 MB ao todo. Só ruído (a lição `o-som-organico-nao-sai-do-codigo`):
+
+  | tipo | quantos | a duração | o que é | a loudness (decodificada) |
+  |---|---|---|---|---|
+  | `estalo_01..08` | 8 | 0,97 a 1,59 s | 1 a 3 rachas (2 a 6 ms), o baque grave (90 a 260 Hz), o toque curto da peça (280 a 1.900 Hz, Q 3 a 8), o eco curto da sala e, às vezes, o pó escorrendo | −28 LUFS (o transiente tem a crista alta) |
+  | `entulho_01..08` | 8 | 1,86 a 3,27 s | 5 a 13 impactos abafados (o 1º forte, os outros espaçando e enfraquecendo), o cascalho escorrendo, o passa-baixa de 4ª ordem da distância e a sala (0,4 a 0,9 s) | −23 LUFS |
+  | `fresta_01..08` | 8 | 2,42 a 4,25 s | uma faixa estreita de ruído (o centro de 380 a 1.300 Hz, a largura de 1/12 a 1/30 dele) que incha e some, com o centro subindo um pouco com a força, e o sopro largo bem baixo | −24 LUFS |
+
+- **O evento** `ruina.humor` (o sounds.json): os 24, o peso 4 (o estalo), 3 (o entulho) e 3 (a fresta), o `attenuation_distance` 24 (o
+  mood toca a 2 blocos além de um bloco escuro a até 8 blocos: com o 16 do jogo, a 10 blocos sobraria 37%), a legenda "Barulho na
+  ruína" / "Ruins settle". **Sem o prefixo `ambient.`:** tem posição, e o Sound Physics (a S1) dá o eco da sala; o `SonsAtmosfera`
+  registra o evento (o bioma pede o `Holder`).
+- **No jogo:** a `BiomasAtmosfera` troca o `mood_sound` (o `ambient.cave` do jogo, que tem gotas) dos cinco biomas (a tag
+  `humor_das_ruinas`) pelo `ruina.humor`, com as regras do jogo que ele troca (o `LEGACY_CAVE_SETTINGS`: o humor sobe 1/6.000 por tique
+  no escuro total, cai com a luz do céu; o som a 2 blocos além do bloco escuro sorteado a até 8). Toca nos interiores fundos, nos túneis
+  do metrô e nas cavernas, ~1 vez a cada 5 min de escuro contínuo.
+- **Os testes** (`lab/vento/test_ruina.py`, 6 casos): o plano (8 + 8 + 8, as sementes), os arquivos (mono, 22.050 Hz, as durações, só os
+  do plano, < 1 MB), a loudness de cada tipo e o pico (≤ −0,5 dBFS) no OGG decodificado, a síntese repetindo igual, o evento no
+  sounds.json (os 24, a legenda nas duas línguas, sem o `ambient.`), a tag dos 5 biomas. O `test_vento.py` conta o `ruina.humor` fora
+  dos 3 eventos de hoje.
+
+### 1.12 As provas do pacote 2
+
+- **O JUnit** (a vaga leve, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`): as 8 classes do pacote
+  `vento`, 38 casos, mais o `NeblinaDaManhaTest` e o `AgendaTest` de antes. O que cada uma confere (o mínimo e o teto da lista, a S2.6 a
+  S2.15):
+
+  | a classe | o que confere | o medido (20/11/2026) |
+  |---|---|---|
+  | `CatalogoDoVentoTest` | o manifesto de verdade: 24 + 3 + 36, o cruzamento 80, cada evento no sounds.json, o `ambient.` na cama, a paleta cobrindo a tag `vento`, o calmo fora na tempestade | passa (6 casos) |
+  | `CamaDoVentoTest` | 10.000 sorteios por bioma sem os 4 últimos nem o par, os 24 aparecendo; nenhum calmo na tempestade; 10 min com a noite entrando: o cruzamento, nenhum buraco, nunca 3 juntos; a pausa (`dt` 0) sem andar nem começar; a parada que guarda a memória | os 4 biomas: o mais raro saiu 156 a 206 vezes em 10.000, o mais comum 586 a 614; em 10 min com a noite: 22 segmentos, 17 diferentes, o cruzamento de 79,06 a 79,98 tiques do arquivo |
+  | `RelogioDoVentoTest` | 20 tiques por segundo; 0 em 10 s de pausa; o engasgo de 3 s conta 60; o tempo que volta não conta | exato |
+  | `ExposicaoTest` | ao ar livre 1; fechado 0 (a = 0,5 sob 2 blocos de teto, 0 sob 16); na porta de 0,4 a 0,6; caindo com a distância e subindo com as abertas; a potência igual | exato |
+  | `RuidoSuaveTest` | 18 curvas de 10 min (os períodos de 8, 12 e 20 s): de < 0,1 a > 0,9, o passo ≤ 0,03 por tique; a mesma semente, a mesma curva | todas de 0,000 a 1,000 (o esticão de 1,5 prende ~8% do tempo na ponta); o maior passo 0,006 a 0,022 |
+  | `RajadasTest` | 20.000 intervalos: a média a ± 5% e o coeficiente de variação de 0,9 a 1,1 (1,5, 3, 5 e 18 por minuto); nenhuma das 12 últimas e as 36 aparecendo; mais com areia na tempestade de areia | a média de 795 a 800 tiques (1,5/min), 402 (3/min), 236 (5/min), 67 (18/min); o CV de 0,997 a 1,008 |
+  | `QuedaDoVentoTest` | o aviso (0,85): de 6 a 12 dB em 40 a 80 tiques (200 sementes); a queda sem caçada e a volta a 0; nunca > 12 dB fora do presságio; o presságio: o ganho 0 em ≤ 100 tiques e a volta; o chamado: 0 às 11.500, de 4 a 8 dB às 11.800, 0 às 12.200 (60 dias); de dia, nada; a pausa não mexe | o aviso de 9,61 a 12,00 dB, o ataque de 40 a 80 tiques (200 sementes espalhadas); o presságio: o ganho 0 em 57 a 92 tiques (50) |
+  | `HoraEClimaDoVentoTest` | a noite sem pulo (≤ 0,002 por tique); o tom da noite de 0,85 a 0,9, um por noite; as janelas da música; V de 0,5 a 1,0 | exato |
+
+- **A suíte do lab** (`python -m pytest lab/vento -q -p no:cacheprovider`): 22 casos (os 16 do pacote 1 e os 6 do humor), todos passam
+  (20/11/2026).
+- **A rodada** (`mods/dev/roteiros/alpha-s2p2.txt`, o mundo `teste_alpha_s2`, a semente 20261003; 20/11/2026, das 11:06 às 11:14, o ermo
+  de pedra em (291, 348)): as linhas `[vento]` do log, o registro e o `ddc som` em cada cena. Nenhum erro nem "Unable to play" no log.
+
+  | a cena | o medido |
+  |---|---|
+  | o ermo ao meio-dia, ao ar livre | `e` 1,00, `a` 1,00, V 0,50; 12 segmentos em ~5,5 min (18, 07, 10, 08, 01, 15, 09, 17, 04, 01, 16, 09): nenhum dos 4 últimos de volta, nenhum par repetido; "tocando 2" no cruzamento |
+  | a caixa fechada de pedra | `e` 0,00, `a` 0,50 (as abertas 0/32, o teto 3): só a gêmea, à metade; as rajadas lá fora, × 0,25 (0,21 a 0,24) |
+  | a porta (o buraco de 1 × 2) | as abertas seguiram 0: o chão do ermo logo depois da parede barrou o raio na altura dos olhos (o roteiro; a gravação refaz com o corredor limpo) |
+  | o humor das ruínas | 3 `/playsound devilsden_atmosfera:ruina.humor`: tocaram, sem aviso |
+  | o alto do pilar de 41 blocos | a altura 43,6 blocos, o reforço 1,00, V 0,99 a 1,00 |
+  | a tempestade de poeira | a tempestade 1,00, V 0,94; as rajadas a 16,6 e 18,1 por minuto, a 3,4 a 8,1 blocos; o segmento sorteado médio (o calmo fora); parada a tempestade, 3,1 por minuto |
+  | o chamado (11.800, o relógio andando) | a queda 5,7 dB (CHAMADO) |
+  | a música | SEM_NOVA às 11.708, CORTADA às 12.000 |
+  | o presságio (o Medo de teste 0,9 por 30 s, às ~11.985) | 7 s depois, a queda 60 dB (PRESSAGIO), o ganho 0; 5 s depois, "o motor desligou: o silêncio"; 33 s depois, "o motor ligou" com o Medo 0,55 (a queda 39,9 dB), e a queda 12 dB com o Medo 0,17 |
+  | a meia-noite | o tom de fora 0,880 (a noite 0: de 0,85 a 0,9) em todo segmento novo |
+  | o aviso da caçada (o Medo de teste 0,85 por 12 s) | 5 s depois, a queda 9,9 dB (MEDO); 35 s depois, 0 dB |
+  | os canais (a F3 no `ddc som`) | o streaming 2/8 (a cama e a gêmea), 3 com a música, 4 no cruzamento; o estático 3 e 4/247; sem canal 0; perdidos 0 |
+- **A gravação de 10 min no jogo** (20/11/2026, das 11:16 às 11:35; o roteiro `mods/dev/roteiros/alpha-s2p2-wav.txt`, o mundo
+  `teste_alpha_s2_wav`; DENTRO do `maquina_sozinha.sh` e do `som_wav.sh`: o jogo inteiro em `<BD>/som/jogo.wav`, 195 MB, 48 kHz estéreo;
+  a música do jogo em 0 no `options.txt` da pasta run, só nessa rodada, e o `stopsound`): o leito seco ao meio-dia, o jogador a 40,6 blocos
+  acima do chão em volta (o `ir_bioma` o pôs no alto: V 1,0), 10 min parado ao ar livre, 6 min numa caixa fechada de pedra e, no fim, a
+  porta com o corredor limpo. O trecho de cada cena pelas horas das linhas `[vento]` contra a do "OpenAL initialized" (11:17:22). A medida
+  é a da conta (a 1.4, pela textura), no WAV: `python lab/gera_sons.py prova --wav <BD>/som/jogo.wav --de S --ate S`, com o atraso até a
+  METADE do trecho (no máximo os 300 s da conta).
+
+  | o trecho | o medido | o resultado |
+  |---|---|---|
+  | o controle (o `vento.ogg` em laço, 620 s, pelo mesmo caminho: 48 kHz estéreo no WAV) | a textura 1,004 em 12 s; o envelope 1,024 | a medida enxerga a repetição |
+  | **fora, 594 s** (de 75 a 669 s do WAV; os atrasos até 294,5 s) | a textura: o maior pico 0,058 (em 270 s), nos períodos 0,018 a 0,040; o envelope (informado): 0,152 (em 258 s), nos períodos 0,077 a 0,151 | **PASSA** |
+  | dentro da caixa fechada, 349 s (de 680 a 1.029 s; os atrasos até 172 s) | a textura: 0,068 (em 11 s), nos períodos 0,023 a 0,029; o envelope: 0,125 | passa (informado: o trecho é curto) |
+  | a porta (o corredor limpo a leste) | as abertas 1/32, a abertura a 4 blocos, `e` 0,06, `a` 0,92; a rajada "na abertura", a 8,8 blocos | a exposição vê a porta |
+
+- **A trava de coerência (a medida dentro):** com os atrasos até 300 s, o trecho de 349 s deu 0,117 em 279 s (9 × 31 s), com só 70 s de
+  sobreposição: o acaso das lufadas lentas, não repetição (até 172 s, a metade, o maior foi 0,068). Por isso a medida do WAV usa o atraso
+  até a metade do trecho; a conta do pacote 1 (10 min, até 300 s) é o mesmo critério. Uma gravação de 10 min dentro tira a dúvida.
+- **A medida da E1** (o `lab/analisa_som.py vento` do ramo `alpha-e1p2`, `16e437f5`), no trecho de fora: a descorrelação em 1,80 s; "o
+  maior pico depois de 2 s: 0,31 em 2,0 s" é a cauda da própria queda (a conta dela não tira o vizinho); de 5 a 300 s, a curva fica entre
+  −0,16 e +0,16, sem pico de laço.
+- **No registro, durante a gravação:** 40 segmentos em 18 min, nenhum dos 4 últimos de volta; 43 rajadas nos 10 min de fora (4,5 por
+  minuto: a altura); os canais 2/8 de streaming (4 no cruzamento) e 3 a 6/247 estáticos; sem canal 0; perdidos 0.
+- **O kit de escuta do dono** (fora do Git, em `C:\Users\pedro\.devilsden-build\kit-escuta\s2p2-vento\`, o `OUVIR.txt`, pelo `kit` da E1):
+  01 o vento de hoje em laço (90 s), 02 o novo ao ar livre (90 s, no alto: +6 dB), 03 o novo na caixa fechada (60 s), 04 o novo com a porta
+  aberta (26 s), cada um com o WAV e o espectrograma. Medido: o de hoje tem o centroide em 203 Hz (o ronco escuro); o novo ao ar livre, em
+  2.107 Hz (a cama com a poeira e a areia, o assobio, as rajadas): o vento novo é bem mais claro. É a escolha do gerador (o pacote 1): o
+  dono decide ouvindo.
+- **As figuras e o resumo** (fora do Git): `C:\Users\pedro\.devilsden-build\previas\vento\jogo\` (fora) e
+  `C:\Users\pedro\.devilsden-build\previas\vento\dentro\jogo\` (dentro), o `autocorrelacao.png` e o `prova_wav.json`; o `fora_vento_e1.png`
+  (a medida da E1). O WAV fica em `C:\Users\pedro\.devilsden-build\wt-alpha-s2p2-build\som\jogo.wav` e os trechos em
+  `C:\Users\pedro\.devilsden-build\previas\vento\trechos\`.
+
+### 1.13 O que não foi feito (o pacote 2)
+
+- **A gravação de 10 min DENTRO** (a caixa fechada teve 6 min, 349 s medidos: passa com os atrasos até a metade; a dúvida no fim da
+  faixa de 300 s, a 1.12): o roteiro é o mesmo com o `esperar` de 12.000 na caixa.
+- **Os espectrogramas no Git:** ficam fora (os 4 do kit e as figuras, a 1.12), porque a pasta das fotos não está no worktree (o sparse
+  checkout); o integrador põe onde a estação põe os da E1, se quiser.
+- **O alarme falso PRÓPRIO do vento:** não há. O vento só cai sem caçada quando o diretor manda (a queda sem caçada, 0,7 por 4 a 8 s,
+  ≤ 1 a cada 3 min: a V5). Sem a V5 no main, o motor nunca cai de noite (só o chamado, pelo relógio).
+- **A rajada na abertura com o Sound Physics** (a S1): o motor já põe a rajada na abertura quando o jogador está dentro; o eco e o
+  abafado dela são da S1. A linha `tempestade.rajada=0` do `sound_rates` da S1 perde o sentido (o evento não toca mais).
+- **Os detalhes do mundo** (a chapa batendo, a corrente, a placa, o vidro): fora do pedido S2 (a camada D da pesquisa); os que têm voz
+  nunca saem do código.
+- **O fade da música** no pôr do sol: o jogo não tem; o corte é seco quando uma música ainda toca às 12.000 (o fim da tarde sem música
+  nova deixa isso raro).
+
+### 1.14 Onde quebra, e o que conferir antes de mexer (o motor)
+
+- **O vento mudo:** o manifesto não carregou (o log "[vento] o manifesto do vento não carregou"; o `ddc som` diz "SEM o manifesto"); o
+  Ambiente ou o geral em 0; o bioma fora da tag `vento`; o fundo (fechado, com mais de 16 blocos de teto); o canal que faltou ("[vento]
+  sem canal" no log; os canais da F3 no `ddc som`).
+- **O volume 0 de uma categoria** (o integrador, 20/11/2026): o jogo para os sons da categoria em 0 e tira os canais, e o laço não volta
+  sozinho. O motor confere o Ambiente e o geral a cada tique: em 0, desliga; de volta, liga de novo (um segmento novo, com a entrada de
+  4 s, e os laços do assobio). A vigia cobre o volume que vai a 0 e volta entre dois tiques.
+- **A pausa:** o motor não faz nada com o `isPaused()`. No jogo em rede (o servidor de fora), a pausa não pausa o jogo nem o som: o
+  motor segue, como o resto.
+- **Mudar a duração dos segmentos** (o gerador) não pede código: o motor lê os tiques do manifesto. Mudar o cruzamento pede o gerador e
+  o manifesto juntos (as pontas de 4 s são do arquivo).
+- **A V5 mudar as horas** (o chamado, o presságio) ou os níveis do Medo: as constantes da `QuedaDoVento` mudam junto (o contrato, a 1.9).
+- **Bioma novo na tag `vento`:** o motor toca nele com a paleta do manifesto (a linha nova na `PALETA` do gerador); sem a linha, o peso 1
+  em tudo (o `CatalogoDoVento.pesos`).
+- **A exposição errada** (o vento de fora dentro de casa): a parede que não barra o movimento (a folha, a grade, a cerca) não conta. O
+  `ddc som` mostra `e`, `a`, as direções abertas e a abertura.
+
 Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
+
+## Os sons da criatura (a V6)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`.
+
+### V6.1 Onde mora cada peça (a família V-som)
+
+| a peça | o arquivo |
+|---|---|
+| a LISTA (dado): as origens com a licença, as fontes, os 77 cortes, os 25 eventos com as camadas e as entradas | `lab/criaturas/sons_da_criatura.json` |
+| o script que corta, filtra, iguala e codifica; o `--portao`; a prancha; o kit de escuta | `lab/sons_da_criatura.py` |
+| os .ogg (159: OGG Vorbis mono, 44,1 kHz, q4, bit a bit iguais a cada rodada), o `sounds.json`, os créditos | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/criatura/<camada>/<corte>.ogg`, `.../assets/devilsden_criaturas/sounds.json`, `.../sounds/creditos.txt` |
+| o catálogo (os nomes dos eventos e as camadas: o que o Java toca) | `mods/criaturas/src/main/java/com/devilsden/criaturas/som/CatalogoDosSons.java` |
+| a voz pelo genoma, as camadas pela distância, a curva, a silenciosa (conta pura) | `som/VozDaCriatura.java` |
+| o registro, os ganchos da V0 e os de fora (o roer, o arranhar) | `som/SonsDaCriatura.java`; o lado do cliente se põe pelo `som/OuvinteDoSom.java` |
+| quem toca, no cliente (o relógio da voz, as fases, os passos, os eventos) | `mods/criaturas/src/client/java/com/devilsden/criaturas/client/som/TocadorDaCriatura.java`, `SomDaCriatura.java` (o som que anda com ela e a entrada escolhida), `SonsDaCriaturaClient.java` (a 2ª entrada "client" do `fabric.mod.json`) |
+| as legendas | os `lang/pt_br.json` e `lang/en_us.json` do mod (as chaves `subtitles.devilsden_criaturas.*`, no fim) |
+| o teste | `mods/criaturas/src/test/java/com/devilsden/criaturas/SonsDaCriaturaTest.java` |
+
+Os sais: a faixa da V6, `0xA1FA_0600L` a `0xA1FA_0604L` (o `SaisTest`).
+
+### V6.2 Quem decide é o cliente de quem ouve
+
+O servidor só manda o estado: a semente (o genoma), a fase, os eventos 100 a 105 e a pancada. O cliente de CADA jogador, a cada tique, para
+cada criatura que conhece (o rastreio da V0 vai a 96 blocos), decide pela distância DELE (a câmera): a camada, o volume, a silenciosa, o tom
+e o pedaço. Por isso os ganchos que o jogo chama no servidor ficam mudos: o `ambiente` (a voz tem o relógio do cliente), o `passo` (o
+cliente conta os passos) e a `ferida` no servidor (o cliente a toca pelo `handleDamageEvent`). Dois jogadores perto dela ouvem cada um a
+sua camada. O som tem posição e a atenuação linear do jogo: o eco e a reverberação dentro de casa vêm da S1 (o Sound Physics Remastered
+trata todo som com posição), sem nada daqui.
+
+### V6.3 As 3 camadas e a curva do nível
+
+| a camada | quem ouve a | o arquivo | o `attenuation_distance` |
+|---|---|---|---|
+| perto | menos de 16 blocos | o corte inteiro (só o passa-alta de 60 Hz) | 24 |
+| médio | 16 a 32 | o passa-baixa de 4 kHz (2ª ordem), −1,5 dB | 48 |
+| longe | 32 a 96 (o evento tem o alcance fixo de 96) | o passa-baixa de 1,2 kHz (4ª ordem: o ar e a distância comem o agudo), −3 dB | 96 |
+
+O volume de cada toque segue UMA curva: cheio até 4 blocos, −5 dB a cada distância dobrada (o expoente 0,83; −22,9 dB a 96 blocos),
+descontada a atenuação linear do OpenAL da camada (o ganho 1 − d/atenuação, `SoundEngine.java:338`). O nível não pula na troca das
+camadas (o teste: ≤ 1,5 dB a 16 e a 32 blocos) e sempre cai com a distância; perto de 96, a camada longe some. O som que não tem a camada da
+distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito, o roer e o arranhar só até 16).
+
+### V6.4 A voz pelo genoma (a V2 dá os genes)
+
+- **O tom** (`voz.tom`, 0,75 a 1,25 pela idade) multiplica todo som dela, com ±3% a cada vez; o tom de cada entrada do `sounds.json` vai por
+  cima (de 0,68 a 1,12). O jogo prende o tom final entre 0,5 e 2 (`SoundEngine.java:422-424`).
+- **A faixa** (`voz.faixa`: os estalos 27%, a respiração 26%, o gemido 25%, a áspera 22%) escolhe o evento da voz; **o subconjunto** dela são
+  60% das entradas da faixa (o mínimo 2), pela semente; a vez escolhe no subconjunto, nunca o mesmo pedaço duas vezes seguidas. A entrada sai
+  pelo 1º número do sorteio da instância do som (`SomDaCriatura.Escolha`: o `WeighedSoundEvents.getSound` sorteia a entrada por ele), e
+  quantas entradas há vem do `sounds.json` carregado: com as tomadas novas, o subconjunto cresce sozinho.
+- **O relógio da voz:** na ESPREITA de 160 a 300 tiques, na PROCURA de 90 a 180, na CACA de 50 a 110, ÷ o ritmo (`voz.ritmo`, 0,7 a 1,3),
+  × o temperamento (a barulhenta 0,6, a corredora 0,9, a que espreita 1,2, a paciente 1,3): de 23 a 557 tiques. Achou o jogador (a fase
+  passa a CACA), a voz vem em 10 a 30 tiques. As outras fases não têm a voz do relógio: têm o som delas (V6.6).
+- **O alarme** (o aviso de 0,6 a 1,0 s antes do bote, o evento 102): **o da família** nas que têm o gene `timbreDaFamilia` (70,2% medido; o
+  pedido: 60 a 80%; a Q27), o guincho curto do grito que o jogador aprende; **o só dela** nas outras: a entrada é o gene `alarme` (0 a 15),
+  16 receitas distintas (os rosnados das tomadas ao contrário: crescem e param de golpe).
+- **A silenciosa** (o temperamento, 7,9%, nunca nas noites 1 e 2): nenhum som a 8 blocos ou mais de quem ouve: nem a voz, nem os eventos,
+  nem os passos. Abaixo de 8, tudo.
+
+### V6.5 Os passos com o material do chão
+
+A cada passo andado no chão (o comprimento pelo andar do genoma: 0,8, 1,1 ou 1,45 bloco, o manco alternando 0,75 e 1,5; × a raiz da escala; acima de 2,5 blocos/s o passo alonga na mesma proporção, e a cadência fica em ~3 passos
+por segundo: a caçada a 5 a 6 blocos/s não vira uma metralhadora de passos),
+o cliente toca **o passo do MATERIAL** do bloco debaixo (o `SoundType` do bloco, o som do jogo por referência: o metal soa metal, a madeira
+soa madeira; o da S0 entra sozinho quando ela der o material de cada móvel), no tom 0,74 a 0,82 (abaixo do do jogador, pelo tom dela), e,
+em 3 de 4 passos, **a camada molhada dela** (o gene `voz.passo`: o molhado, o seco, o estalado). O tapete e a neve fina soam por dentro (as
+tags `inside_step_sound_blocks` e `combination_step_sound_blocks`, como o jogo faz). Só até 16 blocos.
+
+### V6.6 Os eventos e as fases
+
+| o que | quando | o som |
+|---|---|---|
+| o bote | o evento 100 | o estouro das tomadas 1 e 4 |
+| o grito | o evento 101 (o fogo, o sol, a barulhenta) | o grito (`Inhuman_creature_shr_#4`), 4 cortes |
+| o alarme | o evento 102 (o aviso) | V6.4 |
+| o levantar | o evento 103 | a subida da tomada 4 (do silêncio ao rosnado), o gemido da 2, a respiração da 4 |
+| o recuo do facho | o evento 104 | o fim do grito, a respiração, a áspera |
+| o golpe sem efeito | o evento 105 | o baque surdo: o golpe no aço com o passa-baixa de 450 Hz |
+| a ferida | o `handleDamageEvent` do cliente (no máximo 1 a cada 8 tiques) | os estouros curtos |
+| o queimar | a ferida pelo fogo | o grito no tom 0,75 a 0,8 + o chiado do fogo do jogo por referência (`entity.generic.burn`, o tom 0,7) |
+| o atordoado | a fase passa a ATORDOADA | o gemido que cai (o fim da tomada 1, a 2) |
+| o sair da terra | a fase passa a EMERGINDO (ou ela aparece já saindo) | o gemido baixo + a terra do jogo por referência (`block.rooted_dirt.break`, `block.gravel.break`) |
+| o enterrar | a fase passa a ENTERRANDO ou SUMIDA | o gemido que cai + a terra do jogo (`block.rooted_dirt.hit`, `block.gravel.hit`) |
+
+Depois de um evento, a voz do relógio espera ao menos 25 tiques. Nenhum som do Warden nem do sculk (o teste e o script recusam a
+referência): a criatura não pode ler como "um mod do Warden".
+
+### V6.7 As legendas vagas
+
+Uma por som (pt_br e en_us), sem dizer o que é: "Estalos molhados", "Uma respiração que não é a sua", "Um gemido", "Algo raspa a garganta",
+"Um guincho curto" (o alarme da família), "Um rosnado que cresce" (o só dela), "Algo salta", "Um grito que não é humano", "Algo se levanta",
+"Algo recua, chiando", "Um baque surdo", "Carne que estala", "Algo desaba", "Algo queima e grita", "A terra se mexe", "Algo cava", "Algo se
+arrasta" (os passos), "Algo rói", "Algo arranha", "Um chamado ao longe", "Algo ao longe", "Algo se aproxima", "A noite chama". O dono troca
+qualquer uma numa linha do lang.
+
+### V6.8 As fontes, os cortes e a paleta
+
+As fontes (o zip `Sons Eleven Labs - Trailer 3.zip` do dono, só lido: o script o lê na memória, nada dele vai para o repositório), com os
+prompts do `docs/video/trailer-03-fora-das-cidades.md`:
+
+| a fonte | o que é (medido) | os cortes |
+|---|---|---|
+| `Horror_movie_creatur_#1` (c1) | o rosnado gutural alto, contínuo até 2,6 s, e a cauda que cai | a áspera, os estalos, o gemido que cai, o bote, o passo molhado, a camada longa |
+| `#2` (c2) | o gemido grave e sonoro (a harmonicidade 0,7 a 0,9), baixo: −38 dB | o gemido, o levantar, a camada longa |
+| `#3` (c3) | a respiração rouca (o centro de 1,5 a 2,6 kHz) e um rosnado no fim | a respiração, os estalos, o passo seco, o arranhar |
+| `#4` (c4) | o silêncio até 0,9 s, a subida e o rosnado com ar | a áspera, a respiração, o levantar, o bote, o passo molhado |
+| `Inhuman_creature_shr_#4` (g) | o grito (de 0,4 a 2,3 s, o centro de 3,1 a 3,8 kHz) com o osso estalando | o grito, o alarme da família, o recuo, o passo estalado |
+| `Monster_slamming_int_#4` (p) | o golpe no aço e o raspar da cauda | o golpe sem efeito, o arranhar, o passo estalado |
+
+Ficam de fora: as respirações (`Panicked_heavy_breat_*`: a do jogador em pânico, com os passos dele), os móveis e a porta (sons do mundo:
+o S0 e o abrigo), a narração e **a música "GHOSTEMANE - BONESAW", que nunca entra** (o script recusa pelo nome e por durar mais de 10 s; o
+teste confere que nenhum arquivo, nenhum crédito e nenhuma linha da lista a citam).
+
+**Os cortes:** cada um procura o vale do som a até 40 ms do ponto pedido, perde o silêncio das pontas (40 dB abaixo do pico), ganha as
+rampas (a voz 8 e 70 ms; o curto 3 e 30; o ao contrário 60 e 20), o passa-alta de 60 Hz, o filtro da camada e o nível eficaz igual (a voz
+−18 dBFS, o curto −20, a longa −20; o pico ≤ −1 dBFS). **A paleta de hoje:** 77 cortes (26 da voz em 4 faixas, 16 alarmes ao contrário, 6 do
+grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 1 do levantar) em 159 .ogg (as camadas), 1,9 MB, de 0,16 a
+3,72 s. A meta do pedido (40 a 80 pedaços DE VOZ distintos) vem com as tomadas do prompt (V6.11).
+
+### V6.9 O portão da licença (a Q15)
+
+- **A regra** (o pedido da V6, 4.7): os sons do ElevenLabs entram no jogo de teste já; **no zip publicado, só com o sim do dono**, com o
+  crédito "elevenlabs.io"; sem o sim, **a reserva são gravações CC0** que o dono baixa (o freesound filtrado por CC0, conferidas uma a uma);
+  **a última reserva**, os sons do jogo por referência ao evento, em outro tom, longe do Warden e do sculk.
+- **Por quê:** as tomadas saíram do plano gratuito do ElevenLabs: "only for non-commercial purposes" (os termos de 09/10/2026, §1(c)); os
+  termos dos efeitos sonoros pedem o plano com uso comercial para pôr o efeito num jogo e proíbem distribuí-lo como arquivo isolado ou
+  biblioteca (`docs/design/estudos/alpha-jogavel/levantamento-som.md`, 5.2). O dono, 18/10/2026: o mod é "gratuito, não comercial, sem
+  implicação legal". A conferir (não é FATO): se as recompensas da CurseForge contam como uso comercial. Decisão do dono.
+- **O mecanismo:** a origem de cada som é DADO, na lista (`origens`: `elevenlabs` com `"publica": false`; `cc0` e `jogo` com `true`). O
+  `python lab/sons_da_criatura.py --portao` sai com 1 se algum .ogg do mod vem de origem sem o sim (hoje: os 159, do ElevenLabs) e diz o
+  que fazer. **A P0/P1 (a montagem do zip publicado) chama o `--portao` antes de montar** (o `lab/monta_modpack.py` é da porta da
+  CurseForge, intocável até a Q8: a linha entra por ela).
+- **Trocar, sem mexer no Java:**
+  - o dono diz SIM: na lista, `"publica": true` na origem `elevenlabs`; o `--portao` abre; o crédito "elevenlabs.io" já está em cada linha
+    do `creditos.txt`, que viaja no `.jar`, e vai também na página da CurseForge (o texto é da P1);
+  - a reserva CC0: o dono baixa os arquivos; na lista, cada fonte nova com `"origem": "cc0"`, o `arquivo`, o `autor` e a `url`; os cortes
+    apontam a fonte nova; `python lab/sons_da_criatura.py --fontes PASTA`; o teste e o `--portao` conferem;
+  - a última reserva: a entrada do evento troca `{"corte": ...}` por `{"jogo": "minecraft:<evento>", "tom": 0.6}` (o `sounds.json` sai com o
+    `"type": "event"`); o script e o teste recusam o Warden e o sculk. Sem as camadas filtradas (o som do jogo é um só).
+
+### V6.10 Os contratos
+
+| a frente | o que a V6 deixa | os nomes |
+|---|---|---|
+| a V0 (o tronco) | os ganchos cheios | `SonsDaCriatura.registrar()`, `ambiente(c)` e `passo(c, pos, chao)` mudos, `ferida(c, fonte)` (o cliente toca), `evento(c, id)` |
+| a V2 (o genoma) | lê a voz | `VozDaCriatura.de(genoma)`: o `voz.tom`, a `voz.faixa`, o `voz.ritmo`, o `voz.passo`, o `voz.timbreDaFamilia`, o `voz.alarme`; o `andar()` e a `escala()`; a silenciosa pelo `JeitoDaCaca.de(genoma)` (o mesmo do `CriaturaDoVirus.silenciosa()`) |
+| a V3 (as ações) | nada novo | ela lê os mesmos eventos (`ultimoEvento()`); os sons não dependem da animação |
+| a V4, pacote 1 (a caça) | os eventos 104 e 105, as fases FUGINDO e SUMIDA | V6.6 |
+| a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado)`, `arranhar(level, pos, estado)`; a costura abaixo |
+| a V5 (o diretor) | os 4 sons do diretor (a atenuação 16: o volume que ela manda já cobre a distância) | `SonsDaCriatura.evento(Som.DIRETOR_CHAMADO, Camada.LONGE)`, e o `DIRETOR_LONGE`, o `DIRETOR_AVISO`, o `DIRETOR_PRESSAGIO`; a costura abaixo |
+| a S0 (o material) | o passo dela lê o `SoundType` do bloco | quando o `getSoundType(BlockState)` do `BlocoMovel` der o material, o passo dela soa certo sem mudar nada aqui |
+| a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
+| a S2 (o vento) | — | o silêncio antes da caçada é dela (pelo `Medo`) |
+
+**A costura com o abrigo e o diretor** (FEITA em 20/11/2026, depois do merge do 7º expresso, `394d241e`, que trouxe a V4, pacote 2, e a
+V5; os contratos deles são o `SonsDoAbrigo.trocar` e o `SonsDoDiretor.definir`, e os arquivos deles não mudam). No fim do
+`SonsDaCriatura.registrar()`:
+
+```java
+SonsDoDiretor.definir(SonsDoDiretor.Som.CHAMADO, evento(Som.DIRETOR_CHAMADO, Camada.LONGE));
+SonsDoDiretor.definir(SonsDoDiretor.Som.LONGE, evento(Som.DIRETOR_LONGE, Camada.LONGE));
+SonsDoDiretor.definir(SonsDoDiretor.Som.AVISO, evento(Som.DIRETOR_AVISO, Camada.LONGE));
+SonsDoDiretor.definir(SonsDoDiretor.Som.PRESSAGIO, evento(Som.DIRETOR_PRESSAGIO, Camada.LONGE));
+SonsDoAbrigo.trocar(new TocadorDoAbrigo());
+```
+
+e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos, cada um com o golpe no material do bloco por baixo, o som do jogo
+por referência; o resto são sons do mundo, a porta, a terra e a fogueira, e ficam os do `SonsDoAbrigo.PROVISORIO`):
+
+```java
+final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
+	private static final SonsDoAbrigo.Tocador MUNDO = SonsDoAbrigo.PROVISORIO;
+	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e); }
+	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e); }
+	@Override public void bater(Level l, BlockPos p, BlockState e) { MUNDO.bater(l, p, e); }
+	@Override public void rangido(Level l, BlockPos p) { MUNDO.rangido(l, p); }
+	@Override public void terra(Level l, BlockPos p) { MUNDO.terra(l, p); }
+	@Override public void cavar(Level l, BlockPos p) { MUNDO.cavar(l, p); }
+	@Override public void apagar(Level l, BlockPos p) { MUNDO.apagar(l, p); }
+	@Override public void lenha(Level l, BlockPos p) { MUNDO.lenha(l, p); }
+}
+```
+
+O compilador conferiu: com o main de `394d241e`, o `:criaturas:compileClientJava :criaturas:test` deu 108 de 108 nas 19 classes, e o `SaisTest` e o
+`RoteiroTest` do dev ficaram verdes (a vaga leve, 12:35 e 12:40). Com a costura, o diretor deixa de escrever "(mudo até a V6)" no
+registro da noite: o chamado, o aviso, o som longe e o presságio tocam os nossos.
+
+### V6.11 O prompt de mais tomadas (para o dono)
+
+No ElevenLabs, a ferramenta **Sound Effects** (não a de voz), a duração escrita à mão (a de cada prompt), a "prompt influence" em ~0,6, sem
+o laço. Cada geração dá 4 variações: baixe TODAS (o MP3), ponha num zip só e mande. Com os 10 prompts, ~40 tomadas, ~80 pedaços: a paleta
+do pedido. O que fica valendo é o que o dono ouvir e aprovar; o agente escolhe pela medida (o nível, a duração, o silêncio).
+
+1. "Horror creature: rapid wet clicking and cracking from deep inside a broken throat, slimy, close, no voice, no music, 2 seconds"
+2. "Inhuman creature breathing right next to the listener: slow, wet, rattling breaths through a ruined throat, very close, no music, 4 seconds"
+3. "Horror creature sudden short alarm call: a sharp rising screech with a wet click at the end, as if it just found its prey, close, no music, 1 second"
+4. "Horror creature collapsing, stunned: a falling wet groan that fades into weak twitching clicks, close, no music, 3 seconds"
+5. "Horror creature getting back up: bones cracking back into place and a low guttural growl rising, close, no music, 2 seconds"
+6. "Horror creature claws slowly scraping on a concrete wall and a metal door, close, no music, 3 seconds"
+7. "Horror creature gnawing and chewing on a wooden door: wet bites and splintering wood, close, no music, 3 seconds"
+8. "Distant inhuman creature call echoing across an empty ruined city at night, far away, long, mournful and twisted, no music, 5 seconds"
+9. "Many-limbed horror creature crawling fast on concrete: wet slapping steps and dragging flesh, close, no music, 3 seconds"
+10. "Horror creature low twisted moan, inhuman and slow, wet, close and unsettling, no music, 4 seconds"
+
+A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, essas tomadas ganham a origem própria na lista.
+
+### V6.12 Como rodar
+
+- `python lab/sons_da_criatura.py` (gera tudo, ~10 s; `--prancha X.png`, `--kit PASTA`, `--fontes PASTA`, `--zip ZIP`) e
+  `python lab/sons_da_criatura.py --portao`.
+- O teste: `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest` (e `:criaturas:compileClientJava`, o cliente).
+- No jogo de teste, cada toque escreve a linha `[som]` no log (o som, o porquê, a camada, a distância, o volume, o tom, a entrada, a
+  semente, a fase; o passo com o bloco e o som do material): só com o mod do dev carregado.
+
+### V6.13 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| o script (`python lab/sons_da_criatura.py`, ~10 s) | 159 .ogg em 77 cortes e 25 eventos, 1,9 MB; de 0,16 a 3,72 s; o nível eficaz de −23 a −18 dBFS (a voz −18, o curto −20, as camadas médio −19,5 e longe −21), o pico ≤ −1 dBFS; rodar de novo dá os mesmos bytes (o md5 da pasta igual nas duas rodadas); a prancha dos espectrogramas em `v6-espectrogramas.jpg` (nesta pasta, `docs/design/estudos/alpha-jogavel/`): a camada longe sem o agudo |
+| o `--portao` | sai com 1: "PORTÃO FECHADO: 159 .ogg de origem sem o sim do dono para o zip publicado (elevenlabs; a Q15)" |
+| o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
+| a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
+| a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37, e de novo às 12:18, depois do `creditos.txt` em minúsculas e dos merges: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
+| o kit de escuta do dono (fora do Git: `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit\`) | 41 faixas, 1,5 MB: cada evento na camada perto (a voz e o grito também no médio e no longe; os do diretor), e 6 criaturas, cada uma com as 6 primeiras vozes do subconjunto dela no tom dela e o alarme no fim; o `LEIA.txt` diz o que ouvir |
+
+**A rodada 1** (o roteiro `alpha-v6`, o mundo `teste_alpha_v6`, a semente 20261003, 20/11/2026 das 10:52 às 10:58, com a máquina sozinha e
+o escritor "wave": "criando o mundo" no log) — o que o LOG provou (as 119 linhas `[som]`: 71 toques e 48 passos):
+
+| a prova | o medido |
+|---|---|
+| a voz pela distância (a mesma criatura, 20261143, sem IA, na fase da caça) | a 5 blocos, a camada perto, o volume 1,00; a 15, perto, 0,89; a 30, o médio, 0,50; a 60, o longe, 0,28; 6 vozes em cada janela de 24 s, as entradas 4, 5, 2, 4, 2 e 1 do subconjunto dela (nunca a mesma duas vezes seguidas), o tom de 0,85 a 0,88 |
+| a silenciosa (20261170) | a 12 blocos, NENHUM toque em 18 s; a 5 blocos, a voz |
+| os passos | 48: no ferro 21, nas tábuas 10, na pedra 9 e na areia queimada do Ermo 8 (o som do material de cada bloco), com a camada molhada em 35 (73%; a regra: 3 de 4) |
+| os eventos | o alarme da família 2 e o só dela (o 2, da 20261131) 1; o bote 3; o grito 4; o levantar 1; o golpe sem efeito 1; a ferida 4; o queimar 5; o atordoado 2; o enterrar 2; o sair da terra 1 |
+| os erros | nenhum "Failed to load model" nem "Invalid rotation"; nenhum som nosso faltando; o único erro de recurso era o nome `CREDITOS.txt` em maiúsculas ("Invalid path in mod resource-pack": o pacote de recursos só aceita minúsculas), consertado para `creditos.txt` |
+| o WAV | NÃO vale para o nível: a música do jogo tocou por cima de tudo (o piano, com os picos em 330, 370, 392, 440 e 494 Hz em todas as janelas; o volume 0 só calava o vento e o tempo). A rodada 2 cala todas as categorias menos a dos hostis |
+
+**A rodada 2** (o mesmo roteiro com todas as categorias caladas menos a dos hostis, 20/11/2026 das 12:04 às 12:11, a máquina sozinha e o
+escritor "wave"; os trechos medidos pelo `python lab/analisa_som.py tudo <BD>/run/saida`; o log, 65 toques e 32 passos, repetiu a rodada 1):
+
+| o trecho (o `gravar_som`) | o medido no WAV do jogo |
+|---|---|
+| sem criatura (6 s) | −99,3 dBFS: o silêncio digital (nada mais toca) |
+| a voz a 5 blocos (perto) | o nível ativo −29,3 dBFS, o pico −10,0; o centroide 1.289 Hz; 6 eventos (as 6 vozes do log) |
+| a 15 blocos (perto) | −36,7 dBFS (−7,4 dB; a curva pede −7,5), o pico −17,4; o centroide 1.294 Hz |
+| a 30 blocos (médio) | −43,2 dBFS (−13,9 dB; a curva, −13,0), o pico −24,1; o centroide 1.141 Hz |
+| a 60 blocos (longe) | −49,6 dBFS (−20,3 dB; a curva, −18,1, mais os −3 dB e o grave só da camada longe), o pico −31,0; o centroide **846 Hz** (o agudo foi embora) |
+| a silenciosa a 12 blocos | **−99,3 dBFS: nada** (0 eventos) |
+| a silenciosa a 5 blocos | −29,5 dBFS ativo, o pico −8,2; 4 eventos |
+| a caça no ferro | o centroide **1.738 Hz** (o pico −7,8): os passos no metal são mais claros |
+| a caça nas tábuas | o centroide **1.016 Hz** (o pico −7,8): os da madeira, mais surdos |
+| os eventos; o grande e o fogo | 9 e 8 eventos; o centroide do fogo 3.878 Hz (o grito e o chiado) |
+
+A prancha: `docs/design/estudos/alpha-jogavel/v6-rodada-2.png` (os 6 trechos, de 0 a 8 kHz). O kit de escuta do dono com o som do JOGO (os
+10 trechos, os WAV e os espectrogramas, com o `OUVIR.txt`): `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit-jogo\` (fora do Git).
+O eco (dentro e fora de casa) não está aqui: é da S1, e o jogo de teste não tem o Sound Physics.

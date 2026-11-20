@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "no_v0",
+ "model_identifier": "no_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "detalhe_no",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.0,
+    -0.9333,
+    -0.9333
+   ],
+   "to": [
+    1.0,
+    0.9333,
+    0.9333
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.8667,
+      89.8667,
+      3.8667,
+      91.73339999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.8667,
+      1.8667,
+      91.73339999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      5.7334,
+      89.8667,
+      7.7334,
+      91.73339999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      3.8667,
+      89.8667,
+      5.7334,
+      91.73339999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      3.8667,
+      89.8667,
+      1.8667,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      5.8667,
+      88,
+      3.8667,
+      89.8667
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "27ea9efc-6bc0-5aac-b8c0-53b87c9e7ee7"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "no_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "00fbb5bf-9309-5aee-a123-ff7056abf214",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "27ea9efc-6bc0-5aac-b8c0-53b87c9e7ee7"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "no_v0",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.0,
+  "nota": "o calombo"
+ }
+}

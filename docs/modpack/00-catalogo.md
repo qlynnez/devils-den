@@ -1,6 +1,6 @@
 ---
 title: Modpack — a porta de entrada
-atualizado: 03/10/2026
+atualizado: 20/11/2026
 cobre: os mods que estão no pack Devils Den, suas dependências, e os conflitos conhecidos entre eles
 ---
 
@@ -13,15 +13,17 @@ Comece aqui quando a pergunta for:
 
 São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
-## Estado em 03/10/2026
+## Estado em 20/11/2026
 
-**O pack ainda não tem nenhum mod.** Nenhum mod nosso, nenhum de terceiros. O mod de
-`lab/mod-teste/` serve para provar o ambiente e **não** entra no pack (ver
-[[../arquitetura/02-anatomia-de-um-mod]]).
+O pack tem **um mod nosso** (o jar único com os 8 módulos) e **uma dependência obrigatória** (o Fabric API). Os mods de fora
+baixados com o sim do dono em 20/11/2026 (o Sodium, o Iris, o Sound Physics Remastered e o YOSBR) só estão no zip de teste da
+fumaça ([[../curseforge/01-o-pacote]]): a ficha de cada um vem com a frente que o põe no pack (os gráficos, o som e a P1). O mod de
+`lab/mod-teste/` serve para provar o ambiente e **não** entra no pack (ver [[../arquitetura/02-anatomia-de-um-mod]]).
 
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
-| (nenhum ainda) | | | | | |
+| Devils Den (o jar único: núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos) | 0.1.0+1.20.1 | ambos (o gráficos só no cliente) | Fabric API | nenhum medido; o Sodium e o Iris na frente dos gráficos | [[devils-den]] |
+| Fabric API | 0.92.12+1.20.1 (CurseForge 306612, arquivo 8784061) | ambos | Fabric Loader | nenhum | [[fabric-api]] |
 
 ## Como se faz uma ficha de mod
 

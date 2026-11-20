@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "massa_arrastada_v1",
+ "model_identifier": "massa_arrastada_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "bolsa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -6.1,
+    0.0,
+    -3.66
+   ],
+   "to": [
+    6.1,
+    7.32,
+    6.588
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.248,
+      98.248,
+      22.448,
+      105.56800000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      98.248,
+      10.248,
+      105.56800000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.696,
+      98.248,
+      44.896,
+      105.56800000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      22.448,
+      98.248,
+      32.696,
+      105.56800000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      22.448,
+      98.248,
+      10.248,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      34.647999999999996,
+      88,
+      22.448,
+      98.248
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "3ba95bea-f2c9-547c-991d-a6fd93e74d27"
+  },
+  {
+   "name": "fundo",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -4.88,
+    6.832,
+    0.0
+   ],
+   "to": [
+    4.88,
+    10.98,
+    6.344
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    59,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      65.344,
+      94.344,
+      75.104,
+      98.49199999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      59,
+      94.344,
+      65.344,
+      98.49199999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      81.44800000000001,
+      94.344,
+      91.208,
+      98.49199999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      75.104,
+      94.344,
+      81.44800000000001,
+      98.49199999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      75.104,
+      94.344,
+      65.344,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      84.86399999999999,
+      88,
+      75.104,
+      94.344
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "c0ab712e-10c4-5c13-b5d0-bde626a8937a"
+  },
+  {
+   "name": "dobra",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.5272,
+    1.22,
+    -3.05
+   ],
+   "to": [
+    4.3528,
+    2.928,
+    0.61
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    101,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      104.66,
+      91.66,
+      109.53999999999999,
+      93.368
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      101,
+      91.66,
+      104.66,
+      93.368
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      113.19999999999999,
+      91.66,
+      118.08,
+      93.368
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      109.53999999999999,
+      91.66,
+      113.19999999999999,
+      93.368
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      109.53999999999999,
+      91.66,
+      104.66,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      114.42,
+      88,
+      109.53999999999999,
+      91.66
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "9c34d759-2d37-5606-851d-27890775bd1f"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "massa_arrastada_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "35604be6-4ec2-57a3-86e1-6fc77133a59e",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "3ba95bea-f2c9-547c-991d-a6fd93e74d27",
+    "c0ab712e-10c4-5c13-b5d0-bde626a8937a",
+    "9c34d759-2d37-5606-851d-27890775bd1f"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "massa_arrastada_v1",
+  "familia": "massas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 12.2,
+  "nota": "a bolsa caída"
+ }
+}

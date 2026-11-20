@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "mandibula_partida_e_v0",
+ "model_identifier": "mandibula_partida_e_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "barra",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.6,
+    0.0,
+    -0.5
+   ],
+   "to": [
+    0.6,
+    3.5,
+    0.5
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      89.0,
+      2.2,
+      92.5
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.0,
+      1.0,
+      92.5
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      3.2,
+      89.0,
+      4.4,
+      92.5
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.2,
+      89.0,
+      3.2,
+      92.5
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.2,
+      89.0,
+      1.0,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      3.4,
+      88,
+      2.2,
+      89.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "ab6c0b0c-807f-56cc-9b7c-cd46b94a0d77"
+  },
+  {
+   "name": "fino_dentes",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.55,
+    0.8,
+    -0.25
+   ],
+   "to": [
+    0.95,
+    2.7592,
+    0.25
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    6,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      88.5,
+      6.9,
+      90.4592
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      6,
+      88.5,
+      6.5,
+      90.4592
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      7.4,
+      88.5,
+      7.8,
+      90.4592
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.9,
+      88.5,
+      7.4,
+      90.4592
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.9,
+      88.5,
+      6.5,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      7.3,
+      88,
+      6.9,
+      88.5
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "83c35a8f-b60e-5fdf-ae2a-4f81c33f081f"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "mandibula_partida_e_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "16ecb92f-9e88-5e3a-9666-f3fba90f9386",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "ab6c0b0c-807f-56cc-9b7c-cd46b94a0d77",
+    "83c35a8f-b60e-5fdf-ae2a-4f81c33f081f"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "mandibula_partida_e_v0",
+  "familia": "bocas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 3.5,
+  "nota": "a metade reta"
+ }
+}

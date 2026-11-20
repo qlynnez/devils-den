@@ -23,6 +23,7 @@ from scipy import signal
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from vento import prova as P  # noqa: E402
+from vento import ruina as R  # noqa: E402
 from vento import sintese as S  # noqa: E402
 
 SONS = P.PASTA_SONS
@@ -164,7 +165,8 @@ def test_a_paleta_cobre_a_tag_vento(man):
 def test_o_sounds_json(plano):
     with open(os.path.join(ASSETS, "sounds.json"), encoding="utf-8") as fh:
         sj = json.load(fh)
-    assert {k: v for k, v in sj.items() if not S.e_da_s2(k)} == HOJE_EVENTOS, "os 3 eventos de hoje ficam como estão"
+    # o humor das ruínas (o pacote 2, a parte 2) tem o teste dele (test_ruina.py)
+    assert {k: v for k, v in sj.items() if not S.e_da_s2(k) and not R.e_da_ruina(k)} == HOJE_EVENTOS, "os 3 eventos de hoje ficam como estão"
     da_s2 = {k: v for k, v in sj.items() if S.e_da_s2(k)}
     assert da_s2 == S.eventos(plano)
     for k, v in da_s2.items():

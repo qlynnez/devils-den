@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "toco_v0",
+ "model_identifier": "toco_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "toco",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.3182,
+    0.0,
+    -2.3182
+   ],
+   "to": [
+    2.3182,
+    3.5455,
+    2.3182
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.6364,
+      92.6364,
+      9.2728,
+      96.1819
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.6364,
+      4.6364,
+      96.1819
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      13.9092,
+      92.6364,
+      18.5456,
+      96.1819
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.2728,
+      92.6364,
+      13.9092,
+      96.1819
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.2728,
+      92.6364,
+      4.6364,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      13.9092,
+      88,
+      9.2728,
+      92.6364
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "ce7b46e2-eb4a-58dd-917d-9261bff5941f"
+  },
+  {
+   "name": "osso",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.0682,
+    3.4091,
+    -0.595
+   ],
+   "to": [
+    1.0227,
+    6.0,
+    0.3596
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    25,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      25.9545,
+      88.9545,
+      26.909,
+      91.5454
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      25,
+      88.9545,
+      25.9545,
+      91.5454
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      27.8635,
+      88.9545,
+      28.817999999999998,
+      91.5454
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      26.909,
+      88.9545,
+      27.8635,
+      91.5454
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      26.909,
+      88.9545,
+      25.9545,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      27.8635,
+      88,
+      26.909,
+      88.9545
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7e976057-f016-54bc-857d-0c8872107e42"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "toco_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "82bb9039-5cc8-5cd6-b4c6-04a8466b4145",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "ce7b46e2-eb4a-58dd-917d-9261bff5941f",
+    "7e976057-f016-54bc-857d-0c8872107e42"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "toco_v0",
+  "familia": "tocos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "o rasgado, com a ponta do osso"
+ }
+}
