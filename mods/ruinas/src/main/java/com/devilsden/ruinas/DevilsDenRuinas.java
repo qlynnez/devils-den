@@ -73,6 +73,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		// tabela, a cabine da polícia, a pista de skate, o letreiro do posto de saúde, a fita de pregos, os cones, o pilarete, a manilha, a pipa;
 		// a pista de obstáculos, a maca, a cadeira, o extintor, o tombador, a válvula, a caçamba solta, a malha, o fardo; o pátio, o metrô e o sinal
 		BlocosDa4R.iniciar();
+		// o vasculhar comum da Alpha (a frente L0, 19/11/2026): o anexo das marcas do chunk, antes do primeiro chunk lido do disco
+		com.devilsden.ruinas.loot.Vasculhar.registrar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

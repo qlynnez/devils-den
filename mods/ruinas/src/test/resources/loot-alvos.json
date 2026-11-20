@@ -1,0 +1,556 @@
+{
+ "liberados": [],
+ "respostas": {
+  "Q10": true,
+  "Q29": true,
+  "Q33": true,
+  "Q34": true,
+  "Q35": true
+ },
+ "tabelas": {
+  "devilsden_ruinas:carga/mercadoria": {
+   "arma": 0.0,
+   "armadura": 0.05,
+   "comida": 108.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_alga": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_batata": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_biscoito": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_cenoura": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_couro": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_maca": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_pao": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:carga/so_podre": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 0.0,
+   "conferir": false,
+   "fogo": false,
+   "menor": 9
+  },
+  "devilsden_ruinas:chests/arma_t0": {
+   "arma": 0.5,
+   "armadura": 0.15,
+   "comida": 0.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/arma_t1": {
+   "arma": 0.45,
+   "armadura": 0.2,
+   "comida": 0.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/arma_t2": {
+   "arma": 0.4,
+   "armadura": 0.15,
+   "comida": 0.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/arma_t3": {
+   "arma": 0.55,
+   "armadura": 0.55,
+   "comida": 1.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/arma_t4": {
+   "arma": 0.62,
+   "armadura": 0.62,
+   "comida": 1.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/bombeiros": {
+   "arma": 0.048,
+   "armadura": 0.295,
+   "comida": 5.155,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/casa": {
+   "arma": 0.03,
+   "armadura": 0.139,
+   "comida": 7.789,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/cofre_fechado": {
+   "arma": 0.25,
+   "armadura": 0.25,
+   "comida": 5.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/comida_t0": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 15.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/comida_t1": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 26.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/comida_t2": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 16.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/comida_t3": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 16.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/comida_t4": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 22.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/delegacia": {
+   "arma": 0.246,
+   "armadura": 0.342,
+   "comida": 4.298,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/entulho": {
+   "arma": 0.03,
+   "armadura": 0.148,
+   "comida": 5.72,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/escola": {
+   "arma": 0.048,
+   "armadura": 0.106,
+   "comida": 9.788,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/escritorio": {
+   "arma": 0.071,
+   "armadura": 0.192,
+   "comida": 5.863,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/farmacia": {
+   "arma": 0.006,
+   "armadura": 0.068,
+   "comida": 10.213,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/galpao": {
+   "arma": 0.093,
+   "armadura": 0.164,
+   "comida": 6.839,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/geral_t0": {
+   "arma": 0.05,
+   "armadura": 0.08,
+   "comida": 4.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/geral_t1": {
+   "arma": 0.08,
+   "armadura": 0.05,
+   "comida": 5.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/geral_t2": {
+   "arma": 0.04,
+   "armadura": 0.05,
+   "comida": 4.5,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/geral_t3": {
+   "arma": 0.08,
+   "armadura": 0.06,
+   "comida": 4.5,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/geral_t4": {
+   "arma": 0.1,
+   "armadura": 0.08,
+   "comida": 5.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/igreja": {
+   "arma": 0.048,
+   "armadura": 0.106,
+   "comida": 10.818,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/mercado": {
+   "arma": 0.008,
+   "armadura": 0.005,
+   "comida": 23.616,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/obra": {
+   "arma": 0.052,
+   "armadura": 0.177,
+   "comida": 4.804,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/posto": {
+   "arma": 0.054,
+   "armadura": 0.106,
+   "comida": 13.972,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/presidio": {
+   "arma": 0.109,
+   "armadura": 0.183,
+   "comida": 7.74,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/remedio_t0": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 3.8,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/remedio_t1": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 6.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/remedio_t2": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 10.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/remedio_t3": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 6.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/remedio_t4": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 10.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/roupa_t0": {
+   "arma": 0.0,
+   "armadura": 0.5,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/roupa_t1": {
+   "arma": 0.0,
+   "armadura": 0.76,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/roupa_t2": {
+   "arma": 0.0,
+   "armadura": 0.6,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/roupa_t3": {
+   "arma": 0.15,
+   "armadura": 0.55,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/roupa_t4": {
+   "arma": 0.2,
+   "armadura": 0.62,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:chests/shopping": {
+   "arma": 0.042,
+   "armadura": 0.403,
+   "comida": 7.027,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:vasculhar/arma": {
+   "arma": 0.45,
+   "armadura": 0.45,
+   "comida": 0.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/comida": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 11.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/entulho": {
+   "arma": 0.02,
+   "armadura": 0.03,
+   "comida": 0.3,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/geral": {
+   "arma": 0.04,
+   "armadura": 0.0,
+   "comida": 3.5,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/lixo": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 1.5,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/remedio": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 7.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:vasculhar/roupa": {
+   "arma": 0.0,
+   "armadura": 0.45,
+   "comida": 1.1,
+   "conferir": true,
+   "fogo": false,
+   "menor": 3
+  },
+  "devilsden_ruinas:veiculos/ambulancia": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 9.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/bagageiro": {
+   "arma": 0.0,
+   "armadura": 0.25,
+   "comida": 4.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/bauleto": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 3.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/bombeiro": {
+   "arma": 0.0,
+   "armadura": 0.3,
+   "comida": 3.2,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/cabine": {
+   "arma": 0.03,
+   "armadura": 0.0,
+   "comida": 3.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/cacamba": {
+   "arma": 0.02,
+   "armadura": 0.0,
+   "comida": 0.8,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/carro_forte": {
+   "arma": 0.2,
+   "armadura": 0.15,
+   "comida": 3.6,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/cozinha_de_bordo": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 12.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/entrega": {
+   "arma": 0.0,
+   "armadura": 0.0,
+   "comida": 18.0,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/militar": {
+   "arma": 0.3,
+   "armadura": 0.3,
+   "comida": 6.0,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/portamalas": {
+   "arma": 0.02,
+   "armadura": 0.08,
+   "comida": 8.5,
+   "conferir": true,
+   "fogo": false,
+   "menor": 5
+  },
+  "devilsden_ruinas:veiculos/viatura": {
+   "arma": 0.1,
+   "armadura": 0.1,
+   "comida": 3.2,
+   "conferir": true,
+   "fogo": true,
+   "menor": 5
+  }
+ }
+}
