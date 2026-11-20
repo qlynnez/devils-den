@@ -151,8 +151,27 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
 - **O sorteio na abertura:** o `LootTable.fill` do jogo, com o contexto CHEST, a origem no ponto clicado e o jogador (a sorte, o
   `THIS_ENTITY`), uma vez só; depois, os itens na ficha. Nenhuma tabela passa da tela (o "menor": 5 nos veículos, 9 na carga).
 - **Os comandos:** `/dd loot veiculos` (o `ComandosLootVeiculos` do dev: a vitrine, o provar, o abrir, a tela, o quebrar e o medir).
-- **O pacote 2** (a costura): o avião por seção, os trens, os contêineres de veículo, as máquinas e os miúdos entram no
-  `CompartimentosDoVeiculo.de` (o Carros) sem mexer no resto; a proposta deles está na lista-l2.md, seção 3.
+- **O pacote 2** (20/11/2026; a tabela por tipo, com a razão de cada um que fica fora, na lista-l2.md, a seção 3): **79 dos 142 tipos
+  guardam**; os 63 fora não têm um dentro (as asas, a deriva, o profundor e o motor dos aviões, as 27 peças soltas, o tanque, a gôndola, a
+  plataforma, a bicicleta, o caça, o reboque, a empilhadeira, o patinete, o gerador, a carroça e a bicicleta infantil).
+
+  | categoria | os compartimentos | as tabelas (lugares) |
+  |---|---|---|
+  | o avião, por seção (os jatos pela altura do clique: o porão embaixo do piso) | o nariz: a cabine e o porão da frente; os tonéis: o bagageiro de mão e o porão; o tonel da asa: o bagageiro; a cauda: a cozinha de bordo e o porão de trás; o turbo-hélice sem porão; a cabine do teco-teco e a do bimotor | `veiculos/cabine` (5), `veiculos/bagageiro` (18; o porão 27, o da frente 18), `veiculos/cozinha_de_bordo` (9) |
+  | os trens | a cabine da locomotiva; a carga do vagão fechado; o salão do vagão do metrô | `veiculos/cabine` (5), `carga/mercadoria` (27), `veiculos/bagageiro` (18) |
+  | os contêineres de veículo | a carga, pela porta de trás (a tampa) | `carga/mercadoria` (27) |
+  | as máquinas (27 das 32) | o cofre e a cabine do carro-forte; o compactador do caminhão de lixo; os armários dos bombeiros e da ambulância de caixa; o salão do articulado; a cabine das outras; o que o acessório põe (as malas, as caixas, o contêiner, o pallet, o bauleto, os alforjes, a caixa de entrega) | `veiculos/carro_forte` (9), `veiculos/viatura` (5), `vasculhar/lixo` (9), `veiculos/bombeiro` e `veiculos/ambulancia` (9), `veiculos/bagageiro`, `carga/mercadoria`, `veiculos/entrega`, `veiculos/cabine` |
+  | as peças que guardam | o contêiner de porão solto, as duas metades do carro partido, o shelter apeado | `veiculos/bagageiro` (18), `veiculos/portamalas` (9), `veiculos/cabine` (5), `veiculos/militar` (18) |
+
+- **O aberto é o vazio, também pelo acessório:** o compartimento que o acessório desenha aberto (as folhas abertas, o contêiner aberto, a
+  caixa aberta, a lateral rasgada, a porta do xadrez e a do shelter abertas ou arrancadas) nasce com a chance 0; o carro-forte queimado é
+  destroço (no máximo 7%).
+- **Os miúdos do Carros vasculham** (o `Vasculhar` desta página, pelo `BlocoMiudo.use`): 12 dos 20 guardam (a mala e as malas novas e
+  rachadas, a bolsa de viagem: `vasculhar/roupa`; o carrinho de bordo, o enterrado e a caixa de isopor: `vasculhar/comida`; o malote e o
+  estojo de violão: `vasculhar/geral`; a bolsa de resgate: `vasculhar/remedio`), de 25 a 45% por lugar; o clique solta até 3 pilhas e passa
+  à forma aberta (ou marca no anexo: a mala de bordo, o carrinho enterrado); a forma aberta, murcha ou estourada é o vazio pelo desenho. Os
+  12 entram na tag `devilsden_ruinas:vasculhaveis` (o arquivo do Carros).
+- **Os comandos do pacote 2:** `/dd loot veiculos vitrine2`, `provar2`, `aviao` e `miudos` (o `LootVeiculosPacote2` do dev).
 
 ## As provas
 
