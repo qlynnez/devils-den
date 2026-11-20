@@ -26,7 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 class VasculharTest {
 	@Test
 	void aMarcaGravaComOChunkEVoltaIgual() {
-		Vasculhar.registrar();
+		Vasculhar.registrarAnexo();
 		AttachmentType<List<Long>> tipo = Vasculhar.tipo();
 		assertEquals("devilsden_ruinas:vasculhados", tipo.identifier().toString());
 		assertTrue(tipo.isPersistent(), "o anexo grava no disco");

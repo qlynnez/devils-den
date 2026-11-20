@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:poste",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:cancela",
+                  "properties": {
+                    "estado": "toco"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:cancela"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}
