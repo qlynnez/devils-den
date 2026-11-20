@@ -151,3 +151,23 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
 
+**20/11/2026, as rodadas `alpha-l1p2` e `alpha-l1p2-b`** (a L1, o pacote 2, com o pacote 1 junto; os mundos `teste_alpha_l1p2` e
+`teste_alpha_l1p2_b`, a semente 20261003, "criando o mundo" no log; o worktree da L1-p2):
+
+- **A tela de cada tamanho e de cada papel:** o criado-mudo (5, o funil), o gaveteiro, o armário de remédios e o de cozinha (9, o ejetor),
+  a geladeira, o guarda-roupa, o armário de armas e a estante nova (18), o guarda-volumes do terminal (27); dentro, o loot do pacote 1 (o
+  pão, o mel e as sementes na geladeira; o capacete e as calças de couro no guarda-roupa; a espada de ferro e o capacete no armário de
+  armas; a carne e as maçãs no armário de cozinha; o peito de couro e a maçã no guarda-volumes).
+- **O vasculhar no mundo** (o `/dd loot moveis amostra`, 40 lugares que guardam de cada um, perto do centro da metrópole): a gôndola 11
+  (28%: a maçã, o pão, a cenoura, o biscoito, a alga, a melancia, a batata, as sementes de trigo e de abóbora, uma batata venenosa); o fogão
+  8 (20%); a mesa de baia 7 (18%: o lanche, uma carne podre); a arara de roupas 11 (28%: as botas, o capacete e as calças de couro); a
+  prateleira de remédios 5 (13%: o mel); o saco de lixo 3 (8%: a carne podre, a batata venenosa). A conta (25% × o "há algo" da tabela):
+  de ~6% (o lixo) a ~24% (a comida); a arara, acima (11 em 40 contra ~6, o ruído de 40).
+- **A marca sobrevive ao chunk:** a prateleira de parede revirada seguiu "marcada no anexo" depois de 5.000 blocos e de volta, sem soltar.
+- **A cama:** a de solteiro (quebrada) marcou o renascer forçado no bloco livre ao lado; depois do kill, o jogador renasceu ali.
+- **O contar do centro da metrópole** (729 chunks carregados, 192 blocos): 3.194 guardados de 18 tipos (1.197 vazios pelo desenho, 743 com
+  a tabela), 8.551 vasculháveis de 52 tipos (799 vazios pelo desenho), 636 camas de 7 tipos; as fichas por chunk: a mediana 3, o p99 25, o
+  máximo 29, nenhum acima de 128. "Só nas formas vazias": o carro de limpeza, o forno de padaria e a lavadora industrial (1 de cada na
+  amostra) e o cofre arrombado (11; o fechado é 1 em 10): amostras pequenas; o `GuardaDaMobiliaTest` garante a variante que guarda em todos.
+- **O censo da L0** (raio 128, 256 chunks): 0 baús do jogo, 0 com armadilha, 0 barris; 304 guardados com a tabela, 1.022 sem; 3.823
+  vasculháveis.
