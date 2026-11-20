@@ -638,6 +638,17 @@ da rodovia, na indústria, no aterro, na rotatória, na estrada, na pista e no m
 que o jogador acende contra ela pode queimar uma vila de madeira.** A regra "nada gerado aceso" é da geração; o fogo do jogador é jogo. Fica
 assim, ou a madeira das construções não pega fogo?
 
+### 4.10 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| o `AbrigoTest` (a vaga leve, antes e depois do merge da caça) | 5 de 5: as faixas do roer; o pedregulho de 300 a 600 tiques nos 5.000 lugares; o raio da fogueira 4, 5 e 6 em 0,333, 0,331 e 0,335 das criaturas; o teto da lenha de 12 a 15 min; a marca que grava com o chunk e volta igual (o caminho do `ChunkSerializer` pela Fabric API) |
+| o módulo dev (os GameTests) | compila depois do merge do `ccf842f4` |
+| a rodada 1 (o `teste_alpha_v4p2`, a semente 20261003, 06:21 a 06:32): a casa tapada | o cômodo de 73 blocos postos de pedregulho à meia-noite, a noite 2, a tocha de dentro acesa: o 1º bloco roído em 590 tiques (29,5 s; a faixa: 15 a 30 s); as fotos `v4p2_casa_rachando_2` (a rachadura por dentro) e `v4p2_casa_brecha` (o buraco e a rachadura no bloco de cima), sem a visão noturna, no brilho padrão |
+| a rodada 1: a marca volta com o chunk | 52 postos no chunk 81 0 e 72 nos 9 em volta, antes do salto de 2.500 blocos e depois da volta |
+| a rodada 1: a fogueira | acesa com 8 s de lenha: o `[abrigo] fogueira_apagou` 8 s depois; as fotos acesa e apagada |
+| a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java:33-45`); o roteiro foi consertado para a rodada 2 |
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
