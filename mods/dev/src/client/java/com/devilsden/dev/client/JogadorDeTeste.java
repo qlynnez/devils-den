@@ -94,6 +94,13 @@ public final class JogadorDeTeste {
 	private static int distancias;
 	private static float vidaMin;
 	private static final Set<String> MODOS = new LinkedHashSet<>();
+	/** A fuga: a direção de antes (a teima do Rumo.escolherFuga), os tiques seguidos fugindo, de onde contar o preso, e quantas vezes preso. */
+	private static float yawDaFuga = Float.NaN;
+	private static int fugaSeguida;
+	private static Vec3 fugaDe;
+	private static int presos;
+	/** Preso: menos de 1 bloco em tantos tiques de fuga. */
+	private static final int PRESO_EM = 20;
 
 	private JogadorDeTeste() {
 	}
@@ -167,6 +174,8 @@ public final class JogadorDeTeste {
 		String acao;
 		if (alvo == null) {
 			acao = "sem_alvo";
+			yawDaFuga = Float.NaN;
+			fugaSeguida = 0;
 		} else {
 			tiquesComAlvo++;
 			boolean aoAlcance = alvo.getBoundingBox().distanceToSqr(jogador.getEyePosition()) <= ALCANCE * ALCANCE
@@ -239,6 +248,8 @@ public final class JogadorDeTeste {
 		}
 		modo = p.modo();
 		raio = p.raio();
+		yawDaFuga = Float.NaN;
+		fugaSeguida = 0;
 		MODOS.add(modo.name().toLowerCase(Locale.ROOT));
 		if (modo == Modo.PARADO && !ExecutorRoteiro.movendo()) {
 			EntradaDoRoteiro.soltar(mc);
@@ -262,6 +273,7 @@ public final class JogadorDeTeste {
 		distanciaSoma = 0;
 		distancias = 0;
 		vidaMin = Float.MAX_VALUE;
+		presos = 0;
 		MODOS.clear();
 		try {
 			Files.createDirectories(pasta);
@@ -291,14 +303,22 @@ public final class JogadorDeTeste {
 	}
 
 	private static void fugir(Minecraft mc, LocalPlayer jogador, Entity alvo) {
-		float[] yaws = Rumo.fuga(alvo.getX() - jogador.getX(), alvo.getZ() - jogador.getZ());
-		float escolhido = yaws[0];
-		for (float y : yaws) {
-			if (livre(mc.level, jogador, y)) {
-				escolhido = y;
-				break;
-			}
+		// preso: andou menos de 1 bloco nos últimos 20 tiques de fuga (o canto, a parede alta); a direção de antes fica proibida
+		boolean preso = false;
+		if (fugaSeguida >= PRESO_EM && fugaDe != null && jogador.position().distanceTo(fugaDe) < 1.0) {
+			preso = true;
 		}
+		if (fugaSeguida % PRESO_EM == 0 || preso) {
+			fugaDe = jogador.position();
+		}
+		float[] yaws = Rumo.fuga(alvo.getX() - jogador.getX(), alvo.getZ() - jogador.getZ());
+		float escolhido = Rumo.escolherFuga(yaws, yawDaFuga, preso, y -> livre(mc.level, jogador, y));
+		if (preso) {
+			presos++;
+			fugaSeguida = 0;
+		}
+		fugaSeguida++;
+		yawDaFuga = escolhido;
 		jogador.setYRot(escolhido);
 		jogador.setXRot(0);
 		double[] d = Rumo.adiante(escolhido);
@@ -395,6 +415,7 @@ public final class JogadorDeTeste {
 		sb.append("segundos=").append(f(tique / 20.0)).append('\n');
 		sb.append("tiques_com_alvo=").append(tiquesComAlvo).append('\n');
 		sb.append("tiques_fugindo=").append(tiquesFugindo).append('\n');
+		sb.append("fuga_presa=").append(presos).append('\n');
 		sb.append("golpes=").append(golpes).append('\n');
 		sb.append("distancia_inicial=").append(distancias == 0 ? "" : f(distanciaInicial)).append('\n');
 		sb.append("distancia_final=").append(distancias == 0 ? "" : f(distanciaFinal)).append('\n');

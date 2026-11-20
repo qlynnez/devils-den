@@ -1,0 +1,76 @@
+# A E1 da Alpha, pacote 1 (19/11/2026): o 2º ENSAIO. (1) As 3 cenas do FPS de base pelas coordenadas que o 1º ensaio achou (as mesmas do
+# e1-fps-base.txt), 10 s cada, no livre com a amostra da placa ("GPU: %"); (2) a prova do céu: o livre e o jogador olhando para o céu
+# (quase nada a desenhar), para separar a placa no limite da tela que segura o quadro em 60; (3) o jogador de teste: a fuga de novo (no
+# 1º ensaio, 10 s presa no canto da arena; agora com a teima e o preso), e o bater e o parado, cada um com o seu husk (no 1º ensaio a fuga
+# levou o husk para fora do raio e o bater não teve alvo). O número NÃO é a base.
+limite 25
+mundo teste_alpha_e1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# 1. a cena (a): o ermo ao meio-dia, em (289, 338): os olhos a 2 blocos do chão, olhando para o sul
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 400
+foto e1b_cena_ermo
+medir_fps 10 e1b_ermo_livre
+# 2. a prova do céu, no mesmo lugar
+olhar 0 0 -90
+esperar 20
+medir_fps 5 e1b_ceu_livre
+medir_fps 5 e1b_ceu_jogador jogador
+olhar 0 0 0
+# 3. a cena (b): a avenida da metrópole com veículos (a do ir_carro avenida do 1º ensaio), ao meio-dia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 400
+foto e1b_cena_avenida
+medir_fps 10 e1b_avenida_livre
+# 4. a cena (c): a mesma avenida à meia-noite com a tempestade
+comando time set midnight
+comando clima evento tempestade_de_poeira 600
+comando clima evento tempestade_de_areia 600
+esperar 200
+foto e1b_cena_noite
+medir_fps 10 e1b_noite_livre
+comando clima parar tempestade_de_poeira
+comando clima parar tempestade_de_areia
+comando time set noon
+# 5. o jogador de teste: a arena no ermo (a do 1º ensaio), no modo sobrevivência, com a espada de ferro
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 0 -90 0
+sincronizar 4000
+esperar 200
+comando fill ~-30 ~-1 ~-30 ~30 ~-1 ~30 minecraft:stone
+comando fill ~-30 ~ ~-30 ~30 ~5 ~30 minecraft:air
+sincronizar 1000
+comando tp @s ~3 ~ ~ -90 0
+sincronizar 200
+sobrevivencia
+esperar 40
+comando give @s minecraft:iron_sword
+# a fuga: o husk a 6 blocos a leste, 30 s (o raio 48: o husk segue o jogador até ~35 blocos); depois o husk sai
+comando summon minecraft:husk ~6 ~ ~
+sincronizar 200
+comando dd teste jogador fugir 48 e1b_jogador
+esperar 600
+comando kill @e[type=minecraft:husk]
+sincronizar 200
+# o bater: um husk a 4 blocos; 20 s
+comando summon minecraft:husk ~4 ~ ~
+sincronizar 200
+comando dd teste jogador bater 32 e1b_jogador
+esperar 400
+# o parado: um husk sem IA (não anda) a 10 blocos; 5 s
+comando summon minecraft:husk ~10 ~ ~ {NoAI:1b}
+sincronizar 200
+comando dd teste jogador parado 32 e1b_jogador
+esperar 100
+comando dd teste jogador desligar
+comando kill @e[type=minecraft:husk]
+sincronizar 200
+sair

@@ -6,8 +6,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.devilsden.dev.roteiro.Passo;
 import com.devilsden.dev.roteiro.Quadros;
@@ -25,7 +29,11 @@ import net.minecraft.util.FrameTimer;
  * tique (20 por segundo), então só perderia quadro acima de ~4.800 FPS.
  * <p>
  * Sem opção, a medida é LIVRE: o VSync desligado e o teto no "ilimitado" (260) durante ela, para medir a folga da máquina, e as duas
- * opções voltam ao que eram no fim. Com {@code jogador}, as opções ficam como estão (o padrão do jogo: o VSync e 120).
+ * opções voltam ao que eram no fim. No livre, também a interface escondida (o F1) e o cronômetro da placa ligado (o do F3: o
+ * {@code options.renderDebug}, que liga o {@code TimerQuery} do jogo; com o F1, a tela do F3 não se desenha): o {@code fpsString} do jogo
+ * traz uma vez por segundo o "GPU: N%" (o tempo da placa num quadro sobre o tempo do quadro), e a medida guarda essas amostras. Assim a
+ * folga aparece mesmo quando a tela segura o quadro em 60 (o ensaio de 19/11/2026: no ermo, o livre saiu igual ao com VSync). Com
+ * {@code jogador}, as opções ficam como estão (o padrão do jogo: o VSync e 120; a interface à vista).
  * <p>
  * As saídas, em {@code saida/NOME/}: o {@code quadros.csv} (um quadro por linha) e o {@code resumo.csv} (uma linha com a conta do
  * {@link Quadros} e o que valeu na medida: a janela, as opções, a posição, a hora, os chunks desenhados, a placa). O formato está no doc 05.
@@ -35,7 +43,9 @@ final class MedidorDeQuadros {
 	private static final int SEM_TETO = Options.UNLIMITED_FRAMERATE_CUTOFF;
 	private static final String CABECALHO_DO_RESUMO = "nome,modo,segundos_pedidos,segundos_medidos,quadros,fps_medio,mediana_ms,p95_ms,p99_ms,"
 			+ "lento1_ms,fps_lento1,pior_ms,cortada,largura,altura,tela_cheia,vsync,teto_fps,distancia,simulacao,graficos,nuvens,x,y,z,yaw,pitch,"
-			+ "hora_do_dia,chunks_desenhados,entidades,placa,data";
+			+ "hora_do_dia,chunks_desenhados,entidades,gpu_pct_mediana,gpu_amostras,gpu_ms_estimado,o_jogo_diz,placa,data";
+	/** O "GPU: N%" do fpsString do jogo (o 100% vem em vermelho, com o código de cor antes). */
+	private static final Pattern GPU = Pattern.compile("GPU: (?:§.)?(\\d+)%");
 
 	private final Passo passo;
 	private final String nome;
@@ -45,6 +55,11 @@ final class MedidorDeQuadros {
 	private final long fimNs;
 	private final boolean vsyncAntes;
 	private final int tetoAntes;
+	private final boolean interfaceAntes;
+	private final boolean depuracaoAntes;
+	private final List<Integer> gpu = new ArrayList<>();
+	private String fpsVisto;
+	private int trocasDoFps;
 	private long[] nanos = new long[8192];
 	private int n;
 	private int lido;
@@ -57,10 +72,15 @@ final class MedidorDeQuadros {
 		this.fundo = Roteiro.temOpcao(passo, "fundo");
 		this.vsyncAntes = mc.options.enableVsync().get();
 		this.tetoAntes = mc.options.framerateLimit().get();
+		this.interfaceAntes = mc.options.hideGui;
+		this.depuracaoAntes = mc.options.renderDebug;
 		if (this.livre) {
 			mc.options.enableVsync().set(false);
 			mc.options.framerateLimit().set(SEM_TETO);
+			mc.options.hideGui = true;
+			mc.options.renderDebug = true;
 		}
+		this.fpsVisto = mc.fpsString;
 		this.lido = mc.getFrameTimer().getLogEnd();
 		this.fimNs = System.nanoTime() + this.segundos * 1_000_000_000L;
 	}
@@ -81,6 +101,11 @@ final class MedidorDeQuadros {
 		return this.fundo;
 	}
 
+	/** A medida esconde a interface (o livre): a foto no meio dela devolve a interface escondida. */
+	boolean escondeInterface() {
+		return this.livre;
+	}
+
 	/** Lê os quadros novos do anel do jogo; true quando os segundos pedidos passaram. */
 	boolean coletar(Minecraft mc) {
 		FrameTimer ft = mc.getFrameTimer();
@@ -93,6 +118,14 @@ final class MedidorDeQuadros {
 			this.nanos[this.n++] = log[this.lido];
 			this.lido = ft.wrapIndex(this.lido + 1);
 		}
+		// o fpsString muda uma vez por segundo; a 1ª troca pode ter o quadro de antes da medida, e fica de fora
+		if (this.livre && !mc.fpsString.equals(this.fpsVisto)) {
+			this.fpsVisto = mc.fpsString;
+			Matcher m = GPU.matcher(this.fpsVisto);
+			if (this.trocasDoFps++ > 0 && m.find()) {
+				this.gpu.add(Integer.parseInt(m.group(1)));
+			}
+		}
 		return System.nanoTime() >= this.fimNs;
 	}
 
@@ -104,11 +137,15 @@ final class MedidorDeQuadros {
 		this.coletar(mc);
 		boolean vsync = mc.options.enableVsync().get();
 		int teto = mc.options.framerateLimit().get();
+		String oJogoDiz = mc.fpsString.replaceAll("§.", "").replace(',', ' ').strip();
 		if (this.livre) {
 			mc.options.enableVsync().set(this.vsyncAntes);
 			mc.options.framerateLimit().set(this.tetoAntes);
+			mc.options.hideGui = this.interfaceAntes;
+			mc.options.renderDebug = this.depuracaoAntes;
 		}
 		Quadros.Resumo r = Quadros.resumir(this.nanos, this.n);
+		double gpuPct = mediana(this.gpu);
 		String modo = this.livre ? "livre" : "jogador";
 		String opcoes = (vsync ? "VSync" : "sem VSync") + ", " + (teto >= SEM_TETO ? "sem teto" : "teto " + teto);
 		String janela = mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight() + (mc.getWindow().isFullscreen() ? " tela cheia" : "");
@@ -116,19 +153,21 @@ final class MedidorDeQuadros {
 			Path pasta = dir.resolve("saida").resolve(this.nome);
 			Files.createDirectories(pasta);
 			Files.writeString(pasta.resolve("quadros.csv"), this.quadrosCsv(), StandardCharsets.UTF_8);
-			Files.writeString(pasta.resolve("resumo.csv"), CABECALHO_DO_RESUMO + "\n" + this.linhaDoResumo(mc, r, modo, vsync, teto, cortada) + "\n",
-					StandardCharsets.UTF_8);
+			Files.writeString(pasta.resolve("resumo.csv"), CABECALHO_DO_RESUMO + "\n"
+					+ this.linhaDoResumo(mc, r, modo, vsync, teto, cortada, gpuPct, oJogoDiz) + "\n", StandardCharsets.UTF_8);
 		} catch (IOException e) {
 			return "ERRO: o medir_fps " + this.nome + " não gravou a saída: " + e;
 		}
 		if (r.vazio()) {
 			return "ERRO: o medir_fps " + this.nome + " não mediu nenhum quadro (" + modo + ", " + opcoes + ")";
 		}
+		String placa = this.gpu.isEmpty() ? ""
+				: String.format(Locale.ROOT, "; a placa %.0f%% do quadro (~%.1f ms; %d amostras)", gpuPct, gpuPct * r.medianaMs() / 100, this.gpu.size());
 		return String.format(Locale.ROOT,
 				"medir_fps %s (%s: %s; %s)%s: %d quadros em %.1f s; FPS médio %.1f; mediana %.2f ms; p95 %.2f ms; p99 %.2f ms; "
-						+ "1%% mais lento %.2f ms (FPS %.1f); pior %.1f ms",
+						+ "1%% mais lento %.2f ms (FPS %.1f); pior %.1f ms%s; o jogo diz \"%s\"",
 				this.nome, modo, opcoes, janela, cortada ? " CORTADA" : "", r.quadros(), r.segundos(), r.fpsMedio(), r.medianaMs(), r.p95Ms(),
-				r.p99Ms(), r.lento1Ms(), r.fpsLento1(), r.piorMs());
+				r.p99Ms(), r.lento1Ms(), r.fpsLento1(), r.piorMs(), placa, oJogoDiz);
 	}
 
 	private String quadrosCsv() {
@@ -142,7 +181,8 @@ final class MedidorDeQuadros {
 		return sb.toString();
 	}
 
-	private String linhaDoResumo(Minecraft mc, Quadros.Resumo r, String modo, boolean vsync, int teto, boolean cortada) {
+	private String linhaDoResumo(Minecraft mc, Quadros.Resumo r, String modo, boolean vsync, int teto, boolean cortada, double gpuPct,
+			String oJogoDiz) {
 		var p = mc.player;
 		var nivel = mc.level;
 		return String.join(",",
@@ -157,8 +197,20 @@ final class MedidorDeQuadros {
 				p == null ? "" : f(p.getYRot(), 1), p == null ? "" : f(p.getXRot(), 1),
 				nivel == null ? "" : String.valueOf(nivel.getDayTime() % 24000L),
 				String.valueOf(mc.levelRenderer.countRenderedChunks()), nivel == null ? "" : String.valueOf(nivel.getEntityCount()),
-				GlUtil.getRenderer().replace(',', ' ').replace('"', ' '),
+				this.gpu.isEmpty() ? "" : f(gpuPct, 1), String.valueOf(this.gpu.size()), this.gpu.isEmpty() ? "" : f(gpuPct * r.medianaMs() / 100, 2),
+				oJogoDiz.replace('"', ' '), GlUtil.getRenderer().replace(',', ' ').replace('"', ' '),
 				LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+	}
+
+	/** A mediana das amostras (0 sem amostra). */
+	private static double mediana(List<Integer> amostras) {
+		if (amostras.isEmpty()) {
+			return 0;
+		}
+		List<Integer> o = new ArrayList<>(amostras);
+		o.sort(null);
+		int k = o.size();
+		return k % 2 == 1 ? o.get(k / 2) : (o.get(k / 2 - 1) + o.get(k / 2)) / 2.0;
 	}
 
 	private static String f(double v, int casas) {

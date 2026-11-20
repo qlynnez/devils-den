@@ -69,6 +69,8 @@ public final class ExecutorRoteiro {
 	private int aguardando;
 	private boolean mundoPedido;
 	private boolean fotoPreparada;
+	/** A interface escondida antes da foto (o medir_fps livre no fundo a esconde; a foto devolve como estava). */
+	private boolean interfaceAntesDaFoto;
 	private boolean encerrando;
 	private int sinal;
 	private boolean sinalEnviado;
@@ -330,6 +332,7 @@ public final class ExecutorRoteiro {
 
 	private void foto(Minecraft mc, Passo passo) {
 		if (!this.fotoPreparada) {
+			this.interfaceAntesDaFoto = mc.options.hideGui;
 			mc.options.hideGui = true;
 			this.fotoPreparada = true;
 			this.espera = 5;
@@ -340,7 +343,7 @@ public final class ExecutorRoteiro {
 				mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), mc.player.getYRot(), mc.player.getXRot()));
 		Screenshot.grab(mc.gameDirectory, passo.texto(0) + ".png", mc.getMainRenderTarget(),
 				mensagem -> this.registrar("foto: " + mensagem.getString()));
-		mc.options.hideGui = false;
+		mc.options.hideGui = this.interfaceAntesDaFoto;
 		this.fotoPreparada = false;
 		this.avancar(passo);
 	}

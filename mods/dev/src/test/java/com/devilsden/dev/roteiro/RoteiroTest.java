@@ -305,6 +305,27 @@ class RoteiroTest {
 		assertThrows(IllegalArgumentException.class, () -> Rumo.tecla("cima"));
 	}
 
+	/**
+	 * A ESCOLHA DA FUGA (o Rumo.escolherFuga; o ensaio de 19/11/2026: no canto da arena, o jogador de teste oscilava entre as duas paredes e
+	 * ficou 10 s a menos de 0,4 bloco/s). A hostil a leste: o "para longe" é o oeste (90). Sem direção de antes, a primeira livre; com
+	 * ela livre e a até 100 graus do longe, a teima a mantém (mesmo com uma mais perto do longe livre); a mais de 100, refaz; preso, pula a
+	 * de antes e as a menos de 45 graus dela; nada livre, o longe.
+	 */
+	@Test
+	void aFugaTeimaNaDirecaoDeAntesESaiDoCanto() {
+		float[] ordem = Rumo.fuga(1, 0); // 90, 120, 60, 150, 30, 180, 0, -150, -30
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> true), 1e-4);
+		assertEquals(120.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> Math.abs(y - 90) > 1), 1e-4);
+		assertEquals(-180.0F, Rumo.embrulhar(180), 1e-4);
+		assertEquals(0.0F, Rumo.escolherFuga(ordem, 0, false, y -> true), 1e-4, "a teima: 90 graus do longe ainda vale");
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, -30, false, y -> true), 1e-4, "a 120 graus do longe, refaz");
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> Math.abs(y) > 1), 1e-4, "a de antes bloqueada, refaz");
+		float preso = Rumo.escolherFuga(ordem, 90, true, y -> true);
+		assertTrue(Math.abs(Rumo.embrulhar(preso - 90)) >= 45, "preso, nenhuma a menos de 45 graus da de antes: " + preso);
+		assertEquals(150.0F, preso, 1e-4);
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> false), 1e-4, "nada livre: o longe");
+	}
+
 	/** O roteiro liga a chave da queda em toda metrópole antes do primeiro "mundo"? */
 	static boolean ligaAChave(List<Passo> passos) {
 		for (Passo p : passos) {

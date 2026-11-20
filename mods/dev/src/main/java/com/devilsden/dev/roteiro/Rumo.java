@@ -1,6 +1,7 @@
 package com.devilsden.dev.roteiro;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * As contas de direção dos passos de movimento ({@code andar}, {@code correr}, {@code olhar}) e do jogador de teste (a E1 da Alpha,
@@ -12,6 +13,8 @@ public final class Rumo {
 	public static final List<String> DIRECOES = List.of("frente", "tras", "esquerda", "direita");
 	/** Os desvios da fuga, do "para longe" para os lados: o jogador de teste tenta nesta ordem. */
 	private static final float[] DESVIOS_DA_FUGA = {0, 30, -30, 60, -60, 90, -90, 120, -120};
+	/** A teima da fuga: a direção de antes vale enquanto fica a até isto do "para longe" (graus). */
+	public static final float TEIMA = 100;
 
 	private Rumo() {
 	}
@@ -76,6 +79,29 @@ public final class Rumo {
 			yaws[i] = embrulhar(longe + DESVIOS_DA_FUGA[i]);
 		}
 		return yaws;
+	}
+
+	/**
+	 * A direção da fuga, de uma lista na ordem do {@link #fuga}: (1) a TEIMA: segue a direção de antes se ela ainda está livre, a até
+	 * {@link #TEIMA} graus do "para longe", e o jogador não está preso (sem ela, no canto, o jogador oscilava entre as duas paredes e
+	 * ficava parado: o ensaio de 19/11/2026, 10 s a menos de 0,4 bloco/s); (2) a primeira livre da lista, e, preso, nenhuma a menos de
+	 * 45 graus da de antes (a que o prendeu); (3) nenhuma livre: o "para longe" (o pulo tenta o obstáculo). {@code antes} NaN: sem direção.
+	 */
+	public static float escolherFuga(float[] ordem, float antes, boolean preso, Predicate<Float> livre) {
+		float longe = ordem[0];
+		boolean temAntes = !Float.isNaN(antes);
+		if (temAntes && !preso && Math.abs(embrulhar(antes - longe)) <= TEIMA && livre.test(antes)) {
+			return antes;
+		}
+		for (float y : ordem) {
+			if (preso && temAntes && Math.abs(embrulhar(y - antes)) < 45) {
+				continue;
+			}
+			if (livre.test(y)) {
+				return y;
+			}
+		}
+		return longe;
 	}
 
 	/** O passo de um bloco na direção do yaw: {dx, dz} (o vetor unitário de quem anda para a frente). */
