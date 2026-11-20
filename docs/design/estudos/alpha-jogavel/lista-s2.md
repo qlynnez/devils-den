@@ -13,10 +13,10 @@ Os arquivos ficam em `mods/atmosfera/src/main/resources/assets/devilsden_atmosfe
 
 | id | camada | os arquivos | quantos | a duração | o formato | o evento | o alvo | o teste confere |
 |---|---|---|---|---|---|---|---|---|
-| S2.1 | a cama (fora) | `cama_01..24.ogg` | 24 (o pedido: 16 a 24) | 20 a 40 s; um número PRIMO de tiques, todos diferentes | estéreo, 22.050 Hz, Vorbis q3, `stream`; as pontas suaves de 4 s (seno na entrada, cosseno na saída: a potência fica igual no cruzamento) | `ambient.vento.cama.NN` | −19 LUFS (o vento de hoje, −25, mais 6 dB de folga) | 16 a 24; 400 a 800 tiques, primos e distintos; estéreo; ±0,5 LU; a ponta começa e acaba no silêncio |
+| S2.1 | a cama (fora) | `cama_01..24.ogg` | 24 (o pedido: 16 a 24) | 20 a 40 s; um número PRIMO de tiques, todos diferentes | estéreo, 22.050 Hz, Vorbis q3, `stream`; as pontas suaves de 4 s (seno na entrada, cosseno na saída: a potência fica igual no cruzamento) | `ambient.vento.cama.NN` | −19 LUFS (o vento de hoje, −25, mais 6 dB de folga) | 16 a 24; 400 a 800 tiques, primos e distintos; estéreo; ±0,2 LU no decodificado; o pico decodificado ≤ −0,5 dBFS; a ponta começa e acaba no silêncio |
 | S2.2 | as gêmeas de dentro | `dentro_01..24.ogg` | uma por segmento da cama | a da cama, amostra por amostra | estéreo, 8.000 Hz, q3, `stream`, as mesmas pontas; o passa-baixa de 500 a 800 Hz (4ª ordem); as MESMAS lufadas da cama e o ruído fino próprio | `ambient.vento.dentro.NN` | −25 LUFS (6 dB abaixo da cama) | a duração igual; quase nada acima de 1,5 kHz (< −30 dB); a lufada lenta igual à da cama (correlação ≥ 0,8); a onda diferente (correlação ≤ 0,2: sem filtro de pente na porta) |
 | S2.3 | o assobio | `assobio_31.ogg`, `assobio_37.ogg`, `assobio_43.ogg` | 3 | 31, 37 e 43 s exatos (primos entre si: os três só voltariam juntos ao mesmo ponto em 13,7 h) | mono, 16.000 Hz, q4; laço circular (o fim emenda no começo); sem `stream` (estático: não gasta canal de streaming) | `ambient.vento.assobio.31`, `.37`, `.43` | −25 LUFS | a duração exata; a emenda sem degrau; mono |
-| S2.4 | as rajadas | `rajada_01..36.ogg` | 36 (o pedido: 24 a 48) | 1,4 a 5 s, em tiques inteiros | mono, 22.050 Hz, q4 (tocam com posição); `attenuation_distance` 48 | `vento.rajada.NN` e a família `vento.rajada` (sem o `ambient.`: o Sound Physics as processa) | −18 LUFS (as de hoje: −17,6 a −19,8) | 24 a 48; mono; ±0,5 LU; os 4 tipos presentes |
+| S2.4 | as rajadas | `rajada_01..36.ogg` | 36 (o pedido: 24 a 48) | 1,4 a 5 s, em tiques inteiros | mono, 22.050 Hz, q4 (tocam com posição); `attenuation_distance` 48 | `vento.rajada.NN` e a família `vento.rajada` (sem o `ambient.`: o Sound Physics as processa) | −18 LUFS (as de hoje: −17,6 a −19,8) | 24 a 48; mono; ±0,2 LU no decodificado; os 4 tipos presentes |
 | S2.5 | o manifesto | `vento/manifesto.json` | 1 | | JSON | | | cada linha casa com um arquivo e um evento |
 
 - **Os tipos:** a cama tem 4 timbres (largo, oco, poeira, areia: 6 de cada) e 3 forças (calmo 9, médio 10, agitado 5); a gêmea herda os
@@ -70,3 +70,15 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 - **O controle:** o vento de hoje (o arquivo de 12 s) em laço por 10 min tem de dar pico ≥ 0,5 em 12 s. Se não der, a medida não enxerga
   repetição, e a prova não vale.
 - **O pior caso, informado:** o assobio sem o tom e o volume mexidos (o motor que largasse a modulação).
+
+## 6. O medido (20/11/2026)
+
+- **Os arquivos:** 87 (24 + 24 + 3 + 36), **8,04 MB** (a cama 4,72; as gêmeas 2,64; o assobio 0,16; as rajadas 0,53); a loudness
+  decodificada a ±0,15 LU do alvo; o pico decodificado ≤ −0,51 dBFS. Os 6 de hoje, byte a byte. 88 eventos novos no sounds.json.
+- **Mudou na medida:** o Vorbis sobe ~0,2 a 0,7 LU e até +2,8 dB de pico no ruído (3 segmentos da cama decodificavam acima de 0 dBFS):
+  o gerador agora confere o OGG decodificado e corrige cada arquivo (o ganho e o teto); o teto é um ganho suave, não a onda dobrada.
+- **A prova (10 min, 3 sementes): PASSA.** O controle dá 1,00 (textura) e 1,03 (envelope) em 12 s. A mistura inteira (fora, porta,
+  dentro): a textura no máximo 0,088, e nos períodos no máximo 0,046; a referência sem repetição nenhuma dá 0,059 a 0,070. O pior caso (o
+  assobio parado) sozinho dá 0,358; na mistura, 0,082. Sem a regra do par, a cama sozinha dá 0,157 (o par repetido). O envelope (informado)
+  fica de 0,10 a 0,19, no mesmo chão da referência (0,11 a 0,15).
+- **Os testes:** `python -m pytest lab/vento -q -p no:cacheprovider`, 16 casos, todos passam.

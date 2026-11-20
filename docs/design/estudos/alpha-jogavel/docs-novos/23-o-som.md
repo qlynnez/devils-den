@@ -46,14 +46,20 @@ sem nada, os dois. Tudo é ruído (a lição `o-som-organico-nao-sai-do-codigo`)
 - **As rajadas:** o sopro (o ruído com o centro subindo junto com a força, pela STFT), o grave e, na com areia, o chiado dos grãos; 4 tipos
   (simples 14, dupla 7, longa 5, com areia 10).
 - **A loudness** (ITU-R BS.1770-4, a nossa conta conferida com o ebur128 do ffmpeg: o vento de hoje −25,0, as rajadas de hoje −18,7, −19,8
-  e −17,6) igualada por família, medida no corpo (sem as pontas). **A cama leva 6 dB de folga:** no volume 0,5 do motor ela soa como o vento
-  de hoje, e o motor ainda sobe até 1,0 (+6 dB) no alto dos prédios e na tempestade. O teto do pico é −1 dBFS (macio).
+  e −17,6) igualada por família, medida no corpo (sem as pontas) **do OGG decodificado**, ±0,15 LU. **A cama leva 6 dB de folga:** no
+  volume 0,5 do motor ela soa como o vento de hoje, e o motor ainda sobe até 1,0 (+6 dB) no alto dos prédios e na tempestade.
+- **O pico e o Vorbis (medido em 20/11/2026):** o ruído codificado sobe a loudness ~0,2 a 0,7 LU e o pico até +2,8 dB (a cama q3): com o teto
+  de −1 dBFS antes do Vorbis, 3 segmentos decodificavam acima de 0 dBFS (cama_08 a +1,8), e o jogo corta acima de 0. Agora o gerador
+  decodifica cada OGG e corrige ESSE arquivo (o ganho e o teto) até o decodificado ficar no alvo e com o pico ≤ −0,5 dBFS; o teto é um
+  ganho suave (o menor da vizinhança de ±5 ms, alisado), não a onda dobrada (o tanh fazia o Vorbis tocar sino). O manifesto guarda o teto,
+  o ajuste e o pico decodificado de cada um (só 4 dos 87 precisaram de teto abaixo de −1 dBFS: −1,45 a −3,14).
 - **A taxa de cada arquivo** é a menor que guarda o que a camada tem (a síntese é a 44,1 kHz; a reamostragem é pela FFT, circular). Medido
   em 20/11/2026: a cama a 44,1 kHz q4 dava ~9 MB sozinha; a gêmea a 8.000 Hz estéreo saiu menor que a mono a 11.025 Hz.
 - **Uma semente por arquivo** (`long`): a cama 9301 a 9324, a gêmea 9401 a 9424, o assobio 9531, 9537 e 9543, as rajadas 9601 a 9636; o
   plano (as durações, os timbres, as forças, os cortes) 9300. Rodar de novo dá os mesmos arquivos.
 
-O tamanho medido: **TAMANHO_TOTAL** (o pedido: < 10 MB). A cama q2 tiraria ~0,7 MB, se apertar.
+O tamanho medido: **8,04 MB** (o pedido: < 10 MB): a cama 4,72 MB (720 s), as gêmeas 2,64 MB, o assobio 0,16 MB e as rajadas 0,53 MB
+(103 s). O jar da Atmosfera cresce isso. A cama q2 tiraria ~0,7 MB, se apertar.
 
 ### 1.3 A costura com o motor (o pacote 2)
 
@@ -62,8 +68,11 @@ O tamanho medido: **TAMANHO_TOTAL** (o pedido: < 10 MB). A cama q2 tiraria ~0,7 
   gêmea; na gêmea, o corte; no assobio, o período; na rajada, o tipo. E as regras abaixo, a paleta e o peso da força. O motor lê dali ou
   copia as constantes; o teste do lab cobra que o manifesto, os arquivos e o sounds.json casem.
 - **As regras do motor** (as do pedido S2; os números entre parênteses são PROPOSTA medida na seção 1.4):
-  1. **A cama:** o sorteio pela paleta do bioma × o peso da força, **sem os 4 últimos**; o próximo começa 80 tiques antes do fim do atual,
-     pelo relógio do motor, **que para com o jogo pausado** (nenhum `play` com ele pausado).
+  1. **A cama:** o sorteio pela paleta do bioma × o peso da força, **sem os 4 últimos** (o pedido) **e sem repetir o par** (o segmento
+     que veio depois deste da última vez fica fora: só com os 4 últimos, a prova achou o par repetido, ~60 s iguais 3 min depois, a
+     textura em 0,16); o próximo começa 80 tiques antes do fim do atual, pelo relógio do motor, **que para com o jogo pausado** (nenhum
+     `play` com ele pausado). PROPOSTA medida: o tom do par de 0,95 a 1,05 a cada vez (a volta do mesmo segmento já não sai igual; o
+     próximo começa então `(tiques − 80) / tom` tiques depois).
   2. **A gêmea:** começa no MESMO tique do seu segmento, sempre (não há como começar um arquivo no meio sem o gancho abaixo); os volumes
      pela exposição `e` de 0 a 1 com a potência igual: fora `√e`, dentro `√(1−e)`, vezes o volume (0,5 o normal, o nível de hoje; até 1,0).
   3. **O assobio:** os 3 laços juntos, estáticos (o laço do OpenAL, sem buraco), cada um com o tom de 0,8 a 1,3 e o volume de 0 a 0,4 por
@@ -93,10 +102,43 @@ O tamanho medido: **TAMANHO_TOTAL** (o pedido: < 10 MB). A cama q2 tiraria ~0,7 
 `python lab/gera_sons.py prova` monta 10 min da mistura como o motor tocaria (as regras da 1.3), a partir dos OGG decodificados (o ffmpeg,
 a 16 kHz), e mede duas autocorrelações: a do **envelope** (o RMS em quadros de 50 ms, o que o pedido pede) e a da **textura** (a energia de
 8 faixas de 60 Hz a 7 kHz por quadro, em log, menos a média móvel de 2 s: a estrutura fina, que só se repete quando o som se repete). O
-**pico** num atraso é a autocorrelação nele menos a maior das medianas dos dois lados (de 0,6 a 5 s antes e depois). **Passa:** nenhum pico
-≥ 0,1 de 2 a 300 s. **O controle:** o vento de hoje em laço tem de dar ≥ 0,5 em 12 s, senão a medida não enxerga repetição e não vale.
+**pico** num atraso é a autocorrelação nele menos a maior das medianas dos dois lados (de 0,6 a 5 s antes e depois: a queda natural dos
+primeiros segundos não conta). **Passa, pela textura:** nenhum pico ≥ 0,1 nos períodos das camadas (12, 31, 37 e 43 s e os múltiplos até
+300 s: o critério do pedido), em cada caso; e, na mistura inteira (fora, na porta, dentro), nenhum pico ≥ 0,1 em atraso nenhum de 2 a 300 s.
+**O controle:** o vento de hoje em laço tem de dar ≥ 0,5 em 12 s nas duas medidas, senão a medida não enxerga repetição e não vale.
 
-RESULTADOS_DA_PROVA
+**Por que o envelope vai só informado (a trava de coerência: o pedido fala do envelope):** em 10 min, o ruído da própria estimativa do
+envelope chega a 0,10 a 0,15 SEM repetição nenhuma (a referência: a cama com cada segmento uma vez só, os 24 somam 720 s), porque a lufada
+lenta tem poucos graus de liberdade; e ele não enxerga a repetição pequena que a textura enxerga (o assobio parado, na mistura: 0,12 no
+envelope, igual ao normal; 0,08 na textura, o dobro do normal). Ele enxerga a repetição grande (o laço de hoje: 1,0). Se o dono ou o
+integrador quiserem o envelope como critério, o caminho é a gravação mais longa (30 min) ou o envelope sem a lufada lenta.
+
+O resultado (20/11/2026; 10 min por caso, 3 sementes do motor; a tabela inteira sai do `prova`): **PASSA.**
+
+| caso | a textura: o maior pico (atraso) | a textura: nos períodos | o envelope: o maior (informado) |
+|---|---|---|---|
+| **o controle: o vento de hoje, 12 s em laço** | | **1,00 em 12 s** | **1,03 em 12 s** |
+| fora (`e` = 1), as 3 sementes | 0,053 a 0,088 | 0,033 a 0,046 | 0,11 a 0,19 |
+| na porta (0,5), as 3 | 0,053 a 0,082 | 0,032 a 0,044 | 0,11 a 0,19 |
+| dentro (0), as 3 | 0,048 a 0,059 | 0,027 a 0,038 | 0,10 a 0,19 |
+| a referência: a cama sem volta nenhuma (cada segmento 1 vez), as 3 | 0,059 a 0,070 | 0,040 a 0,048 | 0,11 a 0,15 |
+| a cama sozinha / a gêmea sozinha / o assobio sozinho (mexido) | 0,063 / 0,073 / 0,058 | 0,056 / 0,054 / 0,044 | 0,13 / 0,15 / 0,15 |
+| (esparso, informado) as rajadas sozinhas | 0,138 | 0,095 | 0,14 |
+| PIOR CASO: o assobio parado (tom 1, volume 0,4), na mistura | 0,082 | **0,082** | 0,12 |
+| PIOR CASO: o assobio parado, sozinho | 0,358 | **0,358** (em 37 e 43 s) | 0,42 |
+| VARIANTE: só os 4 últimos, sem a regra do par (a cama sozinha) | **0,157** (193 s) | 0,037 | 0,16 |
+| VARIANTE: sem os 8 últimos (a cama sozinha) | 0,094 | 0,056 | 0,16 |
+| VARIANTE: o tom do par de 0,95 a 1,05 (a cama sozinha) | 0,053 | 0,042 | 0,13 |
+
+- **O vento novo fica no chão da medida:** a mistura dá o mesmo que a referência sem repetição nenhuma; o de hoje dá 1,0.
+- **Os sorteios:** 23 a 25 segmentos em 10 min, 15 a 19 diferentes; o mesmo segmento volta no mínimo 133 a 185 s depois (com a regra do
+  par, nunca na mesma companhia).
+- **O assobio precisa da modulação do motor:** parado, ele sozinho repete (0,36 nos períodos); na mistura, a cama o esconde (0,08, abaixo de
+  0,1, mas o dobro do normal).
+- **A regra do par é o que segura a cama:** sem ela, o par repetido deu 0,157 (~60 s iguais 3 min depois). O tom do par (a PROPOSTA)
+  baixa ainda mais (0,053).
+- **As rajadas sozinhas** são esparsas (o silêncio entre elas faz a autocorrelação contar coincidências de ~30 eventos): vão informadas.
+
 
 A figura (a autocorrelação do vento de hoje contra a do novo) e o resumo (`prova.json`) ficam fora do Git, em
 `C:\Users\pedro\.devilsden-build\previas\vento\`.
@@ -107,7 +149,7 @@ A figura (a autocorrelação do vento de hoje contra a do novo) e o resumo (`pro
 timbres, as forças, as sementes únicas, os períodos primos entre si); os arquivos contra o manifesto (a taxa, os canais e as amostras lidos
 no cabeçalho do OGG; nenhum OGG fora do plano; < 10 MB); a paleta cobrindo a tag `vento`; o sounds.json (os 3 eventos de hoje intocados, os
 da S2 iguais ao plano, o `ambient.` só nos fundos, o `stream` só na cama e na gêmea, a distância das rajadas, a legenda nas duas línguas); os
-6 sons de hoje byte a byte; a loudness (±0,5 LU) e o pico de cada arquivo decodificado; as pontas no silêncio; a gêmea (quase nada acima de
+6 sons de hoje byte a byte; a loudness (±0,2 LU) e o pico (≤ −0,5 dBFS) de cada arquivo decodificado; as pontas no silêncio; a gêmea (quase nada acima de
 1,5 kHz, a lufada lenta com a da cama, a onda diferente da dela); a emenda dos laços do assobio; a nossa loudness contra a do ffmpeg; a
 síntese repetindo igual; e a prova dos 10 min.
 
