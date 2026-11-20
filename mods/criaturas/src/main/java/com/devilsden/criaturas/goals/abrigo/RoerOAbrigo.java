@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -89,8 +88,7 @@ public class RoerOAbrigo extends Goal {
 		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE || FugirDoCalor.calorAqui(this.c) != null) {
 			return false;
 		}
-		Path normal = this.c.getNavigation().createPath(alvo, 0);
-		if (normal != null && normal.canReach()) {
+		if (MetasDoAbrigo.alcanca(this.c, alvo)) {
 			return false;
 		}
 		this.plano = PlanoDaBrecha.planejar(this.c, alvo, this.estado);
@@ -206,8 +204,7 @@ public class RoerOAbrigo extends Goal {
 
 	/** As células do plano acabaram: se a caçada já tem caminho, larga (a caçada segue); senão, um plano novo. */
 	private void acabouOPlano(ServerLevel level, LivingEntity alvo) {
-		Path normal = this.c.getNavigation().createPath(alvo, 0);
-		if (normal != null && normal.canReach()) {
+		if (MetasDoAbrigo.alcanca(this.c, alvo)) {
 			this.plano = null;
 			return;
 		}

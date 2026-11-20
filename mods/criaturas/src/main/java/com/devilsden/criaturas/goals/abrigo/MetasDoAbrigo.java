@@ -10,6 +10,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.pathfinder.Path;
 
 /**
  * O ENCAIXE DAS METAS DO ABRIGO (o contrato da V0 com a V4, pacote 2; a família V-f): o roer pela dureza (a marca do posto), as portas e o
@@ -62,6 +63,19 @@ public final class MetasDoAbrigo {
 	static boolean cacando(CriaturaDoVirus c) {
 		Fase f = c.fase();
 		return f == Fase.CACA || f == Fase.PROCURA;
+	}
+
+	/**
+	 * A caçada tem caminho até o alvo? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
+	 * (a do jogo, com o avaliador nosso).
+	 */
+	static boolean alcanca(CriaturaDoVirus c, LivingEntity alvo) {
+		Path atual = c.getNavigation().getPath();
+		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(alvo.blockPosition(), 2.5)) {
+			return true;
+		}
+		Path caminho = c.getNavigation().createPath(alvo, 0);
+		return caminho != null && caminho.canReach();
 	}
 
 	/** O alvo vivo dela (o jogador no criativo ou espectador não conta), ou null. */

@@ -12,7 +12,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.level.pathfinder.Path;
 
 /**
  * AS TRAPAÇAS QUE ELA DESFAZ CAVANDO (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo"; a lista, F):
@@ -82,8 +81,7 @@ public class TrapacasDoAbrigo extends Goal {
 	}
 
 	private boolean alcanca(LivingEntity alvo) {
-		Path caminho = this.c.getNavigation().createPath(alvo, 0);
-		return caminho != null && caminho.canReach();
+		return MetasDoAbrigo.alcanca(this.c, alvo);
 	}
 
 	@Override
