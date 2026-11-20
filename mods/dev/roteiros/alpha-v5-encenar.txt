@@ -19,7 +19,13 @@ esperar 200
 comando dd criatura noite 5
 esperar 100
 comando dd criatura diretor
-# 2. o sinal do mundo, o vulto e a revelação, forçados
+# 2. a caçada de ensino forçada (dura 15 a 25 s depois de sair da terra; o "quebrar a vista" só conta depois de ela o ver); o sinal do mundo,
+#    o vulto e a revelação, forçados
+comando dd criatura encenar ensino
+esperar 300
+comando dd criatura contar 128
+esperar 500
+comando dd criatura contar 128
 comando dd criatura encenar sinal
 esperar 200
 comando dd criatura encenar vulto

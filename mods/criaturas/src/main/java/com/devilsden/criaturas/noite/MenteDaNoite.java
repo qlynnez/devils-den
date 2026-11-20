@@ -134,6 +134,8 @@ public final class MenteDaNoite {
 	private int proxQueda;
 	private int ensinoAte = PlanoDaNoite.SEM;
 	private int vistaQuebrada;
+	/** A de ensino já o viu (a linha livre) ou chegou a < 16: só então o jogador pode "quebrar a vista". */
+	private boolean ensinoViu;
 	private int ultimoFalso = PlanoDaNoite.SEM;
 	private int ultimaQueda = PlanoDaNoite.SEM;
 	private float intensidade;
@@ -273,6 +275,7 @@ public final class MenteDaNoite {
 						int dura = this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2;
 						this.ensinoAte = r + MaquinaDaCriatura.TIQUES_EMERGINDO + dura;
 						this.vistaQuebrada = 0;
+						this.ensinoViu = false;
 					}
 					if (this.medoDoAviso[i]) {
 						this.medoAvisoAte[i] = r + AVISO_SEGURA_DEPOIS;
@@ -515,7 +518,12 @@ public final class MenteDaNoite {
 			return;
 		}
 		VagaVista vv = this.vistas[i];
-		if (vv.distancia() >= ENSINO_LONGE && !vv.linhaLivre()) {
+		// ela nasce fora da vista (de propósito): o "quebrar a vista" só conta depois de ela o ter visto ou chegado a < 16 (a rodada 2 da V5,
+		// 20/11/2026: sem isso, o ensino acabava 4 s depois de nascer, ainda saindo da terra)
+		if (vv.linhaLivre() || vv.distancia() < CHEGOU) {
+			this.ensinoViu = true;
+		}
+		if (this.ensinoViu && vv.distancia() >= ENSINO_LONGE && !vv.linhaLivre()) {
 			this.vistaQuebrada += SEGUNDO;
 		} else {
 			this.vistaQuebrada = 0;
@@ -564,6 +572,7 @@ public final class MenteDaNoite {
 		this.pistaEm[i] = 0;
 		if (p == Papel.ENSINO) {
 			this.ensinoAte = r + (this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2);
+			this.ensinoViu = true;
 		}
 	}
 
