@@ -115,7 +115,7 @@ public final class MetaDaInvestida extends Goal {
 	@Override
 	public void stop() {
 		this.c.caca().setEmBote(false);
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.passo = Passo.APROXIMAR;
 	}
 
@@ -159,7 +159,7 @@ public final class MetaDaInvestida extends Goal {
 			}
 			case FLANQUEAR -> this.flanquear(alvo, jogador, dist, caca, r, t);
 			case AVISO -> {
-				this.c.getNavigation().stop();
+				this.c.caca().pararANavegacao();
 				if (t >= this.ate) {
 					this.comecarBote(caca, r);
 				}
@@ -183,7 +183,7 @@ public final class MetaDaInvestida extends Goal {
 				}
 			}
 			case RECOBRAR -> {
-				this.c.getNavigation().stop();
+				this.c.caca().pararANavegacao();
 				if (t >= this.ate) {
 					this.botesSeguidos = 0;
 					this.mudar(Passo.APROXIMAR, 0);
@@ -239,7 +239,7 @@ public final class MetaDaInvestida extends Goal {
 		}
 		boolean linhaLivre = Percepcao.linhaLivre(this.c, this.c.getEyePosition(), alvo.getEyePosition());
 		if (dist <= ALCANCE_DO_GOLPE) {
-			this.c.getNavigation().stop();
+			this.c.caca().pararANavegacao();
 			this.golpear(alvo, t, r, false);
 			return;
 		}
@@ -310,7 +310,7 @@ public final class MetaDaInvestida extends Goal {
 	}
 
 	private void comecarAviso(RandomSource r) {
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.mudar(Passo.AVISO, AVISO_MIN + r.nextInt(AVISO_MAX - AVISO_MIN + 1));
 		this.c.caca().marcarAviso();
 		this.c.emitir(EventosDaCriatura.GIRO);
@@ -325,7 +325,7 @@ public final class MetaDaInvestida extends Goal {
 
 	private void recobrar(Caca caca, RandomSource r) {
 		caca.setEmBote(false);
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.mudar(Passo.RECOBRAR, RECOBRAR_MIN + r.nextInt(RECOBRAR_MAX - RECOBRAR_MIN + 1));
 	}
 

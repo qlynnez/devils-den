@@ -63,7 +63,7 @@ public final class MetaDeRondar extends Goal {
 
 	@Override
 	public void stop() {
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 	}
 
 	@Override
