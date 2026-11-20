@@ -23,7 +23,8 @@ AS RUÍNAS E O CARRO: o material de cada bloco registrado nos Blocos*.java das R
 da expressão ou do auxiliar; o material pelo nome, pelo comentário e pela tabela BLOCOS_FORA), na mesma tabela (a coluna "mod").
 
 *** A SAÍDA ***
-  - lab/materiais_da_decoracao.tsv: a tabela inteira (o mod, o bloco, a variante, o material, a origem, o som de hoje, o nome, as notas).
+  - lab/materiais_da_decoracao.tsv: a tabela inteira (o mod, o bloco, a variante, o material, a origem, o som de hoje, o nome, a altura do
+    modelo em px, a conta, a dúvida e o porquê).
     A origem: "conta" (a estimativa decide), "agente" (o AJUSTE, com o porquê), "duvida" (vai ao dono; o material é o padrão), "fica" (o
     bloco de fora que já soa o material dele).
   - o bloco Java do MateriaisDaMobilia (as tabelas DO_MOVEL e DAS_VARIANTES): --java o imprime; --grava o escreve no arquivo, entre a marca
@@ -32,6 +33,7 @@ da expressão ou do auxiliar; o material pelo nome, pelo comentário e pela tabe
     python lab/materiais_da_decoracao.py              # a tabela (o .tsv) e o resumo
     python lab/materiais_da_decoracao.py --relatorio  # o detalhe de cada móvel (as três medidas por material)
     python lab/materiais_da_decoracao.py --duvidas    # a lista das dúvidas para o dono
+    python lab/materiais_da_decoracao.py --camadas    # as camadas finas no chão (o modelo de até 2 px de altura), para a tag do passo
     python lab/materiais_da_decoracao.py --java       # o bloco static do MateriaisDaMobilia
     python lab/materiais_da_decoracao.py --grava      # (o pacote 2) grava o bloco no MateriaisDaMobilia.java
     python lab/materiais_da_decoracao.py --conferir   # confere que o .tsv e o MateriaisDaMobilia.java estão em dia (sai com 1 se não)
@@ -395,7 +397,8 @@ def medidas(nome):
     lado = collections.Counter()
     for _, tex in lados.values():
         lado.update(t for t in tex.ravel() if t)
-    r = {"volume": fracoes(vol), "cima": fracoes(cima), "lados": fracoes(lado), "px3": sum(vol.values())}
+    ys = [y for e in m["elementos"] for y in (e["from"][1], e["to"][1])] or [0.0]
+    r = {"volume": fracoes(vol), "cima": fracoes(cima), "lados": fracoes(lado), "px3": sum(vol.values()), "altura": max(ys) - min(ys)}
     _MEDIDAS[nome] = r
     return r
 
@@ -641,6 +644,7 @@ def decoracao():
                 "som_hoje": "WOOD" if mid in machado else "METAL", "nome": nomes.get(mid, mid),
                 "conta": f"{c1} {n1:.2f} · {c2} {n2:.2f}", "certa": n1 >= CERTEZA and n1 - n2 >= MARGEM,
                 "porque": aj.get("porque", "") if origem != "conta" else "", "duvida": duvida, "px3": round(px3),
+                "altura": f"{max(medidas(nome)['altura'] for nome in modelos):g}",
                 "medidas": {k: dict(soma[k].most_common(3)) for k in PESOS}, "texturas": dict(texturas.most_common(4)),
             })
     return linhas
@@ -804,7 +808,7 @@ def fora():
     """A tabela das Ruínas e do Carro: uma linha por bloco (e por valor do estado, no que tem o material no estado)."""
     linhas = []
     for mod, arquivo, java, bid, som in blocos_de_fora():
-        base = {"mod": mod, "bloco": bid, "java": f"{arquivo}.{java}", "som_hoje": som, "nome": "", "conta": "", "certa": True,
+        base = {"mod": mod, "bloco": bid, "java": f"{arquivo}.{java}", "som_hoje": som, "nome": "", "conta": "", "certa": True, "altura": "",
                 "duvida": FORA_DUVIDA.get(bid, ""), "px3": 0, "medidas": {}, "texturas": {}}
         regra = FORA.get(bid)
         if regra and len(regra) == 3:
@@ -825,7 +829,10 @@ def fora():
 
 
 # ======================================================================================================== as saídas
-COLUNAS = ("mod", "bloco", "java", "variante", "material", "origem", "som_hoje", "nome", "conta", "duvida", "porque")
+COLUNAS = ("mod", "bloco", "java", "variante", "material", "origem", "som_hoje", "nome", "altura", "conta", "duvida", "porque")
+# a camada fina no chão (a papelada, os cacos, o lixo): o modelo com até 2 px de altura (do pé ao alto; o "na laje" desce para dentro da laje,
+# a altura não muda); o pacote 2 escolhe as que vão para a tag minecraft:combination_step_sound_blocks (a camada soa junto com o piso)
+CAMADA_PX = 2.0
 CABECALHO = ("# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0, o pacote 1; gerado pelo "
              "lab/materiais_da_decoracao.py: não editar à mão)")
 
@@ -919,6 +926,11 @@ def trocam_de_familia(linhas):
             and ((li["som_hoje"] == "METAL" and li["material"] not in METAIS) or (li["som_hoje"] == "WOOD" and li["material"] not in MADEIRAS))]
 
 
+def camadas(linhas):
+    """Os móveis cujo modelo (a variante 0) não passa de CAMADA_PX de altura: as camadas finas no chão."""
+    return [li["bloco"] for li in linhas if li["mod"] == "decoracao" and li["variante"] == "0" and float(li["altura"]) <= CAMADA_PX]
+
+
 def incertas(linhas):
     """As variantes em que a conta não tem certeza e ninguém decidiu (nem o ajuste, nem a dúvida): têm de ser zero."""
     return [li for li in linhas if li["mod"] == "decoracao" and not li["certa"] and li["origem"] == "conta"]
@@ -954,6 +966,7 @@ def resumo(linhas):
               ", ".join(f"{k} {n}" for k, n in o.most_common()))
     sem = incertas(linhas)
     print(f"incertas sem decisão: {len(sem)}" + ("" if not sem else " → " + ", ".join(f"{li['bloco']}:{li['variante']}" for li in sem)))
+    print(f"as camadas finas (até {CAMADA_PX:g} px, a variante 0): {len(camadas(linhas))}")
     print(f"as dúvidas para o dono: {len(DUVIDAS)}")
 
 
@@ -970,6 +983,9 @@ def main(argv):
     linhas = tabela()
     if "--relatorio" in argv:
         relatorio(linhas)
+        return 0
+    if "--camadas" in argv:
+        print(" ".join(camadas(linhas)))
         return 0
     if "--duvidas" in argv:
         for chave, pergunta, padrao, blocos in lista_das_duvidas(linhas):
