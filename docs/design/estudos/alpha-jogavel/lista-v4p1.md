@@ -65,11 +65,11 @@ cobre: a 1ª tarefa do pacote 1 da frente V4 (a caça da criatura da Alpha jogá
 
 | id | o quê | o número de partida | o que o teste confere |
 |---|---|---|---|
-| T-01 | a que espreita | 23% (provisório); vista a > 6 blocos, recua para fora da vista e volta por outro lado; o bote só fora da vista | JUnit: a fatia de 5 a 35% em 10.000 sementes |
-| T-02 | a corredora | 23%; a caça a 5,8; perde em 6 s; dois botes seguidos | idem |
-| T-03 | a paciente | 23%; a caça a 5,0; segue a 10 a 14 blocos enquanto vista; perdido o jogador, espera parada no escuro antes de procurar | idem |
-| T-04 | a barulhenta | 23%; o grito (101) ao achar o alvo a > 16 blocos e a cada 15 a 25 s caçando | idem |
-| T-05 | a silenciosa | 8% (de 5 a 10%); `silenciosa()` verdadeiro para a V6 (sem som até < 8 blocos); nunca na N1 e N2 (o filtro é da V5) | idem |
+| T-01 | a que espreita | 25% (o peso da V2); vista a > 6 blocos, recua para fora da vista e volta por outro lado; o bote só fora da vista | JUnit: a fatia de 5 a 35% em 10.000 sementes, pelo gene da V2 |
+| T-02 | a corredora | 24%; a caça a 5,8; perde em 6 s; dois botes seguidos | idem |
+| T-03 | a paciente | 22%; a caça a 5,0; segue a 10 a 14 blocos enquanto vista; perdido o jogador, espera parada no escuro antes de procurar | idem |
+| T-04 | a barulhenta | 21%; o grito (101) ao achar o alvo a > 16 blocos e a cada 15 a 25 s caçando | idem |
+| T-05 | a silenciosa | 8% (de 5 a 10%; o gene da V2); `silenciosa()` verdadeiro para a V6 (sem som até < 8 blocos); nunca na N1 e N2 (o filtro é da V5) | idem |
 
 ## 6. Os GameTests (na `GameTestsV4`, cada um num lote próprio)
 
