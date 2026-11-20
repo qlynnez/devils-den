@@ -2,7 +2,7 @@ package com.devilsden.dev.roteiro;
 
 /**
  * As contas do passo {@code gravar} (o pacote 2 da E1 da Alpha, 20/11/2026): a redução do quadro do jogo para o PNG (a média de cada bloco
- * k × k, de cima para baixo, em RGB) e a hora de cada quadro.
+ * k × k, de cima para baixo, em RGB) e os tiques em que o quadro sai.
  * <p>
  * Lógica pura, sem Minecraft: testada por {@code RoteiroTest}.
  */
@@ -48,12 +48,18 @@ public final class Captura {
 		return rgb;
 	}
 
+	/** Os tiques entre dois quadros: 20 / qps (1 com 20 por segundo: um quadro a cada tique). */
+	public static int aCada(int qps) {
+		return 20 / qps;
+	}
+
 	/**
-	 * A vaga do quadro: com {@code decorridoNs} desde o 1º quadro e {@code qps} quadros por segundo, a vaga de agora (o quadro i vence em
-	 * i / qps segundos). O gravar tira um quadro quando a vaga de agora passa a última tirada (num tique atrasado, as vagas puladas ficam
-	 * vazias: o vídeo junta pela hora de cada quadro).
+	 * O quadro sai no tique {@code tique} (o 0 é o 1º do gravar)? Um a cada {@code aCada(qps)} tiques. Pelo tique, não pela hora: o tique do
+	 * cliente sai no começo do quadro desenhado depois de cada 50 ms, e a hora dele oscila com o quadro (no ensaio de 20/11/2026, a vaga
+	 * pela hora caía duas vezes na mesma janela de 50 ms e o gravar de 20 s saía com 357 a 389 quadros, não 400). A hora de verdade de cada
+	 * quadro vai no CSV, e o vídeo junta por ela.
 	 */
-	public static long vaga(long decorridoNs, int qps) {
-		return Math.max(0, decorridoNs) * qps / 1_000_000_000L;
+	public static boolean tiraNoTique(long tique, int qps) {
+		return tique >= 0 && tique % aCada(qps) == 0;
 	}
 }

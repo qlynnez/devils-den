@@ -440,7 +440,7 @@ class RoteiroTest {
 
 	/**
 	 * A CAPTURA DO GRAVAR (o pacote 2 da E1): o fator da redução pela largura da janela (a tela cheia de 1.920 vira 960); a redução tira a
-	 * média de cada bloco, espelha de baixo para cima (o OpenGL entrega a linha de baixo primeiro) e passa de ABGR para RGB; a vaga de cada
+	 * média de cada bloco, espelha de baixo para cima (o OpenGL entrega a linha de baixo primeiro) e passa de ABGR para RGB; o tique de cada
 	 * quadro pela hora.
 	 */
 	@Test
@@ -468,12 +468,19 @@ class RoteiroTest {
 		assertEquals((255 * 3 + 2) / 4 << 16 | (255 + 2) / 4 << 8, metade[0], "a média do bloco: 3 vermelhos e 1 verde");
 		assertEquals((255 * 3 + 2) / 4, metade[1], "3 azuis e 1 preto");
 		assertEquals(2, Captura.reduzir(new int[15], 5, 3, 2).length, "5 x 3 vira 2 x 1: a sobra da borda fica de fora");
-		assertEquals(0, Captura.vaga(0, 20));
-		assertEquals(0, Captura.vaga(49_999_999L, 20));
-		assertEquals(1, Captura.vaga(50_000_000L, 20));
-		assertEquals(399, Captura.vaga(19_999_999_999L, 20));
-		assertEquals(2, Captura.vaga(2_500_000_000L, 1));
-		assertEquals(0, Captura.vaga(-5, 20));
+		// um quadro a cada 20 / QPS tiques: 20 s dão 400 quadros a 20 por segundo e 100 a 5
+		for (int qps : Roteiro.QPS_DO_GRAVAR) {
+			int n = 0;
+			for (long t = 0; t < 400; t++) {
+				n += Captura.tiraNoTique(t, qps) ? 1 : 0;
+			}
+			assertEquals(20 * qps, n, "20 s a " + qps + " por segundo");
+		}
+		assertTrue(Captura.tiraNoTique(0, 1));
+		assertFalse(Captura.tiraNoTique(19, 1));
+		assertTrue(Captura.tiraNoTique(20, 1));
+		assertTrue(Captura.tiraNoTique(8, 5));
+		assertFalse(Captura.tiraNoTique(-4, 5));
 	}
 
 	/** O roteiro liga a chave da queda em toda metrópole antes do primeiro "mundo"? */

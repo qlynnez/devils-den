@@ -49,7 +49,7 @@ final class Gravador {
 	private static final int TIQUES_ANTES = 2;
 	/** No {@code sair}, o fundo tem até isto para acabar os PNG da fila. */
 	private static final long ESPERA_NO_SAIR_MS = 15_000;
-	private static final String CABECALHO_DO_RESUMO = "nome,segundos_pedidos,segundos_medidos,qps_pedido,quadros,perdidos,vagas_puladas,"
+	private static final String CABECALHO_DO_RESUMO = "nome,segundos_pedidos,segundos_medidos,qps_pedido,quadros,esperados,perdidos,"
 			+ "falhas,janela_largura,janela_altura,fator,png_largura,png_altura,leitura_ms_mediana,leitura_ms_p95,leitura_ms_pior,png_ms_mediana,"
 			+ "png_mb,interface,som,som_segundos,cortada,data";
 
@@ -71,10 +71,9 @@ final class Gravador {
 	private int espera = TIQUES_ANTES;
 	private long inicioNs = -1;
 	private long fimNs;
-	private long ultimaVaga = -1;
+	private long tique;
 	private int quadros;
 	private int perdidos;
-	private long puladas;
 	private int largura;
 	private int altura;
 	private int fator = 1;
@@ -129,7 +128,7 @@ final class Gravador {
 		return this.fundo;
 	}
 
-	/** A cada tique: tira o quadro quando a vaga dele chega; true quando os segundos acabaram. */
+	/** A cada tique: tira o quadro no tique dele (um a cada 20 / QPS tiques); true quando os segundos acabaram. */
 	boolean coletar(Minecraft mc) {
 		if (this.acabou) {
 			return true;
@@ -151,12 +150,7 @@ final class Gravador {
 			this.parar(mc);
 			return true;
 		}
-		long vaga = Captura.vaga(agora - this.inicioNs, this.qps);
-		if (vaga > this.ultimaVaga) {
-			if (this.ultimaVaga >= 0) {
-				this.puladas += vaga - this.ultimaVaga - 1;
-			}
-			this.ultimaVaga = vaga;
+		if (Captura.tiraNoTique(this.tique++, this.qps)) {
 			this.tirar(mc, agora);
 		}
 		return false;
@@ -270,7 +264,7 @@ final class Gravador {
 		int h2 = this.altura / this.fator;
 		String somNoCsv = this.som == null ? "nao" : this.som.erro() == null ? "sim" : "erro";
 		String linha = String.join(",", this.nome, String.valueOf(this.segundos), f(medidos, 3), String.valueOf(this.qps),
-				String.valueOf(this.quadros), String.valueOf(this.perdidos), String.valueOf(this.puladas), String.valueOf(this.falhas.get()),
+				String.valueOf(this.quadros), String.valueOf(this.segundos * this.qps), String.valueOf(this.perdidos), String.valueOf(this.falhas.get()),
 				String.valueOf(this.largura), String.valueOf(this.altura), String.valueOf(this.fator), String.valueOf(w2), String.valueOf(h2),
 				f(percentil(this.leituras, 50), 2), f(percentil(this.leituras, 95), 2), f(percentil(this.leituras, 100), 2),
 				f(percentil(pngs, 50), 1), f(this.bytes.get() / 1e6, 1), this.comInterface ? "sim" : "nao", somNoCsv,
@@ -289,9 +283,9 @@ final class Gravador {
 					+ (erroDeEscrita != null ? "; o CSV: " + erroDeEscrita : "") + (this.erroDoFundo != null ? "; o fundo: " + this.erroDoFundo : "");
 		}
 		return String.format(Locale.ROOT,
-				"gravar %s%s: %d quadros em %.1f s (%d por segundo pedidos; %d perdidos, %d vagas puladas, %d falhas), %dx%d de %dx%d; "
+				"gravar %s%s: %d quadros em %.1f s (%d esperados, %d por segundo; %d perdidos, %d falhas), %dx%d de %dx%d; "
 						+ "a leitura na linha do desenho: mediana %.2f ms, p95 %.2f ms, pior %.1f ms; o PNG no fundo %.0f ms (%.0f MB); %s%s",
-				this.nome, cortada ? " CORTADO" : "", this.quadros, medidos, this.qps, this.perdidos, this.puladas, this.falhas.get(), w2, h2,
+				this.nome, cortada ? " CORTADO" : "", this.quadros, medidos, this.segundos * this.qps, this.qps, this.perdidos, this.falhas.get(), w2, h2,
 				this.largura, this.altura, percentil(this.leituras, 50), percentil(this.leituras, 95), percentil(this.leituras, 100),
 				percentil(pngs, 50), this.bytes.get() / 1e6, somNoLog, this.erroDoFundo != null ? "; o fundo: " + this.erroDoFundo : "");
 	}
