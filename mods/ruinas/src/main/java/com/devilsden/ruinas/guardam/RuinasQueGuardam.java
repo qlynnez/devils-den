@@ -51,8 +51,6 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class RuinasQueGuardam {
 	/** O que o clique deu. */
 	public enum Resultado {
-		/** o bloco (ou a forma dele) não guarda: o clique segue para o jogo */
-		NAO_GUARDA,
 		/** soltou ao menos uma pilha */
 		ACHOU,
 		/** vasculhado agora, sem nada */
