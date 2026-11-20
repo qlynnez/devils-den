@@ -1905,6 +1905,59 @@ integrador): a vitrine de PERTO pelo `tp` no modo espectador, a 3 blocos de cada
 `d4r_vitrine_<peça>_<i>_<j>`, o canto da vitrine em -1200, 67, -4654, a mesma conta em cada rodada), a pipa da árvore pelos 4 lados (só a do
 outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira apaga as paredes da fileira de antes onde os z coincidem.
 
+### A E1 da Alpha (19/11/2026): as medidas e o movimento do roteiro, e o jogador de teste
+O pedido é o `docs/design/estudos/alpha-jogavel/pedidos/E1.md` (o pacote 1) e a lista, o `docs/design/estudos/alpha-jogavel/lista-e1.md`: as
+provas que a foto parada não dá, o que se configura (o FPS) e o que se mexe (o jogador andando, a câmera girando, o jogador de teste
+fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes rodam iguais.
+
+**Os passos novos** (o `Roteiro` lê e confere, com a linha no erro; o `ExecutorRoteiro` roda; o `medir_fps`, o `sobrevivencia`, o
+`andar`, o `correr` e o `olhar` vêm depois de um `mundo`):
+
+| passo | faz | a saída |
+|---|---|---|
+| `medir_fps SEGUNDOS NOME [jogador] [fundo]` | o tempo de cada quadro do cliente por SEGUNDOS (1 a 3.600), lido do `FrameTimer` do jogo, o do gráfico do F3: o intervalo entre o fim de um quadro e o do seguinte, com o tique, o desenho, a troca da tela e as esperas do VSync e do teto. **Livre** (sem opção): o VSync desligado e o teto no "ilimitado" só durante a medida, e de volta ao que eram no fim (a folga da máquina). **`jogador`**: as opções como estão (o padrão do jogo é o VSync e o teto de 120; a tela de 60 Hz corta em 60). Sem `fundo`, o roteiro espera; com `fundo`, os passos seguintes rodam durante a medida, e o `sair` e o `entregar` esperam ela acabar. O TEMPO ESGOTADO corta a medida (o resumo diz `cortada`) | `saida/NOME/quadros.csv` e `saida/NOME/resumo.csv`; o resumo numa linha do `roteiro.log` |
+| `brilho V` | o brilho (gamma) do jogo, de 0 a 1 (0.5 é o padrão; o jogo devolveria ao padrão calado um valor fora disso). O `sair` devolve o brilho de antes do primeiro `brilho` | "brilho de A para B" no log |
+| `sobrevivencia` | o `/gamemode survival` e a espera do modo no cliente (até 200 tiques; sem ele, ERRO e o roteiro para). A resistência fica com quem mede (a V5 usa o dano virtual) | a vida, a comida e se está no chão |
+| `limite MIN` | o limite da rodada no lugar dos 20 min (1 a 85; um só, conta desde o começo do roteiro, de onde estiver o passo). A chamada do `rodada_em.sh` fica abaixo de 90 min: abrir o jogo leva ~1 a 2 min antes do roteiro contar | "limite do roteiro" no começo do log; "TEMPO ESGOTADO (o limite de MIN min)" |
+| `andar SEGUNDOS DIREÇÃO` e `correr SEGUNDOS DIREÇÃO` | a tecla segurada por SEGUNDOS (0.05 a 600), em relação a onde o jogador olha: `frente`, `tras`, `esquerda`, `direita`. Não pula: o obstáculo para o jogador. O `correr` segura a tecla de correr do jogo (as regras do jogo valem: a fome acima de 6, sem cegueira, sem usar item; para trás não corre) | "andar frente: de (x, y, z) a (x, y, z), D blocos em S s (V blocos/s)" |
+| `andar SEGUNDOS X Z` e `correr SEGUNDOS X Z` | para um ponto (`~` é relativo aos pés: `~20 ~0`): vira para ele a cada tique, pula o obstáculo de 1 bloco e para a 0,7 bloco dele (ou nos SEGUNDOS) | o mesmo, com "chegou" ou "parou a D blocos" |
+| `olhar SEGUNDOS YAW PITCH` e `olhar SEGUNDOS X Y Z` | gira a câmera do ângulo de agora até o pedido em SEGUNDOS (0 é na hora), pelo caminho mais curto e a cada quadro (liso). Os ângulos do `/tp`: yaw 0 é o sul, -90 o leste, 90 o oeste, 180 o norte; pitch -90 é o céu, 90 o chão; `~` é relativo ao ângulo de agora (`olhar 2 ~90 ~0`) ou, no ponto, aos pés | "olhar: yaw Y, pitch P" |
+
+- **O movimento é a entrada do jogador** (a `EntradaDoRoteiro`, no lugar do teclado do `LocalPlayer`, pedida a cada começo de tique, antes
+  do `aiStep`): o movimento, o pulo e a corrida passam pelas regras do jogo como os de uma pessoa. O `ignorarTecladoEMouse` do roteiro solta
+  as teclas no começo do tique; a tecla de correr é apertada de novo depois, dentro do tique, e não conta como teclado do dono.
+- **O `quadros.csv`**: `quadro,inicio_ms,ms` (o número do quadro, o começo dele em ms desde o começo da medida e o tempo dele em ms, com 3
+  casas). **O `resumo.csv`**: uma linha de cabeçalho e uma de valores: `nome, modo` (livre ou jogador), `segundos_pedidos`,
+  `segundos_medidos`, `quadros`, `fps_medio`, `mediana_ms`, `p95_ms`, `p99_ms`, `lento1_ms`, `fps_lento1`, `pior_ms`, `cortada`, `largura`
+  e `altura` (a janela em pixels), `tela_cheia`, `vsync` e `teto_fps` (os que valeram na medida), `distancia`, `simulacao`, `graficos`,
+  `nuvens`, `x, y, z, yaw, pitch`, `hora_do_dia`, `chunks_desenhados`, `entidades`, `placa` (o `GlUtil.getRenderer`) e `data`.
+- **A conta** (o `Quadros`, testado pelo `RoteiroTest`): a mediana (com número par, a média dos dois do meio); o p95 e o p99 pelo posto
+  mais perto (o menor quadro que deixa P% abaixo dele ou iguais); **o 1% mais lento** é a MÉDIA do 1% de quadros mais demorados (pelo
+  menos um) e o `fps_lento1` é o FPS dela; o FPS médio é os quadros pelo tempo somado. Medida sem quadro é ERRO no log (o zero é defeito).
+- **O jogador de teste** (`JogadorDeTeste`, no cliente): `/dd teste jogador fugir|bater|parado [RAIO] [NOME]` e `/dd teste jogador
+  desligar`. A cada tique acha a entidade hostil viva mais perto até RAIO blocos (4 a 128; 32 sem dizer): qualquer `Enemy` do jogo ou dos
+  mods, genérico. No `fugir`, corre para longe (tenta o "para longe" e depois ±30, ±60, ±90 e ±120 graus: a casa a 1 e a 2 blocos
+  passável, com o chão até 3 abaixo e sem líquido, ou um degrau de 1 bloco), pula o obstáculo de 1 bloco e bate quando ela está ao
+  alcance (3 blocos dos olhos até a caixa dela, a visão livre e o golpe carregado); no `bater`, vai até ela (correndo a mais de 4 blocos) e
+  bate com o golpe carregado; no `parado`, não se mexe nem bate. O golpe é o do clique (`MultiPlayerGameMode.attack`). Morto, conta a
+  morte e renasce depois de 2 s. Enquanto um `andar`, `correr` ou `olhar` do roteiro roda, só escreve. O comando nasce no servidor do jogo
+  de um jogador e é registrado pelo cliente (o `DevilsDenDevClient`): o servidor dedicado não tem jogador para mover. Ligado, ele toma o
+  teclado do jogador; o `desligar` (ou o fim do roteiro, ou fechar o jogo) devolve.
+- **O `jogador.csv`** (em `saida/NOME/`, NOME `jogador_de_teste` sem dizer): `tique,modo,acao,x,y,z,vida,alvo,alvo_tipo,alvo_x,alvo_y,
+  alvo_z,distancia,golpes`, uma linha por tique; a ação é `sem_alvo`, `fugindo`, `batendo`, `indo`, `carregando`, `parado` ou `morto`; a
+  distância é a dos pés aos pés, em blocos; o alvo é o id da entidade e o tipo (`minecraft:husk`). **O `jogador_resumo.txt`** (no
+  `desligar`): os modos, os tiques, os tiques com alvo e fugindo, os golpes, a distância inicial, final, mínima, média e máxima, a vida
+  mínima e as mortes. Um nome novo (ou ligar de novo depois do `desligar`) começa outro CSV.
+- **As receitas:**
+  - o FPS de uma cena parada: o `dd ir` (ou a busca), `sincronizar`, `esperar 400` (os chunks da distância 12 chegam), e `medir_fps 60
+    NOME` e `medir_fps 60 NOME_jogador jogador`;
+  - o FPS andando ou voando (o chunk que carrega): `medir_fps 30 NOME fundo` e logo depois `correr 30 frente` (ou a sequência de passos);
+  - a noite medida (a V5): `limite 30`, `mundo medida_alpha_v5_1 20261003` (sem `teste_`: o `rodada_em.sh` não apaga), `sobrevivencia`,
+    `comando time set 13000`, `comando dd teste jogador fugir 48 noite1`, `esperar 10460` (a noite inteira, 13.000 a 23.459), `comando dd
+    teste jogador desligar`, `sair`;
+  - os passos num material (a S0): o `dd ir` até o piso, `olhar 0 -90 0` e `andar 5 frente` (o obstáculo para o jogador: o caminho limpo);
+  - o terror no brilho padrão (sem a visão noturna): `brilho 0.5` antes da foto de noite.
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não
@@ -1913,7 +1966,13 @@ outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira 
   hora. Erro de leitura do roteiro vira `roteiro.erro.txt`.
 - **Mapa com "ar" no bloco do topo**: é sinal de altura lida errada. O caso real está na lição
   getheight-do-chunk-ja-e-o-topo.
-- **Rodada que não fecha**: há um limite de 20 minutos, e depois o jogo fecha sozinho.
+- **Rodada que não fecha**: há um limite de 20 minutos (ou o do passo `limite`, desde a E1), e depois o jogo fecha sozinho.
+- **O `medir_fps` com o VSync desligado depois da rodada** (a E1): a rodada foi morta no meio da medida livre (o jogo salva as opções em
+  vários pontos); o `resumo.csv` diz o que valeu, e o `options.txt` da pasta de build se conserta à mão (`enableVsync:true`, `maxFps:120`).
+- **O `andar` que não anda** (a E1): o jogador está voando no criativo (anda no ar, mais rápido), bate num obstáculo (na direção, não
+  pula), ou a fome está em 6 ou menos (o `correr` não corre). O log diz de onde a onde e a velocidade.
+- **O jogador de teste parado com a hostil perto** (a E1): a hostil está a mais de RAIO blocos, não é `Enemy`, ou um passo de movimento
+  do roteiro está rodando (o CSV diz a ação). O comando não existe no servidor dedicado (é registrado pelo cliente).
 - **Um quadrado lilás, chapado e de frente para a câmera** (duas fotos do velário da 4D; a autoauditoria final, 13/11/2026, o item B.10): é
   a cinza do ar, a partícula `WHITE_ASH` do jogo que a Atmosfera põe nos biomas da tag `cinzas_no_ar` (o `BiomasAtmosfera`, a densidade
   0,006), passando perto da câmera; não é textura nem modelo. A prova: a cor da foto, 184, 175, 192 (uma só, sem desenho), é a da partícula
