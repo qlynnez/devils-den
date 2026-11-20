@@ -610,7 +610,8 @@ final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 }
 ```
 
-O compilador conferiu (o `:criaturas:compileJava` com o main de `394d241e`). Com a costura, o diretor deixa de escrever "(mudo até a V6)" no
+O compilador conferiu: com o main de `394d241e`, o `:criaturas:compileClientJava :criaturas:test` deu 108 de 108 nas 19 classes, e o `SaisTest` e o
+`RoteiroTest` do dev ficaram verdes (a vaga leve, 12:35 e 12:40). Com a costura, o diretor deixa de escrever "(mudo até a V6)" no
 registro da noite: o chamado, o aviso, o som longe e o presságio tocam os nossos.
 
 ### V6.11 O prompt de mais tomadas (para o dono)
