@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -173,6 +174,9 @@ public class RoerOAbrigo extends Goal {
 			this.semChegar++;
 			if (this.semChegar % 20 == 1) {
 				this.andarAte(this.plano.ondeFicar());
+			} else if (this.c.getNavigation().isDone()) {
+				BlockPos onde = this.plano.ondeFicar();
+				this.c.getMoveControl().setWantedPosition(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
 			}
 			if (this.semChegar > 200) {
 				// não chegou em 10 s: um plano novo depois
@@ -413,8 +417,16 @@ public class RoerOAbrigo extends Goal {
 		return fx <= 0.9 && fz <= 0.9 && dy >= -1.5 && dy <= this.c.getBbHeight() + 1.0;
 	}
 
+	/**
+	 * Vai até o lugar de roer. O alcance 0: o {@code moveTo(x, y, z, velocidade)} do jogo usa o alcance 1 ({@code PathNavigation.java:163-164}),
+	 * e a 1 bloco do lugar o caminho já "chega" no próprio nó dela: ela ficava parada a um passo da parede (a falha da fogueira no 8º expresso,
+	 * 20/11/2026). Se o caminho acabou e ela ainda não está ao lado, o último passo vai direto pelo controle do corpo.
+	 */
 	private void andarAte(BlockPos onde) {
-		this.c.getNavigation().moveTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
+		Path caminho = this.c.getNavigation().createPath(onde, 0);
+		if (caminho == null || !this.c.getNavigation().moveTo(caminho, 1.0)) {
+			this.c.getMoveControl().setWantedPosition(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
+		}
 	}
 
 	private void limparRachadura() {
