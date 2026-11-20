@@ -1,0 +1,92 @@
+---
+title: Os gráficos da Alpha — a base (a G0): a guarda do quadro com a sombra do Iris, o Sodium e o Iris no jogo de teste, o FPS e as regressões
+atualizado: 20/11/2026
+cobre: a base dos gráficos da Alpha jogável (a frente G0, 20/11/2026): o conserto da guarda do quadro das Ruínas (bloco/ContaDaGuarda, a conta pura, e client/GuardaDoQuadro, os eventos; o teste ContaDaGuardaTest) e a prova dele com a sombra do Iris (o roteiro alpha-g0-sombra, antes e depois); a chave -Pdevilsden.render do mods/dev/build.gradle (o Sodium 0.5.13 e o Iris 1.7.6 do cache local no runClient, as bibliotecas aninhadas do Iris, o run/ de cada configuração); o FPS das 3 cenas da E1 com cada um contra a base (o roteiro alpha-g0-fps, a trava maquina-sozinha); as regressões lado a lado (o roteiro alpha-g0-fotos: a luz da via, a variante do trilho, os translúcidos, as águas tingidas, a neblina da manhã, a tempestade de areia, o céu fechado, o tremor, os carros com a escala −1, a noite igual, a criatura); o como medir de novo e o que fica para a G1 (o shader) e a G3 (os degraus)
+---
+
+# Os gráficos da Alpha: a base (a frente G0, 20/11/2026)
+
+O pedido do dono está em [[../design/03-alpha-jogavel]]: "da gente adicionar gráficos mais realistas e o jogador ser capaz de controlar
+como se fosse um videogame da vida real [...] do mais realista ao mais básico" (`:91-94`). A G0 é a base que os outros pedem: a G1 (o
+shader "Devils Den Shaders", do Photon `b7a37418`) e a G3 (o menu "Qualidade gráfica" com os 5 degraus) partem daqui. A G0 não muda
+nenhuma opção do jogador e nada dela entra no pacote: o Sodium e o Iris entram no jogo de teste, atrás de uma chave, para medir e para
+achar o que quebra. A lista executável é a `docs/design/estudos/alpha-jogavel/lista-g0.md`; o pedido, `pedidos/G0.md`; o plano, a 2.4 do
+`plano.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+## 1. A guarda do quadro e a sombra do Iris
+
+### 1.1 O defeito (FATO, lido no código de cada um)
+
+A guarda (desde o M4A1a) deixa os desenhistas que pedem `shouldRenderOffScreen` (a cancela, os fios dos postes e das torres, os aviões)
+desenharem uma vez por quadro e só no campo de visão: o jogo os põe nas duas listas de BE, e a lista global não passa pelo frustum. Até a
+G0, o conjunto dos desenhados só se limpava no `WorldRenderEvents.START` (o começo do `renderLevel`). A cadeia com o Iris:
+
+1. o Fabric dispara o `START` na cabeça do `renderLevel` e o `AFTER_SETUP` no RETURN do `setupRender`, com o frustum que o `setupRender`
+   recebeu (o `WorldRendererMixin` do fabric-rendering-v1 3.0.10, o da Fabric API 0.92.12: o `afterTerrainSetup` faz
+   `context.setFrustum(frustum)` com o parâmetro);
+2. no jogo, o `renderSky` vem antes do `setupRender` (`LevelRenderer.java:1132` e `:1136`, pelo `lab/fonte_mc.py`);
+3. o Iris 1.7.6 desenha a sombra no `INVOKE` do `renderSky` (o `iris$renderTerrainShadows` do `MixinLevelRenderer`, lido no jar do cache
+   pelo `javap`): antes do `setupRender` principal;
+4. a sombra chama o `setupRender` com o frustum DELA (o `ShadowRenderer.renderShadows` chama o `invokeSetupRender` do accessor); com o
+   Sodium, o `setupRender` é o `@Overwrite` do Sodium, e o `@Inject` do Fabric no RETURN continua: o `AFTER_SETUP` dispara na sombra;
+5. com a sombra dos BEs ligada no pack (o `shouldRenderBlockEntities`; no Photon, a opção `BLOCK_ENTITY_SHADOWS`, só no perfil ULTRA), a
+   sombra desenha os BEs comuns e os globais pelo `SodiumWorldRenderer` (o `MixinSodiumWorldRenderer` do Iris: o `renderBlockEntities` e o
+   `renderGlobalBlockEntities`), cada um pelo `BlockEntityRenderDispatcher.render`, que chama o nosso desenhista;
+6. a guarda marcava o BE na sombra, e na passada principal o segundo pedido era negado: **na imagem, só a sombra** da cancela, dos fios e
+   dos aviões (os carros não passam pela guarda: desenham-se na sombra e na imagem).
+
+### 1.2 O conserto
+
+**Uma passada por `setupRender`.** A conta foi para a `ContaDaGuarda` (`mods/ruinas/src/main/java/com/devilsden/ruinas/bloco/`, pura: o
+teste a roda sem o jogo; o conjunto do cliente não entra nos testes): o `comecarQuadro()` (o `START`: ninguém desenhado, nenhum campo de
+visão), o `comecarPassada(campo)` (o `AFTER_SETUP`: ninguém desenhado NA PASSADA, o campo de visão dela) e o `desenhar(quem, caixa)` (só o
+1º pedido de cada BE na passada, e só com a caixa no campo de visão dela; sem campo, desenha). A `GuardaDoQuadro` (o cliente) só liga os
+dois eventos à conta; a assinatura do `desenhar(BlockEntity, AABB)` não mudou (a cancela, os fios e o `CarroRenderer` chamam igual).
+
+- **Sem o Iris** nada muda: nada desenha BE entre o `START` e o `AFTER_SETUP`, e a proteção contra o desenho duplo do jogo continua.
+- **Com o Iris:** a sombra é uma passada (o frustum da sombra decide: o avião fora da tela ainda faz sombra na tela), e a imagem é outra (o
+  frustum da câmera decide).
+- **O teste** (`ContaDaGuardaTest`, 5 casos): sem shader, uma vez por quadro em 3 quadros seguidos; o campo de visão da passada decide;
+  com a sombra, o BE desenhado na sombra é desenhado de novo na imagem e o pedido repetido na mesma passada é negado; o quadro novo esquece
+  o campo de visão do anterior; e o cliente liga o `AFTER_SETUP` a uma passada nova (o teste lê o código, como o `LuzDaViaTest`).
+- **A alternativa que NÃO foi preciso:** o `IrisApi.getInstance().isRenderingShadowPass()` numa ponte no `devilsden_graficos` (o `modCompileOnly`
+  do Iris). O conserto pelo evento do Fabric não pede dependência nenhuma nas Ruínas.
+
+### 1.3 A prova no jogo
+
+(a seção 4, G0.2)
+
+## 2. O Sodium e o Iris no jogo de teste
+
+### 2.1 A chave `-Pdevilsden.render`
+
+O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada_em.sh` passa ao Gradle todo argumento que começa com `-`):
+
+    bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=sodium <roteiro>   (só o Sodium)
+    bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris <roteiro>     (o Sodium e o Iris)
+
+- **Os jars vêm do cache local** `C:\Users\pedro\.devilsden-build\cache-mods\` (um por pasta, o `manifesto.json` com o sha512 conferido
+  contra o Modrinth; o sim do dono aos downloads em 20/11/2026, ~14:30), pelo `modLocalRuntime files(...)`. Nenhum repositório remoto: o
+  build segue `--offline`. Sem a chave, o jogo de teste é o de sempre, e o trem nunca a passa.
+- **O Loom (1.18.4) TIRA os jars aninhados** do mod que ele remapeia (o `ModProcessor.stripNestedJars`, lido no jar do Loom: o `jars` sai
+  do `fabric.mod.json` do remapeado). Os módulos da Fabric API que o Sodium e o Iris aninham já vêm da `fabric-api` do projeto; as 3
+  bibliotecas do Iris (o `glsl-transformer` 2.0.1, o `antlr4-runtime` 4.13.1 e o `jcpp` 1.4.14) entram pelo `localRuntime`, lidas de
+  dentro do próprio jar do Iris (o `zipTree`). Sem elas, o Iris não compilaria nenhum shader.
+- **O `run/` de cada configuração** (fora do Git; o lote da G0 o prepara antes de cada rodada): o `config/iris.properties`
+  (`enableShaders=false` para o Iris sem shader; `enableShaders=true` e `shaderPack=photon-b7a37418.zip` para o shader cru;
+  `disableUpdateMessage=true`), o `shaderpacks/photon-b7a37418.zip` (a cópia do cache) e o `shaderpacks/photon-b7a37418.zip.txt` (as opções
+  do pack: `BLOCK_ENTITY_SHADOWS=true`). O Sodium fica com o `config/sodium-options.json` de fábrica (o jogo o cria).
+- **O que não muda:** o pacote (o Sodium e o Iris entram pelo manifesto da CurseForge, nunca o jar no zip: a P0 e a P1), os nossos mods
+  (nenhuma dependência nova; a ponte do Iris, se um dia precisar, mora no `devilsden_graficos`).
+
+## 3. O FPS
+
+(a preencher com a medida)
+
+## 4. As regressões
+
+(a preencher com a medida)
+
+## 5. Como medir de novo
+
+(a preencher)
