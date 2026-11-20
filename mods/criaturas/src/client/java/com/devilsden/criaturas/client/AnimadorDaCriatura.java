@@ -141,6 +141,12 @@ public final class AnimadorDaCriatura {
 			apoios(e, s, criatura.genoma().passo(), rRaiz, pRaiz, wBase);
 			soltos(e, s, semente, idade, rRaiz, wBase);
 		}
+		if (!s.atual.base()) {
+			alvosDaAcao(e, s, s.atual, idade, criatura, rRaiz, pRaiz, wAtual);
+		}
+		if (ant != null && !ant.base() && wAnterior > 1e-3F) {
+			alvosDaAcao(e, s, ant, idade, criatura, rRaiz, pRaiz, wAnterior);
+		}
 		float wCabeca = (s.atual.base() || s.atual.pronta.acao().cabecaLivre() ? wAtual : 0.0F)
 				+ (ant != null && (ant.base() || ant.pronta.acao().cabecaLivre()) ? wAnterior : 0.0F);
 		wCabeca *= 1.0F - s.wDebater;
@@ -312,6 +318,36 @@ public final class AnimadorDaCriatura {
 		}
 	}
 
+	/**
+	 * O IK das ações pelos {@code "alvos"} (o punho onde o trailer o punha) nas cadeias que NÃO são as do trailer (a V2 monta outra cadeia com
+	 * os mesmos nomes e outra geometria: a rotação assada da cadeia do trailer não leva o punho ao lugar). A cadeia do trailer fica com a
+	 * rotação assada (a do Blender, exata).
+	 */
+	private static void alvosDaAcao(Estrutura e, Estado s, Tocando t, float agora, CriaturaDoVirus c, double[] rRaiz, double[] pRaiz, double peso) {
+		Acao a = t.pronta().acao(t.espelho());
+		if (a.alvos().isEmpty() || s.doTrailer.isEmpty()) {
+			return;
+		}
+		float tempo = a.tempo((agora - t.inicio()) / 20.0F * t.escala(), segura(a, c));
+		float[] v = new float[3];
+		for (java.util.Map.Entry<String, float[][]> k : a.alvos().entrySet()) {
+			String enc = k.getKey();
+			if (s.doTrailer.getOrDefault(enc, true)) {
+				continue;
+			}
+			int[] cad = e.cadeias.get(enc);
+			Integer punho = e.punhos.get(enc);
+			if (cad == null || punho == null || !e.partes[cad[0]].visible) {
+				continue;
+			}
+			com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(k.getValue(), tempo, v);
+			double[] casa = Passada.casa(enc, true);
+			e.esq.ik(cad, punho, noMundo(rRaiz, pRaiz, v[0], v[1], v[2]), Esqueleto.aplicar(rRaiz, Passada.polo(enc, casa != null ? casa : new double[] {v[0], v[1], v[2]})), peso);
+			e.mexida[cad[0]] = true;
+			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
+		}
+	}
+
 	/** O comprimento da cadeia (px): a parte de cima e a de baixo do IK, cada uma do pivô ao pivô (rígidas: não dependem da pose). */
 	static double comprimento(Esqueleto q, int[] cad, int punho) {
 		if (cad.length == 1) {
@@ -420,6 +456,8 @@ public final class AnimadorDaCriatura {
 		double[][] casasAj = new double[0][];
 		double[] passos = new double[0];
 		List<String> soltos = List.of();
+		/** A cadeia de cada encaixe é a do trailer (o fenótipo e a árvore): a das ações fica com a rotação assada; a outra, com o IK dos alvos. */
+		Map<String, Boolean> doTrailer = Map.of();
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
 		double ultimoZ;
@@ -460,6 +498,7 @@ public final class AnimadorDaCriatura {
 			Passada.Escolha esc = Passada.escolher(g, f, e::visivel);
 			this.apoios = Passada.fases(esc.apoios(), g.passo().ordem(), esc.manco(), semente);
 			this.soltos = esc.soltos();
+			this.doTrailer = esc.doTrailer();
 			this.casas = new double[esc.apoios().size()][];
 			this.polos = new double[esc.apoios().size()][];
 			this.comprimentos = new double[esc.apoios().size()];
