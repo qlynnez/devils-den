@@ -109,7 +109,8 @@ ordem Z, Y, X do ModelPart); a posição vai pelo posVec (o Y troca de sinal) e 
 scaleVec (menos 1) e se soma à escala, que começa em 1 (conferido no código do jogo: o KeyframeAnimations, os alvos do AnimationChannel e o
 ModelPart somam). Um AnimationDefinition de duração 0 por animação, **sem o laço**, aplicado como o applyStatic, dá a forma e a pose (com o
 laço, o tempo é o resto da divisão pela duração, e a duração 0 dá um número inválido; o `"loop"` do arquivo é do Blockbench e o leitor o
-ignora). Três regras:
+ignora). Se o Blockbench mostra essas poses do mesmo jeito ao abrir o arquivo não foi conferido (a verdade é o jogo e o espelho, que
+batem com o Blender). Três regras:
 - **a escala 0 em qualquer eixo é o "não existe"**: a parte vira `visible = false`, nunca o PoseStack com escala 0 (a conta da normal divide
   por zero; o `PoseStack.scale(0)` deixa a normal sem número);
 - **o resetPose (o loadPose) devolve a escala a 1** e a posição e a rotação ao PartPose: a forma se aplica a cada quadro, depois do resetPose
