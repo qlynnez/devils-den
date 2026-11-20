@@ -24,15 +24,15 @@ import org.junit.jupiter.api.Test;
 /**
  * OS SAIS DOS SORTEIOS (a autoauditoria 2A da atualização de variação, 17/10/2026; o plano da variação §6.4, passo 5, e §9.4; o estudo dos
  * veículos, EV §3: "os sais já têm donos repetidos", o erro da Lona com números). Lê o código de todos os mods (o src/main/java e, desde
- * 20/11/2026, o src/client/java de cada um, sem os comentários) e junta, por valor, os donos de cada sal: toda constante "static final long SAL... = 0x...L" e todo sal da série do
- * Carros usado direto no sorteio ("^ 0xCA77_....L"). Um sal com dois donos (duas classes) faz dois sorteios andarem juntos: nenhum sal novo
- * pode repetir. Os repetidos de antes (os quatro do estudo e três que o estudo não contou) ficam na lista de EXCECOES, com o porquê:
- * trocá-los mudaria os mundos (as quedas, os bloqueios, os presídios, as pistas, a frente dos prédios, as oficinas, a rotatória, as poses,
- * o pátio do aeroporto e os trens do metrô sairiam outros), e as digitais deles estão aprovadas.
+ * 20/11/2026, o src/client/java de cada um, sem os comentários) e junta, por valor, os donos de cada sal: toda constante "static final long
+ * SAL... = 0x...L" e todo sal da série do Carros usado direto no sorteio ("^ 0xCA77_....L"). Um sal com dois donos (duas classes) faz dois
+ * sorteios andarem juntos: nenhum sal novo pode repetir. Os repetidos de antes (os quatro do estudo e três que o estudo não contou) ficam
+ * na lista de EXCECOES, com o porquê: trocá-los mudaria os mundos (as quedas, os bloqueios, os presídios, as pistas, a frente dos prédios,
+ * as oficinas, a rotatória, as poses, o pátio do aeroporto e os trens do metrô sairiam outros), e as digitais deles estão aprovadas.
  * <p>
  * AS FAIXAS DA ALPHA JOGÁVEL (a R-A1, 19/11/2026; o plano da Alpha, 3.0 item 7): as frentes rodam em paralelo, então cada uma tira os sais
- * novos da sua faixa, {@code 0xA1FA_XXNNL} (XX a frente, NN de 00 a FF, um por sal), e o grep e este teste conferem. As faixas: V0 00, V1 01,
- * V2 02, V3 03, V4 04, V5 05, V6 06; L0 10, L1 11, L2 12, L3 13; S0 20, S1 21, S2 22; G0 30, G1 31, G2 32, G3 33; E1 40; AA 50; o
+ * novos da sua faixa, {@code 0xA1FA_XXNNL} (XX a frente, NN de 00 a FF, um por sal), e o grep e este teste conferem. As faixas: V0 00, V1
+ * 01, V2 02, V3 03, V4 04, V5 05, V6 06; L0 10, L1 11, L2 12, L3 13; S0 20, S1 21, S2 22; G0 30, G1 31, G2 32, G3 33; E1 40; AA 50; o
  * integrador F0. Nenhum sal do código usava o A1FA (o grep de 19/11/2026).
  */
 class SaisTest {

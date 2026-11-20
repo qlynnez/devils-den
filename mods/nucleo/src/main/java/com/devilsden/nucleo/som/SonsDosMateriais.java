@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.SoundType;
  * <p>
  * ⚠ Os {@code SoundEvent} e os {@code SoundType} novos (a S0) ficam em campos {@code static final} DESTA classe: a JVM os cria na 1ª
  * chamada a ela, venha de qualquer mod, e essa chamada acontece ainda no início dos mods (o registro dos blocos da decoração chama o
- * {@link #tipo}, pelo gancho da R-A2), antes de os registros fecharem. Nada de registrar som num método chamado depois, nem de guardar o SoundType em outra
- * classe: a ordem de início dos mods, a Fabric não garante.
+ * {@link #tipo}, pelo gancho da R-A2), antes de os registros fecharem. Nada de registrar som num método chamado depois, nem de guardar o
+ * SoundType em outra classe: a ordem de início dos mods, a Fabric não garante.
  */
 public final class SonsDosMateriais {
 	private SonsDosMateriais() {
