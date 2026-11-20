@@ -13,6 +13,7 @@ import java.util.function.LongSupplier;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 
@@ -75,7 +76,8 @@ public class EstadoDaNoite extends SavedData {
 		@Nullable
 		public BlockPos ancora;
 		public int ficou;
-		public MemoriaDoJogador memoria = new MemoriaDoJogador();
+		/** As assinaturas que ele viu (a memória da V2: nunca uma vista de novo). */
+		public Assinaturas.Memoria memoria = new Assinaturas.Memoria();
 		/** A conta da noite aberta: o dia dela (Long.MIN_VALUE: nenhuma), a presença em tiques, o Pacífico, o salto, o pego, fechada. */
 		public long diaDaConta = Long.MIN_VALUE;
 		public int presenca;
@@ -135,7 +137,7 @@ public class EstadoDaNoite extends SavedData {
 				j.ultimaPesada = x.getInt("ultima_pesada");
 				j.ancora = x.contains("ancora", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(x.getCompound("ancora")) : null;
 				j.ficou = x.getInt("ficou");
-				j.memoria = MemoriaDoJogador.carregar(x.getLongArray("memoria"));
+				j.memoria = Assinaturas.Memoria.deLongs(x.getLongArray("memoria"));
 				j.diaDaConta = x.contains("dia_da_conta") ? x.getLong("dia_da_conta") : Long.MIN_VALUE;
 				j.presenca = x.getInt("presenca");
 				j.pacifico = x.getBoolean("pacifico");
@@ -213,7 +215,7 @@ public class EstadoDaNoite extends SavedData {
 				x.put("ancora", NbtUtils.writeBlockPos(j.ancora));
 			}
 			x.putInt("ficou", j.ficou);
-			x.putLongArray("memoria", j.memoria.paraSalvar());
+			x.putLongArray("memoria", j.memoria.paraLongs());
 			if (j.diaDaConta != Long.MIN_VALUE) {
 				x.putLong("dia_da_conta", j.diaDaConta);
 			}

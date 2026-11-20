@@ -2,25 +2,29 @@ package com.devilsden.criaturas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.Set;
 
+import java.util.function.Predicate;
+
+import com.devilsden.criaturas.genoma.Assinaturas;
+import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.noite.Escalada;
-import com.devilsden.criaturas.noite.MemoriaDoJogador;
 import com.devilsden.criaturas.noite.ParametrosDaNoite;
 import com.devilsden.criaturas.noite.SelecaoPeloContexto;
 import com.devilsden.criaturas.noite.SelecaoPeloContexto.Contexto;
-import com.devilsden.criaturas.noite.SelecaoPeloContexto.Escolha;
 import com.devilsden.criaturas.noite.Sorte;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * A ESCALADA, A MEMÓRIA E A SELEÇÃO PELO CONTEXTO (a V5, pacote 1, 20/11/2026; a lista da V5, V5-02, V5-03, V5-10, V5-20 a V5-23): as contas
- * puras do degrau, da contagem, da noite pesada (1.000 noites seguidas), do grupo, da atração e da escolha da semente.
+ * puras do degrau, da contagem, da noite pesada (1.000 noites seguidas), do grupo, da atração e da escolha da semente (a da V2, pelo filtro
+ * do contexto do diretor).
  */
 class EscaladaEMemoriaTest {
 	@Test
@@ -96,94 +100,41 @@ class EscaladaEMemoriaTest {
 
 	@Test
 	void aMemoriaNuncaRepeteAAssinatura() {
-		// a assinatura larga (a da V2 terá ≥ 10^6 classes): mil noites, nenhuma repetida
-		SelecaoPeloContexto.Filtros largos = filtros(c -> false, c -> false, c -> 0.9, c -> false, c -> false, c -> c);
-		MemoriaDoJogador m = new MemoriaDoJogador();
+		// a escolha da V2 pela seleção do diretor: mil noites, nenhuma assinatura repetida para o mesmo jogador
+		Assinaturas.Memoria m = new Assinaturas.Memoria();
 		Set<Long> vistas = new HashSet<>();
 		for (int noite = 0; noite < 1000; noite++) {
-			Escolha e = SelecaoPeloContexto.escolher(Genomas.mistura(noite), Contexto.livre(3), m, largos);
-			assertTrue(vistas.add(largos.assinatura(e.semente())), "repetiu na noite " + noite);
-			m.lembrar(largos.assinatura(e.semente()));
-		}
-		// a provisória da V0 (60 classes): nenhuma repetida antes de esgotar
-		MemoriaDoJogador p = new MemoriaDoJogador();
-		Set<Long> provisorias = new HashSet<>();
-		for (int noite = 0; noite < 40; noite++) {
-			Escolha e = SelecaoPeloContexto.escolher(Genomas.mistura(77L + noite), Contexto.livre(3), p, SelecaoPeloContexto.PROVISORIOS);
-			long a = Genomas.assinatura(e.semente());
-			if (e.afrouxou() < 3) {
-				assertTrue(provisorias.add(a), "a provisória repetiu antes de esgotar, na noite " + noite);
-			}
-			p.lembrar(a);
+			SelecaoPeloContexto.Escolha e = SelecaoPeloContexto.escolher(Genomas.mistura(noite), Contexto.livre(1 + noite % 12), m);
+			assertTrue(vistas.add(e.assinatura()), "repetiu na noite " + noite);
+			assertEquals(Assinaturas.de(Genomas.sortear(e.semente())), e.assinatura(), "a assinatura não é a da semente");
+			m.viu(e.assinatura());
 		}
 	}
 
 	@Test
-	void oContextoEscolheAQuePede() {
-		// metade escala, um quarto cava, um oitavo é gigante, um oitavo é silenciosa, a pegada vai de 0,8 a 1,6
-		SelecaoPeloContexto.Filtros f = filtros(c -> (c & 1) == 0, c -> (c & 3) == 1, c -> 0.8 + ((c >>> 8) & 7) * 0.1, c -> (c & 7) == 3,
-				c -> ((c >>> 4) & 7) == 5, c -> c);
-		MemoriaDoJogador m = new MemoriaDoJogador();
-		for (int k = 0; k < 500; k++) {
-			long base = Genomas.mistura(1000L + k);
-			Escolha alto = SelecaoPeloContexto.escolher(base, new Contexto(false, 99, true, false, 5), m, f);
-			assertTrue(alto.afrouxou() > 0 || f.escala(alto.semente()), "no alto, a que não escala");
-			Escolha buraco = SelecaoPeloContexto.escolher(base, new Contexto(true, 3, false, true, 5), m, f);
-			assertTrue(buraco.afrouxou() > 0 || f.cava(buraco.semente()), "no buraco, a que não cava");
-			Escolha dentro = SelecaoPeloContexto.escolher(base, new Contexto(true, 0.8, false, false, 5), m, f);
-			double teto = ParametrosDaNoite.PEGADA_POR_CORREDOR * 0.8 + 1.0E-9;
-			assertTrue(dentro.afrouxou() > 1 || (f.pegada(dentro.semente()) <= teto && !f.gigante(dentro.semente())), "no corredor, a larga: "
-					+ f.pegada(dentro.semente()) + ", afrouxou " + dentro.afrouxou());
-			Escolha n1 = SelecaoPeloContexto.escolher(base, Contexto.livre(1), m, f);
-			assertFalse(f.silenciosa(n1.semente()), "a silenciosa na N1");
-			Escolha n2 = SelecaoPeloContexto.escolher(base, Contexto.livre(2), m, f);
-			assertFalse(f.silenciosa(n2.semente()), "a silenciosa na N2");
+	void oContextoPedeAQueServe() {
+		assertNull(SelecaoPeloContexto.filtro(Contexto.livre(3)), "ao ar livre e no chão, nada a pedir");
+		Predicate<Genoma> alto = SelecaoPeloContexto.filtro(new Contexto(false, 99, true, false, 5));
+		Predicate<Genoma> buraco = SelecaoPeloContexto.filtro(new Contexto(true, 3, false, true, 5));
+		Predicate<Genoma> corredor = SelecaoPeloContexto.filtro(new Contexto(true, 0.8, false, false, 5));
+		double teto = ParametrosDaNoite.PEGADA_POR_CORREDOR * 0.8;
+		for (int k = 0; k < 2000; k++) {
+			Genoma g = Genomas.sortear(Genomas.mistura(7000L + k));
+			assertEquals(g.escalador(), alto.test(g), "no alto, o filtro não é a que escala");
+			if (buraco.test(g)) {
+				assertTrue(g.cavadora() && !g.gigante() && g.pegada() <= ParametrosDaNoite.PEGADA_POR_CORREDOR * 3, "no buraco, a que não cava");
+			}
+			if (corredor.test(g)) {
+				assertTrue(!g.gigante() && g.pegada() <= teto, "no corredor, a larga ou a gigante");
+			}
 		}
-	}
-
-	interface Teste {
-		boolean e(long c);
-	}
-
-	interface Numero {
-		double de(long c);
-	}
-
-	interface Assinatura {
-		long de(long c);
-	}
-
-	static SelecaoPeloContexto.Filtros filtros(Teste escala, Teste cava, Numero pegada, Teste gigante, Teste silenciosa, Assinatura assinatura) {
-		return new SelecaoPeloContexto.Filtros() {
-			@Override
-			public boolean escala(long semente) {
-				return escala.e(semente);
-			}
-
-			@Override
-			public boolean cava(long semente) {
-				return cava.e(semente);
-			}
-
-			@Override
-			public double pegada(long semente) {
-				return pegada.de(semente);
-			}
-
-			@Override
-			public boolean gigante(long semente) {
-				return gigante.e(semente);
-			}
-
-			@Override
-			public boolean silenciosa(long semente) {
-				return silenciosa.e(semente);
-			}
-
-			@Override
-			public long assinatura(long semente) {
-				return assinatura.de(semente);
-			}
-		};
+		Assinaturas.Memoria m = new Assinaturas.Memoria();
+		for (int k = 0; k < 300; k++) {
+			Contexto ctx = new Contexto(true, 1.0, k % 2 == 0, k % 3 == 0, 3 + k % 8);
+			SelecaoPeloContexto.Escolha e = SelecaoPeloContexto.escolher(Genomas.mistura(9000L + k), ctx, m);
+			Genoma g = Genomas.sortear(e.semente());
+			assertTrue(e.porque().contains("folga contexto") || SelecaoPeloContexto.filtro(ctx).test(g),
+					"a escolha não serve ao contexto sem dizer a folga: " + e.porque());
+		}
 	}
 }

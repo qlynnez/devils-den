@@ -199,16 +199,11 @@ public final class ParametrosDaNoite {
 	public static final double ATRACAO_PERTO = 64.0;
 	public static final int ATRACAO_TETO = 2;
 
-	// ---------------------------------------------------------------- a seleção pelo contexto e a memória
-	public static final int CANDIDATAS = 16;
-	/** No interior, a pegada (a largura dela) ≤ 1,5 × a largura do corredor. */
+	// ---------------------------------------------------------------- a seleção pelo contexto (a escolha e a memória são da V2)
+	/** No interior, a pegada ≤ 1,5 × a largura do corredor (e nenhuma gigante). */
 	public static final double PEGADA_POR_CORREDOR = 1.5;
-	/** A silenciosa nunca na N1 e na N2. */
-	public static final int SILENCIOSA_DESDE = 3;
 	/** O jogador no alto: os pés ≥ 4 blocos acima do chão em volta. */
 	public static final int NO_ALTO = 4;
-	/** As assinaturas vistas guardadas por jogador (8 bytes cada). */
-	public static final int MEMORIA_TETO = 4096;
 
 	// ---------------------------------------------------------------- o kit da 1ª noite e o que cai de noite
 	public static final int KIT_TOCHAS = 4;

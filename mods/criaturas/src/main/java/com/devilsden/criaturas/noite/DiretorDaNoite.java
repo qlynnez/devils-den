@@ -15,6 +15,7 @@ import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.noite.MenteDaNoite.Estado;
 import com.devilsden.criaturas.noite.MenteDaNoite.Olhar;
@@ -651,7 +652,7 @@ public final class DiretorDaNoite {
 		estado.ativar(u, vaga, c.getUUID());
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), "nascimento", c.distanceTo(j), String.format(
 				Locale.ROOT, "%s (%s): semente %d, assinatura %d, vez %d; %s; %s", nome(vaga), papel.name().toLowerCase(Locale.ROOT), reg.semente,
-				SelecaoPeloContexto.atuais().assinatura(reg.semente), reg.vezes, a.porque(), porque[0]));
+				Assinaturas.de(c.genoma()), reg.vezes, a.porque(), porque[0]));
 		return true;
 	}
 
@@ -722,20 +723,20 @@ public final class DiretorDaNoite {
 		ContextoDaNoite.por(c, x);
 	}
 
-	/** A semente escolhida entre as candidatas (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. */
+	/** A semente escolhida pela V2 (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. */
 	static SelecaoPeloContexto.Escolha escolher(ServerLevel level, EstadoDaNoite.Jogador ej, ServerPlayer j, Vaga vaga, long dia) {
 		long base = sementeNova(level, j.getUUID(), dia) ^ Genomas.mistura(SAL_VAGA + vaga.ordinal());
 		SelecaoPeloContexto.Contexto ctx = LugarDeNascer.contexto(level, j, ej.degrauDaNoite);
-		return SelecaoPeloContexto.escolher(base, ctx, ej.memoria, SelecaoPeloContexto.atuais());
+		return SelecaoPeloContexto.escolher(base, ctx, ej.memoria);
 	}
 
 	/** O jogador viu a criatura: a assinatura entra na memória dele (a próxima noite nunca a repete). */
 	static void lembrar(ServerLevel level, EstadoDaNoite estado, EstadoDaNoite.Jogador ej, MenteDaNoite mente, ServerPlayer j, CriaturaDoVirus c) {
-		long a = SelecaoPeloContexto.atuais().assinatura(c.getSemente());
-		if (ej.memoria.lembrar(a)) {
+		long a = Assinaturas.de(c.genoma());
+		if (ej.memoria.viu(a)) {
 			estado.setDirty();
 			RegistroDaNoite.evento(level, j, mente.plano.degrau, mente.intensidade(), "memoria", c.distanceTo(j), String.format(Locale.ROOT,
-					"viu a assinatura %d (a semente %d); a memória tem %d", a, c.getSemente(), ej.memoria.tamanho()));
+					"viu a assinatura %d (%s; a semente %d); a memória tem %d", a, Assinaturas.texto(a), c.getSemente(), ej.memoria.quantas()));
 		}
 	}
 
@@ -961,7 +962,7 @@ public final class DiretorDaNoite {
 			EstadoDaNoite.Jogador ej = estado.jogador(j.getUUID());
 			l.add(String.format(Locale.ROOT, "%s: degrau %d (a noite %d%s), sequência %d, recorde %d, noites contadas %d, a próxima pesada em %d, "
 					+ "ficou %d, a memória %d, a presença %.0f%%%s%s%s", j.getGameProfile().getName(), ej.degrau, ej.degrauDaNoite,
-					ej.pesadaHoje ? ", PESADA" : "", ej.sequencia, ej.recorde, ej.noitesContadas, ej.proximaPesada, ej.ficou, ej.memoria.tamanho(),
+					ej.pesadaHoje ? ", PESADA" : "", ej.sequencia, ej.recorde, ej.noitesContadas, ej.proximaPesada, ej.ficou, ej.memoria.quantas(),
 					100.0 * ej.presenca / TIQUES_DA_NOITE, ej.pacifico ? ", o Pacífico" : "", ej.salto ? ", o salto" : "", ej.pego ? ", PEGO" : ""));
 			MenteDaNoite mente = m.mentes.get(j.getUUID());
 			if (mente == null) {
