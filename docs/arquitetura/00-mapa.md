@@ -43,8 +43,6 @@ Comece aqui:
 - "que metrópole tem presídio, onde ele fica (fora da cidade, na franja dela, desde 16/10/2026), longe de quê, como é o acesso, a cerca de
   fora, a faixa de segurança, a esplanada com o bloqueio policial e o presídio murado?" → [[08-cidades-e-estradas]], "O presídio fora da
   cidade"; os veículos dele (o ônibus de presos, as viaturas, os carros dos visitantes) → [[09-os-carros]].
-- "como a criatura da noite vira modelo do jogo (o corpo do Trailer 3, as formas A, B e C, as poses) e em que formato a biblioteca de peças
-  é escrita?" → [[21-as-criaturas]].
 
 | documento | responde |
 |---|---|
@@ -68,7 +66,6 @@ Comece aqui:
 | [[18-a-energia]] | a energia (a frente 1E da atualização de variação, **entregue** e integrada em 17/10/2026; mods Ruínas e Carros): os postes com fio nas rodovias por regime (de metal perto das metrópoles, de madeira perto das vilas), as subestações das cidades, as linhas de alta tensão, a subestação de cada planta industrial e o carro no poste de madeira; as fotos no jogo ainda não rodadas; a base 7 dos fios (a fita zebrada, as pontas fora dos postes, os enfeites, o estai; 30/10/2026); desde 31/10/2026, o transformador de poste e a seccionadora (a 3O); desde 05/11/2026, o transformador estourado preto de fuligem (o `TransformadorEstouradoTest`); desde 13/11/2026, o preso no fio (a 4R: a pipa, o tênis e a sacola, pela `FichaDosFios.doPoste` e o `Rua4R.fioEnfeitado`) |
 | [[19-o-vidro]] | o vidro (a frente 2G da atualização de variação, **entregue** e integrada em 17/10/2026, no ramo da integração da onda 2; mod Ruínas): a vidraça que trinca, fura, parte ao meio ou estilhaça no ponto do golpe, as fachadas com o vidro quebrado nessas formas, a indústria, o metrô, o abrigo, as bases, o aterro sanitário e a energia pela posição; as fotos no jogo ainda não rodadas |
 | [[20-a-mineradora]] | a mineradora (a frente 1M da decoração parte 3, 18/10/2026; mod Ruínas): a pedreira de brita parada na franja de ~31% das metrópoles (a chance do aterro, o pedido do dono), a cava em bancadas com a rampa, o britador com os volantes, as correias inclinadas, as pilhas e o minério de ferro empobrecido do dono nas faces e na pilha; as fotos no jogo ainda não rodadas; desde 31/10/2026, a 3O na mina (a peneira, o pneu gigante, a drenagem); desde 31/10/2026, a 3C na mina (a escavadeira, a pá, o basculado e o sem pneu); desde 06/11/2026, a perfuratriz e o caminhão-pipa da 4C (o `NaMineradora4C`); desde 13/11/2026, a caçamba solta na oficina e a malha de furos (a 4R, o `DesenhosDaMineradora.cacambaNaOficina` e o `Malha4R`) |
-| [[21-as-criaturas]] | as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): nesta versão, o corpo do Trailer 3 convertido para o jogo (a V1, o pacote 1: os 44 ossos, os 47 caroços, as formas A, B e C e as 4 poses, conferidos contra o Blender) e o formato 1 da biblioteca de peças em `.bbmodel` (o contrato do pacote 2, da V2 e da V3) |
 
 ## Estado em 06/10/2026
 
