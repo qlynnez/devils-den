@@ -822,6 +822,23 @@ assim, ou a madeira das construções não pega fogo?
 | a rodada 1: a fogueira | acesa com 8 s de lenha: o `[abrigo] fogueira_apagou` 8 s depois; as fotos acesa e apagada |
 | a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java:33-45`); o roteiro foi consertado para a rodada 2 |
 
+### 4.11 As ressalvas do 6º e do 7º expresso (20/11/2026)
+
+Os 20 GameTests rodaram pela 1ª vez no 6º expresso: 15 verdes, 5 vermelhos (as portas N1 e N2, a fogueira que apaga, a saída de emergência
+e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902` e `9f9b29f8` do ramo `alpha-v4p2`):
+- **a porta fechada:** o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" no A* (`WalkNodeEvaluator.java:316-321`), e
+  a passagem da brecha usava o mesmo nó: a porta nunca entrava no plano (na N1, nenhuma batida; na N2, ela cavava). Agora a marca do jogo
+  feita na mesma chamada sai quando a célula vira passagem;
+- **o corpo da V2:** a escala vai de 0,70 a 1,40 (a largura de 0,63 a 1,26): a brecha e o "ao lado" passaram a valer para o corpo todo (a
+  criatura larga abre 2 × 2), e os testes de geometria de 1 bloco escolhem a semente pelo tamanho (`sementeDeTamanho`);
+- **a lava:** a luz dela fazia a bolha (a luz de 12 a 13 nas 2 primeiras voltas); o vizinho do fogo (`DANGER_FIRE`) não paga a luz;
+- **a saída de emergência:** o bote da caça anda sem caminho, e a conta zerava; agora conta o tempo em que ela QUER andar (o caminho ou o
+  passo do corpo) sem sair do lugar, e a pausa do aviso não zera;
+- **o kit da V5 no cliente:** no mundo do Devils Den o jogador de teste ganha 4 tochas na mão (a luz na mão perto da brecha): o teste o
+  esvazia;
+- **a fogueira que apaga:** a causa ainda não está provada; a mensagem da falha e o log (`[abrigo] sem brecha: ...`) dizem a fase, o lugar
+  e o motivo do plano.
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
