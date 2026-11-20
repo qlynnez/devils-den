@@ -1,0 +1,9 @@
+{
+	"entity.devilsden_criaturas.criatura": "Virus creature",
+	"death.attack.devilsden_criaturas.criatura": "%1$s was caught. It does not die: fire and light keep it away.",
+	"death.attack.devilsden_criaturas.criatura.player": "%1$s was caught. It does not die: fire and light keep it away.",
+	"death.attack.devilsden_criaturas.criatura.item": "%1$s was caught. It does not die: fire and light keep it away.",
+	"devilsden_criaturas.sono.sem_dormir": "You can't sleep. The night has to pass.",
+	"gamerule.criaturasDaNoite": "Night creatures",
+	"gamerule.criaturasDaNoite.description": "The virus creatures come out at night in the Devils Den world."
+}

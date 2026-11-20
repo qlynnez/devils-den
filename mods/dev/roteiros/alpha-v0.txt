@@ -1,0 +1,92 @@
+# A V0 da Alpha jogável (20/11/2026): o tronco da criatura no jogo rodando (o pedido da V0, 7; a lista da V0, V0-25 a V0-29).
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003. As provas são as linhas "[dd] criatura ..." e "[noite] ..." do
+# log e, depois, os entities/*.mca do save (o lab/entidades_no_save.py): nenhum id devilsden_criaturas:*.
+# As fotos da vitrine (a 40, 64 e 94 blocos) pedem a "Distância das entidades" em 50% no options.txt da pasta run (entityDistanceScaling:0.5).
+distancia 12
+mundo teste_alpha_v0 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando weather clear
+comando time set noon
+sincronizar 200
+# 1. longe do ponto de nascer do mundo (os chunks dele nunca descarregam): a 1.000 blocos, no chão
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 300
+# 2. ao meio-dia: nenhuma criatura, por 30 s
+comando dd criatura contar 256
+esperar 600
+comando dd criatura contar 256
+sincronizar 100
+# 3. à meia-noite: o diretor põe UMA (a 24 a 64 blocos, fora da vista, na luz de bloco 0), que sai da terra e caça
+comando time set midnight
+esperar 400
+comando dd criatura contar 256
+esperar 400
+comando dd criatura contar 256
+sincronizar 100
+# 4. a caçada e o salto a 2.000 blocos, AINDA DE NOITE: o chunk dela descarrega com ela dentro (nada vai para o disco); lá, o diretor recria a
+#    mesma criatura (a mesma semente da noite) perto do jogador
+distancia 2
+comando spreadplayers 3000 0 0 1 false @s
+esperar 900
+comando dd criatura contar 256
+comando save-all flush
+sincronizar 400
+# 5. o meio-dia lá (recolhe) e a volta: 0 vivas onde ela estava
+comando time set noon
+esperar 100
+comando dd criatura contar 256
+distancia 12
+comando spreadplayers 1000 0 0 1 false @s
+esperar 600
+comando dd criatura contar 256
+sincronizar 100
+# 6. a meia-noite de novo e o /time set day no meio da caçada: recolhe na hora
+comando time set midnight
+esperar 600
+comando dd criatura contar 256
+comando time set day
+esperar 40
+comando dd criatura contar 256
+sincronizar 100
+# 7. a regra: desligada, nada à meia-noite; ligada, volta
+comando time set midnight
+comando dd criatura desligar
+esperar 600
+comando dd criatura contar 256
+comando dd criatura ligar
+esperar 600
+comando dd criatura contar 256
+sincronizar 100
+# 8. o Pacífico: ela se enterra (40 tiques) e sai do mundo; o diretor para
+comando difficulty peaceful
+esperar 200
+comando dd criatura contar 256
+comando difficulty normal
+sincronizar 100
+# 9. a vitrine ao meio-dia, no alto (sem terreno no caminho), vista no modo espectador (sem a gravidade) a 40, 64 e 94 blocos e de perto
+comando time set noon
+comando dd criatura contar 256
+comando gamemode spectator
+comando tp @s ~ ~40 ~
+sincronizar 100
+comando dd criatura vitrine 6 20261120
+sincronizar 100
+comando tp @s ~10 ~ ~-34 0 2
+esperar 200
+foto v0_vitrine_40
+comando tp @s ~ ~ ~-24 0 1
+esperar 200
+foto v0_vitrine_64
+comando tp @s ~ ~ ~-30 0 1
+esperar 200
+foto v0_vitrine_94
+comando tp @s ~ ~ ~88 0 12
+esperar 100
+foto v0_vitrine_perto
+comando dd criatura contar 256
+# 10. o save inteiro no disco, para ler os entities/*.mca depois
+comando save-all flush
+sincronizar 600
+sair

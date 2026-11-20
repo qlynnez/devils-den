@@ -1,5 +1,10 @@
 package com.devilsden.criaturas;
 
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
+import com.devilsden.criaturas.noite.Sono;
+import com.devilsden.criaturas.som.SonsDaCriatura;
+
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 
@@ -8,8 +13,11 @@ import org.slf4j.LoggerFactory;
 
 /**
  * As criaturas do Devils Den (a Alpha jogável, 19/11/2026): a criatura do vírus noturno (docs/design/03-alpha-jogavel.md). O casco nasceu
- * na R-A1 vazio: só carrega. A V0 põe o tronco (a entidade, o "não morre", a noite, o sono, o diretor mínimo); as frentes V1 a V6 vêm
- * depois, cada uma nos seus arquivos (o plano da Alpha, 4.1). Depende do núcleo e da Terra.
+ * na R-A1; a V0 pôs o tronco: a entidade ({@code entidade/CriaturaDoVirus}), o "não morre", a noite por faixa ({@code noite/JanelaDaNoite}),
+ * o diretor mínimo ({@code noite/DiretorDaNoite} e o {@code EstadoDaNoite}), o sono ({@code noite/Sono}), o tipo de dano, os contratos do
+ * genoma ({@code genoma/*}) e dos ossos ({@code corpo/Ossos}) e os encaixes da V4 e da V6. As frentes V1 a V6 vêm depois, cada uma nos seus
+ * arquivos (o plano da Alpha, 4.1). Como funciona: {@code docs/design/estudos/alpha-jogavel/docs-novos/21-as-criaturas.md} (até a Q8).
+ * Depende do núcleo e da Terra.
  */
 public class DevilsDenCriaturas implements ModInitializer {
 	public static final String MOD_ID = "devilsden_criaturas";
@@ -17,6 +25,10 @@ public class DevilsDenCriaturas implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		CriaturaDoVirus.registrar();
+		SonsDaCriatura.registrar();
+		Sono.iniciar();
+		DiretorDaNoite.iniciar();
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 
