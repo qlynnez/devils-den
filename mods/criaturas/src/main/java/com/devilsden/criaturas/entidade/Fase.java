@@ -19,14 +19,28 @@ public enum Fase {
 	LEVANTANDO,
 	/** saindo da terra: invulnerável, sem IA */
 	EMERGINDO,
-	/** se enterrando: sem IA; no fim, sai do mundo */
-	ENTERRANDO;
+	/** se enterrando: sem IA; no fim, sai do mundo (ou some, se a volta foi pedida: a {@link #SUMIDA}) */
+	ENTERRANDO,
+	/** (a V4) foge do fogo, gritando, antes de se enterrar: a IA anda (a meta da fuga), nenhuma ordem a interrompe */
+	FUGINDO,
+	/** (a V4) enterrada, esperando a volta: invisível, invulnerável, sem IA; no fim, sai da terra perto do alvo (o EMERGINDO) */
+	SUMIDA;
 
 	private static final Fase[] TODAS = values();
 
 	/** Nas fases paradas a IA não roda (o {@code isImmobile}). */
 	public boolean parada() {
-		return this == ATORDOADA || this == LEVANTANDO || this == EMERGINDO || this == ENTERRANDO;
+		return this == ATORDOADA || this == LEVANTANDO || this == EMERGINDO || this == ENTERRANDO || this == SUMIDA;
+	}
+
+	/** (a V4) As fases em que as ordens de andar ficam para depois: as paradas e a fuga do fogo. */
+	public boolean ocupada() {
+		return this.parada() || this == FUGINDO;
+	}
+
+	/** (a V4) As fases em que ela caça, procura ou ronda: as metas da caça rodam. */
+	public boolean andando() {
+		return this == ESPREITA || this == CACA || this == PROCURA;
 	}
 
 	/** A fase do ordinal sincronizado (o desconhecido vira ESPREITA). */

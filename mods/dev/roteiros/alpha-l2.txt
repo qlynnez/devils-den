@@ -1,0 +1,69 @@
+# A L2 da Alpha jogável, o pacote 1 (20/11/2026): os veículos guardam. A vitrine de um de cada tipo do pacote 1 (cheia: todo compartimento
+# com a tabela), aberta por trás e pela frente como o clique; a traseira do ônibus e a do caminhão-baú abertas pelo jogador de verdade e a
+# tela conferida 10 s depois; as fotos do sinal (a tampa aberta) de perto; o quebrar que derrama; a chance medida nos veículos de uma
+# metrópole. Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. As saídas em run/saida/l2_*.
+mundo teste_alpha_l2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 8
+# 1. a vitrine no alto (y 200, o chão de pedra em 199), de 8 em 8 blocos em x a partir de (0, 200, 0)
+comando tp @s 104 212 -14 0 30
+sincronizar 2000
+esperar 100
+comando dd loot veiculos vitrine 0 200 0 cheia
+sincronizar 6000
+esperar 100
+# 2. cada veículo por trás e pela frente (o mesmo caminho do clique): o compartimento, a tela, os itens e o sinal
+comando dd loot veiculos provar 0 200 0 l2_vitrine
+sincronizar 2000
+esperar 40
+# 3. a traseira do ônibus (o 10º, x 80) com o jogador de verdade: a tela 10 s depois
+comando dd loot veiculos abrir 80 200 0 tras l2_onibus
+sincronizar 200
+esperar 200
+comando dd loot veiculos tela l2_onibus_10s
+sincronizar 100
+foto l2_tela_onibus
+comando dd loot veiculos fechar
+sincronizar 100
+# e a do caminhão-baú (o 11º, x 88)
+comando dd loot veiculos abrir 88 200 0 tras l2_bau
+sincronizar 200
+esperar 200
+comando dd loot veiculos tela l2_bau_10s
+sincronizar 100
+comando dd loot veiculos fechar
+sincronizar 100
+# 4. o sinal de perto (a 3 blocos da traseira): o hatch, a van, a ambulância, o caminhão-baú e a moto (o banco aberto)
+comando dd loot veiculos ver 0 200 0 tras 3
+sincronizar 100
+esperar 60
+foto l2_sinal_hatch
+comando dd loot veiculos ver 24 200 0 tras 3
+sincronizar 100
+esperar 60
+foto l2_sinal_van
+comando dd loot veiculos ver 64 200 0 tras 4
+sincronizar 100
+esperar 60
+foto l2_sinal_ambulancia
+comando dd loot veiculos ver 88 200 0 tras 4
+sincronizar 100
+esperar 60
+foto l2_sinal_bau
+comando dd loot veiculos ver 128 200 0 frente 2
+sincronizar 100
+esperar 60
+foto l2_sinal_moto
+# 5. quebrar o sedã (o 1º, x 8) derrama o que ele tem
+comando dd loot veiculos quebrar 8 200 0 l2_quebrar
+sincronizar 200
+# 6. a chance medida: os veículos de uma metrópole (o centro; 10 chunks em volta)
+distancia 12
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 600
+comando dd loot veiculos medir 10 l2_metropole
+sincronizar 400
+sair

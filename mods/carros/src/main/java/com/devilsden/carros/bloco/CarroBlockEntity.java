@@ -1,16 +1,24 @@
 package com.devilsden.carros.bloco;
 
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.carros.Amassado;
 import com.devilsden.carros.BlocosCarros;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Mecanismo;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
+import com.devilsden.carros.loot.LootDoVeiculo;
+import com.devilsden.carros.loot.PlanoDoLoot;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -21,8 +29,14 @@ import net.minecraft.world.level.block.state.BlockState;
  * (CarroRenderer). A ficha antiga, sem os campos novos, fica com o carro inteiro e de uma cor só. Os trens e as máquinas
  * (M4A1b) guardam também as peças que se mexem (Mecanismo: os truques, a porta que corre, o garfo, a lança), na tag
  * "mecanismo"; sem ela, o repouso.
+ * <p>
+ * O LOOT (a L2 da Alpha jogável, 20/11/2026; a lista em docs/design/estudos/alpha-jogavel/lista-l2.md): os compartimentos com a tabela e a
+ * semente, ou os itens depois de abertos (LootDoVeiculo), na etiqueta "loot", que vai ao DISCO e nunca ao cliente: o getUpdateTag (o pacote
+ * do chunk e a atualização) escreve só a ficha do desenho. O plano nasce onde a ficha nasce (o Estacionar: planejarLoot) ou, no veículo de
+ * antes da L2, na primeira abertura; abrir o compartimento da tampa passa a ficha à porta aberta 2 (sinalDaTampa); quebrar derrama (o
+ * BlocoCarro). O /setblock e o /fill esvaziam sem derramar (Clearable, como o baú do jogo).
  */
-public class CarroBlockEntity extends BlockEntity {
+public class CarroBlockEntity extends BlockEntity implements Clearable {
 	private TipoDeCarro tipo = TipoDeCarro.HATCH;
 	private float dx = 0.5F;
 	private float dy;
@@ -48,6 +62,9 @@ public class CarroBlockEntity extends BlockEntity {
 	 */
 	private float[] grupo;
 	private int ordem = -1;
+	/** O loot dos compartimentos (a L2), ou null: a ficha de antes da L2, a do cliente, o tipo sem compartimento. */
+	@Nullable
+	private LootDoVeiculo loot;
 
 	public CarroBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosCarros.TIPO_CARRO, pos, estado);
@@ -92,9 +109,18 @@ public class CarroBlockEntity extends BlockEntity {
 		this.setChanged();
 	}
 
+	/** A ficha do disco: a do desenho e o loot (a etiqueta "loot", que o cliente nunca recebe). */
 	@Override
 	protected void saveAdditional(CompoundTag tag) {
 		super.saveAdditional(tag);
+		this.salvarFicha(tag);
+		if (this.loot != null) {
+			this.loot.salvar(tag);
+		}
+	}
+
+	/** A ficha do desenho (o que o cliente recebe): tudo menos o loot. */
+	private void salvarFicha(CompoundTag tag) {
 		tag.putString("tipo", this.tipo.nome());
 		tag.putFloat("dx", this.dx);
 		tag.putFloat("dy", this.dy);
@@ -195,6 +221,7 @@ public class CarroBlockEntity extends BlockEntity {
 			this.grupo = null;
 			this.ordem = -1;
 		}
+		this.loot = LootDoVeiculo.ler(tag);
 	}
 
 	@Override
@@ -202,9 +229,78 @@ public class CarroBlockEntity extends BlockEntity {
 		return ClientboundBlockEntityDataPacket.create(this);
 	}
 
+	/**
+	 * O que vai ao cliente (o pacote do chunk: ClientboundLevelChunkPacketData.BlockEntityInfo.create; a atualização:
+	 * ClientboundBlockEntityDataPacket.create): só a ficha do desenho. ⚑ A L2 (20/11/2026): antes era o saveWithoutMetadata, a ficha
+	 * inteira; com o loot, os itens e as tabelas iriam junto.
+	 */
 	@Override
 	public CompoundTag getUpdateTag() {
-		return this.saveWithoutMetadata();
+		CompoundTag tag = new CompoundTag();
+		this.salvarFicha(tag);
+		return tag;
+	}
+
+	// ------------------------------------------------------------------------------------ o loot (a L2)
+
+	/** Planeja o loot dos compartimentos (a geração: as 4 linhas do Estacionar), pela semente do mundo e a posição desta ficha. */
+	public void planejarLoot(long sementeDoMundo) {
+		this.planejarLoot(sementeDoMundo, false);
+	}
+
+	/** O mesmo; 'cheio': todo compartimento com a tabela (a vitrine e os testes do dev). */
+	public void planejarLoot(long sementeDoMundo, boolean cheio) {
+		java.util.List<PlanoDoLoot.Plano> planos = PlanoDoLoot.planejar(this.carro(), sementeDoMundo, this.worldPosition.asLong(), cheio);
+		this.loot = planos.isEmpty() ? null : LootDoVeiculo.doPlano(planos);
+		this.setChanged();
+	}
+
+	/** O loot da ficha, ou null (sem plano). */
+	@Nullable
+	public LootDoVeiculo loot() {
+		return this.loot;
+	}
+
+	/** O loot, planejado agora se ainda não há (o veículo de antes da L2: a mesma conta da geração, a mesma resposta). */
+	public LootDoVeiculo lootPlanejado(long sementeDoMundo) {
+		if (this.loot == null) {
+			this.planejarLoot(sementeDoMundo);
+		}
+		if (this.loot == null) {
+			this.loot = new LootDoVeiculo();
+		}
+		return this.loot;
+	}
+
+	/**
+	 * O SINAL do "já vasculhado": a ficha passa à porta aberta 2 (o desenho mostra a tampa aberta; a colisão não muda: a Pegada não lê a
+	 * porta), se o tipo tem a tampa, nenhuma porta estava aberta (a cena da geração fica) e a traseira não está amassada pesada (a regra do
+	 * Amassado.coerente: a traseira pesada fecha a tampa). O cliente recebe a ficha nova (o sendBlockUpdated).
+	 */
+	public void sinalDaTampa() {
+		if (this.portaAberta != -1 || (this.tipo.portas & TipoDeCarro.TAMPA) == 0 || Amassado.pesado(this.amassado, Amassado.Zona.TRASEIRA)) {
+			return;
+		}
+		this.portaAberta = 2;
+		this.setChanged();
+		if (this.level != null) {
+			BlockState estado = this.getBlockState();
+			this.level.sendBlockUpdated(this.worldPosition, estado, estado, Block.UPDATE_CLIENTS);
+		}
+	}
+
+	/** Derrama o que o veículo tem (o quebrar: o BlocoCarro.onRemove), o fechado sorteando antes; o veículo sem plano planeja antes. */
+	public void derramar(ServerLevel level) {
+		this.lootPlanejado(level.getSeed()).derramar(level, this.worldPosition);
+	}
+
+	/** Esvazia sem derramar (o /setblock, o /fill: Clearable.tryClear). */
+	@Override
+	public void clearContent() {
+		if (this.loot != null) {
+			this.loot.limpar();
+			this.setChanged();
+		}
 	}
 
 	/**

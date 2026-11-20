@@ -1,5 +1,6 @@
 package com.devilsden.criaturas.entidade;
 
+import java.util.Locale;
 import java.util.UUID;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
@@ -7,29 +8,37 @@ import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
+import com.devilsden.criaturas.goals.caca.Caca;
+import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.MetasDaCaca;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
+import com.devilsden.criaturas.percepcao.OuvidoDaCriatura;
+import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
 import com.devilsden.criaturas.som.SonsDaCriatura;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.Pose;
@@ -40,9 +49,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -96,6 +108,14 @@ public class CriaturaDoVirus extends Monster {
 
 	/** O modificador da velocidade pelo genoma (um só: o novo troca o velho). */
 	private static final UUID MODIFICADOR_DA_VELOCIDADE = UUID.fromString("5f0c7a3e-1d2b-4c6a-9e8f-a1fa00000001");
+	/** (a V4) O modificador do golpe pela semente: de 3 a 6 sobre o dano 4 de partida (o {@code NumerosDaCaca}). */
+	private static final UUID MODIFICADOR_DO_GOLPE = UUID.fromString("5f0c7a3e-1d2b-4c6a-9e8f-a1fa00000401");
+	/** (a V4, a Q25) O golpe dela gasta a armadura × 3 (trocável numa linha). */
+	public static final int GASTO_DA_ARMADURA = 3;
+	/** (a V4) A volta da terra: a 12 a 24 blocos do alvo, fora da vista dele, até 12 tentativas. */
+	public static final int VOLTA_PERTO = 12;
+	public static final int VOLTA_LONGE = 24;
+	static final int VOLTA_TENTATIVAS = 12;
 
 	/** O tipo {@code devilsden_criaturas:criatura}: MONSTER, sem disco, o rastreio de 6 chunks. */
 	public static final EntityType<CriaturaDoVirus> TIPO = construirTipo();
@@ -108,6 +128,15 @@ public class CriaturaDoVirus extends Monster {
 	private UUID dono;
 	private byte ultimoEvento;
 	private int tiqueDoUltimoEvento = -1;
+	/** (a V4) A caça (a percepção, a memória, os degraus, a imunidade): criada na 1ª vez que se pede. */
+	@Nullable
+	private Caca caca;
+	/** (a V4) A noite N e a noite pesada (as ordens do diretor, a V5; o abrigo lê). */
+	private int noite;
+	private boolean pesada;
+	/** (a V4) Onde ela sai da terra na volta pedida pelo abrigo (null: perto do alvo, fora da vista). */
+	@Nullable
+	private BlockPos destinoDaVolta;
 
 	public CriaturaDoVirus(EntityType<? extends CriaturaDoVirus> tipo, Level level) {
 		super(tipo, level);
@@ -136,6 +165,8 @@ public class CriaturaDoVirus extends Monster {
 	/** Registra o tipo (o {@code onInitialize} do mod). O {@code SpawnPlacements} não entra: só o diretor e os comandos a põem. */
 	public static void registrar() {
 		Registry.register(BuiltInRegistries.ENTITY_TYPE, DevilsDenCriaturas.id("criatura"), TIPO);
+		// (a V4) o ouvido: a lista das criaturas carregadas, para a escuta do mundo (o OuvidoDoMundoMixin)
+		OuvidoDaCriatura.iniciar();
 	}
 
 	public static AttributeSupplier.Builder criarAtributos() {
@@ -205,6 +236,13 @@ public class CriaturaDoVirus extends Monster {
 				velocidade.removeModifier(MODIFICADOR_DA_VELOCIDADE);
 				velocidade.addTransientModifier(new AttributeModifier(MODIFICADOR_DA_VELOCIDADE, "devilsden: a velocidade do genoma",
 						this.genoma.velocidade() - 1.0, AttributeModifier.Operation.MULTIPLY_BASE));
+			}
+			AttributeInstance golpe = this.getAttribute(Attributes.ATTACK_DAMAGE);
+			if (golpe != null) {
+				// (a V4) o golpe de 3 a 6 pela semente, sobre o dano de partida (a base fica a da V0)
+				golpe.removeModifier(MODIFICADOR_DO_GOLPE);
+				golpe.addTransientModifier(new AttributeModifier(MODIFICADOR_DO_GOLPE, "devilsden: o golpe da semente",
+						this.caca().numeros().golpe() - DANO, AttributeModifier.Operation.ADDITION));
 			}
 		}
 	}
@@ -281,7 +319,7 @@ public class CriaturaDoVirus extends Monster {
 		Fase f = this.maquina.fase();
 		this.entityData.set(FASE, f.ordinal());
 		this.setMarcas(Marcas.com(this.marcas(), Marcas.ATORDOADA, f == Fase.ATORDOADA));
-		Pose pose = f == Fase.EMERGINDO ? Pose.EMERGING : f == Fase.ENTERRANDO ? Pose.DIGGING : Pose.STANDING;
+		Pose pose = f == Fase.EMERGINDO ? Pose.EMERGING : f == Fase.ENTERRANDO || f == Fase.SUMIDA ? Pose.DIGGING : Pose.STANDING;
 		if (this.getPose() != pose) {
 			this.setPose(pose);
 		}
@@ -314,14 +352,62 @@ public class CriaturaDoVirus extends Monster {
 	}
 
 	/**
-	 * Pede o atordoado (a barra zerou). A V4 põe os degraus pela causa (o dano grande, o fogo, o sol) e a imunidade; na V0, o do dano
-	 * acumulado: de 4 a 8 s.
+	 * Pede o atordoado pela causa (a V4, os degraus; a {@code lista-v4p1.md}, A-01 a A-03): o FOGO e o calor (qualquer dano de fogo, sem
+	 * esperar a barra: grita, foge de 1,5 a 3 s, se enterra e some de 45 a 120 s × 0,75 a cada vez na mesma noite, mínimo 20 s); o DANO
+	 * GRANDE (explosão, ou ≥ 40 em ≤ 100 tiques: cai, se enterra e sai da terra perto do alvo, 15 a 30 s ao todo); o ACUMULADO (a barra zerou
+	 * aos poucos: de 4 a 8 s caída e o levantar). Devolve se atordoou.
 	 */
 	public boolean pedirAtordoado(DamageSource causa) {
-		int duracao = MaquinaDaCriatura.ATORDOADO_MIN + this.random.nextInt(MaquinaDaCriatura.ATORDOADO_MAX - MaquinaDaCriatura.ATORDOADO_MIN + 1);
-		if (!this.maquina.pedirAtordoado(duracao)) {
+		RandomSource r = this.random;
+		Caca c = this.caca();
+		MaquinaDaCriatura.Degrau degrau = c.degrauDe(causa);
+		// as queimas ANTES desta (o −25% conta as de antes; a marca do atordoar soma esta)
+		int fogosAntes = c.fogosNaNoite();
+		boolean foi;
+		switch (degrau) {
+			case FOGO -> {
+				int base = Caca.FOGO_MIN + r.nextInt(Caca.FOGO_MAX - Caca.FOGO_MIN + 1);
+				foi = this.maquina.pedirFuga(Caca.FUGA_MIN + r.nextInt(Caca.FUGA_MAX - Caca.FUGA_MIN + 1),
+						Caca.tiquesDoFogo(base, fogosAntes));
+				if (foi) {
+					this.emitir(EventosDaCriatura.GRITO);
+				}
+			}
+			case GRANDE -> {
+				int queda = Caca.GRANDE_QUEDA_MIN + r.nextInt(Caca.GRANDE_QUEDA_MAX - Caca.GRANDE_QUEDA_MIN + 1);
+				int total = Caca.GRANDE_TOTAL_MIN + r.nextInt(Caca.GRANDE_TOTAL_MAX - Caca.GRANDE_TOTAL_MIN + 1);
+				foi = this.maquina.pedirAtordoadoGrande(queda, Caca.tiquesSumidaDoGrande(total, queda));
+			}
+			default -> {
+				int duracao = MaquinaDaCriatura.ATORDOADO_MIN
+						+ r.nextInt(MaquinaDaCriatura.ATORDOADO_MAX - MaquinaDaCriatura.ATORDOADO_MIN + 1);
+				foi = this.maquina.pedirAtordoado(duracao);
+			}
+		}
+		if (!foi) {
 			return false;
 		}
+		// a marca do atordoar (a V2): a crosta no fogo, o toco novo no grande
+		c.marcarOAtordoar(Caca.causaDe(degrau));
+		c.aoAtordoar();
+		this.getNavigation().stop();
+		this.sincronizarFase();
+		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] atordoada (%s) por %s: semente %d, fase %s, %d tiques, volta %d",
+				degrau, causa.getMsgId(), this.getSemente(), this.fase(), this.tiquesDaFase(), Marcas.voltas(this.volta())));
+		return true;
+	}
+
+	/**
+	 * (a V4, o abrigo) Se enterra e volta, sem atordoado: some por {@code tiquesSumida} e sai da terra em {@code destino} (null: perto do
+	 * alvo, a 12 a 24 blocos, fora da vista dele). A saída de emergência, o túnel de 1 de altura, as flechas do alto. Só andando; devolve
+	 * se começou.
+	 */
+	public boolean enterrarEVoltar(int tiquesSumida, @Nullable BlockPos destino) {
+		if (this.level().isClientSide || !this.maquina.enterrarEVoltar(tiquesSumida)) {
+			return false;
+		}
+		this.destinoDaVolta = destino != null ? destino.immutable() : null;
+		this.caca().aoAtordoar();
 		this.getNavigation().stop();
 		this.sincronizarFase();
 		return true;
@@ -332,13 +418,89 @@ public class CriaturaDoVirus extends Monster {
 		return Visao.viu(jogador, this);
 	}
 
+	// ---------------------------------------------------------------- a caça (a V4, pacote 1)
+
+	/** A caça desta criatura (a percepção, a memória, os degraus, a imunidade). Faz sentido no servidor; criada na 1ª vez. */
+	public Caca caca() {
+		if (this.caca == null) {
+			this.caca = new Caca(this);
+		}
+		return this.caca;
+	}
+
+	/** O jeito de caçar (o temperamento; provisório pela semente até a V2). */
+	public JeitoDaCaca jeito() {
+		return this.caca().numeros().jeito();
+	}
+
+	/** A silenciosa: sem som até menos de 8 blocos (a V6 lê). */
+	public boolean silenciosa() {
+		return this.jeito() == JeitoDaCaca.SILENCIOSA;
+	}
+
+	/** Ela ouviu um barulho (o {@code OuvidoDaCriatura}): a pista. */
+	public void ouviu(Vec3 pos, RaiosDaEscuta.Tipo tipo, @Nullable Player quem, double raio, double distancia) {
+		if (!this.level().isClientSide && !this.isRemoved() && !this.isNoAi()) {
+			this.caca().ouviu(pos, tipo, quem, raio, distancia);
+		}
+	}
+
+	/** (a V5) A pista da região: o ponto que o diretor escolheu a 12 a 24 blocos do jogador. Com a ordem PROCURAR, ela vai procurar lá. */
+	public void darPista(BlockPos regiao) {
+		if (!this.level().isClientSide) {
+			this.caca().darPista(regiao);
+		}
+	}
+
+	/** (a V5 escreve, o abrigo lê) A noite N: 1 na 1ª noite do jogador. */
+	public int noite() {
+		return this.noite;
+	}
+
+	public void setNoite(int noite) {
+		this.noite = noite;
+	}
+
+	/** (a V5 escreve, o abrigo lê) A noite pesada (o roer 30% mais rápido). */
+	public boolean pesada() {
+		return this.pesada;
+	}
+
+	public void setPesada(boolean pesada) {
+		this.pesada = pesada;
+	}
+
+	/** (os testes) Encurta a fase com tempo de agora (o GameTest não espera os 45 a 120 s do fogo). */
+	public void encurtarFase(int tiques) {
+		this.maquina.encurtar(tiques);
+	}
+
+	/** O degrau do atordoado em curso (NENHUM fora dele). */
+	public MaquinaDaCriatura.Degrau degrau() {
+		return this.maquina.degrau();
+	}
+
 	// ---------------------------------------------------------------- o tique
 
 	@Override
 	public void tick() {
 		super.tick();
 		if (!this.level().isClientSide && !this.isRemoved()) {
-			this.tiqueDaMaquina();
+			if (!this.isNoAi()) {
+				this.caca().tique();
+				this.tiqueDaEscalada();
+			}
+			if (!this.isRemoved()) {
+				this.tiqueDaMaquina();
+			}
+		}
+	}
+
+	/** (a V4) A escalada: quando o gene escala e ela bate na parede, andando (a marca ESCALANDO; a física é a da aranha, ~2,35 blocos/s). */
+	private void tiqueDaEscalada() {
+		boolean escala = this.genoma().escalador() && this.horizontalCollision && this.fase().andando();
+		if (Marcas.tem(this.marcas(), Marcas.ESCALANDO) != escala) {
+			this.setMarcas(Marcas.com(this.marcas(), Marcas.ESCALANDO, escala));
 		}
 	}
 
@@ -355,11 +517,34 @@ public class CriaturaDoVirus extends Monster {
 		switch (this.maquina.tique(alvo != null && alvo.isAlive())) {
 			case LEVANTOU -> {
 				this.setHealth(this.getMaxHealth());
-				this.setVolta(Marcas.maisUmaVolta(this.entityData.get(VOLTA)));
+				// a volta mudada (a V0 contava as voltas; a V4 escreve a história, a V2 desenha)
+				this.caca().registrarVolta(this.maquina.degrau());
 				this.level().broadcastEntityEvent(this, EventosDaCriatura.LEVANTAR);
 				this.sincronizarFase();
 			}
-			case MUDOU, VOLTOU -> this.sincronizarFase();
+			case VOLTOU -> {
+				MaquinaDaCriatura.Degrau degrau = this.maquina.degrau();
+				this.caca().aoVoltar(degrau);
+				this.maquina.fecharAVolta();
+				this.sincronizarFase();
+				LivingEntity agora = this.getTarget();
+				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] voltou (%s): semente %d, fase %s, alvo %s a %.1f blocos, volta %s",
+						degrau, this.getSemente(), this.fase(), agora != null ? agora.getName().getString() : "nenhum",
+						agora != null ? agora.distanceTo(this) : -1.0F, this.volta()));
+			}
+			case MUDOU -> this.sincronizarFase();
+			case ENTERROU -> {
+				// sumiu debaixo da terra: invisível, sem fogo, parada
+				this.setInvisible(true);
+				this.clearFire();
+				this.getNavigation().stop();
+				this.setDeltaMovement(Vec3.ZERO);
+				this.sincronizarFase();
+			}
+			case REAPARECEU -> {
+				this.reaparecer();
+				this.sincronizarFase();
+			}
 			case SUMIR -> this.discard();
 			default -> {
 			}
@@ -387,14 +572,32 @@ public class CriaturaDoVirus extends Monster {
 			}
 			return true;
 		}
+		if (!this.level().isClientSide) {
+			if (this.fase() == Fase.SUMIDA) {
+				return false;
+			}
+			Caca.Classe classe = Caca.classe(fonte);
+			if (this.caca().imune(classe) && !this.isInvulnerableTo(fonte)) {
+				// (a V4) a imunidade pela mesma causa: o golpe "sem efeito" (sem dano, sem o tranco vermelho, sem recuo; o baque surdo da V6)
+				this.caca().semEfeito();
+				if (classe == Caca.Classe.FOGO) {
+					this.clearFire();
+				}
+				return false;
+			}
+		}
 		return super.hurt(fonte, quanto);
 	}
 
 	@Override
 	protected void actuallyHurt(DamageSource fonte, float quanto) {
 		super.actuallyHurt(fonte, quanto);
-		if (!this.level().isClientSide && this.getHealth() <= PISO_DA_VIDA) {
-			this.pedirAtordoado(fonte);
+		if (!this.level().isClientSide) {
+			this.caca().registrarDano(quanto);
+			// (a V4) o fogo atordoa sem esperar a barra (a fraqueza); o resto, quando a barra chega ao piso
+			if (fonte.is(DamageTypeTags.IS_FIRE) || this.getHealth() <= PISO_DA_VIDA) {
+				this.pedirAtordoado(fonte);
+			}
 		}
 	}
 
@@ -403,8 +606,8 @@ public class CriaturaDoVirus extends Monster {
 		if (fonte.is(DamageTypes.GENERIC_KILL) || fonte.is(DamageTypes.FELL_OUT_OF_WORLD)) {
 			return super.isInvulnerableTo(fonte);
 		}
-		if (this.fase() == Fase.EMERGINDO) {
-			// saindo da terra, nada a fere (o molde do Warden, Warden.java:126-156)
+		if (this.fase() == Fase.EMERGINDO || this.fase() == Fase.SUMIDA) {
+			// saindo da terra (o molde do Warden, Warden.java:126-156) e debaixo dela (a V4), nada a fere
 			return true;
 		}
 		if (fonte.is(DamageTypeTags.IS_FALL) || fonte.is(DamageTypes.IN_WALL) || fonte.is(DamageTypes.CACTUS)
@@ -425,7 +628,15 @@ public class CriaturaDoVirus extends Monster {
 	public boolean doHurtTarget(Entity alvo) {
 		float dano = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		float recuo = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
-		boolean feriu = alvo.hurt(this.damageSources().source(DanoDaCriatura.CHAVE, this), dano);
+		DamageSource fonte = this.damageSources().source(DanoDaCriatura.CHAVE, this);
+		Player jogador = alvo instanceof Player p ? p : null;
+		boolean noEscudo = jogador != null && jogador.isDamageSourceBlocked(fonte);
+		int[] antes = jogador != null && !noEscudo ? desgasteDaArmadura(jogador) : null;
+		boolean feriu = alvo.hurt(fonte, dano);
+		if (feriu && antes != null) {
+			// (a V4, a Q25) a armadura gasta × 3: o que o golpe do jogo gastou, mais 2 vezes isso
+			gastarMais(jogador, antes, GASTO_DA_ARMADURA - 1);
+		}
 		if (feriu) {
 			if (recuo > 0.0F && alvo instanceof LivingEntity vivo) {
 				vivo.knockback(recuo * 0.5F, Mth.sin(this.getYRot() * Mth.DEG_TO_RAD), -Mth.cos(this.getYRot() * Mth.DEG_TO_RAD));
@@ -440,6 +651,137 @@ public class CriaturaDoVirus extends Monster {
 	@Override
 	public int getExperienceReward() {
 		return 0;
+	}
+
+	/** O desgaste de cada peça de armadura do jogador (os 4 encaixes, dos pés à cabeça; −1 no que não gasta). */
+	static int[] desgasteDaArmadura(Player jogador) {
+		int[] d = new int[4];
+		for (int i = 0; i < 4; i++) {
+			ItemStack peca = jogador.getInventory().armor.get(i);
+			d[i] = peca.isDamageableItem() ? peca.getDamageValue() : -1;
+		}
+		return d;
+	}
+
+	/** Gasta cada peça mais {@code vezes} × o que o golpe acabou de gastar (o encantamento da durabilidade vale, como no jogo). */
+	static void gastarMais(Player jogador, int[] antes, int vezes) {
+		for (int i = 0; i < 4; i++) {
+			ItemStack peca = jogador.getInventory().armor.get(i);
+			if (antes[i] < 0 || peca.isEmpty() || !peca.isDamageableItem()) {
+				continue;
+			}
+			int gasto = peca.getDamageValue() - antes[i];
+			if (gasto > 0 && vezes > 0) {
+				EquipmentSlot encaixe = EquipmentSlot.byTypeAndIndex(EquipmentSlot.Type.ARMOR, i);
+				peca.hurtAndBreak(gasto * vezes, jogador, j -> j.broadcastBreakEvent(encaixe));
+			}
+		}
+	}
+
+	/** (a V4) O golpe do BOTE desarma o escudo (o {@code Player.blockUsingShield} chama o {@code disableShield(true)}: 5 s). */
+	@Override
+	public boolean canDisableShield() {
+		return this.caca != null && this.caca.emBote();
+	}
+
+	/** (a V4) A escalada da aranha quando o gene escala e ela bate na parede (a marca ESCALANDO, que o cliente também lê). */
+	@Override
+	public boolean onClimbable() {
+		if (super.onClimbable()) {
+			return true;
+		}
+		return this.genoma().escalador() && Marcas.tem(this.marcas(), Marcas.ESCALANDO);
+	}
+
+	/** (a V4) Sumida debaixo da terra: ninguém a acerta nem a empurra. */
+	@Override
+	public boolean isPickable() {
+		return super.isPickable() && this.fase() != Fase.SUMIDA;
+	}
+
+	@Override
+	public boolean isPushable() {
+		return super.isPushable() && this.fase() != Fase.SUMIDA;
+	}
+
+	/**
+	 * (a V4) A volta da terra: no destino pedido pelo abrigo, ou perto do alvo (a 12 a 24 blocos, fora da vista dele, em chunk que tica, no
+	 * chão firme, na caixa livre; o escuro primeiro), ou onde estava. Visível de novo; no atordoado, a vida cheia e a volta mudada.
+	 */
+	private void reaparecer() {
+		Vec3 lugar = null;
+		if (this.destinoDaVolta != null) {
+			lugar = Vec3.atBottomCenterOf(this.destinoDaVolta);
+		} else if (this.level() instanceof ServerLevel s) {
+			LivingEntity alvo = this.caca().alvoParaAVolta();
+			if (alvo != null) {
+				lugar = this.lugarDaVolta(s, alvo);
+			}
+		}
+		if (lugar != null) {
+			LivingEntity alvo = this.caca().alvoParaAVolta();
+			float olhar = alvo != null ? (float) (Mth.atan2(alvo.getZ() - lugar.z, alvo.getX() - lugar.x) * Mth.RAD_TO_DEG) - 90.0F : this.getYRot();
+			this.moveTo(lugar.x, lugar.y, lugar.z, olhar, 0.0F);
+			this.setYHeadRot(olhar);
+			this.setYBodyRot(olhar);
+		}
+		this.destinoDaVolta = null;
+		this.setInvisible(false);
+		MaquinaDaCriatura.Degrau degrau = this.maquina.degrau();
+		if (degrau != MaquinaDaCriatura.Degrau.NENHUM) {
+			this.setHealth(this.getMaxHealth());
+			this.caca().registrarVolta(degrau);
+		}
+	}
+
+	/** O lugar da volta perto do alvo: a 12 a 24 blocos, fora da vista dele, o escuro primeiro; null se nenhum serve. */
+	@Nullable
+	private Vec3 lugarDaVolta(ServerLevel s, LivingEntity alvo) {
+		RandomSource r = this.random;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		Vec3 claro = null;
+		int y0 = Mth.floor(alvo.getY());
+		for (int i = 0; i < VOLTA_TENTATIVAS; i++) {
+			double angulo = r.nextDouble() * Math.PI * 2.0;
+			double d = VOLTA_PERTO + r.nextDouble() * (VOLTA_LONGE - VOLTA_PERTO);
+			int x = Mth.floor(alvo.getX() + Math.cos(angulo) * d);
+			int z = Mth.floor(alvo.getZ() + Math.sin(angulo) * d);
+			p.set(x, y0, z);
+			if (!s.isPositionEntityTicking(p)) {
+				continue;
+			}
+			for (int dy = 6; dy >= -6; dy--) {
+				p.set(x, y0 + dy, z);
+				if (!this.cabeEm(s, p)) {
+					continue;
+				}
+				Vec3 pes = Vec3.atBottomCenterOf(p);
+				if (alvo instanceof ServerPlayer sp && (Visao.viu(sp, pes.add(0.0, 0.6, 0.0)) || Visao.viu(sp, pes.add(0.0, 1.2, 0.0)))) {
+					break;
+				}
+				if (s.getBrightness(LightLayer.BLOCK, p) <= 7) {
+					return pes;
+				}
+				if (claro == null) {
+					claro = pes;
+				}
+				break;
+			}
+		}
+		return claro;
+	}
+
+	/** O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca. */
+	private boolean cabeEm(ServerLevel s, BlockPos p) {
+		if (p.getY() <= s.getMinBuildHeight() || p.getY() >= s.getMaxBuildHeight() - 3) {
+			return false;
+		}
+		BlockPos baixo = p.below();
+		if (!s.getBlockState(baixo).isFaceSturdy(s, baixo, Direction.UP)) {
+			return false;
+		}
+		AABB caixa = this.getDimensions(Pose.STANDING).makeBoundingBox(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+		return s.noCollision(this, caixa) && !s.containsAnyLiquid(caixa);
 	}
 
 	// ---------------------------------------------------------------- não some sozinha, não monta, sem coleira

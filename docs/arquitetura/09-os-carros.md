@@ -31,7 +31,10 @@ que o dono pediu em 06/10/2026 ([[veiculos-do-dono]]):
   pouca a muita), os vidros, as rodas (com pneu, só o aro ou sem roda), uma porta aberta ou faltando, os
   acessórios (o giroflex, a escada, o baú da moto) e duas tomadas das formas de amassado mais comuns;
 - **o veículo ocupa os blocos dele:** dá para subir em cima, não dá para atravessar; quebrar um pedaço
-  quebra o veículo todo (por enquanto não solta nada: a sucata é o M4c).
+  quebra o veículo todo (a sucata é o M4c; desde a L2 da Alpha jogável, 20/11/2026, o que ele guardava cai no chão);
+- **o veículo guarda** (a L2 da Alpha jogável, 20/11/2026; o dono: "qualquer tipo de veículo pode ter loot dentro dele"): o clique
+  por trás abre o porta-malas, a caçamba, o baú ou a rampa, e pela frente e pelo lado a cabine e o porta-luvas (a seção "O loot nos
+  veículos").
 
 E tem **os trens e o maquinário do M4A1b** (07/10/2026; o dono, 06/10/2026: trens e maquinário "esparsos, muitas vezes
 descarrilados e enferrujados"): onze tipos novos, com modelo, textura, ficha e pintura (a seção "Os trens e o maquinário"): a
@@ -659,7 +662,8 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   o veículo inteiro. **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio entre os blocos
   com ficha dos chunks carregados até o alcance (11 blocos, a locomotiva), sem limite na altura (⛑ 07/10/2026: antes, o cubo
   de ±7 x ±4 x ±7 bloco a bloco; com o alcance da locomotiva seriam 4.761 leituras por pedaço quebrado).
-- Quebrar qualquer pedaço quebra o veículo todo, sem soltar nada.
+- Quebrar qualquer pedaço quebra o veículo todo, sem soltar a sucata (o M4c). Desde a L2 da Alpha jogável (20/11/2026), o que ele
+  guarda cai no chão antes de os pedaços saírem (a seção "O loot nos veículos").
 - **A seção de avião** (desde o M4A2a, 08/10/2026; a Categoria.AVIAO, [[13-os-avioes]]): o volume são as **caixas explícitas** da
   ficha (`TipoDeCarro.caixasDoAviao`), não o perfil; a origem é o meio da seção e a Postura não assenta. Duas seções do mesmo avião
   que dividem uma coluna dividem as células: cada célula tem **um dono** (o de mais raios na coluna; no empate, a ordem menor), e o
@@ -2137,6 +2141,68 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   veículos de ficha idêntica). Agora ela só vale nas classes do pacote `com.devilsden.carros`, e o `VariedadeTest` confere, antes de cada
   medida, que as três regras (o Carros, as Ruínas e a decoração) estão com os consertos.
 
+## O loot nos veículos (a L2 da Alpha jogável, 20/11/2026)
+
+O dono: "carros, motos, caminhões, aviões, etc. Ou seja, qualquer tipo de veículo pode ter loot dentro dele"
+(`docs/design/03-alpha-jogavel.md:68-74`). O pacote 1 da L2 fez o clique e o contêiner dos carros, dos de serviço, do ônibus, dos
+caminhões, da moto e dos militares; o avião por seção, os trens, os contêineres de veículo, as máquinas e os miúdos são do pacote 2. A
+tabela por tipo (os compartimentos, os cortes, as chances, a razão de cada um que fica fora) está na lista da frente,
+`docs/design/estudos/alpha-jogavel/lista-l2.md`; as tabelas do loot, no doc do loot da Alpha (o 22, na pasta `docs-novos/` da Alpha até a
+Q8). Tudo além das palavras do dono é **proposta do agente**.
+
+### Como funciona (o pacote `com.devilsden.carros.loot`)
+- **O clique** (`AbrirVeiculo`): o `use` do bloco do meio e o dos pedaços (o pedaço acha o meio pelo `acharMestre`: só os chunks
+  carregados) levam o ponto clicado ao `CompartimentosDoVeiculo.doClique`. O ponto vai ao espaço do modelo pela pose da ficha
+  (`Postura.matriz`: o rumo, a inclinação, a rolagem; a conta da `Pegada`), e o z dele, em pixels do meio, contra o **corte** do tipo diz
+  **por trás** (o porta-malas, a caçamba, o baú, a rampa) ou **pela frente e pelo lado** (a cabine, o porta-luvas, o banco). O corte é o
+  começo do trecho de trás do perfil, com pelo menos meio bloco de traseira (o hatch em 21, o sedã em 18, a picape em 6); nos de caixa
+  inteira, a metade de trás (0); no caminhão-tanque, o fim da cabine (atrás é o líquido). O tipo de um compartimento só abre de qualquer
+  lado (o salão do ônibus, a cabine do jipe e do helicóptero). Sem compartimento, o clique passa e a mão faz o de sempre; o cliente faz a
+  mesma conta pela ficha que tem, e o braço mexe só quando há o que abrir.
+- **Os acessórios mudam o compartimento:** a picape dupla com a capota (o porta-malas) ou com o xadrez (o camburão: a tabela da
+  viatura); o caminhão aberto com os caixotes ou a lona (a carga); a moto com o baú (o bauleto) ou o baú de entrega; o caminhão militar
+  com o shelter.
+- **O plano** (`PlanoDoLoot`): nas 4 linhas do `Estacionar` onde a ficha nasce (o laço dos carros do chunk, a peça baixa da 2C e as duas
+  do `colocar`), o `planejarLoot` (a semente do mundo) grava, por compartimento, a tabela da `TabelasDoLoot` (as Ruínas, a L0) e a semente,
+  ou o vazio: a chance do tipo (de 15 a 45%) com o estado da ficha (a tampa já aberta na geração: aquele compartimento vazio; uma porta
+  aberta ou faltando: 30 pontos a menos, nunca abaixo de 1/5; o destroço sem as rodas: no máximo 7%). A semente é a do mundo e a da
+  posição do bloco da ficha, com os sais da faixa da L2 (`0xA1FA_1201`, `_1202`, `_1203`): **nenhum sorteio da geração anda, e
+  nenhuma digital muda**. O veículo de antes da L2 (a ficha sem a etiqueta) planeja na primeira abertura, pela mesma conta. O lugar (a
+  viatura na delegacia, o militar na base) não chega às 4 linhas: a lista, seção 6.
+- **A ficha** (`CarroBlockEntity`): o loot (`LootDoVeiculo`) fica na etiqueta `loot`, um compartimento por chave, com a tabela na chave
+  `LootTable` e a semente na `LootTableSeed`, como o jogo (o censo da L0 conta a ficha "com tabela" por elas), ou, depois de aberto, os
+  `Items`. **A etiqueta vai ao disco e nunca ao cliente:** o `getUpdateTag` (o que o jogo manda no pacote do chunk,
+  o `ClientboundLevelChunkPacketData`, e na atualização, o `ClientboundBlockEntityDataPacket`) escreve só a ficha do desenho. ⚑ Antes da L2 ele era o `saveWithoutMetadata`, a ficha inteira.
+- **A tela** (`ContainerDoVeiculo`): um contêiner nosso por jogador que abre, com os itens do compartimento (dois jogadores no mesmo
+  porta-malas veem a mesma lista). Vale até **8 blocos do ponto clicado**, guardado ao abrir, e não do bloco da ficha: o
+  `Container.stillValidBlockEntity` do jogo mede até o bloco, e o `ContainerOpenersCounter` procura o jogador numa caixa de 5 blocos em
+  volta dele (o código do jogo, pelo `lab/fonte_mc.py`); na traseira do ônibus e do caminhão-baú, a tela abriria e
+  fecharia no tique seguinte. Os sons de abrir e de fechar (o `SonsDosMateriais` do núcleo com o material `CHAPA`; hoje o do barril, até a
+  S0) e os eventos `CONTAINER_OPEN` e `CONTAINER_CLOSE` (a escuta da criatura) saem do ponto. A tela do jogo pelos lugares: 5 o funil, 9 o
+  3 × 3, 18 e 27 o baú de 2 e de 3 fileiras. Na abertura, o sorteio: o `LootTable.fill` com o contexto CHEST, a origem no ponto e o
+  jogador (a sorte), uma vez só.
+- **O sinal do "já vasculhado":** abrir o compartimento atrás da tampa (o porta-malas, a caçamba, o baú, a lona, a rampa; na moto, o
+  banco) passa a ficha à porta aberta 2: o desenho que já existia mostra a tampa aberta, sem animação, e a colisão não muda (a `Pegada`
+  não lê a porta). Só se nenhuma porta estava aberta (a cena da geração fica) e a traseira não está amassada pesada (a regra do
+  `Amassado.coerente`).
+- **Quebrar derrama** (`BlocoCarro.onRemove`): o compartimento fechado sorteia antes, sem o jogador, como o baú do jogo, e tudo cai no
+  chão antes de os pedaços saírem. O `/setblock` e o `/fill` esvaziam sem derramar (a ficha é `Clearable`).
+- **O dev** (`ComandosLootVeiculos`, `/dd loot veiculos`): `vitrine X Y Z [cheia]` (um de cada tipo do pacote 1 e as variações dos
+  acessórios), `provar X Y Z NOME` (cada um por trás e pela frente, como o clique), `abrir POS tras|frente NOME` (o abrir da estação),
+  `tela NOME`, `fechar`, `ver POS tras|frente DIST` (a câmera do sinal), `quebrar POS NOME` e `medir RAIO NOME` (a chance nos veículos
+  dos chunks carregados). Os GameTests em `GameTestsL2`.
+
+### Na conta e no jogo (a L2, o pacote 1)
+- `CompartimentosDoVeiculoTest`: os 23 tipos do pacote 1 em 5 rumos (os 4 e o torto de 37°), de rodas e capotados: o clique atrás da
+  traseira abre o de trás, o do lado da frente abre o da frente; o rumo gira o lado (o rumo 0, a frente para o sul); os acessórios; os
+  fora (a bicicleta, o caça, o reboque) e os do pacote 2 não abrem.
+- `PlanoDoLootTest`: toda tabela é um id da `TabelasDoLoot` e cabe na tela; a chance de 15 a 45%, e a média de 20.000 lugares bate
+  com ela; o estado esvazia; a semente é do lugar; os sais são da faixa.
+- `FichaSemLootTest`: a ficha do disco tem o loot com a `LootTable`; a do cliente (o `getUpdateTag`) não, e o resto é igual.
+- `GameTestsL2` (no trem): a traseira do ônibus e a do caminhão-baú abertas com o jogador a mais de 5 blocos do bloco da ficha ficam
+  abertas 10 s, e longe do ponto a tela fecha; o pacote sem o loot; quebrar derrama.
+- A rodada `alpha-l2` (o mundo `teste_alpha_l2`): a seção "O que foi medido" do doc 22.
+
 ## Onde quebra, e como se percebe
 
 - **Um carro na ilha da rotatória, no meio-fio, na calçada de fora ou com uma roda no ar no anel:** a regra das zonas da
@@ -2192,6 +2258,13 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   `_detalhes_trincado.png` velho (o jogo então procura os três).
 - **Textura trocada no veículo (o vidro no capô):** o gerador mudou a caixa de UV e o jogo leu o
   `.bbmodel` antigo, ou o contrário. Rode o script de novo e reabra o jogo.
+
+- **A tela do porta-malas ou do baú abre e fecha sozinha (a traseira do ônibus, do caminhão):** o contêiner voltou a medir até o bloco
+  da ficha, ou alguém trocou o `ContainerDoVeiculo` por um contêiner do jogo com o `ContainerOpenersCounter`. O `GameTestsL2` pega (os 10 s).
+- **Os itens e as tabelas dos veículos aparecem no cliente (o pacote do chunk maior, o F3):** o `getUpdateTag` voltou a ser o
+  `saveWithoutMetadata`. O `FichaSemLootTest` pega.
+- **O clique no porta-malas abre a cabine (ou o contrário):** o corte do tipo, ou o sinal do rumo na `Postura`. O
+  `CompartimentosDoVeiculoTest` pega (os 5 rumos e o rumo 0 com a frente para o sul).
 
 ## O que conferir antes de mexer
 

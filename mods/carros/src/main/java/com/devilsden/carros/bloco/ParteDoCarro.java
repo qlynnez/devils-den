@@ -7,8 +7,12 @@ import com.devilsden.carros.Carro;
 import com.devilsden.carros.Montagem;
 import com.devilsden.carros.Pegada;
 import com.devilsden.carros.TipoDeCarro;
+import com.devilsden.carros.loot.AbrirVeiculo;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -26,6 +31,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * colisão. Quem desenha o carro inteiro é o bloco do meio (BlocoCarro). Quebrar um pedaço quebra o carro
  * todo. Do avião (M4A2a), quebrar um pedaço tira só a SEÇÃO dona dele (o plano do M4A2, P5): cada célula do avião tem um dono só (a
  * crítica, 4; Montagem.ganha: o de mais raios na coluna, e no empate a ordem menor), e o desmontar não apaga a célula de outra seção.
+ * <p>
+ * Desde a L2 da Alpha jogável (20/11/2026): o clique num pedaço acha o bloco do meio (acharMestre: só os chunks carregados) e abre o
+ * compartimento do lado clicado (AbrirVeiculo), como o clique no bloco do meio.
  */
 public class ParteDoCarro extends Block {
 	public static final IntegerProperty ALTURA = IntegerProperty.create("altura", 1, 8);
@@ -58,6 +66,21 @@ public class ParteDoCarro extends Block {
 	@Override
 	public RenderShape getRenderShape(BlockState estado) {
 		return RenderShape.INVISIBLE;
+	}
+
+	/** O clique num pedaço: o bloco do meio do veículo dele (acharMestre) abre o compartimento do lado clicado (AbrirVeiculo). */
+	@Override
+	public InteractionResult use(BlockState estado, Level level, BlockPos pos, Player jogador, InteractionHand mao, BlockHitResult hit) {
+		BlockPos mestre = acharMestre(level, pos);
+		return mestre == null ? InteractionResult.PASS : AbrirVeiculo.usar(level, mestre, jogador, hit.getLocation());
+	}
+
+	/** O bloco do meio do veículo a que o pedaço pertence (o acharMestre, para o comando do dev e o GameTest), ou null. */
+	public static BlockPos mestreDe(Level level, BlockPos pos) {
+		if (level.getBlockEntity(pos) instanceof CarroBlockEntity) {
+			return pos.immutable();
+		}
+		return level.getBlockState(pos).getBlock() instanceof ParteDoCarro ? acharMestre(level, pos) : null;
 	}
 
 	@Override
