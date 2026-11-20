@@ -20,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
@@ -182,6 +183,13 @@ public class GameTestsV0 implements FabricGameTest {
 		ajudante.assertTrue(tipo.getCategory() == MobCategory.MONSTER, "a categoria: " + tipo.getCategory());
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 42L);
 		ajudante.assertTrue(c.getSemente() == 42L && c.genoma().semente() == 42L, "a semente dada antes do addFreshEntity não ficou");
+		// o caminho do disco: o chunk grava cada entidade pelo save(tag) (o EntityStorage), e a nossa responde "não"
+		ajudante.assertFalse(c.save(new CompoundTag()), "a criatura se gravaria com o chunk");
+		// a semente volta igual pelo NBT (o /summon com dados, o /data): um long, nunca um double
+		CompoundTag dados = c.saveWithoutId(new CompoundTag());
+		CriaturaDoVirus copia = CriaturaDoVirus.TIPO.create(ajudante.getLevel());
+		copia.load(dados);
+		ajudante.assertTrue(copia.getSemente() == 42L && copia.genoma().equals(c.genoma()), "a semente não voltou igual: " + copia.getSemente());
 		ajudante.assertTrue(c.getMaxHealth() == (float) CriaturaDoVirus.VIDA, "a vida: " + c.getMaxHealth());
 		ajudante.assertTrue(c.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) == CriaturaDoVirus.DANO, "o dano");
 		ajudante.assertTrue(c.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) == CriaturaDoVirus.VELOCIDADE, "a velocidade");
