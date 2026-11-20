@@ -125,5 +125,11 @@ O planejamento da ambientação (a rota nova, o plano antigo e a semana dupla) f
 
 ## O plano e o andamento
 
-O plano executável (a frota de planejamento de 19/11/2026) e os relatórios ficam em `docs/design/estudos/alpha-jogavel/`. Tudo
-além das palavras do dono é **proposta do agente**.
+O plano executável (a frota de planejamento de 19/11/2026) e os relatórios ficam em `docs/design/estudos/alpha-jogavel/`. A porta
+é o `LEIA.md` dessa pasta. Tudo além das palavras do dono é **proposta do agente**.
+
+- **19/11/2026, ~23:05:** o plano final está no main (`d2e2ae61`): 24 frentes em 3 anéis, na ordem do dono (1º as criaturas, 2º o
+  loot, 3º o som, 4º os gráficos). O custo previsto vai de ~186 a ~430 pontos da semanal, ~275 no esperado. A frota de planejamento
+  custou ~10 pontos.
+- **19/11/2026, ~23:15:** a primeira leva começou, sem esperar as respostas: a R-A1 (a reserva), a B0 (a fábrica), a V1 (o corpo
+  da criatura, no lab), a L0 (o tronco do loot) e a E1 (os passos de medida). A mensagem 1 ao dono saiu com as perguntas Q1 a Q9.

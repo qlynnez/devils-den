@@ -1,0 +1,17 @@
+// Gráficos (a Alpha jogável, 19/11/2026; o pedido do dono: docs/design/03-alpha-jogavel.md; o plano: docs/design/estudos/alpha-jogavel/plano.md,
+// a 2.4): a qualidade gráfica configurável "do mais realista ao mais básico", como um jogo da Steam (os degraus, o menu, a 1ª abertura, o
+// shader). SÓ CLIENTE; depende do núcleo (o Desenho). O casco nasceu na R-A1 (vazio: só carrega); a G3 põe o menu e os degraus. As pontes do
+// Iris e do Sodium (o modCompileOnly) só depois do sim do dono para baixar (a Q1), pelo integrador (a família build).
+dependencies {
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+}
+
+loom {
+	mods {
+		"devilsden_graficos" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
