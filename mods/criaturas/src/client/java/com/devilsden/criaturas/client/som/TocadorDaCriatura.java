@@ -137,9 +137,10 @@ public final class TocadorDaCriatura implements OuvinteDoSom {
 	private Estado estado(CriaturaDoVirus c, long agora) {
 		Estado s = this.estados.get(c.getId());
 		if (s == null || s.semente != c.getSemente()) {
+			boolean primeira = s == null;
 			s = new Estado(c, agora);
 			this.estados.put(c.getId(), s);
-			if (s.fase == Fase.EMERGINDO) {
+			if (primeira && s.fase == Fase.EMERGINDO) {
 				// a 1ª vez que o cliente a vê, saindo da terra: o sair da terra (a mudança de fase não vem)
 				Vec3 ouvido = ouvido(Minecraft.getInstance());
 				if (ouvido != null) {
