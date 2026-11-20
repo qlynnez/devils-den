@@ -151,7 +151,8 @@ no cabeçalho do OGG; nenhum OGG fora do plano; < 10 MB); a paleta cobrindo a ta
 da S2 iguais ao plano, o `ambient.` só nos fundos, o `stream` só na cama e na gêmea, a distância das rajadas, a legenda nas duas línguas); os
 6 sons de hoje byte a byte; a loudness (±0,2 LU) e o pico (≤ −0,5 dBFS) de cada arquivo decodificado; as pontas no silêncio; a gêmea (quase nada acima de
 1,5 kHz, a lufada lenta com a da cama, a onda diferente da dela); a emenda dos laços do assobio; a nossa loudness contra a do ffmpeg; a
-síntese repetindo igual; e a prova dos 10 min.
+síntese repetindo igual; e a prova dos 10 min. 16 casos, todos passam (20/11/2026). O sounds.json passou pelo teste leve da Atmosfera
+(o `processResources` e o `NeblinaDaManhaTest`, BUILD SUCCESSFUL): o motor, no pacote 2, é quem o lê de verdade.
 
 ### 1.6 O que não foi feito (o pacote 1)
 

@@ -82,3 +82,5 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
   assobio parado) sozinho dá 0,358; na mistura, 0,082. Sem a regra do par, a cama sozinha dá 0,157 (o par repetido). O envelope (informado)
   fica de 0,10 a 0,19, no mesmo chão da referência (0,11 a 0,15).
 - **Os testes:** `python -m pytest lab/vento -q -p no:cacheprovider`, 16 casos, todos passam.
+- **O teste leve da Atmosfera** (o sounds.json mudou): `:atmosfera:test --tests NeblinaDaManhaTest` pela vaga leve 1 às 08:13 (depois do
+  build inteiro do trem), BUILD SUCCESSFUL em 1 min 4 s; o `processResources` copiou os 88 arquivos de `sounds/vento/`.
