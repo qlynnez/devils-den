@@ -447,8 +447,6 @@ final class ComandosLoot {
 	}
 
 	// --------------------------------------------------------------------------------------------- o censo do mundo (a L0 da Alpha)
-	/** Os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3): a tag do Vasculhar. */
-	static final TagKey<Block> VASCULHAVEIS = Vasculhar.VASCULHAVEIS;
 
 	private static int censo(CommandContext<CommandSourceStack> ctx) {
 		if (Censo.atual != null) {
@@ -584,15 +582,17 @@ final class ComandosLoot {
 					c[comTabela ? 3 : 4]++;
 				}
 			}
+			// os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3): a tag do Vasculhar
+			TagKey<Block> vasculhaveis = Vasculhar.vasculhaveis();
 			LevelChunkSection[] secoes = chunk.getSections();
 			for (LevelChunkSection secao : secoes) {
-				if (secao.hasOnlyAir() || !secao.maybeHas(s -> s.is(VASCULHAVEIS))) {
+				if (secao.hasOnlyAir() || !secao.maybeHas(s -> s.is(vasculhaveis))) {
 					continue;
 				}
 				for (int y = 0; y < 16; y++) {
 					for (int z = 0; z < 16; z++) {
 						for (int x = 0; x < 16; x++) {
-							c[7] += secao.getBlockState(x, y, z).is(VASCULHAVEIS) ? 1 : 0;
+							c[7] += secao.getBlockState(x, y, z).is(vasculhaveis) ? 1 : 0;
 						}
 					}
 				}

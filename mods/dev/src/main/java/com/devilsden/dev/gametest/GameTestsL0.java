@@ -68,7 +68,7 @@ public class GameTestsL0 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oGanchoMarcaOsBlocosDaTag(GameTestHelper t) {
 		ServerLevel level = t.getLevel();
-		List<Block> daTag = BuiltInRegistries.BLOCK.getTag(Vasculhar.VASCULHAVEIS).map(s -> s.stream().map(Holder::value).toList())
+		List<Block> daTag = BuiltInRegistries.BLOCK.getTag(Vasculhar.vasculhaveis()).map(s -> s.stream().map(Holder::value).toList())
 				.orElse(List.of());
 		if (daTag.isEmpty()) {
 			t.succeed();

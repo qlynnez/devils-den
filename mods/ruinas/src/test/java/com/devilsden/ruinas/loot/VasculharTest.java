@@ -4,7 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.File;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Path;
+import java.util.ArrayList;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -65,6 +72,30 @@ class VasculharTest {
 		}
 		assertFalse(Vasculhar.temAlgo(Vasculhar.semente(mundo, a), 0.0));
 		assertTrue(Vasculhar.temAlgo(Vasculhar.semente(mundo, a), 1.0));
+	}
+
+	/**
+	 * A ressalva do 1º expresso (20/11/2026): a TagKey na inicialização estática tocava o Registries, que pede o Bootstrap do jogo, e o teste
+	 * caía ou passava conforme a ordem da suíte ("Not bootstrapped"). Aqui o Vasculhar carrega e inicia num carregador LIMPO (as mesmas
+	 * classes, nenhum estado de outro teste): sem erro; e, no mesmo carregador, o Registries cai, a prova de que ali não há bootstrap.
+	 */
+	@Test
+	void aClasseCarregaSemOBootstrap() throws Exception {
+		List<URL> urls = new ArrayList<>();
+		for (String parte : System.getProperty("java.class.path").split(File.pathSeparator)) {
+			if (!parte.isBlank()) {
+				urls.add(Path.of(parte).toUri().toURL());
+			}
+		}
+		try (URLClassLoader limpo = new URLClassLoader(urls.toArray(URL[]::new), ClassLoader.getPlatformClassLoader())) {
+			Class<?> vasculhar = Class.forName(Vasculhar.class.getName(), true, limpo);
+			assertTrue(vasculhar != Vasculhar.class, "o carregador limpo devolveu a classe da suíte");
+			assertEquals(Vasculhar.MAXIMO_DE_PILHAS, vasculhar.getField("MAXIMO_DE_PILHAS").getInt(null));
+			assertEquals(Vasculhar.SAL_DO_VASCULHAR, vasculhar.getField("SAL_DO_VASCULHAR").getLong(null));
+			Throwable sem = assertThrows(Throwable.class, () -> Class.forName("net.minecraft.core.registries.Registries", true, limpo),
+					"o carregador limpo tem o bootstrap: a prova não vale");
+			System.out.printf(Locale.ROOT, "[medida] o Vasculhar iniciou sem o bootstrap; o Registries, no mesmo carregador: %s%n", sem);
+		}
 	}
 
 	@Test

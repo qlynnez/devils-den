@@ -64,7 +64,7 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   que se vasculham pela forma. Sem isto, quebrar e pôr de novo daria o loot outra vez, sem fim. A marca sem sorteio é o
   `Vasculhar.marcarComoVasculhado`. A prova é o `GameTestsL0` (no trem).
 - O aviso na barra: "Nada de útil." e "Já foi revirado." (o `vasculhar` sem o aviso devolve o `Resultado`).
-- Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (o `Vasculhar.VASCULHAVEIS`; cada mod no próprio
+- Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (o `Vasculhar.vasculhaveis()`, preguiçosa: a classe não toca registro nenhum ao carregar; cada mod no próprio
   `data/devilsden_ruinas/tags/blocks/`): o censo os conta, e o posto à mão nasce marcado. Na L0 a tag está vazia (a L1 e a L3 a enchem).
 - **As tabelas da L0 moram só nas pastas dela** (`chests`, `vasculhar`, `veiculos`, `carga`: a `TabelasDoLoot.PASTAS` e o `PASTAS_DA_L0` do
   gerador). A `blocks/` (o drop dos blocos das Ruínas) é dos geradores de cada frente: ⛑ 20/11/2026, o 1º gerador da L0 apagava a

@@ -60,9 +60,18 @@ public final class Vasculhar {
 
 	/**
 	 * Os blocos que se vasculham, de qualquer mod (cada um no próprio data/devilsden_ruinas/tags/blocks/vasculhaveis.json): o censo os conta, e
-	 * o lugar de um deles posto à mão nasce marcado.
+	 * o lugar de um deles posto à mão nasce marcado. PREGUIÇOSA (a ressalva do 1º expresso, 20/11/2026): a TagKey toca o Registries, que
+	 * inicia o BuiltInRegistries e pede o Bootstrap do jogo; na inicialização da classe, ela derrubava o VasculharTest na suíte inteira (o
+	 * "Not bootstrapped"). A classe não toca registro nenhum ao carregar (o VasculharTest.aClasseCarregaSemOBootstrap prova).
 	 */
-	public static final TagKey<Block> VASCULHAVEIS = TagKey.create(Registries.BLOCK, new ResourceLocation(DevilsDenRuinas.MOD_ID, "vasculhaveis"));
+	public static TagKey<Block> vasculhaveis() {
+		return Tag.VASCULHAVEIS;
+	}
+
+	/** O holder da tag: só inicia na primeira chamada do vasculhaveis(), já com o jogo de pé. */
+	private static final class Tag {
+		static final TagKey<Block> VASCULHAVEIS = TagKey.create(Registries.BLOCK, new ResourceLocation(DevilsDenRuinas.MOD_ID, "vasculhaveis"));
+	}
 
 	/** O que o clique deu. */
 	public enum Resultado {
@@ -94,7 +103,7 @@ public final class Vasculhar {
 		if (!gancho) {
 			gancho = true;
 			UseBlockCallback.EVENT.register((jogador, level, mao, acerto) -> {
-				marcarAoPor(level, jogador, mao, acerto, bloco -> bloco.defaultBlockState().is(VASCULHAVEIS));
+				marcarAoPor(level, jogador, mao, acerto, bloco -> bloco.defaultBlockState().is(vasculhaveis()));
 				return InteractionResult.PASS;
 			});
 		}
@@ -109,7 +118,7 @@ public final class Vasculhar {
 
 	/**
 	 * Marca o lugar onde o jogador vai pôr um bloco que se vasculha (o item na mão é o de um bloco que o filtro aceita; o gancho usa a tag
-	 * {@link #VASCULHAVEIS}). O lugar sai do mesmo BlockPlaceContext que o BlockItem.place usa; se o jogo não puser (o use de outro bloco
+	 * {@link #vasculhaveis()}). O lugar sai do mesmo BlockPlaceContext que o BlockItem.place usa; se o jogo não puser (o use de outro bloco
 	 * consumiu o clique, o lugar ocupado), a marca fica num lugar vazio, sem efeito. Devolve o lugar marcado, ou null.
 	 */
 	@Nullable
