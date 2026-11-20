@@ -537,7 +537,7 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 | os raios da escuta (conta pura) | `percepcao/RaiosDaEscuta.java` |
 | o ouvido (os eventos do jogo → a pista), a lista das criaturas carregadas | `percepcao/OuvidoDaCriatura.java` e `mixin/OuvidoDoMundoMixin.java` |
 | a caça de cada criatura (a percepção, a memória, a pista, a presença, os degraus, a imunidade, a volta mudada, o sol) | `goals/caca/Caca.java` |
-| os números pela semente (o golpe, a memória, as velocidades, a presença) e o temperamento provisório | `goals/caca/NumerosDaCaca.java`, `goals/caca/JeitoDaCaca.java` |
+| os números pela semente (o golpe, a memória, as velocidades, a presença) e o jeito de cada temperamento (o gene da V2) | `goals/caca/NumerosDaCaca.java`, `goals/caca/JeitoDaCaca.java` |
 | as metas: a investida (o facho, o flanco, o aviso, o bote, o golpe), a busca, rondar, a fuga do fogo | `goals/caca/MetaDaInvestida`, `MetaDaBusca`, `MetaDeRondar`, `MetaDaFuga`, registradas no `MetasDaCaca` |
 | os degraus na máquina (o grande, o fogo, o enterrar e voltar), as fases novas | `entidade/MaquinaDaCriatura.java`, `entidade/Fase.java` (FUGINDO e SUMIDA, no fim) |
 | os eventos novos (o recuo 104, o sem efeito 105) | `entidade/EventosDaCriatura.java` |
@@ -594,10 +594,12 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 - **A imunidade:** de 8 a 15 s desde a volta, pela mesma classe (o DANO: o acumulado e o grande; o FOGO). Nela, o golpe é "sem efeito": o
   `hurt` devolve falso (sem dano, sem o tranco vermelho, sem recuo) e o evento 105 (o baque surdo da V6) sai no máximo a cada 10 tiques; o
   fogo na imunidade do fogo apaga nela. O fogo contínuo não a segura caída: a imunidade e o −25% seguram.
-- **A volta mudada:** cada volta escreve a história na VOLTA da V0: `voltas` (a V0), `acumulados`, `grandes`, `fogos` e a `causa` da última
-  (o nome da chave). A V2 desenha por essas chaves (o fogo, a crosta; o grande, o membro que vira toco e depois broto; a cada volta, um broto
-  que cresce). A `fogos` dá o −25% (a VOLTA viaja no `EstadoDaNoite`: a recriada na mesma noite lembra). Na volta, ela retoma o último alvo
-  (vivo, no mesmo mundo, a ≤ 64 blocos: a CACA do ponto em que ele está); senão, a PROCURA no último ponto.
+- **A volta mudada** pelas regras da V2 (a seção 3): no COMEÇO do atordoado, o `Marcas.aoAtordoar(volta, genoma, causa)` (o fogo seca a
+  crosta e conta a queima; o grande tira um braço, o toco novo; o acumulado e o sol não marcam na hora); na volta (o LEVANTOU do acumulado e
+  o sair da terra do grande e do fogo), o `Marcas.aoLevantar(volta, genoma)` (+1 volta, o toco vira broto, o broto cresce); a marca QUEIMADA
+  no fogo. As `queimas` da V2 dão o −25% (a VOLTA viaja no `EstadoDaNoite`: a recriada na mesma noite lembra; com a Q14 desligada, a conta
+  fica na criatura). Na volta, ela retoma o último alvo (vivo, no mesmo mundo, a ≤ 64 blocos: a CACA do ponto em que ele está); senão, a
+  PROCURA no último ponto.
 
 ### 5.5 O golpe, o escudo, a armadura e a escalada
 
@@ -612,8 +614,8 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 
 ### 5.6 Os temperamentos (o comportamento; o gene é da V2, o som da V6)
 
-⚑ PROVISÓRIOS pela semente (o sal `0xA1FA_0400L`) até o genoma da V2 ter o gene: a que espreita, a corredora, a paciente e a barulhenta com
-23% cada e a silenciosa com 8%. A troca é uma linha no `NumerosDaCaca.de`. A que espreita, vista a mais de 6 blocos, sai da vista e
+O jeito vem do gene da V2 (`Genoma.temperamento()`, as fatias e o filtro da silenciosa nas noites 1 e 2 são dela; o `JeitoDaCaca.de`); com a
+Q26 desligada, todas caçam do jeito COMUM. A que espreita, vista a mais de 6 blocos, sai da vista e
 flanqueia; a corredora caça a 5,8, perde em 6 s e dá dois botes seguidos; a paciente caça a 5,0, fica a 10 a 14 blocos enquanto vista e,
 perdido o jogador, espera parada de 5 a 10 s; a barulhenta grita (101) ao achar o alvo a mais de 16 blocos e a cada 15 a 25 s; a
 silenciosa (`silenciosa()`) é para a V6.
@@ -624,7 +626,7 @@ silenciosa (`silenciosa()`) é para a V6.
 |---|---|---|
 | a V4, pacote 2 (o abrigo) | o enterrar e voltar; a noite; a escalada; as prioridades | `enterrarEVoltar(int tiquesSumida, BlockPos destino)` (null: perto do alvo, fora da vista), `noite()`, `pesada()`, `onClimbable` com a marca ESCALANDO; as metas do abrigo em 1 e 2, as da caça em 4 |
 | a V5 (o diretor) | as ordens de sempre, a pista, a noite | `ordenar(Ordem)`, `darPista(BlockPos)` (o ponto a 12 a 24 blocos; com a ordem PROCURAR, ela vai lá), `setNoite(int)`, `setPesada(boolean)`; a `VOLTA` com a história (o `EstadoDaNoite` a guarda); os logs `[caca] achou`, `perdeu`, `atordoada`, `voltou` |
-| a V2 (o genoma) | as chaves da volta e o temperamento | lê `acumulados`, `grandes`, `fogos`, `causa` na VOLTA (o formato e a versão são da V2); o gene do temperamento substitui o `JeitoDaCaca.daSemente`; o `escalador()` liga a escalada |
+| a V2 (o genoma) | usa a conta dela | o `Marcas.aoAtordoar` no começo do atordoado e o `Marcas.aoLevantar` na volta (o `Caca.causaDe(degrau)` dá a `Marcas.Causa`; o sol, a SOL); o `temperamento()` no `JeitoDaCaca.de`; as `queimas` no −25%; o `escalador()` liga a escalada |
 | a V3 (as ações) | as fases e os eventos | as fases FUGINDO (7) e SUMIDA (8, invisível, a pose DIGGING); os eventos 100 (o bote), 101 (o grito), 102 (o aviso), 103 (o levantar), 104 (o recuo), 105 (o sem efeito); as marcas RECUANDO, QUEIMADA, ESCALANDO |
 | a V6 (o som) | os eventos e a silenciosa | o `SonsDaCriatura.evento(c, id)` recebe 104 e 105; `c.silenciosa()` |
 | a S0 (o material) | a escuta pelo material | o `OuvidoDaCriatura.classe(BlockState)` troca para o `MateriaisDaMobilia` |
@@ -645,5 +647,6 @@ silenciosa (`silenciosa()`) é para a V6.
 | a prova | o medido |
 |---|---|
 | os testes sem o jogo (`:criaturas:test`, a vaga leve, 02:58) | 39 de 39 nas 8 classes: os 16 novos da V4 (`DegrausDoAtordoadoTest` 8, `PercepcaoEEscutaTest` 5, `NumerosDaCacaTest` 3) e os 23 da V0 (a máquina da V0 continua verde com as fases novas) |
-| as faixas em 10.000 sementes | o golpe, a memória, a distância de perder, a presença, as velocidades e o freio na luz dentro das faixas; o golpe de < 3,2 a > 5,8 e a caça de < 5,05 a > 5,75 (variam de verdade); cada temperamento de 5 a 35%, a silenciosa de 5 a 10% |
+| as faixas em 10.000 sementes | o golpe, a memória, a distância de perder, a presença, as velocidades e o freio na luz dentro das faixas; o golpe de < 3,2 a > 5,8 e a caça de < 5,05 a > 5,75 (variam de verdade); cada temperamento de 5 a 35%, a silenciosa de 5 a 10% (depois do merge da V2, pelo gene dela) |
+| a compilação depois do merge da V2 (`alpha-v2p1`, `09b38ca3`) | o `javac` do mod Criaturas (88 classes), dos testes (13 classes) e da `GameTestsV4` e da `GameTestsV0` contra as classes do build: sem erro; os testes rodam na vaga leve depois do trem |
 | os GameTests (`GameTestsV4`, 10, cada um num lote) | rodam no trem (o build inteiro); o resultado entra aqui na passagem do trem |

@@ -16,8 +16,8 @@ cobre: a 1ª tarefa do pacote 1 da frente V4 (a caça da criatura da Alpha jogá
 - **A caçada não para** (a lore, a Q11): só o atordoamento (ela volta), o amanhecer (o diretor) ou o sol a tiram da caça.
 - **Ela nunca apaga nada** (a tocha, a fogueira): a luz e o fogo são do jogador.
 - **Os sais** da faixa da V4, pacote 1: `0xA1FA_0400L` a `0xA1FA_047FL` (o `SaisTest`); toda semente em `long`.
-- **Os temperamentos** saem da semente por um sorteio PROVISÓRIO desta frente (`JeitoDaCaca`) até o genoma da V2 ter o gene; a troca é uma
-  linha.
+- **Os temperamentos** vêm do gene da V2 (`Genoma.temperamento()`, desde o merge do `alpha-v2p1` em 20/11/2026); com a Q26 desligada, o
+  jeito COMUM.
 - **Nenhuma geração muda:** nenhuma digital.
 
 ## 2. A percepção
@@ -57,7 +57,7 @@ cobre: a 1ª tarefa do pacote 1 da frente V4 (a caça da criatura da Alpha jogá
 | A-03 | o fogo e o calor | idem | qualquer dano `IS_FIRE` (o fogo, o queimar, a lava, o magma, a bola de fogo), sem esperar a barra: o grito (101), foge de 30 a 60 tiques, se enterra (40), some de 45 a 120 s × 0,75^n (n = os atordoados pelo fogo antes, na mesma noite), mínimo 20 s; o fogo apaga no enterrar; a marca QUEIMADA | GameTest A-G3 |
 | A-04 | a imunidade | `Caca`, `CriaturaDoVirus.hurt` | de 8 a 15 s desde a volta, pela mesma classe (DANO: o acumulado e o grande; FOGO): o golpe "sem efeito" (sem dano, sem o tranco vermelho, sem recuo; o evento 105 para o baque surdo, no máximo 1 a cada 10 tiques) | GameTest A-G3, A-G4 |
 | A-05 | o levantar | a V0 (`LEVANTANDO`, 20 tiques, o evento 103) | depois do A-01; no A-02 e no A-03 o sair da terra faz esse papel | GameTest A-G1 |
-| A-06 | a volta mudada | `Caca.registrarVolta` (na VOLTA da V0) | cada volta escreve a história: `voltas` (a V0), `acumulados`, `grandes`, `fogos` e a `causa` da última; a marca QUEIMADA no 1º fogo; o desenho (a crosta, o toco que vira broto, o broto que cresce) é da V2, que lê essas chaves | GameTest A-G1 a A-G3 |
+| A-06 | a volta mudada | `Caca.marcarOAtordoar` e `Caca.registrarVolta` (as regras da V2) | no começo do atordoado, o `Marcas.aoAtordoar` (o fogo: a crosta e a queima; o grande: o toco novo); na volta, o `Marcas.aoLevantar` (+1 volta, o toco vira broto, o broto cresce); a marca QUEIMADA no fogo | GameTest A-G1 a A-G3 (as voltas, as queimas, a crosta, os grandes) |
 | A-07 | retoma o último alvo | `Caca` | na volta, o último alvo (vivo, no mesmo mundo, a ≤ 64 blocos) → a CACA; senão a PROCURA no último ponto | GameTest A-G1, A-G2 |
 | A-08 | o sol | `Caca` | em qualquer mundo com o dia: o relógio fora da faixa da noite (a `JanelaDaNoite` da V5, só lida) e o céu à vista → o grito e o ENTERRAR (sai do mundo); os GameTests com criatura ao ar livre põem a noite | os GameTests (de dia, ela se enterraria) |
 
