@@ -43,6 +43,10 @@ ARQUIVO_DO_CORPO = os.path.join(BIBLIOTECA, NOME_DO_CORPO + ".bbmodel")
 FORMATO = 1                     # a versão do formato da biblioteca (o doc 21); o leitor do pacote 2 confere
 FORMAS = ("a", "b", "c")
 POSES = ("de_pe", "rastejar", "rastejar_meio", "teto")      # as do criatura.py (POSES), na mesma ordem
+# os nomes das animações de um quadro no .bbmodel: o contrato com o pacote 2, a V2 e a V3 (o doc 21, 2.4)
+ANIMACOES_DAS_FORMAS = ("forma_a", "forma_b", "forma_c")
+ANIMACOES_DAS_POSES = ("pose_de_pe", "pose_rastejar", "pose_rastejar_meio", "pose_teto")
+assert ANIMACOES_DAS_FORMAS == tuple("forma_" + f for f in FORMAS) and ANIMACOES_DAS_POSES == tuple("pose_" + p for p in POSES)
 LADO_UV = 128                   # a textura da pele (o pacote 2: 4 a 8 de 128 x 128 por código)
 CHAO = 24.0                     # o Y do chão no modelo do jogo
 ESCALA = 0.9375                 # o desenho do jogador (PlayerRenderer.java:153-155) e o da criatura (o DesenhistaDaCriatura, o pacote 2)
@@ -280,7 +284,8 @@ def _rz(a):
 
 
 def rot_do_jogo(x, y, z):
-    """A matriz que o ModelPart aplica (radianos): Quaternionf.rotationZYX(zRot, yRot, xRot) = Rz·Ry·Rx (o Rx age primeiro)."""
+    """A matriz que o ModelPart aplica (radianos): Quaternionf.rotationZYX(zRot, yRot, xRot) = Rz·Ry·Rx (o Rx age primeiro; conferido em
+    19/11/2026 rodando o JOML 1.10.5 do jogo contra esta conta num vetor torto)."""
     return _rz(z) @ _ry(y) @ _rx(x)
 
 
