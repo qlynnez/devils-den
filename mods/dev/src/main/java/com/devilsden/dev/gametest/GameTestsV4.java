@@ -114,6 +114,20 @@ public class GameTestsV4 implements FabricGameTest {
 		}
 	}
 
+	/**
+	 * O chão de pedra na altura 0 do teste, de (x0, z0) a (x1, z1): o jogador de teste não tica (a conexão é falsa), então não cai, e fica
+	 * parado onde é posto. Posto em y = 1 sem chão, ele fica no ar, um bloco acima da grama, e o caminho até ele não fecha: o abrigo (o pacote
+	 * 2) lê isso como o jogador fora de alcance e cava até ele (a trapaça do buraco) em vez de a caça dar o bote (o 6º expresso, 20/11/2026: o
+	 * escudo nunca desarmado). Com o chão, o jogador fica de pé na mesma altura da criatura, e o caminho fecha.
+	 */
+	static void chao(GameTestHelper ajudante, int x0, int z0, int x1, int z1) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				ajudante.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+			}
+		}
+	}
+
 	/** O jogador de teste num ponto relativo, olhando para o giro dado (0: para +z). */
 	static ServerPlayer jogadorEm(GameTestHelper ajudante, BlockPos relativo, float giro) {
 		ServerPlayer jogador = GameTestsV0.jogadorEmSobrevivencia(ajudante);
@@ -178,6 +192,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void atordoaPeloAcumuladoEVoltaMudada(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4101L, jogador);
 		limpar(ajudante, c);
@@ -202,6 +217,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void oDanoGrandeSeEnterraEVolta(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4102L, jogador);
 		limpar(ajudante, c);
@@ -243,6 +259,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void oFogoAtordoaMaisERepeteMenos(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4103L, jogador);
 		limpar(ajudante, c);
@@ -292,6 +309,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void oGolpeSemEfeitoNaImunidade(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4104L, jogador);
 		limpar(ajudante, c);
@@ -324,6 +342,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void recuaDoFachoEFlanqueia(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -8, -8, 16, 16);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(4, 1, 4), 0.0F);
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH));
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(4, 1, 9), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA), jogador);
@@ -353,6 +372,7 @@ public class GameTestsV4 implements FabricGameTest {
 	public void oBoteDesarmaOEscudo(GameTestHelper ajudante) {
 		limpar(ajudante);
 		noite(ajudante);
+		chao(ajudante, -2, -2, 6, 11);
 		AtomicBoolean erguido = new AtomicBoolean(true);
 		ServerPlayer jogador = jogadorDeEscudo(ajudante, erguido);
 		por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
