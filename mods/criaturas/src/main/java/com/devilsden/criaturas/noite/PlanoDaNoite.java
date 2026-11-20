@@ -265,6 +265,19 @@ public final class PlanoDaNoite {
 		}
 		int faltam = alvo - (l.size() + avisos.size());
 		int de = p.primeiraPista + SINAIS_ENTRE;
+		// o mínimo (4) encaixado da esquerda: o espaço do alarme falso (≥ 120 s) não deixa o acaso sobrar lugar numa noite vazia
+		int minimo = Math.max(0, SINAIS_MIN - (l.size() + avisos.size()));
+		int cursor = de + s.entre(0, 30 * SEGUNDO);
+		for (int i = 0; i < minimo && faltam > 0; i++) {
+			int t = varrer(l, avisos, p, cursor, FALSO_ENTRE_MIN);
+			if (t == SEM) {
+				break;
+			}
+			l.add(new Sinal(t, !p.temCriatura(t), "livre"));
+			cursor = t + s.entre(0, 20 * SEGUNDO);
+			faltam--;
+		}
+		// os de sobra, ao acaso (o que não couber fica de fora: o mínimo já está)
 		for (int i = 0; i < faltam; i++) {
 			boolean posto = false;
 			for (int passada = 0; passada < 2 && !posto; passada++) {
@@ -286,6 +299,20 @@ public final class PlanoDaNoite {
 		}
 		l.sort((a, b) -> Integer.compare(a.relogio(), b.relogio()));
 		return l;
+	}
+
+	/** O 1º lugar livre a partir de {@code desde} (de segundo em segundo), com o alarme falso a ≥ {@code espaco} do outro; ou {@link #SEM}. */
+	static int varrer(List<Sinal> l, List<Integer> avisos, PlanoDaNoite p, int desde, int espaco) {
+		for (int t = desde; t <= SINAIS_ATE; t += SEGUNDO) {
+			if (!livre(l, avisos, t)) {
+				continue;
+			}
+			if (!p.temCriatura(t) && falsoPerto(l, t, espaco)) {
+				continue;
+			}
+			return t;
+		}
+		return SEM;
 	}
 
 	/** As quedas do vento sem caçada: 0 a 2, fora da caçada e longe dos outros eventos, ≥ 180 s uma da outra. */
