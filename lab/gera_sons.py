@@ -194,6 +194,14 @@ def atualiza_sounds_json(p):
     return escrever_se_mudou(SOUNDS_JSON, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
 
 
+def decodificado(exe, ogg, canais, taxa, com_pontas):
+    """O pico (dBFS) e a loudness (LUFS, no corpo, sem as pontas) do OGG decodificado: o que o jogo vai ler (acima de 0, ele corta)."""
+    bruto = subprocess.run([exe, "-v", "error", "-i", ogg, "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(bruto, np.float32).astype(np.float64).reshape(-1, canais)
+    corpo = x[int(VS.CRUZAMENTO_S * taxa):len(x) - int(VS.CRUZAMENTO_S * taxa)] if com_pontas else x
+    return float(20 * np.log10(np.max(np.abs(x)) + 1e-12)), VS.loudness(corpo, taxa)
+
+
 def gera_vento(exe):
     """As 4 camadas do vento novo: sintetiza (44,1 kHz), mede, reamostra para a taxa do arquivo, codifica; depois o manifesto e
     as linhas do sounds.json. Apaga o OGG da pasta vento/ que saiu do plano."""
@@ -204,22 +212,36 @@ def gera_vento(exe):
         for fam in ("cama", "dentro", "assobio", "rajada"):
             taxa, canais, q = VS.ARQUIVO[fam]
             for item in p[fam]:
-                x, corpo = VS.GERADORES[fam](item)
-                y = VS.reamostrar(x, taxa)
-                onda = os.path.join(tmp, item["id"] + ".wav")
-                wavfile.write(onda, taxa, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
                 destino = os.path.join(PASTA_VENTO, item["id"] + ".ogg")
-                subprocess.run([exe, "-y", "-loglevel", "error", "-i", onda, "-ac", str(canais), "-c:a", "libvorbis",
-                                "-q:a", str(q), "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", destino],
-                               check=True)
+                teto, ajuste, bruto = VS.PICO_MAX_DB, 0.0, VS.BRUTOS[fam](item)
+                for _ in range(8):      # o Vorbis sobe o pico e a loudness do ruido: confere o decodificado e corrige este arquivo
+                    x, corpo = VS.gerar(fam, item, teto, ajuste, bruto)
+                    y = VS.reamostrar(x, taxa)
+                    onda = os.path.join(tmp, item["id"] + ".wav")
+                    wavfile.write(onda, taxa, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
+                    subprocess.run([exe, "-y", "-loglevel", "error", "-i", onda, "-ac", str(canais), "-c:a", "libvorbis",
+                                    "-q:a", str(q), "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                                    destino], check=True)
+                    pico, lufs = decodificado(exe, destino, canais, taxa, VS.COM_PONTAS[fam])
+                    erro = lufs - VS.ALVO[fam]
+                    if pico <= VS.PICO_DECODIFICADO_MAX_DB and abs(erro) <= VS.TOLERANCIA_LU:
+                        break
+                    if pico > VS.PICO_DECODIFICADO_MAX_DB:
+                        teto -= pico - VS.PICO_DECODIFICADO_MAX_DB + 0.3
+                    if abs(erro) > VS.TOLERANCIA_LU:
+                        ajuste -= erro
+                else:
+                    raise SystemExit(f"  *** {item['id']}: o decodificado segue fora (pico {pico:.2f} dBFS, {lufs:.2f} LUFS)")
                 feitos.add(item["id"] + ".ogg")
                 medidas[item["id"]] = {"tiques": len(x) // VS.TIQUE, "segundos": round(len(x) / VS.TAXA, 4),
                                        "amostras": len(y), "taxa": taxa, "canais": canais,
-                                       "lufs": round(VS.loudness(x[corpo]), 2), "pico_dbfs": round(VS.pico_db(x), 2),
+                                       "lufs": round(lufs, 2), "pico_dbfs": round(VS.pico_db(x), 2),
+                                       "teto_dbfs": round(teto, 2), "ajuste_db": round(ajuste, 2),
+                                       "pico_decodificado_dbfs": round(pico, 2),
                                        "bytes": os.path.getsize(destino)}
                 m = medidas[item["id"]]
-                print(f"  vento/{item['id']}.ogg  {m['segundos']:6.2f} s  {m['lufs']:6.2f} LUFS  pico {m['pico_dbfs']:6.2f}"
-                      f"  {m['bytes'] // 1024} KB")
+                print(f"  vento/{item['id']}.ogg  {m['segundos']:6.2f} s  {m['lufs']:6.2f} LUFS  pico {m['pico_decodificado_dbfs']:6.2f}"
+                      f"  (o teto {m['teto_dbfs']:5.2f}, o ajuste {m['ajuste_db']:+.2f})  {m['bytes'] // 1024} KB")
     for velho in sorted(set(f for f in os.listdir(PASTA_VENTO) if f.endswith(".ogg")) - feitos):
         os.remove(os.path.join(PASTA_VENTO, velho))
         print(f"  apagado (saiu do plano): vento/{velho}")

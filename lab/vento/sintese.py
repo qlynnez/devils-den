@@ -22,6 +22,7 @@ import functools
 
 import numpy as np
 from scipy import signal
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
 
 TAXA = 44100
 TIQUE = TAXA // 20                      # 2205 amostras = 1 tique do jogo (50 ms)
@@ -36,7 +37,8 @@ LUFS_DE_HOJE = -25.0
 FOLGA_DB = 6.0
 VOLUME_DE_HOJE = 0.5
 ALVO = {"cama": LUFS_DE_HOJE + FOLGA_DB, "dentro": LUFS_DE_HOJE, "assobio": LUFS_DE_HOJE, "rajada": -18.0}
-PICO_MAX_DB = -1.0
+PICO_MAX_DB = -1.0                      # o teto do pico antes do Vorbis (o gerador desce, arquivo a arquivo, se o decodificado passar)
+PICO_DECODIFICADO_MAX_DB = -0.5         # o pico depois do Vorbis: o ruído codificado sobe o pico (medido: até +2,8 dB na cama q3)
 
 N_CAMA = 24
 TIQUES_MIN, TIQUES_MAX = 400, 800       # 20 a 40 s
@@ -188,19 +190,21 @@ def pontas_suaves(n, f=CRUZAMENTO):
     return g
 
 
-def limitar(x, teto_db=PICO_MAX_DB, joelho=0.6):
-    """O teto do pico, macio (tanh acima do joelho), só se o pico passar do teto."""
+def limitar(x, teto_db=PICO_MAX_DB, janela_s=0.005):
+    """O teto do pico por um GANHO suave, só onde o pico passa: o menor ganho da vizinhança (±5 ms), alisado pela média na mesma
+    janela; nenhum pico passa do teto, e a onda não é dobrada (o tanh na onda fazia o Vorbis tocar sino: cama_08, o teto de -6,2
+    dBFS ainda decodificava a -1,2 em 20/11/2026). Circular, como o laço do assobio."""
     teto = _db(teto_db)
-    a = np.abs(x)
+    a = np.abs(x) if x.ndim == 1 else np.abs(x).max(axis=1)
     if a.max() <= teto:
         return x
-    acima = a > joelho
-    y = x.copy()
-    y[acima] = np.sign(x[acima]) * (joelho + (teto - joelho) * np.tanh((a[acima] - joelho) / (teto - joelho)))
-    return y
+    w = 2 * int(janela_s * TAXA) + 1
+    g = minimum_filter1d(np.minimum(1.0, teto / np.maximum(a, 1e-12)), w, mode="wrap")
+    g = uniform_filter1d(g, w, mode="wrap")
+    return x * (g[:, None] if x.ndim == 2 else g)
 
 
-def acabar(x, alvo, com_pontas):
+def acabar(x, alvo, com_pontas, teto_db=PICO_MAX_DB):
     """As pontas (se for segmento), a loudness no alvo (medida no corpo, sem as pontas) e o teto do pico."""
     n = len(x)
     corpo = slice(0, n)
@@ -209,7 +213,7 @@ def acabar(x, alvo, com_pontas):
         x = x * (g[:, None] if x.ndim == 2 else g)
         corpo = slice(CRUZAMENTO, n - CRUZAMENTO)
     for _ in range(4):      # a porta de -70 LUFS muda com o ganho (a cauda quieta entra ou sai), e o teto tira um pouco: repete
-        x = limitar(x * _db(alvo - loudness(x[corpo])))
+        x = limitar(x * _db(alvo - loudness(x[corpo])), teto_db)
     return x, corpo
 
 
@@ -294,7 +298,7 @@ def _lufada(d, n, tremor):
     return a / np.median(a)
 
 
-def cama(item):
+def cama_bruto(item):
     """Um segmento da cama (fora): o grave largo, o meio que acende na lufada e, pelo timbre, o oco, o pó ou a areia; estéreo."""
     n = item["tiques"] * TIQUE
     d, rng = desenho(item["semente"], n, item["timbre"], item["forca"])
@@ -312,10 +316,10 @@ def cama(item):
     lado = para_audio(d["lado"], n)
     x[:, 0] *= np.sqrt(1.0 + lado)
     x[:, 1] *= np.sqrt(1.0 - lado)
-    return acabar(x, ALVO["cama"], True)
+    return x
 
 
-def dentro(item):
+def dentro_bruto(item):
     """A gêmea de dentro: as lufadas da cama (o tremor rápido alisado pela parede), o ruído fino próprio, o passa-baixa."""
     n = item["tiques"] * TIQUE
     d, _ = desenho(item["semente_da_lufada"], n, item["timbre"], item["forca"])
@@ -324,11 +328,11 @@ def dentro(item):
     lufada = _lufada(d, n, 0.35)
     x = ruido(rng, n, forma_grave, 2, 0.7) * lufada[:, None]
     x += _db(d["meio_db"]) * ruido(rng, n, forma_meio, 2, 0.7) * (lufada ** 1.6)[:, None]
-    return acabar(x, ALVO["dentro"], True)
+    return x
 
 
 # ------------------------------------------------------------------------------------------------- o assobio e as rajadas
-def assobio(item):
+def assobio_bruto(item):
     """Um laço do assobio (o vento nas frestas): 6 a 8 faixas estreitas de 480 a 1500 Hz que acendem e apagam devagar; tudo
     circular (a FFT e as curvas), então o fim emenda no começo amostra por amostra."""
     p = item["segundos"]
@@ -342,10 +346,10 @@ def assobio(item):
         env = np.maximum(suave(rng, nc, rng.uniform(2.5, 8.0)) - rng.uniform(0.3, 0.9), 0.0) ** 1.5
         y += rng.uniform(0.5, 1.0) * faixa * para_audio(env / (env.max() + 1e-12), n)
     y *= para_audio(_db(2.0 * suave(rng, nc, 10.0)), n)
-    return acabar(y, ALVO["assobio"], False)
+    return y
 
 
-def rajada(item):
+def rajada_bruto(item):
     """Uma rajada: o sopro (o ruído com o centro subindo junto com a força, pela STFT), o grave e, na com_areia, o chiado dos
     grãos; a dupla tem dois lóbulos, a longa sobe devagar. Mono, em tiques inteiros."""
     rng = np.random.default_rng(item["semente"])
@@ -389,10 +393,37 @@ def rajada(item):
         grao = np.clip(1.0 + 0.5 * para_audio(suave(rng, nc, 0.04), n), 0.15, None)
         areia = ruido(rng, n, vezes(passa_alta(rng.uniform(2000.0, 2800.0), 3), passa_baixa(rng.uniform(6000.0, 8500.0), 2)))
         x += _db(rng.uniform(-12.0, -6.0)) * norma(areia * env ** 2.2 * grao)
-    return acabar(x, ALVO["rajada"], False)
+    return x
+
+
+BRUTOS = {"cama": cama_bruto, "dentro": dentro_bruto, "assobio": assobio_bruto, "rajada": rajada_bruto}
+COM_PONTAS = {"cama": True, "dentro": True, "assobio": False, "rajada": False}
+
+
+def gerar(fam, item, teto_db=PICO_MAX_DB, ajuste_db=0.0, bruto=None):
+    """O arquivo pronto (antes do Vorbis): a síntese bruta (ou a já feita) com as pontas, a loudness no alvo + o ajuste e o teto.
+    O ajuste e o teto saem do gerador, arquivo a arquivo, pelo que o Vorbis devolve (a loudness e o pico decodificados)."""
+    return acabar(BRUTOS[fam](item) if bruto is None else bruto, ALVO[fam] + ajuste_db, COM_PONTAS[fam], teto_db)
+
+
+def cama(item, teto_db=PICO_MAX_DB, ajuste_db=0.0):
+    return gerar("cama", item, teto_db, ajuste_db)
+
+
+def dentro(item, teto_db=PICO_MAX_DB, ajuste_db=0.0):
+    return gerar("dentro", item, teto_db, ajuste_db)
+
+
+def assobio(item, teto_db=PICO_MAX_DB, ajuste_db=0.0):
+    return gerar("assobio", item, teto_db, ajuste_db)
+
+
+def rajada(item, teto_db=PICO_MAX_DB, ajuste_db=0.0):
+    return gerar("rajada", item, teto_db, ajuste_db)
 
 
 GERADORES = {"cama": cama, "dentro": dentro, "assobio": assobio, "rajada": rajada}
+TOLERANCIA_LU = 0.15                    # a loudness DECODIFICADA no alvo (o Vorbis sobe ~0,2 a 0,7 LU o ruído; medido em 20/11/2026)
 
 # O arquivo de cada família: a taxa, os canais e a qualidade do Vorbis. A síntese é a 44,1 kHz; o arquivo vai na menor taxa que
 # guarda o que a camada tem (a cama e a rajada com areia vão até ~8 kHz; a gêmea, abaixo de 800 Hz; o assobio, até ~2 kHz com o

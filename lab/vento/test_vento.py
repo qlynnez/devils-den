@@ -27,8 +27,8 @@ from vento import sintese as S  # noqa: E402
 
 SONS = P.PASTA_SONS
 ASSETS = os.path.dirname(SONS)
-MOD = os.path.dirname(os.path.dirname(os.path.dirname(ASSETS)))
-TAG_VENTO = os.path.join(MOD, "data", "devilsden_atmosfera", "tags", "worldgen", "biome", "vento.json")
+RECURSOS = os.path.dirname(os.path.dirname(ASSETS))
+TAG_VENTO = os.path.join(RECURSOS, "data", "devilsden_atmosfera", "tags", "worldgen", "biome", "vento.json")
 
 # os 6 sons de hoje, como estão no Git (o gerador os refaz iguais: conferido em 20/11/2026)
 HOJE_SHA1 = {
@@ -46,7 +46,7 @@ HOJE_EVENTOS = {
     "terremoto.tremor": {"subtitle": "subtitles.devilsden_atmosfera.tremor",
                          "sounds": ["devilsden_atmosfera:tremor_1", "devilsden_atmosfera:tremor_2"]},
 }
-TOL_LU = 0.5
+TOL_LU = S.TOLERANCIA_LU + 0.05     # a loudness do arquivo decodificado (o gerador a corrige pelo decodificado)
 
 
 @pytest.fixture(scope="module")
@@ -197,8 +197,12 @@ def test_a_loudness_e_o_pico_de_cada_arquivo(itens):
         if fam in ("cama", "dentro"):
             f = int(S.CRUZAMENTO_S * it["taxa"])
             corpo = x[f:len(x) - f]
-        assert abs(S.loudness(corpo, it["taxa"]) - S.ALVO[fam]) <= TOL_LU, it["id"]
-        assert np.max(np.abs(x)) < 1.0, f"{it['id']}: o decodificado bate no teto"
+        lufs = S.loudness(corpo, it["taxa"])
+        assert abs(lufs - S.ALVO[fam]) <= TOL_LU, f"{it['id']}: {lufs:.2f} LUFS"
+        assert abs(lufs - it["lufs"]) < 0.02, it["id"]
+        pico = 20 * np.log10(np.max(np.abs(x)))
+        assert pico <= S.PICO_DECODIFICADO_MAX_DB + 0.01, f"{it['id']}: o decodificado chega a {pico:.2f} dBFS (o jogo corta acima de 0)"
+        assert abs(pico - it["pico_decodificado_dbfs"]) < 0.02, it["id"]
 
 
 def test_as_pontas_comecam_e_acabam_no_silencio(man):
