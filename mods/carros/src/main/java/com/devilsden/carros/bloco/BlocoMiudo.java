@@ -2,17 +2,27 @@ package com.devilsden.carros.bloco;
 
 import java.util.Map;
 
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.carros.loot.MiudosQueGuardam;
 import com.devilsden.ruinas.bloco.Formas;
+import com.devilsden.ruinas.loot.Vasculhar;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -27,6 +37,10 @@ public class BlocoMiudo extends HorizontalDirectionalBlock {
 	public static final IntegerProperty FORMA = IntegerProperty.create("forma", 0, 2);
 	public static final IntegerProperty COR = IntegerProperty.create("cor", 0, 3);
 	private final Map<Direction, VoxelShape>[] formatos;
+	/** A regra do loot (MiudosQueGuardam), lida na primeira vez. */
+	@Nullable
+	private MiudosQueGuardam.Regra regra;
+	private boolean regraLida;
 
 	/** O bloco com o formato de cada forma ('norte': o da forma 0, 1 e 2, desenhado para o norte). */
 	@SuppressWarnings("unchecked")
@@ -48,6 +62,37 @@ public class BlocoMiudo extends HorizontalDirectionalBlock {
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
 		int f = Math.min(estado.getValue(FORMA), this.formatos.length - 1);
 		return this.formatos[f].get(estado.getValue(FACING));
+	}
+
+	/**
+	 * O clique (a L2 da Alpha jogável, o pacote 2, 20/11/2026): o miúdo que guarda (MiudosQueGuardam) se vasculha pelo Vasculhar da L0 (o
+	 * clique solta até 3 pilhas e passa à forma aberta, ou marca no anexo do chunk); a forma que já é o vazio pelo desenho responde "Já foi
+	 * revirado." sem sortear. O que não guarda deixa a mão fazer o de sempre.
+	 */
+	@Override
+	public InteractionResult use(BlockState estado, Level level, BlockPos pos, Player jogador, InteractionHand mao, BlockHitResult hit) {
+		MiudosQueGuardam.Regra r = this.regra();
+		if (r == null) {
+			return InteractionResult.PASS;
+		}
+		int forma = estado.getValue(FORMA);
+		boolean vazia = r.vazia(forma);
+		if (vazia && !level.isClientSide) {
+			// o aberto é o vazio: a marca primeiro, e o Vasculhar responde "Já foi revirado." sem sortear
+			Vasculhar.marcarComoVasculhado(level, pos);
+		}
+		BlockState aberta = vazia || r.formaAberta() < 0 ? null : estado.setValue(FORMA, r.formaAberta());
+		return Vasculhar.usar(level, pos, jogador, hit, r.tabela(), r.chance(), aberta);
+	}
+
+	/** A regra deste miúdo (pelo nome do registro; lida na primeira vez: no construtor o bloco ainda não tem nome), ou null. */
+	@Nullable
+	public MiudosQueGuardam.Regra regra() {
+		if (!this.regraLida) {
+			this.regra = MiudosQueGuardam.de(BuiltInRegistries.BLOCK.getKey(this).getPath());
+			this.regraLida = true;
+		}
+		return this.regra;
 	}
 
 	/** O estado do miúdo: a forma, a cor e o rumo (0 norte, 1 leste, 2 sul, 3 oeste). */

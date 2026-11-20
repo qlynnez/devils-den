@@ -1,8 +1,6 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
 atualizado: 20/11/2026
-cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; desde 20/11/2026, os móveis da decoração que guardam (a L1, o pacote 2: os tamanhos, o vasculhar, as camas; o /dd loot moveis, o GameTestsL1 e o roteiro alpha-l1p2); a L1, pacote 1 (a decoração: o LootNosMoveis nos 4 pontos e na barricada, a troca pelo papel e pelo nível, a rede de segurança, o LootNosMoveisTest)
-
 cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; e a frente L3 (as Ruínas guardam: o pacote guardam das Ruínas — CandidatosDasRuinas, RuinasQueGuardam —, os 23 candidatos guarda ou não e por quê, o clique pelo UseBlockCallback, os grupos de vários blocos, o bloco posto pelo jogador marcado, a tag vasculhaveis das Ruínas, o /dd loot ruinas, o CandidatosDasRuinasTest, o GameTestsL3 e o roteiro alpha-l3)
 ---
 
@@ -151,8 +149,27 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
 - **O sorteio na abertura:** o `LootTable.fill` do jogo, com o contexto CHEST, a origem no ponto clicado e o jogador (a sorte, o
   `THIS_ENTITY`), uma vez só; depois, os itens na ficha. Nenhuma tabela passa da tela (o "menor": 5 nos veículos, 9 na carga).
 - **Os comandos:** `/dd loot veiculos` (o `ComandosLootVeiculos` do dev: a vitrine, o provar, o abrir, a tela, o quebrar e o medir).
-- **O pacote 2** (a costura): o avião por seção, os trens, os contêineres de veículo, as máquinas e os miúdos entram no
-  `CompartimentosDoVeiculo.de` (o Carros) sem mexer no resto; a proposta deles está na lista-l2.md, seção 3.
+- **O pacote 2** (20/11/2026; a tabela por tipo, com a razão de cada um que fica fora, na lista-l2.md, a seção 3): **79 dos 142 tipos
+  guardam**; os 63 fora não têm um dentro (as asas, a deriva, o profundor e o motor dos aviões, as 27 peças soltas, o tanque, a gôndola, a
+  plataforma, a bicicleta, o caça, o reboque, a empilhadeira, o patinete, o gerador, a carroça e a bicicleta infantil).
+
+  | categoria | os compartimentos | as tabelas (lugares) |
+  |---|---|---|
+  | o avião, por seção (os jatos pela altura do clique: o porão embaixo do piso) | o nariz: a cabine e o porão da frente; os tonéis: o bagageiro de mão e o porão; o tonel da asa: o bagageiro; a cauda: a cozinha de bordo e o porão de trás; o turbo-hélice sem porão; a cabine do teco-teco e a do bimotor | `veiculos/cabine` (5), `veiculos/bagageiro` (18; o porão 27, o da frente 18), `veiculos/cozinha_de_bordo` (9) |
+  | os trens | a cabine da locomotiva; a carga do vagão fechado; o salão do vagão do metrô | `veiculos/cabine` (5), `carga/mercadoria` (27), `veiculos/bagageiro` (18) |
+  | os contêineres de veículo | a carga, pela porta de trás (a tampa) | `carga/mercadoria` (27) |
+  | as máquinas (27 das 32) | o cofre e a cabine do carro-forte; o compactador do caminhão de lixo; os armários dos bombeiros e da ambulância de caixa; o salão do articulado; a cabine das outras; o que o acessório põe (as malas, as caixas, o contêiner, o pallet, o bauleto, os alforjes, a caixa de entrega) | `veiculos/carro_forte` (9), `veiculos/viatura` (5), `vasculhar/lixo` (9), `veiculos/bombeiro` e `veiculos/ambulancia` (9), `veiculos/bagageiro`, `carga/mercadoria`, `veiculos/entrega`, `veiculos/cabine` |
+  | as peças que guardam | o contêiner de porão solto, as duas metades do carro partido, o shelter apeado | `veiculos/bagageiro` (18), `veiculos/portamalas` (9), `veiculos/cabine` (5), `veiculos/militar` (18) |
+
+- **O aberto é o vazio, também pelo acessório:** o compartimento que o acessório desenha aberto (as folhas abertas, o contêiner aberto, a
+  caixa aberta, a lateral rasgada, a porta do xadrez e a do shelter abertas ou arrancadas) nasce com a chance 0; o carro-forte queimado é
+  destroço (no máximo 7%).
+- **Os miúdos do Carros vasculham** (o `Vasculhar` desta página, pelo `BlocoMiudo.use`): 12 dos 20 guardam (a mala e as malas novas e
+  rachadas, a bolsa de viagem: `vasculhar/roupa`; o carrinho de bordo, o enterrado e a caixa de isopor: `vasculhar/comida`; o malote e o
+  estojo de violão: `vasculhar/geral`; a bolsa de resgate: `vasculhar/remedio`), de 25 a 45% por lugar; o clique solta até 3 pilhas e passa
+  à forma aberta (ou marca no anexo: a mala de bordo, o carrinho enterrado); a forma aberta, murcha ou estourada é o vazio pelo desenho. Os
+  12 entram na tag `devilsden_ruinas:vasculhaveis` (o arquivo do Carros).
+- **Os comandos do pacote 2:** `/dd loot veiculos vitrine2`, `provar2`, `aviao` e `miudos` (o `LootVeiculosPacote2` do dev).
 
 ## As provas
 
@@ -329,3 +346,31 @@ log; o worktree da L2):
   abertas 10 s depois; o sinal (a tampa aberta) nas fotos de perto; quebrar o sedã derramou os 2 itens dele.
 - **A chance no mundo:** no centro da metrópole, 138 veículos e 185 compartimentos do pacote 1: 51 com loot (27,6%) contra 25,6%
   esperados pelo tipo e pelo estado.
+
+**20/11/2026, a rodada `alpha-l2p2`** (o pacote 2; o mundo `teste_alpha_l2p2`, a semente 20261003, "criando o mundo" no log; o worktree da
+L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
+
+- **A vitrine2 cheia** (os 64 itens do pacote 2: as seções de avião, os trens, os contêineres, as máquinas, as peças, as variações dos
+  acessórios e 10 dos fora; todos com a ficha; "cheia" põe a tabela em todo compartimento e ignora o estado), cada um por trás e pela
+  frente, ou por baixo e por cima na seção de avião: **98 aberturas em 128 cliques**, todas na tela nossa (o funil 44, o 3 × 3 27, o baú de
+  18 19, o de 27 8). Os 30 cliques que não abrem são exatamente os da lista: a barriga do tonel da asa, as 3 seções fora, a traseira da
+  locomotiva, a frente dos 2 contêineres, o vagão-tanque e a gôndola, a traseira do auto de linha do metrô sem as caixas, a de trás das 4
+  cabines da frente, a frente da pá carregadeira e os 5 fora (o trator sem cabine, a empilhadeira, o gerador, a carroça, as poltronas). No
+  avião, o clique 16 px abaixo do eixo abriu o porão (18 no nariz, 27 no tonel e na cauda) e o de 8 px acima a cabine, o bagageiro ou a
+  cozinha. O sinal: a porta dos 2 contêineres, o cofre do carro-forte, o compactador, a caçamba da picape de comando e o porta-malas dos 2
+  sem teto passaram a ficha da porta aberta -1 a 2 (a foto do contêiner mostra a porta aberta e o vazio). 404 itens em 177 pilhas (a
+  carga do contêiner de 40: 80 algas em 13 pilhas; a do vagão fechado, maçãs).
+- **A tela não fecha sozinha:** a cabine da locomotiva aberta pela porta da frente, com o jogador a 9,49 blocos do bloco da ficha, e a
+  porta do contêiner de 40 a 7,28; 10 s depois, a mesma tela, o `stillValid` verdadeiro (a 1,25 bloco do ponto clicado).
+- **O jato médio inteiro** (as 8 cenas do `/dd aviao vitrine jato_medio`: 112 seções, cheio), 2.144 células clicadas pelo caminho do pedaço:
+  **102 (4,8%) caíram na seção vizinha, a dona** (o `acharMestre`), e o compartimento foi o dela; as telas da cozinha (9), dos porões (27 e
+  18), da cabine (5) e dos bagageiros (18) abriram. As asas, a deriva, o profundor e o motor não abriram nada.
+- **Os miúdos** (40 de cada, na forma fechada): os 12 que guardam passaram à forma aberta (ou, a mala de bordo e o carrinho enterrado, 40
+  de 40 marcados no anexo); **o 2º clique soltou 0 itens em todos**, e as formas vazias pelo desenho (60 cliques) também 0; os 8 fora não
+  mudaram. Acharam algo 97 de 480 (20,2%) contra 22,4% pela conta (a chance do lugar × o "há algo" da tabela do vasculhar: a roupa 0,59, a
+  comida 0,94, o geral 0,65, o remédio 0,69); o maior desvio, a bolsa de viagem (2 de 40 contra ~8).
+- **A chance no mundo** (o pátio do aeroporto, 441 chunks carregados, 170 veículos): **57 de 233 compartimentos com loot (24,5%) contra
+  25,2% esperados** pelo tipo e pelo estado de cada um. Do pacote 2: as seções do jato médio (5 de 16), a carreta de bagagem com as malas
+  (1 de 1), a carreta de contêiner com o contêiner ABERTO (0 de 1: o estado 0, o aberto pelo acessório no mundo), o pallet (0 de 1), a
+  escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o `/dd ferrovia ir trem` não achou um
+  pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2 e no GameTest.

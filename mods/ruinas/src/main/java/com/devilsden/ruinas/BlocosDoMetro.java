@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Aduela;
 import com.devilsden.ruinas.bloco.Azulejo;
 import com.devilsden.ruinas.bloco.Letreiro;
@@ -34,7 +36,7 @@ import net.minecraft.world.level.material.MapColor;
  */
 public final class BlocosDoMetro {
 	public static final Block AZULEJO = registrar("azulejo", new Azulejo(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
-			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
+			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SonsDosMateriais.tipo(Material.CERAMICA))));
 	public static final Block ADUELA = registrar("aduela", new Aduela(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY)
 			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F)));
 	/**
@@ -47,7 +49,7 @@ public final class BlocosDoMetro {
 	public static final Block LUMINARIA_DE_TETO = registrar("luminaria_de_teto", new LuminariaDeTeto(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(1.0F, 3.0F).sound(SoundType.LANTERN).noCollission().noOcclusion()));
 	public static final Block PLACA_DO_METRO = registrar("placa_do_metro", new Letreiro(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_BLUE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.METAL)));
+			.mapColor(MapColor.COLOR_BLUE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA))));
 
 	private BlocosDoMetro() {
 	}

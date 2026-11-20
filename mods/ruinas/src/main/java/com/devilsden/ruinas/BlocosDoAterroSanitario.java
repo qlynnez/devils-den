@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaVirada;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -27,11 +29,11 @@ public final class BlocosDoAterroSanitario {
 	public static final Block LIXO_COMPACTADO = registrar("lixo_compactado", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN)
 			.strength(0.9F).sound(SoundType.GRAVEL)));
 	public static final Block MANTA_DE_PEAD = registrar("manta_de_pead", new PecaVirada(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-			.strength(0.4F).sound(SoundType.WOOL).noOcclusion(), Block.box(0, 0, 0, 16, 1, 16)));
+			.strength(0.4F).sound(SonsDosMateriais.tipo(Material.PLASTICO)).noOcclusion(), Block.box(0, 0, 0, 16, 1, 16)));
 	public static final Block LODO_SECO = registrar("lodo_seco", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY)
 			.strength(0.7F).sound(SoundType.GRAVEL)));
 	public static final Block TAMPA_DE_DRENO = registrar("tampa_de_dreno", new PecaVirada(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion(), Block.box(3, 0, 3, 13, 9, 13)));
+			.strength(2.0F, 4.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion(), Block.box(3, 0, 3, 13, 9, 13)));
 
 	private BlocosDoAterroSanitario() {
 	}

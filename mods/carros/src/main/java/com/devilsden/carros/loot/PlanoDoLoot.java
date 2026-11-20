@@ -57,10 +57,18 @@ public final class PlanoDoLoot {
 		return planos;
 	}
 
-	/** A chance de o compartimento ter algo, pelo tipo (a do compartimento) e pelo estado da ficha. */
+	/**
+	 * A chance de o compartimento ter algo, pelo tipo (a do compartimento) e pelo estado da ficha. Desde o pacote 2 (20/11/2026): o
+	 * acessório que deixa o compartimento aberto no desenho (Compartimento.aberto: as folhas abertas, o contêiner aberto, a lateral rasgada,
+	 * a porta do xadrez ou do shelter aberta ou arrancada) também esvazia, e o carro-forte queimado é destroço.
+	 */
 	public static double chance(Compartimento k, Carro c) {
 		if (k.tampa() && c.portaAberta() == 2) {
 			// a tampa já estava aberta: o de dentro já foi levado
+			return 0;
+		}
+		if ((c.extras() & k.aberto()) != 0) {
+			// o acessório deixa o compartimento aberto: o aberto é o vazio
 			return 0;
 		}
 		double p = k.chance();
@@ -73,9 +81,12 @@ public final class PlanoDoLoot {
 		return p;
 	}
 
-	/** O destroço: sem as rodas (a carcaça despida do lixão, a lataria no chão), ou a ferrugem do destroço e do queimado (a seção de avião). */
+	/**
+	 * O destroço: sem as rodas (a carcaça despida do lixão, a lataria no chão), a ferrugem do destroço e do queimado (a seção de avião) ou
+	 * o acessório "queimado" (o carro-forte da 3C, desde o pacote 2).
+	 */
 	public static boolean destroco(Carro c) {
-		return c.rodas() == 2 || c.ferrugem() >= 4;
+		return c.rodas() == 2 || c.ferrugem() >= 4 || (c.extras() & c.tipo().bit("queimado")) != 0;
 	}
 
 	/** A semente do lugar: o mundo e a posição do bloco da ficha, com o sal da L2. */

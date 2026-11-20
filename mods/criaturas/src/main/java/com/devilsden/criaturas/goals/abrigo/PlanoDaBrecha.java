@@ -1,0 +1,129 @@
+package com.devilsden.criaturas.goals.abrigo;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.PathNavigationRegion;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.Path;
+
+/**
+ * O PLANO DA BRECHA (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo" 3): quando a caçada não tem caminho até o alvo, onde abrir. Um
+ * 2º caminho, só dela, com o avaliador no MODO BRECHA ({@link AvaliadorDaCriatura}): o que o JOGADOR pôs e ela pode abrir vira passagem, com
+ * o custo do tempo de roer (ela anda ~22 blocos para não roer um pedregulho: prefere a porta aberta, o vidro, a parede mais fina). A 1ª
+ * passagem do caminho é a brecha: as células da coluna do corpo dela ali (de baixo para cima) e o lugar de onde ela rói (o nó antes).
+ * <p>
+ * O caminho que não chega (o pilar, o buraco tampado) também serve: o nó mais perto do alvo é a base do pilar, ou o tampão. Sem passagem
+ * nenhuma, não há plano (o cavar e a saída de emergência cuidam).
+ */
+public final class PlanoDaBrecha {
+	/** Uma brecha: onde ficar, as células a abrir (de baixo para cima), se o caminho da brecha chega ao alvo, e o alvo. */
+	public record Plano(BlockPos ondeFicar, List<BlockPos> celulas, boolean chega, BlockPos alvo) {
+	}
+
+	private PlanoDaBrecha() {
+	}
+
+	/** O plano da brecha até o alvo, ou null (nenhuma passagem pelo que o jogador pôs). Só no servidor. */
+	@Nullable
+	public static Plano planejar(CriaturaDoVirus c, LivingEntity alvo, EstadoDoAbrigo estado) {
+		if (!(c.level() instanceof ServerLevel level)) {
+			return null;
+		}
+		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
+		long agora = level.getGameTime();
+		avaliador.definirEvitada(p -> estado.evitado(p, agora));
+		avaliador.fontes().atualizar(level, c.blockPosition(), alvo.blockPosition());
+		BlockPos alvoPos = chao(level, alvo.blockPosition());
+		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
+		int k = (int) seguir + 8;
+		BlockPos de = c.blockPosition();
+		PathNavigationRegion regiao = new PathNavigationRegion(level, de.offset(-k, -k, -k), de.offset(k, k, k));
+		long t0 = System.nanoTime();
+		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
+		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
+		if (caminho != null) {
+			int largura = Mth.floor(c.getBbWidth() + 1.0F);
+			int altura = Mth.floor(c.getBbHeight() + 1.0F);
+			for (int i = 1; i < caminho.getNodeCount(); i++) {
+				Node n = caminho.getNode(i);
+				if (n.type != BlockPathTypes.BREACH && n.type != BlockPathTypes.TRAPDOOR) {
+					continue;
+				}
+				List<BlockPos> celulas = celulas(level, n, largura, altura);
+				if (!celulas.isEmpty()) {
+					return new Plano(caminho.getNode(i - 1).asBlockPos(), celulas, caminho.canReach(), alvoPos);
+				}
+			}
+		}
+		return planoDoTampao(level, c, alvo);
+	}
+
+	/**
+	 * O buraco tampado: o alvo embaixo dela (a ≤ 8 blocos na horizontal), e o 1º bloco acima da cabeça dele (até 6 acima) é posto e ela pode
+	 * abrir: o tampão. Ela rói de cima dele. O caminho não acha o tampão porque sobe nele como num degrau (o tampão é chão para ela).
+	 */
+	@Nullable
+	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo) {
+		BlockPos t = alvo.blockPosition();
+		double dx = c.getX() - alvo.getX();
+		double dz = c.getZ() - alvo.getZ();
+		if (c.getY() < t.getY() + 1.5 || dx * dx + dz * dz > 64.0) {
+			return null;
+		}
+		for (int dy = 2; dy <= 6; dy++) {
+			BlockPos p = t.above(dy);
+			BlockState s = level.getBlockState(p);
+			if (s.getCollisionShape(level, p).isEmpty() && !TempoDeRoer.portaDeMadeira(s)) {
+				continue;
+			}
+			if (TempoDeRoer.tipo(level, p, s) == null) {
+				return null;
+			}
+			return new Plano(p.above(), List.of(p), false, t);
+		}
+		return null;
+	}
+
+	/**
+	 * As células do corpo dela no nó que ela pode abrir, de baixo para cima: o corpo ocupa {@code largura} × {@code largura} colunas a partir do
+	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}); a criatura larga (o genoma da V2: a largura até 1,26) abre a
+	 * brecha de 2 de largura.
+	 */
+	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura) {
+		List<BlockPos> celulas = new ArrayList<>(largura * largura * altura);
+		for (int dy = 0; dy < altura; dy++) {
+			for (int dx = 0; dx < largura; dx++) {
+				for (int dz = 0; dz < largura; dz++) {
+					BlockPos p = new BlockPos(n.x + dx, n.y + dy, n.z + dz);
+					if (TempoDeRoer.tipo(level, p, level.getBlockState(p)) != null) {
+						celulas.add(p);
+					}
+				}
+			}
+		}
+		return celulas;
+	}
+
+	/** O lugar do alvo no chão (o molde do {@code GroundPathNavigation.createPath}: o alvo no ar desce até o chão, no máximo 8 blocos). */
+	static BlockPos chao(ServerLevel level, BlockPos alvo) {
+		BlockPos p = alvo;
+		for (int i = 0; i < 8 && p.getY() > level.getMinBuildHeight() && level.getBlockState(p.below()).isAir(); i++) {
+			p = p.below();
+		}
+		return p;
+	}
+}

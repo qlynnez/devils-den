@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:bobina_de_aco",
+    "devilsden_ruinas:bomba_centrifuga",
+    "devilsden_ruinas:cacamba_de_escavadeira",
+    "devilsden_ruinas:caixa_eletronico",
+    "devilsden_ruinas:coluna_do_coreto",
+    "devilsden_ruinas:dentes_soltos",
+    "devilsden_ruinas:gavetas_do_cofre",
+    "devilsden_ruinas:gerador_de_campanha",
+    "devilsden_ruinas:hidrante_de_coluna",
+    "devilsden_ruinas:moitao",
+    "devilsden_ruinas:ourico",
+    "devilsden_ruinas:para_choque",
+    "devilsden_ruinas:porta_do_cofre",
+    "devilsden_ruinas:tampa_de_bueiro",
+    "devilsden_ruinas:terceiro_trilho",
+    "devilsden_ruinas:tombador_de_caminhao",
+    "devilsden_ruinas:trilho",
+    "devilsden_ruinas:trilho_na_curva",
+    "devilsden_ruinas:trilho_solto",
+    "devilsden_ruinas:valvula_de_volante",
+    "devilsden_ruinas:viga_de_metal",
+    "devilsden_ruinas:volante_do_britador"
+  ]
+}

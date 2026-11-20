@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_decoracao:bandeirinhas",
+    "devilsden_decoracao:caixa_de_papelao",
+    "devilsden_decoracao:caixa_na_laje",
+    "devilsden_decoracao:caixas_de_arquivo",
+    "devilsden_decoracao:cedulas_espalhadas",
+    "devilsden_decoracao:copo_descartavel",
+    "devilsden_decoracao:embalagem_de_comida",
+    "devilsden_decoracao:folha_presa",
+    "devilsden_decoracao:forro_caido",
+    "devilsden_decoracao:forro_pendurado",
+    "devilsden_decoracao:jornal_enrolado",
+    "devilsden_decoracao:jornal_no_chao",
+    "devilsden_decoracao:livros_caidos",
+    "devilsden_decoracao:lixo_espalhado",
+    "devilsden_decoracao:lixo_na_laje",
+    "devilsden_decoracao:miudos_dos_silos",
+    "devilsden_decoracao:papeis_espalhados",
+    "devilsden_decoracao:papelada",
+    "devilsden_decoracao:papelada_na_laje",
+    "devilsden_decoracao:pilha_de_jornais",
+    "devilsden_decoracao:produtos_no_chao",
+    "devilsden_decoracao:relogio_de_ponto",
+    "devilsden_decoracao:remedios_espalhados",
+    "devilsden_decoracao:revistas"
+  ]
+}

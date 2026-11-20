@@ -1,6 +1,7 @@
 package com.devilsden.criaturas;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.Sono;
 import com.devilsden.criaturas.som.SonsDaCriatura;
@@ -26,6 +27,8 @@ public class DevilsDenCriaturas implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		CriaturaDoVirus.registrar();
+		// o abrigo (a V4, pacote 2): o anexo da marca do posto ANTES do 1º chunk lido do disco, o apagar ao quebrar e o /dd do teste
+		MetasDoAbrigo.iniciar();
 		SonsDaCriatura.registrar();
 		Sono.iniciar();
 		DiretorDaNoite.iniciar();

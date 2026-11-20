@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaDeRua;
 import com.devilsden.ruinas.bloco.PecaVirada;
 
@@ -32,9 +34,9 @@ public final class BlocosDaPolicia {
 	public static final Block CONCERTINA = registrar("concertina", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.strength(2.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()));
 	public static final Block HOLOFOTE = registrar("holofote", new PecaVirada(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion(), Shapes.or(Block.box(4, 0, 6, 12, 3, 10), Block.box(3, 3, 1, 13, 13, 11))));
+			.strength(2.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion(), Shapes.or(Block.box(4, 0, 6, 12, 3, 10), Block.box(3, 3, 1, 13, 13, 11))));
 	public static final Block CONE = registrar("cone", new PecaDeRua(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
-			.strength(0.5F).sound(SoundType.WOOL).noOcclusion(), Block.box(3, 0, 3, 13, 12, 13), Block.box(3, 0, 3, 13, 10, 15)));
+			.strength(0.5F).sound(SonsDosMateriais.tipo(Material.PLASTICO)).noOcclusion(), Block.box(3, 0, 3, 13, 12, 13), Block.box(3, 0, 3, 13, 10, 15)));
 	public static final Block CAVALETE = registrar("cavalete", new PecaDeRua(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
 			.instrument(NoteBlockInstrument.BASS).strength(1.0F, 2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava(),
 			Shapes.or(Block.box(0, 8, 7, 16, 14, 9), Block.box(1, 0, 5, 3, 14, 11), Block.box(13, 0, 5, 15, 14, 11)),

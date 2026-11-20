@@ -94,6 +94,68 @@ class PlanoDoLootTest {
 		assertEquals(0.0, PlanoDoLoot.chance(banco, carro(TipoDeCarro.MOTO, 0, 2, -1, 0)), 1e-12);
 	}
 
+	/**
+	 * O ABERTO PELO ACESSÓRIO (o pacote 2, 20/11/2026; a lista-l2.md, a seção 3): o compartimento que o acessório desenha aberto nasce vazio
+	 * (as folhas abertas, a porta de correr aberta, o contêiner aberto, a caixa aberta, a lateral rasgada, a porta do xadrez e a do shelter
+	 * abertas, no chão ou arrancadas); com a porta fechada, a chance do tipo. O carro-forte queimado é destroço.
+	 */
+	@Test
+	void oAbertoPeloAcessorioEsvazia() {
+		record Caso(TipoDeCarro t, int extras, String nome, double chance) {
+		}
+		TipoDeCarro caixa = TipoDeCarro.AMBULANCIA_DE_CAIXA;
+		TipoDeCarro carreta = TipoDeCarro.CARRETA_DE_CONTEINER;
+		TipoDeCarro bici = TipoDeCarro.BICICLETA_DEPENADA;
+		TipoDeCarro forte = TipoDeCarro.CARRO_FORTE;
+		TipoDeCarro dupla = TipoDeCarro.PICAPE_DUPLA;
+		TipoDeCarro shelter = TipoDeCarro.CAMINHAO_COM_SHELTER;
+		int x = dupla.bit("xadrez");
+		int s = shelter.bit("shelter");
+		List<Caso> casos = List.of(
+				new Caso(caixa, caixa.bit("folhas_fechadas") | caixa.bit("porta_lateral_fechada"), "armario", 0.40),
+				new Caso(caixa, caixa.bit("folhas_abertas") | caixa.bit("porta_lateral_fechada"), "armario", 0),
+				new Caso(caixa, caixa.bit("folhas_fechadas") | caixa.bit("porta_lateral_aberta"), "armario", 0),
+				new Caso(carreta, carreta.bit("conteiner"), "conteiner", 0.40),
+				new Caso(carreta, carreta.bit("conteiner_aberto"), "conteiner", 0),
+				new Caso(bici, bici.bit("caixa"), "entrega", 0.40),
+				new Caso(bici, bici.bit("caixa_aberta"), "entrega", 0),
+				new Caso(forte, 0, "cofre", 0.40),
+				new Caso(forte, forte.bit("lateral_rasgada"), "cofre", 0),
+				new Caso(forte, forte.bit("queimado"), "cofre", PlanoDoLoot.CHANCE_DO_DESTROCO),
+				new Caso(forte, forte.bit("queimado"), "cabine", PlanoDoLoot.CHANCE_DO_DESTROCO),
+				new Caso(dupla, x | dupla.bit("xadrez_porta"), "xadrez", 0.40),
+				new Caso(dupla, x | dupla.bit("xadrez_porta_aberta"), "xadrez", 0),
+				new Caso(dupla, x, "xadrez", 0),
+				new Caso(shelter, s | shelter.bit("shelter_porta"), "shelter", 0.45),
+				new Caso(shelter, s | shelter.bit("shelter_porta_aberta"), "shelter", 0),
+				new Caso(shelter, s | shelter.bit("shelter_porta_no_chao"), "shelter", 0),
+				new Caso(shelter, s, "shelter", 0),
+				new Caso(TipoDeCarro.AMBULANCIA, TipoDeCarro.AMBULANCIA.bit("van_armario_aberto"), "armario", 0));
+		for (Caso k : casos) {
+			Carro c = carro(k.t(), k.extras(), -1, -1, 0);
+			Compartimento comp = null;
+			for (Compartimento q : CompartimentosDoVeiculo.de(k.t(), k.extras())) {
+				if (q.nome().equals(k.nome())) {
+					comp = q;
+				}
+			}
+			assertNotNull(comp, k.t().nome() + " sem o " + k.nome());
+			assertEquals(k.chance(), PlanoDoLoot.chance(comp, c), 1e-12, k.t().nome() + " " + k.nome() + " com os acessórios " + k.extras());
+			if (k.chance() == 0) {
+				for (int i = 0; i < 500; i++) {
+					for (PlanoDoLoot.Plano p : PlanoDoLoot.planejar(c, MUNDO, i * 7919L, false)) {
+						if (p.compartimento().nome().equals(k.nome())) {
+							assertNull(p.tabela(), k.t().nome() + " " + k.nome() + ": o aberto sorteou a tabela");
+						}
+					}
+				}
+			}
+		}
+		// o aberto pelo acessório não pega o compartimento vizinho: a cabine da ambulância de caixa com as folhas abertas segue com a chance
+		Carro aberta = carro(caixa, caixa.bit("folhas_abertas"), -1, -1, 0);
+		assertEquals(0.30, PlanoDoLoot.chance(CompartimentosDoVeiculo.de(caixa, aberta.extras()).get(1), aberta), 1e-12);
+	}
+
 	@Test
 	void aSementeEDoLugar() {
 		Carro c = carro(TipoDeCarro.VAN, 0, -1, -1, 0);

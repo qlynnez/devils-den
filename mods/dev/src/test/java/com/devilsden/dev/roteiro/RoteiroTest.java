@@ -335,6 +335,154 @@ class RoteiroTest {
 		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> 0, 4), 1e-4, "nada livre: o longe");
 	}
 
+	/**
+	 * OS PASSOS DO PACOTE 2 DA E1 (20/11/2026): o gravar (os segundos, o nome, os quadros por segundo entre os divisores de 20, a interface
+	 * e o fundo em qualquer ordem, até 2.400 quadros), o gravar_som (até 3.600 s, o fundo) e o volume (a categoria em português ou no nome
+	 * do jogo, de 0 a 1, antes ou depois do mundo); o gravar e o gravar_som vêm depois do mundo.
+	 */
+	@Test
+	void osPassosDoPacote2SeLeem() {
+		List<Passo> passos = Roteiro.ler(List.of(
+				"volume musica 0",
+				"mundo teste_alpha_e1p2 20261003",
+				"gravar 20 caca",
+				"gravar 120 noite 5 fundo interface",
+				"gravar_som 600 vento fundo",
+				"gravar_som 5 passos",
+				"volume ambient 0.25",
+				"sair"));
+		assertEquals(8, passos.size());
+		assertEquals("music", Roteiro.categoriaDeSom(passos.get(0)));
+		assertEquals(20, Roteiro.qpsDoGravar(passos.get(2)));
+		assertFalse(Roteiro.temOpcao(passos.get(2), "fundo"));
+		assertFalse(Roteiro.temOpcao(passos.get(2), "interface"));
+		assertEquals(5, Roteiro.qpsDoGravar(passos.get(3)));
+		assertTrue(Roteiro.temOpcao(passos.get(3), "fundo"));
+		assertTrue(Roteiro.temOpcao(passos.get(3), "interface"));
+		assertTrue(Roteiro.temOpcao(passos.get(4), "fundo"));
+		assertEquals(5, passos.get(5).inteiro(0));
+		assertEquals("ambient", Roteiro.categoriaDeSom(passos.get(6)));
+		assertEquals(0.25, passos.get(6).decimal(1));
+		Roteiro.ler(List.of("mundo x 1", "gravar 600 a 4", "gravar 120 b 20", "gravar 1 c 1 fundo", "gravar_som 3600 d"));
+		for (String errado : List.of("gravar 0 a", "gravar 601 a 1", "gravar 10 a/b", "gravar 10 a 3", "gravar 10 a 30", "gravar 10 a 020",
+				"gravar 10 a 5 10", "gravar 10 a fundo fundo", "gravar 10 a rapido", "gravar 121 a", "gravar 10", "gravar dez a",
+				"gravar_som 0 a", "gravar_som 3601 a", "gravar_som 10 a jogador", "gravar_som 10 a fundo fundo", "gravar_som 10 ../a",
+				"volume vento 1", "volume musica 1.5", "volume musica -0.1", "volume musica", "volume musica 1 2", "volume musica alto")) {
+			IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo x 1", errado)), errado);
+			assertTrue(e.getMessage().startsWith("linha 2"), e.getMessage());
+		}
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("gravar 10 a", "mundo x 1")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("gravar_som 10 a", "mundo x 1")));
+		for (String categoria : List.of("mestre", "musica", "discos", "clima", "blocos", "hostis", "neutros", "jogadores", "ambiente", "vozes")) {
+			assertTrue(Roteiro.CATEGORIAS_DE_SOM.containsKey(categoria), categoria);
+			assertTrue(Roteiro.CATEGORIAS_DE_SOM.containsKey(Roteiro.CATEGORIAS_DE_SOM.get(categoria)), "o nome do jogo também vale: " + categoria);
+		}
+	}
+
+	/**
+	 * O WAV DO ESCRITOR "WAVE" DO OPENAL SOFT (o pacote 2 da E1): o cabeçalho de 68 bytes que ele põe (o WAVE_FORMAT_EXTENSIBLE com os
+	 * tamanhos em 0xFFFFFFFF, de 48 kHz, 2 canais, 16 bits) se lê; a posição se alinha ao quadro de amostras e nunca cai antes dos dados; o
+	 * cabeçalho do trecho tem os tamanhos certos e se lê igual; o alsoft.ini dá o arquivo da seção [wave] e os drivers.
+	 */
+	@Test
+	void oWavDoEscritorSeLeEOTrechoSeCorta() {
+		java.nio.ByteBuffer b = java.nio.ByteBuffer.allocate(Wav.CABECALHO_DO_ESCRITOR).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+		b.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(-1).put("WAVE".getBytes(StandardCharsets.US_ASCII));
+		b.put("fmt ".getBytes(StandardCharsets.US_ASCII)).putInt(40).putShort((short) 0xFFFE).putShort((short) 2).putInt(48000)
+				.putInt(48000 * 4).putShort((short) 4).putShort((short) 16).putShort((short) 22).putShort((short) 16).putInt(3)
+				.putShort((short) 1).putShort((short) 0).putInt(0x00100000).putInt(0xAA000080).putInt(0x719B3800);
+		b.put("data".getBytes(StandardCharsets.US_ASCII)).putInt(-1);
+		Wav.Formato f = Wav.ler(b.array());
+		assertEquals(1, f.codigo(), "o subformato PCM do extensível");
+		assertEquals(2, f.canais());
+		assertEquals(48000, f.taxa());
+		assertEquals(16, f.bits());
+		assertEquals(4, f.bloco());
+		assertEquals(68, f.inicioDosDados());
+		assertEquals(192_000, f.bytesPorSegundo());
+		assertEquals(68 + 4 * 100, Wav.alinhar(f, 68 + 4 * 100 + 3), "para trás, no começo do quadro de amostras");
+		assertEquals(68, Wav.alinhar(f, 10), "nunca antes dos dados");
+		assertEquals(20 * 192_000, Wav.bytesDe(f, 20));
+		assertEquals(4, Wav.bytesDe(f, 1 / 48000.0));
+		assertEquals(1.5, f.segundos(288_000), 1e-12);
+		byte[] cab = Wav.cabecalho(f, 192_000);
+		assertEquals(68, cab.length);
+		Wav.Formato de = Wav.ler(cab);
+		assertEquals(f, de, "o trecho tem o mesmo fmt");
+		java.nio.ByteBuffer c = java.nio.ByteBuffer.wrap(cab).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+		assertEquals(68 - 8 + 192_000, c.getInt(4), "o tamanho do RIFF");
+		assertEquals(192_000, c.getInt(64), "o tamanho dos dados");
+		// o PCM simples (o fmt de 16 bytes) também
+		java.nio.ByteBuffer pcm = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+		pcm.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(36).put("WAVE".getBytes(StandardCharsets.US_ASCII));
+		pcm.put("fmt ".getBytes(StandardCharsets.US_ASCII)).putInt(16).putShort((short) 3).putShort((short) 1).putInt(44100).putInt(44100 * 4)
+				.putShort((short) 4).putShort((short) 32);
+		pcm.put("data".getBytes(StandardCharsets.US_ASCII)).putInt(0);
+		Wav.Formato flt = Wav.ler(pcm.array());
+		assertEquals(3, flt.codigo());
+		assertEquals(44, flt.inicioDosDados());
+		assertTrue(flt.descricao().contains("float"), flt.descricao());
+		assertThrows(IllegalArgumentException.class, () -> Wav.ler("RIFX0000WAVE".getBytes(StandardCharsets.US_ASCII)));
+		assertThrows(IllegalArgumentException.class, () -> Wav.ler(java.util.Arrays.copyOf(b.array(), 40)), "cortado antes do data");
+		// o alsoft.ini
+		List<String> ini = List.of("# o escritor", "[general]", "drivers = wave", "", "[wave]", "file = C:/a b/jogo.wav  # o WAV",
+				"[outra]", "file = nao.wav");
+		assertEquals("C:/a b/jogo.wav", Wav.arquivoDoIni(ini));
+		assertEquals("wave", Wav.valorDoIni(ini, "general", "drivers"));
+		assertEquals("C:/x.wav", Wav.arquivoDoIni(List.of("[WAVE]", "File=\"C:/x.wav\"")));
+		assertEquals(null, Wav.arquivoDoIni(List.of("file = solto.wav", "[wave]", "bformat = false")));
+		assertTrue(Wav.pedeWave("wave"));
+		assertTrue(Wav.pedeWave("wasapi, wave,"));
+		assertFalse(Wav.pedeWave("-wave"));
+		assertFalse(Wav.pedeWave(null));
+		assertFalse(Wav.pedeWave("wasapi"));
+	}
+
+	/**
+	 * A CAPTURA DO GRAVAR (o pacote 2 da E1): o fator da redução pela largura da janela (a tela cheia de 1.920 vira 960); a redução tira a
+	 * média de cada bloco, espelha de baixo para cima (o OpenGL entrega a linha de baixo primeiro) e passa de ABGR para RGB; o tique de cada
+	 * quadro pela hora.
+	 */
+	@Test
+	void aCapturaReduzEspelhaEMarcaAHora() {
+		assertEquals(2, Captura.fator(1920));
+		assertEquals(1, Captura.fator(854));
+		assertEquals(1, Captura.fator(1439));
+		assertEquals(2, Captura.fator(1440));
+		assertEquals(3, Captura.fator(2560));
+		assertEquals(1, Captura.fator(100));
+		// 4 x 2 em ABGR: a linha de BAIXO primeiro (y = 0 é a de baixo da tela)
+		int vermelho = 0xFF0000FF;
+		int verde = 0xFF00FF00;
+		int azul = 0xFFFF0000;
+		int[] abgr = {
+				vermelho, vermelho, azul, azul, // a linha de baixo
+				vermelho, verde, azul, 0xFF000000}; // a linha de cima
+		int[] igual = Captura.reduzir(abgr, 4, 2, 1);
+		assertEquals(8, igual.length);
+		assertEquals(0x00FF00, igual[1], "a linha de cima vem primeiro, e o verde ABGR vira 0x00FF00");
+		assertEquals(0xFF0000, igual[4], "o vermelho ABGR vira 0xFF0000");
+		assertEquals(0x0000FF, igual[6], "o azul ABGR vira 0x0000FF");
+		int[] metade = Captura.reduzir(abgr, 4, 2, 2);
+		assertEquals(2, metade.length);
+		assertEquals((255 * 3 + 2) / 4 << 16 | (255 + 2) / 4 << 8, metade[0], "a média do bloco: 3 vermelhos e 1 verde");
+		assertEquals((255 * 3 + 2) / 4, metade[1], "3 azuis e 1 preto");
+		assertEquals(2, Captura.reduzir(new int[15], 5, 3, 2).length, "5 x 3 vira 2 x 1: a sobra da borda fica de fora");
+		// um quadro a cada 20 / QPS tiques: 20 s dão 400 quadros a 20 por segundo e 100 a 5
+		for (int qps : Roteiro.QPS_DO_GRAVAR) {
+			int n = 0;
+			for (long t = 0; t < 400; t++) {
+				n += Captura.tiraNoTique(t, qps) ? 1 : 0;
+			}
+			assertEquals(20 * qps, n, "20 s a " + qps + " por segundo");
+		}
+		assertTrue(Captura.tiraNoTique(0, 1));
+		assertFalse(Captura.tiraNoTique(19, 1));
+		assertTrue(Captura.tiraNoTique(20, 1));
+		assertTrue(Captura.tiraNoTique(8, 5));
+		assertFalse(Captura.tiraNoTique(-4, 5));
+	}
+
 	/** O roteiro liga a chave da queda em toda metrópole antes do primeiro "mundo"? */
 	static boolean ligaAChave(List<Passo> passos) {
 		for (Passo p : passos) {

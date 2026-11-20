@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo e o formato da biblioteca de peças da V1, a variedade da V2, a caça da V4 e o diretor da V5)
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4 e o diretor da V5)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); a seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V6) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -17,6 +17,10 @@ vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura dua
 > 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026) e a seção 6 (a V5, pacote 1, o diretor, 20/11/2026). O pacote 2 da V1 (o Java)
 > completa a seção 2, o pacote 2 da V2 a seção 3, o pacote 2 da V5 (a calibração) a seção 6; a V3, a V6 e o pacote 2 da V4 (o abrigo)
 > escrevem as delas.
+
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1: o pacote 1, o lab, 19/11/2026, de 2.1 a 2.5; o
+> pacote 2, o Java, 20/11/2026, de 2.6 a 2.12) e a seção 3 (a V2, o pacote 1, 20/11/2026). O pacote 2 da V2 completa a seção 3; a V3
+> a V6 escrevem as seções delas.
 
 ## 1. O tronco (a V0)
 
@@ -280,7 +284,7 @@ batem com o Blender). Três regras:
   (ou a árvore do indivíduo já nasce na forma, com a caixa da forma e o caroço que não existe fora dela; a ilha da UV cabe a maior forma);
 - **as poses e as ações são absolutas, a partir do esqueleto reto** (o repouso do modelo), não diferenças de outra pose.
 
-A ordem por quadro (PROPOSTA ao pacote 2): o resetPose de todas as partes, a forma, a pose ou a ação (a V3), e as marcas (a V2).
+A ordem por quadro (a PROPOSTA ao pacote 2 era o resetPose de todas as partes, a forma, a pose ou a ação, e as marcas): a adotada, com a forma assada na árvore e o contrato da V0 (o fenótipo antes do animador), está na 2.7.
 
 **O que o leitor do jogo faz** (as regras do `ModeloDoCarro.grupo` do Carros, com a raiz no chão; o `corpo.montar` é o espelho):
 
@@ -331,12 +335,176 @@ trailer vira (dx, dz, dy)) e a `escala_do_jogo` ((kx, ky, kz) vira (kx, kz, ky))
   32 blocos cabe.
 - **A conta de vértices:** 149 cubos × 24 = 3.576 vértices por passada com todas as faces (o levantamento contou o mesmo).
 
-### 2.6 O que ainda não está aqui
+### 2.6 O corpo no jogo (o pacote 2, 20/11/2026)
 
-- **O pacote 2 da V1 (o Java):** a `BibliotecaDePecas` (o leitor acima), o `ModeloDaCriatura` (a árvore por indivíduo, o cache por semente),
-  a pele (4 a 8 texturas de 128 × 128 por código), o `DesenhistaDaCriatura` (a escala, o nível de detalhe, as faces de dentro cortadas, a
-  caixa de recorte), as duas chamadas vazias da V2 e da V3 e a medida do custo; a vitrine no jogo.
-- **A V2** (as famílias de partes e o fenótipo) e **a V3** (o rastejar procedural e as ações).
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V1.md` (o pacote 2); a lista: `lista-v1.md`, de V1.16 a V1.30. O ramo `alpha-v1p2`. Tudo
+além das palavras do dono é PROPOSTA (os números, as distâncias, as texturas).
+
+**Onde mora cada peça** (a família V-c; em `mods/criaturas/src/`). A conta pura fica no lado comum (`main/.../corpo/`), para o teste sem o
+jogo; o cliente (`client/.../client/`) só a transforma em `ModelPart` e desenha.
+
+| a peça | o arquivo | o que faz |
+|---|---|---|
+| o leitor | `corpo/LeitorDePecas`, `corpo/Peca` | o `.bbmodel` vira a `Peca` (os grupos, os cubos, os estados de um quadro); recusa em voz alta o formato que não é o 1, a resolução que não é 128 × 128, o nome repetido, o cubo girado, o cubo solto, o estado de mais de um quadro |
+| a receita | `corpo/Receita`, `corpo/Receitas` | a BASE da árvore: o `corpo_trailer` e a `forma_<letra>` do genoma (os estados assados) |
+| a montagem | `corpo/Montagem` | a receita vira o PLANO da árvore: os eixos (as regras da 2.4), os estados assados, a EDIÇÃO do indivíduo (o `Rascunho`, 2.7), o nível de detalhe, as faces de dentro, a memória pela conta |
+| a montagem do fenótipo | `corpo/MontagemDoFenotipo` (a chamada VAZIA, o arquivo da V2) | o fenótipo da V2 na árvore do indivíduo, uma vez por árvore (2.7) |
+| a guarda | `corpo/GuardaDeArvores` | uma árvore por semente e hash da volta, o teto e o descarte da mais velha pelo uso |
+| a pele | `corpo/Pele` e as texturas `textures/entity/criatura/pele_1..4.png`, `umida_1..4.png` (do `lab/gera_pele_criatura.py`) | a escolha e a tinta pelos genes da V2 (a textura, o preto, a umidade com a crosta) e o tom pela semente (o sal `0xA1FA_0101`) |
+| a biblioteca | `client/BibliotecaDePecas` | lê todo `*.bbmodel` da pasta no recarregar dos recursos (o F3+T relê); limpa as árvores |
+| a árvore | `client/ArvoreDaCriatura` | o plano em `ModelPart` pelos construtores públicos (`ModelPart.java:38`, `:207`; sem o `PartDefinition`); o mapa dos ossos; o reinício; os estados do quadro resolvidos; as partes do nível de detalhe |
+| as árvores guardadas | `client/CacheDeArvores` | o teto de 64; a árvore que não monta sai com o corpo do trailer, e sem ele com a CAIXA DE RESERVA (a criatura nunca fica invisível) |
+| o modelo | `client/ModeloDaCriatura` | o `root()` da vez, a ordem do quadro (2.7), a API da V2 e da V3, a tinta da 1ª passada |
+| o desenhista | `client/DesenhistaDaCriatura` | a escala, a pele, o nível de detalhe pela distância, a sombra pequena |
+| a 2ª passada | `client/CamadaUmida` | os escorridos e o brilho, só de perto |
+| a medida | `client/MedidorDoDesenho` | o tempo do quadro e o do desenho das criaturas, só com o arquivo `devilsden_medir_criaturas` na pasta do jogo |
+| os roteiros | `mods/dev/roteiros/alpha-v1.txt`, `alpha-v1-custo.txt` | a vitrine e o custo |
+
+A camada de modelo provisória da V0 (o `ModeloDaCriatura.CAMADA`, o `criarCamada` e a tabela das 91 partes) e a `pele_provisoria.png`
+saíram: a árvore vem da biblioteca.
+
+### 2.7 A ordem do quadro e os contratos com a V2 e a V3
+
+**A árvore por indivíduo.** Na 1ª vez que o cliente desenha uma criatura, a receita dela (`Receitas.de(genoma, volta)`: o corpo do trailer
+na forma do genoma) vira o plano (`Montagem.montar`), a `MontagemDoFenotipo` (a V2) o EDITA, e o plano vira a árvore, com a pele dos genes;
+ela fica guardada pela SEMENTE e pelo HASH DA VOLTA (duas com a mesma semente e voltas diferentes não se refazem a cada quadro), com o teto
+de 64 e o descarte da mais velha pelo uso; o F3+T (a biblioteca relida) limpa tudo. A FORMA DO GENOMA nasce assada na árvore (a posição e a
+escala do caroço viram o PartPose e a caixa dele: o caroço nasce do tamanho da forma, sem escala no `PoseStack`; o 6º braço some na A pelo
+`visible` do ombro), e o que a edição fizer também: o `resetPose` volta ao indivíduo, não ao corpo cru.
+
+**O quadro** (`ModeloDaCriatura.setupAnim`), nesta ordem:
+1. a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto com a forma e a edição), a escala 1 (ou a fixa da
+   parte) e o `visible` DE BASE. O `visible` volta sozinho a cada quadro: quem a V2 escondeu no quadro anterior aparece de novo (o javadoc do
+   `AplicaFenotipo`, "quem esconde, mostra", fica valendo de sobra). E a PELE do quadro (a da árvore) e a POSE DE PARTIDA (a do passo 4), que
+   o fenótipo e o animador podem trocar;
+2. o `AplicaFenotipo.aplicar(modelo, criatura)` (a V2);
+3. o `AnimadorDaCriatura.animar(modelo, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch)` (a V3);
+4. a POSE DE PARTIDA, se o fenótipo e o animador não a trocaram: a `pose_rastejar` da biblioteca, ou a `pose_de_pe` com a marca `DE_PE`
+   (`ModeloDaCriatura.posePadrao`). Como tudo do `KeyframeAnimations` SOMA (a posição, a rotação, a escala), somá-la depois do animador dá o
+   mesmo que antes; a V3 (ou a V2) a troca com `modelo.pose(nome)` ou a desliga com `modelo.pose(null)` (ela posou). Ela só mexe nas partes
+   DA BIBLIOTECA: o braço que a edição pôs com o nome de um do trailer não leva a pose do trailer (a V3 o anima). ⚑ A pose do trailer traz a
+   quebra do tronco e o giro da cabeça do trailer (o `tronco_b` e a `cabeca`); com o fenótipo da V2, que põe a quebra e o giro do genoma no
+   PartPose, as duas se SOMAM: a V2 ou a V3 trocam a pose (o `pose(null)` e a delas) quando o fenótipo entrar;
+5. o NÍVEL DE DETALHE do quadro (o desenhista o escolhe antes): esconde as partes FINO e DETALHE, por último, sobre o que a V2 e a V3
+   mostraram.
+
+**O que a V2 e a V3 usam** (no `ModeloDaCriatura`):
+
+| o quê | a chamada | a nota |
+|---|---|---|
+| a parte pelo nome | `parte(nome)` → `Optional<ModelPart>`; `partes()` (os nomes da árvore da vez) | os nomes do `Ossos`; os das famílias da V2; as subpartes `<osso>__detalhe` e `<osso>__fino` são do desenho |
+| o osso para o `KeyframeAnimations` | `getAnyDescendantWithName(nome)` usa o MAPA da árvore | o `KeyframeAnimations.animate(modelo, definicao, ms, 1.0F, vetor)` acha os ossos sem percorrer a árvore ("o cache do osso mora com a árvore") |
+| um estado de um quadro da biblioteca | `aplicarEstado(nome)`; `estados()` (as poses que a árvore conhece) | soma como o `KeyframeAnimations`; a escala que chega a 0 esconde a parte |
+| a pose de partida | `pose(nome)`, `pose(null)`, `pose()` | a V3, no animador (a V2, no fenótipo) |
+| a pele do quadro | `pele()`, `pele(Pele)` | a da árvore (os genes); a V2 a troca, se quiser |
+| o nível de detalhe | `nivel()` (0, 1, 2) | a V3 pode poupar a conta de longe |
+| a escala 0 | nunca no `PoseStack` (a conta da normal divide por zero) | esconda pelo `visible` |
+
+**A árvore do fenótipo (a V2; a nota do integrador de 20/11/2026).** O fenótipo da V2 (`Fenotipo.de(genoma, volta)`, o pacote 1 dela) é
+DADO; a árvore dele se monta na `MontagemDoFenotipo.montar(rascunho, genoma, volta)`, a chamada VAZIA da V1 que a V2 enche (o arquivo dela,
+como o `AplicaFenotipo`). Ela roda UMA vez por árvore (a semente e a volta), depois da forma assada e ANTES do fecho (o nível de detalhe e
+as faces de dentro valem para o que ela puser). O `Montagem.Rascunho` tem:
+
+| a chamada | o que faz | o fenótipo |
+|---|---|---|
+| `ajustar(osso, Montagem.Ajuste)` | os graus de base e os px no pivô vão para o PartPose (o `resetPose` volta a eles); a ESCALA DOS CUBOS em volta do pivô, nunca a do osso (que passaria aos filhos: `ModelPart.java:150-159`), e os caroços do osso vão junto (eles moram na superfície); o escondido (o osso e os filhos); o "sem cubos" (os filhos ficam) | o `Fenotipo.Ajuste`, campo a campo |
+| `mostrar(nome, visivel)` | o `visible` de base dito | o `braco_c_e_1` que a `forma_a` escondeu |
+| `tirar(nome)` | a parte e tudo o que pende dela saem; os nomes ficam livres | o `semBraco()`, o braço com o `doTrailer` falso, o toco e o broto |
+| `porCaixa(nome, pai, pivô, graus, caixa, nível)` | uma caixa nova (a UV na faixa de baixo da textura, linhas 88 a 128); o nível dado vale para a parte inteira | os segmentos, a palma e os dedos (FINO) dos braços novos, com os MESMOS nomes (`braco_<encaixe>_<n>`, `mao_<encaixe>`) |
+| `porPeca(nome, peça, pai, pivô, graus, escala)` | uma instância de uma peça da biblioteca (um grupo de cima, que vira `nome`; os subgrupos viram `nome_<subgrupo>`), com a escala nos cubos | as peças das famílias (`Fenotipo.FAMILIAS`, os `.bbmodel` do pacote 2 da V2) |
+| `superficie(osso, aoLongo, emVolta)` → `Lugar` | o lugar e a normal na casca da caixa do osso (a convenção do `Fenotipo`: 0 a base, 1 a ponta; 0 a frente, 0,25 a esquerda) | o lugar do encaixe e das partes |
+| `Montagem.grausParaNormal(n, giro)` | os graus que põem a parte de pé na normal (o −y do modelo) com o giro | o `giro` das partes |
+| `caixaDoOsso`, `tem`, `nomes`, `pai`, `filhos` | a leitura | — |
+
+O EXEMPLO é o `MontagemDoFenotipoTest.editar`: 2.000 fenótipos de verdade (a volta mudada em 1 de cada 4) montados assim, com CAIXAS no
+lugar das peças das famílias, sem nenhuma recusa e com toda parte e todo segmento do fenótipo na árvore (o tamanho medido na 2.11). As
+partes que a edição põe não recebem a pose do trailer (o quadro, passo 4). O nome do CUBO que começa com `fino`, `detalhe` ou `sempre`
+escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9). A pele sai dos genes (2.8).
+
+### 2.8 A pele
+
+- **As texturas** (128 × 128, em CINZA, feitas por código: `lab/gera_pele_criatura.py`): 4 BASES (`pele_<n>.png`: o fosco, o cinza de 112 a
+  156 num ruído fino de 2 a 8 texels, e a MANCHA ÚMIDA como o tom mais escuro, o cinza de 72 a 90, em manchas pequenas e escorridos que
+  se juntam em regiões: uma parte da pele seca, outra encharcada) e 4 CAMADAS ÚMIDAS (`umida_<n>.png`, recortadas: os escorridos mais
+  escuros que a base, o cinza de 56 a 68, e o BRILHO na ponta de ~40% deles, o cinza de 190 a 240, o úmido que "pega a luz" sem shader).
+  A proporção do molhado anda da base 1 à 4 (~10, 16, 22 e 28%); a maior mancha ligada (4 vizinhos) fica em 64 texels ou menos (a lição
+  [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]).
+- **A cor sai da tinta de cada passada** (o jeito do peixe tropical do jogo; nunca uma `DynamicTexture` por indivíduo, que guardaria um
+  `RenderType` para sempre, `RenderType.java:121-123`): a tinta nominal 0,25 leva o cinza 72 a 156 ao sRGB 18 a 39, a pele do Trailer 3.
+- **Os genes da V2** (`Pele.doFenotipo`: a pele do fenótipo, com a umidade já seca pela crosta): a BASE é a textura do gene (0 a 7) pelo resto
+  das 4 bases; a TINTA vai de 0,21 (o preto 0, o mais fundo) a 0,28 (o preto 1) e puxa para o quente de 3 a 9% pela semente (o sal
+  `0xA1FA_0101`; o trailer é quente: o vermelho acima, o azul abaixo); o sRGB final vai de ~14 a ~48. A UMIDADE abaixo de 0,2 não tem a
+  camada úmida (a pele seca, ~20%: a crosta); acima, escolhe a camada, da rala (1) à encharcada (4). As manchas do gene (10 a 40) ficam nas
+  bases (o molhado de 10 a 28%), não na conta. A camada úmida usa a tinta da base, um pouco mais fria (o molhado).
+- **As passadas**: a 1ª sempre (a base, tingida no `renderToBuffer` do modelo: o vermelho do golpe, o contorno do brilho e o invisível do
+  jogo seguem valendo); a 2ª (a `CamadaUmida`) só em quem tem a camada e só no nível de detalhe 0; nunca 3. Cada textura sai entre 5 e 80%
+  das criaturas (o `PeleTest`, nos genes de 10.000 genomas).
+- **O brilho úmido de verdade** (o especular, o verniz do trailer) só com shader que leia um mapa especular: é da G2 (a criatura no
+  `entity.properties`); a máscara do molhado é o tom mais escuro da base (o cinza ≤ 90) e o escuro da úmida.
+
+### 2.9 O nível de detalhe, as faces de dentro e o desenho
+
+- **O nível de detalhe pelo TIPO** (nunca só pela medida, que apagaria os braços, 2.5). Num osso, o maior cubo (o volume) é SEMPRE; os
+  outros cubos das MÃOS são FINO (os 26 dedos); os outros, DETALHE (os nós das juntas, os calombos dos braços e do tronco). O caroço vai
+  inteiro: FINO abaixo de 1,5 px no maior lado, DETALHE abaixo de 3 px, SEMPRE acima. Os cubos DETALHE e FINO de um osso vão para as
+  subpartes `<osso>__detalhe` e `<osso>__fino`, com o PartPose zero (o mesmo lugar do osso, que elas seguem em toda pose).
+- **As distâncias**: o FINO some além de 14 blocos; o DETALHE além de 32 (a SILHUETA: um cubo por osso e os caroços grandes); a distância é
+  a da câmera ÷ o tamanho do genoma, com a histerese de 1 bloco (`Montagem.nivel`: a criatura parada na divisa não pisca). Todo osso que
+  tem cubo guarda uma caixa: os braços nunca somem.
+- **As faces de dentro**: a face de um cubo coberta por outro cubo DO MESMO OSSO (o mesmo lugar em toda pose) sai do conjunto de faces do
+  `addBox` (`ModelPart.java:248-269`), desde que quem cobre nunca suma antes de quem é coberto; o caroço é parte própria e não corta nada (a
+  V2 pode escalá-lo no quadro).
+- **A escala** 0,9375 (o pixel do jogador) × o tamanho do genoma, no gancho `scale`; **a sombra** do chão 0,45 × o tamanho (o corpo
+  rastejando passa da caixa, e a sombra do jogo é um borrão redondo).
+
+### 2.10 Como rodar
+
+```
+python lab/gera_pele_criatura.py              # escreve as 8 texturas e diz as medidas
+python lab/gera_pele_criatura.py --conferir   # as texturas do mod estão em dia?
+python lab/gera_pele_criatura.py --previa     # e a prancha (C:\Users\pedro\.devilsden-build\previas\criaturas\pele_v1p2.png)
+gradlew.bat :criaturas:test --tests com.devilsden.criaturas.MontagemTest --tests com.devilsden.criaturas.PeleTest
+bash rodada_em.sh <worktree> <pasta> alpha-v1          # a vitrine (as fotos v1_*)
+bash maquina_sozinha.sh V1-p2 bash rodada_em.sh <worktree> <pasta> alpha-v1-custo     # o custo (com a marca na run)
+```
+
+Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do jogo) liga o `MedidorDoDesenho`; no `options.txt` da run,
+`enableVsync:false` e `maxFps:260` (o quadro sem a trava do monitor).
+
+### 2.11 O que o medido mostrou (o pacote 2, 20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| os testes sem o jogo (`:criaturas:test`: o `MontagemTest`, o `PeleTest`, o `MontagemDoFenotipoTest`) | 20 de 20 (a vaga leve, 04:25); o cliente compila |
+| a biblioteca no jogo (a rodada `alpha-v1`, o mundo `teste_alpha_v1`: "criando o mundo" 1) | 1 peça lida (o `corpo_trailer`, 7 estados), 0 recusadas; nenhum "Failed to load model" nem "Invalid rotation"; as exceções do log, só as do Realms (a conta de teste) |
+| as árvores das 3 formas (o log do jogo) | 118 partes (as 91 e 27 subpartes do nível de detalhe), 149 cubos, 35 faces cortadas; as caixas nos níveis 0/1/2: a A 129/91/49, a B 146/110/56, a C 147/109/54; os vértices de uma passada: a A 2.964/2.136/1.176, a B 3.364/2.584/1.344, a C 3.388/2.560/1.296; ~228 KB por árvore pela conta (o teto de 64: ~15 MB) |
+| as alturas (o teste, a forma assada contra o lab) | de pé 2,183, 2,159 e 2,242 m; rastejando 1,213, 1,306 e 1,268; o topo do reto 2,556, 2,602 e 2,532: todas a ± 0,003 m das do lab |
+| a silhueta (o nível 2) | 49 a 56 caixas (o plano dizia ~40: a regra do tipo guarda um cubo por osso, e os braços nunca somem) |
+| a pele (10.000 genomas da V2) | as bases em 25, 24, 26 e 25%; a camada úmida (nenhuma, 1 a 4) em 20, 20, 20, 20 e 20%; o sRGB final de 13,8 a 47,5 |
+| as texturas | as bases: o molhado 10, 16, 22 e 28%, a maior mancha de 49 a 64 texels; as úmidas: cobrem de 2,8 a 8,3%, o brilho de 0,2 a 0,6%, a maior mancha de 17 a 61 |
+| os 2.000 fenótipos da V2 montados pelo rascunho (as caixas no lugar das peças das famílias; a volta mudada em 1 de cada 4) | nenhuma recusa, nenhum nome repetido, toda parte e todo segmento na árvore; 7.848 braços novos e 1.920 do trailer (os inteiros); 16,1 partes por criatura; os cubos: a mediana 140, o p95 181, o máximo 211; as caixas no nível 0: 125, 167 e 202; no 1: 94, 119 e 143; no 2: 54, 73 e 92; os vértices de uma passada no nível 0: 2.956, 3.944 e 4.792; a memória: 225, 290 e 341 KB (o teto de 64: ~19 MB no p95) |
+| a vitrine (22 fotos) | com a visão noturna, rastejando e de pé, de frente e de lado, a 8 e a 3 blocos (as formas a, b e c: as sementes 20261129, 20261126 e 20261124, a escala ~1,02); de noite sem ela, no brilho padrão; e com a tocha a ~3 blocos. As pranchas, fora do Git: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v1p2_*.jpg`. O corpo do trailer aparece inteiro e preto; de noite sem a visão noturna ela é uma sombra contra o concreto claro; na tocha, cinza-escura, com o volume dos blocos |
+| o custo do desenho (a rodada `alpha-v1-custo`, 20/11/2026 08:36; o `MedidorDoDesenho`, janelas de 10 s; de noite, sem a visão noturna; a janela de 854 × 480, sem a sincronia vertical e sem o teto de quadros; sem o Sodium e o Iris) — ⚑ INDICATIVO: sem a máquina sozinha (abaixo) | 0 criaturas: o quadro de 1,03 ms (~970 FPS; no fim, 0,96 a 1,03: sem deriva). 5 de perto (o nível 0, as 2 passadas): o quadro de 2,26 a 2,33 ms (~435 FPS), o desenho delas 1,24 a 1,26 ms (~0,25 ms cada), 33.736 vértices. 10 de perto: 3,42 a 3,74 ms (~280 FPS), o desenho 2,28 a 2,43 ms, 60.696 vértices. 20 (11 no nível 0 e 9 no 1): 5,16 a 5,31 ms (~190 FPS), o desenho 3,77 ms, 88.440 vértices. As mesmas 20 de meia distância (1/18/1): 3,81 a 4,54 ms, o desenho 2,61 a 3,04 ms, 52.600 vértices. De longe (0/2/18): 2,67 a 2,75 ms (~370 FPS), o desenho 1,58 a 1,60 ms (~0,08 ms cada), 28.352 vértices |
+| o orçamento (a conta do medido) | o desenho custa ~40 a 55 ns por vértice montado na CPU (o caminho do `ModelPart` do jogo); a criatura de perto, com as 2 passadas, ~0,25 ms; de meia distância (1 passada, sem os dedos), ~0,15 ms; de longe (a silhueta), ~0,08 ms. O diretor põe 1 a 3 caçando: ≤ ~0,8 ms por quadro de perto (o quadro de 60 FPS tem 16,7). A árvore do fenótipo da V2 no p95 (3.944 vértices por passada) fica em ~0,3 ms de perto. O teto que fica: a árvore de perto em ~4.800 vértices por passada (~200 caixas, o máximo dos 2.000 fenótipos) e ≤ 5 de perto ao mesmo tempo (~1,5 ms) |
+| a medida com a máquina sozinha | ⚑ NÃO RODOU: o `maquina_sozinha.sh` (com a senha 04:42) não sossegou em 600 s por um `Gradle Worker Daemon` ocioso (o `GradleWorkerMain`, 0% de CPU) que o daemon do Gradle guarda para reusar: o `maquina.py` o conta como "executor de testes" e ocupa sempre (a nota ao integrador). A medida parou para não segurar a fila; o roteiro e a marca estão prontos para rodar de novo |
+
+### 2.12 O que ainda não está aqui
+
+- **A árvore do fenótipo** (a `MontagemDoFenotipo`, vazia) e **as peças das famílias** (`lab/criaturas/partes_*.py`): o pacote 2 da V2. O
+  exemplo de como montar com o rascunho é o `MontagemDoFenotipoTest.editar` (as caixas no lugar das peças).
+- **O rastejar e as ações** (o `AnimadorDaCriatura` e o leitor das ações): a V3. Até lá, a pose de partida é a do trailer, com as mãos 0,153 m
+  dentro do chão (2.5) e a quebra e o giro do trailer, que se somam aos do fenótipo quando ele entrar (2.7, o passo 4). A pose do teto (a
+  marca `NO_TETO`) não entra na pose de partida: sem o giro da cena ela não fica no teto (a V3).
+- **O brilho úmido de verdade** (o especular, o verniz do trailer): só com shader que leia um mapa especular (a G2; a máscara do molhado é o
+  tom mais escuro da base).
+- **O FPS com o Sodium e o Iris**: a G0 ainda não os pôs; o `MedidorDoDesenho` mede com eles quando entrarem. A medida da E1 (o
+  `medir_fps`) não estava no main: a do custo usou o `MedidorDoDesenho` (o quadro de um fim do desenho do mundo ao outro e o desenho das
+  criaturas dentro dele).
+- **A medida do custo com a máquina sozinha**: a de 2.11 é INDICATIVA (uma rodada comum); a da máquina sozinha ficou presa no
+  `Gradle Worker Daemon` ocioso que o `maquina.py` conta como ocupado. Para rodar: o arquivo vazio `devilsden_medir_criaturas` e o
+  `options.txt` (`enableVsync:false`, `maxFps:260`) na `run`, e `bash maquina_sozinha.sh V1-p2 bash rodada_em.sh <worktree> <pasta>
+  alpha-v1-custo`.
+- **A memória da árvore** é a conta dos objetos (2.11), não um perfil da memória do jogo.
 
 ## 3. A variedade (a V2)
 
@@ -526,6 +694,134 @@ Nenhuma faixa em 0% ou 100% em noite nenhuma; da noite 30 em diante, o mesmo pes
 - **O `/dd criatura`** (o dev da V0) mostra a assinatura como número; o `Assinaturas.texto` a dá em palavras (a troca é uma linha da família
   dev-v0).
 
+## 4. O abrigo (a V4, pacote 2)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 2); a lista: `docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md`. O dono:
+"A fraqueza dela vai ser o fogo, calor e a luz do sol" ([[../design/03-alpha-jogavel]]); a Q12 (a) e a Q17 seguem o padrão do plano (a
+fogueira apaga sozinha sem lenha; ela rói só o que o JOGADOR pôs, da 2ª noite). Tudo além das palavras do dono é PROPOSTA (os números, os
+textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (a V4, pacote 1).
+
+### 4.1 Onde mora cada peça
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/.../criaturas/`) | a família |
+|---|---|---|
+| a navegação (a do chão ou a da aranha, pelo gene) | `navegacao/NavegacaoDaCriatura`, `NavegacaoDoChao`, `NavegacaoQueEscala` | V-n |
+| o avaliador do caminho (o calor, a luz, o modo brecha) | `navegacao/AvaliadorDaCriatura`, `CustosDoCaminho`, `FontesDeCalor`, `MedidaDasBuscas` | V-n |
+| as metas do abrigo e o estado | `goals/abrigo/MetasDoAbrigo`, `EstadoDoAbrigo`, `RoerOAbrigo`, `PlanoDaBrecha`, `TempoDeRoer`, `FugirDoCalor`, `SaidaDeEmergencia`, `TrapacasDoAbrigo`, `LugaresDeSair` | V-f |
+| a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
+| a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
+| os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
+| a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
+| o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (20 testes: 18 com criatura, cada um num lote próprio; 2 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java` | V-f |
+| o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
+
+O `onInitialize` do mod chama o `MetasDoAbrigo.iniciar()` (uma linha no registro, a família V-d): o anexo da marca precisa existir ANTES do 1º
+chunk lido do disco (o anexo de tipo desconhecido é jogado fora na leitura).
+
+### 4.2 O caminho enxerga o calor e a luz
+
+FATO: o jogo só marca o perigo do fogo no bloco vizinho (`WalkNodeEvaluator.java:477-495`), e a luz não entra no tipo do nó (o avaliador lê
+uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, entregue pelo `createPathFinder` das duas navegações):
+- **a fogueira ACESA fecha os nós a ≤ R blocos** (R de 4 a 6 por criatura, a semente com o sal `0xA1FA_0480`). O plano dizia "custo muito
+  alto"; fechado, porque o jogador fica DENTRO do raio, e com custo todo caminho até ele passaria pelo raio. A fogueira em cujo raio ela já
+  está fica de fora da busca (senão ela nem sairia), e a meta `FugirDoCalor` (prioridade 1) a tira de lá;
+- **a luz de bloco ≥ 8 custa** 1,5 por nó (de 8 a 11) e 3 (de 12 a 15), lida do `Level` no fio do servidor: ela prefere o escuro, mas passa;
+- **a lava, o magma e o fogo do chão: ela não pisa** (os custos da criatura: `LAVA` e `DAMAGE_FIRE` fechados) **e não há raio** (o
+  `DANGER_FIRE`, o vizinho do fogo, custa 0): ela anda rente à lava;
+- **as fontes** (`FontesDeCalor`): as entidades de bloco `CAMPFIRE` acesas dos chunks já carregados num cubo de ±12 em volta dela e do
+  alvo, refeitas a cada 10 tiques (ler as entidades de bloco custa menos que o cubo de 13 do plano bloco a bloco);
+- **a medida** (`MedidaDasBuscas`): os nós visitados e o tempo de cada busca; o teto é o do jogo, o seguir × 16 = 768.
+
+### 4.3 A fogueira que queima lenha
+
+FATO: a fogueira do jogo nunca apaga sozinha. Nas duas (a comum e a das almas): acesa pela 1ª vez, a lenha da receita dá de 3 a 6 min; o
+clique com tora, tábua ou carvão (a tag `devilsden_criaturas:lenha`, a madeira morta da Terra junto) soma de 2 a 4 min até o teto de 12 a 15
+min (o teto de cada fogueira sai da posição; cheia, recusa sem gastar), acesa ou apagada; acabou, apaga (o `LIT` falso, o chiado); acesa de
+novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: a tocha presa no bloco que
+ela rói está "na brecha", e ela troca de parede antes.
+
+### 4.4 A marca do posto
+
+Um anexo de chunk (`devilsden_criaturas:postos`, a API de anexos da Fabric 0.92.12, experimental): {o bloco: [as posições]} que o JOGADOR pôs.
+Grava no `BlockItem.place` (um `@WrapOperation` no `placeBlock`: as duas metades da porta e da cama), só com jogador; apaga no
+`PlayerBlockBreakEvents.AFTER`; toda mudança chama o `setUnsaved(true)`. Vale só se o lugar ainda tem o bloco que o jogador pôs: a marca velha
+(o pistão, a explosão, o bloco que caiu, o que mudou sozinho) some quando lida. O que não se marca não se rói (o erro a favor do jogador; os
+casos na lista, C). O anexo só existe nos chunks em que o jogador pôs: nenhuma digital muda.
+
+### 4.5 O roer, as portas e o vidro
+
+Quando a caçada não tem caminho até o alvo (a ≤ 32 blocos), o `PlanoDaBrecha` faz um 2º caminho, só dela, com o avaliador no MODO BRECHA: o
+que o jogador pôs e ela pode abrir vira passagem (`BlockPathTypes.BREACH`, que o chão do jogo nunca usa), com o custo de 0,5 por segundo de
+roer (ela anda ~11 blocos para não roer um pedregulho de 22,5 s, e prefere a porta, o vidro, a parede mais fina); a passagem só é tentada
+quando o vizinho do jeito do jogo não serve, e o degrau de 1 bloco posto continua sendo subido. A 1ª passagem do caminho é a brecha. O buraco
+tampado tem um plano à parte (o tampão é chão para o caminho): o 1º bloco posto acima da cabeça do alvo.
+
+| a noite | a porta de madeira posta | o vidro posto | o resto posto | o gerado |
+|---|---|---|---|---|
+| N1 | só apanha (uma batida a cada 1 a 1,5 s) | só arranha | só arranha | nunca |
+| N2 em diante | abre em 6 a 10 s, com o rangido, e fica aberta | quebra em 1 a 2 s | pela dureza: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10, nunca | nunca |
+
+Na N1 ela troca de lugar a cada 15 a 30 s. A noite pesada: tudo 30% mais rápido (÷ 1,3). O que dá luz não se rói. A rachadura é o
+`destroyBlockProgress` (os dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1). **A luz na brecha**
+(uma fonte de luz no cubo 3 × 3 × 3 em volta da célula, ou o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão) a faz largar: a rachadura some e o
+lugar (2 blocos em volta) fica evitado 45 s. A tocha de dentro, longe da brecha, não para nada. **O pilar:** roída a célula da coluna posta
+debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo.
+
+### 4.6 As trapaças e a saída de emergência
+
+- **O buraco e o túnel** (da N2): sem caminho, sem brecha e a ≤ 10 blocos do alvo, ela cava e sai na célula livre mais perto dele (sem pegar
+  o corpo dele), senão no chão mole a ≤ 2 blocos, senão na pedra a ≤ 2 blocos: de dentro da terra, imune a sufocar, sem mudar nada do mundo;
+  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair.
+- **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
+- **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
+  fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos do alvo, fora da vista dele, de preferência no
+  escuro. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
+- **A queda, o sufocar e o cacto:** imune (a V0). **A emboscada no teto:** a parte 2 (declarada).
+
+O enterrar é o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1: o ENTERRANDO, a SUMIDA invisível e invulnerável, e o
+EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido (o aviso, ~3 s antes de ela sair).
+
+### 4.7 Os contratos
+
+| com | o quê |
+|---|---|
+| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação do roer (104) e do bater (105) propostos (hoje o `swing`) |
+| a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
+| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha (hoje os sons do jogo) |
+| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 104 e 105 a pedir ao V-e) |
+| a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
+
+### 4.8 Como rodar
+
+- **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AbrigoTest` (as faixas do roer, os tiques e a noite pesada, os
+  custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual).
+- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall gametestsv4abrigo` (o roteiro `alpha-v4p2`
+  faz isso no começo). Cada teste com criatura num lote próprio (`v4a_*`), e cada um põe o próprio chão (no cliente, a limpeza do jogo deixa
+  ar embaixo da estrutura).
+- **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v4p2`; o `/dd criatura abrigo comodo NOITE [BLOCO]`, `postos`, `fogueira
+  SEGUNDOS`, `noite N [PESADA]` e `estado`; o log mostra cada `[abrigo] ...`.
+
+### 4.9 A nota ao dono: a madeira morta
+
+O tronco e as tábuas mortas queimam como o carvalho, e o fogo espalha. O mundo as usa nas casas de estilo MADEIRA (paredes, pisos, lajes,
+telhados e pilares; as borracharias sorteiam a madeira em 45%, as estações em 15%), no piso do estilo TIJOLO, nas árvores mortas, na cerca
+da rodovia, na indústria, no aterro, na rotatória, na estrada, na pista e no mobiliário da rua (a escada de tábuas mortas não queima). **O fogo
+que o jogador acende contra ela pode queimar uma vila de madeira.** A regra "nada gerado aceso" é da geração; o fogo do jogador é jogo. Fica
+assim, ou a madeira das construções não pega fogo?
+
+### 4.10 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| o `AbrigoTest` (a vaga leve, antes e depois do merge da caça) | 5 de 5: as faixas do roer; o pedregulho de 300 a 600 tiques nos 5.000 lugares; o raio da fogueira 4, 5 e 6 em 0,333, 0,331 e 0,335 das criaturas; o teto da lenha de 12 a 15 min; a marca que grava com o chunk e volta igual (o caminho do `ChunkSerializer` pela Fabric API) |
+| o módulo dev (os GameTests) | compila depois do merge do `ccf842f4` |
+| a rodada 1 (o `teste_alpha_v4p2`, a semente 20261003, 06:21 a 06:32): a casa tapada | o cômodo de 73 blocos postos de pedregulho à meia-noite, a noite 2, a tocha de dentro acesa: o 1º bloco roído em 590 tiques (29,5 s; a faixa: 15 a 30 s); as fotos `v4p2_casa_rachando_2` (a rachadura por dentro) e `v4p2_casa_brecha` (o buraco e a rachadura no bloco de cima), sem a visão noturna, no brilho padrão |
+| a rodada 1: a marca volta com o chunk | 52 postos no chunk 81 0 e 72 nos 9 em volta, antes do salto de 2.500 blocos e depois da volta |
+| a rodada 1: a fogueira | acesa com 8 s de lenha: o `[abrigo] fogueira_apagou` 8 s depois; as fotos acesa e apagada |
+| a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java:33-45`); o roteiro foi consertado para a rodada 2 |
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
@@ -656,6 +952,7 @@ silenciosa (`silenciosa()`) é para a V6.
 | depois do merge da V2 (`alpha-v2p1`, `09b38ca3`), a vaga leve (04:19) | `:criaturas:test`: 59 de 59 nas 11 classes (os 16 da V4, os 23 da V0 e os 20 da V2); `:dev:test --tests SaisTest` verde (o dev compila com a `GameTestsV4` e a `GameTestsV0` mudada; os sais `0xA1FA_0400L` a `0407L` sem dono repetido) |
 | a rodada 1 (`alpha-v4p1`, o mundo `teste_alpha_v4p1`, a semente 20261003, 04:20 a 04:25) | "criando o mundo: 1"; o diretor a pôs a 41,9 blocos, à meia-noite; a CACA por 1 min com o jogador parado em sobrevivência; o fogo aos pés dela: `[caca] atordoada (FOGO) por inFire`, a FUGINDO de 50 tiques e depois a SUMIDA nas duas contagens seguintes; nenhum "Invalid rotation" nem "Failed to load model"; nenhuma exceção além da do Realms (a conta de teste). As 7 fotos, sem a visão noturna e no brilho padrão: a noite escura do Ermo, ela não aparece no quadro (o jogador olha para um lado só); a perseguição vista pede a captura da E1 |
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
+| o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java:43-60`); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
 
 ## 6. O diretor e a noite como jogo (a V5, pacote 1)
 
