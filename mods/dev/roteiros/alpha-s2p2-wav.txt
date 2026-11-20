@@ -1,0 +1,39 @@
+# A S2 da Alpha, o pacote 2 (20/11/2026): a GRAVAÇÃO do vento no jogo (a lista-s2, a linha S2.19), para a autocorrelação de 10 min (o
+# critério da lista-s2, a seção 5, pela textura; o envelope informado). Roda DENTRO do maquina_sozinha.sh e do som_wav.sh (o WAV do jogo
+# inteiro em <BD>/som/jogo.wav), combinada pelo integrador com a E1 (o pacote 2: o lab/analisa_som.py). O leito seco: nenhuma tempestade
+# lá (a de areia é do deserto, a de poeira do ermo); o tempo parado ao meio-dia e sem chuva; os raios secos e o terremoto podem vir pela
+# agenda (o log do /clima diz; o trecho sai da conta). As linhas "[vento]" do registro dão a hora de cada segmento e de cada rajada.
+limite 30
+mundo teste_alpha_s2_wav 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar terremoto
+distancia 8
+comando dd ir_bioma devilsden_terra:leito_seco 0 0 0
+sincronizar 4000
+esperar 400
+comando ddc som registro liga
+# a música do jogo (o meio-dia: a do jogo toca) sai da gravação: o stopsound corta a 1ª, e a próxima só vem em 10 a 20 min
+comando stopsound @s music
+esperar 100
+comando ddc som
+# 1. 10 min parado ao ar livre: o pior caso da repetição (nada muda a exposição nem a altura); o trecho medido vai de um "ddc som" ao outro
+esperar 12000
+comando ddc som
+# 2. 6 min numa caixa fechada de pedra em volta do jogador: a gêmea sozinha, abafada (a medida pede >= 315 s: os atrasos até 300 s)
+comando fill ~-3 ~-1 ~-3 ~3 ~3 ~3 minecraft:stone hollow
+esperar 7200
+comando ddc som
+# 3. (fora da medida) a porta: o corredor limpo a leste (até 10 blocos, 20 de altura: o chão do ermo não barra o raio) e o buraco de
+#    1 x 2 na parede: a direção aberta (e, a e a abertura no ddc som; a rajada "na abertura" no registro)
+comando fill ~4 ~ ~-1 ~10 ~20 ~1 minecraft:air
+comando fill ~3 ~ ~ ~3 ~1 ~ minecraft:air
+esperar 600
+comando ddc som
+comando ddc som registro desliga
+sair

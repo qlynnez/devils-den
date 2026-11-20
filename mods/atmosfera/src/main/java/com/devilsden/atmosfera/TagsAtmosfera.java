@@ -25,6 +25,8 @@ public final class TagsAtmosfera {
 	public static final TagKey<Biome> VENTO = tag("vento");
 	/** Onde há cinzas no ar (o vulcânico já tem as dele, mais fortes). */
 	public static final TagKey<Biome> CINZAS_NO_AR = tag("cinzas_no_ar");
+	/** Onde o escuro tem o humor das ruínas no lugar do ambient.cave do jogo (os cinco biomas; a S2 da Alpha, 20/11/2026). */
+	public static final TagKey<Biome> HUMOR_DAS_RUINAS = tag("humor_das_ruinas");
 
 	private TagsAtmosfera() {
 	}
