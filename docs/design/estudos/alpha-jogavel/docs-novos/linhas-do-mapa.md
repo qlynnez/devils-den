@@ -51,3 +51,12 @@ A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o
   caminho que foge do calor e prefere o escuro, as trapaças e a saída de emergência)?" → [[21-as-criaturas]] (a seção 4).
 | [[21-as-criaturas]] | (a mesma linha, com o abrigo) as criaturas da noite: a V4, o pacote 2 (a navegação e o avaliador do calor e da luz, a fogueira com lenha, a marca do posto num anexo de chunk, o roer pela dureza da N2, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta ao dono) |
 ```
+
+## A V1, o pacote 2 (20/11/2026)
+
+```
+- "como a criatura da noite é desenhada no jogo (a biblioteca de peças lida no recarregar, a árvore por indivíduo com a forma assada, a pele
+  preta em cinza × a tinta dos genes, o nível de detalhe, o custo medido) e onde o fenótipo da V2 e o animador da V3 entram?" →
+  [[21-as-criaturas]] (a seção 2, de 2.6 a 2.12).
+| [[21-as-criaturas]] | (a mesma linha, com o corpo no jogo) as criaturas da noite: a V1, o pacote 2 (a biblioteca lida em tempo de jogo, a árvore por indivíduo guardada por semente e volta, o rascunho para o fenótipo da V2 e a chamada vazia `MontagemDoFenotipo`, a ordem do quadro, a pele de 4 bases e 4 camadas úmidas, o nível de detalhe pelo tipo, as faces de dentro, a vitrine e o custo medido) |
+```
