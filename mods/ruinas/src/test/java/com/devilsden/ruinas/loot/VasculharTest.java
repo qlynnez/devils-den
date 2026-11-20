@@ -87,14 +87,27 @@ class VasculharTest {
 				urls.add(Path.of(parte).toUri().toURL());
 			}
 		}
+		Thread fio = Thread.currentThread();
+		ClassLoader antes = fio.getContextClassLoader();
 		try (URLClassLoader limpo = new URLClassLoader(urls.toArray(URL[]::new), ClassLoader.getPlatformClassLoader())) {
+			// o carregador do contexto também é o limpo: o log do jogo (o SLF4J pelo ServiceLoader) acha o provedor dele mesmo
+			fio.setContextClassLoader(limpo);
 			Class<?> vasculhar = Class.forName(Vasculhar.class.getName(), true, limpo);
 			assertTrue(vasculhar != Vasculhar.class, "o carregador limpo devolveu a classe da suíte");
 			assertEquals(Vasculhar.MAXIMO_DE_PILHAS, vasculhar.getField("MAXIMO_DE_PILHAS").getInt(null));
 			assertEquals(Vasculhar.SAL_DO_VASCULHAR, vasculhar.getField("SAL_DO_VASCULHAR").getLong(null));
+			// a contraprova: no mesmo carregador, tocar o Registries cai no "Not bootstrapped" (o defeito do 1º expresso, se a TagKey voltar ao
+			// estático, faz o Class.forName do Vasculhar acima cair do mesmo jeito)
 			Throwable sem = assertThrows(Throwable.class, () -> Class.forName("net.minecraft.core.registries.Registries", true, limpo),
 					"o carregador limpo tem o bootstrap: a prova não vale");
-			System.out.printf(Locale.ROOT, "[medida] o Vasculhar iniciou sem o bootstrap; o Registries, no mesmo carregador: %s%n", sem);
+			StringBuilder causas = new StringBuilder();
+			for (Throwable c = sem; c != null; c = c.getCause()) {
+				causas.append(c).append(" | ");
+			}
+			System.out.printf(Locale.ROOT, "[medida] o Vasculhar iniciou sem o bootstrap; o Registries, no mesmo carregador: %s%n", causas);
+			assertTrue(causas.toString().contains("Not bootstrapped"), "o Registries caiu por outro motivo: " + causas);
+		} finally {
+			fio.setContextClassLoader(antes);
 		}
 	}
 
