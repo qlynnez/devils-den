@@ -793,7 +793,8 @@ acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já c
 
 ### 6.10 O que o medido mostrou
 
-**Sem o jogo (a vaga leve, 20/11/2026 04:25): 18 de 18** (`MilNoitesTest` 6, `EscaladaEMemoriaTest` 6, `MenteDaNoiteTest` 6).
+**Sem o jogo (a vaga leve, 20/11/2026 04:25): 18 de 18** (`MilNoitesTest` 6, `EscaladaEMemoriaTest` 6, `MenteDaNoiteTest` 6). Depois do
+merge da V2 e da V4 no ramo, a suíte inteira das criaturas (06:15): **77 de 77** (as 14 classes da V0, da V2, da V4 e da V5).
 
 | a prova | o medido |
 |---|---|
