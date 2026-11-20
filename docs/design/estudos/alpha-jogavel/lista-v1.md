@@ -1,0 +1,49 @@
+# A lista da V1 (o corpo da criatura): o que entra e o que o teste confere
+
+atualizado: 19/11/2026
+cobre: a lista da frente V1 da Alpha jogável (o pedido em `pedidos/V1.md`; o plano, a 2.1 e a 3.2): o pacote 1 (o lab: a conversão do corpo do Trailer 3, a biblioteca de peças, a prévia e os testes), cada linha com o id, o nome, o onde, a chance, as variações, o mínimo e o teto que o teste confere e o medido em 19/11/2026; o pacote 2 (o Java) acrescenta as linhas dele no fim
+
+**O pedido do dono** (19/11/2026, `docs/design/03-alpha-jogavel.md`): "a gente criou uma criatura com a pele meio escura ali" (`:31`); "as
+formas mais bizarras, mais grotescas" (`:52`). O visual é o do Trailer 3, que o dono aprovou (a folha das poses,
+`trailer-03/conferencia/criatura_folha.png`). **Tudo o mais aqui é proposta do agente.**
+
+**Como ler uma linha.** O id; o nome; o onde (o arquivo, a função ou a parte); a chance (do que depende aparecer); as variações; o mínimo e o
+teto que o teste confere (`lab/criaturas/test_corpo.py`, que roda com `python -m pytest lab/criaturas -q -p no:cacheprovider`); o medido em
+19/11/2026 (o medido vale). A verdade do Blender é o assado (`lab/criaturas/corpo_assado.json`); a do jogo é o espelho do leitor e do
+ModelPart (`lab/criaturas/corpo.py`).
+
+## Pacote 1 (o lab; feito em 19/11/2026, no ramo `alpha-v1`)
+
+| id | o nome | o onde | a chance | as variações | o mínimo e o teto (o teste) | o medido (19/11/2026) |
+|---|---|---|---|---|---|---|
+| V1.1 | a leitura do trailer | `corpo.trailer` (o texto do `lab/video/criatura.py` executado num módulo à parte) | sempre | — | nada gravado em `lab/video/`; o SHA256 do texto no assado e na biblioteca, e o teste recusa o assado de outra versão | 0 arquivos em `lab/video/`; o SHA `38e7fcc576f4…` |
+| V1.2 | os eixos trocados e cada caixa no espaço do osso | o gerador (`corpo.bb_caixa`, `corpo.bb_ponto`) e o leitor (`corpo.montar`) | sempre | — | as caixas de volta ao lugar do trailer (as 3 formas) com erro < 0,001 px; o pivô de cada parte = a cabeça do osso (ou o meio do caroço) com X = x, Y = 24 − z, Z = y | < 0,0001 px |
+| V1.3 | os nomes únicos e toda peça na árvore | a árvore (o `outliner`) | sempre | 44 ossos (os do contrato da V0) + 47 caroços | 0 nomes repetidos; 91 partes; os 149 blocos montados uma vez cada; o nome repetido é recusado em voz alta | 0; 91; 149 |
+| V1.4 | os blocos fixos no osso | os 44 ossos | sempre | — | 93 iguais nas 3 formas, como cubos do osso | 93 (+ os 9 do 6º braço, no osso dele, V1.6) |
+| V1.5 | os blocos que mudam como partes com escala | `caroco_1` a `caroco_47` | a forma do genoma (a V2 escolhe) | A, B e C (e o meio, pela mistura linear: o "crescer" do trailer) | 47 caroços; visíveis: a A 129 blocos, a B 146, a C 147 | 129, 146, 147 |
+| V1.6 | o 6º braço como estado do ombro | o osso `braco_c_e_1` | a forma (só a B e a C) | some na A | escondido só na A, pelo visible do osso (a cadeia inteira de uma vez), nunca a escala 0 desenhada | escondido na A, visível na B e na C |
+| V1.7 | as poses do trailer | as animações `pose_de_pe`, `pose_rastejar`, `pose_rastejar_meio`, `pose_teto` | a V3 decide quando | 4 | os cantos dos blocos a < 0,01 px da malha avaliada do Blender, nas 4 poses × 3 formas | ≤ 0,0012 px |
+| V1.8 | a altura de pé | a pose `de_pe` | — | A, B, C | 2,16 a 2,24 m ± 2%, cada forma contra a dela (2,18, 2,16 e 2,24); os pés no chão do jogo (< 1 cm) | 2,183, 2,159 e 2,242 m; os pés a 0,001 m |
+| V1.9 | a altura rastejando | a pose `rastejar` | — | A, B, C | 1,21 a 1,31 m ± 2% (1,21, 1,31 e 1,27) | 1,213, 1,306 e 1,268 m |
+| V1.10 | o topo no esqueleto reto (o repouso do modelo) | sem pose | — | A, B, C | 2,55, 2,60 e 2,53 m ± 2% (o levantamento, 3.1) | 2,556, 2,602 e 2,532 m |
+| V1.11 | a UV no quadro | o `uv_offset` de cada cubo | — | — | as 149 ilhas da UV de caixa (2(d + w) × (d + h)) dentro de 128 × 128, 0 sobrepostas; a ilha do caroço cabe a maior forma | até a linha 86; 53% do quadro; 0 sobrepostas |
+| V1.12 | o sinal num caso torto | o FK (`corpo.rotacao_do_jogo`) e os cantos | — | — | o FK da conta (o Euler YXZ do trailer, C·R·Cᵀ, Z, Y, X) a < 1e-5 do Blender nos ossos de FK das 4 poses; o sinal de um eixo do `tronco_b` trocado de propósito aparece (> 3 px) | 4,5e-7; o sinal trocado: 18 a 27 px |
+| V1.13 | a prévia fora do jogo | `lab/previa_criaturas.py` | — | as silhuetas de frente e de lado (2 poses × 3 formas), o 3/4, a conferência contra o Blender, as ilhas da UV | os olhos | a prancha em `C:\Users\pedro\.devilsden-build\previas\criaturas\criatura_v1_previa.png` |
+| V1.14 | o formato da biblioteca escrito | o doc 21 (`docs/arquitetura/21-as-criaturas.md`), a seção 2.4 | — | — | a V2 escreve as famílias nele; a V3 anima os mesmos ossos; o pacote 2 lê | escrito |
+| V1.15 | o arquivo do mod em dia | `corpo_trailer.bbmodel` | — | — | o arquivo do mod igual ao que o gerador escreveria (`python lab/gera_criatura.py --conferir`) | em dia |
+
+## O que o medido mostrou além do pedido (FATO, 19/11/2026)
+
+- **Rastejando, as mãos do trailer afundam 0,153 m no chão** (o y mínimo de −0,153 m; o Blender mede igual): a altura de 1,21 m do
+  levantamento é a caixa inteira; acima do chão, o topo fica em 1,06 m (A), 1,15 (B) e 1,12 (C). No meio passo, 0,104 m; no teto, 0,033 m.
+  O rastejar do jogo é da V3 (o IK de 2 ossos por apoio, com a mão no chão); a vitrine do pacote 2, se usar a pose assada, mostra as mãos
+  enterradas.
+- **No esqueleto reto, os braços pendurados passam do chão** (o y mínimo de −0,39 m): o repouso do modelo é só a referência das contas; a
+  criatura aparece sempre numa pose.
+- **O IK só sai do Blender:** os 4 braços grandes e as 2 pernas (e as mãos e os pés, que copiam o alvo) não estão nos ângulos do
+  `criatura.py`; a pose deles vem do assado (o `pose_bone.matrix` avaliado). Os ossos de FK batem com a conta a 4,5e-7.
+
+## Pacote 2 (o Java): as linhas que o pacote 2 escreve
+
+O modelo por indivíduo, a pele, o desenhista e a medida do custo (o pedido V1, 4, pacote 2): o subagente do pacote 2 acrescenta aqui as
+linhas dele, no mesmo molde.
