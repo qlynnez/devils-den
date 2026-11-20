@@ -91,6 +91,8 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 	static final double FOGO_ALCANCE = 3.5;
 	static final int FOGO_A_CADA = 60;
 	static final int TENTATIVAS = 40;
+	/** Os tiques que a arena espera os chunks tiquetarem antes de desistir da rodada. */
+	static final int ESPERA_DOS_CHUNKS = 400;
 	static final int RELOGIO_DA_RODADA = 13_100;
 
 	enum Politica {
@@ -140,7 +142,12 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		CriaturaDoVirus criatura;
 		RandomSource sorte;
 		int tentativas;
+		int esperas;
+		BlockPos lugar;
 		boolean feita;
+		int golpesNoFim;
+		float danoNoFim;
+		float curadoNoFim;
 		Desfecho desfecho;
 		long nasceu = -1;
 		long morreu = -1;
@@ -316,6 +323,11 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			a.proximoFogo = 0;
 			a.faseAntes = null;
 			a.tentativas = 0;
+			a.esperas = 0;
+			a.lugar = null;
+			a.golpesNoFim = 0;
+			a.danoNoFim = 0F;
+			a.curadoNoFim = 0F;
 			a.sorte = RandomSource.create(Genomas.mistura(0xA1FA_0580L ^ ((long) this.rodada << 32) ^ ((long) a.politica.ordinal() << 20)
 					^ ((long) a.saber << 12) ^ a.indice));
 			a.olhar = a.sorte.nextFloat() * 360.0F - 180.0F;
@@ -372,7 +384,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			if (d != null && d.mortesVirtuais > 0) {
 				a.morreu = d.ultimaMorte;
 				a.desfecho = Desfecho.MORREU;
-				a.feita = true;
+				this.acabarArena(a, d);
 				return;
 			}
 			if (c.isRemoved()) {
@@ -452,26 +464,46 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			j.getFoodData().tick(j);
 			if (tiques >= this.config.janelaS() * 20L) {
 				a.desfecho = Desfecho.SOBREVIVEU;
-				a.feita = true;
+				this.acabarArena(a, d);
+			}
+		}
+
+		/** A caçada da arena acabou: as contas do modo ficam como estavam AGORA (depois da morte virtual, a graça do diretor a enterra). */
+		void acabarArena(Arena a, ModoDeMedida.DoJogador d) {
+			a.feita = true;
+			if (d != null) {
+				a.golpesNoFim = d.golpes;
+				a.danoNoFim = d.danoTotal;
+				a.curadoNoFim = d.curado;
 			}
 		}
 
 		void nascer(Arena a, long agora) {
 			ServerPlayer j = a.jogador;
-			if (a.tentativas++ >= TENTATIVAS) {
+			if (a.tentativas >= TENTATIVAS || a.esperas >= ESPERA_DOS_CHUNKS) {
 				a.desfecho = Desfecho.SEM_CRIATURA;
 				a.feita = true;
 				return;
 			}
-			double d = 24.0 + a.sorte.nextDouble() * 40.0;
-			float ang = a.olhar + 180.0F + (a.sorte.nextFloat() * 180.0F - 90.0F);
-			double x = a.centro.getX() + 0.5 - Mth.sin(ang * Mth.DEG_TO_RAD) * d;
-			double z = a.centro.getZ() + 0.5 + Mth.cos(ang * Mth.DEG_TO_RAD) * d;
-			int bx = Mth.floor(x);
-			int bz = Mth.floor(z);
-			int y = this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz);
-			CriaturaDoVirus c = TesteDoDiretor.porCacadora(this.level, j, new BlockPos(bx, y, bz));
+			if (a.lugar == null) {
+				double d = 24.0 + a.sorte.nextDouble() * 40.0;
+				float ang = a.olhar + 180.0F + (a.sorte.nextFloat() * 180.0F - 90.0F);
+				double x = a.centro.getX() + 0.5 - Mth.sin(ang * Mth.DEG_TO_RAD) * d;
+				double z = a.centro.getZ() + 0.5 + Mth.cos(ang * Mth.DEG_TO_RAD) * d;
+				int bx = Mth.floor(x);
+				int bz = Mth.floor(z);
+				a.lugar = new BlockPos(bx, this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz), bz);
+			}
+			// o lugar e o jogador em chunks que tiquetam (o diretor só põe em chunk que tica; antes disso, a criatura ficaria parada e o
+			// EstadoDaNoite não a acharia)
+			if (!this.level.isPositionEntityTicking(a.lugar) || !this.level.isPositionEntityTicking(j.blockPosition())) {
+				a.esperas++;
+				return;
+			}
+			a.tentativas++;
+			CriaturaDoVirus c = TesteDoDiretor.porCacadora(this.level, j, a.lugar);
 			if (c == null) {
+				a.lugar = null;
 				return;
 			}
 			if (a.saber > 0) {
@@ -553,8 +585,9 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 						this.rodada, a.politica, a.saber, a.indice, a.politica.noite, c == null ? 0L : c.getSemente(),
 						c == null ? 0L : Assinaturas.de(c.genoma()), c == null ? "-" : c.jeito().name(), c == null ? 0.0 : c.genoma().escala(),
 						c == null ? 0.0 : c.genoma().velocidade(), a.distNascer, a.desfecho, segundos(a.morreu, a.nasceu), segundos(a.contato, a.nasceu),
-						a.distMin == Double.MAX_VALUE ? "" : String.format(Locale.ROOT, "%.1f", a.distMin), d == null ? 0 : d.golpes,
-						d == null ? 0F : d.danoTotal, d == null ? 0F : d.curado, a.atordoamentos, a.fogos, a.espadadas, segundos(a.brecha, a.nasceu),
+						a.distMin == Double.MAX_VALUE ? "" : String.format(Locale.ROOT, "%.1f", a.distMin), a.feita ? a.golpesNoFim : d == null ? 0 : d.golpes,
+						a.feita ? a.danoNoFim : d == null ? 0F : d.danoTotal, a.feita ? a.curadoNoFim : d == null ? 0F : d.curado, a.atordoamentos, a.fogos,
+						a.espadadas, segundos(a.brecha, a.nasceu),
 						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\'')));
 				String k = a.politica + (a.saber > 0 ? " saber " + a.saber : "");
 				int[] conta = this.contas.computeIfAbsent(k, x -> new int[3]);

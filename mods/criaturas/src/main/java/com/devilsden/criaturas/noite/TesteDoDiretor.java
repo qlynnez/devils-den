@@ -56,9 +56,9 @@ public final class TesteDoDiretor {
 	public static CriaturaDoVirus porCacadora(ServerLevel level, ServerPlayer jogador, BlockPos lugar) {
 		EstadoDaNoite estado = EstadoDaNoite.de(level);
 		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
-		boolean posta = DiretorDaNoite.nascer(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
+		// a criatura posta, direto (a V5, pacote 2: o EstadoDaNoite.ativa só a acha depois que o chunk dela carrega)
+		return DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
 				new LugarDeNascer.Achado(lugar, 0, false, false, false, "o GameTest"));
-		return posta ? estado.ativa(level, jogador.getUUID(), Vaga.PRINCIPAL) : null;
 	}
 
 	/** O último título que o diretor mandou ao jogador ("comeco N" ou "fim N M"), ou null. */
