@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 13/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g
+atualizado: 19/11/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g; desde 19/11/2026, a E1 da Alpha: os passos medir_fps, brilho, sobrevivencia, limite, andar, correr e olhar (o Roteiro e o ExecutorRoteiro, com o MedidorDeQuadros, a EntradaDoRoteiro, o Quadros e o Rumo), o jogador de teste (/dd teste jogador: o JogadorDeTeste) e os ganchos da E1 no cliente (o GanchosDaE1, chamado por uma linha do DevilsDenDevClient) e os roteiros e1-ensaio, e1-ensaio-b, e1-ensaio-limite e e1-fps-base
 ---
 
 # Ferramentas de teste
@@ -1905,6 +1905,97 @@ integrador): a vitrine de PERTO pelo `tp` no modo espectador, a 3 blocos de cada
 `d4r_vitrine_<peça>_<i>_<j>`, o canto da vitrine em -1200, 67, -4654, a mesma conta em cada rodada), a pipa da árvore pelos 4 lados (só a do
 outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira apaga as paredes da fileira de antes onde os z coincidem.
 
+### A E1 da Alpha (19/11/2026): as medidas e o movimento do roteiro, e o jogador de teste
+O pedido é o `docs/design/estudos/alpha-jogavel/pedidos/E1.md` (o pacote 1) e a lista, o `docs/design/estudos/alpha-jogavel/lista-e1.md`: as
+provas que a foto parada não dá, o que se configura (o FPS) e o que se mexe (o jogador andando, a câmera girando, o jogador de teste
+fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes rodam iguais.
+
+**Os passos novos** (o `Roteiro` lê e confere, com a linha no erro; o `ExecutorRoteiro` roda; o `medir_fps`, o `sobrevivencia`, o
+`andar`, o `correr` e o `olhar` vêm depois de um `mundo`):
+
+| passo | faz | a saída |
+|---|---|---|
+| `medir_fps SEGUNDOS NOME [jogador ou interface] [fundo]` | o tempo de cada quadro do cliente por SEGUNDOS (1 a 3.600), lido do `FrameTimer` do jogo, o do gráfico do F3: o intervalo entre o fim de um quadro e o do seguinte, com o tique, o desenho, a troca da tela e as esperas do VSync e do teto. **Livre** (sem opção): o VSync desligado, o teto no "ilimitado", a interface escondida (o F1) e o cronômetro da placa ligado (o do F3; com o F1 a tela do F3 não se desenha), só durante a medida, e de volta ao que eram no fim: a folga da máquina, com a amostra do "GPU: N%" do jogo uma vez por segundo. **`interface`**: o livre com a interface à vista e sem a amostra da placa. **`jogador`**: as opções como estão (o padrão do jogo é o VSync e o teto de 120; a tela de 60 Hz corta em 60). Sem `fundo`, o roteiro espera; com `fundo`, os passos seguintes rodam durante a medida, e o `sair` e o `entregar` esperam ela acabar. O TEMPO ESGOTADO corta a medida (o resumo diz `cortada`) | `saida/NOME/quadros.csv` e `saida/NOME/resumo.csv`; o resumo numa linha do `roteiro.log` |
+| `brilho V` | o brilho (gamma) do jogo, de 0 a 1 (0.5 é o padrão; o jogo devolveria ao padrão calado um valor fora disso). O `sair` devolve o brilho de antes do primeiro `brilho` | "brilho de A para B" no log |
+| `sobrevivencia` | o `/gamemode survival` e a espera do modo no cliente (até 200 tiques; sem ele, ERRO e o roteiro para). A resistência fica com quem mede (a V5 usa o dano virtual) | a vida, a comida e se está no chão |
+| `limite MIN` | o limite da rodada no lugar dos 20 min (1 a 85; um só, conta desde o começo do roteiro, de onde estiver o passo). A chamada do `rodada_em.sh` fica abaixo de 90 min: abrir o jogo leva ~1 a 2 min antes do roteiro contar | "limite do roteiro" no começo do log; "TEMPO ESGOTADO (o limite de MIN min)" |
+| `andar SEGUNDOS DIREÇÃO` e `correr SEGUNDOS DIREÇÃO` | a tecla segurada por SEGUNDOS (0.05 a 600), em relação a onde o jogador olha: `frente`, `tras`, `esquerda`, `direita`. Não pula: o obstáculo para o jogador. O `correr` segura a tecla de correr do jogo (as regras do jogo valem: a fome acima de 6, sem cegueira, sem usar item; para trás não corre) | "andar frente: de (x, y, z) a (x, y, z), D blocos em S s (V blocos/s)" |
+| `andar SEGUNDOS X Z` e `correr SEGUNDOS X Z` | para um ponto (`~` é relativo aos pés: `~20 ~0`): vira para ele a cada tique, pula o obstáculo de 1 bloco e para a 0,7 bloco dele (ou nos SEGUNDOS) | o mesmo, com "chegou" ou "parou a D blocos" |
+| `olhar SEGUNDOS YAW PITCH` e `olhar SEGUNDOS X Y Z` | gira a câmera do ângulo de agora até o pedido em SEGUNDOS (0 é na hora), pelo caminho mais curto e a cada quadro (liso). Os ângulos do `/tp`: yaw 0 é o sul, -90 o leste, 90 o oeste, 180 o norte; pitch -90 é o céu, 90 o chão; `~` é relativo ao ângulo de agora (`olhar 2 ~90 ~0`) ou, no ponto, aos pés | "olhar: yaw Y, pitch P" |
+
+- **O movimento é a entrada do jogador** (a `EntradaDoRoteiro`, no lugar do teclado do `LocalPlayer`, pedida a cada começo de tique, antes
+  do `aiStep`): o movimento, o pulo e a corrida passam pelas regras do jogo como os de uma pessoa. O `ignorarTecladoEMouse` do roteiro solta
+  as teclas no começo do tique; a tecla de correr é apertada de novo depois, dentro do tique, e não conta como teclado do dono.
+- **O `quadros.csv`**: `quadro,inicio_ms,ms` (o número do quadro, o começo dele em ms desde o começo da medida e o tempo dele em ms, com 3
+  casas). **O `resumo.csv`**: uma linha de cabeçalho e uma de valores: `nome, modo` (livre ou jogador), `segundos_pedidos`,
+  `segundos_medidos`, `quadros`, `fps_medio`, `mediana_ms`, `p95_ms`, `p99_ms`, `lento1_ms`, `fps_lento1`, `pior_ms`, `cortada`, `largura`
+  e `altura` (a janela em pixels), `tela_cheia`, `vsync` e `teto_fps` (os que valeram na medida), `distancia`, `simulacao`, `graficos`,
+  `nuvens`, `x, y, z, yaw, pitch`, `hora_do_dia`, `chunks_desenhados`, `entidades`, `gpu_pct_mediana` e `gpu_amostras` (o "GPU: N%" do
+  jogo no livre: o tempo da placa num quadro sobre o tempo do quadro; a 1ª troca do segundo fica de fora), `gpu_ms_estimado` (a mediana do
+  quadro vezes o GPU%), `o_jogo_diz` (o `fpsString` do F3 no fim: o FPS do último segundo, o teto, o VSync; fora do livre, sem o GPU%,
+  que o jogo deixa velho), `placa` (o `GlUtil.getRenderer`) e `data`. O `modo` é `livre`, `livre_interface` ou `jogador`.
+- **A conta** (o `Quadros`, testado pelo `RoteiroTest`): a mediana (com número par, a média dos dois do meio); o p95 e o p99 pelo posto
+  mais perto (o menor quadro que deixa P% abaixo dele ou iguais); **o 1% mais lento** é a MÉDIA do 1% de quadros mais demorados (pelo
+  menos um) e o `fps_lento1` é o FPS dela; o FPS médio é os quadros pelo tempo somado. Medida sem quadro é ERRO no log (o zero é defeito).
+- **O jogador de teste** (`JogadorDeTeste`, no cliente): `/dd teste jogador fugir|bater|parado [RAIO] [NOME]` e `/dd teste jogador
+  desligar`. A cada tique acha a entidade hostil viva mais perto até RAIO blocos (4 a 128; 32 sem dizer): qualquer `Enemy` do jogo ou dos
+  mods, genérico. No `fugir`, corre para longe: conta as casas livres em linha (até 4; cada casa passável tem o pé e a cabeça livres, o chão
+  até 3 abaixo e nenhum líquido, ou é um degrau de 1 bloco) no "para longe" e a ±30, ±60, ±90 e ±120 graus dele, e corre pela primeira com
+  as 4 casas, ou pela de mais casas (o `Rumo.escolherFuga`); segue na direção de antes enquanto ela tem as 4 casas e fica a até 120 graus
+  do "para longe" (a teima); andou menos de 1 bloco em 20 tiques, está preso, e a direção de antes e as a menos de 45 graus dela ficam de
+  fora (o resumo conta as vezes: `fuga_presa`). Pula o obstáculo de 1 bloco e bate quando ela está ao
+  alcance (3 blocos dos olhos até a caixa dela, a visão livre e o golpe carregado); no `bater`, vai até ela (correndo a mais de 4 blocos) e
+  bate com o golpe carregado; no `parado`, não se mexe nem bate. O golpe é o do clique (`MultiPlayerGameMode.attack`). Morto, conta a
+  morte e renasce depois de 2 s. Enquanto um `andar`, `correr` ou `olhar` do roteiro roda, só escreve. O comando nasce no servidor do jogo
+  de um jogador (é um comando do SERVIDOR, não do cliente: nenhum `/dd` fica no cliente) e é registrado pelo cliente (o `GanchosDaE1`,
+  que o `DevilsDenDevClient` chama por uma linha): o servidor dedicado não tem jogador para mover. Ligado, ele toma o
+  teclado do jogador; o `desligar` (ou o fim do roteiro, ou fechar o jogo) devolve.
+- **O `jogador.csv`** (em `saida/NOME/`, NOME `jogador_de_teste` sem dizer): `tique,modo,acao,x,y,z,vida,alvo,alvo_tipo,alvo_x,alvo_y,
+  alvo_z,distancia,golpes`, uma linha por tique; a ação é `sem_alvo`, `fugindo`, `batendo`, `indo`, `carregando`, `parado` ou `morto`; a
+  distância é a dos pés aos pés, em blocos; o alvo é o id da entidade e o tipo (`minecraft:husk`). **O `jogador_resumo.txt`** (no
+  `desligar`): os modos, os tiques, os tiques com alvo e fugindo, os golpes, a distância inicial, final, mínima, média e máxima, a vida
+  mínima e as mortes. Um nome novo (ou ligar de novo depois do `desligar`) começa outro CSV.
+- **As receitas:**
+  - o FPS de uma cena parada: o `dd ir` (ou a busca), `sincronizar`, `esperar 400` (os chunks da distância 12 chegam), e `medir_fps 60
+    NOME` e `medir_fps 60 NOME_jogador jogador`;
+  - o FPS andando ou voando (o chunk que carrega): `medir_fps 30 NOME fundo` e logo depois `correr 30 frente` (ou a sequência de passos);
+  - a noite medida (a V5): `limite 30`, `mundo medida_alpha_v5_1 20261003` (sem `teste_`: o `rodada_em.sh` não apaga), `sobrevivencia`,
+    `comando time set 13000`, `comando dd teste jogador fugir 48 noite1`, `esperar 10460` (a noite inteira, 13.000 a 23.459), `comando dd
+    teste jogador desligar`, `sair`;
+  - os passos num material (a S0): o `dd ir` até o piso, `olhar 0 -90 0` e `andar 5 frente` (o obstáculo para o jogador: o caminho limpo);
+  - o terror no brilho padrão (sem a visão noturna): `brilho 0.5` antes da foto de noite.
+- **O 1º ensaio** (19/11/2026, 23:33 a 23:41; `e1-ensaio.txt` e `e1-ensaio-limite.txt`, o mundo `teste_alpha_e1`, a semente 20261003, a
+  tela cheia de 1920 x 1200 das rodadas; com outras frentes rodando, então **nenhum número de FPS daqui é a base**): o conferidor passou
+  34 de 35 pontos da lista.
+  - o `medir_fps`: as 5 medidas com os quadros, uma linha do CSV por quadro, os segundos a ±1% e a ordem mediana ≤ p95 ≤ p99 ≤ pior. O
+    ermo ao meio-dia em (289, 338): livre 60,1 FPS (mediana 16,73 ms) e como o jogador 59,7 (16,73 ms; o pior 64 ms); a avenida em
+    (-2715,5; -4623,9): livre 30,5 FPS (mediana 34,5 ms, o 1% mais lento 46,5 ms); a mesma à meia-noite com a tempestade: livre 44,8 (a
+    neblina da tempestade fecha a vista); o livre no fundo, durante uma corrida: 60,4. ⚠ No ermo o livre saiu igual ao com VSync, os
+    quadros alternando 15 e 18 ms em volta de 16,7 (o ritmo da tela), e na avenida o livre saiu contínuo de 17 a 46 ms: abaixo de 60 o
+    livre funciona; acima, algo segurava em 60 (o 2º e o 3º ensaios, abaixo);
+  - o `brilho`: a foto de noite com o 1 saiu 2,67 vezes mais clara que com o 0 (a luminância média 32,1 contra 12,0); o `sair` devolveu
+    o 0,5;
+  - o `sobrevivencia`: o modo virou na hora (a vida 20, a comida 20, no ar: caiu na arena);
+  - o `andar 5 frente`: 21,3 blocos (4,27 blocos/s; o jogo, 4,32); o `correr 3 frente`: 16,8 blocos (5,59 blocos/s, 1,31 vez o andar); o
+    `correr 10 ~-30 ~0`: chegou em 5,4 s; o `olhar 2 0 30`: yaw 0,0 e pitch 30,0; o `olhar 1 ~20 ~1 ~0`: yaw -90,0 e pitch 1,8 (a conta:
+    1,78);
+  - o `limite 2`: "TEMPO ESGOTADO (o limite de 2 min)" a 2 min 0 s do começo do roteiro;
+  - o jogador de teste: 30 s de `fugir` de um husk a 6 blocos: a distância foi de 6,0 a 31,9 (a média 19,7), `fugindo` em 594 dos 602
+    tiques, nenhum golpe recebido; **o defeito achado**: no canto da arena ele oscilou entre as duas paredes e ficou ~10 s a menos de 0,4
+    bloco/s (consertado: a teima e o preso, no `Rumo.escolherFuga`); o `bater` não teve alvo (a fuga levou o husk para fora do raio: o
+    roteiro, não o código); nenhuma linha de "teclado ou mouse ignorado" (a tecla de correr apertada pela entrada não conta).
+- **O 2º ensaio** (20/11/2026, 01:24 a 01:30; `e1-ensaio-b.txt`, já com o main `c79d38c8`) e **o 3º** (04:32 a 04:36; `e1-ensaio-c.txt`):
+  - **o livre não está preso em 60**: olhando para o céu, o livre deu 357 FPS e o jogador 60 (o VSync); o mesmo ermo em (289, 338) deu
+    no livre 60 FPS às 23:35 (o 1º ensaio), 217 às 01:28 (o 2º) e 465 às 04:35 (o 3º; 428 de novo 30 s depois); no 3º, o livre com a
+    interface à vista deu 463 (a interface não pesa). A diferença é a carga da máquina na hora (as outras frentes: 13 `java.exe` vivos às
+    04:35), não o passo: **o número de base só vale com a máquina sozinha** (a trava `maquina-sozinha`);
+  - a amostra da placa: no ermo, a placa em 61 a 85% do quadro (~1 a 3 ms); na avenida, 53% de um quadro de 25 ms (o gargalo ali é a
+    CPU, não a placa); na noite com a tempestade, 43% de 37 ms;
+  - o jogador de teste: o `bater` acertou 4 golpes com a espada de ferro e o husk morreu; o `parado` não se mexe (fora o embalo dos
+    primeiros tiques); a fuga no mesmo canto da arena, contada em segundos abaixo de 1 bloco/s: 9 no 1º ensaio, 12 no 2º (só a teima e o
+    preso, olhando 2 casas: alternava entre as diagonais a cada 8 tiques) e **0 no 3º** (as casas livres até 4 e o caminho mais longo): no
+    canto ela anda a 1,3 a 4,7 blocos/s e sai ao longo da parede quando o husk chega; a distância mínima 4,2 e a média 18,7.
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não
@@ -1913,7 +2004,13 @@ outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira 
   hora. Erro de leitura do roteiro vira `roteiro.erro.txt`.
 - **Mapa com "ar" no bloco do topo**: é sinal de altura lida errada. O caso real está na lição
   getheight-do-chunk-ja-e-o-topo.
-- **Rodada que não fecha**: há um limite de 20 minutos, e depois o jogo fecha sozinho.
+- **Rodada que não fecha**: há um limite de 20 minutos (ou o do passo `limite`, desde a E1), e depois o jogo fecha sozinho.
+- **O `medir_fps` com o VSync desligado depois da rodada** (a E1): a rodada foi morta no meio da medida livre (o jogo salva as opções em
+  vários pontos); o `resumo.csv` diz o que valeu, e o `options.txt` da pasta de build se conserta à mão (`enableVsync:true`, `maxFps:120`).
+- **O `andar` que não anda** (a E1): o jogador está voando no criativo (anda no ar, mais rápido), bate num obstáculo (na direção, não
+  pula), ou a fome está em 6 ou menos (o `correr` não corre). O log diz de onde a onde e a velocidade.
+- **O jogador de teste parado com a hostil perto** (a E1): a hostil está a mais de RAIO blocos, não é `Enemy`, ou um passo de movimento
+  do roteiro está rodando (o CSV diz a ação). O comando não existe no servidor dedicado (é registrado pelo cliente).
 - **Um quadrado lilás, chapado e de frente para a câmera** (duas fotos do velário da 4D; a autoauditoria final, 13/11/2026, o item B.10): é
   a cinza do ar, a partícula `WHITE_ASH` do jogo que a Atmosfera põe nos biomas da tag `cinzas_no_ar` (o `BiomasAtmosfera`, a densidade
   0,006), passando perto da câmera; não é textura nem modelo. A prova: a cor da foto, 184, 175, 192 (uma só, sem desenho), é a da partícula
@@ -1935,7 +2032,8 @@ outro lado a mostra) e o terceiro trilho de lado. ⚠ O corredor de uma fileira 
 ## O que conferir antes de mexer
 
 - **Lógica pura tem teste**, 59 casos ao todo (contados no build de 11/10/2026: 42 no dev, 6 no Terra e 11 na Atmosfera):
-  - RoteiroTest (10: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`), CoresTest
+  - RoteiroTest (19: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`; desde a E1
+    da Alpha, 19/11/2026, os passos novos, a conta do `medir_fps`, as contas de direção e a escolha da fuga), CoresTest
     (6) e, desde o M4A2a, VitrineDosAvioesTest (4: as cenas cabem no pátio e cada seção ganha o bloco do meio; a ferrugem de cada cena;
     nada do desenho entra no chão nem fica solto, e as seções não se cruzam; o tempo da conta de um avião), e as vitrines das famílias:
     VitrineIntermunicipalTest (1: as cenas cabem, encostam no chão e não se cruzam), VitrineNacionalTest (2: as cenas cabem, nada entra no

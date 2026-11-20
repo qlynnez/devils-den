@@ -1,0 +1,45 @@
+# A E1 da Alpha (19/11/2026): O FPS DE BASE. O jogo sem nada (sem o Sodium, sem o Iris, sem a criatura), nas 3 cenas fixas, 60 s cada, no
+# padrão do jogo (12 chunks, Detalhado, a tela cheia de 1920 x 1200 das rodadas), cada cena duas vezes: livre (sem VSync, sem teto, sem a
+# interface, com a amostra da placa: a folga da máquina) e como o jogador (o VSync e o teto de 120, a interface à vista). Os números vão à
+# G0, à G3 e à V1 (o doc 05, a seção da E1).
+# ⚑ SÓ COM A MÁQUINA SOZINHA (sem build, sem outro cliente, sem o Blender da sessão de vídeo):
+#   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh E1-p1 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh \
+#     <worktree> <pasta de build> e1-fps-base
+# As cenas pelas coordenadas que o ensaio de 19/11/2026 achou (o e1-ensaio.txt e o e1-ensaio-b.txt, a semente 20261003): (a) o ermo de
+# pedra em (289, 338), os olhos a 2 blocos do chão, olhando para o sul; (b) a avenida da metrópole com veículos, a câmera do
+# "dd ir_carro avenida 0 diagonal 12 2" em (-2715.5, 66.5, -4623.9), yaw 135.5, pitch 13.7; (c) a mesma avenida à meia-noite com a
+# tempestade (a de poeira e a de areia: cada uma só vale no bioma dela). Antes de cada medida, 45 s para os chunks chegarem.
+mundo teste_alpha_e1_base 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# (a) o ermo ao meio-dia
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 900
+foto base_cena_ermo
+medir_fps 60 base_ermo
+medir_fps 60 base_ermo_jogador jogador
+# (b) a avenida da metrópole com veículos, ao meio-dia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 900
+foto base_cena_avenida
+medir_fps 60 base_avenida
+medir_fps 60 base_avenida_jogador jogador
+# (c) a mesma avenida à meia-noite com a tempestade
+comando time set midnight
+comando clima evento tempestade_de_poeira 900
+comando clima evento tempestade_de_areia 900
+esperar 300
+foto base_cena_noite
+medir_fps 60 base_noite
+medir_fps 60 base_noite_jogador jogador
+comando clima parar tempestade_de_poeira
+comando clima parar tempestade_de_areia
+sair

@@ -10,5 +10,6 @@ public class DevilsDenDevClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STARTED.register(ExecutorRoteiro::iniciarSeHouver);
 		ClientTickEvents.START_CLIENT_TICK.register(ExecutorRoteiro::ignorarTecladoEMouse);
 		ClientTickEvents.END_CLIENT_TICK.register(ExecutorRoteiro::tickGlobal);
+		GanchosDaE1.registrar();
 	}
 }
