@@ -85,7 +85,7 @@ public final class MetaDaInvestida extends Goal {
 
 	public MetaDaInvestida(CriaturaDoVirus criatura) {
 		this.c = criatura;
-		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 
 	@Override

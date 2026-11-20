@@ -24,7 +24,7 @@ public final class MetaDaFuga extends Goal {
 
 	public MetaDaFuga(CriaturaDoVirus criatura) {
 		this.c = criatura;
-		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 
 	@Override
