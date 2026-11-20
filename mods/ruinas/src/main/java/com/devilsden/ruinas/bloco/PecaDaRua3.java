@@ -3,10 +3,13 @@ package com.devilsden.ruinas.bloco;
 import java.util.List;
 import java.util.Map;
 
+import com.devilsden.nucleo.som.SomDoEstado;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -19,6 +22,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Uma PEÇA DA RUA, DO METRÔ OU DO AEROPORTO da decoração parte 3 (a frente 1R, 18/10/2026; proposta do agente): o bloco com a frente
  * (FACING, como o letreiro) e as propriedades de quem registra (o estado, a cor, a parte...), na ordem dada. A forma de cada estado vem de
  * quem registra (olhando para o norte; as outras três direções giram); sem forma, o cubo. Os desenhos estão no lab/gera_rua.py.
+ * <p>
+ * O SOM PELO ESTADO (a Alpha, a S0, o pacote 2, 20/11/2026): a peça cujo material muda com uma propriedade (o tapume, a escada prolongável,
+ * a tabela de basquete, o pilarete, o fardo, a tampa de bueiro) nasce com o {@link #comSom}; sem ele, o som do Properties.
  */
 public class PecaDaRua3 extends Letreiro {
 	/** A forma (olhando para o norte) de cada estado; null: o cubo inteiro. */
@@ -29,6 +35,8 @@ public class PecaDaRua3 extends Letreiro {
 	private final List<Property<?>> extras;
 	private final Forma forma;
 	private final Map<Direction, Map<VoxelShape, VoxelShape>> giradas = new java.util.EnumMap<>(Direction.class);
+	/** O material pelo estado (a S0); null: o som do Properties. Posto uma vez, no registro, antes do mundo. */
+	private SomDoEstado som;
 
 	protected PecaDaRua3(BlockBehaviour.Properties propriedades, Forma forma) {
 		super(propriedades);
@@ -74,6 +82,20 @@ public class PecaDaRua3 extends Letreiro {
 		synchronized (this.giradas) {
 			return this.giradas.computeIfAbsent(d, k -> new java.util.HashMap<>()).computeIfAbsent(norte, n -> Formas.girar(n, d));
 		}
+	}
+
+	/** O som pelo material do estado (a S0): chamado no registro, logo depois do {@link #de}. */
+	public PecaDaRua3 comSom(SomDoEstado som) {
+		if (!this.stateDefinition.getProperties().contains(som.propriedade())) {
+			throw new IllegalArgumentException("o som do estado pela propriedade " + som.propriedade().getName() + ", que a peça não tem");
+		}
+		this.som = som;
+		return this;
+	}
+
+	@Override
+	public SoundType getSoundType(BlockState estado) {
+		return this.som != null ? this.som.tipo(estado) : super.getSoundType(estado);
 	}
 
 	/** As propriedades extras, na ordem do registro. */

@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Cacamba;
 import com.devilsden.ruinas.bloco.Lixeira;
 
@@ -13,7 +15,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -26,10 +27,10 @@ import net.minecraft.world.level.material.MapColor;
  */
 public final class BlocosDaColeta {
 	public static final Block LIXEIRA_SUSPENSA = registrar("lixeira_suspensa", new Lixeira(ferro()));
-	public static final Block LIXEIRA_DE_GRADE = registrar("lixeira_de_grade", new Lixeira(ferro()));
+	public static final Block LIXEIRA_DE_GRADE = registrar("lixeira_de_grade", new Lixeira(ferro().sound(SonsDosMateriais.tipo(Material.GRADE))));
 	public static final Block LIXEIRA_COM_TAMPA = registrar("lixeira_com_tampa", new Lixeira(ferro()));
 	public static final Block CACAMBA_DE_LIXO = registrar("cacamba_de_lixo", new Cacamba(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-			.strength(1.5F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+			.strength(1.5F, 3.0F).sound(SonsDosMateriais.tipo(Material.PLASTICO)).noOcclusion()));
 	/** As lixeiras na ordem do modelo do PontosDeColeta (0 a suspensa, 1 a de grade, 2 a com tampa). */
 	public static final List<Block> LIXEIRAS = List.of(LIXEIRA_SUSPENSA, LIXEIRA_DE_GRADE, LIXEIRA_COM_TAMPA);
 
@@ -37,7 +38,7 @@ public final class BlocosDaColeta {
 	}
 
 	private static BlockBehaviour.Properties ferro() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SoundType.METAL).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 4.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion();
 	}
 
 	private static Block registrar(String nome, Block bloco) {

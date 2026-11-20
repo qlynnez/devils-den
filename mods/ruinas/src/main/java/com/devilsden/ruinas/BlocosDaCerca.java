@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaComVariante;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -42,7 +44,7 @@ public final class BlocosDaCerca {
 			Block.box(0, 0, 0, 16, 2, 16), Block.box(0, 0, 6, 16, 16, 10)}, new VoxelShape[] {null, Shapes.empty(), null}));
 	/** O LATÃO DE LEITE de alumínio, vazio (o estrado da porteira, LA 18): FORMA: 0 de pé, 1 amassado, 2 tombado, 3 dois juntos. Sem colisão. */
 	public static final Block LATAO_DE_LEITE = registrar("latao_de_leite", new PecaComVariante(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.strength(1.0F, 3.0F).sound(SoundType.METAL).noOcclusion().noCollission(), new VoxelShape[] {Block.box(5, 0, 5, 11, 11, 11),
+			.strength(1.0F, 3.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion().noCollission(), new VoxelShape[] {Block.box(5, 0, 5, 11, 11, 11),
 				Block.box(5, 0, 5, 11, 10, 11), Block.box(2, 0, 5, 13, 6, 11), Block.box(1, 0, 3, 15, 11, 13)}, new VoxelShape[] {Shapes.empty(),
 				Shapes.empty(), Shapes.empty(), Shapes.empty()}));
 
