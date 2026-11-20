@@ -1,0 +1,307 @@
+package com.devilsden.criaturas.noite;
+
+import static com.devilsden.criaturas.noite.ParametrosDaNoite.*;
+
+import java.util.Locale;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Visao;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * O LUGAR DE NASCER (a V5, pacote 1, 20/11/2026; o pedido da V5, 4.4 e 4.6; o tronco da V0, que o diretor tinha dentro): as buscas no mundo,
+ * SÓ em chunk que tica (o {@code isPositionEntityTicking} antes de ler qualquer bloco: ler bloco de chunk não carregado o carrega no fio
+ * principal), uma coluna por tentativa, espalhadas pelos tiques ({@link DiretorDaNoite#LUGARES_POR_TIQUE} por tique).
+ * <ul>
+ * <li><b>a caçada</b> ({@link #daCacada}): a 24 a 64 blocos, fora da vista de todos, a ≥ 24 de todo jogador e do ponto de nascer do mundo, na
+ * luz de bloco 0; a nota prefere o chão mole (ela sai da terra) e o escuro de uma estrutura (coberto). Nunca a menos de 16;</li>
+ * <li><b>a encenação</b> ({@link #daEncenacao}: o vulto e a revelação): no cone do jogador e À VISTA dele (a cabeça dela), a 24 a 64 (a
+ * revelação, 32 a 48), a ≥ 24 de todos; a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do olho, com nada atrás), o crepúsculo,
+ * o fogo perto, a borda da luz, o chão mole;</li>
+ * <li><b>a saída</b> ({@link #saida}): para longe do jogador, fora da vista dele e para o escuro, com caminho;</li>
+ * <li><b>o contexto do jogador</b> ({@link #contexto}): o interior e a largura do corredor, o alto, o buraco fechado.</li>
+ * </ul>
+ */
+public final class LugarDeNascer {
+	/** A caixa maior de partida (a escala até 1,10; a da V2 maior se confere depois de escolhida a semente). */
+	static final EntityDimensions CAIXA_MAIOR = EntityDimensions.scalable(0.99F, 1.375F);
+	/** Perto da altura do jogador primeiro: de +8 a −8 (o metrô, o prédio, a caverna); depois o chão de cima. */
+	static final int FAIXA_DA_ALTURA = 8;
+
+	/** Um lugar achado: os pés, a nota e o porquê. */
+	public record Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque) {
+	}
+
+	private LugarDeNascer() {
+	}
+
+	/** Uma tentativa do lugar da caçada (e da espreitadora); null se a coluna não serve. */
+	@Nullable
+	static Achado daCacada(ServerLevel level, ServerPlayer jogador, RandomSource r) {
+		double angulo = r.nextDouble() * Math.PI * 2.0;
+		double d = NASCER_PERTO + r.nextDouble() * (NASCER_LONGE - NASCER_PERTO);
+		int x = Mth.floor(jogador.getX() + Math.cos(angulo) * d);
+		int z = Mth.floor(jogador.getZ() + Math.sin(angulo) * d);
+		BlockPos p = acharChao(level, x, Mth.floor(jogador.getY()), z, true);
+		if (p == null || !foraDaVistaDeTodos(level, p)) {
+			return null;
+		}
+		boolean mole = chaoMole(level, p);
+		boolean coberto = !level.canSeeSky(p.above());
+		int nota = (mole ? 2 : 0) + (coberto ? 1 : 0);
+		return new Achado(p, nota, mole, false, coberto, String.format(Locale.ROOT, "a %.1f blocos%s%s", Math.sqrt(jogador.distanceToSqr(
+				Vec3.atBottomCenterOf(p))), mole ? ", o chão mole" : "", coberto ? ", o escuro coberto" : ""));
+	}
+
+	/**
+	 * Uma tentativa do lugar da encenação (o vulto, a revelação): no cone do jogador (±45° do olhar), à vista dele, de {@code perto} a
+	 * {@code longe}; null se não serve.
+	 */
+	@Nullable
+	static Achado daEncenacao(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean crepusculo) {
+		float yaw = jogador.getYHeadRot() + (float) ((r.nextDouble() - 0.5) * 90.0);
+		double d = perto + r.nextDouble() * (longe - perto);
+		int x = Mth.floor(jogador.getX() - Mth.sin(yaw * Mth.DEG_TO_RAD) * d);
+		int z = Mth.floor(jogador.getZ() + Mth.cos(yaw * Mth.DEG_TO_RAD) * d);
+		BlockPos p = acharChao(level, x, Mth.floor(jogador.getY()), z, false);
+		if (p == null) {
+			return null;
+		}
+		Vec3 pes = Vec3.atBottomCenterOf(p);
+		Vec3 cabeca = pes.add(0.0, 1.0, 0.0);
+		if (!Visao.viu(jogador, cabeca) || level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
+			return null;
+		}
+		double min = (double) perto * perto;
+		for (ServerPlayer outro : level.players()) {
+			if (!outro.isSpectator() && outro.distanceToSqr(pes) < min) {
+				return null;
+			}
+		}
+		boolean mole = chaoMole(level, p);
+		boolean ceu = ceuAtras(level, jogador.getEyePosition(), cabeca);
+		boolean fogo = fogoPerto(level, p);
+		int luz = level.getBrightness(LightLayer.BLOCK, p);
+		boolean borda = luz >= 1 && luz <= 6;
+		int nota = (ceu ? 3 : 0) + (crepusculo && ceu ? 2 : 0) + (fogo ? 2 : 0) + (borda ? 1 : 0) + (mole ? 1 : 0);
+		StringBuilder porque = new StringBuilder(String.format(Locale.ROOT, "a %.1f blocos, à vista", Math.sqrt(jogador.distanceToSqr(pes))));
+		if (ceu) {
+			porque.append(crepusculo ? ", contra o céu do crepúsculo" : ", contra o céu");
+		}
+		if (fogo) {
+			porque.append(", perto do fogo");
+		}
+		if (borda) {
+			porque.append(", na borda da luz");
+		}
+		if (mole) {
+			porque.append(", no chão mole");
+		}
+		return new Achado(p, nota, mole, ceu, !level.canSeeSky(p.above()), porque.toString());
+	}
+
+	/** O chão na coluna (x, z): perto da altura {@code y0} primeiro (±8), depois o chão de cima; só em chunk que tica. */
+	@Nullable
+	static BlockPos acharChao(ServerLevel level, int x, int y0, int z, boolean luzZero) {
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, y0, z);
+		if (!level.isPositionEntityTicking(p)) {
+			return null;
+		}
+		for (int dy = FAIXA_DA_ALTURA; dy >= -FAIXA_DA_ALTURA; dy--) {
+			p.set(x, y0 + dy, z);
+			if (serve(level, p, luzZero)) {
+				return p.immutable();
+			}
+		}
+		int topo = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+		p.set(x, topo, z);
+		return serve(level, p, luzZero) ? p.immutable() : null;
+	}
+
+	/** O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca (e a luz de bloco 0, para a caçada). */
+	static boolean serve(ServerLevel level, BlockPos p, boolean luzZero) {
+		if (p.getY() <= level.getMinBuildHeight() || p.getY() >= level.getMaxBuildHeight() - 2) {
+			return false;
+		}
+		BlockPos baixo = p.below();
+		if (!level.getBlockState(baixo).isFaceSturdy(level, baixo, Direction.UP)) {
+			return false;
+		}
+		if (luzZero && level.getBrightness(LightLayer.BLOCK, p) != 0) {
+			return false;
+		}
+		AABB caixa = CAIXA_MAIOR.makeBoundingBox(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+		return level.noCollision(caixa) && !level.containsAnyLiquid(caixa);
+	}
+
+	/** Fora da vista e longe: a ≥ 24 de todo jogador, a ≥ 24 do ponto de nascer do mundo e fora da vista de todos. */
+	static boolean foraDaVistaDeTodos(ServerLevel level, BlockPos p) {
+		Vec3 pes = Vec3.atBottomCenterOf(p);
+		if (level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
+			return false;
+		}
+		double min = (double) NASCER_PERTO * NASCER_PERTO;
+		for (ServerPlayer outro : level.players()) {
+			if (outro.isSpectator()) {
+				continue;
+			}
+			if (outro.distanceToSqr(pes) < min || Visao.viu(outro, pes.add(0.0, 0.6, 0.0)) || Visao.viu(outro, pes.add(0.0, 1.2, 0.0))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** O chão mole embaixo (o que a pá cava: a terra, a areia, o cascalho, a cinza): ela sai da terra e se enterra ali. */
+	static boolean chaoMole(ServerLevel level, BlockPos pes) {
+		return level.getBlockState(pes.below()).is(BlockTags.MINEABLE_WITH_SHOVEL);
+	}
+
+	/** O céu atrás: ela na altura do olho ou acima, e nada na linha do olho por 32 blocos atrás dela. */
+	static boolean ceuAtras(ServerLevel level, Vec3 olho, Vec3 cabeca) {
+		if (cabeca.y < olho.y - 1.0) {
+			return false;
+		}
+		Vec3 u = cabeca.subtract(olho).normalize();
+		Vec3 de = cabeca.add(u);
+		Vec3 ate = cabeca.add(u.scale(32.0));
+		if (!level.isPositionEntityTicking(BlockPos.containing(ate))) {
+			return false;
+		}
+		return level.clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, null)).getType() == HitResult.Type.MISS;
+	}
+
+	/** Um fogo aceso a ≤ 4 blocos (a fogueira, o fogo do chão): ela se lê na luz dele. */
+	static boolean fogoPerto(ServerLevel level, BlockPos p) {
+		for (BlockPos q : BlockPos.betweenClosed(p.offset(-4, -1, -4), p.offset(4, 2, 4))) {
+			BlockState s = level.getBlockState(q);
+			if (s.is(BlockTags.FIRE) || (s.is(BlockTags.CAMPFIRES) && s.getValue(CampfireBlock.LIT))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O destino da saída: para longe do jogador, fora da vista dele e para o escuro, com caminho. Null se nenhum serve. */
+	@Nullable
+	static BlockPos saida(ServerLevel level, CriaturaDoVirus c, ServerPlayer jogador, RandomSource r) {
+		Vec3 fora = c.position().subtract(jogador.position()).multiply(1.0, 0.0, 1.0);
+		if (fora.lengthSqr() < 1.0E-6) {
+			fora = new Vec3(1.0, 0.0, 0.0);
+		}
+		double base = Math.atan2(fora.z, fora.x);
+		double longe = c.distanceTo(jogador);
+		BlockPos melhor = null;
+		int notaMelhor = -1;
+		for (int i = 0; i < 10; i++) {
+			double a = base + (r.nextDouble() - 0.5) * (Math.PI * 2.0 / 3.0);
+			double d = 8.0 + r.nextDouble() * 8.0;
+			int x = Mth.floor(c.getX() + Math.cos(a) * d);
+			int z = Mth.floor(c.getZ() + Math.sin(a) * d);
+			BlockPos p = acharChao(level, x, c.getBlockY(), z, false);
+			if (p == null) {
+				continue;
+			}
+			int nota = 0;
+			if (!Visao.viu(jogador, Vec3.atBottomCenterOf(p).add(0.0, 1.0, 0.0))) {
+				nota += 4;
+			}
+			nota += (15 - level.getBrightness(LightLayer.BLOCK, p)) / 5;
+			if (jogador.distanceToSqr(Vec3.atBottomCenterOf(p)) > longe * longe) {
+				nota += 1;
+			}
+			if (nota <= notaMelhor || c.getNavigation().createPath(p, 1) == null) {
+				continue;
+			}
+			melhor = p;
+			notaMelhor = nota;
+		}
+		return melhor;
+	}
+
+	/** O contexto do jogador para a seleção (o interior e o corredor, o alto, o buraco fechado). */
+	static SelecaoPeloContexto.Contexto contexto(ServerLevel level, ServerPlayer jogador, int degrau) {
+		BlockPos p = jogador.blockPosition();
+		boolean interior = !level.canSeeSky(p.above());
+		double corredor = interior ? largura(level, p) : 99.0;
+		boolean noAlto = noAlto(level, jogador);
+		boolean buraco = interior && corredor <= 3.0 && fechado(level, p);
+		return new SelecaoPeloContexto.Contexto(interior, corredor, noAlto, buraco, degrau);
+	}
+
+	/** A largura livre em volta dos pés (o menor dos dois eixos, até 8 para cada lado). */
+	static double largura(ServerLevel level, BlockPos p) {
+		int x = 1 + livres(level, p, Direction.EAST) + livres(level, p, Direction.WEST);
+		int z = 1 + livres(level, p, Direction.SOUTH) + livres(level, p, Direction.NORTH);
+		return Math.min(x, z);
+	}
+
+	static int livres(ServerLevel level, BlockPos p, Direction d) {
+		int n = 0;
+		BlockPos.MutableBlockPos q = p.mutable();
+		for (int i = 1; i <= 8; i++) {
+			q.setWithOffset(p, d.getStepX() * i, 0, d.getStepZ() * i);
+			if (!level.isPositionEntityTicking(q) || !level.getBlockState(q).getCollisionShape(level, q).isEmpty()
+					|| !level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()) {
+				break;
+			}
+			n++;
+		}
+		return n;
+	}
+
+	/** O jogador no alto: os pés ≥ 4 blocos acima do chão em 6 das 8 colunas a 4 blocos dele (o pilar, o telhado). */
+	static boolean noAlto(ServerLevel level, ServerPlayer jogador) {
+		if (!jogador.onGround()) {
+			return false;
+		}
+		int pes = jogador.getBlockY();
+		int baixos = 0;
+		for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4.0;
+			int x = Mth.floor(jogador.getX() + Math.cos(a) * 4.0);
+			int z = Mth.floor(jogador.getZ() + Math.sin(a) * 4.0);
+			if (!level.isPositionEntityTicking(new BlockPos(x, pes, z))) {
+				continue;
+			}
+			if (pes - level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) >= NO_ALTO) {
+				baixos++;
+			}
+		}
+		return baixos >= 6;
+	}
+
+	/** O buraco fechado: as 4 direções fechadas a ≤ 2 blocos nos pés e o teto a ≤ 3. */
+	static boolean fechado(ServerLevel level, BlockPos p) {
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			if (livres(level, p, d) > 2) {
+				return false;
+			}
+		}
+		for (int i = 2; i <= 3; i++) {
+			BlockPos q = p.above(i);
+			if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()) {
+				return true;
+			}
+		}
+		return false;
+	}
+}

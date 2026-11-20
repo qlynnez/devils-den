@@ -1,15 +1,20 @@
 package com.devilsden.criaturas.noite;
 
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.LongSupplier;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.genoma.Marcas;
+import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -24,22 +29,24 @@ import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * O ESTADO DA NOITE, salvo com o mundo ({@code data/devilsden_noite.dat}; o molde do {@code EstadoDoClima} da Atmosfera): a criatura da
- * noite de cada jogador. Ela mesma NUNCA vai para o disco (o {@code disableSaving()}): o que dura entre um carregar e outro mora aqui (o
- * plano da Alpha, 2.1 "A entidade" [crit-tec A1]).
+ * O ESTADO DA NOITE, salvo com o mundo ({@code data/devilsden_noite.dat}; o molde do {@code EstadoDoClima} da Atmosfera). O esqueleto é da V0
+ * (a criatura da noite de cada jogador); a V5 (pacote 1, 20/11/2026; a família V-d) o completou. As criaturas NUNCA vão para o disco (o
+ * {@code disableSaving()}): o que dura entre um carregar e outro mora aqui.
  * <ul>
- * <li><b>O registro</b> (salvo), por jogador: a noite (o dia do relógio), a semente, as marcas, a volta mudada, o último alvo e o atordoado.
- * Se o jogador volta de noite (o chunk dela descarregou, ele foi longe e voltou), o diretor a RECRIA com a mesma semente: "a mesma criatura
- * na mesma noite". Noite nova, semente nova.</li>
- * <li><b>As ativas</b> (NÃO salvas): o jogador → o UUID da criatura viva dele. Ao carregar o mundo, a lista zera (as criaturas não voltaram
- * do disco).</li>
+ * <li><b>O registro de cada vaga</b> (salvo; o {@link Registro} da V0), por jogador e por {@link Vaga} (a PRINCIPAL é a da V0, no mesmo
+ * formato do NBT): a noite, a semente, as marcas, a volta mudada, o último alvo, o atordoado e as vezes. A mesma noite, a mesma semente: o
+ * diretor a recria se o jogador volta de noite. Noite nova, semente nova (escolhida pela memória e pelo contexto).</li>
+ * <li><b>O jogador</b> (salvo; o {@link Jogador} da V5): o degrau da escalada, as noites contadas, a sequência e o recorde, o kit, a vez da
+ * noite pesada, a âncora da atração por ficar, a memória das assinaturas vistas e a conta da noite aberta (a presença, o Pacífico, o salto
+ * do relógio, o pego, a caçada sem luz).</li>
+ * <li><b>As ativas e as encenadas</b> (NÃO salvas): o jogador → a vaga → a criatura viva; o vulto e a revelação no palco. Ao carregar o
+ * mundo, zeram (as criaturas não voltaram do disco).</li>
  * </ul>
- * O esqueleto é da V0; a V5 (a família V-d) o completa (o orçamento, a contagem das noites, a memória da V2).
  */
 public class EstadoDaNoite extends SavedData {
 	static final String NOME = "devilsden_noite";
 
-	/** O que se guarda de cada jogador. */
+	/** O que se guarda de cada criatura da noite (a V0). */
 	public static final class Registro {
 		public long noite;
 		public long semente;
@@ -53,8 +60,44 @@ public class EstadoDaNoite extends SavedData {
 		public int vezes;
 	}
 
-	private final Map<UUID, Registro> registros = new HashMap<>();
-	private final Map<UUID, UUID> ativas = new HashMap<>();
+	/** O que se guarda de cada jogador (a V5). */
+	public static final class Jogador {
+		/** O degrau da escalada (começa em 1: a N1 encenada). */
+		public int degrau = 1;
+		public int noitesContadas;
+		/** As noites sobrevividas seguidas (a do título; a morte zera) e o recorde. */
+		public int sequencia;
+		public int recorde;
+		public boolean kit;
+		/** A vez da próxima noite pesada (em noites contadas; −1: ainda não marcada) e a da última. */
+		public int proximaPesada = -1;
+		public int ultimaPesada = -1000;
+		@Nullable
+		public BlockPos ancora;
+		public int ficou;
+		public MemoriaDoJogador memoria = new MemoriaDoJogador();
+		/** A conta da noite aberta: o dia dela (Long.MIN_VALUE: nenhuma), a presença em tiques, o Pacífico, o salto, o pego, fechada. */
+		public long diaDaConta = Long.MIN_VALUE;
+		public int presenca;
+		public boolean pacifico;
+		public boolean salto;
+		public boolean pego;
+		public boolean fechada = true;
+		public boolean pesadaHoje;
+		public int degrauDaNoite = 1;
+		public int tiquesDeCacada;
+		public boolean luzNaCacada;
+		final EnumMap<Vaga, Registro> vagas = new EnumMap<>(Vaga.class);
+
+		@Nullable
+		public Registro vaga(Vaga v) {
+			return this.vagas.get(v);
+		}
+	}
+
+	private final Map<UUID, Jogador> jogadores = new HashMap<>();
+	private final Map<UUID, EnumMap<Vaga, UUID>> ativas = new HashMap<>();
+	private final Set<UUID> encenadas = new HashSet<>();
 
 	public static EstadoDaNoite de(ServerLevel level) {
 		return level.getDataStorage().computeIfAbsent(EstadoDaNoite::carregar, EstadoDaNoite::new, NOME);
@@ -68,115 +111,314 @@ public class EstadoDaNoite extends SavedData {
 			if (!t.hasUUID("jogador")) {
 				continue;
 			}
-			Registro r = new Registro();
-			r.noite = t.getLong("noite");
-			r.semente = t.getLong("semente");
-			r.marcas = t.getByte("marcas");
-			r.volta = t.contains("volta", Tag.TAG_COMPOUND) ? t.getCompound("volta") : Marcas.voltaVazia();
-			r.ultimoAlvo = t.contains("ultimo_alvo", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(t.getCompound("ultimo_alvo")) : null;
-			r.atordoado = t.getInt("atordoado");
-			r.vezes = t.getInt("vezes");
-			estado.registros.put(t.getUUID("jogador"), r);
+			Jogador j = new Jogador();
+			if (t.contains("semente")) {
+				j.vagas.put(Vaga.PRINCIPAL, lerRegistro(t));
+			}
+			ListTag vagas = t.getList("vagas", Tag.TAG_COMPOUND);
+			for (int k = 0; k < vagas.size(); k++) {
+				CompoundTag v = vagas.getCompound(k);
+				for (Vaga vaga : Vaga.values()) {
+					if (vaga.name().equals(v.getString("vaga"))) {
+						j.vagas.put(vaga, lerRegistro(v));
+					}
+				}
+			}
+			if (t.contains("v5", Tag.TAG_COMPOUND)) {
+				CompoundTag x = t.getCompound("v5");
+				j.degrau = Math.max(1, x.getInt("degrau"));
+				j.noitesContadas = x.getInt("noites_contadas");
+				j.sequencia = x.getInt("sequencia");
+				j.recorde = x.getInt("recorde");
+				j.kit = x.getBoolean("kit");
+				j.proximaPesada = x.getInt("proxima_pesada");
+				j.ultimaPesada = x.getInt("ultima_pesada");
+				j.ancora = x.contains("ancora", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(x.getCompound("ancora")) : null;
+				j.ficou = x.getInt("ficou");
+				j.memoria = MemoriaDoJogador.carregar(x.getLongArray("memoria"));
+				j.diaDaConta = x.contains("dia_da_conta") ? x.getLong("dia_da_conta") : Long.MIN_VALUE;
+				j.presenca = x.getInt("presenca");
+				j.pacifico = x.getBoolean("pacifico");
+				j.salto = x.getBoolean("salto");
+				j.pego = x.getBoolean("pego");
+				j.fechada = !x.contains("fechada") || x.getBoolean("fechada");
+				j.pesadaHoje = x.getBoolean("pesada_hoje");
+				j.degrauDaNoite = Math.max(1, x.getInt("degrau_da_noite"));
+				j.tiquesDeCacada = x.getInt("tiques_de_cacada");
+				j.luzNaCacada = x.getBoolean("luz_na_cacada");
+			}
+			estado.jogadores.put(t.getUUID("jogador"), j);
 		}
 		return estado;
+	}
+
+	private static Registro lerRegistro(CompoundTag t) {
+		Registro r = new Registro();
+		r.noite = t.getLong("noite");
+		r.semente = t.getLong("semente");
+		r.marcas = t.getByte("marcas");
+		r.volta = t.contains("volta", Tag.TAG_COMPOUND) ? t.getCompound("volta") : Marcas.voltaVazia();
+		r.ultimoAlvo = t.contains("ultimo_alvo", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(t.getCompound("ultimo_alvo")) : null;
+		r.atordoado = t.getInt("atordoado");
+		r.vezes = t.getInt("vezes");
+		return r;
+	}
+
+	private static void gravarRegistro(CompoundTag t, Registro r) {
+		t.putLong("noite", r.noite);
+		t.putLong("semente", r.semente);
+		t.putByte("marcas", r.marcas);
+		t.put("volta", r.volta.copy());
+		if (r.ultimoAlvo != null) {
+			t.put("ultimo_alvo", NbtUtils.writeBlockPos(r.ultimoAlvo));
+		}
+		t.putInt("atordoado", r.atordoado);
+		t.putInt("vezes", r.vezes);
 	}
 
 	@Override
 	public CompoundTag save(CompoundTag dados) {
 		ListTag lista = new ListTag();
-		for (Map.Entry<UUID, Registro> e : this.registros.entrySet()) {
-			Registro r = e.getValue();
+		for (Map.Entry<UUID, Jogador> e : this.jogadores.entrySet()) {
+			Jogador j = e.getValue();
 			CompoundTag t = new CompoundTag();
 			t.putUUID("jogador", e.getKey());
-			t.putLong("noite", r.noite);
-			t.putLong("semente", r.semente);
-			t.putByte("marcas", r.marcas);
-			t.put("volta", r.volta.copy());
-			if (r.ultimoAlvo != null) {
-				t.put("ultimo_alvo", NbtUtils.writeBlockPos(r.ultimoAlvo));
+			Registro principal = j.vagas.get(Vaga.PRINCIPAL);
+			if (principal != null) {
+				// a principal no formato da V0 (o mesmo NBT de antes)
+				gravarRegistro(t, principal);
 			}
-			t.putInt("atordoado", r.atordoado);
-			t.putInt("vezes", r.vezes);
+			ListTag vagas = new ListTag();
+			for (Map.Entry<Vaga, Registro> v : j.vagas.entrySet()) {
+				if (v.getKey() == Vaga.PRINCIPAL) {
+					continue;
+				}
+				CompoundTag x = new CompoundTag();
+				x.putString("vaga", v.getKey().name());
+				gravarRegistro(x, v.getValue());
+				vagas.add(x);
+			}
+			if (!vagas.isEmpty()) {
+				t.put("vagas", vagas);
+			}
+			CompoundTag x = new CompoundTag();
+			x.putInt("degrau", j.degrau);
+			x.putInt("noites_contadas", j.noitesContadas);
+			x.putInt("sequencia", j.sequencia);
+			x.putInt("recorde", j.recorde);
+			x.putBoolean("kit", j.kit);
+			x.putInt("proxima_pesada", j.proximaPesada);
+			x.putInt("ultima_pesada", j.ultimaPesada);
+			if (j.ancora != null) {
+				x.put("ancora", NbtUtils.writeBlockPos(j.ancora));
+			}
+			x.putInt("ficou", j.ficou);
+			x.putLongArray("memoria", j.memoria.paraSalvar());
+			if (j.diaDaConta != Long.MIN_VALUE) {
+				x.putLong("dia_da_conta", j.diaDaConta);
+			}
+			x.putInt("presenca", j.presenca);
+			x.putBoolean("pacifico", j.pacifico);
+			x.putBoolean("salto", j.salto);
+			x.putBoolean("pego", j.pego);
+			x.putBoolean("fechada", j.fechada);
+			x.putBoolean("pesada_hoje", j.pesadaHoje);
+			x.putInt("degrau_da_noite", j.degrauDaNoite);
+			x.putInt("tiques_de_cacada", j.tiquesDeCacada);
+			x.putBoolean("luz_na_cacada", j.luzNaCacada);
+			t.put("v5", x);
 			lista.add(t);
 		}
 		dados.put("jogadores", lista);
 		return dados;
 	}
 
-	/** O registro do jogador nesta noite: o da mesma noite fica; noite nova, um registro novo com a semente nova. */
+	// ---------------------------------------------------------------- o jogador (a V5)
+
+	/** O jogador (cria se não há). */
+	public Jogador jogador(UUID jogador) {
+		return this.jogadores.computeIfAbsent(jogador, u -> new Jogador());
+	}
+
+	@Nullable
+	public Jogador jogadorSe(UUID jogador) {
+		return this.jogadores.get(jogador);
+	}
+
+	/** Os jogadores com conta (o {@code /dd criatura diretor}, o fechamento das noites). */
+	public Map<UUID, Jogador> jogadores() {
+		return this.jogadores;
+	}
+
+	// ---------------------------------------------------------------- os registros (a API da V0, a principal)
+
+	/** O registro do jogador nesta noite (a vaga principal): o da mesma noite fica; noite nova, um registro novo com a semente nova. */
 	public Registro registroDaNoite(UUID jogador, long noite, LongSupplier sementeNova) {
-		Registro r = this.registros.get(jogador);
+		return this.registroDaVaga(jogador, Vaga.PRINCIPAL, noite, sementeNova);
+	}
+
+	/** O registro de uma vaga nesta noite: o da mesma noite fica; noite nova, a semente nova. */
+	public Registro registroDaVaga(UUID jogador, Vaga vaga, long noite, LongSupplier sementeNova) {
+		Jogador j = this.jogador(jogador);
+		Registro r = j.vagas.get(vaga);
 		if (r == null || r.noite != noite) {
 			r = new Registro();
 			r.noite = noite;
 			r.semente = sementeNova.getAsLong();
-			this.registros.put(jogador, r);
+			j.vagas.put(vaga, r);
 			this.setDirty();
 		}
 		return r;
 	}
 
+	/** O registro da vaga principal (a V0). */
 	@Nullable
 	public Registro registro(UUID jogador) {
-		return this.registros.get(jogador);
+		Jogador j = this.jogadores.get(jogador);
+		return j == null ? null : j.vagas.get(Vaga.PRINCIPAL);
 	}
 
+	// ---------------------------------------------------------------- as ativas
+
+	/** A vaga principal tem criatura viva (a V0)? */
 	public boolean temAtiva(UUID jogador) {
-		return this.ativas.containsKey(jogador);
+		return this.temAtiva(jogador, Vaga.PRINCIPAL);
 	}
 
+	public boolean temAtiva(UUID jogador, Vaga vaga) {
+		EnumMap<Vaga, UUID> m = this.ativas.get(jogador);
+		return m != null && m.containsKey(vaga);
+	}
+
+	/** A criatura viva da vaga principal (a V0). */
 	public void ativar(UUID jogador, UUID criatura) {
-		this.ativas.put(jogador, criatura);
-		Registro r = this.registros.get(jogador);
+		this.ativar(jogador, Vaga.PRINCIPAL, criatura);
+	}
+
+	public void ativar(UUID jogador, Vaga vaga, UUID criatura) {
+		this.ativas.computeIfAbsent(jogador, u -> new EnumMap<>(Vaga.class)).put(vaga, criatura);
+		Jogador j = this.jogadores.get(jogador);
+		Registro r = j == null ? null : j.vagas.get(vaga);
 		if (r != null) {
 			r.vezes++;
 			this.setDirty();
 		}
 	}
 
-	/** O jogador → a criatura viva dele (só leitura). */
+	/** O jogador → a criatura viva da vaga principal (só leitura; a V0). */
 	public Map<UUID, UUID> ativas() {
-		return Collections.unmodifiableMap(this.ativas);
+		Map<UUID, UUID> m = new HashMap<>();
+		for (Map.Entry<UUID, EnumMap<Vaga, UUID>> e : this.ativas.entrySet()) {
+			UUID p = e.getValue().get(Vaga.PRINCIPAL);
+			if (p != null) {
+				m.put(e.getKey(), p);
+			}
+		}
+		return m;
 	}
 
-	/** A criatura ativa do jogador, se ainda está no mundo. */
+	/** Todas as criaturas vivas das vagas de todos (o recolher, o enterrar). */
+	public List<UUID> todasAsAtivas() {
+		List<UUID> l = new ArrayList<>();
+		for (EnumMap<Vaga, UUID> m : this.ativas.values()) {
+			l.addAll(m.values());
+		}
+		return l;
+	}
+
+	/** A criatura ativa da vaga principal, se ainda está no mundo (a V0). */
 	@Nullable
 	public CriaturaDoVirus ativa(ServerLevel level, UUID jogador) {
-		UUID id = this.ativas.get(jogador);
+		return this.ativa(level, jogador, Vaga.PRINCIPAL);
+	}
+
+	@Nullable
+	public CriaturaDoVirus ativa(ServerLevel level, UUID jogador, Vaga vaga) {
+		EnumMap<Vaga, UUID> m = this.ativas.get(jogador);
+		UUID id = m == null ? null : m.get(vaga);
 		Entity e = id == null ? null : level.getEntity(id);
 		return e instanceof CriaturaDoVirus c && !c.isRemoved() ? c : null;
 	}
 
-	/**
-	 * A cada segundo: a criatura que saiu do mundo (o chunk descarregou, o enterrar acabou, o /kill) sai da lista; a viva passa ao registro o
-	 * que muda nela (as marcas, a volta, o último alvo, o atordoado).
-	 */
-	public void atualizar(ServerLevel level) {
-		Iterator<Map.Entry<UUID, UUID>> it = this.ativas.entrySet().iterator();
-		while (it.hasNext()) {
-			Map.Entry<UUID, UUID> e = it.next();
-			Entity entidade = level.getEntity(e.getValue());
-			if (!(entidade instanceof CriaturaDoVirus c) || c.isRemoved()) {
-				it.remove();
-				continue;
+	/** Solta a vaga (a criatura saiu do mundo). */
+	public void soltar(UUID jogador, Vaga vaga) {
+		EnumMap<Vaga, UUID> m = this.ativas.get(jogador);
+		if (m != null) {
+			m.remove(vaga);
+			if (m.isEmpty()) {
+				this.ativas.remove(jogador);
 			}
-			Registro r = this.registros.get(e.getKey());
-			if (r == null) {
-				continue;
-			}
-			r.marcas = c.marcas();
-			r.volta = c.volta();
-			LivingEntity alvo = c.getTarget();
-			if (alvo != null) {
-				r.ultimoAlvo = alvo.blockPosition();
-			}
-			r.atordoado = c.fase() == Fase.ATORDOADA ? c.tiquesDaFase() : 0;
-			this.setDirty();
 		}
 	}
 
-	/** Esquece as ativas (depois de recolher todas). */
+	// ---------------------------------------------------------------- as encenadas (o vulto, a revelação)
+
+	public void encenar(UUID criatura) {
+		this.encenadas.add(criatura);
+	}
+
+	public void soltarEncenada(UUID criatura) {
+		this.encenadas.remove(criatura);
+	}
+
+	public Set<UUID> encenadas() {
+		return this.encenadas;
+	}
+
+	/**
+	 * A cada segundo: a criatura que saiu do mundo (o chunk descarregou, o enterrar acabou, o /kill) sai da lista e do contexto; a viva passa
+	 * ao registro o que muda nela (as marcas, a volta, o último alvo, o atordoado).
+	 */
+	public void atualizar(ServerLevel level) {
+		Iterator<Map.Entry<UUID, EnumMap<Vaga, UUID>>> it = this.ativas.entrySet().iterator();
+		while (it.hasNext()) {
+			Map.Entry<UUID, EnumMap<Vaga, UUID>> e = it.next();
+			Iterator<Map.Entry<Vaga, UUID>> iv = e.getValue().entrySet().iterator();
+			while (iv.hasNext()) {
+				Map.Entry<Vaga, UUID> v = iv.next();
+				Entity entidade = level.getEntity(v.getValue());
+				if (!(entidade instanceof CriaturaDoVirus c) || c.isRemoved()) {
+					ContextoDaNoite.tirar(v.getValue());
+					iv.remove();
+					continue;
+				}
+				Jogador j = this.jogadores.get(e.getKey());
+				Registro r = j == null ? null : j.vagas.get(v.getKey());
+				if (r == null) {
+					continue;
+				}
+				r.marcas = c.marcas();
+				r.volta = c.volta();
+				LivingEntity alvo = c.getTarget();
+				if (alvo != null) {
+					r.ultimoAlvo = alvo.blockPosition();
+				}
+				r.atordoado = c.fase() == Fase.ATORDOADA ? c.tiquesDaFase() : 0;
+				this.setDirty();
+			}
+			if (e.getValue().isEmpty()) {
+				it.remove();
+			}
+		}
+		this.encenadas.removeIf(id -> {
+			Entity e = level.getEntity(id);
+			boolean foi = !(e instanceof CriaturaDoVirus c) || c.isRemoved();
+			if (foi) {
+				ContextoDaNoite.tirar(id);
+			}
+			return foi;
+		});
+	}
+
+	/** Esquece as ativas e as encenadas (depois de recolher todas). */
 	public void soltarTodas() {
+		for (UUID id : this.todasAsAtivas()) {
+			ContextoDaNoite.tirar(id);
+		}
+		for (UUID id : this.encenadas) {
+			ContextoDaNoite.tirar(id);
+		}
 		this.ativas.clear();
+		this.encenadas.clear();
 	}
 }

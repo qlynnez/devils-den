@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:lantern"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.a_luz.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.a_luz.descricao"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/raiz",
+  "criteria": {
+    "a_luz": {
+      "trigger": "devilsden_criaturas:a_luz"
+    }
+  }
+}

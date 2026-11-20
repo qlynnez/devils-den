@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:black_candle"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.no_escuro.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.no_escuro.descricao"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/primeira_noite",
+  "criteria": {
+    "no_escuro": {
+      "trigger": "devilsden_criaturas:no_escuro"
+    }
+  }
+}

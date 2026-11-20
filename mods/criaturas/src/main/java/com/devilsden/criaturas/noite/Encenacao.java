@@ -1,0 +1,172 @@
+package com.devilsden.criaturas.noite;
+
+import static com.devilsden.criaturas.noite.ParametrosDaNoite.*;
+
+import java.util.Locale;
+import java.util.UUID;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A ENCENAÇÃO do vulto e da revelação (a V5, pacote 1, 20/11/2026; o pedido da V5, 4.3 e 4.6; o plano da Alpha, 2.1 "A noite como jogo",
+ * itens 6 e 10): a criatura da noite (a mesma semente da caçada) sai da terra À VISTA, a 24 a 64 blocos (a revelação, 32 a 48), olha o
+ * jogador e vai embora, e o diretor a move sozinho (as metas da V4 ficam paradas pelo {@link ContextoDaNoite#encenada}).
+ * <p>
+ * <b>O vulto sai da vista andando, nunca some no campo de visão:</b> depois de olhar, ou se enterra ali mesmo no chão mole (a animação do
+ * enterrar é a saída à vista que o pedido aceita), ou anda para longe, para fora da vista e para o escuro ({@link LugarDeNascer#saida}); fora
+ * da vista de TODOS por {@link ParametrosDaNoite#FORA_DA_VISTA}, ela sai do mundo. Se em {@link ParametrosDaNoite#SAIDA_MAX} ainda está à
+ * vista, se enterra. A revelação da N1 sempre rasteja para o escuro.
+ */
+final class Encenacao {
+	enum Passo {
+		SAINDO_DA_TERRA, OLHANDO, INDO, ENTERRANDO
+	}
+
+	final CriaturaDoVirus criatura;
+	final UUID jogador;
+	final Papel papel;
+	final boolean chaoMole;
+	final int olhar;
+	@Nullable
+	final MenteDaNoite mente;
+	Passo passo = Passo.SAINDO_DA_TERRA;
+	int tiques;
+	int foraDaVista;
+	int vistaTiques;
+
+	Encenacao(CriaturaDoVirus criatura, UUID jogador, Papel papel, boolean chaoMole, int olhar, @Nullable MenteDaNoite mente) {
+		this.criatura = criatura;
+		this.jogador = jogador;
+		this.papel = papel;
+		this.chaoMole = chaoMole;
+		this.olhar = olhar;
+		this.mente = mente;
+	}
+
+	/** Um tique; falso quando acabou (ela saiu do mundo ou ficou se enterrando). */
+	boolean tique(ServerLevel level, RandomSource r) {
+		CriaturaDoVirus c = this.criatura;
+		if (c.isRemoved()) {
+			return false;
+		}
+		ServerPlayer j = level.getPlayerByUUID(this.jogador) instanceof ServerPlayer p ? p : null;
+		this.tiques++;
+		if (j != null && c.vistaPor(j)) {
+			this.vistaTiques++;
+		}
+		switch (this.passo) {
+			case SAINDO_DA_TERRA -> {
+				if (c.fase() != Fase.EMERGINDO) {
+					this.passo = Passo.OLHANDO;
+					this.tiques = 0;
+				}
+			}
+			case OLHANDO -> {
+				if (j != null) {
+					olharPara(c, j);
+				}
+				if (this.tiques >= this.olhar) {
+					this.sair(level, j, r);
+				}
+			}
+			case INDO -> {
+				boolean vista = vistaPorAlguem(level, c);
+				this.foraDaVista = vista ? 0 : this.foraDaVista + 1;
+				if (this.foraDaVista >= FORA_DA_VISTA) {
+					this.registrar(level, j, "vulto_saiu", "saiu da vista andando e saiu do mundo");
+					DiretorDaNoite.tirar(level, c);
+					c.ordenar(Ordem.RECOLHER);
+					return false;
+				}
+				if (this.tiques >= SAIDA_MAX || c.getNavigation().isDone()) {
+					if (vista) {
+						this.enterrar(level, j, "não saiu da vista a tempo: se enterra");
+					} else {
+						this.registrar(level, j, "vulto_saiu", "fora da vista: saiu do mundo");
+						DiretorDaNoite.tirar(level, c);
+						c.ordenar(Ordem.RECOLHER);
+						return false;
+					}
+				}
+			}
+			case ENTERRANDO -> {
+			}
+		}
+		return !c.isRemoved();
+	}
+
+	/** Depois de olhar: se enterra no chão mole (o vulto, metade das vezes) ou anda para fora da vista. */
+	private void sair(ServerLevel level, @Nullable ServerPlayer j, RandomSource r) {
+		if (this.papel == Papel.VULTO && this.chaoMole && r.nextBoolean()) {
+			this.enterrar(level, j, "se enterra no chão mole");
+			return;
+		}
+		BlockPos destino = j == null ? null : LugarDeNascer.saida(level, this.criatura, j, r);
+		if (destino == null) {
+			this.enterrar(level, j, "sem saída fora da vista: se enterra");
+			return;
+		}
+		this.criatura.getNavigation().moveTo(destino.getX() + 0.5, destino.getY(), destino.getZ() + 0.5, SAIDA_VELOCIDADE);
+		this.passo = Passo.INDO;
+		this.tiques = 0;
+		this.registrar(level, j, "vulto_saiu", String.format(Locale.ROOT, "anda para (%d, %d, %d), fora da vista e para o escuro", destino.getX(),
+				destino.getY(), destino.getZ()));
+	}
+
+	private void enterrar(ServerLevel level, @Nullable ServerPlayer j, String porque) {
+		this.passo = Passo.ENTERRANDO;
+		this.criatura.getNavigation().stop();
+		this.criatura.ordenar(Ordem.ENTERRAR);
+		this.registrar(level, j, "vulto_saiu", porque);
+	}
+
+	/** O diretor precisa da vaga (a caçada vai nascer) ou a noite acabou: fora da vista, sai do mundo; à vista, se enterra. */
+	void encerrar(ServerLevel level, String porque) {
+		if (this.criatura.isRemoved() || this.passo == Passo.ENTERRANDO) {
+			return;
+		}
+		ServerPlayer j = level.getPlayerByUUID(this.jogador) instanceof ServerPlayer p ? p : null;
+		if (vistaPorAlguem(level, this.criatura)) {
+			this.enterrar(level, j, porque + ": se enterra");
+		} else {
+			this.registrar(level, j, "vulto_saiu", porque + ": fora da vista, saiu do mundo");
+			DiretorDaNoite.tirar(level, this.criatura);
+			this.criatura.ordenar(Ordem.RECOLHER);
+		}
+	}
+
+	private void registrar(ServerLevel level, @Nullable ServerPlayer j, String evento, String detalhe) {
+		double d = j == null ? -1.0 : this.criatura.distanceTo(j);
+		int degrau = this.mente == null ? ContextoDaNoite.noite(this.criatura) : this.mente.plano.degrau;
+		float intensidade = this.mente == null ? 0F : this.mente.intensidade();
+		RegistroDaNoite.evento(level, j, degrau, intensidade, evento, d, String.format(Locale.ROOT, "%s (%s; à vista %.1f s)",
+				detalhe, this.papel.name().toLowerCase(Locale.ROOT), this.vistaTiques / (double) SEGUNDO));
+	}
+
+	static void olharPara(CriaturaDoVirus c, ServerPlayer j) {
+		c.getLookControl().setLookAt(j, 30.0F, 30.0F);
+		float yaw = (float) (Mth.atan2(j.getZ() - c.getZ(), j.getX() - c.getX()) * Mth.RAD_TO_DEG) - 90.0F;
+		c.setYRot(yaw);
+		c.setYBodyRot(yaw);
+	}
+
+	static boolean vistaPorAlguem(ServerLevel level, CriaturaDoVirus c) {
+		for (ServerPlayer p : level.players()) {
+			if (!p.isSpectator() && c.vistaPor(p)) {
+				return true;
+			}
+		}
+		return false;
+	}
+}

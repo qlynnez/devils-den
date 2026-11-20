@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.ela_voltou.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.ela_voltou.descricao"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/raiz",
+  "criteria": {
+    "ela_voltou": {
+      "trigger": "devilsden_criaturas:ela_voltou"
+    }
+  }
+}
