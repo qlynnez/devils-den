@@ -97,4 +97,17 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
 
 ## O que foi medido
 
-(a rodada da L0: ver a passagem; preenchido no fim da frente)
+**19/11/2026, a rodada `alpha-l0`** (o mundo `teste_alpha_l0`, a semente 20261003, "criando o mundo" no log; o worktree da L0):
+
+- **O conferir no jogo rodando:** as receitas do baú, do barril e do baú com armadilha fora; os 3 avanços fora; o baú bônus é o `no_op`.
+- **As 68 tabelas sorteadas pelo jogo, 2.000 vezes cada** (o JSON da 1.20.1 carregou: nenhuma tabela vazia, nenhum "over-fill" no log): os
+  pontos de comida, a chance de arma e a de armadura batem com a conta exata do gerador (o maior desvio da comida, 9%, no galpão, o ruído
+  de 2.000 sorteios; as chances, até 2 pontos); nenhuma tabela passou do menor contêiner; o fogo em 114 das 4.815 espadas de ferro de T3, de
+  T4 e do cofre (2,4%; a conta: 2%).
+- **O vasculhar sobrevive ao chunk:** o 1º clique ACHOU, o 2º JA_VASCULHADO; a 5.000 blocos, o chunk ficou "descarregado"; de volta,
+  "carregado" e JA_VASCULHADO, com a marca no anexo (1). O `VasculharTest` prova o mesmo caminho sem o jogo.
+- **O censo do MUNDO:** o centro da metrópole em (-2720, -4573), raio 256 (1.024 chunks, 25 s): **0 baús do jogo, 0 com armadilha, 0
+  barris**; 2.821 guardados da decoração (462 com tabela, 2.359 sem: os dos `Interiores` nascem vazios até a L1); 288 veículos (nenhum com
+  tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
+  (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
+
