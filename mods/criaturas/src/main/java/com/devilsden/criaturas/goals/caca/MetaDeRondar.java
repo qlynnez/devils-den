@@ -42,7 +42,7 @@ public final class MetaDeRondar extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return this.c.fase() == Fase.ESPREITA;
+		return this.c.caca().livre() && this.c.fase() == Fase.ESPREITA;
 	}
 
 	@Override

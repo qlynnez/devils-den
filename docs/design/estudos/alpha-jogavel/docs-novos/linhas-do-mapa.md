@@ -42,4 +42,11 @@ A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o
 (no fim da descrição do [[22-o-loot]]:) ; as Ruínas guardam (a L3, 20/11/2026): os 23 candidatos guarda ou não e por quê, o clique pelo
 `UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o
 `/dd loot ruinas`
+## A V5, o pacote 1 (20/11/2026)
+
+```
+- "como o diretor faz a noite (a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, os vultos e os sinais, o
+  Medo, a graça) e como a noite aparece ao jogador (os títulos, as conquistas, o kit, o que cai de noite, o CSV do /dd criatura registrar)?"
+  → [[21-as-criaturas]] (a seção 6).
+| [[21-as-criaturas]] | (a mesma linha, com o diretor) as criaturas da noite: a V5, o pacote 1 (a mente pura e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, a encenação do vulto e da revelação, os sinais do mundo, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o que cai de noite, o registro e os comandos do diretor) |
 ```
