@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
  * e de onde a câmera está:
  * - MANHÃ: a neblina densa da madrugada até o meio-dia (NeblinaDaManha), nos biomas do Devils Den;
  * - AREIA / POEIRA: durante a tempestade, no bioma dela: neblina curta da cor da areia ou da
- *   poeira, grãos voando com o vento e rajadas;
+ *   poeira e grãos voando com o vento (as rajadas são do motor do vento, que lê a tempestade daqui);
  * - CINZAS: durante a grande erupção, na região vulcânica: a visão cai a quase nada ("bloqueará
  *   totalmente a visão", o dono) e chovem cinzas;
  * - TREMOR: no terremoto (qualquer lugar) e na grande erupção (na região vulcânica);
@@ -171,14 +171,12 @@ public final class Ceu {
 		}
 	}
 
-	/** Rajadas na tempestade (a cada ~3 s) e o ronco do tremor (a cada ~2 s); debaixo de teto, as rajadas soam abafadas. */
+	/**
+	 * O ronco do tremor (a cada ~2 s). As rajadas da tempestade (os 3 arquivos de hoje, a cada ~3 s, na posição do jogador) passaram ao
+	 * motor do vento (a S2 da Alpha, o pacote 2, 20/11/2026: o {@code MotorDoVento}): a tempestade sobe a taxa das rajadas novas (36,
+	 * sem repetir as 12 últimas, com posição) e reforça a cama. O motor lê a tempestade daqui ({@link #tempestade()}).
+	 */
 	private static void sons(ClientLevel level, LocalPlayer jogador, RandomSource sorte) {
-		float tempestade = Math.max(areia, poeira);
-		if (tempestade > 0.2F && sorte.nextInt(60) == 0) {
-			float abafado = aoArLivre ? 1.0F : 0.4F;
-			level.playLocalSound(jogador.getX(), jogador.getY(), jogador.getZ(), SonsAtmosfera.RAJADA.value(), SoundSource.WEATHER,
-					(0.6F + 0.6F * tempestade) * abafado, 0.85F + sorte.nextFloat() * 0.3F, false);
-		}
 		if (tremor > 0.2F && sorte.nextInt(40) == 0) {
 			level.playLocalSound(jogador.getX(), jogador.getY(), jogador.getZ(), SonsAtmosfera.TREMOR.value(), SoundSource.AMBIENT,
 					0.8F + 0.6F * tremor, 0.8F + sorte.nextFloat() * 0.2F, false);
@@ -242,5 +240,15 @@ public final class Ceu {
 	/** O céu fechado dos raios secos agora, de 0 a 1. */
 	public static float nublado() {
 		return nublado;
+	}
+
+	/** A tempestade (de areia ou de poeira) no bioma do jogador agora, de 0 a 1, suavizada (lida pelo motor do vento). */
+	public static float tempestade() {
+		return Math.max(areia, poeira);
+	}
+
+	/** A tempestade de areia agora, de 0 a 1 (o motor do vento dá mais peso à rajada com areia). */
+	public static float tempestadeDeAreia() {
+		return areia;
 	}
 }

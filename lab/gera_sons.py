@@ -11,9 +11,10 @@
   winget) converte.
 - O dono aprova ouvindo DENTRO do jogo.
 
-    python lab/gera_sons.py            todos: os 6 de hoje e o vento novo
+    python lab/gera_sons.py            todos: os 6 de hoje, o vento novo e o humor das ruinas
     python lab/gera_sons.py hoje       so' os 6 de hoje
     python lab/gera_sons.py vento      so' o vento novo (os OGG, o manifesto e as linhas dele no sounds.json)
+    python lab/gera_sons.py ruina      so' o humor das ruinas (os OGG de sounds/ruina/ e o evento ruina.humor no sounds.json)
     python lab/gera_sons.py prova      a prova dos 10 min (a autocorrelacao), sobre os OGG gerados (lab/vento/prova.py)
     python -m pytest lab/vento -q -p no:cacheprovider      os testes
 
@@ -28,6 +29,12 @@ O vento que nao se repete (a S2 da Alpha jogavel, o pacote 1, 20/11/2026; a sint
   assobio_31/37/43 os lacos do assobio, mono, circulares                                      ambient.vento.assobio.P
   rajada_01..36    as rajadas, mono, para tocar com posicao                                    vento.rajada.NN e vento.rajada
   manifesto.json   a costura com o motor do cliente (o pacote 2): as duracoes, os alvos, as regras
+
+O humor das ruinas (a S2, o pacote 2, a parte 2; 20/11/2026; a sintese em lab/vento/ruina.py), em sounds/ruina/, no lugar do
+ambient.cave dos 5 biomas (o mood_sound, pela BiomasAtmosfera):
+  estalo_01..08    a estrutura que cede (o transiente, o baque, o toque curto, o eco da sala)      ruina.humor
+  entulho_01..08   o entulho caindo longe (os impactos abafados, o cascalho, a sala)               ruina.humor
+  fresta_01..08    o vento pela fresta (a faixa estreita de ruido que incha e some)                ruina.humor
 """
 import json
 import os
@@ -253,9 +260,60 @@ def gera_vento(exe):
     print(f"  o vento novo: {len(medidas)} arquivos, {man['bytes_total'] / 1e6:.2f} MB")
 
 
+# ------------------------------------------------------------------------------------- o humor das ruinas (a S2, o pacote 2, a parte 2)
+from vento import ruina as VR  # noqa: E402
+
+PASTA_RUINA = os.path.join(SAIDA, "ruina")
+
+
+def gera_ruina(exe):
+    """O humor das ruinas: os 24 OGG de sounds/ruina/ (o estalo, o entulho, a fresta), cada um conferido decodificado (a loudness do
+    tipo e o pico), e o evento ruina.humor no sounds.json (os outros eventos ficam como estao). Apaga o OGG que saiu do plano."""
+    p = VR.plano()
+    taxa, canais, q = VR.ARQUIVO
+    os.makedirs(PASTA_RUINA, exist_ok=True)
+    feitos, total = set(), 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for item in p:
+            destino = os.path.join(PASTA_RUINA, item["id"] + ".ogg")
+            teto, ajuste, bruto = VS.PICO_MAX_DB, 0.0, VR.BRUTOS[item["tipo"]](item)
+            for _ in range(8):
+                x, _corpo = VR.gerar(item, teto, ajuste, bruto)
+                y = VS.reamostrar(x, taxa)
+                onda = os.path.join(tmp, item["id"] + ".wav")
+                wavfile.write(onda, taxa, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
+                subprocess.run([exe, "-y", "-loglevel", "error", "-i", onda, "-ac", str(canais), "-c:a", "libvorbis",
+                                "-q:a", str(q), "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                                destino], check=True)
+                pico, lufs = decodificado(exe, destino, canais, taxa, False)
+                erro = lufs - VR.ALVO[item["tipo"]]
+                if pico <= VS.PICO_DECODIFICADO_MAX_DB and abs(erro) <= VS.TOLERANCIA_LU:
+                    break
+                if pico > VS.PICO_DECODIFICADO_MAX_DB:
+                    teto -= pico - VS.PICO_DECODIFICADO_MAX_DB + 0.3
+                if abs(erro) > VS.TOLERANCIA_LU:
+                    ajuste -= erro
+            else:
+                raise SystemExit(f"  *** {item['id']}: o decodificado segue fora (pico {pico:.2f} dBFS, {lufs:.2f} LUFS)")
+            feitos.add(item["id"] + ".ogg")
+            total += os.path.getsize(destino)
+            print(f"  ruina/{item['id']}.ogg  {len(x) / VS.TAXA:5.2f} s  {lufs:6.2f} LUFS  pico {pico:6.2f}  (o teto {teto:5.2f}, "
+                  f"o ajuste {ajuste:+.2f})  {os.path.getsize(destino) // 1024} KB")
+    for velho in sorted(set(f for f in os.listdir(PASTA_RUINA) if f.endswith(".ogg")) - feitos):
+        os.remove(os.path.join(PASTA_RUINA, velho))
+        print(f"  apagado (saiu do plano): ruina/{velho}")
+    with open(SOUNDS_JSON, encoding="utf-8") as fh:
+        atual = json.load(fh)
+    novo = {k: v for k, v in atual.items() if not VR.e_da_ruina(k)}
+    novo.update(VR.eventos(p))
+    mudou = escrever_se_mudou(SOUNDS_JSON, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
+    print(f"  {SOUNDS_JSON} ({'mudou' if mudou else 'igual'}; o evento {VR.EVENTO})")
+    print(f"  o humor das ruinas: {len(feitos)} arquivos, {total / 1e6:.2f} MB")
+
+
 if __name__ == "__main__":
     pedido = sys.argv[1] if len(sys.argv) > 1 else "todos"
-    if pedido not in ("todos", "hoje", "vento", "prova"):
+    if pedido not in ("todos", "hoje", "vento", "ruina", "prova"):
         print(__doc__)
         sys.exit(2)
     if pedido == "prova":
@@ -266,3 +324,5 @@ if __name__ == "__main__":
         gera_hoje(exe)
     if pedido in ("todos", "vento"):
         gera_vento(exe)
+    if pedido in ("todos", "ruina"):
+        gera_ruina(exe)

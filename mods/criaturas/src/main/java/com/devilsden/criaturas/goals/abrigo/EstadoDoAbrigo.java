@@ -43,6 +43,11 @@ public final class EstadoDoAbrigo {
 	long semPlanoEm = NUNCA;
 	/** O tique do último cavar ou da última volta pelas flechas (a espera entre um e outro). */
 	long ultimaToca = NUNCA;
+	/** O roer está agindo (a saída de emergência não conta o tempo parado na parede). */
+	boolean roendo;
+	/** Por que o último plano não achou brecha (o log de diagnóstico, a cada 10 s no máximo). */
+	String motivo = "";
+	long ultimoMotivoNoLog = NUNCA;
 
 	/** As contas (os GameTests, o /dd e a V5). */
 	public int batidas;
@@ -63,6 +68,11 @@ public final class EstadoDoAbrigo {
 	public final List<BlockPos> roidosOnde = new ArrayList<>();
 	/** As células em que ela começou a rachar, na ordem. */
 	public final List<BlockPos> rachadasOnde = new ArrayList<>();
+
+	/** Por que o último plano não achou brecha (o diagnóstico; vazio se achou). */
+	public String motivo() {
+		return this.motivo;
+	}
 
 	/** Evita o lugar (e 2 blocos em volta) até o tique dado. */
 	public void evitar(BlockPos pos, long ate) {
