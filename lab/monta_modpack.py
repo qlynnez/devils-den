@@ -30,8 +30,10 @@
                                            0.19.5 e as bibliotecas do app da CurseForge, o Java 17 do app, o servidor 1.20.1 do cache
                                            do Loom, o Fabric API 0.92.12 do cache do Gradle). A rodada A (só o pacote) carrega os mods
                                            e para no aviso do EULA (nada se aceita); a B (--gametest: o pacote e o jar do dev) roda os
-                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. Numa vaga leve; recusa (ou
-                                           espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
+                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. O jeito certo é pela fila,
+                                           por dentro da trava: bash <integrador>/maquina_sozinha.sh P0 python lab/monta_modpack.py
+                                           servidor --gametest (com DD_SENHA_DESDE para guardar a hora). Sozinho, toma uma vaga leve e
+                                           recusa (ou espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
   opções: --build PASTA (padrão: a pasta do build do trem), --saida PASTA (padrão: C:\\Users\\pedro\\.devilsden-build\\curseforge),
           --commit-do-build HASH (quando a pasta do build não tem o relatório do trem)
 
@@ -364,6 +366,11 @@ PERFIL_DO_APP = APP / "versions" / f"fabric-loader-{LOADER}-{MINECRAFT}" / f"fab
 SERVIDOR_DO_LOOM = Path.home() / ".gradle" / "caches" / "fabric-loom" / MINECRAFT / "minecraft-server.jar"
 FABRIC_API_DO_GRADLE = Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1" / "net.fabricmc.fabric-api" / "fabric-api"
 VAGAS = Path(r"C:\Users\pedro\.devilsden-build\vagas")
+SO_NO_CLIENTE = {"graficos"}   # o environment "client" do fabric.mod.json: o servidor não o carrega
+PRIMEIRA_ABERTURA = ("Failed to load properties from file: server.properties", "Failed to load eula.txt")
+# O jar do Fabric API publicado não traz o módulo do GameTest (só o build de desenvolvimento o tem): a rodada B o soma, do cache do
+# Gradle, como o arnês do teste (igual ao jar do dev); ele nunca entra no pacote.
+GAMETEST_DO_GRADLE = FABRIC_API_DO_GRADLE.parent / "fabric-gametest-api-v1"
 
 
 def vaga_ocupada(nome):
@@ -393,10 +400,25 @@ def memoria_livre_gb():
     return e.ullAvailPhys / 2 ** 30
 
 
+def dentro_da_maquina_sozinha():
+    """Rodando por dentro do maquina_sozinha.sh: ele exporta DD_MAQUINA_DONO com o PID dele, o mesmo do quem da trava."""
+    import os
+    dono = os.environ.get("DD_MAQUINA_DONO")
+    quem = VAGAS / "maquina-sozinha" / "quem"
+    if not dono or not quem.exists():
+        return False
+    return re.search(rf"^pid={re.escape(dono)}\s*$", quem.read_text(encoding="utf-8", errors="replace"), re.M) is not None
+
+
 def toma_vaga_leve(gb_precisa, espera):
-    """Uma das 2 vagas leves (o formato do travas.sh: a pasta e o quem com o pid). None = não deu (e não espera)."""
+    """Uma das 2 vagas leves (o formato do travas.sh: a pasta e o quem com o pid). Por dentro da máquina sozinha, nenhuma: a máquina
+    é nossa e as vagas leves estão fechadas (devolve None)."""
     import os
     import time
+    if dentro_da_maquina_sozinha():
+        if memoria_livre_gb() < gb_precisa:
+            raise Recusa(f"a memória livre é {memoria_livre_gb():.1f} GB; o servidor pede {gb_precisa} GB")
+        return None
     while True:
         motivo = None
         for nome in ("vaga1", "vaga1-reserva", "maquina-sozinha"):
@@ -501,11 +523,19 @@ def roda_servidor(base, rotulo, mods, classpath, jogo, xmx, gametest, limite_s):
                     break
                 carregados.append(seguinte.rstrip())
             break
-    erros = [x for x in linhas if re.search(r"/(ERROR|FATAL)\]|Exception|Caused by", x)]
+    erros, pula = [], False
+    for x in linhas:   # o servidor novo sempre avisa que não achou o server.properties e o eula.txt: é a 1ª abertura, não erro
+        if x.startswith("["):
+            pula = any(b in x for b in PRIMEIRA_ABERTURA)
+            if not pula and re.search(r"/(ERROR|FATAL)\]", x):
+                erros.append(x)
+        elif not pula and re.search(r"Exception|Caused by", x):
+            erros.append(x)
+    modulos = {m for m in MODS if f"[devilsden_{m}] carregado" in texto}
     duracao = (datetime.now() - inicio).total_seconds()
     return {"rotulo": rotulo, "codigo": codigo, "segundos": round(duracao), "carregados": carregados, "erros": erros,
-            "eula": any("agree to the EULA" in x for x in linhas), "log": log if log.exists() else pasta / "saida.log",
-            "junit": pasta / "junit.xml"}
+            "modulos": modulos, "eula": any("agree to the EULA" in x for x in linhas),
+            "log": log if log.exists() else pasta / "saida.log", "junit": pasta / "junit.xml"}
 
 
 def junit_resumo(p):
@@ -532,31 +562,42 @@ def servidor_de_fumaca(a, commit, versao, copiados):
         if problemas:
             raise Recusa("o jar do dev não é do commit: " + "; ".join(problemas[:4]))
         dev = copia_dev
+        arnes = sorted(p for p in GAMETEST_DO_GRADLE.glob("*/*/fabric-gametest-api-v1-*.jar") if "-sources" not in p.name)
+        if not arnes:
+            raise Recusa(f"falta o módulo do GameTest do Fabric API no cache do Gradle ({GAMETEST_DO_GRADLE})")
+        arnes = arnes[-1]
     base = a.saida.parent / "fumaca-servidor"
     vaga = toma_vaga_leve(6 if a.gametest else 4, a.espera)
     try:
         classpath, jogo, fapi = prepara_servidor(base)
-        print(f"a vaga: {vaga.name}; o Java do app; o Fabric API {fapi.name} ({fapi.stat().st_size:,} bytes, o tamanho do "
+        onde = vaga.name if vaga else "a máquina sozinha (o maquina_sozinha.sh)"
+        print(f"a vaga: {onde}; o Java do app; o Fabric API {fapi.name} ({fapi.stat().st_size:,} bytes, o tamanho do "
               f"{FABRIC_API['fileID']})".replace(",", "."), flush=True)
         rodadas = [roda_servidor(base, "a-so-o-pacote", [jar, fapi], classpath, jogo, "2G", False, 300)]
         if a.gametest:
-            rodadas.append(roda_servidor(base, "b-pacote-e-gametests", [jar, fapi, dev], classpath, jogo, "4G", True, 1800))
+            rodadas.append(roda_servidor(base, "b-pacote-e-gametests", [jar, fapi, dev, arnes], classpath, jogo, "4G", True,
+                                         1800))
     finally:
-        shutil.rmtree(vaga, ignore_errors=True)
+        if vaga:
+            shutil.rmtree(vaga, ignore_errors=True)
     ok = True
     for r in rodadas:
         print(f"\nA RODADA {r['rotulo']}: o código {r['codigo']}, {r['segundos']} s; o log {r['log']}")
         for linha in r["carregados"]:
             print("  " + linha)
-        print(f"  os erros no log: {len(r['erros'])}")
+        servidor = {m for m in MODS if m not in SO_NO_CLIENTE}
+        faltam = sorted(servidor - r["modulos"])
+        print(f"  os módulos que disseram \"carregado\": {', '.join(sorted(r['modulos'])) or 'nenhum'}"
+              + (f"; FALTAM: {', '.join(faltam)}" if faltam else "") + f"; os erros no log (fora a 1ª abertura): {len(r['erros'])}")
         for linha in r["erros"][:15]:
             print("    " + linha[:220])
         if r["rotulo"].startswith("a-"):
-            passou = r["eula"] and not r["erros"] and any("devilsden " in c for c in r["carregados"])
-            print("  " + ("PASSOU: os mods carregaram e o servidor parou no aviso do EULA" if passou else "NÃO PASSOU"))
+            passou = r["eula"] and not r["erros"] and not faltam
+            print("  " + ("PASSOU: os módulos carregaram sem erro e o servidor parou no aviso do EULA" if passou else "NÃO PASSOU"))
         else:
-            passou = r["codigo"] == 0 and r["junit"].exists()
-            print(f"  o junit: {junit_resumo(r['junit'])}; " + ("PASSOU" if passou else "NÃO PASSOU"))
+            resumo_j = junit_resumo(r["junit"])
+            passou = r["codigo"] == 0 and r["junit"].exists() and " 0 falhas, 0 erros" in resumo_j and not faltam
+            print(f"  o junit: {resumo_j}; " + ("PASSOU" if passou else "NÃO PASSOU"))
         ok = ok and passou
     return 0 if ok else 1
 
