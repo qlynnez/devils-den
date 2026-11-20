@@ -433,7 +433,8 @@ def bbmodel(corpo, assado, textura_png=None):
     as poses como animações de um quadro. 'textura_png' (bytes): a textura de conferência das ilhas, só para o Blockbench (o jogo usa a pele
     do pacote 2)."""
     if assado.get("sha256") != corpo.sha256:
-        raise ValueError("o assado é de outra versão do criatura.py: rode python lab/gera_criatura.py --assar")
+        raise ValueError("o lab/video/criatura.py (da sessão de vídeo) mudou desde o assado: o corpo do jogo só segue o trailer novo com o "
+                         "sim (a trava de coerência); com ele, python lab/gera_criatura.py --assar")
     elementos = []
     ids = {}
 

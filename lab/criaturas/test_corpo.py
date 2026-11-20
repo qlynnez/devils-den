@@ -60,13 +60,15 @@ def test_as_contas_do_trailer(corpo):
 
 
 def test_o_assado_e_da_versao_atual_do_trailer(corpo, assado):
-    assert assado["sha256"] == corpo.sha256, "o criatura.py mudou: rode python lab/gera_criatura.py --assar"
+    assert assado["sha256"] == corpo.sha256, ("o lab/video/criatura.py (da sessão de vídeo) mudou desde o assado: o corpo do jogo só segue o "
+                                              "trailer novo com o sim (a trava de coerência); com ele, python lab/gera_criatura.py --assar")
 
 
 def test_o_arquivo_do_mod_esta_em_dia(corpo, assado, bb):
+    """O .bbmodel do mod é o que o gerador escreveria agora (a textura comparada pelos pixels, não pelos bytes do PNG)."""
     import gera_criatura
     novo, _c = gera_criatura.gerar()
-    assert bb == json.loads(json.dumps(novo, ensure_ascii=False)), "rode python lab/gera_criatura.py"
+    assert gera_criatura.comparavel(bb) == gera_criatura.comparavel(novo), "rode python lab/gera_criatura.py"
 
 
 # ---------------------------------------------------------------------------------------------- os nomes e a árvore

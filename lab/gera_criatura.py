@@ -147,6 +147,21 @@ def textura_das_ilhas(corpo):
     return buf.getvalue()
 
 
+def comparavel(bb):
+    """O .bbmodel para comparar: a textura embutida pelos PIXELS (o hash do RGBA), não pelos bytes do PNG, que mudam com a versão do PIL e do
+    zlib sem mudar a imagem."""
+    import base64
+    import hashlib
+    from PIL import Image
+    bb = json.loads(json.dumps(bb, ensure_ascii=False))
+    for t in bb.get("textures", []):
+        fonte = t.get("source", "")
+        if fonte.startswith("data:image/png;base64,"):
+            im = Image.open(io.BytesIO(base64.b64decode(fonte.split(",", 1)[1]))).convert("RGBA")
+            t["source"] = f"pixels:{im.width}x{im.height}:" + hashlib.sha256(im.tobytes()).hexdigest()
+    return bb
+
+
 def gerar():
     """O .bbmodel do corpo (o dicionário) e o resumo das contas."""
     corpo = CP.corpo_do_trailer()
@@ -186,7 +201,7 @@ def conferir():
         return 1
     with open(CP.ARQUIVO_DO_CORPO, encoding="utf-8") as fh:
         no_mod = json.load(fh)
-    igual = no_mod == json.loads(json.dumps(bb, ensure_ascii=False))
+    igual = comparavel(no_mod) == comparavel(bb)
     print("  o arquivo do mod está em dia" if igual else "  *** o arquivo do mod está velho: rode python lab/gera_criatura.py")
     return 0 if igual else 1
 

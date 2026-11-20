@@ -31,7 +31,8 @@ vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura dua
   `--factory-startup` e o nosso script; antes olha o `tasklist`: com um `blender.exe` aberto, o da sessão de vídeo, ele espera) e grava o
   `lab/criaturas/corpo_assado.json`: a pose de cada osso como o Blender a resolve (o IK dos 4 braços grandes e das 2 pernas; as mãos e os pés
   que copiam o alvo) e a caixa de cada bloco na malha avaliada, por pose e por forma. O assado guarda o SHA256 do `criatura.py` (com o fim de
-  linha em LF); se o trailer mudar, o teste reprova até reassar.
+  linha em LF). **Se a sessão de vídeo mudar o `criatura.py`** (ela é a dona dele), o gerador e o teste param: o corpo do jogo só segue o
+  trailer novo com o sim do dono (a trava de coerência); com o sim, o `--assar` e o gerador de novo.
 - **O `lab/previa_criaturas.py`** desenha a prancha do que o jogo desenha, fora do Git e do OneDrive
   (`C:\Users\pedro\.devilsden-build\previas\criaturas\`): as silhuetas de frente e de lado, o 3/4 com a câmera da folha do trailer, a
   conferência contra a malha do Blender e as ilhas da UV.
@@ -159,6 +160,12 @@ trailer vira (dx, dz, dy)) e a `escala_do_jogo` ((kx, ky, kz) vira (kx, kz, ky))
 - **O Euler do trailer é YXZ (o Rz·Rx·Ry do Blender); o jogo gira Z, Y, X (Rz·Ry·Rx).** Copiar os três ângulos daria outra pose: a conversão
   passa por matriz. As duas ordens foram medidas, não lembradas: a do Blender pelo assado (o FK a 4,5e-7) e a do jogo rodando o
   `rotationZYX` do JOML 1.10.5 (o jar do jogo, no cache do Gradle) contra a conta Rz·Ry·Rx num vetor torto (iguais até a precisão do float, ~1e-7).
+
+- **O nível de detalhe só pela medida apagaria os braços:** 92 dos 149 cubos têm a menor medida abaixo de 1,5 px, entre eles 29 cubos dos
+  ossos dos braços (os segmentos, os nós e os caroços deles), 29 das mãos (os 26 dedos e 3 palmas finas) e 23 caroços. O corte de longe vai
+  pelo tipo (os dedos e os caroços pequenos), não só pela medida. As 40 maiores caixas somam 87% do volume: a silhueta de ~40 caixas além de
+  32 blocos cabe.
+- **A conta de vértices:** 149 cubos × 24 = 3.576 vértices por passada com todas as faces (o levantamento contou o mesmo).
 
 ### 2.6 O que ainda não está aqui
 
