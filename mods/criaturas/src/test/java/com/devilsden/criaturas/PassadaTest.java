@@ -83,6 +83,7 @@ class PassadaTest {
 		}
 		assertEquals(3.5, alto, 1e-3);
 		int quase = 0;
+		int pares = 0;
 		for (long s = 1; s <= 2000; s++) {
 			List<Passada.Apoio> l = Passada.fases(Passada.DO_TRAILER, (int) (s % 720), -1, s * 31L);
 			for (int i = 0; i < l.size(); i++) {
@@ -90,14 +91,19 @@ class PassadaTest {
 					double d = Math.abs(l.get(i).fase() - l.get(j).fase());
 					d = Math.min(d, 1.0 - d);
 					assertTrue(d > 0.04, "duas fases quase iguais");
-					if (Math.abs(d - 0.5) < 0.005) {
-						quase++;
+					if (Acao.outroLado(l.get(i).encaixe()).equals(l.get(j).encaixe())) {
+						// o par esquerda e direita: nunca a meia volta exata (a simetria do bicho de verdade)
+						pares++;
+						assertTrue(Math.abs(d - 0.5) > 1e-9, "o par a meia volta exata");
+						if (Math.abs(d - 0.5) < 0.005) {
+							quase++;
+						}
 					}
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[V3] pares a meia volta exata (±0,005) em 2.000 sementes × 15 pares: %d%n", quase);
-		assertTrue(quase < 2000 * 15 / 50, "simétrico demais");
+		System.out.printf(Locale.ROOT, "[V3] os pares esquerda e direita a ±0,005 da meia volta: %d de %d (%.1f%%)%n", quase, pares, 100.0 * quase / pares);
+		assertTrue(quase < 0.05 * pares, "simétrico demais");
 	}
 
 	@Test
