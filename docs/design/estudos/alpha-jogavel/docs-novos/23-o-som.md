@@ -1,7 +1,7 @@
 ---
-title: O som da Alpha — o vento que não se repete (nesta versão, o gerador da S2, o pacote 1)
+title: O som da Alpha — o vento que não se repete (nesta versão, a S2: o gerador, o pacote 1, e o motor no cliente, o pacote 2)
 atualizado: 20/11/2026
-cobre: o som da Alpha jogável (o pedido 3 do dono, 19/11/2026); nesta versão, a seção 1, da frente S2, o pacote 1 (20/11/2026): o GERADOR do vento que não se repete (lab/gera_sons.py com lab/vento/sintese.py), as 4 camadas em mods/atmosfera/src/main/resources/assets/devilsden_atmosfera/sounds/vento/ (a cama, as gêmeas de dentro, o assobio, as rajadas), o manifesto.json, os 88 eventos novos do sounds.json, a prova dos 10 min pela autocorrelação (lab/vento/prova.py), os testes (lab/vento/test_vento.py) e a costura com o motor do cliente (o pacote 2 da S2); as outras frentes (a S0, o som de cada material; a S1, o eco; o pacote 2 da S2, o motor) escrevem as seções delas
+cobre: o som da Alpha jogável (o pedido 3 do dono, 19/11/2026); nesta versão, a seção 1, da frente S2, o pacote 1 (20/11/2026): o GERADOR do vento que não se repete (lab/gera_sons.py com lab/vento/sintese.py), as 4 camadas em mods/atmosfera/src/main/resources/assets/devilsden_atmosfera/sounds/vento/ (a cama, as gêmeas de dentro, o assobio, as rajadas), o manifesto.json, os 88 eventos novos do sounds.json, a prova dos 10 min pela autocorrelação (lab/vento/prova.py), os testes (lab/vento/test_vento.py) e a costura com o motor do cliente; e o pacote 2 (20/11/2026): o MOTOR no cliente da Atmosfera (o MotorDoVento e as classes puras do pacote vento: o relógio que para na pausa, a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a altura, o bioma, a tempestade, a noite), a queda pelo Medo, o presságio e o chamado (o contrato com a V5 e a V6), a música do jogo à noite (a Q28, o MusicaDaNoiteMixin), o comando de cliente ddc som, as provas e o não feito; as outras frentes (a S0, o som de cada material; a S1, o eco) escrevem as seções delas
 ---
 
 # O som da Alpha
@@ -173,5 +173,77 @@ síntese repetindo igual; e a prova dos 10 min. 16 casos, todos passam (20/11/20
   puserem ficam como estão.
 - **A trava de coerência:** a loudness do arquivo é a do lab; o nível no jogo depende do OpenAL (o mono no centro e o estéreo direto).
   O número medido na gravação do jogo (a E1) vale sobre o daqui.
+
+### 1.8 O motor no cliente (o pacote 2, 20/11/2026)
+
+O `MotorDoVento` toca o vento do pacote 1 no jogo. Ele roda no fim de cada tique do cliente (`ClientTickEvents.END_CLIENT_TICK`), depois
+do `Ceu`, e lê o `manifesto.json` a cada carga dos recursos (o `CatalogoNoCliente`; sem ele, o vento fica mudo e o log avisa). A lógica
+pura mora no `src/main` da Atmosfera (o pacote `com.devilsden.atmosfera.vento`, que o JUnit alcança); o que toca o jogo mora no
+`src/client` (`com.devilsden.atmosfera.client.vento` e o `MusicaDaNoiteMixin`). Os números são **PROPOSTA** até a gravação no jogo.
+
+| peça | onde | o que faz |
+|---|---|---|
+| o relógio | `RelogioDoVento` | o tempo REAL em tiques de 50 ms, somado só com o jogo rodando: com o `Minecraft.isPaused()`, devolve 0 e o motor não faz nada (nenhum `play`). O tempo real, e não o tique, porque o áudio anda no tempo real: o cliente que engasga perde tiques (o `runTick` roda no máximo 10 por quadro), e o próximo segmento entraria tarde, com buraco |
+| a cama e a gêmea | `CamaDoVento` | o sorteio pela paleta do bioma × o peso da força, sem os 4 últimos e sem repetir o par; a CABEÇA de cada segmento anda o tom por tique, e o próximo entra quando faltam 80 tiques DO ARQUIVO (a noite e o tom do par mudam a duração, e o cruzamento acompanha); o tom do par de 0,95 a 1,05; a gêmea começa no mesmo tique, com o mesmo tom |
+| a exposição | `Exposicao` e os raios no motor | ao ar livre se nada acima dos olhos barra o movimento (o mapa de alturas `MOTION_BLOCKING`: o teto e o vidro contam; o `canSeeSky` do jogo é pela luz, que passa pelo vidro); debaixo de teto, 32 raios na altura dos olhos até 24 blocos, e a direção é ABERTA quando o 1º ponto com céu se alcança sem bater em nada (o `clip` pela colisão: a parede, o vidro e a porta fechada barram; a porta aberta não). `e` = 0,6 × √(as abertas × 2/32, até 1) / (1 + (d − 1)/2); o nível geral `a` = 1 − 0,6 × (d − 1)/23; fechado, `a` = 0,5 sob até 3 blocos de teto, caindo a 0 com 16; a cama × √e, a gêmea × √(1 − e); suavizados em ~1 s |
+| o volume da cama | `ClimaDoVento` | V = 0,5 × (1 + a altura + 0,8 × a tempestade, até 1): de 0,5 (o nível do vento de hoje) a 1,0 (+6 dB, a folga do arquivo). A altura: de 8 a 40 blocos acima do chão em volta (o menor de 8 pontos a 16 blocos: a rua entre os prédios, o pé do morro) |
+| o assobio | `RuidoSuave` e o motor | os 3 laços juntos, estáticos; cada um com 2 ruídos suaves (o tom, de período 8 a 20 s; o volume, de 8 a 15 s), sementes da sessão: o tom de 0,8 a 1,3 e o volume de 0 a 0,4, × `a` × a presença × a queda |
+| as rajadas | `Rajadas` e o motor | Poisson (o intervalo exponencial): calmo 1,5, médio 3, agitado 5 por minuto (a força do segmento que toca), +50% no alto, +15 por minuto × a tempestade; nenhuma das 12 últimas; a com areia pesa 3 na tempestade de areia, 1,5 no deserto, 0,6 no resto; o tom de 0,85 a 1,15; o volume de 0,4 a 1,0 (+30% na tempestade, até 1); com posição (`LINEAR`, o `attenuation_distance` 48): ao ar livre, a 8 a 20 blocos contra o vento (o oeste, ± 75°) em 80% e em volta em 20%, 0 a 4 blocos acima dos olhos; na tempestade, a 3 a 10; dentro (e < 0,5), na abertura mais perto, 2 a 6 blocos para fora, × (0,5 + 0,5 e) |
+| a noite | `HoraDoVento` | a noite de 0 a 1 (sobe de 12.000 a 13.000, desce de 23.000 a 24.000, a curva suave); o tom da noite de 0,85 a 0,9, um por noite (o hash do número do dia); a cama e a gêmea × o tom de fora; nenhum arquivo de noite |
+| a queda | `QuedaDoVento` | o Medo, o presságio e o chamado (a 1.9) |
+| a música | `MusicaDaNoite` e o `MusicaDaNoiteMixin` | a 1.10 |
+| o comando | `ComandoDoVento` | `ddc som` (o estado), `ddc som registro [liga\|desliga]` (as linhas `[vento]` no log), `ddc som teste medo <nível> [segundos]` (um Medo DE TESTE só do motor; o `MedoNoCliente` não muda) |
+
+- **A presença:** fora da tag `vento` (o vulcânico mantém o som dele) o vento sai em 3 s; 5 s de silêncio (fora do vento, no fundo, no
+  presságio) desligam tudo e soltam os canais; a volta começa um segmento novo, com a entrada de 4 s do próprio arquivo. A memória do
+  sorteio fica: a volta também não repete.
+- **A vigia:** a cada segundo, o segmento que devia tocar e não toca (o F3+T recarrega os sons e para todos; o canal que faltou) é
+  trocado por um novo; o laço do assobio que sumiu volta. O canal que falta conta no `ddc som` e avisa no log ("[vento] sem canal"), no
+  máximo uma vez por minuto.
+- **Sai:** o `setAmbientSound(VENTO)` do `BiomasAtmosfera` (o laço de 12 s) e as rajadas da tempestade do `Ceu` (os 3 arquivos na
+  posição do jogador, a cada ~3 s): a tempestade agora é do motor. O tremor fica no `Ceu`. O `ambiente.vento` e o `tempestade.rajada`
+  seguem registrados, sem uso no código (o "antes" do kit de escuta).
+- **A categoria:** tudo no Ambiente (`AMBIENT`), como o vento de hoje; com o Ambiente ou o geral em 0, o motor desliga.
+
+### 1.9 A queda do vento: o Medo, o presságio e o chamado (o contrato com a V5 e a V6)
+
+O motor só LÊ o `MedoNoCliente.nivel()` (o contrato da R-A1); quem escreve é o diretor da noite (a V5), pelo pacote do núcleo. A queda
+vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
+
+| o que chega | o nível | o que o vento faz |
+|---|---|---|
+| nada | 0 | 0 dB |
+| a caçada perto (a < 32 blocos) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0) |
+| a queda sem caçada (o alarme falso, ≤ 1 a cada 3 min) | 0,7 por 4 a 8 s | ~8 a 10 dB, e volta com a queda do Medo |
+| o aviso da caçada (em ~80% delas; a silenciosa vem sem) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
+| o presságio da noite pesada | 0,9 por 30 s às 12.000 | o vento MORRE de todo (o ganho 0) em 3 a 5 s, e nenhuma rajada |
+| o chamado do crepúsculo (o som da V6, às 11.800) | nada (pelo relógio) | a calmaria do entardecer: 4 a 8 dB de 11.740 a 11.800, 6 a 10 s, a volta em 5 s |
+
+- **O alvo pelo Medo:** 0 abaixo de 0,15; de 0 a 6 dB de 0,15 a 0,4 (a cauda); de 6 a 12 dB de 0,4 a 0,85, vezes o fator do evento (0,8 a
+  1,0) e preso de 6 a 12. **O evento** é a subida de ≥ 0,05: ele sorteia o fator e o ataque (2 a 4 s). **A volta** é de no máximo 1,5
+  dB/s (6 dB/s abaixo de −20 dB) e segue a queda do próprio Medo (a meia-vida de 5 s): ~10 a 15 s até o vento cheio.
+- **O presságio** é o Medo ≥ 0,88 no crepúsculo (o relógio de 11.500 a 12.900): nenhuma caçada nasce antes das 13.000
+  (`JanelaDaNoite.CACADAS_INICIO`), e o aviso é 0,85. À noite, o mesmo nível é a caçada perto e intensa: no máximo 12 dB.
+- **O chamado** sai pelo relógio porque o diretor não manda o Medo nele: a profundidade e a duração mudam por dia (nada com cara de
+  padrão). Na noite pesada, o chamado (11.800) e o presságio (12.000) se emendam: a calmaria vira a morte do vento.
+- **O contrato:** as horas e os níveis vêm do `ParametrosDaNoite` da V5 (o ramo `alpha-v5p1`, 20/11/2026: `CHAMADO` 11.800,
+  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade). Se a V5
+  mudar uma hora ou um nível, as constantes da `QuedaDoVento` mudam junto (a Atmosfera não depende das Criaturas). O som do chamado é da
+  V6; o motor só abre espaço.
+
+### 1.10 A música do jogo à noite sai (a Q28)
+
+O `MusicaDaNoiteMixin` troca o que o `Minecraft.getSituationalMusic` devolve (o `MusicManager` lê a cada tique) por uma `Music` vazia
+(`SoundEvents.EMPTY`, que o jogo reconhece e não toca), só no mundo de cima e só no lugar da música do jogo (a do bioma, a de sempre, a do
+criativo; o menu, os créditos, o fim e a de baixo d'água ficam):
+
+| o relógio do dia | a música |
+|---|---|
+| de 0 a 9.999 e de 23.460 a 23.999 | a do jogo, como sempre |
+| de 10.000 a 11.999 (o fim da tarde) | nenhuma nova começa; a que toca termina sozinha (o `replaceCurrentMusic` falso) |
+| de 12.000 a 23.459 (do pôr do sol ao fim da noite das criaturas) | a vazia, que corta a que ainda toca (o `replaceCurrentMusic` verdadeiro) e não deixa nenhuma começar |
+
+O fim da tarde sem música nova faz quase nenhuma chegar viva ao pôr do sol (o corte é seco: o jogo não tem o fade da música). Os
+intervalos (12.000 a 24.000 tiques) são os da música do jogo: a 1ª música do dia vem no tempo de sempre.
 
 Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]

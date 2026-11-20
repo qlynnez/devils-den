@@ -1,0 +1,30 @@
+# A S2 da Alpha, o pacote 2 (20/11/2026): a GRAVAÇÃO do vento no jogo (a lista-s2, a linha S2.19), para a autocorrelação de 10 min (o
+# critério da lista-s2, a seção 5, pela textura; o envelope informado). Roda DENTRO do maquina_sozinha.sh e do som_wav.sh (o WAV do jogo
+# inteiro em <BD>/som/jogo.wav), combinada pelo integrador com a E1 (o pacote 2: o lab/analisa_som.py). O leito seco: nenhuma tempestade
+# lá (a de areia é do deserto, a de poeira do ermo); o tempo parado ao meio-dia e sem chuva; os raios secos e o terremoto podem vir pela
+# agenda (o log do /clima diz; o trecho sai da conta). As linhas "[vento]" do registro dão a hora de cada segmento e de cada rajada.
+limite 30
+mundo teste_alpha_s2_wav 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar terremoto
+distancia 8
+comando dd ir_bioma devilsden_terra:leito_seco 0 0 0
+sincronizar 4000
+esperar 400
+comando ddc som registro liga
+comando ddc som
+# 1. 10 min parado ao ar livre: o pior caso da repetição (nada muda a exposição nem a altura)
+esperar 12000
+comando ddc som
+# 2. 3 min numa caixa fechada de pedra em volta do jogador: a gêmea sozinha, abafada
+comando fill ~-3 ~-1 ~-3 ~3 ~3 ~3 minecraft:stone hollow
+esperar 3600
+comando ddc som
+comando ddc som registro desliga
+sair

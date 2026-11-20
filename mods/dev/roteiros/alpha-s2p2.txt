@@ -1,0 +1,63 @@
+# A S2 da Alpha, o pacote 2 (20/11/2026): o motor do vento no jogo rodando (a lista-s2, a seção 7, a linha S2.18).
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003. As provas são as linhas "[vento]" do log: o registro do motor
+# (cada segmento da cama, cada rajada, cada troca da música, o liga e o desliga) e o estado (o "ddc som", o comando de CLIENTE) em cada
+# cena. O "ddc som teste medo" é um Medo DE TESTE só do motor (o MedoNoCliente do núcleo não muda). A gravação de 10 min (o WAV) é outra rodada.
+limite 25
+mundo teste_alpha_s2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 8
+comando ddc som registro liga
+# 1. o ermo ao meio-dia, ao ar livre (60 s): a cama troca sem os 4 últimos e sem o par; e = 1, a = 1, V = 0,5
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 0 0 0
+sincronizar 4000
+esperar 1200
+comando ddc som
+# 2. a casa fechada (uma caixa oca de pedra em volta do jogador): e = 0, a = 0,5 (só a gêmea, abafada)
+comando fill ~-3 ~-1 ~-3 ~3 ~3 ~3 minecraft:stone hollow
+esperar 200
+comando ddc som
+# 3. a porta: um buraco de 1 x 2 na parede leste: a direção aberta, a sobe, e um pouco; a rajada vem pela abertura
+comando fill ~3 ~ ~ ~3 ~1 ~ minecraft:air
+esperar 400
+comando ddc som
+# 4. o alto: um pilar de 41 blocos a 6 blocos ao norte, o jogador em cima: o reforço da altura (V até 1,0)
+comando fill ~ ~-1 ~-6 ~ ~40 ~-6 minecraft:stone
+comando tp @s ~ ~41 ~-6
+esperar 400
+comando ddc som
+# 5. o chão de novo, 30 blocos a leste, e a tempestade de poeira (a do ermo): V sobe, as rajadas chegam mais (+15 por minuto), o calmo sai
+comando spreadplayers ~30 ~6 0 1 false @s
+sincronizar 400
+comando clima evento tempestade_de_poeira 120
+esperar 600
+comando ddc som
+comando clima parar tempestade_de_poeira
+esperar 200
+# 6. o crepúsculo com o relógio andando: o chamado às 11.800 (a calmaria de 4 a 8 dB)
+comando time set 11700
+comando gamerule doDaylightCycle true
+esperar 100
+comando ddc som
+# 7. o presságio da noite pesada (o Medo de teste 0,9 por 30 s, às ~12.000): o vento morre (o ganho 0) e o motor desliga; depois volta
+esperar 180
+comando ddc som teste medo 0.9 30
+esperar 140
+comando ddc som
+esperar 700
+comando ddc som
+# 8. a meia-noite parada: o tom da noite (0,85 a 0,9) nos segmentos novos, a música cortada; o aviso da caçada (0,85 por 12 s): 6 a 12 dB
+comando gamerule doDaylightCycle false
+comando time set midnight
+esperar 900
+comando ddc som
+comando ddc som teste medo 0.85 12
+esperar 100
+comando ddc som
+esperar 600
+comando ddc som
+comando ddc som registro desliga
+sair
