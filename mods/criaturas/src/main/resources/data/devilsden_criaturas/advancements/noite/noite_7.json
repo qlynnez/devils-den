@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:soul_lantern"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.noite_7.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.noite_7.descricao"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/primeira_noite",
+  "criteria": {
+    "noite_7": {
+      "trigger": "devilsden_criaturas:noite_7"
+    }
+  }
+}

@@ -32,7 +32,7 @@ public final class MetaDaBusca extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return this.c.fase() == Fase.PROCURA;
+		return this.c.caca().livre() && this.c.fase() == Fase.PROCURA;
 	}
 
 	@Override

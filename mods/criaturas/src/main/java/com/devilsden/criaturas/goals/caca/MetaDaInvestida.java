@@ -6,6 +6,7 @@ import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.noite.ConquistasDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -91,7 +92,7 @@ public final class MetaDaInvestida extends Goal {
 	@Override
 	public boolean canUse() {
 		LivingEntity alvo = this.c.getTarget();
-		return this.c.fase() == Fase.CACA && alvo != null && alvo.isAlive() && alvo.level() == this.c.level();
+		return this.c.caca().livre() && this.c.fase() == Fase.CACA && alvo != null && alvo.isAlive() && alvo.level() == this.c.level();
 	}
 
 	@Override
@@ -298,6 +299,10 @@ public final class MetaDaInvestida extends Goal {
 	}
 
 	private void comecarRecuo(LivingEntity alvo, Caca caca, RandomSource r) {
+		if (alvo instanceof ServerPlayer sp) {
+			// a conquista que ensina o facho (a V5: "A luz", o 1º recuo)
+			ConquistasDaNoite.recuouDoFacho(sp);
+		}
 		int tiques = RECUO_MIN + r.nextInt(RECUO_MAX - RECUO_MIN + 1);
 		caca.recuar(tiques, RECUO_INTERVALO_MIN + r.nextInt(RECUO_INTERVALO_MAX - RECUO_INTERVALO_MIN + 1));
 		this.mudar(Passo.RECUAR, tiques);

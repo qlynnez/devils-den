@@ -12,6 +12,7 @@ import com.devilsden.criaturas.goals.caca.Caca;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.MetasDaCaca;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.percepcao.OuvidoDaCriatura;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
@@ -361,12 +362,14 @@ public class CriaturaDoVirus extends Monster {
 		RandomSource r = this.random;
 		Caca c = this.caca();
 		MaquinaDaCriatura.Degrau degrau = c.degrauDe(causa);
+		// o Fácil: o atordoado × 1,3 (a V5, o ContextoDaNoite; 1,0 sem o diretor)
+		double facil = ContextoDaNoite.atordoado(this);
 		// as queimas ANTES desta (o −25% conta as de antes; a marca do atordoar soma esta)
 		int fogosAntes = c.fogosNaNoite();
 		boolean foi;
 		switch (degrau) {
 			case FOGO -> {
-				int base = Caca.FOGO_MIN + r.nextInt(Caca.FOGO_MAX - Caca.FOGO_MIN + 1);
+				int base = (int) Math.round((Caca.FOGO_MIN + r.nextInt(Caca.FOGO_MAX - Caca.FOGO_MIN + 1)) * facil);
 				foi = this.maquina.pedirFuga(Caca.FUGA_MIN + r.nextInt(Caca.FUGA_MAX - Caca.FUGA_MIN + 1),
 						Caca.tiquesDoFogo(base, fogosAntes));
 				if (foi) {
@@ -375,12 +378,12 @@ public class CriaturaDoVirus extends Monster {
 			}
 			case GRANDE -> {
 				int queda = Caca.GRANDE_QUEDA_MIN + r.nextInt(Caca.GRANDE_QUEDA_MAX - Caca.GRANDE_QUEDA_MIN + 1);
-				int total = Caca.GRANDE_TOTAL_MIN + r.nextInt(Caca.GRANDE_TOTAL_MAX - Caca.GRANDE_TOTAL_MIN + 1);
+				int total = (int) Math.round((Caca.GRANDE_TOTAL_MIN + r.nextInt(Caca.GRANDE_TOTAL_MAX - Caca.GRANDE_TOTAL_MIN + 1)) * facil);
 				foi = this.maquina.pedirAtordoadoGrande(queda, Caca.tiquesSumidaDoGrande(total, queda));
 			}
 			default -> {
-				int duracao = MaquinaDaCriatura.ATORDOADO_MIN
-						+ r.nextInt(MaquinaDaCriatura.ATORDOADO_MAX - MaquinaDaCriatura.ATORDOADO_MIN + 1);
+				int duracao = (int) Math.round((MaquinaDaCriatura.ATORDOADO_MIN
+						+ r.nextInt(MaquinaDaCriatura.ATORDOADO_MAX - MaquinaDaCriatura.ATORDOADO_MIN + 1)) * facil);
 				foi = this.maquina.pedirAtordoado(duracao);
 			}
 		}
@@ -626,7 +629,8 @@ public class CriaturaDoVirus extends Monster {
 	/** O golpe dela usa o tipo de dano nosso (a mensagem de morte própria); o resto é o do {@code Mob.doHurtTarget}. */
 	@Override
 	public boolean doHurtTarget(Entity alvo) {
-		float dano = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+		// o teto do golpe da caçada de ensino da N1 (a V5: 2 a 3; sem teto fora dela)
+		float dano = ContextoDaNoite.golpe(this, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
 		float recuo = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
 		DamageSource fonte = this.damageSources().source(DanoDaCriatura.CHAVE, this);
 		Player jogador = alvo instanceof Player p ? p : null;

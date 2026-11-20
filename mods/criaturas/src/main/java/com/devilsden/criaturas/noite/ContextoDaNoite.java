@@ -1,0 +1,173 @@
+package com.devilsden.criaturas.noite;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
+import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
+
+import net.minecraft.core.BlockPos;
+
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * O CONTEXTO DA NOITE de cada criatura posta pelo diretor (a V5, pacote 1, 20/11/2026): o que o diretor diz a ela e o que a caça e o abrigo da
+ * V4 LEEM. É o contrato das ordens do diretor (o pedido da V5, seção 6): a noite N, a noite pesada, a pista da região, a contida, o papel, o
+ * golpe do ensino e o atordoado do Fácil. Só o diretor ESCREVE.
+ * <p>
+ * <b>Com a V4 no ramo (o merge do {@code alpha-v4p1}, 20/11/2026 ~04:40):</b> o diretor escreve a noite N e a noite pesada na entidade (o
+ * {@code setNoite} e o {@code setPesada}, que o abrigo lê) e manda a pista pelo {@code darPista}; o contexto guarda o resto, pela consulta (a
+ * V4 ainda não lê a contida, a encenada e o atordoado do Fácil: as três linhas que faltam na caça dela estão na passagem ao integrador):
+ * <ul>
+ * <li>{@link #noite(CriaturaDoVirus)}: o degrau da noite (N1 só arranha e bate; da N2 abre a porta e rói); sem diretor (o {@code /summon},
+ * o {@code /dd criatura invocar}), {@link #NOITE_SEM_DIRETOR};</li>
+ * <li>{@link #pesada(CriaturaDoVirus)} e {@link #roer(CriaturaDoVirus)}: o roer × 1,3 na noite pesada;</li>
+ * <li>{@link #pista(CriaturaDoVirus)}: a REGIÃO que o diretor deu à que procura (nunca o bloco; o raio em {@link #raioDaPista}); a busca da
+ * V4 vai para lá;</li>
+ * <li>{@link #contida(CriaturaDoVirus)}: a 2ª caçadora da N8 que espera (sem alvo, na PROCURA, com a pista longe): a V4 não a deixa
+ * reengajar até o diretor soltar;</li>
+ * <li>{@link #encenada(CriaturaDoVirus)}: o vulto e a revelação, que o diretor move sozinho: as metas da V4 não a movem (o {@code canUse}
+ * falso);</li>
+ * <li>{@link #golpe(CriaturaDoVirus, float)}: o teto do golpe da caçada de ensino (2 a 3);</li>
+ * <li>{@link #atordoado(CriaturaDoVirus)}: × 1,3 no tempo do atordoado no Fácil.</li>
+ * </ul>
+ * Mora na memória (a criatura nunca vai para o disco): o diretor tira quando ela sai do mundo, e tudo zera quando o servidor para.
+ */
+public final class ContextoDaNoite {
+	/** A noite de quem nasceu sem o diretor (o {@code /summon}, o GameTest sem contexto): uma noite comum, da N3. */
+	public static final int NOITE_SEM_DIRETOR = 3;
+
+	/** O que o diretor diz de uma criatura. */
+	public static final class Contexto {
+		@Nullable
+		public final UUID dono;
+		@Nullable
+		public final Vaga vaga;
+		public final Papel papel;
+		public int noite;
+		public boolean pesada;
+		public int dificuldade = ParametrosDaNoite.NORMAL;
+		@Nullable
+		public BlockPos pista;
+		public double raioDaPista;
+		public long pistaNoTique;
+		public boolean contida;
+		/** O teto do golpe (0: sem teto). */
+		public float golpeMaximo;
+
+		public Contexto(@Nullable UUID dono, @Nullable Vaga vaga, Papel papel, int noite, boolean pesada, int dificuldade) {
+			this.dono = dono;
+			this.vaga = vaga;
+			this.papel = papel;
+			this.noite = noite;
+			this.pesada = pesada;
+			this.dificuldade = dificuldade;
+		}
+	}
+
+	private static final Map<UUID, Contexto> POR_CRIATURA = new HashMap<>();
+
+	private ContextoDaNoite() {
+	}
+
+	/** O contexto da criatura, ou null (nasceu sem o diretor). */
+	@Nullable
+	public static Contexto de(CriaturaDoVirus c) {
+		return POR_CRIATURA.get(c.getUUID());
+	}
+
+	/** O degrau da noite dela. */
+	public static int noite(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x == null ? NOITE_SEM_DIRETOR : x.noite;
+	}
+
+	public static boolean pesada(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x != null && x.pesada;
+	}
+
+	/** O multiplicador da velocidade do roer: × 1,3 na noite pesada. */
+	public static double roer(CriaturaDoVirus c) {
+		return pesada(c) ? ParametrosDaNoite.ROER_NA_PESADA : 1.0;
+	}
+
+	/** O multiplicador do tempo do atordoado: × 1,3 no Fácil. */
+	public static double atordoado(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x != null && x.dificuldade == ParametrosDaNoite.FACIL ? ParametrosDaNoite.FACIL_ATORDOADO : 1.0;
+	}
+
+	/** A região que o diretor deu à que procura, ou null. */
+	@Nullable
+	public static BlockPos pista(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x == null ? null : x.pista;
+	}
+
+	public static double raioDaPista(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x == null ? 0.0 : x.raioDaPista;
+	}
+
+	/** A que espera (as duas da N8): a V4 não reengaja enquanto contida. */
+	public static boolean contida(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x != null && x.contida;
+	}
+
+	/** O vulto e a revelação: o diretor a move; as metas da V4 ficam paradas. */
+	public static boolean encenada(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x != null && (x.papel == Papel.VULTO || x.papel == Papel.REVELACAO);
+	}
+
+	@Nullable
+	public static Papel papel(CriaturaDoVirus c) {
+		Contexto x = de(c);
+		return x == null ? null : x.papel;
+	}
+
+	/** O golpe com o teto do ensino (a caçada de ensino da N1: 2 a 3). */
+	public static float golpe(CriaturaDoVirus c, float dano) {
+		Contexto x = de(c);
+		return x != null && x.golpeMaximo > 0F ? Math.min(dano, x.golpeMaximo) : dano;
+	}
+
+	/** Para os GameTests da V4: a criatura sem diretor ganha a noite N (a tabela das portas e do roer). */
+	public static void definirNoite(CriaturaDoVirus c, int noite, boolean pesada) {
+		Contexto x = de(c);
+		if (x == null) {
+			x = new Contexto(null, null, Papel.CACADORA, noite, pesada, ParametrosDaNoite.NORMAL);
+			POR_CRIATURA.put(c.getUUID(), x);
+		}
+		x.noite = noite;
+		x.pesada = pesada;
+		c.setNoite(noite);
+		c.setPesada(pesada);
+	}
+
+	static void por(CriaturaDoVirus c, Contexto x) {
+		POR_CRIATURA.put(c.getUUID(), x);
+	}
+
+	static void tirar(UUID criatura) {
+		POR_CRIATURA.remove(criatura);
+	}
+
+	static void limpar() {
+		POR_CRIATURA.clear();
+	}
+
+	/** Quantos contextos vivos (o {@code /dd criatura diretor}). */
+	static int quantos() {
+		return POR_CRIATURA.size();
+	}
+
+	/** Esquece os contextos das criaturas que saíram do mundo. */
+	static void esquecerAs(java.util.function.Predicate<UUID> foi) {
+		POR_CRIATURA.keySet().removeIf(foi);
+	}
+}

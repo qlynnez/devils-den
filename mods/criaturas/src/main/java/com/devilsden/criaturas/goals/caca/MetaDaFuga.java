@@ -29,7 +29,7 @@ public final class MetaDaFuga extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return this.c.fase() == Fase.FUGINDO;
+		return this.c.caca().livre() && this.c.fase() == Fase.FUGINDO;
 	}
 
 	@Override
