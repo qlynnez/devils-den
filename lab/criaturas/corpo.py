@@ -59,10 +59,11 @@ _CACHE = {}
 
 def trailer(caminho=TRAILER):
     """O lab/video/criatura.py como DADO: o texto executado num módulo à parte (sem o bpy; nada é gravado em lab/video/). O módulo ganha o
-    SHA256 do arquivo, para o assado e a biblioteca dizerem de qual versão do trailer saíram."""
+    SHA256 do texto (com o fim de linha em LF: o checkout com CRLF dá o mesmo), para o assado e a biblioteca dizerem de qual versão do
+    trailer saíram."""
     if caminho not in _CACHE:
         with open(caminho, "rb") as fh:
-            bruto = fh.read()
+            bruto = fh.read().replace(b"\r\n", b"\n")
         mod = types.ModuleType("criatura_do_trailer")
         mod.__file__ = caminho
         exec(compile(bruto, caminho, "exec"), mod.__dict__)

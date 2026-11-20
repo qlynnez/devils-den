@@ -1,9 +1,9 @@
 {
  "fonte": "lab/video/criatura.py",
- "sha256": "1d88a4e230810d43ea85855a6d3e6b71b5916e5c68690ac715430b439e94476d",
+ "sha256": "38e7fcc576f45b2748a6c92ec6bb120c8fe901684a9b003f8e0f7a6afd91c7fd",
  "blender": "5.2.2 LTS",
  "px_m": 0.05859375,
- "assado_em": "19/11/2026 23:27",
+ "assado_em": "19/11/2026 23:29",
  "repouso": {
   "raiz": {
    "cabeca": [0.0, 0.0, 0.0],
