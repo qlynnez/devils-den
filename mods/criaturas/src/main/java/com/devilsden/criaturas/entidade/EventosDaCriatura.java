@@ -9,16 +9,20 @@ public final class EventosDaCriatura {
 	/** O maior id de evento do jogo no 1.20.1 ({@code EntityEvent.java}). */
 	public static final int MAIOR_DO_JOGO = 63;
 
-	/** O bote (o salto curto depois do aviso). */
+	/** O bote (o salto curto depois do aviso; a V4 o manda no começo do bote). */
 	public static final byte BOTE = 100;
-	/** O grito. */
+	/** O grito (a V4: no fogo, antes de fugir; a barulhenta, ao achar o alvo de longe). */
 	public static final byte GRITO = 101;
-	/** O giro da cabeça. */
+	/** O giro da cabeça (a V4: é o AVISO de 0,6 a 1,0 s antes do bote). */
 	public static final byte GIRO = 102;
 	/** O levantar (o fim do atordoado: 1 s antes de voltar). */
 	public static final byte LEVANTAR = 103;
+	/** (a V4) O recuo do facho: a luz na mão a afastou (1 a 2 s). */
+	public static final byte RECUO = 104;
+	/** (a V4) O golpe "sem efeito" durante a imunidade: o baque surdo (a V6), sem o tranco vermelho. */
+	public static final byte SEM_EFEITO = 105;
 
-	public static final byte[] TODOS = {BOTE, GRITO, GIRO, LEVANTAR};
+	public static final byte[] TODOS = {BOTE, GRITO, GIRO, LEVANTAR, RECUO, SEM_EFEITO};
 
 	private EventosDaCriatura() {
 	}
