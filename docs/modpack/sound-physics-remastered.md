@@ -65,7 +65,7 @@ CurseForge aponta o arquivo dela.
 
 Os 4 arquivos em `pack/config/yosbr/config/sound_physics_remastered/` (o YOSBR os copia para `config/` na 1ª abertura, se o jogador ainda
 não tem): o `reverb_gain` 1,0 ("padrão", a Q38) e as 15 linhas por tag dos materiais da S0 (`#devilsden_nucleo:som/*`) na refletividade e
-na oclusão. A tabela, o porquê de cada valor e a medida estão em [[../design/estudos/alpha-jogavel/docs-novos/23-o-som]] (a seção da S1).
+na oclusão. A tabela, o porquê de cada valor e a medida estão em `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md` (a seção da S1, "O eco").
 
 ## Os conflitos conhecidos (as issues lidas em 19/11/2026, a pesquisa do som)
 

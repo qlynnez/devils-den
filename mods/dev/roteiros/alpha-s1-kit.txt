@@ -1,0 +1,306 @@
+# A S1 da Alpha (o eco, 20/11/2026): o KIT DE ESCUTA, o mesmo trecho em cada preset do Sound Physics (o sutil, o padrão, o catedral)
+# e com o Presence Footsteps; o preset é trocado fora do jogo, entre as aberturas (o run/config). Gerado pela S1; os lugares do ensaio.
+limite 40
+volume musica 0
+mundo teste_alpha_s1_kit 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd criatura desligar
+distancia 12
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+# O KIT (o mesmo trecho em cada preset): o vento, o clima e a música desligados; o quarto, a igreja e o mercado que o jogo acha perto da
+# avenida, o túnel do metrô, o ar livre à meia-noite e as 2 salas de prova de pedra; em cada um, 4 estalos (3 chimbais e o rojão), 5 passos tocados, a criatura a poucos blocos e
+# o jogador andando de verdade (o modo sobrevivência).
+volume ambiente 0
+volume clima 0
+# quarto
+comando tp @s -2713.9 65 -4623.9 0 0
+sincronizar 200
+comando dd decoracao ir quarto 0
+sincronizar 6000
+esperar 200
+gravar_som 22 s1k_quarto fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_quarto_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^2 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_quarto_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 5 s1k_quarto_andando fundo
+andar 1 frente
+andar 1 tras
+esperar 40
+comando gamemode creative
+# igreja
+comando dd decoracao ir igreja 0
+sincronizar 6000
+esperar 200
+gravar_som 22 s1k_igreja fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_igreja_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^4 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_igreja_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 7 s1k_igreja_andando fundo
+andar 2 frente
+andar 2 tras
+esperar 40
+comando gamemode creative
+# mercado
+comando tp @s -2713.9 65 -4623.9 0 0
+sincronizar 200
+comando dd decoracao ir mercado 0
+sincronizar 6000
+esperar 200
+gravar_som 22 s1k_mercado fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_mercado_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^4 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_mercado_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 7 s1k_mercado_andando fundo
+andar 2 frente
+andar 2 tras
+esperar 40
+comando gamemode creative
+# metro
+comando tp @s -2716.5 54.0 -4641.5 90 0
+sincronizar 6000
+esperar 200
+gravar_som 22 s1k_metro fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_metro_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^3 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_metro_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 6 s1k_metro_andando fundo
+andar 1.5 frente
+andar 1.5 tras
+esperar 40
+comando gamemode creative
+# o ar livre e as salas de prova no ermo (289, 338)
+comando dd ir 289 338 2 0 0
+sincronizar 6000
+esperar 300
+comando time set midnight
+gravar_som 22 s1k_fora fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_fora_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_fora_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 9 s1k_fora_andando fundo
+andar 3 frente
+andar 3 tras
+esperar 40
+comando gamemode creative
+comando dd ir 289 338 2 0 0
+sincronizar 400
+esperar 60
+comando fill ~-4 ~-1 ~-4 ~4 ~4 ~4 minecraft:stone hollow
+sincronizar 200
+esperar 20
+gravar_som 22 s1k_sala fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_sala_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^3 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_sala_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+comando fill ~-15 ~-1 ~-15 ~15 ~10 ~15 minecraft:stone hollow
+sincronizar 400
+esperar 20
+gravar_som 22 s1k_galpao fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 100
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1k_galpao_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1k_galpao_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+sobrevivencia
+gravar_som 9 s1k_galpao_andando fundo
+andar 3 frente
+andar 3 tras
+esperar 40
+comando gamemode creative
+# a criatura andando (o teste do Presence Footsteps, Q40): a faixa no ar livre, longe do galpão
+comando dd ir 289 420 2 0 0
+sincronizar 6000
+esperar 200
+comando fill ~-4 ~-1 ~-2 ~4 ~-1 ~40 minecraft:stone
+comando fill ~-3 ~-1 ~1 ~-1 ~-1 ~40 minecraft:iron_block
+comando fill ~1 ~-1 ~1 ~3 ~-1 ~40 minecraft:oak_planks
+comando fill ~-4 ~ ~-2 ~4 ~4 ~40 minecraft:air
+comando tp @s ~ ~ ~ 0 0
+sobrevivencia
+esperar 60
+comando dd criatura invocar 20261126 CACA 30
+gravar_som 15 s1k_criatura_andando
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 60
+comando dd criatura invocar 20261170 CACA 30
+gravar_som 15 s1k_silenciosa_andando
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 60
+sobrevivencia
+comando tp @s ~-2 ~ ~ 0 0
+esperar 20
+gravar_som 9 s1k_jogador_ferro fundo
+andar 4 ~0 ~16
+esperar 60
+comando tp @s ~4 ~ ~-16 180 0
+esperar 20
+gravar_som 9 s1k_jogador_madeira fundo
+andar 4 ~0 ~16
+esperar 60
+comando gamemode creative
+comando time set noon
+sair

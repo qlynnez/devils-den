@@ -16,7 +16,7 @@ cobre: a 1ª tarefa da frente S1 (o anel 2; o pedido 3 do dono): o mod no jogo d
 
 ## 2. O preset do Devils Den
 
-Os 4 arquivos em `pack/config/yosbr/config/sound_physics_remastered/` (o YOSBR copia para `config/` na 1ª abertura, se o jogador ainda não
+Os arquivos em `pack/config/yosbr/config/sound_physics_remastered/` (o YOSBR copia para `config/` na 1ª abertura, se o jogador ainda não
 tem o arquivo). O Sound Physics lê o arquivo, junta os padrões que faltam e o reescreve inteiro, em ordem (o `BlockSoundConfigBase.load`
 e o `saveSync` do 1.5.1, lidos no jar): o preset que vai ao pack é o arquivo como o mod o reescreve, para a releitura não mudar nada.
 
@@ -25,7 +25,7 @@ e o `saveSync` do 1.5.1, lidos no jar): o preset que vai ao pack é o arquivo co
 | S1.3a | `soundphysics.properties` | nada: o `reverb_gain` 1,0 é o padrão do mod ("padrão", Q38); os raios 32 e as rebatidas 4 (o padrão) até a medida; o `evaluate_ambient_sounds` falso (o padrão: os fundos `ambient.*` da S2 ficam sem o eco) | o jogo lê sem aviso; o arquivo reescrito pelo mod é igual ao do pack |
 | S1.3b | `reflectivity.properties` | as 15 linhas por tag (a tabela abaixo) | nenhum "Block definition ... not found" nem "Failed to parse" no log |
 | S1.3c | `occlusion.properties` | as 15 linhas por tag | o mesmo |
-| S1.3d | `sound_rates.properties` | nada (a linha `tempestade.rajada=0` perdeu o sentido: a S2 toca a rajada nova na abertura, e o evento de antes não toca mais) | o padrão do mod |
+| S1.3d | `sound_rates.properties` | **não vai no pack** (decidido no ensaio, 20/11/2026): nada a mudar nele (a linha `tempestade.rajada=0` perdeu o sentido: a S2 toca a rajada nova na abertura) e o mod o escreve inteiro na 1ª abertura (1.530 linhas, uma por evento de som, os nossos em -1) | o padrão do mod |
 
 **As linhas por tag** (as tags `#devilsden_nucleo:som/*` da S0, nos três mods: 613 blocos em 15 tags). No mod, o id do bloco vem
 primeiro, depois a tag, depois o SoundType e por fim o padrão (0,5 e 1,0): a tag vale sobre o SoundType. O SoundType nosso (o vidro, o
@@ -54,14 +54,14 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 
 | id | o quê | o onde | o critério |
 |---|---|---|---|
-| S1.4 | o FPS livre (o `medir_fps 300 NOME fundo`, 5 min) andando a mesma rota, com e sem o mod, na mesma abertura de cada lado (o WAV ligado nas duas) | a avenida da metrópole do FPS de base (doc 05: (-2715,5; -4623,9)) e o túnel do metrô (`dd decoracao4r ir terceiro_trilho 0 ...`); o mundo `teste_alpha_s1_*`, a semente 20261003; com a trava `maquina-sozinha` | **aprova** se a perda do FPS médio ficar abaixo de 10% em cada lugar; o p95 e o 1% mais lento anotados; o tempo de cada som no log (o `performance_logging` ligado só na cópia da medida: "Evaluated environment for sound ... in ... ms") |
+| S1.4 | o FPS livre (o `medir_fps 300 NOME fundo`, 5 min) andando a mesma rota, com e sem o mod, na mesma abertura de cada lado (o WAV ligado nas duas) | a avenida da metrópole do FPS de base (a rua N-S em x = -2713,9, de z = -4654 a -4594, ida e volta: o ensaio) e o túnel do metrô em (-2716,5; 54; -4641,5) (o terceiro trilho; 6 blocos livres para o oeste, ida e volta); o mundo `teste_alpha_s1_*`, a semente 20261003; com a trava `maquina-sozinha` | **aprova** se a perda do FPS médio ficar abaixo de 10% em cada lugar; o p95 e o 1% mais lento anotados; o tempo de cada som no log (o `performance_logging` ligado só na cópia da medida: "Evaluated environment for sound ... in ... ms") |
 | S1.4b | se reprovar | o `environment_evaluation_ray_count` 24 e o `environment_evaluation_ray_bounces` 3, medidos de novo | abaixo de 10%; senão, o plano B (o Sound Physics Perfected, MIT: pede o sim do dono para baixar) |
 
 ## 4. A prova do eco (o RT60)
 
 | id | o quê | o onde | o critério |
 |---|---|---|---|
-| S1.5a | o estalo (o `block.note_block.hat` e o `entity.firework_rocket.blast`, 3 s um do outro) com o vento e o clima desligados (o `volume ambiente 0`, o `volume clima 0`): o `gravar_som 14` e o `lab/analisa_som.py rt60` (o EDT, o T20, o T30) | o quarto pequeno (`dd decoracao ir quarto 0`), o salão (`dd decoracao ir igreja 0`; o mercado se a igreja não achar), o túnel do metrô, o ar livre (o ermo em (289, 338)) e as duas salas de prova feitas no ar (a pequena de pedra, 9 × 6 × 9, e o galpão de pedra, 31 × 12 × 31) | **com o mod: o RT60 (o EDT; o T20 quando a faixa deixa) de cada cômodo maior que o do ar livre**; sem o mod (o controle): dentro e fora iguais (a diferença do mod é o eco) |
+| S1.5a | o estalo (3 vezes o `block.note_block.hat` e 1 o `entity.firework_rocket.blast`, 5 s um do outro: a 3 s, o 2º caía na cauda da sala no ensaio) com o vento e o clima desligados (o `volume ambiente 0`, o `volume clima 0`): o `gravar_som 14` e o `lab/analisa_som.py rt60` (o EDT, o T20, o T30) | o quarto pequeno (`dd decoracao ir quarto 0`), o salão (`dd decoracao ir igreja 0` e `dd decoracao ir mercado 0`), o túnel do metrô, o ar livre (o ermo em (289, 338)) e as duas salas de prova feitas no ar (a pequena de pedra, 9 × 6 × 9, e o galpão de pedra, 31 × 12 × 31) | **com o mod: o RT60 (o EDT; o T20 quando a faixa deixa) de cada cômodo maior que o do ar livre**; sem o mod (o controle): dentro e fora iguais (a diferença do mod é o eco) |
 | S1.5b | os passos do jogador (o `andar` no chão) e a criatura (o `summon` com `NoAI` e a `fase:"CACA"` da V6, a 5 blocos) dentro e fora | o quarto, o salão e o ar livre | a cauda dos passos e da voz mais longa dentro que fora (o `rt60` em cada evento); o ouvido do dono no kit |
 
 ## 5. O kit de escuta (Q38)
