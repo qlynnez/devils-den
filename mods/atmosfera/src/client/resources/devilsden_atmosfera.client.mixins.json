@@ -5,7 +5,8 @@
 	"client": [
 		"NeblinaMixin",
 		"TremorMixin",
-		"CeuNubladoMixin"
+		"CeuNubladoMixin",
+		"MusicaDaNoiteMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

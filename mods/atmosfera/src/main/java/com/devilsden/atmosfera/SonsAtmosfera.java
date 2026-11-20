@@ -8,8 +8,13 @@ import net.minecraft.sounds.SoundEvent;
 
 /**
  * Os sons da Atmosfera, nossos, gerados por código (lab/gera_sons.py), como as texturas: vento
- * (o fundo dos biomas), rajada (as tempestades) e tremor (terremoto e grande erupção). Os arquivos
+ * (o fundo dos biomas até a S2), rajada (as tempestades até a S2) e tremor (terremoto e grande erupção). Os arquivos
  * estão em assets/devilsden_atmosfera/sounds/, e sounds.json liga cada evento a eles.
+ * <p>
+ * Desde a S2 da Alpha jogável (o pacote 2, 20/11/2026), o vento e as rajadas tocam pelo motor do vento do cliente
+ * ({@code MotorDoVento}), com os eventos novos do sounds.json ({@code ambient.vento.*} e {@code vento.rajada.*}, tocados pelo id, sem
+ * registro). O {@link #VENTO} e o {@link #RAJADA} ficam registrados, sem uso no código: são o "antes" do kit de escuta do dono
+ * ({@code /playsound devilsden_atmosfera:ambiente.vento ambient @s}).
  */
 public final class SonsAtmosfera {
 	public static final Holder<SoundEvent> VENTO = registrar("ambiente.vento");
