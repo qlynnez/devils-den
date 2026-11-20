@@ -1064,10 +1064,10 @@ crit-cob C3].
 
 | família | os arquivos | os donos, na ordem | a regra |
 |---|---|---|---|
-| **dev** | `DevilsDenDev` (o registro), `mods/dev/build.gradle`, o `fabric.mod.json` do dev (o `fabric-gametest`), a lista do `SaisTest` | a R-A1; depois, só o integrador, um commit por vez | quente |
+| **dev** | `DevilsDenDev` e `DevilsDenDevClient` (o registro; o cliente desde 20/11/2026), `mods/dev/build.gradle`, o `fabric.mod.json` do dev (o `fabric-gametest`), a lista do `SaisTest` | a R-A1; depois, só o integrador, um commit por vez | quente |
 | **build** | `mods/settings.gradle`, `mods/gradle.properties` (o `mod_version`), `mods/build.gradle`, `mods/graficos/build.gradle` (o `modCompileOnly` depois do sim) | a R-A1; depois, só o integrador, um commit por vez, a pedido da frente (a E1, a P0, a G3) | quente |
 | **dev-rot**, **dev-jt** | `Roteiro`, `ExecutorRoteiro`, `RoteiroTest`; o jogador de teste | a E1 | as frentes só USAM os passos |
-| **dev-gt-<id>** e **dev-<id>** | a classe de GameTest de cada frente (criada vazia pela R-A1); os `Comandos*`, `Vitrine*` e `IrNa*` de cada frente (as classes da L1, da L2 e da L3 separadas do `ComandosLoot` da L0) | a própria frente | cada um no seu |
+| **dev-gt-<id>** e **dev-<id>** | a classe de GameTest de cada frente (criada vazia pela R-A1; a V4 tem duas, a `GameTestsV4` do pacote 1 e a `GameTestsV4Abrigo` do pacote 2, desde 20/11/2026); os `Comandos*`, `Vitrine*` e `IrNa*` de cada frente (as classes da L1, da L2 e da L3 separadas do `ComandosLoot` da L0) | a própria frente | cada um no seu |
 | **N** (o núcleo) | `som/Material`, `som/SonsDosMateriais`, as tags `som/*`; `Medo` (o valor, o pacote, o receptor); `Desenho` | a R-A1 cria; a S0 enche o som; a V5 escreve o `Medo` pelo pacote, a S2 o lê | os outros só chamam |
 | **V-e** | `CriaturaDoVirus`, `goals/caca/*` | V0 → V4 (pacote 1) | |
 | **V-n**, **V-f** | `navegacao/*` (o avaliador); `goals/abrigo/*`, o mixin da fogueira, a marca do posto | V4 (pacote 2) | arquivos à parte dos da V-e |
