@@ -28,7 +28,7 @@ COLUNAS = ['n', 'primeira_pista_min', 'primeira_pista_max', 'vultos_min', 'vulto
            'cacadoras', 'espreita']
 METAS = {  # a morte por caçada (o plano, 2.1; PROPOSTA): (o mínimo, o máximo) em %
     'PARADO': (40, 70), 'CORREDOR': (10, 25), 'TOCHA': (0, 5), 'LUTADOR': (None, None), 'ENCAIXOTADO': (50, 100),
-}
+}  # o ENCAIXOTADO: a caixa ROMPIDA (a brecha) em ≥ 50% das noites da N5; o ✓ dele olha a brecha
 SEGUNDO = 20
 CACADAS_INICIO = 13000
 
@@ -147,7 +147,11 @@ def sintetico(caminho):
     print('| a política | o saber | as caçadas | morreu | % (o IC 95%) | a meta | até 60 s | até 120 s | até 180 s | a mediana até morrer | '
           'o contato (mediana) | atordoou | a brecha |')
     print('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
-    for (pol, saber), g in sorted(grupos.items(), key=lambda x: (list(METAS).index(x[0][0]) if x[0][0] in METAS else 9, x[0][1])):
+    def ordem(x):
+        base = x[0][0].split('_')[0]
+        return (list(METAS).index(base) if base in METAS else 9, x[0][0], x[0][1])
+
+    for (pol, saber), g in sorted(grupos.items(), key=ordem):
         validas = [l for l in g if l['desfecho'] != 'SEM_CRIATURA']
         n = len(validas)
         mortes = [l for l in validas if l['desfecho'] == 'MORREU']
@@ -158,9 +162,11 @@ def sintetico(caminho):
         contato = [num(l['t_contato_s']) for l in validas if num(l['t_contato_s']) is not None]
         atord = sum(1 for l in validas if int(l['atordoamentos'] or 0) > 0)
         brecha = [num(l['brecha_s']) for l in validas if num(l['brecha_s']) is not None]
-        mn, mx = METAS.get(pol, (None, None))
+        mn, mx = METAS.get(pol.split('_')[0], (None, None))
         meta = '-' if mn is None else f'{mn} a {mx}%'
-        dentro = '' if mn is None or n == 0 else (' ✓' if mn <= 100 * k / n <= mx else ' ✗')
+        # o encaixotado: a meta é a caixa ROMPIDA (a brecha), não a morte
+        medida = 100 * (len(brecha) if pol.startswith('ENCAIXOTADO') else k) / max(1, n)
+        dentro = '' if mn is None or n == 0 else (' ✓' if mn <= medida <= mx else ' ✗')
         celulas = [pol, str(saber or 'sabe'), str(n), str(k), f'{100 * k / max(1, n):.0f}%{dentro} ({lo:.0f} a {hi:.0f})', meta]
         celulas += [f'{100 * a / max(1, n):.0f}%' for a in ate]
         celulas.append(f'{statistics.median(tm):.0f} s' if tm else '-')
@@ -289,6 +295,10 @@ def trocar(n, pares, caminho=DEGRAUS):
 
 
 def main(a):
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except (AttributeError, ValueError):
+        pass
     if len(a) < 2 and not (a and a[0] == 'degraus'):
         print(__doc__)
         return 2
