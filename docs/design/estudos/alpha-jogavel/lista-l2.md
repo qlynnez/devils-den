@@ -80,16 +80,84 @@ Lugares: os da tela. Chance: a de ter loot (o vazio é o resto). "—": não há
   ambulância, o baú, a lona, a rampa) e o banco da moto (a tampa da moto é o banco). O bauleto, o baú de entrega e o shelter não mudam o
   desenho.
 
-## 3. Os tipos do pacote 2 (a proposta para a costura; o pacote 2 decide e mede)
+## 3. Os tipos do pacote 2 (a decisão do pacote 2, 20/11/2026)
 
-| categoria | os fatos (os bits do `TipoDeCarro`) | a proposta |
+A regra é a mesma da seção 1: entra todo tipo que tem um dentro. **Um dentro** é a cabine fechada (com ou sem o bit de porta: a cabine da
+escada de embarque, do rebocador, da escavadeira, da pá carregadeira e do fora de estrada é desenhada fechada, com os vidros), o
+compartimento desenhado (o salão, o porão, a cozinha de bordo, o cofre, os armários) ou a carga fechada que o acessório põe (as malas,
+as caixas, o contêiner de porão, o baú). Fica fora o que não tem nada fechado, com a razão. Tudo é PROPOSTA do agente, salvo as
+palavras do dono.
+
+**O avião por seção, e o lado pela altura.** Cada seção é uma ficha; o clique num pedaço cai na seção DONA da célula (`acharMestre` com
+a `Montagem.ganha`), e o compartimento é o dela. Nos tonéis, no nariz e na cauda dos jatos (o médio, o regional e o largo), a altura do
+clique no modelo, contra o **piso da cabine** (do eixo da fuselagem: o médio −8 px, o regional −9, o largo −10; os `SOLEIRA` do
+`lab/veiculos/_aviao.py`, `_jato_regional.py` e `_jato_largo.py`), diz **o porão** (abaixo: as zonas `BAIXO`) ou **a cabine de
+passageiros** (acima: `CIMA`). O turbo-hélice não tem porão sob o piso (o piso a 0,7 m do fundo), e o tonel da asa dos jatos também
+não (embaixo é a caixa da asa e o trem): só o de cima.
+
+| tipo | o compartimento (a zona) | tabela, lugares, chance |
 |---|---|---|
-| AVIAO (48 seções) | só o nariz e a cabine têm portas (3); os tonéis, a cauda, as asas, a deriva, o profundor e o motor, 0 | o porão e o bagageiro de mão nos tonéis (`veiculos/bagageiro`, 18), a cozinha de bordo na cauda (`veiculos/cozinha_de_bordo`, 9), a cabine no nariz (`veiculos/cabine`, 5); as asas, a deriva, o profundor e o motor fora; o destroço e o queimado (a ferrugem 4 e 5) no máximo 7% |
-| TREM | a locomotiva 3; o vagão fechado 3 (a porta que corre, 36 px); o tanque 4 (a tampa de cima); a gôndola, a plataforma e o vagão do metrô 0 | a cabine da locomotiva; a carga do vagão fechado (`carga/mercadoria`, 27); o tanque, a gôndola e a plataforma fora (líquido e aberto); o vagão do metrô, se o desenho tiver o salão |
-| CARGA (contêiner de 20 e de 40) | 4 (a porta de lado) | a carga (`carga/mercadoria`, 27) pela porta |
-| MAQUINA (32) | com bits (15): o reach stacker 1 e a perfuratriz 1 (a porta da cabine), o auto de linha 3, o caminhão de lixo 7, a ambulância de caixa 3, o hatch e o sedã sem teto 4, o carro-forte 7, o auto-escada 3, o auto-resgate 3, a picape de comando 7, o CCI 3, o articulado 3 e a traseira dele 7, o auto de linha do metrô 3; os outros 17, 0 (a empilhadeira, a escada de embarque, o trator e a carreta de bagagem, a paleteira, a moto da polícia, o patinete, o fora de estrada, o gerador de solo, o rebocador, a esteira de porão, a escavadeira, a pá carregadeira, a carroça, a bicicleta depenada, a carreta de contêiner, a bicicleta infantil) | uma por uma, pelos bits: o carro-forte (`veiculos/carro_forte`, o malote), o articulado (o salão), os de bombeiro e de resgate, a ambulância de caixa, a picape de comando como a viatura; a moto da polícia (os bits 0, mas o baú da polícia: a viatura, se o desenho tiver); as de pátio sem um dentro, fora |
-| PECA (31) | todas 0 | fora; o contêiner de porão vasculha (o `Vasculhar`); a metade traseira do carro partido e o shelter solto, candidatos (o dono decide) |
-| os miúdos do Carros | a mala, as bolsas, a caixa de isopor, o carrinho de bordo, o estojo, o malote (`BlocoMiudo`, a FORMA 2 é a aberta) | vasculham pelo `Vasculhar` da L0 (o clique solta de 1 a 3 itens e passa à FORMA aberta) |
+| os narizes dos jatos (JM, JR, JL) | a cabine (CIMA) e o porão da frente (BAIXO) | `veiculos/cabine` 5, 30%; `veiculos/bagageiro` 18, 35% |
+| os tonéis A e B dos jatos | o bagageiro de mão (CIMA) e o porão (BAIXO) | `veiculos/bagageiro` 18, 40%; `veiculos/bagageiro` 27, 35% |
+| o tonel da asa dos jatos | o bagageiro de mão (CIMA); embaixo, nada (a caixa da asa) | `veiculos/bagageiro` 18, 40% |
+| as caudas dos jatos | a cozinha de bordo (CIMA) e o porão de trás (BAIXO) | `veiculos/cozinha_de_bordo` 9, 40%; `veiculos/bagageiro` 27, 35% |
+| o turbo-hélice (TR): o nariz, os tonéis, a cauda | a cabine; o bagageiro; a cozinha de bordo (TODAS: sem porão) | `veiculos/cabine` 5, 30%; `veiculos/bagageiro` 18, 40%; `veiculos/cozinha_de_bordo` 9, 40% |
+| a cabine do teco-teco (as duas) e a do bimotor | a cabine (TODAS: os bancos e as malas atrás deles) | `veiculos/cabine` 5, 35% |
+| **fora** (25 seções): as asas, a deriva, o profundor e o motor de todas as famílias; a cauda do teco-teco e a do bimotor | as asas e a deriva são o combustível e a chapa; o motor é a máquina; o cone da cauda do monomotor e do bimotor é vazio | — |
+| LOCOMOTIVA | a cabine (FRENTE, z < −92: o fim da cabine); atrás é a casa de máquinas | `veiculos/cabine` 5, 35% |
+| VAGAO_FECHADO | a carga (TODAS: a porta que corre) | `carga/mercadoria` 27, 25% |
+| VAGAO_DO_METRO | o salão (TODAS: o vagão por dentro da 3C) | `veiculos/bagageiro` 18, 30% |
+| **fora**: o vagão-tanque, a gôndola, a plataforma | o tanque é líquido (a tampa de cima é a do enchimento); a gôndola e a plataforma são abertas (o minério e a sucata são desenho; o contêiner em cima é outro veículo) | — |
+| CONTEINER_20 e CONTEINER_40 | a carga, pela porta de trás (TRAS: o último bloco e meio, z ≥ 24 e ≥ 73); a tampa | `carga/mercadoria` 27, 30% |
+| CARRO_FORTE | o cofre (TRAS, ≥ −24; a tampa) e a cabine dos vigilantes (FRENTE); a lateral rasgada abre o cofre; o queimado é destroço | `veiculos/carro_forte` 9, 40%; `veiculos/viatura` 5, 30% |
+| CAMINHAO_DE_LIXO | o compactador (TRAS, ≥ −40; a tampa: a boca de trás) e a cabine | `vasculhar/lixo` 9, 35%; `veiculos/cabine` 5, 25% |
+| AMBULANCIA_DE_CAIXA | o armário do módulo (TRAS, ≥ −22; as folhas abertas e a porta de correr aberta deixam vazio) e a cabine | `veiculos/ambulancia` 9, 40%; `veiculos/cabine` 5, 30% |
+| AUTO_ESCADA, AUTO_RESGATE, CCI_DO_AEROPORTO | os armários (TRAS: ≥ −48, ≥ −40, ≥ −52) e a cabine | `veiculos/bombeiro` 9, 35%, 40%, 35%; `veiculos/cabine` 5, 30% |
+| PICAPE_DE_COMANDO | a caçamba (TRAS, ≥ 13; a tampa) ou, com a `caixa`, a caixa de ferramentas; a cabine | `veiculos/cacamba` 9, 20%; `veiculos/bombeiro` 9, 35%; `veiculos/cabine` 5, 30% |
+| HATCH_SEM_TETO e SEDA_SEM_TETO | o porta-malas (TRAS, ≥ 21 e ≥ 18; a tampa) e o porta-luvas | `veiculos/portamalas` 9, 30% e 35%; `veiculos/cabine` 5, 20% |
+| ONIBUS_ARTICULADO e a traseira dele | o salão (TODAS) | `veiculos/bagageiro` 18, 40% |
+| AUTO_DE_LINHA_DO_METRO | a cabine (FRENTE, < −19) e, com as `caixas`, as caixas da plataforma | `veiculos/cabine` 5, 30%; `carga/mercadoria` 9, 25% |
+| AUTO_DE_LINHA, REACH_STACKER, ESCAVADEIRA_HIDRAULICA | a cabine (TODAS: o corpo é a cabine; a do reach stacker e a da escavadeira ficam no meio) | `veiculos/cabine` 5, 30%, 25%, 20% |
+| ESCADA_DE_EMBARQUE, REBOCADOR_DE_AVIOES, CAMINHAO_FORA_DE_ESTRADA, PERFURATRIZ | a cabine (FRENTE: < −34, < −30, < −38, < −14) | `veiculos/cabine` 5, 20% |
+| PA_CARREGADEIRA | a cabine (TRAS, ≥ −6: a frente é a caçamba) | `veiculos/cabine` 5, 20% |
+| TRATOR_DE_BAGAGEM | com a `cabine`, a cabine (TODAS); sem ela, fora (o banco aberto) | `veiculos/cabine` 5, 20% |
+| CARRETA_DE_BAGAGEM, ESTEIRA_DE_PORAO | com as malas (`malas_*`), as malas (TODAS); sem elas, fora (vazia e aberta) | `veiculos/bagageiro` 9, 40% e 35% |
+| CARRETA_DE_CONTEINER | com o `conteiner` (ou o `conteiner_aberto`: vazio), o contêiner de porão; com o `pallet`, o pallet (as caixas debaixo da rede); sem eles, fora | `veiculos/bagageiro` 18, 40%; `carga/mercadoria` 9, 25% |
+| PALETEIRA | com as `caixas` ou os `sacos`, a carga do pallet (TODAS); sem eles, fora | `carga/mercadoria` 9, 20% |
+| MOTO_DA_POLICIA | com o `bauleto`, o bauleto; sem ele, com um `alforje`, os alforjes (TODAS); sem os dois, fora (o banco não abre: os bits 0) | `veiculos/viatura` 5, 40% e 30% |
+| BICICLETA_DEPENADA | com a `caixa` (ou a `caixa_aberta`: vazia), a caixa de entrega; sem ela, fora | `veiculos/entrega` 5, 40% |
+| **fora** (as máquinas): a empilhadeira, o patinete, o gerador de solo, a carroça de catador, a bicicleta infantil | o banco aberto da empilhadeira; o patinete e a bicicleta (a cestinha é aberta) não têm um dentro; o gerador só tem o motor (as portas são do motor); a carroça é aberta, e o de dentro é o desenho (o papelão, as latinhas, a sucata) | — |
+| PECA_CONTEINER (o contêiner de porão solto) | o contêiner (TODAS): a TELA, como o mesmo contêiner na carreta (ele é uma ficha de veículo, não um bloco miúdo) | `veiculos/bagageiro` 18, 40% |
+| PECA_METADE_TRASEIRA e PECA_METADE_DIANTEIRA (o carro partido) | o porta-malas; o porta-luvas (TODAS) | `veiculos/portamalas` 9, 30%; `veiculos/cabine` 5, 20% |
+| PECA_SHELTER (o shelter apeado) | o shelter (TODAS) | `veiculos/militar` 18, 45% |
+| **fora** (27 peças): as rodas, as pernas, o truque, as portas, o capô, o para-choque, a frente, o teto, o painel, as poltronas, o escombro, as miudezas, os pneus, o motor, o radiador, as engrenagens, a barra, o motor de avião, o canopi, o tanque subalar, a pá do rotor, a pilha de patinetes | peça solta, sem nada fechado | — |
+
+**O aberto é o vazio, também pelo acessório** (a regra do dono, o `plano.md` 3.0 item 8): o compartimento cujo desenho o acessório deixa
+aberto nasce vazio (a chance 0): as folhas abertas e a porta de correr aberta da ambulância de caixa, o `conteiner_aberto`, a
+`caixa_aberta`, a `lateral_rasgada` do carro-forte e, no pacote 1, o `van_armario_aberto` da ambulância, o `xadrez_porta_aberta` do
+camburão e o `shelter_porta_aberta` e o `shelter_porta_no_chao` do shelter (o pacote 1 só via a tampa). **O destroço:** também o
+carro-forte `queimado` (no máximo 7%).
+
+**Os miúdos do Carros** (os `BlocoMiudo`; o `use` chama o `Vasculhar.usar` da L0: o clique solta até 3 pilhas e passa à forma aberta, ou
+marca no anexo do chunk quando o desenho não tem forma aberta; a forma que já é aberta responde "Já foi revirado." sem sortear):
+
+| miúdo | as formas (0, 1, 2) | a tabela, a chance | vira | já vazias |
+|---|---|---|---|---|
+| `mala` (a dos destroços de avião) | deitada, de pé, aberta | `vasculhar/roupa`, 30% | 2 | 2 |
+| `mala_de_bordo` | de pé com o puxador, de pé, deitada | `vasculhar/roupa`, 30% | o anexo | — |
+| `mala_grande` | de pé, deitada, aberta como concha | `vasculhar/roupa`, 35% | 2 | 2 |
+| `mala_de_bordo_rachada`, `mala_grande_rachada` | de pé, deitada, estourada | `vasculhar/roupa`, 25% | 2 | 2 |
+| `bolsa_de_viagem` | cheia, murcha, aberta com a roupa | `vasculhar/roupa`, 35% | 2 | 1 e 2 |
+| `bolsa_de_resgate` | fechada, aberta com os bolsos, tombada | `vasculhar/remedio`, 30% | 1 | 1 |
+| `carrinho_de_bordo` | fechado, com a porta aberta, tombado e espalhado | `vasculhar/comida`, 40% | 1 | 1 e 2 |
+| `carrinho_de_bordo_enterrado` | de pé, inclinado, tombado (meio na areia) | `vasculhar/comida`, 25% | o anexo | — |
+| `caixa_de_isopor` | fechada com a fita, aberta, quebrada | `vasculhar/comida`, 45% | 1 | 1 e 2 |
+| `malote` | fechado, aberto e vazio, rasgado | `vasculhar/geral`, 35% | 1 | 1 e 2 |
+| `estojo_de_violao` | fechado, aberto vazio, aberto com o violão | `vasculhar/geral`, 25% | 2 | 1 e 2 |
+| **fora**: a chapa retorcida, o desencarcerador, as cédulas, o luminoso de táxi, a peça de bicicleta, o calço de roda, o rolo de mangueira, o cilindro de ar | não guardam nada (a ferramenta, a chapa, a nota solta, a peça) | — | — | — |
+
+Os 12 que guardam entram na tag `devilsden_ruinas:vasculhaveis` (o `data/devilsden_ruinas/tags/blocks/vasculhaveis.json` do Carros): o
+censo da L0 os conta.
 
 ## 4. O que o teste confere (e o jogo mede)
 
