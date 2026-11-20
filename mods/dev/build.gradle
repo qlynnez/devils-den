@@ -13,6 +13,11 @@ dependencies {
 	clientImplementation rootProject.project(':carros').sourceSets.client.output
 	implementation project(path: ':decoracao', configuration: 'namedElements')
 	clientImplementation rootProject.project(':decoracao').sourceSets.client.output
+	// a Alpha jogável (a R-A1, 19/11/2026): as criaturas e os gráficos (só cliente: no servidor de teste, o Fabric não o carrega)
+	implementation project(path: ':criaturas', configuration: 'namedElements')
+	clientImplementation rootProject.project(':criaturas').sourceSets.client.output
+	implementation project(path: ':graficos', configuration: 'namedElements')
+	clientImplementation rootProject.project(':graficos').sourceSets.client.output
 	// O medidor de repetição (a atualização de variação, frente 2P, 17/10/2026; o plano da variação, §6.3): o VariedadeTest mede no chão de
 	// relevo dos testes (o RelevoDeMentira das Ruínas, calibrado pelo jogo) e pode ler os mundos de teste do Carros e da decoração. Só as
 	// classes de teste no caminho; os testes deles continuam rodando só no :ruinas:test, no :carros:test e no :decoracao:test.
@@ -60,6 +65,14 @@ loom {
 			sourceSet("main", ":decoracao")
 			sourceSet("client", ":decoracao")
 		}
+		"devilsden_criaturas" {
+			sourceSet("main", ":criaturas")
+			sourceSet("client", ":criaturas")
+		}
+		"devilsden_graficos" {
+			sourceSet("main", ":graficos")
+			sourceSet("client", ":graficos")
+		}
 		"devilsden_dev" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
@@ -73,6 +86,18 @@ loom {
 		}
 		server {
 			runDirectory.set(new File(rootProject.foraDoOneDrive, "run-servidor"))
+		}
+		// O GameTest do Fabric (a Alpha jogável, a R-A1, 19/11/2026; o plano da Alpha, 3.0 item 5: os GameTests rodam no trem, depois do
+		// build): gradlew.bat :dev:runGametest sobe o servidor de teste (um mundo plano novo, no criativo), roda as classes do ponto de entrada
+		// fabric-gametest do fabric.mod.json do dev e sai com o número de testes obrigatórios que falharam (0 = verde). O relatório JUnit em
+		// run-gametest/junit.xml. Sem nenhum teste o servidor nem sobe ("No test batches were given!", GameTestServer.java:72-73): por isso a
+		// fumaça da GameTestsAlpha.
+		gametest {
+			inherit server
+			configName = "Minecraft GameTest"
+			vmArg "-Dfabric-api.gametest"
+			vmArg "-Dfabric-api.gametest.report-file=${new File(rootProject.foraDoOneDrive, 'run-gametest/junit.xml').absolutePath}"
+			runDirectory.set(new File(rootProject.foraDoOneDrive, "run-gametest"))
 		}
 	}
 }

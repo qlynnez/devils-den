@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_criaturas",
+	"version": "${version}",
+	"name": "Devils Den: Criaturas",
+	"description": "As criaturas do vírus noturno: só aparecem à noite, caçam o jogador e não morrem de vez. A fraqueza delas é o fogo, o calor e a luz do sol.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.criaturas.DevilsDenCriaturas"
+		],
+		"client": [
+			"com.devilsden.criaturas.client.DevilsDenCriaturasClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*"
+	}
+}
