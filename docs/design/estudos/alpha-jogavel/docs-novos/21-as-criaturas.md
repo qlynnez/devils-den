@@ -1180,11 +1180,25 @@ Quem decide é o dono; a alavanca é o `saber` da V5.
 | LUTADOR | 81% | 77% | — |
 | ENCAIXOTADO, saber 8 (N5) | 0%; a caixa nunca rompida | 48% de mortes; **a caixa rompida em 92 de 104** (a mediana 68 s): o faro | a caixa rompida em ≥ 50% ✓ |
 
-O corredor passou da meta. Uma 2ª medida com o "soltar" (a presa ferida que foge, solta por 1 a 2 s; a arena 2, 20:15 a 20:43) deu 49%
-(40 a 59) e saiu do código (`1cb59b3c`). O que as 2 arenas mostram: os corredores mortos acabam com a comida cheia (a mediana 20: não é a
-fome que os entrega), e as mortes se concentram nas CORREDORAS (13 de 38 e 27 de 51), que caçam a 5,8 blocos/s, mais que a corrida dele
-(5,6); e o corredor da arena corre num círculo de 40 blocos, onde ela corta caminho. As alavancas ficam com o integrador e o dono: a faixa da
-velocidade da caça contra a corrida (o plano: 5,0 a 5,8), a "caçada curta" da corredora, e um corredor sem o círculo na arena (a V5).
+A 2ª medida (a arena 2, 20:15 a 20:43, `linhas=CORREDOR;LUTADOR;TOCHA`, 104 caçadas por linha), com o "soltar" a mais (a presa ferida
+que foge e é alcançada, solta por 1 a 2 s): o CORREDOR em **49%** (40 a 59; nenhuma morte até 120 s, 27% até 180 s, a mediana em 174 s), a
+TOCHA em 0%, o LUTADOR em 74%; o GameTest inteiro, 72 casos e 0 falhas. Não ajudou, e o soltar saiu do código (`1cb59b3c`).
+
+**A decisão do integrador (20/11/2026, ~20:50): fica o `59cadc33`** (o código do `cfc7a64c`) como a base da Alpha, no 11º expresso, junto da
+V5-p2: o corredor em 37%, a caixa rompida, a tocha em 0%. As metas de 10 a 25% e de 40 a 70% são PROPOSTAS do plano, não números do dono, e a
+arena tem dois vieses (o corredor anda em círculo; o parado fica com o saber 0 a céu aberto): tunar contra ela pode estragar o jogo de verdade.
+
+**O porquê do corredor acima da meta** (as 2 arenas): os corredores mortos acabam com a comida CHEIA (a mediana 20: não é a fome que os
+entrega); as mortes se concentram nas CORREDORAS (13 de 38 na arena 1; 27 de 51 na arena 2), que caçam a 5,8 blocos/s, mais que a corrida
+dele (5,612); e o corredor da arena corre num círculo de 40 blocos, onde ela corta caminho.
+
+**O que fica aberto** (para a noite do dono, a Q23, e para a autoauditoria), cada um trocável numa linha:
+1. **A velocidade da corredora:** hoje no teto da caça (5,8, `NumerosDaCaca`), acima da corrida do jogador; o plano cruza a corrida de
+   propósito (5,0 a 5,8).
+2. **A caçada curta da corredora:** hoje ela perde o alvo em 6 s, mas só a 20 a 32 blocos (`NumerosDaCaca.distanciaDePerder`): contra quem
+   corre perto, a caçada não encurta.
+3. **A arena sem o círculo** (a V5): o corredor numa linha aberta, para medir a caça sem o atalho do círculo.
+4. **O saber do parado** (a V5; a pergunta de desenho acima).
 
 ## 6. O diretor e a noite como jogo (a V5, pacote 1)
 
