@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo e o formato da biblioteca de peças da V1)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -13,8 +13,8 @@ O mod `devilsden_criaturas` (a pasta `mods/criaturas`) traz os inimigos da noite
 vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura duas vezes. O plano é o
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
-> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1, o pacote 1, 19/11/2026). O pacote 2 da V1 (o Java)
-> completa a seção 2; a V2 a V6 escrevem as seções delas.
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1, o pacote 1, 19/11/2026) e a seção 3 (a V2, o pacote 1,
+> 20/11/2026). O pacote 2 da V1 (o Java) completa a seção 2, o pacote 2 da V2 a seção 3; a V3 a V6 escrevem as seções delas.
 
 ## 1. O tronco (a V0)
 
@@ -399,7 +399,7 @@ blocos) e **o alcance** do desenho (`Genoma.alcance()`) são estimativas da cont
   relaxam; se nenhuma das 2.048 candidatas passa em tudo, fica a melhor com a folga dita (`Escolha.folga()`: a distância, a noite ou o
   contexto). **Os filtros do contexto:** `Assinaturas.ESCALA` (a que escala), `CAVA` (a que cava), `SEM_GIGANTES` e `pegadaAte(blocos)`.
 - **A conta do aniversário** (a chance de o jogador ver alguma repetida entre K criaturas, sem a memória: 1 − e^(−K(K−1)/2N), com o N
-  efetivo medido em 3.9). **Com a memória, 0** até o espaço acabar.
+  efetivo medido em 3.9: ~2 milhões; 22% entre 1.000 vistas). **Com a memória, 0** até o espaço acabar (medido: 0 em 100.000 nascimentos).
 
 ### 3.4 O crescer pelas noites (Q14)
 
@@ -476,3 +476,46 @@ As constantes do `Genomas`: `Q14_VOLTA_MUDADA` e `Q14_CRESCER_PELAS_NOITES` (sim
 V4 e a V6 os ignoram); `Q27_TIMBRE_COMO_CHANCE` (sim; desligado, todas têm o timbre da família); `Q30_PLANOS` e `Q30_CABECAS_RARAS` (sim;
 desligados, só o plano do trailer e sempre uma cabeça); `Q31_VESTIGIO` (sim, raro). A resposta "não" muda o medidor: as faixas da lista
 dessas linhas.
+
+### 3.9 O que o medido mostrou (20/11/2026, o `:criaturas:test` na vaga leve: 47 testes verdes, 8 classes)
+
+| a prova | o medido |
+|---|---|
+| os traços em 10.000 genomas (cada um contra o mínimo e o teto da lista) | **todos dentro**; o maior traço comum, o braço no ombro (`a_e`, `a_d`), em 70,0%; nenhum em 0% nem em 100% (a tabela inteira na lista, a coluna "o medido") |
+| o timbre da família | **70,2%** (o pedido: 60 a 80) |
+| os temperamentos | a que espreita 23,8%, a corredora 25,0%, a paciente 22,3%, a barulhenta 21,0%, **a silenciosa 7,9%** (o pedido: cada um de 5 a 35; a silenciosa de 5 a 10) |
+| os raros | a gigante 4,7%; duas cabeças 3,1%, nenhuma 2,8%; o vestígio 3,7% (a bota 1,4, o capacete 1,5, a alça 0,8) |
+| as classes grossas | o produto **11.289.600**; o efetivo pelos pesos (1/Σp², pela colisão de 2.000.000 genomas) **1.996.045**; 1.403.000 classes vistas nos 2 milhões; a mais comum 19 vezes (0,00095%) |
+| a conta do aniversário, sem a memória (a chance de ver alguma repetida entre K) | K = 30: 0,02%; K = 100: 0,25%; K = 300: 2,2%; K = 1.000: 22%; K = 3.000: 89% |
+| **a memória** (100.000 nascimentos de um jogador só, a noite subindo 1 a cada 10) | **0 assinaturas repetidas**; 0 temperamentos repetidos em seguida; 0 silenciosas nas noites 1 e 2; 0 abaixo de 3 eixos das últimas 24; nenhuma folga; 9,2 candidatas por nascimento em média, 117 no máximo |
+| a distância entre duas criaturas ao acaso | 3 eixos 0,3%; 4: 3,2%; 5: 9,3%; 6: 22,6%; 7: 31,6%; 8: 24,8%; 9: 8,4% |
+| os filtros do contexto (1.000 escolhas cada, a noite 10, com a memória) | a que escala, a que cava, sem as gigantes, a pegada até 1,5: 1.000 de 1.000 sem folga; o contexto impossível devolve a folga dita |
+| a pegada e o alcance | a pegada de 0,63 a 3,81 blocos (até 1,5: 8,5%); o alcance de 0,70 a 2,49 blocos |
+| a volta mudada (5.000 criaturas × 8 atordoamentos, as causas ao acaso) | **99,98% das voltas mudam o que se vê** (39.993 de 40.000); a mesma sequência dá a mesma volta; o toco vira broto na volta seguinte e o braço volta inteiro; o dano grande nunca tira o último braço inteiro; a crosta de 100 dá 10 placas, cada uma no mesmo lugar |
+| o fenótipo em 10.000 | os nomes únicos, os números finitos, a escala dos cubos > 0; as famílias: os tumores 85,2%, a espinha 84,7%, a 2ª cabeça 3,1%, as bocas 37,0%, os brotos 71,5%, o vestígio 3,8%, a massa da arrastada 16,1%; as pernas escondidas 37,5%; o pescoço escondido 2,9%; a mandíbula escondida 54,1%; o tronco reto 8,0%; **o braço que a família monta 99,4%** (a cadeia do trailer só serve quando o encaixe e as juntas são os dele) |
+
+**O crescer pelas noites** (20.000 escolhas por noite, a memória vazia; as faixas do tamanho, dos braços, da massa e dos tumores em %):
+
+| a noite | o tamanho | os braços | os tumores | as gigantes | o tamanho por faixa | os braços por faixa (2-3, 4-5, 6-7, 8-9) | a silenciosa | as candidatas |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,958 | 4,77 | 4,18 | 2,0% | 23,2 / 27,3 / 33,2 / 14,3 / 2,0 | 31,2 / 31,6 / 27,4 / 9,8 | 0% | 5,6 |
+| 2 | 0,962 | 4,79 | 4,22 | 2,0% | 22,1 / 27,4 / 33,4 / 15,1 / 2,0 | 31,5 / 30,7 / 27,6 / 10,2 | 0% | 5,0 |
+| 3 | 0,968 | 4,82 | 4,29 | 2,2% | 20,6 / 27,3 / 34,0 / 15,9 / 2,2 | 30,6 / 31,3 / 27,8 / 10,3 | 7,7% | 4,2 |
+| 5 | 0,974 | 4,93 | 4,33 | 2,4% | 19,8 / 25,9 / 35,2 / 16,6 / 2,4 | 29,0 / 30,7 / 28,8 / 11,5 | 8,0% | 3,4 |
+| 10 | 0,996 | 5,15 | 4,66 | 3,4% | 15,8 / 23,8 / 36,5 / 20,6 / 3,4 | 24,8 / 30,1 / 31,2 / 13,9 | 8,2% | 1,9 |
+| 15 | 1,016 | 5,37 | 4,95 | 4,4% | 12,8 / 21,8 / 36,7 / 24,3 / 4,4 | 21,4 / 29,1 / 33,1 / 16,5 | 8,1% | 1,1 |
+| 20 | 1,036 | 5,60 | 5,16 | 5,6% | 10,5 / 18,7 / 36,8 / 28,5 / 5,6 | 18,2 / 27,1 / 35,1 / 19,6 | 8,4% | 1,9 |
+| 30 | 1,075 | 6,03 | 5,76 | 8,8% | 6,3 / 13,7 / 35,2 / 36,1 / 8,8 | 12,5 / 24,3 / 36,6 / 26,6 | 8,3% | 6,9 |
+| 50 | 1,077 | 6,05 | 5,76 | 9,2% | 5,9 / 13,6 / 35,4 / 35,9 / 9,2 | 12,4 / 24,1 / 36,9 / 26,6 | 8,1% | 7,0 |
+
+Nenhuma faixa em 0% ou 100% em noite nenhuma; da noite 30 em diante, o mesmo peso (a N50 igual à N30, dentro do ruído).
+
+### 3.10 O que ainda não está aqui
+
+- **O pacote 2 da V2:** as famílias de partes no lab (`lab/criaturas/partes_*.py`, uma por família de `Fenotipo.FAMILIAS`, no formato 1 da
+  biblioteca), o `AplicaFenotipo` (no cliente), a medida da pegada e do alcance no desenho, as pranchas (a de silhuetas de 100 sementes; a das
+  condições reais, SEM a visão noturna, no brilho 0,5, que aprova a V2; a de 48 com a visão noturna só para a forma) e o FPS da vitrine.
+- **O uso pela V4 e pela V5** (as famílias delas): o `aoAtordoar`/`aoLevantar` no lugar do `maisUmaVolta`; o `escolher` com a memória no
+  `EstadoDaNoite`; a caixa maior do diretor.
+- **O `/dd criatura`** (o dev da V0) mostra a assinatura como número; o `Assinaturas.texto` a dá em palavras (a troca é uma linha da família
+  dev-v0).
