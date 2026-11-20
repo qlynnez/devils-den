@@ -551,6 +551,22 @@ public final class MenteDaNoite {
 		return out;
 	}
 
+	/**
+	 * Adota a criatura viva de uma vaga (a mente refeita no meio da noite pelo {@code /dd criatura noite}): a vaga fica ATIVA com o papel
+	 * dela, e o caminho de sempre segue (a pista, a contida, o fim do ensino).
+	 */
+	public void adotar(Vaga v, Papel p, int r) {
+		int i = v.ordinal();
+		this.estado[i] = Estado.ATIVA;
+		this.papel[i] = p;
+		this.desde[i] = r;
+		this.contato[i] = true;
+		this.pistaEm[i] = 0;
+		if (p == Papel.ENSINO) {
+			this.ensinoAte = r + (this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2);
+		}
+	}
+
 	/** A pista dosada: a que procura recebe a região depois do intervalo, renovada enquanto procura. */
 	private void pista(int i, int r, List<Pedido> out) {
 		if (this.contida[i]) {
@@ -689,7 +705,7 @@ public final class MenteDaNoite {
 		List<Queda> l = this.plano.quedas;
 		while (this.proxQueda < l.size() && l.get(this.proxQueda).relogio() <= r) {
 			Queda q = l.get(this.proxQueda++);
-			if (r - q.relogio() > ATRASO_MAXIMO || this.cacadoraEmUso()
+			if (r - q.relogio() > ATRASO_MAXIMO || this.cacadoraEmUso() || this.graca
 					|| (this.ultimaQueda != PlanoDaNoite.SEM && r - this.ultimaQueda < QUEDAS_ENTRE)) {
 				this.contagem.quedasPuladas++;
 				continue;

@@ -53,7 +53,7 @@ cobre: a 1ª tarefa da frente V5 (o diretor da noite da Alpha jogável): cada n�
 | V5-28 | o que cai de noite | `MorteNaNoite` | os itens da morte de noite (12.600 a 23.459) com o `setExtendedLifetime` (10 min, até o dia) | GameTest: a idade negativa |
 | V5-29 | o chamado do crepúsculo | `MenteDaNoite` → `SonsDoDiretor` | um som longe às 11.800 (60 s antes das 13.000); o som é da V6 (o gancho, mudo até ela) | JUnit: 1 por noite, só se presente às 11.800 |
 | V5-30 | o registro | `RegistroDaNoite`, `/dd criatura registrar NOME` | o CSV `saida/NOME/noite.csv`: a hora, o tique, o relógio, o dia, o degrau, o jogador, o evento, a distância, a luz, a fome, a vida, a intensidade, o detalhe | no jogo: as linhas da rodada |
-| V5-31 | os comandos | `ComandosCriaturaDiretor` | `/dd criatura registrar NOME|parar`, `/dd criatura diretor`, `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino` | GameTest: os subcomandos na árvore |
+| V5-31 | os comandos | `ComandosCriaturaDiretor` | `/dd criatura registrar NOME` (e `parar`), `/dd criatura diretor`, `/dd criatura noite N`, `/dd criatura encenar TIPO` (sinal, vulto, revelacao, caca, ensino) | GameTest: os subcomandos na árvore |
 | V5-32 | nada no disco | a V0 e o diretor | 0 criaturas gravadas | no jogo: o `lab/entidades_no_save.py` depois do `save-all flush` |
 
 ## 3. As linhas do pacote 2 (a calibração; o outro subagente)

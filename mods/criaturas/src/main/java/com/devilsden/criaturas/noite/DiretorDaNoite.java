@@ -314,6 +314,15 @@ public final class DiretorDaNoite {
 			mente = new MenteDaNoite(plano, ej.pego);
 			m.mentes.put(u, mente);
 			m.diaDaMente.put(u, dia);
+			// a mente refeita no meio da noite (o /dd criatura noite) adota as que já estão no mundo
+			EstadoDaNoite estado = EstadoDaNoite.de(level);
+			for (Vaga v : Vaga.values()) {
+				CriaturaDoVirus c = estado.ativa(level, u, v);
+				Papel p = c == null ? null : ContextoDaNoite.papel(c);
+				if (p != null && !ej.pego) {
+					mente.adotar(v, p, JanelaDaNoite.relogio(level.getDayTime()));
+				}
+			}
 			RegistroDaNoite.evento(level, j, plano.degrau, 0F, "plano", -1.0, plano.resumo());
 		}
 		return mente;
@@ -380,9 +389,21 @@ public final class DiretorDaNoite {
 		}
 	}
 
-	/** O relógio saltou (o {@code /time}, outro mod): a noite aberta de cada um não conta mais. */
+	/**
+	 * O relógio saltou (o {@code /time}, outro mod). O salto que cai DENTRO da noite (12.600 a 23.459) ou sai de dentro dela faz a noite aberta
+	 * não contar (a de hoje, e a que abrir hoje depois do salto); o salto de dia, fora da noite, não mexe na noite que vem.
+	 */
 	static void marcarSalto(ServerLevel level, EstadoDaNoite estado, DoMundo m, long antes, long dt) {
-		m.saltoNoDia = JanelaDaNoite.noite(dt);
+		int rAntes = JanelaDaNoite.relogio(antes);
+		int rDepois = JanelaDaNoite.relogio(dt);
+		boolean dentroAntes = rAntes >= NOITE_DE && rAntes <= NOITE_ATE;
+		boolean dentroDepois = rDepois >= NOITE_DE && rDepois <= NOITE_ATE;
+		if (!dentroAntes && !dentroDepois) {
+			return;
+		}
+		if (dentroDepois) {
+			m.saltoNoDia = JanelaDaNoite.noite(dt);
+		}
 		boolean algum = false;
 		for (EstadoDaNoite.Jogador ej : estado.jogadores().values()) {
 			if (!ej.fechada) {

@@ -101,19 +101,22 @@ public final class ConquistasDaNoite {
 				continue;
 			}
 			boolean levantou = antes == Fase.ATORDOADA && agora != Fase.ATORDOADA;
-			boolean queimou = antes != Fase.ATORDOADA && agora == Fase.ATORDOADA && peloFogo(c);
-			if (!levantou && !queimou) {
+			boolean atordoou = antes != Fase.ATORDOADA && agora == Fase.ATORDOADA;
+			boolean queimou = atordoou && peloFogo(c);
+			if (!levantou && !atordoou) {
 				continue;
 			}
 			for (ServerPlayer j : jogadoresPerto(level, c)) {
 				if (levantou) {
 					ELA_VOLTOU.trigger(j);
-				} else {
+				} else if (queimou) {
 					O_FOGO.trigger(j);
 				}
 			}
-			RegistroDaNoite.evento(level, null, ContextoDaNoite.noite(c), 0F, levantou ? "volta" : "atordoamento", -1.0,
-					levantou ? "ela levantou e voltou (a semente " + c.getSemente() + ")" : "atordoada pelo fogo (a semente " + c.getSemente() + ")");
+			DamageSource d = c.getLastDamageSource();
+			RegistroDaNoite.evento(level, null, ContextoDaNoite.noite(c), 0F, levantou ? "volta" : "atordoamento", -1.0, levantou
+					? "ela levantou e voltou (a semente " + c.getSemente() + ")"
+					: "atordoada" + (queimou ? " pelo fogo" : d == null ? "" : " por " + d.getMsgId()) + " (a semente " + c.getSemente() + ")");
 		}
 		if (level.getGameTime() % (60L * ParametrosDaNoite.SEGUNDO) == 0) {
 			Set<UUID> vivas = new HashSet<>();
