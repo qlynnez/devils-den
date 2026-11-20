@@ -13,6 +13,7 @@ import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
@@ -200,6 +201,11 @@ public final class Caca {
 	}
 
 	private void perceber(Fase f) {
+		if (ContextoDaNoite.encenada(this.c)) {
+			// o vulto e a revelação (a V5): o diretor a move e decide; a caça não percebe nem reengaja
+			this.alvoVisto = false;
+			return;
+		}
 		RandomSource r = this.c.getRandom();
 		LivingEntity alvo = this.c.getTarget();
 		if (alvo != null && (!alvo.isAlive() || alvo.level() != this.c.level() || (alvo instanceof Player p && !Percepcao.alvoValido(p)))) {
@@ -213,7 +219,8 @@ public final class Caca {
 			this.ultimoVisto = this.agora;
 		}
 		boolean ve = alvo instanceof Player p && Percepcao.ve(this.c, p);
-		if (!ve) {
+		// a contida (a 2ª caçadora da N8 que espera, a V5) não pega alvo novo até o diretor soltar
+		if (!ve && !ContextoDaNoite.contida(this.c)) {
 			Player outro = this.acharQuemVe(f == Fase.ESPREITA ? ESPREITA_CACA_A : Double.MAX_VALUE);
 			if (outro != null && outro != alvo) {
 				boolean longe = outro.distanceTo(this.c) > GRITO_DE_LONGE;
@@ -317,6 +324,10 @@ public final class Caca {
 	public void ouviu(Vec3 pos, RaiosDaEscuta.Tipo tipo, @Nullable Player quem, double raio, double distancia) {
 		Fase f = this.c.fase();
 		if (!f.andando() || (f == Fase.CACA && this.alvoVisto)) {
+			return;
+		}
+		if (ContextoDaNoite.contida(this.c) || ContextoDaNoite.encenada(this.c)) {
+			// a contida não reengaja pelo som, e a encenada é do diretor (a V5)
 			return;
 		}
 		this.pista = pos;
@@ -577,6 +588,11 @@ public final class Caca {
 			this.pistaNova = true;
 			this.c.ordenar(Ordem.PROCURAR);
 		}
+	}
+
+	/** As metas da caça podem movê-la? Não quando o diretor a encena (o vulto, a revelação: a V5 a move sozinha). */
+	public boolean livre() {
+		return !ContextoDaNoite.encenada(this.c);
 	}
 
 	/** O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. */
