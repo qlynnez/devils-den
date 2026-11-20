@@ -109,7 +109,26 @@ Lugares: os da tela. Chance: a de ter loot (o vazio é o resto). "—": não há
 
 ## 5. Os números
 
-A medida no jogo entra aqui, com a data (a seção 2 é a partida).
+**20/11/2026, a rodada `alpha-l2`** (o mundo `teste_alpha_l2`, a semente 20261003, "criando o mundo" no log; o worktree da L2, o ramo
+`alpha-l2`; 0 "Invalid rotation" e 0 "Failed to load model"):
+
+- **A vitrine cheia** (um de cada tipo do pacote 1 e as variações; todo compartimento com a tabela), cada um aberto por trás e pela frente
+  pelo mesmo caminho do clique: **47 aberturas em 54 cliques**, cada uma no compartimento da seção 2 e na tela dos lugares dela (o funil
+  de 5, o 3 × 3 de 9, o baú de 18 e de 27). Os 7 cliques que não abrem são os da lista: a traseira do caminhão-tanque e a do tanque
+  militar, a frente do blindado, a bicicleta e o reboque (por trás e pela frente). O sinal: todo compartimento atrás da tampa passou a
+  ficha da porta aberta -1 a 2 (o bauleto, o baú de entrega, o shelter, o salão e as cabines de qualquer lado não mexem na porta). A carga
+  do caminhão-baú deu 45 itens em 6 pilhas; a dos caixotes, 26 em 9; as caçambas, nada (a tabela da L0 é quase sempre vazia).
+- **A tela não fecha sozinha:** o jogador de verdade abriu a traseira do ônibus a 6,7 blocos do bloco da ficha e a do caminhão-baú a
+  6,0 blocos (os dois além da caixa de 5 do `ContainerOpenersCounter`), e 10 s depois a tela era a mesma, com o `stillValid` verdadeiro
+  (a 1,25 bloco do ponto clicado).
+- **Quebrar derrama:** o sedã com 2 itens no porta-malas, quebrado, deixou cair 2; a ficha saiu.
+- **A chance no mundo:** o centro da metrópole em (-2720, -4573), 441 chunks carregados: 138 veículos, 185 compartimentos do pacote 1,
+  **51 com loot (27,6%) contra 25,6% esperados** pelo tipo e pelo estado de cada um (a conta do `PlanoDoLoot.chance`). Os maiores: o hatch
+  (31: o porta-malas 13, o porta-luvas 6), a moto (37: o banco 13; o bauleto em 10 delas, 3 com loot) e o sedã (17: 6 e 3).
+- **Na conta** (a vaga leve, 20/11/2026): o `CompartimentosDoVeiculoTest` (460 cliques: os 23 tipos, 5 rumos, de rodas e capotados), o
+  `PlanoDoLootTest` (a chance de 20.000 lugares a até 0,006 da lista; 196 compartimentos com os acessórios) e o `FichaSemLootTest` (a
+  ficha do disco com 18 chaves, a do cliente com 17: o loot fica no disco), verdes; o `SaisTest` do dev verde (209 sais, nenhum repetido
+  novo).
 
 ## 6. As propostas ao integrador
 

@@ -151,3 +151,14 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
 
+**20/11/2026, a rodada `alpha-l2` (a L2, o pacote 1: os veículos)** (o mundo `teste_alpha_l2`, a semente 20261003, "criando o mundo" no
+log; o worktree da L2):
+
+- **A vitrine cheia** (um de cada tipo do pacote 1 e as variações dos acessórios), aberta por trás e pela frente pelo caminho do clique:
+  47 aberturas em 54 cliques, cada uma no compartimento e na tela da lista-l2.md; os 7 que não abrem são os da lista (a traseira dos
+  tanques, a frente do blindado, a bicicleta e o reboque). As tabelas da L0 sorteadas na abertura: a carga do caminhão-baú, 45 itens em 6
+  pilhas; nenhum aviso de tabela que falta nem de "over-fill" no log.
+- **A tela do ônibus e a do caminhão-baú,** abertas por trás pelo jogador de verdade a 6,7 e a 6,0 blocos do bloco da ficha, seguiam
+  abertas 10 s depois; o sinal (a tampa aberta) nas fotos de perto; quebrar o sedã derramou os 2 itens dele.
+- **A chance no mundo:** no centro da metrópole, 138 veículos e 185 compartimentos do pacote 1: 51 com loot (27,6%) contra 25,6%
+  esperados pelo tipo e pelo estado.
