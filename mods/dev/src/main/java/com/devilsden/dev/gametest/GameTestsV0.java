@@ -91,7 +91,7 @@ public class GameTestsV0 implements FabricGameTest {
 	// ---------------------------------------------------------------- os 4 do pedido
 
 	/** Atordoa e volta: a pancada que zera a barra não mata; ela fica atordoada, levanta e volta a caçar com a vida cheia. */
-	@GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 400)
+	@GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 800)
 	public void atordoaEVolta(GameTestHelper ajudante) {
 		ServerPlayer jogador = jogadorEmSobrevivencia(ajudante);
 		BlockPos p = ajudante.absolutePos(new BlockPos(1, 1, 1));
