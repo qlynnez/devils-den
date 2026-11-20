@@ -55,6 +55,9 @@ public final class PlanoDaBrecha {
 		long t0 = System.nanoTime();
 		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
 		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
+		estado.motivo = caminho == null ? "o caminho da brecha nulo" : String.format(java.util.Locale.ROOT,
+				"o caminho da brecha sem passagem (%d nós, chega %b, o fim em %s, %d visitados)", caminho.getNodeCount(), caminho.canReach(),
+				caminho.getEndNode() == null ? "-" : caminho.getEndNode().asBlockPos().toShortString(), avaliador.visitados());
 		if (caminho != null) {
 			int largura = Mth.floor(c.getBbWidth() + 1.0F);
 			int altura = Mth.floor(c.getBbHeight() + 1.0F);

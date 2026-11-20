@@ -134,6 +134,10 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	@Override
 	@Nullable
 	protected Node findAcceptedNode(int x, int y, int z, int degrau, double chao, Direction direcao, BlockPathTypes tipoDaqui) {
+		// o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" (o closed do A*, WalkNodeEvaluator.java:316-321) para ninguém
+		// passar; a passagem da brecha usa o MESMO nó: guarda quem já estava fechado antes desta chamada (o A* fecha o nó que já tirou da fila)
+		boolean fechadoAntes = this.fechado(x, y, z);
+		boolean fechadoAntesAcima = this.fechado(x, y + 1, z);
 		Node node = super.findAcceptedNode(x, y, z, degrau, chao, direcao, tipoDaqui);
 		if (this.modoBrecha && this.abertura != null && !this.brechaLigada && (node == null || node.costMalus < 0.0F)) {
 			// o vizinho do jeito do jogo não serve: tenta a passagem pelo que o jogador pôs (o subir do jogo chama este método de novo,
@@ -143,6 +147,11 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 			try {
 				Node brecha = super.findAcceptedNode(x, y, z, degrau, chao, direcao, tipoDaqui);
 				if (brecha != null && brecha.costMalus >= 0.0F && brecha.type == BlockPathTypes.BREACH) {
+					// a marca da porta fechada que o jogo pôs agora não é o A*: a passagem fica aberta (a porta posta se abre)
+					boolean jaFechado = brecha.y == y ? fechadoAntes : brecha.y == y + 1 && fechadoAntesAcima;
+					if (brecha.closed && !jaFechado && brecha.x == x && brecha.z == z) {
+						brecha.closed = false;
+					}
 					node = brecha;
 				}
 			} finally {
@@ -153,6 +162,12 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 			this.ajustar(node);
 		}
 		return node;
+	}
+
+	/** O nó desta posição já existe e está fechado? */
+	private boolean fechado(int x, int y, int z) {
+		Node n = this.nodes.get(Node.createHash(x, y, z));
+		return n != null && n.closed;
 	}
 
 	/** O custo a mais do nó (idempotente: o mesmo nó pode ser visto por vários vizinhos). */
@@ -167,7 +182,9 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 			}
 		}
 		float base = this.mob.getPathfindingMalus(node.type);
-		float extra = CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
+		// a luz custa; a do lado da lava, do magma e do fogo do chão (o DANGER_FIRE do jogo, o raio 1), não: a lava não faz bolha (o pedido)
+		float extra = node.type == BlockPathTypes.DANGER_FIRE ? 0.0F
+				: CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
 		if (node.type == BlockPathTypes.BREACH) {
 			extra += this.custoDaColuna(node);
 		}

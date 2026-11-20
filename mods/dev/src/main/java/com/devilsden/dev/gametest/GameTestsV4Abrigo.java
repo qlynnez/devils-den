@@ -150,6 +150,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/** O jogador de teste em sobrevivência (a V0) no ponto relativo, olhando para o sul (+z). */
 	static ServerPlayer jogador(GameTestHelper a, double x, double y, double z) {
 		ServerPlayer j = GameTestsV0.jogadorEmSobrevivencia(a);
+		// as mãos vazias: no mundo do Devils Den (o /test runall no cliente), o kit da 1ª noite da V5 põe 4 tochas na mão ao entrar, e a luz
+		// na mão perto da brecha a faz trocar de parede (a regra é do abrigo; o teste é sem luz na mão, salvo se ele mesmo a puser)
+		j.getInventory().clearContent();
 		BlockPos o = a.absolutePos(BlockPos.ZERO);
 		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
 		j.setYHeadRot(0.0F);
@@ -475,7 +478,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		a.succeedWhen(() -> {
 			a.assertTrue(apagou[0] >= 0, "a fogueira ainda não apagou");
 			a.assertTrue(Fogueiras.lenha(level, f) == 0, "a fogueira apagou por outra razão (ela nunca apaga a fogueira)");
-			a.assertTrue(!e.rachadasOnde.isEmpty(), "ela não chegou à parede depois que a fogueira apagou");
+			a.assertTrue(!e.rachadasOnde.isEmpty(), "ela não chegou à parede depois que a fogueira apagou (a fase " + c.fase() + ", em "
+					+ c.blockPosition().subtract(a.absolutePos(BlockPos.ZERO)).toShortString() + ", o alvo " + (c.getTarget() != null) + "; " + e.motivo()
+					+ ")");
 			a.assertTrue(maisPerto[0] >= raio - 1.0, "com a fogueira acesa ela chegou a " + maisPerto[0] + " blocos (o raio " + raio + ")");
 			medida(String.format(Locale.ROOT, "a fogueira: o raio %d; ela ficou a ≥ %.1f blocos enquanto acesa; rachou %d tiques depois de apagar", raio,
 					maisPerto[0], a.getTick() - apagou[0]));
@@ -661,7 +666,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		a.runAfterDelay(300, () -> {
 			BlockState s = a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 6)));
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
-			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas);
+			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas + " (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
 			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
 			tirar(a, c, j);
@@ -693,7 +698,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			}
 		});
 		a.succeedWhen(() -> {
-			a.assertTrue(abriu[0] >= 0, "a porta ainda não abriu (batidas: " + e.batidas + ")");
+			a.assertTrue(abriu[0] >= 0, "a porta ainda não abriu (batidas: " + e.batidas + "; a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(a.getTick() - abriu[0] >= 40, "esperando 2 s de porta aberta");
 			BlockState s = a.getLevel().getBlockState(p);
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN), "a porta fechou de novo");
