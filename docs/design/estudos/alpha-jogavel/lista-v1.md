@@ -46,8 +46,8 @@ ModelPart (`lab/criaturas/corpo.py`).
 ## Pacote 2 (o Java): as linhas que o pacote 2 escreve
 
 O modelo por indivíduo, a pele, o desenhista e a medida do custo (o pedido V1, 4, pacote 2; o ramo `alpha-v1p2`, 20/11/2026). O teste sem o
-jogo é o `gradlew.bat :criaturas:test` (as classes `MontagemTest`, `PeleTest` e `TexturasDaPeleTest`, no lado comum: o leitor, a montagem e a
-conta da pele não dependem do cliente); o do jogo é a rodada `alpha-v1` (o mundo `teste_alpha_v1`). A coluna do medido se enche com o medido.
+jogo é o `gradlew.bat :criaturas:test` (as classes `MontagemTest` e `PeleTest`, no lado comum: o leitor, a montagem, a conta da pele e as texturas
+não dependem do cliente); o do jogo é a rodada `alpha-v1` (o mundo `teste_alpha_v1`). A coluna do medido se enche com o medido.
 
 | id | o nome | o onde | a chance | as variações | o mínimo e o teto (o teste) | o medido (20/11/2026) |
 |---|---|---|---|---|---|---|

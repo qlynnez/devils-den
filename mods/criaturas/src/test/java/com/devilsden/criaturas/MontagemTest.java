@@ -354,7 +354,7 @@ class MontagemTest {
 							}
 							double[] ponto = {a.x() + a.w() / 2.0, a.y() + a.h() / 2.0, a.z() + a.d() / 2.0};
 							double[] lados = {a.w(), a.h(), a.d()};
-							ponto[eixo] += (lado == 0 ? -1 : 1) * (lados[eixo] / 2.0 + 0.005);
+							ponto[eixo] += (lado == 0 ? -1 : 1) * (lados[eixo] / 2.0 + 0.0005);
 							boolean coberta = false;
 							for (CuboDoPlano b : cubos) {
 								if (b != a && b.nivel().ordinal() <= a.nivel().ordinal() && dentro(b, ponto)) {

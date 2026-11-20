@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo e o formato da biblioteca de peças da V1)
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo da V1: a biblioteca de peças, a árvore por indivíduo, a pele e o desenho)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e, da V1, pacote 2 (20/11/2026), o CORPO NO JOGO (a biblioteca lida no recarregar dos recursos, a receita e a montagem da árvore por indivíduo com a forma assada, as árvores guardadas por semente e volta, a ordem do quadro e a API da V2 e da V3, a pele de 4 bases e 4 camadas úmidas em cinza com a tinta por passada, o nível de detalhe pelo tipo, as faces de dentro, a escala e a sombra, a medida do custo, a vitrine e o medido); as outras frentes (da V2 à V6) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -13,8 +13,8 @@ O mod `devilsden_criaturas` (a pasta `mods/criaturas`) traz os inimigos da noite
 vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura duas vezes. O plano é o
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
-> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1, o pacote 1, 19/11/2026). O pacote 2 da V1 (o Java)
-> completa a seção 2; a V2 a V6 escrevem as seções delas.
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1: o pacote 1, o lab, 19/11/2026, de 2.1 a 2.5; o pacote 2,
+> o Java, 20/11/2026, de 2.6 a 2.12). A V2 a V6 escrevem as seções delas.
 
 ## 1. O tronco (a V0)
 
@@ -274,7 +274,7 @@ batem com o Blender). Três regras:
   (ou a árvore do indivíduo já nasce na forma, com a caixa da forma e o caroço que não existe fora dela; a ilha da UV cabe a maior forma);
 - **as poses e as ações são absolutas, a partir do esqueleto reto** (o repouso do modelo), não diferenças de outra pose.
 
-A ordem por quadro (PROPOSTA ao pacote 2): o resetPose de todas as partes, a forma, a pose ou a ação (a V3), e as marcas (a V2).
+A ordem por quadro (a PROPOSTA ao pacote 2 era o resetPose de todas as partes, a forma, a pose ou a ação, e as marcas): a adotada, com a forma assada na árvore e o contrato da V0 (o fenótipo antes do animador), está na 2.7.
 
 **O que o leitor do jogo faz** (as regras do `ModeloDoCarro.grupo` do Carros, com a raiz no chão; o `corpo.montar` é o espelho):
 
@@ -325,9 +325,122 @@ trailer vira (dx, dz, dy)) e a `escala_do_jogo` ((kx, ky, kz) vira (kx, kz, ky))
   32 blocos cabe.
 - **A conta de vértices:** 149 cubos × 24 = 3.576 vértices por passada com todas as faces (o levantamento contou o mesmo).
 
-### 2.6 O que ainda não está aqui
+### 2.6 O corpo no jogo (o pacote 2, 20/11/2026)
 
-- **O pacote 2 da V1 (o Java):** a `BibliotecaDePecas` (o leitor acima), o `ModeloDaCriatura` (a árvore por indivíduo, o cache por semente),
-  a pele (4 a 8 texturas de 128 × 128 por código), o `DesenhistaDaCriatura` (a escala, o nível de detalhe, as faces de dentro cortadas, a
-  caixa de recorte), as duas chamadas vazias da V2 e da V3 e a medida do custo; a vitrine no jogo.
-- **A V2** (as famílias de partes e o fenótipo) e **a V3** (o rastejar procedural e as ações).
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V1.md` (o pacote 2); a lista: `lista-v1.md`, de V1.16 a V1.30. O ramo `alpha-v1p2`. Tudo
+além das palavras do dono é PROPOSTA (os números, as distâncias, as texturas).
+
+**Onde mora cada peça** (a família V-c; em `mods/criaturas/src/`). A conta pura fica no lado comum (`main/.../corpo/`), para o teste sem o
+jogo; o cliente (`client/.../client/`) só a transforma em `ModelPart` e desenha.
+
+| a peça | o arquivo | o que faz |
+|---|---|---|
+| o leitor | `corpo/LeitorDePecas`, `corpo/Peca` | o `.bbmodel` vira a `Peca` (os grupos, os cubos, os estados de um quadro); recusa em voz alta o formato que não é o 1, a resolução que não é 128 × 128, o nome repetido, o cubo girado, o cubo solto, o estado de mais de um quadro |
+| a receita | `corpo/Receita`, `corpo/Receitas` | o genoma e a volta viram as peças e os estados assados; hoje, o `corpo_trailer` e a `forma_<letra>` do genoma; a V2 troca a fonte (2.7) |
+| a montagem | `corpo/Montagem` | a receita vira o PLANO da árvore: os eixos (as regras da 2.4), os estados assados, o nível de detalhe, as faces de dentro, a memória pela conta |
+| a guarda | `corpo/GuardaDeArvores` | uma árvore por semente e hash da volta, o teto e o descarte da mais velha pelo uso |
+| a pele | `corpo/Pele` e as texturas `textures/entity/criatura/pele_1..4.png`, `umida_1..4.png` (do `lab/gera_pele_criatura.py`) | a escolha e a tinta pela semente (o sal `0xA1FA_0101`) |
+| a biblioteca | `client/BibliotecaDePecas` | lê todo `*.bbmodel` da pasta no recarregar dos recursos (o F3+T relê); limpa as árvores |
+| a árvore | `client/ArvoreDaCriatura` | o plano em `ModelPart` pelos construtores públicos (`ModelPart.java:38`, `:207`; sem o `PartDefinition`); o mapa dos ossos; o reinício; os estados do quadro resolvidos; as partes do nível de detalhe |
+| as árvores guardadas | `client/CacheDeArvores` | o teto de 64; a árvore que não monta sai com o corpo do trailer, e sem ele com a CAIXA DE RESERVA (a criatura nunca fica invisível) |
+| o modelo | `client/ModeloDaCriatura` | o `root()` da vez, a ordem do quadro (2.7), a API da V2 e da V3, a tinta da 1ª passada |
+| o desenhista | `client/DesenhistaDaCriatura` | a escala, a pele, o nível de detalhe pela distância, a sombra pequena |
+| a 2ª passada | `client/CamadaUmida` | os escorridos e o brilho, só de perto |
+| a medida | `client/MedidorDoDesenho` | o tempo do quadro e o do desenho das criaturas, só com o arquivo `devilsden_medir_criaturas` na pasta do jogo |
+| os roteiros | `mods/dev/roteiros/alpha-v1.txt`, `alpha-v1-custo.txt` | a vitrine e o custo |
+
+A camada de modelo provisória da V0 (o `ModeloDaCriatura.CAMADA`, o `criarCamada` e a tabela das 91 partes) e a `pele_provisoria.png`
+saíram: a árvore vem da biblioteca.
+
+### 2.7 A ordem do quadro e os contratos com a V2 e a V3
+
+**A árvore por indivíduo.** Na 1ª vez que o cliente desenha uma criatura, a receita dela (`Receitas.de(genoma, volta)`) vira o plano
+(`Montagem.montar`) e o plano vira a árvore; ela fica guardada pela SEMENTE e pelo HASH DA VOLTA (duas com a mesma semente e voltas
+diferentes não se refazem a cada quadro), com o teto de 64 e o descarte da mais velha pelo uso; o F3+T (a biblioteca relida) limpa tudo. A
+FORMA DO GENOMA nasce assada na árvore (a posição e a escala do caroço viram o PartPose e a caixa dele: o caroço nasce do tamanho da forma,
+sem escala no `PoseStack`; o 6º braço some na A pelo `visible` do ombro): o `resetPose` volta à forma, não ao corpo cru.
+
+**O quadro** (`ModeloDaCriatura.setupAnim`), nesta ordem:
+1. a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto com a forma), a escala 1 (ou a fixa da parte) e o
+   `visible` DE BASE. O `visible` volta sozinho a cada quadro: quem a V2 escondeu no quadro anterior aparece de novo (o javadoc do
+   `AplicaFenotipo`, "quem esconde, mostra", fica valendo de sobra);
+2. o `AplicaFenotipo.aplicar(modelo, criatura)` (a V2);
+3. o `AnimadorDaCriatura.animar(modelo, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch)` (a V3);
+4. a POSE DE PARTIDA, se o animador não a trocou: a `pose_rastejar` da biblioteca, ou a `pose_de_pe` com a marca `DE_PE`
+   (`ModeloDaCriatura.posePadrao`). Como tudo do `KeyframeAnimations` SOMA (a posição, a rotação, a escala), somá-la depois do animador dá o
+   mesmo que antes; a V3 a troca com `modelo.pose(nome)` ou a desliga com `modelo.pose(null)` (ela posou);
+5. o NÍVEL DE DETALHE do quadro (o desenhista o escolhe antes): esconde as partes FINO e DETALHE, por último, sobre o que a V2 e a V3
+   mostraram.
+
+**O que a V2 e a V3 usam** (no `ModeloDaCriatura`):
+
+| o quê | a chamada | a nota |
+|---|---|---|
+| a parte pelo nome | `parte(nome)` → `Optional<ModelPart>`; `partes()` (os nomes da árvore da vez) | os nomes do `Ossos`; os das famílias da V2; as subpartes `<osso>__detalhe` e `<osso>__fino` são do desenho |
+| o osso para o `KeyframeAnimations` | `getAnyDescendantWithName(nome)` usa o MAPA da árvore | o `KeyframeAnimations.animate(modelo, definicao, ms, 1.0F, vetor)` acha os ossos sem percorrer a árvore ("o cache do osso mora com a árvore") |
+| um estado de um quadro da biblioteca | `aplicarEstado(nome)`; `estados()` (as poses que a árvore conhece) | soma como o `KeyframeAnimations`; a escala que chega a 0 esconde a parte |
+| a pose de partida | `pose(nome)`, `pose(null)`, `pose()` | a V3, no animador |
+| o nível de detalhe | `nivel()` (0, 1, 2) | a V3 pode poupar a conta de longe |
+| a escala 0 | nunca no `PoseStack` (a conta da normal divide por zero) | esconda pelo `visible` |
+
+**A receita da V2.** A V2 troca a fonte das receitas com `Receitas.registrar((genoma, volta) -> receita)`: uma linha no código dela (o
+`static` do `Fenotipo` ou do `Genomas`, que rodam antes do 1º desenho), sem mexer nos arquivos da V1. A receita diz as PEÇAS (a 1ª é o
+corpo; as outras encaixam pelo nome e pelo pivô de um osso, o formato da 2.4) e os ESTADOS ASSADOS (as formas, os estados das famílias);
+os outros estados das peças ficam para o quadro (`aplicarEstado`). O que a receita pede e não existe (a peça, o estado, o osso do encaixe)
+é recusado em voz alta no log, uma vez por receita, e a criatura sai com o corpo do trailer. O nome do CUBO que começa com `fino`,
+`detalhe` ou `sempre` escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9).
+
+### 2.8 A pele
+
+- **As texturas** (128 × 128, em CINZA, feitas por código: `lab/gera_pele_criatura.py`): 4 BASES (`pele_<n>.png`: o fosco, o cinza de 112 a
+  156 num ruído fino de 2 a 8 texels, e a MANCHA ÚMIDA como o tom mais escuro, o cinza de 72 a 90, em manchas pequenas e escorridos que
+  se juntam em regiões: uma parte da pele seca, outra encharcada) e 4 CAMADAS ÚMIDAS (`umida_<n>.png`, recortadas: os escorridos mais
+  escuros que a base, o cinza de 56 a 68, e o BRILHO na ponta de ~40% deles, o cinza de 190 a 240, o úmido que "pega a luz" sem shader).
+  A proporção do molhado anda da base 1 à 4 (~10, 16, 22 e 28%); a maior mancha ligada (4 vizinhos) fica em 64 texels ou menos (a lição
+  [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]).
+- **A cor sai da tinta de cada passada** (o jeito do peixe tropical do jogo; nunca uma `DynamicTexture` por indivíduo, que guardaria um
+  `RenderType` para sempre, `RenderType.java:121-123`): a tinta nominal 0,25 leva o cinza 72 a 156 ao sRGB 18 a 39, a pele do Trailer 3.
+  Cada indivíduo tem a tinta de 0,21 a 0,28 (o preto mais fundo ou mais gasto) e puxa para o quente de 3 a 9% (o vermelho acima, o azul
+  abaixo: o trailer é quente); o sRGB final vai de ~14 a ~48. A camada úmida usa a mesma tinta, um pouco mais fria (o molhado).
+- **As passadas**: a 1ª sempre (a base, tingida no `renderToBuffer` do modelo: o vermelho do golpe, o contorno do brilho e o invisível do
+  jogo seguem valendo); a 2ª (a `CamadaUmida`) só no nível de detalhe 0; nunca 3. A escolha (a base, a úmida, a tinta) é da semente
+  (`Pele.de`, o sal `0xA1FA_0101`); cada textura sai em ~25% das criaturas.
+- **O brilho úmido de verdade** (o especular, o verniz do trailer) só com shader que leia um mapa especular: é da G2 (a criatura no
+  `entity.properties`); a máscara do molhado é o tom mais escuro da base (o cinza ≤ 90) e o escuro da úmida.
+
+### 2.9 O nível de detalhe, as faces de dentro e o desenho
+
+- **O nível de detalhe pelo TIPO** (nunca só pela medida, que apagaria os braços, 2.5). Num osso, o maior cubo (o volume) é SEMPRE; os
+  outros cubos das MÃOS são FINO (os 26 dedos); os outros, DETALHE (os nós das juntas, os calombos dos braços e do tronco). O caroço vai
+  inteiro: FINO abaixo de 1,5 px no maior lado, DETALHE abaixo de 3 px, SEMPRE acima. Os cubos DETALHE e FINO de um osso vão para as
+  subpartes `<osso>__detalhe` e `<osso>__fino`, com o PartPose zero (o mesmo lugar do osso, que elas seguem em toda pose).
+- **As distâncias**: o FINO some além de 14 blocos; o DETALHE além de 32 (a SILHUETA: um cubo por osso e os caroços grandes); a distância é
+  a da câmera ÷ o tamanho do genoma, com a histerese de 1 bloco (`Montagem.nivel`: a criatura parada na divisa não pisca). Todo osso que
+  tem cubo guarda uma caixa: os braços nunca somem.
+- **As faces de dentro**: a face de um cubo coberta por outro cubo DO MESMO OSSO (o mesmo lugar em toda pose) sai do conjunto de faces do
+  `addBox` (`ModelPart.java:248-269`), desde que quem cobre nunca suma antes de quem é coberto; o caroço é parte própria e não corta nada (a
+  V2 pode escalá-lo no quadro).
+- **A escala** 0,9375 (o pixel do jogador) × o tamanho do genoma, no gancho `scale`; **a sombra** do chão 0,45 × o tamanho (o corpo
+  rastejando passa da caixa, e a sombra do jogo é um borrão redondo).
+
+### 2.10 Como rodar
+
+```
+python lab/gera_pele_criatura.py              # escreve as 8 texturas e diz as medidas
+python lab/gera_pele_criatura.py --conferir   # as texturas do mod estão em dia?
+python lab/gera_pele_criatura.py --previa     # e a prancha (C:\Users\pedro\.devilsden-build\previas\criaturas\pele_v1p2.png)
+gradlew.bat :criaturas:test --tests com.devilsden.criaturas.MontagemTest --tests com.devilsden.criaturas.PeleTest
+bash rodada_em.sh <worktree> <pasta> alpha-v1          # a vitrine (as fotos v1_*)
+bash maquina_sozinha.sh V1-p2 bash rodada_em.sh <worktree> <pasta> alpha-v1-custo     # o custo (com a marca na run)
+```
+
+Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do jogo) liga o `MedidorDoDesenho`; no `options.txt` da run,
+`enableVsync:false` e `maxFps:260` (o quadro sem a trava do monitor).
+
+### 2.11 O que o medido mostrou (o pacote 2, 20/11/2026)
+
+⟨MEDIDO⟩
+
+### 2.12 O que ainda não está aqui
+
+⟨NAOFEITO⟩
