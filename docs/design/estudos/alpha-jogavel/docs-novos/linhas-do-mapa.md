@@ -40,3 +40,15 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   → [[23-o-som]] (a seção "O som de cada material").
 | [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0, o pacote 1): o material de cada bloco para o som pelo `lab/materiais_da_decoracao.py` (a estimativa pelos modelos: o volume, o que se pisa e o que se bate; os ajustes do agente; as 5 dúvidas do dono; as Ruínas e o Carro pelo som de hoje, pelo nome e pelo estado; as camadas finas), a tabela `lab/materiais_da_decoracao.tsv` e o bloco do `MateriaisDaMobilia` que o pacote 2 grava |
 ```
+
+## A S0, o pacote 2 (20/11/2026)
+
+A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a segunda):
+
+```
+- "que material (e que som) tem cada móvel da decoração, cada variante e cada bloco das Ruínas e do Carro, e como a estimativa decide?"
+  → [[23-o-som]] (a seção "O som de cada material").
+- "que som toca cada material (o passo, o quebrar, o abrir e o fechar), e como se mede?" → [[23-o-som]] (as seções "Os materiais" e
+  "O som medido").
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0): o material de cada bloco (o `lab/materiais_da_decoracao.py`: a estimativa pelos modelos, os ajustes, as 5 dúvidas do dono, as Ruínas e o Carro, as camadas finas; a tabela `.tsv`) e o som de cada material no núcleo (o `SonsDosMateriais`: os 10 SoundTypes do jogo e os 5 nossos, o abrir e o fechar, as tags `devilsden_nucleo:som/*`, o material de um estado; o `SomDoEstado`), o `MateriaisDaMobilia` gerado, as Ruínas e o Carros pelo material, a tag do passo das camadas finas e a medida da fonte (o `lab/som_dos_materiais.py`) |
+```
