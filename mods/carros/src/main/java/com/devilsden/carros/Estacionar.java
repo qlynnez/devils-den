@@ -412,6 +412,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (mestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
 					// a pose da base 9 (a frente 3C): a da máquina da mina, a do caminhão basculado; o repouso nos outros
 					be.guardar(c, deAntes.pose(c));
+					// a L2 da Alpha (20/11/2026): o plano do loot dos compartimentos, pela semente do mundo e a posição (nenhum sorteio daqui anda)
+					be.planejarLoot(level.getSeed());
 				}
 				fez = true;
 			}
@@ -422,6 +424,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				level.setBlock(pos, BlocosCarros.CARRO.defaultBlockState().setValue(ParteDoCarro.ALTURA, meio.altura()), 2);
 				if (level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
 					be.guardar(c);
+					be.planejarLoot(level.getSeed());
 				}
 				fez = true;
 			}
@@ -785,8 +788,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			if (eMestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
 				if (grupo != null) {
 					be.guardar(c, mecanismo, grupo.centro(), grupo.ordem());
+					be.planejarLoot(level.getSeed());
 				} else {
 					be.guardar(c, mecanismo);
+					be.planejarLoot(level.getSeed());
 				}
 			}
 			fez = true;

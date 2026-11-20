@@ -40,3 +40,14 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   sons e como se troca um som (o portão da licença, a Q15)?" → [[23-o-som]] (a seção 1).
 | [[23-o-som]] | o som da Alpha jogável: nesta versão, os sons da criatura (a V6, 20/11/2026: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma; os passos com o material do chão; as tomadas do ElevenLabs cortadas pelo `lab/sons_da_criatura.py` a partir da lista `lab/criaturas/sons_da_criatura.json`, 159 .ogg com os créditos) e o portão da licença (o `--portao`: o zip publicado só com o sim do dono; a reserva CC0 e a dos sons do jogo por referência) |
 ```
+
+## A L3, as Ruínas guardam (20/11/2026)
+
+A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o pedaço do fim da descrição:
+
+```
+- "que bloco das Ruínas guarda loot (o contêiner, a caixa militar, as lixeiras...), qual não guarda e por quê?" → [[22-o-loot]] (a seção da L3).
+(no fim da descrição do [[22-o-loot]]:) ; as Ruínas guardam (a L3, 20/11/2026): os 23 candidatos guarda ou não e por quê, o clique pelo
+`UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o
+`/dd loot ruinas`
+```

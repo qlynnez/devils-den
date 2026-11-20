@@ -22,8 +22,9 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Um móvel GUARDADO (a 3ª leva da decoração, 16/10/2026; o overhaul do loot): o arquivo, o armário, o gaveteiro, a geladeira, o guarda-roupa,
- * o armário de remédios, o de armas, o dos bombeiros, a bancada, o tambor. O mesmo móvel (a FACING e o ESTADO), com o inventário de 27
- * (GuardadoBlockEntity) que abre como o baú (a tela de 3 fileiras). Quebrado, solta o que tinha dentro (como o barril).
+ * o armário de remédios, o de armas, o dos bombeiros, a bancada, o tambor. O mesmo móvel (a FACING e o ESTADO), com o inventário
+ * (GuardadoBlockEntity) que abre na tela do tamanho dele (desde a L1, o pacote 2: 5, 9, 18 ou 27 lugares pelo GuardaDaMobilia; antes, 27 e a
+ * tela de 3 fileiras). Quebrado, solta o que tinha dentro (como o barril). ⚠ O gêmeo é o BlocoGuardadoDuplo: o que mudar no abrir muda lá.
  */
 public class BlocoGuardado extends BlocoMovel implements EntityBlock {
 	public BlocoGuardado(Mobilia mobilia, BlockBehaviour.Properties propriedades) {

@@ -1,0 +1,35 @@
+# A L1 da Alpha jogável, o pacote 1, a 2ª rodada (20/11/2026): todo papel × nível no MUNDO de amostra. O censo da L0 numa metrópole
+# inteira (raio 640: a delegacia, os bombeiros, o hospital, a farmácia) e em volta de 3 paióis de base (a T4: o paiol e o armário de armas
+# fechado); a contagem por tabela e por chunk sai do save, sem o jogo (python lab/conta_loot_moveis.py). Um mundo novo; a semente 20261003.
+mundo teste_alpha_l1p1b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 8
+# 1. a metrópole inteira (o centro, raio 640: 6.400 chunks)
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot censo 640 l1p1b_metropole
+aguardar_arquivo saida/l1p1b_metropole/PRONTO 60000
+# 2. os 3 paióis mais perto do centro (raio 96 em volta de cada um), voltando ao centro antes de cada um
+comando dd base ir paiol 0 frente 10 2
+sincronizar 8000
+esperar 200
+comando dd loot censo 96 l1p1b_paiol0
+aguardar_arquivo saida/l1p1b_paiol0/PRONTO 6000
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 4000
+comando dd base ir paiol 1 frente 10 2
+sincronizar 8000
+esperar 200
+comando dd loot censo 96 l1p1b_paiol1
+aguardar_arquivo saida/l1p1b_paiol1/PRONTO 6000
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 4000
+comando dd base ir paiol 2 frente 10 2
+sincronizar 8000
+esperar 200
+comando dd loot censo 96 l1p1b_paiol2
+aguardar_arquivo saida/l1p1b_paiol2/PRONTO 6000
+sair

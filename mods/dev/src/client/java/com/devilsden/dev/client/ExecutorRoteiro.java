@@ -9,11 +9,13 @@ import java.nio.file.StandardOpenOption;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 import com.devilsden.dev.ChaveDoRoteiro;
 import com.devilsden.dev.DevilsDenDev;
 import com.devilsden.dev.roteiro.Passo;
 import com.devilsden.dev.roteiro.Roteiro;
+import com.devilsden.dev.roteiro.Rumo;
 
 import net.fabricmc.fabric.impl.resource.loader.ModResourcePackUtil;
 import net.minecraft.client.KeyMapping;
@@ -22,6 +24,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
@@ -29,43 +32,67 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Roda o roteiro de teste sozinho. Se existir {@code run/roteiro.txt} quando o jogo abre, ele vira
  * {@code roteiro.em_execucao.txt} e os passos rodam um por tick (o formato está em {@link Roteiro}).
  * No fim, ele vira {@code roteiro.feito.txt} e o jogo fecha: abrir o jogo de novo à mão não repete o
  * roteiro. O que aconteceu fica em {@code run/saida/roteiro.log}.
+ * <p>
+ * Os passos da E1 da Alpha (19/11/2026): o {@code medir_fps} (o {@link MedidorDeQuadros}; sem {@code fundo} o roteiro espera, com
+ * {@code fundo} os passos seguintes rodam durante a medida e o {@code sair} espera ela acabar), o {@code brilho} (o {@code sair} devolve o
+ * de antes), o {@code sobrevivencia}, o {@code limite} (o limite da rodada, lido no começo), o {@code andar}, o {@code correr} e o
+ * {@code olhar} (o movimento entra no começo do tique, antes do {@code aiStep} do jogador, pela {@link EntradaDoRoteiro}; o giro do olhar
+ * anda a cada quadro, liso; o roteiro espera o movimento acabar).
  *
  * ⚠ O mundo criado usa {@code ModResourcePackUtil.createDefaultDataConfiguration()}, da Fabric API
  * (pacote impl, interno). É o mesmo que a tela de criar mundo usa, e é o que liga os dados dos mods
  * (biomas, terreno). Sem isso, o mundo nasceria sem o conteúdo do Devils Den.
  */
 public final class ExecutorRoteiro {
-	/** O limite da rodada (o do Roteiro: o IrNaQuedaDaMetropoleTest confere que os roteiros do M4A2h cabem nele). */
-	private static final long TEMPO_MAXIMO_MS = Roteiro.TEMPO_MAXIMO_MS;
 	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
+	/** O andar/correr para um ponto termina a esta distância dele (na horizontal). */
+	private static final double CHEGADA = 0.7;
+	/** O sobrevivencia espera o modo mudar no cliente até isto. */
+	private static final int ESPERA_DO_MODO = 200;
 	private static ExecutorRoteiro atual;
 
 	private final List<Passo> passos;
 	private final Path dir;
 	private final Path emExecucao;
 	private final long inicio = System.currentTimeMillis();
+	/** O limite desta rodada: o do passo "limite" (a E1) ou os 20 min de sempre (o IrNaQuedaDaMetropoleTest confere os do M4A2h). */
+	private final long limiteMs;
 	private int indice;
 	private int espera;
 	private int aguardando;
 	private boolean mundoPedido;
 	private boolean fotoPreparada;
+	/** A interface escondida antes da foto (o medir_fps livre no fundo a esconde; a foto devolve como estava). */
+	private boolean interfaceAntesDaFoto;
 	private boolean encerrando;
 	private int sinal;
 	private boolean sinalEnviado;
 	private int teclasIgnoradas;
 	/** A chave pedida pelo passo "chave" (M4A2h-e), conferida quando o mundo abrir; null sem pedido. */
 	private String chavePedida;
+	/** A medida do medir_fps em andamento (a E1); null sem medida. */
+	private MedidorDeQuadros medidor;
+	/** O passo de movimento em andamento (andar, correr, olhar; a E1); null parado. */
+	private Movimento movimento;
+	/** O brilho de antes do primeiro passo "brilho" (o sair o devolve); null sem o passo. */
+	private Double brilhoAntes;
+	/** O sobrevivencia já mandou o /gamemode. */
+	private boolean modoPedido;
+	/** O sair ou o entregar já avisou que espera a medida do fundo. */
+	private boolean avisouEspera;
 
 	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
 		this.passos = passos;
 		this.dir = dir;
 		this.emExecucao = emExecucao;
+		this.limiteMs = Roteiro.limiteMs(passos);
 	}
 
 	public static void iniciarSeHouver(Minecraft mc) {
@@ -84,7 +111,8 @@ public final class ExecutorRoteiro {
 			mc.options.onboardAccessibility = false;
 			mc.options.pauseOnLostFocus = false;
 			atual = new ExecutorRoteiro(passos, dir, emExecucao);
-			atual.registrar("roteiro com " + passos.size() + " passos");
+			atual.registrar("roteiro com " + passos.size() + " passos"
+					+ (atual.limiteMs != Roteiro.TEMPO_MAXIMO_MS ? "; limite do roteiro: " + atual.limiteMs / 60_000 + " min" : ""));
 		} catch (Exception e) {
 			DevilsDenDev.LOGGER.error("[roteiro] não deu para ler roteiro.txt", e);
 			try {
@@ -106,6 +134,7 @@ public final class ExecutorRoteiro {
 	 * jogador andou centenas de blocos sem nenhum comando, e as fotos saíram longe do lugar pedido
 	 * (aprendizados/a-janela-do-teste-recebe-o-teclado). Enquanto o roteiro roda, no começo de cada
 	 * tick, antes de o jogo ler as teclas: solta todas e libera o mouse (mouse solto não gira a câmera).
+	 * A tecla de correr apertada pela {@link EntradaDoRoteiro} (o correr e o jogador de teste) não conta como teclado do dono.
 	 */
 	public static void ignorarTecladoEMouse(Minecraft mc) {
 		if (atual == null || atual.encerrando) {
@@ -113,7 +142,7 @@ public final class ExecutorRoteiro {
 		}
 		boolean apertada = false;
 		for (KeyMapping tecla : mc.options.keyMappings) {
-			apertada |= tecla.isDown();
+			apertada |= tecla.isDown() && !(tecla == mc.options.keySprint && EntradaDoRoteiro.correndo());
 		}
 		KeyMapping.releaseAll();
 		mc.mouseHandler.releaseMouse();
@@ -122,23 +151,63 @@ public final class ExecutorRoteiro {
 		}
 	}
 
+	/** O movimento do roteiro (andar, correr, olhar) no começo do tique, depois do {@link #ignorarTecladoEMouse} e antes do jogador. */
+	public static void movimentoNoInicioDoTique(Minecraft mc) {
+		if (atual != null && !atual.encerrando && atual.movimento != null && mc.player != null) {
+			atual.movimento.aplicar(mc, System.nanoTime());
+		}
+	}
+
+	/** A cada quadro (o começo do desenho do mundo): o giro do olhar anda liso, não aos saltos de tique. */
+	public static void aCadaQuadro(Minecraft mc) {
+		if (atual != null && !atual.encerrando && atual.movimento != null && atual.movimento.olhar && mc.player != null) {
+			atual.movimento.girar(mc.player, System.nanoTime());
+		}
+	}
+
+	/** Um passo de movimento do roteiro está rodando (o jogador de teste só escreve enquanto isso). */
+	static boolean movendo() {
+		return atual != null && !atual.encerrando && atual.movimento != null;
+	}
+
 	private void tick(Minecraft mc) {
 		if (this.encerrando || mc.getOverlay() != null) {
 			return;
 		}
-		if (System.currentTimeMillis() - this.inicio > TEMPO_MAXIMO_MS) {
-			this.registrar("TEMPO ESGOTADO");
+		if (System.currentTimeMillis() - this.inicio > this.limiteMs) {
+			this.registrar("TEMPO ESGOTADO (o limite de " + this.limiteMs / 60_000 + " min)");
 			this.sair(mc);
 			return;
 		}
 		if (mc.screen instanceof PauseScreen) {
 			mc.setScreen(null);
 		}
+		if (this.medidor != null && this.medidor.coletar(mc)) {
+			MedidorDeQuadros m = this.medidor;
+			this.medidor = null;
+			this.registrar(m.terminar(mc, this.dir, false));
+			if (!m.fundo()) {
+				this.avancar(m.passo());
+			}
+		}
+		if (this.movimento != null) {
+			this.seguirMovimento(mc);
+			if (this.movimento != null) {
+				return;
+			}
+		}
+		if (this.medidor != null && !this.medidor.fundo()) {
+			return;
+		}
 		if (this.espera > 0) {
 			this.espera--;
 			return;
 		}
 		if (this.indice >= this.passos.size()) {
+			if (this.medidor != null) {
+				this.esperarMedida();
+				return;
+			}
 			this.registrar("fim do roteiro");
 			this.sair(mc);
 			return;
@@ -185,8 +254,30 @@ public final class ExecutorRoteiro {
 				this.chavePedida = passo.texto(0);
 				this.avancar(passo);
 			}
-			case "sair" -> this.sair(mc);
-			case "entregar" -> this.entregar();
+			case "medir_fps" -> this.medirFps(mc, passo);
+			case "brilho" -> this.brilho(mc, passo);
+			case "sobrevivencia" -> this.sobrevivencia(mc, passo);
+			case "limite" -> {
+				// o limite vale desde o começo do roteiro (lido no construtor); aqui só fica no log onde ele estava
+				this.registrar("limite do roteiro: " + passo.inteiro(0) + " min (contados desde o começo do roteiro)");
+				this.avancar(passo);
+			}
+			case "andar", "correr" -> this.andar(mc, passo);
+			case "olhar" -> this.olhar(mc, passo);
+			case "sair" -> {
+				if (this.medidor != null) {
+					this.esperarMedida();
+					return;
+				}
+				this.sair(mc);
+			}
+			case "entregar" -> {
+				if (this.medidor != null) {
+					this.esperarMedida();
+					return;
+				}
+				this.entregar(mc);
+			}
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}
 	}
@@ -241,6 +332,7 @@ public final class ExecutorRoteiro {
 
 	private void foto(Minecraft mc, Passo passo) {
 		if (!this.fotoPreparada) {
+			this.interfaceAntesDaFoto = mc.options.hideGui;
 			mc.options.hideGui = true;
 			this.fotoPreparada = true;
 			this.espera = 5;
@@ -251,7 +343,7 @@ public final class ExecutorRoteiro {
 				mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), mc.player.getYRot(), mc.player.getXRot()));
 		Screenshot.grab(mc.gameDirectory, passo.texto(0) + ".png", mc.getMainRenderTarget(),
 				mensagem -> this.registrar("foto: " + mensagem.getString()));
-		mc.options.hideGui = false;
+		mc.options.hideGui = this.interfaceAntesDaFoto;
 		this.fotoPreparada = false;
 		this.avancar(passo);
 	}
@@ -284,9 +376,138 @@ public final class ExecutorRoteiro {
 		}
 	}
 
+	/** O medir_fps (a E1): começa a medida; sem "fundo" o roteiro espera ela acabar (o tick avança), com "fundo" segue já. */
+	private void medirFps(Minecraft mc, Passo passo) {
+		if (this.medidor != null) {
+			return; // a medida do fundo ainda roda: esta espera ela acabar
+		}
+		this.medidor = MedidorDeQuadros.comecar(mc, passo);
+		this.registrar("medindo os quadros: " + passo.texto(1) + " por " + passo.inteiro(0) + " s"
+				+ (this.medidor.fundo() ? " (no fundo: o roteiro segue)" : ""));
+		if (this.medidor.fundo()) {
+			this.avancar(passo);
+		}
+	}
+
+	/** O brilho (a E1): o gamma do jogo, de 0 a 1; o primeiro guarda o de antes para o sair devolver. */
+	private void brilho(Minecraft mc, Passo passo) {
+		double antes = mc.options.gamma().get();
+		if (this.brilhoAntes == null) {
+			this.brilhoAntes = antes;
+		}
+		mc.options.gamma().set(passo.decimal(0));
+		this.registrar(String.format(Locale.ROOT, "brilho de %.2f para %.2f", antes, mc.options.gamma().get()));
+		this.avancar(passo);
+	}
+
+	/** O sobrevivencia (a E1): o /gamemode survival e a espera do modo no cliente; sem ele em 200 tiques, ERRO e o roteiro para. */
+	private void sobrevivencia(Minecraft mc, Passo passo) {
+		if (!this.modoPedido) {
+			this.modoPedido = true;
+			mc.player.connection.sendCommand("gamemode survival");
+			return;
+		}
+		if (mc.gameMode != null && mc.gameMode.getPlayerMode() == GameType.SURVIVAL) {
+			this.modoPedido = false;
+			LocalPlayer j = mc.player;
+			this.registrar(String.format(Locale.ROOT, "modo sobrevivência: vida %.0f, comida %d, %s", j.getHealth(),
+					j.getFoodData().getFoodLevel(), j.onGround() ? "no chão" : "no ar (cai)"));
+			this.avancar(passo);
+		} else if (++this.aguardando > ESPERA_DO_MODO) {
+			this.modoPedido = false;
+			this.registrar("ERRO: o jogador não passou ao modo sobrevivência em " + ESPERA_DO_MODO + " tiques");
+			this.sair(mc);
+		}
+	}
+
+	/** O andar e o correr (a E1): a tecla segurada numa direção, ou para um ponto (vira, pula o degrau de 1 bloco e para ao chegar). */
+	private void andar(Minecraft mc, Passo passo) {
+		LocalPlayer j = mc.player;
+		Movimento m = new Movimento(passo, j);
+		m.correr = passo.acao().equals("correr");
+		m.tiques = Math.max(1, (int) Math.round(passo.decimal(0) * 20));
+		if (passo.args().size() == 2) {
+			m.tecla = Rumo.tecla(passo.texto(1));
+		} else {
+			m.alvoX = passo.coordenada(1).resolver(j.getX());
+			m.alvoZ = passo.coordenada(2).resolver(j.getZ());
+		}
+		this.movimento = m;
+	}
+
+	/** O olhar (a E1): gira do ângulo de agora até o pedido em SEGUNDOS (0 é na hora). */
+	private void olhar(Minecraft mc, Passo passo) {
+		LocalPlayer j = mc.player;
+		Movimento m = new Movimento(passo, j);
+		m.olhar = true;
+		if (passo.args().size() == 3) {
+			m.yaw1 = Rumo.embrulhar((float) passo.coordenada(1).resolver(j.getYRot()));
+			m.pitch1 = Rumo.pitchValido((float) passo.coordenada(2).resolver(j.getXRot()));
+		} else {
+			Vec3 olho = j.getEyePosition();
+			double x = passo.coordenada(1).resolver(j.getX());
+			double y = passo.coordenada(2).resolver(j.getY());
+			double z = passo.coordenada(3).resolver(j.getZ());
+			m.yaw1 = Rumo.yawPara(x - olho.x, z - olho.z);
+			m.pitch1 = Rumo.pitchValido(Rumo.pitchPara(x - olho.x, y - olho.y, z - olho.z));
+		}
+		m.duracaoNs = Math.round(passo.decimal(0) * 1e9);
+		if (m.duracaoNs <= 0) {
+			m.girar(j, m.inicioNs);
+			this.registrar(String.format(Locale.ROOT, "olhar: yaw %.1f, pitch %.1f", j.getYRot(), j.getXRot()));
+			this.avancar(passo);
+			return;
+		}
+		this.movimento = m;
+	}
+
+	/** O fim de cada tique com um movimento: conta o tempo, e no fim escreve onde o jogador chegou e avança. */
+	private void seguirMovimento(Minecraft mc) {
+		Movimento m = this.movimento;
+		LocalPlayer j = mc.player;
+		if (j == null) {
+			this.movimento = null;
+			this.registrar("ERRO: o jogador sumiu no meio do " + m.passo.acao());
+			this.sair(mc);
+			return;
+		}
+		m.feitos++;
+		boolean acabou = m.olhar ? System.nanoTime() >= m.inicioNs + m.duracaoNs : m.chegou || m.feitos >= m.tiques;
+		if (!acabou) {
+			return;
+		}
+		this.movimento = null;
+		if (m.olhar) {
+			m.girar(j, m.inicioNs + m.duracaoNs);
+			this.registrar(String.format(Locale.ROOT, "olhar: yaw %.1f, pitch %.1f em %.2f s", j.getYRot(), j.getXRot(), m.duracaoNs / 1e9));
+		} else {
+			EntradaDoRoteiro.soltar(mc);
+			double dx = j.getX() - m.x0;
+			double dz = j.getZ() - m.z0;
+			double distancia = Math.sqrt(dx * dx + dz * dz);
+			double segundos = m.feitos / 20.0;
+			String destino = m.tecla != null ? m.passo.texto(1)
+					: String.format(Locale.ROOT, "para (%.1f, %.1f): %s", m.alvoX, m.alvoZ, m.chegou ? "chegou"
+							: String.format(Locale.ROOT, "parou a %.1f blocos", Math.hypot(m.alvoX - j.getX(), m.alvoZ - j.getZ())));
+			this.registrar(String.format(Locale.ROOT, "%s %s: de (%.1f, %.1f, %.1f) a (%.1f, %.1f, %.1f), %.1f blocos em %.2f s (%.2f blocos/s)",
+					m.passo.acao(), destino, m.x0, m.y0, m.z0, j.getX(), j.getY(), j.getZ(), distancia, segundos, distancia / segundos));
+		}
+		this.avancar(m.passo);
+	}
+
+	/** O sair e o entregar esperam a medida do fundo acabar (avisam uma vez). */
+	private void esperarMedida() {
+		if (!this.avisouEspera) {
+			this.avisouEspera = true;
+			this.registrar("esperando o medir_fps " + this.medidor.nome() + " (no fundo) acabar");
+		}
+	}
+
 	/** Termina o roteiro sem fechar o jogo: o teclado e o mouse voltam ao dono (o jogo aberto à mão). */
-	private void entregar() {
+	private void entregar(Minecraft mc) {
 		this.encerrando = true;
+		this.movimento = null;
+		EntradaDoRoteiro.soltar(mc);
 		this.registrar("roteiro entregue ao dono: o jogo segue aberto");
 		try {
 			Files.move(this.emExecucao, this.dir.resolve("roteiro.feito.txt"), StandardCopyOption.REPLACE_EXISTING);
@@ -297,6 +518,17 @@ public final class ExecutorRoteiro {
 
 	private void sair(Minecraft mc) {
 		this.encerrando = true;
+		if (this.medidor != null) {
+			this.registrar(this.medidor.terminar(mc, this.dir, true));
+			this.medidor = null;
+		}
+		this.movimento = null;
+		EntradaDoRoteiro.soltar(mc);
+		JogadorDeTeste.fechar(mc);
+		if (this.brilhoAntes != null) {
+			mc.options.gamma().set(this.brilhoAntes);
+			this.registrar(String.format(Locale.ROOT, "o brilho de volta a %.2f", this.brilhoAntes));
+		}
 		if (this.teclasIgnoradas > 0) {
 			this.registrar("teclado ou mouse ignorado em " + this.teclasIgnoradas + " tick(s)");
 		}
@@ -317,6 +549,7 @@ public final class ExecutorRoteiro {
 		this.registrar("ok linha " + passo.linha() + ": " + passo.acao() + " " + String.join(" ", passo.args()));
 		this.indice++;
 		this.aguardando = 0;
+		this.avisouEspera = false;
 	}
 
 	private void registrar(String mensagem) {
@@ -327,6 +560,70 @@ public final class ExecutorRoteiro {
 					StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 		} catch (IOException e) {
 			DevilsDenDev.LOGGER.warn("[roteiro] não deu para escrever o log", e);
+		}
+	}
+
+	/**
+	 * Um passo de movimento em andamento (a E1). O andar e o correr pedem a entrada a cada começo de tique (a {@link EntradaDoRoteiro});
+	 * o olhar gira a cada quadro, pela fração do tempo passado, e no começo de cada tique também (sem quadro, o giro não para).
+	 */
+	private static final class Movimento {
+		final Passo passo;
+		final double x0;
+		final double y0;
+		final double z0;
+		final float yaw0;
+		final float pitch0;
+		final long inicioNs = System.nanoTime();
+		int tiques;
+		int feitos;
+		boolean correr;
+		/** A direção da tecla ({frente, lado}); null no movimento para um ponto. */
+		float[] tecla;
+		double alvoX;
+		double alvoZ;
+		boolean chegou;
+		boolean olhar;
+		float yaw1;
+		float pitch1;
+		long duracaoNs;
+
+		Movimento(Passo passo, LocalPlayer j) {
+			this.passo = passo;
+			this.x0 = j.getX();
+			this.y0 = j.getY();
+			this.z0 = j.getZ();
+			this.yaw0 = j.getYRot();
+			this.pitch0 = j.getXRot();
+		}
+
+		void aplicar(Minecraft mc, long agora) {
+			LocalPlayer j = mc.player;
+			if (this.olhar) {
+				this.girar(j, agora);
+				return;
+			}
+			if (this.tecla != null) {
+				EntradaDoRoteiro.pedir(mc, this.tecla[0], this.tecla[1], false, this.correr);
+				return;
+			}
+			double dx = this.alvoX - j.getX();
+			double dz = this.alvoZ - j.getZ();
+			if (this.chegou || dx * dx + dz * dz <= CHEGADA * CHEGADA) {
+				this.chegou = true;
+				EntradaDoRoteiro.pedir(mc, 0, 0, false, false);
+				return;
+			}
+			float yaw = Rumo.yawPara(dx, dz);
+			j.setYRot(yaw);
+			boolean pular = j.onGround() && (j.horizontalCollision || JogadorDeTeste.degrau(mc.level, j, Rumo.adiante(yaw)));
+			EntradaDoRoteiro.pedir(mc, 1, 0, pular, this.correr);
+		}
+
+		void girar(LocalPlayer j, long agora) {
+			float f = this.duracaoNs <= 0 ? 1 : Math.min(1.0F, Math.max(0.0F, (agora - this.inicioNs) / (float) this.duracaoNs));
+			j.setYRot(Rumo.girarYaw(this.yaw0, this.yaw1, f));
+			j.setXRot(Rumo.girarPitch(this.pitch0, this.pitch1, f));
 		}
 	}
 }
