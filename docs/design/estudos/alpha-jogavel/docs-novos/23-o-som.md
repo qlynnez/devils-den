@@ -1,7 +1,7 @@
 ---
-title: O som da Alpha — o material de cada bloco (a frente S0; o eco e o vento, a S1 e a S2, depois)
+title: O som da Alpha — o material de cada bloco (a S0) e o vento que não se repete (a S2); o eco (a S1) depois
 atualizado: 20/11/2026
-cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes
+cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min
 ---
 
 # O som da Alpha (a frente S0, 20/11/2026)
@@ -242,12 +242,8 @@ SoundType e o fator do jogo (o passo 0,15 do volume; o quebrar (v + 1) / 2), a m
 - **A mesma tag em mais de um material:** o bloco que muda de material com o estado está em mais de uma tag `som/*`; o Sound Physics da
   S1 escolhe uma (a refletividade de um dos materiais dele).
 
-title: O som da Alpha — o vento que não se repete (nesta versão, o gerador da S2, o pacote 1)
-atualizado: 20/11/2026
-cobre: o som da Alpha jogável (o pedido 3 do dono, 19/11/2026); nesta versão, a seção 1, da frente S2, o pacote 1 (20/11/2026): o GERADOR do vento que não se repete (lab/gera_sons.py com lab/vento/sintese.py), as 4 camadas em mods/atmosfera/src/main/resources/assets/devilsden_atmosfera/sounds/vento/ (a cama, as gêmeas de dentro, o assobio, as rajadas), o manifesto.json, os 88 eventos novos do sounds.json, a prova dos 10 min pela autocorrelação (lab/vento/prova.py), os testes (lab/vento/test_vento.py) e a costura com o motor do cliente (o pacote 2 da S2); as outras frentes (a S0, o som de cada material; a S1, o eco; o pacote 2 da S2, o motor) escrevem as seções delas
----
 
-# O som da Alpha
+## O vento que não se repete (a S2, o pacote 1)
 
 O pedido do dono, de 19/11/2026 ([[../design/03-alpha-jogavel]], `:84-89`): o eco e a reverberação nos lugares fechados, "o barulho do
 vento não ser repetitivo" e o som de cada material. Cada frente escreve a sua seção nesta página: a S0 (o som de cada material), a S1 (o
