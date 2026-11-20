@@ -153,7 +153,7 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
 
 **20/11/2026, a L1, o pacote 1** (o ramo `alpha-l1p1`, com o merge do pacote 2):
 
-- **O `LootNosMoveisTest`** (a amostra sem o jogo: 1.214 prédios de 24 tipos com a troca dos baús, 120 bases, 144 obras da indústria, o
+- **O `LootNosMoveisTest`** (a amostra sem o jogo: 1.114 prédios de 24 tipos com a troca dos baús, 120 bases, 144 obras da indústria, o
   metrô de mentira): os 25 papel × nível com móvel com a tabela (os menores: o `cofre_fechado` 1, o `remedio_t3` 6, o `arma_t0` 6, o
   `comida_t2` 16); 12.474 guardados fechados e 6.120 vazios pelo desenho, nenhum vazio com tabela; a chance medida contra a conta: os
   prédios 27,2% (29,5%), a base 27,0% (27,5%), a indústria 28,7% (29,6%); a troca, 1.424 de 1.681 baús com a tabela (84,7%); o cofre
