@@ -82,7 +82,14 @@ O `runClient` do dev carrega os módulos pelos source sets, não pelos jars: a p
 (o mesmo tamanho do 8784061). A rodada A leva só o pacote e para no aviso do EULA (nada se aceita); a B soma o jar do dev e roda os
 GameTests no modo de teste do Fabric (o mesmo do trem). Numa vaga leve; espera o build inteiro e a medida da máquina sozinha.
 
-O resultado: **na fila** desde 20/11/2026 15:33 (as medidas da máquina sozinha se sucederam: a V5-p2, a S1 e a G0). O comando `python lab/monta_modpack.py servidor --gametest --espera` roda sozinho na 1ª janela e escreve o log em `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`: a rodada A passa com os mods carregados e o aviso do EULA; a B, com o código 0 e o `junit.xml` dos GameTests. O jar de teste e o de envio são o mesmo arquivo.
+**O resultado (20/11/2026, 17:23, pela fila da máquina sozinha, com o `maquina_sozinha.sh`): PASSOU.** O jar provado é o de teste, que é o mesmo arquivo do de envio (o sha256 `b98fbe95…`).
+
+| rodada | o que leva | o resultado |
+|---|---|---|
+| A, só o pacote | o jar único e o Fabric API 0.92.12 | 25 s: o `devilsden 0.1.0+1.20.1` com os 7 módulos de servidor dentro, cada um disse "carregado" (a decoração com os 282 móveis registrados); nenhum erro de mixin nem exceção; parou no aviso do EULA (o `eula.txt` ficou com o false que o servidor cria). O gráficos, só do cliente, fica de fora, como deve |
+| B, o pacote e os GameTests | mais o jar do dev e o módulo do GameTest do Fabric API (o jar publicado do Fabric API não o traz: o script o soma do cache do Gradle, só como o arnês do teste) | 48 s: os 71 GameTests do dev, 0 falhas e 0 erros (o `junit.xml`), o mesmo número do trem |
+
+Os logs: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log` e as pastas de cada rodada em `C:\Users\pedro\.devilsden-build\fumaca-servidor`. As mensagens que todo servidor novo dá na 1ª abertura (sem o `server.properties`, sem o `eula.txt`) não contam como erro. A 1ª tentativa (16:56) carregou igual, mas o critério de então contava essas mensagens como erro e a rodada B ainda não tinha o arnês do GameTest.
 
 ## Versão nova
 
