@@ -1,11 +1,13 @@
 # A V3 da Alpha jogável (20/11/2026): as AÇÕES da criatura no jogo rodando (a lista-v3.md, as provas P-05 a P-07). Um mundo novo (o
 # rodada_em.sh apaga o teste_* antes), a semente 20261003, à meia-noite, SEM a visão noturna, no brilho padrão.
-# (1) A VITRINE DAS AÇÕES: 3 criaturas SEM IA (o /dd criatura vitrine) num tablado aceso por cima (o bloco de luz invisível, nível 15); o
-#     nome dd_acao:<ação> faz cada uma tocar a ação em laço (o AnimadorDaCriatura): uma gravação curta por ação, e a folha de 12 quadros
-#     de cada uma (o lab/captura.py) para os olhos. O rastejar e o debater andam no lugar (a esteira, a 3 e a 5,5 blocos/s).
-# (2) A CAÇA NA LUZ: uma criatura caçando (o /dd criatura invocar ... CACA) vem pelo tablado aceso: o rastejar de verdade, o aviso e o bote.
+# (1) A VITRINE DAS AÇÕES: 3 criaturas SEM IA (o /dd criatura vitrine) num chão plano aceso por cima (o bloco de luz invisível, nível 15),
+#     vistas de 3/4 a ~7 blocos (o espectador); o nome dd_acao:<ação> faz cada uma tocar a ação em laço (o AnimadorDaCriatura): uma gravação
+#     curta por ação, e a folha de 12 quadros de cada uma (o lab/captura.py) para os olhos. O rastejar e o debater andam no lugar (a esteira).
+# (2) A CAÇA NA LUZ: o jogador na ponta norte do chão aceso, olhando para o sul; a criatura caçando (o /dd criatura invocar ... CACA) vem pelo
+#     chão: o rastejar de verdade, o aviso e o bote.
 # (3) A CAÇA NO ESCURO: o mesmo longe da luz, o terror como o jogador vê (o brilho padrão, sem a visão noturna).
 # O diretor não põe criatura (o doMobSpawning desligado); o jogador fica em sobrevivência com a resistência V (o bote não o mata).
+# 1ª versão (13:06): a câmera longe e o jogador abaixo do tablado (o ermo é irregular); esta tem o chão plano de 31 × 31.
 limite 25
 mundo teste_alpha_v3 20261003
 comando gamerule doDaylightCycle false
@@ -21,12 +23,16 @@ brilho 0.5
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
+# o chão plano: 31 de largura (x de -15 a +15) e 31 de fundo (z de -5 a +25), o ar até 8 de alto, a luz no alto (y + 8)
+comando fill ~-15 ~-1 ~-5 ~15 ~-1 ~25 minecraft:smooth_stone
+comando fill ~-15 ~ ~-5 ~15 ~7 ~25 minecraft:air
+comando fill ~-15 ~8 ~-5 ~15 ~8 ~25 minecraft:light[level=15]
 comando time set midnight
-# 1. a vitrine: 3 criaturas (as sementes 20261140 a 20261142) a 6 ao sul, a luz por cima do tablado, a câmera recuada e alta
+esperar 20
+# 1. a vitrine: 3 criaturas (as sementes 20261140 a 20261142) a 6 ao sul (x, x + 4, x + 8), olhando para o norte; a câmera de 3/4, alta
 comando dd criatura vitrine 3 20261140
-comando fill ~-3 ~5 ~3 ~11 ~5 ~9 minecraft:light[level=15]
 comando gamemode spectator
-comando tp @s ~4.5 ~3 ~-5 0 24
+comando tp @s ~9.5 ~3 ~1.5 45 22
 esperar 60
 foto v3_vitrine_parada
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:espera"'}
@@ -37,6 +43,7 @@ esperar 10
 gravar 5 v3_espera_baixa 10
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
 esperar 20
+foto v3_rastejar_3_foto
 gravar 4 v3_rastejar_3 20
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:5.5"'}
 esperar 20
@@ -85,13 +92,13 @@ esperar 2
 gravar 5 v3_de_pe 10
 comando kill @e[type=devilsden_criaturas:criatura]
 esperar 20
-# 2. a caça na luz: o jogador no meio do tablado, olhando para o sul; a criatura caçando a 16 blocos vem pelo tablado aceso
-comando tp @s ~-0.5 ~-3 ~6 0 10
+# 2. a caça na luz: o jogador na ponta norte do chão (z - 4 do começo), olhando para o sul; a criatura caçando a 22 blocos vem pelo chão aceso
+comando tp @s ~-9.5 ~-3 ~-5.5 0 12
 sobrevivencia
 comando effect give @s minecraft:resistance 1000000 4 true
 comando effect give @s minecraft:saturation 1000000 0 true
 esperar 20
-comando dd criatura invocar 20261150 CACA 16
+comando dd criatura invocar 20261150 CACA 22
 gravar 14 v3_caca_na_luz 20
 comando dd criatura contar 64
 comando kill @e[type=devilsden_criaturas:criatura]
