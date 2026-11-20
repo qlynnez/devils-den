@@ -29,6 +29,39 @@ envelhece).
   - as outras 36 (a 5.3) vão na mensagem 2;
   - cada uma tem o padrão, e nenhuma trava o começo.
 
+## Os contratos da R-A1, como ficaram (no main pelo merge `5e8a9a11`, 19/11/2026)
+
+A R-A1 fechou em ~31 min e ~4,6 M eq. Quatro contratos ficaram diferentes do pedido, e o integrador os aceitou:
+- **O `Desenho` tem um fator por tipo** (`VEICULO`, `AVIAO`, `FIOS`, `CANCELA`, todos em 1,0):
+  - os desenhistas chamam `Desenho.distancia(Tipo, blocos)`;
+  - a G3 escreve pelo `Desenho.definir(Tipo, f)`;
+  - o porquê: a tabela dos degraus não escala igual (no Ultra, os veículos ×1,25, os aviões ×1, os fios ×2).
+- **O `Medo` leva os tiques de segurar:**
+  - o servidor chama `Medo.enviar(jogador, nivel[, segurarTiques])`, pelo canal `devilsden_nucleo:medo`;
+  - o cliente lê `MedoNoCliente.nivel()`, e o nível cai à metade a cada 5 s;
+  - é uma proposta de partida: a V5 e a S2 calibram.
+- **O `SonsDosMateriais.tipo(Material)` é a mais:** a R-A2 o chama no registro e no `getSoundType` para manter o som de hoje; a S0 o
+  enche. O `som/Material` tem 16 materiais (os 15 da [pesq-som §7.5] e o `METAL_AGUDO` no fim).
+- **A `GameTestsAlpha` é uma 7ª classe**, com 2 testes de fumaça: sem nenhum teste, o servidor de teste não sobe ("No test batches
+  were given!"). O GameTest roda com `gradlew.bat :dev:runGametest`, e o relatório sai em `<DEVILSDEN_BUILD>/run-gametest/junit.xml`.
+
+Os outros nomes:
+- **As raízes do `/dd`:** o `RaizesDaAlpha` registra `criatura`, `loot`, `som` e `graficos`, com as classes vazias de cada frente
+  (`ComandosCriatura` da V0, `ComandosCriaturaDiretor` da V5, `ComandosLootMoveis`, `ComandosLootVeiculos` e `ComandosLootRuinas` da
+  L1 a L3, `ComandosSom`, `ComandosGraficos`).
+- **Os sais:** a faixa `0xA1FA_XXNNL` por frente, no javadoc do `SaisTest`:
+
+  | frentes | XX |
+  |---|---|
+  | V0 a V6 | 00 a 06 |
+  | L0 a L3 | 10 a 13 |
+  | S0 a S2 | 20 a 22 |
+  | G0 a G3 | 30 a 33 |
+  | E1 | 40 |
+  | AA | 50 |
+  | o integrador | F0 |
+- **O mod dos gráficos** é só de cliente (`"environment": "client"`) e fica fora do `depends` do dev, porque o servidor não o carrega.
+
 ## Os arquivos
 
 | arquivo | o que é |
