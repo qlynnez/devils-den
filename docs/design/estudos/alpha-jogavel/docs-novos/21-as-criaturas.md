@@ -821,6 +821,42 @@ bash maquina_sozinha.sh V2-p2 bash rodada_em.sh <worktree> <pasta> alpha-v2-cust
 | a prancha de silhuetas (100, fora do jogo: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v2p2_silhuetas.png`) | a semelhança de longe (o nível 2, de lado, 64 × 40): a IoU mediana 0,40, o p95 0,58, a maior 0,74; **0 de 4.950 pares acima de 0,8**; a altura de 0,86 a 4,54 m (a mais alta, uma gigante de 9 braços com as pernas de joelho alto), a largura de frente de 1,02 a 4,95 m. Os 12 pares mais parecidos lado a lado: `prancha_v2p2_pares.png`; as 63 peças: `prancha_v2p2_pecas.png` |
 | o braço ERGUIDO (a prancha, a 1ª versão) | subia em zigue-zague e virava um poste de até ~4 m: trocado pela garra curvada por cima (30 a 65° e a curva) |
 
+### 3.16 As pranchas nas condições reais e o veredito da variedade (a rodada `alpha-v2`, 20/11/2026 12:12, o mundo `teste_alpha_v2`)
+
+A rodada: "criando o mundo" 1; a biblioteca com 64 peças lidas, nenhuma recusada; as árvores no jogo batem com o teste (a 1ª: 200 caixas e
+4.720 vértices no nível 0); a pose de partida calculada no 1º quadro de cada árvore; nenhuma exceção além das do Realms (a conta de teste).
+As fotos (854 × 480, de noite, SEM a visão noturna, o brilho 0,5 pelo passo `brilho` do roteiro, no chão de areia queimada) e as pranchas,
+fora do Git: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v2p2_reais_a.jpg` (os pares 1 a 6) e `_b.jpg` (7 a 12), cada par
+a 8 blocos, a 24 e o de 24 ampliado 2×. Os pares: 6 dos de silhueta mais parecida na prancha do lab (o pior caso) e 6 ao acaso.
+
+| a condição | o que se vê |
+|---|---|
+| pela lua (os pares 1 a 3) | a 8 blocos, duas sombras pretas contra o chão claro, com os membros fora do contorno; a 24, duas manchas pequenas: a diferença que fica é o tamanho e o contorno grosso (as pernas abertas contra o caroço) |
+| pela tocha a 4 blocos (4 a 6) | o chão aceso e a criatura preta contra ele: a melhor leitura da forma (as pernas, a garra erguida, o corpo baixo) |
+| queimando (7 a 9) | o fogo cobre a forma, e o golpe do fogo pinta a criatura de vermelho: lê-se "duas coisas pegando fogo", não a forma; ela some em ~5 s (a V4: foge, se enterra) |
+| contra o céu (10 a 12) | a criatura some no céu: o preto dela é o preto da noite; só com o contraste puxado aparece o contorno a 8 blocos (`v2p2_ceu_contraste.jpg`). ⚑ O tablado do teste era de areia, que CAI (o bloco com gravidade): as criaturas ficaram num monte de 1 a 3 blocos, e o monte tapou as fotos fileira a fileira da vitrine de 48 (a rodada 2 troca para a rocha) |
+
+**O veredito (os olhos, nas condições reais):** nenhum dos 12 pares lê igual a 8 blocos: o tamanho, a postura (a aranha de pernas altas, o
+caroço agachado, a de garra erguida), os membros fora do contorno e a cabeça fora do eixo separam cada um. A 24 blocos, só o contorno grosso
+e o tamanho ficam, e dois pares do pior caso (o 1, dois caroços; o 3, duas aranhas) leem como "o mesmo tipo" sem ser a mesma criatura. O
+achado: a PERNA era 72% dos braços (o apoio é do genoma) e o joelho alto dava a muitas a cara de ARANHA; por isso entraram os ESTILOS DA PERNA
+por criatura (a alta, a baixa esparramada, a dobrada agachada, a torta: `MontagemDoFenotipo.estiloDaCriatura`), que quebram esse contorno.
+**A V2 se aprova pela prancha das condições reais**, com a ressalva: de noite, longe e contra o céu, a forma quase some (o escuro apaga a
+variedade, como o risco do pedido previa); a luz da lua no contorno é do shader (a G1/G2).
+
+### 3.17 O que ainda não está aqui
+
+- **A rodada 2** (os estilos da perna no jogo, o tablado de rocha e a vitrine de 48 fileira a fileira a 14 blocos): o roteiro `alpha-v2.txt` está
+  pronto; a prancha do lab já mede os estilos.
+- **O FPS da vitrine de 48 com a máquina sozinha** (o roteiro `alpha-v2-custo.txt` e o `devilsden_medir_criaturas` na run).
+- **A pose de partida é PROPOSTA até a V3:** o rastejar procedural da V3 desliga com `AplicaFenotipo.posaAPartida(false)`; a pose de pé (a marca
+  `DE_PE`) não foi fotografada.
+- **O que se mexe por quadro** (o broto que pulsa, a crosta que racha): o `AplicaFenotipo` só põe a pose; o resto fica para a V3.
+- **A erguida, a emendada e a pilha** (a Q30, depois) e a textura própria dos vestígios (pretos como a pele, a Q31) não entram.
+- **A UV das peças escaladas** é conferida no lab no tamanho do desenho × 1,3 (a pegada da caixa); a palma e o nó crescem com a grossura (até
+  ~2,5 ×) e ficam no quadro pela folga, sem prova no jogo.
+- **A largura do desenho** passa da `Genoma.pegada()` em até 60% (3.15): o lugar de nascer da V5 confere pela caixa, não pelo desenho.
+
 ## 4. O abrigo (a V4, pacote 2)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 2); a lista: `docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md`. O dono:
