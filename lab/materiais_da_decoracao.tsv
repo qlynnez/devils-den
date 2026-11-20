@@ -1,0 +1,1482 @@
+# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0, o pacote 1; gerado pelo lab/materiais_da_decoracao.py: não editar à mão)
+mod	bloco	java	variante	material	origem	som_hoje	nome	conta	duvida	porque
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	0	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.51 · madeira 0.37	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	1	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.57 · madeira 0.34	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	2	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.50 · madeira 0.31	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	3	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.47 · madeira 0.27	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	4	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.54 · madeira 0.34	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	5	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.57 · madeira 0.40	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	6	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.48 · madeira 0.32	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	7	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.58 · madeira 0.31	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	8	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.58 · madeira 0.29	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	9	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.43 · tecido 0.30	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	10	MADEIRA	duvida	WOOD	Mesa de escritório	metal 0.56 · madeira 0.29	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
+decoracao	mesa_de_baia	MESA_DE_BAIA	0	MADEIRA	duvida	WOOD	Mesa de baia	tecido 0.48 · madeira 0.28	mesas	o tampo e a estrutura; o pano da divisória é fino
+decoracao	cadeira_giratoria	CADEIRA_GIRATORIA	0	TECIDO	conta	METAL	Cadeira giratória	tecido 0.85 · plastico 0.08		
+decoracao	cadeira_giratoria	CADEIRA_GIRATORIA	1	TECIDO	conta	METAL	Cadeira giratória	tecido 0.85 · plastico 0.08		
+decoracao	cadeira_giratoria	CADEIRA_GIRATORIA	2	TECIDO	conta	METAL	Cadeira giratória	tecido 0.85 · plastico 0.08		
+decoracao	arquivo_de_aco	ARQUIVO_DE_ACO	0	CHAPA	conta	METAL	Arquivo de aço	metal 1.00 · indefinido 0.00		
+decoracao	bebedouro_de_galao	BEBEDOURO_DE_GALAO	0	PLASTICO	conta	METAL	Bebedouro de galão (vazio)	plastico 1.00 · indefinido 0.00		
+decoracao	copiadora	COPIADORA	0	PLASTICO	conta	METAL	Copiadora	plastico 0.66 · vidro 0.34		
+decoracao	vaso_de_planta_seca	VASO_DE_PLANTA_SECA	0	ENTULHO	agente	METAL	Vaso com planta seca	entulho 0.47 · organico 0.31		o vaso de concreto; a planta seca é miúda
+decoracao	quadro_branco	QUADRO_BRANCO	0	CHAPA	conta	METAL	Quadro branco	metal 0.70 · plastico 0.30		
+decoracao	papelada	PAPELADA	0	PAPEL	conta	WOOD	Papelada no chão	papel 0.70 · indefinido 0.00		
+decoracao	balcao	BALCAO	0	MADEIRA	agente	WOOD	Balcão	madeira 0.64 · plastico 0.36		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	1	MADEIRA	agente	WOOD	Balcão	madeira 0.49 · metal 0.20		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	2	MADEIRA	agente	WOOD	Balcão	madeira 0.58 · plastico 0.38		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	3	MADEIRA	agente	WOOD	Balcão	madeira 0.65 · plastico 0.32		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	4	MADEIRA	agente	WOOD	Balcão	madeira 0.61 · plastico 0.33		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	5	MADEIRA	agente	WOOD	Balcão	madeira 0.61 · plastico 0.32		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	6	MADEIRA	agente	WOOD	Balcão	madeira 0.57 · plastico 0.28		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao	BALCAO	7	MADEIRA	agente	WOOD	Balcão	madeira 0.58 · plastico 0.28		o balcão de madeira; o que está em cima muda com a variante
+decoracao	balcao_com_caixa	BALCAO_COM_CAIXA	0	MADEIRA	conta	WOOD	Balcão com caixa registradora	madeira 0.58 · plastico 0.41		
+decoracao	balcao_com_caixa	BALCAO_COM_CAIXA	1	MADEIRA	conta	WOOD	Balcão com caixa registradora	madeira 0.58 · plastico 0.39		
+decoracao	balcao_com_caixa	BALCAO_COM_CAIXA	2	MADEIRA	conta	WOOD	Balcão com caixa registradora	madeira 0.57 · plastico 0.41		
+decoracao	balcao_com_caixa	BALCAO_COM_CAIXA	3	MADEIRA	conta	WOOD	Balcão com caixa registradora	madeira 0.63 · plastico 0.33		
+decoracao	prateleira_de_parede	PRATELEIRA_DE_PAREDE	0	CHAPA	conta	METAL	Prateleira de parede	metal 0.85 · papel 0.15		
+decoracao	prateleira_de_parede	PRATELEIRA_DE_PAREDE	1	CHAPA	conta	METAL	Prateleira de parede	metal 0.85 · papel 0.15		
+decoracao	prateleira_de_parede	PRATELEIRA_DE_PAREDE	2	CHAPA	conta	METAL	Prateleira de parede	metal 0.85 · papel 0.15		
+decoracao	freezer_horizontal	FREEZER_HORIZONTAL	0	CHAPA	agente	METAL	Freezer horizontal	plastico 0.56 · metal 0.27		a carcaça de chapa esmaltada (o gerador a pintou com o plastico_branco)
+decoracao	geladeira_de_bebidas	GELADEIRA_DE_BEBIDAS	0	CHAPA	agente	METAL	Geladeira de bebidas	plastico 0.90 · vidro 0.08		a carcaça de chapa esmaltada (o gerador a pintou com o plastico_branco)
+decoracao	engradados	ENGRADADOS	0	PLASTICO	conta	METAL	Engradados	plastico 1.00 · indefinido 0.00		
+decoracao	banquinho	BANQUINHO	0	MADEIRA	conta	WOOD	Banquinho	madeira 0.60 · metal 0.40		
+decoracao	gondola	GONDOLA	0	CHAPA	agente	METAL	Gôndola	papel 0.61 · metal 0.39		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	gondola	GONDOLA	1	CHAPA	agente	METAL	Gôndola	metal 0.52 · papel 0.48		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	gondola	GONDOLA	2	CHAPA	agente	METAL	Gôndola	metal 0.56 · papel 0.44		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	gondola	GONDOLA	3	CHAPA	agente	METAL	Gôndola	metal 1.00 · indefinido 0.00		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	gondola	GONDOLA	4	CHAPA	agente	METAL	Gôndola	metal 0.94 · papel 0.06		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	gondola	GONDOLA	5	CHAPA	agente	METAL	Gôndola	metal 1.00 · indefinido 0.00		a gôndola é a estante de chapa; os pacotes em cima mudam com a variante
+decoracao	caixa_de_mercado	CAIXA_DE_MERCADO	0	PLASTICO	conta	METAL	Caixa de mercado	plastico 0.64 · metal 0.19		
+decoracao	caixa_de_mercado	CAIXA_DE_MERCADO	1	PLASTICO	conta	METAL	Caixa de mercado	plastico 0.64 · metal 0.22		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	0	GRADE	conta	METAL	Carrinho de compras	grade 0.90 · plastico 0.06		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	1	GRADE	conta	METAL	Carrinho de compras	grade 0.82 · plastico 0.11		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	2	GRADE	conta	METAL	Carrinho de compras	grade 0.84 · plastico 0.10		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	3	GRADE	conta	METAL	Carrinho de compras	grade 0.82 · plastico 0.11		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	4	GRADE	conta	METAL	Carrinho de compras	grade 0.86 · plastico 0.06		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	5	GRADE	conta	METAL	Carrinho de compras	grade 0.90 · plastico 0.06		
+decoracao	carrinho_de_compras	CARRINHO_DE_COMPRAS	6	GRADE	conta	METAL	Carrinho de compras	grade 0.90 · plastico 0.06		
+decoracao	cesta	CESTA	0	PLASTICO	conta	METAL	Cesta de compras	plastico 1.00 · indefinido 0.00		
+decoracao	banca_de_caixotes	BANCA_DE_CAIXOTES	0	MADEIRA_LEVE	agente	WOOD	Banca de caixotes	madeira 0.50 · madeira_leve 0.50		os caixotes de feira (as ripas leves)
+decoracao	prateleira_de_remedios	PRATELEIRA_DE_REMEDIOS	0	CHAPA	conta	METAL	Prateleira de remédios	metal 0.86 · papel 0.14		
+decoracao	prateleira_de_remedios	PRATELEIRA_DE_REMEDIOS	1	CHAPA	conta	METAL	Prateleira de remédios	metal 0.86 · papel 0.14		
+decoracao	prateleira_de_remedios	PRATELEIRA_DE_REMEDIOS	2	CHAPA	conta	METAL	Prateleira de remédios	metal 0.86 · papel 0.14		
+decoracao	prateleira_de_remedios	PRATELEIRA_DE_REMEDIOS	3	CHAPA	conta	METAL	Prateleira de remédios	metal 0.86 · papel 0.14		
+decoracao	balanca_de_farmacia	BALANCA_DE_FARMACIA	0	CHAPA	conta	METAL	Balança de farmácia	metal 0.70 · borracha 0.29		
+decoracao	cadeira_de_espera	CADEIRA_DE_ESPERA	0	PLASTICO	conta	METAL	Cadeira de espera	plastico 0.92 · metal 0.08		
+decoracao	cama_hospitalar	CAMA_HOSPITALAR	0	CHAPA	duvida	METAL	Cama hospitalar	metal 0.51 · tecido 0.45	camas	a armação de metal (o colchão é a dúvida)
+decoracao	cama_hospitalar	CAMA_HOSPITALAR	1	CHAPA	duvida	METAL	Cama hospitalar	metal 0.44 · tecido 0.42	camas	a armação de metal (o colchão é a dúvida)
+decoracao	cama_hospitalar	CAMA_HOSPITALAR	2	CHAPA	duvida	METAL	Cama hospitalar	metal 0.43 · tecido 0.41	camas	a armação de metal (o colchão é a dúvida)
+decoracao	cadeira_de_rodas	CADEIRA_DE_RODAS	0	METAL_MIUDO	agente	METAL	Cadeira de rodas	tecido 0.44 · borracha 0.43		a armação de tubo fino; o assento de lona e os pneus são finos
+decoracao	cadeira_de_rodas	CADEIRA_DE_RODAS	1	METAL_MIUDO	agente	METAL	Cadeira de rodas	borracha 0.48 · tecido 0.26		a armação de tubo fino; o assento de lona e os pneus são finos
+decoracao	cadeira_de_rodas	CADEIRA_DE_RODAS	2	METAL_MIUDO	agente	METAL	Cadeira de rodas	borracha 0.46 · tecido 0.28		a armação de tubo fino; o assento de lona e os pneus são finos
+decoracao	cadeira_de_rodas	CADEIRA_DE_RODAS	3	METAL_MIUDO	agente	METAL	Cadeira de rodas	borracha 0.48 · tecido 0.26		a armação de tubo fino; o assento de lona e os pneus são finos
+decoracao	suporte_de_soro	SUPORTE_DE_SORO	0	METAL_MIUDO	agente	METAL	Suporte de soro	metal 0.84 · plastico 0.16		o pé e a haste finos (a tabela da pesquisa); a bolsa de soro é miúda
+decoracao	suporte_de_soro	SUPORTE_DE_SORO	1	METAL_MIUDO	agente	METAL	Suporte de soro	plastico 0.65 · metal 0.35		o pé e a haste finos (a tabela da pesquisa); a bolsa de soro é miúda
+decoracao	suporte_de_soro	SUPORTE_DE_SORO	2	METAL_MIUDO	agente	METAL	Suporte de soro	plastico 0.71 · metal 0.29		o pé e a haste finos (a tabela da pesquisa); a bolsa de soro é miúda
+decoracao	biombo	BIOMBO	0	TECIDO	conta	METAL	Biombo	tecido 0.99 · metal 0.01		
+decoracao	armario_de_remedios	ARMARIO_DE_REMEDIOS	0	CHAPA	conta	METAL	Armário de remédios	metal 0.89 · vidro 0.09		
+decoracao	carrinho_de_emergencia	CARRINHO_DE_EMERGENCIA	0	CHAPA	conta	METAL	Carrinho de emergência	metal 0.99 · borracha 0.01		
+decoracao	carrinho_de_emergencia	CARRINHO_DE_EMERGENCIA	1	CHAPA	conta	METAL	Carrinho de emergência	metal 0.74 · plastico 0.25		
+decoracao	carrinho_de_emergencia	CARRINHO_DE_EMERGENCIA	2	CHAPA	conta	METAL	Carrinho de emergência	metal 0.90 · plastico 0.09		
+decoracao	cilindro_de_oxigenio	CILINDRO_DE_OXIGENIO	0	CHAPA	conta	METAL	Cilindro de oxigênio (vazio)	metal 1.00 · indefinido 0.00		
+decoracao	monitor_hospitalar	MONITOR_HOSPITALAR	0	PLASTICO	conta	METAL	Monitor hospitalar (apagado)	plastico 0.81 · metal 0.14		
+decoracao	banco_de_praca	BANCO_DE_PRACA	0	MADEIRA	conta	METAL	Banco de praça	madeira 0.63 · entulho 0.34		
+decoracao	lixeira_de_poste	LIXEIRA_DE_POSTE	0	PLASTICO	conta	METAL	Lixeira de poste	plastico 0.92 · metal 0.07		
+decoracao	balanco	BALANCO	0	CHAPA	conta	METAL	Balanço	metal 0.77 · borracha 0.14		
+decoracao	balanco	BALANCO	1	CHAPA	conta	METAL	Balanço	metal 0.85 · grade 0.07		
+decoracao	balanco	BALANCO	2	CHAPA	conta	METAL	Balanço	metal 0.71 · borracha 0.23		
+decoracao	balanco	BALANCO	3	CHAPA	conta	METAL	Balanço	metal 1.00 · indefinido 0.00		
+decoracao	balanco	BALANCO	4	CHAPA	conta	METAL	Balanço	metal 0.72 · borracha 0.20		
+decoracao	balanco	BALANCO	5	CHAPA	conta	METAL	Balanço	metal 0.77 · borracha 0.14		
+decoracao	escorregador	ESCORREGADOR	0	PLASTICO	conta	METAL	Escorregador	plastico 0.72 · metal 0.28		
+decoracao	escorregador	ESCORREGADOR	1	PLASTICO	conta	METAL	Escorregador	plastico 0.69 · metal 0.31		
+decoracao	escorregador	ESCORREGADOR	2	PLASTICO	conta	METAL	Escorregador	plastico 0.72 · metal 0.28		
+decoracao	escorregador	ESCORREGADOR	3	PLASTICO	conta	METAL	Escorregador	plastico 0.80 · metal 0.20		
+decoracao	escorregador	ESCORREGADOR	4	PLASTICO	conta	METAL	Escorregador	plastico 0.67 · metal 0.33		
+decoracao	gangorra	GANGORRA	0	MADEIRA	agente	METAL	Gangorra	madeira 0.58 · metal 0.42		a tábua é o que se pisa; o pé de aço é pequeno
+decoracao	gangorra	GANGORRA	1	MADEIRA	agente	METAL	Gangorra	madeira 0.56 · metal 0.44		a tábua é o que se pisa; o pé de aço é pequeno
+decoracao	gangorra	GANGORRA	2	MADEIRA	agente	METAL	Gangorra	madeira 0.59 · metal 0.41		a tábua é o que se pisa; o pé de aço é pequeno
+decoracao	gangorra	GANGORRA	3	MADEIRA	agente	METAL	Gangorra	madeira 0.55 · metal 0.45		a tábua é o que se pisa; o pé de aço é pequeno
+decoracao	mesa_de_jogos	MESA_DE_JOGOS	0	ENTULHO	conta	METAL	Mesa de jogos	entulho 1.00 · indefinido 0.00		
+decoracao	bebedouro_seco	BEBEDOURO_SECO	0	ENTULHO	agente	METAL	Bebedouro seco	entulho 0.53 · metal 0.47		o pé de concreto é o corpo; a cuba de inox é pequena
+decoracao	manequim	MANEQUIM	0	PLASTICO	agente	METAL	Manequim	plastico 0.44 · tecido 0.38		o corpo do manequim (a tabela da pesquisa); a roupa é fina
+decoracao	arara_de_roupas	ARARA_DE_ROUPAS	0	TECIDO	agente	METAL	Arara de roupas	metal 0.64 · tecido 0.36		as roupas penduradas são o que se vê e o que se bate; a arara é de tubo fino
+decoracao	banco_de_shopping	BANCO_DE_SHOPPING	0	TECIDO	conta	METAL	Banco de shopping	tecido 0.65 · metal 0.35		
+decoracao	escada_rolante	ESCADA_ROLANTE	0	CHAPA	conta	METAL	Escada rolante (parada)	metal 0.91 · borracha 0.09		
+decoracao	mesa_de_lanchonete	MESA_DE_LANCHONETE	0	PLASTICO	conta	METAL	Mesa de lanchonete	plastico 0.69 · metal 0.31		
+decoracao	cadeira_de_plastico	CADEIRA_DE_PLASTICO	0	PLASTICO	conta	METAL	Cadeira de plástico	plastico 1.00 · indefinido 0.00		
+decoracao	balcao_de_vidro	BALCAO_DE_VIDRO	0	VIDRO	agente	METAL	Balcão de vidro	metal 0.52 · vidro 0.46		o nome e o tampo: o vidro
+decoracao	mesa_de_bar	MESA_DE_BAR	0	PLASTICO	conta	METAL	Mesa de bar	plastico 0.83 · metal 0.17		
+decoracao	mesa_de_bar	MESA_DE_BAR	1	PLASTICO	conta	METAL	Mesa de bar	plastico 0.72 · vidro 0.16		
+decoracao	cadeiras_empilhadas	CADEIRAS_EMPILHADAS	0	PLASTICO	conta	METAL	Cadeiras empilhadas	plastico 1.00 · indefinido 0.00		
+decoracao	mesa_de_sinuca	MESA_DE_SINUCA	0	MADEIRA	conta	WOOD	Mesa de sinuca	madeira 0.67 · tecido 0.33		
+decoracao	garrafas_quebradas	GARRAFAS_QUEBRADAS	0	VIDRO	conta	METAL	Garrafas quebradas	vidro 0.70 · indefinido 0.00		
+decoracao	fogao_industrial	FOGAO_INDUSTRIAL	0	ACO_PESADO	conta	METAL	Fogão industrial (apagado)	metal 1.00 · indefinido 0.00		
+decoracao	mesa_de_restaurante	MESA_DE_RESTAURANTE	0	MADEIRA	agente	WOOD	Mesa de restaurante	tecido 0.86 · madeira 0.14		a mesa de madeira; a toalha é fina
+decoracao	cadeira_de_madeira	CADEIRA_DE_MADEIRA	0	MADEIRA	conta	WOOD	Cadeira de madeira	madeira 1.00 · indefinido 0.00		
+decoracao	carteira	CARTEIRA	0	MADEIRA	conta	METAL	Carteira escolar	madeira 0.62 · metal 0.38		
+decoracao	mesa_do_professor	MESA_DO_PROFESSOR	0	MADEIRA	conta	WOOD	Mesa do professor	madeira 0.95 · papel 0.04		
+decoracao	quadro_negro	QUADRO_NEGRO	0	MADEIRA	conta	WOOD	Quadro-negro	madeira 1.00 · indefinido 0.00		
+decoracao	armario_de_aco	ARMARIO_DE_ACO	0	CHAPA	conta	METAL	Armário de aço	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_aco	ARMARIO_DE_ACO	1	CHAPA	conta	METAL	Armário de aço	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_aco	ARMARIO_DE_ACO	2	CHAPA	conta	METAL	Armário de aço	metal 0.95 · tecido 0.05		
+decoracao	armario_de_aco	ARMARIO_DE_ACO	3	CHAPA	conta	METAL	Armário de aço	metal 1.00 · indefinido 0.00		
+decoracao	estante_de_livros	ESTANTE_DE_LIVROS	0	MADEIRA	conta	WOOD	Estante de livros	madeira 0.85 · papel 0.15		
+decoracao	banco_de_igreja	BANCO_DE_IGREJA	0	MADEIRA_VELHA	conta	WOOD	Banco de igreja	madeira 1.00 · indefinido 0.00		
+decoracao	altar	ALTAR	0	MADEIRA_VELHA	conta	WOOD	Altar	madeira 0.61 · tecido 0.39		
+decoracao	ambao	AMBAO	0	MADEIRA_VELHA	conta	WOOD	Ambão	madeira 1.00 · indefinido 0.00		
+decoracao	castical	CASTICAL	0	METAL_MIUDO	conta	METAL	Castiçal (apagado)	metal 0.87 · ceramica 0.13		
+decoracao	pia_batismal	PIA_BATISMAL	0	ENTULHO	conta	METAL	Pia batismal (seca)	entulho 1.00 · indefinido 0.00		
+decoracao	cama_de_casal	CAMA_DE_CASAL	0	MADEIRA	duvida	WOOD	Cama de casal	madeira 0.55 · tecido 0.45	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	cama_de_solteiro	CAMA_DE_SOLTEIRO	0	MADEIRA	duvida	WOOD	Cama de solteiro	madeira 0.55 · tecido 0.45	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	cama_de_solteiro	CAMA_DE_SOLTEIRO	1	MADEIRA	duvida	WOOD	Cama de solteiro	madeira 0.52 · tecido 0.48	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	cama_de_solteiro	CAMA_DE_SOLTEIRO	2	MADEIRA	duvida	WOOD	Cama de solteiro	madeira 0.52 · tecido 0.48	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	cama_de_solteiro	CAMA_DE_SOLTEIRO	3	MADEIRA	duvida	WOOD	Cama de solteiro	madeira 0.52 · tecido 0.48	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	cama_de_solteiro	CAMA_DE_SOLTEIRO	4	MADEIRA	duvida	WOOD	Cama de solteiro	madeira 1.00 · indefinido 0.00	camas	a armação de madeira (o colchão é a dúvida)
+decoracao	criado_mudo	CRIADO_MUDO	0	MADEIRA	conta	WOOD	Criado-mudo	madeira 0.91 · tecido 0.07		
+decoracao	guarda_roupa	GUARDA_ROUPA	0	MADEIRA	conta	WOOD	Guarda-roupa	madeira 1.00 · metal 0.00		
+decoracao	sofa	SOFA	0	TECIDO	duvida	WOOD	Sofá	tecido 1.00 · indefinido 0.00	couro	
+decoracao	poltrona	POLTRONA	0	TECIDO	duvida	WOOD	Poltrona	tecido 1.00 · indefinido 0.00	couro	
+decoracao	tv_de_tubo	TV_DE_TUBO	0	PLASTICO	duvida	METAL	TV de tubo (apagada)	plastico 0.54 · madeira 0.44	tv	a carcaça (a tabela da pesquisa); a caixa de madeira é a dúvida
+decoracao	mesa_de_centro	MESA_DE_CENTRO	0	MADEIRA	conta	WOOD	Mesa de centro	madeira 1.00 · indefinido 0.00		
+decoracao	tapete_sujo	TAPETE_SUJO	0	TECIDO	conta	WOOD	Tapete sujo	tecido 1.00 · indefinido 0.00		
+decoracao	tapete_sujo	TAPETE_SUJO	1	TECIDO	conta	WOOD	Tapete sujo	tecido 0.92 · metal 0.08		
+decoracao	fogao	FOGAO	0	CHAPA	agente	METAL	Fogão (apagado)	plastico 0.66 · metal 0.34		a carcaça de chapa esmaltada (o gerador a pintou com o plastico_branco)
+decoracao	geladeira	GELADEIRA	0	CHAPA	agente	METAL	Geladeira	plastico 0.99 · metal 0.01		a carcaça de chapa esmaltada (o gerador a pintou com o plastico_branco)
+decoracao	pia_de_cozinha	PIA_DE_COZINHA	0	MADEIRA	conta	WOOD	Pia de cozinha (seca)	madeira 0.64 · metal 0.36		
+decoracao	mesa_de_jantar	MESA_DE_JANTAR	0	MADEIRA	conta	WOOD	Mesa de jantar	madeira 1.00 · indefinido 0.00		
+decoracao	privada	PRIVADA	0	CERAMICA	conta	METAL	Privada (seca)	ceramica 0.76 · plastico 0.24		
+decoracao	pia_de_banheiro	PIA_DE_BANHEIRO	0	CERAMICA	conta	METAL	Pia de banheiro (seca)	ceramica 0.98 · metal 0.02		
+decoracao	box_de_banheiro	BOX_DE_BANHEIRO	0	VIDRO	agente	METAL	Box de banheiro (seco)	ceramica 0.57 · vidro 0.40		o box é o vidro (a tabela da pesquisa); a cerâmica é o piso dele
+decoracao	saco_de_lixo	SACO_DE_LIXO	0	SACO	conta	WOOD	Saco de lixo	saco 1.00 · indefinido 0.00		
+decoracao	sacos_de_lixo	SACOS_DE_LIXO	0	SACO	conta	WOOD	Sacos de lixo	saco 1.00 · indefinido 0.00		
+decoracao	entulho_solto	ENTULHO_SOLTO	0	ENTULHO	conta	METAL	Entulho solto	entulho 0.96 · metal 0.04		
+decoracao	lixo_espalhado	LIXO_ESPALHADO	0	PAPEL	conta	WOOD	Lixo espalhado	papel 0.70 · indefinido 0.00		
+decoracao	pneu_solto	PNEU_SOLTO	0	BORRACHA	conta	METAL	Pneu solto	borracha 1.00 · indefinido 0.00		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	0	PAPEL	conta	WOOD	Caixa de papelão	papel 1.00 · indefinido 0.00		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	1	PAPEL	conta	WOOD	Caixa de papelão	papel 0.86 · tecido 0.14		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	2	PAPEL	conta	WOOD	Caixa de papelão	papel 0.87 · tecido 0.13		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	3	PAPEL	conta	WOOD	Caixa de papelão	papel 0.88 · plastico 0.12		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	4	SACO	conta	WOOD	Caixa de papelão	saco 1.00 · indefinido 0.00		
+decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	5	PAPEL	conta	WOOD	Caixa de papelão	papel 0.95 · tecido 0.05		
+decoracao	gaveteiro	GAVETEIRO	0	MADEIRA	conta	WOOD	Gaveteiro	madeira 0.99 · metal 0.01		
+decoracao	armario_de_cozinha	ARMARIO_DE_COZINHA	0	MADEIRA	conta	WOOD	Armário de cozinha	madeira 0.66 · plastico 0.34		
+decoracao	armario_de_armas	ARMARIO_DE_ARMAS	0	ACO_PESADO	conta	METAL	Armário de armas (vazio)	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	0	CHAPA	conta	METAL	Armário de bombeiro	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	1	CHAPA	conta	METAL	Armário de bombeiro	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	2	CHAPA	conta	METAL	Armário de bombeiro	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	3	CHAPA	conta	METAL	Armário de bombeiro	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	4	CHAPA	conta	METAL	Armário de bombeiro	metal 1.00 · indefinido 0.00		
+decoracao	bancada_de_ferramentas	BANCADA_DE_FERRAMENTAS	0	MADEIRA	conta	WOOD	Bancada de ferramentas	madeira 0.59 · metal 0.41		
+decoracao	tambor	TAMBOR	0	CHAPA	conta	METAL	Tambor (vazio)	metal 1.00 · indefinido 0.00		
+decoracao	grade_de_cela	GRADE_DE_CELA	0	GRADE	conta	METAL	Grade de cela	metal 1.00 · indefinido 0.00		
+decoracao	grade_de_cela	GRADE_DE_CELA	1	GRADE	conta	METAL	Grade de cela	metal 1.00 · indefinido 0.00		
+decoracao	grade_de_cela	GRADE_DE_CELA	2	GRADE	conta	METAL	Grade de cela	metal 1.00 · indefinido 0.00		
+decoracao	grade_de_cela	GRADE_DE_CELA	3	GRADE	conta	METAL	Grade de cela	metal 1.00 · indefinido 0.00		
+decoracao	porta_de_cela	PORTA_DE_CELA	0	GRADE	conta	METAL	Porta de cela (aberta)	metal 1.00 · indefinido 0.00		
+decoracao	porta_de_cela	PORTA_DE_CELA	1	GRADE	conta	METAL	Porta de cela (aberta)	metal 1.00 · indefinido 0.00		
+decoracao	porta_de_cela	PORTA_DE_CELA	2	GRADE	conta	METAL	Porta de cela (aberta)	metal 1.00 · indefinido 0.00		
+decoracao	porta_de_cela	PORTA_DE_CELA	3	GRADE	conta	METAL	Porta de cela (aberta)	metal 1.00 · indefinido 0.00		
+decoracao	beliche	BELICHE	0	CHAPA	duvida	METAL	Beliche	tecido 0.52 · metal 0.48	camas	a armação de metal (o colchão é a dúvida)
+decoracao	beliche	BELICHE	1	CHAPA	duvida	METAL	Beliche	tecido 0.71 · metal 0.29	camas	a armação de metal (o colchão é a dúvida)
+decoracao	beliche	BELICHE	2	CHAPA	duvida	METAL	Beliche	tecido 0.39 · metal 0.35	camas	a armação de metal (o colchão é a dúvida)
+decoracao	beliche	BELICHE	3	CHAPA	duvida	METAL	Beliche	tecido 0.71 · metal 0.29	camas	a armação de metal (o colchão é a dúvida)
+decoracao	beliche	BELICHE	4	CHAPA	duvida	METAL	Beliche	metal 0.56 · tecido 0.44	camas	a armação de metal (o colchão é a dúvida)
+decoracao	privada_de_aco	PRIVADA_DE_ACO	0	CHAPA	conta	METAL	Privada de aço (seca)	metal 1.00 · indefinido 0.00		
+decoracao	mangueira_enrolada	MANGUEIRA_ENROLADA	0	TECIDO	conta	METAL	Mangueira enrolada (seca)	tecido 0.95 · metal 0.05		
+decoracao	capacetes_no_gancho	CAPACETES_NO_GANCHO	0	PLASTICO	conta	METAL	Capacetes no gancho	plastico 0.73 · madeira 0.25		
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	0	CHAPA	agente	METAL	Prateleira porta-pallet	madeira 0.43 · metal 0.42		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	1	CHAPA	agente	METAL	Prateleira porta-pallet	madeira 0.41 · metal 0.41		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	2	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.43 · madeira 0.39		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	3	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.52 · madeira 0.48		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	4	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.42 · madeira 0.41		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	5	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.54 · madeira 0.46		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	6	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.44 · madeira 0.42		a estante de aço; os pallets em cima mudam com a variante
+decoracao	prateleira_porta_pallet	PRATELEIRA_PORTA_PALLET	7	CHAPA	agente	METAL	Prateleira porta-pallet	metal 0.42 · madeira 0.42		a estante de aço; os pallets em cima mudam com a variante
+decoracao	mesa_de_refeitorio	MESA_DE_REFEITORIO	0	PLASTICO	conta	METAL	Mesa de refeitório	plastico 0.68 · metal 0.32		
+decoracao	lixo_na_laje	LIXO_NA_LAJE	0	PAPEL	conta	WOOD	Lixo espalhado (na laje)	papel 0.70 · indefinido 0.00		
+decoracao	papelada_na_laje	PAPELADA_NA_LAJE	0	PAPEL	conta	WOOD	Papelada (na laje)	papel 0.70 · indefinido 0.00		
+decoracao	painel_de_controle	PAINEL_DE_CONTROLE	0	CHAPA	conta	METAL	Painel de controle (apagado)	metal 1.00 · indefinido 0.00		
+decoracao	quadro_eletrico	QUADRO_ELETRICO	0	CHAPA	conta	METAL	Quadro elétrico (desligado)	metal 1.00 · indefinido 0.00		
+decoracao	pilha_de_pneus	PILHA_DE_PNEUS	0	BORRACHA	conta	METAL	Pilha de pneus	borracha 0.81 · metal 0.19		
+decoracao	macaco_hidraulico	MACACO_HIDRAULICO	0	ACO_PESADO	agente	METAL	Macaco hidráulico	plastico 0.71 · metal 0.25		o macaco é de aço fundido (o gerador o pintou com o plastico_vermelho)
+decoracao	carrinho_de_ferramentas	CARRINHO_DE_FERRAMENTAS	0	CHAPA	conta	METAL	Carrinho de ferramentas	metal 0.97 · borracha 0.03		
+decoracao	maquina_de_lavar	MAQUINA_DE_LAVAR	0	CHAPA	agente	METAL	Máquina de lavar (seca)	plastico 0.84 · metal 0.13		a carcaça de chapa esmaltada (o gerador a pintou com o plastico_branco)
+decoracao	cesto_de_roupa	CESTO_DE_ROUPA	0	MADEIRA_LEVE	conta	WOOD	Cesto de roupa	madeira_leve 0.62 · tecido 0.38		
+decoracao	cadeira_de_cabeleireiro	CADEIRA_DE_CABELEIREIRO	0	TECIDO	duvida	METAL	Cadeira de cabeleireiro	tecido 0.85 · metal 0.15	couro	
+decoracao	bancada_com_espelho	BANCADA_COM_ESPELHO	0	MADEIRA	agente	WOOD	Bancada com espelho	madeira 0.47 · plastico 0.31		a bancada de madeira com o tampo de fórmica
+decoracao	secador_de_cabelo	SECADOR_DE_CABELO	0	PLASTICO	conta	METAL	Secador de capacete	plastico 0.52 · tecido 0.36		
+decoracao	quadro_na_parede	QUADRO_NA_PAREDE	0	MADEIRA	conta	WOOD	Quadro na parede	madeira 0.68 · tecido 0.31		
+decoracao	vaso_decorativo	VASO_DECORATIVO	0	CERAMICA	conta	METAL	Vaso de cerâmica	ceramica 0.86 · madeira 0.14		
+decoracao	cortina_rasgada	CORTINA_RASGADA	0	TECIDO	conta	WOOD	Cortina rasgada	tecido 0.63 · metal 0.37		
+decoracao	saco_na_laje	SACO_NA_LAJE	0	SACO	conta	WOOD	Saco de lixo (na laje)	saco 1.00 · indefinido 0.00		
+decoracao	sacos_na_laje	SACOS_NA_LAJE	0	SACO	conta	WOOD	Sacos de lixo (na laje)	saco 1.00 · indefinido 0.00		
+decoracao	caixa_na_laje	CAIXA_NA_LAJE	0	PAPEL	conta	WOOD	Caixa de papelão (na laje)	papel 1.00 · indefinido 0.00		
+decoracao	entulho_na_laje	ENTULHO_NA_LAJE	0	ENTULHO	conta	METAL	Entulho solto (na laje)	entulho 0.96 · metal 0.04		
+decoracao	pneu_na_laje	PNEU_NA_LAJE	0	BORRACHA	conta	METAL	Pneu solto (na laje)	borracha 1.00 · indefinido 0.00		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	0	METAL_MIUDO	conta	METAL	Organizador de fila	metal 0.91 · tecido 0.09		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	1	METAL_MIUDO	conta	METAL	Organizador de fila	metal 0.91 · tecido 0.09		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	2	METAL_MIUDO	conta	METAL	Organizador de fila	metal 0.91 · plastico 0.09		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	3	METAL_MIUDO	conta	METAL	Organizador de fila	metal 0.85 · tecido 0.15		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	4	METAL_MIUDO	conta	METAL	Organizador de fila	metal 1.00 · indefinido 0.00		
+decoracao	organizador_de_fila	ORGANIZADOR_DE_FILA	5	METAL_MIUDO	conta	METAL	Organizador de fila	metal 1.00 · indefinido 0.00		
+decoracao	motor_no_cavalete	MOTOR_NO_CAVALETE	0	ACO_PESADO	conta	METAL	Motor no cavalete	metal 0.91 · borracha 0.09		
+decoracao	compressor_de_ar	COMPRESSOR_DE_AR	0	CHAPA	conta	METAL	Compressor de ar	metal 1.00 · indefinido 0.00		
+decoracao	sacola_rasgada	SACOLA_RASGADA	0	SACO	conta	WOOD	Sacola rasgada	saco 0.61 · organico 0.39		
+decoracao	jornal_no_chao	JORNAL_NO_CHAO	0	PAPEL	conta	WOOD	Jornal no chão	papel 1.00 · indefinido 0.00		
+decoracao	jornal_no_chao	JORNAL_NO_CHAO	1	PAPEL	conta	WOOD	Jornal no chão	papel 1.00 · indefinido 0.00		
+decoracao	jornal_no_chao	JORNAL_NO_CHAO	2	PAPEL	conta	WOOD	Jornal no chão	papel 1.00 · indefinido 0.00		
+decoracao	jornal_no_chao	JORNAL_NO_CHAO	3	PAPEL	conta	WOOD	Jornal no chão	papel 1.00 · indefinido 0.00		
+decoracao	garrafa_pet	GARRAFA_PET	0	PLASTICO	conta	METAL	Garrafa PET	plastico 0.94 · metal 0.06		
+decoracao	garrafa_pet	GARRAFA_PET	1	PLASTICO	conta	METAL	Garrafa PET	plastico 0.94 · metal 0.06		
+decoracao	garrafa_pet	GARRAFA_PET	2	PLASTICO	conta	METAL	Garrafa PET	plastico 0.90 · metal 0.10		
+decoracao	garrafa_pet	GARRAFA_PET	3	PLASTICO	conta	METAL	Garrafa PET	plastico 0.94 · metal 0.06		
+decoracao	garrafa_pet	GARRAFA_PET	4	PLASTICO	conta	METAL	Garrafa PET	plastico 1.00 · indefinido 0.00		
+decoracao	garrafa_pet	GARRAFA_PET	5	PLASTICO	conta	METAL	Garrafa PET	plastico 0.93 · metal 0.07		
+decoracao	garrafas_de_vidro	GARRAFAS_DE_VIDRO	0	VIDRO	conta	METAL	Garrafas de vidro	vidro 1.00 · indefinido 0.00		
+decoracao	latas_amassadas	LATAS_AMASSADAS	0	CHAPA	conta	METAL	Latas amassadas	metal 1.00 · indefinido 0.00		
+decoracao	cacos_de_vidro	CACOS_DE_VIDRO	0	VIDRO	conta	METAL	Cacos de vidro	vidro 0.70 · indefinido 0.00		
+decoracao	cadeira_de_diretor	CADEIRA_DE_DIRETOR	0	TECIDO	duvida	METAL	Cadeira de diretor	tecido 0.93 · metal 0.07	couro	
+decoracao	cadeira_fixa	CADEIRA_FIXA	0	TECIDO	conta	METAL	Cadeira fixa	tecido 0.85 · metal 0.15		
+decoracao	arquivo_revirado	ARQUIVO_REVIRADO	0	CHAPA	conta	METAL	Arquivo revirado	metal 0.93 · papel 0.07		
+decoracao	papeis_espalhados	PAPEIS_ESPALHADOS	0	PAPEL	conta	WOOD	Papéis espalhados	papel 0.70 · indefinido 0.00		
+decoracao	relogio_de_parede	RELOGIO_DE_PAREDE	0	PLASTICO	conta	METAL	Relógio de parede (parado)	plastico 0.96 · metal 0.04		
+decoracao	extintor	EXTINTOR	0	CHAPA	conta	METAL	Extintor (vazio)	metal 0.83 · plastico 0.17		
+decoracao	espelho_de_banheiro	ESPELHO_DE_BANHEIRO	0	VIDRO	agente	METAL	Espelho de banheiro	plastico 0.74 · vidro 0.26		o espelho é a frente: quebrar soa vidro
+decoracao	botijao_de_gas	BOTIJAO_DE_GAS	0	CHAPA	conta	METAL	Botijão de gás (vazio)	metal 1.00 · indefinido 0.00		
+decoracao	cadeira_em_longarina	CADEIRA_EM_LONGARINA	0	PLASTICO	conta	METAL	Cadeira em longarina	plastico 0.82 · metal 0.18		
+decoracao	livros_caidos	LIVROS_CAIDOS	0	PAPEL	agente	WOOD	Livros caídos	papel 0.40 · plastico 0.36		os livros (a capa dura pintada com o plástico)
+decoracao	buffet	BUFFET	0	CHAPA	conta	METAL	Buffet (balcão térmico, vazio)	metal 0.77 · vidro 0.23		
+decoracao	maca	MACA	0	CHAPA	duvida	METAL	Maca	tecido 0.59 · metal 0.27	camas	a armação de metal (o colchão é a dúvida)
+decoracao	tv_no_suporte	TV_NO_SUPORTE	0	PLASTICO	conta	METAL	TV no suporte (apagada)	plastico 0.87 · metal 0.07		
+decoracao	tv_no_suporte	TV_NO_SUPORTE	1	METAL_MIUDO	agente	METAL	TV no suporte (apagada)	metal 0.95 · plastico 0.05		o 1 é só o suporte vazio
+decoracao	colchao_no_chao	COLCHAO_NO_CHAO	0	TECIDO	conta	WOOD	Colchão no chão	tecido 1.00 · indefinido 0.00		
+decoracao	colchao_no_chao	COLCHAO_NO_CHAO	1	TECIDO	conta	WOOD	Colchão no chão	tecido 1.00 · indefinido 0.00		
+decoracao	colchao_no_chao	COLCHAO_NO_CHAO	2	TECIDO	conta	WOOD	Colchão no chão	tecido 1.00 · indefinido 0.00		
+decoracao	tanque_de_lavar	TANQUE_DE_LAVAR	0	ENTULHO	conta	METAL	Tanque de lavar (seco)	entulho 0.98 · metal 0.02		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	0	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.59 · plastico 0.35		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	1	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.61 · plastico 0.33		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	2	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.55 · plastico 0.38		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	3	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.61 · plastico 0.35		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	4	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.55 · plastico 0.39		
+decoracao	balcao_de_check_in	BALCAO_DE_CHECK_IN	5	MADEIRA	conta	METAL	Balcão do check-in	madeira 0.64 · plastico 0.36		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	0	CHAPA	conta	METAL	Assento de embarque	metal 0.93 · plastico 0.07		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	1	TECIDO	conta	METAL	Assento de embarque	tecido 0.65 · metal 0.28		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	2	TECIDO	conta	METAL	Assento de embarque	tecido 0.65 · metal 0.28		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	3	CHAPA	conta	METAL	Assento de embarque	metal 0.85 · plastico 0.15		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	4	CHAPA	conta	METAL	Assento de embarque	metal 0.81 · plastico 0.19		
+decoracao	assento_de_embarque	ASSENTO_DE_EMBARQUE	5	CHAPA	conta	METAL	Assento de embarque	metal 0.90 · plastico 0.10		
+decoracao	prateleiras_caidas	PRATELEIRAS_CAIDAS	0	CHAPA	conta	METAL	Prateleiras caídas	metal 1.00 · indefinido 0.00		
+decoracao	prateleiras_caidas	PRATELEIRAS_CAIDAS	1	CHAPA	conta	METAL	Prateleiras caídas	metal 0.85 · papel 0.15		
+decoracao	prateleiras_caidas	PRATELEIRAS_CAIDAS	2	CHAPA	conta	METAL	Prateleiras caídas	metal 1.00 · indefinido 0.00		
+decoracao	prateleiras_caidas	PRATELEIRAS_CAIDAS	3	CHAPA	conta	METAL	Prateleiras caídas	metal 1.00 · indefinido 0.00		
+decoracao	produtos_no_chao	PRODUTOS_NO_CHAO	0	CHAPA	conta	METAL	Produtos no chão	metal 1.00 · indefinido 0.00		
+decoracao	produtos_no_chao	PRODUTOS_NO_CHAO	1	PLASTICO	conta	METAL	Produtos no chão	plastico 0.65 · organico 0.35		
+decoracao	produtos_no_chao	PRODUTOS_NO_CHAO	2	PAPEL	conta	METAL	Produtos no chão	papel 1.00 · indefinido 0.00		
+decoracao	produtos_no_chao	PRODUTOS_NO_CHAO	3	PLASTICO	conta	METAL	Produtos no chão	plastico 0.56 · papel 0.22		
+decoracao	produtos_no_chao	PRODUTOS_NO_CHAO	4	SACO	conta	METAL	Produtos no chão	saco 0.72 · papel 0.28		
+decoracao	berco	BERCO	0	MADEIRA	agente	WOOD	Berço (vazio)	madeira 0.69 · tecido 0.31		as grades de madeira; o lençol e o mosquiteiro são finos
+decoracao	berco	BERCO	1	MADEIRA	agente	WOOD	Berço (vazio)	madeira 0.70 · tecido 0.30		as grades de madeira; o lençol e o mosquiteiro são finos
+decoracao	berco	BERCO	2	MADEIRA	agente	WOOD	Berço (vazio)	madeira 0.52 · tecido 0.48		as grades de madeira; o lençol e o mosquiteiro são finos
+decoracao	torno_mecanico	TORNO_MECANICO	0	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · plastico 0.00		
+decoracao	torno_mecanico	TORNO_MECANICO	1	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · plastico 0.00		
+decoracao	torno_mecanico	TORNO_MECANICO	2	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · indefinido 0.00		
+decoracao	torno_mecanico	TORNO_MECANICO	3	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · indefinido 0.00		
+decoracao	torno_mecanico	TORNO_MECANICO	4	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · plastico 0.00		
+decoracao	torno_mecanico	TORNO_MECANICO	5	ACO_PESADO	conta	METAL	Torno mecânico	metal 1.00 · plastico 0.00		
+decoracao	latinha	LATINHA	0	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	1	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	2	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	3	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	4	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	5	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	6	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	7	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	8	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	latinha	LATINHA	9	CHAPA	conta	METAL	Latinha	metal 1.00 · indefinido 0.00		
+decoracao	jornal_enrolado	JORNAL_ENROLADO	0	PAPEL	conta	WOOD	Jornal enrolado	papel 0.78 · tecido 0.22		
+decoracao	jornal_enrolado	JORNAL_ENROLADO	1	PAPEL	conta	WOOD	Jornal enrolado	papel 0.80 · tecido 0.20		
+decoracao	jornal_enrolado	JORNAL_ENROLADO	2	PAPEL	conta	WOOD	Jornal enrolado	papel 0.81 · tecido 0.19		
+decoracao	jornal_enrolado	JORNAL_ENROLADO	3	PAPEL	conta	WOOD	Jornal enrolado	papel 0.81 · tecido 0.19		
+decoracao	jornal_enrolado	JORNAL_ENROLADO	4	PAPEL	conta	WOOD	Jornal enrolado	papel 0.78 · tecido 0.22		
+decoracao	pilha_de_jornais	PILHA_DE_JORNAIS	0	PAPEL	conta	WOOD	Pilha de jornais	papel 0.77 · tecido 0.23		
+decoracao	pilha_de_jornais	PILHA_DE_JORNAIS	1	PAPEL	conta	WOOD	Pilha de jornais	papel 0.92 · tecido 0.08		
+decoracao	pilha_de_jornais	PILHA_DE_JORNAIS	2	PAPEL	conta	WOOD	Pilha de jornais	papel 0.83 · tecido 0.17		
+decoracao	revistas	REVISTAS	0	PAPEL	conta	WOOD	Revistas	papel 1.00 · indefinido 0.00		
+decoracao	revistas	REVISTAS	1	PAPEL	conta	WOOD	Revistas	papel 1.00 · indefinido 0.00		
+decoracao	revistas	REVISTAS	2	PAPEL	conta	WOOD	Revistas	papel 1.00 · indefinido 0.00		
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	0	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.63 · metal 0.13		o pano do carrinho; a armação é fina
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	1	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.59 · metal 0.14		o pano do carrinho; a armação é fina
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	2	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.48 · metal 0.35		o pano do carrinho; a armação é fina
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	3	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.64 · metal 0.13		o pano do carrinho; a armação é fina
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	4	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.63 · metal 0.13		o pano do carrinho; a armação é fina
+decoracao	carrinho_de_bebe	CARRINHO_DE_BEBE	5	TECIDO	agente	METAL	Carrinho de bebê (vazio)	tecido 0.63 · metal 0.13		o pano do carrinho; a armação é fina
+decoracao	bau_de_pe_de_cama	BAU_DE_PE_DE_CAMA	0	MADEIRA_LEVE	conta	WOOD	Baú de pé de cama	madeira_leve 0.79 · metal 0.18		
+decoracao	bau_de_pe_de_cama	BAU_DE_PE_DE_CAMA	1	MADEIRA	conta	WOOD	Baú de pé de cama	madeira 0.79 · metal 0.18		
+decoracao	carro_de_limpeza	CARRO_DE_LIMPEZA	0	PLASTICO	conta	METAL	Carrinho de limpeza (seco)	plastico 0.74 · saco 0.18		
+decoracao	carro_de_limpeza	CARRO_DE_LIMPEZA	1	PLASTICO	conta	METAL	Carrinho de limpeza (seco)	plastico 0.77 · saco 0.19		
+decoracao	carro_de_limpeza	CARRO_DE_LIMPEZA	2	PLASTICO	conta	METAL	Carrinho de limpeza (seco)	plastico 1.00 · indefinido 0.00		
+decoracao	carro_de_limpeza	CARRO_DE_LIMPEZA	3	PLASTICO	conta	METAL	Carrinho de limpeza (seco)	plastico 1.00 · indefinido 0.00		
+decoracao	regua_de_gases	REGUA_DE_GASES	0	PLASTICO	conta	METAL	Régua de gases (vazia)	plastico 0.92 · vidro 0.08		
+decoracao	regua_de_gases	REGUA_DE_GASES	1	PLASTICO	conta	METAL	Régua de gases (vazia)	plastico 0.99 · metal 0.01		
+decoracao	regua_de_gases	REGUA_DE_GASES	2	PLASTICO	conta	METAL	Régua de gases (vazia)	plastico 0.92 · vidro 0.07		
+decoracao	regua_de_gases	REGUA_DE_GASES	3	PLASTICO	conta	METAL	Régua de gases (vazia)	plastico 0.99 · metal 0.01		
+decoracao	regua_de_gases	REGUA_DE_GASES	4	PLASTICO	conta	METAL	Régua de gases (vazia)	plastico 0.89 · metal 0.11		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	0	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.68 · metal 0.32		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	1	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.68 · metal 0.32		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	2	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.68 · metal 0.32		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	3	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.66 · metal 0.34		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	4	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.88 · metal 0.12		
+decoracao	cortina_de_trilho	CORTINA_DE_TRILHO	5	TECIDO	conta	WOOD	Cortina de trilho	tecido 0.76 · metal 0.24		
+decoracao	maca_de_exame	MACA_DE_EXAME	0	CHAPA	duvida	METAL	Maca de exame	metal 0.42 · tecido 0.39	camas	a armação de metal (o estofado é a dúvida)
+decoracao	maca_de_exame	MACA_DE_EXAME	1	CHAPA	duvida	METAL	Maca de exame	tecido 0.54 · metal 0.46	camas	a armação de metal (o estofado é a dúvida)
+decoracao	maca_de_exame	MACA_DE_EXAME	2	CHAPA	duvida	METAL	Maca de exame	metal 0.38 · tecido 0.37	camas	a armação de metal (o estofado é a dúvida)
+decoracao	maca_de_exame	MACA_DE_EXAME	3	CHAPA	duvida	METAL	Maca de exame	metal 1.00 · indefinido 0.00	camas	a armação de metal (o estofado é a dúvida)
+decoracao	maca_de_exame	MACA_DE_EXAME	4	CHAPA	duvida	METAL	Maca de exame	metal 0.59 · borracha 0.41	camas	a armação de metal (o estofado é a dúvida)
+decoracao	maca_de_exame	MACA_DE_EXAME	5	CHAPA	duvida	METAL	Maca de exame	metal 0.78 · borracha 0.22	camas	a armação de metal (o estofado é a dúvida)
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	0	CHAPA	conta	METAL	Bancada de laboratório	metal 0.68 · madeira 0.32		
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	1	CHAPA	conta	METAL	Bancada de laboratório	metal 0.65 · madeira 0.31		
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	2	CHAPA	conta	METAL	Bancada de laboratório	metal 0.61 · madeira 0.32		
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	3	CHAPA	conta	METAL	Bancada de laboratório	metal 0.61 · madeira 0.31		
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	4	CHAPA	conta	METAL	Bancada de laboratório	metal 0.65 · madeira 0.28		
+decoracao	bancada_de_laboratorio	BANCADA_DE_LABORATORIO	5	CHAPA	conta	METAL	Bancada de laboratório	metal 0.64 · madeira 0.36		
+decoracao	capela_de_exaustao	CAPELA_DE_EXAUSTAO	0	CHAPA	conta	METAL	Capela de exaustão	metal 0.95 · vidro 0.04		
+decoracao	capela_de_exaustao	CAPELA_DE_EXAUSTAO	1	CHAPA	conta	METAL	Capela de exaustão	metal 0.97 · vidro 0.02		
+decoracao	capela_de_exaustao	CAPELA_DE_EXAUSTAO	2	CHAPA	conta	METAL	Capela de exaustão	metal 0.95 · vidro 0.04		
+decoracao	mesa_cirurgica	MESA_CIRURGICA	0	CHAPA	duvida	METAL	Mesa cirúrgica	metal 0.53 · tecido 0.47	camas	a coluna e a base de metal (o colchonete é a dúvida)
+decoracao	foco_cirurgico	FOCO_CIRURGICO	0	METAL_MIUDO	conta	METAL	Foco cirúrgico (apagado)	metal 0.92 · plastico 0.08		
+decoracao	foco_cirurgico	FOCO_CIRURGICO	1	METAL_MIUDO	conta	METAL	Foco cirúrgico (apagado)	metal 0.91 · plastico 0.09		
+decoracao	foco_cirurgico	FOCO_CIRURGICO	2	METAL_MIUDO	conta	METAL	Foco cirúrgico (apagado)	metal 0.92 · plastico 0.08		
+decoracao	foco_cirurgico	FOCO_CIRURGICO	3	METAL_MIUDO	conta	METAL	Foco cirúrgico (apagado)	metal 0.91 · plastico 0.09		
+decoracao	remedios_espalhados	REMEDIOS_ESPALHADOS	0	PAPEL	conta	WOOD	Remédios espalhados	papel 0.72 · plastico 0.28		
+decoracao	remedios_espalhados	REMEDIOS_ESPALHADOS	1	PAPEL	conta	WOOD	Remédios espalhados	papel 0.65 · plastico 0.35		
+decoracao	remedios_espalhados	REMEDIOS_ESPALHADOS	2	PLASTICO	conta	WOOD	Remédios espalhados	plastico 1.00 · indefinido 0.00		
+decoracao	remedios_espalhados	REMEDIOS_ESPALHADOS	3	PAPEL	conta	WOOD	Remédios espalhados	papel 0.72 · plastico 0.28		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	0	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	1	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	2	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	3	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	4	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	faixa_guia_no_piso	FAIXA_GUIA_NO_PISO	5	PLASTICO	conta	WOOD	Faixa-guia no piso	plastico 1.00 · indefinido 0.00		
+decoracao	mesa_de_interrogatorio	MESA_DE_INTERROGATORIO	0	CHAPA	conta	METAL	Mesa de interrogatório	metal 1.00 · indefinido 0.00		
+decoracao	mesa_de_interrogatorio	MESA_DE_INTERROGATORIO	1	CHAPA	conta	METAL	Mesa de interrogatório	metal 1.00 · indefinido 0.00		
+decoracao	mesa_de_interrogatorio	MESA_DE_INTERROGATORIO	2	CHAPA	conta	METAL	Mesa de interrogatório	metal 0.89 · papel 0.08		
+decoracao	mesa_de_interrogatorio	MESA_DE_INTERROGATORIO	3	CHAPA	conta	METAL	Mesa de interrogatório	metal 0.89 · papel 0.08		
+decoracao	central_de_radio	CENTRAL_DE_RADIO	0	CHAPA	agente	METAL	Central de rádio (muda)	metal 0.53 · plastico 0.46		a mesa de aço com os rádios; o 3 e o 4 são a caixa de compensado oliva
+decoracao	central_de_radio	CENTRAL_DE_RADIO	1	CHAPA	agente	METAL	Central de rádio (muda)	metal 0.71 · plastico 0.28		a mesa de aço com os rádios; o 3 e o 4 são a caixa de compensado oliva
+decoracao	central_de_radio	CENTRAL_DE_RADIO	2	CHAPA	agente	METAL	Central de rádio (muda)	metal 0.55 · plastico 0.45		a mesa de aço com os rádios; o 3 e o 4 são a caixa de compensado oliva
+decoracao	central_de_radio	CENTRAL_DE_RADIO	3	MADEIRA_LEVE	agente	METAL	Central de rádio (muda)	madeira_leve 0.63 · plastico 0.30		a mesa de aço com os rádios; o 3 e o 4 são a caixa de compensado oliva
+decoracao	central_de_radio	CENTRAL_DE_RADIO	4	MADEIRA_LEVE	agente	METAL	Central de rádio (muda)	madeira_leve 0.71 · plastico 0.26		a mesa de aço com os rádios; o 3 e o 4 são a caixa de compensado oliva
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	0	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira 0.50 · madeira_leve 0.50		a cortiça
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	1	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira 0.50 · madeira_leve 0.50		a cortiça
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	2	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira 0.50 · madeira_leve 0.47		a cortiça
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	3	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira 0.50 · madeira_leve 0.47		a cortiça
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	4	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira 0.50 · madeira_leve 0.50		a cortiça
+decoracao	quadro_de_investigacao	QUADRO_DE_INVESTIGACAO	5	MADEIRA_LEVE	agente	WOOD	Quadro da investigação	madeira_leve 0.47 · madeira 0.46		a cortiça
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	0	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	1	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	2	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	3	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	4	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	5	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	riscos_na_parede	RISCOS_NA_PAREDE	6	ENTULHO	conta	WOOD	Riscos na parede	entulho 0.70 · indefinido 0.00		
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	0	TECIDO	agente	WOOD	EPI de prontidão	metal 0.36 · tecido 0.29		o equipamento de pano no cabide; o 2 é só o cabide de aço; o 4, as botas de borracha
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	1	TECIDO	agente	WOOD	EPI de prontidão	metal 0.56 · tecido 0.22		o equipamento de pano no cabide; o 2 é só o cabide de aço; o 4, as botas de borracha
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	2	CHAPA	conta	WOOD	EPI de prontidão	metal 0.89 · plastico 0.11		
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	3	TECIDO	agente	WOOD	EPI de prontidão	tecido 0.45 · borracha 0.41		o equipamento de pano no cabide; o 2 é só o cabide de aço; o 4, as botas de borracha
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	4	BORRACHA	agente	WOOD	EPI de prontidão	borracha 0.49 · tecido 0.32		o equipamento de pano no cabide; o 2 é só o cabide de aço; o 4, as botas de borracha
+decoracao	epi_de_prontidao	EPI_DE_PRONTIDAO	5	TECIDO	conta	WOOD	EPI de prontidão	tecido 0.60 · borracha 0.28		
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	0	TECIDO	conta	WOOD	Roupa de proteção química	tecido 0.81 · plastico 0.11		
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	1	TECIDO	conta	WOOD	Roupa de proteção química	tecido 0.81 · plastico 0.11		
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	2	TECIDO	conta	WOOD	Roupa de proteção química	tecido 0.80 · plastico 0.11		
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	3	TECIDO	conta	WOOD	Roupa de proteção química	tecido 0.82 · plastico 0.11		
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	4	METAL_MIUDO	agente	WOOD	Roupa de proteção química	metal 0.58 · plastico 0.42		o 4 é só o medidor no gancho
+decoracao	roupa_de_protecao_quimica	ROUPA_DE_PROTECAO_QUIMICA	5	TECIDO	conta	WOOD	Roupa de proteção química	tecido 0.73 · plastico 0.16		
+decoracao	mancha_na_baia	MANCHA_NA_BAIA	0	ENTULHO	agente	METAL	Mancha de óleo e calços	plastico 0.52 · entulho 0.48		a mancha de óleo é o piso; o frasco é miúdo
+decoracao	mancha_na_baia	MANCHA_NA_BAIA	1	ENTULHO	agente	METAL	Mancha de óleo e calços	entulho 0.70 · indefinido 0.00		a mancha de óleo é o piso; o frasco é miúdo
+decoracao	mancha_na_baia	MANCHA_NA_BAIA	2	ENTULHO	agente	METAL	Mancha de óleo e calços	entulho 0.55 · plastico 0.45		a mancha de óleo é o piso; o frasco é miúdo
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	0	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 0.66 · borracha 0.34		
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	1	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 0.66 · borracha 0.34		
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	2	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 0.53 · borracha 0.25		
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	3	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 0.53 · borracha 0.25		
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	4	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_bagagem	ESTEIRA_DE_BAGAGEM	5	CHAPA	conta	METAL	Esteira de bagagem (parada)	metal 0.55 · plastico 0.25		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	0	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.95 · borracha 0.05		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	1	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.95 · borracha 0.05		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	2	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.95 · borracha 0.05		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	3	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.93 · borracha 0.04		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	4	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.80 · plastico 0.15		
+decoracao	esteira_de_raio_x	ESTEIRA_DE_RAIO_X	5	CHAPA	conta	METAL	Raio-x da revista (desligado)	metal 0.89 · plastico 0.06		
+decoracao	bandejas_da_revista	BANDEJAS_DA_REVISTA	0	PLASTICO	conta	METAL	Bandejas da revista	plastico 1.00 · indefinido 0.00		
+decoracao	bandejas_da_revista	BANDEJAS_DA_REVISTA	1	PLASTICO	conta	METAL	Bandejas da revista	plastico 1.00 · indefinido 0.00		
+decoracao	bandejas_da_revista	BANDEJAS_DA_REVISTA	2	PLASTICO	conta	METAL	Bandejas da revista	plastico 0.89 · tecido 0.06		
+decoracao	bandejas_da_revista	BANDEJAS_DA_REVISTA	3	PLASTICO	conta	METAL	Bandejas da revista	plastico 1.00 · indefinido 0.00		
+decoracao	bandejas_da_revista	BANDEJAS_DA_REVISTA	4	PLASTICO	conta	METAL	Bandejas da revista	plastico 1.00 · indefinido 0.00		
+decoracao	portico_detector	PORTICO_DETECTOR	0	PLASTICO	conta	METAL	Pórtico detector (desligado)	plastico 0.92 · metal 0.04		
+decoracao	portico_detector	PORTICO_DETECTOR	1	PLASTICO	conta	METAL	Pórtico detector (desligado)	plastico 0.92 · metal 0.04		
+decoracao	portico_detector	PORTICO_DETECTOR	2	PLASTICO	conta	METAL	Pórtico detector (desligado)	plastico 0.92 · borracha 0.05		
+decoracao	portico_detector	PORTICO_DETECTOR	3	PLASTICO	conta	METAL	Pórtico detector (desligado)	plastico 0.90 · metal 0.04		
+decoracao	balcao_do_portao	BALCAO_DO_PORTAO	0	MADEIRA	conta	METAL	Balcão do portão	madeira 0.76 · metal 0.11		
+decoracao	balcao_do_portao	BALCAO_DO_PORTAO	1	MADEIRA	conta	METAL	Balcão do portão	madeira 0.76 · plastico 0.13		
+decoracao	balcao_do_portao	BALCAO_DO_PORTAO	2	MADEIRA	conta	METAL	Balcão do portão	madeira 0.74 · metal 0.11		
+decoracao	balcao_do_portao	BALCAO_DO_PORTAO	3	MADEIRA	conta	METAL	Balcão do portão	madeira 0.76 · metal 0.11		
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	0	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.75 · plastico 0.25		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	1	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.75 · plastico 0.25		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	2	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.73 · plastico 0.27		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	3	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.75 · plastico 0.25		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	4	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.75 · plastico 0.25		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	5	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.55 · plastico 0.45		a caixa de chapa do painel; as palhetas são finas
+decoracao	painel_de_palhetas	PAINEL_DE_PALHETAS	6	CHAPA	agente	METAL	Painel de palhetas (vazio)	metal 0.55 · plastico 0.45		a caixa de chapa do painel; as palhetas são finas
+decoracao	monitor_de_voo	MONITOR_DE_VOO	0	PLASTICO	agente	METAL	Monitor de voo (apagado)	metal 0.39 · vidro 0.37		a carcaça do monitor (como a TV e o monitor hospitalar); o 3 é só o suporte
+decoracao	monitor_de_voo	MONITOR_DE_VOO	1	PLASTICO	agente	METAL	Monitor de voo (apagado)	metal 0.39 · vidro 0.37		a carcaça do monitor (como a TV e o monitor hospitalar); o 3 é só o suporte
+decoracao	monitor_de_voo	MONITOR_DE_VOO	2	PLASTICO	agente	METAL	Monitor de voo (apagado)	metal 0.42 · plastico 0.33		a carcaça do monitor (como a TV e o monitor hospitalar); o 3 é só o suporte
+decoracao	monitor_de_voo	MONITOR_DE_VOO	3	METAL_MIUDO	agente	METAL	Monitor de voo (apagado)	metal 0.94 · plastico 0.06		a carcaça do monitor (como a TV e o monitor hospitalar); o 3 é só o suporte
+decoracao	monitor_de_voo	MONITOR_DE_VOO	4	PLASTICO	agente	METAL	Monitor de voo (apagado)	vidro 0.36 · metal 0.36		a carcaça do monitor (como a TV e o monitor hospitalar); o 3 é só o suporte
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	0	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	1	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	2	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	3	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	4	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	5	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	6	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	7	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	8	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	9	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	10	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	11	CHAPA	conta	METAL	Placa de pictograma	metal 0.87 · plastico 0.13		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	12	CHAPA	conta	METAL	Placa de pictograma	metal 0.64 · plastico 0.36		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	13	CHAPA	conta	METAL	Placa de pictograma	metal 0.64 · plastico 0.36		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	14	PLASTICO	conta	METAL	Placa de pictograma	plastico 0.72 · metal 0.28		
+decoracao	placa_de_pictograma	PLACA_DE_PICTOGRAMA	15	PLASTICO	conta	METAL	Placa de pictograma	plastico 0.72 · metal 0.28		
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	0	CHAPA	agente	METAL	Carrinho de bagagem	metal 0.56 · borracha 0.26		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	1	CHAPA	agente	METAL	Carrinho de bagagem	plastico 0.37 · metal 0.21		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	2	CHAPA	agente	METAL	Carrinho de bagagem	metal 0.48 · borracha 0.22		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	3	CHAPA	agente	METAL	Carrinho de bagagem	metal 0.64 · borracha 0.36		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	4	CHAPA	agente	METAL	Carrinho de bagagem	metal 0.60 · borracha 0.21		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	carrinho_de_bagagem	CARRINHO_DE_BAGAGEM	5	CHAPA	agente	METAL	Carrinho de bagagem	metal 0.69 · borracha 0.31		o carrinho de chapa galvanizada; as malas em cima mudam com a variante
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	0	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.97 · grade 0.02		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	1	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.96 · borracha 0.02		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	2	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.99 · grade 0.01		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	3	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.99 · borracha 0.01		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	4	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.97 · grade 0.02		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	5	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 1.00 · indefinido 0.00		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	6	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 1.00 · indefinido 0.00		
+decoracao	prensa_excentrica	PRENSA_EXCENTRICA	7	ACO_PESADO	conta	METAL	Prensa excêntrica (parada)	metal 0.98 · borracha 0.01		
+decoracao	posto_de_solda	POSTO_DE_SOLDA	0	PLASTICO	agente	METAL	Posto de solda	metal 0.54 · plastico 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	1	PLASTICO	agente	METAL	Posto de solda	metal 0.54 · plastico 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	2	PLASTICO	agente	METAL	Posto de solda	metal 0.54 · plastico 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	3	PLASTICO	agente	METAL	Posto de solda	metal 0.54 · plastico 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	4	PLASTICO	agente	METAL	Posto de solda	metal 0.54 · plastico 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	5	PLASTICO	agente	METAL	Posto de solda	plastico 0.53 · metal 0.44		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	6	CHAPA	agente	METAL	Posto de solda	metal 0.79 · borracha 0.21		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	7	CHAPA	agente	METAL	Posto de solda	metal 0.79 · borracha 0.21		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	8	CHAPA	agente	METAL	Posto de solda	metal 0.98 · borracha 0.02		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	9	CHAPA	agente	METAL	Posto de solda	metal 0.98 · borracha 0.02		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	10	CHAPA	agente	METAL	Posto de solda	metal 0.87 · borracha 0.11		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	11	CHAPA	agente	METAL	Posto de solda	metal 0.84 · borracha 0.13		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	posto_de_solda	POSTO_DE_SOLDA	12	CHAPA	agente	METAL	Posto de solda	metal 0.86 · borracha 0.11		do 0 ao 5, a cortina de solda (as tiras de PVC); do 6 ao 12, a máquina e os cilindros
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	0	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	1	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 0.60 · papel 0.40		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	2	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 0.61 · papel 0.39		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	3	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 0.62 · plastico 0.38		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	4	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	5	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	6	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	7	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	8	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 0.79 · papel 0.21		
+decoracao	esteira_de_roletes	ESTEIRA_DE_ROLETES	9	CHAPA	conta	METAL	Esteira de roletes (parada)	metal 1.00 · indefinido 0.00		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	0	CHAPA	conta	METAL	Relógio de ponto	metal 0.95 · plastico 0.05		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	1	CHAPA	conta	METAL	Relógio de ponto	metal 0.95 · plastico 0.05		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	2	CHAPA	conta	METAL	Relógio de ponto	metal 0.95 · plastico 0.05		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	3	CHAPA	conta	METAL	Relógio de ponto	metal 0.95 · plastico 0.05		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	4	CHAPA	conta	METAL	Relógio de ponto	metal 1.00 · plastico 0.00		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	5	CHAPA	conta	METAL	Relógio de ponto	metal 1.00 · plastico 0.00		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	6	CHAPA	conta	METAL	Relógio de ponto	metal 0.79 · entulho 0.21		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	7	CHAPA	conta	METAL	Relógio de ponto	metal 0.79 · entulho 0.21		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	8	PAPEL	conta	METAL	Relógio de ponto	papel 1.00 · indefinido 0.00		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	9	PAPEL	conta	METAL	Relógio de ponto	papel 1.00 · indefinido 0.00		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	10	CHAPA	conta	METAL	Relógio de ponto	metal 0.59 · plastico 0.39		
+decoracao	relogio_de_ponto	RELOGIO_DE_PONTO	11	CHAPA	conta	METAL	Relógio de ponto	metal 0.54 · plastico 0.30		
+decoracao	epis_largados	EPIS_LARGADOS	0	TECIDO	conta	METAL	EPIs largados	tecido 0.54 · borracha 0.21		
+decoracao	epis_largados	EPIS_LARGADOS	1	PLASTICO	conta	METAL	EPIs largados	plastico 0.94 · tecido 0.06		
+decoracao	epis_largados	EPIS_LARGADOS	2	PLASTICO	conta	METAL	EPIs largados	plastico 0.94 · tecido 0.06		
+decoracao	epis_largados	EPIS_LARGADOS	3	PLASTICO	conta	METAL	EPIs largados	plastico 0.94 · tecido 0.06		
+decoracao	epis_largados	EPIS_LARGADOS	4	PLASTICO	conta	METAL	EPIs largados	plastico 0.94 · tecido 0.06		
+decoracao	epis_largados	EPIS_LARGADOS	5	PLASTICO	conta	METAL	EPIs largados	plastico 0.94 · tecido 0.06		
+decoracao	epis_largados	EPIS_LARGADOS	6	TECIDO	conta	METAL	EPIs largados	tecido 1.00 · indefinido 0.00		
+decoracao	epis_largados	EPIS_LARGADOS	7	PLASTICO	conta	METAL	EPIs largados	plastico 1.00 · indefinido 0.00		
+decoracao	epis_largados	EPIS_LARGADOS	8	PLASTICO	conta	METAL	EPIs largados	plastico 1.00 · indefinido 0.00		
+decoracao	epis_largados	EPIS_LARGADOS	9	PLASTICO	conta	METAL	EPIs largados	plastico 0.53 · tecido 0.29		
+decoracao	epis_largados	EPIS_LARGADOS	10	PLASTICO	conta	METAL	EPIs largados	plastico 0.59 · tecido 0.41		
+decoracao	epis_largados	EPIS_LARGADOS	11	TECIDO	agente	METAL	EPIs largados	tecido 0.44 · plastico 0.32		o 11, a botina e a luva de raspa (o couro)
+decoracao	epis_largados	EPIS_LARGADOS	12	PLASTICO	conta	METAL	EPIs largados	plastico 0.59 · tecido 0.22		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	0	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · plastico 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	1	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · plastico 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	2	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · plastico 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	3	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · papel 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	4	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · papel 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	5	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.87 · papel 0.05		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	6	SACO	conta	WOOD	Saco de lixo rasgado	saco 1.00 · indefinido 0.00		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	7	SACO	conta	WOOD	Saco de lixo rasgado	saco 1.00 · indefinido 0.00		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	8	SACO	conta	WOOD	Saco de lixo rasgado	saco 1.00 · indefinido 0.00		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	9	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.95 · papel 0.03		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	10	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.95 · papel 0.03		
+decoracao	saco_de_lixo_rasgado	SACO_DE_LIXO_RASGADO	11	SACO	conta	WOOD	Saco de lixo rasgado	saco 0.95 · papel 0.03		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	0	VIDRO	conta	METAL	Casco de garrafa	vidro 0.59 · plastico 0.32		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	1	VIDRO	conta	METAL	Casco de garrafa	vidro 0.84 · plastico 0.16		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	2	VIDRO	conta	METAL	Casco de garrafa	vidro 0.64 · plastico 0.20		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	3	VIDRO	conta	METAL	Casco de garrafa	vidro 0.86 · plastico 0.14		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	4	VIDRO	conta	METAL	Casco de garrafa	vidro 1.00 · indefinido 0.00		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	5	VIDRO	conta	METAL	Casco de garrafa	vidro 0.84 · plastico 0.16		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	6	VIDRO	conta	METAL	Casco de garrafa	vidro 0.77 · plastico 0.23		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	7	VIDRO	conta	METAL	Casco de garrafa	vidro 1.00 · indefinido 0.00		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	8	VIDRO	conta	METAL	Casco de garrafa	vidro 1.00 · indefinido 0.00		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	9	VIDRO	conta	METAL	Casco de garrafa	vidro 1.00 · indefinido 0.00		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	10	VIDRO	conta	METAL	Casco de garrafa	vidro 1.00 · indefinido 0.00		
+decoracao	casco_de_garrafa	CASCO_DE_GARRAFA	11	VIDRO	conta	METAL	Casco de garrafa	vidro 0.91 · plastico 0.09		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	0	PLASTICO	conta	WOOD	Copo descartável	plastico 0.65 · papel 0.35		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	1	PLASTICO	conta	WOOD	Copo descartável	plastico 1.00 · indefinido 0.00		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	2	PLASTICO	conta	WOOD	Copo descartável	plastico 0.92 · papel 0.08		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	3	PLASTICO	conta	WOOD	Copo descartável	plastico 0.94 · papel 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	4	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	5	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	6	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	7	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	8	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	9	PAPEL	conta	WOOD	Copo descartável	papel 0.94 · plastico 0.06		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	10	PAPEL	conta	WOOD	Copo descartável	papel 1.00 · indefinido 0.00		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	11	VIDRO	conta	WOOD	Copo descartável	vidro 0.66 · papel 0.34		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	12	VIDRO	conta	WOOD	Copo descartável	vidro 0.80 · papel 0.20		
+decoracao	copo_descartavel	COPO_DESCARTAVEL	13	PLASTICO	conta	WOOD	Copo descartável	plastico 0.76 · papel 0.24		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	0	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	1	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	2	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	3	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	4	PLASTICO	conta	WOOD	Embalagem de comida	plastico 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	5	PLASTICO	conta	WOOD	Embalagem de comida	plastico 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	6	PLASTICO	conta	WOOD	Embalagem de comida	plastico 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	7	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	8	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	9	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	10	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	11	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	12	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	embalagem_de_comida	EMBALAGEM_DE_COMIDA	13	PAPEL	conta	WOOD	Embalagem de comida	papel 1.00 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	0	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	1	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	2	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	3	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	4	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	5	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	6	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	7	SACO	conta	WOOD	Sacola enganchada	saco 1.00 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	8	SACO	conta	WOOD	Sacola enganchada	saco 1.00 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	9	SACO	conta	WOOD	Sacola enganchada	saco 0.70 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	10	SACO	conta	WOOD	Sacola enganchada	saco 1.00 · indefinido 0.00		
+decoracao	sacola_enganchada	SACOLA_ENGANCHADA	11	SACO	conta	WOOD	Sacola enganchada	saco 1.00 · indefinido 0.00		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	0	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	1	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 1.00 · metal 0.00		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	2	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.99 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	3	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · papel 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	4	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	5	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 1.00 · metal 0.00		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	6	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.99 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	7	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · papel 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	8	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	9	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 1.00 · metal 0.00		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	10	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.99 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	11	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · papel 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	12	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	13	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 1.00 · metal 0.00		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	14	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.99 · vidro 0.01		
+decoracao	lixo_acumulado	LIXO_ACUMULADO	15	ENTULHO	conta	WOOD	Lixo acumulado pelo vento	entulho 0.98 · papel 0.01		
+decoracao	guarda_chuva	GUARDA_CHUVA	0	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.76 · metal 0.14		
+decoracao	guarda_chuva	GUARDA_CHUVA	1	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.76 · metal 0.14		
+decoracao	guarda_chuva	GUARDA_CHUVA	2	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.65 · metal 0.28		
+decoracao	guarda_chuva	GUARDA_CHUVA	3	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.65 · metal 0.28		
+decoracao	guarda_chuva	GUARDA_CHUVA	4	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.65 · metal 0.28		
+decoracao	guarda_chuva	GUARDA_CHUVA	5	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.71 · metal 0.24		
+decoracao	guarda_chuva	GUARDA_CHUVA	6	TECIDO	conta	WOOD	Guarda-chuva perdido	tecido 0.71 · metal 0.24		
+decoracao	guarda_chuva	GUARDA_CHUVA	7	METAL_MIUDO	agente	WOOD	Guarda-chuva perdido	metal 0.91 · plastico 0.09		o 7 é só a armação
+decoracao	objeto_perdido	OBJETO_PERDIDO	0	BORRACHA	conta	WOOD	Objeto perdido	borracha 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	1	BORRACHA	conta	WOOD	Objeto perdido	borracha 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	2	BORRACHA	conta	WOOD	Objeto perdido	borracha 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	3	BORRACHA	conta	WOOD	Objeto perdido	borracha 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	4	TECIDO	agente	WOOD	Objeto perdido	tecido 0.55 · plastico 0.41		o 4, o 5 e o 6, o tênis (o pano por cima)
+decoracao	objeto_perdido	OBJETO_PERDIDO	5	TECIDO	agente	WOOD	Objeto perdido	tecido 0.55 · plastico 0.41		o 4, o 5 e o 6, o tênis (o pano por cima)
+decoracao	objeto_perdido	OBJETO_PERDIDO	6	TECIDO	agente	WOOD	Objeto perdido	plastico 0.55 · tecido 0.45		o 4, o 5 e o 6, o tênis (o pano por cima)
+decoracao	objeto_perdido	OBJETO_PERDIDO	7	TECIDO	conta	WOOD	Objeto perdido	tecido 0.63 · borracha 0.29		
+decoracao	objeto_perdido	OBJETO_PERDIDO	8	TECIDO	conta	WOOD	Objeto perdido	tecido 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	9	TECIDO	conta	WOOD	Objeto perdido	tecido 1.00 · indefinido 0.00		
+decoracao	objeto_perdido	OBJETO_PERDIDO	10	TECIDO	conta	WOOD	Objeto perdido	tecido 1.00 · indefinido 0.00		
+decoracao	guarda_sol	GUARDA_SOL	0	TECIDO	conta	WOOD	Guarda-sol	tecido 0.76 · metal 0.15		
+decoracao	guarda_sol	GUARDA_SOL	1	TECIDO	conta	WOOD	Guarda-sol	tecido 0.76 · metal 0.15		
+decoracao	guarda_sol	GUARDA_SOL	2	TECIDO	conta	WOOD	Guarda-sol	tecido 0.76 · metal 0.15		
+decoracao	guarda_sol	GUARDA_SOL	3	TECIDO	conta	WOOD	Guarda-sol	tecido 0.76 · metal 0.15		
+decoracao	guarda_sol	GUARDA_SOL	4	TECIDO	conta	WOOD	Guarda-sol	tecido 0.76 · metal 0.15		
+decoracao	guarda_sol	GUARDA_SOL	5	TECIDO	agente	WOOD	Guarda-sol	tecido 0.44 · plastico 0.41		o 5 e o 6, a lona fechada; o 7 é só o mastro e o pé
+decoracao	guarda_sol	GUARDA_SOL	6	TECIDO	agente	WOOD	Guarda-sol	tecido 0.44 · plastico 0.41		o 5 e o 6, a lona fechada; o 7 é só o mastro e o pé
+decoracao	guarda_sol	GUARDA_SOL	7	METAL_MIUDO	agente	WOOD	Guarda-sol	metal 0.58 · plastico 0.42		o 5 e o 6, a lona fechada; o 7 é só o mastro e o pé
+decoracao	guarda_sol	GUARDA_SOL	8	TECIDO	conta	WOOD	Guarda-sol	tecido 0.82 · plastico 0.12		
+decoracao	guarda_sol	GUARDA_SOL	9	TECIDO	conta	WOOD	Guarda-sol	tecido 0.82 · plastico 0.12		
+decoracao	guarda_sol	GUARDA_SOL	10	TECIDO	conta	WOOD	Guarda-sol	tecido 0.59 · plastico 0.23		
+decoracao	guarda_sol	GUARDA_SOL	11	TECIDO	conta	WOOD	Guarda-sol	tecido 0.59 · plastico 0.23		
+decoracao	guarda_sol	GUARDA_SOL	12	PLASTICO	conta	WOOD	Guarda-sol	plastico 0.64 · tecido 0.21		
+decoracao	folha_presa	FOLHA_PRESA	0	PAPEL	conta	WOOD	Folha de jornal presa	papel 0.70 · indefinido 0.00		
+decoracao	folha_presa	FOLHA_PRESA	1	PAPEL	conta	WOOD	Folha de jornal presa	papel 0.70 · indefinido 0.00		
+decoracao	folha_presa	FOLHA_PRESA	2	PAPEL	conta	WOOD	Folha de jornal presa	papel 0.70 · indefinido 0.00		
+decoracao	folha_presa	FOLHA_PRESA	3	PAPEL	conta	WOOD	Folha de jornal presa	papel 0.70 · indefinido 0.00		
+decoracao	folha_presa	FOLHA_PRESA	4	PAPEL	conta	WOOD	Folha de jornal presa	papel 0.70 · indefinido 0.00		
+decoracao	folha_presa	FOLHA_PRESA	5	PAPEL	conta	WOOD	Folha de jornal presa	papel 1.00 · indefinido 0.00		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	0	CHAPA	conta	METAL	Balcão refrigerado	metal 0.65 · vidro 0.32		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	1	CHAPA	conta	METAL	Balcão refrigerado	metal 0.67 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	2	CHAPA	conta	METAL	Balcão refrigerado	metal 0.67 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	3	CHAPA	conta	METAL	Balcão refrigerado	metal 0.67 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	4	CHAPA	conta	METAL	Balcão refrigerado	metal 0.67 · vidro 0.33		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	5	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	6	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	7	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	8	CHAPA	conta	METAL	Balcão refrigerado	metal 0.72 · vidro 0.28		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	9	CHAPA	conta	METAL	Balcão refrigerado	metal 0.71 · vidro 0.29		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	10	CHAPA	conta	METAL	Balcão refrigerado	metal 0.71 · vidro 0.29		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	11	CHAPA	conta	METAL	Balcão refrigerado	metal 0.70 · vidro 0.30		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	12	CHAPA	conta	METAL	Balcão refrigerado	metal 0.67 · vidro 0.31		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	13	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.30		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	14	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.30		
+decoracao	balcao_refrigerado	BALCAO_REFRIGERADO	15	CHAPA	conta	METAL	Balcão refrigerado	metal 0.69 · vidro 0.30		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	0	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.80 · entulho 0.19		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	1	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.79 · entulho 0.20		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	2	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.78 · entulho 0.20		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	3	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.79 · entulho 0.20		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	4	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.82 · entulho 0.15		
+decoracao	forno_de_padaria	FORNO_DE_PADARIA	5	ACO_PESADO	conta	METAL	Forno de padaria (frio)	metal 0.80 · entulho 0.20		
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	0	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.56 · plastico 0.44		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	1	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.56 · plastico 0.44		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	2	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.56 · plastico 0.44		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	3	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.51 · plastico 0.49		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	4	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.51 · plastico 0.49		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	5	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.51 · plastico 0.49		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	6	METAL_MIUDO	agente	METAL	Manequim desmontado	metal 1.00 · indefinido 0.00		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	7	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.48 · plastico 0.31		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	manequim_desmontado	MANEQUIM_DESMONTADO	8	PLASTICO	agente	METAL	Manequim desmontado	tecido 0.48 · plastico 0.31		as peças do manequim (a roupa é fina); o 6 é só o pé de ferro
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	0	PAPEL	conta	WOOD	Cédulas espalhadas	papel 0.70 · indefinido 0.00		
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	1	PAPEL	conta	WOOD	Cédulas espalhadas	papel 0.70 · indefinido 0.00		
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	2	PAPEL	conta	WOOD	Cédulas espalhadas	papel 0.70 · indefinido 0.00		
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	3	PAPEL	conta	WOOD	Cédulas espalhadas	papel 1.00 · indefinido 0.00		
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	4	PAPEL	conta	WOOD	Cédulas espalhadas	papel 1.00 · indefinido 0.00		
+decoracao	cedulas_espalhadas	CEDULAS_ESPALHADAS	5	PAPEL	conta	WOOD	Cédulas espalhadas	papel 0.70 · indefinido 0.00		
+decoracao	armario_aereo	ARMARIO_AEREO	0	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 1.00 · metal 0.00		
+decoracao	armario_aereo	ARMARIO_AEREO	1	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 1.00 · metal 0.00		
+decoracao	armario_aereo	ARMARIO_AEREO	2	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 1.00 · metal 0.00		
+decoracao	armario_aereo	ARMARIO_AEREO	3	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 0.94 · ceramica 0.06		
+decoracao	armario_aereo	ARMARIO_AEREO	4	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 0.94 · ceramica 0.06		
+decoracao	armario_aereo	ARMARIO_AEREO	5	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 1.00 · metal 0.00		
+decoracao	armario_aereo	ARMARIO_AEREO	6	MADEIRA	conta	WOOD	Armário aéreo de cozinha	madeira 0.87 · vidro 0.12		
+decoracao	cadeira_de_fio	CADEIRA_DE_FIO	0	METAL_MIUDO	agente	METAL	Cadeira de fio	metal 0.55 · plastico 0.45		a armação de ferro fino; os fios de plástico são a trama
+decoracao	cadeira_de_fio	CADEIRA_DE_FIO	1	METAL_MIUDO	agente	METAL	Cadeira de fio	metal 0.55 · plastico 0.45		a armação de ferro fino; os fios de plástico são a trama
+decoracao	cadeira_de_fio	CADEIRA_DE_FIO	2	METAL_MIUDO	agente	METAL	Cadeira de fio	metal 0.55 · plastico 0.45		a armação de ferro fino; os fios de plástico são a trama
+decoracao	cadeira_de_fio	CADEIRA_DE_FIO	3	METAL_MIUDO	agente	METAL	Cadeira de fio	metal 0.55 · plastico 0.45		a armação de ferro fino; os fios de plástico são a trama
+decoracao	cadeira_de_fio	CADEIRA_DE_FIO	4	METAL_MIUDO	agente	METAL	Cadeira de fio	metal 1.00 · indefinido 0.00		a armação de ferro fino; os fios de plástico são a trama
+decoracao	rede_de_dormir	REDE_DE_DORMIR	0	TECIDO	conta	WOOD	Rede de dormir	tecido 0.94 · metal 0.06		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	1	TECIDO	conta	WOOD	Rede de dormir	tecido 1.00 · indefinido 0.00		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	2	TECIDO	conta	WOOD	Rede de dormir	tecido 1.00 · indefinido 0.00		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	3	TECIDO	conta	WOOD	Rede de dormir	tecido 0.94 · metal 0.06		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	4	TECIDO	conta	WOOD	Rede de dormir	tecido 1.00 · indefinido 0.00		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	5	TECIDO	conta	WOOD	Rede de dormir	tecido 0.97 · metal 0.03		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	6	TECIDO	conta	WOOD	Rede de dormir	tecido 1.00 · indefinido 0.00		
+decoracao	rede_de_dormir	REDE_DE_DORMIR	7	TECIDO	conta	WOOD	Rede de dormir	tecido 1.00 · indefinido 0.00		
+decoracao	churrasqueira	CHURRASQUEIRA	0	ENTULHO	conta	METAL	Churrasqueira (fria)	entulho 0.99 · grade 0.01		
+decoracao	churrasqueira	CHURRASQUEIRA	1	ENTULHO	conta	METAL	Churrasqueira (fria)	entulho 1.00 · indefinido 0.00		
+decoracao	churrasqueira	CHURRASQUEIRA	2	ENTULHO	conta	METAL	Churrasqueira (fria)	entulho 1.00 · indefinido 0.00		
+decoracao	churrasqueira	CHURRASQUEIRA	3	ENTULHO	conta	METAL	Churrasqueira (fria)	entulho 0.99 · grade 0.01		
+decoracao	churrasqueira	CHURRASQUEIRA	4	CHAPA	conta	METAL	Churrasqueira (fria)	metal 0.68 · grade 0.27		
+decoracao	churrasqueira	CHURRASQUEIRA	5	CHAPA	conta	METAL	Churrasqueira (fria)	metal 0.79 · grade 0.11		
+decoracao	churrasqueira	CHURRASQUEIRA	6	CHAPA	conta	METAL	Churrasqueira (fria)	metal 0.73 · grade 0.22		
+decoracao	churrasqueira	CHURRASQUEIRA	7	CHAPA	conta	METAL	Churrasqueira (fria)	metal 0.87 · entulho 0.13		
+decoracao	churrasqueira	CHURRASQUEIRA	8	ENTULHO	conta	METAL	Churrasqueira (fria)	entulho 0.97 · grade 0.03		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	0	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · metal 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	1	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · metal 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	2	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · metal 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	3	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · metal 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	4	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 0.83 · plastico 0.17		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	5	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 0.83 · plastico 0.17		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	6	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 0.83 · plastico 0.17		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	7	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 0.83 · plastico 0.17		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	8	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · indefinido 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	9	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · indefinido 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	10	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · indefinido 0.00		
+decoracao	bau_de_brinquedos	BAU_DE_BRINQUEDOS	11	MADEIRA	conta	WOOD	Baú de brinquedos	madeira 1.00 · indefinido 0.00		
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	0	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	1	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	2	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	3	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 0.49 · madeira 0.45		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	4	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	5	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	6	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 1.00 · indefinido 0.00		os brinquedos de plástico; o xilofone é pequeno
+decoracao	brinquedos_no_chao	BRINQUEDOS_NO_CHAO	7	PLASTICO	agente	WOOD	Brinquedos no chão	plastico 0.97 · borracha 0.03		os brinquedos de plástico; o xilofone é pequeno
+decoracao	mesinha_infantil	MESINHA_INFANTIL	0	PLASTICO	conta	METAL	Mesinha infantil	plastico 1.00 · indefinido 0.00		
+decoracao	mesinha_infantil	MESINHA_INFANTIL	1	PLASTICO	conta	METAL	Mesinha infantil	plastico 1.00 · indefinido 0.00		
+decoracao	mesinha_infantil	MESINHA_INFANTIL	2	PLASTICO	conta	METAL	Mesinha infantil	plastico 1.00 · indefinido 0.00		
+decoracao	betoneira	BETONEIRA	0	CHAPA	conta	METAL	Betoneira (parada)	metal 0.88 · borracha 0.11		
+decoracao	betoneira	BETONEIRA	1	CHAPA	conta	METAL	Betoneira (parada)	metal 0.88 · borracha 0.11		
+decoracao	betoneira	BETONEIRA	2	CHAPA	conta	METAL	Betoneira (parada)	metal 0.88 · borracha 0.11		
+decoracao	betoneira	BETONEIRA	3	CHAPA	conta	METAL	Betoneira (parada)	metal 0.80 · entulho 0.10		
+decoracao	betoneira	BETONEIRA	4	CHAPA	conta	METAL	Betoneira (parada)	metal 0.80 · entulho 0.10		
+decoracao	betoneira	BETONEIRA	5	CHAPA	conta	METAL	Betoneira (parada)	metal 0.90 · entulho 0.10		
+decoracao	betoneira	BETONEIRA	6	CHAPA	conta	METAL	Betoneira (parada)	metal 0.86 · borracha 0.12		
+decoracao	betoneira	BETONEIRA	7	CHAPA	conta	METAL	Betoneira (parada)	metal 0.78 · entulho 0.11		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	0	CHAPA	conta	METAL	Carrinho de mão	metal 0.82 · borracha 0.18		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	1	CHAPA	conta	METAL	Carrinho de mão	metal 0.51 · entulho 0.35		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	2	CHAPA	conta	METAL	Carrinho de mão	metal 0.53 · entulho 0.32		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	3	CHAPA	conta	METAL	Carrinho de mão	metal 0.60 · papel 0.25		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	4	CHAPA	conta	METAL	Carrinho de mão	metal 0.85 · borracha 0.15		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	5	CHAPA	conta	METAL	Carrinho de mão	metal 0.86 · borracha 0.14		
+decoracao	carrinho_de_mao	CARRINHO_DE_MAO	6	CHAPA	conta	METAL	Carrinho de mão	metal 0.93 · borracha 0.07		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	0	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	1	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	2	ENTULHO	conta	METAL	Material de obra	entulho 0.95 · papel 0.05		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	3	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	4	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	5	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	6	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	7	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	8	ENTULHO	conta	METAL	Material de obra	entulho 1.00 · indefinido 0.00		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	9	ENTULHO	conta	METAL	Material de obra	entulho 0.91 · madeira 0.09		
+decoracao	material_de_obra	MATERIAL_DE_OBRA	10	ENTULHO	conta	METAL	Material de obra	entulho 0.80 · madeira 0.20		
+decoracao	bandeirinhas	BANDEIRINHAS	0	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.72 · papel 0.28		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	1	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.65 · papel 0.35		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	2	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.66 · papel 0.34		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	3	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.65 · papel 0.35		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	4	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.68 · papel 0.32		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	5	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.65 · papel 0.35		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	6	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	7	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	8	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	9	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	10	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	11	TECIDO	conta	WOOD	Bandeirinhas	tecido 1.00 · indefinido 0.00		
+decoracao	bandeirinhas	BANDEIRINHAS	12	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.70 · papel 0.30		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	13	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.58 · papel 0.42		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	14	PAPEL	agente	WOOD	Bandeirinhas	tecido 0.74 · papel 0.26		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	bandeirinhas	BANDEIRINHAS	15	PAPEL	agente	WOOD	Bandeirinhas	papel 0.52 · tecido 0.48		as bandeirinhas de papel de seda; o barbante sozinho (do 6 ao 11) é pano
+decoracao	lenha_empilhada	LENHA_EMPILHADA	0	MADEIRA	conta	WOOD	Lenha empilhada (apagada)	madeira 1.00 · indefinido 0.00		
+decoracao	lenha_empilhada	LENHA_EMPILHADA	1	MADEIRA	conta	WOOD	Lenha empilhada (apagada)	madeira 1.00 · indefinido 0.00		
+decoracao	lenha_empilhada	LENHA_EMPILHADA	2	MADEIRA	conta	WOOD	Lenha empilhada (apagada)	madeira 1.00 · indefinido 0.00		
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	0	CHAPA	agente	METAL	Carrinho ambulante	metal 0.68 · borracha 0.18		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	1	CHAPA	agente	METAL	Carrinho ambulante	metal 0.69 · borracha 0.18		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	2	CHAPA	agente	METAL	Carrinho ambulante	metal 0.72 · borracha 0.18		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	3	CHAPA	agente	METAL	Carrinho ambulante	metal 0.81 · vidro 0.12		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	4	CHAPA	agente	METAL	Carrinho ambulante	metal 0.87 · tecido 0.10		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	5	CHAPA	agente	METAL	Carrinho ambulante	metal 0.89 · tecido 0.09		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	6	CHAPA	agente	METAL	Carrinho ambulante	metal 0.52 · tecido 0.46		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	7	PLASTICO	agente	METAL	Carrinho ambulante	tecido 0.49 · plastico 0.30		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	8	PLASTICO	agente	METAL	Carrinho ambulante	plastico 0.59 · metal 0.21		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	9	PLASTICO	agente	METAL	Carrinho ambulante	plastico 0.58 · metal 0.30		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	carrinho_ambulante	CARRINHO_AMBULANTE	10	CHAPA	agente	METAL	Carrinho ambulante	metal 0.66 · borracha 0.22		o carrinho de chapa; o 7, o 8 e o 9 são a caixa de isopor no carrinho
+decoracao	estante_de_partitura	ESTANTE_DE_PARTITURA	0	METAL_MIUDO	conta	METAL	Estante de partitura	metal 1.00 · indefinido 0.00		
+decoracao	estante_de_partitura	ESTANTE_DE_PARTITURA	1	METAL_MIUDO	conta	METAL	Estante de partitura	metal 0.88 · papel 0.12		
+decoracao	estante_de_partitura	ESTANTE_DE_PARTITURA	2	METAL_MIUDO	conta	METAL	Estante de partitura	metal 1.00 · indefinido 0.00		
+decoracao	caldeirao_basculante	CALDEIRAO_BASCULANTE	0	ACO_PESADO	conta	METAL	Caldeirão basculante	metal 1.00 · indefinido 0.00		
+decoracao	caldeirao_basculante	CALDEIRAO_BASCULANTE	1	ACO_PESADO	conta	METAL	Caldeirão basculante	metal 1.00 · indefinido 0.00		
+decoracao	caldeirao_basculante	CALDEIRAO_BASCULANTE	2	ACO_PESADO	conta	METAL	Caldeirão basculante	metal 1.00 · indefinido 0.00		
+decoracao	caldeirao_basculante	CALDEIRAO_BASCULANTE	3	ACO_PESADO	conta	METAL	Caldeirão basculante	metal 1.00 · indefinido 0.00		
+decoracao	caldeirao_basculante	CALDEIRAO_BASCULANTE	4	ACO_PESADO	conta	METAL	Caldeirão basculante	metal 1.00 · indefinido 0.00		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	0	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.63 · grade 0.36		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	1	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.63 · grade 0.36		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	2	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.62 · grade 0.36		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	3	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.66 · grade 0.33		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	4	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.61 · grade 0.36		
+decoracao	plataforma_de_manutencao	PLATAFORMA_DE_MANUTENCAO	5	CHAPA	conta	METAL	Plataforma de manutenção	metal 0.65 · grade 0.33		
+decoracao	console_de_radar	CONSOLE_DE_RADAR	0	CHAPA	conta	METAL	Console de radar	metal 0.96 · vidro 0.04		
+decoracao	console_de_radar	CONSOLE_DE_RADAR	1	CHAPA	conta	METAL	Console de radar	metal 0.96 · vidro 0.04		
+decoracao	console_de_radar	CONSOLE_DE_RADAR	2	CHAPA	conta	METAL	Console de radar	metal 1.00 · plastico 0.00		
+decoracao	console_de_radar	CONSOLE_DE_RADAR	3	CHAPA	conta	METAL	Console de radar	metal 0.95 · vidro 0.05		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	0	CHAPA	conta	METAL	Passarela rolante	metal 0.63 · vidro 0.23		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	1	CHAPA	conta	METAL	Passarela rolante	metal 0.70 · vidro 0.17		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	2	CHAPA	conta	METAL	Passarela rolante	metal 0.64 · vidro 0.27		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	3	CHAPA	conta	METAL	Passarela rolante	metal 0.60 · vidro 0.24		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	4	CHAPA	conta	METAL	Passarela rolante	metal 0.69 · vidro 0.17		
+decoracao	esteira_rolante_plana	ESTEIRA_ROLANTE_PLANA	5	CHAPA	conta	METAL	Passarela rolante	metal 0.59 · vidro 0.21		
+decoracao	maquina_de_embalar_malas	MAQUINA_DE_EMBALAR_MALAS	0	CHAPA	conta	METAL	Máquina de embalar malas	metal 0.97 · saco 0.03		
+decoracao	maquina_de_embalar_malas	MAQUINA_DE_EMBALAR_MALAS	1	CHAPA	conta	METAL	Máquina de embalar malas	metal 0.94 · saco 0.06		
+decoracao	maquina_de_embalar_malas	MAQUINA_DE_EMBALAR_MALAS	2	CHAPA	conta	METAL	Máquina de embalar malas	metal 1.00 · indefinido 0.00		
+decoracao	maquina_de_embalar_malas	MAQUINA_DE_EMBALAR_MALAS	3	CHAPA	conta	METAL	Máquina de embalar malas	metal 0.73 · saco 0.27		
+decoracao	maquina_de_embalar_malas	MAQUINA_DE_EMBALAR_MALAS	4	CHAPA	conta	METAL	Máquina de embalar malas	metal 0.97 · saco 0.03		
+decoracao	guarda_volumes	GUARDA_VOLUMES	0	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	1	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	2	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	3	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	4	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	5	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	6	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	7	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	8	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	9	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	10	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	guarda_volumes	GUARDA_VOLUMES	11	CHAPA	conta	METAL	Guarda-volumes	metal 1.00 · indefinido 0.00		
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	0	PLASTICO	agente	METAL	Torre de perfumes	plastico 0.52 · vidro 0.43		a torre de acrílico; os frascos são miúdos
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	1	PLASTICO	agente	METAL	Torre de perfumes	plastico 0.52 · vidro 0.43		a torre de acrílico; os frascos são miúdos
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	2	PLASTICO	agente	METAL	Torre de perfumes	vidro 0.54 · plastico 0.40		a torre de acrílico; os frascos são miúdos
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	3	PLASTICO	agente	METAL	Torre de perfumes	plastico 0.83 · vidro 0.17		a torre de acrílico; os frascos são miúdos
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	4	PLASTICO	agente	METAL	Torre de perfumes	plastico 0.83 · vidro 0.17		a torre de acrílico; os frascos são miúdos
+decoracao	torre_de_perfumes	TORRE_DE_PERFUMES	5	PLASTICO	agente	METAL	Torre de perfumes	vidro 0.54 · plastico 0.38		a torre de acrílico; os frascos são miúdos
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	0	CHAPA	conta	METAL	Expositor de revistas	metal 0.90 · papel 0.10		
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	1	CHAPA	conta	METAL	Expositor de revistas	metal 0.82 · papel 0.18		
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	2	CHAPA	conta	METAL	Expositor de revistas	metal 1.00 · indefinido 0.00		
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	3	CHAPA	conta	METAL	Expositor de revistas	metal 0.82 · papel 0.18		
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	4	CHAPA	conta	METAL	Expositor de revistas	metal 0.78 · papel 0.22		
+decoracao	expositor_de_revistas	EXPOSITOR_DE_REVISTAS	5	CHAPA	conta	METAL	Expositor de revistas	metal 0.97 · papel 0.03		
+decoracao	cabine_de_imigracao	CABINE_DE_IMIGRACAO	0	PLASTICO	conta	METAL	Cabine da imigração	plastico 0.92 · vidro 0.05		
+decoracao	cabine_de_imigracao	CABINE_DE_IMIGRACAO	1	PLASTICO	conta	METAL	Cabine da imigração	plastico 0.92 · vidro 0.05		
+decoracao	cabine_de_imigracao	CABINE_DE_IMIGRACAO	2	PLASTICO	conta	METAL	Cabine da imigração	plastico 0.90 · vidro 0.06		
+decoracao	cabine_de_imigracao	CABINE_DE_IMIGRACAO	3	PLASTICO	conta	METAL	Cabine da imigração	plastico 0.90 · vidro 0.05		
+decoracao	cabine_de_imigracao	CABINE_DE_IMIGRACAO	4	PLASTICO	conta	METAL	Cabine da imigração	plastico 0.88 · vidro 0.07		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	0	ACO_PESADO	conta	METAL	Macaco de avião	metal 0.94 · borracha 0.06		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	1	ACO_PESADO	conta	METAL	Macaco de avião	metal 0.94 · borracha 0.06		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	2	ACO_PESADO	conta	METAL	Macaco de avião	metal 1.00 · indefinido 0.00		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	3	ACO_PESADO	conta	METAL	Macaco de avião	metal 0.89 · borracha 0.11		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	4	ACO_PESADO	conta	METAL	Macaco de avião	metal 1.00 · indefinido 0.00		
+decoracao	macaco_de_aviao	MACACO_DE_AVIAO	5	ACO_PESADO	conta	METAL	Macaco de avião	metal 0.81 · borracha 0.19		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	0	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	1	PLASTICO	conta	METAL	Medidor de bagagem	plastico 0.60 · metal 0.40		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	2	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	3	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	4	PLASTICO	conta	METAL	Medidor de bagagem	plastico 0.60 · metal 0.40		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	5	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	6	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	7	PLASTICO	conta	METAL	Medidor de bagagem	plastico 0.60 · metal 0.40		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	8	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	9	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	10	PLASTICO	conta	METAL	Medidor de bagagem	plastico 0.60 · metal 0.40		
+decoracao	medidor_de_bagagem	MEDIDOR_DE_BAGAGEM	11	CHAPA	conta	METAL	Medidor de bagagem	metal 0.89 · plastico 0.11		
+decoracao	mochila	MOCHILA	0	TECIDO	conta	WOOD	Mochila	tecido 0.98 · metal 0.02		
+decoracao	mochila	MOCHILA	1	TECIDO	conta	WOOD	Mochila	tecido 0.98 · metal 0.02		
+decoracao	mochila	MOCHILA	2	TECIDO	conta	WOOD	Mochila	tecido 0.98 · metal 0.02		
+decoracao	mochila	MOCHILA	3	TECIDO	conta	WOOD	Mochila	tecido 0.98 · metal 0.02		
+decoracao	mochila	MOCHILA	4	TECIDO	conta	WOOD	Mochila	tecido 0.99 · metal 0.01		
+decoracao	mochila	MOCHILA	5	TECIDO	conta	WOOD	Mochila	tecido 0.99 · metal 0.01		
+decoracao	mochila	MOCHILA	6	TECIDO	conta	WOOD	Mochila	tecido 0.81 · plastico 0.13		
+decoracao	mochila	MOCHILA	7	TECIDO	conta	WOOD	Mochila	tecido 0.81 · plastico 0.13		
+decoracao	mochila	MOCHILA	8	TECIDO	conta	WOOD	Mochila	tecido 1.00 · indefinido 0.00		
+decoracao	mochila	MOCHILA	9	TECIDO	conta	WOOD	Mochila	tecido 1.00 · indefinido 0.00		
+decoracao	mochila	MOCHILA	10	TECIDO	conta	WOOD	Mochila	tecido 1.00 · indefinido 0.00		
+decoracao	mochila	MOCHILA	11	TECIDO	conta	WOOD	Mochila	tecido 1.00 · indefinido 0.00		
+decoracao	reator_de_agitacao	REATOR_DE_AGITACAO	0	CHAPA	conta	METAL	Reator com agitador	metal 1.00 · indefinido 0.00		
+decoracao	reator_de_agitacao	REATOR_DE_AGITACAO	1	CHAPA	conta	METAL	Reator com agitador	metal 1.00 · indefinido 0.00		
+decoracao	reator_de_agitacao	REATOR_DE_AGITACAO	2	CHAPA	conta	METAL	Reator com agitador	metal 1.00 · indefinido 0.00		
+decoracao	reator_de_agitacao	REATOR_DE_AGITACAO	3	CHAPA	conta	METAL	Reator com agitador	metal 1.00 · indefinido 0.00		
+decoracao	reator_de_agitacao	REATOR_DE_AGITACAO	4	CHAPA	conta	METAL	Reator com agitador	metal 1.00 · indefinido 0.00		
+decoracao	ensacadeira	ENSACADEIRA	0	CHAPA	conta	METAL	Ensacadeira	metal 0.62 · entulho 0.21		
+decoracao	ensacadeira	ENSACADEIRA	1	CHAPA	conta	METAL	Ensacadeira	metal 0.62 · entulho 0.21		
+decoracao	ensacadeira	ENSACADEIRA	2	CHAPA	conta	METAL	Ensacadeira	metal 0.78 · entulho 0.22		
+decoracao	ensacadeira	ENSACADEIRA	3	CHAPA	conta	METAL	Ensacadeira	metal 0.69 · entulho 0.18		
+decoracao	ensacadeira	ENSACADEIRA	4	CHAPA	conta	METAL	Ensacadeira	metal 0.62 · entulho 0.21		
+decoracao	ensacadeira	ENSACADEIRA	5	CHAPA	conta	METAL	Ensacadeira	metal 0.91 · entulho 0.09		
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	0	PLASTICO	agente	METAL	Banco de baterias	metal 0.55 · plastico 0.45		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	1	PLASTICO	agente	METAL	Banco de baterias	metal 0.55 · plastico 0.45		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	2	PLASTICO	agente	METAL	Banco de baterias	metal 0.64 · plastico 0.36		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	3	PLASTICO	agente	METAL	Banco de baterias	metal 0.69 · plastico 0.31		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	4	PLASTICO	agente	METAL	Banco de baterias	metal 0.60 · plastico 0.40		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_baterias	BANCO_DE_BATERIAS	5	PLASTICO	agente	METAL	Banco de baterias	metal 0.50 · plastico 0.50		os elementos da bateria são o corpo; a estante é fina
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	0	MADEIRA	agente	WOOD	Banco do vestiário	plastico 0.57 · metal 0.43		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	1	MADEIRA	agente	WOOD	Banco do vestiário	plastico 0.57 · metal 0.43		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	2	MADEIRA	agente	WOOD	Banco do vestiário	metal 0.62 · plastico 0.38		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	3	MADEIRA	agente	WOOD	Banco do vestiário	metal 0.43 · plastico 0.31		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	4	MADEIRA	agente	WOOD	Banco do vestiário	metal 0.43 · plastico 0.31		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	5	MADEIRA	agente	WOOD	Banco do vestiário	metal 0.51 · plastico 0.35		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	banco_de_vestiario	BANCO_DE_VESTIARIO	6	MADEIRA	agente	WOOD	Banco do vestiário	metal 0.52 · plastico 0.48		as ripas pintadas do banco (a madeira do gerador); o pé de ferro é fino
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	0	PAPEL	conta	METAL	Sacos empedrados e canecas	papel 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	1	ENTULHO	conta	METAL	Sacos empedrados e canecas	entulho 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	2	ENTULHO	conta	METAL	Sacos empedrados e canecas	entulho 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	3	CHAPA	conta	METAL	Sacos empedrados e canecas	metal 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	4	CHAPA	conta	METAL	Sacos empedrados e canecas	metal 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	5	ENTULHO	conta	METAL	Sacos empedrados e canecas	entulho 0.65 · metal 0.35		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	6	ENTULHO	conta	METAL	Sacos empedrados e canecas	entulho 1.00 · indefinido 0.00		
+decoracao	miudos_dos_silos	MIUDOS_DOS_SILOS	7	CHAPA	conta	METAL	Sacos empedrados e canecas	metal 1.00 · indefinido 0.00		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	0	PLASTICO	conta	METAL	Lixeira de coleta seletiva	plastico 0.77 · metal 0.23		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	1	PLASTICO	conta	METAL	Lixeira de coleta seletiva	plastico 0.76 · metal 0.23		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	2	PLASTICO	conta	METAL	Lixeira de coleta seletiva	plastico 0.72 · metal 0.28		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	3	SACO	conta	METAL	Lixeira de coleta seletiva	saco 0.65 · metal 0.35		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	4	SACO	conta	METAL	Lixeira de coleta seletiva	saco 0.53 · metal 0.37		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	5	CHAPA	conta	METAL	Lixeira de coleta seletiva	metal 1.00 · indefinido 0.00		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	6	SACO	conta	METAL	Lixeira de coleta seletiva	saco 0.65 · metal 0.35		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	7	CHAPA	conta	METAL	Lixeira de coleta seletiva	metal 1.00 · indefinido 0.00		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	8	CHAPA	conta	METAL	Lixeira de coleta seletiva	metal 1.00 · indefinido 0.00		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	9	CHAPA	conta	METAL	Lixeira de coleta seletiva	metal 1.00 · indefinido 0.00		
+decoracao	lixeira_de_coleta_seletiva	LIXEIRA_DE_COLETA_SELETIVA	10	CHAPA	conta	METAL	Lixeira de coleta seletiva	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_provas	ARMARIO_DE_PROVAS	0	CHAPA	agente	METAL	Armário de provas	metal 0.49 · grade 0.31		o armário de chapa com as portas de tela
+decoracao	armario_de_provas	ARMARIO_DE_PROVAS	1	CHAPA	agente	METAL	Armário de provas	metal 0.49 · grade 0.33		o armário de chapa com as portas de tela
+decoracao	armario_de_provas	ARMARIO_DE_PROVAS	2	CHAPA	agente	METAL	Armário de provas	metal 0.62 · grade 0.38		o armário de chapa com as portas de tela
+decoracao	armario_de_provas	ARMARIO_DE_PROVAS	3	CHAPA	agente	METAL	Armário de provas	metal 0.53 · grade 0.33		o armário de chapa com as portas de tela
+decoracao	espelho_falso	ESPELHO_FALSO	0	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.79 · vidro 0.21		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	1	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	2	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.75 · vidro 0.25		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	3	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	4	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.79 · vidro 0.21		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	5	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	6	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.75 · vidro 0.25		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	7	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	8	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.79 · vidro 0.21		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	9	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	10	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.75 · vidro 0.25		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	11	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.77 · vidro 0.23		o espelho falso é o vidro
+decoracao	espelho_falso	ESPELHO_FALSO	12	VIDRO	agente	METAL	Espelho do interrogatório	metal 0.79 · vidro 0.21		o espelho falso é o vidro
+decoracao	regua_de_altura	REGUA_DE_ALTURA	0	PLASTICO	conta	WOOD	Régua de altura	plastico 0.68 · metal 0.32		
+decoracao	regua_de_altura	REGUA_DE_ALTURA	1	TECIDO	conta	WOOD	Régua de altura	tecido 1.00 · indefinido 0.00		
+decoracao	tripe_de_camera	TRIPE_DE_CAMERA	0	METAL_MIUDO	agente	METAL	Tripé com a câmera	plastico 0.44 · metal 0.42		as pernas de tubo fino
+decoracao	tripe_de_camera	TRIPE_DE_CAMERA	1	METAL_MIUDO	agente	METAL	Tripé com a câmera	metal 0.76 · borracha 0.24		as pernas de tubo fino
+decoracao	tripe_de_camera	TRIPE_DE_CAMERA	2	METAL_MIUDO	agente	METAL	Tripé com a câmera	metal 0.60 · plastico 0.36		as pernas de tubo fino
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	0	ACO_PESADO	agente	METAL	Máquina de costura	metal 0.61 · madeira 0.39		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	1	ACO_PESADO	agente	METAL	Máquina de costura	metal 0.53 · madeira 0.47		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	2	ACO_PESADO	agente	METAL	Máquina de costura	metal 0.54 · madeira 0.46		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	3	ACO_PESADO	agente	METAL	Máquina de costura	madeira 0.54 · metal 0.46		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	4	TECIDO	agente	METAL	Máquina de costura	tecido 0.56 · madeira 0.26		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	5	ACO_PESADO	agente	METAL	Máquina de costura	metal 0.56 · madeira 0.32		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	maquina_de_costura	MAQUINA_DE_COSTURA	6	ACO_PESADO	agente	METAL	Máquina de costura	metal 0.49 · madeira 0.36		a cabeça e o pé de ferro fundido; o 4 está coberto pela capa de pano
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	0	CHAPA	agente	METAL	Bandeja do bandejão	metal 0.69 · plastico 0.31		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	1	CHAPA	agente	METAL	Bandeja do bandejão	metal 0.82 · plastico 0.18		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	2	CHAPA	agente	METAL	Bandeja do bandejão	metal 0.57 · plastico 0.43		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	3	CHAPA	agente	METAL	Bandeja do bandejão	metal 1.00 · indefinido 0.00		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	4	CHAPA	agente	METAL	Bandeja do bandejão	metal 0.52 · plastico 0.48		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	5	CHAPA	agente	METAL	Bandeja do bandejão	metal 0.52 · plastico 0.48		a bandeja de inox; o que está em cima é miúdo
+decoracao	bandeja_da_cela	BANDEJA_DA_CELA	6	CHAPA	agente	METAL	Bandeja do bandejão	saco 0.37 · plastico 0.30		a bandeja de inox; o que está em cima é miúdo
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	0	CHAPA	agente	METAL	Suporte de EPR	plastico 0.53 · metal 0.39		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	1	CHAPA	agente	METAL	Suporte de EPR	metal 0.49 · plastico 0.44		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	2	CHAPA	agente	METAL	Suporte de EPR	metal 0.64 · plastico 0.31		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	3	CHAPA	agente	METAL	Suporte de EPR	plastico 0.55 · metal 0.39		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	4	CHAPA	agente	METAL	Suporte de EPR	plastico 0.53 · metal 0.39		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	5	CHAPA	agente	METAL	Suporte de EPR	metal 0.97 · plastico 0.03		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	suporte_de_epr	SUPORTE_DE_EPR	6	CHAPA	agente	METAL	Suporte de EPR	plastico 0.95 · metal 0.05		o suporte de aço; os cilindros em cima mudam com a variante
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	0	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.79 · vidro 0.11		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	1	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.78 · vidro 0.12		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	2	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.88 · vidro 0.12		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	3	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.84 · tecido 0.16		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	4	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.76 · tecido 0.13		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	5	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.81 · vidro 0.10		
+decoracao	abrigo_de_mangueira	ABRIGO_DE_MANGUEIRA	6	CHAPA	conta	METAL	Abrigo de mangueira	metal 0.79 · vidro 0.11		
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	0	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	1	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	2	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	3	TECIDO	agente	WOOD	Mangueira estendida	tecido 0.51 · metal 0.49		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	4	TECIDO	agente	WOOD	Mangueira estendida	tecido 0.52 · metal 0.48		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	5	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	6	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	7	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	8	TECIDO	agente	WOOD	Mangueira estendida	tecido 1.00 · indefinido 0.00		a mangueira de lona; o engate de latão é pequeno
+decoracao	mangueira_estendida	MANGUEIRA_ESTENDIDA	9	TECIDO	agente	WOOD	Mangueira estendida	tecido 0.51 · metal 0.49		a mangueira de lona; o engate de latão é pequeno
+decoracao	cadeira_de_pressao	CADEIRA_DE_PRESSAO	0	TECIDO	conta	METAL	Cadeira de aferir pressão	tecido 0.57 · plastico 0.36		
+decoracao	cadeira_de_pressao	CADEIRA_DE_PRESSAO	1	TECIDO	conta	METAL	Cadeira de aferir pressão	tecido 0.57 · plastico 0.36		
+decoracao	cadeira_de_pressao	CADEIRA_DE_PRESSAO	2	TECIDO	conta	METAL	Cadeira de aferir pressão	tecido 0.60 · plastico 0.32		
+decoracao	cadeira_de_pressao	CADEIRA_DE_PRESSAO	3	TECIDO	conta	METAL	Cadeira de aferir pressão	tecido 0.60 · plastico 0.32		
+decoracao	geladeira_de_vacinas	GELADEIRA_DE_VACINAS	0	CHAPA	conta	METAL	Geladeira de vacinas	metal 0.71 · vidro 0.16		
+decoracao	geladeira_de_vacinas	GELADEIRA_DE_VACINAS	1	CHAPA	conta	METAL	Geladeira de vacinas	metal 0.75 · plastico 0.14		
+decoracao	expositor_giratorio	EXPOSITOR_GIRATORIO	0	METAL_MIUDO	agente	METAL	Expositor giratório	metal 0.64 · plastico 0.36		o expositor de arame; os óculos e os pentes são miúdos
+decoracao	expositor_giratorio	EXPOSITOR_GIRATORIO	1	METAL_MIUDO	agente	METAL	Expositor giratório	metal 0.64 · plastico 0.36		o expositor de arame; os óculos e os pentes são miúdos
+decoracao	expositor_giratorio	EXPOSITOR_GIRATORIO	2	METAL_MIUDO	agente	METAL	Expositor giratório	metal 0.64 · plastico 0.36		o expositor de arame; os óculos e os pentes são miúdos
+decoracao	expositor_giratorio	EXPOSITOR_GIRATORIO	3	METAL_MIUDO	agente	METAL	Expositor giratório	metal 0.64 · plastico 0.36		o expositor de arame; os óculos e os pentes são miúdos
+decoracao	expositor_giratorio	EXPOSITOR_GIRATORIO	4	METAL_MIUDO	agente	METAL	Expositor giratório	plastico 0.60 · metal 0.40		o expositor de arame; os óculos e os pentes são miúdos
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	0	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.53 · metal 0.47		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	1	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.52 · metal 0.48		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	2	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.52 · metal 0.48		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	3	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.50 · metal 0.50		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	4	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.97 · metal 0.03		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	5	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.96 · metal 0.04		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	6	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.96 · metal 0.04		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	7	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.96 · metal 0.04		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	8	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.53 · metal 0.47		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	9	PLASTICO	agente	METAL	Corrimão de parede	plastico 0.54 · metal 0.46		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	corrimao_de_parede	CORRIMAO_DE_PAREDE	10	METAL_MIUDO	agente	METAL	Corrimão de parede	metal 1.00 · indefinido 0.00		o corrimão de vinil; o 10 é só a barra de metal
+decoracao	porta_prontuarios	PORTA_PRONTUARIOS	0	PLASTICO	conta	METAL	Porta-prontuários	plastico 0.56 · papel 0.36		
+decoracao	porta_prontuarios	PORTA_PRONTUARIOS	1	PLASTICO	conta	METAL	Porta-prontuários	plastico 0.73 · papel 0.18		
+decoracao	porta_prontuarios	PORTA_PRONTUARIOS	2	PLASTICO	conta	METAL	Porta-prontuários	plastico 0.91 · grade 0.09		
+decoracao	porta_prontuarios	PORTA_PRONTUARIOS	3	PLASTICO	conta	METAL	Porta-prontuários	plastico 0.59 · papel 0.41		
+decoracao	carro_de_medicacao	CARRO_DE_MEDICACAO	0	PLASTICO	conta	METAL	Carro de medicação	plastico 0.95 · metal 0.04		
+decoracao	carro_de_medicacao	CARRO_DE_MEDICACAO	1	PLASTICO	conta	METAL	Carro de medicação	plastico 0.91 · metal 0.08		
+decoracao	carro_de_medicacao	CARRO_DE_MEDICACAO	2	PLASTICO	conta	METAL	Carro de medicação	plastico 0.95 · metal 0.04		
+decoracao	respirador	RESPIRADOR	0	PLASTICO	conta	METAL	Respirador (apagado)	plastico 0.76 · metal 0.17		
+decoracao	respirador	RESPIRADOR	1	PLASTICO	conta	METAL	Respirador (apagado)	plastico 0.77 · metal 0.16		
+decoracao	respirador	RESPIRADOR	2	PLASTICO	conta	METAL	Respirador (apagado)	plastico 0.77 · metal 0.14		
+decoracao	carrinho_de_curativo	CARRINHO_DE_CURATIVO	0	CHAPA	conta	METAL	Carrinho de curativo	metal 0.73 · papel 0.15		
+decoracao	carrinho_de_curativo	CARRINHO_DE_CURATIVO	1	CHAPA	conta	METAL	Carrinho de curativo	metal 0.95 · borracha 0.05		
+decoracao	carrinho_de_curativo	CARRINHO_DE_CURATIVO	2	CHAPA	conta	METAL	Carrinho de curativo	metal 0.93 · borracha 0.07		
+decoracao	negatoscopio	NEGATOSCOPIO	0	CHAPA	conta	METAL	Negatoscópio (apagado)	metal 0.75 · plastico 0.25		
+decoracao	negatoscopio	NEGATOSCOPIO	1	CHAPA	conta	METAL	Negatoscópio (apagado)	metal 0.66 · plastico 0.34		
+decoracao	negatoscopio	NEGATOSCOPIO	2	CHAPA	conta	METAL	Negatoscópio (apagado)	metal 0.66 · plastico 0.34		
+decoracao	negatoscopio	NEGATOSCOPIO	3	CHAPA	conta	METAL	Negatoscópio (apagado)	metal 0.66 · plastico 0.34		
+decoracao	negatoscopio	NEGATOSCOPIO	4	CHAPA	conta	METAL	Negatoscópio (apagado)	metal 0.66 · plastico 0.34		
+decoracao	negatoscopio	NEGATOSCOPIO	5	PLASTICO	conta	METAL	Negatoscópio (apagado)	plastico 1.00 · indefinido 0.00		
+decoracao	aparelho_de_raio_x	APARELHO_DE_RAIO_X	0	PLASTICO	conta	METAL	Aparelho de raio-x	plastico 0.90 · metal 0.10		
+decoracao	aparelho_de_raio_x	APARELHO_DE_RAIO_X	1	PLASTICO	conta	METAL	Aparelho de raio-x	plastico 0.90 · metal 0.10		
+decoracao	aparelho_de_raio_x	APARELHO_DE_RAIO_X	2	PLASTICO	conta	METAL	Aparelho de raio-x	plastico 0.90 · metal 0.10		
+decoracao	aparelho_de_raio_x	APARELHO_DE_RAIO_X	3	PLASTICO	conta	METAL	Aparelho de raio-x	plastico 0.89 · metal 0.11		
+decoracao	cadeira_de_coleta	CADEIRA_DE_COLETA	0	TECIDO	conta	METAL	Cadeira de coleta	tecido 0.95 · metal 0.05		
+decoracao	cadeira_de_coleta	CADEIRA_DE_COLETA	1	TECIDO	conta	METAL	Cadeira de coleta	tecido 0.95 · metal 0.05		
+decoracao	cadeira_de_coleta	CADEIRA_DE_COLETA	2	TECIDO	conta	METAL	Cadeira de coleta	tecido 0.95 · metal 0.05		
+decoracao	carro_de_anestesia	CARRO_DE_ANESTESIA	0	PLASTICO	conta	METAL	Carro de anestesia	plastico 0.88 · vidro 0.09		
+decoracao	carro_de_anestesia	CARRO_DE_ANESTESIA	1	PLASTICO	conta	METAL	Carro de anestesia	plastico 0.88 · vidro 0.09		
+decoracao	carro_de_anestesia	CARRO_DE_ANESTESIA	2	PLASTICO	conta	METAL	Carro de anestesia	plastico 0.88 · vidro 0.08		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	0	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	1	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	2	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	3	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	4	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavabo_cirurgico	LAVABO_CIRURGICO	5	CHAPA	conta	METAL	Lavabo cirúrgico (seco)	metal 1.00 · indefinido 0.00		
+decoracao	lavadora_industrial	LAVADORA_INDUSTRIAL	0	CHAPA	conta	METAL	Lavadora industrial (seca)	metal 0.95 · vidro 0.04		
+decoracao	lavadora_industrial	LAVADORA_INDUSTRIAL	1	CHAPA	conta	METAL	Lavadora industrial (seca)	metal 0.95 · vidro 0.04		
+decoracao	lavadora_industrial	LAVADORA_INDUSTRIAL	2	CHAPA	conta	METAL	Lavadora industrial (seca)	metal 0.90 · vidro 0.09		
+decoracao	lavadora_industrial	LAVADORA_INDUSTRIAL	3	CHAPA	conta	METAL	Lavadora industrial (seca)	metal 0.92 · vidro 0.08		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	0	CHAPA	conta	METAL	Câmara fria de gavetas	metal 1.00 · indefinido 0.00		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	1	CHAPA	conta	METAL	Câmara fria de gavetas	metal 1.00 · indefinido 0.00		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	2	CHAPA	conta	METAL	Câmara fria de gavetas	metal 0.88 · saco 0.12		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	3	CHAPA	conta	METAL	Câmara fria de gavetas	metal 1.00 · indefinido 0.00		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	4	CHAPA	conta	METAL	Câmara fria de gavetas	metal 1.00 · indefinido 0.00		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	5	CHAPA	conta	METAL	Câmara fria de gavetas	metal 0.99 · tecido 0.01		
+decoracao	camara_fria_de_gavetas	CAMARA_FRIA_DE_GAVETAS	6	CHAPA	conta	METAL	Câmara fria de gavetas	metal 0.91 · saco 0.07		
+decoracao	balanca_antropometrica	BALANCA_ANTROPOMETRICA	0	CHAPA	conta	METAL	Balança antropométrica	metal 0.67 · borracha 0.33		
+decoracao	balanca_antropometrica	BALANCA_ANTROPOMETRICA	1	CHAPA	conta	METAL	Balança antropométrica	metal 0.66 · borracha 0.34		
+decoracao	balanca_antropometrica	BALANCA_ANTROPOMETRICA	2	CHAPA	conta	METAL	Balança antropométrica	metal 0.68 · borracha 0.32		
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	0	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.51 · metal 0.46	couro	
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	1	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.51 · metal 0.46	couro	
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	2	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.51 · metal 0.47	couro	
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	3	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.54 · metal 0.43	couro	
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	4	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.51 · metal 0.46	couro	
+decoracao	cadeira_de_dentista	CADEIRA_DE_DENTISTA	5	TECIDO	duvida	METAL	Cadeira de dentista	tecido 0.51 · metal 0.46	couro	
+decoracao	lixeira_de_pedal	LIXEIRA_DE_PEDAL	0	PLASTICO	conta	METAL	Lixeira de pedal	plastico 1.00 · indefinido 0.00		
+decoracao	lixeira_de_pedal	LIXEIRA_DE_PEDAL	1	CHAPA	conta	METAL	Lixeira de pedal	metal 0.95 · plastico 0.05		
+decoracao	lixeira_de_pedal	LIXEIRA_DE_PEDAL	2	PLASTICO	conta	METAL	Lixeira de pedal	plastico 1.00 · indefinido 0.00		
+decoracao	lixeira_de_pedal	LIXEIRA_DE_PEDAL	3	PLASTICO	conta	METAL	Lixeira de pedal	plastico 0.84 · saco 0.16		
+decoracao	lixeira_de_pedal	LIXEIRA_DE_PEDAL	4	CHAPA	conta	METAL	Lixeira de pedal	metal 0.80 · saco 0.16		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	0	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	1	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	2	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	3	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	4	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 0.70 · entulho 0.30		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	5	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	trilho_de_ganchos	TRILHO_DE_GANCHOS	6	METAL_MIUDO	conta	METAL	Trilho de ganchos	metal 1.00 · indefinido 0.00		
+decoracao	expositor_de_paes	EXPOSITOR_DE_PAES	0	MADEIRA	agente	WOOD	Expositor de pães	madeira 0.50 · madeira_leve 0.27		o expositor de madeira com os cestos de vime
+decoracao	expositor_de_paes	EXPOSITOR_DE_PAES	1	MADEIRA	agente	WOOD	Expositor de pães	madeira 0.55 · plastico 0.24		o expositor de madeira com os cestos de vime
+decoracao	expositor_de_paes	EXPOSITOR_DE_PAES	2	MADEIRA	agente	WOOD	Expositor de pães	madeira 0.47 · madeira_leve 0.37		o expositor de madeira com os cestos de vime
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	0	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.97 · borracha 0.03		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	1	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.96 · borracha 0.04		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	2	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.92 · borracha 0.08		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	3	CHAPA	agente	METAL	Carrinho de assadeiras	metal 1.00 · indefinido 0.00		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	4	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.97 · borracha 0.03		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	5	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.49 · plastico 0.31		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	6	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.46 · grade 0.42		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	carrinho_de_assadeiras	CARRINHO_DE_ASSADEIRAS	7	CHAPA	agente	METAL	Carrinho de assadeiras	metal 0.72 · plastico 0.28		o carrinho de inox; as assadeiras e as grelhas mudam com a variante
+decoracao	latas_de_tinta	LATAS_DE_TINTA	0	CHAPA	conta	METAL	Latas de tinta	metal 1.00 · indefinido 0.00		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	1	CHAPA	conta	METAL	Latas de tinta	metal 1.00 · indefinido 0.00		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	2	CHAPA	conta	METAL	Latas de tinta	metal 1.00 · indefinido 0.00		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	3	CHAPA	conta	METAL	Latas de tinta	metal 0.93 · madeira 0.04		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	4	CHAPA	conta	METAL	Latas de tinta	metal 0.93 · madeira 0.04		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	5	CHAPA	conta	METAL	Latas de tinta	metal 0.75 · entulho 0.25		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	6	CHAPA	conta	METAL	Latas de tinta	metal 0.75 · entulho 0.25		
+decoracao	latas_de_tinta	LATAS_DE_TINTA	7	CHAPA	conta	METAL	Latas de tinta	metal 1.00 · indefinido 0.00		
+decoracao	bancada_de_inox	BANCADA_DE_INOX	0	CHAPA	conta	METAL	Bancada de inox	metal 1.00 · plastico 0.00		
+decoracao	bancada_de_inox	BANCADA_DE_INOX	1	CHAPA	conta	METAL	Bancada de inox	metal 1.00 · indefinido 0.00		
+decoracao	bancada_de_inox	BANCADA_DE_INOX	2	CHAPA	conta	METAL	Bancada de inox	metal 0.80 · grade 0.10		
+decoracao	bancada_de_inox	BANCADA_DE_INOX	3	CHAPA	conta	METAL	Bancada de inox	metal 1.00 · indefinido 0.00		
+decoracao	bancada_de_inox	BANCADA_DE_INOX	4	CHAPA	conta	METAL	Bancada de inox	metal 1.00 · plastico 0.00		
+decoracao	coifa	COIFA	0	CHAPA	conta	METAL	Coifa	metal 1.00 · indefinido 0.00		
+decoracao	coifa	COIFA	1	CHAPA	conta	METAL	Coifa	metal 1.00 · indefinido 0.00		
+decoracao	coifa	COIFA	2	CHAPA	conta	METAL	Coifa	metal 1.00 · indefinido 0.00		
+decoracao	coifa	COIFA	3	CHAPA	conta	METAL	Coifa	metal 1.00 · indefinido 0.00		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	0	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.87 · madeira_leve 0.09		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	1	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.98 · madeira 0.02		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	2	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.99 · madeira_leve 0.01		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	3	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.97 · madeira 0.03		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	4	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.93 · madeira_leve 0.05		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	5	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.87 · madeira_leve 0.09		
+decoracao	moenda_de_cana	MOENDA_DE_CANA	6	ACO_PESADO	conta	METAL	Garapeira (moenda de cana)	metal 0.92 · madeira_leve 0.06		
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	0	PLASTICO	agente	WOOD	Roupas no chão	plastico 0.50 · metal 0.50		as roupas; o 0 são só os cabides
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	1	TECIDO	agente	WOOD	Roupas no chão	tecido 0.82 · plastico 0.10		as roupas; o 0 são só os cabides
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	2	TECIDO	agente	WOOD	Roupas no chão	tecido 1.00 · indefinido 0.00		as roupas; o 0 são só os cabides
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	3	TECIDO	agente	WOOD	Roupas no chão	tecido 0.82 · plastico 0.10		as roupas; o 0 são só os cabides
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	4	TECIDO	agente	WOOD	Roupas no chão	tecido 0.94 · plastico 0.06		as roupas; o 0 são só os cabides
+decoracao	roupas_no_chao	ROUPAS_NO_CHAO	5	TECIDO	agente	WOOD	Roupas no chão	tecido 0.67 · plastico 0.19		as roupas; o 0 são só os cabides
+decoracao	persiana	PERSIANA	0	PLASTICO	agente	METAL	Persiana	plastico 0.54 · metal 0.46		as lâminas (o vinil); o trilho de cima é fino
+decoracao	persiana	PERSIANA	1	PLASTICO	agente	METAL	Persiana	plastico 0.54 · metal 0.46		as lâminas (o vinil); o trilho de cima é fino
+decoracao	persiana	PERSIANA	2	PLASTICO	agente	METAL	Persiana	plastico 0.51 · metal 0.49		as lâminas (o vinil); o trilho de cima é fino
+decoracao	persiana	PERSIANA	3	PLASTICO	agente	METAL	Persiana	plastico 0.72 · metal 0.28		as lâminas (o vinil); o trilho de cima é fino
+decoracao	persiana	PERSIANA	4	PLASTICO	agente	METAL	Persiana	plastico 0.54 · metal 0.46		as lâminas (o vinil); o trilho de cima é fino
+decoracao	persiana	PERSIANA	5	PLASTICO	agente	METAL	Persiana	plastico 0.54 · metal 0.46		as lâminas (o vinil); o trilho de cima é fino
+decoracao	caixas_de_arquivo	CAIXAS_DE_ARQUIVO	0	PLASTICO	conta	WOOD	Caixas de arquivo	plastico 1.00 · indefinido 0.00		
+decoracao	caixas_de_arquivo	CAIXAS_DE_ARQUIVO	1	PLASTICO	conta	WOOD	Caixas de arquivo	plastico 1.00 · indefinido 0.00		
+decoracao	caixas_de_arquivo	CAIXAS_DE_ARQUIVO	2	PAPEL	conta	WOOD	Caixas de arquivo	papel 1.00 · indefinido 0.00		
+decoracao	caixas_de_arquivo	CAIXAS_DE_ARQUIVO	3	PLASTICO	conta	WOOD	Caixas de arquivo	plastico 0.89 · papel 0.11		
+decoracao	caixas_de_arquivo	CAIXAS_DE_ARQUIVO	4	PLASTICO	conta	WOOD	Caixas de arquivo	plastico 1.00 · indefinido 0.00		
+decoracao	cofre_arrombado	COFRE_ARROMBADO	0	ACO_PESADO	conta	METAL	Cofre	metal 1.00 · indefinido 0.00		
+decoracao	cofre_arrombado	COFRE_ARROMBADO	1	ACO_PESADO	conta	METAL	Cofre	metal 1.00 · indefinido 0.00		
+decoracao	cofre_arrombado	COFRE_ARROMBADO	2	ACO_PESADO	conta	METAL	Cofre	metal 1.00 · indefinido 0.00		
+decoracao	cofre_arrombado	COFRE_ARROMBADO	3	ACO_PESADO	conta	METAL	Cofre	metal 1.00 · indefinido 0.00		
+decoracao	cofre_arrombado	COFRE_ARROMBADO	4	ACO_PESADO	conta	METAL	Cofre	metal 1.00 · indefinido 0.00		
+decoracao	forro_caido	FORRO_CAIDO	0	PAPEL	agente	METAL	Forro caído	papel 1.00 · indefinido 0.00		as placas de fibra; o pó é o que caiu delas
+decoracao	forro_caido	FORRO_CAIDO	1	PAPEL	agente	METAL	Forro caído	papel 1.00 · indefinido 0.00		as placas de fibra; o pó é o que caiu delas
+decoracao	forro_caido	FORRO_CAIDO	2	PAPEL	agente	METAL	Forro caído	papel 0.52 · entulho 0.48		as placas de fibra; o pó é o que caiu delas
+decoracao	forro_caido	FORRO_CAIDO	3	PAPEL	agente	METAL	Forro caído	papel 0.67 · metal 0.33		as placas de fibra; o pó é o que caiu delas
+decoracao	forro_caido	FORRO_CAIDO	4	PAPEL	agente	METAL	Forro caído	papel 0.71 · entulho 0.29		as placas de fibra; o pó é o que caiu delas
+decoracao	forro_pendurado	FORRO_PENDURADO	0	PAPEL	agente	METAL	Placa de forro pendurada	papel 0.56 · metal 0.44		a placa de fibra; o 2 é o perfil de alumínio com o pedaço da placa
+decoracao	forro_pendurado	FORRO_PENDURADO	1	PAPEL	agente	METAL	Placa de forro pendurada	papel 0.64 · metal 0.36		a placa de fibra; o 2 é o perfil de alumínio com o pedaço da placa
+decoracao	forro_pendurado	FORRO_PENDURADO	2	METAL_MIUDO	agente	METAL	Placa de forro pendurada	metal 0.70 · papel 0.30		a placa de fibra; o 2 é o perfil de alumínio com o pedaço da placa
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	0	CHAPA	conta	METAL	Computador no chão	metal 0.98 · plastico 0.02		
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	1	CHAPA	conta	METAL	Computador no chão	metal 0.63 · plastico 0.37		
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	2	PLASTICO	conta	METAL	Computador no chão	plastico 0.58 · vidro 0.42		
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	3	PLASTICO	conta	METAL	Computador no chão	plastico 1.00 · indefinido 0.00		
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	4	CHAPA	conta	METAL	Computador no chão	metal 0.83 · plastico 0.17		
+decoracao	computador_no_chao	COMPUTADOR_NO_CHAO	5	PLASTICO	conta	METAL	Computador no chão	plastico 1.00 · indefinido 0.00		
+decoracao	gaveta_no_chao	GAVETA_NO_CHAO	0	MADEIRA	agente	WOOD	Gaveta no chão	madeira 0.58 · madeira_leve 0.42		a gaveta de madeira; o 3 é a de aço
+decoracao	gaveta_no_chao	GAVETA_NO_CHAO	1	MADEIRA	agente	WOOD	Gaveta no chão	madeira 0.48 · tecido 0.33		a gaveta de madeira; o 3 é a de aço
+decoracao	gaveta_no_chao	GAVETA_NO_CHAO	2	MADEIRA	agente	WOOD	Gaveta no chão	madeira 0.57 · madeira_leve 0.43		a gaveta de madeira; o 3 é a de aço
+decoracao	gaveta_no_chao	GAVETA_NO_CHAO	3	CHAPA	agente	WOOD	Gaveta no chão	metal 0.58 · papel 0.42		a gaveta de madeira; o 3 é a de aço
+decoracao	gaveta_no_chao	GAVETA_NO_CHAO	4	MADEIRA	agente	WOOD	Gaveta no chão	madeira 0.58 · madeira_leve 0.42		a gaveta de madeira; o 3 é a de aço
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	0	CERAMICA	conta	METAL	Cacos de louça	ceramica 1.00 · indefinido 0.00		
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	1	CERAMICA	conta	METAL	Cacos de louça	ceramica 1.00 · indefinido 0.00		
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	2	VIDRO	conta	METAL	Cacos de louça	vidro 0.76 · papel 0.24		
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	3	CERAMICA	conta	METAL	Cacos de louça	ceramica 1.00 · indefinido 0.00		
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	4	CERAMICA	conta	METAL	Cacos de louça	ceramica 1.00 · indefinido 0.00		
+decoracao	cacos_de_louca	CACOS_DE_LOUCA	5	CERAMICA	conta	METAL	Cacos de louça	ceramica 1.00 · indefinido 0.00		
+decoracao	mesa_de_pingue_pongue	MESA_DE_PINGUE_PONGUE	0	ENTULHO	conta	METAL	Mesa de pingue-pongue	entulho 0.97 · metal 0.03		
+decoracao	mesa_de_pingue_pongue	MESA_DE_PINGUE_PONGUE	1	ENTULHO	conta	METAL	Mesa de pingue-pongue	entulho 1.00 · indefinido 0.00		
+decoracao	mesa_de_pingue_pongue	MESA_DE_PINGUE_PONGUE	2	ENTULHO	conta	METAL	Mesa de pingue-pongue	entulho 1.00 · indefinido 0.00		
+decoracao	mesa_de_pingue_pongue	MESA_DE_PINGUE_PONGUE	3	ENTULHO	conta	METAL	Mesa de pingue-pongue	entulho 0.97 · metal 0.03		
+decoracao	mesa_de_pingue_pongue	MESA_DE_PINGUE_PONGUE	4	ENTULHO	conta	METAL	Mesa de pingue-pongue	entulho 0.92 · metal 0.04		
+decoracao	confessionario	CONFESSIONARIO	0	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.98 · tecido 0.02		
+decoracao	confessionario	CONFESSIONARIO	1	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.98 · tecido 0.02		
+decoracao	confessionario	CONFESSIONARIO	2	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.98 · tecido 0.02		
+decoracao	confessionario	CONFESSIONARIO	3	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 1.00 · tecido 0.00		
+decoracao	confessionario	CONFESSIONARIO	4	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.98 · tecido 0.02		
+decoracao	confessionario	CONFESSIONARIO	5	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.98 · tecido 0.02		
+decoracao	confessionario	CONFESSIONARIO	6	MADEIRA_VELHA	conta	WOOD	Confessionário	madeira 0.82 · tecido 0.18		
+decoracao	velario	VELARIO	0	METAL_MIUDO	agente	METAL	Velário (apagado)	metal 0.54 · vidro 0.24		o suporte de ferro fino; o 3 é só a cera escorrida no chão (como a mancha)
+decoracao	velario	VELARIO	1	METAL_MIUDO	agente	METAL	Velário (apagado)	metal 0.95 · organico 0.05		o suporte de ferro fino; o 3 é só a cera escorrida no chão (como a mancha)
+decoracao	velario	VELARIO	2	METAL_MIUDO	agente	METAL	Velário (apagado)	metal 0.92 · vidro 0.08		o suporte de ferro fino; o 3 é só a cera escorrida no chão (como a mancha)
+decoracao	velario	VELARIO	3	ENTULHO	agente	METAL	Velário (apagado)	organico 1.00 · indefinido 0.00		o suporte de ferro fino; o 3 é só a cera escorrida no chão (como a mancha)
+decoracao	fuligem_na_parede	FULIGEM_NA_PAREDE	0	ENTULHO	conta	METAL	Fuligem na parede	entulho 0.70 · indefinido 0.00		
+decoracao	fuligem_na_parede	FULIGEM_NA_PAREDE	1	ENTULHO	conta	METAL	Fuligem na parede	entulho 0.70 · indefinido 0.00		
+decoracao	fuligem_na_parede	FULIGEM_NA_PAREDE	2	ENTULHO	conta	METAL	Fuligem na parede	entulho 0.70 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	0	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	1	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	2	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	3	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	4	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	5	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	6	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	7	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	8	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	9	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	10	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	11	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	12	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	13	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	14	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	pneu_pintado	PNEU_PINTADO	15	BORRACHA	conta	METAL	Pneu pintado	borracha 1.00 · indefinido 0.00		
+decoracao	balanca_decimal	BALANCA_DECIMAL	0	ACO_PESADO	conta	METAL	Balança decimal	metal 1.00 · indefinido 0.00		
+decoracao	balanca_decimal	BALANCA_DECIMAL	1	ACO_PESADO	conta	METAL	Balança decimal	metal 1.00 · indefinido 0.00		
+decoracao	balanca_decimal	BALANCA_DECIMAL	2	ACO_PESADO	conta	METAL	Balança decimal	metal 1.00 · indefinido 0.00		
+decoracao	balanca_decimal	BALANCA_DECIMAL	3	ACO_PESADO	conta	METAL	Balança decimal	metal 1.00 · indefinido 0.00		
+decoracao	balanca_decimal	BALANCA_DECIMAL	4	ACO_PESADO	conta	METAL	Balança decimal	metal 0.59 · tecido 0.41		
+decoracao	balanca_decimal	BALANCA_DECIMAL	5	ACO_PESADO	conta	METAL	Balança decimal	metal 1.00 · indefinido 0.00		
+decoracao	skate	SKATE	0	MADEIRA	conta	WOOD	Skate largado	madeira 0.66 · plastico 0.24		
+decoracao	skate	SKATE	1	MADEIRA	conta	WOOD	Skate largado	madeira 0.62 · plastico 0.25		
+decoracao	skate	SKATE	2	MADEIRA	conta	WOOD	Skate largado	madeira 0.69 · metal 0.18		
+decoracao	skate	SKATE	3	MADEIRA	conta	WOOD	Skate largado	madeira 0.84 · metal 0.16		
+decoracao	skate	SKATE	4	PLASTICO	conta	WOOD	Skate largado	plastico 1.00 · indefinido 0.00		
+decoracao	skate	SKATE	5	PLASTICO	conta	WOOD	Skate largado	plastico 1.00 · indefinido 0.00		
+decoracao	skate	SKATE	6	MADEIRA	conta	WOOD	Skate largado	madeira 0.66 · plastico 0.24		
+decoracao	skate	SKATE	7	MADEIRA	conta	WOOD	Skate largado	madeira 0.62 · plastico 0.25		
+ruinas	teresa	BlocosDa4R.TERESA		TECIDO	fica	WOOL				
+ruinas	escada_prolongavel	BlocosDa4R.ESCADA_PROLONGAVEL	material=0	CHAPA	estado	METAL				a escada de alumínio e a de madeira (lab/r4_cidade.py, escada)
+ruinas	escada_prolongavel	BlocosDa4R.ESCADA_PROLONGAVEL	material=1	MADEIRA	estado	METAL				a escada de alumínio e a de madeira (lab/r4_cidade.py, escada)
+ruinas	mangueira_da_torre	BlocosDa4R.MANGUEIRA_DA_TORRE		TECIDO	fica	WOOL				
+ruinas	corda_de_rapel	BlocosDa4R.CORDA_DE_RAPEL		TECIDO	fica	WOOL				
+ruinas	porta_giratoria	BlocosDa4R.PORTA_GIRATORIA		VIDRO	muda	METAL				os vidros da porta giratória
+ruinas	porta_objetos	BlocosDa4R.PORTA_OBJETOS		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	gaiola_de_botijoes	BlocosDa4R.GAIOLA_DE_BOTIJOES		GRADE	muda	METAL				a gaiola de tela
+ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=0	MADEIRA_LEVE	estado	METAL				a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
+ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=1	PLASTICO	estado	METAL				a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
+ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=2	CHAPA	estado	METAL				a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
+ruinas	parede_da_cabine	BlocosDa4R.PAREDE_DA_CABINE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	giroflex	BlocosDa4R.GIROFLEX		PLASTICO	muda	METAL				a cúpula do giroflex
+ruinas	rampa_de_skate	BlocosDa4R.RAMPA_DE_SKATE		ENTULHO	fica	STONE				
+ruinas	letreiro_do_posto	BlocosDa4R.LETREIRO_DO_POSTO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	fita_de_pregos	BlocosDa4R.FITA_DE_PREGOS		METAL_MIUDO	muda	METAL				os pregos
+ruinas	cones_empilhados	BlocosDa4R.CONES		PLASTICO	muda	WOOL				os cones
+ruinas	cavalete_com_pisca	BlocosDa4R.CAVALETE_COM_PISCA		MADEIRA	fica	WOOD				
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=0	CHAPA	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=1	CHAPA	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=2	CHAPA	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=3	CHAPA	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=4	CHAPA	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=5	ENTULHO	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=6	ENTULHO	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=7	ENTULHO	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=8	ENTULHO	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	pilarete	BlocosDa4R.PILARETE	forma=9	ENTULHO	estado	METAL				o pilarete de aço (formas 0 a 4) e o frade de concreto (5 a 9; lab/r4_obras.py)
+ruinas	manilha	BlocosDa4R.MANILHA		ENTULHO	fica	STONE				
+ruinas	pipa_presa	BlocosDa4R.PIPA_PRESA		PAPEL	muda	WOOL				a pipa de papel de seda
+ruinas	obstaculo_de_treino	BlocosDa4R.OBSTACULO_DE_TREINO		MADEIRA	fica	WOOD				
+ruinas	maca_de_lona	BlocosDa4R.MACA_DE_LONA		TECIDO	fica	WOOL				
+ruinas	cadeira_de_campanha	BlocosDa4R.CADEIRA_DE_CAMPANHA		TECIDO	fica	WOOL				
+ruinas	extintor_sobre_rodas	BlocosDa4R.EXTINTOR_SOBRE_RODAS		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tombador_de_caminhao	BlocosDa4R.TOMBADOR		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	valvula_de_volante	BlocosDa4R.VALVULA_DE_VOLANTE		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	cacamba_de_escavadeira	BlocosDa4R.CACAMBA_DE_ESCAVADEIRA		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	dentes_soltos	BlocosDa4R.DENTES_SOLTOS		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	furo_da_malha	BlocosDa4R.FURO_DA_MALHA		ENTULHO	fica	SAND				
+ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=0	PAPEL	estado	GRASS				o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
+ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=1	PLASTICO	estado	GRASS				o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
+ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=2	CHAPA	estado	GRASS				o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
+ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=3	SACO	estado	GRASS				o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
+ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=4	CHAPA	estado	GRASS				o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
+ruinas	miudos_do_patio	BlocosDa4R.MIUDOS_DO_PATIO		TECIDO	fica	WOOL				
+ruinas	terceiro_trilho	BlocosDa4R.TERCEIRO_TRILHO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	sinal_do_tunel	BlocosDa4R.SINAL_DO_TUNEL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cabeca_do_sinal	BlocosDa4R.CABECA_DO_SINAL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	mastro_do_sinal	BlocosDa4R.MASTRO_DO_SINAL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	mourao	BlocosDaCerca.MOURAO		MADEIRA	fica	WOOD				
+ruinas	porteira	BlocosDaCerca.PORTEIRA		MADEIRA	fica	WOOD				
+ruinas	latao_de_leite	BlocosDaCerca.LATAO_DE_LEITE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	lixeira_suspensa	BlocosDaColeta.LIXEIRA_SUSPENSA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	lixeira_de_grade	BlocosDaColeta.LIXEIRA_DE_GRADE		GRADE	muda	METAL				a lixeira de grade
+ruinas	lixeira_com_tampa	BlocosDaColeta.LIXEIRA_COM_TAMPA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cacamba_de_lixo	BlocosDaColeta.CACAMBA_DE_LIXO		PLASTICO	muda	WOOD				a caçamba plástica de 1.000 L
+ruinas	poste_de_madeira	BlocosDaEnergia.POSTE_DE_MADEIRA		MADEIRA	fica	WOOD				
+ruinas	poste_de_madeira_torto	BlocosDaEnergia.POSTE_DE_MADEIRA_TORTO		MADEIRA	fica	WOOD				
+ruinas	cruzeta	BlocosDaEnergia.CRUZETA		MADEIRA	fica	WOOD				
+ruinas	isolador_do_poste	BlocosDaEnergia.ISOLADOR_DO_POSTE		CERAMICA	muda	METAL				o isolador de porcelana
+ruinas	viga_diagonal	BlocosDaEnergia.VIGA_DIAGONAL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	ponta_da_torre	BlocosDaEnergia.PONTA_DA_TORRE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	no_dos_fios	BlocosDaEnergia.NO_DOS_FIOS		ENTULHO	fica	STONE				
+ruinas	ancora_do_estai	BlocosDaEnergia.ANCORA_DO_ESTAI		ENTULHO	fica	STONE				
+ruinas	chave_seccionadora	BlocosDaEnergia.CHAVE_SECCIONADORA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	transformador_de_poste	BlocosDaEnergia.TRANSFORMADOR_DE_POSTE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	bobina_de_aco	BlocosDaIndustria.BOBINA_DE_ACO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	moitao	BlocosDaIndustria.MOITAO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	bomba_centrifuga	BlocosDaIndustria.BOMBA_CENTRIFUGA		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	contentor_ibc	BlocosDaIndustria.CONTENTOR_IBC		PLASTICO	muda	WOOD				o auxiliar plastico() dava madeira
+ruinas	bombona	BlocosDaIndustria.BOMBONA		PLASTICO	muda	WOOD				o auxiliar plastico() dava madeira
+ruinas	carretel_de_cabo	BlocosDaIndustria.CARRETEL_DE_CABO		MADEIRA	fica	WOOD				
+ruinas	cadeira_de_plastico	BlocosDaIndustria.CADEIRA_DE_PLASTICO		PLASTICO	muda	WOOD				o auxiliar plastico() dava madeira
+ruinas	placa_de_seguranca	BlocosDaIndustria.PLACA_DE_SEGURANCA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tampa_da_canaleta	BlocosDaIndustria.TAMPA_DA_CANALETA		ENTULHO	fica	STONE				
+ruinas	toco_de_cabo	BlocosDaIndustria.TOCO_DE_CABO		BORRACHA	muda	WOOL				a capa de borracha do cabo
+ruinas	pallet	BlocosDaLogistica.PALLET		MADEIRA_LEVE	muda	WOOD				as ripas leves do pallet
+ruinas	cava_granito	BlocosDaMineradora.CAVA_GRANITO		ENTULHO	fica	STONE				
+ruinas	cava_basalto	BlocosDaMineradora.CAVA_BASALTO		ENTULHO	fica	STONE				
+ruinas	cava_calcario	BlocosDaMineradora.CAVA_CALCARIO		ENTULHO	fica	STONE				
+ruinas	po_de_pedra	BlocosDaMineradora.PO_DE_PEDRA		ENTULHO	fica	GRAVEL				
+ruinas	rachao	BlocosDaMineradora.RACHAO		ENTULHO	fica	STONE				
+ruinas	volante_do_britador	BlocosDaMineradora.VOLANTE_DO_BRITADOR		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	trecho_de_correia	BlocosDaMineradora.TRECHO_DE_CORREIA		BORRACHA	muda	METAL				a correia de borracha é o que se pisa
+ruinas	minerio_de_ferro_empobrecido	BlocosDaMineradora.MINERIO_DE_FERRO_EMPOBRECIDO		ENTULHO	fica	STONE				
+ruinas	peneira_vibratoria	BlocosDaMineradora.PENEIRA_VIBRATORIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	pneu_gigante	BlocosDaMineradora.PNEU_GIGANTE		BORRACHA	muda	WOOL				o pneu
+ruinas	concertina	BlocosDaPolicia.CONCERTINA		GRADE	fica	CHAIN				
+ruinas	holofote	BlocosDaPolicia.HOLOFOTE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cone	BlocosDaPolicia.CONE		PLASTICO	muda	WOOL				o cone
+ruinas	cavalete	BlocosDaPolicia.CAVALETE		MADEIRA	fica	WOOD				
+ruinas	barreira_de_concreto	BlocosDaPolicia.BARREIRA		ENTULHO	fica	STONE				
+ruinas	hidrante_de_coluna	BlocosDaRua.HIDRANTE_DE_COLUNA		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	orelhao	BlocosDaRua.ORELHAO		PLASTICO	muda	METAL				a concha de fibra do orelhão
+ruinas	painel_de_anuncio	BlocosDaRua.PAINEL_DE_ANUNCIO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	numero_na_parede	BlocosDaRua.NUMERO_NA_PAREDE		ENTULHO	fica	STONE				
+ruinas	esteira_de_restituicao	BlocosDaRua.ESTEIRA_DE_RESTITUICAO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	mapa_do_metro	BlocosDaRua.MAPA_DO_METRO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	sirene_de_alerta	BlocosDaRua2R.SIRENE_DE_ALERTA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	caixa_de_comando	BlocosDaRua2R.CAIXA_DE_COMANDO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	banca_de_jornal	BlocosDaRua2R.BANCA_DE_JORNAL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	pictograma_pintado	BlocosDaRua2R.PICTOGRAMA_PINTADO		ENTULHO	fica	STONE				
+ruinas	pintura_no_chao	BlocosDaRua2R.PINTURA_NO_CHAO		ENTULHO	fica	STONE				
+ruinas	trava_de_bicicleta	BlocosDaRua2R.TRAVA_DE_BICICLETA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	totem_de_aluguel	BlocosDaRua2R.TOTEM_DE_ALUGUEL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	poste_de_recarga	BlocosDaRua2R.POSTE_DE_RECARGA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=0	ACO_PESADO	estado	STONE				a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
+ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=1	GRADE	estado	STONE				a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
+ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=2	ENTULHO	estado	STONE				a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
+ruinas	fundo_de_bueiro	BlocosDaRua2R.FUNDO_DE_BUEIRO		ENTULHO	fica	STONE				
+ruinas	poste_de_descida	BlocosDaRua2R.POSTE_DE_DESCIDA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	catraca	BlocosDaRua2R.CATRACA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	portao_de_servico	BlocosDaRua2R.PORTAO_DE_SERVICO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	maquina_de_bilhetes	BlocosDaRua2R.MAQUINA_DE_BILHETES		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	guiche	BlocosDaRua2R.GUICHE		VIDRO	fica	GLASS				
+ruinas	portao_sanfonado	BlocosDaRua2R.PORTAO_SANFONADO		GRADE	muda	METAL				o portão pantográfico
+ruinas	calcada_do_lote	BlocosDaRua2R.CALCADA_DO_LOTE		ENTULHO	fica	STONE				
+ruinas	laje_da_calcada_do_lote	BlocosDaRua2R.LAJE_DA_CALCADA_DO_LOTE		ENTULHO	fica	STONE				
+ruinas	cartaz_colado	BlocosDaRua3R.CARTAZ_COLADO		PAPEL	muda	WOOL				o cartaz de papel
+ruinas	cartaz_no_poste	BlocosDaRua3R.CARTAZ_NO_POSTE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tapume	BlocosDaRua3R.TAPUME	material=0	MADEIRA_LEVE	estado	WOOD				o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
+ruinas	tapume	BlocosDaRua3R.TAPUME	material=1	CHAPA	estado	WOOD				o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
+ruinas	tapume	BlocosDaRua3R.TAPUME	material=2	MADEIRA_LEVE	estado	WOOD				o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
+ruinas	andaime	BlocosDaRua3R.ANDAIME		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	andaime_caido	BlocosDaRua3R.ANDAIME_CAIDO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cacamba_de_entulho	BlocosDaRua3R.CACAMBA_DE_ENTULHO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	coluna_do_coreto	BlocosDaRua3R.COLUNA_DO_CORETO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	pneu_placa	BlocosDaRua3R.PNEU_PLACA		BORRACHA	muda	WOOD				o pneu-placa
+ruinas	defensa_metalica	BlocosDaRua3R.DEFENSA_METALICA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cruz_de_beira_de_estrada	BlocosDaRua3R.CRUZ_DE_BEIRA_DE_ESTRADA		MADEIRA	fica	WOOD				
+ruinas	guarita_de_taxi	BlocosDaRua3R.GUARITA_DE_TAXI		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	vaga_pintada	BlocosDaRua3R.VAGA_PINTADA		ENTULHO	fica	STONE				
+ruinas	placa_de_concreto	BlocosDoAeroporto.PLACA_DE_CONCRETO		ENTULHO	fica	STONE				
+ruinas	pintura_branca	BlocosDoAeroporto.PINTURA_BRANCA		ENTULHO	fica	STONE				
+ruinas	pintura_amarela	BlocosDoAeroporto.PINTURA_AMARELA		ENTULHO	fica	STONE				
+ruinas	faixa_amarela	BlocosDoAeroporto.FAIXA_AMARELA		ENTULHO	fica	STONE				
+ruinas	concreto_queimado	BlocosDoAeroporto.CONCRETO_QUEIMADO		ENTULHO	fica	STONE				
+ruinas	chao_queimado	BlocosDoAeroporto.CHAO_QUEIMADO		ENTULHO	fica	GRAVEL				
+ruinas	luz_de_pista	BlocosDoAeroporto.LUZ_DE_PISTA		METAL_MIUDO	muda	METAL				a luminária pequena
+ruinas	biruta	BlocosDoAeroporto.BIRUTA		TECIDO	fica	WOOL				
+ruinas	lixo_compactado	BlocosDoAterroSanitario.LIXO_COMPACTADO		ENTULHO	fica	GRAVEL				
+ruinas	manta_de_pead	BlocosDoAterroSanitario.MANTA_DE_PEAD		PLASTICO	muda	WOOL				a manta de PEAD
+ruinas	lodo_seco	BlocosDoAterroSanitario.LODO_SECO		ENTULHO	fica	GRAVEL				
+ruinas	tampa_de_dreno	BlocosDoAterroSanitario.TAMPA_DE_DRENO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	caixa_eletronico	BlocosDoComercio.CAIXA_ELETRONICO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	porta_do_cofre	BlocosDoComercio.PORTA_DO_COFRE		ACO_PESADO	fica	NETHERITE_BLOCK				
+ruinas	gavetas_do_cofre	BlocosDoComercio.GAVETAS_DO_COFRE		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	coluna_do_elevador	BlocosDoComercio.COLUNA_DO_ELEVADOR		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	porta_de_aco_amassada	BlocosDoComercio.PORTA_DE_ACO_AMASSADA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	banca_da_feira	BlocosDoComercio.BANCA_DA_FEIRA		MADEIRA	fica	WOOD				
+ruinas	lona_da_feira	BlocosDoComercio.LONA_DA_FEIRA		TECIDO	fica	WOOL				
+ruinas	azulejo	BlocosDoMetro.AZULEJO		CERAMICA	duvida	STONE			ceramica	o azulejo (hoje soa pedra, como a terracota do jogo)
+ruinas	aduela	BlocosDoMetro.ADUELA		ENTULHO	fica	STONE				
+ruinas	borda_da_plataforma	BlocosDoMetro.BORDA_DA_PLATAFORMA		ENTULHO	fica	STONE				
+ruinas	luminaria_de_teto	BlocosDoMetro.LUMINARIA_DE_TETO		METAL_MIUDO	fica	LANTERN				
+ruinas	placa_do_metro	BlocosDoMetro.PLACA_DO_METRO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	sacos_de_areia	BlocosMilitares.SACOS_DE_AREIA		TECIDO	fica	WOOL				
+ruinas	lona_verde	BlocosMilitares.LONA_VERDE		TECIDO	fica	WOOL				
+ruinas	lona_areia	BlocosMilitares.LONA_AREIA		TECIDO	fica	WOOL				
+ruinas	vara	BlocosMilitares.VARA		MADEIRA	fica	WOOD				
+ruinas	catre	BlocosMilitares.CATRE		TECIDO	fica	WOOL				
+ruinas	mesa_dobravel	BlocosMilitares.MESA_DOBRAVEL		MADEIRA	fica	WOOD				
+ruinas	galoes	BlocosMilitares.GALOES		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	caixa_militar	BlocosMilitares.CAIXA_MILITAR		MADEIRA	fica	WOOD				
+ruinas	varal	BlocosMilitares.VARAL		TECIDO	fica	WOOL				
+ruinas	lixo_de_acampamento	BlocosMilitares.LIXO_DE_ACAMPAMENTO		ENTULHO	fica	GRAVEL				
+ruinas	ourico	BlocosMilitares.OURICO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	rede_de_camuflagem	BlocosMilitares.REDE_DE_CAMUFLAGEM		TECIDO	fica	WOOL				
+ruinas	mapa_de_operacoes	BlocosMilitares.MAPA_DE_OPERACOES		MADEIRA	fica	WOOD				
+ruinas	gerador_de_campanha	BlocosMilitares.GERADOR_DE_CAMPANHA		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	coturnos	BlocosMilitares.COTURNOS		TECIDO	duvida	WOOL			couro	
+ruinas	equipamento_de_soldado	BlocosMilitares.EQUIPAMENTO_DE_SOLDADO		TECIDO	fica	WOOL				
+ruinas	radio_de_campanha	BlocosMilitares.RADIO_DE_CAMPANHA		CHAPA	muda	WOOL				a caixa do rádio (o auxiliar miudo() dava lã)
+ruinas	cunhetes_vazios	BlocosMilitares.CUNHETES_VAZIOS		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	concertina_cortada	BlocosMilitares.CONCERTINA_CORTADA		GRADE	fica	CHAIN				
+ruinas	barreira_tombada	BlocosMilitares.BARREIRA_TOMBADA		ENTULHO	fica	STONE				
+ruinas	mastro_de_trelica	BlocosMilitares.MASTRO_DE_TRELICA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	asfalto	BlocosRuinas.ASFALTO		ENTULHO	fica	STONE				
+ruinas	asfalto_rachado	BlocosRuinas.ASFALTO_RACHADO		ENTULHO	fica	STONE				
+ruinas	asfalto_arenoso	BlocosRuinas.ASFALTO_ARENOSO		ENTULHO	fica	STONE				
+ruinas	asfalto_empoeirado	BlocosRuinas.ASFALTO_EMPOEIRADO		ENTULHO	fica	STONE				
+ruinas	asfalto_com_faixa	BlocosRuinas.ASFALTO_COM_FAIXA		ENTULHO	fica	STONE				
+ruinas	laje_de_asfalto	BlocosRuinas.LAJE_DE_ASFALTO		ENTULHO	fica	STONE				
+ruinas	laje_de_asfalto_rachado	BlocosRuinas.LAJE_DE_ASFALTO_RACHADO		ENTULHO	fica	STONE				
+ruinas	laje_de_asfalto_arenoso	BlocosRuinas.LAJE_DE_ASFALTO_ARENOSO		ENTULHO	fica	STONE				
+ruinas	laje_de_asfalto_empoeirado	BlocosRuinas.LAJE_DE_ASFALTO_EMPOEIRADO		ENTULHO	fica	STONE				
+ruinas	concreto	BlocosRuinas.CONCRETO		ENTULHO	fica	STONE				
+ruinas	concreto_rachado	BlocosRuinas.CONCRETO_RACHADO		ENTULHO	fica	STONE				
+ruinas	reboco	BlocosRuinas.REBOCO		ENTULHO	fica	STONE				
+ruinas	reboco_rachado	BlocosRuinas.REBOCO_RACHADO		ENTULHO	fica	STONE				
+ruinas	tijolo_queimado	BlocosRuinas.TIJOLO_QUEIMADO		ENTULHO	fica	STONE				
+ruinas	entulho	BlocosRuinas.ENTULHO		ENTULHO	fica	GRAVEL				
+ruinas	laje_de_entulho	BlocosRuinas.LAJE_DE_ENTULHO		ENTULHO	fica	GRAVEL				
+ruinas	vidro_quebrado	BlocosRuinas.VIDRO_QUEBRADO_DE_ANTES		VIDRO	fica	GLASS				
+ruinas	calcada	BlocosRuinas.CALCADA		ENTULHO	fica	STONE				
+ruinas	laje_de_calcada	BlocosRuinas.LAJE_DE_CALCADA		ENTULHO	fica	STONE				
+ruinas	viga_de_metal	BlocosRuinas.VIGA_DE_METAL		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	vergalhao	BlocosRuinas.VERGALHAO		METAL_MIUDO	muda	METAL				as barras finas
+ruinas	chapa_enferrujada	BlocosRuinas.CHAPA_ENFERRUJADA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	grade_enferrujada	BlocosRuinas.GRADE_ENFERRUJADA		GRADE	muda	METAL				a grade
+ruinas	vidro_sujo	BlocosRuinas.VIDRO_SUJO_DE_ANTES		VIDRO	fica	GLASS				
+ruinas	telha	BlocosRuinas.TELHA		CERAMICA	duvida	STONE			ceramica	a telha de barro
+ruinas	escada_de_telha	BlocosRuinas.ESCADA_DE_TELHA		CERAMICA	duvida	STONE			ceramica	a telha de barro
+ruinas	laje_de_telha	BlocosRuinas.LAJE_DE_TELHA		CERAMICA	duvida	STONE			ceramica	a telha de barro
+ruinas	escada_de_concreto	BlocosRuinas.ESCADA_DE_CONCRETO		ENTULHO	fica	STONE				
+ruinas	escada_de_tabuas_mortas	BlocosRuinas.ESCADA_DE_TABUAS_MORTAS		MADEIRA	fica	WOOD				
+ruinas	ar_condicionado	BlocosRuinas.AR_CONDICIONADO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_vermelho	BlocosRuinas.PAINEL_VERMELHO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_azul	BlocosRuinas.PAINEL_AZUL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_verde	BlocosRuinas.PAINEL_VERDE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_amarelo	BlocosRuinas.PAINEL_AMARELO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_branco	BlocosRuinas.PAINEL_BRANCO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_hospital	BlocosRuinas.LETREIRO_HOSPITAL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_farmacia	BlocosRuinas.LETREIRO_FARMACIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_posto	BlocosRuinas.LETREIRO_POSTO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_mercado	BlocosRuinas.LETREIRO_MERCADO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_delegacia	BlocosRuinas.LETREIRO_DELEGACIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_escola	BlocosRuinas.LETREIRO_ESCOLA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_bombeiros	BlocosRuinas.LETREIRO_BOMBEIROS		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_loja	BlocosRuinas.LETREIRO_LOJA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	toldo_vermelho	BlocosRuinas.TOLDO_VERMELHO		TECIDO	fica	WOOL				
+ruinas	toldo_verde	BlocosRuinas.TOLDO_VERDE		TECIDO	fica	WOOL				
+ruinas	toldo_azul	BlocosRuinas.TOLDO_AZUL		TECIDO	fica	WOOL				
+ruinas	bomba_de_combustivel	BlocosRuinas.BOMBA_DE_COMBUSTIVEL		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	porta_de_aco	BlocosRuinas.PORTA_DE_ACO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	alambrado	BlocosRuinas.ALAMBRADO		GRADE	fica	CHAIN				
+ruinas	vidro_fume	BlocosRuinas.VIDRO_FUME_DE_ANTES		VIDRO	fica	GLASS				
+ruinas	vidraca	BlocosRuinas.VIDRACA		VIDRO	fica	GLASS				
+ruinas	vidraca_fume	BlocosRuinas.VIDRACA_FUME		VIDRO	fica	GLASS				
+ruinas	quadra	BlocosRuinas.QUADRA		ENTULHO	fica	STONE				
+ruinas	quadra_com_faixa	BlocosRuinas.QUADRA_COM_FAIXA		ENTULHO	fica	STONE				
+ruinas	bandeira	BlocosRuinas.BANDEIRA		TECIDO	fica	WOOL				
+ruinas	pneus	BlocosRuinas.PNEUS		BORRACHA	muda	WOOL				os pneus empilhados
+ruinas	tambor	BlocosRuinas.TAMBOR		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	poste	BlocosRuinas.POSTE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	luminaria	BlocosRuinas.LUMINARIA		METAL_MIUDO	fica	LANTERN				
+ruinas	cancela	BlocosRuinas.CANCELA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	sinal_da_ferrovia	BlocosRuinas.SINAL_DA_FERROVIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cruz_da_ferrovia	BlocosRuinas.CRUZ_DA_FERROVIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_passagem	BlocosRuinas.PLACA_PASSAGEM		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	peca_da_cancela	BlocosRuinas.PECA_DA_CANCELA		CHAPA	muda	STONE				os pedaços do braço da cancela (o material dela; hoje sem som, a pedra do padrão)
+ruinas	faixa_de_pedestre	BlocosRuinas.FAIXA_DE_PEDESTRE		ENTULHO	fica	STONE				
+ruinas	semaforo	BlocosRuinas.SEMAFORO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	poste_torto	BlocosRuinas.POSTE_TORTO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	poste_caido	BlocosRuinas.POSTE_CAIDO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	peca_do_poste	BlocosRuinas.PECA_DO_POSTE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pare	BlocosRuinas.PLACA_PARE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pare_escrita	BlocosRuinas.PLACA_PARE_ESCRITA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pedestre	BlocosRuinas.PLACA_PEDESTRE		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_atencao	BlocosRuinas.PLACA_ATENCAO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_onibus	BlocosRuinas.PLACA_ONIBUS		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_preferencia	BlocosRuinas.PLACA_PREFERENCIA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cobertura_do_ponto	BlocosRuinas.COBERTURA_DO_PONTO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	banco_do_ponto	BlocosRuinas.BANCO_DO_PONTO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	bicicletario	BlocosRuinas.BICICLETARIO		METAL_MIUDO	muda	METAL				o arco de tubo
+ruinas	lastro	BlocosRuinas.LASTRO		ENTULHO	fica	GRAVEL				
+ruinas	cascalho	BlocosRuinas.CASCALHO		ENTULHO	fica	GRAVEL				
+ruinas	trilho	BlocosRuinas.TRILHO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	trilho_na_curva	BlocosRuinas.TRILHO_NA_CURVA		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	trilho_na_passagem	BlocosRuinas.TRILHO_NA_PASSAGEM		ENTULHO	fica	STONE				
+ruinas	passagem	BlocosRuinas.PASSAGEM		ENTULHO	fica	STONE				
+ruinas	laje_de_passagem	BlocosRuinas.LAJE_DE_PASSAGEM		ENTULHO	fica	STONE				
+ruinas	para_choque	BlocosRuinas.PARA_CHOQUE		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	trilho_solto	BlocosRuinas.TRILHO_SOLTO		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+ruinas	trelica	BlocosRuinas.TRELICA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	lastro_inclinado	BlocosRuinas.LASTRO_INCLINADO		ENTULHO	fica	GRAVEL				
+ruinas	cascalho_inclinado	BlocosRuinas.CASCALHO_INCLINADO		ENTULHO	fica	GRAVEL				
+ruinas	laje_de_concreto	BlocosRuinas.LAJE_DE_CONCRETO		ENTULHO	fica	STONE				
+ruinas	conteiner	BlocosRuinas.CONTEINER		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_estacao	BlocosRuinas.LETREIRO_ESTACAO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	relogio	BlocosRuinas.RELOGIO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	carro	BlocosCarros.CARRO		CHAPA	muda	METAL				a carroceria (a tabela da pesquisa); o veículo inteiro é um bloco só
+carros	parte_do_carro	BlocosCarros.PARTE		CHAPA	muda	METAL				a colisão invisível do veículo, o mesmo material do carro
+carros	mala	BlocosCarros.MALA		TECIDO	duvida	WOOL			couro	
+carros	chapa_retorcida	BlocosCarros.CHAPA_RETORCIDA		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	mala_de_bordo	BlocosCarros.MALA_DE_BORDO		PLASTICO	muda	WOOL				a mala rígida
+carros	mala_grande	BlocosCarros.MALA_GRANDE		PLASTICO	muda	WOOL				a mala rígida
+carros	bolsa_de_viagem	BlocosCarros.BOLSA_DE_VIAGEM		TECIDO	fica	WOOL				
+carros	carrinho_de_bordo	BlocosCarros.CARRINHO_DE_BORDO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	desencarcerador	BlocosCarros.DESENCARCERADOR		ACO_PESADO	muda	METAL				o aço maciço ou fundido
+carros	bolsa_de_resgate	BlocosCarros.BOLSA_DE_RESGATE		TECIDO	fica	WOOL				
+carros	cedulas	BlocosCarros.CEDULAS		PAPEL	muda	WOOL				as notas de papel
+carros	malote	BlocosCarros.MALOTE		TECIDO	fica	WOOL				
+carros	luminoso_de_taxi	BlocosCarros.LUMINOSO_DE_TAXI		PLASTICO	muda	WOOL				o luminoso de acrílico
+carros	peca_de_bicicleta	BlocosCarros.PECA_DE_BICICLETA		METAL_MIUDO	muda	METAL				a roda, o selim, o quadro fino
+carros	caixa_de_isopor	BlocosCarros.CAIXA_DE_ISOPOR		PLASTICO	muda	WOOL				o isopor
+carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=0	MADEIRA	estado	WOOL				o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
+carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=1	PLASTICO	estado	WOOL				o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
+carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=2	BORRACHA	estado	WOOL				o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
+carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=3	PLASTICO	estado	WOOL				o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
+carros	rolo_de_mangueira	BlocosCarros.ROLO_DE_MANGUEIRA		TECIDO	fica	WOOL				
+carros	cilindro_de_ar	BlocosCarros.CILINDRO_DE_AR		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	carrinho_de_bordo_enterrado	BlocosCarros.CARRINHO_ENTERRADO		CHAPA	muda	METAL				o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	mala_de_bordo_rachada	BlocosCarros.MALA_DE_BORDO_RACHADA		PLASTICO	muda	WOOL				a mala rígida
+carros	mala_grande_rachada	BlocosCarros.MALA_GRANDE_RACHADA		PLASTICO	muda	WOOL				a mala rígida
+carros	estojo_de_violao	BlocosCarros.ESTOJO_DE_VIOLAO		TECIDO	fica	WOOL				
