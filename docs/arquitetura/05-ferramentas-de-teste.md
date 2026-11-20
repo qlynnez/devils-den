@@ -1939,8 +1939,11 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
   menos um) e o `fps_lento1` é o FPS dela; o FPS médio é os quadros pelo tempo somado. Medida sem quadro é ERRO no log (o zero é defeito).
 - **O jogador de teste** (`JogadorDeTeste`, no cliente): `/dd teste jogador fugir|bater|parado [RAIO] [NOME]` e `/dd teste jogador
   desligar`. A cada tique acha a entidade hostil viva mais perto até RAIO blocos (4 a 128; 32 sem dizer): qualquer `Enemy` do jogo ou dos
-  mods, genérico. No `fugir`, corre para longe (tenta o "para longe" e depois ±30, ±60, ±90 e ±120 graus: a casa a 1 e a 2 blocos
-  passável, com o chão até 3 abaixo e sem líquido, ou um degrau de 1 bloco), pula o obstáculo de 1 bloco e bate quando ela está ao
+  mods, genérico. No `fugir`, corre para longe: conta as casas livres em linha (até 4; cada casa passável tem o pé e a cabeça livres, o chão
+  até 3 abaixo e nenhum líquido, ou é um degrau de 1 bloco) no "para longe" e a ±30, ±60, ±90 e ±120 graus dele, e corre pela primeira com
+  as 4 casas, ou pela de mais casas (o `Rumo.escolherFuga`); segue na direção de antes enquanto ela tem as 4 casas e fica a até 120 graus
+  do "para longe" (a teima); andou menos de 1 bloco em 20 tiques, está preso, e a direção de antes e as a menos de 45 graus dela ficam de
+  fora (o resumo conta as vezes: `fuga_presa`). Pula o obstáculo de 1 bloco e bate quando ela está ao
   alcance (3 blocos dos olhos até a caixa dela, a visão livre e o golpe carregado); no `bater`, vai até ela (correndo a mais de 4 blocos) e
   bate com o golpe carregado; no `parado`, não se mexe nem bate. O golpe é o do clique (`MultiPlayerGameMode.attack`). Morto, conta a
   morte e renasce depois de 2 s. Enquanto um `andar`, `correr` ou `olhar` do roteiro roda, só escreve. O comando nasce no servidor do jogo
@@ -1981,6 +1984,17 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
     tiques, nenhum golpe recebido; **o defeito achado**: no canto da arena ele oscilou entre as duas paredes e ficou ~10 s a menos de 0,4
     bloco/s (consertado: a teima e o preso, no `Rumo.escolherFuga`); o `bater` não teve alvo (a fuga levou o husk para fora do raio: o
     roteiro, não o código); nenhuma linha de "teclado ou mouse ignorado" (a tecla de correr apertada pela entrada não conta).
+- **O 2º ensaio** (20/11/2026, 01:24 a 01:30; `e1-ensaio-b.txt`, já com o main `c79d38c8`) e **o 3º** (04:32 a 04:36; `e1-ensaio-c.txt`):
+  - **o livre não está preso em 60**: olhando para o céu, o livre deu 357 FPS e o jogador 60 (o VSync); o mesmo ermo em (289, 338) deu
+    no livre 60 FPS às 23:35 (o 1º ensaio), 217 às 01:28 (o 2º) e 465 às 04:35 (o 3º; 428 de novo 30 s depois); no 3º, o livre com a
+    interface à vista deu 463 (a interface não pesa). A diferença é a carga da máquina na hora (as outras frentes: 13 `java.exe` vivos às
+    04:35), não o passo: **o número de base só vale com a máquina sozinha** (a trava `maquina-sozinha`);
+  - a amostra da placa: no ermo, a placa em 61 a 85% do quadro (~1 a 3 ms); na avenida, 53% de um quadro de 25 ms (o gargalo ali é a
+    CPU, não a placa); na noite com a tempestade, 43% de 37 ms;
+  - o jogador de teste: o `bater` acertou 4 golpes com a espada de ferro e o husk morreu; o `parado` não se mexe (fora o embalo dos
+    primeiros tiques); a fuga no mesmo canto da arena, contada em segundos abaixo de 1 bloco/s: 9 no 1º ensaio, 12 no 2º (só a teima e o
+    preso, olhando 2 casas: alternava entre as diagonais a cada 8 tiques) e **0 no 3º** (as casas livres até 4 e o caminho mais longo): no
+    canto ela anda a 1,3 a 4,7 blocos/s e sai ao longo da parede quando o husk chega; a distância mínima 4,2 e a média 18,7.
 
 ## Onde quebra, e como se percebe
 
