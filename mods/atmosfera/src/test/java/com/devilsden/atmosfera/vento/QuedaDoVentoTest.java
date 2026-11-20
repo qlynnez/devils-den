@@ -27,10 +27,22 @@ class QuedaDoVentoTest {
 		return v < 0.01F ? 0F : v;
 	}
 
+	/**
+	 * A semente espalhada: o java.util.Random com sementes pequenas seguidas dá o 1º sorteio quase igual (0, 1, 2... saem todos perto
+	 * de 0,73), e o teste não varreria o fator do evento. O motor semeia com um long inteiro (o {@code sorte.nextLong()}).
+	 */
+	static Random sorte(long semente) {
+		return new Random((semente + 1) * 0x9E3779B97F4A7C15L);
+	}
+
 	@Test
 	void oAvisoCai6a12dBEm2a4s() {
+		float menorQueda = 99F;
+		float maiorQueda = 0F;
+		int menorAtaque = 999;
+		int maiorAtaque = 0;
 		for (int semente = 0; semente < 200; semente++) {
-			QuedaDoVento q = new QuedaDoVento(new Random(semente));
+			QuedaDoVento q = new QuedaDoVento(sorte(semente));
 			for (int t = 0; t < 40; t++) {
 				q.avancar(1.0, 0F, MEIA_NOITE + t);
 			}
@@ -44,12 +56,16 @@ class QuedaDoVentoTest {
 					chegou = t + 1;
 				}
 			}
-			if (semente < 5) {
-				System.out.printf(java.util.Locale.ROOT, "[medida] o aviso (0,85), semente %d: %.2f dB em %d tiques%n", semente, maior, chegou);
-			}
 			assertTrue(maior >= 6F && maior <= 12F, "a queda do aviso: " + maior + " dB (semente " + semente + ")");
 			assertTrue(chegou >= 40 && chegou <= 80, "o ataque: " + chegou + " tiques (semente " + semente + ")");
+			menorQueda = Math.min(menorQueda, maior);
+			maiorQueda = Math.max(maiorQueda, maior);
+			menorAtaque = Math.min(menorAtaque, chegou);
+			maiorAtaque = Math.max(maiorAtaque, chegou);
 		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] o aviso (0,85), 200 sementes: de %.2f a %.2f dB, o ataque de %d a %d tiques%n",
+				menorQueda, maiorQueda, menorAtaque, maiorAtaque);
+		assertTrue(maiorQueda - menorQueda > 1F, "dois avisos caem igual: o fator do evento não variou");
 	}
 
 	@Test
@@ -90,8 +106,10 @@ class QuedaDoVentoTest {
 
 	@Test
 	void oPresságioMataOVento() {
+		int menor = 999;
+		int maior = 0;
 		for (int semente = 0; semente < 50; semente++) {
-			QuedaDoVento q = new QuedaDoVento(new Random(semente));
+			QuedaDoVento q = new QuedaDoVento(sorte(semente));
 			for (int t = 0; t < 40; t++) {
 				q.avancar(1.0, 0F, 11_960 + t);
 			}
@@ -102,10 +120,9 @@ class QuedaDoVentoTest {
 					morreu = t + 1;
 				}
 			}
-			if (semente < 5) {
-				System.out.printf("[medida] o presságio, semente %d: o vento morreu em %d tiques%n", semente, morreu);
-			}
 			assertTrue(morreu > 0 && morreu <= 100, "o vento morreu em " + morreu + " tiques (semente " + semente + ")");
+			menor = Math.min(menor, morreu);
+			maior = Math.max(maior, morreu);
 			assertEquals(QuedaDoVento.Fonte.PRESSAGIO, q.fonte());
 			// depois dos 30 s, o Medo cai e o vento volta
 			for (int t = 0; t < 1_200; t++) {
@@ -113,6 +130,7 @@ class QuedaDoVentoTest {
 			}
 			assertEquals(0F, q.queda(), 1e-6, "o vento não voltou depois do presságio");
 		}
+		System.out.printf("[medida] o presságio, 50 sementes: o vento morreu em %d a %d tiques%n", menor, maior);
 	}
 
 	@Test
