@@ -14,7 +14,7 @@ import com.devilsden.criaturas.genoma.Genomas;
  * <p>
  * Os sais da faixa da V4, pacote 1 ({@code 0xA1FA_0400L} a {@code 0xA1FA_047FL}, o {@code SaisTest}).
  *
- * @param jeito            o temperamento (provisório pela semente até a V2)
+ * @param jeito            o temperamento (o gene da V2)
  * @param golpe            o dano do golpe, de 3 a 6 (a armadura conta)
  * @param memoria          os tiques sem perceber o alvo até perdê-lo (de 120 a 240: 6 a 12 s; a corredora, 120)
  * @param distanciaDePerder a que distância ela o perde (de 20 a 32 blocos)
@@ -56,10 +56,10 @@ public record NumerosDaCaca(JeitoDaCaca jeito, float golpe, int memoria, double 
 	/** A conta da velocidade do jogo: blocos/s ≈ 43,2 × s² (no chão comum, em regime). */
 	public static final double BLOCOS_POR_S2 = 43.2;
 
-	/** Os números da criatura deste genoma (o jeito provisório pela semente). */
+	/** Os números da criatura deste genoma (o jeito pelo gene do temperamento da V2). */
 	public static NumerosDaCaca de(Genoma genoma) {
 		long s = genoma.semente();
-		JeitoDaCaca jeito = JeitoDaCaca.daSemente(s);
+		JeitoDaCaca jeito = JeitoDaCaca.de(genoma);
 		float golpe = (float) faixa(s, SAL_GOLPE, GOLPE_MIN, GOLPE_MAX);
 		int memoria = jeito == JeitoDaCaca.CORREDORA ? MEMORIA_MIN : (int) Math.round(faixa(s, SAL_MEMORIA, MEMORIA_MIN, MEMORIA_MAX));
 		double perder = faixa(s, SAL_PERDER, PERDER_MIN, PERDER_MAX);

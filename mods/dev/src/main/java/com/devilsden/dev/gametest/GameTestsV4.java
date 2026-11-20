@@ -9,6 +9,7 @@ import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.goals.caca.Caca;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
@@ -53,10 +54,10 @@ public class GameTestsV4 implements FabricGameTest {
 
 	// ---------------------------------------------------------------- os ajudantes
 
-	/** A 1ª semente a partir da base com o temperamento pedido (o sorteio provisório do pacote 1). */
+	/** A 1ª semente a partir da base com o temperamento pedido (o gene da V2). */
 	static long sementeDoJeito(JeitoDaCaca... jeitos) {
 		for (long s = SEMENTE_BASE; ; s++) {
-			JeitoDaCaca j = JeitoDaCaca.daSemente(s);
+			JeitoDaCaca j = JeitoDaCaca.de(Genomas.sortear(s));
 			for (JeitoDaCaca quero : jeitos) {
 				if (j == quero) {
 					return s;
@@ -179,8 +180,7 @@ public class GameTestsV4 implements FabricGameTest {
 			ajudante.assertTrue(c.getTarget() == jogador, "não retomou o alvo");
 			ajudante.assertTrue(c.getHealth() == c.getMaxHealth(), "a vida não voltou cheia: " + c.getHealth());
 			ajudante.assertTrue(Marcas.voltas(c.volta()) == 1, "as voltas: " + c.volta());
-			ajudante.assertTrue(c.volta().getInt(Caca.VOLTA_ACUMULADOS) == 1, "os acumulados: " + c.volta());
-			ajudante.assertTrue(Caca.VOLTA_ACUMULADOS.equals(c.volta().getString(Caca.VOLTA_CAUSA)), "a causa: " + c.volta());
+			ajudante.assertTrue(Marcas.queimas(c.volta()) == 0 && Marcas.grandes(c.volta()) == 0, "o acumulado marcou como fogo ou grande: " + c.volta());
 			ajudante.assertTrue(c.caca().imune(Caca.Classe.DANO), "a imunidade do dano não começou na volta");
 			fim(ajudante, jogador, c);
 		});
@@ -213,7 +213,8 @@ public class GameTestsV4 implements FabricGameTest {
 					double d = c.distanceTo(jogador);
 					ajudante.assertTrue(d >= 6.0 && d <= 30.0, "a volta longe do alvo: " + d);
 					ajudante.assertTrue(c.getHealth() == c.getMaxHealth(), "a vida não voltou cheia");
-					ajudante.assertTrue(c.volta().getInt(Caca.VOLTA_GRANDES) == 1, "os grandes: " + c.volta());
+					ajudante.assertTrue(Marcas.grandes(c.volta()) == 1, "os grandes (a marca do atordoar da V2): " + c.volta());
+					ajudante.assertTrue(Marcas.voltas(c.volta()) == 1, "a volta (a marca do levantar da V2): " + c.volta());
 				})
 				.thenWaitUntil(() -> ajudante.assertTrue(c.fase() == Fase.CACA, "não voltou a caçar: " + c.fase()))
 				.thenExecute(() -> {
@@ -251,7 +252,8 @@ public class GameTestsV4 implements FabricGameTest {
 				})
 				.thenWaitUntil(() -> ajudante.assertTrue(c.fase() == Fase.CACA || c.fase() == Fase.PROCURA, "não voltou: " + c.fase()))
 				.thenExecute(() -> {
-					ajudante.assertTrue(c.volta().getInt(Caca.VOLTA_FOGOS) == 1, "os fogos: " + c.volta());
+					ajudante.assertTrue(Marcas.queimas(c.volta()) == 1, "as queimas (a marca do atordoar da V2): " + c.volta());
+					ajudante.assertTrue(Marcas.crosta(c.volta()) >= Marcas.CROSTA_MIN, "a crosta do fogo: " + c.volta());
 					ajudante.assertTrue(c.caca().imune(Caca.Classe.FOGO), "sem a imunidade do fogo na volta");
 					// o fogo na imunidade: sem efeito
 					ajudante.assertFalse(c.hurt(danos.inFire(), 1.0F), "o fogo na imunidade feriu");

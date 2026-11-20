@@ -64,9 +64,16 @@ class NumerosDaCacaTest {
 	void asFatiasDosTemperamentos() {
 		Map<JeitoDaCaca, Integer> conta = new EnumMap<>(JeitoDaCaca.class);
 		for (long s = 0; s < N; s++) {
-			conta.merge(JeitoDaCaca.daSemente(Genomas.mistura(s + 1L)), 1, Integer::sum);
+			Genoma g = Genomas.sortear(Genomas.mistura(s + 1L));
+			JeitoDaCaca j = JeitoDaCaca.de(g);
+			assertEquals(JeitoDaCaca.de(g.temperamento()), j, "o jeito é o gene da V2");
+			conta.merge(j, 1, Integer::sum);
 		}
+		assertEquals(0, conta.getOrDefault(JeitoDaCaca.COMUM, 0), "com a Q26 ligada, nenhuma sem temperamento");
 		for (JeitoDaCaca j : JeitoDaCaca.values()) {
+			if (j == JeitoDaCaca.COMUM) {
+				continue;
+			}
 			double fatia = conta.getOrDefault(j, 0) / (double) N;
 			assertTrue(fatia >= 0.05 && fatia <= 0.35, j + ": " + fatia);
 		}

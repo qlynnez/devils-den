@@ -11,13 +11,13 @@ import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -44,8 +44,9 @@ import org.jetbrains.annotations.Nullable;
  * flanco, mesmo no facho. Não há "recolher" por presença.</li>
  * <li><b>Os degraus do atordoado</b> ({@link #degrauDe}): o fogo; o dano grande (≥ 40 em ≤ 100 tiques, ou explosão); o acumulado. A
  * IMUNIDADE de 8 a 15 s pela mesma classe (o DANO ou o FOGO) desde a volta, com o golpe "sem efeito" ({@link #imune}).</li>
- * <li><b>A volta mudada</b> ({@link #registrarVolta}): a história na VOLTA da V0 (as voltas, os acumulados, os grandes, os fogos, a última
- * causa) e a marca QUEIMADA; o desenho é da V2. Na volta ela retoma o último alvo ({@link #aoVoltar}).</li>
+ * <li><b>A volta mudada</b> pelas regras da V2: a marca do atordoar no começo ({@link #marcarOAtordoar}: a crosta, o toco novo) e a do
+ * levantar na volta ({@link #registrarVolta}: o toco que vira broto, o broto que cresce); a QUEIMADA no fogo. Na volta ela retoma o último
+ * alvo ({@link #aoVoltar}).</li>
  * <li><b>O sol</b>: fora da faixa da noite do relógio e com o céu à vista, grita e se enterra (sai do mundo).</li>
  * </ul>
  */
@@ -93,11 +94,6 @@ public final class Caca {
 	/** A paciente: perdido o jogador, espera parada de 5 a 10 s antes de procurar. */
 	public static final int ESPERA_MIN = 100;
 	public static final int ESPERA_MAX = 200;
-	/** As chaves da história na VOLTA (a V2 lê; o formato e a versão são dela). */
-	public static final String VOLTA_ACUMULADOS = "acumulados";
-	public static final String VOLTA_GRANDES = "grandes";
-	public static final String VOLTA_FOGOS = "fogos";
-	public static final String VOLTA_CAUSA = "causa";
 
 	private final CriaturaDoVirus c;
 	@Nullable
@@ -134,6 +130,8 @@ public final class Caca {
 	private final long[] tiquesDoDano = new long[16];
 	private final float[] quantosDoDano = new float[16];
 	private int proximoDano;
+	// os fogos sem a volta mudada (a Q14 desligada)
+	private int fogosSemAVolta;
 	// a barulhenta e a paciente
 	private long proximoGrito = -1;
 	private long esperaAte = -1;
@@ -182,8 +180,9 @@ public final class Caca {
 		}
 		Fase f = this.c.fase();
 		if (this.agora % 20 == 0 && f != Fase.ENTERRANDO && f != Fase.SUMIDA && f != Fase.EMERGINDO && this.soNoCeuDeDia()) {
-			// o sol: grita e se enterra (sai do mundo)
+			// o sol: grita e se enterra (sai do mundo); a marca do sol (a V2: nada fica)
 			this.c.emitir(EventosDaCriatura.GRITO);
+			this.marcarOAtordoar(Marcas.Causa.SOL);
 			this.c.ordenar(Ordem.ENTERRAR);
 			return;
 		}
@@ -489,9 +488,12 @@ public final class Caca {
 		return Math.max(20, total - queda - MaquinaDaCriatura.TIQUES_ENTERRANDO - MaquinaDaCriatura.TIQUES_EMERGINDO);
 	}
 
-	/** Quantos atordoados pelo fogo ela já teve nesta noite (a VOLTA). */
+	/**
+	 * Quantos atordoados pelo fogo ela já teve nesta noite: as queimas da VOLTA (a V2 as conta no {@code Marcas.aoAtordoar}; a VOLTA viaja no
+	 * {@code EstadoDaNoite}, e a recriada na mesma noite lembra); com a volta mudada desligada (a Q14), a conta desta criatura.
+	 */
 	public int fogosNaNoite() {
-		return this.c.volta().getInt(VOLTA_FOGOS);
+		return Genomas.Q14_VOLTA_MUDADA ? Marcas.queimas(this.c.volta()) : this.fogosSemAVolta;
 	}
 
 	/** O atordoado começou: a presença, o recuo e o bote zeram. */
@@ -511,26 +513,36 @@ public final class Caca {
 		}
 	}
 
+	/** A causa da V2 para o degrau (o acumulado, o grande, o fogo). */
+	public static Marcas.Causa causaDe(MaquinaDaCriatura.Degrau degrau) {
+		return switch (degrau) {
+			case FOGO -> Marcas.Causa.FOGO;
+			case GRANDE -> Marcas.Causa.GRANDE;
+			default -> Marcas.Causa.ACUMULADO;
+		};
+	}
+
 	/**
-	 * A VOLTA MUDADA: escreve a história do atordoado na VOLTA (as voltas da V0, e desta frente os acumulados, os grandes, os fogos e a causa
-	 * da última) e liga a QUEIMADA no fogo. A V2 desenha a crosta, o toco que vira broto e o broto que cresce por estas chaves.
+	 * A MARCA DO ATORDOAR (a V2, no COMEÇO do atordoado): o fogo seca a crosta e conta a queima; o grande tira um braço (o toco novo); o
+	 * acumulado e o sol não marcam na hora. Liga a QUEIMADA no fogo.
+	 */
+	public void marcarOAtordoar(Marcas.Causa causa) {
+		this.c.setVolta(Marcas.aoAtordoar(this.c.volta(), this.c.genoma(), causa));
+		if (causa == Marcas.Causa.FOGO) {
+			this.fogosSemAVolta++;
+			this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.QUEIMADA, true));
+		}
+	}
+
+	/**
+	 * A VOLTA MUDADA (a V2, no levantar: o LEVANTOU do acumulado e o sair da terra do grande e do fogo): +1 volta, o toco novo vira toco, e um
+	 * crescimento (o toco vira broto, o broto cresce, nasce um broto). "Ao voltar do atordoamento ela não é a mesma."
 	 */
 	public void registrarVolta(MaquinaDaCriatura.Degrau degrau) {
 		if (degrau == MaquinaDaCriatura.Degrau.NENHUM) {
 			return;
 		}
-		CompoundTag volta = Marcas.maisUmaVolta(this.c.volta());
-		String chave = switch (degrau) {
-			case FOGO -> VOLTA_FOGOS;
-			case GRANDE -> VOLTA_GRANDES;
-			default -> VOLTA_ACUMULADOS;
-		};
-		volta.putInt(chave, volta.getInt(chave) + 1);
-		volta.putString(VOLTA_CAUSA, chave);
-		this.c.setVolta(volta);
-		if (degrau == MaquinaDaCriatura.Degrau.FOGO) {
-			this.c.setMarcas(Marcas.com(this.c.marcas(), Marcas.QUEIMADA, true));
-		}
+		this.c.setVolta(Marcas.aoLevantar(this.c.volta(), this.c.genoma()));
 	}
 
 	/**

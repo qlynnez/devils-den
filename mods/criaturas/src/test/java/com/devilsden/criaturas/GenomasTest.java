@@ -9,12 +9,16 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 
 import org.junit.jupiter.api.Test;
 
-/** O genoma provisório (a lista da V0, V0-02, V0-06, V0-10 a V0-12) e a ficha do tipo (V0-01). */
+/**
+ * O genoma (a lista da V0, V0-02, V0-06, V0-10 a V0-12; o genoma da Alpha é da V2, a lista da V2: a caixa, as faixas e a assinatura) e a ficha
+ * do tipo (V0-01). O medidor da variedade é o {@code VariedadeDaCriaturaTest}.
+ */
 class GenomasTest {
 	static final int AMOSTRA = 10_000;
 
@@ -38,27 +42,35 @@ class GenomasTest {
 			formas[g.forma()]++;
 			assertTrue(g.escala() >= Genomas.ESCALA_MIN && g.escala() < Genomas.ESCALA_MAX, "a escala " + g.escala());
 			assertTrue(g.velocidade() >= Genomas.VELOCIDADE_MIN && g.velocidade() < Genomas.VELOCIDADE_MAX, "a velocidade " + g.velocidade());
-			// a caixa: a largura abaixo de 1 bloco (passa na porta), a altura rastejando de 1,125 a 1,375
-			assertTrue(g.largura() >= 0.81F && g.largura() < 0.99F + 1e-6F, "a largura " + g.largura());
-			assertTrue(g.altura(false) >= 1.125F - 1e-6F && g.altura(false) <= 1.375F, "a altura rastejando " + g.altura(false));
+			// a caixa (a V2): a largura abaixo de 1 bloco em qualquer escala (passa na porta), a altura rastejando de 0,875 a 1,75
+			assertTrue(g.largura() >= 0.63F - 1e-6F && g.largura() <= Genoma.LARGURA_MAXIMA, "a largura " + g.largura());
+			assertTrue(g.altura(false) >= 0.875F - 1e-6F && g.altura(false) <= Genoma.ALTURA_MAXIMA_RASTEJANDO, "a altura rastejando " + g.altura(false));
 			assertTrue(g.altura(true) > g.altura(false), "de pé é mais alta");
-			// o alcance do desenho (a caixa de recorte): de 0,9 a 1,1 bloco
-			assertTrue(g.alcance() >= 0.9F - 1e-6F && g.alcance() <= 1.1F, "o alcance " + g.alcance());
+			// o alcance do desenho (a caixa de recorte): ao menos 0,7 bloco, no máximo ~3
+			assertTrue(g.alcance() >= 0.7F - 1e-6F && g.alcance() <= 3.0F, "o alcance " + g.alcance());
+			assertTrue(g.bracos().size() >= Genomas.BRACOS_MIN && g.bracos().size() <= Genomas.BRACOS_MAX, "os braços " + g.bracos().size());
 		}
+		// a forma sai do lado (a V2): a A 26,7%, a B e a C 36,7%
 		for (int f = 0; f < Genoma.FORMAS; f++) {
 			double parte = formas[f] / (double) AMOSTRA;
-			assertTrue(parte >= 0.25 && parte <= 0.42, "a forma " + f + " em " + parte);
+			assertTrue(parte >= 0.22 && parte <= 0.42, "a forma " + f + " em " + parte);
 		}
 	}
 
+	/** A assinatura grossa da V2 (a provisória da V0 tinha 60 classes): a versão no byte de cima, os 9 eixos, quase nenhuma repetida em 10.000. */
 	@Test
-	void asSessentaClassesDaAssinatura() {
+	void aAssinaturaGrossa() {
 		Random r = new Random(11L);
 		Set<Long> classes = new HashSet<>();
 		for (int i = 0; i < AMOSTRA; i++) {
-			classes.add(Genomas.assinatura(r.nextLong()));
+			long a = Genomas.assinatura(r.nextLong());
+			classes.add(a);
+			assertEquals(Assinaturas.VERSAO, a >>> 56, "a versão da assinatura");
+			for (int e = 0; e < Assinaturas.EIXOS; e++) {
+				assertTrue(Assinaturas.eixo(a, e) < Assinaturas.VALORES[e], "o eixo " + Assinaturas.NOMES[e] + " fora: " + Assinaturas.eixo(a, e));
+			}
 		}
-		assertEquals(Genoma.FORMAS * Genomas.DEGRAUS_DA_ESCALA * Genomas.DEGRAUS_DA_VELOCIDADE, classes.size());
+		assertTrue(classes.size() > 9_800, "as assinaturas distintas em 10.000: " + classes.size());
 	}
 
 	@Test

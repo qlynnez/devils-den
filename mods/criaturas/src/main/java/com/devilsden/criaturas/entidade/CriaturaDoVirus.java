@@ -361,15 +361,16 @@ public class CriaturaDoVirus extends Monster {
 		RandomSource r = this.random;
 		Caca c = this.caca();
 		MaquinaDaCriatura.Degrau degrau = c.degrauDe(causa);
+		// as queimas ANTES desta (o −25% conta as de antes; a marca do atordoar soma esta)
+		int fogosAntes = c.fogosNaNoite();
 		boolean foi;
 		switch (degrau) {
 			case FOGO -> {
 				int base = Caca.FOGO_MIN + r.nextInt(Caca.FOGO_MAX - Caca.FOGO_MIN + 1);
 				foi = this.maquina.pedirFuga(Caca.FUGA_MIN + r.nextInt(Caca.FUGA_MAX - Caca.FUGA_MIN + 1),
-						Caca.tiquesDoFogo(base, c.fogosNaNoite()));
+						Caca.tiquesDoFogo(base, fogosAntes));
 				if (foi) {
 					this.emitir(EventosDaCriatura.GRITO);
-					this.setMarcas(Marcas.com(this.marcas(), Marcas.QUEIMADA, true));
 				}
 			}
 			case GRANDE -> {
@@ -386,6 +387,8 @@ public class CriaturaDoVirus extends Monster {
 		if (!foi) {
 			return false;
 		}
+		// a marca do atordoar (a V2): a crosta no fogo, o toco novo no grande
+		c.marcarOAtordoar(Caca.causaDe(degrau));
 		c.aoAtordoar();
 		this.getNavigation().stop();
 		this.sincronizarFase();
