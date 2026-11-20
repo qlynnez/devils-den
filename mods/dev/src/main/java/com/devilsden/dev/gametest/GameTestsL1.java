@@ -5,6 +5,7 @@ import java.util.Optional;
 import com.devilsden.decoracao.BlocosDaDecoracao;
 import com.devilsden.decoracao.GuardaDaMobilia;
 import com.devilsden.decoracao.Mobilia;
+import com.devilsden.decoracao.Mobiliar;
 import com.devilsden.decoracao.bloco.BlocoMovel;
 import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
 import com.devilsden.decoracao.bloco.GuardadoBlockEntity;
@@ -16,6 +17,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -27,6 +30,8 @@ import net.minecraft.world.inventory.DispenserMenu;
 import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -36,7 +41,8 @@ import net.minecraft.world.phys.Vec3;
  * Os GameTests da L1, o pacote 2 (os móveis que guardam, 20/11/2026; a lista em docs/design/estudos/alpha-jogavel/lista-l1p2.md): a TELA de
  * cada tamanho (o funil, o ejetor, o baú de 2 e de 3 fileiras) e os SONS de abrir e de fechar contados (nenhum som de fechar com a tela
  * aberta, depois do tique que reconfere quem está com o móvel aberto); o VASCULHAR (a forma aberta, a marca no anexo, o de dois blocos na
- * cabeceira, o vazio pelo desenho); a CAMA que marca o renascer forçado no bloco livre ao lado, e o renascer ali.
+ * cabeceira, o vazio pelo desenho); a CAMA que marca o renascer forçado no bloco livre ao lado, e o renascer ali. E, a pedido do integrador
+ * (20/11/2026), a REDE DE SEGURANÇA do pacote 1 (o Mobiliar.redeDeSeguranca), num lote próprio: ela troca todo baú e barril do chunk.
  * <p>
  * A classe nasceu vazia na R-A1 (a Alpha jogável, 19/11/2026), já no ponto de entrada fabric-gametest do fabric.mod.json do dev: SÓ a L1
  * escreve aqui (a família dev-gt-l1). Rodam no trem, depois do build: gradlew.bat :dev:runGametest (um mundo plano novo, no criativo).
@@ -192,6 +198,28 @@ public class GameTestsL1 implements FabricGameTest {
 		} finally {
 			tirar(t, p);
 		}
+		t.succeed();
+	}
+
+	/**
+	 * A REDE DE SEGURANÇA (a L1, o pacote 1, 20/11/2026; o método do pacote 1, posto aqui a pedido do integrador): o baú do jogo com a tabela
+	 * de um dos 14 e o barril que sobraram no chunk viram o gaveteiro e o tambor, virados como eles, com a gravação inteira e a tabela trocada
+	 * (o papel do móvel no mesmo nível, a mesma semente). Num lote próprio: a rede troca todo baú e barril do chunk inteiro, e nenhum outro
+	 * teste pode estar nele ao mesmo tempo.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "l1_rede")
+	public void aRedeTrocaOBauQueSobrou(GameTestHelper t) {
+		ServerLevel level = t.getLevel();
+		BlockPos bau = t.absolutePos(new BlockPos(1, 1, 1));
+		BlockPos barril = bau.relative((bau.getX() & 15) < 15 ? Direction.EAST : Direction.WEST);
+		level.setBlock(bau, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
+		((RandomizableContainerBlockEntity) level.getBlockEntity(bau)).setLootTable(new ResourceLocation("devilsden_ruinas", "chests/casa"), 42L);
+		level.setBlock(barril, Blocks.BARREL.defaultBlockState(), Block.UPDATE_ALL);
+		t.assertTrue(Mobiliar.redeDeSeguranca(level, bau.getX() & ~15, bau.getZ() & ~15), "a rede não trocou nada");
+		t.assertTrue(level.getBlockState(bau).is(BlocosDaDecoracao.bloco(Mobilia.GAVETEIRO)), "o baú não virou o gaveteiro");
+		t.assertTrue(level.getBlockState(barril).is(BlocosDaDecoracao.bloco(Mobilia.TAMBOR)), "o barril não virou o tambor");
+		CompoundTag tag = level.getBlockEntity(bau).saveWithoutMetadata();
+		t.assertTrue(tag.getString("LootTable").endsWith("_t0") && tag.getLong("LootTableSeed") == 42L, "a gravação: " + tag);
 		t.succeed();
 	}
 }

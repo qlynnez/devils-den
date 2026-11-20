@@ -1111,6 +1111,11 @@ public final class Rua3I {
 			level.setBlock(pos, baixo.setValue(SlabBlock.TYPE, SlabType.DOUBLE), 2);
 		}
 		level.setBlock(pos.set(it.x(), it.y(), it.z()), BlocosDaDecoracao.bloco(it.mobilia()).estado(it.rumo(), it.estado(), variante), 2);
+		// a L1 da Alpha (20/11/2026; o integrador deu o ponto da barricada): a geladeira e o guarda-roupa de pé na pista guardam, com 20% (o T0
+		// da casa de onde saíram), pelo sal próprio da L1 (nenhuma digital anda); o tombado fica vazio
+		if (barricada(it)) {
+			LootNosMoveis.gravar(level, pos.immutable(), it.mobilia(), it.estado(), variante, LootNosMoveis.NA_BARRICADA);
+		}
 		return true;
 	}
 

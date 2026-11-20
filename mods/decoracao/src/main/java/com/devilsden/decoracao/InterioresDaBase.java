@@ -950,6 +950,37 @@ public final class InterioresDaBase {
 	}
 
 	/**
+	 * O LUGAR DO LOOT de cada móvel da base (a L1 da Alpha jogável, 20/11/2026; a lista-l1p1.md), na ordem dos móveis (os cômodos na ordem
+	 * deles, cada um com os seus): o T4, a chance do estado da base (a parte bombardeada, a do destruído); no PAIOL, todo guardado é ARMA ("o
+	 * paiol e o armário de armas fechado dão espadas e armaduras"), com a chance do paiol (o lacrado 60%, o arrombado 15%, o enterrado a da
+	 * base); na base da partida às pressas, os alojamentos com 15%. Conta pura.
+	 */
+	static LootNosMoveis.Lugar[] lootDaBase(Mobiliada mob, double estado) {
+		LootNosMoveis.Lugar[] l = new LootNosMoveis.Lugar[mob.moveis().size()];
+		int i = 0;
+		for (ComodoDaBase k : mob.comodos()) {
+			double chance = LootNosMoveis.chance(k.bombardeado() ? 0 : estado);
+			com.devilsden.ruinas.loot.TabelasDoLoot.Papel papel = null;
+			if (k.ambiente() == Ambiente.PAIOL) {
+				papel = com.devilsden.ruinas.loot.TabelasDoLoot.Papel.ARMA;
+				chance = mob.paiol() == Paiol.LACRADO ? LootNosMoveis.CHANCE_NO_PAIOL_LACRADO
+						: mob.paiol() == Paiol.ARROMBADO ? LootNosMoveis.CHANCE_NOS_SAQUEADOS : chance;
+			} else if (k.ambiente() == Ambiente.ALOJAMENTO && mob.partida()) {
+				chance = LootNosMoveis.CHANCE_NOS_SAQUEADOS;
+			}
+			LootNosMoveis.Lugar lugar = new LootNosMoveis.Lugar(LootNosMoveis.NIVEL_DA_BASE, chance, papel);
+			for (int n = 0; n < k.moveis() && i < l.length; n++) {
+				l[i++] = lugar;
+			}
+		}
+		// (nenhum móvel fora dos cômodos; por garantia, o lugar da base)
+		while (i < l.length) {
+			l[i++] = new LootNosMoveis.Lugar(LootNosMoveis.NIVEL_DA_BASE, LootNosMoveis.chance(estado));
+		}
+		return l;
+	}
+
+	/**
 	 * O que é da família no chunk de canto (x0, z0), fora dos Predio (chamado pelo Mobiliar.construir); diz se pôs algo: os interiores das
 	 * bases (só onde o mundo tem ar, com a face firme embaixo e fora das células dos veículos da base: o NaBase) e o retoque dos tornos da
 	 * usinagem (InterioresDaIndustria.retocar: a variante que o Mobiliar.industria não põe).
@@ -970,12 +1001,18 @@ public final class InterioresDaBase {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (PlantaDaBase p : perto) {
 			Mobiliada mob = daBase(p);
-			for (Interiores.Movel m : mob.moveis()) {
+			// a L1 da Alpha (20/11/2026): o lugar do loot de cada móvel (o T4; o paiol, a partida, a parte bombardeada)
+			LootNosMoveis.Lugar[] loot = lootDaBase(mob, p.estado());
+			for (int i = 0; i < mob.moveis().size(); i++) {
+				Interiores.Movel m = mob.moveis().get(i);
 				if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
 					continue;
 				}
 				if (m.mobilia().naParede()) {
-					fez |= Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0);
+					if (Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0)) {
+						LootNosMoveis.gravar(level, new BlockPos(m.x(), m.y() + 1, m.z()), m.mobilia(), m.estado(), m.variante(), loot[i]);
+						fez = true;
+					}
 					continue;
 				}
 				int y = Mobiliar.ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculos);
@@ -984,6 +1021,8 @@ public final class InterioresDaBase {
 				}
 				Mobilia.Estado e = mob.aberto(m) ? ABERTO : m.estado();
 				level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), e, m.variante()), 2);
+				// o armário de armas aberto (as armas à mostra) é o vazio: o estado posto, não o da lista
+				LootNosMoveis.gravar(level, pos.immutable(), m.mobilia(), e, m.variante(), loot[i]);
 				fez = true;
 			}
 			// a onda 2 (a frente 2S): os blocos militares emprestados da 2B (os coturnos, o equipamento, os cunhetes, as caixas), depois dos

@@ -225,7 +225,11 @@ public final class InterioresDoMetro {
 				}
 				// o de parede: o y do ar de cima do piso, como os do chão (o Mobiliar.porNaParede põe no bloco de cima dele)
 				if (m.mobilia().naParede()) {
-					fez |= Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0);
+					if (Mobiliar.porNaParede(level, pos, m, veiculos, x0, z0)) {
+						// a L1 da Alpha (20/11/2026): o loot do fechado (hoje nenhum guardado no metrô: o gancho fica pronto)
+						LootNosMoveis.gravar(level, new BlockPos(m.x(), m.y() + 1, m.z()), m.mobilia(), m.estado(), m.variante(), LootNosMoveis.NO_METRO);
+						fez = true;
+					}
 					continue;
 				}
 				if (m.mobilia().naLaje() ? !Mobiliar.cabeNaLaje(level, pos, m.x(), m.y(), m.z(), veiculos)
@@ -233,6 +237,8 @@ public final class InterioresDoMetro {
 					continue;
 				}
 				level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado(), m.variante()), 2);
+				// a L1 da Alpha (20/11/2026): o loot do fechado (o T1, 25%; hoje nenhum guardado no metrô: o loot dele vem dos vasculháveis)
+				LootNosMoveis.gravar(level, pos.immutable(), m.mobilia(), m.estado(), m.variante(), LootNosMoveis.NO_METRO);
 				fez = true;
 			}
 		}
