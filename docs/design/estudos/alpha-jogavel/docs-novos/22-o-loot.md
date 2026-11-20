@@ -191,3 +191,20 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   banca de jornal abre as 12; a caixa posta pelo jogador não solta; os que não guardam não vasculham em nenhuma forma.
 - A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar, a lixeira cheia, a banca da feira e a porta do
   contêiner, a foto antes e depois de perto; o contêiner que sobrevive ao chunk descarregar e voltar; o censo e a contagem numa metrópole.
+
+### O que foi medido (a L3)
+
+**20/11/2026, a rodada `alpha-l3`, a 1ª** (01:31 a 01:37; o mundo `teste_alpha_l3`, a semente 20261003, "criando o mundo" no log; o worktree da
+L3 com a L0 do `86a3e79f`; os pontos que o jogo achou pelo `/dd loot ruinas achar`):
+
+- **A caixa militar FECHADA** numa base, em (-3406, 75, -4611): o clique a 100% ACHOU (1 cota de malha); a forma passou de 0 a 1 (aberta com a
+  palha); o 2º revirar não acha mais o lugar (a aberta não guarda).
+- **A banca da feira SECA** em (-4595, 71, -4820): ACHOU (3 algas secas, 3 batatas); passou à VAZIA.
+- **A porta de um contêiner** do pátio em (-3129, 69, -8125), virada para o leste: ACHOU (10 + 9 maçãs: a carga de um tipo só); as 4 da porta
+  passaram à ABERTA; a chave marcada no anexo (1 marca no chunk). **O sair e voltar:** a 5.000 blocos, o chunk "descarregado"; de volta,
+  "carregado", a porta ABERTA e "vasculhado true".
+- **A contagem** no centro de uma metrópole (raio 160, 441 chunks carregados): 74 lugares que guardam, nenhum revirado: 69 blocos de gavetas
+  do cofre; 3 caçambas de lixo (1 inteira, 2 gastas); 1 caçamba de entulho cheia (os 6 blocos dela); 1 lixeira cheia (de 2); 12 blocos de
+  banca de jornal e 1 porta-objetos, nenhum fechado. **O censo da L0** (raio 128, 256 chunks, o mesmo centro): 0 baús do jogo, 0 barris; 91
+  vasculháveis (os blocos da tag, em toda forma).
+- A lixeira cheia não foi achada a 6 chunks do ponto de coleta (a busca da 2ª rodada vai a 16, pelos chunks carregados).
