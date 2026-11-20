@@ -1,0 +1,138 @@
+# A V5 da Alpha jogável, pacote 2 (a calibração, 20/11/2026): AS NOITES MEDIDAS. Seis noites inteiras (das 12.400 às 23.500 do relógio,
+# ~9,2 min cada), uma por lugar e jogador, todas na N3 (uma caçada por noite, nascida 180 a 300 s depois das 13.000), com o MODO DE MEDIDA
+# (o golpe da criatura é virtual; a morte virtual chama a graça, como a morte de verdade; a fome e a cura rodam; a morte por outra causa é
+# cancelada) e o jogador de teste da E1. O que cada noite prova:
+#   1. o ermo, o jogador FOGE (o dd teste jogador fugir 48): a caça, a busca, a pista dosada, o contato, a graça;
+#   2. o ermo, o jogador PARADO: o horário do diretor (os sinais, os vultos, as distâncias e a luz do nascer) e o que a caçada faz com quem não
+#      reage ao aviso;
+#   3. o ermo, o jogador BATE (a espada de ferro na mão): o atordoado, a volta, o tempo até voltar;
+#   4. a rua da metrópole (a avenida com os veículos, a cena (b) do FPS de base), o jogador FOGE: a perseguição entre os carros;
+#   5. dentro de um prédio (o escritório mais perto: dd decoracao ir escritorio), o jogador PARADO: o nascer e a chegada pelo miolo;
+#   6. o bioma vulcânico (a 140 blocos do centro do vulcão mais perto), o jogador PARADO: a Q13, o vulcão vira refúgio por acaso? (a lava, o
+#      magma e o fogo: ela não pisa).
+# O relógio só anda: cada noite começa às 12.400 de um dia novo (o time set absoluto, k × 24.000 + 12.400: o salto é de dia, fora da noite, e a
+# noite conta). Antes de cada noite, a fome
+# cheia (a saturação, o jantar) e as mãos vazias (o kit da 1ª noite dá 4 tochas: a luz na mão mudaria a noite). Os CSV: saida/medida_*/noite.csv
+# (o registro do diretor) e saida/medida_*/jogador.csv (o jogador de teste); depois, python lab/calibra_noite.py noites <run/saida>.
+# ⚑ SÓ COM A MÁQUINA SOZINHA (o pedido da V5: as noites medidas pegam a trava maquina-sozinha):
+#   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh V5-p2 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh \
+#     <worktree> <pasta de build> alpha-v5-medida
+# O mundo tem nome SEM teste_ (o rodada_em.sh não o apaga: o integrador apaga antes de um lote novo).
+limite 85
+distancia 12
+mundo medida_alpha_v5_1 20261003
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida ligar
+sobrevivencia
+# ---------------------------------------------------------------- a noite 1: o ermo, foge
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 12400
+comando dd criatura noite 3
+comando dd criatura registrar medida_ermo_foge
+comando dd teste jogador fugir 48 medida_ermo_foge
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite 2: o ermo, parado
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 36400
+comando dd criatura noite 3
+comando dd criatura registrar medida_ermo_parado
+comando dd teste jogador parado 48 medida_ermo_parado
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite 3: o ermo, bate (a espada de ferro)
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+comando clear @s
+comando item replace entity @s weapon.mainhand with minecraft:iron_sword
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 60400
+comando dd criatura noite 3
+comando dd criatura registrar medida_ermo_bate
+comando dd teste jogador bater 48 medida_ermo_bate
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite 4: a rua da metrópole, foge
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 84400
+comando dd criatura noite 3
+comando dd criatura registrar medida_rua_foge
+comando dd teste jogador fugir 48 medida_rua_foge
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite 5: dentro do escritório, parado
+comando dd decoracao ir escritorio
+sincronizar 6000
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 108400
+comando dd criatura noite 3
+comando dd criatura registrar medida_predio_parado
+comando dd teste jogador parado 48 medida_predio_parado
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite 6: o bioma vulcânico, parado
+comando dd ir_vulcao 140 0 0
+sincronizar 6000
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 132400
+comando dd criatura noite 3
+comando dd criatura registrar medida_vulcao_parado
+comando dd teste jogador parado 48 medida_vulcao_parado
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando dd criatura registrar parar
+comando dd criatura medida desligar
+comando save-all flush
+sincronizar 600
+sair
