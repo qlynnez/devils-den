@@ -464,7 +464,18 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
 
 ### 2.11 O que o medido mostrou (o pacote 2, 20/11/2026)
 
-⟨MEDIDO⟩
+| a prova | o medido |
+|---|---|
+| os testes sem o jogo (`:criaturas:test`: o `MontagemTest`, o `PeleTest`, o `MontagemDoFenotipoTest`) | 20 de 20 (a vaga leve, 04:25); o cliente compila |
+| a biblioteca no jogo (a rodada `alpha-v1`, o mundo `teste_alpha_v1`: "criando o mundo" 1) | 1 peça lida (o `corpo_trailer`, 7 estados), 0 recusadas; nenhum "Failed to load model" nem "Invalid rotation"; as exceções do log, só as do Realms (a conta de teste) |
+| as árvores das 3 formas (o log do jogo) | 118 partes (as 91 e 27 subpartes do nível de detalhe), 149 cubos, 35 faces cortadas; as caixas nos níveis 0/1/2: a A 129/91/49, a B 146/110/56, a C 147/109/54; os vértices de uma passada: a A 2.964/2.136/1.176, a B 3.364/2.584/1.344, a C 3.388/2.560/1.296; ~228 KB por árvore pela conta (o teto de 64: ~15 MB) |
+| as alturas (o teste, a forma assada contra o lab) | de pé 2,183, 2,159 e 2,242 m; rastejando 1,213, 1,306 e 1,268; o topo do reto 2,556, 2,602 e 2,532: todas a ± 0,003 m das do lab |
+| a silhueta (o nível 2) | 49 a 56 caixas (o plano dizia ~40: a regra do tipo guarda um cubo por osso, e os braços nunca somem) |
+| a pele (10.000 genomas da V2) | as bases em 25, 24, 26 e 25%; a camada úmida (nenhuma, 1 a 4) em 20, 20, 20, 20 e 20%; o sRGB final de 13,8 a 47,5 |
+| as texturas | as bases: o molhado 10, 16, 22 e 28%, a maior mancha de 49 a 64 texels; as úmidas: cobrem de 2,8 a 8,3%, o brilho de 0,2 a 0,6%, a maior mancha de 17 a 61 |
+| os 2.000 fenótipos da V2 montados pelo rascunho (as caixas no lugar das peças das famílias; a volta mudada em 1 de cada 4) | nenhuma recusa, nenhum nome repetido, toda parte e todo segmento na árvore; 7.848 braços novos e 1.920 do trailer (os inteiros); 16,1 partes por criatura; os cubos: a mediana 140, o p95 181, o máximo 211; as caixas no nível 0: 125, 167 e 202; no 1: 94, 119 e 143; no 2: 54, 73 e 92; os vértices de uma passada no nível 0: 2.956, 3.944 e 4.792; a memória: 225, 290 e 341 KB (o teto de 64: ~19 MB no p95) |
+| a vitrine (22 fotos) | com a visão noturna, rastejando e de pé, de frente e de lado, a 8 e a 3 blocos (as formas a, b e c: as sementes 20261129, 20261126 e 20261124, a escala ~1,02); de noite sem ela, no brilho padrão; e com a tocha a ~3 blocos. As pranchas, fora do Git: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v1p2_*.jpg`. O corpo do trailer aparece inteiro e preto; de noite sem a visão noturna ela é uma sombra contra o concreto claro; na tocha, cinza-escura, com o volume dos blocos |
+⟨CUSTO⟩
 
 ### 2.12 O que ainda não está aqui
 
