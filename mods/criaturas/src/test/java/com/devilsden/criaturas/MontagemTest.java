@@ -416,7 +416,7 @@ class MontagemTest {
 						+ cubo("u2", "bloco_do_broto", "3,25,1", "6,26,2"), "", 1), "teste");
 		bib.put(familia.nome(), familia);
 		Plano p = Montagem.montar(bib, new Receita(List.of(Receitas.CORPO, "teste"), List.of("forma_b")));
-		assertEquals(150, p.cubos());
+		assertEquals(151, p.cubos(), "os 149 do corpo e os 2 da família");
 		ParteDoPlano broto = parte(p, "broto_9");
 		assertEquals("tronco_b", broto.pai());
 		assertEquals(-3.0F, broto.x(), 1e-5F);
