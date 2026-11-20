@@ -8,6 +8,8 @@ import java.util.UUID;
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -82,6 +84,8 @@ public final class ModoDeMedida {
 	}
 
 	private static boolean ligado;
+	/** A morte virtual chama a graça do diretor (as noites medidas); desligada, só conta e enche a vida (o tempo presa, o custo do tique). */
+	private static boolean graca = true;
 	private static final Map<UUID, DoJogador> JOGADORES = new HashMap<>();
 	private static final Map<UUID, DaCriatura> CRIATURAS = new HashMap<>();
 
@@ -103,12 +107,37 @@ public final class ModoDeMedida {
 		return ligado;
 	}
 
-	/** Liga ou desliga; ligar zera as contas. */
+	/** Liga (com a graça na morte virtual) ou desliga; ligar zera as contas. */
 	public static void ligar(boolean sim) {
+		ligar(sim, true);
+	}
+
+	/**
+	 * Liga ou desliga; ligar zera as contas. {@code comGraca} falso (o {@code /dd criatura medida imortal}): a morte virtual só conta e enche a
+	 * vida, sem a graça do diretor (a caçada segue: o tempo presa nos interiores e o custo do tique pedem a perseguição que não acaba).
+	 */
+	public static void ligar(boolean sim, boolean comGraca) {
 		ligado = sim;
+		graca = comGraca;
 		JOGADORES.clear();
 		CRIATURAS.clear();
-		DevilsDenCriaturas.LOGGER.info("[noite] o modo de medida {}", sim ? "LIGADO: o golpe da criatura é virtual, a morte é cancelada" : "desligado");
+		DevilsDenCriaturas.LOGGER.info("[noite] o modo de medida {}", !sim ? "desligado"
+				: "LIGADO: o golpe da criatura é virtual, a morte é cancelada" + (comGraca ? "; a morte virtual chama a graça" : "; SEM a graça (imortal)"));
+	}
+
+	public static boolean comGraca() {
+		return graca;
+	}
+
+	/** Uma linha para o {@code /dd criatura medida estado}: as contas de cada jogador. */
+	public static String descrever(ServerPlayer j) {
+		DoJogador d = JOGADORES.get(j.getUUID());
+		if (d == null) {
+			return String.format(Locale.ROOT, "%s: o modo %s; nenhum golpe ainda", j.getGameProfile().getName(), ligado ? "ligado" : "desligado");
+		}
+		return String.format(Locale.ROOT, "%s: o modo %s%s; a vida que vale %.1f (o dano virtual %.1f); %d golpes (%.1f de dano), %.1f curados; "
+				+ "%d mortes virtuais, %d canceladas", j.getGameProfile().getName(), ligado ? "ligado" : "desligado", graca ? "" : " (imortal)", vida(j),
+				d.dano, d.golpes, d.danoTotal, d.curado, d.mortesVirtuais, d.mortesCanceladas);
 	}
 
 	/** As contas do jogador no modo (null: nenhuma). */
@@ -189,13 +218,16 @@ public final class ModoDeMedida {
 		int r = JanelaDaNoite.relogio(mundo.getDayTime());
 		boolean deNoite = level == mundo && r >= ParametrosDaNoite.NOITE_DE && r <= ParametrosDaNoite.NOITE_ATE;
 		int sequencia = ej.sequencia;
-		ej.sequencia = 0;
-		estado.setDirty();
+		if (graca) {
+			ej.sequencia = 0;
+			estado.setDirty();
+		}
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "morte_virtual", -1.0, String.format(Locale.ROOT,
-				"%s%s; a %dª morte virtual; a sequência %d → 0; a vida e a fome voltam cheias (o renascer, no lugar)", causa,
-				deNoite ? ", de noite: a graça" : ", de dia", d.mortesVirtuais, sequencia));
+				"%s%s; a %dª morte virtual; %s; a vida e a fome voltam cheias (o renascer, no lugar)", causa,
+				!graca ? " (imortal: sem a graça)" : deNoite ? ", de noite: a graça" : ", de dia", d.mortesVirtuais,
+				graca ? "a sequência " + sequencia + " → 0" : "a sequência fica"));
 		renascer(j);
-		if (deNoite) {
+		if (deNoite && graca) {
 			DiretorDaNoite.pego(mundo, j, "a morte virtual (o modo de medida)");
 		}
 	}
@@ -234,7 +266,7 @@ public final class ModoDeMedida {
 		if (!ligado) {
 			return;
 		}
-		boolean natural = level.getGameRules().getBoolean(GameRules.RULE_NATURALREGENERATION);
+		boolean natural = level.getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION);
 		for (ServerPlayer j : level.players()) {
 			DoJogador d = JOGADORES.get(j.getUUID());
 			if (d != null && d.dano > 0F && j.isAlive()) {
@@ -304,9 +336,11 @@ public final class ModoDeMedida {
 			}
 			if (dc.segundosDeCaca % MINUTO == 0) {
 				ServerPlayer j = c.dono() != null && level.getPlayerByUUID(c.dono()) instanceof ServerPlayer p ? p : null;
+				EstadoDoAbrigo a = MetasDoAbrigo.estado(c);
 				RegistroDaNoite.evento(level, j, ContextoDaNoite.noite(c), 0F, "presa", j == null ? -1.0 : c.distanceTo(j), String.format(Locale.ROOT,
-						"%d s presa no minuto %d de perseguição (o total %d s em %d s); a semente %d", dc.presaNoMinuto, dc.segundosDeCaca / MINUTO,
-						dc.segundosPresa, dc.segundosDeCaca, c.getSemente()));
+						"%d s presa no minuto %d de perseguição (o total %d s em %d s); a V4: %d saídas de emergência, %d tiques presa; a semente %d",
+						dc.presaNoMinuto, dc.segundosDeCaca / MINUTO, dc.segundosPresa, dc.segundosDeCaca, a == null ? 0 : a.saidas,
+						a == null ? 0L : a.tiquesPresa, c.getSemente()));
 				dc.presaNoMinuto = 0;
 			}
 		}
