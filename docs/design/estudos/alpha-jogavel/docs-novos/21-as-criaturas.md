@@ -823,6 +823,7 @@ bash maquina_sozinha.sh V2-p2 bash rodada_em.sh <worktree> <pasta> alpha-v2-cust
 | a pegada no desenho | a largura rastejando de 1,33 / 2,32 / 3,70 m (o p5, a mediana, o p95); ÷ a `Genoma.pegada()`: 0,73 / 1,13 / 1,62 (a estimativa do pacote 1 acerta na média e erra até 60% numa criatura) |
 | a prancha de silhuetas (100, fora do jogo: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v2p2_silhuetas.png`) | a semelhança de longe (o nível 2, de lado, 64 × 40): a IoU mediana 0,40, o p95 0,58, a maior 0,74; **0 de 4.950 pares acima de 0,8**; a altura de 0,86 a 4,54 m (a mais alta, uma gigante de 9 braços com as pernas de joelho alto), a largura de frente de 1,02 a 4,95 m. Os 12 pares mais parecidos lado a lado: `prancha_v2p2_pares.png`; as 63 peças: `prancha_v2p2_pecas.png` |
 | os estilos da perna (1.500 criaturas, o teste das 12:34) | a alta 33,9%, a baixa 29,6%, a dobrada 20,3%, a torta 16,2%; 0 enterradas e 0 flutuando; a largura do desenho 1,34 / 2,43 / 4,02 m (÷ a pegada: 0,75 / 1,19 / 1,74); a prancha de silhuetas: a IoU mediana 0,393 (antes 0,403), o p95 0,566 (0,579), a maior 0,711 (0,736), 0 pares acima de 0,8; a altura de 0,86 a 4,68 m |
+| **o FPS da vitrine de 48 com a MÁQUINA SOZINHA** (a rodada `alpha-v2-custo`, 20/11/2026 12:40 a 12:44, o `maquina_sozinha.sh V2-p2`; o `MedidorDoDesenho`, janelas de 10 s; de noite, sem a visão noturna; 854 × 480, sem a sincronia vertical e sem o teto de quadros; sem o Sodium e o Iris) | 0 criaturas: o quadro de 1,06 a 1,16 ms (~860 a 945 FPS). As 48 de meia distância (os níveis 0/1/2: 4/36/8): o quadro de 7,9 a 8,7 ms (~115 a 126 FPS), o desenho delas 6,35 a 6,89 ms (~0,14 ms cada), 135.532 vértices (~47 a 51 ns por vértice, o mesmo da V1). De perto (12/32/2): 9,2 a 10,0 ms (~100 a 109 FPS), o desenho 7,3 a 8,0 ms, 159.580 vértices. De longe (0/0/48): 6,1 a 6,2 ms (~162 FPS), o desenho 4,4 ms (~0,09 ms cada), 74.808 vértices. 0 de novo no fim: 1,06 a 1,21 ms (sem deriva). A vitrine é o caso de estresse (o diretor põe 1 a 3 caçando): a criatura de perto com as peças fica em ~0,25 ms, ≤ 5 de perto em ~1,3 ms |
 | o braço ERGUIDO (a prancha, a 1ª versão) | subia em zigue-zague e virava um poste de até ~4 m: trocado pela garra curvada por cima (30 a 65° e a curva) |
 
 ### 3.16 As pranchas nas condições reais e o veredito da variedade (a rodada `alpha-v2`, 20/11/2026 12:12, o mundo `teste_alpha_v2`)
@@ -860,10 +861,6 @@ contorno grosso e o tamanho separam os pares, e os estilos tiraram a "cara de ar
 
 - **O céu de novo** com o tablado estreito (o roteiro `alpha-v2.txt` já está assim; gerado pelo `lab/criaturas/partes_roteiro.py` a partir do
   despejo do teste e dos pares).
-- **O FPS da vitrine de 48 com a máquina sozinha**: o roteiro `alpha-v2-custo.txt` e o `devilsden_medir_criaturas` na run estão prontos; a medida
-  entrou na fila às 12:38 (o `maquina_sozinha.sh V2-p2 ... alpha-v2-custo`) atrás de um build inteiro do trem; o resultado são as linhas "a medida
-  do desenho" do `saida_alpha-v2-custo.log` na pasta de build do pacote. Até ela: o custo pela conta (3.15: ≤ 4.760 vértices por passada no
-  nível 0) e o medido da V1 (~40 a 55 ns por vértice: ~0,25 ms a criatura de perto).
 - **A pose de partida é PROPOSTA até a V3:** o rastejar procedural da V3 desliga com `AplicaFenotipo.posaAPartida(false)`; a pose de pé (a marca
   `DE_PE`) não foi fotografada.
 - **O que se mexe por quadro** (o broto que pulsa, a crosta que racha): o `AplicaFenotipo` só põe a pose; o resto fica para a V3.
