@@ -3,7 +3,10 @@
 	"package": "com.devilsden.criaturas.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"RastreioDaCriaturaMixin"
+		"RastreioDaCriaturaMixin",
+		"BlocoPostoMixin",
+		"FogueiraMixin",
+		"FogueiraDoBlocoMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

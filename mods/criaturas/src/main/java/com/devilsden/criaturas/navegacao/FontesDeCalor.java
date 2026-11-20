@@ -1,0 +1,110 @@
+package com.devilsden.criaturas.navegacao;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+/**
+ * AS FONTES DE CALOR perto dela (a V4, pacote 2; o plano da Alpha, 2.1 "As fraquezas"): as fogueiras ACESAS (a do jogo e a das almas: a
+ * entidade de bloco {@code CAMPFIRE}) num cubo em volta dela e outro em volta do alvo, refeita a cada {@link #REFAZ_A_CADA} tiques, no fio do
+ * servidor. A varredura lê as entidades de bloco dos chunks já carregados ({@code getChunkNow}: nenhum chunk carrega por causa dela), não os
+ * blocos um a um: o cubo de 25 custa menos que o de 13 do plano bloco a bloco.
+ * <p>
+ * A lava, o magma e o fogo do chão não entram aqui: não têm raio (o avaliador os fecha só no contato, pelos custos da criatura).
+ */
+public final class FontesDeCalor {
+	/** A cada quantos tiques a lista se refaz. */
+	public static final int REFAZ_A_CADA = 10;
+	/** Meio lado do cubo varrido em volta dela e do alvo (o cubo de 25 blocos). */
+	public static final int MEIO_LADO = 12;
+
+	private final List<BlockPos> fogueiras = new ArrayList<>();
+	private long feitaEm = Long.MIN_VALUE;
+	@Nullable
+	private BlockPos centroDela;
+	@Nullable
+	private BlockPos centroDoAlvo;
+
+	/** As fogueiras acesas da última varredura (não mexa na lista). */
+	public List<BlockPos> fogueiras() {
+		return this.fogueiras;
+	}
+
+	/** Refaz a lista se passaram {@link #REFAZ_A_CADA} tiques, ou se o alvo mudou de lugar mais de 4 blocos. */
+	public void atualizar(ServerLevel level, BlockPos dela, @Nullable BlockPos alvo) {
+		long agora = level.getGameTime();
+		boolean alvoMudou = alvo != null && (this.centroDoAlvo == null || !alvo.closerThan(this.centroDoAlvo, 4.0));
+		if (agora - this.feitaEm < REFAZ_A_CADA && !alvoMudou) {
+			return;
+		}
+		this.refazer(level, dela, alvo);
+	}
+
+	/** Refaz a lista agora. */
+	public void refazer(ServerLevel level, BlockPos dela, @Nullable BlockPos alvo) {
+		this.feitaEm = level.getGameTime();
+		this.centroDela = dela.immutable();
+		this.centroDoAlvo = alvo == null ? null : alvo.immutable();
+		this.fogueiras.clear();
+		varrer(level, dela, this.fogueiras);
+		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
+			varrer(level, alvo, this.fogueiras);
+		}
+	}
+
+	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */
+	@Nullable
+	public BlockPos dentro(BlockPos pos, int raio) {
+		BlockPos melhor = null;
+		long melhorD = Long.MAX_VALUE;
+		for (BlockPos f : this.fogueiras) {
+			if (CustosDoCaminho.dentroDoRaio(pos.getX(), pos.getY(), pos.getZ(), f.getX(), f.getY(), f.getZ(), raio)) {
+				long d = (long) pos.distManhattan(f);
+				if (d < melhorD) {
+					melhorD = d;
+					melhor = f;
+				}
+			}
+		}
+		return melhor;
+	}
+
+	/** As fogueiras acesas no cubo de {@link #MEIO_LADO} em volta de {@code centro}, só nos chunks carregados. */
+	static void varrer(ServerLevel level, BlockPos centro, List<BlockPos> saida) {
+		int x0 = centro.getX() - MEIO_LADO;
+		int x1 = centro.getX() + MEIO_LADO;
+		int y0 = centro.getY() - MEIO_LADO;
+		int y1 = centro.getY() + MEIO_LADO;
+		int z0 = centro.getZ() - MEIO_LADO;
+		int z1 = centro.getZ() + MEIO_LADO;
+		for (int cx = SectionPos.blockToSectionCoord(x0); cx <= SectionPos.blockToSectionCoord(x1); cx++) {
+			for (int cz = SectionPos.blockToSectionCoord(z0); cz <= SectionPos.blockToSectionCoord(z1); cz++) {
+				LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+				if (chunk == null) {
+					continue;
+				}
+				for (BlockEntity be : chunk.getBlockEntities().values()) {
+					if (be.getType() != BlockEntityType.CAMPFIRE) {
+						continue;
+					}
+					BlockPos p = be.getBlockPos();
+					if (p.getX() < x0 || p.getX() > x1 || p.getY() < y0 || p.getY() > y1 || p.getZ() < z0 || p.getZ() > z1) {
+						continue;
+					}
+					if (CampfireBlock.isLitCampfire(chunk.getBlockState(p)) && !saida.contains(p)) {
+						saida.add(p.immutable());
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,16 +1,806 @@
 package com.devilsden.dev.gametest;
 
+import java.util.IdentityHashMap;
+import java.util.Locale;
+
+import com.devilsden.criaturas.DevilsDenCriaturas;
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.Fogueiras;
+import com.devilsden.criaturas.goals.abrigo.LenhaDaFogueira;
+import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
+import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
+import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
+import com.devilsden.criaturas.navegacao.NavegacaoDoChao;
+import com.devilsden.criaturas.navegacao.NavegacaoQueEscala;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.fabricmc.fabric.impl.attachment.AttachmentSerializingImpl;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.storage.ChunkSerializer;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
- * Os GameTests da V4, pacote 2: o abrigo (a brecha no cômodo fechado, a tocha na brecha, a fogueira).
+ * Os GameTests da V4, pacote 2: o abrigo (a lista {@code docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md}). A família
+ * dev-gt-v4-abrigo: SÓ o pacote 2 da V4 escreve aqui (o pacote 1, a caça, escreve na GameTestsV4).
  * <p>
- * A classe nasceu vazia no conserto da R-A1 (a Alpha jogável, 20/11/2026), já no ponto de entrada fabric-gametest do fabric.mod.json do
- * dev, para nenhuma frente mexer nele: SÓ o pacote 2 da V4 escreve aqui (a família dev-gt-v4-abrigo); o pacote 1 (a caça) escreve na
- * GameTestsV4. Uma classe fora do fabric-gametest é ignorada EM SILÊNCIO (FabricGameTestHelper.java:129-134): por isso cada pacote em
- * paralelo tem a sua, já registrada. Cada teste é um método público com {@code @GameTest(template = EMPTY_STRUCTURE)} (ou uma estrutura
- * própria em data/devilsden_dev/gametest/structures/) que recebe o GameTestHelper e termina no succeed(). Rodam no trem, depois do build:
- * gradlew.bat :dev:runGametest (um mundo plano novo, no criativo).
+ * A regra do integrador (20/11/2026 ~02:35): com as metas da caça, cada criatura de GameTest caça qualquer jogador em sobrevivência perto
+ * dela; por isso cada teste que tem criatura vai num LOTE PRÓPRIO ({@code batch}), e os sem criatura no lote {@code v4a_sem_criatura}. Cada
+ * teste tira do mundo o que pôs (a criatura e o jogador), também no fim do tempo (o {@link #aoFim}).
+ * <p>
+ * O chão do mundo plano dos testes (o y -1 relativo, a grama) é o "gerado"; o que o teste põe com {@link #por} e {@code posto} verdadeiro
+ * leva a marca do posto (o mesmo que o jogador pôr: o caminho do item está no {@link #oAnexoGravaOPostoEApagaOQuebrado}). A noite N vai pela
+ * ponte provisória ({@code PonteDaEntidade.definirNoite}; no merge com o pacote 1, o {@code setNoite} da entidade).
+ * <p>
+ * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall gametestsv4abrigo}
+ * (o roteiro {@code alpha-v4p2}).
  */
 public class GameTestsV4Abrigo implements FabricGameTest {
+	private static final BlockState PEDREGULHO = Blocks.COBBLESTONE.defaultBlockState();
+	private static final BlockState TERRA = Blocks.DIRT.defaultBlockState();
+	private static final BlockState PEDRA = Blocks.STONE.defaultBlockState();
+
+	// ---------------------------------------------------------------- os ajudantes
+
+	/**
+	 * O chão gerado da arena (a grama sobre 2 de terra) e o ar em cima, de (x0, z0) a (x1, z1). O mundo plano do trem já é assim; no cliente de
+	 * teste (o {@code /test runall} num mundo do Devils Den), a limpeza do jogo põe ar até 3 blocos embaixo da estrutura
+	 * ({@code StructureUtils.java:276-297}: as camadas planas só no fundo do mundo), e a arena ficaria num buraco.
+	 */
+	static void chao(GameTestHelper a, int x0, int z0, int x1, int z1) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				a.setBlock(new BlockPos(x, -3, z), Blocks.DIRT);
+				a.setBlock(new BlockPos(x, -2, z), Blocks.DIRT);
+				a.setBlock(new BlockPos(x, -1, z), Blocks.GRASS_BLOCK);
+				for (int y = 0; y <= 3; y++) {
+					a.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+				}
+			}
+		}
+	}
+
+	/** A arena das criaturas (cada uma no seu lote: nenhum teste ao lado ao mesmo tempo). */
+	static void arena(GameTestHelper a) {
+		chao(a, -8, -8, 16, 24);
+	}
+
+	/** Põe o bloco (relativo); com {@code posto}, marca como posto pelo jogador. */
+	static void por(GameTestHelper a, int x, int y, int z, BlockState s, boolean posto) {
+		BlockPos rel = new BlockPos(x, y, z);
+		a.setBlock(rel, s);
+		if (posto) {
+			MarcaDoPosto.marcar(a.getLevel(), a.absolutePos(rel), s.getBlock());
+		}
+	}
+
+	/** Um cômodo: o vão de 3 × 3 × 3 em volta de (cx, 0, cz), as paredes e o teto do bloco dado. */
+	static void comodo(GameTestHelper a, int cx, int cz, BlockState parede, boolean posto) {
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dz = -2; dz <= 2; dz++) {
+				for (int dy = 0; dy <= 3; dy++) {
+					boolean borda = Math.abs(dx) == 2 || Math.abs(dz) == 2 || dy == 3;
+					if (borda) {
+						por(a, cx + dx, dy, cz + dz, parede, posto);
+					} else {
+						a.setBlock(new BlockPos(cx + dx, dy, cz + dz), Blocks.AIR);
+					}
+				}
+			}
+		}
+	}
+
+	/** O jogador de teste em sobrevivência (a V0) no ponto relativo, olhando para o sul (+z). */
+	static ServerPlayer jogador(GameTestHelper a, double x, double y, double z) {
+		ServerPlayer j = GameTestsV0.jogadorEmSobrevivencia(a);
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
+		j.setYHeadRot(0.0F);
+		return j;
+	}
+
+	/** Uma criatura (a semente antes do addFreshEntity, a V0) com a noite N. */
+	static CriaturaDoVirus criatura(GameTestHelper a, int x, int y, int z, long semente, int noite) {
+		CriaturaDoVirus c = GameTestsV0.criatura(a, new BlockPos(x, y, z), semente);
+		PonteDaEntidade.definirNoite(c, noite);
+		return c;
+	}
+
+	static void cacar(CriaturaDoVirus c, LivingEntity alvo) {
+		c.setTarget(alvo);
+		c.ordenar(Ordem.CACAR);
+	}
+
+	/** Tira do mundo o que o teste pôs (a criatura sai, o jogador de teste sai da lista). */
+	static void tirar(GameTestHelper a, Entity... quem) {
+		for (Entity e : quem) {
+			if (e instanceof ServerPlayer j) {
+				if (!j.isRemoved()) {
+					GameTestsV0.remover(a, j);
+				}
+			} else if (e != null && !e.isRemoved()) {
+				e.discard();
+			}
+		}
+	}
+
+	/** No fim do tempo (o teste que falhou), tira do mundo o que pôs: nenhuma criatura sobra para caçar o jogador de outro lote. */
+	static void aoFim(GameTestHelper a, int timeout, Entity... quem) {
+		a.runAfterDelay(timeout - 2, () -> tirar(a, quem));
+	}
+
+	static void medida(String texto) {
+		DevilsDenCriaturas.LOGGER.info("[medida] {}", texto);
+	}
+
+	// ---------------------------------------------------------------- A. a navegação
+
+	/** A navegação é a nossa (o avaliador do calor e da luz), a de quem escala é a da aranha, e os custos do fogo são os do pedido. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_navegacao")
+	public void aNavegacaoEhANossa(GameTestHelper a) {
+		arena(a);
+		CriaturaDoVirus c = criatura(a, 2, 0, 2, 0x4A01L, 2);
+		ajudarNavegacao(a, c);
+		tirar(a, c);
+		a.succeed();
+	}
+
+	private static void ajudarNavegacao(GameTestHelper a, CriaturaDoVirus c) {
+		a.assertTrue(c.getNavigation() instanceof NavegacaoDaCriatura.ComCalor, "a navegação não é a nossa: " + c.getNavigation());
+		a.assertTrue(NavegacaoDaCriatura.avaliador(c) != null && !NavegacaoDaCriatura.avaliador(c).modoBrecha(), "o avaliador");
+		PathNavigation chao = NavegacaoDaCriatura.criar(c, a.getLevel(), false);
+		PathNavigation escala = NavegacaoDaCriatura.criar(c, a.getLevel(), true);
+		a.assertTrue(chao instanceof NavegacaoDoChao, "a do chão: " + chao);
+		a.assertTrue(escala instanceof NavegacaoQueEscala, "a de quem escala: " + escala);
+		a.assertTrue(c.getPathfindingMalus(BlockPathTypes.LAVA) < 0.0F, "ela pisa na lava");
+		a.assertTrue(c.getPathfindingMalus(BlockPathTypes.DAMAGE_FIRE) < 0.0F, "ela pisa no fogo e no magma");
+		a.assertTrue(c.getPathfindingMalus(BlockPathTypes.DANGER_FIRE) == 0.0F, "o vizinho do fogo custa (a bolha)");
+		int teto = (int) Math.floor(c.getAttributeValue(Attributes.FOLLOW_RANGE) * 16.0);
+		a.assertTrue(teto == 768, "o teto de nós: " + teto);
+	}
+
+	// ---------------------------------------------------------------- C. a marca do posto (o item do jogador de verdade)
+
+	/**
+	 * O anexo grava o posto e apaga o quebrado: o jogador põe pelo item (o mesmo caminho do clique: o useItemOn), a porta marca as duas
+	 * metades, o bloco gerado não tem marca, o quebrado pelo jogador perde a marca; e o chunk gravado ({@code ChunkSerializer.write}, o
+	 * mesmo do sair do chunk) leva o anexo, que volta igual na leitura.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_sem_criatura", timeoutTicks = 100)
+	public void oAnexoGravaOPostoEApagaOQuebrado(GameTestHelper a) {
+		chao(a, -2, -3, 10, 10);
+		ServerLevel level = a.getLevel();
+		ServerPlayer j = jogador(a, 1.5, 0, 1.5);
+		aoFim(a, 100, j);
+		// o pedregulho pelo item, na face de cima da grama em (3, -1, 3)
+		BlockPos chao = a.absolutePos(new BlockPos(3, -1, 3));
+		ItemStack pedras = new ItemStack(Items.COBBLESTONE, 4);
+		j.setItemInHand(InteractionHand.MAIN_HAND, pedras);
+		InteractionResult r = j.gameMode.useItemOn(j, level, pedras, InteractionHand.MAIN_HAND,
+				new BlockHitResult(Vec3.atCenterOf(chao).add(0.0, 0.5, 0.0), Direction.UP, chao, false));
+		BlockPos posta = chao.above();
+		a.assertTrue(r.consumesAction() && level.getBlockState(posta).is(Blocks.COBBLESTONE), "o jogador não pôs o pedregulho: " + r);
+		a.assertTrue(MarcaDoPosto.posto(level, posta), "o pedregulho posto pelo jogador não ficou marcado");
+		// a porta: as duas metades
+		BlockPos chao2 = a.absolutePos(new BlockPos(5, -1, 2));
+		ItemStack porta = new ItemStack(Items.OAK_DOOR, 1);
+		j.setItemInHand(InteractionHand.MAIN_HAND, porta);
+		j.gameMode.useItemOn(j, level, porta, InteractionHand.MAIN_HAND,
+				new BlockHitResult(Vec3.atCenterOf(chao2).add(0.0, 0.5, 0.0), Direction.UP, chao2, false));
+		a.assertTrue(level.getBlockState(chao2.above()).is(Blocks.OAK_DOOR), "a porta não entrou");
+		a.assertTrue(MarcaDoPosto.posto(level, chao2.above()) && MarcaDoPosto.posto(level, chao2.above(2)), "a porta: as duas metades");
+		// o gerado: sem marca
+		por(a, 6, 0, 6, PEDREGULHO, false);
+		a.assertFalse(MarcaDoPosto.posto(level, a.absolutePos(new BlockPos(6, 0, 6))), "o bloco gerado ficou marcado");
+		// o quebrado pelo jogador: sem marca
+		a.assertTrue(j.gameMode.destroyBlock(posta), "o jogador não quebrou o pedregulho");
+		a.assertFalse(MarcaDoPosto.posto(level, posta), "o quebrado ficou marcado");
+		// o sair e voltar ao chunk: o chunk gravado leva o anexo e o lido o devolve
+		LevelChunk chunk = level.getChunkAt(chao2.above());
+		int antes = MarcaDoPosto.quantos(chunk);
+		CompoundTag gravado = ChunkSerializer.write(level, chunk);
+		a.assertTrue(gravado.contains(AttachmentTarget.NBT_ATTACHMENT_KEY), "o chunk gravado não leva o anexo (o setUnsaved?)");
+		IdentityHashMap<AttachmentType<?>, Object> lidos = AttachmentSerializingImpl.deserializeAttachmentData(gravado.copy());
+		MarcasDoChunk deVolta = lidos == null ? null : (MarcasDoChunk) lidos.get(MarcaDoPosto.TIPO);
+		a.assertTrue(deVolta != null && deVolta.tamanho() == antes, "a marca não voltou do chunk gravado: " + antes + " antes");
+		a.assertTrue(deVolta.bloco(chao2.above().asLong()) != null && deVolta.bloco(posta.asLong()) == null, "a marca voltou outra");
+		a.assertTrue(chunk.isUnsaved(), "o chunk não ficou para salvar");
+		medida(String.format(Locale.ROOT, "o anexo do chunk com %d posições voltou igual", antes));
+		tirar(a, j);
+		a.succeed();
+	}
+
+	// ---------------------------------------------------------------- B. a fogueira que queima lenha
+
+	/** Acesa, queima (3 a 6 min na 1ª vez); sem lenha, apaga; a tora soma 2 a 4 min; o teto de 12 a 15 min; cheia, recusa sem gastar. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_sem_criatura", timeoutTicks = 120)
+	public void aFogueiraQueimaLenha(GameTestHelper a) {
+		chao(a, -2, -3, 10, 10);
+		ServerLevel level = a.getLevel();
+		BlockPos f = a.absolutePos(new BlockPos(4, 0, 4));
+		a.setBlock(new BlockPos(4, 0, 4), Blocks.CAMPFIRE.defaultBlockState());
+		ServerPlayer j = jogador(a, 1.5, 0, 1.5);
+		aoFim(a, 120, j);
+		a.runAfterDelay(2, () -> {
+			int lenha = Fogueiras.lenha(level, f);
+			a.assertTrue(lenha >= Fogueiras.ACESA_MIN - 5 && lenha <= Fogueiras.ACESA_MAX, "a 1ª lenha fora de 3 a 6 min: " + lenha);
+			Fogueiras.definirLenha(level, f, 20);
+		});
+		a.runAfterDelay(30, () -> {
+			a.assertFalse(CampfireBlock.isLitCampfire(level.getBlockState(f)), "a fogueira sem lenha não apagou");
+			a.assertTrue(Fogueiras.lenha(level, f) == 0, "a lenha não zerou: " + Fogueiras.lenha(level, f));
+			// a tora soma, apagada
+			ItemStack toras = new ItemStack(Items.OAK_LOG, 3);
+			j.setItemInHand(InteractionHand.MAIN_HAND, toras);
+			usar(j, level, f, toras);
+			int lenha = Fogueiras.lenha(level, f);
+			a.assertTrue(lenha >= Fogueiras.SOMA_MIN && lenha <= Fogueiras.SOMA_MAX, "a tora somou fora de 2 a 4 min: " + lenha);
+			a.assertTrue(toras.getCount() == 2, "a tora não foi gasta: " + toras.getCount());
+			a.assertTrue(level.getBlockState(f).is(Blocks.CAMPFIRE), "a tora virou bloco em vez de lenha");
+			// acesa de novo, queima a lenha guardada
+			level.setBlock(f, level.getBlockState(f).setValue(CampfireBlock.LIT, true), 3);
+		});
+		a.runAfterDelay(40, () -> {
+			a.assertTrue(CampfireBlock.isLitCampfire(level.getBlockState(f)), "acesa com lenha, apagou");
+			// o teto: perto dele, a tora enche até o teto; cheia, recusa sem gastar
+			int teto = Fogueiras.teto(f);
+			a.assertTrue(teto >= Fogueiras.TETO_MIN && teto <= Fogueiras.TETO_MAX, "o teto fora de 12 a 15 min: " + teto);
+			Fogueiras.definirLenha(level, f, teto - 10);
+			ItemStack carvao = new ItemStack(Items.CHARCOAL, 3);
+			j.setItemInHand(InteractionHand.MAIN_HAND, carvao);
+			usar(j, level, f, carvao);
+			a.assertTrue(Fogueiras.lenha(level, f) == teto, "o carvão passou do teto: " + Fogueiras.lenha(level, f) + " de " + teto);
+			usar(j, level, f, carvao);
+			a.assertTrue(carvao.getCount() == 2, "cheia, gastou o carvão: " + carvao.getCount());
+			a.assertTrue(((LenhaDaFogueira) level.getBlockEntity(f)).devilsden$lenha() <= teto, "passou do teto");
+			medida(String.format(Locale.ROOT, "a fogueira: o teto em %d tiques (%.1f min)", teto, teto / 1200.0));
+			tirar(a, j);
+			a.succeed();
+		});
+	}
+
+	private static void usar(ServerPlayer j, ServerLevel level, BlockPos onde, ItemStack item) {
+		j.gameMode.useItemOn(j, level, item, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(onde), Direction.UP, onde, false));
+	}
+
+	// ---------------------------------------------------------------- D. o roer
+
+	/** O cômodo de pedregulho posto, na N2: o 1º bloco sai de 15 a 30 s depois da 1ª rachadura. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_brecha", timeoutTicks = 1000)
+	public void aBrechaNoComodoDePedregulho(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDREGULHO, true);
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A02L, 2);
+		aoFim(a, 1000, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (rachaduras: " + e.rachadasOnde.size() + ")");
+			int t = e.temposDeRoer.get(0);
+			BlockPos onde = e.roidosOnde.get(0);
+			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
+			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
+			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
+			tirar(a, c, j);
+		});
+	}
+
+	/** O mesmo cômodo GERADO (sem marca) e uma janela gerada: em 20 s, nada sai. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_gerado", timeoutTicks = 500)
+	public void oBlocoGeradoNunca(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDREGULHO, false);
+		por(a, 4, 1, 2, Blocks.GLASS.defaultBlockState(), false);
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A03L, 2);
+		aoFim(a, 500, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.runAfterDelay(400, () -> {
+			for (int dx = -2; dx <= 2; dx++) {
+				for (int dz = -2; dz <= 2; dz++) {
+					for (int dy = 0; dy <= 3; dy++) {
+						boolean borda = Math.abs(dx) == 2 || Math.abs(dz) == 2 || dy == 3;
+						BlockPos p = a.absolutePos(new BlockPos(4 + dx, dy, 4 + dz));
+						if (borda) {
+							a.assertFalse(a.getLevel().getBlockState(p).isAir(), "um bloco gerado saiu em " + p.toShortString());
+						}
+					}
+				}
+			}
+			a.assertTrue(e.roidos == 0 && e.vidros == 0 && e.rachadasOnde.isEmpty(), "ela rachou o gerado: " + e.rachadasOnde);
+			medida("o gerado em 20 s: nada roído; cavadas " + e.cavadas);
+			tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A tocha na brecha a faz trocar de parede; a tocha de dentro, longe da brecha, não para o roer. O cômodo de terra posta (4 a 8 s por
+	 * bloco), N2: na 1ª rachadura, uma tocha presa no bloco rachado, por dentro; ela larga e racha outro lugar, longe dali.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_tocha", timeoutTicks = 900)
+	public void aTochaNaBrechaATrocaDeParede(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, TERRA, true);
+		a.setBlock(new BlockPos(4, 0, 4), Blocks.TORCH);
+		ServerPlayer j = jogador(a, 4.5, 0, 3.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A04L, 2);
+		aoFim(a, 900, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		BlockPos[] rachada = new BlockPos[1];
+		a.onEachTick(() -> {
+			if (rachada[0] == null && !e.rachadasOnde.isEmpty()) {
+				rachada[0] = e.rachadasOnde.get(0);
+				tochaPorDentro(a, rachada[0], 4, 4);
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(rachada[0] != null, "nenhuma rachadura ainda");
+			a.assertTrue(e.trocas >= 1, "a tocha na brecha não a fez trocar de parede");
+			a.assertFalse(a.getLevel().getBlockState(rachada[0]).isAir(), "ela roeu o bloco com a tocha");
+			BlockPos outra = e.rachadasOnde.stream().filter(p -> p.distManhattan(rachada[0]) > 2 && Math.max(Math.abs(p.getX() - rachada[0].getX()),
+					Math.abs(p.getZ() - rachada[0].getZ())) > 2).findFirst().orElse(null);
+			a.assertTrue(outra != null, "ela não rachou outro lugar longe da tocha: " + e.rachadasOnde);
+			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).is(Blocks.TORCH), "a tocha de dentro saiu");
+			medida("a tocha na brecha: rachou " + rachada[0].toShortString() + ", trocou para " + outra.toShortString());
+			tirar(a, c, j);
+		});
+	}
+
+	/** A tocha presa no bloco rachado, do lado de dentro do cômodo (o centro em cx, cz). */
+	private static void tochaPorDentro(GameTestHelper a, BlockPos rachada, int cx, int cz) {
+		BlockPos centro = a.absolutePos(new BlockPos(cx, rachada.getY() - a.absolutePos(BlockPos.ZERO).getY(), cz));
+		int dx = Integer.signum(centro.getX() - rachada.getX());
+		int dz = Integer.signum(centro.getZ() - rachada.getZ());
+		Direction dentro = dx != 0 ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+		BlockPos onde = rachada.relative(dentro);
+		BlockState tocha = Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, dentro);
+		if (!a.getLevel().getBlockState(onde).isAir()) {
+			// o teto rachado: a tocha em pé no chão de dentro, embaixo
+			onde = rachada.below();
+			tocha = Blocks.TORCH.defaultBlockState();
+		}
+		a.getLevel().setBlock(onde, tocha, 3);
+	}
+
+	/** A fogueira acesa no meio do cômodo de terra posta: ela espera fora do raio; a fogueira apaga sem lenha e ela chega à parede. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_fogueira", timeoutTicks = 900)
+	public void aFogueiraApagaEElaChega(GameTestHelper a) {
+		arena(a);
+		ServerLevel level = a.getLevel();
+		comodo(a, 4, 4, TERRA, true);
+		a.setBlock(new BlockPos(4, 0, 4), Blocks.CAMPFIRE.defaultBlockState());
+		BlockPos f = a.absolutePos(new BlockPos(4, 0, 4));
+		ServerPlayer j = jogador(a, 4.5, 0, 3.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 12, 0x4A05L, 2);
+		aoFim(a, 900, c, j);
+		int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
+		a.runAfterDelay(1, () -> {
+			Fogueiras.definirLenha(level, f, 200);
+			cacar(c, j);
+		});
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		long[] apagou = {-1};
+		double[] maisPerto = {Double.MAX_VALUE};
+		a.onEachTick(() -> {
+			boolean acesa = CampfireBlock.isLitCampfire(level.getBlockState(f));
+			if (acesa) {
+				maisPerto[0] = Math.min(maisPerto[0], Math.sqrt(c.blockPosition().distSqr(f)));
+				a.assertTrue(e.rachadasOnde.isEmpty(), "ela rachou com a fogueira acesa");
+			} else if (apagou[0] < 0) {
+				apagou[0] = a.getTick();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(apagou[0] >= 0, "a fogueira ainda não apagou");
+			a.assertTrue(Fogueiras.lenha(level, f) == 0, "a fogueira apagou por outra razão (ela nunca apaga a fogueira)");
+			a.assertTrue(!e.rachadasOnde.isEmpty(), "ela não chegou à parede depois que a fogueira apagou");
+			a.assertTrue(maisPerto[0] >= raio - 1.0, "com a fogueira acesa ela chegou a " + maisPerto[0] + " blocos (o raio " + raio + ")");
+			medida(String.format(Locale.ROOT, "a fogueira: o raio %d; ela ficou a ≥ %.1f blocos enquanto acesa; rachou %d tiques depois de apagar", raio,
+					maisPerto[0], a.getTick() - apagou[0]));
+			tirar(a, c, j);
+		});
+	}
+
+	// ---------------------------------------------------------------- A. o calor no caminho
+
+	/** O lago de lava não faz bolha: o caminho em volta dele passa rente (a 1 bloco da lava) e nunca sobre ela. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_lava", timeoutTicks = 60)
+	public void oLagoDeLavaNaoFazBolha(GameTestHelper a) {
+		arena(a);
+		for (int x = 2; x <= 5; x++) {
+			for (int z = 2; z <= 5; z++) {
+				a.setBlock(new BlockPos(x, -1, z), Blocks.LAVA);
+			}
+		}
+		CriaturaDoVirus c = criatura(a, 0, 0, 0, 0x4A06L, 2);
+		aoFim(a, 60, c);
+		a.runAfterDelay(5, () -> {
+			BlockPos alvo = a.absolutePos(new BlockPos(7, 0, 7));
+			Path p = c.getNavigation().createPath(alvo, 0);
+			a.assertTrue(p != null && p.canReach(), "sem caminho em volta da lava");
+			int perto = Integer.MAX_VALUE;
+			for (int i = 0; i < p.getNodeCount(); i++) {
+				Node n = p.getNode(i);
+				BlockPos rel = new BlockPos(n.x, n.y, n.z).subtract(a.absolutePos(BlockPos.ZERO));
+				boolean sobre = rel.getX() >= 2 && rel.getX() <= 5 && rel.getZ() >= 2 && rel.getZ() <= 5;
+				a.assertFalse(sobre, "o caminho passa sobre a lava em " + rel.toShortString());
+				int dx = Math.max(0, Math.max(2 - rel.getX(), rel.getX() - 5));
+				int dz = Math.max(0, Math.max(2 - rel.getZ(), rel.getZ() - 5));
+				perto = Math.min(perto, Math.max(dx, dz));
+			}
+			a.assertTrue(perto == 1, "o caminho fez bolha: o mais perto da lava a " + perto + " blocos");
+			medida("a lava: o caminho de " + p.getNodeCount() + " nós passa a 1 bloco dela");
+			tirar(a, c);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * O corredor com a fogueira acesa no meio e o desvio a 8 blocos: ela contorna pelo desvio sem parar na borda (chega do outro lado), o
+	 * caminho nunca entra no raio, e cada busca fica no teto de 768 nós (o tempo de cada busca no log).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_corredor", timeoutTicks = 500)
+	public void oCorredorComFogueira(GameTestHelper a) {
+		arena(a);
+		// o bloco de pedra gerada (x -1 a 15, z 1 a 13, 2 de altura) e os corredores: o reto em z 3, o desvio em z 11, as ligações em x 0 e 14
+		for (int x = -1; x <= 15; x++) {
+			for (int z = 1; z <= 13; z++) {
+				boolean corredor = z == 3 && x >= 0 && x <= 14 || z == 11 && x >= 0 && x <= 14 || (x == 0 || x == 14) && z >= 3 && z <= 11;
+				for (int y = 0; y <= 1; y++) {
+					a.setBlock(new BlockPos(x, y, z), corredor ? Blocks.AIR.defaultBlockState() : PEDRA);
+				}
+			}
+		}
+		a.setBlock(new BlockPos(7, 0, 3), Blocks.CAMPFIRE.defaultBlockState());
+		BlockPos f = a.absolutePos(new BlockPos(7, 0, 3));
+		CriaturaDoVirus c = criatura(a, 0, 0, 7, 0x4A07L, 2);
+		aoFim(a, 500, c);
+		int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
+		BlockPos alvo = a.absolutePos(new BlockPos(14, 0, 7));
+		long[] saiu = {-1};
+		a.runAfterDelay(5, () -> {
+			Fogueiras.definirLenha(a.getLevel(), f, 5000);
+			Path p = c.getNavigation().createPath(alvo, 0);
+			a.assertTrue(p != null && p.canReach(), "sem caminho pelo desvio");
+			for (int i = 0; i < p.getNodeCount(); i++) {
+				Node n = p.getNode(i);
+				a.assertFalse(CustosDoCaminho.dentroDoRaio(n.x, n.y, n.z, f.getX(), f.getY(), f.getZ(), raio), "o caminho entra no raio da fogueira");
+			}
+			c.getNavigation().moveTo(p, 1.0);
+			saiu[0] = a.getTick();
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(saiu[0] >= 0, "ainda não saiu");
+			a.assertTrue(c.position().distanceTo(Vec3.atBottomCenterOf(alvo)) < 1.5, "ainda não chegou ao outro lado");
+			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
+			a.assertTrue(av != null && av.medida().maisNos() <= 768, "uma busca passou de 768 nós");
+			medida(String.format(Locale.ROOT, "o corredor com a fogueira (o raio %d): chegou em %d tiques; as buscas: %s", raio, a.getTick() - saiu[0],
+					av.medida()));
+			tirar(a, c);
+		});
+	}
+
+	/** Dentro do raio de uma fogueira acesa, ela sai (para longe dela) e não volta enquanto queima. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_calor", timeoutTicks = 200)
+	public void elaFogeDoCalor(GameTestHelper a) {
+		arena(a);
+		a.setBlock(new BlockPos(4, 0, 4), Blocks.CAMPFIRE.defaultBlockState());
+		ServerPlayer j = jogador(a, 4.5, 0, 22.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 6, 0x4A08L, 2);
+		aoFim(a, 200, c, j);
+		BlockPos f = a.absolutePos(new BlockPos(4, 0, 4));
+		int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
+		a.runAfterDelay(1, () -> {
+			Fogueiras.definirLenha(a.getLevel(), f, 5000);
+			cacar(c, j);
+		});
+		a.runAfterDelay(100, () -> {
+			a.assertTrue(MetasDoAbrigo.estado(c).fugas >= 1, "ela não fugiu do calor");
+			a.assertFalse(CustosDoCaminho.dentroDoRaio(c.getBlockX(), c.getBlockY(), c.getBlockZ(), f.getX(), f.getY(), f.getZ(), raio),
+					"ainda no raio da fogueira acesa");
+		});
+		a.runAfterDelay(160, () -> {
+			a.assertFalse(CustosDoCaminho.dentroDoRaio(c.getBlockX(), c.getBlockY(), c.getBlockZ(), f.getX(), f.getY(), f.getZ(), raio),
+					"voltou ao raio da fogueira acesa");
+			a.assertTrue(CampfireBlock.isLitCampfire(a.getLevel().getBlockState(f)), "a fogueira apagou (ela nunca apaga)");
+			tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- E. as portas e o vidro
+
+	/** A porta de madeira posta, na N1, só apanha: em 12 s ela bate (≥ 4) e a porta segue fechada; nada sai. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_porta_n1", timeoutTicks = 400)
+	public void aPortaNaN1SoApanha(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDRA, false);
+		porta(a, 4, 6, true);
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, 0x4A09L, 1);
+		aoFim(a, 400, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.runAfterDelay(300, () -> {
+			BlockState s = a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 6)));
+			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
+			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas);
+			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
+			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
+			tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/** Da N2, a porta de madeira posta abre de 6 a 10 s depois da 1ª batida, e fica aberta. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_porta_n2", timeoutTicks = 600)
+	public void aPortaNaN2Abre(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDRA, false);
+		porta(a, 4, 6, true);
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, 0x4A0AL, 2);
+		aoFim(a, 600, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		BlockPos p = a.absolutePos(new BlockPos(4, 0, 6));
+		long[] primeira = {-1};
+		long[] abriu = {-1};
+		a.onEachTick(() -> {
+			if (primeira[0] < 0 && e.batidas > 0) {
+				primeira[0] = a.getTick();
+			}
+			BlockState s = a.getLevel().getBlockState(p);
+			if (abriu[0] < 0 && s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN)) {
+				abriu[0] = a.getTick();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(abriu[0] >= 0, "a porta ainda não abriu (batidas: " + e.batidas + ")");
+			a.assertTrue(a.getTick() - abriu[0] >= 40, "esperando 2 s de porta aberta");
+			BlockState s = a.getLevel().getBlockState(p);
+			a.assertTrue(s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN), "a porta fechou de novo");
+			long t = abriu[0] - primeira[0];
+			medida("a porta na N2: abriu " + t + " tiques depois da 1ª batida");
+			a.assertTrue(t >= 115 && t <= 205, "a porta abriu fora de 6 a 10 s: " + t + " tiques");
+			tirar(a, c, j);
+		});
+	}
+
+	/** Uma porta de carvalho (as duas metades) no lugar relativo (x, 0, z), voltada para o sul. */
+	private static void porta(GameTestHelper a, int x, int z, boolean posto) {
+		BlockState baixo = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
+		por(a, x, 0, z, baixo, posto);
+		por(a, x, 1, z, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), posto);
+	}
+
+	/** O vidro posto quebra de 1 a 2 s depois da 1ª rachadura (na N2); a janela gerada, nunca. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_vidro", timeoutTicks = 400)
+	public void oVidroPostoQuebra(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDRA, false);
+		por(a, 4, 0, 6, Blocks.GLASS.defaultBlockState(), true);
+		por(a, 4, 1, 6, Blocks.GLASS.defaultBlockState(), true);
+		por(a, 4, 1, 2, Blocks.GLASS.defaultBlockState(), false);
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, 0x4A0BL, 2);
+		aoFim(a, 400, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		long[] rachou = {-1};
+		long[] quebrou = {-1};
+		a.onEachTick(() -> {
+			if (rachou[0] < 0 && !e.rachadasOnde.isEmpty()) {
+				rachou[0] = a.getTick();
+			}
+			if (quebrou[0] < 0 && e.vidros > 0) {
+				quebrou[0] = a.getTick();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(quebrou[0] >= 0, "o vidro posto não quebrou");
+			long t = quebrou[0] - rachou[0];
+			medida("o vidro posto: quebrou " + t + " tiques depois da 1ª rachadura");
+			a.assertTrue(t >= 18 && t <= 42, "o vidro quebrou fora de 1 a 2 s: " + t + " tiques");
+			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 1, 2))).is(Blocks.GLASS), "a janela gerada quebrou");
+			tirar(a, c, j);
+		});
+	}
+
+	// ---------------------------------------------------------------- F. as trapaças
+
+	/** O pilar de terra posta (4 de altura) com o jogador em cima: ela rói a base, e a coluna afunda um bloco. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar", timeoutTicks = 500)
+	public void oPilarAfunda(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		ServerPlayer j = jogador(a, 4.5, 4, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A0CL, 2);
+		aoFim(a, 500, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída");
+			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 3, 4))).isAir(), "o topo do pilar não desceu");
+			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).is(Blocks.DIRT)
+					&& MarcaDoPosto.posto(a.getLevel(), a.absolutePos(new BlockPos(4, 0, 4))), "a base de novo, posta");
+			medida("o pilar: afundou depois de " + e.temposDeRoer.get(0) + " tiques de roer");
+			tirar(a, c, j);
+		});
+	}
+
+	/** O buraco 1 × 1 × 2 com o jogador dentro e o tampão de terra posta em cima (N2): ela rói o tampão e o caminho chega a ele. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_buraco", timeoutTicks = 500)
+	public void oBuracoTampadoSeRoi(GameTestHelper a) {
+		arena(a);
+		a.setBlock(new BlockPos(4, -1, 4), Blocks.AIR);
+		a.setBlock(new BlockPos(4, -2, 4), Blocks.AIR);
+		por(a, 4, 0, 4, TERRA, true);
+		ServerPlayer j = jogador(a, 4.5, -2, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 8, 0x4A0DL, 2);
+		aoFim(a, 500, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1 && a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).isAir(), "o tampão não foi roído");
+			Path p = c.getNavigation().createPath(j, 0);
+			a.assertTrue(p != null && p.canReach(), "o buraco aberto e ela sem caminho até ele");
+			medida("o buraco tampado: o tampão saiu em " + e.temposDeRoer.get(0) + " tiques");
+			tirar(a, c, j);
+		});
+	}
+
+	/** O buraco com o tampão GERADO (sem marca), N2: ela cava e sai ao lado do jogador (o chão mole a ≤ 2 blocos). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_buraco_cava", timeoutTicks = 400)
+	public void oBuracoSemTampaoPostoElaCava(GameTestHelper a) {
+		arena(a);
+		a.setBlock(new BlockPos(4, -1, 4), Blocks.AIR);
+		a.setBlock(new BlockPos(4, -2, 4), Blocks.AIR);
+		por(a, 4, 0, 4, TERRA, false);
+		ServerPlayer j = jogador(a, 4.5, -2, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 8, 0x4A0EL, 2);
+		aoFim(a, 400, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.cavadas >= 1, "ela não cavou");
+			a.assertFalse(PonteDaEntidade.enterrando(c), "ainda se enterrando");
+			double d = Math.sqrt(c.distanceToSqr(j));
+			a.assertTrue(d <= 2.6, "saiu longe do jogador: " + d);
+			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).is(Blocks.DIRT), "o tampão gerado saiu");
+			medida(String.format(Locale.ROOT, "o buraco sem tampão posto: ela cavou e saiu a %.1f blocos do jogador", d));
+			tirar(a, c, j);
+		});
+	}
+
+	/** O túnel de 1 de altura na pedra gerada (a caixa dela, 1,25, não cabe), N2: ela se enterra e sai ao lado do jogador. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_tunel", timeoutTicks = 400)
+	public void oTunelDeUmDeAltura(GameTestHelper a) {
+		arena(a);
+		for (int x = 2; x <= 9; x++) {
+			for (int z = 2; z <= 6; z++) {
+				for (int y = 0; y <= 1; y++) {
+					boolean tunel = z == 4 && y == 0 && x <= 7;
+					a.setBlock(new BlockPos(x, y, z), tunel ? Blocks.AIR.defaultBlockState() : PEDRA);
+				}
+			}
+		}
+		ServerPlayer j = jogador(a, 7.5, 0, 4.5);
+		CriaturaDoVirus c = criatura(a, 0, 0, 4, 0x4A0FL, 2);
+		aoFim(a, 400, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.cavadas >= 1, "ela não se enterrou");
+			a.assertFalse(PonteDaEntidade.enterrando(c), "ainda se enterrando");
+			double d = Math.sqrt(c.distanceToSqr(j));
+			a.assertTrue(d <= 2.6, "saiu longe do jogador: " + d);
+			medida(String.format(Locale.ROOT, "o túnel de 1 de altura: ela saiu a %.1f blocos do jogador", d));
+			tirar(a, c, j);
+		});
+	}
+
+	/** As flechas do alto: o jogador num pilar gerado a acerta; ela se enterra e sai do outro lado dele. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_flechas", timeoutTicks = 300)
+	public void asFlechasDoAlto(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, PEDRA, false);
+		}
+		ServerPlayer j = jogador(a, 4.5, 4, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A10L, 1);
+		aoFim(a, 300, c, j);
+		cacar(c, j);
+		Vec3[] antes = new Vec3[1];
+		a.runAfterDelay(5, () -> {
+			antes[0] = c.position();
+			Arrow flecha = new Arrow(a.getLevel(), j);
+			c.hurt(a.getLevel().damageSources().arrow(flecha, j), 1.0F);
+			flecha.discard();
+		});
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.flechas >= 1, "ela não se enterrou depois da flecha");
+			a.assertFalse(PonteDaEntidade.enterrando(c), "ainda se enterrando");
+			Vec3 dele = j.position().multiply(1.0, 0.0, 1.0);
+			Vec3 de = antes[0].multiply(1.0, 0.0, 1.0).subtract(dele);
+			Vec3 agora = c.position().multiply(1.0, 0.0, 1.0).subtract(dele);
+			a.assertTrue(de.dot(agora) < 0.0, "não saiu do outro lado: antes " + de + ", agora " + agora);
+			medida(String.format(Locale.ROOT, "as flechas do alto: saiu a %.1f blocos do jogador, do outro lado", agora.length()));
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A saída de emergência: o corredor de 1 de largura (pedra gerada) com um alçapão fechado, embaixo, na altura da cabeça dela (o caminho do
+	 * jogo o atravessa: o alçapão é passagem para ele; a caixa dela, de 1,25, bate nele). Presa por 2 s, ela se enterra e sai a 16 a 24 blocos
+	 * do jogador, fora da vista dele. O caminho refeito (a caçada do pacote 1) dá no mesmo alçapão.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_saida", timeoutTicks = 400)
+	public void aSaidaDeEmergencia(GameTestHelper a) {
+		arena(a);
+		for (int z = 2; z <= 12; z++) {
+			for (int y = 0; y <= 2; y++) {
+				a.setBlock(new BlockPos(3, y, z), PEDRA);
+				a.setBlock(new BlockPos(5, y, z), PEDRA);
+				a.setBlock(new BlockPos(4, y, z), Blocks.AIR);
+			}
+		}
+		a.setBlock(new BlockPos(4, 1, 6), Blocks.OAK_TRAPDOOR.defaultBlockState());
+		ServerPlayer j = jogador(a, 4.5, 0, 0.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 11, 0x4A11L, 2);
+		aoFim(a, 400, c, j);
+		cacar(c, j);
+		a.runAfterDelay(2, () -> c.getNavigation().moveTo(j, 1.0));
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.saidas >= 1, "presa e sem a saída de emergência (presa: " + e.tiquesPresa + " tiques)");
+			a.assertFalse(PonteDaEntidade.enterrando(c), "ainda se enterrando");
+			double d = Math.sqrt(c.distanceToSqr(j));
+			a.assertTrue(d >= 15.0 && d <= 25.5, "saiu fora de 16 a 24 blocos: " + d);
+			a.assertFalse(Visao.viu(j, c), "saiu à vista do jogador");
+			medida(String.format(Locale.ROOT, "a saída de emergência: presa %d tiques; saiu a %.1f blocos, fora da vista", e.tiquesPresa, d));
+			tirar(a, c, j);
+		});
+	}
 }

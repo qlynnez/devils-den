@@ -1,0 +1,401 @@
+package com.devilsden.criaturas.goals.abrigo;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * O ROER (a V4, pacote 2; a família V-f; o plano da Alpha, 2.1 "A noite como jogo" 3 e 9; a lista, D e E): quando a caçada não tem caminho
+ * até o alvo, ela vai à brecha que o {@link PlanoDaBrecha} achou e abre, um bloco por vez, só o que o JOGADOR pôs:
+ * <ul>
+ * <li><b>a N1</b> (o dono: a 1ª noite ensina): nada sai nem abre; ela arranha (o som do material) e bate na porta, uma vez a cada 1 a 1,5 s,
+ * e troca de lugar a cada 15 a 30 s;</li>
+ * <li><b>da N2</b>: a porta de madeira posta abre em 6 a 10 s (as batidas, depois o rangido) e fica aberta; o vidro posto quebra em 1 a 2 s;
+ * o resto pela dureza ({@link TempoDeRoer}), com a rachadura (o {@code destroyBlockProgress}, visível dos dois lados) e o estalo molhado a 16
+ * blocos a cada 1 s desde o 1º segundo; na noite pesada, 30% mais rápido;</li>
+ * <li><b>a luz na brecha</b> (uma fonte de luz no cubo 3 × 3 × 3 em volta da célula, ou o alvo a ≤ 3 blocos dela com luz na mão) a faz
+ * largar a parede: o lugar fica evitado por 45 s, e o próximo plano vai a outra parede. A luz parada longe da brecha (a tocha de dentro) não
+ * para nada;</li>
+ * <li><b>o pilar</b>: roída a base da coluna posta em que o alvo está, a coluna afunda um bloco (as marcas descem junto), e ela rói a base de
+ * novo.</li>
+ * </ul>
+ * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante).
+ */
+public class RoerOAbrigo extends Goal {
+	/** A distância máxima ao alvo para ela tentar a brecha (o alcance do abrigo). */
+	public static final double ALCANCE = 32.0;
+	/** Quanto tempo o lugar fica evitado depois da luz na brecha. */
+	public static final int EVITAR_PELA_LUZ = 45 * 20;
+	/** Quanto tempo o lugar fica evitado depois da troca de lugar da N1. */
+	public static final int EVITAR_NA_N1 = 30 * 20;
+	/** A luz na mão que conta (a da tocha é 14). */
+	public static final int LUZ_NA_MAO = 8;
+	/** O alvo a até 3 blocos da brecha, com a luz na mão. */
+	public static final double PERTO_DA_BRECHA = 3.0;
+
+	private final CriaturaDoVirus c;
+	private final EstadoDoAbrigo estado;
+	@Nullable
+	private PlanoDaBrecha.Plano plano;
+	private int indice;
+	@Nullable
+	private BlockPos celula;
+	private int progresso;
+	private int total;
+	private int proximaBatida;
+	private int semChegar;
+	private int noLugar;
+	private int trocaDaN1;
+	private int rachadura = -1;
+	private long proximoPlano;
+
+	public RoerOAbrigo(CriaturaDoVirus c, EstadoDoAbrigo estado) {
+		this.c = c;
+		this.estado = estado;
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+	}
+
+	@Override
+	public boolean canUse() {
+		if (!MetasDoAbrigo.cacando(this.c) || PonteDaEntidade.enterrando(this.c)) {
+			return false;
+		}
+		long agora = this.c.level().getGameTime();
+		if (agora < this.proximoPlano) {
+			return false;
+		}
+		this.proximoPlano = agora + 20;
+		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
+		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE || FugirDoCalor.calorAqui(this.c) != null) {
+			return false;
+		}
+		Path normal = this.c.getNavigation().createPath(alvo, 0);
+		if (normal != null && normal.canReach()) {
+			return false;
+		}
+		this.plano = PlanoDaBrecha.planejar(this.c, alvo, this.estado);
+		if (this.plano == null) {
+			this.estado.semPlanoEm = agora;
+			return false;
+		}
+		this.estado.semPlanoEm = Long.MIN_VALUE;
+		return true;
+	}
+
+	@Override
+	public boolean canContinueToUse() {
+		return this.plano != null && MetasDoAbrigo.cacando(this.c) && MetasDoAbrigo.alvo(this.c) != null && !PonteDaEntidade.enterrando(this.c);
+	}
+
+	@Override
+	public boolean requiresUpdateEveryTick() {
+		return true;
+	}
+
+	@Override
+	public void start() {
+		this.indice = 0;
+		this.celula = null;
+		this.semChegar = 0;
+		this.noLugar = 0;
+		this.trocaDaN1 = (15 + this.c.getRandom().nextInt(16)) * 20;
+		if (this.plano != null) {
+			this.andarAte(this.plano.ondeFicar());
+		}
+	}
+
+	@Override
+	public void stop() {
+		this.limparRachadura();
+		this.plano = null;
+		this.celula = null;
+		this.c.getNavigation().stop();
+	}
+
+	@Override
+	public void tick() {
+		if (!(this.c.level() instanceof ServerLevel level) || this.plano == null) {
+			return;
+		}
+		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
+		if (alvo == null) {
+			this.plano = null;
+			return;
+		}
+		if (this.celula == null && !this.proximaCelula(level)) {
+			this.acabouOPlano(level, alvo);
+			return;
+		}
+		BlockPos cel = this.celula;
+		BlockState s = level.getBlockState(cel);
+		TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s);
+		if (tipo == null) {
+			// a célula saiu (aberta, quebrada pelo jogador) ou mudou: a próxima
+			this.limparRachadura();
+			this.celula = null;
+			this.indice++;
+			return;
+		}
+		if (!this.perto(cel)) {
+			this.semChegar++;
+			if (this.semChegar % 20 == 1) {
+				this.andarAte(this.plano.ondeFicar());
+			}
+			if (this.semChegar > 200) {
+				// não chegou em 10 s: um plano novo depois
+				this.plano = null;
+			}
+			return;
+		}
+		this.c.getNavigation().stop();
+		this.c.getLookControl().setLookAt(cel.getX() + 0.5, cel.getY() + 0.5, cel.getZ() + 0.5);
+		if (luzNaBrecha(level, cel, alvo)) {
+			this.trocarDeParede(level, cel, EVITAR_PELA_LUZ);
+			return;
+		}
+		if (PonteDaEntidade.noite(this.c) <= 1) {
+			this.arranharNaN1(level, cel, s, tipo);
+			return;
+		}
+		if (tipo == TempoDeRoer.Tipo.PORTA) {
+			this.forcarAPorta(level, cel, s);
+		} else {
+			this.roer(level, cel, s, tipo, alvo);
+		}
+	}
+
+	/** A próxima célula do plano que ela ainda pode abrir (o tempo dela sorteado). */
+	private boolean proximaCelula(ServerLevel level) {
+		while (this.plano != null && this.indice < this.plano.celulas().size()) {
+			BlockPos cel = this.plano.celulas().get(this.indice);
+			BlockState s = level.getBlockState(cel);
+			TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s);
+			if (tipo != null) {
+				float dureza = s.getDestroySpeed(level, cel);
+				this.celula = cel;
+				this.progresso = 0;
+				this.proximaBatida = 0;
+				this.total = TempoDeRoer.tiques(TempoDeRoer.minimo(tipo, dureza), TempoDeRoer.maximo(tipo, dureza),
+						TempoDeRoer.sorteio(this.c.getSemente(), cel.asLong()), PonteDaEntidade.pesada(this.c));
+				return true;
+			}
+			this.indice++;
+		}
+		return false;
+	}
+
+	/** As células do plano acabaram: se a caçada já tem caminho, larga (a caçada segue); senão, um plano novo. */
+	private void acabouOPlano(ServerLevel level, LivingEntity alvo) {
+		Path normal = this.c.getNavigation().createPath(alvo, 0);
+		if (normal != null && normal.canReach()) {
+			this.plano = null;
+			return;
+		}
+		this.plano = PlanoDaBrecha.planejar(this.c, alvo, this.estado);
+		this.indice = 0;
+		this.celula = null;
+		this.semChegar = 0;
+		if (this.plano != null) {
+			this.andarAte(this.plano.ondeFicar());
+		}
+	}
+
+	/** A N1: arranha e bate, sem abrir nada; troca de lugar a cada 15 a 30 s. */
+	private void arranharNaN1(ServerLevel level, BlockPos cel, BlockState s, TempoDeRoer.Tipo tipo) {
+		this.noLugar++;
+		if (--this.proximaBatida <= 0) {
+			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
+			this.c.swing(InteractionHand.MAIN_HAND);
+			if (tipo == TempoDeRoer.Tipo.PORTA) {
+				SonsDoAbrigo.tocador().bater(level, cel, s);
+			} else {
+				SonsDoAbrigo.tocador().arranhar(level, cel, s);
+			}
+			this.estado.batidas++;
+			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.BATIDA, cel, this.noLugar);
+		}
+		if (this.noLugar >= this.trocaDaN1) {
+			this.trocarDeParede(level, cel, EVITAR_NA_N1);
+		}
+	}
+
+	/** Da N2: a porta de madeira posta apanha e abre em 6 a 10 s, com o rangido; fica aberta. */
+	private void forcarAPorta(ServerLevel level, BlockPos cel, BlockState s) {
+		this.progresso++;
+		if (--this.proximaBatida <= 0) {
+			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
+			this.c.swing(InteractionHand.MAIN_HAND);
+			SonsDoAbrigo.tocador().bater(level, cel, s);
+			this.estado.batidas++;
+		}
+		if (this.progresso < this.total) {
+			return;
+		}
+		if (s.getBlock() instanceof DoorBlock porta) {
+			porta.setOpen(this.c, level, s, cel, true);
+		} else if (s.hasProperty(BlockStateProperties.OPEN)) {
+			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+		}
+		SonsDoAbrigo.tocador().rangido(level, cel);
+		this.estado.portas++;
+		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.PORTA, cel, this.progresso);
+		this.celula = null;
+		this.indice++;
+	}
+
+	/** Da N2: o vidro e o resto, pela dureza, com a rachadura e o estalo. */
+	private void roer(ServerLevel level, BlockPos cel, BlockState s, TempoDeRoer.Tipo tipo, LivingEntity alvo) {
+		if (this.progresso == 0) {
+			if (this.estado.primeiraRachadura < 0) {
+				this.estado.primeiraRachadura = level.getGameTime();
+			}
+			this.estado.rachadasOnde.add(cel.immutable());
+		}
+		this.progresso++;
+		if (this.progresso == 1 || this.progresso % 20 == 0) {
+			this.c.swing(InteractionHand.MAIN_HAND);
+			if (tipo == TempoDeRoer.Tipo.VIDRO) {
+				SonsDoAbrigo.tocador().arranhar(level, cel, s);
+			} else {
+				SonsDoAbrigo.tocador().roer(level, cel, s);
+			}
+		}
+		int estagio = Math.min(9, this.progresso * 10 / Math.max(1, this.total));
+		if (estagio != this.rachadura) {
+			this.rachadura = estagio;
+			level.destroyBlockProgress(this.c.getId(), cel, estagio);
+		}
+		if (this.progresso < this.total) {
+			return;
+		}
+		this.limparRachadura();
+		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s));
+		level.removeBlock(cel, false);
+		MarcaDoPosto.desmarcar(level, cel);
+		if (tipo == TempoDeRoer.Tipo.VIDRO) {
+			this.estado.vidros++;
+			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.VIDRO, cel, this.progresso);
+		} else {
+			this.estado.roidos++;
+			this.estado.temposDeRoer.add(this.progresso);
+			this.estado.roidosOnde.add(cel.immutable());
+			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.BRECHA, cel, this.progresso);
+		}
+		this.celula = null;
+		if (this.alvoNaColuna(cel, alvo) && afundarColuna(level, cel)) {
+			// o pilar: a coluna desceu um bloco; a base de novo
+			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.COLUNA_AFUNDOU, cel, 0);
+			this.indice = 0;
+		} else {
+			this.indice++;
+		}
+	}
+
+	/** O alvo está em cima da coluna desta célula (o pilar)? */
+	private boolean alvoNaColuna(BlockPos cel, LivingEntity alvo) {
+		return alvo.getY() >= cel.getY() + 1.9 && Math.abs(alvo.getX() - (cel.getX() + 0.5)) < 0.8 && Math.abs(alvo.getZ() - (cel.getZ() + 0.5)) < 0.8;
+	}
+
+	/**
+	 * O pilar: a coluna posta acima da base roída desce um bloco (as marcas descem junto: ela rói a base de novo). Só os blocos postos, sem
+	 * entidade de bloco, contíguos, até 64. Devolve se algo desceu.
+	 */
+	static boolean afundarColuna(ServerLevel level, BlockPos base) {
+		List<BlockPos> coluna = new ArrayList<>();
+		BlockPos.MutableBlockPos p = base.mutable();
+		for (int i = 0; i < 64; i++) {
+			p.move(0, 1, 0);
+			BlockState s = level.getBlockState(p);
+			if (s.isAir() || s.hasBlockEntity() || !MarcaDoPosto.posto(level, p, s)) {
+				break;
+			}
+			coluna.add(p.immutable());
+		}
+		if (coluna.isEmpty()) {
+			return false;
+		}
+		for (BlockPos de : coluna) {
+			BlockState s = level.getBlockState(de);
+			level.setBlock(de.below(), s, Block.UPDATE_ALL);
+			MarcaDoPosto.marcar(level, de.below(), s.getBlock());
+		}
+		BlockPos topo = coluna.get(coluna.size() - 1);
+		level.removeBlock(topo, false);
+		MarcaDoPosto.desmarcar(level, topo);
+		return true;
+	}
+
+	/** Larga a parede: a rachadura some, o lugar fica evitado, e o próximo plano vai a outra. */
+	private void trocarDeParede(ServerLevel level, BlockPos cel, int tiques) {
+		this.limparRachadura();
+		this.estado.evitar(cel, level.getGameTime() + tiques);
+		this.estado.trocas++;
+		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.TROCA_DE_PAREDE, cel, this.noLugar);
+		this.plano = null;
+	}
+
+	/** Uma fonte de luz no cubo 3 × 3 × 3 em volta da célula, ou o alvo perto dela com a luz na mão. */
+	static boolean luzNaBrecha(ServerLevel level, BlockPos cel, @Nullable LivingEntity alvo) {
+		for (BlockPos p : BlockPos.betweenClosed(cel.offset(-1, -1, -1), cel.offset(1, 1, 1))) {
+			if (p.equals(cel)) {
+				continue;
+			}
+			BlockState s = level.getBlockState(p);
+			if (s.getLightEmission() > 0 || s.is(BlockTags.FIRE)) {
+				return true;
+			}
+		}
+		return alvo != null && luzNaMao(alvo) && alvo.getEyePosition().distanceToSqr(Vec3.atCenterOf(cel)) <= PERTO_DA_BRECHA * PERTO_DA_BRECHA;
+	}
+
+	/** A luz na mão (lida no servidor: o bloco do item e a luz dele, o plano 2.1 "As fraquezas"). */
+	static boolean luzNaMao(LivingEntity quem) {
+		for (InteractionHand mao : InteractionHand.values()) {
+			ItemStack item = quem.getItemInHand(mao);
+			if (!item.isEmpty() && Block.byItem(item.getItem()).defaultBlockState().getLightEmission() >= LUZ_NA_MAO) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Ela está ao lado da célula (o corpo a ≤ 1,75 bloco na horizontal, a célula da altura dos pés à da cabeça, ou embaixo dela)? */
+	private boolean perto(BlockPos cel) {
+		double dx = this.c.getX() - (cel.getX() + 0.5);
+		double dz = this.c.getZ() - (cel.getZ() + 0.5);
+		double dy = cel.getY() - this.c.getY();
+		return dx * dx + dz * dz <= 1.75 * 1.75 && dy >= -1.5 && dy <= 2.5;
+	}
+
+	private void andarAte(BlockPos onde) {
+		this.c.getNavigation().moveTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 1.0);
+	}
+
+	private void limparRachadura() {
+		if (this.celula != null && this.rachadura >= 0 && this.c.level() instanceof ServerLevel level) {
+			level.destroyBlockProgress(this.c.getId(), this.celula, -1);
+		}
+		this.rachadura = -1;
+	}
+}

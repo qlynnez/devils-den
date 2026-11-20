@@ -1,22 +1,79 @@
 package com.devilsden.criaturas.goals.abrigo;
 
-import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import org.jetbrains.annotations.Nullable;
 
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Fase;
+
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * O ENCAIXE DAS METAS DO ABRIGO (o contrato da V0 com a V4, pacote 2; a família V-f): o roer pela dureza (a marca do posto), as portas e o
- * vidro por noite, a fogueira, as trapaças (o pilar, o buraco, o túnel de 1 de altura) e a saída de emergência.
+ * vidro por noite, a fogueira, as trapaças (o pilar, o buraco, o túnel de 1 de altura, as flechas do alto) e a saída de emergência. Como
+ * funciona: o doc 21 (a seção da V4, pacote 2) e a lista {@code docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md}.
  * <p>
- * VAZIO na V0. A V4 (pacote 2) escreve só aqui (e em {@code goals/abrigo/*}), em paralelo ao pacote 1 (a caça): o
- * {@code CriaturaDoVirus.registerGoals()} chama este método uma vez, depois do {@code MetasDaCaca.registrar}. As mesmas regras do construtor
- * valem aqui (o javadoc do {@code MetasDaCaca}).
+ * O {@code CriaturaDoVirus.registerGoals()} chama o {@link #registrar} uma vez, DENTRO do construtor do {@code Mob}, depois do
+ * {@code MetasDaCaca.registrar}: as metas daqui não leem o genoma nem a máquina no construtor, e pedem sempre o {@code getNavigation()} (o
+ * {@code aplicarGenoma} troca o campo). As prioridades (as combinadas com o pacote 1, 20/11/2026): 0 o enterrar provisório (até o merge), 1
+ * fugir do calor e a saída de emergência, 2 o roer e as trapaças; as da caça, de 3 em diante.
  */
 public final class MetasDoAbrigo {
+	public static final int PRIORIDADE_DO_ENTERRAR = 0;
+	public static final int PRIORIDADE_DO_CALOR = 1;
+	public static final int PRIORIDADE_DO_ROER = 2;
+
 	private MetasDoAbrigo() {
 	}
 
 	/** As metas do abrigo (o {@code goalSelector}). */
 	public static void registrar(CriaturaDoVirus criatura, GoalSelector metas) {
+		EstadoDoAbrigo estado = estado(criatura);
+		metas.addGoal(PRIORIDADE_DO_ENTERRAR, new TocaProvisoria(criatura, estado));
+		metas.addGoal(PRIORIDADE_DO_CALOR, new FugirDoCalor(criatura, estado));
+		metas.addGoal(PRIORIDADE_DO_CALOR, new SaidaDeEmergencia(criatura, estado));
+		metas.addGoal(PRIORIDADE_DO_ROER, new RoerOAbrigo(criatura, estado));
+		metas.addGoal(PRIORIDADE_DO_ROER, new TrapacasDoAbrigo(criatura, estado));
+	}
+
+	/**
+	 * O que o abrigo registra no {@code onInitialize} do mod: o anexo da marca do posto (antes do 1º chunk lido do disco) e o apagar ao
+	 * quebrar; o anexo do estado; e, só com o mod de teste (o devilsden_dev, que nunca vai ao pack), o {@code /dd criatura abrigo}.
+	 */
+	public static void iniciar() {
+		MarcaDoPosto.iniciar();
+		if (EstadoDoAbrigo.TIPO == null || Fogueiras.LENHA == null) {
+			throw new IllegalStateException("o abrigo não carregou");
+		}
+		if (FabricLoader.getInstance().isModLoaded("devilsden_dev")) {
+			CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosDoAbrigo.registrar(dispatcher, registryAccess));
+		}
+	}
+
+	/** O estado do abrigo da criatura (criado na 1ª vez). */
+	public static EstadoDoAbrigo estado(CriaturaDoVirus criatura) {
+		return criatura.getAttachedOrCreate(EstadoDoAbrigo.TIPO, EstadoDoAbrigo::new);
+	}
+
+	/** Ela está caçando ou procurando (o abrigo só age na caçada)? */
+	static boolean cacando(CriaturaDoVirus c) {
+		Fase f = c.fase();
+		return f == Fase.CACA || f == Fase.PROCURA;
+	}
+
+	/** O alvo vivo dela (o jogador no criativo ou espectador não conta), ou null. */
+	@Nullable
+	static LivingEntity alvo(CriaturaDoVirus c) {
+		LivingEntity alvo = c.getTarget();
+		if (alvo == null || !alvo.isAlive() || alvo.isRemoved() || alvo.level() != c.level()) {
+			return null;
+		}
+		if (alvo instanceof Player jogador && (jogador.isCreative() || jogador.isSpectator())) {
+			return null;
+		}
+		return alvo;
 	}
 }
