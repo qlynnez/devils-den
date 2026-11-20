@@ -75,6 +75,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosDa4R.iniciar();
 		// o vasculhar comum da Alpha (a frente L0, 19/11/2026): o anexo das marcas do chunk, antes do primeiro chunk lido do disco
 		com.devilsden.ruinas.loot.Vasculhar.registrar();
+		// as Ruínas guardam (a frente L3, 20/11/2026): o clique nos blocos que guardam (o contêiner, a caixa militar, as lixeiras...)
+		com.devilsden.ruinas.guardam.RuinasQueGuardam.registrar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);
