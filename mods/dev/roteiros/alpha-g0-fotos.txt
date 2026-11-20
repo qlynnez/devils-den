@@ -61,7 +61,7 @@ comando dd vidro ir trincado 0 frente 3 0
 sincronizar 4000
 esperar 200
 foto g0_vidro_trincado
-comando dd vidro ir furado 0 frente 6 0 loja
+comando dd vidro ir furado 0 frente 2 0 loja
 sincronizar 4000
 esperar 200
 foto g0_vidro_loja
