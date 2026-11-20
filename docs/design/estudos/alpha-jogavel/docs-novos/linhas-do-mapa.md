@@ -42,6 +42,19 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 | [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
 ```
 
+## A S2, o pacote 2: o motor do vento no cliente e o humor das ruínas (20/11/2026)
+
+A linha da porta é a do pacote 1 com a descrição trocada; o pacote 2 acrescenta duas perguntas:
+
+```
+- "como o motor do cliente toca o vento (a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a pausa), o
+  que a altura, a tempestade e a noite mudam, e como o vento cai pelo Medo, morre no presságio e abre espaço no chamado?" → [[23-o-som]]
+  (as seções 1.8 a 1.10, 1.14).
+- "a música do jogo toca à noite? o que o escuro das ruínas e das cavernas tocam no lugar do ambient.cave?" → [[23-o-som]] (as seções
+  1.10 e 1.11).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2: o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s, as 36 rajadas, o manifesto, a prova dos 10 min pela autocorrelação) e o pacote 2 (o MOTOR no cliente da Atmosfera: o `MotorDoVento` e as classes puras do pacote `vento`, o relógio que para na pausa, a exposição com as paredes, a altura, a tempestade, a noite; a queda pelo Medo, o presságio e o chamado, o contrato com a V5 e a V6; a música do jogo fora à noite, a Q28; o comando de cliente `ddc som`; o humor das ruínas no `mood_sound` dos 5 biomas, `lab/vento/ruina.py`; as provas e o não feito); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+```
+
 ## A L3, as Ruínas guardam (20/11/2026)
 
 A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o pedaço do fim da descrição:

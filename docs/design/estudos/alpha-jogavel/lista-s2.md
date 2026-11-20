@@ -108,3 +108,17 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 | S2.18 | a rodada | `mods/dev/roteiros/alpha-s2p2.txt` | o ermo de dia, ao ar livre e dentro de uma construção, o alto, a tempestade de poeira, o crepúsculo (o chamado), a noite (o tom), o Medo de teste (0,85 e o presságio às 12.000), a música à noite | | as linhas `[vento]`: os segmentos trocando sem os 4 últimos, a gêmea, `e` dentro < 0,6 e fora 1, as rajadas, a queda, o ganho 0 no presságio, o tom da noite; o streaming ≤ 4 do vento (a F3); nenhum erro |
 | S2.19 | a gravação de 10 min (o WAV) | a E1, o pacote 2 (o `som_wav.sh` e o `lab/analisa_som.py`), dentro da `maquina_sozinha.sh` | combinada pelo integrador | | a autocorrelação de 10 min no ermo sem pico de repetição (o critério da seção 5, pela textura) |
 | S2.20 | o humor das ruínas (o anel 3; feito, a cota sobrou) | `lab/vento/ruina.py` (o `gera_sons.py ruina`), `sounds/ruina/`, o `ruina.humor`, a tag `humor_das_ruinas`, o `mood_sound` na `BiomasAtmosfera` | o `mood_sound` do jogo (o `ambient.cave` dos 5 biomas) troca: o estalo da estrutura, o entulho caindo longe, o vento pela fresta; só ruído, nenhuma gota | 8 estalos, 8 entulhos, 8 frestas; o peso 4, 3 e 3 | os 24 (8 + 8 + 8), mono, 22.050 Hz, < 1 MB; a loudness por tipo ±0,2 LU e o pico ≤ −0,5 dBFS no decodificado; o evento com os 24 e a legenda; a tag com os 5 biomas |
+
+### 7.1 O medido do pacote 2 (20/11/2026)
+
+- **O JUnit** (a vaga leve, 49 casos da Atmosfera: os 38 do pacote `vento` e os 11 de antes; o cliente compila): passa. A cama em 10
+  sorteios por bioma: o mais raro saiu 156 a 206 vezes em 10.000 (nenhum zero), o mais comum 586 a 614; 10 min com a noite entrando:
+  22 segmentos, 17 diferentes, o cruzamento de 79,06 a 79,98 tiques do arquivo. O ruído: de 0,000 a 1,000, o maior passo 0,022. As
+  rajadas: a média a menos de 2% de 60/λ, o CV de 0,997 a 1,008. A queda: o aviso de 9,61 a 12 dB em 40 a 80 tiques; o presságio, o
+  ganho 0 em 57 a 92 tiques; o chamado de 4 a 8 dB às 11.800.
+- **Mudou na medida:** o ruído do assobio com o esticão de 1,3 deixava 2% das curvas sem cobrir a faixa (1.200 curvas de 10 min no
+  lab); com 1,5, 0,3%. O `java.util.Random` de sementes pequenas seguidas repete o 1º sorteio (o teste da queda varria só 11,35 dB): o
+  teste espalha a semente (o motor já semeia com um `long` inteiro).
+- **O lab:** 22 casos (os 16 do pacote 1 e os 6 do humor das ruínas), todos passam.
+- **A rodada** (`alpha-s2p2`): a anotar.
+- **A gravação de 10 min** (`alpha-s2p2-wav`): com o integrador e a E1.
