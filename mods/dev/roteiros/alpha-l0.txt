@@ -1,0 +1,46 @@
+# A L0 da Alpha jogável (19/11/2026): o loot sorteado pelo jogo, as receitas e o baú bônus no jogo rodando, o vasculhar (a marca que
+# sobrevive ao chunk descarregar e voltar) e o censo do MUNDO de uma metrópole e de uma vila (os baús do jogo que a troca de hoje deixa).
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. As saídas em run/saida/l0_*.
+mundo teste_alpha_l0 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 12
+# 1. o jogo rodando: as receitas e os avanços do baú fora, o baú bônus é o no_op
+comando dd loot conferir 1 l0_conferir
+sincronizar 400
+# 2. as 68 tabelas sorteadas pelo jogo, 2.000 vezes cada (o JSON da 1.20.1 carregou; os pontos, as chances, as pilhas)
+comando dd loot todas 2000 l0_loot
+sincronizar 6000
+# 3. o vasculhar no centro da metrópole mais perto: um bloco 2 abaixo dos pés, olhando para ele
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando setblock ~ ~-2 ~ minecraft:stone
+comando tp @s ~ ~ ~ 0 90
+esperar 20
+comando dd loot vasculhar 100 comida
+sincronizar 200
+comando dd loot vasculhar 100 comida
+sincronizar 200
+# longe, até o chunk descarregar (a distância pequena: pouco chunk novo lá), e de volta
+distancia 2
+comando tp @s ~5000 ~200 ~
+esperar 900
+comando dd loot chunk 1 x
+sincronizar 200
+comando tp @s ~-5000 ~-200 ~ 0 90
+esperar 300
+comando dd loot chunk 1 x
+comando dd loot vasculhar 100 comida
+sincronizar 200
+# 4. o censo da metrópole (o centro, raio 256: 1.024 chunks) e de uma vila (raio 128: 256 chunks)
+distancia 12
+comando dd loot censo 256 l0_metropole
+aguardar_arquivo saida/l0_metropole/PRONTO 12000
+comando dd ir_povoado vila 40 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 128 l0_vila
+aguardar_arquivo saida/l0_vila/PRONTO 4000
+sair

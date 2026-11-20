@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -377,12 +378,16 @@ public class RoerOAbrigo extends Goal {
 		return false;
 	}
 
-	/** Ela está ao lado da célula (o corpo a ≤ 1,75 bloco na horizontal, a célula da altura dos pés à da cabeça, ou embaixo dela)? */
-	private boolean perto(BlockPos cel) {
-		double dx = this.c.getX() - (cel.getX() + 0.5);
-		double dz = this.c.getZ() - (cel.getZ() + 0.5);
+	/**
+	 * Ela está ao lado da célula? Pela caixa do corpo (a largura do genoma vai de 0,63 a 1,26): a folga entre a caixa dela e a da célula até
+	 * 0,9 bloco em cada eixo da horizontal, e a célula da altura dos pés (ou logo embaixo deles) até um bloco acima da cabeça.
+	 */
+	boolean perto(BlockPos cel) {
+		AABB corpo = this.c.getBoundingBox();
+		double fx = Math.max(0.0, Math.max(cel.getX() - corpo.maxX, corpo.minX - (cel.getX() + 1.0)));
+		double fz = Math.max(0.0, Math.max(cel.getZ() - corpo.maxZ, corpo.minZ - (cel.getZ() + 1.0)));
 		double dy = cel.getY() - this.c.getY();
-		return dx * dx + dz * dz <= 1.75 * 1.75 && dy >= -1.5 && dy <= 2.5;
+		return fx <= 0.9 && fz <= 0.9 && dy >= -1.5 && dy <= this.c.getBbHeight() + 1.0;
 	}
 
 	private void andarAte(BlockPos onde) {

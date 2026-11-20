@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:conteiner",
+    "devilsden_ruinas:caixa_militar",
+    "devilsden_ruinas:equipamento_de_soldado",
+    "devilsden_ruinas:gavetas_do_cofre",
+    "devilsden_ruinas:porta_objetos",
+    "devilsden_ruinas:lixeira_suspensa",
+    "devilsden_ruinas:lixeira_de_grade",
+    "devilsden_ruinas:lixeira_com_tampa",
+    "devilsden_ruinas:cacamba_de_lixo",
+    "devilsden_ruinas:cacamba_de_entulho",
+    "devilsden_ruinas:banca_de_jornal",
+    "devilsden_ruinas:banca_da_feira",
+    "devilsden_ruinas:guiche"
+  ]
+}

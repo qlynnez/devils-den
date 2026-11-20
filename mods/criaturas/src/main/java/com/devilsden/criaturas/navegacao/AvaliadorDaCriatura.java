@@ -177,16 +177,20 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		node.costMalus = Math.max(node.costMalus, base + extra);
 	}
 
-	/** O tempo de abrir as células da coluna do corpo dela neste nó, em custo. */
+	/** O tempo de abrir as células do corpo dela neste nó (a largura × a altura × a profundidade, como o jogo), em custo. */
 	private float custoDaColuna(Node node) {
 		float segundos = 0.0F;
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-		for (int dy = 0; dy < this.entityHeight; dy++) {
-			p.set(node.x, node.y + dy, node.z);
-			BlockState estado = this.servidor.getBlockState(p);
-			float s = this.abertura == null ? -1.0F : this.abertura.segundos(this.servidor, p, estado);
-			if (s > 0.0F) {
-				segundos += s;
+		for (int dx = 0; dx < this.entityWidth; dx++) {
+			for (int dz = 0; dz < this.entityDepth; dz++) {
+				for (int dy = 0; dy < this.entityHeight; dy++) {
+					p.set(node.x + dx, node.y + dy, node.z + dz);
+					BlockState estado = this.servidor.getBlockState(p);
+					float s = this.abertura == null ? -1.0F : this.abertura.segundos(this.servidor, p, estado);
+					if (s > 0.0F) {
+						segundos += s;
+					}
+				}
 			}
 		}
 		return CustosDoCaminho.custoDaBrecha(segundos);

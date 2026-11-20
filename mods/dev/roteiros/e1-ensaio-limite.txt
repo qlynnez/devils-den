@@ -1,0 +1,6 @@
+# A E1 da Alpha, pacote 1 (19/11/2026): a prova do passo "limite". O roteiro pede 2 min e espera 3: o executor tem de parar com
+# "TEMPO ESGOTADO (o limite de 2 min)" a ~2 min do começo do roteiro, e não nos 20 min de sempre.
+limite 2
+mundo teste_alpha_e1 20261003
+esperar 3600
+sair

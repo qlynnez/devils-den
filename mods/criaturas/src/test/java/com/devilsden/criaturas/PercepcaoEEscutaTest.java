@@ -100,6 +100,9 @@ class PercepcaoEEscutaTest {
 	void osEventosNovosNaoColidem() {
 		assertEquals(104, EventosDaCriatura.RECUO);
 		assertEquals(105, EventosDaCriatura.SEM_EFEITO);
+		assertEquals(106, EventosDaCriatura.ROER, "reservado para o abrigo");
+		assertEquals(107, EventosDaCriatura.BATER, "reservado para o abrigo");
+		assertTrue(EventosDaCriatura.nosso(EventosDaCriatura.ROER) && EventosDaCriatura.nosso(EventosDaCriatura.BATER));
 		assertTrue(EventosDaCriatura.nosso(EventosDaCriatura.RECUO) && EventosDaCriatura.nosso(EventosDaCriatura.SEM_EFEITO));
 	}
 }

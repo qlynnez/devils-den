@@ -57,10 +57,13 @@ public final class MetasDoAbrigo {
 		return criatura.getAttachedOrCreate(EstadoDoAbrigo.TIPO, EstadoDoAbrigo::new);
 	}
 
-	/** Ela está caçando ou procurando (o abrigo só age na caçada)? */
+	/**
+	 * Ela está caçando ou procurando (o abrigo só age na caçada), e livre (o diretor não a está encenando: o vulto e a revelação param as metas
+	 * da caça e as do abrigo, {@code Caca.livre()})?
+	 */
 	static boolean cacando(CriaturaDoVirus c) {
 		Fase f = c.fase();
-		return f == Fase.CACA || f == Fase.PROCURA;
+		return (f == Fase.CACA || f == Fase.PROCURA) && c.caca().livre();
 	}
 
 	/**

@@ -1,5 +1,6 @@
 package com.devilsden.ruinas.client;
 
+import com.devilsden.nucleo.client.Desenho;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.Cancela;
 import com.devilsden.ruinas.bloco.CancelaBlockEntity;
@@ -140,8 +141,9 @@ public class CancelaRenderer implements BlockEntityRenderer<CancelaBlockEntity> 
 		return true;
 	}
 
+	/** Os 96 blocos de sempre vezes o fator da CANCELA no Desenho do núcleo (a R-A2 da Alpha, 19/11/2026; a G3 escreve; hoje 1,0). */
 	@Override
 	public int getViewDistance() {
-		return 96;
+		return Desenho.distancia(Desenho.Tipo.CANCELA, 96);
 	}
 }
