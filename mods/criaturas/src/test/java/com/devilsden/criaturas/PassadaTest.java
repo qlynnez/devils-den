@@ -170,6 +170,8 @@ class PassadaTest {
 				double[] a = new double[4];
 				Map<String, Boolean> pisa = new java.util.HashMap<>();
 				Map<String, double[]> lados = new java.util.HashMap<>();
+				Map<String, double[]> alvos = new java.util.HashMap<>();
+				Map<String, double[]> alvosAntes = new java.util.HashMap<>();
 				for (int q = 0; q <= quadros; q++) {
 					double u = vPx * (q / 60.0) / dVolta;
 					ep.reiniciar();
@@ -213,6 +215,10 @@ class PassadaTest {
 						double[] polo = Esqueleto.aplicar(rr, Passada.polo(apo.encaixe(), casa));
 						double longe = Esqueleto.dist(alvo, ep.esq.pivo(cad[0]));
 						double[] l12 = partes(ep.esq, cad, punho);
+						if (alvos.containsKey(apo.encaixe())) {
+							alvosAntes.put(apo.encaixe(), alvos.get(apo.encaixe()));
+						}
+						alvos.put(apo.encaixe(), alvo);
 						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(apo.encaixe(), k -> new double[3]));
 						// alcançável: nem longe demais (a cadeia esticada) nem perto demais (a parte maior dobrada sobre a menor)
 						if (longe <= 0.97 * comp && longe >= Math.abs(l12[0] - l12[1]) + 0.05 * Math.min(l12[0], l12[1]) + 0.05) {
@@ -224,9 +230,13 @@ class PassadaTest {
 						}
 					}
 					for (String enc : esc.apoios()) {
+						if (!alvos.containsKey(enc)) {
+							continue;
+						}
 						int[] cad = ep.cadeia(enc);
 						int punho = ep.punho(enc);
-						double[][] n = ep.esq.normais(cad, punho);
+						// a cadeia do IK do jogo: a dobra do cotovelo (as juntas de dentro de cada parte são rígidas)
+						double[][] n = {ep.esq.normalDoCotovelo(cad, punho)};
 						double[][] pts = new double[cad.length + 1][];
 						for (int k = 0; k < cad.length; k++) {
 							pts[k] = ep.esq.pivo(cad[k]).clone();
@@ -248,8 +258,13 @@ class PassadaTest {
 								double passo = Esqueleto.dist(pts[k], pa[k]);
 								if (passo > maior) {
 									maior = passo;
-									ondeMaior = String.format(Locale.ROOT, "%c/%d/%s/ponto%d@%d (u %.3f, %d apoios, a cadeia de %d)", forma, s, enc, k, q, u,
-											esc.apoios().size(), cad.length);
+									double[] l12 = partes(ep.esq, cad, punho);
+									ondeMaior = String.format(Locale.ROOT, "%c/%d/%s/ponto%d@%d (u %.3f, %d apoios, a cadeia de %d; o punho de (%.1f, %.1f, %.1f) a "
+											+ "(%.1f, %.1f, %.1f); o alvo (%.1f, %.1f, %.1f), antes (%.1f, %.1f, %.1f); L1 %.1f, L2 %.1f; o ombro a %.1f do alvo)", forma, s,
+											enc, k, q, u, esc.apoios().size(), cad.length, pa[cad.length][0], pa[cad.length][1], pa[cad.length][2], pts[cad.length][0],
+											pts[cad.length][1], pts[cad.length][2], alvos.get(enc)[0], alvos.get(enc)[1], alvos.get(enc)[2],
+											alvosAntes.getOrDefault(enc, new double[3])[0], alvosAntes.getOrDefault(enc, new double[3])[1],
+											alvosAntes.getOrDefault(enc, new double[3])[2], l12[0], l12[1], Esqueleto.dist(pts[0], alvos.get(enc)));
 								}
 							}
 						}

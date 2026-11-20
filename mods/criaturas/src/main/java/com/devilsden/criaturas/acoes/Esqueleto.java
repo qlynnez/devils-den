@@ -324,6 +324,22 @@ public final class Esqueleto {
 		return s;
 	}
 
+	/**
+	 * A normal do plano de dobra do COTOVELO do IK (o ombro, o pivô da parte de baixo e o punho): o que o {@link #ik} controla. As juntas de
+	 * dentro de cada parte são rígidas no IK; a que passa pelo reto no braço esticado gira o zigue-zague sem salto. Dobrado menos de 20°: 0.
+	 */
+	public double[] normalDoCotovelo(int[] segmentos, int punho) {
+		if (segmentos.length < 2) {
+			return new double[3];
+		}
+		int m = (segmentos.length + 1) / 2;
+		double[] a = menos(this.piv[segmentos[m]], this.piv[segmentos[0]]);
+		double[] b = menos(this.piv[punho], this.piv[segmentos[m]]);
+		double[] c = cruz(a, b);
+		double l = norma(c);
+		return l > DOBRA_MINIMA * norma(a) * norma(b) && l > 1e-9 ? new double[] {c[0] / l, c[1] / l, c[2] / l} : new double[3];
+	}
+
 	// ---------------------------------------------------------------- a conta das matrizes (3×3 por linhas)
 
 	/** Rz(z)·Ry(y)·Rx(x) (o {@code Quaternionf.rotationZYX(z, y, x)} do {@code ModelPart}). */

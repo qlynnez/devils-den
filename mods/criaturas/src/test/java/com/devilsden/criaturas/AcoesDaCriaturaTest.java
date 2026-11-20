@@ -188,7 +188,8 @@ class AcoesDaCriaturaTest {
 				if (cad == null || punho < 0) {
 					continue;
 				}
-				double[][] n = ep.esq.normais(cad, punho);
+				// a cadeia que o IK do jogo põe (a ação com os alvos): a dobra do cotovelo; a assada no Blender: cada junta
+				double[][] n = a.ikDosAlvos() && a.alvos().containsKey(enc) ? new double[][] {ep.esq.normalDoCotovelo(cad, punho)} : ep.esq.normais(cad, punho);
 				double[][] pts = new double[cad.length + 1][];
 				for (int k = 0; k < cad.length; k++) {
 					pts[k] = ep.esq.pivo(cad[k]).clone();
