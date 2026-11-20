@@ -33,7 +33,8 @@ import net.minecraft.world.phys.AABB;
  * <ul>
  * <li>{@code comodo NOITE [BLOCO]}: um cômodo POSTO em volta do jogador (o vão de 3 × 3 × 3, as paredes e o teto do bloco, pedregulho sem
  * dizer, todos com a marca do posto) e uma criatura a 8 blocos, caçando-o, com a noite N;</li>
- * <li>{@code postos}: as posições postas no chunk do jogador e nos 9 em volta (a marca que volta com o chunk);</li>
+ * <li>{@code postos [X Z]}: as posições postas no chunk do jogador e nos 9 em volta (a marca que volta com o chunk); com X Z, o chunk de lá,
+ * se está carregado (longe dele, a prova de que saiu da memória);</li>
  * <li>{@code fogueira SEGUNDOS}: a lenha das fogueiras a ≤ 8 blocos;</li>
  * <li>{@code noite N [PESADA]}: a noite das criaturas a ≤ 64 blocos (a ponte provisória; no merge, o {@code setNoite} da entidade);</li>
  * <li>{@code estado}: as contas do abrigo da criatura mais perto.</li>
@@ -50,7 +51,9 @@ final class ComandosDoAbrigo {
 								.executes(ctx -> comodo(ctx, Blocks.COBBLESTONE.defaultBlockState()))
 								.then(Commands.argument("bloco", BlockStateArgument.block(contexto))
 										.executes(ctx -> comodo(ctx, BlockStateArgument.getBlock(ctx, "bloco").getState())))))
-						.then(Commands.literal("postos").executes(ComandosDoAbrigo::postos))
+						.then(Commands.literal("postos").executes(ComandosDoAbrigo::postos)
+								.then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
+										.executes(ComandosDoAbrigo::postosEm))))
 						.then(Commands.literal("fogueira").then(Commands.argument("segundos", IntegerArgumentType.integer(0, 3600))
 								.executes(ComandosDoAbrigo::fogueira)))
 						.then(Commands.literal("noite").then(Commands.argument("n", IntegerArgumentType.integer(1, 999))
@@ -118,6 +121,21 @@ final class ComandosDoAbrigo {
 		dizer(ctx, String.format(Locale.ROOT, "[dd] abrigo: postos no chunk %d %d: %d; nos 9 chunks em volta: %d", aqui.getX() >> 4, aqui.getZ() >> 4,
 				noChunk, nove));
 		return nove;
+	}
+
+	/** As posições postas no chunk de (x, z), se ele está carregado (a prova de que o chunk saiu da memória, longe dele). */
+	private static int postosEm(CommandContext<CommandSourceStack> ctx) {
+		ServerLevel level = ctx.getSource().getLevel();
+		int x = IntegerArgumentType.getInteger(ctx, "x");
+		int z = IntegerArgumentType.getInteger(ctx, "z");
+		LevelChunk ch = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+		if (ch == null) {
+			dizer(ctx, String.format(Locale.ROOT, "[dd] abrigo: o chunk %d %d não está carregado", x >> 4, z >> 4));
+			return -1;
+		}
+		int n = MarcaDoPosto.quantos(ch);
+		dizer(ctx, String.format(Locale.ROOT, "[dd] abrigo: o chunk %d %d está carregado, com %d postos", x >> 4, z >> 4, n));
+		return n;
 	}
 
 	private static int fogueira(CommandContext<CommandSourceStack> ctx) {
