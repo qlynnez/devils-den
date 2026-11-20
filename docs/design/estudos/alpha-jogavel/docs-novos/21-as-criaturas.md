@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo da V1: a biblioteca de peças, a árvore por indivíduo, a pele e o desenho)
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho — e a variedade da V2)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e, da V1, pacote 2 (20/11/2026), o CORPO NO JOGO (a biblioteca lida no recarregar dos recursos, a receita e a montagem da árvore por indivíduo com a forma assada, as árvores guardadas por semente e volta, a ordem do quadro e a API da V2 e da V3, a pele de 4 bases e 4 camadas úmidas em cinza com a tinta por passada, o nível de detalhe pelo tipo, as faces de dentro, a escala e a sombra, a medida do custo, a vitrine e o medido); as outras frentes (da V2 à V6) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e, da V1, pacote 2 (20/11/2026), o CORPO NO JOGO (a biblioteca lida no recarregar dos recursos, a receita e a montagem da árvore por indivíduo com a forma assada e o rascunho editável para o fenótipo da V2 (a escala dos cubos, os braços além dos 6 do trailer, as partes por criatura), as árvores guardadas por semente e volta, a ordem do quadro e a API da V2 e da V3, a pele de 4 bases e 4 camadas úmidas em cinza com a tinta por passada, o nível de detalhe pelo tipo, as faces de dentro, a escala e a sombra, a medida do custo, a vitrine e o medido); as outras frentes (o pacote 2 da V2; da V3 à V6) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -13,8 +13,9 @@ O mod `devilsden_criaturas` (a pasta `mods/criaturas`) traz os inimigos da noite
 vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura duas vezes. O plano é o
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
-> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1: o pacote 1, o lab, 19/11/2026, de 2.1 a 2.5; o pacote 2,
-> o Java, 20/11/2026, de 2.6 a 2.12). A V2 a V6 escrevem as seções delas.
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1: o pacote 1, o lab, 19/11/2026, de 2.1 a 2.5; o
+> pacote 2, o Java, 20/11/2026, de 2.6 a 2.12) e a seção 3 (a V2, o pacote 1, 20/11/2026). O pacote 2 da V2 completa a seção 3; a V3
+> a V6 escrevem as seções delas.
 
 ## 1. O tronco (a V0)
 
@@ -444,3 +445,191 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
 ### 2.12 O que ainda não está aqui
 
 ⟨NAOFEITO⟩
+
+## 3. A variedade (a V2)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V2.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v2.md` (cada eixo com a
+faixa, os pesos, o mínimo e o teto da frequência). O dono: "o jogador nunca vai conseguir ver a mesma criatura duas vezes, e se ver vai ser
+um evento extremamente raro" (`docs/design/03-alpha-jogavel.md:52-55`). Tudo além das palavras do dono é PROPOSTA (os eixos, os pesos, os
+números). Esta é a seção do pacote 1 (a conta pura, no lado comum, 20/11/2026); o pacote 2 (as famílias de partes no lab, o
+`AplicaFenotipo` e as pranchas) acrescenta a dele.
+
+### 3.1 Onde mora cada peça
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/com/devilsden/criaturas/genoma/`) |
+|---|---|
+| o genoma (os 27 eixos da Alpha) e a caixa | `Genoma` (o `record`, com os tipos de cada eixo) |
+| o sorteio pela semente, as faixas e as respostas do dono (Q14 a Q31) | `Genomas` |
+| a assinatura grossa, a distância, a memória do jogador, a escolha da semente, o peso da noite e os filtros | `Assinaturas` |
+| os 5 temperamentos e a regra da noite | `Temperamentos` |
+| os bits e a volta mudada (o formato 2, as regras do atordoar e do levantar) | `Marcas` |
+| o fenótipo (o genoma e a volta → os ossos, os braços e as partes) | `Fenotipo` |
+| os testes (o medidor e as provas) | `src/test/.../VariedadeDaCriaturaTest`, `MarcasDaVoltaTest`, `FenotipoTest`, `GenomasTest` |
+
+Os sais: a faixa da V2, de `0xA1FA_0200L` a `0xA1FA_0239L` (o `SaisTest`); de `0xA1FA_0280L` a `02FF` fica para o pacote 2.
+
+### 3.2 O genoma da Alpha
+
+`Genomas.sortear(long semente)` dá o genoma, conta pura, a mesma em qualquer máquina. **Cada grupo de genes tem o seu sal e o seu fluxo**
+(um SplitMix64): um gene novo, depois, não muda os outros; cada braço sai do fluxo do encaixe dele. **A idade puxa o resto** (a jovem
+pequena, de poucos braços e rápida; a velha grande, de muitos braços e lenta). **A noite não entra no sorteio:** o cliente só recebe a
+semente e refaz o genoma igual; o crescer pelas noites mora na escolha da semente (3.4). Os eixos, em uma linha cada (os pesos e as faixas
+na lista):
+
+- **o plano** (o trailer 62%, a aranha de braços 21%, a arrastada sem pernas 17%), **a idade** (jovem, adulta, velha) e **o tamanho** (0,70 a
+  1,40: a pequena, a média-pequena, a média, a grande e a gigante, rara);
+- **os braços:** de 2 a 9, cada um num dos **12 encaixes** (os 6 do trailer, `a_e`, `a_d`, `b_e`, `b_d`, `c_d`, `c_e`, e 6 novos: `d_e`,
+  `d_d` as costas altas, `e_e`, `e_d` o quadril, `f` a nuca, `g` o peito), pelos pesos do plano, × 1,5 do lado do gene `lado`; cada braço com
+  as juntas (2 a 6 segmentos), o comprimento (0,60 a 1,60 × o do encaixe), a grossura, a abertura, os dedos (2 a 8) e se é apoio do passo
+  (a aranha tem 6 a 8 apoios, a arrastada 2 a 4);
+- **a quebra do tronco** (nenhuma 8%, a cintura, o peito, as duas em "Z"; 20 a 110°; para a frente, o lado ou trás; a torção até 60°);
+- **a cabeça** (em cima, no peito, nas costas, pendurada; duas e nenhuma raras, 3% cada; o giro de 60 a 180°; o pescoço de 0 a 5
+  segmentos, até 12 px) e **a boca** (pendurada, partida em duas, vertical no peito, nenhuma; sem cabeça, a do peito);
+- **a massa** (magra a inchada) e **os tumores** (0 a 12, num osso, do lado do gene em 70%); **o lado** (a esquerda, a direita, os dois,
+  nenhum); **a forma** dos caroços da V1 sai do lado (a B tem a massa à esquerda, a C à direita, a A nenhuma);
+- **o ritmo do passo** (a ordem dos apoios, o tempo no chão, o passo de 3 a 12 px, a altura, a cadência; manca em 15%); **as mãos**;
+  **a espinha** (as vértebras saltadas, os espinhos, as costelas); **os brotos** (0 a 3, nos encaixes sem braço);
+- **a pele** (sempre preta: o preto, a umidade, as manchas, a textura) e **a voz** (a faixa: os estalos, a respiração, o gemido, a áspera;
+  o tom de 0,75 a 1,25 pela idade; o ritmo; o som do passo; **o timbre de alarme da família em 70%**, as outras com o alarme só delas);
+- **o temperamento** (a que espreita 25%, a corredora 24%, a paciente 22%, a barulhenta 21%, a silenciosa 8%), **a que escala** (36%) e **a
+  que cava** (40%);
+- **o vestígio do hospedeiro** (a bota, o capacete, a alça de mochila; preto; 4% ao todo: Q31).
+
+**A caixa não segue o desenho:** a largura é 0,9 × a escala com o teto 0,99 (passa na porta de 1 bloco em qualquer escala); a altura
+rastejando vai de 0,875 a 1,75 (`Genoma.ALTURA_MAXIMA_RASTEJANDO`). **A pegada** (`Genoma.pegada()`, a largura do corpo rastejando em
+blocos) e **o alcance** do desenho (`Genoma.alcance()`) são estimativas da conta; o pacote 2 as mede no desenho.
+
+### 3.3 A assinatura grossa, a memória e a escolha
+
+- **A assinatura** (`Assinaturas.de(genoma)`, e o `Genomas.assinatura(semente)` do contrato da V0): os 9 eixos que se distinguem de longe
+  e no escuro, 6 bits cada num `long` (a versão 2 no byte de cima): o plano (3), a faixa de braços (2-3, 4-5, 6-7, 8-9), a de tamanho (5), a
+  cabeça (a forma e o giro: 21), o lado (4), a quebra (onde, quanto e para onde: 28), o andar (4), o temperamento (5) e a faixa da voz (4).
+  **O produto: 11.289.600 classes.** A distância (`Assinaturas.distancia`) é quantos eixos diferem.
+- **A memória** (`Assinaturas.Memoria`): as assinaturas que o jogador viu, na ordem, sem repetir; 8 bytes cada (o `paraLongs()` e o
+  `deLongs()` para o `putLongArray` do `EstadoDaNoite`); as últimas 24 contam na distância.
+- **A escolha** (`Assinaturas.escolher(base, noite, memoria, contexto)`): as candidatas saem da `base` (a semente da noite), uma a uma;
+  fica a 1ª que passa em tudo: (1) a silenciosa nunca nas noites 1 e 2; (2) nunca o temperamento da última vista; (3) nunca uma assinatura
+  já vista; (4) o peso da noite (3.4); (5) o contexto da V5; (6) ≥ 3 eixos de diferença de cada uma das últimas 24. As 3 primeiras nunca
+  relaxam; se nenhuma das 2.048 candidatas passa em tudo, fica a melhor com a folga dita (`Escolha.folga()`: a distância, a noite ou o
+  contexto). **Os filtros do contexto:** `Assinaturas.ESCALA` (a que escala), `CAVA` (a que cava), `SEM_GIGANTES` e `pegadaAte(blocos)`.
+- **A conta do aniversário** (a chance de o jogador ver alguma repetida entre K criaturas, sem a memória: 1 − e^(−K(K−1)/2N), com o N
+  efetivo medido em 3.9: ~2 milhões; 22% entre 1.000 vistas). **Com a memória, 0** até o espaço acabar (medido: 0 em 100.000 nascimentos).
+
+### 3.4 O crescer pelas noites (Q14)
+
+As noites tardias trazem as maiores e mais complexas ("crescer e se expandir", `:50-51`). **A complexidade** de um genoma (de 0 a 1) é a
+média do tamanho, da massa (a grossura e os tumores), do número de braços e da idade. **O peso da noite** (`Assinaturas.pesoDaNoite`) é a
+chance de a candidata ser aceita: e^(β·c) com β < 0 (a noite 1: β = −4) e e^(β·(c − 1)) com β > 0 (da noite 30 em diante: β = +4),
+passando pelo neutro na ~15 (a amostragem por rejeição). Nunca 0: nenhum traço some, nenhum fica em 100% (o medido em 3.9).
+
+### 3.5 A volta mudada (as marcas, o formato 2)
+
+O dono: "ela volta a te perseguir" (`:41`) e "nunca [...] a mesma criatura duas vezes" (`:53-55`): ela volta a MESMA na mesma noite, mas
+mudada. O `COMPOUND_TAG` sincronizado (`CriaturaDoVirus.volta()`):
+
+| a chave | o que é |
+|---|---|
+| `formato` | 2 (o 1 da V0 só tinha as voltas e se lê igual: o que falta é zero) |
+| `voltas` | os atordoamentos que acabaram |
+| `membros` | 12 bytes, um por encaixe (a ordem do `Genoma.ENCAIXES`): 0 como o genoma, 1 toco, 2 broto, 3 toco novo |
+| `cresce` | 12 bytes, de 0 a 100: o quanto o broto do encaixe cresceu |
+| `crosta` | de 0 a 100, o quanto do corpo virou crosta seca |
+| `queimas`, `grandes` | quantas vezes o fogo e o dano grande a atordoaram |
+
+**As regras** (a V4 aplica): `Marcas.aoAtordoar(volta, genoma, causa)` no começo do atordoado: o FOGO seca a crosta (+20 a 40, o teto
+100); o dano GRANDE tira um braço inteiro (vira toco novo; nunca o último inteiro); o ACUMULADO e o SOL não marcam. `Marcas.aoLevantar(volta,
+genoma)` no LEVANTOU (no lugar do `maisUmaVolta` da V0): +1 volta, o toco novo vira toco, e UM crescimento, na ordem: o toco de antes vira
+broto (15 a 30%); senão um broto que volta cresce +20 a 40 (no 100, o braço voltou inteiro); senão um broto do genoma cresce; senão nasce um
+broto num encaixe livre. **Cada escolha sai da semente e das contagens** (nada do `RandomSource`): o cliente e o `EstadoDaNoite` têm a mesma
+volta; toda mudança devolve uma cópia nova. Nenhum bit novo nas `Marcas` (o `1 << 6` segue livre).
+
+### 3.6 O fenótipo (o contrato com o pacote 2)
+
+`Fenotipo.de(genoma, volta)` é DADO (conta pura); quem desenha é o `AplicaFenotipo` do pacote 2. **As convenções** (as do `ModelPart`,
+conferidas no código do 1.20.1): x para a esquerda da criatura, y para BAIXO, z para trás, em px do modelo; os graus somam ao `xRot`, `yRot`
+e `zRot`; com o osso em pé, o `xRot` positivo leva os filhos para a frente e o `zRot` positivo para a esquerda; com o braço pendurado, o
+`xRot` positivo o leva para trás e o `zRot` positivo para a direita. **⚑ A escala de um osso passa aos filhos** (o
+`ModelPart.translateAndRotate` escala o PoseStack antes de desenhar os filhos, `ModelPart.java:150-159`): por isso o fenótipo NUNCA pede a
+escala do osso; a grossura e o comprimento vêm como a escala dos CUBOS do osso (em volta do pivô, na montagem da árvore do indivíduo) e
+como px. O lugar de uma parte: `aoLongo` de 0 (o pivô) a 1 (a ponta) e `emVolta` de 0 a 1 (0 a frente, 0,25 a esquerda, 0,5 trás, 0,75
+a direita).
+
+- **`ossos()`** (o nome → `Ajuste`: o visível, o "sem cubos" do `skipDraw`, os graus, a escala dos cubos, os px no pivô): o tronco (a massa
+  nos cubos; a quebra e a torção), as pernas (escondidas na aranha e na arrastada), o pescoço (o lugar da cabeça pelo giro do pescoço; o
+  comprimento pelos cubos e pelos pivôs dos filhos; o de 0 segmentos sem cubos), a cabeça (o giro no `zRot`), a mandíbula (o ângulo da
+  pendurada; escondida nas outras bocas) e o `broto_1` do trailer (escondido: os brotos são do genoma).
+- **`bracos()`**, TODOS: o encaixe, a âncora, o apoio, o estado da volta (inteiro, toco, broto), os segmentos (`braco_<encaixe>_<n>`, o
+  comprimento e a grossura em px, os graus de base: o 1º com a direção do encaixe e a abertura, os outros o zigue-zague das juntas) e a mão
+  (`mao_<encaixe>`, os dedos, o comprimento dos dedos, o leque, a unha). `doTrailer` verdadeiro: a cadeia do trailer serve (o encaixe é do
+  trailer, os segmentos são os dele, o braço está inteiro); falso: a cadeia do trailer SAI da árvore do indivíduo e a família `bracos` monta
+  outra com os MESMOS nomes (a V3 acha os ossos pelo nome). `semBraco()`: os encaixes do trailer sem braço (o `braco_<encaixe>_1` escondido).
+- **`partes()`** (o nome único, a família, a peça, a âncora, o lugar, o tamanho em px, o giro): os `tumor_<n>`, as `vertebra_<n>`, os
+  `espinho_<n>` e as `costela_<n>_e/_d` (a espinha), a `cabeca_2` (a atrofiada), a `mandibula_partida_e/_d` e a `boca_vertical`, os
+  `broto_<encaixe>` (o do genoma, o que nasceu na volta e o do braço que volta), os `toco_<encaixe>`, as `crosta_<k>` (a placa k sempre no
+  mesmo lugar: a crosta de 100 dá 10), o `vestigio` e a `massa_arrastada`. As famílias: `Fenotipo.FAMILIAS` (os arquivos
+  `lab/criaturas/partes_<família>.py` do pacote 2).
+- **A pele:** a textura, o preto e a umidade (já com a crosta: a crosta seca).
+
+**A forma dá só os caroços:** a `forma_a` esconde o `braco_c_e_1`; o fenótipo manda nele (visível ou não depois da forma).
+
+### 3.7 Os contratos com as outras frentes
+
+| a frente | o que a V2 deixa | os nomes |
+|---|---|---|
+| o pacote 2 da V2 (as partes, o `AplicaFenotipo`, as pranchas) | o fenótipo (3.6); as famílias e os nomes das peças | `Fenotipo.de(genoma, volta)`; `Fenotipo.FAMILIAS`; `semBraco()`; a ordem por quadro da V1 (o resetPose, a forma, a pose da V3, o fenótipo) é a proposta: os ângulos de base podem ir no PartPose da árvore do indivíduo (o cache por semente e volta) |
+| a V1 (o modelo) | a forma e a escala, como antes | `letraDaForma()`, `escala()` (de 0,70 a 1,40 agora) |
+| a V3 (as ações) | os apoios e o ritmo; o giro e a quebra | `Genoma.passo()` (a ordem dos apoios: as pernas primeiro e depois os braços de apoio, na ordem dos encaixes; o `manco`), `Fenotipo.Braco.apoio()`; o giro da cabeça e a quebra do tronco são do genoma: as poses da V3 não trazem o giro fixo do trailer (100, 125, 150, 160) nem a quebra (o `tronco_b` 38, 28, 24), ou o descontam |
+| a V4 (a caça e o abrigo) | as marcas da volta; os temperamentos; o "escala" | `Marcas.aoAtordoar(volta, genoma, Marcas.Causa)` no pedir do atordoado (o ACUMULADO, o GRANDE, o FOGO, o SOL); `Marcas.aoLevantar(volta, genoma)` no LEVANTOU, no lugar do `maisUmaVolta`; `genoma().temperamento()`; `escalador()`, `cavadora()`; `Genomas.Q26_TEMPERAMENTOS` |
+| a V5 (o diretor) | a escolha da semente com a memória, a noite e o contexto | `Assinaturas.escolher(base, noite, memoria, contexto)` ANTES do `addFreshEntity`; `memoria.viu(assinatura)` quando o jogador a vê; `Memoria.paraLongs()`/`deLongs()` no `EstadoDaNoite`; os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES`, `pegadaAte(x)`; ⚑ a caixa maior passa a 0,99 × 1,75 rastejando (o `CAIXA_MAIOR` do diretor era 0,99 × 1,375): o lugar de nascer se confere pela caixa do genoma escolhido (`largura()`, `altura(false)`) |
+| a V6 (o som) | a voz | `genoma().voz()`: a `faixa` (os estalos, a respiração, o gemido, a áspera), o `tom` (0,75 a 1,25), o `ritmo`, o `passo` (molhado, seco, estalado), o `timbreDaFamilia` (70%) e o `alarme` (0 a 15, o só dela); a silenciosa é o `temperamento` |
+| o `/dd criatura` (a V0, o dev) | a assinatura em palavras | `Assinaturas.texto(assinatura)` |
+
+### 3.8 As perguntas ao dono (o padrão do plano, trocável numa linha)
+
+As constantes do `Genomas`: `Q14_VOLTA_MUDADA` e `Q14_CRESCER_PELAS_NOITES` (sim); `Q26_TEMPERAMENTOS` (sim; desligado, o sorteio fica e a
+V4 e a V6 os ignoram); `Q27_TIMBRE_COMO_CHANCE` (sim; desligado, todas têm o timbre da família); `Q30_PLANOS` e `Q30_CABECAS_RARAS` (sim;
+desligados, só o plano do trailer e sempre uma cabeça); `Q31_VESTIGIO` (sim, raro). A resposta "não" muda o medidor: as faixas da lista
+dessas linhas.
+
+### 3.9 O que o medido mostrou (20/11/2026, o `:criaturas:test` na vaga leve: 47 testes verdes, 8 classes)
+
+| a prova | o medido |
+|---|---|
+| os traços em 10.000 genomas (cada um contra o mínimo e o teto da lista) | **todos dentro**; o maior traço comum, o braço no ombro (`a_e`, `a_d`), em 70,0%; nenhum em 0% nem em 100% (a tabela inteira na lista, a coluna "o medido") |
+| o timbre da família | **70,2%** (o pedido: 60 a 80) |
+| os temperamentos | a que espreita 23,8%, a corredora 25,0%, a paciente 22,3%, a barulhenta 21,0%, **a silenciosa 7,9%** (o pedido: cada um de 5 a 35; a silenciosa de 5 a 10) |
+| os raros | a gigante 4,7%; duas cabeças 3,1%, nenhuma 2,8%; o vestígio 3,7% (a bota 1,4, o capacete 1,5, a alça 0,8) |
+| as classes grossas | o produto **11.289.600**; o efetivo pelos pesos (1/Σp², pela colisão de 2.000.000 genomas) **1.996.045**; 1.403.000 classes vistas nos 2 milhões; a mais comum 19 vezes (0,00095%) |
+| a conta do aniversário, sem a memória (a chance de ver alguma repetida entre K) | K = 30: 0,02%; K = 100: 0,25%; K = 300: 2,2%; K = 1.000: 22%; K = 3.000: 89% |
+| **a memória** (100.000 nascimentos de um jogador só, a noite subindo 1 a cada 10) | **0 assinaturas repetidas**; 0 temperamentos repetidos em seguida; 0 silenciosas nas noites 1 e 2; 0 abaixo de 3 eixos das últimas 24; nenhuma folga; 9,2 candidatas por nascimento em média, 117 no máximo |
+| a distância entre duas criaturas ao acaso | 3 eixos 0,3%; 4: 3,2%; 5: 9,3%; 6: 22,6%; 7: 31,6%; 8: 24,8%; 9: 8,4% |
+| os filtros do contexto (1.000 escolhas cada, a noite 10, com a memória) | a que escala, a que cava, sem as gigantes, a pegada até 1,5: 1.000 de 1.000 sem folga; o contexto impossível devolve a folga dita |
+| a pegada e o alcance | a pegada de 0,63 a 3,81 blocos (até 1,5: 8,5%); o alcance de 0,70 a 2,49 blocos |
+| a volta mudada (5.000 criaturas × 8 atordoamentos, as causas ao acaso) | **99,98% das voltas mudam o que se vê** (39.993 de 40.000); a mesma sequência dá a mesma volta; o toco vira broto na volta seguinte e o braço volta inteiro; o dano grande nunca tira o último braço inteiro; a crosta de 100 dá 10 placas, cada uma no mesmo lugar |
+| o fenótipo em 10.000 | os nomes únicos, os números finitos, a escala dos cubos > 0; as famílias: os tumores 85,2%, a espinha 84,7%, a 2ª cabeça 3,1%, as bocas 37,0%, os brotos 71,5%, o vestígio 3,8%, a massa da arrastada 16,1%; as pernas escondidas 37,5%; o pescoço escondido 2,9%; a mandíbula escondida 54,1%; o tronco reto 8,0%; **o braço que a família monta 99,4%** (a cadeia do trailer só serve quando o encaixe e as juntas são os dele) |
+
+**O crescer pelas noites** (20.000 escolhas por noite, a memória vazia; as faixas do tamanho, dos braços, da massa e dos tumores em %):
+
+| a noite | o tamanho | os braços | os tumores | as gigantes | o tamanho por faixa | os braços por faixa (2-3, 4-5, 6-7, 8-9) | a silenciosa | as candidatas |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,958 | 4,77 | 4,18 | 2,0% | 23,2 / 27,3 / 33,2 / 14,3 / 2,0 | 31,2 / 31,6 / 27,4 / 9,8 | 0% | 5,6 |
+| 2 | 0,962 | 4,79 | 4,22 | 2,0% | 22,1 / 27,4 / 33,4 / 15,1 / 2,0 | 31,5 / 30,7 / 27,6 / 10,2 | 0% | 5,0 |
+| 3 | 0,968 | 4,82 | 4,29 | 2,2% | 20,6 / 27,3 / 34,0 / 15,9 / 2,2 | 30,6 / 31,3 / 27,8 / 10,3 | 7,7% | 4,2 |
+| 5 | 0,974 | 4,93 | 4,33 | 2,4% | 19,8 / 25,9 / 35,2 / 16,6 / 2,4 | 29,0 / 30,7 / 28,8 / 11,5 | 8,0% | 3,4 |
+| 10 | 0,996 | 5,15 | 4,66 | 3,4% | 15,8 / 23,8 / 36,5 / 20,6 / 3,4 | 24,8 / 30,1 / 31,2 / 13,9 | 8,2% | 1,9 |
+| 15 | 1,016 | 5,37 | 4,95 | 4,4% | 12,8 / 21,8 / 36,7 / 24,3 / 4,4 | 21,4 / 29,1 / 33,1 / 16,5 | 8,1% | 1,1 |
+| 20 | 1,036 | 5,60 | 5,16 | 5,6% | 10,5 / 18,7 / 36,8 / 28,5 / 5,6 | 18,2 / 27,1 / 35,1 / 19,6 | 8,4% | 1,9 |
+| 30 | 1,075 | 6,03 | 5,76 | 8,8% | 6,3 / 13,7 / 35,2 / 36,1 / 8,8 | 12,5 / 24,3 / 36,6 / 26,6 | 8,3% | 6,9 |
+| 50 | 1,077 | 6,05 | 5,76 | 9,2% | 5,9 / 13,6 / 35,4 / 35,9 / 9,2 | 12,4 / 24,1 / 36,9 / 26,6 | 8,1% | 7,0 |
+
+Nenhuma faixa em 0% ou 100% em noite nenhuma; da noite 30 em diante, o mesmo peso (a N50 igual à N30, dentro do ruído).
+
+### 3.10 O que ainda não está aqui
+
+- **O pacote 2 da V2:** as famílias de partes no lab (`lab/criaturas/partes_*.py`, uma por família de `Fenotipo.FAMILIAS`, no formato 1 da
+  biblioteca), o `AplicaFenotipo` (no cliente), a medida da pegada e do alcance no desenho, as pranchas (a de silhuetas de 100 sementes; a das
+  condições reais, SEM a visão noturna, no brilho 0,5, que aprova a V2; a de 48 com a visão noturna só para a forma) e o FPS da vitrine.
+- **O uso pela V4 e pela V5** (as famílias delas): o `aoAtordoar`/`aoLevantar` no lugar do `maisUmaVolta`; o `escolher` com a memória no
+  `EstadoDaNoite`; a caixa maior do diretor.
+- **O `/dd criatura`** (o dev da V0) mostra a assinatura como número; o `Assinaturas.texto` a dá em palavras (a troca é uma linha da família
+  dev-v0).

@@ -18,3 +18,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   criatura) e quais são os contratos e os encaixes que a V1 a V6 completam?" → [[21-as-criaturas]] (a seção 1).
 | [[21-as-criaturas]] | (a mesma linha da V1, com o tronco) as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): o tronco da V0 (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre", o desenho a 96 blocos, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, os contratos e os encaixes da V1 à V6, o GameTest) e o corpo do Trailer 3 e o formato 1 da biblioteca de peças da V1 |
 ```
+
+## A V2, o pacote 1 (20/11/2026)
+
+```
+- "como a criatura da noite nunca é a mesma duas vezes (o genoma, a assinatura grossa, a memória do jogador, os temperamentos, o crescer
+  pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
+| [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
+```
