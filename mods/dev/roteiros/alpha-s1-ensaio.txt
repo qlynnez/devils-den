@@ -1,0 +1,92 @@
+# A S1 da Alpha (o eco, 20/11/2026): o ENSAIO, com o Sound Physics Remastered (-Pdevilsden.som) e o WAV do jogo (o som_wav.sh), dentro do
+# maquina_sozinha.sh. O que prova: (1) o mod carrega no dev e o EFX abre no escritor "wave" (o log); (2) a avenida do FPS de base vista de
+# cima (a grade das ruas) e o jogador andando nos 4 lados (o log diz quantos blocos: a rota da medida sai daqui); (3) o quarto, a igreja e o
+# túnel do metrô que o jogo acha perto da avenida (as fotos e o log: as posições) e um par de estalos em cada (o RT60 do analisa_som.py); (4)
+# a criatura com NoAI a 5 blocos, no túnel. O vento e o clima desligados antes dos estalos (o vento cobre a cauda: o ensaio da E1).
+limite 30
+volume musica 0
+mundo teste_alpha_s1_ensaio 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd criatura desligar
+distancia 12
+# 1. a avenida do FPS de base: de cima, e o jogador andando 10 s para cada lado (o log: "andar ... chegou" ou "parou a D blocos")
+comando dd ir -2716 -4624 45 0 90
+sincronizar 6000
+esperar 600
+foto s1e_avenida_de_cima
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 200
+sobrevivencia
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+esperar 60
+andar 10 ~30 ~0
+andar 10 ~-30 ~0
+andar 10 ~-30 ~0
+andar 10 ~30 ~0
+andar 10 ~0 ~30
+andar 10 ~0 ~-30
+andar 10 ~0 ~-30
+andar 10 ~0 ~30
+comando gamemode creative
+# 2. os estalos: o vento e o clima desligados (o volume 0 PARA o laço: só se liga de novo noutra abertura)
+volume ambiente 0
+volume clima 0
+comando dd decoracao ir quarto 0
+sincronizar 6000
+esperar 300
+foto s1e_quarto
+gravar_som 8 s1e_quarto fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+comando dd decoracao ir igreja 0
+sincronizar 6000
+esperar 300
+foto s1e_igreja
+gravar_som 8 s1e_igreja fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+comando dd decoracao4r ir terceiro_trilho 0 lado 2 1
+sincronizar 6000
+esperar 300
+foto s1e_metro
+gravar_som 8 s1e_metro fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+# o túnel: andando 8 s para cada lado ao longo dele (o "lado" olha para o trilho: o túnel corre a 90 graus)
+sobrevivencia
+olhar 0 ~90 ~0
+andar 8 frente
+andar 8 tras
+comando gamemode creative
+comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1e_metro_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+# 3. o ar livre: o ermo do FPS de base (289, 338)
+comando dd ir 289 338 2 0 0
+sincronizar 6000
+esperar 300
+gravar_som 8 s1e_fora fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+sair

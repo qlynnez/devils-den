@@ -110,3 +110,25 @@ loom {
 		}
 	}
 }
+
+// ---- a S1 (o eco, a Alpha jogável, 20/11/2026): o Sound Physics Remastered no jogo de teste, atrás da chave -Pdevilsden.som ----
+// gradlew.bat :dev:runClient -Pdevilsden.som               o 1.5.1 (o principal)
+//                            -Pdevilsden.som=1.4.10        a reserva
+//                            -Pdevilsden.som=1.5.1,passos  e o Presence Footsteps (só o teste da S1)
+// O jar vem do cache dos mods de fora (o sim do dono de 20/11/2026, a Q1: C:\Users\pedro\.devilsden-build\cache-mods\, com o
+// manifesto.json e o sha512; a variável DEVILSDEN_CACHE_MODS troca a pasta): nada se baixa, e o build segue --offline. Sem a chave,
+// nada muda. O modLocalRuntime põe o mod só nos runs do Loom: nunca no jar do dev, nunca no pack (o pack o declara pelo manifesto da P1).
+if (project.hasProperty('devilsden.som')) {
+	def pedidoDaS1 = (project.property('devilsden.som') ?: '').toString().split(',')*.trim()
+	def cacheDaS1 = System.getenv('DEVILSDEN_CACHE_MODS') ? new File(System.getenv('DEVILSDEN_CACHE_MODS'))
+			: new File(System.getProperty('user.home'), '.devilsden-build/cache-mods')
+	def versaoDaS1 = pedidoDaS1.contains('1.4.10') ? '1.4.10' : '1.5.1'
+	def jarsDaS1 = [new File(cacheDaS1, "sound-physics-remastered-fabric-1.20.1-${versaoDaS1}/sound-physics-remastered-fabric-1.20.1-${versaoDaS1}.jar")]
+	if (pedidoDaS1.contains('passos')) {
+		jarsDaS1 << new File(cacheDaS1, 'presence-footsteps-1.10.1+1.20.1/PresenceFootsteps-1.10.1+1.20.1.jar')
+	}
+	jarsDaS1.each { if (!it.isFile()) throw new GradleException("a S1: falta ${it} no cache dos mods de fora (o manifesto do integrador)") }
+	dependencies {
+		modLocalRuntime files(jarsDaS1)
+	}
+}
