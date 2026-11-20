@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Lona;
 import com.devilsden.ruinas.bloco.MastroDeTrelica;
 import com.devilsden.ruinas.bloco.PecaComForma;
@@ -61,7 +63,7 @@ public final class BlocosMilitares {
 			.strength(0.8F).sound(SoundType.WOOD).noOcclusion(), Block.box(0, 0, 1, 16, 13.5, 15), Block.box(0, 0, 6, 16, 15, 10),
 			Block.box(0, 0, 0, 16, 14, 4)));
 	public static final Block GALOES = registrar("galoes", new PecaVirada(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-			.strength(1.0F).sound(SoundType.METAL).noOcclusion(), Block.box(2, 0, 2, 14, 10.5, 13)));
+			.strength(1.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion(), Block.box(2, 0, 2, 14, 10.5, 13)));
 	/** As formas (2B, a caixa_militar_aberta): 0 a fechada de antes, 1 a aberta com a palha, 2 a tampa no chão, 3 a arrombada, 4 a desmanchada. */
 	public static final Block CAIXA_MILITAR = registrar("caixa_militar", new PecaComForma(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
 			.strength(1.5F).sound(SoundType.WOOD).noOcclusion(), new VoxelShape[] {Block.box(0, 0, 2.5, 16, 9, 13.5),
@@ -76,7 +78,7 @@ public final class BlocosMilitares {
 	// ---- a decoração parte 3, a frente 2B (30/10/2026): os blocos novos, no fim ----
 	/** O OURIÇO e o DENTE de concreto: 0 o ouriço de pé, 1 tombado, 2 meio enterrado, 3 o dente inteiro, 4 o dente partido com o vergalhão. */
 	public static final Block OURICO = registrar("ourico", new PecaComForma(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
-			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion(), Block.box(1, 0, 1, 15, 15, 15),
+			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).noOcclusion(), Block.box(1, 0, 1, 15, 15, 15),
 			Block.box(0, 0, 1, 16, 12, 15), Block.box(1, 0, 1, 15, 11, 15), Block.box(1, 0, 1, 15, 12, 15), Block.box(1, 0, 1, 15, 8, 15)));
 	/**
 	 * A REDE DE CAMUFLAGEM (forma = a cor × 4 + o jeito; a cor 0 a verde, 1 a areia): 0 o teto esticado (no pé do bloco, sobre as varas), 1 o
@@ -103,27 +105,27 @@ public final class BlocosMilitares {
 	 * amarelo tombado.
 	 */
 	public static final Block GERADOR_DE_CAMPANHA = registrar("gerador_de_campanha", new PecaComForma(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_GREEN).requiresCorrectToolForDrops().strength(2.0F, 4.0F).sound(SoundType.METAL).noOcclusion(),
+			.mapColor(MapColor.COLOR_GREEN).requiresCorrectToolForDrops().strength(2.0F, 4.0F).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).noOcclusion(),
 			Block.box(0, 0, 3, 16, 11, 13), Block.box(0, 0, 3, 16, 11, 13), Block.box(0, 0, 3, 16, 11, 13), Block.box(0, 0, 0, 16, 10, 11),
 			Block.box(0, 0, 2, 16, 12, 14), Block.box(0, 0, 3, 16, 11, 13), Block.box(0, 0, 3, 16, 11, 13), Block.box(0, 0, 0, 16, 10, 11)));
 	/**
 	 * Os COTURNOS (o 1º do módulo do calçado, lab/calcado.py): 0 o par de pé, 1 um caído, 2 os dois cruzados, 3 um pé só, 4 o par marrom-areia,
 	 * 5 o par com o cano dobrado, 6 um caído (areia), 7 cruzados (areia). Sem colisão.
 	 */
-	public static final Block COTURNOS = registrar("coturnos", miudo(MapColor.COLOR_BLACK, Block.box(3, 0, 3, 13, 7, 13)));
+	public static final Block COTURNOS = registrar("coturnos", miudo(SoundType.WOOL, MapColor.COLOR_BLACK, Block.box(3, 0, 3, 13, 7, 13)));
 	/**
 	 * O EQUIPAMENTO DO SOLDADO (a mochila de campanha é o 1º desenho da mochila, lab/mochila.py): 0 a mochila de pé com o isolante, 1 a mochila
 	 * de bruços, 2 o saco de lona deitado, 3 o capacete de boca para cima, 4 o capacete de lado com a rede, 5 o capacete de piloto. Sem emblema;
 	 * sem colisão.
 	 */
-	public static final Block EQUIPAMENTO_DE_SOLDADO = registrar("equipamento_de_soldado", miudo(MapColor.COLOR_GREEN, Block.box(4, 0, 5, 12, 11, 11),
+	public static final Block EQUIPAMENTO_DE_SOLDADO = registrar("equipamento_de_soldado", miudo(SoundType.WOOL, MapColor.COLOR_GREEN, Block.box(4, 0, 5, 12, 11, 11),
 			Block.box(3, 0, 4, 13, 5, 12), Block.box(2, 0, 5, 14, 5, 11), Block.box(4, 0, 4, 12, 4, 12), Block.box(4, 0, 4, 12, 7, 12),
 			Block.box(4, 0, 4, 12, 7, 12)));
 	/**
 	 * O RÁDIO E O TELEFONE DE CAMPANHA, mudos: 0 o rádio de mochila com a antena dobrada, 1 o rádio deitado com a antena esticada no chão, 2 o
 	 * telefone com o fone no gancho, 3 com o fone fora do gancho, 4 o carretel com o fio puxado, 5 o rádio aberto e saqueado. Sem colisão.
 	 */
-	public static final Block RADIO_DE_CAMPANHA = registrar("radio_de_campanha", miudo(MapColor.COLOR_GREEN, Block.box(4, 0, 5, 12, 9, 11),
+	public static final Block RADIO_DE_CAMPANHA = registrar("radio_de_campanha", miudo(SonsDosMateriais.tipo(Material.CHAPA), MapColor.COLOR_GREEN, Block.box(4, 0, 5, 12, 9, 11),
 			Block.box(2, 0, 4, 14, 4, 12), Block.box(5, 0, 5, 11, 5, 11), Block.box(4, 0, 4, 12, 5, 12), Block.box(4, 0, 4, 12, 7, 12),
 			Block.box(2, 0, 3, 14, 6, 13)));
 	/**
@@ -131,7 +133,7 @@ public final class BlocosMilitares {
 	 * uma deitada com a tampa solta, 3 espalhadas, 4 a amassada sem a tampa. As soltas, passáveis.
 	 */
 	public static final Block CUNHETES_VAZIOS = registrar("cunhetes_vazios", new PecaComForma(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-			.strength(1.0F).sound(SoundType.METAL).noOcclusion(), new VoxelShape[] {Block.box(3, 0, 5, 13, 15, 11), Block.box(3, 0, 5, 13, 11, 11),
+			.strength(1.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion(), new VoxelShape[] {Block.box(3, 0, 5, 13, 15, 11), Block.box(3, 0, 5, 13, 11, 11),
 				Block.box(2, 0, 4, 14, 5, 12), Block.box(1, 0, 1, 15, 5, 15), Block.box(3, 0, 4, 13, 5, 12)},
 			new VoxelShape[] {Block.box(3, 0, 5, 13, 8, 11), Block.box(3, 0, 5, 13, 8, 11), Shapes.empty(), Shapes.empty(), Shapes.empty()}));
 	/** A CONCERTINA CORTADA (o bloqueio rompido): o rolo aberto e achatado no acostamento, ao longo de x quando a frente é o norte. */
@@ -142,16 +144,16 @@ public final class BlocosMilitares {
 			.requiresCorrectToolForDrops().strength(2.5F, 6.0F).noOcclusion(), Block.box(0, 0, 1.5, 16, 10, 14.5)));
 	/** O MASTRO DE TRELIÇA das antenas da base (de pé ou deitado). */
 	public static final Block MASTRO_DE_TRELICA = registrar("mastro_de_trelica", new MastroDeTrelica(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion()));
 
 	private BlocosMilitares() {
 	}
 
-	/** Um miúdo do chão com formas, sem colisão (os coturnos, o equipamento, o rádio). */
-	private static Block miudo(MapColor cor, VoxelShape... contornos) {
+	/** Um miúdo do chão com formas, sem colisão (os coturnos, o equipamento, o rádio), com o som do material dele (a S0). */
+	private static Block miudo(SoundType som, MapColor cor, VoxelShape... contornos) {
 		VoxelShape[] semColisao = new VoxelShape[contornos.length];
 		java.util.Arrays.fill(semColisao, Shapes.empty());
-		return new PecaComForma(BlockBehaviour.Properties.of().mapColor(cor).strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), contornos,
+		return new PecaComForma(BlockBehaviour.Properties.of().mapColor(cor).strength(0.3F).sound(som).noOcclusion().noCollission(), contornos,
 				semColisao);
 	}
 

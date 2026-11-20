@@ -102,6 +102,10 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			case SACOLA_ENGANCHADA -> Block.box(4, 0, 12, 12, 12, 16);
 			case FOLHA_PRESA -> Block.box(4, 0, 14, 12, 10, 16);
 			case GUARDA_SOL -> Block.box(7, 0, 7, 9, h, 9);
+			// a L1, o pacote 2 (20/11/2026; o integrador deu a D-r): o armário aéreo da 3D VASCULHA, e o contorno era a caixa padrão da altura 1
+			// (1 px no pé do bloco, debaixo do desenho): a caixa do desenho, de 4 a 16 px, encostada na parede de trás (z de 8 a 16; o lab,
+			// decoracao3_3d._armario_aereo). O caído no chão (a variante 6) fica com este contorno: é vazio pelo desenho
+			case ARMARIO_AEREO -> Block.box(1, 4, 8, 15, 16, 16);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}

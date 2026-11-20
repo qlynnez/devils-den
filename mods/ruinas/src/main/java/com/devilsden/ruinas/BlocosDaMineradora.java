@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.PortaDoCofre;
 import com.devilsden.ruinas.mineradora.PedraDaMina;
@@ -37,8 +39,8 @@ public final class BlocosDaMineradora {
 	public static final Block CAVA_CALCARIO = registrar("cava_calcario", new Block(rocha(MapColor.SAND)));
 	public static final Block PO_DE_PEDRA = registrar("po_de_pedra", new PoDePedra(Camadas.propriedades(MapColor.SAND)));
 	public static final Block RACHAO = registrar("rachao", new PedraDaMina(rocha(MapColor.STONE).strength(1.2F, 6.0F)));
-	public static final Block VOLANTE_DO_BRITADOR = registrar("volante_do_britador", new PortaDoCofre(metal().noOcclusion()));
-	public static final Block TRECHO_DE_CORREIA = registrar("trecho_de_correia", new TrechoDeCorreia(metal().strength(2.5F, 6.0F).noOcclusion()));
+	public static final Block VOLANTE_DO_BRITADOR = registrar("volante_do_britador", new PortaDoCofre(metal().sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).noOcclusion()));
+	public static final Block TRECHO_DE_CORREIA = registrar("trecho_de_correia", new TrechoDeCorreia(metal().sound(SonsDosMateriais.tipo(Material.BORRACHA)).strength(2.5F, 6.0F).noOcclusion()));
 	public static final Block MINERIO_DE_FERRO_EMPOBRECIDO = registrar("minerio_de_ferro_empobrecido", new Block(rocha(MapColor.RAW_IRON)
 			.strength(2.0F, 6.0F)));
 
@@ -61,7 +63,7 @@ public final class BlocosDaMineradora {
 	 * enterrado de marco (o arco de cima, com as faixas brancas desbotadas: as partes 0 e 1), 7 o meio pneu cortado solto, deitado.
 	 */
 	public static final Block PNEU_GIGANTE = registrar("pneu_gigante", new com.devilsden.ruinas.bloco.PecaComVariante(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 4.0F).sound(SoundType.WOOL).noOcclusion(), Block.box(0, 0, 1, 16, 16, 15),
+			.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 4.0F).sound(SonsDosMateriais.tipo(Material.BORRACHA)).noOcclusion(), Block.box(0, 0, 1, 16, 16, 15),
 			Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 0, 16, 14, 16), Block.box(0, 0, 0, 16, 14, 16),
 			Block.box(0, 0, 0, 16, 14, 16), Block.box(0, 0, 1, 16, 16, 15), Block.box(0, 0, 0, 16, 7, 16)));
 
@@ -74,7 +76,7 @@ public final class BlocosDaMineradora {
 	}
 
 	private static BlockBehaviour.Properties metal() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL);
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA));
 	}
 
 	private static Block registrar(String nome, Block bloco) {

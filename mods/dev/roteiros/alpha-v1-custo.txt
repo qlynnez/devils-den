@@ -1,0 +1,76 @@
+# A V1 da Alpha jogável, pacote 2 (20/11/2026): o CUSTO DO DESENHO da criatura (a lista da V1, V1.29). Roda com a máquina sozinha
+# (bash maquina_sozinha.sh V1-p2 bash rodada_em.sh ... alpha-v1-custo), com o arquivo devilsden_medir_criaturas na pasta run (liga o
+# MedidorDoDesenho do mod) e, no options.txt da run, a sincronia vertical desligada e o teto de quadros solto (o quadro sem a trava do
+# monitor). As provas são as linhas "[devilsden_criaturas] a medida do desenho (10 s ...)" do log: de noite, sem a visão noturna, a câmera
+# parada olhando a grade de perto (a 7 a 20 blocos: os níveis 0 e 1, o log conta); 0, 5, 10 e 20 criaturas; as mesmas 20 de meia distância (o nível 1) e de
+# longe (o nível 2), e 0 de novo no fim (a deriva da máquina). Cada estado fica 30 s: as janelas de 10 s do meio valem.
+distancia 12
+mundo teste_alpha_v1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode spectator
+comando fill ~-4 ~-1 ~3 ~22 ~-1 ~24 devilsden_ruinas:concreto
+comando fill ~-4 ~ ~3 ~22 ~8 ~24 air
+comando summon marker ~ ~ ~ {Tags:["v1p"]}
+sincronizar 200
+comando time set midnight
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+sincronizar 100
+esperar 400
+# 0 criaturas
+esperar 600
+# 5 criaturas (a fileira de z + 8)
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261200L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261201L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261202L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~8.5 {semente:20261203L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~8.5 {semente:20261204L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 600
+# 10 criaturas (a fileira de z + 12)
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~12.5 {semente:20261205L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~12.5 {semente:20261206L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~12.5 {semente:20261207L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~12.5 {semente:20261208L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~12.5 {semente:20261209L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 600
+# 20 criaturas (as fileiras de z + 16 e z + 20: as de trás passam de 14 blocos e caem no nível 1; o log diz quantas em cada nível)
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~16.5 {semente:20261210L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~16.5 {semente:20261211L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~16.5 {semente:20261212L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~16.5 {semente:20261213L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~16.5 {semente:20261214L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261215L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~20.5 {semente:20261216L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~20.5 {semente:20261217L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~20.5 {semente:20261218L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~20.5 {semente:20261219L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 600
+foto v1_custo_20_perto
+# as mesmas 20 de meia distância (o nível 1: ~16 a 30 blocos) e de longe (o nível 2: ~35 a 50 blocos)
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~2 ~-9.5 0 10
+sincronizar 100
+esperar 600
+foto v1_custo_20_meia
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~4 ~-28.5 0 8
+sincronizar 100
+esperar 600
+foto v1_custo_20_longe
+# 0 de novo (a deriva)
+comando kill @e[type=devilsden_criaturas:criatura]
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+sincronizar 100
+esperar 600
+comando dd criatura contar 96
+sincronizar 100
+sair

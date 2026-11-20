@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaDaRua3;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -12,7 +14,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -76,31 +77,31 @@ public final class BlocosDaRua {
 	private static final VoxelShape ESTEIRA = Block.box(0, 0, 0, 16, 9, 16);
 	private static final VoxelShape ESTEIRA_COM_MALA = Shapes.or(ESTEIRA, Block.box(3, 9, 3, 13, 14, 12));
 
-	public static final Block HIDRANTE_DE_COLUNA = registrar("hidrante_de_coluna", PecaDaRua3.de(metal(MapColor.COLOR_RED).strength(2.5F, 6.0F),
+	public static final Block HIDRANTE_DE_COLUNA = registrar("hidrante_de_coluna", PecaDaRua3.de(metal(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(2.5F, 6.0F),
 			e -> switch (e.getValue(ESTADO_5)) {
 				case HIDRANTE_TORTO -> HIDRANTE_TORTO_;
 				case HIDRANTE_ARRANCADO -> HIDRANTE_DEITADO;
 				default -> HIDRANTE_DE_PE;
 			}, ESTADO_5, PRATA, FERRUGEM));
-	public static final Block ORELHAO = registrar("orelhao", PecaDaRua3.de(metal(MapColor.COLOR_ORANGE).strength(1.5F, 4.0F),
+	public static final Block ORELHAO = registrar("orelhao", PecaDaRua3.de(metal(MapColor.COLOR_ORANGE).sound(SonsDosMateriais.tipo(Material.PLASTICO)).strength(1.5F, 4.0F),
 			e -> e.getValue(ESTADO_7) == ORELHAO_CAIDO ? (e.getValue(CIMA) ? ORELHAO_CAIDO_CIMA : ORELHAO_CAIDO_BAIXO)
 					: e.getValue(CIMA) ? ORELHAO_CONCHA : ORELHAO_POSTE, CIMA, ESTADO_7, COR));
 	public static final Block PAINEL_DE_ANUNCIO = registrar("painel_de_anuncio", PecaDaRua3.de(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
-			.sound(SoundType.METAL), null, PECA, IMAGEM, ESTADO_5));
+			.sound(SonsDosMateriais.tipo(Material.CHAPA)), null, PECA, IMAGEM, ESTADO_5));
 	public static final Block NUMERO_NA_PAREDE = registrar("numero_na_parede", PecaDaRua3.de(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.QUARTZ).strength(0.5F).noCollission().noOcclusion(), e -> NUMERO, DIGITO, AMARELO, ESTADO_3));
 	public static final Block ESTEIRA_DE_RESTITUICAO = registrar("esteira_de_restituicao", PecaDaRua3.de(metal(MapColor.METAL).strength(2.0F, 6.0F),
 			e -> e.getValue(ESTADO_4) == 3 ? ESTEIRA_COM_MALA : ESTEIRA, CURVA, ESTADO_4));
 	public static final Block MAPA_DO_METRO = registrar("mapa_do_metro", PecaDaRua3.de(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
-			.sound(SoundType.METAL), null, COR, TRECHO, MARCA, ESTADO_5));
+			.sound(SonsDosMateriais.tipo(Material.CHAPA)), null, COR, TRECHO, MARCA, ESTADO_5));
 
 	private BlocosDaRua() {
 	}
 
 	private static BlockBehaviour.Properties metal(MapColor cor) {
-		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion();
 	}
 
 	private static Block registrar(String nome, Block bloco) {

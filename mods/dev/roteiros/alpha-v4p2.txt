@@ -1,0 +1,66 @@
+# A V4, pacote 2 da Alpha jogável (20/11/2026): o abrigo no jogo rodando (a lista docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md).
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas do teste).
+# 1. os GameTests do abrigo no cliente (o /test runall GameTestsV4Abrigo, o nome da classe como está: os mesmos que o trem roda no servidor de teste; o resultado no log);
+# 2. a casa tapada pelo jogador sendo roída, à meia-noite, SEM a visão noturna, no brilho padrão (as fotos; a tocha de dentro acesa);
+# 3. a marca do posto que volta com o chunk (o /dd criatura abrigo postos antes, o salto de 2.500 blocos, o chunk fora da memória lá, e a volta);
+# 4. a fogueira que apaga sem lenha (a linha "[abrigo] fogueira_apagou" do log e as fotos acesa e apagada).
+distancia 8
+mundo teste_alpha_v4p2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+# 1. os GameTests do abrigo (19 lotes, ~5 min)
+comando test runall GameTestsV4Abrigo
+esperar 8000
+comando test clearall 400
+sincronizar 200
+# 2. a casa tapada à meia-noite: o cômodo posto de pedregulho em volta do jogador, a tocha de dentro, a criatura a 8 blocos a leste, a noite 2
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando time set midnight
+comando gamemode survival
+comando effect clear @s
+comando dd criatura abrigo comodo 2
+comando setblock ~ ~ ~ minecraft:torch
+comando tp @s ~ ~ ~ -90 0
+esperar 500
+foto v4p2_casa_rachando
+esperar 300
+comando dd criatura abrigo estado
+foto v4p2_casa_rachando_2
+esperar 600
+comando dd criatura abrigo estado
+foto v4p2_casa_brecha
+# 3. a marca volta com o chunk: conta, salta 2.500 blocos (o chunk descarrega e grava), volta e conta de novo
+comando dd criatura abrigo postos
+comando gamemode creative
+comando kill @e[type=devilsden_criaturas:criatura]
+distancia 2
+comando spreadplayers 3800 0 0 1 false @s
+esperar 600
+# longe: o chunk do cômodo saiu da memória (no mundo de um jogador não há o save-all: o chunk grava ao descarregar)
+comando dd criatura abrigo postos 1300 1
+sincronizar 300
+distancia 8
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando dd criatura abrigo postos
+# 4. a fogueira: acesa ao lado do jogador com 8 s de lenha; apaga sozinha
+comando time set midnight
+comando setblock ~2 ~ ~ minecraft:campfire
+comando dd criatura abrigo fogueira 8
+comando tp @s ~ ~ ~ -90 30
+esperar 60
+foto v4p2_fogueira_acesa
+esperar 240
+foto v4p2_fogueira_apagada
+sincronizar 300
+sair

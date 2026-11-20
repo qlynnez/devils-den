@@ -33,6 +33,59 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
 ```
 
+## A L3, as Ruínas guardam (20/11/2026)
+
+A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o pedaço do fim da descrição:
+
+```
+- "que bloco das Ruínas guarda loot (o contêiner, a caixa militar, as lixeiras...), qual não guarda e por quê?" → [[22-o-loot]] (a seção da L3).
+(no fim da descrição do [[22-o-loot]]:) ; as Ruínas guardam (a L3, 20/11/2026): os 23 candidatos guarda ou não e por quê, o clique pelo
+`UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o
+`/dd loot ruinas`
+```
+
+## A V4, o pacote 2: o abrigo (20/11/2026)
+
+```
+- "o que a criatura faz com o abrigo do jogador (o roer só do que ele pôs, as portas e o vidro por noite, a fogueira que queima lenha, o
+  caminho que foge do calor e prefere o escuro, as trapaças e a saída de emergência)?" → [[21-as-criaturas]] (a seção 4).
+| [[21-as-criaturas]] | (a mesma linha, com o abrigo) as criaturas da noite: a V4, o pacote 2 (a navegação e o avaliador do calor e da luz, a fogueira com lenha, a marca do posto num anexo de chunk, o roer pela dureza da N2, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta ao dono) |
+```
+
+## A V1, o pacote 2 (20/11/2026)
+
+```
+- "como a criatura da noite é desenhada no jogo (a biblioteca de peças lida no recarregar, a árvore por indivíduo com a forma assada, a pele
+  preta em cinza × a tinta dos genes, o nível de detalhe, o custo medido) e onde o fenótipo da V2 e o animador da V3 entram?" →
+  [[21-as-criaturas]] (a seção 2, de 2.6 a 2.12).
+| [[21-as-criaturas]] | (a mesma linha, com o corpo no jogo) as criaturas da noite: a V1, o pacote 2 (a biblioteca lida em tempo de jogo, a árvore por indivíduo guardada por semente e volta, o rascunho para o fenótipo da V2 e a chamada vazia `MontagemDoFenotipo`, a ordem do quadro, a pele de 4 bases e 4 camadas úmidas, o nível de detalhe pelo tipo, as faces de dentro, a vitrine e o custo medido) |
+
+## A S0, o pacote 1 (20/11/2026)
+
+```
+- "que material (e que som) tem cada móvel da decoração, cada variante e cada bloco das Ruínas e do Carro, e como a estimativa decide?"
+  → [[23-o-som]] (a seção "O som de cada material").
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0, o pacote 1): o material de cada bloco para o som pelo `lab/materiais_da_decoracao.py` (a estimativa pelos modelos: o volume, o que se pisa e o que se bate; os ajustes do agente; as 5 dúvidas do dono; as Ruínas e o Carro pelo som de hoje, pelo nome e pelo estado; as camadas finas), a tabela `lab/materiais_da_decoracao.tsv` e o bloco do `MateriaisDaMobilia` que o pacote 2 grava |
+```
+
+## A S0, o pacote 2 (20/11/2026)
+
+A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a segunda):
+
+```
+- "que material (e que som) tem cada móvel da decoração, cada variante e cada bloco das Ruínas e do Carro, e como a estimativa decide?"
+  → [[23-o-som]] (a seção "O som de cada material").
+- "que som toca cada material (o passo, o quebrar, o abrir e o fechar), e como se mede?" → [[23-o-som]] (as seções "Os materiais" e
+  "O som medido").
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0): o material de cada bloco (o `lab/materiais_da_decoracao.py`: a estimativa pelos modelos, os ajustes, as 5 dúvidas do dono, as Ruínas e o Carro, as camadas finas; a tabela `.tsv`) e o som de cada material no núcleo (o `SonsDosMateriais`: os 10 SoundTypes do jogo e os 5 nossos, o abrir e o fechar, as tags `devilsden_nucleo:som/*`, o material de um estado; o `SomDoEstado`), o `MateriaisDaMobilia` gerado, as Ruínas e o Carros pelo material, a tag do passo das camadas finas e a medida da fonte (o `lab/som_dos_materiais.py`) |
+
+## A S2, o pacote 1: o gerador do vento (20/11/2026)
+
+```
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e o que o motor do cliente toca?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+
 ## A V5, o pacote 1 (20/11/2026)
 
 ```

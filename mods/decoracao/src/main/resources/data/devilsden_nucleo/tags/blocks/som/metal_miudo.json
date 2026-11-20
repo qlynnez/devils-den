@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_decoracao:cadeira_de_fio",
+    "devilsden_decoracao:cadeira_de_rodas",
+    "devilsden_decoracao:castical",
+    "devilsden_decoracao:corrimao_de_parede",
+    "devilsden_decoracao:estante_de_partitura",
+    "devilsden_decoracao:expositor_giratorio",
+    "devilsden_decoracao:foco_cirurgico",
+    "devilsden_decoracao:forro_pendurado",
+    "devilsden_decoracao:guarda_chuva",
+    "devilsden_decoracao:guarda_sol",
+    "devilsden_decoracao:manequim_desmontado",
+    "devilsden_decoracao:monitor_de_voo",
+    "devilsden_decoracao:organizador_de_fila",
+    "devilsden_decoracao:roupa_de_protecao_quimica",
+    "devilsden_decoracao:suporte_de_soro",
+    "devilsden_decoracao:trilho_de_ganchos",
+    "devilsden_decoracao:tripe_de_camera",
+    "devilsden_decoracao:tv_no_suporte",
+    "devilsden_decoracao:velario"
+  ]
+}

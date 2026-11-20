@@ -1408,7 +1408,7 @@ MOVEIS = {
     # os guardados novos
     "gaveteiro": ("Gaveteiro", "Chest of drawers", gaveteiro, True, "axe"),
     "armario_de_cozinha": ("Armário de cozinha", "Kitchen cupboard", armario_de_cozinha, True, "axe"),
-    "armario_de_armas": ("Armário de armas (vazio)", "Gun locker (empty)", armario_de_armas, True, "pickaxe"),
+    "armario_de_armas": ("Armário de armas", "Gun locker", armario_de_armas, True, "pickaxe"),
     "armario_de_bombeiro": ("Armário de bombeiro", "Firefighter locker", armario_de_bombeiro, True, "pickaxe"),
     "bancada_de_ferramentas": ("Bancada de ferramentas", "Workbench", bancada_de_ferramentas, False, "axe"),
     "tambor": ("Tambor (vazio)", "Steel drum (empty)", tambor_, True, "pickaxe"),

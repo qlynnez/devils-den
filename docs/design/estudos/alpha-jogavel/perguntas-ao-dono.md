@@ -36,6 +36,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 | Q15 | Os sons do ElevenLabs no pack publicado, com o crédito "elevenlabs.io"? E o senhor gera mais tomadas? | no jogo de teste sim; no publicado só com o sim | não começou |
 | Q23 | O senhor joga um mundo novo por 3 noites (~1 h) por volta de 21-22/11, com 3 notas por noite, por voz | sim | quando o anel 1 estiver no main |
 | Q28 | A música do Minecraft sai à noite | sai | não começou |
+| **nova** | O fogo que o JOGADOR acende pode queimar as vilas de madeira que o mundo gerou (a madeira morta, de 200 anos)? Hoje o fogo do jogo queima madeira; a regra "nada gerado aceso" é do mundo, não do jogador | pode (é o jogo) | o abrigo (a V4) anotou a dúvida |
 
 ## O loot (já feito com o padrão)
 
@@ -52,4 +53,5 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 |---|---|---|
 | Q38 | O eco do Sound Physics Remastered: "sutil", "padrão" ou "catedral", depois de ouvir? | "padrão" |
 | Q39, Q40, Q41 | O material de cada móvel pela conta (o senhor vê só as dúvidas); pisar na papelada e nos cacos faz barulho; o vento cai quando ela chega (em ~80%); o AmbientSounds fora; o áudio direcional ligado e "use fones" na 1ª abertura | sim a todas |
+| Q39 (as 5 dúvidas da S0, 20/11) | (1) as camas, o beliche, as macas e a mesa cirúrgica soam a armação (madeira ou metal) ou o colchão (pano)? (2) a mesa de escritório e a de baia soam o tampo de madeira, não o pé de aço? (3) o couro (o sofá, a poltrona, as cadeiras estofadas, a mala, os coturnos) soa pano, já que o jogo não tem som de couro? (4) a TV de tubo soa o plástico da carcaça? (5) a telha dos telhados e o azulejo do metrô soam cerâmica, não pedra como hoje (muda o som de todos os telhados)? | a armação; madeira; pano; plástico; cerâmica |
 | Q42, Q43, Q44, Q45 | O Mínimo é sem shader; a escolha na 1ª abertura com a sugestão pela placa; a sombra dos veículos só no Ultra; a noite igual em todos os degraus; sem a tocha que ilumina na mão (LambDynamicLights), sem o Sodium Extra e sem o Distant Horizons | sim a todas |

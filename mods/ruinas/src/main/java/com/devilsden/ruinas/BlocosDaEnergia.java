@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Cruzeta;
 import com.devilsden.ruinas.bloco.FiosBlockEntity;
 import com.devilsden.ruinas.bloco.IsoladorDoPoste;
@@ -36,7 +38,7 @@ public final class BlocosDaEnergia {
 	public static final Block POSTE_DE_MADEIRA = registrar("poste_de_madeira", new PosteDeMadeira(madeira()));
 	public static final Block POSTE_DE_MADEIRA_TORTO = registrar("poste_de_madeira_torto", new PosteTorto(madeira()));
 	public static final Block CRUZETA = registrar("cruzeta", new Cruzeta(madeira()));
-	public static final Block ISOLADOR_DO_POSTE = registrar("isolador_do_poste", new IsoladorDoPoste(metal(),
+	public static final Block ISOLADOR_DO_POSTE = registrar("isolador_do_poste", new IsoladorDoPoste(metal().sound(SonsDosMateriais.tipo(Material.CERAMICA)),
 			Shapes.or(Block.box(6, 0, 6, 10, 3, 10), Block.box(7, 3, 2, 9, 5, 14), Block.box(6.5, 5, 2.5, 9.5, 9, 5.5), Block.box(6.5, 5, 10.5, 9.5, 9, 13.5))));
 	public static final Block VIGA_DIAGONAL = registrar("viga_diagonal", new PecaVirada(metal().strength(3.0F, 6.0F), Block.box(4, 6, 4, 12, 10, 12)));
 	public static final Block PONTA_DA_TORRE = registrar("ponta_da_torre", new IsoladorDoPoste(metal().strength(3.0F, 6.0F),
@@ -107,7 +109,7 @@ public final class BlocosDaEnergia {
 	}
 
 	private static BlockBehaviour.Properties metal() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.METAL)
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA))
 				.noOcclusion();
 	}
 
