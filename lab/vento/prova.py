@@ -199,23 +199,23 @@ def autocorrelacao(e, max_atraso):
     return (r - sa * sb / k) / np.sqrt(np.maximum(va * vb, 1e-30))
 
 
-def picos(acf):
+def picos(acf, ate_s=ATRASO_MAX_S):
     """O pico em cada atraso: a autocorrelação menos a MAIOR das medianas dos dois lados (de 0,6 a 5 s antes e depois). A queda
     natural dos primeiros segundos não é pico (o lado de antes é mais alto); o pico de repetição fica acima dos dois lados."""
     viz, miolo = int(round(VIZINHANCA_S / SEG_QUADRO)), int(round(MIOLO_S / SEG_QUADRO))
     p = np.full(len(acf), np.nan)
-    for atraso in range(int(round(ATRASO_MIN_S / SEG_QUADRO)), min(int(round(ATRASO_MAX_S / SEG_QUADRO)), len(acf) - 1 - viz) + 1):
+    for atraso in range(int(round(ATRASO_MIN_S / SEG_QUADRO)), min(int(round(ate_s / SEG_QUADRO)), len(acf) - 1 - viz) + 1):
         antes = acf[max(miolo, atraso - viz):atraso - miolo + 1]
         depois = acf[atraso + miolo:atraso + viz + 1]
         p[atraso] = acf[atraso] - max(np.median(antes), np.median(depois))
     return p
 
 
-def no_periodo(p, periodo_s, folga_s=0.25):
+def no_periodo(p, periodo_s, folga_s=0.25, ate_s=ATRASO_MAX_S):
     """O maior pico em volta do período e dos múltiplos dele (até 300 s)."""
     melhor = -np.inf
     k = 1
-    while k * periodo_s <= ATRASO_MAX_S:
+    while k * periodo_s <= ate_s:
         a, b = int((k * periodo_s - folga_s) / SEG_QUADRO), int((k * periodo_s + folga_s) / SEG_QUADRO) + 1
         trecho = p[a:b]
         if np.isfinite(trecho).any():
@@ -224,18 +224,18 @@ def no_periodo(p, periodo_s, folga_s=0.25):
     return melhor
 
 
-def medir(y):
+def medir(y, ate_s=ATRASO_MAX_S):
     """As duas autocorrelações e os picos; o resumo: o maior pico (e o atraso) e o pico em cada período das camadas."""
-    max_atraso = int((ATRASO_MAX_S + VIZINHANCA_S) / SEG_QUADRO) + 2
+    max_atraso = int((ate_s + VIZINHANCA_S) / SEG_QUADRO) + 2
     tex = textura(y)
     curvas = {"envelope": autocorrelacao(envelope(y), max_atraso),
               "textura": np.mean([autocorrelacao(b, max_atraso) for b in tex], axis=0)}
     resumo = {}
     for nome, acf in curvas.items():
-        p = picos(acf)
+        p = picos(acf, ate_s)
         i = int(np.nanargmax(p))
         resumo[nome] = {"maior_pico": round(float(p[i]), 4), "no_atraso_s": round(i * SEG_QUADRO, 2),
-                        "nos_periodos": {k: round(no_periodo(p, v), 4) for k, v in PERIODOS.items()},
+                        "nos_periodos": {k: round(no_periodo(p, v, ate_s=ate_s), 4) for k, v in PERIODOS.items()},
                         "acf": acf, "picos": p}
     return resumo
 
@@ -365,11 +365,16 @@ def medir_wav(caminho, de_s=0.0, ate_s=None, canais=2):
     a = int(de_s * TAXA_P)
     b = len(x) if ate_s is None else min(len(x), int(ate_s * TAXA_P))
     y = x[a:b]
-    minimo = ATRASO_MAX_S + VIZINHANCA_S + 10.0     # o maior atraso medido e a vizinhança dele (a conta do pacote 1 usa 600 s)
-    if len(y) < minimo * TAXA_P:
-        raise SystemExit(f"  *** o trecho tem {len(y) / TAXA_P:.0f} s: a medida pede >= {minimo:.0f} s (os atrasos até {ATRASO_MAX_S:.0f} s)")
-    m = medir(y)
+    # o maior atraso: até a METADE do trecho (no máximo os 300 s da conta, que usa 10 min): depois disso, a correlação usa menos som do
+    # que o atraso, e o acaso das lufadas lentas faz pico sem repetição (medido em 20/11/2026: a caixa fechada, 349 s, deu 0,117 em
+    # 279 s, com 70 s de sobreposição; até 172 s, a metade, não passou de LIMIAR)
+    ate_s = min(ATRASO_MAX_S, (len(y) / TAXA_P - VIZINHANCA_S) / 2.0)
+    if ate_s < 2 * max(PERIODOS.values()):
+        raise SystemExit(f"  *** o trecho tem {len(y) / TAXA_P:.0f} s: a medida pede o atraso até {2 * max(PERIODOS.values()):.0f} s "
+                         f"(2 períodos do laço mais longo), o trecho de >= {4 * max(PERIODOS.values()) + VIZINHANCA_S:.0f} s")
+    m = medir(y, ate_s)
     r = {k: {kk: vv for kk, vv in v.items() if kk not in ("acf", "picos")} for k, v in m.items()}
+    r["atraso_max_s"] = round(ate_s, 1)
     tex = r["textura"]
     r["segundos"] = round(len(y) / TAXA_P, 1)
     r["passa"] = bool(max(tex["nos_periodos"].values()) < LIMIAR and tex["maior_pico"] < LIMIAR)
@@ -388,7 +393,7 @@ def main(argv=None):
     if a.wav:
         r, m = medir_wav(a.wav, a.de, a.ate)
         e, t = r["envelope"], r["textura"]
-        print(f"  a gravação {a.wav}, de {a.de:.0f} s, {r['segundos']} s medidos")
+        print(f"  a gravação {a.wav}, de {a.de:.0f} s, {r['segundos']} s medidos (os atrasos até {r['atraso_max_s']} s)")
         print(f"  o envelope (informado): o maior pico {e['maior_pico']:.3f} em {e['no_atraso_s']:.0f} s; nos períodos "
               + ", ".join(f"{k} {v:.3f}" for k, v in e["nos_periodos"].items()))
         print(f"  a textura: o maior pico {t['maior_pico']:.3f} em {t['no_atraso_s']:.0f} s; nos períodos "

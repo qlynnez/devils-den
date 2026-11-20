@@ -309,15 +309,45 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
   | a meia-noite | o tom de fora 0,880 (a noite 0: de 0,85 a 0,9) em todo segmento novo |
   | o aviso da caçada (o Medo de teste 0,85 por 12 s) | 5 s depois, a queda 9,9 dB (MEDO); 35 s depois, 0 dB |
   | os canais (a F3 no `ddc som`) | o streaming 2/8 (a cama e a gêmea), 3 com a música, 4 no cruzamento; o estático 3 e 4/247; sem canal 0; perdidos 0 |
-- **A gravação de 10 min** (o roteiro `mods/dev/roteiros/alpha-s2p2-wav.txt`, o mundo `teste_alpha_s2_wav`: o leito seco ao meio-dia,
-  10 min ao ar livre e 3 min numa caixa fechada, com o registro `[vento]` ligado): NÃO FEITA neste pacote. Ela pede a `maquina_sozinha.sh`
-  e o `som_wav.sh` (o WAV do jogo inteiro), e a análise é a da E1, o pacote 2 (o `lab/analisa_som.py`, em obra): o integrador combina.
-  O critério é o da seção 1.4 (pela textura; o envelope informado).
+- **A gravação de 10 min no jogo** (20/11/2026, das 11:16 às 11:35; o roteiro `mods/dev/roteiros/alpha-s2p2-wav.txt`, o mundo
+  `teste_alpha_s2_wav`; DENTRO do `maquina_sozinha.sh` e do `som_wav.sh`: o jogo inteiro em `<BD>/som/jogo.wav`, 195 MB, 48 kHz estéreo;
+  a música do jogo em 0 no `options.txt` da pasta run, só nessa rodada, e o `stopsound`): o leito seco ao meio-dia, o jogador a 40,6 blocos
+  acima do chão em volta (o `ir_bioma` o pôs no alto: V 1,0), 10 min parado ao ar livre, 6 min numa caixa fechada de pedra e, no fim, a
+  porta com o corredor limpo. O trecho de cada cena pelas horas das linhas `[vento]` contra a do "OpenAL initialized" (11:17:22). A medida
+  é a da conta (a 1.4, pela textura), no WAV: `python lab/gera_sons.py prova --wav <BD>/som/jogo.wav --de S --ate S`, com o atraso até a
+  METADE do trecho (no máximo os 300 s da conta).
+
+  | o trecho | o medido | o resultado |
+  |---|---|---|
+  | o controle (o `vento.ogg` em laço, 620 s, pelo mesmo caminho: 48 kHz estéreo no WAV) | a textura 1,004 em 12 s; o envelope 1,024 | a medida enxerga a repetição |
+  | **fora, 594 s** (de 75 a 669 s do WAV; os atrasos até 294,5 s) | a textura: o maior pico 0,058 (em 270 s), nos períodos 0,018 a 0,040; o envelope (informado): 0,152 (em 258 s), nos períodos 0,077 a 0,151 | **PASSA** |
+  | dentro da caixa fechada, 349 s (de 680 a 1.029 s; os atrasos até 172 s) | a textura: 0,068 (em 11 s), nos períodos 0,023 a 0,029; o envelope: 0,125 | passa (informado: o trecho é curto) |
+  | a porta (o corredor limpo a leste) | as abertas 1/32, a abertura a 4 blocos, `e` 0,06, `a` 0,92; a rajada "na abertura", a 8,8 blocos | a exposição vê a porta |
+
+- **A trava de coerência (a medida dentro):** com os atrasos até 300 s, o trecho de 349 s deu 0,117 em 279 s (9 × 31 s), com só 70 s de
+  sobreposição: o acaso das lufadas lentas, não repetição (até 172 s, a metade, o maior foi 0,068). Por isso a medida do WAV usa o atraso
+  até a metade do trecho; a conta do pacote 1 (10 min, até 300 s) é o mesmo critério. Uma gravação de 10 min dentro tira a dúvida.
+- **A medida da E1** (o `lab/analisa_som.py vento` do ramo `alpha-e1p2`, `16e437f5`), no trecho de fora: a descorrelação em 1,80 s; "o
+  maior pico depois de 2 s: 0,31 em 2,0 s" é a cauda da própria queda (a conta dela não tira o vizinho); de 5 a 300 s, a curva fica entre
+  −0,16 e +0,16, sem pico de laço.
+- **No registro, durante a gravação:** 40 segmentos em 18 min, nenhum dos 4 últimos de volta; 43 rajadas nos 10 min de fora (4,5 por
+  minuto: a altura); os canais 2/8 de streaming (4 no cruzamento) e 3 a 6/247 estáticos; sem canal 0; perdidos 0.
+- **O kit de escuta do dono** (fora do Git, em `C:\Users\pedro\.devilsden-build\kit-escuta\s2p2-vento\`, o `OUVIR.txt`, pelo `kit` da E1):
+  01 o vento de hoje em laço (90 s), 02 o novo ao ar livre (90 s, no alto: +6 dB), 03 o novo na caixa fechada (60 s), 04 o novo com a porta
+  aberta (26 s), cada um com o WAV e o espectrograma. Medido: o de hoje tem o centroide em 203 Hz (o ronco escuro); o novo ao ar livre, em
+  2.107 Hz (a cama com a poeira e a areia, o assobio, as rajadas): o vento novo é bem mais claro. É a escolha do gerador (o pacote 1): o
+  dono decide ouvindo.
+- **As figuras e o resumo** (fora do Git): `C:\Users\pedro\.devilsden-build\previas\vento\jogo\` (fora) e
+  `C:\Users\pedro\.devilsden-build\previas\vento\dentro\jogo\` (dentro), o `autocorrelacao.png` e o `prova_wav.json`; o `fora_vento_e1.png`
+  (a medida da E1). O WAV fica em `C:\Users\pedro\.devilsden-build\wt-alpha-s2p2-build\som\jogo.wav` e os trechos em
+  `C:\Users\pedro\.devilsden-build\previas\vento\trechos\`.
 
 ### 1.13 O que não foi feito (o pacote 2)
 
-- **A gravação de 10 min no jogo e o kit de escuta do dono** (o vento antes, o `ambiente.vento` pelo `/playsound`, e depois): o roteiro
-  está pronto; a medida é da E1 com a máquina sozinha (o integrador combina). Até lá, os números do motor são PROPOSTA.
+- **A gravação de 10 min DENTRO** (a caixa fechada teve 6 min, 349 s medidos: passa com os atrasos até a metade; a dúvida no fim da
+  faixa de 300 s, a 1.12): o roteiro é o mesmo com o `esperar` de 12.000 na caixa.
+- **Os espectrogramas no Git:** ficam fora (os 4 do kit e as figuras, a 1.12), porque a pasta das fotos não está no worktree (o sparse
+  checkout); o integrador põe onde a estação põe os da E1, se quiser.
 - **O alarme falso PRÓPRIO do vento:** não há. O vento só cai sem caçada quando o diretor manda (a queda sem caçada, 0,7 por 4 a 8 s,
   ≤ 1 a cada 3 min: a V5). Sem a V5 no main, o motor nunca cai de noite (só o chamado, pelo relógio).
 - **A rajada na abertura com o Sound Physics** (a S1): o motor já põe a rajada na abertura quando o jogador está dentro; o eco e o

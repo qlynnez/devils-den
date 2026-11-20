@@ -125,4 +125,9 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
   rajadas por minuto a 3,4 a 8,1 blocos; o chamado 5,7 dB; a música SEM_NOVA às 11.708 e CORTADA às 12.000; o presságio: 60 dB, o ganho
   0, o motor desligado e de volta 33 s depois; a noite: o tom 0,880; o aviso: 9,9 dB em 5 s; o streaming 2 a 4 de 8; nenhum erro. **A
   porta não abriu** (as abertas 0): o chão do ermo barrou o raio depois da parede; o roteiro da gravação limpa o corredor.
-- **A gravação de 10 min** (`alpha-s2p2-wav`): com o integrador e a E1.
+- **A gravação de 10 min no jogo** (`alpha-s2p2-wav`, 20/11/2026 das 11:16 às 11:35, dentro do `maquina_sozinha.sh` e do `som_wav.sh`; o
+  leito seco, o jogador no alto, V 1,0): **PASSA**. Fora, 594 s: a textura no máximo 0,058 (em 270 s), nos períodos 0,018 a 0,040 (o
+  controle, o vento de hoje em laço pelo mesmo caminho: 1,004 em 12 s); o envelope informado, 0,152. Dentro da caixa fechada, 349 s: 0,068
+  (os atrasos até a metade do trecho, 172 s). A porta com o corredor limpo: 1 direção aberta, a 4 blocos, `e` 0,06, `a` 0,92, a rajada na
+  abertura. **Mudou na medida:** a medida do WAV leva o atraso até a METADE do trecho (com até 300 s, a caixa de 349 s deu 0,117 em 279 s,
+  com 70 s de sobreposição: o acaso). O kit de escuta do dono (o antes e o depois) em `C:\Users\pedro\.devilsden-build\kit-escuta\s2p2-vento\`.

@@ -168,6 +168,10 @@ o `CatalogoNoCliente`). A lógica pura fica no pacote `vento/` do `src/main` (o 
 - **O comando de cliente** `ddc som` (a raiz nunca é `dd`): o estado (o segmento, `e`, `a`, V, o Medo, a queda, a noite, os canais da
   F3, a música); `ddc som registro liga|desliga` (as linhas `[vento]` no log a cada segmento, rajada e troca); `ddc som teste medo
   <nível> [segundos]` (um Medo de teste só do motor: o do núcleo não muda).
+- **Medido no jogo (20/11/2026):** a rodada `alpha-s2p2` (fora `e` 1 e V 0,5; a caixa fechada `e` 0 e `a` 0,5; o alto V 1,0; a
+  tempestade V 0,94 e ~17 rajadas por minuto; o chamado 5,7 dB; o presságio, o ganho 0; a noite, o tom 0,88; o aviso, 9,9 dB; a música
+  cortada às 12.000; o streaming 2 a 4 de 8) e a gravação de 10 min no jogo (o WAV, a máquina sozinha): a autocorrelação da textura no
+  máximo 0,058, sem pico de repetição (o vento de hoje em laço dá 1,0 em 12 s).
 - O como inteiro, as provas e o contrato com a V5 e a V6: `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, a seção 1.8.
 
 ### Medido em 03/10/2026 (rodadas m2-atmosfera e m2-chuva, mundo teste_m2, semente 20261003)
