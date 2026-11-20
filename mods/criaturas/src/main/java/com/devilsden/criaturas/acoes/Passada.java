@@ -237,10 +237,11 @@ public final class Passada {
 		saida[2] = casa[2];
 		double alvo = CASA_NO_ALCANCE * comprimento;
 		if (dx * dx + dy * dy + dz * dz > alvo * alvo) {
+			// contínuo: o chão longe demais na vertical põe a casa embaixo do ombro (o raio 0), sem pular de volta para a casa crua
 			double h2 = alvo * alvo - dy * dy;
 			double h = Math.sqrt(dx * dx + dz * dz);
-			if (h2 > 0.0 && h > 1e-6) {
-				double k = Math.sqrt(h2) / h;
+			if (h > 1e-6) {
+				double k = Math.min(1.0, Math.sqrt(Math.max(0.0, h2)) / h);
 				saida[0] = ombro[0] + dx * k;
 				saida[2] = ombro[2] + dz * k;
 			}
