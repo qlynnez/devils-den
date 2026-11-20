@@ -24,7 +24,7 @@ sobrevivencia
 # ---------------------------------------------------------------- 1. mercado
 comando time set 30000
 esperar 40
-comando dd decoracao ir mercado
+comando dd decoracao ir mercado 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -42,7 +42,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 2. escritorio
 comando time set 54000
 esperar 40
-comando dd decoracao ir escritorio
+comando dd decoracao ir escritorio 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -60,7 +60,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 3. hospital
 comando time set 78000
 esperar 40
-comando dd decoracao ir corredor_do_hospital
+comando dd decoracao ir corredor_do_hospital 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -78,7 +78,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 4. metro
 comando time set 102000
 esperar 40
-comando dd decoracao ir plataforma_do_metro
+comando dd decoracao ir plataforma_do_metro 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -96,7 +96,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 5. shopping
 comando time set 126000
 esperar 40
-comando dd decoracao ir shopping
+comando dd decoracao ir shopping 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -114,7 +114,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 6. praca_de_alimentacao
 comando time set 150000
 esperar 40
-comando dd decoracao ir praca_de_alimentacao
+comando dd decoracao ir praca_de_alimentacao 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -132,7 +132,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 7. restaurante
 comando time set 174000
 esperar 40
-comando dd decoracao ir restaurante
+comando dd decoracao ir restaurante 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -150,7 +150,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 8. galpao
 comando time set 198000
 esperar 40
-comando dd decoracao ir galpao
+comando dd decoracao ir galpao 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -168,7 +168,7 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- 9. deposito
 comando time set 222000
 esperar 40
-comando dd decoracao ir deposito
+comando dd decoracao ir deposito 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -249,7 +249,7 @@ comando gamerule doDaylightCycle true
 # a plataforma do metrô: coberta e escura (a luz 0 do céu); a N3 inteira, com a graça (o modo religado zera o dano virtual)
 comando time set 294000
 esperar 40
-comando dd decoracao ir plataforma_do_metro
+comando dd decoracao ir plataforma_do_metro 0
 sincronizar 3000
 comando gamemode creative
 sobrevivencia
@@ -270,6 +270,5 @@ comando dd criatura medida estado
 comando dd teste jogador desligar
 comando dd criatura registrar parar
 comando dd criatura medida desligar
-comando save-all flush
 sincronizar 600
 sair

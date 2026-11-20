@@ -111,7 +111,7 @@ comando dd criatura diretor
 comando dd criatura medida estado
 comando dd teste jogador desligar
 # ---------------------------------------------------------------- a noite 5: dentro do escritório, parado
-comando dd decoracao ir escritorio
+comando dd decoracao ir escritorio 0
 sincronizar 6000
 comando gamemode creative
 sobrevivencia
@@ -152,6 +152,5 @@ comando dd criatura medida estado
 comando dd teste jogador desligar
 comando dd criatura registrar parar
 comando dd criatura medida desligar
-comando save-all flush
 sincronizar 600
 sair
