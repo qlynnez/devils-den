@@ -136,6 +136,17 @@ public class GameTestsV4 implements FabricGameTest {
 		return c;
 	}
 
+	/**
+	 * Veste a peça e já aplica os atributos dela (a armadura): o jogo só os aplica no tique do ser vivo ({@code LivingEntity.tick}, o
+	 * {@code detectEquipmentUpdates}, {@code :2252} e {@code :2344-2389}), e o jogador de teste não tica (a conexão é falsa: o {@code doTick}
+	 * nunca roda). Sem isto, a armadura vestida não protege (o 3º expresso, 20/11/2026: o golpe com e sem a armadura saiu igual).
+	 */
+	static void vestir(ServerPlayer jogador, EquipmentSlot encaixe, net.minecraft.world.item.Item peca) {
+		ItemStack item = new ItemStack(peca);
+		jogador.setItemSlot(encaixe, item);
+		jogador.getAttributes().addTransientAttributeModifiers(item.getAttributeModifiers(encaixe));
+	}
+
 	/** Um jogador em sobrevivência que ergue o escudo de verdade (o {@code isBlocking} sem os 5 tiques do uso: o jogador de teste não tica). */
 	static ServerPlayer jogadorDeEscudo(GameTestHelper ajudante, AtomicBoolean erguido) {
 		ServerLevel level = ajudante.getLevel();
@@ -393,10 +404,11 @@ public class GameTestsV4 implements FabricGameTest {
 					c.doHurtTarget(jogador);
 					perdas[0] = antes - jogador.getHealth();
 					ajudante.assertTrue(perdas[0] >= 3.0F - 1.0E-3F && perdas[0] <= 6.0F + 1.0E-3F, "sem armadura, de 3 a 6: " + perdas[0]);
-					jogador.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-					jogador.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
-					jogador.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
-					jogador.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+					vestir(jogador, EquipmentSlot.HEAD, Items.IRON_HELMET);
+					vestir(jogador, EquipmentSlot.CHEST, Items.IRON_CHESTPLATE);
+					vestir(jogador, EquipmentSlot.LEGS, Items.IRON_LEGGINGS);
+					vestir(jogador, EquipmentSlot.FEET, Items.IRON_BOOTS);
+					ajudante.assertTrue(jogador.getArmorValue() == 15, "a armadura de ferro inteira não conta 15: " + jogador.getArmorValue());
 					jogador.setHealth(jogador.getMaxHealth());
 				})
 				.thenIdle(25)
@@ -462,18 +474,26 @@ public class GameTestsV4 implements FabricGameTest {
 		}
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(2, 1, 2), 0.0F);
 		jogador.setShiftKeyDown(true);
-		// ela a 10 blocos, de costas para ele (olhando para +z), parada no lugar (a velocidade 0: só os sentidos)
+		// ela a 10 blocos, de costas para ele (olhando para +z), parada no lugar (a velocidade 0: só os sentidos). ⚑ Sem os sentidos até a sala
+		// escurecer: o motor de luz leva alguns tiques para tirar a luz do céu da sala recém-fechada, e nesses tiques ele estava na penumbra
+		// da meia-noite (a luz 4: agachado, 12 blocos), e ela o achava a 10 (o 3º expresso, 20/11/2026)
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(2, 1, 12), 4106L);
 		limpar(ajudante, c);
+		c.setNoAi(true);
 		c.setYRot(0.0F);
 		c.setYHeadRot(0.0F);
 		c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
-		c.ordenar(Ordem.PROCURAR);
 		AtomicLong tocha = new AtomicLong(-1);
 		ajudante.startSequence()
 				// a luz da sala fechada se apaga em alguns tiques (o motor de luz)
 				.thenWaitUntil(() -> ajudante.assertTrue(Percepcao.luzNosOlhos(ajudante.getLevel(), jogador) <= Percepcao.ESCURO_ATE,
 						"a sala ainda não está escura: " + Percepcao.luzNosOlhos(ajudante.getLevel(), jogador)))
+				.thenExecute(() -> {
+					// a sala escura: os sentidos ligam, e ela procura
+					ajudante.assertTrue(c.getTarget() == null, "ela já tinha alvo antes de ligar os sentidos");
+					c.setNoAi(false);
+					c.ordenar(Ordem.PROCURAR);
+				})
 				.thenExecuteFor(60, () -> {
 					por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
 					ajudante.assertTrue(c.getTarget() == null, "agachado no escuro a 10 blocos, ela o achou");
