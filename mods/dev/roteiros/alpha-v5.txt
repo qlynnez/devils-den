@@ -1,0 +1,46 @@
+# A V5 da Alpha jogável, pacote 1 (20/11/2026): o diretor e a noite como jogo, numa NOITE NATURAL (nenhum comando de tempo dentro dela, para
+# a noite contar). O mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, a 1.000 blocos do ponto de nascer. O jogador fica
+# parado, em sobrevivência; sem a V4 no ramo, a criatura não anda nem bate (a caça é da V4): o que esta noite prova é o HORÁRIO do diretor
+# (o chamado, a revelação, os sinais, os vultos, a caçada de ensino, as distâncias e a luz do nascer, o Medo, o título, o fim da noite, o kit).
+# As provas: as linhas "[noite] ..." e "[dd] criatura diretor: ..." do log, o CSV saida/alpha_v5/noite.csv e, depois, os entities/*.mca do
+# save (o lab/entidades_no_save.py): nenhum id devilsden_criaturas:*.
+distancia 12
+mundo teste_alpha_v5 20261003
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura registrar alpha_v5
+# 1. longe do ponto de nascer do mundo (a ≥ 24 dele), no chão; em sobrevivência (só ela conta a noite)
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+comando gamemode survival
+# com a caça da V4, ela persegue e bate: a Resistência V (o dano zero) mantém o jogador parado vivo; ele segue em sobrevivência
+comando effect give @s minecraft:resistance 1000000 4 true
+# 2. o relógio de DIA, antes do chamado (o salto de dia não mexe na noite que vem)
+comando time set 11500
+sincronizar 100
+esperar 100
+comando dd criatura diretor
+# 3. o chamado (11.800), a revelação da N1 (12.650 a 13.100), o título "Noite 1" (13.000), a 1ª pista
+esperar 1200
+comando dd criatura diretor
+esperar 1000
+comando dd criatura contar 128
+comando dd criatura diretor
+# 4. os sinais, os vultos e a caçada de ensino (nasce de 180 a 360 s depois das 13.000)
+esperar 2400
+comando dd criatura diretor
+esperar 2400
+comando dd criatura contar 128
+comando dd criatura diretor
+esperar 2400
+comando dd criatura diretor
+# 5. o fim da noite (23.000 todas cavam; 23.459 "Noite 1 sobrevivida — recorde: 1")
+esperar 2400
+comando dd criatura diretor
+esperar 1000
+comando dd criatura contar 128
+comando dd criatura diretor
+comando dd criatura registrar parar
+comando save-all flush
+sincronizar 600
+sair
