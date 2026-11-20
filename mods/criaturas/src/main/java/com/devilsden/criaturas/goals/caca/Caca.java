@@ -91,6 +91,8 @@ public final class Caca {
 	public static final double ESPREITA_CACA_A = 6.0;
 	/** Na volta, ela retoma o último alvo a até 64 blocos. */
 	public static final double RETOMA_ATE = 64.0;
+	/** Quem anda para longe dela a 2 blocos/s ou mais foge (o bote sem o aviso parado e sem o recobrar). */
+	public static final double FOGE_DESDE = 0.1;
 	/** A barulhenta: o grito ao achar o alvo a mais de 16 blocos e a cada 15 a 25 s caçando. */
 	public static final double GRITO_DE_LONGE = 16.0;
 	public static final int GRITO_MIN = 300;
@@ -136,6 +138,11 @@ public final class Caca {
 	private int proximoDano;
 	// os fogos sem a volta mudada (a Q14 desligada)
 	private int fogosSemAVolta;
+	// o alvo em movimento (a posição a cada tique e a velocidade suavizada, em blocos por tique): quem foge
+	@Nullable
+	private Vec3 posDoAlvoAntes;
+	private Vec3 velDoAlvo = Vec3.ZERO;
+	private long tiqueDoAlvo = Long.MIN_VALUE;
 	// a barulhenta e a paciente
 	private long proximoGrito = -1;
 	private long esperaAte = -1;
@@ -193,8 +200,10 @@ public final class Caca {
 		if (!f.andando()) {
 			this.presenca = 0;
 			this.emBote = false;
+			this.posDoAlvoAntes = null;
 			return;
 		}
+		this.seguirOAlvo();
 		if ((this.agora + this.c.getId()) % PERCEBE_A_CADA == 0) {
 			this.perceber(f);
 		}
@@ -278,6 +287,43 @@ public final class Caca {
 						alvo.getName().getString(), alvo.distanceTo(this.c), this.c.getSemente()));
 			}
 		}
+	}
+
+	/** A posição do alvo a cada tique e a velocidade dele, suavizada (o jogador sintético anda pelo {@code move}: a posição é a verdade). */
+	private void seguirOAlvo() {
+		LivingEntity alvo = this.c.getTarget();
+		if (alvo == null) {
+			this.posDoAlvoAntes = null;
+			this.velDoAlvo = Vec3.ZERO;
+			return;
+		}
+		Vec3 p = alvo.position();
+		if (this.posDoAlvoAntes != null && this.agora == this.tiqueDoAlvo + 1) {
+			Vec3 v = p.subtract(this.posDoAlvoAntes);
+			this.velDoAlvo = v.lengthSqr() > 4.0 ? Vec3.ZERO : this.velDoAlvo.scale(0.6).add(v.scale(0.4));
+		} else {
+			this.velDoAlvo = Vec3.ZERO;
+		}
+		this.posDoAlvoAntes = p;
+		this.tiqueDoAlvo = this.agora;
+	}
+
+	/**
+	 * O alvo FOGE: anda para longe dela a {@link #FOGE_DESDE} blocos por tique ou mais (2 blocos/s; a calibração da V5-p2: contra quem foge, o
+	 * aviso parado e o recobrar a faziam perder distância a cada ciclo, e o corredor nunca era pego).
+	 */
+	public boolean alvoFoge() {
+		LivingEntity alvo = this.c.getTarget();
+		if (alvo == null) {
+			return false;
+		}
+		double dx = alvo.getX() - this.c.getX();
+		double dz = alvo.getZ() - this.c.getZ();
+		double d = Math.sqrt(dx * dx + dz * dz);
+		if (d < 1.0E-3) {
+			return false;
+		}
+		return (this.velDoAlvo.x * dx + this.velDoAlvo.z * dz) / d >= FOGE_DESDE;
 	}
 
 	/** O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. */

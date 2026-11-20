@@ -44,6 +44,11 @@ public final class MetaDaInvestida extends Goal {
 
 	public static final double BOTE_DE = 3.0;
 	public static final double BOTE_ATE = 7.0;
+	/**
+	 * Contra quem FOGE (a calibração da V5-p2, 20/11/2026): o aviso ANDANDO (ela segue na velocidade da caça; o giro, o evento 102, avisa do
+	 * mesmo jeito) a até 5 blocos, e nenhum recobrar parado depois do bote. O aviso parado e o recobrar, só contra quem não foge.
+	 */
+	public static final double BOTE_EM_QUEM_FOGE = 5.0;
 	public static final int AVISO_MIN = 12;
 	public static final int AVISO_MAX = 20;
 	public static final int BOTE_MIN = 20;
@@ -81,6 +86,8 @@ public final class MetaDaInvestida extends Goal {
 	private int botesSeguidos;
 	private long trocaDePonto;
 	private boolean forcado;
+	/** O aviso de agora é andando (o alvo foge). */
+	private boolean avisoAndando;
 	/** O lado do flanco escolhido (+1, −1; 0 antes do 1º). */
 	private double lado;
 
@@ -159,7 +166,15 @@ public final class MetaDaInvestida extends Goal {
 			}
 			case FLANQUEAR -> this.flanquear(alvo, jogador, dist, caca, r, t);
 			case AVISO -> {
-				this.c.caca().pararANavegacao();
+				if (this.avisoAndando) {
+					// quem foge: o aviso andando, atrás dele, na velocidade da caça
+					if (t >= this.trocaDePonto) {
+						this.c.getNavigation().moveTo(alvo, caca.modificadorDaCaca());
+						this.trocaDePonto = t + 4;
+					}
+				} else {
+					this.c.caca().pararANavegacao();
+				}
 				if (t >= this.ate) {
 					this.comecarBote(caca, r);
 				}
@@ -172,6 +187,7 @@ public final class MetaDaInvestida extends Goal {
 					if (caca.jeito() == JeitoDaCaca.CORREDORA && this.botesSeguidos < 2) {
 						// a corredora: o 2º bote logo em seguida, com um aviso curto
 						caca.setEmBote(false);
+						this.avisoAndando = caca.alvoFoge();
 						this.mudar(Passo.AVISO, AVISO_MIN / 2);
 						caca.marcarAviso();
 						this.c.emitir(EventosDaCriatura.GIRO);
@@ -238,13 +254,24 @@ public final class MetaDaInvestida extends Goal {
 			return;
 		}
 		boolean linhaLivre = Percepcao.linhaLivre(this.c, this.c.getEyePosition(), alvo.getEyePosition());
+		boolean foge = caca.alvoFoge();
 		if (dist <= ALCANCE_DO_GOLPE) {
-			this.c.caca().pararANavegacao();
+			if (!foge) {
+				this.c.caca().pararANavegacao();
+			}
 			this.golpear(alvo, t, r, false);
-			return;
+			if (!foge) {
+				return;
+			}
 		}
-		if (linhaLivre && (this.forcado ? dist <= BOTE_ATE + 2.0 : dist >= BOTE_DE && dist <= BOTE_ATE)) {
-			this.comecarAviso(r);
+		if (foge) {
+			// quem foge: o aviso andando, de mais perto (o bote o alcança), e a caça não para
+			if (linhaLivre && dist <= BOTE_EM_QUEM_FOGE) {
+				this.comecarAviso(r, true);
+				return;
+			}
+		} else if (linhaLivre && (this.forcado ? dist <= BOTE_ATE + 2.0 : dist >= BOTE_DE && dist <= BOTE_ATE)) {
+			this.comecarAviso(r, false);
 			return;
 		}
 		if (this.c.getNavigation().isDone() || t >= this.trocaDePonto) {
@@ -264,7 +291,7 @@ public final class MetaDaInvestida extends Goal {
 		}
 		double angulo = Percepcao.anguloNoChao(jogador, this.c.position());
 		if (angulo >= NAS_COSTAS && dist <= BOTE_ATE + 1.0) {
-			this.comecarAviso(r);
+			this.comecarAviso(r, caca.alvoFoge());
 			return;
 		}
 		if (t >= this.ate) {
@@ -309,8 +336,11 @@ public final class MetaDaInvestida extends Goal {
 		this.fugirDe(alvo.position(), caca.modificadorDaCaca());
 	}
 
-	private void comecarAviso(RandomSource r) {
-		this.c.caca().pararANavegacao();
+	private void comecarAviso(RandomSource r, boolean andando) {
+		this.avisoAndando = andando;
+		if (!andando) {
+			this.c.caca().pararANavegacao();
+		}
 		this.mudar(Passo.AVISO, AVISO_MIN + r.nextInt(AVISO_MAX - AVISO_MIN + 1));
 		this.c.caca().marcarAviso();
 		this.c.emitir(EventosDaCriatura.GIRO);
@@ -325,6 +355,12 @@ public final class MetaDaInvestida extends Goal {
 
 	private void recobrar(Caca caca, RandomSource r) {
 		caca.setEmBote(false);
+		if (caca.alvoFoge()) {
+			// quem foge: nada de recobrar parado (ela perderia a distância que o bote ganhou)
+			this.botesSeguidos = 0;
+			this.mudar(Passo.APROXIMAR, 0);
+			return;
+		}
 		this.c.caca().pararANavegacao();
 		this.mudar(Passo.RECOBRAR, RECOBRAR_MIN + r.nextInt(RECOBRAR_MAX - RECOBRAR_MIN + 1));
 	}
