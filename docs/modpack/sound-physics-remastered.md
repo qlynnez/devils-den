@@ -77,6 +77,15 @@ na oclusão. A tabela, o porquê de cada valor e a medida estão em `docs/design
 - **O Dynamic Surroundings** (fora do pack): no 1.20.4 os dois brigavam pelo mesmo método de áudio, até o DS 1.20.4-0.0.8 (24/12/2023).
 - **Outros:** o Flashback perde os passos da gravação (#297); o Etched não toca a música; o "Sounds" com o "Make Bubbles Pop" (#232).
 
+## O nosso teste (20/11/2026, a S1; o detalhe e os números no doc 23 do som)
+
+- **Carrega no jogo de teste** (a chave `-Pdevilsden.som` do `mods/dev/build.gradle`): "Loading 69 mods" com o
+  `sound_physics_remastered 1.20.1-1.5.1`; "EFX Extension recognized", "Max auxiliary sends: 4", os 4 slots e "EFX ready"; nenhum
+  "Mixin apply failed" nem exceção do mod nas aberturas com ele; as 15 linhas por tag leram sem aviso.
+- **O eco:** com o mod, o RT60 de um estalo no quarto, na igreja, no mercado, no túnel do metrô e nas salas de prova é maior que o do ar
+  livre (o EDT de 0,07 a 1,2 s contra 0,031 s); sem o mod, todo lugar soa igual ao ar livre.
+- **O custo:** ver o doc 23 (a S1, "O custo").
+
 ## Por que está no pack
 
 O pedido 3 do dono ([[pedido-alpha-jogavel]]): o eco e a reverberação. Descartados: o eco nosso por mixin no áudio, as variantes já

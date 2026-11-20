@@ -1,7 +1,7 @@
 ---
-title: O som da Alpha — o material de cada bloco (a S0) e o vento que não se repete (a S2), os sons da criatura (a V6); o eco (a S1) depois
+title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
 atualizado: 20/11/2026
-cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo)
+cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
 # O som da Alpha (a frente S0, 20/11/2026)
@@ -10,7 +10,7 @@ O pedido do dono está em [[../design/03-alpha-jogavel]]: "Atualmente, essa ques
 blocos de decoração do modpack de decoração vão fazer, barulhos metálicos. Blocos e decorações de madeira vão fazer barulho de madeira"
 (`:87-89`). A S0 dá a cada bloco o som do material dele, em 2 pacotes: o 1 fez a estimativa no lab e a lista das dúvidas; o 2 gravou
 os registros em Java (o núcleo, a decoração, as Ruínas e o Carros), as tags e a medida. A lista executável é a `docs/design/estudos/alpha-jogavel/lista-s0.md`; o pedido, `pedidos/S0.md`; o plano, a 2.3 do
-`plano.md`. Tudo além das palavras do dono é **PROPOSTA do agente**. O eco (a S1) e o vento (a S2) entram nesta página quando chegarem.
+`plano.md`. Tudo além das palavras do dono é **PROPOSTA do agente**. O vento (a S2), os sons da criatura (a V6) e o eco (a S1) têm a seção deles nesta página.
 
 ## O som de cada material (a S0)
 
@@ -884,3 +884,232 @@ escritor "wave"; os trechos medidos pelo `python lab/analisa_som.py tudo <BD>/ru
 A prancha: `docs/design/estudos/alpha-jogavel/v6-rodada-2.png` (os 6 trechos, de 0 a 8 kHz). O kit de escuta do dono com o som do JOGO (os
 10 trechos, os WAV e os espectrogramas, com o `OUVIR.txt`): `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit-jogo\` (fora do Git).
 O eco (dentro e fora de casa) não está aqui: é da S1, e o jogo de teste não tem o Sound Physics.
+
+## O eco (a S1)
+
+O pedido do dono, de 19/11/2026 ([[../design/03-alpha-jogavel]], `:84-86`): "dentro de um espaço fechado, o barulho dos seus passos faz
+eco, e o barulho da criatura exibindo algum som também faz eco. Tem essa questão da reverberação". A S1 o faz com um mod de fora, o
+**Sound Physics Remastered** (a ficha: [[../modpack/sound-physics-remastered]]), com o preset nosso; nenhum código nosso muda. O
+pedido é `pedidos/S1.md`; a lista, `lista-s1.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+### S1.1 Por que o jogo não tinha eco (FATO)
+
+O 1.20.1 não usa o EFX do OpenAL (0 ocorrências de `EXTEfx`): o som só cai com a distância, em linha reta (`Channel.java:113-118`). A sala
+fechada soa igual ao ar livre. O Sound Physics liga o EFX: 4 slots de reverberação (do curto ao longo) e os filtros passa-baixa, e acha,
+por raios que saem de cada som (32 raios, 4 rebatidas), quanto de cada slot o som recebe, o quanto ele chega abafado pelos blocos no meio
+do caminho e de onde ele parece vir.
+
+### S1.2 O mod no jogo de teste (a chave `-Pdevilsden.som`)
+
+    gradlew.bat :dev:runClient -Pdevilsden.som                 o 1.5.1 (o principal)
+    gradlew.bat :dev:runClient -Pdevilsden.som=1.4.10          a reserva
+    gradlew.bat :dev:runClient -Pdevilsden.som=1.5.1,passos    e o Presence Footsteps (só o teste da S1)
+
+- O bloco "a S1" no fim do `mods/dev/build.gradle`: o `modLocalRuntime files(...)` do jar do cache dos mods de fora
+  (`C:\Users\pedro\.devilsden-build\cache-mods\`, o `manifesto.json` com o sha512; a variável DEVILSDEN_CACHE_MODS troca a pasta). Nada se
+  baixa: o build segue `--offline`. Sem a chave, nada muda. O jar falta, o Gradle para com "a S1: falta ... no cache".
+- O `rodada_em.sh` passa a chave ao Gradle (o B0): `bash rodada_em.sh <worktree> <BD> -Pdevilsden.som <roteiro>`.
+- **A config no jogo de teste** é a do `run/config/sound_physics_remastered/` da pasta de build (a `DEVILSDEN_BUILD`): o mod não lê o
+  `pack/`. Para medir com o preset, copie os 4 arquivos do `pack/config/yosbr/config/sound_physics_remastered/` para lá antes da rodada.
+
+### S1.3 O preset do Devils Den (`pack/config/yosbr/config/sound_physics_remastered/`)
+
+O Sound Physics lê o arquivo, junta os padrões que faltam e o reescreve inteiro, em ordem e com os comentários dele (o
+`BlockSoundConfigBase.load` e o `saveSync` do 1.5.1, lidos no jar; sem data no arquivo). **O preset que vai ao pack é o arquivo como o mod
+o reescreve** (copiado do `run/config` depois do ensaio): a 1ª abertura do jogador não muda nada nele.
+
+| o arquivo | o que tem |
+|---|---|
+| `soundphysics.properties` | os padrões do mod, todos à vista: o `reverb_gain` 1,0 ("padrão", a Q38), os 32 raios e as 4 rebatidas, o `evaluate_ambient_sounds` falso (os fundos `ambient.*` da S2 ficam sem o eco), o `level_clone_range` 4, o `performance_logging` desligado |
+| `reflectivity.properties` | os padrões por SoundType e as 15 linhas por tag (a tabela abaixo) |
+| `occlusion.properties` | o mesmo, com a oclusão |
+| `sound_rates.properties` | **não vai:** nada a mudar (a linha `tempestade.rajada=0` do plano perdeu o sentido: a S2 toca a rajada nova na abertura); o mod o escreve inteiro na 1ª abertura (1.530 linhas, uma por evento de som; os 50 nossos em -1, sem limite; o trovão, a chuva e os chifres de cabra do jogo em 0) |
+
+**As linhas por tag** (as 15 tags `#devilsden_nucleo:som/*` da S0: 555 blocos nos três mods). O mod procura o id do bloco, depois a tag,
+depois o SoundType e por fim o padrão (0,5 e 1,0): a tag vale sobre o SoundType. O SoundType nosso (o vidro, o plástico, o papel, a
+borracha, o saco) não tem nome no mapa do mod e cairia no padrão sem a linha. **O bloco que está em mais de uma tag** (46 dos 555: o
+móvel que muda de material com o estado) fica com a 1ª em ordem alfabética (o mapa das tags é ordenado pela linha:
+`BlockDefinition.compareTo`): o chapa + o plástico fica chapa, o metal miúdo + o plástico fica metal miúdo.
+
+| tag | blocos | o SoundType (S0) | o mod daria | refletividade | oclusão | por quê |
+|---|---|---|---|---|---|---|
+| `som/aco_pesado` | 36 | NETHERITE_BLOCK | 1,5 e 1,0 | 1,5 | 1,0 | o aço grosso reflete como a pedra (o valor do mod) |
+| `som/chapa` | 181 | COPPER | 1,25 e 1,0 | 1,25 | 1,0 | a chapa reflete como o metal do mod |
+| `som/grade` | 11 | CHAIN | 0,5 e 0 | 0,3 | 0 | vazada: reflete pouco e não abafa |
+| `som/metal_miudo` | 26 | LANTERN | 0,5 e 1,0 | 0,75 | 0,5 | metal, mas pequeno |
+| `som/madeira` | 55 | WOOD | 0,4 e 1,0 | 0,4 | 1,0 | o valor do mod |
+| `som/madeira_leve` | 8 | BAMBOO_WOOD | 0,5 e 1,0 | 0,4 | 0,75 | madeira fina |
+| `som/madeira_velha` | 4 | NETHER_WOOD | 0,5 e 1,0 | 0,3 | 0,8 | a madeira podre de 200 anos é porosa |
+| `som/tecido` | 58 | WOOL | 0,1 e 1,5 | 0,1 | 1,5 | o estofado (o valor da lã no mod) |
+| `som/ceramica` | 9 | DECORATED_POT | 0,5 e 1,0 | 1,0 | 1,0 | a louça é dura (a pesquisa, §3.9) |
+| `som/vidro` | 17 | o nosso | 0,5 e 1,0 | 0,75 | 0,1 | o vidro do mod (GLASS) |
+| `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
+| `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
+| `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de areia e de cimento absorve e abafa |
+| `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra |
+
+(As contagens de blocos somam 613 linhas de tag: os 46 blocos de mais de um material contam em cada.)
+
+### S1.4 O que o mod pula, e o efeito no nosso som (FATO, lido no jar do 1.5.1)
+
+- **Os fundos `ambient.*`:** o padrão `^[a-zA-Z0-9_\-\.]+:ambient\..*$` no id do evento, com o `evaluate_ambient_sounds` falso: a cama do
+  vento, a gêmea de dentro e o assobio da S2 ficam como a S2 os fez. O log do `performance_logging` diz "Evaluated environment" também
+  para eles: a linha sai antes da conta, e o pulo é dentro dela (o `evaluateEnvironment` volta ao ambiente padrão).
+- **Processa:** os passos do jogador e da criatura, a voz dela, as rajadas novas da S2 (sem o `ambient.`: o abafado e o eco na abertura),
+  o `ruina.humor` e os sons dos blocos.
+- **O volume 0 de uma categoria** faz o JOGO não tocar o som (`SoundEngine.java:344-345`: "Skipped playing sound ..., volume was zero"): o mod nem o vê. Por isso as medidas do eco desligam o vento e o clima com o `volume`, e as do custo, não.
+
+### S1.5 O ensaio (20/11/2026, 16:33 a 16:42; o roteiro `alpha-s1-ensaio`)
+
+O jogo de teste com o 1.5.1 e o preset, o WAV do jogo (o `som_wav.sh`) e a máquina sozinha; o mundo `teste_alpha_s1_ensaio`, a semente
+20261003, a tela cheia de 1.920 × 1.200 (as opções do FPS de base).
+
+- **O mod no dev:** "Loading 69 mods" com o `sound_physics_remastered 1.20.1-1.5.1`; "OpenAL initialized on device Wave File Writer";
+  "EFX Extension recognized", "Max auxiliary sends: 4", os 4 slots e "EFX ready" (o EFX funciona no escritor "wave": o eco vai ao WAV).
+  **Nenhum** "Mixin apply failed", "InvalidInjectionException" nem exceção do mod; nenhum "Block definition ... not found" nem "Failed to
+  parse" (as 15 linhas por tag leram).
+- **O custo por som** (o `performance_logging`): 159 sons, a mediana 1,30 ms, a média 1,77, o p95 2,77, o pior 30,3 ms (o 1º, com o Java
+  ainda frio); a cópia do mundo ("Level Caching"), 0,08 ms em média. A conta corre na linha do som, fora da linha do desenho.
+- **O RT60 do chimbal** (o `analisa_som.py rt60`; o vento e o clima desligados; a faixa de 68 a 81 dB):
+
+  | o lugar | o EDT | o T20 | |
+  |---|---|---|---|
+  | o ar livre (o ermo, (289, 338)) | 0,031 s | 0,078 s | o chimbal seco |
+  | o quarto (o prédio em (-2711, -4643), 23 células, aberto de um lado) | 1,011 s | 2,829 s | |
+  | a igreja (em (-2762, -4663), 79 células, de madeira) | 0,074 s | 0,214 s | a madeira absorve: a refletividade 0,4 contra os 1,5 da pedra |
+  | o túnel do metrô (o terceiro trilho em (-2716,5; 54; -4639,5)) | 1,057 s | 2,859 s | |
+  | a sala de prova de pedra (9 × 6 × 9) | 1,194 s | 3,009 s | |
+  | o galpão de prova de pedra (31 × 12 × 31) | 0,757 s | 3,518 s | a sala grande, a cauda mais longa |
+
+  O rojão no ar livre tem a cauda dele (o EDT 1,25 s); dentro, a 3 s do chimbal, ele caía na cauda da sala (a análise junta os dois):
+  a medida passou a 5 s entre os estalos. **Nos 5 passos tocados** (0,5 s um do outro), fora saem 3 eventos com a cauda de ~0,6 s (a do
+  próprio arquivo); dentro, a cauda enche o vão e os 5 viram 1 só (o T20 de 2,1 a 3,1 s). **A criatura** (a voz `criatura.voz.aspera`,
+  de 1 a 2 s) toca dentro e fora, e o mod a avalia em ~1 ms; o RT60 de um som longo não é o da sala (a própria voz dura): o que prova é o
+  ouvido e o espectrograma (o kit).
+- **A rota:** a rua N-S em x = -2713,9 está livre de z = -4654 a -4594 (29,5 blocos em ~8 s para cada lado); para o leste e o oeste o
+  jogador para na calçada. No túnel, 6 blocos livres para o oeste (para a 6,2 blocos).
+
+### S1.6 A prova do eco: o RT60 com e sem o mod (20/11/2026, o roteiro `alpha-s1-medida`)
+
+O mesmo roteiro duas vezes, num mundo novo cada (`teste_alpha_s1_medida`, a semente 20261003), com o WAV do jogo e a máquina sozinha: com
+o mod e o preset (17:25 a 17:47) e sem ele (17:47 a 18:09). Em cada lugar: 3 chimbais e o rojão, 5 s um do outro (o vento, o clima e a
+música desligados); 5 passos de pedra tocados; a criatura parada (`NoAI`, a semente 20261143, a fase CACA) a poucos blocos; o jogador
+andando de verdade. Os lugares que o jogo acha: o quarto, a igreja e o mercado mais perto da avenida (`/dd decoracao ir`), o túnel do
+metrô, o ar livre do ermo e as duas salas de prova de pedra feitas ali (o `fill ... hollow`).
+
+**O RT60 dos chimbais** (a mediana dos 3; o `analisa_som.py rt60`, a integral de Schroeder; a faixa de 68 a 81 dB):
+
+| o lugar | SEM o mod: o EDT e o T20 | COM o mod: o EDT e o T20 |
+|---|---|---|
+| o ar livre | 0,031 e 0,079 s | 0,031 e 0,078 s |
+| o quarto | 0,031 e 0,079 s | **1,011 e 2,829 s** |
+| a igreja | 0,031 e 0,079 s | **0,074 e 0,214 s** (a madeira absorve) |
+| o mercado | 0,031 e 0,079 s | **0,418 e 2,920 s** |
+| o túnel do metrô | 0,031 e 0,079 s | **1,156 e 3,000 s** |
+| a sala de pedra (9 × 6 × 9) | 0,031 e 0,079 s | **1,194 e 3,008 s** |
+| o galpão de pedra (31 × 12 × 31) | 0,031 e 0,079 s | **0,757 e 3,524 s** |
+
+- **Sem o mod, todo lugar soa igual ao ar livre** (o chimbal seco, os mesmos 0,031 e 0,079 s): o jogo puro não tem eco. **Com o mod, todo
+  lugar fechado tem a cauda maior que a do ar livre**, e o ar livre não muda. O critério da lista passa nos 6 lugares fechados; a igreja
+  é a de cauda curta (2,4 vezes o EDT do ar livre; 2,7 vezes o T20).
+- **Os passos tocados:** sem o mod, 3 a 5 eventos separados por trecho, com a cauda de 0,6 a 0,7 s (a do próprio arquivo); com o mod, nos
+  lugares fechados a cauda enche o vão de 0,5 s e os 5 passos viram 1 evento só (o T20 de 2,2 a 3,0 s; na igreja, curto).
+- **A criatura:** sem o mod, a voz dela sai igual em todo lugar (a mesma semente: o EDT 4,59 e o T20 1,67 s em todos); com o mod, o T20
+  dela dentro vai a 2,0 a 3,1 s (o ar livre segue em 1,67). A voz é longa: o número é a cauda da voz mais a da sala.
+- **O jogador andando** (o `andar`): o mesmo desenho; o ouvido do dono decide (o kit).
+- A prancha dos espectrogramas (sem o mod à esquerda, com ele à direita; os 7 lugares):
+  `docs/design/estudos/alpha-jogavel/s1-eco-com-e-sem.jpg`.
+
+### S1.7 Os 3 presets (Q38: "sutil", "padrão" ou "catedral") e o kit de escuta
+
+O mesmo trecho (o roteiro `alpha-s1-kit`, o mesmo do fim do `alpha-s1-medida`) com o `reverb_gain` 0,7 (sutil, 18:37), 1,0 (padrão: o
+da medida com o mod) e 1,4 (catedral, 18:46); o preset é trocado no `run/config` fora do jogo, entre as aberturas. **O padrão vale até a
+resposta do dono.**
+
+| o lugar | sem o mod | sutil (0,7) | padrão (1,0) | catedral (1,4) |
+|---|---|---|---|---|
+| o ar livre | 0,031 / 0,079 | 0,031 / 0,079 | 0,031 / 0,078 | 0,031 / 0,078 |
+| o quarto | 0,031 / 0,079 | 0,445 / 2,603 | 1,011 / 2,829 | 1,309 / 3,012 |
+| a igreja | 0,031 / 0,079 | 0,047 / 0,140 | 0,074 / 0,214 | 0,091 / 0,292 |
+| o mercado | 0,031 / 0,079 | 0,111 / 2,569 | 0,418 / 2,920 | 0,817 / 3,105 |
+| o túnel do metrô | 0,031 / 0,079 | 0,620 / 2,805 | 1,156 / 3,000 | 1,478 / 3,156 |
+| a sala de pedra | 0,031 / 0,079 | 0,647 / 2,812 | 1,194 / 3,008 | 1,523 / 3,165 |
+| o galpão de pedra | 0,031 / 0,079 | 0,100 / 3,402 | 0,757 / 3,524 | 1,546 / 3,603 |
+
+(O EDT / o T20 dos chimbais, em segundos.) **O `reverb_gain` muda o VOLUME da cauda, não o tempo dela:** o EDT (o começo da queda, onde
+o som direto pesa) cresce do sutil ao catedral em todo lugar fechado; o T20 (o fim da cauda) fica perto de 2,6 a 3,6 s nos três, porque
+o tempo de cada slot de reverberação é do mod. Para uma cauda mais curta, o caminho seria a refletividade (as linhas por tag e o
+`default_block_reflectivity`) ou o `reverb_distance`, não o ganho (PROPOSTA: inferido do código, não medido).
+
+**O kit de escuta** (fora do OneDrive, para o dono ouvir de fone): `C:\Users\pedro\.devilsden-build\kit-escuta\S1\` (o
+`analisa_som.py kit`): os WAV e os espectrogramas numerados e o `OUVIR.txt`; o ar livre de referência e, para o quarto (os estalos e o
+jogador andando), o túnel do metrô (a criatura) e o galpão (o jogador andando), a ordem sem o eco, sutil, padrão e catedral.
+
+### S1.8 O custo no FPS
+
+**A rota** (o roteiro `alpha-s1-custo`, a parte do FPS do `alpha-s1-medida`): o `medir_fps 300` livre (sem o VSync e sem o teto, a
+interface escondida) andando a rua N-S da avenida do FPS de base em x = -2713,9 (as pernas para o norte chegam em ~8 s; as para o sul param
+na calçada em z = -4623,9: a mesma coisa nas duas rodadas, o mundo é o mesmo) e, no túnel do metrô, as idas e voltas de 5 blocos. O som
+ligado (o vento, os passos; a música desligada). A mesma tela cheia de 1.920 × 1.200, 12 chunks, o Detalhado.
+
+**O par com o escritor wave** (o WAV do jogo, como as medidas do som; 18:09 a 18:37, a máquina sozinha):
+
+| | com o mod | sem o mod | a perda |
+|---|---|---|---|
+| a avenida: o FPS médio | 44,7 (a mediana 21,73 ms) | 57,6 (16,81 ms) | **22%** |
+| o túnel do metrô: o FPS médio | 40,0 (24,00 ms) | 54,0 (17,68 ms) | **26%** |
+
+- A perda é a mesma em cada janela de 30 s (a avenida: 43,6 a 45,7 com, 56,4 a 59,1 sem): não é ruído nem um pedaço ruim; a distribuição
+  inteira anda (o p5 de 14,7 para 18,4 ms, o p95 de 21,4 para 28,2 ms). A placa gasta o mesmo (~10 ms por quadro nos dois): o que cresce
+  é o lado da CPU.
+- **O que o mod mede de si** é pouco: a conta de cada som 0,72 ms em média, na linha do som ("Sound engine"), ~1,2 som por segundo; a
+  cópia do mundo ("Level Caching"), 0,077 ms ~1 vez por segundo na linha do desenho. O custo que aparece no quadro não está no que o
+  `performance_logging` conta.
+- ⚠ **A 1ª medida do par (o `alpha-s1-medida`) não vale para o custo:** a rodada sem o mod abriu em janela de 854 × 480 (a tela cheia
+  falhou; o `options.txt` dizia `fullscreen:true`), e a com o mod, na tela cheia. O par de cima foi refeito na mesma tela.
+
+**As variantes** (o roteiro `alpha-s1-custo-curto`: a mesma rota, 2 min por lugar; o som no dispositivo de verdade, sem o escritor):
+⏳VARIANTES⏳
+
+### S1.9 O Presence Footsteps (Q40: "entra se o teste com a criatura passar")
+
+⏳PASSOS⏳
+
+### S1.10 Os contratos
+
+| com | o quê |
+|---|---|
+| a S0 (os materiais) | as 15 tags `#devilsden_nucleo:som/*` são a chave das linhas da refletividade e da oclusão. Um material novo no fim do enum pede a linha nos dois arquivos do preset (senão cai no padrão do mod, 0,5 e 1,0). O bloco que muda de tag muda de eco sem tocar no preset |
+| a S2 (o vento) | os fundos com o `ambient.` (a cama, a gêmea, o assobio) ficam fora do mod; a rajada nova e o `ruina.humor`, sem o prefixo, ganham o eco e o abafado da sala. O prefixo é o contrato: um fundo novo sem ele passa a ecoar |
+| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). Nada a fazer do lado dela |
+| a P1 (o pacote) | o manifesto declara o Sound Physics Remastered (a CurseForge 535489, o arquivo 7032237 do 1.5.1; o Modrinth `qyVF9oeo`, a versão `sCsWXt85`) e o pack leva os 3 arquivos do preset em `config/yosbr/config/sound_physics_remastered/`; a página leva o aviso do Linux com o JACK (o contorno: a variável ALSOFT_DRIVERS valendo pulse) |
+| a G0 e a G1 (os gráficos) | o Sound Physics não foi testado junto do Sodium e do Iris (nenhuma issue achada no Windows); o custo dele no FPS soma ao deles |
+| a família build | o bloco "a S1" no fim do `mods/dev/build.gradle` (o diff na passagem); a G0 põe um bloco irmão para o Sodium e o Iris |
+
+### S1.11 Onde quebra, e como se percebe
+
+- **O mod não carrega** (o jar fora do cache, outra versão do Loom): o Gradle para com "a S1: falta ... no cache"; sem o "EFX ready" no log,
+  o jogo abriu sem o eco.
+- **Uma linha por tag com erro de digitação:** o log diz "Block definition ... not found" (a tag que não existe) ou "Failed to parse value
+  of ..." (o número), e o bloco cai no SoundType.
+- **O preset do pack não chega ao jogador:** o YOSBR só copia o arquivo que o jogador ainda não tem (a atualização do pack não troca um
+  `config/sound_physics_remastered/` antigo). Para mudar o preset de quem já jogou, o nome do arquivo não muda: é o próprio jogador, ou o
+  YOSBR com outra regra (a P1).
+- **O teste com o volume 0:** a categoria em 0 faz o jogo NÃO tocar o som (`SoundEngine.java:344-345`): o mod nem o vê. A medida do eco
+  desliga o vento e o clima; a do custo, não.
+- **A tela cheia que não abre:** o `medir_fps` diz o tamanho da janela no log ("854x480" em vez de "1920x1200 tela cheia"): a medida
+  dessa abertura não compara com as outras (o caso de 20/11/2026).
+- **O RT60 de dois estalos perto:** a 3 s, o 2º estalo cai na cauda da sala e a análise junta os dois; 5 s entre eles.
+
+### S1.12 Como rodar
+
+    gradlew.bat :dev:runClient -Pdevilsden.som                 (na pasta mods/; o jogo de teste com o mod)
+    bash .../maquina_sozinha.sh S1 bash .../som_wav.sh <BD> bash .../rodada_em.sh <worktree> <BD> -Pdevilsden.som alpha-s1-medida
+    python lab/analisa_som.py tudo <BD>/s1/com            (o RT60 de cada trecho: o rt60.csv e o analise.csv)
+    python lab/analisa_som.py kit <lista> --saida C:/Users/pedro/.devilsden-build/kit-escuta/S1
+
+Os roteiros: `alpha-s1-ensaio` (o 1º olhar: as fotos, a rota, os lugares), `alpha-s1-medida` (o custo de 5 min e o kit), `alpha-s1-kit`
+(só o kit: um preset por abertura), `alpha-s1-custo` (só o custo de 5 min) e `alpha-s1-custo-curto` (o custo de 2 min, as variantes).
+O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`; o `performance_logging`
+ligado só lá).
