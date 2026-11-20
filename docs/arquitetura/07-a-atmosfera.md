@@ -34,13 +34,16 @@ se a Terra sair do pack, a Atmosfera fica sem onde agir, mas nada quebra.
 | neblina_da_manha | os cinco | onde há neblina de manhã |
 | vento | os quatro não vulcânicos | onde o motor do vento toca (o vulcânico mantém o som dele) |
 | cinzas_no_ar | os quatro não vulcânicos | cinzas leves no ar (o vulcânico tem as dele, mais densas) |
+| humor_das_ruinas | os cinco | o humor do escuro: o estalo da estrutura, o entulho longe, o vento pela fresta (no lugar do `ambient.cave`) |
 
 As entradas são `"required": false`: sem a Terra, as tags ficam vazias.
 
 ### O que muda nos biomas (BiomasAtmosfera)
 A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
 - liga a chuva na tag chuva_acida;
-- põe cinzas brancas leves no ar (0,006).
+- põe cinzas brancas leves no ar (0,006);
+- troca o humor do escuro (o `ambient.cave` do jogo, o `mood_sound`) pelo humor das ruínas (`devilsden_atmosfera:ruina.humor`),
+  na tag humor_das_ruinas (os cinco biomas), com as mesmas regras do jogo (~5 min de escuro total; a S2 da Alpha, 20/11/2026).
 
 Até 20/11/2026 ela também punha o vento (`devilsden_atmosfera:ambiente.vento`) como o laço de fundo do bioma: o mesmo arquivo
 de 12 s, ~300 vezes por hora, no volume cheio também dentro de casa. Desde a S2 da Alpha (o pacote 2), o vento é o motor do cliente
@@ -125,6 +128,12 @@ de 12 s, ~300 vezes por hora, no volume cheio também dentro de casa. Desde a S2
   vento`, a síntese em `lab/vento/sintese.py`, em `sounds/vento/`, com o `manifesto.json`); o pacote 2 é o motor que os toca (a
   seção abaixo). Os 6 sons de hoje ficam, iguais byte a byte; o `ambiente.vento` e o `tempestade.rajada` seguem no registro, sem
   uso no código (o "antes" do kit de escuta: `/playsound devilsden_atmosfera:ambiente.vento ambient @s`).
+- **O humor das ruínas** (a S2 da Alpha, o pacote 2, a parte 2; 20/11/2026): o `python lab/gera_sons.py ruina` (a síntese em
+  `lab/vento/ruina.py`) escreve em `sounds/ruina/` 24 sons de ruído, mono, curtos: 8 estalos da estrutura (o transiente, o baque, o
+  toque curto da peça, o eco da sala), 8 entulhos caindo longe (os impactos abafados e o cascalho) e 8 ventos pela fresta (a faixa
+  estreita que incha e some); nenhum rangido, nenhuma gota d'água. O evento `ruina.humor` (o peso 4, 3 e 3 por tipo, o alcance 24, a
+  legenda "Barulho na ruína") é o `mood_sound` dos cinco biomas. Sem o prefixo `ambient.`: tem posição, e o Sound Physics (a S1) dá o
+  eco da sala.
 - **As partículas:** areia (grão pequeno e rápido), poeira (maior e lenta) e cinza (floco escuro
   que cai). Uma classe só, ParticulaAoVento, com texturas nossas de 8×8.
 - **O tremor da câmera** (TremorMixin) gira e desloca a câmera com ondas rápidas antes do

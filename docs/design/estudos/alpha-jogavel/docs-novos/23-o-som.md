@@ -1,7 +1,7 @@
 ---
 title: O som da Alpha — o vento que não se repete (nesta versão, a S2: o gerador, o pacote 1, e o motor no cliente, o pacote 2)
 atualizado: 20/11/2026
-cobre: o som da Alpha jogável (o pedido 3 do dono, 19/11/2026); nesta versão, a seção 1, da frente S2, o pacote 1 (20/11/2026): o GERADOR do vento que não se repete (lab/gera_sons.py com lab/vento/sintese.py), as 4 camadas em mods/atmosfera/src/main/resources/assets/devilsden_atmosfera/sounds/vento/ (a cama, as gêmeas de dentro, o assobio, as rajadas), o manifesto.json, os 88 eventos novos do sounds.json, a prova dos 10 min pela autocorrelação (lab/vento/prova.py), os testes (lab/vento/test_vento.py) e a costura com o motor do cliente; e o pacote 2 (20/11/2026): o MOTOR no cliente da Atmosfera (o MotorDoVento e as classes puras do pacote vento: o relógio que para na pausa, a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a altura, o bioma, a tempestade, a noite), a queda pelo Medo, o presságio e o chamado (o contrato com a V5 e a V6), a música do jogo à noite (a Q28, o MusicaDaNoiteMixin), o comando de cliente ddc som, as provas e o não feito; as outras frentes (a S0, o som de cada material; a S1, o eco) escrevem as seções delas
+cobre: o som da Alpha jogável (o pedido 3 do dono, 19/11/2026); nesta versão, a seção 1, da frente S2, o pacote 1 (20/11/2026): o GERADOR do vento que não se repete (lab/gera_sons.py com lab/vento/sintese.py), as 4 camadas em mods/atmosfera/src/main/resources/assets/devilsden_atmosfera/sounds/vento/ (a cama, as gêmeas de dentro, o assobio, as rajadas), o manifesto.json, os 88 eventos novos do sounds.json, a prova dos 10 min pela autocorrelação (lab/vento/prova.py), os testes (lab/vento/test_vento.py) e a costura com o motor do cliente; e o pacote 2 (20/11/2026): o MOTOR no cliente da Atmosfera (o MotorDoVento e as classes puras do pacote vento: o relógio que para na pausa, a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a altura, o bioma, a tempestade, a noite), a queda pelo Medo, o presságio e o chamado (o contrato com a V5 e a V6), a música do jogo à noite (a Q28, o MusicaDaNoiteMixin), o comando de cliente ddc som, o humor das ruínas (a parte 2: lab/vento/ruina.py, os 24 sons de sounds/ruina/, o mood_sound dos 5 biomas), as provas e o não feito; as outras frentes (a S0, o som de cada material; a S1, o eco) escrevem as seções delas
 ---
 
 # O som da Alpha
@@ -245,5 +245,32 @@ criativo; o menu, os créditos, o fim e a de baixo d'água ficam):
 
 O fim da tarde sem música nova faz quase nenhuma chegar viva ao pôr do sol (o corte é seco: o jogo não tem o fade da música). Os
 intervalos (12.000 a 24.000 tiques) são os da música do jogo: a 1ª música do dia vem no tempo de sempre.
+
+### 1.11 O humor das ruínas (o pacote 2, a parte 2 declarada; o anel 3)
+
+O pedido S2 (a seção 4, o item 5): "o `setMoodSound` com os estalos da estrutura, o entulho caindo longe, o vento pela fresta; por
+código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou (20/11/2026).
+
+- **Os sons** (`python lab/gera_sons.py ruina`, a síntese em `lab/vento/ruina.py`): 24 arquivos em `sounds/ruina/`, mono, 22.050 Hz,
+  Vorbis q4, uma semente por arquivo (9701 a 9724), 0,35 MB ao todo. Só ruído (a lição `o-som-organico-nao-sai-do-codigo`):
+
+  | tipo | quantos | a duração | o que é | a loudness (decodificada) |
+  |---|---|---|---|---|
+  | `estalo_01..08` | 8 | 0,97 a 1,59 s | 1 a 3 rachas (2 a 6 ms), o baque grave (90 a 260 Hz), o toque curto da peça (280 a 1.900 Hz, Q 3 a 8), o eco curto da sala e, às vezes, o pó escorrendo | −28 LUFS (o transiente tem a crista alta) |
+  | `entulho_01..08` | 8 | 1,86 a 3,27 s | 5 a 13 impactos abafados (o 1º forte, os outros espaçando e enfraquecendo), o cascalho escorrendo, o passa-baixa de 4ª ordem da distância e a sala (0,4 a 0,9 s) | −23 LUFS |
+  | `fresta_01..08` | 8 | 2,42 a 4,25 s | uma faixa estreita de ruído (o centro de 380 a 1.300 Hz, a largura de 1/12 a 1/30 dele) que incha e some, com o centro subindo um pouco com a força, e o sopro largo bem baixo | −24 LUFS |
+
+- **O evento** `ruina.humor` (o sounds.json): os 24, o peso 4 (o estalo), 3 (o entulho) e 3 (a fresta), o `attenuation_distance` 24 (o
+  mood toca a 2 blocos além de um bloco escuro a até 8 blocos: com o 16 do jogo, a 10 blocos sobraria 37%), a legenda "Barulho na
+  ruína" / "Ruins settle". **Sem o prefixo `ambient.`:** tem posição, e o Sound Physics (a S1) dá o eco da sala; o `SonsAtmosfera`
+  registra o evento (o bioma pede o `Holder`).
+- **No jogo:** a `BiomasAtmosfera` troca o `mood_sound` (o `ambient.cave` do jogo, que tem gotas) dos cinco biomas (a tag
+  `humor_das_ruinas`) pelo `ruina.humor`, com as regras do jogo que ele troca (o `LEGACY_CAVE_SETTINGS`: o humor sobe 1/6.000 por tique
+  no escuro total, cai com a luz do céu; o som a 2 blocos além do bloco escuro sorteado a até 8). Toca nos interiores fundos, nos túneis
+  do metrô e nas cavernas, ~1 vez a cada 5 min de escuro contínuo.
+- **Os testes** (`lab/vento/test_ruina.py`, 6 casos): o plano (8 + 8 + 8, as sementes), os arquivos (mono, 22.050 Hz, as durações, só os
+  do plano, < 1 MB), a loudness de cada tipo e o pico (≤ −0,5 dBFS) no OGG decodificado, a síntese repetindo igual, o evento no
+  sounds.json (os 24, a legenda nas duas línguas, sem o `ambient.`), a tag dos 5 biomas. O `test_vento.py` conta o `ruina.humor` fora
+  dos 3 eventos de hoje.
 
 Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
