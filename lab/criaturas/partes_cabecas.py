@@ -25,9 +25,7 @@ def _atrofiada(nome, k):
                                   caixa("fino_fenda", (-0.6, 0, -1.8), (1.6, 0.4, 0.5), base=1.2)])
     return Grupo(nome, cubos=[caixa("cranio", (0, 0, 0.4), (3.0, 2.8, 3.0), base=0),
                               caixa("focinho", (j("fx", -0.3, 0.3), 0, -1.9), (2.0, 1.6, 2.2), base=0.6),
-                              caixa("fino_dente_1", (-0.6, 0, -2.7), (0.4, 0.6, 0.4), base=0.1),
-                              caixa("fino_dente_2", (0.1, 0, -2.8), (0.4, 0.7, 0.4), base=0.0),
-                              caixa("fino_dente_3", (0.7, 0, -2.6), (0.4, 0.5, 0.4), base=0.1)])
+                              caixa("fino_dentes", (0, 0, -2.75), (1.6, 0.6, 0.4), base=0.05)])
 
 
 def pecas():

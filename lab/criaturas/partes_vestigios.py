@@ -18,16 +18,14 @@ def _bota(nome, k):
     cano = caixa("cano", (0, 0, 0.6), (2.4, 2.4, 2.4), base=0)
     pe = caixa("pe", (0, 0, -0.2 if k == 0 else -0.5), (2.4, 1.8, 4.6), base=2.2)
     sola = caixa("sola", (0, 0, -0.2 if k == 0 else -0.5), (2.6, 0.7, 5.0), base=4.0)
-    bico = caixa("bico", (0.4 * (k * 2 - 1) * j("b", 0.5, 1.0), 0, -2.6), (1.8, 1.4, 1.0), base=2.5)
-    return Grupo(nome, cubos=[pe, cano, sola, bico])
+    return Grupo(nome, cubos=[pe, cano, sola])
 
 
 def _capacete(nome, k):
     j = lambda c, a, b: jitter(nome + c, a, b)   # noqa: E731
     amassa = 0.0 if k == 0 else 0.7
     return Grupo(nome, cubos=[caixa("copa", (0, 0, 0), (5.0, 1.6, 5.0), base=0),
-                              caixa("meio", (amassa * 0.6, 0, 0), (4.2 - amassa, 1.3, 4.2), base=1.5),
-                              caixa("topo", (amassa, 0, j("z", -0.3, 0.3)), (2.8 - amassa, 0.8, 2.8), base=2.7),
+                              caixa("topo", (amassa, 0, j("z", -0.3, 0.3)), (3.6 - amassa, 1.4, 3.6), base=1.5),
                               caixa("aba", (0, 0, -2.9), (5.6, 0.4, 1.3), base=0.2)])
 
 
@@ -39,7 +37,6 @@ def _alca(nome, k):
         cubos.append(caixa("tira_d", (1.4, 0, 0), (1.5, 0.5, 5.6), base=0))
     else:
         cubos.append(caixa("tira_d", (1.6, 0, 1.0 * j("z", 0.8, 1.2)), (1.4, 0.5, 3.4), base=0.4))
-    cubos.append(caixa("fivela", (-1.4, 0, 0.6), (1.6, 0.9, 1.2), base=0.2))
     return Grupo(nome, cubos=cubos)
 
 

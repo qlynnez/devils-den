@@ -243,6 +243,11 @@ def todas():
                 raise ValueError(f"a peça {p.nome} se repete na biblioteca")
             nomes.add(p.nome)
             pecas.append(normalizar(p))
+    cubos = {}
+    for p in pecas:                      # o orçamento do desenho conta os cubos pela peça-base (a MontagemDoFenotipo.CUBOS)
+        n = sum(1 for _ in p.grupo.todos_os_cubos())
+        if cubos.setdefault(base_de(p.nome), n) != n:
+            raise ValueError(f"a peça {p.nome} tem {n} cubos, e as outras variantes da {base_de(p.nome)}, {cubos[base_de(p.nome)]}")
     return pecas
 
 
@@ -271,7 +276,7 @@ def conferir():
         a = arquivo(p)
         if not os.path.exists(a):
             erros.append(f"falta {os.path.basename(a)}")
-        elif open(a, encoding="utf-8").read() != texto(p):
+        elif open(a, encoding="utf-8", newline="").read().replace(chr(13) + chr(10), chr(10)) != texto(p):   # o Git do Windows pode pôr o CRLF
             erros.append(f"{os.path.basename(a)} está diferente do lab")
     return erros
 

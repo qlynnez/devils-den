@@ -15,16 +15,12 @@ def _toco(nome, k):
     j = lambda c, a, b: jitter(nome + c, a, b)   # noqa: E731
     if k == 0:
         return Grupo(nome, cubos=[caixa("toco", (0, 0, 0), (3.4, 2.6, 3.4), base=0),
-                                  caixa("lasca_1", (-0.8, 0, 0.6), (1.4, 1.0 * j("l1", 0.8, 1.4), 1.6), base=2.5),
-                                  caixa("lasca_2", (0.9, 0, -0.7), (1.0, 1.4 * j("l2", 0.8, 1.3), 1.0), base=2.5),
-                                  caixa("osso", (0.2, 0, 0.2), (0.6, 1.8, 0.6), base=2.5)])
+                                  caixa("osso", (0.4, 0, 0.2 * j("o", -1, 1)), (0.7, 1.9, 0.7), base=2.5)])
     if k == 1:
         return Grupo(nome, cubos=[caixa("toco", (0, 0, 0), (3.8, 2.0, 3.0), base=0),
-                                  caixa("aba", (2.1, 0, j("z", -0.5, 0.5)), (0.5, 2.8, 2.2), base=-0.6),
-                                  caixa("lasca", (-0.6, 0, 0), (1.6, 0.8, 1.6), base=1.9)])
+                                  caixa("aba", (2.1, 0, j("z", -0.5, 0.5)), (0.5, 2.8, 2.2), base=-0.6)])
     return Grupo(nome, cubos=[caixa("toco", (0, 0, 0), (3.0, 2.0, 3.0), base=0),
-                              caixa("tampa", (0, 0, 0), (2.4, 0.8, 2.4), base=1.9),
-                              caixa("racha", (j("x", -0.5, 0.5), 0, 0), (0.4, 0.6, 2.6), base=2.6)])
+                              caixa("tampa", (j("x", -0.3, 0.3), 0, 0), (2.4, 0.9, 2.4), base=1.9)])
 
 
 def pecas():

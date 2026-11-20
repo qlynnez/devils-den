@@ -22,21 +22,21 @@
  },
  "elements": [
   {
-   "name": "caco_1",
+   "name": "placa",
    "box_uv": true,
    "rescale": false,
    "locked": false,
    "render_order": "default",
    "allow_mirror_modeling": false,
    "from": [
-    -2.7381,
+    -2.5,
     0.0,
-    -1.7857
+    -2.3445
    ],
    "to": [
-    -0.3571,
-    0.7143,
-    0.8333
+    2.5,
+    1.1667,
+    2.3445
    ],
    "autouv": 0,
    "color": 0,
@@ -52,235 +52,61 @@
    "faces": {
     "north": {
      "uv": [
-      2.619,
-      90.619,
-      5.0,
-      91.3333
+      4.6891,
+      92.6891,
+      9.6891,
+      93.8558
      ],
      "texture": 0
     },
     "east": {
      "uv": [
       0,
-      90.619,
-      2.619,
-      91.3333
+      92.6891,
+      4.6891,
+      93.8558
      ],
      "texture": 0
     },
     "south": {
      "uv": [
-      7.619,
-      90.619,
-      10.0,
-      91.3333
+      14.3782,
+      92.6891,
+      19.3782,
+      93.8558
      ],
      "texture": 0
     },
     "west": {
      "uv": [
-      5.0,
-      90.619,
-      7.619,
-      91.3333
+      9.6891,
+      92.6891,
+      14.3782,
+      93.8558
      ],
      "texture": 0
     },
     "up": {
      "uv": [
-      5.0,
-      90.619,
-      2.619,
+      9.6891,
+      92.6891,
+      4.6891,
       88
      ],
      "texture": 0
     },
     "down": {
      "uv": [
-      7.381,
+      14.6891,
       88,
-      5.0,
-      90.619
+      9.6891,
+      92.6891
      ],
      "texture": 0
     }
    },
    "type": "cube",
-   "uuid": "d8938d12-d398-56eb-b40b-26a47f3973ce"
-  },
-  {
-   "name": "caco_2",
-   "box_uv": true,
-   "rescale": false,
-   "locked": false,
-   "render_order": "default",
-   "allow_mirror_modeling": false,
-   "from": [
-    0.119,
-    0.0595,
-    -2.0238
-   ],
-   "to": [
-    2.2619,
-    1.0269,
-    -0.119
-   ],
-   "autouv": 0,
-   "color": 1,
-   "origin": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "uv_offset": [
-    14,
-    88
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      15.9048,
-      89.9048,
-      18.0477,
-      90.87209999999999
-     ],
-     "texture": 0
-    },
-    "east": {
-     "uv": [
-      14,
-      89.9048,
-      15.9048,
-      90.87209999999999
-     ],
-     "texture": 0
-    },
-    "south": {
-     "uv": [
-      19.9525,
-      89.9048,
-      22.095399999999998,
-      90.87209999999999
-     ],
-     "texture": 0
-    },
-    "west": {
-     "uv": [
-      18.0477,
-      89.9048,
-      19.9525,
-      90.87209999999999
-     ],
-     "texture": 0
-    },
-    "up": {
-     "uv": [
-      18.0477,
-      89.9048,
-      15.9048,
-      88
-     ],
-     "texture": 0
-    },
-    "down": {
-     "uv": [
-      20.1906,
-      88,
-      18.0477,
-      89.9048
-     ],
-     "texture": 0
-    }
-   },
-   "type": "cube",
-   "uuid": "9fb61418-87b4-5979-ad54-3b5374d9f604"
-  },
-  {
-   "name": "caco_3",
-   "box_uv": true,
-   "rescale": false,
-   "locked": false,
-   "render_order": "default",
-   "allow_mirror_modeling": false,
-   "from": [
-    -0.8333,
-    0.119,
-    0.5952
-   ],
-   "to": [
-    1.7857,
-    0.7143,
-    2.5
-   ],
-   "autouv": 0,
-   "color": 2,
-   "origin": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "uv_offset": [
-    25,
-    88
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      26.9048,
-      89.9048,
-      29.5238,
-      90.5
-     ],
-     "texture": 0
-    },
-    "east": {
-     "uv": [
-      25,
-      89.9048,
-      26.9048,
-      90.5
-     ],
-     "texture": 0
-    },
-    "south": {
-     "uv": [
-      31.4286,
-      89.9048,
-      34.0476,
-      90.5
-     ],
-     "texture": 0
-    },
-    "west": {
-     "uv": [
-      29.5238,
-      89.9048,
-      31.4286,
-      90.5
-     ],
-     "texture": 0
-    },
-    "up": {
-     "uv": [
-      29.5238,
-      89.9048,
-      26.9048,
-      88
-     ],
-     "texture": 0
-    },
-    "down": {
-     "uv": [
-      32.1428,
-      88,
-      29.5238,
-      89.9048
-     ],
-     "texture": 0
-    }
-   },
-   "type": "cube",
-   "uuid": "c0e07faf-a8a7-5e14-b6b2-179ef573629c"
+   "uuid": "c6bf64f2-a8e2-5fcb-8b71-a8009efdd839"
   }
  ],
  "outliner": [
@@ -300,9 +126,7 @@
    "visibility": true,
    "autouv": 0,
    "children": [
-    "d8938d12-d398-56eb-b40b-26a47f3973ce",
-    "9fb61418-87b4-5979-ad54-3b5374d9f604",
-    "c0e07faf-a8a7-5e14-b6b2-179ef573629c"
+    "c6bf64f2-a8e2-5fcb-8b71-a8009efdd839"
    ]
   }
  ],
@@ -314,6 +138,6 @@
   "familia": "crosta",
   "gerado_por": "lab/criaturas/partes_base.py",
   "maior_medida": 5.0,
-  "nota": "rachada em três, a variante 1"
+  "nota": "a quadrada, a variante 1"
  }
 }

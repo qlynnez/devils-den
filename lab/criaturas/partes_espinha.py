@@ -3,8 +3,8 @@
 
 O fenótipo dá as vértebras (0 a 10, desalinhadas pelas costas dos dois troncos, 1,5 a 2,5 px), os espinhos (1 a ~5 px) e as 3 costelas de
 cada lado (3 a 5 px). Cada peça tem 3 variantes (PROPOSTA):
-- `vertebra_v<k>`: o calombo, o alongado e o partido em dois;
-- `espinho_v<k>`: o reto que afina, o torto e o farpado (a farpa é FINO: some de meia distância);
+- `vertebra_v<k>` (1 cubo): o calombo, o alongado e o achatado;
+- `espinho_v<k>` (2 cubos): o reto que afina, o torto e o de ponta em gancho;
 - `costela_v<k>`: a que curva para a frente, a que curva para trás e a quebrada (a ponta solta). A curva é um subgrupo girado (a parte
   `<nome>_ponta`): o cubo do formato 1 não gira, o grupo gira.
 """
@@ -16,26 +16,18 @@ VARIANTES = 3
 
 def _vertebra(nome, k):
     j = lambda c, a, b: jitter(nome + c, a, b)   # noqa: E731
-    if k == 0:
-        return Grupo(nome, cubos=[caixa("calombo", (0, 0, 0), (2.4, 1.6 * j("h", 0.9, 1.2), 2.0), base=0),
-                                  caixa("tampa", (j("x", -0.3, 0.3), 0, 0), (1.4, 0.8, 1.4), base=1.5)])
-    if k == 1:
-        return Grupo(nome, cubos=[caixa("alongado", (0, 0, 0), (1.6, 2.2, 2.5), base=0),
-                                  caixa("nodulo", (0.9, 0, j("z", -0.6, 0.6)), (0.9, 1.0, 0.9), base=0.6)])
-    return Grupo(nome, cubos=[caixa("ponte", (0, 0, 0), (2.5, 0.8, 1.6), base=0),
-                              caixa("nodulo_e", (-0.7, 0, 0), (1.1, 1.8 * j("he", 0.9, 1.2), 1.3), base=0.4),
-                              caixa("nodulo_d", (0.7, 0, 0.2), (1.0, 1.5 * j("hd", 0.9, 1.2), 1.2), base=0.4)])
+    medidas = ((2.4, 1.6 * j("h", 0.9, 1.2), 2.0), (1.5, 2.4, 2.2), (2.5, 1.0, 1.4))[k]
+    return Grupo(nome, cubos=[caixa("vertebra", (0, 0, 0), medidas, base=0)])
 
 
 def _espinho(nome, k):
     j = lambda c, a, b: jitter(nome + c, a, b)   # noqa: E731
-    torto = (0.35, 0.8) if k == 1 else (j("t1", -0.15, 0.15), j("t2", -0.2, 0.2))
-    cubos = [caixa("base", (0, 0, 0), (1.4, 1.8, 1.4), base=0),
-             caixa("meio", (torto[0], 0, 0), (1.0, 1.6, 1.0), base=1.7),
-             caixa("ponta", (torto[1], 0, 0.1), (0.6, 1.5, 0.6), base=3.2)]
-    if k == 2:
-        cubos.append(caixa("fino_farpa", (0.75, 0, 0), (0.5, 1.0, 0.5), base=2.2))
-    return Grupo(nome, cubos=cubos)
+    base = caixa("base", (0, 0, 0), (1.4, 2.4, 1.4), base=0)
+    if k == 2:                                       # o farpado: a ponta em gancho, um subgrupo girado
+        return Grupo(nome, cubos=[base], filhos=[Grupo("gancho", origem=(0, 2.3, 0), rotacao=(0, 0, 38.0 * j("g", 0.8, 1.2)),
+                                                        cubos=[caixa("ponta", (0, 0, 0), (0.7, 2.4, 0.7), base=2.3)])])
+    torto = 0.55 if k == 1 else j("t", -0.1, 0.1)
+    return Grupo(nome, cubos=[base, caixa("ponta", (torto, 0, 0), (0.7, 2.3, 0.7), base=2.3)])
 
 
 def _costela(nome, k):
@@ -53,8 +45,8 @@ def _costela(nome, k):
 
 def pecas():
     saida = []
-    for base, forma, notas in (("vertebra", _vertebra, ("o calombo", "o alongado", "a partida em dois")),
-                               ("espinho", _espinho, ("o reto", "o torto", "o farpado")),
+    for base, forma, notas in (("vertebra", _vertebra, ("o calombo", "o alongado", "o achatado")),
+                               ("espinho", _espinho, ("o reto", "o torto", "o de ponta em gancho")),
                                ("costela", _costela, ("a curva para a frente", "a curva para trás", "a quebrada"))):
         for k in range(VARIANTES):
             nome = f"{base}_v{k}"
