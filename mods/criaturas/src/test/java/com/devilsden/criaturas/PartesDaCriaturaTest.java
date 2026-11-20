@@ -273,6 +273,7 @@ class PartesDaCriaturaTest {
 		Map<MontagemDoFenotipo.Jeito, Integer> jeitos = new TreeMap<>();
 		List<Double> largura = new ArrayList<>();
 		List<Double> razao = new ArrayList<>();
+		int[] estilos = new int[4];
 		for (int i = 0; i < n; i++) {
 			long s = semente(i);
 			Genoma g = Genomas.sortear(s);
@@ -287,6 +288,7 @@ class PartesDaCriaturaTest {
 				}
 			}
 			Map<String, No> posto = MontagemDoFenotipo.aplicar(corpo, d);
+			estilos[MontagemDoFenotipo.estiloDaCriatura(s)]++;
 			double[] caixa = caixaNoModelo(posto);
 			if (caixa[4] > Montagem.CHAO + 0.15) {
 				enterradas++;
@@ -316,6 +318,8 @@ class PartesDaCriaturaTest {
 				+ "a largura ÷ a pegada do genoma: %.2f / %.2f / %.2f%n", n, enterradas, flutuando, jeitos, dp[dp.length / 2], dp[(int) (dp.length * 0.9)],
 				dp[dp.length - 1], dp.length, lg[(int) (lg.length * 0.05)], lg[lg.length / 2], lg[(int) (lg.length * 0.95)], rz[(int) (rz.length * 0.05)],
 				rz[rz.length / 2], rz[(int) (rz.length * 0.95)]);
+		System.out.printf(Locale.ROOT, "[V2-p2] os estilos da perna (as criaturas): alta %d, baixa %d, dobrada %d, torta %d%n", estilos[0], estilos[1],
+				estilos[2], estilos[3]);
 		assertEquals(0, enterradas, "nenhuma criatura enterrada");
 		assertTrue(flutuando <= n / 50, "flutuando: " + flutuando);
 		escreverPrancha(bib);

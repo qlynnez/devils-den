@@ -572,11 +572,22 @@ public final class MontagemDoFenotipo {
 		switch (jeito) {
 			case PERNA, CAIDO -> {
 				double h = CHAO - 0.6 - p0[1];
-				double alcance = jeito == Jeito.PERNA ? 0.82 * total * s.entre(0.85F, 1.0F) : 0.92 * total;
+				int estilo = jeito == Jeito.PERNA ? estiloDaPerna(semente, b.encaixe()) : -1;
+				double alcance = total * switch (estilo) {
+					case 0 -> s.entre(0.75F, 0.85F);
+					case 1 -> s.entre(0.92F, 0.98F);
+					case 2 -> s.entre(0.45F, 0.6F);
+					default -> 0.92F;
+				};
 				double horiz = Math.sqrt(Math.max(0.09 * total * total, alcance * alcance - h * h));
 				double[] dir = jeito == Jeito.CAIDO ? unit(new double[] {fora[0] * 0.5, 0, Math.abs(fora[2]) * 0.3 + 0.85}) : fora;
 				double[] alvo = {p0[0] + dir[0] * horiz, CHAO - 0.6, p0[2] + dir[2] * horiz};
-				double joelho = Math.toRadians(jeito == Jeito.PERNA ? s.entre(25, 55) : s.entre(-5, 10));
+				double joelho = Math.toRadians(switch (estilo) {
+					case 0 -> s.entre(35, 60);
+					case 1 -> s.entre(0, 12);
+					case 2 -> s.entre(55, 80);
+					default -> s.entre(-5, 10);
+				});
 				double[] d1 = unit(soma(escala(dir, Math.cos(joelho)), escala(cima, Math.sin(joelho))));
 				juntas[1] = soma(p0, escala(d1, len[0]));
 				for (int k = 1; k < n; k++) {
@@ -657,6 +668,22 @@ public final class MontagemDoFenotipo {
 		double[] localMao = mul(transposta(rpai), dm);
 		double[][] rm = alinhar(new double[] {0, 1, 0}, localMao, mul(transposta(rpai), jeito == Jeito.PERNA ? new double[] {0, -1, 0} : cima));
 		trocar(corpo.get(cadeia.get(n)), cadeia.get(n), rm, deltas);
+	}
+
+	/** Os ESTILOS DA PERNA de uma criatura (PROPOSTA; a forma que lê no escuro): a ALTA (a aranha: o joelho de 35 a 60°), a BAIXA (o rastejo: o
+	 * braço quase reto, esparramado), a DOBRADA (agachada: o joelho de 55 a 80° e as pernas recolhidas) e a TORTA (cada perna de um jeito). */
+	public static final String[] ESTILOS_DA_PERNA = {"alta", "baixa", "dobrada", "torta"};
+
+	/** O estilo da criatura (0 a 3: alta 35%, baixa 30%, dobrada 20%, torta 15%). */
+	public static int estiloDaCriatura(long semente) {
+		float u = new Sorte(semente ^ 0x5DEECE66DL, SAL_POSTURA).unidade();
+		return u < 0.35F ? 0 : u < 0.65F ? 1 : u < 0.85F ? 2 : 3;
+	}
+
+	/** O estilo de uma perna (0 a 2): o da criatura, ou, na torta, um por perna. */
+	public static int estiloDaPerna(long semente, String encaixe) {
+		int e = estiloDaCriatura(semente);
+		return e < 3 ? e : new Sorte(semente ^ (Genoma.indiceDoEncaixe(encaixe) + 31L) * 0x9E3779B97F4A7C15L, SAL_POSTURA).ate(3);
 	}
 
 	/** O rumo de cada encaixe no chão (graus: 0 é para o lado, 90 para a frente, -90 para trás): os ombros à frente, o quadril atrás. */
