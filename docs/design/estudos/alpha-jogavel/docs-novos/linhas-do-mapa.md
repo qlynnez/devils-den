@@ -26,3 +26,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
 | [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
 ```
+
+## A V4, o pacote 2: o abrigo (20/11/2026)
+
+```
+- "o que a criatura faz com o abrigo do jogador (o roer só do que ele pôs, as portas e o vidro por noite, a fogueira que queima lenha, o
+  caminho que foge do calor e prefere o escuro, as trapaças e a saída de emergência)?" → [[21-as-criaturas]] (a seção 4).
+| [[21-as-criaturas]] | (a mesma linha, com o abrigo) as criaturas da noite: a V4, o pacote 2 (a navegação e o avaliador do calor e da luz, a fogueira com lenha, a marca do posto num anexo de chunk, o roer pela dureza da N2, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta ao dono) |
+```
