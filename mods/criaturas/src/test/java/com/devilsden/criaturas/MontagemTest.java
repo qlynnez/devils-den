@@ -495,7 +495,7 @@ class MontagemTest {
 		StringBuilder vitrine = new StringBuilder();
 		for (char forma : new char[] {'a', 'b', 'c'}) {
 			long s = 20261115L;
-			while (Genomas.sortear(s).letraDaForma() != forma) {
+			while (Genomas.sortear(s).letraDaForma() != forma || Math.abs(Genomas.sortear(s).escala() - 1.0F) > 0.06F) {
 				s++;
 			}
 			Genoma g = Genomas.sortear(s);
@@ -641,7 +641,7 @@ class MontagemTest {
 		Peca tumor = LeitorDePecas.ler(peca("{\"name\":\"tumor\",\"origin\":[0,0,0],\"children\":[\"u1\",{\"name\":\"bolha\",\"origin\":[1,2,0],"
 				+ "\"children\":[\"u2\"]}]}", cubo("u1", "bloco_tumor", "-1,0,-1", "1,2,1") + "," + cubo("u2", "fino_bolha", "1,2,0", "1.5,2.5,0.5"),
 				"", 1), "tumor");
-		bib.put(tumor.nome(), tumor);
+		bib.put("tumor", tumor);
 		Plano p = Montagem.montar(bib, new Receita(List.of(Receitas.CORPO), List.of("forma_c")), r -> {
 			r.porPeca("tumor_1", "tumor", "tronco_a", new float[] {1, -3, 2}, new float[] {0, 45, 0}, new float[] {2, 2, 2});
 			r.porPeca("tumor_2", "tumor", "quadril", new float[] {0, 0, 0}, new float[3], new float[] {1, 1, 1});
@@ -654,7 +654,9 @@ class MontagemTest {
 		assertEquals(-2.0F, bolha.x(), 1e-5F, "o subgrupo: o X trocado e a escala");
 		assertEquals(-4.0F, bolha.y(), 1e-5F);
 		assertEquals("tumor_2", parte(p, "tumor_2_bolha").pai(), "duas instâncias da mesma peça, nomes próprios");
-		assertEquals(Nivel.FINO, parte(p, "tumor_2_bolha").cubos().get(0).nivel(), "o nome do cubo escolhe o nível");
+		ParteDoPlano fino = parte(p, "tumor_2_bolha" + Montagem.FINO);
+		assertEquals(Nivel.FINO, fino.cubos().get(0).nivel(), "o nome do cubo escolhe o nível (e ele vai para a subparte do desenho)");
+		assertEquals(Nivel.FINO, fino.nivel());
 	}
 
 }

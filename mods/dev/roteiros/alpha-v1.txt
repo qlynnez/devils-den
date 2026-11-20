@@ -1,7 +1,8 @@
 # A V1 da Alpha jogável, pacote 2 (20/11/2026): o corpo da criatura no jogo (a lista da V1, V1.28): a vitrine com as formas A, B e C lado a
 # lado, rastejando e de pé, de frente e de lado, a 3 e a 8 blocos, com a visão noturna (para a forma); depois, de noite SEM ela, no brilho
 # padrão (o terror), e uma com a tocha a ~4 blocos (a pele pegando a luz). Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente
-# 20261003. As sementes 20261115, 20261116 e 20261117 dão as formas a, b e c (o Genomas.sortear da V0). As provas: as fotos v1_*, a linha
+# 20261003. As sementes 20261129, 20261126 e 20261124 dão as formas a, b e c com a escala ~1,02 (o Genomas.sortear da V2, o MontagemTest).
+# As provas: as fotos v1_*, a linha
 # "[devilsden_criaturas] a biblioteca de peças: 1 lidas" e as "a árvore da semente" do log, e nenhum "RECUSADA" nem "Failed to load model".
 # O lugar: o jogador P (o marcador v1p); a fileira da FRENTE em z = P + 8 (x = 0, 4, 8), olhando para o norte (para P); a fileira de LADO
 # em z = P + 20 (x = 0, 5, 10), olhando para o leste (a câmera ao sul vê o lado direito delas), num tablado de concreto.
@@ -23,12 +24,12 @@ comando fill ~-4 ~ ~3 ~14 ~8 ~25 air
 comando summon marker ~ ~ ~ {Tags:["v1p"]}
 sincronizar 200
 # as criaturas, sem IA, rastejando (a pose de partida)
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261115L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261116L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261117L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261115L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~5.5 ~ ~20.5 {semente:20261116L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
-comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~10.5 ~ ~20.5 {semente:20261117L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261129L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261126L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261124L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261129L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~5.5 ~ ~20.5 {semente:20261126L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~10.5 ~ ~20.5 {semente:20261124L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
 comando dd criatura contar 64
 comando time set midnight
 comando effect give @s minecraft:night_vision infinite 0 true
