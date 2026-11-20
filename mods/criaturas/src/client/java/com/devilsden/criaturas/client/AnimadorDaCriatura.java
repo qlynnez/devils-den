@@ -1,28 +1,665 @@
 package com.devilsden.criaturas.client;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import org.joml.Vector3f;
+
+import com.devilsden.criaturas.acoes.Acao;
+import com.devilsden.criaturas.acoes.Esqueleto;
+import com.devilsden.criaturas.acoes.Passada;
+import com.devilsden.criaturas.corpo.Ossos;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.genoma.Fenotipo;
+import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.genoma.Marcas;
+
+import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.KeyframeAnimations;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 
 /**
- * A CHAMADA DO ANIMADOR no desenho (o contrato da V0 com a V3; a família V-c, o arquivo da V3): o rastejar procedural (os apoios do trailer,
- * ligados ao passo), as ações em JSON (sair da terra, o enterrar, o bote, o giro, o recuar da luz, o atordoado, o levantar) e as poses.
+ * O ANIMADOR da criatura (a V3, 20/11/2026; o contrato da V0, a família V-c, o arquivo da V3): a cada quadro, depois do fenótipo
+ * ({@link AplicaFenotipo}), põe o corpo inteiro, e a pose de partida da biblioteca fica de fora ({@code modelo.pose(null)}).
+ * <ol>
+ * <li><b>A ação da vez</b> (as {@link AcoesDaCriatura}, o JSON por ação): pela FASE (o sair da terra no EMERGINDO, o enterrar no ENTERRANDO e na
+ * SUMIDA, o atordoado com o tremor em laço, o levantar de 1 s), pelo ÚLTIMO EVENTO ({@code criatura.ultimoEvento()}: o bote 100, o grito 101,
+ * o aviso 102, o levantar 103, o recuo 104 com o tremor enquanto a marca RECUANDO durar, o sem efeito 105, o roer 106, o bater 107) ou pela
+ * marca DE_PE; senão, A BASE: o rastejar (o corpo tocado pela FASE do passo) misturado com a espera (uma de 2, escolhida a cada parada) pela
+ * velocidade. A troca mistura as duas pelo {@code "mistura"} do JSON; tudo SOMA no {@code KeyframeAnimations} (o peso é o {@code f} do
+ * {@code animate}). Na fuga do fogo (FUGINDO), o debater soma por cima.</li>
+ * <li><b>O esqueleto</b> ({@link Esqueleto}, a conta pura do {@code ModelPart}): a escalada (a raiz gira −90° com a marca ESCALANDO), o IK de 2
+ * ossos dos APOIOS (a {@link Passada}: as fases pelo gene, o passo que não escorrega, o arco; a mão e o pé apontados), o balanço dos braços que
+ * não são apoio e a CABEÇA que segue o jogador (o {@code cabecaYaw} e o {@code cabecaPitch} como giros no mundo, repartidos no pescoço e na
+ * cabeça).</li>
+ * </ol>
+ * <b>Nada com cara de padrão</b> (os sais {@code 0xA1FA_03NN}): a velocidade das ações × 0,88 a 1,12 pela semente; o espelho (esquerda pela
+ * direita) por semente e por evento; a espera escolhida a cada parada; o balanço dos braços soltos; o andar pelo gene da V2.
  * <p>
- * VAZIA na V0 (o corpo provisório fica na pose de rastejar do arquivo, parado). O {@code ModeloDaCriatura.setupAnim} a chama a cada quadro,
- * depois do {@link AplicaFenotipo}. O que ela lê: a fase ({@code criatura.fase()}: a ATORDOADA, o LEVANTANDO, o EMERGINDO, o ENTERRANDO), a
- * pose do jogo ({@code EMERGING}, {@code DIGGING}), as marcas e o último evento ({@code criatura.ultimoEvento()},
- * {@code criatura.tiqueDoUltimoEvento()}: o bote, o grito, o giro, o levantar).
+ * Sem nenhuma ação lida (a pasta vazia, o JSON recusado), nada muda: a pose de partida da biblioteca fica.
  */
 public final class AnimadorDaCriatura {
+	static final long SAL_VELOCIDADE = 0xA1FA_0300L;
+	static final long SAL_ESPELHO = 0xA1FA_0301L;
+	static final long SAL_ESPERA = 0xA1FA_0304L;
+	static final long SAL_BALANCO = 0xA1FA_0305L;
+	static final long SAL_DEBATER = 0xA1FA_0306L;
+	/** A velocidade (blocos/s) da espera e a do andar inteiro: no meio, a mistura. */
+	static final double PARADA = 0.15;
+	static final double ANDANDO = 0.65;
+	/** O giro no lugar também anda os apoios (o raio, px). */
+	static final double RAIO_DO_GIRO = 10.0;
+	/** A cabeça segue o jogador até ±70° de lado e ±35° de cima a baixo, repartidos no pescoço e na cabeça. */
+	static final float CABECA_DE_LADO = 70.0F;
+	static final float CABECA_DE_CIMA = 35.0F;
+	static final String[] PESCOCO = {Ossos.PESCOCO_A, Ossos.PESCOCO_B, Ossos.CABECA};
+	static final double[] PARTE_DA_CABECA = {0.25, 0.30, 0.45};
+	/** O eixo da mão (pendurada: +Y) e o do pé (para a frente e um pouco para baixo: o pé do trailer) no espaço da parte em repouso. */
+	static final double[] EIXO_DA_MAO = {0.0, 1.0, 0.0};
+	static final double[] EIXO_DO_PE = {0.0, 0.196, -0.981};
+	/** As casas dos encaixes novos da V2 (px do trailer: x para a esquerda, y para trás), pela letra do encaixe. */
+	private static final Map<Character, double[]> CASA_DO_ENCAIXE = Map.of('a', new double[] {10, -24}, 'b', new double[] {15, -9}, 'c',
+			new double[] {9, -15}, 'd', new double[] {14, -18}, 'e', new double[] {11, 4}, 'f', new double[] {0, -30}, 'g', new double[] {0, -27});
+
+	private static final Map<CriaturaDoVirus, Estado> ESTADOS = new WeakHashMap<>();
+	private static final Map<ModelPart, Estrutura> ESTRUTURAS = new WeakHashMap<>();
+	private static final Vector3f VETOR = new Vector3f();
+
 	private AnimadorDaCriatura() {
 	}
 
 	/**
-	 * @param passo       o {@code limbSwing} (a distância andada)
-	 * @param quantoPasso o {@code limbSwingAmount} (de 0 a 1)
+	 * @param passo       o {@code limbSwing} (não usado: satura em 5 blocos/s; a fase do passo vem da distância de verdade)
+	 * @param quantoPasso o {@code limbSwingAmount}
 	 * @param idade       os tiques de vida com a fração do quadro
 	 * @param cabecaYaw   o giro da cabeça em relação ao corpo (graus)
 	 * @param cabecaPitch o olhar para cima e para baixo (graus)
 	 */
 	public static void animar(ModeloDaCriatura modelo, CriaturaDoVirus criatura, float passo, float quantoPasso, float idade, float cabecaYaw,
 			float cabecaPitch) {
+		AcoesDaCriatura.Pronta andar = AcoesDaCriatura.primeira("andar");
+		if (andar == null) {
+			return;
+		}
+		Estado s = ESTADOS.computeIfAbsent(criatura, k -> new Estado());
+		ModelPart topo = modelo.root();
+		Estrutura e = ESTRUTURAS.computeIfAbsent(topo, t -> Estrutura.de(modelo));
+		long semente = criatura.getSemente();
+		if (s.topo != topo) {
+			s.configurar(criatura, e, semente);
+		}
+		s.relogio(criatura, idade);
+		s.trocar(desejada(criatura, s, idade, semente), idade);
+		modelo.pose(null);
+
+		float k = s.mistura(idade);
+		Tocando ant = s.anterior;
+		float wAtual = k;
+		float wAnterior = ant == null ? 0.0F : 1.0F - k;
+		float wBase = (s.atual.base() ? wAtual : 0.0F) + (ant != null && ant.base() ? wAnterior : 0.0F);
+		if (wBase > 1e-3F) {
+			base(modelo, s, andar, idade, wBase);
+		}
+		if (!s.atual.base()) {
+			tocar(modelo, s.atual, idade, wAtual, criatura);
+		}
+		if (ant != null && !ant.base() && wAnterior > 1e-3F) {
+			tocar(modelo, ant, idade, wAnterior, criatura);
+		}
+		AcoesDaCriatura.Pronta debater = AcoesDaCriatura.primeira("fase:FUGINDO");
+		if (debater != null && s.wDebater > 1e-3F) {
+			boolean esp = debater.espelho() != null && (Passada.mistura(semente ^ SAL_DEBATER) & 1L) == 1L;
+			animar(modelo, debater.definicao(esp), debater.acao().tempo(idade / 20.0F, true), s.wDebater);
+		}
+
+		e.ler();
+		Esqueleto q = e.esq;
+		int raiz = e.raiz;
+		if (raiz >= 0 && s.wEscala > 1e-3F) {
+			q.rx[raiz] += -Math.PI / 2.0 * s.wEscala;
+			q.z[raiz] -= 6.0 * s.wEscala;
+			e.mexida[raiz] = true;
+			e.posicaoMexida[raiz] = true;
+			q.calcular();
+		}
+		double[] rRaiz = raiz >= 0 ? q.rotacao(raiz).clone() : new double[] {1, 0, 0, 0, 1, 0, 0, 0, 1};
+		double[] pRaiz = raiz >= 0 ? q.pivo(raiz).clone() : new double[3];
+		if (wBase > 1e-3F) {
+			apoios(e, s, criatura.genoma().passo(), rRaiz, pRaiz, wBase);
+			soltos(e, s, semente, idade, rRaiz, wBase);
+		}
+		float wCabeca = (s.atual.base() || s.atual.pronta.acao().cabecaLivre() ? wAtual : 0.0F)
+				+ (ant != null && (ant.base() || ant.pronta.acao().cabecaLivre()) ? wAnterior : 0.0F);
+		wCabeca *= 1.0F - s.wDebater;
+		if (wCabeca > 1e-3F) {
+			cabeca(e, rRaiz, cabecaYaw, cabecaPitch, wCabeca);
+		}
+		e.escrever();
+	}
+
+	// ---------------------------------------------------------------- a ação da vez
+
+	/** O que toca agora: a fase, o último evento, a marca DE_PE ou a base. */
+	static Tocando desejada(CriaturaDoVirus c, Estado s, float agora, long semente) {
+		float vel = velocidade(semente);
+		switch (c.fase()) {
+			case EMERGINDO:
+				return daFase("fase:EMERGINDO", s.desdeFase, 1.0F);
+			case ENTERRANDO:
+			case SUMIDA:
+				return daFase("fase:ENTERRANDO", s.desdeEnterrar, 1.0F);
+			case ATORDOADA:
+				return daFase("fase:ATORDOADA", s.desdeFase, vel);
+			case LEVANTANDO:
+				return daFase("fase:LEVANTANDO", s.desdeFase, 1.0F);
+			default:
+				break;
+		}
+		int te = c.tiqueDoUltimoEvento();
+		if (te >= 0) {
+			AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira("evento:" + (c.ultimoEvento() & 0xFF));
+			if (p != null) {
+				float dec = (agora - te) / 20.0F * vel;
+				if (dec < p.acao().duracao() || segura(p.acao(), c)) {
+					boolean esp = p.espelho() != null && espelho(semente, te);
+					return new Tocando(p, esp, te, vel);
+				}
+			}
+		}
+		if (Marcas.tem(c.marcas(), Marcas.DE_PE)) {
+			AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira("marca:DE_PE");
+			if (p != null) {
+				return new Tocando(p, false, s.desdeDePe, vel);
+			}
+		}
+		return Tocando.BASE;
+	}
+
+	private static Tocando daFase(String gatilho, float desde, float escala) {
+		AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira(gatilho);
+		return p == null ? Tocando.BASE : new Tocando(p, false, desde, escala);
+	}
+
+	/** A parte em laço vale enquanto a fase ou a marca do gatilho vale (o tremor do atordoado, o do recuo). */
+	static boolean segura(Acao a, CriaturaDoVirus c) {
+		return a.disparadaPor("fase:" + c.fase().name()) || a.disparadaPor("marca:RECUANDO") && Marcas.tem(c.marcas(), Marcas.RECUANDO);
+	}
+
+	/** A velocidade das ações da criatura: × 0,88 a 1,12 pela semente. */
+	public static float velocidade(long semente) {
+		return (float) (0.88 + 0.24 * Passada.fracao(semente, SAL_VELOCIDADE));
+	}
+
+	/** O espelho da ação: pela semente e pelo tique do evento (a mesma criatura varia o lado). */
+	public static boolean espelho(long semente, int tique) {
+		return (Passada.mistura(semente ^ SAL_ESPELHO ^ ((long) tique * 0x9E3779B97F4A7C15L)) & 1L) == 1L;
+	}
+
+	private static void base(ModeloDaCriatura m, Estado s, AcoesDaCriatura.Pronta andar, float agora, float wBase) {
+		float wa = s.wAndar * wBase;
+		if (wa > 1e-3F) {
+			double f = s.u - Math.floor(s.u);
+			animar(m, andar.definicao(), (float) (f * andar.acao().duracao()), wa);
+		}
+		float we = (1.0F - s.wAndar) * wBase;
+		AcoesDaCriatura.Pronta esp = s.espera != null ? s.espera : andar;
+		if (we > 1e-3F) {
+			animar(m, esp.definicao(), esp.acao().tempo((agora - s.desdeEspera) / 20.0F, true), we);
+		}
+	}
+
+	private static void tocar(ModeloDaCriatura m, Tocando t, float agora, float peso, CriaturaDoVirus c) {
+		Acao a = t.pronta.acao(t.espelho);
+		float dec = (agora - t.inicio) / 20.0F * t.escala;
+		animar(m, t.pronta.definicao(t.espelho), a.tempo(dec, segura(a, c)), peso);
+	}
+
+	private static void animar(ModeloDaCriatura m, AnimationDefinition d, float t, float peso) {
+		KeyframeAnimations.animate(m, d, (long) (t * 1000.0F), peso, VETOR);
+	}
+
+	// ---------------------------------------------------------------- o esqueleto: os apoios, os soltos, a cabeça
+
+	private static void apoios(Estrutura e, Estado s, Genoma.Passo passo, double[] rRaiz, double[] pRaiz, double peso) {
+		Esqueleto q = e.esq;
+		double[] a = new double[4];
+		for (int k = 0; k < s.apoios.size(); k++) {
+			Passada.Apoio ap = s.apoios.get(k);
+			int[] cad = e.cadeias.get(ap.encaixe());
+			Integer punho = e.punhos.get(ap.encaixe());
+			if (cad == null || punho == null) {
+				continue;
+			}
+			double[] casa = s.casas[k];
+			if (ap.manco()) {
+				double balanco = 0.5 + 0.5 * Math.sin(2.0 * Math.PI * s.u);
+				a[0] = casa[0];
+				a[1] = casa[1] - passo.altura() * (1.6 + 0.4 * balanco);
+				a[2] = casa[2] - 2.0;
+				a[3] = 1.0;
+			} else {
+				Passada.alvo(s.u, ap.fase(), passo.noChao(), s.sAtual * s.wAndar, passo.altura() * s.wAndar, casa, a);
+			}
+			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1], a[2]);
+			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
+			q.ik(cad, punho, alvo, polo, peso);
+			double phi = Math.toRadians(ap.perna() ? 25.0 * a[3] : -85.0 + 45.0 * a[3]);
+			double[] eixo = ap.perna() ? EIXO_DO_PE : EIXO_DA_MAO;
+			double[] dir = Esqueleto.aplicar(rRaiz, girarEmX(eixo, phi));
+			q.apontar(punho, eixo, dir, peso);
+			e.mexida[cad[0]] = true;
+			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
+			e.mexida[punho] = true;
+		}
+	}
+
+	private static void soltos(Estrutura e, Estado s, long semente, float agora, double[] rRaiz, double peso) {
+		Esqueleto q = e.esq;
+		for (String enc : s.soltos) {
+			int[] cad = e.cadeias.get(enc);
+			if (cad == null) {
+				continue;
+			}
+			long h = semente ^ ((long) enc.hashCode() << 17);
+			double hz = 0.4 + 0.3 * Passada.fracao(h, SAL_BALANCO);
+			double amp = Math.toRadians(6.0 + 6.0 * Passada.fracao(h, SAL_BALANCO + 1L));
+			double fase = 2.0 * Math.PI * Passada.fracao(h, SAL_BALANCO + 2L);
+			double ang = amp * Math.sin(2.0 * Math.PI * hz * agora / 20.0 + fase) * peso;
+			for (int i = 0; i < Math.min(2, cad.length); i++) {
+				q.girarNoMundo(cad[i], noEspacoDaRaiz(rRaiz, Esqueleto.eixoAngulo(new double[] {1, 0, 0}, i == 0 ? ang : -0.6 * ang)));
+				q.calcular();
+				e.mexida[cad[i]] = true;
+			}
+		}
+	}
+
+	private static void cabeca(Estrutura e, double[] rRaiz, float yaw, float pitch, double peso) {
+		Esqueleto q = e.esq;
+		double ay = Math.toRadians(Mth.clamp(yaw, -CABECA_DE_LADO, CABECA_DE_LADO));
+		double ax = Math.toRadians(Mth.clamp(pitch, -CABECA_DE_CIMA, CABECA_DE_CIMA));
+		for (int i = 0; i < PESCOCO.length; i++) {
+			int o = q.indice(PESCOCO[i]);
+			if (o < 0) {
+				continue;
+			}
+			double p = PARTE_DA_CABECA[i] * peso;
+			double[] r = new double[9];
+			double[] ry = Esqueleto.eixoAngulo(new double[] {0, 1, 0}, ay * p);
+			double[] rx = Esqueleto.eixoAngulo(new double[] {1, 0, 0}, ax * p);
+			vezes(ry, rx, r);
+			q.girarNoMundo(o, noEspacoDaRaiz(rRaiz, r));
+			q.calcular();
+			e.mexida[o] = true;
+		}
+	}
+
+	/** R no espaço da raiz levada ao mundo: Rraiz·R·Rraizᵀ. */
+	static double[] noEspacoDaRaiz(double[] rRaiz, double[] r) {
+		double[] t = new double[9];
+		double[] s = new double[9];
+		vezes(rRaiz, r, t);
+		vezes(t, Esqueleto.transposta(rRaiz), s);
+		return s;
+	}
+
+	static double[] noMundo(double[] rRaiz, double[] pRaiz, double x, double y, double z) {
+		double[] v = Esqueleto.aplicar(rRaiz, new double[] {x, y, z});
+		return new double[] {pRaiz[0] + v[0], pRaiz[1] + v[1], pRaiz[2] + v[2]};
+	}
+
+	/** O eixo girado em volta de X (o ângulo positivo leva o +Y para +Z). */
+	static double[] girarEmX(double[] v, double a) {
+		double c = Math.cos(a);
+		double s = Math.sin(a);
+		return new double[] {v[0], c * v[1] - s * v[2], s * v[1] + c * v[2]};
+	}
+
+	private static void vezes(double[] a, double[] b, double[] s) {
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				s[3 * i + j] = a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j];
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- o que toca, o estado da criatura e a estrutura da árvore
+
+	/** Uma ação tocando: a pronta (null: a base), o espelho, o começo (tiques) e a escala do tempo. */
+	record Tocando(AcoesDaCriatura.Pronta pronta, boolean espelho, float inicio, float escala) {
+		static final Tocando BASE = new Tocando(null, false, 0.0F, 1.0F);
+
+		boolean base() {
+			return this.pronta == null;
+		}
+
+		boolean mesma(Tocando o) {
+			if (this.base() || o.base()) {
+				return this.base() && o.base();
+			}
+			return this.pronta == o.pronta && this.espelho == o.espelho && Math.abs(this.inicio - o.inicio) < 0.5F;
+		}
+	}
+
+	/** O estado de uma criatura no cliente (o relógio das fases, a fase do passo, as misturas). */
+	static final class Estado {
+		ModelPart topo;
+		List<Passada.Apoio> apoios = List.of();
+		double[][] casas = new double[0][];
+		double[][] polos = new double[0][];
+		List<String> soltos = List.of();
+		float ultimaIdade = Float.NaN;
+		double ultimoX;
+		double ultimoZ;
+		double ultimoGiro;
+		double u;
+		double vel;
+		double sAtual = 10.0;
+		float wAndar;
+		boolean andava;
+		int paradas;
+		AcoesDaCriatura.Pronta espera;
+		float desdeEspera;
+		Fase fase;
+		float desdeFase;
+		float desdeEnterrar = -100000.0F;
+		boolean dePe;
+		float desdeDePe;
+		Tocando atual = Tocando.BASE;
+		Tocando anterior;
+		float trocaEm = -100000.0F;
+		float wDebater;
+		float wEscala;
+		long semente;
+
+		/** Os apoios, as casas e os polos da árvore da vez (a árvore muda com a semente e a volta). */
+		void configurar(CriaturaDoVirus c, Estrutura e, long semente) {
+			this.topo = e.topo;
+			this.semente = semente;
+			Genoma g = c.genoma();
+			Map<String, Fenotipo.Braco> bracos = new HashMap<>();
+			try {
+				for (Fenotipo.Braco b : Fenotipo.de(g, c.volta()).bracos()) {
+					bracos.put(b.encaixe(), b);
+				}
+			} catch (RuntimeException ex) {
+				bracos.clear();
+			}
+			List<String> ap = new ArrayList<>();
+			List<String> so = new ArrayList<>();
+			for (String lado : new String[] {"e", "d"}) {
+				if (e.visivel("pe_" + lado)) {
+					ap.add("pe_" + lado);
+				}
+			}
+			for (String enc : Genoma.ENCAIXES) {
+				if (!e.visivel(enc)) {
+					continue;
+				}
+				Fenotipo.Braco b = bracos.get(enc);
+				boolean apoio = b != null ? b.apoio() && b.estado() == Fenotipo.Estado.INTEIRO : Passada.DO_TRAILER.contains(enc);
+				(apoio ? ap : so).add(enc);
+			}
+			if (ap.size() < 2) {
+				for (String enc : Passada.DO_TRAILER) {
+					if (so.remove(enc)) {
+						ap.add(enc);
+					}
+				}
+			}
+			int manco = g.passo().manco() < ap.size() ? g.passo().manco() : -1;
+			this.apoios = Passada.fases(ap, g.passo().ordem(), manco, semente);
+			this.soltos = List.copyOf(so);
+			this.casas = new double[ap.size()][];
+			this.polos = new double[ap.size()][];
+			for (int k = 0; k < ap.size(); k++) {
+				String enc = ap.get(k);
+				Fenotipo.Braco b = bracos.get(enc);
+				double[] casa = (b == null || b.doTrailer() || enc.startsWith("pe_")) ? Passada.casaDoTrailer(enc) : null;
+				if (casa == null) {
+					double[] t = CASA_DO_ENCAIXE.getOrDefault(enc.charAt(0), new double[] {10, -15});
+					double lado = enc.endsWith("_e") ? 1.0 : enc.endsWith("_d") ? -1.0 : 0.0;
+					casa = new double[] {lado * t[0], -Passada.MAO_NO_CHAO, t[1]};
+				}
+				this.casas[k] = casa;
+				double[] polo;
+				if (enc.equals("pe_e")) {
+					polo = new double[] {0.0, -0.25, 1.0};
+				} else if (enc.equals("pe_d")) {
+					polo = new double[] {0.0, -0.25, -1.0};
+				} else {
+					double lado = Math.signum(casa[0]);
+					polo = new double[] {0.8 * lado, -1.0, 0.3};
+				}
+				double l = Esqueleto.norma(polo);
+				this.polos[k] = new double[] {polo[0] / l, polo[1] / l, polo[2] / l};
+			}
+			this.escolherEspera();
+		}
+
+		/** O relógio: a fase do jogo (quando começou), as marcas, a velocidade de verdade e a fase do passo. */
+		void relogio(CriaturaDoVirus c, float idade) {
+			Fase f = c.fase();
+			if (f != this.fase) {
+				if (this.fase == null) {
+					this.desdeFase = f == Fase.EMERGINDO ? 0.0F : f == Fase.ENTERRANDO ? idade : idade - 2000.0F;
+				} else {
+					this.desdeFase = idade;
+				}
+				if (f == Fase.ENTERRANDO) {
+					this.desdeEnterrar = this.desdeFase;
+				} else if (f == Fase.SUMIDA && this.fase != Fase.ENTERRANDO) {
+					this.desdeEnterrar = idade - 2000.0F;
+				}
+				this.fase = f;
+			}
+			boolean dp = Marcas.tem(c.marcas(), Marcas.DE_PE);
+			if (dp && !this.dePe) {
+				this.desdeDePe = idade;
+			}
+			this.dePe = dp;
+			float fr = Mth.clamp(idade - c.tickCount, 0.0F, 1.0F);
+			double x = Mth.lerp(fr, c.xo, c.getX());
+			double z = Mth.lerp(fr, c.zo, c.getZ());
+			double giro = Mth.rotLerp(fr, c.yBodyRotO, c.yBodyRot);
+			if (Float.isNaN(this.ultimaIdade) || idade < this.ultimaIdade || idade - this.ultimaIdade > 10.0F) {
+				this.ultimoX = x;
+				this.ultimoZ = z;
+				this.ultimoGiro = giro;
+				this.ultimaIdade = idade;
+				return;
+			}
+			float dtT = idade - this.ultimaIdade;
+			if (dtT <= 1e-4F) {
+				return;                                // o mesmo quadro (a sombra do shader): nada anda duas vezes
+			}
+			double dt = dtT / 20.0;
+			double dx = x - this.ultimoX;
+			double dz = z - this.ultimoZ;
+			double d = Math.sqrt(dx * dx + dz * dz);
+			if (d > 3.0) {
+				d = 0.0;                               // o salto (o teletransporte, o recriar perto do jogador)
+			}
+			double rad = Math.toRadians(giro);
+			double frente = dx * -Math.sin(rad) + dz * Math.cos(rad);
+			double sinal = frente < -0.3 * d ? -1.0 : 1.0;
+			double dGiro = Math.toRadians(Mth.wrapDegrees(giro - this.ultimoGiro));
+			double v = d / dt;
+			this.vel += (v - this.vel) * (1.0 - Math.exp(-dt / 0.12));
+			Genoma g = c.genoma();
+			Genoma.Passo p = g.passo();
+			double vPx = Passada.emPx(this.vel, g.escala());
+			this.sAtual = Passada.passoEfetivo(p.comprimento(), vPx, p.noChao(), Passada.voltasMaximas(p.cadencia()));
+			double dPx = Passada.emPx(d, g.escala()) + Math.abs(dGiro) * RAIO_DO_GIRO;
+			this.u += sinal * dPx / Passada.porVolta(this.sAtual, p.noChao());
+			double girando = Math.abs(dGiro) / dt;
+			double alvo = Math.max(Mth.clamp((this.vel - PARADA) / (ANDANDO - PARADA), 0.0, 1.0), Mth.clamp(girando - 0.5, 0.0, 1.0));
+			this.wAndar += (float) ((alvo - this.wAndar) * (1.0 - Math.exp(-dt / 0.15)));
+			if (this.andava && this.wAndar < 0.05F) {
+				this.andava = false;
+				this.paradas++;
+				this.escolherEspera();
+				this.desdeEspera = idade;
+			} else if (!this.andava && this.wAndar > 0.5F) {
+				this.andava = true;
+			}
+			float quer = f == Fase.FUGINDO ? 1.0F : 0.0F;
+			this.wDebater += (float) ((quer - this.wDebater) * (1.0 - Math.exp(-dt / 0.15)));
+			float escala = c.onClimbable() ? 1.0F : 0.0F;
+			this.wEscala += (float) ((escala - this.wEscala) * (1.0 - Math.exp(-dt / 0.2)));
+			this.ultimoX = x;
+			this.ultimoZ = z;
+			this.ultimoGiro = giro;
+			this.ultimaIdade = idade;
+		}
+
+		void escolherEspera() {
+			List<AcoesDaCriatura.Pronta> l = AcoesDaCriatura.por("espera");
+			this.espera = l.isEmpty() ? null : l.get((int) Long.remainderUnsigned(Passada.mistura(this.semente ^ SAL_ESPERA ^ this.paradas), l.size()));
+		}
+
+		void trocar(Tocando quer, float agora) {
+			if (quer.mesma(this.atual)) {
+				return;
+			}
+			this.anterior = this.atual;
+			this.atual = quer;
+			this.trocaEm = agora;
+		}
+
+		/** O peso da ação da vez na troca (o resto é da anterior): a mistura de entrada dela, ou a de saída da anterior na volta à base. */
+		float mistura(float agora) {
+			float tempo;
+			if (this.atual.base()) {
+				tempo = this.anterior != null && !this.anterior.base() ? this.anterior.pronta.acao().sai() : 0.25F;
+			} else {
+				tempo = this.atual.pronta.acao().entra();
+			}
+			float k = tempo <= 1e-4F ? 1.0F : Mth.clamp((agora - this.trocaEm) / 20.0F / tempo, 0.0F, 1.0F);
+			k = k * k * (3.0F - 2.0F * k);
+			if (k >= 1.0F) {
+				this.anterior = null;
+			}
+			return k;
+		}
+	}
+
+	/**
+	 * A estrutura de uma árvore (guardada pela parte de cima): o esqueleto puro com as partes na mesma ordem, os pais achados pelo
+	 * {@code hasChild} (uma vez por árvore), as cadeias de cada encaixe ({@code braco_<e>_1..n} e o punho {@code mao_<e>}; as pernas
+	 * {@code coxa}, {@code canela} e o punho {@code pe}).
+	 */
+	static final class Estrutura {
+		final ModelPart topo;
+		final Esqueleto esq;
+		final ModelPart[] partes;
+		final int raiz;
+		final Map<String, int[]> cadeias = new LinkedHashMap<>();
+		final Map<String, Integer> punhos = new HashMap<>();
+		final boolean[] mexida;
+		final boolean[] posicaoMexida;
+
+		private Estrutura(ModelPart topo, Esqueleto esq, ModelPart[] partes) {
+			this.topo = topo;
+			this.esq = esq;
+			this.partes = partes;
+			this.raiz = esq.indice(Ossos.RAIZ);
+			this.mexida = new boolean[partes.length];
+			this.posicaoMexida = new boolean[partes.length];
+			for (String enc : Genoma.ENCAIXES) {
+				List<Integer> segs = new ArrayList<>();
+				for (int n = 1; esq.indice(Ossos.braco(enc, n)) >= 0; n++) {
+					segs.add(esq.indice(Ossos.braco(enc, n)));
+				}
+				int mao = esq.indice(Ossos.mao(enc));
+				if (!segs.isEmpty() && mao >= 0) {
+					this.cadeias.put(enc, segs.stream().mapToInt(Integer::intValue).toArray());
+					this.punhos.put(enc, mao);
+				}
+			}
+			for (String lado : new String[] {"e", "d"}) {
+				int coxa = esq.indice("coxa_" + lado);
+				int canela = esq.indice("canela_" + lado);
+				int pe = esq.indice("pe_" + lado);
+				if (coxa >= 0 && canela >= 0 && pe >= 0) {
+					this.cadeias.put("pe_" + lado, new int[] {coxa, canela});
+					this.punhos.put("pe_" + lado, pe);
+				}
+			}
+		}
+
+		static Estrutura de(ModeloDaCriatura modelo) {
+			ModelPart topo = modelo.root();
+			List<String> nomes = new ArrayList<>();
+			Map<String, ModelPart> partes = new HashMap<>();
+			for (String n : modelo.partes()) {
+				if (n.contains("__")) {
+					continue;
+				}
+				modelo.parte(n).ifPresent(p -> {
+					nomes.add(n);
+					partes.put(n, p);
+				});
+			}
+			List<String> pais = new ArrayList<>();
+			for (String n : nomes) {
+				String pai = null;
+				if (!topo.hasChild(n)) {
+					for (String p : nomes) {
+						if (!p.equals(n) && partes.get(p).hasChild(n)) {
+							pai = p;
+							break;
+						}
+					}
+				}
+				pais.add(pai);
+			}
+			Esqueleto esq = Esqueleto.de(nomes, pais);
+			ModelPart[] porIndice = new ModelPart[esq.tamanho()];
+			for (int i = 0; i < esq.tamanho(); i++) {
+				porIndice[i] = partes.get(esq.nome(i));
+			}
+			return new Estrutura(topo, esq, porIndice);
+		}
+
+		/** A cadeia do encaixe existe e se vê (o 1º segmento, depois do fenótipo e da forma). */
+		boolean visivel(String encaixe) {
+			int[] c = this.cadeias.get(encaixe);
+			return c != null && this.partes[c[0]].visible;
+		}
+
+		/** Copia as partes do modelo (como o quadro as deixou até aqui) para o esqueleto e calcula. */
+		void ler() {
+			for (int i = 0; i < this.partes.length; i++) {
+				ModelPart p = this.partes[i];
+				this.esq.local(i, p.x, p.y, p.z, p.xRot, p.yRot, p.zRot, p.xScale, p.yScale, p.zScale);
+				this.mexida[i] = false;
+				this.posicaoMexida[i] = false;
+			}
+			this.esq.calcular();
+		}
+
+		/** Devolve às partes a rotação (e a posição, na raiz da escalada) que o esqueleto mudou. */
+		void escrever() {
+			for (int i = 0; i < this.partes.length; i++) {
+				if (!this.mexida[i]) {
+					continue;
+				}
+				ModelPart p = this.partes[i];
+				p.xRot = (float) this.esq.rx[i];
+				p.yRot = (float) this.esq.ry[i];
+				p.zRot = (float) this.esq.rz[i];
+				if (this.posicaoMexida[i]) {
+					p.x = (float) this.esq.x[i];
+					p.y = (float) this.esq.y[i];
+					p.z = (float) this.esq.z[i];
+				}
+			}
+		}
 	}
 }
