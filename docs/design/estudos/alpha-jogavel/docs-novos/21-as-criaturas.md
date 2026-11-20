@@ -808,7 +808,22 @@ merge da V2 e da V4 no ramo, a suíte inteira das criaturas (06:15): **77 de 77*
 | as regras da mente | a intensidade (os limites 0 e 100, o +10 a cada 10 s); a pista depois de 8 a 20 s, a 12 + 12 × intensidade/100; o Medo só na subida; a Escuridão nunca sem a caçadora perto; a contida da N8 e a soltura; as bordas do título; o mesmo plano para a mesma semente |
 | ⚑ o achado da medida | numa N2 sem caçada, os alarmes falsos sorteados ao acaso ocupavam a janela e o 4º sinal não cabia (o espaço de 120 s): o mínimo de 4 passou a entrar encaixado da esquerda, e só os de sobra ao acaso |
 
-(a rodada no jogo: a preencher)
+**No jogo (os roteiros `alpha-v5` e `alpha-v5-encenar`, a semente 20261003, os mundos `teste_alpha_v5` e `teste_alpha_v5b`, a 1.000 blocos do
+ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com a Resistência V):**
+
+| a prova | o medido |
+|---|---|
+| ⚑ a rodada 1 (04:25) | a busca da revelação derrubou o servidor: o `ClipContext` do 1.20.1 com a entidade nula (o céu atrás). Consertado com o jogador no lugar (o `LugarDeNascer`) |
+| a noite natural (a rodada 3, 06:32 a 06:45) | o kit na 1ª entrada (4 tochas e 2 pães); a noite aberta às 11.708 no degrau 1 (o plano N1: a revelação, o ensino, 2 vultos, 7 sinais); o chamado às 11.808 (mudo até a V6); o título "Noite 1" às 13.000 |
+| a revelação | às 13.051, a 40,4 blocos, à vista, contra o céu do crepúsculo, no chão mole; olhou 2,4 s, andou para o escuro e saiu do mundo fora da vista de todos (à vista 9,9 s); a assinatura entrou na memória |
+| ⚑ a caçada de ensino | o aviso às 17.728 (o Medo 0,85 segurado 23 s), o nascer às 17.968 a 36,0 blocos no chão mole (a mesma criatura da noite); acabou 4 s depois pela "vista quebrada", que contava desde o sair da terra (ela nasce fora da vista de propósito). Consertado: só conta depois de ela o ver ou chegar a < 16. Com o conserto (o ensino forçado do 2º roteiro): nasceu a 59,6, a caça da V4 a levou ao contato a 11,3 blocos em 12 s (a tocha do kit na mão a fez vê-lo de longe) e acabou pelo tempo, a 1,9 blocos |
+| os vultos | a 36,1 blocos (contra o céu, se enterrou no chão mole, à vista 6,2 s) e a 42,7 (andou, não saiu da vista a tempo e se enterrou ali, à vista 6,0 s); no 2º roteiro, a 33,7 (à vista 7,6 s). Nenhum sumiu à vista |
+| os sinais | 7 (o plano: 7): 2 alarmes falsos, o aviso e 4 sinais. No ermo, nenhum bloco que soe por perto (a porta, o vidro, o metal, a madeira): todos no som longe, mudo até a V6 |
+| o fim da noite | às 23.459, "Noite 1 sobrevivida — recorde: 1"; a presença 100%; o degrau 1 → 2 |
+| as encenações forçadas e a escalada (a rodada 3, 06:45 a 06:52) | o salto para as 14.000 marcou a noite (não conta); a N5 com a espreitadora (nasceu a 42,3 na ESPREITA); a caçada forçada (a mesma criatura, vez 2) a 33,2 com o contato a 12,5 em 6 s; a intensidade no auge deu 3 pulsos de Escuridão (4,1, 3,5 e 4,1 s, ≥ 45 s entre dois); a N8 com as 2 caçadoras e a 2ª contida quando as duas chegaram a < 24 |
+| o Pacífico e o dia | o Pacífico: 0 vivas (todas se enterraram); de volta ao Normal, a 2ª caçadora voltou a 25,2 (a caçada não para); o `/time set day`: recolhidas na hora, a noite fechada sem contar (a presença 60%, o Pacífico, o comando de tempo) |
+| nada no disco | 0 criaturas gravadas nos dois saves (o `lab/entidades_no_save.py`) |
+| o Medo | na caçada, ~1 envio a cada 3 s (a subida com a intensidade, o segurar de 2 s): o pacote 2 e a S2 calibram o segurar |
 
 ### 6.11 O que ainda não está aqui
 
