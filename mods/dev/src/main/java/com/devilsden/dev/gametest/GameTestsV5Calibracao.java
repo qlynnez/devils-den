@@ -32,7 +32,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -91,6 +90,12 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 	static final double FOGO_ALCANCE = 3.5;
 	static final int FOGO_A_CADA = 60;
 	static final int TENTATIVAS = 40;
+	/** O raio, em chunks, dos chunks forçados em volta do centro de cada arena (13 × 13: 96 blocos para cada lado). */
+	static final int RAIO_FORCADO = 6;
+	/** A espera máxima, em tiques, dos chunks forçados antes da 1ª rodada. */
+	static final int ESPERA_INICIAL = 200_000;
+	/** A folga da rodada além da janela (o nascer que esperou os chunks). */
+	static final int TETO_DA_RODADA = 600;
 	/** Os tiques que a arena espera os chunks tiquetarem antes de desistir da rodada. */
 	static final int ESPERA_DOS_CHUNKS = 400;
 	static final int RELOGIO_DA_RODADA = 13_100;
@@ -191,9 +196,10 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		final Config config;
 		final List<Arena> arenas = new ArrayList<>();
 		final Path pasta;
-		final int vistaAntes;
-		final int simulacaoAntes;
+		final List<long[]> forcados = new ArrayList<>();
 		final Map<String, int[]> contas = new LinkedHashMap<>();
+		boolean pronto;
+		long esperaDosChunks;
 		int rodada;
 		long inicioDaRodada = -1;
 		long relogioAntes = Long.MIN_VALUE;
@@ -206,12 +212,6 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			this.servidor = this.level.getServer();
 			this.config = config;
 			this.pasta = this.servidor.getServerDirectory().toPath().resolve("saida").resolve("sintetico");
-			PlayerList lista = this.servidor.getPlayerList();
-			this.vistaAntes = lista.getViewDistance();
-			this.simulacaoAntes = lista.getSimulationDistance();
-			// os chunks das arenas tiquetam em volta de cada jogador sintético (o servidor do GameTest vem com 0)
-			lista.setViewDistance(6);
-			lista.setSimulationDistance(6);
 			int linha = 0;
 			for (Politica p : config.politicas()) {
 				for (int saber : config.saberes()) {
@@ -226,6 +226,17 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 						this.level.getChunk(x >> 4, z >> 4);
 						int y = this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
 						this.arenas.add(new Arena(p, saber, i, new BlockPos(x, y, z)));
+						// os chunks da arena FORÇADOS (o bilhete do jogo, nível 31: as entidades tiquetam) durante a calibração inteira: o servidor
+						// do GameTest vem com a distância de simulação 0, e a criatura a 64 blocos do jogador ficaria parada
+						for (int dx = -RAIO_FORCADO; dx <= RAIO_FORCADO; dx++) {
+							for (int dz = -RAIO_FORCADO; dz <= RAIO_FORCADO; dz++) {
+								int cx = (x >> 4) + dx;
+								int cz = (z >> 4) + dz;
+								if (this.level.setChunkForced(cx, cz, true)) {
+									this.forcados.add(new long[] { cx, cz });
+								}
+							}
+						}
 					}
 					linha++;
 				}
@@ -262,13 +273,43 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		void desligarTudo() {
 			ModoDeMedida.ligar(false);
 			RegistroDaNoite.desligar();
-			PlayerList lista = this.servidor.getPlayerList();
-			lista.setViewDistance(this.vistaAntes);
-			lista.setSimulationDistance(this.simulacaoAntes);
+			for (long[] c : this.forcados) {
+				this.level.setChunkForced((int) c[0], (int) c[1], false);
+			}
+			this.forcados.clear();
+		}
+
+		/** Todas as arenas com o centro e os 4 cantos (a 5 chunks) tiquetando? */
+		boolean chunksProntos() {
+			int d = (RAIO_FORCADO - 1) * 16;
+			for (Arena a : this.arenas) {
+				for (int[] o : new int[][] { { 0, 0 }, { d, d }, { -d, d }, { d, -d }, { -d, -d } }) {
+					if (!this.level.isPositionEntityTicking(a.centro.offset(o[0], 0, o[1]))) {
+						return false;
+					}
+				}
+			}
+			return true;
 		}
 
 		void tiqueDeVerdade() {
 			long agora = this.level.getGameTime();
+			if (!this.pronto) {
+				// a espera dos chunks forçados (a geração do mundo plano é do fundo): a 1ª rodada só começa com todos tiquetando
+				if (this.chunksProntos()) {
+					this.pronto = true;
+					DevilsDenDev.LOGGER.info("[calibracao] os {} chunks forçados das arenas tiquetam (a espera: {} tiques)", this.forcados.size(),
+							this.esperaDosChunks);
+				} else {
+					if (++this.esperaDosChunks % 400 == 0) {
+						DevilsDenDev.LOGGER.info("[calibracao] esperando os chunks das arenas: {} tiques", this.esperaDosChunks);
+					}
+					if (this.esperaDosChunks > ESPERA_INICIAL) {
+						throw new IllegalStateException("os chunks das arenas não tiquetaram em " + ESPERA_INICIAL + " tiques");
+					}
+					return;
+				}
+			}
 			if (this.inicioDaRodada < 0) {
 				this.comecarRodada(agora);
 				return;
@@ -284,11 +325,12 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			long tiques = agora - this.inicioDaRodada;
 			for (Arena a : this.arenas) {
 				if (!a.feita) {
-					this.passo(a, agora, tiques);
+					// a janela de cada arena conta do nascer da criatura dela
+					this.passo(a, agora, a.nasceu < 0 ? 0 : agora - a.nasceu);
 					todas &= a.feita;
 				}
 			}
-			if (todas || tiques >= this.config.janelaS() * 20L) {
+			if (todas || tiques >= this.config.janelaS() * 20L + TETO_DA_RODADA) {
 				this.fecharRodada(agora);
 			}
 		}
