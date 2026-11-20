@@ -369,6 +369,9 @@ class SonsDaCriaturaTest {
 			for (long n = 0; n < 2; n++) {
 				float c = v.comprimentoDoPasso(n);
 				assertTrue(c >= 0.6F && c <= 1.8F, "o passo " + c);
+				// na caçada (5 a 6 blocos/s) a cadência fica abaixo de 5 passos por segundo
+				assertTrue(5.8 / v.comprimentoDoPasso(n, 5.8) <= 5.0, "a cadência na caçada");
+				assertEquals(c, v.comprimentoDoPasso(n, 2.0), 1e-6F, "devagar, o passo de base");
 			}
 			assertTrue(v.tomDoMaterial() >= 0.73F && v.tomDoMaterial() <= 0.83F, "o tom do material");
 		}

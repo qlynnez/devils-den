@@ -49,6 +49,11 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	/** O comprimento do passo (blocos andados por passo) por andar: o curto e rápido, o médio, o longo e lento; o manco alterna os dois. */
 	public static final float[] PASSO_POR_ANDAR = {0.8F, 1.1F, 1.45F};
 	public static final float[] PASSO_MANCO = {0.75F, 1.5F};
+	/**
+	 * Acima desta velocidade (blocos/s), o passo alonga na mesma proporção: a cadência fica (~3 passos por segundo), e a caçada a 5 a 6 blocos/s
+	 * não vira uma metralhadora de passos.
+	 */
+	public static final double PASSO_VELOCIDADE = 2.5;
 
 	private static final long SAL_SUBCONJUNTO = 0xA1FA_0600L;
 	private static final long SAL_INTERVALO = 0xA1FA_0601L;
@@ -218,7 +223,12 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 		return (int) Math.round(base * doJeito(this.jeito) / this.ritmo);
 	}
 
-	/** O comprimento do passo número {@code n} (blocos andados entre dois passos), pelo andar e pela escala. */
+	/** O comprimento do passo número {@code n} (blocos andados entre dois passos) na velocidade {@code blocosPorSegundo}. */
+	public float comprimentoDoPasso(long n, double blocosPorSegundo) {
+		return this.comprimentoDoPasso(n) * (float) Math.max(1.0, blocosPorSegundo / PASSO_VELOCIDADE);
+	}
+
+	/** O comprimento do passo número {@code n} (blocos andados entre dois passos), pelo andar e pela escala, até a velocidade de base. */
 	public float comprimentoDoPasso(long n) {
 		float base = switch (this.andar) {
 			case CURTO_E_RAPIDO -> PASSO_POR_ANDAR[0];

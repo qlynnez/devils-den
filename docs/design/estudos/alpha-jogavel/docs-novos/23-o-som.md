@@ -75,7 +75,8 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
 
 ### 1.5 Os passos com o material do chão
 
-A cada passo andado no chão (o comprimento pelo andar do genoma: 0,8, 1,1 ou 1,45 bloco, o manco alternando 0,75 e 1,5; × a raiz da escala),
+A cada passo andado no chão (o comprimento pelo andar do genoma: 0,8, 1,1 ou 1,45 bloco, o manco alternando 0,75 e 1,5; × a raiz da escala; acima de 2,5 blocos/s o passo alonga na mesma proporção, e a cadência fica em ~3 passos
+por segundo: a caçada a 5 a 6 blocos/s não vira uma metralhadora de passos),
 o cliente toca **o passo do MATERIAL** do bloco debaixo (o `SoundType` do bloco, o som do jogo por referência: o metal soa metal, a madeira
 soa madeira; o da S0 entra sozinho quando ela der o material de cada móvel), no tom 0,74 a 0,82 (abaixo do do jogador, pelo tom dela), e,
 em 3 de 4 passos, **a camada molhada dela** (o gene `voz.passo`: o molhado, o seco, o estalado). O tapete e a neve fina soam por dentro (as

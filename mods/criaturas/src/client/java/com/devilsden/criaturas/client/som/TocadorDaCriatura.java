@@ -76,6 +76,7 @@ public final class TocadorDaCriatura implements OuvinteDoSom {
 		double x;
 		double z;
 		double andado;
+		double velocidade;
 		long passos;
 		long ultimaFerida = -1000;
 
@@ -278,7 +279,9 @@ public final class TocadorDaCriatura implements OuvinteDoSom {
 			return;
 		}
 		s.andado += h;
-		float comprimento = s.voz.comprimentoDoPasso(s.passos);
+		// a velocidade de agora (blocos/s), a média curta: o passo alonga na caçada
+		s.velocidade = s.velocidade * 0.8 + h * 20.0 * 0.2;
+		float comprimento = s.voz.comprimentoDoPasso(s.passos, s.velocidade);
 		if (s.andado < comprimento) {
 			return;
 		}
