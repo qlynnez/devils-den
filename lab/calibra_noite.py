@@ -89,11 +89,12 @@ def noites(pasta):
         def rel(l):
             return int(l['relogio'])
 
-        sinais = [l for l in linhas if l['evento'] in ('sinal', 'alarme_falso')]
+        # o aviso da caçada conta como sinal (o contador do diretor, o "N sinais" do /dd criatura diretor, o conta assim)
+        sinais = [l for l in linhas if l['evento'] in ('sinal', 'alarme_falso', 'aviso')]
         noite_sinais = [l for l in sinais if CACADAS_INICIO <= rel(l) <= 23459]
         primeira = min((rel(l) for l in linhas if l['evento'] in ('sinal', 'alarme_falso', 'pista', 'vulto')
                         and rel(l) >= CACADAS_INICIO), default=None)
-        print(f'  os sinais: {len(sinais)} ({len(ev.get("alarme_falso", []))} falsos; a faixa 4 a 8); a 1ª pista da noite '
+        print(f'  os sinais: {len(sinais)} ({len(ev.get("alarme_falso", []))} falsos, {len(ev.get("aviso", []))} aviso; a faixa 4 a 8); a 1ª pista da noite '
               + (f'{(primeira - CACADAS_INICIO) / SEGUNDO:.0f} s depois das 13.000' if primeira else 'nenhuma'))
         vultos = ev.get('vulto', []) + ev.get('revelacao', [])
         if vultos:

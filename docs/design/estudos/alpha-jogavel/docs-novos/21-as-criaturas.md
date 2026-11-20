@@ -1349,7 +1349,28 @@ blocos em cada minuto (as linhas `presa`), a intensidade em 100 e 4 pulsos de Es
   3. **A luz e o fogo bem usados salvam sempre** (a meta), e **a espada sozinha perde** 4 de 5 vezes: o pedido do dono ("não pode ser
      facilmente eliminada"; "a fraqueza dela vai ser o fogo, calor e a luz do sol") está no medido.
 
-**As noites medidas** (a MEDIR: o roteiro `alpha-v5-medida`).
+**As noites medidas** (o roteiro `alpha-v5-medida`, 20/11/2026 15:10 a 16:08, o mundo `medida_alpha_v5_1`, a semente 20261003, com a máquina
+sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "criando o mundo: 1"; nenhum ERRO; `python lab/calibra_noite.py noites`):
+
+| a noite (o lugar, o jogador de teste) | os sinais (falsos; o aviso conta) | os vultos (a distância) | a 1ª pista | o nascer (depois das 13.000; a distância; o lugar) | o contato (depois de nascer) | os golpes | o desfecho |
+|---|---|---|---|---|---|---|---|
+| o ermo, FOGE (`fugir 48`) | 5 (1) | 2 (24 a 36) | 58 s | 272 s; 29,1; o chão mole | 7 s | 1 (3,6) | **sobreviveu**; a fome caiu a 6 (a corrida); ele fugiu 3.426 dos 11.108 tiques, ela a 1,8 a 48 blocos (a média 25) |
+| o ermo, PARADO | 5 (3) | 1 (29) | 59 s | 197 s; 42,4; o chão mole | 7 s | 6 (35,4) | **morreu** 17 s depois de nascer; a graça; a noite contou, o degrau 3 → 2 |
+| o ermo, BATE (a espada de ferro) | 6 (3) | 2 (29 a 37) | 50 s | 201 s; 39,3; o chão mole | 9 s | 5 (27,5) | ele a atordoou 1 vez; ela voltou 27 s depois e o **matou** (42 s depois de nascer) |
+| a avenida da metrópole, FOGE | 7 (1) | 1 (26) | 79 s | 274 s; 31,5; o escuro coberto | **95 s** (os carros e os prédios no caminho) | 7 (23,1) | **sobreviveu** (a cura entre os golpes); 2 pulsos de Escuridão |
+| o escritório, PARADO ⚠ | 4 (1) | 1 (28) | 86 s | 194 s; 42,6; o chão mole | 8 s | 4 (20,8) | **morreu** 16 s depois de nascer. ⚠ o escritório da busca estava sem teto (a luz do céu 15 nos pés: as ruínas), e a noite começou com a vida que vale em 5 (o dano virtual da avenida: o roteiro agora religa o modo a cada noite); a noite DENTRO foi refeita na plataforma do metrô (abaixo) |
+| o bioma vulcânico (a 141 blocos do centro do vulcão, na encosta, y 114), PARADO | 4 (1) | 2 (42 a 48) | 77 s | 209 s; 45,9; o escuro coberto | 11 s | 7 (36,4) | **morreu** 30 s depois de nascer: **o vulcão não vira refúgio** (a Q13) |
+
+- **O horário do diretor, contra as faixas da lista:** os sinais de 4 a 7 por noite (a faixa 4 a 8; depois da morte, a graça pula os sinais
+  de verdade: 1 a 3 pulados, e ficam os alarmes falsos); os vultos de 1 a 2 (1 a 3), a 24 a 48 blocos (24 a 64); a 1ª pista de 50 a 86 s
+  depois das 13.000 (a N3: 30 a 90); o nascer de 194 a 274 s depois das 13.000 (a N3: 180 a 300), a 29 a 46 blocos (24 a 64), na luz de bloco
+  0, no chão mole ou no escuro coberto; o aviso (o som longe, e o Medo em 5 das 6) de 7 a 10 s antes de nascer, e o contato de 7 a 11 s
+  depois de nascer ao ar livre: ≥ 14 s entre o aviso e ela a < 16 (o pedido: ≥ 5 s). **Tudo dentro.**
+- **A caça no mundo de verdade confirma as arenas:** quem fica parado morre em 16 a 30 s depois de ela nascer, no ermo, no escritório sem teto
+  e na encosta do vulcão; quem foge sobrevive (no ermo, 1 golpe em 4 minutos; na avenida, 7 golpes e a cura entre eles); quem bate a
+  derruba uma vez e morre na volta dela (a imunidade).
+- **Nada no disco:** `python lab/entidades_no_save.py <save> devilsden_criaturas`: 0 entidades em 18 arquivos `entities/*.mca` (o
+  `save-all flush` do fim).
 
 **O tempo presa nos lugares densos e o custo do tique** (a MEDIR: o roteiro `alpha-v5-presa`).
 

@@ -1,6 +1,6 @@
 # A lista da V5: o diretor e a noite como jogo
 
-atualizado: 20/11/2026
+atualizado: 20/11/2026 (o pacote 2: o medido nas linhas V5-P2)
 cobre: a 1ª tarefa da frente V5 (o diretor da noite da Alpha jogável): cada número da tabela da 2.1 do plano que a V5 põe ou mede (a janela, os sinais, os vultos, as caçadas, a escalada, a noite pesada, a pista, a intensidade, o Medo, a graça, a contagem, os títulos, as conquistas, o kit, o que cai de noite, o registro), onde mora, o número de partida, como se mede e o mínimo e o teto que o teste confere; o pacote 1 (o diretor) e o pacote 2 (a calibração)
 
 > Tudo aqui é **PROPOSTA do agente** (os números, os nomes, os textos), salvo as palavras do dono citadas no pedido
@@ -56,13 +56,13 @@ cobre: a 1ª tarefa da frente V5 (o diretor da noite da Alpha jogável): cada n�
 | V5-31 | os comandos | `ComandosCriaturaDiretor` | `/dd criatura registrar NOME` (e `parar`), `/dd criatura diretor`, `/dd criatura noite N`, `/dd criatura encenar TIPO` (sinal, vulto, revelacao, caca, ensino) | GameTest: os subcomandos na árvore |
 | V5-32 | nada no disco | a V0 e o diretor | 0 criaturas gravadas | no jogo: o `lab/entidades_no_save.py` depois do `save-all flush` |
 
-## 3. As linhas do pacote 2 (a calibração; o outro subagente)
+## 3. As linhas do pacote 2 (a calibração; o medido em 20/11/2026, o doc 21, a seção 8)
 
-| id | a peça | o número de partida | como se mede |
-|---|---|---|---|
-| V5-P2-01 | o dano virtual (o modo de medida) | o `ALLOW_DAMAGE` registra o dano que seria e devolve falso; a fome com a morte cancelada | o CSV |
-| V5-P2-02 | a morte por caçada (as metas) | parado 40 a 70% (N3); fugindo sem luz 10 a 25%; com a luz e o fogo < 5%; o abrigo sem defesa rompido em ≥ 50% das N5 | o jogador sintético, ≥ 100 caçadas por política |
-| V5-P2-03 | as noites medidas | uma por roteiro (`medida_alpha_v5_<n>`, o passo `limite`): a rua, o prédio, o ermo, o vulcão | o CSV deste pacote |
-| V5-P2-04 | o tempo presa | p95 < 1 s por minuto de perseguição nos 10 interiores densos | a medida |
-| V5-P2-05 | o custo do tique | 5 criaturas numa metrópole de noite contra nenhuma | a `maquina-sozinha` |
-| V5-P2-06 | os parâmetros num arquivo | uma linha por degrau (o `ParametrosDaNoite` de hoje vira dado) | o CSV contra a tabela |
+| id | a peça | o número de partida | como se mede | o medido (20/11/2026) |
+|---|---|---|---|---|
+| V5-P2-01 | o dano virtual (o modo de medida) | o `ALLOW_DAMAGE` registra o dano que seria e devolve falso; a fome com a morte cancelada | o CSV | feito (`ModoDeMedida`): o golpe virtual com a armadura, a vida que vale no diretor e no CSV, a cura pelas regras do `FoodData`, a morte virtual com a graça (ou imortal), a morte cancelada pelo `ALLOW_DEATH`; 4 mortes virtuais nas 6 noites, 0 canceladas |
+| V5-P2-02 | a morte por caçada (as metas) | parado 40 a 70% (N3); fugindo sem luz 10 a 25%; com a luz e o fogo < 5%; o abrigo sem defesa rompido em ≥ 50% das N5 | o jogador sintético, ≥ 100 caçadas por política | 1.152 caçadas em 2 calibrações: o PARADO **100%** (104 de 104) ✗; o CORREDOR **0%** (0 de 104; 0 de 80 com o alerta 16 e 0 de 80 com o 12) ✗; a TOCHA **0%** (0 de 104) ✓; a caixa (N5) **rompida em 104 de 104** ✓ (morto 42%); o LUTADOR (sem meta) 81%. O que sai da meta é a caça (a V4), não o diretor: a seção 8.8 |
+| V5-P2-03 | as noites medidas | uma por roteiro (`medida_alpha_v5_<n>`, o passo `limite`): a rua, o prédio, o ermo, o vulcão | o CSV deste pacote | 6 noites N3 (`alpha-v5-medida`): o horário do diretor todo dentro das faixas (os sinais 4 a 7, os vultos 1 a 2 a 24 a 48 blocos, a 1ª pista 50 a 86 s, o nascer 194 a 274 s a 29 a 46 blocos na luz 0, ≥ 14 s do aviso ao contato); o parado morreu nas 3 (16 a 30 s depois de nascer), quem fugiu sobreviveu nas 2, quem bateu morreu; o vulcão não vira refúgio (a Q13); nada no disco |
+| V5-P2-04 | o tempo presa | p95 < 1 s por minuto de perseguição nos 10 interiores densos | a medida | (o `alpha-v5-presa`, a seção 8.7) |
+| V5-P2-05 | o custo do tique | 5 criaturas numa metrópole de noite contra nenhuma | a `maquina-sozinha` | (o `alpha-v5-presa`, a seção 8.7) |
+| V5-P2-06 | os parâmetros num arquivo | uma linha por degrau (o `ParametrosDaNoite` de hoje vira dado) | o CSV contra a tabela | feito: o `degraus.csv` (os mesmos valores; o `DegrausDaNoiteTest`); o `MEDO_CACADA_SEGURA` de 2 para 8 s; o resto fica (a seção 8.8) |
