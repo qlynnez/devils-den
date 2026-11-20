@@ -54,6 +54,8 @@ TAXA = 44100
 
 # ⚑ a música do trailer: recusada pelo nome e pela duração (o pedido da V6, 4.1)
 NOMES_RECUSADOS = ("bonesaw", "ghostemane")
+# a reserva dos sons do jogo nunca aponta estes (o pedido da V6, 4.7)
+PROIBIDOS_DO_JOGO = ("warden", "sculk")
 DURACAO_MAXIMA_DA_FONTE = 10.0
 # os zips de onde as tomadas são lidas, na ordem (o checkout principal tem o docs/video; o worktree não)
 ZIPS = [
@@ -241,9 +243,18 @@ def usos(lista):
     u = set()
     for ev in lista["eventos"].values():
         for e in ev["entradas"]:
-            for c in ev["camadas"]:
-                u.add((e["corte"], c))
+            if "corte" in e:
+                for c in ev["camadas"]:
+                    u.add((e["corte"], c))
     return u
+
+
+def conferir_jogo(lista):
+    """A reserva dos sons do jogo: só por referência ao evento, e nunca o Warden nem o sculk (a criatura não pode ler como o Warden)."""
+    for nome, ev in lista["eventos"].items():
+        for e in ev["entradas"]:
+            if "jogo" in e and any(p in e["jogo"].lower() for p in PROIBIDOS_DO_JOGO):
+                sys.exit(f"o evento {nome} aponta {e['jogo']}: o som do Warden e o do sculk não entram")
 
 
 def nome_do_evento(evento, camada):
@@ -256,8 +267,12 @@ def sounds_json(lista):
         for camada in ev["camadas"]:
             entradas = []
             for e in ev["entradas"]:
-                d = {"name": f"{NAMESPACE}:criatura/{camada}/{e['corte']}",
-                     "attenuation_distance": int(ev.get("atenuacao", ATENUACAO[camada]))}
+                if "jogo" in e:
+                    # a última reserva: o evento do jogo por referência (a atenuação é a dele; o tom multiplica)
+                    d = {"name": e["jogo"], "type": "event"}
+                else:
+                    d = {"name": f"{NAMESPACE}:criatura/{camada}/{e['corte']}",
+                         "attenuation_distance": int(ev.get("atenuacao", ATENUACAO[camada]))}
                 if abs(e.get("tom", 1.0) - 1.0) > 1e-6:
                     d["pitch"] = e["tom"]
                 if e.get("peso", 1) != 1:
@@ -275,6 +290,8 @@ def linha_de_credito(lista, cid, camada):
     partes = [f"criatura/{camada}/{cid}.ogg", f"origem: {o['nome']}"]
     if o.get("credito"):
         partes.append(f"crédito: {o['credito']}")
+    if f.get("url"):
+        partes.append(f"url: {f['url']}")
     partes += [f"autor: {f.get('autor', o['autor'])}", f"licença: {o['licenca']}",
                f"data: {f['data']} (gerado), {lista['atualizado']} (cortado)",
                f"fonte: {f['arquivo']}, {trecho}{', ao contrário' if c.get('contrario') else ''}, a camada {camada}"]
@@ -343,10 +360,12 @@ def kit(lista, fontes, pasta):
     n = 0
     for evento, ev in lista["eventos"].items():
         for camada in ev["camadas"]:
-            if camada != "perto" and not evento.startswith("voz.") and evento != "grito":
+            if camada != "perto" and not evento.startswith("voz.") and evento != "grito" and ev["camadas"] != ["longe"]:
                 continue
             partes = []
             for e in ev["entradas"]:
+                if "corte" not in e:
+                    continue
                 y = processar(fontes, lista["cortes"][e["corte"]], camada)
                 tom = e.get("tom", 1.0)
                 if abs(tom - 1.0) > 1e-6:
@@ -370,6 +389,7 @@ def main():
         return args[args.index(op) + 1] if op in args else None
 
     lista = ler_lista()
+    conferir_jogo(lista)
     if "--portao" in args:
         ruins = portao(lista)
         if ruins:

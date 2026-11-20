@@ -655,3 +655,20 @@ silenciosa (`silenciosa()`) é para a V6.
 | depois do merge da V2 (`alpha-v2p1`, `09b38ca3`), a vaga leve (04:19) | `:criaturas:test`: 59 de 59 nas 11 classes (os 16 da V4, os 23 da V0 e os 20 da V2); `:dev:test --tests SaisTest` verde (o dev compila com a `GameTestsV4` e a `GameTestsV0` mudada; os sais `0xA1FA_0400L` a `0407L` sem dono repetido) |
 | a rodada 1 (`alpha-v4p1`, o mundo `teste_alpha_v4p1`, a semente 20261003, 04:20 a 04:25) | "criando o mundo: 1"; o diretor a pôs a 41,9 blocos, à meia-noite; a CACA por 1 min com o jogador parado em sobrevivência; o fogo aos pés dela: `[caca] atordoada (FOGO) por inFire`, a FUGINDO de 50 tiques e depois a SUMIDA nas duas contagens seguintes; nenhum "Invalid rotation" nem "Failed to load model"; nenhuma exceção além da do Realms (a conta de teste). As 7 fotos, sem a visão noturna e no brilho padrão: a noite escura do Ermo, ela não aparece no quadro (o jogador olha para um lado só); a perseguição vista pede a captura da E1 |
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
+
+## 6. Os sons (a V6)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`; **como funciona, o
+portão da licença e o prompt de mais tomadas: o doc 23, a seção 1** (`docs-novos/23-o-som.md`). Em uma tela: o servidor só manda o estado
+(a semente, a fase, os eventos 100 a 105, a pancada) e o cliente de cada jogador decide pela distância DELE (a câmera): a camada (perto
+< 16, médio 16 a 32, longe 32 a 96), o volume pela curva, a silenciosa (nada a 8 blocos ou mais), o tom e o pedaço pelo genoma
+(`som/VozDaCriatura`), o relógio da voz, as fases (o atordoado, o sair da terra, o enterrar) e os passos (o material do chão + a camada
+molhada). Os ganchos da V0 que o jogo chama no servidor (`ambiente`, `passo`, a `ferida` no servidor) ficam mudos; a `ferida` toca no
+cliente (o `handleDamageEvent`). Os sons são as tomadas do ElevenLabs do Trailer 3, cortadas pelo `lab/sons_da_criatura.py` a partir da
+lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `CREDITOS.txt`); trocar um som não muda o Java.
+
+| a frente | o que a V6 lê ou deixa |
+|---|---|
+| a V2 | a voz do genoma (o tom, a faixa, o ritmo, o passo, o timbre da família, o alarme) e a silenciosa pelo `JeitoDaCaca.de(genoma)` |
+| a V4, pacote 1 | os eventos 104 (o recuo) e 105 (o sem efeito); as fases FUGINDO e SUMIDA |
+| a V4, pacote 2, e a V5 | o roer, o arranhar e os 4 sons do diretor; a costura com o `SonsDoAbrigo` e o `SonsDoDiretor` (o doc 23, 1.10) |

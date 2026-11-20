@@ -188,6 +188,12 @@ class SonsDaCriaturaTest {
 				for (JsonElement x : ev.getAsJsonArray("sounds")) {
 					JsonObject e = x.getAsJsonObject();
 					String nome = e.get("name").getAsString();
+					if (e.has("type") && "event".equals(e.get("type").getAsString())) {
+						// a última reserva: o som do jogo por referência ao evento, nunca o Warden nem o sculk
+						assertFalse(nome.contains("warden") || nome.contains("sculk"), nome + ": o Warden e o sculk não entram");
+						cortes.add(nome);
+						continue;
+					}
 					assertTrue(nome.startsWith("devilsden_criaturas:criatura/" + c.nome() + "/"), nome + " fora da pasta da camada");
 					String arquivo = nome.substring(nome.indexOf(':') + 1) + ".ogg";
 					assertTrue(Files.isRegularFile(SONS.resolve(arquivo)), "falta " + arquivo);
