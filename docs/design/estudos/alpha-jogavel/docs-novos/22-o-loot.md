@@ -58,9 +58,19 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   ou grava a posição no anexo do chunk `devilsden_ruinas:vasculhados` (a Fabric API de anexos, experimental na 0.92.12), **com o
   `setUnsaved(true)`**: o anexo sozinho não marca o chunk para salvar, e a marca sumiria.
 - O anexo é registrado no `onInitialize` das Ruínas: o anexo de tipo desconhecido é jogado fora quando o chunk é lido do disco.
+- **O posto à mão nasce "já revirado"** (a ressalva da L3, 20/11/2026): o `Vasculhar.registrar()` liga um `UseBlockCallback` que, quando o
+  item na mão é de um bloco da tag `devilsden_ruinas:vasculhaveis`, marca no anexo o lugar onde o jogo vai pôr o bloco (o mesmo
+  `BlockPlaceContext` do `BlockItem.place`), ANTES de pôr; o `vasculhar` olha a marca do anexo primeiro, para qualquer bloco, inclusive os
+  que se vasculham pela forma. Sem isto, quebrar e pôr de novo daria o loot outra vez, sem fim. A marca sem sorteio é o
+  `Vasculhar.marcarComoVasculhado`. A prova é o `GameTestsL0` (no trem).
 - O aviso na barra: "Nada de útil." e "Já foi revirado." (o `vasculhar` sem o aviso devolve o `Resultado`).
-- Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (cada mod no próprio `data/devilsden_ruinas/tags/blocks/`): o censo
-  os conta. Hoje a tag está vazia (a L1 e a L3 a enchem).
+- Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (o `Vasculhar.VASCULHAVEIS`; cada mod no próprio
+  `data/devilsden_ruinas/tags/blocks/`): o censo os conta, e o posto à mão nasce marcado. Na L0 a tag está vazia (a L1 e a L3 a enchem).
+- **As tabelas da L0 moram só nas pastas dela** (`chests`, `vasculhar`, `veiculos`, `carga`: a `TabelasDoLoot.PASTAS` e o `PASTAS_DA_L0` do
+  gerador). A `blocks/` (o drop dos blocos das Ruínas) é dos geradores de cada frente: ⛑ 20/11/2026, o 1º gerador da L0 apagava a
+  `loot_tables` inteira e levou as 244 tabelas de drop (a L3 achou); o gerador confere agora que as pastas dos outros ficam iguais, e o
+  `LootTest.asTabelasDosBlocosDasRuinasNaoSomem` trava a volta (todo bloco registrado nas Ruínas tem a tabela, salvo os 6 com o
+  `noLootTable`).
 
 ### Nenhum baú do jogo (a Terra)
 

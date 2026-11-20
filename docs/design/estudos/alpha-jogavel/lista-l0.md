@@ -212,6 +212,9 @@ o vazio por dentro da tabela (o vazio do lugar inteiro é de quem põe). O `Loot
 - `Vasculhar.vasculhar(...)` faz o mesmo e devolve o `Resultado` (ACHOU, NADA, JA_VASCULHADO), para quem quiser o próprio aviso ou som.
 - `Vasculhar.jaVasculhado(level, pos)` e `Vasculhar.marcas(chunk)` para o censo e os testes.
 - **A chance é de quem chama** (a da lista de cada frente); a tabela, da `TabelasDoLoot`.
+- **O posto à mão nasce marcado** (20/11/2026, a ressalva da L3): o gancho de colocação do `Vasculhar.registrar()` marca o lugar de todo
+  bloco da tag `devilsden_ruinas:vasculhaveis` posto pelo jogador; a marca do anexo vem primeiro no `vasculhar`, para qualquer bloco. A
+  L3 tira o gancho próprio dela (o `RuinasQueGuardam`) quando este entrar.
 - Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (cada mod no próprio `data/devilsden_ruinas/tags/blocks/`): o censo
   os conta.
 
