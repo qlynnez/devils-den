@@ -171,7 +171,7 @@ Os 19 de antes tinham 27 lugares. ⚠ Num mundo de antes, o item guardado num lu
 ## 3. As CAMAS (7)
 
 O clique grava o renascer FORÇADO do jogador (`ServerPlayer.setRespawnPosition`, o forçado: o caminho do `/spawnpoint`,
-`Player.java:1361-1368`) no bloco livre ao lado da cama mais perto do jogador (o bloco e o de cima sem colisão sólida nem líquido, o
+o `Player.findRespawnPositionAndUseSpawnBlock` do jogo, as linhas 1361 a 1368) no bloco livre ao lado da cama mais perto do jogador (o bloco e o de cima sem colisão sólida nem líquido, o
 chão firme embaixo; nos de dois blocos, em volta das duas metades). A mensagem PROPOSTA: "Você vai acordar aqui."; sem lugar livre,
 "Não há lugar livre ao lado.". Nunca dorme. Todo estado marca (o quebrado também: o colchão segue ali).
 

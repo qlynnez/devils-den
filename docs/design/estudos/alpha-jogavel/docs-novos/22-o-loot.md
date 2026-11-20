@@ -1,7 +1,7 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 19/11/2026
-cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0
+atualizado: 20/11/2026
+cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; desde 20/11/2026, os móveis da decoração que guardam (a L1, o pacote 2: os tamanhos, o vasculhar, as camas; o /dd loot moveis, o GameTestsL1 e o roteiro alpha-l1p2)
 ---
 
 # O loot da Alpha (a frente L0, 19/11/2026)
@@ -93,6 +93,19 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   carregado ou não, e as receitas e o baú bônus no jogo rodando.
 - Os quatro passam pelo registro de hoje do `/dd loot` (a palavra e o número dele): o registro do dev é da reserva.
 
+### Os móveis da decoração (a L1, o pacote 2, 20/11/2026)
+
+- **Quem guarda, e como** (a lista: `docs/design/estudos/alpha-jogavel/lista-l1p2.md`; o código: o `GuardaDaMobilia` da decoração; a
+  arquitetura: a seção "Os móveis que guardam" do doc 14 da decoração): 23 GUARDADOS (a tela, com o tamanho pelo móvel: 5, 9, 18 ou 27; o
+  loot `chests/<papel>_<nivel>` gravado pelo pacote 1), 75 VASCULHAM (`vasculhar/<papel>` ou `vasculhar/lixo`, pelo `Vasculhar.usar`, com
+  25% por lugar: a Q37), 7 CAMAS (o renascer forçado ao lado; nunca dorme) e o resto NADA.
+- **O vazio pelo desenho** (o aberto é o vazio): o aberto, o tombado, o quebrado e as variantes desenhadas vazias não têm loot, no
+  vasculhar ("Já foi revirado.") e no guardado (o pacote 1 não grava a tabela): o `GuardaDaMobilia.vazioPeloDesenho`.
+- **A conta por lugar revirado** (os alvos desta página × 0,25): a comida ~2,8 pontos; o remédio ~1,8; o geral ~0,9; a roupa ~0,3 e 11% de
+  armadura; o lixo ~0,4. Os vasculháveis da decoração são numerosos (a gôndola, a carteira, a mesa de escritório): a medida no jogo diz.
+- **As ferramentas:** `/dd loot moveis perto MOVEL RAIO`, `abrir [X Y Z]`, `usar`, `onde` e `contar RAIO NOME` (o devilsden_dev, a família
+  dev-l1); o roteiro `alpha-l1p2`.
+
 ## As provas
 
 - O `LootTest` (as Ruínas): todo id da `TabelasDoLoot` tem o arquivo e nenhum arquivo sobra; as 14 categorias do `Arquiteto` com o mesmo id;
@@ -102,6 +115,7 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
 - O `VasculharTest`: a marca grava com o chunk e volta igual (o caminho do `ChunkSerializer` pela Fabric API); o sorteio é do lugar; a
   chance vale na média de 20.000 lugares.
 - O `SemBauTest` (a Terra): o baú bônus é o `no_op`; as 3 receitas e os 3 avanços com a condição falsa.
+- A L1, o pacote 2: o `GuardaDaMobiliaTest` (a decoração: a lista, os tamanhos com tela, o vazio, a forma aberta, a tag, as tabelas desta página) e o `GameTestsL1` (no trem: a tela de cada tamanho e os sons, o vasculhar, a cama e o renascer).
 - A rodada `alpha-l0` (o mundo `teste_alpha_l0`, a semente 20261003): o conferir, as 68 tabelas sorteadas 2.000 vezes, o vasculhar que
   sobrevive ao chunk descarregar e voltar, e o censo de uma metrópole e de uma vila. Os números estão no fim desta página.
 
