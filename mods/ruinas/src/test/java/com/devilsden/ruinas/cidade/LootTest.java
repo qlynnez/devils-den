@@ -20,6 +20,8 @@ import java.util.SplittableRandom;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -181,16 +183,65 @@ class LootTest {
 	}
 
 	// ------------------------------------------------------------------------------------------------ as tabelas da Alpha (a L0)
-	/** As tabelas como estão no disco: o id (devilsden_ruinas:caminho) e o JSON. */
+	/** As tabelas do loot como estão no disco (só as pastas do loot: a blocks/ é o drop dos blocos): o id (devilsden_ruinas:caminho) e o JSON. */
 	private static Map<String, JsonObject> tabelas() throws IOException {
 		Map<String, JsonObject> todas = new TreeMap<>();
-		try (Stream<Path> s = Files.walk(TABELAS)) {
-			for (Path p : s.filter(f -> f.toString().endsWith(".json")).toList()) {
-				String caminho = TABELAS.relativize(p).toString().replace('\\', '/').replace(".json", "");
-				todas.put(NS + caminho, JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject());
+		for (String pasta : TabelasDoLoot.PASTAS) {
+			if (!Files.isDirectory(TABELAS.resolve(pasta))) {
+				continue;
+			}
+			try (Stream<Path> s = Files.walk(TABELAS.resolve(pasta))) {
+				for (Path p : s.filter(f -> f.toString().endsWith(".json")).toList()) {
+					String caminho = TABELAS.relativize(p).toString().replace('\\', '/').replace(".json", "");
+					todas.put(NS + caminho, JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject());
+				}
 			}
 		}
 		return todas;
+	}
+
+	/** Os blocos das Ruínas que não soltam nada, de propósito (o noLootTable do desenho): sem a tabela blocks/ID.json. */
+	private static final Map<String, String> SEM_TABELA = Map.of(
+			"trilho", "o Trilho.propriedades() é noLootTable (o trilho da ferrovia não se colhe)",
+			"para_choque", "o Trilho.propriedades() é noLootTable",
+			"trilho_solto", "noLootTable no registro",
+			"trilho_na_passagem", "noLootTable no registro (o asfalto da passagem de nível)",
+			"trilho_na_curva", "sem item: o trilho da curva",
+			"no_dos_fios", "noLootTable no registro (a célula de ar que guarda os fios)");
+	private static final Pattern REGISTRO = Pattern.compile("registrar(?:SemItem)?\\(\"([a-z0-9_]+)\"");
+
+	/**
+	 * A trava contra o defeito de 20/11/2026 (o rmtree do gerador do loot apagou as 244 tabelas do drop dos blocos; a L3 achou): todo bloco
+	 * registrado nas Ruínas (o registrar e o registrarSemItem dos Blocos*.java) tem a tabela blocks/ID.json, salvo os que não soltam nada de
+	 * propósito (o SEM_TABELA, com a razão), e nenhuma tabela sobra sem bloco.
+	 */
+	@Test
+	void asTabelasDosBlocosDasRuinasNaoSomem() throws IOException {
+		Set<String> registrados = new TreeSet<>();
+		try (Stream<Path> s = Files.walk(Path.of("src/main/java"))) {
+			for (Path p : s.filter(f -> f.toString().endsWith(".java")).toList()) {
+				Matcher m = REGISTRO.matcher(Files.readString(p, StandardCharsets.UTF_8));
+				while (m.find()) {
+					registrados.add(m.group(1));
+				}
+			}
+		}
+		Set<String> tabelas = new TreeSet<>();
+		try (Stream<Path> s = Files.list(TABELAS.resolve("blocks"))) {
+			s.filter(f -> f.toString().endsWith(".json")).forEach(f -> tabelas.add(f.getFileName().toString().replace(".json", "")));
+		}
+		assertTrue(registrados.containsAll(SEM_TABELA.keySet()), "o SEM_TABELA tem bloco que não existe mais: tire a linha");
+		Set<String> esperadas = new TreeSet<>(registrados);
+		esperadas.removeAll(SEM_TABELA.keySet());
+		Set<String> faltam = new TreeSet<>(esperadas);
+		faltam.removeAll(tabelas);
+		Set<String> sobram = new TreeSet<>(tabelas);
+		sobram.removeAll(esperadas);
+		System.out.printf(Locale.ROOT, "[medida] %d blocos registrados nas Ruínas, %d tabelas de drop em blocks/ (%d sem tabela de propósito)%n",
+				registrados.size(), tabelas.size(), SEM_TABELA.size());
+		assertTrue(registrados.size() > 200, "poucos blocos achados no código (o registro mudou de nome?): " + registrados.size());
+		assertTrue(faltam.isEmpty(), "blocos das Ruínas sem a tabela de drop (gere a tabela ou ponha o bloco no SEM_TABELA com a razão): " + faltam);
+		assertTrue(sobram.isEmpty(), "tabelas de drop sem bloco: " + sobram);
 	}
 
 	private static JsonObject alvos() throws IOException {

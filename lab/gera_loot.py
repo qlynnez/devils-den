@@ -16,7 +16,8 @@ nomes abaixo sao PROPOSTA do agente; a lista dos ids e das faixas e' a docs/desi
 - O vazio do movel inteiro e' de quem poe (a L1, a L2 e a L3); a tabela e' "o que se acha quando ha' algo".
 - As 14 tabelas de hoje (os ids que a Construcao grava) ficam com o MESMO id: viram a mistura dos papeis do lugar.
 
-    python lab/gera_loot.py          escreve as tabelas em mods/ruinas/.../loot_tables/ e os alvos do LootTest
+    python lab/gera_loot.py          escreve as tabelas nas pastas da L0 de mods/ruinas/.../loot_tables/ (chests, vasculhar, veiculos,
+                                     carga; a blocks/ nunca) e os alvos do LootTest
     python lab/gera_loot.py --lista  tambem mostra, por tabela, os pontos de comida, a chance de arma e de armadura e as pilhas
 """
 import json
@@ -32,6 +33,10 @@ except Exception:                                                      # noqa: B
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "data", "devilsden_ruinas", "loot_tables")
 ALVOS = os.path.join(RAIZ, "mods", "ruinas", "src", "test", "resources", "loot-alvos.json")
+# As pastas de loot_tables/ que SAO deste gerador (apagadas e escritas de novo a cada rodada). As outras nao sao dele e nunca se tocam: a
+# blocks/ (o drop dos blocos das Ruinas) e' dos geradores de cada frente (gera_comercio, gera_energia...). ⛑ 20/11/2026: o rmtree da pasta
+# inteira apagou as 244 tabelas dos blocos (a L3 achou); o LootTest.asTabelasDosBlocosDasRuinasNaoSomem trava a volta do defeito.
+PASTAS_DA_L0 = ("chests", "vasculhar", "veiculos", "carga")
 
 # As respostas do dono que mudam o loot. Cada uma e' o PADRAO do plano ate' a resposta (plano.md 5.3): trocar o padrao e' trocar a linha
 # (e rodar o gerador de novo; o LootTest le as respostas nos alvos).
@@ -616,6 +621,20 @@ def conferir():
     assert not falhas, "\n".join(map(str, falhas))
 
 
+def _alheios():
+    """Os arquivos (e o tamanho) das pastas de loot_tables/ que nao sao deste gerador: antes e depois de escrever, iguais."""
+    saida = {}
+    if os.path.isdir(DESTINO):
+        for pasta in sorted(os.listdir(DESTINO)):
+            if pasta in PASTAS_DA_L0:
+                continue
+            for raiz, _, arquivos in os.walk(os.path.join(DESTINO, pasta)):
+                for nome in arquivos:
+                    caminho = os.path.join(raiz, nome)
+                    saida[os.path.relpath(caminho, DESTINO)] = os.path.getsize(caminho)
+    return saida
+
+
 def main():
     # os alvos das misturas: a conta da propria mistura (as partes ja' conferidas)
     for id_, t in TABELAS.items():
@@ -623,8 +642,13 @@ def main():
             m = medidas(id_)
             t["alvo"] = {k: round(m[k], 3) for k in ("comida", "arma", "armadura")}
     conferir()
-    if os.path.isdir(DESTINO):
-        shutil.rmtree(DESTINO)
+    for id_ in TABELAS:
+        assert id_.split("/")[0] in PASTAS_DA_L0, ("tabela fora das pastas da L0", id_)
+    alheios = _alheios()
+    for pasta in PASTAS_DA_L0:
+        caminho = os.path.join(DESTINO, pasta)
+        if os.path.isdir(caminho):
+            shutil.rmtree(caminho)
     for id_, t in TABELAS.items():
         caminho = os.path.join(DESTINO, *id_.split("/")) + ".json"
         os.makedirs(os.path.dirname(caminho), exist_ok=True)
@@ -638,6 +662,7 @@ def main():
         alvos["tabelas"]["devilsden_ruinas:" + id_] = {"menor": t["menor"], "comida": a.get("comida", 0.0), "arma": a.get("arma", 0.0),
                                                        "armadura": a.get("armadura", 0.0), "fogo": t["fogo"],
                                                        "conferir": t["alvo"] is not None}
+    assert _alheios() == alheios, "o gerador mexeu numa pasta que nao e' dele (a blocks/?)"
     os.makedirs(os.path.dirname(ALVOS), exist_ok=True)
     with open(ALVOS, "w", encoding="utf-8", newline="\n") as f:
         json.dump(alvos, f, indent=1, ensure_ascii=False, sort_keys=True)
