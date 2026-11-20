@@ -62,9 +62,10 @@ MCP_DIST = _arg("mcp", os.path.join(os.environ.get("APPDATA", ""), "npm", "node_
 #     lore/          o canon do universo — SOMENTE LEITURA para o agente
 #     design/        o que o dono PEDIU, capitulo por capitulo, e o roteiro (03/10/2026)
 #     video/         os videos para as redes: o documento de cada peca e onde fica o final (17/10/2026)
+#     curseforge/    a publicacao do modpack na CurseForge: o pacote, o texto e o estado do envio (30/10/2026)
 PASTAS = [("arquitetura", "00-mapa"), ("aprendizados", "00-indice"),
           ("modpack", "00-catalogo"), ("lore", "00-canone"), ("design", "00-capitulos"),
-          ("video", "00-videos")]
+          ("video", "00-videos"), ("curseforge", "00-curseforge")]
 # ⚠ `design/` descreve o que AINDA VAI existir (ids como areia_queimada, antes do codigo). Cobrar
 # que esses trechos existam no codigo afundaria a taxa com falsos alarmes. Por isso o acervo fica
 # fora da conferencia de trechos (so' dela: links, portas e datas continuam valendo).

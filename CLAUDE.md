@@ -24,6 +24,7 @@ transcrição.
 | a HISTÓRIA do universo (somente leitura) | `docs/lore/00-canone.md` | "isso combina com a lore?" |
 | o que o dono PEDIU, o que falta, a ORDEM dos marcos | `docs/design/00-capitulos.md` | "o que vem depois da atmosfera?" |
 | um VÍDEO para as redes: o que já foi feito, onde está o final, como pedir um novo | `docs/video/00-videos.md` | "faz um Reel da metrópole" |
+| a PUBLICAÇÃO na CurseForge: o zip do modpack, o texto da página, o estado do envio, como lançar versão nova | `docs/curseforge/00-curseforge.md` | "o modpack já está na CurseForge?" |
 | o que foi decidido, e por quê | a memória: `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\` (fora do projeto; os `[[links]]` sem pasta nos documentos apontam para lá) | "por que Fabric e não NeoForge?" |
 | como REGISTRAR algo novo | a seção "Como adicionar conhecimento" abaixo | "aprendi algo, onde escrevo?" |
 
