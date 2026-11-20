@@ -1,0 +1,45 @@
+# A V4, pacote 1, da Alpha jogável (20/11/2026): a caça no jogo rodando, de noite, SEM a visão noturna, no brilho padrão (o pedido da V4, 7;
+# a lista-v4p1.md). Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003. O jogador de teste fica parado, em
+# sobrevivência, com a resistência V (o golpe dela não o mata: o roteiro segue) e a saturação.
+# As provas: as linhas "[noite] criatura posta", "[caca] achou", "[caca] atordoada" e "[caca] voltou" do log, as fotos e nenhuma exceção.
+# A captura em vídeo (a perseguição, a tocha, o fogo) espera o "gravar" da E1 no main.
+distancia 8
+mundo teste_alpha_v4p1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando weather clear
+comando time set noon
+sincronizar 200
+# 1. longe do ponto de nascer do mundo (o diretor não põe a < 24 blocos dele), no chão
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode survival
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+# 2. a meia-noite: o diretor a põe (a 24 a 64 blocos, fora da vista); ela sai da terra e caça o jogador parado
+comando time set midnight
+esperar 300
+comando dd criatura contar 64
+foto v4p1_noite_1
+esperar 200
+foto v4p1_noite_2
+esperar 200
+comando dd criatura contar 64
+foto v4p1_noite_3
+# 3. a tocha na mão: o facho (ela recua no cone de 35 graus e flanqueia)
+comando item replace entity @s weapon.mainhand with minecraft:torch
+esperar 200
+foto v4p1_tocha_1
+esperar 200
+foto v4p1_tocha_2
+comando item replace entity @s weapon.mainhand with minecraft:air
+# 4. o fogo aos pés dela: grita, foge, se enterra e some (45 a 120 s)
+comando execute at @e[type=devilsden_criaturas:criatura,limit=1,sort=nearest] run setblock ~ ~ ~ minecraft:fire
+esperar 100
+comando dd criatura contar 64
+foto v4p1_fogo_1
+esperar 600
+comando dd criatura contar 64
+foto v4p1_fogo_2
+sincronizar 100

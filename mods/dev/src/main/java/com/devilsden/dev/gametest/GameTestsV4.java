@@ -64,11 +64,23 @@ public class GameTestsV4 implements FabricGameTest {
 		}
 	}
 
-	/** Tira do mundo as criaturas a até 160 blocos do teste que não são as deste teste (as que outros testes deixaram). */
+	/**
+	 * Tira do mundo as criaturas a até 160 blocos do teste que não são as deste teste (as que outros testes deixaram); sem nenhuma para
+	 * manter (a 1ª chamada, antes de pôr o jogador), também os jogadores de teste que outros testes deixaram (os lotes rodam um depois do
+	 * outro: nenhum outro teste roda junto com o deste lote).
+	 */
 	static void limpar(GameTestHelper ajudante, CriaturaDoVirus... manter) {
 		ServerLevel level = ajudante.getLevel();
 		BlockPos o = ajudante.absolutePos(BlockPos.ZERO);
 		AABB caixa = new AABB(o).inflate(160.0);
+		if (manter.length == 0) {
+			for (ServerPlayer p : java.util.List.copyOf(level.players())) {
+				String nome = p.getGameProfile().getName();
+				if ((nome.startsWith("teste-") || nome.startsWith("test-mock")) && caixa.contains(p.position())) {
+					level.getServer().getPlayerList().remove(p);
+				}
+			}
+		}
 		for (CriaturaDoVirus c : level.getEntities(CriaturaDoVirus.TIPO, caixa, e -> true)) {
 			boolean minha = false;
 			for (CriaturaDoVirus m : manter) {

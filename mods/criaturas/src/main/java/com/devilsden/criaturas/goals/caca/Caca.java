@@ -1,7 +1,9 @@
 package com.devilsden.criaturas.goals.caca;
 
+import java.util.Locale;
 import java.util.UUID;
 
+import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
@@ -228,6 +230,9 @@ public final class Caca {
 			}
 			if (f != Fase.CACA) {
 				this.c.ordenar(Ordem.CACAR);
+				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] achou %s a %.1f blocos (%s, a luz %d, na mão %d): semente %d",
+						alvo.getName().getString(), alvo.distanceTo(this.c), f, Percepcao.luzNosOlhos(this.c.level(), alvo),
+						Percepcao.luzNaMao(alvo), this.c.getSemente()));
 			}
 			this.contarPresenca(alvo);
 			return;
@@ -251,6 +256,8 @@ public final class Caca {
 					this.esperaAte = this.agora + ESPERA_MIN + r.nextInt(ESPERA_MAX - ESPERA_MIN + 1);
 				}
 				this.c.ordenar(Ordem.PROCURAR);
+				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] perdeu %s a %.1f blocos: procura (semente %d)",
+						alvo.getName().getString(), alvo.distanceTo(this.c), this.c.getSemente()));
 			}
 		}
 	}

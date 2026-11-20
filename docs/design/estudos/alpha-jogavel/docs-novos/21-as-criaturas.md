@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo e o formato da biblioteca de peças da V1)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada, o golpe com a armadura × 3, a escalada, o sol, os temperamentos provisórios, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V2, a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -13,8 +13,8 @@ O mod `devilsden_criaturas` (a pasta `mods/criaturas`) traz os inimigos da noite
 vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura duas vezes. O plano é o
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
-> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1, o pacote 1, 19/11/2026). O pacote 2 da V1 (o Java)
-> completa a seção 2; a V2 a V6 escrevem as seções delas.
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1, o pacote 1, 19/11/2026) e a seção 5 (a V4, pacote 1, a
+> caça, 20/11/2026). O pacote 2 da V1 (o Java) completa a seção 2; a V2, a V3, a V5, a V6 e o pacote 2 da V4 (o abrigo) escrevem as delas.
 
 ## 1. O tronco (a V0)
 
@@ -331,3 +331,121 @@ trailer vira (dx, dz, dy)) e a `escala_do_jogo` ((kx, ky, kz) vira (kx, kz, ky))
   a pele (4 a 8 texturas de 128 × 128 por código), o `DesenhistaDaCriatura` (a escala, o nível de detalhe, as faces de dentro cortadas, a
   caixa de recorte), as duas chamadas vazias da V2 e da V3 e a medida do custo; a vitrine no jogo.
 - **A V2** (as famílias de partes e o fenótipo) e **a V3** (o rastejar procedural e as ações).
+
+## 5. A caça (a V4, pacote 1)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
+palavras do dono: "não pode ser facilmente eliminada [...] só deixá-la meio atordoada ali por algum tempo, mas depois, logo em seguida, ela
+volta a te perseguir. A fraqueza dela vai ser o fogo, calor e a luz do sol" ([[../design/03-alpha-jogavel]], `:39-42`). Tudo além disso é
+PROPOSTA (os números, o jeito); cada número é uma constante com nome, trocável numa linha, e a V5 (a calibração) os ajusta pelo medido. O
+abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 2 da V4.
+
+### 5.1 Onde mora cada peça (a família V-e)
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/com/devilsden/criaturas/`) |
+|---|---|
+| a visão pela luz no jogador, o facho, o ângulo do flanco | `percepcao/Percepcao.java` |
+| os raios da escuta (conta pura) | `percepcao/RaiosDaEscuta.java` |
+| o ouvido (os eventos do jogo → a pista), a lista das criaturas carregadas | `percepcao/OuvidoDaCriatura.java` e `mixin/OuvidoDoMundoMixin.java` |
+| a caça de cada criatura (a percepção, a memória, a pista, a presença, os degraus, a imunidade, a volta mudada, o sol) | `goals/caca/Caca.java` |
+| os números pela semente (o golpe, a memória, as velocidades, a presença) e o temperamento provisório | `goals/caca/NumerosDaCaca.java`, `goals/caca/JeitoDaCaca.java` |
+| as metas: a investida (o facho, o flanco, o aviso, o bote, o golpe), a busca, rondar, a fuga do fogo | `goals/caca/MetaDaInvestida`, `MetaDaBusca`, `MetaDeRondar`, `MetaDaFuga`, registradas no `MetasDaCaca` |
+| os degraus na máquina (o grande, o fogo, o enterrar e voltar), as fases novas | `entidade/MaquinaDaCriatura.java`, `entidade/Fase.java` (FUGINDO e SUMIDA, no fim) |
+| os eventos novos (o recuo 104, o sem efeito 105) | `entidade/EventosDaCriatura.java` |
+| a entidade: o golpe, o escudo, a armadura × 3, a escalada, a volta da terra, a API do pacote 2 e da V5 | `entidade/CriaturaDoVirus.java` |
+| os testes sem o jogo | `src/test/.../DegrausDoAtordoadoTest`, `PercepcaoEEscutaTest`, `NumerosDaCacaTest` |
+| os GameTests (cada um num lote próprio) | `mods/dev/.../gametest/GameTestsV4.java` (a família dev-gt-v4) |
+| o roteiro do jogo | `mods/dev/roteiros/alpha-v4p1.txt` |
+
+### 5.2 A percepção
+
+- **A visão pela luz no jogador** (`Percepcao.alcance`): a luz nos olhos é a do jogo para os monstros (`getMaxLocalRawBrightness`: o maior
+  entre a luz de bloco e a do céu menos o escurecer da hora). O escuro (≤ 3) dá 8 blocos, agachado 4; a penumbra (4 a 7) de 16 a 24, agachado
+  × 0,75; o claro (≥ 8) de 48 a 64; a luz na mão (um item cujo bloco emite ≥ 8: a tocha, a lanterna, a tocha das almas) também de 48 a 64;
+  sempre a ≤ 3. A céu aberto à meia-noite a luz é 4 (a penumbra: 16 blocos); debaixo de um teto, ≤ 3 (o escuro). A linha de visão é a
+  VISUAL (o vidro deixa ver). Sem cone: ela não precisa estar virada. O dilema: com luz, seguro de perto e visto de longe; no escuro,
+  escondido se quieto.
+- **O ouvido** (`OuvidoDaCriatura`): os eventos do jogo (os das vibrações do sculk) com a regra que o jogador conhece (agachado, o passo, o
+  pouso, o nado e o tiro não contam; a lã tapa), cada um até o seu raio: andar 12, correr 24, pousar 12, pôr ou quebrar bloco 16, abrir ou
+  fechar contêiner de metal 16, de madeira ou tecido 7, de outro material 10, a porta e o alçapão de metal 16 e de madeira 8, comer e beber
+  6, a luta 24, o tiro 16, a flecha que cai 12, a explosão 48. O material sai do tipo de som do bloco (o do jogo e os do núcleo); quando a
+  S0 trouxer o `MateriaisDaMobilia`, a troca é no `OuvidoDaCriatura.classe`. FATO: o `VibrationSystem` do Warden não serve: ele manda a
+  partícula do sculk até o ouvinte (`VibrationSystem.java:285-287`) e o despacho do jogo só procura ouvintes até 16 blocos
+  (`GameEventDispatcher.java:20-48`): por isso o mixin no começo do `ServerLevel.gameEvent`. O barulho do criativo e do espectador não chama.
+- **O que ela faz com o que percebe** (`Caca`, a cada 4 tiques): vendo, caça (o jogador de verdade); sem ver, vai ao último ponto conhecido
+  (o que viu, o que ouviu, a região que o diretor apontou) e procura em volta; sem perceber por 6 a 12 s E a ≥ 20 a 32 blocos, ela o perde
+  (a PROCURA). A caçada não para: só o atordoado, o amanhecer (o diretor) ou o sol. Rondando para o diretor (a ESPREITA), ela vê e vigia,
+  mas só caça quem chega a 6 blocos; o barulho a manda procurar.
+
+### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
+
+- **A investida** (a CACA): segue o jogador na velocidade da caça (5,0 a 5,8 blocos/s pela velocidade do genoma, −30 a −50% na luz de bloco
+  ≥ 8 nos pés dela); de 3 a 7 blocos, com a linha livre e fora do facho, o AVISO (12 a 20 tiques, parada, de frente, o evento 102) e o BOTE
+  (7,0 a 7,5 blocos/s em linha reta por 20 a 30 tiques, o evento 100); encostada, o golpe a cada 20 a 30 tiques.
+- **O facho:** a luz na mão afasta só no cone de ±35° do olhar e a ≤ 8 blocos: ela recua (20 a 40 tiques, a marca RECUANDO, o evento 104;
+  3 a 5 s até poder recuar de novo) e flanqueia: vai direto ao ponto a ~115° do olhar dele, a 4 a 6 blocos, pelo lado em que já está (o
+  caminho fica fora do cone); nas costas (≥ 100°), o aviso e o bote. Quem a encara com a luz a ≤ 12 blocos é flanqueado sem ela entrar no
+  facho.
+- **A presença:** 20 a 40 s (pela semente) à vista dele a menos de 12 blocos, sem recuar, viram o aviso e o bote mesmo no facho. Não há
+  "recolher" por presença.
+- **A busca** (a PROCURA): vai à pista e procura em volta, em pontos a 4 a 10 blocos, de 3 a 6 s cada, na velocidade de 3,5 a 4,0.
+- **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador, o escuro primeiro, as poses de espera de 3 a 8 s (a pose
+  é da V3), a 2,5 a 3,0 blocos/s.
+- **A fuga do fogo** (a FUGINDO): corre para longe de quem a queimou até se enterrar.
+
+### 5.4 O atordoado em degraus, a imunidade e a volta mudada
+
+| o degrau | quando | o que acontece |
+|---|---|---|
+| o acumulado | a barra (40) no piso com menos de 40 de dano nos últimos 100 tiques | caída de 4 a 8 s, o levantar de 1 s (o evento 103), volta |
+| o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele; tudo em 15 a 30 s |
+| o fogo e o calor | qualquer dano de fogo (o fogo, o queimar, a lava, o magma, a bola de fogo), sem esperar a barra; vale até sobre a caída | grita (101), foge (1,5 a 3 s), se enterra (o fogo apaga), some de 45 a 120 s × 0,75 a cada vez na mesma noite (mínimo 20 s), sai da terra perto do alvo; a marca QUEIMADA |
+| o sol | só no mundo Devils Den: o relógio fora da faixa da noite e o céu à vista | grita e se enterra (sai do mundo) |
+
+- **A imunidade:** de 8 a 15 s desde a volta, pela mesma classe (o DANO: o acumulado e o grande; o FOGO). Nela, o golpe é "sem efeito": o
+  `hurt` devolve falso (sem dano, sem o tranco vermelho, sem recuo) e o evento 105 (o baque surdo da V6) sai no máximo a cada 10 tiques; o
+  fogo na imunidade do fogo apaga nela. O fogo contínuo não a segura caída: a imunidade e o −25% seguram.
+- **A volta mudada:** cada volta escreve a história na VOLTA da V0: `voltas` (a V0), `acumulados`, `grandes`, `fogos` e a `causa` da última
+  (o nome da chave). A V2 desenha por essas chaves (o fogo, a crosta; o grande, o membro que vira toco e depois broto; a cada volta, um broto
+  que cresce). A `fogos` dá o −25% (a VOLTA viaja no `EstadoDaNoite`: a recriada na mesma noite lembra). Na volta, ela retoma o último alvo
+  (vivo, no mesmo mundo, a ≤ 64 blocos: a CACA do ponto em que ele está); senão, a PROCURA no último ponto.
+
+### 5.5 O golpe, o escudo, a armadura e a escalada
+
+- **O golpe:** de 3 a 6 por criatura (pela semente; um modificador sobre o dano 4 da V0, que fica a base), 1 a cada 20 a 30 tiques, o alcance
+  2,2 blocos; a armadura conta (o tipo de dano da V0).
+- **A armadura gasta × 3** (Q25, `GASTO_DA_ARMADURA`): o que o golpe do jogo gastou de cada peça, mais 2 vezes isso (o encantamento da
+  durabilidade vale).
+- **O escudo:** no bote, o `canDisableShield` é verdadeiro: o golpe que bate no escudo erguido o desarma (o `Player.disableShield(true)`, 100
+  tiques), a regra do machado que o jogador já conhece.
+- **A escalada:** quando o gene escala (a V2; hoje falso) e ela bate na parede andando, a marca ESCALANDO e o `onClimbable`: a física da
+  aranha dá ~2,35 blocos/s ((0,2 − 0,08) × 0,98 × 20). A navegação da aranha é do pacote 2.
+
+### 5.6 Os temperamentos (o comportamento; o gene é da V2, o som da V6)
+
+⚑ PROVISÓRIOS pela semente (o sal `0xA1FA_0400L`) até o genoma da V2 ter o gene: a que espreita, a corredora, a paciente e a barulhenta com
+23% cada e a silenciosa com 8%. A troca é uma linha no `NumerosDaCaca.de`. A que espreita, vista a mais de 6 blocos, sai da vista e
+flanqueia; a corredora caça a 5,8, perde em 6 s e dá dois botes seguidos; a paciente caça a 5,0, fica a 10 a 14 blocos enquanto vista e,
+perdido o jogador, espera parada de 5 a 10 s; a barulhenta grita (101) ao achar o alvo a mais de 16 blocos e a cada 15 a 25 s; a
+silenciosa (`silenciosa()`) é para a V6.
+
+### 5.7 Os contratos
+
+| a frente | o que a caça deixa | os nomes |
+|---|---|---|
+| a V4, pacote 2 (o abrigo) | o enterrar e voltar; a noite; a escalada; as prioridades | `enterrarEVoltar(int tiquesSumida, BlockPos destino)` (null: perto do alvo, fora da vista), `noite()`, `pesada()`, `onClimbable` com a marca ESCALANDO; as metas do abrigo em 1 e 2, as da caça em 4 |
+| a V5 (o diretor) | as ordens de sempre, a pista, a noite | `ordenar(Ordem)`, `darPista(BlockPos)` (o ponto a 12 a 24 blocos; com a ordem PROCURAR, ela vai lá), `setNoite(int)`, `setPesada(boolean)`; a `VOLTA` com a história (o `EstadoDaNoite` a guarda); os logs `[caca] achou`, `perdeu`, `atordoada`, `voltou` |
+| a V2 (o genoma) | as chaves da volta e o temperamento | lê `acumulados`, `grandes`, `fogos`, `causa` na VOLTA (o formato e a versão são da V2); o gene do temperamento substitui o `JeitoDaCaca.daSemente`; o `escalador()` liga a escalada |
+| a V3 (as ações) | as fases e os eventos | as fases FUGINDO (7) e SUMIDA (8, invisível, a pose DIGGING); os eventos 100 (o bote), 101 (o grito), 102 (o aviso), 103 (o levantar), 104 (o recuo), 105 (o sem efeito); as marcas RECUANDO, QUEIMADA, ESCALANDO |
+| a V6 (o som) | os eventos e a silenciosa | o `SonsDaCriatura.evento(c, id)` recebe 104 e 105; `c.silenciosa()` |
+| a S0 (o material) | a escuta pelo material | o `OuvidoDaCriatura.classe(BlockState)` troca para o `MateriaisDaMobilia` |
+| a V0 | o GameTest dela | o `GameTestsV0.atordoaEVolta` com o `timeoutTicks` 800 (o sim do integrador, 20/11/2026): a pancada de 1000 é o dano grande |
+
+### 5.8 Como rodar
+
+- **Os testes sem o jogo:** `gradlew.bat :criaturas:test` (a máquina com os degraus, as contas do fogo e do grande, a visão pela luz, o ângulo
+  do flanco, os raios, os números em 10.000 sementes, as fatias dos temperamentos).
+- **Os GameTests:** `gradlew.bat :dev:runGametest` (o trem): os 10 da `GameTestsV4`, cada um num lote próprio (`v4_*`); cada um tira, no
+  começo, as criaturas e os jogadores de teste que outros testes deixaram, e no fim os seus.
+- **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v4p1` (a meia-noite com o jogador parado, a tocha na mão, o fogo aos pés dela;
+  as linhas `[caca]` e `[noite]` do log e as fotos).

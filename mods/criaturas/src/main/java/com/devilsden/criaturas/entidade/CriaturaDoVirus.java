@@ -1,5 +1,6 @@
 package com.devilsden.criaturas.entidade;
 
+import java.util.Locale;
 import java.util.UUID;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
@@ -388,6 +389,8 @@ public class CriaturaDoVirus extends Monster {
 		c.aoAtordoar();
 		this.getNavigation().stop();
 		this.sincronizarFase();
+		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] atordoada (%s) por %s: semente %d, fase %s, %d tiques, volta %d",
+				degrau, causa.getMsgId(), this.getSemente(), this.fase(), this.tiquesDaFase(), Marcas.voltas(this.volta())));
 		return true;
 	}
 
@@ -517,9 +520,14 @@ public class CriaturaDoVirus extends Monster {
 				this.sincronizarFase();
 			}
 			case VOLTOU -> {
-				this.caca().aoVoltar(this.maquina.degrau());
+				MaquinaDaCriatura.Degrau degrau = this.maquina.degrau();
+				this.caca().aoVoltar(degrau);
 				this.maquina.fecharAVolta();
 				this.sincronizarFase();
+				LivingEntity agora = this.getTarget();
+				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] voltou (%s): semente %d, fase %s, alvo %s a %.1f blocos, volta %s",
+						degrau, this.getSemente(), this.fase(), agora != null ? agora.getName().getString() : "nenhum",
+						agora != null ? agora.distanceTo(this) : -1.0F, this.volta()));
 			}
 			case MUDOU -> this.sincronizarFase();
 			case ENTERROU -> {
