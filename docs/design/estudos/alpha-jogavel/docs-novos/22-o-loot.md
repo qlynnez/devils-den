@@ -83,6 +83,36 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   carregado ou não, e as receitas e o baú bônus no jogo rodando.
 - Os quatro passam pelo registro de hoje do `/dd loot` (a palavra e o número dele): o registro do dev é da reserva.
 
+### Os veículos (a L2, o pacote 1: o clique e o contêiner; 20/11/2026)
+
+O dono: "qualquer tipo de veículo pode ter loot dentro dele" (`docs/design/03-alpha-jogavel.md:74`). A lista executável, com a tabela
+por tipo, os cortes e as razões de quem fica fora, é a `docs/design/estudos/alpha-jogavel/lista-l2.md`; o como funciona do Carros, a
+seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+- **Quem grava:** as 4 linhas do `Estacionar` onde a ficha do veículo nasce, pelo `CarroBlockEntity.planejarLoot` (o `PlanoDoLoot` do
+  Carros): por compartimento, um id da `TabelasDoLoot` e a semente, na chave `LootTable` e na `LootTableSeed` da etiqueta `loot` da ficha
+  (o censo conta a ficha "com tabela" por elas), ou o vazio. O veículo de antes da L2 planeja na primeira abertura, pela mesma conta.
+- **O vazio do compartimento é da L2** (a Q37): a chance de ter loot vai de 15 a 45% pelo tipo; a tampa já aberta na geração deixa o
+  compartimento dela vazio ("o aberto é o vazio"); uma porta aberta ou faltando tira 30 pontos (nunca abaixo de 1/5); o destroço sem as
+  rodas fica com no máximo 7%.
+- **A tabela por categoria (o pacote 1):**
+
+  | categoria | por trás | pela frente e pelo lado |
+  |---|---|---|
+  | o carro (o hatch, o sedã, a van, a picape, a picape dupla) | `veiculos/portamalas` (9; a van, 18) ou `veiculos/cacamba` (9) | `veiculos/cabine` (5) |
+  | os de serviço (a viatura, a ambulância, o bombeiro; o camburão) | `veiculos/viatura`, `veiculos/ambulancia`, `veiculos/bombeiro` (9) | `veiculos/cabine` (5) |
+  | o ônibus | o salão de qualquer lado: `veiculos/bagageiro` (18) | — |
+  | os caminhões | o baú e a carga dos caixotes: `carga/mercadoria` (27); a caçamba: `veiculos/cacamba` (9); o tanque, nada | `veiculos/cabine` (5) |
+  | a moto | o bauleto (`veiculos/bauleto`) ou o baú de entrega (`veiculos/entrega`), 5 | o banco: `veiculos/cabine` (5) |
+  | os militares | a lona, a rampa, o shelter: `veiculos/militar` (18); o jipe e o helicóptero, a cabine de qualquer lado (9) | `veiculos/militar` (5) |
+  | fora | a bicicleta, o caça, o reboque (sem um dentro) | — |
+
+- **O sorteio na abertura:** o `LootTable.fill` do jogo, com o contexto CHEST, a origem no ponto clicado e o jogador (a sorte, o
+  `THIS_ENTITY`), uma vez só; depois, os itens na ficha. Nenhuma tabela passa da tela (o "menor": 5 nos veículos, 9 na carga).
+- **Os comandos:** `/dd loot veiculos` (o `ComandosLootVeiculos` do dev: a vitrine, o provar, o abrir, a tela, o quebrar e o medir).
+- **O pacote 2** (a costura): o avião por seção, os trens, os contêineres de veículo, as máquinas e os miúdos entram no
+  `CompartimentosDoVeiculo.de` (o Carros) sem mexer no resto; a proposta deles está na lista-l2.md, seção 3.
+
 ## As provas
 
 - O `LootTest` (as Ruínas): todo id da `TabelasDoLoot` tem o arquivo e nenhum arquivo sobra; as 14 categorias do `Arquiteto` com o mesmo id;
