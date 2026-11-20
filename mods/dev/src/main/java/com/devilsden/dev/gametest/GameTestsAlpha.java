@@ -11,10 +11,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 /**
- * A FUMAÇA do GameTest (a Alpha jogável, a R-A1, 19/11/2026): o servidor de teste sobe com os nossos mods, o dos gráficos (só cliente)
- * não carrega nele, e as raízes da Alpha estão no /dd. Sem nenhum teste registrado, o servidor de teste nem sobe ("No test batches were given!", GameTestServer.java:72-73) e a
- * execução sai com erro (o MainMixin do Fabric): esta classe deixa a execução gametest verde desde o casco, antes dos testes das frentes.
- * Do integrador; cada frente escreve só na sua classe (GameTestsV0, V4, V5, L1, L2, L3).
+ * A FUMAÇA do GameTest (a Alpha jogável, a R-A1, 19/11/2026): o servidor de teste sobe com os nossos mods, o dos gráficos (só cliente) não
+ * carrega nele, e as raízes da Alpha estão no /dd. Sem nenhum teste registrado, o servidor de teste nem sobe ("No test batches were
+ * given!", GameTestServer.java:72-73) e a execução sai com erro (o MainMixin do Fabric): esta classe deixa a execução gametest verde desde
+ * o casco, antes dos testes das frentes. Do integrador; cada frente (cada pacote em paralelo) escreve só na sua classe: GameTestsV0,
+ * GameTestsV4 (o pacote 1, a caça), GameTestsV4Abrigo (o pacote 2, o abrigo), GameTestsV5, GameTestsL1, GameTestsL2 e GameTestsL3. A classe
+ * que não está no fabric-gametest do fabric.mod.json do dev é ignorada em silêncio (FabricGameTestHelper.java:129-134).
  */
 public class GameTestsAlpha implements FabricGameTest {
 	/** Os nossos mods que rodam no servidor (o dos gráficos é só do cliente). */

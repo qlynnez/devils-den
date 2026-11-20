@@ -91,13 +91,22 @@ loom {
 		// build): gradlew.bat :dev:runGametest sobe o servidor de teste (um mundo plano novo, no criativo), roda as classes do ponto de entrada
 		// fabric-gametest do fabric.mod.json do dev e sai com o número de testes obrigatórios que falharam (0 = verde). O relatório JUnit em
 		// run-gametest/junit.xml. Sem nenhum teste o servidor nem sobe ("No test batches were given!", GameTestServer.java:72-73): por isso a
-		// fumaça da GameTestsAlpha.
+		// fumaça da GameTestsAlpha. Cada execução começa de um mundo novo e sem o relatório da vez anterior (o conserto da R-A1, 20/11/2026):
+		// o doFirst apaga o run-gametest/world e o junit.xml, como o trem.sh faz antes de chamar (o mundo velho guardaria o que um teste
+		// deixou, e o junit.xml velho passaria por verde se a execução morresse antes de escrever o novo).
+		def pastaDoGametest = new File(rootProject.foraDoOneDrive, "run-gametest")
 		gametest {
 			inherit server
 			configName = "Minecraft GameTest"
 			vmArg "-Dfabric-api.gametest"
-			vmArg "-Dfabric-api.gametest.report-file=${new File(rootProject.foraDoOneDrive, 'run-gametest/junit.xml').absolutePath}"
-			runDirectory.set(new File(rootProject.foraDoOneDrive, "run-gametest"))
+			vmArg "-Dfabric-api.gametest.report-file=${new File(pastaDoGametest, 'junit.xml').absolutePath}"
+			runDirectory.set(pastaDoGametest)
+			task({ tarefa ->
+				tarefa.doFirst {
+					new File(pastaDoGametest, "world").deleteDir()
+					new File(pastaDoGametest, "junit.xml").delete()
+				}
+			} as Action)
 		}
 	}
 }
