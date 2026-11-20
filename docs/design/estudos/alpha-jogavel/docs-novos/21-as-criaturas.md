@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo e o formato da biblioteca de peças da V1, a variedade da V2 e a caça da V4)
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo e o formato da biblioteca de peças da V1, a variedade da V2, a caça da V4 e o diretor da V5)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -14,8 +14,9 @@ vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura dua
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
 > Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1, o pacote 1, 19/11/2026), a seção 3 (a V2, o pacote 1,
-> 20/11/2026) e a seção 5 (a V4, pacote 1, a caça, 20/11/2026). O pacote 2 da V1 (o Java) completa a seção 2, o pacote 2 da V2 a seção 3;
-> a V3, a V5, a V6 e o pacote 2 da V4 (o abrigo) escrevem as delas.
+> 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026) e a seção 6 (a V5, pacote 1, o diretor, 20/11/2026). O pacote 2 da V1 (o Java)
+> completa a seção 2, o pacote 2 da V2 a seção 3, o pacote 2 da V5 (a calibração) a seção 6; a V3, a V6 e o pacote 2 da V4 (o abrigo)
+> escrevem as delas.
 
 ## 1. O tronco (a V0)
 
@@ -655,3 +656,195 @@ silenciosa (`silenciosa()`) é para a V6.
 | depois do merge da V2 (`alpha-v2p1`, `09b38ca3`), a vaga leve (04:19) | `:criaturas:test`: 59 de 59 nas 11 classes (os 16 da V4, os 23 da V0 e os 20 da V2); `:dev:test --tests SaisTest` verde (o dev compila com a `GameTestsV4` e a `GameTestsV0` mudada; os sais `0xA1FA_0400L` a `0407L` sem dono repetido) |
 | a rodada 1 (`alpha-v4p1`, o mundo `teste_alpha_v4p1`, a semente 20261003, 04:20 a 04:25) | "criando o mundo: 1"; o diretor a pôs a 41,9 blocos, à meia-noite; a CACA por 1 min com o jogador parado em sobrevivência; o fogo aos pés dela: `[caca] atordoada (FOGO) por inFire`, a FUGINDO de 50 tiques e depois a SUMIDA nas duas contagens seguintes; nenhum "Invalid rotation" nem "Failed to load model"; nenhuma exceção além da do Realms (a conta de teste). As 7 fotos, sem a visão noturna e no brilho padrão: a noite escura do Ermo, ela não aparece no quadro (o jogador olha para um lado só); a perseguição vista pede a captura da E1 |
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
+
+## 6. O diretor e a noite como jogo (a V5, pacote 1)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V5.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v5.md`. O dono:
+"o jogador, ele tem que ter medo da noite" e "O objetivo do jogador nessa versão alfa é sobreviver às noites"; a lore: "não vai parar até isso
+conseguir te infectar". Tudo além disso é PROPOSTA (os números, os textos, as conquistas); as perguntas Q11, Q20, Q21, Q22 e Q24 seguem o
+padrão do plano, cada uma trocável numa linha do `ParametrosDaNoite`.
+
+### 6.1 Onde mora cada peça (em `mods/criaturas/src/main/java/.../noite/`)
+
+| a peça | o arquivo | a família |
+|---|---|---|
+| todos os números (as horas, os sinais, os vultos, as caçadas, a pista, a intensidade, o Medo, a Escuridão, a noite pesada, a dificuldade, o grupo, a atração, a tabela dos degraus) | `ParametrosDaNoite` | V-d |
+| a sorte (o SplitMix64, toda semente em `long`) | `Sorte` | V-d |
+| as contas da escalada (o degrau, a contagem, a noite pesada, o grupo, a atração) | `Escalada` | V-d |
+| o plano de uma noite (a hora de cada coisa, sorteada pela semente do mundo, do jogador e do dia) | `PlanoDaNoite` | V-d |
+| a mente de um jogador numa noite (conta pura, um passo por segundo) | `MenteDaNoite` | V-d |
+| a seleção pelo contexto (o filtro do lugar para a escolha da V2) | `SelecaoPeloContexto` | V-d |
+| o diretor no mundo (a cola: o relógio, a faixa, as mentes, as buscas, os pedidos) | `DiretorDaNoite` | V-d |
+| o estado salvo (as vagas, o jogador, a memória da V2 de cada um, a conta da noite) | `EstadoDaNoite` | V-d |
+| as buscas de lugar, a saída do vulto, o contexto do jogador | `LugarDeNascer` | V-d |
+| o vulto e a revelação no palco | `Encenacao` | V-d |
+| os sinais do mundo (a porta, os cacos, o metal, o móvel) | `SinaisDaNoite` | V-d |
+| o gancho dos sons orgânicos (a V6 enche) | `SonsDoDiretor` | V-d |
+| o que o diretor diz a cada criatura (a V4 lê) | `ContextoDaNoite` | V-d |
+| o CSV e as linhas `[noite]` do log | `RegistroDaNoite` | V-d |
+| os ganchos dos GameTests | `TesteDoDiretor` | V-d |
+| os títulos, as conquistas, o kit, a morte de noite | `TitulosDaNoite`, `ConquistasDaNoite`, `KitDaPrimeiraNoite`, `MorteNaNoite` | V-adv |
+| as 8 conquistas da aba "Devils Den" | `data/devilsden_criaturas/advancements/noite/` | V-adv |
+| os textos (os títulos, o kit, as conquistas) | o lang das criaturas (pt_br e en_us) | V-adv |
+| os comandos | `mods/dev/.../ComandosCriaturaDiretor.java` | dev-v5 |
+| os GameTests | `mods/dev/.../gametest/GameTestsV5.java` | dev-gt-v5 |
+| os testes sem o jogo | `MilNoitesTest`, `EscaladaEMemoriaTest` (em `src/test`) | V-d |
+| os roteiros | `mods/dev/roteiros/alpha-v5.txt` e `alpha-v5-encenar.txt` | (o pacote 2 herda) |
+
+O `JanelaDaNoite`, o `Sono` e o `DanoDaCriatura` da V0 ficaram como estavam; a API da V0 no `EstadoDaNoite` (o `registroDaNoite`, o
+`ativar`, o `ativa`, o `atualizar`, o `temAtiva`, o `ativas`) fala da vaga principal, e o NBT da V0 carrega igual.
+
+### 6.2 A mente e o plano: a conta pura
+
+O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogador e por noite, sobre o `PlanoDaNoite`:
+- **o plano** sai de uma vez da semente (o mundo, o jogador, o dia), com a hora de cada coisa: a 1ª pista, a revelação e o ensino (N1), o
+  nascer de cada caçadora e o aviso antes, a espreitadora, os vultos, os sinais (cada um de verdade ou alarme falso) e as quedas do vento.
+  A mesma semente dá a mesma noite: depois de recarregar o mundo, o plano volta igual, e o que já passou não dispara de novo;
+- **a mente**, uma vez por segundo (cada jogador na sua fase do segundo), recebe o `Olhar` (o relógio, o Pacífico, o `doMobSpawning`, a
+  presença, a vida perdida, a luz na mão, o quase-golpe, o grupo e o que se vê de cada vaga) e devolve os `Pedido` (o sinal, o chamado, o
+  presságio, o vulto, a revelação, o nascer, a pista, a contida, o soltar, o enterrar, o Medo, a Escuridão, a queda do vento);
+- **o evento atrasado não dispara:** passou há mais de 10 s (o salto do relógio, o jogador que entrou depois), pula. A caçada atrasada, sim:
+  começa com o aviso curto;
+- **as vagas** de cada jogador: a PRINCIPAL (a criatura da noite: a revelação, os vultos, a 1ª caçadora, o ensino), a SEGUNDA e a TERCEIRA
+  (as outras caçadoras) e a ESPREITA. Cada vaga tem a sua semente da noite no `EstadoDaNoite`; a mesma noite, a mesma criatura. A mente
+  refeita no meio da noite (o `/dd criatura noite`) adota as que já estão no mundo.
+
+### 6.3 A escalada, a contagem e a dificuldade
+
+- **O degrau** do jogador começa em 1 (a N1 encenada) e sobe uma vez por noite CONTADA; a noite em que ela o pegou faz a seguinte vir um
+  degrau abaixo (nunca abaixo de 2). O degrau DA NOITE soma o Difícil (+1) e a atração por ficar (+1 por noite seguida a ≤ 64 blocos da
+  âncora, o teto +2; mudar de lugar zera).
+- **A noite conta** com o jogador presente em ≥ 90% dela (12.600 a 23.459), em sobrevivência, sem o Pacífico e sem comando de tempo DENTRO
+  dela (o salto de dia não mexe na noite que vem), e só pela borda natural das 23.459.
+- **A sequência** (as noites sobrevividas seguidas; a do título) sobe na noite contada e não pega; a morte, de dia ou de noite, a zera. O
+  recorde é a maior.
+- **A tabela dos degraus** (o `DEGRAUS` do `ParametrosDaNoite`): a N1 com a revelação e o ensino; a N2 com caçada em 70%; da N3, uma por
+  noite; da N4, a noite pesada (a 1ª de 0 a 4 noites contadas depois de chegar, depois 1 a cada 5 a 9, nunca seguidas: uma caçadora a mais,
+  o roer × 1,3, o presságio); da N5, a espreitadora; da N8, duas caçando, nunca as duas a < 24 do jogador (a mais longe fica contida, com a
+  pista a 28 a 40).
+- **A dificuldade:** o Fácil tira 30% das caçadas e dá × 1,3 no atordoado (a V4 lê); o Difícil, um degrau à frente; o Pacífico enterra todas,
+  nada nasce, e a noite não conta.
+
+### 6.4 O nascer, a encenação e os sinais
+
+- **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da vista de todos, a ≥ 24 de todo jogador e do ponto de nascer do mundo, na
+  luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da terra) e o escuro coberto. As buscas são
+  espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela escolha da V2 (`Assinaturas.escolher`,
+  a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite, a memória do jogador e o filtro do lugar (a que escala contra o
+  jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e nenhuma gigante no interior); a V2 põe o resto (a silenciosa
+  nunca na N1 e N2, nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. Quando o jogador a vê, a assinatura entra na
+  memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da V2 rastejando (0,99 × 1,75), e a da própria criatura
+  se confere de novo antes de pôr.
+- **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2).
+- **O vulto e a revelação** (a `Encenacao`): a criatura da noite sai da terra À VISTA, a 24 a 64 (a revelação, 32 a 48), num lugar onde se
+  lê (o céu atrás, o crepúsculo, o fogo, a borda da luz, o chão mole); olha o jogador e vai embora: se enterra no chão mole ou anda para fora
+  da vista e para o escuro, e sai do mundo só fora da vista de todos; à vista por 10 s, se enterra ali.
+- **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
+  120 s do outro): a porta que range, os cacos, o metal, o móvel que cai. Sem nada que soe ali, o som longe da V6 (mudo até ela).
+
+### 6.5 A caçada que não para, a pista dosada e a graça
+
+- A mente nunca enterra nem recolhe uma caçadora antes das 23.000: só o amanhecer, o relógio fora da faixa, a regra desligada, o Pacífico e
+  a graça. A que some do mundo (o chunk descarregou, a saída de emergência da V4) volta depois de 10 a 30 s × (1 + intensidade/100), com o
+  aviso curto.
+- **A intensidade** (0 a 100): +2 por ponto de vida perdido, +10 ao vê-la a < 16 (1 a cada 10 s), +1/s em caçada, +15 no quase-golpe (1 a
+  cada 5 s), −1,5/s sem criatura a < 32.
+- **A pista:** a caçadora na PROCURA (a V4 a põe lá) recebe, depois de 8 a 20 s × (1 + intensidade/100), a REGIÃO a 12 + 12 × intensidade/100
+  blocos do jogador (12 a 24), renovada a cada 15 a 30 s: na intensidade alta, a pista é mais longe e chega mais tarde (o alívio vem do
+  esconderijo).
+- **A caçada de ensino** da N1: nasce de 180 a 360 s depois das 13.000, o golpe com o teto de 2 a 3, e acaba (ela se enterra) quando o
+  jogador quebra a vista (≥ 4 s sem a linha livre, a ≥ 12 blocos) ou pelo tempo (15 a 25 s depois de sair da terra).
+- **A graça:** o jogador morreu de noite: todas as dele se enterram, e daí até o amanhecer só sinais; a noite seguinte vem um degrau abaixo.
+
+### 6.6 O Medo, a Escuridão e o vento
+
+O diretor manda o nível (0 a 1) pelo `Medo.enviar` do núcleo, só na SUBIDA (≥ 0,05 acima do que o cliente tem pela conta dele; a queda é a
+do próprio cliente, a meia-vida de 5 s), no máximo 1 vez por segundo: o aviso (0,85, segurado até ela chegar a < 16 ou 12 s depois de
+nascer), o presságio da noite pesada (0,9 às 12.000, segurado 30 s), a queda do vento sem caçada (0,7 por 4 a 8 s, 0 a 2 por noite, ≥ 180 s
+entre duas) e a caçada a < 32 (0,4 + 0,6 × intensidade/100). Os pulsos de Escuridão (o efeito do jogo, que respeita a escala de
+acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já chegou, a ≤ 12; 3 a 5 s, ≥ 45 s entre dois.
+
+### 6.7 A noite na tela, as conquistas, o kit e o que cai de noite
+
+- **Os títulos** (o `TitulosDaNoite`): "Noite N" às 13.000 (N = a sequência + 1) e "Noite N sobrevivida" com o subtítulo "recorde: M" às
+  23.459, só para quem a noite contou e não foi pego; a borda é a do relógio andando 1 por tique (o salto por cima não mostra nada).
+- **As conquistas** (a aba "Devils Den", o `ConquistasDaNoite`): a raiz ao entrar no mundo; A primeira noite; Noite 7 e Noite 30 (a
+  sequência); No escuro (a noite sobrevivida com ≥ 10 s de caçada e sem luz na mão nela); Ela voltou (ela levanta do atordoamento a ≤ 32); O
+  fogo (o atordoamento pelo fogo a ≤ 32); A luz (a V4 chama o `recuouDoFacho`).
+- **O kit da 1ª noite:** 4 tochas e 2 pães na 1ª entrada no mundo Devils Den (não é loot), a marca no estado do jogador.
+- **O que cai de noite dura até o dia:** os itens da morte de noite ganham o `setExtendedLifetime` (10 min). A mensagem de morte pela
+  criatura é a do tipo de dano da V0.
+
+### 6.8 Os contratos
+
+| com | o que | os nomes |
+|---|---|---|
+| a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`). ⚑ Três linhas que faltam na caça da V4 (o integrador decide): a contida não pega alvo novo (o `Caca.perceber` com o `ContextoDaNoite.contida`); o atordoado × 1,3 no Fácil (o `ContextoDaNoite.atordoado`); o rondar parado na encenada (o `MetaDeRondar.canUse` com o `ContextoDaNoite.encenada`, para o vulto olhar antes de sair) |
+| a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
+| a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
+| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO (mudos até ela) |
+| a S2 (o vento) | o nível do medo | o `Medo.enviar` do núcleo; a S2 lê o `MedoNoCliente.nivel()` |
+| o pacote 2 (a calibração) | os números e o CSV | o `ParametrosDaNoite` (a tabela vira dado), o CSV do `RegistroDaNoite`, os comandos abaixo |
+
+### 6.9 Como rodar
+
+- **Os testes sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.MilNoitesTest` (as 1.000 noites por degrau, num
+  mundo de brinquedo) e `--tests com.devilsden.criaturas.EscaladaEMemoriaTest`.
+- **Os GameTests:** os da `GameTestsV5`, no trem (`gradlew.bat :dev:runGametest`), cada um com criatura e jogador num lote próprio.
+- **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v5` (uma noite natural) e `alpha-v5-encenar` (as encenações forçadas, a N5, a
+  N8, o Pacífico, o dia); depois, `python lab/entidades_no_save.py <save> devilsden_criaturas`.
+- **Os comandos:** `/dd criatura registrar NOME` (o CSV `saida/NOME/noite.csv`), `/dd criatura registrar parar`, `/dd criatura diretor` (o
+  que ele decidiu e por quê), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
+
+### 6.10 O que o medido mostrou
+
+**Sem o jogo (a vaga leve, 20/11/2026 04:25): 18 de 18** (`MilNoitesTest` 6, `EscaladaEMemoriaTest` 6, `MenteDaNoiteTest` 6). Depois do
+merge da V2 e da V4 no ramo, a suíte inteira das criaturas (06:15): **77 de 77** (as 14 classes da V0, da V2, da V4 e da V5).
+
+| a prova | o medido |
+|---|---|
+| as 1.000 noites por degrau (N1 a N9, no Normal, o mundo de brinquedo) | os sinais de 4 a 8 e os vultos de 1 a 3 em 100% das noites; a 1ª pista na faixa (N1-N2: 60 a 150 s; N3+: 30 a 90 s) em 100%; nenhum par de alarmes falsos a < 120 s; nenhum pedido de nascer fora de [12.600, 22.500]; nenhuma caçadora enterrada antes das 23.000 fora da graça; a revelação e o ensino em 100% das N1 e em 0% das outras; a caçada da N3+ em 100%; a espreitadora em 100% das N5+ e em 0% antes |
+| a N2 (a caçada em ~70%) | dentro de 650 a 750 em 1.000; no Fácil (× 0,7), dentro de 440 a 540 |
+| o Pacífico | 0 pedidos em 1.000 noites |
+| a noite pesada | 2 caçadoras na N4 e 3 na N8, com o presságio; nenhuma antes da N4; em 1.000 noites seguidas de 20 jogadores, a fração entre 1/9 e 1/5, nunca duas seguidas |
+| a graça | depois de pego, só os alarmes falsos, o chamado e o Medo zerado |
+| o salto do relógio (de 14.000 para 20.000) | no segundo do salto, no máximo 2 sinais (o do segundo e o aviso da caçada atrasada); nada fora da janela |
+| a memória pela escolha da V2 | 1.000 noites sem nenhuma assinatura repetida para o mesmo jogador |
+| as regras da mente | a intensidade (os limites 0 e 100, o +10 a cada 10 s); a pista depois de 8 a 20 s, a 12 + 12 × intensidade/100; o Medo só na subida; a Escuridão nunca sem a caçadora perto; a contida da N8 e a soltura; as bordas do título; o mesmo plano para a mesma semente |
+| ⚑ o achado da medida | numa N2 sem caçada, os alarmes falsos sorteados ao acaso ocupavam a janela e o 4º sinal não cabia (o espaço de 120 s): o mínimo de 4 passou a entrar encaixado da esquerda, e só os de sobra ao acaso |
+
+**No jogo (os roteiros `alpha-v5` e `alpha-v5-encenar`, a semente 20261003, os mundos `teste_alpha_v5` e `teste_alpha_v5b`, a 1.000 blocos do
+ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com a Resistência V):**
+
+| a prova | o medido |
+|---|---|
+| ⚑ a rodada 1 (04:25) | a busca da revelação derrubou o servidor: o `ClipContext` do 1.20.1 com a entidade nula (o céu atrás). Consertado com o jogador no lugar (o `LugarDeNascer`) |
+| a noite natural (a rodada 3, 06:32 a 06:45) | o kit na 1ª entrada (4 tochas e 2 pães); a noite aberta às 11.708 no degrau 1 (o plano N1: a revelação, o ensino, 2 vultos, 7 sinais); o chamado às 11.808 (mudo até a V6); o título "Noite 1" às 13.000 |
+| a revelação | às 13.051, a 40,4 blocos, à vista, contra o céu do crepúsculo, no chão mole; olhou 2,4 s, andou para o escuro e saiu do mundo fora da vista de todos (à vista 9,9 s); a assinatura entrou na memória |
+| ⚑ a caçada de ensino | o aviso às 17.728 (o Medo 0,85 segurado 23 s), o nascer às 17.968 a 36,0 blocos no chão mole (a mesma criatura da noite); acabou 4 s depois pela "vista quebrada", que contava desde o sair da terra (ela nasce fora da vista de propósito). Consertado: só conta depois de ela o ver ou chegar a < 16. Com o conserto (o ensino forçado do 2º roteiro): nasceu a 59,6, a caça da V4 a levou ao contato a 11,3 blocos em 12 s (a tocha do kit na mão a fez vê-lo de longe) e acabou pelo tempo, a 1,9 blocos |
+| os vultos | a 36,1 blocos (contra o céu, se enterrou no chão mole, à vista 6,2 s) e a 42,7 (andou, não saiu da vista a tempo e se enterrou ali, à vista 6,0 s); no 2º roteiro, a 33,7 (à vista 7,6 s). Nenhum sumiu à vista |
+| os sinais | 7 (o plano: 7): 2 alarmes falsos, o aviso e 4 sinais. No ermo, nenhum bloco que soe por perto (a porta, o vidro, o metal, a madeira): todos no som longe, mudo até a V6 |
+| o fim da noite | às 23.459, "Noite 1 sobrevivida — recorde: 1"; a presença 100%; o degrau 1 → 2 |
+| as encenações forçadas e a escalada (a rodada 3, 06:45 a 06:52) | o salto para as 14.000 marcou a noite (não conta); a N5 com a espreitadora (nasceu a 42,3 na ESPREITA); a caçada forçada (a mesma criatura, vez 2) a 33,2 com o contato a 12,5 em 6 s; a intensidade no auge deu 3 pulsos de Escuridão (4,1, 3,5 e 4,1 s, ≥ 45 s entre dois); a N8 com as 2 caçadoras e a 2ª contida quando as duas chegaram a < 24 |
+| o Pacífico e o dia | o Pacífico: 0 vivas (todas se enterraram); de volta ao Normal, a 2ª caçadora voltou a 25,2 (a caçada não para); o `/time set day`: recolhidas na hora, a noite fechada sem contar (a presença 60%, o Pacífico, o comando de tempo) |
+| nada no disco | 0 criaturas gravadas nos dois saves (o `lab/entidades_no_save.py`) |
+| o Medo | na caçada, ~1 envio a cada 3 s (a subida com a intensidade, o segurar de 2 s): o pacote 2 e a S2 calibram o segurar |
+
+### 6.11 O que ainda não está aqui
+
+- **Três linhas na caça da V4** (o integrador decide; a V5 não mexe na família V-e): a contida da N8 não pega alvo novo (o `Caca.perceber`
+  com o `ContextoDaNoite.contida`); o atordoado × 1,3 no Fácil (o `ContextoDaNoite.atordoado`); o rondar da V4 parado no vulto e na
+  revelação (o `MetaDeRondar.canUse` com o `ContextoDaNoite.encenada`), para ela olhar o jogador antes de sair. Sem a 3ª, a ESPREITA da V4 a
+  move para fora da vista, o que também serve ao "sai da vista andando"; a 1ª é a que muda o jogo (sem ela, a 2ª caçadora da N8 reengaja
+  ao ver o jogador).
+- **Os sons orgânicos** (o chamado, o som longe, o aviso, o presságio) ficam mudos até a V6 (o `SonsDoDiretor`); os sinais do mundo já
+  soam (os sons dos próprios blocos).
+- **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
+- **O clarão dos raios secos** como palco do vulto e **a tempestade de poeira como a hora dela**: pedem a Atmosfera (o mod das criaturas não
+  depende dela); ficam com a parte 2 declarada.
+- **O grupo** é o teto de caçadoras do grupo (a caçada de quem está num grupo cheio espera); a caçadora não troca de alvo entre os jogadores
+  do grupo (a percepção da V4 decide).
+- **"A porta posta que range":** o sinal range qualquer porta perto (a gerada também); separar a posta pede a marca do posto da V4 (o pacote 2
+  dela).
+- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado).
+- **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2.

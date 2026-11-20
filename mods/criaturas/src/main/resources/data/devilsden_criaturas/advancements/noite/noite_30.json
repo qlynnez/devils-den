@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:recovery_compass"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.noite_30.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.noite_30.descricao"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/noite_7",
+  "criteria": {
+    "noite_30": {
+      "trigger": "devilsden_criaturas:noite_30"
+    }
+  }
+}
