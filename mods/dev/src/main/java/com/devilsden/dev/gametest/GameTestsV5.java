@@ -21,6 +21,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
@@ -135,7 +137,7 @@ public class GameTestsV5 implements FabricGameTest {
 	}
 
 	/**
-	 * "Ela voltou": a criatura atordoada a ≤ 32 blocos levanta, e o jogador ganha a conquista. De NOITE (o relógio às 18.000, num lote só
+	 * "Ela voltou": a criatura atordoada a ≤ 32 blocos volta a andar, e o jogador ganha a conquista. De NOITE (o relógio às 18.000, num lote só
 	 * dele): o sol da V4 enterra a criatura de dia em qualquer mundo (a regra do integrador, 20/11/2026 ~03:35).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ela_voltou", timeoutTicks = 400)
@@ -144,16 +146,20 @@ public class GameTestsV5 implements FabricGameTest {
 		long relogioAntes = level.getDayTime();
 		relogio(level, diaNovo(level) + 18_000L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		// com a caça da V4, ela persegue e bate: a Resistência V mantém o jogador do teste vivo
+		j.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2_000, 4, false, false));
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 6), 0xA1FA_0510L);
 		Advancement conquista = level.getServer().getAdvancements().getAdvancement(DevilsDenCriaturas.id("noite/ela_voltou"));
 		ajudante.assertTrue(conquista != null, "a conquista noite/ela_voltou não carregou");
 		ajudante.runAfterDelay(25, () -> {
-			c.hurt(level.damageSources().playerAttack(j), 1000.0F);
+			// a barra inteira menos meio ponto: o atordoado ACUMULADO da V4 (4 a 8 s caída e o levantar); o de ≥ 40 seria o grande (15 a 30 s fora)
+			c.hurt(level.damageSources().playerAttack(j), (float) CriaturaDoVirus.VIDA - 0.5F);
 			ajudante.assertTrue(c.fase() == Fase.ATORDOADA, "não ficou atordoada: " + c.fase());
 			ajudante.assertFalse(j.getAdvancements().getOrStartProgress(conquista).isDone(), "a conquista antes de ela levantar");
 		});
 		ajudante.succeedWhen(() -> {
-			ajudante.assertTrue(c.fase() != Fase.ATORDOADA && c.isAlive(), "ainda atordoada");
+			ajudante.assertTrue(c.isAlive() && (c.fase() == Fase.CACA || c.fase() == Fase.PROCURA || c.fase() == Fase.ESPREITA),
+					"ainda não voltou a andar: " + c.fase());
 			ajudante.assertTrue(j.getAdvancements().getOrStartProgress(conquista).isDone(), "ela levantou e a conquista não veio");
 			sair(ajudante, j);
 			c.discard();

@@ -25,8 +25,8 @@ import net.minecraft.world.damagesource.DamageSource;
  * <ul>
  * <li><b>Devils Den</b> (a raiz da aba): entrar no mundo Devils Den ({@link #ENTROU}, o {@code KitDaPrimeiraNoite});</li>
  * <li><b>A primeira noite</b>: a 1ª noite sobrevivida e contada; <b>Noite 7</b> e <b>Noite 30</b>: a sequência chega a 7 e a 30;</li>
- * <li><b>Ela voltou</b>: a criatura levanta do atordoamento a ≤ 32 blocos (ela não morre); <b>O fogo</b>: o atordoamento pelo fogo a ≤ 32
- * (os dois pelo {@link #vigiar}, em todo mundo, a cada segundo);</li>
+ * <li><b>Ela voltou</b>: a criatura atordoada volta a andar a ≤ 32 blocos (ela não morre); <b>O fogo</b>: o atordoamento pelo fogo a ≤ 32
+ * (a FUGINDO da V4; os dois pelo {@link #vigiar}, em todo mundo, a cada segundo);</li>
  * <li><b>A luz</b>: o 1º recuo do facho (a V4 chama {@link #recuouDoFacho}, que é dela: o facho e o recuo);</li>
  * <li><b>No escuro</b>: a noite sobrevivida com uma caçada (≥ 10 s com ela caçando o jogador) e sem luz na mão durante a caçada.</li>
  * </ul>
@@ -42,8 +42,10 @@ public final class ConquistasDaNoite {
 	public static final PlayerTrigger NOITE_7 = criterio("noite_7");
 	public static final PlayerTrigger NOITE_30 = criterio("noite_30");
 
-	/** A última fase vista de cada criatura perto de um jogador (as passagens: atordoou, levantou). */
+	/** A última fase vista de cada criatura perto de um jogador (as passagens: atordoou, voltou). */
 	private static final Map<UUID, Fase> ULTIMA = new HashMap<>();
+	/** As atordoadas que ainda não voltaram a andar. */
+	private static final Set<UUID> ATORDOADAS = new HashSet<>();
 
 	private ConquistasDaNoite() {
 	}
@@ -81,8 +83,9 @@ public final class ConquistasDaNoite {
 	}
 
 	/**
-	 * A cada segundo, em todo mundo: as criaturas a ≤ 32 de algum jogador. A que estava atordoada e levantou dá "Ela voltou"; a que acabou de
-	 * ser atordoada pelo fogo dá "O fogo"; aos jogadores a ≤ 32 dela.
+	 * A cada segundo, em todo mundo: as criaturas a ≤ 32 de algum jogador. O atordoado (a ATORDOADA, ou a FUGINDO do fogo da V4) marca a
+	 * criatura; quando ela volta a andar (a CACA, a PROCURA ou a ESPREITA: depois do levantar, ou da SUMIDA e do sair da terra), "Ela voltou"
+	 * aos jogadores a ≤ 32 dela. A entrada na FUGINDO (o degrau do fogo da V4), ou a ATORDOADA com o último dano de fogo, dá "O fogo".
 	 */
 	static void vigiar(ServerLevel level) {
 		if (level.getGameTime() % ParametrosDaNoite.SEGUNDO != 0 || level.players().isEmpty()) {
@@ -97,25 +100,31 @@ public final class ConquistasDaNoite {
 		for (CriaturaDoVirus c : perto) {
 			Fase agora = c.fase();
 			Fase antes = ULTIMA.put(c.getUUID(), agora);
-			if (antes == null || antes == agora) {
+			if (antes == agora) {
 				continue;
 			}
-			boolean levantou = antes == Fase.ATORDOADA && agora != Fase.ATORDOADA;
-			boolean atordoou = antes != Fase.ATORDOADA && agora == Fase.ATORDOADA;
-			boolean queimou = atordoou && peloFogo(c);
-			if (!levantou && !atordoou) {
+			boolean atordoou = atordoada(agora) && (antes == null || !atordoada(antes));
+			boolean queimou = atordoou && (agora == Fase.FUGINDO || peloFogo(c));
+			boolean voltou = !atordoou && ATORDOADAS.contains(c.getUUID()) && (agora == Fase.CACA || agora == Fase.PROCURA || agora == Fase.ESPREITA);
+			if (atordoou) {
+				ATORDOADAS.add(c.getUUID());
+			}
+			if (voltou) {
+				ATORDOADAS.remove(c.getUUID());
+			}
+			if (!voltou && !atordoou) {
 				continue;
 			}
 			for (ServerPlayer j : jogadoresPerto(level, c)) {
-				if (levantou) {
+				if (voltou) {
 					ELA_VOLTOU.trigger(j);
 				} else if (queimou) {
 					O_FOGO.trigger(j);
 				}
 			}
 			DamageSource d = c.getLastDamageSource();
-			RegistroDaNoite.evento(level, null, ContextoDaNoite.noite(c), 0F, levantou ? "volta" : "atordoamento", -1.0, levantou
-					? "ela levantou e voltou (a semente " + c.getSemente() + ")"
+			RegistroDaNoite.evento(level, null, ContextoDaNoite.noite(c), 0F, voltou ? "volta" : "atordoamento", -1.0, voltou
+					? "ela voltou a andar (" + agora.name().toLowerCase(java.util.Locale.ROOT) + "; a semente " + c.getSemente() + ")"
 					: "atordoada" + (queimou ? " pelo fogo" : d == null ? "" : " por " + d.getMsgId()) + " (a semente " + c.getSemente() + ")");
 		}
 		if (level.getGameTime() % (60L * ParametrosDaNoite.SEGUNDO) == 0) {
@@ -124,7 +133,13 @@ public final class ConquistasDaNoite {
 				vivas.add(c.getUUID());
 			}
 			ULTIMA.keySet().retainAll(vivas);
+			ATORDOADAS.retainAll(vivas);
 		}
+	}
+
+	/** O atordoado de qualquer degrau: a ATORDOADA (o acumulado, o grande) ou a FUGINDO (o fogo da V4). */
+	static boolean atordoada(Fase f) {
+		return f == Fase.ATORDOADA || f == Fase.FUGINDO;
 	}
 
 	static boolean peloFogo(CriaturaDoVirus c) {
@@ -139,5 +154,6 @@ public final class ConquistasDaNoite {
 
 	static void limpar() {
 		ULTIMA.clear();
+		ATORDOADAS.clear();
 	}
 }
