@@ -581,8 +581,8 @@ DUVIDAS = {
               "padrao": "a armação"},
     "mesas": {"pergunta": "A mesa de escritório e a mesa de baia: soam o tampo de madeira, não o pé de aço nem o pano da divisória?",
               "padrao": "o tampo (madeira)"},
-    "couro": {"pergunta": "O couro e o estofado (o sofá, a poltrona, as cadeiras do diretor, do cabeleireiro e do dentista): soam pano "
-                          "(o som da lã do jogo), já que o jogo não tem som de couro?",
+    "couro": {"pergunta": "O couro e o estofado (o sofá, a poltrona, as cadeiras do diretor, do cabeleireiro e do dentista, a mala de couro "
+                          "dos destroços e os coturnos): soam pano (o som da lã do jogo), já que o jogo não tem som de couro?",
               "padrao": "pano"},
     "tv": {"pergunta": "A TV de tubo: soa o plástico da carcaça ou a madeira do móvel dela?", "padrao": "o plástico"},
 }
@@ -590,6 +590,14 @@ DUVIDAS = {
 COURO = ("sofa", "poltrona", "cadeira_de_diretor", "cadeira_de_cabeleireiro", "cadeira_de_dentista")
 DUVIDAS["ceramica"] = {"pergunta": "A telha dos telhados e o azulejo do metrô: soam cerâmica (o som do vaso do jogo), não pedra como hoje?",
                        "padrao": "cerâmica"}
+
+
+def materiais_do_nucleo():
+    """Os materiais do enum som/Material.java do núcleo, na ordem (o MATERIAIS daqui tem de ser igual: o teste confere)."""
+    with open(MATERIAL_JAVA, encoding="utf-8") as f:
+        corpo = _sem_comentarios(f.read())
+    corpo = corpo[corpo.index("enum Material {") + len("enum Material {"):]
+    return tuple(re.findall(r"\b([A-Z][A-Z0-9_]*)\b", corpo[:corpo.index("}")]))
 
 
 def material_da_conta(mid, classe):

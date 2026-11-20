@@ -32,3 +32,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 - "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
 ```
+
+## A S0, o pacote 1 (20/11/2026)
+
+```
+- "que material (e que som) tem cada móvel da decoração, cada variante e cada bloco das Ruínas e do Carro, e como a estimativa decide?"
+  → [[23-o-som]] (a seção "O som de cada material").
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0, o pacote 1): o material de cada bloco para o som pelo `lab/materiais_da_decoracao.py` (a estimativa pelos modelos: o volume, o que se pisa e o que se bate; os ajustes do agente; as 5 dúvidas do dono; as Ruínas e o Carro pelo som de hoje, pelo nome e pelo estado; as camadas finas), a tabela `lab/materiais_da_decoracao.tsv` e o bloco do `MateriaisDaMobilia` que o pacote 2 grava |
+```

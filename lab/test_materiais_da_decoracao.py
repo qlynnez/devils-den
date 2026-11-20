@@ -48,8 +48,15 @@ def test_toda_textura_tem_classe(deco):
     for li in deco:
         for modelo in md.modelos_do_movel(li["bloco"])[int(li["variante"])]:
             usadas.update(md.medidas(modelo)["volume"])
-    sem = sorted(t for t in usadas if md.classe_da_textura(t, pintores)[0] == "indefinido")
+    classes = {t: md.classe_da_textura(t, pintores)[0] for t in usadas}
+    assert set(classes.values()) <= set(md.CLASSES)
+    sem = sorted(t for t, c in classes.items() if c == "indefinido")
     assert sem == [], f"as texturas sem material: {sem}"
+
+
+def test_os_materiais_sao_os_do_nucleo():
+    assert md.materiais_do_nucleo() == md.MATERIAIS, "o enum som/Material.java mudou: a lista MATERIAIS daqui segue o núcleo"
+    assert set(md.DA_CLASSE.values()) <= set(md.MATERIAIS)
 
 
 NOMES_QUE_NAO_SAO_METAL = ("vidro", "louca", "ceramica", "plastico", "pneu", "garrafa", "espelho", "papel", "sofa", "colchao", "saco")
