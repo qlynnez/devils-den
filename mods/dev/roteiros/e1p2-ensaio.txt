@@ -2,9 +2,10 @@
 # som_wav.sh: o escritor "wave" do OpenAL Soft). (1) A PROVA DO WAV: os sons do jogo, 2 s um do outro (o pling no tom 1, ~370 Hz, e no
 # tom 2, ~740 Hz; a explosão; a bigorna; a madeira), no gravar_som e no WAV inteiro; (2) o vídeo de 20 s, a câmera dando a volta com 3
 # husks andando (a folha de 12 quadros); (3) o peso da captura no FPS: o livre e o jogador, sem e com o gravar no fundo, e o livre com o
-# gdigrab do ffmpeg na janela (o vigia de fora, pela marca no log); (4) os estalos no ar livre e numa sala de pedra fechada (o RT60 de
-# hoje, sem eco: a linha de base da S1); (5) o passo de 3 materiais (o centroide e o nível: a linha de base da S0); (6) o ermo com tudo,
-# sem o ambiente e sem o clima (o passo volume: em que categoria está o vento).
+# gdigrab do ffmpeg na janela (o vigia de fora, pela marca no log); (4) o ermo com tudo, sem o ambiente e depois de devolvê-lo (o passo
+# volume: o vento é da categoria ambiente, e o volume 0 PARA o laço dele, que não volta sozinho: o ensaio de 20/11/2026); (5) os estalos
+# no ar livre e numa sala de pedra fechada, com o ambiente e o clima desligados (o vento cobria a cauda no 1º ensaio: a faixa de 9 a 15
+# dB); (6) o passo de 3 materiais na sala, com o vento desligado.
 limite 15
 mundo teste_alpha_e1p2 20261003
 comando gamerule doDaylightCycle false
@@ -58,7 +59,15 @@ comando say e1p2-gdigrab-agora
 esperar 60
 medir_fps 20 e1p2_fps_livre_gdigrab
 esperar 140
-# 4. os estalos (o chimbal e o rojão, 3 s um do outro) no ar livre e numa sala de pedra fechada (dentro: 7 x 4 x 7)
+# 4. o ermo: 10 s com tudo, 10 s sem o ambiente, e 10 s depois de devolvê-lo (o laço do vento parou no 0 e não volta sozinho)
+gravar_som 10 e1p2_ermo_tudo
+volume ambiente 0
+gravar_som 10 e1p2_ermo_sem_ambiente
+volume ambiente 1
+gravar_som 10 e1p2_ermo_devolvido
+# 5. os estalos (o chimbal e o rojão, 3 s um do outro), com o ambiente e o clima desligados, no ar livre e numa sala de pedra fechada
+volume ambiente 0
+volume clima 0
 gravar_som 14 e1p2_estalo_fora fundo
 esperar 20
 comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
@@ -81,7 +90,7 @@ comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
 esperar 60
 comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
 esperar 100
-# 5. o passo de 3 materiais, dentro da sala (5 passos, meio segundo um do outro)
+# 6. o passo de 3 materiais, dentro da sala, sem o vento (5 passos, meio segundo um do outro)
 gravar_som 4 e1p2_passo_metal fundo
 esperar 10
 comando playsound minecraft:block.metal.step master @s ~ ~ ~ 1 1
@@ -116,15 +125,4 @@ comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
 esperar 10
 comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
 esperar 60
-# 6. o ermo de novo (a sala desfeita): 10 s com tudo, 10 s sem o ambiente, 10 s sem o clima
-comando fill ~-4 ~-1 ~-4 ~4 ~4 ~4 minecraft:air
-sincronizar 200
-esperar 60
-gravar_som 10 e1p2_ermo_tudo
-volume ambiente 0
-gravar_som 10 e1p2_ermo_sem_ambiente
-volume ambiente 1
-volume clima 0
-gravar_som 10 e1p2_ermo_sem_clima
-volume clima 1
 sair

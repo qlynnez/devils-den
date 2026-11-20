@@ -2057,10 +2057,53 @@ inteiro a um agente novo, curto, de contexto limpo; `--sem-rodada` colhe o que a
   `lab/captura.py`;
 - o som de um material (a S0): `volume ambiente 0` e `volume clima 0` (o vento fora), `gravar_som 5 NOME fundo` e os passos (`andar 5
   frente` no piso), e o `analisa_som.py centroide`;
-- o eco de uma sala (a S1): `gravar_som 14 NOME fundo` e os estalos 3 s um do outro (`comando playsound ... master @s ~ ~ ~ 1 1`), na sala e
-  no ar livre; o `analisa_som.py rt60` compara;
-- o vento (a S2): `gravar_som 600 NOME` no ermo (o `limite` cobre os 10 min), e o `analisa_som.py vento --png`;
+- o eco de uma sala (a S1): `volume ambiente 0` e `volume clima 0` antes (o vento cobre a cauda: o ensaio, abaixo), `gravar_som 14 NOME
+  fundo` e os estalos 3 s um do outro (`comando playsound ... master @s ~ ~ ~ 1 1`), na sala e no ar livre; o `analisa_som.py rt60`
+  compara;
+- o vento (a S2): `gravar_som 600 NOME` no ermo (o `limite` cobre os 10 min), sem mexer no volume do ambiente antes (o volume 0 PARA o laço
+  do vento, e ele não volta sozinho: o ensaio), e o `analisa_som.py vento --png`;
 - o peso de uma coisa no FPS: o `medir_fps 20 NOME_sem` e, com ela, `medir_fps 20 NOME_com fundo` ao mesmo tempo que ela.
+
+**O ensaio** (20/11/2026, das 09:15 às 09:21: o `e1p2-ensaio.txt` dentro do `som_wav.sh` e do `maquina_sozinha.sh`, o mundo
+`teste_alpha_e1p2`, a semente 20261003, a tela cheia de 1.920 × 1.200, a máquina sozinha; às 06:54, o escritor provado antes, fora do jogo,
+num Java mínimo com o mesmo `OpenAL.dll`: o tom de 440 Hz no WAV, no lugar certo):
+- **o WAV do jogo**: "OpenAL initialized on device Wave File Writer" no log do jogo (o ambiente passou pelo Gradle ao `runClient`; o
+  `alsoft.log` leu o ini do `som_wav.sh`); o `jogo.wav` com 57 MB (~4 min 56 s, da abertura do som ao fim). Os 11 trechos do `gravar_som`
+  com os segundos pedidos, exatos. A prova: o pling do tom 1 com a frequência dominante em 370 Hz e o do tom 2 em 740 Hz; os sons a 2,08,
+  2,14, 2,02 e 2,12 s um do outro (a bigorna sai em 2 eventos: a pancada e o tinido); o trecho começa a 53,2 s do WAV do jogo (o som abriu
+  às 09:16:43, o passo às 09:17:36);
+- **o vento do ermo é da categoria ambiente**: ao meio-dia, com tudo, -27,9 dBFS (o RMS; o centroide em 209 Hz); com o `volume ambiente 0`,
+  -99,4 dBFS (o silêncio). ⚠ **O volume 0 PARA o som**: com o ambiente de volta a 1, o laço do vento não voltou em 10 s (o trecho seguinte
+  mudo);
+- ⚠ **o vento cobre o estalo e o passo**: com o ambiente ligado, o piso ficou em -31,6 dBFS, e a faixa dos estalos em 9 a 15 dB (sem o
+  T20); o passo da madeira não passou do limiar dos eventos. O centroide com o vento por baixo saiu na ordem esperada, mas sujo (o metal
+  989 Hz, a pedra 703 Hz, a madeira 608 Hz). A medida do eco e do material pede o vento desligado antes (as receitas; o `e1p2-ensaio`
+  refeito assim, para a próxima rodada);
+- **o `gravar`**: as 3 gravações sem quadro perdido nem falha, em 960 × 600, com o som do trecho; a folha da volta da câmera mostra o ermo
+  girando e os husks andando, sem a interface. Mas saíram **357, 389 e 365 quadros de 400**: a vaga pela hora caía duas vezes na mesma
+  janela de 50 ms (o tique oscila com o quadro). Consertado depois do ensaio, pelo tique (um quadro a cada 20/QPS tiques, o `RoteiroTest`);
+  a prova no jogo é a próxima rodada da lista E1-p2;
+- **o peso da captura no FPS** (o mesmo lugar e a mesma vista, 20 s cada):
+
+  | | sem nada | com o `gravar` | com o `gdigrab` |
+  |---|---|---|---|
+  | livre: FPS médio | 448,2 | 421,5 (-6%) | 437,4 (-2%) |
+  | livre: p95, 1% mais lento e pior (ms) | 4,0; 7,1; 14,7 | 5,1; 14,1; 98,5 | 4,2; 6,4; 16,7 |
+  | jogador (o VSync, 60 Hz): FPS médio | 59,9 | 59,9 | — |
+  | jogador: p95, 1% mais lento e pior (ms) | 19,2; 21,4; 22,2 | 26,8; 31,1; 37,0 | — |
+
+  A leitura do quadro na linha do desenho: a mediana de 6,1 ms no livre e de 14,8 a 15,2 ms com o VSync; o PNG no fundo, de 38 a 60 ms (os
+  2 trabalhadores dão conta: nenhum perdido). **O jogador segura os 60 FPS com o `gravar`, mas o quadro da captura passa dos 16,7 ms** (o p95
+  de 19 para 27 ms): nunca medir o FPS durante uma gravação. A leitura assíncrona (o PBO) baixaria o peso: não feita (nenhuma frente pediu);
+- **o `gdigrab` sai PRETO**: o ffmpeg gravou 25 s da janela do jogo (`title=Minecraft* 1.20.1 - Singleplayer`), 499 quadros, todos com o
+  brilho médio 16,08 (o preto do vídeo): a janela OpenGL da tela cheia não chega ao GDI. Pesa pouco, mas não serve: o caminho é a leitura
+  de dentro do jogo;
+- **a estação e os olhos**: a lista E1-p2 colhida da rodada (`--sem-rodada`): os 17 tiros, nenhum FALTOU, 2 pranchas. Os olhos (um agente
+  novo de contexto limpo, só com o `olhos-E1-p2.md`: o Sonnet, ~116 mil tokens, 25 s) devolveram o veredito no formato pedido e acharam os
+  3 pontos de verdade: a vida que não aparece no vídeo do jogador (o criativo: o critério da lista estava errado, e foi consertado), o
+  trecho mudo depois de devolver o ambiente (o volume 0 que para o laço) e os quadros abaixo de 400 (o conserto do tique);
+- o disco: os 1.111 PNG (387 MB) apagados pelo `lab/captura.py`; ficam os 3 vídeos (4,9 MB), as 3 folhas (0,5 MB), os 11 trechos (27,6 MB
+  de WAV) e os espectrogramas (0,7 MB).
 
 ## Onde quebra, e como se percebe
 
