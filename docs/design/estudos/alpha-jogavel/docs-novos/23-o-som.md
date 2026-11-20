@@ -178,8 +178,24 @@ SonsDoDiretor.definir(SonsDoDiretor.Som.PRESSAGIO, evento(Som.DIRETOR_PRESSAGIO,
 SonsDoAbrigo.trocar(new TocadorDoAbrigo());
 ```
 
-e a classe `som/TocadorDoAbrigo implements SonsDoAbrigo.Tocador`: o `roer` e o `arranhar` chamam os nossos; o `bater`, o `rangido`, a
-`terra`, o `cavar`, o `apagar` e a `lenha` chamam os do `SonsDoAbrigo.PROVISORIO` (são sons do mundo: a porta, a terra, a fogueira).
+e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos; o resto são sons do mundo, a porta, a terra e a fogueira, e
+ficam os do `SonsDoAbrigo.PROVISORIO`):
+
+```java
+final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
+	private static final SonsDoAbrigo.Tocador MUNDO = SonsDoAbrigo.PROVISORIO;
+	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e); }
+	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e); }
+	@Override public void bater(Level l, BlockPos p, BlockState e) { MUNDO.bater(l, p, e); }
+	@Override public void rangido(Level l, BlockPos p) { MUNDO.rangido(l, p); }
+	@Override public void terra(Level l, BlockPos p) { MUNDO.terra(l, p); }
+	@Override public void cavar(Level l, BlockPos p) { MUNDO.cavar(l, p); }
+	@Override public void apagar(Level l, BlockPos p) { MUNDO.apagar(l, p); }
+	@Override public void lenha(Level l, BlockPos p) { MUNDO.lenha(l, p); }
+}
+```
+
+O compilador decide na hora da costura (as assinaturas são as do ramo `alpha-v4p2` em 20/11/2026, `67037365`).
 
 ### 1.11 O prompt de mais tomadas (para o dono)
 
