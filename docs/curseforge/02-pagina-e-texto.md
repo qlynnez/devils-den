@@ -19,13 +19,14 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
   inglês). O de 30/10 era só em português.
 - Saíram as duas frases que ficaram falsas: "nenhum mob comum, o perigo é o próprio ambiente" e a noite perigosa como coisa do
   futuro Fear The Reaper. Entraram a criatura, o "sem dormir", o loot nos móveis e nos veículos e "sobreviva o máximo de noites".
-- Entraram os créditos dos mods de fora e o aviso do Linux com o JACK.
+- Entraram os créditos dos mods de fora e o dos sons do ElevenLabs, e o aviso do Linux com o JACK.
 - O texto de 30/10/2026, o que está hoje no projeto 1774805, fica no histórico do Git (o commit `afc70385`).
 
 ## As marcas (a P1 fecha antes de subir)
 
 - **[G]** só entra quando os gráficos estiverem no pack (as frentes G0 a G3); **[S]** idem para o eco (o Sound Physics, a S1);
-- **[Q15]** só com o sim do dono aos sons do ElevenLabs; **[P1]** o número que a P1 mede (a RAM).
+- **[P1]** o número que a P1 mede (a RAM). O crédito do ElevenLabs fica (a Q15: "ElevenLabs com crédito", 20/11/2026), e as
+  recompensas (Rewards) da CurseForge ficam desligadas também no projeto do pack.
 
 ## Os campos
 
@@ -71,7 +72,7 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
 > Sound Physics Remastered issue). [S]
 >
 > **Credits:** Fabric API · Sodium · Iris Shaders · Sound Physics Remastered [S] · YOSBR · the Photon shader by sixthsurge (MIT
-> license) [G] · creature sounds made with ElevenLabs (elevenlabs.io) [Q15].
+> license) [G] · creature sounds made with ElevenLabs (elevenlabs.io).
 >
 > **Brazil makes mods too.** If you like the project, download it, play it and tell your friends. Every update goes to Instagram,
 > with a development diary at every trailer: **@qlynnez_was_taken**. A Discord community may come later.
@@ -110,7 +111,7 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
 > conhecido do Sound Physics Remastered). [S]
 >
 > **Créditos:** Fabric API · Sodium · Iris Shaders · Sound Physics Remastered [S] · YOSBR · o shader Photon, de sixthsurge
-> (licença MIT) [G] · os sons da criatura feitos com o ElevenLabs (elevenlabs.io) [Q15].
+> (licença MIT) [G] · os sons da criatura feitos com o ElevenLabs (elevenlabs.io).
 >
 > **O Brasil também faz mod.** Se você curte o projeto, baixe, jogue e conte para os amigos. Tudo o que for atualizado sai no
 > Instagram, com um Diário de Desenvolvimento a cada trailer: **@qlynnez_was_taken**. Uma comunidade no Discord pode vir depois.

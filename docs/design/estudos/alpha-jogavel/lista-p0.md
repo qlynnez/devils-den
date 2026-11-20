@@ -17,7 +17,7 @@ cobre: a 1ª tarefa da frente P0 (a publicação, 1ª parte): cada item do pacot
 | P0-3 | os jars do build verde do trem (`wt-alpha-trem-build`), copiados para uma pasta própria antes de montar | o relatório do trem mais novo com o build e o GameTest verdes; a cópia não corre durante o build inteiro (a vaga1) |
 | P0-4 | **a trava do commit:** cada jar é do código do commit atual | o commit do build (o relatório do trem) sem nenhuma diferença em `mods/` até o HEAD; em cada jar, o id e a versão; cada recurso do commit idêntico byte a byte (o `fabric.mod.json` com a versão expandida); cada `.java` do commit com o `.class`; nenhum `.class` de topo sem o `.java`; nenhum jar mudado depois do fim do build. Jar velho ou de outro ramo: o script para |
 | P0-5 | a versão: o jar único segue o `mod_version` do build mais `+1.20.1` (hoje 0.1.0+1.20.1) | o script lê o `mods/gradle.properties` e confere com o de cada jar; o 0.2.0 é do integrador (a família build) mais um trem |
-| P0-6 | o portão dos sons (a Q15, o contrato com a V6) | o jar que vai à CurseForge só sai com o `lab/sons_da_criatura.py --portao` aberto; o de teste local sai com o aviso |
+| P0-6 | o portão dos sons (a Q15, o contrato com a V6) | o jar que vai à CurseForge só sai com o `lab/sons_da_criatura.py --portao` aberto; o de teste local sai com o aviso; com a Q15 (sim, com crédito: 20/11/2026), o "publica" na lista e o crédito na página, no changelog e no jar |
 
 ## 2. O jar único (o projeto de mod)
 
@@ -39,7 +39,7 @@ cobre: a 1ª tarefa da frente P0 (a publicação, 1ª parte): cada item do pacot
 |---|---|---|
 | P0-11 | o nome, o resumo de uma frase, a descrição que diz o que o mod faz, o inglês primeiro e o português embaixo | as regras da moderação (o artigo 9000197279 e o 9000197241): o nome em inglês e único, sem o nome do jogo; o resumo curto, sem copiar a descrição; nenhuma frase falsa contra o código de hoje |
 | P0-12 | a licença ARR, o avatar 400 × 400, as categorias, a classe Mods, o Fabric e o 1.20.1, o tipo do arquivo, o changelog, a dependência do Fabric API | cada campo do formulário com o valor pronto para copiar |
-| P0-13 | a lista do envio: os passos um por linha, em linguagem de jogador | nenhum passo que o agente faça no site; o 1º passo é a Q15 |
+| P0-13 | a lista do envio: os passos um por linha, em linguagem de jogador | nenhum passo que o agente faça no site; o passo das recompensas (Rewards) desligadas (a Q15 respondida em 20/11/2026: "ElevenLabs com crédito") |
 
 ## 5. A página do pack (para a P1)
 

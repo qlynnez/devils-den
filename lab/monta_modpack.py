@@ -272,6 +272,14 @@ def icone():
     return buf.getvalue()
 
 
+def credito_dos_sons(copiados):
+    """O crédito que os sons de dentro pedem (o creditos.txt do módulo das criaturas): o ElevenLabs pede "elevenlabs.io" (a Q15)."""
+    with zipfile.ZipFile(copiados["criaturas"]) as z:
+        nome = "assets/devilsden_criaturas/sounds/creditos.txt"
+        texto = z.read(nome).decode("utf-8", "replace") if nome in z.namelist() else ""
+    return " Creature sounds made with ElevenLabs (elevenlabs.io)." if "elevenlabs.io" in texto else ""
+
+
 def monta_jar(copiados, versao, commit, destino):
     quando = data_do_commit(commit)
     v = f"{versao}+{MINECRAFT}"
@@ -282,8 +290,8 @@ def monta_jar(copiados, versao, commit, destino):
         "version": v,
         "name": "Devils Den",
         "description": "The core of the Devils Den modpack in one jar: the wasteland terrain, the atmosphere, the ruined cities, the "
-                       "abandoned vehicles, the furniture with the loot inside, and the night creatures. / O núcleo do modpack Devils "
-                       "Den num jar só.",
+                       "abandoned vehicles, the furniture with the loot inside, and the night creatures."
+                       + credito_dos_sons(copiados) + " / O núcleo do modpack Devils Den num jar só.",
         "authors": ["Devils Den"],
         "license": "All-Rights-Reserved",
         "environment": "*",

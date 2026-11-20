@@ -1,7 +1,7 @@
 ---
 title: O que o dono clica — a fumaça do pack de hoje e o envio do projeto de mod
 atualizado: 20/11/2026
-cobre: os passos do dono, um por linha, em linguagem de jogador: a parte 1 importa o zip de teste numa instância nova do app da CurseForge (a Q4, ~10 min) e a parte 2 envia o projeto de mod "Devils Den Core" (só depois da Q15 e com o sim dele); o que ele responde ao agente no fim de cada parte
+cobre: os passos do dono, um por linha, em linguagem de jogador: a parte 1 importa o zip de teste numa instância nova do app da CurseForge (a Q4, ~10 min) e a parte 2 envia o projeto de mod "Devils Den Core" (a Q15 respondida; com o sim dele, na hora; as recompensas desligadas); o que ele responde ao agente no fim de cada parte
 ---
 
 # O que o dono clica
@@ -30,32 +30,33 @@ sozinha" (o jogo do teste disputa a máquina com ela).
 Se o jogo **não abrir**, repita do passo 3 com `DevilsDen-teste-0.1.0-minimo.zip` (só o Fabric API, o YOSBR e o nosso jar) e diga
 qual dos dois abriu.
 
-## Parte 2 — o envio do projeto de mod (só depois da Q15 e com o seu sim)
+## Parte 2 — o envio do projeto de mod (com o seu sim, na hora)
 
-1. **Responda a Q15:** os sons da criatura feitos no ElevenLabs (plano gratuito, uso não comercial, com o crédito "elevenlabs.io")
-   vão no mod publicado? Sim ou não. Sem essa resposta o arquivo de envio não sai.
-2. Espere o agente dizer que o arquivo está em `C:\Users\pedro\.devilsden-build\curseforge\envio\`.
-3. Entre na CurseForge pelo navegador, na sua conta de autor.
-4. Clique em **Create Project**.
-5. Escolha **Minecraft** e a classe **Mods**.
-6. **Name:** Devils Den Core.
-7. **Summary:** copie a frase de [[03-o-projeto-de-mod]].
-8. **Main category:** World Gen; as outras: Structures, Biomes, Mobs, Adventure and RPG.
-9. **Logo:** escolha `C:\Users\pedro\.devilsden-build\curseforge\logo-400.png` (se a página recarregar, escolha de novo).
-10. **Description:** cole o bloco inteiro de [[03-o-projeto-de-mod]] (o inglês em cima, o português embaixo; a linha do
-    ElevenLabs só se a Q15 for sim).
-11. **License:** All Rights Reserved.
-12. Salve. O projeto nasce, ainda sem arquivo.
-13. Abra a aba **Files** e clique em **Upload File**.
-14. Escolha `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar`.
-15. **Depois** de o arquivo carregar (a página se redesenha): marque **1.20.1**, **Fabric**, **Client**, **Server** e **Java 17**.
-16. **Display Name:** Devils Den Core 0.1.0 (Alpha).
-17. **Release Type:** Release.
-18. **Related Projects:** procure **Fabric API** e marque **Required Dependency**.
-19. **Changelog:** cole o bloco de [[03-o-projeto-de-mod]].
-20. **Não marque** o Programa de Recompensas.
-21. Envie. O arquivo fica em revisão (a moderação não tem prazo; ~2.000 projetos novos por semana).
-22. Mande ao agente o número do projeto (Project ID) e o link: ele anota em [[00-curseforge]].
+A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está pronto. Só falta o seu sim.
+
+1. Entre na CurseForge pelo navegador, na sua conta de autor.
+2. Clique em **Create Project**.
+3. Escolha **Minecraft** e a classe **Mods**.
+4. **Name:** Devils Den Core.
+5. **Summary:** copie a frase de [[03-o-projeto-de-mod]].
+6. **Main category:** World Gen; as outras: Structures, Biomes, Mobs, Adventure and RPG.
+7. **Logo:** escolha `C:\Users\pedro\.devilsden-build\curseforge\logo-400.png` (se a página recarregar, escolha de novo).
+8. **Description:** cole o bloco inteiro de [[03-o-projeto-de-mod]] (o inglês em cima, o português embaixo, com a linha do crédito
+   do ElevenLabs nos dois).
+9. **License:** All Rights Reserved.
+10. ⚑ **Deixe as recompensas (Rewards) da CurseForge DESLIGADAS neste projeto.** Os sons da criatura são do plano gratuito do
+    ElevenLabs, que só permite o uso não comercial, e as recompensas podem contar como uso comercial.
+11. Salve. O projeto nasce, ainda sem arquivo.
+12. Abra a aba **Files** e clique em **Upload File**.
+13. Escolha `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66 MB).
+14. **Depois** de o arquivo carregar (a página se redesenha): marque **1.20.1**, **Fabric**, **Client**, **Server** e **Java 17**.
+15. **Display Name:** Devils Den Core 0.1.0 (Alpha).
+16. **Release Type:** Release.
+17. **Related Projects:** procure **Fabric API** e marque **Required Dependency**.
+18. **Changelog:** cole o bloco de [[03-o-projeto-de-mod]] (ele já tem o crédito do ElevenLabs).
+19. Envie. O arquivo fica em revisão (a moderação não tem prazo; ~2.000 projetos novos por semana).
+20. Mande ao agente o número do projeto (Project ID) e o link: ele anota em [[00-curseforge]] e confere o MD5 do arquivo
+    (1325e74174fff6ca8543bbc6ef69db44).
 
 Se a CurseForge recusar o nome, use **Devils Den Mods** e avise o agente.
 

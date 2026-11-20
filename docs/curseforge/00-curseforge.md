@@ -23,8 +23,8 @@ que eu clico para enviar?" ou "como lanço a versão nova?".
 
 | item | estado |
 |---|---|
-| o projeto de mod "Devils Den Core" | **preparado, não enviado**: o jar único, a página em inglês e português, o formulário campo a campo ([[03-o-projeto-de-mod]]) e os passos do dono ([[04-lista-do-dono]]). **Espera a Q15** (os sons do ElevenLabs no mod publicado) e o sim do dono |
-| o jar único `devilsden-0.1.0+1.20.1.jar` | montado (66,0 MB, os 8 módulos, do main `afc70385` = o build verde do trem `5c5cb7b0`), em `C:\Users\pedro\.devilsden-build\curseforge\teste\`: só para teste enquanto o portão dos sons estiver fechado ([[01-o-pacote]]) |
+| o projeto de mod "Devils Den Core" | **pronto, não enviado**: o jar de envio, a página em inglês e português, o formulário campo a campo ([[03-o-projeto-de-mod]]) e os passos do dono ([[04-lista-do-dono]], parte 2). A Q15 respondida em 20/11/2026, ~15:30 ("ElevenLabs com crédito"). **Falta só o sim do dono, na hora** |
+| o jar único `devilsden-0.1.0+1.20.1.jar` | montado (66.040.058 bytes, os 8 módulos, do main `afc70385` = o build verde do trem `5c5cb7b0`; sha256 `b98fbe95…`, MD5 `1325e741…`) em `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de `teste\` é o mesmo arquivo ([[01-o-pacote]]) |
 | os zips de teste (a fumaça) | montados na mesma pasta: o completo (o Fabric API 8784061, o Sodium, o Iris, o Sound Physics, o YOSBR e o jar) e o mínimo. **A importação no app espera o dono** (a Q4: [[04-lista-do-dono]], parte 1) |
 | o servidor de fumaça (o jar fora do dev) | ⟨a rodar⟩ |
 | o projeto do modpack | **criado** em 30/10/2026: ID 1774805, `https://www.curseforge.com/minecraft/modpacks/devils-den` (a conta do dono é `tiny_pasteur2391444`, o nome padrão da CurseForge); a página dá 404 de fora (19/11/2026) |
@@ -45,9 +45,10 @@ do jogo (Fabric, 1.20.1) têm de ser marcados depois.
 - **Duas filas por versão**: o mod primeiro (esperar a aprovação), depois o pack.
 - **Só o arquivo Release aparece no app para todos** (o artigo 9000197241): o pack e o mod sobem como Release; o nome diz "Alpha".
 - **A página tem o inglês primeiro**, o português embaixo; o nome em inglês e único.
-- **Programa de recompensas da CurseForge**: não foi marcado; é um aceite de termos que só o dono faz. Enquanto os sons do
-  ElevenLabs (plano gratuito, só uso não comercial) estiverem no mod, **não marcar** (as recompensas podem contar como uso
-  comercial: não conferido).
+- **As recompensas (Rewards) da CurseForge ficam DESLIGADAS** no projeto de mod e no do pack: os sons da criatura são do plano
+  gratuito do ElevenLabs, que só permite o uso não comercial, e as recompensas podem contar como uso comercial (a Q15,
+  20/11/2026). Ligar é um aceite de termos que só o dono faz. O crédito "elevenlabs.io" vai na página, no changelog e no
+  `creditos.txt`.
 - **Licença**: All Rights Reserved, igual à dos mods (`fabric.mod.json`).
 - **Nada da Mojang**: a logo é a nossa; a página leva o aviso de que não é produto oficial ([[../video/02-nomes-e-legendas]]).
 - **Versões do pack** = os lançamentos de [[../video/02-nomes-e-legendas]]: Alpha 1.0 (`1.0.0-alpha`), a Alpha 1.1 (a jogável,

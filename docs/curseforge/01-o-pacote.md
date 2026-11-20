@@ -35,8 +35,9 @@ A montagem é reprodutível: as datas de dentro do jar e do zip são as do commi
    os 8 jars do trem `5c5cb7b0` passam contra o main `afc70385`; o jar da decoração de 06/11 é recusado (1.877 diferenças), e o
    commit velho `f756d439` também.
 3. **O portão dos sons** (a Q15, o contrato com a V6): o modo envio roda `python lab/sons_da_criatura.py --portao` e para se ele
-   estiver fechado. Em 20/11/2026 está **fechado** (159 sons do ElevenLabs sem o sim do dono para o publicado): só sai o jar de
-   teste ([[03-o-projeto-de-mod]]).
+   estiver fechado. Fechado até ~15:30 de 20/11/2026 (159 sons do ElevenLabs sem o sim do dono); **aberto** desde a resposta da
+   Q15 ("ElevenLabs com crédito"): o jar de envio saiu ([[03-o-projeto-de-mod]]). Com sons do ElevenLabs dentro, a descrição
+   do jar ganha o crédito "elevenlabs.io".
 
 ### O jar único (o arquivo do projeto de mod)
 
@@ -48,7 +49,7 @@ reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft
 
 | em 20/11/2026 (o main `afc70385`, o build `5c5cb7b0`) | tamanho |
 |---|---|
-| o jar único `devilsden-0.1.0+1.20.1.jar` | 66,0 MB (sha256 `9a94b8c6…`) |
+| o jar único `devilsden-0.1.0+1.20.1.jar` (o de envio e o de teste são o mesmo arquivo) | 66,0 MB (66.040.058 bytes; sha256 `b98fbe95…`) |
 | dentro: o Carros | 45,0 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
 | dentro: a Atmosfera, as Ruínas, a decoração, as criaturas | 8,3 / 6,0 / 4,3 / 2,2 MB |
 | dentro: a terra, o núcleo, os gráficos | 134 / 17 / 2 KB |

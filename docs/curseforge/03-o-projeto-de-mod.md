@@ -1,7 +1,7 @@
 ---
 title: O projeto de mod "Devils Den Core" — o arquivo, a página e o formulário
 atualizado: 20/11/2026
-cobre: o projeto de mod da CurseForge que leva os nossos 8 módulos num jar só (a Q3 do dono): o arquivo, o nome, o resumo, a descrição em inglês e em português, a licença, as categorias, a dependência, o changelog e cada campo do formulário, pronto para o dono copiar; o que falta antes do envio (a Q15)
+cobre: o projeto de mod da CurseForge que leva os nossos 8 módulos num jar só (a Q3 do dono): o arquivo, o nome, o resumo, a descrição em inglês e em português, a licença, as categorias, a dependência, o changelog e cada campo do formulário, pronto para o dono copiar; a Q15 respondida (os sons do ElevenLabs com o crédito) e as recompensas desligadas
 ---
 
 # O projeto de mod
@@ -14,26 +14,24 @@ que o dono clica está em [[04-lista-do-dono]]. **Nada aqui foi enviado:** o env
 > nossos são All Rights Reserved, sem a lista aprovada. Com o mod na CurseForge, o pack o pega pelo manifest. A moderação do mod é a
 > fila mais longa; por isso ele vai cedo, com os módulos de hoje, e o arquivo novo entra depois pela mesma página.
 
-## ⚠ Antes do envio: a Q15 (os sons da criatura)
+## A Q15 respondida: os sons do ElevenLabs entram, com o crédito
 
-Os 159 sons da criatura que estão no módulo das criaturas saíram do **ElevenLabs, plano gratuito**: o uso é só não comercial e pede
-o crédito "elevenlabs.io" (`mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/creditos.txt`). O padrão da Q15 é
-"no zip publicado só com o sim do dono", e o portão (`python lab/sons_da_criatura.py --portao`) está **FECHADO** em 20/11/2026. O
-jar de envio não sai enquanto ele estiver fechado:
+Os 159 sons da criatura saíram do **ElevenLabs, plano gratuito**: o uso é só não comercial e pede o crédito "elevenlabs.io". O dono
+respondeu a Q15 em 20/11/2026, ~15:30: **"ElevenLabs com crédito"**. Desde então:
 
-- **sim:** a lista dos sons (`lab/criaturas/sons_da_criatura.json`) ganha o "publica" nas origens do ElevenLabs, e o crédito entra na
-  descrição (a linha marcada abaixo); o Programa de Recompensas da CurseForge fica **desmarcado** (pode contar como uso comercial: não
-  conferido);
-- **não:** a reserva da V6 (as gravações CC0 que o dono baixa, ou os sons do próprio jogo) entra no lugar, o trem compila e o jar
-  sai de novo.
-
-Depois: `python lab/monta_modpack.py envio` põe o jar em `C:\Users\pedro\.devilsden-build\curseforge\envio\` ([[01-o-pacote]]).
+- a lista dos sons (`lab/criaturas/sons_da_criatura.json`) tem o "publica" na origem do ElevenLabs, e o portão
+  (`python lab/sons_da_criatura.py --portao`) está **aberto**; o `lab/monta_modpack.py` o roda antes de montar o jar de envio;
+- o crédito "elevenlabs.io" está em quatro lugares: a descrição da página (em inglês e em português, abaixo), o changelog do
+  arquivo, o `creditos.txt` do módulo das criaturas (uma linha por som) e a descrição do próprio jar (o `fabric.mod.json`);
+- ⚑ **as recompensas (Rewards) da CurseForge ficam DESLIGADAS neste projeto**: o plano gratuito do ElevenLabs só permite o uso
+  não comercial, e as recompensas podem contar como uso comercial.
 
 ## O arquivo
 
 | | |
 |---|---|
-| o arquivo | `devilsden-0.1.0+1.20.1.jar` (66,0 MB em 20/11/2026), da pasta `envio` |
+| o arquivo | `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66.040.058 bytes, montado em 20/11/2026) |
+| as digitais | sha256 `b98fbe95fcdb1d67080b678c2139c28039b20595557272a7ed2b58364f7c781b`; MD5 `1325e74174fff6ca8543bbc6ef69db44` (a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio) |
 | o que tem dentro | os 8 módulos em jar-in-jar (núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos); o dev nunca |
 | a versão | a do `mod_version` do build mais "+1.20.1": hoje 0.1.0; o plano pede o 0.2.0 (o integrador muda e o trem compila) |
 | a prova | a trava do commit (cada jar é do main) e o servidor de fumaça de produção ([[01-o-pacote]]) |
@@ -96,7 +94,7 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 > **Requirements:** Minecraft Java 1.20.1, Fabric Loader 0.19.5 or newer, Fabric API and Java 17. Client and server. Start a new
 > world: the loot is placed when the land is generated.
 >
-> **Credits:** the creature sounds were made with ElevenLabs (elevenlabs.io). ← *só com o sim da Q15*
+> **Credits:** the creature sounds were made with ElevenLabs (elevenlabs.io).
 >
 > **Follow the development:** Instagram @qlynnez_was_taken, with a development diary at every trailer.
 >
@@ -128,7 +126,7 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 > **Requisitos:** Minecraft Java 1.20.1, Fabric Loader 0.19.5 ou mais novo, Fabric API e Java 17. Cliente e servidor. Comece um
 > mundo novo: o loot nasce junto com o terreno.
 >
-> **Créditos:** os sons da criatura foram feitos com o ElevenLabs (elevenlabs.io). ← *só com o sim da Q15*
+> **Créditos:** os sons da criatura foram feitos com o ElevenLabs (elevenlabs.io).
 >
 > **Acompanhe:** Instagram @qlynnez_was_taken, com um Diário de Desenvolvimento a cada trailer.
 >
@@ -138,10 +136,12 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 ## Changelog (copiar daqui)
 
 > First file: the Devils Den modules of the Alpha (terrain, weather, ruins, vehicles, the furniture with the loot inside and the
-> night creatures; the graphics module is still a placeholder). Requires Fabric API. Start a new world.
+> night creatures; the graphics module is still a placeholder). Requires Fabric API. Start a new world. Creature sounds made
+> with ElevenLabs (elevenlabs.io).
 >
 > Primeiro arquivo: os módulos do Devils Den da Alpha (o terreno, o clima, as ruínas, os veículos, os móveis com o loot dentro e as
-> criaturas da noite; o módulo dos gráficos ainda é só a casca). Pede o Fabric API. Comece um mundo novo.
+> criaturas da noite; o módulo dos gráficos ainda é só a casca). Pede o Fabric API. Comece um mundo novo. Os sons da
+> criatura foram feitos com o ElevenLabs (elevenlabs.io).
 
 ## O que cada frase da descrição tem por trás (a conferência de 20/11/2026)
 
