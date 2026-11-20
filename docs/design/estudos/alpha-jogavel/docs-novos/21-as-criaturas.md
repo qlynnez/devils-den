@@ -811,4 +811,19 @@ acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já c
 
 ### 6.11 O que ainda não está aqui
 
-(a preencher no fim do pacote)
+- **Três linhas na caça da V4** (o integrador decide; a V5 não mexe na família V-e): a contida da N8 não pega alvo novo (o `Caca.perceber`
+  com o `ContextoDaNoite.contida`); o atordoado × 1,3 no Fácil (o `ContextoDaNoite.atordoado`); o rondar da V4 parado no vulto e na
+  revelação (o `MetaDeRondar.canUse` com o `ContextoDaNoite.encenada`), para ela olhar o jogador antes de sair. Sem a 3ª, a ESPREITA da V4 a
+  move para fora da vista, o que também serve ao "sai da vista andando"; a 1ª é a que muda o jogo (sem ela, a 2ª caçadora da N8 reengaja
+  ao ver o jogador).
+- **Os sons orgânicos** (o chamado, o som longe, o aviso, o presságio) ficam mudos até a V6 (o `SonsDoDiretor`); os sinais do mundo já
+  soam (os sons dos próprios blocos).
+- **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
+- **O clarão dos raios secos** como palco do vulto e **a tempestade de poeira como a hora dela**: pedem a Atmosfera (o mod das criaturas não
+  depende dela); ficam com a parte 2 declarada.
+- **O grupo** é o teto de caçadoras do grupo (a caçada de quem está num grupo cheio espera); a caçadora não troca de alvo entre os jogadores
+  do grupo (a percepção da V4 decide).
+- **"A porta posta que range":** o sinal range qualquer porta perto (a gerada também); separar a posta pede a marca do posto da V4 (o pacote 2
+  dela).
+- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado).
+- **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2.
