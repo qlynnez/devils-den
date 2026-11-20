@@ -68,11 +68,12 @@ public final class PlanoDaBrecha {
 				}
 				List<BlockPos> celulas = celulas(level, n, largura, altura);
 				if (!celulas.isEmpty()) {
+					estado.motivo = "";
 					return new Plano(caminho.getNode(i - 1).asBlockPos(), celulas, caminho.canReach(), alvoPos);
 				}
 			}
 		}
-		return planoDoTampao(level, c, alvo);
+		return planoDoTampao(level, c, alvo, estado);
 	}
 
 	/**
@@ -80,7 +81,7 @@ public final class PlanoDaBrecha {
 	 * abrir: o tampão. Ela rói de cima dele. O caminho não acha o tampão porque sobe nele como num degrau (o tampão é chão para ela).
 	 */
 	@Nullable
-	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo) {
+	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo, EstadoDoAbrigo estado) {
 		BlockPos t = alvo.blockPosition();
 		double dx = c.getX() - alvo.getX();
 		double dz = c.getZ() - alvo.getZ();
@@ -96,6 +97,7 @@ public final class PlanoDaBrecha {
 			if (TempoDeRoer.tipo(level, p, s) == null) {
 				return null;
 			}
+			estado.motivo = "";
 			return new Plano(p.above(), List.of(p), false, t);
 		}
 		return null;

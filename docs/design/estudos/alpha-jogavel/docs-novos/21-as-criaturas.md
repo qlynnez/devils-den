@@ -825,7 +825,7 @@ assim, ou a madeira das construções não pega fogo?
 ### 4.11 As ressalvas do 6º e do 7º expresso (20/11/2026)
 
 Os 20 GameTests rodaram pela 1ª vez no 6º expresso: 15 verdes, 5 vermelhos (as portas N1 e N2, a fogueira que apaga, a saída de emergência
-e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902` e `9f9b29f8` do ramo `alpha-v4p2`):
+e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `9f9b29f8` e o do 8º, do ramo `alpha-v4p2`):
 - **a porta fechada:** o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" no A* (`WalkNodeEvaluator.java:316-321`), e
   a passagem da brecha usava o mesmo nó: a porta nunca entrava no plano (na N1, nenhuma batida; na N2, ela cavava). Agora a marca do jogo
   feita na mesma chamada sai quando a célula vira passagem;
@@ -836,8 +836,10 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902` e 
   passo do corpo) sem sair do lugar, e a pausa do aviso não zera;
 - **o kit da V5 no cliente:** no mundo do Devils Den o jogador de teste ganha 4 tochas na mão (a luz na mão perto da brecha): o teste o
   esvazia;
-- **a fogueira que apaga:** a causa ainda não está provada; a mensagem da falha e o log (`[abrigo] sem brecha: ...`) dizem a fase, o lugar
-  e o motivo do plano.
+- **a fogueira que apaga** (o 8º expresso, pelo diagnóstico): o plano saía certo (`[abrigo] plano: ficar em ...`, 4 vezes), mas ela
+  esperava a fogueira a 1 bloco do lugar de roer, e o `moveTo(x, y, z, velocidade)` do jogo usa o alcance 1 (`PathNavigation.java:163-164`):
+  o caminho "chegava" no nó dela, ela não andava, e a 1 bloco a parede não fica "ao lado". O conserto: o caminho até o lugar de roer com o
+  alcance 0, e o último passo pelo controle do corpo se o caminho acabou antes.
 
 ## 5. A caça (a V4, pacote 1)
 
