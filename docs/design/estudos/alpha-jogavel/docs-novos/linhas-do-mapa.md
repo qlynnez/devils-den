@@ -25,12 +25,34 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 - "como a criatura da noite nunca é a mesma duas vezes (o genoma, a assinatura grossa, a memória do jogador, os temperamentos, o crescer
   pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
 | [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
+```
 
 ## A L0, o tronco do loot (19/11/2026)
 
 ```
 - "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
+```
+
+## A S2, o pacote 1: o gerador do vento (20/11/2026)
+
+```
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e o que o motor do cliente toca?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+```
+
+## A S2, o pacote 2: o motor do vento no cliente e o humor das ruínas (20/11/2026)
+
+A linha da porta é a do pacote 1 com a descrição trocada; o pacote 2 acrescenta duas perguntas:
+
+```
+- "como o motor do cliente toca o vento (a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a pausa), o
+  que a altura, a tempestade e a noite mudam, e como o vento cai pelo Medo, morre no presságio e abre espaço no chamado?" → [[23-o-som]]
+  (as seções 1.8 a 1.10, 1.14).
+- "a música do jogo toca à noite? o que o escuro das ruínas e das cavernas tocam no lugar do ambient.cave?" → [[23-o-som]] (as seções
+  1.10 e 1.11).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2: o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s, as 36 rajadas, o manifesto, a prova dos 10 min pela autocorrelação) e o pacote 2 (o MOTOR no cliente da Atmosfera: o `MotorDoVento` e as classes puras do pacote `vento`, o relógio que para na pausa, a exposição com as paredes, a altura, a tempestade, a noite; a queda pelo Medo, o presságio e o chamado, o contrato com a V5 e a V6; a música do jogo fora à noite, a Q28; o comando de cliente `ddc som`; o humor das ruínas no `mood_sound` dos 5 biomas, `lab/vento/ruina.py`; as provas e o não feito); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
 ```
 
 ## A L3, as Ruínas guardam (20/11/2026)

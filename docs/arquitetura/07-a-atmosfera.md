@@ -1,7 +1,7 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
 atualizado: 20/11/2026
-cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede e client, os mixins ChuvaNoChao, Neblina, Tremor e CeuNublado), lab/gera_sons.py (com lab/vento/: o vento que não se repete da Alpha, os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
+cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede, vento e client, com o client.vento: o motor do vento que não se repete da Alpha, o comando de cliente ddc som; os mixins ChuvaNoChao, Neblina, Tremor, CeuNublado e MusicaDaNoite), lab/gera_sons.py (com lab/vento/: os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
 # A atmosfera (mod Atmosfera)
@@ -11,7 +11,7 @@ cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsA
 O mod `devilsden_atmosfera` é o clima do Devils Den, o M2 pedido pelo dono em 03/10/2026
 ([[../design/01-capitulo-1-ambientacao]], "O M2 em detalhe"):
 - a **neblina densa da manhã**, com a cor de cada bioma, que dissipa até o meio-dia;
-- **cinzas no ar** e o **vento** de fundo;
+- **cinzas no ar** e o **vento** de fundo, que não se repete (o motor do cliente, desde a Alpha);
 - a **chuva ácida**, só na Floresta Morta e no Leito Seco;
 - os **eventos**: tempestade de areia, tempestade de poeira, raios secos, terremoto e a grande
   erupção do vulcão.
@@ -32,16 +32,22 @@ se a Terra sair do pack, a Atmosfera fica sem onde agir, mas nada quebra.
 | tempestade_de_poeira | Ermo de Pedra | onde vale a tempestade de poeira |
 | grande_erupcao | Terras Vulcânicas | onde caem as cinzas e treme na grande erupção |
 | neblina_da_manha | os cinco | onde há neblina de manhã |
-| vento | os quatro não vulcânicos | o som de fundo (o vulcânico mantém o dele) |
+| vento | os quatro não vulcânicos | onde o motor do vento toca (o vulcânico mantém o som dele) |
 | cinzas_no_ar | os quatro não vulcânicos | cinzas leves no ar (o vulcânico tem as dele, mais densas) |
+| humor_das_ruinas | os cinco | o humor do escuro: o estalo da estrutura, o entulho longe, o vento pela fresta (no lugar do `ambient.cave`) |
 
 As entradas são `"required": false`: sem a Terra, as tags ficam vazias.
 
 ### O que muda nos biomas (BiomasAtmosfera)
 A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
 - liga a chuva na tag chuva_acida;
-- põe o vento (`devilsden_atmosfera:ambiente.vento`) como som de fundo;
-- põe cinzas brancas leves no ar (0,006).
+- põe cinzas brancas leves no ar (0,006);
+- troca o humor do escuro (o `ambient.cave` do jogo, o `mood_sound`) pelo humor das ruínas (`devilsden_atmosfera:ruina.humor`),
+  na tag humor_das_ruinas (os cinco biomas), com as mesmas regras do jogo (~5 min de escuro total; a S2 da Alpha, 20/11/2026).
+
+Até 20/11/2026 ela também punha o vento (`devilsden_atmosfera:ambiente.vento`) como o laço de fundo do bioma: o mesmo arquivo
+de 12 s, ~300 vezes por hora, no volume cheio também dentro de casa. Desde a S2 da Alpha (o pacote 2), o vento é o motor do cliente
+(a seção "O vento que não se repete", abaixo).
 
 ### A neblina da manhã (NeblinaDaManha, Ceu, NeblinaMixin)
 - **Pela hora do dia:** forma-se das 3h30 às 5h, fica cheia das 5h às 7h e dissipa até o meio-dia.
@@ -71,8 +77,8 @@ A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
 
 | evento | onde | dura | volta a cada | no servidor | no cliente (Ceu) |
 |---|---|---|---|---|---|
-| tempestade de areia | deserto | 2 a 4 min | 20 a 40 min | ao ar livre, anda 40% mais devagar | ao ar livre: vê-se até 9 blocos, cor de areia, grãos voando, rajadas |
-| tempestade de poeira | ermo | 2 a 4 min | 20 a 40 min | nada (só visão: proposta) | ao ar livre: vê-se até 18 blocos, cor cinza, poeira voando, rajadas |
+| tempestade de areia | deserto | 2 a 4 min | 20 a 40 min | ao ar livre, anda 40% mais devagar | ao ar livre: vê-se até 9 blocos, cor de areia, grãos voando; o motor do vento: mais rajadas, mais perto, mais com areia |
+| tempestade de poeira | ermo | 2 a 4 min | 20 a 40 min | nada (só visão: proposta) | ao ar livre: vê-se até 18 blocos, cor cinza, poeira voando; o motor do vento: mais rajadas e a cama mais forte |
 | raios secos | qualquer bioma | 1 a 2 min | 25 a 50 min | um raio a cada ~4 s perto de cada jogador (6 a 80 blocos), sem chuva | o raio do jogo |
 | terremoto | qualquer bioma | 15 a 30 s | 40 a 80 min | blocos inteiros sem apoio embaixo caem perto do jogador; poeira sobe do chão | a câmera treme; ronco |
 | grande erupção | região vulcânica | 60 a 90 s | 60 a 120 min, só com alguém a até 700 blocos de um vulcão | a caldeira explode a cada 2 s; a cada 5 s abre uma cratera de lava a 10–36 blocos de quem está na região | ao ar livre: vê-se até 2,5 blocos, cinzas caindo; a câmera treme |
@@ -92,7 +98,8 @@ A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
 - **Onde vale:** a tempestade, as cinzas e a neblina da manhã. Sem céu aberto até 24 blocos (uma
   caverna, um porão), o clima não chega.
 - **Partículas:** só nascem onde se vê o céu. De dentro, a areia aparece do lado de fora do vidro.
-- **Sons:** as rajadas soam abafadas (40%).
+- **Sons:** até 20/11/2026, as rajadas soavam abafadas (40%). Desde o motor do vento, quem decide é a exposição dele (a gêmea
+  abafada, as paredes contam; a seção "O vento que não se repete").
 - **Medido no jogo:** de dentro da caixa de vidro com teto de pedra, o interior ficou limpo e a
   areia fechou a vista logo depois do vidro. Do lado de fora, a tempestade continuou.
 
@@ -117,18 +124,55 @@ A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
   - `vento.ogg`, 12 s, o fundo, que emenda sem pulo;
   - `rajada_1..3.ogg`, as rajadas;
   - `tremor_1..2.ogg`, o ronco. Tem corpo entre 90 e 260 Hz para soar em caixa de notebook.
-- **O vento que não se repete** (a S2 da Alpha jogável, o pacote 1, 20/11/2026): o `python lab/gera_sons.py vento` (a
-  síntese em `lab/vento/sintese.py`) escreve em `sounds/vento/` as 4 camadas que o motor do cliente (o pacote 2 da S2) vai tocar
-  e misturar: a cama (24 segmentos estéreo de 20 a 40 s, `ambient.vento.cama.NN`), as gêmeas de dentro, abafadas
-  (`ambient.vento.dentro.NN`), o assobio (os laços de 31, 37 e 43 s, `ambient.vento.assobio.P`) e as rajadas (36, com posição:
-  `vento.rajada.NN` e a família `vento.rajada`), mais o `sounds/vento/manifesto.json` (as durações, os alvos de loudness e as
-  regras do motor). **Até o pacote 2, nada toca esses sons:** o fundo segue o `vento.ogg` no laço do bioma, e os 6 sons de hoje
-  saem do gerador iguais byte a byte. O como e as provas estão no doc do som,
-  `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md` (até a Q8).
+- **O vento que não se repete** (a S2 da Alpha jogável, 20/11/2026): o pacote 1 gerou os sons (o `python lab/gera_sons.py
+  vento`, a síntese em `lab/vento/sintese.py`, em `sounds/vento/`, com o `manifesto.json`); o pacote 2 é o motor que os toca (a
+  seção abaixo). Os 6 sons de hoje ficam, iguais byte a byte; o `ambiente.vento` e o `tempestade.rajada` seguem no registro, sem
+  uso no código (o "antes" do kit de escuta: `/playsound devilsden_atmosfera:ambiente.vento ambient @s`).
+- **O humor das ruínas** (a S2 da Alpha, o pacote 2, a parte 2; 20/11/2026): o `python lab/gera_sons.py ruina` (a síntese em
+  `lab/vento/ruina.py`) escreve em `sounds/ruina/` 24 sons de ruído, mono, curtos: 8 estalos da estrutura (o transiente, o baque, o
+  toque curto da peça, o eco da sala), 8 entulhos caindo longe (os impactos abafados e o cascalho) e 8 ventos pela fresta (a faixa
+  estreita que incha e some); nenhum rangido, nenhuma gota d'água. O evento `ruina.humor` (o peso 4, 3 e 3 por tipo, o alcance 24, a
+  legenda "Barulho na ruína") é o `mood_sound` dos cinco biomas. Sem o prefixo `ambient.`: tem posição, e o Sound Physics (a S1) dá o
+  eco da sala.
 - **As partículas:** areia (grão pequeno e rápido), poeira (maior e lenta) e cinza (floco escuro
   que cai). Uma classe só, ParticulaAoVento, com texturas nossas de 8×8.
 - **O tremor da câmera** (TremorMixin) gira e desloca a câmera com ondas rápidas antes do
   balanço de dano do jogo. Vale com ou sem a opção "balanço da visão".
+
+### O vento que não se repete: o motor do cliente (a S2 da Alpha jogável, o pacote 2, 20/11/2026)
+O pedido do dono (19/11/2026): "o barulho do vento não ser repetitivo". O `MotorDoVento` (`client/vento/`) roda no fim de cada tique
+do cliente, depois do `Ceu`, e toca as 4 camadas do `sounds/vento/` pelas regras do `manifesto.json` (lido a cada carga dos recursos,
+o `CatalogoNoCliente`). A lógica pura fica no pacote `vento/` do `src/main` (o JUnit a alcança). Tudo além do pedido é PROPOSTA.
+
+| camada | como toca | o que muda |
+|---|---|---|
+| a cama (fora) e a gêmea (dentro, abafada) | sem posição, em `stream`; a gêmea começa no MESMO tique da sua cama; o próximo segmento entra 80 tiques DO ARQUIVO antes do fim (a cabeça anda o tom: a noite e o tom do par mudam a duração); o sorteio sem os 4 últimos e sem repetir o par (`CamaDoVento`) | a exposição `e` (fora √e, dentro √(1 − e), a potência igual); o volume V de 0,5 a 1,0 (a altura e a tempestade); a paleta do bioma; o tom do par 0,95 a 1,05; o tom da noite 0,85 a 0,9 |
+| o assobio | os 3 laços (31, 37, 43 s), estáticos, no laço do OpenAL | o tom 0,8 a 1,3 e o volume 0 a 0,4 por ruído suave (`RuidoSuave`): a modulação é obrigatória |
+| as rajadas | Poisson (`Rajadas`): calmo 1,5, médio 3, agitado 5 por minuto, +50% no alto, +15 por minuto na tempestade; nenhuma das 12 últimas | com posição: a 8 a 20 blocos contra o vento (o oeste) ou em volta; dentro, na abertura; na tempestade, a 3 a 10 |
+
+- **O relógio** (`RelogioDoVento`) é o tempo real, só com o jogo rodando: com o menu de pausa, o jogo pausa os canais, e o motor não
+  anda nem toca nada. O tique do cliente que engasga não tira o motor do compasso do áudio.
+- **A exposição** (`Exposicao`): ao ar livre se nada acima dos olhos barra o movimento (o mapa de alturas: o vidro e o teto contam);
+  debaixo de teto, 32 raios na altura dos olhos até 24 blocos, e a direção só é aberta se o céu se alcança sem bater em nada (a
+  colisão: a parede, o vidro e a porta fechada barram). A medida do `Ceu` (a neblina) não olha as paredes; a do vento olha.
+- **O nível geral** `a`: 1 perto da abertura, 0,4 a 24 blocos dela; fechado, 0,5 sob até 3 blocos de teto, e 0 no fundo (a caverna:
+  o vento some). Fora da tag `vento` o vento sai em 3 s; 5 s de silêncio desligam tudo e soltam os canais.
+- **A queda pelo Medo** (`QuedaDoVento`; o `MedoNoCliente` do núcleo, que o diretor da noite escreve): de 6 a 12 dB em 2 a 4 s quando
+  o Medo sobe; no presságio da noite pesada (o Medo ≥ 0,88 entre 11.500 e 12.900), o vento morre de todo; no chamado do crepúsculo
+  (11.800), a calmaria de 4 a 8 dB, pelo relógio.
+- **A música do jogo à noite sai** (a Q28; o `MusicaDaNoiteMixin` no `Minecraft.getSituationalMusic`): de 10.000 nenhuma nova
+  começa; de 12.000 a 23.460 a música vazia (`SoundEvents.EMPTY`) corta a que toca; de dia, a do jogo.
+- **As rajadas da tempestade** do `Ceu` (os 3 arquivos na posição do jogador) passaram ao motor; o tremor fica no `Ceu`.
+- **Os canais:** o streaming do vento é 2 (a cama e a gêmea), 4 nos 4 s do cruzamento, mais a música; o assobio e as rajadas são
+  estáticos. O canal que falta deixa o som mudo sem erro: o motor avisa no log ("sem canal") e conta no `ddc som`.
+- **O comando de cliente** `ddc som` (a raiz nunca é `dd`): o estado (o segmento, `e`, `a`, V, o Medo, a queda, a noite, os canais da
+  F3, a música); `ddc som registro liga|desliga` (as linhas `[vento]` no log a cada segmento, rajada e troca); `ddc som teste medo
+  <nível> [segundos]` (um Medo de teste só do motor: o do núcleo não muda).
+- **Medido no jogo (20/11/2026):** a rodada `alpha-s2p2` (fora `e` 1 e V 0,5; a caixa fechada `e` 0 e `a` 0,5; o alto V 1,0; a
+  tempestade V 0,94 e ~17 rajadas por minuto; o chamado 5,7 dB; o presságio, o ganho 0; a noite, o tom 0,88; o aviso, 9,9 dB; a música
+  cortada às 12.000; o streaming 2 a 4 de 8) e a gravação de 10 min no jogo (o WAV, a máquina sozinha): a autocorrelação da textura no
+  máximo 0,058, sem pico de repetição (o vento de hoje em laço dá 1,0 em 12 s).
+- O como inteiro, as provas e o contrato com a V5 e a V6: `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, a seção 1.8.
 
 ### Medido em 03/10/2026 (rodadas m2-atmosfera e m2-chuva, mundo teste_m2, semente 20261003)
 
@@ -161,6 +205,13 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
 - **Evento que não aparece:** confira com `/clima estado`. A tempestade de areia só vale no
   deserto e ao ar livre; a erupção, só na região vulcânica.
 - **A grande erupção nunca começa sozinha:** ela espera alguém a até 700 blocos de um vulcão.
+- **O vento mudo:** o manifesto não carregou (o log: "[vento] o manifesto do vento não carregou"; o `ddc som` diz "SEM o
+  manifesto"); o volume do Ambiente (ou o geral) em 0; o jogador fora da tag `vento` (o vulcânico) ou no fundo, sem abertura e com
+  mais de 16 blocos de teto (a caverna); o canal que faltou ("[vento] sem canal" no log; os canais no `ddc som`).
+- **O vento no volume de fora dentro de casa:** a parede que não barra o movimento não conta (a folha, a grade, a cerca: a direção
+  sai aberta). O `ddc som` mostra `e`, `a`, as direções abertas e a distância da abertura.
+- **A música tocando de noite:** só fora do mundo de cima, no menu, nos créditos e debaixo d'água (de propósito); senão, o mixin não
+  entrou (o log do Mixin) ou o relógio do dia está congelado de dia.
 
 ## O que conferir antes de mexer
 
@@ -171,5 +222,9 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
 - **Os sons:** o `python -m pytest lab/vento -q -p no:cacheprovider` confere os 6 de hoje byte a byte, o vento novo contra o
   manifesto e o sounds.json, e a prova dos 10 min (a autocorrelação). Bioma novo na tag `vento`: ganha a linha dele na `PALETA` do
   `lab/vento/sintese.py` (o teste cobra).
+- **O motor do vento:** os testes das classes puras (`gradlew.bat :atmosfera:test --tests 'com.devilsden.atmosfera.vento.*'`: o
+  sorteio, o cruzamento, o relógio na pausa, a exposição, o ruído, o Poisson, a queda, a hora, a música) e o `CatalogoDoVentoTest`,
+  que lê o manifesto de verdade contra o sounds.json. Mudar as horas do presságio ou do chamado na V5 (o `ParametrosDaNoite`) pede
+  mudar as constantes da `QuedaDoVento` junto. Os números do motor são PROPOSTA até a gravação de 10 min no jogo (o WAV da E1).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
