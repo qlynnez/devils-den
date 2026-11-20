@@ -30,8 +30,10 @@
                                            0.19.5 e as bibliotecas do app da CurseForge, o Java 17 do app, o servidor 1.20.1 do cache
                                            do Loom, o Fabric API 0.92.12 do cache do Gradle). A rodada A (só o pacote) carrega os mods
                                            e para no aviso do EULA (nada se aceita); a B (--gametest: o pacote e o jar do dev) roda os
-                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. Numa vaga leve; recusa (ou
-                                           espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
+                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. O jeito certo é pela fila,
+                                           por dentro da trava: bash <integrador>/maquina_sozinha.sh P0 python lab/monta_modpack.py
+                                           servidor --gametest (com DD_SENHA_DESDE para guardar a hora). Sozinho, toma uma vaga leve e
+                                           recusa (ou espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
   opções: --build PASTA (padrão: a pasta do build do trem), --saida PASTA (padrão: C:\\Users\\pedro\\.devilsden-build\\curseforge),
           --commit-do-build HASH (quando a pasta do build não tem o relatório do trem)
 
@@ -393,10 +395,25 @@ def memoria_livre_gb():
     return e.ullAvailPhys / 2 ** 30
 
 
+def dentro_da_maquina_sozinha():
+    """Rodando por dentro do maquina_sozinha.sh: ele exporta DD_MAQUINA_DONO com o PID dele, o mesmo do quem da trava."""
+    import os
+    dono = os.environ.get("DD_MAQUINA_DONO")
+    quem = VAGAS / "maquina-sozinha" / "quem"
+    if not dono or not quem.exists():
+        return False
+    return re.search(rf"^pid={re.escape(dono)}\s*$", quem.read_text(encoding="utf-8", errors="replace"), re.M) is not None
+
+
 def toma_vaga_leve(gb_precisa, espera):
-    """Uma das 2 vagas leves (o formato do travas.sh: a pasta e o quem com o pid). None = não deu (e não espera)."""
+    """Uma das 2 vagas leves (o formato do travas.sh: a pasta e o quem com o pid). Por dentro da máquina sozinha, nenhuma: a máquina
+    é nossa e as vagas leves estão fechadas (devolve None)."""
     import os
     import time
+    if dentro_da_maquina_sozinha():
+        if memoria_livre_gb() < gb_precisa:
+            raise Recusa(f"a memória livre é {memoria_livre_gb():.1f} GB; o servidor pede {gb_precisa} GB")
+        return None
     while True:
         motivo = None
         for nome in ("vaga1", "vaga1-reserva", "maquina-sozinha"):
@@ -536,13 +553,15 @@ def servidor_de_fumaca(a, commit, versao, copiados):
     vaga = toma_vaga_leve(6 if a.gametest else 4, a.espera)
     try:
         classpath, jogo, fapi = prepara_servidor(base)
-        print(f"a vaga: {vaga.name}; o Java do app; o Fabric API {fapi.name} ({fapi.stat().st_size:,} bytes, o tamanho do "
+        onde = vaga.name if vaga else "a máquina sozinha (o maquina_sozinha.sh)"
+        print(f"a vaga: {onde}; o Java do app; o Fabric API {fapi.name} ({fapi.stat().st_size:,} bytes, o tamanho do "
               f"{FABRIC_API['fileID']})".replace(",", "."), flush=True)
         rodadas = [roda_servidor(base, "a-so-o-pacote", [jar, fapi], classpath, jogo, "2G", False, 300)]
         if a.gametest:
             rodadas.append(roda_servidor(base, "b-pacote-e-gametests", [jar, fapi, dev], classpath, jogo, "4G", True, 1800))
     finally:
-        shutil.rmtree(vaga, ignore_errors=True)
+        if vaga:
+            shutil.rmtree(vaga, ignore_errors=True)
     ok = True
     for r in rodadas:
         print(f"\nA RODADA {r['rotulo']}: o código {r['codigo']}, {r['segundos']} s; o log {r['log']}")
