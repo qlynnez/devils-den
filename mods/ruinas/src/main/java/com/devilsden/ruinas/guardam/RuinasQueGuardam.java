@@ -11,7 +11,6 @@ import org.jetbrains.annotations.Nullable;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Candidato;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Forma;
-import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Grupo;
 import com.devilsden.ruinas.loot.Vasculhar;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -158,7 +157,9 @@ public final class RuinasQueGuardam {
 		return switch (c.grupo()) {
 			case UM -> new Alvo(pos.immutable(), forma, saida(c, estado, clicada), List.of(pos.immutable()), bloco, c);
 			case DUAS_ALTURAS -> {
-				BlockPos chave = "true".equals(valor(estado, "cima")) ? pos.below() : pos.immutable();
+				// o de cima aponta para o de baixo (se o de baixo ainda é ele: senão, o próprio)
+				boolean cima = "true".equals(valor(estado, "cima")) && level.getBlockState(pos.below()).is(bloco);
+				BlockPos chave = cima ? pos.below() : pos.immutable();
 				yield new Alvo(chave, forma, saida(c, estado, clicada), List.of(chave, chave.above()), bloco, c);
 			}
 			case GRADE_3X2 -> grade(level, pos, estado, forma, c, clicada);
