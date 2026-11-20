@@ -20,11 +20,22 @@ cobre: a 1ª tarefa da frente G0 (anel 2; o pedido 4, os gráficos): o conserto 
 | id | o que | onde | o critério |
 |---|---|---|---|
 | G0.3 | a chave `-Pdevilsden.render` (`=sodium`: só o Sodium 0.5.13; `=iris`: o Sodium e o Iris 1.7.6) no `runClient` | `mods/dev/build.gradle` (a família build, do integrador: a mudança mínima, conferida no merge) | os jars do `cache-mods` (o sha512 do `manifesto.json`), `--offline`, nenhum repositório remoto; o Loom remapeia os dois; as 3 bibliotecas que o Loom tira do Iris (o glsl-transformer, o antlr4-runtime, o jcpp) entram à parte; no log: "Loading N mods" com o `sodium 0.5.13+mc1.20.1` e o `iris 1.7.6+mc1.20.1`; nenhum erro de mixin; sem a chave, o jogo de teste de sempre |
+| G0.3b | **nenhuma janela modal na tela do dono** (achado na 1ª rodada, 20/11/2026 16:54: a janela "Sodium Renderer - Unsupported LWJGL") | a chave põe no client o `-Dsodium.checks.issue2561=false`; a vigia do lote mata o jogo que abrir sem ela | o jogo abre com o Sodium sem janela; a vigia diz "abriu com a propriedade" em cada rodada com a chave |
+
+> ⚑ **A lição (o integrador, 20/11/2026): o Loom sobe o LWJGL do dev para o 3.3.2 quando o Gradle roda no Java ≥ 19.** O
+> `LWJGL3UpgradeLibraryProcessor` do Loom 1.18.4 troca o LWJGL de todo run quando o `JavaVersion.current()` (o Java do GRADLE, o 25 que
+> o Loom 1.18 exige) é o 19 ou mais novo, mesmo com o jogo rodando no 17; o `Version.getVersion()` diz "3.3.2-snapshot". O jogo do
+> jogador (o launcher) roda o 3.3.1 do 1.20.1. O Sodium 0.5.13 recusa qualquer LWJGL que não o 3.3.1 com uma janela modal na área de
+> trabalho (o `PreLaunchChecks`, a checagem 2561). O caminho: a propriedade que o próprio Sodium lê, `sodium.checks.issue2561=false`, só
+> com a chave. O LWJGL 3.3.1 no dev daria pela propriedade `fabric.loom.runtimeJavaCompatibilityVersion=17` do Loom, mas os natives do
+> 3.3.1 não estão no cache do Gradle: fica o 3.3.2 (a decisão do integrador; nada se baixa).
 
 ## 3. O FPS (o roteiro `alpha-g0-fps`: o `e1-fps-base` passo a passo, com a trava `maquina-sozinha`)
 
 As 3 cenas da E1, 60 s cada, livre e como o jogador, a 680M, 1.920 × 1.200, 12 chunks, num mundo novo; a criatura desligada (a regra
-`criaturasDaNoite`: a medida é dos gráficos; a V1 mede a criatura com o Sodium).
+`criaturasDaNoite`: a medida é dos gráficos; a V1 mede a criatura com o Sodium). **O `run/options.txt` é o da base da E1** (a tela
+cheia, o Detalhado, as nuvens detalhadas): a pasta de build nova não tem o `options.txt`, e o jogo abriu numa janela de 854 × 480 (a 1ª
+base da G0, 20/11/2026 16:43: o ermo deu 918 FPS no livre contra 462 da E1; descartada e guardada à parte).
 
 | id | a configuração | a chave e o que fica em `run/` | o critério |
 |---|---|---|---|

@@ -78,6 +78,33 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
   do pack: `BLOCK_ENTITY_SHADOWS=true`). O Sodium fica com o `config/sodium-options.json` de fábrica (o jogo o cria).
 - **O que não muda:** o pacote (o Sodium e o Iris entram pelo manifesto da CurseForge, nunca o jar no zip: a P0 e a P1), os nossos mods
   (nenhuma dependência nova; a ponte do Iris, se um dia precisar, mora no `devilsden_graficos`).
+- **O `run/options.txt`:** a pasta de build nova não tem um, e o jogo abre numa janela de 854 × 480 (a 1ª base da G0 deu 918 FPS no ermo,
+  contra os 462 da E1 na tela cheia: descartada). Para medir contra a base, o `options.txt` da base da E1 (a tela cheia de 1.920 × 1.200,
+  o Detalhado, as nuvens detalhadas, 12 chunks) vai antes para o `run/`.
+
+### 2.2 O LWJGL do dev e a janela do Sodium (a lição, 20/11/2026)
+
+> ⚑ **O Loom sobe o LWJGL do dev para o 3.3.2 quando o Gradle roda no Java ≥ 19.**
+
+- **O que aconteceu:** na 1ª rodada com a chave (20/11/2026, 16:54 e 16:55), o Sodium abriu na área de trabalho do dono a janela modal
+  "Sodium Renderer - Unsupported LWJGL" ("Installed version: 3.3.2-snapshot / Required version: 3.3.1"), e o jogo fechou. A fila parou na
+  hora; o dono viu a janela.
+- **Por quê** (lido nos jars): o `LWJGL3UpgradeLibraryProcessor` do Loom 1.18.4 troca o LWJGL de todo run para o 3.3.2 quando o Java da
+  conta é o 19 ou mais novo e o LWJGL do jogo (o 3.3.1 do 1.20.1) não o suporta; a conta usa o `JavaVersion.current()` (o
+  `getTargetRuntimeJavaVersion` do `MinecraftLibraryProvider`): o Java do GRADLE, o 25 que o Loom 1.18 exige
+  ([[../aprendizados/gradle-no-25-mod-no-17]]), e não o 17 em que o jogo roda. O LWJGL 3.3.2 diz "3.3.2-snapshot" no `Version.getVersion()`
+  (a pasta `%TEMP%\lwjgl_pedro\3.3.2-snapshot` que a E1 achou). O Sodium 0.5.13 só aceita o 3.3.1 (o `PreLaunchChecks`, a checagem 2561 do
+  `BugChecks`) e mostra a janela pelo `PlatformHelper.showCriticalErrorAndClose`.
+- **O caminho (aceito pelo integrador):** com a chave, o client roda com `-Dsodium.checks.issue2561=false`, a propriedade que o próprio
+  Sodium lê (`sodium.checks.` + o nome da checagem; provado com um Java mínimo contra o jar: falso com ela, verdadeiro sem ela). As 143
+  referências do Sodium e as 190 do Iris ao LWJGL existem no 3.3.2 (conferidas classe a classe nos jars do cache). **A vigia** do lote da G0
+  acha o java do jogo pela pasta de build e o MATA antes da checagem se a propriedade faltar. As outras janelas do Sodium não valem nesta
+  máquina: o driver Intel ou NVIDIA velho (a placa é AMD), o RivaTuner velho e o ASUS GPU Tweak III (nenhum dos dois roda).
+- **O que ficou de fora:** o LWJGL 3.3.1 no dev, pela propriedade `fabric.loom.runtimeJavaCompatibilityVersion=17` do Loom: os natives do
+  3.3.1 não estão no cache do Gradle (só os do 3.3.2), e o build é `--offline`. Fica o 3.3.2 (a decisão do integrador; o WAV da E1 usa o
+  OpenAL dele).
+- **O jogador está a salvo:** o launcher roda o LWJGL 3.3.1 do 1.20.1, e a checagem passa calada. As janelas que sobram são as do próprio
+  Sodium para qualquer jogador (o driver velho, o RivaTuner velho).
 
 ## 3. O FPS
 
