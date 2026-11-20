@@ -19,7 +19,7 @@ mundo gerou, da 2ª noite, pela dureza (o padrão do plano até a resposta).
 |---|---|---|---|---|
 | V4A-01 | a navegação nossa | a do chão (`NavegacaoDoChao`) ou a da aranha (`NavegacaoQueEscala`, da `WallClimberNavigation`) quando o gene escala; as duas com o avaliador nosso | `NavegacaoDaCriatura.criar` | GameTest `aNavegacaoEhANossa` |
 | V4A-02 | a fogueira ACESA fecha o caminho | os nós a ≤ R blocos dela ficam fechados (o "custo muito alto" do plano, na prática o nó fechado: com custo, ela entraria no raio atrás do jogador); R de 4 a 6 por criatura (a semente, o sal `0xA1FA_0480`) | `AvaliadorDaCriatura` | GameTests `oCorredorComFogueira` e `aFogueiraApagaEElaChega` |
-| V4A-03 | a luz de bloco ≥ 8 custa | +1,5 por nó na luz de 8 a 11; +3 de 12 a 15 (ela prefere o escuro, mas passa) | `AvaliadorDaCriatura.custoDaLuz` | JUnit `CustosDoCaminhoTest` |
+| V4A-03 | a luz de bloco ≥ 8 custa | +1,5 por nó na luz de 8 a 11; +3 de 12 a 15 (ela prefere o escuro, mas passa) | `CustosDoCaminho.custoDaLuz` | JUnit `AbrigoTest`; GameTest `elaPrefereOEscuro` |
 | V4A-04 | a lava, o magma e o fogo do chão: não pisa, sem raio | `DAMAGE_FIRE` e `LAVA` fechados; o `DANGER_FIRE` (o vizinho do fogo, raio 1 do jogo) custa 0 | os custos da criatura (`setPathfindingMalus`) | GameTest `oLagoDeLavaNaoFazBolha` |
 | V4A-05 | as fontes de calor | a lista das fogueiras acesas (as entidades de bloco `CAMPFIRE`, a do jogo e a das almas) num cubo de 13 (±6) em volta dela e do alvo, refeita a cada 10 tiques; só nos chunks carregados | `FontesDeCalor` | GameTests da fogueira |
 | V4A-06 | o custo de cada busca | os nós visitados ≤ 768 (o seguir 48 × 16) e o tempo de cada busca anotado (nenhum teste afirma tempo) | `MedidaDasBuscas` | GameTest `oCorredorComFogueira` (o `[medida]` no log) |
@@ -63,12 +63,12 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 |---|---|---|---|---|
 | V4D-01 | só o posto | ela rói só as posições marcadas; o que o mundo gerou é intocável | `PlanoDaBrecha` | GameTest `oBlocoGeradoNunca` |
 | V4D-02 | onde roer | quando a caçada não tem caminho até o alvo, um 2º caminho que atravessa os blocos postos (o custo pelo tempo de roer) diz onde abrir: a 1ª célula posta do caminho, as duas alturas do corpo dela | `PlanoDaBrecha` | GameTest `aBrechaNoComodoDePedregulho` |
-| V4D-03 | pela dureza | um bloco por vez: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10 (ou o inquebrável), nunca | `TempoDeRoer` | JUnit `TempoDeRoerTest`; GameTest `aBrechaNoComodoDePedregulho` (o 1º bloco de pedregulho sai de 15 a 30 s depois da 1ª rachadura) |
+| V4D-03 | pela dureza | um bloco por vez: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10 (ou o inquebrável), nunca | `TempoDeRoer` | JUnit `AbrigoTest`; GameTest `aBrechaNoComodoDePedregulho` (o 1º bloco de pedregulho sai de 15 a 30 s depois da 1ª rachadura) |
 | V4D-04 | a rachadura e o estalo | o `destroyBlockProgress` (os dois lados a 32 blocos) e o estalo molhado a 16 blocos a cada 1 s, desde o 1º segundo | `RoerOAbrigo` | GameTest (a rachadura medida) |
 | V4D-05 | a luz na brecha a faz trocar de parede | uma fonte de luz (tocha, lanterna, fogo, a fogueira acesa) no cubo 3 × 3 × 3 em volta do bloco roído, ou o alvo a ≤ 3 blocos dele com luz ≥ 8 na mão: ela larga, a rachadura some e o lugar fica evitado por 45 s | `RoerOAbrigo` | GameTest `aTochaNaBrechaATrocaDeParede` |
 | V4D-06 | a luz parada não para | a tocha de dentro, a ≥ 2 blocos da brecha, não conta | idem | idem (a tocha de dentro fica acesa o teste todo) |
 | V4D-07 | a N1 só arranha e bate | na N1 nada sai nem abre: ela arranha (o som do material) e bate, uma vez a cada 1 a 1,5 s, e troca de lugar a cada 15 a 30 s | `RoerOAbrigo` | GameTest `aPortaNaN1SoApanha` |
-| V4D-08 | a noite pesada | o roer 30% mais rápido (o tempo ÷ 1,3); a ordem é do diretor (a V5), na entidade (`pesada()`) | `TempoDeRoer` | JUnit `TempoDeRoerTest` |
+| V4D-08 | a noite pesada | o roer 30% mais rápido (o tempo ÷ 1,3); a ordem é do diretor (a V5), na entidade (`pesada()`) | `TempoDeRoer` | JUnit `AbrigoTest` |
 
 ## E. As portas e o vidro, por noite
 
@@ -83,7 +83,7 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 
 | id | a trapaça | o que ela faz | a prova |
 |---|---|---|---|
-| V4F-01 | o pilar | a que escala sobe (a navegação da aranha e o `onClimbable` do pacote 1); a que não escala rói a base posta, e a coluna posta de cima cai (`FallingBlockEntity`); a V5 escolhe a que escala | GameTest `oPilarCai` |
+| V4F-01 | o pilar | a que escala sobe (a navegação da aranha e o `onClimbable` do pacote 1); a que não escala rói a base posta, e a coluna posta de cima cai (`FallingBlockEntity`); a V5 escolhe a que escala | GameTest `oPilarAfunda` |
 | V4F-02 | o buraco tampado | o tampão posto se rói (da N2); se não se rói (o tampão sem marca, duro), ela cava e sai na célula livre mais perto do jogador dentro do buraco, ou no chão a ≤ 2 blocos dele, com o som de terra antes | GameTests `oBuracoTampadoSeRoi` e `oBuracoSemTampaoPostoElaCava` |
 | V4F-03 | o túnel de 1 de altura | a caixa dela (1,25) não cabe: ela se enterra e sai ao lado do jogador (o mesmo cavar) | GameTest `oTunelDeUmDeAltura` |
 | V4F-04 | as flechas do alto | ferida por flecha do alvo que ela não alcança: se enterra e sai do outro lado do alvo | GameTest `asFlechasDoAlto` |

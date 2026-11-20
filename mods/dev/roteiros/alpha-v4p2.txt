@@ -17,7 +17,7 @@ sincronizar 600
 esperar 200
 # 1. os GameTests do abrigo (17 lotes, ~4 min)
 comando test runall gametestsv4abrigo
-esperar 6000
+esperar 8000
 comando test clearall 400
 sincronizar 200
 # 2. a casa tapada à meia-noite: o cômodo posto de pedregulho em volta do jogador, a tocha de dentro, a criatura a 8 blocos a leste, a noite 2

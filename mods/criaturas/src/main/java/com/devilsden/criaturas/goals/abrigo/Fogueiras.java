@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@code CampfireBlock.java:182}). Aqui (pelos mixins {@code FogueiraMixin} e {@code FogueiraDoBlocoMixin}, na comum e na das almas):
  * <ul>
  * <li>acesa, ela queima: a 1ª vez que acende, a lenha da receita (as 3 toras) dá de 3 a 6 min;</li>
- * <li>o clique com a lenha (a tag {@link #LENHA}: as toras, as tábuas e o carvão, a madeira morta da Terra junto) soma de 2 a 4 min, até o
+ * <li>o clique com a lenha (a tag {@link Etiquetas#LENHA}: as toras, as tábuas e o carvão, a madeira morta da Terra junto) soma de 2 a 4 min, até o
  * teto de 12 a 15 min guardados (o teto de cada fogueira sai da posição); cheia, recusa sem gastar. Acesa ou apagada;</li>
  * <li>acabou, apaga: o {@code LIT} vira falso, com o chiado; acesa de novo sem lenha, apaga no tique seguinte.</li>
  * </ul>
@@ -34,8 +34,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * PROPOSTA (a lista, B).
  */
 public final class Fogueiras {
-	/** A lenha: as toras, as tábuas e o carvão (data/devilsden_criaturas/tags/items/lenha.json). */
-	public static final TagKey<Item> LENHA = TagKey.create(Registries.ITEM, DevilsDenCriaturas.id("lenha"));
+	/**
+	 * A lenha: as toras, as tábuas e o carvão (data/devilsden_criaturas/tags/items/lenha.json). Numa classe à parte: o teste sem o jogo usa as
+	 * contas daqui sem criar a etiqueta (a etiqueta criada fora do jogo pode falhar ao carregar a classe).
+	 */
+	public static final class Etiquetas {
+		public static final TagKey<Item> LENHA = TagKey.create(Registries.ITEM, DevilsDenCriaturas.id("lenha"));
+
+		private Etiquetas() {
+		}
+	}
+
 	public static final int MINUTO = 60 * 20;
 	public static final int ACESA_MIN = 3 * MINUTO;
 	public static final int ACESA_MAX = 6 * MINUTO;
@@ -97,7 +106,7 @@ public final class Fogueiras {
 	@Nullable
 	public static InteractionResult porLenha(Level level, BlockPos pos, Player jogador, InteractionHand mao) {
 		ItemStack item = jogador.getItemInHand(mao);
-		if (!item.is(LENHA)) {
+		if (!item.is(Etiquetas.LENHA)) {
 			return null;
 		}
 		if (level.isClientSide) {

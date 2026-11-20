@@ -518,6 +518,44 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
+	/**
+	 * Ela prefere o escuro: duas voltas do mesmo tamanho em volta de um bloco de pedra, a do norte com a pedra luminosa no chão (a luz 15), a do
+	 * sul a ≥ 12 blocos dela (a luz abaixo de 8): o caminho vai pela do sul.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_escuro", timeoutTicks = 60)
+	public void elaPrefereOEscuro(GameTestHelper a) {
+		arena(a);
+		for (int x = 1; x <= 9; x++) {
+			for (int z = 2; z <= 12; z++) {
+				for (int y = 0; y <= 1; y++) {
+					a.setBlock(new BlockPos(x, y, z), PEDRA);
+				}
+			}
+		}
+		for (int x = 0; x <= 10; x++) {
+			for (int z = 0; z <= 1; z++) {
+				a.setBlock(new BlockPos(x, -1, z), Blocks.GLOWSTONE);
+			}
+		}
+		CriaturaDoVirus c = criatura(a, 0, 0, 7, 0x4A12L, 2);
+		aoFim(a, 60, c);
+		a.runAfterDelay(10, () -> {
+			Path p = c.getNavigation().createPath(a.absolutePos(new BlockPos(10, 0, 7)), 0);
+			a.assertTrue(p != null && p.canReach(), "sem caminho em volta do bloco");
+			int norte = 0;
+			int sul = 0;
+			for (int i = 0; i < p.getNodeCount(); i++) {
+				int z = p.getNode(i).z - a.absolutePos(BlockPos.ZERO).getZ();
+				norte += z <= 3 ? 1 : 0;
+				sul += z >= 11 ? 1 : 0;
+			}
+			medida("o escuro: " + norte + " nós pela volta clara, " + sul + " pela escura");
+			a.assertTrue(norte == 0 && sul > 0, "ela foi pelo claro: " + norte + " nós no claro, " + sul + " no escuro");
+			tirar(a, c);
+			a.succeed();
+		});
+	}
+
 	/** Dentro do raio de uma fogueira acesa, ela sai (para longe dela) e não volta enquanto queima. */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_calor", timeoutTicks = 200)
 	public void elaFogeDoCalor(GameTestHelper a) {

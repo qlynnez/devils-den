@@ -46,7 +46,7 @@ public final class MetasDoAbrigo {
 	 */
 	public static void iniciar() {
 		MarcaDoPosto.iniciar();
-		if (EstadoDoAbrigo.TIPO == null || Fogueiras.LENHA == null) {
+		if (EstadoDoAbrigo.TIPO == null || Fogueiras.Etiquetas.LENHA == null) {
 			throw new IllegalStateException("o abrigo não carregou");
 		}
 		if (FabricLoader.getInstance().isModLoaded("devilsden_dev")) {
@@ -70,6 +70,10 @@ public final class MetasDoAbrigo {
 	 * (a do jogo, com o avaliador nosso).
 	 */
 	static boolean alcanca(CriaturaDoVirus c, LivingEntity alvo) {
+		if (!c.onGround() && !c.isInWaterOrBubble()) {
+			// no ar (o pulo, a queda, o sair da terra) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por engano)
+			return true;
+		}
 		Path atual = c.getNavigation().getPath();
 		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(alvo.blockPosition(), 2.5)) {
 			return true;
