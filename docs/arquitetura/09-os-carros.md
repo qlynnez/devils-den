@@ -2251,8 +2251,8 @@ Q8). Tudo além das palavras do dono é **proposta do agente**.
 - `GameTestsL2` (no trem): a cabine da locomotiva, a porta do contêiner de 40 e a carreta de contêiner abertas com o jogador a mais de 5
   blocos da ficha ficam abertas 10 s; o tonel do jato médio abre o porão (27) por um pedaço de baixo e o bagageiro de mão (18) por um de
   cima; os miúdos vasculham uma vez.
-- A rodada `alpha-l2p2` (o mundo `teste_alpha_l2p2`, o roteiro `mods/dev/roteiros/alpha-l2p2.txt`): na fila do cliente desde 20/11/2026
-  08:17; os números vão para a seção "O que foi medido" do doc 22 quando ela rodar.
+- A rodada `alpha-l2p2` (o mundo `teste_alpha_l2p2`, o roteiro `mods/dev/roteiros/alpha-l2p2.txt`, 20/11/2026): a vitrine2, as telas de
+  10 s, o jato médio clicado por célula, os miúdos e a chance no pátio do aeroporto, na seção "O que foi medido" do doc 22.
 
 ## Onde quebra, e como se percebe
 
