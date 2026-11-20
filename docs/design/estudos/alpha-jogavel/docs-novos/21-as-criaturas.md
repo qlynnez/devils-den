@@ -1202,7 +1202,7 @@ vale e se anota aqui ([[medido-no-jogo-vale]]). A seção 6 é o diretor (o paco
 | os testes sem o jogo | `src/test/.../DegrausDaNoiteTest` | V-d |
 | o jogador sintético (as arenas) | `mods/dev/.../gametest/GameTestsV5Calibracao.java` e a linha dele no `fabric-gametest` do `fabric.mod.json` do dev | dev-gt-v5 |
 | os comandos `medida` e `tique` | `mods/dev/.../ComandosCriaturaDiretor.java` e `MedidorDoTique.java` | dev-v5 |
-| os roteiros | `mods/dev/roteiros/alpha-v5-medida.txt` (as 6 noites), `alpha-v5-presa.txt` (o tempo presa e o custo do tique), `alpha-v5-presa-b.txt` (os 9 lugares refeitos com o índice e a noite parada dentro, no metrô), `alpha-v5-dono.txt` (a 1ª noite do dono) | — |
+| os roteiros | `mods/dev/roteiros/alpha-v5-medida.txt` (as 6 noites), `alpha-v5-presa.txt` (o tempo presa e o custo do tique), `alpha-v5-presa-b.txt` (os 9 lugares refeitos com o índice e a noite parada dentro), `alpha-v5-dono.txt` (a 1ª noite do dono) | — |
 | a conta | `lab/calibra_noite.py` (`noites`, `sintetico`, `presa`, `tique`, `degraus`, `trocar`) | — |
 
 ### 8.2 O modo de medida (o dano virtual)
@@ -1267,7 +1267,8 @@ depressa que a de máquina, e nada aqui é de tempo.
 - **O tempo presa** (`alpha-v5-presa`, o mundo `medida_alpha_v5_2`): em 10 lugares densos (o mercado, o escritório, o corredor do hospital, a
   plataforma do metrô, o shopping, a praça de alimentação, o restaurante, o galpão, o depósito e a avenida), a caçada forçada do diretor
   (`dd criatura encenar caca`) com o jogador de teste fugindo por 90 s, no modo imortal (o `dd decoracao ir LUGAR 0`; o
-  `alpha-v5-presa-b` refaz os 9 com o índice e acrescenta a noite parada DENTRO, na plataforma do metrô). O modo conta, a cada segundo, cada criatura do
+  `alpha-v5-presa-b` refaz os 9 com o índice e acrescenta a noite parada DENTRO: pedida na plataforma do metrô, saiu no depósito de um
+  mercado, a nota na 8.7). O modo conta, a cada segundo, cada criatura do
   diretor em caça ou procura que QUER andar (o caminho com o fim a mais de 1,5 bloco, ou o passo pedido ao corpo: a regra da saída de
   emergência da V4) e não sai do lugar (< 0,25 bloco); a cada minuto de perseguição dela, a linha `presa` (os segundos presa no minuto, e as
   saídas de emergência e os tiques presa da V4). Cada lugar num dia novo (o meio-dia recolhe a de antes).
@@ -1361,7 +1362,11 @@ sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "crian
 | a avenida da metrópole, FOGE | 7 (1) | 1 (26) | 79 s | 274 s; 31,5; o escuro coberto | **95 s** (os carros e os prédios no caminho) | 7 (23,1) | **sobreviveu** (a cura entre os golpes); 2 pulsos de Escuridão |
 | "o escritório" (na verdade, a rua: o comando falhou), PARADO ⚠ | 4 (1) | 1 (28) | 86 s | 194 s; 42,6; o chão mole | 8 s | 4 (20,8) | **morreu** 16 s depois de nascer. ⚠ o `dd decoracao ir escritorio` falhou (sem o índice) e ele ficou na rua da metrópole, a 90 blocos da avenida (a luz do céu 15 nos pés), e a noite começou com a vida que vale em 5 (o dano virtual da avenida: o roteiro agora religa o modo a cada noite); a noite DENTRO foi refeita na plataforma do metrô (o `alpha-v5-presa-b`) |
 | o bioma vulcânico (a 141 blocos do centro do vulcão, na encosta, y 114), PARADO | 4 (1) | 2 (42 a 48) | 77 s | 209 s; 45,9; o escuro coberto | 11 s | 7 (36,4) | **morreu** 30 s depois de nascer: **o vulcão não vira refúgio** (a Q13) |
+| DENTRO: o depósito de um mercado arruinado (o `alpha-v5-presa-b`, 17:14 a 17:23, o mundo `medida_alpha_v5_3`; a busca da plataforma do metrô não achou nenhuma mobiliada a 8.000 blocos e ele ficou no depósito do lugar de antes; a luz do céu 13 nos pés: o prédio tem aberturas), PARADO | 5 (1) | **0** (2 `sem_lugar`: dentro, não há onde ela apareça à vista a 24 blocos) | 53 s | 167 s; 27,6; o escuro coberto (a N4: a atração por ficar somou 1) | **22 s** | 8 (33,6) | **morreu** 39 s depois de nascer: dentro, ela leva o triplo para chegar e o dobro para matar, mas chega |
 
+- **Dentro, os vultos não acham lugar** (a noite do depósito: 0 vultos, 2 `sem_lugar`): o vulto pede um lugar à vista a 24 a 64 blocos, e
+  dentro de um prédio não há; a faixa de 1 a 3 vultos vale para quem passa a noite fora (proposta: o vulto de dentro, ouvido e não visto,
+  fica para depois da noite do dono).
 - **O horário do diretor, contra as faixas da lista:** os sinais de 4 a 7 por noite (a faixa 4 a 8; depois da morte, a graça pula os sinais
   de verdade: 1 a 3 pulados, e ficam os alarmes falsos); os vultos de 1 a 2 (1 a 3), a 24 a 48 blocos (24 a 64); a 1ª pista de 50 a 86 s
   depois das 13.000 (a N3: 30 a 90); o nascer de 194 a 274 s depois das 13.000 (a N3: 180 a 300), a 29 a 46 blocos (24 a 64), na luz de bloco
@@ -1373,7 +1378,20 @@ sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "crian
 - **Nada no disco:** `python lab/entidades_no_save.py <save> devilsden_criaturas`: 0 entidades em 18 arquivos `entities/*.mca` (o
   `save-all flush` do fim).
 
-**O tempo presa nos lugares densos** (a MEDIR: o roteiro `alpha-v5-presa-b`). ⚑ No `alpha-v5-presa` (16:08 a 16:31) o `dd decoracao ir AMBIENTE`
+**O tempo presa nos lugares densos** (o `alpha-v5-presa-b`, 20/11/2026 16:57 a 17:15, o mundo `medida_alpha_v5_3`, com a máquina sozinha: os 9
+lugares com o índice: o mercado com 10 gôndolas e 11 prateleiras, o escritório de um hangar, o corredor de um hospital, o shopping, a praça
+de alimentação, o restaurante de uma loja e o depósito de um mercado; a plataforma do metrô e o galpão mobiliados não existem a 8.000
+blocos ("só há 0 prédios": o jogador ficou no lugar de antes, e os 2 repetiram); a caçada forçada e o jogador de teste fugindo
+90 s; o modo imortal; e a avenida do `alpha-v5-presa`): **7 minutos de perseguição** amostrados (a linha `presa` sai a cada minuto inteiro de
+caça ou procura; em 4 lugares ela passou a janela atordoada, sumida ou chegando, e não fechou o minuto): os segundos presa por minuto
+**[2, 0, 3, 0, 0, 3, 2]**: o **p95 3 s** (a meta PROPOSTA, < 1 s: ✗), a média 1,4, o pior 3; **8 saídas de emergência da V4** nesses 7
+minutos (2 no mercado, 2 no corredor do hospital, 2 no restaurante, 1 no shopping, 1 na avenida; o contador da V4: 40 tiques presa por
+saída). Contra o campo aberto das arenas (o p95 1 s, a média 0,11, 1.214 minutos), os lugares densos prendem ~13 vezes mais na média; a
+saída de emergência resolve cada uma em 2 s (ela some na terra e volta a 16 a 24 blocos). O contato, dentro: de 7 a 29 s depois de nascer
+(a mediana ~10 s). A amostra é pequena (7 minutos): a proposta à V4 é a navegação entre os móveis (as gôndolas, as mesas), medida de novo
+pelo mesmo roteiro com janelas maiores.
+
+⚑ No `alpha-v5-presa` (16:08 a 16:31) o `dd decoracao ir AMBIENTE`
 saiu "Unknown or incomplete command" (o comando pede o índice: `dd decoracao ir AMBIENTE INDICE [MOVEL]`), e os 9 lugares mediram o mesmo
 campo perto do ponto de nascer (0 a 3 s presa por minuto); só a avenida (pelo `dd ir`) valeu: 2 s presa no 1º minuto e 1 saída de
 emergência da V4. O mesmo erro levou a noite do "escritório" do `alpha-v5-medida` para a rua (a nota na tabela das noites). Os roteiros
@@ -1452,5 +1470,10 @@ no `degraus.csv` e nos números da caça (a V4).
 - **O jogador sintético no mundo de verdade** (o terreno, a cidade, o escuro coberto): as arenas são planas e abertas; o terreno fica com as
   noites medidas e com o dono.
 - **O servidor dedicado** com vários jogadores (o grupo, o custo do diretor por jogador): na integração final (o pedido comum, 3.0 item 12).
+- **O tempo presa com a amostra curta** (7 minutos em 8 lugares: a janela de 90 s fecha 1 minuto por lugar, e em 3 nenhum) e **a
+  plataforma do metrô e o galpão** (não existem mobiliados a 8.000 blocos da semente 20261003): o mesmo roteiro com janelas de 3 a 5 min e
+  outra semente.
+- **O vulto de dentro:** a noite dentro de um prédio fica sem vultos (não há lugar à vista); a proposta (o vulto ouvido e não visto) espera
+  a noite do dono.
 - **A linha do `fabric-gametest`** da `GameTestsV5Calibracao` está no ramo (sem a chave, o teste passa na hora): o integrador decide se entra no
   main ou fica só no ramo da calibração.
