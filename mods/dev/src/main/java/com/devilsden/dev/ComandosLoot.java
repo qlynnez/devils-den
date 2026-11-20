@@ -447,8 +447,8 @@ final class ComandosLoot {
 	}
 
 	// --------------------------------------------------------------------------------------------- o censo do mundo (a L0 da Alpha)
-	/** Os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3). */
-	static final TagKey<Block> VASCULHAVEIS = TagKey.create(Registries.BLOCK, new ResourceLocation(DevilsDenRuinas.MOD_ID, "vasculhaveis"));
+	/** Os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3): a tag do Vasculhar. */
+	static final TagKey<Block> VASCULHAVEIS = Vasculhar.VASCULHAVEIS;
 
 	private static int censo(CommandContext<CommandSourceStack> ctx) {
 		if (Censo.atual != null) {

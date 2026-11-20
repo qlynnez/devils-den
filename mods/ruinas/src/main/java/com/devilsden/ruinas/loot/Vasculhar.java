@@ -2,6 +2,7 @@ package com.devilsden.ruinas.loot;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -11,14 +12,20 @@ import com.mojang.serialization.Codec;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,6 +58,12 @@ public final class Vasculhar {
 	/** O sal do "há algo aqui?" (a chance de quem chama). */
 	public static final long SAL_DA_CHANCE_DO_VASCULHAR = 0x5EA2_C4A0_0002L;
 
+	/**
+	 * Os blocos que se vasculham, de qualquer mod (cada um no próprio data/devilsden_ruinas/tags/blocks/vasculhaveis.json): o censo os conta, e
+	 * o lugar de um deles posto à mão nasce marcado.
+	 */
+	public static final TagKey<Block> VASCULHAVEIS = TagKey.create(Registries.BLOCK, new ResourceLocation(DevilsDenRuinas.MOD_ID, "vasculhaveis"));
+
 	/** O que o clique deu. */
 	public enum Resultado {
 		/** soltou ao menos uma pilha */
@@ -63,6 +76,8 @@ public final class Vasculhar {
 
 	/** As posições já vasculhadas de cada chunk (o BlockPos.asLong), gravadas com o chunk. */
 	private static AttachmentType<List<Long>> vasculhados;
+	/** O gancho da colocação já foi ligado. */
+	private static boolean gancho;
 
 	private Vasculhar() {
 	}
@@ -72,8 +87,54 @@ public final class Vasculhar {
 	 * de tipo desconhecido é jogado fora na leitura).
 	 */
 	public static void registrar() {
+		registrarAnexo();
+		// o bloco que se vasculha, posto à mão, nasce "já revirado" (a ressalva da L3, 20/11/2026): sem isto, quebrar e pôr de novo daria o
+		// loot outra vez, sem fim (o item põe o estado padrão: a forma fechada, ou o lugar novo sem marca). O gancho marca ANTES de o jogo
+		// pôr (o UseBlockCallback vem antes do use do bloco e do BlockItem.place) e devolve o PASS: o jogo segue igual.
+		if (!gancho) {
+			gancho = true;
+			UseBlockCallback.EVENT.register((jogador, level, mao, acerto) -> {
+				marcarAoPor(level, jogador, mao, acerto, bloco -> bloco.defaultBlockState().is(VASCULHAVEIS));
+				return InteractionResult.PASS;
+			});
+		}
+	}
+
+	/** Só o anexo (o VasculharTest o grava e o lê sem o jogo; o gancho da colocação é do onInitialize). */
+	static void registrarAnexo() {
 		if (vasculhados == null) {
 			vasculhados = AttachmentRegistry.createPersistent(new ResourceLocation(DevilsDenRuinas.MOD_ID, "vasculhados"), Codec.LONG.listOf());
+		}
+	}
+
+	/**
+	 * Marca o lugar onde o jogador vai pôr um bloco que se vasculha (o item na mão é o de um bloco que o filtro aceita; o gancho usa a tag
+	 * {@link #VASCULHAVEIS}). O lugar sai do mesmo BlockPlaceContext que o BlockItem.place usa; se o jogo não puser (o use de outro bloco
+	 * consumiu o clique, o lugar ocupado), a marca fica num lugar vazio, sem efeito. Devolve o lugar marcado, ou null.
+	 */
+	@Nullable
+	public static BlockPos marcarAoPor(Level level, Player jogador, InteractionHand mao, BlockHitResult acerto, Predicate<Block> vasculhavel) {
+		if (!(level instanceof ServerLevel servidor) || jogador.isSpectator()) {
+			return null;
+		}
+		ItemStack item = jogador.getItemInHand(mao);
+		if (!(item.getItem() instanceof BlockItem bloco) || !vasculhavel.test(bloco.getBlock())) {
+			return null;
+		}
+		BlockPlaceContext contexto = bloco.updatePlacementContext(new BlockPlaceContext(jogador, mao, item, acerto));
+		if (contexto == null || !contexto.canPlace() || servidor.isOutsideBuildHeight(contexto.getClickedPos())) {
+			return null;
+		}
+		BlockPos onde = contexto.getClickedPos();
+		marcarComoVasculhado(servidor, onde);
+		return onde;
+	}
+
+	/** Marca o lugar como já vasculhado (no anexo do chunk), sem sortear: o "chance 0" de quem precisa só da marca. */
+	public static void marcarComoVasculhado(Level level, BlockPos pos) {
+		ChunkAccess chunk = level.getChunk(pos);
+		if (!marcas(chunk).contains(pos.asLong())) {
+			marcar(chunk, pos.asLong());
 		}
 	}
 
@@ -81,7 +142,7 @@ public final class Vasculhar {
 	static AttachmentType<List<Long>> tipo() {
 		if (vasculhados == null) {
 			DevilsDenRuinas.LOGGER.warn("[vasculhar] o anexo foi registrado tarde (fora do onInitialize): as marcas dos chunks já lidos se perderam");
-			registrar();
+			registrarAnexo();
 		}
 		return vasculhados;
 	}
@@ -109,7 +170,8 @@ public final class Vasculhar {
 	}
 
 	/**
-	 * Vasculha o lugar (no servidor): se ainda não foi vasculhado, decide pela chance se há algo, sorteia a tabela, solta até
+	 * Vasculha o lugar (no servidor): a marca do anexo vem PRIMEIRO, para qualquer bloco (inclusive os que se vasculham pela forma: o posto à
+	 * mão nasce marcado). Se ainda não foi vasculhado, decide pela chance se há algo, sorteia a tabela, solta até
 	 * {@link #MAXIMO_DE_PILHAS} pilhas pela face (ou do meio do bloco, sem a face) e marca o lugar: passa à forma aberta, ou grava a posição
 	 * no anexo do chunk com o {@code setUnsaved(true)}.
 	 */

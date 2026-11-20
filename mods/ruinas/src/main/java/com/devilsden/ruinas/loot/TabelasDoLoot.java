@@ -52,6 +52,12 @@ public final class TabelasDoLoot {
 		}
 	}
 
+	/**
+	 * As pastas de data/devilsden_ruinas/loot_tables/ que são do loot da Alpha (o lab/gera_loot.py apaga e escreve só estas). A blocks/ (o drop
+	 * dos blocos das Ruínas) é dos geradores de cada frente e nunca é do loot.
+	 */
+	public static final List<String> PASTAS = List.of("chests", "vasculhar", "veiculos", "carga");
+
 	public static final int MENOR_DO_GUARDADO = 5;
 	public static final int MENOR_DO_VASCULHAR = Vasculhar.MAXIMO_DE_PILHAS;
 	public static final int MENOR_DA_CARGA = 9;
