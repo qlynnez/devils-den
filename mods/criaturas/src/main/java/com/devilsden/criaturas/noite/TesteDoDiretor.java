@@ -1,5 +1,7 @@
 package com.devilsden.criaturas.noite;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -54,9 +56,9 @@ public final class TesteDoDiretor {
 	public static CriaturaDoVirus porCacadora(ServerLevel level, ServerPlayer jogador, BlockPos lugar) {
 		EstadoDaNoite estado = EstadoDaNoite.de(level);
 		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
-		boolean posta = DiretorDaNoite.nascer(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
+		// a criatura posta, direto (a V5, pacote 2: o EstadoDaNoite.ativa só a acha depois que o chunk dela carrega)
+		return DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
 				new LugarDeNascer.Achado(lugar, 0, false, false, false, "o GameTest"));
-		return posta ? estado.ativa(level, jogador.getUUID(), Vaga.PRINCIPAL) : null;
 	}
 
 	/** O último título que o diretor mandou ao jogador ("comeco N" ou "fim N M"), ou null. */
@@ -74,5 +76,33 @@ public final class TesteDoDiretor {
 	public static void esquecer(ServerLevel level, UUID jogador) {
 		EstadoDaNoite.de(level).jogadores().remove(jogador);
 		DiretorDaNoite.mundo(level).mentes.remove(jogador);
+	}
+
+	/**
+	 * As criaturas do jogador no mundo, as das vagas e as encenadas (a V5, pacote 2: o GameTest da calibração as tira no fim de cada caçada do
+	 * jogador sintético).
+	 */
+	public static List<CriaturaDoVirus> criaturasDe(ServerLevel level, UUID jogador) {
+		List<CriaturaDoVirus> l = new ArrayList<>();
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		for (Vaga v : Vaga.values()) {
+			CriaturaDoVirus c = estado.ativa(level, jogador, v);
+			if (c != null) {
+				l.add(c);
+			}
+		}
+		for (Encenacao e : DiretorDaNoite.mundo(level).encenacoes) {
+			if (e.jogador.equals(jogador) && !e.criatura.isRemoved()) {
+				l.add(e.criatura);
+			}
+		}
+		return l;
+	}
+
+	/** O resumo do plano da noite do jogador (null: sem a mente). */
+	@Nullable
+	public static String plano(ServerLevel level, UUID jogador) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.plano.resumo();
 	}
 }

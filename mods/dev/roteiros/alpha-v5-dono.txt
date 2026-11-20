@@ -1,0 +1,17 @@
+# A 1ª NOITE DO DONO (a V5 da Alpha jogável, pacote 2, 20/11/2026; a Q23 do plano: o senhor joga um mundo novo do zero por 3 noites, ~1 h,
+# com 3 notas por noite: o medo, o tédio e a frustração, de 1 a 5, e o que fez, por voz). O roteiro cria o mundo, põe o brilho padrão (o
+# terror se julga SEM a visão noturna), liga o registro do diretor (o CSV saida/dono_noite/noite.csv: o que a noite fez, para comparar com as
+# notas) e ENTREGA o jogo: o teclado e o mouse voltam ao dono, de dia, no ponto de nascer, em sobrevivência, no Normal. O jogo de verdade:
+# o modo de medida DESLIGADO (a criatura fere e mata), nenhum comando de tempo (a noite conta), o kit da 1ª noite (4 tochas e 2 pães).
+# A lista do que olhar em cada noite está no doc 21, a seção 8.9.
+# Como rodar (o worktree da integração, com a Alpha no main):
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> alpha-v5-dono
+# O mundo tem nome SEM teste_ (o rodada_em.sh não o apaga): o dono pode voltar a ele.
+distancia 12
+mundo dono_alpha_1 20261121
+brilho 0.5
+comando gamerule doWeatherCycle true
+comando dd criatura medida desligar
+comando dd criatura registrar dono_noite
+sobrevivencia
+entregar
