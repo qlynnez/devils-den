@@ -55,22 +55,22 @@ exato).
 
 | id | a ação (`<nome>.json`) | o gatilho (quem manda) | a duração | o laço | a fonte (quadros) | mantidos | o critério dos olhos |
 |---|---|---|---|---|---|---|---|
-| A-01 | `rastejar` | o andar (ESPREITA, CACA, PROCURA, FUGINDO) | 1 volta (20 quadros) | pela fase | `p_rastejar(u)`, 21 quadros | — | 207 (15 ossos), 8,3 KB
-| A-02 | `espera` | parada (< 0,15 blocos/s) | 3,2 s | laço | nova: o rastejar parado com a respiração (a bacia ±0,5 px, o tronco ±2°, a cabeça ±3°, a boca abrindo devagar) | — | 93 (15), 4,4 KB
-| A-03 | `espera_baixa` | parada (a outra das 2, pela semente e pela parada) | 4,0 s | laço | nova: a bacia 3 px mais baixa, a cabeça rente ao chão farejando de um lado ao outro | — | 91 (15), 4,1 KB
-| A-04 | `de_pe` | a marca DE_PE (o servidor) | 3,2 s | laço | `p_de_pe()` com a respiração | — | 321 (36), 13,5 KB
-| A-05 | `sair_da_terra` | a fase EMERGINDO (a pose EMERGING; 49 tiques) | 2,46 s | não (segura o fim) | `_acao_terra`, q1 a q60 | — | 961 (40), 38,1 KB
-| A-06 | `enterrar` | a fase ENTERRANDO (a DIGGING; 40 tiques) | 2,0 s | não (segura o fim) | o `sair_da_terra` ao contrário, comprimido de 2,46 a 2,0 s | — | 885 (40), 35,2 KB
-| A-07 | `aviso` | o evento 102 (o giro; a V4: 12 a 20 tiques antes do bote; o 2º da corredora, 6) | 1,29 s (o bote corta) | não | `_acao_cabeca`, q1 a q32 | — | 128 (40), 6,6 KB
-| A-08 | `bote` | o evento 100 | 0,96 s | não | `_acao_bote`, q1 a q24, no lugar (sem os 52 px do avanço; fica a altura) | — | 626 (41), 25,1 KB
-| A-09 | `recuo` | o evento 104 (a marca RECUANDO, 20 a 40 tiques) | 1,46 s; o tremor (q8 a q36) em laço enquanto a marca durar | a parte do fim | `_acao_recuo`, q1 a q36, no lugar | — | 204 (15) + os alvos, 8,2 KB
-| A-10 | `atordoado` | a fase ATORDOADA (80 a 160 tiques) | o cair 0,5 s; o tremor em laço de 1,5 s | a parte do fim | nova: o corpo desaba rente ao chão, os braços abertos, a cabeça caída; o tremor irregular (±2 a 4°, a cada 2 a 3 quadros) | — | 284 (15) + os alvos, 10,8 KB
-| A-11 | `levantar` | o evento 103 e a fase LEVANTANDO (20 tiques) | 1,0 s | não | nova: o tremor cresce (0 a 0,5 s), o corpo se empurra e volta ao rastejar (0,5 a 1,0 s), o fim igual ao `rastejar` em u = 0 | — | 225 (15) + os alvos, 8,8 KB
-| A-12 | `grito` | o evento 101 (o fogo; a barulhenta) | 0,8 s | não | nova: o pescoço sobe, a cabeça vai para trás, a boca a ~60°, o corpo tenso e trêmulo | — | 157 (15) + os alvos, 6,6 KB
-| A-13 | `sem_efeito` | o evento 105 (o golpe na imunidade) | 0,35 s | não | nova: um tranco curto para trás e a cabeça que sacode | — | 55 (15), 2,9 KB
-| A-14 | `roer` | o evento 106 (o abrigo, a V4 pacote 2) | 0,6 s (repete a cada evento) | não | nova: a cabeça baixa no bloco da frente, 3 mordidas com o tranco da cabeça | — | 92 (14) + os alvos, 4,1 KB
-| A-15 | `bater` | o evento 107 (o abrigo) | 0,8 s | não | nova: um braço da frente sobe e bate (o outro no espelho) | — | 101 (15) + os alvos, 4,5 KB
-| A-16 | `debater` | a fase FUGINDO (o fogo), por cima do rastejar | 0,5 s | laço | nova, só a cabeça, o pescoço, a mandíbula e os braços da barriga (a camada somada) | — | 73 (6), 3,1 KB
+| A-01 | `rastejar` | o andar (ESPREITA, CACA, PROCURA, FUGINDO) | 1 volta (20 quadros) | pela fase | `p_rastejar(u)`, 21 quadros | 207 (15 ossos), 8,3 KB | o corpo deitado ondula, a cabeça e a boca balançam; nenhum tique no fim da volta |
+| A-02 | `espera` | parada (< 0,15 blocos/s) | 3,2 s | laço | nova: o rastejar parado com a respiração (a bacia ±0,5 px, o tronco ±2°, a cabeça ±3°, a boca abrindo devagar) | 93 (15), 4,4 KB | parada mas viva; nada mecânico |
+| A-03 | `espera_baixa` | parada (a outra das 2, pela semente e pela parada) | 4,0 s | laço | nova: a bacia 3 px mais baixa, a cabeça rente ao chão farejando de um lado ao outro | 91 (15), 4,1 KB | a espreita: baixa, quieta, a cabeça varrendo |
+| A-04 | `de_pe` | a marca DE_PE (o servidor) | 3,2 s | laço | `p_de_pe()` com a respiração | 321 (36), 13,5 KB | erguida, o tronco dobrado de lado, os braços pendurados |
+| A-05 | `sair_da_terra` | a fase EMERGINDO (a pose EMERGING; 49 tiques) | 2,46 s | não (segura o fim) | `_acao_terra`, q1 a q60 | 961 (40), 38,1 KB | as mãos rompem o chão uma de cada vez, o corpo se puxa; nada flutua acima do chão no começo |
+| A-06 | `enterrar` | a fase ENTERRANDO (a DIGGING; 40 tiques) | 2,0 s | não (segura o fim) | o `sair_da_terra` ao contrário, comprimido de 2,46 a 2,0 s | 885 (40), 35,2 KB | afunda puxada para baixo, as mãos por último |
+| A-07 | `aviso` | o evento 102 (o giro; a V4: 12 a 20 tiques antes do bote; o 2º da corredora, 6) | 1,29 s (o bote corta) | não | `_acao_cabeca`, q1 a q32 | 128 (40), 6,6 KB | parada de frente, a cabeça dá o 1º tranco antes de 0,45 s e a boca abre: "achou você" |
+| A-08 | `bote` | o evento 100 | 0,96 s | não | `_acao_bote`, q1 a q24, no lugar (sem os 52 px do avanço; fica a altura) | 626 (41), 25,1 KB | junta, salta com a boca a 62° e os braços abertos para a frente, pousa; não desliza para trás |
+| A-09 | `recuo` | o evento 104 (a marca RECUANDO, 20 a 40 tiques) | 1,46 s; o tremor (q8 a q36) em laço enquanto a marca durar | a parte do fim | `_acao_recuo`, q1 a q36, no lugar | 204 (15) + os alvos, 8,2 KB | encolhe, cobre a cabeça com os braços, torce a cabeça para longe e treme |
+| A-10 | `atordoado` | a fase ATORDOADA (80 a 160 tiques) | o cair 0,5 s; o tremor em laço de 1,5 s | a parte do fim | nova: o corpo desaba rente ao chão, os braços abertos, a cabeça caída; o tremor irregular (±2 a 4°, a cada 2 a 3 quadros) | 284 (15) + os alvos, 10,8 KB | caída e tremendo, sem parecer morta; nenhuma junta virada |
+| A-11 | `levantar` | o evento 103 e a fase LEVANTANDO (20 tiques) | 1,0 s | não | nova: o tremor cresce (0 a 0,5 s), o corpo se empurra e volta ao rastejar (0,5 a 1,0 s), o fim igual ao `rastejar` em u = 0 | 225 (15) + os alvos, 8,8 KB | o aviso de 1 s: ela vai voltar; a volta ao andar sem salto |
+| A-12 | `grito` | o evento 101 (o fogo; a barulhenta) | 0,8 s | não | nova: o pescoço sobe, a cabeça vai para trás, a boca a ~60°, o corpo tenso e trêmulo | 157 (15) + os alvos, 6,6 KB | o grito se vê de longe (a cabeça erguida contra o céu) |
+| A-13 | `sem_efeito` | o evento 105 (o golpe na imunidade) | 0,35 s | não | nova: um tranco curto para trás e a cabeça que sacode | 55 (15), 2,9 KB | o golpe não fez nada: ela mal se mexe |
+| A-14 | `roer` | o evento 106 (o abrigo, a V4 pacote 2) | 0,6 s (repete a cada evento) | não | nova: a cabeça baixa no bloco da frente, 3 mordidas com o tranco da cabeça | 92 (14) + os alvos, 4,1 KB | morde o bloco da frente |
+| A-15 | `bater` | o evento 107 (o abrigo) | 0,8 s | não | nova: um braço da frente sobe e bate (o outro no espelho) | 101 (15) + os alvos, 4,5 KB | bate na porta com um braço |
+| A-16 | `debater` | a fase FUGINDO (o fogo), por cima do rastejar | 0,5 s | laço | nova, só a cabeça, o pescoço, a mandíbula e os braços da barriga (a camada somada) | 73 (6), 3,1 KB | foge se debatendo |
 
 **A mistura:** a ação entra em 0,08 a 0,15 s e sai em 0,15 a 0,25 s (o `"mistura"` do JSON); a locomoção e a espera ficam com o resto do peso
 (tudo SOMA no `KeyframeAnimations`: o peso é o `f` do `animate`). O apoio do IK vale com o peso da locomoção.
