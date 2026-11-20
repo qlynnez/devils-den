@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "vertebra_v1",
+ "model_identifier": "vertebra_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "vertebra",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7812,
+    0.0,
+    -1.1458
+   ],
+   "to": [
+    0.7812,
+    2.5,
+    1.1458
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.2917,
+      90.2917,
+      3.8542,
+      92.7917
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      90.2917,
+      2.2917,
+      92.7917
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      6.1459,
+      90.2917,
+      7.7084,
+      92.7917
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      3.8542,
+      90.2917,
+      6.1459,
+      92.7917
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      3.8542,
+      90.2917,
+      2.2917,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      5.4167000000000005,
+      88,
+      3.8542,
+      90.2917
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "9ca62ea3-9887-5b99-8769-48a1ad6ae29f"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "vertebra_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "2ce7b4ed-ad4a-541a-8c77-cb0c87d70dfd",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "9ca62ea3-9887-5b99-8769-48a1ad6ae29f"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "vertebra_v1",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.5,
+  "nota": "o alongado"
+ }
+}

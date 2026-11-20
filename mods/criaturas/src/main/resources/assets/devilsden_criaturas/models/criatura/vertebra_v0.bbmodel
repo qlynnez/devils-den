@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "vertebra_v0",
+ "model_identifier": "vertebra_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "vertebra",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.25,
+    0.0,
+    -1.0417
+   ],
+   "to": [
+    1.25,
+    1.5429,
+    1.0417
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.0833,
+      90.0833,
+      4.5832999999999995,
+      91.6262
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      90.0833,
+      2.0833,
+      91.6262
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      6.6666,
+      90.0833,
+      9.166599999999999,
+      91.6262
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      4.5832999999999995,
+      90.0833,
+      6.6666,
+      91.6262
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      4.5832999999999995,
+      90.0833,
+      2.0833,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      7.0832999999999995,
+      88,
+      4.5832999999999995,
+      90.0833
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "c1394de5-72ab-571b-b079-b68a458065e4"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "vertebra_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "fe39ec98-2ac6-5c60-9531-91118e54d86f",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "c1394de5-72ab-571b-b079-b68a458065e4"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "vertebra_v0",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.5,
+  "nota": "o calombo"
+ }
+}

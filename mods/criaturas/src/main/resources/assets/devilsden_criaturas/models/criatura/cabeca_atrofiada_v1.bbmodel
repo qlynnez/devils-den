@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "cabeca_atrofiada_v1",
+ "model_identifier": "cabeca_atrofiada_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "lobo_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.2041,
+    0.0,
+    -1.5612
+   ],
+   "to": [
+    0.7347,
+    2.7551,
+    1.5612
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.1224,
+      91.1224,
+      6.0611999999999995,
+      93.8775
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      91.1224,
+      3.1224,
+      93.8775
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      9.1836,
+      91.1224,
+      12.122399999999999,
+      93.8775
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.0611999999999995,
+      91.1224,
+      9.1836,
+      93.8775
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.0611999999999995,
+      91.1224,
+      3.1224,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      9.0,
+      88,
+      6.0611999999999995,
+      91.1224
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "21b3676e-a699-50f8-a007-2596d0cd9bd6"
+  },
+  {
+   "name": "lobo_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.0918,
+    0.7347,
+    -1.0102
+   ],
+   "to": [
+    2.2959,
+    3.1607,
+    1.5612
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    16,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      18.5714,
+      90.5714,
+      20.7755,
+      92.9974
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      16,
+      90.5714,
+      18.5714,
+      92.9974
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      23.3469,
+      90.5714,
+      25.551000000000002,
+      92.9974
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      20.7755,
+      90.5714,
+      23.3469,
+      92.9974
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      20.7755,
+      90.5714,
+      18.5714,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      22.9796,
+      88,
+      20.7755,
+      90.5714
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "4684562f-97e9-5516-aa94-0505dad590ff"
+  },
+  {
+   "name": "fino_fenda",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.2857,
+    1.102,
+    -1.8827
+   ],
+   "to": [
+    0.1837,
+    1.4694,
+    -1.4235
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    29,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      29.4592,
+      88.4592,
+      30.9286,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      29,
+      88.4592,
+      29.4592,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      31.3878,
+      88.4592,
+      32.8572,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      30.9286,
+      88.4592,
+      31.3878,
+      88.8265
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      30.9286,
+      88.4592,
+      29.4592,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.397999999999996,
+      88,
+      30.9286,
+      88.4592
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "885d4cd6-775a-5e52-8faa-5052d851999d"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "cabeca_atrofiada_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "a0509353-f8ad-5c77-8645-64d6e76d247b",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "21b3676e-a699-50f8-a007-2596d0cd9bd6",
+    "4684562f-97e9-5516-aa94-0505dad590ff",
+    "885d4cd6-775a-5e52-8faa-5052d851999d"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "cabeca_atrofiada_v1",
+  "familia": "cabecas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 4.5,
+  "nota": "a derretida em dois lobos"
+ }
+}
