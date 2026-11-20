@@ -3,9 +3,11 @@ package com.devilsden.criaturas.goals.abrigo;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 
 import net.minecraft.core.BlockPos;
@@ -86,7 +88,11 @@ public class RoerOAbrigo extends Goal {
 		}
 		this.proximoPlano = agora + 20;
 		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
-		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE || FugirDoCalor.calorAqui(this.c) != null) {
+		if (alvo == null || this.c.distanceToSqr(alvo) > ALCANCE * ALCANCE) {
+			return false;
+		}
+		if (FugirDoCalor.calorAqui(this.c) != null) {
+			this.diagnostico(agora, alvo, "no raio de uma fogueira acesa");
 			return false;
 		}
 		if (MetasDoAbrigo.alcanca(this.c, alvo)) {
@@ -95,9 +101,15 @@ public class RoerOAbrigo extends Goal {
 		this.plano = PlanoDaBrecha.planejar(this.c, alvo, this.estado);
 		if (this.plano == null) {
 			this.estado.semPlanoEm = agora;
+			this.diagnostico(agora, alvo, this.estado.motivo);
 			return false;
 		}
 		this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
+		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] plano: ficar em %s, %d células (a 1ª %s %s), chega %b; a criatura %x",
+				this.plano.ondeFicar().toShortString(), this.plano.celulas().size(), this.plano.celulas().get(0).toShortString(),
+				TempoDeRoer.tipo((net.minecraft.server.level.ServerLevel) this.c.level(), this.plano.celulas().get(0),
+						this.c.level().getBlockState(this.plano.celulas().get(0))),
+				this.plano.chega(), this.c.getSemente()));
 		return true;
 	}
 
@@ -180,6 +192,15 @@ public class RoerOAbrigo extends Goal {
 			this.forcarAPorta(level, cel, s);
 		} else {
 			this.roer(level, cel, s, tipo, alvo);
+		}
+	}
+
+	/** O diagnóstico de por que ela não rói (no log, a cada 10 s no máximo por criatura). */
+	private void diagnostico(long agora, LivingEntity alvo, String motivo) {
+		if (agora - this.estado.ultimoMotivoNoLog >= 200) {
+			this.estado.ultimoMotivoNoLog = agora;
+			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s, a %.1f blocos do alvo, a noite %d",
+					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), this.c.distanceTo(alvo), PonteDaEntidade.noite(this.c)));
 		}
 	}
 
