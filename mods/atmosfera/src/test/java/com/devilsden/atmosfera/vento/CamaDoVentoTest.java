@@ -51,6 +51,8 @@ class CamaDoVentoTest {
 			}
 			assertEquals(24, vezes.size(), "os 24 aparecem em " + bioma + " (um zero na medida é defeito): " + vezes);
 			int menor = vezes.values().stream().mapToInt(Integer::intValue).min().orElse(0);
+			int maior = vezes.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+			System.out.printf("[medida] %s: 10.000 sorteios, o mais raro %d vezes, o mais comum %d%n", bioma, menor, maior);
 			assertTrue(menor >= 100, "o mais raro saiu " + menor + " vezes em 10.000 (" + bioma + ")");
 		}
 	}
@@ -95,6 +97,8 @@ class CamaDoVentoTest {
 				assertTrue(k.tomDoPar() >= CamaDoVento.TOM_DO_PAR_MIN && k.tomDoPar() <= CamaDoVento.TOM_DO_PAR_MAX);
 			}
 		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] a cama em 10 min: %d segmentos, %d diferentes, o cruzamento de %.2f a %.2f tiques do arquivo%n",
+				segmentos, diferentes.size(), cruzMin, cruzMax);
 		// o próximo entra no 1º tique com ≤ 80 do arquivo faltando: no máximo um passo (o tom, até 1,05) abaixo de 80
 		assertTrue(cruzMin >= 80.0 - 1.06 && cruzMax <= 80.0, "o cruzamento em tiques do arquivo: de " + cruzMin + " a " + cruzMax);
 		assertTrue(segmentos >= 15 && segmentos <= 40, "segmentos em 10 min: " + segmentos);

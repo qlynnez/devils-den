@@ -24,6 +24,14 @@ comando ddc som
 comando fill ~3 ~ ~ ~3 ~1 ~ minecraft:air
 esperar 400
 comando ddc som
+# 3b. o humor das ruínas (o mood do escuro, a parte 2): o evento pelo /playsound, 3 vezes (no jogo, ele toca sozinho depois de ~5 min no
+#     escuro total); a prova é nenhum "Unable to play unknown soundEvent" no log
+comando playsound devilsden_atmosfera:ruina.humor ambient @s ~3 ~1 ~
+esperar 80
+comando playsound devilsden_atmosfera:ruina.humor ambient @s ~-3 ~1 ~
+esperar 80
+comando playsound devilsden_atmosfera:ruina.humor ambient @s ~ ~1 ~3
+esperar 80
 # 4. o alto: um pilar de 41 blocos a 6 blocos ao norte, o jogador em cima: o reforço da altura (V até 1,0)
 comando fill ~ ~-1 ~-6 ~ ~40 ~-6 minecraft:stone
 comando tp @s ~ ~41 ~-6

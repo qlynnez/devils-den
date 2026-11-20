@@ -20,6 +20,12 @@ public final class SonsAtmosfera {
 	public static final Holder<SoundEvent> VENTO = registrar("ambiente.vento");
 	public static final Holder<SoundEvent> RAJADA = registrar("tempestade.rajada");
 	public static final Holder<SoundEvent> TREMOR = registrar("terremoto.tremor");
+	/**
+	 * O humor das ruínas (a S2 da Alpha jogável, o pacote 2, a parte 2; 20/11/2026): o estalo da estrutura, o entulho caindo longe e o
+	 * vento pela fresta (24 arquivos de ruído, lab/gera_sons.py ruina), no lugar do ambient.cave dos cinco biomas (o mood_sound, pela
+	 * BiomasAtmosfera). Sem o prefixo ambient.: tem posição, e o Sound Physics dá o eco da sala.
+	 */
+	public static final Holder<SoundEvent> HUMOR_DAS_RUINAS = registrar("ruina.humor");
 
 	private SonsAtmosfera() {
 	}

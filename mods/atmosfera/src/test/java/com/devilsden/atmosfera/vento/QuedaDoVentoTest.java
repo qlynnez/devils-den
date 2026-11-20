@@ -44,6 +44,9 @@ class QuedaDoVentoTest {
 					chegou = t + 1;
 				}
 			}
+			if (semente < 5) {
+				System.out.printf(java.util.Locale.ROOT, "[medida] o aviso (0,85), semente %d: %.2f dB em %d tiques%n", semente, maior, chegou);
+			}
 			assertTrue(maior >= 6F && maior <= 12F, "a queda do aviso: " + maior + " dB (semente " + semente + ")");
 			assertTrue(chegou >= 40 && chegou <= 80, "o ataque: " + chegou + " tiques (semente " + semente + ")");
 		}
@@ -98,6 +101,9 @@ class QuedaDoVentoTest {
 				if (morreu < 0 && q.ganho() == 0F) {
 					morreu = t + 1;
 				}
+			}
+			if (semente < 5) {
+				System.out.printf("[medida] o presságio, semente %d: o vento morreu em %d tiques%n", semente, morreu);
 			}
 			assertTrue(morreu > 0 && morreu <= 100, "o vento morreu em " + morreu + " tiques (semente " + semente + ")");
 			assertEquals(QuedaDoVento.Fonte.PRESSAGIO, q.fonte());

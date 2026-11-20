@@ -899,5 +899,130 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "ruina.humor": {
+    "subtitle": "subtitles.devilsden_atmosfera.ruina",
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_01",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_02",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_03",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_04",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_05",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_06",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_07",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/estalo_08",
+        "weight": 4,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_01",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_02",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_03",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_04",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_05",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_06",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_07",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/entulho_08",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_01",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_02",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_03",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_04",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_05",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_06",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_07",
+        "weight": 3,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_atmosfera:ruina/fresta_08",
+        "weight": 3,
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

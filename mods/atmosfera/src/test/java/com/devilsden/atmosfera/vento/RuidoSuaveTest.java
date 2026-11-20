@@ -26,6 +26,7 @@ class RuidoSuaveTest {
 					antes = v;
 				}
 				String caso = "semente " + semente + ", período " + periodoS + " s";
+				System.out.printf(java.util.Locale.ROOT, "[medida] o ruído, %s: de %.3f a %.3f, o maior passo %.4f%n", caso, menor, maior, passoMaior);
 				assertTrue(menor < 0.1, caso + ": o mínimo " + menor);
 				assertTrue(maior > 0.9, caso + ": o máximo " + maior);
 				assertTrue(passoMaior <= 0.03, caso + ": o maior passo por tique " + passoMaior);

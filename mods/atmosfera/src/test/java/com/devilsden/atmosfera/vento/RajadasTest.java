@@ -34,6 +34,7 @@ class RajadasTest {
 			double esperado = 1200.0 / taxa;
 			assertEquals(esperado, media, 0.05 * esperado, "a média do intervalo com " + taxa + " por minuto");
 			double cv = desvio / media;
+			System.out.printf(java.util.Locale.ROOT, "[medida] %.1f por minuto: a média %.1f tiques (esperado %.1f), o CV %.3f%n", taxa, media, esperado, cv);
 			assertTrue(cv >= 0.9 && cv <= 1.1, "o coeficiente de variação " + cv + " (Poisson: 1) com " + taxa + " por minuto");
 		}
 	}
