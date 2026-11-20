@@ -109,8 +109,8 @@ public final class Passada {
 	}
 
 	/**
-	 * O polo (para onde o cotovelo dobra) no espaço da raiz, unitário: o braço para fora e para cima (a aranha), um pouco para trás; os do meio
-	 * para cima; o joelho da perna esquerda para trás e o da direita para a frente (o trailer: {@code criatura.py:55}).
+	 * O polo (para onde o cotovelo dobra) no espaço da raiz, unitário: o braço sobretudo para FORA, um pouco para cima e para trás (a aranha);
+	 * os do meio para trás e para cima; o joelho da perna esquerda para trás e o da direita para a frente (o trailer: {@code criatura.py:55}).
 	 */
 	public static double[] polo(String encaixe, double[] casa) {
 		double[] p;
@@ -118,8 +118,11 @@ public final class Passada {
 			p = new double[] {0.0, -0.25, 1.0};
 		} else if (encaixe.equals("pe_d")) {
 			p = new double[] {0.0, -0.25, -1.0};
+		} else if (Math.abs(casa[0]) < 1.5) {
+			p = new double[] {0.0, -0.6, 1.0};
 		} else {
-			p = new double[] {0.8 * Math.signum(casa[0]), -1.0, 0.3};
+			// sobretudo para FORA (o polo para cima ficava paralelo ao alvo que sobe, no bote, e o cotovelo virava)
+			p = new double[] {Math.signum(casa[0]), -0.45, 0.25};
 		}
 		double l = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
 		return new double[] {p[0] / l, p[1] / l, p[2] / l};
@@ -204,8 +207,16 @@ public final class Passada {
 
 	/** O alcance usado da cadeia: a casa fica a até {@link #CASA_NO_ALCANCE} do comprimento, os extremos do passo a até {@link #PASSO_NO_ALCANCE}. */
 	public static final double CASA_NO_ALCANCE = 0.88;
-	/** O chão mais longe (na vertical, × o comprimento da cadeia) que um apoio ainda pisa. */
+	/**
+	 * O chão mais longe (na vertical, × o comprimento da cadeia) que um apoio ainda pisa: a conta é UMA vez por árvore, no rastejar parado
+	 * ({@link #pisa}); o ombro balança com a bacia, e a conta por quadro trocava o apoio entre pisar e não pisar.
+	 */
 	public static final double CHAO_NO_ALCANCE = 0.9;
+
+	/** O apoio pisa: o chão (a casa) a até {@link #CHAO_NO_ALCANCE} do comprimento da cadeia, na vertical, do ombro no rastejar parado. */
+	public static boolean pisa(double[] casa, double[] ombro, double comprimento) {
+		return Math.abs(casa[1] - ombro[1]) <= CHAO_NO_ALCANCE * comprimento;
+	}
 	public static final double PASSO_NO_ALCANCE = 0.97;
 
 	/**
@@ -215,17 +226,12 @@ public final class Passada {
 	 * passam do alcance de alguns braços no rastejar (o Blender esticava a cadeia): aqui o apoio pisa onde o braço chega.
 	 *
 	 * @param saida a casa ajustada (X, Y, Z)
-	 * @return o meio passo do apoio; NEGATIVO se o chão está longe demais na vertical ({@link #CHAO_NO_ALCANCE} do comprimento): o braço não
-	 *         pisa (o curto da barriga, o broto), fica no jeito dele
+	 * @return o meio passo do apoio (quem não pisa já saiu antes, pelo {@link #pisa})
 	 */
 	public static double aoAlcance(double[] casa, double[] ombro, double comprimento, double sEf, double[] saida) {
 		double dx = casa[0] - ombro[0];
 		double dy = casa[1] - ombro[1];
 		double dz = casa[2] - ombro[2];
-		if (Math.abs(dy) > CHAO_NO_ALCANCE * comprimento) {
-			System.arraycopy(casa, 0, saida, 0, 3);
-			return -1.0;
-		}
 		saida[0] = casa[0];
 		saida[1] = casa[1];
 		saida[2] = casa[2];

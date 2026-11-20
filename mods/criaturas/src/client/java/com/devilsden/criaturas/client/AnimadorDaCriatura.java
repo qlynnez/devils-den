@@ -342,10 +342,10 @@ public final class AnimadorDaCriatura {
 				double[] o = q.pivo(cad[0]);
 				double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rRaiz), new double[] {o[0] - pRaiz[0], o[1] - pRaiz[1], o[2] - pRaiz[2]});
 				double[] aj = new double[3];
-				double sk = Passada.aoAlcance(casa, ombro, s.comprimentos[k], s.sAtual, aj);
-				if (sk < 0.0) {
+				if (!s.pisa[k]) {
 					continue;                                // o chão longe demais: o braço não pisa (fica no jeito dele)
 				}
+				double sk = Passada.aoAlcance(casa, ombro, s.comprimentos[k], s.sAtual, aj);
 				if (s.casasAj[k] == null) {
 					s.casasAj[k] = aj;
 					s.passos[k] = sk;
@@ -526,6 +526,8 @@ public final class AnimadorDaCriatura {
 		double[] comprimentos = new double[0];
 		/** A casa ao alcance (alisada) e o meio passo de cada apoio. */
 		double[][] casasAj = new double[0][];
+		/** O apoio pisa (o chão ao alcance, decidido uma vez por árvore no rastejar parado). */
+		boolean[] pisa = new boolean[0];
 		double[] passos = new double[0];
 		List<String> soltos = List.of();
 		/** A cadeia de cada encaixe é a do trailer (o fenótipo e a árvore): a das ações fica com a rotação assada; a outra, com o IK dos alvos. */
@@ -617,6 +619,8 @@ public final class AnimadorDaCriatura {
 			java.util.Arrays.fill(this.comprimentos, Double.NaN);
 			this.casasAj = new double[esc.apoios().size()][];
 			this.passos = new double[esc.apoios().size()];
+			this.pisa = new boolean[esc.apoios().size()];
+			java.util.Arrays.fill(this.pisa, true);
 			for (int k = 0; k < esc.apoios().size(); k++) {
 				String enc = esc.apoios().get(k);
 				this.casas[k] = Passada.casa(enc, geo.getOrDefault(enc, true));
@@ -663,6 +667,25 @@ public final class AnimadorDaCriatura {
 					if (p != null) {
 						corpo.put(pe.getKey(), new com.devilsden.criaturas.corpo.MontagemDoFenotipo.No(pe.getValue(), p.x, p.y, p.z, p.xRot, p.yRot, p.zRot,
 								p.xScale, p.yScale, p.zScale, p.visible, p.skipDraw, caixas.getOrDefault(pe.getKey(), List.of())));
+					}
+				}
+				// quem pisa: o chão ao alcance de cada apoio, do ombro no rastejar parado (uma vez; o ombro balança com a bacia)
+				e.ler();
+				int raiz = e.raiz;
+				if (raiz >= 0) {
+					double[] rr = e.esq.rotacao(raiz).clone();
+					double[] pr = e.esq.pivo(raiz).clone();
+					for (int k = 0; k < this.apoios.size(); k++) {
+						String enc = this.apoios.get(k).encaixe();
+						int[] cad = e.cadeias.get(enc);
+						Integer punho = e.punhos.get(enc);
+						if (cad == null || punho == null) {
+							continue;
+						}
+						double[] o = e.esq.pivo(cad[0]);
+						double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rr), new double[] {o[0] - pr[0], o[1] - pr[1], o[2] - pr[2]});
+						this.comprimentos[k] = comprimento(e.esq, cad, punho);
+						this.pisa[k] = Passada.pisa(this.casas[k], ombro, this.comprimentos[k]);
 					}
 				}
 				Map<String, float[]> d = com.devilsden.criaturas.corpo.MontagemDoFenotipo.postura(corpo, c.genoma(), Fenotipo.de(c.genoma(), c.volta()),
