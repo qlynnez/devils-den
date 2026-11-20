@@ -7,7 +7,8 @@
       "autor": "gerado pelo dono do Devils Den no ElevenLabs",
       "licenca": "ElevenLabs plano gratuito: só uso não comercial, com o crédito \"elevenlabs.io\" (https://elevenlabs.io/terms-of-use; https://elevenlabs.io/sound-effects-terms); no zip publicado só com o sim do dono (a Q15)",
       "credito": "elevenlabs.io",
-      "publica": false
+      "publica": true,
+      "sim_do_dono": "20/11/2026, ~15:30: \"ElevenLabs com crédito\" (a Q15): os sons entram no mod publicado com o crédito \"elevenlabs.io\" na página (em inglês e em português), no creditos.txt e no arquivo; as recompensas (Rewards) da CurseForge ficam DESLIGADAS no projeto (o plano gratuito só permite o uso não comercial)"
     },
     "cc0": {
       "nome": "gravação CC0 (domínio público), baixada pelo dono e conferida uma a uma",

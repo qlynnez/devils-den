@@ -1,34 +1,100 @@
 ---
-title: O pacote do modpack — como o zip da CurseForge é montado
-atualizado: 30/10/2026
-cobre: o formato do zip (manifest.json e overrides), de onde vêm os jars, o script lab/monta_modpack.py e como gerar uma versão nova
+title: O pacote — o jar único do projeto de mod, os zips de teste e as travas
+atualizado: 20/11/2026
+cobre: o script lab/monta_modpack.py (os modos teste, envio, confere e servidor), de onde vêm os jars (o build verde do trem), a trava do commit, o jar único (jar-in-jar), os zips de teste com o manifest e os IDs da CurseForge conferidos, o portão dos sons, o servidor de fumaça de produção e como lançar uma versão nova
 ---
 
 # O pacote
 
-## Como funciona
+Comece aqui quando a pergunta for "onde está o arquivo?", "esse jar é do código de hoje?" ou "como monto a versão nova?". A
+publicação toda está em [[00-curseforge]].
 
-`python lab/monta_modpack.py [versao]` monta `C:\Users\pedro\.devilsden-build\curseforge\DevilsDen-<versao>.zip`
-(fora do OneDrive, como tudo que é gerado: [[../aprendizados/gerado-fora-do-onedrive]]).
+## Como funciona (20/11/2026)
 
-| parte do zip | o que é |
+`python lab/monta_modpack.py <modo>`; a saída fica fora do OneDrive, em `C:\Users\pedro\.devilsden-build\curseforge\`
+([[../aprendizados/gerado-fora-do-onedrive]]):
+
+| modo | o que faz | a saída |
+|---|---|---|
+| teste | as travas, o jar único e os 2 zips de teste | `teste\devilsden-<versão>+1.20.1.jar`, `teste\DevilsDen-teste-<versão>.zip` e o `-minimo.zip` |
+| envio | as travas e o jar que vai à CurseForge; só com o portão dos sons aberto | `envio\devilsden-<versão>+1.20.1.jar` |
+| confere | só as travas | a cópia dos jars do build em `jars-<commit>\` |
+| servidor | a prova fora do dev (abaixo); com `--gametest`, também os GameTests | `C:\Users\pedro\.devilsden-build\fumaca-servidor\` |
+
+A montagem é reprodutível: as datas de dentro do jar e do zip são as do commit, e o mesmo commit dá o mesmo hash (medido em
+20/11/2026: duas montagens, o mesmo sha256).
+
+### As travas (o script para em cada uma)
+
+1. **O Fabric API é o arquivo 8784061** (0.92.12+1.20.1). O 9295874 que os zips de 30/10 a 05/11 levavam é o 0.165.0+26.3 ([[../modpack/fabric-api]]).
+2. **A trava do commit.** Os jars saem do build verde do trem (`C:\Users\pedro\.devilsden-build\wt-alpha-trem-build`): o relatório
+   mais novo dele tem de dizer o build e o GameTest verdes, e o `mods/` do commit desse build tem de ser igual ao do HEAD. Em cada
+   um dos 8 jars: o id e a versão; cada recurso do commit idêntico (o fim de linha igualado: o checkout tem CRLF e o Gradle grava o
+   `fabric.mod.json` com LF); cada `.java` com o `.class`; nenhum `.class` de topo sem o `.java`; nenhum recurso fora do commit;
+   nenhum jar mudado depois do relatório. Não monta durante o build inteiro (a vaga1). **Provado nos dois sentidos em 20/11/2026:**
+   os 8 jars do trem `5c5cb7b0` passam contra o main `afc70385`; o jar da decoração de 06/11 é recusado (1.877 diferenças), e o
+   commit velho `f756d439` também.
+3. **O portão dos sons** (a Q15, o contrato com a V6): o modo envio roda `python lab/sons_da_criatura.py --portao` e para se ele
+   estiver fechado. Fechado até ~15:30 de 20/11/2026 (159 sons do ElevenLabs sem o sim do dono); **aberto** desde a resposta da
+   Q15 ("ElevenLabs com crédito"): o jar de envio saiu ([[03-o-projeto-de-mod]]). Com sons do ElevenLabs dentro, a descrição
+   do jar ganha o crédito "elevenlabs.io".
+
+### O jar único (o arquivo do projeto de mod)
+
+Os 8 módulos (núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos; o dev nunca) num jar só, no formato
+jar-in-jar do Fabric Loader: os jars em `META-INF/jars/` e a lista "jars" no `fabric.mod.json` de fora, o mesmo que o `include`
+do Loom gera, sem mudar o build. O de fora: o id `devilsden`, o nome Devils Den, All-Rights-Reserved, o ícone (o `logo-400.png`
+reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft 1.20.1, java 17 e fabric-api. A versão é a do
+`mod_version` do build mais "+1.20.1".
+
+| em 20/11/2026 (o main `afc70385`, o build `5c5cb7b0`) | tamanho |
 |---|---|
-| `manifest.json` | Minecraft 1.20.1, loader `fabric-0.19.5`, versão do pack, autor `qlynnez`, a dependência Fabric API (projeto 306612, arquivo 9295874 = 0.92.12+1.20.1, conferido na CurseForge em 30/10/2026) |
-| `modlist.html` | a lista legível dos mods |
-| `overrides/mods/*.jar` | os 6 mods próprios: núcleo, terra, atmosfera, ruínas, carros e decoração (versão 0.1.0 cada) |
+| o jar único `devilsden-0.1.0+1.20.1.jar` (o de envio e o de teste são o mesmo arquivo) | 66,0 MB (66.040.058 bytes; sha256 `b98fbe95…`) |
+| dentro: o Carros | 45,0 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
+| dentro: a Atmosfera, as Ruínas, a decoração, as criaturas | 8,3 / 6,0 / 4,3 / 2,2 MB |
+| dentro: a terra, o núcleo, os gráficos | 134 / 17 / 2 KB |
 
-- Os jars vêm de `C:\Users\pedro\.devilsden-build\mods\<mod>\libs\devilsden-<mod>-0.1.0.jar`, depois de
-  `gradlew.bat :nucleo:build :terra:build :atmosfera:build :ruinas:build :carros:build :decoracao:build -x test`
-  em `mods/` (feito em 30/10/2026, 1 min 35 s, verde). O mod `dev` nunca entra no pack ([[../arquitetura/04-os-mods-do-pack]]).
-- **Por que os mods próprios vão em `overrides`**: cada mod ainda não é um projeto na CurseForge; em `overrides` eles
-  viajam dentro do zip. **Risco (proposta do agente, não medido)**: a moderação da CurseForge pode pedir
-  que cada mod próprio vire projeto à parte.
-- Tamanho: o `devilsden-carros` sozinho tem 31,7 MB (os modelos e texturas dos veículos).
+### Os zips de teste (a fumaça; SÓ para o teste local)
+
+O manifest com os mods da CurseForge pelo projectID e o fileID (nada deles é redistribuído) e o jar único em `overrides/mods`. A
+CurseForge **recusa** o pack publicado com mod de fora dela em `overrides/mods`: o zip que sobe sai do export do app, depois da
+aprovação do mod (a P1). O completo leva os 5 abaixo; o mínimo, só o Fabric API e o YOSBR. Os dois levam o
+`config/yosbr/options.txt` (a versão de dados 3465 da 1.20.1 e o áudio direcional ligado: o YOSBR o copia só na 1ª abertura).
+O que o dono clica: [[04-lista-do-dono]].
+
+| mod | projeto | arquivo | o nome do arquivo | tipo | bytes |
+|---|---|---|---|---|---|
+| Fabric API | 306612 | **8784061** | fabric-api-0.92.12+1.20.1.jar | Release | 2.137.232 |
+| Sodium | 394468 | 6260639 | sodium-fabric-0.5.13+mc1.20.1.jar | Release | 971.552 |
+| Iris Shaders | 455508 | 6258195 | iris-1.7.6+mc1.20.1.jar | Release | 2.726.899 |
+| Sound Physics Remastered | 535489 | 7032237 | sound-physics-remastered-fabric-1.20.1-1.5.1.jar | Alpha | 205.569 |
+| YOSBR | 374274 | 4581910 | yosbr-0.1.2.jar | Release | 17.373 |
+
+Conferidos em 20/11/2026 na própria CurseForge (a API pública do site: `www.curseforge.com/api/v1/mods/<projeto>/files/<arquivo>`);
+os tamanhos batem com os jars baixados com o sim do dono para `C:\Users\pedro\.devilsden-build\cache-mods\` (o `manifesto.json`
+de lá). O Sound Physics não tem arquivo Release para a 1.20.1.
+
+### O servidor de fumaça (a prova fora do dev)
+
+O `runClient` do dev carrega os módulos pelos source sets, não pelos jars: a prova do jar único é um servidor dedicado de
+**produção**, montado só com o que já está na máquina: o Fabric Loader 0.19.5 e as bibliotecas do perfil do app da CurseForge
+(o mesmo classpath que o jogador recebe), o Java 17 do app, o servidor 1.20.1 do cache do Loom e o Fabric API do cache do Gradle
+(o mesmo tamanho do 8784061). A rodada A leva só o pacote e para no aviso do EULA (nada se aceita); a B soma o jar do dev e roda os
+GameTests no modo de teste do Fabric (o mesmo do trem). Numa vaga leve; espera o build inteiro e a medida da máquina sozinha.
+
+O resultado: **na fila** desde 20/11/2026 15:33 (as medidas da máquina sozinha se sucederam: a V5-p2, a S1 e a G0). O comando `python lab/monta_modpack.py servidor --gametest --espera` roda sozinho na 1ª janela e escreve o log em `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`: a rodada A passa com os mods carregados e o aviso do EULA; a B, com o código 0 e o `junit.xml` dos GameTests. O jar de teste e o de envio são o mesmo arquivo.
 
 ## Versão nova
 
-1. `gradlew.bat build` em `mods/`; 2. `python lab/monta_modpack.py <versao>` (ex.: `1.1.0-urban-explorer-1`);
-3. subir o zip na página (aba de arquivos) com as notas tiradas da legenda do trailer; 4. atualizar
-[[00-curseforge]] e o `00-catalogo` em [[../modpack/00-catalogo]].
+1. O build inteiro pelo trem (o integrador). Para mudar a versão, o `mod_version` do `mods/gradle.properties` (a família build).
+2. `python lab/monta_modpack.py confere`, depois `teste` e `servidor --gametest`.
+3. Com o portão dos sons aberto, `envio`; o dono sobe o jar no projeto de mod com o changelog ([[04-lista-do-dono]]).
+4. Depois da aprovação do mod, o pack no app (o export) e o envio dele: duas filas por versão, o mod primeiro.
+5. Atualizar [[00-curseforge]] e o catálogo ([[../modpack/00-catalogo]]).
 
-Vizinhos: [[00-curseforge]] · [[02-pagina-e-texto]]   Origem: [[curseforge-modpack]]
+## O que ficou para trás (30/10 a 05/11/2026)
+
+O script de 30/10 punha os 6 mods de então em `overrides/mods` e o Fabric API 9295874 (o da 26.3) no manifest. Os zips
+`DevilsDen-1.0.0-alpha.zip`, `-1.0.1-alpha.zip` e `-1.0.2-alpha.zip` (na mesma pasta) **não servem para subir**.
+
+Vizinhos: [[00-curseforge]] · [[02-pagina-e-texto]] · [[03-o-projeto-de-mod]] · [[04-lista-do-dono]]   Origem: [[curseforge-modpack]]
