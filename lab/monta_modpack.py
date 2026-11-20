@@ -25,6 +25,13 @@
     python lab/monta_modpack.py teste      o jar único e os 2 zips de teste (o completo e o mínimo) em <saída>/teste/
     python lab/monta_modpack.py envio      o jar único para a CurseForge em <saída>/envio/ (só com o portão dos sons aberto)
     python lab/monta_modpack.py confere    só as travas, sem montar nada
+    python lab/monta_modpack.py servidor [--gametest] [--espera]
+                                           a prova FORA do dev: o jar de teste num servidor dedicado de produção (o Fabric Loader
+                                           0.19.5 e as bibliotecas do app da CurseForge, o Java 17 do app, o servidor 1.20.1 do cache
+                                           do Loom, o Fabric API 0.92.12 do cache do Gradle). A rodada A (só o pacote) carrega os mods
+                                           e para no aviso do EULA (nada se aceita); a B (--gametest: o pacote e o jar do dev) roda os
+                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. Numa vaga leve; recusa (ou
+                                           espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
   opções: --build PASTA (padrão: a pasta do build do trem), --saida PASTA (padrão: C:\\Users\\pedro\\.devilsden-build\\curseforge),
           --commit-do-build HASH (quando a pasta do build não tem o relatório do trem)
 
@@ -342,15 +349,225 @@ def resumo(p):
     return f"{p}  {len(dados) / 1e6:.2f} MB  sha256 {hashlib.sha256(dados).hexdigest()}"
 
 
+# --- o servidor de fumaça (a prova fora do dev) ------------------------------------------------------------------------------------
+APP = Path(r"C:\Users\pedro\curseforge\minecraft\Install")   # o app da CurseForge: só lido, nada se muda nele
+JAVA_DO_APP = APP / "java" / "java-runtime-gamma" / "bin" / "java.exe"   # o Java 17 que o app usa na 1.20.1
+PERFIL_DO_APP = APP / "versions" / f"fabric-loader-{LOADER}-{MINECRAFT}" / f"fabric-loader-{LOADER}-{MINECRAFT}.json"
+SERVIDOR_DO_LOOM = Path.home() / ".gradle" / "caches" / "fabric-loom" / MINECRAFT / "minecraft-server.jar"
+FABRIC_API_DO_GRADLE = Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1" / "net.fabricmc.fabric-api" / "fabric-api"
+VAGAS = Path(r"C:\Users\pedro\.devilsden-build\vagas")
+
+
+def vaga_ocupada(nome):
+    quem = VAGAS / nome / "quem"
+    if not quem.exists():
+        return None
+    texto = quem.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^pid=(\d+)", texto, re.M)
+    if m and not pid_vivo(m.group(1)):
+        return None
+    if datetime.now().timestamp() - quem.stat().st_mtime > 6 * 3600:
+        return None
+    return texto.splitlines()[0] if texto else "?"
+
+
+def memoria_livre_gb():
+    import ctypes
+
+    class Estado(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong), ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    e = Estado()
+    e.dwLength = ctypes.sizeof(Estado)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(e))
+    return e.ullAvailPhys / 2 ** 30
+
+
+def toma_vaga_leve(gb_precisa, espera):
+    """Uma das 2 vagas leves (o formato do travas.sh: a pasta e o quem com o pid). None = não deu (e não espera)."""
+    import os
+    import time
+    while True:
+        motivo = None
+        for nome in ("vaga1", "vaga1-reserva", "maquina-sozinha"):
+            quem = vaga_ocupada(nome)
+            if quem:
+                motivo = f"a {nome} está ocupada ({quem})"
+                break
+        if not motivo and memoria_livre_gb() < gb_precisa:
+            motivo = f"a memória livre é {memoria_livre_gb():.1f} GB; o servidor pede {gb_precisa} GB"
+        if not motivo:
+            for n in (1, 2):
+                pasta = VAGAS / f"vaga-leve-{n}"
+                try:
+                    pasta.mkdir()
+                except FileExistsError:
+                    if vaga_ocupada(pasta.name):
+                        continue
+                    shutil.rmtree(pasta, ignore_errors=True)
+                    try:
+                        pasta.mkdir()
+                    except FileExistsError:
+                        continue
+                (pasta / "quem").write_text(f"P0 o servidor de fumaça (lab/monta_modpack.py servidor)\npid={os.getpid()}\n"
+                                            f"desde={datetime.now():%d/%m/%Y %H:%M}\nfrente=P0\n", encoding="utf-8")
+                return pasta
+            motivo = "as 2 vagas leves estão ocupadas"
+        if not espera:
+            raise Recusa(motivo + " (rode com --espera para esperar)")
+        print(f"esperando: {motivo} ({datetime.now():%H:%M})", flush=True)
+        time.sleep(60)
+
+
+def prepara_servidor(base):
+    """As bibliotecas do app, o servidor desempacotado do bundler do Loom e o classpath de produção (o mesmo do perfil do app)."""
+    for p in (JAVA_DO_APP, PERFIL_DO_APP, SERVIDOR_DO_LOOM):
+        if not p.exists():
+            raise Recusa(f"falta {p}")
+    libs = base / "libs"
+    libs.mkdir(parents=True, exist_ok=True)
+    classpath = []
+    perfil = json.loads(PERFIL_DO_APP.read_text(encoding="utf-8"))
+    for lib in perfil["libraries"]:
+        grupo, nome, versao = lib["name"].split(":")[:3]
+        origem = APP / "libraries" / Path(*grupo.split(".")) / nome / versao / f"{nome}-{versao}.jar"
+        if not origem.exists():
+            raise Recusa(f"falta a biblioteca do perfil do app: {origem}")
+        destino = libs / origem.name
+        if not destino.exists():
+            shutil.copy2(origem, destino)
+        classpath.append(destino)
+    servidor = base / "servidor"
+    with zipfile.ZipFile(SERVIDOR_DO_LOOM) as z:
+        for lista, pasta in (("META-INF/versions.list", "META-INF/versions/"), ("META-INF/libraries.list", "META-INF/libraries/")):
+            for linha in z.read(lista).decode("utf-8").splitlines():
+                if not linha.strip():
+                    continue
+                caminho = linha.split("\t")[2]
+                destino = servidor / pasta.split("/")[1] / caminho
+                if not destino.exists():
+                    destino.parent.mkdir(parents=True, exist_ok=True)
+                    destino.write_bytes(z.read(pasta + caminho))
+                if pasta.endswith("versions/"):
+                    jogo = destino
+                else:
+                    classpath.append(destino)
+    classpath.append(jogo)
+    candidatos = sorted(FABRIC_API_DO_GRADLE.glob(f"*/*/{FABRIC_API['arquivo']}"))
+    fapi = [c for c in candidatos if c.stat().st_size == FABRIC_API["bytes"]]
+    if not fapi:
+        raise Recusa(f"o {FABRIC_API['arquivo']} do cache do Gradle não tem os {FABRIC_API['bytes']} bytes do arquivo "
+                     f"{FABRIC_API['fileID']} da CurseForge")
+    return classpath, jogo, fapi[0]
+
+
+def roda_servidor(base, rotulo, mods, classpath, jogo, xmx, gametest, limite_s):
+    pasta = base / rotulo
+    shutil.rmtree(pasta, ignore_errors=True)
+    (pasta / "mods").mkdir(parents=True)
+    for m in mods:
+        shutil.copy2(m, pasta / "mods" / m.name)
+    cmd = [str(JAVA_DO_APP), f"-Xmx{xmx}", f"-Dfabric.gameJarPath={jogo}"]
+    if gametest:
+        cmd += ["-Dfabric-api.gametest", f"-Dfabric-api.gametest.report-file={pasta / 'junit.xml'}"]
+    cmd += ["-cp", ";".join(str(c) for c in classpath), "net.fabricmc.loader.impl.launch.knot.KnotServer", "nogui"]
+    inicio = datetime.now()
+    try:
+        r = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=limite_s)
+        codigo, saida = r.returncode, r.stdout + r.stderr
+    except subprocess.TimeoutExpired as e:   # o run() já matou o java; a saída capturada vem em bytes
+        partes = [x.decode("utf-8", "replace") if isinstance(x, bytes) else (x or "") for x in (e.stdout, e.stderr)]
+        codigo, saida = "TEMPO", "".join(partes) + f"\n[o tempo de {limite_s} s acabou]"
+    (pasta / "saida.log").write_text(saida, encoding="utf-8")
+    log = pasta / "logs" / "latest.log"
+    texto = log.read_text(encoding="utf-8", errors="replace") if log.exists() else str(saida)
+    linhas = texto.splitlines()
+    carregados = []
+    for i, linha in enumerate(linhas):
+        if re.search(r"Loading \d+ mods:", linha):
+            carregados.append(linha.split("]: ")[-1])
+            for seguinte in linhas[i + 1:]:
+                if not seguinte.startswith(("\t", " ")):
+                    break
+                carregados.append(seguinte.rstrip())
+            break
+    erros = [x for x in linhas if re.search(r"/(ERROR|FATAL)\]|Exception|Caused by", x)]
+    duracao = (datetime.now() - inicio).total_seconds()
+    return {"rotulo": rotulo, "codigo": codigo, "segundos": round(duracao), "carregados": carregados, "erros": erros,
+            "eula": any("agree to the EULA" in x for x in linhas), "log": log if log.exists() else pasta / "saida.log",
+            "junit": pasta / "junit.xml"}
+
+
+def junit_resumo(p):
+    if not p.exists():
+        return "sem o junit.xml"
+    t = p.read_text(encoding="utf-8", errors="replace")
+    casos = len(re.findall(r"<testcase\b", t))
+    falhas = len(re.findall(r"<failure\b", t))
+    erros = len(re.findall(r"<error\b", t))
+    return f"{casos} casos, {falhas} falhas, {erros} erros"
+
+
+def servidor_de_fumaca(a, commit, versao, copiados):
+    jar = a.saida / "teste" / f"devilsden-{versao}+{MINECRAFT}.jar"
+    if not jar.exists():
+        jar = monta_jar(copiados, versao, commit, jar)
+    dev = a.build / "mods" / "dev" / "libs" / f"devilsden-dev-{versao}.jar"
+    if a.gametest:
+        if not dev.exists():
+            raise Recusa(f"falta o jar do dev: {dev}")
+        copia_dev = a.saida / f"jars-{commit}" / dev.name
+        shutil.copy2(dev, copia_dev)
+        problemas = confere_jar("dev", copia_dev, versao)
+        if problemas:
+            raise Recusa("o jar do dev não é do commit: " + "; ".join(problemas[:4]))
+        dev = copia_dev
+    base = a.saida.parent / "fumaca-servidor"
+    vaga = toma_vaga_leve(6 if a.gametest else 4, a.espera)
+    try:
+        classpath, jogo, fapi = prepara_servidor(base)
+        print(f"a vaga: {vaga.name}; o Java do app; o Fabric API {fapi.name} ({fapi.stat().st_size:,} bytes, o tamanho do "
+              f"{FABRIC_API['fileID']})".replace(",", "."), flush=True)
+        rodadas = [roda_servidor(base, "a-so-o-pacote", [jar, fapi], classpath, jogo, "2G", False, 300)]
+        if a.gametest:
+            rodadas.append(roda_servidor(base, "b-pacote-e-gametests", [jar, fapi, dev], classpath, jogo, "4G", True, 1800))
+    finally:
+        shutil.rmtree(vaga, ignore_errors=True)
+    ok = True
+    for r in rodadas:
+        print(f"\nA RODADA {r['rotulo']}: o código {r['codigo']}, {r['segundos']} s; o log {r['log']}")
+        for linha in r["carregados"]:
+            print("  " + linha)
+        print(f"  os erros no log: {len(r['erros'])}")
+        for linha in r["erros"][:15]:
+            print("    " + linha[:220])
+        if r["rotulo"].startswith("a-"):
+            passou = r["eula"] and not r["erros"] and any("devilsden " in c for c in r["carregados"])
+            print("  " + ("PASSOU: os mods carregaram e o servidor parou no aviso do EULA" if passou else "NÃO PASSOU"))
+        else:
+            passou = r["codigo"] == 0 and r["junit"].exists()
+            print(f"  o junit: {junit_resumo(r['junit'])}; " + ("PASSOU" if passou else "NÃO PASSOU"))
+        ok = ok and passou
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="o pacote do Devils Den para a CurseForge (ver o docstring)")
-    ap.add_argument("modo", choices=["teste", "envio", "confere"])
+    ap.add_argument("modo", choices=["teste", "envio", "confere", "servidor"])
     ap.add_argument("--build", type=Path, default=BUILD_DO_TREM)
     ap.add_argument("--saida", type=Path, default=SAIDA_PADRAO)
     ap.add_argument("--commit-do-build")
+    ap.add_argument("--gametest", action="store_true", help="servidor: também a rodada B, com o jar do dev e os GameTests")
+    ap.add_argument("--espera", action="store_true", help="servidor: espera a vaga em vez de recusar")
     a = ap.parse_args()
     try:
         commit, versao, copiados, prova = jars_do_commit(a.build, a.commit_do_build, a.saida)
+        if a.modo == "servidor":
+            for linha in prova:
+                print("  " + linha)
+            return servidor_de_fumaca(a, commit, versao, copiados)
         aberto, texto_portao = portao_dos_sons()
         prova.append("o portão dos sons: " + ("ABERTO" if aberto else "FECHADO (a Q15)"))
         if a.modo == "envio" and not aberto:
