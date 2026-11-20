@@ -151,3 +151,18 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
 
+**20/11/2026, a L1, o pacote 1** (o ramo `alpha-l1p1`, com o merge do pacote 2):
+
+- **O `LootNosMoveisTest`** (a amostra sem o jogo: 1.214 prédios de 24 tipos com a troca dos baús, 120 bases, 144 obras da indústria, o
+  metrô de mentira): os 25 papel × nível com móvel com a tabela (os menores: o `cofre_fechado` 1, o `remedio_t3` 6, o `arma_t0` 6, o
+  `comida_t2` 16); 12.474 guardados fechados e 6.120 vazios pelo desenho, nenhum vazio com tabela; a chance medida contra a conta: os
+  prédios 27,2% (29,5%), a base 27,0% (27,5%), a indústria 28,7% (29,6%); a troca, 1.424 de 1.681 baús com a tabela (84,7%); o cofre
+  fechado, 79,9%; por casa, a média de 0,74 guardado com a tabela (o máximo 4; 76 de 160 casas sem nenhum); a comida esperada, ~15 pontos
+  por prédio da amostra (a conta exata dos pesos, o `loot-alvos.json`).
+- **A rodada `alpha-l1p1`** (o mundo `teste_alpha_l1p1`, a semente 20261003, "criando o mundo" no log; o censo da L0 e o
+  `lab/conta_loot_moveis.py` no save): **0 baús do jogo** nas 4 amostras; nenhuma linha "a rede trocou" no log (a troca não deixou baú).
+  A metrópole, raio 256 (1.024 chunks): 989 guardados com a tabela (a L0, antes da L1: 462); por tabela, `geral_t0` 325, `geral_t1` 225,
+  `comida_t0` 194, `roupa_t1` 73, `comida_t1` 53, `roupa_t0` 48, `remedio_t0` 34, `remedio_t2` 21, os outros de 1 a 4; os blocos com ficha
+  por chunk, a mediana 3, o p99 23, o máximo 29, nenhum acima de 128 (a L0, antes: 2, 21 e 29). A vila (256 chunks): 95 com a tabela, de
+  270. Uma base pequena (400 chunks): 10 de 45 (`roupa_t4` 7, `remedio_t4` 1). A indústria (400 chunks): 23 de 107 (`geral_t1` 19,
+  `arma_t1` 2).
