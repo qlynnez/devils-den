@@ -775,6 +775,9 @@ Até a V3 posar, a criatura fica parada numa pose de partida que mostra o fenót
   para trás, a ponta no chão) e **ENCOLHIDO** (15%: dobrado em Z junto do corpo); de pé, o apoio PENDE. A conta é sobre o corpo POSTO (o
   `ModelPart` lido depois da pose: o mesmo que o jogo desenha), na ordem Z, Y, X do jogo; cada segmento aponta o pivô do próximo para a junta
   seguinte;
+- **os ESTILOS DA PERNA, por criatura** (desde o veredito da rodada 1, 3.16; `estiloDaCriatura`, `estiloDaPerna`): a ALTA (a aranha: o joelho
+  de 35 a 60°, o alcance de 0,75 a 0,85 do braço; 35%), a BAIXA (o rastejo esparramado: o joelho de 0 a 12°, 0,92 a 0,98; 30%), a DOBRADA
+  (agachada: o joelho de 55 a 80°, as pernas recolhidas, 0,45 a 0,6; 20%) e a TORTA (cada perna de um jeito; 15%);
 - **o corpo assenta no chão**: nada enterrado (o ponto mais baixo do corpo sobe ao chão), a arrastada e a sem pernas de pé descem até ele, e,
   com os braços postos, a criatura de pernas desce até a mais curta tocar o chão.
 
@@ -819,6 +822,7 @@ bash maquina_sozinha.sh V2-p2 bash rodada_em.sh <worktree> <pasta> alpha-v2-cust
 | a pose de partida (1.500) | 0 enterradas, 0 flutuando (o ponto mais baixo a ±0,15 px do chão); dos 7.288 braços inteiros: PERNA 72,5%, ERGUIDO 11,3%, PARA A FRENTE 6,8%, CAÍDO 5,4%, ENCOLHIDO 4,0% (o apoio é do genoma: a aranha tem 6 a 8); a mão da perna acima do chão: a mediana 1,9 px, o p90 5,9 |
 | a pegada no desenho | a largura rastejando de 1,33 / 2,32 / 3,70 m (o p5, a mediana, o p95); ÷ a `Genoma.pegada()`: 0,73 / 1,13 / 1,62 (a estimativa do pacote 1 acerta na média e erra até 60% numa criatura) |
 | a prancha de silhuetas (100, fora do jogo: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v2p2_silhuetas.png`) | a semelhança de longe (o nível 2, de lado, 64 × 40): a IoU mediana 0,40, o p95 0,58, a maior 0,74; **0 de 4.950 pares acima de 0,8**; a altura de 0,86 a 4,54 m (a mais alta, uma gigante de 9 braços com as pernas de joelho alto), a largura de frente de 1,02 a 4,95 m. Os 12 pares mais parecidos lado a lado: `prancha_v2p2_pares.png`; as 63 peças: `prancha_v2p2_pecas.png` |
+| os estilos da perna (1.500 criaturas, o teste das 12:34) | a alta 33,9%, a baixa 29,6%, a dobrada 20,3%, a torta 16,2%; 0 enterradas e 0 flutuando; a largura do desenho 1,34 / 2,43 / 4,02 m (÷ a pegada: 0,75 / 1,19 / 1,74); a prancha de silhuetas: a IoU mediana 0,393 (antes 0,403), o p95 0,566 (0,579), a maior 0,711 (0,736), 0 pares acima de 0,8; a altura de 0,86 a 4,68 m |
 | o braço ERGUIDO (a prancha, a 1ª versão) | subia em zigue-zague e virava um poste de até ~4 m: trocado pela garra curvada por cima (30 a 65° e a curva) |
 
 ### 3.16 As pranchas nas condições reais e o veredito da variedade (a rodada `alpha-v2`, 20/11/2026 12:12, o mundo `teste_alpha_v2`)
@@ -844,11 +848,22 @@ por criatura (a alta, a baixa esparramada, a dobrada agachada, a torta: `Montage
 **A V2 se aprova pela prancha das condições reais**, com a ressalva: de noite, longe e contra o céu, a forma quase some (o escuro apaga a
 variedade, como o risco do pedido previa); a luz da lua no contorno é do shader (a G1/G2).
 
+**A rodada 2** (20/11/2026 12:33 a 12:38, os estilos da perna; as pranchas em `C:\Users\pedro\.devilsden-build\previas\criaturas\rodada2\`;
+as fotos da rodada 1 guardadas em `...\wt-alpha-v2p2-build\fotos-rodada1\`): os mesmos 12 pares. O par 3, as duas aranhas da rodada 1, agora é
+uma aranha alta contra uma esparramada e baixa; o par 1, os dois caroços, ganhou a postura (uma em pé nas pernas dobradas, a outra rastejando).
+A vitrine de 48 fileira a fileira (a 14 blocos, com a visão noturna) e as 48 de cima: as formas variam fileira a fileira (`prancha_v2p2_vn48.jpg`).
+Contra o céu, o tablado de rocha (7 blocos de fundo) tapou as criaturas vistas de baixo: o roteiro agora usa 3 de fundo (a linha de visada passa a
+borda), não rodado de novo; o achado da rodada 1 (a criatura some contra o céu) fica. **O veredito fica: nenhum par lê igual a 8 blocos; a 24, o
+contorno grosso e o tamanho separam os pares, e os estilos tiraram a "cara de aranha" que se repetia.**
+
 ### 3.17 O que ainda não está aqui
 
-- **A rodada 2** (os estilos da perna no jogo, o tablado de rocha e a vitrine de 48 fileira a fileira a 14 blocos): o roteiro `alpha-v2.txt` está
-  pronto; a prancha do lab já mede os estilos.
-- **O FPS da vitrine de 48 com a máquina sozinha** (o roteiro `alpha-v2-custo.txt` e o `devilsden_medir_criaturas` na run).
+- **O céu de novo** com o tablado estreito (o roteiro `alpha-v2.txt` já está assim; gerado pelo `lab/criaturas/partes_roteiro.py` a partir do
+  despejo do teste e dos pares).
+- **O FPS da vitrine de 48 com a máquina sozinha**: o roteiro `alpha-v2-custo.txt` e o `devilsden_medir_criaturas` na run estão prontos; a medida
+  entrou na fila às 12:38 (o `maquina_sozinha.sh V2-p2 ... alpha-v2-custo`) atrás de um build inteiro do trem; o resultado são as linhas "a medida
+  do desenho" do `saida_alpha-v2-custo.log` na pasta de build do pacote. Até ela: o custo pela conta (3.15: ≤ 4.760 vértices por passada no
+  nível 0) e o medido da V1 (~40 a 55 ns por vértice: ~0,25 ms a criatura de perto).
 - **A pose de partida é PROPOSTA até a V3:** o rastejar procedural da V3 desliga com `AplicaFenotipo.posaAPartida(false)`; a pose de pé (a marca
   `DE_PE`) não foi fotografada.
 - **O que se mexe por quadro** (o broto que pulsa, a crosta que racha): o `AplicaFenotipo` só põe a pose; o resto fica para a V3.
