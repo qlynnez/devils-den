@@ -136,7 +136,7 @@ final class ComandosLootVeiculos {
 				.then(Commands.literal("quebrar").then(Commands.argument("pos", BlockPosArgument.blockPos())
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::quebrar))))
 				.then(Commands.literal("medir").then(Commands.argument("raio", IntegerArgumentType.integer(1, 32))
-						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::medir))))));
+						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::medir)))))));
 	}
 
 	// ------------------------------------------------------------------------------------ a vitrine
