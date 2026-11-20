@@ -246,7 +246,7 @@ public final class Esqueleto {
 			return dist(jw, t);
 		}
 		double[] dir = {dv[0] / d, dv[1] / d, dv[2] / d};
-		double dd = Math.max(Math.abs(l1 - l2) + 1e-3, Math.min((l1 + l2) * 0.999, d));
+		double dd = Math.max(Math.abs(l1 - l2) + 0.05 * Math.min(l1, l2), Math.min((l1 + l2) * 0.999, d));
 		double[] q = perpendicular(polo, dir);
 		double cos = Math.max(-1.0, Math.min(1.0, (l1 * l1 + dd * dd - l2 * l2) / (2.0 * l1 * dd)));
 		double sen = Math.sqrt(Math.max(0.0, 1.0 - cos * cos));
@@ -254,14 +254,20 @@ public final class Esqueleto {
 		// a parte de cima gira pelo PLANO DE DOBRA, não pelo arco mais curto: o plano da cadeia como está (o ombro, o cotovelo e o punho) vai
 		// para o plano da solução (o ombro, o cotovelo novo e o alvo). O arco mais curto perto de 180° (a cadeia pendurada para trás e o
 		// cotovelo para a frente) deixava o giro em volta do braço solto: a dobra virava de um quadro para o outro.
-		double[] g1 = alinhar(menos(jm, j0), cruz(menos(jm, j0), menos(jw, jm)), menos(e, j0), cruz(menos(e, j0), menos(t, e)), polo);
+		// o plano da solução é o de dir e q (q perpendicular a dir por construção: a normal dir × q nunca some, nem no braço esticado)
+		double[] wsol = cruz(dir, q);
+		double[] g1 = alinhar(menos(jm, j0), cruz(menos(jm, j0), menos(jw, jm)), menos(e, j0), wsol, polo);
 		this.girarNoMundo(segmentos[0], g1);
 		this.calcular();
+		// a parte de baixo gira em volta da normal do plano, pelo ângulo com sinal: o arco mais curto perto de 180° (o braço dobrado sobre si,
+		// o alvo perto do ombro) não tem eixo, e a dobra virava
 		double[] jm2 = this.piv[segmentos[m]];
 		double[] jw2 = this.piv[punho];
-		double[] g2 = arco(menos(jw2, jm2), menos(t, jm2), 1.0);
-		if (g2 != null) {
-			this.girarNoMundo(segmentos[m], g2);
+		double[] a = menos(jw2, jm2);
+		double[] b = menos(t, jm2);
+		double ang = Math.atan2(dot(cruz(a, b), wsol), dot(a, b));
+		if (Math.abs(ang) > 1e-9) {
+			this.girarNoMundo(segmentos[m], eixoAngulo(normal(wsol), ang));
 			this.calcular();
 		}
 		return dist(this.piv[punho], t);
@@ -445,6 +451,10 @@ public final class Esqueleto {
 
 	public static double[] aplicar(double[] m, double[] v) {
 		return new double[] {m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]};
+	}
+
+	public static double dot(double[] a, double[] b) {
+		return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 	}
 
 	public static double[] menos(double[] a, double[] b) {

@@ -140,6 +140,7 @@ class PassadaTest {
 		int viradas = 0;
 		int alcancaveis = 0;
 		String pior = "";
+		String ondeMaior = "";
 		List<String> relato = new ArrayList<>();
 		for (char forma : new char[] {'a', 'b', 'c'}) {
 			EsqueletoDoPlano ep = new EsqueletoDoPlano(AcoesDaCriaturaTest.plano(forma));
@@ -160,6 +161,17 @@ class PassadaTest {
 					double u = vPx * (q / 60.0) / dVolta;
 					ep.reiniciar();
 					ep.somar(rast, (float) ((u - Math.floor(u)) * rast.duracao()), 1.0);
+					// a cadeia que é apoio não leva o FK da base (o AnimadorDaCriatura: a pose do fenótipo, rígida)
+					for (Passada.Apoio apo : ap) {
+						int[] cad = ep.cadeia(apo.encaixe());
+						for (int k = 0; k <= cad.length; k++) {
+							int o = k < cad.length ? cad[k] : ep.punho(apo.encaixe());
+							double[] r = ep.repouso[o];
+							ep.esq.rx[o] = r[3];
+							ep.esq.ry[o] = r[4];
+							ep.esq.rz[o] = r[5];
+						}
+					}
 					ep.esq.calcular();
 					int raiz = ep.esq.indice("raiz");
 					double[] rr = ep.esq.rotacao(raiz).clone();
@@ -216,7 +228,12 @@ class PassadaTest {
 							}
 							double[][] pa = pontosAntes.get(enc);
 							for (int k = 0; k < pts.length; k++) {
-								maior = Math.max(maior, Esqueleto.dist(pts[k], pa[k]));
+								double passo = Esqueleto.dist(pts[k], pa[k]);
+								if (passo > maior) {
+									maior = passo;
+									ondeMaior = String.format(Locale.ROOT, "%c/%d/%s/ponto%d@%d (u %.3f, %d apoios, a cadeia de %d)", forma, s, enc, k, q, u,
+											esc.apoios().size(), cad.length);
+								}
 							}
 						}
 						antes.put(enc, n);
@@ -228,8 +245,66 @@ class PassadaTest {
 		System.out.printf(Locale.ROOT, "[V3] o rastejar a 5 blocos/s (300 genomas, 3 voltas, 60 qps): o punho a %.3f px do alvo alcançável (%d), "
 				+ "o maior passo de junta por quadro %.1f cm (a 24 qps: ~%.1f cm), %d viradas%n", erroMax, alcancaveis, maior * EsqueletoDoPlano.CM,
 				maior * EsqueletoDoPlano.CM * 2.5, viradas);
+		System.out.println("[V3] o maior passo de junta do rastejar: " + ondeMaior);
 		assertTrue(erroMax <= 0.3, "o punho longe do alvo alcançável: " + erroMax + " (" + pior + ")");
 		assertEquals(0, viradas, "juntas viradas: " + relato);
+	}
+
+	/** O rastro do braço c_d como apoio (a forma c, a semente 54 do teste): o alvo, a distância, o punho e a normal do cotovelo. */
+	@Test
+	void rastroDoBracoCurto() throws Exception {
+		Acao rast = EsqueletoDoPlano.acoes(null).get("rastejar");
+		EsqueletoDoPlano ep = new EsqueletoDoPlano(AcoesDaCriaturaTest.plano('c'));
+		Genoma g = Genomas.sortear(54 * 15485863L + 'c');
+		Genoma.Passo p = g.passo();
+		Passada.Escolha esc = Passada.escolher(g, Fenotipo.de(g), enc -> ep.cadeia(enc) != null && ep.visivel(ep.esq.nome(ep.cadeia(enc)[0])));
+		List<Passada.Apoio> ap = Passada.fases(esc.apoios(), p.ordem(), esc.manco(), g.semente());
+		double vPx = Passada.emPx(5.0, g.escala());
+		double sEf = Passada.passoEfetivo(p.comprimento(), vPx, p.noChao(), Passada.voltasMaximas(p.cadencia()));
+		double dVolta = Passada.porVolta(sEf, p.noChao());
+		double[] a = new double[4];
+		for (int q = 0; q <= 16; q++) {
+			double u = vPx * (q / 60.0) / dVolta;
+			ep.reiniciar();
+			ep.somar(rast, (float) ((u - Math.floor(u)) * rast.duracao()), 1.0);
+			for (Passada.Apoio apo : ap) {
+				int[] cad = ep.cadeia(apo.encaixe());
+				for (int k = 0; k <= cad.length; k++) {
+					int o = k < cad.length ? cad[k] : ep.punho(apo.encaixe());
+					ep.esq.rx[o] = ep.repouso[o][3];
+					ep.esq.ry[o] = ep.repouso[o][4];
+					ep.esq.rz[o] = ep.repouso[o][5];
+				}
+			}
+			ep.esq.calcular();
+			int raiz = ep.esq.indice("raiz");
+			double[] rr = ep.esq.rotacao(raiz).clone();
+			double[] pr = ep.esq.pivo(raiz).clone();
+			for (Passada.Apoio apo : ap) {
+				if (!apo.encaixe().equals("c_d")) {
+					continue;
+				}
+				int[] cad = ep.cadeia(apo.encaixe());
+				int punho = ep.punho(apo.encaixe());
+				double comp = comprimento(ep.esq, cad, punho);
+				double[] o = ep.esq.pivo(cad[0]);
+				double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rr), new double[] {o[0] - pr[0], o[1] - pr[1], o[2] - pr[2]});
+				double[] casa = new double[3];
+				double sk = Passada.aoAlcance(Passada.casa(apo.encaixe(), true), ombro, comp, sEf, casa);
+				double nk = Passada.noChaoDoApoio(p.noChao(), sEf, sk);
+				Passada.alvo(u, apo.fase(), nk, sk, p.altura(), casa, a);
+				double[] alvo = mais(pr, Esqueleto.aplicar(rr, new double[] {a[0], a[1], a[2]}));
+				double[] polo = Esqueleto.aplicar(rr, Passada.polo(apo.encaixe(), casa));
+				double[] l12 = partes(ep.esq, cad, punho);
+				double longe = Esqueleto.dist(alvo, o);
+				double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0);
+				double[][] n = ep.esq.normais(cad, punho);
+				double[] w = ep.esq.pivo(punho);
+				System.out.printf(Locale.ROOT, "[V3 rastro] q%2d u %.3f ombro (%.1f, %.1f, %.1f) casa (%.1f, %.1f, %.1f) alvo (%.1f, %.1f, %.1f) longe %.2f L1 %.2f L2 %.2f "
+						+ "erro %.2f punho (%.1f, %.1f, %.1f) n1 (%.2f, %.2f, %.2f) n2 (%.2f, %.2f, %.2f)%n", q, u, ombro[0], ombro[1], ombro[2], casa[0], casa[1], casa[2],
+						a[0], a[1], a[2], longe, l12[0], l12[1], erro, w[0], w[1], w[2], n[0][0], n[0][1], n[0][2], n[1][0], n[1][1], n[1][2]);
+			}
+		}
 	}
 
 	static double comprimento(Esqueleto q, int[] cad, int punho) {

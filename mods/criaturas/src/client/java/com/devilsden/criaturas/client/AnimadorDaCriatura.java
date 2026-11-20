@@ -119,8 +119,23 @@ public final class AnimadorDaCriatura {
 			guardadas[3 * i + 1] = p.yRot;
 			guardadas[3 * i + 2] = p.zRot;
 		}
+		// a cadeia que é APOIO não leva o FK da base (os braços da barriga do trailer se debatem no rastejar): o IK dela parte da pose do
+		// fenótipo, rígida; senão o plano de dobra de referência muda a cada quadro e o giro em volta do braço pula
+		float[] apoiosAntes = new float[s.cadeiasDeApoio.length * 3];
+		for (int i = 0; i < s.cadeiasDeApoio.length; i++) {
+			ModelPart p = e.partes[s.cadeiasDeApoio[i]];
+			apoiosAntes[3 * i] = p.xRot;
+			apoiosAntes[3 * i + 1] = p.yRot;
+			apoiosAntes[3 * i + 2] = p.zRot;
+		}
 		if (wBase > 1e-3F) {
 			base(modelo, s, andar, idade, wBase);
+		}
+		for (int i = 0; i < s.cadeiasDeApoio.length; i++) {
+			ModelPart p = e.partes[s.cadeiasDeApoio[i]];
+			p.xRot = apoiosAntes[3 * i];
+			p.yRot = apoiosAntes[3 * i + 1];
+			p.zRot = apoiosAntes[3 * i + 2];
 		}
 		if (!s.atual.base()) {
 			tocar(modelo, s.atual, idade, wAtual, criatura);
@@ -480,6 +495,8 @@ public final class AnimadorDaCriatura {
 		Map<String, Boolean> doTrailer = Map.of();
 		/** As partes das cadeias que não são as do trailer (os segmentos e a mão): a ação assada não mexe nelas. */
 		int[] fixas = new int[0];
+		/** As partes das cadeias que são apoio (os segmentos e o punho): o FK da base não mexe nelas. */
+		int[] cadeiasDeApoio = new int[0];
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
 		double ultimoZ;
@@ -538,6 +555,18 @@ public final class AnimadorDaCriatura {
 				}
 			}
 			this.fixas = fx.stream().mapToInt(Integer::intValue).toArray();
+			List<Integer> ca = new ArrayList<>();
+			for (String enc : esc.apoios()) {
+				int[] cad = e.cadeias.get(enc);
+				Integer punho = e.punhos.get(enc);
+				if (cad != null && punho != null) {
+					for (int i : cad) {
+						ca.add(i);
+					}
+					ca.add(punho);
+				}
+			}
+			this.cadeiasDeApoio = ca.stream().mapToInt(Integer::intValue).toArray();
 			this.casas = new double[esc.apoios().size()][];
 			this.polos = new double[esc.apoios().size()][];
 			this.comprimentos = new double[esc.apoios().size()];
