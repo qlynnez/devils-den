@@ -139,6 +139,7 @@ class PassadaTest {
 		double erroMax = 0.0;
 		int viradas = 0;
 		int alcancaveis = 0;
+		String pior = "";
 		List<String> relato = new ArrayList<>();
 		for (char forma : new char[] {'a', 'b', 'c'}) {
 			EsqueletoDoPlano ep = new EsqueletoDoPlano(AcoesDaCriaturaTest.plano(forma));
@@ -182,10 +183,15 @@ class PassadaTest {
 						double[] alvo = mais(pr, Esqueleto.aplicar(rr, new double[] {a[0], a[1], a[2]}));
 						double[] polo = Esqueleto.aplicar(rr, Passada.polo(apo.encaixe(), casa));
 						double longe = Esqueleto.dist(alvo, ep.esq.pivo(cad[0]));
+						double[] l12 = partes(ep.esq, cad, punho);
 						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0);
-						if (longe <= 0.97 * comp) {
+						// alcançável: nem longe demais (a cadeia esticada) nem perto demais (a parte maior dobrada sobre a menor)
+						if (longe <= 0.97 * comp && longe >= Math.abs(l12[0] - l12[1]) + 0.2) {
 							alcancaveis++;
-							erroMax = Math.max(erroMax, erro);
+							if (erro > erroMax) {
+								erroMax = erro;
+								pior = String.format(Locale.ROOT, "%c/%d/%s: a %.2f px do ombro, L1 %.2f, L2 %.2f", forma, s, apo.encaixe(), longe, l12[0], l12[1]);
+							}
 						}
 					}
 					for (String enc : esc.apoios()) {
@@ -222,7 +228,7 @@ class PassadaTest {
 		System.out.printf(Locale.ROOT, "[V3] o rastejar a 5 blocos/s (300 genomas, 3 voltas, 60 qps): o punho a %.3f px do alvo alcançável (%d), "
 				+ "o maior passo de junta por quadro %.1f cm (a 24 qps: ~%.1f cm), %d viradas%n", erroMax, alcancaveis, maior * EsqueletoDoPlano.CM,
 				maior * EsqueletoDoPlano.CM * 2.5, viradas);
-		assertTrue(erroMax <= 0.3, "o punho longe do alvo alcançável: " + erroMax);
+		assertTrue(erroMax <= 0.3, "o punho longe do alvo alcançável: " + erroMax + " (" + pior + ")");
 		assertEquals(0, viradas, "juntas viradas: " + relato);
 	}
 
@@ -232,6 +238,15 @@ class PassadaTest {
 		}
 		int m = (cad.length + 1) / 2;
 		return Esqueleto.dist(q.pivo(cad[m]), q.pivo(cad[0])) + Esqueleto.dist(q.pivo(punho), q.pivo(cad[m]));
+	}
+
+	/** As duas partes do IK (a de cima e a de baixo), px. */
+	static double[] partes(Esqueleto q, int[] cad, int punho) {
+		if (cad.length == 1) {
+			return new double[] {Esqueleto.dist(q.pivo(punho), q.pivo(cad[0])), 0.0};
+		}
+		int m = (cad.length + 1) / 2;
+		return new double[] {Esqueleto.dist(q.pivo(cad[m]), q.pivo(cad[0])), Esqueleto.dist(q.pivo(punho), q.pivo(cad[m]))};
 	}
 
 	static double[] mais(double[] a, double[] b) {
