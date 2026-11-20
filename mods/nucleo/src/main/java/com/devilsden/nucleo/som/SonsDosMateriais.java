@@ -51,11 +51,13 @@ public final class SonsDosMateriais {
 	public static final SoundType PAPEL = new SoundType(1.0F, 1.0F, SoundEvents.BOOK_PAGE_TURN, SoundEvents.BOOK_PAGE_TURN, SoundEvents.BOOK_PUT,
 			SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundEvents.BOOK_PUT);
 	/**
-	 * A BORRACHA (os pneus, o toco de cabo, a correia da mineradora): o barro compactado do jogo (o PACKED_MUD, o baque surdo) no tom 0,9, mais
-	 * grave. PROPOSTA a ouvir.
+	 * A BORRACHA (os pneus, o toco de cabo, a correia da mineradora, o calço de roda): o tijolo de barro do jogo (o MUD_BRICKS, o baque abafado
+	 * e curto) no tom 0,85, mais grave. O ponto de partida da pesquisa era o PACKED_MUD, mas o passo dele quase não se ouve: medido
+	 * (lab/som_dos_materiais.py, o nível ponderado A), fica ~12 dB abaixo do passo da pedra (o arquivo dele tem o volume 0,3 e só graves).
+	 * PROPOSTA a ouvir.
 	 */
-	public static final SoundType BORRACHA = new SoundType(1.0F, 0.9F, SoundEvents.PACKED_MUD_BREAK, SoundEvents.PACKED_MUD_STEP,
-			SoundEvents.PACKED_MUD_PLACE, SoundEvents.PACKED_MUD_HIT, SoundEvents.PACKED_MUD_FALL);
+	public static final SoundType BORRACHA = new SoundType(1.0F, 0.85F, SoundEvents.MUD_BRICKS_BREAK, SoundEvents.MUD_BRICKS_STEP,
+			SoundEvents.MUD_BRICKS_PLACE, SoundEvents.MUD_BRICKS_HIT, SoundEvents.MUD_BRICKS_FALL);
 	/**
 	 * O SACO e a sacola plástica (os sacos de lixo, a sacola rasgada, o filme): o passo, o bater e o cair da lã (o macio, a tabela da pesquisa:
 	 * "WOOL, por enquanto"); o quebrar é a bolsa que esvazia (o saco que rasga e espalha) e o pôr é a bolsa que recebe. PROPOSTA a ouvir; o som
@@ -66,10 +68,10 @@ public final class SonsDosMateriais {
 	/**
 	 * O VIDRO (o balcão de vidro, o box, o espelho, as garrafas quebradas, os cacos de vidro): o do jogo (o GLASS) pisa a pedra (o
 	 * block.glass.step são os arquivos de step/stone), e os cacos e as garrafas no chão não soariam vidro. Aqui o passo é o estilhaçar do vidro
-	 * (o GLASS_BREAK, baixinho: o volume 0,6 põe o passo no nível do da madeira); o quebrar, o pôr, o bater e o cair seguem os do jogo.
+	 * (o GLASS_BREAK, baixinho: o volume 0,4 põe o passo no nível do da madeira, medido); o quebrar, o pôr, o bater e o cair seguem os do jogo.
 	 * PROPOSTA a ouvir. A vidraça das Ruínas segue no GLASS do jogo (o "fica": nela não se pisa).
 	 */
-	public static final SoundType VIDRO = new SoundType(0.6F, 1.0F, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_PLACE,
+	public static final SoundType VIDRO = new SoundType(0.4F, 1.0F, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_PLACE,
 			SoundEvents.GLASS_HIT, SoundEvents.GLASS_FALL);
 
 	/** As tags {@code devilsden_nucleo:som/<material>} (o nome do material em minúsculas), na ordem do enum. */
@@ -135,7 +137,7 @@ public final class SonsDosMateriais {
 			case VIDRO -> SoundEvents.GLASS_HIT;
 			case PLASTICO -> SoundEvents.SCAFFOLDING_HIT;
 			case PAPEL -> SoundEvents.CHISELED_BOOKSHELF_PICKUP;
-			case BORRACHA -> SoundEvents.PACKED_MUD_HIT;
+			case BORRACHA -> SoundEvents.MUD_BRICKS_HIT;
 			case ENTULHO -> SoundEvents.STONE_HIT;
 			case SACO -> SoundEvents.BUNDLE_REMOVE_ONE;
 			case METAL_AGUDO -> SoundEvents.BARREL_OPEN;
@@ -157,7 +159,7 @@ public final class SonsDosMateriais {
 			case VIDRO -> SoundEvents.GLASS_PLACE;
 			case PLASTICO -> SoundEvents.SCAFFOLDING_PLACE;
 			case PAPEL -> SoundEvents.CHISELED_BOOKSHELF_INSERT;
-			case BORRACHA -> SoundEvents.PACKED_MUD_PLACE;
+			case BORRACHA -> SoundEvents.MUD_BRICKS_PLACE;
 			case ENTULHO -> SoundEvents.STONE_PLACE;
 			case SACO -> SoundEvents.BUNDLE_INSERT;
 			case METAL_AGUDO -> SoundEvents.BARREL_CLOSE;
