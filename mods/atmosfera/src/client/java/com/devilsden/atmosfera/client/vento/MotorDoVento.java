@@ -532,7 +532,8 @@ public final class MotorDoVento {
 		rajadasTocadas++;
 		if (registro) {
 			LOG.info("[vento] rajada {} ({}) a {} blocos, volume {}, tom {}; {}; taxa {}/min", r.id(), r.tipo(), f1(onde.distanceTo(olhos)),
-					f2(volume), f2(tom), !aoArLivre && abertura != null && e < 0.5F ? "na abertura" : "ao ar livre", f1(taxa));
+					f2(volume), f2(tom), !aoArLivre && abertura != null && e < 0.5F ? "na abertura" : aoArLivre ? "ao ar livre"
+							: "lá fora (o jogador debaixo de teto)", f1(taxa));
 		}
 	}
 
