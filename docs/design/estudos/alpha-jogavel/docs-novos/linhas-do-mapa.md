@@ -32,3 +32,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
 - "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
 | [[22-o-loot]] | o loot da Alpha jogável (a frente L0, 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`) |
 ```
+
+## A V6, os sons da criatura (20/11/2026)
+
+```
+- "como a criatura soa (a voz pelo genoma, as 3 camadas pela distância, a silenciosa, os passos com o material do chão), de onde vêm os
+  sons e como se troca um som (o portão da licença, a Q15)?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável: nesta versão, os sons da criatura (a V6, 20/11/2026: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma; os passos com o material do chão; as tomadas do ElevenLabs cortadas pelo `lab/sons_da_criatura.py` a partir da lista `lab/criaturas/sons_da_criatura.json`, 159 .ogg com os créditos) e o portão da licença (o `--portao`: o zip publicado só com o sim do dono; a reserva CC0 e a dos sons do jogo por referência) |
+```
