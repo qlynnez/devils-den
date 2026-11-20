@@ -65,12 +65,18 @@ comando dd vidro ir furado 0 frente 6 0 loja
 sincronizar 4000
 esperar 200
 foto g0_vidro_loja
-# G0.11 as águas tingidas (a água contaminada da Floresta Morta)
-comando dd ir_bioma devilsden_terra:floresta_morta 45 30 50
-sincronizar 8000
-comando dd ir_fluido devilsden_terra:agua_contaminada 32 10 0 55
-sincronizar 12000
-esperar 300
+# G0.11 as águas tingidas: a busca na Floresta Morta (dd ir_fluido ...agua_contaminada 32) não achou nenhuma a 32 chunks (a 1ª rodada,
+# 20/11/2026); duas poças postas à mão no ermo, num tanque de concreto (a contaminada à esquerda, a radioativa à direita), vistas de cima
+comando dd ir 320 380 2 0 0
+sincronizar 4000
+esperar 200
+comando fill ~1 ~-2 ~2 ~17 ~-1 ~10 devilsden_ruinas:concreto
+comando fill ~1 ~ ~2 ~17 ~4 ~10 air
+comando fill ~2 ~-1 ~3 ~8 ~-1 ~9 devilsden_terra:agua_contaminada
+comando fill ~10 ~-1 ~3 ~16 ~-1 ~9 devilsden_terra:agua_radioativa
+comando tp @s ~9 ~6 ~-5 0 40
+sincronizar 200
+esperar 200
 foto g0_agua
 # G0.13 a tempestade de areia (só no deserto): a vista a 9 blocos; 1 s depois de parar e 10 s depois (o corte por neblina do Sodium)
 comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
