@@ -273,4 +273,57 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
   sounds.json (os 24, a legenda nas duas línguas, sem o `ambient.`), a tag dos 5 biomas. O `test_vento.py` conta o `ruina.humor` fora
   dos 3 eventos de hoje.
 
+### 1.12 As provas do pacote 2
+
+- **O JUnit** (a vaga leve, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`): as 8 classes do pacote
+  `vento`, 38 casos, mais o `NeblinaDaManhaTest` e o `AgendaTest` de antes. O que cada uma confere (o mínimo e o teto da lista, a S2.6 a
+  S2.15):
+
+  | a classe | o que confere | o medido (20/11/2026) |
+  |---|---|---|
+  | `CatalogoDoVentoTest` | o manifesto de verdade: 24 + 3 + 36, o cruzamento 80, cada evento no sounds.json, o `ambient.` na cama, a paleta cobrindo a tag `vento`, o calmo fora na tempestade | passa (6 casos) |
+  | `CamaDoVentoTest` | 10.000 sorteios por bioma sem os 4 últimos nem o par, os 24 aparecendo; nenhum calmo na tempestade; 10 min com a noite entrando: o cruzamento, nenhum buraco, nunca 3 juntos; a pausa (`dt` 0) sem andar nem começar; a parada que guarda a memória | os 4 biomas: o mais raro saiu 156 a 206 vezes em 10.000, o mais comum 586 a 614; em 10 min com a noite: 22 segmentos, 17 diferentes, o cruzamento de 79,06 a 79,98 tiques do arquivo |
+  | `RelogioDoVentoTest` | 20 tiques por segundo; 0 em 10 s de pausa; o engasgo de 3 s conta 60; o tempo que volta não conta | exato |
+  | `ExposicaoTest` | ao ar livre 1; fechado 0 (a = 0,5 sob 2 blocos de teto, 0 sob 16); na porta de 0,4 a 0,6; caindo com a distância e subindo com as abertas; a potência igual | exato |
+  | `RuidoSuaveTest` | 18 curvas de 10 min (os períodos de 8, 12 e 20 s): de < 0,1 a > 0,9, o passo ≤ 0,03 por tique; a mesma semente, a mesma curva | todas de 0,000 a 1,000 (o esticão de 1,5 prende ~8% do tempo na ponta); o maior passo 0,006 a 0,022 |
+  | `RajadasTest` | 20.000 intervalos: a média a ± 5% e o coeficiente de variação de 0,9 a 1,1 (1,5, 3, 5 e 18 por minuto); nenhuma das 12 últimas e as 36 aparecendo; mais com areia na tempestade de areia | a média de 795 a 800 tiques (1,5/min), 402 (3/min), 236 (5/min), 67 (18/min); o CV de 0,997 a 1,008 |
+  | `QuedaDoVentoTest` | o aviso (0,85): de 6 a 12 dB em 40 a 80 tiques (200 sementes); a queda sem caçada e a volta a 0; nunca > 12 dB fora do presságio; o presságio: o ganho 0 em ≤ 100 tiques e a volta; o chamado: 0 às 11.500, de 4 a 8 dB às 11.800, 0 às 12.200 (60 dias); de dia, nada; a pausa não mexe | o aviso de 9,61 a 12,00 dB, o ataque de 40 a 80 tiques (200 sementes espalhadas); o presságio: o ganho 0 em 57 a 92 tiques (50) |
+  | `HoraEClimaDoVentoTest` | a noite sem pulo (≤ 0,002 por tique); o tom da noite de 0,85 a 0,9, um por noite; as janelas da música; V de 0,5 a 1,0 | exato |
+
+- **A suíte do lab** (`python -m pytest lab/vento -q -p no:cacheprovider`): 22 casos (os 16 do pacote 1 e os 6 do humor), todos passam
+  (20/11/2026).
+- **A rodada** (`mods/dev/roteiros/alpha-s2p2.txt`, o mundo `teste_alpha_s2`): RODADA_RESULTADO
+- **A gravação de 10 min** (o roteiro `mods/dev/roteiros/alpha-s2p2-wav.txt`, o mundo `teste_alpha_s2_wav`: o leito seco ao meio-dia,
+  10 min ao ar livre e 3 min numa caixa fechada, com o registro `[vento]` ligado): NÃO FEITA neste pacote. Ela pede a `maquina_sozinha.sh`
+  e o `som_wav.sh` (o WAV do jogo inteiro), e a análise é a da E1, o pacote 2 (o `lab/analisa_som.py`, em obra): o integrador combina.
+  O critério é o da seção 1.4 (pela textura; o envelope informado).
+
+### 1.13 O que não foi feito (o pacote 2)
+
+- **A gravação de 10 min no jogo e o kit de escuta do dono** (o vento antes, o `ambiente.vento` pelo `/playsound`, e depois): o roteiro
+  está pronto; a medida é da E1 com a máquina sozinha (o integrador combina). Até lá, os números do motor são PROPOSTA.
+- **O alarme falso PRÓPRIO do vento:** não há. O vento só cai sem caçada quando o diretor manda (a queda sem caçada, 0,7 por 4 a 8 s,
+  ≤ 1 a cada 3 min: a V5). Sem a V5 no main, o motor nunca cai de noite (só o chamado, pelo relógio).
+- **A rajada na abertura com o Sound Physics** (a S1): o motor já põe a rajada na abertura quando o jogador está dentro; o eco e o
+  abafado dela são da S1. A linha `tempestade.rajada=0` do `sound_rates` da S1 perde o sentido (o evento não toca mais).
+- **Os detalhes do mundo** (a chapa batendo, a corrente, a placa, o vidro): fora do pedido S2 (a camada D da pesquisa); os que têm voz
+  nunca saem do código.
+- **O fade da música** no pôr do sol: o jogo não tem; o corte é seco quando uma música ainda toca às 12.000 (o fim da tarde sem música
+  nova deixa isso raro).
+
+### 1.14 Onde quebra, e o que conferir antes de mexer (o motor)
+
+- **O vento mudo:** o manifesto não carregou (o log "[vento] o manifesto do vento não carregou"; o `ddc som` diz "SEM o manifesto"); o
+  Ambiente ou o geral em 0; o bioma fora da tag `vento`; o fundo (fechado, com mais de 16 blocos de teto); o canal que faltou ("[vento]
+  sem canal" no log; os canais da F3 no `ddc som`).
+- **A pausa:** o motor não faz nada com o `isPaused()`. No jogo em rede (o servidor de fora), a pausa não pausa o jogo nem o som: o
+  motor segue, como o resto.
+- **Mudar a duração dos segmentos** (o gerador) não pede código: o motor lê os tiques do manifesto. Mudar o cruzamento pede o gerador e
+  o manifesto juntos (as pontas de 4 s são do arquivo).
+- **A V5 mudar as horas** (o chamado, o presságio) ou os níveis do Medo: as constantes da `QuedaDoVento` mudam junto (o contrato, a 1.9).
+- **Bioma novo na tag `vento`:** o motor toca nele com a paleta do manifesto (a linha nova na `PALETA` do gerador); sem a linha, o peso 1
+  em tudo (o `CatalogoDoVento.pesos`).
+- **A exposição errada** (o vento de fora dentro de casa): a parede que não barra o movimento (a folha, a grade, a cerca) não conta. O
+  `ddc som` mostra `e`, `a`, as direções abertas e a abertura.
+
 Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
