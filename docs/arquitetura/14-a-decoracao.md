@@ -1327,8 +1327,8 @@ PROPOSTA do agente.
 - **As provas:** o `LootNosMoveisTest` (os 25 papel × nível com móvel com a tabela; o vazio pelo desenho nunca com tabela; a chance medida
   a até 3 pontos da conta; o cofre fechado de 70 a 90%; os guardados com a tabela por casa de 0,5 a 8; os ids da L0 que cabem no móvel; a
   mesma resposta em qualquer ordem; a lista dos móveis intacta; a conta pura da rede).
-- ⚑ **O contrato com o pacote 2:** o `GuardaDaMobilia.vazioPeloDesenho(m, estado, variante)` deles é a regra do vazio; quando entrar, o
-  `LootNosMoveis.vazioPeloDesenho` só o chama (hoje, a mesma regra para os 19).
+- ⚑ **O contrato com o pacote 2:** a regra do vazio é o `GuardaDaMobilia.vazioPeloDesenho(m, estado, variante)` deles (os 19 e as
+  variantes dos guardados novos); o `LootNosMoveis.vazioPeloDesenho` só o chama (a costura do merge do `alpha-l1p2`, 20/11/2026).
 ## Os móveis que guardam (a L1 da Alpha jogável, o pacote 2, 20/11/2026)
 O pedido do dono: "Todos os blocos de decoração que, teoricamente, conseguem guardar um item dentro deles também vão ter loot" e "eu quero que
 ele não seja capaz de dormir" (`docs/design/03-alpha-jogavel.md`). A lista, móvel a móvel com o porquê, é a

@@ -150,24 +150,13 @@ public final class LootNosMoveis {
 	// ------------------------------------------------------------------------------------------------------------------- a conta
 
 	/**
-	 * O vazio pelo desenho: o estado aberto, tombado ou quebrado, e a variante desenhada aberta ou arrombada (o armário de aço 2 e 3, o de
-	 * bombeiro 3 e 4, o baú de brinquedos 4 a 11, o guarda-volumes 6 a 11, a geladeira de vacinas 1, o cofre 0 a 3). ⚑ O contrato com o
-	 * pacote 2 (o integrador, 20/11/2026): o GuardaDaMobilia.vazioPeloDesenho(m, estado, variante) dele é a regra (com as variantes dos
-	 * guardados novos); quando ele entrar no ramo, este método só chama o de lá. Até lá, a mesma regra para os 19 de hoje.
+	 * O vazio pelo desenho: o estado aberto, tombado ou quebrado, e a variante desenhada aberta, arrombada ou sem o que guardar (o armário de
+	 * aço 2 e 3, o de bombeiro 3 e 4, o baú de brinquedos 4 a 11, o guarda-volumes 6 a 11, a geladeira de vacinas 1, o cofre 0 a 3 e as dos
+	 * guardados novos). ⚑ O contrato com o pacote 2 (o integrador, 20/11/2026): a regra é a do GuardaDaMobilia.vazioPeloDesenho (a costura do
+	 * merge do alpha-l1p2, 20/11/2026; antes, a mesma regra para os 19 morava aqui).
 	 */
 	public static boolean vazioPeloDesenho(Mobilia m, Mobilia.Estado e, int variante) {
-		if (e != Mobilia.Estado.INTEIRO && e != Mobilia.Estado.GASTO) {
-			return true;
-		}
-		return switch (m) {
-			case ARMARIO_DE_ACO -> variante == 2 || variante == 3;
-			case ARMARIO_DE_BOMBEIRO -> variante == 3 || variante == 4;
-			case BAU_DE_BRINQUEDOS -> variante >= 4;
-			case GUARDA_VOLUMES -> variante >= 6;
-			case GELADEIRA_DE_VACINAS -> variante == 1;
-			case COFRE_ARROMBADO -> variante != COFRE_FECHADO;
-			default -> false;
-		};
+		return GuardaDaMobilia.vazioPeloDesenho(m, e, variante);
 	}
 
 	/** O quanto da chance a variante fechada deixa: a metade no guarda-volumes metade arrombado (as variantes 3 a 5); o resto, inteira. */
