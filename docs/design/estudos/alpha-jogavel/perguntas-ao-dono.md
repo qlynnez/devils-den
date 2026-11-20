@@ -36,6 +36,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 | Q15 | Os sons do ElevenLabs no pack publicado, com o crédito "elevenlabs.io"? E o senhor gera mais tomadas? | no jogo de teste sim; no publicado só com o sim | não começou |
 | Q23 | O senhor joga um mundo novo por 3 noites (~1 h) por volta de 21-22/11, com 3 notas por noite, por voz | sim | quando o anel 1 estiver no main |
 | Q28 | A música do Minecraft sai à noite | sai | não começou |
+| **nova** | O fogo que o JOGADOR acende pode queimar as vilas de madeira que o mundo gerou (a madeira morta, de 200 anos)? Hoje o fogo do jogo queima madeira; a regra "nada gerado aceso" é do mundo, não do jogador | pode (é o jogo) | o abrigo (a V4) anotou a dúvida |
 
 ## O loot (já feito com o padrão)
 
