@@ -619,7 +619,7 @@ bolsas) com os itens exclusivos do modpack; a lógica de onde e quantos é o que
   grava). ⚑ Desde a Alpha jogável (a frente L0, 19/11/2026: "puramente [...] espadas, armadura e comida", o pedido do dono), os 14 ids são
   os mesmos e cada um é a MISTURA dos papéis do lugar (comida, roupa, arma, geral, remédio, no nível do prédio): só a comida do jogo, as
   espadas, as armaduras e o escudo, sempre gastos; o balde de água e as sementes, raros, só na comida. As tabelas de antes (o papel, o
-  barbante, a vela, as pepitas, as ferramentas, os discos) saíram. As categorias, os pesos e as faixas estão em [[22-o-loot]].
+  barbante, a vela, as pepitas, as ferramentas, os discos) saíram. As categorias, os pesos e as faixas estão no doc 22 (em `docs/design/estudos/alpha-jogavel/docs-novos/22-o-loot.md` até a Q8).
 
 ### Os blocos das vilas (M3b, M3c1 e M3c2)
 - **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
