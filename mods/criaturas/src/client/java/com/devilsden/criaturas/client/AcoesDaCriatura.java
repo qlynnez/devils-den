@@ -110,6 +110,9 @@ public final class AcoesDaCriatura implements SimpleSynchronousResourceReloadLis
 		gat.replaceAll((k, v) -> List.copyOf(v));
 		porNome = Map.copyOf(lidas);
 		porGatilho = Map.copyOf(gat);
+		// o contrato com a V2 (pacote 2, 20/11/2026): com as ações lidas, o animador posa a criatura inteira e a pose de partida do fenótipo
+		// sai (a conta dela, o assento e o jeito dos braços soltos, o animador reaproveita sobre o rastejar dele)
+		AplicaFenotipo.posaAPartida(primeira("andar") == null);
 		StringJoiner quais = new StringJoiner(", ");
 		for (Pronta p : lidas.values()) {
 			quais.add(p.acao().nome() + " " + String.format(java.util.Locale.ROOT, "%.2f", p.acao().duracao()) + " s");

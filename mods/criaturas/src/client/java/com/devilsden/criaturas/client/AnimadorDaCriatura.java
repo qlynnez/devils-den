@@ -101,6 +101,9 @@ public final class AnimadorDaCriatura {
 		if (s.topo != topo) {
 			s.configurar(criatura, e, topo, semente);
 		}
+		if (s.assento == null) {
+			s.posturaDaV2(modelo, e, criatura, andar);
+		}
 		s.relogio(criatura, idade);
 		s.trocar(desejada(criatura, s, idade, semente), idade);
 		modelo.pose(null);
@@ -136,6 +139,18 @@ public final class AnimadorDaCriatura {
 			p.xRot = apoiosAntes[3 * i];
 			p.yRot = apoiosAntes[3 * i + 1];
 			p.zRot = apoiosAntes[3 * i + 2];
+		}
+		// a conta da V2 sobre o rastejar (a postura): o assento (a altura da raiz) e o jeito dos braços que não pisam, com o peso da base
+		s.assentoAgora = wBase > 1e-3F ? s.assento[1] * wBase : 0.0F;
+		if (wBase > 1e-3F && e.raiz >= 0) {
+			e.partes[e.raiz].y += s.assentoAgora;
+			for (Map.Entry<Integer, float[]> d : s.jeitos.entrySet()) {
+				ModelPart p = e.partes[d.getKey()];
+				float[] v = d.getValue();
+				p.xRot += v[3] * wBase;
+				p.yRot += v[4] * wBase;
+				p.zRot += v[5] * wBase;
+			}
 		}
 		if (!s.atual.base()) {
 			tocar(modelo, s.atual, idade, wAtual, criatura);
@@ -340,7 +355,7 @@ public final class AnimadorDaCriatura {
 				double nk = Passada.noChaoDoApoio(passo.noChao(), s.sAtual, s.passos[k]);
 				Passada.alvo(s.u, ap.fase(), nk, s.passos[k] * s.wAndar, passo.altura() * s.wAndar, s.casasAj[k], a);
 			}
-			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1], a[2]);
+			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1] - s.assentoAgora, a[2]);
 			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
 			q.ik(cad, punho, alvo, polo, peso);
 			double phi = Math.toRadians(ap.perna() ? 25.0 * a[3] : -85.0 + 45.0 * a[3]);
@@ -497,6 +512,12 @@ public final class AnimadorDaCriatura {
 		int[] fixas = new int[0];
 		/** As partes das cadeias que são apoio (os segmentos e o punho): o FK da base não mexe nelas. */
 		int[] cadeiasDeApoio = new int[0];
+		/** O assento da V2 sobre o rastejar (o delta da raiz: x, y, z em px; xRot, yRot, zRot); null até o 1º quadro da árvore. */
+		float[] assento;
+		/** O assento deste quadro (× o peso da base): os alvos dos apoios o descontam (o chão de verdade não sobe com a raiz). */
+		float assentoAgora;
+		/** O jeito da V2 de cada parte dos braços que não pisam (o índice da parte → o delta). */
+		Map<Integer, float[]> jeitos = Map.of();
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
 		double ultimoZ;
@@ -527,6 +548,7 @@ public final class AnimadorDaCriatura {
 		void configurar(CriaturaDoVirus c, Estrutura e, ModelPart topo, long semente) {
 			this.topo = topo;
 			this.semente = semente;
+			this.assento = null;
 			Genoma g = c.genoma();
 			Fenotipo f;
 			try {
@@ -579,6 +601,81 @@ public final class AnimadorDaCriatura {
 				this.polos[k] = Passada.polo(enc, this.casas[k]);
 			}
 			this.escolherEspera();
+		}
+
+		/**
+		 * A POSTURA DA V2 (a {@code MontagemDoFenotipo.postura}, a conta pura dela) sobre o rastejar do animador no começo da volta: o corpo posto
+		 * como a V2 o lê (os pais e as caixas pelo {@code visit} da árvore), a postura, e as partes devolvidas como estavam. Ficam o ASSENTO (só a
+		 * altura da raiz: nada enterrado, nada flutuando, a regra do dono) e o JEITO dos braços inteiros que não pisam (o erguido, o para a frente,
+		 * o caído, o encolhido); os apoios são do IK do animador. Uma vez por árvore.
+		 */
+		void posturaDaV2(ModeloDaCriatura modelo, Estrutura e, CriaturaDoVirus c, AcoesDaCriatura.Pronta andar) {
+			this.assento = new float[6];
+			this.jeitos = Map.of();
+			float[][] antes = new float[e.partes.length][];
+			for (int i = 0; i < e.partes.length; i++) {
+				ModelPart p = e.partes[i];
+				antes[i] = new float[] {p.x, p.y, p.z, p.xRot, p.yRot, p.zRot};
+			}
+			try {
+				KeyframeAnimations.animate(modelo, andar.definicao(), 0L, 1.0F, VETOR);
+				ArvoreDaCriatura arvore = CacheDeArvores.de(c);
+				Map<String, String> pais = new HashMap<>();
+				Map<String, List<float[]>> caixas = new HashMap<>();
+				arvore.topo.visit(new com.mojang.blaze3d.vertex.PoseStack(), (pose, caminho, indice, cubo) -> {
+					String pai = null;
+					for (String n : caminho.split("/")) {
+						if (n.isEmpty()) {
+							continue;
+						}
+						pais.putIfAbsent(n, pai);
+						pai = n;
+					}
+					if (pai != null) {
+						caixas.computeIfAbsent(pai, k -> new ArrayList<>()).add(new float[] {cubo.minX, cubo.minY, cubo.minZ, cubo.maxX, cubo.maxY, cubo.maxZ});
+					}
+				});
+				Map<String, com.devilsden.criaturas.corpo.MontagemDoFenotipo.No> corpo = new HashMap<>();
+				for (Map.Entry<String, String> pe : pais.entrySet()) {
+					ModelPart p = modelo.parte(pe.getKey()).orElse(null);
+					if (p != null) {
+						corpo.put(pe.getKey(), new com.devilsden.criaturas.corpo.MontagemDoFenotipo.No(pe.getValue(), p.x, p.y, p.z, p.xRot, p.yRot, p.zRot,
+								p.xScale, p.yScale, p.zScale, p.visible, p.skipDraw, caixas.getOrDefault(pe.getKey(), List.of())));
+					}
+				}
+				Map<String, float[]> d = com.devilsden.criaturas.corpo.MontagemDoFenotipo.postura(corpo, c.genoma(), Fenotipo.de(c.genoma(), c.volta()),
+						false);
+				float[] r = d.get(Ossos.RAIZ);
+				if (r != null) {
+					this.assento = new float[] {0.0F, r[1], 0.0F, 0.0F, 0.0F, 0.0F};
+				}
+				Map<Integer, float[]> j = new HashMap<>();
+				for (String enc : this.soltos) {
+					for (Map.Entry<String, float[]> x : d.entrySet()) {
+						if (Acao.daCadeia(x.getKey(), enc)) {
+							int i = e.esq.indice(x.getKey());
+							if (i >= 0) {
+								j.put(i, x.getValue());
+							}
+						}
+					}
+				}
+				this.jeitos = Map.copyOf(j);
+			} catch (RuntimeException ex) {
+				com.devilsden.criaturas.DevilsDenCriaturas.LOGGER.error("[{}] a postura da V2 sobre o rastejar (a semente {}) não saiu: {}",
+						com.devilsden.criaturas.DevilsDenCriaturas.MOD_ID, c.getSemente(), ex.toString());
+			} finally {
+				for (int i = 0; i < e.partes.length; i++) {
+					ModelPart p = e.partes[i];
+					float[] a = antes[i];
+					p.x = a[0];
+					p.y = a[1];
+					p.z = a[2];
+					p.xRot = a[3];
+					p.yRot = a[4];
+					p.zRot = a[5];
+				}
+			}
 		}
 
 		/** O relógio: a fase do jogo (quando começou), as marcas, a velocidade de verdade e a fase do passo. */
