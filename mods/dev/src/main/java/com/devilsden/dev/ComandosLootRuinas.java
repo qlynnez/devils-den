@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -50,7 +51,8 @@ import net.minecraft.world.phys.Vec3;
  * conferir, nem das outras frentes, moveis e veiculos, se repete aqui).
  * <pre>
  * /dd loot ruinas                       os 23 candidatos (guarda ou não, a tabela, a chance e a razão), no log
- * /dd loot ruinas achar ID RAIO [VALOR] o lugar que guarda do ID mais perto (a RAIO chunks, até 8, gerando o que faltar; com VALOR, a forma
+ * /dd loot ruinas achar ID RAIO [VALOR] o lugar que guarda do ID mais perto (a RAIO chunks, até 16: os 2 anéis de perto gerados se faltam, os
+ *                                       outros só se carregados; com VALOR, a forma
  *                                       com esse valor: "seca", "0"...): o jogador a 3 blocos da frente dele, olhando para o bloco-chave
  * /dd loot ruinas revirar [CHANCE]      vasculha o lugar que o jogador olha (ou o do último achar), como o clique; com CHANCE (0 a 100), a
  *                                       chance no lugar da da lista; diz o que soltou e a marca do chunk
@@ -75,7 +77,7 @@ final class ComandosLootRuinas {
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("loot").then(Commands.literal("ruinas")
 				.executes(ComandosLootRuinas::lista)
 				.then(Commands.literal("achar").then(Commands.argument("id", StringArgumentType.word())
-						.then(Commands.argument("raio_chunks", IntegerArgumentType.integer(0, 8)).executes(c -> achar(c, null))
+						.then(Commands.argument("raio_chunks", IntegerArgumentType.integer(0, 16)).executes(c -> achar(c, null))
 								.then(Commands.argument("valor", StringArgumentType.word())
 										.executes(c -> achar(c, StringArgumentType.getString(c, "valor")))))))
 				.then(Commands.literal("revirar").executes(c -> revirar(c, -1))
@@ -136,7 +138,10 @@ final class ComandosLootRuinas {
 					if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
 						continue;
 					}
-					LevelChunk chunk = level.getChunk(cx0 + dx, cz0 + dz);
+					LevelChunk chunk = r <= 2 ? level.getChunk(cx0 + dx, cz0 + dz) : level.getChunkSource().getChunkNow(cx0 + dx, cz0 + dz);
+					if (chunk == null) {
+						continue;
+					}
 					List<RuinasQueGuardam.Alvo> doChunk = new ArrayList<>();
 					for (Block bloco : blocos) {
 						doChunk.addAll(lugares(level, chunk, bloco));
@@ -159,7 +164,7 @@ final class ComandosLootRuinas {
 			if (melhor != null) {
 				BlockPos chave = melhor.chave();
 				achado = chave;
-				olharDePerto(jogador, level, chave, frente(level, chave, melhor));
+				olharDePerto(jogador, level, melhor, frente(level, chave, melhor));
 				BlockState s = level.getBlockState(chave);
 				dizer(ctx, String.format(Locale.ROOT, "[dd] ruinas achar %s: a chave em (%d, %d, %d), %s; o jogador em (%.1f, %.1f, %.1f)", id,
 						chave.getX(), chave.getY(), chave.getZ(), s, jogador.getX(), jogador.getY(), jogador.getZ()));
@@ -213,17 +218,63 @@ final class ComandosLootRuinas {
 		return Direction.SOUTH;
 	}
 
-	/** O jogador a 3 blocos do bloco-chave, para o lado 'frente', no chão (até 8 abaixo), olhando para o meio do bloco. */
-	private static void olharDePerto(ServerPlayer jogador, ServerLevel level, BlockPos chave, Direction frente) {
-		BlockPos pe = chave.relative(frente, 3);
-		for (int i = 0; i < 8 && level.getBlockState(pe.below()).getCollisionShape(level, pe.below()).isEmpty(); i++) {
-			pe = pe.below();
+	/**
+	 * O jogador perto do lugar, olhando para o meio dele, com a linha de visada livre: a 3 blocos (depois 2 e 4), pela frente primeiro e depois
+	 * pelos outros lados; os pés no chão perto da altura da chave (até 3 abaixo e 2 acima), a cabeça livre. Sem nenhum lugar livre, a 3 pela
+	 * frente, como antes.
+	 */
+	private static void olharDePerto(ServerPlayer jogador, ServerLevel level, RuinasQueGuardam.Alvo a, Direction frente) {
+		Vec3 alvo = meio(a);
+		List<Direction> lados = new ArrayList<>(List.of(frente, frente.getClockWise(), frente.getCounterClockWise(), frente.getOpposite()));
+		for (int dist : new int[] {3, 2, 4}) {
+			for (Direction d : lados) {
+				BlockPos pe = chao(level, a.chave().relative(d, dist));
+				if (pe == null) {
+					continue;
+				}
+				Vec3 olho = new Vec3(pe.getX() + 0.5, pe.getY() + jogador.getEyeHeight(), pe.getZ() + 0.5);
+				BlockHitResult visada = level.clip(new ClipContext(olho, alvo, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, jogador));
+				if (visada.getType() == HitResult.Type.MISS || a.grupo().contains(visada.getBlockPos())) {
+					mirar(jogador, level, pe, olho, alvo);
+					return;
+				}
+			}
 		}
-		for (int i = 0; i < 8 && !level.getBlockState(pe).getCollisionShape(level, pe).isEmpty(); i++) {
-			pe = pe.above();
+		BlockPos pe = a.chave().relative(frente, 3);
+		mirar(jogador, level, pe, new Vec3(pe.getX() + 0.5, pe.getY() + jogador.getEyeHeight(), pe.getZ() + 0.5), alvo);
+	}
+
+	/** O meio do lugar: a média dos blocos do grupo (a porta 2 x 2, a banca), no meio de cada bloco. */
+	private static Vec3 meio(RuinasQueGuardam.Alvo a) {
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		for (BlockPos p : a.grupo()) {
+			x += p.getX() + 0.5;
+			y += p.getY() + 0.5;
+			z += p.getZ() + 0.5;
 		}
-		Vec3 olho = new Vec3(pe.getX() + 0.5, pe.getY() + jogador.getEyeHeight(), pe.getZ() + 0.5);
-		Vec3 alvo = Vec3.atCenterOf(chave);
+		int n = a.grupo().size();
+		return new Vec3(x / n, y / n, z / n);
+	}
+
+	/** O lugar dos pés perto de 'p': o primeiro, de 2 acima a 3 abaixo, com o chão firme embaixo e os pés e a cabeça livres; ou null. */
+	@Nullable
+	private static BlockPos chao(ServerLevel level, BlockPos p) {
+		for (int dy = 2; dy >= -3; dy--) {
+			BlockPos pe = p.above(dy);
+			if (livre(level, pe) && livre(level, pe.above()) && !livre(level, pe.below())) {
+				return pe;
+			}
+		}
+		return null;
+	}
+
+	private static boolean livre(ServerLevel level, BlockPos p) {
+		return level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty();
+	}
+
+	private static void mirar(ServerPlayer jogador, ServerLevel level, BlockPos pe, Vec3 olho, Vec3 alvo) {
 		double dx = alvo.x - olho.x;
 		double dy = alvo.y - olho.y;
 		double dz = alvo.z - olho.z;
@@ -245,7 +296,12 @@ final class ComandosLootRuinas {
 			}
 		}
 		if (alvo == null && achado != null) {
-			alvo = RuinasQueGuardam.alvo(level, achado, null);
+			// o achado pela face do lado do jogador (o achado sai para a câmera); a porta do contêiner só pela face dela
+			Direction paraOJogador = Direction.getNearest(jogador.getX() - (achado.getX() + 0.5), 0, jogador.getZ() - (achado.getZ() + 0.5));
+			alvo = RuinasQueGuardam.alvo(level, achado, paraOJogador);
+			if (alvo == null) {
+				alvo = RuinasQueGuardam.alvo(level, achado, null);
+			}
 		}
 		if (alvo == null) {
 			ctx.getSource().sendFailure(Component.literal("[dd] ruinas revirar: o jogador não olha para um lugar que guarda (nem há o do achar)"));

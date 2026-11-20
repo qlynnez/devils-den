@@ -30,7 +30,7 @@ sincronizar 200
 comando dd coleta ir lixeira 0 cima 0 30
 sincronizar 8000
 esperar 200
-comando dd loot ruinas achar lixeira 6
+comando dd loot ruinas achar lixeira 16
 sincronizar 4000
 esperar 120
 foto l3_lixeira_antes
@@ -42,7 +42,7 @@ foto l3_lixeira_depois
 comando dd feira ir 0 cima 0 30
 sincronizar 8000
 esperar 200
-comando dd loot ruinas achar banca_da_feira 6 seca
+comando dd loot ruinas achar banca_da_feira 12 seca
 sincronizar 4000
 esperar 120
 foto l3_banca_da_feira_antes
@@ -54,7 +54,7 @@ foto l3_banca_da_feira_depois
 comando dd ferrovia ir conteineres 0 cima 0 30
 sincronizar 8000
 esperar 200
-comando dd loot ruinas achar conteiner 6
+comando dd loot ruinas achar conteiner 12
 sincronizar 4000
 esperar 120
 foto l3_conteiner_antes
