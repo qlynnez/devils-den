@@ -235,3 +235,15 @@ A licença é a mesma (o plano gratuito: 1.9). Se o dono gerar num plano pago, e
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
 | a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
 | o kit de escuta do dono (fora do Git: `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit\`) | 41 faixas, 1,5 MB: cada evento na camada perto (a voz e o grito também no médio e no longe; os do diretor), e 6 criaturas, cada uma com as 6 primeiras vozes do subconjunto dela no tom dela e o alarme no fim; o `LEIA.txt` diz o que ouvir |
+
+**A rodada 1** (o roteiro `alpha-v6`, o mundo `teste_alpha_v6`, a semente 20261003, 20/11/2026 das 10:52 às 10:58, com a máquina sozinha e
+o escritor "wave": "criando o mundo" no log) — o que o LOG provou (as 119 linhas `[som]`: 71 toques e 48 passos):
+
+| a prova | o medido |
+|---|---|
+| a voz pela distância (a mesma criatura, 20261143, sem IA, na fase da caça) | a 5 blocos, a camada perto, o volume 1,00; a 15, perto, 0,89; a 30, o médio, 0,50; a 60, o longe, 0,28; 6 vozes em cada janela de 24 s, as entradas 4, 5, 2, 4, 2 e 1 do subconjunto dela (nunca a mesma duas vezes seguidas), o tom de 0,85 a 0,88 |
+| a silenciosa (20261170) | a 12 blocos, NENHUM toque em 18 s; a 5 blocos, a voz |
+| os passos | 48: no ferro 21, nas tábuas 10, na pedra 9 e na areia queimada do Ermo 8 (o som do material de cada bloco), com a camada molhada em 35 (73%; a regra: 3 de 4) |
+| os eventos | o alarme da família 2 e o só dela (o 2, da 20261131) 1; o bote 3; o grito 4; o levantar 1; o golpe sem efeito 1; a ferida 4; o queimar 5; o atordoado 2; o enterrar 2; o sair da terra 1 |
+| os erros | nenhum "Failed to load model" nem "Invalid rotation"; nenhum som nosso faltando; o único erro de recurso era o nome `CREDITOS.txt` em maiúsculas ("Invalid path in mod resource-pack": o pacote de recursos só aceita minúsculas), consertado para `creditos.txt` |
+| o WAV | NÃO vale para o nível: a música do jogo tocou por cima de tudo (o piano, com os picos em 330, 370, 392, 440 e 494 Hz em todas as janelas; o volume 0 só calava o vento e o tempo). A rodada 2 cala todas as categorias menos a dos hostis |
