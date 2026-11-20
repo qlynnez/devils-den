@@ -133,6 +133,7 @@ public final class DiretorDaNoite {
 
 	public static void iniciar() {
 		ConquistasDaNoite.registrar();
+		ModoDeMedida.iniciar();
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
@@ -202,6 +203,8 @@ public final class DiretorDaNoite {
 			buscar(level, estado, m, dt);
 			m.encenacoes.removeIf(e -> !e.tique(level, level.random));
 		}
+		// (a V5, pacote 2) o modo de medida: a cura do dano virtual e o tempo presa
+		ModoDeMedida.tique(level, estado);
 	}
 
 	/** A fase do segundo de cada jogador (espalha as mentes pelos tiques). */
@@ -228,7 +231,8 @@ public final class DiretorDaNoite {
 			}
 			estado.setDirty();
 		}
-		float vida = j.getHealth();
+		// (a V5, pacote 2) com o modo de medida, a vida que vale (a do jogo menos o dano virtual)
+		float vida = ModoDeMedida.vida(j);
 		Float vidaAntes = m.vidaAntes.put(u, vida);
 		float perdida = vidaAntes == null ? 0F : Math.max(0F, vidaAntes - vida);
 		VagaVista[] vagas = new VagaVista[Vaga.values().length];

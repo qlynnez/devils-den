@@ -29,7 +29,8 @@ import org.jetbrains.annotations.Nullable;
  * {@code vulto}, {@code vulto_saiu}, {@code nascimento}, {@code contato}, {@code sumiu}, {@code pista}, {@code contida}, {@code solta},
  * {@code enterrar}, {@code atordoamento}, {@code volta}, {@code brecha} (a V4 chama {@link DiretorDaNoite#brechaAberta}), {@code medo},
  * {@code escuridao}, {@code queda_do_vento}, {@code morte}, {@code titulo}, {@code fim_da_noite}, {@code kit}, {@code conquista},
- * {@code sem_lugar}, {@code memoria}.
+ * {@code sem_lugar}, {@code memoria}. O modo de medida (o pacote 2, {@link ModoDeMedida}) acrescenta {@code golpe_virtual},
+ * {@code morte_virtual}, {@code morte_cancelada} e {@code presa}; com ele ligado, a vida é a que vale (a do jogo menos o dano virtual).
  */
 public final class RegistroDaNoite {
 	public static final String CABECALHO = "hora,tique,relogio,dia,degrau,jogador,evento,distancia,luz_bloco,luz_ceu,fome,vida,intensidade,detalhe";
@@ -78,7 +79,7 @@ public final class RegistroDaNoite {
 			luzBloco = level.getBrightness(LightLayer.BLOCK, p);
 			luzCeu = level.getBrightness(LightLayer.SKY, p);
 			fome = jogador.getFoodData().getFoodLevel();
-			vida = jogador.getHealth();
+			vida = ModoDeMedida.vida(jogador);
 		}
 		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[noite] %s %s (relógio %d, N%d, dist %s, luz %d/%d, intensidade %.0f): %s",
 				evento, nome, JanelaDaNoite.relogio(dt), degrau, dist.isEmpty() ? "-" : dist, luzBloco, luzCeu, intensidade, detalhe));
