@@ -4,7 +4,11 @@
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
 		"RastreioDaCriaturaMixin",
-		"OuvidoDoMundoMixin"
+		"BlocoPostoMixin",
+		"FogueiraMixin",
+		"FogueiraDoBlocoMixin",
+		"OuvidoDoMundoMixin",
+		"AlvoDaAranhaAcessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

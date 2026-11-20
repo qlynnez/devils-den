@@ -1,0 +1,102 @@
+# A S0 da Alpha jogável, o pacote 2 (20/11/2026): o som de cada material no jogo rodando. Sem o WAV da E1 (em obra), a prova é o log:
+# as tags devilsden_nucleo:som/* (o lab/materiais_da_decoracao.py --grava) carregaram com os blocos dos três mods, e a
+# minecraft:combination_step_sound_blocks com as camadas finas: o execute if block ... run say só fala ("S0 tag") se o bloco está na tag;
+# o "S0 ERRO" só sai se o que NÃO pode estar na tag estiver. No log: as linhas "S0 tag" (as 40 esperadas), nenhum "S0 ERRO" e nenhum "Couldn't load tag".
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. O bloco de prova no ar, em 0 199 0 (o setblock não confere o apoio).
+mundo teste_alpha_s0 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando gamemode creative
+distancia 4
+esperar 100
+comando tp @s 0 201 0
+esperar 100
+comando setblock 0 199 0 devilsden_decoracao:cofre_arrombado
+comando execute if block 0 199 0 #devilsden_nucleo:som/aco_pesado run say S0 tag som/aco_pesado: cofre_arrombado
+comando setblock 0 199 0 devilsden_ruinas:viga_de_metal
+comando execute if block 0 199 0 #devilsden_nucleo:som/aco_pesado run say S0 tag som/aco_pesado: viga_de_metal
+comando setblock 0 199 0 devilsden_carros:desencarcerador
+comando execute if block 0 199 0 #devilsden_nucleo:som/aco_pesado run say S0 tag som/aco_pesado: desencarcerador
+comando setblock 0 199 0 devilsden_decoracao:geladeira
+comando execute if block 0 199 0 #devilsden_nucleo:som/chapa run say S0 tag som/chapa: geladeira
+comando setblock 0 199 0 devilsden_ruinas:chapa_enferrujada
+comando execute if block 0 199 0 #devilsden_nucleo:som/chapa run say S0 tag som/chapa: chapa_enferrujada
+comando setblock 0 199 0 devilsden_carros:chapa_retorcida
+comando execute if block 0 199 0 #devilsden_nucleo:som/chapa run say S0 tag som/chapa: chapa_retorcida
+comando setblock 0 199 0 devilsden_decoracao:grade_de_cela
+comando execute if block 0 199 0 #devilsden_nucleo:som/grade run say S0 tag som/grade: grade_de_cela
+comando setblock 0 199 0 devilsden_ruinas:grade_enferrujada
+comando execute if block 0 199 0 #devilsden_nucleo:som/grade run say S0 tag som/grade: grade_enferrujada
+comando setblock 0 199 0 devilsden_decoracao:castical
+comando execute if block 0 199 0 #devilsden_nucleo:som/metal_miudo run say S0 tag som/metal_miudo: castical
+comando setblock 0 199 0 devilsden_ruinas:vergalhao
+comando execute if block 0 199 0 #devilsden_nucleo:som/metal_miudo run say S0 tag som/metal_miudo: vergalhao
+comando setblock 0 199 0 devilsden_carros:peca_de_bicicleta
+comando execute if block 0 199 0 #devilsden_nucleo:som/metal_miudo run say S0 tag som/metal_miudo: peca_de_bicicleta
+comando setblock 0 199 0 devilsden_decoracao:mesa_de_escritorio
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira run say S0 tag som/madeira: mesa_de_escritorio
+comando setblock 0 199 0 devilsden_ruinas:mourao
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira run say S0 tag som/madeira: mourao
+comando setblock 0 199 0 devilsden_carros:calco_de_roda
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira run say S0 tag som/madeira: calco_de_roda
+comando setblock 0 199 0 devilsden_decoracao:banca_de_caixotes
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira_leve run say S0 tag som/madeira_leve: banca_de_caixotes
+comando setblock 0 199 0 devilsden_ruinas:pallet
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira_leve run say S0 tag som/madeira_leve: pallet
+comando setblock 0 199 0 devilsden_decoracao:banco_de_igreja
+comando execute if block 0 199 0 #devilsden_nucleo:som/madeira_velha run say S0 tag som/madeira_velha: banco_de_igreja
+comando setblock 0 199 0 devilsden_decoracao:sofa
+comando execute if block 0 199 0 #devilsden_nucleo:som/tecido run say S0 tag som/tecido: sofa
+comando setblock 0 199 0 devilsden_ruinas:toldo_vermelho
+comando execute if block 0 199 0 #devilsden_nucleo:som/tecido run say S0 tag som/tecido: toldo_vermelho
+comando setblock 0 199 0 devilsden_carros:bolsa_de_viagem
+comando execute if block 0 199 0 #devilsden_nucleo:som/tecido run say S0 tag som/tecido: bolsa_de_viagem
+comando setblock 0 199 0 devilsden_decoracao:privada
+comando execute if block 0 199 0 #devilsden_nucleo:som/ceramica run say S0 tag som/ceramica: privada
+comando setblock 0 199 0 devilsden_ruinas:telha
+comando execute if block 0 199 0 #devilsden_nucleo:som/ceramica run say S0 tag som/ceramica: telha
+comando setblock 0 199 0 devilsden_decoracao:balcao_de_vidro
+comando execute if block 0 199 0 #devilsden_nucleo:som/vidro run say S0 tag som/vidro: balcao_de_vidro
+comando setblock 0 199 0 devilsden_ruinas:vidraca
+comando execute if block 0 199 0 #devilsden_nucleo:som/vidro run say S0 tag som/vidro: vidraca
+comando setblock 0 199 0 devilsden_decoracao:cadeira_de_plastico
+comando execute if block 0 199 0 #devilsden_nucleo:som/plastico run say S0 tag som/plastico: cadeira_de_plastico
+comando setblock 0 199 0 devilsden_ruinas:cone
+comando execute if block 0 199 0 #devilsden_nucleo:som/plastico run say S0 tag som/plastico: cone
+comando setblock 0 199 0 devilsden_carros:mala_grande
+comando execute if block 0 199 0 #devilsden_nucleo:som/plastico run say S0 tag som/plastico: mala_grande
+comando setblock 0 199 0 devilsden_decoracao:papelada
+comando execute if block 0 199 0 #devilsden_nucleo:som/papel run say S0 tag som/papel: papelada
+comando setblock 0 199 0 devilsden_ruinas:cartaz_colado
+comando execute if block 0 199 0 #devilsden_nucleo:som/papel run say S0 tag som/papel: cartaz_colado
+comando setblock 0 199 0 devilsden_carros:cedulas
+comando execute if block 0 199 0 #devilsden_nucleo:som/papel run say S0 tag som/papel: cedulas
+comando setblock 0 199 0 devilsden_decoracao:pneu_solto
+comando execute if block 0 199 0 #devilsden_nucleo:som/borracha run say S0 tag som/borracha: pneu_solto
+comando setblock 0 199 0 devilsden_ruinas:pneus
+comando execute if block 0 199 0 #devilsden_nucleo:som/borracha run say S0 tag som/borracha: pneus
+comando setblock 0 199 0 devilsden_carros:calco_de_roda
+comando execute if block 0 199 0 #devilsden_nucleo:som/borracha run say S0 tag som/borracha: calco_de_roda
+comando setblock 0 199 0 devilsden_decoracao:entulho_solto
+comando execute if block 0 199 0 #devilsden_nucleo:som/entulho run say S0 tag som/entulho: entulho_solto
+comando setblock 0 199 0 devilsden_ruinas:asfalto
+comando execute if block 0 199 0 #devilsden_nucleo:som/entulho run say S0 tag som/entulho: asfalto
+comando setblock 0 199 0 devilsden_decoracao:saco_de_lixo
+comando execute if block 0 199 0 #devilsden_nucleo:som/saco run say S0 tag som/saco: saco_de_lixo
+comando setblock 0 199 0 devilsden_ruinas:fardo_de_reciclavel
+comando execute if block 0 199 0 #devilsden_nucleo:som/saco run say S0 tag som/saco: fardo_de_reciclavel
+comando setblock 0 199 0 devilsden_decoracao:papelada
+comando execute if block 0 199 0 #minecraft:combination_step_sound_blocks run say S0 tag passo: papelada
+comando setblock 0 199 0 devilsden_decoracao:cacos_de_vidro
+comando execute if block 0 199 0 #minecraft:combination_step_sound_blocks run say S0 tag passo: cacos_de_vidro
+comando setblock 0 199 0 devilsden_ruinas:manta_de_pead
+comando execute if block 0 199 0 #minecraft:combination_step_sound_blocks run say S0 tag passo: manta_de_pead
+comando setblock 0 199 0 devilsden_ruinas:asfalto
+comando execute if block 0 199 0 #minecraft:combination_step_sound_blocks run say S0 ERRO passo: asfalto
+comando setblock 0 199 0 devilsden_decoracao:sofa
+comando execute if block 0 199 0 #minecraft:combination_step_sound_blocks run say S0 ERRO passo: sofa
+comando setblock 0 199 0 minecraft:air
+sincronizar 400
+esperar 100
+sair

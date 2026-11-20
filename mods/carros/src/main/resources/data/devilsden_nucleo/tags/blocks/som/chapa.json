@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_carros:carrinho_de_bordo",
+    "devilsden_carros:carrinho_de_bordo_enterrado",
+    "devilsden_carros:carro",
+    "devilsden_carros:chapa_retorcida",
+    "devilsden_carros:cilindro_de_ar",
+    "devilsden_carros:parte_do_carro"
+  ]
+}

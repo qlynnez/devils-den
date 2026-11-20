@@ -1,0 +1,119 @@
+# A V1 da Alpha jogável, pacote 2 (20/11/2026): o corpo da criatura no jogo (a lista da V1, V1.28): a vitrine com as formas A, B e C lado a
+# lado, rastejando e de pé, de frente e de lado, a 3 e a 8 blocos, com a visão noturna (para a forma); depois, de noite SEM ela, no brilho
+# padrão (o terror), e uma com a tocha a ~4 blocos (a pele pegando a luz). Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente
+# 20261003. As sementes 20261129, 20261126 e 20261124 dão as formas a, b e c com a escala ~1,02 (o Genomas.sortear da V2, o MontagemTest).
+# As provas: as fotos v1_*, a linha
+# "[devilsden_criaturas] a biblioteca de peças: 1 lidas" e as "a árvore da semente" do log, e nenhum "RECUSADA" nem "Failed to load model".
+# O lugar: o jogador P (o marcador v1p); a fileira da FRENTE em z = P + 8 (x = 0, 4, 8), olhando para o norte (para P); a fileira de LADO
+# em z = P + 20 (x = 0, 5, 10), olhando para o leste (a câmera ao sul vê o lado direito delas), num tablado de concreto.
+distancia 12
+mundo teste_alpha_v1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode spectator
+comando fill ~-4 ~-1 ~3 ~14 ~-1 ~25 devilsden_ruinas:concreto
+comando fill ~-4 ~ ~3 ~14 ~8 ~25 air
+comando summon marker ~ ~ ~ {Tags:["v1p"]}
+sincronizar 200
+# as criaturas, sem IA, rastejando (a pose de partida)
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261129L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261126L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261124L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261129L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~5.5 ~ ~20.5 {semente:20261126L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~10.5 ~ ~20.5 {semente:20261124L,NoAI:1b,Rotation:[-90f,0f],marcas:0b}
+comando dd criatura contar 64
+comando time set midnight
+comando effect give @s minecraft:night_vision infinite 0 true
+sincronizar 200
+esperar 100
+# 1. rastejando, com a visão noturna: de frente (8 e 3 blocos) e de lado (8 e 3)
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.2 ~0.5 0 10
+esperar 80
+foto v1_vn_rastejando_frente_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~0.5 ~0.2 ~5.5 0 22
+esperar 60
+foto v1_vn_rastejando_frente_3_a
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.2 ~5.5 0 22
+esperar 60
+foto v1_vn_rastejando_frente_3_b
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.2 ~5.5 0 22
+esperar 60
+foto v1_vn_rastejando_frente_3_c
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~5.5 ~0.2 ~28.5 180 10
+esperar 80
+foto v1_vn_rastejando_lado_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~0.5 ~0.2 ~23.5 180 22
+esperar 60
+foto v1_vn_rastejando_lado_3_a
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~5.5 ~0.2 ~23.5 180 22
+esperar 60
+foto v1_vn_rastejando_lado_3_b
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~10.5 ~0.2 ~23.5 180 22
+esperar 60
+foto v1_vn_rastejando_lado_3_c
+# 2. de pé (a marca DE_PE: a caixa de 2,2 e a pose_de_pe), com a visão noturna
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..64] run data merge entity @s {marcas:32b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.6 ~0.5 0 6
+esperar 80
+foto v1_vn_de_pe_frente_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~0.5 ~0.6 ~5.5 0 18
+esperar 60
+foto v1_vn_de_pe_frente_3_a
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.6 ~5.5 0 18
+esperar 60
+foto v1_vn_de_pe_frente_3_b
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~5.5 0 18
+esperar 60
+foto v1_vn_de_pe_frente_3_c
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~5.5 ~0.6 ~28.5 180 6
+esperar 80
+foto v1_vn_de_pe_lado_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~0.5 ~0.6 ~23.5 180 18
+esperar 60
+foto v1_vn_de_pe_lado_3_a
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~5.5 ~0.6 ~23.5 180 18
+esperar 60
+foto v1_vn_de_pe_lado_3_b
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~10.5 ~0.6 ~23.5 180 18
+esperar 60
+foto v1_vn_de_pe_lado_3_c
+# 3. de noite SEM a visão noturna, no brilho padrão (o terror): de pé e rastejando, a 8 e a 3 blocos
+comando effect clear @s minecraft:night_vision
+sincronizar 60
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.6 ~0.5 0 6
+esperar 100
+foto v1_noite_de_pe_frente_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.6 ~5.5 0 18
+esperar 60
+foto v1_noite_de_pe_frente_3_b
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..64] run data merge entity @s {marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.2 ~0.5 0 10
+esperar 60
+foto v1_noite_rastejando_frente_8
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.2 ~5.5 0 22
+esperar 60
+foto v1_noite_rastejando_frente_3_b
+# 4. a tocha no chão a ~3 blocos da B (a pele pegando a luz), sem a visão noturna
+comando execute at @e[type=marker,tag=v1p,limit=1] run setblock ~2 ~ ~6 minecraft:torch
+sincronizar 60
+esperar 60
+foto v1_tocha_rastejando_frente_3_b
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..64] run data merge entity @s {marcas:32b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~4.5 ~0.6 ~5.5 0 18
+esperar 60
+foto v1_tocha_de_pe_frente_3_b
+comando dd criatura contar 64
+sincronizar 100
+sair

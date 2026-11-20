@@ -1,0 +1,96 @@
+# A L2 da Alpha jogável, o pacote 2 (20/11/2026): o resto dos veículos guarda. A vitrine2 cheia (o avião por seção, os trens, os
+# contêineres, as máquinas, as peças e as variações dos acessórios), cada um por trás e pela frente (a seção de avião: por baixo e por
+# cima do piso); a cabine da locomotiva e a porta do contêiner de 40 abertas pelo jogador de verdade e a tela conferida 10 s depois; as
+# fotos do sinal (a porta do contêiner, o cofre do carro-forte, o compactador); os miúdos (40 de cada: o 1º e o 2º clique, a forma vazia);
+# o jato médio inteiro (o /dd aviao vitrine) clicado por célula (a seção dona e o compartimento dela); a chance no pátio do aeroporto e no
+# da ferrovia. Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. As saídas em run/saida/l2p2_*.
+mundo teste_alpha_l2p2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 10
+# 1. a vitrine2 no alto (y 200, o chão de pedra em 199): 8 colunas de 16 em x, linhas de 28 em z, a partir de (0, 200, 0); 64 itens
+comando tp @s 56 222 -24 0 35
+sincronizar 2000
+esperar 100
+comando dd loot veiculos vitrine2 0 200 0 cheia
+sincronizar 10000
+esperar 100
+# 2. cada um por trás e pela frente (a seção de avião: por baixo e por cima): o compartimento, a tela, os itens e o sinal
+comando dd loot veiculos provar2 0 200 0 l2p2_vitrine
+sincronizar 3000
+esperar 40
+# 3. a cabine da locomotiva (o 16º, x 112 z 28) pela porta da frente, com o jogador de verdade: a tela 10 s depois
+comando dd loot veiculos abrir 112 200 28 frente l2p2_locomotiva
+sincronizar 200
+esperar 200
+comando dd loot veiculos tela l2p2_locomotiva_10s
+sincronizar 100
+foto l2p2_tela_locomotiva
+comando dd loot veiculos fechar
+sincronizar 100
+# e a porta do contêiner de 40 (o 20º, x 48 z 56), por trás
+comando dd loot veiculos abrir 48 200 56 tras l2p2_conteiner
+sincronizar 200
+esperar 200
+comando dd loot veiculos tela l2p2_conteiner_10s
+sincronizar 100
+comando dd loot veiculos fechar
+sincronizar 100
+# 4. o sinal de perto: a porta do contêiner de 40, o cofre do carro-forte (o 23º, x 96 z 56) e o compactador (o 24º, x 112 z 56)
+comando dd loot veiculos ver 48 200 56 tras 4
+sincronizar 100
+esperar 60
+foto l2p2_sinal_conteiner
+comando dd loot veiculos ver 96 200 56 tras 4
+sincronizar 100
+esperar 60
+foto l2p2_sinal_carro_forte
+comando dd loot veiculos ver 112 200 56 tras 4
+sincronizar 100
+esperar 60
+foto l2p2_sinal_lixo
+# a seção de avião de perto: o tonel do jato médio (o 2º, x 16 z 0), de lado
+comando tp @s 24 201 0 90 5
+sincronizar 100
+esperar 60
+foto l2p2_tonel
+# 5. os miúdos: 40 de cada em fila (uma por miúdo, de 2 em 2 blocos em z, a partir de z 260), o 1º e o 2º clique
+comando tp @s 20 210 250 0 30
+sincronizar 2000
+esperar 100
+comando dd loot veiculos miudos 0 200 260 l2p2_miudos
+sincronizar 4000
+esperar 40
+comando tp @s 20 203 255 0 25
+sincronizar 100
+esperar 60
+foto l2p2_miudos
+# 6. o jato médio inteiro (as 8 cenas do /dd aviao vitrine: o pátio onde o jogador está), cada célula clicada (a seção dona)
+distancia 16
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine jato_medio
+sincronizar 30000
+esperar 400
+comando dd loot veiculos aviao 16 l2p2_aviao cheio
+sincronizar 4000
+esperar 40
+comando dd aviao ir 1 porta 10 4
+sincronizar 4000
+esperar 200
+foto l2p2_aviao_porta
+# 7. a chance no mundo: o pátio do aeroporto e o da ferrovia (10 chunks em volta de cada)
+distancia 12
+comando dd aeroporto ir patio 0 cima 0 40
+sincronizar 8000
+esperar 600
+comando dd loot veiculos medir 10 l2p2_aeroporto
+sincronizar 400
+comando dd ferrovia ir trem 0 cima 0 40
+sincronizar 8000
+esperar 600
+comando dd loot veiculos medir 10 l2p2_ferrovia
+sincronizar 400
+sair

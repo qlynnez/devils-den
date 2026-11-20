@@ -53,7 +53,7 @@ public final class MetaDaBusca extends Goal {
 
 	@Override
 	public void stop() {
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 	}
 
 	@Override
@@ -62,7 +62,7 @@ public final class MetaDaBusca extends Goal {
 		long t = this.c.level().getGameTime();
 		RandomSource r = this.c.getRandom();
 		if (caca.esperando()) {
-			this.c.getNavigation().stop();
+			this.c.caca().pararANavegacao();
 			return;
 		}
 		Vec3 pista = caca.pista();

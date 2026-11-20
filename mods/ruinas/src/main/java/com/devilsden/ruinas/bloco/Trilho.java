@@ -2,6 +2,8 @@ package com.devilsden.ruinas.bloco;
 
 import java.util.Locale;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.estrada.FormasDoTrilho;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
@@ -14,7 +16,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -144,10 +145,10 @@ public class Trilho extends Block {
 				.setValue(DORMENTE, Dormente.MADEIRA));
 	}
 
-	/** O aço da via: picareta, som de metal, chão firme para a Estrada; não solta nada (a sucata é o M4c). */
+	/** O aço da via: picareta, o som do aço pesado (a S0), chão firme para a Estrada; não solta nada (a sucata é o M4c). */
 	public static BlockBehaviour.Properties propriedades() {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops().strength(2.0F, 6.0F)
-				.sound(SoundType.METAL).forceSolidOn().noLootTable();
+				.sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).forceSolidOn().noLootTable();
 	}
 
 	/**

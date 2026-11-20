@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 19/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g; desde 19/11/2026, a E1 da Alpha: os passos medir_fps, brilho, sobrevivencia, limite, andar, correr e olhar (o Roteiro e o ExecutorRoteiro, com o MedidorDeQuadros, a EntradaDoRoteiro, o Quadros e o Rumo), o jogador de teste (/dd teste jogador: o JogadorDeTeste) e os ganchos da E1 no cliente (o GanchosDaE1, chamado por uma linha do DevilsDenDevClient) e os roteiros e1-ensaio, e1-ensaio-b, e1-ensaio-limite e e1-fps-base
+atualizado: 20/11/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g; desde 19/11/2026, a E1 da Alpha: os passos medir_fps, brilho, sobrevivencia, limite, andar, correr e olhar (o Roteiro e o ExecutorRoteiro, com o MedidorDeQuadros, a EntradaDoRoteiro, o Quadros e o Rumo), o jogador de teste (/dd teste jogador: o JogadorDeTeste) e os ganchos da E1 no cliente (o GanchosDaE1, chamado por uma linha do DevilsDenDevClient) e os roteiros e1-ensaio, e1-ensaio-b, e1-ensaio-limite e e1-fps-base; desde 20/11/2026, o pacote 2 da E1: os passos gravar, gravar_som e volume (o Gravador, o GravadorDeSom, o TrechoDeSom, o SomDoJogo, o FundoDaCaptura e o InterfaceEscondida, no cliente; o Wav e a Captura, no comum), o WAV do jogo pelo escritor wave do OpenAL Soft (o som_wav.sh do integrador), o lab/captura.py e o lab/analisa_som.py, a estação em lote (o estacao.py do integrador) e o roteiro e1p2-ensaio
 ---
 
 # Ferramentas de teste
@@ -2018,6 +2018,115 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
     CPU). É a linha de base do jogo sem nada: a criatura (a V1), o Sodium e o Iris (a G0) e os degraus (a G3) se medem contra ela, com o
     mesmo roteiro e a mesma trava.
 
+### O pacote 2 da E1 (20/11/2026): a captura, o som do jogo num WAV, o volume e a estação em lote
+O pedido é o `docs/design/estudos/alpha-jogavel/pedidos/E1.md` (o pacote 2) e a lista, a seção 4 da `lista-e1.md`: o que se mexe, pela
+captura (o `gravar`); o que se ouve, pela gravação (o WAV do jogo e o `gravar_som`); e a estação que roda os tiros dos pacotes num trem e
+faz as pranchas para os olhos. Os passos servem a todas as frentes; os roteiros de antes rodam iguais.
+
+**O WAV do jogo** (o escritor "wave" do OpenAL Soft): o jogo de teste usa o OpenAL Soft 1.23.0 do LWJGL 3.3.2 (o `OpenAL.dll` que o LWJGL
+extrai em `%TEMP%\lwjgl_pedro\3.3.2-snapshot\x64\`; as cadeias `ALSOFT_DRIVERS`, `ALSOFT_CONF`, `Wave File Writer`, `file` e `bformat`
+conferidas no próprio DLL). Com `ALSOFT_DRIVERS=wave` e o `ALSOFT_CONF` apontando um alsoft.ini com `[wave] file=...`, o mix inteiro do
+jogo vai para o arquivo no lugar do alto-falante, no tempo real (o escritor conta o relógio e alcança o atraso: o arquivo tem a duração
+de verdade mesmo com a máquina carregada). O ambiente chega ao jogo pelo Gradle (o daemon toma o ambiente do cliente a cada build, e o
+`runClient` herda); vale só para o jogo daquela chamada (o Windows, as outras rodadas e a sessão de vídeo seguem no alto-falante; nada se
+instala). **A chamada:** `bash C:/Users/pedro/.devilsden-build/integrador/som_wav.sh <DEVILSDEN_BUILD> <comando...>` (o som gravado é
+medida: dentro do `maquina_sozinha.sh`):
+
+    bash .../maquina_sozinha.sh <frente> bash .../som_wav.sh <BD> bash .../rodada_em.sh <worktree> <BD> <roteiro>
+
+O `som_wav.sh` escreve `<BD>/som/alsoft.ini` (48 kHz, 2 canais, 16 bits), apaga o `jogo.wav` de antes e põe o ambiente (o log do OpenAL em
+`<BD>/som/alsoft.log`). A prova no log do jogo: "OpenAL initialized on device Wave File Writer" (sem o escritor, "... OpenAL Soft on
+Alto-falantes"). O `jogo.wav` é UM por abertura do jogo (o 2º roteiro da mesma chamada escreve por cima); os passos copiam dele o trecho
+de cada um na hora. O escritor deixa os tamanhos do cabeçalho em 0xFFFFFFFF até o jogo fechar (o `Wav` e o `lab/analisa_som.py` leem até o
+fim do arquivo).
+
+**Os passos novos** (o `Roteiro` lê e confere, com a linha no erro; o `ExecutorRoteiro` roda; o `gravar` e o `gravar_som` vêm depois de
+um `mundo`; o `medir_fps`, o `gravar` e o `gravar_som` podem rodar juntos, cada um com o `fundo`, e o `sair`, o `entregar` e o fim do
+roteiro esperam os três):
+
+| passo | faz | a saída |
+|---|---|---|
+| `gravar SEGUNDOS NOME [1, 2, 4, 5, 10 ou 20] [interface] [fundo]` | os quadros do jogo por SEGUNDOS (1 a 600; até 2.400 quadros), QPS por segundo (20 sem dizer: um por tique). Cada quadro é o quadro principal lido da placa num tique (o mesmo do `Screenshot.takeScreenshot` e da `foto`: o último desenhado); só a leitura fica na linha do desenho (o tempo dela vai no CSV), e a redução para 960 de largura (a tela cheia de 1.920 cai à metade, a média de cada 2 × 2), o espelho e o PNG vão a 2 trabalhadores do fundo, de prioridade baixa. Sem `interface`, a interface fica escondida desde 2 tiques antes do 1º quadro (a interface tem dono: o `InterfaceEscondida`, e a medida que acaba no meio da gravação não a mostra). A fila do fundo cheia (24) perde o quadro e conta. Com o WAV do jogo, o trecho do som junto | `saida/NOME/quadros/NNNNN.png`, o `gravar.csv` (`quadro,tempo_ms,leitura_ms,arquivo`: a hora desde o 1º quadro e a leitura na linha do desenho), o `gravar_resumo.csv` (os quadros, os perdidos, as vagas puladas, a janela e o PNG, a leitura (mediana, p95, pior), o PNG no fundo, os MB, a interface, o som) e o `som.wav`; a linha no log |
+| `gravar_som SEGUNDOS NOME [fundo]` | o trecho do WAV do jogo (1 a 3.600 s): a posição do arquivo no começo do passo e SEGUNDOS de som depois; quando o WAV passa do fim, a cópia no fundo. A posição é o tamanho do arquivo (o escritor grava a cada ~10 ms e a biblioteca do C junta até 4 KB, ~21 ms): o trecho começa até ~30 ms antes do passo. Sem o WAV do jogo (o jogo aberto sem o `som_wav.sh`), o ERRO com o porquê, e o roteiro segue | `saida/NOME/som.wav` (o formato do jogo, o cabeçalho certo) e `saida/NOME/som.csv` (`nome,segundos_pedidos,segundos,inicio_no_wav_s,taxa,canais,bits,formato,wav_do_jogo,cortado,data`); a linha no log |
+| `volume CATEGORIA V` | o volume de uma categoria de som, de 0 a 1 (as opções do jogo): `mestre`, `musica`, `discos`, `clima`, `blocos`, `hostis`, `neutros`, `jogadores`, `ambiente`, `vozes`, ou o nome do jogo (`master`, `music`, `record`, `weather`, `block`, `hostile`, `neutral`, `player`, `ambient`, `voice`). Pode vir antes do mundo. O `sair` devolve o de antes de cada categoria | "volume X (Y) de A para B" no log |
+
+**Depois da rodada** (os scripts do lab; a tabela do doc 01):
+- `python lab/captura.py <BD>/run/saida` (ou `saida/NOME`): a folha de 12 quadros (`folha.png`, 4 × 3, a hora em cada um, comprimida:
+  o que os olhos veem e o que vai ao Git), o vídeo (`video.mp4`, H.264: o concat do ffmpeg com a duração de cada quadro pela hora do
+  CSV, no ritmo pedido, com o som do trecho em AAC) e os PNG apagados depois do ffprobe (`--manter-png` guarda);
+- `python lab/analisa_som.py tudo <BD>/run/saida`: em cada `saida/NOME/` com `som.wav`, o `espectrograma.png` (a frequência em escala log,
+  de 40 Hz a 20 kHz, o nível embaixo, os sons achados marcados; comprimido), o `eventos.csv` (a hora, o pico, a frequência dominante e o
+  centroide de cada som), o `rt60.csv` (o EDT, o T20 e o T30 de cada estalo, pela integral de Schroeder) e, no trecho de 20 s ou mais, o
+  `vento.png` (a autocorrelação do envelope); o `analise.csv` da pasta, uma linha por trecho. Um por um: `eventos`, `rt60`, `centroide`,
+  `vento`, `espectrograma`. As contas estão no cabeçalho do script;
+- `python lab/analisa_som.py kit <lista.txt> --saida <pasta fora do OneDrive>`: o **kit de escuta** do dono (os WAV e os espectrogramas
+  numerados, com o `OUVIR.txt`: o que ouvir em cada e as medidas); a lista tem uma linha `caminho | o que ouvir` por som.
+
+**A estação em lote** (`python C:/Users/pedro/.devilsden-build/integrador/estacao.py`, fora do repo; o plano da Alpha, 4.3): os pacotes
+que não fazem a própria rodada mandam a **lista de tiros** (`integrador/estacao/tiros/<pacote>.txt`: os `roteiro`, os tiros `foto`,
+`video`, `som` e `fps` com `NOME | legenda | o que conferir`, o `wav` e o `geral`; o formato no cabeçalho do script, o molde é o
+`E1-p2.txt`). `estacao.py confere <pacote>` confere a lista contra o worktree do trem; `estacao.py rodada <trem> <pacotes...>` apaga as
+saídas de antes, roda os roteiros de todos numa chamada do `rodada_em.sh` (ou em mais, cada uma abaixo de 90 min pelos limites), dentro do
+`som_wav.sh` se há tiro de som e do `maquina_sozinha.sh` se há som ou FPS, junta os vídeos e analisa os sons, copia o que cada tiro
+produziu para `C:\Users\pedro\.devilsden-build\estacao\<trem>\<pacote>\`, faz as pranchas (`prancha-<pacote>-N.png`: as fotos 2 por linha,
+as folhas e os espectrogramas 1 por linha, o id e a legenda; o tiro que faltou vira a caixa FALTOU) e o **pedido dos olhos**
+(`olhos-<pacote>.md`: o que abrir, como ler a folha e o espectrograma, a lista com o que conferir e os números, as regras do dono que se
+veem e o formato do veredito: uma linha por tiro, OK, DEFEITO ou FALTOU, e VERDE ou VERMELHO). O integrador dá o `olhos-<pacote>.md`
+inteiro a um agente novo, curto, de contexto limpo; `--sem-rodada` colhe o que a pasta de build já tem (o pacote que rodou sozinho).
+
+**As receitas:**
+- o vídeo de uma perseguição: `gravar 20 NOME fundo` e logo os passos (`comando dd teste jogador fugir ...`, `esperar 400`); depois o
+  `lab/captura.py`;
+- o som de um material (a S0): `volume ambiente 0` e `volume clima 0` (o vento fora), `gravar_som 5 NOME fundo` e os passos (`andar 5
+  frente` no piso), e o `analisa_som.py centroide`;
+- o eco de uma sala (a S1): `volume ambiente 0` e `volume clima 0` antes (o vento cobre a cauda: o ensaio, abaixo), `gravar_som 14 NOME
+  fundo` e os estalos 3 s um do outro (`comando playsound ... master @s ~ ~ ~ 1 1`), na sala e no ar livre; o `analisa_som.py rt60`
+  compara;
+- o vento (a S2): `gravar_som 600 NOME` no ermo (o `limite` cobre os 10 min), sem mexer no volume do ambiente antes (o volume 0 PARA o laço
+  do vento, e ele não volta sozinho: o ensaio), e o `analisa_som.py vento --png`;
+- o peso de uma coisa no FPS: o `medir_fps 20 NOME_sem` e, com ela, `medir_fps 20 NOME_com fundo` ao mesmo tempo que ela.
+
+**O ensaio** (20/11/2026, das 09:15 às 09:21: o `e1p2-ensaio.txt` dentro do `som_wav.sh` e do `maquina_sozinha.sh`, o mundo
+`teste_alpha_e1p2`, a semente 20261003, a tela cheia de 1.920 × 1.200, a máquina sozinha; às 06:54, o escritor provado antes, fora do jogo,
+num Java mínimo com o mesmo `OpenAL.dll`: o tom de 440 Hz no WAV, no lugar certo):
+- **o WAV do jogo**: "OpenAL initialized on device Wave File Writer" no log do jogo (o ambiente passou pelo Gradle ao `runClient`; o
+  `alsoft.log` leu o ini do `som_wav.sh`); o `jogo.wav` com 57 MB (~4 min 56 s, da abertura do som ao fim). Os 11 trechos do `gravar_som`
+  com os segundos pedidos, exatos. A prova: o pling do tom 1 com a frequência dominante em 370 Hz e o do tom 2 em 740 Hz; os sons a 2,08,
+  2,14, 2,02 e 2,12 s um do outro (a bigorna sai em 2 eventos: a pancada e o tinido); o trecho começa a 53,2 s do WAV do jogo (o som abriu
+  às 09:16:43, o passo às 09:17:36);
+- **o vento do ermo é da categoria ambiente**: ao meio-dia, com tudo, -27,9 dBFS (o RMS; o centroide em 209 Hz); com o `volume ambiente 0`,
+  -99,4 dBFS (o silêncio). ⚠ **O volume 0 PARA o som**: com o ambiente de volta a 1, o laço do vento não voltou em 10 s (o trecho seguinte
+  mudo);
+- ⚠ **o vento cobre o estalo e o passo**: com o ambiente ligado, o piso ficou em -31,6 dBFS, e a faixa dos estalos em 9 a 15 dB (sem o
+  T20); o passo da madeira não passou do limiar dos eventos. O centroide com o vento por baixo saiu na ordem esperada, mas sujo (o metal
+  989 Hz, a pedra 703 Hz, a madeira 608 Hz). A medida do eco e do material pede o vento desligado antes (as receitas; o `e1p2-ensaio`
+  refeito assim, para a próxima rodada);
+- **o `gravar`**: as 3 gravações sem quadro perdido nem falha, em 960 × 600, com o som do trecho; a folha da volta da câmera mostra o ermo
+  girando e os husks andando, sem a interface. Mas saíram **357, 389 e 365 quadros de 400**: a vaga pela hora caía duas vezes na mesma
+  janela de 50 ms (o tique oscila com o quadro). Consertado depois do ensaio, pelo tique (um quadro a cada 20/QPS tiques, o `RoteiroTest`);
+  a prova no jogo é a próxima rodada da lista E1-p2;
+- **o peso da captura no FPS** (o mesmo lugar e a mesma vista, 20 s cada):
+
+  | | sem nada | com o `gravar` | com o `gdigrab` |
+  |---|---|---|---|
+  | livre: FPS médio | 448,2 | 421,5 (-6%) | 437,4 (-2%) |
+  | livre: p95, 1% mais lento e pior (ms) | 4,0; 7,1; 14,7 | 5,1; 14,1; 98,5 | 4,2; 6,4; 16,7 |
+  | jogador (o VSync, 60 Hz): FPS médio | 59,9 | 59,9 | — |
+  | jogador: p95, 1% mais lento e pior (ms) | 19,2; 21,4; 22,2 | 26,8; 31,1; 37,0 | — |
+
+  A leitura do quadro na linha do desenho: a mediana de 6,1 ms no livre e de 14,8 a 15,2 ms com o VSync; o PNG no fundo, de 38 a 60 ms (os
+  2 trabalhadores dão conta: nenhum perdido). **O jogador segura os 60 FPS com o `gravar`, mas o quadro da captura passa dos 16,7 ms** (o p95
+  de 19 para 27 ms): nunca medir o FPS durante uma gravação. A leitura assíncrona (o PBO) baixaria o peso: não feita (nenhuma frente pediu);
+- **o `gdigrab` sai PRETO**: o ffmpeg gravou 25 s da janela do jogo (`title=Minecraft* 1.20.1 - Singleplayer`), 499 quadros, todos com o
+  brilho médio 16,08 (o preto do vídeo): a janela OpenGL da tela cheia não chega ao GDI. Pesa pouco, mas não serve: o caminho é a leitura
+  de dentro do jogo;
+- **a estação e os olhos**: a lista E1-p2 colhida da rodada (`--sem-rodada`): os 17 tiros, nenhum FALTOU, 2 pranchas. Os olhos (um agente
+  novo de contexto limpo, só com o `olhos-E1-p2.md`: o Sonnet, ~116 mil tokens, 25 s) devolveram o veredito no formato pedido e acharam os
+  3 pontos de verdade: a vida que não aparece no vídeo do jogador (o criativo: o critério da lista estava errado, e foi consertado), o
+  trecho mudo depois de devolver o ambiente (o volume 0 que para o laço) e os quadros abaixo de 400 (o conserto do tique);
+- o disco: os 1.111 PNG (387 MB) apagados pelo `lab/captura.py`; ficam os 3 vídeos (4,9 MB), as 3 folhas (0,5 MB), os 11 trechos (27,6 MB
+  de WAV) e os espectrogramas (0,7 MB).
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não
@@ -2031,6 +2140,14 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
   vários pontos); o `resumo.csv` diz o que valeu, e o `options.txt` da pasta de build se conserta à mão (`enableVsync:true`, `maxFps:120`).
 - **O `andar` que não anda** (a E1): o jogador está voando no criativo (anda no ar, mais rápido), bate num obstáculo (na direção, não
   pula), ou a fome está em 6 ou menos (o `correr` não corre). O log diz de onde a onde e a velocidade.
+- **O `gravar_som` com ERRO "o jogo abriu sem o ALSOFT_CONF"** (o pacote 2 da E1): a rodada não foi chamada pelo `som_wav.sh`; com o
+  "não é deste jogo", o OpenAL não abriu o escritor (o `<BD>/som/alsoft.log` e a linha "OpenAL initialized on device" do log do jogo dizem
+  o aparelho). O `gravar` sem o WAV grava o vídeo mudo e diz "sem o som" no log.
+- **O jogo mudo na rodada** (o pacote 2 da E1): é o escritor do WAV ligado (o `som_wav.sh`): o som está no `<BD>/som/jogo.wav`.
+- **Quadros perdidos no `gravar`** (o pacote 2 da E1): a fila do fundo encheu (24 quadros: a máquina ocupada com outra coisa); o
+  `gravar_resumo.csv` conta os perdidos e as vagas puladas (o tique atrasado), e o vídeo junta pela hora de cada quadro, sem esticar.
+- **A interface no vídeo** (o pacote 2 da E1): o `gravar` com a opção `interface`, ou a interface devolvida por outro dono antes da hora
+  (o `InterfaceEscondida` só a devolve quando o último dono sai: a foto, o `medir_fps` livre e o `gravar` usam).
 - **O jogador de teste parado com a hostil perto** (a E1): a hostil está a mais de RAIO blocos, não é `Enemy`, ou um passo de movimento
   do roteiro está rodando (o CSV diz a ação). O comando não existe no servidor dedicado (é registrado pelo cliente).
 - **Um quadrado lilás, chapado e de frente para a câmera** (duas fotos do velário da 4D; a autoauditoria final, 13/11/2026, o item B.10): é
@@ -2054,8 +2171,9 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
 ## O que conferir antes de mexer
 
 - **Lógica pura tem teste**, 59 casos ao todo (contados no build de 11/10/2026: 42 no dev, 6 no Terra e 11 na Atmosfera):
-  - RoteiroTest (19: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`; desde a E1
-    da Alpha, 19/11/2026, os passos novos, a conta do `medir_fps`, as contas de direção e a escolha da fuga), CoresTest
+  - RoteiroTest (22: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`; desde a E1
+    da Alpha, 19/11/2026, os passos novos, a conta do `medir_fps`, as contas de direção e a escolha da fuga; desde o pacote 2 da E1,
+    20/11/2026, o `gravar`, o `gravar_som` e o `volume`, o WAV do escritor do OpenAL Soft e o trecho, e a redução do quadro), CoresTest
     (6) e, desde o M4A2a, VitrineDosAvioesTest (4: as cenas cabem no pátio e cada seção ganha o bloco do meio; a ferrugem de cada cena;
     nada do desenho entra no chão nem fica solto, e as seções não se cruzam; o tempo da conta de um avião), e as vitrines das famílias:
     VitrineIntermunicipalTest (1: as cenas cabem, encostam no chão e não se cruzam), VitrineNacionalTest (2: as cenas cabem, nada entra no

@@ -61,8 +61,10 @@ ar. O hash de antes das Ruínas e dos Carros fica igual.
 - `bloco/BlocoMovel`: a FACING (para onde a frente olha) e o ESTADO (`inteiro`, `gasto`, `tombado`); o formato em pé pela altura, uma
   caixa baixa no tombado. `bloco/BlocoMovelDuplo` acrescenta a PARTE (`cabeceira`, `pes`).
 - `BlocosDaDecoracao`: registra um bloco e um item por móvel e a aba própria do criativo ("Devils Den: Decoração"). Os de madeira (e os
-  de pano e de papel) soam como madeira e pedem machado; os outros, metal e picareta. Nenhum pega fogo. Desde a R-A2 da Alpha (19/11/2026),
-  o som sai do material e a classe da ficha do `GuardaDaMobilia` (a seção "Os ganchos da Alpha jogável", abaixo): hoje, os mesmos.
+  de pano e de papel) pedem machado; os outros, picareta. Nenhum pega fogo. Desde a R-A2 da Alpha (19/11/2026), o som sai do material e a
+  classe da ficha do `GuardaDaMobilia` (a seção "Os ganchos da Alpha jogável", abaixo); desde a S0 (20/11/2026), cada móvel e cada variante
+  soa o material dele (o metal soa metal, a madeira madeira, o pano pano: o doc 23 do som, `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`
+  até a Q8).
 - O cliente (`DevilsDenDecoracaoClient`) põe todos no recorte (o vidro sujo, as grades, as camadas, a planta seca, as roupas).
 - Os **guardados** (desde a 3ª leva, `Mobilia.guardado`; desde a R-A2, quem diz é o `GuardaDaMobilia`): o arquivo de aço, o armário de remédios, o carrinho de emergência, a geladeira
   de bebidas, o armário de aço, o criado-mudo, o guarda-roupa, a geladeira e os novos (o gaveteiro, o armário de cozinha, o armário de
@@ -1276,12 +1278,19 @@ provas da decoração de antes leem a regra de antes da 4R.
 O encaixe que deixa as frentes da Alpha mexerem na decoração sem tocar no registro: o loot (a L1) e o som (a S0); o pedido é a R-A2 de
 `docs/design/estudos/alpha-jogavel/pedidos/R-A.md`. **Na R-A2, tudo igual ao de antes:** o mesmo som em cada bloco, os mesmos 19 guardados
 com 27 lugares, nenhuma digital mudada. Os valores da L1 estão nas duas seções seguintes (o pacote 1: o loot nos fechados e a rede; o pacote 2: os tamanhos, os novos, o vasculhar, as camas).
+
+com 27 lugares, nenhuma digital mudada. **Desde a S0** (20/11/2026), o som de cada móvel e de cada variante é o do material dele.
 - `GuardaDaMobilia` (sem o jogo; a família D-gu, os valores são da L1): o JEITO de guardar de cada móvel (`NADA`, `GUARDADO` com os lugares
   de 1 a 54, `VASCULHAR`, `CAMA`) e o PAPEL (`COMIDA`, `ROUPA`, `ARMA`, `GERAL`, `REMEDIO`). Parte da lista de antes (os 19 do
   `Mobilia.naListaDosGuardados`, com 27); o papel dos 19 é o da pesquisa do loot (a §4.6, proposta; ninguém o lê ainda). O
   `Mobilia.guardado` segue a tabela.
 - `MateriaisDaMobilia` (sem o jogo; a família D-ma, a S0 gera as duas tabelas): o `Material` do núcleo de cada móvel e de cada variante.
-  Fora das tabelas (hoje, todos), a regra de antes: o de madeira é `MADEIRA`; o resto, `METAL_AGUDO`.
+  Desde a S0, o pacote 2 (20/11/2026), o `lab/materiais_da_decoracao.py --grava` escreve o `DO_MOVEL` dos 282 móveis (o material mais comum
+  das variantes) e o `DAS_VARIANTES` dos 39 que mudam de material com a variante, da tabela `lab/materiais_da_decoracao.tsv`. Fora delas (o
+  móvel novo, até rodar o gerador de novo), a regra de antes: o de madeira é `MADEIRA`; o resto, `METAL_AGUDO`. O mesmo `--grava` escreve as
+  tags `devilsden_nucleo:som/<material>` da decoração (`data/devilsden_nucleo/tags/blocks/som/`) e a tag do passo das 22 camadas finas
+  (`data/minecraft/tags/blocks/combination_step_sound_blocks.json`: a papelada, os cacos, as garrafas quebradas, o lixo, o tapete... soam
+  junto com o piso).
 - O registro (`BlocosDaDecoracao`): o som de cada bloco é `SonsDosMateriais.tipo(MateriaisDaMobilia.material(m))` (a variante 0); a classe
   sai do `GuardaDaMobilia`: o GUARDADO tem a ficha, também o de dois blocos (`bloco/BlocoGuardadoDuplo` e o `ComVariante` dele, com a ficha
   só na cabeceira; hoje nenhum de dois blocos guarda); o `TIPO_GUARDADO` vale para os que têm a ficha; a ferramenta, a dureza e a cor do mapa
@@ -1292,7 +1301,8 @@ com 27 lugares, nenhuma digital mudada. Os valores da L1 estão nas duas seçõe
 - A ficha (`GuardadoBlockEntity`): os lugares saem do `GuardaDaMobilia` no `getContainerSize`, ao nascer e no `load`; a tela de cada
   tamanho e o `isOwnContainer` são da L1 (a seção "Os móveis que guardam"). ⚠ O tamanho sem a tela do jogo não passa no `GuardaDaMobilia`.
 - As provas: o `GuardaDaMobiliaTest` (os 19 com 27, o resto NADA, nenhum de dois blocos guarda, o papel, a guarda que recusa os lugares
-  errados) e o `MateriaisDaMobiliaTest` (toda variante de todo móvel com o material de antes); as digitais, pelo build inteiro do 1º trem.
+  errados) e o `MateriaisDaMobiliaTest` (desde a S0: toda variante de todo móvel com o material da tabela, nenhuma no `METAL_AGUDO`, a
+  variante de fora no material do móvel); as digitais, pelo build inteiro do 1º trem.
 
 ## O loot nos guardados fechados e a rede de segurança (a L1 da Alpha, o pacote 1, 20/11/2026)
 O pedido do dono: "Todos os blocos de decoração que, teoricamente, conseguem guardar um item dentro deles também vão ter loot espalhado
