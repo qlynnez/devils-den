@@ -241,6 +241,26 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			if (this.acabou) {
 				return;
 			}
+			try {
+				this.tiqueDeVerdade();
+			} catch (RuntimeException e) {
+				// o modo de medida e o registro são do servidor inteiro: o erro não pode deixá-los ligados para os lotes seguintes
+				this.desligarTudo();
+				this.acabou = true;
+				DevilsDenDev.LOGGER.error("[calibracao] PAROU na rodada {}: {}", this.rodada, e.toString(), e);
+				throw e;
+			}
+		}
+
+		void desligarTudo() {
+			ModoDeMedida.ligar(false);
+			RegistroDaNoite.desligar();
+			PlayerList lista = this.servidor.getPlayerList();
+			lista.setViewDistance(this.vistaAntes);
+			lista.setSimulationDistance(this.simulacaoAntes);
+		}
+
+		void tiqueDeVerdade() {
 			long agora = this.level.getGameTime();
 			if (this.inicioDaRodada < 0) {
 				this.comecarRodada(agora);
@@ -580,11 +600,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 					MarcaDoPosto.desmarcar(this.level, p);
 				}
 			}
-			ModoDeMedida.ligar(false);
-			RegistroDaNoite.desligar();
-			PlayerList lista = this.servidor.getPlayerList();
-			lista.setViewDistance(Math.max(2, this.vistaAntes));
-			lista.setSimulationDistance(Math.max(2, this.simulacaoAntes));
+			this.desligarTudo();
 			DevilsDenDev.LOGGER.info("[calibracao] ACABOU: {} rodadas; {}", this.rodada, this.contas.keySet());
 			this.ajudante.succeed();
 		}
