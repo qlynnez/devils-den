@@ -5,12 +5,16 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 
 /**
- * Os subcomandos de {@code /dd loot} do loot nos veículos (a L2: o abrir de cada compartimento).
+ * Os subcomandos da L2 debaixo de um literal só dela: {@code /dd loot veiculos ...} (o loot nos veículos; por exemplo, o abrir de cada
+ * compartimento).
  * <p>
  * A classe nasceu vazia na R-A1 (a Alpha jogável, 19/11/2026), já ligada no DevilsDenDev, para nenhuma frente mexer nele: SÓ a L2 escreve
- * aqui (a família dev-l2). O molde é o registrar do IrNaDecoracao: {@code
- * dispatcher.register(Commands.literal("dd").then(Commands.literal("loot").then(...)))} (o Brigadier junta os ramos de mesmo nome). A raiz
- * sozinha ({@code /dd loot}) é do RaizesDaAlpha: ela lista os subcomandos; aqui não se põe executes na raiz.
+ * aqui (a família dev-l2). O molde é o registrar do IrNaDecoracao:
+ * {@code dispatcher.register(Commands.literal("dd").then(Commands.literal("loot").then(Commands.literal("veiculos").then(...))))} (o
+ * Brigadier junta os ramos de mesmo nome; o último executes registrado num nó troca o anterior). Por isso cada frente do loot fica no seu
+ * literal: os da L0 ({@code censo}, {@code vasculhar}, {@code chunk}, {@code conferir} e o {@code /dd loot CATEGORIA VEZES NOME}
+ * da M3d) e os das outras frentes ({@code moveis} da L1, {@code ruinas} da L3) não se repetem. A raiz sozinha ({@code /dd loot}) é do
+ * RaizesDaAlpha: ela lista o que há debaixo dela; aqui não se põe executes na raiz.
  */
 final class ComandosLootVeiculos {
 	private ComandosLootVeiculos() {

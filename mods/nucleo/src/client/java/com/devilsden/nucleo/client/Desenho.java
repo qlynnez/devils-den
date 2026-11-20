@@ -1,5 +1,7 @@
 package com.devilsden.nucleo.client;
 
+import java.util.Arrays;
+
 /**
  * O DESENHO (a Alpha jogável, a R-A1, 19/11/2026; o plano da Alpha, 2.4 e 4.1, a família N): o fator da distância de desenho dos nossos
  * desenhistas de bloco, um por tipo. Hoje todos 1,0: as distâncias de sempre (os veículos 128 e os aviões 256, CarroRenderer.java:56-57; a
@@ -28,7 +30,12 @@ public final class Desenho {
 	public static final double MINIMO = 0.25;
 	public static final double MAXIMO = 4.0;
 
-	private static final double[] FATORES = {1.0, 1.0, 1.0, 1.0};
+	/** Um fator por tipo, do tamanho do enum (o tipo novo no fim já nasce com 1,0). */
+	private static final double[] FATORES = new double[Tipo.values().length];
+
+	static {
+		Arrays.fill(FATORES, 1.0);
+	}
 
 	private Desenho() {
 	}
