@@ -2,7 +2,7 @@
 # Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas do teste).
 # 1. os GameTests do abrigo no cliente (o /test runall GameTestsV4Abrigo, o nome da classe como está: os mesmos que o trem roda no servidor de teste; o resultado no log);
 # 2. a casa tapada pelo jogador sendo roída, à meia-noite, SEM a visão noturna, no brilho padrão (as fotos; a tocha de dentro acesa);
-# 3. a marca do posto que volta com o chunk (o /dd criatura abrigo postos antes, o salto de 2.500 blocos, o chunk fora da memória lá, e a volta);
+# 3. a marca do posto que volta com o chunk (o /dd criatura abrigo postos antes, o salto de 3.000 blocos, o chunk fora da memória lá, e a volta);
 # 4. a fogueira que apaga sem lenha (a linha "[abrigo] fogueira_apagou" do log e as fotos acesa e apagada).
 distancia 8
 mundo teste_alpha_v4p2 20261003
@@ -21,7 +21,7 @@ esperar 8000
 comando test clearall 400
 sincronizar 200
 # 2. a casa tapada à meia-noite: o cômodo posto de pedregulho em volta do jogador, a tocha de dentro, a criatura a 8 blocos a leste, a noite 2
-comando spreadplayers 1300 0 0 1 false @s
+comando spreadplayers 6000 0 0 1 false @s
 sincronizar 600
 esperar 100
 comando time set midnight
@@ -43,13 +43,13 @@ comando dd criatura abrigo postos
 comando gamemode creative
 comando kill @e[type=devilsden_criaturas:criatura]
 distancia 2
-comando spreadplayers 3800 0 0 1 false @s
+comando spreadplayers 9000 0 0 1 false @s
 esperar 600
 # longe: o chunk do cômodo saiu da memória (no mundo de um jogador não há o save-all: o chunk grava ao descarregar)
-comando dd criatura abrigo postos 1300 1
+comando dd criatura abrigo postos 6000 0
 sincronizar 300
 distancia 8
-comando spreadplayers 1300 0 0 1 false @s
+comando spreadplayers 6000 0 0 1 false @s
 sincronizar 600
 esperar 200
 comando dd criatura abrigo postos

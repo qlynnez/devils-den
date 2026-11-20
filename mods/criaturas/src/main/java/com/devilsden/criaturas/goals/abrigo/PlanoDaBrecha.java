@@ -56,13 +56,14 @@ public final class PlanoDaBrecha {
 		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
 		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
 		if (caminho != null) {
+			int largura = Mth.floor(c.getBbWidth() + 1.0F);
 			int altura = Mth.floor(c.getBbHeight() + 1.0F);
 			for (int i = 1; i < caminho.getNodeCount(); i++) {
 				Node n = caminho.getNode(i);
 				if (n.type != BlockPathTypes.BREACH && n.type != BlockPathTypes.TRAPDOOR) {
 					continue;
 				}
-				List<BlockPos> celulas = celulas(level, n, altura);
+				List<BlockPos> celulas = celulas(level, n, largura, altura);
 				if (!celulas.isEmpty()) {
 					return new Plano(caminho.getNode(i - 1).asBlockPos(), celulas, caminho.canReach(), alvoPos);
 				}
@@ -97,13 +98,21 @@ public final class PlanoDaBrecha {
 		return null;
 	}
 
-	/** As células da coluna do corpo dela no nó que ela pode abrir, de baixo para cima. */
-	static List<BlockPos> celulas(ServerLevel level, Node n, int altura) {
-		List<BlockPos> celulas = new ArrayList<>(2);
+	/**
+	 * As células do corpo dela no nó que ela pode abrir, de baixo para cima: o corpo ocupa {@code largura} × {@code largura} colunas a partir do
+	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}); a criatura larga (o genoma da V2: a largura até 1,26) abre a
+	 * brecha de 2 de largura.
+	 */
+	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura) {
+		List<BlockPos> celulas = new ArrayList<>(largura * largura * altura);
 		for (int dy = 0; dy < altura; dy++) {
-			BlockPos p = new BlockPos(n.x, n.y + dy, n.z);
-			if (TempoDeRoer.tipo(level, p, level.getBlockState(p)) != null) {
-				celulas.add(p);
+			for (int dx = 0; dx < largura; dx++) {
+				for (int dz = 0; dz < largura; dz++) {
+					BlockPos p = new BlockPos(n.x + dx, n.y + dy, n.z + dz);
+					if (TempoDeRoer.tipo(level, p, level.getBlockState(p)) != null) {
+						celulas.add(p);
+					}
+				}
 			}
 		}
 		return celulas;

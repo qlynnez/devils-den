@@ -1995,6 +1995,28 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
     primeiros tiques); a fuga no mesmo canto da arena, contada em segundos abaixo de 1 bloco/s: 9 no 1º ensaio, 12 no 2º (só a teima e o
     preso, olhando 2 casas: alternava entre as diagonais a cada 8 tiques) e **0 no 3º** (as casas livres até 4 e o caminho mais longo): no
     canto ela anda a 1,3 a 4,7 blocos/s e sai ao longo da parede quando o husk chega; a distância mínima 4,2 e a média 18,7.
+- **O FPS DE BASE** (20/11/2026, 08:48 a 08:56; `e1-fps-base.txt`, o worktree congelado em `862109d5`, o mundo `teste_alpha_e1_base`, a
+  semente 20261003; a 680M, a tela cheia de 1920 x 1200, 12 chunks, Detalhado, as nuvens detalhadas; **com a trava `maquina-sozinha`**: antes,
+  5 `java` vivos e nenhum com CPU acima de 10% de um núcleo, 9,5 GB livres; a amostra a cada ~27 s durante as medidas: nenhum `java` de fora
+  com CPU, só o jogo; 3,4 a 3,6 GB livres com o jogo aberto). 60 s cada; os números vão à G0, à G3 e à V1:
+
+  | a cena | o modo | FPS médio | mediana | p95 | p99 | o 1% mais lento | pior | a placa |
+  |---|---|---|---|---|---|---|---|---|
+  | (a) o ermo ao meio-dia, em (289, 338) | livre | 462,1 | 1,95 ms | 3,79 ms | 5,32 ms | 6,70 ms (149 FPS) | 21,9 ms | 81% (~1,6 ms) |
+  | (a) | jogador | 59,7 | 16,69 ms | 18,69 ms | 20,91 ms | 26,36 ms (38 FPS) | 191,2 ms | — |
+  | (b) a avenida da metrópole com veículos, ao meio-dia | livre | 65,9 | 14,77 ms | 18,39 ms | 25,61 ms | 31,67 ms (32 FPS) | 37,0 ms | 68% (~10,0 ms) |
+  | (b) | jogador | 41,1 | 21,79 ms | 35,59 ms | 51,79 ms | 53,52 ms (19 FPS) | 56,9 ms | — |
+  | (c) a mesma avenida à meia-noite, com a tempestade | livre | 61,7 | 15,14 ms | 24,54 ms | 34,52 ms | 35,87 ms (28 FPS) | 40,3 ms | 78% (~11,8 ms) |
+  | (c) | jogador | 38,4 | 23,28 ms | 36,87 ms | 53,31 ms | 55,85 ms (18 FPS) | 83,2 ms | — |
+
+  - os chunks desenhados: 322 no ermo, 411 na avenida; as 6 medidas passaram no conferidor (uma linha do CSV por quadro, os segundos a
+    ±1%, a ordem mediana ≤ p95 ≤ p99 ≤ pior, o 1% ≥ p99, o VSync e o teto de cada modo); os arquivos ficam na pasta de build da base
+    (`wt-alpha-e1-base-build`, fora do OneDrive): o `run/saida/base_*` e o retrato da máquina (`retrato_base.txt` e `retrato_durante.txt`);
+  - **o que os números dizem:** no ermo a máquina sobra (a placa ~1,6 ms por quadro) e o jogador vê os 60 da tela; na cidade o quadro
+    livre fica em ~15 ms, perto dos 16,7 da tela, e com o VSync (o padrão do jogo) cada quadro que passa disso espera a vez seguinte da tela:
+    o jogador vê ~41 FPS de dia e ~38 de noite, com o 1% a ~18 FPS; a placa a 68 a 78% do quadro na cidade (o gargalo é ela, mais que a
+    CPU). É a linha de base do jogo sem nada: a criatura (a V1), o Sodium e o Iris (a G0) e os degraus (a G3) se medem contra ela, com o
+    mesmo roteiro e a mesma trava.
 
 ## Onde quebra, e como se percebe
 

@@ -7,6 +7,8 @@ import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LenhaDaFogueira;
@@ -65,6 +67,11 @@ import net.minecraft.world.phys.Vec3;
  * O chão do mundo plano dos testes (o y -1 relativo, a grama) é o "gerado"; o que o teste põe com {@link #por} e {@code posto} verdadeiro
  * leva a marca do posto (o mesmo que o jogador pôr: o caminho do item está no {@link #oAnexoGravaOPostoEApagaOQuebrado}). A noite N vai pela
  * ponte provisória ({@code PonteDaEntidade.definirNoite}; no merge com o pacote 1, o {@code setNoite} da entidade).
+ * <p>
+ * O TAMANHO (a ressalva do 6º expresso, 20/11/2026): o genoma da V2 sorteia a escala de 0,70 a 1,40 (a largura de 0,63 a 1,26, a altura de
+ * 0,875 a 1,75). O teste cuja geometria tem uma premissa de tamanho (a porta, o buraco e o corredor de 1 bloco de largura; o túnel e o
+ * alçapão de 1 bloco de altura; a medida rente à lava por coluna) escolhe a semente pelo corpo ({@link #sementeDeTamanho}); os outros
+ * valem para qualquer corpo, e a criatura larga abre a brecha de 2 × 2. Cada criatura anota o tamanho no log ({@code [medida] a criatura}).
  * <p>
  * O SOL (a regra do integrador, 20/11/2026 ~03:35): com o pacote 1, ela se enterra fora da faixa da noite com o céu à vista; o mundo do
  * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
@@ -153,7 +160,24 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	static CriaturaDoVirus criatura(GameTestHelper a, int x, int y, int z, long semente, int noite) {
 		CriaturaDoVirus c = GameTestsV0.criatura(a, new BlockPos(x, y, z), semente);
 		PonteDaEntidade.definirNoite(c, noite);
+		medida(String.format(Locale.ROOT, "a criatura %x: a largura %.2f, a altura %.2f, escala %b", semente, c.getBbWidth(), c.getBbHeight(),
+				c.genoma().escalador()));
 		return c;
+	}
+
+	/**
+	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
+	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
+	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 1,26 e a altura de 0,875 a 1,75 (a criatura larga não passa na
+	 * porta de 1 bloco, e a baixa passa por baixo do alçapão).
+	 */
+	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
+		for (long s = base; ; s++) {
+			Genoma g = Genomas.sortear(s);
+			if (g.largura() < larguraMax && g.altura(false) > alturaMin && !g.escalador()) {
+				return s;
+			}
+		}
 	}
 
 	static void cacar(CriaturaDoVirus c, LivingEntity alvo) {
@@ -470,23 +494,29 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				a.setBlock(new BlockPos(x, -1, z), Blocks.LAVA);
 			}
 		}
-		CriaturaDoVirus c = criatura(a, 0, 0, 0, 0x4A06L, 2);
+		// a largura de 1 coluna: o corpo largo (2 × 2) passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
+		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A06L, 0.98, 0.0), 2);
 		aoFim(a, 60, c);
 		a.runAfterDelay(5, () -> {
 			BlockPos alvo = a.absolutePos(new BlockPos(7, 0, 7));
 			Path p = c.getNavigation().createPath(alvo, 0);
 			a.assertTrue(p != null && p.canReach(), "sem caminho em volta da lava");
+			// o corpo dela no nó: largura × largura colunas a partir dele, para +x e +z (o WalkNodeEvaluator.getBlockPathTypes)
+			int w = (int) Math.floor(c.getBbWidth() + 1.0F);
 			int perto = Integer.MAX_VALUE;
 			for (int i = 0; i < p.getNodeCount(); i++) {
 				Node n = p.getNode(i);
 				BlockPos rel = new BlockPos(n.x, n.y, n.z).subtract(a.absolutePos(BlockPos.ZERO));
-				boolean sobre = rel.getX() >= 2 && rel.getX() <= 5 && rel.getZ() >= 2 && rel.getZ() <= 5;
-				a.assertFalse(sobre, "o caminho passa sobre a lava em " + rel.toShortString());
-				int dx = Math.max(0, Math.max(2 - rel.getX(), rel.getX() - 5));
-				int dz = Math.max(0, Math.max(2 - rel.getZ(), rel.getZ() - 5));
+				int x0 = rel.getX();
+				int x1 = rel.getX() + w - 1;
+				int z0 = rel.getZ();
+				int z1 = rel.getZ() + w - 1;
+				int dx = Math.max(0, Math.max(2 - x1, x0 - 5));
+				int dz = Math.max(0, Math.max(2 - z1, z0 - 5));
+				a.assertFalse(dx == 0 && dz == 0, "o corpo dela passa sobre a lava no nó " + rel.toShortString());
 				perto = Math.min(perto, Math.max(dx, dz));
 			}
-			a.assertTrue(perto == 1, "o caminho fez bolha: o mais perto da lava a " + perto + " blocos");
+			a.assertTrue(perto == 1, "o caminho fez bolha: o corpo dela no mais perto da lava a " + perto + " blocos (a largura " + w + ")");
 			medida("a lava: o caminho de " + p.getNodeCount() + " nós passa a 1 bloco dela");
 			tirar(a, c);
 			a.succeed();
@@ -511,7 +541,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		}
 		a.setBlock(new BlockPos(7, 0, 3), Blocks.CAMPFIRE.defaultBlockState());
 		BlockPos f = a.absolutePos(new BlockPos(7, 0, 3));
-		CriaturaDoVirus c = criatura(a, 0, 0, 7, 0x4A07L, 2);
+		CriaturaDoVirus c = criatura(a, 0, 0, 7, sementeDeTamanho(0x4A07L, 0.98, 0.0), 2);
 		ServerPlayer j = jogador(a, 14.5, 0, 7.5);
 		aoFim(a, 500, c, j);
 		int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
@@ -624,7 +654,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		comodo(a, 4, 4, PEDRA, false);
 		porta(a, 4, 6, true);
 		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 10, 0x4A09L, 1);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, sementeDeTamanho(0x4A09L, 0.98, 0.0), 1);
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
@@ -646,7 +676,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		comodo(a, 4, 4, PEDRA, false);
 		porta(a, 4, 6, true);
 		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 10, 0x4A0AL, 2);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, sementeDeTamanho(0x4A0AL, 0.98, 0.0), 2);
 		aoFim(a, 600, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
@@ -746,7 +776,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		a.setBlock(new BlockPos(4, -2, 4), Blocks.AIR);
 		por(a, 4, 0, 4, TERRA, true);
 		ServerPlayer j = jogador(a, 4.5, -2, 4.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 8, 0x4A0DL, 2);
+		CriaturaDoVirus c = criatura(a, 4, 0, 8, sementeDeTamanho(0x4A0DL, 0.98, 0.0), 2);
 		aoFim(a, 500, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
@@ -795,7 +825,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			}
 		}
 		ServerPlayer j = jogador(a, 7.5, 0, 4.5);
-		CriaturaDoVirus c = criatura(a, 0, 0, 4, 0x4A0FL, 2);
+		CriaturaDoVirus c = criatura(a, 0, 0, 4, sementeDeTamanho(0x4A0FL, 9.0, 1.05), 2);
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
@@ -858,7 +888,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		}
 		a.setBlock(new BlockPos(4, 1, 6), Blocks.OAK_TRAPDOOR.defaultBlockState());
 		ServerPlayer j = jogador(a, 4.5, 0, 0.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 7, 0x4A11L, 2);
+		CriaturaDoVirus c = criatura(a, 4, 0, 7, sementeDeTamanho(0x4A11L, 0.98, 1.05), 2);
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		a.runAfterDelay(2, () -> c.getNavigation().moveTo(j, 1.0));
