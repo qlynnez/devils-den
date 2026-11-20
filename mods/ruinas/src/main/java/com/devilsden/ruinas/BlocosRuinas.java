@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
@@ -35,8 +37,8 @@ import com.devilsden.ruinas.bloco.TrilhoNaCurva;
 import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoSolto;
 import com.devilsden.ruinas.bloco.Vergalhao;
-import com.devilsden.ruinas.bloco.Viga;
 import com.devilsden.ruinas.bloco.VidroQuebravel;
+import com.devilsden.ruinas.bloco.Viga;
 import com.devilsden.ruinas.cidade.VidroNaConstrucao;
 import com.devilsden.terra.BlocosTerra;
 
@@ -124,10 +126,10 @@ public final class BlocosRuinas {
 	public static final Block CALCADA = registrar("calcada", new Block(propriedadesDaCalcada()));
 	public static final Block LAJE_DE_CALCADA = registrar("laje_de_calcada", new SlabBlock(propriedadesDaCalcada()));
 
-	public static final Block VIGA_DE_METAL = registrar("viga_de_metal", new Viga(metal().strength(5.0F, 6.0F).noOcclusion()));
-	public static final Block VERGALHAO = registrar("vergalhao", new Vergalhao(metal().strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block VIGA_DE_METAL = registrar("viga_de_metal", new Viga(metal().sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(5.0F, 6.0F).noOcclusion()));
+	public static final Block VERGALHAO = registrar("vergalhao", new Vergalhao(metal().sound(SonsDosMateriais.tipo(Material.METAL_MIUDO)).strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block CHAPA_ENFERRUJADA = registrar("chapa_enferrujada", new Block(metal().strength(3.0F, 6.0F)));
-	public static final Block GRADE_ENFERRUJADA = registrar("grade_enferrujada", new IronBarsBlock(metal().strength(4.0F, 6.0F).noOcclusion()));
+	public static final Block GRADE_ENFERRUJADA = registrar("grade_enferrujada", new IronBarsBlock(metal().sound(SonsDosMateriais.tipo(Material.GRADE)).strength(4.0F, 6.0F).noOcclusion()));
 	/** O vidro que sobrou inteiro, sujo de poeira, DE ANTES (fora da geração desde a frente 2G, 17/10/2026: ver VIDRO_QUEBRADO_DE_ANTES). */
 	public static final Block VIDRO_SUJO_DE_ANTES = registrar("vidro_sujo", new IronBarsBlock(BlockBehaviour.Properties.of()
 			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
@@ -159,9 +161,9 @@ public final class BlocosRuinas {
 	public static final Block TOLDO_VERDE = registrar("toldo_verde", new Toldo(propriedadesDoToldo(MapColor.COLOR_GREEN)));
 	public static final Block TOLDO_AZUL = registrar("toldo_azul", new Toldo(propriedadesDoToldo(MapColor.COLOR_BLUE)));
 	public static final Block BOMBA_DE_COMBUSTIVEL = registrar("bomba_de_combustivel", new Bomba(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion()));
 	public static final Block PORTA_DE_ACO = registrar("porta_de_aco", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion()));
 	public static final Block ALAMBRADO = registrar("alambrado", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()));
 	/** O vidro escuro dos prédios comerciais, DE ANTES (fora da geração desde a frente 2G, 17/10/2026: ver VIDRO_QUEBRADO_DE_ANTES). */
@@ -182,7 +184,7 @@ public final class BlocosRuinas {
 	public static final Block BANDEIRA = registrar("bandeira", new Bandeira(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL)
 			.strength(0.3F).sound(SoundType.WOOL).noCollission().noOcclusion().ignitedByLava()));
 	public static final Block PNEUS = registrar("pneus", new Forma(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-			.strength(1.0F, 2.0F).sound(SoundType.WOOL), Block.box(2.0, 0.0, 2.0, 14.0, 15.0, 14.0)));
+			.strength(1.0F, 2.0F).sound(SonsDosMateriais.tipo(Material.BORRACHA)), Block.box(2.0, 0.0, 2.0, 14.0, 15.0, 14.0)));
 	public static final Block TAMBOR = registrar("tambor", new Forma(metal().strength(2.5F, 6.0F).noOcclusion(),
 			Block.box(2.5, 0.0, 2.5, 13.5, 15.0, 13.5)));
 
@@ -199,7 +201,8 @@ public final class BlocosRuinas {
 			.strength(1.5F, 6.0F).noOcclusion()));
 	public static final Block PLACA_PASSAGEM = registrar("placa_passagem", placa(MapColor.COLOR_YELLOW));
 	public static final Block PECA_DA_CANCELA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenRuinas.id("peca_da_cancela"),
-			new PecaDaCancela(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F).noCollission().noOcclusion()));
+			new PecaDaCancela(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noCollission()
+					.noOcclusion()));
 	public static final BlockEntityType<CancelaBlockEntity> TIPO_CANCELA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			DevilsDenRuinas.id("cancela"), BlockEntityType.Builder.of(CancelaBlockEntity::new, CANCELA).build(null));
 
@@ -223,7 +226,7 @@ public final class BlocosRuinas {
 	public static final Block PLACA_PREFERENCIA = registrar("placa_preferencia", placa(MapColor.COLOR_RED));
 	public static final Block COBERTURA_DO_PONTO = registrar("cobertura_do_ponto", new Cobertura(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block BANCO_DO_PONTO = registrar("banco_do_ponto", new Banco(metal().strength(2.0F, 6.0F).noOcclusion()));
-	public static final Block BICICLETARIO = registrar("bicicletario", new Bicicletario(metal().strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block BICICLETARIO = registrar("bicicletario", new Bicicletario(metal().sound(SonsDosMateriais.tipo(Material.METAL_MIUDO)).strength(2.0F, 6.0F).noOcclusion()));
 
 	// A ferrovia (M4A1a; a bitola larga e o bloco único que o dono pediu em 07/10/2026): o LASTRO e o CASCALHO em camadas de
 	// 2 px, o TRILHO (o bloco dono das retas, que desenha a via inteira), o da curva e o da passagem de nível (sem item), o
@@ -236,7 +239,7 @@ public final class BlocosRuinas {
 	public static final Block PASSAGEM = registrar("passagem", new Block(propriedadesDoConcreto(MapColor.COLOR_GRAY)));
 	public static final Block LAJE_DE_PASSAGEM = registrar("laje_de_passagem", new SlabBlock(propriedadesDoConcreto(MapColor.COLOR_GRAY)));
 	public static final Block PARA_CHOQUE = registrar("para_choque", new ParaChoque(Trilho.propriedades()));
-	public static final Block TRILHO_SOLTO = registrar("trilho_solto", new TrilhoSolto(metal().strength(2.0F, 6.0F).noLootTable().noOcclusion()));
+	public static final Block TRILHO_SOLTO = registrar("trilho_solto", new TrilhoSolto(metal().sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(2.0F, 6.0F).noLootTable().noOcclusion()));
 	public static final Block TRELICA = registrar("trelica", new Trelica(metal().strength(3.0F, 6.0F).noOcclusion()));
 	// A beira da via (08/10/2026, o pendente das fotos finais do teste_m4n): o lastro e o cascalho de fora do dono com o topo
 	// pelos 4 cantos da coluna (CamadaInclinada, CantosDoLastro), no lugar das camadas de 2 em 2 px; só a geração põe (sem item)
@@ -250,7 +253,7 @@ public final class BlocosRuinas {
 	public static final Block CONTEINER = registrar("conteiner", new Conteiner(metal().strength(3.0F, 6.0F)));
 	public static final Block LETREIRO_ESTACAO = registrar("letreiro_estacao", letreiro(MapColor.COLOR_BLUE));
 	public static final Block RELOGIO = registrar("relogio", new Relogio(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
-			.requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.METAL)));
+			.requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA))));
 
 	private BlocosRuinas() {
 	}
@@ -280,29 +283,29 @@ public final class BlocosRuinas {
 	}
 
 	private static BlockBehaviour.Properties metal() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops().sound(SoundType.METAL);
+		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops().sound(SonsDosMateriais.tipo(Material.CHAPA));
 	}
 
 	private static Block painel(MapColor cor) {
 		return new Block(BlockBehaviour.Properties.of().mapColor(cor).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
-				.strength(2.0F, 6.0F).sound(SoundType.METAL));
+				.strength(2.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)));
 	}
 
 	/** O cano de metal do poste (e dos pedaços dele, o torto e o caído). */
 	private static BlockBehaviour.Properties propriedadesDoPoste() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL)
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA))
 				.noOcclusion();
 	}
 
 	/** A chapa da placa de rua, da cor dela. */
 	private static Block placa(MapColor cor) {
-		return new Placa(BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.METAL)
+		return new Placa(BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA))
 				.noOcclusion());
 	}
 
 	private static Block letreiro(MapColor cor) {
 		return new Letreiro(BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
-				.sound(SoundType.METAL));
+				.sound(SonsDosMateriais.tipo(Material.CHAPA)));
 	}
 
 	private static BlockBehaviour.Properties propriedadesDoToldo(MapColor cor) {
@@ -316,7 +319,7 @@ public final class BlocosRuinas {
 
 	private static BlockBehaviour.Properties propriedadesDaTelha() {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
-				.requiresCorrectToolForDrops().strength(1.5F, 6.0F);
+				.requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SonsDosMateriais.tipo(Material.CERAMICA));
 	}
 
 	private static Block concreto() {

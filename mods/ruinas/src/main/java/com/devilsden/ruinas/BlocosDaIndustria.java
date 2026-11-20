@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaComVariante;
 import com.devilsden.ruinas.bloco.PlacaDeSeguranca;
 
@@ -73,7 +75,7 @@ public final class BlocosDaIndustria {
 				Shapes.empty()}));
 	/** A PLACA DE SEGURANÇA só com o pictograma (IN 23; a placa_de_alta_tensao das lacunas, fundida): a PlacaDeSeguranca. */
 	public static final Block PLACA_DE_SEGURANCA = registrar("placa_de_seguranca", new PlacaDeSeguranca(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_YELLOW).strength(0.8F, 2.0F).sound(SoundType.METAL).noOcclusion().noCollission()));
+			.mapColor(MapColor.COLOR_YELLOW).strength(0.8F, 2.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion().noCollission()));
 	/** A TAMPA DA CANALETA do saque do cobre (IN 20): a placa de concreto de 16 × 12 × 2. FORMA: 0 no lugar (fechada), 1 encostada de pé, 2 caída
 	 * torta, 3 quebrada em pedaços. */
 	public static final Block TAMPA_DA_CANALETA = registrar("tampa_da_canaleta", new PecaComVariante(BlockBehaviour.Properties.of()
@@ -82,18 +84,18 @@ public final class BlocosDaIndustria {
 	/** O TOCO DE CABO do saque do cobre (IN 20): os pontinhos pretos com o cobre laranja. FORMA: 0 os tocos saindo da parede da vala, 1 os
 	 * pedaços no fundo, 2 o feixe cortado saindo do chão. Sem colisão. */
 	public static final Block TOCO_DE_CABO = registrar("toco_de_cabo", new PecaComVariante(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-			.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission(), new VoxelShape[] {Block.box(1, 2, 12, 15, 10, 16),
+			.strength(0.3F).sound(SonsDosMateriais.tipo(Material.BORRACHA)).noOcclusion().noCollission(), new VoxelShape[] {Block.box(1, 2, 12, 15, 10, 16),
 				Block.box(1, 0, 1, 15, 2, 15), Block.box(4, 0, 4, 12, 5, 12)}, new VoxelShape[] {Shapes.empty(), Shapes.empty(), Shapes.empty()}));
 
 	private BlocosDaIndustria() {
 	}
 
 	private static BlockBehaviour.Properties metal(MapColor cor, float dureza) {
-		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(dureza, 6.0F).sound(SoundType.METAL).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(dureza, 6.0F).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties plastico(MapColor cor) {
-		return BlockBehaviour.Properties.of().mapColor(cor).strength(0.8F, 1.0F).sound(SoundType.WOOD).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(cor).strength(0.8F, 1.0F).sound(SonsDosMateriais.tipo(Material.PLASTICO)).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties madeira(MapColor cor) {

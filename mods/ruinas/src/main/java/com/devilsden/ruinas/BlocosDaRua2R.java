@@ -2,6 +2,9 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SomDoEstado;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.CalcadaDoLote;
 import com.devilsden.ruinas.bloco.LajeDaCalcadaDoLote;
 import com.devilsden.ruinas.bloco.PecaDaRua3;
@@ -113,7 +116,8 @@ public final class BlocosDaRua2R {
 	public static final Block POSTE_DE_RECARGA = registrar("poste_de_recarga", PecaDaRua3.de(metal(MapColor.METAL).strength(1.5F, 6.0F),
 			memo(e -> e.getValue(ESTADO_2) == 1 ? Block.box(5, 0, 3, 11, 13, 11) : Block.box(6, 0, 6, 10, 14, 10)), ESTADO_2, BlocosDaRua.COR));
 	public static final Block TAMPA_DE_BUEIRO = registrar("tampa_de_bueiro", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
-			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F), null, PISO, FORMA_3, BlocosDaRua.ESTADO_4));
+			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F), null, PISO, FORMA_3, BlocosDaRua.ESTADO_4)
+			.comSom(SomDoEstado.de(FORMA_3, Material.ACO_PESADO, Material.GRADE, Material.ENTULHO)));
 	public static final Block FUNDO_DE_BUEIRO = registrar("fundo_de_bueiro", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
 			.strength(1.0F, 4.0F).noOcclusion(), memo(e -> e.getValue(ESTADO_2) == 1 ? Block.box(3, 6, 13, 13, 8, 16) : Block.box(0, 0, 0, 16, 4, 16)), ESTADO_2));
 	public static final Block POSTE_DE_DESCIDA = registrar("poste_de_descida", PecaDaRua3.de(metal(MapColor.GOLD).strength(2.0F, 6.0F),
@@ -144,7 +148,7 @@ public final class BlocosDaRua2R {
 	public static final Block GUICHE = registrar("guiche", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.6F)
 			.sound(SoundType.GLASS).noOcclusion(), memo(e -> e.getValue(BlocosDaRua.ESTADO_3) == 2 ? Block.box(0, 0, 7.5, 16, 1, 8.5) : Block.box(0, 0, 7, 16, 16, 9)),
 			BlocosDaRua.CIMA, BlocosDaRua.ESTADO_3));
-	public static final Block PORTAO_SANFONADO = registrar("portao_sanfonado", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F),
+	public static final Block PORTAO_SANFONADO = registrar("portao_sanfonado", PecaDaRua3.de(metal(MapColor.METAL).sound(SonsDosMateriais.tipo(Material.GRADE)).strength(3.0F, 6.0F),
 			memo(BlocosDaRua2R::formaDoSanfonado), PARTE_3, LINHA, ESTADO_6, COR_3));
 	public static final Block CALCADA_DO_LOTE = registrar("calcada_do_lote", new CalcadaDoLote(calcada()));
 	public static final Block LAJE_DA_CALCADA_DO_LOTE = registrar("laje_da_calcada_do_lote", new LajeDaCalcadaDoLote(calcada()));
@@ -212,7 +216,7 @@ public final class BlocosDaRua2R {
 	}
 
 	private static BlockBehaviour.Properties metal(MapColor cor) {
-		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties calcada() {

@@ -2,6 +2,9 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SomDoEstado;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.PecaDaRua3;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -153,12 +156,13 @@ public final class BlocosDa4R {
 
 	public static final Block TERESA = registrar("teresa", PecaDaRua3.de(pano(MapColor.WOOL), e -> NA_PAREDE, FORMA_6, COR_3));
 	public static final Block ESCADA_PROLONGAVEL = registrar("escada_prolongavel", PecaDaRua3.de(metal(MapColor.METAL).strength(1.0F, 3.0F)
-			.noCollission(), e -> e.getValue(FORMA_4) >= ESCADA_CAIDA ? CHAO_FINO : NA_PAREDE, FORMA_4, MATERIAL_2, QUEBRADA, DUAS));
+			.noCollission(), e -> e.getValue(FORMA_4) >= ESCADA_CAIDA ? CHAO_FINO : NA_PAREDE, FORMA_4, MATERIAL_2, QUEBRADA, DUAS)
+			.comSom(SomDoEstado.de(MATERIAL_2, Material.CHAPA, Material.MADEIRA)));
 	public static final Block MANGUEIRA_DA_TORRE = registrar("mangueira_da_torre", PecaDaRua3.de(pano(MapColor.TERRACOTTA_WHITE),
 			e -> e.getValue(FORMA_4) == MANGUEIRA_CAIDA ? CHAO_BAIXO : Block.box(4, 0, 4, 12, 16, 12), FORMA_4, QUANTAS_3));
 	public static final Block CORDA_DE_RAPEL = registrar("corda_de_rapel", PecaDaRua3.de(pano(MapColor.COLOR_ORANGE),
 			e -> e.getValue(FORMA_5) == CORDA_ENROLADA ? CHAO_BAIXO : NA_PAREDE, FORMA_5, COR_3, DUAS));
-	public static final Block PORTA_GIRATORIA = registrar("porta_giratoria", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F),
+	public static final Block PORTA_GIRATORIA = registrar("porta_giratoria", PecaDaRua3.de(metal(MapColor.METAL).sound(SonsDosMateriais.tipo(Material.VIDRO)).strength(3.0F, 6.0F),
 			memo(e -> {
 				int parte = e.getValue(PARTE_12) % 4;
 				// o tambor: as paredes curvas dos lados (a parte 0 e a 2 são as da esquerda, a 1 e a 3 as da direita de quem olha)
@@ -167,7 +171,7 @@ public final class BlocosDa4R {
 			}), PARTE_12, ESTADO_6));
 	public static final Block PORTA_OBJETOS = registrar("porta_objetos", PecaDaRua3.de(metal(MapColor.METAL).strength(2.0F, 6.0F),
 			e -> Block.box(3, 2, 10, 13, 12, 16), ESTADO_2));
-	public static final Block GAIOLA_DE_BOTIJOES = registrar("gaiola_de_botijoes", PecaDaRua3.de(metal(MapColor.COLOR_RED).strength(2.5F, 6.0F),
+	public static final Block GAIOLA_DE_BOTIJOES = registrar("gaiola_de_botijoes", PecaDaRua3.de(metal(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.GRADE)).strength(2.5F, 6.0F),
 			memo(e -> e.getValue(ESTADO_6) == GAIOLA_TOMBADA ? Block.box(0, 0, 0, 16, 12, 16) : Block.box(0, 0, 3, 16, 16, 16)), PARTE_2, ESTADO_6,
 			COR_3));
 	public static final Block TABELA_DE_BASQUETE = registrar("tabela_de_basquete", PecaDaRua3.de(metal(MapColor.METAL).strength(2.5F, 6.0F),
@@ -176,7 +180,7 @@ public final class BlocosDa4R {
 					return Block.box(0, 0, 4, 16, 4, 12);
 				}
 				return e.getValue(PARTE_4) == TABELA_TABELA ? Block.box(0, 4, 12, 16, 16, 16) : Block.box(6, 0, 6, 10, 16, 10);
-			}), PARTE_4, ESTADO_6, MATERIAL_3));
+			}), PARTE_4, ESTADO_6, MATERIAL_3).comSom(SomDoEstado.de(MATERIAL_3, Material.MADEIRA_LEVE, Material.PLASTICO, Material.CHAPA)));
 	public static final Block PAREDE_DA_CABINE = registrar("parede_da_cabine", PecaDaRua3.de(metal(MapColor.SNOW).strength(3.0F, 6.0F),
 			memo(e -> switch (e.getValue(FORMA_10)) {
 				case CABINE_PORTA_ABERTA, CABINE_VAO -> Shapes.or(Block.box(0, 0, 0, 3, 16, 16), Block.box(13, 0, 0, 16, 16, 16));
@@ -184,7 +188,7 @@ public final class BlocosDa4R {
 				case CABINE_PORTA_CAIDA -> Block.box(0, 0, 0, 16, 2, 16);
 				default -> Shapes.block();
 			}), FORMA_10, COR_4));
-	public static final Block GIROFLEX = registrar("giroflex", PecaDaRua3.de(metal(MapColor.COLOR_RED).strength(1.0F, 3.0F),
+	public static final Block GIROFLEX = registrar("giroflex", PecaDaRua3.de(metal(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.PLASTICO)).strength(1.0F, 3.0F),
 			e -> e.getValue(FORMA_4) == GIROFLEX_CAIDO ? Block.box(2, 0, 4, 14, 4, 12) : Block.box(2, 0, 4, 14, 6, 12), FORMA_4));
 	public static final Block RAMPA_DE_SKATE = registrar("rampa_de_skate", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.STONE).noOcclusion(), memo(e -> switch (e.getValue(FORMA_9)) {
@@ -199,10 +203,10 @@ public final class BlocosDa4R {
 			}), FORMA_9, FERRUGEM));
 	public static final Block LETREIRO_DO_POSTO = registrar("letreiro_do_posto", PecaDaRua3.de(metal(MapColor.SNOW).strength(1.5F, 6.0F),
 			e -> Block.box(0, 0, 13, 16, 16, 16), PARTE_2, ESTADO_2));
-	public static final Block FITA_DE_PREGOS = registrar("fita_de_pregos", PecaDaRua3.de(metal(MapColor.COLOR_YELLOW).strength(0.8F, 3.0F)
+	public static final Block FITA_DE_PREGOS = registrar("fita_de_pregos", PecaDaRua3.de(metal(MapColor.COLOR_YELLOW).sound(SonsDosMateriais.tipo(Material.METAL_MIUDO)).strength(0.8F, 3.0F)
 			.noCollission(), e -> e.getValue(FORMA_5) == FITA_SANFONADA ? Block.box(2, 0, 2, 14, 6, 14) : CHAO_FINO, FORMA_5, DESBOTADA));
 	public static final Block CONES = registrar("cones_empilhados", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
-			.strength(0.5F).sound(SoundType.WOOL).noOcclusion(), memo(e -> switch (e.getValue(FORMA_6)) {
+			.strength(0.5F).sound(SonsDosMateriais.tipo(Material.PLASTICO)).noOcclusion(), memo(e -> switch (e.getValue(FORMA_6)) {
 				case PILHA_TOMBADA, PILHA_COM_UM_CAIDO -> Block.box(1, 0, 1, 15, 10, 15);
 				case CONE_ESMAGADO -> Block.box(2, 0, 2, 14, 3, 14);
 				default -> Block.box(3, 0, 3, 13, 12 + 2 * e.getValue(FORMA_6), 13);
@@ -216,11 +220,12 @@ public final class BlocosDa4R {
 				case FRADE_CONE, FRADE_CILINDRO, FRADE_RACHADO -> Block.box(5, 0, 5, 11, 10, 11);
 				case FRADE_BOLA, FRADE_ROLADO -> Block.box(4, 0, 4, 12, 6, 12);
 				default -> Block.box(6, 0, 6, 10, 14, 10);
-			}), FORMA_10));
+			}), FORMA_10).comSom(SomDoEstado.de(FORMA_10, Material.CHAPA, Material.CHAPA, Material.CHAPA, Material.CHAPA,
+					Material.CHAPA, Material.ENTULHO, Material.ENTULHO, Material.ENTULHO, Material.ENTULHO, Material.ENTULHO)));
 	public static final Block MANILHA = registrar("manilha", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion(),
 			e -> e.getValue(FORMA_4) == MANILHA_QUEBRADA ? Block.box(1, 0, 2, 15, 6, 14) : Block.box(1, 0, 0, 15, 14, 16), FORMA_4));
-	public static final Block PIPA_PRESA = registrar("pipa_presa", PecaDaRua3.de(pano(MapColor.COLOR_RED).noCollission(), e -> MEIO, FORMA_5));
+	public static final Block PIPA_PRESA = registrar("pipa_presa", PecaDaRua3.de(pano(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.PAPEL)).noCollission(), e -> MEIO, FORMA_5));
 	public static final Block OBSTACULO_DE_TREINO = registrar("obstaculo_de_treino", PecaDaRua3.de(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD).strength(2.0F, 4.0F).sound(SoundType.WOOD).noOcclusion(), memo(e -> switch (e.getValue(FORMA_8)) {
 				case MURO_DE_TABUAS, MURO_DE_TABUAS_ALTO -> Block.box(0, 0, 6, 16, 16, 10);
@@ -243,7 +248,7 @@ public final class BlocosDa4R {
 			}), FORMA_5, COR_2));
 	public static final Block EXTINTOR_SOBRE_RODAS = registrar("extintor_sobre_rodas", PecaDaRua3.de(metal(MapColor.COLOR_RED).strength(2.0F, 6.0F),
 			e -> e.getValue(FORMA_4) == EXTINTOR_TOMBADO ? Block.box(1, 0, 3, 15, 8, 13) : Block.box(3, 0, 3, 13, 18, 13), FORMA_4, DESBOTADA));
-	public static final Block TOMBADOR = registrar("tombador_de_caminhao", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F),
+	public static final Block TOMBADOR = registrar("tombador_de_caminhao", PecaDaRua3.de(metal(MapColor.METAL).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(3.0F, 6.0F),
 			memo(e -> switch (e.getValue(FORMA_8)) {
 				case TOMBADOR_DEITADO, TOMBADOR_GRELHA -> Block.box(0, 14, 0, 16, 16, 16);
 				case TOMBADOR_SEM_GRELHA -> Block.box(0, 14, 0, 16, 16, 2);
@@ -254,12 +259,12 @@ public final class BlocosDa4R {
 				}
 				default -> Block.box(5, 0, 5, 11, 16, 11);
 			}), FORMA_8, ALTURA_16));
-	public static final Block VALVULA_DE_VOLANTE = registrar("valvula_de_volante", PecaDaRua3.de(metal(MapColor.COLOR_RED).strength(2.5F, 6.0F),
+	public static final Block VALVULA_DE_VOLANTE = registrar("valvula_de_volante", PecaDaRua3.de(metal(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(2.5F, 6.0F),
 			e -> e.getValue(FORMA_5) == VOLANTE_NO_CHAO ? Block.box(3, 0, 3, 13, 2, 13) : Block.box(4, 4, 0, 12, 16, 16), FORMA_5, COR_3, CROSTA));
-	public static final Block CACAMBA_DE_ESCAVADEIRA = registrar("cacamba_de_escavadeira", PecaDaRua3.de(metal(MapColor.COLOR_YELLOW)
+	public static final Block CACAMBA_DE_ESCAVADEIRA = registrar("cacamba_de_escavadeira", PecaDaRua3.de(metal(MapColor.COLOR_YELLOW).sound(SonsDosMateriais.tipo(Material.ACO_PESADO))
 			.strength(4.0F, 8.0F), e -> e.getValue(FORMA_3) == CACAMBA_DE_LADO ? Block.box(0, 0, 0, 16, 14, 16) : Block.box(0, 0, 0, 16, 12, 16),
 			PARTE_4, FORMA_3, DENTES_3, PA));
-	public static final Block DENTES_SOLTOS = registrar("dentes_soltos", PecaDaRua3.de(metal(MapColor.COLOR_GRAY).strength(1.5F, 6.0F)
+	public static final Block DENTES_SOLTOS = registrar("dentes_soltos", PecaDaRua3.de(metal(MapColor.COLOR_GRAY).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(1.5F, 6.0F)
 			.noCollission(), e -> CHAO_BAIXO, FORMA_3));
 	public static final Block FURO_DA_MALHA = registrar("furo_da_malha", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
 			.strength(0.3F).sound(SoundType.SAND).noCollission().noOcclusion(), e -> CHAO_FINO, FORMA_4));
@@ -268,10 +273,11 @@ public final class BlocosDa4R {
 				case FARDO_DESMANCHADO -> Block.box(0, 0, 0, 16, 8, 16);
 				case FARDO_TOMBADO -> Block.box(1, 0, 2, 15, 14, 14);
 				default -> Block.box(1, 0, 1, 15, 12, 15);
-			}), MATERIA_5, ESTADO_4));
+			}), MATERIA_5, ESTADO_4).comSom(SomDoEstado.de(MATERIA_5, Material.PAPEL, Material.PLASTICO, Material.CHAPA, Material.SACO,
+					Material.CHAPA)));
 	public static final Block MIUDOS_DO_PATIO = registrar("miudos_do_patio", PecaDaRua3.de(pano(MapColor.COLOR_ORANGE).noCollission(),
 			e -> CHAO_FINO, FORMA_6, ESPELHO));
-	public static final Block TERCEIRO_TRILHO = registrar("terceiro_trilho", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F)
+	public static final Block TERCEIRO_TRILHO = registrar("terceiro_trilho", PecaDaRua3.de(metal(MapColor.METAL).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).strength(3.0F, 6.0F)
 			.noCollission(), e -> Block.box(0, 0, 0, 16, Math.min(16, 5 + e.getValue(NIVEL_16)), 16), FORMA_5, NIVEL_16));
 	public static final Block SINAL_DO_TUNEL = registrar("sinal_do_tunel", PecaDaRua3.de(metal(MapColor.COLOR_BLACK).strength(2.0F, 6.0F),
 			e -> e.getValue(FORMA_4) == SINAL_CAIDO ? Block.box(3, 0, 3, 13, 4, 13) : Block.box(5, 2, 10, 11, 14, 16), FORMA_4, TRES));
@@ -290,7 +296,7 @@ public final class BlocosDa4R {
 	}
 
 	private static BlockBehaviour.Properties metal(MapColor cor) {
-		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion();
+		return BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties pano(MapColor cor) {

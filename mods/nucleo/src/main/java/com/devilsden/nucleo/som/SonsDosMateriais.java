@@ -1,41 +1,197 @@
 package com.devilsden.nucleo.som;
 
+import java.util.Locale;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.nucleo.DevilsDenNucleo;
+
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Os SONS DE CADA MATERIAL (a Alpha jogável, a R-A1, 19/11/2026; o plano da Alpha, 2.3 e 4.1, a família N): o SoundType (o passo, o
- * quebrar, o pôr, o bater) e o abrir e o fechar de cada {@link Material}.
+ * Os SONS DE CADA MATERIAL (a Alpha jogável; a R-A1 criou, 19/11/2026; a S0, o pacote 2, encheu, 20/11/2026; o plano da Alpha, 2.3 e 4.1, a
+ * família N-som; a lista em docs/design/estudos/alpha-jogavel/lista-s0.md): o SoundType (o passo, o quebrar, o pôr, o bater e o cair), o
+ * abrir e o fechar de cada {@link Material}, e as tags {@code devilsden_nucleo:som/<material>}.
  * <p>
- * A R-A1 deixou o comportamento de HOJE: a {@link Material#MADEIRA} soa WOOD e todo o resto METAL (a regra da decoração, madeira ou não,
- * BlocosDaDecoracao.java:38-40); o abrir e o fechar de todos são os do barril (o GuardadoBlockEntity, :33 e :38). A S0 enche pela pesquisa
- * do som (§7.4 e §7.5): os SoundTypes do jogo primeiro, os nossos com os eventos do jogo em outro tom, o abrir e o fechar por material.
- * Quem chama: o registro da decoração e o BlocoMovel ({@link #tipo}, a R-A2); a L1, a L2 e a L3 no abrir ({@link #abrir} e
- * {@link #fechar}). Ninguém mais escreve aqui.
+ * O dono: "blocos metálicos [...] barulhos metálicos. Blocos e decorações de madeira vão fazer barulho de madeira"
+ * (docs/design/03-alpha-jogavel.md:87-89). O METAL do jogo é a pedra tocada no tom 1,5 (SoundType.java:29-31: os arquivos de step/stone): por
+ * isso o metal daqui é o metal GRAVADO do jogo (o COPPER, o NETHERITE_BLOCK, o CHAIN, o LANTERN). Os SoundTypes do jogo vêm primeiro; os 4
+ * NOSSOS ({@link #PLASTICO}, {@link #PAPEL}, {@link #BORRACHA}, {@link #SACO}) são eventos do jogo em outro tom e volume (o construtor público,
+ * SoundType.java:652), sem arquivo de som novo: os sons do jogo só por referência ao evento. O tom e o volume dos nossos são PROPOSTA, a ouvir
+ * (a medida do lab/som_dos_materiais.py diz o centroide e o nível de cada um ao lado dos do jogo; o ouvido do dono decide).
  * <p>
- * ⚠ Os {@code SoundEvent} e os {@code SoundType} novos (a S0) ficam em campos {@code static final} DESTA classe: a JVM os cria na 1ª
- * chamada a ela, venha de qualquer mod, e essa chamada acontece ainda no início dos mods (o registro dos blocos da decoração chama o
- * {@link #tipo}, pelo gancho da R-A2), antes de os registros fecharem. Nada de registrar som num método chamado depois, nem de guardar o
- * SoundType em outra classe: a ordem de início dos mods, a Fabric não garante.
+ * Quem chama: o registro da decoração e o BlocoMovel ({@link #tipo}, a R-A2); as Ruínas e o Carros (o {@code .sound(...)} dos auxiliares e o
+ * {@link SomDoEstado}); a L1, a L2 e a L3 no abrir ({@link #abrir} e {@link #fechar}); a escuta e os passos da criatura (a V4 e a V6, pelo
+ * SoundType e pelo {@link #material(BlockState)}); o Sound Physics da S1, pelas tags. Ninguém mais escreve aqui.
+ * <p>
+ * ⚠ Os {@code SoundType} novos ficam em campos {@code static final} DESTA classe: a JVM os cria na 1ª chamada a ela, venha de qualquer mod, e
+ * essa chamada acontece ainda no início dos mods (o registro dos blocos chama o {@link #tipo}), antes de os registros fecharem. Nada de criar
+ * som num método chamado depois, nem de guardar o SoundType em outra classe: a ordem de início dos mods, a Fabric não garante. ⚠ O
+ * {@link #tipo} devolve SEMPRE o mesmo objeto por material: a escuta da criatura (a V4) acha o material pelo SoundType com {@code ==}.
  */
 public final class SonsDosMateriais {
+	/**
+	 * O PLÁSTICO (a cadeira de plástico, as malas rígidas, o cone, a bombona, a carcaça da TV): o andaime de bambu do jogo (o SCAFFOLDING, o
+	 * oco seco e curto: o passo de 0,47 s contra os 0,90 s da madeira leve; o plástico ressoa menos que a madeira) no tom 1,1 e no volume 0,9.
+	 * PROPOSTA a ouvir: o ponto de partida da pesquisa era o BAMBOO_WOOD no tom 1,2 (os mesmos arquivos da madeira leve).
+	 */
+	public static final SoundType PLASTICO = new SoundType(0.9F, 1.1F, SoundEvents.SCAFFOLDING_BREAK, SoundEvents.SCAFFOLDING_STEP,
+			SoundEvents.SCAFFOLDING_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.SCAFFOLDING_FALL);
+	/**
+	 * O PAPEL e o papelão (a papelada, os jornais, as cédulas, a caixa de papelão, o cartaz): o folhear do livro no passo e no quebrar, o livro
+	 * posto no pôr e no cair, o risco da mesa de cartografia no bater (o minerar). No tom e no volume do jogo. PROPOSTA a ouvir.
+	 */
+	public static final SoundType PAPEL = new SoundType(1.0F, 1.0F, SoundEvents.BOOK_PAGE_TURN, SoundEvents.BOOK_PAGE_TURN, SoundEvents.BOOK_PUT,
+			SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundEvents.BOOK_PUT);
+	/**
+	 * A BORRACHA (os pneus, o toco de cabo, a correia da mineradora): o barro compactado do jogo (o PACKED_MUD, o baque surdo) no tom 0,9, mais
+	 * grave. PROPOSTA a ouvir.
+	 */
+	public static final SoundType BORRACHA = new SoundType(1.0F, 0.9F, SoundEvents.PACKED_MUD_BREAK, SoundEvents.PACKED_MUD_STEP,
+			SoundEvents.PACKED_MUD_PLACE, SoundEvents.PACKED_MUD_HIT, SoundEvents.PACKED_MUD_FALL);
+	/**
+	 * O SACO e a sacola plástica (os sacos de lixo, a sacola rasgada, o filme): o passo, o bater e o cair da lã (o macio, a tabela da pesquisa:
+	 * "WOOL, por enquanto"); o quebrar é a bolsa que esvazia (o saco que rasga e espalha) e o pôr é a bolsa que recebe. PROPOSTA a ouvir; o som
+	 * orgânico do saco (o plástico amassado) é gravação, para a Alpha 1.2.
+	 */
+	public static final SoundType SACO = new SoundType(1.0F, 1.0F, SoundEvents.BUNDLE_DROP_CONTENTS, SoundEvents.WOOL_STEP, SoundEvents.BUNDLE_INSERT,
+			SoundEvents.WOOL_HIT, SoundEvents.WOOL_FALL);
+
+	/** As tags {@code devilsden_nucleo:som/<material>} (o nome do material em minúsculas), na ordem do enum. */
+	private static final TagKey<Block>[] TAGS = criarTags();
+
 	private SonsDosMateriais() {
 	}
 
-	/** O SoundType do material. Hoje: a madeira soa WOOD; o resto, METAL (o de hoje). */
+	@SuppressWarnings("unchecked")
+	private static TagKey<Block>[] criarTags() {
+		Material[] ms = Material.values();
+		TagKey<Block>[] tags = new TagKey[ms.length];
+		for (Material m : ms) {
+			tags[m.ordinal()] = TagKey.create(Registries.BLOCK, DevilsDenNucleo.id("som/" + m.name().toLowerCase(Locale.ROOT)));
+		}
+		return tags;
+	}
+
+	/**
+	 * O SoundType do material (a tabela da lista-s0, a seção 1): o aço pesado NETHERITE_BLOCK, a chapa COPPER, a grade CHAIN, o metal miúdo
+	 * LANTERN, a madeira WOOD, a leve BAMBOO_WOOD, a velha NETHER_WOOD, o tecido WOOL, a cerâmica DECORATED_POT, o vidro GLASS, o entulho
+	 * STONE (o "fica" das Ruínas segue no som de hoje: o lastro GRAVEL, o furo da malha SAND); os nossos 4; o METAL_AGUDO, o METAL de antes.
+	 */
 	public static SoundType tipo(Material material) {
-		return material == Material.MADEIRA ? SoundType.WOOD : SoundType.METAL;
+		return switch (material) {
+			case ACO_PESADO -> SoundType.NETHERITE_BLOCK;
+			case CHAPA -> SoundType.COPPER;
+			case GRADE -> SoundType.CHAIN;
+			case METAL_MIUDO -> SoundType.LANTERN;
+			case MADEIRA -> SoundType.WOOD;
+			case MADEIRA_LEVE -> SoundType.BAMBOO_WOOD;
+			case MADEIRA_VELHA -> SoundType.NETHER_WOOD;
+			case TECIDO -> SoundType.WOOL;
+			case CERAMICA -> SoundType.DECORATED_POT;
+			case VIDRO -> SoundType.GLASS;
+			case PLASTICO -> PLASTICO;
+			case PAPEL -> PAPEL;
+			case BORRACHA -> BORRACHA;
+			case ENTULHO -> SoundType.STONE;
+			case SACO -> SACO;
+			case METAL_AGUDO -> SoundType.METAL;
+		};
 	}
 
-	/** O som de abrir o que guarda, pelo material do que guarda. Hoje, o do barril para todos. */
+	/**
+	 * O som de abrir o que guarda, pelo material do que guarda (o chamador toca no volume e no tom dele; a L1 e a L2: 0,5 e de 0,9 a 1,0): o
+	 * metal, a porta e o alçapão de ferro; a grade, a cota de malha; o metal miúdo, o ferro miúdo; a madeira, o alçapão de madeira (a leve, o de
+	 * bambu; a velha, o rangido do baú); o tecido, o couro; o papel, o livro da estante; o saco, a bolsa; o resto, o bater do próprio material.
+	 * O METAL_AGUDO segue no barril de antes.
+	 */
 	public static SoundEvent abrir(Material material) {
-		return SoundEvents.BARREL_OPEN;
+		return switch (material) {
+			case ACO_PESADO -> SoundEvents.IRON_DOOR_OPEN;
+			case CHAPA -> SoundEvents.IRON_TRAPDOOR_OPEN;
+			case GRADE -> SoundEvents.ARMOR_EQUIP_CHAIN;
+			case METAL_MIUDO -> SoundEvents.ARMOR_EQUIP_IRON;
+			case MADEIRA -> SoundEvents.WOODEN_TRAPDOOR_OPEN;
+			case MADEIRA_LEVE -> SoundEvents.BAMBOO_WOOD_TRAPDOOR_OPEN;
+			case MADEIRA_VELHA -> SoundEvents.CHEST_OPEN;
+			case TECIDO -> SoundEvents.ARMOR_EQUIP_LEATHER;
+			case CERAMICA -> SoundEvents.DECORATED_POT_HIT;
+			case VIDRO -> SoundEvents.GLASS_HIT;
+			case PLASTICO -> SoundEvents.SCAFFOLDING_HIT;
+			case PAPEL -> SoundEvents.CHISELED_BOOKSHELF_PICKUP;
+			case BORRACHA -> SoundEvents.PACKED_MUD_HIT;
+			case ENTULHO -> SoundEvents.STONE_HIT;
+			case SACO -> SoundEvents.BUNDLE_REMOVE_ONE;
+			case METAL_AGUDO -> SoundEvents.BARREL_OPEN;
+		};
 	}
 
-	/** O som de fechar o que guarda, pelo material. Hoje, o do barril para todos. */
+	/** O som de fechar o que guarda, pelo material (o par do {@link #abrir}; o resto, o pôr do próprio material). */
 	public static SoundEvent fechar(Material material) {
-		return SoundEvents.BARREL_CLOSE;
+		return switch (material) {
+			case ACO_PESADO -> SoundEvents.IRON_DOOR_CLOSE;
+			case CHAPA -> SoundEvents.IRON_TRAPDOOR_CLOSE;
+			case GRADE -> SoundEvents.CHAIN_PLACE;
+			case METAL_MIUDO -> SoundEvents.LANTERN_PLACE;
+			case MADEIRA -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
+			case MADEIRA_LEVE -> SoundEvents.BAMBOO_WOOD_TRAPDOOR_CLOSE;
+			case MADEIRA_VELHA -> SoundEvents.CHEST_CLOSE;
+			case TECIDO -> SoundEvents.BUNDLE_INSERT;
+			case CERAMICA -> SoundEvents.DECORATED_POT_PLACE;
+			case VIDRO -> SoundEvents.GLASS_PLACE;
+			case PLASTICO -> SoundEvents.SCAFFOLDING_PLACE;
+			case PAPEL -> SoundEvents.CHISELED_BOOKSHELF_INSERT;
+			case BORRACHA -> SoundEvents.PACKED_MUD_PLACE;
+			case ENTULHO -> SoundEvents.STONE_PLACE;
+			case SACO -> SoundEvents.BUNDLE_INSERT;
+			case METAL_AGUDO -> SoundEvents.BARREL_CLOSE;
+		};
+	}
+
+	/**
+	 * A tag dos blocos do material ({@code devilsden_nucleo:som/<material>}: os arquivos que o lab/materiais_da_decoracao.py --grava escreve em
+	 * cada mod, na decoração, nas Ruínas e no Carros). Todo bloco nosso está na tag do material dele; o que muda de material com o estado (a
+	 * variante do móvel, o tapume, o fardo...) está na de cada material que pode ter. O Sound Physics da S1 as lê (o SoundType nosso não tem
+	 * nome lá).
+	 */
+	public static TagKey<Block> tag(Material material) {
+		return TAGS[material.ordinal()];
+	}
+
+	/**
+	 * O material de um bloco no mundo (a L3 no vasculhar, a escuta e os passos da criatura): a tag do material, desempatada pelo SoundType do
+	 * estado (o bloco que muda de material com o estado está em mais de uma tag); fora das tags (um bloco do jogo), o material cujo SoundType é
+	 * o do estado. Null quando nada bate (a grama, a terra). Só no mundo carregado: antes de as tags chegarem, só o SoundType decide.
+	 */
+	@Nullable
+	public static Material material(BlockState estado) {
+		SoundType som = estado.getSoundType();
+		Material daTag = null;
+		for (Material m : Material.values()) {
+			if (estado.is(TAGS[m.ordinal()])) {
+				if (tipo(m) == som) {
+					return m;
+				}
+				if (daTag == null) {
+					daTag = m;
+				}
+			}
+		}
+		if (daTag != null) {
+			return daTag;
+		}
+		for (Material m : Material.values()) {
+			if (tipo(m) == som) {
+				return m;
+			}
+		}
+		return null;
 	}
 
 	/**
