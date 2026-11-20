@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho — e a variedade da V2)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -14,7 +14,8 @@ vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura dua
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
 > Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1, o pacote 1, 19/11/2026), a seção 3 (a V2, o pacote 1,
-> 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026) e a seção 6 (a V5, pacote 1, o diretor, 20/11/2026). O pacote 2 da V1 (o Java)
+> 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026), a seção 6 (a V5, pacote 1, o diretor, 20/11/2026) e a seção 7 (a V3, as
+> ações, 20/11/2026). O pacote 2 da V1 (o Java)
 > completa a seção 2, o pacote 2 da V2 a seção 3, o pacote 2 da V5 (a calibração) a seção 6; a V3, a V6 e o pacote 2 da V4 (o abrigo)
 > escrevem as delas.
 
@@ -1319,3 +1320,211 @@ ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com
   dela).
 - **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado).
 - **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2.
+
+
+## 7. As ações (a V3)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V3.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v3.md` (cada ação com o
+gatilho, a duração, os quadros e o critério dos olhos). As palavras do dono: "uma criatura que persegue o jogador dentro do jogo" e "ela volta
+a te perseguir" ([[../design/03-alpha-jogavel]], `:32` e `:41`). Tudo além disso é PROPOSTA (as ações novas, os números, os jeitos). Só a
+criatura se mexe: os props e os veículos seguem parados.
+
+### 7.1 Onde mora cada peça
+
+| a peça | o arquivo | a família |
+|---|---|---|
+| as ações (as do trailer e as novas, no formato do trailer), o assado no Blender, a conversão, o corte e os JSON | `lab/criaturas/acoes.py` (e o `lab/criaturas/test_acoes.py`; o assado convertido em `lab/criaturas/acoes_assadas.json.gz`) | L-v (V3) |
+| os JSON das ações (16) | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/acoes/<nome>.json` | V-c (V3) |
+| a ação lida (a conta pura) e o leitor | `main/.../acoes/Acao.java`, `LeitorDeAcoes.java` | V-c (V3) |
+| o esqueleto puro (o FK do `ModelPart`, o giro no mundo, o IK de 2 ossos, a normal de dobra) | `main/.../acoes/Esqueleto.java` | V-c (V3) |
+| a passada (as fases, o passo que não escorrega, o arco, os apoios, a casa e o polo, o alcance) | `main/.../acoes/Passada.java` | V-c (V3) |
+| o leitor no recarregar dos recursos e o `AnimationDefinition` | `client/.../AcoesDaCriatura.java` (e uma linha no `DevilsDenCriaturasClient`) | V-c (V3) |
+| o animador por quadro | `client/.../AnimadorDaCriatura.java` | V-c (V3) |
+| os testes | `src/test/.../AcoesDaCriaturaTest`, `PassadaTest` e o `EsqueletoDoPlano` (o esqueleto do plano da `Montagem` com as ações somadas) | V-c (V3) |
+| o roteiro da captura | `mods/dev/roteiros/alpha-v3.txt` | — |
+
+Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho), `0302` (a ordem dos apoios), `0303` (o tremido das fases), `0304` (a
+espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0306` (o espelho do debater).
+
+### 7.2 O caminho: do trailer ao jogo, como DADO
+
+1. **As chaves** (o `lab/criaturas/acoes.py`): as ações do trailer (`_acao_terra`, `_acao_cabeca`, `_acao_bote`, `_acao_recuo` e o
+   `p_rastejar(u)` do `lab/video/criatura.py:501-621`, só lido) e as novas, escritas no MESMO formato (os ossos de FK em graus, Euler Y, X, Z
+   nos eixos do corpo; o `quadril_loc`; os alvos do IK). Em todas: (a) o apoio que o trailer deixou no meio do passo (o `rastejar(0)`) desce
+   para a casa: a espera e o aviso são parados; (b) **no lugar**: o bote e o recuo perdem o avanço do quadril, e os alvos andam junto (a
+   entidade anda sozinha: o bote do trailer levava o corpo 52 px para a frente); (c) **sem o giro fixo da cabeça nem a quebra do tronco do
+   trailer** (o contrato da V2, 3.7): o ry de base da `cabeca` (100° no rastejar, 150° de pé) e os três ângulos do `tronco_b` da pose de
+   base saem; o que a ação mexe em cima fica (o 2º tranco do aviso: 0 a +72°).
+2. **O assado** (`--assar`, pela trava `maquina-sozinha`: a janela com a sessão de vídeo): o Blender 5.2 em segundo plano monta a criatura
+   pelo `criatura.py`, grava as chaves (a interpolação do Blender) e lê, quadro a quadro a 24 qps, a matriz e a cabeça de cada osso como ele
+   resolve (o IK dos 4 braços grandes e das 2 pernas). O cru fica fora do Git.
+3. **A conversão**: a rotação local de cada osso (Δ = O_pose·O_repouso⁻¹, L = Δ_pai⁻¹·Δ, C·L·Cᵀ em Z, Y, X: a mesma do `pose_do_assado` da
+   V1), **desenrolada** quadro a quadro (das duas soluções Z, Y, X e dos 360°, a mais perto do quadro anterior: nenhum salto); a posição do
+   quadril (a entrada do `posVec`); os alvos no espaço da raiz.
+4. **O corte**: fica o quadro onde a CATMULLROM do jogo (a `Mth.catmullrom`, as pontas presas como o `AnimationChannel` faz) erra mais de
+   0,5° (0,05 px na posição, 0,2 px nos alvos) contra o assado.
+5. **O jogo** (`AcoesDaCriatura`, no recarregar dos recursos: o F3+T relê sem build): o `LeitorDeAcoes` confere e o
+   `AnimationDefinition.Builder` monta (um canal ROTATION pelo `degreeVec` e um POSITION pelo `posVec` por osso, em CATMULLROM, sem o laço:
+   o animador dá o tempo). A ação espelhável ganha a cópia espelhada. A recusada fica de fora com o porquê no log.
+6. **As cadeias: a rotação do Blender ou o IK do jogo** (`"ik"` do JSON). As ações do trailer aprovadas (o `sair_da_terra`, o `enterrar`, o
+   `aviso`, o `bote`) e o `de_pe` levam a rotação assada das cadeias (`"ik": "assado"`): o Blender, exato, nas cadeias do trailer. As novas e
+   o recuo (`recuo`, `atordoado`, `levantar`, `grito`, `roer`, `bater`) levam as cadeias pelo IK do JOGO até os alvos assados (`"ik":
+   "alvos"`): o JSON não traz a rotação dos braços e das pernas. O porquê, MEDIDO no assado cru (20/11/2026): o IK do Blender não tem polo,
+   e nas chaves novas a dobra virava (o recuo com o apoio plantado no 1º quadro: 7 juntas dobradas que viram; o bater: 3; o levantar: 1); o
+   IK do jogo tem o polo. A ESPELHADA de uma ação assada também vai pelo IK (os alvos espelhados): o zigue-zague de repouso dos braços dos
+   dois lados não é o espelho exato, e a rotação de um no outro virava a dobra (medido no bote espelhado).
+
+### 7.3 O formato 1 das ações
+
+```
+{"devilsden": {"formato": 1, "acao": "<nome>", "fonte": "lab/video/criatura.py", "sha256": "<do criatura.py>", "gerador": "lab/criaturas/acoes.py"},
+ "duracao": <s, o tempo do último quadro-chave>,
+ "laco": true | false | {"de": <s>, "ate": <s>},          # a ação inteira em laço, ou a parte do fim em laço enquanto a fase ou a marca vale
+ "qps": 24, "interpolacao": "catmullrom",
+ "gatilhos": ["andar" | "espera" | "evento:<id>" | "fase:<FASE>" | "marca:<MARCA>", ...],
+ "mistura": {"entra": <s>, "sai": <s>},
+ "cabeca": "jogador" | "acao",                              # a cabeça segue o jogador por cima, ou a ação manda nela
+ "apoios": true | false,                                    # o IK dos apoios por baixo (o JSON não traz os ossos das cadeias)
+ "espelhavel": true | false, "camada": "corpo" | "soma",    # a "soma" vai por cima do andar (o debater)
+ "ossos": {"<osso>": {"rotacao": [[t, x, y, z], ...], "posicao": [[t, x, y, z], ...]}, ...},
+ "alvos": {"a_e": [[t, X, Y, Z], ...], ...}}               # os punhos no espaço da raiz (X para a esquerda, Y para BAIXO, Z para trás, px)
+```
+
+- **Os valores são a entrada do `KeyframeAnimations`** (a convenção do formato 1 da biblioteca, 2.4): a rotação em graus, a posição pelo
+  `posVec` (o jogo troca o Y), absolutos a partir do esqueleto reto e SOMADOS à pose do quadro (o PartPose com o fenótipo da V2). O tempo de
+  cada quadro-chave em segundos; o 1º em 0, o último na `duracao`.
+- **Os nomes** são os do contrato (`Ossos`): a ação acha o osso pelo nome em qualquer árvore e pula o que falta.
+- **Os alvos** dizem onde o punho de cada apoio do trailer vai (o assado): o caminho para o IK das cadeias que a V2 monta com os mesmos nomes
+  e outra geometria (7.7).
+- **O espelho** (no jogo, `Acao.espelhada`): os ossos de um lado trocam com os do outro (`braco_a_e_1` ↔ `braco_a_d_1`, `mao_b_e` ↔
+  `mao_b_d`, `a_e` ↔ `a_d`), a rotação (x, y, z) vira (x, −y, −z) e a posição (−x, y, z); as pernas ficam (os joelhos do trailer dobram
+  para lados opostos).
+
+### 7.4 O animador por quadro (o `AnimadorDaCriatura.animar`, depois do `AplicaFenotipo`)
+
+1. **A ação da vez**: pela FASE (EMERGINDO → `sair_da_terra`; ENTERRANDO e SUMIDA → `enterrar`; ATORDOADA → `atordoado`, o tremor em laço
+   enquanto durar; LEVANTANDO → `levantar`), pelo ÚLTIMO EVENTO (`ultimoEvento()` no tique em que chegou: 100 `bote`, 101 `grito`, 102
+   `aviso`, 103 `levantar`, 104 `recuo` com o tremor em laço enquanto a marca RECUANDO durar, 105 `sem_efeito`, 106 `roer`, 107 `bater`), pela
+   marca DE_PE (`de_pe`) ou A BASE: o `rastejar` tocado pela FASE DO PASSO (não pelo tempo) misturado com a espera (uma de 2, escolhida a cada
+   parada) pela velocidade. A troca mistura as duas pelo `"mistura"` do JSON (o peso é o `f` do `KeyframeAnimations.animate`: tudo soma).
+   Na FUGINDO, o `debater` soma por cima do andar. A pose de partida da biblioteca fica de fora (`modelo.pose(null)`); sem nenhuma ação
+   lida, nada muda.
+2. **O esqueleto** (o `Esqueleto` puro, com os campos copiados das partes): a escalada (a marca ESCALANDO: a raiz gira −90° em X, a barriga
+   na parede); o IK dos APOIOS (7.5) com o peso da base e das ações com `"apoios"`; o IK das ações pelos alvos (todas as cadeias na ação
+   `"ik": "alvos"`; nas outras, só a cadeia que não é a do trailer); o balanço dos braços que não são apoio; a CABEÇA que segue o jogador (o
+   `cabecaYaw` e o `cabecaPitch` como giros no mundo, até ±70° e ±35°, 25% no `pescoco_a`, 30% no `pescoco_b` e 45% na `cabeca`), desligada
+   nas ações com `"cabeca": "acao"`. Só as partes que o esqueleto mudou voltam ao modelo.
+3. **A cadeia do trailer pela GEOMETRIA** (o `Estrutura.doTrailer`): as pernas sempre; o braço, se tem os segmentos do trailer e cada pivô
+   (o PartPose do segmento no espaço do anterior, e o da mão) é o da peça `corpo_trailer` da biblioteca a 0,05 px. O fenótipo diz o que a V2
+   quer (`doTrailer()` falso em 99,4% dos braços); a árvore, o que está montado: hoje (a montagem do fenótipo vazia) os 6 encaixes do trailer
+   têm a cadeia do trailer, e a rotação assada vale. A cadeia que a V2 remontar com os mesmos nomes NÃO soma a rotação assada do trailer (a
+   soma de Euler sobre a pose de base dela não é uma rotação composta): fica a do fenótipo, e o IK dos alvos a põe.
+4. **O relógio** (por criatura, no cliente): quando cada fase começou (a criatura vista pela 1ª vez no EMERGINDO começa no tique 0, o
+   nascer), a velocidade de verdade (a posição de quadro a quadro, alisada: o `limbSwing` do jogo satura em 5 blocos/s) e a fase do passo. O
+   mesmo quadro desenhado duas vezes (a sombra do shader) não anda nada.
+5. **O contrato com a V2, pacote 2** (o integrador, 20/11/2026): com as ações lidas, o `AcoesDaCriatura` chama
+   `AplicaFenotipo.posaAPartida(false)` (a pose de partida do fenótipo sai: o animador posa a criatura inteira). A conta pura da V2
+   (`MontagemDoFenotipo.postura`) roda UMA vez por árvore sobre o rastejar do animador no começo da volta (o corpo posto lido como a V2 o lê,
+   e as partes devolvidas como estavam): ficam o ASSENTO (a altura da raiz: nada enterrado, nada flutuando) e o JEITO dos braços inteiros que
+   não pisam (o erguido, o para a frente, o caído, o encolhido), somados com o peso da base; os alvos dos apoios descontam o assento (o chão
+   de verdade não sobe com a raiz). O braço do encaixe novo (d, e, f, g; e o c remontado) segue nas ações a trilha do encaixe do trailer
+   mais perto (d e f e g pelo a, e pelo pé, c pelo b), deslocada pela diferença entre os ombros.
+6. **A vitrine das ações** (a prova no jogo): a criatura SEM IA com o nome `dd_acao:<ação>[:espelho]` toca a ação em laço;
+   `dd_acao:rastejar:<blocos/s>` e `dd_acao:debater:<blocos/s>` andam no lugar (a esteira). Sem o comando, o jogador não tem criatura sem IA.
+
+### 7.5 O rastejar procedural (a `Passada`)
+
+- **Os apoios** (`Passada.escolher`): as pernas cuja cadeia existe e se vê; os braços de apoio do fenótipo (`Fenotipo.Braco.apoio()`,
+  inteiros); o encaixe do trailer com a cadeia na árvore e sem braço no fenótipo (a árvore sem a edição da V2) pisa como no trailer; com
+  menos de 2 apoios, os braços do trailer que existirem. O manco (`Genoma.Passo.manco`) nunca pisa: fica no alto, balançando.
+- **As fases**: a permutação semeada pela `ordem` do gene e pela semente espalha os apoios na volta (o k-ésimo em k/n), e o tremido de
+  ±0,04 tira toda simetria exata.
+- **O pé que não escorrega**: no trailer, o apoio ia de y − S a y + S em 65% da volta e a cena andava 2S por volta (deslizava 54% da
+  velocidade). Aqui **o corpo anda D = 2S / noChao por volta** e a fase avança pela distância andada (du = d / D): no chão, o apoio volta
+  exatamente o que o corpo andou. O meio passo S é o do gene (3 a 12 px) e cresce com a velocidade para a volta não passar de 4 × a
+  cadência por segundo (3,2 a 5,0: "3 a 5 voltas por segundo", o levantamento da criatura §6.4). Andar para trás roda a fase ao contrário;
+  girar no lugar também anda os apoios.
+- **O alcance** (`Passada.aoAlcance`): as casas do trailer (`criatura.py:480`) passam do alcance de alguns braços no rastejar (o Blender
+  esticava a cadeia): a casa vem para o ombro até 0,88 do comprimento da cadeia, e o meio passo de cada apoio é o que os dois extremos
+  alcançam a 0,97; o apoio de passo menor fica menos tempo no chão (noChao × S_k / S), na mesma volta: nenhum escorrega.
+- **O arco**: no ar, o apoio volta pelo cosseno do trailer e sobe a `altura` do gene (2 a 6 px) num meio seno; a mão gira de −85° (no chão,
+  os dedos para a frente) a −40° (no alto), o pé de 0 a +25°.
+- **O IK de 2 ossos** (`Esqueleto.ik`): a cadeia (`braco_<e>_1..n` e o punho `mao_<e>`; as pernas `coxa`, `canela` e o punho `pe`) partida
+  ao meio, cada parte rígida com o zigue-zague de base; a lei dos cossenos põe o cotovelo do lado do polo (o braço para fora e para cima, um
+  pouco para trás: a aranha; o joelho esquerdo para trás e o direito para a frente, como no trailer). A parte de cima gira pelo PLANO DE
+  DOBRA (o plano da cadeia como está, o ombro, o cotovelo e o punho, vai para o da solução); a de baixo, pelo arco mais curto dentro do
+  plano. ⚑ O arco mais curto na parte de cima (a 1ª versão) virava a dobra: a cadeia pendurada para trás e o cotovelo para a frente ficam
+  perto de 180°, e o giro em volta do braço ficava solto. A correção é COMPOSTA na rotação que a parte já tinha (o fenótipo e a ação
+  ficam) e escrita em Z, Y, X. A mão e o pé apontam pelo arco mais curto.
+
+### 7.6 Nada com cara de padrão
+
+A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase, como o sair da terra, seguem o tempo da fase); o espelho por
+semente e por evento (a mesma criatura varia o lado do bote); a espera escolhida a cada parada (`espera` ou `espera_baixa`); o balanço dos
+braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene da V2 (a ordem, o tempo no chão, o passo, a altura, a cadência, o
+manco).
+
+### 7.7 Os contratos
+
+| a frente | o que a V3 usa ou deixa | os nomes |
+|---|---|---|
+| a V0 (o tronco) | a chamada e os eventos | `AnimadorDaCriatura.animar(modelo, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch)`; a `fase()`, o `ultimoEvento()`, o `tiqueDoUltimoEvento()`, as marcas |
+| a V1 (o corpo) | a árvore pelo nome | o `getAnyDescendantWithName` (o mapa da árvore), `modelo.partes()`, `parte(nome)`, `pose(null)`; as cadeias pelos nomes de `Ossos` |
+| a V2 (a variedade) | os apoios, o ritmo; o giro e a quebra ficam com ela | `Genoma.passo()`, `Fenotipo.Braco.apoio()`, `estado()`; as ações sem o giro de base da cabeça e sem a quebra do `tronco_b` (somam por cima do PartPose do fenótipo); ⚑ hoje, com o `AplicaFenotipo` e a `MontagemDoFenotipo` vazios, a criatura no jogo anda SEM a quebra e SEM o giro (o tronco reto, a cabeça sem o giro): eles voltam com o pacote 2 da V2. A cadeia que a V2 remontar (a geometria muda) vai pelo IK dos alvos e não soma a rotação assada (7.4) |
+| a V4 (a caça e o abrigo) | quem dispara | os eventos 100 a 107 e as fases FUGINDO e SUMIDA; a marca RECUANDO segura o tremor do recuo; a ESCALANDO gira a raiz |
+| a V6 (o som) | nada novo | o som do evento é dela (`SonsDaCriatura.evento`); o passo dos apoios no chão é o momento do som do passo, se ela quiser (`Passada.alvo`: o "ar" volta a 0) |
+
+### 7.8 Como rodar
+
+```
+python lab/criaturas/acoes.py --assar      # o Blender assa (bash maquina_sozinha.sh V3 python lab/criaturas/acoes.py --assar)
+python lab/criaturas/acoes.py              # escreve os JSON no mod a partir do assado
+python lab/criaturas/acoes.py --conferir   # os JSON em dia
+python -m pytest lab/criaturas -q -p no:cacheprovider
+gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AcoesDaCriaturaTest --tests com.devilsden.criaturas.PassadaTest
+bash rodada_em.sh <worktree> <pasta> alpha-v3      # a vitrine das ações, a caça na luz e no escuro; depois python lab/captura.py <pasta>/run/saida
+```
+
+### 7.9 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| o assado (`--assar`, pela trava `maquina-sozinha`, 12:12) | o Blender 5.2 em 5 s; 15 ações, 575 quadros; o assado convertido em `lab/criaturas/acoes_assadas.json.gz`, 197 KB |
+| os JSON (16) | **184 KB ao todo**; os quadros-chave e o tamanho de cada um na lista (A-01 a A-16): o maior, o `sair_da_terra` (961 quadros-chave, 38 KB); o menor, o `sem_efeito` (55, 2,9 KB). Com as cadeias assadas, o `atordoado` passava de 1.034 quadros-chave (40 KB): o IK dos alvos o levou a 284 (11 KB) |
+| o JSON contra o assado (o pytest, P-02) | todo canal a ≤ 0,5° e ≤ 0,05 px de cada quadro assado, como o jogo interpola; o `--conferir` em dia; 27 testes do `lab/criaturas` verdes (os 6 da V3 com os da V1 e da V2) |
+| as viradas no assado cru do Blender (a junta dobrada mais de 8°, o `checar_movimento` do trailer) | **7 no recuo** (o apoio plantado no 1º quadro mudou o caminho da mão), **3 no bater**, **1 no levantar**; 0 no sair da terra, no aviso, no bote e no de pé. Daí o `"ik": "alvos"` |
+| toda ação lê e monta (o JUnit `AcoesDaCriaturaTest`, P-01) | as 16; os ossos do contrato (`Ossos`), os gatilhos que existem, cada evento de 100 a 107 com ação, ≥ 2 esperas; o espelho troca os lados e o sinal; o JSON quebrado é recusado (o formato, o tempo fora de ordem, o número a menos, a interpolação, o laço fora da duração). **No jogo: "as ações da criatura: 16 lidas, 0 recusadas"** |
+| nenhuma virada (o JUnit, P-03) | as 16 ações e as espelhadas, nas 3 formas, a 24 qps: **0** (a cadeia do IK do jogo pela dobra do cotovelo; a assada, por junta). O rastejar a 5 blocos/s, **300 genomas no corpo do trailer e 300 árvores inteiras (com a montagem da V2), 3 voltas a 60 qps: 0** |
+| o maior passo de junta por quadro (a 24 qps; o trailer: 18,8 cm no rastejar, 22,9 ao sair, 68,4 no bote, 39,3 no recuo) | o rastejar (o corpo) 11,3 cm; o sair da terra 27,8; o enterrar 30,1; o bote 53,0 (o espelhado 53,2); o recuo 41,4 (42,5); o bater 54,9; o levantar 19,2; o atordoado 13,5; o grito 12,5; o debater 24,5; o roer 7,5; o sem efeito 8,2; o de pé 3,2; as esperas 0,7 e 0,3. **O rastejar com o IK a 5 blocos/s: 103 cm num quadro de 1/60 s** (o arco de volta: a mão volta 2S em ~2 quadros; não é salto de pose) |
+| o punho no alvo (o IK de 2 ossos) | **0,000 px** em 177.112 alvos alcançáveis (nem longe demais nem dobrado demais) |
+| o pé que não escorrega (o JUnit `PassadaTest`, P-04) | **o deslize no chão: 0,0000% do passo**, de 0,5 a 7,5 blocos/s, em 400 genomas × 3 comprimentos de cadeia; **a cadência no máximo 5,00 voltas/s** |
+| as fases | nenhum par esquerda e direita a meia volta exata; 2,2% a ±0,005 dela (o tremido de ±0,04); duas fases nunca a menos de 0,04 |
+| os apoios no corpo do trailer (a forma B, 2.000 genomas) | 5 apoios em 7; 6 em 1.418; 7 em 416; 8 em 159 |
+| o IK, o caminho até o zero (FATO, para a próxima frente) | o arco mais curto na parte de cima: 641 viradas (o braço pendurado para trás e o cotovelo para a frente, perto de 180°); o plano de dobra alinhado: 0 no corpo do trailer, mas 816 nas árvores da V2 (o braço curto da barriga dobrado sobre si, o alvo perto do ombro: o arco da parte de baixo sem eixo); o giro da parte de baixo pela normal do plano e a casa ao alcance contínua (o ombro balança e a casa pulava para a crua); a decisão de pisar uma vez por árvore; e o giro do plano de dobra limitado a ~10 rad/s (nenhum polo fixo serve a toda trajetória): 0 |
+
+**No jogo** (o roteiro `alpha-v3`, o mundo `teste_alpha_v3`, a semente 20261003, à meia-noite, SEM a visão noturna, no brilho padrão; 3 rodadas
+em 20/11/2026, 13:06, 13:14 e 13:22): o mundo criado nas 3, 0 exceção, 0 "Invalid rotation" e 0 "Failed to load model"; "as ações da criatura:
+16 lidas, 0 recusadas"; a biblioteca de peças com as 64 da V2. As 20 gravações viraram vídeo e folha de 12 quadros (o `lab/captura.py`), fora do
+Git: `C:\Users\pedro\.devilsden-build-alpha-v3\run\saida\v3_<ação>\video.mp4` e `folha.png`. A 1ª rodada teve a câmera longe e o jogador abaixo
+do tablado (o ermo é irregular); a 2ª e a 3ª, o chão plano aceso de 31 × 31 e a vitrine de 3/4 a ~7 blocos. O que os olhos viram (a 2ª
+rodada): o rastejar na esteira lê como um bicho curvado de braços compridos que vão ao chão um de cada vez (as três criaturas, cada uma num
+corpo da V2: a massa com espinhos, a curvada de braços longos, a pequena); o bote junta, salta com os braços para a frente e pousa, no lugar; o
+sair da terra e o atordoado ficam rentes ao chão; a caça na luz mostra o rastejar de verdade vindo pelo chão e a criatura flanqueando para fora
+da vista (o jeito da V4), e o bote acontece fora do quadro (o jogador não vira a câmera); a 3ª rodada, na esteira a 5,5 blocos/s, mostra quadro a quadro os
+braços compridos trocando de apoio com as mãos no chão; e a caça no escuro mostra a criatura quase invisível ao longe e, aos 10,2 s, a massa
+preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
+
+### 7.10 O que ainda não está aqui
+
+- **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
+  laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
+  passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).
+- **A escalada** (a raiz a −90° com a marca ESCALANDO) não aparece nas capturas: nenhuma semente gravada escala.
+- **O de pé** (a marca DE_PE) não tem quem a ligue (o `setDePe` não é chamado por nenhuma frente): a ação existe e toca na vitrine.
+- **As ações em JSON com as cadeias assadas** (o sair da terra, o aviso, o bote, o enterrar, o de pé) valem exatas nas cadeias do trailer; nos
+  braços que a V2 monta com outra geometria elas vão pelo IK dos alvos (a trilha do encaixe do trailer mais perto nos encaixes novos), sem a
+  rotação assada: a forma fina do braço da V2 nessas ações é do IK de 2 ossos.
+- **A soma de Euler** (o contrato do formato 1: as ações somam ao PartPose) com os ângulos de base da V2 no PartPose (a quebra do tronco, o giro
+  da cabeça) não é uma rotação composta: a cabeça e o tronco nas ações do trailer seguem a convenção; uma composição por matriz pediria o
+  `KeyframeAnimations` nosso (o caminho está no `Esqueleto.girarNoMundo`).
+- **O som dos passos** (a V6): o pé que pousa é o momento (a `Passada.alvo` volta o "ar" a 0); o gancho não foi ligado.

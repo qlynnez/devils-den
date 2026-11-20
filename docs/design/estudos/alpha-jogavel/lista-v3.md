@@ -99,3 +99,9 @@ exato).
 | P-05 | as ações no jogo | a captura curta (o `gravar` da E1 pacote 2) no mundo `teste_alpha_v3`, a folha de ~12 quadros por ação | os olhos: o critério da coluna da tabela 3 |
 | P-06 | o bote com o aviso, de noite | a mesma captura, SEM a visão noturna, no brilho padrão | o aviso se vê antes do bote |
 | P-07 | os erros | o log da rodada | nenhum "Invalid rotation", "Failed to load model", NaN nem exceção nossa |
+
+**O medido (20/11/2026; o detalhe no doc 21, 7.9):** P-01 as 16 lidas e montadas (no jogo: "16 lidas, 0 recusadas"); P-02 todo canal a ≤ 0,5°
+e ≤ 0,05 px do assado (27 testes do lab verdes); P-03 0 viradas nas 16 ações e nas espelhadas (3 formas, 24 qps) e no rastejar (300 genomas
+no corpo do trailer e 300 árvores inteiras da V2, 3 voltas a 60 qps), o punho a 0,000 px do alvo alcançável em 177.112 casos; P-04 o deslize
+0,0000% do passo de 0,5 a 7,5 blocos/s e a cadência ≤ 5,00 voltas/s; P-05 a P-07 as 3 rodadas `alpha-v3` (13:06, 13:14, 13:22): o mundo
+criado, 0 erros, as 20 gravações em vídeo e folha (fora do Git: `C:\Users\pedro\.devilsden-build-alpha-v3\run\saida\v3_<ação>\`).
