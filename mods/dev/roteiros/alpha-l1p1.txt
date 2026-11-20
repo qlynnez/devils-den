@@ -1,0 +1,33 @@
+# A L1 da Alpha jogável, o pacote 1 (20/11/2026): o loot nos guardados fechados e a rede de segurança. O censo da L0 numa metrópole, numa
+# vila, numa base militar e numa indústria (os baús do jogo, a meta 0; os guardados com a tabela); a contagem por tabela e por chunk sai do
+# save, sem o jogo (python lab/conta_loot_moveis.py). Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003.
+mundo teste_alpha_l1p1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 12
+# 1. a metrópole (o centro, raio 256: 1.024 chunks; a mesma da L0)
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot censo 256 l1p1_metropole
+aguardar_arquivo saida/l1p1_metropole/PRONTO 12000
+# 2. a vila (raio 128)
+comando dd ir_povoado vila 40 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 128 l1p1_vila
+aguardar_arquivo saida/l1p1_vila/PRONTO 4000
+# 3. a base militar mais perto (raio 160: o paiol, o alojamento, a garagem)
+comando dd base ir acesso 0 lado 16 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 l1p1_base
+aguardar_arquivo saida/l1p1_base/PRONTO 6000
+# 4. a indústria mais perto (raio 160)
+comando dd industria ir escritorio 0 frente 25 8
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 l1p1_industria
+aguardar_arquivo saida/l1p1_industria/PRONTO 6000
+sair

@@ -1,7 +1,7 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 19/11/2026
-cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0
+atualizado: 20/11/2026
+cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; desde 20/11/2026, os móveis da decoração que guardam (a L1, o pacote 2: os tamanhos, o vasculhar, as camas; o /dd loot moveis, o GameTestsL1 e o roteiro alpha-l1p2); a L1, pacote 1 (a decoração: o LootNosMoveis nos 4 pontos e na barricada, a troca pelo papel e pelo nível, a rede de segurança, o LootNosMoveisTest)
 ---
 
 # O loot da Alpha (a frente L0, 19/11/2026)
@@ -93,6 +93,35 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   carregado ou não, e as receitas e o baú bônus no jogo rodando.
 - Os quatro passam pelo registro de hoje do `/dd loot` (a palavra e o número dele): o registro do dev é da reserva.
 
+## Os móveis fechados e a rede de segurança (a L1, o pacote 1, 20/11/2026)
+
+A lista é a `docs/design/estudos/alpha-jogavel/lista-l1p1.md`; o como funciona, na decoração, é a seção "O loot nos guardados fechados e
+a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA do agente, aceita pelo integrador em 20/11/2026.
+- **Quem grava o papel × o nível e o cofre:** o `LootNosMoveis` da decoração, nos 4 pontos que põem móvel (o `Mobiliar.por` dos
+  prédios, o `Mobiliar.industria`, o `InterioresDaBase.construir`, o `InterioresDoMetro.construir`) e na barricada da 3I. Os ids, só pela
+  `TabelasDoLoot.doMovel` e a `TabelasDoLoot.COFRE_FECHADO`; o nível do prédio, pela `TabelasDoLoot.nivel(categoria)` (o tipo sem
+  categoria, T1); a base T4; a indústria e o metrô T1; a barricada T0.
+- **O vazio do móvel inteiro** (a Q37): 0,20 + 0,15 × o estado do lugar (35% no inteiro, 20% no destruído); 15% nos saqueados (as cenas, a
+  vendinha, o paiol arrombado, a partida às pressas); 60% no paiol lacrado; 25% no metrô; 20% na barricada; o cofre fechado 80%; o aberto,
+  o tombado, o quebrado e a variante desenhada aberta ou arrombada, sempre vazios. No paiol, todo guardado é ARMA.
+- **A troca:** os 14 de hoje que a `Construcao` grava viram o papel do móvel no mesmo nível (`TabelasDoLoot.nivel(ResourceLocation)`), com a
+  mesma semente: as misturas dos 14 só ficam onde o móvel não tem ficha (nenhum, hoje).
+- **A rede de segurança** (o fim do `Mobiliar` de cada chunk): o baú, o baú com armadilha e o barril que sobrarem viram o gaveteiro e o
+  tambor, com a gravação inteira; o log diz onde e por quê.
+- **Os sais:** `0xA1FA_1101` a `0xA1FA_1105` (a faixa do pacote 1: `0xA1FA_1100` a `117F`; o pacote 2, `1180` a `11FF`).
+## Os móveis da decoração que guardam, vasculham e marcam o renascer (a L1, o pacote 2, 20/11/2026)
+
+- **Quem guarda, e como** (a lista: `docs/design/estudos/alpha-jogavel/lista-l1p2.md`; o código: o `GuardaDaMobilia` da decoração; a
+  arquitetura: a seção "Os móveis que guardam" do doc 14 da decoração): 23 GUARDADOS (a tela, com o tamanho pelo móvel: 5, 9, 18 ou 27; o
+  loot `chests/<papel>_<nivel>` gravado pelo pacote 1), 75 VASCULHAM (`vasculhar/<papel>` ou `vasculhar/lixo`, pelo `Vasculhar.usar`, com
+  25% por lugar: a Q37), 7 CAMAS (o renascer forçado ao lado; nunca dorme) e o resto NADA.
+- **O vazio pelo desenho** (o aberto é o vazio): o aberto, o tombado, o quebrado e as variantes desenhadas vazias não têm loot, no
+  vasculhar ("Já foi revirado.") e no guardado (o pacote 1 não grava a tabela): o `GuardaDaMobilia.vazioPeloDesenho`.
+- **A conta por lugar revirado** (os alvos desta página × 0,25): a comida ~2,8 pontos; o remédio ~1,8; o geral ~0,9; a roupa ~0,3 e 11% de
+  armadura; o lixo ~0,4. Os vasculháveis da decoração são numerosos (a gôndola, a carteira, a mesa de escritório): a medida no jogo diz.
+- **As ferramentas:** `/dd loot moveis perto MOVEL RAIO`, `abrir [X Y Z]`, `usar`, `onde` e `contar RAIO NOME` (o devilsden_dev, a família
+  dev-l1); o roteiro `alpha-l1p2`.
+
 ## As provas
 
 - O `LootTest` (as Ruínas): todo id da `TabelasDoLoot` tem o arquivo e nenhum arquivo sobra; as 14 categorias do `Arquiteto` com o mesmo id;
@@ -102,6 +131,7 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
 - O `VasculharTest`: a marca grava com o chunk e volta igual (o caminho do `ChunkSerializer` pela Fabric API); o sorteio é do lugar; a
   chance vale na média de 20.000 lugares.
 - O `SemBauTest` (a Terra): o baú bônus é o `no_op`; as 3 receitas e os 3 avanços com a condição falsa.
+- A L1, o pacote 2: o `GuardaDaMobiliaTest` (a decoração: a lista, os tamanhos com tela, o vazio, a forma aberta, a tag, as tabelas desta página) e o `GameTestsL1` (no trem: a tela de cada tamanho e os sons, o vasculhar, a cama e o renascer).
 - A rodada `alpha-l0` (o mundo `teste_alpha_l0`, a semente 20261003): o conferir, as 68 tabelas sorteadas 2.000 vezes, o vasculhar que
   sobrevive ao chunk descarregar e voltar, e o censo de uma metrópole e de uma vila. Os números estão no fim desta página.
 
@@ -121,3 +151,18 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
 
+**20/11/2026, a L1, o pacote 1** (o ramo `alpha-l1p1`, com o merge do pacote 2):
+
+- **O `LootNosMoveisTest`** (a amostra sem o jogo: 1.114 prédios de 24 tipos com a troca dos baús, 120 bases, 144 obras da indústria, o
+  metrô de mentira): os 25 papel × nível com móvel com a tabela (os menores: o `cofre_fechado` 1, o `remedio_t3` 6, o `arma_t0` 6, o
+  `comida_t2` 16); 12.474 guardados fechados e 6.120 vazios pelo desenho, nenhum vazio com tabela; a chance medida contra a conta: os
+  prédios 27,2% (29,5%), a base 27,0% (27,5%), a indústria 28,7% (29,6%); a troca, 1.424 de 1.681 baús com a tabela (84,7%); o cofre
+  fechado, 79,9%; por casa, a média de 0,74 guardado com a tabela (o máximo 4; 76 de 160 casas sem nenhum); a comida esperada, ~15 pontos
+  por prédio da amostra (a conta exata dos pesos, o `loot-alvos.json`).
+- **A rodada `alpha-l1p1`** (o mundo `teste_alpha_l1p1`, a semente 20261003, "criando o mundo" no log; o censo da L0 e o
+  `lab/conta_loot_moveis.py` no save): **0 baús do jogo** nas 4 amostras; nenhuma linha "a rede trocou" no log (a troca não deixou baú).
+  A metrópole, raio 256 (1.024 chunks): 989 guardados com a tabela (a L0, antes da L1: 462); por tabela, `geral_t0` 325, `geral_t1` 225,
+  `comida_t0` 194, `roupa_t1` 73, `comida_t1` 53, `roupa_t0` 48, `remedio_t0` 34, `remedio_t2` 21, os outros de 1 a 4; os blocos com ficha
+  por chunk, a mediana 3, o p99 23, o máximo 29, nenhum acima de 128 (a L0, antes: 2, 21 e 29). A vila (256 chunks): 95 com a tabela, de
+  270. Uma base pequena (400 chunks): 10 de 45 (`roupa_t4` 7, `remedio_t4` 1). A indústria (400 chunks): 23 de 107 (`geral_t1` 19,
+  `arma_t1` 2).

@@ -1,0 +1,91 @@
+# A L1, o pacote 2 da Alpha jogável (20/11/2026): os móveis que guardam. A tela de cada tamanho (o funil 5, o ejetor 9, o baú de 2 fileiras
+# 18; o de 3 se houver guarda-volumes perto), o vasculhar (a mochila e a prateleira; o 2º clique; a prateleira depois de o chunk descarregar
+# e voltar), a cama que marca o renascer (e o renascer ali, pelo kill com o doImmediateRespawn) e a medida (o contar dos móveis e o censo da
+# L0). Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. As saídas em run/saida/l1p2_*.
+mundo teste_alpha_l1p2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doImmediateRespawn true
+comando time set noon
+distancia 12
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+# 1. a tela de cada tamanho (a foto da tela aberta; o móvel mais perto que guarda, nos chunks carregados)
+comando dd loot moveis perto criado_mudo 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2_tela_5_criado_mudo
+comando dd fechar
+comando dd loot moveis perto gaveteiro 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2_tela_9_gaveteiro
+comando dd fechar
+comando dd loot moveis perto geladeira 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2_tela_18_geladeira
+comando dd fechar
+comando dd loot moveis perto estante_de_livros 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2_tela_18_estante_nova
+comando dd fechar
+comando dd loot moveis perto guarda_volumes 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2_tela_27_guarda_volumes
+comando dd fechar
+# 2. o vasculhar: a mochila (a forma aberta, se preta ou verde) e a prateleira de parede (a marca no anexo)
+comando dd loot moveis perto mochila 192
+sincronizar 400
+esperar 20
+foto l1p2_mochila_antes
+comando dd loot moveis usar
+esperar 30
+foto l1p2_mochila_depois
+comando dd loot moveis usar
+esperar 20
+comando dd loot moveis perto prateleira_de_parede 192
+sincronizar 400
+comando dd loot moveis usar
+esperar 30
+foto l1p2_prateleira_vasculhada
+comando dd loot moveis usar
+esperar 20
+# longe, até o chunk descarregar, e de volta: a prateleira não solta de novo
+distancia 2
+comando tp @s ~5000 ~200 ~
+esperar 900
+comando tp @s ~-5000 ~-200 ~
+esperar 300
+distancia 12
+sincronizar 2000
+comando dd loot moveis usar
+esperar 20
+# 3. a cama: marca o renascer no bloco livre ao lado; o kill (o doImmediateRespawn) e o renascer ali
+comando dd loot moveis perto cama_de_solteiro 192
+sincronizar 400
+comando dd loot moveis usar
+esperar 10
+foto l1p2_cama_marcou
+comando kill @s
+esperar 120
+comando dd loot moveis onde
+esperar 20
+foto l1p2_cama_renasceu
+# 4. a medida: os móveis que guardam nos chunks carregados (o zero, as fichas por chunk) e o censo da L0 (os baús do jogo)
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+comando dd loot moveis contar 192 l1p2_metropole
+sincronizar 2000
+comando dd loot censo 128 l1p2_censo
+aguardar_arquivo saida/l1p2_censo/PRONTO 6000
+sair
