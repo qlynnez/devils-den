@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 
 /**
  * O GUARDADO com a VARIANTE desenhada (a base 6, a variante maior: a frente 2A da decoração parte 3, 31/10/2026; a lista §3.1): o mesmo
- * guardado (o inventário de 27, a tela do baú) com o desenho por variante. Publicado para as frentes seguintes (o armário do soldado, o baú de
+ * guardado (o inventário pelo tamanho do móvel, a tela do tamanho) com o desenho por variante. Publicado para as frentes seguintes (o armário do soldado, o baú de
  * madeira crua); os guardados de antes não têm variante e não mudam. A propriedade é a do BlocoMovelComVariante.
  */
 public class BlocoGuardadoComVariante extends BlocoGuardado {

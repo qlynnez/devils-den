@@ -1,0 +1,63 @@
+# A L1, o pacote 2, a 2ª rodada (20/11/2026): a tela de cada papel que faltou na 1ª (a roupa, o remédio, a arma e a comida de 9), a
+# amostra do vasculhar no mundo (o clique em até 40 lugares de cada papel: quantos soltam algo e o quê) e a tela de 27 (o guarda-volumes
+# do terminal do aeroporto mais perto). Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003.
+mundo teste_alpha_l1p2_b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+distancia 12
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+# 1. a tela de cada papel (o móvel mais perto que guarda)
+comando dd loot moveis perto guarda_roupa 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2b_tela_18_guarda_roupa_roupa
+comando dd fechar
+comando dd loot moveis perto armario_de_remedios 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2b_tela_9_armario_de_remedios_remedio
+comando dd fechar
+comando dd loot moveis perto armario_de_armas 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2b_tela_18_armario_de_armas_arma
+comando dd fechar
+comando dd loot moveis perto armario_de_cozinha 192
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2b_tela_9_armario_de_cozinha_comida
+comando dd fechar
+# 2. a amostra do vasculhar no mundo, um de cada papel e o lixo
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot moveis amostra gondola 40
+sincronizar 400
+comando dd loot moveis amostra mesa_de_baia 40
+sincronizar 400
+comando dd loot moveis amostra arara_de_roupas 40
+sincronizar 400
+comando dd loot moveis amostra prateleira_de_remedios 40
+sincronizar 400
+comando dd loot moveis amostra fogao 40
+sincronizar 400
+comando dd loot moveis amostra saco_de_lixo 40
+sincronizar 400
+# 3. a tela de 27: o guarda-volumes do terminal do aeroporto mais perto
+comando dd decoracao4a ir guarda_volumes 0 frente 4 1
+sincronizar 25000
+esperar 416
+comando dd loot moveis perto guarda_volumes 32
+sincronizar 400
+comando dd loot moveis abrir
+esperar 40
+foto l1p2b_tela_27_guarda_volumes
+comando dd fechar
+sair

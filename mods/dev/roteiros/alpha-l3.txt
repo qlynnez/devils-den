@@ -1,0 +1,86 @@
+# A L3 da Alpha jogável (20/11/2026): as Ruínas guardam. O vasculhar no jogo: a caixa militar numa base, a lixeira cheia numa calçada, a
+# banca da feira e a porta de um contêiner do pátio (a foto antes e depois, de perto, a 3 blocos, com a visão noturna); a porta do contêiner
+# que sobrevive ao chunk descarregar e voltar (aberta e marcada); o censo da L0 (a tag dos vasculháveis) e a contagem da L3 numa metrópole.
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003. As saídas em run/saida/l3_* e as fotos em run/screenshots/l3_*.
+mundo teste_alpha_l3 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+comando effect give @s minecraft:night_vision 99999 0 true
+distancia 12
+# 0. os 23 candidatos no log
+comando dd loot ruinas
+sincronizar 200
+# 1. a caixa militar fechada no paiol de uma base
+comando dd base ir paiol 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar caixa_militar 8 0
+sincronizar 4000
+esperar 120
+foto l3_caixa_militar_antes
+comando dd loot ruinas revirar 100
+sincronizar 200
+esperar 40
+foto l3_caixa_militar_depois
+comando dd loot ruinas revirar 100
+sincronizar 200
+# 2. a lixeira cheia numa calçada (a sacola sai)
+comando dd coleta ir lixeira 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar lixeira 16
+sincronizar 4000
+esperar 120
+foto l3_lixeira_antes
+comando dd loot ruinas revirar 100
+sincronizar 200
+esperar 40
+foto l3_lixeira_depois
+# 3. a banca da feira com a fruta seca (passa à vazia)
+comando dd feira ir 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar banca_da_feira 12 seca
+sincronizar 4000
+esperar 120
+foto l3_banca_da_feira_antes
+comando dd loot ruinas revirar 100
+sincronizar 200
+esperar 40
+foto l3_banca_da_feira_depois
+# 4. a porta de um contêiner do pátio (as 4 passam à aberta) e o sair e voltar do chunk
+comando dd ferrovia ir conteineres 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar conteiner 12
+sincronizar 4000
+esperar 120
+foto l3_conteiner_antes
+comando dd loot ruinas revirar 100
+sincronizar 200
+esperar 40
+foto l3_conteiner_depois
+comando dd loot ruinas carregado
+sincronizar 200
+distancia 2
+comando tp @s ~5000 ~200 ~
+esperar 900
+comando dd loot ruinas carregado
+sincronizar 200
+comando tp @s ~-5000 ~-200 ~
+esperar 300
+comando dd loot ruinas carregado
+comando dd loot ruinas revirar 100
+sincronizar 200
+# 5. o censo da L0 (a tag) e a contagem da L3 no centro de uma metrópole
+distancia 12
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+comando dd loot ruinas contar 160 l3_contar
+aguardar_arquivo saida/l3_contar/PRONTO 600
+comando dd loot censo 128 l3_metropole
+aguardar_arquivo saida/l3_metropole/PRONTO 6000
+sair
