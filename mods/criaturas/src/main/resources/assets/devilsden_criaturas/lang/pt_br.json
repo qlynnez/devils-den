@@ -1,0 +1,9 @@
+{
+	"entity.devilsden_criaturas.criatura": "Criatura do vírus",
+	"death.attack.devilsden_criaturas.criatura": "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam.",
+	"death.attack.devilsden_criaturas.criatura.player": "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam.",
+	"death.attack.devilsden_criaturas.criatura.item": "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam.",
+	"devilsden_criaturas.sono.sem_dormir": "Não dá para dormir. A noite tem de passar.",
+	"gamerule.criaturasDaNoite": "As criaturas da noite",
+	"gamerule.criaturasDaNoite.description": "As criaturas do vírus saem à noite no mundo do Devils Den."
+}
