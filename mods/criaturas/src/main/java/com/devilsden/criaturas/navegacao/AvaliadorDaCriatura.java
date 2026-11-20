@@ -1,0 +1,218 @@
+package com.devilsden.criaturas.navegacao;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.PathNavigationRegion;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
+
+/**
+ * O AVALIADOR DO CAMINHO dela (a V4, pacote 2; a família V-n; o plano da Alpha, 2.1 "As fraquezas": "o caminho enxerga o calor e a luz").
+ * Estende o {@code WalkNodeEvaluator} do jogo: o jogo só marca o perigo de fogo no bloco vizinho ({@code WalkNodeEvaluator.java:477-495}), e
+ * a luz nem entra no tipo do nó (o avaliador lê uma região sem luz, a {@code PathNavigationRegion}). Aqui, em cada nó aceito:
+ * <ul>
+ * <li>a FOGUEIRA ACESA a ≤ R blocos fecha o nó ({@link CustosDoCaminho#FECHADO}), salvo a fogueira em cujo raio ela já está (senão nem sairia
+ * dele: a meta {@code FugirDoCalor} a tira de lá);</li>
+ * <li>a LUZ DE BLOCO ≥ 8 custa ({@link CustosDoCaminho#custoDaLuz}), lida do {@code Level} no fio do servidor;</li>
+ * <li>no MODO BRECHA (só o planejador do roer, nunca a navegação de todo dia), o que o jogador pôs e ela pode abrir vira passagem
+ * ({@code BlockPathTypes.BREACH}, que o chão do jogo nunca usa: só o golfinho, {@code SwimNodeEvaluator.java:84}), com o custo do tempo de
+ * roer; e os lugares evitados (a luz na brecha) custam {@link CustosDoCaminho#CUSTO_DO_EVITADO}.</li>
+ * </ul>
+ * O modo brecha só tenta a passagem quando o vizinho do jeito do jogo não serve (o nó nulo ou fechado): o degrau de 1 bloco posto continua
+ * sendo subido, não roído. Os dois jeitos têm caches separados (o do jogo é privado: {@link #getCachedBlockType} troca de cache).
+ * <p>
+ * Conta os nós visitados (cada {@link #getNeighbors} é um nó tirado da fila): a {@link MedidaDasBuscas} anota o custo de cada busca.
+ */
+public class AvaliadorDaCriatura extends WalkNodeEvaluator {
+	/** Quanto tempo leva abrir uma célula (em segundos), ou um número negativo se ela não pode abrir. O modo brecha pede. */
+	@FunctionalInterface
+	public interface Abertura {
+		float segundos(ServerLevel level, BlockPos pos, BlockState estado);
+	}
+
+	private final boolean modoBrecha;
+	private final FontesDeCalor fontes = new FontesDeCalor();
+	private final MedidaDasBuscas medida = new MedidaDasBuscas();
+	private final Long2ObjectMap<BlockPathTypes> cacheDaBrecha = new Long2ObjectOpenHashMap<>();
+	private final List<BlockPos> fogueirasDaBusca = new ArrayList<>();
+	@Nullable
+	private Abertura abertura;
+	@Nullable
+	private Predicate<BlockPos> evitada;
+	@Nullable
+	private ServerLevel servidor;
+	private int raio = CustosDoCaminho.RAIO_MIN;
+	private boolean brechaLigada;
+	private int visitados;
+	private int buscasFeitas;
+
+	public AvaliadorDaCriatura(boolean modoBrecha) {
+		this.modoBrecha = modoBrecha;
+	}
+
+	public boolean modoBrecha() {
+		return this.modoBrecha;
+	}
+
+	public FontesDeCalor fontes() {
+		return this.fontes;
+	}
+
+	public MedidaDasBuscas medida() {
+		return this.medida;
+	}
+
+	/** Os nós visitados na busca de agora (ou na última). */
+	public int visitados() {
+		return this.visitados;
+	}
+
+	/** Quantas buscas este avaliador já preparou (a medida confere se a chamada fez uma busca nova). */
+	public int buscasFeitas() {
+		return this.buscasFeitas;
+	}
+
+	/** O que ela pode abrir e quanto tempo leva (o modo brecha). */
+	public void definirAbertura(@Nullable Abertura abertura) {
+		this.abertura = abertura;
+	}
+
+	/** Os lugares evitados (o modo brecha): o nó a ≤ 2 blocos deles custa {@link CustosDoCaminho#CUSTO_DO_EVITADO}. */
+	public void definirEvitada(@Nullable Predicate<BlockPos> evitada) {
+		this.evitada = evitada;
+	}
+
+	@Override
+	public void prepare(PathNavigationRegion regiao, Mob mob) {
+		super.prepare(regiao, mob);
+		this.servidor = mob.level() instanceof ServerLevel s ? s : null;
+		this.raio = mob instanceof CriaturaDoVirus c ? CustosDoCaminho.raioDaFogueira(c.getSemente()) : CustosDoCaminho.RAIO_MIN;
+		this.visitados = 0;
+		this.buscasFeitas++;
+		this.cacheDaBrecha.clear();
+		this.brechaLigada = false;
+		// as fogueiras desta busca: as da lista, menos aquela em cujo raio ela já está (senão ela não sairia do lugar)
+		this.fogueirasDaBusca.clear();
+		BlockPos dela = mob.blockPosition();
+		for (BlockPos f : this.fontes.fogueiras()) {
+			if (!CustosDoCaminho.dentroDoRaio(dela.getX(), dela.getY(), dela.getZ(), f.getX(), f.getY(), f.getZ(), this.raio)) {
+				this.fogueirasDaBusca.add(f);
+			}
+		}
+	}
+
+	@Override
+	public void done() {
+		super.done();
+		this.servidor = null;
+		this.cacheDaBrecha.clear();
+		this.brechaLigada = false;
+	}
+
+	@Override
+	public int getNeighbors(Node[] vizinhos, Node node) {
+		this.visitados++;
+		return super.getNeighbors(vizinhos, node);
+	}
+
+	@Override
+	@Nullable
+	protected Node findAcceptedNode(int x, int y, int z, int degrau, double chao, Direction direcao, BlockPathTypes tipoDaqui) {
+		Node node = super.findAcceptedNode(x, y, z, degrau, chao, direcao, tipoDaqui);
+		if (this.modoBrecha && this.abertura != null && !this.brechaLigada && (node == null || node.costMalus < 0.0F)) {
+			// o vizinho do jeito do jogo não serve: tenta a passagem pelo que o jogador pôs (o subir do jogo chama este método de novo,
+			// por isso o estado de antes volta no fim, e a passagem não se pede duas vezes dentro dela mesma)
+			boolean antes = this.brechaLigada;
+			this.brechaLigada = true;
+			try {
+				Node brecha = super.findAcceptedNode(x, y, z, degrau, chao, direcao, tipoDaqui);
+				if (brecha != null && brecha.costMalus >= 0.0F && brecha.type == BlockPathTypes.BREACH) {
+					node = brecha;
+				}
+			} finally {
+				this.brechaLigada = antes;
+			}
+		}
+		if (node != null && node.costMalus >= 0.0F) {
+			this.ajustar(node);
+		}
+		return node;
+	}
+
+	/** O custo a mais do nó (idempotente: o mesmo nó pode ser visto por vários vizinhos). */
+	private void ajustar(Node node) {
+		if (this.servidor == null) {
+			return;
+		}
+		for (BlockPos f : this.fogueirasDaBusca) {
+			if (CustosDoCaminho.dentroDoRaio(node.x, node.y, node.z, f.getX(), f.getY(), f.getZ(), this.raio)) {
+				node.costMalus = CustosDoCaminho.FECHADO;
+				return;
+			}
+		}
+		float base = this.mob.getPathfindingMalus(node.type);
+		float extra = CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
+		if (node.type == BlockPathTypes.BREACH) {
+			extra += this.custoDaColuna(node);
+		}
+		if (this.evitada != null && this.evitada.test(new BlockPos(node.x, node.y, node.z))) {
+			extra += CustosDoCaminho.CUSTO_DO_EVITADO;
+		}
+		node.costMalus = Math.max(node.costMalus, base + extra);
+	}
+
+	/** O tempo de abrir as células da coluna do corpo dela neste nó, em custo. */
+	private float custoDaColuna(Node node) {
+		float segundos = 0.0F;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int dy = 0; dy < this.entityHeight; dy++) {
+			p.set(node.x, node.y + dy, node.z);
+			BlockState estado = this.servidor.getBlockState(p);
+			float s = this.abertura == null ? -1.0F : this.abertura.segundos(this.servidor, p, estado);
+			if (s > 0.0F) {
+				segundos += s;
+			}
+		}
+		return CustosDoCaminho.custoDaBrecha(segundos);
+	}
+
+	@Override
+	protected BlockPathTypes getCachedBlockType(Mob mob, int x, int y, int z) {
+		if (!this.brechaLigada) {
+			return super.getCachedBlockType(mob, x, y, z);
+		}
+		return this.cacheDaBrecha.computeIfAbsent(BlockPos.asLong(x, y, z), l -> this.getBlockPathType(this.level, x, y, z, mob));
+	}
+
+	@Override
+	public BlockPathTypes getBlockPathType(BlockGetter getter, int x, int y, int z) {
+		BlockPathTypes tipo = super.getBlockPathType(getter, x, y, z);
+		if (!this.brechaLigada || this.servidor == null || this.abertura == null) {
+			return tipo;
+		}
+		if (tipo == BlockPathTypes.BLOCKED || tipo == BlockPathTypes.FENCE || tipo == BlockPathTypes.DOOR_WOOD_CLOSED
+				|| tipo == BlockPathTypes.DOOR_IRON_CLOSED || tipo == BlockPathTypes.TRAPDOOR || tipo == BlockPathTypes.LEAVES) {
+			BlockPos p = new BlockPos(x, y, z);
+			if (this.abertura.segundos(this.servidor, p, getter.getBlockState(p)) > 0.0F) {
+				return BlockPathTypes.BREACH;
+			}
+		}
+		return tipo;
+	}
+}

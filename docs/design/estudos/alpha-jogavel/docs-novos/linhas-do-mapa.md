@@ -43,3 +43,11 @@ A linha da porta é a mesma do doc 22 (a L0); a L3 só acrescenta a pergunta e o
 `UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o
 `/dd loot ruinas`
 ```
+
+## A V4, o pacote 2: o abrigo (20/11/2026)
+
+```
+- "o que a criatura faz com o abrigo do jogador (o roer só do que ele pôs, as portas e o vidro por noite, a fogueira que queima lenha, o
+  caminho que foge do calor e prefere o escuro, as trapaças e a saída de emergência)?" → [[21-as-criaturas]] (a seção 4).
+| [[21-as-criaturas]] | (a mesma linha, com o abrigo) as criaturas da noite: a V4, o pacote 2 (a navegação e o avaliador do calor e da luz, a fogueira com lenha, a marca do posto num anexo de chunk, o roer pela dureza da N2, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta ao dono) |
+```

@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo e o formato da biblioteca de peças da V1, a variedade da V2 e a caça da V4)
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo e o formato da biblioteca de peças da V1, a variedade da V2, o abrigo e a caça da V4)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); a seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -524,6 +524,134 @@ Nenhuma faixa em 0% ou 100% em noite nenhuma; da noite 30 em diante, o mesmo pes
   `EstadoDaNoite`; a caixa maior do diretor.
 - **O `/dd criatura`** (o dev da V0) mostra a assinatura como número; o `Assinaturas.texto` a dá em palavras (a troca é uma linha da família
   dev-v0).
+
+## 4. O abrigo (a V4, pacote 2)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 2); a lista: `docs/design/estudos/alpha-jogavel/lista-v4-abrigo.md`. O dono:
+"A fraqueza dela vai ser o fogo, calor e a luz do sol" ([[../design/03-alpha-jogavel]]); a Q12 (a) e a Q17 seguem o padrão do plano (a
+fogueira apaga sozinha sem lenha; ela rói só o que o JOGADOR pôs, da 2ª noite). Tudo além das palavras do dono é PROPOSTA (os números, os
+textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (a V4, pacote 1).
+
+### 4.1 Onde mora cada peça
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/.../criaturas/`) | a família |
+|---|---|---|
+| a navegação (a do chão ou a da aranha, pelo gene) | `navegacao/NavegacaoDaCriatura`, `NavegacaoDoChao`, `NavegacaoQueEscala` | V-n |
+| o avaliador do caminho (o calor, a luz, o modo brecha) | `navegacao/AvaliadorDaCriatura`, `CustosDoCaminho`, `FontesDeCalor`, `MedidaDasBuscas` | V-n |
+| as metas do abrigo e o estado | `goals/abrigo/MetasDoAbrigo`, `EstadoDoAbrigo`, `RoerOAbrigo`, `PlanoDaBrecha`, `TempoDeRoer`, `FugirDoCalor`, `SaidaDeEmergencia`, `TrapacasDoAbrigo`, `LugaresDeSair` | V-f |
+| a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
+| a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
+| os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
+| a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
+| o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (20 testes: 18 com criatura, cada um num lote próprio; 2 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java` | V-f |
+| o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
+
+O `onInitialize` do mod chama o `MetasDoAbrigo.iniciar()` (uma linha no registro, a família V-d): o anexo da marca precisa existir ANTES do 1º
+chunk lido do disco (o anexo de tipo desconhecido é jogado fora na leitura).
+
+### 4.2 O caminho enxerga o calor e a luz
+
+FATO: o jogo só marca o perigo do fogo no bloco vizinho (`WalkNodeEvaluator.java:477-495`), e a luz não entra no tipo do nó (o avaliador lê
+uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, entregue pelo `createPathFinder` das duas navegações):
+- **a fogueira ACESA fecha os nós a ≤ R blocos** (R de 4 a 6 por criatura, a semente com o sal `0xA1FA_0480`). O plano dizia "custo muito
+  alto"; fechado, porque o jogador fica DENTRO do raio, e com custo todo caminho até ele passaria pelo raio. A fogueira em cujo raio ela já
+  está fica de fora da busca (senão ela nem sairia), e a meta `FugirDoCalor` (prioridade 1) a tira de lá;
+- **a luz de bloco ≥ 8 custa** 1,5 por nó (de 8 a 11) e 3 (de 12 a 15), lida do `Level` no fio do servidor: ela prefere o escuro, mas passa;
+- **a lava, o magma e o fogo do chão: ela não pisa** (os custos da criatura: `LAVA` e `DAMAGE_FIRE` fechados) **e não há raio** (o
+  `DANGER_FIRE`, o vizinho do fogo, custa 0): ela anda rente à lava;
+- **as fontes** (`FontesDeCalor`): as entidades de bloco `CAMPFIRE` acesas dos chunks já carregados num cubo de ±12 em volta dela e do
+  alvo, refeitas a cada 10 tiques (ler as entidades de bloco custa menos que o cubo de 13 do plano bloco a bloco);
+- **a medida** (`MedidaDasBuscas`): os nós visitados e o tempo de cada busca; o teto é o do jogo, o seguir × 16 = 768.
+
+### 4.3 A fogueira que queima lenha
+
+FATO: a fogueira do jogo nunca apaga sozinha. Nas duas (a comum e a das almas): acesa pela 1ª vez, a lenha da receita dá de 3 a 6 min; o
+clique com tora, tábua ou carvão (a tag `devilsden_criaturas:lenha`, a madeira morta da Terra junto) soma de 2 a 4 min até o teto de 12 a 15
+min (o teto de cada fogueira sai da posição; cheia, recusa sem gastar), acesa ou apagada; acabou, apaga (o `LIT` falso, o chiado); acesa de
+novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: a tocha presa no bloco que
+ela rói está "na brecha", e ela troca de parede antes.
+
+### 4.4 A marca do posto
+
+Um anexo de chunk (`devilsden_criaturas:postos`, a API de anexos da Fabric 0.92.12, experimental): {o bloco: [as posições]} que o JOGADOR pôs.
+Grava no `BlockItem.place` (um `@WrapOperation` no `placeBlock`: as duas metades da porta e da cama), só com jogador; apaga no
+`PlayerBlockBreakEvents.AFTER`; toda mudança chama o `setUnsaved(true)`. Vale só se o lugar ainda tem o bloco que o jogador pôs: a marca velha
+(o pistão, a explosão, o bloco que caiu, o que mudou sozinho) some quando lida. O que não se marca não se rói (o erro a favor do jogador; os
+casos na lista, C). O anexo só existe nos chunks em que o jogador pôs: nenhuma digital muda.
+
+### 4.5 O roer, as portas e o vidro
+
+Quando a caçada não tem caminho até o alvo (a ≤ 32 blocos), o `PlanoDaBrecha` faz um 2º caminho, só dela, com o avaliador no MODO BRECHA: o
+que o jogador pôs e ela pode abrir vira passagem (`BlockPathTypes.BREACH`, que o chão do jogo nunca usa), com o custo de 0,5 por segundo de
+roer (ela anda ~11 blocos para não roer um pedregulho de 22,5 s, e prefere a porta, o vidro, a parede mais fina); a passagem só é tentada
+quando o vizinho do jeito do jogo não serve, e o degrau de 1 bloco posto continua sendo subido. A 1ª passagem do caminho é a brecha. O buraco
+tampado tem um plano à parte (o tampão é chão para o caminho): o 1º bloco posto acima da cabeça do alvo.
+
+| a noite | a porta de madeira posta | o vidro posto | o resto posto | o gerado |
+|---|---|---|---|---|
+| N1 | só apanha (uma batida a cada 1 a 1,5 s) | só arranha | só arranha | nunca |
+| N2 em diante | abre em 6 a 10 s, com o rangido, e fica aberta | quebra em 1 a 2 s | pela dureza: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10, nunca | nunca |
+
+Na N1 ela troca de lugar a cada 15 a 30 s. A noite pesada: tudo 30% mais rápido (÷ 1,3). O que dá luz não se rói. A rachadura é o
+`destroyBlockProgress` (os dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1). **A luz na brecha**
+(uma fonte de luz no cubo 3 × 3 × 3 em volta da célula, ou o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão) a faz largar: a rachadura some e o
+lugar (2 blocos em volta) fica evitado 45 s. A tocha de dentro, longe da brecha, não para nada. **O pilar:** roída a célula da coluna posta
+debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo.
+
+### 4.6 As trapaças e a saída de emergência
+
+- **O buraco e o túnel** (da N2): sem caminho, sem brecha e a ≤ 10 blocos do alvo, ela cava e sai na célula livre mais perto dele (sem pegar
+  o corpo dele), senão no chão mole a ≤ 2 blocos, senão na pedra a ≤ 2 blocos: de dentro da terra, imune a sufocar, sem mudar nada do mundo;
+  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair.
+- **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
+- **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
+  fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos do alvo, fora da vista dele, de preferência no
+  escuro. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
+- **A queda, o sufocar e o cacto:** imune (a V0). **A emboscada no teto:** a parte 2 (declarada).
+
+O enterrar é o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1: o ENTERRANDO, a SUMIDA invisível e invulnerável, e o
+EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido (o aviso, ~3 s antes de ela sair).
+
+### 4.7 Os contratos
+
+| com | o quê |
+|---|---|
+| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação do roer (104) e do bater (105) propostos (hoje o `swing`) |
+| a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
+| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha (hoje os sons do jogo) |
+| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 104 e 105 a pedir ao V-e) |
+| a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
+
+### 4.8 Como rodar
+
+- **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AbrigoTest` (as faixas do roer, os tiques e a noite pesada, os
+  custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual).
+- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall gametestsv4abrigo` (o roteiro `alpha-v4p2`
+  faz isso no começo). Cada teste com criatura num lote próprio (`v4a_*`), e cada um põe o próprio chão (no cliente, a limpeza do jogo deixa
+  ar embaixo da estrutura).
+- **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v4p2`; o `/dd criatura abrigo comodo NOITE [BLOCO]`, `postos`, `fogueira
+  SEGUNDOS`, `noite N [PESADA]` e `estado`; o log mostra cada `[abrigo] ...`.
+
+### 4.9 A nota ao dono: a madeira morta
+
+O tronco e as tábuas mortas queimam como o carvalho, e o fogo espalha. O mundo as usa nas casas de estilo MADEIRA (paredes, pisos, lajes,
+telhados e pilares; as borracharias sorteiam a madeira em 45%, as estações em 15%), no piso do estilo TIJOLO, nas árvores mortas, na cerca
+da rodovia, na indústria, no aterro, na rotatória, na estrada, na pista e no mobiliário da rua (a escada de tábuas mortas não queima). **O fogo
+que o jogador acende contra ela pode queimar uma vila de madeira.** A regra "nada gerado aceso" é da geração; o fogo do jogador é jogo. Fica
+assim, ou a madeira das construções não pega fogo?
+
+### 4.10 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| o `AbrigoTest` (a vaga leve, antes e depois do merge da caça) | 5 de 5: as faixas do roer; o pedregulho de 300 a 600 tiques nos 5.000 lugares; o raio da fogueira 4, 5 e 6 em 0,333, 0,331 e 0,335 das criaturas; o teto da lenha de 12 a 15 min; a marca que grava com o chunk e volta igual (o caminho do `ChunkSerializer` pela Fabric API) |
+| o módulo dev (os GameTests) | compila depois do merge do `ccf842f4` |
+| a rodada 1 (o `teste_alpha_v4p2`, a semente 20261003, 06:21 a 06:32): a casa tapada | o cômodo de 73 blocos postos de pedregulho à meia-noite, a noite 2, a tocha de dentro acesa: o 1º bloco roído em 590 tiques (29,5 s; a faixa: 15 a 30 s); as fotos `v4p2_casa_rachando_2` (a rachadura por dentro) e `v4p2_casa_brecha` (o buraco e a rachadura no bloco de cima), sem a visão noturna, no brilho padrão |
+| a rodada 1: a marca volta com o chunk | 52 postos no chunk 81 0 e 72 nos 9 em volta, antes do salto de 2.500 blocos e depois da volta |
+| a rodada 1: a fogueira | acesa com 8 s de lenha: o `[abrigo] fogueira_apagou` 8 s depois; as fotos acesa e apagada |
+| a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java:33-45`); o roteiro foi consertado para a rodada 2 |
 
 ## 5. A caça (a V4, pacote 1)
 

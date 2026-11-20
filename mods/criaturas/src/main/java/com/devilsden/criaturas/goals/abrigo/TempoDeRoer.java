@@ -1,0 +1,155 @@
+package com.devilsden.criaturas.goals.abrigo;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/**
+ * O TEMPO DE ROER (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo" 3 e 9; a lista {@code lista-v4-abrigo.md}, D e E): o que ela pode
+ * abrir do que o JOGADOR pôs, e quanto tempo leva. Um bloco por vez, pela dureza ({@code getDestroySpeed}): abaixo de 1, de 4 a 8 s; de 1 a
+ * 2,5, de 15 a 30 s; acima de 2,5 e abaixo de 10, de 45 a 90 s; de 10 em diante (e o inquebrável), nunca. A porta de madeira (a porta, o
+ * alçapão, o portão da cerca), da N2, ela abre em 6 a 10 s; o vidro quebra em 1 a 2 s. Na noite pesada, tudo 30% mais rápido (o tempo ÷ 1,3).
+ * <p>
+ * O que dá luz não se rói (a lanterna na parede, a abóbora acesa, a fogueira acesa): é a fraqueza dela. O que não colide (a tocha, a flor)
+ * não fecha nada: não há o que roer. Os números são PROPOSTA; o sorteio dentro da faixa sai da semente dela e da posição (o mesmo bloco, a
+ * mesma criatura, o mesmo tempo).
+ */
+public final class TempoDeRoer {
+	/** As faixas de dureza (em segundos). */
+	public enum Faixa {
+		MOLE(4, 8), MEDIA(15, 30), DURA(45, 90), NUNCA(-1, -1);
+
+		public final int min;
+		public final int max;
+
+		Faixa(int min, int max) {
+			this.min = min;
+			this.max = max;
+		}
+	}
+
+	/** O que ela faz com a célula. */
+	public enum Tipo {
+		/** pela dureza */
+		ROER,
+		/** a porta de madeira: abre (da N2) */
+		PORTA,
+		/** o vidro: quebra (da N2) */
+		VIDRO
+	}
+
+	public static final int PORTA_MIN = 6;
+	public static final int PORTA_MAX = 10;
+	public static final int VIDRO_MIN = 1;
+	public static final int VIDRO_MAX = 2;
+	/** A noite pesada: 30% mais rápido. */
+	public static final double PESADA = 1.3;
+	/** A dureza que nunca se rói. */
+	public static final float DUREZA_NUNCA = 10.0F;
+	/** O sal do sorteio do tempo dentro da faixa (a faixa da V4, pacote 2). */
+	public static final long SAL_DO_TEMPO = 0xA1FA_0481L;
+
+	private TempoDeRoer() {
+	}
+
+	/** A faixa da dureza (a borda de 2,5 fica na do meio, como no plano: "1 a 2,5"). */
+	public static Faixa faixa(float dureza) {
+		if (dureza < 0.0F || dureza >= DUREZA_NUNCA) {
+			return Faixa.NUNCA;
+		}
+		if (dureza < 1.0F) {
+			return Faixa.MOLE;
+		}
+		return dureza <= 2.5F ? Faixa.MEDIA : Faixa.DURA;
+	}
+
+	/** O mínimo de segundos do tipo e da dureza (-1: nunca). */
+	public static int minimo(Tipo tipo, float dureza) {
+		return switch (tipo) {
+			case PORTA -> PORTA_MIN;
+			case VIDRO -> VIDRO_MIN;
+			case ROER -> faixa(dureza).min;
+		};
+	}
+
+	/** O máximo de segundos do tipo e da dureza (-1: nunca). */
+	public static int maximo(Tipo tipo, float dureza) {
+		return switch (tipo) {
+			case PORTA -> PORTA_MAX;
+			case VIDRO -> VIDRO_MAX;
+			case ROER -> faixa(dureza).max;
+		};
+	}
+
+	/** Os segundos médios (o custo do caminho da brecha). */
+	public static float segundosMedios(Tipo tipo, float dureza) {
+		return (minimo(tipo, dureza) + maximo(tipo, dureza)) / 2.0F;
+	}
+
+	/** Os tiques de abrir: o sorteio {@code u} (de 0 a 1) dentro da faixa, ÷ 1,3 na noite pesada; no mínimo 1. */
+	public static int tiques(int minimoS, int maximoS, double u, boolean pesada) {
+		double s = minimoS + (maximoS - minimoS) * Math.max(0.0, Math.min(1.0, u));
+		if (pesada) {
+			s /= PESADA;
+		}
+		return Math.max(1, (int) Math.round(s * 20.0));
+	}
+
+	/** O sorteio dentro da faixa: a semente dela e a posição. */
+	public static double sorteio(long semente, long posicao) {
+		return CustosDoCaminho.unidade(semente ^ posicao * 0x9E3779B97F4A7C15L ^ SAL_DO_TEMPO);
+	}
+
+	/** A porta de madeira (a porta, o alçapão, o portão da cerca: as tags do jogo). */
+	public static boolean portaDeMadeira(BlockState estado) {
+		return estado.is(BlockTags.WOODEN_DOORS) || estado.is(BlockTags.WOODEN_TRAPDOORS) || estado.is(BlockTags.FENCE_GATES);
+	}
+
+	/** O vidro: as tags de vidro (os blocos e os painéis) ou o som de vidro. */
+	public static boolean vidro(BlockState estado) {
+		return estado.is(ConventionalBlockTags.GLASS_BLOCKS) || estado.is(ConventionalBlockTags.GLASS_PANES)
+				|| estado.getSoundType() == SoundType.GLASS;
+	}
+
+	/** Fechada (a porta, o alçapão e o portão têm a propriedade OPEN). */
+	public static boolean fechada(BlockState estado) {
+		return !estado.hasProperty(BlockStateProperties.OPEN) || !estado.getValue(BlockStateProperties.OPEN);
+	}
+
+	/**
+	 * O que ela faz com a célula, ou null se não pode (não foi o jogador que pôs, dá luz, não colide, é dura demais). Só no servidor.
+	 */
+	@Nullable
+	public static Tipo tipo(ServerLevel level, BlockPos pos, BlockState estado) {
+		if (estado.isAir() || estado.getLightEmission() > 0) {
+			return null;
+		}
+		if (portaDeMadeira(estado)) {
+			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) ? Tipo.PORTA : null;
+		}
+		if (estado.getCollisionShape(level, pos).isEmpty()) {
+			return null;
+		}
+		if (vidro(estado)) {
+			return MarcaDoPosto.posto(level, pos, estado) ? Tipo.VIDRO : null;
+		}
+		if (faixa(estado.getDestroySpeed(level, pos)) == Faixa.NUNCA) {
+			return null;
+		}
+		return MarcaDoPosto.posto(level, pos, estado) ? Tipo.ROER : null;
+	}
+
+	/** Os segundos médios de abrir a célula (o custo do caminho da brecha), ou -1 se ela não pode. */
+	public static float segundosParaAbrir(ServerLevel level, BlockPos pos, BlockState estado) {
+		Tipo t = tipo(level, pos, estado);
+		return t == null ? -1.0F : segundosMedios(t, estado.getDestroySpeed(level, pos));
+	}
+}
