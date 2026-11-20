@@ -1149,6 +1149,26 @@ silenciosa (`silenciosa()`) é para a V6.
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
 | o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java:43-60`); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
 
+### 5.10 A calibração do jogador sintético (a V5-p2, 20/11/2026)
+
+O medido pela V5 (a seção 8.7 e a 8.8; 1.152 caçadas na N3): o PARADO morria em 100% (a meta, 40 a 70%), o CORREDOR em 0% (a meta, 10 a
+25%), a TOCHA em 0% (a meta, < 5%: bate). O que mudou na caça (aceito pelo integrador, ~18:00):
+
+- **O bote contra quem FOGE** (o `Caca.alvoFoge()`: o alvo anda para longe dela a 2 blocos/s ou mais, pela posição a cada tique, porque o
+  jogador sintético anda pelo `move`): o aviso é ANDANDO (o giro, o evento 102, avisa do mesmo jeito, e ela segue atrás dele na velocidade
+  da caça), a até 5 blocos (`MetaDaInvestida.BOTE_EM_QUEM_FOGE`), e não há o recobrar parado depois do bote. Contra quem não foge, o aviso
+  parado e o recobrar ficam. A causa, achada pela V5: o aviso parado e o recobrar devolviam a cada ciclo a distância que o bote ganhava.
+- **O faro** (`Percepcao.FARO`): a até 3 blocos ela percebe o jogador mesmo através da parede (o calor, o cheiro). Antes, a caixa fechada era
+  binária: sabendo onde ele estava, rompida sempre; sem saber, nunca achada, nem a 2 blocos.
+- **O parado, sem mudança na caça:** a arena não é escura, e não é o ouvido. O jogador fica de pé a céu aberto à meia-noite (luz 4 nos
+  olhos, a penumbra: 16 blocos), o diretor a põe sabendo onde ele está, e ele não se mexe: ela vai até ele, e a até 3 blocos sempre o
+  percebe. Com o "saber" 0, nenhum parado sobrevive, nem no escuro e agachado (4 blocos). A meta de 40 a 70% fica para a noite do dono e
+  para um lugar coberto.
+
+⚑ **A pergunta de desenho (do integrador, 20/11/2026):** "o diretor põe a criatura sabendo onde o jogador está". Sabendo, o parado e a
+caixa fechada são achados sempre; sem saber (só a região), a caixa só cai pelo faro e o parado no escuro e agachado pode passar a noite.
+Quem decide é o dono; a alavanca é o `saber` da V5.
+
 ## 6. O diretor e a noite como jogo (a V5, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V5.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v5.md`. O dono:
