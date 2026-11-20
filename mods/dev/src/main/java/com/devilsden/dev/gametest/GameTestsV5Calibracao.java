@@ -114,8 +114,24 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		MORREU, SOBREVIVEU, SEM_CRIATURA
 	}
 
-	/** A configuração (as chaves da variável de ambiente). */
-	record Config(int arenas, int rodadas, int janelaS, List<Politica> politicas, List<Integer> saberes) {
+	/**
+	 * Uma linha de arenas: a política e as variantes. {@code saber}: 0 (ela nasce sabendo onde ele está, o jogo de hoje) ou o raio da região; {@code
+	 * alerta}: a distância em que o jogador sintético percebe a criatura e reage (o corredor foge, a tocha vira; 24 sem dizer); {@code noite}: o
+	 * degrau (o da política sem dizer).
+	 */
+	record Linha(Politica politica, int saber, double alerta, int noite) {
+		String nome() {
+			return this.politica + (this.saber > 0 ? " saber " + this.saber : "") + (this.alerta != CORRE_A ? " alerta " + (int) this.alerta : "")
+					+ (this.noite != this.politica.noite ? " N" + this.noite : "");
+		}
+	}
+
+	/**
+	 * A configuração (as chaves da variável de ambiente): {@code arenas}, {@code rodadas}, {@code janela} (s), e as linhas, ou por
+	 * {@code politicas=PARADO+CORREDOR} com {@code saber=0+24} (a tocha e o lutador só no 1º saber), ou uma a uma por
+	 * {@code linhas=PARADO:saber=40;CORREDOR:alerta=16;ENCAIXOTADO:saber=12:noite=5}.
+	 */
+	record Config(int arenas, int rodadas, int janelaS, List<Linha> linhas) {
 		static Config de(String texto) {
 			Map<String, String> k = new LinkedHashMap<>();
 			for (String par : texto.split(",")) {
@@ -124,21 +140,48 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 					k.put(kv[0].strip().toLowerCase(Locale.ROOT), kv[1].strip());
 				}
 			}
-			List<Politica> pol = new ArrayList<>();
-			for (String p : k.getOrDefault("politicas", "PARADO+CORREDOR+LUTADOR+TOCHA+ENCAIXOTADO").split("\\+")) {
-				pol.add(Politica.valueOf(p.strip().toUpperCase(Locale.ROOT)));
-			}
-			List<Integer> sab = new ArrayList<>();
-			for (String s : k.getOrDefault("saber", "0").split("\\+")) {
-				sab.add(Integer.parseInt(s.strip()));
+			List<Linha> linhas = new ArrayList<>();
+			if (k.containsKey("linhas")) {
+				for (String l : k.get("linhas").split(";")) {
+					String[] partes = l.strip().split(":");
+					Politica p = Politica.valueOf(partes[0].strip().toUpperCase(Locale.ROOT));
+					int saber = 0;
+					double alerta = CORRE_A;
+					int noite = p.noite;
+					for (int i = 1; i < partes.length; i++) {
+						String[] kv = partes[i].split("=", 2);
+						switch (kv[0].strip().toLowerCase(Locale.ROOT)) {
+							case "saber" -> saber = Integer.parseInt(kv[1].strip());
+							case "alerta" -> alerta = Double.parseDouble(kv[1].strip());
+							case "noite" -> noite = Integer.parseInt(kv[1].strip());
+							default -> throw new IllegalArgumentException("a chave da linha é saber, alerta ou noite: " + partes[i]);
+						}
+					}
+					linhas.add(new Linha(p, saber, alerta, noite));
+				}
+			} else {
+				List<Integer> sab = new ArrayList<>();
+				for (String s : k.getOrDefault("saber", "0").split("\\+")) {
+					sab.add(Integer.parseInt(s.strip()));
+				}
+				for (String nome : k.getOrDefault("politicas", "PARADO+CORREDOR+LUTADOR+TOCHA+ENCAIXOTADO").split("\\+")) {
+					Politica p = Politica.valueOf(nome.strip().toUpperCase(Locale.ROOT));
+					for (int saber : sab) {
+						if ((p == Politica.TOCHA || p == Politica.LUTADOR) && saber != sab.get(0)) {
+							continue;
+						}
+						linhas.add(new Linha(p, saber, CORRE_A, p.noite));
+					}
+				}
 			}
 			return new Config(Integer.parseInt(k.getOrDefault("arenas", "8")), Integer.parseInt(k.getOrDefault("rodadas", "13")),
-					Integer.parseInt(k.getOrDefault("janela", "240")), pol, sab);
+					Integer.parseInt(k.getOrDefault("janela", "240")), linhas);
 		}
 	}
 
 	/** Uma arena: o lugar fixo e a caçada da rodada. */
 	static final class Arena {
+		final Linha linha;
 		final Politica politica;
 		final int saber;
 		final int indice;
@@ -169,9 +212,10 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		float olhar;
 		final List<BlockPos> caixa = new ArrayList<>();
 
-		Arena(Politica politica, int saber, int indice, BlockPos centro) {
-			this.politica = politica;
-			this.saber = saber;
+		Arena(Linha linha, int indice, BlockPos centro) {
+			this.linha = linha;
+			this.politica = linha.politica();
+			this.saber = linha.saber();
 			this.indice = indice;
 			this.centro = centro;
 		}
@@ -213,19 +257,14 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			this.config = config;
 			this.pasta = this.servidor.getServerDirectory().toPath().resolve("saida").resolve("sintetico");
 			int linha = 0;
-			for (Politica p : config.politicas()) {
-				for (int saber : config.saberes()) {
-					if (p == Politica.TOCHA || p == Politica.LUTADOR) {
-						if (saber != config.saberes().get(0)) {
-							continue;
-						}
-					}
+			for (Linha l : config.linhas()) {
+				{
 					for (int i = 0; i < config.arenas(); i++) {
 						int x = X0 + i * ENTRE;
 						int z = Z0 + linha * ENTRE;
 						this.level.getChunk(x >> 4, z >> 4);
 						int y = this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-						this.arenas.add(new Arena(p, saber, i, new BlockPos(x, y, z)));
+						this.arenas.add(new Arena(l, i, new BlockPos(x, y, z)));
 						// os chunks da arena FORÇADOS (o bilhete do jogo, nível 31: as entidades tiquetam) durante a calibração inteira: o servidor
 						// do GameTest vem com a distância de simulação 0, e a criatura a 64 blocos do jogador ficaria parada
 						for (int dx = -RAIO_FORCADO; dx <= RAIO_FORCADO; dx++) {
@@ -252,7 +291,8 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			}
 			ModoDeMedida.ligar(true, true);
 			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; a saída em {}",
-					this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(), config.politicas(), config.saberes(), this.pasta);
+					this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(), config.linhas().stream().map(Linha::nome).toList(), "-",
+					this.pasta);
 		}
 
 		void tique() {
@@ -389,7 +429,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				j.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.FLINT_AND_STEEL));
 			}
 			a.jogador = j;
-			DiretorDaNoite.definirDegrau(this.level, j, a.politica.noite);
+			DiretorDaNoite.definirDegrau(this.level, j, a.linha.noite());
 			TesteDoDiretor.abrirNoite(this.level, j);
 		}
 
@@ -463,9 +503,9 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				case PARADO, ENCAIXOTADO -> {
 				}
 				case CORREDOR -> {
-					if (ativa && dist <= CORRE_A) {
+					if (ativa && dist <= a.linha.alerta()) {
 						this.fugir(a, j, c.position(), true);
-					} else if (ativa && dist < PARA_A && j.isSprinting()) {
+					} else if (ativa && dist < a.linha.alerta() + PARA_A - CORRE_A && j.isSprinting()) {
 						this.fugir(a, j, c.position(), true);
 					} else {
 						j.setSprinting(false);
@@ -489,7 +529,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 					}
 				}
 				case TOCHA -> {
-					if (ativa && dist <= CORRE_A) {
+					if (ativa && dist <= a.linha.alerta()) {
 						this.olharPara(j, c);
 						if (dist <= FOGO_ALCANCE && agora >= a.proximoFogo && this.naFrente(j, c, 50.0)) {
 							a.proximoFogo = agora + FOGO_A_CADA;
@@ -624,14 +664,14 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				CriaturaDoVirus c = a.criatura;
 				String plano = TesteDoDiretor.plano(this.level, j.getUUID());
 				csv.append(String.format(Locale.ROOT, "%d,%s,%d,%d,%d,%d,%d,%s,%.3f,%.3f,%.1f,%s,%s,%s,%s,%d,%.1f,%.1f,%d,%d,%d,%s,%d,\"%s\"%n",
-						this.rodada, a.politica, a.saber, a.indice, a.politica.noite, c == null ? 0L : c.getSemente(),
+						this.rodada, a.linha.nome().replace(' ', '_'), a.saber, a.indice, a.linha.noite(), c == null ? 0L : c.getSemente(),
 						c == null ? 0L : Assinaturas.de(c.genoma()), c == null ? "-" : c.jeito().name(), c == null ? 0.0 : c.genoma().escala(),
 						c == null ? 0.0 : c.genoma().velocidade(), a.distNascer, a.desfecho, segundos(a.morreu, a.nasceu), segundos(a.contato, a.nasceu),
 						a.distMin == Double.MAX_VALUE ? "" : String.format(Locale.ROOT, "%.1f", a.distMin), a.feita ? a.golpesNoFim : d == null ? 0 : d.golpes,
 						a.feita ? a.danoNoFim : d == null ? 0F : d.danoTotal, a.feita ? a.curadoNoFim : d == null ? 0F : d.curado, a.atordoamentos, a.fogos,
 						a.espadadas, segundos(a.brecha, a.nasceu),
 						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\'')));
-				String k = a.politica + (a.saber > 0 ? " saber " + a.saber : "");
+				String k = a.linha.nome();
 				int[] conta = this.contas.computeIfAbsent(k, x -> new int[3]);
 				conta[a.desfecho.ordinal()]++;
 				// a limpeza: as criaturas dele, o estado no diretor e no modo, o jogador
