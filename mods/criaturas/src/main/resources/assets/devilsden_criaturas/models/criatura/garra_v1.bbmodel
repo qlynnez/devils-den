@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "garra_v1",
+ "model_identifier": "garra_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "fino_garra",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.2,
+    -1.4,
+    -0.3
+   ],
+   "to": [
+    0.2,
+    0.0,
+    0.1
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.4,
+      88.4,
+      0.8,
+      89.80000000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      88.4,
+      0.4,
+      89.80000000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      1.2000000000000002,
+      88.4,
+      1.6,
+      89.80000000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.8,
+      88.4,
+      1.2000000000000002,
+      89.80000000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0.8,
+      88.4,
+      0.4,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      1.2000000000000002,
+      88,
+      0.8,
+      88.4
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "b326eb15-6119-546a-8434-079b2827404f"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "garra_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "26be6f78-f499-5f28-adfa-e133fc861532",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "b326eb15-6119-546a-8434-079b2827404f"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "garra_v1",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 1.4,
+  "nota": "a em gancho"
+ }
+}

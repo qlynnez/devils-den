@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "espora_v1",
+ "model_identifier": "espora_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "detalhe_espora",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.5625,
+    0.0,
+    -0.3125
+   ],
+   "to": [
+    0.5625,
+    2.0,
+    0.3125
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.625,
+      88.625,
+      1.75,
+      90.625
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      88.625,
+      0.625,
+      90.625
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      2.375,
+      88.625,
+      3.5,
+      90.625
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      1.75,
+      88.625,
+      2.375,
+      90.625
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      1.75,
+      88.625,
+      0.625,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      2.875,
+      88,
+      1.75,
+      88.625
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "e6e4617d-b91a-5dda-84e4-c7c915a4a465"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "espora_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "2e72e580-6d58-5718-a907-0cfae4ddb05b",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "e6e4617d-b91a-5dda-84e4-c7c915a4a465"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "espora_v1",
+  "familia": "bracos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 2.0,
+  "nota": "a curva"
+ }
+}

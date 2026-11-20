@@ -16,6 +16,8 @@ public class DevilsDenCriaturasClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new BibliotecaDePecas());
+		// a V3 (20/11/2026): as ações da criatura em JSON (assets/devilsden_criaturas/acoes/), lidas no recarregar (o F3+T relê)
+		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AcoesDaCriatura());
 		EntityRendererRegistry.register(CriaturaDoVirus.TIPO, DesenhistaDaCriatura::new);
 	}
 }
