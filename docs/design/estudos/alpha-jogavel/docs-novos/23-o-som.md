@@ -197,6 +197,18 @@ SoundType e o fator do jogo (o passo 0,15 do volume; o quebrar (v + 1) / 2), a m
   velha); o barril de antes media -19 dBA. O pano e o papel abrem baixinho, como na vida (`python lab/som_dos_materiais.py --abrir`).
 - **É a medida da fonte, não a do jogo:** a rodada de som (os passos gravados pelo `andar` da E1, o WAV) e o ouvido do dono decidem.
 
+### A rodada no jogo (o roteiro `alpha-s0`, 20/11/2026)
+
+O jogo rodando, num mundo novo (`teste_alpha_s0`, a semente 20261003; das 11:04 às 11:06), com o código do ramo `alpha-s0p2`: o bloco de
+prova no ar (o `setblock`) e o `execute if block ... run say`, que só fala se o bloco está na tag.
+- As 40 falas "S0 tag" esperadas saíram: as 37 amostras das 15 tags `devilsden_nucleo:som/*` (os três mods: a decoração, as Ruínas e o
+  Carros) e as 3 camadas da tag do passo (a papelada, os cacos de vidro, a manta de PEAD).
+- Nenhuma fala "S0 ERRO": o asfalto e o sofá ficam fora da tag do passo.
+- Nenhum "Couldn't load tag" no log; nenhum erro nem exceção (os 4 avisos são do jogo e do ambiente de teste: o som do chifre de cabra,
+  o sampler do shader, o caminho de recursos do dev).
+- O jogo abriu e fechou com o `exit=0`: o `SomDoEstado` e o `comSom` passaram no início dos mods.
+- **O que a rodada não prova:** o som em si (ninguém ouviu nada; o WAV da E1 e o ouvido do dono).
+
 ### Os contratos
 
 - **A L1 e a L2** chamam o `abrir` e o `fechar` (a L1 pelo material da variante do móvel; a L2 com a `CHAPA` do veículo). A estante de
