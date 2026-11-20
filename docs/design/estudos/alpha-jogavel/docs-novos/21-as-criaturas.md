@@ -27,6 +27,7 @@ palavras do dono é PROPOSTA (os números, os textos).
 |---|---|---|---|
 | a entidade | `main/.../entidade/CriaturaDoVirus.java` | V-e | a V4, pacote 1 |
 | a fase, as ordens, a máquina de estados, os eventos, o "viu", o NBT | `entidade/Fase`, `Ordem`, `MaquinaDaCriatura`, `EventosDaCriatura`, `Visao`, `NbtDaCriatura` | V-e | a V4, pacote 1 |
+| o rastreio a 96 blocos com qualquer escala | `mixin/RastreioDaCriaturaMixin.java` (no `devilsden_criaturas.mixins.json`, o 1º mixin do mod) | V-e | a V4 (os mixins dela entram no mesmo JSON) |
 | as metas da caça | `goals/caca/MetasDaCaca.java` (o encaixe vazio) | V-e | a V4, pacote 1 |
 | as metas do abrigo | `goals/abrigo/MetasDoAbrigo.java` (o encaixe vazio) | V-f | a V4, pacote 2 |
 | a navegação | `navegacao/NavegacaoDaCriatura.java` (a do chão do jogo) | V-n | a V4, pacote 2 |
@@ -54,9 +55,13 @@ Os recursos: o lang (pt_br e en_us), o tipo de dano `data/devilsden_criaturas/da
   fica abaixo de 1 bloco, ela passa na porta). Trocar a postura ou a semente chama o `refreshDimensions`.
 - **Os atributos de partida:** a vida 40 (a barra do atordoamento), o dano 4, a velocidade 0,34 (× o modificador do genoma), o seguir 48, a
   resistência ao recuo 0,9 (a faixa do plano: 0,8 a 1,0); o degrau sem pulo de 1,0.
-- **O desenho a 96 blocos fixos:** o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos), sem o `viewScale` do jogo (a
-  caixa × 64 × o degrau e a "Distância das entidades", `Entity.java:1524-1532`, `LevelRenderer.java:961`); a caixa de recorte é a caixa
-  inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`). O terror não muda com o degrau gráfico.
+- **O desenho a 96 blocos fixos**, em duas metades: (1) no cliente, o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos),
+  sem o `viewScale` do jogo (a caixa × 64 × o degrau e a "Distância das entidades", `Entity.java:1524-1532`, `LevelRenderer.java:961`), e a
+  caixa de recorte é a caixa inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`); (2) no servidor, o rastreio fica nos 96
+  blocos com qualquer escala (o `mixin/RastreioDaCriaturaMixin`, no `ChunkMap.TrackedEntity.getEffectiveRange`). ⚑ MEDIDO na rodada 1 da
+  V0 (20/11/2026): sem a metade 2, a vitrine sumia a 64 blocos com a "Distância das entidades" em 50%, porque no mundo de um jogador o
+  servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java:241-243`: 96 × 0,5 = 48 blocos). O teto da distância de
+  visão do servidor (`ChunkMap.java:1390`) continua. O terror não muda com o degrau gráfico.
 - **O "viu" do servidor** (`Visao.viu(jogador, ponto ou entidade)`, e `CriaturaDoVirus.vistaPor(jogador)`): a até 96 blocos do olho, no
   cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). O diretor o usa para nascer fora da vista;
   a V2 (a memória do jogador) e a V5 (os vultos) também.
@@ -145,6 +150,23 @@ escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina
   `python lab/entidades_no_save.py <save> devilsden_criaturas` (sai com 1 se alguma criatura foi gravada).
 - **O `/dd criatura`:** `invocar SEMENTE ESTADO DIST`, `vitrine N [SEMENTE]`, `contar RAIO`, `desligar`, `ligar` (o javadoc do
   `ComandosCriatura`).
+
+### 1.9 O que o medido mostrou (a rodada 1 da V0, 20/11/2026, o mundo `teste_alpha_v0`, a semente 20261003)
+
+| a prova | o medido |
+|---|---|
+| ao meio-dia, a 1.000 blocos do ponto de nascer, 2 contagens 30 s separadas | 0 e 0 vivas; 0 outros mobs |
+| à meia-noite | 1 posta, a 51,0 blocos, na CACA depois do sair da terra; 0 outros mobs |
+| o salto a 2.000 blocos, ainda de noite (a distância de visão 2) | o chunk dela descarregou, e o diretor a RECRIOU perto do jogador em 2 s: a mesma semente, "vez 2", a 26,6 blocos |
+| o meio-dia lá e a volta ao lugar de antes | "recolhidas 1"; 0 vivas lá e 0 vivas na volta (nada voltou do disco) |
+| o `/time set day` no meio da caçada | "recolhidas 1" no tique seguinte (o relógio 1.000); 0 vivas |
+| a regra desligada à meia-noite, 30 s; ligada | 0 vivas; ligada, 1 posta na hora (a 47,1 blocos) |
+| o Pacífico | 0 vivas em 11 s (se enterrou); de volta ao Normal, 1 posta |
+| as distâncias do nascer, nas 6 vezes | 51,0, 26,6, 47,1, 34,9, 47,1 e 63,3 blocos (a faixa: 24 a 64) |
+| a semente | a mesma nas 6 vezes (a noite 0: o `/time set` põe o relógio absoluto, o mesmo dia) |
+| os `entities/*.mca` depois do `save-all flush` (o `lab/entidades_no_save.py`) | 2 chunks com a lista gravada (os da vitrine) e 0 entidades: nenhum `devilsden_criaturas:*`, nem as 6 da vitrine vivas no save |
+| a vitrine (6, as sementes 20261120 a 20261125) | as formas c, b, c, a, a, a; 4 assinaturas distintas; vistas de perto e a 40 blocos; a 64 e a 94, NÃO (a "Distância das entidades" em 50% cortava o rastreio a 48: o conserto é a metade 2 do desenho, na 1.2) |
+| os erros | nenhum "Failed to load model" nem "Invalid rotation"; a única exceção do log é a do Realms (a conta de teste) |
 
 ## 2. O corpo (a V1)
 
