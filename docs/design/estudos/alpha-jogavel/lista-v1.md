@@ -1,6 +1,6 @@
 # A lista da V1 (o corpo da criatura): o que entra e o que o teste confere
 
-atualizado: 19/11/2026
+atualizado: 20/11/2026
 cobre: a lista da frente V1 da Alpha jogável (o pedido em `pedidos/V1.md`; o plano, a 2.1 e a 3.2): o pacote 1 (o lab: a conversão do corpo do Trailer 3, a biblioteca de peças, a prévia e os testes), cada linha com o id, o nome, o onde, a chance, as variações, o mínimo e o teto que o teste confere e o medido em 19/11/2026; o pacote 2 (o Java) acrescenta as linhas dele no fim
 
 **O pedido do dono** (19/11/2026, `docs/design/03-alpha-jogavel.md`): "a gente criou uma criatura com a pele meio escura ali" (`:31`); "as
@@ -45,5 +45,24 @@ ModelPart (`lab/criaturas/corpo.py`).
 
 ## Pacote 2 (o Java): as linhas que o pacote 2 escreve
 
-O modelo por indivíduo, a pele, o desenhista e a medida do custo (o pedido V1, 4, pacote 2): o subagente do pacote 2 acrescenta aqui as
-linhas dele, no mesmo molde.
+O modelo por indivíduo, a pele, o desenhista e a medida do custo (o pedido V1, 4, pacote 2; o ramo `alpha-v1p2`, 20/11/2026). O teste sem o
+jogo é o `gradlew.bat :criaturas:test` (as classes `MontagemTest`, `PeleTest` e `TexturasDaPeleTest`, no lado comum: o leitor, a montagem e a
+conta da pele não dependem do cliente); o do jogo é a rodada `alpha-v1` (o mundo `teste_alpha_v1`). A coluna do medido se enche com o medido.
+
+| id | o nome | o onde | a chance | as variações | o mínimo e o teto (o teste) | o medido (20/11/2026) |
+|---|---|---|---|---|---|---|
+| V1.16 | a biblioteca lida em tempo de jogo | `client/BibliotecaDePecas` (o recarregar dos recursos; o F3+T relê) e `corpo/LeitorDePecas` (o leitor puro) | sempre | todo `*.bbmodel` de `models/criatura/` | o corpo do trailer lido: 91 grupos, 149 cubos, 7 estados (3 formas, 4 poses); recusados em voz alta: o nome repetido, o cubo girado, o formato que não é o 1, o estado de mais de um quadro | — |
+| V1.17 | a árvore por indivíduo | `corpo/Montagem` (o plano) e `client/ArvoreDaCriatura` (os `ModelPart` pelos construtores públicos) | uma por semente e volta | a `Receita`: as peças e os estados assados (hoje o corpo do trailer e a forma do genoma) | as 3 formas assadas: os blocos visíveis da A 129, da B 146, da C 147; o 6º braço escondido na A pelo visible do ombro; nenhum nome repetido | — |
+| V1.18 | a forma assada é a mesma do lab | o plano contra a conta do ModelPart (o teste) | — | A, B, C × de pé, rastejando, o reto | as alturas a ± 0,003 m das do lab (de pé 2,183, 2,159, 2,242; rastejando 1,213, 1,306, 1,268; o topo do reto 2,556, 2,602, 2,532) | — |
+| V1.19 | a peça de família encaixa num osso | `corpo/Montagem` | a V2 escreve as famílias | o grupo de cima com o nome e o pivô de um osso | os cubos entram no osso; os subgrupos viram partes novas; o pivô diferente, o osso que não existe e o nome repetido são recusados | — |
+| V1.20 | o cache das árvores e o dos ossos | `corpo/GuardaDeArvores` (a conta) e `client/CacheDeArvores` | — | — | o teto de 64 árvores, o descarte da mais velha (pelo uso), a volta nova monta outra; o F3+T limpa; o osso pelo nome num mapa da árvore (o `getAnyDescendantWithName` sem percorrer) | — |
+| V1.21 | as duas chamadas vazias e a ordem do quadro | `client/ModeloDaCriatura.setupAnim` | sempre | — | o reinício (a pose, a escala, o visible de base), o `AplicaFenotipo` (V2), o `AnimadorDaCriatura` (V3), a pose de partida (se o animador não a trocou) e o nível de detalhe por último | — |
+| V1.22 | a pele: as texturas | `textures/entity/criatura/pele_1..4.png` e `umida_1..4.png`, de `lab/gera_pele_criatura.py` | — | 4 bases × 4 úmidas | 128 × 128, cinza; × a tinta nominal (0,25), o sRGB de 18 a 39; a mancha úmida é o tom mais escuro; a maior mancha ligada (4 vizinhos) ≤ 64 texels; o arquivo do mod igual ao do gerador (`--conferir`) | — |
+| V1.23 | a pele: a escolha e a tinta | `corpo/Pele` (a conta, o sal `0xA1FA_0101`) | a semente | a base, a úmida, o preto e o tom | cada textura entre 5 e 80% de 10.000 sementes; o sRGB final de 13 a 48 | — |
+| V1.24 | as passadas | `client/DesenhistaDaCriatura` e `client/CamadaUmida` | — | — | a 1ª sempre (a base tingida); a 2ª (a úmida) só no nível 0; nunca 3 | — |
+| V1.25 | o nível de detalhe | `corpo/Montagem` (as classes) e o desenhista (a distância) | a distância à câmera ÷ a escala | 3 níveis | o FINO (os dedos e os caroços abaixo de 1,5 px) some além de 14 blocos; o DETALHE além de 32 (a silhueta); a histerese de 1 bloco; todo osso com cubo guarda uma caixa (os braços nunca somem) | — |
+| V1.26 | as faces de dentro cortadas | `corpo/Montagem` | — | — | só no mesmo osso, e quem cobre nunca some antes de quem é coberto | — |
+| V1.27 | a escala e a sombra | o desenhista | — | — | 0,9375 × o tamanho do genoma; a sombra 0,45 × o tamanho | — |
+| V1.28 | a vitrine no jogo | o roteiro `alpha-v1` | — | A, B e C, rastejando e de pé | de frente e de lado, a 3 e a 8 blocos, com a visão noturna; de noite sem ela, no brilho padrão; nenhum "Failed to load model" nem peça recusada no log | — |
+| V1.29 | o custo medido | o roteiro `alpha-v1-custo` com a máquina sozinha | — | 0, 5, 10 e 20 criaturas; de perto e de longe | o tempo do quadro e o do desenho, os vértices por quadro (o `MedidorDoDesenho`) | — |
+| V1.30 | a memória por árvore | `client/ArvoreDaCriatura` (a conta dos objetos) | — | — | ~300 KB ou menos; o teto de 64 árvores abaixo de ~20 MB | — |
