@@ -1164,3 +1164,20 @@ ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com
   dela).
 - **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado).
 - **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2.
+
+## 7. Os sons (a V6)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`; **como funciona, o
+portão da licença e o prompt de mais tomadas: o doc 23, a seção da V6** (`docs-novos/23-o-som.md`, V6.1 a V6.13). Em uma tela: o servidor só manda o estado
+(a semente, a fase, os eventos 100 a 105, a pancada) e o cliente de cada jogador decide pela distância DELE (a câmera): a camada (perto
+< 16, médio 16 a 32, longe 32 a 96), o volume pela curva, a silenciosa (nada a 8 blocos ou mais), o tom e o pedaço pelo genoma
+(`som/VozDaCriatura`), o relógio da voz, as fases (o atordoado, o sair da terra, o enterrar) e os passos (o material do chão + a camada
+molhada). Os ganchos da V0 que o jogo chama no servidor (`ambiente`, `passo`, a `ferida` no servidor) ficam mudos; a `ferida` toca no
+cliente (o `handleDamageEvent`). Os sons são as tomadas do ElevenLabs do Trailer 3, cortadas pelo `lab/sons_da_criatura.py` a partir da
+lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `creditos.txt`); trocar um som não muda o Java.
+
+| a frente | o que a V6 lê ou deixa |
+|---|---|
+| a V2 | a voz do genoma (o tom, a faixa, o ritmo, o passo, o timbre da família, o alarme) e a silenciosa pelo `JeitoDaCaca.de(genoma)` |
+| a V4, pacote 1 | os eventos 104 (o recuo) e 105 (o sem efeito); as fases FUGINDO e SUMIDA |
+| a V4, pacote 2, e a V5 | o roer, o arranhar e os 4 sons do diretor; a costura com o `SonsDoAbrigo` e o `SonsDoDiretor`, feita em 20/11/2026 (o doc 23, V6.10) |

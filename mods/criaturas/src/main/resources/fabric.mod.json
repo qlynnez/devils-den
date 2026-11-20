@@ -14,7 +14,8 @@
 			"com.devilsden.criaturas.DevilsDenCriaturas"
 		],
 		"client": [
-			"com.devilsden.criaturas.client.DevilsDenCriaturasClient"
+			"com.devilsden.criaturas.client.DevilsDenCriaturasClient",
+			"com.devilsden.criaturas.client.som.SonsDaCriaturaClient"
 		]
 	},
 	"mixins": [
