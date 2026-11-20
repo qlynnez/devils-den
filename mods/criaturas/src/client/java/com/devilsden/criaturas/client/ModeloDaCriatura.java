@@ -6,6 +6,7 @@ import java.util.Set;
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.corpo.Ossos;
+import com.devilsden.criaturas.corpo.Pele;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -22,13 +23,14 @@ import net.minecraft.client.renderer.RenderType;
  * <p>
  * <b>O quadro</b> ({@link #setupAnim}), nesta ordem:
  * <ol>
- * <li>a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto, com a forma do genoma assada), a escala 1 e o
- * {@code visible} de base (quem a V2 escondeu no quadro anterior volta a aparecer sozinho);</li>
+ * <li>a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto, com a forma do genoma e a edição do fenótipo
+ * assadas), a escala 1 e o {@code visible} de base (quem a V2 escondeu no quadro anterior volta a aparecer sozinho); a pele da árvore e a pose
+ * de partida do quadro;</li>
  * <li>o {@link AplicaFenotipo} (a V2): liga, desliga, move e escala as partes pelo genoma e pelas marcas;</li>
  * <li>o {@link AnimadorDaCriatura} (a V3): o rastejar e as ações;</li>
- * <li>a POSE DE PARTIDA, se o animador não a trocou ({@link #pose(String)}): a {@code pose_rastejar} da biblioteca, ou a {@code pose_de_pe}
- * com a marca {@code DE_PE}; como tudo do {@code KeyframeAnimations} SOMA (a posição, a rotação e a escala), aplicá-la depois do animador dá o
- * mesmo que antes;</li>
+ * <li>a POSE DE PARTIDA, se o fenótipo e o animador não a trocaram ({@link #pose(String)}): a {@code pose_rastejar} da biblioteca, ou a
+ * {@code pose_de_pe} com a marca {@code DE_PE}; como tudo do {@code KeyframeAnimations} SOMA (a posição, a rotação e a escala), aplicá-la
+ * depois dá o mesmo que antes; ela só mexe nas partes da biblioteca (não nas que a edição pôs);</li>
  * <li>o NÍVEL DE DETALHE (o desenhista o escolhe pela distância): esconde as partes FINO e DETALHE, por último, sobre o que o fenótipo e o
  * animador mostraram.</li>
  * </ol>
@@ -49,9 +51,7 @@ public class ModeloDaCriatura extends HierarchicalModel<CriaturaDoVirus> {
 	@Nullable
 	private String poseDaVez;
 	private int nivelDaVez;
-	private float tintaR = 1.0F;
-	private float tintaG = 1.0F;
-	private float tintaB = 1.0F;
+	private Pele peleDaVez = Pele.NOMINAL;
 
 	public ModeloDaCriatura() {
 		super(RenderType::entityCutoutNoCull);
@@ -108,10 +108,13 @@ public class ModeloDaCriatura extends HierarchicalModel<CriaturaDoVirus> {
 		this.nivelDaVez = nivel;
 	}
 
-	void tinta(float r, float g, float b) {
-		this.tintaR = r;
-		this.tintaG = g;
-		this.tintaB = b;
+	/** A pele deste quadro (a da árvore; a V2 a troca no {@code AplicaFenotipo}, se quiser). */
+	public Pele pele() {
+		return this.peleDaVez;
+	}
+
+	public void pele(Pele pele) {
+		this.peleDaVez = pele;
 	}
 
 	/** A pose de partida da criatura: de pé com a marca {@code DE_PE}; senão, rastejando. */
@@ -123,8 +126,9 @@ public class ModeloDaCriatura extends HierarchicalModel<CriaturaDoVirus> {
 	public void setupAnim(CriaturaDoVirus criatura, float passo, float quantoPasso, float idade, float cabecaYaw, float cabecaPitch) {
 		this.atual = CacheDeArvores.de(criatura);
 		this.atual.reiniciar();
-		AplicaFenotipo.aplicar(this, criatura);
+		this.peleDaVez = this.atual.pele;
 		this.poseDaVez = posePadrao(criatura);
+		AplicaFenotipo.aplicar(this, criatura);
 		AnimadorDaCriatura.animar(this, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch);
 		if (this.poseDaVez != null) {
 			this.atual.aplicar(this.poseDaVez);
@@ -135,6 +139,7 @@ public class ModeloDaCriatura extends HierarchicalModel<CriaturaDoVirus> {
 	/** A 1ª passada com a tinta do indivíduo (a pele é cinza: a cor sai daqui). */
 	@Override
 	public void renderToBuffer(PoseStack pose, VertexConsumer vertices, int luz, int sobreposicao, float r, float g, float b, float a) {
-		this.root().render(pose, vertices, luz, sobreposicao, r * this.tintaR, g * this.tintaG, b * this.tintaB, a);
+		Pele p = this.peleDaVez;
+		this.root().render(pose, vertices, luz, sobreposicao, r * p.r(), g * p.g(), b * p.b(), a);
 	}
 }

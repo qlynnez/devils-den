@@ -9,10 +9,13 @@ import java.util.Set;
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.corpo.GuardaDeArvores;
 import com.devilsden.criaturas.corpo.Montagem;
+import com.devilsden.criaturas.corpo.MontagemDoFenotipo;
 import com.devilsden.criaturas.corpo.Peca;
+import com.devilsden.criaturas.corpo.Pele;
 import com.devilsden.criaturas.corpo.Receita;
 import com.devilsden.criaturas.corpo.Receitas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.genoma.Fenotipo;
 import com.devilsden.criaturas.genoma.Genoma;
 
 import net.minecraft.core.Direction;
@@ -22,8 +25,9 @@ import net.minecraft.nbt.CompoundTag;
  * As ÁRVORES GUARDADAS dos indivíduos (a V1, pacote 2, 20/11/2026): uma por semente e volta ({@link GuardaDeArvores}), com o TETO de
  * {@link #TETO} e o descarte da mais velha pelo uso; a biblioteca relida (o F3+T) limpa tudo. Só o fio do desenho a usa.
  * <p>
- * A árvore que não monta (a receita pede uma peça que não está na biblioteca, um encaixe errado) não deixa a criatura invisível: o log diz o
- * porquê (uma vez por receita), e ela sai com o corpo do trailer na forma do genoma; se nem ele monta (a biblioteca vazia), com a CAIXA DE
+ * A árvore é a receita (o corpo do trailer na forma do genoma) com a EDIÇÃO do fenótipo ({@link MontagemDoFenotipo}, o arquivo da V2) e a
+ * pele dos genes ({@code Pele.doFenotipo}). A árvore que não monta (a peça que falta, o nome repetido) não deixa a criatura invisível: o log
+ * diz o porquê (uma vez por receita), e ela sai com o corpo do trailer sem a edição; se nem ele monta (a biblioteca vazia), com a CAIXA DE
  * RESERVA, um bloco preto do tamanho dela rastejando.
  */
 public final class CacheDeArvores {
@@ -45,8 +49,15 @@ public final class CacheDeArvores {
 
 	private static ArvoreDaCriatura montar(Genoma genoma, CompoundTag volta) {
 		Receita receita = Receitas.de(genoma, volta);
+		Pele pele;
 		try {
-			ArvoreDaCriatura a = ArvoreDaCriatura.de(Montagem.montar(BibliotecaDePecas.pecas(), receita));
+			pele = Pele.doFenotipo(Fenotipo.de(genoma, volta));
+		} catch (RuntimeException e) {
+			pele = Pele.NOMINAL;
+		}
+		try {
+			ArvoreDaCriatura a = ArvoreDaCriatura.de(Montagem.montar(BibliotecaDePecas.pecas(), receita,
+					rascunho -> MontagemDoFenotipo.montar(rascunho, genoma, volta)), pele);
 			contadas++;
 			if (contadas <= 12) {
 				DevilsDenCriaturas.LOGGER.info("[{}] a árvore da semente {} ({}): {} partes, {} cubos, {} faces cortadas; as caixas {}/{}/{} e os "
@@ -60,7 +71,7 @@ public final class CacheDeArvores {
 				DevilsDenCriaturas.LOGGER.error("[{}] a árvore da receita {} não montou: {}", DevilsDenCriaturas.MOD_ID, receita, e.getMessage());
 			}
 			try {
-				return ArvoreDaCriatura.de(Montagem.montar(BibliotecaDePecas.pecas(), Receitas.doTrailer(genoma, volta)));
+				return ArvoreDaCriatura.de(Montagem.montar(BibliotecaDePecas.pecas(), Receitas.doTrailer(genoma, volta)), pele);
 			} catch (RuntimeException e2) {
 				return reserva();
 			}
@@ -73,8 +84,9 @@ public final class CacheDeArvores {
 			Montagem.CuboDoPlano caixa = new Montagem.CuboDoPlano("reserva", 0, 0, -7.0F, -10.0F, -12.0F, 14.0F, 10.0F, 24.0F,
 					EnumSet.allOf(Direction.class), Montagem.Nivel.SEMPRE);
 			Montagem.ParteDoPlano raiz = new Montagem.ParteDoPlano("raiz", null, 0.0F, Montagem.CHAO, 0.0F, 0.0F, 0.0F, 0.0F, List.of(caixa), true,
-					Montagem.Nivel.SEMPRE, null);
-			reserva = ArvoreDaCriatura.de(new Montagem.Plano(new Receita(List.of("reserva"), List.of()), List.of(raiz), Map.<String, Peca.Estado>of(), 0));
+					Montagem.Nivel.SEMPRE, null, true);
+			reserva = ArvoreDaCriatura.de(new Montagem.Plano(new Receita(List.of("reserva"), List.of()), List.of(raiz), Map.<String, Peca.Estado>of(), 0),
+					Pele.NOMINAL);
 		}
 		return reserva;
 	}

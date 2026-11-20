@@ -337,10 +337,11 @@ jogo; o cliente (`client/.../client/`) só a transforma em `ModelPart` e desenha
 | a peça | o arquivo | o que faz |
 |---|---|---|
 | o leitor | `corpo/LeitorDePecas`, `corpo/Peca` | o `.bbmodel` vira a `Peca` (os grupos, os cubos, os estados de um quadro); recusa em voz alta o formato que não é o 1, a resolução que não é 128 × 128, o nome repetido, o cubo girado, o cubo solto, o estado de mais de um quadro |
-| a receita | `corpo/Receita`, `corpo/Receitas` | o genoma e a volta viram as peças e os estados assados; hoje, o `corpo_trailer` e a `forma_<letra>` do genoma; a V2 troca a fonte (2.7) |
-| a montagem | `corpo/Montagem` | a receita vira o PLANO da árvore: os eixos (as regras da 2.4), os estados assados, o nível de detalhe, as faces de dentro, a memória pela conta |
+| a receita | `corpo/Receita`, `corpo/Receitas` | a BASE da árvore: o `corpo_trailer` e a `forma_<letra>` do genoma (os estados assados) |
+| a montagem | `corpo/Montagem` | a receita vira o PLANO da árvore: os eixos (as regras da 2.4), os estados assados, a EDIÇÃO do indivíduo (o `Rascunho`, 2.7), o nível de detalhe, as faces de dentro, a memória pela conta |
+| a montagem do fenótipo | `corpo/MontagemDoFenotipo` (a chamada VAZIA, o arquivo da V2) | o fenótipo da V2 na árvore do indivíduo, uma vez por árvore (2.7) |
 | a guarda | `corpo/GuardaDeArvores` | uma árvore por semente e hash da volta, o teto e o descarte da mais velha pelo uso |
-| a pele | `corpo/Pele` e as texturas `textures/entity/criatura/pele_1..4.png`, `umida_1..4.png` (do `lab/gera_pele_criatura.py`) | a escolha e a tinta pela semente (o sal `0xA1FA_0101`) |
+| a pele | `corpo/Pele` e as texturas `textures/entity/criatura/pele_1..4.png`, `umida_1..4.png` (do `lab/gera_pele_criatura.py`) | a escolha e a tinta pelos genes da V2 (a textura, o preto, a umidade com a crosta) e o tom pela semente (o sal `0xA1FA_0101`) |
 | a biblioteca | `client/BibliotecaDePecas` | lê todo `*.bbmodel` da pasta no recarregar dos recursos (o F3+T relê); limpa as árvores |
 | a árvore | `client/ArvoreDaCriatura` | o plano em `ModelPart` pelos construtores públicos (`ModelPart.java:38`, `:207`; sem o `PartDefinition`); o mapa dos ossos; o reinício; os estados do quadro resolvidos; as partes do nível de detalhe |
 | as árvores guardadas | `client/CacheDeArvores` | o teto de 64; a árvore que não monta sai com o corpo do trailer, e sem ele com a CAIXA DE RESERVA (a criatura nunca fica invisível) |
@@ -355,21 +356,26 @@ saíram: a árvore vem da biblioteca.
 
 ### 2.7 A ordem do quadro e os contratos com a V2 e a V3
 
-**A árvore por indivíduo.** Na 1ª vez que o cliente desenha uma criatura, a receita dela (`Receitas.de(genoma, volta)`) vira o plano
-(`Montagem.montar`) e o plano vira a árvore; ela fica guardada pela SEMENTE e pelo HASH DA VOLTA (duas com a mesma semente e voltas
-diferentes não se refazem a cada quadro), com o teto de 64 e o descarte da mais velha pelo uso; o F3+T (a biblioteca relida) limpa tudo. A
-FORMA DO GENOMA nasce assada na árvore (a posição e a escala do caroço viram o PartPose e a caixa dele: o caroço nasce do tamanho da forma,
-sem escala no `PoseStack`; o 6º braço some na A pelo `visible` do ombro): o `resetPose` volta à forma, não ao corpo cru.
+**A árvore por indivíduo.** Na 1ª vez que o cliente desenha uma criatura, a receita dela (`Receitas.de(genoma, volta)`: o corpo do trailer
+na forma do genoma) vira o plano (`Montagem.montar`), a `MontagemDoFenotipo` (a V2) o EDITA, e o plano vira a árvore, com a pele dos genes;
+ela fica guardada pela SEMENTE e pelo HASH DA VOLTA (duas com a mesma semente e voltas diferentes não se refazem a cada quadro), com o teto
+de 64 e o descarte da mais velha pelo uso; o F3+T (a biblioteca relida) limpa tudo. A FORMA DO GENOMA nasce assada na árvore (a posição e a
+escala do caroço viram o PartPose e a caixa dele: o caroço nasce do tamanho da forma, sem escala no `PoseStack`; o 6º braço some na A pelo
+`visible` do ombro), e o que a edição fizer também: o `resetPose` volta ao indivíduo, não ao corpo cru.
 
 **O quadro** (`ModeloDaCriatura.setupAnim`), nesta ordem:
-1. a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto com a forma), a escala 1 (ou a fixa da parte) e o
-   `visible` DE BASE. O `visible` volta sozinho a cada quadro: quem a V2 escondeu no quadro anterior aparece de novo (o javadoc do
-   `AplicaFenotipo`, "quem esconde, mostra", fica valendo de sobra);
+1. a árvore da criatura e o REINÍCIO de todas as partes: o PartPose (o esqueleto reto com a forma e a edição), a escala 1 (ou a fixa da
+   parte) e o `visible` DE BASE. O `visible` volta sozinho a cada quadro: quem a V2 escondeu no quadro anterior aparece de novo (o javadoc do
+   `AplicaFenotipo`, "quem esconde, mostra", fica valendo de sobra). E a PELE do quadro (a da árvore) e a POSE DE PARTIDA (a do passo 4), que
+   o fenótipo e o animador podem trocar;
 2. o `AplicaFenotipo.aplicar(modelo, criatura)` (a V2);
 3. o `AnimadorDaCriatura.animar(modelo, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch)` (a V3);
-4. a POSE DE PARTIDA, se o animador não a trocou: a `pose_rastejar` da biblioteca, ou a `pose_de_pe` com a marca `DE_PE`
+4. a POSE DE PARTIDA, se o fenótipo e o animador não a trocaram: a `pose_rastejar` da biblioteca, ou a `pose_de_pe` com a marca `DE_PE`
    (`ModeloDaCriatura.posePadrao`). Como tudo do `KeyframeAnimations` SOMA (a posição, a rotação, a escala), somá-la depois do animador dá o
-   mesmo que antes; a V3 a troca com `modelo.pose(nome)` ou a desliga com `modelo.pose(null)` (ela posou);
+   mesmo que antes; a V3 (ou a V2) a troca com `modelo.pose(nome)` ou a desliga com `modelo.pose(null)` (ela posou). Ela só mexe nas partes
+   DA BIBLIOTECA: o braço que a edição pôs com o nome de um do trailer não leva a pose do trailer (a V3 o anima). ⚑ A pose do trailer traz a
+   quebra do tronco e o giro da cabeça do trailer (o `tronco_b` e a `cabeca`); com o fenótipo da V2, que põe a quebra e o giro do genoma no
+   PartPose, as duas se SOMAM: a V2 ou a V3 trocam a pose (o `pose(null)` e a delas) quando o fenótipo entrar;
 5. o NÍVEL DE DETALHE do quadro (o desenhista o escolhe antes): esconde as partes FINO e DETALHE, por último, sobre o que a V2 e a V3
    mostraram.
 
@@ -380,16 +386,31 @@ sem escala no `PoseStack`; o 6º braço some na A pelo `visible` do ombro): o `r
 | a parte pelo nome | `parte(nome)` → `Optional<ModelPart>`; `partes()` (os nomes da árvore da vez) | os nomes do `Ossos`; os das famílias da V2; as subpartes `<osso>__detalhe` e `<osso>__fino` são do desenho |
 | o osso para o `KeyframeAnimations` | `getAnyDescendantWithName(nome)` usa o MAPA da árvore | o `KeyframeAnimations.animate(modelo, definicao, ms, 1.0F, vetor)` acha os ossos sem percorrer a árvore ("o cache do osso mora com a árvore") |
 | um estado de um quadro da biblioteca | `aplicarEstado(nome)`; `estados()` (as poses que a árvore conhece) | soma como o `KeyframeAnimations`; a escala que chega a 0 esconde a parte |
-| a pose de partida | `pose(nome)`, `pose(null)`, `pose()` | a V3, no animador |
+| a pose de partida | `pose(nome)`, `pose(null)`, `pose()` | a V3, no animador (a V2, no fenótipo) |
+| a pele do quadro | `pele()`, `pele(Pele)` | a da árvore (os genes); a V2 a troca, se quiser |
 | o nível de detalhe | `nivel()` (0, 1, 2) | a V3 pode poupar a conta de longe |
 | a escala 0 | nunca no `PoseStack` (a conta da normal divide por zero) | esconda pelo `visible` |
 
-**A receita da V2.** A V2 troca a fonte das receitas com `Receitas.registrar((genoma, volta) -> receita)`: uma linha no código dela (o
-`static` do `Fenotipo` ou do `Genomas`, que rodam antes do 1º desenho), sem mexer nos arquivos da V1. A receita diz as PEÇAS (a 1ª é o
-corpo; as outras encaixam pelo nome e pelo pivô de um osso, o formato da 2.4) e os ESTADOS ASSADOS (as formas, os estados das famílias);
-os outros estados das peças ficam para o quadro (`aplicarEstado`). O que a receita pede e não existe (a peça, o estado, o osso do encaixe)
-é recusado em voz alta no log, uma vez por receita, e a criatura sai com o corpo do trailer. O nome do CUBO que começa com `fino`,
-`detalhe` ou `sempre` escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9).
+**A árvore do fenótipo (a V2; a nota do integrador de 20/11/2026).** O fenótipo da V2 (`Fenotipo.de(genoma, volta)`, o pacote 1 dela) é
+DADO; a árvore dele se monta na `MontagemDoFenotipo.montar(rascunho, genoma, volta)`, a chamada VAZIA da V1 que a V2 enche (o arquivo dela,
+como o `AplicaFenotipo`). Ela roda UMA vez por árvore (a semente e a volta), depois da forma assada e ANTES do fecho (o nível de detalhe e
+as faces de dentro valem para o que ela puser). O `Montagem.Rascunho` tem:
+
+| a chamada | o que faz | o fenótipo |
+|---|---|---|
+| `ajustar(osso, Montagem.Ajuste)` | os graus de base e os px no pivô vão para o PartPose (o `resetPose` volta a eles); a ESCALA DOS CUBOS em volta do pivô, nunca a do osso (que passaria aos filhos: `ModelPart.java:150-159`), e os caroços do osso vão junto (eles moram na superfície); o escondido (o osso e os filhos); o "sem cubos" (os filhos ficam) | o `Fenotipo.Ajuste`, campo a campo |
+| `mostrar(nome, visivel)` | o `visible` de base dito | o `braco_c_e_1` que a `forma_a` escondeu |
+| `tirar(nome)` | a parte e tudo o que pende dela saem; os nomes ficam livres | o `semBraco()`, o braço com o `doTrailer` falso, o toco e o broto |
+| `porCaixa(nome, pai, pivô, graus, caixa, nível)` | uma caixa nova (a UV na faixa de baixo da textura, linhas 88 a 128); o nível dado vale para a parte inteira | os segmentos, a palma e os dedos (FINO) dos braços novos, com os MESMOS nomes (`braco_<encaixe>_<n>`, `mao_<encaixe>`) |
+| `porPeca(nome, peça, pai, pivô, graus, escala)` | uma instância de uma peça da biblioteca (um grupo de cima, que vira `nome`; os subgrupos viram `nome_<subgrupo>`), com a escala nos cubos | as peças das famílias (`Fenotipo.FAMILIAS`, os `.bbmodel` do pacote 2 da V2) |
+| `superficie(osso, aoLongo, emVolta)` → `Lugar` | o lugar e a normal na casca da caixa do osso (a convenção do `Fenotipo`: 0 a base, 1 a ponta; 0 a frente, 0,25 a esquerda) | o lugar do encaixe e das partes |
+| `Montagem.grausParaNormal(n, giro)` | os graus que põem a parte de pé na normal (o −y do modelo) com o giro | o `giro` das partes |
+| `caixaDoOsso`, `tem`, `nomes`, `pai`, `filhos` | a leitura | — |
+
+O EXEMPLO é o `MontagemDoFenotipoTest.editar`: 2.000 fenótipos de verdade (a volta mudada em 1 de cada 4) montados assim, com CAIXAS no
+lugar das peças das famílias, sem nenhuma recusa e com toda parte e todo segmento do fenótipo na árvore (o tamanho medido na 2.11). As
+partes que a edição põe não recebem a pose do trailer (o quadro, passo 4). O nome do CUBO que começa com `fino`, `detalhe` ou `sempre`
+escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9). A pele sai dos genes (2.8).
 
 ### 2.8 A pele
 
@@ -401,11 +422,14 @@ os outros estados das peças ficam para o quadro (`aplicarEstado`). O que a rece
   [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]).
 - **A cor sai da tinta de cada passada** (o jeito do peixe tropical do jogo; nunca uma `DynamicTexture` por indivíduo, que guardaria um
   `RenderType` para sempre, `RenderType.java:121-123`): a tinta nominal 0,25 leva o cinza 72 a 156 ao sRGB 18 a 39, a pele do Trailer 3.
-  Cada indivíduo tem a tinta de 0,21 a 0,28 (o preto mais fundo ou mais gasto) e puxa para o quente de 3 a 9% (o vermelho acima, o azul
-  abaixo: o trailer é quente); o sRGB final vai de ~14 a ~48. A camada úmida usa a mesma tinta, um pouco mais fria (o molhado).
+- **Os genes da V2** (`Pele.doFenotipo`: a pele do fenótipo, com a umidade já seca pela crosta): a BASE é a textura do gene (0 a 7) pelo resto
+  das 4 bases; a TINTA vai de 0,21 (o preto 0, o mais fundo) a 0,28 (o preto 1) e puxa para o quente de 3 a 9% pela semente (o sal
+  `0xA1FA_0101`; o trailer é quente: o vermelho acima, o azul abaixo); o sRGB final vai de ~14 a ~48. A UMIDADE abaixo de 0,2 não tem a
+  camada úmida (a pele seca, ~20%: a crosta); acima, escolhe a camada, da rala (1) à encharcada (4). As manchas do gene (10 a 40) ficam nas
+  bases (o molhado de 10 a 28%), não na conta. A camada úmida usa a tinta da base, um pouco mais fria (o molhado).
 - **As passadas**: a 1ª sempre (a base, tingida no `renderToBuffer` do modelo: o vermelho do golpe, o contorno do brilho e o invisível do
-  jogo seguem valendo); a 2ª (a `CamadaUmida`) só no nível de detalhe 0; nunca 3. A escolha (a base, a úmida, a tinta) é da semente
-  (`Pele.de`, o sal `0xA1FA_0101`); cada textura sai em ~25% das criaturas.
+  jogo seguem valendo); a 2ª (a `CamadaUmida`) só em quem tem a camada e só no nível de detalhe 0; nunca 3. Cada textura sai entre 5 e 80%
+  das criaturas (o `PeleTest`, nos genes de 10.000 genomas).
 - **O brilho úmido de verdade** (o especular, o verniz do trailer) só com shader que leia um mapa especular: é da G2 (a criatura no
   `entity.properties`); a máscara do molhado é o tom mais escuro da base (o cinza ≤ 90) e o escuro da úmida.
 
@@ -444,7 +468,17 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
 
 ### 2.12 O que ainda não está aqui
 
-⟨NAOFEITO⟩
+- **A árvore do fenótipo** (a `MontagemDoFenotipo`, vazia) e **as peças das famílias** (`lab/criaturas/partes_*.py`): o pacote 2 da V2. O
+  exemplo de como montar com o rascunho é o `MontagemDoFenotipoTest.editar` (as caixas no lugar das peças).
+- **O rastejar e as ações** (o `AnimadorDaCriatura` e o leitor das ações): a V3. Até lá, a pose de partida é a do trailer, com as mãos 0,153 m
+  dentro do chão (2.5) e a quebra e o giro do trailer, que se somam aos do fenótipo quando ele entrar (2.7, o passo 4). A pose do teto (a
+  marca `NO_TETO`) não entra na pose de partida: sem o giro da cena ela não fica no teto (a V3).
+- **O brilho úmido de verdade** (o especular, o verniz do trailer): só com shader que leia um mapa especular (a G2; a máscara do molhado é o
+  tom mais escuro da base).
+- **O FPS com o Sodium e o Iris**: a G0 ainda não os pôs; o `MedidorDoDesenho` mede com eles quando entrarem. A medida da E1 (o
+  `medir_fps`) não estava no main: a do custo usou o `MedidorDoDesenho` (o quadro de um fim do desenho do mundo ao outro e o desenho das
+  criaturas dentro dele), com a máquina sozinha.
+- **A memória da árvore** é a conta dos objetos (2.11), não um perfil da memória do jogo.
 
 ## 3. A variedade (a V2)
 

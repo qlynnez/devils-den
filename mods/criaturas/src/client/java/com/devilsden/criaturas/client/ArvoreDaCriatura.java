@@ -2,6 +2,7 @@ package com.devilsden.criaturas.client;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,7 @@ import com.devilsden.criaturas.corpo.Montagem.CuboDoPlano;
 import com.devilsden.criaturas.corpo.Montagem.Nivel;
 import com.devilsden.criaturas.corpo.Montagem.ParteDoPlano;
 import com.devilsden.criaturas.corpo.Peca;
+import com.devilsden.criaturas.corpo.Pele;
 import com.devilsden.criaturas.corpo.Receita;
 
 import net.minecraft.client.model.geom.ModelPart;
@@ -40,6 +42,10 @@ public final class ArvoreDaCriatura {
 	/** A parte de cima, sem nome (a raiz da malha; o "root" do {@code KeyframeAnimations}). */
 	final ModelPart topo;
 	final Receita receita;
+	/** A pele do indivíduo (os genes do fenótipo da V2: a base, a camada úmida, a tinta). */
+	final Pele pele;
+	/** As partes que a edição pôs (os braços novos, as partes das famílias): os estados do quadro da biblioteca não mexem nelas. */
+	private final Set<String> daEdicao = new HashSet<>();
 	private final Map<String, ModelPart> porNome;
 	private final ModelPart[] todas;
 	private final boolean[] visivelDeBase;
@@ -63,11 +69,15 @@ public final class ArvoreDaCriatura {
 	private record Aplicacao(ModelPart[] partes, float[][] posicao, float[][] rotacao, float[][] escala) {
 	}
 
-	private ArvoreDaCriatura(Montagem.Plano plano) {
+	private ArvoreDaCriatura(Montagem.Plano plano, Pele pele) {
 		this.receita = plano.receita();
+		this.pele = pele;
 		Map<String, List<ParteDoPlano>> filhos = new HashMap<>();
 		List<ParteDoPlano> deCima = new ArrayList<>();
 		for (ParteDoPlano p : plano.partes()) {
+			if (!p.daBiblioteca()) {
+				this.daEdicao.add(p.nome());
+			}
 			if (p.pai() == null) {
 				deCima.add(p);
 			} else {
@@ -117,9 +127,9 @@ public final class ArvoreDaCriatura {
 		this.memoria = plano.memoriaEstimada();
 	}
 
-	/** Monta a árvore do plano (a conta pura da {@link Montagem}). */
-	public static ArvoreDaCriatura de(Montagem.Plano plano) {
-		return new ArvoreDaCriatura(plano);
+	/** Monta a árvore do plano (a conta pura da {@link Montagem}), com a pele do indivíduo. */
+	public static ArvoreDaCriatura de(Montagem.Plano plano, Pele pele) {
+		return new ArvoreDaCriatura(plano, pele);
 	}
 
 	private ModelPart montar(ParteDoPlano p, Map<String, List<ParteDoPlano>> filhos) {
@@ -152,8 +162,10 @@ public final class ArvoreDaCriatura {
 		List<float[]> esc = new ArrayList<>();
 		for (Map.Entry<String, Peca.Canais> c : e.porParte().entrySet()) {
 			ModelPart parte = this.porNome.get(c.getKey());
-			if (parte == null) {
-				continue; // a animação pula o osso que falta (KeyframeAnimations.java:19-21): o indivíduo sem aquela parte
+			if (parte == null || this.daEdicao.contains(c.getKey())) {
+				// a animação pula o osso que falta (KeyframeAnimations.java:19-21): o indivíduo sem aquela parte; e a pose do trailer não mexe
+				// na parte que a edição pôs com o mesmo nome (o braço novo da V2: a V3 o anima)
+				continue;
 			}
 			Peca.Canais k = c.getValue();
 			partes.add(parte);

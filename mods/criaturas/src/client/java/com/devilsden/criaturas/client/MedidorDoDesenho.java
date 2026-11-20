@@ -68,7 +68,7 @@ public final class MedidorDoDesenho {
 		int nivel = Math.max(0, Math.min(2, arvore.nivel));
 		criaturas++;
 		nanos += nanosDoDesenho;
-		vertices += (long) arvore.vertices[nivel] * (nivel == 0 ? 2 : 1);
+		vertices += (long) arvore.vertices[nivel] * (nivel == 0 && arvore.pele.temUmida() ? 2 : 1);
 		NIVEIS[nivel]++;
 	}
 

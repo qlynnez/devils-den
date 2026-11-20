@@ -36,6 +36,13 @@ import net.minecraft.core.Direction;
  * <b>As faces de dentro</b>: a face de um cubo coberta por outro cubo DO MESMO OSSO (o mesmo lugar em toda pose) sai do conjunto de faces do
  * addBox, desde que quem cobre nunca suma antes de quem é coberto (o nível dele é o mesmo ou mais forte); o caroço é parte própria e não corta
  * nada (a V2 pode escalá-lo no quadro).
+ * <p>
+ * <b>O RASCUNHO</b> (o fenótipo da V2, a nota do integrador de 20/11/2026): entre os estados assados e o fecho (o nível de detalhe, as faces),
+ * a {@link Edicao} da montagem mexe na árvore do indivíduo pelo {@link Rascunho}: {@link Rascunho#ajustar} (os graus de base, os px no pivô e a
+ * ESCALA DOS CUBOS do osso em volta do pivô, nunca a do osso, que passaria aos filhos: {@code ModelPart.java:150-159}; o escondido e o "sem
+ * cubos"), {@link Rascunho#tirar} (uma cadeia sai: os nomes ficam livres), {@link Rascunho#porCaixa} e {@link Rascunho#porPeca} (as partes e os
+ * braços novos, por criatura), {@link Rascunho#superficie} (o lugar {@code aoLongo}/{@code emVolta} na caixa do osso) e
+ * {@link #grausParaNormal} (a parte de pé na normal, com o giro). No jogo, a edição é a {@code MontagemDoFenotipo} (o arquivo da V2).
  */
 public final class Montagem {
 	/** O chão do modelo de entidade (px): o grupo de cima fica em Y = 24 − y. */
@@ -82,9 +89,11 @@ public final class Montagem {
 	 * @param visivel o visible de base (falso: a escala 0 de um estado assado)
 	 * @param nivel   o nível de detalhe da parte inteira (o caroço e as subpartes; o osso é SEMPRE)
 	 * @param escala  a escala fixa do quadro (a parte com filhos escalada por um estado assado), ou null
+	 * @param daBiblioteca a parte veio das peças da receita (o corpo e os encaixes pelo nome); falso nas do rascunho ({@code porCaixa},
+	 *                {@code porPeca}): os estados do quadro da biblioteca (as poses do trailer) só mexem nas da biblioteca
 	 */
 	public record ParteDoPlano(String nome, String pai, float x, float y, float z, float xRot, float yRot, float zRot, List<CuboDoPlano> cubos,
-			boolean visivel, Nivel nivel, float[] escala) {
+			boolean visivel, Nivel nivel, float[] escala, boolean daBiblioteca) {
 	}
 
 	/**
@@ -263,6 +272,8 @@ public final class Montagem {
 		final List<No> filhos = new ArrayList<>();
 		boolean visivel = true;
 		Nivel nivel = Nivel.SEMPRE;
+		Nivel nivelFixo;
+		boolean daBiblioteca = true;
 		float[] escala;
 		final float[] dPos = new float[3];
 		final float[] dRot = new float[3];
@@ -284,8 +295,19 @@ public final class Montagem {
 	 *                                  árvore, o estado assado que falta ou que mexe numa parte que não existe
 	 */
 	public static Plano montar(Map<String, Peca> biblioteca, Receita receita) {
-		Map<String, No> porNome = new LinkedHashMap<>();
-		List<No> topo = new ArrayList<>();
+		return montar(biblioteca, receita, Edicao.NADA);
+	}
+
+	/**
+	 * Monta o plano da receita com a EDIÇÃO do indivíduo (o fenótipo) entre os estados assados e o fecho.
+	 *
+	 * @throws IllegalArgumentException a peça, o encaixe, o nome, o estado (o javadoc de cima) ou a edição recusada (o nome repetido, a parte que
+	 *                                  não existe)
+	 */
+	public static Plano montar(Map<String, Peca> biblioteca, Receita receita, Edicao edicao) {
+		Rascunho rascunho = new Rascunho(biblioteca);
+		Map<String, No> porNome = rascunho.porNome;
+		List<No> topo = rascunho.topo;
 		Map<String, Peca.Estado> estados = new HashMap<>();
 		for (int i = 0; i < receita.pecas().size(); i++) {
 			String nomeDaPeca = receita.pecas().get(i);
@@ -325,6 +347,8 @@ public final class Montagem {
 				assar(n);
 			}
 		}
+		// a edição do indivíduo (o fenótipo da V2)
+		edicao.editar(rascunho);
 		// o nível de detalhe, as faces de dentro e as subpartes
 		int cortadas = 0;
 		for (No n : List.copyOf(porNome.values())) {
@@ -470,6 +494,10 @@ public final class Montagem {
 		if (n.cubos.isEmpty()) {
 			return;
 		}
+		if (n.nivelFixo != null) {
+			n.nivel = n.nivelFixo;
+			return;
+		}
 		if (ehCaroco(n.nome)) {
 			float maior = 0.0F;
 			for (CuboNo c : n.cubos) {
@@ -550,7 +578,7 @@ public final class Montagem {
 
 	/** Os cubos DETALHE e FINO de um osso vão para as subpartes {@code __detalhe} e {@code __fino} (o PartPose zero). */
 	private static void dividir(No n, Map<String, No> porNome) {
-		if (ehCaroco(n.nome) || n.cubos.isEmpty()) {
+		if (ehCaroco(n.nome) || n.nivelFixo != null || n.cubos.isEmpty()) {
 			return;
 		}
 		for (Nivel nivel : List.of(Nivel.DETALHE, Nivel.FINO)) {
@@ -569,6 +597,7 @@ public final class Montagem {
 			}
 			No sub = new No(nome, n, n.origem);
 			sub.nivel = nivel;
+			sub.daBiblioteca = n.daBiblioteca;
 			sub.cubos.addAll(deste);
 			n.cubos.removeAll(deste);
 			n.filhos.add(sub);
@@ -582,9 +611,373 @@ public final class Montagem {
 			cubos.add(c.plano());
 		}
 		saida.add(new ParteDoPlano(n.nome, n.pai == null ? null : n.pai.nome, n.x, n.y, n.z, n.xr, n.yr, n.zr, List.copyOf(cubos), n.visivel,
-				n.nivel, n.escala));
+				n.nivel, n.escala, n.daBiblioteca));
 		for (No f : n.filhos) {
 			emOrdem(f, saida);
 		}
+	}
+
+	// ------------------------------------------------------------------------------------------------ o rascunho (a edição do indivíduo)
+
+	/** A edição da árvore de um indivíduo (o fenótipo): roda uma vez por árvore, entre os estados assados e o fecho. */
+	@FunctionalInterface
+	public interface Edicao {
+		Edicao NADA = rascunho -> {
+		};
+
+		void editar(Rascunho rascunho);
+	}
+
+	/**
+	 * O AJUSTE de um osso (o mesmo do {@code Fenotipo.Ajuste} da V2, campo a campo), assado na árvore do indivíduo: o resetPose volta a ele.
+	 *
+	 * @param visivel  falso esconde o osso E os filhos (o visible de base)
+	 * @param semCubos verdadeiro tira só os cubos do osso; os filhos ficam
+	 * @param rx       os graus somados ao xRot do PartPose (idem ry, rz)
+	 * @param cx       a escala dos CUBOS do osso em x, em volta do pivô (idem cy, cz), maior que 0; nunca a do osso (que passaria aos filhos). Os
+	 *                 caroços do osso (as partes {@code caroco_*} filhas dele, que moram na superfície dele) vão junto: o lugar deles escala igual
+	 * @param dx       os px somados ao pivô, nos eixos do pai (o espaço do modelo: x para a esquerda, y para baixo, z para trás; idem dy, dz)
+	 */
+	public record Ajuste(boolean visivel, boolean semCubos, float rx, float ry, float rz, float cx, float cy, float cz, float dx, float dy,
+			float dz) {
+		public static final Ajuste NADA = new Ajuste(true, false, 0, 0, 0, 1, 1, 1, 0, 0, 0);
+	}
+
+	/** Um lugar na superfície de um osso (px, no espaço do osso) e a normal de fora (unitária). */
+	public record Lugar(float x, float y, float z, float nx, float ny, float nz) {
+	}
+
+	/**
+	 * O RASCUNHO da árvore de um indivíduo: as partes já com a forma, editáveis antes do fecho. Os nomes seguem únicos na árvore inteira (o
+	 * repetido é recusado); os com {@code __} são do desenho. As partes que a edição põe ({@link #porCaixa}, {@link #porPeca}) não recebem os
+	 * estados do quadro da biblioteca (as poses do trailer): quem as anima é a V3, pelo nome.
+	 */
+	public static final class Rascunho {
+		/** A faixa da textura das caixas da edição (o corpo do trailer usa até a linha 86). */
+		public static final int UV_FAIXA = 88;
+		private final Map<String, Peca> biblioteca;
+		final Map<String, No> porNome = new LinkedHashMap<>();
+		final List<No> topo = new ArrayList<>();
+		private int uvU;
+		private int uvV = UV_FAIXA;
+		private int uvAltura;
+
+		Rascunho(Map<String, Peca> biblioteca) {
+			this.biblioteca = biblioteca;
+		}
+
+		public boolean tem(String nome) {
+			return this.porNome.containsKey(nome);
+		}
+
+		/** Os nomes das partes de agora (os ossos, os caroços e o que a edição pôs). */
+		public Set<String> nomes() {
+			return java.util.Collections.unmodifiableSet(this.porNome.keySet());
+		}
+
+		/** O pai da parte (null no grupo de cima). */
+		public String pai(String nome) {
+			No n = this.exigir(nome);
+			return n.pai == null ? null : n.pai.nome;
+		}
+
+		/** Os filhos da parte, pelo nome. */
+		public List<String> filhos(String nome) {
+			List<String> l = new ArrayList<>();
+			for (No f : this.exigir(nome).filhos) {
+				l.add(f.nome);
+			}
+			return l;
+		}
+
+		private No exigir(String nome) {
+			No n = this.porNome.get(nome);
+			if (n == null) {
+				throw new IllegalArgumentException("a parte " + nome + " não está na árvore");
+			}
+			return n;
+		}
+
+		private void nomeNovo(String nome) {
+			if (nome == null || nome.isEmpty() || nome.contains("__")) {
+				throw new IllegalArgumentException("o nome " + nome + " não serve (vazio, ou com __, que é do desenho)");
+			}
+			if (this.porNome.containsKey(nome)) {
+				throw new IllegalArgumentException("o nome " + nome + " já está na árvore (o addOrReplaceChild trocaria um pelo outro em silêncio)");
+			}
+		}
+
+		/** Ajusta um osso (os campos do {@link Ajuste}); dois ajustes no mesmo osso se somam (a escala se multiplica). */
+		public void ajustar(String osso, Ajuste a) {
+			No n = this.exigir(osso);
+			if (a.cx() <= 0 || a.cy() <= 0 || a.cz() <= 0) {
+				throw new IllegalArgumentException("a escala dos cubos de " + osso + " tem de ser maior que 0 (para sumir, o visible)");
+			}
+			if (!a.visivel()) {
+				n.visivel = false;
+			}
+			if (a.semCubos()) {
+				n.cubos.clear();
+			}
+			n.xr += (float) Math.toRadians(a.rx());
+			n.yr += (float) Math.toRadians(a.ry());
+			n.zr += (float) Math.toRadians(a.rz());
+			n.x += a.dx();
+			n.y += a.dy();
+			n.z += a.dz();
+			if (a.cx() != 1.0F || a.cy() != 1.0F || a.cz() != 1.0F) {
+				for (CuboNo c : n.cubos) {
+					c.x *= a.cx();
+					c.w *= a.cx();
+					c.y *= a.cy();
+					c.h *= a.cy();
+					c.z *= a.cz();
+					c.d *= a.cz();
+				}
+				for (No f : n.filhos) {
+					if (ehCaroco(f.nome)) {
+						f.x *= a.cx();
+						f.y *= a.cy();
+						f.z *= a.cz();
+					}
+				}
+			}
+		}
+
+		/**
+		 * O {@code visible} de base da parte, dito (o {@link #ajustar} só esconde): o 6º braço que a {@code forma_a} escondeu e o fenótipo
+		 * manda mostrar.
+		 */
+		public void mostrar(String nome, boolean visivel) {
+			this.exigir(nome).visivel = visivel;
+		}
+
+		/** Tira a parte e tudo o que pende dela (a cadeia do braço do trailer que não serve): os nomes ficam livres. */
+		public void tirar(String nome) {
+			No n = this.exigir(nome);
+			this.esquecer(n);
+			if (n.pai == null) {
+				this.topo.remove(n);
+			} else {
+				n.pai.filhos.remove(n);
+			}
+		}
+
+		private void esquecer(No n) {
+			this.porNome.remove(n.nome);
+			for (No f : n.filhos) {
+				this.esquecer(f);
+			}
+		}
+
+		/**
+		 * Põe uma CAIXA nova (um segmento de braço, uma palma, um dedo, uma parte provisória): a parte {@code nome}, filha de {@code pai}, com o
+		 * pivô em {@code pivo} (px, nos eixos do pai), os graus de base e um cubo ({@code caixa}: x, y, z, largura, altura, fundo, relativo ao pivô).
+		 * A UV vai para a faixa de baixo da textura (a pele é ruído: duas caixas podem ler o mesmo pedaço). O nível: null segue a regra do osso
+		 * (uma caixa só é SEMPRE); dado, vale para a parte inteira (como o caroço).
+		 */
+		public void porCaixa(String nome, String pai, float[] pivo, float[] graus, float[] caixa, Nivel nivel) {
+			this.nomeNovo(nome);
+			No p = this.exigir(pai);
+			if (caixa[3] < 0 || caixa[4] < 0 || caixa[5] < 0) {
+				throw new IllegalArgumentException("a caixa de " + nome + " tem medida negativa");
+			}
+			No n = new No(nome, p, null);
+			n.daBiblioteca = false;
+			n.nivelFixo = nivel;
+			n.x = pivo[0];
+			n.y = pivo[1];
+			n.z = pivo[2];
+			n.xr = (float) Math.toRadians(graus[0]);
+			n.yr = (float) Math.toRadians(graus[1]);
+			n.zr = (float) Math.toRadians(graus[2]);
+			int[] uv = this.reservarUv(caixa[3], caixa[4], caixa[5]);
+			n.cubos.add(new CuboNo("caixa", uv[0], uv[1], caixa[0], caixa[1], caixa[2], caixa[3], caixa[4], caixa[5]));
+			p.filhos.add(n);
+			this.porNome.put(nome, n);
+		}
+
+		/**
+		 * Põe uma INSTÂNCIA de uma peça da biblioteca (as famílias da V2: o tumor, a vértebra, o segmento de braço): a peça tem UM grupo de cima,
+		 * que vira a parte {@code nome} (filha de {@code pai}, com o pivô em {@code pivo} e os graus de base somados aos do grupo); os subgrupos
+		 * viram {@code <nome>_<subgrupo>}. Os cubos e os deslocamentos da peça se multiplicam por {@code escala} (x, y, z: o tamanho da instância),
+		 * em volta do pivô; a UV é a da peça. Os estados da peça não entram.
+		 */
+		public void porPeca(String nome, String nomeDaPeca, String pai, float[] pivo, float[] graus, float[] escala) {
+			Peca peca = this.biblioteca.get(nomeDaPeca);
+			if (peca == null) {
+				throw new IllegalArgumentException("a peça " + nomeDaPeca + " não está na biblioteca");
+			}
+			if (peca.grupos().size() != 1) {
+				throw new IllegalArgumentException("a peça " + nomeDaPeca + " tem " + peca.grupos().size() + " grupos de cima: a instância pede 1");
+			}
+			if (escala[0] <= 0 || escala[1] <= 0 || escala[2] <= 0) {
+				throw new IllegalArgumentException("a escala da instância " + nome + " tem de ser maior que 0");
+			}
+			No p = this.exigir(pai);
+			this.instancia(peca.grupos().get(0), nome, p, pivo, graus, escala);
+		}
+
+		private void instancia(Peca.Grupo g, String nome, No pai, float[] pivo, float[] graus, float[] escala) {
+			this.nomeNovo(nome);
+			No n = new No(nome, pai, g.origem());
+			n.daBiblioteca = false;
+			n.x = pivo[0];
+			n.y = pivo[1];
+			n.z = pivo[2];
+			n.xr = (float) Math.toRadians(graus[0] - g.rotacao()[0]);
+			n.yr = (float) Math.toRadians(graus[1] - g.rotacao()[1]);
+			n.zr = (float) Math.toRadians(graus[2] + g.rotacao()[2]);
+			for (Peca.Cubo c : g.cubos()) {
+				CuboNo k = cubo(c, g.origem());
+				k.x *= escala[0];
+				k.w *= escala[0];
+				k.y *= escala[1];
+				k.h *= escala[1];
+				k.z *= escala[2];
+				k.d *= escala[2];
+				n.cubos.add(k);
+			}
+			pai.filhos.add(n);
+			this.porNome.put(nome, n);
+			float[] o = g.origem();
+			for (Peca.Grupo f : g.filhos()) {
+				float[] so = f.origem();
+				float[] p = {-(so[0] - o[0]) * escala[0], -(so[1] - o[1]) * escala[1], (so[2] - o[2]) * escala[2]};
+				this.instancia(f, nome + "_" + f.nome(), n, p, new float[3], escala);
+			}
+		}
+
+		private int[] reservarUv(float w, float h, float d) {
+			int largura = (int) Math.ceil(2 * (d + w));
+			int altura = (int) Math.ceil(d + h);
+			int lado = LeitorDePecas.TEXTURA;
+			if (largura > lado || altura > lado - UV_FAIXA) {
+				// a caixa grande: no canto de baixo (a pegada dentro do quadro, se couber)
+				return new int[] {0, Math.max(0, lado - altura)};
+			}
+			if (this.uvU + largura > lado) {
+				this.uvU = 0;
+				this.uvV += this.uvAltura;
+				this.uvAltura = 0;
+			}
+			if (this.uvV + altura > lado) {
+				this.uvU = 0;
+				this.uvV = UV_FAIXA;
+				this.uvAltura = 0;
+			}
+			int[] uv = {this.uvU, this.uvV};
+			this.uvU += largura;
+			this.uvAltura = Math.max(this.uvAltura, altura);
+			return uv;
+		}
+
+		/** A caixa do osso agora (a união dos cubos dele, px no espaço do osso: x0, y0, z0, x1, y1, z1), ou null sem cubo. */
+		public float[] caixaDoOsso(String osso) {
+			No n = this.exigir(osso);
+			if (n.cubos.isEmpty()) {
+				return null;
+			}
+			float[] c = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+			for (CuboNo k : n.cubos) {
+				for (int e = 0; e < 3; e++) {
+					c[e] = Math.min(c[e], k.min(e));
+					c[3 + e] = Math.max(c[3 + e], k.max(e));
+				}
+			}
+			return c;
+		}
+
+		/**
+		 * O lugar na superfície do osso (a convenção do {@code Fenotipo} da V2): {@code aoLongo} de 0 (a base, do lado do pivô) a 1 (a ponta), ao
+		 * longo do Y (o eixo dos ossos do trailer: o tronco sobe, o braço pende); {@code emVolta} de 0 a 1 em volta dele (0 a frente, −z; 0,25 a
+		 * esquerda, +x; 0,5 trás; 0,75 a direita), na casca da caixa do osso. O osso sem cubo dá o pivô, com a normal da volta.
+		 */
+		public Lugar superficie(String osso, float aoLongo, float emVolta) {
+			double th = 2.0 * Math.PI * emVolta;
+			float dx = (float) Math.sin(th);
+			float dz = (float) -Math.cos(th);
+			float[] c = this.caixaDoOsso(osso);
+			if (c == null) {
+				return new Lugar(0, 0, 0, dx, 0, dz);
+			}
+			float base;
+			float ponta;
+			if ((c[1] + c[4]) / 2.0F < 0.0F) {
+				ponta = c[1];
+				base = Math.min(0.0F, c[4]);
+			} else {
+				ponta = c[4];
+				base = Math.max(0.0F, c[1]);
+			}
+			float y = base + aoLongo * (ponta - base);
+			float cx = (c[0] + c[3]) / 2.0F;
+			float cz = (c[2] + c[5]) / 2.0F;
+			float hx = (c[3] - c[0]) / 2.0F;
+			float hz = (c[5] - c[2]) / 2.0F;
+			float tx = Math.abs(dx) > 1e-6F ? hx / Math.abs(dx) : Float.MAX_VALUE;
+			float tz = Math.abs(dz) > 1e-6F ? hz / Math.abs(dz) : Float.MAX_VALUE;
+			float t = Math.min(tx, tz);
+			if (tx < tz) {
+				return new Lugar(cx + t * dx, y, cz + t * dz, Math.signum(dx), 0, 0);
+			}
+			return new Lugar(cx + t * dx, y, cz + t * dz, 0, 0, Math.signum(dz));
+		}
+	}
+
+	/**
+	 * Os graus (x, y, z do PartPose; a ordem Z, Y, X do {@code ModelPart}) que põem uma parte DE PÉ na normal (o "para cima" do modelo, −y,
+	 * vira a normal) e a giram {@code giro} graus em volta dela: o tumor, o espinho, a placa da crosta no lugar da {@link Rascunho#superficie}.
+	 */
+	public static float[] grausParaNormal(float nx, float ny, float nz, float giro) {
+		double l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+		if (l < 1e-9) {
+			throw new IllegalArgumentException("a normal nula");
+		}
+		double[] n = {nx / l, ny / l, nz / l};
+		double[] u = {0, -1, 0};
+		double[][] r0;
+		double cos = u[0] * n[0] + u[1] * n[1] + u[2] * n[2];
+		if (cos > 1 - 1e-9) {
+			r0 = new double[][] {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+		} else if (cos < -1 + 1e-9) {
+			r0 = rodrigues(new double[] {1, 0, 0}, Math.PI);
+		} else {
+			double[] eixo = {u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]};
+			double le = Math.sqrt(eixo[0] * eixo[0] + eixo[1] * eixo[1] + eixo[2] * eixo[2]);
+			r0 = rodrigues(new double[] {eixo[0] / le, eixo[1] / le, eixo[2] / le}, Math.acos(cos));
+		}
+		double[][] r = vezes(rodrigues(n, Math.toRadians(giro)), r0);
+		// R = Rz(c) · Ry(b) · Rx(a): r[2][0] = −sen b; r[2][1] = cos b sen a; r[2][2] = cos b cos a; r[1][0] = sen c cos b; r[0][0] = cos c cos b
+		double b = Math.asin(Math.max(-1.0, Math.min(1.0, -r[2][0])));
+		double a;
+		double c;
+		if (Math.abs(Math.cos(b)) > 1e-6) {
+			a = Math.atan2(r[2][1], r[2][2]);
+			c = Math.atan2(r[1][0], r[0][0]);
+		} else {
+			a = Math.atan2(-r[1][2], r[1][1]);
+			c = 0.0;
+		}
+		return new float[] {(float) Math.toDegrees(a), (float) Math.toDegrees(b), (float) Math.toDegrees(c)};
+	}
+
+	private static double[][] rodrigues(double[] k, double angulo) {
+		double c = Math.cos(angulo);
+		double s = Math.sin(angulo);
+		double t = 1 - c;
+		return new double[][] {{c + t * k[0] * k[0], t * k[0] * k[1] - s * k[2], t * k[0] * k[2] + s * k[1]},
+				{t * k[1] * k[0] + s * k[2], c + t * k[1] * k[1], t * k[1] * k[2] - s * k[0]},
+				{t * k[2] * k[0] - s * k[1], t * k[2] * k[1] + s * k[0], c + t * k[2] * k[2]}};
+	}
+
+	private static double[][] vezes(double[][] a, double[][] b) {
+		double[][] c = new double[3][3];
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				c[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j];
+			}
+		}
+		return c;
 	}
 }

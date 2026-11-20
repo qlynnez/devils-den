@@ -1,6 +1,7 @@
 package com.devilsden.criaturas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -11,6 +12,8 @@ import java.util.ArrayDeque;
 import javax.imageio.ImageIO;
 
 import com.devilsden.criaturas.corpo.Pele;
+import com.devilsden.criaturas.genoma.Fenotipo;
+import com.devilsden.criaturas.genoma.Genomas;
 
 import org.junit.jupiter.api.Test;
 
@@ -25,15 +28,16 @@ class PeleTest {
 	static final int MANCHA_MAX = 64;
 
 	@Test
-	void aEscolhaPelaSemente() {
+	void aEscolhaPelosGenes() {
 		int n = 10_000;
 		int[] bases = new int[Pele.BASES + 1];
 		int[] umidas = new int[Pele.UMIDAS + 1];
 		float min = Float.MAX_VALUE;
 		float max = 0;
 		for (long s = 0; s < n; s++) {
-			Pele p = Pele.de(s * 0x9E37_79B9_7F4A_7C15L + 20261120L);
-			assertEquals(p, Pele.de(s * 0x9E37_79B9_7F4A_7C15L + 20261120L), "a mesma semente, a mesma pele");
+			long semente = s * 0x9E37_79B9_7F4A_7C15L + 20261120L;
+			Pele p = Pele.doFenotipo(Fenotipo.de(Genomas.sortear(semente)));
+			assertEquals(p, Pele.doFenotipo(Fenotipo.de(Genomas.sortear(semente))), "a mesma semente, a mesma pele");
 			bases[p.base()]++;
 			umidas[p.umida()]++;
 			// o sRGB final: o cinza da base × a tinta de cada canal
@@ -47,15 +51,22 @@ class PeleTest {
 			double f = bases[k] / (double) n;
 			assertTrue(f >= 0.05 && f <= 0.80, "a base " + k + " em " + f + " (nenhum traço em 100%)");
 		}
-		for (int k = 1; k <= Pele.UMIDAS; k++) {
+		for (int k = 0; k <= Pele.UMIDAS; k++) {
 			double f = umidas[k] / (double) n;
-			assertTrue(f >= 0.05 && f <= 0.80, "a úmida " + k + " em " + f);
+			assertTrue(f >= 0.05 && f <= 0.80, "a úmida " + k + " em " + f + " (0: sem a camada)");
 		}
-		System.out.printf("[V1-p2] a pele de %d sementes: o sRGB final de %.1f a %.1f%n", n, min, max);
+		System.out.printf("[V1-p2] a pele de %d genomas: o sRGB final de %.1f a %.1f; as bases %s; as úmidas (0 a 4) %s%n", n, min, max,
+				java.util.Arrays.toString(bases), java.util.Arrays.toString(umidas));
 		assertTrue(min >= 13.0F && max <= 48.0F, "o preto da pele: " + min + " a " + max);
 		Pele nominal = new Pele(1, 1, Pele.TINTA_NOMINAL, Pele.TINTA_NOMINAL, Pele.TINTA_NOMINAL);
 		assertEquals(18.0F, Pele.CINZA_MIN * nominal.g(), 0.01F, "a tinta nominal dá o sRGB 18 (o molhado do trailer, (20, 19, 18))");
 		assertEquals(39.0F, Pele.CINZA_MAX * nominal.g(), 0.01F, "e 39 (o fosco, (39, 36, 35))");
+		// os genes nas pontas: o preto 0 é o mais fundo, a umidade baixa não tem a camada, a textura vai pelo resto
+		assertEquals(Pele.TINTA_MIN, Pele.de(1L, 0, 0.0F, 0.1F).g(), 1e-6F);
+		assertEquals(Pele.TINTA_MAX, Pele.de(1L, 0, 1.0F, 0.1F).g(), 1e-6F);
+		assertFalse(Pele.de(1L, 0, 0.5F, 0.1F).temUmida());
+		assertEquals(Pele.UMIDAS, Pele.de(1L, 0, 0.5F, 1.0F).umida());
+		assertEquals(Pele.de(1L, 2, 0.5F, 0.5F).base(), Pele.de(1L, 6, 0.5F, 0.5F).base(), "a textura 2 e a 6 dão a mesma base (o resto por 4)");
 	}
 
 	static BufferedImage imagem(String nome) throws Exception {

@@ -491,11 +491,170 @@ class MontagemTest {
 			assertEquals(List.of(Receitas.CORPO), r.pecas());
 			assertEquals(List.of("forma_" + g.letraDaForma()), r.estados());
 		}
-		Receitas.registrar((g, v) -> new Receita(List.of("outra"), List.of()));
-		try {
-			assertEquals(List.of("outra"), Receitas.de(Genomas.sortear(1L), Marcas.voltaVazia()).pecas(), "a V2 troca a fonte");
-		} finally {
-			Receitas.registrar(Receitas::doTrailer);
+		// as sementes da vitrine (o roteiro alpha-v1): a 1ª de cada forma a partir de 20261115, com o genoma da V2
+		StringBuilder vitrine = new StringBuilder();
+		for (char forma : new char[] {'a', 'b', 'c'}) {
+			long s = 20261115L;
+			while (Genomas.sortear(s).letraDaForma() != forma) {
+				s++;
+			}
+			Genoma g = Genomas.sortear(s);
+			vitrine.append(String.format(java.util.Locale.ROOT, " %c=%d (escala %.3f, plano %s)", forma, s, g.escala(), g.plano()));
+		}
+		System.out.println("[V1-p2] as sementes da vitrine:" + vitrine);
+	}
+
+	// ------------------------------------------------------------------------------------------------ o rascunho (o fenótipo da V2)
+
+	static Plano editado(char forma, Montagem.Edicao edicao) throws Exception {
+		return Montagem.montar(biblioteca(), new Receita(List.of(Receitas.CORPO), List.of("forma_" + forma)), edicao);
+	}
+
+	static float[] caixaDe(Plano p, String osso) {
+		float[] c = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+		for (ParteDoPlano parte : p.partes()) {
+			if (parte.nome().equals(osso) || parte.nome().startsWith(osso + "__")) {
+				for (CuboDoPlano k : parte.cubos()) {
+					float[] min = {k.x(), k.y(), k.z()};
+					float[] max = {k.x() + k.w(), k.y() + k.h(), k.z() + k.d()};
+					for (int e = 0; e < 3; e++) {
+						c[e] = Math.min(c[e], min[e]);
+						c[3 + e] = Math.max(c[3 + e], max[e]);
+					}
+				}
+			}
+		}
+		return c;
+	}
+
+	/** A escala dos CUBOS (a massa da V2): o osso engrossa em volta do pivô; os filhos ossos não mudam; os caroços do osso vão junto. */
+	@Test
+	void oAjusteEscalaOsCubosEnaoOsFilhos() throws Exception {
+		Plano antes = plano('b');
+		Plano depois = editado('b', r -> r.ajustar("tronco_b", new Montagem.Ajuste(true, false, 0, 0, 10, 2, 1, 2, 0, 1.5F, 0)));
+		float[] a = caixaDe(antes, "tronco_b");
+		float[] d = caixaDe(depois, "tronco_b");
+		assertEquals(2 * a[0], d[0], 1e-4F);
+		assertEquals(2 * a[3], d[3], 1e-4F);
+		assertEquals(a[1], d[1], 1e-4F, "a altura dos cubos fica");
+		assertEquals(2 * a[5], d[5], 1e-4F);
+		ParteDoPlano pa = parte(antes, "pescoco_a");
+		ParteDoPlano pd = parte(depois, "pescoco_a");
+		assertEquals(pa.x(), pd.x(), 1e-6F, "o filho osso não escala");
+		assertEquals(pa.y(), pd.y(), 1e-6F);
+		ParteDoPlano ca = parte(antes, "caroco_4");
+		ParteDoPlano cd = parte(depois, "caroco_4");
+		assertEquals(2 * ca.x(), cd.x(), 1e-5F, "o caroço do osso vai com a superfície");
+		assertEquals(2 * ca.z(), cd.z(), 1e-5F);
+		ParteDoPlano ta = parte(antes, "tronco_b");
+		ParteDoPlano td = parte(depois, "tronco_b");
+		assertEquals(ta.zRot() + (float) Math.toRadians(10), td.zRot(), 1e-6F, "os graus de base no PartPose");
+		assertEquals(ta.y() + 1.5F, td.y(), 1e-6F, "os px no pivô");
+		assertTrue(td.escala() == null, "nunca a escala do osso");
+		assertThrows(IllegalArgumentException.class, () -> editado('b', r -> r.ajustar("tronco_b", new Montagem.Ajuste(true, false, 0, 0, 0, 0, 1, 1,
+				0, 0, 0))), "a escala 0 dos cubos: para sumir, o visible");
+		Plano semCubos = editado('b', r -> r.ajustar("pescoco_a", new Montagem.Ajuste(true, true, 0, 0, 0, 1, 1, 1, 0, 0, 0)));
+		assertTrue(parte(semCubos, "pescoco_a").cubos().isEmpty() && parte(semCubos, "cabeca").cubos().size() > 0, "sem cubos: os filhos ficam");
+		Plano escondido = editado('b', r -> r.ajustar("coxa_e", new Montagem.Ajuste(false, false, 0, 0, 0, 1, 1, 1, 0, 0, 0)));
+		assertFalse(escondido.desenhadas(0).get("pe_e"), "o escondido esconde os filhos");
+		Plano mostrado = editado('a', r -> r.mostrar("braco_c_e_1", true));
+		assertTrue(mostrado.desenhadas(0).get("mao_c_e"), "o 6º braço que a forma A escondeu, mostrado pelo fenótipo");
+	}
+
+	/** A cadeia do braço do trailer sai e outra, com os MESMOS nomes, entra (o doTrailer falso da V2); os nomes seguem únicos. */
+	@Test
+	void oBracoDoTrailerSaiEOutroEntra() throws Exception {
+		Plano p = editado('b', r -> {
+			r.tirar("braco_a_e_1");
+			assertFalse(r.tem("braco_a_e_1") || r.tem("braco_a_e_4") || r.tem("mao_a_e"), "a cadeia inteira saiu");
+			Montagem.Lugar l = r.superficie("tronco_b", 0.875F, 0.25F);
+			r.porCaixa("braco_a_e_1", "tronco_b", new float[] {l.x(), l.y(), l.z()}, new float[] {0, 0, -20}, new float[] {-1, 0, -1, 2, 7, 2}, null);
+			r.porCaixa("braco_a_e_2", "braco_a_e_1", new float[] {0, 7, 0}, new float[] {10, 0, 0}, new float[] {-0.9F, 0, -0.9F, 1.8F, 6, 1.8F},
+					null);
+			r.porCaixa("mao_a_e", "braco_a_e_2", new float[] {0, 6, 0}, new float[3], new float[] {-1.5F, 0, -0.5F, 3, 2.4F, 1}, null);
+			r.porCaixa("mao_a_e_dedo_1", "mao_a_e", new float[] {0, 2.4F, 0}, new float[3], new float[] {-0.3F, 0, -0.3F, 0.6F, 4, 0.6F},
+					Nivel.FINO);
+			assertThrows(IllegalArgumentException.class, () -> r.porCaixa("braco_a_e_2", "tronco_b", new float[3], new float[3],
+					new float[] {0, 0, 0, 1, 1, 1}, null), "o nome repetido");
+			assertThrows(IllegalArgumentException.class, () -> r.porCaixa("x__y", "tronco_b", new float[3], new float[3], new float[] {0, 0, 0, 1, 1,
+					1}, null), "o __ é do desenho");
+			assertThrows(IllegalArgumentException.class, () -> r.porCaixa("novo", "osso_que_nao_existe", new float[3], new float[3],
+					new float[] {0, 0, 0, 1, 1, 1}, null), "o pai que não existe");
+		});
+		assertEquals("tronco_b", parte(p, "braco_a_e_1").pai());
+		assertFalse(parte(p, "braco_a_e_1").daBiblioteca(), "a parte da edição: a pose do trailer não mexe nela");
+		assertTrue(parte(p, "tronco_b").daBiblioteca());
+		assertEquals(Nivel.FINO, parte(p, "mao_a_e_dedo_1").nivel(), "o dedo da edição some de meia distância");
+		assertFalse(p.partes().stream().anyMatch(x -> x.nome().equals("braco_a_e_3")), "o 3º segmento do trailer não voltou");
+		for (ParteDoPlano parte : p.partes()) {
+			for (CuboDoPlano c : parte.cubos()) {
+				assertTrue(c.u() >= 0 && c.v() >= 0 && c.u() + 2 * (c.d() + c.w()) <= 128 + 1e-3 && c.v() + c.d() + c.h() <= 128 + 1e-3,
+						"a UV da caixa nova dentro do quadro: " + parte.nome());
+			}
 		}
 	}
+
+	/** O lugar na superfície do osso (a convenção do Fenotipo): o ombro esquerdo do tronco_b a 0,875 do comprimento. */
+	@Test
+	void aSuperficieDoOsso() throws Exception {
+		editado('a', r -> {
+			float[] c = r.caixaDoOsso("tronco_b");
+			assertTrue(c[1] < 0 && (c[1] + c[4]) / 2 < 0 && c[4] > 0, "o tronco sobe (o y do modelo é para baixo; um calombo passa do pivô)");
+			Montagem.Lugar esquerda = r.superficie("tronco_b", 0.875F, 0.25F);
+			assertEquals(0.875F * c[1], esquerda.y(), 1e-4F);
+			assertEquals(c[3], esquerda.x(), 1e-4F, "a esquerda é o +x");
+			assertEquals(1.0F, esquerda.nx(), 1e-6F);
+			Montagem.Lugar frente = r.superficie("tronco_b", 0.5F, 0.0F);
+			assertEquals(c[2], frente.z(), 1e-4F, "a frente é o −z");
+			assertEquals(-1.0F, frente.nz(), 1e-6F);
+			float[] braco = r.caixaDoOsso("braco_a_d_2");
+			Montagem.Lugar ponta = r.superficie("braco_a_d_2", 1.0F, 0.5F);
+			assertEquals(braco[4], ponta.y(), 1e-4F, "o braço pende (+y): a ponta é o y maior");
+			Montagem.Lugar semCubo = r.superficie("broto_2", 0.5F, 0.75F);
+			assertEquals(0.0F, semCubo.y(), 1e-6F, "o osso sem cubo dá o pivô");
+			assertEquals(-1.0F, semCubo.nx(), 1e-5F, "e a normal da volta (0,75 a direita, −x)");
+		});
+	}
+
+	/** A parte de pé na normal: o "para cima" do modelo (−y) vira a normal, e o giro gira em volta dela (a conta do ModelPart). */
+	@Test
+	void aParteDePeNaNormal() {
+		java.util.Random rnd = new java.util.Random(20261120L);
+		double[][] eixos = {{0, -1, 0}, {0, 1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}};
+		for (int i = 0; i < 500; i++) {
+			double[] n = i < eixos.length ? eixos[i] : new double[] {rnd.nextGaussian(), rnd.nextGaussian(), rnd.nextGaussian()};
+			double l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
+			float giro = (float) (rnd.nextDouble() * 360.0);
+			float[] g = Montagem.grausParaNormal((float) n[0], (float) n[1], (float) n[2], giro);
+			double[][] m = rotacaoZyx(Math.toRadians(g[2]), Math.toRadians(g[1]), Math.toRadians(g[0]));
+			double[] cima = aplicar(m, 0, -1, 0);
+			for (int e = 0; e < 3; e++) {
+				assertEquals(n[e] / l, cima[e], 1e-4, "a normal " + i);
+			}
+		}
+	}
+
+	/** A instância de uma peça (as famílias da V2): o grupo de cima vira a parte, os subgrupos ganham o nome dela, a escala nos cubos. */
+	@Test
+	void aInstanciaDePeca() throws Exception {
+		Map<String, Peca> bib = new HashMap<>(biblioteca());
+		Peca tumor = LeitorDePecas.ler(peca("{\"name\":\"tumor\",\"origin\":[0,0,0],\"children\":[\"u1\",{\"name\":\"bolha\",\"origin\":[1,2,0],"
+				+ "\"children\":[\"u2\"]}]}", cubo("u1", "bloco_tumor", "-1,0,-1", "1,2,1") + "," + cubo("u2", "fino_bolha", "1,2,0", "1.5,2.5,0.5"),
+				"", 1), "tumor");
+		bib.put(tumor.nome(), tumor);
+		Plano p = Montagem.montar(bib, new Receita(List.of(Receitas.CORPO), List.of("forma_c")), r -> {
+			r.porPeca("tumor_1", "tumor", "tronco_a", new float[] {1, -3, 2}, new float[] {0, 45, 0}, new float[] {2, 2, 2});
+			r.porPeca("tumor_2", "tumor", "quadril", new float[] {0, 0, 0}, new float[3], new float[] {1, 1, 1});
+		});
+		ParteDoPlano t1 = parte(p, "tumor_1");
+		assertEquals("tronco_a", t1.pai());
+		assertEquals(4.0F, t1.cubos().get(0).w(), 1e-5F, "a escala da instância nos cubos");
+		assertEquals((float) Math.toRadians(45), t1.yRot(), 1e-6F);
+		ParteDoPlano bolha = parte(p, "tumor_1_bolha");
+		assertEquals(-2.0F, bolha.x(), 1e-5F, "o subgrupo: o X trocado e a escala");
+		assertEquals(-4.0F, bolha.y(), 1e-5F);
+		assertEquals("tumor_2", parte(p, "tumor_2_bolha").pai(), "duas instâncias da mesma peça, nomes próprios");
+		assertEquals(Nivel.FINO, parte(p, "tumor_2_bolha").cubos().get(0).nivel(), "o nome do cubo escolhe o nível");
+	}
+
 }

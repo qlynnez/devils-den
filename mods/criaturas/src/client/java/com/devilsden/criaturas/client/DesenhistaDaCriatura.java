@@ -50,9 +50,10 @@ public class DesenhistaDaCriatura extends MobRenderer<CriaturaDoVirus, ModeloDaC
 		this.addLayer(new CamadaUmida(this));
 	}
 
+	/** A base da pele do quadro (o modelo a pegou da árvore no {@code setupAnim}, que o jogo chama antes de pedir a textura). */
 	@Override
 	public ResourceLocation getTextureLocation(CriaturaDoVirus criatura) {
-		return BASES[Pele.de(criatura.getSemente()).base() - 1];
+		return BASES[Math.max(1, Math.min(Pele.BASES, this.model.pele().base())) - 1];
 	}
 
 	@Override
@@ -62,9 +63,7 @@ public class DesenhistaDaCriatura extends MobRenderer<CriaturaDoVirus, ModeloDaC
 		ArvoreDaCriatura arvore = CacheDeArvores.de(criatura);
 		double distancia = Math.sqrt(this.entityRenderDispatcher.distanceToSqr(criatura)) / Math.max(0.1F, genoma.escala());
 		arvore.nivel = Montagem.nivel(arvore.nivel, distancia);
-		Pele pele = Pele.de(criatura.getSemente());
 		this.model.nivel(arvore.nivel);
-		this.model.tinta(pele.r(), pele.g(), pele.b());
 		this.shadowRadius = SOMBRA * genoma.escala();
 		super.render(criatura, rumo, parcial, pose, buffers, luz);
 		if (t0 != 0L) {
