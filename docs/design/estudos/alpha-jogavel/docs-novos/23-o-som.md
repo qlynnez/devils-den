@@ -316,6 +316,9 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
 - **O vento mudo:** o manifesto não carregou (o log "[vento] o manifesto do vento não carregou"; o `ddc som` diz "SEM o manifesto"); o
   Ambiente ou o geral em 0; o bioma fora da tag `vento`; o fundo (fechado, com mais de 16 blocos de teto); o canal que faltou ("[vento]
   sem canal" no log; os canais da F3 no `ddc som`).
+- **O volume 0 de uma categoria** (o integrador, 20/11/2026): o jogo para os sons da categoria em 0 e tira os canais, e o laço não volta
+  sozinho. O motor confere o Ambiente e o geral a cada tique: em 0, desliga; de volta, liga de novo (um segmento novo, com a entrada de
+  4 s, e os laços do assobio). A vigia cobre o volume que vai a 0 e volta entre dois tiques.
 - **A pausa:** o motor não faz nada com o `isPaused()`. No jogo em rede (o servidor de fora), a pausa não pausa o jogo nem o som: o
   motor segue, como o resto.
 - **Mudar a duração dos segmentos** (o gerador) não pede código: o motor lê os tiques do manifesto. Mudar o cruzamento pede o gerador e
