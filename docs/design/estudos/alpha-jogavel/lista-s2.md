@@ -120,5 +120,9 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
   lab); com 1,5, 0,3%. O `java.util.Random` de sementes pequenas seguidas repete o 1º sorteio (o teste da queda varria só 11,35 dB): o
   teste espalha a semente (o motor já semeia com um `long` inteiro).
 - **O lab:** 22 casos (os 16 do pacote 1 e os 6 do humor das ruínas), todos passam.
-- **A rodada** (`alpha-s2p2`): a anotar.
+- **A rodada** (`alpha-s2p2`, o mundo `teste_alpha_s2`, 20/11/2026 das 11:06 às 11:14): passa, salvo a porta. Fora: `e` 1, `a` 1, V 0,5,
+  12 segmentos sem os 4 últimos e sem par repetido; a caixa fechada: `e` 0, `a` 0,5; o alto: V 1,0; a tempestade: V 0,94 e 16,6 a 18,1
+  rajadas por minuto a 3,4 a 8,1 blocos; o chamado 5,7 dB; a música SEM_NOVA às 11.708 e CORTADA às 12.000; o presságio: 60 dB, o ganho
+  0, o motor desligado e de volta 33 s depois; a noite: o tom 0,880; o aviso: 9,9 dB em 5 s; o streaming 2 a 4 de 8; nenhum erro. **A
+  porta não abriu** (as abertas 0): o chão do ermo barrou o raio depois da parede; o roteiro da gravação limpa o corredor.
 - **A gravação de 10 min** (`alpha-s2p2-wav`): com o integrador e a E1.

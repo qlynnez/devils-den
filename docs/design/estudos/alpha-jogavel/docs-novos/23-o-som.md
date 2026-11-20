@@ -292,7 +292,23 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
 
 - **A suíte do lab** (`python -m pytest lab/vento -q -p no:cacheprovider`): 22 casos (os 16 do pacote 1 e os 6 do humor), todos passam
   (20/11/2026).
-- **A rodada** (`mods/dev/roteiros/alpha-s2p2.txt`, o mundo `teste_alpha_s2`): RODADA_RESULTADO
+- **A rodada** (`mods/dev/roteiros/alpha-s2p2.txt`, o mundo `teste_alpha_s2`, a semente 20261003; 20/11/2026, das 11:06 às 11:14, o ermo
+  de pedra em (291, 348)): as linhas `[vento]` do log, o registro e o `ddc som` em cada cena. Nenhum erro nem "Unable to play" no log.
+
+  | a cena | o medido |
+  |---|---|
+  | o ermo ao meio-dia, ao ar livre | `e` 1,00, `a` 1,00, V 0,50; 12 segmentos em ~5,5 min (18, 07, 10, 08, 01, 15, 09, 17, 04, 01, 16, 09): nenhum dos 4 últimos de volta, nenhum par repetido; "tocando 2" no cruzamento |
+  | a caixa fechada de pedra | `e` 0,00, `a` 0,50 (as abertas 0/32, o teto 3): só a gêmea, à metade; as rajadas lá fora, × 0,25 (0,21 a 0,24) |
+  | a porta (o buraco de 1 × 2) | as abertas seguiram 0: o chão do ermo logo depois da parede barrou o raio na altura dos olhos (o roteiro; a gravação refaz com o corredor limpo) |
+  | o humor das ruínas | 3 `/playsound devilsden_atmosfera:ruina.humor`: tocaram, sem aviso |
+  | o alto do pilar de 41 blocos | a altura 43,6 blocos, o reforço 1,00, V 0,99 a 1,00 |
+  | a tempestade de poeira | a tempestade 1,00, V 0,94; as rajadas a 16,6 e 18,1 por minuto, a 3,4 a 8,1 blocos; o segmento sorteado médio (o calmo fora); parada a tempestade, 3,1 por minuto |
+  | o chamado (11.800, o relógio andando) | a queda 5,7 dB (CHAMADO) |
+  | a música | SEM_NOVA às 11.708, CORTADA às 12.000 |
+  | o presságio (o Medo de teste 0,9 por 30 s, às ~11.985) | 7 s depois, a queda 60 dB (PRESSAGIO), o ganho 0; 5 s depois, "o motor desligou: o silêncio"; 33 s depois, "o motor ligou" com o Medo 0,55 (a queda 39,9 dB), e a queda 12 dB com o Medo 0,17 |
+  | a meia-noite | o tom de fora 0,880 (a noite 0: de 0,85 a 0,9) em todo segmento novo |
+  | o aviso da caçada (o Medo de teste 0,85 por 12 s) | 5 s depois, a queda 9,9 dB (MEDO); 35 s depois, 0 dB |
+  | os canais (a F3 no `ddc som`) | o streaming 2/8 (a cama e a gêmea), 3 com a música, 4 no cruzamento; o estático 3 e 4/247; sem canal 0; perdidos 0 |
 - **A gravação de 10 min** (o roteiro `mods/dev/roteiros/alpha-s2p2-wav.txt`, o mundo `teste_alpha_s2_wav`: o leito seco ao meio-dia,
   10 min ao ar livre e 3 min numa caixa fechada, com o registro `[vento]` ligado): NÃO FEITA neste pacote. Ela pede a `maquina_sozinha.sh`
   e o `som_wav.sh` (o WAV do jogo inteiro), e a análise é a da E1, o pacote 2 (o `lab/analisa_som.py`, em obra): o integrador combina.
