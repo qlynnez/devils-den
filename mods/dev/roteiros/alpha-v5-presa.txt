@@ -25,6 +25,8 @@ comando time set 30000
 esperar 40
 comando dd decoracao ir mercado
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 37100
@@ -41,6 +43,8 @@ comando time set 54000
 esperar 40
 comando dd decoracao ir escritorio
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 61100
@@ -57,6 +61,8 @@ comando time set 78000
 esperar 40
 comando dd decoracao ir corredor_do_hospital
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 85100
@@ -73,6 +79,8 @@ comando time set 102000
 esperar 40
 comando dd decoracao ir plataforma_do_metro
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 109100
@@ -89,6 +97,8 @@ comando time set 126000
 esperar 40
 comando dd decoracao ir shopping
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 133100
@@ -105,6 +115,8 @@ comando time set 150000
 esperar 40
 comando dd decoracao ir praca_de_alimentacao
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 157100
@@ -121,6 +133,8 @@ comando time set 174000
 esperar 40
 comando dd decoracao ir restaurante
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 181100
@@ -137,6 +151,8 @@ comando time set 198000
 esperar 40
 comando dd decoracao ir galpao
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 205100
@@ -153,6 +169,8 @@ comando time set 222000
 esperar 40
 comando dd decoracao ir deposito
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 229100
@@ -171,6 +189,8 @@ comando dd ir -2716 -4624 4 135 14
 sincronizar 6000
 comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
 sincronizar 3000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 253100
@@ -190,6 +210,8 @@ comando dd ir -2716 -4624 4 135 14
 sincronizar 6000
 comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
 sincronizar 200
+comando gamemode creative
+sobrevivencia
 comando gamerule criaturasDaNoite false
 comando gamerule doDaylightCycle false
 comando time set 282000

@@ -29,6 +29,8 @@ sobrevivencia
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 12400
@@ -46,6 +48,8 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- a noite 2: o ermo, parado
 comando spreadplayers 1300 0 0 1 false @s
 sincronizar 600
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 36400
@@ -63,6 +67,8 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- a noite 3: o ermo, bate (a espada de ferro)
 comando spreadplayers 1600 0 0 1 false @s
 sincronizar 600
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando item replace entity @s weapon.mainhand with minecraft:iron_sword
 comando effect give @s minecraft:saturation 1 20 true
@@ -83,6 +89,8 @@ comando dd ir -2716 -4624 4 135 14
 sincronizar 6000
 comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
 sincronizar 200
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 84400
@@ -100,6 +108,8 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- a noite 5: dentro do escritório, parado
 comando dd decoracao ir escritorio
 sincronizar 6000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 108400
@@ -117,6 +127,8 @@ comando dd teste jogador desligar
 # ---------------------------------------------------------------- a noite 6: o bioma vulcânico, parado
 comando dd ir_vulcao 140 0 0
 sincronizar 6000
+comando gamemode creative
+sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
 comando time set 132400
