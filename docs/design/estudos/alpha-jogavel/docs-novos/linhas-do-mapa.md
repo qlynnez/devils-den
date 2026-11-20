@@ -26,3 +26,12 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
 | [[21-as-criaturas]] | (a mesma linha, com a variedade) as criaturas da noite: a V2, o pacote 1 (o genoma da Alpha com os 27 eixos e os 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador e a escolha da semente pela noite, os 5 temperamentos, o timbre, a volta mudada no formato 2 e o fenótipo, o contrato do pacote 2) |
 ```
+
+## A V1, o pacote 2 (20/11/2026)
+
+```
+- "como a criatura da noite é desenhada no jogo (a biblioteca de peças lida no recarregar, a árvore por indivíduo com a forma assada, a pele
+  preta em cinza × a tinta dos genes, o nível de detalhe, o custo medido) e onde o fenótipo da V2 e o animador da V3 entram?" →
+  [[21-as-criaturas]] (a seção 2, de 2.6 a 2.12).
+| [[21-as-criaturas]] | (a mesma linha, com o corpo no jogo) as criaturas da noite: a V1, o pacote 2 (a biblioteca lida em tempo de jogo, a árvore por indivíduo guardada por semente e volta, o rascunho para o fenótipo da V2 e a chamada vazia `MontagemDoFenotipo`, a ordem do quadro, a pele de 4 bases e 4 camadas úmidas, o nível de detalhe pelo tipo, as faces de dentro, a vitrine e o custo medido) |
+```
