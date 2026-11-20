@@ -43,6 +43,8 @@ public final class EstadoDoAbrigo {
 	long semPlanoEm = NUNCA;
 	/** O tique do último cavar ou da última volta pelas flechas (a espera entre um e outro). */
 	long ultimaToca = NUNCA;
+	/** O roer está agindo (a saída de emergência não conta o tempo parado na parede). */
+	boolean roendo;
 	/** Por que o último plano não achou brecha (o log de diagnóstico, a cada 10 s no máximo). */
 	String motivo = "";
 	long ultimoMotivoNoLog = NUNCA;

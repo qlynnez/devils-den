@@ -125,6 +125,7 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public void start() {
+		this.estado.roendo = true;
 		this.indice = 0;
 		this.celula = null;
 		this.semChegar = 0;
@@ -137,6 +138,7 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public void stop() {
+		this.estado.roendo = false;
 		this.limparRachadura();
 		this.plano = null;
 		this.celula = null;

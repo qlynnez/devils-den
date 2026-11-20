@@ -148,8 +148,8 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 				Node brecha = super.findAcceptedNode(x, y, z, degrau, chao, direcao, tipoDaqui);
 				if (brecha != null && brecha.costMalus >= 0.0F && brecha.type == BlockPathTypes.BREACH) {
 					// a marca da porta fechada que o jogo pôs agora não é o A*: a passagem fica aberta (a porta posta se abre)
-					boolean antes = brecha.y == y ? fechadoAntes : brecha.y == y + 1 && fechadoAntesAcima;
-					if (brecha.closed && !antes && brecha.x == x && brecha.z == z) {
+					boolean jaFechado = brecha.y == y ? fechadoAntes : brecha.y == y + 1 && fechadoAntesAcima;
+					if (brecha.closed && !jaFechado && brecha.x == x && brecha.z == z) {
 						brecha.closed = false;
 					}
 					node = brecha;
