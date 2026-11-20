@@ -67,20 +67,32 @@ public record Acao(String nome, float duracao, boolean laco, float lacoDe, float
 	/**
 	 * A ação ESPELHADA (a esquerda pela direita): os ossos e os alvos de um lado trocam de nome com os do outro ({@link #outroLado}); a
 	 * rotação (x, y, z) vira (x, −y, −z) e a posição (x, y, z) vira (−x, y, z) (o espelho em X: M·R·M com M = diag(−1, 1, 1) troca o sinal
-	 * do giro em volta de Y e de Z).
+	 * do giro em volta de Y e de Z). As pernas ficam como estão ({@link #perna}).
 	 */
 	public Acao espelhada() {
 		Map<String, Canais> ossos = new LinkedHashMap<>();
 		for (Map.Entry<String, Canais> e : this.ossos.entrySet()) {
 			Canais c = e.getValue();
+			if (perna(e.getKey())) {
+				ossos.put(e.getKey(), c);
+				continue;
+			}
 			ossos.put(outroLado(e.getKey()), new Canais(espelhar(c.rotacao(), 1.0F, -1.0F, -1.0F), espelhar(c.posicao(), -1.0F, 1.0F, 1.0F)));
 		}
 		Map<String, float[][]> alvos = new LinkedHashMap<>();
 		for (Map.Entry<String, float[][]> e : this.alvos.entrySet()) {
-			alvos.put(outroLado(e.getKey()), espelhar(e.getValue(), -1.0F, 1.0F, 1.0F));
+			alvos.put(perna(e.getKey()) ? e.getKey() : outroLado(e.getKey()), perna(e.getKey()) ? e.getValue() : espelhar(e.getValue(), -1.0F, 1.0F, 1.0F));
 		}
 		return new Acao(this.nome + "#espelho", this.duracao, this.laco, this.lacoDe, this.lacoAte, this.gatilhos, this.entra, this.sai,
 				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos);
+	}
+
+	/**
+	 * As pernas não espelham: os joelhos do trailer dobram para lados opostos (o esquerdo para trás, o direito para a frente,
+	 * {@code criatura.py:55}): a rotação de um lado no outro dobraria o joelho ao contrário.
+	 */
+	static boolean perna(String nome) {
+		return nome.startsWith("coxa_") || nome.startsWith("canela_") || nome.startsWith("pe_");
 	}
 
 	private static float[][] espelhar(float[][] chaves, float kx, float ky, float kz) {

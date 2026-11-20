@@ -50,6 +50,15 @@ public final class AnimadorDaCriatura {
 	static final long SAL_ESPERA = 0xA1FA_0304L;
 	static final long SAL_BALANCO = 0xA1FA_0305L;
 	static final long SAL_DEBATER = 0xA1FA_0306L;
+	/**
+	 * A VITRINE DAS AÇÕES (a prova da V3 no jogo, o roteiro {@code alpha-v3}): a criatura SEM IA (a vitrine do {@code /dd criatura vitrine})
+	 * com o nome {@code dd_acao:<ação>} toca a ação em laço (com {@code :espelho}, a espelhada); {@code dd_acao:rastejar:<blocos/s>} e
+	 * {@code dd_acao:debater:<blocos/s>} andam no lugar (a esteira), {@code dd_acao:espera} e {@code dd_acao:espera_baixa} param. Fora do
+	 * comando, o jogador não tem criatura sem IA: no jogo de verdade, nada muda.
+	 */
+	static final String VITRINE = "dd_acao:";
+	/** A pausa no fim de cada volta da vitrine (s). */
+	static final float PAUSA_DA_VITRINE = 0.75F;
 	/** A velocidade (blocos/s) da espera e a do andar inteiro: no meio, a mistura. */
 	static final double PARADA = 0.15;
 	static final double ANDANDO = 0.65;
@@ -63,10 +72,6 @@ public final class AnimadorDaCriatura {
 	/** O eixo da mão (pendurada: +Y) e o do pé (para a frente e um pouco para baixo: o pé do trailer) no espaço da parte em repouso. */
 	static final double[] EIXO_DA_MAO = {0.0, 1.0, 0.0};
 	static final double[] EIXO_DO_PE = {0.0, 0.196, -0.981};
-	/** As casas dos encaixes novos da V2 (px do trailer: x para a esquerda, y para trás), pela letra do encaixe. */
-	private static final Map<Character, double[]> CASA_DO_ENCAIXE = Map.of('a', new double[] {10, -24}, 'b', new double[] {15, -9}, 'c',
-			new double[] {9, -15}, 'd', new double[] {14, -18}, 'e', new double[] {11, 4}, 'f', new double[] {0, -30}, 'g', new double[] {0, -27});
-
 	private static final Map<CriaturaDoVirus, Estado> ESTADOS = new WeakHashMap<>();
 	private static final Map<ModelPart, Estrutura> ESTRUTURAS = new WeakHashMap<>();
 	private static final Vector3f VETOR = new Vector3f();
@@ -148,6 +153,21 @@ public final class AnimadorDaCriatura {
 	/** O que toca agora: a fase, o último evento, a marca DE_PE ou a base. */
 	static Tocando desejada(CriaturaDoVirus c, Estado s, float agora, long semente) {
 		float vel = velocidade(semente);
+		String[] vit = vitrine(c);
+		if (vit != null && !BASE_DA_VITRINE.contains(vit[0])) {
+			AcoesDaCriatura.Pronta p = AcoesDaCriatura.todas().get(vit[0]);
+			if (p != null) {
+				String nome = String.join(":", vit);
+				if (!nome.equals(s.vitrine)) {
+					s.vitrine = nome;
+					s.desdeVitrine = agora;
+				}
+				float volta = (p.acao().duracao() + PAUSA_DA_VITRINE) * 20.0F;
+				float inicio = s.desdeVitrine + volta * (float) Math.floor((agora - s.desdeVitrine) / volta);
+				boolean esp = p.espelho() != null && List.of(vit).contains("espelho");
+				return new Tocando(p, esp, inicio, 1.0F);
+			}
+		}
 		switch (c.fase()) {
 			case EMERGINDO:
 				return daFase("fase:EMERGINDO", s.desdeFase, 1.0F);
@@ -179,6 +199,18 @@ public final class AnimadorDaCriatura {
 			}
 		}
 		return Tocando.BASE;
+	}
+
+	/** As ações da vitrine que são da BASE (o andar e as esperas, pelo relógio) e não uma ação tocada. */
+	static final List<String> BASE_DA_VITRINE = List.of("rastejar", "debater", "espera", "espera_baixa");
+
+	/** O nome da vitrine em pedaços ({@code dd_acao:bote:espelho} → bote, espelho), ou null (a criatura com IA, sem o nome). */
+	static String[] vitrine(CriaturaDoVirus c) {
+		if (!c.isNoAi() || !c.hasCustomName()) {
+			return null;
+		}
+		String n = c.getCustomName().getString();
+		return n.startsWith(VITRINE) && n.length() > VITRINE.length() ? n.substring(VITRINE.length()).split(":") : null;
 	}
 
 	private static Tocando daFase(String gatilho, float desde, float escala) {
@@ -244,7 +276,12 @@ public final class AnimadorDaCriatura {
 				a[2] = casa[2] - 2.0;
 				a[3] = 1.0;
 			} else {
-				Passada.alvo(s.u, ap.fase(), passo.noChao(), s.sAtual * s.wAndar, passo.altura() * s.wAndar, casa, a);
+				if (Double.isNaN(s.comprimentos[k])) {
+					s.comprimentos[k] = comprimento(q, cad, punho);
+				}
+				double sk = Passada.passoDoApoio(s.sAtual, s.comprimentos[k]);
+				double nk = Passada.noChaoDoApoio(passo.noChao(), s.sAtual, sk);
+				Passada.alvo(s.u, ap.fase(), nk, sk * s.wAndar, passo.altura() * s.wAndar, casa, a);
 			}
 			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1], a[2]);
 			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
@@ -257,6 +294,15 @@ public final class AnimadorDaCriatura {
 			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
 			e.mexida[punho] = true;
 		}
+	}
+
+	/** O comprimento da cadeia (px): a parte de cima e a de baixo do IK, cada uma do pivô ao pivô (rígidas: não dependem da pose). */
+	static double comprimento(Esqueleto q, int[] cad, int punho) {
+		if (cad.length == 1) {
+			return Esqueleto.dist(q.pivo(punho), q.pivo(cad[0]));
+		}
+		int m = (cad.length + 1) / 2;
+		return Esqueleto.dist(q.pivo(cad[m]), q.pivo(cad[0])) + Esqueleto.dist(q.pivo(punho), q.pivo(cad[m]));
 	}
 
 	private static void soltos(Estrutura e, Estado s, long semente, float agora, double[] rRaiz, double peso) {
@@ -352,6 +398,8 @@ public final class AnimadorDaCriatura {
 		List<Passada.Apoio> apoios = List.of();
 		double[][] casas = new double[0][];
 		double[][] polos = new double[0][];
+		/** O comprimento da cadeia de cada apoio (px; NaN até o 1º quadro com o esqueleto). */
+		double[] comprimentos = new double[0];
 		List<String> soltos = List.of();
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
@@ -376,68 +424,31 @@ public final class AnimadorDaCriatura {
 		float wDebater;
 		float wEscala;
 		long semente;
+		String vitrine;
+		float desdeVitrine;
 
-		/** Os apoios, as casas e os polos da árvore da vez (a árvore muda com a semente e a volta). */
+		/** Os apoios, as casas e os polos da árvore da vez (a árvore muda com a semente e a volta): a conta pura da {@link Passada}. */
 		void configurar(CriaturaDoVirus c, Estrutura e, long semente) {
 			this.topo = e.topo;
 			this.semente = semente;
 			Genoma g = c.genoma();
-			Map<String, Fenotipo.Braco> bracos = new HashMap<>();
+			Fenotipo f;
 			try {
-				for (Fenotipo.Braco b : Fenotipo.de(g, c.volta()).bracos()) {
-					bracos.put(b.encaixe(), b);
-				}
+				f = Fenotipo.de(g, c.volta());
 			} catch (RuntimeException ex) {
-				bracos.clear();
+				f = null;
 			}
-			List<String> ap = new ArrayList<>();
-			List<String> so = new ArrayList<>();
-			for (String lado : new String[] {"e", "d"}) {
-				if (e.visivel("pe_" + lado)) {
-					ap.add("pe_" + lado);
-				}
-			}
-			for (String enc : Genoma.ENCAIXES) {
-				if (!e.visivel(enc)) {
-					continue;
-				}
-				Fenotipo.Braco b = bracos.get(enc);
-				boolean apoio = b != null ? b.apoio() && b.estado() == Fenotipo.Estado.INTEIRO : Passada.DO_TRAILER.contains(enc);
-				(apoio ? ap : so).add(enc);
-			}
-			if (ap.size() < 2) {
-				for (String enc : Passada.DO_TRAILER) {
-					if (so.remove(enc)) {
-						ap.add(enc);
-					}
-				}
-			}
-			int manco = g.passo().manco() < ap.size() ? g.passo().manco() : -1;
-			this.apoios = Passada.fases(ap, g.passo().ordem(), manco, semente);
-			this.soltos = List.copyOf(so);
-			this.casas = new double[ap.size()][];
-			this.polos = new double[ap.size()][];
-			for (int k = 0; k < ap.size(); k++) {
-				String enc = ap.get(k);
-				Fenotipo.Braco b = bracos.get(enc);
-				double[] casa = (b == null || b.doTrailer() || enc.startsWith("pe_")) ? Passada.casaDoTrailer(enc) : null;
-				if (casa == null) {
-					double[] t = CASA_DO_ENCAIXE.getOrDefault(enc.charAt(0), new double[] {10, -15});
-					double lado = enc.endsWith("_e") ? 1.0 : enc.endsWith("_d") ? -1.0 : 0.0;
-					casa = new double[] {lado * t[0], -Passada.MAO_NO_CHAO, t[1]};
-				}
-				this.casas[k] = casa;
-				double[] polo;
-				if (enc.equals("pe_e")) {
-					polo = new double[] {0.0, -0.25, 1.0};
-				} else if (enc.equals("pe_d")) {
-					polo = new double[] {0.0, -0.25, -1.0};
-				} else {
-					double lado = Math.signum(casa[0]);
-					polo = new double[] {0.8 * lado, -1.0, 0.3};
-				}
-				double l = Esqueleto.norma(polo);
-				this.polos[k] = new double[] {polo[0] / l, polo[1] / l, polo[2] / l};
+			Passada.Escolha esc = Passada.escolher(g, f, e::visivel);
+			this.apoios = Passada.fases(esc.apoios(), g.passo().ordem(), esc.manco(), semente);
+			this.soltos = esc.soltos();
+			this.casas = new double[esc.apoios().size()][];
+			this.polos = new double[esc.apoios().size()][];
+			this.comprimentos = new double[esc.apoios().size()];
+			java.util.Arrays.fill(this.comprimentos, Double.NaN);
+			for (int k = 0; k < esc.apoios().size(); k++) {
+				String enc = esc.apoios().get(k);
+				this.casas[k] = Passada.casa(enc, esc.doTrailer().getOrDefault(enc, true));
+				this.polos[k] = Passada.polo(enc, this.casas[k]);
 			}
 			this.escolherEspera();
 		}
@@ -489,6 +500,25 @@ public final class AnimadorDaCriatura {
 			double frente = dx * -Math.sin(rad) + dz * Math.cos(rad);
 			double sinal = frente < -0.3 * d ? -1.0 : 1.0;
 			double dGiro = Math.toRadians(Mth.wrapDegrees(giro - this.ultimoGiro));
+			String[] vit = vitrine(c);
+			boolean naVitrine = vit != null && BASE_DA_VITRINE.contains(vit[0]);
+			if (naVitrine) {
+				double esteira = 0.0;
+				if (vit[0].equals("rastejar") || vit[0].equals("debater")) {
+					esteira = 3.0;
+					try {
+						esteira = vit.length > 1 ? Double.parseDouble(vit[1]) : esteira;
+					} catch (NumberFormatException ex) {
+						esteira = 3.0;
+					}
+				} else if (this.espera == null || !this.espera.acao().nome().equals(vit[0])) {
+					this.espera = AcoesDaCriatura.todas().get(vit[0]);
+					this.desdeEspera = idade;
+				}
+				d = esteira * dt;
+				sinal = 1.0;
+				dGiro = 0.0;
+			}
 			double v = d / dt;
 			this.vel += (v - this.vel) * (1.0 - Math.exp(-dt / 0.12));
 			Genoma g = c.genoma();
@@ -500,7 +530,7 @@ public final class AnimadorDaCriatura {
 			double girando = Math.abs(dGiro) / dt;
 			double alvo = Math.max(Mth.clamp((this.vel - PARADA) / (ANDANDO - PARADA), 0.0, 1.0), Mth.clamp(girando - 0.5, 0.0, 1.0));
 			this.wAndar += (float) ((alvo - this.wAndar) * (1.0 - Math.exp(-dt / 0.15)));
-			if (this.andava && this.wAndar < 0.05F) {
+			if (this.andava && this.wAndar < 0.05F && !naVitrine) {
 				this.andava = false;
 				this.paradas++;
 				this.escolherEspera();
@@ -508,7 +538,7 @@ public final class AnimadorDaCriatura {
 			} else if (!this.andava && this.wAndar > 0.5F) {
 				this.andava = true;
 			}
-			float quer = f == Fase.FUGINDO ? 1.0F : 0.0F;
+			float quer = f == Fase.FUGINDO || naVitrine && vit[0].equals("debater") ? 1.0F : 0.0F;
 			this.wDebater += (float) ((quer - this.wDebater) * (1.0 - Math.exp(-dt / 0.15)));
 			float escala = c.onClimbable() ? 1.0F : 0.0F;
 			this.wEscala += (float) ((escala - this.wEscala) * (1.0 - Math.exp(-dt / 0.2)));

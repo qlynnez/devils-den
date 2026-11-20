@@ -1,7 +1,13 @@
 package com.devilsden.criaturas.acoes;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+
+import com.devilsden.criaturas.genoma.Fenotipo;
+import com.devilsden.criaturas.genoma.Genoma;
 
 /**
  * A PASSADA da criatura (a V3, 20/11/2026): o rastejar procedural, a conta pura dos apoios do trailer ({@code lab/video/criatura.py:478-498},
@@ -35,6 +41,89 @@ public final class Passada {
 	/** Os 6 apoios do trailer e a casa de cada um (o x e o y do {@code criatura.py:480}, px do trailer). */
 	public static final List<String> DO_TRAILER = List.of("a_e", "a_d", "b_e", "b_d", "pe_e", "pe_d");
 	private static final double[][] CASA = {{10, -24}, {-10, -23}, {15, -9}, {-15, -10}, {6, 6}, {-6, 5}};
+
+	/** As casas dos encaixes novos da V2 (px do trailer: x para a esquerda, y para trás), pela letra do encaixe. */
+	private static final Map<Character, double[]> CASA_DO_ENCAIXE = Map.of('a', new double[] {10, -24}, 'b', new double[] {15, -9}, 'c',
+			new double[] {9, -15}, 'd', new double[] {14, -18}, 'e', new double[] {11, 4}, 'f', new double[] {0, -30}, 'g', new double[] {0, -27});
+
+	/**
+	 * A escolha dos apoios de uma criatura: os {@code apoios} (as pernas primeiro e depois os braços de apoio, na ordem dos encaixes: a ordem
+	 * do gene), os {@code soltos} (os braços inteiros que não pisam: o balanço) e o {@code manco} (o índice nos apoios, ou −1).
+	 */
+	public record Escolha(List<String> apoios, List<String> soltos, int manco, Map<String, Boolean> doTrailer) {
+	}
+
+	/**
+	 * Quem pisa: as pernas cuja cadeia existe e se vê; os braços de apoio do fenótipo (inteiros) cuja cadeia existe e se vê; o encaixe do
+	 * trailer com a cadeia na árvore e sem braço no fenótipo (a árvore sem a edição da V2) pisa como no trailer; com menos de 2 apoios, os
+	 * braços do trailer que existirem. {@code fenotipo} pode ser null (o fenótipo que não se calcula).
+	 */
+	public static Escolha escolher(Genoma g, Fenotipo fenotipo, Predicate<String> cadeiaVisivel) {
+		Map<String, Fenotipo.Braco> bracos = new HashMap<>();
+		if (fenotipo != null) {
+			for (Fenotipo.Braco b : fenotipo.bracos()) {
+				bracos.put(b.encaixe(), b);
+			}
+		}
+		List<String> ap = new ArrayList<>();
+		List<String> so = new ArrayList<>();
+		Map<String, Boolean> doTrailer = new HashMap<>();
+		for (String lado : new String[] {"e", "d"}) {
+			if (cadeiaVisivel.test("pe_" + lado)) {
+				ap.add("pe_" + lado);
+				doTrailer.put("pe_" + lado, true);
+			}
+		}
+		for (String enc : Genoma.ENCAIXES) {
+			if (!cadeiaVisivel.test(enc)) {
+				continue;
+			}
+			Fenotipo.Braco b = bracos.get(enc);
+			boolean apoio = b != null ? b.apoio() && b.estado() == Fenotipo.Estado.INTEIRO : DO_TRAILER.contains(enc);
+			(apoio ? ap : so).add(enc);
+			doTrailer.put(enc, b == null || b.doTrailer());
+		}
+		if (ap.size() < 2) {
+			for (String enc : DO_TRAILER) {
+				if (so.remove(enc)) {
+					ap.add(enc);
+				}
+			}
+		}
+		int manco = g.passo().manco() < ap.size() ? g.passo().manco() : -1;
+		return new Escolha(List.copyOf(ap), List.copyOf(so), manco, Map.copyOf(doTrailer));
+	}
+
+	/**
+	 * A casa do apoio no espaço da raiz: a do trailer (o {@code criatura.py:480}) para as pernas e para a cadeia do trailer; senão a da letra
+	 * do encaixe ({@code _e} à esquerda, {@code _d} à direita, os do meio no meio).
+	 */
+	public static double[] casa(String encaixe, boolean doTrailer) {
+		double[] c = doTrailer ? casaDoTrailer(encaixe) : null;
+		if (c != null) {
+			return c;
+		}
+		double[] t = CASA_DO_ENCAIXE.getOrDefault(encaixe.charAt(0), new double[] {10, -15});
+		double lado = encaixe.endsWith("_e") ? 1.0 : encaixe.endsWith("_d") ? -1.0 : 0.0;
+		return new double[] {lado * t[0], -MAO_NO_CHAO, t[1]};
+	}
+
+	/**
+	 * O polo (para onde o cotovelo dobra) no espaço da raiz, unitário: o braço para fora e para cima (a aranha), um pouco para trás; os do meio
+	 * para cima; o joelho da perna esquerda para trás e o da direita para a frente (o trailer: {@code criatura.py:55}).
+	 */
+	public static double[] polo(String encaixe, double[] casa) {
+		double[] p;
+		if (encaixe.equals("pe_e")) {
+			p = new double[] {0.0, -0.25, 1.0};
+		} else if (encaixe.equals("pe_d")) {
+			p = new double[] {0.0, -0.25, -1.0};
+		} else {
+			p = new double[] {0.8 * Math.signum(casa[0]), -1.0, 0.3};
+		}
+		double l = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+		return new double[] {p[0] / l, p[1] / l, p[2] / l};
+	}
 
 	/** Um apoio: o encaixe ({@code a_e}; a perna {@code pe_e}), se é perna, a fase na volta (0 a 1) e o manco (nunca pisa). */
 	public record Apoio(String encaixe, boolean perna, double fase, boolean manco) {
@@ -99,6 +188,23 @@ public final class Passada {
 	/** O quanto o corpo anda numa volta (px): D = 2S / noChao. */
 	public static double porVolta(double s, double noChao) {
 		return 2.0 * s / noChao;
+	}
+
+	/** O teto do meio passo de um apoio: a fração do comprimento da cadeia (o ombro ao punho esticado), para os dois extremos alcançarem. */
+	public static final double ALCANCE_DO_PASSO = 0.3;
+
+	/**
+	 * O meio passo de UM apoio: o da criatura, preso ao alcance da cadeia dele ({@link #ALCANCE_DO_PASSO} × o comprimento). O apoio de passo
+	 * menor fica menos tempo no chão ({@link #noChaoDoApoio}): todos voltam, no chão, na velocidade do corpo (nenhum escorrega), e o curto pisa
+	 * mais rápido (as pernas curtas do trailer: ~4 px).
+	 */
+	public static double passoDoApoio(double sEf, double comprimento) {
+		return Math.max(0.5, Math.min(sEf, ALCANCE_DO_PASSO * comprimento));
+	}
+
+	/** O tempo no chão do apoio de passo {@code sK}: noChao × sK / sEf (a mesma volta D para todos). */
+	public static double noChaoDoApoio(double noChao, double sEf, double sK) {
+		return sEf <= 1e-9 ? noChao : noChao * sK / sEf;
 	}
 
 	/** A distância andada no mundo (blocos) em px do modelo, na escala do genoma. */
