@@ -71,7 +71,7 @@ public class RoerOAbrigo extends Goal {
 	public RoerOAbrigo(CriaturaDoVirus c, EstadoDoAbrigo estado) {
 		this.c = c;
 		this.estado = estado;
-		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 
 	@Override

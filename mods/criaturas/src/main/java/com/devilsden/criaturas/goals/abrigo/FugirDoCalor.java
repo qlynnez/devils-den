@@ -29,7 +29,7 @@ public class FugirDoCalor extends Goal {
 	public FugirDoCalor(CriaturaDoVirus c, EstadoDoAbrigo estado) {
 		this.c = c;
 		this.estado = estado;
-		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 
 	/** A fogueira acesa em cujo raio ela está, ou null. */
