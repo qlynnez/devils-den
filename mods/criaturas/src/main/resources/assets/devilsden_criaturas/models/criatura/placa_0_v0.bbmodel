@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "placa_0_v0",
+ "model_identifier": "placa_0_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "placa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.5,
+    0.0,
+    -2.1788
+   ],
+   "to": [
+    2.5,
+    0.7141,
+    2.1788
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.3576,
+      92.3576,
+      9.3576,
+      93.0717
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      92.3576,
+      4.3576,
+      93.0717
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      13.7152,
+      92.3576,
+      18.7152,
+      93.0717
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.3576,
+      92.3576,
+      13.7152,
+      93.0717
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.3576,
+      92.3576,
+      4.3576,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      14.3576,
+      88,
+      9.3576,
+      92.3576
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "02be24a7-de0f-562a-af1f-c382be4724cd"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "placa_0_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "df369377-8645-59a1-90b1-5b7cc0bf2af7",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "02be24a7-de0f-562a-af1f-c382be4724cd"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "placa_0_v0",
+  "familia": "crosta",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 5.0,
+  "nota": "a larga, a variante 0"
+ }
+}

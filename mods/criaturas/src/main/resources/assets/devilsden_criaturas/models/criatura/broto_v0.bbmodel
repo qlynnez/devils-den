@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "broto_v0",
+ "model_identifier": "broto_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "talo",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.8,
+    0.0,
+    -0.8
+   ],
+   "to": [
+    0.8,
+    3.6,
+    0.8
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.6,
+      89.6,
+      3.2,
+      93.19999999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.6,
+      1.6,
+      93.19999999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      4.800000000000001,
+      89.6,
+      6.4,
+      93.19999999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      3.2,
+      89.6,
+      4.800000000000001,
+      93.19999999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      3.2,
+      89.6,
+      1.6,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      4.800000000000001,
+      88,
+      3.2,
+      89.6
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d9ea8ea1-8e3c-5823-8517-e7d91d14286f"
+  },
+  {
+   "name": "ponta",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    0.05,
+    3.5,
+    -0.5645
+   ],
+   "to": [
+    0.95,
+    7.0,
+    0.3355
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    9,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.9,
+      88.9,
+      10.8,
+      92.4
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      9,
+      88.9,
+      9.9,
+      92.4
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      11.700000000000001,
+      88.9,
+      12.600000000000001,
+      92.4
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      10.8,
+      88.9,
+      11.700000000000001,
+      92.4
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      10.8,
+      88.9,
+      9.9,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      11.700000000000001,
+      88,
+      10.8,
+      88.9
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "963ea041-260b-5359-8670-8ffe0800d80c"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "broto_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "a475b652-5759-586b-bbd0-5cce02b9c391",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "d9ea8ea1-8e3c-5823-8517-e7d91d14286f",
+    "963ea041-260b-5359-8670-8ffe0800d80c"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "broto_v0",
+  "familia": "brotos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 7.0,
+  "nota": "o talo que afina e entorta"
+ }
+}

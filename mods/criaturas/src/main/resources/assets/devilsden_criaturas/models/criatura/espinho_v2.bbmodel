@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "espinho_v2",
+ "model_identifier": "espinho_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "base",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.7149,
+    0.0,
+    -0.7149
+   ],
+   "to": [
+    0.7149,
+    2.4511,
+    0.7149
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.4298,
+      89.4298,
+      2.8596,
+      91.8809
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.4298,
+      1.4298,
+      91.8809
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      4.2894,
+      89.4298,
+      5.7192,
+      91.8809
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.8596,
+      89.4298,
+      4.2894,
+      91.8809
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      2.8596,
+      89.4298,
+      1.4298,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      4.2894,
+      88,
+      2.8596,
+      89.4298
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d546842e-251f-5ca7-a4e4-d58e461eb7e7"
+  },
+  {
+   "name": "ponta",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.3574,
+    2.3489,
+    -0.3574
+   ],
+   "to": [
+    0.3574,
+    4.8,
+    0.3574
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    2.3489,
+    0.0
+   ],
+   "uv_offset": [
+    8,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.7149,
+      88.7149,
+      9.4298,
+      91.166
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      8,
+      88.7149,
+      8.7149,
+      91.166
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10.1447,
+      88.7149,
+      10.8596,
+      91.166
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9.4298,
+      88.7149,
+      10.1447,
+      91.166
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9.4298,
+      88.7149,
+      8.7149,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      10.1447,
+      88,
+      9.4298,
+      88.7149
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "6d63aa7e-eaa4-5c36-a9a6-046171d7a4de"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "espinho_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "9ce9c467-1f22-5558-8d4e-a6b831f034d4",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "d546842e-251f-5ca7-a4e4-d58e461eb7e7",
+    {
+     "name": "gancho",
+     "origin": [
+      0.0,
+      2.3489,
+      0.0
+     ],
+     "color": 0,
+     "uuid": "f821ef3f-88fc-56ba-816e-1f2dde641875",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": [
+      "6d63aa7e-eaa4-5c36-a9a6-046171d7a4de"
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      39.5607
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "espinho_v2",
+  "familia": "espinha",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 4.8,
+  "nota": "o de ponta em gancho"
+ }
+}
