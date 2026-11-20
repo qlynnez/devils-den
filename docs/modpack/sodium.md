@@ -33,7 +33,16 @@ cobre: a ficha do Sodium mc1.20.1-0.5.13-fabric (a Alpha jogável, o pedido 4: o
 
 ## O que se mediu (a G0, 20/11/2026)
 
-(a preencher com a medida)
+- **Abre no jogo de teste** com os nossos 8 mods e a Fabric API, sem erro de mixin no log, só com a checagem do LWJGL desligada pela
+  propriedade dele (`sodium.checks.issue2561`): o dev roda o LWJGL 3.3.2 que o Loom põe quando o Gradle roda no Java 25, e sem ela o Sodium
+  abre uma janela modal na área de trabalho e fecha o jogo (aconteceu na 1ª rodada, 20/11/2026 16:54). O jogador, no launcher, tem o
+  LWJGL 3.3.1 e não vê a janela.
+- **O FPS** (as 3 cenas da E1, 60 s, a 680M na tela cheia de 1.920 × 1.200, 12 chunks, a máquina sozinha), contra o jogo sem nada da
+  mesma noite: o ermo 685 FPS no livre (+29%); a avenida da metrópole com veículos ao meio-dia **265 FPS no livre (+287%)**, e o jogador
+  (o VSync, a tela de 60 Hz) vê 59,8 em vez de 45,3, com o 1% mais lento de 21 para 36 FPS; a mesma avenida à meia-noite com a tempestade,
+  262 (+276%) e 59,9 em vez de 44,5.
+- **A noite igual:** a mesma rua à meia-noite no brilho padrão, a luma média +0,9% contra sem nada.
+- As regressões (a luz da via, os translúcidos, a neblina, a areia, o céu, o tremor, as águas, os carros): o doc 24 da G0.
 
 ## Por que está no pack
 

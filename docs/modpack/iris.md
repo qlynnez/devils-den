@@ -33,7 +33,14 @@ cobre: a ficha do Iris 1.7.6+mc1.20.1 (a Alpha jogável, o pedido 4: os gráfico
 
 ## O que se mediu (a G0, 20/11/2026)
 
-(a preencher com a medida)
+- **Abre no jogo de teste** sobre o Sodium, sem erro de mixin no log ("Shaders are disabled because enableShaders is set to false" sem
+  shader; "Using shaderpack: photon-b7a37418.zip" com o Photon cru).
+- **O FPS sem shader** (as 3 cenas da E1, a 680M na tela cheia de 1.920 × 1.200, a máquina sozinha): quase o do Sodium sozinho (o livre
+  da avenida 243 contra 265 FPS; o ermo 674 contra 685); o jogador vê os mesmos 60 da tela. A noite: a luma média +1,2% contra sem nada.
+- **O FPS com o Photon cru `b7a37418`** (o perfil de fábrica, com a sombra dos BEs ligada): o ermo 45 FPS no livre, a avenida 28 e 29, a
+  placa a 96% do quadro; o jogador vê 38 no ermo e 18 na cidade, com o 1% mais lento a 7 e 8 FPS. Não cabe na 680M assim: os perfis de
+  baixo e o upscaling são da G1. A noite do Photon cru é 17% mais clara que a do jogo (a G1 a casa com o alvo do Mínimo).
+- **A sombra:** o defeito da guarda do quadro (a cancela, os fios e os aviões só na sombra) e a prova antes e depois: o doc 24 da G0.
 
 ## Por que está no pack
 

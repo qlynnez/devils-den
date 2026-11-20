@@ -108,7 +108,53 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
 
 ## 3. O FPS
 
-(a preencher com a medida)
+**A medida** (20/11/2026, das 19:35 às 20:15; o roteiro `alpha-g0-fps`, que é o `e1-fps-base` passo a passo, com a criatura desligada; o
+worktree da G0 no `c4085174`; um mundo novo por configuração, `teste_alpha_g0`, a semente 20261003; a 680M, a tela cheia de 1.920 × 1.200,
+12 chunks, Detalhado, as nuvens detalhadas, o `options.txt` da base da E1; **com a trava `maquina-sozinha`**: nas 85 amostras do retrato da
+máquina durante as 4 rodadas, nenhum outro java com CPU). 60 s cada; o FPS médio, e entre parênteses contra "sem nada" da mesma noite:
+
+| a cena | o modo | a base da E1 (08:48) | sem nada | o Sodium 0.5.13 | o Iris 1.7.6, sem shader | o Photon cru (a sombra dos BEs) |
+|---|---|---|---|---|---|---|
+| (a) o ermo ao meio-dia | livre | 462,1 | 530,6 | 685,4 (+29%) | 674,0 (+27%) | 44,9 (−92%) |
+| (a) | jogador | 59,8 | 59,7 | 59,7 | 59,7 | 38,1 |
+| (b) a avenida com veículos, ao meio-dia | livre | 65,9 | 68,3 | **264,6 (+287%)** | 242,7 (+255%) | 28,3 (−59%) |
+| (b) | jogador | 41,0 | 45,3 | **59,8** | 59,6 | 18,4 |
+| (c) a avenida à meia-noite, com a tempestade | livre | 61,7 | 69,6 | **261,8 (+276%)** | 246,9 (+255%) | 29,1 (−58%) |
+| (c) | jogador | 38,4 | 44,5 | **59,9** | 59,7 | 18,4 |
+
+| a avenida (b), ao meio-dia | sem nada | o Sodium | o Iris, sem shader | o Photon cru |
+|---|---|---|---|---|
+| livre: a mediana, o p99 e o 1% mais lento | 14,25; 28,83; 33,51 ms | 3,59; 6,15; 6,89 ms | 3,99; 6,13; 6,91 ms | 36,09; 52,15; 57,27 ms |
+| livre: a placa no quadro (o "GPU: N%" do jogo) | 67,5% (~9,6 ms) | 65% (~2,3 ms) | 69% (~2,8 ms) | 96% (~34,6 ms) |
+| jogador: o p95 e o 1% mais lento | 31,37 ms; 46,68 ms (21 FPS) | 23,73 ms; 27,53 ms (36 FPS) | 23,61 ms; 26,89 ms (37 FPS) | 63,66 ms; 120,18 ms (8 FPS) |
+| os chunks desenhados (a conta de cada um) | 411 | 405 | 405 | 405 |
+
+- **O que os números dizem:** na cidade, o Sodium tira o quadro de ~14 ms para ~3,6 ms (a CPU e a placa) e o jogador passa a ver os 60
+  da tela (o VSync) de dia e de noite, com o 1% mais lento de ~21 para ~36 FPS. No ermo, a máquina já sobrava. **O Iris sem shader custa
+  pouco sobre o Sodium** (−3% a −8% no livre da cidade; o jogador vê o mesmo). **O Photon cru, como vem** (o perfil de fábrica, com a sombra
+  dos BEs ligada para a prova da guarda), não cabe na 680M a 1.920 × 1.200: 28 a 29 FPS no livre da cidade, a placa a 96% do quadro, e o
+  jogador vê 18 FPS com o 1% a 7 e 8 FPS. Os degraus de baixo (a G1: o BAIXO e o MÉDIO, o upscaling, sem a sombra dos BEs) e a G3 partem
+  daqui.
+- **A base de novo:** "sem nada" à noite deu de 4% a 15% acima da base da E1 (a mesma cena e os mesmos chunks; a máquina varia de uma
+  hora para outra: a E1 mediu o ermo entre 428 e 465 no livre). A comparação vale dentro da mesma noite.
+- **A 1ª base da G0 descartada** (16:43, 854 × 480 numa janela: a pasta de build nova não tinha o `options.txt`): o ermo deu 918 FPS.
+  Guardada à parte, fora do Git.
+- **Os arquivos** (fora do Git): `C:\Users\pedro\.devilsden-build-alpha-g0\resultados\fps-<config>\` (o `quadros.csv` e o `resumo.csv`
+  de cada medida, as fotos das cenas, o `roteiro.log`, o `latest.log` e o retrato da máquina antes, durante e depois).
+- **Os contratos:** a G3 parte destes números para os degraus (o Mínimo é o Sodium sem shader: o jogador vê os 60 na cidade); a V1 mede o
+  custo da criatura com o Sodium contra a coluna do Sodium (a mesma cena, a criatura ligada).
+
+### 3.1 A noite igual (a regra do dono)
+
+A mesma rua da avenida à meia-noite, sem a tempestade, no brilho padrão (0,5), sem a visão noturna (a foto `g0_noite_rua`, a luma média
+da imagem inteira, de 0 a 255):
+
+| sem nada | o Sodium | o Iris, sem shader | o Photon cru |
+|---|---|---|---|
+| 21,57 | 21,78 (+0,9%) | 21,83 (+1,2%) | 25,29 (+17,2%) |
+
+O Sodium e o Iris sem shader não mudam o escuro (dentro de 1,2%). O Photon cru clareia a noite em 17%: casar a noite do shader com o
+alvo medido no Mínimo é a G1 ([crit-ter M4]).
 
 ## 4. As regressões
 
@@ -116,4 +162,14 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
 
 ## 5. Como medir de novo
 
-(a preencher)
+- **O FPS** (só com a máquina sozinha): o `options.txt` da base da E1 no `run/` da pasta de build (a tela cheia); para o Iris, o
+  `config/iris.properties` de cada configuração (a seção 2.1); e, para cada uma, uma chamada:
+
+      bash .../maquina_sozinha.sh <frente> bash .../rodada_em.sh <worktree> <pasta de build> [-Pdevilsden.render=sodium|iris] alpha-g0-fps
+
+  A G0 rodou as 4 seguidas por um lote fora do repo (`C:\Users\pedro\.devilsden-build-alpha-g0\g0_lote.sh`: prepara o `run/`, chama o
+  `rodada_em.sh`, guarda as saídas por configuração e tira o retrato da máquina como a base da E1) e uma vigia (`vigia.ps1`, a seção 2.2).
+- **As regressões:** o `alpha-g0-fotos` nas 4 configurações, no mesmo mundo `medida_alpha_g0_1` (apagado antes da 1ª); a prova da guarda,
+  o `alpha-g0-sombra` com o Photon e a sombra dos BEs ligada.
+- **Nenhum log com erro:** nas 4 rodadas do FPS, nenhum ERROR nem FATAL além da autenticação do dev (o 401 de sempre), nenhum erro de
+  mixin, nenhum "Invalid rotation" nem "Failed to load model".
