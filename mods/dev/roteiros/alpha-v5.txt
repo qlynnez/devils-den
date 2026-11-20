@@ -13,6 +13,8 @@ comando dd criatura registrar alpha_v5
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 comando gamemode survival
+# com a caça da V4, ela persegue e bate: a Resistência V (o dano zero) mantém o jogador parado vivo; ele segue em sobrevivência
+comando effect give @s minecraft:resistance 1000000 4 true
 # 2. o relógio de DIA, antes do chamado (o salto de dia não mexe na noite que vem)
 comando time set 11500
 sincronizar 100
