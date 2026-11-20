@@ -1,6 +1,6 @@
 ---
 title: Modpack — a porta de entrada
-atualizado: 03/10/2026
+atualizado: 20/11/2026
 cobre: os mods que estão no pack Devils Den, suas dependências, e os conflitos conhecidos entre eles
 ---
 
@@ -13,7 +13,9 @@ Comece aqui quando a pergunta for:
 
 São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
-## Estado em 03/10/2026
+## Estado em 03/10/2026 (e a Alpha, desde 20/11/2026)
+
+> Desde 20/11/2026 a Alpha jogável põe os primeiros mods de fora, cada um com a ficha (o sim do dono para baixar, a Q1).
 
 **O pack ainda não tem nenhum mod.** Nenhum mod nosso, nenhum de terceiros. O mod de
 `lab/mod-teste/` serve para provar o ambiente e **não** entra no pack (ver
@@ -21,7 +23,7 @@ São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
-| (nenhum ainda) | | | | | |
+| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026) | [[sound-physics-remastered]] |
 
 ## Como se faz uma ficha de mod
 

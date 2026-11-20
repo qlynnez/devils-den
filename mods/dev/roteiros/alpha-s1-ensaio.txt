@@ -2,8 +2,9 @@
 # maquina_sozinha.sh. O que prova: (1) o mod carrega no dev e o EFX abre no escritor "wave" (o log); (2) a avenida do FPS de base vista de
 # cima (a grade das ruas) e o jogador andando nos 4 lados (o log diz quantos blocos: a rota da medida sai daqui); (3) o quarto, a igreja e o
 # túnel do metrô que o jogo acha perto da avenida (as fotos e o log: as posições) e um par de estalos em cada (o RT60 do analisa_som.py); (4)
-# a criatura com NoAI a 5 blocos, no túnel. O vento e o clima desligados antes dos estalos (o vento cobre a cauda: o ensaio da E1).
-limite 30
+# a criatura com NoAI a 5 blocos, no túnel; (5) o ar livre à meia-noite e as salas de prova de pedra (a pequena e o galpão): os estalos,
+# os passos tocados, a criatura e o jogador andando. O vento e o clima desligados antes dos estalos (o vento cobre a cauda: o ensaio da E1).
+limite 35
 volume musica 0
 mundo teste_alpha_s1_ensaio 20261003
 comando gamerule doDaylightCycle false
@@ -79,14 +80,85 @@ comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fa
 gravar_som 12 s1e_metro_criatura
 comando kill @e[type=devilsden_criaturas:criatura]
 esperar 40
-# 3. o ar livre: o ermo do FPS de base (289, 338)
+# 3. o ar livre (o ermo do FPS de base, (289, 338)) à meia-noite (a criatura não queima), e as salas de prova feitas ali: a pequena de pedra
+# (9 x 6 x 9 por fora) e o galpão de pedra (31 x 12 x 31); em cada uma, os estalos, 5 passos de pedra tocados e a criatura (só fora e no galpão)
 comando dd ir 289 338 2 0 0
 sincronizar 6000
 esperar 300
+comando time set midnight
 gravar_som 8 s1e_fora fundo
 esperar 20
 comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
 esperar 60
 comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
 esperar 100
+gravar_som 4 s1e_fora_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1e_fora_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+comando fill ~-4 ~-1 ~-4 ~4 ~4 ~4 minecraft:stone hollow
+sincronizar 200
+esperar 20
+gravar_som 8 s1e_sala fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1e_sala_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando fill ~-15 ~-1 ~-15 ~15 ~10 ~15 minecraft:stone hollow
+sincronizar 400
+esperar 20
+gravar_som 8 s1e_galpao fundo
+esperar 20
+comando playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1 1
+esperar 60
+comando playsound minecraft:entity.firework_rocket.blast master @s ~ ~ ~ 1 1
+esperar 100
+gravar_som 4 s1e_galpao_passos fundo
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 10
+comando playsound minecraft:block.stone.step master @s ~ ~ ~ 1 1
+esperar 30
+comando summon devilsden_criaturas:criatura ^ ^ ^5 {NoAI:1b,semente:20261143L,fase:"CACA"}
+gravar_som 12 s1e_galpao_criatura
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 40
+# os passos de verdade no galpão (o jogador andando, no modo sobrevivência)
+sobrevivencia
+gravar_som 8 s1e_galpao_andando fundo
+andar 3 frente
+andar 3 tras
+esperar 40
+comando gamemode creative
 sair
