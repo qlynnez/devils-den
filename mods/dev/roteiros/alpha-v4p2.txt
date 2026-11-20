@@ -15,7 +15,7 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# 1. os GameTests do abrigo (17 lotes, ~4 min)
+# 1. os GameTests do abrigo (19 lotes, ~5 min)
 comando test runall gametestsv4abrigo
 esperar 8000
 comando test clearall 400

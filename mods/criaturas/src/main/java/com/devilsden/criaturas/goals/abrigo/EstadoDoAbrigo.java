@@ -49,10 +49,12 @@ public final class EstadoDoAbrigo {
 	private PathFinder planejador;
 	@Nullable
 	private AvaliadorDaCriatura avaliadorDaBrecha;
+	/** O "nunca" dos tiques abaixo (longe o bastante para a conta não estourar: o agora menos ele cabe num long). */
+	static final long NUNCA = -1_000_000L;
 	/** O tique em que o planejador não achou brecha (o cavar só tenta depois disso). */
-	long semPlanoEm = Long.MIN_VALUE;
+	long semPlanoEm = NUNCA;
 	/** O tique do último cavar ou da última volta pelas flechas (a espera entre um e outro). */
-	long ultimaToca = Long.MIN_VALUE;
+	long ultimaToca = NUNCA;
 
 	/** As contas (os GameTests, o /dd e a V5). */
 	public int batidas;

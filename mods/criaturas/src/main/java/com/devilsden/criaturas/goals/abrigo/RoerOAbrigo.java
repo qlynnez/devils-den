@@ -96,7 +96,7 @@ public class RoerOAbrigo extends Goal {
 			this.estado.semPlanoEm = agora;
 			return false;
 		}
-		this.estado.semPlanoEm = Long.MIN_VALUE;
+		this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
 		return true;
 	}
 

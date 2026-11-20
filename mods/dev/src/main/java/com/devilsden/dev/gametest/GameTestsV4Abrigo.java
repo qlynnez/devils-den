@@ -66,6 +66,10 @@ import net.minecraft.world.phys.Vec3;
  * leva a marca do posto (o mesmo que o jogador pôr: o caminho do item está no {@link #oAnexoGravaOPostoEApagaOQuebrado}). A noite N vai pela
  * ponte provisória ({@code PonteDaEntidade.definirNoite}; no merge com o pacote 1, o {@code setNoite} da entidade).
  * <p>
+ * O SOL (a regra do integrador, 20/11/2026 ~03:35): com o pacote 1, ela se enterra fora da faixa da noite com o céu à vista; o mundo do
+ * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
+ * relógio de antes no fim.
+ * <p>
  * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall gametestsv4abrigo}
  * (o roteiro {@code alpha-v4p2}).
  */
@@ -94,8 +98,20 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		}
 	}
 
-	/** A arena das criaturas (cada uma no seu lote: nenhum teste ao lado ao mesmo tempo). */
+	/** O relógio de antes da noite posta pela {@link #arena} (volta no {@link #tirar}). */
+	private static Long diaAntes;
+
+	/**
+	 * A arena das criaturas (cada uma no seu lote: nenhum teste ao lado ao mesmo tempo): o chão e a NOITE (a regra do integrador, 20/11/2026
+	 * ~03:35: com o sol do pacote 1, fora da faixa da noite e com o céu à vista ela se enterra e sai do mundo; o mundo do GameTest é de dia).
+	 * O relógio de antes volta quando o teste tira o que pôs.
+	 */
 	static void arena(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		if (diaAntes == null) {
+			diaAntes = level.getDayTime();
+		}
+		level.setDayTime(18_000L);
 		chao(a, -8, -8, 16, 24);
 	}
 
@@ -155,6 +171,10 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			} else if (e != null && !e.isRemoved()) {
 				e.discard();
 			}
+		}
+		if (diaAntes != null) {
+			a.getLevel().setDayTime(diaAntes);
+			diaAntes = null;
 		}
 	}
 

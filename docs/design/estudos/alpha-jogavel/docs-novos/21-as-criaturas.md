@@ -351,7 +351,7 @@ textos, os sons provisórios). A seção 3 fica para a caça (a V4, pacote 1).
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
 | a ponte provisória com a entidade | `goals/abrigo/PonteDaEntidade`, `TocaProvisoria` (saem no merge com o pacote 1) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (17 testes; cada um com criatura num lote próprio) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (20 testes: 18 com criatura, cada um num lote próprio; 2 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java` | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
