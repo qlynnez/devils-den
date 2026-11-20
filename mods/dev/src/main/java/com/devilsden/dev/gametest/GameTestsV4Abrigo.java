@@ -512,7 +512,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		a.setBlock(new BlockPos(7, 0, 3), Blocks.CAMPFIRE.defaultBlockState());
 		BlockPos f = a.absolutePos(new BlockPos(7, 0, 3));
 		CriaturaDoVirus c = criatura(a, 0, 0, 7, 0x4A07L, 2);
-		aoFim(a, 500, c);
+		ServerPlayer j = jogador(a, 14.5, 0, 7.5);
+		aoFim(a, 500, c, j);
 		int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
 		BlockPos alvo = a.absolutePos(new BlockPos(14, 0, 7));
 		long[] saiu = {-1};
@@ -524,17 +525,27 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				Node n = p.getNode(i);
 				a.assertFalse(CustosDoCaminho.dentroDoRaio(n.x, n.y, n.z, f.getX(), f.getY(), f.getZ(), raio), "o caminho entra no raio da fogueira");
 			}
-			c.getNavigation().moveTo(p, 1.0);
+			// a caçada (o pacote 1) a leva até o jogador pelo caminho do avaliador nosso; sem ela, o caminho medido mesmo
+			cacar(c, j);
+			if (c.getNavigation().isDone()) {
+				c.getNavigation().moveTo(p, 1.0);
+			}
 			saiu[0] = a.getTick();
+		});
+		a.onEachTick(() -> {
+			if (saiu[0] >= 0) {
+				a.assertFalse(CustosDoCaminho.dentroDoRaio(c.getBlockX(), c.getBlockY(), c.getBlockZ(), f.getX(), f.getY(), f.getZ(), raio),
+						"ela entrou no raio da fogueira acesa");
+			}
 		});
 		a.succeedWhen(() -> {
 			a.assertTrue(saiu[0] >= 0, "ainda não saiu");
-			a.assertTrue(c.position().distanceTo(Vec3.atBottomCenterOf(alvo)) < 1.5, "ainda não chegou ao outro lado");
+			a.assertTrue(c.position().distanceTo(j.position()) < 2.5, "ainda não chegou ao outro lado");
 			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
 			a.assertTrue(av != null && av.medida().maisNos() <= 768, "uma busca passou de 768 nós");
 			medida(String.format(Locale.ROOT, "o corredor com a fogueira (o raio %d): chegou em %d tiques; as buscas: %s", raio, a.getTick() - saiu[0],
 					av.medida()));
-			tirar(a, c);
+			tirar(a, c, j);
 		});
 	}
 
@@ -837,16 +848,17 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_saida", timeoutTicks = 400)
 	public void aSaidaDeEmergencia(GameTestHelper a) {
 		arena(a);
-		for (int z = 2; z <= 12; z++) {
+		// o corredor fechado atrás dela (z 8): o único caminho é pelo alçapão; ela não tem para onde rondar
+		for (int z = 2; z <= 8; z++) {
 			for (int y = 0; y <= 2; y++) {
 				a.setBlock(new BlockPos(3, y, z), PEDRA);
 				a.setBlock(new BlockPos(5, y, z), PEDRA);
-				a.setBlock(new BlockPos(4, y, z), Blocks.AIR);
+				a.setBlock(new BlockPos(4, y, z), z == 8 ? PEDRA : Blocks.AIR.defaultBlockState());
 			}
 		}
 		a.setBlock(new BlockPos(4, 1, 6), Blocks.OAK_TRAPDOOR.defaultBlockState());
 		ServerPlayer j = jogador(a, 4.5, 0, 0.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 11, 0x4A11L, 2);
+		CriaturaDoVirus c = criatura(a, 4, 0, 7, 0x4A11L, 2);
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		a.runAfterDelay(2, () -> c.getNavigation().moveTo(j, 1.0));
