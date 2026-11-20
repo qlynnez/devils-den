@@ -5,6 +5,8 @@ import java.util.Map;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.goals.abrigo.SonsDoAbrigo;
+import com.devilsden.criaturas.noite.SonsDoDiretor;
 import com.devilsden.criaturas.som.CatalogoDosSons.Camada;
 import com.devilsden.criaturas.som.CatalogoDosSons.Som;
 
@@ -33,9 +35,9 @@ import org.jetbrains.annotations.Nullable;
  * Os sons orgânicos são as tomadas gravadas (o ElevenLabs do dono, a reserva CC0): os .ogg, o {@code sounds.json} e os créditos saem da lista
  * {@code lab/criaturas/sons_da_criatura.json} pelo {@code lab/sons_da_criatura.py}. Trocar um som não muda este arquivo (o portão da Q15).
  * <p>
- * <b>Os ganchos de fora</b> (no servidor): o abrigo da V4, pacote 2 ({@link #roer}, {@link #arranhar}) e o diretor da V5
- * ({@link #evento(Som, Camada)} com os {@code DIRETOR_*}). A costura com os ganchos deles (o {@code SonsDoAbrigo.trocar} e o
- * {@code SonsDoDiretor.definir}) entra quando eles estiverem no main: o doc 23, a seção da V6.
+ * <b>Os ganchos de fora</b> (no servidor), costurados no {@link #registrar()} (20/11/2026, depois do 7º expresso): o abrigo da V4, pacote 2
+ * (o {@code SonsDoAbrigo.trocar} com o {@link TocadorDoAbrigo}: o {@link #roer} e o {@link #arranhar} nossos, o resto do mundo) e o diretor da
+ * V5 (o {@code SonsDoDiretor.definir} com os {@code DIRETOR_*}: o chamado, o longe, o aviso e o presságio). O doc 23, a seção da V6.
  */
 public final class SonsDaCriatura {
 	private static final Map<Som, Map<Camada, Holder<SoundEvent>>> EVENTOS = new EnumMap<>(Som.class);
@@ -45,7 +47,10 @@ public final class SonsDaCriatura {
 	private SonsDaCriatura() {
 	}
 
-	/** O registro dos eventos do catálogo (chamado no {@code onInitialize} do mod, nos dois lados). A camada longe tem o alcance fixo de 96. */
+	/**
+	 * O registro dos eventos do catálogo (chamado no {@code onInitialize} do mod, nos dois lados; a camada longe tem o alcance fixo de 96) e a
+	 * costura com os ganchos do diretor (a V5) e do abrigo (a V4, pacote 2).
+	 */
 	public static void registrar() {
 		if (!EVENTOS.isEmpty()) {
 			return;
@@ -64,6 +69,12 @@ public final class SonsDaCriatura {
 			}
 			EVENTOS.put(s, porCamada);
 		}
+		// a costura: o diretor toca os nossos (o volume que ele manda já cobre a distância: a atenuação 16), e o abrigo, o roer e o arranhar
+		SonsDoDiretor.definir(SonsDoDiretor.Som.CHAMADO, evento(Som.DIRETOR_CHAMADO, Camada.LONGE));
+		SonsDoDiretor.definir(SonsDoDiretor.Som.LONGE, evento(Som.DIRETOR_LONGE, Camada.LONGE));
+		SonsDoDiretor.definir(SonsDoDiretor.Som.AVISO, evento(Som.DIRETOR_AVISO, Camada.LONGE));
+		SonsDoDiretor.definir(SonsDoDiretor.Som.PRESSAGIO, evento(Som.DIRETOR_PRESSAGIO, Camada.LONGE));
+		SonsDoAbrigo.trocar(new TocadorDoAbrigo());
 	}
 
 	/** O evento do som na camada (null: o som não tem a camada, ou o registro não rodou). */
@@ -123,9 +134,10 @@ public final class SonsDaCriatura {
 		level.playSound(null, pos, estado.getSoundType().getHitSound(), SoundSource.HOSTILE, 0.6F, 0.55F + level.random.nextFloat() * 0.1F);
 	}
 
-	/** O arranhar na parede (a V4, pacote 2). */
+	/** O arranhar na parede (a V4, pacote 2): o nosso, mais o golpe no material do bloco (o som do jogo por referência, baixo e no tom baixo). */
 	public static void arranhar(Level level, BlockPos pos, BlockState estado) {
 		tocarNoMundo(level, pos, Som.ARRANHAR, 1.0F, 0.85F + level.random.nextFloat() * 0.3F);
+		level.playSound(null, pos, estado.getSoundType().getHitSound(), SoundSource.HOSTILE, 0.5F, 0.5F + level.random.nextFloat() * 0.2F);
 	}
 
 	/** Toca o som (a camada perto) no mundo, para quem está perto (o servidor manda; o alcance é o do evento: 16 × o volume). */
