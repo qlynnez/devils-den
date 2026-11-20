@@ -1,0 +1,337 @@
+# A V2 da Alpha jogável, pacote 2 (20/11/2026): a VARIEDADE NAS CONDIÇÕES REAIS (o pedido da V2, 4.3: a V2 se aprova por esta prancha).
+# 12 PARES de criaturas, cada par a 8 e a 24 blocos, de noite, SEM a visão noturna, no brilho padrão (o gamma 0,5 do options.txt da run):
+# 3 pares pela lua (só a noite), 3 pela tocha a 4 blocos deles, 3 queimando (o Fire) e 3 contra o céu (num tablado de 4 blocos, a câmera
+# no chão olhando para cima). Os pares: os 6 de silhueta mais parecida de longe na prancha do lab (o pior caso, a IoU) e 6 ao acaso. Depois,
+# a vitrine de 48 (as sementes 0 a 47 da prancha do lab) COM a visão noturna, só para a forma. O chão é a areia queimada (o ermo).
+# As sementes e as voltas são as do PartesDaCriaturaTest (semente(i) = i x 0x9E3779B97F4A7C15 + 20261120; a volta mudada em i % 4 == 3).
+# As provas: as fotos v2_*, as linhas "a pose de partida da semente" e "a biblioteca de peças: 64 lidas" do log, nenhum RECUSADA.
+distancia 12
+brilho 0.5
+mundo teste_alpha_v2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando gamerule doFireTick false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode spectator
+comando fill ~-16 ~-1 ~-30 ~16 ~-1 ~24 devilsden_terra:areia_queimada
+comando fill ~-16 ~ ~-30 ~16 ~12 ~24 air
+comando summon marker ~ ~ ~ {Tags:["v2p"]}
+sincronizar 200
+comando time set midnight
+comando effect clear @s minecraft:night_vision
+sincronizar 100
+# o par 1 (lua): as sementes -9102032882290432411 e 4204702121608268205 (o 17 e o 57 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-9102032882290432411L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:4204702121608268205L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par01_lua_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par01_lua_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 2 (lua): as sementes -2691343689429246657 e -1813325318815914726 (o 3 e o 50 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-2691343689429246657L,NoAI:1b,Rotation:[150f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,43B,0B,0B,21B,0B,0B,0B,0B],crosta:27,formato:2,grandes:2,membros:[B;1B,0B,0B,0B,2B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:-1813325318815914726L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par02_lua_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par02_lua_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 3 (lua): as sementes -785323504853744526 e -8224014511677100480 (o 42 e o 64 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-785323504853744526L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:-8224014511677100480L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par03_lua_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par03_lua_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 4 (tocha): as sementes 6018027440444444051 e 6896045811057775982 (o 7 e o 54 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:6018027440444444051L,NoAI:1b,Rotation:[150f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,44B,0B,0B,36B,0B,0B,0B,0B],crosta:40,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,0B,1B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:6896045811057775982L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 minecraft:torch
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par04_tocha_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par04_tocha_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 air
+sincronizar 60
+# o par 5 (tocha): as sementes -392661752416741703 e 8952049438982116382 (o 21 e o 38 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-392661752416741703L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:8952049438982116382L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 minecraft:torch
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par05_tocha_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par05_tocha_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 air
+sincronizar 60
+# o par 6 (tocha): as sementes -3719345503391416857 e -2841327132778084926 (o 11 e o 58 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-3719345503391416857L,NoAI:1b,Rotation:[150f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,0B,0B,0B,30B,0B,0B,0B,50B],crosta:30,formato:2,grandes:2,membros:[B;0B,1B,0B,0B,0B,0B,0B,0B,0B,0B,0B,2B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:-2841327132778084926L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 minecraft:torch
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par06_tocha_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par06_tocha_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run setblock ~ ~ ~-4 air
+sincronizar 60
+# o par 7 (fogo): as sementes 1270680123070595874 e -5925332574664595526 (o 26 e o 82 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:1270680123070595874L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:-5925332574664595526L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..40] run data merge entity @s {Fire:600s}
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par07_fogo_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par07_fogo_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 8 (fogo): as sementes 4990025626482273851 e 5868043997095605782 (o 15 e o 62 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:4990025626482273851L,NoAI:1b,Rotation:[150f,0f],marcas:0b,volta:{cresce:[B;0B,0B,53B,0B,0B,0B,0B,27B,0B,0B,0B,0B],crosta:28,formato:2,grandes:2,membros:[B;0B,0B,2B,0B,0B,0B,1B,2B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:5868043997095605782L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..40] run data merge entity @s {Fire:600s}
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par08_fogo_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par08_fogo_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 9 (fogo): as sementes 4597363874045271028 e -3869328946740255126 (o 36 e o 66 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:4597363874045271028L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:-3869328946740255126L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..40] run data merge entity @s {Fire:600s}
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-8 0 9
+esperar 80
+foto v2_par09_fogo_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.4 ~-24 0 3
+esperar 80
+foto v2_par09_fogo_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 60
+# o par 10 (ceu): as sementes 3962023812520103651 e 4840042183133435582 (o 23 e o 70 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 devilsden_terra:areia_queimada
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~4 ~0 {semente:3962023812520103651L,NoAI:1b,Rotation:[150f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,46B,0B,0B,0B,0B,0B,0B,24B],crosta:36,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,1B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~4 ~0 {semente:4840042183133435582L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-8 0 -24
+esperar 80
+foto v2_par10_ceu_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-24 0 -8
+esperar 80
+foto v2_par10_ceu_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 air
+sincronizar 60
+# o par 11 (ceu): as sementes 92694865759587405 e 6110722306183770336 (o 89 e o 96 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 devilsden_terra:areia_queimada
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~4 ~0 {semente:92694865759587405L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~4 ~0 {semente:6110722306183770336L,NoAI:1b,Rotation:[210f,0f],marcas:0b}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-8 0 -24
+esperar 80
+foto v2_par11_ceu_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-24 0 -8
+esperar 80
+foto v2_par11_ceu_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 air
+sincronizar 60
+# o par 12 (ceu): as sementes 5625365688007441228 e 6503384058620773159 (o 28 e o 75 da prancha do lab)
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 devilsden_terra:areia_queimada
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~4 ~0 {semente:5625365688007441228L,NoAI:1b,Rotation:[150f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~4 ~0 {semente:6503384058620773159L,NoAI:1b,Rotation:[210f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,48B,0B,0B,25B,0B,0B,0B,0B,0B],crosta:22,formato:2,grandes:2,membros:[B;0B,0B,0B,2B,0B,0B,0B,0B,1B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-8 0 -24
+esperar 80
+foto v2_par12_ceu_8
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~0.2 ~-24 0 -8
+esperar 80
+foto v2_par12_ceu_24
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+comando execute at @e[type=marker,tag=v2p,limit=1] run fill ~-5 ~3 ~-3 ~5 ~3 ~3 air
+sincronizar 60
+# a vitrine de 48 com a visão noturna (só a forma): uma fileira de 8 por vez, de frente (o norte) a 9 blocos; no fim, as 48 de cima
+comando effect give @s minecraft:night_vision infinite 0 true
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:20261120L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:-7046029254366092011L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:4354685564957106474L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-2691343689429246657L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,43B,0B,0B,21B,0B,0B,0B,0B],crosta:27,formato:2,grandes:2,membros:[B;1B,0B,0B,0B,2B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:8709371129893951828L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:1663341875507598697L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:-5382687378878754434L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:6018027440444444051L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,44B,0B,0B,36B,0B,0B,0B,0B],crosta:40,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,0B,1B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila1
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:-1028001813941909080L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:-8074031068328262211L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:3326683750994936274L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-3719345503391416857L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,0B,0B,0B,30B,0B,0B,0B,50B],crosta:30,formato:2,grandes:2,membros:[B;0B,1B,0B,0B,0B,0B,0B,0B,0B,0B,0B,2B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:7681369315931781628L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:635340061545428497L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:-6410689192840924634L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:4990025626482273851L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,53B,0B,0B,0B,0B,27B,0B,0B,0B,0B],crosta:28,formato:2,grandes:2,membros:[B;0B,0B,2B,0B,0B,0B,1B,2B,0B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila2
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:-2056003627904079280L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:-9102032882290432411L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:2298681937032766074L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-4747347317353587057L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;31B,0B,0B,0B,0B,41B,0B,0B,0B,0B,0B,0B],crosta:40,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,0B,2B,0B,0B,0B,0B,0B,1B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:6653367501969611428L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:-392661752416741703L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:-7438691006803094834L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:3962023812520103651L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,46B,0B,0B,0B,0B,0B,0B,24B],crosta:36,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,1B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila3
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:-3084005441866249480L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:8316709377456949005L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:1270680123070595874L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-5775349131315757257L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,0B,0B,68B,0B,0B,0B,0B,39B],crosta:21,formato:2,grandes:2,membros:[B;0B,0B,0B,1B,0B,0B,2B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:5625365688007441228L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:-1420663566378911903L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:-8466692820765265034L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:2934021998557933451L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,36B,0B,0B,0B,53B,0B,0B,0B,0B,0B],crosta:22,formato:2,grandes:2,membros:[B;1B,0B,0B,0B,0B,0B,2B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila4
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:-4112007255828419680L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:7288707563494778805L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:242678309108425674L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-6803350945277927457L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,44B,0B,0B,0B,30B,0B,0B,0B,0B],crosta:26,formato:2,grandes:2,membros:[B;0B,0B,1B,2B,0B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:4597363874045271028L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:-2448665380341082103L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:8952049438982116382L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:1906020184595763251L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;47B,0B,0B,0B,0B,0B,0B,0B,0B,0B,20B,0B],crosta:33,formato:2,grandes:2,membros:[B;2B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila5
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~0 {semente:-5140009069790589880L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~0 {semente:6260705749532608605L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~0 {semente:-785323504853744526L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~0 {semente:-7831352759240097657L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,39B,0B,0B,0B,0B,0B,0B,0B,29B],crosta:20,formato:2,grandes:2,membros:[B;0B,0B,0B,2B,0B,0B,0B,0B,0B,1B,0B,2B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~0 {semente:3569362060083100828L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~0 {semente:-3476667194303252303L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~0 {semente:7924047625019946182L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~0 {semente:878018370633593051L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,57B,0B,0B,0B,20B,0B,0B,0B,0B],crosta:29,formato:2,grandes:2,membros:[B;0B,0B,0B,2B,0B,0B,0B,0B,0B,0B,1B,0B],queimas:1,voltas:3}}
+sincronizar 100
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~3 ~-9 0 16
+esperar 70
+foto v2_vn48_fila6
+comando kill @e[type=devilsden_criaturas:criatura,distance=..60]
+sincronizar 40
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~2 {semente:20261120L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~2 {semente:-7046029254366092011L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~2 {semente:4354685564957106474L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~2 {semente:-2691343689429246657L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,43B,0B,0B,21B,0B,0B,0B,0B],crosta:27,formato:2,grandes:2,membros:[B;1B,0B,0B,0B,2B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~2 {semente:8709371129893951828L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~2 {semente:1663341875507598697L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~2 {semente:-5382687378878754434L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~2 {semente:6018027440444444051L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,44B,0B,0B,36B,0B,0B,0B,0B],crosta:40,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,0B,1B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~6 {semente:-1028001813941909080L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~6 {semente:-8074031068328262211L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~6 {semente:3326683750994936274L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~6 {semente:-3719345503391416857L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,0B,0B,0B,30B,0B,0B,0B,50B],crosta:30,formato:2,grandes:2,membros:[B;0B,1B,0B,0B,0B,0B,0B,0B,0B,0B,0B,2B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~6 {semente:7681369315931781628L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~6 {semente:635340061545428497L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~6 {semente:-6410689192840924634L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~6 {semente:4990025626482273851L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,53B,0B,0B,0B,0B,27B,0B,0B,0B,0B],crosta:28,formato:2,grandes:2,membros:[B;0B,0B,2B,0B,0B,0B,1B,2B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~10 {semente:-2056003627904079280L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~10 {semente:-9102032882290432411L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~10 {semente:2298681937032766074L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~10 {semente:-4747347317353587057L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;31B,0B,0B,0B,0B,41B,0B,0B,0B,0B,0B,0B],crosta:40,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,0B,2B,0B,0B,0B,0B,0B,1B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~10 {semente:6653367501969611428L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~10 {semente:-392661752416741703L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~10 {semente:-7438691006803094834L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~10 {semente:3962023812520103651L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,46B,0B,0B,0B,0B,0B,0B,24B],crosta:36,formato:2,grandes:2,membros:[B;0B,0B,0B,0B,2B,1B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~14 {semente:-3084005441866249480L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~14 {semente:8316709377456949005L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~14 {semente:1270680123070595874L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~14 {semente:-5775349131315757257L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,0B,0B,0B,68B,0B,0B,0B,0B,39B],crosta:21,formato:2,grandes:2,membros:[B;0B,0B,0B,1B,0B,0B,2B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~14 {semente:5625365688007441228L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~14 {semente:-1420663566378911903L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~14 {semente:-8466692820765265034L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~14 {semente:2934021998557933451L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,36B,0B,0B,0B,53B,0B,0B,0B,0B,0B],crosta:22,formato:2,grandes:2,membros:[B;1B,0B,0B,0B,0B,0B,2B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~18 {semente:-4112007255828419680L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~18 {semente:7288707563494778805L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~18 {semente:242678309108425674L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~18 {semente:-6803350945277927457L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,44B,0B,0B,0B,30B,0B,0B,0B,0B],crosta:26,formato:2,grandes:2,membros:[B;0B,0B,1B,2B,0B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~18 {semente:4597363874045271028L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~18 {semente:-2448665380341082103L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~18 {semente:8952049438982116382L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~18 {semente:1906020184595763251L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;47B,0B,0B,0B,0B,0B,0B,0B,0B,0B,20B,0B],crosta:33,formato:2,grandes:2,membros:[B;2B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-14 ~0 ~22 {semente:-5140009069790589880L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-10 ~0 ~22 {semente:6260705749532608605L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-6 ~0 ~22 {semente:-785323504853744526L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~-2 ~0 ~22 {semente:-7831352759240097657L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,39B,0B,0B,0B,0B,0B,0B,0B,29B],crosta:20,formato:2,grandes:2,membros:[B;0B,0B,0B,2B,0B,0B,0B,0B,0B,1B,0B,2B],queimas:1,voltas:3}}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~2 ~0 ~22 {semente:3569362060083100828L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~6 ~0 ~22 {semente:-3476667194303252303L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~10 ~0 ~22 {semente:7924047625019946182L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=v2p,limit=1] run summon devilsden_criaturas:criatura ~14 ~0 ~22 {semente:878018370633593051L,NoAI:1b,Rotation:[180f,0f],marcas:0b,volta:{cresce:[B;0B,0B,0B,57B,0B,0B,0B,20B,0B,0B,0B,0B],crosta:29,formato:2,grandes:2,membros:[B;0B,0B,0B,2B,0B,0B,0B,0B,0B,0B,1B,0B],queimas:1,voltas:3}}
+sincronizar 200
+comando execute at @e[type=marker,tag=v2p,limit=1] run tp @s ~ ~13 ~-10 0 38
+esperar 100
+foto v2_vn48_todas
+comando effect clear @s minecraft:night_vision
+sincronizar 60
+esperar 80
+foto v2_noite48_todas
+comando dd criatura contar 64
+sincronizar 100
+sair
