@@ -400,7 +400,7 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 | o acumulado | a barra (40) no piso com menos de 40 de dano nos últimos 100 tiques | caída de 4 a 8 s, o levantar de 1 s (o evento 103), volta |
 | o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele; tudo em 15 a 30 s |
 | o fogo e o calor | qualquer dano de fogo (o fogo, o queimar, a lava, o magma, a bola de fogo), sem esperar a barra; vale até sobre a caída | grita (101), foge (1,5 a 3 s), se enterra (o fogo apaga), some de 45 a 120 s × 0,75 a cada vez na mesma noite (mínimo 20 s), sai da terra perto do alvo; a marca QUEIMADA |
-| o sol | só no mundo Devils Den: o relógio fora da faixa da noite e o céu à vista | grita e se enterra (sai do mundo) |
+| o sol | em qualquer mundo com o dia (a entidade não depende do mundo Devils Den): o relógio fora da faixa da noite (12.600 a 23.459) e o céu à vista dos olhos, conferidos a cada 20 tiques | grita e se enterra (sai do mundo) |
 
 - **A imunidade:** de 8 a 15 s desde a volta, pela mesma classe (o DANO: o acumulado e o grande; o FOGO). Nela, o golpe é "sem efeito": o
   `hurt` devolve falso (sem dano, sem o tranco vermelho, sem recuo) e o evento 105 (o baque surdo da V6) sai no máximo a cada 10 tiques; o
@@ -445,7 +445,16 @@ silenciosa (`silenciosa()`) é para a V6.
 
 - **Os testes sem o jogo:** `gradlew.bat :criaturas:test` (a máquina com os degraus, as contas do fogo e do grande, a visão pela luz, o ângulo
   do flanco, os raios, os números em 10.000 sementes, as fatias dos temperamentos).
-- **Os GameTests:** `gradlew.bat :dev:runGametest` (o trem): os 10 da `GameTestsV4`, cada um num lote próprio (`v4_*`); cada um tira, no
-  começo, as criaturas e os jogadores de teste que outros testes deixaram, e no fim os seus.
+- **Os GameTests:** `gradlew.bat :dev:runGametest` (o trem): os 10 da `GameTestsV4`, cada um num lote próprio (`v4_*`); cada um põe a
+  meia-noite (o mundo do GameTest é de dia, e ao ar livre de dia ela se enterra: o sol), tira, no começo, as criaturas e os jogadores de
+  teste que outros testes deixaram, e no fim os seus. Regra para todo GameTest com criatura ao ar livre: a noite e um lote só dele.
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v4p1` (a meia-noite com o jogador parado, a tocha na mão, o fogo aos pés dela;
   as linhas `[caca]` e `[noite]` do log e as fotos).
+
+### 5.9 O que o medido mostrou (20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| os testes sem o jogo (`:criaturas:test`, a vaga leve, 02:58) | 39 de 39 nas 8 classes: os 16 novos da V4 (`DegrausDoAtordoadoTest` 8, `PercepcaoEEscutaTest` 5, `NumerosDaCacaTest` 3) e os 23 da V0 (a máquina da V0 continua verde com as fases novas) |
+| as faixas em 10.000 sementes | o golpe, a memória, a distância de perder, a presença, as velocidades e o freio na luz dentro das faixas; o golpe de < 3,2 a > 5,8 e a caça de < 5,05 a > 5,75 (variam de verdade); cada temperamento de 5 a 35%, a silenciosa de 5 a 10% |
+| os GameTests (`GameTestsV4`, 10, cada um num lote) | rodam no trem (o build inteiro); o resultado entra aqui na passagem do trem |

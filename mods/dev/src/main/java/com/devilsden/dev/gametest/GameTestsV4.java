@@ -38,7 +38,8 @@ import net.minecraft.world.phys.Vec3;
  * Os GameTests da V4, pacote 1: a caça (a {@code lista-v4p1.md}, a seção 6). A família dev-gt-v4: SÓ o pacote 1 da V4 escreve aqui; o pacote 2
  * (o abrigo) escreve na {@code GameTestsV4Abrigo}.
  * <p>
- * Rodam no trem, depois do build: {@code gradlew.bat :dev:runGametest} (um mundo plano novo, de dia, sem o diretor). CADA TESTE NUM LOTE
+ * Rodam no trem, depois do build: {@code gradlew.bat :dev:runGametest} (um mundo plano novo, de dia, sem o diretor: cada teste põe a
+ * meia-noite, {@link #noite}, porque ao ar livre de dia a criatura se enterra). CADA TESTE NUM LOTE
  * PRÓPRIO (o integrador, 20/11/2026 ~02:35): com as metas da caça, a criatura percebe e caça qualquer jogador em sobrevivência perto, e
  * dois testes no mesmo lote rodam juntos, lado a lado. Cada teste tira, no começo, as criaturas que outros testes deixaram no mundo
  * ({@link #limpar}) e, no fim, as suas.
@@ -90,6 +91,14 @@ public class GameTestsV4 implements FabricGameTest {
 				c.discard();
 			}
 		}
+	}
+
+	/**
+	 * A meia-noite (18.000): o mundo do GameTest é de dia, e a criatura ao ar livre de dia se enterra (o sol, a fraqueza). O relógio vale para
+	 * o mundo todo: por isso cada teste com criatura vai num lote só dele. Daqui ao fim da faixa da noite (23.459) há mais de 5.000 tiques.
+	 */
+	static void noite(GameTestHelper ajudante) {
+		ajudante.getLevel().setDayTime(18_000L);
 	}
 
 	/** O fim do teste: tira as criaturas e os jogadores dele. */
@@ -156,6 +165,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_acumulado", timeoutTicks = 400)
 	public void atordoaPeloAcumuladoEVoltaMudada(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4101L, jogador);
 		limpar(ajudante, c);
@@ -180,6 +190,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_grande", timeoutTicks = 600)
 	public void oDanoGrandeSeEnterraEVolta(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4102L, jogador);
 		limpar(ajudante, c);
@@ -219,6 +230,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_fogo", timeoutTicks = 1200)
 	public void oFogoAtordoaMaisERepeteMenos(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4103L, jogador);
 		limpar(ajudante, c);
@@ -266,6 +278,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_sem_efeito", timeoutTicks = 300)
 	public void oGolpeSemEfeitoNaImunidade(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4104L, jogador);
 		limpar(ajudante, c);
@@ -297,6 +310,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_facho", timeoutTicks = 320)
 	public void recuaDoFachoEFlanqueia(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(4, 1, 4), 0.0F);
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH));
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(4, 1, 9), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA), jogador);
@@ -325,6 +339,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_escudo", timeoutTicks = 500)
 	public void oBoteDesarmaOEscudo(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		AtomicBoolean erguido = new AtomicBoolean(true);
 		ServerPlayer jogador = jogadorDeEscudo(ajudante, erguido);
 		por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
@@ -361,6 +376,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_golpe", timeoutTicks = 200)
 	public void oGolpeComESemArmaduraDeFerro(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 3), 4105L);
 		limpar(ajudante, c);
@@ -401,6 +417,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_velocidade", timeoutTicks = 200)
 	public void aVelocidadeDaCaca(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 44), 180.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 1), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA), jogador);
 		limpar(ajudante, c);
@@ -431,6 +448,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_visao", timeoutTicks = 200)
 	public void agachadoNoEscuroNaoEhAchadoComATochaEh(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		// a sala fechada de pedra (o lado de dentro de x 1..3, y 1..3, z 1..15): a luz 0 lá dentro
 		for (int x = 0; x <= 4; x++) {
 			for (int y = 0; y <= 4; y++) {
@@ -483,6 +501,7 @@ public class GameTestsV4 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_escuta", timeoutTicks = 100)
 	public void oMetalChamaAMadeiraNao(GameTestHelper ajudante) {
 		limpar(ajudante);
+		noite(ajudante);
 		ServerLevel level = ajudante.getLevel();
 		// o jogador longe (fora da visão de 64), só a fonte do barulho
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(20, 1, 90), 0.0F);

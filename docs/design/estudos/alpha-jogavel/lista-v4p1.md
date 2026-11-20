@@ -59,7 +59,7 @@ cobre: a 1ª tarefa do pacote 1 da frente V4 (a caça da criatura da Alpha jogá
 | A-05 | o levantar | a V0 (`LEVANTANDO`, 20 tiques, o evento 103) | depois do A-01; no A-02 e no A-03 o sair da terra faz esse papel | GameTest A-G1 |
 | A-06 | a volta mudada | `Caca.registrarVolta` (na VOLTA da V0) | cada volta escreve a história: `voltas` (a V0), `acumulados`, `grandes`, `fogos` e a `causa` da última; a marca QUEIMADA no 1º fogo; o desenho (a crosta, o toco que vira broto, o broto que cresce) é da V2, que lê essas chaves | GameTest A-G1 a A-G3 |
 | A-07 | retoma o último alvo | `Caca` | na volta, o último alvo (vivo, no mesmo mundo, a ≤ 64 blocos) → a CACA; senão a PROCURA no último ponto | GameTest A-G1, A-G2 |
-| A-08 | o sol | `Caca` | só no mundo Devils Den: o relógio fora da faixa da noite (a `JanelaDaNoite` da V5, só lida) e o céu à vista → o grito e o ENTERRAR (sai do mundo) | JUnit: a conta |
+| A-08 | o sol | `Caca` | em qualquer mundo com o dia: o relógio fora da faixa da noite (a `JanelaDaNoite` da V5, só lida) e o céu à vista → o grito e o ENTERRAR (sai do mundo); os GameTests com criatura ao ar livre põem a noite | os GameTests (de dia, ela se enterraria) |
 
 ## 5. Os temperamentos (o comportamento; o gene é da V2, o som é da V6)
 

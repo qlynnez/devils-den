@@ -15,7 +15,6 @@ import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
-import com.devilsden.terra.DevilsDenTerra;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -47,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
  * IMUNIDADE de 8 a 15 s pela mesma classe (o DANO ou o FOGO) desde a volta, com o golpe "sem efeito" ({@link #imune}).</li>
  * <li><b>A volta mudada</b> ({@link #registrarVolta}): a história na VOLTA da V0 (as voltas, os acumulados, os grandes, os fogos, a última
  * causa) e a marca QUEIMADA; o desenho é da V2. Na volta ela retoma o último alvo ({@link #aoVoltar}).</li>
- * <li><b>O sol</b> (só no mundo Devils Den): fora da faixa da noite e com o céu à vista, grita e se enterra.</li>
+ * <li><b>O sol</b>: fora da faixa da noite do relógio e com o céu à vista, grita e se enterra (sai do mundo).</li>
  * </ul>
  */
 public final class Caca {
@@ -301,9 +300,12 @@ public final class Caca {
 		this.proximoGrito = this.agora + GRITO_MIN + this.c.getRandom().nextInt(GRITO_MAX - GRITO_MIN + 1);
 	}
 
-	/** O sol: só no mundo Devils Den, fora da faixa da noite do relógio e com o céu à vista dos olhos. */
+	/**
+	 * O sol: em qualquer mundo com o dia (a entidade não depende do mundo Devils Den, a regra da V0), o relógio fora da faixa da noite (a
+	 * {@code JanelaDaNoite}) e o céu à vista dos olhos. O GameTest roda de dia no mundo plano: o teste com criatura ao ar livre põe a noite.
+	 */
 	private boolean soNoCeuDeDia() {
-		return this.c.level() instanceof ServerLevel s && DevilsDenTerra.ehMundoDevilsDen(s) && !JanelaDaNoite.podeHaver(s.getDayTime())
+		return this.c.level() instanceof ServerLevel s && !s.dimensionType().hasFixedTime() && !JanelaDaNoite.podeHaver(s.getDayTime())
 				&& s.canSeeSky(BlockPos.containing(this.c.getEyePosition()));
 	}
 
