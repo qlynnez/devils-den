@@ -53,6 +53,13 @@ A linha da porta é a do pacote 1 com a descrição trocada; o pacote 2 acrescen
 - "a música do jogo toca à noite? o que o escuro das ruínas e das cavernas tocam no lugar do ambient.cave?" → [[23-o-som]] (as seções
   1.10 e 1.11).
 | [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2: o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s, as 36 rajadas, o manifesto, a prova dos 10 min pela autocorrelação) e o pacote 2 (o MOTOR no cliente da Atmosfera: o `MotorDoVento` e as classes puras do pacote `vento`, o relógio que para na pausa, a exposição com as paredes, a altura, a tempestade, a noite; a queda pelo Medo, o presságio e o chamado, o contrato com a V5 e a V6; a música do jogo fora à noite, a Q28; o comando de cliente `ddc som`; o humor das ruínas no `mood_sound` dos 5 biomas, `lab/vento/ruina.py`; as provas e o não feito); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
+
+## A V6, os sons da criatura (20/11/2026)
+
+```
+- "como a criatura soa (a voz pelo genoma, as 3 camadas pela distância, a silenciosa, os passos com o material do chão), de onde vêm os
+  sons e como se troca um som (o portão da licença, a Q15)?" → [[23-o-som]] (a seção da V6).
+| [[23-o-som]] | o som da Alpha jogável: nesta versão, os sons da criatura (a V6, 20/11/2026: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma; os passos com o material do chão; as tomadas do ElevenLabs cortadas pelo `lab/sons_da_criatura.py` a partir da lista `lab/criaturas/sons_da_criatura.json`, 159 .ogg com os créditos) e o portão da licença (o `--portao`: o zip publicado só com o sim do dono; a reserva CC0 e a dos sons do jogo por referência) |
 ```
 
 ## A L3, as Ruínas guardam (20/11/2026)
