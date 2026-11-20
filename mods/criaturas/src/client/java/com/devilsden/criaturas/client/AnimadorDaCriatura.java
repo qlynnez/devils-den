@@ -50,6 +50,8 @@ public final class AnimadorDaCriatura {
 	static final long SAL_ESPERA = 0xA1FA_0304L;
 	static final long SAL_BALANCO = 0xA1FA_0305L;
 	static final long SAL_DEBATER = 0xA1FA_0306L;
+	static final long SAL_BALANCO_FORCA = 0xA1FA_0307L;
+	static final long SAL_BALANCO_FASE = 0xA1FA_0308L;
 	/**
 	 * A VITRINE DAS AÇÕES (a prova da V3 no jogo, o roteiro {@code alpha-v3}): a criatura SEM IA (a vitrine do {@code /dd criatura vitrine})
 	 * com o nome {@code dd_acao:<ação>} toca a ação em laço (com {@code :espelho}, a espelhada); {@code dd_acao:rastejar:<blocos/s>} e
@@ -327,8 +329,8 @@ public final class AnimadorDaCriatura {
 			}
 			long h = semente ^ ((long) enc.hashCode() << 17);
 			double hz = 0.4 + 0.3 * Passada.fracao(h, SAL_BALANCO);
-			double amp = Math.toRadians(6.0 + 6.0 * Passada.fracao(h, SAL_BALANCO + 1L));
-			double fase = 2.0 * Math.PI * Passada.fracao(h, SAL_BALANCO + 2L);
+			double amp = Math.toRadians(6.0 + 6.0 * Passada.fracao(h, SAL_BALANCO_FORCA));
+			double fase = 2.0 * Math.PI * Passada.fracao(h, SAL_BALANCO_FASE);
 			double ang = amp * Math.sin(2.0 * Math.PI * hz * agora / 20.0 + fase) * peso;
 			for (int i = 0; i < Math.min(2, cad.length); i++) {
 				q.girarNoMundo(cad[i], noEspacoDaRaiz(rRaiz, Esqueleto.eixoAngulo(new double[] {1, 0, 0}, i == 0 ? ang : -0.6 * ang)));
