@@ -1,7 +1,7 @@
 # A lista da L2: os veículos guardam (a tabela por categoria e por tipo)
 
 atualizado: 20/11/2026
-cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner): a regra do lado do clique e do corte, os compartimentos de cada tipo (por trás e pela frente e pelo lado), a tabela da L0, os lugares da tela, a chance de ter loot (a Q37), o estado que esvazia, o sinal da tampa, a semente, o que fica fora com a razão; os tipos do pacote 2 com a proposta; as provas
+cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner; o pacote 2, o resto: a seção 3): a regra do lado do clique e do corte, os compartimentos de cada tipo (por trás e pela frente e pelo lado), a tabela da L0, os lugares da tela, a chance de ter loot (a Q37), o estado que esvazia, o sinal da tampa, a semente, o que fica fora com a razão; os tipos do pacote 2 com a proposta; as provas
 
 > O que está aqui é **PROPOSTA do agente** (os compartimentos, os cortes, as chances, os lugares), salvo as palavras do dono:
 > "qualquer tipo de veículo pode ter loot dentro dele" (`docs/design/03-alpha-jogavel.md:74`) e o loot "espadas, armadura e comida"
@@ -174,6 +174,18 @@ censo da L0 os conta.
 - **No jogo** (a rodada `alpha-l2`, o mundo `teste_alpha_l2`, a semente 20261003): abrir o porta-malas e o porta-luvas de um de cada
   categoria do pacote 1 (a vitrine), a moto (o banco e o bauleto), a tela que não fecha a 10 s, o sinal da tampa, o quebrar que derrama, e
   a chance medida nos veículos de uma metrópole contra a desta lista.
+- **O pacote 2, na conta** (a vaga leve, 20/11/2026: 20 casos verdes nas 4 classes): o `CompartimentosDoVeiculoTest` (os fora são só os
+  63 sem um dentro; o avião pela altura em 2.070 cliques, com a seção de cabeça para baixo; os trens, os contêineres, as máquinas e as
+  peças por trás e pela frente, com e sem o acessório; 1.420 cliques do pacote 2 em 5 rumos, de rodas e capotados), o
+  `PlanoDoLootTest.oAbertoPeloAcessorioEsvazia` (o aberto pelo acessório e a porta arrancada, a chance 0 e nenhuma tabela em 500 lugares;
+  o queimado, 7%; 642 compartimentos com as tabelas da L0 e a tela que cabe) e o `MiudosQueGuardamTest` (os 20 miúdos classificados; as
+  tabelas do vasculhar; a forma aberta é uma das vazias; a tag).
+- **O pacote 2, no trem** (o `GameTestsL2`): a cabine da locomotiva, a porta do contêiner de 40 e a carreta de contêiner ficam abertas 10 s
+  com o jogador a mais de 5 blocos da ficha; o tonel do jato médio abre o porão (27) por um pedaço de baixo e o bagageiro (18) por um de
+  cima; os miúdos vasculham uma vez (a forma aberta, a marca no anexo, a forma vazia, a chapa que não guarda).
+- **O pacote 2, no jogo** (a rodada `alpha-l2p2`, o mundo `teste_alpha_l2p2`): a vitrine2 cheia por trás e pela frente (e por baixo e por
+  cima); a locomotiva e o contêiner abertos 10 s pelo jogador de verdade; o sinal da porta do contêiner, do cofre e do compactador; os
+  miúdos (40 de cada); o jato médio inteiro clicado por célula (a seção dona); a chance no pátio do aeroporto e no da ferrovia.
 
 ## 5. Os números
 
