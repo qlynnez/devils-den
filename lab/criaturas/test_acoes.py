@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Os testes das ações da criatura (a V3, 20/11/2026; a lista da V3, a prova P-02). Rodar da raiz do projeto:
+
+    python -m pytest lab/criaturas -q -p no:cacheprovider
+
+O que se confere: o assado é da versão atual do trailer; os JSON do mod estão em dia com o assado (o --conferir); cada canal de cada JSON,
+interpolado como o jogo interpola (a CATMULLROM do KeyframeAnimations, com as pontas presas), fica a ≤ 0,5° (a rotação) e ≤ 0,05 px (a
+posição) de cada quadro assado; sem o giro fixo da cabeça nem a quebra do tronco do trailer (o contrato da V2); o bote e o recuo NO LUGAR;
+o fim do levantar igual ao começo do rastejar; o laço do atordoado fecha. A nenhuma virada de junta e o maior passo de junta por quadro são
+do JUnit (o AcoesDaCriaturaTest e o PassadaTest), na conta do jogo.
+"""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from criaturas import acoes as AC  # noqa: E402
+from criaturas import corpo as CP  # noqa: E402
+
+pytestmark = pytest.mark.skipif(not os.path.exists(AC.ASSADO), reason="sem o assado das ações (python lab/criaturas/acoes.py --assar)")
+
+
+@pytest.fixture(scope="module")
+def tr():
+    return CP.trailer()
+
+
+@pytest.fixture(scope="module")
+def assado():
+    return AC.ler_assado()
+
+
+@pytest.fixture(scope="module")
+def jsons():
+    saida = {}
+    for nome in sorted(os.listdir(AC.PASTA_DAS_ACOES)):
+        if nome.endswith(".json"):
+            with open(os.path.join(AC.PASTA_DAS_ACOES, nome), encoding="utf-8") as fh:
+                saida[nome[:-5]] = json.load(fh)
+    return saida
+
+
+def test_o_assado_e_da_versao_atual_do_trailer(tr, assado):
+    assert assado["sha256"] == tr.SHA256
+
+
+def test_os_json_do_mod_estao_em_dia(tr, assado, jsons):
+    gerados = AC.gerar(assado, tr)
+    assert set(gerados) == set(jsons)
+    for nome, dado in gerados.items():
+        with open(os.path.join(AC.PASTA_DAS_ACOES, nome + ".json"), encoding="utf-8") as fh:
+            assert fh.read() == AC.texto_json(dado), nome
+
+
+def _assada(nome, assado, tr):
+    """O assado da ação (o enterrar é o sair da terra invertido) e a ação."""
+    for a in AC.acoes(tr):
+        if a.nome == nome:
+            return assado["acoes"][nome], a
+        if a.inverter_para and a.inverter_para[0] == nome:
+            return AC.invertida(assado["acoes"][a.nome], a.inverter_para[1]), a
+    raise KeyError(nome)
+
+
+def test_o_json_contra_o_assado(tr, assado, jsons):
+    """P-02: todo canal de todo JSON, no tempo de cada quadro assado, como o jogo interpola."""
+    pior = {}
+    for nome, dado in jsons.items():
+        assada, a = _assada(nome, assado, tr)
+        n = assada["q1"] - assada["q0"] + 1
+        for osso, canais in dado["ossos"].items():
+            for canal, chave, tol in (("rotacao", "rotacao", AC.TOL_ROT), ("posicao", "posicao", AC.TOL_POS)):
+                if canal not in canais:
+                    continue
+                quadros = assada[chave][osso]
+                if dado["camada"] == "soma":
+                    quadros = [[x - y for x, y in zip(v, quadros[0])] for v in quadros]
+                ch = [(q[0], tuple(q[1:])) for q in canais[canal]]
+                for i in range(n):
+                    v = AC.avaliar(ch, i / AC.QPS)
+                    e = max(abs(p - q) for p, q in zip(v, quadros[i]))
+                    pior[(nome, canal)] = max(pior.get((nome, canal), 0.0), e)
+                    # o arredondamento do JSON (0,001° e 0,0001 px) entra na conta
+                    assert e <= tol + 2e-3, (nome, osso, canal, i, e)
+    for (nome, canal), e in sorted(pior.items()):
+        print(f"[V3] {nome:14s} {canal:8s} o pior erro contra o assado: {e:.3f}")
+
+
+def test_sem_o_giro_nem_a_quebra_do_trailer(jsons):
+    """O contrato da V2: o giro da cabeça (100° no rastejar) e a quebra do tronco_b (38, 28, 24) vêm do genoma, não das ações."""
+    # o giro do trailer é o ry dele, em volta do eixo de trás: no jogo, o zRot (o 3º ângulo; C·Ry·Cᵀ = Rz)
+    for nome, teto in (("rastejar", 12.0), ("espera", 12.0), ("bote", 40.0), ("aviso", 75.0)):
+        cab = jsons[nome]["ossos"]["cabeca"]["rotacao"]
+        assert max(abs(q[3]) for q in cab) < teto, nome            # o aviso gira por cima até ~72 (o 2º tranco: 101 → 172 no trailer)
+        tb = jsons[nome]["ossos"].get("tronco_b", {}).get("rotacao", [[0, 0, 0, 0]])
+        assert max(max(abs(x) for x in q[1:]) for q in tb) < 35.0, nome
+
+
+def test_o_bote_e_o_recuo_no_lugar(jsons):
+    """A entidade anda sozinha: o quadril não leva o corpo para a frente (o posVec: o 3º número é o y do trailer, para trás)."""
+    for nome in ("bote", "recuo"):
+        pos = jsons[nome]["ossos"]["quadril"]["posicao"]
+        assert min(q[3] for q in pos) >= -2.0 - 1e-3 and max(q[3] for q in pos) <= 3.0 + 1e-3, nome
+
+
+def test_as_pontas_das_acoes_novas(tr, assado):
+    """O levantar acaba no rastejar(0) plantado (a volta ao andar sem salto) e o laço do atordoado fecha."""
+    lev = assado["acoes"]["levantar"]
+    sair = assado["acoes"]["sair_da_terra"]
+    for osso in ("quadril", "tronco_a", "pescoco_a", "cabeca", "mandibula"):
+        assert lev["rotacao"][osso][-1] == pytest.approx(sair["rotacao"][osso][-1], abs=0.05), osso
+    at = assado["acoes"]["atordoado"]
+    i0, i1 = 11, 47
+    for osso, v in at["rotacao"].items():
+        assert v[i0] == pytest.approx(v[i1], abs=0.05), osso

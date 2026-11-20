@@ -161,9 +161,11 @@ class PassadaTest {
 						int[] cad = ep.cadeia(apo.encaixe());
 						int punho = ep.punho(apo.encaixe());
 						double comp = comprimento(ep.esq, cad, punho);
-						double sk = Passada.passoDoApoio(sEf, comp);
+						double[] o = ep.esq.pivo(cad[0]);
+						double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rr), new double[] {o[0] - pr[0], o[1] - pr[1], o[2] - pr[2]});
+						double[] casa = new double[3];
+						double sk = Passada.aoAlcance(Passada.casa(apo.encaixe(), true), ombro, comp, sEf, casa);
 						double nk = Passada.noChaoDoApoio(p.noChao(), sEf, sk);
-						double[] casa = Passada.casa(apo.encaixe(), true);
 						if (apo.manco()) {
 							a[0] = casa[0];
 							a[1] = casa[1] - 2.0 * p.altura();

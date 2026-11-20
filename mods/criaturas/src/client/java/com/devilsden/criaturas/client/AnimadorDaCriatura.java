@@ -279,9 +279,22 @@ public final class AnimadorDaCriatura {
 				if (Double.isNaN(s.comprimentos[k])) {
 					s.comprimentos[k] = comprimento(q, cad, punho);
 				}
-				double sk = Passada.passoDoApoio(s.sAtual, s.comprimentos[k]);
-				double nk = Passada.noChaoDoApoio(passo.noChao(), s.sAtual, sk);
-				Passada.alvo(s.u, ap.fase(), nk, sk * s.wAndar, passo.altura() * s.wAndar, casa, a);
+				// a casa e o passo ao alcance do ombro de agora, alisados (o ombro balança com a bacia: nada de tremer)
+				double[] o = q.pivo(cad[0]);
+				double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rRaiz), new double[] {o[0] - pRaiz[0], o[1] - pRaiz[1], o[2] - pRaiz[2]});
+				double[] aj = new double[3];
+				double sk = Passada.aoAlcance(casa, ombro, s.comprimentos[k], s.sAtual, aj);
+				if (s.casasAj[k] == null) {
+					s.casasAj[k] = aj;
+					s.passos[k] = sk;
+				} else {
+					for (int i = 0; i < 3; i++) {
+						s.casasAj[k][i] += (aj[i] - s.casasAj[k][i]) * 0.1;
+					}
+					s.passos[k] += (sk - s.passos[k]) * 0.1;
+				}
+				double nk = Passada.noChaoDoApoio(passo.noChao(), s.sAtual, s.passos[k]);
+				Passada.alvo(s.u, ap.fase(), nk, s.passos[k] * s.wAndar, passo.altura() * s.wAndar, s.casasAj[k], a);
 			}
 			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1], a[2]);
 			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
@@ -400,6 +413,9 @@ public final class AnimadorDaCriatura {
 		double[][] polos = new double[0][];
 		/** O comprimento da cadeia de cada apoio (px; NaN até o 1º quadro com o esqueleto). */
 		double[] comprimentos = new double[0];
+		/** A casa ao alcance (alisada) e o meio passo de cada apoio. */
+		double[][] casasAj = new double[0][];
+		double[] passos = new double[0];
 		List<String> soltos = List.of();
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
@@ -445,6 +461,8 @@ public final class AnimadorDaCriatura {
 			this.polos = new double[esc.apoios().size()][];
 			this.comprimentos = new double[esc.apoios().size()];
 			java.util.Arrays.fill(this.comprimentos, Double.NaN);
+			this.casasAj = new double[esc.apoios().size()][];
+			this.passos = new double[esc.apoios().size()];
 			for (int k = 0; k < esc.apoios().size(); k++) {
 				String enc = esc.apoios().get(k);
 				this.casas[k] = Passada.casa(enc, esc.doTrailer().getOrDefault(enc, true));

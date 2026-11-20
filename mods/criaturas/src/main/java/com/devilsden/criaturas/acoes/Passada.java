@@ -202,6 +202,45 @@ public final class Passada {
 		return Math.max(0.5, Math.min(sEf, ALCANCE_DO_PASSO * comprimento));
 	}
 
+	/** O alcance usado da cadeia: a casa fica a até {@link #CASA_NO_ALCANCE} do comprimento, os extremos do passo a até {@link #PASSO_NO_ALCANCE}. */
+	public static final double CASA_NO_ALCANCE = 0.88;
+	public static final double PASSO_NO_ALCANCE = 0.97;
+
+	/**
+	 * A casa e o passo AO ALCANCE da cadeia (o ombro no espaço da raiz, como o quadro o pôs; o comprimento da cadeia): a casa que passa de
+	 * {@link #CASA_NO_ALCANCE} do comprimento vem para o ombro, no chão (o X e o Z na direção dela; o Y fica); e o meio passo é o que os dois
+	 * extremos (Z ± S) alcançam a {@link #PASSO_NO_ALCANCE}, preso entre 0,5 e {@code sEf}. As casas do trailer ({@code criatura.py:480})
+	 * passam do alcance de alguns braços no rastejar (o Blender esticava a cadeia): aqui o apoio pisa onde o braço chega.
+	 *
+	 * @param saida a casa ajustada (X, Y, Z)
+	 * @return o meio passo do apoio
+	 */
+	public static double aoAlcance(double[] casa, double[] ombro, double comprimento, double sEf, double[] saida) {
+		double dx = casa[0] - ombro[0];
+		double dy = casa[1] - ombro[1];
+		double dz = casa[2] - ombro[2];
+		saida[0] = casa[0];
+		saida[1] = casa[1];
+		saida[2] = casa[2];
+		double alvo = CASA_NO_ALCANCE * comprimento;
+		if (dx * dx + dy * dy + dz * dz > alvo * alvo) {
+			double h2 = alvo * alvo - dy * dy;
+			double h = Math.sqrt(dx * dx + dz * dz);
+			if (h2 > 0.0 && h > 1e-6) {
+				double k = Math.sqrt(h2) / h;
+				saida[0] = ombro[0] + dx * k;
+				saida[2] = ombro[2] + dz * k;
+			}
+		}
+		double ex = saida[0] - ombro[0];
+		double ey = saida[1] - ombro[1];
+		double ez = saida[2] - ombro[2];
+		double r = PASSO_NO_ALCANCE * comprimento;
+		double m2 = r * r - ex * ex - ey * ey;
+		double margem = m2 > 0.0 ? Math.sqrt(m2) - Math.abs(ez) : 0.0;
+		return Math.max(0.5, Math.min(sEf, margem));
+	}
+
 	/** O tempo no chão do apoio de passo {@code sK}: noChao × sK / sEf (a mesma volta D para todos). */
 	public static double noChaoDoApoio(double noChao, double sEf, double sK) {
 		return sEf <= 1e-9 ? noChao : noChao * sK / sEf;
