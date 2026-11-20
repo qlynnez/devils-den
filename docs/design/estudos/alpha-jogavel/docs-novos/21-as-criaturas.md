@@ -1161,4 +1161,4 @@ lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `creditos
 |---|---|
 | a V2 | a voz do genoma (o tom, a faixa, o ritmo, o passo, o timbre da família, o alarme) e a silenciosa pelo `JeitoDaCaca.de(genoma)` |
 | a V4, pacote 1 | os eventos 104 (o recuo) e 105 (o sem efeito); as fases FUGINDO e SUMIDA |
-| a V4, pacote 2, e a V5 | o roer, o arranhar e os 4 sons do diretor; a costura com o `SonsDoAbrigo` e o `SonsDoDiretor` (o doc 23, V6.10) |
+| a V4, pacote 2, e a V5 | o roer, o arranhar e os 4 sons do diretor; a costura com o `SonsDoAbrigo` e o `SonsDoDiretor`, feita em 20/11/2026 (o doc 23, V6.10) |

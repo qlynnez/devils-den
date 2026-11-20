@@ -581,8 +581,9 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
 | a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
 | a S2 (o vento) | — | o silêncio antes da caçada é dela (pelo `Medo`) |
 
-**A costura com o abrigo e o diretor** (quando a V4, pacote 2, e a V5 estiverem no main; os ganchos deles são `SonsDoAbrigo.trocar` e
-`SonsDoDiretor.definir`, que não existem no main de hoje). No fim do `SonsDaCriatura.registrar()`:
+**A costura com o abrigo e o diretor** (FEITA em 20/11/2026, depois do merge do 7º expresso, `394d241e`, que trouxe a V4, pacote 2, e a
+V5; os contratos deles são o `SonsDoAbrigo.trocar` e o `SonsDoDiretor.definir`, e os arquivos deles não mudam). No fim do
+`SonsDaCriatura.registrar()`:
 
 ```java
 SonsDoDiretor.definir(SonsDoDiretor.Som.CHAMADO, evento(Som.DIRETOR_CHAMADO, Camada.LONGE));
@@ -592,8 +593,8 @@ SonsDoDiretor.definir(SonsDoDiretor.Som.PRESSAGIO, evento(Som.DIRETOR_PRESSAGIO,
 SonsDoAbrigo.trocar(new TocadorDoAbrigo());
 ```
 
-e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos; o resto são sons do mundo, a porta, a terra e a fogueira, e
-ficam os do `SonsDoAbrigo.PROVISORIO`):
+e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos, cada um com o golpe no material do bloco por baixo, o som do jogo
+por referência; o resto são sons do mundo, a porta, a terra e a fogueira, e ficam os do `SonsDoAbrigo.PROVISORIO`):
 
 ```java
 final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
@@ -609,7 +610,8 @@ final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 }
 ```
 
-O compilador decide na hora da costura (as assinaturas são as do ramo `alpha-v4p2` em 20/11/2026, `67037365`).
+O compilador conferiu (o `:criaturas:compileJava` com o main de `394d241e`). Com a costura, o diretor deixa de escrever "(mudo até a V6)" no
+registro da noite: o chamado, o aviso, o som longe e o presságio tocam os nossos.
 
 ### V6.11 O prompt de mais tomadas (para o dono)
 
