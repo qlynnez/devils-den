@@ -1,7 +1,7 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
-atualizado: 03/10/2026
-cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede e client, os mixins ChuvaNoChao, Neblina, Tremor e CeuNublado), lab/gera_sons.py e a parte da Atmosfera em lab/gera_texturas.py
+atualizado: 20/11/2026
+cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede e client, os mixins ChuvaNoChao, Neblina, Tremor e CeuNublado), lab/gera_sons.py (com lab/vento/: o vento que não se repete da Alpha, os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
 # A atmosfera (mod Atmosfera)
@@ -117,6 +117,14 @@ A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
   - `vento.ogg`, 12 s, o fundo, que emenda sem pulo;
   - `rajada_1..3.ogg`, as rajadas;
   - `tremor_1..2.ogg`, o ronco. Tem corpo entre 90 e 260 Hz para soar em caixa de notebook.
+- **O vento que não se repete** (a S2 da Alpha jogável, o pacote 1, 20/11/2026): o `python lab/gera_sons.py vento` (a
+  síntese em `lab/vento/sintese.py`) escreve em `sounds/vento/` as 4 camadas que o motor do cliente (o pacote 2 da S2) vai tocar
+  e misturar: a cama (24 segmentos estéreo de 20 a 40 s, `ambient.vento.cama.NN`), as gêmeas de dentro, abafadas
+  (`ambient.vento.dentro.NN`), o assobio (os laços de 31, 37 e 43 s, `ambient.vento.assobio.P`) e as rajadas (36, com posição:
+  `vento.rajada.NN` e a família `vento.rajada`), mais o `sounds/vento/manifesto.json` (as durações, os alvos de loudness e as
+  regras do motor). **Até o pacote 2, nada toca esses sons:** o fundo segue o `vento.ogg` no laço do bioma, e os 6 sons de hoje
+  saem do gerador iguais byte a byte. O como e as provas estão no doc do som,
+  `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md` (até a Q8).
 - **As partículas:** areia (grão pequeno e rápido), poeira (maior e lenta) e cinza (floco escuro
   que cai). Uma classe só, ParticulaAoVento, com texturas nossas de 8×8.
 - **O tremor da câmera** (TremorMixin) gira e desloca a câmera com ondas rápidas antes do
@@ -160,5 +168,8 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
 - **Até onde se vê com cada efeito:** as constantes VISAO_* do Ceu.
 - **Dano e ritmo da chuva:** ChuvaAcida (DANO, INTERVALO).
 - **Novo bioma com chuva ou tempestade:** basta pô-lo na tag; nenhum código muda.
+- **Os sons:** o `python -m pytest lab/vento -q -p no:cacheprovider` confere os 6 de hoje byte a byte, o vento novo contra o
+  manifesto e o sounds.json, e a prova dos 10 min (a autocorrelação). Bioma novo na tag `vento`: ganha a linha dele na `PALETA` do
+  `lab/vento/sintese.py` (o teste cobra).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

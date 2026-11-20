@@ -78,4 +78,11 @@ A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a 
 - "que som toca cada material (o passo, o quebrar, o abrir e o fechar), e como se mede?" → [[23-o-som]] (as seções "Os materiais" e
   "O som medido").
 | [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026; a S0): o material de cada bloco (o `lab/materiais_da_decoracao.py`: a estimativa pelos modelos, os ajustes, as 5 dúvidas do dono, as Ruínas e o Carro, as camadas finas; a tabela `.tsv`) e o som de cada material no núcleo (o `SonsDosMateriais`: os 10 SoundTypes do jogo e os 5 nossos, o abrir e o fechar, as tags `devilsden_nucleo:som/*`, o material de um estado; o `SomDoEstado`), o `MateriaisDaMobilia` gerado, as Ruínas e o Carros pelo material, a tag do passo das camadas finas e a medida da fonte (o `lab/som_dos_materiais.py`) |
+
+## A S2, o pacote 1: o gerador do vento (20/11/2026)
+
+```
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e o que o motor do cliente toca?" → [[23-o-som]] (a seção 1).
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): nesta versão, o vento que não se repete da S2, o pacote 1 (o gerador `lab/gera_sons.py vento` com `lab/vento/`: a cama de 24 segmentos estéreo de 20 a 40 s com as pontas de potência igual, as 24 gêmeas de dentro abafadas com as mesmas lufadas, o assobio em laços circulares de 31, 37 e 43 s, as 36 rajadas com posição; o manifesto e os 88 eventos do sounds.json; a prova dos 10 min pela autocorrelação; a costura com o motor do pacote 2); a S0 (o som de cada material) e a S1 (o eco) escrevem as seções delas |
 ```
