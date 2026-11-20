@@ -142,12 +142,23 @@ class PassadaTest {
 		String pior = "";
 		String ondeMaior = "";
 		List<String> relato = new ArrayList<>();
-		for (char forma : new char[] {'a', 'b', 'c'}) {
-			EsqueletoDoPlano ep = new EsqueletoDoPlano(AcoesDaCriaturaTest.plano(forma));
-			for (long s = 1; s <= 100; s++) {
+		Map<String, com.devilsden.criaturas.corpo.Peca> bib = PartesDaCriaturaTest.biblioteca();
+		for (char forma : new char[] {'a', 'b', 'c', 'V'}) {
+			for (long s = 1; s <= (forma == 'V' ? 300 : 100); s++) {
 				Genoma g = Genomas.sortear(s * 15485863L + forma);
+				net.minecraft.nbt.CompoundTag volta = new net.minecraft.nbt.CompoundTag();
+				// 'V': a árvore INTEIRA do indivíduo (o corpo, as famílias e os braços da V2: a MontagemDoFenotipo), a do jogo de agora
+				EsqueletoDoPlano ep = new EsqueletoDoPlano(forma == 'V'
+						? com.devilsden.criaturas.corpo.Montagem.montar(bib, com.devilsden.criaturas.corpo.Receitas.de(g, volta),
+								r -> com.devilsden.criaturas.corpo.MontagemDoFenotipo.montar(r, g, volta))
+						: AcoesDaCriaturaTest.plano(forma));
 				Genoma.Passo p = g.passo();
-				Passada.Escolha esc = Passada.escolher(g, Fenotipo.de(g), enc -> ep.cadeia(enc) != null && ep.visivel(ep.esq.nome(ep.cadeia(enc)[0])));
+				Fenotipo fen = Fenotipo.de(g, volta);
+				Map<String, Boolean> dt = new java.util.HashMap<>();
+				for (Fenotipo.Braco b : fen.bracos()) {
+					dt.put(b.encaixe(), forma != 'V' || b.doTrailer());
+				}
+				Passada.Escolha esc = Passada.escolher(g, fen, enc -> ep.cadeia(enc) != null && ep.visivel(ep.esq.nome(ep.cadeia(enc)[0])));
 				List<Passada.Apoio> ap = Passada.fases(esc.apoios(), p.ordem(), esc.manco(), g.semente());
 				double v = 5.0;
 				double vPx = Passada.emPx(v, g.escala());
@@ -183,7 +194,10 @@ class PassadaTest {
 						double[] o = ep.esq.pivo(cad[0]);
 						double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rr), new double[] {o[0] - pr[0], o[1] - pr[1], o[2] - pr[2]});
 						double[] casa = new double[3];
-						double sk = Passada.aoAlcance(Passada.casa(apo.encaixe(), true), ombro, comp, sEf, casa);
+						double sk = Passada.aoAlcance(Passada.casa(apo.encaixe(), dt.getOrDefault(apo.encaixe(), true)), ombro, comp, sEf, casa);
+						if (sk < 0.0) {
+							continue;
+						}
 						double nk = Passada.noChaoDoApoio(p.noChao(), sEf, sk);
 						if (apo.manco()) {
 							a[0] = casa[0];
@@ -242,7 +256,7 @@ class PassadaTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[V3] o rastejar a 5 blocos/s (300 genomas, 3 voltas, 60 qps): o punho a %.3f px do alvo alcançável (%d), "
+		System.out.printf(Locale.ROOT, "[V3] o rastejar a 5 blocos/s (300 genomas no corpo do trailer e 300 na árvore inteira, 3 voltas, 60 qps): o punho a %.3f px do alvo alcançável (%d), "
 				+ "o maior passo de junta por quadro %.1f cm (a 24 qps: ~%.1f cm), %d viradas%n", erroMax, alcancaveis, maior * EsqueletoDoPlano.CM,
 				maior * EsqueletoDoPlano.CM * 2.5, viradas);
 		System.out.println("[V3] o maior passo de junta do rastejar: " + ondeMaior);

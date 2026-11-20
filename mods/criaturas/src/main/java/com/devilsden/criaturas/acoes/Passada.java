@@ -204,6 +204,8 @@ public final class Passada {
 
 	/** O alcance usado da cadeia: a casa fica a até {@link #CASA_NO_ALCANCE} do comprimento, os extremos do passo a até {@link #PASSO_NO_ALCANCE}. */
 	public static final double CASA_NO_ALCANCE = 0.88;
+	/** O chão mais longe (na vertical, × o comprimento da cadeia) que um apoio ainda pisa. */
+	public static final double CHAO_NO_ALCANCE = 0.9;
 	public static final double PASSO_NO_ALCANCE = 0.97;
 
 	/**
@@ -213,12 +215,17 @@ public final class Passada {
 	 * passam do alcance de alguns braços no rastejar (o Blender esticava a cadeia): aqui o apoio pisa onde o braço chega.
 	 *
 	 * @param saida a casa ajustada (X, Y, Z)
-	 * @return o meio passo do apoio
+	 * @return o meio passo do apoio; NEGATIVO se o chão está longe demais na vertical ({@link #CHAO_NO_ALCANCE} do comprimento): o braço não
+	 *         pisa (o curto da barriga, o broto), fica no jeito dele
 	 */
 	public static double aoAlcance(double[] casa, double[] ombro, double comprimento, double sEf, double[] saida) {
 		double dx = casa[0] - ombro[0];
 		double dy = casa[1] - ombro[1];
 		double dz = casa[2] - ombro[2];
+		if (Math.abs(dy) > CHAO_NO_ALCANCE * comprimento) {
+			System.arraycopy(casa, 0, saida, 0, 3);
+			return -1.0;
+		}
 		saida[0] = casa[0];
 		saida[1] = casa[1];
 		saida[2] = casa[2];

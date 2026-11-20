@@ -343,6 +343,9 @@ public final class AnimadorDaCriatura {
 				double[] ombro = Esqueleto.aplicar(Esqueleto.transposta(rRaiz), new double[] {o[0] - pRaiz[0], o[1] - pRaiz[1], o[2] - pRaiz[2]});
 				double[] aj = new double[3];
 				double sk = Passada.aoAlcance(casa, ombro, s.comprimentos[k], s.sAtual, aj);
+				if (sk < 0.0) {
+					continue;                                // o chão longe demais: o braço não pisa (fica no jeito dele)
+				}
 				if (s.casasAj[k] == null) {
 					s.casasAj[k] = aj;
 					s.passos[k] = sk;

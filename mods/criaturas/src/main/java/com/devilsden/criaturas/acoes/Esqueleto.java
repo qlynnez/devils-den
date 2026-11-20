@@ -38,8 +38,11 @@ public final class Esqueleto {
 	final double[][] rot;
 	final double[][] mat;
 	final double[][] piv;
-	/** O seno de 8°: abaixo disso a junta é reta (sem plano de dobra). */
-	public static final double DOBRA_MINIMA = Math.sin(Math.toRadians(8.0));
+	/**
+	 * O seno de 20°: abaixo disso a junta conta como reta para a "virada" (a junta que passa pelo reto troca o lado da dobra sem salto; a
+	 * que vira dobrada de verdade, de um quadro ao outro, é o defeito).
+	 */
+	public static final double DOBRA_MINIMA = Math.sin(Math.toRadians(20.0));
 	private final double[] r9 = new double[9];
 	private final double[] m9 = new double[9];
 
@@ -276,8 +279,8 @@ public final class Esqueleto {
 	/**
 	 * A normal do plano de dobra de cada junta de uma cadeia (os pivôs dos segmentos e o punho): o produto vetorial dos dois pedaços em volta da
 	 * junta (o {@code checar_movimento} do trailer). Uma normal que inverte de um quadro ao outro (o produto escalar &lt; −0,3) é o braço que
-	 * "virou". A junta quase reta (dobrada menos de 8°: o seno abaixo de {@link #DOBRA_MINIMA}) dá 0: o plano dela não existe, e a normal
-	 * pula com qualquer meio grau (a perna esticada de pé).
+	 * "virou". A junta pouco dobrada (menos de 20°: o seno abaixo de {@link #DOBRA_MINIMA}) dá 0: o plano dela mal existe, e a normal pula
+	 * com qualquer meio grau (a perna esticada de pé) ou gira inteira quando a junta passa pelo reto (o braço que estica e dobra de novo).
 	 */
 	public double[][] normais(int[] segmentos, int punho) {
 		int n = segmentos.length;
