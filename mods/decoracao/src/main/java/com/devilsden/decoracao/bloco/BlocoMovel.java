@@ -3,20 +3,28 @@ package com.devilsden.decoracao.bloco;
 import java.util.Locale;
 import java.util.Map;
 
+import com.devilsden.decoracao.MateriaisDaMobilia;
 import com.devilsden.decoracao.Mobilia;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Formas;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -117,6 +125,32 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 	@Override
 	public VoxelShape getCollisionShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
 		return this.mobilia.semColisao() ? Shapes.empty() : super.getCollisionShape(estado, mundo, pos, contexto);
+	}
+
+	/**
+	 * O SOM do estado (a R-A2 da Alpha, 19/11/2026; o molde: o DecoratedPotBlock do jogo, que muda o som pelo estado): o material da variante
+	 * desenhada (MateriaisDaMobilia, que a S0 enche) no SoundType do núcleo (SonsDosMateriais). Hoje, o mesmo de antes em todo estado: a
+	 * madeira soa WOOD; o resto, METAL. O passo, o quebrar, o pôr e o bater leem daqui (BlockBehaviour.BlockStateBase.getSoundType).
+	 */
+	@Override
+	public SoundType getSoundType(BlockState estado) {
+		return SonsDosMateriais.tipo(MateriaisDaMobilia.material(this.mobilia, variante(estado)));
+	}
+
+	/**
+	 * O USO (o clique com o botão direito; a R-A2 da Alpha, 19/11/2026): o do jeito de guardar do móvel (GuardaDaMobilia), pelo UsoDaMobilia, que
+	 * a L1 enche (o VASCULHAR e a CAMA). Hoje nenhum móvel sem ficha faz nada: PASS, o mesmo do Block do jogo. O guardado abre a tela no
+	 * BlocoGuardado e no BlocoGuardadoDuplo, que não passam por aqui.
+	 */
+	@Override
+	@SuppressWarnings("deprecation")
+	public InteractionResult use(BlockState estado, Level mundo, BlockPos pos, Player jogador, InteractionHand mao, BlockHitResult acerto) {
+		return UsoDaMobilia.usar(this, estado, mundo, pos, jogador, mao, acerto);
+	}
+
+	/** A VARIANTE desenhada do estado (a parte 2; 0 no móvel sem variante). */
+	public static int variante(BlockState estado) {
+		return estado.hasProperty(BlocoMovelComVariante.VARIANTE) ? estado.getValue(BlocoMovelComVariante.VARIANTE) : 0;
 	}
 
 	/** O estado do móvel: o rumo (0 norte, 1 leste, 2 sul, 3 oeste) e o estado. */

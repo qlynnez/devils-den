@@ -1,6 +1,7 @@
 package com.devilsden.decoracao.bloco;
 
 import com.devilsden.decoracao.BlocosDaDecoracao;
+import com.devilsden.decoracao.GuardaDaMobilia;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -24,9 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * O INVENTÁRIO do móvel guardado (a 3ª leva da decoração, 16/10/2026): 27 lugares, a tabela de loot sorteada na primeira vez que alguém
  * abre (a mesma do baú que a Construcao tinha posto: o Mobiliar passa a tabela e a semente), o som de abrir e de fechar (o do barril: a
  * porta de madeira ou de metal). O molde é o BarrelBlockEntity do jogo (1.20.1), sem a propriedade OPEN.
+ * <p>
+ * O TAMANHO pelo móvel (a R-A2 da Alpha, 19/11/2026): os lugares saem do GuardaDaMobilia (hoje 27 em todos), no getContainerSize, ao nascer
+ * e no load. O menu (a tela de 3 fileiras) e o isOwnContainer ficam: são da L1, que põe o menu de cada tamanho.
  */
 public class GuardadoBlockEntity extends RandomizableContainerBlockEntity {
-	private NonNullList<ItemStack> itens = NonNullList.withSize(27, ItemStack.EMPTY);
+	private NonNullList<ItemStack> itens;
 	private final ContainerOpenersCounter abertos = new ContainerOpenersCounter() {
 		@Override
 		protected void onOpen(Level mundo, BlockPos pos, BlockState estado) {
@@ -50,6 +54,7 @@ public class GuardadoBlockEntity extends RandomizableContainerBlockEntity {
 
 	public GuardadoBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosDaDecoracao.TIPO_GUARDADO, pos, estado);
+		this.itens = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
 	}
 
 	@Override
@@ -69,9 +74,11 @@ public class GuardadoBlockEntity extends RandomizableContainerBlockEntity {
 		}
 	}
 
+	/** Os lugares do móvel (o GuardaDaMobilia); o bloco que não é móvel, ou o móvel sem ficha, fica com os 27 de antes. */
 	@Override
 	public int getContainerSize() {
-		return 27;
+		int lugares = this.getBlockState().getBlock() instanceof BlocoMovel b ? GuardaDaMobilia.lugares(b.mobilia) : 0;
+		return lugares > 0 ? lugares : GuardaDaMobilia.LUGARES_DE_HOJE;
 	}
 
 	@Override

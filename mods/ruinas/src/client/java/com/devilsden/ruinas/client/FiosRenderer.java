@@ -2,6 +2,7 @@ package com.devilsden.ruinas.client;
 
 import org.joml.Matrix4f;
 
+import com.devilsden.nucleo.client.Desenho;
 import com.devilsden.ruinas.BlocosDaEnergia;
 import com.devilsden.ruinas.bloco.FiosBlockEntity;
 import com.devilsden.ruinas.estrada.FichaDosFios;
@@ -307,14 +308,16 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		return true;
 	}
 
+	/** A maior (a das torres) vezes o fator dos FIOS no Desenho do núcleo (a R-A2 da Alpha, 19/11/2026; a G3 escreve; hoje 1,0: os 256). */
 	@Override
 	public int getViewDistance() {
-		return 256;
+		return Desenho.distancia(Desenho.Tipo.FIOS, 256);
 	}
 
+	/** Os 256 blocos nas torres e os 128 nos postes, vezes o fator dos FIOS no Desenho do núcleo (hoje 1,0: as de sempre). */
 	@Override
 	public boolean shouldRender(FiosBlockEntity be, net.minecraft.world.phys.Vec3 camera) {
-		double limite = be.getBlockState().is(BlocosDaEnergia.PONTA_DA_TORRE) ? 256 : 128;
+		double limite = Desenho.distancia(Desenho.Tipo.FIOS, be.getBlockState().is(BlocosDaEnergia.PONTA_DA_TORRE) ? 256.0 : 128.0);
 		return net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, limite);
 	}
 }
