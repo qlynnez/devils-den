@@ -13,6 +13,11 @@ import net.minecraft.world.level.block.SoundType;
  * do som (§7.4 e §7.5): os SoundTypes do jogo primeiro, os nossos com os eventos do jogo em outro tom, o abrir e o fechar por material.
  * Quem chama: o registro da decoração e o BlocoMovel ({@link #tipo}, a R-A2); a L1, a L2 e a L3 no abrir ({@link #abrir} e
  * {@link #fechar}). Ninguém mais escreve aqui.
+ * <p>
+ * ⚠ Os {@code SoundEvent} e os {@code SoundType} novos (a S0) ficam em campos {@code static final} DESTA classe: a JVM os cria na 1ª
+ * chamada a ela, venha de qualquer mod, e essa chamada acontece ainda no início dos mods (o registro dos blocos da decoração chama o
+ * {@link #tipo}, pelo gancho da R-A2), antes de os registros fecharem. Nada de registrar som num método chamado depois, nem de guardar o SoundType em outra
+ * classe: a ordem de início dos mods, a Fabric não garante.
  */
 public final class SonsDosMateriais {
 	private SonsDosMateriais() {
@@ -34,8 +39,9 @@ public final class SonsDosMateriais {
 	}
 
 	/**
-	 * Chamado no início do núcleo: carrega a classe. Os eventos de som que a S0 puser aqui (o registro do SoundEvent) ficam registrados antes
-	 * dos blocos dos outros mods, que guardam o SoundType no Properties.sound(...).
+	 * Só força o carregamento da classe (os campos {@code static final}), chamado no início do núcleo. Não garante que os sons existam antes
+	 * dos blocos dos outros mods, porque a Fabric não garante a ordem de início dos mods: quem garante é a 1ª chamada ao {@link #tipo}, que
+	 * carrega a classe de qualquer jeito.
 	 */
 	public static void iniciar() {
 	}

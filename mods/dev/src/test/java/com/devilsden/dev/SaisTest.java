@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Test;
 
 /**
  * OS SAIS DOS SORTEIOS (a autoauditoria 2A da atualização de variação, 17/10/2026; o plano da variação §6.4, passo 5, e §9.4; o estudo dos
- * veículos, EV §3: "os sais já têm donos repetidos", o erro da Lona com números). Lê o código de todos os mods (o src/main/java de cada um,
- * sem os comentários) e junta, por valor, os donos de cada sal: toda constante "static final long SAL... = 0x...L" e todo sal da série do
+ * veículos, EV §3: "os sais já têm donos repetidos", o erro da Lona com números). Lê o código de todos os mods (o src/main/java e, desde
+ * 20/11/2026, o src/client/java de cada um, sem os comentários) e junta, por valor, os donos de cada sal: toda constante "static final long SAL... = 0x...L" e todo sal da série do
  * Carros usado direto no sorteio ("^ 0xCA77_....L"). Um sal com dois donos (duas classes) faz dois sorteios andarem juntos: nenhum sal novo
  * pode repetir. Os repetidos de antes (os quatro do estudo e três que o estudo não contou) ficam na lista de EXCECOES, com o porquê:
  * trocá-los mudaria os mundos (as quedas, os bloqueios, os presídios, as pistas, a frente dos prédios, as oficinas, a rotatória, as poses,
@@ -101,29 +101,38 @@ class SaisTest {
 		return Long.parseUnsignedLong(hex.substring(2).replace("_", ""), 16);
 	}
 
-	/** Por valor, os donos (a classe e o nome, ou "direto") de cada sal no código. */
+	/**
+	 * Os conjuntos de código lidos de cada mod: o main e, desde o conserto da R-A1 (20/11/2026), o client (o mod dos gráficos é todo cliente,
+	 * e o desenho das criaturas também sorteia).
+	 */
+	static final List<String> CONJUNTOS = List.of("main", "client");
+
+	/** Por valor, os donos (o mod, o conjunto se não for o main, e a classe) de cada sal no código. */
 	static Map<Long, Set<String>> donos() throws IOException {
 		Map<Long, Set<String>> donos = new TreeMap<>();
 		Path raiz = Paths.get("..").toAbsolutePath().normalize();
 		for (String mod : MODS) {
-			Path src = raiz.resolve(mod).resolve("src").resolve("main").resolve("java");
-			if (!Files.isDirectory(src)) {
-				continue;
-			}
-			List<Path> arquivos;
-			try (Stream<Path> s = Files.walk(src)) {
-				arquivos = s.filter(p -> p.toString().endsWith(".java")).sorted().toList();
-			}
-			for (Path p : arquivos) {
-				String classe = p.getFileName().toString().replace(".java", "");
-				String codigo = semComentarios(Files.readString(p, StandardCharsets.UTF_8));
-				Matcher m = CONSTANTE.matcher(codigo);
-				while (m.find()) {
-					donos.computeIfAbsent(valor(m.group(2)), k -> new TreeSet<>()).add(mod + ":" + classe);
+			for (String conjunto : CONJUNTOS) {
+				Path src = raiz.resolve(mod).resolve("src").resolve(conjunto).resolve("java");
+				if (!Files.isDirectory(src)) {
+					continue;
 				}
-				Matcher d = DIRETO.matcher(codigo);
-				while (d.find()) {
-					donos.computeIfAbsent(valor(d.group(1)), k -> new TreeSet<>()).add(mod + ":" + classe);
+				List<Path> arquivos;
+				try (Stream<Path> s = Files.walk(src)) {
+					arquivos = s.filter(p -> p.toString().endsWith(".java")).sorted().toList();
+				}
+				String prefixo = mod + ":" + ("main".equals(conjunto) ? "" : conjunto + "/");
+				for (Path p : arquivos) {
+					String classe = p.getFileName().toString().replace(".java", "");
+					String codigo = semComentarios(Files.readString(p, StandardCharsets.UTF_8));
+					Matcher m = CONSTANTE.matcher(codigo);
+					while (m.find()) {
+						donos.computeIfAbsent(valor(m.group(2)), k -> new TreeSet<>()).add(prefixo + classe);
+					}
+					Matcher d = DIRETO.matcher(codigo);
+					while (d.find()) {
+						donos.computeIfAbsent(valor(d.group(1)), k -> new TreeSet<>()).add(prefixo + classe);
+					}
 				}
 			}
 		}
