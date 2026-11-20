@@ -82,7 +82,7 @@ O `runClient` do dev carrega os módulos pelos source sets, não pelos jars: a p
 (o mesmo tamanho do 8784061). A rodada A leva só o pacote e para no aviso do EULA (nada se aceita); a B soma o jar do dev e roda os
 GameTests no modo de teste do Fabric (o mesmo do trem). Numa vaga leve; espera o build inteiro e a medida da máquina sozinha.
 
-O resultado de 20/11/2026: ⟨a rodar⟩
+O resultado: **na fila** desde 20/11/2026 15:33 (as medidas da máquina sozinha se sucederam: a V5-p2, a S1 e a G0). O comando `python lab/monta_modpack.py servidor --gametest --espera` roda sozinho na 1ª janela e escreve o log em `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`: a rodada A passa com os mods carregados e o aviso do EULA; a B, com o código 0 e o `junit.xml` dos GameTests. O jar de teste e o de envio são o mesmo arquivo.
 
 ## Versão nova
 
