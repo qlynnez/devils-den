@@ -49,6 +49,7 @@ import argparse
 import csv
 import math
 import os
+import re
 import shutil
 import struct
 import sys
@@ -473,6 +474,7 @@ def cmd_kit(args):
         if not linha or linha.startswith("#"):
             continue
         caminho, _, ouvir = (p.strip() for p in linha.partition("|"))
+        caminho = re.sub(r"^/([A-Za-z])/", lambda m: m.group(1) + ":/", caminho)  # o caminho do Git Bash (/c/...) no Python do Windows
         wav = os.path.join(caminho, "som.wav") if os.path.isdir(caminho) else caminho
         itens.append((wav, ouvir))
     texto = ["O KIT DE ESCUTA (o som do jogo, gravado pelo próprio jogo; o pacote 2 da E1 da Alpha)", "",
