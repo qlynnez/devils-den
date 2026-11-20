@@ -183,7 +183,7 @@ censo da L0 os conta.
 - **O pacote 2, no trem** (o `GameTestsL2`): a cabine da locomotiva, a porta do contêiner de 40 e a carreta de contêiner ficam abertas 10 s
   com o jogador a mais de 5 blocos da ficha; o tonel do jato médio abre o porão (27) por um pedaço de baixo e o bagageiro (18) por um de
   cima; os miúdos vasculham uma vez (a forma aberta, a marca no anexo, a forma vazia, a chapa que não guarda).
-- **O pacote 2, no jogo** (a rodada `alpha-l2p2`, o mundo `teste_alpha_l2p2`): a vitrine2 cheia por trás e pela frente (e por baixo e por
+- **O pacote 2, no jogo** (a rodada `alpha-l2p2`, o mundo `teste_alpha_l2p2`; na fila do cliente desde 20/11/2026 08:17): a vitrine2 cheia por trás e pela frente (e por baixo e por
   cima); a locomotiva e o contêiner abertos 10 s pelo jogador de verdade; o sinal da porta do contêiner, do cofre e do compactador; os
   miúdos (40 de cada); o jato médio inteiro clicado por célula (a seção dona); a chance no pátio do aeroporto e no da ferrovia.
 
