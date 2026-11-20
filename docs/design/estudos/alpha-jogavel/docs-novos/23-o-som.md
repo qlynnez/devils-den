@@ -247,3 +247,23 @@ o escritor "wave": "criando o mundo" no log) — o que o LOG provou (as 119 linh
 | os eventos | o alarme da família 2 e o só dela (o 2, da 20261131) 1; o bote 3; o grito 4; o levantar 1; o golpe sem efeito 1; a ferida 4; o queimar 5; o atordoado 2; o enterrar 2; o sair da terra 1 |
 | os erros | nenhum "Failed to load model" nem "Invalid rotation"; nenhum som nosso faltando; o único erro de recurso era o nome `CREDITOS.txt` em maiúsculas ("Invalid path in mod resource-pack": o pacote de recursos só aceita minúsculas), consertado para `creditos.txt` |
 | o WAV | NÃO vale para o nível: a música do jogo tocou por cima de tudo (o piano, com os picos em 330, 370, 392, 440 e 494 Hz em todas as janelas; o volume 0 só calava o vento e o tempo). A rodada 2 cala todas as categorias menos a dos hostis |
+
+**A rodada 2** (o mesmo roteiro com todas as categorias caladas menos a dos hostis, 20/11/2026 das 12:04 às 12:11, a máquina sozinha e o
+escritor "wave"; os trechos medidos pelo `python lab/analisa_som.py tudo <BD>/run/saida`; o log, 65 toques e 32 passos, repetiu a rodada 1):
+
+| o trecho (o `gravar_som`) | o medido no WAV do jogo |
+|---|---|
+| sem criatura (6 s) | −99,3 dBFS: o silêncio digital (nada mais toca) |
+| a voz a 5 blocos (perto) | o nível ativo −29,3 dBFS, o pico −10,0; o centroide 1.289 Hz; 6 eventos (as 6 vozes do log) |
+| a 15 blocos (perto) | −36,7 dBFS (−7,4 dB; a curva pede −7,5), o pico −17,4; o centroide 1.294 Hz |
+| a 30 blocos (médio) | −43,2 dBFS (−13,9 dB; a curva, −13,0), o pico −24,1; o centroide 1.141 Hz |
+| a 60 blocos (longe) | −49,6 dBFS (−20,3 dB; a curva, −18,1, mais os −3 dB e o grave só da camada longe), o pico −31,0; o centroide **846 Hz** (o agudo foi embora) |
+| a silenciosa a 12 blocos | **−99,3 dBFS: nada** (0 eventos) |
+| a silenciosa a 5 blocos | −29,5 dBFS ativo, o pico −8,2; 4 eventos |
+| a caça no ferro | o centroide **1.738 Hz** (o pico −7,8): os passos no metal são mais claros |
+| a caça nas tábuas | o centroide **1.016 Hz** (o pico −7,8): os da madeira, mais surdos |
+| os eventos; o grande e o fogo | 9 e 8 eventos; o centroide do fogo 3.878 Hz (o grito e o chiado) |
+
+A prancha: `docs/design/estudos/alpha-jogavel/v6-rodada-2.png` (os 6 trechos, de 0 a 8 kHz). O kit de escuta do dono com o som do JOGO (os
+10 trechos, os WAV e os espectrogramas, com o `OUVIR.txt`): `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit-jogo\` (fora do Git).
+O eco (dentro e fora de casa) não está aqui: é da S1, e o jogo de teste não tem o Sound Physics.

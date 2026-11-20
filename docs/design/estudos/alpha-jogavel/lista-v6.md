@@ -82,3 +82,7 @@ corta, nenhuma linha de Java muda.
   log (o som, a camada, a distância, o volume, o tom) e, com o escritor "wave" (o `som_wav.sh` dentro da `maquina_sozinha.sh`), o nível pela
   distância e o espectrograma. O eco (dentro e fora) é da S1 (o Sound Physics Remastered).
 - **O kit de escuta ao dono** (as camadas, a voz de 6 criaturas): os .ogg numa pasta fora do Git, com a lista do que ouvir.
+
+**O feito (20/11/2026):** o teste 6 de 6 e a suíte das criaturas 65 de 65; a rodada 1 (o log) e a rodada 2 (o WAV só dos hostis): a voz
+a −7,4, −13,9 e −20,3 dB a 15, 30 e 60 blocos (a curva pede −7,5, −13,0 e −18,1), o centroide de 1.289 a 846 Hz, a silenciosa muda a 12
+blocos, os passos no ferro (1.738 Hz) e nas tábuas (1.016 Hz); o doc 23, 1.13.
