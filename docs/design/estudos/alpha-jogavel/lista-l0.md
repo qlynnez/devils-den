@@ -127,7 +127,80 @@ dividida pelo vazio que agora é de quem põe:
 
 ## 5. Os números do gerador
 
-(preenchido pelo `--lista`, abaixo, na passagem)
+A saída do `python lab/gera_loot.py --lista` (19/11/2026), a conta exata pelos pesos, por guardado aberto: os pontos de comida (fome +
+saturação), a chance de ao menos uma espada, uma peça de armadura, o escudo, o balde, as sementes; a parte das espadas de ferro com o fogo;
+o vazio por dentro da tabela (o vazio do lugar inteiro é de quem põe). O `LootTest` refaz a conta em Java e confere ± 20% dos alvos.
+
+| tabela | menor | pilhas | comida (pontos) | arma | armadura | escudo | balde | sementes | fogo/ferro | vazio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| carga/mercadoria | 9 | 4 | 107.7 | 0% | 5% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_alga | 9 | 3 | 76.8 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_batata | 9 | 3 | 51.2 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_biscoito | 9 | 3 | 76.8 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_cenoura | 9 | 3 | 145.2 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_couro | 9 | 4 | 0.0 | 0% | 100% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_maca | 9 | 3 | 140.8 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_pao | 9 | 3 | 176.0 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| carga/so_podre | 9 | 3 | 80.0 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| chests/arma_t0 | 5 | 2 | 0.0 | 50% | 15% | 0% | 0.0% | 0% | 0.0% | 43% |
+| chests/arma_t1 | 5 | 3 | 0.0 | 45% | 20% | 5% | 0.0% | 0% | 0.0% | 42% |
+| chests/arma_t2 | 5 | 3 | 0.0 | 40% | 15% | 5% | 0.0% | 0% | 0.0% | 48% |
+| chests/arma_t3 | 5 | 4 | 1.0 | 55% | 55% | 10% | 0.0% | 0% | 2.0% | 15% |
+| chests/arma_t4 | 5 | 4 | 1.0 | 62% | 62% | 15% | 0.0% | 0% | 2.0% | 10% |
+| chests/bombeiros | 5 | 3 | 5.2 | 5% | 30% | 1% | 0.6% | 2% | 0.0% | 24% |
+| chests/casa | 5 | 3 | 7.8 | 3% | 14% | 0% | 1.2% | 5% | 0.0% | 20% |
+| chests/cofre_fechado | 5 | 3 | 4.1 | 25% | 25% | 0% | 0.0% | 0% | 2.0% | 39% |
+| chests/comida_t0 | 5 | 3 | 15.4 | 0% | 0% | 0% | 3.1% | 11% | 0.0% | 0% |
+| chests/comida_t1 | 5 | 4 | 26.9 | 0% | 0% | 0% | 3.4% | 13% | 0.0% | 0% |
+| chests/comida_t2 | 5 | 3 | 16.1 | 0% | 0% | 0% | 2.8% | 10% | 0.0% | 0% |
+| chests/comida_t3 | 5 | 3 | 16.6 | 0% | 0% | 0% | 2.8% | 10% | 0.0% | 0% |
+| chests/comida_t4 | 5 | 3 | 21.9 | 0% | 0% | 0% | 3.0% | 11% | 0.0% | 0% |
+| chests/delegacia | 5 | 4 | 4.3 | 25% | 34% | 4% | 0.4% | 2% | 2.0% | 18% |
+| chests/entulho | 5 | 3 | 5.7 | 3% | 15% | 0% | 0.6% | 2% | 0.0% | 23% |
+| chests/escola | 5 | 4 | 9.8 | 5% | 11% | 0% | 0.9% | 3% | 0.0% | 16% |
+| chests/escritorio | 5 | 4 | 5.9 | 7% | 19% | 0% | 0.3% | 1% | 0.0% | 20% |
+| chests/farmacia | 5 | 3 | 10.2 | 1% | 7% | 0% | 0.4% | 2% | 0.0% | 16% |
+| chests/galpao | 5 | 4 | 6.8 | 9% | 16% | 1% | 0.5% | 2% | 0.0% | 19% |
+| chests/geral_t0 | 5 | 3 | 4.0 | 5% | 8% | 0% | 0.0% | 0% | 0.0% | 26% |
+| chests/geral_t1 | 5 | 3 | 4.4 | 8% | 5% | 0% | 0.0% | 0% | 0.0% | 21% |
+| chests/geral_t2 | 5 | 3 | 4.3 | 4% | 5% | 0% | 0.0% | 0% | 0.0% | 24% |
+| chests/geral_t3 | 5 | 3 | 4.3 | 8% | 6% | 0% | 0.0% | 0% | 2.0% | 23% |
+| chests/geral_t4 | 5 | 3 | 4.4 | 10% | 8% | 0% | 0.0% | 0% | 2.0% | 20% |
+| chests/igreja | 5 | 4 | 10.8 | 5% | 11% | 0% | 1.0% | 4% | 0.0% | 14% |
+| chests/mercado | 5 | 4 | 23.6 | 1% | 1% | 0% | 2.9% | 11% | 0.0% | 3% |
+| chests/obra | 5 | 3 | 4.8 | 5% | 18% | 0% | 0.5% | 2% | 0.0% | 26% |
+| chests/posto | 5 | 4 | 14.0 | 5% | 11% | 0% | 1.6% | 6% | 0.0% | 12% |
+| chests/presidio | 5 | 4 | 7.7 | 11% | 18% | 1% | 1.0% | 4% | 2.0% | 15% |
+| chests/remedio_t0 | 5 | 1 | 3.8 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 47% |
+| chests/remedio_t1 | 5 | 2 | 6.3 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 27% |
+| chests/remedio_t2 | 5 | 2 | 11.7 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 16% |
+| chests/remedio_t3 | 5 | 2 | 6.3 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 27% |
+| chests/remedio_t4 | 5 | 2 | 12.0 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 16% |
+| chests/roupa_t0 | 5 | 2 | 1.1 | 0% | 50% | 0% | 0.0% | 0% | 0.0% | 37% |
+| chests/roupa_t1 | 5 | 3 | 1.1 | 0% | 76% | 0% | 0.0% | 0% | 0.0% | 18% |
+| chests/roupa_t2 | 5 | 2 | 1.1 | 0% | 60% | 0% | 0.0% | 0% | 0.0% | 30% |
+| chests/roupa_t3 | 5 | 3 | 1.1 | 15% | 55% | 0% | 0.0% | 0% | 2.0% | 29% |
+| chests/roupa_t4 | 5 | 3 | 1.1 | 20% | 62% | 0% | 0.0% | 0% | 2.0% | 23% |
+| chests/shopping | 5 | 4 | 7.0 | 4% | 40% | 0% | 0.7% | 3% | 0.0% | 16% |
+| vasculhar/arma | 3 | 3 | 0.0 | 45% | 45% | 10% | 0.0% | 0% | 2.0% | 27% |
+| vasculhar/comida | 3 | 3 | 10.4 | 0% | 0% | 0% | 2.9% | 11% | 0.0% | 6% |
+| vasculhar/entulho | 3 | 1 | 0.1 | 2% | 3% | 0% | 0.0% | 0% | 0.0% | 92% |
+| vasculhar/geral | 3 | 2 | 3.7 | 4% | 0% | 0% | 0.0% | 0% | 0.0% | 35% |
+| vasculhar/lixo | 3 | 1 | 1.7 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 75% |
+| vasculhar/remedio | 3 | 2 | 6.1 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 31% |
+| vasculhar/roupa | 3 | 2 | 1.1 | 0% | 45% | 0% | 0.0% | 0% | 0.0% | 41% |
+| veiculos/ambulancia | 5 | 2 | 8.3 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 20% |
+| veiculos/bagageiro | 5 | 2 | 3.9 | 0% | 25% | 0% | 0.0% | 0% | 0.0% | 25% |
+| veiculos/bauleto | 5 | 1 | 3.5 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 39% |
+| veiculos/bombeiro | 5 | 2 | 2.7 | 0% | 30% | 0% | 0.0% | 0% | 0.0% | 38% |
+| veiculos/cabine | 5 | 2 | 3.5 | 3% | 0% | 0% | 0.0% | 0% | 0.0% | 38% |
+| veiculos/cacamba | 5 | 1 | 0.5 | 2% | 0% | 0% | 0.0% | 0% | 0.0% | 85% |
+| veiculos/carro_forte | 5 | 4 | 3.9 | 20% | 15% | 0% | 0.0% | 0% | 2.0% | 37% |
+| veiculos/cozinha_de_bordo | 5 | 2 | 10.4 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 9% |
+| veiculos/entrega | 5 | 2 | 20.2 | 0% | 0% | 0% | 0.0% | 0% | 0.0% | 0% |
+| veiculos/militar | 5 | 4 | 5.8 | 30% | 30% | 8% | 0.0% | 0% | 2.0% | 18% |
+| veiculos/portamalas | 5 | 4 | 7.6 | 2% | 8% | 0% | 0.0% | 0% | 0.0% | 22% |
+| veiculos/viatura | 5 | 4 | 2.7 | 10% | 10% | 5% | 0.0% | 0% | 2.0% | 42% |
 
 ## 6. O contrato do `Vasculhar` (as Ruínas, `com.devilsden.ruinas.loot.Vasculhar`)
 

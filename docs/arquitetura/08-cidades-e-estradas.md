@@ -615,26 +615,11 @@ bolsas) com os itens exclusivos do modpack; a lógica de onde e quantos é o que
 - **O loot** (Construcao.encher): o bloco recebe a tabela da categoria do prédio, com a semente do
   lugar; o jogo sorteia os itens na primeira vez que alguém abre. Uns 15% ficam vazios, já saqueados
   (Construcao.saqueado).
-- **As tabelas** saem de lab/gera_loot.py, uma por categoria, em
-  `data/devilsden_ruinas/loot_tables/chests/`: um sorteio COMUM (de 1 a 6 itens) e um RARO (quase sempre
-  vazio). Só itens do jogo, por enquanto; nunca minério, diamante, esmeralda, redstone nem ouro em barra
-  (o metal vem da sucata, em pedaços); a comida importa (não há animais); o balde de água é raro.
-
-| categoria | os prédios | o comum | o raro |
-|---|---|---|---|
-| casa | casa, sobrado, edifício | pão, batata, cenoura, maçã, biscoito, garrafa, papel, barbante, vela, sementes | balde de água, balde, roupa de couro, tesoura, relógio, bússola, pepitas de ferro, mel, leite |
-| escritorio | torre | papel, livro, garrafa, biscoito, pepitas de ferro, pão, alga seca | mapa, bússola, relógio, luneta, etiqueta, mel |
-| mercado | mercado, conveniência | pão, biscoito, batata, cenoura, beterraba, maçã, alga seca, açúcar, mel, frutas, torta | leite, água engarrafada, sementes, cenoura dourada, balde de água |
-| farmacia | farmácia, hospital | garrafas, mel, papel, barbante e lã (curativo), água engarrafada | poção de cura e de regeneração, leite, cenoura dourada, maçã dourada |
-| posto | posto | carvão vegetal, biscoito, alga seca, tocha, pepitas de ferro, corrente | balde, balde de lava, isqueiro, mapa |
-| delegacia | delegacia | flechas, pepitas de ferro, papel, corrente, couro | espadas, arco, besta, escudo e cota de malha, gastos; luneta |
-| escola | escola | papel, livros, pena, barbante, lã, maçã, biscoito | relógio, bússola, mapa, luneta, etiqueta |
-| shopping | shopping, loja | roupa de couro gasta, barbante, livro, vela, biscoito, mel, lã, vaso | relógio, bússola, luneta, etiqueta, discos de música |
-| igreja | igreja | velas, livro, papel, pão, lã | pepitas de ouro, maçã dourada, livro para escrever, relógio |
-| bombeiros | bombeiros | baldes, capacete e botas de couro, corrente, guia, barbante | balde de água, machados gastos, tesoura, isqueiro, leite |
-| galpao | galpão, estacionamento | pepitas de ferro, corrente, gravetos, barbante, carvão vegetal, sílex | barras de ferro e de cobre, picaretas e pás gastas, tesoura, balde |
-| obra | esqueleto | tijolos, pepitas de ferro, gravetos, barbante, sílex | picareta e pá gastas, balde |
-| entulho | muro | gravetos, barbante, papel, pepitas de ferro, sílex, garrafa | pão, maçã, balde, botas gastas |
+- **As tabelas** saem de lab/gera_loot.py, em `data/devilsden_ruinas/loot_tables/chests/`, uma por categoria (o id que a Construcao
+  grava). ⚑ Desde a Alpha jogável (a frente L0, 19/11/2026: "puramente [...] espadas, armadura e comida", o pedido do dono), os 14 ids são
+  os mesmos e cada um é a MISTURA dos papéis do lugar (comida, roupa, arma, geral, remédio, no nível do prédio): só a comida do jogo, as
+  espadas, as armaduras e o escudo, sempre gastos; o balde de água e as sementes, raros, só na comida. As tabelas de antes (o papel, o
+  barbante, a vela, as pepitas, as ferramentas, os discos) saíram. As categorias, os pesos e as faixas estão em [[22-o-loot]].
 
 ### Os blocos das vilas (M3b, M3c1 e M3c2)
 - **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
