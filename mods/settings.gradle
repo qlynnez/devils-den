@@ -19,4 +19,7 @@ include 'atmosfera'
 include 'ruinas'
 include 'carros'
 include 'decoracao'
+// a Alpha jogável (a R-A1, 19/11/2026): os cascos das criaturas e dos gráficos (o plano: docs/design/estudos/alpha-jogavel/plano.md)
+include 'criaturas'
+include 'graficos'
 include 'dev'

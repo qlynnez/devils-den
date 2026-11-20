@@ -1,0 +1,12 @@
+# As linhas do 00-mapa.md que esperam a Q8
+
+atualizado: 20/11/2026
+cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha escreveram para os docs novos (21 a 24); elas entram no mapa, e os docs vão para `docs/arquitetura/`, depois que o dono responder a Q8 (a porta da CurseForge de 30/10/2026 tem o `00-mapa.md` modificado e fora do Git)
+
+## A V1, o pacote 1 (19/11/2026)
+
+```
+- "como a criatura da noite vira modelo do jogo (o corpo do Trailer 3, as formas A, B e C, as poses) e em que formato a biblioteca de peças
+  é escrita?" → [[21-as-criaturas]].
+| [[21-as-criaturas]] | as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): nesta versão, o corpo do Trailer 3 convertido para o jogo (a V1, o pacote 1: os 44 ossos, os 47 caroços, as formas A, B e C e as 4 poses, conferidos contra o Blender) e o formato 1 da biblioteca de peças em `.bbmodel` (o contrato do pacote 2, da V2 e da V3) |
+```

@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_graficos",
+	"version": "${version}",
+	"name": "Devils Den: Gráficos",
+	"description": "A qualidade gráfica do Devils Den, do mais básico ao mais realista, escolhida num menu como num jogo de computador.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.devilsden.graficos.client.DevilsDenGraficosClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*"
+	}
+}

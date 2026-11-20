@@ -1,0 +1,19 @@
+// Criaturas (a Alpha jogável, 19/11/2026; o pedido do dono: docs/design/03-alpha-jogavel.md; o plano: docs/design/estudos/alpha-jogavel/plano.md):
+// a criatura do vírus noturno, que só sai à noite, caça o jogador, não morre de vez (só fica atordoada e volta), foge do fogo, do calor e do
+// sol, e nunca é a mesma duas vezes. Depende do núcleo e da Terra. O casco nasceu na R-A1 (vazio: só carrega); a V0 põe o tronco.
+dependencies {
+	// Entre subprojetos: namedElements (o conjunto main) + a saída do conjunto client à parte (o molde do build.gradle da Atmosfera).
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+	implementation project(path: ':terra', configuration: 'namedElements')
+	clientImplementation rootProject.project(':terra').sourceSets.client.output
+}
+
+loom {
+	mods {
+		"devilsden_criaturas" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

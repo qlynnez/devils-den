@@ -29,10 +29,15 @@ import org.junit.jupiter.api.Test;
  * pode repetir. Os repetidos de antes (os quatro do estudo e três que o estudo não contou) ficam na lista de EXCECOES, com o porquê:
  * trocá-los mudaria os mundos (as quedas, os bloqueios, os presídios, as pistas, a frente dos prédios, as oficinas, a rotatória, as poses,
  * o pátio do aeroporto e os trens do metrô sairiam outros), e as digitais deles estão aprovadas.
+ * <p>
+ * AS FAIXAS DA ALPHA JOGÁVEL (a R-A1, 19/11/2026; o plano da Alpha, 3.0 item 7): as frentes rodam em paralelo, então cada uma tira os sais
+ * novos da sua faixa, {@code 0xA1FA_XXNNL} (XX a frente, NN de 00 a FF, um por sal), e o grep e este teste conferem. As faixas: V0 00, V1 01,
+ * V2 02, V3 03, V4 04, V5 05, V6 06; L0 10, L1 11, L2 12, L3 13; S0 20, S1 21, S2 22; G0 30, G1 31, G2 32, G3 33; E1 40; AA 50; o
+ * integrador F0. Nenhum sal do código usava o A1FA (o grep de 19/11/2026).
  */
 class SaisTest {
-	/** Os mods com código de mundo. */
-	static final List<String> MODS = List.of("nucleo", "terra", "atmosfera", "ruinas", "carros", "decoracao", "dev");
+	/** Os mods com código de mundo (as criaturas e os gráficos desde a R-A1, 19/11/2026). */
+	static final List<String> MODS = List.of("nucleo", "terra", "atmosfera", "ruinas", "carros", "decoracao", "criaturas", "graficos", "dev");
 
 	/**
 	 * Os sais repetidos de antes da atualização de variação, com os donos de hoje e o porquê de ficarem: os quatro do estudo (EV §3) e os três

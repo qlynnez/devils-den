@@ -89,7 +89,8 @@ brigar pelos arquivos quentes.
    as variantes).
 4. **A ficha lê o tamanho** do `GuardaDaMobilia` no `getContainerSize` e no `load` (hoje 27 para todos); o menu e o `isOwnContainer` ficam
    como estão (são da L1).
-5. **Nos desenhistas:** o `CarroRenderer`, o `CancelaRenderer` e o `FiosRenderer` multiplicam a distância pelo `Desenho.fator()`.
+5. **Nos desenhistas:** o `CarroRenderer`, o `CancelaRenderer` e o `FiosRenderer` passam a distância pelo `Desenho.distancia(Tipo, blocos)`
+   (o contrato como ficou na R-A1: um fator por tipo, `VEICULO`, `AVIAO`, `FIOS`, `CANCELA`, todos em 1,0; o `LEIA.md` desta pasta).
 6. A nota do que mudou no doc 14 (a decoração) e no 09 (o Carros), pelo trem.
 
 ## 5. Os arquivos e as famílias (a trava)
@@ -103,7 +104,7 @@ brigar pelos arquivos quentes.
 
 ## 6. Os contratos
 
-- O `Medo`: a V5 escreve pelo pacote; a S2 lê. O `Desenho`: a G3 escreve o fator pelo degrau. O `Material` e o `SonsDosMateriais`: a S0 enche; a L1
+- O `Medo`: a V5 escreve pelo pacote; a S2 lê. O `Desenho`: a G3 escreve o fator de cada tipo pelo degrau (`Desenho.definir(Tipo, f)`). O `Material` e o `SonsDosMateriais`: a S0 enche; a L1
   e a L2 chamam no abrir.
 - O `GuardaDaMobilia`: a L1 muda os valores (os novos guardados, o vasculhar, as camas); o `MateriaisDaMobilia`: a S0 o gera.
 - As classes de GameTest e de comando vazias: cada frente escreve só na sua.
