@@ -35,7 +35,8 @@ jogo vale e se anota; nenhum teste afirma tempo. O ensaio só prova que o passo 
 
 - **Onde roda:** no cliente (é a entrada do jogador, como as teclas: o movimento, a corrida, o pulo e o golpe passam pelas regras do jogo e
   pelo servidor como os de uma pessoa); o comando nasce no servidor do jogo de um jogador e só existe no cliente (registrado no
-  `DevilsDenDevClient`: o servidor dedicado não tem jogador para mover). O roteiro manda pelo `comando dd teste jogador fugir`.
+  `GanchosDaE1`, chamado por uma linha do `DevilsDenDevClient`: o servidor dedicado não tem jogador para mover; é um comando do servidor, não
+  do cliente, então nenhum `/dd` fica no cliente). O roteiro manda pelo `comando dd teste jogador fugir`.
 - **A morte:** se o jogador morrer, o jogador de teste conta a morte no resumo e renasce sozinho depois de 2 s (a noite medida segue).
 - **O movimento do roteiro tem a vez:** enquanto um `andar`, `correr` ou `olhar` roda, o jogador de teste só escreve o CSV.
 

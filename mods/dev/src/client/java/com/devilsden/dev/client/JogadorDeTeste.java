@@ -45,8 +45,8 @@ import net.minecraft.world.phys.Vec3;
  * </ul>
  * É a ENTRADA do jogador, no cliente, como as teclas e o clique: o movimento, a corrida, o pulo e o golpe passam pelas regras do jogo e
  * pelo servidor como os de uma pessoa (a {@link EntradaDoRoteiro}; o golpe pelo {@code MultiPlayerGameMode.attack}, o mesmo do clique).
- * O comando nasce no servidor do jogo de um jogador (o roteiro manda pelo {@code comando dd teste jogador fugir}) e é registrado pelo
- * cliente: o servidor dedicado não tem jogador para mover. Enquanto um passo de movimento do roteiro roda, o jogador de teste só escreve.
+ * O comando é do SERVIDOR do jogo de um jogador (o roteiro manda pelo {@code comando dd teste jogador fugir}) e é registrado pelo
+ * cliente (o {@link GanchosDaE1}): o servidor dedicado não tem jogador para mover. Enquanto um passo de movimento do roteiro roda, o jogador de teste só escreve.
  * <p>
  * A saída, em {@code saida/NOME/} (NOME {@code jogador_de_teste} sem dizer): o {@code jogador.csv}, uma linha por tique, e o
  * {@code jogador_resumo.txt} no desligar (e no fim do roteiro, e ao fechar o jogo). Se o jogador morre, conta a morte e renasce sozinho
