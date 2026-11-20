@@ -665,7 +665,7 @@ portão da licença e o prompt de mais tomadas: o doc 23, a seção 1** (`docs-n
 (`som/VozDaCriatura`), o relógio da voz, as fases (o atordoado, o sair da terra, o enterrar) e os passos (o material do chão + a camada
 molhada). Os ganchos da V0 que o jogo chama no servidor (`ambiente`, `passo`, a `ferida` no servidor) ficam mudos; a `ferida` toca no
 cliente (o `handleDamageEvent`). Os sons são as tomadas do ElevenLabs do Trailer 3, cortadas pelo `lab/sons_da_criatura.py` a partir da
-lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `CREDITOS.txt`); trocar um som não muda o Java.
+lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `creditos.txt`); trocar um som não muda o Java.
 
 | a frente | o que a V6 lê ou deixa |
 |---|---|

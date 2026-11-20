@@ -1,5 +1,5 @@
 {
-  "_leia": "A LISTA DOS SONS DA CRIATURA (a V6 da Alpha jogável, 20/11/2026; o pedido: docs/design/estudos/alpha-jogavel/pedidos/V6.md). É DADO, não código: cada fonte com a origem e a licenca, cada corte (a fonte, o trecho, a volta ao contrario, a classe) e cada evento com as camadas e as entradas. Trocar um som (as tomadas novas do dono, a reserva CC0, os sons do jogo por referência) é editar esta lista e rodar `python lab/sons_da_criatura.py`; nenhuma linha de Java muda. O script gera os .ogg, o sounds.json e o CREDITOS.txt do mod; o `--portao` diz se o mod pode ir no zip publicado (a Q15).",
+  "_leia": "A LISTA DOS SONS DA CRIATURA (a V6 da Alpha jogável, 20/11/2026; o pedido: docs/design/estudos/alpha-jogavel/pedidos/V6.md). É DADO, não código: cada fonte com a origem e a licenca, cada corte (a fonte, o trecho, a volta ao contrario, a classe) e cada evento com as camadas e as entradas. Trocar um som (as tomadas novas do dono, a reserva CC0, os sons do jogo por referência) é editar esta lista e rodar `python lab/sons_da_criatura.py`; nenhuma linha de Java muda. O script gera os .ogg, o sounds.json e o creditos.txt do mod; o `--portao` diz se o mod pode ir no zip publicado (a Q15).",
   "atualizado": "20/11/2026",
   "origens": {
     "elevenlabs": {

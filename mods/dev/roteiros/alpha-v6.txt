@@ -14,7 +14,9 @@ comando gamerule doWeatherCycle false
 comando weather clear
 comando time set noon
 sincronizar 200
-# 0. longe do ponto de nascer do mundo, no chão; a regra desligada; a meia-noite (o sol enterra a criatura); o vento e o tempo calados
+# 0. longe do ponto de nascer do mundo, no chão; a regra desligada; a meia-noite (o sol enterra a criatura); todas as categorias caladas
+#    menos a dos hostis (a da criatura: a voz, os passos com o material, a terra e o fogo por referência): a rodada 1 (10:52) gravou a
+#    música do jogo por cima de tudo (o piano: os picos em 330, 370, 392, 440 Hz...)
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
@@ -25,6 +27,11 @@ comando dd criatura desligar
 comando time set midnight
 volume ambient 0
 volume weather 0
+volume music 0
+volume record 0
+volume block 0
+volume neutral 0
+volume player 0
 # o tablado: a pista de ferro (x de -3 a -1) e a de tábuas (x de 1 a 3), 62 blocos para o sul, o ar limpo em cima
 comando fill ~-4 ~-1 ~-2 ~4 ~-1 ~62 minecraft:stone
 comando fill ~-3 ~-1 ~1 ~-1 ~-1 ~62 minecraft:iron_block

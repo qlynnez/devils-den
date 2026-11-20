@@ -96,7 +96,7 @@ class SonsDaCriaturaTest {
 	/** As linhas de crédito: o arquivo → a linha. */
 	static Map<String, String> creditos() throws IOException {
 		Map<String, String> m = new HashMap<>();
-		for (String l : Files.readAllLines(SONS.resolve("CREDITOS.txt"), StandardCharsets.UTF_8)) {
+		for (String l : Files.readAllLines(SONS.resolve("creditos.txt"), StandardCharsets.UTF_8)) {
 			if (l.isBlank() || l.startsWith("#")) {
 				continue;
 			}
@@ -160,7 +160,7 @@ class SonsDaCriaturaTest {
 
 	@Test
 	void nenhumArquivoDaMusicaDoTrailer() throws IOException {
-		String creditos = Files.readString(SONS.resolve("CREDITOS.txt"), StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+		String creditos = Files.readString(SONS.resolve("creditos.txt"), StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
 		String lista = Files.readString(LISTA, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
 		for (String proibido : new String[] {"bonesaw", "ghostemane"}) {
 			for (Path p : oggs()) {

@@ -14,7 +14,7 @@ som nasce aqui. A música "GHOSTEMANE - BONESAW" do zip do trailer NUNCA entra: 
   escreve, no mod devilsden_criaturas (mods/criaturas/src/main/resources/assets/devilsden_criaturas/):
     sounds/criatura/<camada>/<corte>.ogg     OGG Vorbis MONO, 44,1 kHz, q4, bit a bit igual a cada rodada (o -fflags +bitexact)
     sounds.json                               os eventos criatura.<evento>.<camada>, a legenda e a atenuação de cada camada
-    sounds/CREDITOS.txt                       uma linha por .ogg: a origem, o crédito, o autor, a licença, a data e o trecho da fonte
+    sounds/creditos.txt                       uma linha por .ogg: a origem, o crédito, o autor, a licença, a data e o trecho da fonte
 
 *** COMO RODAR ***
 
@@ -418,7 +418,7 @@ def main():
     with io.open(os.path.join(ASSETS, "sounds.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(sounds_json(lista), f, ensure_ascii=False, indent=2)
         f.write("\n")
-    with io.open(os.path.join(SONS, "CREDITOS.txt"), "w", encoding="utf-8", newline="\n") as f:
+    with io.open(os.path.join(SONS, "creditos.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(creditos(lista, feitos))
     durs = [t[2] for t in tabela]
     print(f"{len(tabela)} .ogg em {len({t[0] for t in tabela})} cortes e {len(lista['eventos'])} eventos; de {min(durs):.2f} a "

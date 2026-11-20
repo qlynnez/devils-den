@@ -24,7 +24,7 @@ O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/desi
 |---|---|
 | a LISTA (dado): as origens com a licença, as fontes, os 77 cortes, os 25 eventos com as camadas e as entradas | `lab/criaturas/sons_da_criatura.json` |
 | o script que corta, filtra, iguala e codifica; o `--portao`; a prancha; o kit de escuta | `lab/sons_da_criatura.py` |
-| os .ogg (159: OGG Vorbis mono, 44,1 kHz, q4, bit a bit iguais a cada rodada), o `sounds.json`, os créditos | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/criatura/<camada>/<corte>.ogg`, `.../assets/devilsden_criaturas/sounds.json`, `.../sounds/CREDITOS.txt` |
+| os .ogg (159: OGG Vorbis mono, 44,1 kHz, q4, bit a bit iguais a cada rodada), o `sounds.json`, os créditos | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/criatura/<camada>/<corte>.ogg`, `.../assets/devilsden_criaturas/sounds.json`, `.../sounds/creditos.txt` |
 | o catálogo (os nomes dos eventos e as camadas: o que o Java toca) | `mods/criaturas/src/main/java/com/devilsden/criaturas/som/CatalogoDosSons.java` |
 | a voz pelo genoma, as camadas pela distância, a curva, a silenciosa (conta pura) | `som/VozDaCriatura.java` |
 | o registro, os ganchos da V0 e os de fora (o roer, o arranhar) | `som/SonsDaCriatura.java`; o lado do cliente se põe pelo `som/OuvinteDoSom.java` |
@@ -148,7 +148,7 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
   CurseForge, intocável até a Q8: a linha entra por ela).
 - **Trocar, sem mexer no Java:**
   - o dono diz SIM: na lista, `"publica": true` na origem `elevenlabs`; o `--portao` abre; o crédito "elevenlabs.io" já está em cada linha
-    do `CREDITOS.txt`, que viaja no `.jar`, e vai também na página da CurseForge (o texto é da P1);
+    do `creditos.txt`, que viaja no `.jar`, e vai também na página da CurseForge (o texto é da P1);
   - a reserva CC0: o dono baixa os arquivos; na lista, cada fonte nova com `"origem": "cc0"`, o `arquivo`, o `autor` e a `url`; os cortes
     apontam a fonte nova; `python lab/sons_da_criatura.py --fontes PASTA`; o teste e o `--portao` conferem;
   - a última reserva: a entrada do evento troca `{"corte": ...}` por `{"jogo": "minecraft:<evento>", "tom": 0.6}` (o `sounds.json` sai com o
