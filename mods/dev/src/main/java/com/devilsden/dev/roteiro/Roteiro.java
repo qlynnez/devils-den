@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * Os passos da E1 da Alpha (19/11/2026; a sintaxe e as saídas no doc 05, a tabela dos passos):
  *
  * <pre>
- * medir_fps &lt;segundos&gt; &lt;nome&gt; [jogador] [fundo]   o tempo de cada quadro em saida/&lt;nome&gt;/ (livre: sem VSync e sem teto durante a medida)
+ * medir_fps &lt;segundos&gt; &lt;nome&gt; [jogador|interface] [fundo]   o tempo de cada quadro em saida/&lt;nome&gt;/ (livre: sem VSync e sem teto)
  * brilho &lt;0 a 1&gt;                                    o brilho (gamma) do jogo; o sair devolve o de antes
  * sobrevivencia                                    o jogador no modo sobrevivência (depois do "mundo")
  * limite &lt;minutos&gt;                                 o limite da rodada no lugar dos 20 min (1 a 85; um só, vale de onde estiver)
@@ -86,8 +86,11 @@ public final class Roteiro {
 	public static final int MEDIDA_MAXIMA_S = 3600;
 	/** O maior movimento de um passo (andar, correr, olhar), em segundos. */
 	public static final double MOVIMENTO_MAXIMO_S = 600;
-	/** As opções do medir_fps: livre (o padrão: sem VSync e sem teto), jogador (as opções como estão) e fundo (o roteiro segue). */
-	public static final List<String> OPCOES_DO_FPS = List.of("livre", "jogador", "fundo");
+	/**
+	 * As opções do medir_fps: livre (o padrão: sem VSync, sem teto, sem a interface e com a amostra da placa), interface (o livre com a
+	 * interface à vista e sem a amostra), jogador (as opções como estão) e fundo (o roteiro segue).
+	 */
+	public static final List<String> OPCOES_DO_FPS = List.of("livre", "interface", "jogador", "fundo");
 	/** O nome de uma medida vira a pasta saida/NOME. */
 	private static final Pattern NOME_DA_MEDIDA = Pattern.compile("[A-Za-z0-9_-]{1,64}");
 
@@ -275,6 +278,9 @@ public final class Roteiro {
 		}
 		if (vistas.contains("livre") && vistas.contains("jogador")) {
 			throw erro(passo, "livre ou jogador, não os dois");
+		}
+		if (vistas.contains("interface") && vistas.contains("jogador")) {
+			throw erro(passo, "a interface já fica à vista no jogador: a opção interface é do livre");
 		}
 	}
 

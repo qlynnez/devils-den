@@ -33,7 +33,8 @@ import net.minecraft.util.FrameTimer;
  * {@code options.renderDebug}, que liga o {@code TimerQuery} do jogo; com o F1, a tela do F3 não se desenha): o {@code fpsString} do jogo
  * traz uma vez por segundo o "GPU: N%" (o tempo da placa num quadro sobre o tempo do quadro), e a medida guarda essas amostras. Assim a
  * folga aparece mesmo quando a tela segura o quadro em 60 (o ensaio de 19/11/2026: no ermo, o livre saiu igual ao com VSync). Com
- * {@code jogador}, as opções ficam como estão (o padrão do jogo: o VSync e 120; a interface à vista).
+ * {@code jogador}, as opções ficam como estão (o padrão do jogo: o VSync e 120; a interface à vista). Com {@code interface}, o livre com a
+ * interface à vista e sem a amostra da placa (o livre do 1º ensaio).
  * <p>
  * As saídas, em {@code saida/NOME/}: o {@code quadros.csv} (um quadro por linha) e o {@code resumo.csv} (uma linha com a conta do
  * {@link Quadros} e o que valeu na medida: a janela, as opções, a posição, a hora, os chunks desenhados, a placa). O formato está no doc 05.
@@ -51,6 +52,8 @@ final class MedidorDeQuadros {
 	private final String nome;
 	private final int segundos;
 	private final boolean livre;
+	/** O livre esconde a interface e liga a amostra da placa; com a opção interface, não (o livre do 1º ensaio). */
+	private final boolean esconde;
 	private final boolean fundo;
 	private final long fimNs;
 	private final boolean vsyncAntes;
@@ -69,6 +72,7 @@ final class MedidorDeQuadros {
 		this.nome = passo.texto(1);
 		this.segundos = passo.inteiro(0);
 		this.livre = !Roteiro.temOpcao(passo, "jogador");
+		this.esconde = this.livre && !Roteiro.temOpcao(passo, "interface");
 		this.fundo = Roteiro.temOpcao(passo, "fundo");
 		this.vsyncAntes = mc.options.enableVsync().get();
 		this.tetoAntes = mc.options.framerateLimit().get();
@@ -77,6 +81,8 @@ final class MedidorDeQuadros {
 		if (this.livre) {
 			mc.options.enableVsync().set(false);
 			mc.options.framerateLimit().set(SEM_TETO);
+		}
+		if (this.esconde) {
 			mc.options.hideGui = true;
 			mc.options.renderDebug = true;
 		}
@@ -101,9 +107,9 @@ final class MedidorDeQuadros {
 		return this.fundo;
 	}
 
-	/** A medida esconde a interface (o livre): a foto no meio dela devolve a interface escondida. */
+	/** A medida esconde a interface (o livre sem a opção interface): a foto no meio dela devolve a interface escondida. */
 	boolean escondeInterface() {
-		return this.livre;
+		return this.esconde;
 	}
 
 	/** Lê os quadros novos do anel do jogo; true quando os segundos pedidos passaram. */
@@ -119,7 +125,7 @@ final class MedidorDeQuadros {
 			this.lido = ft.wrapIndex(this.lido + 1);
 		}
 		// o fpsString muda uma vez por segundo; a 1ª troca pode ter o quadro de antes da medida, e fica de fora
-		if (this.livre && !mc.fpsString.equals(this.fpsVisto)) {
+		if (this.esconde && !mc.fpsString.equals(this.fpsVisto)) {
 			this.fpsVisto = mc.fpsString;
 			Matcher m = GPU.matcher(this.fpsVisto);
 			if (this.trocasDoFps++ > 0 && m.find()) {
@@ -138,15 +144,21 @@ final class MedidorDeQuadros {
 		boolean vsync = mc.options.enableVsync().get();
 		int teto = mc.options.framerateLimit().get();
 		String oJogoDiz = mc.fpsString.replaceAll("§.", "").replace(',', ' ').strip();
+		if (!this.esconde) {
+			// sem o F3, o jogo segue recalculando o "GPU: N%" do último perfil da placa (o currentFrameProfile não se limpa): é velho
+			oJogoDiz = oJogoDiz.replaceAll(" ?GPU: \\d+%", "").strip();
+		}
 		if (this.livre) {
 			mc.options.enableVsync().set(this.vsyncAntes);
 			mc.options.framerateLimit().set(this.tetoAntes);
+		}
+		if (this.esconde) {
 			mc.options.hideGui = this.interfaceAntes;
 			mc.options.renderDebug = this.depuracaoAntes;
 		}
 		Quadros.Resumo r = Quadros.resumir(this.nanos, this.n);
 		double gpuPct = mediana(this.gpu);
-		String modo = this.livre ? "livre" : "jogador";
+		String modo = !this.livre ? "jogador" : this.esconde ? "livre" : "livre_interface";
 		String opcoes = (vsync ? "VSync" : "sem VSync") + ", " + (teto >= SEM_TETO ? "sem teto" : "teto " + teto);
 		String janela = mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight() + (mc.getWindow().isFullscreen() ? " tela cheia" : "");
 		try {

@@ -101,6 +101,8 @@ public final class JogadorDeTeste {
 	private static int presos;
 	/** Preso: menos de 1 bloco em tantos tiques de fuga. */
 	private static final int PRESO_EM = 20;
+	/** As casas em linha que a fuga olha em cada direção (o canto: com 2, ela oscilava entre as diagonais; os ensaios de 19 e 20/11/2026). */
+	private static final int CASAS_DA_FUGA = 4;
 
 	private JogadorDeTeste() {
 	}
@@ -312,7 +314,7 @@ public final class JogadorDeTeste {
 			fugaDe = jogador.position();
 		}
 		float[] yaws = Rumo.fuga(alvo.getX() - jogador.getX(), alvo.getZ() - jogador.getZ());
-		float escolhido = Rumo.escolherFuga(yaws, yawDaFuga, preso, y -> livre(mc.level, jogador, y));
+		float escolhido = Rumo.escolherFuga(yaws, yawDaFuga, preso, y -> casasLivres(mc.level, jogador, y, CASAS_DA_FUGA), CASAS_DA_FUGA);
 		if (preso) {
 			presos++;
 			fugaSeguida = 0;
@@ -340,16 +342,19 @@ public final class JogadorDeTeste {
 		jogador.setXRot(Rumo.pitchPara(centro.x - olho.x, centro.y - olho.y, centro.z - olho.z));
 	}
 
-	/** A direção está livre para correr: as 2 casas à frente passáveis (ou um degrau de 1 bloco), com chão até 3 abaixo e sem líquido. */
-	static boolean livre(Level nivel, LocalPlayer jogador, float yaw) {
+	/**
+	 * As casas livres em linha na direção do yaw, de 0 a {@code max}: cada uma passável (o pé e a cabeça livres com o chão até 3 abaixo e
+	 * sem líquido, ou um degrau de 1 bloco com dois livres em cima); a primeira que não passa encerra a conta.
+	 */
+	static int casasLivres(Level nivel, LocalPlayer jogador, float yaw, int max) {
 		double[] d = Rumo.adiante(yaw);
-		for (int casa = 1; casa <= 2; casa++) {
+		for (int casa = 1; casa <= max; casa++) {
 			BlockPos pe = BlockPos.containing(jogador.getX() + d[0] * casa, jogador.getY() + 0.1, jogador.getZ() + d[1] * casa);
 			if (!passavel(nivel, pe)) {
-				return false;
+				return casa - 1;
 			}
 		}
-		return true;
+		return max;
 	}
 
 	/** O obstáculo de 1 bloco logo à frente (a 0,9 bloco), com dois livres em cima: pular. */

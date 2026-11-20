@@ -193,8 +193,10 @@ class RoteiroTest {
 	void oMedirFpsConfereAsOpcoes() {
 		assertTrue(Roteiro.temOpcao(Roteiro.ler(List.of("mundo x 1", "medir_fps 1 a livre")).get(1), "livre"));
 		Roteiro.ler(List.of("mundo x 1", "medir_fps 3600 Base-1_b fundo jogador"));
+		assertTrue(Roteiro.temOpcao(Roteiro.ler(List.of("mundo x 1", "medir_fps 10 a interface fundo")).get(1), "interface"));
+		Roteiro.ler(List.of("mundo x 1", "medir_fps 10 a livre interface"));
 		for (String errado : List.of("medir_fps 0 a", "medir_fps 3601 a", "medir_fps 10 a/b", "medir_fps 10 ../a", "medir_fps 10 a rapido",
-				"medir_fps 10 a fundo fundo", "medir_fps 10 a livre jogador", "medir_fps dez a", "medir_fps 10")) {
+				"medir_fps 10 a fundo fundo", "medir_fps 10 a livre jogador", "medir_fps 10 a jogador interface", "medir_fps dez a", "medir_fps 10")) {
 			IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo x 1", errado)), errado);
 			assertTrue(e.getMessage().startsWith("linha 2"), e.getMessage());
 		}
@@ -306,24 +308,31 @@ class RoteiroTest {
 	}
 
 	/**
-	 * A ESCOLHA DA FUGA (o Rumo.escolherFuga; o ensaio de 19/11/2026: no canto da arena, o jogador de teste oscilava entre as duas paredes e
-	 * ficou 10 s a menos de 0,4 bloco/s). A hostil a leste: o "para longe" é o oeste (90). Sem direção de antes, a primeira livre; com
-	 * ela livre e a até 100 graus do longe, a teima a mantém (mesmo com uma mais perto do longe livre); a mais de 100, refaz; preso, pula a
-	 * de antes e as a menos de 45 graus dela; nada livre, o longe.
+	 * A ESCOLHA DA FUGA (o Rumo.escolherFuga, pelas casas livres de cada direção; os ensaios de 19 e 20/11/2026: no canto da arena, a fuga
+	 * que olhava 2 casas alternava entre as duas diagonais e ficava ~10 s parada). A hostil a leste: o "para longe" é o oeste (90). Tudo
+	 * livre: o longe; a teima mantém a de antes com as 4 casas e a até 120 graus do longe; a mais de 120, ou sem as 4 casas, refaz; preso,
+	 * pula a de antes e as a menos de 45 graus dela; nenhuma com as 4: a de mais casas (a primeira no empate); nada livre: o longe.
 	 */
 	@Test
-	void aFugaTeimaNaDirecaoDeAntesESaiDoCanto() {
-		float[] ordem = Rumo.fuga(1, 0); // 90, 120, 60, 150, 30, 180, 0, -150, -30
-		assertEquals(90.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> true), 1e-4);
-		assertEquals(120.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> Math.abs(y - 90) > 1), 1e-4);
-		assertEquals(-180.0F, Rumo.embrulhar(180), 1e-4);
-		assertEquals(0.0F, Rumo.escolherFuga(ordem, 0, false, y -> true), 1e-4, "a teima: 90 graus do longe ainda vale");
-		assertEquals(90.0F, Rumo.escolherFuga(ordem, -30, false, y -> true), 1e-4, "a 120 graus do longe, refaz");
-		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> Math.abs(y) > 1), 1e-4, "a de antes bloqueada, refaz");
-		float preso = Rumo.escolherFuga(ordem, 90, true, y -> true);
+	void aFugaPrefereOCaminhoMaisLongoESaiDoCanto() {
+		float[] ordem = Rumo.fuga(1, 0); // 90, 120, 60, 150, 30, -180, 0, -150, -30
+		assertEquals(-180.0F, ordem[5], 1e-4);
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> 4, 4), 1e-4);
+		assertEquals(120.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> Math.abs(y - 90) > 1 ? 4 : 0, 4), 1e-4);
+		assertEquals(0.0F, Rumo.escolherFuga(ordem, 0, false, y -> 4, 4), 1e-4, "a teima: 90 graus do longe ainda vale");
+		assertEquals(-30.0F, Rumo.escolherFuga(ordem, -30, false, y -> 4, 4), 1e-4, "a teima: 120 graus do longe ainda vale");
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, -60, false, y -> 4, 4), 1e-4, "a 150 graus do longe, refaz");
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> Math.abs(y) > 1 ? 4 : 3, 4), 1e-4, "a de antes sem as 4 casas, refaz");
+		float preso = Rumo.escolherFuga(ordem, 90, true, y -> 4, 4);
 		assertTrue(Math.abs(Rumo.embrulhar(preso - 90)) >= 45, "preso, nenhuma a menos de 45 graus da de antes: " + preso);
 		assertEquals(150.0F, preso, 1e-4);
-		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> false), 1e-4, "nada livre: o longe");
+		// o canto do ensaio: as diagonais com 1 e 2 casas, a que corre ao longo da parede com as 4
+		java.util.Map<Float, Integer> canto = java.util.Map.of(90F, 1, 120F, 2, 60F, 1, 150F, 0, 30F, 2, -180F, 0, 0F, 1, -150F, 4, -30F, 1);
+		assertEquals(-150.0F, Rumo.escolherFuga(ordem, Float.NaN, false, canto::get, 4), 1e-4, "o canto: o caminho mais longo");
+		assertEquals(-150.0F, Rumo.escolherFuga(ordem, 120, false, canto::get, 4), 1e-4, "o canto: a diagonal de antes sem as 4 casas sai");
+		// nenhuma com as 4: a de mais casas, a primeira no empate
+		assertEquals(120.0F, Rumo.escolherFuga(ordem, Float.NaN, false, y -> y == 120F || y == 30F ? 3 : 1, 4), 1e-4);
+		assertEquals(90.0F, Rumo.escolherFuga(ordem, 0, false, y -> 0, 4), 1e-4, "nada livre: o longe");
 	}
 
 	/** O roteiro liga a chave da queda em toda metrópole antes do primeiro "mundo"? */

@@ -1,7 +1,7 @@
 package com.devilsden.dev.roteiro;
 
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 /**
  * As contas de direção dos passos de movimento ({@code andar}, {@code correr}, {@code olhar}) e do jogador de teste (a E1 da Alpha,
@@ -13,8 +13,8 @@ public final class Rumo {
 	public static final List<String> DIRECOES = List.of("frente", "tras", "esquerda", "direita");
 	/** Os desvios da fuga, do "para longe" para os lados: o jogador de teste tenta nesta ordem. */
 	private static final float[] DESVIOS_DA_FUGA = {0, 30, -30, 60, -60, 90, -90, 120, -120};
-	/** A teima da fuga: a direção de antes vale enquanto fica a até isto do "para longe" (graus). */
-	public static final float TEIMA = 100;
+	/** A teima da fuga: a direção de antes vale enquanto fica a até isto do "para longe" (graus; o maior desvio da lista). */
+	public static final float TEIMA = 120;
 
 	private Rumo() {
 	}
@@ -82,26 +82,38 @@ public final class Rumo {
 	}
 
 	/**
-	 * A direção da fuga, de uma lista na ordem do {@link #fuga}: (1) a TEIMA: segue a direção de antes se ela ainda está livre, a até
-	 * {@link #TEIMA} graus do "para longe", e o jogador não está preso (sem ela, no canto, o jogador oscilava entre as duas paredes e
-	 * ficava parado: o ensaio de 19/11/2026, 10 s a menos de 0,4 bloco/s); (2) a primeira livre da lista, e, preso, nenhuma a menos de
-	 * 45 graus da de antes (a que o prendeu); (3) nenhuma livre: o "para longe" (o pulo tenta o obstáculo). {@code antes} NaN: sem direção.
+	 * A direção da fuga, de uma lista na ordem do {@link #fuga}, pelas casas livres em linha de cada direção (de 0 a {@code casas}):
+	 * (1) a TEIMA: segue a direção de antes se ela ainda tem as {@code casas} livres, está a até {@link #TEIMA} graus do "para longe" e o
+	 * jogador não está preso; (2) a primeira da lista com as {@code casas} livres, ou, se nenhuma tem, a de mais casas livres (no empate,
+	 * a primeira); preso, nenhuma a menos de 45 graus da de antes (a que o prendeu); (3) nenhuma casa livre: o "para longe" (o pulo tenta o
+	 * obstáculo). {@code antes} NaN: sem direção.
+	 * <p>
+	 * ⛑ Os ensaios de 19 e 20/11/2026: no canto da arena, a fuga que olhava só 2 casas alternava a cada 8 tiques entre as duas diagonais
+	 * (o "para longe" ±90 graus, cada uma livre por 2 casas antes da parede) e ficava ~10 s parada; a saída (quase ao longo da parede, a
+	 * 120 graus) estava na lista. Contar as casas e preferir o caminho mais longo a acha.
 	 */
-	public static float escolherFuga(float[] ordem, float antes, boolean preso, Predicate<Float> livre) {
+	public static float escolherFuga(float[] ordem, float antes, boolean preso, ToIntFunction<Float> casasLivres, int casas) {
 		float longe = ordem[0];
 		boolean temAntes = !Float.isNaN(antes);
-		if (temAntes && !preso && Math.abs(embrulhar(antes - longe)) <= TEIMA && livre.test(antes)) {
+		if (temAntes && !preso && Math.abs(embrulhar(antes - longe)) <= TEIMA && casasLivres.applyAsInt(antes) >= casas) {
 			return antes;
 		}
+		float melhor = longe;
+		int melhorCasas = 0;
 		for (float y : ordem) {
 			if (preso && temAntes && Math.abs(embrulhar(y - antes)) < 45) {
 				continue;
 			}
-			if (livre.test(y)) {
-				return y;
+			int c = casasLivres.applyAsInt(y);
+			if (c > melhorCasas) {
+				melhor = y;
+				melhorCasas = c;
+				if (c >= casas) {
+					break;
+				}
 			}
 		}
-		return longe;
+		return melhor;
 	}
 
 	/** O passo de um bloco na direção do yaw: {dx, dz} (o vetor unitário de quem anda para a frente). */

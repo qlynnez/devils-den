@@ -1915,7 +1915,7 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
 
 | passo | faz | a saída |
 |---|---|---|
-| `medir_fps SEGUNDOS NOME [jogador] [fundo]` | o tempo de cada quadro do cliente por SEGUNDOS (1 a 3.600), lido do `FrameTimer` do jogo, o do gráfico do F3: o intervalo entre o fim de um quadro e o do seguinte, com o tique, o desenho, a troca da tela e as esperas do VSync e do teto. **Livre** (sem opção): o VSync desligado e o teto no "ilimitado" só durante a medida, e de volta ao que eram no fim (a folga da máquina). **`jogador`**: as opções como estão (o padrão do jogo é o VSync e o teto de 120; a tela de 60 Hz corta em 60). Sem `fundo`, o roteiro espera; com `fundo`, os passos seguintes rodam durante a medida, e o `sair` e o `entregar` esperam ela acabar. O TEMPO ESGOTADO corta a medida (o resumo diz `cortada`) | `saida/NOME/quadros.csv` e `saida/NOME/resumo.csv`; o resumo numa linha do `roteiro.log` |
+| `medir_fps SEGUNDOS NOME [jogador ou interface] [fundo]` | o tempo de cada quadro do cliente por SEGUNDOS (1 a 3.600), lido do `FrameTimer` do jogo, o do gráfico do F3: o intervalo entre o fim de um quadro e o do seguinte, com o tique, o desenho, a troca da tela e as esperas do VSync e do teto. **Livre** (sem opção): o VSync desligado, o teto no "ilimitado", a interface escondida (o F1) e o cronômetro da placa ligado (o do F3; com o F1 a tela do F3 não se desenha), só durante a medida, e de volta ao que eram no fim: a folga da máquina, com a amostra do "GPU: N%" do jogo uma vez por segundo. **`interface`**: o livre com a interface à vista e sem a amostra da placa. **`jogador`**: as opções como estão (o padrão do jogo é o VSync e o teto de 120; a tela de 60 Hz corta em 60). Sem `fundo`, o roteiro espera; com `fundo`, os passos seguintes rodam durante a medida, e o `sair` e o `entregar` esperam ela acabar. O TEMPO ESGOTADO corta a medida (o resumo diz `cortada`) | `saida/NOME/quadros.csv` e `saida/NOME/resumo.csv`; o resumo numa linha do `roteiro.log` |
 | `brilho V` | o brilho (gamma) do jogo, de 0 a 1 (0.5 é o padrão; o jogo devolveria ao padrão calado um valor fora disso). O `sair` devolve o brilho de antes do primeiro `brilho` | "brilho de A para B" no log |
 | `sobrevivencia` | o `/gamemode survival` e a espera do modo no cliente (até 200 tiques; sem ele, ERRO e o roteiro para). A resistência fica com quem mede (a V5 usa o dano virtual) | a vida, a comida e se está no chão |
 | `limite MIN` | o limite da rodada no lugar dos 20 min (1 a 85; um só, conta desde o começo do roteiro, de onde estiver o passo). A chamada do `rodada_em.sh` fica abaixo de 90 min: abrir o jogo leva ~1 a 2 min antes do roteiro contar | "limite do roteiro" no começo do log; "TEMPO ESGOTADO (o limite de MIN min)" |
@@ -1930,7 +1930,10 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
   casas). **O `resumo.csv`**: uma linha de cabeçalho e uma de valores: `nome, modo` (livre ou jogador), `segundos_pedidos`,
   `segundos_medidos`, `quadros`, `fps_medio`, `mediana_ms`, `p95_ms`, `p99_ms`, `lento1_ms`, `fps_lento1`, `pior_ms`, `cortada`, `largura`
   e `altura` (a janela em pixels), `tela_cheia`, `vsync` e `teto_fps` (os que valeram na medida), `distancia`, `simulacao`, `graficos`,
-  `nuvens`, `x, y, z, yaw, pitch`, `hora_do_dia`, `chunks_desenhados`, `entidades`, `placa` (o `GlUtil.getRenderer`) e `data`.
+  `nuvens`, `x, y, z, yaw, pitch`, `hora_do_dia`, `chunks_desenhados`, `entidades`, `gpu_pct_mediana` e `gpu_amostras` (o "GPU: N%" do
+  jogo no livre: o tempo da placa num quadro sobre o tempo do quadro; a 1ª troca do segundo fica de fora), `gpu_ms_estimado` (a mediana do
+  quadro vezes o GPU%), `o_jogo_diz` (o `fpsString` do F3 no fim: o FPS do último segundo, o teto, o VSync; fora do livre, sem o GPU%,
+  que o jogo deixa velho), `placa` (o `GlUtil.getRenderer`) e `data`. O `modo` é `livre`, `livre_interface` ou `jogador`.
 - **A conta** (o `Quadros`, testado pelo `RoteiroTest`): a mediana (com número par, a média dos dois do meio); o p95 e o p99 pelo posto
   mais perto (o menor quadro que deixa P% abaixo dele ou iguais); **o 1% mais lento** é a MÉDIA do 1% de quadros mais demorados (pelo
   menos um) e o `fps_lento1` é o FPS dela; o FPS médio é os quadros pelo tempo somado. Medida sem quadro é ERRO no log (o zero é defeito).
@@ -1966,7 +1969,7 @@ fugindo da criatura). Os passos servem a todas as frentes; os roteiros de antes 
     (-2715,5; -4623,9): livre 30,5 FPS (mediana 34,5 ms, o 1% mais lento 46,5 ms); a mesma à meia-noite com a tempestade: livre 44,8 (a
     neblina da tempestade fecha a vista); o livre no fundo, durante uma corrida: 60,4. ⚠ No ermo o livre saiu igual ao com VSync, os
     quadros alternando 15 e 18 ms em volta de 16,7 (o ritmo da tela), e na avenida o livre saiu contínuo de 17 a 46 ms: abaixo de 60 o
-    livre funciona; acima, algo fora do jogo pode segurar em 60 (o 2º ensaio olha o céu e a amostra da placa);
+    livre funciona; acima, algo segurava em 60 (o 2º e o 3º ensaios, abaixo);
   - o `brilho`: a foto de noite com o 1 saiu 2,67 vezes mais clara que com o 0 (a luminância média 32,1 contra 12,0); o `sair` devolveu
     o 0,5;
   - o `sobrevivencia`: o modo virou na hora (a vida 20, a comida 20, no ar: caiu na arena);
