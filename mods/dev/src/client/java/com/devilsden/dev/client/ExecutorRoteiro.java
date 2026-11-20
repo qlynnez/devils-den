@@ -8,8 +8,11 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import com.devilsden.dev.ChaveDoRoteiro;
 import com.devilsden.dev.DevilsDenDev;
@@ -20,12 +23,14 @@ import com.devilsden.dev.roteiro.Rumo;
 import net.fabricmc.fabric.impl.resource.loader.ModResourcePackUtil;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -45,6 +50,11 @@ import net.minecraft.world.phys.Vec3;
  * de antes), o {@code sobrevivencia}, o {@code limite} (o limite da rodada, lido no começo), o {@code andar}, o {@code correr} e o
  * {@code olhar} (o movimento entra no começo do tique, antes do {@code aiStep} do jogador, pela {@link EntradaDoRoteiro}; o giro do olhar
  * anda a cada quadro, liso; o roteiro espera o movimento acabar).
+ * <p>
+ * Os passos do pacote 2 da E1 (20/11/2026): o {@code gravar} (o {@link Gravador}: os quadros a cada tique, o PNG no fundo, e o trecho do
+ * som quando o jogo grava o WAV), o {@code gravar_som} (o {@link GravadorDeSom}: o trecho do WAV do jogo) e o {@code volume} (o {@code sair}
+ * devolve o de antes). O {@code medir_fps}, o {@code gravar} e o {@code gravar_som} podem rodar juntos, cada um com o {@code fundo}; o
+ * {@code sair}, o {@code entregar} e o fim do roteiro esperam os três; a interface escondida tem dono ({@link InterfaceEscondida}).
  *
  * ⚠ O mundo criado usa {@code ModResourcePackUtil.createDefaultDataConfiguration()}, da Fabric API
  * (pacote impl, interno). É o mesmo que a tela de criar mundo usa, e é o que liga os dados dos mods
@@ -69,8 +79,6 @@ public final class ExecutorRoteiro {
 	private int aguardando;
 	private boolean mundoPedido;
 	private boolean fotoPreparada;
-	/** A interface escondida antes da foto (o medir_fps livre no fundo a esconde; a foto devolve como estava). */
-	private boolean interfaceAntesDaFoto;
 	private boolean encerrando;
 	private int sinal;
 	private boolean sinalEnviado;
@@ -87,6 +95,12 @@ public final class ExecutorRoteiro {
 	private boolean modoPedido;
 	/** O sair ou o entregar já avisou que espera a medida do fundo. */
 	private boolean avisouEspera;
+	/** O gravar em andamento (o pacote 2 da E1); null sem gravação. */
+	private Gravador gravador;
+	/** O gravar_som em andamento (o pacote 2 da E1); null sem gravação. */
+	private GravadorDeSom somGravado;
+	/** O volume de antes de cada categoria que o passo volume mudou (o sair devolve). */
+	private final Map<SoundSource, Double> volumesAntes = new EnumMap<>(SoundSource.class);
 
 	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
 		this.passos = passos;
@@ -190,13 +204,30 @@ public final class ExecutorRoteiro {
 				this.avancar(m.passo());
 			}
 		}
+		if (this.gravador != null && this.gravador.coletar(mc) && this.gravador.pronto()) {
+			Gravador g = this.gravador;
+			this.gravador = null;
+			this.registrar(g.terminar(mc, false));
+			if (!g.fundo()) {
+				this.avancar(g.passo());
+			}
+		}
+		if (this.somGravado != null && this.somGravado.pronto()) {
+			GravadorDeSom g = this.somGravado;
+			this.somGravado = null;
+			this.registrar(g.terminar(false));
+			if (!g.fundo()) {
+				this.avancar(g.passo());
+			}
+		}
 		if (this.movimento != null) {
 			this.seguirMovimento(mc);
 			if (this.movimento != null) {
 				return;
 			}
 		}
-		if (this.medidor != null && !this.medidor.fundo()) {
+		if (this.medidor != null && !this.medidor.fundo() || this.gravador != null && !this.gravador.fundo()
+				|| this.somGravado != null && !this.somGravado.fundo()) {
 			return;
 		}
 		if (this.espera > 0) {
@@ -204,8 +235,8 @@ public final class ExecutorRoteiro {
 			return;
 		}
 		if (this.indice >= this.passos.size()) {
-			if (this.medidor != null) {
-				this.esperarMedida();
+			if (this.algoNoFundo()) {
+				this.esperarFundo();
 				return;
 			}
 			this.registrar("fim do roteiro");
@@ -264,16 +295,19 @@ public final class ExecutorRoteiro {
 			}
 			case "andar", "correr" -> this.andar(mc, passo);
 			case "olhar" -> this.olhar(mc, passo);
+			case "gravar" -> this.gravar(mc, passo);
+			case "gravar_som" -> this.gravarSom(passo);
+			case "volume" -> this.volume(mc, passo);
 			case "sair" -> {
-				if (this.medidor != null) {
-					this.esperarMedida();
+				if (this.algoNoFundo()) {
+					this.esperarFundo();
 					return;
 				}
 				this.sair(mc);
 			}
 			case "entregar" -> {
-				if (this.medidor != null) {
-					this.esperarMedida();
+				if (this.algoNoFundo()) {
+					this.esperarFundo();
 					return;
 				}
 				this.entregar(mc);
@@ -332,8 +366,7 @@ public final class ExecutorRoteiro {
 
 	private void foto(Minecraft mc, Passo passo) {
 		if (!this.fotoPreparada) {
-			this.interfaceAntesDaFoto = mc.options.hideGui;
-			mc.options.hideGui = true;
+			InterfaceEscondida.esconder(mc, "foto");
 			this.fotoPreparada = true;
 			this.espera = 5;
 			return;
@@ -343,7 +376,7 @@ public final class ExecutorRoteiro {
 				mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), mc.player.getYRot(), mc.player.getXRot()));
 		Screenshot.grab(mc.gameDirectory, passo.texto(0) + ".png", mc.getMainRenderTarget(),
 				mensagem -> this.registrar("foto: " + mensagem.getString()));
-		mc.options.hideGui = this.interfaceAntesDaFoto;
+		InterfaceEscondida.devolver(mc, "foto");
 		this.fotoPreparada = false;
 		this.avancar(passo);
 	}
@@ -387,6 +420,67 @@ public final class ExecutorRoteiro {
 		if (this.medidor.fundo()) {
 			this.avancar(passo);
 		}
+	}
+
+	/**
+	 * O gravar (o pacote 2 da E1): começa a gravação; sem "fundo" o roteiro espera ela acabar (o tick avança), com "fundo" segue já. Um
+	 * gravar no meio de outro espera o de antes acabar.
+	 */
+	private void gravar(Minecraft mc, Passo passo) {
+		if (this.gravador != null) {
+			return;
+		}
+		try {
+			this.gravador = Gravador.comecar(mc, passo, this.dir);
+		} catch (IOException e) {
+			this.registrar("ERRO: o gravar " + passo.texto(1) + " não criou a pasta: " + e);
+			this.avancar(passo);
+			return;
+		}
+		this.registrar("gravando: " + passo.texto(1) + " por " + passo.inteiro(0) + " s, " + Roteiro.qpsDoGravar(passo) + " quadros por segundo"
+				+ (this.gravador.fundo() ? " (no fundo: o roteiro segue)" : ""));
+		if (this.gravador.fundo()) {
+			this.avancar(passo);
+		}
+	}
+
+	/** O gravar_som (o pacote 2 da E1): o trecho do WAV do jogo; sem o WAV, o ERRO com o porquê, e o roteiro segue. */
+	private void gravarSom(Passo passo) {
+		if (this.somGravado != null) {
+			return;
+		}
+		try {
+			this.somGravado = GravadorDeSom.comecar(passo, this.dir);
+		} catch (IOException | RuntimeException e) {
+			this.registrar("ERRO: o gravar_som " + passo.texto(1) + " não grava: " + e.getMessage());
+			this.avancar(passo);
+			return;
+		}
+		this.registrar("gravando o som: " + passo.texto(1) + " por " + passo.inteiro(0) + " s"
+				+ (this.somGravado.fundo() ? " (no fundo: o roteiro segue)" : ""));
+		if (this.somGravado.fundo()) {
+			this.avancar(passo);
+		}
+	}
+
+	/** O volume (o pacote 2 da E1): o volume de uma categoria de som, de 0 a 1; o primeiro de cada categoria guarda o de antes para o sair. */
+	private void volume(Minecraft mc, Passo passo) {
+		String nome = Roteiro.categoriaDeSom(passo);
+		SoundSource fonte = null;
+		for (SoundSource s : SoundSource.values()) {
+			if (s.getName().equals(nome)) {
+				fonte = s;
+			}
+		}
+		if (fonte == null) {
+			throw new IllegalStateException("a categoria de som " + nome + " não existe no jogo");
+		}
+		OptionInstance<Double> opcao = mc.options.getSoundSourceOptionInstance(fonte);
+		double antes = opcao.get();
+		this.volumesAntes.putIfAbsent(fonte, antes);
+		opcao.set(passo.decimal(1));
+		this.registrar(String.format(Locale.ROOT, "volume %s (%s) de %.2f para %.2f", passo.texto(0), nome, antes, opcao.get()));
+		this.avancar(passo);
 	}
 
 	/** O brilho (a E1): o gamma do jogo, de 0 a 1; o primeiro guarda o de antes para o sair devolver. */
@@ -495,11 +589,26 @@ public final class ExecutorRoteiro {
 		this.avancar(m.passo);
 	}
 
-	/** O sair e o entregar esperam a medida do fundo acabar (avisam uma vez). */
-	private void esperarMedida() {
+	/** O medir_fps, o gravar ou o gravar_som ainda rodam (no fundo). */
+	private boolean algoNoFundo() {
+		return this.medidor != null || this.gravador != null || this.somGravado != null;
+	}
+
+	/** O sair, o entregar e o fim do roteiro esperam o que roda no fundo acabar (avisam uma vez). */
+	private void esperarFundo() {
 		if (!this.avisouEspera) {
 			this.avisouEspera = true;
-			this.registrar("esperando o medir_fps " + this.medidor.nome() + " (no fundo) acabar");
+			List<String> rodando = new ArrayList<>();
+			if (this.medidor != null) {
+				rodando.add("o medir_fps " + this.medidor.nome());
+			}
+			if (this.gravador != null) {
+				rodando.add("o gravar " + this.gravador.nome());
+			}
+			if (this.somGravado != null) {
+				rodando.add("o gravar_som " + this.somGravado.nome());
+			}
+			this.registrar("esperando " + String.join(" e ", rodando) + " (no fundo) acabar");
 		}
 	}
 
@@ -522,6 +631,14 @@ public final class ExecutorRoteiro {
 			this.registrar(this.medidor.terminar(mc, this.dir, true));
 			this.medidor = null;
 		}
+		if (this.gravador != null) {
+			this.registrar(this.gravador.terminar(mc, true));
+			this.gravador = null;
+		}
+		if (this.somGravado != null) {
+			this.registrar(this.somGravado.terminar(true));
+			this.somGravado = null;
+		}
 		this.movimento = null;
 		EntradaDoRoteiro.soltar(mc);
 		JogadorDeTeste.fechar(mc);
@@ -529,6 +646,10 @@ public final class ExecutorRoteiro {
 			mc.options.gamma().set(this.brilhoAntes);
 			this.registrar(String.format(Locale.ROOT, "o brilho de volta a %.2f", this.brilhoAntes));
 		}
+		this.volumesAntes.forEach((fonte, v) -> {
+			mc.options.getSoundSourceOptionInstance(fonte).set(v);
+			this.registrar(String.format(Locale.ROOT, "o volume de %s de volta a %.2f", fonte.getName(), v));
+		});
 		if (this.teclasIgnoradas > 0) {
 			this.registrar("teclado ou mouse ignorado em " + this.teclasIgnoradas + " tick(s)");
 		}

@@ -1,6 +1,6 @@
 ---
 title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
-atualizado: 13/11/2026
+atualizado: 20/11/2026
 cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
 ---
 
@@ -140,6 +140,8 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/veiculos/*.py` | os geradores de cada tipo de veículo do Carros, um arquivo por tipo (os de `_` no começo são os módulos comuns: as famílias dos aviões, o caminhão, as duas rodas, a peça, as persianas, o sem teto, o trem, o articulado), que o `lab/gera_carros.py` chama | pelo `lab/gera_carros.py`, ao criar ou mudar um tipo |
 | `lab/gera_sons.py` | gera os sons por código (ruído filtrado: vento, rajadas, tremor) e converte para OGG com o ffmpeg | ao criar ou mudar som ([[07-a-atmosfera]]) |
 | `lab/analisa_biomas.py` | mede o tamanho dos biomas como o jogador sente: a cada quantos blocos e segundos o bioma muda andando reto, e quantas manchas se veem da torre | ao mexer no tamanho dos biomas ([[06-o-chao-do-mundo]]) |
+| `lab/captura.py` | desde 20/11/2026 (a Alpha, o pacote 2 da E1): depois da rodada, junta os quadros do passo `gravar` (os PNG fora do OneDrive) num vídeo (o concat do ffmpeg com a hora de cada quadro e o som do trecho), faz a folha de 12 quadros para os olhos (comprimida) e apaga os PNG | depois da rodada com `gravar` ([[05-ferramentas-de-teste]]) |
+| `lab/analisa_som.py` | desde 20/11/2026 (a Alpha, o pacote 2 da E1): mede o som que o jogo gravou (o WAV do escritor wave do OpenAL Soft, os trechos do `gravar_som`): os eventos, o RT60 de cada estalo, o centroide e o nível, a autocorrelação do vento, o espectrograma comprimido; o `tudo` de uma pasta e o kit de escuta do dono | depois da rodada com `gravar_som` ([[05-ferramentas-de-teste]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
 | `lab/video/mundo.py` (com `lab/video/nbt.py`, `lab/video/assets.py` e `lab/video/veiculos.py`) | desde 17/10/2026, a frente de vídeo: o IMPORTADOR DO MUNDO. Lê uma área de um mundo salvo (o Anvil e o NBT do 1.20.1), monta os blocos pelos modelos e texturas do jogo e dos mods (as variantes, o multipart, a escolha pela posição como o jogo, as faces escondidas cortadas) e os veículos pela ficha gravada (o modelo do Blockbench, a Postura, as camadas da pintura); escreve a malha, os atlas, o mapa visto de cima e a lista dos veículos | ao fazer um vídeo ([[../video/00-videos]]); a prova: o mesmo lugar no jogo e no Blender |
 | `lab/video/blender_mundo.py`, `lab/video/blender_cena.py`, `lab/video/blender_camera.py` e `lab/video/blender_cogumelo.py` | rodam DENTRO do Blender: carregam a malha importada (os materiais de atlas, o vidro, o metal), o céu de poeira, a poeira em caixa, a câmera em primeira pessoa pela posição do jogo (o passo, o tremor) e o cogumelo nuclear em miniatura com a placa | ao montar uma cena de vídeo |

@@ -1,0 +1,26 @@
+# A E1 da Alpha, pacote 2 (20/11/2026): a PROVA DO WAV do OpenAL Soft. O jogo abre com o escritor "wave" (ALSOFT_DRIVERS=wave e o
+# ALSOFT_CONF com o [wave] file=...), e o som sai num WAV no lugar do alto-falante. Os sons do jogo, 2 s um do outro, para achar no WAV:
+# o pling do bloco musical no tom 1 (o fá sustenido de ~370 Hz) e no tom 2 (a oitava de cima, ~740 Hz), a explosão, a bigorna e a
+# madeira; depois 10 s do ermo (o vento e o ambiente do jogo).
+limite 10
+mundo teste_alpha_e1p2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 200
+comando playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1
+esperar 40
+comando playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 2
+esperar 40
+comando playsound minecraft:entity.generic.explode master @s ~ ~ ~ 1 1
+esperar 40
+comando playsound minecraft:block.anvil.land master @s ~ ~ ~ 1 1
+esperar 40
+comando playsound minecraft:block.wood.break master @s ~ ~ ~ 1 1
+esperar 200
+sair
