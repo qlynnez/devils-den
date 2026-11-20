@@ -567,6 +567,17 @@ public final class MenteDaNoite {
 		}
 	}
 
+	/**
+	 * A que sumiu do mundo no meio de um tempo dela (a SUMIDA da V4, o atordoado: o chunk descarregou) volta quando o tempo dela acabaria, e
+	 * não depois do intervalo de sempre.
+	 */
+	public void voltarEm(Vaga v, int relogio) {
+		int i = v.ordinal();
+		if (this.estado[i] == Estado.AUSENTE) {
+			this.ate[i] = relogio;
+		}
+	}
+
 	/** A pista dosada: a que procura recebe a região depois do intervalo, renovada enquanto procura. */
 	private void pista(int i, int r, List<Pedido> out) {
 		if (this.contida[i]) {

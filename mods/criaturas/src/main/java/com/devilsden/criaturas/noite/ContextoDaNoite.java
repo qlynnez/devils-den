@@ -17,10 +17,9 @@ import org.jetbrains.annotations.Nullable;
  * V4 LEEM. É o contrato das ordens do diretor (o pedido da V5, seção 6): a noite N, a noite pesada, a pista da região, a contida, o papel, o
  * golpe do ensino e o atordoado do Fácil. Só o diretor ESCREVE.
  * <p>
- * <b>Os nomes provisórios.</b> A V4 (a família V-e) põe na entidade o {@code noite()}/{@code setNoite(int)} e o {@code pesada()}/
- * {@code setPesada(boolean)} (o contrato do integrador, 20/11/2026 ~02:45); até o merge, a fonte é esta classe, e no merge o
- * {@link DiretorDaNoite#aplicar} passa a chamar os da entidade (uma linha cada). O resto (a pista, a contida, o papel, o golpe, o atordoado)
- * fica aqui, pela consulta:
+ * <b>Com a V4 no ramo (o merge do {@code alpha-v4p1}, 20/11/2026 ~04:40):</b> o diretor escreve a noite N e a noite pesada na entidade (o
+ * {@code setNoite} e o {@code setPesada}, que o abrigo lê) e manda a pista pelo {@code darPista}; o contexto guarda o resto, pela consulta (a
+ * V4 ainda não lê a contida, a encenada e o atordoado do Fácil: as três linhas que faltam na caça dela estão na passagem ao integrador):
  * <ul>
  * <li>{@link #noite(CriaturaDoVirus)}: o degrau da noite (N1 só arranha e bate; da N2 abre a porta e rói); sem diretor (o {@code /summon},
  * o {@code /dd criatura invocar}), {@link #NOITE_SEM_DIRETOR};</li>
@@ -146,6 +145,8 @@ public final class ContextoDaNoite {
 		}
 		x.noite = noite;
 		x.pesada = pesada;
+		c.setNoite(noite);
+		c.setPesada(pesada);
 	}
 
 	static void por(CriaturaDoVirus c, Contexto x) {

@@ -59,6 +59,11 @@ public class EstadoDaNoite extends SavedData {
 		public int atordoado;
 		/** Quantas vezes ela foi posta nesta noite (a 1ª e as recriadas). */
 		public int vezes;
+		/**
+		 * Os tiques que faltavam da SUMIDA da V4 (o enterrar e voltar) quando ela saiu do mundo (0: não estava): o chunk que descarrega com ela
+		 * sumida perde o tempo, e o diretor a recria com o resto (o integrador, 20/11/2026 ~04:32).
+		 */
+		public int sumida;
 	}
 
 	/** O que se guarda de cada jogador (a V5). */
@@ -163,6 +168,7 @@ public class EstadoDaNoite extends SavedData {
 		r.ultimoAlvo = t.contains("ultimo_alvo", Tag.TAG_COMPOUND) ? NbtUtils.readBlockPos(t.getCompound("ultimo_alvo")) : null;
 		r.atordoado = t.getInt("atordoado");
 		r.vezes = t.getInt("vezes");
+		r.sumida = t.getInt("sumida");
 		return r;
 	}
 
@@ -176,6 +182,9 @@ public class EstadoDaNoite extends SavedData {
 		}
 		t.putInt("atordoado", r.atordoado);
 		t.putInt("vezes", r.vezes);
+		if (r.sumida > 0) {
+			t.putInt("sumida", r.sumida);
+		}
 	}
 
 	@Override
@@ -396,6 +405,7 @@ public class EstadoDaNoite extends SavedData {
 					r.ultimoAlvo = alvo.blockPosition();
 				}
 				r.atordoado = c.fase() == Fase.ATORDOADA ? c.tiquesDaFase() : 0;
+				r.sumida = c.fase() == Fase.SUMIDA ? c.tiquesDaFase() : 0;
 				this.setDirty();
 			}
 			if (e.getValue().isEmpty()) {

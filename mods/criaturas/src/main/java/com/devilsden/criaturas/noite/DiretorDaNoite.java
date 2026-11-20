@@ -260,6 +260,19 @@ public final class DiretorDaNoite {
 				viuPerto, grupo[0], grupo[1], vagas);
 		for (Pedido p : mente.passo(o)) {
 			cumprir(level, estado, m, ej, mente, j, p);
+			if (p.tipo() == MenteDaNoite.Tipo.SUMIU && p.vaga() != null) {
+				// a que saiu do mundo sumida (a V4) ou atordoada volta quando o tempo dela acabaria
+				EstadoDaNoite.Registro reg = ej.vaga(p.vaga());
+				int falta = reg == null ? 0 : Math.max(reg.sumida, reg.atordoado);
+				if (falta > 0) {
+					mente.voltarEm(p.vaga(), r + falta);
+					RegistroDaNoite.evento(level, j, mente.plano.degrau, mente.intensidade(), "sumiu", -1.0, String.format(Locale.ROOT,
+							"%s saiu do mundo %s: volta em %.1f s, o resto do tempo dela", nome(p.vaga()), reg.sumida > 0 ? "sumida" : "atordoada",
+							falta / (double) SEGUNDO));
+					reg.sumida = 0;
+					reg.atordoado = 0;
+				}
+			}
 		}
 		ej.tiquesDeCacada = mente.tiquesDeCacada();
 		ej.luzNaCacada = mente.luzNaCacada();
@@ -473,6 +486,7 @@ public final class DiretorDaNoite {
 					x.pista = pontoA(level, j, p.raio(), level.random);
 					x.raioDaPista = p.raio();
 					x.pistaNoTique = agora;
+					c.darPista(x.pista);
 					RegistroDaNoite.evento(level, j, degrau, intensidade, "pista", c.distanceTo(j), String.format(Locale.ROOT, "%s: %s, em (%d, %d, %d)",
 							nome(p.vaga()), p.porque(), x.pista.getX(), x.pista.getY(), x.pista.getZ()));
 				}
@@ -488,6 +502,7 @@ public final class DiretorDaNoite {
 					x.pista = BlockPos.containing(oposto);
 					x.raioDaPista = p.raio();
 					x.pistaNoTique = agora;
+					c.darPista(x.pista);
 					RegistroDaNoite.evento(level, j, degrau, intensidade, "contida", c.distanceTo(j), nome(p.vaga()) + ": " + p.porque());
 				}
 			}
@@ -638,9 +653,11 @@ public final class DiretorDaNoite {
 		c.ordenar(papel == Papel.ESPREITADORA ? Ordem.RONDAR : Ordem.CACAR);
 		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(u, vaga, papel, ej.degrauDaNoite, ej.pesadaHoje, level.getDifficulty().getId());
 		if (papel == Papel.ENSINO && golpe > 0) {
+			// o golpe do ensino (2 a 3) no lugar do da semente (o modificador da V4 sobre a base 4): sem os modificadores, a base é o golpe
 			x.golpeMaximo = golpe;
 			AttributeInstance dano = c.getAttribute(Attributes.ATTACK_DAMAGE);
 			if (dano != null) {
+				dano.removeModifiers();
 				dano.setBaseValue(golpe);
 			}
 		}
@@ -716,11 +733,13 @@ public final class DiretorDaNoite {
 	}
 
 	/**
-	 * O que o diretor diz à criatura. O contrato com a V4 (o integrador, 20/11/2026 ~02:45): a V4 põe na entidade o {@code setNoite(int)} e o
-	 * {@code setPesada(boolean)}; NO MERGE, este método passa a chamá-los (c.setNoite(x.noite); c.setPesada(x.pesada)). Até lá, o contexto.
+	 * O que o diretor diz à criatura: a noite N e a noite pesada na entidade (o contrato com a V4: o {@code setNoite} e o {@code setPesada}, que
+	 * o abrigo lê) e o resto no {@link ContextoDaNoite} (o papel, a pista, a contida, o golpe do ensino, o atordoado do Fácil).
 	 */
 	static void aplicar(CriaturaDoVirus c, ContextoDaNoite.Contexto x) {
 		ContextoDaNoite.por(c, x);
+		c.setNoite(x.noite);
+		c.setPesada(x.pesada);
 	}
 
 	/** A semente escolhida pela V2 (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. */
