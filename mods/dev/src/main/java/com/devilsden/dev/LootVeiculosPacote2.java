@@ -401,7 +401,7 @@ final class LootVeiculosPacote2 {
 			MiudosQueGuardam.Regra regra = b.regra();
 			int z = origem.getZ() + 2 * i;
 			// a fila: o chão de pedra, o ar em cima, os 40 na forma 0 e, depois de um vão, um em cada forma vazia
-			for (int x = origem.getX() - 1; x <= origem.getX() + AMOSTRA + 6; x++) {
+			for (int x = origem.getX() - 1; x <= origem.getX() + AMOSTRA + 10; x++) {
 				for (int y = origem.getY(); y < origem.getY() + 3; y++) {
 					level.setBlock(pos.set(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 				}
@@ -432,7 +432,7 @@ final class LootVeiculosPacote2 {
 					continue;
 				}
 				for (int k = 0; k < 4; k++) {
-					BlockPos p = new BlockPos(origem.getX() + AMOSTRA + f * 2 + k / 2, origem.getY(), z);
+					BlockPos p = new BlockPos(origem.getX() + AMOSTRA + 2 + (f - 1) * 4 + k, origem.getY(), z);
 					level.setBlock(p, b.estado(f, 0, 0), Block.UPDATE_ALL);
 					vaziasClicadas++;
 					vaziasComItem += clicar(level, jogador, p) > 0 ? 1 : 0;
