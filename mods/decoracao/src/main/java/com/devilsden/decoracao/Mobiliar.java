@@ -348,6 +348,14 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		return fez;
 	}
 
+	/**
+	 * A rede de segurança sozinha no chunk de canto (x0, z0) (o GameTest e o dev: o mundo rodando também é um WorldGenLevel), sem o porquê
+	 * da troca ("fora dos guardados do desenho"). Diz se trocou algo.
+	 */
+	public static boolean redeDeSeguranca(WorldGenLevel level, int x0, int z0) {
+		return rede(level, x0, z0, new Rede());
+	}
+
 	/** O móvel da rede no lugar do contêiner do jogo: o barril vira o tambor; o baú (e o com armadilha), o gaveteiro. */
 	static Mobilia daRede(boolean barril) {
 		return barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
