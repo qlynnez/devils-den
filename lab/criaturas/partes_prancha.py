@@ -12,6 +12,7 @@ indivíduo com as peças das famílias, a pose da biblioteca com o desconto e a 
 3. a prancha dos 12 PARES mais parecidos, lado a lado, para os olhos.
 
     python lab/criaturas/partes_prancha.py <pasta do despejo> [--saida PASTA]
+    python lab/criaturas/partes_prancha.py --fotos <pasta das fotos do jogo> [--saida PASTA]   as pranchas das condições reais e da vitrine
 
 Tudo fora do Git e do OneDrive (o cru); o que for para o Git vai comprimido (o jpg pequeno).
 """
@@ -145,10 +146,67 @@ def mascara(caixas_m, largura=64, altura=40, m_por_px=0.075):
     return np.asarray(img) > 127
 
 
+def fotos(pasta, saida):
+    """As pranchas das FOTOS do jogo (a rodada alpha-v2): os 12 pares a 8 e a 24 blocos (e o recorte de 24 ampliado 2x), e a vitrine de 48."""
+    import glob
+    f, ft = _fonte(15), _fonte(20)
+
+    def ultima(nome):
+        achadas = sorted(glob.glob(os.path.join(pasta, nome + "*.png")), key=os.path.getmtime)
+        return Image.open(achadas[-1]).convert("RGB") if achadas else None
+
+    largura = 560
+    for parte, pares in (("a", range(1, 7)), ("b", range(7, 13))):
+        linhas = []
+        for k in pares:
+            achadas = sorted(glob.glob(os.path.join(pasta, f"v2_par{k:02d}_*_8*.png")))
+            if not achadas:
+                continue
+            cond = os.path.basename(achadas[0]).split("_")[2]
+            a8, a24 = ultima(f"v2_par{k:02d}_{cond}_8"), ultima(f"v2_par{k:02d}_{cond}_24")
+            linhas.append((k, cond, a8, a24))
+        if not linhas:
+            continue
+        alto = int(largura * 9 / 16)
+        img = Image.new("RGB", (3 * largura + 40, len(linhas) * (alto + 34) + 44), (20, 20, 22))
+        d = ImageDraw.Draw(img)
+        d.text((12, 10), "V2-p2: as condições reais (de noite, sem a visão noturna, o brilho 0,5): o par a 8 blocos, a 24, e o de 24 ampliado 2x",
+               fill=(230, 230, 230), font=ft)
+        for i, (k, cond, a8, a24) in enumerate(linhas):
+            y = 44 + i * (alto + 34)
+            d.text((12, y + 4), f"o par {k} ({cond})", fill=(230, 230, 230), font=f)
+            for j, im in enumerate((a8, a24)):
+                if im is not None:
+                    img.paste(im.resize((largura, int(im.height * largura / im.width))).crop((0, 0, largura, alto)), (10 + j * (largura + 10), y + 26))
+            if a24 is not None:
+                w, h = a24.size
+                rec = a24.crop((w // 4, h // 4, 3 * w // 4, 3 * h // 4)).resize((largura, alto), Image.NEAREST)
+                img.paste(rec, (10 + 2 * (largura + 10), y + 26))
+        arq = os.path.join(saida, f"prancha_v2p2_reais_{parte}.jpg")
+        img.save(arq, quality=82)
+        print("a prancha:", arq)
+    filas = [ultima(f"v2_vn48_fila{k}") for k in range(1, 7)] + [ultima("v2_vn48_todas"), ultima("v2_noite48_todas")]
+    filas = [x for x in filas if x is not None]
+    if filas:
+        alto = int(largura * 9 / 16)
+        img = Image.new("RGB", (2 * largura + 30, ((len(filas) + 1) // 2) * (alto + 10) + 44), (20, 20, 22))
+        ImageDraw.Draw(img).text((12, 10), "V2-p2: a vitrine de 48 com a visão noturna (só a forma), fileira a fileira; as 48; as 48 sem ela",
+                                 fill=(230, 230, 230), font=ft)
+        for i, im in enumerate(filas):
+            img.paste(im.resize((largura, int(im.height * largura / im.width))).crop((0, 0, largura, alto)),
+                      (10 + (i % 2) * (largura + 10), 44 + (i // 2) * (alto + 10)))
+        arq = os.path.join(saida, "prancha_v2p2_vn48.jpg")
+        img.save(arq, quality=82)
+        print("a prancha:", arq)
+    return 0
+
+
 def main(argv):
-    if not argv or argv[0].startswith("--"):
+    if not argv or argv[0].startswith("--") and argv[0] != "--fotos":
         print(__doc__)
         return 2
+    if argv[0] == "--fotos":
+        return fotos(argv[1], argv[argv.index("--saida") + 1] if "--saida" in argv else SAIDA)
     pasta = argv[0]
     saida = argv[argv.index("--saida") + 1] if "--saida" in argv else SAIDA
     os.makedirs(saida, exist_ok=True)
