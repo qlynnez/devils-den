@@ -16,6 +16,8 @@
 mundo teste_var_energia 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
+# a Alpha (a V0, 20/11/2026): este roteiro entra na noite; as criaturas da noite ficam fora das fotos dele
+comando gamerule criaturasDaNoite false
 comando time set noon
 comando clima parar tempestade_de_areia
 comando clima parar tempestade_de_poeira

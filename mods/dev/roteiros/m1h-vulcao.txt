@@ -4,6 +4,8 @@
 mundo teste_m1h2 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
+# a Alpha (a V0, 20/11/2026): este roteiro entra na noite; as criaturas da noite ficam fora das fotos dele
+comando gamerule criaturasDaNoite false
 comando time set noon
 # 1. A proporção: 32 x 32 km de biomas, sem gerar terreno (o clima cru vai para o CSV).
 comando dd biomas 16384 32 m1h

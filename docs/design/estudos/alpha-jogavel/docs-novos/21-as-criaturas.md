@@ -1,7 +1,7 @@
 ---
-title: As criaturas da noite — o mod Criaturas (nesta versão, o corpo e o formato da biblioteca de peças, da V1)
-atualizado: 19/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
+title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0 e o corpo e o formato da biblioteca de peças da V1)
+atualizado: 20/11/2026
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); as outras frentes (a V0, o tronco; o pacote 2 da V1, o modelo, a pele e o desenhista; da V2 à V6) escrevem as seções delas
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -13,8 +13,138 @@ O mod `devilsden_criaturas` (a pasta `mods/criaturas`) traz os inimigos da noite
 vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura duas vezes. O plano é o
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
-> Esta versão do doc tem só a seção 2 (a V1, o pacote 1, 19/11/2026). A seção 1 (o tronco: a entidade, o diretor mínimo, o sono) é da
-> V0, que corre em paralelo; o integrador junta as duas. O pacote 2 da V1 (o Java) completa a seção 2.
+> Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026) e a seção 2 (a V1, o pacote 1, 19/11/2026). O pacote 2 da V1 (o Java)
+> completa a seção 2; a V2 a V6 escrevem as seções delas.
+
+## 1. O tronco (a V0)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V0.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v0.md`. Tudo além das
+palavras do dono é PROPOSTA (os números, os textos).
+
+### 1.1 Onde mora cada peça (e quem a herda)
+
+| a peça | o arquivo (em `mods/criaturas/src/`) | a família | depois da V0 |
+|---|---|---|---|
+| a entidade | `main/.../entidade/CriaturaDoVirus.java` | V-e | a V4, pacote 1 |
+| a fase, as ordens, a máquina de estados, os eventos, o "viu", o NBT | `entidade/Fase`, `Ordem`, `MaquinaDaCriatura`, `EventosDaCriatura`, `Visao`, `NbtDaCriatura` | V-e | a V4, pacote 1 |
+| as metas da caça | `goals/caca/MetasDaCaca.java` (o encaixe vazio) | V-e | a V4, pacote 1 |
+| as metas do abrigo | `goals/abrigo/MetasDoAbrigo.java` (o encaixe vazio) | V-f | a V4, pacote 2 |
+| a navegação | `navegacao/NavegacaoDaCriatura.java` (a do chão do jogo) | V-n | a V4, pacote 2 |
+| o genoma, as marcas | `genoma/Genoma`, `Genomas`, `Marcas` (provisórios) | V-g | a V2, pacote 1 |
+| os nomes dos ossos | `corpo/Ossos.java` | V-c | a V1 (a V2 e a V3 só leem) |
+| a janela, o diretor, o estado da noite, o sono, o tipo de dano | `noite/JanelaDaNoite`, `DiretorDaNoite`, `EstadoDaNoite`, `Sono`, `DanoDaCriatura` | V-d, V-adv | a V5 |
+| os ganchos do som | `som/SonsDaCriatura.java` (o silêncio) | V-som | a V6 |
+| o modelo e o desenhista provisórios | `client/.../ModeloDaCriatura`, `DesenhistaDaCriatura` | V-c | a V1, pacote 2 |
+| as duas chamadas vazias do desenho | `client/.../AplicaFenotipo` (a V2), `AnimadorDaCriatura` (a V3) | V-c | a V2 e a V3 |
+| o `/dd criatura` | `mods/dev/.../ComandosCriatura.java` | dev-v0 | (a V5 tem o `ComandosCriaturaDiretor`) |
+| o GameTest | `mods/dev/.../gametest/GameTestsV0.java` | dev-gt-v0 | — |
+| o roteiro | `mods/dev/roteiros/alpha-v0.txt` | — | — |
+| as entidades gravadas num save | `lab/entidades_no_save.py` | — | a V5 (a contagem ao meio-dia) |
+
+Os recursos: o lang (pt_br e en_us), o tipo de dano `data/devilsden_criaturas/damage_type/criatura.json` e a pele provisória
+`assets/devilsden_criaturas/textures/entity/criatura/pele_provisoria.png` (64 × 64, o sRGB de 18 a 39, feita por código).
+
+### 1.2 A entidade
+
+- **O tipo `devilsden_criaturas:criatura`:** `MONSTER` (o "há monstros por perto" da cama; a chuva ácida não a fere, `ChuvaAcida.java:62`),
+  pelo `FabricEntityTypeBuilder.createMob()` com o **`disableSaving()`**: o tipo não serializa (`EntityType.canSerialize()` falso), e o
+  chunk que descarrega não a grava. O rastreio de **6 chunks** (96 blocos). O `SpawnPlacements` não entra (nem o `/summon` nem o ovo o
+  consultam); os biomas seguem vazios, e o `SemMobsComunsMixin` fica.
+- **A caixa:** 0,9 × 1,25 rastejando (o padrão) e 0,9 × 2,2 de pé (a marca `DE_PE`), × a escala do genoma (hoje de 0,90 a 1,10: a largura
+  fica abaixo de 1 bloco, ela passa na porta). Trocar a postura ou a semente chama o `refreshDimensions`.
+- **Os atributos de partida:** a vida 40 (a barra do atordoamento), o dano 4, a velocidade 0,34 (× o modificador do genoma), o seguir 48, a
+  resistência ao recuo 0,9 (a faixa do plano: 0,8 a 1,0); o degrau sem pulo de 1,0.
+- **O desenho a 96 blocos fixos:** o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos), sem o `viewScale` do jogo (a
+  caixa × 64 × o degrau e a "Distância das entidades", `Entity.java:1524-1532`, `LevelRenderer.java:961`); a caixa de recorte é a caixa
+  inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`). O terror não muda com o degrau gráfico.
+- **O "viu" do servidor** (`Visao.viu(jogador, ponto ou entidade)`, e `CriaturaDoVirus.vistaPor(jogador)`): a até 96 blocos do olho, no
+  cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). O diretor o usa para nascer fora da vista;
+  a V2 (a memória do jogador) e a V5 (os vultos) também.
+- **Os dados sincronizados:** a SEMENTE (`LONG`), a FASE (`INT`, o ordinal), as MARCAS (`BYTE`: escalando 1, atordoada 2, recuando 4, no
+  teto 8, queimada 16, de pé 32) e a VOLTA (`COMPOUND_TAG`: o formato 1 só conta as voltas; a V2 o completa); a pose do jogo
+  (`EMERGING` saindo da terra, `DIGGING` se enterrando). **Os eventos de entidade** nossos: o bote 100, o grito 101, o giro 102, o
+  levantar 103 (os do jogo vão até 63); o cliente guarda o último (`ultimoEvento()`, `tiqueDoUltimoEvento()`) e chama o
+  `SonsDaCriatura.evento`.
+- **Não some sozinha:** o `removeWhenFarAway` falso e a persistência; no Pacífico, o `shouldDespawnInPeaceful` falso, e ela se ENTERRA
+  (a própria criatura, no tique, e o diretor). Não monta (o `canRide` falso, o molde do `Warden.java:158-161`), sem coleira, imune a
+  queda, sufocar e espinho (o cacto, a baga, o espinho), sem loot nem XP. O fogo fere: é a fraqueza (a V4 faz o atordoado longo).
+- **O golpe** (o `doHurtTarget`, o mesmo do `Mob`) usa o tipo de dano nosso.
+
+### 1.3 O genoma depois do construtor
+
+O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java:119-134`), antes de qualquer semente. Por isso:
+1. o construtor (no servidor) dá a semente padrão, do UUID (`Genomas.sementeDoUuid`): é a do `/summon` e do GameTest;
+2. o diretor e o `/dd criatura` chamam o **`setSemente(long)` ANTES do `addFreshEntity`**: o cliente recebe a semente no 1º pacote;
+3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e o
+   modificador da velocidade (só no servidor). No cliente, o `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData`
+   também (o `/summon` com dados).
+
+O genoma de hoje é PROVISÓRIO (`Genomas.sortear`): a forma (A, B, C, cada uma ~1/3), a escala (0,90 a 1,10), a velocidade (0,92 a 1,08),
+o alcance do desenho (= a escala, em blocos) e o escalador (falso). A assinatura provisória (`Genomas.assinatura`): a forma × 5 degraus da
+escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina, toda semente em `long`.
+
+### 1.4 O "não morre" e a máquina de estados
+
+- **O piso:** o `setHealth` nunca passa abaixo de 1 (qualquer vida 0 mata, `LivingEntity.java:415-416`). A pancada que leva a vida ao piso
+  pede o atordoado (o `actuallyHurt`): de 4 a 8 s (80 a 160 tiques, o dano acumulado). Atordoada, o `isImmobile` desliga a IA (o
+  `serverAiStep`, `LivingEntity.java:2505-2513`). No fim, ela LEVANTA (1 s, o evento 103), a vida volta cheia, a volta conta uma, e ela
+  volta: a CACA se tem o alvo; senão a PROCURA (quem caçava) ou a ESPREITA.
+- **O `/kill` e o vazio** passam pelo `hurt` (o `genericKill`, o `fellOutOfWorld`): ela sai do mundo na hora (`KILLED`), sem morte.
+- **A máquina** (`MaquinaDaCriatura`, conta pura): ESPREITA, CACA, PROCURA, ATORDOADA, LEVANTANDO, EMERGINDO (49 tiques, 2,46 s,
+  invulnerável), ENTERRANDO (40 tiques, e sai do mundo). As ordens do diretor (`ordenar(Ordem)`): RONDAR, CACAR, PROCURAR (nas fases
+  paradas, ficam para depois), RECOLHER (sai na hora), ENTERRAR (a animação e sai). A vitrine (sem IA) não roda a máquina.
+
+### 1.5 A noite por faixa, o diretor mínimo e o estado da noite
+
+- **A `JanelaDaNoite`** (conta pura, o relógio = o `dayTime` módulo 24.000, nunca o `isNight()`): a revelação de 12.600 a 13.200; as
+  caçadas de 13.000 a 22.500; a madrugada de 22.501 a 22.999 (nada nasce); todas cavam de 23.000 a 23.459. **Por faixa:** fora de [12.600,
+  23.459], por qualquer caminho, nenhuma criatura. O número da noite é o dia do relógio (a noite cabe num dia).
+- **O `DiretorDaNoite`** (o esqueleto; no fim do tique de cada mundo, só no Overworld do mundo Devils Den): fora da faixa ou com a regra
+  `criaturasDaNoite` desligada, RECOLHE as ativas na hora; no fim da noite e no Pacífico, todas se ENTERRAM e nada nasce; a cada segundo,
+  a que saiu do mundo sai da lista; nas caçadas e com o `doMobSpawning`, UMA criatura por jogador (não espectador), a 24 a 64 blocos dele,
+  a ≥ 24 de todo jogador e do ponto de nascer do mundo, fora da vista de todos, na luz de bloco 0, SÓ em chunk que tica (o
+  `isPositionEntityTicking` antes de ler qualquer bloco). A busca é espalhada: um jogador por tique, até 6 lugares, perto da altura dele
+  (±8: o metrô, o prédio, a caverna) e depois o chão de cima. Ela sai da terra (o EMERGINDO) com a ordem CACAR e o alvo no jogador.
+- **A regra `/gamerule criaturasDaNoite`** (ligada; o `GameRuleRegistry`): os dois roteiros antigos que entram na noite a desligam
+  (`m1h-vulcao.txt`, `variacao-energia.txt`).
+- **O `EstadoDaNoite`** (`data/devilsden_noite.dat`, o molde do `EstadoDoClima`): por jogador, a noite, a semente, as marcas, a volta, o
+  último alvo, o atordoado e as vezes. A mesma noite, a mesma semente: se o chunk dela descarrega (o jogador foi longe) e ele está de
+  noite, o diretor a RECRIA perto dele, com a mesma semente e as marcas. Noite nova, semente nova. As ativas não se salvam: ao carregar o
+  mundo, a lista zera.
+
+### 1.6 O sono e o tipo de dano
+
+- **Sem dormir** (o `Sono`, em todo mundo): o `EntitySleepEvents.ALLOW_SLEEPING` entra no começo do `Player.startSleepInBed`, DEPOIS do
+  `setRespawnPosition` do `ServerPlayer` (`:877`): a cama marca o ponto e não deixa dormir. O problema é o `OTHER_PROBLEM` (o jogo não o
+  escreve), e a nossa mensagem vai na barra de ação: "Não dá para dormir. A noite tem de passar." (PROPOSTA). De dia e com monstro a < 8
+  blocos, as mensagens do jogo vêm antes, e fica assim.
+- **O tipo de dano `devilsden_criaturas:criatura`** (o molde do `mob_attack` do jogo: a exaustão 0,1, a escala quando causado por um ser
+  vivo que não é jogador); a mensagem de morte, PROPOSTA: "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam." (o dono troca).
+
+### 1.7 Os contratos com as outras frentes
+
+| a frente | o que a V0 deixa | os nomes e os parâmetros |
+|---|---|---|
+| a V1 (o corpo) | os nomes dos ossos; o modelo e o desenhista para trocar | `Ossos` (os 44 ossos e os 47 caroços, conferidos contra o `corpo_trailer.bbmodel` pelo `OssosEVisaoTest`); `ModeloDaCriatura.CAMADA`, `ModeloDaCriatura.parte(nome)`; o `DesenhistaDaCriatura` (a escala 0,9375 × a escala do genoma) |
+| a V2 (a variedade) | o genoma e a assinatura para encher; as marcas e a volta | `Genomas.sortear(long) → Genoma`, `Genomas.assinatura(long) → long` (os corpos trocam, as assinaturas ficam); o `record Genoma` ganha campos (o `largura()`, o `altura(dePe)` e o `alcance()` ficam); `Marcas` (os bits novos no fim: o `1 << 6`), a volta `COMPOUND_TAG` com o `formato`; `AplicaFenotipo.aplicar(ModeloDaCriatura, CriaturaDoVirus)` (vazia, chamada a cada quadro, depois do `resetPose`) |
+| a V3 (as ações) | o animador vazio; os eventos e as fases | `AnimadorDaCriatura.animar(modelo, criatura, passo, quantoPasso, idade, cabecaYaw, cabecaPitch)` (vazia, depois do `AplicaFenotipo`); `criatura.fase()`, a pose `EMERGING`/`DIGGING`, `criatura.ultimoEvento()`/`tiqueDoUltimoEvento()`; os tempos `MaquinaDaCriatura.TIQUES_EMERGINDO` (49), `TIQUES_ENTERRANDO` (40), `TIQUES_LEVANTANDO` (20) |
+| a V4 (a caça e o abrigo) | a classe da entidade; os 3 encaixes em arquivos separados; a máquina | `MetasDaCaca.registrar(CriaturaDoVirus, GoalSelector metas, GoalSelector alvos)` (pacote 1), `MetasDoAbrigo.registrar(CriaturaDoVirus, GoalSelector)` e `NavegacaoDaCriatura.criar(CriaturaDoVirus, Level) → PathNavigation` (pacote 2). ⚑ Os dois `registrar` rodam DENTRO do construtor do `Mob`: a meta não lê o genoma nem a máquina no construtor dela, e pede sempre o `getNavigation()` (o `aplicarGenoma` troca o campo). O atordoado: `pedirAtordoado(DamageSource)` (a V4 põe os degraus pela causa) |
+| a V5 (o diretor) | o esqueleto do diretor e o estado da noite; a API das ordens | `DiretorDaNoite` (`REGRA`, `recolherTodas`, `ordenarTodas`, `sementeNova`), `EstadoDaNoite` (`registroDaNoite`, `ativar`, `ativa`, `atualizar`), `criatura.ordenar(Ordem.RONDAR/CACAR/PROCURAR/RECOLHER/ENTERRAR)`, `emergir()`, `setDono(UUID)`; o `vistaPor(jogador)`; o `DanoDaCriatura.CHAVE`. O `Medo` é só dela |
+| a V6 (o som) | os ganchos, hoje o silêncio | `SonsDaCriatura.registrar()`, `ambiente(c)`, `ferida(c, fonte)`, `passo(c, pos, chao)`, `evento(c, id)` (no cliente) |
+| a V4 e a V5 (os GameTests) | o jogador de teste em sobrevivência | `GameTestsV0.jogadorEmSobrevivencia(ajudante)` (dentro do mundo, o `isCreative()` falso, o modo sobrevivência) e `GameTestsV0.remover(ajudante, jogador)`; `GameTestsV0.criatura(ajudante, relativo, semente)` |
+
+### 1.8 Como rodar
+
+- **Os testes sem o jogo:** `gradlew.bat :criaturas:test` (a janela com os saltos do relógio, o genoma, a semente que volta igual, a
+  máquina, os ossos contra o `.bbmodel`, o desenho a 96, o cone, os eventos).
+- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem, depois do build); os 10 da `GameTestsV0` (os 4 do pedido: atordoa e volta, o
+  `/kill` remove, a cama, o barco; e o tipo sem disco e os atributos, as imunidades, o não some longe, o "viu", os comandos, o Pacífico num
+  lote só dele).
+- **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v0` (o roteiro `alpha-v0`: o meio-dia e a meia-noite, o salto de 2.000 blocos,
+  o `/time set day`, a regra, o Pacífico, a vitrine a 40, 64 e 94 blocos com a "Distância das entidades" em 50%) e depois
+  `python lab/entidades_no_save.py <save> devilsden_criaturas` (sai com 1 se alguma criatura foi gravada).
+- **O `/dd criatura`:** `invocar SEMENTE ESTADO DIST`, `vitrine N [SEMENTE]`, `contar RAIO`, `desligar`, `ligar` (o javadoc do
+  `ComandosCriatura`).
 
 ## 2. O corpo (a V1)
 

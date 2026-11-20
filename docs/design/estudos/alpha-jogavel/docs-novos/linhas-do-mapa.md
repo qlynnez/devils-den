@@ -10,3 +10,11 @@ cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha 
   é escrita?" → [[21-as-criaturas]].
 | [[21-as-criaturas]] | as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): nesta versão, o corpo do Trailer 3 convertido para o jogo (a V1, o pacote 1: os 44 ossos, os 47 caroços, as formas A, B e C e as 4 poses, conferidos contra o Blender) e o formato 1 da biblioteca de peças em `.bbmodel` (o contrato do pacote 2, da V2 e da V3) |
 ```
+
+## A V0, o tronco da criatura (20/11/2026)
+
+```
+- "como a criatura da noite nasce, some e não morre (a entidade sem disco, o diretor mínimo, a noite por faixa do relógio, o sono, o /dd
+  criatura) e quais são os contratos e os encaixes que a V1 a V6 completam?" → [[21-as-criaturas]] (a seção 1).
+| [[21-as-criaturas]] | (a mesma linha da V1, com o tronco) as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): o tronco da V0 (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre", o desenho a 96 blocos, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, os contratos e os encaixes da V1 à V6, o GameTest) e o corpo do Trailer 3 e o formato 1 da biblioteca de peças da V1 |
+```
