@@ -39,7 +39,10 @@ public final class NavegacaoDaCriatura {
 
 	public static PathNavigation criar(CriaturaDoVirus criatura, Level level) {
 		ajustarCustos(criatura);
-		return criar(criatura, level, criatura.genoma().escalador());
+		PathNavigation navegacao = criar(criatura, level, criatura.genoma().escalador());
+		// o boiar (o FloatGoal do pacote 1 liga o setCanFloat na navegação do construtor; o aplicarGenoma troca a navegação: religa aqui)
+		navegacao.setCanFloat(true);
+		return navegacao;
 	}
 
 	/** A navegação para um gene dado (o GameTest pede a de quem escala sem depender do sorteio da V2). */

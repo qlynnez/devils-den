@@ -6,7 +6,8 @@
 		"RastreioDaCriaturaMixin",
 		"BlocoPostoMixin",
 		"FogueiraMixin",
-		"FogueiraDoBlocoMixin"
+		"FogueiraDoBlocoMixin",
+		"OuvidoDoMundoMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

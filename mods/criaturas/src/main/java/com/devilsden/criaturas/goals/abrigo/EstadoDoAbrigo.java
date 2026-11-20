@@ -23,26 +23,14 @@ import net.minecraft.world.level.pathfinder.PathFinder;
  * <li>o planejador da brecha (um {@code PathFinder} com o avaliador no modo brecha, só dela);</li>
  * <li>as contas: as batidas, os blocos roídos e o tempo de cada um, as portas, os vidros, as trocas de parede, as cavadas, as saídas de
  * emergência, as flechas, os tiques presa (a V5 mede o tempo presa nos interiores densos);</li>
- * <li>a PONTE PROVISÓRIA com a entidade (até o merge com o pacote 1): a noite N, a pesada e o enterrar pendente ({@link PonteDaEntidade}).</li>
  * </ul>
  */
 public final class EstadoDoAbrigo {
 	/** O anexo da entidade (sem disco). */
 	public static final AttachmentType<EstadoDoAbrigo> TIPO = AttachmentRegistry.create(DevilsDenCriaturas.id("abrigo"));
 
-	/** Um enterrar pendente (a ponte provisória): quantos tiques sumida e onde sair (null: perto do alvo, fora da vista). */
-	public record Toca(int tiquesSumida, @Nullable BlockPos destino) {
-	}
-
 	private record Evitado(BlockPos pos, long ate) {
 	}
-
-	// a ponte provisória (até o merge: a entidade guarda a noite, a pesada e o enterrar)
-	int noite;
-	boolean pesada;
-	@Nullable
-	Toca toca;
-	boolean enterrandoAgora;
 
 	private final List<Evitado> evitados = new ArrayList<>();
 	@Nullable

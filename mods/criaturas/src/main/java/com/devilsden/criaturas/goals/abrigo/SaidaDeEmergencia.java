@@ -98,9 +98,9 @@ public class SaidaDeEmergencia extends Goal {
 		if (destino == null) {
 			return;
 		}
-		this.c.getNavigation().stop();
-		PonteDaEntidade.enterrarEVoltar(this.c, SUMIDA, destino);
-		this.estado.saidas++;
-		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.SAIDA_DE_EMERGENCIA, destino, PRESA);
+		if (PonteDaEntidade.enterrarEVoltar(this.c, SUMIDA, destino)) {
+			this.estado.saidas++;
+			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.SAIDA_DE_EMERGENCIA, destino, PRESA);
+		}
 	}
 }

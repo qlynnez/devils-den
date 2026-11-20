@@ -91,14 +91,14 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 | V4F-06 | a saída de emergência | presa por mais de 2 s (40 tiques) com o caminho andando e sem chegar 0,5 bloco mais perto do alvo: se enterra e sai a 16 a 24 blocos do alvo, fora da vista dele; o tempo presa fica medido para a V5 | GameTest `aSaidaDeEmergencia` |
 | V4F-07 | a emboscada no teto | PARTE 2 (declarada no pedido): presa sob um bloco, sem gravidade, cai quando o jogador passa embaixo | — |
 
-O cavar, as flechas e a saída usam o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1); até o merge, a ponte provisória
-(`PonteDaEntidade`): a pose DIGGING por 2 s, sumida (invisível e invulnerável) 1 a 2 s, o som de terra no destino e o `emergir()` lá.
+O cavar, as flechas e a saída usam o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1, no ramo desde o merge do `ccf842f4`),
+pela `PonteDaEntidade`, que toca o som de terra no destino na hora do pedido.
 
 ## G. Os contratos
 
 | com | o quê |
 |---|---|
-| o pacote 1 (V-e) | `noite()`, `pesada()` (a V5 escreve; o abrigo só lê); `enterrarEVoltar(int, @Nullable BlockPos)`; o `onClimbable` e o ESCALANDO; as prioridades (as do abrigo 1 e 2, as da caça ≥ 3); os eventos 104 (o roer) e 105 (o bater) propostos (hoje o `swing`) |
+| o pacote 1 (V-e) | `noite()`, `pesada()` (a V5 escreve; o abrigo só lê); `enterrarEVoltar(int, @Nullable BlockPos)`; o `onClimbable` e o ESCALANDO; o `setCanFloat(true)` religado na `NavegacaoDaCriatura.criar`; as prioridades (o abrigo 1 e 2, o boiar 3, a caça 4); os eventos 104 (o roer) e 105 (o bater) propostos (hoje o `swing`) |
 | a V5 | a noite N e a pesada na entidade; os avisos do abrigo (`AvisosDoAbrigo`: a brecha aberta em X s, a porta aberta, a troca de parede, a saída de emergência, o cavar) para o registro; o tempo presa (`EstadoDoAbrigo.tiquesPresa`) |
 | a V6 | os ganchos do som (`SonsDoAbrigo`: o roer, o arranhar, o bater, o rangido, a terra, o apagar da fogueira), hoje com os sons do jogo provisórios |
 | a V3 | o roer, o bater e o arranhar como animação (os eventos 104 e 105, a pedir ao V-e) |

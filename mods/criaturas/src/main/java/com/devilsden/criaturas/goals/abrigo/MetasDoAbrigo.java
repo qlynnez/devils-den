@@ -19,11 +19,10 @@ import net.minecraft.world.level.pathfinder.Path;
  * <p>
  * O {@code CriaturaDoVirus.registerGoals()} chama o {@link #registrar} uma vez, DENTRO do construtor do {@code Mob}, depois do
  * {@code MetasDaCaca.registrar}: as metas daqui não leem o genoma nem a máquina no construtor, e pedem sempre o {@code getNavigation()} (o
- * {@code aplicarGenoma} troca o campo). As prioridades (as combinadas com o pacote 1, 20/11/2026): 0 o enterrar provisório (até o merge), 1
- * fugir do calor e a saída de emergência, 2 o roer e as trapaças; as da caça, de 3 em diante.
+ * {@code aplicarGenoma} troca o campo). As prioridades (as combinadas com o pacote 1, 20/11/2026): 1 fugir do calor e a saída de emergência, 2 o
+ * roer e as trapaças; o boiar do pacote 1 na 3 e as metas da caça na 4. O enterrar é da entidade ({@code enterrarEVoltar}, a fase SUMIDA).
  */
 public final class MetasDoAbrigo {
-	public static final int PRIORIDADE_DO_ENTERRAR = 0;
 	public static final int PRIORIDADE_DO_CALOR = 1;
 	public static final int PRIORIDADE_DO_ROER = 2;
 
@@ -33,7 +32,6 @@ public final class MetasDoAbrigo {
 	/** As metas do abrigo (o {@code goalSelector}). */
 	public static void registrar(CriaturaDoVirus criatura, GoalSelector metas) {
 		EstadoDoAbrigo estado = estado(criatura);
-		metas.addGoal(PRIORIDADE_DO_ENTERRAR, new TocaProvisoria(criatura, estado));
 		metas.addGoal(PRIORIDADE_DO_CALOR, new FugirDoCalor(criatura, estado));
 		metas.addGoal(PRIORIDADE_DO_CALOR, new SaidaDeEmergencia(criatura, estado));
 		metas.addGoal(PRIORIDADE_DO_ROER, new RoerOAbrigo(criatura, estado));

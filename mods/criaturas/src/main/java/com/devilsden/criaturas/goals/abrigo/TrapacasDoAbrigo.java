@@ -94,8 +94,9 @@ public class TrapacasDoAbrigo extends Goal {
 		if (this.destino == null || this.motivo == null) {
 			return;
 		}
-		this.c.getNavigation().stop();
-		PonteDaEntidade.enterrarEVoltar(this.c, SUMIDA, this.destino);
+		if (!PonteDaEntidade.enterrarEVoltar(this.c, SUMIDA, this.destino)) {
+			return;
+		}
 		this.estado.ultimaToca = this.c.level().getGameTime();
 		if (this.motivo == AvisosDoAbrigo.Tipo.FLECHAS) {
 			this.estado.flechas++;
