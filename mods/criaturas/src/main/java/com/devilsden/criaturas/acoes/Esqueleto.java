@@ -223,18 +223,16 @@ public final class Esqueleto {
 	 * está (a pose da ação por baixo). Devolve a distância que ficou do punho ao alvo pesado (px). Calcula de novo.
 	 */
 	public double ik(int[] segmentos, int punho, double[] alvo, double[] polo, double peso) {
-		return this.ik(segmentos, punho, alvo, polo, peso, null);
+		return this.ik(segmentos, punho, alvo, polo, peso, null, Math.PI);
 	}
 
-	/** O polo que conta como claro: o ângulo dele com a direção do alvo longe do paralelo (o cosseno abaixo disto). */
-	public static final double POLO_CLARO = 0.6;
-
 	/**
-	 * O IK com a COERÊNCIA NO TEMPO: {@code lado} (entra e sai; 3 números, zeros na 1ª vez) é a normal do plano de dobra do quadro anterior.
-	 * Com o polo quase paralelo à direção do alvo (o cosseno acima de {@link #POLO_CLARO}: o braço que sobe para cobrir a cabeça, o que
-	 * avança no bote), o cotovelo fica do lado do quadro anterior; com o polo claro, o polo manda. Nenhum polo fixo serve a toda trajetória.
+	 * O IK com a COERÊNCIA NO TEMPO: {@code lado} (entra e sai; 3 números, zeros na 1ª vez) é a normal do plano de dobra do quadro anterior,
+	 * e o plano de agora gira em volta da direção do alvo, do lado de antes para o do polo, no máximo {@code giroMax} radianos (o animador:
+	 * ~10 rad/s × o tempo do quadro). Nenhum polo fixo serve a toda trajetória (o braço que sobe para cobrir a cabeça, o que avança no bote:
+	 * o polo fica paralelo ao alvo e troca de lado de uma vez); assim o cotovelo nunca pula: quando o polo pede o outro lado, ele varre.
 	 */
-	public double ik(int[] segmentos, int punho, double[] alvo, double[] polo, double peso, double[] lado) {
+	public double ik(int[] segmentos, int punho, double[] alvo, double[] polo, double peso, double[] lado, double giroMax) {
 		this.calcular();
 		int n = segmentos.length;
 		if (n == 0 || peso <= 0.0) {
@@ -264,10 +262,12 @@ public final class Esqueleto {
 		double dd = Math.max(Math.abs(l1 - l2) + 0.05 * Math.min(l1, l2), Math.min((l1 + l2) * 0.999, d));
 		double[] q = perpendicular(polo, dir);
 		if (lado != null && norma(lado) > 0.5) {
-			double np = norma(polo);
-			boolean claro = np > 1e-9 && Math.abs(dot(polo, dir)) / np < POLO_CLARO;
-			if (!claro && dot(cruz(dir, q), lado) < 0.0) {
-				q = new double[] {-q[0], -q[1], -q[2]};
+			// o lado de antes (o q que o plano do quadro anterior dá com a direção de agora) e o giro limitado até o do polo
+			double[] antes = perpendicular(cruz(lado, dir), dir);
+			double ang = Math.atan2(dot(cruz(antes, q), dir), dot(antes, q));
+			if (Math.abs(ang) > giroMax) {
+				double[] r = eixoAngulo(dir, Math.copySign(giroMax, ang));
+				q = perpendicular(aplicar(r, antes), dir);
 			}
 		}
 		double cos = Math.max(-1.0, Math.min(1.0, (l1 * l1 + dd * dd - l2 * l2) / (2.0 * l1 * dd)));

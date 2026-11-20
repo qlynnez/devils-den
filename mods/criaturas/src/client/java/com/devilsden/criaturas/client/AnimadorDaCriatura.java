@@ -64,6 +64,8 @@ public final class AnimadorDaCriatura {
 	/** A velocidade (blocos/s) da espera e a do andar inteiro: no meio, a mistura. */
 	static final double PARADA = 0.15;
 	static final double ANDANDO = 0.65;
+	/** O giro do plano de dobra do cotovelo, no máximo (rad/s): ~570°/s, o lado troca em ~0,3 s sem pular. */
+	static final double GIRO_DO_COTOVELO = 10.0;
 	/** O giro no lugar também anda os apoios (o raio, px). */
 	static final double RAIO_DO_GIRO = 10.0;
 	/** A cabeça segue o jogador até ±70° de lado e ±35° de cima a baixo, repartidos no pescoço e na cabeça. */
@@ -360,7 +362,7 @@ public final class AnimadorDaCriatura {
 			}
 			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1] - s.assentoAgora, a[2]);
 			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
-			q.ik(cad, punho, alvo, polo, peso, s.lado(ap.encaixe()));
+			q.ik(cad, punho, alvo, polo, peso, s.lado(ap.encaixe()), s.giroMax());
 			double phi = Math.toRadians(ap.perna() ? 25.0 * a[3] : -85.0 + 45.0 * a[3]);
 			double[] eixo = ap.perna() ? EIXO_DO_PE : EIXO_DA_MAO;
 			double[] dir = Esqueleto.aplicar(rRaiz, girarEmX(eixo, phi));
@@ -410,7 +412,7 @@ public final class AnimadorDaCriatura {
 				alvo = new double[] {alvo[0] + d[0], alvo[1] + d[1], alvo[2] + d[2]};
 			}
 			double[] local = Esqueleto.aplicar(rt, Esqueleto.menos(alvo, pRaiz));
-			e.esq.ik(cad, punho, alvo, Esqueleto.aplicar(rRaiz, Passada.polo(enc, local)), peso, s.lado(enc));
+			e.esq.ik(cad, punho, alvo, Esqueleto.aplicar(rRaiz, Passada.polo(enc, local)), peso, s.lado(enc), s.giroMax());
 			e.mexida[cad[0]] = true;
 			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
 		}
@@ -533,6 +535,14 @@ public final class AnimadorDaCriatura {
 
 		double[] lado(String encaixe) {
 			return this.lados.computeIfAbsent(encaixe, k -> new double[3]);
+		}
+
+		/** O tempo do último quadro (s), para o giro limitado do plano de dobra. */
+		double dtQuadro = 1.0 / 60.0;
+
+		/** O giro máximo do plano de dobra neste quadro: {@link #GIRO_DO_COTOVELO} × o tempo do quadro (o mesmo quadro de novo: 0). */
+		double giroMax() {
+			return GIRO_DO_COTOVELO * this.dtQuadro;
 		}
 		double[] passos = new double[0];
 		List<String> soltos = List.of();
@@ -763,9 +773,11 @@ public final class AnimadorDaCriatura {
 			}
 			float dtT = idade - this.ultimaIdade;
 			if (dtT <= 1e-4F) {
-				return;                                // o mesmo quadro (a sombra do shader): nada anda duas vezes
+				this.dtQuadro = 0.0;                   // o mesmo quadro (a sombra do shader): nada anda duas vezes, nem o cotovelo
+				return;
 			}
 			double dt = dtT / 20.0;
+			this.dtQuadro = Math.min(0.1, dt);
 			double dx = x - this.ultimoX;
 			double dz = z - this.ultimoZ;
 			double d = Math.sqrt(dx * dx + dz * dz);

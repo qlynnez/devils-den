@@ -179,7 +179,7 @@ class AcoesDaCriaturaTest {
 					double[] w = Esqueleto.aplicar(rr, new double[] {v[0], v[1], v[2]});
 					double[] alvo = {pr[0] + w[0], pr[1] + w[1], pr[2] + w[2]};
 					double[] polo = Esqueleto.aplicar(rr, Passada.polo(k.getKey(), new double[] {v[0], v[1], v[2]}));
-					ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(k.getKey(), x -> new double[3]));
+					ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(k.getKey(), x -> new double[3]), 10.0 / 24.0);
 				}
 			}
 			for (String enc : CADEIAS) {

@@ -219,7 +219,7 @@ class PassadaTest {
 							alvosAntes.put(apo.encaixe(), alvos.get(apo.encaixe()));
 						}
 						alvos.put(apo.encaixe(), alvo);
-						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(apo.encaixe(), k -> new double[3]));
+						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(apo.encaixe(), k -> new double[3]), 10.0 / 60.0);
 						// alcançável: nem longe demais (a cadeia esticada) nem perto demais (a parte maior dobrada sobre a menor)
 						if (longe <= 0.97 * comp && longe >= Math.abs(l12[0] - l12[1]) + 0.05 * Math.min(l12[0], l12[1]) + 0.05) {
 							alcancaveis++;
