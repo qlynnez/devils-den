@@ -111,8 +111,8 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 
 ### 7.1 O medido do pacote 2 (20/11/2026)
 
-- **O JUnit** (a vaga leve, 49 casos da Atmosfera: os 38 do pacote `vento` e os 11 de antes; o cliente compila): passa. A cama em 10
-  sorteios por bioma: o mais raro saiu 156 a 206 vezes em 10.000 (nenhum zero), o mais comum 586 a 614; 10 min com a noite entrando:
+- **O JUnit** (a vaga leve, 49 casos da Atmosfera: os 38 do pacote `vento` e os 11 de antes; o cliente compila): passa. A cama: em
+  10.000 sorteios por bioma, o mais raro saiu 156 a 206 vezes (nenhum zero), o mais comum 586 a 614; 10 min com a noite entrando:
   22 segmentos, 17 diferentes, o cruzamento de 79,06 a 79,98 tiques do arquivo. O ruído: de 0,000 a 1,000, o maior passo 0,022. As
   rajadas: a média a menos de 2% de 60/λ, o CV de 0,997 a 1,008. A queda: o aviso de 9,61 a 12 dB em 40 a 80 tiques; o presságio, o
   ganho 0 em 57 a 92 tiques; o chamado de 4 a 8 dB às 11.800.
