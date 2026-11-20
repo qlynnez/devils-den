@@ -21,9 +21,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>
  * O dono: "blocos metálicos [...] barulhos metálicos. Blocos e decorações de madeira vão fazer barulho de madeira"
  * (docs/design/03-alpha-jogavel.md:87-89). O METAL do jogo é a pedra tocada no tom 1,5 (SoundType.java:29-31: os arquivos de step/stone): por
- * isso o metal daqui é o metal GRAVADO do jogo (o COPPER, o NETHERITE_BLOCK, o CHAIN, o LANTERN). Os SoundTypes do jogo vêm primeiro; os 4
- * NOSSOS ({@link #PLASTICO}, {@link #PAPEL}, {@link #BORRACHA}, {@link #SACO}) são eventos do jogo em outro tom e volume (o construtor público,
- * SoundType.java:652), sem arquivo de som novo: os sons do jogo só por referência ao evento. O tom e o volume dos nossos são PROPOSTA, a ouvir
+ * isso o metal daqui é o metal GRAVADO do jogo (o COPPER, o NETHERITE_BLOCK, o CHAIN, o LANTERN). Os SoundTypes do jogo vêm primeiro; os 5
+ * NOSSOS ({@link #PLASTICO}, {@link #PAPEL}, {@link #BORRACHA}, {@link #SACO} e o {@link #VIDRO}, cujo passo no jogo é a pedra) são eventos
+ * do jogo em outro tom e volume (o construtor público, SoundType.java:652), sem arquivo de som novo: os sons do jogo só por referência ao
+ * evento. O tom e o volume dos nossos são PROPOSTA, a ouvir
  * (a medida do lab/som_dos_materiais.py diz o centroide e o nível de cada um ao lado dos do jogo; o ouvido do dono decide).
  * <p>
  * Quem chama: o registro da decoração e o BlocoMovel ({@link #tipo}, a R-A2); as Ruínas e o Carros (o {@code .sound(...)} dos auxiliares e o
@@ -58,10 +59,18 @@ public final class SonsDosMateriais {
 	/**
 	 * O SACO e a sacola plástica (os sacos de lixo, a sacola rasgada, o filme): o passo, o bater e o cair da lã (o macio, a tabela da pesquisa:
 	 * "WOOL, por enquanto"); o quebrar é a bolsa que esvazia (o saco que rasga e espalha) e o pôr é a bolsa que recebe. PROPOSTA a ouvir; o som
-	 * orgânico do saco (o plástico amassado) é gravação, para a Alpha 1.2.
+	 * orgânico do saco (o plástico amassado) é gravação, para a Alpha 1.2. No tom 1,1: o passo não é o mesmo do tecido.
 	 */
-	public static final SoundType SACO = new SoundType(1.0F, 1.0F, SoundEvents.BUNDLE_DROP_CONTENTS, SoundEvents.WOOL_STEP, SoundEvents.BUNDLE_INSERT,
+	public static final SoundType SACO = new SoundType(1.0F, 1.1F, SoundEvents.BUNDLE_DROP_CONTENTS, SoundEvents.WOOL_STEP, SoundEvents.BUNDLE_INSERT,
 			SoundEvents.WOOL_HIT, SoundEvents.WOOL_FALL);
+	/**
+	 * O VIDRO (o balcão de vidro, o box, o espelho, as garrafas quebradas, os cacos de vidro): o do jogo (o GLASS) pisa a pedra (o
+	 * block.glass.step são os arquivos de step/stone), e os cacos e as garrafas no chão não soariam vidro. Aqui o passo é o estilhaçar do vidro
+	 * (o GLASS_BREAK, baixinho: o volume 0,6 põe o passo no nível do da madeira); o quebrar, o pôr, o bater e o cair seguem os do jogo.
+	 * PROPOSTA a ouvir. A vidraça das Ruínas segue no GLASS do jogo (o "fica": nela não se pisa).
+	 */
+	public static final SoundType VIDRO = new SoundType(0.6F, 1.0F, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_BREAK, SoundEvents.GLASS_PLACE,
+			SoundEvents.GLASS_HIT, SoundEvents.GLASS_FALL);
 
 	/** As tags {@code devilsden_nucleo:som/<material>} (o nome do material em minúsculas), na ordem do enum. */
 	private static final TagKey<Block>[] TAGS = criarTags();
@@ -81,8 +90,9 @@ public final class SonsDosMateriais {
 
 	/**
 	 * O SoundType do material (a tabela da lista-s0, a seção 1): o aço pesado NETHERITE_BLOCK, a chapa COPPER, a grade CHAIN, o metal miúdo
-	 * LANTERN, a madeira WOOD, a leve BAMBOO_WOOD, a velha NETHER_WOOD, o tecido WOOL, a cerâmica DECORATED_POT, o vidro GLASS, o entulho
-	 * STONE (o "fica" das Ruínas segue no som de hoje: o lastro GRAVEL, o furo da malha SAND); os nossos 4; o METAL_AGUDO, o METAL de antes.
+	 * LANTERN, a madeira WOOD, a leve BAMBOO_WOOD, a velha NETHER_WOOD, o tecido WOOL, a cerâmica DECORATED_POT, o entulho STONE (o "fica"
+	 * das Ruínas segue no som de antes: o lastro GRAVEL, o furo da malha SAND, a vidraça GLASS); os nossos 5 (o plástico, o papel, a borracha,
+	 * o saco e o vidro que estala no passo); o METAL_AGUDO, o METAL de antes.
 	 */
 	public static SoundType tipo(Material material) {
 		return switch (material) {
@@ -95,7 +105,7 @@ public final class SonsDosMateriais {
 			case MADEIRA_VELHA -> SoundType.NETHER_WOOD;
 			case TECIDO -> SoundType.WOOL;
 			case CERAMICA -> SoundType.DECORATED_POT;
-			case VIDRO -> SoundType.GLASS;
+			case VIDRO -> VIDRO;
 			case PLASTICO -> PLASTICO;
 			case PAPEL -> PAPEL;
 			case BORRACHA -> BORRACHA;

@@ -1,5 +1,5 @@
-# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0, o pacote 1; gerado pelo lab/materiais_da_decoracao.py: não editar à mão)
-mod	bloco	java	variante	material	origem	som_hoje	nome	altura	conta	duvida	porque
+# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0; gerado pelo lab/materiais_da_decoracao.py: não editar à mão; som_antes é o som de antes da S0)
+mod	bloco	java	variante	material	origem	som_antes	nome	altura	conta	duvida	porque
 decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	0	MADEIRA	duvida	WOOD	Mesa de escritório	19	metal 0.51 · madeira 0.37	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
 decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	1	MADEIRA	duvida	WOOD	Mesa de escritório	18	metal 0.57 · madeira 0.34	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
 decoracao	mesa_de_escritorio	MESA_DE_ESCRITORIO	2	MADEIRA	duvida	WOOD	Mesa de escritório	15.2	metal 0.50 · madeira 0.31	mesas	o tampo de madeira é o que se pisa e se bate; o pé de aço só dá o volume
@@ -1190,15 +1190,15 @@ ruinas	escada_prolongavel	BlocosDa4R.ESCADA_PROLONGAVEL	material=1	MADEIRA	estad
 ruinas	mangueira_da_torre	BlocosDa4R.MANGUEIRA_DA_TORRE		TECIDO	fica	WOOL					
 ruinas	corda_de_rapel	BlocosDa4R.CORDA_DE_RAPEL		TECIDO	fica	WOOL					
 ruinas	porta_giratoria	BlocosDa4R.PORTA_GIRATORIA		VIDRO	muda	METAL					os vidros da porta giratória
-ruinas	porta_objetos	BlocosDa4R.PORTA_OBJETOS		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	porta_objetos	BlocosDa4R.PORTA_OBJETOS		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	gaiola_de_botijoes	BlocosDa4R.GAIOLA_DE_BOTIJOES		GRADE	muda	METAL					a gaiola de tela
 ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=0	MADEIRA_LEVE	estado	METAL					a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
 ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=1	PLASTICO	estado	METAL					a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
 ruinas	tabela_de_basquete	BlocosDa4R.TABELA_DE_BASQUETE	material=2	CHAPA	estado	METAL					a tabela de compensado, de acrílico e de chapa (lab/r4_cidade.py, TABELA_MAT)
-ruinas	parede_da_cabine	BlocosDa4R.PAREDE_DA_CABINE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	parede_da_cabine	BlocosDa4R.PAREDE_DA_CABINE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	giroflex	BlocosDa4R.GIROFLEX		PLASTICO	muda	METAL					a cúpula do giroflex
 ruinas	rampa_de_skate	BlocosDa4R.RAMPA_DE_SKATE		ENTULHO	fica	STONE					
-ruinas	letreiro_do_posto	BlocosDa4R.LETREIRO_DO_POSTO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_do_posto	BlocosDa4R.LETREIRO_DO_POSTO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	fita_de_pregos	BlocosDa4R.FITA_DE_PREGOS		METAL_MIUDO	muda	METAL					os pregos
 ruinas	cones_empilhados	BlocosDa4R.CONES		PLASTICO	muda	WOOL					os cones
 ruinas	cavalete_com_pisca	BlocosDa4R.CAVALETE_COM_PISCA		MADEIRA	fica	WOOD					
@@ -1217,7 +1217,7 @@ ruinas	pipa_presa	BlocosDa4R.PIPA_PRESA		PAPEL	muda	WOOL					a pipa de papel de 
 ruinas	obstaculo_de_treino	BlocosDa4R.OBSTACULO_DE_TREINO		MADEIRA	fica	WOOD					
 ruinas	maca_de_lona	BlocosDa4R.MACA_DE_LONA		TECIDO	fica	WOOL					
 ruinas	cadeira_de_campanha	BlocosDa4R.CADEIRA_DE_CAMPANHA		TECIDO	fica	WOOL					
-ruinas	extintor_sobre_rodas	BlocosDa4R.EXTINTOR_SOBRE_RODAS		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	extintor_sobre_rodas	BlocosDa4R.EXTINTOR_SOBRE_RODAS		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	tombador_de_caminhao	BlocosDa4R.TOMBADOR		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	valvula_de_volante	BlocosDa4R.VALVULA_DE_VOLANTE		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	cacamba_de_escavadeira	BlocosDa4R.CACAMBA_DE_ESCAVADEIRA		ACO_PESADO	muda	METAL					o aço maciço ou fundido
@@ -1230,26 +1230,26 @@ ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=3	SACO	estado	
 ruinas	fardo_de_reciclavel	BlocosDa4R.FARDO_DE_RECICLAVEL	materia=4	CHAPA	estado	GRASS					o fardo de papelão, de PET, de lata, de filme e de sucata (lab/r4_obras.py, FARDO)
 ruinas	miudos_do_patio	BlocosDa4R.MIUDOS_DO_PATIO		TECIDO	fica	WOOL					
 ruinas	terceiro_trilho	BlocosDa4R.TERCEIRO_TRILHO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
-ruinas	sinal_do_tunel	BlocosDa4R.SINAL_DO_TUNEL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	cabeca_do_sinal	BlocosDa4R.CABECA_DO_SINAL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	mastro_do_sinal	BlocosDa4R.MASTRO_DO_SINAL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	sinal_do_tunel	BlocosDa4R.SINAL_DO_TUNEL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	cabeca_do_sinal	BlocosDa4R.CABECA_DO_SINAL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	mastro_do_sinal	BlocosDa4R.MASTRO_DO_SINAL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	mourao	BlocosDaCerca.MOURAO		MADEIRA	fica	WOOD					
 ruinas	porteira	BlocosDaCerca.PORTEIRA		MADEIRA	fica	WOOD					
-ruinas	latao_de_leite	BlocosDaCerca.LATAO_DE_LEITE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	lixeira_suspensa	BlocosDaColeta.LIXEIRA_SUSPENSA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	latao_de_leite	BlocosDaCerca.LATAO_DE_LEITE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	lixeira_suspensa	BlocosDaColeta.LIXEIRA_SUSPENSA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	lixeira_de_grade	BlocosDaColeta.LIXEIRA_DE_GRADE		GRADE	muda	METAL					a lixeira de grade
-ruinas	lixeira_com_tampa	BlocosDaColeta.LIXEIRA_COM_TAMPA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	lixeira_com_tampa	BlocosDaColeta.LIXEIRA_COM_TAMPA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	cacamba_de_lixo	BlocosDaColeta.CACAMBA_DE_LIXO		PLASTICO	muda	WOOD					a caçamba plástica de 1.000 L
 ruinas	poste_de_madeira	BlocosDaEnergia.POSTE_DE_MADEIRA		MADEIRA	fica	WOOD					
 ruinas	poste_de_madeira_torto	BlocosDaEnergia.POSTE_DE_MADEIRA_TORTO		MADEIRA	fica	WOOD					
 ruinas	cruzeta	BlocosDaEnergia.CRUZETA		MADEIRA	fica	WOOD					
 ruinas	isolador_do_poste	BlocosDaEnergia.ISOLADOR_DO_POSTE		CERAMICA	muda	METAL					o isolador de porcelana
-ruinas	viga_diagonal	BlocosDaEnergia.VIGA_DIAGONAL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	ponta_da_torre	BlocosDaEnergia.PONTA_DA_TORRE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	viga_diagonal	BlocosDaEnergia.VIGA_DIAGONAL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	ponta_da_torre	BlocosDaEnergia.PONTA_DA_TORRE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	no_dos_fios	BlocosDaEnergia.NO_DOS_FIOS		ENTULHO	fica	STONE					
 ruinas	ancora_do_estai	BlocosDaEnergia.ANCORA_DO_ESTAI		ENTULHO	fica	STONE					
-ruinas	chave_seccionadora	BlocosDaEnergia.CHAVE_SECCIONADORA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	transformador_de_poste	BlocosDaEnergia.TRANSFORMADOR_DE_POSTE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	chave_seccionadora	BlocosDaEnergia.CHAVE_SECCIONADORA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	transformador_de_poste	BlocosDaEnergia.TRANSFORMADOR_DE_POSTE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	bobina_de_aco	BlocosDaIndustria.BOBINA_DE_ACO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	moitao	BlocosDaIndustria.MOITAO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	bomba_centrifuga	BlocosDaIndustria.BOMBA_CENTRIFUGA		ACO_PESADO	muda	METAL					o aço maciço ou fundido
@@ -1257,7 +1257,7 @@ ruinas	contentor_ibc	BlocosDaIndustria.CONTENTOR_IBC		PLASTICO	muda	WOOD					o a
 ruinas	bombona	BlocosDaIndustria.BOMBONA		PLASTICO	muda	WOOD					o auxiliar plastico() dava madeira
 ruinas	carretel_de_cabo	BlocosDaIndustria.CARRETEL_DE_CABO		MADEIRA	fica	WOOD					
 ruinas	cadeira_de_plastico	BlocosDaIndustria.CADEIRA_DE_PLASTICO		PLASTICO	muda	WOOD					o auxiliar plastico() dava madeira
-ruinas	placa_de_seguranca	BlocosDaIndustria.PLACA_DE_SEGURANCA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_de_seguranca	BlocosDaIndustria.PLACA_DE_SEGURANCA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	tampa_da_canaleta	BlocosDaIndustria.TAMPA_DA_CANALETA		ENTULHO	fica	STONE					
 ruinas	toco_de_cabo	BlocosDaIndustria.TOCO_DE_CABO		BORRACHA	muda	WOOL					a capa de borracha do cabo
 ruinas	pallet	BlocosDaLogistica.PALLET		MADEIRA_LEVE	muda	WOOD					as ripas leves do pallet
@@ -1269,52 +1269,52 @@ ruinas	rachao	BlocosDaMineradora.RACHAO		ENTULHO	fica	STONE
 ruinas	volante_do_britador	BlocosDaMineradora.VOLANTE_DO_BRITADOR		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	trecho_de_correia	BlocosDaMineradora.TRECHO_DE_CORREIA		BORRACHA	muda	METAL					a correia de borracha é o que se pisa
 ruinas	minerio_de_ferro_empobrecido	BlocosDaMineradora.MINERIO_DE_FERRO_EMPOBRECIDO		ENTULHO	fica	STONE					
-ruinas	peneira_vibratoria	BlocosDaMineradora.PENEIRA_VIBRATORIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	peneira_vibratoria	BlocosDaMineradora.PENEIRA_VIBRATORIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	pneu_gigante	BlocosDaMineradora.PNEU_GIGANTE		BORRACHA	muda	WOOL					o pneu
 ruinas	concertina	BlocosDaPolicia.CONCERTINA		GRADE	fica	CHAIN					
-ruinas	holofote	BlocosDaPolicia.HOLOFOTE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	holofote	BlocosDaPolicia.HOLOFOTE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	cone	BlocosDaPolicia.CONE		PLASTICO	muda	WOOL					o cone
 ruinas	cavalete	BlocosDaPolicia.CAVALETE		MADEIRA	fica	WOOD					
 ruinas	barreira_de_concreto	BlocosDaPolicia.BARREIRA		ENTULHO	fica	STONE					
 ruinas	hidrante_de_coluna	BlocosDaRua.HIDRANTE_DE_COLUNA		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	orelhao	BlocosDaRua.ORELHAO		PLASTICO	muda	METAL					a concha de fibra do orelhão
-ruinas	painel_de_anuncio	BlocosDaRua.PAINEL_DE_ANUNCIO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	painel_de_anuncio	BlocosDaRua.PAINEL_DE_ANUNCIO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	numero_na_parede	BlocosDaRua.NUMERO_NA_PAREDE		ENTULHO	fica	STONE					
-ruinas	esteira_de_restituicao	BlocosDaRua.ESTEIRA_DE_RESTITUICAO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	mapa_do_metro	BlocosDaRua.MAPA_DO_METRO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	sirene_de_alerta	BlocosDaRua2R.SIRENE_DE_ALERTA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	caixa_de_comando	BlocosDaRua2R.CAIXA_DE_COMANDO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	banca_de_jornal	BlocosDaRua2R.BANCA_DE_JORNAL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	esteira_de_restituicao	BlocosDaRua.ESTEIRA_DE_RESTITUICAO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	mapa_do_metro	BlocosDaRua.MAPA_DO_METRO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	sirene_de_alerta	BlocosDaRua2R.SIRENE_DE_ALERTA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	caixa_de_comando	BlocosDaRua2R.CAIXA_DE_COMANDO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	banca_de_jornal	BlocosDaRua2R.BANCA_DE_JORNAL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	pictograma_pintado	BlocosDaRua2R.PICTOGRAMA_PINTADO		ENTULHO	fica	STONE					
 ruinas	pintura_no_chao	BlocosDaRua2R.PINTURA_NO_CHAO		ENTULHO	fica	STONE					
-ruinas	trava_de_bicicleta	BlocosDaRua2R.TRAVA_DE_BICICLETA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	totem_de_aluguel	BlocosDaRua2R.TOTEM_DE_ALUGUEL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	poste_de_recarga	BlocosDaRua2R.POSTE_DE_RECARGA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	trava_de_bicicleta	BlocosDaRua2R.TRAVA_DE_BICICLETA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	totem_de_aluguel	BlocosDaRua2R.TOTEM_DE_ALUGUEL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	poste_de_recarga	BlocosDaRua2R.POSTE_DE_RECARGA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=0	ACO_PESADO	estado	STONE					a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
 ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=1	GRADE	estado	STONE					a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
 ruinas	tampa_de_bueiro	BlocosDaRua2R.TAMPA_DE_BUEIRO	forma=2	ENTULHO	estado	STONE					a tampa de ferro fundido, a grelha e a de concreto (BlocosDaRua2R, o comentário da tampa)
 ruinas	fundo_de_bueiro	BlocosDaRua2R.FUNDO_DE_BUEIRO		ENTULHO	fica	STONE					
-ruinas	poste_de_descida	BlocosDaRua2R.POSTE_DE_DESCIDA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	catraca	BlocosDaRua2R.CATRACA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	portao_de_servico	BlocosDaRua2R.PORTAO_DE_SERVICO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	maquina_de_bilhetes	BlocosDaRua2R.MAQUINA_DE_BILHETES		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	poste_de_descida	BlocosDaRua2R.POSTE_DE_DESCIDA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	catraca	BlocosDaRua2R.CATRACA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	portao_de_servico	BlocosDaRua2R.PORTAO_DE_SERVICO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	maquina_de_bilhetes	BlocosDaRua2R.MAQUINA_DE_BILHETES		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	guiche	BlocosDaRua2R.GUICHE		VIDRO	fica	GLASS					
 ruinas	portao_sanfonado	BlocosDaRua2R.PORTAO_SANFONADO		GRADE	muda	METAL					o portão pantográfico
 ruinas	calcada_do_lote	BlocosDaRua2R.CALCADA_DO_LOTE		ENTULHO	fica	STONE					
 ruinas	laje_da_calcada_do_lote	BlocosDaRua2R.LAJE_DA_CALCADA_DO_LOTE		ENTULHO	fica	STONE					
 ruinas	cartaz_colado	BlocosDaRua3R.CARTAZ_COLADO		PAPEL	muda	WOOL					o cartaz de papel
-ruinas	cartaz_no_poste	BlocosDaRua3R.CARTAZ_NO_POSTE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cartaz_no_poste	BlocosDaRua3R.CARTAZ_NO_POSTE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	tapume	BlocosDaRua3R.TAPUME	material=0	MADEIRA_LEVE	estado	WOOD					o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
 ruinas	tapume	BlocosDaRua3R.TAPUME	material=1	CHAPA	estado	WOOD					o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
 ruinas	tapume	BlocosDaRua3R.TAPUME	material=2	MADEIRA_LEVE	estado	WOOD					o compensado, o zinco e o compensado pintado (Obras3R.materialDoTapume)
-ruinas	andaime	BlocosDaRua3R.ANDAIME		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	andaime_caido	BlocosDaRua3R.ANDAIME_CAIDO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	cacamba_de_entulho	BlocosDaRua3R.CACAMBA_DE_ENTULHO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	andaime	BlocosDaRua3R.ANDAIME		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	andaime_caido	BlocosDaRua3R.ANDAIME_CAIDO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	cacamba_de_entulho	BlocosDaRua3R.CACAMBA_DE_ENTULHO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	coluna_do_coreto	BlocosDaRua3R.COLUNA_DO_CORETO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	pneu_placa	BlocosDaRua3R.PNEU_PLACA		BORRACHA	muda	WOOD					o pneu-placa
-ruinas	defensa_metalica	BlocosDaRua3R.DEFENSA_METALICA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	defensa_metalica	BlocosDaRua3R.DEFENSA_METALICA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	cruz_de_beira_de_estrada	BlocosDaRua3R.CRUZ_DE_BEIRA_DE_ESTRADA		MADEIRA	fica	WOOD					
-ruinas	guarita_de_taxi	BlocosDaRua3R.GUARITA_DE_TAXI		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	guarita_de_taxi	BlocosDaRua3R.GUARITA_DE_TAXI		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	vaga_pintada	BlocosDaRua3R.VAGA_PINTADA		ENTULHO	fica	STONE					
 ruinas	placa_de_concreto	BlocosDoAeroporto.PLACA_DE_CONCRETO		ENTULHO	fica	STONE					
 ruinas	pintura_branca	BlocosDoAeroporto.PINTURA_BRANCA		ENTULHO	fica	STONE					
@@ -1327,26 +1327,26 @@ ruinas	biruta	BlocosDoAeroporto.BIRUTA		TECIDO	fica	WOOL
 ruinas	lixo_compactado	BlocosDoAterroSanitario.LIXO_COMPACTADO		ENTULHO	fica	GRAVEL					
 ruinas	manta_de_pead	BlocosDoAterroSanitario.MANTA_DE_PEAD		PLASTICO	muda	WOOL					a manta de PEAD
 ruinas	lodo_seco	BlocosDoAterroSanitario.LODO_SECO		ENTULHO	fica	GRAVEL					
-ruinas	tampa_de_dreno	BlocosDoAterroSanitario.TAMPA_DE_DRENO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tampa_de_dreno	BlocosDoAterroSanitario.TAMPA_DE_DRENO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	caixa_eletronico	BlocosDoComercio.CAIXA_ELETRONICO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	porta_do_cofre	BlocosDoComercio.PORTA_DO_COFRE		ACO_PESADO	fica	NETHERITE_BLOCK					
 ruinas	gavetas_do_cofre	BlocosDoComercio.GAVETAS_DO_COFRE		ACO_PESADO	muda	METAL					o aço maciço ou fundido
-ruinas	coluna_do_elevador	BlocosDoComercio.COLUNA_DO_ELEVADOR		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	porta_de_aco_amassada	BlocosDoComercio.PORTA_DE_ACO_AMASSADA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	coluna_do_elevador	BlocosDoComercio.COLUNA_DO_ELEVADOR		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	porta_de_aco_amassada	BlocosDoComercio.PORTA_DE_ACO_AMASSADA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	banca_da_feira	BlocosDoComercio.BANCA_DA_FEIRA		MADEIRA	fica	WOOD					
 ruinas	lona_da_feira	BlocosDoComercio.LONA_DA_FEIRA		TECIDO	fica	WOOL					
 ruinas	azulejo	BlocosDoMetro.AZULEJO		CERAMICA	duvida	STONE				ceramica	o azulejo (hoje soa pedra, como a terracota do jogo)
 ruinas	aduela	BlocosDoMetro.ADUELA		ENTULHO	fica	STONE					
 ruinas	borda_da_plataforma	BlocosDoMetro.BORDA_DA_PLATAFORMA		ENTULHO	fica	STONE					
 ruinas	luminaria_de_teto	BlocosDoMetro.LUMINARIA_DE_TETO		METAL_MIUDO	fica	LANTERN					
-ruinas	placa_do_metro	BlocosDoMetro.PLACA_DO_METRO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	placa_do_metro	BlocosDoMetro.PLACA_DO_METRO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	sacos_de_areia	BlocosMilitares.SACOS_DE_AREIA		TECIDO	fica	WOOL					
 ruinas	lona_verde	BlocosMilitares.LONA_VERDE		TECIDO	fica	WOOL					
 ruinas	lona_areia	BlocosMilitares.LONA_AREIA		TECIDO	fica	WOOL					
 ruinas	vara	BlocosMilitares.VARA		MADEIRA	fica	WOOD					
 ruinas	catre	BlocosMilitares.CATRE		TECIDO	fica	WOOL					
 ruinas	mesa_dobravel	BlocosMilitares.MESA_DOBRAVEL		MADEIRA	fica	WOOD					
-ruinas	galoes	BlocosMilitares.GALOES		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	galoes	BlocosMilitares.GALOES		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	caixa_militar	BlocosMilitares.CAIXA_MILITAR		MADEIRA	fica	WOOD					
 ruinas	varal	BlocosMilitares.VARAL		TECIDO	fica	WOOL					
 ruinas	lixo_de_acampamento	BlocosMilitares.LIXO_DE_ACAMPAMENTO		ENTULHO	fica	GRAVEL					
@@ -1357,10 +1357,10 @@ ruinas	gerador_de_campanha	BlocosMilitares.GERADOR_DE_CAMPANHA		ACO_PESADO	muda	
 ruinas	coturnos	BlocosMilitares.COTURNOS		TECIDO	duvida	WOOL				couro	
 ruinas	equipamento_de_soldado	BlocosMilitares.EQUIPAMENTO_DE_SOLDADO		TECIDO	fica	WOOL					
 ruinas	radio_de_campanha	BlocosMilitares.RADIO_DE_CAMPANHA		CHAPA	muda	WOOL					a caixa do rádio (o auxiliar miudo() dava lã)
-ruinas	cunhetes_vazios	BlocosMilitares.CUNHETES_VAZIOS		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cunhetes_vazios	BlocosMilitares.CUNHETES_VAZIOS		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	concertina_cortada	BlocosMilitares.CONCERTINA_CORTADA		GRADE	fica	CHAIN					
 ruinas	barreira_tombada	BlocosMilitares.BARREIRA_TOMBADA		ENTULHO	fica	STONE					
-ruinas	mastro_de_trelica	BlocosMilitares.MASTRO_DE_TRELICA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	mastro_de_trelica	BlocosMilitares.MASTRO_DE_TRELICA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	asfalto	BlocosRuinas.ASFALTO		ENTULHO	fica	STONE					
 ruinas	asfalto_rachado	BlocosRuinas.ASFALTO_RACHADO		ENTULHO	fica	STONE					
 ruinas	asfalto_arenoso	BlocosRuinas.ASFALTO_ARENOSO		ENTULHO	fica	STONE					
@@ -1382,7 +1382,7 @@ ruinas	calcada	BlocosRuinas.CALCADA		ENTULHO	fica	STONE
 ruinas	laje_de_calcada	BlocosRuinas.LAJE_DE_CALCADA		ENTULHO	fica	STONE					
 ruinas	viga_de_metal	BlocosRuinas.VIGA_DE_METAL		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	vergalhao	BlocosRuinas.VERGALHAO		METAL_MIUDO	muda	METAL					as barras finas
-ruinas	chapa_enferrujada	BlocosRuinas.CHAPA_ENFERRUJADA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	chapa_enferrujada	BlocosRuinas.CHAPA_ENFERRUJADA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	grade_enferrujada	BlocosRuinas.GRADE_ENFERRUJADA		GRADE	muda	METAL					a grade
 ruinas	vidro_sujo	BlocosRuinas.VIDRO_SUJO_DE_ANTES		VIDRO	fica	GLASS					
 ruinas	telha	BlocosRuinas.TELHA		CERAMICA	duvida	STONE				ceramica	a telha de barro
@@ -1390,25 +1390,25 @@ ruinas	escada_de_telha	BlocosRuinas.ESCADA_DE_TELHA		CERAMICA	duvida	STONE				ce
 ruinas	laje_de_telha	BlocosRuinas.LAJE_DE_TELHA		CERAMICA	duvida	STONE				ceramica	a telha de barro
 ruinas	escada_de_concreto	BlocosRuinas.ESCADA_DE_CONCRETO		ENTULHO	fica	STONE					
 ruinas	escada_de_tabuas_mortas	BlocosRuinas.ESCADA_DE_TABUAS_MORTAS		MADEIRA	fica	WOOD					
-ruinas	ar_condicionado	BlocosRuinas.AR_CONDICIONADO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	painel_vermelho	BlocosRuinas.PAINEL_VERMELHO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	painel_azul	BlocosRuinas.PAINEL_AZUL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	painel_verde	BlocosRuinas.PAINEL_VERDE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	painel_amarelo	BlocosRuinas.PAINEL_AMARELO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	painel_branco	BlocosRuinas.PAINEL_BRANCO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_hospital	BlocosRuinas.LETREIRO_HOSPITAL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_farmacia	BlocosRuinas.LETREIRO_FARMACIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_posto	BlocosRuinas.LETREIRO_POSTO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_mercado	BlocosRuinas.LETREIRO_MERCADO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_delegacia	BlocosRuinas.LETREIRO_DELEGACIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_escola	BlocosRuinas.LETREIRO_ESCOLA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_bombeiros	BlocosRuinas.LETREIRO_BOMBEIROS		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_loja	BlocosRuinas.LETREIRO_LOJA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	ar_condicionado	BlocosRuinas.AR_CONDICIONADO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	painel_vermelho	BlocosRuinas.PAINEL_VERMELHO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	painel_azul	BlocosRuinas.PAINEL_AZUL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	painel_verde	BlocosRuinas.PAINEL_VERDE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	painel_amarelo	BlocosRuinas.PAINEL_AMARELO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	painel_branco	BlocosRuinas.PAINEL_BRANCO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_hospital	BlocosRuinas.LETREIRO_HOSPITAL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_farmacia	BlocosRuinas.LETREIRO_FARMACIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_posto	BlocosRuinas.LETREIRO_POSTO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_mercado	BlocosRuinas.LETREIRO_MERCADO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_delegacia	BlocosRuinas.LETREIRO_DELEGACIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_escola	BlocosRuinas.LETREIRO_ESCOLA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_bombeiros	BlocosRuinas.LETREIRO_BOMBEIROS		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_loja	BlocosRuinas.LETREIRO_LOJA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	toldo_vermelho	BlocosRuinas.TOLDO_VERMELHO		TECIDO	fica	WOOL					
 ruinas	toldo_verde	BlocosRuinas.TOLDO_VERDE		TECIDO	fica	WOOL					
 ruinas	toldo_azul	BlocosRuinas.TOLDO_AZUL		TECIDO	fica	WOOL					
-ruinas	bomba_de_combustivel	BlocosRuinas.BOMBA_DE_COMBUSTIVEL		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	porta_de_aco	BlocosRuinas.PORTA_DE_ACO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	bomba_de_combustivel	BlocosRuinas.BOMBA_DE_COMBUSTIVEL		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	porta_de_aco	BlocosRuinas.PORTA_DE_ACO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	alambrado	BlocosRuinas.ALAMBRADO		GRADE	fica	CHAIN					
 ruinas	vidro_fume	BlocosRuinas.VIDRO_FUME_DE_ANTES		VIDRO	fica	GLASS					
 ruinas	vidraca	BlocosRuinas.VIDRACA		VIDRO	fica	GLASS					
@@ -1417,27 +1417,27 @@ ruinas	quadra	BlocosRuinas.QUADRA		ENTULHO	fica	STONE
 ruinas	quadra_com_faixa	BlocosRuinas.QUADRA_COM_FAIXA		ENTULHO	fica	STONE					
 ruinas	bandeira	BlocosRuinas.BANDEIRA		TECIDO	fica	WOOL					
 ruinas	pneus	BlocosRuinas.PNEUS		BORRACHA	muda	WOOL					os pneus empilhados
-ruinas	tambor	BlocosRuinas.TAMBOR		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	poste	BlocosRuinas.POSTE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	tambor	BlocosRuinas.TAMBOR		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	poste	BlocosRuinas.POSTE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	luminaria	BlocosRuinas.LUMINARIA		METAL_MIUDO	fica	LANTERN					
-ruinas	cancela	BlocosRuinas.CANCELA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	sinal_da_ferrovia	BlocosRuinas.SINAL_DA_FERROVIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	cruz_da_ferrovia	BlocosRuinas.CRUZ_DA_FERROVIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_passagem	BlocosRuinas.PLACA_PASSAGEM		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	cancela	BlocosRuinas.CANCELA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	sinal_da_ferrovia	BlocosRuinas.SINAL_DA_FERROVIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	cruz_da_ferrovia	BlocosRuinas.CRUZ_DA_FERROVIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_passagem	BlocosRuinas.PLACA_PASSAGEM		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	peca_da_cancela	BlocosRuinas.PECA_DA_CANCELA		CHAPA	muda	STONE					os pedaços do braço da cancela (o material dela; hoje sem som, a pedra do padrão)
 ruinas	faixa_de_pedestre	BlocosRuinas.FAIXA_DE_PEDESTRE		ENTULHO	fica	STONE					
-ruinas	semaforo	BlocosRuinas.SEMAFORO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	poste_torto	BlocosRuinas.POSTE_TORTO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	poste_caido	BlocosRuinas.POSTE_CAIDO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	peca_do_poste	BlocosRuinas.PECA_DO_POSTE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_pare	BlocosRuinas.PLACA_PARE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_pare_escrita	BlocosRuinas.PLACA_PARE_ESCRITA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_pedestre	BlocosRuinas.PLACA_PEDESTRE		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_atencao	BlocosRuinas.PLACA_ATENCAO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_onibus	BlocosRuinas.PLACA_ONIBUS		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	placa_preferencia	BlocosRuinas.PLACA_PREFERENCIA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	cobertura_do_ponto	BlocosRuinas.COBERTURA_DO_PONTO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	banco_do_ponto	BlocosRuinas.BANCO_DO_PONTO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	semaforo	BlocosRuinas.SEMAFORO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	poste_torto	BlocosRuinas.POSTE_TORTO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	poste_caido	BlocosRuinas.POSTE_CAIDO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	peca_do_poste	BlocosRuinas.PECA_DO_POSTE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pare	BlocosRuinas.PLACA_PARE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pare_escrita	BlocosRuinas.PLACA_PARE_ESCRITA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_pedestre	BlocosRuinas.PLACA_PEDESTRE		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_atencao	BlocosRuinas.PLACA_ATENCAO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_onibus	BlocosRuinas.PLACA_ONIBUS		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	placa_preferencia	BlocosRuinas.PLACA_PREFERENCIA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	cobertura_do_ponto	BlocosRuinas.COBERTURA_DO_PONTO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	banco_do_ponto	BlocosRuinas.BANCO_DO_PONTO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	bicicletario	BlocosRuinas.BICICLETARIO		METAL_MIUDO	muda	METAL					o arco de tubo
 ruinas	lastro	BlocosRuinas.LASTRO		ENTULHO	fica	GRAVEL					
 ruinas	cascalho	BlocosRuinas.CASCALHO		ENTULHO	fica	GRAVEL					
@@ -1448,21 +1448,21 @@ ruinas	passagem	BlocosRuinas.PASSAGEM		ENTULHO	fica	STONE
 ruinas	laje_de_passagem	BlocosRuinas.LAJE_DE_PASSAGEM		ENTULHO	fica	STONE					
 ruinas	para_choque	BlocosRuinas.PARA_CHOQUE		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 ruinas	trilho_solto	BlocosRuinas.TRILHO_SOLTO		ACO_PESADO	muda	METAL					o aço maciço ou fundido
-ruinas	trelica	BlocosRuinas.TRELICA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	trelica	BlocosRuinas.TRELICA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 ruinas	lastro_inclinado	BlocosRuinas.LASTRO_INCLINADO		ENTULHO	fica	GRAVEL					
 ruinas	cascalho_inclinado	BlocosRuinas.CASCALHO_INCLINADO		ENTULHO	fica	GRAVEL					
 ruinas	laje_de_concreto	BlocosRuinas.LAJE_DE_CONCRETO		ENTULHO	fica	STONE					
-ruinas	conteiner	BlocosRuinas.CONTEINER		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	letreiro_estacao	BlocosRuinas.LETREIRO_ESTACAO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-ruinas	relogio	BlocosRuinas.RELOGIO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+ruinas	conteiner	BlocosRuinas.CONTEINER		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	letreiro_estacao	BlocosRuinas.LETREIRO_ESTACAO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+ruinas	relogio	BlocosRuinas.RELOGIO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 carros	carro	BlocosCarros.CARRO		CHAPA	muda	METAL					a carroceria (a tabela da pesquisa); o veículo inteiro é um bloco só
 carros	parte_do_carro	BlocosCarros.PARTE		CHAPA	muda	METAL					a colisão invisível do veículo, o mesmo material do carro
 carros	mala	BlocosCarros.MALA		TECIDO	duvida	WOOL				couro	
-carros	chapa_retorcida	BlocosCarros.CHAPA_RETORCIDA		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	chapa_retorcida	BlocosCarros.CHAPA_RETORCIDA		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 carros	mala_de_bordo	BlocosCarros.MALA_DE_BORDO		PLASTICO	muda	WOOL					a mala rígida
 carros	mala_grande	BlocosCarros.MALA_GRANDE		PLASTICO	muda	WOOL					a mala rígida
 carros	bolsa_de_viagem	BlocosCarros.BOLSA_DE_VIAGEM		TECIDO	fica	WOOL					
-carros	carrinho_de_bordo	BlocosCarros.CARRINHO_DE_BORDO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	carrinho_de_bordo	BlocosCarros.CARRINHO_DE_BORDO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 carros	desencarcerador	BlocosCarros.DESENCARCERADOR		ACO_PESADO	muda	METAL					o aço maciço ou fundido
 carros	bolsa_de_resgate	BlocosCarros.BOLSA_DE_RESGATE		TECIDO	fica	WOOL					
 carros	cedulas	BlocosCarros.CEDULAS		PAPEL	muda	WOOL					as notas de papel
@@ -1475,8 +1475,8 @@ carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=1	PLASTICO	estado	WOOL					o
 carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=2	BORRACHA	estado	WOOL					o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
 carros	calco_de_roda	BlocosCarros.CALCO_DE_RODA	cor=3	PLASTICO	estado	WOOL					o calço de madeira, o amarelo, o de borracha e o laranja (lab/gera_miudos_4c.py)
 carros	rolo_de_mangueira	BlocosCarros.ROLO_DE_MANGUEIRA		TECIDO	fica	WOOL					
-carros	cilindro_de_ar	BlocosCarros.CILINDRO_DE_AR		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
-carros	carrinho_de_bordo_enterrado	BlocosCarros.CARRINHO_ENTERRADO		CHAPA	muda	METAL					o metal de hoje (a pedra no tom 1,5) vira a chapa
+carros	cilindro_de_ar	BlocosCarros.CILINDRO_DE_AR		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
+carros	carrinho_de_bordo_enterrado	BlocosCarros.CARRINHO_ENTERRADO		CHAPA	muda	METAL					o metal de antes (a pedra no tom 1,5) vira a chapa
 carros	mala_de_bordo_rachada	BlocosCarros.MALA_DE_BORDO_RACHADA		PLASTICO	muda	WOOL					a mala rígida
 carros	mala_grande_rachada	BlocosCarros.MALA_GRANDE_RACHADA		PLASTICO	muda	WOOL					a mala rígida
 carros	estojo_de_violao	BlocosCarros.ESTOJO_DE_VIOLAO		TECIDO	fica	WOOL					

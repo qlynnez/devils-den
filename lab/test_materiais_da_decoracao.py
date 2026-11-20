@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
-"""As provas do lab/materiais_da_decoracao.py (a Alpha jogável, a S0, o pacote 1, 20/11/2026): todo bloco tem material, nenhuma conta incerta
-sem decisão, nenhum metal com nome de vidro, louça, plástico ou pneu, todo material com bloco (um zero é defeito), a tabela em dia e o bloco
-Java que o pacote 2 grava lido de volta igual.
+"""As provas do lab/materiais_da_decoracao.py (a Alpha jogável, a S0, os pacotes 1 e 2, 20/11/2026): todo bloco tem material, nenhuma conta
+incerta sem decisão, nenhum metal com nome de vidro, louça, plástico ou pneu, todo material com bloco (um zero é defeito), a tabela em dia e o
+bloco Java do MateriaisDaMobilia gravado e lido de volta igual; desde o pacote 2, o Java das Ruínas e do Carro declara o material da tabela,
+nenhum bloco nosso soa o METAL de antes, e as tags som/* e a do passo das camadas finas estão em dia.
 
     python -m pytest lab/test_materiais_da_decoracao.py -q -p no:cacheprovider
 """
 import collections
 import os
+import re
 import shutil
 import sys
 
@@ -126,10 +128,15 @@ def test_o_tsv_esta_em_dia(linhas):
 
 
 def test_o_bloco_java_grava_e_le_de_volta(linhas, tmp_path):
+    # a cópia com o bloco vazio (como antes do pacote 2): só a linha da marca dentro do static
+    with open(md.MATERIAIS_JAVA, encoding="utf-8") as f:
+        partes = f.read().split("\n")
+    ini = next(i for i, li in enumerate(partes) if li.strip().startswith(md.MARCA))
+    fim = next(i for i in range(ini + 1, len(partes)) if partes[i] == "\t}")
+    antes = "\n".join(partes[:ini + 1] + partes[fim:])
     copia = tmp_path / "MateriaisDaMobilia.java"
-    shutil.copy(md.MATERIAIS_JAVA, copia)
-    with open(copia, encoding="utf-8") as f:
-        antes = f.read()
+    with open(copia, "w", encoding="utf-8", newline="\n") as f:
+        f.write(antes)
     assert md.gravar_java(str(copia), linhas)
     assert md.ler_java(str(copia)) == md._esperado(linhas)
     assert not md.gravar_java(str(copia), linhas), "gravar de novo não muda nada"
@@ -144,3 +151,59 @@ def test_o_bloco_java_grava_e_le_de_volta(linhas, tmp_path):
     por = md.por_movel(linhas)
     for java, lista in variantes.items():
         assert lista == por[java] and len(set(lista)) > 1
+
+
+# ---------------------------------------------------------------------------------------------------- o pacote 2: o Java e as tags
+def test_o_java_das_ruinas_e_do_carro_declara_o_material_da_tabela(linhas):
+    assert md.conferir_java(linhas) == [], "o .sound(...) ou o SomDoEstado do Java não é o da tabela (python lab/materiais_da_decoracao.py --conferir)"
+    declara = collections.Counter(li["declara"][0] for li in linhas if li["mod"] != "decoracao" and li["variante"].split("=")[-1] in ("", "0"))
+    assert declara["material"] >= 150 and declara["estado"] >= 7, declara
+
+
+def test_o_som_de_antes_so_onde_o_java_ja_declara(linhas):
+    declaram = {li["bloco"] for li in linhas if li["mod"] != "decoracao" and li["declara"][0] != "som"}
+    assert set(md.ANTES) <= declaram, f"o ANTES com bloco que segue no som do jogo: {sorted(set(md.ANTES) - declaram)}"
+    for li in linhas:
+        if li["mod"] != "decoracao" and li["declara"][0] == "som":
+            assert li["som_antes"] == li["declara"][1], li["bloco"]
+
+
+def test_nenhum_bloco_nosso_soa_o_metal_de_antes():
+    raizes = [os.path.join(md.RAIZ, "mods", m, "src", "main", "java") for m in ("decoracao", "ruinas", "carros")]
+    achados = []
+    for raiz in raizes:
+        for pasta, _, arquivos in os.walk(raiz):
+            for a in arquivos:
+                if a.endswith(".java"):
+                    with open(os.path.join(pasta, a), encoding="utf-8") as f:
+                        texto = md._sem_comentarios(f.read())
+                    if re.search(r"SoundType\.METAL\b", texto):
+                        achados.append(a)
+    assert achados == [], f"o METAL do jogo (a pedra no tom 1,5) ainda em: {achados}"
+
+
+def test_as_tags_em_dia(linhas):
+    assert md.conferir_tags(linhas) == [], "rode python lab/materiais_da_decoracao.py --grava"
+
+
+def test_todo_bloco_na_tag_do_material_dele(linhas):
+    tags = md.tags(linhas)
+    for li in linhas:
+        assert md._ident(li) in tags[li["mod"]][li["material"].lower()], f"{li['bloco']}:{li['variante']}"
+    usados = {m for porm in tags.values() for m in porm}
+    assert usados == {m.lower() for m in md.MATERIAIS if m != "METAL_AGUDO"}, "toda tag som/* com bloco, nenhuma do METAL de antes"
+
+
+def test_a_tag_do_passo_tem_as_camadas_finas(linhas):
+    passo = md.tag_do_passo(linhas)
+    finas = set(md.camadas(linhas))
+    assert len(passo["decoracao"]) == len(finas) >= 22, "as camadas finas da decoração (até 2 px)"
+    material = {(li["mod"], li["bloco"]): li["material"] for li in linhas if li["variante"] in ("", "0")}
+    for mod, ids in passo.items():
+        for ident in ids:
+            bid = ident.split(":", 1)[1]
+            assert (mod, bid) in material, ident
+            # a camada de entulho da decoração é o próprio piso (fica fora); a das Ruínas entra só pela lista CAMADAS_DE_FORA (o lixo)
+            assert mod != "decoracao" or material[(mod, bid)] != "ENTULHO", f"{ident}: a camada de entulho é o próprio piso"
+            assert bid in finas or bid in md.CAMADAS_DE_FORA, ident
+    assert set(md.CAMADAS_DE_FORA) == {i.split(":", 1)[1] for i in passo.get("ruinas", []) + passo.get("carros", [])}

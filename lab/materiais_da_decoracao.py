@@ -19,24 +19,30 @@ O AJUSTE (o agente): onde a conta erra por um motivo conhecido (o gerador pintou
 que se pisa), a tabela AJUSTES diz o material do móvel ou da variante, com o porquê. As DUVIDAS são os móveis que a conta e o agente não
 decidem sozinhos: vão ao dono (a Q39), cada uma com o padrão, que já vale até ele responder.
 
-AS RUÍNAS E O CARRO: o material de cada bloco registrado nos Blocos*.java das Ruínas e no BlocosCarros (o som de hoje, lido do .sound(...)
-da expressão ou do auxiliar; o material pelo nome, pelo comentário e pela tabela BLOCOS_FORA), na mesma tabela (a coluna "mod").
+AS RUÍNAS E O CARRO: o material de cada bloco registrado nos Blocos*.java das Ruínas e no BlocosCarros (o som de antes da S0, lido do
+.sound(...) da expressão ou do auxiliar, ou da tabela ANTES quando o Java já declara o material; o material pela tabela FORA), na mesma
+tabela (a coluna "mod"). Desde o pacote 2 (20/11/2026) o Java declara o material (o .sound(SonsDosMateriais.tipo(Material.X)) e o
+SomDoEstado.de(...)) e o --conferir confere o Java contra a tabela.
 
 *** A SAÍDA ***
-  - lab/materiais_da_decoracao.tsv: a tabela inteira (o mod, o bloco, a variante, o material, a origem, o som de hoje, o nome, a altura do
-    modelo em px, a conta, a dúvida e o porquê).
+  - lab/materiais_da_decoracao.tsv: a tabela inteira (o mod, o bloco, a variante, o material, a origem, o som de antes da S0, o nome, a
+    altura do modelo em px, a conta, a dúvida e o porquê).
     A origem: "conta" (a estimativa decide), "agente" (o AJUSTE, com o porquê), "duvida" (vai ao dono; o material é o padrão), "fica" (o
     bloco de fora que já soa o material dele).
   - o bloco Java do MateriaisDaMobilia (as tabelas DO_MOVEL e DAS_VARIANTES): --java o imprime; --grava o escreve no arquivo, entre a marca
-    de cima e o fim do static (só o pacote 2 grava: a família D-ma é dele).
+    de cima e o fim do static (a família D-ma, a S0).
+  - as tags devilsden_nucleo:som/<material> de cada mod (data/devilsden_nucleo/tags/blocks/som/ da decoração, das Ruínas e do Carros: todo
+    bloco na do material dele, o que muda de material com a variante ou o estado na de cada um) e a tag do passo das camadas finas
+    (data/minecraft/tags/blocks/combination_step_sound_blocks.json: a camada soa junto com o piso): o --grava as escreve.
 
     python lab/materiais_da_decoracao.py              # a tabela (o .tsv) e o resumo
     python lab/materiais_da_decoracao.py --relatorio  # o detalhe de cada móvel (as três medidas por material)
     python lab/materiais_da_decoracao.py --duvidas    # a lista das dúvidas para o dono
     python lab/materiais_da_decoracao.py --camadas    # as camadas finas no chão (o modelo de até 2 px de altura), para a tag do passo
     python lab/materiais_da_decoracao.py --java       # o bloco static do MateriaisDaMobilia
-    python lab/materiais_da_decoracao.py --grava      # (o pacote 2) grava o bloco no MateriaisDaMobilia.java
-    python lab/materiais_da_decoracao.py --conferir   # confere que o .tsv e o MateriaisDaMobilia.java estão em dia (sai com 1 se não)
+    python lab/materiais_da_decoracao.py --grava      # grava o bloco no MateriaisDaMobilia.java, as tags som/* e a tag do passo
+    python lab/materiais_da_decoracao.py --conferir   # o .tsv, o MateriaisDaMobilia.java, o Java das Ruínas e do Carro e as tags em dia
+                                                      # (sai com 1 se não)
 
 Os testes: python -m pytest lab/test_materiais_da_decoracao.py -q -p no:cacheprovider
 """
@@ -649,7 +655,7 @@ def decoracao():
                 origem = "duvida"
             linhas.append({
                 "mod": "decoracao", "bloco": mid, "java": java, "variante": str(v), "material": material, "origem": origem,
-                "som_hoje": "WOOD" if mid in machado else "METAL", "nome": nomes.get(mid, mid),
+                "som_antes": "WOOD" if mid in machado else "METAL", "nome": nomes.get(mid, mid),
                 "conta": f"{c1} {n1:.2f} · {c2} {n2:.2f}", "certa": n1 >= CERTEZA and n1 - n2 >= MARGEM,
                 "porque": aj.get("porque", "") if origem != "conta" else "", "duvida": duvida, "px3": round(px3),
                 "altura": f"{max(medidas(nome)['altura'] for nome in modelos):g}",
@@ -659,8 +665,8 @@ def decoracao():
 
 
 # ======================================================================================================== as Ruínas e o Carro
-# o material pelo som de hoje (o metal de hoje, a pedra aguda, vira a CHAPA); o "fica" é o som de hoje que já é o do material (o pacote 2 não
-# troca o .sound(...), só põe o bloco na tag do material)
+# o material pelo som de antes da S0 (o metal de antes, a pedra aguda, vira a CHAPA); o "fica" é o som de antes que já é o do material (o
+# pacote 2 não trocou o .sound(...), só pôs o bloco na tag do material)
 SOM_PARA_MATERIAL = {"METAL": "CHAPA", "WOOD": "MADEIRA", "WOOL": "TECIDO", "STONE": "ENTULHO", "GRAVEL": "ENTULHO", "SAND": "ENTULHO",
                      "GLASS": "VIDRO", "CHAIN": "GRADE", "LANTERN": "METAL_MIUDO", "NETHERITE_BLOCK": "ACO_PESADO", "GRASS": "PAPEL"}
 FICA = {("STONE", "ENTULHO"), ("GRAVEL", "ENTULHO"), ("SAND", "ENTULHO"), ("WOOD", "MADEIRA"), ("WOOL", "TECIDO"), ("GLASS", "VIDRO"),
@@ -671,7 +677,7 @@ def _pesado(*ids):
     return {i: ("ACO_PESADO", "o aço maciço ou fundido") for i in ids}
 
 
-# o bloco de fora cujo material não é o do som de hoje: (o material, o porquê), ou (o nome da propriedade, {o valor: o material}, o porquê)
+# o bloco de fora cujo material não é o do som de antes: (o material, o porquê), ou (o nome da propriedade, {o valor: o material}, o porquê)
 FORA = {
     # a borracha e o plástico que hoje soam lã ou madeira (o levantamento do som §2.2)
     "pneus": ("BORRACHA", "os pneus empilhados"), "pneu_gigante": ("BORRACHA", "o pneu"), "pneu_placa": ("BORRACHA", "o pneu-placa"),
@@ -726,6 +732,19 @@ FORA = {
 FORA_DUVIDA = {"azulejo": "ceramica", "telha": "ceramica", "escada_de_telha": "ceramica", "laje_de_telha": "ceramica",
                "mala": "couro", "coturnos": "couro"}
 
+# o SOM DE ANTES da S0 dos blocos cujo Java hoje declara o material (o .sound(SonsDosMateriais.tipo(Material.X))) ou o material no estado (o
+# SomDoEstado): o pacote 2 trocou o som deles, e a tabela guarda o de antes (a coluna som_hoje do pacote 1, a2e14a33, 20/11/2026) para a conta
+# do que mudou. Sem linha aqui, o de antes era o METAL (a pedra no tom 1,5). O bloco novo que já nasce com o material entra aqui só se o som
+# de antes não era o METAL.
+ANTES = {bid: som for som, ids in {
+    "GRASS": ("fardo_de_reciclavel",),
+    "STONE": ("tampa_de_bueiro", "azulejo", "telha", "escada_de_telha", "laje_de_telha", "peca_da_cancela"),
+    "WOOD": ("cacamba_de_lixo", "contentor_ibc", "bombona", "cadeira_de_plastico", "pallet", "tapume", "pneu_placa"),
+    "WOOL": ("cones_empilhados", "pipa_presa", "toco_de_cabo", "pneu_gigante", "cone", "cartaz_colado", "manta_de_pead", "radio_de_campanha",
+             "pneus", "mala_de_bordo", "mala_grande", "cedulas", "luminoso_de_taxi", "caixa_de_isopor", "calco_de_roda", "mala_de_bordo_rachada",
+             "mala_grande_rachada"),
+}.items() for bid in ids}
+
 
 def _fecha(texto, i):
     """O índice do ')' que fecha o '(' aberto logo antes de i (as aspas puladas)."""
@@ -774,11 +793,22 @@ def _classes(raiz):
     return {os.path.basename(a)[:-5]: a for a in glob.glob(os.path.join(raiz, "**", "*.java"), recursive=True)}
 
 
-def _som(expr, arquivo, classes, vistos=()):
-    """O SoundType da expressão: o 1º .sound(SoundType.X) dela ou do auxiliar que ela chama (o desta classe ou o Classe.metodo de outra)."""
-    m = re.search(r"\.sound\(SoundType\.(\w+)\)", expr)
+# o que o Java de um bloco das Ruínas ou do Carro declara (a S0, o pacote 2): o SoundType do jogo (o .sound(SoundType.X), ou o SoundType.X
+# passado ao auxiliar), o material do núcleo (o SonsDosMateriais.tipo(Material.X)) ou o material no estado (o SomDoEstado.de(PROP, ...))
+_DECLARA = re.compile(r"\.sound\(SoundType\.(\w+)\)|SonsDosMateriais\.tipo\(Material\.(\w+)\)|\bSoundType\.([A-Z_]+)\b")
+_ESTADO = re.compile(r"SomDoEstado\.de\(\s*([\w.]+)\s*,((?:\s*Material\.\w+\s*,?)+)\)")
+
+
+def _declaracao(expr, arquivo, classes, vistos=()):
+    """O som que o Java declara na expressão: ("som", o SoundType do jogo), ("material", o material do núcleo) ou ("estado", o campo Java da
+    propriedade, [o material de cada valor]). A 1ª declaração da expressão, ou a do auxiliar que ela chama (o desta classe ou o
+    Classe.metodo de outra); None: nenhuma (a pedra, o padrão do jogo)."""
+    e = _ESTADO.search(expr)
+    if e:
+        return ("estado", e.group(1).split(".")[-1], tuple(re.findall(r"Material\.(\w+)", e.group(2))))
+    m = _DECLARA.search(expr)
     if m:
-        return m.group(1)
+        return ("material", m.group(2)) if m.group(2) else ("som", m.group(1) or m.group(3))
     for c in re.finditer(r"\b(?:(\w+)\.)?(\w+)\s*\(", expr):
         dono, metodo = c.group(1), c.group(2)
         alvo = classes.get(dono) if dono else arquivo
@@ -786,14 +816,14 @@ def _som(expr, arquivo, classes, vistos=()):
             continue
         corpo = _metodos(alvo).get(metodo)
         if corpo:
-            r = _som(corpo, alvo, classes, vistos + ((alvo, metodo),))
+            r = _declaracao(corpo, alvo, classes, vistos + ((alvo, metodo),))
             if r:
                 return r
     return None
 
 
 def blocos_de_fora():
-    """Os blocos registrados nos Blocos*.java das Ruínas e no BlocosCarros: (o mod, o arquivo, o campo Java, o id, o som de hoje)."""
+    """Os blocos registrados nos Blocos*.java das Ruínas e no BlocosCarros: (o mod, o arquivo, o campo Java, o id, o que o Java declara)."""
     saida = []
     for mod, raiz, arquivos in (("ruinas", RUINAS_JAVA, sorted(glob.glob(os.path.join(RUINAS_JAVA, "Blocos*.java")))),
                                 ("carros", os.path.dirname(CARROS_JAVA), [CARROS_JAVA])):
@@ -808,16 +838,18 @@ def blocos_de_fora():
                 ident = re.search(r'"(\w+)"', expr)
                 if ident:
                     saida.append((mod, os.path.basename(arquivo)[:-5], m.group(1), ident.group(1),
-                                  _som(expr, arquivo, classes) or "STONE"))
+                                  _declaracao(expr, arquivo, classes) or ("som", "STONE")))
     return saida
 
 
 def fora():
-    """A tabela das Ruínas e do Carro: uma linha por bloco (e por valor do estado, no que tem o material no estado)."""
+    """A tabela das Ruínas e do Carro: uma linha por bloco (e por valor do estado, no que tem o material no estado). O som de antes é o do
+    Java quando ele segue no SoundType do jogo (o "fica"); quando o Java já declara o material (o pacote 2), é o da tabela ANTES."""
     linhas = []
-    for mod, arquivo, java, bid, som in blocos_de_fora():
-        base = {"mod": mod, "bloco": bid, "java": f"{arquivo}.{java}", "som_hoje": som, "nome": "", "conta": "", "certa": True, "altura": "",
-                "duvida": FORA_DUVIDA.get(bid, ""), "px3": 0, "medidas": {}, "texturas": {}}
+    for mod, arquivo, java, bid, decl in blocos_de_fora():
+        som = decl[1] if decl[0] == "som" else ANTES.get(bid, "METAL")
+        base = {"mod": mod, "bloco": bid, "java": f"{arquivo}.{java}", "som_antes": som, "nome": "", "conta": "", "certa": True, "altura": "",
+                "duvida": FORA_DUVIDA.get(bid, ""), "px3": 0, "medidas": {}, "texturas": {}, "declara": decl}
         regra = FORA.get(bid)
         if regra and len(regra) == 3:
             prop, valores, porque = regra
@@ -829,7 +861,7 @@ def fora():
             origem = "fica"
         else:
             origem = "muda"
-            porque = porque or ("o metal de hoje (a pedra no tom 1,5) vira a chapa" if som == "METAL" else f"o {som} de hoje")
+            porque = porque or ("o metal de antes (a pedra no tom 1,5) vira a chapa" if som == "METAL" else f"o {som} de antes")
         if base["duvida"]:
             origem = "duvida"
         linhas.append({**base, "variante": "", "material": material, "origem": origem, "porque": porque})
@@ -837,12 +869,12 @@ def fora():
 
 
 # ======================================================================================================== as saídas
-COLUNAS = ("mod", "bloco", "java", "variante", "material", "origem", "som_hoje", "nome", "altura", "conta", "duvida", "porque")
+COLUNAS = ("mod", "bloco", "java", "variante", "material", "origem", "som_antes", "nome", "altura", "conta", "duvida", "porque")
 # a camada fina no chão (a papelada, os cacos, o lixo): o modelo com até 2 px de altura (do pé ao alto; o "na laje" desce para dentro da laje,
 # a altura não muda); o pacote 2 escolhe as que vão para a tag minecraft:combination_step_sound_blocks (a camada soa junto com o piso)
 CAMADA_PX = 2.0
-CABECALHO = ("# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0, o pacote 1; gerado pelo "
-             "lab/materiais_da_decoracao.py: não editar à mão)")
+CABECALHO = ("# lab/materiais_da_decoracao.tsv: o material de cada bloco para o som (a Alpha, a S0; gerado pelo "
+             "lab/materiais_da_decoracao.py: não editar à mão; som_antes é o som de antes da S0)")
 
 
 def tabela():
@@ -910,6 +942,133 @@ def ler_java(caminho):
     return do_movel, variantes
 
 
+# ======================================================================================================== o Java das Ruínas e do Carro
+def _propriedades():
+    """O nome no estado de cada IntegerProperty das Ruínas e do Carros (o campo Java: o "material", a "forma", a "cor")."""
+    nomes = {}
+    for raiz in (RUINAS_JAVA, os.path.dirname(CARROS_JAVA)):
+        for arquivo in glob.glob(os.path.join(raiz, "**", "*.java"), recursive=True):
+            with open(arquivo, encoding="utf-8") as f:
+                for campo, nome in re.findall(r"(\w+)\s*=\s*IntegerProperty\.create\(\s*\"(\w+)\"", f.read()):
+                    nomes.setdefault(campo, nome)
+    return nomes
+
+
+def conferir_java(linhas):
+    """O que o Java das Ruínas e do Carro declara contra a tabela (vazio: em dia). O "fica" segue no SoundType do jogo que já é o do material
+    (a tabela FICA); o "muda" declara o material (o SonsDosMateriais.tipo); o "estado", o SomDoEstado com um material por valor; nenhum
+    bloco no METAL de antes."""
+    props, problemas, blocos = _propriedades(), [], collections.OrderedDict()
+    for li in linhas:
+        if li["mod"] != "decoracao":
+            blocos.setdefault((li["mod"], li["bloco"]), []).append(li)
+    for (mod, bid), ls in blocos.items():
+        decl = ls[0]["declara"]
+        if decl[0] == "estado":
+            achado = [(f"{props.get(decl[1], decl[1])}={v}", m) for v, m in enumerate(decl[2])]
+            esperado = [(li["variante"], li["material"]) for li in ls]
+            if achado != esperado:
+                problemas.append(f"{mod}:{bid}: o SomDoEstado do Java {achado} e a tabela {esperado}")
+        elif len(ls) != 1 or ls[0]["variante"]:
+            problemas.append(f"{mod}:{bid}: a tabela tem o material no estado e o Java não tem o SomDoEstado ({decl})")
+        elif decl[0] == "material":
+            if decl[1] != ls[0]["material"]:
+                problemas.append(f"{mod}:{bid}: o Java declara {decl[1]} e a tabela diz {ls[0]['material']}")
+        elif (decl[1], ls[0]["material"]) not in FICA:
+            problemas.append(f"{mod}:{bid}: o Java soa {decl[1]} (o do jogo) e a tabela diz {ls[0]['material']}")
+    return problemas
+
+
+# ======================================================================================================== as tags
+RECURSOS = {mod: os.path.join(RAIZ, "mods", mod, "src", "main", "resources") for mod in ("decoracao", "ruinas", "carros")}
+TAG_DO_SOM = os.path.join("data", "devilsden_nucleo", "tags", "blocks", "som")
+TAG_DO_PASSO = os.path.join("data", "minecraft", "tags", "blocks", "combination_step_sound_blocks.json")
+# as camadas finas das Ruínas que vão para a tag do passo (a altura delas não sai dos modelos daqui): a manta do aterro, o lixo do acampamento,
+# a rede de camuflagem e os miúdos do pátio, de 1 a 2 px no chão. A tinta no chão (a pintura, a vaga, a faixa) fica de fora: é o próprio piso.
+CAMADAS_DE_FORA = {
+    "manta_de_pead": "a manta de PEAD do aterro, 1 px sobre a terra",
+    "lixo_de_acampamento": "o lixo do acampamento, 2 px no chão",
+    "rede_de_camuflagem": "a rede de camuflagem largada, 2 px no chão",
+    "miudos_do_patio": "os miúdos do pátio, 1 px no chão",
+}
+
+
+def _ident(li):
+    return f"devilsden_{li['mod']}:{li['bloco']}"
+
+
+def tags(linhas):
+    """{o mod: {o arquivo da tag (o material em minúsculas): [os blocos]}}: todo bloco na tag do material dele; o que muda de material com a
+    variante ou o estado, na de cada material que pode ter. Os blocos em ordem alfabética."""
+    saida = {mod: collections.defaultdict(set) for mod in RECURSOS}
+    for li in linhas:
+        saida[li["mod"]][li["material"].lower()].add(_ident(li))
+    return {mod: {m: sorted(ids) for m, ids in sorted(d.items())} for mod, d in saida.items()}
+
+
+def tag_do_passo(linhas):
+    """{o mod: [os blocos]} da tag minecraft:combination_step_sound_blocks: as camadas finas da decoração (a variante 0 de até CAMADA_PX de
+    altura, menos as de entulho, que são o próprio piso) e as CAMADAS_DE_FORA."""
+    finas = set(camadas(linhas))
+    saida = {mod: [] for mod in RECURSOS}
+    for li in linhas:
+        if li["mod"] == "decoracao" and li["variante"] == "0" and li["bloco"] in finas and li["material"] != "ENTULHO":
+            saida["decoracao"].append(_ident(li))
+        elif li["mod"] != "decoracao" and li["bloco"] in CAMADAS_DE_FORA and _ident(li) not in saida[li["mod"]]:
+            saida[li["mod"]].append(_ident(li))
+    return {mod: sorted(ids) for mod, ids in saida.items() if ids}
+
+
+def json_da_tag(valores):
+    return json.dumps({"replace": False, "values": valores}, indent=2, ensure_ascii=False) + "\n"
+
+
+def arquivos_das_tags(linhas):
+    """{o caminho: o texto} de todas as tags que a S0 escreve."""
+    saida = {}
+    for mod, porm in tags(linhas).items():
+        for m, ids in porm.items():
+            saida[os.path.join(RECURSOS[mod], TAG_DO_SOM, m + ".json")] = json_da_tag(ids)
+    for mod, ids in tag_do_passo(linhas).items():
+        saida[os.path.join(RECURSOS[mod], TAG_DO_PASSO)] = json_da_tag(ids)
+    return saida
+
+
+def _tags_no_disco():
+    achadas = set()
+    for mod, rec in RECURSOS.items():
+        achadas.update(glob.glob(os.path.join(rec, TAG_DO_SOM, "*.json")))
+        if os.path.exists(os.path.join(rec, TAG_DO_PASSO)):
+            achadas.add(os.path.join(rec, TAG_DO_PASSO))
+    return achadas
+
+
+def gravar_tags(linhas):
+    """Escreve as tags (e apaga a tag som/* de material que o mod não tem mais). Devolve os caminhos que mudaram."""
+    novas, mudaram = arquivos_das_tags(linhas), []
+    for caminho in sorted(_tags_no_disco() - set(novas)):
+        os.remove(caminho)
+        mudaram.append(caminho)
+    for caminho, texto in novas.items():
+        if not os.path.exists(caminho) or open(caminho, encoding="utf-8").read() != texto:
+            os.makedirs(os.path.dirname(caminho), exist_ok=True)
+            with open(caminho, "w", encoding="utf-8", newline="\n") as f:
+                f.write(texto)
+            mudaram.append(caminho)
+    return mudaram
+
+
+def conferir_tags(linhas):
+    """As tags no disco contra as da tabela (vazio: em dia)."""
+    novas, problemas = arquivos_das_tags(linhas), []
+    for caminho in sorted(_tags_no_disco() - set(novas)):
+        problemas.append(f"a tag que sobra: {os.path.relpath(caminho, RAIZ)}")
+    for caminho, texto in novas.items():
+        if not os.path.exists(caminho) or open(caminho, encoding="utf-8").read() != texto:
+            problemas.append(f"a tag fora de dia: {os.path.relpath(caminho, RAIZ)}")
+    return problemas
+
+
 def contagem(linhas, mod=None):
     """Os blocos por material (cada bloco uma vez, pelo material da variante 0 ou do 1º estado), e as variantes por material."""
     blocos, variantes, vistos = collections.Counter(), collections.Counter(), set()
@@ -931,7 +1090,7 @@ def trocam_de_familia(linhas):
     """Os móveis (a variante 0) que hoje soam o metal e não são metal, ou soam a madeira e não são madeira: os que "soam errado" do
     levantamento do som (§2.3, 154 pela estimativa de lá)."""
     return [li["bloco"] for li in linhas if li["mod"] == "decoracao" and li["variante"] == "0"
-            and ((li["som_hoje"] == "METAL" and li["material"] not in METAIS) or (li["som_hoje"] == "WOOD" and li["material"] not in MADEIRAS))]
+            and ((li["som_antes"] == "METAL" and li["material"] not in METAIS) or (li["som_antes"] == "WOOD" and li["material"] not in MADEIRAS))]
 
 
 def camadas(linhas):
@@ -965,7 +1124,7 @@ def resumo(linhas):
     print("  a origem (variantes): " + ", ".join(f"{k} {v}" for k, v in origem.most_common()))
     b, v = contagem(linhas, "decoracao")
     print("  os móveis por material (a variante 0): " + ", ".join(f"{k} {n}" for k, n in b.most_common()))
-    print(f"  trocam de família (o metal de hoje que não é metal, a madeira de hoje que não é madeira; a variante 0): "
+    print(f"  trocam de família (o metal de antes que não é metal, a madeira de antes que não é madeira; a variante 0): "
           f"{len(trocam_de_familia(linhas))} de {len(moveis)}")
     for mod in ("ruinas", "carros"):
         b, _ = contagem(linhas, mod)
@@ -1005,6 +1164,8 @@ def main(argv):
     if "--grava" in argv:
         mudou = gravar_java(MATERIAIS_JAVA, linhas)
         print(("gravado: " if mudou else "já estava em dia: ") + MATERIAIS_JAVA)
+        mudaram = gravar_tags(linhas)
+        print(f"as tags: {len(arquivos_das_tags(linhas))}, " + (f"{len(mudaram)} escritas ou apagadas" if mudaram else "já em dia"))
         return 0
     if "--conferir" in argv:
         ok = True
@@ -1019,11 +1180,16 @@ def main(argv):
         elif (do_movel, variantes) != _esperado(linhas):
             print("o MateriaisDaMobilia.java não é o da tabela: rode --grava")
             ok = False
+        for problema in conferir_java(linhas) + conferir_tags(linhas):
+            print(problema)
+            ok = False
         print("em dia" if ok else "fora de dia")
         return 0 if ok else 1
     with open(TSV, "w", encoding="utf-8", newline="\n") as f:
         f.write(tsv(linhas))
     resumo(linhas)
+    java = conferir_java(linhas)
+    print(f"o Java das Ruínas e do Carro: {'em dia' if not java else str(len(java)) + ' fora da tabela (--conferir)'}")
     print(f"escrito: {TSV}")
     return 1 if incertas(linhas) else 0
 
