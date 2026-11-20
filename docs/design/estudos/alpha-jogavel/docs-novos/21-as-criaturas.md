@@ -1202,7 +1202,7 @@ vale e se anota aqui ([[medido-no-jogo-vale]]). A seção 6 é o diretor (o paco
 | os testes sem o jogo | `src/test/.../DegrausDaNoiteTest` | V-d |
 | o jogador sintético (as arenas) | `mods/dev/.../gametest/GameTestsV5Calibracao.java` e a linha dele no `fabric-gametest` do `fabric.mod.json` do dev | dev-gt-v5 |
 | os comandos `medida` e `tique` | `mods/dev/.../ComandosCriaturaDiretor.java` e `MedidorDoTique.java` | dev-v5 |
-| os roteiros | `mods/dev/roteiros/alpha-v5-medida.txt` (as 6 noites), `alpha-v5-presa.txt` (o tempo presa e o custo do tique), `alpha-v5-dono.txt` (a 1ª noite do dono) | — |
+| os roteiros | `mods/dev/roteiros/alpha-v5-medida.txt` (as 6 noites), `alpha-v5-presa.txt` (o tempo presa e o custo do tique), `alpha-v5-presa-b.txt` (os 9 lugares refeitos com o índice e a noite parada dentro, no metrô), `alpha-v5-dono.txt` (a 1ª noite do dono) | — |
 | a conta | `lab/calibra_noite.py` (`noites`, `sintetico`, `presa`, `tique`, `degraus`, `trocar`) | — |
 
 ### 8.2 O modo de medida (o dano virtual)
@@ -1261,12 +1261,13 @@ depressa que a de máquina, e nada aqui é de tempo.
 - **As noites medidas** (`alpha-v5-medida`, o mundo `medida_alpha_v5_1`, a semente 20261003, com a máquina sozinha): seis noites inteiras
   (12.400 a 23.500, ~9,2 min cada), todas na N3, com o modo de medida ligado (a graça vale) e o jogador de teste da E1: o ermo fugindo
   (`fugir 48`), o ermo parado, o ermo batendo (a espada de ferro), a avenida da metrópole fugindo, o escritório parado (`dd decoracao ir
-  escritorio`) e o bioma vulcânico parado (`dd ir_vulcao 140 0 0`, a Q13). Antes de cada noite, as mãos vazias (o kit dá tochas) e a fome
+  escritorio 0`; na 1ª rodada, sem o índice, o comando falhou: a nota na 8.7) e o bioma vulcânico parado (`dd ir_vulcao 140 0 0`, a Q13). Antes de cada noite, as mãos vazias (o kit dá tochas) e a fome
   cheia; depois de cada ir, o modo de jogo refeito (os comandos de ir põem o voo). Cada noite começa às 12.400 de um dia novo pelo `time set`
   absoluto (o salto é de dia: a noite conta).
 - **O tempo presa** (`alpha-v5-presa`, o mundo `medida_alpha_v5_2`): em 10 lugares densos (o mercado, o escritório, o corredor do hospital, a
   plataforma do metrô, o shopping, a praça de alimentação, o restaurante, o galpão, o depósito e a avenida), a caçada forçada do diretor
-  (`dd criatura encenar caca`) com o jogador de teste fugindo por 90 s, no modo imortal. O modo conta, a cada segundo, cada criatura do
+  (`dd criatura encenar caca`) com o jogador de teste fugindo por 90 s, no modo imortal (o `dd decoracao ir LUGAR 0`; o
+  `alpha-v5-presa-b` refaz os 9 com o índice e acrescenta a noite parada DENTRO, na plataforma do metrô). O modo conta, a cada segundo, cada criatura do
   diretor em caça ou procura que QUER andar (o caminho com o fim a mais de 1,5 bloco, ou o passo pedido ao corpo: a regra da saída de
   emergência da V4) e não sai do lugar (< 0,25 bloco); a cada minuto de perseguição dela, a linha `presa` (os segundos presa no minuto, e as
   saídas de emergência e os tiques presa da V4). Cada lugar num dia novo (o meio-dia recolhe a de antes).
@@ -1296,7 +1297,7 @@ depressa que a de máquina, e nada aqui é de tempo.
   .../integrador/vaga_de_build.sh <worktree>/mods <pasta de build>`; depois `python lab/calibra_noite.py sintetico <pasta de
   build>/run-gametest/saida/sintetico/cacadas.csv`.
 - **As noites e o tempo presa:** `bash .../maquina_sozinha.sh V5-p2 bash .../rodada_em.sh <worktree> <pasta de build> alpha-v5-medida` (e
-  `alpha-v5-presa`); depois `python lab/calibra_noite.py noites <pasta de build>/run/saida`, `presa` e `tique`.
+  `alpha-v5-presa` e `alpha-v5-presa-b`); depois `python lab/calibra_noite.py noites <pasta de build>/run/saida`, `presa` e `tique`.
 - **Os comandos:** `/dd criatura medida ligar|imortal|desligar|estado`; `/dd criatura tique SEGUNDOS NOME`.
 
 ### 8.7 O que o medido mostrou
@@ -1358,7 +1359,7 @@ sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "crian
 | o ermo, PARADO | 5 (3) | 1 (29) | 59 s | 197 s; 42,4; o chão mole | 7 s | 6 (35,4) | **morreu** 17 s depois de nascer; a graça; a noite contou, o degrau 3 → 2 |
 | o ermo, BATE (a espada de ferro) | 6 (3) | 2 (29 a 37) | 50 s | 201 s; 39,3; o chão mole | 9 s | 5 (27,5) | ele a atordoou 1 vez; ela voltou 27 s depois e o **matou** (42 s depois de nascer) |
 | a avenida da metrópole, FOGE | 7 (1) | 1 (26) | 79 s | 274 s; 31,5; o escuro coberto | **95 s** (os carros e os prédios no caminho) | 7 (23,1) | **sobreviveu** (a cura entre os golpes); 2 pulsos de Escuridão |
-| o escritório, PARADO ⚠ | 4 (1) | 1 (28) | 86 s | 194 s; 42,6; o chão mole | 8 s | 4 (20,8) | **morreu** 16 s depois de nascer. ⚠ o escritório da busca estava sem teto (a luz do céu 15 nos pés: as ruínas), e a noite começou com a vida que vale em 5 (o dano virtual da avenida: o roteiro agora religa o modo a cada noite); a noite DENTRO foi refeita na plataforma do metrô (abaixo) |
+| "o escritório" (na verdade, a rua: o comando falhou), PARADO ⚠ | 4 (1) | 1 (28) | 86 s | 194 s; 42,6; o chão mole | 8 s | 4 (20,8) | **morreu** 16 s depois de nascer. ⚠ o `dd decoracao ir escritorio` falhou (sem o índice) e ele ficou na rua da metrópole, a 90 blocos da avenida (a luz do céu 15 nos pés), e a noite começou com a vida que vale em 5 (o dano virtual da avenida: o roteiro agora religa o modo a cada noite); a noite DENTRO foi refeita na plataforma do metrô (o `alpha-v5-presa-b`) |
 | o bioma vulcânico (a 141 blocos do centro do vulcão, na encosta, y 114), PARADO | 4 (1) | 2 (42 a 48) | 77 s | 209 s; 45,9; o escuro coberto | 11 s | 7 (36,4) | **morreu** 30 s depois de nascer: **o vulcão não vira refúgio** (a Q13) |
 
 - **O horário do diretor, contra as faixas da lista:** os sinais de 4 a 7 por noite (a faixa 4 a 8; depois da morte, a graça pula os sinais
@@ -1366,13 +1367,32 @@ sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "crian
   depois das 13.000 (a N3: 30 a 90); o nascer de 194 a 274 s depois das 13.000 (a N3: 180 a 300), a 29 a 46 blocos (24 a 64), na luz de bloco
   0, no chão mole ou no escuro coberto; o aviso (o som longe, e o Medo em 5 das 6) de 7 a 10 s antes de nascer, e o contato de 7 a 11 s
   depois de nascer ao ar livre: ≥ 14 s entre o aviso e ela a < 16 (o pedido: ≥ 5 s). **Tudo dentro.**
-- **A caça no mundo de verdade confirma as arenas:** quem fica parado morre em 16 a 30 s depois de ela nascer, no ermo, no escritório sem teto
-  e na encosta do vulcão; quem foge sobrevive (no ermo, 1 golpe em 4 minutos; na avenida, 7 golpes e a cura entre eles); quem bate a
+- **A caça no mundo de verdade confirma as arenas:** quem fica parado morre em 16 a 30 s depois de ela nascer, no ermo, na rua e na encosta do
+  vulcão; quem foge sobrevive (no ermo, 1 golpe em 4 minutos; na avenida, 7 golpes e a cura entre eles); quem bate a
   derruba uma vez e morre na volta dela (a imunidade).
 - **Nada no disco:** `python lab/entidades_no_save.py <save> devilsden_criaturas`: 0 entidades em 18 arquivos `entities/*.mca` (o
   `save-all flush` do fim).
 
-**O tempo presa nos lugares densos e o custo do tique** (a MEDIR: o roteiro `alpha-v5-presa`).
+**O tempo presa nos lugares densos** (a MEDIR: o roteiro `alpha-v5-presa-b`). ⚑ No `alpha-v5-presa` (16:08 a 16:31) o `dd decoracao ir AMBIENTE`
+saiu "Unknown or incomplete command" (o comando pede o índice: `dd decoracao ir AMBIENTE INDICE [MOVEL]`), e os 9 lugares mediram o mesmo
+campo perto do ponto de nascer (0 a 3 s presa por minuto); só a avenida (pelo `dd ir`) valeu: 2 s presa no 1º minuto e 1 saída de
+emergência da V4. O mesmo erro levou a noite do "escritório" do `alpha-v5-medida` para a rua (a nota na tabela das noites). Os roteiros
+agora levam o índice 0, e o `alpha-v5-presa-b` refaz os 9 lugares e a noite parada DENTRO (a plataforma do metrô).
+
+**O custo do tique** (o fim do `alpha-v5-presa`, 20/11/2026 16:25 a 16:31, com a máquina sozinha: a avenida da metrópole em (-2715,5;
+-4623,9), à meia-noite parada, a regra `criaturasDaNoite` desligada; o servidor integrado, 60 s = 1.200 tiques cada; `python
+lab/calibra_noite.py tique`):
+
+| a medida | a média | a mediana | o p95 | o p99 | o pior | contra o sem |
+|---|---|---|---|---|---|---|
+| sem criatura | 3,45 ms | 3,33 | 4,65 | 5,62 | 11,3 | — |
+| 5 caçando o jogador parado (todas na CAÇA, a mais perto a 0,8 bloco: batendo) | 3,67 ms | 3,54 | 4,89 | 6,16 | 16,9 | **+0,22 ms** |
+| as 5 e o jogador fugindo (a caça pela cidade, os chunks que ele carrega correndo) | 4,14 ms | 3,73 | 6,32 | 12,3 | 30,0 | **+0,69 ms** |
+| sem criatura de novo, no fim (a deriva) | 3,52 ms | 3,42 | 4,59 | 5,63 | 12,9 | +0,07 ms |
+
+As 5 criaturas custam ~0,2 ms por tique paradas e ~0,7 ms na perseguição (com a corrida do jogador junto): ~0,04 a 0,14 ms por criatura, menos
+de 1,5% dos 50 ms do tique. O pior tique da perseguição (30 ms) ainda cabe nos 50. O servidor dedicado com vários jogadores fica para a
+integração final.
 
 ### 8.8 Os parâmetros: antes, depois e por quê
 
