@@ -124,6 +124,36 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
 - **As ferramentas:** `/dd loot moveis perto MOVEL RAIO`, `abrir [X Y Z]`, `usar`, `onde` e `contar RAIO NOME` (o devilsden_dev, a família
   dev-l1); o roteiro `alpha-l1p2`.
 
+### Os veículos (a L2, o pacote 1: o clique e o contêiner; 20/11/2026)
+
+O dono: "qualquer tipo de veículo pode ter loot dentro dele" (`docs/design/03-alpha-jogavel.md:74`). A lista executável, com a tabela
+por tipo, os cortes e as razões de quem fica fora, é a `docs/design/estudos/alpha-jogavel/lista-l2.md`; o como funciona do Carros, a
+seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+- **Quem grava:** as 4 linhas do `Estacionar` onde a ficha do veículo nasce, pelo `CarroBlockEntity.planejarLoot` (o `PlanoDoLoot` do
+  Carros): por compartimento, um id da `TabelasDoLoot` e a semente, na chave `LootTable` e na `LootTableSeed` da etiqueta `loot` da ficha
+  (o censo conta a ficha "com tabela" por elas), ou o vazio. O veículo de antes da L2 planeja na primeira abertura, pela mesma conta.
+- **O vazio do compartimento é da L2** (a Q37): a chance de ter loot vai de 15 a 45% pelo tipo; a tampa já aberta na geração deixa o
+  compartimento dela vazio ("o aberto é o vazio"); uma porta aberta ou faltando tira 30 pontos (nunca abaixo de 1/5); o destroço sem as
+  rodas fica com no máximo 7%.
+- **A tabela por categoria (o pacote 1):**
+
+  | categoria | por trás | pela frente e pelo lado |
+  |---|---|---|
+  | o carro (o hatch, o sedã, a van, a picape, a picape dupla) | `veiculos/portamalas` (9; a van, 18) ou `veiculos/cacamba` (9) | `veiculos/cabine` (5) |
+  | os de serviço (a viatura, a ambulância, o bombeiro; o camburão) | `veiculos/viatura`, `veiculos/ambulancia`, `veiculos/bombeiro` (9) | `veiculos/cabine` (5) |
+  | o ônibus | o salão de qualquer lado: `veiculos/bagageiro` (18) | — |
+  | os caminhões | o baú e a carga dos caixotes: `carga/mercadoria` (27); a caçamba: `veiculos/cacamba` (9); o tanque, nada | `veiculos/cabine` (5) |
+  | a moto | o bauleto (`veiculos/bauleto`) ou o baú de entrega (`veiculos/entrega`), 5 | o banco: `veiculos/cabine` (5) |
+  | os militares | a lona, a rampa, o shelter: `veiculos/militar` (18); o jipe e o helicóptero, a cabine de qualquer lado (9) | `veiculos/militar` (5) |
+  | fora | a bicicleta, o caça, o reboque (sem um dentro) | — |
+
+- **O sorteio na abertura:** o `LootTable.fill` do jogo, com o contexto CHEST, a origem no ponto clicado e o jogador (a sorte, o
+  `THIS_ENTITY`), uma vez só; depois, os itens na ficha. Nenhuma tabela passa da tela (o "menor": 5 nos veículos, 9 na carga).
+- **Os comandos:** `/dd loot veiculos` (o `ComandosLootVeiculos` do dev: a vitrine, o provar, o abrir, a tela, o quebrar e o medir).
+- **O pacote 2** (a costura): o avião por seção, os trens, os contêineres de veículo, as máquinas e os miúdos entram no
+  `CompartimentosDoVeiculo.de` (o Carros) sem mexer no resto; a proposta deles está na lista-l2.md, seção 3.
+
 ## As provas
 
 - O `LootTest` (as Ruínas): todo id da `TabelasDoLoot` tem o arquivo e nenhum arquivo sobra; as 14 categorias do `Arquiteto` com o mesmo id;
@@ -287,3 +317,15 @@ até 16 e põe a câmera com a visada livre):
   1ª rodada (a semente é a do mundo e da posição); o chunk do contêiner de novo "descarregado" e, de volta, "aberta, vasculhado true".
 - **A prancha** (as 8 fotos de perto, antes e depois, com a visão noturna): `docs/design/fotos/alpha-l3/l3_ruinas_guardam.png`. Nenhum
   "Invalid rotation" nem "Failed to load model" no log.
+
+**20/11/2026, a rodada `alpha-l2` (a L2, o pacote 1: os veículos)** (o mundo `teste_alpha_l2`, a semente 20261003, "criando o mundo" no
+log; o worktree da L2):
+
+- **A vitrine cheia** (um de cada tipo do pacote 1 e as variações dos acessórios), aberta por trás e pela frente pelo caminho do clique:
+  47 aberturas em 54 cliques, cada uma no compartimento e na tela da lista-l2.md; os 7 que não abrem são os da lista (a traseira dos
+  tanques, a frente do blindado, a bicicleta e o reboque). As tabelas da L0 sorteadas na abertura: a carga do caminhão-baú, 45 itens em 6
+  pilhas; nenhum aviso de tabela que falta nem de "over-fill" no log.
+- **A tela do ônibus e a do caminhão-baú,** abertas por trás pelo jogador de verdade a 6,7 e a 6,0 blocos do bloco da ficha, seguiam
+  abertas 10 s depois; o sinal (a tampa aberta) nas fotos de perto; quebrar o sedã derramou os 2 itens dele.
+- **A chance no mundo:** no centro da metrópole, 138 veículos e 185 compartimentos do pacote 1: 51 com loot (27,6%) contra 25,6%
+  esperados pelo tipo e pelo estado.
