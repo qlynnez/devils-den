@@ -57,6 +57,9 @@ public final class MetaDaInvestida extends Goal {
 	/** O raio do flanco (4 a 6 blocos) e o "nas costas" (≥ 100° do olhar dele). */
 	public static final double FLANCO_RAIO = 5.0;
 	public static final double NAS_COSTAS = 100.0;
+	/** Ainda na frente dele (a menos de 70° do olhar), ela passa pelo lado a 9 blocos, fora do alcance do facho (8). */
+	public static final double FLANCO_LADO_DESDE = 70.0;
+	public static final double FLANCO_RAIO_DE_FORA = 9.0;
 	public static final int FLANCO_TETO = 200;
 	/** Quem a encara com a luz a até 12 blocos é flanqueado. */
 	public static final double ENCARA_ATE = 12.0;
@@ -268,10 +271,12 @@ public final class MetaDaInvestida extends Goal {
 			return;
 		}
 		if (this.c.getNavigation().isDone() || t >= this.trocaDePonto) {
-			// o ponto do lado das costas (a ≥ 100° do olhar dele), pelo lado em que ela já está: o caminho até lá fica fora do cone
+			// pelo lado em que ela já está: na frente, o ponto do lado a 100° e a 9 blocos (o caminho até lá fica fora do cone e do alcance
+			// do facho); do lado ou atrás, o ponto das costas a 115° e a 4 a 6 blocos
 			double lado = this.ladoDoFlanco(jogador, r);
-			double giro = Math.toRadians(jogador.getYHeadRot() + lado * (NAS_COSTAS + 15.0));
-			double raio = FLANCO_RAIO + (r.nextDouble() - 0.5) * 2.0;
+			boolean naFrente = angulo < FLANCO_LADO_DESDE;
+			double giro = Math.toRadians(jogador.getYHeadRot() + lado * (naFrente ? NAS_COSTAS : NAS_COSTAS + 15.0));
+			double raio = naFrente ? FLANCO_RAIO_DE_FORA : FLANCO_RAIO + (r.nextDouble() - 0.5) * 2.0;
 			Vec3 ponto = alvo.position().add(-Math.sin(giro) * raio, 0.0, Math.cos(giro) * raio);
 			this.c.getNavigation().moveTo(ponto.x, ponto.y, ponto.z, caca.modificadorDaCaca());
 			this.trocaDePonto = t + 8;

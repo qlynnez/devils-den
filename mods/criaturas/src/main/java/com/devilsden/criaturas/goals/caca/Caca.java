@@ -112,6 +112,9 @@ public final class Caca {
 	private Vec3 ultimaPosicao;
 	@Nullable
 	private UUID ultimoAlvo;
+	/** O alvo de que a memória fala (o alvo trocado por fora recomeça a memória). */
+	@Nullable
+	private UUID alvoDaMemoria;
 	// a pista (o som, o diretor)
 	@Nullable
 	private Vec3 pista;
@@ -205,12 +208,19 @@ public final class Caca {
 			this.c.setTarget(null);
 			alvo = null;
 		}
+		if (alvo != null && !alvo.getUUID().equals(this.alvoDaMemoria)) {
+			// o alvo novo que ela não achou sozinha (o diretor ao pô-la, a volta, o comando): ela começa sabendo onde ele estava agora
+			this.alvoDaMemoria = alvo.getUUID();
+			this.ultimaPosicao = alvo.position();
+			this.ultimoVisto = this.agora;
+		}
 		boolean ve = alvo instanceof Player p && Percepcao.ve(this.c, p);
 		if (!ve) {
 			Player outro = this.acharQuemVe(f == Fase.ESPREITA ? ESPREITA_CACA_A : Double.MAX_VALUE);
 			if (outro != null && outro != alvo) {
 				boolean longe = outro.distanceTo(this.c) > GRITO_DE_LONGE;
 				this.c.setTarget(outro);
+				this.alvoDaMemoria = outro.getUUID();
 				alvo = outro;
 				ve = true;
 				if (longe && this.jeito() == JeitoDaCaca.BARULHENTA) {

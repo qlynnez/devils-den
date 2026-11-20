@@ -410,7 +410,6 @@ public class GameTestsV4 implements FabricGameTest {
 			}
 		}
 		AtomicReference<Vec3> de = new AtomicReference<>();
-		AtomicLong medida = new AtomicLong(-1);
 		ajudante.startSequence()
 				.thenIdle(30)
 				.thenExecute(() -> de.set(c.position()))
@@ -420,7 +419,6 @@ public class GameTestsV4 implements FabricGameTest {
 					double dx = ate.x - de.get().x;
 					double dz = ate.z - de.get().z;
 					double blocosPorSegundo = Math.sqrt(dx * dx + dz * dz);
-					medida.set(Math.round(blocosPorSegundo * 100));
 					ajudante.assertTrue(blocosPorSegundo >= 4.3 && blocosPorSegundo <= 6.7, "a caça a " + blocosPorSegundo + " blocos/s");
 					fim(ajudante, jogador, c);
 				})
@@ -451,19 +449,28 @@ public class GameTestsV4 implements FabricGameTest {
 		c.setYHeadRot(0.0F);
 		c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
 		c.ordenar(Ordem.PROCURAR);
+		AtomicLong tocha = new AtomicLong(-1);
 		ajudante.startSequence()
-				.thenIdle(10)
-				.thenExecute(() -> ajudante.assertTrue(Percepcao.luzNosOlhos(ajudante.getLevel(), jogador) <= Percepcao.ESCURO_ATE,
-						"a sala não está escura: " + Percepcao.luzNosOlhos(ajudante.getLevel(), jogador)))
+				// a luz da sala fechada se apaga em alguns tiques (o motor de luz)
+				.thenWaitUntil(() -> ajudante.assertTrue(Percepcao.luzNosOlhos(ajudante.getLevel(), jogador) <= Percepcao.ESCURO_ATE,
+						"a sala ainda não está escura: " + Percepcao.luzNosOlhos(ajudante.getLevel(), jogador)))
 				.thenExecuteFor(60, () -> {
 					por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
 					ajudante.assertTrue(c.getTarget() == null, "agachado no escuro a 10 blocos, ela o achou");
 					ajudante.assertFalse(Percepcao.ve(c, jogador), "a conta diz que ela o vê");
 				})
-				.thenExecute(() -> jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH)))
-				.thenWaitUntil(20, () -> {
+				.thenExecute(() -> {
+					jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH));
+					tocha.set(ajudante.getTick());
+				})
+				.thenWaitUntil(() -> {
+					por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
+					boolean achou = c.getTarget() == jogador;
+					if (!achou && ajudante.getTick() - tocha.get() > 20) {
+						ajudante.fail("com a tocha na mão, ela não o achou em 20 tiques");
+					}
+					ajudante.assertTrue(achou, "ainda não o achou");
 					ajudante.assertTrue(Percepcao.ve(c, jogador), "com a tocha na mão, a conta diz que ela não o vê");
-					ajudante.assertTrue(c.getTarget() == jogador, "com a tocha na mão, ela não o achou");
 				})
 				.thenExecute(() -> fim(ajudante, jogador, c))
 				.thenSucceed();
