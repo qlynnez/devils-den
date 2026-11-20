@@ -475,7 +475,9 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
 | as texturas | as bases: o molhado 10, 16, 22 e 28%, a maior mancha de 49 a 64 texels; as úmidas: cobrem de 2,8 a 8,3%, o brilho de 0,2 a 0,6%, a maior mancha de 17 a 61 |
 | os 2.000 fenótipos da V2 montados pelo rascunho (as caixas no lugar das peças das famílias; a volta mudada em 1 de cada 4) | nenhuma recusa, nenhum nome repetido, toda parte e todo segmento na árvore; 7.848 braços novos e 1.920 do trailer (os inteiros); 16,1 partes por criatura; os cubos: a mediana 140, o p95 181, o máximo 211; as caixas no nível 0: 125, 167 e 202; no 1: 94, 119 e 143; no 2: 54, 73 e 92; os vértices de uma passada no nível 0: 2.956, 3.944 e 4.792; a memória: 225, 290 e 341 KB (o teto de 64: ~19 MB no p95) |
 | a vitrine (22 fotos) | com a visão noturna, rastejando e de pé, de frente e de lado, a 8 e a 3 blocos (as formas a, b e c: as sementes 20261129, 20261126 e 20261124, a escala ~1,02); de noite sem ela, no brilho padrão; e com a tocha a ~3 blocos. As pranchas, fora do Git: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v1p2_*.jpg`. O corpo do trailer aparece inteiro e preto; de noite sem a visão noturna ela é uma sombra contra o concreto claro; na tocha, cinza-escura, com o volume dos blocos |
-⟨CUSTO⟩
+| o custo do desenho (a rodada `alpha-v1-custo`, 20/11/2026 08:36; o `MedidorDoDesenho`, janelas de 10 s; de noite, sem a visão noturna; a janela de 854 × 480, sem a sincronia vertical e sem o teto de quadros; sem o Sodium e o Iris) — ⚑ INDICATIVO: sem a máquina sozinha (abaixo) | 0 criaturas: o quadro de 1,03 ms (~970 FPS; no fim, 0,96 a 1,03: sem deriva). 5 de perto (o nível 0, as 2 passadas): o quadro de 2,26 a 2,33 ms (~435 FPS), o desenho delas 1,24 a 1,26 ms (~0,25 ms cada), 33.736 vértices. 10 de perto: 3,42 a 3,74 ms (~280 FPS), o desenho 2,28 a 2,43 ms, 60.696 vértices. 20 (11 no nível 0 e 9 no 1): 5,16 a 5,31 ms (~190 FPS), o desenho 3,77 ms, 88.440 vértices. As mesmas 20 de meia distância (1/18/1): 3,81 a 4,54 ms, o desenho 2,61 a 3,04 ms, 52.600 vértices. De longe (0/2/18): 2,67 a 2,75 ms (~370 FPS), o desenho 1,58 a 1,60 ms (~0,08 ms cada), 28.352 vértices |
+| o orçamento (a conta do medido) | o desenho custa ~40 a 55 ns por vértice montado na CPU (o caminho do `ModelPart` do jogo); a criatura de perto, com as 2 passadas, ~0,25 ms; de meia distância (1 passada, sem os dedos), ~0,15 ms; de longe (a silhueta), ~0,08 ms. O diretor põe 1 a 3 caçando: ≤ ~0,8 ms por quadro de perto (o quadro de 60 FPS tem 16,7). A árvore do fenótipo da V2 no p95 (3.944 vértices por passada) fica em ~0,3 ms de perto. O teto que fica: a árvore de perto em ~4.800 vértices por passada (~200 caixas, o máximo dos 2.000 fenótipos) e ≤ 5 de perto ao mesmo tempo (~1,5 ms) |
+| a medida com a máquina sozinha | ⚑ NÃO RODOU: o `maquina_sozinha.sh` (com a senha 04:42) não sossegou em 600 s por um `Gradle Worker Daemon` ocioso (o `GradleWorkerMain`, 0% de CPU) que o daemon do Gradle guarda para reusar: o `maquina.py` o conta como "executor de testes" e ocupa sempre (a nota ao integrador). A medida parou para não segurar a fila; o roteiro e a marca estão prontos para rodar de novo |
 
 ### 2.12 O que ainda não está aqui
 
@@ -488,7 +490,11 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
   tom mais escuro da base).
 - **O FPS com o Sodium e o Iris**: a G0 ainda não os pôs; o `MedidorDoDesenho` mede com eles quando entrarem. A medida da E1 (o
   `medir_fps`) não estava no main: a do custo usou o `MedidorDoDesenho` (o quadro de um fim do desenho do mundo ao outro e o desenho das
-  criaturas dentro dele), com a máquina sozinha.
+  criaturas dentro dele).
+- **A medida do custo com a máquina sozinha**: a de 2.11 é INDICATIVA (uma rodada comum); a da máquina sozinha ficou presa no
+  `Gradle Worker Daemon` ocioso que o `maquina.py` conta como ocupado. Para rodar: o arquivo vazio `devilsden_medir_criaturas` e o
+  `options.txt` (`enableVsync:false`, `maxFps:260`) na `run`, e `bash maquina_sozinha.sh V1-p2 bash rodada_em.sh <worktree> <pasta>
+  alpha-v1-custo`.
 - **A memória da árvore** é a conta dos objetos (2.11), não um perfil da memória do jogo.
 
 ## 3. A variedade (a V2)
