@@ -1,10 +1,10 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 19/11/2026
-cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0
+atualizado: 20/11/2026
+cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; e a frente L3 (as Ruínas guardam: o pacote guardam das Ruínas — CandidatosDasRuinas, RuinasQueGuardam —, os 23 candidatos guarda ou não e por quê, o clique pelo UseBlockCallback, os grupos de vários blocos, o bloco posto pelo jogador marcado, a tag vasculhaveis das Ruínas, o /dd loot ruinas, o CandidatosDasRuinasTest, o GameTestsL3 e o roteiro alpha-l3)
 ---
 
-# O loot da Alpha (a frente L0, 19/11/2026)
+# O loot da Alpha (a frente L0, 19/11/2026; as Ruínas guardam, a frente L3, 20/11/2026)
 
 O pedido do dono está em [[../design/03-alpha-jogavel]]: "eu quero remover todo o baú de madeira padrão do Minecraft do jogo. Não existem
 mais esses baús no mapa" e "A gente vai puramente trabalhar com espadas, armadura e comida". A L0 é o tronco: as tabelas, os ids, o
@@ -111,3 +111,73 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
 
+## As Ruínas guardam (a frente L3, 20/11/2026)
+
+O pedido do dono: "Todos os blocos de decoração que, teoricamente, conseguem guardar um item dentro deles também vão ter loot espalhado ali
+dentro" (`docs/design/03-alpha-jogavel.md:74-75`). Nas Ruínas nenhum bloco é contêiner; a L3 decide, um por um, os 23 que guardariam (o
+levantamento, `levantamento-loot.md` 2.4): **guarda** se teoricamente guarda um item, **não guarda** só pela razão do desenho. A lista
+executável, com o onde e o porquê de cada forma, é a `docs/design/estudos/alpha-jogavel/lista-l3.md`. Tudo além das palavras do dono é
+**PROPOSTA do agente** (as chances, as formas, os grupos); o número medido no jogo vale.
+
+### Os 23 candidatos
+
+| id (`devilsden_ruinas:`) | guarda? | a forma que guarda: a tabela, a chance | depois |
+|---|---|---|---|
+| `conteiner` | sim | a PORTA (a fechada, 2 × 2 por contêiner): `carga/mercadoria`, 10% | as 4 à ABERTA, e a marca |
+| `caixa_militar` | sim | a forma 0 (a fechada): `vasculhar/arma`, 35% | a 1 (aberta com a palha) |
+| `cunhetes_vazios` | não | o nome e o desenho dizem vazias | — |
+| `equipamento_de_soldado` | sim | a mochila (0, 1): arma, 20%; o saco de lona (2): roupa, 25%; o capacete (3 a 5) não | a marca |
+| `galoes` | não | líquido | — |
+| `gavetas_do_cofre` | sim | as portinhas fechadas da textura: geral, 8% por bloco | a marca |
+| `porta_do_cofre` | não | é a porta (aberta a 90°); o de dentro são as gavetas | — |
+| `caixa_eletronico` | não | o cofre vazio desenhado (aberto ou arrancado) | — |
+| `porta_objetos` | sim | o fechado (0): geral, 25% | o 1 (aberto) |
+| `gaiola_de_botijoes` | não | o conteúdo são os botijões desenhados | — |
+| `lixeira_suspensa`, `lixeira_de_grade`, `lixeira_com_tampa` | sim | a CHEIA (a sacola dentro): `vasculhar/lixo`, 60% | CHEIA falsa (a sacola sai) |
+| `cacamba_de_lixo` | sim | a inteira e a gasta: lixo, 60%; a tombada e a sem tampa não (o dentro escuro e vazio) | a marca |
+| `cacamba_de_entulho` | sim | a cheia, a metade, a tombada e a furada: `vasculhar/entulho`, 50% por caçamba; a vazia não | a marca |
+| `tambor`, `contentor_ibc`, `bombona`, `latao_de_leite` | não | líquido; o IBC, a bombona e o latão "vazios" no desenho | — |
+| `banca_de_jornal` | sim | a fechada: geral, 40%; a queimada: geral, 10%; a aberta, a arrombada e a armação não | a fechada: as 12 à ABERTA, e a marca; a queimada: a marca |
+| `banca_da_feira` | sim | a seca (30%) e a da balança (20%): comida; a podre (40%), a tombada e a do chão (30%): lixo; a vazia não | a seca à VAZIA; as outras, a marca |
+| `maquina_de_bilhetes` | não | o bilhete e a moeda (fora do loot da Alpha); a arrombada mostra o cofre vazio | — |
+| `guiche` | sim | o inteiro e o trincado (o de baixo): geral, 10%; sem o vidro não | a marca |
+
+13 guardam, 10 não. A fonte, para o código, é a `CandidatosDasRuinas` (os dados: a propriedade do estado e os valores pelo nome
+serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
+
+### Como funciona (o pacote `guardam` das Ruínas)
+
+- **O clique** vem pelo `UseBlockCallback` da Fabric API, registrado no `onInitialize` das Ruínas (a linha ao lado do `Vasculhar.registrar()`),
+  na `RuinasQueGuardam`: nenhum `Blocos*.java` muda (os auxiliares de som são da S0). O callback roda antes do `use` do bloco e antes da
+  conferência do espectador: aqui ficam fora o espectador, a mão de trás e o agachado com item na mão (como o `use` do jogo).
+- **O vasculhar** é o `Vasculhar` da L0, no bloco-chave do lugar: no bloco de um só com a forma aberta, o `Vasculhar` a põe; no grupo, a chave
+  fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta.
+- **Os grupos (um sorteio só, no bloco-chave):** a porta do contêiner (2 × 2; o par de cima e de baixo pela coluna desde o chão da pilha, o
+  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
+  alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
+  chave é o de baixo).
+- **O bloco posto pelo jogador nasce marcado:** o clique com o item de um bloco que guarda marca o lugar da colocação (o mesmo
+  `BlockPlaceContext` do `BlockItem.place`) com o `Vasculhar` a chance 0. Sem isso, quebrar a caixa aberta e pô-la de novo (o item põe a
+  forma 0, a fechada) daria o loot outra vez.
+- **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
+- **A tag** `devilsden_ruinas:vasculhaveis` das Ruínas tem os 13 que guardam (o censo da L0 conta os blocos dela em toda forma: o contêiner
+  inteiro, com o lado; a conta por lugar é o `/dd loot ruinas contar`).
+- **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estavam desenhadas).
+
+### O dev (`/dd loot ruinas`, a `ComandosLootRuinas`)
+
+- `/dd loot ruinas`: os 23 no log. `/dd loot ruinas achar ID RAIO [VALOR]`: o lugar que guarda mais perto (o id ou o começo dele: "lixeira"
+  acha as três), o jogador a 3 blocos da frente, olhando para a chave. `/dd loot ruinas revirar [CHANCE]`: vasculha o que se olha (ou o do
+  último achar), como o clique. `/dd loot ruinas carregado`: o chunk do último revirar, a forma e a marca. `/dd loot ruinas contar RAIO
+  NOME`: nos chunks carregados, os blocos, os lugares que guardam e os já revirados por id e por forma (`saida/NOME/ruinas_contagem.json`).
+
+### As provas da L3
+
+- O `CandidatosDasRuinasTest` (as Ruínas, sem o jogo): os 23, cada um com a decisão e a razão; cada forma com a tabela que existe e a chance
+  entre 0 e 1; as propriedades e os valores de verdade (o blockstate de cada bloco); a tag é a lista dos que guardam; a lista-l3.md bate com a
+  classe.
+- O `GameTestsL3` (no trem): os 23 no registro, os 13 no índice do clique; a caixa militar solta uma vez e abre; as gavetas marcam no anexo
+  (o 2º clique "já foi revirado", o chunk para salvar); a porta do contêiner abre as 4 com um sorteio só (a de baixo continua fechada); a
+  banca de jornal abre as 12; a caixa posta pelo jogador não solta; os que não guardam não vasculham em nenhuma forma.
+- A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar, a lixeira cheia, a banca da feira e a porta do
+  contêiner, a foto antes e depois de perto; o contêiner que sobrevive ao chunk descarregar e voltar; o censo e a contagem numa metrópole.

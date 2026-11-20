@@ -1,14 +1,249 @@
 package com.devilsden.dev.gametest;
 
+import java.util.List;
+
+import com.devilsden.ruinas.DevilsDenRuinas;
+import com.devilsden.ruinas.guardam.CandidatosDasRuinas;
+import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Candidato;
+import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Forma;
+import com.devilsden.ruinas.guardam.RuinasQueGuardam;
+import com.devilsden.ruinas.loot.Vasculhar;
+
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
- * Os GameTests da L3: o vasculhar das Ruínas (o clique solta uma vez).
+ * Os GameTests da L3 (as Ruínas guardam, 20/11/2026; a lista em docs/design/estudos/alpha-jogavel/lista-l3.md): os candidatos existem no jogo
+ * com as propriedades e os valores da lista; o clique solta uma vez e passa à forma aberta (a caixa militar) ou marca o lugar no anexo do
+ * chunk (as gavetas: o 2º clique "já foi revirado", o chunk marcado para salvar); a porta do contêiner abre os 4 com um sorteio só e a
+ * banca de jornal, as 12; o bloco posto pelo jogador nasce marcado. O sair e voltar ao chunk é a rodada alpha-l3 (o anexo grava com o chunk:
+ * o VasculharTest da L0).
  * <p>
- * A classe nasceu vazia na R-A1 (a Alpha jogável, 19/11/2026), já no ponto de entrada fabric-gametest do fabric.mod.json do dev, para
- * nenhuma frente mexer nele: SÓ a L3 escreve aqui (a família dev-gt-l3). Cada teste é um método público com
- * {@code @GameTest(template = EMPTY_STRUCTURE)} (ou uma estrutura própria em data/devilsden_dev/gametest/structures/) que recebe o
- * GameTestHelper e termina no succeed(). Rodam no trem, depois do build: gradlew.bat :dev:runGametest (um mundo plano novo, no criativo).
+ * A classe nasceu vazia na R-A1 (a Alpha jogável, 19/11/2026), já no ponto de entrada fabric-gametest do fabric.mod.json do dev: SÓ a L3
+ * escreve aqui. Rodam no trem, depois do build: gradlew.bat :dev:runGametest (um mundo plano novo, no criativo).
  */
 public class GameTestsL3 implements FabricGameTest {
+	private static Block bloco(String id) {
+		return BuiltInRegistries.BLOCK.get(new ResourceLocation(DevilsDenRuinas.MOD_ID, id));
+	}
+
+	/** O chão de pedra sob o canto (0..4, 0, 0..4) do teste: a coluna do contêiner conta de cima do chão. */
+	private static void chao(GameTestHelper t) {
+		for (int x = 0; x < 5; x++) {
+			for (int z = 0; z < 5; z++) {
+				t.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+			}
+		}
+	}
+
+	private static int itensPerto(GameTestHelper t, BlockPos abs) {
+		return t.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(abs).inflate(3.0)).size();
+	}
+
+	@SuppressWarnings({"rawtypes", "unchecked"})
+	private static BlockState com(BlockState s, String nome, String valor) {
+		Property p = s.getBlock().getStateDefinition().getProperty(nome);
+		return s.setValue(p, (Comparable) p.getValue(valor).orElseThrow());
+	}
+
+	/** Os 23 existem no jogo; os 13 que guardam estão no índice, com as propriedades e os valores de verdade; os 10 que não, fora dele. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void osCandidatosExistemNoJogo(GameTestHelper t) {
+		for (Candidato c : CandidatosDasRuinas.TODOS) {
+			Block b = bloco(c.id());
+			t.assertTrue(b != Blocks.AIR, "devilsden_ruinas:" + c.id() + " não está no registro");
+			t.assertTrue(c.guarda() == RuinasQueGuardam.blocos().containsKey(b), c.id() + ": a decisão e o índice do clique");
+			for (Forma f : c.formas()) {
+				if (f.propriedade() == null) {
+					continue;
+				}
+				Property<?> p = b.getStateDefinition().getProperty(f.propriedade());
+				t.assertTrue(p != null, c.id() + " sem a propriedade " + f.propriedade());
+				for (String v : f.valores()) {
+					t.assertTrue(p.getValue(v).isPresent(), c.id() + ": " + f.propriedade() + "=" + v + " não existe");
+				}
+				t.assertTrue(f.aberta() == null || p.getValue(f.aberta()).isPresent(), c.id() + ": a aberta " + f.aberta() + " não existe");
+			}
+		}
+		t.succeed();
+	}
+
+	/** A caixa militar fechada: o clique vasculha uma vez e passa à aberta com a palha (a forma 1); a aberta não guarda mais. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aCaixaMilitarVasculhaUmaVezEAbre(GameTestHelper t) {
+		chao(t);
+		BlockPos rel = new BlockPos(2, 1, 2);
+		t.setBlock(rel, com(bloco("caixa_militar").defaultBlockState(), "forma", "0"));
+		ServerLevel level = t.getLevel();
+		BlockPos abs = t.absolutePos(rel);
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, abs, Direction.UP);
+		t.assertTrue(alvo != null, "a caixa fechada não guarda");
+		int antes = itensPerto(t, abs);
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.NADA, "o 1º clique deu " + r);
+		int soltou = itensPerto(t, abs) - antes;
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU ? soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS : soltou == 0,
+				"o 1º clique (" + r + ") soltou " + soltou + " pilhas");
+		t.assertTrue("1".equals(RuinasQueGuardam.valor(level.getBlockState(abs), "forma")), "a caixa não passou à aberta com a palha");
+		t.assertTrue(RuinasQueGuardam.alvo(level, abs, Direction.UP) == null, "a aberta ainda guarda (soltaria de novo)");
+		t.succeed();
+	}
+
+	/** As gavetas do cofre (sem a forma aberta): a marca no anexo; o 2º clique é "já foi revirado"; o chunk fica para salvar. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void asGavetasMarcamNoAnexo(GameTestHelper t) {
+		chao(t);
+		BlockPos rel = new BlockPos(2, 1, 2);
+		t.setBlock(rel, bloco("gavetas_do_cofre"));
+		ServerLevel level = t.getLevel();
+		BlockPos abs = t.absolutePos(rel);
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, abs, Direction.NORTH);
+		t.assertTrue(alvo != null, "as gavetas não guardam");
+		t.assertTrue(!Vasculhar.jaVasculhado(level, abs), "o lugar nasceu marcado");
+		level.getChunkAt(abs).setUnsaved(false);
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.NADA, "o 1º clique deu " + r);
+		t.assertTrue(Vasculhar.jaVasculhado(level, abs), "a marca não ficou no anexo");
+		t.assertTrue(level.getChunkAt(abs).isUnsaved(), "o chunk não ficou marcado para salvar (a marca sumiria)");
+		int antes = itensPerto(t, abs);
+		RuinasQueGuardam.Resultado r2 = RuinasQueGuardam.revirar(level, RuinasQueGuardam.alvo(level, abs, Direction.NORTH), null, 1.0);
+		t.assertTrue(r2 == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o 2º clique deu " + r2);
+		t.assertTrue(itensPerto(t, abs) == antes, "o 2º clique soltou");
+		t.succeed();
+	}
+
+	/**
+	 * Dois contêineres empilhados (a porta 2 × 2 de cada, virada para o norte): o clique no bloco de cima à direita do de cima abre as 4 da
+	 * porta dele, com um sorteio só (a carga, que não tem vazio por dentro: sempre solta), e a porta do de baixo continua fechada.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPortaDoConteinerAbreAs4(GameTestHelper t) {
+		chao(t);
+		Block conteiner = bloco("conteiner");
+		BlockState porta = com(com(conteiner.defaultBlockState(), "parte", "porta"), "facing", "north");
+		BlockState lado = com(porta, "parte", "lado");
+		for (int y = 1; y <= 4; y++) {
+			for (int x = 1; x <= 2; x++) {
+				t.setBlock(new BlockPos(x, y, 1), porta);
+				t.setBlock(new BlockPos(x, y, 2), lado);
+			}
+		}
+		ServerLevel level = t.getLevel();
+		BlockPos clicado = t.absolutePos(new BlockPos(2, 4, 1));
+		t.assertTrue(RuinasQueGuardam.alvo(level, clicado, Direction.UP) == null, "a porta abriu pelo teto");
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, clicado, Direction.NORTH);
+		t.assertTrue(alvo != null, "a porta fechada não guarda");
+		t.assertTrue(alvo.grupo().size() == 4, "a porta tem " + alvo.grupo().size() + " blocos");
+		t.assertTrue(alvo.chave().equals(t.absolutePos(new BlockPos(1, 3, 1))), "a chave da porta de cima: " + alvo.chave());
+		int antes = itensPerto(t, alvo.chave());
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU, "a carga a 100% deu " + r);
+		int soltou = itensPerto(t, alvo.chave()) - antes;
+		t.assertTrue(soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS, "a porta soltou " + soltou + " pilhas");
+		for (int y = 1; y <= 4; y++) {
+			for (int x = 1; x <= 2; x++) {
+				String parte = RuinasQueGuardam.valor(level.getBlockState(t.absolutePos(new BlockPos(x, y, 1))), "parte");
+				String esperada = y >= 3 ? "aberta" : "porta";
+				t.assertTrue(esperada.equals(parte), "o bloco (" + x + ", " + y + ") da porta está " + parte + ", e não " + esperada);
+			}
+		}
+		t.assertTrue(Vasculhar.jaVasculhado(level, alvo.chave()), "a chave da porta não ficou marcada");
+		RuinasQueGuardam.Alvo debaixo = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(1, 2, 1)), Direction.NORTH);
+		t.assertTrue(debaixo != null && debaixo.chave().equals(t.absolutePos(new BlockPos(1, 1, 1))), "a porta de baixo é outra");
+		t.succeed();
+	}
+
+	/** A banca de jornal fechada (3 × 2 por 2 de alto): o clique num canto de trás, em cima, abre as 12 e marca a chave (a parte 1 de baixo). */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aBancaDeJornalAbreAs12(GameTestHelper t) {
+		chao(t);
+		Block banca = bloco("banca_de_jornal");
+		// virada para o norte: a parte 0 a oeste (o anti-horário da frente), as de trás ao sul
+		for (int h = 0; h < 2; h++) {
+			for (int fila = 0; fila < 2; fila++) {
+				for (int col = 0; col < 3; col++) {
+					BlockState s = com(com(com(com(banca.defaultBlockState(), "facing", "north"), "parte", String.valueOf(fila * 3 + col)), "cima",
+							String.valueOf(h == 1)), "estado", "0");
+					t.setBlock(new BlockPos(1 + col, 1 + h, 1 + fila), s);
+				}
+			}
+		}
+		ServerLevel level = t.getLevel();
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(3, 2, 2)), Direction.EAST);
+		t.assertTrue(alvo != null, "a banca fechada não guarda");
+		t.assertTrue(alvo.chave().equals(t.absolutePos(new BlockPos(2, 1, 1))), "a chave da banca: " + alvo.chave());
+		t.assertTrue(alvo.grupo().size() == 12, "a banca tem " + alvo.grupo().size() + " blocos");
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.NADA, "a banca deu " + r);
+		for (BlockPos p : alvo.grupo()) {
+			t.assertTrue("1".equals(RuinasQueGuardam.valor(level.getBlockState(p), "estado")), "a banca não abriu em " + p);
+		}
+		t.assertTrue(Vasculhar.jaVasculhado(level, alvo.chave()), "a chave da banca não ficou marcada");
+		t.succeed();
+	}
+
+	/** O bloco que o jogador põe nasce marcado: a caixa fechada posta à mão não solta (o abuso de quebrar a aberta e pôr de novo). */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oBlocoPostoPeloJogadorNasceMarcado(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		Block caixa = bloco("caixa_militar");
+		Player jogador = t.makeMockPlayer();
+		jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(caixa.asItem()));
+		BlockPos chao = t.absolutePos(new BlockPos(2, 0, 2));
+		BlockHitResult acerto = new BlockHitResult(Vec3.atCenterOf(chao).add(0, 0.5, 0), Direction.UP, chao, false);
+		UseBlockCallback.EVENT.invoker().interact(jogador, level, InteractionHand.MAIN_HAND, acerto);
+		BlockPos onde = chao.above();
+		t.assertTrue(Vasculhar.jaVasculhado(level, onde), "o lugar da colocação não ficou marcado");
+		level.setBlock(onde, com(caixa.defaultBlockState(), "forma", "0").setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, onde, Direction.UP);
+		t.assertTrue(alvo != null, "a caixa fechada posta não é um lugar");
+		int antes = itensPerto(t, onde);
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, jogador, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.JA_VASCULHADO, "a caixa posta pelo jogador deu " + r);
+		t.assertTrue(itensPerto(t, onde) == antes, "a caixa posta pelo jogador soltou");
+		t.assertTrue("0".equals(RuinasQueGuardam.valor(level.getBlockState(onde), "forma")), "a caixa posta mudou de forma");
+		t.succeed();
+	}
+
+	/** Os que não guardam: o clique segue para o jogo (o alvo é null em toda forma). */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void osQueNaoGuardamNaoVasculham(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		BlockPos rel = new BlockPos(2, 1, 2);
+		for (Candidato c : CandidatosDasRuinas.TODOS) {
+			if (c.guarda()) {
+				continue;
+			}
+			for (BlockState s : bloco(c.id()).getStateDefinition().getPossibleStates()) {
+				t.setBlock(rel, s);
+				t.assertTrue(RuinasQueGuardam.alvo(level, t.absolutePos(rel), null) == null, c.id() + " vasculha em " + s);
+			}
+		}
+		List.of("lado", "aberta").forEach(parte -> {
+			t.setBlock(rel, com(bloco("conteiner").defaultBlockState(), "parte", parte));
+			t.assertTrue(RuinasQueGuardam.alvo(level, t.absolutePos(rel), null) == null, "o contêiner " + parte + " vasculha");
+		});
+		t.succeed();
+	}
 }
