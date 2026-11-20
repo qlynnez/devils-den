@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "broto_v2",
+ "model_identifier": "broto_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "talo",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.8447,
+    0.0,
+    -0.8447
+   ],
+   "to": [
+    0.8447,
+    3.1676,
+    0.8447
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.6894,
+      89.6894,
+      3.3788,
+      92.857
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      89.6894,
+      1.6894,
+      92.857
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      5.0682,
+      89.6894,
+      6.7576,
+      92.857
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      3.3788,
+      89.6894,
+      5.0682,
+      92.857
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      3.3788,
+      89.6894,
+      1.6894,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      5.0682,
+      88,
+      3.3788,
+      89.6894
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "d93f840b-8d2c-5019-946b-570c88676e23"
+  },
+  {
+   "name": "pontas",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -1.1614,
+    3.062,
+    -0.3695
+   ],
+   "to": [
+    1.1614,
+    7.0,
+    0.3695
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    9,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.7391,
+      88.7391,
+      12.062000000000001,
+      92.6771
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      9,
+      88.7391,
+      9.7391,
+      92.6771
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      12.8011,
+      88.7391,
+      15.123999999999999,
+      92.6771
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      12.062000000000001,
+      88.7391,
+      12.8011,
+      92.6771
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      12.062000000000001,
+      88.7391,
+      9.7391,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      14.384900000000002,
+      88,
+      12.062000000000001,
+      88.7391
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "9b11b466-0bb2-5d0d-8a49-8ded9e5d4b6a"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "broto_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "be79cddb-0f9c-5013-8e77-f54153f3a0a4",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "d93f840b-8d2c-5019-946b-570c88676e23",
+    "9b11b466-0bb2-5d0d-8a49-8ded9e5d4b6a"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "broto_v2",
+  "familia": "brotos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 7.0,
+  "nota": "o bifurcado"
+ }
+}

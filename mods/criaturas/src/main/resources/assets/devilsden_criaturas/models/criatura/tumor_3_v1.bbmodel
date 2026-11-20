@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "tumor_3_v1",
+ "model_identifier": "tumor_3_v1",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "caroco_0",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -0.8154,
+    2.9674,
+    -1.7456
+   ],
+   "to": [
+    2.5626,
+    6.3453,
+    1.6323
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.3779,
+      91.3779,
+      6.7558,
+      94.7558
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      91.3779,
+      3.3779,
+      94.7558
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10.1337,
+      91.3779,
+      13.5116,
+      94.7558
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      6.7558,
+      91.3779,
+      10.1337,
+      94.7558
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      6.7558,
+      91.3779,
+      3.3779,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      10.1337,
+      88,
+      6.7558,
+      91.3779
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "014e9ba5-9f69-5832-8e13-c60996697ce1"
+  },
+  {
+   "name": "caroco_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -3.4374,
+    1.0948,
+    -0.7127
+   ],
+   "to": [
+    0.173,
+    4.7053,
+    2.8978
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    18,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      21.610500000000002,
+      91.6105,
+      25.221000000000004,
+      95.221
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18,
+      91.6105,
+      21.610500000000002,
+      95.221
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      28.8315,
+      91.6105,
+      32.442,
+      95.221
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      25.221000000000004,
+      91.6105,
+      28.8315,
+      95.221
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      25.221000000000004,
+      91.6105,
+      21.610500000000002,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      28.831500000000002,
+      88,
+      25.221000000000004,
+      91.6105
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "826ee676-2004-5316-8d13-f62852b7e721"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "tumor_3_v1",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "431a4d2a-14b1-51c5-9095-b0303ac4e912",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "014e9ba5-9f69-5832-8e13-c60996697ce1",
+    "826ee676-2004-5316-8d13-f62852b7e721"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "tumor_3_v1",
+  "familia": "tumores",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "as uvas, a variante 1"
+ }
+}

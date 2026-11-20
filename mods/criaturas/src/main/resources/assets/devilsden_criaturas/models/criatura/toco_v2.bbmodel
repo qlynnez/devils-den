@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "toco_v2",
+ "model_identifier": "toco_v2",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "toco",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -3.0,
+    0.0,
+    -3.0
+   ],
+   "to": [
+    3.0,
+    4.0,
+    3.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.0,
+      94.0,
+      12.0,
+      98.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      94.0,
+      6.0,
+      98.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      18.0,
+      94.0,
+      24.0,
+      98.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      12.0,
+      94.0,
+      18.0,
+      98.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      12.0,
+      94.0,
+      6.0,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      18.0,
+      88,
+      12.0,
+      94.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "2637cac0-f2c8-57ec-8008-14eabbfcafda"
+  },
+  {
+   "name": "tampa",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.0807,
+    3.8,
+    -2.4
+   ],
+   "to": [
+    2.7193,
+    5.6,
+    2.4
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    32,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      36.8,
+      92.8,
+      41.599999999999994,
+      94.6
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32,
+      92.8,
+      36.8,
+      94.6
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      46.4,
+      92.8,
+      51.2,
+      94.6
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      41.599999999999994,
+      92.8,
+      46.4,
+      94.6
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      41.599999999999994,
+      92.8,
+      36.8,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      46.4,
+      88,
+      41.599999999999994,
+      92.8
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "1a1d456d-4dca-5076-a231-25276a9422af"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "toco_v2",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "52c32967-710a-5d10-b762-d0241b60722d",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "2637cac0-f2c8-57ec-8008-14eabbfcafda",
+    "1a1d456d-4dca-5076-a231-25276a9422af"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "toco_v2",
+  "familia": "tocos",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 6.0,
+  "nota": "o fechado, com a rachadura"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "format_version": "4.5",
+  "model_format": "modded_entity",
+  "box_uv": true
+ },
+ "name": "massa_arrastada_v0",
+ "model_identifier": "massa_arrastada_v0",
+ "modded_entity_version": "1.17",
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "timeline_setups": [],
+ "unhandled_root_fields": {},
+ "resolution": {
+  "width": 128,
+  "height": 128
+ },
+ "elements": [
+  {
+   "name": "gomo_1",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -4.3,
+    0.0,
+    -3.1
+   ],
+   "to": [
+    4.3,
+    4.4,
+    4.3
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    0,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.4,
+      95.4,
+      16.0,
+      99.80000000000001
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      95.4,
+      7.4,
+      99.80000000000001
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      23.4,
+      95.4,
+      32.0,
+      99.80000000000001
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      16.0,
+      95.4,
+      23.4,
+      99.80000000000001
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      16.0,
+      95.4,
+      7.4,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      24.6,
+      88,
+      16.0,
+      95.4
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "dd30f47f-5513-57d5-b1c4-aabb9a208e09"
+  },
+  {
+   "name": "gomo_2",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.9069,
+    4.2,
+    -1.4
+   ],
+   "to": [
+    4.0931,
+    7.8,
+    4.2
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    42,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      47.6,
+      93.6,
+      54.6,
+      97.19999999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      42,
+      93.6,
+      47.6,
+      97.19999999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      60.2,
+      93.6,
+      67.2,
+      97.19999999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      54.6,
+      93.6,
+      60.2,
+      97.19999999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      54.6,
+      93.6,
+      47.6,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      61.6,
+      88,
+      54.6,
+      93.6
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "65f582d2-e1c6-5442-a9bd-0d2c442ab950"
+  },
+  {
+   "name": "gomo_3",
+   "box_uv": true,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "allow_mirror_modeling": false,
+   "from": [
+    -2.0311,
+    7.6,
+    0.1
+   ],
+   "to": [
+    2.3689,
+    12.2,
+    3.9
+   ],
+   "autouv": 0,
+   "color": 2,
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uv_offset": [
+    75,
+    88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      78.8,
+      91.8,
+      83.2,
+      96.39999999999999
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      75,
+      91.8,
+      78.8,
+      96.39999999999999
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      87.0,
+      91.8,
+      91.39999999999999,
+      96.39999999999999
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      83.2,
+      91.8,
+      87.0,
+      96.39999999999999
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      83.2,
+      91.8,
+      78.8,
+      88
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      87.6,
+      88,
+      83.2,
+      91.8
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "77009622-9d07-527b-bc2e-24f0a03efe9d"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "massa_arrastada_v0",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": 0,
+   "uuid": "5b657a86-f823-53ec-b033-2969fba79108",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "dd30f47f-5513-57d5-b1c4-aabb9a208e09",
+    "65f582d2-e1c6-5442-a9bd-0d2c442ab950",
+    "77009622-9d07-527b-bc2e-24f0a03efe9d"
+   ]
+  }
+ ],
+ "textures": [],
+ "animations": [],
+ "devilsden": {
+  "formato": 1,
+  "peca": "massa_arrastada_v0",
+  "familia": "massas",
+  "gerado_por": "lab/criaturas/partes_base.py",
+  "maior_medida": 12.2,
+  "nota": "a cauda de gomos"
+ }
+}
