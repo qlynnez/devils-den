@@ -29,7 +29,8 @@ import net.minecraft.world.phys.AABB;
  * Os GameTests da V5, pacote 1 (o diretor e a noite como jogo, 20/11/2026; a família dev-gt-v5: SÓ a V5 escreve aqui). O mundo plano do
  * GameTest não é o do Devils Den: o diretor do mundo não roda nele sozinho, e cada teste o move tique a tique pelo {@code TesteDoDiretor}.
  * Cada teste que junta criatura e jogador vai num LOTE PRÓPRIO (o integrador, 20/11/2026 ~02:35: com as metas da V4, a criatura de um teste
- * caçaria o jogador de outro), e o relógio e a dificuldade do mundo também pedem o lote próprio.
+ * caçaria o jogador de outro), e o relógio e a dificuldade do mundo também pedem o lote próprio. E todo teste com a criatura viva por mais
+ * de alguns tiques começa DE NOITE (o integrador, ~03:35: o sol da V4 a enterra de dia em qualquer mundo, com o céu à vista).
  * <p>
  * Os do pedido (4.14): o Pacífico enterra e a sequência não avança; o título nas bordas; a conquista "Ela voltou". E mais: a graça (o pego
  * enterra as dele e a noite seguinte vem um degrau abaixo), o kit uma vez só, o que cai de noite dura até o dia, os comandos e as conquistas
@@ -128,10 +129,14 @@ public class GameTestsV5 implements FabricGameTest {
 		});
 	}
 
-	/** "Ela voltou": a criatura atordoada a ≤ 32 blocos levanta, e o jogador ganha a conquista. */
+	/**
+	 * "Ela voltou": a criatura atordoada a ≤ 32 blocos levanta, e o jogador ganha a conquista. De NOITE (o relógio às 18.000, num lote só
+	 * dele): o sol da V4 enterra a criatura de dia em qualquer mundo (a regra do integrador, 20/11/2026 ~03:35).
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ela_voltou", timeoutTicks = 400)
 	public void aConquistaElaVoltou(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
+		relogio(level, diaNovo(level) + 18_000L);
 		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 6), 0xA1FA_0510L);
 		Advancement conquista = level.getServer().getAdvancements().getAdvancement(DevilsDenCriaturas.id("noite/ela_voltou"));

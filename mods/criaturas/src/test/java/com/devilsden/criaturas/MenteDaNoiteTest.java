@@ -51,6 +51,22 @@ class MenteDaNoiteTest {
 	}
 
 	@Test
+	void aMesmaSementeDaAMesmaNoiteENuncaPertoDemais() {
+		for (int k = 0; k < 200; k++) {
+			long semente = Genomas.mistura(500L + k);
+			int degrau = 1 + k % 9;
+			PlanoDaNoite a = PlanoDaNoite.gerar(semente, degrau, ParametrosDaNoite.NORMAL, k % 7 == 0);
+			PlanoDaNoite b = PlanoDaNoite.gerar(semente, degrau, ParametrosDaNoite.NORMAL, k % 7 == 0);
+			assertEquals(a.resumo(), b.resumo(), "o plano mudou com a mesma semente");
+			assertEquals(a.sinais, b.sinais, "os sinais mudaram com a mesma semente");
+		}
+		// o lugar de nascer da caçada e o do vulto nunca a menos de 16 blocos (a regra), e o da caçada a ≥ 24
+		assertTrue(ParametrosDaNoite.NASCER_PERTO >= 24 && ParametrosDaNoite.NASCER_PERTO > ParametrosDaNoite.NUNCA_A_MENOS_DE);
+		assertTrue(ParametrosDaNoite.VULTO_PERTO > ParametrosDaNoite.NUNCA_A_MENOS_DE);
+		assertTrue(ParametrosDaNoite.REVELACAO_PERTO > ParametrosDaNoite.NUNCA_A_MENOS_DE);
+	}
+
+	@Test
 	void oTituloSaiSoNaBorda() {
 		long d = 7L * JanelaDaNoite.DIA;
 		assertFalse(TitulosDaNoite.passou(d + 12_998, d + 12_999, 13_000), "12.999 não é a borda");

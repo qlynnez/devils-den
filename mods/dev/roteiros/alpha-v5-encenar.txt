@@ -1,0 +1,56 @@
+# A V5 da Alpha jogável, pacote 1 (20/11/2026): cada encenação do diretor forçada pelo /dd criatura encenar, a escalada pelo /dd criatura noite
+# (a N5 com a espreitadora; a N8 com duas caçando e a contida), o Pacífico (enterram, nada nasce) e o dia (recolhe na hora). O mundo novo
+# (teste_*), a semente 20261003. Os comandos de tempo estão DENTRO da noite: esta noite não conta (a prova do "sem comando de tempo"). Sem a
+# V4 no ramo, a criatura não anda nem bate: a prova é o diretor (os lugares, as distâncias, as saídas do vulto, as vagas, o registro).
+distancia 12
+mundo teste_alpha_v5b 20261003
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura registrar alpha_v5b
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+comando gamemode survival
+# 1. no meio da noite (o salto dentro dela: a noite não conta)
+comando time set 14000
+sincronizar 100
+esperar 200
+comando dd criatura noite 5
+esperar 100
+comando dd criatura diretor
+# 2. o sinal do mundo, o vulto e a revelação, forçados
+comando dd criatura encenar sinal
+esperar 200
+comando dd criatura encenar vulto
+esperar 600
+comando dd criatura contar 128
+comando dd criatura encenar revelacao
+esperar 600
+comando dd criatura contar 128
+# 3. a caçada forçada (o aviso de 5 s e o nascer a 24 a 64 blocos, fora da vista, na luz 0)
+comando dd criatura encenar caca
+esperar 400
+comando dd criatura contar 128
+comando dd criatura diretor
+esperar 1200
+comando dd criatura diretor
+# 4. a N8: duas caçando e a espreitadora (a mente refeita adota a que já está no mundo)
+comando dd criatura noite 8
+esperar 1600
+comando dd criatura contar 128
+comando dd criatura diretor
+# 5. o Pacífico: todas se enterram, nada nasce; de volta ao Normal, o diretor volta
+comando difficulty peaceful
+esperar 200
+comando dd criatura contar 128
+comando difficulty normal
+esperar 600
+comando dd criatura contar 128
+# 6. o dia no meio da noite: recolhe na hora
+comando time set day
+esperar 100
+comando dd criatura contar 128
+comando dd criatura diretor
+comando dd criatura registrar parar
+comando save-all flush
+sincronizar 600
+sair

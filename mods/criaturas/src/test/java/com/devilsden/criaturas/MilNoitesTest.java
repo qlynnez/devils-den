@@ -245,7 +245,9 @@ class MilNoitesTest {
 				}
 				if (degrau == 1) {
 					assertEquals(1, c.revelacoes, "a revelação da N1; " + onde);
-					assertEquals(1, n.ensinos, "a caçada de ensino da N1; " + onde);
+					// o pedido de nascer se repete se ela não está no mundo 15 s depois (o brinquedo a faz sumir às vezes); o ensino acaba uma vez só
+					assertTrue(n.ensinos >= 1, "a caçada de ensino da N1; " + onde);
+					assertTrue(c.ensinos <= 1, "o ensino acabou " + c.ensinos + " vezes; " + onde);
 					assertEquals(0, n.caçadorasNascidas, "caçada de verdade na N1; " + onde);
 				} else {
 					assertEquals(0, c.revelacoes, "a revelação fora da N1; " + onde);

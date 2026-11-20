@@ -131,7 +131,9 @@ class EscaladaEMemoriaTest {
 			Escolha buraco = SelecaoPeloContexto.escolher(base, new Contexto(true, 3, false, true, 5), m, f);
 			assertTrue(buraco.afrouxou() > 0 || f.cava(buraco.semente()), "no buraco, a que não cava");
 			Escolha dentro = SelecaoPeloContexto.escolher(base, new Contexto(true, 0.8, false, false, 5), m, f);
-			assertTrue(dentro.afrouxou() > 1 || (f.pegada(dentro.semente()) <= 1.2 && !f.gigante(dentro.semente())), "no corredor, a larga");
+			double teto = ParametrosDaNoite.PEGADA_POR_CORREDOR * 0.8 + 1.0E-9;
+			assertTrue(dentro.afrouxou() > 1 || (f.pegada(dentro.semente()) <= teto && !f.gigante(dentro.semente())), "no corredor, a larga: "
+					+ f.pegada(dentro.semente()) + ", afrouxou " + dentro.afrouxou());
 			Escolha n1 = SelecaoPeloContexto.escolher(base, Contexto.livre(1), m, f);
 			assertFalse(f.silenciosa(n1.semente()), "a silenciosa na N1");
 			Escolha n2 = SelecaoPeloContexto.escolher(base, Contexto.livre(2), m, f);
