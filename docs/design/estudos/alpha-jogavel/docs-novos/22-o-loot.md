@@ -207,4 +207,14 @@ L3 com a L0 do `86a3e79f`; os pontos que o jogo achou pelo `/dd loot ruinas acha
   do cofre; 3 caçambas de lixo (1 inteira, 2 gastas); 1 caçamba de entulho cheia (os 6 blocos dela); 1 lixeira cheia (de 2); 12 blocos de
   banca de jornal e 1 porta-objetos, nenhum fechado. **O censo da L0** (raio 128, 256 chunks, o mesmo centro): 0 baús do jogo, 0 barris; 91
   vasculháveis (os blocos da tag, em toda forma).
-- A lixeira cheia não foi achada a 6 chunks do ponto de coleta (a busca da 2ª rodada vai a 16, pelos chunks carregados).
+- A lixeira cheia não foi achada a 6 chunks do ponto de coleta; a foto da banca saiu tapada pela lona.
+
+**20/11/2026, a 2ª rodada `alpha-l3`** (06:11 a 06:16, o mesmo mundo novo e a mesma semente; o `achar` agora procura nos chunks carregados
+até 16 e põe a câmera com a visada livre):
+
+- **A lixeira suspensa CHEIA** (caída, a ferrugem 2) numa calçada, em (-3053, 68, -4707): o clique a 100% deu NADA (o lixo tem 75% de vazio por
+  dentro) e a sacola saiu (CHEIA falsa).
+- **O mesmo achado no mesmo lugar:** a caixa militar, a banca da feira e a porta do contêiner deram, nos mesmos lugares, os mesmos itens da
+  1ª rodada (a semente é a do mundo e da posição); o chunk do contêiner de novo "descarregado" e, de volta, "aberta, vasculhado true".
+- **A prancha** (as 8 fotos de perto, antes e depois, com a visão noturna): `docs/design/fotos/alpha-l3/l3_ruinas_guardam.png`. Nenhum
+  "Invalid rotation" nem "Failed to load model" no log.
