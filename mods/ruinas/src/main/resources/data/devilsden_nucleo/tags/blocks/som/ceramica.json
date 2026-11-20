@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:azulejo",
+    "devilsden_ruinas:escada_de_telha",
+    "devilsden_ruinas:isolador_do_poste",
+    "devilsden_ruinas:laje_de_telha",
+    "devilsden_ruinas:telha"
+  ]
+}

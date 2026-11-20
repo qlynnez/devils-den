@@ -51,6 +51,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 
 | | a pergunta | o padrão |
 |---|---|---|
+| **nova (o vento, 20/11)** | O vento novo (a S2) não se repete (a prova de 10 min no jogo passou), mas soa bem mais CLARO que o de hoje (o centro do som de 203 Hz para 2.107 Hz). O senhor ouve o antes e o depois? O kit está em `C:/Users/pedro/.devilsden-build/kit-escuta/s2p2-vento/` (`OUVIR.txt`) | fica o novo; se o senhor achar claro demais, escurece-se o gerador |
 | Q38 | O eco do Sound Physics Remastered: "sutil", "padrão" ou "catedral", depois de ouvir? | "padrão" |
 | Q39, Q40, Q41 | O material de cada móvel pela conta (o senhor vê só as dúvidas); pisar na papelada e nos cacos faz barulho; o vento cai quando ela chega (em ~80%); o AmbientSounds fora; o áudio direcional ligado e "use fones" na 1ª abertura | sim a todas |
 | Q39 (as 5 dúvidas da S0, 20/11) | (1) as camas, o beliche, as macas e a mesa cirúrgica soam a armação (madeira ou metal) ou o colchão (pano)? (2) a mesa de escritório e a de baia soam o tampo de madeira, não o pé de aço? (3) o couro (o sofá, a poltrona, as cadeiras estofadas, a mala, os coturnos) soa pano, já que o jogo não tem som de couro? (4) a TV de tubo soa o plástico da carcaça? (5) a telha dos telhados e o azulejo do metrô soam cerâmica, não pedra como hoje (muda o som de todos os telhados)? | a armação; madeira; pano; plástico; cerâmica |

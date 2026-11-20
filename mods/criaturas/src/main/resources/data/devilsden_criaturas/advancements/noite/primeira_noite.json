@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:torch"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.primeira_noite.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.primeira_noite.descricao"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "devilsden_criaturas:noite/raiz",
+  "criteria": {
+    "primeira_noite": {
+      "trigger": "devilsden_criaturas:primeira_noite"
+    }
+  }
+}

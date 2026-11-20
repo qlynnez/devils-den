@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Biruta;
 import com.devilsden.ruinas.bloco.LuzDePista;
@@ -56,7 +58,7 @@ public final class BlocosDoAeroporto {
 	}
 
 	private static BlockBehaviour.Properties metal() {
-		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().sound(SoundType.METAL);
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().sound(SonsDosMateriais.tipo(Material.METAL_MIUDO));
 	}
 
 	private static Block registrar(String nome, Block bloco) {

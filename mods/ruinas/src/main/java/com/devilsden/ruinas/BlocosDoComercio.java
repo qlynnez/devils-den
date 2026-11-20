@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.BancaDaFeira;
 import com.devilsden.ruinas.bloco.CaixaEletronico;
 import com.devilsden.ruinas.bloco.ColunaDoElevador;
@@ -33,15 +35,15 @@ import net.minecraft.world.level.material.MapColor;
  */
 public final class BlocosDoComercio {
 	public static final Block CAIXA_ELETRONICO = registrar("caixa_eletronico", new CaixaEletronico(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)).noOcclusion()));
 	public static final Block PORTA_DO_COFRE = registrar("porta_do_cofre", new PortaDoCofre(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(10.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion()));
 	public static final Block GAVETAS_DO_COFRE = registrar("gavetas_do_cofre", new PecaVirada(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL), Block.box(0, 0, 0, 16, 16, 16)));
+			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.ACO_PESADO)), Block.box(0, 0, 0, 16, 16, 16)));
 	public static final Block COLUNA_DO_ELEVADOR = registrar("coluna_do_elevador", new ColunaDoElevador(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion()));
 	public static final Block PORTA_DE_ACO_AMASSADA = registrar("porta_de_aco_amassada", new IronBarsBlock(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+			.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SonsDosMateriais.tipo(Material.CHAPA)).noOcclusion()));
 	public static final Block BANCA_DA_FEIRA = registrar("banca_da_feira", new BancaDaFeira(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(1.0F, 2.0F).sound(SoundType.WOOD).noOcclusion()
 			.ignitedByLava()));

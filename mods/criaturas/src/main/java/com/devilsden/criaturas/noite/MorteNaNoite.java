@@ -1,0 +1,66 @@
+package com.devilsden.criaturas.noite;
+
+import java.util.Locale;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.terra.DevilsDenTerra;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * A MORTE NA NOITE (a V5, pacote 1, 20/11/2026; a família V-adv; o pedido da V5, 4.2 e 4.10; a Q22 no padrão do plano). Depois da morte de um
+ * jogador no mundo Devils Den (o {@code ServerLivingEntityEvents.AFTER_DEATH}, no fim do {@code die}, depois de cair o que ele carregava):
+ * <ul>
+ * <li><b>a sequência zera</b> (a de dia também: "a morte zera");</li>
+ * <li><b>de noite</b> (12.600 a 23.459, no Overworld): <b>o que cai dura até o dia</b> (o {@code setExtendedLifetime}, 10 min, nos itens que
+ * acabaram de cair a ≤ 3 blocos dele) e <b>a graça</b> (o {@link DiretorDaNoite#pego}): todas as dele se enterram, e daí até o amanhecer só
+ * sinais; a noite seguinte vem um degrau abaixo. A mensagem de morte pela criatura é a do tipo de dano da V0
+ * ({@code death.attack.devilsden_criaturas.criatura}).</li>
+ * </ul>
+ */
+public final class MorteNaNoite {
+	private MorteNaNoite() {
+	}
+
+	static void depoisDaMorte(LivingEntity entidade, DamageSource fonte) {
+		if (!(entidade instanceof ServerPlayer jogador)) {
+			return;
+		}
+		ServerLevel mundo = jogador.server.overworld();
+		if (!DevilsDenTerra.ehMundoDevilsDen(mundo)) {
+			return;
+		}
+		EstadoDaNoite estado = EstadoDaNoite.de(mundo);
+		EstadoDaNoite.Jogador ej = estado.jogador(jogador.getUUID());
+		int sequencia = ej.sequencia;
+		ej.sequencia = 0;
+		estado.setDirty();
+		int r = JanelaDaNoite.relogio(mundo.getDayTime());
+		boolean deNoite = jogador.level() == mundo && r >= ParametrosDaNoite.NOITE_DE && r <= ParametrosDaNoite.NOITE_ATE;
+		boolean pelaCriatura = fonte.getEntity() instanceof CriaturaDoVirus;
+		int itens = deNoite ? estenderItens(mundo, jogador.getBoundingBox()) : 0;
+		RegistroDaNoite.evento(mundo, jogador, ej.degrauDaNoite, 0F, "morte", -1.0, String.format(Locale.ROOT,
+				"%s%s; a sequência %d → 0%s", pelaCriatura ? "pela criatura" : "por " + fonte.getMsgId(), deNoite ? ", de noite" : ", de dia",
+				sequencia, deNoite ? String.format(Locale.ROOT, "; %d itens até o dia; a graça", itens) : ""));
+		if (deNoite) {
+			DiretorDaNoite.pego(mundo, jogador, pelaCriatura ? "ela o alcançou" : "ele morreu de noite");
+		}
+	}
+
+	/** O que acabou de cair perto (a idade até 2 tiques, a ≤ 3 blocos da caixa) dura até o dia: o {@code setExtendedLifetime}. */
+	public static int estenderItens(ServerLevel level, AABB onde) {
+		int n = 0;
+		for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, onde.inflate(ParametrosDaNoite.ITEM_DA_MORTE_RAIO))) {
+			if (item.getAge() <= ParametrosDaNoite.ITEM_DA_MORTE_IDADE) {
+				item.setExtendedLifetime();
+				n++;
+			}
+		}
+		return n;
+	}
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:clock"
+    },
+    "title": {
+      "translate": "devilsden_criaturas.conquista.raiz.titulo"
+    },
+    "description": {
+      "translate": "devilsden_criaturas.conquista.raiz.descricao"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/coal_block.png"
+  },
+  "criteria": {
+    "entrou_no_mundo": {
+      "trigger": "devilsden_criaturas:entrou_no_mundo"
+    }
+  }
+}

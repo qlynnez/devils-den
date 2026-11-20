@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_decoracao:caixa_de_papelao",
+    "devilsden_decoracao:lixeira_de_coleta_seletiva",
+    "devilsden_decoracao:produtos_no_chao",
+    "devilsden_decoracao:saco_de_lixo",
+    "devilsden_decoracao:saco_de_lixo_rasgado",
+    "devilsden_decoracao:saco_na_laje",
+    "devilsden_decoracao:sacola_enganchada",
+    "devilsden_decoracao:sacola_rasgada",
+    "devilsden_decoracao:sacos_de_lixo",
+    "devilsden_decoracao:sacos_na_laje"
+  ]
+}

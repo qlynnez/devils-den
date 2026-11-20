@@ -11,8 +11,10 @@ import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.mixin.AlvoDaAranhaAcessor;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
@@ -25,6 +27,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
@@ -200,6 +204,11 @@ public final class Caca {
 	}
 
 	private void perceber(Fase f) {
+		if (ContextoDaNoite.encenada(this.c)) {
+			// o vulto e a revelação (a V5): o diretor a move e decide; a caça não percebe nem reengaja
+			this.alvoVisto = false;
+			return;
+		}
 		RandomSource r = this.c.getRandom();
 		LivingEntity alvo = this.c.getTarget();
 		if (alvo != null && (!alvo.isAlive() || alvo.level() != this.c.level() || (alvo instanceof Player p && !Percepcao.alvoValido(p)))) {
@@ -213,7 +222,8 @@ public final class Caca {
 			this.ultimoVisto = this.agora;
 		}
 		boolean ve = alvo instanceof Player p && Percepcao.ve(this.c, p);
-		if (!ve) {
+		// a contida (a 2ª caçadora da N8 que espera, a V5) não pega alvo novo até o diretor soltar
+		if (!ve && !ContextoDaNoite.contida(this.c)) {
 			Player outro = this.acharQuemVe(f == Fase.ESPREITA ? ESPREITA_CACA_A : Double.MAX_VALUE);
 			if (outro != null && outro != alvo) {
 				boolean longe = outro.distanceTo(this.c) > GRITO_DE_LONGE;
@@ -317,6 +327,10 @@ public final class Caca {
 	public void ouviu(Vec3 pos, RaiosDaEscuta.Tipo tipo, @Nullable Player quem, double raio, double distancia) {
 		Fase f = this.c.fase();
 		if (!f.andando() || (f == Fase.CACA && this.alvoVisto)) {
+			return;
+		}
+		if (ContextoDaNoite.contida(this.c) || ContextoDaNoite.encenada(this.c)) {
+			// a contida não reengaja pelo som, e a encenada é do diretor (a V5)
 			return;
 		}
 		this.pista = pos;
@@ -577,6 +591,23 @@ public final class Caca {
 			this.pistaNova = true;
 			this.c.ordenar(Ordem.PROCURAR);
 		}
+	}
+
+	/**
+	 * Para o caminho de vez, para a caça assumir o movimento (o aviso parado, o bote direto, o recobrar): o {@code stop()} e, na navegação da
+	 * aranha (a que escala), o destino guardado, que ela seguiria empurrando o controle de movimento a cada tique ({@code AlvoDaAranhaAcessor}).
+	 */
+	public void pararANavegacao() {
+		PathNavigation navegacao = this.c.getNavigation();
+		navegacao.stop();
+		if (navegacao instanceof WallClimberNavigation aranha) {
+			((AlvoDaAranhaAcessor) aranha).devilsden$setPathToPosition(null);
+		}
+	}
+
+	/** As metas da caça podem movê-la? Não quando o diretor a encena (o vulto, a revelação: a V5 a move sozinha). */
+	public boolean livre() {
+		return !ContextoDaNoite.encenada(this.c);
 	}
 
 	/** O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. */

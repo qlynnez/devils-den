@@ -6,6 +6,7 @@ import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.noite.ConquistasDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -91,7 +92,7 @@ public final class MetaDaInvestida extends Goal {
 	@Override
 	public boolean canUse() {
 		LivingEntity alvo = this.c.getTarget();
-		return this.c.fase() == Fase.CACA && alvo != null && alvo.isAlive() && alvo.level() == this.c.level();
+		return this.c.caca().livre() && this.c.fase() == Fase.CACA && alvo != null && alvo.isAlive() && alvo.level() == this.c.level();
 	}
 
 	@Override
@@ -114,7 +115,7 @@ public final class MetaDaInvestida extends Goal {
 	@Override
 	public void stop() {
 		this.c.caca().setEmBote(false);
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.passo = Passo.APROXIMAR;
 	}
 
@@ -158,7 +159,7 @@ public final class MetaDaInvestida extends Goal {
 			}
 			case FLANQUEAR -> this.flanquear(alvo, jogador, dist, caca, r, t);
 			case AVISO -> {
-				this.c.getNavigation().stop();
+				this.c.caca().pararANavegacao();
 				if (t >= this.ate) {
 					this.comecarBote(caca, r);
 				}
@@ -182,7 +183,7 @@ public final class MetaDaInvestida extends Goal {
 				}
 			}
 			case RECOBRAR -> {
-				this.c.getNavigation().stop();
+				this.c.caca().pararANavegacao();
 				if (t >= this.ate) {
 					this.botesSeguidos = 0;
 					this.mudar(Passo.APROXIMAR, 0);
@@ -238,7 +239,7 @@ public final class MetaDaInvestida extends Goal {
 		}
 		boolean linhaLivre = Percepcao.linhaLivre(this.c, this.c.getEyePosition(), alvo.getEyePosition());
 		if (dist <= ALCANCE_DO_GOLPE) {
-			this.c.getNavigation().stop();
+			this.c.caca().pararANavegacao();
 			this.golpear(alvo, t, r, false);
 			return;
 		}
@@ -298,6 +299,10 @@ public final class MetaDaInvestida extends Goal {
 	}
 
 	private void comecarRecuo(LivingEntity alvo, Caca caca, RandomSource r) {
+		if (alvo instanceof ServerPlayer sp) {
+			// a conquista que ensina o facho (a V5: "A luz", o 1º recuo)
+			ConquistasDaNoite.recuouDoFacho(sp);
+		}
 		int tiques = RECUO_MIN + r.nextInt(RECUO_MAX - RECUO_MIN + 1);
 		caca.recuar(tiques, RECUO_INTERVALO_MIN + r.nextInt(RECUO_INTERVALO_MAX - RECUO_INTERVALO_MIN + 1));
 		this.mudar(Passo.RECUAR, tiques);
@@ -305,7 +310,7 @@ public final class MetaDaInvestida extends Goal {
 	}
 
 	private void comecarAviso(RandomSource r) {
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.mudar(Passo.AVISO, AVISO_MIN + r.nextInt(AVISO_MAX - AVISO_MIN + 1));
 		this.c.caca().marcarAviso();
 		this.c.emitir(EventosDaCriatura.GIRO);
@@ -320,7 +325,7 @@ public final class MetaDaInvestida extends Goal {
 
 	private void recobrar(Caca caca, RandomSource r) {
 		caca.setEmBote(false);
-		this.c.getNavigation().stop();
+		this.c.caca().pararANavegacao();
 		this.mudar(Passo.RECOBRAR, RECOBRAR_MIN + r.nextInt(RECOBRAR_MAX - RECOBRAR_MIN + 1));
 	}
 
