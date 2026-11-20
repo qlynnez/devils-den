@@ -12,7 +12,8 @@
 #      magma e o fogo: ela não pisa).
 # O relógio só anda: cada noite começa às 12.400 de um dia novo (o time set absoluto, k × 24.000 + 12.400: o salto é de dia, fora da noite, e a
 # noite conta). Antes de cada noite, a fome
-# cheia (a saturação, o jantar) e as mãos vazias (o kit da 1ª noite dá 4 tochas: a luz na mão mudaria a noite). Os CSV: saida/medida_*/noite.csv
+# cheia (a saturação, o jantar), as mãos vazias (o kit da 1ª noite dá 4 tochas: a luz na mão mudaria a noite) e o modo de medida religado (zera
+# o dano virtual que sobrou da noite de antes: na 1ª rodada, de 20/11/2026, o escritório começou com a vida que vale em 5). Os CSV: saida/medida_*/noite.csv
 # (o registro do diretor) e saida/medida_*/jogador.csv (o jogador de teste); depois, python lab/calibra_noite.py noites <run/saida>.
 # ⚑ SÓ COM A MÁQUINA SOZINHA (o pedido da V5: as noites medidas pegam a trava maquina-sozinha):
 #   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh V5-p2 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh \
@@ -33,6 +34,7 @@ comando gamemode creative
 sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 12400
 comando dd criatura noite 3
 comando dd criatura registrar medida_ermo_foge
@@ -52,6 +54,7 @@ comando gamemode creative
 sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 36400
 comando dd criatura noite 3
 comando dd criatura registrar medida_ermo_parado
@@ -72,6 +75,7 @@ sobrevivencia
 comando clear @s
 comando item replace entity @s weapon.mainhand with minecraft:iron_sword
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 60400
 comando dd criatura noite 3
 comando dd criatura registrar medida_ermo_bate
@@ -93,6 +97,7 @@ comando gamemode creative
 sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 84400
 comando dd criatura noite 3
 comando dd criatura registrar medida_rua_foge
@@ -112,6 +117,7 @@ comando gamemode creative
 sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 108400
 comando dd criatura noite 3
 comando dd criatura registrar medida_predio_parado
@@ -131,6 +137,7 @@ comando gamemode creative
 sobrevivencia
 comando clear @s
 comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
 comando time set 132400
 comando dd criatura noite 3
 comando dd criatura registrar medida_vulcao_parado

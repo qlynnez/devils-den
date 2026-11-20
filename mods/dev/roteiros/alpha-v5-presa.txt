@@ -7,12 +7,13 @@
 # recolhe a caçadora do lugar de antes; a noite abre de novo às 13.100: a mente nova, a vaga livre). O CSV do diretor (saida/presa/noite.csv)
 # ganha a linha "presa" a cada minuto de perseguição de cada criatura (os segundos em que ela quer andar e não sai do lugar, e as saídas de
 # emergência da V4); o python lab/calibra_noite.py presa <run/saida> faz o p95.
+# (3) Depois do tique, uma noite parada DENTRO, na plataforma do metrô (coberta e escura).
 # (2) O custo do tique (V5-P2-05): na avenida da metrópole, à meia-noite parada, a regra criaturasDaNoite desligada (só as invocadas), o tempo
 # de cada tique do servidor por 60 s (dd criatura tique): sem criatura; com 5 caçando o jogador parado (dd criatura invocar ... CACA 16, em
 # 5 direções); com as 5 e o jogador fugindo; sem nenhuma de novo no fim (a deriva da máquina).
 # ⚑ SÓ COM A MÁQUINA SOZINHA:
 #   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh V5-p2 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh #     <worktree> <pasta de build> alpha-v5-presa
-limite 70
+limite 85
 distancia 12
 mundo medida_alpha_v5_2 20261003
 comando gamerule doWeatherCycle false
@@ -242,8 +243,33 @@ esperar 400
 comando dd criatura tique 60 tique_sem_fim
 esperar 1300
 comando dd criatura medida estado
-comando dd criatura medida desligar
 comando gamerule criaturasDaNoite true
+comando gamerule doDaylightCycle true
+# ---------------------------------------------------------------- a noite parada DENTRO (o escritório da 1ª rodada era sem teto: a luz do céu 15)
+# a plataforma do metrô: coberta e escura (a luz 0 do céu); a N3 inteira, com a graça (o modo religado zera o dano virtual)
+comando time set 294000
+esperar 40
+comando dd decoracao ir plataforma_do_metro
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 300400
+comando dd criatura noite 3
+comando dd criatura registrar medida_metro_parado
+comando dd teste jogador parado 48 medida_metro_parado
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando dd criatura registrar parar
+comando dd criatura medida desligar
 comando save-all flush
 sincronizar 600
 sair
