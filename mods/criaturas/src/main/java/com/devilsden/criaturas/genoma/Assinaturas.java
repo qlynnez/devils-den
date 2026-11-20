@@ -132,18 +132,22 @@ public final class Assinaturas {
 		return Temperamento.values()[eixo(assinatura, TEMPERAMENTO)];
 	}
 
+	static final String[] FORMAS_DA_CABECA = {"em cima", "no peito", "nas costas", "pendurada", "duas cabeças"};
+	static final String[] GIROS = {"60-90°", "90-120°", "120-150°", "150-180°"};
+	static final String[] ONDES = {"cintura", "peito", "as duas"};
+	static final String[] QUANTOS = {"20-50°", "50-80°", "80-110°"};
+	static final String[] DIRECOES = {"frente", "lado", "trás"};
+	static final String[] FAIXAS_DOS_BRACOS = {"2-3", "4-5", "6-7", "8-9"};
+	static final String[] TAMANHOS = {"pequena", "média-pequena", "média", "grande", "gigante"};
+
 	/** A assinatura em palavras (os registros e o {@code /dd criatura}). */
 	public static String texto(long a) {
 		int cabeca = eixo(a, CABECA);
-		String[] formas = {"em cima", "no peito", "nas costas", "pendurada", "duas cabeças"};
-		String[] giros = {"60-90°", "90-120°", "120-150°", "150-180°"};
-		String c = cabeca == 20 ? "sem cabeça" : formas[cabeca / 4] + " " + giros[cabeca % 4];
+		String c = cabeca == 20 ? "sem cabeça" : FORMAS_DA_CABECA[cabeca / 4] + " " + GIROS[cabeca % 4];
 		int q = eixo(a, QUEBRA);
-		String quebra = q == 0 ? "reta" : new String[] {"cintura", "peito", "as duas"}[(q - 1) / 9] + " "
-				+ new String[] {"20-50°", "50-80°", "80-110°"}[((q - 1) % 9) / 3] + " " + new String[] {"frente", "lado", "trás"}[(q - 1) % 3];
+		String quebra = q == 0 ? "reta" : ONDES[(q - 1) / 9] + " " + QUANTOS[((q - 1) % 9) / 3] + " " + DIRECOES[(q - 1) % 3];
 		return String.format(Locale.ROOT, "%s, %s braços, %s, %s, %s, %s, %s, %s, %s",
-				Plano.values()[eixo(a, PLANO)].name().toLowerCase(Locale.ROOT), new String[] {"2-3", "4-5", "6-7", "8-9"}[eixo(a, BRACOS)],
-				new String[] {"pequena", "média-pequena", "média", "grande", "gigante"}[eixo(a, TAMANHO)], c,
+				Plano.values()[eixo(a, PLANO)].name().toLowerCase(Locale.ROOT), FAIXAS_DOS_BRACOS[eixo(a, BRACOS)], TAMANHOS[eixo(a, TAMANHO)], c,
 				Lado.values()[eixo(a, LADO)].name().toLowerCase(Locale.ROOT), quebra,
 				Andar.values()[eixo(a, ANDAR)].name().toLowerCase(Locale.ROOT),
 				Temperamento.values()[eixo(a, TEMPERAMENTO)].name().toLowerCase(Locale.ROOT),

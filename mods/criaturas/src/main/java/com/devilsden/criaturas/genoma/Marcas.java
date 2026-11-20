@@ -268,15 +268,14 @@ public final class Marcas {
 		// (3) um broto do genoma cresce
 		for (Broto b : g.brotos()) {
 			int i = Genoma.indiceDoEncaixe(b.encaixe());
-			if (membros[i] == COMO_O_GENOMA && crescimentoDoBroto(b, cresce[i]) < 1.0F) {
+			if (membros[i] == COMO_O_GENOMA && cresce[i] < tetoDoBroto(b)) {
 				l.add(i);
 			}
 		}
 		if (!l.isEmpty()) {
 			int i = l.get(r.ate(l.size()));
 			Broto b = g.broto(Genoma.ENCAIXES.get(i));
-			int teto = Math.round((1.0F - b.crescimento()) * 100.0F);
-			cresce[i] = (byte) Math.min(teto, cresce[i] + quanto);
+			cresce[i] = (byte) Math.min(tetoDoBroto(b), cresce[i] + quanto);
 			return gravar(nova, membros, cresce);
 		}
 		// (4) nasce um broto num encaixe livre (sem braço, sem broto do genoma)
@@ -297,6 +296,14 @@ public final class Marcas {
 	/** O crescimento de um broto do genoma com o que ele cresceu nas voltas (0 a 1). */
 	public static float crescimentoDoBroto(Broto b, int cresce) {
 		return Math.min(1.0F, b.crescimento() + cresce / 100.0F);
+	}
+
+	/**
+	 * O quanto o broto do genoma ainda pode crescer nas voltas (o teto do {@value #VOLTA_CRESCE} dele): arredondado para CIMA, para que o broto
+	 * no teto chegue a 1 e saia da fila (arredondado para baixo, o broto "quase cheio" ficava candidato para sempre sem crescer).
+	 */
+	static int tetoDoBroto(Broto b) {
+		return (int) Math.ceil((1.0F - b.crescimento()) * 100.0F - 1e-3F);
 	}
 
 	/** A volta no formato 2 (uma cópia; a da V0 ganha o formato). */

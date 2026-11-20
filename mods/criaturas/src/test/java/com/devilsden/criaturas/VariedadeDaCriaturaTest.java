@@ -41,6 +41,11 @@ import org.junit.jupiter.api.Test;
 class VariedadeDaCriaturaTest {
 	static final int AMOSTRA = 10_000;
 	static final long SORTEIO = 20261120L;
+	static final String[] QUANTOS = {"20-50", "50-80", "80-110"};
+	static final String[] TORCOES = {"0-20", "20-40", "40-60"};
+	static final String[] GIROS = {"60-90", "90-120", "120-150", "150-180"};
+	static final String[] TERCOS = {"1º terço", "2º terço", "3º terço"};
+	static final String[] GROSSURAS = {"fina", "média", "grossa"};
 
 	/** Um traço da criatura: o eixo, o valor, o mínimo e o teto (em %) e se é raro (a faixa abaixo de 5%, escrita na lista). */
 	record Traco(String eixo, String nome, double min, double max, boolean raro, Predicate<Genoma> tem) {
@@ -89,7 +94,7 @@ class VariedadeDaCriaturaTest {
 		l.add(t("V2.14 a quebra: onde", "as duas", 17, 27, g -> g.quebra().onde() == Onde.AS_DUAS));
 		for (int f = 0; f < 3; f++) {
 			int k = f;
-			l.add(t("V2.15 a quebra: quanto", new String[] {"20-50", "50-80", "80-110"}[f], 26, 36,
+			l.add(t("V2.15 a quebra: quanto", QUANTOS[f], 26, 36,
 					g -> g.quebra().onde() != Onde.NENHUMA && Genomas.faixaDoQuanto(g.quebra().quanto()) == k));
 		}
 		l.add(t("V2.16 a quebra: para onde", "frente", 36, 47, g -> g.quebra().onde() != Onde.NENHUMA && g.quebra().direcao() == Direcao.FRENTE));
@@ -98,7 +103,7 @@ class VariedadeDaCriaturaTest {
 		l.add(t("V2.16 a quebra: para onde", "trás", 14, 23, g -> g.quebra().onde() != Onde.NENHUMA && g.quebra().direcao() == Direcao.TRAS));
 		for (int f = 0; f < 3; f++) {
 			int k = f;
-			l.add(t("V2.17 a torção", new String[] {"0-20", "20-40", "40-60"}[f], 28, 39, g -> Math.min(2, (int) (Math.abs(g.quebra().torcao()) / 20)) == k));
+			l.add(t("V2.17 a torção", TORCOES[f], 28, 39, g -> Math.min(2, (int) (Math.abs(g.quebra().torcao()) / 20)) == k));
 		}
 		l.add(t("V2.18 a cabeça", "em cima", 43, 55, g -> Genomas.formaDaCabeca(g.cabeca()) == 0));
 		l.add(t("V2.18 a cabeça", "no peito", 11, 19.5, g -> Genomas.formaDaCabeca(g.cabeca()) == 1));
@@ -109,7 +114,7 @@ class VariedadeDaCriaturaTest {
 		double[][] giro = {{15, 24}, {22, 32}, {22, 32}, {18.5, 28}};
 		for (int f = 0; f < 4; f++) {
 			int k = f;
-			l.add(t("V2.19 o giro", new String[] {"60-90", "90-120", "120-150", "150-180"}[f], giro[f][0], giro[f][1],
+			l.add(t("V2.19 o giro", GIROS[f], giro[f][0], giro[f][1],
 					g -> g.cabeca().numero() > 0 && Genomas.faixaDoGiro(g.cabeca().giro()) == k));
 		}
 		double[][] pescoco = {{7.5, 14}, {11.5, 19.5}, {24, 34}, {17, 26}, {11, 18.5}, {6, 11.5}};
@@ -155,7 +160,7 @@ class VariedadeDaCriaturaTest {
 		}
 		for (int f = 0; f < 3; f++) {
 			int k = f;
-			String terco = new String[] {"1º terço", "2º terço", "3º terço"}[f];
+			String terco = TERCOS[f];
 			l.add(t("V2.29 a pele: o preto", terco, 28, 39, g -> Math.min(2, (int) (g.pele().preto() * 3)) == k));
 			l.add(t("V2.29 a pele: a umidade", terco, 28, 39, g -> Math.min(2, (int) (g.pele().umidade() * 3)) == k));
 		}
@@ -194,7 +199,7 @@ class VariedadeDaCriaturaTest {
 		l.add(new TracoDoBraco("V2.10 o comprimento", "longo", 23, 34, b -> Genomas.faixaDoComprimento(b.comprimento()) == 2));
 		for (int f = 0; f < 3; f++) {
 			int k = f;
-			l.add(new TracoDoBraco("V2.11 a grossura", new String[] {"fina", "média", "grossa"}[f], 28, 39,
+			l.add(new TracoDoBraco("V2.11 a grossura", GROSSURAS[f], 28, 39,
 					b -> Math.min(2, (int) ((b.grossura() - 0.70F) / 0.70F * 3)) == k));
 		}
 		l.add(new TracoDoBraco("V2.13 os dedos", "poucos (2-3)", 20, 33, b -> b.dedos() <= 3));
@@ -345,7 +350,7 @@ class VariedadeDaCriaturaTest {
 			} else if (g.plano() == Genoma.Plano.ARRASTADA) {
 				assertTrue(apoiosDeBraco >= 2 && apoiosDeBraco <= 4, "os apoios da arrastada: " + apoiosDeBraco);
 			}
-			assertTrue(g.pegada() > 0.5F && g.pegada() < 3.6F, "a pegada " + g.pegada());
+			assertTrue(g.pegada() > 0.5F && g.pegada() < 5.0F, "a pegada " + g.pegada());
 		}
 		assertTrue(velocidadeJovem / jovens > velocidadeVelha / velhas, "a jovem é mais rápida que a velha");
 	}

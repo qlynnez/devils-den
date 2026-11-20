@@ -583,7 +583,8 @@ public final class Genomas {
 
 		/** Em [0, 1), dos 24 bits altos. */
 		float unidade() {
-			return unidade(this.proximo());
+			// qualificado: o unidade() daqui esconde o de fora pelo nome (a regra do Java), qualquer que seja o argumento
+			return Genomas.unidade(this.proximo());
 		}
 
 		/** De 0 a {@code n} − 1. */
