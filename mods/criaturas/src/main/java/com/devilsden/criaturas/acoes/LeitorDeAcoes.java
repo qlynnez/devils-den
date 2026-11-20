@@ -66,6 +66,7 @@ public final class LeitorDeAcoes {
 		boolean apoios = json.has("apoios") && json.get("apoios").getAsBoolean();
 		boolean espelhavel = json.has("espelhavel") && json.get("espelhavel").getAsBoolean();
 		boolean soma = json.has("camada") && json.get("camada").getAsString().equals("soma");
+		boolean ikDosAlvos = json.has("ik") && json.get("ik").getAsString().equals("alvos");
 		if (json.has("interpolacao") && !json.get("interpolacao").getAsString().equals("catmullrom")) {
 			throw new IllegalArgumentException(arquivo + ": a interpolação " + json.get("interpolacao").getAsString() + " (o formato 1 só tem a catmullrom)");
 		}
@@ -93,7 +94,11 @@ public final class LeitorDeAcoes {
 		if (Math.abs(ultimo - duracao) > 1e-3F) {
 			throw new IllegalArgumentException(arquivo + ": o último quadro em " + ultimo + " s e a duração " + duracao + " s");
 		}
-		return new Acao(nome, duracao, laco, de, ate, List.copyOf(gatilhos), entra, sai, cabecaLivre, apoios, espelhavel, soma, ossos, alvos);
+		if (ikDosAlvos && alvos.isEmpty()) {
+			throw new IllegalArgumentException(arquivo + ": o \"ik\": \"alvos\" sem os alvos");
+		}
+		return new Acao(nome, duracao, laco, de, ate, List.copyOf(gatilhos), entra, sai, cabecaLivre, apoios, espelhavel, soma, ossos, alvos,
+				ikDosAlvos);
 	}
 
 	private static float fim(float[][] k) {

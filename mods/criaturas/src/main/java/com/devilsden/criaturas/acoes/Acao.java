@@ -28,9 +28,13 @@ import java.util.Map;
  * @param ossos      os canais de cada osso
  * @param alvos      os alvos dos apoios ({@code a_e}, ..., {@code pe_d}) no espaço da raiz do jogo (X para a esquerda, Y para BAIXO, Z para trás,
  *                   a origem no pivô da raiz, no chão), px; para o IK das cadeias que não são as do trailer
+ * @param ikDosAlvos as cadeias desta ação vão TODAS pelo IK do jogo até os alvos ({@code "ik": "alvos"}): o JSON não traz a rotação assada
+ *                   delas (o IK do Blender sem polo virava a dobra nas chaves novas); com {@code "ik": "assado"}, a rotação do Blender vale
+ *                   nas cadeias do trailer
  */
 public record Acao(String nome, float duracao, boolean laco, float lacoDe, float lacoAte, List<String> gatilhos, float entra, float sai,
-		boolean cabecaLivre, boolean apoios, boolean espelhavel, boolean soma, Map<String, Canais> ossos, Map<String, float[][]> alvos) {
+		boolean cabecaLivre, boolean apoios, boolean espelhavel, boolean soma, Map<String, Canais> ossos, Map<String, float[][]> alvos,
+		boolean ikDosAlvos) {
 
 	/** Os canais de um osso (null: o canal não mexe); cada linha {@code [t, x, y, z]}. */
 	public record Canais(float[][] rotacao, float[][] posicao) {
@@ -84,7 +88,7 @@ public record Acao(String nome, float duracao, boolean laco, float lacoDe, float
 			alvos.put(perna(e.getKey()) ? e.getKey() : outroLado(e.getKey()), perna(e.getKey()) ? e.getValue() : espelhar(e.getValue(), -1.0F, 1.0F, 1.0F));
 		}
 		return new Acao(this.nome + "#espelho", this.duracao, this.laco, this.lacoDe, this.lacoAte, this.gatilhos, this.entra, this.sai,
-				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos);
+				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos, this.ikDosAlvos);
 	}
 
 	/**

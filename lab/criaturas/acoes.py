@@ -283,11 +283,13 @@ class Acao:
     """Uma ação: as chaves (o formato do trailer) e o que o jogo precisa saber dela (o JSON)."""
 
     def __init__(self, nome, chaves, base, gatilhos, laco=False, de=None, ate=None, entra=0.12, sai=0.2, cabeca="acao", apoios=False,
-                 espelhavel=False, camada="corpo", sem_ik=False, inverter_para=None):
+                 espelhavel=False, camada="corpo", sem_ik=False, inverter_para=None, ik_alvos=False):
         self.nome, self.chaves, self.base, self.gatilhos = nome, chaves, base, gatilhos
         self.laco, self.de, self.ate = laco, de, ate
         self.entra, self.sai, self.cabeca, self.apoios, self.espelhavel, self.camada = entra, sai, cabeca, apoios, espelhavel, camada
         self.sem_ik = sem_ik                 # só os ossos de FK no JSON (os de IK ficam com o IK do jogo)
+        self.ik_alvos = ik_alvos             # as cadeias pelo IK do JOGO até os alvos assados (sem a rotação assada delas: o IK do Blender
+                                             # sem polo virava a dobra nas chaves novas; o IK do jogo tem o polo)
         self.inverter_para = inverter_para   # (nome, duração): a ação ao contrário, comprimida (o enterrar)
 
 
@@ -317,15 +319,15 @@ def acoes(tr=None):
         Acao("aviso", prep(tr._acao_cabeca()), rast, ["evento:102"], entra=0.08, sai=0.2, espelhavel=True),
         Acao("bote", prep(tr._acao_bote(), lugar=True), rast, ["evento:100"], entra=0.06, sai=0.2, espelhavel=True),
         Acao("recuo", prep(tr._acao_recuo(), lugar=True), rast, ["evento:104", "marca:RECUANDO"], de=7 / QPS, ate=35 / QPS, entra=0.08, sai=0.25,
-             espelhavel=True),
+             espelhavel=True, ik_alvos=True),
         Acao("atordoado", prep(acao_atordoado(tr), plantar=False), rast, ["fase:ATORDOADA"], de=11 / QPS, ate=47 / QPS, entra=0.08, sai=0.15,
-             espelhavel=True),
-        Acao("levantar", prep(acao_levantar(tr), plantar=False), rast, ["fase:LEVANTANDO", "evento:103"], entra=0.1, sai=0.15, espelhavel=True),
-        Acao("grito", prep(acao_grito(tr), plantar=False), rast, ["evento:101"], entra=0.1, sai=0.2, espelhavel=True),
+             espelhavel=True, ik_alvos=True),
+        Acao("levantar", prep(acao_levantar(tr), plantar=False), rast, ["fase:LEVANTANDO", "evento:103"], entra=0.1, sai=0.15, espelhavel=True, ik_alvos=True),
+        Acao("grito", prep(acao_grito(tr), plantar=False), rast, ["evento:101"], entra=0.1, sai=0.2, espelhavel=True, ik_alvos=True),
         Acao("sem_efeito", prep(acao_sem_efeito(tr), plantar=False), rast, ["evento:105"], entra=0.04, sai=0.12, cabeca="jogador", apoios=True,
              espelhavel=True, sem_ik=True),
-        Acao("roer", prep(acao_roer(tr), plantar=False), rast, ["evento:106"], entra=0.1, sai=0.15, espelhavel=True),
-        Acao("bater", prep(acao_bater(tr), plantar=False), rast, ["evento:107"], entra=0.1, sai=0.2, espelhavel=True),
+        Acao("roer", prep(acao_roer(tr), plantar=False), rast, ["evento:106"], entra=0.1, sai=0.15, espelhavel=True, ik_alvos=True),
+        Acao("bater", prep(acao_bater(tr), plantar=False), rast, ["evento:107"], entra=0.1, sai=0.2, espelhavel=True, ik_alvos=True),
         Acao("debater", prep(acao_debater(tr), plantar=False), rast, ["fase:FUGINDO"], laco=True, entra=0.15, sai=0.2, cabeca="acao", apoios=True,
              espelhavel=True, camada="soma", sem_ik=True),
     ]
@@ -534,7 +536,7 @@ def json_da_acao(a, assada, tr):
         base_rot = {o: v[0] for o, v in assada["rotacao"].items()}
         base_pos = {o: v[0] for o, v in assada["posicao"].items()}
     for o, _p, _c in CP.ossos_do_trailer(tr):
-        if o == "raiz" or (a.sem_ik and o in ik):
+        if o == "raiz" or ((a.sem_ik or a.ik_alvos) and o in ik):
             continue
         canais = {}
         rot = assada["rotacao"][o]
@@ -549,7 +551,7 @@ def json_da_acao(a, assada, tr):
         if canais:
             ossos[o] = canais
     alvos = {}
-    if not a.sem_ik:
+    if not a.sem_ik or a.ik_alvos:
         for k in APOIOS:
             alvos[k] = [[_r(t, 5)] + [_r(x, 3) for x in v] for t, v in cortar(assada["alvos"][k], TOL_POS * 4)]
     duracao = (n - 1) / QPS
@@ -557,7 +559,8 @@ def json_da_acao(a, assada, tr):
     return {
         "devilsden": {"formato": FORMATO, "acao": a.nome, "fonte": "lab/video/criatura.py", "sha256": tr.SHA256, "gerador": "lab/criaturas/acoes.py"},
         "duracao": _r(duracao, 5), "laco": laco, "qps": QPS, "interpolacao": "catmullrom", "gatilhos": a.gatilhos,
-        "mistura": {"entra": a.entra, "sai": a.sai}, "cabeca": a.cabeca, "apoios": a.apoios, "espelhavel": a.espelhavel, "camada": a.camada,
+        "mistura": {"entra": a.entra, "sai": a.sai}, "cabeca": a.cabeca, "apoios": a.apoios, "ik": "alvos" if a.ik_alvos else "assado",
+        "espelhavel": a.espelhavel, "camada": a.camada,
         "ossos": ossos, "alvos": alvos,
     }
 

@@ -110,6 +110,15 @@ public final class AnimadorDaCriatura {
 		float wAtual = k;
 		float wAnterior = ant == null ? 0.0F : 1.0F - k;
 		float wBase = (s.atual.base() ? wAtual : 0.0F) + (ant != null && ant.base() ? wAnterior : 0.0F);
+		// a cadeia que a V2 remontou com os nomes do trailer (outra geometria): a rotação assada do trailer não soma nela (a soma de Euler sobre
+		// a pose de base dela não é uma rotação composta); fica a do fenótipo, e o IK dos alvos da ação a põe (o alvosDaAcao)
+		float[] guardadas = new float[s.fixas.length * 3];
+		for (int i = 0; i < s.fixas.length; i++) {
+			ModelPart p = e.partes[s.fixas[i]];
+			guardadas[3 * i] = p.xRot;
+			guardadas[3 * i + 1] = p.yRot;
+			guardadas[3 * i + 2] = p.zRot;
+		}
 		if (wBase > 1e-3F) {
 			base(modelo, s, andar, idade, wBase);
 		}
@@ -118,6 +127,12 @@ public final class AnimadorDaCriatura {
 		}
 		if (ant != null && !ant.base() && wAnterior > 1e-3F) {
 			tocar(modelo, ant, idade, wAnterior, criatura);
+		}
+		for (int i = 0; i < s.fixas.length; i++) {
+			ModelPart p = e.partes[s.fixas[i]];
+			p.xRot = guardadas[3 * i];
+			p.yRot = guardadas[3 * i + 1];
+			p.zRot = guardadas[3 * i + 2];
 		}
 		AcoesDaCriatura.Pronta debater = AcoesDaCriatura.primeira("fase:FUGINDO");
 		if (debater != null && s.wDebater > 1e-3F) {
@@ -137,8 +152,13 @@ public final class AnimadorDaCriatura {
 		}
 		double[] rRaiz = raiz >= 0 ? q.rotacao(raiz).clone() : new double[] {1, 0, 0, 0, 1, 0, 0, 0, 1};
 		double[] pRaiz = raiz >= 0 ? q.pivo(raiz).clone() : new double[3];
+		// o IK dos apoios vale com o peso da base e das ações que o pedem por baixo (o sem efeito; o debater é a fuga, por cima do andar)
+		float wApoios = wBase + (!s.atual.base() && s.atual.pronta().acao().apoios() ? wAtual : 0.0F)
+				+ (ant != null && !ant.base() && ant.pronta().acao().apoios() ? wAnterior : 0.0F);
+		if (wApoios > 1e-3F) {
+			apoios(e, s, criatura.genoma().passo(), rRaiz, pRaiz, Math.min(1.0F, wApoios));
+		}
 		if (wBase > 1e-3F) {
-			apoios(e, s, criatura.genoma().passo(), rRaiz, pRaiz, wBase);
 			soltos(e, s, semente, idade, rRaiz, wBase);
 		}
 		if (!s.atual.base()) {
@@ -319,20 +339,20 @@ public final class AnimadorDaCriatura {
 	}
 
 	/**
-	 * O IK das ações pelos {@code "alvos"} (o punho onde o trailer o punha) nas cadeias que NÃO são as do trailer (a V2 monta outra cadeia com
-	 * os mesmos nomes e outra geometria: a rotação assada da cadeia do trailer não leva o punho ao lugar). A cadeia do trailer fica com a
-	 * rotação assada (a do Blender, exata).
+	 * O IK das ações pelos {@code "alvos"} (o punho onde o assado o punha): em TODAS as cadeias na ação {@code "ik": "alvos"} (o JSON não
+	 * traz a rotação delas); nas outras, só nas cadeias que NÃO são as do trailer (a V2 monta outra cadeia com os mesmos nomes e outra
+	 * geometria: a rotação assada da cadeia do trailer não leva o punho ao lugar), e a do trailer fica com a rotação do Blender, exata.
 	 */
 	private static void alvosDaAcao(Estrutura e, Estado s, Tocando t, float agora, CriaturaDoVirus c, double[] rRaiz, double[] pRaiz, double peso) {
 		Acao a = t.pronta().acao(t.espelho());
-		if (a.alvos().isEmpty() || s.doTrailer.isEmpty()) {
+		if (a.alvos().isEmpty() || !a.ikDosAlvos() && s.doTrailer.isEmpty()) {
 			return;
 		}
 		float tempo = a.tempo((agora - t.inicio()) / 20.0F * t.escala(), segura(a, c));
 		float[] v = new float[3];
 		for (java.util.Map.Entry<String, float[][]> k : a.alvos().entrySet()) {
 			String enc = k.getKey();
-			if (s.doTrailer.getOrDefault(enc, true)) {
+			if (!a.ikDosAlvos() && s.doTrailer.getOrDefault(enc, true)) {
 				continue;
 			}
 			int[] cad = e.cadeias.get(enc);
@@ -458,6 +478,8 @@ public final class AnimadorDaCriatura {
 		List<String> soltos = List.of();
 		/** A cadeia de cada encaixe é a do trailer (o fenótipo e a árvore): a das ações fica com a rotação assada; a outra, com o IK dos alvos. */
 		Map<String, Boolean> doTrailer = Map.of();
+		/** As partes das cadeias que não são as do trailer (os segmentos e a mão): a ação assada não mexe nelas. */
+		int[] fixas = new int[0];
 		float ultimaIdade = Float.NaN;
 		double ultimoX;
 		double ultimoZ;
@@ -496,9 +518,26 @@ public final class AnimadorDaCriatura {
 				f = null;
 			}
 			Passada.Escolha esc = Passada.escolher(g, f, e::visivel);
+			// a cadeia do trailer pela GEOMETRIA da árvore (o fenótipo diz o que a V2 quer; a árvore, o que está montado)
+			Map<String, Boolean> geo = new HashMap<>();
+			for (String enc : esc.doTrailer().keySet()) {
+				geo.put(enc, e.doTrailer(enc));
+			}
 			this.apoios = Passada.fases(esc.apoios(), g.passo().ordem(), esc.manco(), semente);
 			this.soltos = esc.soltos();
-			this.doTrailer = esc.doTrailer();
+			this.doTrailer = Map.copyOf(geo);
+			List<Integer> fx = new ArrayList<>();
+			for (Map.Entry<String, Boolean> d : geo.entrySet()) {
+				int[] cad = e.cadeias.get(d.getKey());
+				Integer punho = e.punhos.get(d.getKey());
+				if (!d.getValue() && cad != null && punho != null) {
+					for (int i : cad) {
+						fx.add(i);
+					}
+					fx.add(punho);
+				}
+			}
+			this.fixas = fx.stream().mapToInt(Integer::intValue).toArray();
 			this.casas = new double[esc.apoios().size()][];
 			this.polos = new double[esc.apoios().size()][];
 			this.comprimentos = new double[esc.apoios().size()];
@@ -507,7 +546,7 @@ public final class AnimadorDaCriatura {
 			this.passos = new double[esc.apoios().size()];
 			for (int k = 0; k < esc.apoios().size(); k++) {
 				String enc = esc.apoios().get(k);
-				this.casas[k] = Passada.casa(enc, esc.doTrailer().getOrDefault(enc, true));
+				this.casas[k] = Passada.casa(enc, geo.getOrDefault(enc, true));
 				this.polos[k] = Passada.polo(enc, this.casas[k]);
 			}
 			this.escolherEspera();
@@ -713,6 +752,48 @@ public final class AnimadorDaCriatura {
 				porIndice[i] = partes.get(esq.nome(i));
 			}
 			return new Estrutura(esq, porIndice);
+		}
+
+		/**
+		 * A cadeia do encaixe é a do TRAILER: as pernas sempre; o braço, se tem o número de segmentos do trailer e cada pivô (o PartPose do
+		 * segmento no espaço do anterior, e o da mão) é o da peça {@code corpo_trailer} da biblioteca (as regras do leitor: −(o − po) em X e
+		 * Y, o − po em Z), a 0,05 px. A V2 que remonta a cadeia com os mesmos nomes muda os pivôs: aí a ação vai pelo IK dos alvos.
+		 */
+		boolean doTrailer(String encaixe) {
+			if (encaixe.startsWith("pe_")) {
+				return true;
+			}
+			int[] cad = this.cadeias.get(encaixe);
+			Integer punho = this.punhos.get(encaixe);
+			com.devilsden.criaturas.corpo.Peca corpo = BibliotecaDePecas.pecas().get(com.devilsden.criaturas.corpo.Receitas.CORPO);
+			if (cad == null || punho == null || corpo == null || !Ossos.ENCAIXES.contains(encaixe) || cad.length != Ossos.ossosDoBraco(encaixe)) {
+				return corpo == null;
+			}
+			Map<String, float[]> origens = new HashMap<>();
+			for (com.devilsden.criaturas.corpo.Peca.Grupo gr : corpo.grupos()) {
+				origens(gr, origens);
+			}
+			for (int k = 1; k <= cad.length; k++) {
+				String nome = k < cad.length ? Ossos.braco(encaixe, k + 1) : Ossos.mao(encaixe);
+				float[] o = origens.get(nome);
+				float[] po = origens.get(Ossos.braco(encaixe, k));
+				ModelPart parte = this.partes[k < cad.length ? cad[k] : punho];
+				if (o == null || po == null) {
+					return false;
+				}
+				net.minecraft.client.model.geom.PartPose ip = parte.getInitialPose();
+				if (Math.abs(ip.x + (o[0] - po[0])) > 0.05F || Math.abs(ip.y + (o[1] - po[1])) > 0.05F || Math.abs(ip.z - (o[2] - po[2])) > 0.05F) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		private static void origens(com.devilsden.criaturas.corpo.Peca.Grupo g, Map<String, float[]> saida) {
+			saida.put(g.nome(), g.origem());
+			for (com.devilsden.criaturas.corpo.Peca.Grupo f : g.filhos()) {
+				origens(f, saida);
+			}
 		}
 
 		/** A cadeia do encaixe existe e se vê (o 1º segmento, depois do fenótipo e da forma). */

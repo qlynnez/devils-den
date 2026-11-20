@@ -38,6 +38,8 @@ public final class Esqueleto {
 	final double[][] rot;
 	final double[][] mat;
 	final double[][] piv;
+	/** O seno de 8°: abaixo disso a junta é reta (sem plano de dobra). */
+	public static final double DOBRA_MINIMA = Math.sin(Math.toRadians(8.0));
 	private final double[] r9 = new double[9];
 	private final double[] m9 = new double[9];
 
@@ -249,11 +251,12 @@ public final class Esqueleto {
 		double cos = Math.max(-1.0, Math.min(1.0, (l1 * l1 + dd * dd - l2 * l2) / (2.0 * l1 * dd)));
 		double sen = Math.sqrt(Math.max(0.0, 1.0 - cos * cos));
 		double[] e = {j0[0] + l1 * (cos * dir[0] + sen * q[0]), j0[1] + l1 * (cos * dir[1] + sen * q[1]), j0[2] + l1 * (cos * dir[2] + sen * q[2])};
-		double[] g1 = arco(menos(jm, j0), menos(e, j0), 1.0);
-		if (g1 != null) {
-			this.girarNoMundo(segmentos[0], g1);
-			this.calcular();
-		}
+		// a parte de cima gira pelo PLANO DE DOBRA, não pelo arco mais curto: o plano da cadeia como está (o ombro, o cotovelo e o punho) vai
+		// para o plano da solução (o ombro, o cotovelo novo e o alvo). O arco mais curto perto de 180° (a cadeia pendurada para trás e o
+		// cotovelo para a frente) deixava o giro em volta do braço solto: a dobra virava de um quadro para o outro.
+		double[] g1 = alinhar(menos(jm, j0), cruz(menos(jm, j0), menos(jw, jm)), menos(e, j0), cruz(menos(e, j0), menos(t, e)), polo);
+		this.girarNoMundo(segmentos[0], g1);
+		this.calcular();
 		double[] jm2 = this.piv[segmentos[m]];
 		double[] jw2 = this.piv[punho];
 		double[] g2 = arco(menos(jw2, jm2), menos(t, jm2), 1.0);
@@ -267,7 +270,8 @@ public final class Esqueleto {
 	/**
 	 * A normal do plano de dobra de cada junta de uma cadeia (os pivôs dos segmentos e o punho): o produto vetorial dos dois pedaços em volta da
 	 * junta (o {@code checar_movimento} do trailer). Uma normal que inverte de um quadro ao outro (o produto escalar &lt; −0,3) é o braço que
-	 * "virou". A junta reta (o pedaço curto demais) dá 0.
+	 * "virou". A junta quase reta (dobrada menos de 8°: o seno abaixo de {@link #DOBRA_MINIMA}) dá 0: o plano dela não existe, e a normal
+	 * pula com qualquer meio grau (a perna esticada de pé).
 	 */
 	public double[][] normais(int[] segmentos, int punho) {
 		int n = segmentos.length;
@@ -278,9 +282,11 @@ public final class Esqueleto {
 		pts[n] = this.piv[punho].clone();
 		double[][] s = new double[Math.max(0, n - 1)][];
 		for (int k = 1; k < n; k++) {
-			double[] c = cruz(menos(pts[k], pts[k - 1]), menos(pts[k + 1], pts[k]));
+			double[] a = menos(pts[k], pts[k - 1]);
+			double[] b = menos(pts[k + 1], pts[k]);
+			double[] c = cruz(a, b);
 			double l = norma(c);
-			s[k - 1] = l > 1e-5 ? new double[] {c[0] / l, c[1] / l, c[2] / l} : new double[3];
+			s[k - 1] = l > DOBRA_MINIMA * norma(a) * norma(b) && l > 1e-9 ? new double[] {c[0] / l, c[1] / l, c[2] / l} : new double[3];
 		}
 		return s;
 	}
@@ -353,6 +359,40 @@ public final class Esqueleto {
 			e = new double[] {e[0] / le, e[1] / le, e[2] / le};
 		}
 		return eixoAngulo(e, ang);
+	}
+
+	/**
+	 * A rotação que leva o par (a direção {@code u}, a normal {@code w} do plano) ao par ({@code u2}, {@code w2}): as bases ortonormais
+	 * [u, w × u, w] e [u2, w2 × u2, w2]. A normal curta demais (a cadeia reta, o braço esticado) vira u × polo (o mesmo lado nos dois).
+	 */
+	static double[] alinhar(double[] u, double[] w, double[] u2, double[] w2, double[] polo) {
+		double[] a = normal(u);
+		double[] b = normal(u2);
+		double[] wa = plano(w, a, polo);
+		double[] wb = plano(w2, b, polo);
+		double[] va = cruz(wa, a);
+		double[] vb = cruz(wb, b);
+		// R = [b vb wb]·[a va wa]ᵀ
+		double[] r = new double[9];
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				r[3 * i + j] = b[i] * a[j] + vb[i] * va[j] + wb[i] * wa[j];
+			}
+		}
+		return r;
+	}
+
+	private static double[] plano(double[] w, double[] u, double[] polo) {
+		double[] p = perpendicular(w, u);
+		if (norma(w) < 1e-6 * Math.max(1.0, norma(u))) {
+			p = perpendicular(cruz(u, polo), u);
+		}
+		return p;
+	}
+
+	private static double[] normal(double[] v) {
+		double l = norma(v);
+		return l < 1e-12 ? new double[] {0.0, 1.0, 0.0} : new double[] {v[0] / l, v[1] / l, v[2] / l};
 	}
 
 	/** O pedaço de v perpendicular a d (unitário), normalizado; se v é paralelo a d, um perpendicular qualquer. */

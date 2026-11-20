@@ -10,6 +10,7 @@ o fim do levantar igual ao começo do rastejar; o laço do atordoado fecha. A ne
 do JUnit (o AcoesDaCriaturaTest e o PassadaTest), na conta do jogo.
 """
 import json
+import math
 import os
 import sys
 
@@ -91,9 +92,10 @@ def test_o_json_contra_o_assado(tr, assado, jsons):
 def test_sem_o_giro_nem_a_quebra_do_trailer(jsons):
     """O contrato da V2: o giro da cabeça (100° no rastejar) e a quebra do tronco_b (38, 28, 24) vêm do genoma, não das ações."""
     # o giro do trailer é o ry dele, em volta do eixo de trás: no jogo, o zRot (o 3º ângulo; C·Ry·Cᵀ = Rz)
-    for nome, teto in (("rastejar", 12.0), ("espera", 12.0), ("bote", 40.0), ("aviso", 75.0)):
+    for nome, teto in (("rastejar", 12.0), ("espera", 12.0), ("bote", 50.0), ("aviso", 75.0)):
         cab = jsons[nome]["ossos"]["cabeca"]["rotacao"]
-        assert max(abs(q[3]) for q in cab) < teto, nome            # o aviso gira por cima até ~72 (o 2º tranco: 101 → 172 no trailer)
+        # o bote endireita a cabeça (o trailer: de 100 a 55, "a cabeça endireita para a frente"); o aviso gira por cima até ~72 (o 2º tranco)
+        assert max(abs(q[3]) for q in cab) < teto, nome
         tb = jsons[nome]["ossos"].get("tronco_b", {}).get("rotacao", [[0, 0, 0, 0]])
         assert max(max(abs(x) for x in q[1:]) for q in tb) < 35.0, nome
 
@@ -114,4 +116,7 @@ def test_as_pontas_das_acoes_novas(tr, assado):
     at = assado["acoes"]["atordoado"]
     i0, i1 = 11, 47
     for osso, v in at["rotacao"].items():
-        assert v[i0] == pytest.approx(v[i1], abs=0.05), osso
+        # a MESMA rotação (o braço perto do cardã passa a outro Euler equivalente no caminho: o desenrolado segue o caminho)
+        a = CP.rot_do_jogo(*(math.radians(c) for c in v[i0]))
+        b = CP.rot_do_jogo(*(math.radians(c) for c in v[i1]))
+        assert abs(a - b).max() < 1e-3, osso

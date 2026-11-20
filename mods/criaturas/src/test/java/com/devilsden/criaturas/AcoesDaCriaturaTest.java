@@ -159,6 +159,25 @@ class AcoesDaCriaturaTest {
 			ep.reiniciar();
 			ep.somar(a, t, 1.0);
 			ep.esq.calcular();
+			if (a.ikDosAlvos()) {
+				// as cadeias pelo IK do jogo até os alvos assados (o AnimadorDaCriatura.alvosDaAcao)
+				int raiz = ep.esq.indice("raiz");
+				double[] rr = ep.esq.rotacao(raiz).clone();
+				double[] pr = ep.esq.pivo(raiz).clone();
+				float[] v = new float[3];
+				for (Map.Entry<String, float[][]> k : a.alvos().entrySet()) {
+					int[] cad = ep.cadeia(k.getKey());
+					int punho = ep.punho(k.getKey());
+					if (cad == null || punho < 0 || !ep.visivel(ep.esq.nome(cad[0]))) {
+						continue;
+					}
+					LeitorDeAcoes.avaliar(k.getValue(), t, v);
+					double[] w = Esqueleto.aplicar(rr, new double[] {v[0], v[1], v[2]});
+					double[] alvo = {pr[0] + w[0], pr[1] + w[1], pr[2] + w[2]};
+					double[] polo = Esqueleto.aplicar(rr, Passada.polo(k.getKey(), Passada.casa(k.getKey(), true)));
+					ep.esq.ik(cad, punho, alvo, polo, 1.0);
+				}
+			}
 			for (String enc : CADEIAS) {
 				int[] cad = ep.cadeia(enc);
 				int punho = ep.punho(enc);
