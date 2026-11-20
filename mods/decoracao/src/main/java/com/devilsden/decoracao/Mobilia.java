@@ -380,15 +380,29 @@ public enum Mobilia {
 			ARMARIO_DE_ACO, CRIADO_MUDO, GUARDA_ROUPA, GELADEIRA, GAVETEIRO, ARMARIO_DE_COZINHA, ARMARIO_DE_ARMAS, ARMARIO_DE_BOMBEIRO,
 			BANCADA_DE_FERRAMENTAS, TAMBOR);
 
-	/** Tem o inventário (abre como baú)? */
+	/**
+	 * Tem o inventário (abre na tela)? Desde a R-A2 da Alpha (19/11/2026), quem diz é o GuardaDaMobilia (o jeito GUARDADO), que parte da
+	 * lista de antes ({@link #naListaDosGuardados}); hoje os dois dão o mesmo.
+	 */
 	public boolean guardado() {
+		return GuardaDaMobilia.temFicha(this);
+	}
+
+	/**
+	 * Está na LISTA DOS GUARDADOS de antes (o GUARDADOS da 3ª leva e as fichas das frentes, os GUARDADOS_*)? O ponto de partida do
+	 * GuardaDaMobilia (a R-A2): os de hoje, com 27 lugares. Os novos entram pelo GuardaDaMobilia (a L1), não aqui.
+	 */
+	boolean naListaDosGuardados() {
 		return GUARDADOS.contains(this) || GUARDADOS_1D.contains(this) || GUARDADOS_1F.contains(this) || GUARDADOS_2S.contains(this)
 				|| GUARDADOS_2A.contains(this) || GUARDADOS_3D.contains(this) || GUARDADOS_4A.contains(this) || GUARDADOS_4S.contains(this)
 				|| GUARDADOS_4D.contains(this);
 		// a 3I não tem guardado novo
 	}
 
-	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
+	/**
+	 * Os de madeira (e os de pano e de papel): o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere), a dureza e a cor do mapa;
+	 * desde a R-A2 da Alpha (19/11/2026), o som sai do MateriaisDaMobilia, que parte daqui (a madeira é MADEIRA; o resto, METAL_AGUDO).
+	 */
 	private static final Set<Mobilia> DE_MADEIRA = Set.of(MESA_DE_ESCRITORIO, MESA_DE_BAIA, PAPELADA, BALCAO,
 			BALCAO_COM_CAIXA, BANQUINHO, BANCA_DE_CAIXOTES,
 			// a 2ª leva
@@ -406,7 +420,7 @@ public enum Mobilia {
 			// a parte 2 (a frente 2D, 17/10/2026): as folhas soltas e os livros caídos
 			PAPEIS_ESPALHADOS, LIVROS_CAIDOS);
 
-	/** De madeira (o som de madeira e o machado)? */
+	/** De madeira (o machado, a dureza e a cor do mapa; o som, pelo MateriaisDaMobilia)? */
 	public boolean madeira() {
 		return DE_MADEIRA.contains(this) || DE_MADEIRA_1D.contains(this) || DE_MADEIRA_1F.contains(this) || DE_MADEIRA_2S.contains(this)
 				|| DE_MADEIRA_2A.contains(this) || DE_MADEIRA_3I.contains(this) || DE_MADEIRA_3D.contains(this) || DE_MADEIRA_4A.contains(this)

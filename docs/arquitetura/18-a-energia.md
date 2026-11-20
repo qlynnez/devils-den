@@ -1,6 +1,6 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 10/11/2026
+atualizado: 19/11/2026
 cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
@@ -72,7 +72,7 @@ combina com o furto de cabo. Tudo o que não está entre aspas é proposta do ag
   vértice e a luz, a tira que vai e volta), cinza-escuro, de 1/16 de bloco (os cabos da linha, 1/10; o para-raios, 0,065), com a luz de cada
   ponta. A ponta que faltou: o meio-vão cujo poste da outra ponta está num chunk carregado e não tem o bloco do alto da rede (a um bloco
   para cima ou para baixo) vira o pendurado. `shouldRenderOffScreen` verdadeiro, a `GuardaDoQuadro` com a caixa dos fios, até 128 blocos nos
-  postes e 256 nas torres.
+  postes e 256 nas torres (desde a R-A2 da Alpha, 19/11/2026, vezes o fator `FIOS` do `Desenho` do núcleo, que a G3 escreve; hoje 1,0).
 
 ### A base 7 dos fios (a decoração parte 3, a frente 2B, 30/10/2026)
 

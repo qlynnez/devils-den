@@ -5,6 +5,7 @@ import com.devilsden.carros.PinturasDeAviao;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.bloco.CarroBlockEntity;
+import com.devilsden.nucleo.client.Desenho;
 import com.devilsden.ruinas.client.GuardaDoQuadro;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -320,21 +321,24 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		return true;
 	}
 
+	/** A distância dos veículos vezes o fator do Desenho do núcleo (a R-A2 da Alpha; hoje 1,0: os 128 de sempre). */
 	@Override
 	public int getViewDistance() {
-		return DISTANCIA;
+		return Desenho.distancia(Desenho.Tipo.VEICULO, DISTANCIA);
 	}
 
 	/**
 	 * Desenhar? O avião conta do meio dele (o grupo da ficha), até DISTANCIA_DO_AVIAO; os outros, do meio do bloco, até DISTANCIA (o
-	 * de antes).
+	 * de antes). Desde a R-A2 da Alpha (19/11/2026), as duas distâncias vezes o fator do tipo no Desenho do núcleo (o AVIAO e o VEICULO; a G3
+	 * escreve pelo degrau da qualidade gráfica; hoje 1,0: as distâncias de sempre). A exceção do raio não muda com o fator (é o tamanho do
+	 * desenho, não a distância).
 	 */
 	@Override
 	public boolean shouldRender(CarroBlockEntity be, Vec3 camera) {
 		if (be.tipo().aviao() && be.grupo() != null) {
-			return meio(be).closerThan(camera, DISTANCIA_DO_AVIAO);
+			return meio(be).closerThan(camera, Desenho.distancia(Desenho.Tipo.AVIAO, (double) DISTANCIA_DO_AVIAO));
 		}
 		// a exceção do raio (a base 9): a parte só de desenho que passa dos 10 m aparece de mais longe
-		return Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, DISTANCIA + be.tipo().desenho / 16.0);
+		return Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, Desenho.distancia(Desenho.Tipo.VEICULO, (double) DISTANCIA) + be.tipo().desenho / 16.0);
 	}
 }

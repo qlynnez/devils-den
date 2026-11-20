@@ -144,8 +144,9 @@ escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina
 - **Os testes sem o jogo:** `gradlew.bat :criaturas:test` (a janela com os saltos do relógio, o genoma, a semente que volta igual, a
   máquina, os ossos contra o `.bbmodel`, o desenho a 96, o cone, os eventos).
 - **O GameTest:** `gradlew.bat :dev:runGametest` (o trem, depois do build); os 10 da `GameTestsV0` (os 4 do pedido: atordoa e volta, o
-  `/kill` remove, a cama, o barco; e o tipo sem disco e os atributos, as imunidades, o não some longe, o "viu", os comandos, o Pacífico num
-  lote só dele).
+  `/kill` remove, a cama, o barco; e o tipo sem disco e os atributos, as imunidades, o não some longe, o "viu", os comandos; o Pacífico, o
+  "viu" e o não some longe num lote só de cada um: com as metas da caça da V4, a criatura de um teste caça o jogador em sobrevivência de
+  outro).
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v0` (o roteiro `alpha-v0`: o meio-dia e a meia-noite, o salto de 2.000 blocos,
   o `/time set day`, a regra, o Pacífico, a vitrine a 40, 64 e 94 blocos com a "Distância das entidades" em 50%) e depois
   `python lab/entidades_no_save.py <save> devilsden_criaturas` (sai com 1 se alguma criatura foi gravada).
@@ -171,8 +172,11 @@ escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina
 | os testes sem o jogo (`:criaturas:test`) | 23 de 23 (as 5 classes); o `SaisTest` e o `RoteiroTest` do dev verdes |
 | o GameTest (`:dev:runGametest`, 20/11/2026 01:30) | "All 12 required tests passed": os 2 da fumaça da R-A1 e os 10 da V0 (o 1º pedido, o `oViu`, falhou porque o teste virava o corpo e não a cabeça do jogador: o olhar é o `yHeadRot`; consertado no teste) |
 
-A vitrine a 64 e a 94 blocos com o rastreio consertado (o `RastreioDaCriaturaMixin`) é a prova da rodada 2 (o mesmo roteiro), na fila da
-pista depois da rodada 1.
+**A rodada 2** (o mesmo roteiro, com o rastreio consertado e o main de 20/11/2026, das 02:57 às 03:03) repetiu tudo: 0 ao meio-dia; 1 à
+meia-noite; a recriada no salto, com a mesma semente; 0 na volta; o `/time set day`, o `desligar` e o Pacífico zerando; as 6 vezes a 54,1,
+24,7, 24,0, 37,3, 32,2 e 59,6 blocos; 0 outros mobs. Nos `entities/*.mca`, 13 `minecraft:falling_block` (a areia caindo; e a prova de que o
+leitor conta entidade gravada) e 0 `devilsden_criaturas:*`. **E a vitrine aparece inteira a 64 e a 94 blocos com a "Distância das
+entidades" em 50%** (as 6 criaturas nas duas fotos, `v0_vitrine_64.png` e `v0_vitrine_94.png`): o rastreio fixo funciona.
 
 ## 2. O corpo (a V1)
 

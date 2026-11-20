@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_pao",
+          "weight": 2000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_batata",
+          "weight": 2000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_cenoura",
+          "weight": 1500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_maca",
+          "weight": 1500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_alga",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_biscoito",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_couro",
+          "weight": 500
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "devilsden_ruinas:carga/so_podre",
+          "weight": 500
+        }
+      ]
+    }
+  ]
+}
