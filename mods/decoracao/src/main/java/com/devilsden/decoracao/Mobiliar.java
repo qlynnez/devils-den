@@ -126,6 +126,23 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	@Override
 	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		// a L1 da Alpha (20/11/2026): a REDE DE SEGURANÇA no fim do chunk, também depois de uma exceção (o finally)
+		Rede rede = new Rede();
+		boolean fez = false;
+		try {
+			fez = mobiliar(level, x0, z0, rodovias, rede);
+		} finally {
+			try {
+				fez |= rede(level, x0, z0, rede);
+			} catch (RuntimeException e) {
+				avisar(x0, z0, e);
+			}
+		}
+		return fez;
+	}
+
+	/** O chunk inteiro (o de antes da L1): os prédios, o lixo, a indústria, as bases e o metrô. */
+	private static boolean mobiliar(WorldGenLevel level, int x0, int z0, Rodovias rodovias, Rede rede) {
 		List<Planta> plantas = rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		Map<Long, Set<Long>> veiculos = new HashMap<>();
@@ -139,10 +156,13 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 				try {
 					for (Guardados.Guardado g : guardadosDoPredio(rodovias, planta, p)) {
 						if (g.x() >= x0 && g.x() <= x0 + 15 && g.z() >= z0 && g.z() <= z0 + 15) {
+							// a L1: o lugar que a troca tentou (a rede diz o porquê do baú que sobrar ali)
+							rede.tentados.add(BlockPos.asLong(g.x(), g.y(), g.z()));
 							fez |= trocarGuardado(level, pos, g);
 						}
 					}
 				} catch (RuntimeException e) {
+					rede.excecao = true;
 					avisar(x0, z0, e);
 				}
 				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM) {
@@ -160,11 +180,13 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					continue;
 				}
 				try {
+					// a L1 da Alpha (20/11/2026): o lugar do loot dos fechados do prédio (o nível do tipo, a chance do estado, o cômodo saqueado)
+					LootDoPredio loot = lootDoPredio(rodovias, planta, p, mobiliado);
 					for (Interiores.Movel m : mobiliado.moveis()) {
 						if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
 							continue;
 						}
-						fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+						fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 					}
 					// os emprestados da parte 2 (a luminária do metrô, o varal, a mala), depois dos móveis
 					for (Interiores.Emprestado e : mobiliado.emprestados()) {
@@ -175,7 +197,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					// a onda 2 (a frente 2A, 31/10/2026): a mancha de óleo e os calços nas baias vazias do quartel (o contrato das baias da 2C)
 					for (Interiores.Movel m : InterioresDaEmergencia.manchasNasBaias(rodovias, planta, p)) {
 						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
-							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 						}
 					}
 					// a onda 3 (a frente 3D, 05/11/2026): o que a 3D põe na calçada da frente (a base 3 da 3I): a cadeira de fio da casa da vila, o
@@ -183,27 +205,27 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					List<Interiores.Movel> da3D = Interiores3D.daCalcada(rodovias, planta, p, mobiliado);
 					for (Interiores.Movel m : da3D) {
 						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
-							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 						}
 					}
 					// a onda 4 (a frente 4A, 06/11/2026): a lixeira seletiva na calçada da frente do mercado, fora das células da 3I e da 3D
 					for (Interiores.Movel m : Rua4A.daCalcada(rodovias, planta, p, da3D)) {
 						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
-							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 						}
 					}
 					// a onda 4 (a frente 4D, 13/11/2026): o lixo acumulado no térreo aberto da torre e do shopping (o corte 5: a vitrine estilhaçada do
 					// lado do vento), nas células livres coladas nela
 					for (Interiores.Movel m : Rua4D.noTerreo(rodovias, planta, p, mobiliado)) {
 						if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
-							fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+							fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 						}
 					}
 					// a 4A (10/11/2026): o macaco erguido debaixo da asa do avião do hangar (a conta do mundo: o plano dos aviões dos Carros)
 					if (planta instanceof com.devilsden.ruinas.cidade.PlantaDoAeroporto aeroporto && p.tipo() == Predio.Tipo.HANGAR) {
 						for (Interiores.Movel m : Aeroporto4A.debaixoDasAsas(rodovias, aeroporto, p)) {
 							if (m.x() >= x0 && m.x() <= x0 + 15 && m.z() >= z0 && m.z() <= z0 + 15) {
-								fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+								fez |= por(level, pos, m, rodovias, veiculos, x0, z0, loot.de(m));
 							}
 						}
 					}
@@ -271,12 +293,121 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(qual).estado(g.rumo(), g.estado(), variante), 2)) {
 			return false;
 		}
+		// a L1 da Alpha (20/11/2026): a tabela de um dos 14 (a categoria do prédio) vira a do papel do achado do móvel no mesmo nível, com a
+		// mesma semente (o saqueado, sem tabela, fica vazio)
+		conteudo = LootNosMoveis.trocarTabela(conteudo, qual, level.getSeed(), g.x(), g.y(), g.z());
 		if (!conteudo.isEmpty() && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
 			// o load lê a tabela e a semente (sorteio na primeira abertura) ou os itens, como o jogo grava; nunca o getItem aqui (o
 			// unpackLootTable sem o mundo do bloco quebra na geração)
 			novo.load(conteudo);
 		}
 		return true;
+	}
+
+	/** O que a troca do chunk deixou para a rede de segurança dizer o porquê: os lugares que ela tentou e se caiu numa exceção. */
+	private static final class Rede {
+		final Set<Long> tentados = new HashSet<>();
+		boolean excecao;
+	}
+
+	/**
+	 * A REDE DE SEGURANÇA (a L1 da Alpha jogável, 20/11/2026; o dono: "Não existem mais esses baús no mapa"): no fim do Mobiliar de cada
+	 * chunk (também depois de uma exceção), os blocos com ficha do chunk (os da geração, com a ficha pendente "DUMMY"); todo baú, baú com
+	 * armadilha ou barril do jogo que sobrou vira o GAVETEIRO (o barril, o TAMBOR), virado como ele, com a gravação inteira (a tabela
+	 * trocada como na troca); o log diz onde e por quê. A troca de hoje não deixou baú nas amostras da L0: a rede é para o caso que falha.
+	 */
+	private static boolean rede(WorldGenLevel level, int x0, int z0, Rede rede) {
+		boolean fez = false;
+		for (BlockPos p : level.getChunk(x0 >> 4, z0 >> 4).getBlockEntitiesPos()) {
+			BlockState antes = level.getBlockState(p);
+			boolean barril = antes.getBlock() instanceof BarrelBlock;
+			if (!barril && !(antes.getBlock() instanceof ChestBlock) || !level.ensureCanWrite(p)) {
+				continue;
+			}
+			Mobilia qual = daRede(barril);
+			int rumo = rumoDaRede(antes);
+			BlockEntity velho = level.getBlockEntity(p);
+			CompoundTag conteudo = LootNosMoveis.trocarTabela(paraOGuardado(velho == null ? null : velho.saveWithoutMetadata()), qual,
+					level.getSeed(), p.getX(), p.getY(), p.getZ());
+			String porque = rede.tentados.contains(p.asLong()) ? "a troca tentou e não trocou ali"
+					: rede.excecao ? "a troca do chunk caiu numa exceção" : "fora dos guardados do desenho";
+			level.getChunk(p).removeBlockEntity(p);
+			if (!level.setBlock(p, BlocosDaDecoracao.bloco(qual).estado(rumo, LootNosMoveis.estadoDaRede(level.getSeed(), p.getX(), p.getY(),
+					p.getZ())), 2)) {
+				DevilsDenDecoracao.LOGGER.warn("[{}] a rede não conseguiu trocar o {} em ({}, {}, {}) ({})", DevilsDenDecoracao.MOD_ID,
+						antes.getBlock(), p.getX(), p.getY(), p.getZ(), porque);
+				continue;
+			}
+			if (!conteudo.isEmpty() && level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity novo) {
+				novo.load(conteudo);
+			}
+			DevilsDenDecoracao.LOGGER.warn("[{}] a rede trocou o {} em ({}, {}, {}) pelo {}: {}", DevilsDenDecoracao.MOD_ID, antes.getBlock(),
+					p.getX(), p.getY(), p.getZ(), qual, porque);
+			fez = true;
+		}
+		return fez;
+	}
+
+	/** O móvel da rede no lugar do contêiner do jogo: o barril vira o tambor; o baú (e o com armadilha), o gaveteiro. */
+	static Mobilia daRede(boolean barril) {
+		return barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
+	}
+
+	/** O rumo do móvel da rede: o da frente do baú ou do barril deitado (o barril em pé, o norte). */
+	static int rumoDaRede(BlockState s) {
+		return rumoDaRede(s.hasProperty(ChestBlock.FACING) ? s.getValue(ChestBlock.FACING)
+				: s.hasProperty(BarrelBlock.FACING) ? s.getValue(BarrelBlock.FACING) : Direction.NORTH);
+	}
+
+	/** O rumo do móvel (0 norte, 1 leste, 2 sul, 3 oeste) que olha para 'frente'; para cima e para baixo, o norte. */
+	static int rumoDaRede(Direction frente) {
+		for (int r = 0; r < 4; r++) {
+			if (BlocoMovel.direcao(r) == frente) {
+				return r;
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * O lugar do loot dos fechados de um prédio (a L1): o do tipo e do estado (LootNosMoveis.doPredio) e, nas células do cômodo da cena
+	 * saqueada (a sala, o mercado, a farmácia) e na vendinha saqueada, a chance dos saqueados.
+	 */
+	record LootDoPredio(LootNosMoveis.Lugar lugar, Set<Long> saqueadas, boolean todoSaqueado) {
+		LootNosMoveis.Lugar de(Interiores.Movel m) {
+			return this.todoSaqueado || this.saqueadas.contains(BlockPos.asLong(m.x(), m.y(), m.z()))
+					? this.lugar.comChance(LootNosMoveis.CHANCE_NOS_SAQUEADOS) : this.lugar;
+		}
+	}
+
+	private static LootDoPredio lootDoPredio(Rodovias rodovias, Planta planta, Predio p, Interiores.Mobiliado mobiliado) {
+		return lootDoPredio(p, () -> rodovias.volume(p, planta.explosoes()), mobiliado);
+	}
+
+	/**
+	 * O mesmo, sem o jogo (o teste): o volume só é lido no prédio com a cena saqueada (rara), para achar as células do cômodo dela (o x, o y
+	 * do piso e o z do mundo).
+	 */
+	static LootDoPredio lootDoPredio(Predio p, java.util.function.Supplier<com.devilsden.ruinas.cidade.Volume> volume,
+			Interiores.Mobiliado mobiliado) {
+		LootNosMoveis.Lugar lugar = LootNosMoveis.doPredio(p);
+		// a vendinha saqueada (12% das vendinhas: o 1º sorteio das receitas, Interiores.receitas)
+		boolean vendinha = Ambiente.doTipo(p.tipo()) == Ambiente.VENDINHA
+				&& new java.util.SplittableRandom(Povoados.mistura(p.semente() ^ Interiores.SAL)).nextDouble() < Interiores.SAQUEADA;
+		Interiores.Cena cena = mobiliado.cena();
+		if (cena != Interiores.Cena.SALA_SAQUEADA && cena != Interiores.Cena.MERCADO_SAQUEADO && cena != Interiores.Cena.FARMACIA_SAQUEADA
+				|| mobiliado.comodoDaCena() < 0) {
+			return new LootDoPredio(lugar, Set.of(), vendinha);
+		}
+		Set<Long> celulas = new HashSet<>();
+		List<Comodos.Comodo> comodos = Interiores.comodos(p, volume.get());
+		if (mobiliado.comodoDaCena() < comodos.size()) {
+			Comodos.Comodo c = comodos.get(mobiliado.comodoDaCena());
+			for (int i : c.celulas) {
+				celulas.add(BlockPos.asLong(p.x0() + i % c.largura, p.piso() + c.y, p.z0() + i / c.largura));
+			}
+		}
+		return new LootDoPredio(lugar, Set.copyOf(celulas), vendinha);
 	}
 
 	/**
@@ -348,6 +479,8 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 				if (r[0] > x0 + 15 || r[2] < x0 || r[1] > z0 + 15 || r[3] < z0) {
 					continue;
 				}
+				// a L1 da Alpha (20/11/2026): o loot dos fechados da obra (o T1 do galpão, a chance do estado da obra)
+				LootNosMoveis.Lugar lugar = new LootNosMoveis.Lugar(LootNosMoveis.NIVEL_DA_INDUSTRIA, LootNosMoveis.chance((Double) o[2]));
 				for (Interiores.Movel m : daObra(c, (InterioresDaIndustria.DeQue) o[1], (Double) o[2])) {
 					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15 || m.mobilia().duplo()) {
 						continue;
@@ -355,6 +488,8 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculos);
 					if (y != Integer.MIN_VALUE) {
 						level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+						// a variante da lista (o retoque da 3I a põe depois, no mesmo bloco: a ficha fica)
+						LootNosMoveis.gravar(level, pos.immutable(), m.mobilia(), m.estado(), m.variante(), lugar);
 						fez = true;
 					}
 				}
@@ -549,33 +684,48 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		return veiculos.computeIfAbsent(BlockPos.asLong(cx, 0, cz), k -> veiculos(rodovias, cx, cz));
 	}
 
+	/**
+	 * Põe o móvel do prédio (o porNoLugar) e, desde a L1 da Alpha (20/11/2026), grava o loot do fechado na ficha dele (o LootNosMoveis, no
+	 * 'lugar' do prédio; null: nenhum).
+	 */
 	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
+			Map<Long, Set<Long>> veiculos, int x0, int z0, LootNosMoveis.Lugar lugar) {
+		int y = porNoLugar(level, pos, m, rodovias, veiculos, x0, z0);
+		if (y == Integer.MIN_VALUE) {
+			return false;
+		}
+		LootNosMoveis.gravar(level, new BlockPos(m.x(), y, m.z()), m.mobilia(), m.estado(), m.variante(), lugar);
+		return true;
+	}
+
+	/** Põe o móvel do prédio no mundo; devolve o y do bloco dele (o da ficha, no de dois blocos a cabeceira), ou Integer.MIN_VALUE. */
+	private static int porNoLugar(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
 			Map<Long, Set<Long>> veiculos, int x0, int z0) {
 		// a 3D (05/11/2026): o de parede caído no chão (o armário aéreo com os cacos) vai no chão, como os outros do chão
 		if (m.mobilia().naParede() && !m.mobilia().noChaoNaVariante(m.variante())) {
-			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
+			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0) ? m.y() + 1 : Integer.MIN_VALUE;
 		}
 		// a 3D: o cordão das bandeirinhas no ar (de um apoio ao outro: a conta já conferiu os apoios no Volume); o embolado no chão vai no chão
 		if (m.mobilia() == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(m.variante())) {
-			return porNoAr(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
+			return porNoAr(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z())) ? m.y() : Integer.MIN_VALUE;
 		}
 		// a base 1 (a frente 2S, 30/10/2026): o pendurado no teto (o tombado dele é o caído no chão: vai como os outros)
 		if (m.mobilia().noTeto() && m.estado() != Mobilia.Estado.TOMBADO) {
 			// a base 2 (a frente 2A, 31/10/2026): o pendurado de parede (o painel no alto da parede, a placa na parede), pela variante
 			if (m.mobilia().naParedeNaVariante(m.variante())) {
-				return porNaParedeAlta(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
+				return porNaParedeAlta(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0) ? m.y() : Integer.MIN_VALUE;
 			}
-			return porNoTeto(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()));
+			return porNoTeto(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z())) ? m.y() : Integer.MIN_VALUE;
 		}
 		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		if (y == Integer.MIN_VALUE) {
-			return false;
+			return Integer.MIN_VALUE;
 		}
 		// o quadro (a 4ª leva) também confere a parede no bloco DELE (a parte 2, 17/10/2026): a receita olha a parede do piso, e em 35% dos
 		// quadros (739 de 2.094 na amostra do InterioresTest) o bloco de cima é a janela, o vidro ou o vão: o quadro ficava no ar, na frente dela.
 		// A conta já o tira (Interiores.parteDois, no Volume); aqui é a rede, só no chunk deste (a revisão da 2D)
 		if (m.mobilia().noBlocoDeCima() && !paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
-			return false;
+			return Integer.MIN_VALUE;
 		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
 		BlockState estado = bloco.estado(m.rumo(), m.estado(), m.variante());
@@ -589,19 +739,19 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			// conferia o ar da outra, e a segunda achava a primeira já posta: saía meia cama. O Interiores só deixa o duplo dentro de um
 			// chunk; se ainda assim a outra metade cair fora deste, nenhuma entra.
 			if (m.pes()) {
-				return false;
+				return Integer.MIN_VALUE;
 			}
 			int ox = m.x() + DX[m.rumo() & 3];
 			int oz = m.z() + DZ[m.rumo() & 3];
 			if (ox < x0 || ox > x0 + 15 || oz < z0 || oz > z0 + 15 || !cabe(level, pos, ox, m.y(), oz, veiculosEm(rodovias, veiculos, ox, oz))) {
-				return false;
+				return Integer.MIN_VALUE;
 			}
 			level.setBlock(pos.set(m.x(), m.y(), m.z()), estado.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.CABECEIRA), 2);
 			level.setBlock(pos.set(ox, m.y(), oz), estado.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
-			return true;
+			return m.y();
 		}
 		level.setBlock(pos.set(m.x(), y, m.z()), estado, 2);
-		return true;
+		return y;
 	}
 
 	/**
