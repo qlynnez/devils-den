@@ -169,6 +169,7 @@ class PassadaTest {
 				Map<String, double[][]> pontosAntes = new TreeMap<>();
 				double[] a = new double[4];
 				Map<String, Boolean> pisa = new java.util.HashMap<>();
+				Map<String, double[]> lados = new java.util.HashMap<>();
 				for (int q = 0; q <= quadros; q++) {
 					double u = vPx * (q / 60.0) / dVolta;
 					ep.reiniciar();
@@ -212,7 +213,7 @@ class PassadaTest {
 						double[] polo = Esqueleto.aplicar(rr, Passada.polo(apo.encaixe(), casa));
 						double longe = Esqueleto.dist(alvo, ep.esq.pivo(cad[0]));
 						double[] l12 = partes(ep.esq, cad, punho);
-						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0);
+						double erro = ep.esq.ik(cad, punho, alvo, polo, 1.0, lados.computeIfAbsent(apo.encaixe(), k -> new double[3]));
 						// alcançável: nem longe demais (a cadeia esticada) nem perto demais (a parte maior dobrada sobre a menor)
 						if (longe <= 0.97 * comp && longe >= Math.abs(l12[0] - l12[1]) + 0.05 * Math.min(l12[0], l12[1]) + 0.05) {
 							alcancaveis++;

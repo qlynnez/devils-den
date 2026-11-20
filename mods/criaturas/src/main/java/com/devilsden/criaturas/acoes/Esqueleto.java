@@ -223,6 +223,18 @@ public final class Esqueleto {
 	 * está (a pose da ação por baixo). Devolve a distância que ficou do punho ao alvo pesado (px). Calcula de novo.
 	 */
 	public double ik(int[] segmentos, int punho, double[] alvo, double[] polo, double peso) {
+		return this.ik(segmentos, punho, alvo, polo, peso, null);
+	}
+
+	/** O polo que conta como claro: o ângulo dele com a direção do alvo longe do paralelo (o cosseno abaixo disto). */
+	public static final double POLO_CLARO = 0.6;
+
+	/**
+	 * O IK com a COERÊNCIA NO TEMPO: {@code lado} (entra e sai; 3 números, zeros na 1ª vez) é a normal do plano de dobra do quadro anterior.
+	 * Com o polo quase paralelo à direção do alvo (o cosseno acima de {@link #POLO_CLARO}: o braço que sobe para cobrir a cabeça, o que
+	 * avança no bote), o cotovelo fica do lado do quadro anterior; com o polo claro, o polo manda. Nenhum polo fixo serve a toda trajetória.
+	 */
+	public double ik(int[] segmentos, int punho, double[] alvo, double[] polo, double peso, double[] lado) {
 		this.calcular();
 		int n = segmentos.length;
 		if (n == 0 || peso <= 0.0) {
@@ -251,6 +263,13 @@ public final class Esqueleto {
 		double[] dir = {dv[0] / d, dv[1] / d, dv[2] / d};
 		double dd = Math.max(Math.abs(l1 - l2) + 0.05 * Math.min(l1, l2), Math.min((l1 + l2) * 0.999, d));
 		double[] q = perpendicular(polo, dir);
+		if (lado != null && norma(lado) > 0.5) {
+			double np = norma(polo);
+			boolean claro = np > 1e-9 && Math.abs(dot(polo, dir)) / np < POLO_CLARO;
+			if (!claro && dot(cruz(dir, q), lado) < 0.0) {
+				q = new double[] {-q[0], -q[1], -q[2]};
+			}
+		}
 		double cos = Math.max(-1.0, Math.min(1.0, (l1 * l1 + dd * dd - l2 * l2) / (2.0 * l1 * dd)));
 		double sen = Math.sqrt(Math.max(0.0, 1.0 - cos * cos));
 		double[] e = {j0[0] + l1 * (cos * dir[0] + sen * q[0]), j0[1] + l1 * (cos * dir[1] + sen * q[1]), j0[2] + l1 * (cos * dir[2] + sen * q[2])};
@@ -259,6 +278,11 @@ public final class Esqueleto {
 		// cotovelo para a frente) deixava o giro em volta do braço solto: a dobra virava de um quadro para o outro.
 		// o plano da solução é o de dir e q (q perpendicular a dir por construção: a normal dir × q nunca some, nem no braço esticado)
 		double[] wsol = cruz(dir, q);
+		if (lado != null) {
+			lado[0] = wsol[0];
+			lado[1] = wsol[1];
+			lado[2] = wsol[2];
+		}
 		double[] g1 = alinhar(menos(jm, j0), cruz(menos(jm, j0), menos(jw, jm)), menos(e, j0), wsol, polo);
 		this.girarNoMundo(segmentos[0], g1);
 		this.calcular();

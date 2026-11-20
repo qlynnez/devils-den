@@ -360,7 +360,7 @@ public final class AnimadorDaCriatura {
 			}
 			double[] alvo = noMundo(rRaiz, pRaiz, a[0], a[1] - s.assentoAgora, a[2]);
 			double[] polo = Esqueleto.aplicar(rRaiz, s.polos[k]);
-			q.ik(cad, punho, alvo, polo, peso);
+			q.ik(cad, punho, alvo, polo, peso, s.lado(ap.encaixe()));
 			double phi = Math.toRadians(ap.perna() ? 25.0 * a[3] : -85.0 + 45.0 * a[3]);
 			double[] eixo = ap.perna() ? EIXO_DO_PE : EIXO_DA_MAO;
 			double[] dir = Esqueleto.aplicar(rRaiz, girarEmX(eixo, phi));
@@ -410,7 +410,7 @@ public final class AnimadorDaCriatura {
 				alvo = new double[] {alvo[0] + d[0], alvo[1] + d[1], alvo[2] + d[2]};
 			}
 			double[] local = Esqueleto.aplicar(rt, Esqueleto.menos(alvo, pRaiz));
-			e.esq.ik(cad, punho, alvo, Esqueleto.aplicar(rRaiz, Passada.polo(enc, local)), peso);
+			e.esq.ik(cad, punho, alvo, Esqueleto.aplicar(rRaiz, Passada.polo(enc, local)), peso, s.lado(enc));
 			e.mexida[cad[0]] = true;
 			e.mexida[cad[Math.min(cad.length - 1, (cad.length + 1) / 2)]] = true;
 		}
@@ -528,6 +528,12 @@ public final class AnimadorDaCriatura {
 		double[][] casasAj = new double[0][];
 		/** O apoio pisa (o chão ao alcance, decidido uma vez por árvore no rastejar parado). */
 		boolean[] pisa = new boolean[0];
+		/** O lado da dobra de cada cadeia no quadro anterior (a coerência no tempo do IK). */
+		final Map<String, double[]> lados = new HashMap<>();
+
+		double[] lado(String encaixe) {
+			return this.lados.computeIfAbsent(encaixe, k -> new double[3]);
+		}
 		double[] passos = new double[0];
 		List<String> soltos = List.of();
 		/** A cadeia de cada encaixe é a do trailer (o fenótipo e a árvore): a das ações fica com a rotação assada; a outra, com o IK dos alvos. */
