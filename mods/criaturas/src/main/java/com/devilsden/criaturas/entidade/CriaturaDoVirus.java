@@ -393,7 +393,7 @@ public class CriaturaDoVirus extends Monster {
 		// a marca do atordoar (a V2): a crosta no fogo, o toco novo no grande
 		c.marcarOAtordoar(Caca.causaDe(degrau));
 		c.aoAtordoar();
-		this.getNavigation().stop();
+		this.caca().pararANavegacao();
 		this.sincronizarFase();
 		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] atordoada (%s) por %s: semente %d, fase %s, %d tiques, volta %d",
 				degrau, causa.getMsgId(), this.getSemente(), this.fase(), this.tiquesDaFase(), Marcas.voltas(this.volta())));
@@ -411,7 +411,7 @@ public class CriaturaDoVirus extends Monster {
 		}
 		this.destinoDaVolta = destino != null ? destino.immutable() : null;
 		this.caca().aoAtordoar();
-		this.getNavigation().stop();
+		this.caca().pararANavegacao();
 		this.sincronizarFase();
 		return true;
 	}
@@ -540,7 +540,7 @@ public class CriaturaDoVirus extends Monster {
 				// sumiu debaixo da terra: invisível, sem fogo, parada
 				this.setInvisible(true);
 				this.clearFire();
-				this.getNavigation().stop();
+				this.caca().pararANavegacao();
 				this.setDeltaMovement(Vec3.ZERO);
 				this.sincronizarFase();
 			}

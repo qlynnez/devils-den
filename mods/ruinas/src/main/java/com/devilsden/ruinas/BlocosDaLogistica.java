@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import java.util.List;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.devilsden.ruinas.bloco.Pallet;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -12,7 +14,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.material.MapColor;
  */
 public final class BlocosDaLogistica {
 	public static final Block PALLET = registrar("pallet", new Pallet(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-			.instrument(NoteBlockInstrument.BASS).strength(1.0F, 2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+			.instrument(NoteBlockInstrument.BASS).strength(1.0F, 2.0F).sound(SonsDosMateriais.tipo(Material.MADEIRA_LEVE)).noOcclusion().ignitedByLava()));
 
 	private BlocosDaLogistica() {
 	}

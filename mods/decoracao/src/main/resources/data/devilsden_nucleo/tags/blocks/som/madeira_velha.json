@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_decoracao:altar",
+    "devilsden_decoracao:ambao",
+    "devilsden_decoracao:banco_de_igreja",
+    "devilsden_decoracao:confessionario"
+  ]
+}

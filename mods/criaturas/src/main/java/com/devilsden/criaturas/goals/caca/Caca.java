@@ -11,6 +11,7 @@ import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.mixin.AlvoDaAranhaAcessor;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
@@ -26,6 +27,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
@@ -587,6 +590,18 @@ public final class Caca {
 			this.tiqueDaPista = t;
 			this.pistaNova = true;
 			this.c.ordenar(Ordem.PROCURAR);
+		}
+	}
+
+	/**
+	 * Para o caminho de vez, para a caça assumir o movimento (o aviso parado, o bote direto, o recobrar): o {@code stop()} e, na navegação da
+	 * aranha (a que escala), o destino guardado, que ela seguiria empurrando o controle de movimento a cada tique ({@code AlvoDaAranhaAcessor}).
+	 */
+	public void pararANavegacao() {
+		PathNavigation navegacao = this.c.getNavigation();
+		navegacao.stop();
+		if (navegacao instanceof WallClimberNavigation aranha) {
+			((AlvoDaAranhaAcessor) aranha).devilsden$setPathToPosition(null);
 		}
 	}
 

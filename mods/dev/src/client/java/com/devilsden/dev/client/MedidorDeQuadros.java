@@ -58,7 +58,6 @@ final class MedidorDeQuadros {
 	private final long fimNs;
 	private final boolean vsyncAntes;
 	private final int tetoAntes;
-	private final boolean interfaceAntes;
 	private final boolean depuracaoAntes;
 	private final List<Integer> gpu = new ArrayList<>();
 	private String fpsVisto;
@@ -76,14 +75,13 @@ final class MedidorDeQuadros {
 		this.fundo = Roteiro.temOpcao(passo, "fundo");
 		this.vsyncAntes = mc.options.enableVsync().get();
 		this.tetoAntes = mc.options.framerateLimit().get();
-		this.interfaceAntes = mc.options.hideGui;
 		this.depuracaoAntes = mc.options.renderDebug;
 		if (this.livre) {
 			mc.options.enableVsync().set(false);
 			mc.options.framerateLimit().set(SEM_TETO);
 		}
 		if (this.esconde) {
-			mc.options.hideGui = true;
+			InterfaceEscondida.esconder(mc, this); // a interface tem dono: o gravar no meio da medida não a mostra antes da hora
 			mc.options.renderDebug = true;
 		}
 		this.fpsVisto = mc.fpsString;
@@ -105,11 +103,6 @@ final class MedidorDeQuadros {
 
 	boolean fundo() {
 		return this.fundo;
-	}
-
-	/** A medida esconde a interface (o livre sem a opção interface): a foto no meio dela devolve a interface escondida. */
-	boolean escondeInterface() {
-		return this.esconde;
 	}
 
 	/** Lê os quadros novos do anel do jogo; true quando os segundos pedidos passaram. */
@@ -153,7 +146,7 @@ final class MedidorDeQuadros {
 			mc.options.framerateLimit().set(this.tetoAntes);
 		}
 		if (this.esconde) {
-			mc.options.hideGui = this.interfaceAntes;
+			InterfaceEscondida.devolver(mc, this);
 			mc.options.renderDebug = this.depuracaoAntes;
 		}
 		Quadros.Resumo r = Quadros.resumir(this.nanos, this.n);

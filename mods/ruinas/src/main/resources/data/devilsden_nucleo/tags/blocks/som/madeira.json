@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:banca_da_feira",
+    "devilsden_ruinas:caixa_militar",
+    "devilsden_ruinas:carretel_de_cabo",
+    "devilsden_ruinas:cavalete",
+    "devilsden_ruinas:cavalete_com_pisca",
+    "devilsden_ruinas:cruz_de_beira_de_estrada",
+    "devilsden_ruinas:cruzeta",
+    "devilsden_ruinas:escada_de_tabuas_mortas",
+    "devilsden_ruinas:escada_prolongavel",
+    "devilsden_ruinas:mapa_de_operacoes",
+    "devilsden_ruinas:mesa_dobravel",
+    "devilsden_ruinas:mourao",
+    "devilsden_ruinas:obstaculo_de_treino",
+    "devilsden_ruinas:porteira",
+    "devilsden_ruinas:poste_de_madeira",
+    "devilsden_ruinas:poste_de_madeira_torto",
+    "devilsden_ruinas:vara"
+  ]
+}

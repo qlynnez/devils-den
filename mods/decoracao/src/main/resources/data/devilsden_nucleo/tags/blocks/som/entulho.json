@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_decoracao:bebedouro_seco",
+    "devilsden_decoracao:churrasqueira",
+    "devilsden_decoracao:entulho_na_laje",
+    "devilsden_decoracao:entulho_solto",
+    "devilsden_decoracao:fuligem_na_parede",
+    "devilsden_decoracao:lixo_acumulado",
+    "devilsden_decoracao:mancha_na_baia",
+    "devilsden_decoracao:material_de_obra",
+    "devilsden_decoracao:mesa_de_jogos",
+    "devilsden_decoracao:mesa_de_pingue_pongue",
+    "devilsden_decoracao:miudos_dos_silos",
+    "devilsden_decoracao:pia_batismal",
+    "devilsden_decoracao:riscos_na_parede",
+    "devilsden_decoracao:tanque_de_lavar",
+    "devilsden_decoracao:vaso_de_planta_seca",
+    "devilsden_decoracao:velario"
+  ]
+}

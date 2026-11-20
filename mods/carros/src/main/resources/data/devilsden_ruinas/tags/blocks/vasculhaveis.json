@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_carros:mala",
+    "devilsden_carros:mala_de_bordo",
+    "devilsden_carros:mala_grande",
+    "devilsden_carros:mala_de_bordo_rachada",
+    "devilsden_carros:mala_grande_rachada",
+    "devilsden_carros:bolsa_de_viagem",
+    "devilsden_carros:bolsa_de_resgate",
+    "devilsden_carros:carrinho_de_bordo",
+    "devilsden_carros:carrinho_de_bordo_enterrado",
+    "devilsden_carros:caixa_de_isopor",
+    "devilsden_carros:malote",
+    "devilsden_carros:estojo_de_violao"
+  ]
+}

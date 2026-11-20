@@ -71,6 +71,10 @@ import net.minecraft.world.phys.Vec3;
  * /dd loot veiculos medir RAIO NOME              os veículos dos chunks carregados a até RAIO chunks: por tipo e compartimento, quantos com a
  *                                                tabela contra a chance da lista; saida/NOME/medir.json
  * </pre>
+ * O pacote 2 (20/11/2026; o LootVeiculosPacote2): {@code vitrine2 X Y Z [cheia]} e {@code provar2 X Y Z NOME} (os tipos novos em grade, cada
+ * um por trás e pela frente, ou por baixo e por cima na seção de avião), {@code aviao RAIO NOME [cheio]} (as seções dos aviões do mundo:
+ * cada célula clicada cai na seção dona, e o compartimento é o dela) e {@code miudos X Y Z NOME} (os miúdos que vasculham: 40 de cada,
+ * o 1º e o 2º clique, a forma aberta e a vazia).
  */
 final class ComandosLootVeiculos {
 	/** O passo da vitrine em x (blocos). */
@@ -136,7 +140,18 @@ final class ComandosLootVeiculos {
 				.then(Commands.literal("quebrar").then(Commands.argument("pos", BlockPosArgument.blockPos())
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::quebrar))))
 				.then(Commands.literal("medir").then(Commands.argument("raio", IntegerArgumentType.integer(1, 32))
-						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::medir)))))));
+						.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosLootVeiculos::medir))))
+				// o pacote 2 (20/11/2026): a vitrine e o provar dos tipos novos, o avião do mundo por seção, os miúdos
+				.then(Commands.literal("vitrine2").then(Commands.argument("origem", BlockPosArgument.blockPos())
+						.executes(c -> LootVeiculosPacote2.vitrine(c, false))
+						.then(Commands.literal("cheia").executes(c -> LootVeiculosPacote2.vitrine(c, true)))))
+				.then(Commands.literal("provar2").then(Commands.argument("origem", BlockPosArgument.blockPos())
+						.then(Commands.argument("nome", StringArgumentType.word()).executes(LootVeiculosPacote2::provar))))
+				.then(Commands.literal("aviao").then(Commands.argument("raio", IntegerArgumentType.integer(1, 32))
+						.then(Commands.argument("nome", StringArgumentType.word()).executes(c -> LootVeiculosPacote2.aviao(c, false))
+								.then(Commands.literal("cheio").executes(c -> LootVeiculosPacote2.aviao(c, true))))))
+				.then(Commands.literal("miudos").then(Commands.argument("origem", BlockPosArgument.blockPos())
+						.then(Commands.argument("nome", StringArgumentType.word()).executes(LootVeiculosPacote2::miudos)))))));
 	}
 
 	// ------------------------------------------------------------------------------------ a vitrine
@@ -414,7 +429,7 @@ final class ComandosLootVeiculos {
 		return caiu;
 	}
 
-	private static int contarItens(ServerLevel level, AABB caixa) {
+	static int contarItens(ServerLevel level, AABB caixa) {
 		int n = 0;
 		for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, caixa)) {
 			n += e.getItem().getCount();
@@ -494,7 +509,7 @@ final class ComandosLootVeiculos {
 		return veiculos;
 	}
 
-	private static boolean gravar(CommandContext<CommandSourceStack> ctx, String nome, String arquivo, Object json) {
+	static boolean gravar(CommandContext<CommandSourceStack> ctx, String nome, String arquivo, Object json) {
 		try {
 			Path pasta = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
 			Files.createDirectories(pasta);
