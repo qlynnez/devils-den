@@ -1,7 +1,7 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 19/11/2026
-cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0
+atualizado: 20/11/2026
+cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; a L1, pacote 1 (a decoração: o LootNosMoveis nos 4 pontos e na barricada, a troca pelo papel e pelo nível, a rede de segurança, o LootNosMoveisTest)
 ---
 
 # O loot da Alpha (a frente L0, 19/11/2026)
@@ -92,6 +92,23 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
 - `/dd loot vasculhar CHANCE TABELA`, `/dd loot chunk 1 X` e `/dd loot conferir 1 NOME`: o vasculhar do bloco que se olha, o chunk dele
   carregado ou não, e as receitas e o baú bônus no jogo rodando.
 - Os quatro passam pelo registro de hoje do `/dd loot` (a palavra e o número dele): o registro do dev é da reserva.
+
+## Os móveis fechados e a rede de segurança (a L1, o pacote 1, 20/11/2026)
+
+A lista é a `docs/design/estudos/alpha-jogavel/lista-l1p1.md`; o como funciona, na decoração, é a seção "O loot nos guardados fechados e
+a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA do agente, aceita pelo integrador em 20/11/2026.
+- **Quem grava o papel × o nível e o cofre:** o `LootNosMoveis` da decoração, nos 4 pontos que põem móvel (o `Mobiliar.por` dos
+  prédios, o `Mobiliar.industria`, o `InterioresDaBase.construir`, o `InterioresDoMetro.construir`) e na barricada da 3I. Os ids, só pela
+  `TabelasDoLoot.doMovel` e a `TabelasDoLoot.COFRE_FECHADO`; o nível do prédio, pela `TabelasDoLoot.nivel(categoria)` (o tipo sem
+  categoria, T1); a base T4; a indústria e o metrô T1; a barricada T0.
+- **O vazio do móvel inteiro** (a Q37): 0,20 + 0,15 × o estado do lugar (35% no inteiro, 20% no destruído); 15% nos saqueados (as cenas, a
+  vendinha, o paiol arrombado, a partida às pressas); 60% no paiol lacrado; 25% no metrô; 20% na barricada; o cofre fechado 80%; o aberto,
+  o tombado, o quebrado e a variante desenhada aberta ou arrombada, sempre vazios. No paiol, todo guardado é ARMA.
+- **A troca:** os 14 de hoje que a `Construcao` grava viram o papel do móvel no mesmo nível (`TabelasDoLoot.nivel(ResourceLocation)`), com a
+  mesma semente: as misturas dos 14 só ficam onde o móvel não tem ficha (nenhum, hoje).
+- **A rede de segurança** (o fim do `Mobiliar` de cada chunk): o baú, o baú com armadilha e o barril que sobrarem viram o gaveteiro e o
+  tambor, com a gravação inteira; o log diz onde e por quê.
+- **Os sais:** `0xA1FA_1101` a `0xA1FA_1105` (a faixa do pacote 1: `0xA1FA_1100` a `117F`; o pacote 2, `1180` a `11FF`).
 
 ## As provas
 
