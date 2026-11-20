@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho — e a variedade da V2)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -490,7 +490,7 @@ Para a medida: o arquivo vazio `devilsden_medir_criaturas` na pasta `run` (a do 
 
 ### 2.12 O que ainda não está aqui
 
-- **A árvore do fenótipo** (a `MontagemDoFenotipo`, vazia) e **as peças das famílias** (`lab/criaturas/partes_*.py`): o pacote 2 da V2. O
+- **A árvore do fenótipo** (a `MontagemDoFenotipo`, vazia) e **as peças das famílias** (`lab/criaturas/partes_*.py`): o pacote 2 da V2. ⚑ Feitas no pacote 2 da V2 (20/11/2026): a 3.11 a 3.17. O
   exemplo de como montar com o rascunho é o `MontagemDoFenotipoTest.editar` (as caixas no lugar das peças).
 - **O rastejar e as ações** (o `AnimadorDaCriatura` e o leitor das ações): a V3. Até lá, a pose de partida é a do trailer, com as mãos 0,153 m
   dentro do chão (2.5) e a quebra e o giro do trailer, que se somam aos do fenótipo quando ele entrar (2.7, o passo 4). A pose do teto (a
@@ -686,13 +686,140 @@ Nenhuma faixa em 0% ou 100% em noite nenhuma; da noite 30 em diante, o mesmo pes
 
 ### 3.10 O que ainda não está aqui
 
-- **O pacote 2 da V2:** as famílias de partes no lab (`lab/criaturas/partes_*.py`, uma por família de `Fenotipo.FAMILIAS`, no formato 1 da
+- **O pacote 2 da V2:** as famílias de partes no lab (`lab/criaturas/partes_*.py`, uma por família de `Fenotipo.FAMILIAS`, no formato 1 da ⚑ Feito (20/11/2026): a 3.11 a 3.17.
   biblioteca), o `AplicaFenotipo` (no cliente), a medida da pegada e do alcance no desenho, as pranchas (a de silhuetas de 100 sementes; a das
   condições reais, SEM a visão noturna, no brilho 0,5, que aprova a V2; a de 48 com a visão noturna só para a forma) e o FPS da vitrine.
 - **O uso pela V4 e pela V5** (as famílias delas): o `aoAtordoar`/`aoLevantar` no lugar do `maisUmaVolta`; o `escolher` com a memória no
   `EstadoDaNoite`; a caixa maior do diretor.
 - **O `/dd criatura`** (o dev da V0) mostra a assinatura como número; o `Assinaturas.texto` a dá em palavras (a troca é uma linha da família
   dev-v0).
+
+### 3.11 O pacote 2: as partes, a árvore do fenótipo e a pose de partida (20/11/2026)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V2.md` (o pacote 2); a lista: `lista-v2.md`, de V2.52 em diante; o ramo `alpha-v2p2`. O
+dono: "as formas mais bizarras, mais grotescas, e que não exista um padrão na modelagem 3D" (`docs/design/03-alpha-jogavel.md:52-53`). Tudo
+além das palavras do dono é PROPOSTA (as peças, as chances, o orçamento, a pose de partida).
+
+| a peça | o arquivo | o que faz |
+|---|---|---|
+| as famílias no lab | `lab/criaturas/partes_<família>.py` (as 10 de `Fenotipo.FAMILIAS`) e `partes_base.py` (o formato 1, a UV, o gerador) | cada família devolve as peças dela; o gerador escreve um `.bbmodel` por peça e confere o mod |
+| as peças no mod | `assets/devilsden_criaturas/models/criatura/<peça>_v<k>.bbmodel` (63, ao lado do `corpo_trailer`) | a biblioteca lê todas no recarregar dos recursos (64 peças) |
+| a árvore do fenótipo | `corpo/MontagemDoFenotipo` (`montar`, `editar`, `orcamento`, `variante`) | o fenótipo na árvore do indivíduo pelo rascunho da V1, uma vez por árvore |
+| a pose de partida | `corpo/MontagemDoFenotipo` (`postura`, `jeito`, `desconto`, a conta do `ModelPart` em double) | conta pura: o corpo posto → o que somar em cada parte |
+| o quadro | `client/AplicaFenotipo` | a pose da biblioteca com o desconto e a pose de partida, guardadas por árvore e por pose |
+| os testes | `PartesDaCriaturaTest` (o mod) e `lab/criaturas/partes_test.py` (o lab) | a biblioteca contra a tabela, os fenótipos montados, o orçamento, as variantes, a pose assentada; o despejo da prancha |
+| as pranchas | `lab/criaturas/partes_prancha.py` | a de silhuetas (100, fora do jogo) e a conta da semelhança; as das fotos do jogo |
+| os roteiros | `mods/dev/roteiros/alpha-v2.txt` (as condições reais e a vitrine de 48) e `alpha-v2-custo.txt` (o custo) | as rodadas no mundo `teste_alpha_v2` |
+
+Os sais: `0xA1FA_0280L` a `0xA1FA_0284L` (a variante, o esticão, o braço, a postura, os nós).
+
+### 3.12 As famílias de partes (o lab)
+
+Cada peça é UM grupo de cima com o pivô na BASE (o ponto da superfície do osso) e cresce para +Y do Blockbench, que o `grausParaNormal` põe na
+normal de fora; as do braço PENDEM (o −Y), como o braço pendurado do fenótipo. Toda variante de uma base tem a MESMA maior medida (o
+`tamanho` do fenótipo é ela: a instância é o tamanho ÷ a medida) e o MESMO número de cubos (o orçamento conta pela base); o nome do cubo que
+começa com `fino` ou `detalhe` escolhe o nível de detalhe (os dentes, os nós das juntas, as garras). A UV de cada peça fica na faixa de baixo
+da pele (as linhas 88 a 128), com a folga de 1,3 (a pele é ruído: duas peças podem ler o mesmo pedaço).
+
+| a família | as peças (as variantes) | os cubos | a maior medida |
+|---|---|---|---|
+| tumores | `tumor_0` o cacho, `tumor_1` o saco, `tumor_2` a placa, `tumor_3` as uvas (3 variantes cada) | 2 | 6 px |
+| espinha | `vertebra` (o calombo, o alongado, o achatado), `espinho` (o reto, o torto, o de ponta em gancho), `costela` (a curva para a frente, para trás, a quebrada) | 1, 2, 2 | 2,5; 4,8; 5 px |
+| cabecas | `cabeca_atrofiada` (o crânio com a mandíbula caída, a derretida em dois lobos, a de focinho com os dentes) | 3 | 4,5 px |
+| bocas | `mandibula_partida_e`/`_d` (a reta, a com o gancho; a direita é o espelho), `boca_vertical` (a fechada, a escancarada, a torta) | 2, 3 | 3,5; 6 px |
+| brotos | `broto` (o talo que entorta, o enrolado, o bifurcado, o de bulbo) | 2 | 7 px |
+| tocos | `toco` (o rasgado com a ponta do osso, o achatado com a aba de pele, o fechado) | 2 | 6 px |
+| crosta | `placa_0` a larga, `placa_1` a estreita e alta, `placa_2` a quadrada (2 variantes cada) | 1 | 5 px |
+| vestigios | `bota`, `capacete`, `alca` (2 variantes cada: a tombada, a amassada, a arrebentada) | 3 | 5; 5; 6 px |
+| massas | `massa_arrastada` (a cauda de gomos, a bolsa caída, a torta) | 3 | 12,2 px |
+| bracos | `no` (o calombo, o nó duplo, o anel), `espora` (2), `palma` (a chata, a em concha, a ossuda), `garra` (a reta, a em gancho) | 1, 1, 2, 1 | 2; 2; 2,6; 1,4 px (na grossura 1) |
+
+```
+python lab/criaturas/partes_base.py             # escreve as 63 peças no mod e diz as contas
+python lab/criaturas/partes_base.py --conferir  # as peças do mod estão em dia com o lab?
+python lab/criaturas/partes_base.py --lista     # as peças, a família, os cubos e a maior medida
+python -m pytest lab/criaturas -q -p no:cacheprovider     # os 21 testes do lab (os 17 do corpo e os 4 das peças)
+```
+
+### 3.13 A árvore do fenótipo e o orçamento do desenho
+
+1. Os AJUSTES dos ossos do trailer (o `Fenotipo.Ajuste` campo a campo).
+2. Os encaixes do trailer sem braço saem. O braço que a cadeia do trailer serve fica (o `c_e` que a forma A escondeu aparece). O outro sai, e a
+   família `bracos` monta um com os MESMOS nomes (`braco_<encaixe>_<n>`, `mao_<encaixe>`): cada segmento é uma CAIXA do comprimento e da
+   grossura do gene; o NÓ da junta em parte das criaturas; a ESPORA, rara; a PALMA da criatura (uma das 3, na grossura da mão); os DEDOS (caixas
+   FINO, em leque ou não, curvados); as GARRAS nas mãos com unha. O braço da nuca de uma criatura SEM CABEÇA (o pescoço escondido levaria o braço
+   junto) sai do alto das costas (o `tronco_b`).
+3. As PARTES das famílias: a variante pela semente e pelo nome da parte (na espinha e na crosta, o ESTILO da criatura, e 20% das partes fogem
+   dele: as vértebras de uma são do mesmo jeito, as de outra, de outro); a escala do `tamanho`; o ESTICÃO de 0,8 a 1,25 em cada eixo (0,9 a 1,1 na
+   espinha e na crosta); de pé na normal, girada em volta dela pelo `giro` do fenótipo.
+
+**O orçamento do desenho de perto.**
+
+O teto medido da V1 (2.11): ~4.800 vértices por passada no nível 0, **200 caixas**. A conta (`MontagemDoFenotipo.orcamento`, a mesma da
+montagem) soma o corpo do trailer da forma (58, 65 e 66 caixas sem os braços e sem o broto do trailer; menos as pernas da aranha e da
+arrastada, o pescoço da sem cabeça e a mandíbula escondida), os braços do trailer que ficam (9 a 15 cada), os da família (os segmentos, a palma e
+os dedos) e as partes (os cubos da base). Se passa de 200, corta nesta ordem até caber: os espinhos (do último), as placas da crosta além de 4,
+os tumores menores além de 4, as costelas, uma vértebra sim e uma não, e por fim os dedos (um a menos por mão, em volta, nunca menos que 2).
+Com a sobra, os ENFEITES: as garras (a mão inteira ou nada), os nós e as esporas. A conta é por cima do desenho (as faces cortadas não
+entram): o teste confere que ela nunca fica abaixo do desenhado.
+
+### 3.14 A pose de partida (`MontagemDoFenotipo.postura`, no quadro pelo `AplicaFenotipo`)
+
+Até a V3 posar, a criatura fica parada numa pose de partida que mostra o fenótipo:
+- **a pose da biblioteca** (a de rastejar, ou a de pé com a marca `DE_PE`) aplicada pelo `AplicaFenotipo` (e tirada do passo 4 com o
+  `pose(null)`), **com o DESCONTO** (o `desconto`): a rotação que ela soma no `tronco_b` (a quebra do trailer) e o giro em z da `cabeca` saem,
+  porque o fenótipo já pôs a quebra e o giro do genoma no PartPose (o ⚑ da 2.7);
+- **os braços do fenótipo num JEITO cada** (o `jeito`, pela semente e pelo encaixe): o de apoio é a **PERNA**, que alcança o chão pelo FABRIK a
+  partir do joelho erguido (a mão deitada no chão, para fora; o rumo pelo encaixe: os ombros para a frente, o quadril para trás); os outros:
+  **ERGUIDO** (40%: para fora e para cima, de 30 a 65°, e curvado por cima como uma garra, no máximo 150° no braço inteiro), **PARA A FRENTE** (25%; o do quadril vira CAÍDO), **CAÍDO** (20%: arrasta
+  para trás, a ponta no chão) e **ENCOLHIDO** (15%: dobrado em Z junto do corpo); de pé, o apoio PENDE. A conta é sobre o corpo POSTO (o
+  `ModelPart` lido depois da pose: o mesmo que o jogo desenha), na ordem Z, Y, X do jogo; cada segmento aponta o pivô do próximo para a junta
+  seguinte;
+- **o corpo assenta no chão**: nada enterrado (o ponto mais baixo do corpo sobe ao chão), a arrastada e a sem pernas de pé descem até ele, e,
+  com os braços postos, a criatura de pernas desce até a mais curta tocar o chão.
+
+A conta roda UMA vez por árvore e por pose (o `AplicaFenotipo` a guarda num mapa fraco pela árvore); o quadro só soma os números.
+
+**Os contratos do pacote 2.**
+
+| a frente | o que a V2-p2 deixa | os nomes |
+|---|---|---|
+| a V3 (o animador) | os nomes dos ossos de sempre (os braços da família com os nomes do trailer); a pose de partida DESLIGÁVEL; os jeitos como dado | `AplicaFenotipo.posaAPartida(false)` quando o animador posar a criatura inteira (sem isso, a pose de partida soma por baixo do que ele fizer); `MontagemDoFenotipo.jeito(semente, braco, dePe)`; `MontagemDoFenotipo.postura(...)` (a conta pura, se a V3 quiser partir dela); `MontagemDoFenotipo.desconto(parte, rotacao)` |
+| a V4 e a V5 (a caixa, o lugar de nascer) | a largura do desenho medida contra a `Genoma.pegada()` | a 3.15 |
+| a V1 (o desenho) | o teto de 200 caixas respeitado; nenhuma peça nova recusada | `MontagemDoFenotipo.ORCAMENTO`, `CUBOS`, `MEDIDAS`, `VARIANTES` |
+
+**As perguntas Q30 e Q31 (o padrão do plano).**
+
+A Q30: o plano do trailer, a aranha e a arrastada já (os três montam e posam), e as cabeças raras (a 2ª cabeça, a atrofiada, em ~3%; a sem
+cabeça, com o braço da nuca nas costas); a erguida, a emendada e a pilha ficam para depois (não há peça nem plano delas). A Q31: os restos do
+hospedeiro raros (a bota, o capacete e a alça, ~4%).
+
+**Como rodar.**
+
+```
+gradlew.bat :criaturas:test --tests com.devilsden.criaturas.PartesDaCriaturaTest          # na vaga leve
+set DD_PRANCHA=C:\Users\pedro\.devilsden-build\previas\criaturas\v2p2   (e o mesmo teste)   # o despejo das 100 árvores postas
+python lab/criaturas/partes_prancha.py C:\Users\pedro\.devilsden-build\previas\criaturas\v2p2       # a prancha de silhuetas e a semelhança
+bash rodada_em.sh <worktree> <pasta> alpha-v2                                              # as condições reais e a vitrine de 48
+python lab/criaturas/partes_prancha.py --fotos <pasta>\run\screenshots                       # as pranchas das fotos
+bash maquina_sozinha.sh V2-p2 bash rodada_em.sh <worktree> <pasta> alpha-v2-custo            # o custo (o devilsden_medir_criaturas na run)
+```
+
+### 3.15 O que o medido mostrou (o pacote 2, 20/11/2026)
+
+| a prova | o medido |
+|---|---|
+| os testes sem o jogo (o `:criaturas:test` na vaga leve: o `PartesDaCriaturaTest`, o `MontagemDoFenotipoTest` e o `MontagemTest`) | verdes; os 21 testes do lab (os 17 do corpo e os 4 das peças) |
+| a biblioteca | 64 peças (o corpo e as 63 das famílias), 24 bases: a maior medida, as variantes e os cubos batem com a tabela da montagem |
+| 4.000 fenótipos montados com as peças (a volta mudada em 1 de cada 4) | nenhuma recusa, nenhum nome repetido, todo segmento e toda mão na árvore; toda parte na árvore ou cortada pelo orçamento |
+| o tamanho das árvores | os cubos: a mediana 170, o p95 217, o máximo 235; as caixas no nível 0: 155 / 200 / 200; no 1: 112 / 144 / 164; no 2: 64 / 87 / 112; os vértices de uma passada no nível 0: 3.656 / 4.720 / 4.760 (**0 acima de 4.800**); a memória pela conta: 276 / 357 / 397 KB (o teto de 64 árvores: ~23 MB no p95). A V1 com as caixas no lugar das peças: 2.956 / 3.944 / 4.792 vértices |
+| o orçamento | 82 de 4.000 criaturas cortadas (2,1%); a conta nunca abaixo do desenho; os enfeites que couberam: 6.928 mãos com garra, 17.470 nós e 4.334 esporas |
+| a primeira medida, SEM o orçamento e com as peças de 2 a 10 cubos (o 1º teste, 11:15) | os vértices 4.312 / 6.428 / 9.864, 35% acima de 4.800: as peças foram enxugadas (1 a 3 cubos, o mesmo número em toda variante de uma base) e o orçamento entrou |
+| as variantes (entre as criaturas que têm a base) | de 27,7% a 57,7%, todas saem; na espinha e na crosta, o estilo da criatura (antes do estilo, cada variante da costela aparecia em ~91% das criaturas que tinham costela: todas misturadas em todas) |
+| a pose de partida (1.500) | 0 enterradas, 0 flutuando (o ponto mais baixo a ±0,15 px do chão); dos 7.288 braços inteiros: PERNA 72,5%, ERGUIDO 11,3%, PARA A FRENTE 6,8%, CAÍDO 5,4%, ENCOLHIDO 4,0% (o apoio é do genoma: a aranha tem 6 a 8); a mão da perna acima do chão: a mediana 1,9 px, o p90 5,9 |
+| a pegada no desenho | a largura rastejando de 1,33 / 2,32 / 3,70 m (o p5, a mediana, o p95); ÷ a `Genoma.pegada()`: 0,73 / 1,13 / 1,62 (a estimativa do pacote 1 acerta na média e erra até 60% numa criatura) |
+| a prancha de silhuetas (100, fora do jogo: `C:\Users\pedro\.devilsden-build\previas\criaturas\prancha_v2p2_silhuetas.png`) | a semelhança de longe (o nível 2, de lado, 64 × 40): a IoU mediana 0,40, o p95 0,58, a maior 0,74; **0 de 4.950 pares acima de 0,8**; a altura de 0,86 a 4,54 m (a mais alta, uma gigante de 9 braços com as pernas de joelho alto), a largura de frente de 1,02 a 4,95 m. Os 12 pares mais parecidos lado a lado: `prancha_v2p2_pares.png`; as 63 peças: `prancha_v2p2_pecas.png` |
+| o braço ERGUIDO (a prancha, a 1ª versão) | subia em zigue-zague e virava um poste de até ~4 m: trocado pela garra curvada por cima (30 a 65° e a curva) |
 
 ## 4. O abrigo (a V4, pacote 2)
 
