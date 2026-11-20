@@ -357,12 +357,49 @@ def figura(curvas, pasta):
     return caminho
 
 
+def medir_wav(caminho, de_s=0.0, ate_s=None, canais=2):
+    """A GRAVAÇÃO do jogo (o pacote 2: o WAV do som_wav.sh, o jogo inteiro) pelo mesmo critério da conta: o trecho de 'de_s' a 'ate_s'
+    (em segundos do arquivo), a 16 kHz mono; passa pela textura (nenhum pico >= 0,1 nos períodos das camadas, nem em atraso nenhum de 2
+    a 300 s), o envelope informado. O controle (o vento de hoje em laço) é o da conta: a medida é a mesma."""
+    x = decodificar(caminho, canais)
+    a = int(de_s * TAXA_P)
+    b = len(x) if ate_s is None else min(len(x), int(ate_s * TAXA_P))
+    y = x[a:b]
+    minimo = ATRASO_MAX_S + VIZINHANCA_S + 10.0     # o maior atraso medido e a vizinhança dele (a conta do pacote 1 usa 600 s)
+    if len(y) < minimo * TAXA_P:
+        raise SystemExit(f"  *** o trecho tem {len(y) / TAXA_P:.0f} s: a medida pede >= {minimo:.0f} s (os atrasos até {ATRASO_MAX_S:.0f} s)")
+    m = medir(y)
+    r = {k: {kk: vv for kk, vv in v.items() if kk not in ("acf", "picos")} for k, v in m.items()}
+    tex = r["textura"]
+    r["segundos"] = round(len(y) / TAXA_P, 1)
+    r["passa"] = bool(max(tex["nos_periodos"].values()) < LIMIAR and tex["maior_pico"] < LIMIAR)
+    return r, m
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="gera_sons.py prova")
     ap.add_argument("--minutos", type=float, default=10.0)
     ap.add_argument("--sementes", type=int, default=3)
     ap.add_argument("--figura", default=FIGURA_PADRAO, help="a pasta da figura e do resumo (fora do Git); 'nao' para pular")
+    ap.add_argument("--wav", help="mede a gravação do jogo (o WAV do som_wav.sh) em vez da conta")
+    ap.add_argument("--de", type=float, default=0.0, help="com --wav: o começo do trecho, em segundos do arquivo")
+    ap.add_argument("--ate", type=float, default=None, help="com --wav: o fim do trecho, em segundos do arquivo")
     a = ap.parse_args(argv)
+    if a.wav:
+        r, m = medir_wav(a.wav, a.de, a.ate)
+        e, t = r["envelope"], r["textura"]
+        print(f"  a gravação {a.wav}, de {a.de:.0f} s, {r['segundos']} s medidos")
+        print(f"  o envelope (informado): o maior pico {e['maior_pico']:.3f} em {e['no_atraso_s']:.0f} s; nos períodos "
+              + ", ".join(f"{k} {v:.3f}" for k, v in e["nos_periodos"].items()))
+        print(f"  a textura: o maior pico {t['maior_pico']:.3f} em {t['no_atraso_s']:.0f} s; nos períodos "
+              + ", ".join(f"{k} {v:.3f}" for k, v in t["nos_periodos"].items()))
+        print(f"  RESULTADO: {'PASSA' if r['passa'] else 'NÃO PASSA'} (o limiar {LIMIAR}, pela textura)")
+        if a.figura != "nao":
+            pasta = os.path.join(a.figura, "jogo")      # a figura da conta (o pacote 1) fica onde está
+            print(f"  a figura: {figura({'a gravação do jogo': m}, pasta)}")
+            with open(os.path.join(pasta, "prova_wav.json"), "w", encoding="utf-8") as fh:
+                json.dump(r, fh, ensure_ascii=False, indent=1)
+        return 0 if r["passa"] else 1
     saida, curvas = rodar(a.minutos, a.sementes)
     if a.figura != "nao":
         print(f"  a figura: {figura(curvas, a.figura)}")
