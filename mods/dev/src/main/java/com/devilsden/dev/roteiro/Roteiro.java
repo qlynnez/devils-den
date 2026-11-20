@@ -38,6 +38,15 @@ import java.util.regex.Pattern;
  * olhar &lt;segundos&gt; &lt;yaw&gt; &lt;pitch&gt;                   gira a câmera em segundos (0 = na hora); ou olhar &lt;segundos&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;
  * </pre>
  *
+ * Os passos do pacote 2 da E1 (20/11/2026; o doc 05):
+ *
+ * <pre>
+ * gravar &lt;segundos&gt; &lt;nome&gt; [1|2|4|5|10|20] [interface] [fundo]   os quadros em saida/&lt;nome&gt;/quadros (20 por segundo sem dizer), e o
+ *                                                       som do trecho quando o jogo grava o WAV; o lab/captura.py junta o vídeo
+ * gravar_som &lt;segundos&gt; &lt;nome&gt; [fundo]                   o trecho do WAV do jogo em saida/&lt;nome&gt;/som.wav (o escritor wave)
+ * volume &lt;categoria&gt; &lt;0 a 1&gt;                              o volume de uma categoria de som; o sair devolve o de antes
+ * </pre>
+ *
  * ⛑ 03/10/2026 — "comando" só ENVIA: o servidor executa depois, no tempo dele. Uma busca que gera
  * chunks (/dd ir_fluido) levou mais que o "esperar" seguinte, e a foto saiu antes de a câmera se
  * mover. Depois de comando demorado, use "sincronizar" antes do "esperar".
@@ -70,10 +79,15 @@ public final class Roteiro {
 			entry("limite", 1),
 			entry("andar", 2),
 			entry("correr", 2),
-			entry("olhar", 3));
+			entry("olhar", 3),
+			// o pacote 2 da E1 (20/11/2026)
+			entry("gravar", 2),
+			entry("gravar_som", 2),
+			entry("volume", 2));
 
 	/** Os passos que só fazem sentido com o mundo aberto: vêm depois de um "mundo" (a E1). */
-	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("medir_fps", "sobrevivencia", "andar", "correr", "olhar");
+	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("medir_fps", "sobrevivencia", "andar", "correr", "olhar", "gravar",
+			"gravar_som");
 
 	/** O limite de uma rodada: depois disso o executor fecha o jogo ("TEMPO ESGOTADO"). O passo "limite" troca (a E1). */
 	public static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;
@@ -91,6 +105,34 @@ public final class Roteiro {
 	 * interface à vista e sem a amostra), jogador (as opções como estão) e fundo (o roteiro segue).
 	 */
 	public static final List<String> OPCOES_DO_FPS = List.of("livre", "interface", "jogador", "fundo");
+	/**
+	 * O gravar (o pacote 2 da E1): até 10 min e até 2.400 quadros (os PNG, de ~1 MB, ficam fora do OneDrive até o lab/captura.py juntar o
+	 * vídeo e apagá-los: ~2,4 GB no pior caso, o disco de um pacote).
+	 */
+	public static final int GRAVACAO_MAXIMA_S = 600;
+	public static final int QUADROS_MAXIMOS = 2400;
+	/** Os quadros por segundo do gravar: os divisores dos 20 tiques do jogo (o quadro sai num tique); 20 sem dizer. */
+	public static final List<Integer> QPS_DO_GRAVAR = List.of(1, 2, 4, 5, 10, 20);
+	public static final int QPS_PADRAO = 20;
+	/** As opções do gravar, além dos quadros por segundo: a interface à vista (sem ela, escondida) e o fundo. */
+	public static final List<String> OPCOES_DO_GRAVAR = List.of("interface", "fundo");
+	/** O maior gravar_som, em segundos (uma hora, como o medir_fps: o vento de 10 min cabe com folga). */
+	public static final int SOM_MAXIMO_S = 3600;
+	/**
+	 * As categorias de som do passo volume: o nome em português e o do jogo (o {@code SoundSource.getName()}, o das opções), os dois
+	 * valem; o valor é o nome do jogo.
+	 */
+	public static final Map<String, String> CATEGORIAS_DE_SOM = Map.ofEntries(
+			entry("mestre", "master"), entry("master", "master"),
+			entry("musica", "music"), entry("music", "music"),
+			entry("discos", "record"), entry("record", "record"),
+			entry("clima", "weather"), entry("weather", "weather"),
+			entry("blocos", "block"), entry("block", "block"),
+			entry("hostis", "hostile"), entry("hostile", "hostile"),
+			entry("neutros", "neutral"), entry("neutral", "neutral"),
+			entry("jogadores", "player"), entry("player", "player"),
+			entry("ambiente", "ambient"), entry("ambient", "ambient"),
+			entry("vozes", "voice"), entry("voice", "voice"));
 	/** O nome de uma medida vira a pasta saida/NOME. */
 	private static final Pattern NOME_DA_MEDIDA = Pattern.compile("[A-Za-z0-9_-]{1,64}");
 
@@ -160,9 +202,24 @@ public final class Roteiro {
 		return TEMPO_MAXIMO_MS;
 	}
 
-	/** O medir_fps tem a opção? (livre, jogador, fundo) */
+	/** O medir_fps (ou o gravar, ou o gravar_som) tem a opção? (livre, jogador, interface, fundo: o que vem depois do nome) */
 	public static boolean temOpcao(Passo medirFps, String opcao) {
 		return medirFps.args().subList(2, medirFps.args().size()).contains(opcao);
+	}
+
+	/** Os quadros por segundo do gravar: o número entre as opções, ou 20. */
+	public static int qpsDoGravar(Passo gravar) {
+		for (String opcao : gravar.args().subList(2, gravar.args().size())) {
+			if (!opcao.isEmpty() && Character.isDigit(opcao.charAt(0))) {
+				return Integer.parseInt(opcao);
+			}
+		}
+		return QPS_PADRAO;
+	}
+
+	/** A categoria do passo volume, no nome do jogo (o {@code SoundSource.getName()}: master, music, ambient...). */
+	public static String categoriaDeSom(Passo volume) {
+		return CATEGORIAS_DE_SOM.get(volume.texto(0));
 	}
 
 	/**
@@ -235,6 +292,33 @@ public final class Roteiro {
 						throw erro(passo, "'" + passo.acao() + " SEGUNDOS DIREÇÃO' ou '" + passo.acao() + " SEGUNDOS X Z'");
 					}
 				}
+				case "gravar" -> validarGravar(passo);
+				case "gravar_som" -> {
+					int s = passo.inteiro(0);
+					if (s < 1 || s > SOM_MAXIMO_S) {
+						throw erro(passo, "o gravar_som grava de 1 a " + SOM_MAXIMO_S + " segundos");
+					}
+					nomeDaMedida(passo);
+					for (String opcao : passo.args().subList(2, passo.args().size())) {
+						if (!opcao.equals("fundo")) {
+							throw erro(passo, "opção desconhecida '" + opcao + "' (a opção: fundo)");
+						}
+					}
+					if (passo.args().size() > 3) {
+						throw erro(passo, "a opção 'fundo' repetida");
+					}
+				}
+				case "volume" -> {
+					exatos(passo, 2);
+					if (!CATEGORIAS_DE_SOM.containsKey(passo.texto(0))) {
+						throw erro(passo, "categoria de som desconhecida '" + passo.texto(0) + "' (as categorias: mestre, musica, discos, clima, "
+								+ "blocos, hostis, neutros, jogadores, ambiente, vozes; ou o nome do jogo: master, music, record...)");
+					}
+					double v = passo.decimal(1);
+					if (v < 0 || v > 1) {
+						throw erro(passo, "o volume vai de 0 a 1");
+					}
+				}
 				case "olhar" -> {
 					segundos(passo, 0);
 					if (passo.args().size() == 3) {
@@ -264,9 +348,7 @@ public final class Roteiro {
 		if (s < 1 || s > MEDIDA_MAXIMA_S) {
 			throw erro(passo, "o medir_fps mede de 1 a " + MEDIDA_MAXIMA_S + " segundos");
 		}
-		if (!NOME_DA_MEDIDA.matcher(passo.texto(1)).matches()) {
-			throw erro(passo, "o nome da medida é de letras, números, _ e - (vira a pasta saida/NOME)");
-		}
+		nomeDaMedida(passo);
 		Set<String> vistas = new HashSet<>();
 		for (String opcao : passo.args().subList(2, passo.args().size())) {
 			if (!OPCOES_DO_FPS.contains(opcao)) {
@@ -281,6 +363,46 @@ public final class Roteiro {
 		}
 		if (vistas.contains("interface") && vistas.contains("jogador")) {
 			throw erro(passo, "a interface já fica à vista no jogador: a opção interface é do livre");
+		}
+	}
+
+	/**
+	 * O gravar (o pacote 2 da E1): os segundos (1 a 600), o nome, e as opções em qualquer ordem: os quadros por segundo (1, 2, 4, 5, 10 ou
+	 * 20), {@code interface} e {@code fundo}, cada uma uma vez; os quadros (os segundos vezes os por segundo) até 2.400.
+	 */
+	private static void validarGravar(Passo passo) {
+		int s = passo.inteiro(0);
+		if (s < 1 || s > GRAVACAO_MAXIMA_S) {
+			throw erro(passo, "o gravar grava de 1 a " + GRAVACAO_MAXIMA_S + " segundos");
+		}
+		nomeDaMedida(passo);
+		Set<String> vistas = new HashSet<>();
+		boolean numero = false;
+		for (String opcao : passo.args().subList(2, passo.args().size())) {
+			if (!opcao.isEmpty() && Character.isDigit(opcao.charAt(0))) {
+				if (numero) {
+					throw erro(passo, "os quadros por segundo repetidos");
+				}
+				numero = true;
+				int qps = Integer.parseInt(opcao);
+				if (!QPS_DO_GRAVAR.contains(qps) || !opcao.equals(String.valueOf(qps))) {
+					throw erro(passo, "os quadros por segundo do gravar: 1, 2, 4, 5, 10 ou 20 (os divisores dos 20 tiques do jogo)");
+				}
+			} else if (!OPCOES_DO_GRAVAR.contains(opcao)) {
+				throw erro(passo, "opção desconhecida '" + opcao + "' (as opções: os quadros por segundo, interface, fundo)");
+			} else if (!vistas.add(opcao)) {
+				throw erro(passo, "a opção '" + opcao + "' repetida");
+			}
+		}
+		if ((long) s * qpsDoGravar(passo) > QUADROS_MAXIMOS) {
+			throw erro(passo, "o gravar passa de " + QUADROS_MAXIMOS + " quadros (os segundos vezes os quadros por segundo): "
+					+ "menos segundos, ou menos quadros por segundo");
+		}
+	}
+
+	private static void nomeDaMedida(Passo passo) {
+		if (!NOME_DA_MEDIDA.matcher(passo.texto(1)).matches()) {
+			throw erro(passo, "o nome da medida é de letras, números, _ e - (vira a pasta saida/NOME)");
 		}
 	}
 
