@@ -99,7 +99,7 @@ public final class AnimadorDaCriatura {
 		Estrutura e = ESTRUTURAS.computeIfAbsent(topo, t -> Estrutura.de(modelo));
 		long semente = criatura.getSemente();
 		if (s.topo != topo) {
-			s.configurar(criatura, e, semente);
+			s.configurar(criatura, e, topo, semente);
 		}
 		s.relogio(criatura, idade);
 		s.trocar(desejada(criatura, s, idade, semente), idade);
@@ -186,7 +186,8 @@ public final class AnimadorDaCriatura {
 		int te = c.tiqueDoUltimoEvento();
 		if (te >= 0) {
 			AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira("evento:" + (c.ultimoEvento() & 0xFF));
-			if (p != null) {
+			// a ação que uma FASE também dispara (o levantar: o evento 103 e a LEVANTANDO) é da fase: o evento não a recomeça no fim dela
+			if (p != null && p.acao().gatilhos().stream().noneMatch(g -> g.startsWith("fase:"))) {
 				float dec = (agora - te) / 20.0F * vel;
 				if (dec < p.acao().duracao() || segura(p.acao(), c)) {
 					boolean esp = p.espelho() != null && espelho(semente, te);
@@ -446,8 +447,8 @@ public final class AnimadorDaCriatura {
 		float desdeVitrine;
 
 		/** Os apoios, as casas e os polos da árvore da vez (a árvore muda com a semente e a volta): a conta pura da {@link Passada}. */
-		void configurar(CriaturaDoVirus c, Estrutura e, long semente) {
-			this.topo = e.topo;
+		void configurar(CriaturaDoVirus c, Estrutura e, ModelPart topo, long semente) {
+			this.topo = topo;
 			this.semente = semente;
 			Genoma g = c.genoma();
 			Fenotipo f;
@@ -600,12 +601,11 @@ public final class AnimadorDaCriatura {
 	}
 
 	/**
-	 * A estrutura de uma árvore (guardada pela parte de cima): o esqueleto puro com as partes na mesma ordem, os pais achados pelo
+	 * A estrutura de uma árvore (guardada pela parte de cima, que ela NÃO guarda: a chave do {@code WeakHashMap} sai com a árvore): o esqueleto puro com as partes na mesma ordem, os pais achados pelo
 	 * {@code hasChild} (uma vez por árvore), as cadeias de cada encaixe ({@code braco_<e>_1..n} e o punho {@code mao_<e>}; as pernas
 	 * {@code coxa}, {@code canela} e o punho {@code pe}).
 	 */
 	static final class Estrutura {
-		final ModelPart topo;
 		final Esqueleto esq;
 		final ModelPart[] partes;
 		final int raiz;
@@ -614,8 +614,7 @@ public final class AnimadorDaCriatura {
 		final boolean[] mexida;
 		final boolean[] posicaoMexida;
 
-		private Estrutura(ModelPart topo, Esqueleto esq, ModelPart[] partes) {
-			this.topo = topo;
+		private Estrutura(Esqueleto esq, ModelPart[] partes) {
 			this.esq = esq;
 			this.partes = partes;
 			this.raiz = esq.indice(Ossos.RAIZ);
@@ -674,7 +673,7 @@ public final class AnimadorDaCriatura {
 			for (int i = 0; i < esq.tamanho(); i++) {
 				porIndice[i] = partes.get(esq.nome(i));
 			}
-			return new Estrutura(topo, esq, porIndice);
+			return new Estrutura(esq, porIndice);
 		}
 
 		/** A cadeia do encaixe existe e se vê (o 1º segmento, depois do fenótipo e da forma). */
