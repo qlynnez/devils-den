@@ -167,6 +167,11 @@ escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina
 | os `entities/*.mca` depois do `save-all flush` (o `lab/entidades_no_save.py`) | 2 chunks com a lista gravada (os da vitrine) e 0 entidades: nenhum `devilsden_criaturas:*`, nem as 6 da vitrine vivas no save |
 | a vitrine (6, as sementes 20261120 a 20261125) | as formas c, b, c, a, a, a; 4 assinaturas distintas; vistas de perto e a 40 blocos; a 64 e a 94, NÃO (a "Distância das entidades" em 50% cortava o rastreio a 48: o conserto é a metade 2 do desenho, na 1.2) |
 | os erros | nenhum "Failed to load model" nem "Invalid rotation"; a única exceção do log é a do Realms (a conta de teste) |
+| os testes sem o jogo (`:criaturas:test`) | 23 de 23 (as 5 classes); o `SaisTest` e o `RoteiroTest` do dev verdes |
+| o GameTest (`:dev:runGametest`, 20/11/2026 01:30) | "All 12 required tests passed": os 2 da fumaça da R-A1 e os 10 da V0 (o 1º pedido, o `oViu`, falhou porque o teste virava o corpo e não a cabeça do jogador: o olhar é o `yHeadRot`; consertado no teste) |
+
+A vitrine a 64 e a 94 blocos com o rastreio consertado (o `RastreioDaCriaturaMixin`) é a prova da rodada 2 (o mesmo roteiro), na fila da
+pista depois da rodada 1.
 
 ## 2. O corpo (a V1)
 
