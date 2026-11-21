@@ -1,9 +1,9 @@
 # Profiles
 
-profile.low                            = §eLow
-profile.medium                         = §aMedium
-profile.high                           = §bHigh
-profile.ultra                          = §dUltra
+profile.BAIXO                          = §eLow
+profile.MEDIO                          = §aMedium
+profile.ALTO                           = §bHigh
+profile.ULTRA                          = §dUltra (needs a strong graphics card)
 
 # Screens
 
@@ -74,11 +74,28 @@ screen.end_light_color                 = Light Color
 screen.end_ambient_color               = Ambient Color
 screen.nether_color                    = Static Color
 
-option.INFO                            = Photon Shader
-value.INFO.0                           = §eby SixthSurge
-value.INFO.1                           = §aby SixthSurge
-value.INFO.2                           = §bby SixthSurge
-value.INFO.3                           = §dby SixthSurge
+option.INFO                            = Devils Den Shaders
+value.INFO.0                           = §ebased on Photon by SixthSurge
+value.INFO.1                           = §abased on Photon by SixthSurge
+value.INFO.2                           = §bbased on Photon by SixthSurge
+value.INFO.3                           = §dbased on Photon by SixthSurge
+
+# Devils Den
+
+screen.devilsden                       = §6Devils Den
+option.DD_NEBLINA                      = Devils Den Fog
+option.DD_NEBLINA.comment              = The fog of the Devils Den weather (the morning mist, the dust and sand storms, the volcanic ash) drawn over the shader, at the same distance and colour as without shaders. It is part of the gameplay
+option.DD_CEU_FECHADO                  = Overcast Sky
+option.DD_CEU_FECHADO.comment          = The dark, closed sky of the dry lightning storms, taken from the game sky colour, and the darker day
+option.DD_NOITE                        = Measured Night
+option.DD_NOITE.comment                = The night as dark as without shaders, measured on the same street at midnight (the same darkness on every quality level)
+option.DD_BRILHO_DO_JOGO               = Game Brightness
+option.DD_BRILHO_DO_JOGO.comment       = The Brightness slider (Video Settings) brightens the night like it does without shaders
+option.DD_NOITE_CHAO                   = Night: World
+option.DD_NOITE_CHAO.comment           = Brightness of the world at night (calibrated per profile)
+option.DD_NOITE_CEU                    = Night: Sky
+option.DD_NOITE_CEU.comment            = Brightness of the night sky (calibrated per profile)
+
 
 # World settings
 

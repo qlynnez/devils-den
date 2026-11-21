@@ -6,6 +6,9 @@
   program/c14_color_grading:
   Apply bloom, color grading and tone mapping then convert to rec. 709
 
+  Devils Den Shaders (20/11/2026): os fatores da noite e do brilho do jogo antes do tom; depois do tom, na tela, o ceu fechado
+  dos raios secos e a neblina da Atmosfera por cima, como o jogo sem shader (include/devilsden/atmosfera.glsl).
+
 --------------------------------------------------------------------------------
 */
 
@@ -39,6 +42,53 @@ uniform vec2 view_pixel_size;
 #include "/include/aces/aces.glsl"
 #include "/include/utility/bicubic.glsl"
 #include "/include/utility/color.glsl"
+
+// Devils Den Shaders: a Atmosfera e a noite (os numeros do quadro vem do vertice)
+#if defined WORLD_OVERWORLD && !defined DISTANT_HORIZONS && (defined DD_NEBLINA || defined DD_CEU_FECHADO || defined DD_NOITE || defined DD_BRILHO_DO_JOGO)
+	#define DD_ATIVO
+#endif
+
+#ifdef DD_ATIVO
+flat in vec4 dd_neblina;     // o comeco, o fim, a forca (0..1) da neblina da Atmosfera; o alcance do jogo
+flat in vec3 dd_neblina_cor; // a cor da neblina do jogo, na tela (sRGB)
+flat in vec4 dd_ceu;         // o ceu fechado (0..1), o fator do mundo, o fator do ceu, 0
+
+uniform sampler2D depthtex0;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 gbufferModelViewInverse;
+uniform vec3 skyColor;
+
+#include "/include/devilsden/atmosfera.glsl"
+
+// Na tela (linear, rec. 709): o ceu fechado nos pixels do ceu e a neblina do jogo por cima de tudo, misturados em sRGB como o jogo
+vec3 dd_atmosfera(vec3 cor, vec2 coord, float depth, bool e_ceu) {
+	if (dd_neblina.z <= 0.0 && dd_ceu.x <= 0.0) return cor;
+
+	vec4 v = gbufferProjectionInverse * vec4(vec3(coord, e_ceu ? 1.0 : depth) * 2.0 - 1.0, 1.0);
+	vec3 cena = mat3(gbufferModelViewInverse) * (v.xyz / v.w); // a partir da camera, nos eixos do mundo
+
+	// a distancia cilindrica do fog.glsl do jogo (o FogShape.CYLINDER); a mao fica perto
+	float d = e_ceu ? 1e6 : (depth < hand_depth ? 0.5 : max(length(cena.xz), abs(cena.y)));
+
+	vec3 srgb = srgb_eotf(max(cor, 0.0));
+
+	// o ceu fechado: o disco do ceu do jogo (o skyColor) e, perto do horizonte, a cor da neblina (o ceu do jogo a 16 blocos de
+	// altura com a neblina FOG_SKY); um pouco do ceu do shader fica (o sol atras das nuvens)
+	if (e_ceu && dd_ceu.x > 0.0) {
+		vec3 dir = normalize(cena);
+		float horizonte = dir.y > 0.0 ? smoothstep(0.0, dd_neblina.w, 16.0 / max(dir.y, 1e-3)) : 1.0;
+		vec3 fechado = mix(skyColor, dd_neblina_cor, horizonte);
+		srgb = mix(srgb, fechado, 0.85 * dd_ceu.x);
+	}
+
+	// a neblina da Atmosfera (a manha a 40 blocos, a poeira a 18, a areia a 9, as cinzas a 2,5)
+	float neblina = dd_neblina_do_jogo(d, dd_neblina.x, dd_neblina.y) * dd_neblina.z;
+	srgb = mix(srgb, dd_neblina_cor, neblina);
+
+	return srgb_eotf_inv(srgb);
+}
+#endif
+
 
 // Bloom
 
@@ -319,6 +369,13 @@ void main() {
 
 	scene_color *= exposure;
 
+#ifdef DD_ATIVO
+	// Devils Den: a noite pelo alvo medido e o brilho do jogo (o ceu e o mundo separados pela profundidade)
+	float dd_depth = texelFetch(depthtex0, ivec2(gl_FragCoord.xy * taau_render_scale), 0).x;
+	bool dd_e_ceu = dd_depth >= 1.0;
+	scene_color *= dd_e_ceu ? dd_ceu.z : dd_ceu.y;
+#endif
+
 #ifdef VIGNETTE
 	scene_color *= vignette(uv);
 #endif
@@ -333,6 +390,10 @@ void main() {
 
 	scene_color = clamp01(scene_color * working_to_display_color);
 	scene_color = grade_output(scene_color);
+
+#ifdef DD_ATIVO
+	scene_color = dd_atmosfera(scene_color, uv, dd_depth, dd_e_ceu);
+#endif
 
 #if 0 // Tonemap plot
 	const float scale = 2.0;
