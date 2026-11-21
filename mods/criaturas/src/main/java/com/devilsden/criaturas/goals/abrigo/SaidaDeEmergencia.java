@@ -110,8 +110,10 @@ public class SaidaDeEmergencia extends Goal {
 		if (alvo == null || !(this.c.level() instanceof ServerLevel level)) {
 			return;
 		}
+		// a 16 a 24 blocos de onde ela acha que ele está (a revisão independente, 21/11/2026: não do lugar de verdade), fora da vista dele
+		Vec3 ponto = MetasDoAbrigo.ondeEle(this.c);
 		@Nullable
-		BlockPos destino = LugaresDeSair.longeForaDaVista(level, this.c, alvo, LONGE_MIN, LONGE_MAX);
+		BlockPos destino = LugaresDeSair.longeForaDaVista(level, this.c, ponto != null ? ponto : this.c.position(), alvo, LONGE_MIN, LONGE_MAX);
 		if (destino == null) {
 			return;
 		}

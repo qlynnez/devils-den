@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * O ENCAIXE DAS METAS DO ABRIGO (o contrato da V0 com a V4, pacote 2; a família V-f): o roer pela dureza (a marca do posto), as portas e o
@@ -75,20 +76,41 @@ public final class MetasDoAbrigo {
 	}
 
 	/**
-	 * A caçada tem caminho até o alvo? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
-	 * (a do jogo, com o avaliador nosso) pela {@link #sondar}, que não deixa nada na navegação.
+	 * A caçada tem caminho até o lugar? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
+	 * (a do jogo, com o avaliador nosso) pela {@link #sondar}, que não deixa nada na navegação. O lugar é onde ela ACHA que ele está
+	 * ({@link #ondeEle}); nas flechas do alto, o do atirador (ferida, ela sente de onde veio).
 	 */
-	static boolean alcanca(CriaturaDoVirus c, LivingEntity alvo) {
+	static boolean alcanca(CriaturaDoVirus c, BlockPos lugar) {
 		if (!c.onGround() && !c.isInWaterOrBubble()) {
 			// no ar (o pulo, a queda, o sair da terra) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por engano)
 			return true;
 		}
 		Path atual = c.getNavigation().getPath();
-		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(alvo.blockPosition(), 2.5)) {
+		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(lugar, 2.5)) {
 			return true;
 		}
-		Path caminho = sondar(c.getNavigation(), alvo);
+		// o createPath(BlockPos) e o createPath(Entity) do chão e da aranha buscam o mesmo bloco (GroundPathNavigation.java:74-77)
+		Path caminho = sondar(c.getNavigation(), lugar, 0);
 		return caminho != null && caminho.canReach();
+	}
+
+	/**
+	 * ONDE ELA ACHA QUE ELE ESTÁ (a revisão independente, 21/11/2026; a regra da caça, lista-v4p1: "a criatura só sabe o que percebe"): na
+	 * CACA com o alvo percebido agora (a vista, o faro), o lugar dele; na CACA sem perceber (a memória), o último ponto conhecido; na PROCURA,
+	 * a pista (o som, o diretor, o último visto). O abrigo, o cavar e a saída de emergência agem sobre este ponto, nunca sobre o
+	 * {@code getTarget()}: a perda não tira o alvo (o {@code Caca.perceber} só muda a fase), e quem se trancava a até 32 blocos era achado e
+	 * roído sem vista, som nem faro. Null: sem alvo, ou ela não sabe de lugar nenhum.
+	 */
+	@Nullable
+	public static Vec3 ondeEle(CriaturaDoVirus c) {
+		LivingEntity alvo = alvo(c);
+		if (alvo == null) {
+			return null;
+		}
+		if (c.fase() == Fase.CACA) {
+			return c.caca().alvoVisto() ? alvo.position() : c.caca().ultimaPosicao();
+		}
+		return c.caca().pista();
 	}
 
 	/**
