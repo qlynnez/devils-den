@@ -743,5 +743,7 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
 Vizinhos: [[00-mapa]] · [[10-a-ferrovia]] ("A guarda do quadro") · [[09-os-carros]] (as passadas com o Iris) ·
 [[07-a-atmosfera]] (a neblina e o céu debaixo do shader) · [[04-os-mods-do-pack]] (o mod devilsden_graficos) · [[../modpack/sodium]] ·
 [[../modpack/iris]] · as lições [[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]],
-[[../aprendizados/a-tela-de-acessibilidade-vem-antes-do-titulo]] e [[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]]   Origem:
-[[pedido-alpha-jogavel]]
+[[../aprendizados/a-tela-de-acessibilidade-vem-antes-do-titulo]], [[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]],
+[[../aprendizados/a-neblina-do-jogo-so-chega-aos-gbuffers]] (a 7.3), [[../aprendizados/a-rodada-de-shader-so-vale-com-o-shader-em-uso]]
+(a 7.5 e a 7.7), [[../aprendizados/a-noite-se-compara-no-mesmo-degrau]] (a 7.4) e [[../aprendizados/o-script-que-roda-nao-se-edita]] (o
+lote da G1)   Origem: [[pedido-alpha-jogavel]]
