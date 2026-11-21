@@ -1616,9 +1616,10 @@ criatura se mexe: os props e os veículos seguem parados.
 | os testes | `src/test/.../AcoesDaCriaturaTest`, `PassadaTest` e o `EsqueletoDoPlano` (o esqueleto do plano da `Montagem` com as ações somadas) | V-c (V3) |
 | o roteiro da captura | `mods/dev/roteiros/alpha-v3.txt` | — |
 
-Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho), `0302` (a ordem dos apoios), `0303` (o tremido das fases), `0304` (a
-espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0309` (o LADO da criatura: o atordoado, o
-levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espelho do debater) saiu em 21/11/2026: o debater segue o lado.
+Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho por evento: saiu em 21/11/2026, toda ação segue o lado), `0302` (a
+ordem dos apoios), `0303` (o tremido das fases), `0304` (a
+espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0309` (o LADO da criatura: toda ação
+espelhável) e `030A` (a amplitude do tremor); o `0306` (o espelho do debater) saiu em 21/11/2026: o debater segue o lado.
 
 ### 7.2 O caminho: do trailer ao jogo, como DADO
 
@@ -1735,9 +1736,10 @@ levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espe
 ### 7.6 Nada com cara de padrão
 
 A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase, como o sair da terra, seguem o tempo da fase); **o LADO da
-criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes): o atordoado e o levantar espelham juntos (ela cai e levanta do
-mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado (o fim do levantar emenda no rastejar sem a cabeça trocar de
-lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
+criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes) em TODA ação espelhável (`JeitoDasAcoes.espelhoDoLado`): as
+presas à fase (o sair da terra, o enterrar, o atordoado, o levantar: ela sai da terra, cai, levanta e se enterra do mesmo lado), as de
+evento, o de pé, a base (o rastejar e as esperas) e o debater. Toda ação sai da base e volta a ela do mesmo lado: a emenda não abre o
+espelho (a cabeça de −25° a +25° em Y, o broto_1 62°; o `asEmendasComABaseFicamDoMesmoLado`); **a amplitude do tremor** ×
 0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta do FUNDO da parte do tremor (o `"tremor"` do JSON: o
 atordoado e o recuo na parte em laço, o levantar no começo). O fundo (`JeitoDasAcoes.media`) é a reta entre as pontas da parte mais a
 média do resto: na parte que fecha nas pontas (o atordoado e o recuo), é a média; numa parte com deriva, a reta a segue e a deriva fica
@@ -1817,6 +1819,18 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   de todo jeito. A prova: o `oLacoDoRecuoFechaNasPontas` (o `JeitoDasAcoesTest`) falhou com os JSON de antes e passa com os novos; o
   `test_a_parte_em_laco_fecha_nas_pontas` do lab.
 
+- **21/11/2026, a 2ª onda** (a reverificação `wf_147ca426-c11` sobre a junção 17 `4437c628`; o ramo `alpha-aa-v3b`). **O N12** (a
+  regressão do conserto acima): a base passou a tocar do lado da criatura, mas o sair da terra e o enterrar não espelhavam; nas canhotas, a
+  emenda de 53,6° (a cabeça de −25° a +25° em Y, o pescoço 13° e 18°, o broto_1 62°) foi para o fim de todo EMERGINDO (0,2 s) e o começo de
+  todo ENTERRANDO e SUMIDA (0,12 s): a revelação, os vultos à vista, o amanhecer e a graça. FEITO: o sair da terra, o enterrar e o de pé
+  espelham (as cadeias pelo IK dos alvos espelhados, como o bote e o aviso), e TODA ação segue o lado da criatura. As de evento espelhavam por
+  evento (o sal `0301`, desde a entrega da V3) e a emenda delas com a base abria o espelho inteiro em metade dos eventos: agora seguem o lado
+  (a lista promete o espelho "em ~1/2 das sementes"). A prova: o `asEmendasComABaseFicamDoMesmoLado` (o `JeitoDasAcoesTest`: as quatro
+  transições de fase em 0° nos dois lados; em toda ação, a canhota emenda igual à destra) falhou com a junção 17 (o sair da terra e o
+  enterrar a 61,7° na canhota) e passa com o conserto. **O N13:** o roteiro `alpha-aa-v3` cobre o EMERGINDO, o ENTERRANDO e o bote entre
+  duas bases (o integrador o roda nas pranchas da autoauditoria). **O N14:** a javadoc do `AnimadorDaCriatura` conta o lado em toda ação e a
+  amplitude do tremor; na vitrine, a ação toca do lado da criatura e o `:espelho` mostra o outro lado (antes, numa canhota, a de fase não
+  tinha como tocar sem espelho).
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).

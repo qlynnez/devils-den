@@ -8,10 +8,12 @@ import java.util.Map;
  * O JEITO DE CADA CRIATURA nas ações (a V3; o conserto da revisão independente, 21/11/2026): o LADO e a AMPLITUDE DO TREMOR pela semente
  * (a lista da V3, §1: "nada com cara de padrão").
  * <p>
- * <b>O lado</b> ({@link #canhota}): uma decisão FIXA da criatura (um sal, sem o tique), a mesma no atordoado e no levantar (ela cai e levanta
- * do mesmo lado) e na base (o rastejar e as esperas: o fim do levantar emenda no rastejar do mesmo lado). A revisão achou: as ações presas à
- * fase nunca espelhavam, e toda criatura desabava com a cabeça e os braços do mesmo lado. As ações de evento (o bote, o aviso...) seguem
- * espelhando por semente e por evento (a mesma criatura varia o lado do bote).
+ * <b>O lado</b> ({@link #canhota}): uma decisão FIXA da criatura (um sal, sem o tique), a mesma em TODA ação espelhável
+ * ({@link #espelhoDoLado}): as presas à fase (o sair da terra, o enterrar, o atordoado, o levantar), as de evento (o bote, o aviso...), o de
+ * pé, a base (o rastejar e as esperas) e o debater. Toda ação sai da base e volta a ela do mesmo lado: a emenda não abre o espelho (a cabeça
+ * de −25° a +25° em Y, o broto_1 62°). A revisão achou: as ações presas à fase nunca espelhavam, e toda criatura desabava com a cabeça e os
+ * braços do mesmo lado; a 2ª onda (o N12, 21/11/2026) achou a emenda aberta no fim do sair da terra e no começo do enterrar das canhotas
+ * (eles não espelhavam e a base, sim). As de evento espelhavam por evento, e a emenda abria em metade dos eventos: agora seguem o lado.
  * <p>
  * <b>A amplitude do tremor</b> ({@link #amplitudeDoTremor}, × 0,7 a 1,3): só o DESVIO da parte do tremor em torno do FUNDO dela escala
  * ({@link #media}: a reta entre as pontas da parte mais a média do resto; a média, na parte que fecha nas pontas, como o atordoado e o
@@ -36,8 +38,11 @@ public final class JeitoDasAcoes {
 		return (Passada.mistura(semente ^ SAL_LADO) & 1L) == 1L;
 	}
 
-	/** O espelho da ação presa à fase (o atordoado, o levantar; a base): o lado da criatura, se a ação espelha. */
-	public static boolean espelhoNaFase(long semente, Acao acao) {
+	/**
+	 * O espelho da ação: o lado da criatura, se a ação espelha. Vale para TODA ação (as presas à fase, as de evento, o de pé, a base, o
+	 * debater): todas saem da base e voltam a ela do mesmo lado.
+	 */
+	public static boolean espelhoDoLado(long semente, Acao acao) {
 		return acao.espelhavel() && canhota(semente);
 	}
 
