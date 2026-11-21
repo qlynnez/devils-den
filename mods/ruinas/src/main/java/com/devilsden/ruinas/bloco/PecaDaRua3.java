@@ -98,6 +98,13 @@ public class PecaDaRua3 extends Letreiro {
 		return this.som != null ? this.som.tipo(estado) : super.getSoundType(estado);
 	}
 
+	/** Quantas formas giradas o cache guarda (o teste do vazamento: no máximo uma por estado). */
+	public int formasGuardadas() {
+		synchronized (this.giradas) {
+			return this.giradas.values().stream().mapToInt(Map::size).sum();
+		}
+	}
+
 	/** As propriedades extras, na ordem do registro. */
 	public List<Property<?>> extras() {
 		return this.extras;
