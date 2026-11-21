@@ -523,7 +523,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.setBlock(tochas[i], Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, viradas[i]));
 		}
 		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
-		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeDeTamanho(0x4A13L, 9.0, 0.0), 2);
+		// a criatura de 1 coluna: a brecha reta passa por uma célula do meio da parede (a da tocha, ou a do lado); a larga abriria 2 colunas,
+		// uma delas o canto, sem tocha no cubo, e a regra de antes a deixaria roer o canto antes de trocar de parede (o teste não falharia)
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeDeTamanho(0x4A13L, 0.98, 0.0), 2);
 		aoFim(a, 2400, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
