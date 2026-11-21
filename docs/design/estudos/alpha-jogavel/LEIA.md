@@ -7,7 +7,20 @@ O pedido do dono está em [[../../03-alpha-jogavel]], inteiro e fiel. As palavra
 **Tudo nesta pasta é proposta do agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main em `8a60247b`, que
 envelhece).
 
-## O estado (19/11/2026, ~23:20)
+## O estado (21/11/2026, ~02:40)
+
+- **No main `71ad5ffc`** (o 13º expresso, verde: 1.510 casos, o GameTest 72/72, as 79 digitais iguais):
+  - o anel 1 inteiro: a criatura (V0 a V6) e o loot (L0 a L3);
+  - do anel 2: o som de cada material (S0), o eco (S1), o vento (S2) e o Sodium com o Iris no jogo de teste (G0);
+  - a publicação preparada (P0): o envio é só do dono.
+- **A noite de teste do dono (a Q23) está pronta** desde 01:44: a fumaça passou com o eco e o Sodium.
+- **Rodando:** o shader (G1), o menu (G3), as camadas dos veículos com o Iris (G0b) e a 1ª parte da autoauditoria, no mundo (AA-1a).
+- **A revisão independente** (o pacote 2 da AA, adiantado; o workflow `wf_26b31566-1ea`, 9 revisores só de leitura, e o `wf_3e7398bf-403`, um cético por pedaço) achou 48 defeitos. Tirados 2 repetidos, os 46 foram CONFIRMADOS.
+  - 41 viraram consertos nos mesmos agentes das frentes (17 pacotes, 21/11 ~02:30);
+  - 5 são perguntas ao dono (a Q46 a Q50 do [[perguntas-ao-dono]]).
+- O plano de 19/11, abaixo, segue valendo.
+
+## O plano em 19/11/2026, ~23:20
 
 - **O plano está feito:** 24 frentes em 3 anéis ([[plano]], a seção 0 em uma página).
   - **O anel 1:** as criaturas (V0 a V6), o loot (L0 a L3), a base (R-A, B0, E1), a publicação (P0, P1) e a autoauditoria (AA).
