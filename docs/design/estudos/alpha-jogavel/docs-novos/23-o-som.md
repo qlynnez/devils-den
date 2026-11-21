@@ -439,7 +439,7 @@ pura mora no `src/main` da Atmosfera (o pacote `com.devilsden.atmosfera.vento`, 
 | a exposição | `Exposicao` e os raios no motor | ao ar livre se nada acima dos olhos barra o movimento (o mapa de alturas `MOTION_BLOCKING`: o teto e o vidro contam; o `canSeeSky` do jogo é pela luz, que passa pelo vidro); debaixo de teto, 32 raios na altura dos olhos até 24 blocos, e a direção é ABERTA quando o 1º ponto com céu se alcança sem bater em nada (o `clip` pela colisão: a parede, o vidro e a porta fechada barram; a porta aberta não). `e` = 0,6 × √(as abertas × 2/32, até 1) / (1 + (d − 1)/2); o nível geral `a` = 1 − 0,6 × (d − 1)/23; fechado, `a` = 0,5 sob até 3 blocos de teto, caindo a 0 com 16; a cama × √e, a gêmea × √(1 − e); suavizados em ~1 s |
 | o volume da cama | `ClimaDoVento` | V = 0,5 × (1 + a altura + 0,8 × a tempestade, até 1): de 0,5 (o nível do vento de hoje) a 1,0 (+6 dB, a folga do arquivo). A altura: de 8 a 40 blocos acima do chão em volta (o menor de 8 pontos a 16 blocos: a rua entre os prédios, o pé do morro) |
 | o assobio | `RuidoSuave` e o motor | os 3 laços juntos, estáticos; cada um com 2 ruídos suaves (o tom, de período 8 a 20 s; o volume, de 8 a 15 s), sementes da sessão: o tom de 0,8 a 1,3 e o volume de 0 a 0,4, × `a` × a presença × a queda |
-| as rajadas | `Rajadas` e o motor | Poisson (o intervalo exponencial): calmo 1,5, médio 3, agitado 5 por minuto (a força do segmento que toca), +50% no alto, +15 por minuto × a tempestade; nenhuma das 12 últimas; a com areia pesa 3 na tempestade de areia, 1,5 no deserto, 0,6 no resto; o tom de 0,85 a 1,15; o volume de 0,4 a 1,0 (+30% na tempestade, até 1); com posição (`LINEAR`, o `attenuation_distance` 48): ao ar livre, a 8 a 20 blocos contra o vento (o oeste, ± 75°) em 80% e em volta em 20%, 0 a 4 blocos acima dos olhos; na tempestade, a 3 a 10; dentro (e < 0,5), na abertura mais perto, 2 a 6 blocos para fora, × (0,5 + 0,5 e) |
+| as rajadas | `Rajadas` e o motor | Poisson (o intervalo exponencial): calmo 1,5, médio 3, agitado 5 por minuto (a força do segmento que toca), +50% no alto, +15 por minuto × a tempestade; nenhuma das 12 últimas; a com areia pesa 3 na tempestade de areia, 1,5 no deserto, 0,6 no resto; o tom de 0,85 a 1,15; o volume de 0,4 a 1,0 (+30% na tempestade, até 1); com posição (`LINEAR`, o `attenuation_distance` 48): ao ar livre, a 8 a 20 blocos contra o vento (o oeste, ± 75°) em 80% e em volta em 20%, 0 a 4 blocos acima dos olhos; na tempestade, a 3 a 10; dentro (e < 0,5), na abertura mais perto, 2 a 6 blocos para fora, × (0,5 + 0,5 e); desde 21/11/2026, o volume tocado desconta a lei do Sound Physics quando o mod está no jogo (o `Rajadas.volumeDaRajada`, a 1.15) |
 | a noite | `HoraDoVento` | a noite de 0 a 1 (sobe de 12.000 a 13.000, desce de 23.000 a 24.000, a curva suave); o tom da noite de 0,85 a 0,9, um por noite (o hash do número do dia); a cama e a gêmea × o tom de fora; nenhum arquivo de noite |
 | a queda | `QuedaDoVento` | o Medo, o presságio e o chamado (a 1.9) |
 | a música | `MusicaDaNoite` e o `MusicaDaNoiteMixin` | a 1.10 |
@@ -625,6 +625,48 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
   em tudo (o `CatalogoDoVento.pesos`).
 - **A exposição errada** (o vento de fora dentro de casa): a parede que não barra o movimento (a folha, a grade, a cerca) não conta. O
   `ddc som` mostra `e`, `a`, as direções abertas e a abertura.
+- **O Sound Physics no jogo:** o cliente do núcleo lê o mod e o fator no início (o `SoundPhysicsNoCliente.ligar()`); mudar o
+  `attenuation_factor` ou o `enabled` na configuração dele pede reabrir o jogo para as rajadas descontarem o novo (a 1.15). O `ddc som`
+  diz se o mod está no jogo e o fator.
+
+### 1.15 As rajadas com o Sound Physics no jogo (a revisão independente, 21/11/2026)
+
+**O achado** (a revisão independente e a V6, 21/11/2026; a conta na V6, a seção V6.3): com o Sound Physics Remastered no pack (o eco da
+S1), todo som com posição sobe até ~6 dB, porque o mod troca a lei da distância do jogo. As rajadas do vento sobem junto, e o equilíbrio
+medido sem o mod (a rodada e a gravação de 20/11/2026, a 1.12) muda.
+
+**A lei** (a conta do núcleo, `com.devilsden.nucleo.som.AtenuacaoDoJogo`): o jogo puro dá ao som com posição o ganho 1 − d/M; com o mod,
+M' = M / o `attenuation_factor` e o ganho 2·(1 − d/M'), cortado em 1. A rajada tem M = 48 (o `attenuation_distance` de todo
+`vento.rajada.*`) e toca de 2 a 26 blocos do ouvinte (a 8 a 20 contra o vento; 3 a 10 na tempestade; na abertura, 2 a 6 além dela). Com
+o fator 1, o mod a deixa no ganho cheio até 24 blocos: +1,6 dB a 8, +3,0 dB a 14, +4,7 dB a 20 e +6,0 dB de 24 em diante.
+
+**A conta nas rajadas** (`Rajadas.volumeDaRajada`, chamado pelo `MotorDoVento` em cada rajada):
+- o nível desenhado é o do jogo puro, o que se mediu: o volume da rajada (a força, a presença, `a`, a queda, a abertura) × (1 − d/48);
+- o volume tocado é o `AtenuacaoDoJogo.volumePara(o nível, d, 48)`: o que chega ao mesmo nível na lei em uso. Sem o mod, ele volta igual
+  ao desenhado; com o fator 1, ele desce (nunca sobe) e o nível fica o mesmo;
+- a distância é a do ouvinte do OpenAL: a câmera (`mc.gameRenderer.getMainCamera().getPosition()`), não os olhos;
+- com o fator acima de 1 (o alcance do mod menor que 48), além de M'/2 o mod abaixa mais que o jogo puro: o volume que faltaria passa de 1
+  e fica em 1, o mais perto que dá; a rajada que cairia além do alcance não toca;
+- o registro (`ddc som registro liga`) escreve o volume desenhado e o tocado de cada rajada ("volume 0,62 (tocado 0,44, o Sound
+  Physics)"), e o `ddc som` diz se o mod está no jogo e o fator.
+
+**O que não muda:** a cama, a gêmea e o assobio. Eles não têm posição (relativos, sem atenuação) e levam o prefixo `ambient.`, que o
+mod pula (a S1.4): o nível deles é o mesmo com e sem o mod.
+
+**A prova** (o `RajadasTest`, 21/11/2026; a vaga leve 2 às 05:32, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`: BUILD SUCCESSFUL, o cliente compila, os 53 casos da Atmosfera passam, 4 deles novos):
+
+| o teste | o que confere | o medido |
+|---|---|---|
+| `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | passa: 48 em todas as entradas (as 36 rajadas e a família) |
+| `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | passa: o volume igual (± 0,00001) nos 245 casos (5 volumes × 49 distâncias) |
+| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o volume tocado × o ganho do mod = o nível do jogo puro; a conta nunca sobe o volume | passa: sem a conta, a rajada subia até +6,02 dB (de 24 blocos em diante); com a conta, 0,0000 dB |
+| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível igual onde dá, e o volume em 1 onde não dá | passa: os dois casos aparecem (o nível igual e o volume preso em 1) |
+
+**O que não foi feito:** o humor das ruínas (o `ruina.humor`, a 1.11) também tem posição e sobe com o mod (o alcance 24: a 3 a 12 blocos,
+de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): não há volume nosso para descontar sem um mixin no
+`BiomeAmbientSoundsHandler`. Ele é raro (5 min de escuro total) e o eco da sala é do próprio mod: fica como está, PROPOSTA a conferir no
+ouvido. A rodada no jogo com o mod (a medida das rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar: a conta é
+a mesma da voz da V6, que o `RevisaoDosSonsTest` cobre.
 
 Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
 
