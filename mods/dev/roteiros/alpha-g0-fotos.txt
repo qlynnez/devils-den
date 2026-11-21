@@ -1,0 +1,139 @@
+# A G0 da Alpha (20/11/2026): AS REGRESSÕES do Sodium e do Iris, as fotos lado a lado (a lista-g0.md, a seção 4). Roda uma vez por
+# configuração, pelo lote da G0: sem nada | -Pdevilsden.render=sodium | -Pdevilsden.render=iris sem shader | o Photon cru. O mundo é o
+# mesmo nas 4 (medida_alpha_g0_1, sem "teste_": o rodada_em.sh não o apaga; o lote o apaga antes da 1ª): os mesmos blocos em cada foto,
+# e da 2ª em diante os chunks já existem. Os lugares são os que o JOGO acha (o /dd), sempre a partir da âncora da avenida da E1.
+# O tremor fica por último (o terremoto derruba blocos perto do ermo: o mundo muda ali).
+limite 85
+mundo medida_alpha_g0_1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+distancia 12
+# G0.16 os carros desenhados com a escala -1: a avenida da E1 e um carro de perto
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+foto g0_avenida
+comando dd ir_carro avenida 0 diagonal 6 2
+sincronizar 4000
+esperar 200
+foto g0_carro_perto
+# G0.8 a luz da face rente da via (de lado) e G0.9 o sorteio da variante do trilho (ao longo)
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ferrovia ir divisa 0 lado 6 2
+sincronizar 4000
+esperar 300
+foto g0_via_lado
+comando dd ferrovia ir divisa 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto g0_via_longo
+# os nossos desenhistas com a guarda: a cancela da passagem de nível, os fios do poste de metal e um avião na posição
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ferrovia ir passagem 0 lado 10 3
+sincronizar 4000
+esperar 300
+foto g0_cancela
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd energia ir poste 100 lado 16 4
+sincronizar 4000
+esperar 300
+foto g0_fios
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 400
+foto g0_aviao
+# G0.10 os translúcidos: a vidraça trincada de perto e a vitrine furada de uma loja (o de dentro pelo vidro)
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd vidro ir trincado 0 frente 3 0
+sincronizar 4000
+esperar 200
+foto g0_vidro_trincado
+comando dd vidro ir furado 0 frente 2 0 loja
+sincronizar 4000
+esperar 200
+foto g0_vidro_loja
+# G0.11 as águas tingidas: a busca na Floresta Morta (dd ir_fluido ...agua_contaminada 32) não achou nenhuma a 32 chunks (a 1ª rodada,
+# 20/11/2026); duas poças postas à mão no ermo, num tanque de concreto (a contaminada à esquerda, a radioativa à direita), vistas de cima
+comando dd ir 320 380 2 0 0
+sincronizar 4000
+esperar 200
+comando fill ~1 ~-2 ~2 ~17 ~-1 ~10 devilsden_ruinas:concreto
+comando fill ~1 ~ ~2 ~17 ~4 ~10 air
+comando fill ~2 ~-1 ~3 ~8 ~-1 ~9 devilsden_terra:agua_contaminada
+comando fill ~10 ~-1 ~3 ~16 ~-1 ~9 devilsden_terra:agua_radioativa
+comando tp @s ~9 ~6 ~-5 0 40
+sincronizar 200
+esperar 200
+foto g0_agua
+# G0.13 a tempestade de areia (só no deserto): a vista a 9 blocos; 1 s depois de parar e 10 s depois (o corte por neblina do Sodium)
+comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
+sincronizar 8000
+esperar 400
+foto g0_areia_antes
+comando clima evento tempestade_de_areia 900
+esperar 200
+foto g0_areia
+comando clima parar tempestade_de_areia
+esperar 20
+foto g0_areia_parou
+esperar 200
+foto g0_areia_depois
+# G0.12 a neblina da manhã (cheia das 5h às 7h; o relógio 0 é 6h), no ermo da E1
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 300
+comando time set 0
+esperar 200
+foto g0_neblina_manha
+comando time set noon
+# G0.14 o céu fechado dos raios secos (o efeito entra em ~5 s)
+comando clima evento raios_secos 120
+esperar 200
+foto g0_ceu_fechado
+comando clima parar raios_secos
+esperar 200
+# G0.18 a criatura (o desenhista da V1): três de vitrine, sem IA, à meia-noite e com a visão noturna (a forma; o terror não se julga aqui);
+# o chão de concreto e a câmera como no alpha-v1 (o jogador posto no chão pelo spreadplayers)
+comando spreadplayers 289 338 0 1 false @s
+sincronizar 600
+esperar 100
+comando fill ~-4 ~-1 ~3 ~14 ~-1 ~25 devilsden_ruinas:concreto
+comando fill ~-4 ~ ~3 ~14 ~8 ~25 air
+comando summon marker ~ ~ ~ {Tags:["g0p"]}
+sincronizar 200
+comando execute at @e[type=marker,tag=g0p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261129L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=g0p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261126L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando execute at @e[type=marker,tag=g0p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261124L,NoAI:1b,Rotation:[180f,0f],marcas:0b}
+comando time set midnight
+comando effect give @s minecraft:night_vision infinite 0 true
+sincronizar 200
+esperar 100
+comando execute at @e[type=marker,tag=g0p,limit=1] run tp @s ~4.5 ~0.2 ~0.5 0 10
+esperar 100
+foto g0_criatura
+comando effect clear @s minecraft:night_vision
+comando kill @e[type=devilsden_criaturas:criatura]
+comando kill @e[type=marker,tag=g0p]
+comando time set noon
+# G0.15 o tremor: a captura de 3 s a 10 quadros por segundo durante o terremoto (a câmera treme)
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 200
+comando clima evento terremoto 30
+esperar 60
+gravar 3 g0_tremor 10
+comando clima parar terremoto
+sair

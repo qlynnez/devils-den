@@ -31,6 +31,17 @@ fumaça ([[../curseforge/01-o-pacote]]): a ficha de cada um vem com a frente que
 
 | Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026); o custo no FPS medido: nenhum (20/11/2026) | [[sound-physics-remastered]] |
 
+## Os mods de fora da Alpha jogável (desde 20/11/2026)
+
+O sim do dono aos downloads (a Q1) veio em 20/11/2026, ~14:30; os jars ficam no cache local `C:\Users\pedro\.devilsden-build\cache-mods\`
+(o `manifesto.json` com o sha512 conferido contra o Modrinth). No jogo de teste, cada um entra atrás de uma chave do Gradle; no pack, pelo
+manifesto da CurseForge, nunca o jar no zip.
+
+| mod | versão | lado | depende de | conflitos conhecidos | ficha |
+|---|---|---|---|---|---|
+| Sodium | `mc1.20.1-0.5.13-fabric` (PolyForm Shield 1.0.0) | cliente | o Loader ≥ 0.12.0; 2 módulos da Fabric API | nenhum com os nossos mods (a G0, 20/11/2026: o FPS e as regressões na ficha) | [[sodium]] |
+| Iris | `1.7.6+1.20.1` (LGPL-3.0) | cliente | o Sodium 0.5.x; o Loader ≥ 0.12.3 | a sombra dele apagava a cancela, os fios e os aviões (a guarda do quadro): consertado na G0, 20/11/2026; ⚠ com ele (mesmo sem shader) os veículos perdem as camadas de cima (a ferrugem, a pintura 2, os detalhes): a consertar no desenhista do Carros (a G0, 20/11/2026) | [[iris]] |
+
 ## Como se faz uma ficha de mod
 
 Uma ficha por mod, nesta pasta, entrando nesta tabela no mesmo dia. Campos:

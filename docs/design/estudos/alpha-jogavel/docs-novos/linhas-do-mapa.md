@@ -132,3 +132,13 @@ A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a 
 | [[21-as-criaturas]] | (a mesma linha, com o diretor) as criaturas da noite: a V5, o pacote 1 (a mente pura e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, a encenação do vulto e da revelação, os sinais do mundo, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o que cai de noite, o registro e os comandos do diretor) |
 
 ```
+
+## A G0, os gráficos: a base (20/11/2026)
+
+```
+- "por que a cancela, os fios e os aviões sumiam com a sombra do Iris, e como a guarda do quadro abre uma passada em cada setupRender?"
+  → [[24-os-graficos]] (a seção 1).
+- "como pôr o Sodium e o Iris no jogo de teste (a chave -Pdevilsden.render, o cache local, as bibliotecas que o Loom tira), quanto FPS
+  eles dão nas 3 cenas da E1 e o que quebra com eles (a neblina, a Atmosfera, os nossos desenhistas)?" → [[24-os-graficos]] (as seções 2 a 5).
+| [[24-os-graficos]] | os gráficos da Alpha jogável (desde 20/11/2026): nesta versão, a base da G0 (a guarda do quadro consertada para a sombra do Iris, com a `ContaDaGuarda` pura e o teste, e a prova antes e depois; a chave `-Pdevilsden.render` do dev, que põe o Sodium 0.5.13 e o Iris 1.7.6 do cache local no `runClient`; o FPS das 3 cenas da E1 com cada um contra a base; as regressões lado a lado e o como medir de novo); a G1 (o shader) e a G3 (os degraus) escrevem as seções delas |
+```

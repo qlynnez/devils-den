@@ -26,6 +26,40 @@ dependencies {
 	testImplementation rootProject.project(':decoracao').sourceSets.test.output
 }
 
+// O Sodium e o Iris no jogo de teste (a G0 da Alpha, 20/11/2026; o sim do dono aos downloads, a Q1, 20/11/2026 ~14:30), atrás da chave
+// -Pdevilsden.render, que o rodada_em.sh passa ao Gradle: =sodium põe só o Sodium 0.5.13; =iris (ou qualquer outro valor) põe o Sodium e
+// o Iris 1.7.6. Sem a chave, o jogo de teste é o de sempre. Os jars vêm do cache local (o manifesto.json de cache-mods, o sha512 conferido
+// contra o Modrinth), nunca de um repositório remoto: o build segue --offline. O Loom (1.18.4) remapeia os dois para os nomes Mojmap e TIRA
+// os jars aninhados (o ModProcessor.stripNestedJars): os módulos da Fabric API que os dois trazem já vêm da fabric-api do projeto, e as 3
+// bibliotecas do Iris (o glsl-transformer, o antlr4-runtime e o jcpp) entram à parte, lidas de dentro do próprio jar do Iris.
+// ⚠ O LWJGL (a G0, 20/11/2026): o jogo de teste roda o LWJGL 3.3.2 (o "3.3.2-snapshot" do Version.getVersion), não o 3.3.1 do jogo de
+// verdade: o Loom troca o LWJGL de todo run quando o Java do GRADLE é o 19 ou mais novo (o LWJGL3UpgradeLibraryProcessor, pelo
+// JavaVersion.current() do MinecraftLibraryProvider; o Gradle roda no 25, que o Loom 1.18 exige). O Sodium 0.5.13 recusa abrir com outro
+// LWJGL que não o 3.3.1 (o PreLaunchChecks: uma janela MODAL na área de trabalho, e o jogo fecha). Com a chave, a checagem sai pela
+// propriedade que o próprio Sodium lê (o BugChecks: sodium.checks.issue2561, lido no jar do cache); as 143 referências do Sodium e as 190
+// do Iris ao LWJGL existem no 3.3.2 (conferidas nos jars). O jogo do jogador (o launcher, o LWJGL 3.3.1) passa pela checagem sem janela.
+def render = findProperty('devilsden.render')
+if (render != null) {
+	loom {
+		runs {
+			client {
+				vmArg '-Dsodium.checks.issue2561=false'
+			}
+		}
+	}
+	def cacheDeMods = new File(System.getProperty('user.home'), '.devilsden-build/cache-mods')
+	def iris = new File(cacheDeMods, 'iris-1.7.6+1.20.1/iris-1.7.6+mc1.20.1.jar')
+	dependencies {
+		modLocalRuntime files(new File(cacheDeMods, 'sodium-mc1.20.1-0.5.13-fabric/sodium-fabric-0.5.13+mc1.20.1.jar'))
+		if (render != 'sodium') {
+			modLocalRuntime files(iris)
+			localRuntime files(zipTree(iris).matching {
+				include 'META-INF/jars/glsl-transformer-*.jar', 'META-INF/jars/antlr4-runtime-*.jar', 'META-INF/jars/jcpp-*.jar'
+			})
+		}
+	}
+}
+
 // A memória e a amostra do VariedadeTest: os dois mundos de 98 km com as plantas guardadas pedem a memória das Ruínas e do Carros (1,5 GB);
 // -Dvariedade=cheia no gradlew roda a amostra cheia (as 60 caminhadas e os 578 círculos).
 // Desde a 4R (12/11/2026), 2,5 GB: com 1,5 GB o executor caiu sem memória depois do 45º caso (as contas guardadas da rua, do lixão, do metrô e
