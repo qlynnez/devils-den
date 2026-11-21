@@ -1,6 +1,6 @@
 # A lista da V4, pacote 2: o abrigo
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026 (a revisão independente: a luz parada, o que ela sabe na PROCURA, o pilar com a tocha, as fontes de calor, as duas asserções, o vidro da S0 e as mensagens)
 cobre: a lista do pacote 2 da V4 (o abrigo: as famílias V-n e V-f) da Alpha jogável: cada meta, degrau, fraqueza e trapaça com o número de partida, o onde, o GameTest e o critério; os casos de borda da marca do posto; o que fica para a parte 2; a nota ao dono sobre a madeira morta
 
 > O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 2). O pacote 1 (a caça) tem a lista dele à parte. Tudo além das palavras do
@@ -21,8 +21,8 @@ mundo gerou, da 2ª noite, pela dureza (o padrão do plano até a resposta).
 | V4A-02 | a fogueira ACESA fecha o caminho | os nós a ≤ R blocos dela ficam fechados (o "custo muito alto" do plano, na prática o nó fechado: com custo, ela entraria no raio atrás do jogador); R de 4 a 6 por criatura (a semente, o sal `0xA1FA_0480`) | `AvaliadorDaCriatura` | GameTests `oCorredorComFogueira` e `aFogueiraApagaEElaChega` |
 | V4A-03 | a luz de bloco ≥ 8 custa | +1,5 por nó na luz de 8 a 11; +3 de 12 a 15 (ela prefere o escuro, mas passa) | `CustosDoCaminho.custoDaLuz` | JUnit `AbrigoTest`; GameTest `elaPrefereOEscuro` |
 | V4A-04 | a lava, o magma e o fogo do chão: não pisa, sem raio | `DAMAGE_FIRE` e `LAVA` fechados; o `DANGER_FIRE` (o vizinho do fogo, raio 1 do jogo) custa 0 | os custos da criatura (`setPathfindingMalus`) | GameTest `oLagoDeLavaNaoFazBolha` |
-| V4A-05 | as fontes de calor | a lista das fogueiras acesas (as entidades de bloco `CAMPFIRE`, a do jogo e a das almas) num cubo de 13 (±6) em volta dela e do alvo, refeita a cada 10 tiques; só nos chunks carregados | `FontesDeCalor` | GameTests da fogueira |
-| V4A-06 | o custo de cada busca | os nós visitados ≤ 768 (o seguir 48 × 16) e o tempo de cada busca anotado (nenhum teste afirma tempo) | `MedidaDasBuscas` | GameTest `oCorredorComFogueira` (o `[medida]` no log) |
+| V4A-05 | as fontes de calor | a lista das fogueiras acesas (as entidades de bloco `CAMPFIRE`, a do jogo e a das almas) num cubo de 25 (±12) em volta dela e do alvo, refeita a cada 10 tiques ou quando o alvo anda 4 blocos; só nos chunks carregados. O centro do alvo é UM só em todas as chamadas: o jogador, quando ela tem alvo; o alvo do caminho, só sem ele (21/11/2026: antes o tique da navegação passava o alvo do caminho e a saída de emergência o jogador, e a lista se refazia ~1 vez por tique na PROCURA) | `FontesDeCalor`, `NavegacaoDaCriatura.centroDoAlvo` | GameTests da fogueira e `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques; o `[medida]` dá as varreduras por tique e os µs de cada uma) |
+| V4A-06 | o custo de cada busca | os nós visitados e o tempo de cada busca anotados (nenhum teste afirma tempo). O teto é o do jogo (o seguir 48 × 16 = 768: a busca para em 767), e conferir o teto não pode falhar; no corredor, a META de ≤ 200 nós (PROPOSTA; o medido, 25) | `MedidaDasBuscas` | GameTest `oCorredorComFogueira` (a meta e o `[medida]` no log) |
 | V4A-07 | fugir do calor | dentro do raio de uma fogueira acesa, ela sai (para longe dela) e não volta enquanto queima | `FugirDoCalor` (prioridade 1) | GameTest `elaFogeDoCalor` |
 
 ## B. A fogueira que queima lenha (a família V-f: o mixin no mod das criaturas)
@@ -32,15 +32,16 @@ mundo gerou, da 2ª noite, pela dureza (o padrão do plano até a resposta).
 | V4B-01 | acesa, queima | 3 a 6 min na 1ª vez que acende (a lenha da receita: as 3 toras) | `FogueiraMixin` (`CampfireBlockEntity.cookTick`) | GameTest `aFogueiraQueimaLenha` |
 | V4B-02 | a lenha soma | o clique com tora, tábua ou carvão (a tag `devilsden_criaturas:lenha`): +2 a 4 min; o teto de 12 a 15 min guardados (o teto de cada fogueira sai da posição); cheia, recusa sem gastar | `FogueiraMixin` (`CampfireBlock.use`) | idem |
 | V4B-03 | acabou, apaga | o `LIT` vira falso, com o chiado e a fumaça; a lenha fica em 0; acesa de novo sem lenha, apaga no tique seguinte ("Sem lenha.") | idem | idem |
+| V4B-06 | as mensagens nas duas línguas | "A fogueira está cheia." e "Lenha para uns N min." pelo `Component.translatable`, com as chaves `devilsden_criaturas.fogueira.cheia` e `.lenha` no `en_us.json` e no `pt_br.json` (os textos são PROPOSTA); nenhum texto fixo ao jogador no código do mod (o `/dd criatura abrigo` é só do mod de teste) (21/11/2026) | `Fogueiras` | JUnit `LinguasDasCriaturasTest` (o módulo inteiro: toda chave do código nas duas línguas, os dois arquivos com as mesmas chaves; o pedido do integrador, da proposta da V4-p1) |
 | V4B-04 | o raio só acesa | o avaliador só lê a fogueira com o `LIT` | `FontesDeCalor` | GameTest `aFogueiraApagaEElaChega` |
-| V4B-05 | ela nunca apaga | nenhum código dela apaga a fogueira ou a tocha; a tocha presa no bloco que ela rói está "na brecha" (D-05): ela troca de parede antes de o bloco sair | — | GameTests `aFogueiraApagaEElaChega` e `aTochaNaBrechaATrocaDeParede` |
+| V4B-05 | ela nunca apaga | nenhum código dela apaga a fogueira ou a tocha. A célula que SEGURA uma luz não se rói (D-06): a tocha de parede presa nela, a luz em pé em cima, a lanterna pendurada embaixo. O pilar (F-01) cuja coluna, ao afundar, tiraria o apoio de uma luz presa num bloco que sai ou muda (a tocha de parede no lado do topo) está "na brecha": ela troca de parede antes de a base sair (21/11/2026) | `TempoDeRoer.seguraLuz`, `RoerOAbrigo.colunaSeguraLuz` | GameTests `aFogueiraApagaEElaChega`, `aCasaComAsTochasDoKitSeRoi` e `oPilarComTochaNoTopoNaoAfunda` (nenhuma tocha vira item) |
 
 ## C. A marca do posto (V-f: `MarcaDoPosto`, o mixin do `BlockItem`)
 
 | id | o quê | o número de partida | o onde | a prova |
 |---|---|---|---|---|
 | V4C-01 | o anexo do chunk | `devilsden_criaturas:postos`, persistente: {o bloco: [as posições]}; só existe no chunk em que o jogador pôs | `MarcaDoPosto` | GameTest `oAnexoGravaOPostoEApagaOQuebrado` |
-| V4C-02 | grava ao pôr | o `BlockItem.place` (um `@WrapOperation` no `placeBlock`), só com jogador; as duas metades da porta e da cama; o `setUnsaved(true)` depois de cada mudança | `BlocoPostoMixin` | idem |
+| V4C-02 | grava ao pôr | o `BlockItem.place` (um `@WrapOperation` no `placeBlock`), só com jogador; as duas metades da porta e da cama; o `setUnsaved(true)` depois de cada mudança | `BlocoPostoMixin` | idem: desde 21/11/2026 a bandeira do chunk sai antes de cada mudança de marca SEM mudança de bloco (o marcar, o desmarcar e a marca velha que a leitura apaga) e tem de voltar (antes, o próprio teste mudava blocos no chunk: a conferência não podia falhar) |
 | V4C-03 | apaga ao quebrar | o `PlayerBlockBreakEvents.AFTER` | `MarcaDoPosto.iniciar` | idem |
 | V4C-04 | vale só o mesmo bloco | a marca só vale se o bloco do lugar é o que o jogador pôs; a marca velha some quando lida | `MarcaDoPosto.posto` | idem |
 | V4C-05 | sair e voltar ao chunk | a marca volta igual: o chunk gravado leva o anexo, e o lido o devolve | — | GameTest (o `ChunkSerializer` do próprio chunk) e a rodada (o salto de 2.000 blocos e a volta) |
@@ -62,11 +63,11 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 | id | o quê | o número de partida | o onde | a prova |
 |---|---|---|---|---|
 | V4D-01 | só o posto | ela rói só as posições marcadas; o que o mundo gerou é intocável | `PlanoDaBrecha` | GameTest `oBlocoGeradoNunca` |
-| V4D-02 | onde roer | quando a caçada não tem caminho até o alvo, um 2º caminho que atravessa os blocos postos (o custo pelo tempo de roer) diz onde abrir: a 1ª célula posta do caminho, as duas alturas do corpo dela | `PlanoDaBrecha` | GameTest `aBrechaNoComodoDePedregulho` |
+| V4D-02 | onde roer | quando a caçada não tem caminho até onde ela ACHA que ele está, um 2º caminho que atravessa os blocos postos (o custo pelo tempo de roer) diz onde abrir: a 1ª célula posta do caminho, as duas alturas do corpo dela. Ela só sabe o que percebe (a regra da caça, `lista-v4p1.md`): na CACA com ele à vista ou no faro, o lugar dele; na CACA sem perceber, o último ponto conhecido; na PROCURA, a pista (o som, o diretor, o último visto); nunca o lugar de verdade sem sentido nenhum (21/11/2026: antes o abrigo e o cavar usavam o `getTarget()`, que a perda não tira) | `PlanoDaBrecha`, `MetasDoAbrigo.ondeEle` | GameTests `aBrechaNoComodoDePedregulho` e `naProcuraElaNaoSabeOndeEleEsta` |
 | V4D-03 | pela dureza | um bloco por vez: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10 (ou o inquebrável), nunca | `TempoDeRoer` | JUnit `AbrigoTest`; GameTest `aBrechaNoComodoDePedregulho` (o 1º bloco de pedregulho sai de 15 a 30 s depois da 1ª rachadura) |
 | V4D-04 | a rachadura e o estalo | o `destroyBlockProgress` (os dois lados a 32 blocos) e o estalo molhado a 16 blocos a cada 1 s, desde o 1º segundo | `RoerOAbrigo` | GameTest (a rachadura medida) |
-| V4D-05 | a luz na brecha a faz trocar de parede | uma fonte de luz (tocha, lanterna, fogo, a fogueira acesa) no cubo 3 × 3 × 3 em volta do bloco roído, ou o alvo a ≤ 3 blocos dele com luz ≥ 8 na mão: ela larga, a rachadura some e o lugar fica evitado por 45 s | `RoerOAbrigo` | GameTest `aTochaNaBrechaATrocaDeParede` |
-| V4D-06 | a luz parada não para | a tocha de dentro, a ≥ 2 blocos da brecha, não conta | idem | idem (a tocha de dentro fica acesa o teste todo) |
+| V4D-05 | a luz NA BRECHA a faz trocar de parede (reescrita em 21/11/2026) | só três casos, como o pedido (V4:134, "a luz na mão ou o fogo NA BRECHA"): o fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão; a luz que APARECEU no cubo depois da 1ª rachadura (ou batida) daquele plano, a reação do jogador. Ela larga, a rachadura some e o lugar fica evitado por 45 s. Antes, QUALQUER luz no cubo contava: as tochas de parede de dentro protegiam a casa para sempre | `RoerOAbrigo.luzNaBrecha` | GameTest `aTochaNaBrechaATrocaDeParede` (a tocha posta na 1ª rachadura) |
+| V4D-06 | a luz PARADA não para o roer (reescrita em 21/11/2026) | a luz que já estava lá quando ela começou não conta, perto ou longe da brecha: a tocha de dentro, a de parede junto da brecha, as 4 do kit. Só a célula que SEGURA a luz não se rói (ela nunca apaga nada, B-05): a brecha sai pela coluna ao lado. Sem zona segura eterna: a Q12 (a); o cômodo iluminado seguro para sempre era a (b), que o dono não escolheu | `TempoDeRoer.seguraLuz` | GameTests `aCasaComAsTochasDoKitSeRoi` (a casa 5 × 5 de pedregulho posto com as 4 tochas do kit no meio de cada face de dentro, N2: a brecha em até 2 min, nenhuma troca, nenhuma tocha cai) e `aTochaNaBrechaATrocaDeParede` (a tocha de dentro acesa o teste todo) |
 | V4D-07 | a N1 só arranha e bate | na N1 nada sai nem abre: ela arranha (o som do material) e bate, uma vez a cada 1 a 1,5 s, e troca de lugar a cada 15 a 30 s | `RoerOAbrigo` | GameTest `aPortaNaN1SoApanha` |
 | V4D-08 | a noite pesada | o roer 30% mais rápido (o tempo ÷ 1,3); a ordem é do diretor (a V5), na entidade (`pesada()`) | `TempoDeRoer` | JUnit `AbrigoTest` |
 
@@ -75,7 +76,7 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 | id | o quê | N1 | N2 em diante | a prova |
 |---|---|---|---|---|
 | V4E-01 | a porta de madeira posta (a porta, o alçapão, o portão da cerca) | só apanha (as batidas) | ela a abre em 6 a 10 s, com o rangido, e a deixa aberta | GameTests `aPortaNaN1SoApanha` e `aPortaNaN2Abre` |
-| V4E-02 | o vidro posto (os blocos e os painéis: as tags de vidro, ou o som de vidro) | só arranha | quebra em 1 a 2 s | GameTest `oVidroPostoQuebra` |
+| V4E-02 | o vidro posto (os blocos e os painéis: as tags de vidro da convenção, o som de vidro do jogo ou o VIDRO da S0: o balcão, o box, as garrafas; 21/11/2026) | só arranha | quebra em 1 a 2 s | GameTests `oVidroPostoQuebra` e `oVidroDaDecoracaoEVidro` |
 | V4E-03 | o resto posto (a porta de ferro: dureza 5, 45 a 90 s) | só arranha | pelo roer (D-03) | — |
 | V4E-04 | a janela gerada (o `vidro` das Ruínas) | nunca | nunca (não tem marca) | GameTest `oBlocoGeradoNunca` |
 
@@ -83,12 +84,12 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 
 | id | a trapaça | o que ela faz | a prova |
 |---|---|---|---|
-| V4F-01 | o pilar | a que escala sobe (a navegação da aranha e o `onClimbable` do pacote 1); a que não escala rói a base posta, e a coluna posta de cima cai (`FallingBlockEntity`); a V5 escolhe a que escala | GameTest `oPilarAfunda` |
-| V4F-02 | o buraco tampado | o tampão posto se rói (da N2); se não se rói (o tampão sem marca, duro), ela cava e sai na célula livre mais perto do jogador dentro do buraco, ou no chão a ≤ 2 blocos dele, com o som de terra antes | GameTests `oBuracoTampadoSeRoi` e `oBuracoSemTampaoPostoElaCava` |
+| V4F-01 | o pilar | a que escala sobe (a navegação da aranha e o `onClimbable` do pacote 1); a que não escala rói a base posta, e a coluna posta de cima AFUNDA um bloco (o `setBlock` de cada bloco, as marcas descem junto; não o `FallingBlockEntity` que esta linha dizia até 21/11/2026); com uma luz presa num bloco que sai ou muda ao afundar, ela troca de parede antes (B-05); a V5 escolhe a que escala | GameTests `oPilarAfunda` e `oPilarComTochaNoTopoNaoAfunda` |
+| V4F-02 | o buraco tampado | o tampão posto se rói (da N2); se não se rói (o tampão sem marca, duro), ela cava e sai na célula livre mais perto de onde ela acha que ele está (D-02: o percebido, o último ponto, a pista) dentro do buraco, ou no chão a ≤ 2 blocos dali, com o som de terra antes | GameTests `oBuracoTampadoSeRoi` e `oBuracoSemTampaoPostoElaCava` |
 | V4F-03 | o túnel de 1 de altura | a caixa dela (1,25) não cabe: ela se enterra e sai ao lado do jogador (o mesmo cavar) | GameTest `oTunelDeUmDeAltura` |
 | V4F-04 | as flechas do alto | ferida por flecha do alvo que ela não alcança: se enterra e sai do outro lado do alvo | GameTest `asFlechasDoAlto` |
 | V4F-05 | a queda, o sufocar, o cacto | imune (a V0) | `GameTestsV0.asImunidades` |
-| V4F-06 | a saída de emergência | presa por mais de 2 s (40 tiques) com o caminho andando e sem chegar 0,5 bloco mais perto do alvo: se enterra e sai a 16 a 24 blocos do alvo, fora da vista dele; o tempo presa fica medido para a V5 | GameTest `aSaidaDeEmergencia` |
+| V4F-06 | a saída de emergência | presa por mais de 2 s (40 tiques) com o caminho andando e sem chegar 0,5 bloco mais perto do alvo: se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (D-02; 21/11/2026: antes, do lugar de verdade), fora da vista dele; o tempo presa fica medido para a V5 | GameTest `aSaidaDeEmergencia` |
 | V4F-07 | a emboscada no teto | PARTE 2 (declarada no pedido): presa sob um bloco, sem gravidade, cai quando o jogador passa embaixo | — |
 
 O cavar, as flechas e a saída usam o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1, no ramo desde o merge do `ccf842f4`),

@@ -64,20 +64,31 @@ public final class NavegacaoDaCriatura {
 		return mob.getNavigation() instanceof ComCalor n ? n.avaliador() : null;
 	}
 
+	/**
+	 * O CENTRO DO ALVO das fontes de calor (a revisão independente, 21/11/2026): UM só em todas as chamadas, o jogador quando ela tem alvo, e
+	 * o alvo do caminho (ou da busca) só sem ele. Antes o tique da navegação passava o alvo do caminho, e a saída de emergência e o fugir do
+	 * calor passavam o jogador: com os dois a mais de 4 blocos um do outro (a busca na pista, o flanco, o recuo), o centro trocava a cada
+	 * chamada e a lista se refazia ~1 vez por tique, contra as 10 do {@code FontesDeCalor.REFAZ_A_CADA}.
+	 */
+	@Nullable
+	public static BlockPos centroDoAlvo(Mob mob, @Nullable BlockPos doCaminho) {
+		return mob.getTarget() != null ? mob.getTarget().blockPosition() : doCaminho;
+	}
+
 	/** As fontes de calor perto dela (vazias se a navegação não é a nossa). */
 	@Nullable
 	public static FontesDeCalor fontes(Mob mob) {
 		AvaliadorDaCriatura a = avaliador(mob);
 		if (a != null && mob.level() instanceof ServerLevel level) {
-			a.fontes().atualizar(level, mob.blockPosition(), mob.getTarget() == null ? null : mob.getTarget().blockPosition());
+			a.fontes().atualizar(level, mob.blockPosition(), centroDoAlvo(mob, null));
 		}
 		return a == null ? null : a.fontes();
 	}
 
-	/** Refaz a lista das fontes de calor, se passou o tempo (o tique da navegação). */
+	/** Refaz a lista das fontes de calor, se passou o tempo (o tique da navegação: {@code alvo} é o do caminho). */
 	static void atualizarFontes(Mob mob, AvaliadorDaCriatura avaliador, @Nullable BlockPos alvo) {
 		if (mob.level() instanceof ServerLevel level) {
-			avaliador.fontes().atualizar(level, mob.blockPosition(), alvo);
+			avaliador.fontes().atualizar(level, mob.blockPosition(), centroDoAlvo(mob, alvo));
 		}
 	}
 
@@ -85,7 +96,7 @@ public final class NavegacaoDaCriatura {
 	@Nullable
 	static Path medir(Mob mob, AvaliadorDaCriatura avaliador, Set<BlockPos> alvos, Supplier<Path> busca) {
 		if (mob.level() instanceof ServerLevel level && !alvos.isEmpty()) {
-			avaliador.fontes().atualizar(level, mob.blockPosition(), alvos.iterator().next());
+			avaliador.fontes().atualizar(level, mob.blockPosition(), centroDoAlvo(mob, alvos.iterator().next()));
 		}
 		int antes = avaliador.buscasFeitas();
 		long t0 = System.nanoTime();

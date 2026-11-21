@@ -12,13 +12,13 @@ import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.PathNavigationRegion;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * O PLANO DA BRECHA (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo" 3): quando a caçada não tem caminho até o alvo, onde abrir. Um
@@ -37,17 +37,21 @@ public final class PlanoDaBrecha {
 	private PlanoDaBrecha() {
 	}
 
-	/** O plano da brecha até o alvo, ou null (nenhuma passagem pelo que o jogador pôs). Só no servidor. */
+	/**
+	 * O plano da brecha até onde ela acha que ele está ({@code ponto}: o {@link MetasDoAbrigo#ondeEle}), ou null (nenhuma passagem pelo que o
+	 * jogador pôs). Só no servidor.
+	 */
 	@Nullable
-	public static Plano planejar(CriaturaDoVirus c, LivingEntity alvo, EstadoDoAbrigo estado) {
+	public static Plano planejar(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
 		if (!(c.level() instanceof ServerLevel level)) {
 			return null;
 		}
 		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
 		long agora = level.getGameTime();
 		avaliador.definirEvitada(p -> estado.evitado(p, agora));
-		avaliador.fontes().atualizar(level, c.blockPosition(), alvo.blockPosition());
-		BlockPos alvoPos = chao(level, alvo.blockPosition());
+		BlockPos onde = BlockPos.containing(ponto);
+		avaliador.fontes().atualizar(level, c.blockPosition(), onde);
+		BlockPos alvoPos = chao(level, onde);
 		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
 		int k = (int) seguir + 8;
 		BlockPos de = c.blockPosition();
@@ -73,18 +77,19 @@ public final class PlanoDaBrecha {
 				}
 			}
 		}
-		return planoDoTampao(level, c, alvo, estado);
+		return planoDoTampao(level, c, ponto, estado);
 	}
 
 	/**
-	 * O buraco tampado: o alvo embaixo dela (a ≤ 8 blocos na horizontal), e o 1º bloco acima da cabeça dele (até 6 acima) é posto e ela pode
-	 * abrir: o tampão. Ela rói de cima dele. O caminho não acha o tampão porque sobe nele como num degrau (o tampão é chão para ela).
+	 * O buraco tampado: onde ela acha que ele está fica embaixo dela (a ≤ 8 blocos na horizontal), e o 1º bloco acima da cabeça dele (até 6
+	 * acima) é posto e ela pode abrir: o tampão. Ela rói de cima dele. O caminho não acha o tampão porque sobe nele como num degrau (o tampão é
+	 * chão para ela).
 	 */
 	@Nullable
-	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo, EstadoDoAbrigo estado) {
-		BlockPos t = alvo.blockPosition();
-		double dx = c.getX() - alvo.getX();
-		double dz = c.getZ() - alvo.getZ();
+	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+		BlockPos t = BlockPos.containing(ponto);
+		double dx = c.getX() - ponto.x;
+		double dz = c.getZ() - ponto.z;
 		if (c.getY() < t.getY() + 1.5 || dx * dx + dz * dz > 64.0) {
 			return null;
 		}

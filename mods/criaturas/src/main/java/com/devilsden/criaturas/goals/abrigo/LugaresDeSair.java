@@ -55,12 +55,13 @@ public final class LugaresDeSair {
 	}
 
 	/**
-	 * O buraco e o túnel: a célula livre mais perto do alvo (a ≤ 2 blocos, sem pegar o corpo dele), senão o chão mole a ≤ 2 blocos; com
-	 * {@code qualquerChao}, também a pedra (o que se pode roer: a dureza abaixo de 10). Null: nenhum lugar.
+	 * O buraco e o túnel: a célula livre mais perto de onde ela acha que ele está ({@code ponto}, o {@code MetasDoAbrigo.ondeEle}; a ≤ 2 blocos,
+	 * sem pegar o corpo dele, o de verdade: ela não sai de dentro dele), senão o chão mole a ≤ 2 blocos; com {@code qualquerChao}, também a
+	 * pedra (o que se pode roer: a dureza abaixo de 10). Null: nenhum lugar.
 	 */
 	@Nullable
-	public static BlockPos pertoDoAlvo(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo, boolean qualquerChao) {
-		BlockPos centro = alvo.blockPosition();
+	public static BlockPos pertoDoAlvo(ServerLevel level, CriaturaDoVirus c, Vec3 ponto, LivingEntity alvo, boolean qualquerChao) {
+		BlockPos centro = BlockPos.containing(ponto);
 		AABB corpoDele = alvo.getBoundingBox();
 		List<BlockPos> livres = new ArrayList<>();
 		List<BlockPos> moles = new ArrayList<>();
@@ -94,17 +95,20 @@ public final class LugaresDeSair {
 		return null;
 	}
 
-	/** A saída de emergência: a {@code min} a {@code max} blocos do alvo, no chão, fora da vista dele, de preferência no escuro. */
+	/**
+	 * A saída de emergência: a {@code min} a {@code max} blocos de onde ela acha que ele está ({@code centro}, o {@code MetasDoAbrigo.ondeEle}),
+	 * no chão, fora da vista dele (o jogador de verdade: ela não sai à vista dele), de preferência no escuro.
+	 */
 	@Nullable
-	public static BlockPos longeForaDaVista(ServerLevel level, CriaturaDoVirus c, LivingEntity alvo, int min, int max) {
+	public static BlockPos longeForaDaVista(ServerLevel level, CriaturaDoVirus c, Vec3 centro, LivingEntity alvo, int min, int max) {
 		BlockPos melhor = null;
 		int melhorLuz = Integer.MAX_VALUE;
 		for (int tentativa = 0; tentativa < 32; tentativa++) {
 			double angulo = c.getRandom().nextDouble() * Math.PI * 2.0;
 			double raio = min + c.getRandom().nextDouble() * (max - min);
-			int x = Mth.floor(alvo.getX() + Math.cos(angulo) * raio);
-			int z = Mth.floor(alvo.getZ() + Math.sin(angulo) * raio);
-			BlockPos p = chaoPerto(level, c, new BlockPos(x, alvo.getBlockY(), z), 6);
+			int x = Mth.floor(centro.x + Math.cos(angulo) * raio);
+			int z = Mth.floor(centro.z + Math.sin(angulo) * raio);
+			BlockPos p = chaoPerto(level, c, new BlockPos(x, Mth.floor(centro.y), z), 6);
 			if (p == null || noCalor(c, p) || visto(alvo, p)) {
 				continue;
 			}
