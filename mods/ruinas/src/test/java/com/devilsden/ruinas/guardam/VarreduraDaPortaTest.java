@@ -173,12 +173,13 @@ class VarreduraDaPortaTest {
 	}
 
 	/**
-	 * NO BUILD (cerca de 4 s): com a VANTAGEM do jogo, 2 e 3 fileiras, 5, 15 e 20% de estrago. A porta intacta é achada em ao menos 99,5% dos
-	 * cliques, nunca outro quadrado no lugar dela, e nenhum quadrado atravessado leva meia porta inteira. As sementes são fixas: as taxas são
-	 * determinísticas, e são elas que se afirmam (nenhuma asserção de tempo).
+	 * NO BUILD (cerca de 5 s): com a VANTAGEM do jogo, 2 e 3 fileiras, 5, 15 e 20% de estrago. A porta intacta é achada em ao menos 99,5% dos
+	 * cliques, nunca outro quadrado no lugar dela, e nenhum quadrado atravessado leva meia porta inteira. Atravessado sem meia porta inteira
+	 * ainda sai (com 15% em 2 fileiras, 1 quadrado de duas portas já quebradas: o caso do limite dos dois lados), e o teste não o proíbe. As
+	 * sementes são fixas: as taxas são determinísticas, e são elas que se afirmam (nenhuma asserção de tempo).
 	 */
 	@Test
-	void aVantagemNaoDeixaAtravessarAte20PorCento() {
+	void nenhumAtravessadoLevaMeiaPortaInteiraAte20PorCento() {
 		int[] jogo = {PortaDoConteiner.VANTAGEM};
 		for (int fileiras = 2; fileiras <= 3; fileiras++) {
 			for (double quebra : new double[] {0.05, 0.15, 0.20}) {
@@ -195,8 +196,9 @@ class VarreduraDaPortaTest {
 	/**
 	 * FORA DO BUILD (cerca de 18 s; só impressa): a varredura grande, a tabela do doc 22, as 3 regras lado a lado (a maioria simples, a
 	 * vantagem de 2 e a do jogo) em 2 e 3 fileiras, com 5, 15, 20 e 30% de estrago, e 30% com 10% de blocos postos em volta. Roda com
-	 * DEVILSDEN_VARREDURA=1 no ambiente (ou -Ddevilsden.varredura=true): set DEVILSDEN_VARREDURA=1, e depois gradlew.bat :ruinas:test
-	 * --tests *VarreduraDaPortaTest.
+	 * DEVILSDEN_VARREDURA=1 no ambiente: set DEVILSDEN_VARREDURA=1, e depois gradlew.bat :ruinas:test --tests *VarreduraDaPortaTest --rerun
+	 * (o --rerun para o Gradle não pular o teste como já feito: a variável de ambiente não é entrada da tarefa). O -Ddevilsden.varredura=true
+	 * só vale numa execução direta pelo java, como a da reflexão: o gradlew não repassa o -D ao executor dos testes.
 	 */
 	@Test
 	void aVarreduraGrandeDasTresRegras() {

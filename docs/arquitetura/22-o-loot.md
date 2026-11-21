@@ -327,14 +327,22 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   volta mudar; enquanto ele fica, os 4 blocos dela dão o mesmo (a votação do quadrado não depende do bloco clicado). Por que aguenta o
   jogador mexendo em volta: o chão cavado debaixo do corpo não conta (o trecho para no último contêiner; o ar não é contêiner); o bloco
   de contêiner posto pelo jogador nasce marcado e nem vota (a porta já revirada, marcada, também fica fora); o corpo quebrado do vizinho só
-  mexe nas leituras das fatias onde está, e uma leitura só erra com os DOIS lados do mesmo trecho cortados no meio de um contêiner da mesma
-  classe (no pátio, de 2 fileiras, o lado de uma porta intacta nunca erra; na pilha de 3 ou 4 da mesma cor, a atravessada pede 15 blocos
-  ou mais num contêiner de 6, e 27 num de 12). **O limite**, que nenhuma regra sem um dado no próprio bloco fecha (e a geração não muda):
-  se o jogador destrói as colunas (ou as linhas) de fora dos vizinhos da mesma cor no comprimento inteiro, a porta inclusive, o que sobra é
-  igual, bloco a bloco, a contêineres inteiros deslocados de 1 (o `PortaDoConteinerTest.oLimite...` prova que os dois mundos dão a mesma
-  resposta): dos dois lados, os quadrados deslocados sorteiam; de um lado só, a dúvida dá "já revirado". Os atravessados que sobram no
-  estrago pesado da medida (com a vantagem de 3: 4 cliques com 15% em 2 fileiras, nenhum com 20%, de 12 a 20 com 30%) são o mesmo caso: o
-  corpo dos vizinhos destruído no padrão do contêiner deslocado. Nunca sai loot a mais: cada
+  mexe nas leituras das fatias onde está (cortado no comprimento inteiro, é o limite de um lado só, abaixo), e uma leitura só erra com os
+  DOIS lados do mesmo trecho cortados no meio de um contêiner da mesma classe (no pátio, de 2 fileiras, o lado de uma porta intacta nunca
+  erra; na pilha de 3 ou 4 da mesma cor, a atravessada pede 15 blocos ou mais num contêiner de 6, e 27 num de 12). **O limite**, que
+  nenhuma regra sem um dado no próprio bloco fecha (e a geração não muda), tem duas formas. DOS DOIS LADOS: se o jogador destrói as colunas
+  (ou as linhas) de fora dos vizinhos da mesma cor no comprimento inteiro, a porta inclusive, o que sobra é igual, bloco a bloco, a
+  contêineres inteiros deslocados de 1 (o `PortaDoConteinerTest.oLimite...` prova que os dois mundos dão a mesma resposta), e os quadrados
+  deslocados sorteiam. DE UM LADO SÓ, e sem precisar da porta (a 4ª reverificação, 21/11/2026): basta tirar a camada de fora do CORPO do
+  contêiner da ponta do trecho, no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do corpo do contêiner
+  do topo da pilha, ou a coluna de fora do corpo do último da fileira). Em cada fatia do corpo o trecho fica ímpar e não vota, sobra a
+  fatia da porta, +2, abaixo da VANTAGEM, e TODA porta intacta da mesma classe nesse trecho dá "já revirado": a pilha inteira da mesma
+  cor, ou a fileira da mesma cor, mesmo as portas que nem encostam no estrago. Sem marca e sem loot a mais, enquanto o estrago ficar: com
+  um bloco de volta, ou com a camada seguinte também tirada (o trecho volta a ser par), elas voltam a sortear
+  (`PortaDoConteinerTest.oLimiteDeUmLadoSo...`). A garantia "com o corpo do vizinho quebrado", acima, vale com essa ressalva. Os
+  atravessados que sobram no estrago pesado da medida (com a vantagem de 3: 4 cliques com 15% em 2 fileiras, um quadrado de duas portas
+  já quebradas; nenhum com 20%; de 12 a 20 com 30%) são o caso dos dois lados: o corpo dos vizinhos destruído no padrão do contêiner
+  deslocado. Nunca sai loot a mais: cada
   sorteio gasta 4 portas fechadas sem marca, que o `revirar` marca e abre, e nunca há mais sorteios do que portas fechadas geradas. Só pela
   face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
@@ -353,7 +361,10 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   `aPilhaComAsDuasColunasDeBaixoQuebradasSorteiaUmaVez`) e com o de baixo aberto e os dois blocos mais baixos quebrados (o D24,
   `aPilhaComOsDoisBlocosMaisBaixosQuebradosSorteiaUmaVez`); a de B, ao lado de A vasculhado e quebrado, uma vez só
   (`asPortasLadoALadoSorteiamUmaVez`); e a atravessada nunca sorteia (`aPortaAtravessadaNaoSorteia` e a espelhada). Desde a 4ª onda
-  (21/11/2026), os contêineres do teste têm 6, como os da geração, e entram os cenários de borda da 3ª reverificação: o corpo de fora de A
+  (21/11/2026), os contêineres que o teste monta pelo `conteiner()` (os 5 da 3ª onda e os 10 novos) têm 6, como os da geração; os 3
+  montados à mão (o `aPortaDoConteinerAbreAs4`, o `aPortaComUmBlocoQuebradoNaoSolta` e o `aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`)
+  seguem com o corpo de 1 fatia, o mínimo que a votação aceita (4 votos em cada direção, contra a VANTAGEM de 3). E entram os cenários
+  de borda da 3ª reverificação: o corpo de fora de A
   quebrado não mata B (`oCorpoDeForaDeAQuebradoNaoMataB`), nem o túnel na coluna de A (`oTunelNaColunaDeANaoMataB`), e o de B não mata A
   (`oCorpoDeForaDeBQuebradoNaoMataA`); 2 blocos postos encostados no corpo não matam a porta (`doisBlocosPostosEncostadosNaoMatamAPorta`),
   e 20, nas duas pontas de cada fatia, nem votam (`osBlocosPostosNaoVotam`: sem a marca, a porta daria "já revirado"); os dois corpos de
@@ -361,8 +372,8 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   `osDoisPostosNasPontasNuncaAtravessam`); o chão cavado debaixo do corpo não muda nada (`oChaoCavadoDebaixoDoCorpoNaoMudaNada`), nem o corpo
   de baixo trocado por terra (`aPilhaComOCorpoDeBaixoTrocadoPorTerraNuncaAtravessa`); e o pátio inteiro da mesma cor, as 2 fileiras
   encostadas em pilhas de 2, nada quebrado, sorteia 4 vezes, uma por porta (`oPatioInteiroDaMesmaCorSorteiaUmaVezCadaPorta`, o pedido do
-  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (22 casos: os mesmos cenários, o bloco posto sem a marca, a
-  pilha de 3 com os vizinhos cortados e o limite), e o `VarreduraDaPortaTest` mede a regra (abaixo).
+  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (24 casos: os mesmos cenários, o bloco posto sem a marca, a
+  pilha de 3 com os vizinhos cortados e as duas formas do limite), e o `VarreduraDaPortaTest` mede a regra (abaixo).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
@@ -382,8 +393,8 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
 - O `CandidatosDasRuinasTest` (as Ruínas, sem o jogo): os 23, cada um com a decisão e a razão; cada forma com a tabela que existe e a chance
   entre 0 e 1; as propriedades e os valores de verdade (o blockstate de cada bloco); a tag é a lista dos que guardam; a lista-l3.md bate com a
   classe.
-- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 22 casos (o D16, o D24, a atravessada, os
-  cenários de borda da 3ª reverificação e o limite). O `VarreduraDaPortaTest`: a medida da regra, as asserções até 20% de estrago no build
+- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 24 casos (o D16, o D24, a atravessada, os
+  cenários de borda da 3ª reverificação e as duas formas do limite). O `VarreduraDaPortaTest`: a medida da regra, as asserções até 20% de estrago no build
   e a varredura grande atrás da chave (o "O que foi medido", abaixo).
 - O `GameTestsL3` (no trem): os 23 no registro, os 13 no índice do clique; a caixa militar solta uma vez e abre; as gavetas marcam no anexo
   (o 2º clique "já foi revirado", o chunk para salvar); a porta do contêiner abre as 4 com um sorteio só (a de baixo continua fechada); a
@@ -441,19 +452,26 @@ ordem maioria simples / vantagem de 2 / vantagem de 3 (a do jogo):
 | 3 fileiras, 30% | 99,88 / 99,55 / 98,95% (outro quadrado: 6 / 0 / 0) | 240 / 76 / 20 em 89.610 | 124 / 24 / 8 |
 | 3 fileiras, 30% e 10% postos sem a marca | 99,78 / 99,28 / 97,93% (outro quadrado: 6 / 2 / 2) | 282 / 92 / 20 em 88.066 | 146 / 44 / 12 |
 
-- **A escolha (o integrador, 21/11/2026):** a vantagem de 3 é a única que não deixa sair atravessado até 20% de estrago, e nenhum leva
-  meia porta inteira; a meta (c) põe o "já revirado" acima do quadrado atravessado. O preço é a porta intacta que não sorteia: com a de 3,
-  os 4 blocos dela dão "já revirado" juntos (a votação é do quadrado), em 1 dos 4.000 alvos com 15% (2 fileiras: 0,03%), 7 e 9 com 20%
-  (0,18 e 0,23%) e 29 e 42 com 30% (0,73 e 1,05%), e em nenhum deles outro clique achou a porta. Ela nunca é roubada e não recebe marca:
-  fica fechada e volta a sortear se o estrago em volta mudar (o jogador quebra o resto do vizinho, e o trecho volta a acabar na porta).
-- **Os atravessados que sobram com 30%** vêm do corpo dos vizinhos destruído no padrão do contêiner deslocado: o mesmo caso do limite
-  (acima). Juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também quebrado; a porta do alvo, com o corpo
-  inteiro, só achou outro quadrado com os blocos postos sem a marca, que no jogo nem votam.
-- **No build** roda só a parte das asserções (`aVantagemNaoDeixaAtravessarAte20PorCento`: a regra do jogo, 2 e 3 fileiras, 5, 15 e 20%; a
-  porta intacta achada em ao menos 99,5% dos cliques, nunca outro quadrado no lugar dela, nenhum atravessado com meia porta inteira):
+- **A escolha (o integrador, 21/11/2026):** a vantagem de 3 é a única que, até 20% de estrago, não deixa sair atravessado com meia porta
+  inteira (as outras: 4, 16 e 16 cliques na maioria simples; 4, 4 e 4 na de 2), e a única sem atravessado nenhum com 20%; com 15% em 2
+  fileiras ainda sai 1 quadrado (os 4 cliques da tabela) de duas portas já quebradas, o caso do limite dos dois lados (acima). A meta (c)
+  põe o "já revirado" acima do quadrado atravessado. O preço é a porta intacta que não sorteia: com a de 3, os 4 blocos dela dão "já
+  revirado" juntos (a votação é do quadrado), em 1 dos 4.000 alvos com 15% (2 fileiras: 0,03%), 7 e 9 com 20% (0,18 e 0,23%) e 29 e 42 com
+  30% (0,73 e 1,05%), e em nenhum deles outro clique achou a porta. Ela nunca é roubada e não recebe marca: fica fechada e volta a sortear
+  se o estrago em volta mudar (o jogador quebra o resto do vizinho, e o trecho volta a acabar na porta). Fora do acaso da medida, o limite
+  de um lado só (acima) tem o mesmo preço: a camada de fora do corpo do contêiner da ponta, cortada no comprimento inteiro, deixa sem
+  sorteio toda porta intacta da mesma classe no trecho, enquanto o estrago ficar.
+- **Os atravessados que sobram com 15% (2 fileiras) e com 30%** vêm do corpo dos vizinhos destruído no padrão do contêiner deslocado: o
+  mesmo caso do limite (acima). Juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também quebrado; a porta do
+  alvo, com o corpo inteiro, só achou outro quadrado com os blocos postos sem a marca, que no jogo nem votam.
+- **No build** roda só a parte das asserções (`nenhumAtravessadoLevaMeiaPortaInteiraAte20PorCento`: a regra do jogo, 2 e 3 fileiras, 5, 15 e
+  20%; a porta intacta achada em ao menos 99,5% dos cliques, nunca outro quadrado no lugar dela, nenhum atravessado com meia porta inteira):
   5,2 s pela reflexão, medidos em 21/11/2026, numa máquina parada. A varredura grande, a tabela inteira, roda em 17,8 s, só com
-  `DEVILSDEN_VARREDURA=1` no ambiente (ou `-Ddevilsden.varredura=true`). As sementes são fixas: as taxas são determinísticas, e são elas que
-  se afirmam (nenhuma asserção de tempo).
+  `DEVILSDEN_VARREDURA=1` no ambiente: `set DEVILSDEN_VARREDURA=1` e depois `gradlew.bat :ruinas:test --tests *VarreduraDaPortaTest --rerun`
+  (o `--rerun` para o Gradle não pular o teste como já feito: a variável de ambiente não é entrada da tarefa). O
+  `-Ddevilsden.varredura=true` só vale numa execução direta pelo java, como a da reflexão: o gradlew não repassa o -D ao executor dos testes
+  (o build.gradle das Ruínas não o põe no bloco test). As sementes são fixas: as taxas são determinísticas, e são elas que se afirmam
+  (nenhuma asserção de tempo).
 
 **20/11/2026, a rodada `alpha-l2` (a L2, o pacote 1: os veículos)** (o mundo `teste_alpha_l2`, a semente 20261003, "criando o mundo" no
 log; o worktree da L2):
