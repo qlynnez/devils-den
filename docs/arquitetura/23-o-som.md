@@ -219,6 +219,7 @@ prova no ar (o `setblock`) e o `execute if block ... run say`, que só fala se o
 - **A V4** (a escuta) acha o material pelo SoundType com `==`: o `tipo` devolve sempre o mesmo objeto por material. O GLASS do jogo (a
   vidraça das Ruínas) não é o tipo de nenhum material: a escuta o lê como OUTRO, como antes da S0.
 - **A V6** (os passos da criatura) soma o passo do material do chão: o SoundType do estado já é o do material.
+- **A V5** (os sinais do mundo, o `SinaisDaNoite.toque`) também acha o vidro pelo SoundType com `==`: o `GLASS` do jogo e o `SonsDosMateriais.tipo(Material.VIDRO)` da S0 (os cacos, as garrafas, o balcão de vidro) soam como os cacos; as portas rangem pelo bloco, não pelo material. A prova é o GameTest `oVidroDaS0SoaComoOsCacos` (a V5-AA-12; o integrador escreveu esta linha em 21/11/2026).
 - **A S1** cita as tags `#devilsden_nucleo:som/*` no Sound Physics (a refletividade e a oclusão dos materiais nossos).
 
 ### Onde quebra, e como se percebe
