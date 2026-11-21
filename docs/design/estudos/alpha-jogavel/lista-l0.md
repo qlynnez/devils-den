@@ -1,6 +1,6 @@
 # A lista da L0: os ids das tabelas do loot da Alpha
 
-atualizado: 19/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente L0 (o tronco do loot): os ids das tabelas (os 14 de hoje, mantidos, e os novos que a L1, a L2 e a L3 gravam), o menor contêiner de cada uma, as faixas (os pontos de comida por guardado e a chance de arma e de armadura) e o que o `LootTest` confere; o contrato do `Vasculhar` e o do censo
 
 > O que está aqui é **PROPOSTA do agente** (os números, os nomes, os pesos), salvo as palavras do dono citadas no pedido
@@ -207,8 +207,9 @@ o vazio por dentro da tabela (o vazio do lugar inteiro é de quem põe). O `Loot
 - `Vasculhar.usar(state, level, pos, player, hit, tabela, chance, formaAberta)` no `use` do bloco: no servidor, se o lugar ainda não foi
   vasculhado, decide pela `chance` (o sorteio da posição, com o sal próprio `SAL_DO_VASCULHAR`) se há algo, sorteia a tabela (a semente da
   posição e do mundo), solta até 3 pilhas pela face clicada e marca: passa à `formaAberta` (se não for nula) ou grava a posição no anexo do
-  chunk (`devilsden_ruinas:vasculhados`) com o `chunk.setUnsaved(true)`. Devolve o `InteractionResult`; o aviso na barra ("Nada de útil.",
-  "Já foi revirado.").
+  chunk (`devilsden_ruinas:vasculhados`) com o `chunk.setUnsaved(true)`. Devolve o `InteractionResult`; o aviso na barra, na língua do
+  jogador (21/11/2026: as chaves `Vasculhar.MENSAGEM_NADA` e `MENSAGEM_JA_REVIRADO` no `pt_br.json` e no `en_us.json` das Ruínas, pelo
+  `lab/gera_loot.py`; a L3 usa as mesmas).
 - `Vasculhar.vasculhar(...)` faz o mesmo e devolve o `Resultado` (ACHOU, NADA, JA_VASCULHADO), para quem quiser o próprio aviso ou som.
 - `Vasculhar.jaVasculhado(level, pos)` e `Vasculhar.marcas(chunk)` para o censo e os testes.
 - **A chance é de quem chama** (a da lista de cada frente); a tabela, da `TabelasDoLoot`.
@@ -219,6 +220,12 @@ o vazio por dentro da tabela (o vazio do lugar inteiro é de quem põe). O `Loot
   os conta.
 
 ## 7. O censo
+
+⛑ 21/11/2026 (a revisão independente): o censo conta os baús e os barris pela varredura das seções e os guardados por todas as fichas,
+criadas e pendentes (a `ContagemDoCenso`); os "sem tabela" medidos antes são um piso. O "0 baús" vale no mundo Devils Den (o preset
+normal); os outros tipos de mundo da tela são o Minecraft comum (esconder é pergunta ao dono). A trava das tabelas de drop das Ruínas pega
+também o `Registry.register` direto: 7 blocos sem tabela de propósito (a `peca_da_cancela`, a 7ª).
+
 
 `/dd loot censo RAIO NOME` (o dev; pelo `/dd loot` de hoje, sem mudar o registro): conta no MUNDO, chunk a chunk (gerando o que faltar, até
 40 ms por tique), os baús, os baús com armadilha e os barris do jogo (a meta é 0, com o lugar e a tabela de cada um), os guardados por tipo
