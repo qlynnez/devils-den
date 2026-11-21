@@ -1,6 +1,6 @@
 # A lista da L3: os blocos das Ruínas que guardam
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidatos (o id, onde nasce, as formas, guarda ou não e por quê), a tabela e a chance de cada forma que guarda, a forma aberta ou a marca no anexo, os grupos de vários blocos (a porta do contêiner, a banca de jornal, a caçamba de entulho, o guichê), o cuidado contra o abuso (o bloco posto pelo jogador) e o que os testes conferem
 
 > O que está aqui é **PROPOSTA do agente** (as decisões de cada forma, as chances, os grupos), salvo as palavras do dono:
@@ -22,7 +22,9 @@ cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidato
 - **Contra o abuso:** o lugar onde o JOGADOR põe um bloco vasculhável nasce marcado como já revirado. Sem isso, quebrar a caixa aberta e
   pô-la de novo (o item põe a forma 0, a fechada) daria o loot outra vez. A marca é a central do `Vasculhar` (a L0, desde o `86a3e79f`: o
   gancho de colocação para a tag inteira dos vasculháveis, de todos os mods; a ressalva da L3 de 20/11/2026, a decisão (b) do integrador).
-  Só o que a geração pôs guarda.
+  Nos grupos (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a chave do grupo cai fora do lugar posto: o
+  `revirar` confere o grupo inteiro (se qualquer bloco dele tem a marca, "já revirado") e, ao vasculhar, marca o grupo inteiro (a revisão
+  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item). Só o que a geração pôs guarda.
 - **Não vasculha:** o espectador; quem agacha com item na mão (como o jogo faz com o `use`); a mão de trás.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco (o material dele) no lugar vasculhado. O contrato é da S0.
 - **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estão desenhadas).

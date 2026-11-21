@@ -27,6 +27,7 @@ import com.devilsden.atmosfera.vento.RelogioDoVento;
 import com.devilsden.atmosfera.vento.RuidoSuave;
 import com.devilsden.nucleo.Medo;
 import com.devilsden.nucleo.client.MedoNoCliente;
+import com.devilsden.nucleo.som.AtenuacaoDoJogo;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -526,14 +527,22 @@ public final class MotorDoVento {
 		float forca = (0.4F + 0.6F * sorte.nextFloat()) * (1F + 0.3F * tempestade);
 		float volume = Math.min(1F, forca) * presenca * a * ganho * (aoArLivre ? 1F : 0.5F + 0.5F * e);
 		float tom = 0.85F + 0.3F * sorte.nextFloat();
-		SimpleSoundInstance s = new SimpleSoundInstance(som(r.evento()), SoundSource.AMBIENT, volume, tom, SoundInstance.createUnseededRandom(),
+		// o nível desenhado é o do jogo puro; com o Sound Physics no jogo (a lei dele sobe até 6 dB), o volume tocado desce para o mesmo
+		// nível (a conta do núcleo, a revisão independente de 21/11/2026). A distância é a do ouvinte do OpenAL: a câmera.
+		double distancia = onde.distanceTo(mc.gameRenderer.getMainCamera().getPosition());
+		float tocado = Rajadas.volumeDaRajada(volume, distancia);
+		if (tocado <= 0F) {
+			return;
+		}
+		SimpleSoundInstance s = new SimpleSoundInstance(som(r.evento()), SoundSource.AMBIENT, tocado, tom, SoundInstance.createUnseededRandom(),
 				false, 0, SoundInstance.Attenuation.LINEAR, onde.x, onde.y, onde.z, false);
 		mc.getSoundManager().play(s);
 		rajadasTocadas++;
 		if (registro) {
-			LOG.info("[vento] rajada {} ({}) a {} blocos, volume {}, tom {}; {}; taxa {}/min", r.id(), r.tipo(), f1(onde.distanceTo(olhos)),
-					f2(volume), f2(tom), !aoArLivre && abertura != null && e < 0.5F ? "na abertura" : aoArLivre ? "ao ar livre"
-							: "lá fora (o jogador debaixo de teto)", f1(taxa));
+			LOG.info("[vento] rajada {} ({}) a {} blocos, volume {} (tocado {}{}), tom {}; {}; taxa {}/min", r.id(), r.tipo(), f1(distancia),
+					f2(volume), f2(tocado), AtenuacaoDoJogo.comSoundPhysics() ? ", o Sound Physics" : "", f2(tom),
+					!aoArLivre && abertura != null && e < 0.5F ? "na abertura" : aoArLivre ? "ao ar livre" : "lá fora (o jogador debaixo de teto)",
+					f1(taxa));
 		}
 	}
 
@@ -648,8 +657,10 @@ public final class MotorDoVento {
 		sb.append(String.format(Locale.ROOT, " rajadas tocadas %d (a próxima em %.1f s)", rajadasTocadas,
 				proximaRajada < 0 ? -1.0 : (proximaRajada - RELOGIO.tiques()) / 20.0));
 		l.add(sb.toString());
-		l.add(String.format(Locale.ROOT, "[vento] os canais: %s; sem canal %d; perdidos %d; a música %s", mc.getSoundManager().getDebugString(),
-				semCanal, perdidos, estadoDaMusica));
+		l.add(String.format(Locale.ROOT, "[vento] os canais: %s; sem canal %d; perdidos %d; a música %s; o Sound Physics %s",
+				mc.getSoundManager().getDebugString(), semCanal, perdidos, estadoDaMusica, AtenuacaoDoJogo.comSoundPhysics()
+						? String.format(Locale.ROOT, "no jogo (o fator %.2f: as rajadas descontam a lei dele)", AtenuacaoDoJogo.fatorDoSoundPhysics())
+						: "fora"));
 		return l;
 	}
 

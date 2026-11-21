@@ -14,9 +14,9 @@ import java.util.Map;
  * espelhando por semente e por evento (a mesma criatura varia o lado do bote).
  * <p>
  * <b>A amplitude do tremor</b> ({@link #amplitudeDoTremor}, × 0,7 a 1,3): só o DESVIO da parte do tremor em torno do FUNDO dela escala
- * ({@link #media}: a reta entre as pontas da parte mais a média do resto; a média, na parte parada; no recuo, a reta segue o corpo que se
- * afasta das mãos plantadas); a pose da queda e a deriva ficam inteiras (o peso do {@code animate} escalaria a pose toda: a criatura cairia
- * menos). No jogo, pela soma do {@code KeyframeAnimations}: o fundo × (1 − f) mais a ação × f, no mesmo tempo ({@link #fatorDoTremor}).
+ * ({@link #media}: a reta entre as pontas da parte mais a média do resto; a média, na parte que fecha nas pontas, como o atordoado e o
+ * recuo; numa parte com deriva, a reta a segue); a pose da queda e a deriva ficam inteiras (o peso do {@code animate} escalaria a pose
+ * toda: a criatura cairia menos). No jogo, pela soma do {@code KeyframeAnimations}: o fundo × (1 − f) mais a ação × f, no mesmo tempo ({@link #fatorDoTremor}).
  */
 public final class JeitoDasAcoes {
 	public static final long SAL_LADO = 0xA1FA_0309L;
@@ -66,8 +66,8 @@ public final class JeitoDasAcoes {
 	/**
 	 * O FUNDO da parte do tremor, em volta do qual o tremor desvia: em cada canal (e cada alvo), a RETA entre as pontas da parte
 	 * ({@code tremorDe} e {@code tremorAte}) mais a média do que sobra, amostrada a {@link #QPS} nos tempos da própria ação (o jogo toca o
-	 * fundo no tempo dela). Na parte parada (o atordoado: o fim igual ao começo), a reta é plana e o fundo é a média; no recuo, a reta segue o
-	 * corpo que se afasta das mãos plantadas, e essa deriva fica inteira. Nas pontas, o fundo pula o mesmo que a ação: na volta do laço, o
+	 * fundo no tempo dela). Na parte que fecha nas pontas (o atordoado e o recuo: o fim igual ao começo), a reta é plana e o fundo é a média;
+	 * numa parte com deriva, a reta a segue, e a deriva fica inteira. Nas pontas, o fundo pula o mesmo que a ação: na volta do laço, o
 	 * escalado pula só o que a ação assada pula. Os valores são o Euler desenrolado do assado (perto um do outro: a reta e a média valem).
 	 * Null sem a parte do tremor.
 	 */

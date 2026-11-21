@@ -130,7 +130,7 @@ Os 19 de antes tinham 27 lugares. ⚠ Num mundo de antes, o item guardado num lu
 | `caixa_na_laje` | 1 | — | o anexo do chunk | a caixa de papelão em cima da meia-laje |
 | `balcao_de_check_in` | 6 | — | o anexo do chunk | as gavetas do balcão de check-in |
 | `carro_de_limpeza` | 4 | 2 e 3 (só a placa de piso) | o anexo do chunk | o saco e o balde do carrinho da limpeza |
-| `esteira_de_raio_x` | 6 | 0, 1, 2 e 4 | o anexo do chunk | de dois blocos (a marca na cabeceira): só a com a mala presa ou os pertences guarda |
+| `esteira_de_raio_x` | 6 | 0, 1, 2 e 4 | o anexo do chunk | de dois blocos (a marca na cabeceira; posta à mão, a cabeceira marcada no `setPlacedBy`, 21/11/2026): só a com a mala presa ou os pertences guarda |
 | `bandejas_da_revista` | 5 | 0, 1, 3 e 4 | o anexo do chunk | só a bandeja com os pertences guarda |
 | `balcao_do_portao` | 4 | — | o anexo do chunk | as gavetas do balcão do portão |
 | `torre_de_perfumes` | 6 | 1, 2, 4 e 5 (saqueadas, quebrada, tombada) | 0→1, 3→4 | a torre do free shop |
@@ -229,4 +229,10 @@ chão firme embaixo; nos de dois blocos, em volta das duas metades). A mensagem 
 - **O contar** (729 chunks no centro da metrópole): 18 tipos de guardado (3.194), 52 de vasculhável (8.551), as 7 camas (636); as fichas
   por chunk: a mediana 3, o p99 25, o máximo 29. Nenhum zero de desenho: os 4 "só nas formas vazias" tinham 1 na amostra (o carro de
   limpeza, o forno, a lavadora) ou são o raro de 1 em 10 (o cofre fechado).
+
+## 7. O conserto da revisão independente (21/11/2026)
+
+- O vasculhável de dois blocos posto à mão: o gancho da L0 marcava só os pés (o lugar clicado) e o sorteio é na cabeceira. O
+  `BlocoMovelDuplo.setPlacedBy` marca a cabeceira; o `GameTestsL1.aEsteiraPostaAMaoNasceReviradaNaCabeceira` reprovava antes e passa depois.
+  Nenhuma digital muda (o `Mobiliar` não chama o `setPlacedBy`).
 

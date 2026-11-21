@@ -200,32 +200,48 @@ class LootTest {
 		return todas;
 	}
 
-	/** Os blocos das Ruínas que não soltam nada, de propósito (o noLootTable do desenho): sem a tabela blocks/ID.json. */
+	/** Os blocos das Ruínas que não soltam nada, de propósito (o noLootTable ou sem item): sem a tabela blocks/ID.json. */
 	private static final Map<String, String> SEM_TABELA = Map.of(
 			"trilho", "o Trilho.propriedades() é noLootTable (o trilho da ferrovia não se colhe)",
 			"para_choque", "o Trilho.propriedades() é noLootTable",
 			"trilho_solto", "noLootTable no registro",
 			"trilho_na_passagem", "noLootTable no registro (o asfalto da passagem de nível)",
 			"trilho_na_curva", "sem item: o trilho da curva",
-			"no_dos_fios", "noLootTable no registro (a célula de ar que guarda os fios)");
+			"no_dos_fios", "noLootTable no registro (a célula de ar que guarda os fios)",
+			// a revisão independente de 21/11/2026: o registro direto pelo Registry.register escapava da trava
+			"peca_da_cancela", "sem item: a peça que só o desenho da cancela usa");
+	/** O registro pelos auxiliares de cada Blocos*.java: o registrar("id", ...) e o registrarSemItem("id", ...). */
 	private static final Pattern REGISTRO = Pattern.compile("registrar(?:SemItem)?\\(\"([a-z0-9_]+)\"");
+	/** O registro direto, com o id literal: Registry.register(BuiltInRegistries.BLOCK, DevilsDenRuinas.id("id"), ...) (a peca_da_cancela). */
+	private static final Pattern REGISTRO_DIRETO = Pattern.compile(
+			"Registry\\.register\\(\\s*BuiltInRegistries\\.BLOCK\\s*,\\s*DevilsDenRuinas\\.id\\(\\s*\"([a-z0-9_]+)\"");
 
 	/**
 	 * A trava contra o defeito de 20/11/2026 (o rmtree do gerador do loot apagou as 244 tabelas do drop dos blocos; a L3 achou): todo bloco
-	 * registrado nas Ruínas (o registrar e o registrarSemItem dos Blocos*.java) tem a tabela blocks/ID.json, salvo os que não soltam nada de
-	 * propósito (o SEM_TABELA, com a razão), e nenhuma tabela sobra sem bloco.
+	 * registrado nas Ruínas (o registrar e o registrarSemItem dos Blocos*.java e, desde a revisão de 21/11/2026, o Registry.register direto
+	 * com o id literal) tem a tabela blocks/ID.json, salvo os que não soltam nada de propósito (o SEM_TABELA, com a razão), e nenhuma tabela
+	 * sobra sem bloco.
 	 */
 	@Test
 	void asTabelasDosBlocosDasRuinasNaoSomem() throws IOException {
 		Set<String> registrados = new TreeSet<>();
+		Set<String> diretos = new TreeSet<>();
 		try (Stream<Path> s = Files.walk(Path.of("src/main/java"))) {
 			for (Path p : s.filter(f -> f.toString().endsWith(".java")).toList()) {
-				Matcher m = REGISTRO.matcher(Files.readString(p, StandardCharsets.UTF_8));
+				String codigo = Files.readString(p, StandardCharsets.UTF_8);
+				Matcher m = REGISTRO.matcher(codigo);
 				while (m.find()) {
 					registrados.add(m.group(1));
 				}
+				Matcher d = REGISTRO_DIRETO.matcher(codigo);
+				while (d.find()) {
+					diretos.add(d.group(1));
+				}
 			}
 		}
+		// o padrão do registro direto acha o que o dos auxiliares não acha (sem ele, a peca_da_cancela passava sem a tabela e sem aviso)
+		assertTrue(diretos.contains("peca_da_cancela"), "o padrão do Registry.register direto não achou a peca_da_cancela: " + diretos);
+		registrados.addAll(diretos);
 		Set<String> tabelas = new TreeSet<>();
 		try (Stream<Path> s = Files.list(TABELAS.resolve("blocks"))) {
 			s.filter(f -> f.toString().endsWith(".json")).forEach(f -> tabelas.add(f.getFileName().toString().replace(".json", "")));

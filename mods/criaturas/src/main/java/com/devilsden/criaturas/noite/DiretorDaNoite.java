@@ -606,8 +606,13 @@ public final class DiretorDaNoite {
 		}
 	}
 
-	/** Os sinais: o aviso e a volta (o som longe, da V6), o sinal de verdade (perto dela) e o alarme falso (longe, no mundo). */
-	static void sinal(ServerLevel level, EstadoDaNoite estado, DoMundo m, MenteDaNoite mente, ServerPlayer j, Pedido p) {
+	/**
+	 * Os sinais: o aviso e a volta (o som longe, da V6), o sinal de verdade (perto dela) e o alarme falso (longe, no mundo). Devolve o lugar
+	 * do som. O sinal de verdade soa perto de uma criatura dele que SOA: nunca no lugar da silenciosa (sem som até &lt; 8 blocos: nem a voz
+	 * dela, a do {@code SonsDoDiretor}, nem o mundo em volta dela); só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do
+	 * jogador, como o alarme falso (a V6 achou ao consertar os sons dela, 21/11/2026).
+	 */
+	static Vec3 sinal(ServerLevel level, EstadoDaNoite estado, DoMundo m, MenteDaNoite mente, ServerPlayer j, Pedido p) {
 		RandomSource r = level.random;
 		boolean aviso = p.tipo() == MenteDaNoite.Tipo.REAVISO || p.vaga() != null;
 		boolean falso = p.tipo() == MenteDaNoite.Tipo.SINAL_FALSO;
@@ -619,7 +624,8 @@ public final class DiretorDaNoite {
 			boolean tocou = SonsDoDiretor.tocar(j, SonsDoDiretor.Som.AVISO, centro, 3.0F, 1.0F);
 			feito = tocou ? "o som longe" : "o som longe (mudo até a V6)";
 		} else {
-			CriaturaDoVirus perto = falso ? null : algumaDele(level, estado, m, j.getUUID());
+			CriaturaDoVirus perto = falso ? null : algumaQueSoa(level, estado, m, j.getUUID());
+			boolean soSilenciosa = !falso && perto == null && algumaDele(level, estado, m, j.getUUID()) != null;
 			centro = perto != null ? perto.position() : SinaisDaNoite.longeDo(j, r, SINAL_PERTO, SINAL_LONGE);
 			String mundo = SinaisDaNoite.doMundo(level, j, centro, r);
 			if (mundo != null) {
@@ -628,8 +634,12 @@ public final class DiretorDaNoite {
 				boolean tocou = SonsDoDiretor.tocar(j, SonsDoDiretor.Som.LONGE, centro, 2.5F, 1.0F);
 				feito = tocou ? "o som longe" : "o som longe (mudo até a V6)";
 			}
+			if (soSilenciosa) {
+				feito += " (longe da silenciosa: nunca no lugar dela)";
+			}
 		}
 		RegistroDaNoite.evento(level, j, mente.plano.degrau, mente.intensidade(), evento, centro.distanceTo(j.position()), feito + "; " + p.porque());
+		return centro;
 	}
 
 	// ---------------------------------------------------------------- as buscas e o nascer
@@ -911,17 +921,28 @@ public final class DiretorDaNoite {
 		return chao != null ? chao : new BlockPos(x, j.getBlockY(), z);
 	}
 
-	/** Uma criatura dele no mundo (a de uma vaga ou a encenada), para o sinal de verdade soar perto dela. */
+	/** Uma criatura dele no mundo (a de uma vaga ou a encenada), a silenciosa também. */
 	@Nullable
 	static CriaturaDoVirus algumaDele(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u) {
+		return algumaDele(level, estado, m, u, false);
+	}
+
+	/** Uma criatura dele no mundo que SOA (a de uma vaga ou a encenada, nunca a silenciosa), para o sinal de verdade soar perto dela. */
+	@Nullable
+	static CriaturaDoVirus algumaQueSoa(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u) {
+		return algumaDele(level, estado, m, u, true);
+	}
+
+	@Nullable
+	static CriaturaDoVirus algumaDele(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u, boolean soAQueSoa) {
 		for (Vaga v : Vaga.values()) {
 			CriaturaDoVirus c = estado.ativa(level, u, v);
-			if (c != null) {
+			if (c != null && !(soAQueSoa && c.silenciosa())) {
 				return c;
 			}
 		}
 		for (Encenacao e : m.encenacoes) {
-			if (e.jogador.equals(u) && !e.criatura.isRemoved()) {
+			if (e.jogador.equals(u) && !e.criatura.isRemoved() && !(soAQueSoa && e.criatura.silenciosa())) {
 				return e.criatura;
 			}
 		}

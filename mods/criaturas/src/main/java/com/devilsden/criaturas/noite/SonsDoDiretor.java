@@ -20,7 +20,9 @@ import org.jetbrains.annotations.Nullable;
  * cacos, o móvel) não passam por aqui: são os sons do próprio bloco ({@link SinaisDaNoite}).
  * <p>
  * <b>O contrato com a V6:</b> no registro dela ({@code SonsDaCriatura.registrar()}), {@code SonsDoDiretor.definir(Som.CHAMADO, evento)} e
- * os outros. O volume que o diretor passa já cobre a distância (o alcance do som é 16 × o volume).
+ * os outros. O volume que o diretor passa é o do desenho NO JOGO PURO e já cobre a distância (o alcance do som é 16 × o volume); o
+ * {@link #tocar} o acerta pela lei do jogo de agora ({@link VolumeDoDiretor}: com o Sound Physics Remastered, o mesmo volume saía 6 dB mais
+ * alto além de ~9 blocos; a revisão de 21/11/2026, a V6 achou).
  */
 public final class SonsDoDiretor {
 	/** Os sons que o diretor pede. */
@@ -54,14 +56,18 @@ public final class SonsDoDiretor {
 		return SONS.containsKey(som);
 	}
 
-	/** Toca o som só para o jogador, no ponto; devolve se tocou (falso: mudo até a V6). */
+	/**
+	 * Toca o som só para o jogador, no ponto; devolve se tocou (falso: mudo até a V6). O {@code volume} é o do jogo puro: sai acertado pela
+	 * distância do ouvido do jogador ao ponto, para dar o mesmo nível com e sem o Sound Physics ({@link VolumeDoDiretor#naDistancia}).
+	 */
 	static boolean tocar(ServerPlayer jogador, Som som, Vec3 onde, float volume, float tom) {
 		SoundEvent e = SONS.get(som);
 		if (e == null) {
 			return false;
 		}
+		float v = VolumeDoDiretor.naDistancia(volume, jogador.getEyePosition().distanceTo(onde));
 		jogador.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(e), SoundSource.HOSTILE, onde.x, onde.y, onde.z,
-				volume, tom, jogador.getRandom().nextLong()));
+				v, tom, jogador.getRandom().nextLong()));
 		return true;
 	}
 }

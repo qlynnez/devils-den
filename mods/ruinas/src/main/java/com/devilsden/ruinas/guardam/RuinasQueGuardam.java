@@ -46,7 +46,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * CONTRA O ABUSO: o lugar onde o jogador põe um bloco que guarda nasce marcado pela marca central do Vasculhar (o gancho de colocação da
  * L0 para a tag devilsden_ruinas:vasculhaveis, desde o 86a3e79f; a ressalva da L3 de 20/11/2026): o item põe a forma 0, que é a fechada da
  * caixa militar, e quebrar a aberta e pô-la de novo daria o loot outra vez. O Vasculhar confere a marca do anexo antes de tudo, também nos
- * blocos que se vasculham pela forma. Só o que a geração pôs guarda.
+ * blocos que se vasculham pela forma; nos grupos, o revirar confere e marca o grupo inteiro, porque a chave do grupo cai fora do lugar posto
+ * (a revisão independente de 21/11/2026). Só o que a geração pôs guarda.
  */
 public final class RuinasQueGuardam {
 	/** O que o clique deu. */
@@ -70,6 +71,13 @@ public final class RuinasQueGuardam {
 	 */
 	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato) {
 	}
+
+	/**
+	 * As mensagens do vasculhar ao jogador, pelas chaves de tradução (a revisão independente de 21/11/2026: nada fixo em português). As chaves
+	 * são as do Vasculhar da L0, que as escreve no en_us.json e no pt_br.json das Ruínas (a decisão do integrador): as mesmas duas mensagens.
+	 */
+	public static final String MENSAGEM_NADA = Vasculhar.MENSAGEM_NADA;
+	public static final String MENSAGEM_JA_REVIRADO = Vasculhar.MENSAGEM_JA_REVIRADO;
 
 	/** O índice dos blocos que guardam (feito uma vez, quando a classe interna carrega: depois do registro dos blocos). */
 	private static final class Indice {
@@ -116,9 +124,9 @@ public final class RuinasQueGuardam {
 				}
 				Resultado r = revirar(servidor, alvo, jogador, alvo.forma().chance());
 				if (r == Resultado.NADA) {
-					jogador.displayClientMessage(Component.literal("Nada de útil."), true);
+					jogador.displayClientMessage(Component.translatable(MENSAGEM_NADA), true);
 				} else if (r == Resultado.JA_VASCULHADO) {
-					jogador.displayClientMessage(Component.literal("Já foi revirado."), true);
+					jogador.displayClientMessage(Component.translatable(MENSAGEM_JA_REVIRADO), true);
 				}
 				return InteractionResult.CONSUME;
 			}
@@ -177,10 +185,19 @@ public final class RuinasQueGuardam {
 	}
 
 	/**
-	 * Vasculha o lugar (no servidor): o Vasculhar da L0 no bloco-chave, com a chance dada; no bloco de um só com a forma aberta, o Vasculhar
-	 * a põe; no grupo, a chave fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta (se o desenho a tem).
+	 * Vasculha o lugar (no servidor): se qualquer bloco do grupo já tem a marca, "já revirado"; senão, o Vasculhar da L0 no bloco-chave, com
+	 * a chance dada; no bloco de um só com a forma aberta, o Vasculhar a põe; no grupo, TODOS os blocos dele ficam marcados no anexo e os que
+	 * ainda guardam passam à forma aberta (se o desenho a tem).
 	 */
 	public static Resultado revirar(ServerLevel level, Alvo alvo, @Nullable Player jogador, double chance) {
+		// o GRUPO INTEIRO na conferência (a revisão independente de 21/11/2026, o achado 0 confirmado pelo cético): o bloco posto à mão nasce
+		// marcado pelo gancho da L0 no lugar dele, mas a chave do grupo (a banca, a caçamba de entulho, o guichê de cima, a porta do contêiner
+		// com um bloco quebrado) cai em outro lugar, que ninguém marcou; o bloco clicado está sempre no próprio grupo
+		for (BlockPos p : alvo.grupo()) {
+			if (Vasculhar.jaVasculhado(level, p)) {
+				return Resultado.JA_VASCULHADO;
+			}
+		}
 		Forma f = alvo.forma();
 		BlockState daChave = level.getBlockState(alvo.chave());
 		boolean grupo = alvo.grupo().size() > 1;
@@ -188,6 +205,12 @@ public final class RuinasQueGuardam {
 		Vasculhar.Resultado r = Vasculhar.vasculhar(level, alvo.chave(), jogador, alvo.saida(), f.tabela(), chance, aberta);
 		if (r == Vasculhar.Resultado.JA_VASCULHADO) {
 			return Resultado.JA_VASCULHADO;
+		}
+		if (grupo) {
+			// e o grupo inteiro na marca: nenhum pedaço vira a chave de um sorteio novo (o guichê de cima, a porta com a paridade mudada)
+			for (BlockPos p : alvo.grupo()) {
+				Vasculhar.marcarComoVasculhado(level, p);
+			}
 		}
 		if (grupo && f.aberta() != null) {
 			for (BlockPos p : alvo.grupo()) {

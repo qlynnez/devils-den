@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -87,6 +88,18 @@ public final class TesteDoDiretor {
 	public static String lugarDaEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos pes) {
 		LugarDeNascer.Achado a = LugarDeNascer.avaliarEncenacao(level, jogador, pes, ParametrosDaNoite.VULTO_PERTO, false);
 		return a == null ? null : a.porque();
+	}
+
+	/**
+	 * Um sinal de verdade agora (o da mente: o som perto de uma criatura dele que soa, ou longe ao acaso), como o diretor o cumpre. Devolve o
+	 * lugar do som (o GameTest confere que nunca é o da silenciosa).
+	 */
+	public static Vec3 sinal(ServerLevel level, ServerPlayer jogador) {
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
+		long dia = JanelaDaNoite.noite(level.getDayTime());
+		MenteDaNoite mente = DiretorDaNoite.mente(level, m, estado.jogador(jogador.getUUID()), jogador, dia);
+		return DiretorDaNoite.sinal(level, estado, m, mente, jogador, MenteDaNoite.Pedido.de(MenteDaNoite.Tipo.SINAL, "o GameTest"));
 	}
 
 	/** O sinal que o bloco daria (o nome do toque: "os cacos", "o metal"...), ou null se ele não soa. */
