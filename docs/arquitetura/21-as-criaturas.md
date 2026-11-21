@@ -905,9 +905,9 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (a escaladora presa na parede, a seção 4.14: 2 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
-| o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
+| o roteiro | `mods/dev/roteiros/alpha-v4p2.txt`; `alpha-aa-v4p2e.txt` (o `/test runall GameTestsV4Corrida` no cliente) | — |
 
 O `onInitialize` do mod chama o `MetasDoAbrigo.iniciar()` (uma linha no registro, a família V-d): o anexo da marca precisa existir ANTES do 1º
 chunk lido do disco (o anexo de tipo desconhecido é jogado fora na leitura).
@@ -1028,8 +1028,10 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
   custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual) e `--tests
   com.devilsden.criaturas.LinguasDasCriaturasTest` (toda chave do código do mod no `en_us` e no `pt_br`).
 - **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall gametestsv4abrigo` (o roteiro `alpha-v4p2`
-  faz isso no começo). Cada teste com criatura num lote próprio (`v4a_*`), e cada um põe o próprio chão (no cliente, a limpeza do jogo deixa
-  ar embaixo da estrutura).
+  faz isso no começo) e `/test runall GameTestsV4Corrida` (o roteiro `alpha-aa-v4p2e`; a classe entra no `fabric-gametest` pelo
+  `--gametest GameTestsV4Corrida:GameTestsV4Abrigo` do expresso). Cada teste com criatura num lote próprio (`v4a_*`, `v4c_*`), e cada um
+  põe o próprio chão (no cliente, a limpeza do jogo deixa ar embaixo da estrutura). A falha de um teste do roer mostra o `estado.motivo` (a
+  seção 4.14): o porquê da última olhada do `canUse`.
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v4p2`; o `/dd criatura abrigo comodo NOITE [BLOCO]`, `postos`, `fogueira
   SEGUNDOS`, `noite N [PESADA]` e `estado`; o log mostra cada `[abrigo] ...`.
 
@@ -1073,8 +1075,9 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
 
 ### 4.12 A sonda não deixa mais nada na navegação (21/11/2026, depois do 11º expresso)
 
-A pergunta "a caçada alcança o alvo?" (o `MetasDoAbrigo.alcanca`, no `RoerOAbrigo.canUse` a cada 20 tiques, no fim do plano e nas
-trapaças) busca um caminho até ele sem andar. O `createPath` do jogo, porém, MUDA a navegação mesmo sem andar:
+A pergunta "a caçada alcança o alvo?" (o `MetasDoAbrigo.alcanca`, no `RoerOAbrigo.canUse` a cada 20 tiques com o alvo e o ponto, a
+seção 4.14, no fim do plano e nas trapaças) busca um caminho até ele sem andar. O `createPath` do jogo, porém, MUDA a navegação mesmo sem
+andar:
 - na da aranha, guarda o bloco do alvo como destino (`WallClimberNavigation.java` l. 18-28), e o tick dela, sem caminho, empurra o controle de
   movimento até lá a cada tique, na velocidade dela: por cima do aviso parado (o 6º expresso) e do bote (o 11º: com a velocidade 0 de uma
   navegação que nunca andou, o bote parou no lugar, e o escudo não caiu);
@@ -1112,6 +1115,43 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 
 O que muda fora daqui: na PROCURA, a caixa (o ENCAIXOTADO da calibração da V5-p2) só cai quando ela o percebe (a vista, o faro, o som) ou
 quando a pista cai nela; o "saber" do diretor (a 5.10 e a pergunta ao dono) mede agora o jogo como ele é.
+
+### 4.14 A escaladora presa na parede e a olhada sem o ponto (21/11/2026, as quedas só no cliente)
+
+Dois testes do roer caíram só no cliente de teste (o mundo do Devils Den), verdes no trem: o `aBrechaNoComodoDePedregulho` (a rodada de
+antes da 3ª onda da V6) e o `oBlocoQueASilenciosaRoiSoSeOuveDePerto` (a de depois). Nos dois a criatura nunca chegou ao `PlanoDaBrecha`, e
+nenhuma linha dela saiu no log: as saídas do `RoerOAbrigo.canUse` antes do planejador eram mudas.
+- **O diagnóstico:** cada saída deixa o porquê no `estado.motivo`, que os GameTests mostram na falha: não caça (a fase, o livre), se
+  enterrando, sem alvo, sem ponto, longe, no raio de uma fogueira acesa, e a caçada alcança (o `MetasDoAbrigo.alcancaPorque`: no ar, no ar
+  escalando, presa na parede, o caminho de agora, o caminho que chega, com os nós). As do "no ar", de sem alvo e de sem ponto também vão ao
+  log, no máximo uma a cada 10 s por criatura. Na falha, o motivo vazio quer dizer que o `canUse` nunca rodou (outra meta de prioridade 1 ou
+  2 com o movimento): toda olhada escreve um.
+- **A 1ª olhada é sempre sem o ponto:** o `CriaturaDoVirus.tick()` roda o `super.tick()` (as metas) ANTES do `caca().tique()` (a percepção,
+  a cada 4 tiques): no 1º tique dela o último ponto ainda não existe. Até aqui essa olhada gastava a vaga de 20 tiques (o `proximoPlano`), e a
+  2ª vinha ~1 s depois, com a escaladora já podendo estar na parede.
+- **A escaladora presa na parede:** fora do chão o `createPath` do jogo devolve null antes de buscar (`PathNavigation.java` l. 140, o
+  `canUpdatePath`), e por isso o `alcanca` diz "no ar: na dúvida, alcança" (nada de roer nem cavar por engano no pulo e na queda). Debaixo do
+  beiral de um abrigo fechado (o telhado 1 bloco além das paredes, como nos prédios do Devils Den), a escaladora sobe e fica presa, fora do
+  chão em toda olhada: nenhum plano, nunca; só a saída de emergência a tirava de lá (e sem um lugar de sair, nem isso).
+
+O conserto (aprovado pelo integrador, 21/11/2026 ~19:4x: ela cerca e rompe o abrigo):
+- a olhada sem alvo ou sem ponto não gasta a vaga: a próxima vem no tique seguinte das metas (a conta é barata, sem busca);
+- a escaladora PRESA na parede (o `MetasDoAbrigo.presaNaParede`: o gene, a marca ESCALANDO, fora do chão e a cabeça batendo em cima, o
+  `verticalCollision` do último passo) não conta como no ar: o alcançar se julga pelo chão debaixo dela (o `MetasDoAbrigo.sondarDoChao`: a
+  mesma busca do `createPath(lugar, 0)` da navegação dela, o alvo ajustado como o do chão, `GroundPathNavigation.java` l. 42-72, direto no
+  `PathFinder`, com o avaliador e as fontes de calor dela; a busca começa no chão debaixo de quem está fora dele, `WalkNodeEvaluator.getStart`
+  l. 66-78), e o plano da brecha sai dali (o `PlanoDaBrecha` já busca do chão debaixo dela);
+- o pulo, a queda e a subida LIVRE (o pilar, a parede sem beiral) seguem como antes: a que escala sobe (V4F-01), e lá em cima, no chão, a
+  conta é a de sempre.
+
+A prova (a lição do pilar da V6: o teste que passa no código antigo não prova nada): a `GameTestsV4Corrida` (a família dev-gt-v4-abrigo
+estava com a AA-V6), cada teste num lote próprio, com a escaladora da queda do cliente (a `4a02`) encostada na face de fora da parede, no
+ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no chão, na parede ou no ar, o y):
+- `aEscaladoraNaParedeSemOPontoRoi` (o cômodo do teste da brecha, sem beiral): a 1ª rachadura em 15 s, e a 1ª olhada sem o ponto (o
+  cenário);
+- `aEscaladoraPresaSobOBeiralRoi` (o abrigo fechado com beiral, o vão de 5 × 5): a 1ª rachadura em 15 s, sem a saída de emergência antes. O
+  critério: vermelho no código de antes (a rodada no cliente no `05196a90`, o roteiro `alpha-aa-v4p2e`, com as olhadas "no ar, escalando"),
+  verde com o conserto (a rodada no cliente e o trem).
 
 ## 5. A caça (a V4, pacote 1)
 

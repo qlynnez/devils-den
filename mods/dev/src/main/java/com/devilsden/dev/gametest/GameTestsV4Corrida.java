@@ -38,6 +38,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * sem a saída de emergência antes (presa na parede de um abrigo fechado, ela tem de roer a parede, não sumir e voltar). A falha mostra cada
  * olhada do {@code canUse} (o {@code estado.motivo} do diagnóstico, com onde ela estava).
  * <p>
+ * O CONSERTO (aprovado pelo integrador, 21/11/2026 ~19:4x; o mesmo ramo, depois do {@code 05196a90}, com estes testes sem mudança): a
+ * escaladora presa na parede (batendo em cima: o {@code MetasDoAbrigo.presaNaParede}) não conta como no ar, e o alcançar se julga pelo chão
+ * debaixo dela; a olhada sem alvo ou sem ponto não gasta a vaga dos 20 tiques; o pulo, a queda e a subida livre seguem como antes. A prova nas
+ * duas pontas: a rodada no cliente no {@code 05196a90} (o do beiral vermelho, as olhadas "no ar, escalando") e a do conserto (os dois verdes).
+ * <p>
  * A classe nova (e não a {@code GameTestsV4Abrigo}) porque a família dev-gt-v4-abrigo está com a AA-V6; os ajudantes são os de lá (o mesmo
  * pacote). Cada teste no seu lote (a regra do integrador: a criatura caça qualquer jogador perto dela). Roda no trem, depois do build, com a
  * linha {@code --gametest GameTestsV4Corrida:GameTestsV4Abrigo} do expresso; no cliente de teste, pelo {@code /test runall gametestsv4corrida}.

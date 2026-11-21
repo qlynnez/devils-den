@@ -60,7 +60,9 @@ import net.minecraft.world.phys.Vec3;
  * antes, sem cair como item ({@link #afundarColuna}). A luz presa na BASE não impede o roer ({@link #doPilar}): ela fica no mesmo lugar,
  * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
- * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante).
+ * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante). Ela OLHA (o {@link #canUse}) a cada
+ * 20 tiques quando sabe do alvo e de um ponto; a olhada sem um deles não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe). A
+ * escaladora presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
  */
 public class RoerOAbrigo extends Goal {
 	/** A distância máxima ao alvo para ela tentar a brecha (o alcance do abrigo). */
@@ -121,15 +123,18 @@ public class RoerOAbrigo extends Goal {
 		if (agora < this.proximoPlano) {
 			return false;
 		}
-		this.proximoPlano = agora + 20;
 		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
 		Vec3 ponto = MetasDoAbrigo.ondeEle(this.c);
 		if (alvo == null || ponto == null) {
+			// sem alvo ou sem ponto, a olhada NÃO gasta a vaga dos 20 tiques (o integrador, 21/11/2026 ~19:4x): no 1º tique dela a olhada vem
+			// dentro do super.tick() da entidade, antes do caca().tique() que percebe, e o ponto ainda não existe; a próxima é no tique seguinte
+			// das metas (a conta é barata: nenhuma busca)
 			this.estado.motivo = alvo == null ? "sem alvo (o getTarget " + (this.c.getTarget() == null ? "nulo" : "fora: " + this.c.getTarget().getName().getString()) + ")"
 					: "sem ponto (a fase " + this.c.fase() + ", visto " + this.c.caca().alvoVisto() + ")";
 			this.diagnostico(agora, ponto != null ? ponto : this.c.position(), this.estado.motivo);
 			return false;
 		}
+		this.proximoPlano = agora + 20;
 		if (this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
 			this.estado.motivo = String.format(Locale.ROOT, "longe: %.1f blocos de onde acha que ele está", Math.sqrt(this.c.distanceToSqr(ponto)));
 			return false;
