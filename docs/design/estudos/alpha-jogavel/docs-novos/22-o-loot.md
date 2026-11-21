@@ -392,7 +392,9 @@ log; o worktree da L2):
 - **A tela do ônibus e a do caminhão-baú,** abertas por trás pelo jogador de verdade a 6,7 e a 6,0 blocos do bloco da ficha, seguiam
   abertas 10 s depois; o sinal (a tampa aberta) nas fotos de perto; quebrar o sedã derramou os 2 itens dele.
 - **A chance no mundo:** no centro da metrópole, 138 veículos e 185 compartimentos do pacote 1: 51 com loot (27,6%) contra 25,6%
-  esperados pelo tipo e pelo estado.
+  esperados pelo tipo e pelo estado. ⛑ 21/11/2026 (a revisão independente): o esperado é de antes do conserto da tampa (o porta-luvas e
+  a cabine dos veículos gerados com a tampa aberta, a porta 2, ~4% deles, tinham 30 pontos a menos; a `lista-l2.md`, §5); a conta de hoje
+  dá um pouco mais nesses.
 
 **20/11/2026, a rodada `alpha-l2p2`** (o pacote 2; o mundo `teste_alpha_l2p2`, a semente 20261003, "criando o mundo" no log; o worktree da
 L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
@@ -417,7 +419,9 @@ L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
   mudaram. Acharam algo 97 de 480 (20,2%) contra 22,4% pela conta (a chance do lugar × o "há algo" da tabela do vasculhar: a roupa 0,59, a
   comida 0,94, o geral 0,65, o remédio 0,69); o maior desvio, a bolsa de viagem (2 de 40 contra ~8).
 - **A chance no mundo** (o pátio do aeroporto, 441 chunks carregados, 170 veículos): **57 de 233 compartimentos com loot (24,5%) contra
-  25,2% esperados** pelo tipo e pelo estado de cada um. Do pacote 2: as seções do jato médio (5 de 16), a carreta de bagagem com as malas
-  (1 de 1), a carreta de contêiner com o contêiner ABERTO (0 de 1: o estado 0, o aberto pelo acessório no mundo), o pallet (0 de 1), a
-  escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o `/dd ferrovia ir trem` não achou um
-  pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2 e no GameTest.
+  25,2% esperados** pelo tipo e pelo estado de cada um (⛑ o esperado de antes do conserto da tampa de 21/11/2026, como o da rodada
+  `alpha-l2` acima: a conta de hoje dá um pouco mais nos veículos com a tampa aberta). Do pacote 2: as seções do jato médio (5 de 16), a
+  carreta de bagagem com as malas (1 de 1), a carreta de contêiner com o contêiner ABERTO (0 de 1: o estado 0, o aberto pelo acessório no
+  mundo), o pallet (0 de 1), a escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o
+  `/dd ferrovia ir trem` não achou um pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2
+  e no GameTest.

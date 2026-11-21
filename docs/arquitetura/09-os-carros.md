@@ -2223,8 +2223,9 @@ Q8). Tudo além das palavras do dono é **proposta do agente**.
   não lê a porta). Só se nenhuma porta estava aberta (a cena da geração fica) e a traseira não está amassada pesada (a regra do
   `Amassado.coerente`).
 - **Quebrar derrama** (`BlocoCarro.onRemove`): o compartimento fechado sorteia antes, sem o jogador, como o baú do jogo, e tudo cai no
-  chão antes de os pedaços saírem. O `/setblock` no bloco do meio esvazia sem derramar (a ficha é `Clearable`; desde 21/11/2026, o
-  veículo de antes da L2 também: a ficha sem plano fica com o loot vazio). Num pedaço, e no `/fill` sobre o veículo, o comando derruba o
+  chão antes de os pedaços saírem. O `/setblock` no bloco do meio, no modo replace (o padrão), esvazia sem derramar (a ficha é
+  `Clearable`; desde 21/11/2026, o veículo de antes da L2 também: a ficha sem plano fica com o loot vazio); o `/setblock ... destroy`
+  quebra o bloco (o `destroyBlock`) e derrama, como o baú do jogo. Num pedaço, e no `/fill` sobre o veículo, o comando derruba o
   veículo inteiro (o pedaço trocado derruba o bloco do meio) e ele derrama; para limpar sem derramar, esvaziar antes as fichas (o
   `clearContent`), como faz a vitrine do dev. ⛑ 21/11/2026 (a revisão independente da Alpha): o doc dizia que o `/setblock` e o `/fill`
   nunca derramavam.

@@ -24,7 +24,8 @@ cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidato
   gancho de colocação para a tag inteira dos vasculháveis, de todos os mods; a ressalva da L3 de 20/11/2026, a decisão (b) do integrador).
   Nos grupos (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a chave do grupo cai fora do lugar posto: o
   `revirar` confere o grupo inteiro (se qualquer bloco dele tem a marca, "já revirado") e, ao vasculhar, marca o grupo inteiro (a revisão
-  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item). Só o que a geração pôs guarda.
+  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item na banca, na caçamba e no guichê; a
+  porta do contêiner, pelo `setBlock` e o `revirar` direto). Só o que a geração pôs guarda.
 - **Não vasculha:** o espectador; quem agacha com item na mão (como o jogo faz com o `use`); a mão de trás.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco (o material dele) no lugar vasculhado. O contrato é da S0.
 - **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estão desenhadas).
