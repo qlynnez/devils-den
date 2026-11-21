@@ -198,6 +198,12 @@ public final class RuinasQueGuardam {
 				return Resultado.JA_VASCULHADO;
 			}
 		}
+		// a porta do contêiner só sorteia INTEIRA: as 4 posições são a porta FECHADA, virada para o mesmo lado (a decisão do integrador de
+		// 21/11/2026, a reverificação): na pilha com o de baixo aberto (18% por nível no pátio) ou com a chapa do lado (a indústria), quebrar o
+		// bloco mais baixo desloca os pares da coluna, e a porta fechada de cima viraria dois grupos sem marca, dois sorteios
+		if (alvo.candidato().grupo() == CandidatosDasRuinas.Grupo.PORTA_DO_CONTEINER && !portaInteira(level, alvo)) {
+			return Resultado.JA_VASCULHADO;
+		}
 		Forma f = alvo.forma();
 		BlockState daChave = level.getBlockState(alvo.chave());
 		boolean grupo = alvo.grupo().size() > 1;
@@ -296,6 +302,22 @@ public final class RuinasQueGuardam {
 		Direction direita = porta.getClockWise();
 		List<BlockPos> grupo = List.of(chave, chave.relative(direita), chave.above(), chave.relative(direita).above());
 		return new Alvo(chave, forma, porta, grupo, bloco, c);
+	}
+
+	/** A porta do contêiner está inteira e fechada: as 4 posições do grupo são a porta FECHADA, viradas para o mesmo lado que a chave. */
+	static boolean portaInteira(Level level, Alvo alvo) {
+		BlockState daChave = level.getBlockState(alvo.chave());
+		if (!daChave.is(alvo.bloco()) || !daChave.hasProperty(HorizontalDirectionalBlock.FACING)) {
+			return false;
+		}
+		Direction porta = daChave.getValue(HorizontalDirectionalBlock.FACING);
+		for (BlockPos p : alvo.grupo()) {
+			BlockState s = level.getBlockState(p);
+			if (!s.is(alvo.bloco()) || s.getValue(HorizontalDirectionalBlock.FACING) != porta || !alvo.forma().guarda(valor(s, alvo.forma().propriedade()))) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/** A ponta da porta (fechada ou aberta) do contêiner, virada para 'porta'. */

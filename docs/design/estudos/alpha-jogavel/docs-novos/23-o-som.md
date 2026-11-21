@@ -464,9 +464,9 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 | o que chega | o nível | o que o vento faz |
 |---|---|---|
 | nada | 0 | 0 dB |
-| a caçada perto (a < 32 blocos) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0) |
+| a caçada perto (a < 32 blocos), SÓ nas ~80% que tiraram o Medo do aviso e NUNCA na silenciosa (a V5-p1, 21/11/2026) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0); nas outras ~20% e na silenciosa, o vento não cai |
 | a queda sem caçada (o alarme falso, ≤ 1 a cada 3 min) | 0,7 por 4 a 8 s | ~8 a 10 dB, e volta com a queda do Medo |
-| o aviso da caçada (em ~80% delas; a silenciosa vem sem) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
+| o aviso da caçada (em ~80% delas; a silenciosa vem sem, nem o aviso nem a caçada perto) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
 | o presságio da noite pesada | 0,9 por 30 s às 12.000 | o vento MORRE de todo (o ganho 0) em 3 a 5 s, e nenhuma rajada |
 | o chamado do crepúsculo (o som da V6, às 11.800) | nada (pelo relógio) | a calmaria do entardecer: 4 a 8 dB de 11.740 a 11.800, 6 a 10 s, a volta em 5 s |
 
@@ -478,7 +478,7 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 - **O chamado** sai pelo relógio porque o diretor não manda o Medo nele: a profundidade e a duração mudam por dia (nada com cara de
   padrão). Na noite pesada, o chamado (11.800) e o presságio (12.000) se emendam: a calmaria vira a morte do vento.
 - **O contrato:** as horas e os níveis vêm do `ParametrosDaNoite` da V5 (o ramo `alpha-v5p1`, 20/11/2026: `CHAMADO` 11.800,
-  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade). Se a V5
+  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade, só com o Medo do aviso e nunca na silenciosa: o `MenteDaNoite.cacadoraComVentoPerto`). Se a V5
   mudar uma hora ou um nível, as constantes da `QuedaDoVento` mudam junto (a Atmosfera não depende das Criaturas). O som do chamado é da
   V6; o motor só abre espaço.
 
@@ -635,32 +635,47 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
 S1), todo som com posição sobe até ~6 dB, porque o mod troca a lei da distância do jogo. As rajadas do vento sobem junto, e o equilíbrio
 medido sem o mod (a rodada e a gravação de 20/11/2026, a 1.12) muda.
 
-**A lei** (a conta do núcleo, `com.devilsden.nucleo.som.AtenuacaoDoJogo`): o jogo puro dá ao som com posição o ganho 1 − d/M; com o mod,
-M' = M / o `attenuation_factor` e o ganho 2·(1 − d/M'), cortado em 1. A rajada tem M = 48 (o `attenuation_distance` de todo
-`vento.rajada.*`) e toca de 2 a 26 blocos do ouvinte (a 8 a 20 contra o vento; 3 a 10 na tempestade; na abertura, 2 a 6 além dela). Com
-o fator 1, o mod a deixa no ganho cheio até 24 blocos: +1,6 dB a 8, +3,0 dB a 14, +4,7 dB a 20 e +6,0 dB de 24 em diante.
+**A lei** (a conta do núcleo, `com.devilsden.nucleo.som.AtenuacaoDoJogo`, corrigida pela V6 em 21/11/2026, o `676f7e65`): o jogo puro dá
+ao som com posição o fator 1 − d/M; com o mod, M' = M / o `attenuation_factor` e o fator da distância 2·(1 − d/M'), cortado só em 0
+(acima de 1 antes de M'/2); quem corta em 1 é o AL_MAX_GAIN, no PRODUTO com o volume, não no fator sozinho (o `nivelQueSai`; a V6 mediu
+no WAV do jogo). A rajada tem M = 48 (o `attenuation_distance` de todo `vento.rajada.*`) e toca de 2 a 26 blocos do ouvinte (a 8 a 20
+contra o vento; 3 a 10 na tempestade; na abertura, 2 a 6 além dela). Com o fator 1, o mod DOBRA o fator do jogo puro em toda distância:
++6,02 dB de 2 a 26 blocos, onde o produto com o volume não passa de 1.
 
 **A conta nas rajadas** (`Rajadas.volumeDaRajada`, chamado pelo `MotorDoVento` em cada rajada):
 - o nível desenhado é o do jogo puro, o que se mediu: o volume da rajada (a força, a presença, `a`, a queda, a abertura) × (1 − d/48);
-- o volume tocado é o `AtenuacaoDoJogo.volumePara(o nível, d, 48)`: o que chega ao mesmo nível na lei em uso. Sem o mod, ele volta igual
-  ao desenhado; com o fator 1, ele desce (nunca sobe) e o nível fica o mesmo;
+- o volume tocado é o `AtenuacaoDoJogo.volumePara(o nível, d, 48)`: o que chega ao mesmo nível na lei em uso (o nível que sai é o
+  `nivelQueSai` dele). Sem o mod, ele volta igual ao desenhado; com o fator 1, ele é a METADE do desenhado em toda distância (−6,02 dB),
+  e o nível fica o mesmo. O código só chama o `volumePara`; o nível desenhado é a lei do jogo puro por definição (o
+  `ganhoSemSoundPhysics`, o produto cortado em 1);
 - a distância é a do ouvinte do OpenAL: a câmera (`mc.gameRenderer.getMainCamera().getPosition()`), não os olhos;
-- com o fator acima de 1 (o alcance do mod menor que 48), além de M'/2 o mod abaixa mais que o jogo puro: o volume que faltaria passa de 1
-  e fica em 1, o mais perto que dá; a rajada que cairia além do alcance não toca;
-- o registro (`ddc som registro liga`) escreve o volume desenhado e o tocado de cada rajada ("volume 0,62 (tocado 0,44, o Sound
-  Physics)"), e o `ddc som` diz se o mod está no jogo e o fator.
+- com o fator acima de 1 (o alcance do mod menor que 48), a partir de 48/(2·fator − 1) blocos (24 com o fator 1,5) o mod abaixa mais que
+  o jogo puro: o volume que faltaria passa de 1 e fica em 1, o mais perto que dá; a rajada que cairia além do alcance não toca;
+- o registro (`ddc som registro liga`) escreve o volume desenhado e o tocado de cada rajada ("volume 0,62 (tocado 0,31, o Sound
+  Physics)", com o fator 1), e o `ddc som` diz se o mod está no jogo e o fator.
 
 **O que não muda:** a cama, a gêmea e o assobio. Eles não têm posição (relativos, sem atenuação) e levam o prefixo `ambient.`, que o
 mod pula (a S1.4): o nível deles é o mesmo com e sem o mod.
 
-**A prova** (o `RajadasTest`, 21/11/2026; a vaga leve 2 às 05:32, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`: BUILD SUCCESSFUL, o cliente compila, os 53 casos da Atmosfera passam, 4 deles novos):
+**A correção de 21/11/2026 ~09:10** (o ramo `alpha-aa-s2p2b`, com o `676f7e65` da V6): a conta do núcleo de antes cortava o fator da
+distância em 1 ANTES do volume, e o jogo só corta o produto. Nas rajadas, onde o fator do mod passa de 1 (a menos de 24 blocos), o volume
+tocado não descia o bastante, e o nível que saía ficava alto: **+5,65 dB a 2 blocos, +4,44 a 8, +3,03 a 14, +1,34 a 20, 0 de 24 em
+diante** (o 20·log10(2·(1 − d/48))). Com a conta corrigida, o volume tocado desce esses mesmos dB (a metade do desenhado em toda
+distância), e o nível que sai é o desenhado (0,0000 dB). O código das rajadas não mudou (o `volumePara` já era o caminho; o javadoc e o
+corte explícito do produto no nível desenhado, sem mudar número); os testes passaram a medir o nível que sai pelo `nivelQueSai`.
+
+**A prova** (o `RajadasTest`; a vaga leve 2 às 05:32 de 21/11/2026 para o `f2640aba`: os 53 casos da Atmosfera; e, para a correção, às
+~09:10, com a vaga leve fechada pela medida da máquina sozinha da G3, PELA REFLEXÃO e sem o Gradle: o javac 17 e um corredor que chama
+cada `@Test` com o `@AfterEach`. A fase B, com o núcleo de agora: os 9 do `RajadasTest` e os 6 do `CatalogoDoVentoTest` passam. A fase A,
+com a conta de antes no mundo que o WAV mediu (o produto cortado em 1): 3 dos 9 falham, o nível a 2 blocos 0,184 em vez de 0,096):
 
 | o teste | o que confere | o medido |
 |---|---|---|
 | `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | passa: 48 em todas as entradas (as 36 rajadas e a família) |
 | `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | passa: o volume igual (± 0,00001) nos 245 casos (5 volumes × 49 distâncias) |
-| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o volume tocado × o ganho do mod = o nível do jogo puro; a conta nunca sobe o volume | passa: sem a conta, a rajada subia até +6,02 dB (de 24 blocos em diante); com a conta, 0,0000 dB |
-| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível igual onde dá, e o volume em 1 onde não dá | passa: os dois casos aparecem (o nível igual e o volume preso em 1) |
+| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o nível que sai (o `nivelQueSai` do volume tocado) = o nível do jogo puro; o volume tocado é a metade do desenhado | passa: sem a conta, a rajada subia +6,02 dB em toda distância; com a conta, 0,0000 dB |
+| `oRestoDaTravaDeAntes` | o que a conta de antes deixava (o fator cortado em 1 antes do volume) e o que a de agora deixa, em CADA bloco de 2 a 26 (a reverificação de 21/11/2026, os N42, N43 e N45: "de 2 a 23 blocos") | passa: antes +5,65 dB a 2, +5,46 a 3, +4,44 a 8, +3,03 a 14, +2,50 a 16, +1,34 a 20, +0,35 a 23 e 0 de 24 em diante; agora 0,0000 em todos (o `alpha-aa-s2p2c`, pela reflexão: os 22 do `RajadasTest`, do `QuedaDoVentoTest` e do `CatalogoDoVentoTest` passam) |
+| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível que sai igual onde dá, e o volume em 1 (o nível abaixo) onde não dá, a partir de 24 blocos | passa: os dois casos aparecem |
 
 **O que não foi feito:** o humor das ruínas (o `ruina.humor`, a 1.11) também tem posição e sobe com o mod (o alcance 24: a 3 a 12 blocos,
 de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): não há volume nosso para descontar sem um mixin no
@@ -712,8 +727,9 @@ descontada a atenuação linear do OpenAL da camada (o ganho 1 − d/atenuação
 camadas (o teste: ≤ 1,5 dB a 16 e a 32 blocos) e sempre cai com a distância; perto de 96, a camada longe some.
 
 **Com o Sound Physics Remastered** (a S1; a revisão independente, 21/11/2026, conferida no javap do `SourceMixin` do 1.5.1 e do 1.4.10): o
-mod divide o alcance M pelo `attenuation_factor` (só com o `enabled`) e põe a distância de referência em M'/2 (sempre). O ganho do OpenAL
-vira 2·(1 − d/M'), cortado em 1: +6 dB além de M'/2 e o nível cheio antes. A V6 desconta essa lei no lugar da do jogo puro
+mod divide o alcance M pelo `attenuation_factor` (só com o `enabled`) e põe a distância de referência em M'/2 (sempre). O fator da
+distância do OpenAL vira 2·(1 − d/M'): +6 dB do jogo puro em toda distância, acima de 1 antes de M'/2; o modelo do jogo é o linear sem
+trava, e o AL_MAX_GAIN (1) corta o PRODUTO do volume pelo fator (MEDIDO no WAV, abaixo). A V6 desconta essa lei no lugar da do jogo puro
 (`VozDaCriatura.ganhoDoJogo`; o cliente acha o mod pelo `FabricLoader` e lê o fator na configuração dele, o
 `config/sound_physics_remastered/soundphysics.properties`): a curva fica a mesma com e sem o mod (o `RevisaoDosSonsTest`, ≤ 0,5 dB de 1
 bloco a 90% do alcance, com o fator 1 e 2). Vale para a voz, o passo do material e o som do jogo por referência. **A conta mora no
@@ -739,10 +755,15 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
   pedido: 60 a 80%; a Q27), o guincho curto do grito que o jogador aprende; **o só dela** nas outras: a entrada é o gene `alarme` (0 a 15),
   16 receitas distintas (os rosnados das tomadas ao contrário: crescem e param de golpe).
 - **A silenciosa** (o temperamento, 7,9%, nunca nas noites 1 e 2): nenhum som a 8 blocos ou mais de quem ouve: nem a voz, nem os eventos,
-  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que o servidor manda por causa dela
-  (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` acha a criatura que faz o
-  som e, se é a silenciosa, manda só a quem está a menos de 8 blocos (`VozDaCriatura.ouveNoMundo`). O sinal do diretor que toca a voz
-  dela é da V5.
+  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que passam pelo tocador (o roer,
+  o arranhar, a batida e o rangido extra da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` olha as criaturas que podem ter
+  feito o som (a até 3 blocos da célula; na terra, as que se enterram) e, se TODAS são a silenciosa (`VozDaCriatura.caladoNoAbrigo`, a 2ª
+  onda: antes, a mais perto decidia por todas e calava a comum junto), manda só a quem está a menos de 8 blocos
+  (`VozDaCriatura.ouveNoMundo`). Não passam pelo tocador e ainda chegam a 16 blocos: a porta que ela abre (o som do próprio bloco, no
+  `setOpen` do `RoerOAbrigo`) e o bloco roído que quebra (o `levelEvent` 2001), que são da V4, pacote 2. O sinal do diretor que tocaria a
+  voz dela é da V5 (o `algumaQueSoa` a pula). O caminho inteiro (o contrato que o `RoerOAbrigo` chama → o `calada` com as criaturas de
+  verdade → o pacote a cada jogador) tem o GameTest `GameTestsV6.aSilenciosaNaPortaSoChegaAQuemEstaPerto` (21/11/2026): a silenciosa e
+  a comum na mesma porta, e só a silenciosa, com 2 jogadores de teste a 5 e a 12 blocos.
 
 ### V6.5 Os passos com o material do chão
 
@@ -835,10 +856,10 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
 | a V2 (o genoma) | lê a voz | `VozDaCriatura.de(genoma)`: o `voz.tom`, a `voz.faixa`, o `voz.ritmo`, o `voz.passo`, o `voz.timbreDaFamilia`, o `voz.alarme`; o `andar()` e a `escala()`; a silenciosa pelo `JeitoDaCaca.de(genoma)` (o mesmo do `CriaturaDoVirus.silenciosa()`) |
 | a V3 (as ações) | nada novo | ela lê os mesmos eventos (`ultimoEvento()`); os sons não dependem da animação |
 | a V4, pacote 1 (a caça) | os eventos 104 e 105, as fases FUGINDO e SUMIDA | V6.6 |
-| a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado)`, `arranhar(level, pos, estado)`; a costura abaixo |
+| a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado, silenciosa)`, `arranhar(level, pos, estado, silenciosa)` (o 4º argumento desde 21/11/2026: o da silenciosa vai só a quem está a menos de 8 blocos); a costura abaixo |
 | a V5 (o diretor) | os 4 sons do diretor (a atenuação 16: o volume que ela manda já cobre a distância) | `SonsDaCriatura.evento(Som.DIRETOR_CHAMADO, Camada.LONGE)`, e o `DIRETOR_LONGE`, o `DIRETOR_AVISO`, o `DIRETOR_PRESSAGIO`; a costura abaixo |
 | a S0 (o material) | o passo dela lê o `SoundType` do bloco | quando o `getSoundType(BlockState)` do `BlocoMovel` der o material, o passo dela soa certo sem mudar nada aqui |
-| a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
+| a S1 (o eco) | todo som dela tem posição e a atenuação linear | o Sound Physics troca a lei da distância (a referência em M'/2: o fator 2·(1 − d/M'), +6 dB em toda distância; o AL_MAX_GAIN corta o produto com o volume); a V6 desconta pela conta do núcleo, o `AtenuacaoDoJogo` (a V6.3; a 2ª onda, 21/11/2026) |
 | a S2 (o vento) | — | o silêncio antes da caçada é dela (pelo `Medo`) |
 
 **A costura com o abrigo e o diretor** (FEITA em 20/11/2026, depois do merge do 7º expresso, `394d241e`, que trouxe a V4, pacote 2, e a
@@ -854,17 +875,31 @@ SonsDoAbrigo.trocar(new TocadorDoAbrigo());
 ```
 
 e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos, cada um com o golpe no material do bloco por baixo, o som do jogo
-por referência; o resto são sons do mundo, a porta, a terra e a fogueira, e ficam os do `SonsDoAbrigo.PROVISORIO`):
+por referência; o resto são sons do mundo, a porta, a terra e a fogueira, os do `SonsDoAbrigo.PROVISORIO`). ⚑ A silenciosa (21/11/2026, o
+conserto da revisão independente): o contrato não passa a criatura, então o tocador olha as que podem ter feito o som (a até 3 blocos da
+célula, o `PERTO_DO_SOM`; na terra, as que se enterram agora, a até 64 blocos do destino, o `LONGE_DA_VOLTA`), e o `calada` diz se o som é
+dela. Se é, o roer e o arranhar (os nossos) e a batida, o rangido, a terra e o cavar (os sons do jogo do `PROVISORIO`) saem pelo pacote
+direto, só a quem está a menos de 8 blocos (o `VozDaCriatura.ouveNoMundo`, pelo `SonsDaCriatura.tocarNoMundo` e o `eventoNoMundo`); se não
+é, pelo `level.playSound` e o `levelEvent` do jogo, como antes. A fogueira que apaga ou ganha lenha não é dela e fica como está. Não passam
+pelo tocador, e ainda soam a 16 blocos (a reverificação, 21/11/2026; são da V4, pacote 2): a porta que ela abre (o som do próprio bloco,
+no `setOpen` do `RoerOAbrigo`) e o bloco roído que quebra (o `levelEvent` 2001). A classe, resumida (a inteira em
+`som/TocadorDoAbrigo.java`):
 
 ```java
 final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 	private static final SonsDoAbrigo.Tocador MUNDO = SonsDoAbrigo.PROVISORIO;
-	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e); }
-	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e); }
-	@Override public void bater(Level l, BlockPos p, BlockState e) { MUNDO.bater(l, p, e); }
-	@Override public void rangido(Level l, BlockPos p) { MUNDO.rangido(l, p); }
-	@Override public void terra(Level l, BlockPos p) { MUNDO.terra(l, p); }
-	@Override public void cavar(Level l, BlockPos p) { MUNDO.cavar(l, p); }
+	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e, calada(l, p)); }
+	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e, calada(l, p)); }
+	@Override public void bater(Level l, BlockPos p, BlockState e) {
+		if (calada(l, p)) { // a batida do jogo, pelo pacote direto, só a menos de 8 blocos
+			SonsDaCriatura.eventoNoMundo(l, TempoDeRoer.portaDeMadeira(e) ? LevelEvent.SOUND_ZOMBIE_WOODEN_DOOR
+					: LevelEvent.SOUND_ZOMBIE_IRON_DOOR, p, 0, true);
+		} else {
+			MUNDO.bater(l, p, e);
+		}
+	}
+	// o rangido, a terra e o cavar, do mesmo jeito: calados, o som do jogo pelo SonsDaCriatura.tocarNoMundo(..., true); senão, o MUNDO
+	// (a terra olha as que se enterram, a até LONGE_DA_VOLTA do destino)
 	@Override public void apagar(Level l, BlockPos p) { MUNDO.apagar(l, p); }
 	@Override public void lenha(Level l, BlockPos p) { MUNDO.lenha(l, p); }
 }
@@ -898,6 +933,8 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 - `python lab/sons_da_criatura.py` (gera tudo, ~10 s; `--prancha X.png`, `--kit PASTA`, `--fontes PASTA`, `--zip ZIP`) e
   `python lab/sons_da_criatura.py --portao`.
 - O teste: `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest` (e `:criaturas:compileClientJava`, o cliente).
+- O GameTest (o caminho do som do abrigo da silenciosa): `gradlew.bat :dev:runGametest`, no trem, com a `GameTestsV6` no `fabric-gametest`
+  do dev (o integrador a põe; a família dev-gt-v6 é da V6).
 - No jogo de teste, cada toque escreve a linha `[som]` no log (o som, o porquê, a camada, a distância, o volume, o tom, a entrada, a
   semente, a fase; o passo com o bloco e o som do material): só com o mod do dev carregado.
 
@@ -909,6 +946,8 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 | o `--portao` | sai com 1: "PORTÃO FECHADO: 159 .ogg de origem sem o sim do dono para o zip publicado (elevenlabs; a Q15)" |
 | o `--portao` desde o `51d0d00c` (o P0, 20/11/2026; conferido em 21/11/2026) | sai com 0: o portão aberto (a origem `elevenlabs` com o `"publica": true`); a Q15 em revisão pelo dono |
 | os consertos da revisão independente (21/11/2026, o ramo `alpha-aa-v6`) | o `RevisaoDosSonsTest`: os 4 testes (a silenciosa no abrigo, o Sound Physics, o portão no doc 23, a lista-v6) FALHAM no código de antes (`e1311927`, o esqueleto da API no comportamento de antes) e passam no conserto; o `:criaturas:compileClientJava :criaturas:test` inteiro, 127 de 127 nas 24 classes (a vaga leve, 03:16) |
+| o WAV do jogo com e sem o Sound Physics (o roteiro `alpha-aa-v6`, a voz da 20261143 a 8, 16, 32 e 64 blocos, só os hostis; 21/11/2026, das 08:40 às 08:48, a máquina sozinha; o código de `fe79cbc6`, com o "[som] o Sound Physics Remastered no jogo ... (o fator 1.00)" no log) | sem o mod: −32,2, −38,7, −45,1 e −50,1 dBFS ativos; com o mod: −29,7, −36,2, −42,6 e −50,1. Os 6 dB de antes do conserto sumiram, mas sobravam +2,5 dB a 8, 16 e 32 blocos e 0 a 64: exatamente 20·log10(1,33), o fator 2·(1 − d/M) onde ele passa de 1 (8 no alcance 24, 16 no 48, 32 no 96; a 64 no 96 ele é 0,67). A conta cortava o fator em 1 antes do volume; o jogo corta o produto. Corrigido no núcleo (`AtenuacaoDoJogo`: o fator só cortado em 0 e o `nivelQueSai`), com o teste `oQueOWavMediu`; a rodada de confirmação está na fila |
+| o N6, a silenciosa e a comum na mesma porta (a 2ª onda, 21/11/2026, o ramo `alpha-aa-v6b`) | o teste da regra (`RevisaoDosSonsTest.aSilenciosaNaoCalaAComumNaMesmaPorta`) FALHA na regra de antes (`6f46c6a7`: "a silenciosa mais perto e a comum na mesma porta: o som sai ==> expected false but was true") e passa no `0fb1d869`; o GameTest do caminho inteiro (`GameTestsV6.aSilenciosaNaPortaSoChegaAQuemEstaPerto`: do contrato ao pacote, com 2 jogadores de teste a 5 e a 12 blocos) compila; roda no trem do 18º expresso |
 | o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
 | a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37, e de novo às 12:18, depois do `creditos.txt` em minúsculas e dos merges: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
@@ -1012,7 +1051,7 @@ móvel que muda de material com o estado) fica com a 1ª em ordem alfabética (o
 | `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
 | `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
 | `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
-| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo, a sacola, a caixa de papelão e o fardo de reciclável (os 11 blocos da tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0); o fardo está em 4 tags e fica com a chapa (a 1ª em ordem alfabética) |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo e a sacola (os 7 blocos que só estão nesta tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0). Os outros 4 da tag estão em mais de uma e ficam com a 1ª em ordem alfabética: a caixa de papelão com o papel; o fardo de reciclável, a lixeira de coleta seletiva e os produtos no chão com a chapa (a reverificação, 21/11/2026) |
 | `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra |
 
 (As contagens de blocos somam 613 linhas de tag: os 46 blocos de mais de um material contam em cada.)
@@ -1194,7 +1233,7 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 |---|---|
 | a S0 (os materiais) | as 15 tags `#devilsden_nucleo:som/*` são a chave das linhas da refletividade e da oclusão. Um material novo no fim do enum pede a linha nos dois arquivos do preset (senão cai no padrão do mod, 0,5 e 1,0). O bloco que muda de tag muda de eco sem tocar no preset |
 | a S2 (o vento) | os fundos com o `ambient.` (a cama, a gêmea, o assobio) ficam fora do mod; a rajada nova e o `ruina.humor`, sem o prefixo, ganham o eco e o abafado da sala. O prefixo é o contrato: um fundo novo sem ele passa a ecoar |
-| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente: a referência em M/2 que o mod põe dobra o ganho além de M/2; a V6 compensa, a V6.3) |
+| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente e a 2ª onda: a referência em M'/2 que o mod põe dobra o fator da distância em toda distância, +6 dB, e o AL_MAX_GAIN corta o produto com o volume, medido no WAV; a V6 desconta pela conta do núcleo, a V6.3) |
 | a P1 (o pacote) | o manifesto declara o Sound Physics Remastered (a CurseForge 535489, o arquivo 7032237 do 1.5.1; o Modrinth `qyVF9oeo`, a versão `sCsWXt85`) e o pack leva os 3 arquivos do preset em `config/yosbr/config/sound_physics_remastered/`; a página leva o aviso do Linux com o JACK (o contorno: a variável ALSOFT_DRIVERS valendo pulse) |
 | a G0 e a G1 (os gráficos) | o Sound Physics não foi testado junto do Sodium e do Iris (nenhuma issue achada no Windows); o custo dele no FPS soma ao deles |
 | a família build | o bloco "a S1" no fim do `mods/dev/build.gradle` (o diff na passagem); a G0 põe um bloco irmão para o Sodium e o Iris |

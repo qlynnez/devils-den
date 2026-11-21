@@ -53,12 +53,31 @@ class RevisaoDosSonsTest {
 		assertFalse(VozDaCriatura.ouveNoMundo(false, 16.0));
 	}
 
+	/**
+	 * A 2ª onda (a reverificação, 21/11/2026, o N6): com duas criaturas na mesma porta, a mais perto decidia pelas duas, e a comum que bate
+	 * com a silenciosa mais perto ficava muda além de 8 blocos. O som do abrigo só se cala quando TODAS as criaturas perto da célula são a
+	 * silenciosa (o contrato não diz quem chamou: com uma comum junto, o som pode ser dela).
+	 */
+	@Test
+	void aSilenciosaNaoCalaAComumNaMesmaPorta() {
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, false)), "a silenciosa mais perto e a comum na mesma porta: o som sai");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(false, true)), "a comum mais perto: o som sai");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true, false)), "uma comum no grupo: o som sai");
+		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true)), "só a silenciosa: calado além de 8 blocos");
+		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true)), "só silenciosas: calado");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of()), "ninguém perto: o som do mundo como sempre");
+	}
+
 	// ---------------------------------------------------------------- 2. o Sound Physics Remastered
 
-	/** O ganho linear do OpenAL com o Sound Physics 1.5.1: a referência em M'/2 (o SourceMixin), M' = M / o fator; o AL_MAX_GAIN 1 corta. */
-	static double ganhoComOSoundPhysics(double d, int atenuacao, double fator) {
+	/**
+	 * O nível que sai com o Sound Physics 1.5.1: o fator da distância com a referência em M'/2 (o SourceMixin), M' = M / o fator, 2·(1 − d/M')
+	 * (acima de 1 antes de M'/2), vezes o volume; o AL_MAX_GAIN (1) corta o produto (o modelo linear do jogo é o sem trava). Medido no WAV do
+	 * jogo em 21/11/2026: com a trava no fator sozinho, o nível saía +2,5 dB a 8, 16 e 32 blocos.
+	 */
+	static double saiComOSoundPhysics(double volume, double d, int atenuacao, double fator) {
 		double m = atenuacao / fator;
-		return Math.max(0.0, Math.min(1.0, 2.0 * (1.0 - d / m)));
+		return Math.max(0.0, Math.min(1.0, volume * 2.0 * (1.0 - d / m)));
 	}
 
 	@Test
@@ -69,7 +88,7 @@ class RevisaoDosSonsTest {
 				int casos = 0;
 				for (int m : new int[] {16, 24, 48, 96}) {
 					for (double d = 1.0; d <= 0.9 * m / fator; d += 0.25) {
-						double sai = VozDaCriatura.volume(d, m) * ganhoComOSoundPhysics(d, m, fator);
+						double sai = saiComOSoundPhysics(VozDaCriatura.volume(d, m), d, m, fator);
 						double dB = 20 * Math.log10(sai / VozDaCriatura.alvo(d));
 						// nunca acima da curva; abaixo só onde o volume já é 1 (o fim do alcance)
 						assertTrue(dB <= 0.5, String.format(Locale.ROOT, "o fator %.1f, M %d, a %.2f blocos: %+.1f dB acima da curva", fator, m, d, dB));

@@ -230,5 +230,6 @@ também o `Registry.register` direto: 7 blocos sem tabela de propósito (a `peca
 `/dd loot censo RAIO NOME` (o dev; pelo `/dd loot` de hoje, sem mudar o registro): conta no MUNDO, chunk a chunk (gerando o que faltar, até
 40 ms por tique), os baús, os baús com armadilha e os barris do jogo (a meta é 0, com o lugar e a tabela de cada um), os guardados por tipo
 (com tabela e sem), os veículos (com tabela e sem: a etiqueta `LootTable` em qualquer profundidade da ficha), os vasculháveis (pela tag) e os
-lugares já vasculhados (o anexo); escreve `saida/NOME/censo.csv` (um chunk por linha), `censo_baus.csv`, `censo.json` e o `PRONTO`.
+POSIÇÕES já vasculhadas (o anexo; ⛑ 21/11/2026, o N31: são posições, não lugares: um grupo vasculhado das Ruínas marca todas
+as posições dele, a banca de jornal 12, a caçamba 6, a porta do contêiner 4, o guichê 2; a coluna `posicoes_vasculhadas`); escreve `saida/NOME/censo.csv` (um chunk por linha), `censo_baus.csv`, `censo.json` e o `PRONTO`.
 **O contrato com a L2:** a tabela de um compartimento grava com a chave `LootTable` (e a semente com `LootTableSeed`), como o jogo.

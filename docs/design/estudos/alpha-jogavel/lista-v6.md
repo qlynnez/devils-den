@@ -36,7 +36,7 @@ cobre: a 1ª tarefa da frente V6 (os sons da criatura da Alpha jogável): cada e
 
 O volume de cada toque segue UMA curva pela distância (−5 dB a cada distância dobrada a partir de 4 blocos), descontada a atenuação linear do
 OpenAL da camada (`Channel.linearAttenuation`, `SoundEngine.java:338`; com o Sound Physics Remastered, a referência em M/2 que ele põe: o
-ganho 2·(1 − d/M), desde 21/11/2026): o nível não pula na troca de camada (16 e 32 blocos). Além de 96
+fator 2·(1 − d/M), que passa de 1 antes de M/2, com o produto pelo volume cortado em 1, desde 21/11/2026): o nível não pula na troca de camada (16 e 32 blocos). Além de 96
 blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 
 ## 3. As linhas
@@ -61,7 +61,7 @@ blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 | V6-16 | o arranhar (idem) | o arranhar na parede | perto | o raspar do golpe no aço e o chiado da tomada 3 | idem | ≥ 2 pedaços |
 | V6-17 | o chamado do crepúsculo (a V5) | o diretor, ~60 s antes das 13.000, só para o jogador | longe (a atenuação 16: o diretor manda o volume 3,5, o alcance 56) | as camadas longas: as tomadas 1, 2 e 4 inteiras com o passa-baixa | idem | ≤ 4,0 s |
 | V6-18 | o som longe do sinal, o aviso e o presságio (a V5) | o diretor | longe (a atenuação 16) | os pedaços longe da voz, o alarme da família longe e o chamado no tom 0,7 | idem | idem |
-| V6-19 | a silenciosa | sempre | — | — | 8% dos genomas (a V2); nunca nas noites 1 e 2 | NENHUM som a ≥ 8 blocos (a voz, os eventos, os passos e, desde 21/11/2026, os sons do abrigo que o servidor manda por causa dela: o roer, o arranhar, a porta, a terra, o cavar); a < 8, todos (o `RevisaoDosSonsTest`). O sinal do diretor que toca a voz dela é da V5 |
+| V6-19 | a silenciosa | sempre | — | — | 8% dos genomas (a V2); nunca nas noites 1 e 2 | NENHUM som a ≥ 8 blocos (a voz, os eventos, os passos e, desde 21/11/2026, os sons do abrigo que passam pelo tocador: o roer, o arranhar, a batida e o rangido extra da porta, a terra, o cavar, quando TODAS as criaturas perto são a silenciosa); a < 8, todos (o `RevisaoDosSonsTest`). Ainda a 16 blocos (da V4, pacote 2): a porta que ela abre (o som do bloco) e o bloco roído que quebra. O sinal do diretor é da V5 |
 | V6-20 | as legendas vagas | cada evento | — | "Estalos molhados", "Algo se arrasta", "Uma respiração", "Um gemido ao longe"... (pt_br e en_us) | — | toda legenda existe nas duas línguas |
 | V6-21 | os créditos | cada .ogg | — | a origem, o autor, a licença, a data e a fonte (a tomada e o trecho); o "elevenlabs.io" nos do ElevenLabs | — | uma linha por .ogg, e nenhuma linha sem arquivo |
 | V6-22 | o portão da licença (Q15) | a montagem do zip publicado | — | `python lab/sons_da_criatura.py --portao`: sai com 1 se um .ogg de origem sem o sim do dono está no mod | a origem é DADO (`lab/criaturas/sons_da_criatura.json`): trocar = editar a lista e rodar o script, sem mexer no Java | o teste da lista; a troca para a reserva (CC0 ou os eventos do jogo) sem mudar uma linha de Java |

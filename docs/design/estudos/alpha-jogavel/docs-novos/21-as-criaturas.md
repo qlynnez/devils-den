@@ -77,8 +77,10 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
   servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java:241-243`: 96 × 0,5 = 48 blocos). O teto da distância de
   visão do servidor (`ChunkMap.java:1390`) continua. O terror não muda com o degrau gráfico.
 - **O "viu" do servidor** (`Visao.viu(jogador, ponto ou entidade)`, e `CriaturaDoVirus.vistaPor(jogador)`): a até 96 blocos do olho, no
-  cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). O diretor o usa para nascer fora da vista;
-  a V2 (a memória do jogador) e a V5 (os vultos) também.
+  cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). É o "viu de fato": a V2 (a memória do
+  jogador), a V5 (o lugar do vulto, que ele precisa ver, e os segundos à vista) e a V4 (o que a caça faz quando é vista). O nascer fora da
+  vista não o usa: desde 21/11/2026 (a V5-AA-07), a caçada nasce fora da TELA de todos, o cone de 80° (`LugarDeNascer.foraDaVistaDeTodos`
+  → `naTelaDe`), o mesmo do tirar do mundo (o §6.4) e dos lugares fora da vista da V4 (a `Visao.naTela`).
 - **Os dados sincronizados:** a SEMENTE (`LONG`), a FASE (`INT`, o ordinal), as MARCAS (`BYTE`: escalando 1, atordoada 2, recuando 4, no
   teto 8, queimada 16, de pé 32; o `1 << 6` segue livre) e a VOLTA (`COMPOUND_TAG` no formato 2 da V2: as voltas, o estado de cada encaixe
   (o toco, o broto), o quanto cada broto cresceu e a crosta; a V4 a escreve no atordoar e no levantar, o §3.5; o formato 1 da V0 só contava
@@ -96,9 +98,9 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
 O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java:119-134`), antes de qualquer semente. Por isso:
 1. o construtor (no servidor) dá a semente padrão, do UUID (`Genomas.sementeDoUuid`): é a do `/summon` e do GameTest;
 2. o diretor e o `/dd criatura` chamam o **`setSemente(long)` ANTES do `addFreshEntity`**: o cliente recebe a semente no 1º pacote;
-3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e o
-   modificador da velocidade (só no servidor). No cliente, o `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData`
-   também (o `/summon` com dados).
+3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e,
+   só no servidor, o modificador da velocidade e o do golpe (o da V4: de 3 a 6 pela semente, sobre o dano 4 da V0, o §5.5). No cliente, o
+   `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData` também (o `/summon` com dados).
 
 **O genoma é o da Alpha, da V2** (`Genomas.sortear`, o §3.2): os 27 eixos sorteados pela semente, cada grupo de genes com o seu sal e o
 seu fluxo; a escala de 0,70 a 1,40 (a gigante, a partir de 1,25, rara), a velocidade de 0,92 a 1,08 (pela idade), o alcance do desenho pelo
@@ -902,7 +904,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (29 testes desde 21/11/2026: 25 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (32 testes desde 21/11/2026: 28 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -921,17 +923,20 @@ uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, en
   `DANGER_FIRE`, o vizinho do fogo, custa 0): ela anda rente à lava;
 - **as fontes** (`FontesDeCalor`): as entidades de bloco `CAMPFIRE` acesas dos chunks já carregados num cubo de ±12 em volta dela e do
   alvo, refeitas a cada 10 tiques (ler as entidades de bloco custa menos que o cubo de 13 do plano bloco a bloco), com UM centro do alvo
-  em todas as chamadas: o jogador, quando ela tem alvo; o alvo do caminho, só sem ele (desde 21/11/2026, a seção 4.13);
+  em todas as chamadas: o jogador, quando ela tem alvo; o alvo do caminho, só sem ele (desde 21/11/2026, a seção 4.13); o destino de uma
+  busca longe dela e do alvo (a pista da PROCURA, o recuo) tem o cubo dele varrido na busca, sem mudar o centro nem o relógio (a 2ª onda);
 - **a medida** (`MedidaDasBuscas`): os nós visitados e o tempo de cada busca; o teto é o do jogo, o seguir × 16 = 768 (a busca para em
-  767: conferir o teto não pode falhar; o GameTest do corredor tem a meta de 200 nós, PROPOSTA).
+  767: conferir o teto não pode falhar). A meta de 500 nós (PROPOSTA) vale em campo aberto, onde pode falhar (o GameTest
+  `oCaminhoLongeEnxergaAFogueiraDoDestino`); o corredor fechado tem ~44 lugares e não tem meta.
 
 ### 4.3 A fogueira que queima lenha
 
 FATO: a fogueira do jogo nunca apaga sozinha. Nas duas (a comum e a das almas): acesa pela 1ª vez, a lenha da receita dá de 3 a 6 min; o
 clique com tora, tábua ou carvão (a tag `devilsden_criaturas:lenha`, a madeira morta da Terra junto) soma de 2 a 4 min até o teto de 12 a 15
 min (o teto de cada fogueira sai da posição; cheia, recusa sem gastar), acesa ou apagada; acabou, apaga (o `LIT` falso, o chiado); acesa de
-novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: a tocha presa no bloco que
-ela rói está "na brecha", e ela troca de parede antes.
+novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: na parede, a célula que
+segura a luz não se rói (a brecha sai pela coluna ao lado); no pilar que afunda, a base que segura a luz se rói, e a luz fica, presa no
+bloco que desce (a 2ª decisão do integrador, 21/11/2026); a fogueira acesa no topo da coluna desce acesa, com a mesma lenha (o §4.5).
 
 ### 4.4 A marca do posto
 
@@ -965,7 +970,10 @@ O vidro é o das tags da convenção, o do som de vidro do jogo (`SoundType.GLAS
 outro objeto: o balcão, o box e as garrafas da decoração; desde 21/11/2026). Na N1 ela troca de lugar a cada 15 a 30 s. A noite pesada:
 tudo 30% mais rápido (÷ 1,3). O que dá luz não se rói, e a célula que SEGURA uma luz também não (`TempoDeRoer.seguraLuz`: a tocha de
 parede presa nela, a luz em pé em cima, a lanterna pendurada embaixo; ela nunca apaga nada). A rachadura é o `destroyBlockProgress` (os
-dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1).
+dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1). Da silenciosa (a regra da V6, "só a menos
+de 8 blocos"; desde 21/11/2026), a porta que ela abre e o bloco que ela rói também: o som da porta e o evento do bloco que quebra (o
+2001: as partículas e o som juntos) vão pelo pacote direto, só a quem está a menos de 8 blocos, e quem está mais longe vê as partículas do
+bloco, sem o som; a porta abre e o bloco quebra igual.
 
 **A luz na brecha** (reescrita em 21/11/2026) a faz largar em só três casos, como o pedido (V4:134, "a luz na mão ou o fogo NA BRECHA"): o
 fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão; a luz que APARECEU no cubo
@@ -1086,6 +1094,9 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 | o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa na coluna DESCE junto ao afundar; sem lugar novo, fica no lugar de antes, sem cair (4.5; a decisão do integrador, no ramo `alpha-aa-v4p2b`: no 1º conserto, o `449c80e6`, ela trocava de parede e o pilar ficava de pé, a zona segura que a Q12 (a) proíbe) | GameTests `oPilarComTochaNoTopoAfundaComALuz` (a coluna afunda e a tocha desce acesa) e `oPilarComTochaSemLugarNovoAfundaEATochaFica` |
 | a luz presa na BASE mantinha o pilar de pé (a 2ª decisão do integrador, no ramo `alpha-aa-v4p2c`) | no pilar que afunda (`doPilar`), a base que segura a luz se rói, também no planejador; a luz fica no mesmo lugar, presa no bloco que desce (sem apoio, desce junto) | GameTest `oPilarComTochaNaBaseAfunda` |
 | a fogueira em cima do topo descia com os dados, sem teste (a cobertura) | — | GameTest `oPilarComAFogueiraNoTopoAfundaComALenha` (a coluna de 8 afunda; a fogueira desce acesa, com a mesma lenha) |
+| a 2ª onda, N1 (a regressão do centro único): o caminho até um destino longe dela e do jogador não enxergava a fogueira acesa perto do destino | no `medir`, o cubo do destino também é varrido quando ele está longe (`FontesDeCalor.incluirDestino`), sem mudar o centro nem o relógio | GameTest `oCaminhoLongeEnxergaAFogueiraDoDestino` |
+| a silenciosa: a porta que ela abre (o `setOpen`) e o bloco que ela rói (o `levelEvent` 2001) chegavam a 16 blocos (o pedido do integrador, achado pela V6) | da silenciosa, o som da porta e o evento do bloco pelo pacote direto, só a quem está a menos de 8 blocos (o caminho do `TocadorDoAbrigo`); mais longe, as partículas sem o som | GameTests `aPortaQueASilenciosaAbreSoSeOuveDePerto` e `oBlocoQueASilenciosaRoiSoSeOuveDePerto` (dois jogadores que guardam os pacotes, a ~2 e a ~12 blocos) |
+| a 2ª onda, N2: a meta de 200 nós do corredor não podia falhar (~44 lugares) | a meta (500 nós, PROPOSTA) vai para o campo aberto, onde a busca pode ir ao teto; o corredor fica sem meta, e a javadoc corrigida | GameTests `oCaminhoLongeEnxergaAFogueiraDoDestino` e `oCorredorComFogueira` |
 | as fontes de calor se refaziam ~1 vez por tique na caça (baixa) | um centro do alvo em todas as chamadas (`NavegacaoDaCriatura.centroDoAlvo`) | GameTest `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques, e o `[medida]`) |
 | duas asserções do GameTest não podiam falhar (baixa) | a bandeira do chunk limpa antes de cada mudança de marca sem mudança de bloco; a meta de 200 nós no corredor | `oAnexoGravaOPostoEApagaOQuebrado` e `oCorredorComFogueira` |
 | o vidro da decoração (o VIDRO da S0) não contava como vidro (baixa) | o `TempoDeRoer.vidro` aceita o VIDRO da S0 | GameTest `oVidroDaDecoracaoEVidro` |
@@ -1141,7 +1152,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   mas só caça quem chega a 6 blocos; o barulho a manda procurar.
 - **Quem está na graça** (21/11/2026, com o conserto da graça da V5-p1): o jogador que uma criatura pegou nesta noite
   (`DiretorDaNoite.emGraca`) não é escolhido como alvo novo (`Caca.acharQuemVe`) até o amanhecer: em grupo, a caçadora de outro jogador,
-  que volta em 10 a 30 s, não o caça de novo. O GameTest `naGracaNinguemOEscolheComoAlvo` (o lote `v4_graca`).
+  que volta em 10 a 30 s, não o caça de novo. O GameTest `naGracaNinguemOEscolheComoAlvo` (o lote `v4_graca`). Nem na volta (21/11/2026,
+  a reverificação, N11 e N24): depois de um atordoado ou de um enterrar, o `Caca.aoVoltar` e o `alvoParaAVolta` não retomam quem está na
+  graça, nem o alvo de agora nem o último visto. O GameTest `aGracaValeNaVolta` (o lote `v4_graca_volta`).
 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
@@ -1370,7 +1383,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   vem pode ser o de uma conta que já fechou. O diretor trata a volta antes de tudo: as contas abertas fecham sem contar, as contas e as
   sementes das vagas daquela noite em diante se esquecem (a noite que vem abre, conta e sorteia criaturas novas pela escolha da V2, com a
   memória), as mentes e as buscas saem. Antes, a noite seguinte do mesmo número não abria, a mente velha voltava e a criatura já vista se
-  repetia.
+  repetia. ⚑ A reverificação (21/11/2026): a volta DENTRO da noite aberta (o /time set 13.000 às 14.000) não fecha nem reabre a conta (a
+  noite segue, sem contar, com as noites abertas, a atração, a graça e as sementes de antes); e a volta para fora da noite esquece a marca
+  do salto, e a noite que vem, jogada do começo, conta (antes, depois de um /time set night e de um /time set day, toda noite 0 nascia
+  como salto).
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1438,8 +1454,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem
   um degrau abaixo. As outras mortes de noite (a queda longe dela, a fome, o fogo dele, o /kill) não dão a graça: a caçada segue, o degrau
   não desce, a noite não é sobrevivida e a sequência zera. Até 21/11/2026 qualquer morte de noite dava a graça (a lista V5-17 tinha
-  alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça (a V4 o pula ao escolher alvo novo: a linha do
-  `Caca.acharQuemVe` é da V-e).
+  alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça: a V4 o pula ao escolher alvo novo (o
+  `Caca.acharQuemVe`, desde o `1a9999e3`) e na volta de um atordoado ou de um enterrar (o `aoVoltar` e o `alvoParaAVolta`, desde
+  21/11/2026; a seção 5.2).
 - **Quem sai do jogo de noite** (o `DISCONNECT`, 21/11/2026) leva as dele: se enterram (fora da janela, saem na hora), e as buscas e as
   encenações dele saem. A mente fica até a noite fechar: quem volta acha a vaga vazia, e a criatura volta pelo aviso de volta (a caçada
   não para). Antes, a caçadora seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo.
@@ -1469,10 +1486,10 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 
 | com | o que | os nomes |
 |---|---|---|
-| a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)` para o `Caca.acharQuemVe` pular quem está na graça (a linha é da V-e: o integrador) |
+| a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)`: a V4 pula quem está na graça no `Caca.acharQuemVe` (o `1a9999e3`) e na volta (o `aoVoltar` e o `alvoParaAVolta`, a reverificação) |
 | a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
 | a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
-| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics |
+| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics, pelo nível que sai (o `nivelQueSai`: o produto do volume pelo fator da distância cortado em 1, a medida do WAV da V6; a lista V5, a V5-AA-16) |
 | a S2 (o vento) | o nível do medo | o `Medo.enviar` do núcleo; a S2 lê o `MedoNoCliente.nivel()`. ⚑ 21/11/2026: o Medo da caçada só nas ~80% e nunca na silenciosa, nem no aviso dela (a tabela 1.9 do doc 23 é da S2: o integrador) |
 | a S0 (o som dos materiais) | o vidro nos sinais | ⚑ 21/11/2026: o `SinaisDaNoite.toque` lê o `SonsDosMateriais.tipo(Material.VIDRO)` como os cacos (a linha da V5 nos contratos da S0 do doc 23: o integrador) |
 | o pacote 2 (a calibração) | os números e o CSV | o `ParametrosDaNoite` (a tabela vira dado), o CSV do `RegistroDaNoite`, os comandos abaixo |
@@ -1486,7 +1503,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v5` (uma noite natural) e `alpha-v5-encenar` (as encenações forçadas, a N5, a
   N8, o Pacífico, o dia); depois, `python lab/entidades_no_save.py <save> devilsden_criaturas`.
 - **Os comandos:** `/dd criatura registrar NOME` (o CSV `saida/NOME/noite.csv`), `/dd criatura registrar parar`, `/dd criatura diretor` (o
-  que ele decidiu e por quê), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
+  que ele decidiu e por quê; o degrau, o desta noite e a noite do calendário, desde 21/11/2026), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
 
 ### 6.10 O que o medido mostrou
 
@@ -1543,12 +1560,10 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
 
 ### 6.11 O que ainda não está aqui
 
-- **A linha da V4 na graça** (21/11/2026; a V5 não mexe na família V-e): o `Caca.acharQuemVe` pular quem está na graça pelo
-  `DiretorDaNoite.emGraca(level, uuid)`. Sem ela, em grupo, a mente do outro jogador traz a caçadora de volta em 10 a 30 s e ela pode caçar
-  de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
 - **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
-  pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
+  pela lei do jogo do núcleo; vale no mundo de um jogador. Além do alcance do desenho, mudo também com o mod (com o fator abaixo de 1, o
+  alcance dele passa do desenho; a reverificação, N28). No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
   final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
   e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
   alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai
@@ -1585,6 +1600,7 @@ lista `lab/criaturas/sons_da_criatura.json` (159 .ogg, os créditos no `creditos
 | a V2 | a voz do genoma (o tom, a faixa, o ritmo, o passo, o timbre da família, o alarme) e a silenciosa pelo `JeitoDaCaca.de(genoma)` |
 | a V4, pacote 1 | os eventos 104 (o recuo) e 105 (o sem efeito); as fases FUGINDO e SUMIDA |
 | a V4, pacote 2, e a V5 | o roer, o arranhar e os 4 sons do diretor; a costura com o `SonsDoAbrigo` e o `SonsDoDiretor`, feita em 20/11/2026 (o doc 23, V6.10) |
+| o dev (o GameTest) | `mods/dev/.../gametest/GameTestsV6.java` (a família dev-gt-v6, 21/11/2026): o caminho do som do abrigo da silenciosa, do contrato ao pacote (o doc 23, V6.4); roda no trem |
 
 
 ## 7. As ações (a V3)
@@ -1608,9 +1624,10 @@ criatura se mexe: os props e os veículos seguem parados.
 | os testes | `src/test/.../AcoesDaCriaturaTest`, `PassadaTest` e o `EsqueletoDoPlano` (o esqueleto do plano da `Montagem` com as ações somadas) | V-c (V3) |
 | o roteiro da captura | `mods/dev/roteiros/alpha-v3.txt` | — |
 
-Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho), `0302` (a ordem dos apoios), `0303` (o tremido das fases), `0304` (a
-espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0309` (o LADO da criatura: o atordoado, o
-levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espelho do debater) saiu em 21/11/2026: o debater segue o lado.
+Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho por evento: saiu em 21/11/2026, toda ação segue o lado), `0302` (a
+ordem dos apoios), `0303` (o tremido das fases), `0304` (a
+espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0309` (o LADO da criatura: toda ação
+espelhável) e `030A` (a amplitude do tremor); o `0306` (o espelho do debater) saiu em 21/11/2026: o debater segue o lado.
 
 ### 7.2 O caminho: do trailer ao jogo, como DADO
 
@@ -1727,9 +1744,10 @@ levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espe
 ### 7.6 Nada com cara de padrão
 
 A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase, como o sair da terra, seguem o tempo da fase); **o LADO da
-criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes): o atordoado e o levantar espelham juntos (ela cai e levanta do
-mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado (o fim do levantar emenda no rastejar sem a cabeça trocar de
-lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
+criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes) em TODA ação espelhável (`JeitoDasAcoes.espelhoDoLado`): as
+presas à fase (o sair da terra, o enterrar, o atordoado, o levantar: ela sai da terra, cai, levanta e se enterra do mesmo lado), as de
+evento, o de pé, a base (o rastejar e as esperas) e o debater. Toda ação sai da base e volta a ela do mesmo lado: a emenda não abre o
+espelho (a cabeça de −25° a +25° em Y, o broto_1 62°; o `asEmendasComABaseFicamDoMesmoLado`); **a amplitude do tremor** ×
 0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta do FUNDO da parte do tremor (o `"tremor"` do JSON: o
 atordoado e o recuo na parte em laço, o levantar no começo). O fundo (`JeitoDasAcoes.media`) é a reta entre as pontas da parte mais a
 média do resto: na parte que fecha nas pontas (o atordoado e o recuo), é a média; numa parte com deriva, a reta a segue e a deriva fica
@@ -1809,6 +1827,18 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   de todo jeito. A prova: o `oLacoDoRecuoFechaNasPontas` (o `JeitoDasAcoesTest`) falhou com os JSON de antes e passa com os novos; o
   `test_a_parte_em_laco_fecha_nas_pontas` do lab.
 
+- **21/11/2026, a 2ª onda** (a reverificação `wf_147ca426-c11` sobre a junção 17 `4437c628`; o ramo `alpha-aa-v3b`). **O N12** (a
+  regressão do conserto acima): a base passou a tocar do lado da criatura, mas o sair da terra e o enterrar não espelhavam; nas canhotas, a
+  emenda de 53,6° (a cabeça de −25° a +25° em Y, o pescoço 13° e 18°, o broto_1 62°) foi para o fim de todo EMERGINDO (0,2 s) e o começo de
+  todo ENTERRANDO e SUMIDA (0,12 s): a revelação, os vultos à vista, o amanhecer e a graça. FEITO: o sair da terra, o enterrar e o de pé
+  espelham (as cadeias pelo IK dos alvos espelhados, como o bote e o aviso), e TODA ação segue o lado da criatura. As de evento espelhavam por
+  evento (o sal `0301`, desde a entrega da V3) e a emenda delas com a base abria o espelho inteiro em metade dos eventos: agora seguem o lado
+  (a lista promete o espelho "em ~1/2 das sementes"). A prova: o `asEmendasComABaseFicamDoMesmoLado` (o `JeitoDasAcoesTest`: as quatro
+  transições de fase em 0° nos dois lados; em toda ação, a canhota emenda igual à destra) falhou com a junção 17 (o sair da terra e o
+  enterrar a 61,7° na canhota) e passa com o conserto. **O N13:** o roteiro `alpha-aa-v3` cobre o EMERGINDO, o ENTERRANDO e o bote entre
+  duas bases (o integrador o roda nas pranchas da autoauditoria). **O N14:** a javadoc do `AnimadorDaCriatura` conta o lado em toda ação e a
+  amplitude do tremor; na vitrine, a ação toca do lado da criatura e o `:espelho` mostra o outro lado (antes, numa canhota, a de fase não
+  tinha como tocar sem espelho).
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).
@@ -1927,7 +1957,9 @@ depressa que a de máquina, e nada aqui é de tempo.
 - **O `degraus.csv`** (uma linha por degrau: `n`, a 1ª pista, os vultos, a chance de caçada, a hora da 1ª caçadora, quantas caçam, a
   espreitadora) é lido uma vez, quando a classe `ParametrosDaNoite` carrega. O arquivo quebrado não sobe calado: o cabeçalho, as 10 colunas,
   a ordem dos degraus, o mínimo acima do máximo, a chance fora de 0 a 1, as caçadoras fora de 0 a 3, a espreita que não é `sim` nem `nao` e a
-  caçada depois das 22.500 param a classe com a linha e o porquê (o `DegrausDaNoiteTest` confere antes do build). Trocar uma linha: `python
+  caçada depois das 22.500 param a classe com a linha e o porquê (o `DegrausDaNoiteTest` confere antes do build; desde 21/11/2026 ele
+  confere também a hora da 1ª caçadora de cada degrau contra a faixa da lista V5-09, em 1.000 planos: a N2 de 240 a 360 s, a N3 de 180 a 300,
+  da N4 em diante de 150 a 300). Trocar uma linha: `python
   lab/calibra_noite.py trocar N coluna=valor` (confere de novo) e o `MilNoitesTest`.
 - **O segurar do Medo da caçada** (o pacote 1 pediu a revisão): com 2 s, a meia-vida de 5 s do cliente o deixava 0,05 abaixo ~0,5 s depois do
   segurar, e a mente (1 passo por segundo) mandava de novo: ~1 envio a cada 3 s, o vento subindo e descendo em degraus. Agora 8 s: com a
@@ -2090,17 +2122,23 @@ ENTREGA o jogo de dia, no ponto de nascer, em sobrevivência, no Normal, com o m
 é o degrau do jogador (começa em 1 e sobe 1 por noite que conta) **mais 1 por noite seguida passada a ≤ 64 blocos de onde ele estava quando a
 noite anterior começou** (a atração por ficar, o teto +2; sair dali zera) **e mais 1 no Difícil**. A sessão é no Normal, mas a atração entra:
 **se o senhor se abrigar perto de onde passou a 1ª noite, a 2ª noite é a N3 e a 3ª é a N5** (e a 4ª, a N6); se mudar de lugar a cada noite,
-a 2ª é a N2 e a 3ª a N3. Morto numa noite, a seguinte vem um degrau abaixo (nunca abaixo de 2); a noite com menos de 90% de presença não sobe
-o degrau. O CSV mostra o degrau de cada noite (a linha "abre a noite ...: degrau N (o do jogador D, ficou F)"). Se a regra deve contar as
-noites de verdade ou o degrau (a "1ª noite" da Q21, o "desde a 4ª" da Q24, as "2 primeiras noites" da Q26 e o "da 2ª noite" da Q17) é uma
-pergunta ao senhor: hoje conta o degrau.
+a 2ª é a N2 e a 3ª a N3; se mudar na 2ª e ficar na 3ª, a 3ª é a N4. **A morte** (a regra desde a V5-AA-04): se foi ELA (o golpe dela, ou a
+morte com uma caçadora na caça atrás do senhor a menos de 16 blocos: a queda na fuga), as criaturas que caçavam o senhor se enterram, daí
+até o amanhecer só sinais (a graça) e a noite seguinte vem um degrau abaixo (nunca abaixo de 2); nas outras mortes de noite, longe dela (a
+queda, a fome, o fogo do senhor), não há graça: a caçada segue e o degrau não desce (se a noite contou, ainda sobe). Em toda morte a sequência zera, e a noite da
+morte não sai como sobrevivida. A noite com menos de 90% de presença não sobe o degrau. O CSV mostra o degrau e a noite de verdade de cada
+noite (a linha "abre a noite ...: degrau N (o do jogador D, ficou F); a noite K do jogador"). **O que conta as noites de verdade e o que conta
+o degrau:** a silenciosa (a Q26, "nunca nas 2 primeiras noites") já conta as noites de verdade (a noite do calendário do jogador, desde a
+V5-AA-01): ela nunca vem na 1ª nem na 2ª noite, nem para quem fica. A revelação e a caçada de ensino da 1ª noite (a Q21), a noite pesada
+"desde a 4ª" (a Q24) e o roer "da 2ª noite" (a Q17) contam pelo degrau; se essas também devem contar as noites de verdade é a pergunta Q47 ao
+senhor.
 
 | a noite | o que deve acontecer (o plano; o medido no pacote 1 e aqui) | o que olhar |
 |---|---|---|
 | antes da 1ª | o kit ao entrar: 4 tochas e 2 pães; ~1 min antes de escurecer, um som longe (o chamado: a hora de voltar) | o kit apareceu? o chamado se ouve e se entende como aviso? |
-| a 1ª (N1, a encenada) | o título "Noite 1"; **a revelação** no crepúsculo: ela sai do chão a 32 a 48 blocos, contra o céu vermelho, olha e rasteja para o escuro, sem caçar; 1 a 2 vultos (aparece à vista e sai andando: nunca some na frente do senhor); 4 a 8 sinais (a porta que range, o vidro, o metal, um som longe), no máximo 1 alarme falso a cada 2 a 3 min; **a caçada de ensino** entre 3 e 6 min de noite: o vento cai e o som longe 5 a 12 s antes, ela vem, bate de 2 a 3, e vai embora quando o senhor quebra a vista dela (≥ 4 s a ≥ 12 blocos) ou depois de 15 a 25 s; ao amanhecer, "Noite 1 sobrevivida — recorde: 1" | deu medo sem matar? o aviso chegou antes dela? ela sumiu alguma vez na frente do senhor (defeito)? ficou presa em algum canto (defeito)? |
-| a 2ª: a **N2** se o senhor mudou de lugar; a **N3** se ficou a ≤ 64 blocos de onde passou a 1ª | na N2, em ~70% das noites, uma caçada de verdade, 4 a 6 min depois de escurecer; na **N3, a caçada em 100% das noites, 3 a 5 min depois de escurecer, e a silenciosa (a que não faz som até chegar perto, ~8%) já pode vir**. A caçada não para até o senhor se esconder dela, atordoá-la, ou o dia chegar; ela ouve correr a 24 blocos e andar a 12 (agachado, nada); com a tocha na mão ela o vê a 48 a 64 blocos, no escuro só a 8; a até 3 blocos ela o sente mesmo através da parede (o faro); quem foge já não escapa sempre (o aviso andando atrás dele, a V4-p1: a seção 5); a tocha de frente para ela a faz recuar e dar a volta (o flanco); o fogo aos pés dela a derruba por 45 a 120 s; a espada a derruba por 4 a 8 s, e ela volta mudada (a crosta, o toco); a porta posta ela abre em 6 a 10 s, o vidro em 1 a 2, o pedregulho em 15 a 30; a fogueira com lenha a segura a 4 a 6 blocos | o senhor entendeu sozinho a luz e o fogo? a caçada cansou (tédio) ou apertou (medo)? morrer pareceu justo? |
-| a 3ª: a **N3** se mudou de lugar; a **N5** se ficou nas duas | na N3, uma caçada por noite, 3 a 5 min depois de escurecer; na **N5, a caçada 2,5 a 5 min depois de escurecer, mais a espreitadora** (a que ronda fora da vista e dá a volta, 1 a 3 min depois de escurecer) **e, em 1 de 5 dessas noites, a noite pesada**: o presságio (o vento morre no pôr do sol), 2 caçadoras e o roer 30% mais rápido; morto de noite, o que caiu dura até o dia, e a noite seguinte vem um degrau abaixo | ela ainda assusta na 3ª vez? a escalada da 1ª à 3ª pareceu justa ou depressa demais? as criaturas pareceram diferentes umas das outras? o FPS caiu com ela perto? |
+| a 1ª (N1, a encenada) | o título "Noite 1"; **a revelação** no crepúsculo: ela sai do chão a 32 a 48 blocos, contra o céu vermelho, olha e rasteja para o escuro, sem caçar; 1 a 2 vultos (aparece à vista e sai andando: nunca some na frente do senhor); 4 a 8 sinais (a porta que range, o vidro, o metal, um som longe), no máximo 1 alarme falso a cada 2 a 3 min; **a caçada de ensino** entre 3 e 6 min de noite: o som longe 5 a 12 s antes (e o vento cai em ~80% das vezes), ela vem, bate de 2 a 3, e vai embora quando o senhor quebra a vista dela (≥ 4 s a ≥ 12 blocos) ou depois de 15 a 25 s; ao amanhecer, "Noite 1 sobrevivida — recorde: 1" | deu medo sem matar? o aviso chegou antes dela? ela sumiu alguma vez na frente do senhor (defeito)? ficou presa em algum canto (defeito)? |
+| a 2ª: a **N2** se o senhor mudou de lugar; a **N3** se ficou a ≤ 64 blocos de onde passou a 1ª | na N2, em ~70% das noites, uma caçada de verdade, 4 a 6 min depois de escurecer; na **N3, a caçada em 100% das noites, 3 a 5 min depois de escurecer**; nas duas, a silenciosa (a que não faz som até chegar perto) ainda não vem: ela nunca vem nas 2 primeiras noites de verdade. A caçada não para até o senhor se esconder dela, atordoá-la, ou o dia chegar; ela ouve correr a 24 blocos e andar a 12 (agachado, nada); com a tocha na mão ela o vê a 48 a 64 blocos, no escuro só a 8; a até 3 blocos ela o sente mesmo através da parede (o faro); quem foge já não escapa sempre (o aviso andando atrás dele, a V4-p1: a seção 5); a tocha de frente para ela a faz recuar e dar a volta (o flanco); o fogo aos pés dela a derruba por 45 a 120 s; a espada a derruba por 4 a 8 s, e ela volta mudada (a crosta, o toco); a porta posta ela abre em 6 a 10 s, o vidro em 1 a 2, o pedregulho em 15 a 30; a fogueira com lenha a segura a 4 a 6 blocos | o senhor entendeu sozinho a luz e o fogo? a caçada cansou (tédio) ou apertou (medo)? morrer pareceu justo? |
+| a 3ª: a **N3** se mudou de lugar nas duas; a **N4** se mudou na 2ª e ficou na 3ª; a **N5** se ficou nas duas | na N3, uma caçada por noite, 3 a 5 min depois de escurecer; na **N4, a caçada 2,5 a 5 min depois de escurecer e, em 1 de 5 dessas noites, a noite pesada** (abaixo); na **N5, a caçada 2,5 a 5 min depois de escurecer, mais a espreitadora** (a que ronda fora da vista e dá a volta, 1 a 3 min depois de escurecer) **e, em 1 de 5 dessas noites, a noite pesada**: o presságio (o vento morre no pôr do sol), 2 caçadoras e o roer 30% mais rápido. Da 3ª noite de verdade em diante, **a silenciosa pode vir** (~8% das criaturas). Morto de noite, o que caiu dura até o dia; a noite seguinte só vem um degrau abaixo se foi ELA | ela ainda assusta na 3ª vez? a escalada da 1ª à 3ª pareceu justa ou depressa demais? as criaturas pareceram diferentes umas das outras? o FPS caiu com ela perto? |
 | no Difícil (não é o da sessão) | tudo um degrau à frente: **a 1ª noite já é a N2, sem a revelação e sem a caçada de ensino**, com a caçada de verdade em ~70% e a criatura que já rói e abre a porta posta | — |
 
 Depois das 3 noites: `python lab/calibra_noite.py noites <run/saida>` lê o CSV do senhor; as notas e o CSV, lado a lado, dizem o que trocar

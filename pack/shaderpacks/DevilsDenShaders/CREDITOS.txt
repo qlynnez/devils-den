@@ -1,0 +1,55 @@
+Devils Den Shaders
+==================
+
+O shader do modpack Devils Den (Minecraft 1.20.1, Fabric, Iris 1.7.6). É um fork do Photon.
+
+A ORIGEM
+--------
+- Photon Shader, de Benjamin Stott ("sixthsurge"): https://github.com/sixthsurge/photon
+- O commit de origem: b7a374182227 (08/01/2025), o último sob a licença MIT. Nada foi trazido de commits posteriores
+  (a partir do 2f54e66b, de 10/01/2025, o Photon passou a uma licença própria).
+- A licença: MIT, o texto original no arquivo LICENSE desta pasta ("Copyright © 2025 Benjamin Stott 'sixthsurge'"),
+  mantido intacto, como a licença pede.
+- O que veio do Photon: a pasta shaders/ inteira. O que saiu: os programas do Nether (shaders/world-1; o Nether está
+  desligado no Devils Den) e as traduções russa e chinesa (o Devils Den usa o português e o inglês).
+
+OS AGRADECIMENTOS QUE O PHOTON FAZ (do README dele, no commit de origem)
+-----------------------------------------------------------------------
+- Emin (EminGT): o método do viés da sombra, do Complementary Reimagined (ver abaixo).
+- DrDesten: a tolerância de profundidade do SSR.
+- Jessie (Jessie-LC): os valores f0 e f82 dos metais do labPBR; o ozônio e funções utilitárias citadas no código.
+- Sledgehammer Games: o método de bloom do Call of Duty Advanced Warfare.
+- momentsingraphics.de: a textura de ruído azul.
+- NakiriRuri e OrzMiku: a tradução chinesa (não incluída aqui).
+- NASA Scientific Visualization Studio: a imagem da galáxia (shaders/image/galaxy.png).
+- O código cita outras fontes públicas nos comentários (Bruneton, Hillaire, Inigo Quilez, MJP, entre outras); os
+  comentários ficaram como estavam.
+
+OUTRAS LICENÇAS QUE VÊM DENTRO
+-------------------------------
+- shaders/include/aces/: componentes do Academy Color Encoding System (ACES), com a licença da A.M.P.A.S. em
+  shaders/include/aces/license.md (mantida, como ela pede).
+- shaders/include/utility/bicubic.glsl: o filtro de MJP (gist com licença MIT, citado no arquivo).
+
+O MÉTODO DO VIÉS DA SOMBRA (a conferência da frente G1, 20/11/2026)
+-------------------------------------------------------------------
+A função get_shadow_bias (shaders/include/lighting/distortion.glsl) tem o comentário do Photon: "Shadow bias method from
+Complementary Reimagined by Emin [...] Many thanks to Emin for letting me use it". São três linhas de conta: o deslocamento
+pela normal, proporcional à distância e ao inverso do NoL, e o "fator de borda" contra o vazamento de luz nas cavernas. O código
+está escrito com os nomes, as constantes e as funções do próprio Photon (a distância linear com o clamp01; o fator de borda
+escrito como 0,1 - 0,2 * fract(...)). A leitura é de uma reimplementação do MÉTODO, com a permissão do autor dada ao Photon,
+e não de um arquivo copiado. NÃO foi conferido letra a letra contra o código do Complementary (baixar outro pacote não fazia
+parte desta frente). Se um dia se provar cópia literal, a licença do Complementary vale para essa função e se anota aqui; o
+caminho mais simples seria trocar a função por um viés escrito do zero.
+
+O QUE O DEVILS DEN MUDOU (os comentários "Devils Den" no código)
+----------------------------------------------------------------
+- O nome (shaders/lang: "Devils Den Shaders", "baseado no Photon, de SixthSurge") e os perfis BAIXO, MEDIO, ALTO e ULTRA
+  (shaders/shaders.properties): a sombra dos blocos-entidade (os veículos) só no ULTRA.
+- A Atmosfera do Devils Den debaixo do shader (shaders/include/devilsden/atmosfera.glsl, o gbuffers_skybasic e o
+  c14_color_grading): a neblina do jogo (a manhã, a poeira, a areia, as cinzas) por cima, o céu fechado dos raios secos,
+  a noite pelo alvo medido sem shader e o brilho do jogador.
+- A luz da mão ligada; a fase da lua não muda o escuro da noite.
+- O português do Brasil (shaders/lang/pt_br.lang).
+
+O Devils Den Shaders segue sob a licença MIT do Photon. O texto da licença (LICENSE) vale para todo o conjunto.

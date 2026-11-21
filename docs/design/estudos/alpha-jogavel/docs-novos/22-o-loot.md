@@ -94,7 +94,9 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   armadura e de escudo, o máximo de pilhas contra o menor e o fogo nas espadas de ferro.
 - `/dd loot censo RAIO NOME`: o MUNDO, chunk a chunk (gera o que faltar, até 40 ms por tique): os baús, os baús com armadilha e os barris do
   jogo (com o lugar e a tabela de cada um em `censo_baus.csv`), os guardados por tipo de ficha (com tabela e sem), os veículos (com tabela
-  e sem: a etiqueta `LootTable` em qualquer profundidade da ficha, o contrato com a L2), os vasculháveis e os vasculhados; `censo.csv`, um
+  e sem: a etiqueta `LootTable` em qualquer profundidade da ficha, o contrato com a L2), os vasculháveis (os blocos da tag) e as POSIÇÕES vasculhadas (⛑ 21/11/2026, o N31: as marcas do anexo, não os lugares: um grupo
+  vasculhado das Ruínas marca todas as posições dele, a banca de jornal 12, a caçamba 6, a porta do contêiner 4, o guichê 2; a coluna
+  `posicoes_vasculhadas`; o `GameTestsL0.oCensoContaAsPosicoesVasculhadas` prova); `censo.csv`, um
   chunk por linha.
   ⛑ 21/11/2026 (a revisão independente): o censo de antes contava pelo `getBlockEntities()`, que só tem as fichas já criadas; a ficha que a
   geração deixa PENDENTE (o chunk carregado sem tique, fora da distância de visão + 1: ~295 dos 1.024 chunks da amostra de raio 256) não
@@ -225,7 +227,7 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   "carregado" e JA_VASCULHADO, com a marca no anexo (1). O `VasculharTest` prova o mesmo caminho sem o jogo.
 - **O censo do MUNDO:** o centro da metrópole em (-2720, -4573), raio 256 (1.024 chunks, 25 s): **0 baús do jogo, 0 com armadilha, 0
   barris**; 2.821 guardados da decoração (462 com tabela, 2.359 sem: os dos `Interiores` nascem vazios até a L1); 288 veículos (nenhum com
-  tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
+  tabela até a L2); 1 posição vasculhada (o lugar da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
   ⛑ 21/11/2026: este censo é o de antes (as fichas criadas; os "sem tabela", um piso). O **"0 baús" tem duas provas**: o censo e o save (o
   `lab/conta_loot_moveis.py` da L1 lê as regiões, e o salvar promove toda ficha pendente: 0 baús nas 4 amostras da L1, abaixo).
@@ -314,7 +316,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
 - **O vasculhar** é o `Vasculhar` da L0, no bloco-chave do lugar: no bloco de um só com a forma aberta, o `Vasculhar` a põe; no grupo, a chave
   fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta.
 - **Os grupos (um sorteio só, no bloco-chave):** a porta do contêiner (2 × 2; o par de cima e de baixo pela coluna desde o chão da pilha, o
-  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
+  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda; ⚑ desde 21/11/2026, a decisão do
+  integrador, só sorteia INTEIRA: as 4 posições a porta FECHADA virada para o mesmo lado, senão "já revirado", para a pilha com o de baixo
+  aberto e o bloco mais baixo quebrado não render dois sorteios); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
   chave é o de baixo).
 - **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
@@ -322,9 +326,12 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
   de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
   caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
-  guichê posto sobre um gerado e a porta do contêiner com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item (o clique com o
-  item e o `BlockItem.place`) a caixa militar, a banca de jornal, a caçamba de entulho, o guichê sobre um guichê e a porta com um bloco
-  quebrado.
+  guichê posto sobre um gerado). O `GameTestsL3` prova pelo caminho do item (o clique com o item e o `BlockItem.place`) a banca
+  de jornal, a caçamba de entulho e o guichê sobre um guichê; a caixa militar, só pelo clique com o item (o gancho da L0 marca o lugar)
+  e o bloco posto em seguida pelo próprio teste (`oBlocoPostoPeloJogadorNasceMarcado`; a junção 18 corrigiu esta frase, que dizia que
+  ela também ia pelo `BlockItem.place`); e a porta do contêiner: a com um bloco quebrado não solta
+  (`aPortaComUmBlocoQuebradoNaoSolta`), e a de cima da pilha com o de baixo aberto e o bloco mais baixo quebrado sorteia uma vez só
+  (`aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
@@ -387,7 +394,9 @@ log; o worktree da L2):
 - **A tela do ônibus e a do caminhão-baú,** abertas por trás pelo jogador de verdade a 6,7 e a 6,0 blocos do bloco da ficha, seguiam
   abertas 10 s depois; o sinal (a tampa aberta) nas fotos de perto; quebrar o sedã derramou os 2 itens dele.
 - **A chance no mundo:** no centro da metrópole, 138 veículos e 185 compartimentos do pacote 1: 51 com loot (27,6%) contra 25,6%
-  esperados pelo tipo e pelo estado.
+  esperados pelo tipo e pelo estado. ⛑ 21/11/2026 (a revisão independente): o esperado é de antes do conserto da tampa (o porta-luvas e
+  a cabine dos veículos gerados com a tampa aberta, a porta 2, ~4% deles, tinham 30 pontos a menos; a `lista-l2.md`, §5); a conta de hoje
+  dá um pouco mais nesses.
 
 **20/11/2026, a rodada `alpha-l2p2`** (o pacote 2; o mundo `teste_alpha_l2p2`, a semente 20261003, "criando o mundo" no log; o worktree da
 L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
@@ -412,7 +421,9 @@ L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
   mudaram. Acharam algo 97 de 480 (20,2%) contra 22,4% pela conta (a chance do lugar × o "há algo" da tabela do vasculhar: a roupa 0,59, a
   comida 0,94, o geral 0,65, o remédio 0,69); o maior desvio, a bolsa de viagem (2 de 40 contra ~8).
 - **A chance no mundo** (o pátio do aeroporto, 441 chunks carregados, 170 veículos): **57 de 233 compartimentos com loot (24,5%) contra
-  25,2% esperados** pelo tipo e pelo estado de cada um. Do pacote 2: as seções do jato médio (5 de 16), a carreta de bagagem com as malas
-  (1 de 1), a carreta de contêiner com o contêiner ABERTO (0 de 1: o estado 0, o aberto pelo acessório no mundo), o pallet (0 de 1), a
-  escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o `/dd ferrovia ir trem` não achou um
-  pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2 e no GameTest.
+  25,2% esperados** pelo tipo e pelo estado de cada um (⛑ o esperado de antes do conserto da tampa de 21/11/2026, como o da rodada
+  `alpha-l2` acima: a conta de hoje dá um pouco mais nos veículos com a tampa aberta). Do pacote 2: as seções do jato médio (5 de 16), a
+  carreta de bagagem com as malas (1 de 1), a carreta de contêiner com o contêiner ABERTO (0 de 1: o estado 0, o aberto pelo acessório no
+  mundo), o pallet (0 de 1), a escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o
+  `/dd ferrovia ir trem` não achou um pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2
+  e no GameTest.

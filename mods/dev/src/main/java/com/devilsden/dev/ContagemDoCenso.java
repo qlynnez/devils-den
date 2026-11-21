@@ -39,7 +39,11 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
  * O GameTestsL0.oCensoVeAFichaPendenteEOBauSemFicha prova os dois.
  */
 public final class ContagemDoCenso {
-	/** 0 baús, 1 com armadilha, 2 barris, 3 guardados com tabela, 4 sem, 5 veículos, 6 veículos com tabela, 7 vasculháveis, 8 vasculhados. */
+	/**
+	 * 0 baús, 1 com armadilha, 2 barris, 3 guardados com tabela, 4 sem, 5 veículos, 6 veículos com tabela, 7 vasculháveis (os BLOCOS da tag), 8
+	 * as POSIÇÕES vasculhadas (as marcas do anexo do chunk: um grupo vasculhado das Ruínas marca todas as posições dele, a banca de jornal 12,
+	 * a caçamba 6, a porta do contêiner 4, o guichê 2, os outros 1; o lugar posto à mão, 1). As duas colunas contam blocos, não lugares.
+	 */
 	public static final int COLUNAS = 9;
 
 	private ContagemDoCenso() {
@@ -108,6 +112,7 @@ public final class ContagemDoCenso {
 				c[comTabela ? 3 : 4]++;
 			}
 		}
+		// as POSIÇÕES marcadas (não os lugares: o grupo vasculhado marca todas as dele; a revisão de 21/11/2026, o N31)
 		c[8] = Vasculhar.marcas(chunk).size();
 		return c;
 	}

@@ -24,7 +24,8 @@ cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidato
   gancho de colocação para a tag inteira dos vasculháveis, de todos os mods; a ressalva da L3 de 20/11/2026, a decisão (b) do integrador).
   Nos grupos (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a chave do grupo cai fora do lugar posto: o
   `revirar` confere o grupo inteiro (se qualquer bloco dele tem a marca, "já revirado") e, ao vasculhar, marca o grupo inteiro (a revisão
-  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item). Só o que a geração pôs guarda.
+  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item na banca, na caçamba e no guichê; a
+  porta do contêiner, pelo `setBlock` e o `revirar` direto). Só o que a geração pôs guarda.
 - **Não vasculha:** o espectador; quem agacha com item na mão (como o jogo faz com o `use`); a mão de trás.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco (o material dele) no lugar vasculhado. O contrato é da S0.
 - **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estão desenhadas).
@@ -72,6 +73,10 @@ ROUPA.
 - **A porta do contêiner (2 × 2):** a porta é a ponta do contêiner (2 de largura e 2 de altura; as partes em `Conteiner.java:34`). O par de cima e de
   baixo sai da coluna (os blocos de contêiner abaixo, de 2 em 2, desde o chão da pilha); o par do lado, da fileira das portas da mesma face
   (2 em 2 desde a beira). O bloco-chave é o de baixo à esquerda; clicar em qualquer um dos 4 (pela face da porta) solta uma vez e abre os 4.
+  ⚑ 21/11/2026 (a decisão do integrador, da reverificação): a porta só sorteia INTEIRA, com as 4 posições a porta FECHADA virada para o
+  mesmo lado; qualquer outra coisa é "já revirado". Na pilha com o de baixo aberto (18% por nível) ou com a chapa do lado (a indústria),
+  quebrar o bloco mais baixo deslocaria os pares da coluna, e a porta de cima viraria dois grupos, dois sorteios; e a porta com um bloco
+  quebrado não solta mais.
 - **A banca de jornal (3 × 2 por 2 de alto):** as partes 0 a 2 na frente, da esquerda (o anti-horário da FACING) para a direita, e 3 a 5
   atrás (`Sinalizacao.java:1599-1601`); o bloco-chave é a parte 1 de baixo; o loot sai pela frente.
 - **A caçamba de entulho (3 × 2):** as partes como a banca (`PontosDeColeta.java:121-147`); o bloco-chave é a parte 1; o loot sai por cima.

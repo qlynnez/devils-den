@@ -316,9 +316,11 @@ def acoes(tr=None):
              sem_ik=True, espelhavel=True),
         Acao("espera_baixa", prep(acao_espera_baixa(tr), plantar=False), rast, ["espera"], laco=True, entra=0.3, sai=0.25, cabeca="jogador",
              apoios=True, sem_ik=True, espelhavel=True),
-        Acao("de_pe", prep(acao_de_pe(tr), base=de_pe, plantar=False), de_pe, ["marca:DE_PE"], laco=True, entra=0.3, sai=0.3, cabeca="jogador"),
+        # o de pé, o sair da terra e o enterrar espelham (o LADO da criatura: toda ação sai da base e volta a ela do mesmo lado; a 2ª onda, o N12)
+        Acao("de_pe", prep(acao_de_pe(tr), base=de_pe, plantar=False), de_pe, ["marca:DE_PE"], laco=True, entra=0.3, sai=0.3, cabeca="jogador",
+             espelhavel=True),
         Acao("sair_da_terra", prep(tr._acao_terra()), rast, ["fase:EMERGINDO"], entra=0.0, sai=0.2,
-             inverter_para=("enterrar", 2.0)),
+             espelhavel=True, inverter_para=("enterrar", 2.0)),
         Acao("aviso", prep(tr._acao_cabeca()), rast, ["evento:102"], entra=0.08, sai=0.2, espelhavel=True),
         Acao("bote", prep(tr._acao_bote(), lugar=True), rast, ["evento:100"], entra=0.06, sai=0.2, espelhavel=True),
         Acao("recuo", prep(tr._acao_recuo(), lugar=True), rast, ["evento:104", "marca:RECUANDO"], de=7 / QPS, ate=35 / QPS, entra=0.08, sai=0.25,
@@ -625,7 +627,7 @@ def gerar(assado=None, tr=None):
         saida[a.nome] = json_da_acao(a, assada, tr)
         if a.inverter_para:
             nome, dur = a.inverter_para
-            b = Acao(nome, a.chaves, a.base, ["fase:ENTERRANDO", "fase:SUMIDA"], entra=0.12, sai=0.0, cabeca="acao")
+            b = Acao(nome, a.chaves, a.base, ["fase:ENTERRANDO", "fase:SUMIDA"], entra=0.12, sai=0.0, cabeca="acao", espelhavel=a.espelhavel)
             saida[nome] = json_da_acao(b, invertida(assada, dur), tr)
     return saida
 
