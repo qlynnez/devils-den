@@ -135,4 +135,5 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 
 ### 7.2 O medido de 21/11/2026 (as rajadas com o Sound Physics, a S2.21)
 
-- MEDIDO_721
+- **O JUnit** (a vaga leve 2, 21/11/2026 às 05:32; o cliente compila): os 53 casos da Atmosfera passam, 4 novos no `RajadasTest` (o alcance 48 no sounds.json, o volume igual sem o mod, o nível igual com o mod no fator 1, o volume preso em 1 no fator 1,5). Com o mod (o fator 1), sem a conta a rajada subia até +6,02 dB de 24 blocos em diante (+1,6 dB a 8, +3,0 a 14, +4,7 a 20); com a conta, 0,0000 dB de 2 a 26 blocos.
+- **O que fica:** a cama, a gêmea e o assobio não mudam (sem posição e `ambient.`); o humor das ruínas sobe com o mod (+1,2 a +6 dB a 3 a 12 blocos) e fica sem desconto: quem o toca é o jogo (o `mood_sound`). A rodada com o mod no jogo (as rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar.

@@ -653,14 +653,14 @@ o fator 1, o mod a deixa no ganho cheio até 24 blocos: +1,6 dB a 8, +3,0 dB a 1
 **O que não muda:** a cama, a gêmea e o assobio. Eles não têm posição (relativos, sem atenuação) e levam o prefixo `ambient.`, que o
 mod pula (a S1.4): o nível deles é o mesmo com e sem o mod.
 
-**A prova** (o `RajadasTest`, 21/11/2026; a vaga leve, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`):
+**A prova** (o `RajadasTest`, 21/11/2026; a vaga leve 2 às 05:32, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`: BUILD SUCCESSFUL, o cliente compila, os 53 casos da Atmosfera passam, 4 deles novos):
 
 | o teste | o que confere | o medido |
 |---|---|---|
-| `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | MEDIDO_ALCANCE |
-| `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | MEDIDO_SEM |
-| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o volume tocado × o ganho do mod = o nível do jogo puro; a conta nunca sobe o volume | MEDIDO_COM |
-| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível igual onde dá, e o volume em 1 onde não dá | MEDIDO_FATOR |
+| `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | passa: 48 em todas as entradas (as 36 rajadas e a família) |
+| `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | passa: o volume igual (± 0,00001) nos 245 casos (5 volumes × 49 distâncias) |
+| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o volume tocado × o ganho do mod = o nível do jogo puro; a conta nunca sobe o volume | passa: sem a conta, a rajada subia até +6,02 dB (de 24 blocos em diante); com a conta, 0,0000 dB |
+| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível igual onde dá, e o volume em 1 onde não dá | passa: os dois casos aparecem (o nível igual e o volume preso em 1) |
 
 **O que não foi feito:** o humor das ruínas (o `ruina.humor`, a 1.11) também tem posição e sobe com o mod (o alcance 24: a 3 a 12 blocos,
 de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): não há volume nosso para descontar sem um mixin no
