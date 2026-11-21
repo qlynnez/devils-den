@@ -34,9 +34,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * semente, ou os itens depois de abertos (LootDoVeiculo), na etiqueta "loot", que vai ao DISCO e nunca ao cliente: o getUpdateTag (o pacote
  * do chunk e a atualização) escreve só a ficha do desenho. O plano nasce onde a ficha nasce (o Estacionar: planejarLoot) ou, no veículo de
  * antes da L2, na primeira abertura; abrir o compartimento da tampa passa a ficha à porta aberta 2 (sinalDaTampa); quebrar derrama (o
- * BlocoCarro). O /setblock NO BLOCO DO MEIO esvazia sem derramar (Clearable, como o baú do jogo; o veículo de antes da L2 também,
- * desde 21/11/2026); num pedaço, e no /fill sobre o veículo, o comando derruba o veículo inteiro (o ParteDoCarro.onRemove) e ele derrama:
- * para limpar sem derramar, esvaziar antes as fichas (o clearContent), como faz a vitrine do dev.
+ * BlocoCarro). O /setblock NO BLOCO DO MEIO, no modo replace (o padrão), esvazia sem derramar (Clearable, como o baú do jogo; o veículo
+ * de antes da L2 também, desde 21/11/2026); o /setblock destroy quebra o bloco (o destroyBlock) e derrama, como o baú do jogo; num pedaço,
+ * e no /fill sobre o veículo, o comando derruba o veículo inteiro (o ParteDoCarro.onRemove) e ele derrama: para limpar sem derramar,
+ * esvaziar antes as fichas (o clearContent), como faz a vitrine do dev.
  */
 public class CarroBlockEntity extends BlockEntity implements Clearable {
 	private TipoDeCarro tipo = TipoDeCarro.HATCH;

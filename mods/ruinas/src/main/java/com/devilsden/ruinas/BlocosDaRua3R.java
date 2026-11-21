@@ -155,7 +155,7 @@ public final class BlocosDaRua3R {
 	private BlocosDaRua3R() {
 	}
 
-	/** A forma guardada por estado (como a 2R: a PecaDaRua3 guarda as giradas pela forma do norte). */
+	/** A forma guardada por estado (como a 2R; redundante desde 21/11/2026: a PecaDaRua3 também guarda a forma girada por estado). */
 	private static PecaDaRua3.Forma memo(PecaDaRua3.Forma f) {
 		java.util.Map<BlockState, VoxelShape> m = new java.util.concurrent.ConcurrentHashMap<>();
 		return e -> m.computeIfAbsent(e, f::de);

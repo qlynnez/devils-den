@@ -50,7 +50,7 @@ public final class BlocosDaDecoracao {
 					.strength(madeira ? 1.5F : 2.0F, 3.0F).sound(som).noOcclusion();
 			// a parte 2 (17/10/2026): o móvel com variantes desenhadas (a mesa, a cadeira giratória, o balcão, a mesa de bar)
 			// a base 6 (a 2A, 31/10/2026): a variante também no de dois blocos (o raio-x) e no guardado (os que pedirem, nas frentes seguintes)
-			// a R-A2 (19/11/2026): a ficha pelo GuardaDaMobilia, também no de dois blocos (hoje nenhum: os 19 guardados são de um bloco)
+			// a R-A2 (19/11/2026): a ficha pelo GuardaDaMobilia, também no de dois blocos (hoje nenhum: os 23 guardados, desde a L1, são de um bloco)
 			boolean ficha = GuardaDaMobilia.temFicha(m);
 			boolean comVariante = m.variantes() > 1;
 			BlocoMovel b = m.duplo()

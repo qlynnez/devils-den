@@ -835,7 +835,7 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
 | a V2 (o genoma) | lê a voz | `VozDaCriatura.de(genoma)`: o `voz.tom`, a `voz.faixa`, o `voz.ritmo`, o `voz.passo`, o `voz.timbreDaFamilia`, o `voz.alarme`; o `andar()` e a `escala()`; a silenciosa pelo `JeitoDaCaca.de(genoma)` (o mesmo do `CriaturaDoVirus.silenciosa()`) |
 | a V3 (as ações) | nada novo | ela lê os mesmos eventos (`ultimoEvento()`); os sons não dependem da animação |
 | a V4, pacote 1 (a caça) | os eventos 104 e 105, as fases FUGINDO e SUMIDA | V6.6 |
-| a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado)`, `arranhar(level, pos, estado)`; a costura abaixo |
+| a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado, silenciosa)`, `arranhar(level, pos, estado, silenciosa)` (o 4º argumento desde 21/11/2026: o da silenciosa vai só a quem está a menos de 8 blocos); a costura abaixo |
 | a V5 (o diretor) | os 4 sons do diretor (a atenuação 16: o volume que ela manda já cobre a distância) | `SonsDaCriatura.evento(Som.DIRETOR_CHAMADO, Camada.LONGE)`, e o `DIRETOR_LONGE`, o `DIRETOR_AVISO`, o `DIRETOR_PRESSAGIO`; a costura abaixo |
 | a S0 (o material) | o passo dela lê o `SoundType` do bloco | quando o `getSoundType(BlockState)` do `BlocoMovel` der o material, o passo dela soa certo sem mudar nada aqui |
 | a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
@@ -854,17 +854,31 @@ SonsDoAbrigo.trocar(new TocadorDoAbrigo());
 ```
 
 e a classe `som/TocadorDoAbrigo` (o `roer` e o `arranhar` são os nossos, cada um com o golpe no material do bloco por baixo, o som do jogo
-por referência; o resto são sons do mundo, a porta, a terra e a fogueira, e ficam os do `SonsDoAbrigo.PROVISORIO`):
+por referência; o resto são sons do mundo, a porta, a terra e a fogueira, os do `SonsDoAbrigo.PROVISORIO`). ⚑ A silenciosa (21/11/2026, o
+conserto da revisão independente): o contrato não passa a criatura, então o tocador olha as que podem ter feito o som (a até 3 blocos da
+célula, o `PERTO_DO_SOM`; na terra, as que se enterram agora, a até 64 blocos do destino, o `LONGE_DA_VOLTA`), e o `calada` diz se o som é
+dela. Se é, o roer e o arranhar (os nossos) e a batida, o rangido, a terra e o cavar (os sons do jogo do `PROVISORIO`) saem pelo pacote
+direto, só a quem está a menos de 8 blocos (o `VozDaCriatura.ouveNoMundo`, pelo `SonsDaCriatura.tocarNoMundo` e o `eventoNoMundo`); se não
+é, pelo `level.playSound` e o `levelEvent` do jogo, como antes. A fogueira que apaga ou ganha lenha não é dela e fica como está. Não passam
+pelo tocador, e ainda soam a 16 blocos (a reverificação, 21/11/2026; são da V4, pacote 2): a porta que ela abre (o som do próprio bloco,
+no `setOpen` do `RoerOAbrigo`) e o bloco roído que quebra (o `levelEvent` 2001). A classe, resumida (a inteira em
+`som/TocadorDoAbrigo.java`):
 
 ```java
 final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 	private static final SonsDoAbrigo.Tocador MUNDO = SonsDoAbrigo.PROVISORIO;
-	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e); }
-	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e); }
-	@Override public void bater(Level l, BlockPos p, BlockState e) { MUNDO.bater(l, p, e); }
-	@Override public void rangido(Level l, BlockPos p) { MUNDO.rangido(l, p); }
-	@Override public void terra(Level l, BlockPos p) { MUNDO.terra(l, p); }
-	@Override public void cavar(Level l, BlockPos p) { MUNDO.cavar(l, p); }
+	@Override public void roer(Level l, BlockPos p, BlockState e) { SonsDaCriatura.roer(l, p, e, calada(l, p)); }
+	@Override public void arranhar(Level l, BlockPos p, BlockState e) { SonsDaCriatura.arranhar(l, p, e, calada(l, p)); }
+	@Override public void bater(Level l, BlockPos p, BlockState e) {
+		if (calada(l, p)) { // a batida do jogo, pelo pacote direto, só a menos de 8 blocos
+			SonsDaCriatura.eventoNoMundo(l, TempoDeRoer.portaDeMadeira(e) ? LevelEvent.SOUND_ZOMBIE_WOODEN_DOOR
+					: LevelEvent.SOUND_ZOMBIE_IRON_DOOR, p, 0, true);
+		} else {
+			MUNDO.bater(l, p, e);
+		}
+	}
+	// o rangido, a terra e o cavar, do mesmo jeito: calados, o som do jogo pelo SonsDaCriatura.tocarNoMundo(..., true); senão, o MUNDO
+	// (a terra olha as que se enterram, a até LONGE_DA_VOLTA do destino)
 	@Override public void apagar(Level l, BlockPos p) { MUNDO.apagar(l, p); }
 	@Override public void lenha(Level l, BlockPos p) { MUNDO.lenha(l, p); }
 }
@@ -1012,7 +1026,7 @@ móvel que muda de material com o estado) fica com a 1ª em ordem alfabética (o
 | `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
 | `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
 | `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
-| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo, a sacola, a caixa de papelão e o fardo de reciclável (os 11 blocos da tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0); o fardo está em 4 tags e fica com a chapa (a 1ª em ordem alfabética) |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo e a sacola (os 7 blocos que só estão nesta tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0). Os outros 4 da tag estão em mais de uma e ficam com a 1ª em ordem alfabética: a caixa de papelão com o papel; o fardo de reciclável, a lixeira de coleta seletiva e os produtos no chão com a chapa (a reverificação, 21/11/2026) |
 | `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra |
 
 (As contagens de blocos somam 613 linhas de tag: os 46 blocos de mais de um material contam em cada.)

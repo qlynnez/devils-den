@@ -77,8 +77,10 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
   servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java:241-243`: 96 × 0,5 = 48 blocos). O teto da distância de
   visão do servidor (`ChunkMap.java:1390`) continua. O terror não muda com o degrau gráfico.
 - **O "viu" do servidor** (`Visao.viu(jogador, ponto ou entidade)`, e `CriaturaDoVirus.vistaPor(jogador)`): a até 96 blocos do olho, no
-  cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). O diretor o usa para nascer fora da vista;
-  a V2 (a memória do jogador) e a V5 (os vultos) também.
+  cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). É o "viu de fato": a V2 (a memória do
+  jogador), a V5 (o lugar do vulto, que ele precisa ver, e os segundos à vista) e a V4 (o que a caça faz quando é vista). O nascer fora da
+  vista não o usa: desde 21/11/2026 (a V5-AA-07), a caçada nasce fora da TELA de todos, o cone de 80° (`LugarDeNascer.foraDaVistaDeTodos`
+  → `naTelaDe`), o mesmo do tirar do mundo (o §6.4) e dos lugares fora da vista da V4 (a `Visao.naTela`).
 - **Os dados sincronizados:** a SEMENTE (`LONG`), a FASE (`INT`, o ordinal), as MARCAS (`BYTE`: escalando 1, atordoada 2, recuando 4, no
   teto 8, queimada 16, de pé 32; o `1 << 6` segue livre) e a VOLTA (`COMPOUND_TAG` no formato 2 da V2: as voltas, o estado de cada encaixe
   (o toco, o broto), o quanto cada broto cresceu e a crosta; a V4 a escreve no atordoar e no levantar, o §3.5; o formato 1 da V0 só contava
@@ -96,9 +98,9 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
 O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java:119-134`), antes de qualquer semente. Por isso:
 1. o construtor (no servidor) dá a semente padrão, do UUID (`Genomas.sementeDoUuid`): é a do `/summon` e do GameTest;
 2. o diretor e o `/dd criatura` chamam o **`setSemente(long)` ANTES do `addFreshEntity`**: o cliente recebe a semente no 1º pacote;
-3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e o
-   modificador da velocidade (só no servidor). No cliente, o `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData`
-   também (o `/summon` com dados).
+3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e,
+   só no servidor, o modificador da velocidade e o do golpe (o da V4: de 3 a 6 pela semente, sobre o dano 4 da V0, o §5.5). No cliente, o
+   `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData` também (o `/summon` com dados).
 
 **O genoma é o da Alpha, da V2** (`Genomas.sortear`, o §3.2): os 27 eixos sorteados pela semente, cada grupo de genes com o seu sal e o
 seu fluxo; a escala de 0,70 a 1,40 (a gigante, a partir de 1,25, rara), a velocidade de 0,92 a 1,08 (pela idade), o alcance do desenho pelo
@@ -930,8 +932,9 @@ uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, en
 FATO: a fogueira do jogo nunca apaga sozinha. Nas duas (a comum e a das almas): acesa pela 1ª vez, a lenha da receita dá de 3 a 6 min; o
 clique com tora, tábua ou carvão (a tag `devilsden_criaturas:lenha`, a madeira morta da Terra junto) soma de 2 a 4 min até o teto de 12 a 15
 min (o teto de cada fogueira sai da posição; cheia, recusa sem gastar), acesa ou apagada; acabou, apaga (o `LIT` falso, o chiado); acesa de
-novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: a tocha presa no bloco que
-ela rói está "na brecha", e ela troca de parede antes.
+novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: na parede, a célula que
+segura a luz não se rói (a brecha sai pela coluna ao lado); no pilar que afunda, a base que segura a luz se rói, e a luz fica, presa no
+bloco que desce (a 2ª decisão do integrador, 21/11/2026); a fogueira acesa no topo da coluna desce acesa, com a mesma lenha (o §4.5).
 
 ### 4.4 A marca do posto
 
