@@ -76,8 +76,8 @@ public final class RuinasQueGuardam {
 	 * As mensagens do vasculhar ao jogador, pelas chaves de tradução (a revisão independente de 21/11/2026: nada fixo em português). As chaves
 	 * são as do Vasculhar da L0, que as escreve no en_us.json e no pt_br.json das Ruínas (a decisão do integrador): as mesmas duas mensagens.
 	 */
-	public static final String MENSAGEM_NADA = "devilsden_ruinas.vasculhar.nada";
-	public static final String MENSAGEM_JA_REVIRADO = "devilsden_ruinas.vasculhar.ja_revirado";
+	public static final String MENSAGEM_NADA = Vasculhar.MENSAGEM_NADA;
+	public static final String MENSAGEM_JA_REVIRADO = Vasculhar.MENSAGEM_JA_REVIRADO;
 
 	/** O índice dos blocos que guardam (feito uma vez, quando a classe interna carrega: depois do registro dos blocos). */
 	private static final class Indice {
