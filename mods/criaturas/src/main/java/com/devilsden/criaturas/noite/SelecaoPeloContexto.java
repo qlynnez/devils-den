@@ -21,18 +21,36 @@ import org.jetbrains.annotations.Nullable;
  * A escolha da V2 faz o resto (o contrato dela, 20/11/2026 ~03:45): a silenciosa nunca nas noites 1 e 2, nunca o temperamento da última,
  * nunca uma assinatura que o jogador já viu (a {@code Assinaturas.Memoria} dele, no {@code EstadoDaNoite}), o peso da noite (o crescer pelas
  * noites) e a distância das últimas; sem nenhuma que passe em tudo, ela afrouxa e diz a folga (o contexto por último).
+ * <p>
+ * <b>As duas noites</b> (a revisão independente, 21/11/2026): a V2 recebe uma noite só, e o diretor tem duas. O DEGRAU da noite (o do
+ * jogador, +1 no Difícil, +0 a +2 da atração por ficar) segue no peso do crescer, como antes; a silenciosa se filtra pela NOITE DO
+ * CALENDÁRIO (as noites abertas: a Q26 no padrão, "nunca nas 2 primeiras noites"), e esse filtro nunca afrouxa: ele entra no filtro do
+ * contexto e, se a V2 ainda devolver a silenciosa pela folga do contexto, a escolha se refaz com a noite do calendário (a V2 nunca afrouxa a
+ * silenciosa). Se o dono, na pergunta das noites reais (o pacote 2), mandar trocar o degrau pela noite, é só o {@code degrau} do
+ * {@link Contexto}.
  */
 public final class SelecaoPeloContexto {
-	/** O lugar e o jogador na hora de escolher; o degrau é a noite do jogador para a V2 (a 1ª é a 1). */
-	public record Contexto(boolean interior, double corredor, boolean noAlto, boolean buracoFechado, int degrau) {
-		/** Ao ar livre, no chão, sem nada a pedir. */
+	/**
+	 * O lugar e o jogador na hora de escolher.
+	 *
+	 * @param degrau o degrau da noite (o do jogador, +1 no Difícil, +0 a +2 da atração): o peso do crescer da V2
+	 * @param noite  a noite do calendário do jogador (a 1ª é a 1; as noites abertas): o filtro da silenciosa
+	 */
+	public record Contexto(boolean interior, double corredor, boolean noAlto, boolean buracoFechado, int degrau, int noite) {
+		/** Ao ar livre, no chão, sem nada a pedir; o degrau e a noite iguais (sem o Difícil e sem a atração). */
 		public static Contexto livre(int degrau) {
-			return new Contexto(false, 99.0, false, false, degrau);
+			return livre(degrau, degrau);
+		}
+
+		/** Ao ar livre, no chão, sem nada a pedir. */
+		public static Contexto livre(int degrau, int noite) {
+			return new Contexto(false, 99.0, false, false, degrau, noite);
 		}
 
 		public String descrever() {
-			return String.format(Locale.ROOT, "%s%s%s, N%d", this.interior ? String.format(Locale.ROOT, "interior (corredor %.1f)", this.corredor)
-					: "ar livre", this.noAlto ? ", no alto" : "", this.buracoFechado ? ", buraco fechado" : "", this.degrau);
+			return String.format(Locale.ROOT, "%s%s%s, N%d (a noite %d do jogador)", this.interior ? String.format(Locale.ROOT,
+					"interior (corredor %.1f)", this.corredor) : "ar livre", this.noAlto ? ", no alto" : "", this.buracoFechado ? ", buraco fechado"
+							: "", this.degrau, this.noite);
 		}
 	}
 
@@ -60,12 +78,24 @@ public final class SelecaoPeloContexto {
 		return f;
 	}
 
-	/** Escolhe a semente pela escolha da V2, com a memória do jogador e o filtro do contexto. */
+	/**
+	 * Escolhe a semente pela escolha da V2, com a memória do jogador e o filtro do contexto. O degrau vai ao peso do crescer; a noite do
+	 * calendário, ao filtro da silenciosa, que nunca afrouxa (a classe, "As duas noites").
+	 */
 	public static Escolha escolher(long base, Contexto ctx, Assinaturas.Memoria memoria) {
+		int noite = Math.max(1, ctx.noite());
+		Predicate<Genoma> doLugar = filtro(ctx);
+		Predicate<Genoma> daNoite = g -> Assinaturas.permitidaNaNoite(g, noite);
 		try {
-			Assinaturas.Escolha e = Assinaturas.escolher(base, Math.max(1, ctx.degrau()), memoria, filtro(ctx));
-			return new Escolha(e.semente(), e.assinatura(), String.format(Locale.ROOT, "a escolha da V2 em %d candidatas, a folga %s; %s",
-					e.tentativas(), e.folga().name().toLowerCase(Locale.ROOT), ctx.descrever()));
+			Assinaturas.Escolha e = Assinaturas.escolher(base, Math.max(1, ctx.degrau()), memoria, doLugar == null ? daNoite : daNoite.and(doLugar));
+			String refeita = "";
+			if (!Assinaturas.permitidaNaNoite(e.genoma(), noite)) {
+				// só pela folga do contexto (nenhuma candidata passou no filtro): de novo, com a noite do calendário, que a V2 nunca afrouxa
+				e = Assinaturas.escolher(base, noite, memoria, doLugar);
+				refeita = "; refeita pela noite do calendário (a silenciosa)";
+			}
+			return new Escolha(e.semente(), e.assinatura(), String.format(Locale.ROOT, "a escolha da V2 em %d candidatas, a folga %s%s; %s",
+					e.tentativas(), e.folga().name().toLowerCase(Locale.ROOT), refeita, ctx.descrever()));
 		} catch (IllegalStateException semNenhuma) {
 			// a V2 não achou nenhuma nova (a memória cheia de verdade): a base, e o registro diz
 			return new Escolha(base, Assinaturas.de(com.devilsden.criaturas.genoma.Genomas.sortear(base)), "nenhuma candidata nova: a base; "

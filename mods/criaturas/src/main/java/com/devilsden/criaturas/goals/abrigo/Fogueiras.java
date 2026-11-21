@@ -123,7 +123,7 @@ public final class Fogueiras {
 		int teto = teto(pos);
 		if (lenha >= teto) {
 			l.devilsden$definirLenha(lenha);
-			jogador.displayClientMessage(Component.translatableWithFallback("devilsden_criaturas.fogueira.cheia", "A fogueira está cheia."), true);
+			jogador.displayClientMessage(Component.translatable("devilsden_criaturas.fogueira.cheia"), true);
 			return InteractionResult.CONSUME;
 		}
 		lenha = Math.min(teto, lenha + sortear(level.random, SOMA_MIN, SOMA_MAX));
@@ -134,7 +134,7 @@ public final class Fogueiras {
 		}
 		SonsDoAbrigo.tocador().lenha(level, pos);
 		int minutos = Math.max(1, Math.round(lenha / (float) MINUTO));
-		jogador.displayClientMessage(Component.translatableWithFallback("devilsden_criaturas.fogueira.lenha", "Lenha para uns %s min.", minutos),
+		jogador.displayClientMessage(Component.translatable("devilsden_criaturas.fogueira.lenha", minutos),
 				true);
 		return InteractionResult.CONSUME;
 	}
