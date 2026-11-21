@@ -125,7 +125,11 @@ if (project.hasProperty('devilsden.som')) {
 	def versaoDaS1 = pedidoDaS1.contains('1.4.10') ? '1.4.10' : '1.5.1'
 	def jarsDaS1 = [new File(cacheDaS1, "sound-physics-remastered-fabric-1.20.1-${versaoDaS1}/sound-physics-remastered-fabric-1.20.1-${versaoDaS1}.jar")]
 	if (pedidoDaS1.contains('passos')) {
-		jarsDaS1 << new File(cacheDaS1, 'presence-footsteps-1.10.1+1.20.1/PresenceFootsteps-1.10.1+1.20.1.jar')
+		def pfDaS1 = new File(cacheDaS1, 'presence-footsteps-1.10.1+1.20.1/PresenceFootsteps-1.10.1+1.20.1.jar')
+		jarsDaS1 << pfDaS1
+		// o Kirin vem dentro do jar dele (o jar-in-jar), e o Loader do jogo de teste não o tira de um mod do classpath ("requires kirin
+		// 1.15.6+1.20.1 or later ... which is missing!", 20/11/2026): o zipTree o tira para a pasta de build do Gradle
+		if (pfDaS1.isFile()) jarsDaS1.addAll(zipTree(pfDaS1).matching { include 'META-INF/jars/*.jar' }.files)
 	}
 	jarsDaS1.each { if (!it.isFile()) throw new GradleException("a S1: falta ${it} no cache dos mods de fora (o manifesto do integrador)") }
 	dependencies {

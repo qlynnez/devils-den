@@ -1053,7 +1053,7 @@ interface escondida) andando a rua N-S da avenida do FPS de base em x = -2713,9 
 na calçada em z = -4623,9: a mesma coisa nas duas rodadas, o mundo é o mesmo) e, no túnel do metrô, as idas e voltas de 5 blocos. O som
 ligado (o vento, os passos; a música desligada). A mesma tela cheia de 1.920 × 1.200, 12 chunks, o Detalhado.
 
-**O par com o escritor wave** (o WAV do jogo, como as medidas do som; 18:09 a 18:37, a máquina sozinha):
+**O 1º par, com o escritor wave** (o WAV do jogo, como as medidas do som; 18:09 a 18:37, a máquina sozinha): ⚠ **não vale como o custo do jogador** (abaixo).
 
 | | com o mod | sem o mod | a perda |
 |---|---|---|---|
@@ -1068,9 +1068,26 @@ ligado (o vento, os passos; a música desligada). A mesma tela cheia de 1.920 ×
   `performance_logging` conta.
 - ⚠ **A 1ª medida do par (o `alpha-s1-medida`) não vale para o custo:** a rodada sem o mod abriu em janela de 854 × 480 (a tela cheia
   falhou; o `options.txt` dizia `fullscreen:true`), e a com o mod, na tela cheia. O par de cima foi refeito na mesma tela.
+- ⚠ **O par de cima é com o escritor wave** (o `som_wav.sh`): ver as variantes, abaixo.
 
 **As variantes** (o roteiro `alpha-s1-custo-curto`: a mesma rota, 2 min por lugar; o som no dispositivo de verdade, sem o escritor):
-⏳VARIANTES⏳
+(21:20 a 21:52, depois da arena da V4, a máquina sozinha; o FPS médio, a mediana do quadro entre parênteses)
+
+| | a avenida | o túnel do metrô |
+|---|---|---|
+| sem o mod | 57,5 (16,73 ms) | 53,3 (18,04 ms) |
+| **o 1.5.1 com o preset (32 raios, 4 rebatidas)** | **58,5 (16,56 ms)** | **52,6 (18,16 ms)** |
+| o 1.5.1 com 24 raios e 3 rebatidas | 57,9 (16,81 ms) | 52,7 (18,28 ms) |
+| o 1.4.10 (a reserva), 32 e 4 | 58,1 (16,67 ms) | 54,0 (17,66 ms) |
+
+- **No dispositivo de verdade, o mod não custa FPS:** de +1,7% a -1,3% contra o sem o mod (dentro do ruído; o p95 e o 1% mais lento
+  também iguais). **O critério da lista (a perda abaixo de 10%) passa**, com o 1.5.1 e o preset de 32 raios e 4 rebatidas; o 24 e 3 e o
+  1.4.10 não mudam nada a esta carga (~1 som por segundo). O EFX abriu nos 3 ("OpenAL initialized on device OpenAL Soft on
+  Alto-falantes (Realtek(R) Audio)", "EFX ready", os 4 slots) e o mod avaliou ~420 sons em cada; nenhum erro de mixin (o 1.4.10 também).
+- **O que custava os 22 a 26% era o escritor wave com o EFX junto:** sem o mod, o escritor não pesa (57,6 e 54,0 com ele, 57,5 e 53,3
+  sem); com o mod, o mesmo escritor tira ~5 ms de cada quadro. **A lição:** o FPS se mede no dispositivo de verdade (sem o `som_wav.sh`);
+  o escritor serve ao som gravado, não ao custo. (Por que o escritor wave do OpenAL Soft pesa tanto com o EFX: não investigado.)
+- **A escolha:** o 1.5.1 fica (conserta a direção longe e o travamento com muitos sons); o 1.4.10 segue de reserva, também medido.
 
 ### S1.9 O Presence Footsteps (Q40: "entra se o teste com a criatura passar")
 
