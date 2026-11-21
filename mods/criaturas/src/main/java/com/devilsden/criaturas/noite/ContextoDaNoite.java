@@ -18,8 +18,10 @@ import org.jetbrains.annotations.Nullable;
  * golpe do ensino e o atordoado do Fácil. Só o diretor ESCREVE.
  * <p>
  * <b>Com a V4 no ramo (o merge do {@code alpha-v4p1}, 20/11/2026 ~04:40):</b> o diretor escreve a noite N e a noite pesada na entidade (o
- * {@code setNoite} e o {@code setPesada}, que o abrigo lê) e manda a pista pelo {@code darPista}; o contexto guarda o resto, pela consulta (a
- * V4 ainda não lê a contida, a encenada e o atordoado do Fácil: as três linhas que faltam na caça dela estão na passagem ao integrador):
+ * {@code setNoite} e o {@code setPesada}, que o abrigo lê) e manda a pista pelo {@code darPista}; o contexto guarda o resto, pela consulta. A
+ * V4 lê a contida, a encenada e o atordoado do Fácil desde o commit {@code 1d10c052} (20/11/2026: o {@code Caca.perceber} não pega alvo novo
+ * na contida, o {@code livre()} do {@code canUse} para as metas na encenada, o atordoado × 1,3 do {@code CriaturaDoVirus}; a revisão
+ * independente, 21/11/2026, achou a frase velha aqui):
  * <ul>
  * <li>{@link #noite(CriaturaDoVirus)}: o degrau da noite (N1 só arranha e bate; da N2 abre a porta e rói); sem diretor (o {@code /summon},
  * o {@code /dd criatura invocar}), {@link #NOITE_SEM_DIRETOR};</li>

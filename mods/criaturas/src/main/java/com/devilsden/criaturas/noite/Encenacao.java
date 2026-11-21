@@ -25,8 +25,12 @@ import org.jetbrains.annotations.Nullable;
  * <p>
  * <b>O vulto sai da vista andando, nunca some no campo de visão:</b> depois de olhar, ou se enterra ali mesmo no chão mole (a animação do
  * enterrar é a saída à vista que o pedido aceita), ou anda para longe, para fora da vista e para o escuro ({@link LugarDeNascer#saida}); fora
- * da vista de TODOS por {@link ParametrosDaNoite#FORA_DA_VISTA}, ela sai do mundo. Se em {@link ParametrosDaNoite#SAIDA_MAX} ainda está à
+ * da TELA de todos por {@link ParametrosDaNoite#FORA_DA_VISTA}, ela sai do mundo. Se em {@link ParametrosDaNoite#SAIDA_MAX} ainda está à
  * vista, se enterra. A revelação da N1 sempre rasteja para o escuro.
+ * <p>
+ * "Fora da tela" é o cone largo ({@link LugarDeNascer#naTela}, 80° para cada lado do olhar), não os 60° da {@code Visao}: com o campo de
+ * visão alto, a borda da tela larga passa dos 60°, e ela sumia ali, à vista (a revisão independente, 21/11/2026). Os segundos à vista do
+ * registro seguem os 60°.
  */
 final class Encenacao {
 	enum Passo {
@@ -161,9 +165,10 @@ final class Encenacao {
 		c.setYBodyRot(yaw);
 	}
 
+	/** Ela pode estar na tela de alguém (o cone largo, sem bloco no caminho): a decisão de tirar do mundo só sai fora da tela de todos. */
 	static boolean vistaPorAlguem(ServerLevel level, CriaturaDoVirus c) {
 		for (ServerPlayer p : level.players()) {
-			if (!p.isSpectator() && c.vistaPor(p)) {
+			if (!p.isSpectator() && LugarDeNascer.naTelaDe(p, c)) {
 				return true;
 			}
 		}
