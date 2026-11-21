@@ -18,6 +18,7 @@ import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
+import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.ModoDeMedida;
 import com.devilsden.criaturas.noite.RegistroDaNoite;
@@ -230,6 +231,95 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		}
 		Calibracao c = new Calibracao(ajudante, Config.de(chave.strip().equals("1") ? "" : chave));
 		ajudante.onEachTick(c::tique);
+	}
+
+	/**
+	 * A MORTE DO MODO DE MEDIDA SEGUE A REGRA DA NOITE (o conserto de 21/11/2026, sobre a regra nova da graça da V5-p1; roda SEMPRE, no trem, num
+	 * lote só dele: o modo de medida é do servidor inteiro). De noite, com o modo ligado (com a graça), três jogadores de teste:
+	 * <ol>
+	 * <li>a morte VIRTUAL pelo golpe da caçadora dele: a graça (o {@code pego}), a noite marcada ({@code morreu}) e a sequência zerada;</li>
+	 * <li>a morte de verdade pela QUEDA, sem criatura nenhuma atrás dele: a morte é cancelada (ele fica vivo, a vida cheia), a noite marcada, a
+	 * sequência zerada e NADA de graça (a caçada segue);</li>
+	 * <li>a morte pela QUEDA com uma caçadora na CAÇA atrás dele a 6 blocos: a graça (ela o pegou na fuga).</li>
+	 * </ol>
+	 * Espera 70 tiques antes (o jogador recém-posto não se fere nos primeiros 60: o {@code spawnInvulnerableTime}); as criaturas nascem depois
+	 * da espera, e a caçadora da 3ª vai para a CAÇA na hora (sem esperar sair da terra). O modo desliga no fim, aconteça o que acontecer.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_calibracao_morte", timeoutTicks = 200)
+	public void aMorteDoModoSegueARegraDaNoite(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = Math.floorDiv(level.getDayTime(), (long) JanelaDaNoite.DIA) + 2L;
+		level.setDayTime(dia * JanelaDaNoite.DIA + 18_000L);
+		TesteDoDiretor.esquecerRelogio(level);
+		ServerPlayer j1 = jogadorEm(ajudante, new BlockPos(1, 1, 1));
+		ServerPlayer j2 = jogadorEm(ajudante, new BlockPos(25, 1, 1));
+		ServerPlayer j3 = jogadorEm(ajudante, new BlockPos(1, 1, 30));
+		for (ServerPlayer j : List.of(j1, j2, j3)) {
+			TesteDoDiretor.abrirNoite(level, j);
+			TesteDoDiretor.jogador(level, j.getUUID()).sequencia = 3;
+		}
+		ajudante.runAfterDelay(70, () -> {
+			EstadoDaNoite.Jogador e1 = TesteDoDiretor.jogador(level, j1.getUUID());
+			EstadoDaNoite.Jogador e2 = TesteDoDiretor.jogador(level, j2.getUUID());
+			EstadoDaNoite.Jogador e3 = TesteDoDiretor.jogador(level, j3.getUUID());
+			List<CriaturaDoVirus> criaturas = new ArrayList<>();
+			boolean vivo2;
+			float vida2;
+			int canceladas2;
+			try {
+				ModoDeMedida.ligar(true, true);
+				// 1. a morte virtual pelo golpe da caçadora dele
+				CriaturaDoVirus c1 = TesteDoDiretor.porCacadora(level, j1, ajudante.absolutePos(new BlockPos(1, 1, 7)));
+				ajudante.assertTrue(c1 != null, "a caçadora do 1º não nasceu");
+				criaturas.add(c1);
+				ModoDeMedida.golpe(j1, c1, 100.0F);
+				// 2. a queda sem ela por perto
+				j2.hurt(level.damageSources().fall(), 100.0F);
+				vivo2 = j2.isAlive();
+				vida2 = j2.getHealth();
+				ModoDeMedida.DoJogador d2 = ModoDeMedida.doJogador(j2.getUUID());
+				canceladas2 = d2 == null ? 0 : d2.mortesCanceladas;
+				// 3. a queda com a caçadora na CAÇA atrás dele, a 6 blocos
+				CriaturaDoVirus c3 = TesteDoDiretor.porCacadora(level, j3, ajudante.absolutePos(new BlockPos(1, 1, 36)));
+				ajudante.assertTrue(c3 != null, "a caçadora do 3º não nasceu");
+				criaturas.add(c3);
+				c3.definirFase(Fase.CACA);
+				c3.setTarget(j3);
+				j3.hurt(level.damageSources().fall(), 100.0F);
+			} finally {
+				ModoDeMedida.ligar(false);
+				for (CriaturaDoVirus c : criaturas) {
+					if (c != null && !c.isRemoved()) {
+						c.discard();
+					}
+				}
+			}
+			ajudante.assertTrue(e1.pego && e1.morreu, "a morte virtual pela caçadora: pego " + e1.pego + ", morreu " + e1.morreu);
+			ajudante.assertTrue(e1.sequencia == 0, "a morte virtual não zerou a sequência: " + e1.sequencia);
+			ajudante.assertTrue(vivo2 && vida2 >= j2.getMaxHealth() && canceladas2 == 1,
+					"a queda não foi cancelada: vivo " + vivo2 + ", a vida " + vida2 + ", canceladas " + canceladas2);
+			ajudante.assertTrue(e2.morreu && !e2.pego, "a queda sem ela: morreu " + e2.morreu + ", pego " + e2.pego + " (a graça só se ela o pegou)");
+			ajudante.assertTrue(e2.sequencia == 0, "a queda não zerou a sequência: " + e2.sequencia);
+			ajudante.assertTrue(e3.pego && e3.morreu, "a queda com ela atrás, a 6 blocos: pego " + e3.pego + ", morreu " + e3.morreu);
+			for (ServerPlayer j : List.of(j1, j2, j3)) {
+				TesteDoDiretor.esquecer(level, j.getUUID());
+				ModoDeMedida.esquecer(j.getUUID());
+				if (!j.isRemoved()) {
+					GameTestsV0.remover(ajudante, j);
+				}
+			}
+			level.setDayTime(relogioAntes);
+			TesteDoDiretor.esquecerRelogio(level);
+			ajudante.succeed();
+		});
+	}
+
+	static ServerPlayer jogadorEm(GameTestHelper ajudante, BlockPos relativo) {
+		ServerPlayer j = GameTestsV0.jogadorEmSobrevivencia(ajudante);
+		BlockPos p = ajudante.absolutePos(relativo);
+		j.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
+		return j;
 	}
 
 	/** A condução da calibração, tique a tique. */

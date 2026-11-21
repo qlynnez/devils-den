@@ -4,8 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.genoma.Genomas;
@@ -27,7 +32,8 @@ import org.junit.jupiter.api.Test;
  * AS 1.000 NOITES por degrau (a V5, pacote 1, 20/11/2026; o pedido da V5, 4.14): a mente do diretor rodada sem o jogo, num mundo de brinquedo
  * (a criatura nasce onde o diretor pede, chega a 5 blocos/s, bate, às vezes é atordoada, às vezes perde o jogador, às vezes some do mundo; o
  * jogador às vezes morre). Confere as faixas da lista da V5: os sinais, os vultos, as caçadas por degrau, o nascer só na janela, a caçada que
- * não para, a graça, o Pacífico e o salto do relógio. Nenhum teste afirma tempo.
+ * não para, a graça, o Pacífico e o salto do relógio. Nenhum teste afirma tempo. E a prova da M7 (a revisão independente, 21/11/2026): o
+ * vento da caçada nas ~80% e nunca na silenciosa, com o CSV.
  */
 class MilNoitesTest {
 	static final int NOITES = 1000;
@@ -44,6 +50,11 @@ class MilNoitesTest {
 		final List<Integer> horasDosSinais = new ArrayList<>();
 		final List<Integer> horasDosFalsos = new ArrayList<>();
 		int primeiroSinal = -1;
+		/** Os Medos pedidos pelo aviso e pela caçada perto (o vento da S2). */
+		int medosDoAviso;
+		int medosDaCacada;
+		/** O nível do 1º aviso da caçada (0: sem o Medo). */
+		float nivelDoAviso = -1F;
 	}
 
 	/** A criatura de brinquedo de uma vaga. */
@@ -58,8 +69,15 @@ class MilNoitesTest {
 
 	static Noite simular(long semente, int degrau, int dificuldade, boolean pesada, double chanceDeMorrer, int saltoDe, int saltoPara,
 			boolean pacifico) {
+		return simular(semente, degrau, dificuldade, pesada, chanceDeMorrer, saltoDe, saltoPara, pacifico, false);
+	}
+
+	/** A noite simulada; {@code silenciosa}: as caçadoras da noite são a silenciosa (o diretor diz antes do aviso; a vista também). */
+	static Noite simular(long semente, int degrau, int dificuldade, boolean pesada, double chanceDeMorrer, int saltoDe, int saltoPara,
+			boolean pacifico, boolean silenciosa) {
 		PlanoDaNoite plano = PlanoDaNoite.gerar(semente, degrau, dificuldade, pesada);
 		MenteDaNoite m = new MenteDaNoite(plano, false);
+		m.silenciosasPor(v -> silenciosa && v.cacadora());
 		Sorte s = new Sorte(semente * 31 + 7);
 		Toy[] toys = new Toy[Vaga.values().length];
 		for (int i = 0; i < toys.length; i++) {
@@ -80,7 +98,8 @@ class MilNoitesTest {
 				Toy t = toys[i];
 				if (t.viva) {
 					boolean vista = t.dist < 40 && s.chance(0.5);
-					vv[i] = new VagaVista(true, t.fase, t.dist, vista, t.fase == Fase.CACA, t.dist < 20 || s.chance(0.3));
+					vv[i] = new VagaVista(true, t.fase, t.dist, vista, t.fase == Fase.CACA, t.dist < 20 || s.chance(0.3),
+							silenciosa && Vaga.values()[i].cacadora());
 					viuPerto |= vista && t.dist < 16;
 					if (Vaga.values()[i].cacadora()) {
 						cacadoras++;
@@ -165,6 +184,15 @@ class MilNoitesTest {
 	static void aplicar(Noite n, Pedido p, Toy[] toys, int r, Sorte s, boolean pacifico) {
 		if (pacifico && p.tipo() != Tipo.MEDO) {
 			n.pedidosNoPacifico++;
+		}
+		if (p.tipo() == Tipo.MEDO && p.porque().startsWith("o aviso")) {
+			n.medosDoAviso++;
+		}
+		if (p.tipo() == Tipo.MEDO && p.porque().startsWith("a caçada")) {
+			n.medosDaCacada++;
+		}
+		if (p.tipo() == Tipo.SINAL && p.vaga() != null && n.nivelDoAviso < 0F) {
+			n.nivelDoAviso = p.nivel();
 		}
 		switch (p.tipo()) {
 			case SINAL, SINAL_FALSO -> {
@@ -348,5 +376,71 @@ class MilNoitesTest {
 		assertEquals(ParametrosDaNoite.PISTA_LONGE, MenteDaNoite.raioDaPista(100F), 1e-9);
 		assertEquals(18.0, MenteDaNoite.raioDaPista(50F), 1e-9);
 		assertEquals(ParametrosDaNoite.PISTA_LONGE, MenteDaNoite.raioDaPista(500F), 1e-9);
+	}
+
+	/**
+	 * A PROVA DA M7 (a revisão independente, 21/11/2026: o achado 0 do pedaço "som"; a crítica do terror, M7: "um aviso que nunca falha vira
+	 * radar"): em 2.000 noites da N3 (uma caçadora), a fatia das caçadas em que o vento cai com ela perto fica em ~80% (as que tiraram o Medo
+	 * do aviso), e a silenciosa (~8% das noites aqui) nunca tem o vento, nem no aviso nem perto. O CSV (uma linha por noite) vai para
+	 * {@code $DEVILSDEN_BUILD/m7/vento-das-cacadas.csv}, quando a pasta é dada.
+	 */
+	@Test
+	void aProvaDaM7OVentoNasOitentaENuncaNaSilenciosa() {
+		StringBuilder csv = new StringBuilder("noite,semente,silenciosa,medo_do_aviso_no_plano,nivel_do_aviso,medos_do_aviso,vento_da_cacada,"
+				+ "medos_da_cacada\n");
+		int normais = 0;
+		int normaisComVento = 0;
+		int silenciosas = 0;
+		int silenciosasComVento = 0;
+		int silenciosasComAviso = 0;
+		int vintePorCentoComVento = 0;
+		for (int k = 0; k < 2 * NOITES; k++) {
+			long semente = semente(77, k);
+			boolean silenciosa = Long.remainderUnsigned(Genomas.mistura(semente ^ 0x5113_0000L), 100) < 8;
+			Noite n = simular(semente, 3, ParametrosDaNoite.NORMAL, false, 0.0, 0, 0, false, silenciosa);
+			if (n.caçadorasNascidas == 0) {
+				continue;
+			}
+			boolean doPlano = n.mente.plano.cacadas.get(0).comMedo();
+			boolean vento = n.medosDaCacada > 0;
+			csv.append(String.format(Locale.ROOT, "%d,%d,%s,%s,%.2f,%d,%s,%d%n", k, semente, silenciosa, doPlano, n.nivelDoAviso, n.medosDoAviso, vento,
+					n.medosDaCacada));
+			if (silenciosa) {
+				silenciosas++;
+				if (vento) {
+					silenciosasComVento++;
+				}
+				if (n.medosDoAviso > 0 || n.nivelDoAviso > 0F) {
+					silenciosasComAviso++;
+				}
+			} else {
+				normais++;
+				if (vento) {
+					normaisComVento++;
+				}
+				if (vento && !doPlano) {
+					vintePorCentoComVento++;
+				}
+			}
+		}
+		String bd = System.getenv("DEVILSDEN_BUILD");
+		if (bd != null && !bd.isBlank()) {
+			try {
+				Path pasta = Path.of(bd, "m7");
+				Files.createDirectories(pasta);
+				Files.writeString(pasta.resolve("vento-das-cacadas.csv"), csv.toString(), StandardCharsets.UTF_8);
+			} catch (IOException e) {
+				System.out.println("[m7] o CSV não gravou: " + e);
+			}
+		}
+		double fatia = normaisComVento / (double) normais;
+		System.out.println(String.format(Locale.ROOT, "[m7] %d caçadas comuns, o vento perto em %d (%.1f%%); %d silenciosas, o vento em %d, o aviso em %d",
+				normais, normaisComVento, 100.0 * fatia, silenciosas, silenciosasComVento, silenciosasComAviso));
+		assertTrue(silenciosas >= 100, "poucas silenciosas na prova: " + silenciosas);
+		assertTrue(fatia >= 0.75 && fatia <= 0.85, String.format(Locale.ROOT, "o vento da caçada perto em %.1f%% das comuns (o padrão: ~80%%)",
+				100.0 * fatia));
+		assertEquals(0, vintePorCentoComVento, "o vento da caçada nas que não tiraram o Medo do aviso");
+		assertEquals(0, silenciosasComVento, "o vento da caçada perto na silenciosa");
+		assertEquals(0, silenciosasComAviso, "o Medo do aviso na silenciosa");
 	}
 }

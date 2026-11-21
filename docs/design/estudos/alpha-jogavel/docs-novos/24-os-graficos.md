@@ -190,7 +190,7 @@ mundo. A comparação é foto contra foto
 | G0.13 | a tempestade de areia (9 blocos) e o depois | **fica** (0,2; 0,1%); 1 s e 10 s depois do `clima parar`, tudo de volta, nenhum chunk faltando (0,95; 0,3%) | fica | **some**: o deserto limpo |
 | G0.14 | o céu fechado dos raios secos | **fica**: o cinza escuro | fica | **some**: o céu azul com nuvens |
 | G0.15 | o tremor (o `gravar` de 3 s, o deslocamento entre quadros pela correlação de fase) | treme: 27 de 30 pares, até 8 px, a média 3,8 px (sem nada: 27 de 29, 7 px, 3,7 px) | treme: 27 de 29, 8 px, 3,9 px | treme: 28 de 29, 11 px, 5,5 px |
-| G0.16 | **os carros desenhados com a escala −1** | **iguais**: inteiros, a ferrugem, os faróis, nada do avesso (a 0.5.13) | ⚠ **AS CAMADAS DE CIMA SOMEM** (abaixo) | ⚠ idem |
+| G0.16 | **os carros desenhados com a escala −1** | **iguais**: inteiros, a ferrugem, os faróis, nada do avesso (a 0.5.13) | ⚠ **AS CAMADAS DE CIMA SOMEM** (abaixo); ⛑ desde a G0b, iguais | ⚠ idem; ⛑ desde a G0b, iguais, com a sombra |
 | G0.17 | a noite igual | +0,9% (a seção 3.1) | +1,2% | +17,2% |
 | G0.18 | a criatura (a vitrine da V1, com a visão noturna) | inteira, igual (a foto difere em 12%: as nuvens da noite, que o Sodium cobre de névoa) | inteira, igual | inteira |
 | — | a cancela, os fios e o avião ao meio-dia (os nossos desenhistas com a guarda) | à vista (0,4 a 0,55; 0,1%) | à vista | à vista, com a sombra |
@@ -206,6 +206,17 @@ mundo. A comparação é foto contra foto
   Carros, outra família). Os caminhos a medir: as camadas assadas numa textura só por variante (uma passada); as passadas de cima num tipo de
   decalque, que o Iris desenha depois do opaco; ou um afastamento mínimo das camadas de cima (cuidado com a lição `o-decalque-no-ar`). Até
   lá, **todo degrau com o Iris (o pack leva o Iris para todos) mostra os veículos limpos**: contra o "~200 anos em todo material" do dono.
+  **⛑ Consertado e provado pela G0b (20/11/2026; [[09-os-carros]], "O desenho"; a lição
+  [[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]]).** A leitura acertou o efeito; a causa, lida no jar e rodada com as
+  classes dele, é mais estreita: as passadas são todas do OPAQUE, e nele a fila desenha os tipos de um block entity na ordem INVERSA da 1ª
+  vez no quadro (o grafo do `GraphTranslucencyRenderOrderManager` só liga dois tipos pedidos em seguida DENTRO de um grupo; o Iris só abre
+  grupo para as entidades, no `renderEntity`; o `Digraphs.toposort` devolve os soltos invertidos): a pintura saía por último e cobria o
+  resto. Nenhum dos 3 caminhos foi preciso: o `CarroRenderer` abre o grupo da fila do Iris em volta das passadas de cada veículo (a
+  `OrdemDasPassadas` do Carros, pela reflexão; sem o Iris, nada muda). A prova (o roteiro `alpha-g0b`, a vitrine desta seção no MESMO mundo
+  `medida_alpha_g0_1`, copiado daqui, e mais 5 fotos; 20 e 21/11/2026): com o Iris sem shader, a foto de DEPOIS difere 0,01 a 0,04 (de 0 a
+  255) da do Sodium nas 8 fotos, e a de ANTES (o mesmo build com a chave `-Ddevilsden.semOrdemNoIris=true`) difere 0,02 a 0,03 da do Iris
+  desta seção: o mesmo defeito, e ele some com o grupo. Com o Photon cru e a sombra dos BEs, as camadas voltam e a sombra fica a
+  mesma (a parte escura do chão: 27,79% e 27,82% no carro, 13,46% e 13,79% no avião; a sobreposição 0,95). A prancha: `docs/design/estudos/alpha-jogavel/g0b-camadas.jpg`.
 - **As nuvens de longe somem na névoa com o Sodium** (o desenhista de nuvens dele as cobre com a neblina; sem nada, a parte de baixo das
   nuvens fica à vista na névoa cinza do ermo): uma diferença de vista, não um defeito; a G3 e a G1 escolhem.
 - **O Photon cru apaga a Atmosfera inteira** (a neblina da manhã, a areia, o céu fechado): o previsto no plano (2.4: "um pack que desenhe
@@ -213,14 +224,14 @@ mundo. A comparação é foto contra foto
 
 ## 5. O que fica para as outras frentes
 
-- **Os veículos sem as camadas de cima com o Iris** (G0.16): o conserto no `CarroRenderer` (o Carros) e a foto de novo com o Iris; até
-  lá, a P1 e a página não podem prometer os veículos enferrujados com o pack inteiro.
+- ~~**Os veículos sem as camadas de cima com o Iris** (G0.16)~~ ⛑ **FEITO na G0b (20/11/2026)**: o grupo da fila do Iris em volta das
+  passadas do `CarroRenderer` (a seção 4, a G0.16); a P1 e a página podem mostrar os veículos enferrujados com o pack inteiro.
 - **A Atmosfera debaixo do shader** (a neblina da manhã, a areia, as cinzas, o céu fechado) e **a noite do shader** (+17% com o Photon cru):
   a G1.
 - **Os degraus** (a G3): o Mínimo com o Sodium sozinho dá os 60 FPS da tela na cidade; o Photon cru de fábrica não cabe na 680M.
 - **A criatura com o Sodium** (a V1): a coluna do Sodium da seção 3 é a base dela.
-- **O javadoc do `CarroRenderer`** (`mods/carros/src/client/java/com/devilsden/carros/client/CarroRenderer.java:49`) ainda avisa que a guarda
-  pula o segundo desenho com um mod de sombras: deixou de valer com a G0 (o Carros, outra família).
+- ~~**O javadoc do `CarroRenderer`**~~ ⛑ **FEITO na G0b (20/11/2026)**: o aviso de que a guarda pulava o segundo desenho com um mod de
+  sombras saiu; o javadoc diz agora uma vez por passada (a `ContaDaGuarda`).
 
 ## 6. Como medir de novo
 

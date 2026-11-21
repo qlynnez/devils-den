@@ -1,6 +1,6 @@
 # A lista da S2: o vento que não se repete (o pacote 1, o gerador; o pacote 2, o motor)
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente S2, o pacote 1 (o gerador no lab): cada camada do vento novo (a cama, as gêmeas de dentro, o assobio, as rajadas), os arquivos, as durações, os eventos do sounds.json, os alvos de loudness, o tamanho, as regras que o motor do cliente (o pacote 2) segue e o critério da medida (a autocorrelação de 10 min, em conta pura); e, na seção 7, a lista do pacote 2 (o motor no cliente da Atmosfera: o relógio que para na pausa, a cama, a gêmea pela exposição com as paredes, o assobio, as rajadas por Poisson, a altura, o bioma, a tempestade, a noite, a queda pelo Medo, o presságio, o chamado do crepúsculo, a música à noite, o comando ddc som), com o mínimo e o teto que cada teste confere
 
 > O que está aqui é **PROPOSTA do agente** (os números, os nomes, os pesos), salvo as palavras do dono ("o barulho do vento não ser
@@ -108,6 +108,7 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 | S2.18 | a rodada | `mods/dev/roteiros/alpha-s2p2.txt` | o ermo de dia, ao ar livre e dentro de uma construção, o alto, a tempestade de poeira, o crepúsculo (o chamado), a noite (o tom), o Medo de teste (0,85 e o presságio às 12.000), a música à noite | | as linhas `[vento]`: os segmentos trocando sem os 4 últimos, a gêmea, `e` dentro < 0,6 e fora 1, as rajadas, a queda, o ganho 0 no presságio, o tom da noite; o streaming ≤ 4 do vento (a F3); nenhum erro |
 | S2.19 | a gravação de 10 min (o WAV; feita, a 7.1) | o roteiro `alpha-s2p2-wav.txt` dentro do `maquina_sozinha.sh` e do `som_wav.sh` (a E1, o pacote 2); a medida pelo `python lab/gera_sons.py prova --wav` (a mesma da conta) e, informada, pelo `lab/analisa_som.py vento` da E1 | o integrador liberou (20/11/2026 ~09:40) | | a autocorrelação de 10 min ao ar livre sem pico de repetição (o critério da seção 5, pela textura, com o atraso até a metade do trecho); o controle (o vento de hoje em laço) ≥ 0,5 em 12 s |
 | S2.20 | o humor das ruínas (o anel 3; feito, a cota sobrou) | `lab/vento/ruina.py` (o `gera_sons.py ruina`), `sounds/ruina/`, o `ruina.humor`, a tag `humor_das_ruinas`, o `mood_sound` na `BiomasAtmosfera` | o `mood_sound` do jogo (o `ambient.cave` dos 5 biomas) troca: o estalo da estrutura, o entulho caindo longe, o vento pela fresta; só ruído, nenhuma gota | 8 estalos, 8 entulhos, 8 frestas; o peso 4, 3 e 3 | os 24 (8 + 8 + 8), mono, 22.050 Hz, < 1 MB; a loudness por tipo ±0,2 LU e o pico ≤ −0,5 dBFS no decodificado; o evento com os 24 e a legenda; a tag com os 5 biomas |
+| S2.21 | as rajadas com o Sound Physics no jogo (a revisão independente, 21/11/2026) | `Rajadas.volumeDaRajada` (a conta do núcleo, o `AtenuacaoDoJogo`) e o `MotorDoVento` | o nível da rajada é o do jogo puro (o volume × (1 − d/48), o medido de 20/11); com o mod no jogo, o volume tocado desce para o mesmo nível; a distância da câmera (o ouvinte) | o fator do mod (o `attenuation_factor`) | sem o mod, o volume igual; com o fator 1, o nível igual (< 0,01 dB) de 2 a 26 blocos e o volume nunca sobe; com o fator 1,5, igual onde dá e o volume em 1 onde não dá; o `attenuation_distance` 48 de todo `vento.rajada.*` no sounds.json |
 
 ### 7.1 O medido do pacote 2 (20/11/2026)
 
@@ -131,3 +132,8 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
   (os atrasos até a metade do trecho, 172 s). A porta com o corredor limpo: 1 direção aberta, a 4 blocos, `e` 0,06, `a` 0,92, a rajada na
   abertura. **Mudou na medida:** a medida do WAV leva o atraso até a METADE do trecho (com até 300 s, a caixa de 349 s deu 0,117 em 279 s,
   com 70 s de sobreposição: o acaso). O kit de escuta do dono (o antes e o depois) em `C:\Users\pedro\.devilsden-build\kit-escuta\s2p2-vento\`.
+
+### 7.2 O medido de 21/11/2026 (as rajadas com o Sound Physics, a S2.21)
+
+- **O JUnit** (a vaga leve 2, 21/11/2026 às 05:32; o cliente compila): os 53 casos da Atmosfera passam, 4 novos no `RajadasTest` (o alcance 48 no sounds.json, o volume igual sem o mod, o nível igual com o mod no fator 1, o volume preso em 1 no fator 1,5). Com o mod (o fator 1), sem a conta a rajada subia até +6,02 dB de 24 blocos em diante (+1,6 dB a 8, +3,0 a 14, +4,7 a 20); com a conta, 0,0000 dB de 2 a 26 blocos.
+- **O que fica:** a cama, a gêmea e o assobio não mudam (sem posição e `ambient.`); o humor das ruínas sobe com o mod (+1,2 a +6 dB a 3 a 12 blocos) e fica sem desconto: quem o toca é o jogo (o `mood_sound`). A rodada com o mod no jogo (as rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar.

@@ -17,6 +17,7 @@ import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
 import com.devilsden.criaturas.noite.MenteDaNoite.Estado;
 import com.devilsden.criaturas.noite.MenteDaNoite.Olhar;
 import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
@@ -68,7 +69,13 @@ import org.jetbrains.annotations.Nullable;
  * <li><b>as encenações</b> ({@link Encenacao}): o vulto e a revelação, que saem da vista andando.</li>
  * </ol>
  * O {@code SemMobsComunsMixin} e as listas vazias dos biomas ficam: só as nossas criaturas nascem. A criatura nunca vai para o disco: o que
- * dura mora no {@link EstadoDaNoite}; a mente e as buscas, só na memória (o plano se refaz igual pela semente depois de recarregar o mundo).
+ * dura mora no {@link EstadoDaNoite}; a mente e as buscas, só na memória (o plano se refaz igual pela semente depois de recarregar o mundo, e
+ * a mente refeita retoma o que já passou: a revelação, o ensino e a caçada sem luz).
+ * <p>
+ * Os consertos da revisão independente (21/11/2026): a silenciosa pela noite do calendário; quem sai do jogo leva as dele (o
+ * {@code DISCONNECT}); o relógio que volta reabre a noite; a graça só quando ELA o pegou, e em grupo também a que o pegou se enterra; a mente
+ * que recarrega não repete o que passou; o cone largo nas decisões de tirar do mundo; a mente solta no fim da noite; a encenação fora da luz
+ * e do fogo; o vento da caçada só nas ~80% e nunca na silenciosa; o vidro da S0 nos sinais.
  */
 public final class DiretorDaNoite {
 	/** A regra {@code /gamerule criaturasDaNoite}: ligada; os roteiros antigos que entram na noite a desligam. */
@@ -137,6 +144,7 @@ public final class DiretorDaNoite {
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> saiu(handler.player));
 		ServerLivingEntityEvents.AFTER_DEATH.register(MorteNaNoite::depoisDaMorte);
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
 			MUNDOS.clear();
@@ -220,6 +228,10 @@ public final class DiretorDaNoite {
 		int r = JanelaDaNoite.relogio(dt);
 		EstadoDaNoite.Jogador ej = estado.jogador(u);
 		abrirNoite(level, estado, m, ej, j, dia);
+		if (ej.fechada && ej.diaDaConta == dia) {
+			// a conta desta noite já fechou: às 23.459 o passo roda no mesmo tique, depois do fecharTodas, e não refaz a mente solta no fechar
+			return;
+		}
 		MenteDaNoite mente = mente(level, m, ej, j, dia);
 		boolean presente = j.isAlive() && j.gameMode.getGameModeForPlayer().isSurvival();
 		if (r >= NOITE_DE && r <= NOITE_ATE) {
@@ -246,7 +258,7 @@ public final class DiretorDaNoite {
 			}
 			double d = c.distanceTo(j);
 			boolean vista = c.vistaPor(j);
-			vagas[v.ordinal()] = new VagaVista(true, c.fase(), d, vista, c.getTarget() == j, c.hasLineOfSight(j));
+			vagas[v.ordinal()] = new VagaVista(true, c.fase(), d, vista, c.getTarget() == j, c.hasLineOfSight(j), c.silenciosa());
 			if (vista) {
 				lembrar(level, estado, ej, mente, j, c);
 				viuPerto |= d < INT_PERTO;
@@ -278,8 +290,11 @@ public final class DiretorDaNoite {
 				}
 			}
 		}
+		// a mente refeita depois de recarregar começa daqui ({@code MenteDaNoite.retomar}): o que já passou não volta, a caçada soma
 		ej.tiquesDeCacada = mente.tiquesDeCacada();
 		ej.luzNaCacada = mente.luzNaCacada();
+		ej.revelacaoFeita = mente.revelacaoFeita();
+		ej.ensinoFeito = mente.ensinoFeito();
 	}
 
 	/** Abre a conta da noite do jogador (o degrau da noite, a atração, a noite pesada); fecha a anterior que ficou aberta. */
@@ -295,17 +310,20 @@ public final class DiretorDaNoite {
 		ej.pacifico = false;
 		ej.salto = m.saltoNoDia == dia;
 		ej.pego = false;
+		ej.morreu = false;
 		ej.fechada = false;
 		ej.tiquesDeCacada = 0;
 		ej.luzNaCacada = false;
+		ej.revelacaoFeita = false;
+		ej.ensinoFeito = false;
 		BlockPos aqui = j.blockPosition();
 		boolean perto = ej.ancora != null && ej.ancora.closerThan(aqui, ATRACAO_PERTO);
-		ej.ficou = Escalada.ficou(ej.ficou, perto);
+		int dificuldade = level.getDifficulty().getId();
+		// a noite do calendário (+1), a atração por ficar e o degrau da noite
+		ej.abrirNoite(perto, dificuldade);
 		if (!perto) {
 			ej.ancora = aqui;
 		}
-		int dificuldade = level.getDifficulty().getId();
-		ej.degrauDaNoite = Escalada.degrauDaNoite(ej.degrau, dificuldade, ej.ficou);
 		Sorte s = new Sorte(Genomas.mistura(level.getSeed() ^ SAL_PESADA ^ misturaDoJogador(j.getUUID()) ^ Genomas.mistura(dia)));
 		if (ej.degrauDaNoite >= PESADA_DESDE && ej.proximaPesada < 0) {
 			ej.proximaPesada = Escalada.primeiraPesada(ej.noitesContadas, s);
@@ -318,9 +336,9 @@ public final class DiretorDaNoite {
 		estado.setDirty();
 		m.mentes.remove(j.getUUID());
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "noite", -1.0, String.format(Locale.ROOT,
-				"abre a noite %d: degrau %d (o do jogador %d, ficou %d%s)%s; sequência %d, recorde %d, noites contadas %d", dia, ej.degrauDaNoite,
-				ej.degrau, ej.ficou, dificuldade == DIFICIL ? ", o Difícil" : "", ej.pesadaHoje ? "; a NOITE PESADA" : "", ej.sequencia, ej.recorde,
-				ej.noitesContadas));
+				"abre a noite %d: degrau %d (o do jogador %d, ficou %d%s)%s; a noite %d do jogador; sequência %d, recorde %d, noites contadas %d",
+				dia, ej.degrauDaNoite, ej.degrau, ej.ficou, dificuldade == DIFICIL ? ", o Difícil" : "", ej.pesadaHoje ? "; a NOITE PESADA" : "",
+				ej.noiteDoCalendario(), ej.sequencia, ej.recorde, ej.noitesContadas));
 	}
 
 	static MenteDaNoite mente(ServerLevel level, DoMundo m, EstadoDaNoite.Jogador ej, ServerPlayer j, long dia) {
@@ -330,6 +348,10 @@ public final class DiretorDaNoite {
 		if (mente == null || d == null || d != dia) {
 			PlanoDaNoite plano = PlanoDaNoite.gerar(sementeDaNoite(level, u, dia), ej.degrauDaNoite, level.getDifficulty().getId(), ej.pesadaHoje);
 			mente = new MenteDaNoite(plano, ej.pego);
+			// a mente refeita (o mundo recarregado, o /dd criatura noite) retoma o que já passou nesta noite (a revisão independente, 21/11/2026)
+			mente.retomar(ej.revelacaoFeita, ej.ensinoFeito, ej.tiquesDeCacada, ej.luzNaCacada);
+			// a silenciosa vem sem o aviso: a semente da vaga se escolhe ao pedir o aviso, e a mente sabe se é ela
+			mente.silenciosasPor(v -> silenciosaDaNoite(level, u, v));
 			m.mentes.put(u, mente);
 			m.diaDaMente.put(u, dia);
 			// a mente refeita no meio da noite (o /dd criatura noite) adota as que já estão no mundo
@@ -357,7 +379,8 @@ public final class DiretorDaNoite {
 		}
 		ej.fechada = true;
 		boolean contou = natural && Escalada.contou(ej.presenca, ej.pacifico, ej.salto);
-		boolean sobreviveu = contou && !ej.pego;
+		// a morte de noite (qualquer uma) não deixa a noite ser sobrevivida; só a dela (a graça) desce o degrau
+		boolean sobreviveu = contou && !ej.pego && !ej.morreu;
 		if (contou) {
 			ej.noitesContadas++;
 		}
@@ -371,15 +394,24 @@ public final class DiretorDaNoite {
 		MenteDaNoite mente = m.mentes.get(u);
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), "fim_da_noite", -1.0,
 				String.format(Locale.ROOT, "a noite %d %s: presença %.0f%%%s%s%s; o degrau %d → %d; a sequência %d, o recorde %d", ej.diaDaConta,
-						sobreviveu ? "SOBREVIVIDA" : contou ? "contada (pego)" : natural ? "NÃO CONTOU" : "fechada sem a borda (não conta)",
-						100.0 * ej.presenca / TIQUES_DA_NOITE, ej.pacifico ? ", passou pelo Pacífico" : "", ej.salto ? ", com comando de tempo" : "",
-						ej.pego ? ", pego" : "", degrauAntes, ej.degrau, ej.sequencia, ej.recorde));
+						sobreviveu ? "SOBREVIVIDA" : contou ? (ej.pego ? "contada (pego)" : "contada (morreu)") : natural ? "NÃO CONTOU"
+								: "fechada sem a borda (não conta)", 100.0 * ej.presenca / TIQUES_DA_NOITE, ej.pacifico ? ", passou pelo Pacífico" : "",
+						ej.salto ? ", com comando de tempo" : "", ej.pego ? ", pego" : ej.morreu ? ", morreu (sem ela)" : "", degrauAntes, ej.degrau,
+						ej.sequencia, ej.recorde));
 		if (j != null && sobreviveu) {
 			TitulosDaNoite.fim(j, ej.sequencia, ej.recorde);
 			m.ultimoTitulo.put(u, "fim " + ej.sequencia + " " + ej.recorde);
 			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "titulo", -1.0, String.format(Locale.ROOT, "Noite %d sobrevivida — recorde: %d",
 					ej.sequencia, ej.recorde));
 			ConquistasDaNoite.aoSobreviver(level, j, ej);
+		}
+		// a mente, o dia dela e a vida de antes saem com a noite (a revisão independente, 21/11/2026: o DoMundo crescia com cada jogador que
+		// passou uma noite); o último título fica para quem está no jogo (o GameTest o lê depois do fim)
+		m.mentes.remove(u);
+		m.diaDaMente.remove(u);
+		m.vidaAntes.remove(u);
+		if (j == null) {
+			m.ultimoTitulo.remove(u);
 		}
 	}
 
@@ -409,18 +441,22 @@ public final class DiretorDaNoite {
 
 	/**
 	 * O relógio saltou (o {@code /time}, outro mod). O salto que cai DENTRO da noite (12.600 a 23.459) ou sai de dentro dela faz a noite aberta
-	 * não contar (a de hoje, e a que abrir hoje depois do salto); o salto de dia, fora da noite, não mexe na noite que vem.
+	 * não contar (a de hoje, e a que abrir hoje depois do salto); o salto de dia, fora da noite, não mexe na noite que vem. O relógio que VOLTA
+	 * ({@link #voltouORelogio}) se trata antes, saia ou não da noite.
 	 */
 	static void marcarSalto(ServerLevel level, EstadoDaNoite estado, DoMundo m, long antes, long dt) {
 		int rAntes = JanelaDaNoite.relogio(antes);
 		int rDepois = JanelaDaNoite.relogio(dt);
 		boolean dentroAntes = rAntes >= NOITE_DE && rAntes <= NOITE_ATE;
 		boolean dentroDepois = rDepois >= NOITE_DE && rDepois <= NOITE_ATE;
-		if (!dentroAntes && !dentroDepois) {
-			return;
-		}
 		if (dentroDepois) {
 			m.saltoNoDia = JanelaDaNoite.noite(dt);
+		}
+		if (dt < antes) {
+			voltouORelogio(level, estado, m, antes, dt);
+		}
+		if (!dentroAntes && !dentroDepois) {
+			return;
 		}
 		boolean algum = false;
 		for (EstadoDaNoite.Jogador ej : estado.jogadores().values()) {
@@ -434,6 +470,31 @@ public final class DiretorDaNoite {
 			RegistroDaNoite.evento(level, null, 0, 0F, "salto", -1.0, String.format(Locale.ROOT,
 					"o relógio saltou de %d para %d: a noite aberta não conta", JanelaDaNoite.relogio(antes), JanelaDaNoite.relogio(dt)));
 		}
+	}
+
+	/**
+	 * O relógio VOLTOU (a revisão independente, 21/11/2026: o achado 0 de "diretor-da-noite"). O {@code /time set} do 1.20.1 é absoluto: o
+	 * day, o noon, o night e o midnight levam ao dia 0, e o número da noite que vem pode ser o de uma conta que já fechou. As contas abertas
+	 * fecham sem contar (o salto); as contas e as sementes das vagas dessa noite em diante se esquecem ({@link EstadoDaNoite#voltouORelogio}):
+	 * a noite que vem abre de novo, conta e sorteia criaturas novas pela escolha da V2, com a memória (nunca a mesma já vista). As mentes e as
+	 * buscas saem (as de lá estavam consumidas).
+	 */
+	static void voltouORelogio(ServerLevel level, EstadoDaNoite estado, DoMundo m, long antes, long dt) {
+		long noite = JanelaDaNoite.noite(dt);
+		for (Map.Entry<UUID, EstadoDaNoite.Jogador> e : estado.jogadores().entrySet()) {
+			EstadoDaNoite.Jogador ej = e.getValue();
+			if (!ej.fechada && ej.diaDaConta != Long.MIN_VALUE && ej.diaDaConta >= noite) {
+				ej.salto = true;
+				fechar(level, estado, m, e.getKey(), ej, level.getPlayerByUUID(e.getKey()) instanceof ServerPlayer p ? p : null, false);
+			}
+		}
+		estado.voltouORelogio(noite);
+		m.mentes.clear();
+		m.diaDaMente.clear();
+		m.buscas.clear();
+		RegistroDaNoite.evento(level, null, 0, 0F, "salto", -1.0, String.format(Locale.ROOT,
+				"o relógio voltou do dia %d (relógio %d) ao dia %d (relógio %d): as contas e as sementes da noite %d em diante se esquecem",
+				JanelaDaNoite.noite(antes), JanelaDaNoite.relogio(antes), noite, JanelaDaNoite.relogio(dt), noite));
 	}
 
 	/** A borda das 13.000: "Noite N" a cada jogador (N = a sequência dele + 1). */
@@ -545,8 +606,13 @@ public final class DiretorDaNoite {
 		}
 	}
 
-	/** Os sinais: o aviso e a volta (o som longe, da V6), o sinal de verdade (perto dela) e o alarme falso (longe, no mundo). */
-	static void sinal(ServerLevel level, EstadoDaNoite estado, DoMundo m, MenteDaNoite mente, ServerPlayer j, Pedido p) {
+	/**
+	 * Os sinais: o aviso e a volta (o som longe, da V6), o sinal de verdade (perto dela) e o alarme falso (longe, no mundo). Devolve o lugar
+	 * do som. O sinal de verdade soa perto de uma criatura dele que SOA: nunca no lugar da silenciosa (sem som até &lt; 8 blocos: nem a voz
+	 * dela, a do {@code SonsDoDiretor}, nem o mundo em volta dela); só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do
+	 * jogador, como o alarme falso (a V6 achou ao consertar os sons dela, 21/11/2026).
+	 */
+	static Vec3 sinal(ServerLevel level, EstadoDaNoite estado, DoMundo m, MenteDaNoite mente, ServerPlayer j, Pedido p) {
 		RandomSource r = level.random;
 		boolean aviso = p.tipo() == MenteDaNoite.Tipo.REAVISO || p.vaga() != null;
 		boolean falso = p.tipo() == MenteDaNoite.Tipo.SINAL_FALSO;
@@ -558,7 +624,8 @@ public final class DiretorDaNoite {
 			boolean tocou = SonsDoDiretor.tocar(j, SonsDoDiretor.Som.AVISO, centro, 3.0F, 1.0F);
 			feito = tocou ? "o som longe" : "o som longe (mudo até a V6)";
 		} else {
-			CriaturaDoVirus perto = falso ? null : algumaDele(level, estado, m, j.getUUID());
+			CriaturaDoVirus perto = falso ? null : algumaQueSoa(level, estado, m, j.getUUID());
+			boolean soSilenciosa = !falso && perto == null && algumaDele(level, estado, m, j.getUUID()) != null;
 			centro = perto != null ? perto.position() : SinaisDaNoite.longeDo(j, r, SINAL_PERTO, SINAL_LONGE);
 			String mundo = SinaisDaNoite.doMundo(level, j, centro, r);
 			if (mundo != null) {
@@ -567,8 +634,12 @@ public final class DiretorDaNoite {
 				boolean tocou = SonsDoDiretor.tocar(j, SonsDoDiretor.Som.LONGE, centro, 2.5F, 1.0F);
 				feito = tocou ? "o som longe" : "o som longe (mudo até a V6)";
 			}
+			if (soSilenciosa) {
+				feito += " (longe da silenciosa: nunca no lugar dela)";
+			}
 		}
 		RegistroDaNoite.evento(level, j, mente.plano.degrau, mente.intensidade(), evento, centro.distanceTo(j.position()), feito + "; " + p.porque());
+		return centro;
 	}
 
 	// ---------------------------------------------------------------- as buscas e o nascer
@@ -756,11 +827,44 @@ public final class DiretorDaNoite {
 		c.setPesada(x.pesada);
 	}
 
-	/** A semente escolhida pela V2 (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. */
+	/**
+	 * A semente escolhida pela V2 (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. O degrau da noite vai
+	 * ao peso do crescer; a noite do calendário (as noites abertas), ao filtro da silenciosa (a revisão independente, 21/11/2026).
+	 */
 	static SelecaoPeloContexto.Escolha escolher(ServerLevel level, EstadoDaNoite.Jogador ej, ServerPlayer j, Vaga vaga, long dia) {
 		long base = sementeNova(level, j.getUUID(), dia) ^ Genomas.mistura(SAL_VAGA + vaga.ordinal());
-		SelecaoPeloContexto.Contexto ctx = LugarDeNascer.contexto(level, j, ej.degrauDaNoite);
+		SelecaoPeloContexto.Contexto ctx = LugarDeNascer.contexto(level, j, ej.degrauDaNoite, ej.noiteDoCalendario());
 		return SelecaoPeloContexto.escolher(base, ctx, ej.memoria);
+	}
+
+	/**
+	 * A vaga terá a silenciosa nesta noite? A mente pergunta ao pedir o aviso: a semente da vaga se escolhe AGORA (o registro da noite; o
+	 * nascer depois a reaproveita), e a silenciosa vem sem o Medo do aviso e sem o vento da caçada (o plano 2.3; a Q40 no padrão).
+	 */
+	static boolean silenciosaDaNoite(ServerLevel level, UUID u, Vaga vaga) {
+		ServerPlayer j = level.getPlayerByUUID(u) instanceof ServerPlayer p ? p : null;
+		if (j == null) {
+			return false;
+		}
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		EstadoDaNoite.Jogador ej = estado.jogador(u);
+		long dia = JanelaDaNoite.noite(level.getDayTime());
+		boolean[] nova = { false };
+		String[] porque = { "" };
+		EstadoDaNoite.Registro reg = estado.registroDaVaga(u, vaga, dia, () -> {
+			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, vaga, dia);
+			nova[0] = true;
+			porque[0] = e.porque();
+			return e.semente();
+		});
+		boolean silenciosa = Genomas.sortear(reg.semente).temperamento() == Temperamento.SILENCIOSA;
+		if (nova[0]) {
+			MenteDaNoite mente = mundo(level).mentes.get(u);
+			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), "escolha", -1.0, String.format(Locale.ROOT,
+					"%s: a semente %d escolhida no aviso%s; %s", nome(vaga), reg.semente, silenciosa ? " (a SILENCIOSA: sem o Medo do aviso e sem o vento)"
+							: "", porque[0]));
+		}
+		return silenciosa;
 	}
 
 	/** O jogador viu a criatura: a assinatura entra na memória dele (a próxima noite nunca a repete). */
@@ -817,17 +921,28 @@ public final class DiretorDaNoite {
 		return chao != null ? chao : new BlockPos(x, j.getBlockY(), z);
 	}
 
-	/** Uma criatura dele no mundo (a de uma vaga ou a encenada), para o sinal de verdade soar perto dela. */
+	/** Uma criatura dele no mundo (a de uma vaga ou a encenada), a silenciosa também. */
 	@Nullable
 	static CriaturaDoVirus algumaDele(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u) {
+		return algumaDele(level, estado, m, u, false);
+	}
+
+	/** Uma criatura dele no mundo que SOA (a de uma vaga ou a encenada, nunca a silenciosa), para o sinal de verdade soar perto dela. */
+	@Nullable
+	static CriaturaDoVirus algumaQueSoa(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u) {
+		return algumaDele(level, estado, m, u, true);
+	}
+
+	@Nullable
+	static CriaturaDoVirus algumaDele(ServerLevel level, EstadoDaNoite estado, DoMundo m, UUID u, boolean soAQueSoa) {
 		for (Vaga v : Vaga.values()) {
 			CriaturaDoVirus c = estado.ativa(level, u, v);
-			if (c != null) {
+			if (c != null && !(soAQueSoa && c.silenciosa())) {
 				return c;
 			}
 		}
 		for (Encenacao e : m.encenacoes) {
-			if (e.jogador.equals(u) && !e.criatura.isRemoved()) {
+			if (e.jogador.equals(u) && !e.criatura.isRemoved() && !(soAQueSoa && e.criatura.silenciosa())) {
 				return e.criatura;
 			}
 		}
@@ -889,8 +1004,58 @@ public final class DiretorDaNoite {
 		}
 	}
 
-	/** O jogador morreu de noite (o {@link MorteNaNoite}): a graça. As dele se enterram; daí até o amanhecer, só sinais. */
+	/**
+	 * O jogador morreu de noite (o {@link MorteNaNoite}; a revisão independente, 21/11/2026: o achado 2 de "diretor-da-noite"): a graça só
+	 * quando ELA o pegou (o plano, a tabela da 2.1: "ela pegou o jogador"; a Q11 no padrão): a morte pela criatura, ou com uma caçadora na CAÇA
+	 * atrás dele a &lt; {@link ParametrosDaNoite#CHEGOU} blocos (a queda na fuga, o empurrão dela: a fonte vem sem a criatura). Nas outras
+	 * mortes (a queda longe dela, a fome, o fogo dele, o /kill), a caçada segue e o degrau não desce; a noite não é sobrevivida (o
+	 * {@code morreu}), e a sequência zera de todo jeito (o {@code MorteNaNoite}).
+	 */
+	static void morteDeNoite(ServerLevel level, ServerPlayer j, @Nullable CriaturaDoVirus quemMatou, String causa) {
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		DoMundo m = mundo(level);
+		EstadoDaNoite.Jogador ej = estado.jogador(j.getUUID());
+		abrirNoite(level, estado, m, ej, j, JanelaDaNoite.noite(level.getDayTime()));
+		ej.morreu = true;
+		estado.setDirty();
+		CriaturaDoVirus perto = quemMatou != null ? null : cacandoPerto(level, estado, j);
+		if (quemMatou != null) {
+			pego(level, j, "ela o alcançou", quemMatou);
+		} else if (perto != null) {
+			pego(level, j, String.format(Locale.ROOT, "morreu (%s) fugindo dela, a %.1f blocos", causa, perto.distanceTo(j)), perto);
+		} else {
+			MenteDaNoite mente = m.mentes.get(j.getUUID());
+			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), "morte_sem_ela", -1.0, String.format(
+					Locale.ROOT, "morreu (%s) sem ela por perto: nada de graça, a caçada segue e o degrau não desce", causa));
+		}
+	}
+
+	/** Uma criatura do diretor na CAÇA atrás do jogador (o alvo nele) a &lt; {@link ParametrosDaNoite#CHEGOU} blocos, ou null. */
+	@Nullable
+	static CriaturaDoVirus cacandoPerto(ServerLevel level, EstadoDaNoite estado, ServerPlayer j) {
+		CriaturaDoVirus melhor = null;
+		double d2 = CHEGOU * CHEGOU;
+		for (UUID id : estado.todasAsAtivas()) {
+			if (level.getEntity(id) instanceof CriaturaDoVirus c && !c.isRemoved() && c.fase() == Fase.CACA && c.getTarget() == j
+					&& c.distanceToSqr(j) < d2) {
+				d2 = c.distanceToSqr(j);
+				melhor = c;
+			}
+		}
+		return melhor;
+	}
+
+	/** A graça sem a criatura que o pegou (o {@code /dd}, os GameTests de antes). */
 	static void pego(ServerLevel level, ServerPlayer j, String porque) {
+		pego(level, j, porque, null);
+	}
+
+	/**
+	 * Ela o pegou: a graça. As dele se enterram, e também a que o pegou e toda criatura do diretor com ele como alvo, de quem for (em grupo, a
+	 * caçadora de outro jogador: a revisão independente, 21/11/2026, o achado 3 de "diretor-da-noite"); daí até o amanhecer, só sinais
+	 * ({@link #emGraca}: a V4 não o escolhe como alvo novo).
+	 */
+	static void pego(ServerLevel level, ServerPlayer j, String porque, @Nullable CriaturaDoVirus quemPegou) {
 		EstadoDaNoite estado = EstadoDaNoite.de(level);
 		DoMundo m = mundo(level);
 		long dt = level.getDayTime();
@@ -913,6 +1078,98 @@ public final class DiretorDaNoite {
 					c.ordenar(Ordem.ENTERRAR);
 				}
 			}
+		}
+		// as dos outros: a que o pegou e as que o caçam (o alvo nele)
+		int outras = 0;
+		for (UUID id : estado.todasAsAtivas()) {
+			if (level.getEntity(id) instanceof CriaturaDoVirus c && !c.isRemoved() && !u.equals(c.dono()) && (c == quemPegou || c.getTarget() == j)) {
+				c.ordenar(Ordem.ENTERRAR);
+				outras++;
+			}
+		}
+		if (quemPegou != null && !quemPegou.isRemoved() && quemPegou.dono() == null) {
+			// a que nasceu sem o diretor (o /summon) também se enterra
+			quemPegou.ordenar(Ordem.ENTERRAR);
+			outras++;
+		}
+		if (outras > 0) {
+			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "enterrar", -1.0, String.format(Locale.ROOT,
+					"a graça: %d de outro jogador (a que o pegou e as que o caçavam) se enterram", outras));
+		}
+	}
+
+	/**
+	 * O jogador está na graça agora (ela o pegou nesta noite e a noite não fechou)? A V4 pula quem está na graça ao escolher um alvo novo (o
+	 * {@code Caca.acharQuemVe}): em grupo, a caçadora de outro jogador não o caça de novo até o amanhecer (a revisão independente, 21/11/2026).
+	 */
+	public static boolean emGraca(ServerLevel level, UUID jogador) {
+		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogadorSe(jogador);
+		return ej != null && ej.pego && !ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(level.getDayTime());
+	}
+
+	/**
+	 * O jogador saiu do jogo (o {@code ServerPlayConnectionEvents.DISCONNECT}; a revisão independente, 21/11/2026: o achado 1 de
+	 * "criatura-nucleo"): as dele se enterram (fora da janela, saem na hora), e as buscas e as encenações dele saem. Sem isso, a caçadora dele
+	 * seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo. A mente fica durante a noite: quem volta acha a vaga vazia, e
+	 * a criatura volta pelo aviso de volta (a caçada não para); fora da noite, a mente e o resto dele saem do {@link DoMundo}.
+	 */
+	static void saiu(ServerPlayer j) {
+		for (Map.Entry<ServerLevel, DoMundo> e : List.copyOf(MUNDOS.entrySet())) {
+			saiu(e.getKey(), e.getValue(), j);
+		}
+	}
+
+	static void saiu(ServerLevel level, DoMundo m, ServerPlayer j) {
+		UUID u = j.getUUID();
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		long dt = level.getDayTime();
+		boolean naJanela = JanelaDaNoite.podeHaver(dt);
+		int n = 0;
+		for (Vaga v : Vaga.values()) {
+			CriaturaDoVirus c = estado.ativa(level, u, v);
+			if (c == null) {
+				continue;
+			}
+			n++;
+			if (naJanela) {
+				c.ordenar(Ordem.ENTERRAR);
+			} else {
+				estado.soltar(u, v);
+				ContextoDaNoite.tirar(c.getUUID());
+				c.ordenar(Ordem.RECOLHER);
+			}
+		}
+		Iterator<Encenacao> it = m.encenacoes.iterator();
+		while (it.hasNext()) {
+			Encenacao e = it.next();
+			if (!e.jogador.equals(u)) {
+				continue;
+			}
+			if (!e.criatura.isRemoved()) {
+				n++;
+				if (naJanela) {
+					e.criatura.getNavigation().stop();
+					e.criatura.ordenar(Ordem.ENTERRAR);
+				} else {
+					tirar(level, e.criatura);
+					e.criatura.ordenar(Ordem.RECOLHER);
+				}
+			}
+			it.remove();
+		}
+		m.buscas.removeIf(b -> b.jogador.equals(u));
+		int r = JanelaDaNoite.relogio(dt);
+		boolean naNoite = r >= MENTE_DE && r <= JanelaDaNoite.FIM;
+		if (!naNoite) {
+			m.mentes.remove(u);
+			m.diaDaMente.remove(u);
+			m.vidaAntes.remove(u);
+			m.ultimoTitulo.remove(u);
+		}
+		if (n > 0 || naNoite) {
+			EstadoDaNoite.Jogador ej = estado.jogadorSe(u);
+			RegistroDaNoite.evento(level, j, ej == null ? 0 : ej.degrauDaNoite, 0F, "saiu", -1.0, String.format(Locale.ROOT,
+					"saiu do jogo: %d dele %s%s", n, naJanela ? "se enterram" : "saem do mundo", naNoite ? "; a mente fica até ele voltar ou a noite fechar" : ""));
 		}
 	}
 
@@ -949,6 +1206,9 @@ public final class DiretorDaNoite {
 		}
 		EstadoDaNoite.Jogador ej = estado.jogador(j.getUUID());
 		abrirNoite(level, estado, m, ej, j, JanelaDaNoite.noite(dt));
+		if (ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(dt)) {
+			return "a noite já fechou: nada";
+		}
 		MenteDaNoite mente = mente(level, m, ej, j, JanelaDaNoite.noite(dt));
 		long agora = level.getGameTime();
 		switch (tipo) {

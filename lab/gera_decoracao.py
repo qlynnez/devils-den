@@ -1707,11 +1707,21 @@ def gerar():
                                                                           "conditions": condicoes}]})
 
 
+# As MENSAGENS ao jogador (a revisão independente da Alpha, 21/11/2026: nenhuma fica fixa em português no código; o Java usa a chave, e o
+# ChavesDeTraducaoTest confere que toda chave do código está nas duas línguas). Os textos são PROPOSTA (a cama: a Q22 do dono).
+MENSAGENS = {
+    MOD + ".cama.vai_acordar_aqui": ("Você vai acordar aqui.", "You will wake up here."),
+    MOD + ".cama.sem_lugar_livre": ("Não há lugar livre ao lado.", "There is no free space beside it."),
+}
+
+
 def nomes_e_tags():
     for arquivo, i in (("pt_br.json", 0), ("en_us.json", 1)):
         dados = {"itemGroup." + MOD: ("Devils Den: Decoração", "Devils Den: Decoration")[i]}
         for bloco, info in MOVEIS.items():
             dados["block." + MOD + "." + bloco] = info[i]
+        for chave, textos in MENSAGENS.items():
+            dados[chave] = textos[i]
         escrever(os.path.join(ASSETS, "lang"), arquivo[:-5], dados)
     for ferramenta in ("pickaxe", "axe"):
         escrever(os.path.join(DADOS, "minecraft", "tags", "blocks", "mineable"), ferramenta,

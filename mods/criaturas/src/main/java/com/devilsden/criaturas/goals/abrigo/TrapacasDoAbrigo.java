@@ -12,6 +12,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * AS TRAPAÇAS QUE ELA DESFAZ CAVANDO (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo"; a lista, F):
@@ -62,13 +63,18 @@ public class TrapacasDoAbrigo extends Goal {
 		}
 		this.destino = null;
 		this.motivo = null;
-		if (this.feridaPorFlechaDoAlvo(alvo) && !this.alcanca(alvo)) {
+		if (this.feridaPorFlechaDoAlvo(alvo) && !MetasDoAbrigo.alcanca(this.c, alvo.blockPosition())) {
+			// ferida pelo projétil dele, ela sente de onde veio: o atirador
 			this.destino = LugaresDeSair.doOutroLado(level, this.c, alvo);
 			this.motivo = AvisosDoAbrigo.Tipo.FLECHAS;
-		} else if (PonteDaEntidade.noite(this.c) >= 2 && agora - this.estado.semPlanoEm <= 40
-				&& this.c.distanceToSqr(alvo) <= PERTO_PARA_CAVAR * PERTO_PARA_CAVAR && !this.alcanca(alvo)) {
-			this.destino = LugaresDeSair.pertoDoAlvo(level, this.c, alvo, true);
-			this.motivo = AvisosDoAbrigo.Tipo.CAVAR;
+		} else if (PonteDaEntidade.noite(this.c) >= 2 && agora - this.estado.semPlanoEm <= 40) {
+			// o cavar vai até onde ela ACHA que ele está (a revisão independente, 21/11/2026: não ao lugar de verdade)
+			Vec3 ponto = MetasDoAbrigo.ondeEle(this.c);
+			if (ponto != null && this.c.distanceToSqr(ponto) <= PERTO_PARA_CAVAR * PERTO_PARA_CAVAR
+					&& !MetasDoAbrigo.alcanca(this.c, BlockPos.containing(ponto))) {
+				this.destino = LugaresDeSair.pertoDoAlvo(level, this.c, ponto, alvo, true);
+				this.motivo = AvisosDoAbrigo.Tipo.CAVAR;
+			}
 		}
 		return this.destino != null;
 	}
@@ -78,10 +84,6 @@ public class TrapacasDoAbrigo extends Goal {
 		DamageSource fonte = this.c.getLastDamageSource();
 		return fonte != null && fonte.is(DamageTypeTags.IS_PROJECTILE) && fonte.getEntity() == alvo
 				&& this.c.tickCount - this.c.getLastHurtByMobTimestamp() <= 20;
-	}
-
-	private boolean alcanca(LivingEntity alvo) {
-		return MetasDoAbrigo.alcanca(this.c, alvo);
 	}
 
 	@Override

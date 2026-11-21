@@ -5,27 +5,44 @@ import java.util.List;
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.genoma.Assinaturas;
+import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
+import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.KitDaPrimeiraNoite;
+import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import com.devilsden.criaturas.noite.MorteNaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.mojang.brigadier.tree.CommandNode;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Os GameTests da V5, pacote 1 (o diretor e a noite como jogo, 20/11/2026; a família dev-gt-v5: SÓ a V5 escreve aqui). O mundo plano do
@@ -38,6 +55,10 @@ import net.minecraft.world.phys.AABB;
  * Os do pedido (4.14): o Pacífico enterra e a sequência não avança; o título nas bordas; a conquista "Ela voltou". E mais: a graça (o pego
  * enterra as dele e a noite seguinte vem um degrau abaixo), o kit uma vez só, o que cai de noite dura até o dia, os comandos e as conquistas
  * carregadas. Rodam no trem, depois do build: {@code gradlew.bat :dev:runGametest}.
+ * <p>
+ * Os dos consertos da revisão independente (21/11/2026), cada um no seu lote: quem sai do jogo de noite leva as dele; o relógio que volta
+ * reabre a noite; a queda longe dela não dá a graça, e a morte fugindo dela dá; em grupo, a que o pegou se enterra; a mente sai no fim da
+ * noite; a encenação nunca na luz nem no fogo; o vidro da S0 soa como os cacos.
  */
 public class GameTestsV5 implements FabricGameTest {
 	static final List<String> CONQUISTAS = List.of("raiz", "primeira_noite", "noite_7", "noite_30", "no_escuro", "ela_voltou", "o_fogo", "a_luz");
@@ -64,6 +85,11 @@ public class GameTestsV5 implements FabricGameTest {
 		if (!j.isRemoved()) {
 			GameTestsV0.remover(ajudante, j);
 		}
+	}
+
+	/** A Resistência V: com a caça da V4, ela persegue e bate; o jogador do teste fica vivo. */
+	static void resistente(ServerPlayer j) {
+		j.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 4_000, 4, false, false));
 	}
 
 	// ---------------------------------------------------------------- os 3 do pedido
@@ -252,6 +278,380 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(servidor.getAdvancements().getAdvancement(DevilsDenCriaturas.id("noite/" + nome)) != null,
 					"a conquista noite/" + nome + " não carregou");
 		}
+		ajudante.succeed();
+	}
+
+	// ---------------------------------------------------------------- os consertos da revisão independente (21/11/2026)
+
+	/**
+	 * Dois jogadores de noite, cada um com a sua caçadora; um sai do jogo (o caminho de verdade: o {@code onDisconnect} da conexão, que
+	 * dispara o {@code DISCONNECT} do Fabric): a dele se enterra e sai do mundo, a do outro segue (o achado 1 de "criatura-nucleo"). A mente
+	 * de quem saiu fica durante a noite (ele pode voltar).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_saiu", timeoutTicks = 300)
+	public void quemSaiDeNoiteLevaAsDele(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 18_000L);
+		ServerPlayer a = jogador(ajudante, new BlockPos(1, 1, 1));
+		ServerPlayer b = jogador(ajudante, new BlockPos(4, 1, 1));
+		resistente(a);
+		resistente(b);
+		TesteDoDiretor.abrirNoite(level, a);
+		TesteDoDiretor.abrirNoite(level, b);
+		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+		CriaturaDoVirus cb = TesteDoDiretor.porCacadora(level, b, ajudante.absolutePos(new BlockPos(4, 1, 9)));
+		ajudante.assertTrue(ca != null && cb != null, "o diretor não pôs as duas");
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(30, () -> {
+			ajudante.assertTrue(TesteDoDiretor.plano(level, a.getUUID()) != null, "a mente de quem vai sair não existia");
+			a.connection.onDisconnect(Component.literal("o GameTest"));
+			ajudante.assertTrue(ca.isRemoved() || ca.fase() == Fase.ENTERRANDO, "a de quem saiu não se enterrou: " + ca.fase());
+			ajudante.assertFalse(cb.isRemoved() || cb.fase() == Fase.ENTERRANDO, "a do outro se enterrou junto: " + cb.fase());
+			ajudante.assertTrue(TesteDoDiretor.plano(level, a.getUUID()) != null, "a mente de quem saiu de noite não ficou");
+		});
+		ajudante.runAfterDelay(120, () -> {
+			ajudante.assertTrue(ca.isRemoved(), "a de quem saiu ainda no mundo: " + ca.fase());
+			ajudante.assertTrue(!cb.isRemoved() && cb.fase() != Fase.ENTERRANDO, "a do outro saiu do mundo: " + cb.fase());
+			TesteDoDiretor.esquecer(level, a.getUUID());
+			sair(ajudante, b);
+			cb.discard();
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * O relógio que VOLTA (o /time set do 1.20.1 é absoluto: o day vai ao dia 0; o achado 0 de "diretor-da-noite"): a noite fecha e conta;
+	 * o relógio volta à manhã do mesmo dia SEM o esquecerRelogio (o diretor vê o salto para trás); a noite que vem, do mesmo número, abre de
+	 * novo, conta, e a PRINCIPAL nasce com a semente nova (a já vista não volta).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_relogio_volta", timeoutTicks = 300)
+	public void oRelogioQueVoltaReabreANoite(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 18_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		resistente(j);
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		TesteDoDiretor.abrirNoite(level, j);
+		int abertas = ej.noitesAbertas;
+		CriaturaDoVirus c1 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+		ajudante.assertTrue(c1 != null, "o diretor não pôs a criatura");
+		long s1 = c1.getSemente();
+		long a1 = Assinaturas.de(c1.genoma());
+		// ele a viu (a memória da V2)
+		ej.memoria.viu(a1);
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(5, () -> {
+			c1.discard();
+			relogio(level, dia + 23_440L);
+			TesteDoDiretor.presencaCheia(level, j.getUUID());
+		});
+		ajudante.runAfterDelay(40, () -> {
+			ajudante.assertTrue(ej.fechada && ej.sequencia == 1, "a 1ª noite não fechou contada: " + ej.sequencia);
+			// o /time set day: o relógio volta à manhã do dia da noite que fechou, sem o esquecerRelogio
+			level.setDayTime(dia + 1_000L);
+		});
+		ajudante.runAfterDelay(46, () -> {
+			ajudante.assertTrue(ej.diaDaConta == Long.MIN_VALUE, "a conta fechada não se esqueceu: a noite que vem não abriria (" + ej.diaDaConta + ")");
+			relogio(level, dia + 18_000L);
+			TesteDoDiretor.abrirNoite(level, j);
+			ajudante.assertTrue(!ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(dia + 18_000L), "a noite do mesmo número não abriu de novo");
+			ajudante.assertTrue(ej.noitesAbertas == abertas + 1, "a noite reaberta não contou como noite do calendário: " + ej.noitesAbertas);
+			CriaturaDoVirus c2 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+			ajudante.assertTrue(c2 != null, "o diretor não pôs a criatura da noite reaberta");
+			ajudante.assertTrue(c2.getSemente() != s1, "a PRINCIPAL repetiu a semente da noite de antes: " + s1);
+			ajudante.assertTrue(Assinaturas.de(c2.genoma()) != a1, "a criatura já vista voltou");
+			c2.discard();
+			relogio(level, dia + 23_440L);
+			TesteDoDiretor.presencaCheia(level, j.getUUID());
+		});
+		ajudante.runAfterDelay(85, () -> {
+			ajudante.assertTrue(ej.fechada && ej.sequencia == 2, "a noite reaberta não contou: a sequência " + ej.sequencia);
+			String t = TesteDoDiretor.ultimoTitulo(level, j.getUUID());
+			ajudante.assertTrue("fim 2 2".equals(t), "o título da noite reaberta: " + t);
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A queda longe dela (o achado 2 de "diretor-da-noite"): a graça é só quando ELA o pega. Sem criatura caçando por perto, a morte de noite
+	 * não dá a graça: a caçada segue, o degrau não desce; a sequência zera, e a noite não sai como sobrevivida.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_queda", timeoutTicks = 200)
+	public void aQuedaLongeDelaNaoDaAGraca(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 17_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		ej.degrau = 4;
+		ej.sequencia = 3;
+		ej.recorde = 3;
+		TesteDoDiretor.abrirNoite(level, j);
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(5, () -> {
+			TesteDoDiretor.morreu(level, j, level.damageSources().fall());
+			ajudante.assertFalse(ej.pego, "a queda longe dela deu a graça");
+			ajudante.assertFalse(DiretorDaNoite.emGraca(level, j.getUUID()), "a queda longe dela pôs o jogador na graça");
+			ajudante.assertTrue(ej.morreu, "a morte de noite não ficou marcada");
+			ajudante.assertTrue(ej.sequencia == 0, "a morte não zerou a sequência: " + ej.sequencia);
+			relogio(level, dia + 23_440L);
+			TesteDoDiretor.presencaCheia(level, j.getUUID());
+		});
+		ajudante.runAfterDelay(45, () -> {
+			ajudante.assertTrue(ej.fechada, "a noite não fechou");
+			ajudante.assertTrue(ej.degrau >= 4, "o degrau desceu sem ela: " + ej.degrau);
+			String t = TesteDoDiretor.ultimoTitulo(level, j.getUUID());
+			ajudante.assertTrue(t == null || !t.startsWith("fim"), "a noite em que ele morreu saiu como sobrevivida: " + t);
+			ajudante.assertTrue(ej.sequencia == 0, "a sequência andou na noite da morte: " + ej.sequencia);
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/** A morte fugindo dela (a queda, com a caçadora na CAÇA atrás dele a < 16): a fonte vem sem a criatura, e a graça vale. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_fuga", timeoutTicks = 200)
+	public void aMorteFugindoDelaDaAGraca(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 17_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		resistente(j);
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		TesteDoDiretor.abrirNoite(level, j);
+		CriaturaDoVirus c = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+		ajudante.assertTrue(c != null, "o diretor não pôs a criatura");
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(60, () -> {
+			// ela o caça (depois de sair da terra): a ordem e o alvo no mesmo tique da morte, sem depender da percepção da V4
+			c.setTarget(j);
+			c.ordenar(Ordem.CACAR);
+			ajudante.assertTrue(c.fase() == Fase.CACA && c.getTarget() == j && c.distanceTo(j) < 16.0, "ela não estava caçando por perto: " + c.fase()
+					+ " a " + c.distanceTo(j));
+			TesteDoDiretor.morreu(level, j, level.damageSources().fall());
+			ajudante.assertTrue(ej.pego, "a morte fugindo dela não deu a graça");
+			ajudante.assertTrue(DiretorDaNoite.emGraca(level, j.getUUID()), "o jogador pego não está na graça");
+			ajudante.assertTrue(c.isRemoved() || c.fase() == Fase.ENTERRANDO, "a dele não se enterrou: " + c.fase());
+		});
+		ajudante.runAfterDelay(140, () -> {
+			ajudante.assertTrue(c.isRemoved(), "a dele ainda no mundo: " + c.fase());
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * Em grupo, a graça protege quem morreu (o achado 3 de "diretor-da-noite"): a caçadora de A troca o alvo para B e o mata; a graça de B
+	 * enterra também a de A (a que o pegou), e B fica na graça ({@code DiretorDaNoite.emGraca}: a V4 o pula ao escolher alvo novo). A não
+	 * entra na graça.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_graca_grupo", timeoutTicks = 200)
+	public void emGrupoAGracaEnterraAQueOPegou(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 17_000L);
+		ServerPlayer a = jogador(ajudante, new BlockPos(1, 1, 1));
+		ServerPlayer b = jogador(ajudante, new BlockPos(4, 1, 1));
+		resistente(a);
+		resistente(b);
+		EstadoDaNoite.Jogador ea = TesteDoDiretor.jogador(level, a.getUUID());
+		EstadoDaNoite.Jogador eb = TesteDoDiretor.jogador(level, b.getUUID());
+		TesteDoDiretor.abrirNoite(level, a);
+		TesteDoDiretor.abrirNoite(level, b);
+		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+		ajudante.assertTrue(ca != null, "o diretor não pôs a de A");
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(10, () -> {
+			// ela perdeu A de vista e achou B
+			ca.setTarget(b);
+			TesteDoDiretor.morreu(level, b, level.damageSources().mobAttack(ca));
+			ajudante.assertTrue(eb.pego, "B, morto pela de A, sem a graça");
+			ajudante.assertTrue(DiretorDaNoite.emGraca(level, b.getUUID()), "B pego e fora da graça");
+			ajudante.assertFalse(ea.pego || DiretorDaNoite.emGraca(level, a.getUUID()), "A entrou na graça pela morte de B");
+			ajudante.assertTrue(ca.isRemoved() || ca.fase() == Fase.ENTERRANDO, "a de A, que pegou B, não se enterrou: " + ca.fase());
+		});
+		ajudante.runAfterDelay(100, () -> {
+			ajudante.assertTrue(ca.isRemoved(), "a que pegou B ainda no mundo: " + ca.fase());
+			sair(ajudante, a);
+			sair(ajudante, b);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/** A mente sai com a noite (o achado 8 de "diretor-da-noite"): existe de noite; depois das 23.459, nenhuma (nem refeita no mesmo tique). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_mente_sai", timeoutTicks = 200)
+	public void aMenteSaiNoFimDaNoite(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 23_400L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		TesteDoDiretor.abrirNoite(level, j);
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(25, () -> ajudante.assertTrue(TesteDoDiretor.plano(level, j.getUUID()) != null, "sem a mente de noite"));
+		ajudante.runAfterDelay(100, () -> {
+			ajudante.assertTrue(ej.fechada, "a noite não fechou");
+			ajudante.assertTrue(TesteDoDiretor.plano(level, j.getUUID()) == null, "a mente ficou depois do fim da noite");
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A encenação nunca na luz nem no fogo (o padrão do plano 1.2 até o dono responder; o achado 1 de "metas-e-regras"): o mesmo lugar à
+	 * vista serve no escuro e volta nulo com a fogueira acesa no raio dela (a 5,7 blocos, na diagonal: a luz ali é 7) e com a luz de bloco ≥
+	 * 8 (a pedra luminosa a 2 blocos); de novo no escuro, serve.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_luz", timeoutTicks = 200)
+	public void aEncenacaoNuncaNaLuzNemNoFogo(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		BlockPos base = ajudante.absolutePos(new BlockPos(1, 1, 1));
+		// o lugar a 30 blocos, para longe do ponto de nascer do mundo (a encenação nunca a < 24 dele)
+		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
+		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
+		BlockPos pes = BlockPos.containing(base.getX() + 0.5 + dir.x * 30.0, base.getY(), base.getZ() + 0.5 + dir.z * 30.0);
+		// os chunks do jogador ao lugar (e a fogueira) ficam carregados durante o teste: a luz e a varredura das fogueiras se leem neles
+		int cx0 = Math.min(base.getX(), pes.getX()) - 8 >> 4;
+		int cx1 = Math.max(base.getX(), pes.getX()) + 8 >> 4;
+		int cz0 = Math.min(base.getZ(), pes.getZ()) - 8 >> 4;
+		int cz1 = Math.max(base.getZ(), pes.getZ()) + 8 >> 4;
+		for (int cx = cx0; cx <= cx1; cx++) {
+			for (int cz = cz0; cz <= cz1; cz++) {
+				level.setChunkForced(cx, cz, true);
+			}
+		}
+		// o corredor livre do jogador até o lugar, o chão embaixo
+		for (int i = 0; i <= 34; i++) {
+			int x = Mth.floor(base.getX() + 0.5 + dir.x * i);
+			int z = Mth.floor(base.getZ() + 0.5 + dir.z * i);
+			for (int dx = -2; dx <= 2; dx++) {
+				for (int dz = -2; dz <= 2; dz++) {
+					level.setBlockAndUpdate(new BlockPos(x + dx, base.getY() - 1, z + dz), Blocks.STONE.defaultBlockState());
+					for (int dy = 0; dy <= 3; dy++) {
+						level.setBlockAndUpdate(new BlockPos(x + dx, base.getY() + dy, z + dz), Blocks.AIR.defaultBlockState());
+					}
+				}
+			}
+		}
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		Vec3 olho = j.getEyePosition();
+		Vec3 alvo = Vec3.atBottomCenterOf(pes).add(0.0, 1.0, 0.0);
+		Vec3 d = alvo.subtract(olho);
+		float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;
+		float pitch = (float) -(Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * Mth.RAD_TO_DEG);
+		j.setYRot(yaw);
+		j.setYHeadRot(yaw);
+		j.yHeadRotO = yaw;
+		j.setXRot(pitch);
+		BlockPos fogueira = pes.offset(4, 0, 4);
+		BlockPos luz = pes.offset(2, 0, 0);
+		ajudante.runAfterDelay(10, () -> {
+			String noEscuro = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
+			ajudante.assertTrue(noEscuro != null, "o lugar no escuro, à vista, não serve (o controle do teste)");
+			level.setBlockAndUpdate(fogueira, Blocks.CAMPFIRE.defaultBlockState());
+		});
+		ajudante.runAfterDelay(25, () -> {
+			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) == null, "o lugar no raio da fogueira acesa serviu");
+			level.setBlockAndUpdate(fogueira, Blocks.AIR.defaultBlockState());
+			level.setBlockAndUpdate(luz, Blocks.GLOWSTONE.defaultBlockState());
+		});
+		ajudante.runAfterDelay(40, () -> {
+			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) == null, "o lugar na luz de bloco " + level.getBrightness(
+					net.minecraft.world.level.LightLayer.BLOCK, pes) + " serviu");
+			level.setBlockAndUpdate(luz, Blocks.AIR.defaultBlockState());
+		});
+		ajudante.runAfterDelay(55, () -> {
+			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) != null, "de novo no escuro, o lugar não serve");
+			for (int cx = cx0; cx <= cx1; cx++) {
+				for (int cz = cz0; cz <= cz1; cz++) {
+					level.setChunkForced(cx, cz, false);
+				}
+			}
+			sair(ajudante, j);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * O vidro da S0 (o {@code SonsDosMateriais.VIDRO}: os cacos de vidro, as garrafas, o balcão de vidro, o box, os espelhos) soa como "os
+	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas (a porta
+	 * range pelo que é, antes do som).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oVidroDaS0SoaComoOsCacos(GameTestHelper ajudante) {
+		ajudante.assertTrue("os cacos".equals(TesteDoDiretor.toque(Blocks.GLASS.defaultBlockState())), "o vidro do jogo não soa os cacos");
+		int vidros = 0;
+		for (Block bloco : BuiltInRegistries.BLOCK) {
+			for (BlockState estado : bloco.getStateDefinition().getPossibleStates()) {
+				// a porta (a giratória de vidro também) range pelo que ela é, antes do som: fica de fora
+				if (estado.is(BlockTags.DOORS) || estado.is(BlockTags.TRAPDOORS) || estado.is(BlockTags.FENCE_GATES)) {
+					continue;
+				}
+				if (estado.getSoundType() == SonsDosMateriais.tipo(Material.VIDRO)) {
+					vidros++;
+					String t = TesteDoDiretor.toque(estado);
+					ajudante.assertTrue("os cacos".equals(t), "o vidro da S0 em " + estado + " soa: " + t);
+				}
+			}
+		}
+		ajudante.assertTrue(vidros > 0, "nenhum bloco com o vidro da S0 (o SonsDosMateriais.VIDRO)");
+		ajudante.succeed();
+	}
+
+	/** A 1ª semente a partir de {@code sal} cuja criatura é (ou não é) a silenciosa. */
+	static long sementeSilenciosa(boolean silenciosa, long sal) {
+		for (long k = sal;; k++) {
+			long s = Genomas.mistura(k);
+			if ((Genomas.sortear(s).temperamento() == Temperamento.SILENCIOSA) == silenciosa) {
+				return s;
+			}
+		}
+	}
+
+	/**
+	 * O sinal de verdade nunca no lugar da silenciosa (a V6 achou ao consertar os sons dela, 21/11/2026): com a silenciosa na vaga dele, 20
+	 * sinais caem longe dela (ao acaso em volta do jogador, a 16 a 40 blocos); com uma que soa no mesmo lugar, o sinal vai no lugar dela,
+	 * como sempre.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_sinal_silenciosa", timeoutTicks = 200)
+	public void oSinalNuncaNoLugarDaSilenciosa(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 17_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		resistente(j);
+		TesteDoDiretor.abrirNoite(level, j);
+		// a semente da vaga principal nesta noite: a silenciosa (o nascer reaproveita o registro da noite)
+		EstadoDaNoite.Registro reg = EstadoDaNoite.de(level).registroDaVaga(j.getUUID(), Vaga.PRINCIPAL, JanelaDaNoite.noite(level.getDayTime()),
+				() -> sementeSilenciosa(true, 0x5113_0001L));
+		BlockPos lugar = ajudante.absolutePos(new BlockPos(1, 1, 9));
+		CriaturaDoVirus c = TesteDoDiretor.porCacadora(level, j, lugar);
+		ajudante.assertTrue(c != null && c.silenciosa(), "a criatura da vaga não é a silenciosa");
+		for (int i = 0; i < 20; i++) {
+			Vec3 centro = TesteDoDiretor.sinal(level, j);
+			ajudante.assertTrue(centro.distanceTo(c.position()) > 2.0, "o sinal no lugar da silenciosa: " + centro);
+		}
+		c.discard();
+		// a que soa, no mesmo lugar: o sinal vai nela
+		reg.semente = sementeSilenciosa(false, 0x5113_0002L);
+		CriaturaDoVirus d = TesteDoDiretor.porCacadora(level, j, lugar);
+		ajudante.assertTrue(d != null && !d.silenciosa(), "a criatura que soa não nasceu");
+		Vec3 nela = TesteDoDiretor.sinal(level, j);
+		ajudante.assertTrue(nela.distanceTo(d.position()) < 0.01, "o sinal de verdade fora da criatura que soa: " + nela);
+		d.discard();
+		sair(ajudante, j);
+		relogio(level, relogioAntes);
 		ajudante.succeed();
 	}
 }

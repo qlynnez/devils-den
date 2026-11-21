@@ -12,15 +12,20 @@ import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LenhaDaFogueira;
+import com.devilsden.criaturas.goals.abrigo.LugaresDeSair;
 import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+import com.devilsden.criaturas.goals.abrigo.TempoDeRoer;
 import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 import com.devilsden.criaturas.navegacao.NavegacaoDoChao;
 import com.devilsden.criaturas.navegacao.NavegacaoQueEscala;
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -28,9 +33,11 @@ import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.impl.attachment.AttachmentSerializingImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -39,9 +46,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.DoorBlock;
@@ -53,6 +62,7 @@ import net.minecraft.world.level.chunk.storage.ChunkSerializer;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -114,12 +124,52 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	 * O relógio de antes volta quando o teste tira o que pôs.
 	 */
 	static void arena(GameTestHelper a) {
+		arena(a, -8, -8, 16, 24);
+	}
+
+	/** A arena com o chão de (x0, z0) a (x1, z1) (os testes da PROCURA longe dele, a dezenas de blocos). */
+	static void arena(GameTestHelper a, int x0, int z0, int x1, int z1) {
 		ServerLevel level = a.getLevel();
 		if (diaAntes == null) {
 			diaAntes = level.getDayTime();
 		}
 		level.setDayTime(18_000L);
-		chao(a, -8, -8, 16, 24);
+		chao(a, x0, z0, x1, z1);
+	}
+
+	/**
+	 * Uma caixa fechada em volta de (cx, 0, cz): o vão de (2 × meio - 1)² e 2 de altura, as paredes e o teto do bloco dado. Com {@code meio} 3,
+	 * a parede fica a 3 blocos do meio: de fora, o olho dela fica a mais de 3 blocos do dele (o faro da V5-p2 não o pega através da parede).
+	 */
+	static void caixa(GameTestHelper a, int cx, int cz, int meio, BlockState parede, boolean posto) {
+		for (int dx = -meio; dx <= meio; dx++) {
+			for (int dz = -meio; dz <= meio; dz++) {
+				for (int dy = 0; dy <= 2; dy++) {
+					boolean borda = Math.abs(dx) == meio || Math.abs(dz) == meio || dy == 2;
+					if (borda) {
+						por(a, cx + dx, dy, cz + dz, parede, posto);
+					} else {
+						a.setBlock(new BlockPos(cx + dx, dy, cz + dz), Blocks.AIR);
+					}
+				}
+			}
+		}
+	}
+
+	/** Nenhum item solto no chão perto de (cx, cz) (a fogueira quebrada solta o carvão; a tocha sem apoio cai como item). */
+	static void nenhumItemCaiu(GameTestHelper a, int cx, int cz) {
+		AABB perto = new AABB(a.absolutePos(new BlockPos(cx - 6, -2, cz - 6))).minmax(new AABB(a.absolutePos(new BlockPos(cx + 6, 12, cz + 6))));
+		for (ItemEntity item : a.getLevel().getEntitiesOfClass(ItemEntity.class, perto)) {
+			a.fail("caiu no chão um item (" + item.getItem() + ") em " + item.blockPosition().toShortString());
+		}
+	}
+
+	/** Nenhuma tocha (o item) solta no chão perto de (cx, cz): a tocha que perde o apoio cai como item. */
+	static void nenhumaTochaCaiu(GameTestHelper a, int cx, int cz) {
+		AABB perto = new AABB(a.absolutePos(new BlockPos(cx - 6, -2, cz - 6))).minmax(new AABB(a.absolutePos(new BlockPos(cx + 6, 8, cz + 6))));
+		for (ItemEntity item : a.getLevel().getEntitiesOfClass(ItemEntity.class, perto)) {
+			a.assertFalse(item.getItem().is(Items.TORCH), "uma tocha caiu no chão em " + item.blockPosition().toShortString());
+		}
 	}
 
 	/** Põe o bloco (relativo); com {@code posto}, marca como posto pelo jogador. */
@@ -285,7 +335,25 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		MarcasDoChunk deVolta = lidos == null ? null : (MarcasDoChunk) lidos.get(MarcaDoPosto.TIPO);
 		a.assertTrue(deVolta != null && deVolta.tamanho() == antes, "a marca não voltou do chunk gravado: " + antes + " antes");
 		a.assertTrue(deVolta.bloco(chao2.above().asLong()) != null && deVolta.bloco(posta.asLong()) == null, "a marca voltou outra");
-		a.assertTrue(chunk.isUnsaved(), "o chunk não ficou para salvar");
+		// o setUnsaved de cada mudança de marca (a revisão independente, 21/11/2026): o "chunk para salvar" de antes era verdadeiro por
+		// construção (o próprio teste muda blocos no chunk, e só o ChunkMap.save limpa a bandeira, ChunkMap.java:814). Agora a bandeira sai
+		// antes de cada mudança de marca SEM mudança de bloco, e tem de voltar
+		BlockPos solta = a.absolutePos(new BlockPos(8, 0, 8));
+		LevelChunk chunkDaSolta = level.getChunkAt(solta);
+		chunkDaSolta.setUnsaved(false);
+		MarcaDoPosto.marcar(level, solta, Blocks.COBBLESTONE);
+		a.assertTrue(chunkDaSolta.isUnsaved(), "o marcar não pôs o chunk para salvar");
+		chunkDaSolta.setUnsaved(false);
+		MarcaDoPosto.desmarcar(level, solta);
+		a.assertTrue(chunkDaSolta.isUnsaved(), "o desmarcar não pôs o chunk para salvar");
+		// a marca velha que a leitura apaga: o bloco posto troca sem o jogador (o /setblock, o pistão), e só o posto() muda a marca
+		por(a, 8, 0, 8, PEDREGULHO, true);
+		a.setBlock(new BlockPos(8, 0, 8), Blocks.DIRT);
+		int comAVelha = MarcaDoPosto.quantos(chunkDaSolta);
+		chunkDaSolta.setUnsaved(false);
+		a.assertFalse(MarcaDoPosto.posto(level, solta), "a marca velha valeu para outro bloco");
+		a.assertTrue(MarcaDoPosto.quantos(chunkDaSolta) == comAVelha - 1, "a marca velha não saiu do anexo: " + comAVelha + " antes");
+		a.assertTrue(chunkDaSolta.isUnsaved(), "a marca velha saiu sem pôr o chunk para salvar");
 		medida(String.format(Locale.ROOT, "o anexo do chunk com %d posições voltou igual", antes));
 		tirar(a, j);
 		a.succeed();
@@ -447,6 +515,44 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		a.getLevel().setBlock(onde, tocha, 3);
 	}
 
+	/**
+	 * A LUZ PARADA NÃO PARA O ROER (a revisão independente, 21/11/2026; o cético pediu este teste): a casa de pedregulho posto (5 × 5) com as 4
+	 * tochas do kit da 1ª noite presas no meio de cada face de dentro, à meia altura, na N2. Antes, toda célula da parede ficava a 1 bloco de
+	 * uma tocha, e ela trocava de parede a noite inteira (a zona segura eterna, a opção (b) da Q12 que o dono não escolheu). Agora a brecha sai
+	 * em até 2 min, sem troca nenhuma, e nenhuma tocha cai no chão (a célula que SEGURA a tocha não se rói: ela abre a coluna ao lado).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_casa_tochas", timeoutTicks = 2400)
+	public void aCasaComAsTochasDoKitSeRoi(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDREGULHO, true);
+		// as 4 tochas, viradas para dentro (o FACING aponta para fora da parede que as segura)
+		BlockPos[] tochas = {new BlockPos(4, 1, 3), new BlockPos(4, 1, 5), new BlockPos(3, 1, 4), new BlockPos(5, 1, 4)};
+		Direction[] viradas = {Direction.SOUTH, Direction.NORTH, Direction.EAST, Direction.WEST};
+		for (int i = 0; i < tochas.length; i++) {
+			a.setBlock(tochas[i], Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, viradas[i]));
+		}
+		ServerPlayer j = jogador(a, 4.5, 0, 4.5);
+		// a criatura de 1 coluna: a brecha reta passa por uma célula do meio da parede (a da tocha, ou a do lado); a larga abriria 2 colunas,
+		// uma delas o canto, sem tocha no cubo, e a regra de antes a deixaria roer o canto antes de trocar de parede (o teste não falharia)
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeDeTamanho(0x4A13L, 0.98, 0.0), 2);
+		aoFim(a, 2400, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.onEachTick(() -> nenhumaTochaCaiu(a, 4, 4));
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "nenhum bloco roído na casa com as tochas do kit (trocas de parede: " + e.trocas + "; rachaduras: "
+					+ e.rachadasOnde.size() + "; a fase " + c.fase() + "; " + e.motivo() + ")");
+			for (BlockPos t : tochas) {
+				a.assertTrue(a.getLevel().getBlockState(a.absolutePos(t)).is(Blocks.WALL_TORCH), "a tocha de " + t.toShortString() + " saiu");
+			}
+			a.assertTrue(e.trocas == 0, "a luz parada a fez trocar de parede " + e.trocas + " vezes");
+			BlockPos onde = e.roidosOnde.get(0);
+			medida(String.format(Locale.ROOT, "a casa com as 4 tochas do kit: o 1º bloco roído em %s, %d tiques de roer, no tique %d; trocas %d",
+					onde.subtract(a.absolutePos(BlockPos.ZERO)).toShortString(), e.temposDeRoer.get(0), a.getTick(), e.trocas));
+			tirar(a, c, j);
+		});
+	}
+
 	/** A fogueira acesa no meio do cômodo de terra posta: ela espera fora do raio; a fogueira apaga sem lenha e ela chega à parede. */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_fogueira", timeoutTicks = 900)
 	public void aFogueiraApagaEElaChega(GameTestHelper a) {
@@ -528,9 +634,14 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
+	/** A META de nós de uma busca no corredor (PROPOSTA): o caminho pelo desvio tem ~22 passos, e o medido foi 25 nós (o 8º expresso). */
+	static final int META_DE_NOS_NO_CORREDOR = 200;
+
 	/**
 	 * O corredor com a fogueira acesa no meio e o desvio a 8 blocos: ela contorna pelo desvio sem parar na borda (chega do outro lado), o
-	 * caminho nunca entra no raio, e cada busca fica no teto de 768 nós (o tempo de cada busca no log).
+	 * caminho nunca entra no raio, e cada busca fica na META de {@value #META_DE_NOS_NO_CORREDOR} nós (o tempo de cada busca no log). A
+	 * revisão independente (21/11/2026): o "≤ 768" de antes não podia falhar (o jogo para a busca em 767, {@code PathFinder.java:62-66});
+	 * a meta é bem abaixo do teto do jogo: a busca que varre a arena em volta do corredor a passa.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_corredor", timeoutTicks = 500)
 	public void oCorredorComFogueira(GameTestHelper a) {
@@ -577,7 +688,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(saiu[0] >= 0, "ainda não saiu");
 			a.assertTrue(c.position().distanceTo(j.position()) < 2.5, "ainda não chegou ao outro lado");
 			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
-			a.assertTrue(av != null && av.medida().maisNos() <= 768, "uma busca passou de 768 nós");
+			a.assertTrue(av != null && av.medida().maisNos() <= META_DE_NOS_NO_CORREDOR,
+					"uma busca passou da meta de " + META_DE_NOS_NO_CORREDOR + " nós: " + (av == null ? "-" : av.medida()));
 			medida(String.format(Locale.ROOT, "o corredor com a fogueira (o raio %d): chegou em %d tiques; as buscas: %s", raio, a.getTick() - saiu[0],
 					av.medida()));
 			tirar(a, c, j);
@@ -749,6 +861,32 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
+	/**
+	 * O VIDRO DA DECORAÇÃO É VIDRO (a revisão independente, 21/11/2026; o contrato com a S0): o balcão de vidro tem o som de vidro NOSSO
+	 * ({@code SonsDosMateriais.VIDRO}, outro objeto que o {@code SoundType.GLASS} do jogo) e não está nas tags de vidro da convenção. Antes ele
+	 * caía no roer pela dureza (2,0: de 15 a 30 s); posto pelo jogador, agora quebra como o vidro (de 1 a 2 s); o gerado, nunca.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_sem_criatura", timeoutTicks = 40)
+	public void oVidroDaDecoracaoEVidro(GameTestHelper a) {
+		chao(a, -2, -3, 10, 10);
+		ServerLevel level = a.getLevel();
+		Block balcao = BuiltInRegistries.BLOCK.get(new ResourceLocation("devilsden_decoracao", "balcao_de_vidro"));
+		a.assertTrue(balcao != Blocks.AIR, "o balcão de vidro da decoração não existe");
+		BlockState s = balcao.defaultBlockState();
+		a.assertTrue(s.getSoundType() == SonsDosMateriais.tipo(Material.VIDRO), "o balcão não tem o som de vidro da S0: " + s.getSoundType());
+		por(a, 3, 0, 3, s, true);
+		por(a, 6, 0, 3, s, false);
+		BlockPos posto = a.absolutePos(new BlockPos(3, 0, 3));
+		BlockPos gerado = a.absolutePos(new BlockPos(6, 0, 3));
+		TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, posto, level.getBlockState(posto));
+		a.assertTrue(tipo == TempoDeRoer.Tipo.VIDRO, "o balcão de vidro posto não conta como vidro: " + tipo);
+		float segundos = TempoDeRoer.segundosParaAbrir(level, posto, level.getBlockState(posto));
+		a.assertTrue(segundos == (TempoDeRoer.VIDRO_MIN + TempoDeRoer.VIDRO_MAX) / 2.0F, "o balcão posto não quebra de 1 a 2 s: " + segundos);
+		a.assertTrue(TempoDeRoer.tipo(level, gerado, level.getBlockState(gerado)) == null, "o balcão gerado se rói");
+		medida("o vidro da decoração (o balcão de vidro): posto, " + tipo + " em " + segundos + " s; gerado, nunca");
+		a.succeed();
+	}
+
 	// ---------------------------------------------------------------- F. as trapaças
 
 	/** O pilar de terra posta (4 de altura) com o jogador em cima: ela rói a base, e a coluna afunda um bloco. */
@@ -769,6 +907,160 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).is(Blocks.DIRT)
 					&& MarcaDoPosto.posto(a.getLevel(), a.absolutePos(new BlockPos(4, 0, 4))), "a base de novo, posta");
 			medida("o pilar: afundou depois de " + e.temposDeRoer.get(0) + " tiques de roer");
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * O PILAR COM A TOCHA NO TOPO (a revisão independente, 21/11/2026; a decisão do integrador: a luz DESCE junto com a coluna): o pilar de
+	 * terra posta (4 de altura) com uma tocha de parede presa no lado do bloco do topo, na N2. Roída a base, a coluna afunda um bloco e a tocha
+	 * vai junto, na mesma face, uma altura abaixo, acesa: o pilar não fica de pé por causa da luz (sem zona segura eterna, a Q12 (a)), e ela
+	 * não apaga nada (nenhuma tocha cai como item). Antes (o 449c80e6) ela trocava de parede e o pilar ficava de pé.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_tocha", timeoutTicks = 600)
+	public void oPilarComTochaNoTopoAfundaComALuz(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		a.setBlock(new BlockPos(5, 3, 4), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
+		ServerPlayer j = jogador(a, 4.5, 4, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A0CL, 2);
+		aoFim(a, 600, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.onEachTick(() -> nenhumaTochaCaiu(a, 4, 4));
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (trocas " + e.trocas + "; a fase " + c.fase() + "; " + e.motivo() + ")");
+			ServerLevel level = a.getLevel();
+			// cada base roída, a coluna afunda um bloco: o topo em 3 - baixou, e a tocha na mesma altura dele, na mesma face
+			int baixou = Math.min(e.roidos, 3);
+			for (int y = 0; y <= 3; y++) {
+				BlockState bloco = level.getBlockState(a.absolutePos(new BlockPos(4, y, 4)));
+				a.assertTrue(y <= 3 - baixou ? bloco.is(Blocks.DIRT) : bloco.isAir(), "a coluna não afundou " + baixou + " bloco(s): o y " + y + " é " + bloco);
+			}
+			BlockPos onde = new BlockPos(5, 3 - baixou, 4);
+			BlockState tocha = level.getBlockState(a.absolutePos(onde));
+			a.assertTrue(tocha.is(Blocks.WALL_TORCH) && tocha.getValue(WallTorchBlock.FACING) == Direction.EAST && tocha.getLightEmission() > 0,
+					"a tocha não desceu com a coluna: em " + onde.toShortString() + " há " + tocha);
+			for (int y = 3 - baixou + 1; y <= 3; y++) {
+				a.assertTrue(level.getBlockState(a.absolutePos(new BlockPos(5, y, 4))).isAir(), "sobrou luz no lugar de antes: o y " + y);
+			}
+			medida("o pilar com a tocha no topo: afundou " + baixou + " bloco(s) depois de " + e.temposDeRoer.get(0) + " tiques de roer; a tocha em "
+					+ onde.toShortString() + ", acesa; trocas " + e.trocas);
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * O PILAR COM A TOCHA E O LUGAR NOVO OCUPADO (a decisão do integrador, 21/11/2026): o mesmo pilar, com um bloco gerado logo abaixo da tocha.
+	 * A coluna afunda; a tocha, sem lugar novo, fica no lugar de antes, sem cair como item (ela nunca apaga nada).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_tocha_ocupado", timeoutTicks = 600)
+	public void oPilarComTochaSemLugarNovoAfundaEATochaFica(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		BlockPos tocha = new BlockPos(5, 3, 4);
+		a.setBlock(tocha, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
+		a.setBlock(new BlockPos(5, 2, 4), PEDRA);
+		ServerPlayer j = jogador(a, 4.5, 4, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A0CL, 2);
+		aoFim(a, 600, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.onEachTick(() -> nenhumaTochaCaiu(a, 4, 4));
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (trocas " + e.trocas + "; a fase " + c.fase() + "; " + e.motivo() + ")");
+			ServerLevel level = a.getLevel();
+			a.assertTrue(level.getBlockState(a.absolutePos(new BlockPos(4, 3, 4))).isAir(), "o topo não desceu");
+			BlockState agora = level.getBlockState(a.absolutePos(tocha));
+			a.assertTrue(agora.is(Blocks.WALL_TORCH) && agora.getLightEmission() > 0, "a tocha sem lugar novo não ficou no lugar de antes: " + agora);
+			a.assertTrue(level.getBlockState(a.absolutePos(new BlockPos(5, 2, 4))).is(Blocks.STONE), "o bloco abaixo da tocha mudou");
+			medida("o pilar com a tocha sem lugar novo: afundou, e a tocha ficou no lugar de antes, acesa; trocas " + e.trocas);
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * O PILAR COM A TOCHA NA BASE (a decisão do integrador, 21/11/2026: a luz presa na base mantinha o pilar de pé para sempre, a mesma brecha
+	 * do achado da tocha, embaixo): o pilar de terra posta (4 de altura) com uma tocha de parede presa no lado da BASE, na N2. A célula que
+	 * segura a luz não se rói nas paredes, mas a base do pilar que afunda, sim: a coluna desce para o lugar dela, e a tocha fica no mesmo
+	 * lugar, presa no bloco que desceu, acesa. Nenhuma tocha cai como item. Antes (o f96cda5b) não havia brecha: o pilar ficava de pé.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_tocha_base", timeoutTicks = 600)
+	public void oPilarComTochaNaBaseAfunda(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		BlockPos tocha = new BlockPos(5, 0, 4);
+		a.setBlock(tocha, Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
+		ServerPlayer j = jogador(a, 4.5, 4, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, 0x4A0CL, 2);
+		aoFim(a, 600, c, j);
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.onEachTick(() -> nenhumaTochaCaiu(a, 4, 4));
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base com a tocha ainda não foi roída (trocas " + e.trocas + "; a fase " + c.fase() + "; " + e.motivo() + ")");
+			ServerLevel level = a.getLevel();
+			int baixou = Math.min(e.roidos, 3);
+			for (int y = 0; y <= 3; y++) {
+				BlockState bloco = level.getBlockState(a.absolutePos(new BlockPos(4, y, 4)));
+				a.assertTrue(y <= 3 - baixou ? bloco.is(Blocks.DIRT) : bloco.isAir(), "a coluna não afundou " + baixou + " bloco(s): o y " + y + " é " + bloco);
+			}
+			BlockState agora = level.getBlockState(a.absolutePos(tocha));
+			a.assertTrue(agora.is(Blocks.WALL_TORCH) && agora.getValue(WallTorchBlock.FACING) == Direction.EAST && agora.getLightEmission() > 0,
+					"a tocha da base não ficou no lugar, presa no bloco que desceu: " + agora);
+			medida("o pilar com a tocha na base: afundou " + baixou + " bloco(s) depois de " + e.temposDeRoer.get(0) + " tiques de roer; a tocha no "
+					+ "mesmo lugar, acesa; trocas " + e.trocas);
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * O PILAR COM A FOGUEIRA ACESA NO TOPO (a decisão do integrador, 21/11/2026): a coluna de terra posta (8 de altura: a fogueira fica a mais
+	 * de 6 blocos de onde ela rói, fora de qualquer raio) com a fogueira acesa em cima do topo, na N2. Roída a base, a coluna afunda, e a
+	 * fogueira desce uma altura junto, acesa, com a MESMA lenha (os dados da entidade de bloco vão com ela; a fogueira nova começaria com a de
+	 * 3 a 6 min). Nenhum item cai.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_fogueira", timeoutTicks = 700)
+	public void oPilarComAFogueiraNoTopoAfundaComALenha(GameTestHelper a) {
+		arena(a);
+		ServerLevel level = a.getLevel();
+		for (int y = 0; y <= 7; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		a.setBlock(new BlockPos(4, 8, 4), Blocks.CAMPFIRE.defaultBlockState());
+		BlockPos antes = a.absolutePos(new BlockPos(4, 8, 4));
+		BlockPos depois = a.absolutePos(new BlockPos(4, 7, 4));
+		ServerPlayer j = jogador(a, 4.5, 9, 4.5);
+		CriaturaDoVirus c = criatura(a, 4, 0, 11, 0x4A0CL, 2);
+		aoFim(a, 700, c, j);
+		a.runAfterDelay(1, () -> {
+			Fogueiras.definirLenha(level, antes, 20_000);
+			cacar(c, j);
+		});
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] ultima = {-1};
+		a.onEachTick(() -> {
+			nenhumItemCaiu(a, 4, 4);
+			if (level.getBlockState(antes).is(Blocks.CAMPFIRE)) {
+				ultima[0] = Fogueiras.lenha(level, antes);
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (trocas " + e.trocas + "; a fase " + c.fase() + "; " + e.motivo() + ")");
+			a.assertTrue(level.getBlockState(antes).isAir(), "a fogueira não saiu do lugar de antes: " + level.getBlockState(antes));
+			BlockState f = level.getBlockState(depois);
+			a.assertTrue(f.is(Blocks.CAMPFIRE) && CampfireBlock.isLitCampfire(f), "a fogueira não desceu acesa: " + f);
+			int lenha = Fogueiras.lenha(level, depois);
+			a.assertTrue(ultima[0] > 15_000 && lenha <= ultima[0] && lenha >= ultima[0] - 20, "a lenha não desceu com a fogueira: " + lenha
+					+ " (antes de afundar, " + ultima[0] + ")");
+			medida("o pilar com a fogueira no topo: afundou depois de " + e.temposDeRoer.get(0) + " tiques de roer; a fogueira acesa uma altura "
+					+ "abaixo, a lenha " + lenha + " (antes " + ultima[0] + ")");
 			tirar(a, c, j);
 		});
 	}
@@ -844,6 +1136,114 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
+	// ---------------------------------------------------------------- G. o que ela sabe (a revisão independente, 21/11/2026)
+
+	/**
+	 * Começa a PROCURA quando os chunks dela e da pista já tiquetam (o jogador de teste os carrega em volta dele; o lugar a dezenas de blocos da
+	 * estrutura leva alguns tiques): o alvo é ele (o diretor põe assim, e a perda não o tira), a ordem PROCURAR e a pista. Devolve o tique do
+	 * começo, ou -1 se ainda não.
+	 */
+	private static long comecarAProcura(GameTestHelper a, CriaturaDoVirus c, ServerPlayer j, BlockPos pista, long[] comecou) {
+		if (comecou[0] < 0 && a.getLevel().isPositionEntityTicking(c.blockPosition()) && a.getLevel().isPositionEntityTicking(pista)) {
+			c.setTarget(j);
+			c.ordenar(Ordem.PROCURAR);
+			c.darPista(pista);
+			comecou[0] = a.getTick();
+		}
+		return comecou[0];
+	}
+
+	/**
+	 * NA PROCURA, ELA NÃO SABE ONDE ELE ESTÁ (a revisão independente, 21/11/2026; a regra da caça, lista-v4p1: "a criatura só sabe o que
+	 * percebe"): o jogador numa caixa de pedregulho posto a 25 blocos, ela na PROCURA (N2) com a pista a 20 blocos do outro lado. Antes, o
+	 * abrigo planejava a brecha até o lugar de verdade dele (o getTarget, que a perda não tira) e ela ia roer a caixa sem vista, som nem faro;
+	 * agora o abrigo e o cavar agem sobre a pista. Em 600 tiques: nenhuma batida, rachadura ou cavada antes de ela o perceber, e ela foi à pista.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_procura", timeoutTicks = 900)
+	public void naProcuraElaNaoSabeOndeEleEsta(GameTestHelper a) {
+		arena(a, -30, -12, 30, 12);
+		caixa(a, 25, 0, 3, PEDREGULHO, true);
+		ServerPlayer j = jogador(a, 25.5, 0, 0.5);
+		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A14L, 9.0, 0.0), 2);
+		aoFim(a, 900, c, j);
+		BlockPos pista = a.absolutePos(new BlockPos(-20, 0, 0));
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		long[] comecou = {-1};
+		long[] percebeu = {-1};
+		double[] maisPerto = {Double.MAX_VALUE};
+		a.onEachTick(() -> {
+			if (comecarAProcura(a, c, j, pista, comecou) < 0) {
+				return;
+			}
+			if (percebeu[0] < 0 && c.caca().alvoVisto()) {
+				percebeu[0] = a.getTick();
+			}
+			maisPerto[0] = Math.min(maisPerto[0], Math.sqrt(c.blockPosition().distSqr(pista)));
+			if (percebeu[0] < 0) {
+				a.assertTrue(e.batidas == 0 && e.rachadasOnde.isEmpty() && e.cavadas == 0, "sem percebê-lo, ela foi à caixa dele: batidas "
+						+ e.batidas + ", rachaduras " + e.rachadasOnde + ", cavadas " + e.cavadas + " (a fase " + c.fase() + ", em "
+						+ c.blockPosition().subtract(a.absolutePos(BlockPos.ZERO)).toShortString() + ")");
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(comecou[0] >= 0, "os chunks dela e da pista ainda não tiquetam");
+			a.assertTrue(a.getTick() - comecou[0] >= 600, "esperando 600 tiques de PROCURA");
+			a.assertTrue(maisPerto[0] <= 8.0, "ela não foi à pista: o mais perto a " + maisPerto[0] + " blocos (a fase " + c.fase() + ")");
+			medida(String.format(Locale.ROOT, "a PROCURA longe dele: em 600 tiques, %d batidas, %d rachaduras e %d cavadas; percebeu %s; a pista a "
+					+ "%.1f blocos no mais perto", e.batidas, e.rachadasOnde.size(), e.cavadas, percebeu[0] < 0 ? "nunca" : "no tique " + percebeu[0],
+					maisPerto[0]));
+			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * AS FONTES DE CALOR SE REFAZEM A CADA 10 TIQUES (a revisão independente, 21/11/2026): na PROCURA longe dele (a caixa de pedra gerada a 36
+	 * blocos, fora do alcance do abrigo; a pista a 16 do outro lado), o alvo do caminho fica a dezenas de blocos do jogador. Antes, o tique da
+	 * navegação passava o alvo do caminho e a saída de emergência passava o jogador: o centro trocava a cada chamada e a lista se refazia
+	 * ~1 vez por tique; agora um centro só (o jogador, quando ela tem alvo). De 300 tiques, no máximo 300 / 10 + 6 varreduras.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_fontes", timeoutTicks = 700)
+	public void asFontesSeRefazemACada10Tiques(GameTestHelper a) {
+		arena(a, -30, -12, 40, 12);
+		caixa(a, 36, 0, 2, PEDRA, false);
+		ServerPlayer j = jogador(a, 36.5, 0, 0.5);
+		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A15L, 9.0, 0.0), 2);
+		aoFim(a, 700, c, j);
+		BlockPos pista = a.absolutePos(new BlockPos(-16, 0, 0));
+		long[] comecou = {-1};
+		int[] antes = {-1};
+		int[] depois = {-1};
+		double[] maisPerto = {Double.MAX_VALUE};
+		a.onEachTick(() -> {
+			if (comecarAProcura(a, c, j, pista, comecou) < 0) {
+				return;
+			}
+			maisPerto[0] = Math.min(maisPerto[0], Math.sqrt(c.blockPosition().distSqr(pista)));
+			// a lista sem pedir a atualização (o NavegacaoDaCriatura.fontes a pede com o centro do alvo: a medida não pode mexer no que mede)
+			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
+			FontesDeCalor f = av == null ? null : av.fontes();
+			long t = a.getTick() - comecou[0];
+			if (f != null && t == 60) {
+				antes[0] = f.varreduras();
+			} else if (f != null && t == 360) {
+				depois[0] = f.varreduras();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(comecou[0] >= 0, "os chunks dela e da pista ainda não tiquetam");
+			a.assertTrue(antes[0] >= 0 && depois[0] >= 0, "esperando 360 tiques de PROCURA");
+			a.assertTrue(maisPerto[0] <= 8.0, "ela não andou até a pista: o mais perto a " + maisPerto[0] + " blocos (a fase " + c.fase() + ")");
+			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
+			FontesDeCalor f = av == null ? null : av.fontes();
+			int n = depois[0] - antes[0];
+			medida(String.format(Locale.ROOT, "as fontes de calor: %d varreduras em 300 tiques (%.2f por tique), %.0f µs por varredura", n, n / 300.0,
+					f == null ? 0.0 : f.mediaMicros()));
+			a.assertTrue(n <= 300 / FontesDeCalor.REFAZ_A_CADA + 6, "as fontes se refizeram " + n + " vezes em 300 tiques (a meta: a cada "
+					+ FontesDeCalor.REFAZ_A_CADA + " tiques)");
+			tirar(a, c, j);
+		});
+	}
+
 	/** As flechas do alto: o jogador num pilar gerado a acerta; ela se enterra e sai do outro lado dele. */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_flechas", timeoutTicks = 300)
 	public void asFlechasDoAlto(GameTestHelper a) {
@@ -907,5 +1307,40 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			medida(String.format(Locale.ROOT, "a saída de emergência: presa %d tiques; saiu a %.1f blocos, fora da vista", e.tiquesPresa, d));
 			tirar(a, c, j);
 		});
+	}
+
+	/**
+	 * O "FORA DA VISTA" DA SAÍDA DE EMERGÊNCIA É O DA TELA (a revisão independente, 21/11/2026, o pedido do integrador): um lugar a ~70° do
+	 * olhar conta como visto (o cone de 80° do {@code LugarDeNascer.naTela}, o mesmo da V5 no tirar do mundo e no nascer); a ~84°, não. Os 60°
+	 * de antes (a {@code Visao.viu}) deixavam a saída sair dentro da tela com o FOV de 90 a 110 ou numa tela 21:9.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_sem_criatura", timeoutTicks = 40)
+	public void oForaDaVistaDaSaidaEOForaDaTela(GameTestHelper a) {
+		chao(a, -2, -3, 14, 14);
+		ServerPlayer j = jogador(a, 1.5, 0, 1.5);
+		aoFim(a, 40, j);
+		a.runAfterDelay(1, () -> {
+			// ele olha para o sul (+z); os lugares na altura do olho, a ~9 blocos
+			Vec3 olho = j.getEyePosition();
+			Vec3 olhar = j.getViewVector(1.0F);
+			BlockPos a70 = a.absolutePos(new BlockPos(9, 1, 4));
+			BlockPos a84 = a.absolutePos(new BlockPos(10, 1, 2));
+			double g70 = graus(olho, olhar, a70);
+			double g84 = graus(olho, olhar, a84);
+			a.assertTrue(g70 > 65.0 && g70 < 75.0, "o lugar de ~70° está a " + g70 + "°");
+			a.assertTrue(g84 > 80.5 && g84 < 89.0, "o lugar de ~84° está a " + g84 + "°");
+			a.assertTrue(LugaresDeSair.visto(j, a70), "o lugar a " + g70 + "° do olhar, dentro da tela, não conta como visto");
+			a.assertFalse(LugaresDeSair.visto(j, a84), "o lugar a " + g84 + "° do olhar, fora da tela, conta como visto");
+			medida(String.format(Locale.ROOT, "o fora da vista da saída: o lugar a %.1f° conta como visto (os 60° da Visao: %b); a %.1f°, não", g70,
+					Visao.viu(j, Vec3.atCenterOf(a70).add(0.0, 0.1, 0.0)), g84));
+			tirar(a, j);
+			a.succeed();
+		});
+	}
+
+	/** O ângulo, em graus, entre o olhar e o ponto que o {@code LugaresDeSair.visto} confere (o meio do bloco, 0,1 acima). */
+	private static double graus(Vec3 olho, Vec3 olhar, BlockPos p) {
+		Vec3 ate = Vec3.atCenterOf(p).add(0.0, 0.1, 0.0).subtract(olho).normalize();
+		return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, ate.dot(olhar)))));
 	}
 }

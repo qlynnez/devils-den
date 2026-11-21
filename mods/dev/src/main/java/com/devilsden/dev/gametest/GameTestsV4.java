@@ -8,13 +8,22 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.goals.caca.Caca;
+import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
+import com.devilsden.criaturas.goals.caca.MetaDaInvestida;
+import com.devilsden.criaturas.goals.caca.MetaDeRondar;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
+import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.mojang.authlib.GameProfile;
 
@@ -32,7 +41,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -622,5 +635,366 @@ public class GameTestsV4 implements FabricGameTest {
 					fim(ajudante, jogador, metal, madeira);
 				})
 				.thenSucceed();
+	}
+
+	// ---------------------------------------------------------------- a revisão independente (21/11/2026)
+
+	/**
+	 * A 1ª semente de {@code base} em diante que dá o bote (nem a que espreita nem a paciente), com o corpo que passa na porta de 1 bloco (a
+	 * largura abaixo de 0,98), com ou sem o gene de escalar e, se {@code raio} > 0, com esse raio da fogueira.
+	 */
+	static long sementeQueAtaca(long base, int raio, boolean escala) {
+		for (long s = base; ; s++) {
+			Genoma g = Genomas.sortear(s);
+			JeitoDaCaca j = JeitoDaCaca.de(g);
+			if (j == JeitoDaCaca.QUE_ESPREITA || j == JeitoDaCaca.PACIENTE || g.escalador() != escala || g.largura() >= 0.98) {
+				continue;
+			}
+			if (raio > 0 && CustosDoCaminho.raioDaFogueira(s) != raio) {
+				continue;
+			}
+			return s;
+		}
+	}
+
+	/**
+	 * A FOGUEIRA ACESA SEGURA O BOTE (o achado 1 da caça e do abrigo; o teste do cético): o jogador a céu aberto a 1 bloco da fogueira acesa e
+	 * ela a 8 blocos dele, com a linha do golpe livre. Em 300 tiques de caça, nenhum golpe (a vida dele cheia), ela nunca a menos de R − 1
+	 * blocos da fogueira (a medida do {@code aFogueiraApagaEElaChega}) e chega à borda (sem isso o teste passaria com ela parada longe). Antes
+	 * do conserto, o aviso saía da borda (a 3 a 7 blocos dele) e o bote entrava no raio pelo controle do corpo.
+	 */
+	static void fogueiraSeguraOBote(GameTestHelper a, int raio, boolean escala, long base) {
+		limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerLevel level = a.getLevel();
+		BlockPos relFogueira = new BlockPos(4, 0, 4);
+		a.setBlock(relFogueira, Blocks.CAMPFIRE.defaultBlockState());
+		BlockPos f = a.absolutePos(relFogueira);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 13, sementeQueAtaca(base, raio, escala), 1);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 420, c, j);
+		a.assertTrue(CustosDoCaminho.raioDaFogueira(c.getSemente()) == raio && c.genoma().escalador() == escala, "a semente errada");
+		float vida = j.getHealth();
+		double[] maisPerto = {Double.MAX_VALUE};
+		boolean[] ligada = {false};
+		a.runAfterDelay(1, () -> Fogueiras.definirLenha(level, f, 2 * Fogueiras.MINUTO));
+		// parada até o jogador sair da invulnerabilidade do nascer (60 tiques): antes, o golpe nem o feriria
+		a.runAfterDelay(61, () -> {
+			a.assertTrue(Percepcao.linhaDoGolpe(c, j), "a linha do golpe não está livre no começo");
+			c.setNoAi(false);
+			GameTestsV4Abrigo.cacar(c, j);
+			ligada[0] = true;
+		});
+		a.onEachTick(() -> {
+			if (!ligada[0] || c.isRemoved()) {
+				return;
+			}
+			a.assertTrue(CampfireBlock.isLitCampfire(level.getBlockState(f)), "a fogueira apagou no meio do teste");
+			maisPerto[0] = Math.min(maisPerto[0], Math.sqrt(c.blockPosition().distSqr(f)));
+			a.assertTrue(j.getHealth() >= vida, "o golpe saiu no jogador junto da fogueira acesa (o raio " + raio + "): a vida " + j.getHealth()
+					+ ", ela a " + String.format(Locale.ROOT, "%.1f", maisPerto[0]) + " blocos da fogueira no mais perto");
+			a.assertTrue(maisPerto[0] >= raio - 1.0, "com a fogueira acesa ela chegou a " + maisPerto[0] + " blocos dela (o raio " + raio + ")");
+		});
+		a.runAfterDelay(61 + 300, () -> {
+			a.assertTrue(maisPerto[0] <= raio + 2.5, "ela não chegou à borda do raio (" + maisPerto[0] + " blocos; o raio " + raio + ")");
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a fogueira segura o bote: o raio %d (escala %b), ela ficou a ≥ %.1f blocos em 300 "
+					+ "tiques de caça, nenhum golpe", raio, escala, maisPerto[0]));
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_fogueira_r4", timeoutTicks = 420)
+	public void aFogueiraSeguraOBoteRaio4(GameTestHelper a) {
+		fogueiraSeguraOBote(a, 4, false, 0x4F40L);
+	}
+
+	/** O raio 5 com a que escala (a navegação da aranha: sem o caminho, ela iria reto para dentro do raio). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_fogueira_r5", timeoutTicks = 420)
+	public void aFogueiraSeguraOBoteRaio5(GameTestHelper a) {
+		fogueiraSeguraOBote(a, 5, true, 0x4F50L);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_fogueira_r6", timeoutTicks = 420)
+	public void aFogueiraSeguraOBoteRaio6(GameTestHelper a) {
+		fogueiraSeguraOBote(a, 6, false, 0x4F60L);
+	}
+
+	/**
+	 * O GOLPE NÃO ATRAVESSA A PAREDE (o achado 3 da caça e do abrigo; o teste do cético): o jogador na célula fechada (o anel de pedregulho
+	 * de 2 de altura e o teto, gerados: nada posto para roer) e ela alinhada por fora, colada na parede da frente: os pés a 2,0 blocos (menos
+	 * que o alcance de 2,2) e os olhos a menos de 3 (o faro a faz percebê-lo). Com {@code painel}, a parede da frente é o painel de vidro (a
+	 * forma VISUAL vazia: ela o vê). Em 200 tiques de caça, nenhum dano. Antes do conserto, ela parava ali e golpeava através da parede.
+	 */
+	static void paredeEntreEles(GameTestHelper a, int noite, boolean painel, long base) {
+		limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (dx != 0 || dz != 0) {
+					for (int y = 0; y <= 1; y++) {
+						a.setBlock(new BlockPos(4 + dx, y, 4 + dz), Blocks.COBBLESTONE);
+					}
+				}
+				a.setBlock(new BlockPos(4 + dx, 2, 4 + dz), Blocks.COBBLESTONE);
+			}
+		}
+		if (painel) {
+			BlockState vidro = Blocks.GLASS_PANE.defaultBlockState().setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true);
+			for (int y = 0; y <= 1; y++) {
+				a.setBlock(new BlockPos(4, y, 5), vidro);
+			}
+		}
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 6, sementeQueAtaca(base, 0, false), noite);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 300, c, j);
+		float vida = j.getHealth();
+		boolean[] ligada = {false};
+		a.runAfterDelay(61, () -> {
+			a.assertTrue(Percepcao.ve(c, j), "ela não o percebe através da parede (o faro)");
+			a.assertFalse(Percepcao.linhaDoGolpe(c, j), "a linha do golpe passa pela parede");
+			c.setNoAi(false);
+			GameTestsV4Abrigo.cacar(c, j);
+			ligada[0] = true;
+		});
+		a.onEachTick(() -> {
+			if (ligada[0] && !c.isRemoved()) {
+				a.assertTrue(j.getHealth() >= vida, "o golpe atravessou " + (painel ? "o painel de vidro" : "a parede de pedregulho") + " na N" + noite
+						+ ": a vida " + j.getHealth() + ", ela em " + c.blockPosition().subtract(a.absolutePos(BlockPos.ZERO)).toShortString());
+			}
+		});
+		a.runAfterDelay(61 + 200, () -> {
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_parede_n1", timeoutTicks = 300)
+	public void oGolpeNaoAtravessaAParedeN1(GameTestHelper a) {
+		paredeEntreEles(a, 1, false, 0x5A10L);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_parede_n2", timeoutTicks = 300)
+	public void oGolpeNaoAtravessaAParedeN2(GameTestHelper a) {
+		paredeEntreEles(a, 2, false, 0x5A20L);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_painel_n1", timeoutTicks = 300)
+	public void oGolpeNaoAtravessaOVidroN1(GameTestHelper a) {
+		paredeEntreEles(a, 1, true, 0x5A30L);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_painel_n2", timeoutTicks = 300)
+	public void oGolpeNaoAtravessaOVidroN2(GameTestHelper a) {
+		paredeEntreEles(a, 2, true, 0x5A40L);
+	}
+
+	/**
+	 * O CÔMODO COM A PASSAGEM DO OUTRO LADO (o achado 3; o caso frequente do cético): o jogador colado por dentro na parede sul do cômodo de
+	 * pedregulho (o vão de 3 × 3), a passagem de 1 × 2 na parede norte, e ela por fora, colada e alinhada com ele. Ela não golpeia através da
+	 * parede: todo dano nele sai com ela DENTRO do cômodo, e ela entra (dá a volta pela passagem em vez de parar colada na parede, como
+	 * antes do conserto) em 200 tiques de caça.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_passagem", timeoutTicks = 300)
+	public void comAPassagemElaDaAVolta(GameTestHelper a) {
+		limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, Blocks.COBBLESTONE.defaultBlockState(), false);
+		a.setBlock(new BlockPos(4, 0, 2), Blocks.AIR);
+		a.setBlock(new BlockPos(4, 1, 2), Blocks.AIR);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, sementeQueAtaca(0x5A50L, 0, false), 2);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 300, c, j);
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		float[] vida = {j.getHealth()};
+		boolean[] ligada = {false};
+		boolean[] entrou = {false};
+		a.runAfterDelay(61, () -> {
+			a.assertTrue(c.distanceTo(j) <= MetaDaInvestida.ALCANCE_DO_GOLPE && Percepcao.ve(c, j), "ela não começa colada e percebendo");
+			c.setNoAi(false);
+			GameTestsV4Abrigo.cacar(c, j);
+			ligada[0] = true;
+		});
+		a.onEachTick(() -> {
+			if (!ligada[0] || c.isRemoved()) {
+				return;
+			}
+			BlockPos p = c.blockPosition().subtract(o);
+			boolean dentro = p.getX() >= 3 && p.getX() <= 5 && p.getZ() >= 3 && p.getZ() <= 5;
+			entrou[0] |= dentro;
+			if (j.getHealth() < vida[0]) {
+				a.assertTrue(dentro, "o golpe atravessou a parede: ela em " + p.toShortString() + ", fora do cômodo");
+				vida[0] = j.getHealth();
+			}
+		});
+		a.runAfterDelay(61 + 200, () -> {
+			a.assertTrue(entrou[0], "ela não deu a volta pela passagem em 200 tiques (ficou colada na parede?): em "
+					+ c.blockPosition().subtract(o).toShortString());
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A-08, O SOL (o achado 2 das metas e regras; o teste do cético): ao meio-dia (6.000), a criatura ao ar livre grita, entra em ENTERRANDO
+	 * em ≤ 20 tiques (o portão % 20) e sai do mundo em ≤ 80; a outra, na caixa de pedra com teto (o céu fora da vista dos olhos dela), segue
+	 * de pé e calada depois de 60 tiques com os sentidos ligados (ligados só com a caixa escura: o motor de luz leva alguns tiques). O
+	 * relógio volta no fim.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_sol", timeoutTicks = 240)
+	public void oSolEnterraQuemEstaAoArLivre(GameTestHelper a) {
+		limpar(a);
+		ServerLevel level = a.getLevel();
+		long relogio = level.getDayTime();
+		level.setDayTime(6_000L);
+		GameTestsV4Abrigo.chao(a, -4, -4, 12, 8);
+		for (int x = 5; x <= 9; x++) {
+			for (int z = 0; z <= 4; z++) {
+				if (x == 5 || x == 9 || z == 0 || z == 4) {
+					a.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+					a.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+				}
+				a.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+			}
+		}
+		CriaturaDoVirus fora = GameTestsV0.criatura(a, new BlockPos(1, 0, 2), sementeQueAtaca(0x5070L, 0, false));
+		CriaturaDoVirus coberta = GameTestsV0.criatura(a, new BlockPos(7, 0, 2), sementeQueAtaca(0x50B0L, 0, false));
+		coberta.setNoAi(true);
+		long inicio = level.getGameTime();
+		long[] enterrou = {-1L};
+		long[] saiu = {-1L};
+		long[] ligou = {-1L};
+		Runnable fim = () -> {
+			if (!coberta.isRemoved()) {
+				coberta.discard();
+			}
+			if (!fora.isRemoved()) {
+				fora.discard();
+			}
+			level.setDayTime(relogio);
+		};
+		a.runAfterDelay(238, fim);
+		a.onEachTick(() -> {
+			long agora = level.getGameTime();
+			if (enterrou[0] < 0 && !fora.isRemoved() && fora.fase() == Fase.ENTERRANDO) {
+				enterrou[0] = agora;
+				a.assertTrue(fora.emitidoEm(EventosDaCriatura.GRITO) == agora, "entrou em ENTERRANDO sem o grito do sol (o grito em "
+						+ fora.emitidoEm(EventosDaCriatura.GRITO) + ", o tique " + agora + ")");
+			}
+			if (saiu[0] < 0 && fora.isRemoved()) {
+				saiu[0] = agora;
+			}
+			a.assertFalse(enterrou[0] < 0 && agora - inicio > 21, "ao meio-dia ao ar livre, ela não se enterrou em 20 tiques: " + fora.fase());
+			a.assertFalse(saiu[0] < 0 && agora - inicio > 80, "ao meio-dia ao ar livre, ela não saiu do mundo em 80 tiques: " + fora.fase());
+			if (ligou[0] < 0) {
+				if (level.getBrightness(LightLayer.SKY, BlockPos.containing(coberta.getEyePosition())) == 0) {
+					coberta.setNoAi(false);
+					ligou[0] = agora;
+				} else {
+					a.assertFalse(agora - inicio > 60, "a luz do céu não saiu da caixa coberta em 60 tiques");
+				}
+			} else {
+				a.assertFalse(coberta.isRemoved() || coberta.fase() == Fase.ENTERRANDO || coberta.fase() == Fase.SUMIDA,
+						"debaixo do teto de pedra, ela se enterrou: " + coberta.fase());
+				a.assertTrue(coberta.emitidoEm(EventosDaCriatura.GRITO) < 0, "debaixo do teto de pedra, ela gritou o grito do sol");
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(saiu[0] >= 0, "ela ainda não saiu do mundo");
+			a.assertTrue(ligou[0] >= 0 && level.getGameTime() >= ligou[0] + 60, "a coberta ainda não fez 60 tiques com os sentidos ligados");
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o sol: ao ar livre, o grito e o ENTERRANDO %d tiques depois de posta e fora do "
+					+ "mundo em %d; a coberta de pé e calada por 60 tiques", enterrou[0] - inicio, saiu[0] - inicio));
+			fim.run();
+		});
+	}
+
+	/**
+	 * NA GRAÇA, NINGUÉM O ESCOLHE (o pedido do integrador, 21/11/2026 ~03:30, com o conserto da graça da V5-p1, {@code a95df887}): o jogador P pego
+	 * nesta noite ({@code DiretorDaNoite.emGraca}) e uma criatura rondando a 5 blocos dele, que o vê; o jogador Q, fora da graça, a 40 blocos,
+	 * com outra criatura a 5 blocos (o controle: a percepção funciona aqui). As duas paradas no lugar (a velocidade 0: a ronda não as leva
+	 * para longe). Em 60 tiques, a de P nunca o escolhe como alvo nem caça; a de Q o escolhe. Antes do conserto, a de P o escolhia no 1º
+	 * tique de percepção (a cada 4).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_graca", timeoutTicks = 200)
+	public void naGracaNinguemOEscolheComoAlvo(GameTestHelper ajudante) {
+		limpar(ajudante);
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		GameTestsV5.relogio(level, GameTestsV5.diaNovo(level) + 18_000L);
+		GameTestsV4Abrigo.chao(ajudante, -2, -2, 6, 50);
+		ServerPlayer p = GameTestsV5.jogador(ajudante, new BlockPos(2, 0, 2));
+		ServerPlayer q = GameTestsV5.jogador(ajudante, new BlockPos(2, 0, 42));
+		TesteDoDiretor.abrirNoite(level, p);
+		TesteDoDiretor.pego(level, p);
+		ajudante.assertTrue(DiretorDaNoite.emGraca(level, p.getUUID()), "P pego e fora da graça");
+		ajudante.assertFalse(DiretorDaNoite.emGraca(level, q.getUUID()), "Q na graça sem ter sido pego");
+		CriaturaDoVirus deP = GameTestsV0.criatura(ajudante, new BlockPos(2, 0, 7), sementeQueAtaca(0x6A10L, 0, false));
+		CriaturaDoVirus deQ = GameTestsV0.criatura(ajudante, new BlockPos(2, 0, 47), sementeQueAtaca(0x6A20L, 0, false));
+		limpar(ajudante, deP, deQ);
+		for (CriaturaDoVirus c : new CriaturaDoVirus[] {deP, deQ}) {
+			c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		}
+		Runnable fim = () -> {
+			for (CriaturaDoVirus c : new CriaturaDoVirus[] {deP, deQ}) {
+				if (!c.isRemoved()) {
+					c.discard();
+				}
+			}
+			GameTestsV5.sair(ajudante, p);
+			GameTestsV5.sair(ajudante, q);
+			GameTestsV5.relogio(level, relogioAntes);
+		};
+		ajudante.runAfterDelay(198, fim);
+		ajudante.onEachTick(() -> {
+			if (!deP.isRemoved()) {
+				ajudante.assertFalse(deP.getTarget() == p, "a criatura escolheu de novo quem está na graça (a fase " + deP.fase() + ")");
+			}
+		});
+		ajudante.runAfterDelay(60, () -> {
+			ajudante.assertTrue(Percepcao.ve(deP, p), "a de P não o vê: o teste não prova nada");
+			ajudante.assertTrue(deP.getTarget() == null && deP.fase() == Fase.ESPREITA, "a de P caça: " + deP.fase() + ", o alvo " + deP.getTarget());
+			ajudante.assertTrue(deQ.getTarget() == q, "o controle: a de Q, a 5 blocos dele, não o escolheu (a fase " + deQ.fase() + ")");
+			fim.run();
+			ajudante.succeed();
+		});
+	}
+
+	/** O ponto na altura do olho do jogador, a {@code d} blocos, a {@code graus} do olhar (o jogador olhando para +z, o giro 0). */
+	static Vec3 aGraus(ServerPlayer j, double graus, double d) {
+		double a = Math.toRadians(graus);
+		return j.getEyePosition().add(-Math.sin(a) * d, 0.0, Math.cos(a) * d);
+	}
+
+	/**
+	 * FORA DA TELA (o integrador, 21/11/2026, a resposta à trava de coerência): as escolhas "fora da vista" da caça, o rondar
+	 * ({@code MetaDeRondar.vistoPorAlguem}) e o reaparecer depois de enterrada ({@code CriaturaDoVirus.pesNaTela}), usam o cone da TELA, de
+	 * 80°: um lugar a 70° do olhar conta como visto. O "viu de fato" ({@code Visao.viu}, 60°) não o conta, e era ele que essas escolhas
+	 * usavam: ela podia surgir ali, na borda da tela, com o FOV de 90 a 110 ou na tela 21:9. A 30°, visto; a 85°, fora da tela. O jogador
+	 * parado, olhando para +z; os lugares na altura do olho, a 5 blocos, sem nada no caminho.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_tela", timeoutTicks = 40)
+	public void oLugarA70GrausContaComoVisto(GameTestHelper ajudante) {
+		limpar(ajudante);
+		ServerLevel level = ajudante.getLevel();
+		ServerPlayer j = jogadorEm(ajudante, new BlockPos(5, 1, 1), 0.0F);
+		Vec3 a30 = aGraus(j, 30.0, 5.0);
+		Vec3 a70 = aGraus(j, 70.0, 5.0);
+		Vec3 a85 = aGraus(j, 85.0, 5.0);
+		Vec3 meioBloco = new Vec3(0.0, 0.6, 0.0);
+		// o "viu de fato" (60°): a 30° sim, a 70° não (a diferença que o conserto fecha)
+		ajudante.assertTrue(Visao.viu(j, a30), "o viu de fato não conta os 30°");
+		ajudante.assertFalse(Visao.viu(j, a70), "o viu de fato (60°) conta os 70°: o teste não mostraria nada");
+		// as escolhas da caça (o cone da tela, 80°): a 30° e a 70° vistos; a 85°, fora da tela
+		ajudante.assertTrue(MetaDeRondar.vistoPorAlguem(level, a70.subtract(meioBloco)), "o rondar escolheria um lugar a 70° do olhar");
+		ajudante.assertTrue(CriaturaDoVirus.pesNaTela(j, a70.subtract(meioBloco)), "o reaparecer escolheria um lugar a 70° do olhar");
+		ajudante.assertTrue(MetaDeRondar.vistoPorAlguem(level, a30.subtract(meioBloco)), "o rondar conta os 30° como fora da vista");
+		ajudante.assertTrue(CriaturaDoVirus.pesNaTela(j, a30.subtract(meioBloco)), "o reaparecer conta os 30° como fora da vista");
+		ajudante.assertFalse(MetaDeRondar.vistoPorAlguem(level, a85.subtract(meioBloco)), "o rondar conta os 85° (fora da tela) como vistos");
+		ajudante.assertFalse(CriaturaDoVirus.pesNaTela(j, a85.subtract(meioBloco)), "o reaparecer conta os 85° (fora da tela) como vistos");
+		fim(ajudante, j);
+		ajudante.succeed();
 	}
 }

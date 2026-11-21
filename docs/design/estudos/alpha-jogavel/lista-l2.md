@@ -1,6 +1,6 @@
 # A lista da L2: os veículos guardam (a tabela por categoria e por tipo)
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner; o pacote 2, o resto: a seção 3): a regra do lado do clique e do corte, os compartimentos de cada tipo (por trás e pela frente e pelo lado), a tabela da L0, os lugares da tela, a chance de ter loot (a Q37), o estado que esvazia, o sinal da tampa, a semente, o que fica fora com a razão; os tipos do pacote 2 com a proposta; as provas
 
 > O que está aqui é **PROPOSTA do agente** (os compartimentos, os cortes, as chances, os lugares), salvo as palavras do dono:
@@ -29,7 +29,9 @@ cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner; o pacote 
 - **O estado esvazia** (a proposta da `pesquisa-loot.md` §5.6):
   - **o porta-malas aberto** na geração (a porta aberta 2): o compartimento atrás da tampa nasce vazio ("o aberto é o vazio");
   - **uma porta aberta ou faltando** (a 0 ou a 1): todos os compartimentos com 30 pontos de vazio a mais (a chance cai 0,30; nunca abaixo
-    de 1/5 dela);
+    de 1/5 dela). ⛑ 21/11/2026 (a revisão independente da Alpha): o código tirava os 30 pontos também com a tampa aberta (a 2), além desta linha; agora segue a
+    lista: a tampa só esvazia o compartimento dela, e os outros ficam com a chance do tipo (o `PlanoDoLootTest`: o porta-luvas do sedã
+    com o porta-malas aberto, 30%);
   - **o destroço** (sem as rodas: a carcaça do lixão; no pacote 2, a ferrugem 4 e 5 do avião, o carro-forte queimado): a chance no
     máximo 7% (93% vazio).
 - **O lugar** (a viatura na delegacia, a ambulância no hospital): **não chega às 4 linhas do `Estacionar`** (o `veiculosDoChunk` junta a
@@ -75,7 +77,10 @@ Lugares: os da tela. Chance: a de ter loot (o vazio é o resto). "—": não há
 | REBOQUE_MILITAR | fora: os bits 0 (o reboque é a plataforma; o plano, 2.2: "o caça e o reboque não") | — | — | — |
 
 - **As telas por compartimento:** "Porta-malas", "Porta-luvas", "Caçamba", "Carga", "Salão", "Armário", "Armários", "Baú", "Bauleto",
-  "Baú de entrega", "Banco", "Cabine", "Lona", "Rampa", "Shelter", "Xadrez".
+  "Baú de entrega", "Banco", "Cabine", "Lona", "Rampa", "Shelter", "Xadrez". ⛑ 21/11/2026 (a revisão independente da Alpha): o título vai traduzido (o
+  `Component.translatable` da chave `devilsden_carros.compartimento.<o título sem acento>`, por exemplo `porta_malas`), com os 27 títulos
+  dos dois pacotes no `pt_br.json` e no `en_us.json` do Carros; o inglês é PROPOSTA, como o português ("Trunk", "Glove Box", "Truck
+  Bed", "Cargo", "Passenger Area", "Cabin"...). O `TitulosDosCompartimentosTest` confere as duas línguas.
 - **A tampa (o sinal 2):** o compartimento de trás dos que têm o bit `TAMPA` (o porta-malas, a caçamba, a carga da van, o armário da
   ambulância, o baú, a lona, a rampa) e o banco da moto (a tampa da moto é o banco). O bauleto, o baú de entrega e o shelter não mudam o
   desenho.
@@ -188,6 +193,9 @@ censo da L0 os conta.
   miúdos (40 de cada); o jato médio inteiro clicado por célula (a seção dona); a chance no pátio do aeroporto e no da ferrovia.
 
 ## 5. Os números
+
+> ⛑ 21/11/2026 (a revisão independente da Alpha): a medida de 20/11 abaixo é de antes do conserto da tampa (o porta-luvas e a cabine dos veículos gerados
+> com a tampa aberta, ~4% deles, tinham 30 pontos a menos); a conta do "esperado" do `/dd loot veiculos medir` segue o código.
 
 **20/11/2026, a rodada `alpha-l2`** (o mundo `teste_alpha_l2`, a semente 20261003, "criando o mundo" no log; o worktree da L2, o ramo
 `alpha-l2`; 0 "Invalid rotation" e 0 "Failed to load model"):

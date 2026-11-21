@@ -111,7 +111,8 @@ def noites(pasta):
         if golpes:
             dano = sum(num(re.match(r'([\d.]+)', l['detalhe']).group(1), 0.0) for l in golpes if re.match(r'([\d.]+)', l['detalhe']))
             print(f'  os golpes virtuais: {len(golpes)} ({dano:.1f} de dano), o 1º no relógio {golpes[0]["relogio"]}')
-        for l in ev.get('morte_virtual', []) + ev.get('morte_cancelada', []):
+        # a morte do modo passa pela morte do jogo (21/11/2026): a linha "morte" e, sem ela por perto, a "morte_sem_ela" do diretor
+        for l in ev.get('morte_virtual', []) + ev.get('morte_cancelada', []) + ev.get('morte_sem_ela', []):
             print(f'  {l["evento"]}: relógio {l["relogio"]}, a fome {l["fome"]}; {l["detalhe"][:140]}')
         for k in ('atordoamento', 'volta', 'pista', 'enterrar', 'sumiu', 'medo', 'escuridao', 'brecha', 'sem_lugar'):
             if k in ev:
