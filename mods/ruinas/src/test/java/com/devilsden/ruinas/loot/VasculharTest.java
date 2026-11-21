@@ -139,7 +139,10 @@ class VasculharTest {
 				}
 			}
 		}
-		assertTrue(usadas.contains(Vasculhar.MENSAGEM_NADA) && usadas.contains(Vasculhar.MENSAGEM_JA_REVIRADO), "as chaves do Vasculhar: " + usadas);
+		// as chaves do Vasculhar (o MENSAGEM_NADA e o MENSAGEM_JA_REVIRADO, combinadas com a L3), escritas aqui por extenso: o teste compila
+		// também contra o Vasculhar de antes, e cai na mensagem fixa (a prova do "falha antes")
+		assertTrue(usadas.contains("devilsden_ruinas.vasculhar.nada") && usadas.contains("devilsden_ruinas.vasculhar.ja_revirado"),
+				"as chaves do Vasculhar: " + usadas);
 		for (String lingua : List.of("pt_br", "en_us")) {
 			JsonObject textos = JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/devilsden_ruinas/lang/" + lingua + ".json"),
 					StandardCharsets.UTF_8)).getAsJsonObject();
