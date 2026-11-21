@@ -281,7 +281,7 @@ lista é a `lista-g1.md`; o pedido, `pedidos/G1.md`. Tudo além das palavras do 
 
 ### 7.2 Os perfis
 
-Os 4 do Photon com os nomes nossos (`profile.BAIXO` a `profile.ULTRA`, o `shaders.properties:4-7`); o que muda (PROPOSTA, acertado pela
+Os 4 do Photon com os nomes nossos (`profile.BAIXO` a `profile.ULTRA`, o `shaders.properties:7-10`); o que muda (PROPOSTA, acertado pela
 medida da seção 7.5):
 
 | o perfil | a base | o que muda |
@@ -326,7 +326,7 @@ neblina do fundo (no jogo, ela quase some também). A criatura é `entityCutoutN
 
 **O céu fechado dos raios secos:** o `CeuNubladoMixin` baixa o `getSkyDarken` em até 25%, puxa o `skyColor` para o cinza e escurece as
 nuvens. O shader lê a força (0 a 1) no **mapa de luz do jogo** (`customTexture.dd_lightmap = minecraft:dynamic/lightmap_1`, o
-`shaders.properties:127`; o `LightmapMarker` do Iris, lido no `ShaderPack` do jar): o texel (bloco 0, céu 15) é a conta do
+`shaders.properties:130`; o `LightmapMarker` do Iris, lido no `ShaderPack` do jar): o texel (bloco 0, céu 15) é a conta do
 `LightTexture.updateLightTexture` do 1.20.1, e a razão vermelho/azul antes da curva do brilho é `0,65 f + 0,35`, o `getSkyDarken` de
 verdade (o clarão do raio some na razão). A conta do jogo dá o esperado sem o efeito (a hora pelo `sunAngle`, a chuva e a trovoada); a
 diferença é o céu fechado (a zona morta cresce à noite, onde o 8 bits do texel erra mais). Com ele: os pixels do céu vão 85% para o céu
