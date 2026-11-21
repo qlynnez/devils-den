@@ -219,7 +219,7 @@ prova no ar (o `setblock`) e o `execute if block ... run say`, que só fala se o
 - **A V4** (a escuta) acha o material pelo SoundType com `==`: o `tipo` devolve sempre o mesmo objeto por material. O GLASS do jogo (a
   vidraça das Ruínas) não é o tipo de nenhum material: a escuta o lê como OUTRO, como antes da S0.
 - **A V6** (os passos da criatura) soma o passo do material do chão: o SoundType do estado já é o do material.
-- **A V5** (os sinais do mundo, o `SinaisDaNoite.toque`) também acha o vidro pelo SoundType com `==`: o `GLASS` do jogo e o `SonsDosMateriais.tipo(Material.VIDRO)` da S0 (os cacos, as garrafas, o balcão de vidro) soam como os cacos; as portas rangem pelo bloco, não pelo material. A prova é o GameTest `oVidroDaS0SoaComoOsCacos` (a V5-AA-12; o integrador escreveu esta linha em 21/11/2026).
+- **A V5** (os sinais do mundo, o `SinaisDaNoite.toque`) também acha o vidro pelo SoundType com `==`: o `GLASS` do jogo e o `SonsDosMateriais.tipo(Material.VIDRO)` da S0 (os cacos, as garrafas, o balcão de vidro) soam como os cacos. As portas, os alçapões e os portões das tags do jogo (`#minecraft:doors`, `#minecraft:trapdoors`, `#minecraft:fence_gates`) rangem pelo bloco, antes do material; a porta giratória da 4R não está em tag nenhuma (é uma `PecaDaRua3` com o VIDRO da S0) e soa os cacos, como o resto do vidro. A prova é o GameTest `oVidroDaS0SoaComoOsCacos` (a V5-AA-12; o integrador escreveu esta linha em 21/11/2026 e a precisou na 4ª onda, depois da 3ª reverificação).
 - **A S1** cita as tags `#devilsden_nucleo:som/*` no Sound Physics (a refletividade e a oclusão dos materiais nossos).
 
 ### Onde quebra, e como se percebe

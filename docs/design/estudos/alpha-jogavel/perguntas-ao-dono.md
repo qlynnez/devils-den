@@ -1,7 +1,7 @@
 # As perguntas da Alpha ao dono
 
 atualizado: 21/11/2026
-cobre: todas as perguntas abertas da Alpha jogável (a mensagem 1, Q1 a Q9; a mensagem 2, Q10 a Q45; o disco; as da revisão independente de 21/11/2026, Q46 a Q51; a da G3, Q52), cada uma com o padrão que vale até a resposta; os estados da obra no main `71ad5ffc` (o 13º expresso, 21/11/2026 01:19, refeitos às 02:01) e, na Q46 a Q51, no main `15c04011` (o 16º, 08:52); responde-se por voz, em qualquer ordem ("segue o padrão em todas, menos...")
+cobre: todas as perguntas abertas da Alpha jogável (a mensagem 1, Q1 a Q9; a mensagem 2, Q10 a Q45; o disco; as da revisão independente de 21/11/2026, Q46 a Q51; a da G3, Q52), cada uma com o padrão que vale até a resposta; os estados da obra no main `71ad5ffc` (o 13º expresso, 21/11/2026 01:19, refeitos às 02:01) e, na Q46 a Q51, no main `15c04011` (o 16º, 08:52); as linhas com ⚑ trazem a data e o expresso delas, mais novos que a base; responde-se por voz, em qualquer ordem ("segue o padrão em todas, menos...")
 
 Nada trava esperando a resposta: toda pergunta tem o padrão, e as frentes seguem com ele. Onde a obra já foi feita com o padrão, trocar custa
 pouco (cada padrão está numa linha do código). O plano completo de cada pergunta está no `plano.md`, seção 5.
@@ -60,7 +60,7 @@ pouco (cada padrão está numa linha do código). O plano completo de cada pergu
 | Q36, Q37 | Os grandes abrem a tela (5, 9, 18 ou 27 lugares) e os pequenos se vasculham; a chance de 20 a 35% nos fechados (15% nos saqueados, 60% no paiol) e de 15 a 45% nos veículos | assim | feito: 23 guardam, 75 se vasculham (25%), 7 camas; 0 baús no mundo Devils Den; ⚑ os que trocaram o baú do desenho ficam com ~85% (a Q48); ⚑ consertado em 21/11 (o 16º expresso): a banca e a caçamba postas à mão não dão mais loot (o clique marca o grupo inteiro) |
 | **nova** | "O que se vê é o que tem": quando o desenho do móvel mostra o item (o carrinho com as compras, a esteira com a mala), ele sempre tem loot, em vez dos 25%? | não (25% para todos) | — |
 
-## O som e os gráficos (o anel 2; em 21/11/2026, o som de cada material, o vento e o eco no main; o Sodium e o Iris no jogo de teste; o shader e o menu em obra)
+## O som e os gráficos (o anel 2; em 21/11/2026, o som de cada material, o vento e o eco no main; o Sodium e o Iris no jogo de teste; o menu "Qualidade gráfica" da G3 no main desde o 18º expresso, `627c1444`; o shader em obra, a parte 2 da G1)
 
 | | a pergunta | o padrão |
 |---|---|---|
