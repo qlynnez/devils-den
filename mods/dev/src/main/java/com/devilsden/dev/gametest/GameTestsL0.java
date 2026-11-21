@@ -127,6 +127,26 @@ public class GameTestsL0 implements FabricGameTest {
 		t.succeed();
 	}
 
+	/**
+	 * O que a coluna dos vasculhados do censo conta (a reverificação de 21/11/2026, o N31): as POSIÇÕES marcadas no anexo do chunk, não os
+	 * lugares. Um grupo de duas posições vasculhado (como o guichê das Ruínas, que marca as duas) soma 2; marcar de novo a mesma posição não
+	 * soma.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oCensoContaAsPosicoesVasculhadas(GameTestHelper t) {
+		ServerLevel level = t.getLevel();
+		BlockPos baixo = t.absolutePos(new BlockPos(1, 1, 1));
+		LevelChunk chunk = level.getChunkAt(baixo);
+		long antes = ContagemDoCenso.contar(chunk, null, null)[8];
+		Vasculhar.marcarComoVasculhado(level, baixo);
+		Vasculhar.marcarComoVasculhado(level, baixo.above());
+		long depois = ContagemDoCenso.contar(chunk, null, null)[8];
+		t.assertTrue(depois - antes == 2, "o grupo de 2 posições somou " + (depois - antes) + " no censo (são as posições, não os lugares)");
+		Vasculhar.marcarComoVasculhado(level, baixo);
+		t.assertTrue(ContagemDoCenso.contar(chunk, null, null)[8] == depois, "marcar a mesma posição de novo somou no censo");
+		t.succeed();
+	}
+
 	/** Põe o estado direto na seção do chunk: sem ficha, sem vizinhos (como um pedaço da geração que ninguém tocou). */
 	private static void por(LevelChunk chunk, BlockPos pos, Block bloco) {
 		LevelChunkSection secao = chunk.getSection(chunk.getSectionIndex(pos.getY()));
